@@ -16,16 +16,16 @@
 extern s8       g_SceneSparkEmitterOffsets[][2];
 /* D_801D27C0 */
 /* D_801D27CC */
-extern Callback g_SceneScenario15RedGradientHandlers[];
+extern Callback g_SceneScenario15RedGradientModeHandlers[];
 /* D_801D27D8 */
-extern Callback g_SceneScenario15PillarHandlers[];
+extern Callback g_SceneScenario15PillarModeHandlers[];
 /* D_801D27EC */
-extern Callback g_SceneScenario15BeamHandlers[];
+extern Callback g_SceneScenario15BeamModeHandlers[];
 /* D_801D2800 */
-extern Callback g_SceneScenario15RedFadeHandlers[];
+extern Callback g_SceneScenario15RedFadeModeHandlers[];
 
 /* D_801D280C */
-extern Callback g_SceneScenario15ScanHandlers[];
+extern Callback g_SceneScenario15ScanModeHandlers[];
 
 s32 Area_StepSparkEmitters(void);
 

@@ -19,4 +19,4 @@ BMagic_FrostRingSpin = { addr = 0x801EF078, type = "func", source = "Frost effec
 BMagic_FrostRingFade = { addr = 0x801EF0FC, type = "func", source = "Frost effect routine: ring fade. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostRingDraw = { addr = 0x801EF14C, type = "func", source = "Draws the effect's six rings of Gouraud triangles in magic094 (Frost)." }
 BMagic_FrostRingSetMatrix = { addr = 0x801EF654, type = "func", source = "Pushes the ring's rotation by its timer as the GTE matrix in magic094 (Frost)." }
-g_BMagicFrostRingTaskHandlers = { addr = 0x801EF988, source = "table BMagic_FrostRingTask dispatches by its mode, step or sub-step index" }
+g_BMagicFrostRingTaskModeHandlers = { addr = 0x801EF988, source = "table BMagic_FrostRingTask dispatches by its mode, step or sub-step index" }

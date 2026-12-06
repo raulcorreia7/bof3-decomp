@@ -235,7 +235,7 @@ MATCH void Menu_StartInit(void) {
 
 /* func_801D1B24 */
 MATCH void Menu_RunStartMain(void) {
-    SYS_DISPATCH_BYTE(g_MenuStartMainStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_MenuStartMainSubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801D1B60 */
@@ -480,7 +480,7 @@ MATCH static void func_801D21F4(void) {
 
 /* func_801D2410 */
 MATCH void Menu_RunStats(void) {
-    SYS_DISPATCH_BYTE(g_MenuStatsStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_MenuStatsSubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801D244C */

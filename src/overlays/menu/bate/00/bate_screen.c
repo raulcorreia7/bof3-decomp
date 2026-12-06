@@ -24,7 +24,7 @@ MATCH void Menu_ResetPanels(void) {
 
 /* func_801D0E38 */
 MATCH void Menu_RunBateStep2(void) {
-    SYS_DISPATCH_BYTE(g_MenuBateStep2StepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_MenuBateStep2SubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801D0E74 */

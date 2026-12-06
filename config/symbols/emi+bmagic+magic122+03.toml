@@ -21,4 +21,4 @@ Effect_CountUpAndEndAt136 = { addr = 0x801EF29C, type = "func", source = "Raises
 BMagic_FlameBreathBeamDrawTextured = { addr = 0x801EF324, type = "func", source = "FlameBreath effect routine: beam draw textured. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FlameBreathBeamDrawGlow = { addr = 0x801EFBA8, type = "func", source = "FlameBreath effect routine: beam draw glow. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801F02CC, source = "Handlers of magic122 (Flame Breath), run by header.mode (byte 0x01)." }
-g_BMagicFlameBreathBeamHandlers = { addr = 0x801F02D0, source = "table BMagic_FlameBreathBeamRun dispatches by its mode, step or sub-step index" }
+g_BMagicFlameBreathBeamStepHandlers = { addr = 0x801F02D0, source = "table BMagic_FlameBreathBeamRun dispatches by its mode, step or sub-step index" }

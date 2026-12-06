@@ -33,12 +33,12 @@ Scene_ModeIdle_801F9720 = { addr = 0x801F9720, type = "func", source = "An empty
 g_Scenario17Handlers = { addr = 0x801F9728, source = "The ScenarioHandlers record of scenario 17: g_ScenarioHandlers[17] points at it." }
 g_SceneEndingStartHandlers = { addr = 0x801F973C, source = "Indexed by the start dispatcher." }
 g_SceneEndingStageHandlers = { addr = 0x801F9748, source = "Indexed by D_80146873." }
-g_SceneEndingPartOneHandlers = { addr = 0x801F9758, source = "Indexed by the scenario state byte." }
-g_SceneEndingPartTwoHandlers = { addr = 0x801F9798, source = "Indexed by the scenario state byte." }
+g_SceneEndingPartOneStepHandlers = { addr = 0x801F9758, source = "Indexed by the scenario state byte." }
+g_SceneEndingPartTwoStepHandlers = { addr = 0x801F9798, source = "Indexed by the scenario state byte." }
 g_SceneStateHandlers = { addr = 0x801F97A4, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801F97D8, source = "scenario actor dispatch table" }
 g_EndingGlyphWidth = { addr = 0x801F97DC, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: advance width per glyph" }
 g_EndingRollText = { addr = 0x801F981C, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: line text table, -1 ends it" }
-g_SceneSaveMenuHandlers = { addr = 0x801F9DBC, source = "table Scene_RunSaveMenu dispatches by its mode, step or sub-step index" }
+g_SceneSaveMenuStepHandlers = { addr = 0x801F9DBC, source = "table Scene_RunSaveMenu dispatches by its mode, step or sub-step index" }
 g_EndingRollLine = { addr = 0x801F9DD0, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: first visible line" }
 g_EndingRollScroll = { addr = 0x801F9DD4, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: pixel offset within the line" }

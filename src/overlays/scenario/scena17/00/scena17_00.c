@@ -64,7 +64,7 @@ MATCH void Scene_ModeIdle_801F78D8(void) {
 
 /* func_801F78E0 */
 MATCH void Scene_EndingRunPartOne(void) {
-    SYS_DISPATCH_BYTE(g_SceneEndingPartOneHandlers, (s8)g_ScenarioState.step);
+    SYS_DISPATCH_BYTE(g_SceneEndingPartOneStepHandlers, (s8)g_ScenarioState.step);
     Scene_EndingDrawTopBar();
 }
 
@@ -289,7 +289,7 @@ MATCH void func_801F7FF0(void) {
 
 /* func_801F8088 */
 MATCH void Scene_EndingRunPartTwo(void) {
-    SYS_DISPATCH_BYTE(g_SceneEndingPartTwoHandlers, (s8)g_ScenarioState.step);
+    SYS_DISPATCH_BYTE(g_SceneEndingPartTwoStepHandlers, (s8)g_ScenarioState.step);
     Scene_EndingDrawTopBar();
 }
 
@@ -791,7 +791,7 @@ MATCH static void Scene_RunSaveMenu(void) {
     SYS_ClearCurrentThread();
     UI_PanelResetTasks();
     while (1) {
-        SYS_DISPATCH_BYTE(g_SceneSaveMenuHandlers, g_GameEntrySubstate);
+        SYS_DISPATCH_BYTE(g_SceneSaveMenuStepHandlers, g_GameEntrySubstate);
         SYS_ThreadWait(1);
     }
 }

@@ -19,4 +19,4 @@ BMagic_HypnotizeChildHold = { addr = 0x801EF0E0, type = "func", source = "Hypnot
 BMagic_HypnotizeChildEnd = { addr = 0x801EF130, type = "func", source = "Hypnotize effect routine: child end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_HypnotizeDrawRays = { addr = 0x801EF2D4, type = "func", source = "Hypnotize effect routine: draw rays. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_HypnotizeDrawQuads = { addr = 0x801EF6C0, type = "func", source = "Hypnotize effect routine: draw quads. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicHypnotizeChildHandlers = { addr = 0x801EFC9C, source = "table BMagic_HypnotizeChild dispatches by its mode, step or sub-step index" }
+g_BMagicHypnotizeChildModeHandlers = { addr = 0x801EFC9C, source = "table BMagic_HypnotizeChild dispatches by its mode, step or sub-step index" }

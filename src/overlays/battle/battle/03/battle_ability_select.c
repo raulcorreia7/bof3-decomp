@@ -254,7 +254,7 @@ MATCH void Battle_TurnItemStart(void) {
 
 /* func_801D3C88 */
 MATCH void Battle_RunTurnEffect(void) {
-    g_BattleTurnEffectStepHandlers[g_Battle.phase.sub_step]();
+    g_BattleTurnEffectSubStepHandlers[g_Battle.phase.sub_step]();
 }
 
 /* resets the action step of every queued battler and every overlay

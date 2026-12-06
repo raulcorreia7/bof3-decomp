@@ -6,7 +6,7 @@
 
 /* func_801D39BC */
 MATCH void Menu_RunInn(void) {
-    SYS_DISPATCH_BYTE(g_InnStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_InnSubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801D39F8 */

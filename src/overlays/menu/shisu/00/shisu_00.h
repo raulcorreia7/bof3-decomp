@@ -53,11 +53,11 @@ extern char          g_SaveCardPortLabelSecond[];
 /* D_801D96DC */
 extern Callback      g_ShisuStepHandlers[SHISU_STEP_COUNT];
 /* D_801D96F0 */
-extern Callback      g_ShisuStep1StepHandlers[SHISU_STEP1_COUNT];
+extern Callback      g_ShisuStep1SubStepHandlers[SHISU_STEP1_COUNT];
 /* D_801D96F8 */
-extern Callback      g_ShisuStep3StepHandlers[SHISU_STEP3_COUNT];
+extern Callback      g_ShisuStep3SubStepHandlers[SHISU_STEP3_COUNT];
 /* D_801D9700 */
-extern Callback      g_ShisuStep2StepHandlers[SHISU_STEP2_COUNT];
+extern Callback      g_ShisuStep2SubStepHandlers[SHISU_STEP2_COUNT];
 /* D_801D970C */
 extern Callback      g_ShisuStep2Sub2StepHandlers[SHISU_STEP2_SUB2_COUNT];
 /* D_801D9720 */

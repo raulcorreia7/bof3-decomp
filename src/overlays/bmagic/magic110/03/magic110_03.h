@@ -10,7 +10,7 @@ extern s16           D_1F800004;
 extern StepHandlers6 D_801EEC04;
 
 /* D_801F0478 */
-extern Callback g_BMagicRagnarokSpriteChildHandlers[];
+extern Callback g_BMagicRagnarokSpriteChildStepHandlers[];
 extern Callback D_801F049C[];
 
 /* Six points. */

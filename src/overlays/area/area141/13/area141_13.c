@@ -4,7 +4,7 @@
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2CE8 */
 MATCH static void Area_RyuDreamTilesRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaRyuDreamTilesHandlers, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaRyuDreamTilesStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F2D2C */

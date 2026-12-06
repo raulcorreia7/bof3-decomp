@@ -59,7 +59,7 @@ MATCH static void Battle_EffectWaitPending(void) {
 
 /* func_800A8540 */
 MATCH void Battle_UpdateJumpAttack(void) {
-    g_BattleJumpAttackStepHandlers[SELF(PartyMember)->header.mode]();
+    g_BattleJumpAttackModeHandlers[SELF(PartyMember)->header.mode]();
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
     }
@@ -250,7 +250,7 @@ MATCH void func_800A8D3C(void) {
 
 /* func_800A8D80 */
 MATCH void Battle_UpdateAfterimage(void) {
-    g_BattleUpdateAfterimageHandlers[SELF(PartyMember)->header.mode]();
+    g_BattleUpdateAfterimageModeHandlers[SELF(PartyMember)->header.mode]();
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
     }
@@ -277,11 +277,11 @@ MATCH static void Battle_AfterimageStart(void) {
     Script_AnimStepOnce();
 }
 
-Callback  g_BattleJumpAttackStepHandlers[7]   = {Battle_JumpAttackTakeOff,     Battle_JumpAttackWaitTakeOff, Battle_JumpAttackAscend, Battle_JumpAttackStrike,
-                                                 Battle_JumpAttackReturnStart, Battle_JumpAttackReturnArc,   Battle_JumpAttackEnd};
-Callback  D_800B50CC[2]                       = {func_800A8CC8, func_800A8D3C};
-Callback  g_BattleUpdateAfterimageHandlers[2] = {Battle_AfterimageStart, Effect_ShakeScreen};
-static u8 s_gap_800B50DC[44]                  = {
+Callback  g_BattleJumpAttackModeHandlers[7]       = {Battle_JumpAttackTakeOff,     Battle_JumpAttackWaitTakeOff, Battle_JumpAttackAscend, Battle_JumpAttackStrike,
+                                                     Battle_JumpAttackReturnStart, Battle_JumpAttackReturnArc,   Battle_JumpAttackEnd};
+Callback  D_800B50CC[2]                           = {func_800A8CC8, func_800A8D3C};
+Callback  g_BattleUpdateAfterimageModeHandlers[2] = {Battle_AfterimageStart, Effect_ShakeScreen};
+static u8 s_gap_800B50DC[44]                      = {
     0x01, 0x02, 0x04, 0x08, 0x0C, 0x10, 0x18, 0x30, 0x01, 0x02, 0x03, 0x06, 0x08, 0x0C, 0x12, 0x24, 0x02, 0x02, 0x00, 0x02, 0x00, 0x02,
     0x00, 0x02, 0x02, 0x02, 0x02, 0x02, 0x00, 0x02, 0x03, 0x02, 0x01, 0x02, 0x01, 0x02, 0x01, 0x02, 0x03, 0x02, 0x03, 0x02, 0x01, 0x02,
 };

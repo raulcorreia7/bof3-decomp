@@ -31,6 +31,10 @@ that folder's tags fails (``Camera_Update`` in ``field/camera`` passes, ``Party_
 ``<file><TAB><name>``; the list only shrinks, like the address list. A moved file keeps its entry
 through the rename.
 
+A change that names a ``func_<ADDR>`` keeps ``/* func_<ADDR> */`` above the named definition and each
+declaration in the files it renames, and gives the address a row in its ``config/symbols/<image>.toml``;
+``tools/symbol.py rename`` does both.
+
 Usage: python3 tools/check_names.py [--write]    (--write rewrites both baselines from the tree)
 """
 
@@ -627,12 +631,79 @@ def _report_new_offsets(ref: str) -> bool:
     return bad
 
 
+ADDRESS_DECL = re.compile(
+    r"^(?:MATCH\s+|NON_MATCHING\s+)?[A-Za-z_][\w\s*]*?\bfunc_([0-9A-F]{8})\s*\("
+)
+
+
+def renamed_addresses(ref: str) -> list[tuple[str, str, str, bool]]:
+    """(path, address name, new name, is a definition) for each line a change renames in place.
+
+    A definition or declaration line that loses ``func_<ADDR>`` and gains the same line under another
+    name in the same file is a rename; a line that only goes away is not.
+    """
+    moved = {old: new for new, old in renamed_from(ref).items()}
+    diff = git("diff", "-U0", f"{ref}...HEAD", "--", *ROOTS, check=False)
+    hunks: list[tuple[str, list[str], list[str]]] = []
+    path = ""
+    for row in diff.splitlines():
+        if row.startswith("--- a/"):
+            path = moved.get(row[6:], row[6:])
+        elif row.startswith("+++ b/"):
+            path = row[6:]
+        elif row.startswith("@@"):
+            hunks.append((path, [], []))
+        elif (
+            hunks
+            and row.startswith("-")
+            and not row.startswith("---")
+            and ADDRESS_DECL.match(row[1:])
+        ):
+            hunks[-1][1].append(" ".join(row[1:].split()))
+        elif hunks and row.startswith("+") and not row.startswith("+++"):
+            hunks[-1][2].append(" ".join(row[1:].split()))
+    found = []
+    for path, removed, added in hunks:
+        for line in removed:
+            old = "func_" + ADDRESS_DECL.match(line).group(1)
+            shape = re.compile(re.escape(line).replace(old, r"([A-Za-z_]\w*)", 1))
+            for i, new in enumerate(added):
+                match = shape.fullmatch(new)
+                if match and match.group(1) != old:
+                    found.append(
+                        (path, old, match.group(1), not line.rstrip().endswith(";"))
+                    )
+                    del added[i]
+                    break
+    return found
+
+
+def lost_breadcrumbs(ref: str) -> list[str]:
+    """Messages for each renamed address name whose comment or symbol row a change dropped."""
+    messages = []
+    renamed = renamed_addresses(ref)
+    tables = read_symbols(Path()) if renamed else {}
+    rows = {
+        key for table in tables.values() if isinstance(table, dict) for key in table
+    }
+    for path, old, new, definition in renamed:
+        if not re.search(rf"/\*\s*{old}\s*\*/", worktree_text(path)):
+            messages.append(
+                f"{path}: {new} lost its address comment; keep /* {old} */ above it"
+            )
+        if definition and new not in rows:
+            messages.append(
+                f"{path}: {new} has no row in config/symbols/<image>.toml; tools/symbol.py rename writes it"
+            )
+    return messages
+
+
 def check_diff(ref: str) -> int:
     """Check the names a change adds against ``ref``."""
     bad = _report_new_names(ref)
     bad = _report_new_offsets(ref) or bad
     bad = check_tags() or bad
-    for message in stale_rows(layout_images(ref)):
+    for message in stale_rows(layout_images(ref)) + lost_breadcrumbs(ref):
         print(message, file=sys.stderr)
         bad = True
     if bad:

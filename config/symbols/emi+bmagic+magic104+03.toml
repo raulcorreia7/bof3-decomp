@@ -23,5 +23,5 @@ BMagic_SiroccoBurst = { addr = 0x801F020C, type = "func", source = "Sirocco effe
 BMagic_SiroccoBurstDelay = { addr = 0x801F02F4, type = "func", source = "Sirocco effect routine: burst delay. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SiroccoDrawSphere = { addr = 0x801F03C4, type = "func", source = "Sirocco effect routine: draw sphere. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801F08E8, source = "Handlers of magic104 (Sirocco), run by header.mode (byte 0x01)." }
-g_BMagicSiroccoWhirlHandlers = { addr = 0x801F08F0, source = "table BMagic_SiroccoWhirl dispatches by its mode, step or sub-step index" }
-g_BMagicSiroccoBurstHandlers = { addr = 0x801F0900, source = "table BMagic_SiroccoBurst dispatches by its mode, step or sub-step index" }
+g_BMagicSiroccoWhirlStepHandlers = { addr = 0x801F08F0, source = "table BMagic_SiroccoWhirl dispatches by its mode, step or sub-step index" }
+g_BMagicSiroccoBurstStepHandlers = { addr = 0x801F0900, source = "table BMagic_SiroccoBurst dispatches by its mode, step or sub-step index" }

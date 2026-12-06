@@ -103,7 +103,6 @@ rules:  # each exists because breaking it cost the project before
   - A rename never edits a splat row; while engine functions are splat rows, a naming lane moves no file between folders.
   - Fast-forward a clean decomp checkout after landing. Update the parent pin at consolidation.
   - Target maps (splat rows other than a jump table's own .rodata row, symbol boundaries) and compiler config change only with an owner decision.
-  - Commits and PR bodies follow the repo template (What, Why, Checks); no model or tool names, no Co-authored-by.
   - Stop a process only by its PID; write logs with >| (noclobber).
   - Push every gated commit at once; one bounded wait per PR; no interim status reports.
 

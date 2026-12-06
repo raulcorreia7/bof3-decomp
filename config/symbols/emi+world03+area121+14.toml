@@ -60,4 +60,4 @@ g_AreaStepHandlers = { addr = 0x801F67E0, source = "table of Area_RunStep" }
 g_AreaSubStepHandlers = { addr = 0x801F67F0, source = "table of Area_RunSubStep" }
 g_FlockVelocity = { addr = 0x801F687C, source = "Velocity per facing of the world map flock (x, y), read by Actor_StartFlying." }
 g_FlockScript = { addr = 0x801F688C, source = "Script and script slot per facing of the world map flock, two bytes each; read by Actor_StartFlying." }
-g_AreaStepGaugeHandlers = { addr = 0x801F689C, source = "table Area_RunStepGauge dispatches by its mode, step or sub-step index" }
+g_AreaStepGaugeStepHandlers = { addr = 0x801F689C, source = "table Area_RunStepGauge dispatches by its mode, step or sub-step index" }

@@ -14,7 +14,7 @@ MATCH static void Battle_DispatchVictoryStep(void) {
 
 /* func_801EEC94 */
 MATCH void Battle_DispatchVictoryExp(void) {
-    g_BattleVictoryExpStepHandlers[g_Battle.ui_mode]();
+    g_BattleVictoryExpModeHandlers[g_Battle.ui_mode]();
 }
 
 /* func_801EECD0 */
@@ -106,7 +106,7 @@ MATCH static void Battle_WaitVictoryLoad(void) {
 
 /* func_801EF018 */
 MATCH void Battle_DispatchVictoryLevelUp(void) {
-    g_BattleVictoryLevelUpStepHandlers[g_Battle.ui_mode]();
+    g_BattleVictoryLevelUpModeHandlers[g_Battle.ui_mode]();
 }
 
 /* Steps g_Battle.selection over the party members, asking Battle_GetLevelUpGain about each member's id. On
@@ -184,7 +184,7 @@ MATCH static void Battle_OpenLevelUpPanel(void) {
 
 /* func_801EF30C */
 MATCH void Battle_DispatchVictoryRewards(void) {
-    g_BattleVictoryRewardsStepHandlers[g_Battle.ui_mode]();
+    g_BattleVictoryRewardsModeHandlers[g_Battle.ui_mode]();
 }
 
 /* Ends the battle on the victory screen: applies each member's level-ups, pays out the reward zenny
@@ -312,6 +312,6 @@ MATCH static void Battle_GrantQueuedItems(void) {
 }
 
 Callback g_BattleVictoryStepHandlers[3]        = {Battle_DispatchVictoryExp, Battle_DispatchVictoryLevelUp, Battle_DispatchVictoryRewards};
-Callback g_BattleVictoryExpStepHandlers[5]     = {Battle_VictoryExpSplit, Battle_VictoryExpPanel, Battle_AdvanceUIModeOnPress, Battle_VictoryExpGive, Battle_WaitVictoryLoad};
-Callback g_BattleVictoryLevelUpStepHandlers[2] = {Battle_NextLevelUpMember, Battle_OpenLevelUpPanel};
-Callback g_BattleVictoryRewardsStepHandlers[4] = {Battle_EndVictoryScreen, Battle_VictoryRewardsWait, Battle_PayRewardZenny, Battle_GrantQueuedItems};
+Callback g_BattleVictoryExpModeHandlers[5]     = {Battle_VictoryExpSplit, Battle_VictoryExpPanel, Battle_AdvanceUIModeOnPress, Battle_VictoryExpGive, Battle_WaitVictoryLoad};
+Callback g_BattleVictoryLevelUpModeHandlers[2] = {Battle_NextLevelUpMember, Battle_OpenLevelUpPanel};
+Callback g_BattleVictoryRewardsModeHandlers[4] = {Battle_EndVictoryScreen, Battle_VictoryRewardsWait, Battle_PayRewardZenny, Battle_GrantQueuedItems};

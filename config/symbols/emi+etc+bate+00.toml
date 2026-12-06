@@ -24,7 +24,7 @@ g_SaveCardPortLabelSecond = { addr = 0x801D0D98, source = "Label of memory card 
 Menu_RunBateStep = { addr = 0x801D0D9C, type = "func", source = "dispatches g_MenuBateStepHandlers" }
 Menu_BateStep0 = { addr = 0x801D0DD8, type = "func", source = "Step 0 of g_MenuBateStepHandlers, referenced nowhere else; its role is the index" }
 Menu_ResetPanels = { addr = 0x801D0E04, type = "func", source = "resets menu panel tasks and advances the game entry substate" }
-Menu_RunBateStep2 = { addr = 0x801D0E38, type = "func", source = "step 2 of g_MenuBateStepHandlers: runs the g_MenuBateStep2StepHandlers step the sub-step byte selects" }
+Menu_RunBateStep2 = { addr = 0x801D0E38, type = "func", source = "step 2 of g_MenuBateStepHandlers: runs the g_MenuBateStep2SubStepHandlers step the sub-step byte selects" }
 Menu_RunBateStep2Sub0 = { addr = 0x801D0E74, type = "func", source = "dispatches g_MenuBateStep2Sub0StepHandlers" }
 Menu_StartFadeIn = { addr = 0x801D0EB0, type = "func", source = "sets fast fade-in mode and advances the menu step state" }
 Menu_RunBateStep2Sub1 = { addr = 0x801D0FF8, type = "func", source = "dispatches g_MenuBateStep2Sub1StepHandlers" }
@@ -79,7 +79,7 @@ Menu_DrawEquipChoiceWindow = { addr = 0x801D7AD0, type = "func", source = "Draws
 SAVE_DrawSlotRow = { addr = 0x801D8208, type = "func", source = "Draws one save slot row: the window, the party icons, the name, the level, the play time and the experience line; a NULL row draws only the window." }
 SAVE_DrawPortTabs = { addr = 0x801D8508, type = "func", source = "Draws the memory card port panel: the title, the two port tabs and the cursor at the selected port." }
 g_MenuBateStepHandlers = { addr = 0x801D86E0, source = "the bate overlay step handlers, indexed by the menu step byte" }
-g_MenuBateStep2StepHandlers = { addr = 0x801D8700, source = "3 sub-step handlers of step 2 of the Bate menu, called by func_801D0E38 (the step 2 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
+g_MenuBateStep2SubStepHandlers = { addr = 0x801D8700, source = "3 sub-step handlers of step 2 of the Bate menu, called by func_801D0E38 (the step 2 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_MenuBateStep2Sub0StepHandlers = { addr = 0x801D870C, source = "3 handlers of sub-step 0 of step 2 of the Bate menu, called by func_801D0E74 (the sub-step 0 handler of step 2) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_MenuBateStep2Sub1StepHandlers = { addr = 0x801D8718, source = "2 handlers of sub-step 1 of step 2 of the Bate menu, called by func_801D0FF8 (the sub-step 1 handler of step 2) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_MenuBateStep2Sub2StepHandlers = { addr = 0x801D8720, source = "2 handlers of sub-step 2 of step 2 of the Bate menu, called by func_801D153C (the sub-step 2 handler of step 2) and indexed by the menu sub-sub-step byte g_MenuStep.state" }

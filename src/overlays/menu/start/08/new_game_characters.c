@@ -171,19 +171,19 @@ static u8 s_gap_801EBA44[2320] = {
 };
 u8 s_CampMenuPanelIds[8] = {0x02, 0x01, 0x00, 0x0A, 0x08, 0x13, 0x09, 0x00};
 Callback g_MenuStartStepHandlers[MENU_START_STEP_COUNT] = {Menu_StartInit, Menu_RunStartMain, Menu_RunItems, Menu_RunSkills, Menu_RunEquip, Menu_RunPartyScreen, Menu_RunStats, Menu_RunConfig, Menu_StartStep8};
-Callback g_MenuStartMainStepHandlers[3] = {Menu_StartChooseCampIcon, Menu_StartEnterCommand, func_801D1FB4};
+Callback g_MenuStartMainSubStepHandlers[3] = {Menu_StartChooseCampIcon, Menu_StartEnterCommand, func_801D1FB4};
 static u8 s_gap_801EC38C[8] = {
     0x09, 0x0B, 0x0A, 0x0C, 0x08, 0x0D, 0x0E, 0x00,
 };
-Callback g_MenuStatsStepHandlers[MENU_START_STEP6_COUNT] = {Menu_StatsOpen, Menu_StatsOpenWait, Menu_StatsChooseMember, Menu_StatsShowMember, Menu_StatsClose};
-Callback g_MenuItemsStepHandlers[MENU_START_STEP2_COUNT] = {Menu_ItemsOpen, Menu_ItemsOpenWait, Menu_ItemsChooseCommand, Menu_ItemsChooseItem, Menu_ItemsClose, Menu_RunItemsSort, Menu_ItemsConfirmDiscard, Menu_ItemsChooseTarget, Menu_ItemsIdle, Menu_ItemsBrowseVital, Menu_ItemsWaitUse};
+Callback g_MenuStatsSubStepHandlers[MENU_START_STEP6_COUNT] = {Menu_StatsOpen, Menu_StatsOpenWait, Menu_StatsChooseMember, Menu_StatsShowMember, Menu_StatsClose};
+Callback g_MenuItemsSubStepHandlers[MENU_START_STEP2_COUNT] = {Menu_ItemsOpen, Menu_ItemsOpenWait, Menu_ItemsChooseCommand, Menu_ItemsChooseItem, Menu_ItemsClose, Menu_RunItemsSort, Menu_ItemsConfirmDiscard, Menu_ItemsChooseTarget, Menu_ItemsIdle, Menu_ItemsBrowseVital, Menu_ItemsWaitUse};
 Callback g_MenuItemsSortStepHandlers[3] = {func_801D3884, func_801D3A98, func_801D3D00};
 static u8 s_gap_801EC3E0[32] = {
     0x03, 0x00, 0x01, 0x02, 0x00, 0x00, 0x02, 0x00, 0x03, 0x00, 0x00, 0x00, 0x03, 0x00, 0x04, 0x05,
     0x00, 0x00, 0x02, 0x00, 0x05, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 Callback g_MenuItemSortStepHandlers[7] = {Menu_ItemSortPack, Menu_ItemSortAllTargetsFirst, Menu_ItemSortSelectableFirst, Menu_ItemSortWeaponsByPower, Menu_ItemSortArmorsByPower, Menu_ItemSortAccessoriesByIcon, Menu_ItemSortEquippableFirst};
-Callback g_MenuEquipStepHandlers[9] = {Menu_EquipOpen, Menu_EquipOpenWait, Menu_EquipChooseCommand, Menu_StartChooseMember, func_801D59C4, func_801D5A28, func_801D5E90, func_801D62AC, func_801D639C};
+Callback g_MenuEquipSubStepHandlers[9] = {Menu_EquipOpen, Menu_EquipOpenWait, Menu_EquipChooseCommand, Menu_StartChooseMember, func_801D59C4, func_801D5A28, func_801D5E90, func_801D62AC, func_801D639C};
 static u8 s_gap_801EC440[24] = {
     0x22, 0x00, 0x23, 0x00, 0x29, 0x00, 0x2A, 0x00, 0x24, 0x00, 0x25, 0x00, 0x2B, 0x00, 0x1E, 0x00,
     0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00,
@@ -206,19 +206,19 @@ static u8 s_gap_801EC4D0[72] = {
     0x11, 0x00, 0xAA, 0x00, 0x00, 0x00, 0x00, 0x00, 0x9A, 0x00, 0xAA, 0x00, 0x01, 0x00, 0x00, 0x00,
     0xE5, 0x00, 0xAA, 0x00, 0x01, 0x00, 0x00, 0x00,
 };
-Callback g_MenuPartyStepHandlers[MENU_PARTY_STEP_COUNT] = {Menu_OpenPartyScreen, Menu_ChoosePartyCommand, Menu_RunFormation, Menu_RunPartyChange, Menu_ClosePartyScreen, Menu_OpenFormationScreen};
+Callback g_MenuPartySubStepHandlers[MENU_PARTY_STEP_COUNT] = {Menu_OpenPartyScreen, Menu_ChoosePartyCommand, Menu_RunFormation, Menu_RunPartyChange, Menu_ClosePartyScreen, Menu_OpenFormationScreen};
 Callback g_MenuFormationStepHandlers[MENU_FORMATION_STEP_COUNT] = {Menu_FormationOpen, Menu_UpdateFormation, Menu_FormationClose};
-Callback g_MenuPartyChangeHandlers[3] = {func_801DA35C, Menu_UpdatePartyChange, func_801DA8E0};
+Callback g_MenuPartyChangeStepHandlers[3] = {func_801DA35C, Menu_UpdatePartyChange, func_801DA8E0};
 static u8 s_gap_801EC548[48] = {
     0x11, 0x00, 0x3E, 0x00, 0x01, 0x00, 0x00, 0x00, 0x9D, 0x00, 0x41, 0x00, 0x03, 0x00, 0x00, 0x00,
     0x11, 0x00, 0x74, 0x00, 0x01, 0x00, 0x00, 0x00, 0x9D, 0x00, 0x75, 0x00, 0x03, 0x00, 0x00, 0x00,
     0x11, 0x00, 0xAA, 0x00, 0x01, 0x00, 0x00, 0x00, 0x9D, 0x00, 0xA9, 0x00, 0x03, 0x00, 0x00, 0x00,
 };
-Callback g_MenuStartStep8Handlers[4] = {Menu_DoNothing, Menu_DoNothing_801DB594, Menu_DoNothing_801DB59C, Menu_DoNothing_801DB5A4};
+Callback g_MenuStartStep8SubStepHandlers[4] = {Menu_DoNothing, Menu_DoNothing_801DB594, Menu_DoNothing_801DB59C, Menu_DoNothing_801DB5A4};
 static u8 s_gap_801EC588[4] = {
     0x0A, 0x0B, 0x00, 0x00,
 };
-Callback g_MenuConfigScreenStepHandlers[3] = {func_801DB5E8, func_801DB65C, func_801DB67C};
+Callback g_MenuConfigScreenSubStepHandlers[3] = {func_801DB5E8, func_801DB65C, func_801DB67C};
 SpriteRunPart g_MenuCharacterFrameSprites[47] = {
     {0, 0, 0}, {0, 2, 2}, {3, 0, 1}, {3, 2, 3},
     {3, 5, 4}, {4, 0, 1}, {4, 2, 3}, {4, 5, 4},

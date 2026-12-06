@@ -18,14 +18,14 @@ g_SaveCardPortLabelFirst = { addr = 0x801D0D78, source = "Label of memory card p
 g_SaveCardPortLabelSecond = { addr = 0x801D0D7C, source = "Label of memory card port 2 in the port tabs." }
 Menu_RunShisuStep = { addr = 0x801D0D80, type = "func", source = "dispatches g_ShisuStepHandlers by g_MenuStep.step" }
 Shisu_Begin = { addr = 0x801D0DBC, type = "func", source = "counts the ingredients and clears the dish state" }
-Menu_RunShisuStep1 = { addr = 0x801D0E4C, type = "func", source = "dispatches g_ShisuStep1StepHandlers" }
+Menu_RunShisuStep1 = { addr = 0x801D0E4C, type = "func", source = "dispatches g_ShisuStep1SubStepHandlers" }
 Shisu_FadeInStart = { addr = 0x801D0E88, type = "func", source = "sets fast fade in and opens the panels" }
 Shisu_FadeInWait = { addr = 0x801D0EC4, type = "func", source = "draws the window clut until the fade thread ends" }
-Menu_RunShisuStep3 = { addr = 0x801D0F24, type = "func", source = "dispatches g_ShisuStep3StepHandlers" }
+Menu_RunShisuStep3 = { addr = 0x801D0F24, type = "func", source = "dispatches g_ShisuStep3SubStepHandlers" }
 Shisu_FadeOutStart = { addr = 0x801D0F60, type = "func", source = "sets fast fade out and closes the panels" }
 Shisu_FadeOutWait = { addr = 0x801D0FAC, type = "func", source = "clears the panels when the fade thread ends" }
 Shisu_End = { addr = 0x801D1018, type = "func", source = "removes the used ingredients and scores the dish" }
-Menu_RunShisuStep2 = { addr = 0x801D11A4, type = "func", source = "dispatches g_ShisuStep2StepHandlers" }
+Menu_RunShisuStep2 = { addr = 0x801D11A4, type = "func", source = "dispatches g_ShisuStep2SubStepHandlers" }
 Shisu_RunCommandMenu = { addr = 0x801D11F4, type = "func", source = "toggles the command with left or right and confirms" }
 Shisu_RunIngredientMenu = { addr = 0x801D14C0, type = "func", source = "moves the ingredient cursor with up and down" }
 Menu_RunShisuStep2Sub2 = { addr = 0x801D1898, type = "func", source = "dispatches g_ShisuStep2Sub2StepHandlers" }
@@ -99,9 +99,9 @@ SAVE_DrawSlotRow = { addr = 0x801D91B0, type = "func", source = "Draws one save 
 SAVE_DrawPortTabs = { addr = 0x801D94B0, type = "func", source = "Draws the memory card port panel: the title, the two port tabs and the cursor at the selected port." }
 g_ShisuScales = { addr = 0x801D9688, source = "Scale per amount (ONE = 0x1000): the base model's scale by shaly seeds used less rounds (1-20), the topping's by g_ShisuIngredients.topping_size (9-16)." }
 g_ShisuStepHandlers = { addr = 0x801D96DC, source = "the shisu overlay step handlers, indexed by the menu step byte" }
-g_ShisuStep1StepHandlers = { addr = 0x801D96F0, source = "2 sub-step handlers of step 1 of the shisu screen, called by func_801D0E4C (the step 1 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
-g_ShisuStep3StepHandlers = { addr = 0x801D96F8, source = "2 sub-step handlers of step 3 of the shisu screen, called by func_801D0F24 (the step 3 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
-g_ShisuStep2StepHandlers = { addr = 0x801D9700, source = "3 sub-step handlers of step 2 of the shisu screen, called by func_801D11A4 (the step 2 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
+g_ShisuStep1SubStepHandlers = { addr = 0x801D96F0, source = "2 sub-step handlers of step 1 of the shisu screen, called by func_801D0E4C (the step 1 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
+g_ShisuStep3SubStepHandlers = { addr = 0x801D96F8, source = "2 sub-step handlers of step 3 of the shisu screen, called by func_801D0F24 (the step 3 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
+g_ShisuStep2SubStepHandlers = { addr = 0x801D9700, source = "3 sub-step handlers of step 2 of the shisu screen, called by func_801D11A4 (the step 2 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_ShisuStep2Sub2StepHandlers = { addr = 0x801D970C, source = "5 handlers of sub-step 2 of step 2 of the shisu screen, called by func_801D1898 (the sub-step 2 handler of step 2) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_ShisuBaseModeHandlers = { addr = 0x801D9720, source = "dispatched by D_801DA048 header mode in Shisu_RunBase" }
 g_ShisuToppingModeHandlers = { addr = 0x801D9734, source = "dispatched by D_801DA0C0 header mode in Shisu_RunTopping" }

@@ -80,7 +80,7 @@ MATCH void Master_GreetingEnd(void) {
 
 /* func_801D278C */
 MATCH void Master_RunOffer(void) {
-    SYS_DISPATCH_BYTE(g_MasterOfferStepHandlers, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE(g_MasterOfferSubStepHandlers, g_MenuMasterSubStep);
 }
 
 /* Panel-lock flag owned by the main executable. */
@@ -169,7 +169,7 @@ MATCH void Master_StartFarewell(void) {
 
 /* func_801D2BE8 */
 MATCH void Master_RunEnroll(void) {
-    SYS_DISPATCH_BYTE(g_MasterEnrollStepHandlers, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE(g_MasterEnrollSubStepHandlers, g_MenuMasterSubStep);
 }
 
 /* func_801D2C24 */
@@ -259,7 +259,7 @@ MATCH void Master_WaitEnrollMessage(void) {
 
 /* func_801D32D4 */
 MATCH void Master_RunQuit(void) {
-    SYS_DISPATCH_BYTE(g_MasterQuitStepHandlers, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE(g_MasterQuitSubStepHandlers, g_MenuMasterSubStep);
 }
 
 /* func_801D3310 */
@@ -345,7 +345,7 @@ MATCH void Master_WaitQuitMessage(void) {
 
 /* func_801D3924 */
 MATCH void Master_RunLesson(void) {
-    SYS_DISPATCH_BYTE(g_MasterLessonStepHandlers, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE(g_MasterLessonSubStepHandlers, g_MenuMasterSubStep);
 }
 
 /* Panel-lock flag owned by the main executable. */
@@ -654,19 +654,19 @@ Callback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT] = {
     Master_GreetingEnd,
 };
 
-Callback g_MasterOfferStepHandlers[SISYOU_SUB2_HANDLER_COUNT] = {
+Callback g_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT] = {
     Master_StartOffer, Master_WaitOfferReply, Master_TestAllEnrolled, Master_WaitAllEnrolledReply, Master_TestPupils, Master_StartFarewell,
 };
 
-Callback g_MasterEnrollStepHandlers[SISYOU_SUB3_HANDLER_COUNT] = {
+Callback g_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT] = {
     Master_PartyListOpen, Master_PartyListSlideIn, Master_PickApprentice, Master_ConfirmEnroll, func_801D12FC, Master_Enroll, Master_WaitEnrollReply, Master_NextEnroll, Master_WaitEnrollMessage,
 };
 
-Callback g_MasterQuitStepHandlers[SISYOU_SUB4_HANDLER_COUNT] = {
+Callback g_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT] = {
     Master_PartyListOpen, Master_PartyListSlideIn, Master_PickQuitter, Master_ConfirmQuit, func_801D12FC, Master_Quit, Master_WaitQuitReply, Master_NextQuit, Master_WaitQuitMessage,
 };
 
-Callback g_MasterLessonStepHandlers[SISYOU_SUB5_HANDLER_COUNT] = {
+Callback g_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT] = {
     Master_LessonStart,
     Master_LessonGrant,
     Master_LessonNext,

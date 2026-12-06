@@ -15,4 +15,4 @@ Each page owns one part of the project.
 | [reproduce](reproduce.md)       | `bof3` commands that reproduce the facts of each wiki page                      |
 
 The root files: [README](../README.md), [CONTRIBUTING](../CONTRIBUTING.md), and
-[AGENTS](../AGENTS.md) with the [`decomp` skill](../.agents/skills/decomp/SKILL.md) for coding agents.
+[AGENTS](../AGENTS.md) for coding agents.

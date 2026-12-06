@@ -11,7 +11,7 @@ extern s32 D_1F800004;
 extern StepHandlers4 g_BMagicSnapStepHandlers;
 
 /* D_801F03C0 */
-extern Callback     g_BMagicSnapWaveHandlers[];
+extern Callback     g_BMagicSnapWaveStepHandlers[];
 extern u8           D_801F03D4[];
 extern Callback     D_801F03DC[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */

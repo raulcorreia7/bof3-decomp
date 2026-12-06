@@ -14,7 +14,7 @@ the closest draft under `NON_MATCHING` and record the attempt
 ([match](../.agents/skills/decomp/references/match.md)).
 
 An `EXACT` draft still needs `check-<image>`, a name from evidence and the shared-body
-treatment ([shared bodies](../.agents/skills/decomp/references/refactor.md#shared-bodies)).
+treatment ([shared bodies](conventions.md#shared-bodies)).
 
 ## Order of work
 

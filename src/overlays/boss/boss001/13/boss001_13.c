@@ -93,7 +93,7 @@ MATCH static void Boss_EndDefeat(void) {
 
 /* func_800C1CA0 */
 MATCH static void Boss_RunStep3(void) {
-    SYS_DISPATCH_TASK(g_BossStep3Handlers, step, g_Self);
+    SYS_DISPATCH_TASK(g_BossStep3StepHandlers, step, g_Self);
 }
 
 MATCH void func_800C1CE4(void) {
@@ -249,5 +249,5 @@ Callback D_800C221C[12] = {Boss_InitEnemyScript2, Battle_EnemyDoNothing, Battle_
 
 Callback g_BossStep2Handlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyRunDamage, Battle_EnemyEnterStep1, Battle_EnemyRunRecoil, Boss_EndDefeat, Battle_EnemyRunHPChange};
 
-Callback g_BossStep3Handlers[3]           = {func_800C1CE4, func_800C1D24, func_800C1DE0};
+Callback g_BossStep3StepHandlers[3]       = {func_800C1CE4, func_800C1D24, func_800C1DE0};
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing_800C1E38, Boss_DoNothing_800C1E40, Boss_DoNothing_800C1E48};

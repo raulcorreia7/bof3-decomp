@@ -3,7 +3,7 @@
 
 /* func_801EFD7C */
 MATCH static void BMagic_SuddenDeathOrbitRun(void) {
-    SYS_DISPATCH_BYTE(g_BMagicSuddenDeathOrbitHandlers, g_BMagicOrbit->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicSuddenDeathOrbitStepHandlers, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();
         BMagic_SuddenDeathMoteDraw();
@@ -109,6 +109,7 @@ MATCH void func_801F03B0(void) {
     g_BMagicOrbit->unk_04       = 0;
 }
 
-Callback g_BMagicSuddenDeathOrbitHandlers[5] = {BMagic_SuddenDeathOrbitStart, BMagic_SuddenDeathOrbitBrighten, BMagic_SuddenDeathOrbitCircle, BMagic_SuddenDeathOrbitSpin, BMagic_SuddenDeathOrbitFade};
+Callback g_BMagicSuddenDeathOrbitStepHandlers[5] = {BMagic_SuddenDeathOrbitStart, BMagic_SuddenDeathOrbitBrighten, BMagic_SuddenDeathOrbitCircle, BMagic_SuddenDeathOrbitSpin,
+                                                    BMagic_SuddenDeathOrbitFade};
 
 u8 D_801F0454[4] = {0x00, 0x00, 0x00, 0x00};

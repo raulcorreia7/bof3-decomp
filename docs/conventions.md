@@ -720,7 +720,7 @@ where every use is measured identical; never `if (1) { }` or bare braces.
   functions, never one macro with switches.
 - A parameter with the same value at every site is folded into the body.
 
-Which form a twin group takes: [shared bodies](../.agents/skills/decomp/references/refactor.md#shared-bodies).
+Which form a twin group takes: [shared bodies](#shared-bodies).
 
 **Do**
 

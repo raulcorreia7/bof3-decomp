@@ -26,4 +26,4 @@ BMagic_KyrieMoteDrift = { addr = 0x801EFB68, type = "func", source = "Kyrie effe
 BMagic_AllocEffect = { addr = 0x801EFC8C, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic105 (Kyrie)." }
 BMagic_KyrieMoteDraw = { addr = 0x801EFCF0, type = "func", source = "Draws the mote as a shaded sprite primitive in magic105 (Kyrie)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0048, source = "Handlers of magic105 (Kyrie), run by header.mode (byte 0x01)." }
-g_BMagicKyrieMoteHandlers = { addr = 0x801F0078, source = "table BMagic_KyrieMoteRun dispatches by its mode, step or sub-step index" }
+g_BMagicKyrieMoteStepHandlers = { addr = 0x801F0078, source = "table BMagic_KyrieMoteRun dispatches by its mode, step or sub-step index" }

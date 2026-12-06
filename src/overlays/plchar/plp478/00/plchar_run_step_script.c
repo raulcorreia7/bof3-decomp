@@ -10,7 +10,7 @@ MATCH void PlChar_ClearFieldMode(void) {
 
 /* func_801CE620 */
 MATCH void PlChar_RunRyuAdultRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharRyuAdultRouteModeHandlers, step, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharRyuAdultRouteStepHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartFacingTurn.h"

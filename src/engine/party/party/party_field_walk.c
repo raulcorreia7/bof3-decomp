@@ -838,22 +838,38 @@ NON_MATCHING s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
     s32           code2;
     s32           key;
     s32           bit;
+    FAKE_REG(s32, mask, "v0"); /* FAKE: retail keeps the high-half mask in v0; 61 rows without it. */
 
     hx0       = x0 << 16;
     hy0       = y0 << 16;
     to_x.h.hi = x1;
     to_y.h.hi = y1;
+    FAKE_OPAQUE(to_x.w); /* FAKE: keeps the pack and mask apart, as retail has them; combine folds both into x1 << 16 otherwise. */
+    FAKE_OPAQUE(to_y.w);
+    mask = ~0xFFFF;
+    to_x.w &= mask;
+    to_y.w &= mask;
 
     if ((COORD_FRAC(SELF(Actor)->pos.x) == 0 && SELF(Actor)->voice_flags.scene_flag == 0) || (COORD_FRAC(SELF(Actor)->pos.x) != 0 && SELF(Actor)->voice_flags.scene_flag != 0)) {
-        hx0 = (hx0 + (to_x.w & ~0xFFFF)) / 2;
+        hx0 = (hx0 + to_x.w) / 2;
     }
     if ((COORD_FRAC(SELF(Actor)->pos.y) == 0 && SELF(Actor)->voice_flags.scene_flag == 0) || (COORD_FRAC(SELF(Actor)->pos.y) != 0 && SELF(Actor)->voice_flags.scene_flag != 0)) {
-        hy0 = (hy0 + (to_y.w & ~0xFFFF)) / 2;
+        hy0 = (hy0 + to_y.w) / 2;
     }
 
     code1 = AREA_CELL_CODE_S16(x0, y0);
     code2 = AREA_CELL_CODE_S16(x1, y1);
     key   = code1 & 0xF0;
+    /* FAKE: seven uses lift hx0 over code1 and hy0 over code2, the saved-register order retail has (109 rows without). */
+    FAKE_USE(hx0);
+    FAKE_USE(hx0);
+    /* FAKE: seven uses lift hx0 over code1 and hy0 over code2, the saved-register order retail has (109 rows without). */
+    FAKE_USE(hx0);
+    FAKE_USE(hx0);
+    /* FAKE: seven uses lift hx0 over code1 and hy0 over code2, the saved-register order retail has (109 rows without). */
+    FAKE_USE(hx0);
+    FAKE_USE(hx0);
+    FAKE_USE(hy0);
 
     switch (key) {
         case 0x80:
@@ -898,6 +914,10 @@ NON_MATCHING s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
             if ((code1 & 0xF1) != (code2 & 0xF1))
                 return 0xFF;
             return code1 & 0xF1;
+        case 0xF0:
+            return 0xFF;
+        default:
+            return code1 & 0xFF;
         case 0xA0:
             if ((code2 & 0xFF) == 0xC0) {
                 if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
@@ -915,10 +935,6 @@ NON_MATCHING s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
             if ((code1 & 0xFF) == 0xA3)
                 return 0xFF;
             break;
-        case 0xF0:
-            return 0xFF;
-        default:
-            return code1 & 0xFF;
     }
     return (u8)Party_IsStepTooHighRead(hx0, hy0) ? 0xFF : 0;
 }

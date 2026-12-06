@@ -30,7 +30,7 @@ extern TorchGaugeCells D_801F2C04;
 extern Callback        D_801F6870[];
 extern Callback        D_801F6894[];
 /* D_801F689C */
-extern Callback        g_AreaStepGaugeHandlers[];
+extern Callback        g_AreaStepGaugeStepHandlers[];
 
 /* sig-kept: the retail walk step tests the result unextended; the engine's s8 return adds an sll/sra. */
 /* func_801A79A4 */

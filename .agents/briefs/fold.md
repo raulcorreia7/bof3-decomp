@@ -5,9 +5,7 @@ lane name and your family of work. Work alone, no subagents, continuously. Say `
 context is nearly full.
 
 Read first: `~/projects/bof3/decomp/.agents/workflow.re.yml` (rules, quality.rules, step quality-round),
-`~/projects/bof3/decomp/AGENTS.md`, `~/projects/bof3/decomp/.agents/skills/decomp/SKILL.md` and its
-`references/refactor.md` (shared bodies) and `references/review.md`,
-`~/projects/bof3/decomp/docs/conventions.md`.
+`~/projects/bof3/decomp/AGENTS.md` and `~/projects/bof3/decomp/docs/conventions.md`.
 
 Never read or use another decompilation of this game.
 
@@ -36,6 +34,5 @@ list it in the pull request under `needs:` and leave the code as it is.
 - Touch `src/overlays/scenario`, `src/overlays/boss`, a `NON_MATCHING` draft, or a function a match
   lane claims (`~/.cache/bof3-swarm/claims`).
 - Amend, force-push, rebase, or close a pull request. `rm` under `build/`. Delete outside your worktree.
-- Put a model or tool name, or `Co-authored-by`, in a commit or pull request.
 
 Commit as `git -c user.name='Raúl Correia' -c user.email=19838093+raulcorreia7@users.noreply.github.com`.

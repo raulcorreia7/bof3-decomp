@@ -381,3 +381,47 @@ def test_an_acronym_is_written_in_capitals() -> None:
     assert check_names.rejected_names(
         "u8 g_FooVramRow; u8 g_FooVRAMRow; u8 g_FooOtHeads; u8 g_FooRgbMask; u8 g_FooVabId; u8 g_FooCdState;"
     ) == {"g_FooVramRow", "g_FooOtHeads", "g_FooRgbMask", "g_FooVabId", "g_FooCdState"}
+
+
+@pytest.mark.parametrize(
+    ("named", "table", "message"),
+    [
+        ("/* func_80010000 */\nMATCH void Actor_Turn(void) {}\n", "Actor_Turn", None),
+        ("MATCH void Actor_Turn(void) {}\n", "Actor_Turn", "lost its address comment"),
+        (
+            "/* func_80010000 */\nMATCH void Actor_Turn(void) {}\n",
+            "func_80010000",
+            "has no row",
+        ),
+    ],
+)
+def test_a_rename_keeps_its_address_comment_and_row(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    named: str,
+    table: str,
+    message: str | None,
+) -> None:
+    def git(*args: str) -> None:
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+
+    git("init", "-q")
+    git("config", "user.email", "t@t")
+    git("config", "user.name", "t")
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src/a.c").write_text("MATCH void func_80010000(void) {}\n")
+    git("add", ".")
+    git("commit", "-qm", "base")
+    (tmp_path / "config/exe/a").mkdir(parents=True)
+    (tmp_path / "config/exe/a/splat.yaml").write_text("")
+    put_symbols(
+        tmp_path, f'["exe/a"]\n{table} = {{ addr = 0x80010000, type = "func" }}\n'
+    )
+    (tmp_path / "src/a.c").write_text(named)
+    git("add", ".")
+    git("commit", "-qm", "name it")
+    monkeypatch.chdir(tmp_path)
+    assert check_names.main(["--diff", "HEAD~1"]) == (1 if message else 0)
+    if message:
+        assert message in capsys.readouterr().err

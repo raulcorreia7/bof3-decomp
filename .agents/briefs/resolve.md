@@ -31,4 +31,4 @@ Process the coordinator's assigned PR once in a clean verification worktree. Fol
 - Close a pull request, delete a branch, amend, force-push or rebase.
 - Turn a `MATCH` function into a draft, or drop an attempts row, to make a merge pass.
 - `rm` under `build/`, or delete anything outside your worktree.
-- Put a model or tool name, or `Co-authored-by`, in a commit, comment or pull request.
+- Put a model or tool name in a pull request comment.

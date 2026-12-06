@@ -20,4 +20,4 @@ Effect_SetActorMatrixQuarterRoll = { addr = 0x801EFA18, type = "func", source = 
 BMagic_SleepDrawTrail = { addr = 0x801EFAE0, type = "func", source = "Sleep effect routine: draw trail. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SleepDrawTrailLines = { addr = 0x801EFEA8, type = "func", source = "Sleep effect routine: draw trail lines. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SleepDrawShadowFan = { addr = 0x801F01AC, type = "func", source = "Sleep effect routine: draw shadow fan. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicSleepChildHandlers = { addr = 0x801F048C, source = "table BMagic_SleepChild dispatches by its mode, step or sub-step index" }
+g_BMagicSleepChildModeHandlers = { addr = 0x801F048C, source = "table BMagic_SleepChild dispatches by its mode, step or sub-step index" }

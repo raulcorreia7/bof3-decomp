@@ -93,6 +93,9 @@ if [ -n "$need" ]; then
 	}
 fi
 
+# Local maspsx behaviour the retail bytes need (docs/toolchain.md#maspsx-patch).
+sh tools/maspsx_patch.sh
+
 # The disc extractor needs the Rust version its workspace declares; rustup's default can be older.
 if [ -n "$payloads" ] && [ -z "${BOF3_CLI:-}" ]; then
 	want=$(sed -n 's/^rust-version *= *"\([0-9.]*\)".*/\1/p' tools/bof3-tools/Cargo.toml)

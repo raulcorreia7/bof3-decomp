@@ -750,7 +750,7 @@ MATCH void Battle_EquipComparePanelSlideIn(void) {
 
 /* func_800B2478 */
 MATCH void Battle_RunEquipChoicePanel(void) {
-    g_BattleEquipChoicePanelHandlers[g_UIPanelCurrent->state]();
+    g_BattleEquipChoicePanelStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawEquipChoiceWindow(g_UIPanelCurrent);
 }
 
@@ -1329,7 +1329,7 @@ Callback  g_BattlePanelModeHandlers[6] = {UI_CursorDrawPanel, Battle_DrawInvento
 Callback  g_BattleInventoryPanelStepHandlers[5]    = {Battle_DoNothing_800B20CC, Battle_PanelSlideLeft, Battle_InventoryPanelSlideRight, Battle_InventoryPanelSlideSettle, Battle_PanelSlideOutOption};
 Callback  g_BattleAbilityListPanelStepHandlers[3]  = {Battle_DoNothing_800B20CC, Battle_PanelSlideOutOption_800B22AC, Battle_AbilityListPanelSlideIn};
 Callback  g_BattleEquipComparePanelStepHandlers[4] = {Battle_DoNothing_800B20CC, Battle_PanelSlideOutMenu, Menu_SetPosX_800B23F8, Battle_EquipComparePanelSlideIn};
-Callback  g_BattleEquipChoicePanelHandlers[4]      = {Battle_DoNothing_800B20CC, Battle_EquipChoicePanelSlideIn, Battle_PanelSlideOutOption_800B250C, UI_PanelSlideLeft};
+Callback  g_BattleEquipChoicePanelStepHandlers[4]  = {Battle_DoNothing_800B20CC, Battle_EquipChoicePanelSlideIn, Battle_PanelSlideOutOption_800B250C, UI_PanelSlideLeft};
 static u8 s_gap_800B6E60[120]                      = {
     0x49, 0x54, 0x45, 0x4D, 0x00, 0x00, 0x00, 0x00, 0x57, 0x45, 0x41, 0x50, 0x4F, 0x4E, 0x00, 0x00, 0x41, 0x52, 0x4D, 0x4F, 0x52, 0x00, 0x00, 0x00, 0x4F, 0x50, 0x54, 0x49, 0x4F, 0x4E,
     0x00, 0x00, 0x56, 0x49, 0x54, 0x41, 0x4C, 0x00, 0x00, 0x00, 0x60, 0x6E, 0x0B, 0x80, 0x68, 0x6E, 0x0B, 0x80, 0x70, 0x6E, 0x0B, 0x80, 0x78, 0x6E, 0x0B, 0x80, 0x80, 0x6E, 0x0B, 0x80,

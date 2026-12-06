@@ -84,7 +84,7 @@ MATCH static void BMagic_MyollnirEnd(void) {
 
 /* func_801EF264 */
 MATCH static void BMagic_MyollnirBoltRun(void) {
-    g_BMagicMyollnirBoltHandlers[SELF(PartyMember)->header.step]();
+    g_BMagicMyollnirBoltStepHandlers[SELF(PartyMember)->header.step]();
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrixRolled();
@@ -135,7 +135,7 @@ MATCH static void BMagic_MyollnirOrbRun(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    g_BMagicMyollnirOrbHandlers[work->header.step]();
+    g_BMagicMyollnirOrbStepHandlers[work->header.step]();
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();
@@ -331,7 +331,7 @@ MATCH void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask)
 
 /* func_801F0008 */
 MATCH static void BMagic_MyollnirRingRun(void) {
-    g_BMagicMyollnirRingHandlers[SELF(PartyMember)->header.step]();
+    g_BMagicMyollnirRingStepHandlers[SELF(PartyMember)->header.step]();
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrixRolled();
@@ -457,6 +457,6 @@ MATCH static void BMagic_MyollnirDrawFlash(void) {
     } while (i < 8);
 }
 
-Callback g_BMagicMyollnirBoltHandlers[4] = {BMagic_MyollnirBoltStart, BMagic_MyollnirGrowHold, Effect_Wait, func_801EF44C};
-Callback g_BMagicMyollnirOrbHandlers[4]  = {BMagic_MyollnirOrbStart, BMagic_MyollnirOrbWait, BMagic_MyollnirOrbCircle, func_801EF7D8};
-Callback g_BMagicMyollnirRingHandlers[4] = {BMagic_MyollnirRingStart, BMagic_MyollnirRingGrow, BMagic_MyollnirRingCircle, func_801F0314};
+Callback g_BMagicMyollnirBoltStepHandlers[4] = {BMagic_MyollnirBoltStart, BMagic_MyollnirGrowHold, Effect_Wait, func_801EF44C};
+Callback g_BMagicMyollnirOrbStepHandlers[4]  = {BMagic_MyollnirOrbStart, BMagic_MyollnirOrbWait, BMagic_MyollnirOrbCircle, func_801EF7D8};
+Callback g_BMagicMyollnirRingStepHandlers[4] = {BMagic_MyollnirRingStart, BMagic_MyollnirRingGrow, BMagic_MyollnirRingCircle, func_801F0314};

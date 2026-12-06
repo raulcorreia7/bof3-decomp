@@ -19,4 +19,4 @@ BMagic_DrawBurnSprites = { addr = 0x801EF194, type = "func", source = "draws the
 Effect_SetActorMatrix = { addr = 0x801EF60C, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic118 (Burn)." }
 BMagic_DrawBurnFlameQuads = { addr = 0x801EF6BC, type = "func", source = "draws the Burn flame quads (POLY_G4, semi-transparent) with sine and cosine offsets" }
 BMagic_DrawBurnFlameTris = { addr = 0x801EFA1C, type = "func", source = "draws the Burn flame triangles (POLY_G3, semi-transparent) with the same sine and cosine offsets as the quads" }
-g_BMagicUpdateBurnSpritesHandlers = { addr = 0x801EFCD4, source = "table BMagic_UpdateBurnSprites dispatches by its mode, step or sub-step index" }
+g_BMagicUpdateBurnSpritesModeHandlers = { addr = 0x801EFCD4, source = "table BMagic_UpdateBurnSprites dispatches by its mode, step or sub-step index" }

@@ -3,7 +3,7 @@
 
 /* func_801CE404 */
 MATCH void PlChar_RunMomoRouteMode(void) {
-    g_PlCharMomoRouteModeHandlers[SELF(Actor)->header.step]();
+    g_PlCharMomoRouteStepHandlers[SELF(Actor)->header.step]();
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurnMomo.h"

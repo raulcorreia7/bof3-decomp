@@ -7,6 +7,6 @@
 
 extern StepHandlers5 D_801EEC04;
 /* D_801EFD5C */
-extern Callback      g_BMagicDoomBreathOrbHandlers[];
+extern Callback      g_BMagicDoomBreathOrbStepHandlers[];
 
 #endif

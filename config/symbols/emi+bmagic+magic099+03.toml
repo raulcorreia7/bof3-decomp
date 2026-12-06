@@ -34,6 +34,6 @@ BMagic_MyollnirRingCircle = { addr = 0x801F0200, type = "func", source = "Myolln
 Effect_DrawBolt = { addr = 0x801F043C, type = "func", source = "Draws the lightning bolt of the effect as LINE_G2 segments: each segment swings by the effect ticker, its length and brightness flicker at random, and it goes into the depth cell of the effect's position." }
 BMagic_MyollnirDrawFlash = { addr = 0x801F070C, type = "func", source = "Myollnir effect routine: draw flash. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0994, source = "Handlers of magic099 (Myollnir), run by header.mode (byte 0x01)." }
-g_BMagicMyollnirBoltHandlers = { addr = 0x801F09A0, source = "table BMagic_MyollnirBoltRun dispatches by its mode, step or sub-step index" }
-g_BMagicMyollnirOrbHandlers = { addr = 0x801F09B0, source = "table BMagic_MyollnirOrbRun dispatches by its mode, step or sub-step index" }
-g_BMagicMyollnirRingHandlers = { addr = 0x801F09C0, source = "table BMagic_MyollnirRingRun dispatches by its mode, step or sub-step index" }
+g_BMagicMyollnirBoltStepHandlers = { addr = 0x801F09A0, source = "table BMagic_MyollnirBoltRun dispatches by its mode, step or sub-step index" }
+g_BMagicMyollnirOrbStepHandlers = { addr = 0x801F09B0, source = "table BMagic_MyollnirOrbRun dispatches by its mode, step or sub-step index" }
+g_BMagicMyollnirRingStepHandlers = { addr = 0x801F09C0, source = "table BMagic_MyollnirRingRun dispatches by its mode, step or sub-step index" }

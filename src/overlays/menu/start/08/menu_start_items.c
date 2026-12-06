@@ -28,7 +28,7 @@ MATCH void Menu_StatsClosePanels(void) {
 
 /* func_801D2DAC */
 MATCH void Menu_RunItems(void) {
-    SYS_DISPATCH_BYTE(g_MenuItemsStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_MenuItemsSubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801D2DE8 */
@@ -1025,7 +1025,7 @@ MATCH static void Menu_ItemsClosePanels(void) {
 
 /* func_801D52AC */
 MATCH void Menu_RunEquip(void) {
-    SYS_DISPATCH_BYTE(g_MenuEquipStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_MenuEquipSubStepHandlers, g_MenuStep.sub_step);
 }
 
 MATCH void Menu_EquipOpen(void) {

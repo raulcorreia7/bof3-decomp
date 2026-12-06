@@ -9,7 +9,7 @@ static u8   Area_StartTurn(s32 direction, s32 previous);
 
 /* func_801F4B00 */
 MATCH static void Area_RunStepGauge(void) {
-    (*g_AreaStepGaugeHandlers[SELF(Actor)->header.step])();
+    (*g_AreaStepGaugeStepHandlers[SELF(Actor)->header.step])();
     Area_UpdateRunGauge();
 }
 

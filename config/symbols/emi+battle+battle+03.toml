@@ -12,7 +12,7 @@ Battle_ApplyQueuedHit = { addr = 0x8009D198, type = "func", source = "battle rou
 Battle_AddStatus = { addr = 0x800A31E0, type = "func", source = "Adds the status bits of the mask to one battler (players below 3, enemies from 3): each bit goes into g_Battle.pending_status unless the battler already has it or a blocking status, then the merged word is stored back and published." }
 Battle_CureStatus = { addr = 0x800A36F0, type = "func", source = "Cures the status bits of the mask on one battler: clears them from its status word, restores a confused battler's position and publishes the new status through the work cell." }
 Battle_ResetPartyStats = { addr = 0x800A4458, type = "func", source = "Defined in a sibling battle image; called from here." }
-Battle_UpdateJumpAttack = { addr = 0x800A8540, type = "func", source = "Defined in battle/battle/15; type 15 battler effect; runs g_BattleJumpAttackStepHandlers", alias = true }
+Battle_UpdateJumpAttack = { addr = 0x800A8540, type = "func", source = "Defined in battle/battle/15; type 15 battler effect; runs g_BattleJumpAttackModeHandlers", alias = true }
 Battle_UpdateAfterimage = { addr = 0x800A8D80, type = "func", source = "Defined in battle/battle/15; type 18 battler effect; runs the afterimage step table", alias = true }
 Battle_RollDeathTouch = { addr = 0x800A8F58, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_PickRandomEnemySlot = { addr = 0x800A955C, type = "func", source = "battle routine; role read from the body and its callers" }
@@ -473,27 +473,27 @@ Battle_AdvanceMessage = { addr = 0x801EAB38, type = "func", source = "Steps to t
 Battle_DoNothing = { addr = 0x801EAB64, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_CountMessageChars = { addr = 0x801EAB6C, type = "func", source = "Counts a message's characters, a code that takes an argument as one." }
 g_BattleCommandStepHandlers = { addr = 0x801EABB8, source = "The command mode's five steps." }
-g_BattleCommandPanelStepHandlers = { addr = 0x801EABD8, source = "The command panel's three steps." }
-g_BattleRunCommandStepHandlers = { addr = 0x801EABE4, source = "The command handlers, eight per sub-step." }
+g_BattleCommandPanelSubStepHandlers = { addr = 0x801EABD8, source = "The command panel's three steps." }
+g_BattleRunCommandSubStepHandlers = { addr = 0x801EABE4, source = "The command handlers, eight per sub-step." }
 g_BattleTurnSetupStepHandlers = { addr = 0x801EAC04, source = "table Battle_UpdateTurnSetup dispatches by g_Battle.phase.step" }
 g_BattleTurnsStepHandlers = { addr = 0x801EAC10, source = "table Battle_UpdateTurns dispatches by g_Battle.phase.step" }
-g_BattleTurnNextStepHandlers = { addr = 0x801EAC24, source = "table Battle_RunTurnNext dispatches by g_Battle.phase.sub_step" }
-g_BattleTurnActionStepHandlers = { addr = 0x801EAC2C, source = "table Battle_RunTurnAction dispatches by g_Battle.phase.sub_step" }
+g_BattleTurnNextSubStepHandlers = { addr = 0x801EAC24, source = "table Battle_RunTurnNext dispatches by g_Battle.phase.sub_step" }
+g_BattleTurnActionSubStepHandlers = { addr = 0x801EAC2C, source = "table Battle_RunTurnAction dispatches by g_Battle.phase.sub_step" }
 g_BattleTurnEscapeStepHandlers = { addr = 0x801EAC44, source = "table Battle_RunTurnActionEscape dispatches by g_Battle.ui_step" }
 g_BattleTurnAbilityStepHandlers = { addr = 0x801EAC4C, source = "table Battle_RunTurnActionAbility dispatches by g_Battle.ui_step" }
 g_BattleRecallAbilities = { addr = 0x801EAC58, source = "Abilities that Recall can cast." }
 g_BattleMagicShuffleAbilities = { addr = 0x801EAC78, source = "Abilities that MagicShuffle and Trump can cast." }
 g_BattleTurnItemStepHandlers = { addr = 0x801EAC98, source = "table Battle_RunTurnActionItem dispatches by g_Battle.ui_step" }
-g_BattleTurnEffectStepHandlers = { addr = 0x801EACA4, source = "table Battle_RunTurnEffect dispatches by g_Battle.phase.sub_step" }
-g_BattleTurnLearnStepHandlers = { addr = 0x801EACB0, source = "table Battle_RunTurnLearn dispatches by g_Battle.phase.sub_step" }
+g_BattleTurnEffectSubStepHandlers = { addr = 0x801EACA4, source = "table Battle_RunTurnEffect dispatches by g_Battle.phase.sub_step" }
+g_BattleTurnLearnSubStepHandlers = { addr = 0x801EACB0, source = "table Battle_RunTurnLearn dispatches by g_Battle.phase.sub_step" }
 g_BattleRoundEndStepHandlers = { addr = 0x801EACBC, source = "table Battle_UpdateRoundEnd dispatches by g_Battle.phase.step" }
-g_BattleRoundEndBeginStepHandlers = { addr = 0x801EACC8, source = "table Battle_RunRoundEndBegin dispatches by g_Battle.phase.sub_step" }
+g_BattleRoundEndBeginSubStepHandlers = { addr = 0x801EACC8, source = "table Battle_RunRoundEndBegin dispatches by g_Battle.phase.sub_step" }
 g_BattleResultStepHandlers = { addr = 0x801EACD4, source = "table Battle_UpdateResult dispatches by g_Battle.phase.step" }
-g_BattleResultFormEndStepHandlers = { addr = 0x801EACE8, source = "table Battle_RunResultFormEnd dispatches by g_Battle.phase.sub_step" }
-g_BattleResultVictoryStepHandlers = { addr = 0x801EACF4, source = "table Battle_RunResultVictory dispatches by g_Battle.phase.sub_step" }
-g_BattleResultDefeatStepHandlers = { addr = 0x801EAD00, source = "table Battle_RunResultDefeat dispatches by g_Battle.phase.sub_step" }
-g_BattleResultReloadStepHandlers = { addr = 0x801EAD0C, source = "table Battle_RunResultReload dispatches by g_Battle.phase.sub_step" }
-g_BattleResultWriteBackStepHandlers = { addr = 0x801EAD20, source = "table Battle_RunResultWriteBack dispatches by g_Battle.phase.sub_step" }
+g_BattleResultFormEndSubStepHandlers = { addr = 0x801EACE8, source = "table Battle_RunResultFormEnd dispatches by g_Battle.phase.sub_step" }
+g_BattleResultVictorySubStepHandlers = { addr = 0x801EACF4, source = "table Battle_RunResultVictory dispatches by g_Battle.phase.sub_step" }
+g_BattleResultDefeatSubStepHandlers = { addr = 0x801EAD00, source = "table Battle_RunResultDefeat dispatches by g_Battle.phase.sub_step" }
+g_BattleResultReloadSubStepHandlers = { addr = 0x801EAD0C, source = "table Battle_RunResultReload dispatches by g_Battle.phase.sub_step" }
+g_BattleResultWriteBackSubStepHandlers = { addr = 0x801EAD20, source = "table Battle_RunResultWriteBack dispatches by g_Battle.phase.sub_step" }
 g_BattleFrameBevels = { addr = 0x801EAD30, source = "the top and bottom bevel of each window frame, as quad offsets; Battle_DrawFrameBevel reads bevel * 0x10 bytes" }
 s_BattlePanelOffsets = { addr = 0x801EAE94, source = "Battle panel positions." }
 g_BattleTurnPriorityMultipliers = { addr = 0x801EAF3C, source = "Turn priority multipliers." }
@@ -512,8 +512,8 @@ g_BattlePartyDragonFormCharacterHandlers = { addr = 0x801EB188, source = "handle
 s_BattleCharacterSprites = { addr = 0x801EB18C, source = "Battle sprite step ids per party character." }
 g_BattleTaskStepHandlers = { addr = 0x801EB1B4, source = "Battle task state handlers." }
 g_BattlePartyHitStepHandlers = { addr = 0x801EB1BC, source = "step table indexed by header.step in Battle_PartyRunHit" }
-g_BattlePartyDamagePhaseHandlers = { addr = 0x801EB1D4, source = "phase table indexed by unk_03 in Battle_PartyRunDamage" }
-g_BattlePartyRecoilPhaseHandlers = { addr = 0x801EB1E0, source = "phase table indexed by unk_03 in Battle_PartyRunRecoil" }
+g_BattlePartyDamageStepHandlers = { addr = 0x801EB1D4, source = "phase table indexed by unk_03 in Battle_PartyRunDamage" }
+g_BattlePartyRecoilStepHandlers = { addr = 0x801EB1E0, source = "phase table indexed by unk_03 in Battle_PartyRunRecoil" }
 g_BattlePartyKnockoutStepHandlers = { addr = 0x801EB1F4, source = "phase table indexed by unk_03 in Battle_PartyRunKnockout" }
 g_BattlePartyKnockoutPhaseHandlers = { addr = 0x801EB210, source = "sub-phase table indexed by unk_04 in Battle_PartyRunKnockoutPhase" }
 g_BattlePartyHPChangeStepHandlers = { addr = 0x801EB218, source = "phase table indexed by unk_03 in Battle_PartyRunHPChange" }
@@ -534,8 +534,8 @@ g_BattleEnemyEntryMoveStepHandlers = { addr = 0x801EB3F4, source = "phase table 
 g_BattleEnemyMode3StepHandlers = { addr = 0x801EB3FC, source = "step table indexed by header.step in mode 3 of g_BattleEnemyModeHandlers" }
 g_BattleEnemyStrikeStepHandlers = { addr = 0x801EB404, source = "step table indexed by header.step in Battle_EnemyRunStrike" }
 g_BattleEnemyHitStepHandlers = { addr = 0x801EB40C, source = "step table indexed by header.step in Battle_EnemyRunHit" }
-g_BattleEnemyDamagePhaseHandlers = { addr = 0x801EB424, source = "phase table indexed by unk_03 in Battle_EnemyRunDamage" }
-g_BattleEnemyRecoilPhaseHandlers = { addr = 0x801EB430, source = "phase table indexed by unk_03 in Battle_EnemyRunRecoil" }
+g_BattleEnemyDamageStepHandlers = { addr = 0x801EB424, source = "phase table indexed by unk_03 in Battle_EnemyRunDamage" }
+g_BattleEnemyRecoilStepHandlers = { addr = 0x801EB430, source = "phase table indexed by unk_03 in Battle_EnemyRunRecoil" }
 g_BattleEnemyDefeatStepHandlers = { addr = 0x801EB444, source = "phase table indexed by unk_03 in Battle_EnemyRunDefeat" }
 g_BattleEnemyHPChangeStepHandlers = { addr = 0x801EB454, source = "phase table indexed by unk_03 in Battle_EnemyRunHPChange" }
 g_BattleEnemyCastStepHandlers = { addr = 0x801EB460, source = "step table indexed by header.step in Battle_EnemyRunCast" }

@@ -80,7 +80,7 @@ static void BMagic_PollenMoteDrawSparks(void);
 
 /* func_801EEF4C */
 MATCH static void BMagic_PollenMoteRun(void) {
-    SYS_DISPATCH_BYTE(g_BMagicPollenMoteHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicPollenMoteStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Battle_ProjectRange();
         BMagic_PollenMoteDrawFan();
@@ -237,4 +237,4 @@ MATCH static void BMagic_PollenMoteDrawSparks(void) {
     }
 }
 
-Callback g_BMagicPollenMoteHandlers[3] = {BMagic_PollenMoteStart, Effect_CountUpTimerByTwoAndStep, func_801EF138};
+Callback g_BMagicPollenMoteStepHandlers[3] = {BMagic_PollenMoteStart, Effect_CountUpTimerByTwoAndStep, func_801EF138};

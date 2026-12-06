@@ -70,7 +70,7 @@ MATCH void BMagic_LavaburstStart(void) {
 /* func_801EF0A8 */
 MATCH void BMagic_LavaburstChildRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicLavaburstChildHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicLavaburstChildStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags & 0x1) {
         if (SELF(PartyMember)->header.step != 0) {
             if (SELF(PartyMember)->header.step < 4) {

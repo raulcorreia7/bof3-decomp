@@ -48,7 +48,7 @@ MATCH void Boss_DoNothing_800C1934(void) {
 /* Boss_AmmoniteRunStep */
 /* func_800C193C */
 MATCH void Boss_AmmoniteRunStep(void) {
-    SYS_DISPATCH_TASK(g_BossAmmoniteStepHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK(g_BossAmmoniteModeHandlers, mode, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_SetEnemyScript.h"
@@ -124,7 +124,7 @@ Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript, Battle_EnemyDoNothing, 
 
 Callback g_BossAmmoniteEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C192C, Boss_DoNothing_800C1934};
 
-Callback g_BossAmmoniteStepHandlers[12] = {Boss_SetEnemyScript, Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle,       Battle_EnemyModeStartAction, Battle_EnemyRunStrike,
+Callback g_BossAmmoniteModeHandlers[12] = {Boss_SetEnemyScript, Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle,       Battle_EnemyModeStartAction, Battle_EnemyRunStrike,
                                            Battle_EnemyRunHit,  Battle_EnemyRunCast,   Battle_EnemyRunAction,     Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing_800C1A1C, Boss_DoNothing_800C1A24, Boss_DoNothing_800C1A2C};
