@@ -1,13 +1,8 @@
 #include "engine/slus/slus.h"
 
 MATCH void func_80161454(u32 index) {
-    struct {
-        s32 mask;
-        s32 attr;
-        s16 volume;
-        s16 pan;
-        u8  pad[0x44];
-    } voice;
+    SpuVoiceAttr voice;
+    VECTOR       unused_vector; /* Separate 16-byte slot after the voice attributes. */
 
     s16 temp0;
     s16 temp1;
@@ -102,9 +97,9 @@ MATCH void func_80161454(u32 index) {
         }
         val4 += 5;
     } while (val4 < 0x18U);
-    voice.mask   = val3;
-    voice.attr   = SPU_VOICE_VOLL | SPU_VOICE_VOLR;
-    voice.volume = val0;
-    voice.pan    = val1;
-    SpuSetVoiceAttr((SpuVoiceAttr*)&voice);
+    voice.voice        = val3;
+    voice.mask         = SPU_VOICE_VOLL | SPU_VOICE_VOLR;
+    voice.volume.left  = val0;
+    voice.volume.right = val1;
+    SpuSetVoiceAttr(&voice);
 }

@@ -79,10 +79,14 @@ MATCH void func_801F2E98(void) {
                 g_SaveData.desert.clock = 0x1E0;
                 flag                    = &g_ScenarioState.flags_01;
                 D_80146880              = 0;
-                D_80146881              = 0;
-                /* FAKE: barrier keeps the flag load below the zero stores. */
-                FAKE_ORDER_FENCE();
-                flag_value             = *flag;
+                {
+                    s32 write_value;
+
+                    write_value = 0;
+                    D_80146881  = write_value;
+                    write_value = *flag;
+                    flag_value  = write_value;
+                }
                 g_SceneEventState.step = 0xA;
                 flag_value &= ~1;
                 *flag = flag_value;

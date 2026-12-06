@@ -237,7 +237,7 @@ MATCH void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height) {
     s32   columns;
     s32   rows;
     u8    edge;
-    FAKE_STACK_PADS(u8, 8); /* FAKE: retail reserves 8 unused stack bytes after the window rectangle; without them the frame is 0x40 (16 rows). */
+    RECT  unused_window; /* Unused 8-byte slot after the window rectangle. */
 
     /* not setRECT: retail stores h before w */
     window.x = 112;

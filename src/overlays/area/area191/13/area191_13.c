@@ -247,10 +247,14 @@ MATCH void Area_BreakCampEvent(void) {
                 flag       = &g_ScenarioState.flags_01;
                 D_80144F54 = 0;
                 D_80146880 = 0;
-                D_80146881 = 0;
-                /* FAKE: barrier keeps the flag load below the zero stores. */
-                FAKE_ORDER_FENCE();
-                flag_value = *flag;
+                {
+                    s32 write_value;
+
+                    write_value = 0;
+                    D_80146881  = write_value;
+                    write_value = *flag;
+                    flag_value  = write_value;
+                }
                 counter++;
                 flag_value |= 1;
                 D_80144F56 = counter;

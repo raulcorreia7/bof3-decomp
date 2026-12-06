@@ -593,8 +593,7 @@ MATCH void SND_SetBankLayout(u32 layout) {
     /* FAKE: pin keeps the width in a0. */
     FAKE_REG(s32, w, "a0");
     u8* layer2;
-    /* FAKE: pin keeps the stride in v0. */
-    FAKE_REG(s32, size, "v0");
+    s32 size;
     /* FAKE: pin keeps the end offset in t0. */
     FAKE_REG(s32, end, "t0");
     /* FAKE: pin keeps the next index in a2. */
@@ -604,7 +603,7 @@ MATCH void SND_SetBankLayout(u32 layout) {
 
     s32 heap_base             = 0x8011A000;
     off                       = (layout & BYTE_MASK) * (SND_BANK_COUNT * sizeof(u32));
-    g_EmiBank0VABId           = 0;
+    g_EmiBanks[0].vab_id      = 0;
     v                         = FIELD(s32, g_SndBankHeaderSize, off);
     layer2                    = D_8014871C;
     g_SndBank0Header          = heap_base;
@@ -676,7 +675,10 @@ MATCH void SND_SetBankLayout(u32 layout) {
         g_EmiBank5SPUAddress     = v;
         size                     = FIELD(s32, g_SndBankSequenceSize, off + 20);
         v                        = FIELD(s32, g_SndBankHeaderSize, off + 24);
-        size                     = last + size;
+        {
+            s32 bank_base = last + size;
+            size          = bank_base;
+        }
         v                        = size + v;
         g_EmiBank6SequenceBuffer = v;
         g_EmiBank6VABHeader      = size;

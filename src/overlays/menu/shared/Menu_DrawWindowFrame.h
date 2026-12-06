@@ -1,9 +1,8 @@
 /* The 8-pixel window frame of the camp, battle-camp, master and shop menus. */
 /* func_801DF6EC (start), func_801D674C (bate), func_801D76F4 (shisu), func_801DC1F4 (shop) */
 MATCH void Menu_DrawWindowFrame(s16 x, s16 y, u8 width, u8 height) {
-    RECT window;
-    /* FAKE: retail reserves 8 bytes of frame that no statement uses. */
-    FAKE_STACK_PADS(u8, 8);
+    RECT  window;
+    RECT  unused_window; /* Unused 8-byte slot after the window rectangle. */
     SPRT* sprite;
     s16   columns;
     s16   rows;
