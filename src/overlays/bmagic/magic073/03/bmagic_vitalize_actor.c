@@ -75,7 +75,7 @@ MATCH void BMagic_VitalizeSparkleSwayEnd(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SparkleDraw.inc.c"
 
-StepHandlers6 g_BMagicVitalizeRunStepHandlers = {
+const StepHandlers6 g_BMagicVitalizeRunStepHandlers = {
     {BMagic_VitalizeActorStart, Effect_ReplaceSlotPaletteFade, Effect_FadePaletteIn, Effect_NextStepUnderTickLimit, Effect_FadePoisonedBattlerPalette, Effect_EndRecovery}};
 
-StepHandlers3 D_801EEC1C = {{Effect_SparkleLaunch, BMagic_VitalizeSparkleSway, BMagic_VitalizeSparkleSwayEnd}};
+const StepHandlers3 D_801EEC1C = {{Effect_SparkleLaunch, BMagic_VitalizeSparkleSway, BMagic_VitalizeSparkleSwayEnd}};

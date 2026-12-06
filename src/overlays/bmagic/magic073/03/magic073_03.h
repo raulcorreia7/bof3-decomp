@@ -7,8 +7,8 @@
 
 /* g_BMagicVitalizeRunStepHandlers */
 /* D_801EEC04 */
-extern StepHandlers6 g_BMagicVitalizeRunStepHandlers;
-extern BMagicEffect* D_801F21F0;
+extern const StepHandlers6 g_BMagicVitalizeRunStepHandlers;
+extern BMagicEffect*       D_801F21F0;
 
 u8 func_801F04A4(void);
 
