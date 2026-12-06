@@ -29,17 +29,13 @@ typedef enum BMagicKaiserBreathParticleMode {
 extern u16* g_BattleDragonArchives[26][2];
 
 /* D_801EEC04 */
-extern const Callback g_BMagicKaiserBreathModeHandlers[];
 
 /* D_801F1BD4 */
-extern Callback      g_BMagicKaiserBreathDragonStepHandlers[];
 /* D_801F1BF4 */
-extern Callback      g_BMagicKaiserBreathFlashStepHandlers[];
 /* The ring UV rows held in the table's first words, read by the ring draw. */
 /* D_801F1C08 */
 extern u8            g_BMagicRingUvRows[];
 /* D_801F1C08 */
-extern Callback      g_BMagicKaiserBreathRingsStepHandlers[];
 /* D_801F1C24 */
 extern Callback      g_BMagicKaiserBreathBeamStepHandlers[];
 /* D_801F1C30 */
@@ -90,28 +86,10 @@ extern BMagicEffect* g_BMagicKaiserBreathParticle;
         BMagic_KaiserBreathFreeParticle();                                               \
     }
 
-void BMagic_KaiserBreathInit(void);
-void BMagic_KaiserBreathLoadCharacter(void);
-void BMagic_KaiserBreathLoadCharacterForm(void);
-void BMagic_KaiserBreathLoadDragon(void);
-void BMagic_KaiserBreathShowParty(void);
-void BMagic_KaiserBreathStartDragon(void);
-void BMagic_KaiserBreathWaitDragon(void);
-void BMagic_KaiserBreathDragonBreathe(void);
-void BMagic_KaiserBreathDragonBreatheEnd(void);
-void BMagic_KaiserBreathDragonEnd(void);
-void BMagic_KaiserBreathDragonFlyIn(void);
-void BMagic_KaiserBreathDragonHover(void);
-void BMagic_KaiserBreathDragonLeave(void);
-void BMagic_KaiserBreathDragonSettle(void);
-void BMagic_KaiserBreathDragonStart(void);
-void BMagic_KaiserBreathFlashHold(void);
 void Effect_ClearTimerNextStep(void);
 void Effect_CountDownAndStep(void);
 void Effect_CountUpByTwoAndStep(void);
 void Effect_TickOnTimerZero(void);
-void BMagic_KaiserBreathRingsGrow(void);
-void BMagic_KaiserBreathRingsStart(void);
 void BMagic_KaiserBreathBeamEnd(void);
 void BMagic_KaiserBreathBeamGrow(void);
 void BMagic_KaiserBreathBeamStart(void);
@@ -123,10 +101,5 @@ void BMagic_KaiserBreathOrbStart(void);
 void BMagic_KaiserBreathSparkEnd(void);
 void BMagic_KaiserBreathSparkGrow(void);
 void BMagic_KaiserBreathSparkStart(void);
-
-void BMagic_KaiserBreathRunBeam(void);
-void BMagic_KaiserBreathUpdateDragon(void);
-void BMagic_KaiserBreathUpdateFlash(void);
-void BMagic_KaiserBreathRunRings(void);
 
 #endif
