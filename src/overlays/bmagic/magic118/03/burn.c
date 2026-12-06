@@ -1,15 +1,18 @@
 /* magic118: one source file; the bytes show no boundary inside this image. */
 #include "magic118_03.h"
 
+static const StepHandlers5 s_BMagicBurnStepHandlers;
+static Callback            s_BMagicUpdateBurnSpritesModeHandlers[];
+
 static void BMagic_DrawBurnFlameQuads(void);
 static void BMagic_DrawBurnFlameTris(void);
 static void BMagic_DrawBurnSprites(void);
 
 /* func_801EEC18 */
-MATCH void BMagic_UpdateBurn(void) {
+MATCH static void BMagic_UpdateBurn(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicBurnStepHandlers;
+    handlers = s_BMagicBurnStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
         Effect_SetActorMatrix();
@@ -19,7 +22,7 @@ MATCH void BMagic_UpdateBurn(void) {
     }
 }
 
-MATCH void BMagic_SpawnBurnFlames(void) {
+MATCH static void BMagic_SpawnBurnFlames(void) {
     u32          i;
     u8           slot;
     PartyMember* actor;
@@ -56,7 +59,7 @@ MATCH void BMagic_SpawnBurnFlames(void) {
 
 /* Counts the effect timer up; at 16 applies the damage flags 0x10 to the battlers of the target selector and advances the mode. */
 /* func_801EEE20 */
-MATCH void BMagic_ApplyBurnDamage(void) {
+MATCH static void BMagic_ApplyBurnDamage(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count + 1;
@@ -76,14 +79,14 @@ MATCH void BMagic_ApplyBurnDamage(void) {
 
 /* func_801EEF6C */
 MATCH static void BMagic_UpdateBurnSprites(void) {
-    SYS_DISPATCH_BYTE(g_BMagicUpdateBurnSpritesModeHandlers, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE(s_BMagicUpdateBurnSpritesModeHandlers, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_DrawBurnSprites);
     }
 }
 
 /* func_801EEFF4 */
-MATCH void BMagic_BurnFlameStart(void) {
+MATCH static void BMagic_BurnFlameStart(void) {
     PartyMember* src;
     PartyMember* dest;
     s32          z;
@@ -104,7 +107,7 @@ MATCH void BMagic_BurnFlameStart(void) {
     }
 }
 
-MATCH void func_801EF0A4(void) {
+MATCH static void func_801EF0A4(void) {
     PartyMember* member;
     s32          sum;
 
@@ -264,6 +267,6 @@ MATCH static void BMagic_DrawBurnFlameTris(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-const StepHandlers5 g_BMagicBurnStepHandlers = {{BMagic_SpawnBurnFlames, BMagic_ApplyBurnDamage, Effect_NextStepOnWorkLastTick, Effect_CountDownTimerNextStep, Effect_MarkDamagedOnZeroTick}};
+static const StepHandlers5 s_BMagicBurnStepHandlers = {{BMagic_SpawnBurnFlames, BMagic_ApplyBurnDamage, Effect_NextStepOnWorkLastTick, Effect_CountDownTimerNextStep, Effect_MarkDamagedOnZeroTick}};
 
-Callback g_BMagicUpdateBurnSpritesModeHandlers[3] = {BMagic_BurnFlameStart, func_801EF0A4, func_801EF108};
+static Callback s_BMagicUpdateBurnSpritesModeHandlers[3] = {BMagic_BurnFlameStart, func_801EF0A4, func_801EF108};
