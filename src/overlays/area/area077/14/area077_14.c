@@ -3,6 +3,9 @@
 #define Area_LighthouseDrawPanel Area_SharedVoidProto
 #include "area077_14.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(77);
+
 static void Area_LighthouseDrawTrace(s32 x, s32 y);
 static void Area_LighthouseTrailPush(void);
 static void Area_LighthouseDrawTrail(void);
