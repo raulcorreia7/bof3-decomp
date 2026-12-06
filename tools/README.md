@@ -6,45 +6,43 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 
 ## Tasks
 
-| Task                                     | Command                                                                  | More                                                      |
-| ---------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------- |
-| Set up                                   | `tools/setup.sh --dev` (`--matching`, `--no-payloads`, `--no-sdk`)       | [toolchain: setup](../docs/toolchain.md#setup)            |
-| Check the disc, extracted files, images  | `tools/disc.py verify`                                                   | [toolchain: disc](../docs/toolchain.md#disc-manifest)     |
-| Build and check every image              | `meson compile -C build/meson check`                                     | [toolchain: commands](../docs/toolchain.md#commands)      |
-| Check one image                          | `meson compile -C build/meson check-<image>`                             | same                                                      |
-| List the open functions, shortest first | `tools/worklist.py -n 10 [--image <glob>]`                          | `--help`                                                  |
-| List one lane's open functions in match order | `tools/worklist.py --image <glob> [--except <name>] --order strategy [--measure]` | `--help`                                                  |
-| Write rows for another program           | `<tool> --jsonl` (worklist, quality `--queue`, symbol refs) | `--help`                                                  |
-| Run every check before a push            | `meson compile -C build/meson pre-push`                                  | [pre-push](#pre-push)                                     |
-| Compare one function with retail         | `tools/match.sh <target>@0x<ADDR>`                                       | [match.sh](../docs/toolchain.md#matchsh)                  |
-| Permute a near match                     | `tools/permuter_import.py src/<path>/<Name>.c`                           | [permuter](../docs/toolchain.md#permuter)                 |
-| Run the near-miss loop                   | `tools/near_miss.sh <target>@0x<ADDR> src/<path>/<Name>.c [SECONDS]`     | [permuter](../docs/toolchain.md#permuter)                 |
-| Compare one function by opcode, registers ignored | `tools/opcode_diff.py <target>@0x<ADDR> [context]`                | [match tools](#match-tools)                               |
-| Show GCC's register-allocation dumps     | `tools/rtl_dump.sh <file.c> [letters] [func]`                            | same                                                      |
-| Rank the values that live across a call  | `tools/alloc_priority.py <file.c> <func>`                                | same                                                      |
-| Try several full bodies, stop at a match | `tools/try_variants.py <target>@0x<ADDR> <file.c> variants.py`           | same                                                      |
-| Print assembly, attempts and C file      | `tools/match_context.sh <target>@0x<ADDR>`                               | same                                                      |
-| Append an attempts row                   | `tools/attempts.py add --function <target>@0x<ADDR> --tried TEXT`        | `--help`                                                  |
-| Try one C body for an assembly function  | `tools/try_body.py <target>@<func> body.c`                               | [try body](#try-body)                                     |
-| Draft one function with m2c, write its seed bundle | `tools/seed.py <target>@<func>`                                          | [seed](#seed)                                             |
-| Find twins in one image                  | `bin/coddog match <target> <func> -t 0.95`                               | [coddog](../docs/toolchain.md#coddog)                     |
-| Rename a function or global everywhere   | `tools/symbol.py rename OLD NEW` (an address name: `--image <target> --local`); its layout rows and unit file follow, unless the unit holds other functions: it keeps its name | [rename steps](../docs/naming.md#rename-steps)  |
-| Rename parameters                        | `tools/symbol.py params <func> old=new ...`                              | same                                                      |
-| Rank units to name first                 | `tools/symbol.py refs src/<path>`                                        | same                                                      |
-| Find the symbol and member at an address | `tools/symbol.py at <target> 0x<ADDR>`                                   | [lookup](#lookup)                                         |
-| Find the member at a record offset       | `tools/symbol.py member <Type> 0x<OFF>`                                  | same                                                      |
-| List every reference to a symbol         | `tools/symbol.py uses <Name>` or `tools/symbol.py uses <target>@0x<ADDR>` | same                                                      |
-| Find the name of a bare number           | `tools/symbol.py value 0x<NN> [--image <target>] [--type <EnumOrPrefix>]` | same                                                      |
-| List the records behind plain globals, locals and params | `tools/aggregates.py func <target>@<func>` (`scan` for every image) | `--help` |
-| Add a symbol row                         | `tools/symbol.py add <target> <Name> 0x<ADDR> --source "<description>"`     | [symbols](../docs/layout.md#symbols-and-the-link)    |
-| Check the symbol table                   | `tools/symbol.py check`                                                  | [symbols](../docs/layout.md#symbols-and-the-link)    |
-| Generate the message-id header           | `tools/message_ids.py` (`--check`, `--rewrite`, `--seed`, `--list`)    | [messages](../docs/conventions.md#message-ids)            |
-| Count readability debt, gate touched files | `tools/quality.py`, `--queue`, `--diff BASE`, `--markdown [--update]`                         | [quality](#quality)                                       |
-| Check type loss between two revisions    | `tools/typeloss.py HEAD~5 HEAD`                                          | `--help`                                                  |
-| Format                                   | `meson compile -C build/meson format` (or `tools/format.sh`)             | [toolchain: commands](../docs/toolchain.md#commands)      |
-| Write the progress report                | `meson compile -C build/meson report`                                    | [toolchain: commands](../docs/toolchain.md#commands)      |
-| Set up a worktree for parallel work      | `tools/worktree.sh --from <checkout> [--dir <dir>] <branch>`             | [worktrees](#worktrees)                                   |
-| Read bytes through Rizin                 | `bin/rz <target> 'pdf @ <func>'`                                         | [rizin](../docs/toolchain.md#rizin)                       |
+- Set up: `tools/setup.sh --dev` (`--matching`, `--no-payloads`, `--no-sdk`) ([toolchain: setup](../docs/toolchain.md#setup))
+- Check the disc, extracted files, images: `tools/disc.py verify` ([toolchain: disc](../docs/toolchain.md#disc-manifest))
+- Build and check every image: `meson compile -C build/meson check` ([toolchain: commands](../docs/toolchain.md#commands))
+- Check one image: `meson compile -C build/meson check-<image>`
+- List the open functions, shortest first: `tools/worklist.py -n 10 [--image <glob>]`
+- List one lane's open functions in match order: `tools/worklist.py --image <glob> [--except <name>] --order strategy [--measure]`
+- Write rows for another program: `<tool> --jsonl` (worklist, quality `--queue`, symbol refs)
+- Run every check before a push: `meson compile -C build/meson pre-push` ([pre-push](#pre-push))
+- Compare one function with retail: `tools/match.sh <target>@0x<ADDR>` ([match.sh](../docs/toolchain.md#matchsh))
+- Permute a near match: `tools/permuter_import.py src/<path>/<Name>.c` ([permuter](../docs/toolchain.md#permuter))
+- Run the near-miss loop: `tools/near_miss.sh <target>@0x<ADDR> src/<path>/<Name>.c [SECONDS]` ([permuter](../docs/toolchain.md#permuter))
+- Compare one function by opcode, registers ignored: `tools/opcode_diff.py <target>@0x<ADDR> [context]` ([match tools](#match-tools))
+- Show GCC's register-allocation dumps: `tools/rtl_dump.sh <file.c> [letters] [func]`
+- Rank the values that live across a call: `tools/alloc_priority.py <file.c> <func>`
+- Try several full bodies, stop at a match: `tools/try_variants.py <target>@0x<ADDR> <file.c> variants.py`
+- Print assembly, attempts and C file: `tools/match_context.sh <target>@0x<ADDR>`
+- Append an attempts row: `tools/attempts.py add --function <target>@0x<ADDR> --tried TEXT`
+- Try one C body for an assembly function: `tools/try_body.py <target>@<func> body.c` ([try body](#try-body))
+- Draft one function with m2c, write its seed bundle: `tools/seed.py <target>@<func>` ([seed](#seed))
+- Find twins in one image: `bin/coddog match <target> <func> -t 0.95` ([coddog](../docs/toolchain.md#coddog))
+- Rename a function or global everywhere: `tools/symbol.py rename OLD NEW` (an address name: `--image <target> --local`); its layout rows and unit file follow, unless the unit holds other functions: it keeps its name ([rename steps](../docs/naming.md#rename-steps))
+- Rename parameters: `tools/symbol.py params <func> old=new ...`
+- Rank units to name first: `tools/symbol.py refs src/<path>`
+- Find the symbol and member at an address: `tools/symbol.py at <target> 0x<ADDR>` ([lookup](#lookup))
+- Find the member at a record offset: `tools/symbol.py member <Type> 0x<OFF>`
+- List every reference to a symbol: `tools/symbol.py uses <Name>` or `tools/symbol.py uses <target>@0x<ADDR>`
+- Find the name of a bare number: `tools/symbol.py value 0x<NN> [--image <target>] [--type <EnumOrPrefix>]`
+- List the records behind plain globals, locals and params: `tools/aggregates.py func <target>@<func>` (`scan` for every image)
+- Add a symbol row: `tools/symbol.py add <target> <Name> 0x<ADDR> --source "<description>"` ([symbols](../docs/layout.md#symbols-and-the-link))
+- Check the symbol table: `tools/symbol.py check` ([symbols](../docs/layout.md#symbols-and-the-link))
+- Generate the message-id header: `tools/message_ids.py` (`--check`, `--rewrite`, `--seed`, `--list`) ([messages](../docs/conventions.md#message-ids))
+- Count readability debt, gate touched files: `tools/quality.py`, `--queue`, `--diff BASE`, `--markdown [--update]` ([quality](#quality))
+- Check type loss between two revisions: `tools/typeloss.py HEAD~5 HEAD`
+- Format: `meson compile -C build/meson format` (or `tools/format.sh`) ([toolchain: commands](../docs/toolchain.md#commands))
+- Write the progress report: `meson compile -C build/meson report` ([toolchain: commands](../docs/toolchain.md#commands))
+- Set up a worktree for parallel work: `tools/worktree.sh --from <checkout> [--dir <dir>] <branch>` ([worktrees](#worktrees))
+- Read bytes through Rizin: `bin/rz <target> 'pdf @ <func>'` ([rizin](../docs/toolchain.md#rizin))
 
 ## Try body
 
@@ -156,14 +154,7 @@ that checkout while the worktree exists.
 
 ## Build plumbing
 
-Meson, setup or another tool calls these; a contributor does not run them: `setup.py`, `setup.sh`,
-`psyq.sh`, `psyq_lib.py` and `fetch_verified.sh` (toolchain and disc), `split.py` and
-`link_symbols.py` (the split and the link scripts), `cc.py` and `psxdecomp/dmpsx.py` (the compiler
-wrapper, its object cache in `~/.cache/bof3-cc` with `--prune` and `--stats`, and the DMPSX
-rewrite), `objdiff_config.py` and `rzproject.py` (the objdiff and Rizin projects), `format.sh`, and
-the `check_*` scripts that are the bodies of the [pre-push](#pre-push) checks. `decomp_yaml.py`
-writes coddog's manifest for `bin/coddog`. `bin/internal/` holds `find-tool` and the binutils
-wrappers the build uses.
+Meson, setup and the pre-push checks call every other script in `tools/`; a contributor runs none of them. The compiler wrapper `cc.py` keeps its object cache in `~/.cache/bof3-cc` (`--prune`, `--stats`). `bin/internal/` holds `find-tool` and the binutils wrappers the build uses.
 
 ## Layout
 
