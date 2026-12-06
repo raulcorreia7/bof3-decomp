@@ -10,7 +10,7 @@ extern u8       D_800C1D10[];
 extern u16      D_800C1D1C[];
 extern u16      D_800C1D24[];
 /* D_800C1DA4 */
-extern Callback g_BossModeEnemy3Handlers[];
+extern Callback g_BossModeEnemy3ModeHandlers[];
 /* D_800C1DD4 */
 extern Callback g_BossEnemyScriptEnemy3Handlers[];
 

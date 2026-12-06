@@ -1,6 +1,6 @@
 #include "shop_00.h"
 
-Callback g_InnStepHandlers[INN_STEP_COUNT] = {
+Callback g_InnSubStepHandlers[INN_STEP_COUNT] = {
     Menu_InnOpen, Menu_RunInnMenu, Menu_RunInnRest, SAVE_DispatchState, Menu_InnClose,
 };
 

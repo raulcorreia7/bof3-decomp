@@ -230,7 +230,7 @@ extern Callback      g_ShopSellOnlyStepHandlers[SHOP_STEP8_COUNT];
 extern Callback      g_ShopSellOnlySellStepHandlers[SHOP_STEP8_SUB2_COUNT];
 extern u8            D_801E51E8[0xDC];
 /* D_801E52C4 */
-extern Callback      g_InnStepHandlers[INN_STEP_COUNT];
+extern Callback      g_InnSubStepHandlers[INN_STEP_COUNT];
 /* D_801E52D8 */
 extern Callback      g_InnMenuStepHandlers[INN_MENU_STATE_COUNT];
 /* D_801E52F0 */
@@ -244,7 +244,7 @@ extern s32           D_801E5380[];
 extern s32           D_801E5384[];
 extern const char*   D_801E5434[];
 /* D_801E545C */
-extern Callback      g_InoculationStepHandlers[INOCULATION_STEP_COUNT];
+extern Callback      g_InoculationSubStepHandlers[INOCULATION_STEP_COUNT];
 extern SpriteRunPart g_MenuCharacterFrameSprites[47];
 extern SpriteRunPart g_MenuCaptionRight[4];
 extern SpriteRunPart g_MenuClockCaption[6];

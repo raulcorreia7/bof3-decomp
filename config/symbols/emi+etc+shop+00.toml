@@ -54,8 +54,8 @@ Shop_PickPricePercent = { addr = 0x801D3560, type = "func", source = "sets g_Sho
 Shop_ApplyPercent = { addr = 0x801D3654, type = "func", source = "Returns value * percent / 100, at least 1; the item list prices its rows through it." }
 Shop_GetSellPrice = { addr = 0x801D3688, type = "func", source = "Returns half the item price, or 50 times the price for antique shop items from Clay Vase through Dragon Tear." }
 Shop_Equip = { addr = 0x801D3828, type = "func", source = "Swaps one equipment slot of a party member for the chosen item; called by the shop equip step func_801D23E4." }
-Menu_RunInn = { addr = 0x801D39BC, type = "func", source = "Inn screen: runs the inn state table g_InnStepHandlers by sub step (start, menu, rest, save, close)." }
-Menu_InnOpen = { addr = 0x801D39F8, type = "func", source = "Step 0 of g_InnStepHandlers, referenced nowhere else; its role is the index" }
+Menu_RunInn = { addr = 0x801D39BC, type = "func", source = "Inn screen: runs the inn state table g_InnSubStepHandlers by sub step (start, menu, rest, save, close)." }
+Menu_InnOpen = { addr = 0x801D39F8, type = "func", source = "Step 0 of g_InnSubStepHandlers, referenced nowhere else; its role is the index" }
 Menu_RunInnMenu = { addr = 0x801D3AA8, type = "func", source = "Inn menu sub step: runs g_InnMenuStepHandlers by state." }
 Menu_InnMenuHeaderIn = { addr = 0x801D3AE4, type = "func", source = "Step 0 of g_InnMenuStepHandlers, referenced nowhere else; its role is the index" }
 Menu_InnMenuAskStay = { addr = 0x801D3B98, type = "func", source = "Step 1 of g_InnMenuStepHandlers, referenced nowhere else; its role is the index" }
@@ -93,7 +93,7 @@ Menu_SaveFormatCard = { addr = 0x801D5CB0, type = "func", source = "Step 17 of g
 Menu_SaveAskNext = { addr = 0x801D5D98, type = "func", source = "Step 18 of g_SaveStepHandlers, referenced nowhere else; its role is the index" }
 Menu_SaveWaitMessage = { addr = 0x801D5E88, type = "func", source = "Step 19 of g_SaveStepHandlers, referenced nowhere else; its role is the index" }
 Menu_SaveWaitAnswer = { addr = 0x801D6018, type = "func", source = "Step 20 of g_SaveStepHandlers, referenced nowhere else; its role is the index" }
-Menu_InnClose = { addr = 0x801D60B0, type = "func", source = "Step 4 of g_InnStepHandlers, referenced nowhere else; its role is the index" }
+Menu_InnClose = { addr = 0x801D60B0, type = "func", source = "Step 4 of g_InnSubStepHandlers, referenced nowhere else; its role is the index" }
 Shop_RunCampRest = { addr = 0x801D6184, type = "func", source = "step 10 of g_MenuScreenStepHandlers: runs the g_ShopCampRestStepHandlers step the sub-step byte selects" }
 Shop_CampRestPauseMusic = { addr = 0x801D61C0, type = "func", source = "Step 0 of g_ShopCampRestStepHandlers, referenced nowhere else; its role is the index" }
 Shop_CampRestRestoreArea = { addr = 0x801D62DC, type = "func", source = "Step 1 of g_ShopCampRestStepHandlers, referenced nowhere else; its role is the index" }
@@ -110,15 +110,15 @@ Menu_InnDrawChoiceWindow = { addr = 0x801D6D6C, type = "func", source = "draws t
 Shop_ClearScreenTile = { addr = 0x801D6E94, type = "func", source = "clears the screen tile after the inn or camp rest" }
 SAVE_FormatSlot = { addr = 0x801D7080, type = "func", source = "Formats the play time and leader level line of a save slot." }
 Menu_ClearSaveSlots = { addr = 0x801D7208, type = "func", source = "byte twin of the start/08 routine" }
-Menu_RunInoculation = { addr = 0x801D7344, type = "func", source = "Inoculation screen: runs g_InoculationStepHandlers by sub step; the window lists the Character inoculations bits at 10 zenny per level." }
-Menu_InoculationSlideIn = { addr = 0x801D7380, type = "func", source = "Step 0 of g_InoculationStepHandlers, referenced nowhere else; its role is the index" }
-Menu_InoculationChooseMember = { addr = 0x801D7444, type = "func", source = "Step 1 of g_InoculationStepHandlers, referenced nowhere else; its role is the index" }
-Menu_InoculationChooseType = { addr = 0x801D76B8, type = "func", source = "Step 2 of g_InoculationStepHandlers, referenced nowhere else; its role is the index" }
-Menu_InoculationConfirm = { addr = 0x801D7960, type = "func", source = "Step 3 of g_InoculationStepHandlers, referenced nowhere else; its role is the index" }
-Menu_InoculationSlideOut = { addr = 0x801D7AE4, type = "func", source = "Step 4 of g_InoculationStepHandlers, referenced nowhere else; its role is the index" }
-Menu_InoculationDoneMessage = { addr = 0x801D7B74, type = "func", source = "Step 5 of g_InoculationStepHandlers, referenced nowhere else; its role is the index" }
-Menu_InoculationQuitMessage = { addr = 0x801D7CC8, type = "func", source = "Step 6 of g_InoculationStepHandlers, referenced nowhere else; its role is the index" }
-Menu_InoculationRefuseMessage = { addr = 0x801D7D48, type = "func", source = "Step 7 of g_InoculationStepHandlers, referenced nowhere else; its role is the index" }
+Menu_RunInoculation = { addr = 0x801D7344, type = "func", source = "Inoculation screen: runs g_InoculationSubStepHandlers by sub step; the window lists the Character inoculations bits at 10 zenny per level." }
+Menu_InoculationSlideIn = { addr = 0x801D7380, type = "func", source = "Step 0 of g_InoculationSubStepHandlers, referenced nowhere else; its role is the index" }
+Menu_InoculationChooseMember = { addr = 0x801D7444, type = "func", source = "Step 1 of g_InoculationSubStepHandlers, referenced nowhere else; its role is the index" }
+Menu_InoculationChooseType = { addr = 0x801D76B8, type = "func", source = "Step 2 of g_InoculationSubStepHandlers, referenced nowhere else; its role is the index" }
+Menu_InoculationConfirm = { addr = 0x801D7960, type = "func", source = "Step 3 of g_InoculationSubStepHandlers, referenced nowhere else; its role is the index" }
+Menu_InoculationSlideOut = { addr = 0x801D7AE4, type = "func", source = "Step 4 of g_InoculationSubStepHandlers, referenced nowhere else; its role is the index" }
+Menu_InoculationDoneMessage = { addr = 0x801D7B74, type = "func", source = "Step 5 of g_InoculationSubStepHandlers, referenced nowhere else; its role is the index" }
+Menu_InoculationQuitMessage = { addr = 0x801D7CC8, type = "func", source = "Step 6 of g_InoculationSubStepHandlers, referenced nowhere else; its role is the index" }
+Menu_InoculationRefuseMessage = { addr = 0x801D7D48, type = "func", source = "Step 7 of g_InoculationSubStepHandlers, referenced nowhere else; its role is the index" }
 Menu_SwapBytes = { addr = 0x801D7E08, type = "func", source = "Swaps the two bytes that two pointers address; the shop callers pass entries of the party order D_80144F5A and of D_801E6244." }
 Menu_DrawInoculationWindow = { addr = 0x801D7E1C, type = "func", source = "Draws the inoculation list of a party member: each inoculation name, highlighted when held, grey when the party cannot pay 10 zenny per level." }
 Menu_InoculationDrawPanel = { addr = 0x801D8050, type = "func", source = "draws the inoculation panel for the member at the position" }
@@ -283,12 +283,12 @@ g_ShopBuyStepHandlers = { addr = 0x801E5190, source = "8 handlers of sub-step 2 
 g_ShopSellStepHandlers = { addr = 0x801E51B0, source = "5 handlers of sub-step 3 of step 2 of the shop, called by func_801D27EC (the sub-step 3 handler of step 2) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_ShopSellOnlyStepHandlers = { addr = 0x801E51C4, source = "4 sub-step handlers of step 8 of the shop, called by func_801D3310 (the step 8 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_ShopSellOnlySellStepHandlers = { addr = 0x801E51D4, source = "5 handlers of sub-step 2 of step 8 of the shop, called by func_801D34F0 (the sub-step 2 handler of step 8) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
-g_InnStepHandlers = { addr = 0x801E52C4, source = "5 sub-step handlers of step 3 of the shop, called by func_801D39BC (the step 3 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
+g_InnSubStepHandlers = { addr = 0x801E52C4, source = "5 sub-step handlers of step 3 of the shop, called by func_801D39BC (the step 3 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_InnMenuStepHandlers = { addr = 0x801E52D8, source = "6 handlers of sub-step 1 of step 3 of the shop, called by func_801D3AA8 (the sub-step 1 handler of step 3) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_InnRestStepHandlers = { addr = 0x801E52F0, source = "7 handlers of sub-step 2 of step 3 of the shop, called by func_801D41B0 (the sub-step 2 handler of step 3) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_SaveStepHandlers = { addr = 0x801E530C, source = "the 21 state handlers of the save screen of the shop overlay, called by SAVE_DispatchState and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_ShopCampRestStepHandlers = { addr = 0x801E5360, source = "7 sub-step handlers of step 10 of the shop, called by func_801D6184 (the step 10 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
-g_InoculationStepHandlers = { addr = 0x801E545C, source = "8 sub-step handlers of step 5 of the shop, called by func_801D7344 (the step 5 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
+g_InoculationSubStepHandlers = { addr = 0x801E545C, source = "8 sub-step handlers of step 5 of the shop, called by func_801D7344 (the step 5 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_MenuCharacterFrameSprites = { addr = 0x801E547C, source = "Sprite run drawn over the character window by Menu_DrawCharacterWindow." }
 g_MenuStatFrameLeft = { addr = 0x801E550C, source = "Sprite run of the left end of the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuStatFrameMiddle = { addr = 0x801E5538, source = "Sprite run repeated 16 times along the stat panel border, drawn by Menu_DrawStatPanel." }

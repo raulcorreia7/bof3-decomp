@@ -29,7 +29,7 @@ Boss_EndBattle = { addr = 0x800C2060, type = "func", source = "Ends the boss bat
 g_BossModeHandlers = { addr = 0x800C21BC, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C21EC, source = "table Boss_RunStep dispatches by its mode, step or sub-step index" }
 g_BossStep2Handlers = { addr = 0x800C224C, source = "table Boss_RunStep2 dispatches by its mode, step or sub-step index" }
-g_BossStep3Handlers = { addr = 0x800C2264, source = "table Boss_RunStep3 dispatches by its mode, step or sub-step index" }
+g_BossStep3StepHandlers = { addr = 0x800C2264, source = "table Boss_RunStep3 dispatches by its mode, step or sub-step index" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C2270, source = "table Boss_EnemyScriptMode dispatches by its mode, step or sub-step index" }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script.", alias = true }
 Battle_RequestEnemyScript = { addr = 0x801E2314, type = "func", source = "Requests the script at index script_index of the current enemy (g_BattleCurrentEnemy) for the task actor, by its facing; bit 0x80 of the script byte sets the actor flag unk_2A.", alias = true }

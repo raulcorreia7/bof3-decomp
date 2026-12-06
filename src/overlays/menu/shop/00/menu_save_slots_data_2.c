@@ -30,7 +30,7 @@ const char* D_801E5434[10] = {
     D_801E540C, D_801E5410, D_801E5414, D_801E5418, D_801E541C, D_801E5420, D_801E5424, D_801E5428, D_801E542C, D_801E5430,
 };
 
-Callback g_InoculationStepHandlers[INOCULATION_STEP_COUNT] = {
+Callback g_InoculationSubStepHandlers[INOCULATION_STEP_COUNT] = {
     Menu_InoculationSlideIn,  Menu_InoculationChooseMember, Menu_InoculationChooseType,  Menu_InoculationConfirm,
     Menu_InoculationSlideOut, Menu_InoculationDoneMessage,  Menu_InoculationQuitMessage, Menu_InoculationRefuseMessage,
 };

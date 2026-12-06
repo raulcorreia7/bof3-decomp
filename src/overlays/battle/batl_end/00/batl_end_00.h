@@ -25,8 +25,8 @@ void              func_801DA5A8(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b
 void              Battle_DrawBlendedLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 extern Callback   g_BattleVictoryStepHandlers[];
 extern Callback   g_BattleVictoryExpModeHandlers[];
-extern Callback   g_BattleVictoryLevelUpStepHandlers[];
-extern Callback   g_BattleVictoryRewardsStepHandlers[];
+extern Callback   g_BattleVictoryLevelUpModeHandlers[];
+extern Callback   g_BattleVictoryRewardsModeHandlers[];
 extern char       g_BattleZennyUnitText[];
 extern u8         g_BattleItemIconTextures[]; /* item icon texture index, by Item_GetIcon result */
 
