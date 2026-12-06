@@ -244,8 +244,8 @@ MATCH static void Battle_ResultPanelAdvance(void) {
 }
 
 MATCH static void Battle_DrawResultText(void) {
-    u8 i;
-    u8 y;
+    u8  i;
+    u8  y;
     u8* buffer;
     u8* text;
 

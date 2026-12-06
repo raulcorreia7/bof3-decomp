@@ -600,12 +600,12 @@ MATCH void func_8015642C(u8* obj, s32 x, s32 y) {
     POLY_FT4* prim;
     /* FAKE: puts the packet step before the V steps and the top step in the branch slot. */
     FAKE_REG(POLY_FT4*, p, "s0");
-    u8* top;
-    u8* bottom;
-    u8* tops;
-    s32 base;
-    s32 corner_pair;
-    s32 column_base;
+    u8*        top;
+    u8*        bottom;
+    u8*        tops;
+    s32        base;
+    s32        corner_pair;
+    s32        column_base;
     const u16* row_x;
     const u16* row_y;
     /* FAKE: keeps the scratchpad Y sample in t0 before the vector stores. */
