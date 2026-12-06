@@ -6,11 +6,14 @@ SHELL := bash
 .DELETE_ON_ERROR:
 .DEFAULT_GOAL := help
 
+# The pinned Meson, Ninja and formatters in .venv win over the host's, so every step sees one version.
+export PATH := $(CURDIR)/.venv/bin:$(PATH)
+
 BLD ?= build/meson
 JOBS ?= $(shell nproc 2>/dev/null || echo 4)
 SETUP_ARGS ?= --dev
 FUNC ?=
-MESON := $(or $(wildcard .venv/bin/meson),meson)
+MESON := meson
 COMPILE = $(MESON) compile -C $(BLD) -j $(JOBS)
 
 .PHONY: help setup doctor build check gate pre-push test format clean distclean \
