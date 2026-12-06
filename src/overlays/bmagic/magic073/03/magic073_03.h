@@ -14,10 +14,8 @@ u8 func_801F04A4(void);
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BMagicEffect D_801F0670[];
-#define BMAGIC_EFFECT_SLOTS D_801F0670
-#define BMAGIC_EFFECT_COUNT 160
-
-extern const StepHandlers3 D_801EEC1C;
+#define BMAGIC_EFFECT_SLOTS    D_801F0670
+#define BMAGIC_EFFECT_COUNT    160
 
 /* The sparkle record being updated, its launch offset row and the shortest rise per type. */
 #define EFFECT_SPARKLE_TASK    D_801F21F0
@@ -34,11 +32,8 @@ extern u8 D_801F0660[];
 #define EFFECT_SPARKLE_COLORS D_801F0644
 extern u8 D_801F0644[][4][3];
 
-void BMagic_VitalizeSparkleSway(void);
-void BMagic_VitalizeSparkleSwayEnd(void);
 void Effect_SparkleLaunch(void);
 
-void BMagic_VitalizeActorStart(void);
 void BMagic_DispatchEffectModeAt1(void);
 void Effect_EndRecovery(void);
 void Effect_FadePaletteIn(void);
