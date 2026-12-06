@@ -20,7 +20,7 @@ MATCH void PlChar_StartFreeFacing(void) {
 
 /* func_801CF1F8 */
 MATCH void PlChar_RunRyuAdultRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharRyuAdultRouteModeHandlers, step, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharRyuAdultRouteStepHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartNearestFacingTurn.h"

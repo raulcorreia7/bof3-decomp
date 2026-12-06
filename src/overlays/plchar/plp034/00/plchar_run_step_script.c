@@ -23,11 +23,11 @@ Callback g_PlCharWalkInteractModeHandlers[3] = {PlChar_StartFacingInteract, PlCh
 
 Callback g_PlCharTeepoRouteModeHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptTeepo, Actor_EndRoute};
 
-Callback g_PlCharPersonalActionModeHandlers[2]    = {PlChar_RunPersonalActionSubMode, PlChar_RunFacingTurnSubMode};
-Callback g_PlCharPersonalActionSubModeHandlers[5] = {func_801CF3C0, PlChar_RunPersonalAction, PlChar_AdvancePaletteScript, PlChar_StartFacingScript, PlChar_ClearSlotRefIfUnused};
+Callback g_PlCharPersonalActionStepHandlers[2]    = {PlChar_RunPersonalActionSubMode, PlChar_RunFacingTurnSubMode};
+Callback g_PlCharPersonalActionSubStepHandlers[5] = {func_801CF3C0, PlChar_RunPersonalAction, PlChar_AdvancePaletteScript, PlChar_StartFacingScript, PlChar_ClearSlotRefIfUnused};
 Callback g_PlCharFacingTurnSubStepHandlers[3]     = {func_801CFC7C, PlChar_UpdateLinkedFacing, PlChar_ClearPanelModeIfUnused};
 
-Callback g_PlCharReiRouteModeHandlers[3] = {PlChar_StartTurnRei, PlChar_RunStepScript, Actor_EndRoute};
+Callback g_PlCharReiRouteStepHandlers[3] = {PlChar_StartTurnRei, PlChar_RunStepScript, Actor_EndRoute};
 
 Callback g_PlCharRouteModeHandlers[3]     = {PlChar_RunRyuRouteMode, PlChar_RunTeepoRouteMode, PlChar_RunReiRouteMode};
 Callback g_PlCharCharacterModeHandlers[3] = {PlChar_RunWalkInteractMode, PlChar_RunPersonalActionMode, PlChar_ClearFieldMode};

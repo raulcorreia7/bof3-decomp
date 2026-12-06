@@ -23,9 +23,9 @@ MATCH void PlChar_StartSpawnedActorTurn(void) {
 /* func_801CF694 */
 #include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
 
-Callback g_PlCharReiRouteModeHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
+Callback g_PlCharReiRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
 
-Callback g_PlCharRyuAdultRouteModeHandlers[3] = {PlChar_StartFacingTurn, PlChar_RunStepScriptRyuAdult, Actor_EndRoute};
+Callback g_PlCharRyuAdultRouteStepHandlers[3] = {PlChar_StartFacingTurn, PlChar_RunStepScriptRyuAdult, Actor_EndRoute};
 
 Callback g_PlCharWalkInteractModeHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingInteract, PlChar_AdvanceScript};
 

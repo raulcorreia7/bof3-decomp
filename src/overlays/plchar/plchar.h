@@ -202,11 +202,11 @@ extern Callback g_PlCharCharacterModeHandlers[];
 extern Callback g_PlCharMomoRouteStepHandlers[];
 extern Callback g_PlCharLinkSlotStepHandlers[];
 extern Callback g_PlCharPecoRouteStepHandlers[];
-extern Callback g_PlCharPersonalActionModeHandlers[];
-extern Callback g_PlCharPersonalActionSubModeHandlers[];
+extern Callback g_PlCharPersonalActionStepHandlers[];
+extern Callback g_PlCharPersonalActionSubStepHandlers[];
 extern Callback g_PlCharFacingTurnSubStepHandlers[];
-extern Callback g_PlCharReiRouteModeHandlers[];
-extern Callback g_PlCharRyuAdultRouteModeHandlers[];
+extern Callback g_PlCharReiRouteStepHandlers[];
+extern Callback g_PlCharRyuAdultRouteStepHandlers[];
 extern Callback g_PlCharNinaAdultRouteStepHandlers[];
 
 /* The retail caller passes the cue word unmasked (the delay slot holds the add, not a zero-extend), so this unit sees the resident dispatcher's argument as a full word. */

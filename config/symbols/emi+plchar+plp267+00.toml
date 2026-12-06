@@ -42,10 +42,10 @@ PlChar_RunCharacterMode = { addr = 0x801D0944, type = "func", source = "indexed 
 g_PlCharGarrRouteStepHandlers = { addr = 0x801D0988, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharGarrFieldTaskStepHandlers = { addr = 0x801D0994, source = "table PlChar_RunGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
 g_PlCharPecoRouteStepHandlers = { addr = 0x801D099C, source = "table PlChar_RunPecoRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharPersonalActionModeHandlers = { addr = 0x801D09A8, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }
-g_PlCharPersonalActionSubModeHandlers = { addr = 0x801D09B0, source = "table of PlChar_RunPersonalActionSubMode" }
+g_PlCharPersonalActionStepHandlers = { addr = 0x801D09A8, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }
+g_PlCharPersonalActionSubStepHandlers = { addr = 0x801D09B0, source = "table of PlChar_RunPersonalActionSubMode" }
 g_PlCharFacingTurnSubStepHandlers = { addr = 0x801D09C4, source = "table of PlChar_RunFacingTurnSubMode" }
-g_PlCharRyuAdultRouteModeHandlers = { addr = 0x801D09D0, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharRyuAdultRouteStepHandlers = { addr = 0x801D09D0, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharWalkInteractModeHandlers = { addr = 0x801D09DC, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801D09E8, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801D09F4, source = "table of PlChar_RunCharacterMode" }

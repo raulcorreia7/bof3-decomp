@@ -26,7 +26,7 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 
 /* func_801CEBFC */
 MATCH void PlChar_RunReiRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharReiRouteModeHandlers, step, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharReiRouteStepHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"

@@ -30,7 +30,7 @@ PlChar_RunCharacterRouteMode = { addr = 0x801CFC2C, type = "func", source = "ind
 PlChar_RunCharacterMode = { addr = 0x801CFC70, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunGarrFieldTaskMode, PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode" }
 g_PlCharGarrRouteStepHandlers = { addr = 0x801CFCB4, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharGarrFieldTaskStepHandlers = { addr = 0x801CFCC0, source = "table PlChar_RunGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
-g_PlCharRyuAdultRouteModeHandlers = { addr = 0x801CFCC8, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharRyuAdultRouteStepHandlers = { addr = 0x801CFCC8, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharWalkInteractModeHandlers = { addr = 0x801CFCD4, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharNinaAdultRouteStepHandlers = { addr = 0x801CFCE0, source = "table PlChar_RunNinaAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharSpawnedActorTurnModeHandlers = { addr = 0x801CFCEC, source = "table PlChar_RunSpawnedActorTurnMode dispatches by its mode, step or sub-step index" }

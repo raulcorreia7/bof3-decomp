@@ -37,10 +37,10 @@ PlChar_ClearModeIfSlotFree = { addr = 0x801D0470, type = "func", source = "Clear
 PlChar_RunCharacterRouteMode = { addr = 0x801D04DC, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunPecoRouteMode, PlChar_RunRyuAdultRouteMode, PlChar_RunNinaAdultRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801D0520, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunPersonalActionMode, PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode" }
 g_PlCharPecoRouteStepHandlers = { addr = 0x801D0564, source = "table PlChar_RunPecoRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharPersonalActionModeHandlers = { addr = 0x801D0570, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }
-g_PlCharPersonalActionSubModeHandlers = { addr = 0x801D0578, source = "table of PlChar_RunPersonalActionSubMode" }
+g_PlCharPersonalActionStepHandlers = { addr = 0x801D0570, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }
+g_PlCharPersonalActionSubStepHandlers = { addr = 0x801D0578, source = "table of PlChar_RunPersonalActionSubMode" }
 g_PlCharFacingTurnSubStepHandlers = { addr = 0x801D058C, source = "table of PlChar_RunFacingTurnSubMode" }
-g_PlCharRyuAdultRouteModeHandlers = { addr = 0x801D0598, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharRyuAdultRouteStepHandlers = { addr = 0x801D0598, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharWalkInteractModeHandlers = { addr = 0x801D05A4, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharNinaAdultRouteStepHandlers = { addr = 0x801D05B0, source = "table PlChar_RunNinaAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharSpawnedActorTurnModeHandlers = { addr = 0x801D05BC, source = "table PlChar_RunSpawnedActorTurnMode dispatches by its mode, step or sub-step index" }

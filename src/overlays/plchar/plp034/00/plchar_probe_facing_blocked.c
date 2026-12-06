@@ -9,7 +9,7 @@ CHAR_DEFINE_CHECK_FACING_BLOCKED(func_801CFEAC);
 
 /* func_801D0050 */
 MATCH void PlChar_RunReiRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharReiRouteModeHandlers, step, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharReiRouteStepHandlers, step, g_Self);
 }
 
 MATCH void PlChar_StartTurnRei(void) {
