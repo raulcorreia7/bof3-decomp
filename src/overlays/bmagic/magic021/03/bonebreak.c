@@ -5,7 +5,7 @@ static void BMagic_DispatchEffectModeAt1(void);
 static void Effect_DrawScreenFade(void);
 
 /* func_801EEC28 */
-MATCH void BMagic_BonebreakTask(void) {
+MATCH static void BMagic_BonebreakTask(void) {
     StepHandlers3 handlers = g_BMagicBonebreakStepHandlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
@@ -122,7 +122,7 @@ MATCH static void BMagic_BonebreakFade(void) {
 }
 
 /* func_801EF2CC */
-MATCH void BMagic_BonebreakWaitTick(void) {
+MATCH static void BMagic_BonebreakWaitTick(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.step += 1;
