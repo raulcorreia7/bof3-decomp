@@ -3,7 +3,8 @@
 #include "area/map.h"
 
 #include "shared/Area_DrawDimQuad.h"
-#include "shared/Actor_SeedPartySlot.h"
+
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* The Wyndia rooftop confrontation: the shop hand-off, the party-size choice and the escape route. */
 /* func_801FA24C */

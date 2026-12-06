@@ -6,7 +6,7 @@ static u8   func_801F38B0(void);
 static void Area_ZubloRingDrawColumn(void);
 
 /* func_801F2C04 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 static void Area_ClearEffectRows(void);
 
@@ -135,7 +135,8 @@ MATCH static void Area_ZubloRingStart(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
 }
 
-#include "overlays/area/shared/Area_ZubloRingGrow.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ZubloRingGrow.inc.c"
 
 /* func_801F31EC */
 MATCH static void Area_ZubloRingFade(void) {
@@ -149,7 +150,8 @@ MATCH static void Area_ZubloRingFade(void) {
     }
 }
 
-#include "overlays/area/shared/Area_DrawRingColumn.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_DrawRingColumn.inc.c"
 
 /* func_801F3268 */
 MATCH static void Area_ZubloRingDrawColumn(void) {

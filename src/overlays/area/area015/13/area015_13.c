@@ -22,12 +22,14 @@ MATCH static void Area_EnableAllDrawFlags(void) {
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
 }
 
-#include "overlays/area/shared/Area_SubCameraOffsetY20.h"
-#include "overlays/area/shared/Area_AddCameraOffsetY20.h"
-#include "overlays/area/shared/Area_ResetCameraOffsetY.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SubCameraOffsetY20.inc.c"
+
+#include "overlays/area/shared/Area_AddCameraOffsetY20.inc.c"
+
+#include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"
 
 /* func_801F2D78 */
-/* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
 #include "common/util.h"

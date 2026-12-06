@@ -413,7 +413,10 @@ MATCH static void Area_AnswerPickMessageScript_801F3C94(void) {
     }
 }
 
-#include "overlays/area/shared/Area_SubCameraOffsetY20.h"
-#include "overlays/area/shared/Area_AddCameraOffsetY20.h"
-#include "overlays/area/shared/Area_ResetCameraOffsetY.h"
-#include "overlays/area/shared/Actor_Spawn.h"
+#include "overlays/area/shared/Area_SubCameraOffsetY20.inc.c"
+
+#include "overlays/area/shared/Area_AddCameraOffsetY20.inc.c"
+
+#include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"
+
+#include "overlays/area/shared/Actor_Spawn.inc.c"

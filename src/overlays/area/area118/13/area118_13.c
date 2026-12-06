@@ -104,7 +104,8 @@ MATCH static void Area_FactoryGateUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F511C + 0x50, SELF(Actor)->header.step);
 }
 
-#include "overlays/area/shared/func_801F2C48.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/func_801F2C48.inc.c"
 
 static void Area_FactoryDrawGate(s32 sample_height);
 static void Area_FactoryWallShine(void);
@@ -440,7 +441,8 @@ MATCH static void Area_FactoryWallWaitSet(void) {
     Area_FactoryDrawWall(0, 64);
 }
 
-#include "overlays/area/shared/Area_FadingCellStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_FadingCellStep.inc.c"
 
 /* func_801F447C */
 MATCH static void Area_FactoryWallFlash(void) {

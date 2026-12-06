@@ -54,7 +54,8 @@ MATCH static void Scene_CedarWoodsBunyanPart1Run(void) {
     }
 }
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FB2F8 */
 MATCH static void Scene_ModeIdle_801FB2F8(void) {
@@ -74,7 +75,8 @@ MATCH static void Scene_CedarWoodsBunyanPart2Run(void) {
     }
 }
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FB36C */
 MATCH static void Scene_CedarWoodsBunyanPart3Run(void) {

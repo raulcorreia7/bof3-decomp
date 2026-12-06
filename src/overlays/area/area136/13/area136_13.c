@@ -35,7 +35,8 @@ MATCH static void Area_AnswerPickMessageScript_801F2D2C(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_WalkWhileWithinLimit.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_WalkWhileWithinLimit.inc.c"
 
 /* func_801F2D68 */
 MATCH static void Actor_WalkWhileWithinLimit(void) {
@@ -172,9 +173,10 @@ MATCH void Area_SpawnLeaderEffect1(void) {
     }
 }
 
-#include "overlays/area/shared/Area_SubCameraOffsetY2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SubCameraOffsetY2.inc.c"
 
-#include "overlays/area/shared/Area_AddCameraOffsetY2.h"
+#include "overlays/area/shared/Area_AddCameraOffsetY2.inc.c"
 
 /* func_801F3198 */
 MATCH void Area_BoostCounterEvent(void) {

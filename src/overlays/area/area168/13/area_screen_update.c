@@ -1,7 +1,7 @@
 /* The screen slide and area update shared by the area overlays. */
 #include "area168_13.h"
 
-#include "overlays/area/shared/Actor_SlideScreenDown16.h"
+#include "overlays/area/shared/Actor_SlideScreenDown16.inc.c"
 
 /* Draws the area168 floor quad twice, once per sprite row: the corners start level with the
  * work record's ground, then each pass lifts them to the terrain and queues its cell primitive. */

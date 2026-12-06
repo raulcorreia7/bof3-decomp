@@ -45,9 +45,10 @@ MATCH static void Area_AnswerDeclineLater_801F2D10(void) {
 }
 
 /* func_801F2D54 */
-#include "overlays/area/shared/Area_EnterWyndiaTeleporter.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_EnterWyndiaTeleporter.inc.c"
 
-#include "overlays/area/shared/Actor_RunAreaStep.h"
+#include "overlays/area/shared/Actor_RunAreaStep.inc.c"
 
 /* func_801F2DB4 */
 MATCH static s32 Area_TestStepTrigger(s32 x, s32 y) {
@@ -63,10 +64,12 @@ MATCH static s32 Area_StartMasterEvent(void) {
 }
 
 /* func_801F2EA0 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
-#include "overlays/area/shared/Actor_SnapToGround.h"
+#include "overlays/area/shared/Actor_SnapToGround.inc.c"
 
 static void Area_DrawLightPillar(s32* pos);
-#include "overlays/area/shared/Area_DrawActorLightPillar.h"
-#include "overlays/area/shared/Area_DrawLightPillar.h"
+
+#include "overlays/area/shared/Area_DrawActorLightPillar.inc.c"
+
+#include "overlays/area/shared/Area_DrawLightPillar.inc.c"

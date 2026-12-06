@@ -2,8 +2,7 @@
 #include "area110_13.h"
 
 /* area110's code in link order: one translation unit for the whole .text run. */
-
-#include "overlays/area/shared/Area_SpawnWeightedActor.h"
+#include "overlays/area/shared/Area_SpawnWeightedActor.inc.c"
 
 /* Area_SpawnWeightedActorOp */
 MATCH static void Area_SpawnWeightedActorOp(void) {

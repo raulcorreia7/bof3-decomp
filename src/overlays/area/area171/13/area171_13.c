@@ -168,7 +168,8 @@ MATCH void Area_DrawEntryCellQuads(s32 sample_ground) {
     }
 }
 
-#include "overlays/area/shared/Area_PlantPulseDraw.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_PlantPulseDraw.inc.c"
 
 /* func_801F34F8 */
 MATCH static void Area_AnswerStartInn(void) {

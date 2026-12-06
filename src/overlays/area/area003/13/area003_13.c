@@ -26,7 +26,8 @@ MATCH static void Area_AnswerMasterComeBackStronger_801F2CEC(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA003_MASTER_COME_BACK_STRONGER);
 }
 
-#include "overlays/area/shared/Area_ClearCellCodes.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ClearCellCodes.inc.c"
 
 /* func_801F2D88 */
 MATCH static void Area_SetCellCodes(void) {

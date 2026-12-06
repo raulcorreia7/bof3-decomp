@@ -92,9 +92,10 @@ MATCH static void Area_SetSceneMode1(void) {
     g_AreaSceneMode = 1;
 }
 
-#include "overlays/area/shared/Area_EndCutscene.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_EndCutscene.inc.c"
 
-#include "overlays/area/shared/Actor_PlaceAtFocus.h"
+#include "overlays/area/shared/Actor_PlaceAtFocus.inc.c"
 
 static void Area_HeightSampleForward(void);
 static void func_801F45C8(void);
@@ -108,10 +109,11 @@ MATCH static void Area_SetSceneMode2(void) {
     g_AreaSceneMode = 2;
 }
 
-#include "overlays/area/shared/UI_MessageShowPartySlot0.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageShowPartySlot0.inc.c"
 
 /* func_801F3AE4 */
-#include "overlays/area/shared/Area_ShowPartyMessage1.h"
+#include "overlays/area/shared/Area_ShowPartyMessage1.inc.c"
 
 /* func_801F3BA8 */
 MATCH static void UI_MessageAnswerSelect(void) {

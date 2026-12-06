@@ -549,7 +549,8 @@ MATCH static void func_800C31F0(void) {
     Boss_CopyEffectTransform();
 }
 
-#include "shared/Area_RoundSpriteCoordinate.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_RoundSpriteCoordinate.inc.c"
 
 MATCH static void func_800C3284(void) {
     SELF(PartyMember)->header.flags   = g_BattleEffectBattler->header.flags;

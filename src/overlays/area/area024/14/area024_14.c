@@ -429,7 +429,8 @@ MATCH static s32 Area_DebrisShardsDraw(void) {
     return result;
 }
 
-#include "overlays/area/shared/Area_SpriteExpandStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SpriteExpandStep.inc.c"
 
 /* Area_ExpandSpriteStep */
 /* Area_ExpandSpriteStep */
@@ -438,7 +439,8 @@ MATCH static void Area_ExpandSpriteStep(void) {
     AREA_SPRITE_EXPAND_STEP(D_801F5B00);
 }
 
-#include "overlays/area/shared/Area_SpriteDriftStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SpriteDriftStep.inc.c"
 
 /* Area_DriftSpriteStep */
 /* Area_DriftSpriteStep */

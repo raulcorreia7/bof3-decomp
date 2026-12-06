@@ -115,7 +115,8 @@ MATCH static s32 Area_UpdateMarker(void) {
     SYS_DISPATCH_BYTE(s_MarkerModeHandlers, SELF(Actor)->header.mode);
 }
 
-#include "shared/Actor_TrackFocus.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_TrackFocus.inc.c"
 
 /* func_801F2D18 */
 MATCH void Area_DiscGrow(void) {
@@ -157,16 +158,17 @@ MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
-#include "shared/GFX_DrawShadedDisc.h"
+/* Shared code, placed here for link order. */
+#include "shared/GFX_DrawShadedDisc.inc.c"
 
 /* func_801F30A8 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
-#include "shared/Actor_StartFadePair.h"
+#include "shared/Actor_StartFadePair.inc.c"
 
 /* func_801F30EC */
 MATCH void Area_StartRecordFadePair(void) {
     ACTOR_START_FADE_PAIR(D_801F3F8C);
 }
 
-#include "shared/Actor_Reveal.h"
+#include "shared/Actor_Reveal.inc.c"

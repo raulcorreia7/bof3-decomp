@@ -75,13 +75,14 @@ MATCH static void Area_SubCameraOffsetX20(void) {
     g_AreaCameraOffsetX      = g_AreaCameraOffsetX - 0x14;
 }
 
-#include "overlays/area/shared/Area_ResetCameraOffsetX.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ResetCameraOffsetX.inc.c"
 
-#include "overlays/area/shared/Area_AddCameraOffsetY20.h"
+#include "overlays/area/shared/Area_AddCameraOffsetY20.inc.c"
 
-#include "overlays/area/shared/Area_SubCameraOffsetY20.h"
+#include "overlays/area/shared/Area_SubCameraOffsetY20.inc.c"
 
-#include "overlays/area/shared/Area_ResetCameraOffsetY.h"
+#include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"
 
 /* func_801F45E4 */
 MATCH static void Area_Actor6StepRight(void) {
@@ -99,4 +100,4 @@ MATCH static void Area_Actor6StepLeft(void) {
     *counter -= 0x800;
 }
 
-#include "overlays/area/shared/Area_ClearCellCodes.h"
+#include "overlays/area/shared/Area_ClearCellCodes.inc.c"

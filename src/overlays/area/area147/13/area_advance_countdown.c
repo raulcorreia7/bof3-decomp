@@ -1,7 +1,7 @@
 /* The countdown step and area update shared by the area overlays. */
 #include "area147_13.h"
 
-#include "overlays/area/shared/Area_AdvanceCountdown.h"
+#include "overlays/area/shared/Area_AdvanceCountdown.inc.c"
 
 /* Draws the area147 floor quad once per part row, then the extra quad the work
  * record's unk_32 row selects, and queues each cell primitive. */

@@ -5,7 +5,7 @@ static void Area_LineEffectDrawRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0, s
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 static void Area_LineEffectPushParty(s32 mode);
 static void func_801F3A7C(); /* the callers pass two pointers the body never reads */
@@ -240,7 +240,7 @@ MATCH static void func_801F3A7C(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
-#include "overlays/area/shared/func_801F2C48.h"
+#include "overlays/area/shared/func_801F2C48.inc.c"
 
 MATCH static void func_801F3AD0(void) {
     Actor* work;
@@ -266,7 +266,8 @@ MATCH static void func_801F3AD0(void) {
 }
 
 /* func_801F3C68 */
-#include "overlays/area/shared/Actor_AdvanceWhenPartyNear.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_AdvanceWhenPartyNear.inc.c"
 
 /* func_801F3DA8 */
 MATCH static void Actor_SlideScreenOffBottom(void) {
@@ -280,4 +281,4 @@ MATCH static void Actor_SlideScreenOffBottom(void) {
     Area_Update();
 }
 
-#include "overlays/area/shared/Actor_AdvanceWhenPartyAway.h"
+#include "overlays/area/shared/Actor_AdvanceWhenPartyAway.inc.c"

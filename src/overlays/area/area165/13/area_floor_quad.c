@@ -2,8 +2,7 @@
 #include "area165_13.h"
 
 /* func_801F30D4 */
-
-#include "overlays/area/shared/Area_UpdateFloorQuad.h"
+#include "overlays/area/shared/Area_UpdateFloorQuad.inc.c"
 
 /* func_801F3418 */
 MATCH static void Area_UpdateStep_801F3418(void) {
@@ -32,7 +31,8 @@ MATCH static void func_801F345C(void) {
     check->header.step      = state + 1;
 }
 
-#include "overlays/area/shared/Actor_AdvanceTimer.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_AdvanceTimer.inc.c"
 
 MATCH static void func_801F3518(void) {
     u16 screen_y;

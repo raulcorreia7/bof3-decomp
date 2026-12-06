@@ -9,7 +9,8 @@ MATCH static s32 Area_EnterRelayPointPortal(void) {
     Game_RequestAreaChange(AREA_ID_RELAY_POINT_A_PORTAL, TO_COORD(12) + COORD_HALF, TO_COORD(88), AREA_ENTRY_MAP_LOADING | FACING_UP);
 }
 
-#include "overlays/area/shared/Actor_RunAreaStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_RunAreaStep.inc.c"
 
 MATCH static void func_801F2C68(void) {
     g_Game.current->status.field.flags.unsigned_value &= 0xFE;
@@ -38,10 +39,12 @@ MATCH static void Area_ContainerYardStartEvent2CSelection4(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2D90 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
-#include "overlays/area/shared/Actor_SnapToGround.h"
+#include "overlays/area/shared/Actor_SnapToGround.inc.c"
 
 static void Area_DrawLightPillar(s32* pos);
-#include "overlays/area/shared/Area_DrawActorLightPillar.h"
-#include "overlays/area/shared/Area_DrawLightPillar.h"
+
+#include "overlays/area/shared/Area_DrawActorLightPillar.inc.c"
+
+#include "overlays/area/shared/Area_DrawLightPillar.inc.c"

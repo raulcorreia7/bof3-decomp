@@ -1,15 +1,16 @@
 /* area188: code that recurs in other area overlays. */
 #include "area188_13.h"
 
-#include "overlays/area/shared/Area_DrawSpinTriangle.h"
+#include "overlays/area/shared/Area_DrawSpinTriangle.inc.c"
 
 MATCH static void Area_DrawSpinTriangle(const SpinEffect* spin) {
     Area_DrawSpinTriangleOn(spin, 2);
 }
 
-#include "shared/Area_InitSpin.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_InitSpin.inc.c"
 
-#include "overlays/area/shared/Area_DrawSlotRecords.h"
+#include "overlays/area/shared/Area_DrawSlotRecords.inc.c"
 
 /* func_801F44B4 */
 MATCH void Area_BlackShipDrawSlots(void) {
@@ -91,18 +92,20 @@ MATCH void func_801F477C(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_WalkWhileWithinLimit.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_WalkWhileWithinLimit.inc.c"
 
 /* func_801F4840 */
 MATCH static void Actor_WalkWhileWithinLimit(void) {
     Area_WalkWhileWithinLimit(D_801F6898);
 }
 
-#include "overlays/area/shared/Area_AddCameraOffsetY2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_AddCameraOffsetY2.inc.c"
 
-#include "overlays/area/shared/Area_SubCameraOffsetY2.h"
+#include "overlays/area/shared/Area_SubCameraOffsetY2.inc.c"
 
-#include "overlays/area/shared/Area_ResetCameraOffsetY.h"
+#include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"
 
 /* func_801F494C */
 MATCH static void Area_SetCellCodes(void) {

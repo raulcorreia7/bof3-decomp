@@ -347,13 +347,14 @@ MATCH static void Area_ChimeraDrawFloor(s32 shade, s32 rise) {
     }
 }
 
-#include "overlays/area/shared/UI_MessageShowPartySlot0.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageShowPartySlot0.inc.c"
 
 /* func_801F3AA4 */
-#include "overlays/area/shared/Area_ShowPartyMessage1.h"
+#include "overlays/area/shared/Area_ShowPartyMessage1.inc.c"
 
 /* func_801F3B68 */
-#include "overlays/area/shared/Area_ShowPartyMessage2.h"
+#include "overlays/area/shared/Area_ShowPartyMessage2.inc.c"
 
 /* func_801F3C2C */
 MATCH static void Area_ShowPartyMessage3(void) {
@@ -421,7 +422,8 @@ MATCH static void func_801F4050(void) {
     }
 }
 
-#include "overlays/area/shared/Area_SkipScriptIfAdultRyu.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SkipScriptIfAdultRyu.inc.c"
 
 /* func_801F4164 */
 MATCH void Area_ChimeraEvent(void) {

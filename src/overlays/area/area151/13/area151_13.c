@@ -1,7 +1,7 @@
 /* area151: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area151_13.h"
 
-#include "overlays/area/shared/UI_MessageClearOnCancel.h"
+#include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
 MATCH static void func_801F2C38(void) {
     s8* state;

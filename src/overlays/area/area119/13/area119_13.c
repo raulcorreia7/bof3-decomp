@@ -179,7 +179,8 @@ MATCH void Area_HugeSlugSlideWait(void) {
     Area_HugeSlugDrawSlide();
 }
 
-#include "overlays/area/shared/Area_ScreenSlideUpStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ScreenSlideUpStep.inc.c"
 
 /* func_801F3114 */
 MATCH static void Area_HugeSlugSlideOut(void) {
@@ -204,7 +205,8 @@ MATCH static void Area_HugeSlugSlideHold(void) {
     SELF(Actor)->header.step = 4;
 }
 
-#include "overlays/area/shared/Area_ScreenSlideDownStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ScreenSlideDownStep.inc.c"
 
 /* func_801F3210 */
 MATCH static void Area_HugeSlugSlideIn(void) {
@@ -424,7 +426,8 @@ MATCH static void Area_HugeSlugColumnStart(void) {
     SELF(Actor)->header.step++;
 }
 
-#include "overlays/area/shared/Area_TimedDrawStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_TimedDrawStep.inc.c"
 
 /* Area_DrawTimedStep */
 /* Area_DrawTimedStep */
@@ -501,11 +504,12 @@ MATCH static void Area_ClaimPartySlot0Type1(void) {
     Area_ClaimPartyActor(0, (D_801F45C4 + 0x80u), 1);
 }
 
-#include "overlays/area/shared/Area_AddCameraOffsetY2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_AddCameraOffsetY2.inc.c"
 
-#include "overlays/area/shared/Area_SubCameraOffsetY2.h"
+#include "overlays/area/shared/Area_SubCameraOffsetY2.inc.c"
 
-#include "overlays/area/shared/Area_ResetCameraOffsetY.h"
+#include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"
 
 /* Area_ClaimPartySlot0Type4 */
 /* Area_ClaimPartySlot0Type4 */

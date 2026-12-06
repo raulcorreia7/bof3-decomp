@@ -9,7 +9,7 @@ static void Area_BlockRestore(s32 x, s32 y);
 static void func_801F431C(void);
 
 /* func_801F2CC4 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 MATCH static void func_801F2D08(void) {
     SpawnedActor* slot;
@@ -107,7 +107,8 @@ MATCH static void Area_EffectRowsSpawn(void) {
     }
 }
 
-#include "overlays/area/shared/Area_FindFreeWorkRow.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_FindFreeWorkRow.inc.c"
 
 /* func_801F3194 */
 MATCH static void Area_ClearEffectRows(void) {

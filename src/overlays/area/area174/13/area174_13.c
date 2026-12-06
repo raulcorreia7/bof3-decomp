@@ -224,7 +224,8 @@ MATCH static void Area_MyriaRoomCellLiftUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F4FAC + 0x10, SELF(Actor)->header.step);
 }
 
-#include "overlays/area/shared/func_801F2C48.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/func_801F2C48.inc.c"
 
 /* func_801F3490 */
 MATCH static void Area_MyriaRoomCellLiftPlace(void) {
@@ -251,9 +252,8 @@ MATCH static void Area_MyriaRoomCellLiftPlace(void) {
 }
 
 /* func_801F363C */
+#include "overlays/area/shared/Actor_AdvanceWhenPartyNear.inc.c"
 
-#include "overlays/area/shared/Actor_AdvanceWhenPartyNear.h"
+#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.h"
-
-#include "overlays/area/shared/Actor_AdvanceWhenPartyAway.h"
+#include "overlays/area/shared/Actor_AdvanceWhenPartyAway.inc.c"

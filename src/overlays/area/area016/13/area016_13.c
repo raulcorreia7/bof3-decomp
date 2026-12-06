@@ -3,8 +3,7 @@
 
 /* Declared file-locally: this module's shared header omits the byte; sibling
  * overlays' area016_13.h declare it s8. */
-
-#include "overlays/area/shared/UI_MessageClearOnCancel.h"
+#include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
 /* func_801F2C38 */
 MATCH void Fishing_ShowLocation(void) {
@@ -101,4 +100,4 @@ MATCH void Fishing_ShowLocation(void) {
 }
 
 /* func_801F2EEC */
-#include "overlays/area/shared/Area_StepByCellCode.h"
+#include "overlays/area/shared/Area_StepByCellCode.inc.c"

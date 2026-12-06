@@ -7,7 +7,7 @@ static u8   Area_RingEffectStep(void);
 static void Area_AllocRing(void);
 
 /* func_801F2C04 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 /* func_801F2C48 */
 MATCH void Area_RingEffectStart(void) {

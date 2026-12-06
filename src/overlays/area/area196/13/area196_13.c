@@ -304,10 +304,11 @@ MATCH void func_801F38C0(void) {
     }
 }
 
-#include "overlays/area/shared/UI_MessageShowPartySlot0.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageShowPartySlot0.inc.c"
 
 /* func_801F4054 */
-#include "overlays/area/shared/Area_ShowPartyMessage1.h"
+#include "overlays/area/shared/Area_ShowPartyMessage1.inc.c"
 
 /* func_801F4118 */
 MATCH static void Area_SetSceneMode1(void) {

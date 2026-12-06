@@ -194,8 +194,10 @@ MATCH static void Area_DesertBattlefieldQuadSpritesSpawnRandom(u8 count) {
     }
 }
 
-#include "overlays/area/shared/Area_FindFreeWorkRow.h"
-#include "shared/Area_ClearWorkColumn.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_FindFreeWorkRow.inc.c"
+
+#include "shared/Area_ClearWorkColumn.inc.c"
 
 /* func_801F33B0 */
 MATCH static s32 Area_DesertBattlefieldQuadSpritesRun(void) {
@@ -242,7 +244,8 @@ MATCH static s32 Area_DesertBattlefieldQuadSpritesRun(void) {
     return handled;
 }
 
-#include "overlays/area/shared/Area_SpawnWeightedActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SpawnWeightedActor.inc.c"
 
 /* func_801F362C */
 MATCH static void Area_BattlefieldSpawnWeightedActor(void) {

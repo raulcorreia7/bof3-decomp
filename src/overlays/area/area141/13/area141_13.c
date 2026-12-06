@@ -231,7 +231,8 @@ MATCH void Area_RyuDreamShadeUpStart(void) {
     SELF(Actor)->vars[1] = 1;
 }
 
-#include "overlays/area/shared/Area_FadeActorTint.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_FadeActorTint.inc.c"
 
 MATCH void func_801F390C(void) {
     AREA_FADE_ACTOR_TINT_BODY(4);

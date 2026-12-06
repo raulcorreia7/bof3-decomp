@@ -46,9 +46,9 @@ MATCH static void func_801F2CEC(void) {
     }
 }
 
-#include "overlays/area/shared/Area_SubCameraOffsetY4.h"
+#include "overlays/area/shared/Area_SubCameraOffsetY4.inc.c"
 
-#include "overlays/area/shared/Area_AddCameraOffsetY4.h"
+#include "overlays/area/shared/Area_AddCameraOffsetY4.inc.c"
 
 /* func_801F2DBC */
-#include "overlays/area/shared/Area_SaveLeaderFacing.h"
+#include "overlays/area/shared/Area_SaveLeaderFacing.inc.c"

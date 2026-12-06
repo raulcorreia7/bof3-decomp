@@ -32,7 +32,8 @@ MATCH static void Area_SubCameraOffsetX2(void) {
     g_AreaCameraOffsetX      = g_AreaCameraOffsetX - 2;
 }
 
-#include "overlays/area/shared/Area_ResetCameraOffsetX.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ResetCameraOffsetX.inc.c"
 
 /* func_801F5200 */
 MATCH static void Area_SpawnType1AtLeader(void) {
@@ -97,7 +98,8 @@ MATCH static void Area_SpawnType3AtMember2(void) {
     AREA_CLAIM_MEMBER_SLOT(2, 3);
 }
 
-#include "overlays/area/shared/Area_ResetCameraOffsetY.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"
 
 /* Spawn an actor record at the focus point and copy the work position into it. */
 static inline void Area_SpawnActorAtFocus(void) {

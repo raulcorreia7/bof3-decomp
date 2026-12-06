@@ -8,7 +8,8 @@
 MATCH static s32 Area_DoNothing(void) {
 }
 
-#include "overlays/area/shared/UI_MessageClearOnCancel.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
 MATCH void func_801F2C40(void) {
     if (g_UIMessageChoice == 0) {
@@ -40,10 +41,12 @@ MATCH static void func_801F2CE0(void) {
     }
 }
 
-#include "overlays/area/shared/Area_SubCameraOffsetY10.h"
-#include "overlays/area/shared/Area_AddCameraOffsetY10.h"
-#include "overlays/area/shared/Area_SubCameraOffsetY20.h"
-#include "overlays/area/shared/Area_AddCameraOffsetY20.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_CameraOffsetY10.inc.c"
+
+#include "overlays/area/shared/Area_SubCameraOffsetY20.inc.c"
+
+#include "overlays/area/shared/Area_AddCameraOffsetY20.inc.c"
 
 /* func_801F2E18 */
 MATCH static void Area_ZigBoatSubCameraOffsetY30(void) {
@@ -57,11 +60,13 @@ MATCH static void Area_ZigBoatAddCameraOffsetY30(void) {
     g_AreaCameraOffsetY      = g_AreaCameraOffsetY + 0x1E;
 }
 
-#include "overlays/area/shared/Area_SubCameraOffsetY2.h"
-#include "overlays/area/shared/Area_AddCameraOffsetY2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SubCameraOffsetY2.inc.c"
+
+#include "overlays/area/shared/Area_AddCameraOffsetY2.inc.c"
 
 /* func_801F2EB8 */
-#include "overlays/area/shared/Area_SaveLeaderFacing.h"
+#include "overlays/area/shared/Area_SaveLeaderFacing.inc.c"
 
 MATCH static void func_801F2ED0(void) {
     s32* counter;
@@ -82,7 +87,8 @@ MATCH static void Area_ZigBoatStartEvent22(void) {
     g_SceneEventState.mode = 0x22;
 }
 
-#include "shared/Scene_ClearEventState.h"
+/* Shared code, placed here for link order. */
+#include "shared/Scene_ClearEventState.inc.c"
 
 MATCH void func_801F2F54(void) {
     s8* state;

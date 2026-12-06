@@ -32,7 +32,8 @@ MATCH static void Area_StartScrollRoute(void) {
     Area_ScrollStartRoute(4);
 }
 
-#include "overlays/area/shared/Area_ClearCellCodesColumns31And32.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ClearCellCodesColumns31And32.inc.c"
 
 /* func_801F2D6C */
 /* Stops the music sequence. */

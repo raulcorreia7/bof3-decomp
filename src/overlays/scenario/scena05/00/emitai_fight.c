@@ -2,7 +2,7 @@
 #include "scena05_00.h"
 #include "area/map.h"
 
-#include "shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FB66C */
 MATCH void Scene_EmitaiFightRun(void) {

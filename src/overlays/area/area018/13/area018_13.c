@@ -17,4 +17,4 @@ MATCH static void Area_SkipScriptUnlessGarr(void) {
     }
 }
 
-#include "overlays/area/shared/Area_ClearCellCodesColumns31And32.h"
+#include "overlays/area/shared/Area_ClearCellCodesColumns31And32.inc.c"

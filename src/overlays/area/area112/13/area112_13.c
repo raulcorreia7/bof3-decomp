@@ -169,10 +169,11 @@ MATCH static void Area_RelayChangeArea(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_RunAreaStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_RunAreaStep.inc.c"
 
 /* func_801F366C */
-#include "overlays/area/shared/UI_MessageShowPartySlot0.h"
+#include "overlays/area/shared/UI_MessageShowPartySlot0.inc.c"
 
 /* func_801F3730 */
 MATCH static void Area_RelayChoiceDestination(void) {
@@ -282,7 +283,8 @@ MATCH u8 Area_RelayCellHook(u8 x, u8 y) {
     return 1;
 }
 
-#include "overlays/area/shared/Area_FindMemberAt.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_FindMemberAt.inc.c"
 
 /* Returns whether a party member's offset position lies inside one of the four zones. */
 /* func_801F3CF0 */
@@ -309,13 +311,14 @@ MATCH bool Area_IsMemberNearBoxes(void) {
 }
 
 /* func_801F3E14 */
-#include "overlays/area/shared/Area_RunMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
-#include "overlays/area/shared/Actor_SnapToGround.h"
+#include "overlays/area/shared/Actor_SnapToGround.inc.c"
 
-#include "overlays/area/shared/Area_DrawActorLightPillar.h"
+#include "overlays/area/shared/Area_DrawActorLightPillar.inc.c"
 
-#include "overlays/area/shared/Area_DrawLightPillar.h"
+#include "overlays/area/shared/Area_DrawLightPillar.inc.c"
 
 Callback g_AreaStepHandlers[5] = {func_801F2C5C, func_801F2DA0, func_801F2E14, func_801F2DA0, func_801F2D18};
 

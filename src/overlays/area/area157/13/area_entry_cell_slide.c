@@ -6,7 +6,8 @@ MATCH static void Area_UpdateStep_801F3440(void) {
     SYS_DISPATCH_BYTE(D_801F3924, SELF(Actor)->header.step);
 }
 
-#include "overlays/area/shared/func_801F2C48.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/func_801F2C48.inc.c"
 
 MATCH static void func_801F3484(void) {
     AREA_START_ENTRY_CELL(D_801F3924, 256, -2);

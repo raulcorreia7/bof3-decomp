@@ -131,14 +131,16 @@ MATCH static s32 Area_ZombieDragonDrawShards(void) {
     return result;
 }
 
-#include "overlays/area/shared/Area_SpriteExpandStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SpriteExpandStep.inc.c"
 
 /* func_801F30FC */
 MATCH void Area_ZombieDragonShardFly(void) {
     AREA_SPRITE_EXPAND_STEP(D_801F63EC);
 }
 
-#include "overlays/area/shared/Area_SpriteDriftStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SpriteDriftStep.inc.c"
 
 /* func_801F3198 */
 MATCH void Area_ZombieDragonShardDrift(void) {
@@ -391,7 +393,8 @@ MATCH void Area_ZombieDragonDiscEnd(void) {
     Actor_Clear();
 }
 
-#include "shared/Area_DrawScreenTint.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_DrawScreenTint.inc.c"
 
 MATCH void Area_DrawScreenTint(void) {
     Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
@@ -423,7 +426,8 @@ MATCH static void Area_ZombieDragonRefreshSprites(void) {
     SELF_SET(saved);
 }
 
-#include "shared/GFX_DrawShadedDisc.h"
+/* Shared code, placed here for link order. */
+#include "shared/GFX_DrawShadedDisc.inc.c"
 
 /* func_801F3F34 */
 MATCH static void Area_CellPaletteFlash(void) {

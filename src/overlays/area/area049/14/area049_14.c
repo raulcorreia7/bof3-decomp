@@ -13,7 +13,8 @@ MATCH static s32 Area_AnswerPickMessageFlag59(void) {
 }
 
 /* func_801F2C54 */
-#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.inc.c"
 
 /* func_801F2C80 */
 MATCH static void Area_MoveEventFlag2To3(void) {
@@ -191,11 +192,12 @@ MATCH static void func_801F33C4(void) {
     }
 }
 
-#include "overlays/area/shared/Area_AddCameraOffsetY20.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_AddCameraOffsetY20.inc.c"
 
-#include "overlays/area/shared/Area_SubCameraOffsetY20.h"
+#include "overlays/area/shared/Area_SubCameraOffsetY20.inc.c"
 
-#include "overlays/area/shared/Area_ResetCameraOffsetY.h"
+#include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"
 
 /* Area_ClaimPartySlot0Type4 */
 /* Area_ClaimPartySlot0Type4 */
@@ -252,11 +254,12 @@ MATCH static void Area_SpawnSparksForMomo(void) {
 MATCH static void Area_DoNothing(void) {
 }
 
-#include "overlays/area/shared/Area_SubCameraOffsetY4.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SubCameraOffsetY4.inc.c"
 
-#include "overlays/area/shared/Area_AddCameraOffsetY4.h"
+#include "overlays/area/shared/Area_AddCameraOffsetY4.inc.c"
 
-#include "overlays/area/shared/Area_ResetCameraOffsetYStatements.h"
+#include "overlays/area/shared/Area_ResetCameraOffsetYStatements.inc.c"
 
 /* func_801F3750 */
 MATCH static void Area_ResetCameraOffsetY_801F3750(void) {

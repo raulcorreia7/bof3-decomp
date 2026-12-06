@@ -2,9 +2,8 @@
 #include "area158_13.h"
 
 /* func_801F2DB8 */
+#include "overlays/area/shared/Actor_AdvanceWhenPartyNear.inc.c"
 
-#include "overlays/area/shared/Actor_AdvanceWhenPartyNear.h"
+#include "overlays/area/shared/Actor_SlideScreenOffBottom.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenOffBottom.h"
-
-#include "overlays/area/shared/Actor_AdvanceWhenPartyAway.h"
+#include "overlays/area/shared/Actor_AdvanceWhenPartyAway.inc.c"

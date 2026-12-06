@@ -3,7 +3,8 @@
 #include "area/map.h"
 
 #include "shared/Area_DrawDimQuad.h"
-#include "shared/Actor_SeedPartySlot.h"
+
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801F9AA0 */
@@ -180,7 +181,9 @@ MATCH static void Scene_BunyanBeforeNuePart1Run(void) {
 }
 
 #include "shared/Area_DrawDimQuad.h"
-#include "shared/Actor_SeedPartySlot.h"
+
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FA244 */
 MATCH static void Scene_ModeIdle_801FA244(void) {

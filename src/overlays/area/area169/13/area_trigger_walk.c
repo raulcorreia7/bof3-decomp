@@ -1,7 +1,7 @@
 /* area169: code that recurs in other area overlays. */
 #include "area169_13.h"
 
-#include "overlays/area/shared/Area_PlantPulseDraw.h"
+#include "overlays/area/shared/Area_PlantPulseDraw.inc.c"
 
 /* func_801F3524 */
 MATCH static void Area_ClearCellEventFlag(void) {

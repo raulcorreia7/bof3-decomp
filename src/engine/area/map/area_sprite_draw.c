@@ -156,7 +156,8 @@ MATCH void Area_DrawObjectSprite(void) {
     }
 }
 
-#include "shared/Area_RoundSpriteCoordinate.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_RoundSpriteCoordinate.inc.c"
 
 /* Packs the work record's texture-page and CLUT selector into the 16-bit word the caller stores: page base 0x1E0/0x1F0 (bit 0x04 of work byte 0x24) plus the page from byte 0x27 shifted up six, and the sub-page bits from byte 0x28's type. */
 MATCH void Area_BuildClut(u16* dest) {

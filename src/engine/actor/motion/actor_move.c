@@ -1,7 +1,7 @@
 /* The actor velocity clear and move. */
 #include "engine/game/00/game_00.h"
 
-#include "shared/Actor_ClearVelocity.h"
+#include "shared/Actor_ClearVelocity.inc.c"
 
 /* func_801C57B4 */
 MATCH void Actor_Move(void) {

@@ -332,9 +332,9 @@ MATCH void Area_DeisBurstRise(void) {
     }
 }
 
-#include "overlays/area/shared/Area_UpdateSpawn.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SpawnUpdate.inc.c"
 
-#include "overlays/area/shared/Area_SpawnSlotStep.h"
 
 /* func_801F3B5C */
 MATCH void Area_DeisBurstLaunch(void) {

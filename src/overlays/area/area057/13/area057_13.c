@@ -2,7 +2,7 @@
 #include "area057_13.h"
 
 /* func_801F2C04 */
-#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.h"
+#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.inc.c"
 
 /* Area_ClaimPartySlot0Type2 */
 /* Area_ClaimPartySlot0Type2 */

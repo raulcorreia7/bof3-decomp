@@ -312,15 +312,16 @@ MATCH static void Area_AngelTowerSparkDraw(void) {
     }
 }
 
-#include "shared/Area_DrawSparkCell.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_DrawSparkCell.inc.c"
 
 /* func_801F3910 */
-#include "shared/Area_ClearWorkColumn.h"
+#include "shared/Area_ClearWorkColumn.inc.c"
 
 /* func_801F393C */
-#include "shared/Area_AddSpark.h"
+#include "shared/Area_AddSpark.inc.c"
 
-#include "shared/Area_StepSparks.h"
+#include "shared/Area_StepSparks.inc.c"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3B5C */

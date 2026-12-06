@@ -20,14 +20,11 @@ MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaFlockModeHandlers, SELF(Actor)->header.mode);
 }
 
-#include "overlays/area/shared/Actor_SpawnFlock.h"
-
-#include "overlays/area/shared/Actor_StartFlying.h"
-
-#include "overlays/area/shared/Actor_Fly.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_Flock.inc.c"
 
 /* func_801F45CC */
-#include "overlays/area/shared/Area_UpdateMode2.h"
+#include "overlays/area/shared/Area_UpdateMode2.inc.c"
 
 /* Each access reloads the work cell: the stores go through its pointer, which
  * the compiler must assume may alias the cell. */
@@ -55,7 +52,8 @@ MATCH void func_801F4610(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-#include "overlays/area/shared/Area_StepStreamSetDrawMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"
 
 #include "overlays/area/shared/world_cloud.h"
 

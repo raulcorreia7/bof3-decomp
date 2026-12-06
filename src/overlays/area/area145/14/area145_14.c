@@ -14,7 +14,7 @@ static u8   func_801F4EDC(s32 t, u32 stage);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C90 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 MATCH void func_801F2CD4(void) {
     SELF(Actor)->pos.x.fixed = TO_COORD(49) + COORD_HALF;
@@ -262,7 +262,8 @@ MATCH void Area_DrawActorLightPillar(void) {
     Area_DrawMatrixLightPillar(pos);
 }
 
-#include "overlays/area/shared/Area_DrawMatrixLightPillar.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_DrawMatrixLightPillar.inc.c"
 
 MATCH static void func_801F3C90(void) {
     MESSAGE_REQUEST_CLEAR();
@@ -332,17 +333,18 @@ MATCH void Area_ColonyDropFall(void) {
 }
 
 /* func_801F3FD8 */
-#include "overlays/area/shared/Area_EnterRelayPointPortal.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_EnterRelayPointPortal.inc.c"
 
-#include "overlays/area/shared/Actor_RunAreaStep.h"
+#include "overlays/area/shared/Actor_RunAreaStep.inc.c"
 
-#include "overlays/area/shared/UI_MessageShowPartySlot0.h"
+#include "overlays/area/shared/UI_MessageShowPartySlot0.inc.c"
 
 /* func_801F4100 */
-#include "overlays/area/shared/Area_ShowPartyMessage1.h"
+#include "overlays/area/shared/Area_ShowPartyMessage1.inc.c"
 
 /* func_801F41C4 */
-#include "overlays/area/shared/Area_ShowPartyMessage2.h"
+#include "overlays/area/shared/Area_ShowPartyMessage2.inc.c"
 
 /* func_801F4288 */
 MATCH static void Area_ShowFoundKeyItem(void) {

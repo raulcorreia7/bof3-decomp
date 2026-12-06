@@ -154,7 +154,8 @@ MATCH s32 Scene_Scenario15OrbDrawSparks(void) {
     return alive;
 }
 
-#include "shared/Area_DrawSpawnSlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_DrawSpawnSlot.inc.c"
 
 /* func_801D1CD4 */
 MATCH static void Scene_Scenario15OrbDrawShard(const SpinEffect* spin) {
@@ -206,7 +207,8 @@ MATCH static void Scene_Scenario15OrbDrawShard(const SpinEffect* spin) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G3));
 }
 
-#include "shared/Area_InitSpin.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_InitSpin.inc.c"
 
 static void Scene_Scenario15RingDrawRing(s32* pos, s32 vx, s32 vy);
 

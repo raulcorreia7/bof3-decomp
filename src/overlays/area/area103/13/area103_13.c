@@ -282,7 +282,8 @@ MATCH static void Area_ZubloRingFade(void) {
     }
 }
 
-#include "overlays/area/shared/Area_DrawRingColumn.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_DrawRingColumn.inc.c"
 
 /* func_801F38DC */
 MATCH static void Area_ZubloDrawRing(void) {

@@ -265,7 +265,8 @@ MATCH static void Scene_Scenario15FanDrawBeams(s16 amount) {
 }
 
 /* func_801D1A20 */
-#include "shared/GFX_DrawColorFan.h"
+/* Shared code, placed here for link order. */
+#include "shared/GFX_DrawColorFan.inc.c"
 
 /* Two tinted slivers between the work position and its target, then eight stepped segments along the span. */
 /* func_801D1C1C */

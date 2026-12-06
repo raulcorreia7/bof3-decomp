@@ -182,7 +182,8 @@ MATCH static void Area_ClaimSlotType1AtMember2(void) {
 }
 
 /* func_801F3218 */
-#include "overlays/area/shared/Area_SaveLeaderFacing.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SaveLeaderFacing.inc.c"
 
 /* Area_ClaimPartySlot0Type3 */
 /* Area_ClaimPartySlot0Type3 */

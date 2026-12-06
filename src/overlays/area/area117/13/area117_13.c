@@ -53,7 +53,8 @@ MATCH static void Area_FactoryEntranceGateWait(void) {
     Area_FactoryEntranceDrawGate();
 }
 
-#include "overlays/area/shared/Area_ScreenSlideUpStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ScreenSlideUpStep.inc.c"
 
 /* func_801F2F00 */
 MATCH static void Area_FactoryEntranceGateSlideOut(void) {
@@ -80,7 +81,8 @@ done:
     Area_FactoryEntranceDrawGate();
 }
 
-#include "overlays/area/shared/Area_ScreenSlideDownStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ScreenSlideDownStep.inc.c"
 
 static void Area_FactoryEntrancePanelShown(void);
 static void Area_FactoryEntrancePanelHidden(void);
@@ -189,7 +191,8 @@ MATCH static void Area_FactoryEntrancePanelHidden(void) {
     Area_FactoryEntranceDrawPanel(0, 64);
 }
 
-#include "overlays/area/shared/Area_FadingCellStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_FadingCellStep.inc.c"
 
 /* func_801F36CC */
 MATCH static void Area_FactoryEntrancePanelRise(void) {

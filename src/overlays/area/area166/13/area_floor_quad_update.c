@@ -1,7 +1,7 @@
 /* area166: code that recurs in other area overlays. */
 #include "area166_13.h"
 
-#include "overlays/area/shared/Area_FloorQuad.h"
+#include "overlays/area/shared/Area_FloorQuad.inc.c"
 
 /* func_801F30D4 */
 MATCH void Area_Update(void) {
@@ -43,7 +43,8 @@ reset:
     SELF(Actor)->header.step = 3;
 }
 
-#include "overlays/area/shared/Actor_AdvanceTimer.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_AdvanceTimer.inc.c"
 
 MATCH static void func_801F35B8(void) {
     u16 screen_y;
