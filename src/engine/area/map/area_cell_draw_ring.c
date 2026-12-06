@@ -10,8 +10,7 @@
 
 /* Draws the visible window of the 0x37 by 0x1C tile ring. */
 /* func_801530D0 */
-#ifdef NON_MATCHING
-NON_MATCHING s32 Area_CellDrawRing(void) {
+MATCH s32 Area_CellDrawRing(void) {
     s32       grid_row;
     s32       next_row;
     s32       next_col;
@@ -31,7 +30,6 @@ NON_MATCHING s32 Area_CellDrawRing(void) {
     s32       s6;
     s32       s2;
     u16       v16;
-    u8        low;
     u32       word;
     AreaCell* cell;
     POLY_FT4* prim;
@@ -41,17 +39,15 @@ NON_MATCHING s32 Area_CellDrawRing(void) {
     u16       ux;
     u16       uy;
     s32       ring_cell;
-    s32       sword;
     s8*       below;
     u8*       low_min;
-    s8*       here;
     s8*       heights;
     s8*       side;
     s8*       back;
     s16*      sxy;
     SVECTOR*  quad;
 
-    /* FAKE: one of retail's three unused 8-byte slots has no source found; this constructor leaves it. */
+    /* FAKE: retail has a third unused 8-byte slot with no source found; this constructor leaves it (frame 112 without). */
     Coord pad = {0};
 
     Area_CellResetPacketLists();
@@ -117,8 +113,13 @@ NON_MATCHING s32 Area_CellDrawRing(void) {
             } else {
                 g_ScratchPadVectors[0].vx = (cell->tile_x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
                 g_ScratchPadVectors[0].vy = (cell->tile_y << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
-                here                      = (s8*)(cell->tile_y * *map_width_ptr * 4 + (MAP_BUNDLE_BASE + 0x30));
-                D_1F800010                = here + cell->tile_x * 4;
+                {
+                    /* FAKE: retail keeps the row address in v0 and the column offset in v1; pure C swaps them (7 rows). */
+                    FAKE_REG(s8*, row, "v0");
+
+                    row        = (s8*)(cell->tile_y * *map_width_ptr * 4 + (MAP_BUNDLE_BASE + 0x30));
+                    D_1F800010 = (s8*)(cell->tile_x * 4 + (s32)row);
+                }
                 g_ScratchPadVectors[0].vz = -(D_1F800010[0] * 0x10);
                 gte_ldv0(&g_ScratchPadVectors[0]);
                 gte_rtps();
@@ -180,10 +181,16 @@ NON_MATCHING s32 Area_CellDrawRing(void) {
                                 LINK_PACKET(s6, g_GfxBufferIndex + 2, pkt);
                             }
                         } else if ((cell->prim_slot & 0x4000) && ((g_AreaDrawMode == GFX_LAYER_FIELD_SCENE) || ((g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) && (depth_threshold < s6)))) {
-                            *low_min = *(u32*)heights ^ 0x80;
-                            word     = *(u32*)heights >> 8;
-                            if (((word & BYTE_MASK) ^ 0x80) < *low_min) {
-                                *low_min = word ^ 0x80;
+                            {
+                                /* FAKE: retail keeps the first height byte in v0 and the reload in v1; pure C swaps them (10 rows). */
+                                FAKE_REG(u32, first, "v0");
+
+                                first    = *(u32*)heights ^ 0x80;
+                                *low_min = first;
+                                word     = *(u32*)heights >> 8;
+                                if (((word & BYTE_MASK) ^ 0x80) < (first & BYTE_MASK)) {
+                                    *low_min = word ^ 0x80;
+                                }
                             }
                             rec = D_1F800010;
                             v16 = *(u16*)(rec + 2);
@@ -219,8 +226,12 @@ NON_MATCHING s32 Area_CellDrawRing(void) {
                             span -= 0x80;
                             span <<= 7;
                             g_ScratchPadVectors[0].vy = span - AREA_CELL_HALF;
-                            here                      = (s8*)(cell->tile_y * g_AreaMapBundle.width * 4 + (MAP_BUNDLE_BASE + 0x34));
-                            D_1F800010                = here + cell->tile_x * 4;
+                            {
+                                s8* row;
+
+                                row        = (s8*)(cell->tile_y * g_AreaMapBundle.width * 4 + (MAP_BUNDLE_BASE + 0x34));
+                                D_1F800010 = (s8*)(cell->tile_x * 4 + (s32)row);
+                            }
                             g_ScratchPadVectors[0].vz = -(D_1F800010[0] * 0x10);
                             span += AREA_CELL_HALF;
                             g_ScratchPadVectors[1].vx = edge;
@@ -250,8 +261,12 @@ NON_MATCHING s32 Area_CellDrawRing(void) {
                             edge <<= 7;
                             edge -= AREA_CELL_ORIGIN - AREA_CELL_HALF;
                             g_ScratchPadVectors[0].vy = edge;
-                            here                      = (s8*)((cell->tile_y + 1) * g_AreaMapBundle.width * 4 + (MAP_BUNDLE_BASE + 0x30));
-                            D_1F800010                = here + cell->tile_x * 4;
+                            {
+                                s8* row;
+
+                                row        = (s8*)((cell->tile_y + 1) * g_AreaMapBundle.width * 4 + (MAP_BUNDLE_BASE + 0x30));
+                                D_1F800010 = (s8*)(cell->tile_x * 4 + (s32)row);
+                            }
                             g_ScratchPadVectors[0].vz = -(D_1F800010[0] * 0x10);
                             span += AREA_CELL_HALF;
                             g_ScratchPadVectors[1].vx = span;
@@ -271,6 +286,3 @@ NON_MATCHING s32 Area_CellDrawRing(void) {
     } while (s6 < 0x37);
     Area_CellSortPackets();
 }
-#else
-INCLUDE_ASM(Area_CellDrawRing);
-#endif
