@@ -4,7 +4,7 @@
 static MasterSkill s_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT];
 static MasterStats s_MenuMasterStats[MASTER_COUNT];
 static s16         s_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT];
-static Callback    s_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT];
+static Callback    g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT];
 static Callback    s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT];
 static Callback    s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT];
 static Callback    s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT];
@@ -59,7 +59,7 @@ MATCH void Master_Start(void) {
 
 /* func_801D2688 */
 MATCH void Master_UpdateGreeting(void) {
-    SYS_DISPATCH_BYTE(s_MasterGreetingStepHandlers, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE(g_MasterGreetingStepHandlers, g_MenuMasterSubStep);
 }
 
 /* Bit-array base owned by the main executable; only its address is taken. */
@@ -659,7 +659,7 @@ Callback g_MasterMenuStepHandlers[MASTER_MENU_STEP_COUNT] = {
     Master_Start, Master_UpdateGreeting, Master_UpdateOffer, Master_UpdateEnroll, Master_UpdateQuit, Master_UpdateLesson, Menu_ApplyMasterMode,
 };
 
-static Callback s_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT] = {
+static Callback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT] = {
     Master_GreetingStart,
     Master_GreetingEnd,
 };

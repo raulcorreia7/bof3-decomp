@@ -1,5 +1,5 @@
 #!/bin/sh
-# Reject a new `extern` line in a .c file. A declaration lives in a header (see docs/conventions.md);
+# Reject a new `extern` line in a .c file (a shared `.inc.c` body counts as the header it replaced). A declaration lives in a header (see docs/conventions.md);
 # the .c files that still hold one are counted at the merge base and may not gain any.
 #
 #   tools/check_externs.sh [BASE_REF]
@@ -25,8 +25,8 @@ base=$(git merge-base HEAD "$ref") || {
 	exit 2
 }
 count() { grep -cE '^[[:space:]]*extern[[:space:]]' || true; }
-now=$(git grep -hE '^[[:space:]]*extern[[:space:]]' -- 'src/*.c' | count)
-before=$(git grep -hE '^[[:space:]]*extern[[:space:]]' "$base" -- 'src/*.c' | count)
+now=$(git grep -hE '^[[:space:]]*extern[[:space:]]' -- 'src/*.c' ':!src/*.inc.c' | count)
+before=$(git grep -hE '^[[:space:]]*extern[[:space:]]' "$base" -- 'src/*.c' ':!src/*.inc.c' | count)
 echo "check-externs: $now extern lines in .c files now, $before at $(git rev-parse --short "$base")"
 if [ "$now" -gt "$before" ]; then
 	echo "check-externs: $((now - before)) more than $ref; declare the symbol in a header" >&2
