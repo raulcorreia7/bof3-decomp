@@ -25,7 +25,7 @@ MATCH static void func_801EEC5C(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEFC8 */
-MATCH void BMagic_LightningBoltUpdate(void) {
+MATCH static void BMagic_LightningBoltUpdate(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
     func_800AF764();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
@@ -51,7 +51,7 @@ MATCH void BMagic_LightningBoltUpdate(void) {
 
 /* Counts up and, at sixteen, swaps the target battler's palette fade for a black one. */
 /* func_801EF1B4 */
-MATCH void BMagic_LightningBoltRise(void) {
+MATCH static void BMagic_LightningBoltRise(void) {
     PartyMember* battler;
 
     SELF(PartyMember)->timer = SELF(PartyMember)->timer + 4;
