@@ -57,7 +57,7 @@ static inline void Effect_CountUpTimer(void) {
     SELF(PartyMember)->header.mode += 1
 
 /* D_801EEC04 */
-extern StepHandlers8 g_BMagicNotingStepHandlers;
+extern const StepHandlers8 g_BMagicNotingStepHandlers;
 
 /* D_801F0BA4 */
 extern s32      g_BMagicNotingRingRadii[];
