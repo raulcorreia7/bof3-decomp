@@ -179,10 +179,9 @@ MATCH static void func_801F2DE0(void) {
             gte_ldv3c(&g_ScratchPadVectors[1]);
             gte_rtpt();
 
-            link = g_GfxBufferIndex * 8 + (AREA_CELL_GRID_ROWS - 1 - row) * 0x30;
-            next = *(u8**)(D_80142CC4 + link);
+            next = (u8*)g_AreaCellPacketLists[AREA_CELL_GRID_ROWS - 1 - row][g_GfxBufferIndex].tail;
             setaddr(next, prim);
-            *(u8**)(D_80142CC4 + link) = (u8*)prim;
+            g_AreaCellPacketLists[AREA_CELL_GRID_ROWS - 1 - row][g_GfxBufferIndex].tail = (P_TAG*)prim;
             gte_stsxy3(&prim->x1, &prim->x2, &prim->x3);
         }
     }
