@@ -19,7 +19,7 @@ MATCH void PlChar_StartFreeFacing(void) {
 #include "overlays/plchar/shared/PlChar_PollScriptRequest.h"
 
 /* func_801CFAFC */
-#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
 
 /* func_801CFB40 */
 #include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"

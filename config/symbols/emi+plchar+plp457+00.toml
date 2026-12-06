@@ -22,11 +22,11 @@ PlChar_AdvanceScript = { addr = 0x801CF37C, type = "func", source = "Advances th
 PlChar_PickUpCell = { addr = 0x801CF468, type = "func", source = "Probes a map cell for the character: cell 0xF2 claims a free actor slot, spawns a field record (sometimes a second) and clears the cell; cell 0xF8 spawns a record, hands out item 0x56 with a message and clears the cell. Returns 1 when it handled the cell." }
 PlChar_SpawnActor = { addr = 0x801CF660, type = "func", source = "Claims a free g_SpawnedActors entry for a character proximity actor: header.flags 1, type 0x34, header.mode from the type argument, position from the x and y arguments (16.16) and z one 0x100 above the ground height." }
 PlChar_CheckFacingCell = { addr = 0x801CF744, type = "func", source = "Returns 1 when the cell two facing steps ahead of the character holds a record (Actor_FindInRange) or has map cell code 0xF2, also testing the next cell when the x or y fraction is nonzero." }
-PlChar_RunCharacterRouteMode = { addr = 0x801CF878, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunReiRouteMode, PlChar_RunMomoRouteMode, PlChar_RunRyuAdultRouteMode" }
+PlChar_UpdateCharacterRouteMode = { addr = 0x801CF878, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunReiRouteMode, PlChar_RunMomoRouteMode, PlChar_RunRyuAdultRouteMode" }
 PlChar_UpdateCharacterMode = { addr = 0x801CF8BC, type = "func", source = "indexed by the actor unk_2C over: func_801CE610, PlChar_RunLinkSlotMode, PlChar_RunWalkInteractMode" }
 g_PlCharReiRouteStepHandlers = { addr = 0x801CF900, source = "table PlChar_RunReiRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharLinkSlotStepHandlers = { addr = 0x801CF918, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
 g_PlCharRyuAdultRouteStepHandlers = { addr = 0x801CF924, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharWalkInteractStepHandlers = { addr = 0x801CF930, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
-g_PlCharRouteModeHandlers = { addr = 0x801CF93C, source = "table of PlChar_RunCharacterRouteMode" }
+g_PlCharRouteModeHandlers = { addr = 0x801CF93C, source = "table of PlChar_UpdateCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801CF948, source = "table of PlChar_UpdateCharacterMode" }

@@ -7,7 +7,7 @@
 #include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
 
 /* func_801D0324 */
-#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
 
 /* func_801D0368 */
 #include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"

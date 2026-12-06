@@ -18,7 +18,7 @@ MATCH void PlChar_StartSpawnedActorTurn(void) {
 #include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"
 
 /* func_801CFC2C */
-#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
 
 /* func_801CFC70 */
 #include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
@@ -34,5 +34,5 @@ Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_WalkStep, PlChar_RunFacin
 Callback g_PlCharNinaAdultRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptNinaAdult, Actor_EndRoute};
 
 Callback g_PlCharSpawnedActorTurnStepHandlers[2] = {PlChar_StartSpawnedActorTurn, PlChar_ClearModeIfSlotFree};
-Callback g_PlCharRouteModeHandlers[3]            = {PlChar_RunGarrRouteMode, PlChar_RunRyuAdultRouteMode, PlChar_RunNinaAdultRouteMode};
-Callback g_PlCharCharacterModeHandlers[3]        = {PlChar_RunGarrFieldTaskMode, PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode};
+Callback g_PlCharRouteModeHandlers[3]            = {PlChar_UpdateGarrRouteMode, PlChar_RunRyuAdultRouteMode, PlChar_RunNinaAdultRouteMode};
+Callback g_PlCharCharacterModeHandlers[3]        = {PlChar_UpdateGarrFieldTaskMode, PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode};

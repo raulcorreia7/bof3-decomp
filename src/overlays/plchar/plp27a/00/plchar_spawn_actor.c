@@ -18,7 +18,7 @@ MATCH void func_801CF868(void) {
 }
 
 /* func_801CF878 */
-#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
 
 /* func_801CF8BC */
 #include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
@@ -30,5 +30,5 @@ Callback D_801CF90C[2] = {PlChar_RunGarrFieldTask, PlChar_TickPauseTimer};
 Callback g_PlCharRyuAdultRouteStepHandlers[3] = {PlChar_StartFacingTurn, PlChar_RunStepScript, Actor_EndRoute};
 
 Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingInteract, PlChar_AdvanceScript};
-Callback g_PlCharRouteModeHandlers[3]        = {PlChar_RunGarrRouteMode, PlChar_RunRyuAdultRouteMode, PlChar_ClearFieldMode};
-Callback g_PlCharCharacterModeHandlers[3]    = {PlChar_RunGarrFieldTaskMode, PlChar_RunWalkInteractMode, func_801CF868};
+Callback g_PlCharRouteModeHandlers[3]        = {PlChar_UpdateGarrRouteMode, PlChar_RunRyuAdultRouteMode, PlChar_ClearFieldMode};
+Callback g_PlCharCharacterModeHandlers[3]    = {PlChar_UpdateGarrFieldTaskMode, PlChar_RunWalkInteractMode, func_801CF868};

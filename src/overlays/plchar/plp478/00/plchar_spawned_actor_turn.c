@@ -18,7 +18,7 @@ MATCH void PlChar_StartSpawnedActorTurn(void) {
 #include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"
 
 /* func_801CF650 */
-#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
 
 /* func_801CF694 */
 #include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"

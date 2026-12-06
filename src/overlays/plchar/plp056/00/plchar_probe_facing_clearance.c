@@ -6,7 +6,7 @@
 #include "overlays/plchar/shared/PlChar_CheckFacingClearance.h"
 
 /* func_801D07D0 */
-#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
 
 /* func_801D0814 */
 #include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"

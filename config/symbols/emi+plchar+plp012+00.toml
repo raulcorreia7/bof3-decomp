@@ -17,22 +17,22 @@ PlChar_RunStepScript = { addr = 0x801CF23C, type = "func", source = "Runs one st
 PlChar_RunSpawnedActorTurnMode = { addr = 0x801CF338, type = "func", source = "Runs the step table, selected by header.step, of the mode that turns a spawned actor toward its facing." }
 PlChar_StartSpawnedActorTurn = { addr = 0x801CF37C, type = "func", source = "same body as emi/plchar/plp578/00@0x801CF8AC PlChar_StartSpawnedActorTurn" }
 PlChar_ClearModeIfSlotFree = { addr = 0x801CF494, type = "func", source = "Clears the panel mode byte of g_Game.current when the actor slot in param.actor_slot has header.flags 0; always runs Script_AnimStepLoop." }
-PlChar_RunGarrRouteMode = { addr = 0x801CF500, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Garr along its route: the turn toward the route facing, then the route script." }
+PlChar_UpdateGarrRouteMode = { addr = 0x801CF500, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Garr along its route: the turn toward the route facing, then the route script." }
 PlChar_StartTurnGarr = { addr = 0x801CF544, type = "func", source = "Starts the character turn: picks the farther of this image's two turn facings from direction, stores it in byte 0x03 and its Actor_GetTurnStep sign in param.turn_step, sets timer to 2 and advances header.step. It is the step-table copy of Garr, route 2 of this image's party row (the task's byte 0x2C selects the route)." }
 PlChar_RunStepScriptGarr = { addr = 0x801CF610, type = "func", source = "Runs one step of the character route script with this image's turn facings: selects the turn script of direction, or counts the step timer down and runs the next script. It is the step-table copy of Garr, route 2 of this image's party row (the task's byte 0x2C selects the route)." }
-PlChar_RunGarrFieldTaskMode = { addr = 0x801CF70C, type = "func", source = "Runs the step table, selected by header.step, of the mode that runs Garr's field task." }
+PlChar_UpdateGarrFieldTaskMode = { addr = 0x801CF70C, type = "func", source = "Runs the step table, selected by header.step, of the mode that runs Garr's field task." }
 PlChar_RunGarrFieldTask = { addr = 0x801CF750, type = "func", size = 0x1E8, source = "Runs Garr's field task: handles the located actor or queues interaction with the actor two facing steps ahead." }
 PlChar_TickPauseTimer = { addr = 0x801CF938, type = "func", source = "same body as emi/plchar/plp247/00@0x801CE83C PlChar_TickPauseTimer" }
 PlChar_FindGarrActorSlot = { addr = 0x801CF9A8, type = "func", source = "Finds the actor slot the Garr field task checks with PlChar_FollowerInReach." }
 PlChar_FollowerInReach = { addr = 0x801CFB0C, type = "func", source = "Returns 1 when a party member after the leader is within reach of the record at the index" }
 PlChar_CheckFacingFollower = { addr = 0x801CFBDC, type = "func", source = "Probes the cell one facing step (doubled) from the indexed route record for a party member." }
-PlChar_RunCharacterRouteMode = { addr = 0x801CFCF8, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunRyuRouteMode, PlChar_RunNinaRouteMode, PlChar_RunGarrRouteMode" }
-PlChar_UpdateCharacterMode = { addr = 0x801CFD3C, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode, PlChar_RunGarrFieldTaskMode" }
+PlChar_UpdateCharacterRouteMode = { addr = 0x801CFCF8, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunRyuRouteMode, PlChar_RunNinaRouteMode, PlChar_UpdateGarrRouteMode" }
+PlChar_UpdateCharacterMode = { addr = 0x801CFD3C, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode, PlChar_UpdateGarrFieldTaskMode" }
 g_PlCharRyuRouteModeStepHandlers = { addr = 0x801CFD80, source = "table of PlChar_RunRyuRouteMode: the routine its step byte selects" }
 g_PlCharWalkInteractStepHandlers = { addr = 0x801CFD8C, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharNinaRouteStepHandlers = { addr = 0x801CFD98, source = "table PlChar_RunNinaRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharSpawnedActorTurnStepHandlers = { addr = 0x801CFDA4, source = "table PlChar_RunSpawnedActorTurnMode dispatches by its mode, step or sub-step index" }
-g_PlCharGarrRouteStepHandlers = { addr = 0x801CFDAC, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharGarrFieldTaskStepHandlers = { addr = 0x801CFDB8, source = "table PlChar_RunGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
-g_PlCharRouteModeHandlers = { addr = 0x801CFDC0, source = "table of PlChar_RunCharacterRouteMode" }
+g_PlCharGarrRouteStepHandlers = { addr = 0x801CFDAC, source = "table PlChar_UpdateGarrRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharGarrFieldTaskStepHandlers = { addr = 0x801CFDB8, source = "table PlChar_UpdateGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
+g_PlCharRouteModeHandlers = { addr = 0x801CFDC0, source = "table of PlChar_UpdateCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801CFDCC, source = "table of PlChar_UpdateCharacterMode" }

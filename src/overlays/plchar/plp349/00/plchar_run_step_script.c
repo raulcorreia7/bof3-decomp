@@ -18,7 +18,7 @@ MATCH void func_801CF554(void) {
 }
 
 /* func_801CF564 */
-#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
 
 /* func_801CF5A8 */
 #include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"

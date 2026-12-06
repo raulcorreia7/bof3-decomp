@@ -6,7 +6,7 @@
 #include "overlays/plchar/shared/PlChar_CheckFacingClearance.h"
 
 /* func_801D09CC */
-#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
 
 /* func_801D0A10 */
 #include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
@@ -22,5 +22,5 @@ Callback g_PlCharPecoRouteStepHandlers[3]         = {PlChar_StartTurnPeco, PlCha
 Callback g_PlCharPersonalActionStepHandlers[2]    = {PlChar_RunPersonalActionSubMode, PlChar_RunFacingTurnSubMode};
 Callback g_PlCharPersonalActionSubStepHandlers[5] = {PlChar_FaceFreeDirection, PlChar_RunPersonalAction, PlChar_AdvancePaletteScript, PlChar_StartFacingScript, PlChar_ClearSlotRefIfUnused};
 Callback g_PlCharFacingTurnSubStepHandlers[3]     = {PlChar_StartFacingTurn, PlChar_ReleaseSpawnedActor, PlChar_ClearModeIfUnused};
-Callback g_PlCharRouteModeHandlers[3]             = {PlChar_RunRyuRouteMode, PlChar_RunGarrRouteMode, PlChar_RunPecoRouteMode};
-Callback g_PlCharCharacterModeHandlers[3]         = {PlChar_RunWalkInteractMode, PlChar_RunGarrFieldTaskMode, PlChar_RunPersonalActionMode};
+Callback g_PlCharRouteModeHandlers[3]             = {PlChar_RunRyuRouteMode, PlChar_UpdateGarrRouteMode, PlChar_RunPecoRouteMode};
+Callback g_PlCharCharacterModeHandlers[3]         = {PlChar_RunWalkInteractMode, PlChar_UpdateGarrFieldTaskMode, PlChar_RunPersonalActionMode};

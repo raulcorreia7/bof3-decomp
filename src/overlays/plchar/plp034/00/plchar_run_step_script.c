@@ -12,7 +12,7 @@ MATCH void PlChar_ClearFieldMode(void) {
 }
 
 /* func_801D026C */
-#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
 
 /* func_801D02B0 */
 #include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"

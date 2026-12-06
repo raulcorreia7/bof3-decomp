@@ -31,7 +31,7 @@ MATCH void PlChar_StartSpawnedActorTurn(void) {
 #include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"
 
 /* func_801CF500 */
-MATCH void PlChar_RunGarrRouteMode(void) {
+MATCH void PlChar_UpdateGarrRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharGarrRouteStepHandlers, step, g_Self);
 }
 

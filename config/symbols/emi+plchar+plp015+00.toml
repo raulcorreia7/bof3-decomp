@@ -24,7 +24,7 @@ PlChar_RunLinkSlotMode = { addr = 0x801CF70C, type = "func", source = "Runs the 
 PlChar_StartFreeFacing = { addr = 0x801CF750, type = "func", source = "body is the named plchar.h macro for this routine" }
 PlChar_ClaimLinkSlot = { addr = 0x801CF91C, type = "func", source = "When script_pc reaches CHAR_LAUNCH_SCRIPT_PC (10): claims a free actor slot as an ACTOR_TYPE_FACING_PROBE into param.actor_slot, plays the SE of byte 0x2C, clears option_flags and advances header.step." }
 PlChar_PollScriptRequest = { addr = 0x801CFA28, type = "func", source = "With option_flags set, requests the script of direction once Script_AnimStepOnce reports ready and clears the flags; otherwise, when ready and the actor slot in param.actor_slot is free, clears the marker at byte 0x2B and the panel mode byte." }
-PlChar_RunCharacterRouteMode = { addr = 0x801CFAFC, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunRyuRouteMode, PlChar_RunNinaRouteMode, PlChar_RunMomoRouteMode" }
+PlChar_UpdateCharacterRouteMode = { addr = 0x801CFAFC, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunRyuRouteMode, PlChar_RunNinaRouteMode, PlChar_RunMomoRouteMode" }
 PlChar_UpdateCharacterMode = { addr = 0x801CFB40, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode, PlChar_RunLinkSlotMode" }
 g_PlCharRyuRouteModeStepHandlers = { addr = 0x801CFB84, source = "table of PlChar_RunRyuRouteMode: the routine its step byte selects" }
 g_PlCharWalkInteractStepHandlers = { addr = 0x801CFB90, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
@@ -32,5 +32,5 @@ g_PlCharNinaRouteStepHandlers = { addr = 0x801CFB9C, source = "table PlChar_RunN
 g_PlCharSpawnedActorTurnStepHandlers = { addr = 0x801CFBA8, source = "table PlChar_RunSpawnedActorTurnMode dispatches by its mode, step or sub-step index" }
 g_PlCharMomoRouteStepHandlers = { addr = 0x801CFBB0, source = "table PlChar_RunMomoRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharLinkSlotStepHandlers = { addr = 0x801CFBBC, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
-g_PlCharRouteModeHandlers = { addr = 0x801CFBC8, source = "table of PlChar_RunCharacterRouteMode" }
+g_PlCharRouteModeHandlers = { addr = 0x801CFBC8, source = "table of PlChar_UpdateCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801CFBD4, source = "table of PlChar_UpdateCharacterMode" }

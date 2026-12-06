@@ -8,7 +8,7 @@ MATCH void PlChar_RunStepScript(void) {
 }
 
 /* func_801CF338 */
-MATCH void PlChar_RunGarrFieldTaskMode(void) {
+MATCH void PlChar_UpdateGarrFieldTaskMode(void) {
     SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskStepHandlers, step, g_Self);
 }
 

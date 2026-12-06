@@ -8,7 +8,7 @@
 #include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
 
 /* func_801CF12C */
-MATCH void PlChar_RunGarrRouteMode(void) {
+MATCH void PlChar_UpdateGarrRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharGarrRouteStepHandlers, step, g_Self);
 }
 

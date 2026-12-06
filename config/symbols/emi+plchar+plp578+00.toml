@@ -24,7 +24,7 @@ PlChar_RunStepScriptNinaAdult = { addr = 0x801CF76C, type = "func", source = "Ru
 PlChar_RunSpawnedActorTurnMode = { addr = 0x801CF868, type = "func", source = "Runs the step table, selected by header.step, of the mode that turns a spawned actor toward its facing." }
 PlChar_StartSpawnedActorTurn = { addr = 0x801CF8AC, type = "func", source = "Turns an even direction one step back, claims a spawned actor slot of type 0x1B into param.actor_slot, requests the script of the direction, plays the character SE and advances the step." }
 PlChar_ClearModeIfSlotFree = { addr = 0x801CF9C4, type = "func", source = "Clears the panel mode byte of g_Game.current when the actor slot in param.actor_slot has header.flags 0; always runs Script_AnimStepLoop." }
-PlChar_RunCharacterRouteMode = { addr = 0x801CFA30, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunMomoRouteMode, PlChar_RunRyuAdultRouteMode, PlChar_RunNinaAdultRouteMode" }
+PlChar_UpdateCharacterRouteMode = { addr = 0x801CFA30, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunMomoRouteMode, PlChar_RunRyuAdultRouteMode, PlChar_RunNinaAdultRouteMode" }
 PlChar_UpdateCharacterMode = { addr = 0x801CFA74, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunLinkSlotMode, PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode" }
 g_PlCharMomoRouteStepHandlers = { addr = 0x801CFAB8, source = "table PlChar_RunMomoRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharLinkSlotStepHandlers = { addr = 0x801CFAC4, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
@@ -32,5 +32,5 @@ g_PlCharRyuAdultRouteStepHandlers = { addr = 0x801CFAD0, source = "table PlChar_
 g_PlCharWalkInteractStepHandlers = { addr = 0x801CFADC, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharNinaAdultRouteStepHandlers = { addr = 0x801CFAE8, source = "table PlChar_RunNinaAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharSpawnedActorTurnStepHandlers = { addr = 0x801CFAF4, source = "table PlChar_RunSpawnedActorTurnMode dispatches by its mode, step or sub-step index" }
-g_PlCharRouteModeHandlers = { addr = 0x801CFAFC, source = "table of PlChar_RunCharacterRouteMode" }
+g_PlCharRouteModeHandlers = { addr = 0x801CFAFC, source = "table of PlChar_UpdateCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801CFB08, source = "table of PlChar_UpdateCharacterMode" }

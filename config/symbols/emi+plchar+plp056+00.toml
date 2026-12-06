@@ -36,7 +36,7 @@ PlChar_StartFacingTurn = { addr = 0x801D0288, type = "func", source = "body is t
 PlChar_ReleaseSpawnedActor = { addr = 0x801D02F4, type = "func", source = "Once Script_AnimStepOnce reports ready: requests the script of direction and sets the target facing in byte 0x03 to FACING_UP_RIGHT. Otherwise counts unk_0A down and at zero plays the SE of byte 0x2C, copies direction and option_flags (ACTOR_OPT_HIDDEN_ON_SPAWN when none) into the g_SpawnedActors record of param.actor_slot, and plays common SE 11." }
 PlChar_ClearModeIfUnused = { addr = 0x801D042C, type = "func", source = "When the actor slot in param.actor_slot is free or has header.mode (byte 0x01) 1 and g_AreaCameraMoving is 0, clears the marker at byte 0x2B and the panel mode byte; always runs Script_AnimStepLoop." }
 PlChar_CheckFacingClearance = { addr = 0x801D066C, type = "func", source = "Probes facing clearance for the free-direction choice: sets byte 0x2B to 0 when the cell to the right or below is a high step above the character." }
-PlChar_RunCharacterRouteMode = { addr = 0x801D07D0, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunRyuRouteMode, PlChar_RunMomoRouteMode, PlChar_RunPecoRouteMode" }
+PlChar_UpdateCharacterRouteMode = { addr = 0x801D07D0, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunRyuRouteMode, PlChar_RunMomoRouteMode, PlChar_RunPecoRouteMode" }
 PlChar_UpdateCharacterMode = { addr = 0x801D0814, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkInteractMode, PlChar_RunLinkSlotMode, PlChar_RunPersonalActionMode" }
 g_PlCharRyuRouteModeStepHandlers = { addr = 0x801D0858, source = "table of PlChar_RunRyuRouteMode: the routine its step byte selects" }
 g_PlCharWalkInteractStepHandlers = { addr = 0x801D0864, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
@@ -46,5 +46,5 @@ g_PlCharPecoRouteStepHandlers = { addr = 0x801D0888, source = "table PlChar_RunP
 g_PlCharPersonalActionStepHandlers = { addr = 0x801D0894, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionSubStepHandlers = { addr = 0x801D089C, source = "table of PlChar_RunPersonalActionSubMode" }
 g_PlCharFacingTurnSubStepHandlers = { addr = 0x801D08B0, source = "table of PlChar_RunFacingTurnSubMode" }
-g_PlCharRouteModeHandlers = { addr = 0x801D08BC, source = "table of PlChar_RunCharacterRouteMode" }
+g_PlCharRouteModeHandlers = { addr = 0x801D08BC, source = "table of PlChar_UpdateCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801D08C8, source = "table of PlChar_UpdateCharacterMode" }
