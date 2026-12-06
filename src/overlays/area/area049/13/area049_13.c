@@ -431,9 +431,8 @@ MATCH void Area_GlowDraw(s32 brightness, s32 unused) {
                     SetSemiTrans(prim, 1);
                     setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);
                     {
+                        s32 tile_x;
                         s32 tile_y;
-                        /* FAKE: without the pin the two coordinate shifts are reversed. */
-                        FAKE_REG(s32, tile_x, "s0");
 
                         tile_x = TO_COORD(col);
                         tile_y = TO_COORD(row);

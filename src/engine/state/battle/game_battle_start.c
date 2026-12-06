@@ -107,7 +107,7 @@ phase2:
     do {
         index       = 0;
         phase2_base = (u8*)g_Game.members + off;
-        FAKE_USE(phase2_base); /* FAKE: preserves the retail register allocation. */
+        FAKE_BARRIER(); /* FAKE: preserves the retail register allocation. */
         phase2_rec  = phase2_base;
         g_GameState = phase2_rec;
         SELF_SET(phase2_rec);

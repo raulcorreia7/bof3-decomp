@@ -5830,7 +5830,7 @@ MATCH void Fishing_SpawnFish(void) {
                 goto retry;
             }
             half = limit >> 1;
-            FAKE_USE(half); /* FAKE: preserves the retail register allocation. */
+            FAKE_ORDER_FENCE(); /* FAKE: preserves the retail register allocation. */
             value = roll;
             if (masked < half) {
                 value = half;

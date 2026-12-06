@@ -123,9 +123,9 @@ MATCH static s32 func_801F5EBC(void) {
     record2              = g_ScriptWorkRecord;
     base                 = (s32)g_Actors;
     record2->unk_77      = 0;
-    /* FAKE: use keeps the g_Actors row materialized before the unk_77
+    /* FAKE: a block boundary keeps the g_Actors row materialized before the unk_77
      * store. */
-    FAKE_USE(base);
+    FAKE_ORDER_FENCE();
     record         = g_ScriptWorkRecord;
     record->unk_7E = 0;
     AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);
