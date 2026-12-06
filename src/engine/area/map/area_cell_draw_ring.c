@@ -45,7 +45,7 @@ NON_MATCHING s32 Area_CellDrawRing(void) {
     s8*       below;
     u8*       low_min;
     s8*       here;
-    s8*       quad_rec;
+    s8*       heights;
     s8*       side;
     s8*       back;
     s16*      sxy;
@@ -160,16 +160,16 @@ NON_MATCHING s32 Area_CellDrawRing(void) {
                         *(u32*)&pkt->x0   = *(u32*)sxy;
                         ux                = SP_REF(s16, 0x14);
                         uy                = SP_REF(s16, 0x16);
-                        quad_rec          = D_1F800010;
+                        heights           = D_1F800010;
                         SP_REF(s16, 0x1C) = ux + 0x80;
                         SP_REF(s16, 0x1E) = uy;
-                        SP_REF(s16, 0x20) = -(((*(s32*)quad_rec << 0x10) >> 0x18) * 0x10);
+                        SP_REF(s16, 0x20) = -(((*(s32*)heights << 0x10) >> 0x18) * 0x10);
                         SP_REF(s16, 0x24) = ux;
                         SP_REF(s16, 0x26) = uy + 0x80;
-                        SP_REF(s16, 0x28) = -(quad_rec[2] * 0x10);
+                        SP_REF(s16, 0x28) = -(heights[2] * 0x10);
                         SP_REF(s16, 0x2C) = ux + 0x80;
                         SP_REF(s16, 0x2E) = uy + 0x80;
-                        SP_REF(s16, 0x30) = -(quad_rec[3] * 0x10);
+                        SP_REF(s16, 0x30) = -(heights[3] * 0x10);
                         gte_ldv3c(quad);
                         pkt2 = &g_AreaCellPrims[s2][g_GfxBufferIndex];
                         gte_rtpt();
@@ -180,8 +180,8 @@ NON_MATCHING s32 Area_CellDrawRing(void) {
                                 LINK_PACKET(s6, g_GfxBufferIndex + 2, pkt);
                             }
                         } else if ((cell->prim_slot & 0x4000) && ((g_AreaDrawMode == GFX_LAYER_FIELD_SCENE) || ((g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) && (depth_threshold < s6)))) {
-                            *low_min = *(u32*)quad_rec ^ 0x80;
-                            word     = *(u32*)quad_rec >> 8;
+                            *low_min = *(u32*)heights ^ 0x80;
+                            word     = *(u32*)heights >> 8;
                             if (((word & BYTE_MASK) ^ 0x80) < *low_min) {
                                 *low_min = word ^ 0x80;
                             }
