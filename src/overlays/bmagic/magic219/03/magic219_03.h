@@ -19,8 +19,8 @@ extern BattleEffect D_801EFA14[];
 u32 func_800AF720(s32 start, s32 end, s32 value);
 
 /* D_801EEC04 */
-extern StepHandlers4 g_BMagicMagmaBreathStepHandlers;
-extern u8            D_801EF9E8[];
+extern const StepHandlers4 g_BMagicMagmaBreathStepHandlers;
+extern u8                  D_801EF9E8[];
 
 void BMagic_MagmaBreathRecordFly(void);
 void BMagic_MagmaBreathRecordLand(void);
