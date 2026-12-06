@@ -95,7 +95,7 @@ MATCH void Actor_ScrollScriptStep(void) {
         if (D_80143FC3 != 0) {
             D_80143F84 += D_80143F5C;
             /* FAKE: barrier keeps argument load below the store. */
-            FAKE_BARRIER();
+            FAKE_ORDER_FENCE();
             Area_ScrollAdvance(g_ScrollHeight);
             g_AreaScrollStep = 1;
             return;

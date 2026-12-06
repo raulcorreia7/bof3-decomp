@@ -54,6 +54,7 @@ MATCH void Battle_StartDamageNumber(void) {
     /* FAKE: retail holds the x offset byte in v1 and the screen x in v0; unpinned they swap. */
     FAKE_REG(s8, x_offset, "v1");
     s16 y;
+    s16* dest_y;
 
     slot   = D_801EC2E0;
     source = slot->target.party;
@@ -78,8 +79,8 @@ MATCH void Battle_StartDamageNumber(void) {
     y = source->screen_y.value;
     /* FAKE: keeps the screen y read ahead of the offset sign extension, as retail. */
     FAKE_ORDER_FENCE();
-    /* FAKE: holds the running-slot reload below this store, as retail orders them. */
-    FAKE_VOLATILE(s16, COORD_INT(slot->pos.y)) = y + (s8)offset;
+    dest_y                                     = &COORD_INT(slot->pos.y);
+    *dest_y                                    = y + (s8)offset;
     /* The running slot can change hands, so re-read it before each phase. */
     check                                      = D_801EC2E0;
     if (check->param.vars == 1) {

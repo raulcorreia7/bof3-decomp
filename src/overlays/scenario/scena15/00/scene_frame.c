@@ -866,7 +866,7 @@ MATCH static void Scene_BandDrawWall(WorldPos* pos, s32* arg) {
         point[1] = pos->y.fixed - arg[1];
     }
     point[2] = pos->z.fixed + arg[2];
-    FAKE_BARRIER(); /* FAKE: keep the point stores before the call setup. */
+    FAKE_ORDER_FENCE(); /* FAKE: keeps the preceding stores ahead of call setup. */
     Camera_ProjectPoint(point, (DVECTOR*)(&poly->x1));
     point[0] = pos->x.fixed + arg[0];
     point[1] = pos->y.fixed + arg[1];
@@ -881,7 +881,7 @@ MATCH static void Scene_BandDrawWall(WorldPos* pos, s32* arg) {
         point[1] = pos->y.fixed - arg[1];
     }
     point[2] = (pos->z.fixed + arg[2]) + lift;
-    FAKE_BARRIER(); /* FAKE: keep the point stores before the call setup. */
+    FAKE_ORDER_FENCE(); /* FAKE: keeps the preceding stores ahead of call setup. */
     Camera_ProjectPoint(point, (DVECTOR*)(&poly->x3));
     setRGB0(poly, (SELF(Actor)->vars[3] & 2) != 0 ? 0x80 : 0, (SELF(Actor)->vars[3] & 2) == 0 ? 0x80 : 0, 0);
     {

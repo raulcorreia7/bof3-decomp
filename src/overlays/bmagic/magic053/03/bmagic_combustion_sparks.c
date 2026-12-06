@@ -47,6 +47,7 @@ MATCH void func_801F0018(void) {
 /* func_801F01C0 */
 MATCH void BMagic_LavaburstRecordDraw(void) {
     POLY_FT4* prim;
+    u16*      clut;
     long      depth;
     long      flag;
     s32       tpage;
@@ -63,8 +64,8 @@ MATCH void BMagic_LavaburstRecordDraw(void) {
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rcos(3584), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(3584), g_ScratchPad.cells.halves[0]), 0);
     setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(2560), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(2560), g_ScratchPad.cells.halves[0]), 0);
     setTPage(prim, TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
-    /* FAKE: a volatile store keeps the clut write ahead of the texture-point stores; the best pure-C body is 0x2C8 against retail's 0x2D4. */
-    FAKE_VOLATILE(u16, prim->clut) = GetClut(0, 482);
+    clut  = &prim->clut;
+    *clut = GetClut(0, 482);
     setUVWH(prim, 0, 128, 32, 32);
     setRGB0(prim, D_1F80000A, D_1F80000A, D_1F80000A);
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,

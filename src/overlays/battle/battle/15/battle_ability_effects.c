@@ -387,7 +387,7 @@ MATCH void func_800A0D64(void) {
     base_value                        = ((Ability*)g_Abilities)[index].power;
     g_Battle.target_record->hp_change = Battle_RollActionDamage(g_BattleActiveBattler_nv, g_BattleTarget_nv, base_value, 0);
     /* FAKE: keeps the record store ahead of the selector read. */
-    FAKE_BARRIER();
+    FAKE_ORDER_FENCE();
     battler = g_BattleTarget_nv;
     if (BATTLER_IS_PLAYER(battler)) {
         g_Battle.target_record->hp_change -= g_Game.members[battler].chr.stats.defense;

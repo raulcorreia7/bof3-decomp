@@ -561,7 +561,7 @@ MATCH void Menu_StatsChooseMember(void) {
         D_80148654                = 8;
         D_80148651 += 1;
         /* FAKE: keep pad reload after state updates. */
-        FAKE_BARRIER();
+        FAKE_ORDER_FENCE();
         pad_buttons = *pad_state;
     }
     if (pad_buttons & g_InputMasks[MENU_INPUT_CANCEL]) {

@@ -58,7 +58,7 @@ MATCH s32 SYS_LoadExe(const char* path) {
                 d->w[0] = w0;
                 d->w[1] = w1;
                 /* FAKE: barrier orders word-copy ahead of CD call. */
-                FAKE_BARRIER();
+                FAKE_ORDER_FENCE();
 
                 CdIntToPos(CdPosToInt(&file.pos) + 1, &file.pos);
                 CdControlB(CdlSetloc, (u_char*)&file, NULL);

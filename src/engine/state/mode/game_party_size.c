@@ -4,8 +4,7 @@
 MATCH s8 Game_FindPartyMemberAt(s32 pos_x, s32 pos_y, s32 range_mode) {
     s16 v;
     s32 a1v;
-    /* FAKE: loop bound in the retail register. */
-    FAKE_REG(s32, limit, "v0");
+    s32 limit;
     /* FAKE: unused frame, 8 bytes. */
     FAKE_STACK_PADS(u8, 8);
     s32 count;
@@ -27,6 +26,7 @@ MATCH s8 Game_FindPartyMemberAt(s32 pos_x, s32 pos_y, s32 range_mode) {
                 }
             }
             limit = g_Game.party_size;
+            FAKE_USE(limit); /* FAKE: preserves the retail register allocation. */
             index += 1;
             off += BATTLE_PARTY_STRIDE;
         } while (index < limit);

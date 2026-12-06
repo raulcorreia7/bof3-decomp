@@ -9,7 +9,7 @@ MATCH void Area_HopStep(void) {
     /* FAKE: retail keeps the counter byte in a2 and the x velocity in a0; against 53 instructions the pure-C best leaves 7 rows. */
     FAKE_REG(u8, counter, "a2");
     s32 x;
-    FAKE_REG(s32, vx, "a0");
+    s32 vx;
     s32 y;
     s32 vy;
     s32 vz;
@@ -18,7 +18,7 @@ MATCH void Area_HopStep(void) {
     x       = actor->pos.x.fixed;
     counter = actor->counter;
     /* FAKE: the barrier keeps the counter load above the vx load. */
-    FAKE_BARRIER();
+    FAKE_ORDER_FENCE();
     vx                 = actor->vel.x;
     vy                 = actor->vel.y;
     actor->pos.x.fixed = x + vx;

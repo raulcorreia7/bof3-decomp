@@ -1,6 +1,8 @@
 #include "engine/slus/slus.h"
 
 MATCH void SND_Init(void) {
+    unsigned long* voice;
+
     SsInit();
     SsSetTableSize((s8*)D_80148A50, 2, 4);
     SsSetTickMode(SS_TICK60);
@@ -29,8 +31,8 @@ MATCH void SND_Init(void) {
     D_80148A06                                       = 0x7FF;
     D_8018B418                                       = 0x7FF;
     D_8018B41A                                       = 0x7FF;
-    /* FAKE: the volatile store keeps D_8018B414 ahead of the voice word. */
-    FAKE_VOLATILE(u32, g_SndReservedVoiceAttr.voice) = (SPU_16CH | SPU_17CH | SPU_18CH | SPU_19CH | SPU_20CH | SPU_21CH | SPU_22CH | SPU_23CH);
+    voice                                            = &g_SndReservedVoiceAttr.voice;
+    *voice                                           = (SPU_16CH | SPU_17CH | SPU_18CH | SPU_19CH | SPU_20CH | SPU_21CH | SPU_22CH | SPU_23CH);
     g_SndReservedVoiceAttr.mask                      = SPU_VOICE_VOLL | SPU_VOICE_VOLR;
     D_80148A0C                                       = 0x3FFF;
     D_80148A0E                                       = 0x3FFF;

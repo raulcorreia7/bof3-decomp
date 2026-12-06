@@ -249,7 +249,7 @@ MATCH void Area_BreakCampEvent(void) {
                 D_80146880 = 0;
                 D_80146881 = 0;
                 /* FAKE: barrier keeps the flag load below the zero stores. */
-                FAKE_BARRIER();
+                FAKE_ORDER_FENCE();
                 flag_value = *flag;
                 counter++;
                 flag_value |= 1;

@@ -35,7 +35,7 @@ MATCH void Game_BattleLoadPartySprites(void) {
             index    = g_Battle.scroll_dir;
             *coord_a = *coord_a + s_BattleScrollCellSteps[index].x;
             dy       = s_BattleScrollCellSteps[index].y;
-            FAKE_BARRIER(); /* FAKE: keeps the delta load before the span math. */
+            FAKE_ORDER_FENCE(); /* FAKE: keeps the delta load before the span math. */
             span                    = D_801CD954;
             g_AreaCameraSpeed       = 0x40;
             span                    = span - g_AreaCameraHeight;

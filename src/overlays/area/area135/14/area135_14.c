@@ -752,7 +752,7 @@ MATCH void Area_BlackShipQueueMoveY(void) {
     count    = Area_BlackShipFindFreeRow();
     y_offset = -TO_COORD_HALF(12);
     /* FAKE: retail forms the fixed-point offset before the task read. */
-    FAKE_BARRIER();
+    FAKE_ORDER_FENCE();
     SELF(Actor)->direction = FACING_DOWN;
     delta                  = SELF(Actor)->pos.y.fixed + y_offset;
     g_ScriptState->steps   = ((s32)((count << 17) - delta) >> 0xF);
