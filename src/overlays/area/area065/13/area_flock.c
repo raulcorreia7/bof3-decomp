@@ -3,7 +3,7 @@
 #include "overlays/area/shared/Area_DrawHUDValue.h"
 
 /* func_801F41B0 */
-MATCH static void Area_RunMode_801F41B0(void) {
+MATCH static void Area_UpdateMode_801F41B0(void) {
     SYS_DISPATCH_BYTE(g_AreaFlockModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -14,7 +14,7 @@ MATCH static void Area_RunMode_801F41B0(void) {
 #include "overlays/area/shared/Actor_Fly.h"
 
 /* func_801F4604 */
-#include "overlays/area/shared/Area_RunMode2.h"
+#include "overlays/area/shared/Area_UpdateMode2.h"
 
 /* Each access reloads the work cell: the stores go through its pointer, which
  * the compiler must assume may alias the cell. */

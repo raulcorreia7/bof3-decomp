@@ -9,7 +9,7 @@ static void Area_HeShellsDrawMark(s32 x, s32 y, s8 type);
 static void Area_HeShellsFillTriangle(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, u8 r, u8 g, u8 b, u8 semi_trans);
 
 /* func_801F2CF8 */
-MATCH static void Area_HeShellsDialRun(void) {
+MATCH static void Area_HeShellsDialUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F57BC, SELF(Actor)->header.mode);
 }
 
@@ -241,7 +241,7 @@ MATCH void Area_HeShellsSetMap(void) {
 }
 
 /* func_801F3BE8 */
-MATCH static void Area_HeShellsLiftRun(void) {
+MATCH static void Area_HeShellsLiftUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F57BC + 0xD0, SELF(Actor)->header.step);
 }
 

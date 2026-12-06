@@ -10,7 +10,7 @@ static s32  Area_ChimeraMoveDots(void);
 static void Area_ChimeraDrawFloor(s32 shade, s32 rise);
 
 /* func_801F2C04 */
-MATCH static s32 Area_ChimeraShardsRun(void) {
+MATCH static s32 Area_ChimeraShardsUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaChimeraShardsModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -278,7 +278,7 @@ MATCH static void Area_ChimeraInitDots(u16 start, u16 end, Vec3S32* from, Vec3S3
 }
 
 /* func_801F3628 */
-MATCH static void Area_ChimeraFloorRun(void) {
+MATCH static void Area_ChimeraFloorUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaChimeraFloorStepHandlers, SELF(Actor)->header.step);
 }
 

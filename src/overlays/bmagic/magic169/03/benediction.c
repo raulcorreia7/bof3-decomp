@@ -2,7 +2,7 @@
 #include "magic169_03.h"
 
 static void BMagic_BenedictionDrawHalo(void);
-static void BMagic_BenedictionMemberRun(void);
+static void BMagic_BenedictionMemberUpdate(void);
 static void BMagic_DrawRingQuads(void);
 static void BMagic_DrawRingTriangles(void);
 
@@ -19,7 +19,7 @@ MATCH void BMagic_BenedictionTask(void) {
         func_800AF764();
         BMagic_BenedictionDrawHalo();
     }
-    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_BenedictionMemberRun);
+    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_BenedictionMemberUpdate);
 }
 
 /* func_801EED8C */
@@ -223,7 +223,7 @@ MATCH static void BMagic_BenedictionMemberEnd(void) {
 }
 
 /* func_801EF860 */
-MATCH static void BMagic_BenedictionMemberRun(void) {
+MATCH static void BMagic_BenedictionMemberUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicBenedictionMemberModeHandlers, mode, g_Self);
 }
 

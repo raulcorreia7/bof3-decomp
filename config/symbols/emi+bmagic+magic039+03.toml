@@ -8,20 +8,20 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicFocusAuraStepHandlers = { addr = 0x801EEC10, source = "table of BMagic_FocusAuraRun: the routine its step byte selects" }
-g_BMagicFocusMoteStepHandlers = { addr = 0x801EEC28, source = "table of BMagic_FocusMoteRun: the routine its step byte selects" }
+g_BMagicFocusAuraStepHandlers = { addr = 0x801EEC10, source = "table of BMagic_FocusAuraUpdate: the routine its step byte selects" }
+g_BMagicFocusMoteStepHandlers = { addr = 0x801EEC28, source = "table of BMagic_FocusMoteUpdate: the routine its step byte selects" }
 BMagic_DispatchMode = { addr = 0x801EEC34, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic039 (Focus, Meditation)." }
 BMagic_FocusStart = { addr = 0x801EEC94, type = "func", source = "Focus effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_NextStepOnZeroTick = { addr = 0x801EEEA8, type = "func", source = "Advances header.mode (byte 0x01) when the effect ticker (byte 0x0B) is zero in magic039 (Focus, Meditation)." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEEDC, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic039 (Focus, Meditation)." }
 BMagic_FocusPickVariant = { addr = 0x801EEF3C, type = "func", source = "Focus effect routine: picks the effect variant. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EEF64, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic039." }
-BMagic_FocusAuraRun = { addr = 0x801EEFA8, type = "func", source = "Focus effect routine: aura run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_FocusAuraUpdate = { addr = 0x801EEFA8, type = "func", source = "Focus effect routine: aura run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FocusAuraGrow = { addr = 0x801EF0D4, type = "func", source = "Focus effect routine: aura grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FocusAuraSwell = { addr = 0x801EF134, type = "func", source = "Focus effect routine: aura swell. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FocusAuraBrighten = { addr = 0x801EF1F4, type = "func", source = "Focus effect routine: aura brighten. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FocusAuraEnd = { addr = 0x801EF44C, type = "func", source = "Focus effect routine: aura end. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_FocusMoteRun = { addr = 0x801EF4E4, type = "func", source = "Focus effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_FocusMoteUpdate = { addr = 0x801EF4E4, type = "func", source = "Focus effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FocusMoteStart = { addr = 0x801EF584, type = "func", source = "Focus effect routine: mote start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FocusMoteGrow = { addr = 0x801EF690, type = "func", source = "Focus effect routine: mote grow. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountDownTimer = { addr = 0x801EF6E0, type = "func", source = "Raises the effect timer (byte 0x09) by 8, counts the effect counter (byte 0x0A) down and at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic039 (Focus, Meditation)." }

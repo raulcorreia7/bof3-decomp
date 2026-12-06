@@ -1,6 +1,6 @@
 ["emi/world02/area077/14"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-Area_LighthouseTraceRun = { addr = 0x801F2C04, type = "func", source = "Dispatches the trace effect's mode routines; port routine at the same address as evidence" }
+Area_LighthouseTraceUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the trace effect's mode routines; port routine at the same address as evidence" }
 Area_LighthouseTraceTune = { addr = 0x801F2D0C, type = "func", source = "Draws the panel and the trace while the player tunes; port routine as evidence" }
 Area_LighthouseTraceAim = { addr = 0x801F2EC0, type = "func", source = "Draws the panel and the trace until the aim is reached; port routine as evidence" }
 Area_LighthouseTraceEnd = { addr = 0x801F307C, type = "func", source = "Ends the trace effect on scene flags 37 and 38; port routine as evidence" }
@@ -12,10 +12,10 @@ Area_LighthouseDrawTraceLines = { addr = 0x801F3778, type = "func", source = "Dr
 Area_DrawLine = { addr = 0x801F3898, type = "func", source = "Draws a line from first to second, one func_801F3B48 dot per step (Bresenham)." }
 Area_LighthousePlotPoint = { addr = 0x801F3B48, type = "func", source = "Draws one point as a semi-transparent 1 by 1 tile; port routine as evidence" }
 Area_LighthouseFillRect = { addr = 0x801F3BC4, type = "func", source = "Draws a semi-transparent tile from the stored colour; port routine as evidence" }
-Area_LighthouseTrailRun = { addr = 0x801F3C74, type = "func", source = "Dispatches the trail effect's mode routines" }
+Area_LighthouseTrailUpdate = { addr = 0x801F3C74, type = "func", source = "Dispatches the trail effect's mode routines" }
 Area_LighthouseTrailStart = { addr = 0x801F3CB8, type = "func", source = "Copies the focus point, sets the timer and clears the trail" }
 Area_LighthouseTrailFollow = { addr = 0x801F3D24, type = "func", source = "Pulls the head toward the focus point and draws the trail and glow" }
-Area_LighthouseScatterRun = { addr = 0x801F3E04, type = "func", source = "Dispatches the scatter effect's mode routines; port routine as evidence" }
+Area_LighthouseScatterUpdate = { addr = 0x801F3E04, type = "func", source = "Dispatches the scatter effect's mode routines; port routine as evidence" }
 Area_LighthouseScatterStart = { addr = 0x801F3E48, type = "func", source = "Places the effect and sets up its spin points; port routine as evidence" }
 Area_LighthouseScatterSpread = { addr = 0x801F3F08, type = "func", source = "Draws and moves the spin points; port routine as evidence" }
 Area_DispatchMode = { addr = 0x801F4034, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
@@ -28,21 +28,21 @@ Area_LighthouseDrawFan = { addr = 0x801F462C, type = "func", source = "Draws one
 Area_DrawSpinTriangle = { addr = 0x801F47C8, type = "func", source = "Draws one spin-effect triangle: a gradient POLY_G3 from the record origin and its two rotated vertex offsets, shaded by the record fade; the sibling of Area_InitSpin." }
 Area_InitSpin = { addr = 0x801F4A68, type = "func", source = "Starts one spin-effect record: copies the actor position to the origin, rotates two opposite unit vertices by a random rotation and picks the scale; the retail sprite pass reads these fields." }
 Area_LighthouseDrawSpark = { addr = 0x801F4B80, type = "func", source = "Draws a line between two points around the actor; port routine as evidence" }
-Area_LighthousePaletteRun = { addr = 0x801F4CDC, type = "func", source = "Dispatches the palette effect's steps; port routine as evidence" }
+Area_LighthousePaletteUpdate = { addr = 0x801F4CDC, type = "func", source = "Dispatches the palette effect's steps; port routine as evidence" }
 Area_LighthousePaletteStart = { addr = 0x801F4D20, type = "func", source = "Starts the palette effect from the actor's tile; port routine as evidence" }
 Area_LighthousePaletteIdle = { addr = 0x801F4DF8, type = "func", source = "Copies two palette rows to slot 0; port routine as evidence" }
 Area_LighthousePaletteFadeIn = { addr = 0x801F4EC4, type = "func", source = "Steps the palette row every fifth frame; port routine as evidence" }
 Area_LighthousePalettePulse = { addr = 0x801F4FFC, type = "func", source = "Cycles the palette row every fourth frame; port routine as evidence" }
 Area_LighthousePaletteFadeOut = { addr = 0x801F515C, type = "func", source = "Steps the palette row back every fifth frame; port routine as evidence" }
 Area_PaletteCopyRow = { addr = 0x801F529C, type = "func", source = "Copies one row of colours within the area palette work buffer." }
-Area_LighthouseSlideRun = { addr = 0x801F52F8, type = "func", source = "Dispatches the slide effect's steps; port routine as evidence" }
+Area_LighthouseSlideUpdate = { addr = 0x801F52F8, type = "func", source = "Dispatches the slide effect's steps; port routine as evidence" }
 Area_LighthouseSlideStart = { addr = 0x801F533C, type = "func", source = "Sets the slide's start height and takes the next step; port routine as evidence" }
 Area_LighthouseSlideWaitScene = { addr = 0x801F5374, type = "func", source = "Waits for the scene mode to be set, then draws" }
 Area_LighthouseSlideOut = { addr = 0x801F53BC, type = "func", source = "Moves the slide out each frame; port routine as evidence" }
 Area_LighthouseSlideWaitSceneEnd = { addr = 0x801F541C, type = "func", source = "Waits for the scene mode to clear, then draws" }
 Area_LighthouseSlideBack = { addr = 0x801F5464, type = "func", source = "Moves the slide back until it reaches its start; port routine as evidence" }
 Area_LighthouseSlideDraw = { addr = 0x801F54B8, type = "func", source = "Draws the slide's textured quad; port routine as evidence" }
-Area_LighthouseGlowRun = { addr = 0x801F5608, type = "func", source = "Dispatches the glow effect's steps; port routine as evidence" }
+Area_LighthouseGlowUpdate = { addr = 0x801F5608, type = "func", source = "Dispatches the glow effect's steps; port routine as evidence" }
 Area_LighthouseGlowStart = { addr = 0x801F564C, type = "func", source = "Clears the timer and checks scene flag 7; port routine as evidence" }
 Area_LighthouseGlowWait = { addr = 0x801F56C4, type = "func", source = "Waits for scene flag 7; port routine as evidence" }
 Area_LighthouseGlowBrighten = { addr = 0x801F5710, type = "func", source = "Brightens the glow palette rows with the timer; port routine as evidence" }

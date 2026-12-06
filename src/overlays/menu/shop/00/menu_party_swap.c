@@ -420,25 +420,32 @@ MATCH static void Menu_PartySwapSlideRows(void) {
     Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - (*counter_end * 8)) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
 }
 
-#ifdef NON_MATCHING
-NON_MATCHING void func_801DF00C(s32 x, s32 y) {
+MATCH void func_801DF00C(s32 x, s32 y) {
     Character* record;
-    s16        base_x;
+    Character* party;
+    s32        base_x;
     s16        base_y;
     u8         row;
-    u8         highlight;
+    u8         shaded;
+    s32        label_x;
+    u32        label_clut;
     u32        clut;
     u32        index;
 
     Menu_DrawWindowFrame(x, y, 0x12, 0x15);
-    base_x    = x + 7;
-    base_y    = y + 6;
-    highlight = 0;
+    base_x = x + 7;
+    /* FAKE: the fence keeps the base x ahead of the row count load; pure C leaves 3 rows. */
+    FAKE_ORDER_FENCE();
+    base_y = y + 6;
+    shaded = 0;
     for (row = 0; row < D_801E6250; row++) {
-        clut   = 0;
-        record = &g_Characters[g_CharSlot[D_801E6244[row]]];
+        clut = 0;
+        /* FAKE: hides the reset so the first shade test loads its own zero; pure C leaves 216 rows. */
+        FAKE_OPAQUE(clut);
+        party  = g_Characters;
+        record = &party[g_CharSlot[D_801E6244[row]]];
         UI_WindowDraw(base_x, base_y, MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
-        Menu_DrawCharacterPortrait(x + 0x5D, base_y, record->character_id, highlight ? 1 : (record->status >> 6) & 2);
+        Menu_DrawCharacterPortrait(x + 0x5D, base_y, record->character_id, shaded ? 1 : (record->status >> 6) & 2);
         index = clut & BYTE_MASK;
         UI_TextDraw(base_x + 20, base_y + 1, index, CHARACTER_NAME_LENGTH, record);
         Menu_DrawIcon(base_x + 2, base_y + 0x15, 3, D_801D0E78[0]);
@@ -446,17 +453,21 @@ NON_MATCHING void func_801DF00C(s32 x, s32 y) {
         UI_TextDrawGlyphString(x + 0x1F, base_y + 0x15, index, g_UITextFormatBuffer);
         if ((LOWU(record->status) & (STATUS_CONFUSED | STATUS_POISONED)) == (STATUS_CONFUSED | STATUS_POISONED)) {
             if (g_FrameCount & 0x20) {
-                UI_TextDrawString(base_x + 0x30, base_y + 0x15, index != 0 ? index : 1, MENU_LABEL_LENGTH, D_801E5C68);
+                label_clut = 1;
+                UI_TextDrawString(label_x = base_x + 0x30, base_y + 0x15, label_clut = index != 0 ? index : label_clut, MENU_LABEL_LENGTH, D_801E5C68);
             } else {
-                UI_TextDrawString(base_x + 0x30, base_y + 0x15, index != 0 ? index : 1, MENU_LABEL_LENGTH, D_801E5C70);
+                label_clut = 1;
+                UI_TextDrawString(label_x = base_x + 0x30, base_y + 0x15, label_clut = index != 0 ? index : label_clut, MENU_LABEL_LENGTH, D_801E5C70);
             }
         } else if (record->status & STATUS_POISONED) {
-            UI_TextDrawString(base_x + 0x30, base_y + 0x15, index != 0 ? index : 1, MENU_LABEL_LENGTH, D_801E5C68);
+            label_clut = 1;
+            UI_TextDrawString(label_x = base_x + 0x30, base_y + 0x15, label_clut = index != 0 ? index : label_clut, MENU_LABEL_LENGTH, D_801E5C68);
         } else if (record->status & STATUS_CONFUSED) {
-            UI_TextDrawString(base_x + 0x30, base_y + 0x15, index != 0 ? index : 1, MENU_LABEL_LENGTH, D_801E5C70);
+            label_clut = 1;
+            UI_TextDrawString(label_x = base_x + 0x30, base_y + 0x15, label_clut = index != 0 ? index : label_clut, MENU_LABEL_LENGTH, D_801E5C70);
         }
         Menu_DrawIcon(base_x + 2, base_y + 0x1D, 0, 0);
-        if (!highlight) {
+        if (!shaded) {
             if (record->status & STATUS_LOW_HP)
                 clut = 4;
             if (record->hp < 2)
@@ -466,17 +477,27 @@ NON_MATCHING void func_801DF00C(s32 x, s32 y) {
         }
         TEXT_Format(g_UITextFormatBuffer, D_801D0E68, record->hp);
         UI_TextDrawGlyphString(x + 0x1F, base_y + 0x1D, clut, g_UITextFormatBuffer);
-        clut = highlight ? 7 : (record->fatigue != 0) * 4;
+        if (!shaded) {
+            clut = (record->fatigue != 0) * 4;
+        } else {
+            /* FAKE: keeps the shaded colour out of the branch delay slot; pure C leaves 84 rows. */
+            FAKE_BARRIER();
+            clut = 7;
+        }
         TEXT_Format(g_UITextFormatBuffer, D_801D0E70, record->stats.max_hp);
         UI_TextDrawGlyphString(x + 0x1F, base_y + 0x1D, clut, g_UITextFormatBuffer);
         Menu_DrawIcon(base_x + 2, base_y + 0x25, 1, 0);
-        clut = highlight ? 7 : 0;
-        if (!highlight) {
+        if (!shaded) {
+            clut = 0;
+            /* FAKE: hides the reset so the quarter test stays a branch; pure C leaves 55 rows. */
+            FAKE_OPAQUE(clut);
             if ((record->stats.max_ap >> 2) >= record->ap)
                 clut = 4;
             if (record->ap == 0)
                 clut = 2;
         } else {
+            /* FAKE: keeps the shaded colour out of the branch delay slot; pure C leaves 14 rows. */
+            FAKE_BARRIER();
             clut = 7;
         }
         TEXT_Format(g_UITextFormatBuffer, D_801D0E68, record->ap);
@@ -486,9 +507,6 @@ NON_MATCHING void func_801DF00C(s32 x, s32 y) {
         base_y += 0x34;
     }
 }
-#else
-INCLUDE_ASM(func_801DF00C);
-#endif
 
 MATCH static void Menu_SwapBytes_801DF464(u8* first, u8* second) {
     Menu_SwapEntries(first, second);

@@ -80,7 +80,7 @@ MATCH static void BMagic_EnlightenApply(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEF8C */
-MATCH static void BMagic_EnlightenRaysRun(void) {
+MATCH static void BMagic_EnlightenRaysUpdate(void) {
     StepHandlers4 handlers = D_801EEC10;
     u8            next_09;
 
@@ -117,7 +117,7 @@ MATCH void Effect_CountDownTimer(void) {
 void BMagic_EnlightenRingShrink(void);
 
 /* func_801EF248 */
-MATCH static void BMagic_EnlightenRingRun(void) {
+MATCH static void BMagic_EnlightenRingUpdate(void) {
     Callback handlers[2] = {BMagic_EnlightenRingStart, BMagic_EnlightenRingShrink};
 
     handlers[SELF(PartyMember)->header.step]();

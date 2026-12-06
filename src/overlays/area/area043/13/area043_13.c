@@ -2,7 +2,7 @@
 #include "area043_13.h"
 
 /* func_801F2C04 */
-MATCH static s32 Area_RunActorStep(void) {
+MATCH static s32 Area_UpdateActorStep(void) {
     SYS_DISPATCH_BYTE(g_AreaActorStepHandlers, SELF(Actor)->vars[1]);
 }
 

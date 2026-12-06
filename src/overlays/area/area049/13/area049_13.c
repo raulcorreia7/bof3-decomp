@@ -9,7 +9,7 @@ static u8   Area_ShardsDraw(void);
 static void Area_DimPalette(s32 scale);
 
 /* func_8011700C */
-MATCH static void Area_SparkRunMode(void) {
+MATCH static void Area_SparkUpdateMode(void) {
     /* Retail reads the handler record from the entry $v0; the uninitialised local reads it. */
     u8* entity;
 
@@ -167,7 +167,7 @@ MATCH void Area_SparkDrift(void) {
 }
 
 /* func_80117610 */
-MATCH static void Area_ShardsRun(void) {
+MATCH static void Area_ShardsUpdate(void) {
     SYS_DISPATCH_TASK(D_8011819C, mode, g_Self);
     Area_ShardsDraw();
 }
@@ -347,7 +347,7 @@ MATCH static void Area_DimPalette(s32 scale) {
 }
 
 /* func_80117BF4 */
-MATCH static void Area_RunStep2(void) {
+MATCH static void Area_UpdateStep2(void) {
     SYS_DISPATCH_BYTE(g_AreaStep2StepHandlers, SELF(Actor)->header.step);
 }
 

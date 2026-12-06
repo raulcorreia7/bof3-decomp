@@ -102,7 +102,7 @@ MATCH static void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2) {
 }
 
 /* func_801F30EC */
-MATCH static void Area_RelayPlatformSlideRun(void) {
+MATCH static void Area_RelayPlatformSlideUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaRelayPlatformSlideStepHandlers, SELF(Actor)->header.step);
 }
 

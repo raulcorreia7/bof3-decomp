@@ -1,6 +1,6 @@
 ["emi/world00/area008/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-Area_RunMode_801F2C18 = { addr = 0x801F2C18, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_UpdateMode_801F2C18 = { addr = 0x801F2C18, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_TrialStart = { addr = 0x801F2C5C, type = "func", source = "timer 0, mode 1" }
 Area_TrialBegin = { addr = 0x801F2C88, type = "func", source = "poses record 1 for the trial" }
 Area_TrialWaitPose4 = { addr = 0x801F2D24, type = "func", source = "waits for pose 4" }
@@ -24,7 +24,7 @@ Area_DoNothing_801F37B4 = { addr = 0x801F37B4, type = "func", source = "Area bod
 Area_TargetRecoil = { addr = 0x801F37BC, type = "func", source = "recoil pose" }
 Area_DoNothing_801F39B4 = { addr = 0x801F39B4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_TargetEnd = { addr = 0x801F39BC, type = "func", source = "hides the target object" }
-Area_RunMode2 = { addr = 0x801F3A64, type = "func", source = "body runs the table the task mode or step selects" }
+Area_UpdateMode2 = { addr = 0x801F3A64, type = "func", source = "body runs the table the task mode or step selects" }
 Area_TimerStart = { addr = 0x801F3AA8, type = "func", source = "timer 0:30" }
 Area_TimerTick = { addr = 0x801F3AE8, type = "func", source = "draws and counts the timer down" }
 Area_TimerDrawTime = { addr = 0x801F3C2C, type = "func", source = "draws the time box" }
@@ -43,5 +43,5 @@ Area_ResetCameraOffsetY = { addr = 0x801F45C8, type = "func", source = "Zeroes g
 Area_Actor6StepRight = { addr = 0x801F45E4, type = "func", source = "actor 6 x + 0x800" }
 Area_Actor6StepLeft = { addr = 0x801F4600, type = "func", source = "actor 6 x - 0x800" }
 Area_ClearCellCodes = { addr = 0x801F461C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-g_AreaMode2ModeHandlers = { addr = 0x801F46EC, source = "table Area_RunMode2 dispatches by header.mode" }
+g_AreaMode2ModeHandlers = { addr = 0x801F46EC, source = "table Area_UpdateMode2 dispatches by header.mode" }
 g_AreaAnswerScriptMessages = { addr = 0x801F53F0, source = "message id chosen by state in Area_AnswerPickMessageScript" }

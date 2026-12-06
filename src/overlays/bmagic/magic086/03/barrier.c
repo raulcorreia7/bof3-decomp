@@ -90,7 +90,7 @@ static void BMagic_BarrierRingDraw(void);
 static void BMagic_BarrierSparkDraw(void);
 
 /* func_801EF2BC */
-MATCH static void BMagic_BarrierDiscRun(void) {
+MATCH static void BMagic_BarrierDiscUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicBarrierDiscStepHandlers, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_ALIVE(BMagic_BarrierDiscDraw);
 }
@@ -162,7 +162,7 @@ MATCH static void BMagic_BarrierDiscDraw(void) {
 }
 
 /* func_801EF70C */
-MATCH static void BMagic_BarrierRingRun(void) {
+MATCH static void BMagic_BarrierRingUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicBarrierRingStepHandlers, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_ALIVE(BMagic_BarrierRingDraw);
 }

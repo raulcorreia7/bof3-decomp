@@ -12,7 +12,7 @@ BMagic_FlameBreathTask = { addr = 0x801EEC04, type = "func", source = "FlameBrea
 BMagic_FlameBreathStart = { addr = 0x801EEC5C, type = "func", source = "FlameBreath effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_PlayOnIdleTick = { addr = 0x801EEDFC, type = "func", source = "When the effect ticker (byte 0x0B) is 0xFF marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic122 (Flame Breath)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEE5C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic122." }
-BMagic_FlameBreathBeamRun = { addr = 0x801EEEA0, type = "func", source = "FlameBreath effect routine: beam run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_FlameBreathBeamUpdate = { addr = 0x801EEEA0, type = "func", source = "FlameBreath effect routine: beam run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FlameBreathBeamAim = { addr = 0x801EEF2C, type = "func", source = "FlameBreath effect routine: beam aim. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FlameBreathBeamWiden = { addr = 0x801EF158, type = "func", source = "FlameBreath effect routine: beam widen. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountUpTimerCallSelector = { addr = 0x801EF1C4, type = "func", source = "Lowers the effect ticker (byte 0x0B) and counts the effect timer (byte 0x09) up; at 24 marks the selected battlers pending with flag 0x10 and advances header.step (byte 0x02) in magic122 (Flame Breath)." }
@@ -21,4 +21,4 @@ Effect_CountUpAndEndAt136 = { addr = 0x801EF29C, type = "func", source = "Raises
 BMagic_FlameBreathBeamDrawTextured = { addr = 0x801EF324, type = "func", source = "FlameBreath effect routine: beam draw textured. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FlameBreathBeamDrawGlow = { addr = 0x801EFBA8, type = "func", source = "FlameBreath effect routine: beam draw glow. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801F02CC, source = "Handlers of magic122 (Flame Breath), run by header.mode (byte 0x01)." }
-g_BMagicFlameBreathBeamStepHandlers = { addr = 0x801F02D0, source = "table BMagic_FlameBreathBeamRun dispatches by its mode, step or sub-step index" }
+g_BMagicFlameBreathBeamStepHandlers = { addr = 0x801F02D0, source = "table BMagic_FlameBreathBeamUpdate dispatches by its mode, step or sub-step index" }

@@ -44,7 +44,7 @@ MATCH static void BMagic_GeoBreathStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEFBC */
-MATCH static void BMagic_GeoBreathChildRun(void) {
+MATCH static void BMagic_GeoBreathChildUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicGeoBreathChildStepHandlers, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & BMAGIC_EFFECT_IN_USE) != 0 && SELF(PartyMember)->header.step != 0) {
@@ -358,7 +358,7 @@ MATCH static void BMagic_GeoBreathRecordDraw(void) {
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
 
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_GeoBreathChildRun};
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_GeoBreathChildUpdate};
 
 Callback g_BMagicGeoBreathChildStepHandlers[8] = {BMagic_GeoBreathChildStart, BMagic_GeoBreathChildSwirl,  BMagic_GeoBreathChildBurst,     BMagic_GeoBreathChildJolt,
                                                   BMagic_GeoBreathChildQuake, BMagic_GeoBreathChildSettle, Effect_StepWhileTickUnderThree, BMagic_GeoBreathChildEnd};

@@ -6,7 +6,7 @@ static void Area_MyriaFightFadePalette(s32 scale);
 /* area198's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
-MATCH static s32 Area_MyriaFightFadeRun(void) {
+MATCH static s32 Area_MyriaFightFadeUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaMyriaFightFadeStepHandlers, SELF(Actor)->header.step);
 }
 

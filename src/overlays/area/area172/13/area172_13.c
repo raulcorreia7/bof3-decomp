@@ -11,7 +11,7 @@ static void Area_TeepoFightDrawPanel(s16 x, s16 y);
 static void Area_TeepoDrawShade(s32 x, s32 y);
 
 /* func_801F2C04 */
-MATCH static s32 Area_TeepoFlashRun(void) {
+MATCH static s32 Area_TeepoFlashUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F507C, SELF(Actor)->header.mode);
 }
 
@@ -109,7 +109,7 @@ MATCH static void Area_TeepoRedrawSprites(void) {
 }
 
 /* func_801F2FF0 */
-MATCH static void Area_TeepoRingRun(void) {
+MATCH static void Area_TeepoRingUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F507C + 0x14, SELF(Actor)->header.mode);
 }
 
@@ -213,7 +213,7 @@ MATCH static void Area_TeepoRingEnd(void) {
 }
 
 /* func_801F33AC */
-MATCH static void Area_TeepoBurstRun(void) {
+MATCH static void Area_TeepoBurstUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F507C + 0x2C, SELF(Actor)->header.mode);
 }
 
@@ -527,7 +527,7 @@ MATCH static void Area_TeepoFightSkipScriptIfReiPresent(void) {
 }
 
 /* func_801F43C8 */
-MATCH static void Area_TeepoFightRunFall(void) {
+MATCH static void Area_TeepoFightUpdateFall(void) {
     SYS_DISPATCH_BYTE(D_801F507C + 0x16F4, SELF(Actor)->vars[1]);
 }
 
@@ -586,7 +586,7 @@ MATCH static void Area_TeepoFightFallStep(void) {
 }
 
 /* func_801F471C */
-MATCH static void Area_TeepoFightRunSlide(void) {
+MATCH static void Area_TeepoFightUpdateSlide(void) {
     SYS_DISPATCH_BYTE(D_801F507C + 0x16FC, SELF(Actor)->vars[1]);
 }
 
@@ -733,7 +733,7 @@ MATCH static void Area_TeepoInitCell(void) {
 }
 
 /* func_801F4D80 */
-MATCH static void Area_TeepoPanelRun(void) {
+MATCH static void Area_TeepoPanelUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F507C + 0x1714, SELF(Actor)->header.mode);
 }
 

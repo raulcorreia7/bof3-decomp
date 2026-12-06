@@ -4,7 +4,7 @@
 static void Area_GarrFightRedrawSprites(void);
 
 /* func_801F2C04 */
-MATCH static s32 Area_GarrFightFlashRun(void) {
+MATCH static s32 Area_GarrFightFlashUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaGarrFightFlashModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -106,7 +106,7 @@ MATCH static void Area_GarrFightRedrawSprites(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F309C */
-MATCH static void Area_GarrFightBlinkRun(void) {
+MATCH static void Area_GarrFightBlinkUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaGarrFightBlinkModeHandlers, SELF(Actor)->header.mode);
 }
 

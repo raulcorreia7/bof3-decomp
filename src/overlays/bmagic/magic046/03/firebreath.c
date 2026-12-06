@@ -2,7 +2,7 @@
 #include "magic046_03.h"
 
 static void BMagic_FirebreathBreathStart(void);
-static void BMagic_FirebreathBreathMoteRun(void);
+static void BMagic_FirebreathBreathMoteUpdate(void);
 static void BMagic_FirebreathBreathMoteSetMatrix();
 static void BMagic_FirebreathBreathMoteDrawFlare(void);
 static void BMagic_FirebreathBreathMoteDraw(void);
@@ -15,7 +15,7 @@ MATCH static void BMagic_FirebreathBreathTask(void) {
 
     BMagic_DispatchTaskPair(BMagic_FirebreathBreathStart, Effect_MarkDamagedOnZeroTick);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801EFF3C, BMagic_FirebreathBreathMoteRun);
+    BMAGIC_RUN_EFFECT_SLOTS(D_801EFF3C, BMagic_FirebreathBreathMoteUpdate);
 }
 
 /* func_801EED28 */
@@ -57,7 +57,7 @@ MATCH static void BMagic_FirebreathBreathStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEFB4 */
-MATCH static void BMagic_FirebreathBreathRun(void) {
+MATCH static void BMagic_FirebreathBreathUpdate(void) {
     /* Retail dispatches a stack copy of the handlers. */
     StepHandlers3 handlers;
 
@@ -129,7 +129,7 @@ MATCH static void Effect_End(void) {
 }
 
 /* func_801EF324 */
-MATCH static void BMagic_FirebreathBreathMoteRun(void) {
+MATCH static void BMagic_FirebreathBreathMoteUpdate(void) {
     /* Retail dispatches a stack copy of the handlers. */
     StepHandlers3 handlers;
 

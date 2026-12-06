@@ -2,7 +2,7 @@
 #include "area118_13.h"
 
 /* func_801F2C04 */
-MATCH static s32 Area_FactoryClockRun(void) {
+MATCH static s32 Area_FactoryClockUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F511C + 0x8, SELF(Actor)->header.mode);
 }
 
@@ -66,7 +66,7 @@ MATCH static void Area_FactoryClockStop(void) {
 }
 
 /* func_801F2E20 */
-MATCH static void Area_FactoryPulseRun(void) {
+MATCH static void Area_FactoryPulseUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F511C + 0x14, SELF(Actor)->header.mode);
 }
 
@@ -100,7 +100,7 @@ MATCH static void Area_FactoryPulsePulse(void) {
 }
 
 /* func_801F3014 */
-MATCH static void Area_FactoryGateRun(void) {
+MATCH static void Area_FactoryGateUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F511C + 0x50, SELF(Actor)->header.step);
 }
 
@@ -311,7 +311,7 @@ MATCH static void Area_FactoryDrawGate(s32 sample_height) {
 }
 
 /* func_801F3C10 */
-MATCH static void Area_FactoryMirrorGateRun(void) {
+MATCH static void Area_FactoryMirrorGateUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F511C + 0x68, SELF(Actor)->header.step);
 }
 
@@ -382,7 +382,7 @@ MATCH static void func_801F3FD0(void) {
 }
 
 /* func_801F410C */
-MATCH static void Area_FactoryWallRun(void) {
+MATCH static void Area_FactoryWallUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F511C + 0x80, SELF(Actor)->header.step);
 }
 

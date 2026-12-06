@@ -103,7 +103,7 @@ MATCH void Area_ClimbDismountExitStep(void) {
 }
 
 /* func_801B3690 */
-MATCH void Area_PersonalActionRun(void) {
+MATCH void Area_PersonalActionUpdate(void) {
     u8 hint;
 
     hint = g_EmiLoadedCharacterIndex;

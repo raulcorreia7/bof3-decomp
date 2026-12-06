@@ -15,7 +15,7 @@ static void Area_DrawGradientDiamond(s16 x, s16 y);
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
 /* func_801F341C */
-MATCH static void Area_RunMode_801F341C(void) {
+MATCH static void Area_UpdateMode_801F341C(void) {
     SYS_DISPATCH_BYTE(D_801F5114, SELF(Actor)->header.mode);
 }
 
@@ -35,7 +35,7 @@ MATCH static void Area_RunMode_801F341C(void) {
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
 /* func_801F368C */
-#include "overlays/area/shared/Area_RunSubStepByWork0.h"
+#include "overlays/area/shared/Area_UpdateSubStepByWork0.h"
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 

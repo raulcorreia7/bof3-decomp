@@ -3,7 +3,7 @@
 #include "menu/save_data.h"
 
 /* func_801F2C80 */
-MATCH static void Area_DesertCampTintRun(void) {
+MATCH static void Area_DesertCampTintUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaDesertCampTintModeHandlers, SELF(Actor)->header.mode);
 }
 

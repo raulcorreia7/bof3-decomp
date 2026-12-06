@@ -15,14 +15,14 @@ BMagic_HolocaustStart = { addr = 0x801EED18, type = "func", source = "Holocaust 
 Effect_RequestTargetOnTimerZero = { addr = 0x801EEEB8, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero asks the target selector for targets (Battle_ApplyDamageFlags with 0x10) and advances header.mode (byte 0x01) in magic129 (Holocaust)." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEF20, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic129 (Holocaust)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEF80, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic129." }
-BMagic_HolocaustBeamRun = { addr = 0x801EEFC4, type = "func", source = "Runs the beam's step handler, raises the ticker and draws the beam once it has a flag and a step in magic129 (Holocaust)." }
+BMagic_HolocaustBeamUpdate = { addr = 0x801EEFC4, type = "func", source = "Runs the beam's step handler, raises the ticker and draws the beam once it has a flag and a step in magic129 (Holocaust)." }
 BMagic_HolocaustBeamAim = { addr = 0x801EF058, type = "func", source = "Holocaust effect routine: beam aim. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountUpTimerByTwoAndStep = { addr = 0x801EF38C, type = "func", source = "Counts the effect counter (byte 0x0A) up by two and advances header.step (byte 0x02) at 16 in magic129 (Holocaust)." }
 BMagic_HolocaustBeamSpawnSparks = { addr = 0x801EF3DC, type = "func", source = "Every fourth frame once the counter reaches 17 spawns a spark effect around the beam's battler in magic129 (Holocaust)." }
 BMagic_HolocaustBeamEnd = { addr = 0x801EF4F0, type = "func", source = "Counts down, then lowers the effect battler's ticker and clears the effect in magic129 (Holocaust)." }
 BMagic_HolocaustBeamDraw = { addr = 0x801EF54C, type = "func", source = "Draws the beam as additive Gouraud quads in magic129 (Holocaust)." }
 BMagic_DispatchEffectModeAt5 = { addr = 0x801EFF40, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 5." }
-BMagic_HolocaustSparkRun = { addr = 0x801EFF84, type = "func", source = "Runs the spark's step handler and draws it between two draw modes in magic129 (Holocaust)." }
+BMagic_HolocaustSparkUpdate = { addr = 0x801EFF84, type = "func", source = "Runs the spark's step handler and draws it between two draw modes in magic129 (Holocaust)." }
 BMagic_HolocaustSparkPlace = { addr = 0x801F00D4, type = "func", source = "After its delay puts the spark at a random radius around the battler and sets its speeds in magic129 (Holocaust)." }
 BMagic_HolocaustSparkRise = { addr = 0x801F023C, type = "func", source = "Adds the speed to the spark's height until the counter ends in magic129 (Holocaust)." }
 BMagic_HolocaustSparkEnd = { addr = 0x801F029C, type = "func", source = "Keeps rising until the timer ends, then lowers the effect battler's ticker and clears the actor in magic129 (Holocaust)." }
@@ -30,5 +30,5 @@ BMagic_HolocaustSparkDraw = { addr = 0x801F030C, type = "func", source = "Draws 
 BMagic_AllocEffect = { addr = 0x801F0500, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic129 (Holocaust)." }
 Actor_Clear = { addr = 0x801F0564, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeHandlers = { addr = 0x801F05B4, source = "Handlers of magic129 (Holocaust), run by header.mode (byte 0x01)." }
-g_BMagicHolocaustBeamStepHandlers = { addr = 0x801F05B8, source = "Handlers that BMagic_HolocaustBeamRun runs by the step byte (header.step) in magic129." }
+g_BMagicHolocaustBeamStepHandlers = { addr = 0x801F05B8, source = "Handlers that BMagic_HolocaustBeamUpdate runs by the step byte (header.step) in magic129." }
 D_801F05D8 = { addr = 0x801F05D8, source = "Effect slot table of the magic129 effect, scanned by BMagic_AllocEffect." }

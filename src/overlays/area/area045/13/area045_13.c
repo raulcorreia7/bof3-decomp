@@ -114,7 +114,7 @@ static void Area_DrawGradientDiamond(s16 x, s16 y);
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
 /* func_801F341C */
-MATCH static void Area_RunMode_801F341C(void) {
+MATCH static void Area_UpdateMode_801F341C(void) {
     SYS_DISPATCH_BYTE(D_801F534C, SELF(Actor)->header.mode);
 }
 

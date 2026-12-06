@@ -7,7 +7,7 @@ static void Area_ToppleDrawTilted(s32 angle);
 static void Area_TintUp(void);
 
 /* func_801F2C04 */
-MATCH static s32 Area_RunStep_801F2C04(void) {
+MATCH static s32 Area_UpdateStep_801F2C04(void) {
     SYS_DISPATCH_BYTE(D_801F42DC, SELF(Actor)->header.step);
 }
 

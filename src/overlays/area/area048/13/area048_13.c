@@ -282,7 +282,7 @@ MATCH static void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant) {
 }
 
 /* func_801F3D60 */
-MATCH static void Area_RunStep_801F3D60(void) {
+MATCH static void Area_UpdateStep_801F3D60(void) {
     SYS_DISPATCH_BYTE(D_801F4E54, SELF(Actor)->header.step);
 }
 

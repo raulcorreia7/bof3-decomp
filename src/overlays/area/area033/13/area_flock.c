@@ -12,7 +12,7 @@ MATCH void Area_WorldMapDrawHUD(s16 x, s16 y) {
 }
 
 /* func_801F40AC */
-MATCH static void Area_RunMode_801F40AC(void) {
+MATCH static void Area_UpdateMode_801F40AC(void) {
     SYS_DISPATCH_BYTE(D_801F5010, SELF(Actor)->header.mode);
 }
 
@@ -23,7 +23,7 @@ MATCH static void Area_RunMode_801F40AC(void) {
 #include "overlays/area/shared/Actor_Fly.h"
 
 /* func_801F4500 */
-#include "overlays/area/shared/Area_RunMode2.h"
+#include "overlays/area/shared/Area_UpdateMode2.h"
 
 MATCH static void func_801F4544(void) {
     u8* scratch;

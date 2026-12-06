@@ -84,9 +84,9 @@ MATCH void BMagic_InfernoEnd(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* BMagic_InfernoScorchRun */
+/* BMagic_InfernoScorchUpdate */
 /* func_801EF0C4 */
-MATCH static void BMagic_InfernoScorchRun(void) {
+MATCH static void BMagic_InfernoScorchUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), step, g_Self);
 }
 
@@ -141,7 +141,7 @@ MATCH static void BMagic_DispatchEffectModeAt4(void) {
 }
 
 /* func_801EF41C */
-MATCH static void BMagic_InfernoFlameColumnRun(void) {
+MATCH static void BMagic_InfernoFlameColumnUpdate(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 6), SELF(PartyMember)->header.step);
     SELF(PartyMember)->param.timer += 1;
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -476,6 +476,6 @@ MATCH static void BMagic_InfernoTargetCenter(void) {
     COORD_INT(SELF(PartyMember)->pos.z) = z / count;
 }
 
-Callback g_BMagicEffectModeHandlers[10] = {BMagic_InfernoScorchRun,      BMagic_InfernoScorchStart,      BMagic_InfernoScorchHit,        BMagic_InfernoScorchEnd,       BMagic_InfernoFlameColumnRun,
+Callback g_BMagicEffectModeHandlers[10] = {BMagic_InfernoScorchUpdate,   BMagic_InfernoScorchStart,      BMagic_InfernoScorchHit,        BMagic_InfernoScorchEnd,       BMagic_InfernoFlameColumnUpdate,
                                            BMagic_InfernoFlameSparkTask, BMagic_InfernoFlameColumnStart, BMagic_InfernoFlameColumnPlace, BMagic_InfernoFlameColumnHold, BMagic_InfernoFlameColumnEnd};
 Callback D_801F08C4[4]                  = {BMagic_InfernoFlameSparkStart, BMagic_InfernoFlameSparkGrow, BMagic_InfernoFlameSparkStretch, BMagic_InfernoFlameSparkEnd};

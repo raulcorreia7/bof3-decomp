@@ -7,7 +7,7 @@ u8 g_WellTimeLimits[WELL_TIME_LIMIT_COUNT] = {
 };
 
 /* func_801F2C04 */
-MATCH static s32 Area_RunMode_801F2C04(void) {
+MATCH static s32 Area_UpdateMode_801F2C04(void) {
     SYS_DISPATCH_BYTE(D_801F3FF4, SELF(Actor)->header.mode);
 }
 
@@ -462,7 +462,7 @@ MATCH static void func_801F3B9C(void) {
 }
 
 /* func_801F3C2C */
-MATCH static void Area_RunSubStep_801F3C2C(void) {
+MATCH static void Area_UpdateSubStep_801F3C2C(void) {
     SYS_DISPATCH_BYTE(D_801F4DE4, SELF(Actor)->vars[1]);
 }
 

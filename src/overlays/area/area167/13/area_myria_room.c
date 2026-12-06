@@ -2,7 +2,7 @@
 #include "area167_13.h"
 
 /* func_801F35E0 */
-MATCH static void Area_MyriaWorkersCueLiftRun(void) {
+MATCH static void Area_MyriaWorkersCueLiftUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F4A68 + 0x38, SELF(Actor)->header.step);
 }
 
@@ -47,7 +47,7 @@ MATCH static void Area_MyriaWorkersCueLiftWaitCue(void) {
 }
 
 /* func_801F3764 */
-MATCH static void Area_MyriaWorkersCueFlagRun(void) {
+MATCH static void Area_MyriaWorkersCueFlagUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F4A68 + 0x48, SELF(Actor)->header.step);
 }
 

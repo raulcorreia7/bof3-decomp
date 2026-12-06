@@ -28,13 +28,13 @@ s8   Actor_FindInRange(s32 pos_x, s32 pos_y, s32 range_mode);
 #define OVERLAY_ACTOR_MOTION_H_LOCAL
 
 /* func_801A0AE4 */
-void Actor_RunWander(Actor* record);
+void Actor_UpdateWander(Actor* record);
 /* func_801A0CFC */
 void Actor_RunFlee(Actor* entity);
 /* func_801A0F24 */
-void Actor_RunChase(Actor* record);
+void Actor_UpdateChase(Actor* record);
 /* func_801A114C */
-void Actor_RunWanderHome(Actor* record);
+void Actor_UpdateWanderHome(Actor* record);
 /* func_801A1384 */
 void Actor_RunRoute(void* entity);
 /* func_801A1A24 */

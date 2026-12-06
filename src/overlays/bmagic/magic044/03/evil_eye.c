@@ -51,7 +51,7 @@ MATCH static void BMagic_EvilEyeStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEE44 */
-MATCH static void BMagic_EvilEyeBeamRun(void) {
+MATCH static void BMagic_EvilEyeBeamUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicEvilEyeBeamStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->pick.variant != 0) {
         if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {

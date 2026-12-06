@@ -191,7 +191,7 @@ MATCH static void Area_MyriaRoomSetPose(u8* pairs, s32 facing) {
 }
 
 /* func_801F4AB4 */
-MATCH static void Area_MyriaRoomRunFade(void) {
+MATCH static void Area_MyriaRoomUpdateFade(void) {
     Callback table[2] = {Area_MyriaRoomFadeTintUp, func_801F4C68};
 
     table[SELF(Actor)->vars[1]]();

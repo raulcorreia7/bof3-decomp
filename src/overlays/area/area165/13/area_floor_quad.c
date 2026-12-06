@@ -6,7 +6,7 @@
 #include "overlays/area/shared/Area_UpdateFloorQuad.h"
 
 /* func_801F3418 */
-MATCH static void Area_RunStep_801F3418(void) {
+MATCH static void Area_UpdateStep_801F3418(void) {
     SYS_DISPATCH_BYTE(D_801F3594 + 0x1C, SELF(Actor)->header.step);
 }
 

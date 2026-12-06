@@ -7,7 +7,7 @@ Area_RingGrowStart = { addr = 0x801F2CA8, type = "func", source = "starts the ri
 Area_RingGrowRun = { addr = 0x801F2CFC, type = "func", source = "draws the ring and grows both radii until the timer ends" }
 Area_ClearActor = { addr = 0x801F2D80, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_RingGrowDraw = { addr = 0x801F2DA0, type = "func", source = "draws the ring between two radii at a position" }
-Area_RelayPlatformSlideRun = { addr = 0x801F30EC, type = "func", source = "Dispatches the slide effect's steps; port routine at the same address as evidence" }
+Area_RelayPlatformSlideUpdate = { addr = 0x801F30EC, type = "func", source = "Dispatches the slide effect's steps; port routine at the same address as evidence" }
 Area_RelayPlatformSlideStart = { addr = 0x801F3130, type = "func", source = "Sets the slide's start position; ends the effect when story flag 0x28 is set; port routine as evidence" }
 Area_RelayPlatformSlideWaitFlag = { addr = 0x801F319C, type = "func", source = "Waits for story flag 0x28, then draws; port routine as evidence" }
 Area_RelayPlatformSlideMove = { addr = 0x801F31F0, type = "func", source = "Moves the slide until its limit, then ends the effect; port routine as evidence" }
@@ -24,4 +24,4 @@ Area_RelayPlatformArriveHook = { addr = 0x801F4140, type = "func", source = "sta
 Area_RelayPlatformArmEvent = { addr = 0x801F4510, type = "func", source = "arms the event from the grid nibble at the leader cell" }
 Area_RelayPlatformInit = { addr = 0x801F46A8, type = "func", source = "marks the grid cells on entry by cell type" }
 g_AreaModeHandlers = { addr = 0x801F4890, source = "routine table dispatched by Area_RunMode (Mode byte)" }
-g_AreaRelayPlatformSlideStepHandlers = { addr = 0x801F489C, source = "routine table dispatched by Area_RelayPlatformSlideRun (Step byte)" }
+g_AreaRelayPlatformSlideStepHandlers = { addr = 0x801F489C, source = "routine table dispatched by Area_RelayPlatformSlideUpdate (Step byte)" }

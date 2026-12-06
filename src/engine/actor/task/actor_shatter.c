@@ -227,11 +227,11 @@ MATCH void Actor_ShatterRunDust(void) {
     }
 }
 
-MATCH void Actor_DebrisRun(void) {
+MATCH void Actor_DebrisUpdate(void) {
     g_ActorDebrisModeHandlers[SELF(Actor)->header.mode]();
 }
 
-MATCH void Actor_DebrisBurstRun(void) {
+MATCH void Actor_DebrisBurstUpdate(void) {
     g_ActorDebrisBurstStepHandlers[SELF(Actor)->header.step]();
 }
 
@@ -372,7 +372,7 @@ MATCH void Actor_DebrisPieceFly(void) {
     }
 }
 
-MATCH void Actor_DebrisHopRun(void) {
+MATCH void Actor_DebrisHopUpdate(void) {
     g_ActorDebrisHopStepHandlers[SELF(Actor)->header.step]();
 }
 
@@ -420,7 +420,7 @@ MATCH void Actor_DebrisHopFall(void) {
     }
 }
 
-MATCH void Actor_DebrisRainRun(void) {
+MATCH void Actor_DebrisRainUpdate(void) {
     g_ActorDebrisRainStepHandlers[SELF(Actor)->header.step]();
 }
 
@@ -511,7 +511,7 @@ MATCH void Actor_DebrisRainPieceFall(void) {
     Area_SetDrawMode();
 }
 
-MATCH void Actor_DebrisFallRun(void) {
+MATCH void Actor_DebrisFallUpdate(void) {
     g_ActorDebrisFallStepHandlers[SELF(Actor)->header.step]();
 }
 

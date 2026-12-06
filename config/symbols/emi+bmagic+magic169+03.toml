@@ -25,7 +25,7 @@ BMagic_BenedictionMemberFadeUp = { addr = 0x801EF4FC, type = "func", source = "R
 Effect_NextStepUnderTickLimit = { addr = 0x801EF640, type = "func", source = "While the effect ticker (byte 0x0B) is under 5, reloads the effect timer (byte 0x09) with 8 and advances header.step (byte 0x02) in magic169 (Benediction)." }
 BMagic_BenedictionChildFade = { addr = 0x801EF688, type = "func", source = "Benediction effect routine: child fade. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BenedictionMemberEnd = { addr = 0x801EF7D0, type = "func", source = "When the ticker is zero lowers the active ticker, marks a blocked slot damaged and clears the effect in magic169 (Benediction)." }
-BMagic_BenedictionMemberRun = { addr = 0x801EF860, type = "func", source = "Runs the member effect's step handler in magic169 (Benediction)." }
+BMagic_BenedictionMemberUpdate = { addr = 0x801EF860, type = "func", source = "Runs the member effect's step handler in magic169 (Benediction)." }
 Effect_DrawRings = { addr = 0x801EF8A4, type = "func", source = "Runs the step handler header.step (byte 0x02) selects, draws the effect's two translucent ring layers and projects the battle range in magic169 (Benediction)." }
 BMagic_BenedictionMoteLaunch = { addr = 0x801EFA18, type = "func", source = "Benediction effect routine: mote launch. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SpreadAlongAngleAndStep = { addr = 0x801EFBC4, type = "func", source = "Moves the effect outward along the angle in byte 0x0B at 2 per frame, raises it by the Z velocity, and counts byte 0x09 up by 2; at 16 advances the step." }
@@ -35,4 +35,4 @@ BMagic_DrawRingQuads = { addr = 0x801F0090, type = "func", source = "draws 8 sem
 BMagic_AllocEffect = { addr = 0x801F0368, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 80 slots are in use in magic169 (Benediction)." }
 Actor_Clear = { addr = 0x801F03CC, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeHandlers = { addr = 0x801F041C, source = "Handlers of magic169 (Benediction), run by header.mode (byte 0x01)." }
-g_BMagicBenedictionMemberModeHandlers = { addr = 0x801F0420, source = "Handlers that BMagic_BenedictionMemberRun runs by the mode byte (header.mode) in magic169." }
+g_BMagicBenedictionMemberModeHandlers = { addr = 0x801F0420, source = "Handlers that BMagic_BenedictionMemberUpdate runs by the mode byte (header.mode) in magic169." }

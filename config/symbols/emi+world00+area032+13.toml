@@ -1,6 +1,6 @@
 ["emi/world00/area032/13"]
 GFX_AddPrim = { addr = 0x8014E5A0, type = "func", source = "Appends the current primitive to one ordering-table head and advances the shared primitive cursor while the requested byte count fits the active buffer." }
-Area_RunMarker = { addr = 0x801F2C04, type = "func", source = "Dispatches the actor's mode through the marker mode table; the port's area 32 runs effect type 4E." }
+Area_UpdateMarker = { addr = 0x801F2C04, type = "func", source = "Dispatches the actor's mode through the marker mode table; the port's area 32 runs effect type 4E." }
 Actor_TrackFocus = { addr = 0x801F2C48, type = "func", source = "Projects the party focus with RotTransPers into the ordering-table screen buffer, stores the result in the work record and advances the handler index." }
 Area_DiscGrow = { addr = 0x801F2D18, type = "func", source = "draws the shaded disc growing by 15 per frame until 61, then advances the mode" }
 Area_DiscGlow = { addr = 0x801F2DAC, type = "func", source = "draws the flickering shaded disc, plays the sound at 215 and counts down" }

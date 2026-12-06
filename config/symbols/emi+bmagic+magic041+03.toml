@@ -6,8 +6,8 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicBerserkRingStepHandlers = { addr = 0x801EEC1C, source = "table of BMagic_BerserkRingRun: the routine its step byte selects" }
-g_BMagicBerserkGlowStepHandlers = { addr = 0x801EEC28, source = "table of BMagic_BerserkGlowRun: the routine its step byte selects" }
+g_BMagicBerserkRingStepHandlers = { addr = 0x801EEC1C, source = "table of BMagic_BerserkRingUpdate: the routine its step byte selects" }
+g_BMagicBerserkGlowStepHandlers = { addr = 0x801EEC28, source = "table of BMagic_BerserkGlowUpdate: the routine its step byte selects" }
 Effect_DispatchMode = { addr = 0x801EEC38, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the six-handler table at the module head in magic041 (Berserk)." }
 BMagic_BerserkStart = { addr = 0x801EECB0, type = "func", source = "Berserk effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BerserkTint = { addr = 0x801EEE14, type = "func", source = "Berserk effect routine: tint. Role read from the body, with the port's routine at the same address as evidence." }
@@ -16,9 +16,9 @@ Effect_NextStepOnWorkLastTick = { addr = 0x801EEFC4, type = "func", source = "Ad
 BMagic_BerserkFade = { addr = 0x801EEFF8, type = "func", source = "Berserk effect routine: fade. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EF130, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic041 (Berserk)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF190, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic041." }
-BMagic_BerserkRingRun = { addr = 0x801EF1D4, type = "func", source = "Berserk effect routine: ring run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_BerserkRingUpdate = { addr = 0x801EF1D4, type = "func", source = "Berserk effect routine: ring run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BerserkRingGrow = { addr = 0x801EF308, type = "func", source = "Berserk effect routine: ring grow. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_BerserkGlowRun = { addr = 0x801EF3D0, type = "func", source = "Berserk effect routine: glow run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_BerserkGlowUpdate = { addr = 0x801EF3D0, type = "func", source = "Berserk effect routine: glow run. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountUpByTwoAndStep = { addr = 0x801EF4D4, type = "func", source = "Counts the effect timer (byte 0x09) up by two and advances header.step (byte 0x02) at 16 in magic041 (Berserk)." }
 Effect_NextStepOnLastTick = { addr = 0x801EF524, type = "func", source = "Advances header.step (byte 0x02) when the active battler's ticker (byte 0x0B) is 1 in magic041 (Berserk)." }
 Effect_TickOnTimerZero = { addr = 0x801EF564, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic041 (Berserk)." }

@@ -149,7 +149,7 @@ MATCH static void func_801F30F0(void) {
 /* func_801F34A4 */
 MATCH static void Area_RunStepAndSubStep_801F34A4(void) {
     Area_RunStep();
-    Area_RunSubStepByWork0();
+    Area_UpdateSubStepByWork0();
 }
 
 /* func_801F34CC */
@@ -164,7 +164,7 @@ MATCH static void Area_RunStepAndSubStep_801F34A4(void) {
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
 /* func_801F3690 */
-#include "overlays/area/shared/Area_RunSubStepByWork0.h"
+#include "overlays/area/shared/Area_UpdateSubStepByWork0.h"
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 

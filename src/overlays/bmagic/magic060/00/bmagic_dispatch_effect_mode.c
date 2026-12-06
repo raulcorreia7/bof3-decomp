@@ -7,7 +7,7 @@ static void BMagic_IdentifyDimDraw(void);
 static void BMagic_IdentifySquareDraw(void);
 
 /* func_801EFF88 */
-MATCH static void BMagic_IdentifyDimRun(void) {
+MATCH static void BMagic_IdentifyDimUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicIdentifyDimStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_IdentifyDimDraw();
@@ -59,7 +59,7 @@ MATCH static void BMagic_IdentifyDimDraw(void) {
 }
 
 /* func_801F0254 */
-MATCH static void BMagic_IdentifySquareRun(void) {
+MATCH static void BMagic_IdentifySquareUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicIdentifySquareStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_IdentifySquareDraw();
@@ -179,6 +179,6 @@ MATCH static void BMagic_IdentifyFadeDown(void) {
     }
 }
 
-Callback g_BMagicEffectModeHandlers[3]         = {BMagic_IdentifyDimRun, BMagic_IdentifySquareRun, BMagic_DispatchEffectStepAt11};
+Callback g_BMagicEffectModeHandlers[3]         = {BMagic_IdentifyDimUpdate, BMagic_IdentifySquareUpdate, BMagic_DispatchEffectStepAt11};
 Callback g_BMagicIdentifyDimStepHandlers[4]    = {Effect_ClearTimerNextStep, BMagic_IdentifyDimIn, BMagic_IdentifyDimHold, Effect_TickOnTimerZero};
 Callback g_BMagicIdentifySquareStepHandlers[4] = {BMagic_IdentifySquareWait, BMagic_IdentifySquareSpin, BMagic_IdentifySquareHold, BMagic_IdentifyEffectEnd};

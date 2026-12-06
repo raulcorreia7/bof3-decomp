@@ -14,7 +14,7 @@ g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle m
 BMagic_JoltTask = { addr = 0x801EEC04, type = "func", source = "Jolt effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartOnZeroTick = { addr = 0x801EEF38, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic097 (Jolt)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEF84, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic097." }
-BMagic_JoltBoltRun = { addr = 0x801EEFC8, type = "func", source = "Jolt effect routine: bolt run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_JoltBoltUpdate = { addr = 0x801EEFC8, type = "func", source = "Jolt effect routine: bolt run. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountDownAndPickRandom = { addr = 0x801EF114, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero picks a random ticker (byte 0x0B) below 16, clears the timer and counter (byte 0x0A) and advances header.step (byte 0x02) in magic097 (Jolt)." }
 BMagic_JoltBoltRise = { addr = 0x801EF1A4, type = "func", source = "Jolt effect routine: bolt rise. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountDownByTwoAndEnd = { addr = 0x801EF488, type = "func", source = "Raises the effect ticker (byte 0x0B) and counts the effect counter (byte 0x0A) down by two; at zero lowers the active battler's ticker and clears the effect in magic097 (Jolt)." }

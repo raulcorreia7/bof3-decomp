@@ -4,7 +4,7 @@ static void Area_TimerDrawTime(void);
 static void Area_TimerDrawCount(void);
 
 /* func_801F2C18 */
-MATCH static void Area_RunMode_801F2C18(void) {
+MATCH static void Area_UpdateMode_801F2C18(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -370,7 +370,7 @@ MATCH void Area_TargetEnd(void) {
 }
 
 /* func_801F3A64 */
-#include "overlays/area/shared/Area_RunMode2.h"
+#include "overlays/area/shared/Area_UpdateMode2.h"
 
 /* Thirty-second field countdown: Area_TimerStart starts it, Area_TimerTick
  * advances it at 30 frames per second, and Area_TimerDrawTime draws

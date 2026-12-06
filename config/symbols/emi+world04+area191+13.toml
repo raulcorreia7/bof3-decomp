@@ -1,7 +1,7 @@
 ["emi/world04/area191/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x7C, source = "The switch table of func_801F33C8: 31 jump targets of its jr dispatch." }
-Area_DesertCampTintRun = { addr = 0x801F2C80, type = "func", source = "Dispatches the tint effect's mode routines; port routine at the same address as evidence" }
+Area_DesertCampTintUpdate = { addr = 0x801F2C80, type = "func", source = "Dispatches the tint effect's mode routines; port routine at the same address as evidence" }
 Area_DesertCampTintStart = { addr = 0x801F2CC4, type = "func", source = "Clears the tint colour and sets the timer to 0x3C; port routine as evidence" }
 Area_DesertCampTintBrighten = { addr = 0x801F2D00, type = "func", source = "Raises the tint each frame, then opens the script message; port routine as evidence" }
 Area_DesertCampTintWaitMessage = { addr = 0x801F2DBC, type = "func", source = "Waits for the message request to end, then advances the chapter step; port routine as evidence" }
@@ -20,4 +20,4 @@ Area_DesertCampFirstStartEntryEvent35 = { addr = 0x801F3658, type = "func", sour
 Area_CampTalkMessage = { addr = 0x801F37AC, type = "func", source = "returns the camp talk message for a character" }
 Area_SelectIndexedEntry = { addr = 0x801F3924, type = "func", source = "AREA_INDEXED_ENTRY" }
 Area_CampInit = { addr = 0x801F3964, type = "func", source = "sets the camp scenes up from the scenario and flags on entry" }
-g_AreaDesertCampTintModeHandlers = { addr = 0x801F3C54, source = "routine table dispatched by Area_DesertCampTintRun (Mode byte)" }
+g_AreaDesertCampTintModeHandlers = { addr = 0x801F3C54, source = "routine table dispatched by Area_DesertCampTintUpdate (Mode byte)" }

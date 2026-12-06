@@ -8,7 +8,7 @@ static u8   Area_UpdateShots(void);
 static void Area_MyriaRoomDrawBurst(s32* pos, s16, s16, u16 angle, u8, u8);
 
 /* func_801F2C04 */
-MATCH static s32 Area_MyriaRoomParticlesRun(void) {
+MATCH static s32 Area_MyriaRoomParticlesUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F4FAC, SELF(Actor)->header.mode);
 }
 
@@ -220,7 +220,7 @@ MATCH static void Area_MyriaRoomInitParticle(AreaShot* shot) {
 }
 
 /* func_801F344C */
-MATCH static void Area_MyriaRoomCellLiftRun(void) {
+MATCH static void Area_MyriaRoomCellLiftUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F4FAC + 0x10, SELF(Actor)->header.step);
 }
 

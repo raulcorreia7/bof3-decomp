@@ -3,12 +3,12 @@ g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every are
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x8C, source = "The switch table of func_801F45EC: 35 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2C90, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_PlaySEOnAreaChange = { addr = 0x801F2E58, type = "func", source = "SE when the area changes" }
-Area_RunMode_801F2E88 = { addr = 0x801F2E88, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_UpdateMode_801F2E88 = { addr = 0x801F2E88, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_BeamBarrierStart = { addr = 0x801F2ECC, type = "func", source = "sets the beam ends" }
 Area_ClearActor = { addr = 0x801F2F10, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_BeamBarrierDrawEnd = { addr = 0x801F34C8, type = "func", source = "triangle fan at a beam end" }
 Area_BeamBarrierDrawSides = { addr = 0x801F3618, type = "func", source = "two quads along the beam" }
-Area_RunMode_801F389C = { addr = 0x801F389C, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_UpdateMode_801F389C = { addr = 0x801F389C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_DrawActorLightPillar = { addr = 0x801F3938, type = "func", source = "Area_DrawMatrixLightPillar at the actor position" }
 Area_DrawMatrixLightPillar = { addr = 0x801F3980, type = "func", source = "Draws a pillar of light at pos like Area_DrawLightPillar, with the camera matrix in a local of its own; one body shared by area100 and area145." }
 Area_RunSubStep = { addr = 0x801F3DCC, type = "func", source = "dispatch table indexed by the actor unk_04" }

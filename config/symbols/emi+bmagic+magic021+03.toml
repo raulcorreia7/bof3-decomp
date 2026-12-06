@@ -16,7 +16,7 @@ BMagic_BonebreakStart = { addr = 0x801EED30, type = "func", source = "Mode 0 sta
 Effect_ReleaseActiveBattlerOnTickerZero = { addr = 0x801EEF38, type = "func", source = "When the effect ticker (byte 0x0B) is zero advances the active battler's script (Battle_SelectActiveBattlerScript), clears its busy flag and advances header.mode (byte 0x01) in magic021 (Bonebreak)." }
 Effect_StartPlaying = { addr = 0x801EEFA8, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic021 (Bonebreak)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEFDC, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic021." }
-BMagic_BonebreakRunStep = { addr = 0x801EF020, type = "func", source = "Runs the step handler from the module head and adds the grid actor in magic021 (Bonebreak)." }
+BMagic_BonebreakUpdateStep = { addr = 0x801EF020, type = "func", source = "Runs the step handler from the module head and adds the grid actor in magic021 (Bonebreak)." }
 Effect_SetDuration = { addr = 0x801EF0BC, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic021 (Bonebreak)." }
 BMagic_BonebreakSpawn = { addr = 0x801EF104, type = "func", source = "Steps the script, counts down, then spawns the break effects in magic021 (Bonebreak)." }
 BMagic_BonebreakWaitScript = { addr = 0x801EF208, type = "func", source = "Waits for the script to finish, marks the target damaged and advances in magic021 (Bonebreak)." }
@@ -25,7 +25,7 @@ BMagic_BonebreakWaitTick = { addr = 0x801EF2CC, type = "func", source = "Waits f
 Effect_End = { addr = 0x801EF328, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 Effect_DrawScreenFade = { addr = 0x801EF348, type = "func", source = "Draws the two-part screen fade whose shade is the effect timer (byte 0x09) times 16 in magic021 (Bonebreak)." }
 BMagic_DispatchEffectModeAt1 = { addr = 0x801EF534, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 1." }
-BMagic_BonebreakMoteRun = { addr = 0x801EF578, type = "func", source = "Bonebreak effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_BonebreakMoteUpdate = { addr = 0x801EF578, type = "func", source = "Bonebreak effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BonebreakMoteLaunch = { addr = 0x801EF600, type = "func", source = "Bonebreak effect routine: mote launch. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountUpByTwoAndStep = { addr = 0x801EF750, type = "func", source = "Counts the effect timer (byte 0x09) up by two and advances header.step (byte 0x02) at 16 in magic021 (Bonebreak)." }
 BMagic_BonebreakEffectEnd = { addr = 0x801EF7A0, type = "func", source = "Counts the timer down by two; at zero lowers the effect battler's ticker and clears the actor in magic021 (Bonebreak)." }
@@ -34,4 +34,4 @@ BMagic_BonebreakMoteDrawRing = { addr = 0x801EFA48, type = "func", source = "Bon
 BMagic_AllocEffect = { addr = 0x801EFD4C, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic021 (Bonebreak)." }
 Actor_Clear = { addr = 0x801EFDB0, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFE00, source = "Handlers of magic021 (Bonebreak), run by header.mode (byte 0x01)." }
-g_BMagicBonebreakMoteHandlers = { addr = 0x801EFE08, source = "table BMagic_BonebreakMoteRun dispatches by its mode, step or sub-step index" }
+g_BMagicBonebreakMoteHandlers = { addr = 0x801EFE08, source = "table BMagic_BonebreakMoteUpdate dispatches by its mode, step or sub-step index" }
