@@ -11,11 +11,6 @@ u32  Battle_CopyCellPalette(void* record);
 /* func_800AFAB8 */
 void Battle_ClearCellPaletteEntry(void* record);
 
-extern StepHandlers11 D_801EEC10;
-/* D_801EEC3C */
-extern StepHandlers3  g_BMagicNueStompJumpStepHandlers;
-extern Callback       D_801EEC48[];
-
 static inline void BMagic_ClearWorkFlagsAndStep(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         func_800AFC54();
@@ -24,28 +19,6 @@ static inline void BMagic_ClearWorkFlagsAndStep(void) {
     }
 }
 
-void BMagic_NueStompChildRun(void);
-void BMagic_NueStompJumpChildRun(void);
-
-void BMagic_NueStompChildBegin(void);
-void BMagic_NueStompChildBounce(void);
-void BMagic_NueStompChildCrouch(void);
-void BMagic_NueStompChildDim(void);
-void BMagic_NueStompChildDrop(void);
-void BMagic_NueStompChildFade(void);
-void BMagic_NueStompChildLand(void);
-void BMagic_NueStompChildLeap(void);
-void BMagic_NueStompChildRise(void);
-void BMagic_NueStompChildStomp(void);
-void func_801EF408(void);
-void BMagic_NueStompEndWhenChildDone_801EFA14(void);
-void BMagic_NueStompJumpChildBegin(void);
-void BMagic_NueStompJumpChildDim(void);
-void BMagic_NueStompJumpChildFade(void);
-void BMagic_NueStompJumpChildHover(void);
-void BMagic_NueStompJumpChildReturn(void);
-void BMagic_NueStompJumpChildRise(void);
-void BMagic_NueStompJumpStart(void);
 void Effect_PrimeTintOnScriptReady(void);
 void Effect_StartPlaying_801EFA84(void);
 

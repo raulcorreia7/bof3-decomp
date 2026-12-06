@@ -162,7 +162,8 @@ MATCH static void func_801EF1C8(void) {
     SELF(PartyMember)->header.step++;
 }
 
-#include "overlays/bmagic/shared/Effect_EndOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_EndOnZeroTick.inc.c"
 
 /* func_801EF340 */
 MATCH static void BMagic_DispatchEffectModeAt1(void) {

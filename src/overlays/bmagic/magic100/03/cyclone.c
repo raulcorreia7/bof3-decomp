@@ -1,7 +1,9 @@
 /* magic100: one source file; the bytes show no boundary inside this image. */
 #include "magic100_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+static Callback s_BMagicCycloneFunnelTaskStepHandlers[];
+
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
 MATCH static void BMagic_CycloneStart(void) {
@@ -48,10 +50,10 @@ MATCH static void BMagic_CycloneWait(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEE58 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void func_801EF434(void);
@@ -61,7 +63,7 @@ static void BMagic_CycloneFunnelDrawGround(void);
 
 /* func_801EEE9C */
 MATCH static void BMagic_CycloneFunnelTask(void) {
-    SYS_DISPATCH_BYTE(g_BMagicCycloneFunnelTaskStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicCycloneFunnelTaskStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         func_801EF434();
         BMagic_CycloneFunnelDraw();
@@ -311,4 +313,4 @@ MATCH static void BMagic_CycloneFunnelDrawGround(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-Callback g_BMagicCycloneFunnelTaskStepHandlers[4] = {BMagic_CycloneFunnelWait, BMagic_CycloneFunnelApproach, BMagic_CycloneFunnelOrbit, BMagic_CycloneFunnelRise};
+static Callback s_BMagicCycloneFunnelTaskStepHandlers[4] = {BMagic_CycloneFunnelWait, BMagic_CycloneFunnelApproach, BMagic_CycloneFunnelOrbit, BMagic_CycloneFunnelRise};

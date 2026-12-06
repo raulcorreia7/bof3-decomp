@@ -1,7 +1,9 @@
 /* magic103: one source file; the bytes show no boundary inside this image. */
 #include "magic103_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+static Callback s_BMagicSimoonDomeStepHandlers[];
+
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
 MATCH static void BMagic_SimoonInit(void) {
@@ -40,12 +42,12 @@ MATCH static void BMagic_SimoonInit(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_Hit.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_Hit.inc.c"
 
-#include "shared/Effect_StartPlaying.h"
+#include "shared/Effect_StartPlaying.inc.c"
 
 /* func_801EEEC8 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_SimoonDrawDome(void);
@@ -54,11 +56,11 @@ static void BMagic_SimoonDrawShadow(void);
 
 /* func_801EEF0C */
 MATCH static void BMagic_SimoonDomeUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW(g_BMagicSimoonDomeStepHandlers, BMagic_SimoonDrawDome);
+    BMAGIC_DISPATCH_AND_DRAW(s_BMagicSimoonDomeStepHandlers, BMagic_SimoonDrawDome);
 }
 
 /* func_801EEF94 */
-MATCH void BMagic_SimoonDomePlace(void) {
+MATCH static void BMagic_SimoonDomePlace(void) {
     PartyMember* src;
 
     src                                 = g_Battle.selected_actor;
@@ -71,7 +73,7 @@ MATCH void BMagic_SimoonDomePlace(void) {
 }
 
 /* func_801EEFF4 */
-MATCH void BMagic_SimoonDomeGrow(void) {
+MATCH static void BMagic_SimoonDomeGrow(void) {
     u8 counter;
 
     if (SELF(PartyMember)->arg.count == 4) {
@@ -86,7 +88,7 @@ MATCH void BMagic_SimoonDomeGrow(void) {
 }
 
 /* func_801EF094 */
-MATCH void BMagic_SimoonDomeEnd(void) {
+MATCH static void BMagic_SimoonDomeEnd(void) {
     u8 count;
 
     g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->arg.count * 4) + 0xC0;
@@ -99,7 +101,8 @@ MATCH void BMagic_SimoonDomeEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* Draws an eight-band textured dome: band 24 down to 17 is a ring of 32 semi-transparent GT4 quads between the radii and heights that rcos and rsin of the band give for the scratch radius word 0, each quad placed in its area cell. */
 /* func_801EF1D8 */
@@ -353,9 +356,8 @@ MATCH void BMagic_SimoonShadowGrow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpAndStepAt30.h"
-
-#include "overlays/bmagic/shared/Effect_CountDownTimerCapped.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TimerSteps.inc.c"
 
 /* func_801F04E0 */
 MATCH static void BMagic_SimoonDrawShadow(void) {
@@ -393,4 +395,4 @@ MATCH static void BMagic_SimoonDrawShadow(void) {
 
 Callback g_BMagicEffectModeHandlers[3] = {BMagic_SimoonDomeUpdate, BMagic_SimoonGlowUpdate, BMagic_SimoonShadowUpdate};
 
-Callback g_BMagicSimoonDomeStepHandlers[3] = {BMagic_SimoonDomePlace, BMagic_SimoonDomeGrow, BMagic_SimoonDomeEnd};
+static Callback s_BMagicSimoonDomeStepHandlers[3] = {BMagic_SimoonDomePlace, BMagic_SimoonDomeGrow, BMagic_SimoonDomeEnd};

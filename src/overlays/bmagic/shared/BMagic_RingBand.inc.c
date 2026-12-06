@@ -1,3 +1,80 @@
+/* Runs the ring band step that header.mode selects from g_BMagicRingBandModeHandlers and, once past the first step, draws the band under the actor matrix. */
+/* func_801EEF74 (magic055), func_801EEF74 (magic091) */
+MATCH static void BMagic_RingBandUpdate(void) {
+    SYS_DISPATCH_BYTE(g_BMagicRingBandModeHandlers, SELF(PartyMember)->header.mode);
+    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
+        Effect_SetActorMatrix();
+        BMagic_RingBandDraw();
+        PopMatrix();
+    }
+}
+
+/* Ring band mode 0: counts the start delay (byte 0x09) down; at zero copies the position of the task, sets the radius step to BMAGIC_RING_BAND_RADIUS, clears the wave height and phase and advances header.mode. */
+/* func_801EEFFC (magic055), func_801EEFFC (magic091) */
+MATCH static void BMagic_RingBandWait(void) {
+    u8           delay;
+    PartyMember* src;
+    PartyMember* work;
+
+    delay                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = delay;
+    if (delay == 0) {
+        src                            = BATTLE_ACTIVE_WORK;
+        work                           = SELF(PartyMember);
+        work->pos.x                    = src->pos.x;
+        work->pos.y                    = src->pos.y;
+        work->pos.z                    = src->pos.z;
+        work->arg.count                = BMAGIC_RING_BAND_RADIUS;
+        SELF(PartyMember)->timer       = 0;
+        SELF(PartyMember)->param.timer = 0;
+        SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
+    }
+}
+
+/* Ring band mode 1: raises the phase (byte 0x0B) by 1 and the wave height (byte 0x0A) by 2 per frame while the radius step falls by 2; at BMAGIC_RING_BAND_SHRINK_LIMIT advances header.mode. */
+/* func_801EF09C (magic055), func_801EF09C (magic091) */
+MATCH static void BMagic_RingBandShrink(void) {
+    u8 counter;
+
+    SELF(PartyMember)->param.timer += 1;
+    SELF(PartyMember)->timer += 2;
+    counter                      = SELF(PartyMember)->arg.count - 2;
+    SELF(PartyMember)->arg.count = counter;
+    if ((counter & BYTE_MASK) == BMAGIC_RING_BAND_SHRINK_LIMIT) {
+        SELF(PartyMember)->header.mode += 1;
+    }
+}
+
+/* Ring band mode 2: raises the phase by 1 and lowers the wave height by 3 per frame while the radius step falls by 2. */
+/* func_801EF124 (magic055), func_801EF124 (magic091) */
+MATCH static void BMagic_RingBandEnd(void) {
+    u8 count;
+
+    SELF(PartyMember)->param.timer += 1;
+    SELF(PartyMember)->timer -= 3;
+    count                        = SELF(PartyMember)->arg.count - 2;
+    SELF(PartyMember)->arg.count = count;
+    if (!(count & BYTE_MASK)) {
+        g_BattleEffectBattler->param.timer -= 1;
+        Effect_Reset();
+    }
+}
+
+/* Ring band mode that no mode reaches. */
+/* func_801EF1B8 (magic055), func_801EF1B8 (magic091) */
+MATCH static void func_801EF1B8(void) {
+    u8 timer;
+
+    SELF(PartyMember)->arg.count -= 1;
+    SELF(PartyMember)->param.timer += 2;
+    timer                    = SELF(PartyMember)->timer + 1;
+    SELF(PartyMember)->timer = timer;
+    if ((timer & BYTE_MASK) == 0x10) {
+        BATTLE_ACTIVE_WORK->param.timer = 0xFF;
+        Effect_Reset();
+    }
+}
+
 /* Draws the ring band: 32 textured quads around the effect cell, each under its own draw mode, the outer edge rising and falling with the phase (byte 0x0B) and the inner edge shaded by it. */
 /* func_801EF240 (magic055), func_801EF240 (magic091) */
 #define BMAGIC_DRAW_RING_BAND(ABR)                                                                                                                                                                \

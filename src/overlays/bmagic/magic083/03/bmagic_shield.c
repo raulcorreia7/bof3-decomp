@@ -82,7 +82,7 @@ MATCH void BMagic_ShieldDrawRing(void) {
 }
 
 /* func_801EFE54 */
-MATCH void BMagic_ShieldGemDispatch(void) {
+MATCH static void BMagic_ShieldGemDispatch(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), mode, g_Self);
 }
 
@@ -91,7 +91,8 @@ MATCH static void BMagic_ShieldGemUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), step, g_Self);
 }
 
-#include "overlays/bmagic/shared/Effect_LaunchFromRing.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_LaunchFromRing.inc.c"
 
 static void BMagic_SetXFixed(s32 radius);
 static void BMagic_ShieldDrawGem(void);

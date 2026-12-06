@@ -1,7 +1,7 @@
 /* magic151: code that recurs in other battle magic overlays. */
 #include "magic151_03.h"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrixQuarterRoll.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrixQuarterRoll.inc.c"
 
 static void Effect_SetActorMatrix_801F1DC0(void);
 static void BMagic_DrawGlowRingInner(void);
@@ -157,8 +157,8 @@ MATCH void BMagic_AccessionGlowGrow(void) {
 
 /* Best 7 differences: lui a0 at 0x801F1D60; adjust register allocation. */
 /* func_801F1D60 */
-
-#include "overlays/bmagic/shared/Effect_RiseUntilTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RiseUntilTimerZero.inc.c"
 
 MATCH static void Effect_SetActorMatrix_801F1DC0(void) {
     SVECTOR pos;

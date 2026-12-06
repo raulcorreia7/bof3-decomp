@@ -1,14 +1,19 @@
 /* magic101: one source file; the bytes show no boundary inside this image. */
 #include "magic101_03.h"
 
+static const StepHandlers5 s_BMagicTyphoonStepHandlers;
+static u16                 D_801EFCC0[];
+static u16                 D_801EFCE0[];
+static Callback            D_801EFCE8[];
+
 static void BMagic_TyphoonDrawFan(void);
 static void BMagic_TyphoonSpiralDraw(void);
 
 /* func_801EEC18 */
-MATCH void BMagic_TyphoonTask(void) {
+MATCH static void BMagic_TyphoonTask(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicTyphoonStepHandlers;
+    handlers = s_BMagicTyphoonStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->timer != 0 && SELF(PartyMember)->header.flags != 0) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_TyphoonDrawFan);
@@ -16,7 +21,7 @@ MATCH void BMagic_TyphoonTask(void) {
 }
 
 /* func_801EECCC */
-MATCH void BMagic_TyphoonStart(void) {
+MATCH static void BMagic_TyphoonStart(void) {
     u32 slot;
     u32 counter;
 
@@ -52,7 +57,7 @@ MATCH void BMagic_TyphoonStart(void) {
 }
 
 /* func_801EEE68 */
-MATCH void BMagic_TyphoonHit(void) {
+MATCH static void BMagic_TyphoonHit(void) {
     u8 timer;
 
     timer                    = SELF(PartyMember)->timer + 1;
@@ -63,10 +68,11 @@ MATCH void BMagic_TyphoonHit(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerNextStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownTimerNextStep.inc.c"
 
 /* func_801EEF20 */
-MATCH void BMagic_TyphoonWait(void) {
+MATCH static void BMagic_TyphoonWait(void) {
     u8 timer;
 
     timer                    = SELF(PartyMember)->timer - 1;
@@ -76,9 +82,10 @@ MATCH void BMagic_TyphoonWait(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF07C */
 MATCH static void BMagic_TyphoonDrawFan(void) {
@@ -122,12 +129,12 @@ MATCH static void BMagic_TyphoonDrawFan(void) {
 /* BMagic_TyphoonSpiralRun */
 /* BMagic_TyphoonSpiralRun */
 /* func_801EF354 */
-MATCH void BMagic_TyphoonSpiralRun(void) {
+MATCH static void BMagic_TyphoonSpiralRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EFCE8, BMagic_TyphoonSpiralSetMatrix, BMagic_TyphoonSpiralDraw);
 }
 
 /* func_801EF3DC */
-MATCH void BMagic_TyphoonSpiralStart(void) {
+MATCH static void BMagic_TyphoonSpiralStart(void) {
     PartyMember* member;
     u8           counter;
     s32          value;
@@ -152,7 +159,7 @@ MATCH void BMagic_TyphoonSpiralStart(void) {
 }
 
 /* func_801EF4DC */
-MATCH void BMagic_TyphoonSpiralGrow(void) {
+MATCH static void BMagic_TyphoonSpiralGrow(void) {
     PartyMember* effect;
     s32          wave;
     u8           timer;
@@ -169,7 +176,7 @@ MATCH void BMagic_TyphoonSpiralGrow(void) {
 }
 
 /* func_801EF580 */
-MATCH void BMagic_TyphoonSpiralHold(void) {
+MATCH static void BMagic_TyphoonSpiralHold(void) {
     PartyMember* effect;
     PartyMember* effect_for_facing;
     PartyMember* effect_for_setup;
@@ -198,7 +205,7 @@ MATCH void BMagic_TyphoonSpiralHold(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF690(void) {
+MATCH static void func_801EF690(void) {
     u8           counter;
     PartyMember* member;
 
@@ -231,7 +238,7 @@ MATCH void func_801EF700(void) {
 }
 
 /* func_801EF78C */
-MATCH void BMagic_TyphoonSpiralSetMatrix(void) {
+MATCH static void BMagic_TyphoonSpiralSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -300,4 +307,12 @@ MATCH static void BMagic_TyphoonSpiralDraw(void) {
     }
 }
 
-StepHandlers5 g_BMagicTyphoonStepHandlers = {{BMagic_TyphoonStart, BMagic_TyphoonHit, Effect_CountDownTimerNextStep, BMagic_TyphoonWait, Effect_MarkDamagedOnZeroTick}};
+static const StepHandlers5 s_BMagicTyphoonStepHandlers = {{BMagic_TyphoonStart, BMagic_TyphoonHit, Effect_CountDownTimerNextStep, BMagic_TyphoonWait, Effect_MarkDamagedOnZeroTick}};
+
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_TyphoonSpiralRun};
+
+static u16 D_801EFCC0[16] = {0x0002, 0x0006, 0x000D, 0x000B, 0x0000, 0x0008, 0x0004, 0x000C, 0x0001, 0x0007, 0x0003, 0x0005, 0x000E, 0x000A, 0x0009, 0x000F};
+
+static u16 D_801EFCE0[4] = {0x000F, 0x0000, 0x001F, 0x002F};
+
+static Callback D_801EFCE8[5] = {BMagic_TyphoonSpiralStart, BMagic_TyphoonSpiralGrow, BMagic_TyphoonSpiralHold, func_801EF690, func_801EF700};

@@ -5,7 +5,7 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicNotingStepHandlers = { addr = 0x801EEC04, source = "The eight handlers of the task by header.mode: init, spawn the rings, spawn the star, spawn the wall, spawn the actors, release, wait, mark the targets damaged." }
+s_BMagicNotingStepHandlers = { addr = 0x801EEC04, source = "The eight handlers of the task by header.mode: init, spawn the rings, spawn the star, spawn the wall, spawn the actors, release, wait, mark the targets damaged." }
 BMagic_NotingUpdate = { addr = 0x801EEC24, type = "func", source = "Runs the task's handler that header.mode selects and, while it is alive, draws the shadow disc." }
 BMagic_NotingInit = { addr = 0x801EECE0, type = "func", source = "When the active battler and the target are on the same side marks the target damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect; otherwise copies the selected actor's position, sets STP on the battle overlay palette row, clears the stage (byte 0x0B) and the counter (byte 0x09) and advances header.mode." }
 BMagic_NotingSpawnRings = { addr = 0x801EEE24, type = "func", source = "Counts the counter up; at 16 starts two ring effects (id 3, mode 0, index 0 and 1 in byte 0x0B) at the task's position facing away from the effect battler, plays the sound and advances header.mode." }
@@ -18,7 +18,7 @@ Effect_CountDownAndMarkDamaged = { addr = 0x801EF3D4, type = "func", source = "C
 Effect_SetActorMatrix = { addr = 0x801EF440, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic113 (Noting)." }
 BMagic_NotingDrawShadow = { addr = 0x801EF4F0, type = "func", source = "Draws a disc of 32 subtractive triangles of radius 0x1C0 behind the battlers, its centre shaded by the counter times 12." }
 BMagic_DispatchEffectMode = { addr = 0x801EF75C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic113." }
-BMagic_NotingRingUpdate = { addr = 0x801EF7A0, type = "func", source = "Runs the ring's step and, once it is alive, sets the actor matrix, takes the radius of its index from g_BMagicNotingRingRadii and draws the ring." }
+BMagic_NotingRingUpdate = { addr = 0x801EF7A0, type = "func", source = "Runs the ring's step and, once it is alive, sets the actor matrix, takes the radius of its index from s_BMagicNotingRingRadii and draws the ring." }
 BMagic_NotingRingGrow = { addr = 0x801EF844, type = "func", source = "Counts the counter up; at 33 sets the stage to 3 and steps." }
 BMagic_NotingRingHold = { addr = 0x801EF8A4, type = "func", source = "Steps once the effect battler's stage is 0x84." }
 BMagic_NotingRingFade = { addr = 0x801EF8E4, type = "func", source = "Counts the timer (byte 0x0A) up; at 12 lowers the effect battler's stage by one and resets the effect." }
@@ -27,7 +27,7 @@ BMagic_NotingStarUpdate = { addr = 0x801EFC28, type = "func", source = "Runs the
 BMagic_NotingStarGrow = { addr = 0x801EFCA0, type = "func", source = "Counts the counter up; at 40 sets the stage to 4 and steps." }
 BMagic_NotingStarHold = { addr = 0x801EFD00, type = "func", source = "Steps once the effect battler's stage is 0x84." }
 BMagic_NotingStarFade = { addr = 0x801EFD40, type = "func", source = "Counts the timer up; at 12 lowers the effect battler's stage by one and resets the effect." }
-BMagic_NotingDrawStar = { addr = 0x801EFDA0, type = "func", source = "Draws a five-pointed star of radius 288 as five lines between the corner angles of g_BMagicNotingStarCorners (15 corners to the circle), line i starting once the counter passes 8 times i and growing over eight counts; in step 2 the lines turn semi-transparent and fade with the timer." }
+BMagic_NotingDrawStar = { addr = 0x801EFDA0, type = "func", source = "Draws a five-pointed star of radius 288 as five lines between the corner angles of s_BMagicNotingStarCorners (15 corners to the circle), line i starting once the counter passes 8 times i and growing over eight counts; in step 2 the lines turn semi-transparent and fade with the timer." }
 BMagic_NotingWallUpdate = { addr = 0x801F0140, type = "func", source = "Runs the wall's step and, while it is alive, draws the wall." }
 BMagic_NotingWallRise = { addr = 0x801F01B8, type = "func", source = "Counts the counter up; at 49 sets the stage to 5 and steps." }
 BMagic_NotingWallHold = { addr = 0x801F0218, type = "func", source = "Once the effect battler's stage is 0x84 plays the sound and steps." }
@@ -38,9 +38,9 @@ Effect_CountDownTimerStep = { addr = 0x801F0868, type = "func", source = "Counts
 BMagic_NotingActorPlace = { addr = 0x801F08B4, type = "func", source = "Places the actor at the task's position (0x1800000 higher for script 2, 0x2000000 more when mirrored), sets it semi-transparent with a tint of -0x40, mirrored by byte 0x04, selects the script of its index and plays the sound for script 0." }
 BMagic_NotingActorPlay = { addr = 0x801F0A80, type = "func", source = "Steps the script; at the end of each run counts the counter up and, below 3, flips the mirror flag and restarts the script with a sound for script 0; at 3 raises the effect battler's stage by one and resets the effect." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0B94, source = "Handlers of magic113 (Noting), run by header.mode (byte 0x01)." }
-g_BMagicNotingRingRadii = { addr = 0x801F0BA4, source = "The radius of each of the two rings, 288 and 304, by ring index." }
-g_BMagicNotingRingStepHandlers = { addr = 0x801F0BAC, source = "The three steps of a ring: grow, hold, fade." }
-g_BMagicNotingStarCorners = { addr = 0x801F0BB8, source = "The six corner indices of the star, in drawing order, 15 to the circle." }
-g_BMagicNotingStarStepHandlers = { addr = 0x801F0BC0, source = "The three steps of the star: grow, hold, fade." }
-g_BMagicNotingWallStepHandlers = { addr = 0x801F0BCC, source = "The three steps of the wall: rise, hold, fade." }
-g_BMagicNotingActorStepHandlers = { addr = 0x801F0BD8, source = "The three steps of an actor: wait, place, play." }
+s_BMagicNotingRingRadii = { addr = 0x801F0BA4, source = "The radius of each of the two rings, 288 and 304, by ring index." }
+s_BMagicNotingRingStepHandlers = { addr = 0x801F0BAC, source = "The three steps of a ring: grow, hold, fade." }
+s_BMagicNotingStarCorners = { addr = 0x801F0BB8, source = "The six corner indices of the star, in drawing order, 15 to the circle." }
+s_BMagicNotingStarStepHandlers = { addr = 0x801F0BC0, source = "The three steps of the star: grow, hold, fade." }
+s_BMagicNotingWallStepHandlers = { addr = 0x801F0BCC, source = "The three steps of the wall: rise, hold, fade." }
+s_BMagicNotingActorStepHandlers = { addr = 0x801F0BD8, source = "The three steps of an actor: wait, place, play." }

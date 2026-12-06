@@ -1,12 +1,15 @@
 /* magic129: one source file; the bytes show no boundary inside this image. */
 #include "magic129_03.h"
 
+static const StepHandlers3 s_BMagicHolocaustStepHandlers;
+static Callback            s_BMagicHolocaustBeamStepHandlers[];
+
 static void BMagic_DispatchEffectModeAt5(void);
 static void BMagic_HolocaustSparkDraw(void);
 
 /* func_801EEC10 */
-MATCH void BMagic_HolocaustTask(void) {
-    StepHandlers3 handlers = g_BMagicHolocaustStepHandlers;
+MATCH static void BMagic_HolocaustTask(void) {
+    StepHandlers3 handlers = s_BMagicHolocaustStepHandlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -17,7 +20,7 @@ MATCH void BMagic_HolocaustTask(void) {
 }
 
 /* func_801EED18 */
-MATCH void BMagic_HolocaustStart(void) {
+MATCH static void BMagic_HolocaustStart(void) {
     u16          i;
     u8           slot;
     u32          member;
@@ -47,17 +50,17 @@ MATCH void BMagic_HolocaustStart(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.inc.c"
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEF80 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEFC4 */
-MATCH void BMagic_HolocaustBeamUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicHolocaustBeamStepHandlers, SELF(PartyMember)->header.step);
+MATCH static void BMagic_HolocaustBeamUpdate(void) {
+    SYS_DISPATCH_BYTE(s_BMagicHolocaustBeamStepHandlers, SELF(PartyMember)->header.step);
     SELF(PartyMember)->param.timer += 1;
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_HolocaustBeamDraw();
@@ -65,7 +68,7 @@ MATCH void BMagic_HolocaustBeamUpdate(void) {
 }
 
 /* func_801EF058 */
-MATCH void BMagic_HolocaustBeamAim(void) {
+MATCH static void BMagic_HolocaustBeamAim(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count - 1;
@@ -103,10 +106,11 @@ MATCH void BMagic_HolocaustBeamAim(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpTimerByTwoAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpTimerByTwoAndStep.inc.c"
 
 /* func_801EF3DC */
-MATCH void BMagic_HolocaustBeamSpawnSparks(void) {
+MATCH static void BMagic_HolocaustBeamSpawnSparks(void) {
     PartyMember* battler;
     u8           slot;
     u8           timer;
@@ -128,7 +132,7 @@ MATCH void BMagic_HolocaustBeamSpawnSparks(void) {
 }
 
 /* func_801EF4F0 */
-MATCH void BMagic_HolocaustBeamEnd(void) {
+MATCH static void BMagic_HolocaustBeamEnd(void) {
     PartyMember* work;
     s8           timer;
 
@@ -291,7 +295,7 @@ MATCH static void BMagic_DispatchEffectModeAt5(void) {
 }
 
 /* func_801EFF84 */
-MATCH void BMagic_HolocaustSparkUpdate(void) {
+MATCH static void BMagic_HolocaustSparkUpdate(void) {
     s32 tpage;
 
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 6), SELF(PartyMember)->header.step);
@@ -308,7 +312,7 @@ MATCH void BMagic_HolocaustSparkUpdate(void) {
 }
 
 /* func_801F00D4 */
-MATCH void BMagic_HolocaustSparkPlace(void) {
+MATCH static void BMagic_HolocaustSparkPlace(void) {
     s32 value;
     s32 value2;
     u8  value3;
@@ -333,7 +337,7 @@ MATCH void BMagic_HolocaustSparkPlace(void) {
 }
 
 /* func_801F023C */
-MATCH void BMagic_HolocaustSparkRise(void) {
+MATCH static void BMagic_HolocaustSparkRise(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer  = member->arg.count - 1;
     s32          rise   = member->vars[2] + member->vars[5];
@@ -346,7 +350,7 @@ MATCH void BMagic_HolocaustSparkRise(void) {
 }
 
 /* func_801F029C */
-MATCH void BMagic_HolocaustSparkEnd(void) {
+MATCH static void BMagic_HolocaustSparkEnd(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer  = member->timer - 1;
     s32          rise   = member->vars[2] + member->vars[5];
@@ -392,11 +396,15 @@ MATCH static void BMagic_HolocaustSparkDraw(void) {
 }
 
 /* func_801F0500 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801F0564 */
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
-#include "overlays/bmagic/shared/Actor_Clear.h"
+static const StepHandlers3 s_BMagicHolocaustStepHandlers = {{BMagic_HolocaustStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};
 
-StepHandlers3 g_BMagicHolocaustStepHandlers = {{BMagic_HolocaustStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_HolocaustBeamUpdate};
+
+static Callback s_BMagicHolocaustBeamStepHandlers[8] = {BMagic_HolocaustBeamAim,     Effect_CountUpTimerByTwoAndStep, BMagic_HolocaustBeamSpawnSparks, BMagic_HolocaustBeamEnd,
+                                                        BMagic_HolocaustSparkUpdate, BMagic_HolocaustSparkPlace,      BMagic_HolocaustSparkRise,       BMagic_HolocaustSparkEnd};

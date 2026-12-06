@@ -1,7 +1,7 @@
 /* magic091: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic091_03.h"
 
-#include "overlays/bmagic/shared/Effect_DrawActor.h"
+#include "overlays/bmagic/shared/Effect_DrawActor.inc.c"
 
 /* Task mode 0: copies the selected actor's facing and position into the task, starts BMAGIC_RING_COUNT ring bands, queues the selection sound and applies the damage flags. */
 /* func_801EECCC */
@@ -43,6 +43,4 @@ MATCH static void BMagic_RingStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-#include "overlays/bmagic/shared/BMagic_RingExpand.h"
-
-#include "overlays/bmagic/shared/BMagic_RingEnd.h"
+#include "overlays/bmagic/shared/BMagic_RingLife.inc.c"

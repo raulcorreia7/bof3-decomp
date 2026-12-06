@@ -1,6 +1,8 @@
 /* magic218: one source file; the bytes show no boundary inside this image. */
 #include "magic218_03.h"
 
+static Callback D_801EF774[];
+
 static void func_801EEC5C(void);
 static bool func_801EF70C(EnemyBattler* enemy);
 
@@ -38,10 +40,10 @@ MATCH static void func_801EEC5C(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEE18 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEE5C */
@@ -118,7 +120,8 @@ MATCH static void BMagic_AuraBreathDomeFade(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF250 */
 MATCH static void BMagic_AuraBreathDomeDraw(void) {
@@ -197,4 +200,4 @@ MATCH static bool func_801EF70C(EnemyBattler* enemy) {
     return horizontal <= record_y;
 }
 
-Callback D_801EF774[2] = {func_801EEEE4, BMagic_AuraBreathDomeGrowHit};
+static Callback D_801EF774[2] = {func_801EEEE4, BMagic_AuraBreathDomeGrowHit};

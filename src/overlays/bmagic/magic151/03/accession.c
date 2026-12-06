@@ -1,7 +1,11 @@
 /* magic151: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic151_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+static const StepHandlers5 s_BMagicAccessionSoloStepHandlers;
+static const StepHandlers5 s_BMagicAccessionMergeStepHandlers;
+static const StepHandlers6 s_BMagicAccessionSequenceStepHandlers;
+
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 static void BMagic_AccessionMergeUpdate(void);
 static void BMagic_AccessionSoloUpdate(void);
@@ -37,15 +41,15 @@ MATCH static void BMagic_AccessionTransformUpdate(void) {
 }
 
 /* func_801EEE38 */
-MATCH void BMagic_AccessionSoloUpdate(void) {
+MATCH static void BMagic_AccessionSoloUpdate(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicAccessionSoloStepHandlers;
+    handlers = s_BMagicAccessionSoloStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, sub_step, g_Self);
 }
 
 /* func_801EEEA8 */
-MATCH void BMagic_AccessionCastStart(void) {
+MATCH static void BMagic_AccessionCastStart(void) {
     PartyMember* saved_work;
     PartyMember* battler;
 
@@ -58,7 +62,7 @@ MATCH void BMagic_AccessionCastStart(void) {
 }
 
 /* func_801EEF24 */
-MATCH void BMagic_AccessionCastWait(void) {
+MATCH static void BMagic_AccessionCastWait(void) {
     PartyMember* saved;
     PartyMember* work;
     u8           count;
@@ -92,7 +96,7 @@ MATCH void BMagic_AccessionCastWait(void) {
 
 /* Loads the character archive the active battler's facing selects from the dragon-form row once the sequence has marked the task ready (byte 0x0B is 1), then advances byte 0x03. */
 /* func_801EF070 */
-MATCH void BMagic_AccessionSoloLoad(void) {
+MATCH static void BMagic_AccessionSoloLoad(void) {
     s32 archive_id;
 
     if (SELF(PartyMember)->param.timer == 1) {
@@ -108,7 +112,7 @@ MATCH void BMagic_AccessionSoloLoad(void) {
 
 /* Installs the active party member as the work record, releases its fades, copies its template byte, loads its action-block palette and status, requests its facing script, then restores the previous record. */
 /* func_801EF138 */
-MATCH void BMagic_AccessionSoloShow(void) {
+MATCH static void BMagic_AccessionSoloShow(void) {
     PartyMember* saved;
 
     if (EMI_IsReady()) {
@@ -131,7 +135,7 @@ MATCH void BMagic_AccessionSoloShow(void) {
 }
 
 /* func_801EF2A0 */
-MATCH void BMagic_AccessionTransformEnd(void) {
+MATCH static void BMagic_AccessionTransformEnd(void) {
     PartyMember* saved_work;
     PartyMember* battler;
 
@@ -146,16 +150,16 @@ MATCH void BMagic_AccessionTransformEnd(void) {
 }
 
 /* func_801EF318 */
-MATCH void BMagic_AccessionMergeUpdate(void) {
+MATCH static void BMagic_AccessionMergeUpdate(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicAccessionMergeStepHandlers;
+    handlers = s_BMagicAccessionMergeStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, sub_step, g_Self);
 }
 
 /* Once the sequence has marked the task ready (byte 0x0B is 1), marks every party member's handler busy and loads the dragon-form archive the battler's facing selects. */
 /* func_801EF388 */
-MATCH void BMagic_AccessionMergeLoad(void) {
+MATCH static void BMagic_AccessionMergeLoad(void) {
     s32 archive_id;
     u8  i;
 
@@ -175,7 +179,7 @@ MATCH void BMagic_AccessionMergeLoad(void) {
 
 /* Sets the battle up for the loaded party. */
 /* func_801EF484 */
-MATCH void BMagic_AccessionMerge(void) {
+MATCH static void BMagic_AccessionMerge(void) {
     PartyMember* task;
     u8           i;
     s32          index;
@@ -262,11 +266,11 @@ MATCH static void BMagic_AccessionEnd(void) {
 MATCH void BMagic_AccessionSequenceUpdate(void) {
     StepHandlers6 handlers;
 
-    BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicAccessionSequenceStepHandlers, header.step);
+    BMAGIC_DISPATCH_STEP_HANDLERS(s_BMagicAccessionSequenceStepHandlers, header.step);
 }
 
 /* func_801EFAAC */
-MATCH void BMagic_AccessionSequenceSpawnBand(void) {
+MATCH static void BMagic_AccessionSequenceSpawnBand(void) {
     PartyMember* work;
     s32          y;
     u32          effect_index;
@@ -289,7 +293,7 @@ MATCH void BMagic_AccessionSequenceSpawnBand(void) {
 }
 
 /* func_801EFBAC */
-MATCH void BMagic_AccessionSequenceSpawnGlow(void) {
+MATCH static void BMagic_AccessionSequenceSpawnGlow(void) {
     u8           count;
     u32          slot;
     PartyMember* work;
@@ -308,7 +312,7 @@ MATCH void BMagic_AccessionSequenceSpawnGlow(void) {
 }
 
 /* func_801EFC68 */
-MATCH void BMagic_AccessionSequenceSpawnDome(void) {
+MATCH static void BMagic_AccessionSequenceSpawnDome(void) {
     PartyMember* work;
     PartyMember* task;
     u32          slot;
@@ -327,7 +331,7 @@ MATCH void BMagic_AccessionSequenceSpawnDome(void) {
 }
 
 /* func_801EFD24 */
-MATCH void BMagic_AccessionSequenceWait(void) {
+MATCH static void BMagic_AccessionSequenceWait(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count - 1;
@@ -340,7 +344,7 @@ MATCH void BMagic_AccessionSequenceWait(void) {
 
 /* Steps the sequence once the effect battler's mode is 2. */
 /* func_801EFD80 */
-MATCH void func_801EFD80(void) {
+MATCH static void func_801EFD80(void) {
     PartyMember* active;
     PartyMember* work;
 
@@ -352,7 +356,7 @@ MATCH void func_801EFD80(void) {
 }
 
 /* func_801EFDC0 */
-MATCH void BMagic_AccessionSequenceEnd(void) {
+MATCH static void BMagic_AccessionSequenceEnd(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         g_BattleEffectBattler->param.timer = 2;
         Effect_Reset();
@@ -418,7 +422,8 @@ MATCH void BMagic_AccessionDomeSpawnRays(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StepOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StepOnZeroTick.inc.c"
 
 /* func_801F00E8 */
 MATCH void BMagic_AccessionDomeDim(void) {
@@ -448,7 +453,8 @@ MATCH void BMagic_AccessionDomeEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801F026C */
 MATCH static void BMagic_AccessionDrawDome(void) {
@@ -706,13 +712,15 @@ MATCH void BMagic_AccessionBandGrow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_Wait.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_Wait.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountDownByTwoAndEnd.h"
+#include "overlays/bmagic/shared/Effect_CountDownByTwoAndEnd.inc.c"
 
-StepHandlers5 g_BMagicAccessionSoloStepHandlers = {{BMagic_AccessionCastStart, BMagic_AccessionCastWait, BMagic_AccessionSoloLoad, BMagic_AccessionSoloShow, BMagic_AccessionTransformEnd}};
+static const StepHandlers5 s_BMagicAccessionSoloStepHandlers = {
+    {BMagic_AccessionCastStart, BMagic_AccessionCastWait, BMagic_AccessionSoloLoad, BMagic_AccessionSoloShow, BMagic_AccessionTransformEnd}};
 
-StepHandlers5 g_BMagicAccessionMergeStepHandlers = {{BMagic_AccessionCastStart, BMagic_AccessionCastWait, BMagic_AccessionMergeLoad, BMagic_AccessionMerge, BMagic_AccessionTransformEnd}};
+static const StepHandlers5 s_BMagicAccessionMergeStepHandlers = {{BMagic_AccessionCastStart, BMagic_AccessionCastWait, BMagic_AccessionMergeLoad, BMagic_AccessionMerge, BMagic_AccessionTransformEnd}};
 
-StepHandlers6 g_BMagicAccessionSequenceStepHandlers = {
+static const StepHandlers6 s_BMagicAccessionSequenceStepHandlers = {
     {BMagic_AccessionSequenceSpawnBand, BMagic_AccessionSequenceSpawnGlow, BMagic_AccessionSequenceSpawnDome, BMagic_AccessionSequenceWait, func_801EFD80, BMagic_AccessionSequenceEnd}};

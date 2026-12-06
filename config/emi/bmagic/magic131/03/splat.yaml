@@ -1,23 +1,22 @@
 sha1: 13697dc2d00dbd5e5389cda67334dd8da9d792ba
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x4, .data, kaiser_breath]
-      - [0x24, c, kaiser_breath]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x2FC4
-    vram: 0x801F1BC4
+    start: 0x4
+    vram: 0x801EEC04
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x2FC4, .data, bmagic_kaiser_breath_dragon_step_handlers]
+      - [0x4, .rodata, kaiser_breath]
+      - [0x24, c, kaiser_breath]
+      - [0x2FC4, .data, kaiser_breath]
       - [0x3010, bin, D_801F1C10]
       - [0x3018, bin, D_801F1C18]
       - [0x3024, .data, bmagic_kaiser_breath_beam_step_handlers]

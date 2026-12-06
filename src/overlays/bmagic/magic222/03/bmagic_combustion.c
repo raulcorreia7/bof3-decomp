@@ -1,7 +1,7 @@
 /* magic222: code that recurs in other battle magic overlays. */
 #include "magic222_03.h"
 
-#include "overlays/bmagic/shared/BMagic_CombustionSparkPlace.h"
+#include "overlays/bmagic/shared/BMagic_CombustionSparkPlace.inc.c"
 
 /* func_801EFF7C */
 MATCH void BMagic_CombustionSparkFly(void) {
@@ -106,7 +106,8 @@ MATCH void BMagic_CombustionWavePlace(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.inc.c"
 
 /* func_801F066C */
 MATCH void BMagic_CombustionWaveWait(void) {

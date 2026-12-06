@@ -1,9 +1,12 @@
 /* magic074: code that recurs in other battle magic overlays. */
 #include "magic074_03.h"
-#include "overlays/bmagic/shared/Effect_LaunchSparkleBurst.h"
+
+static const StepHandlers3 D_801EEC1C;
+
+#include "overlays/bmagic/shared/Effect_LaunchSparkleBurst.inc.c"
 
 /* func_801EF058 */
-MATCH void BMagic_VigorActorStart(void) {
+MATCH static void BMagic_VigorActorStart(void) {
     PartyMember* battler;
     u8           slot;
     u8           index;
@@ -13,21 +16,17 @@ MATCH void BMagic_VigorActorStart(void) {
     EFFECT_LAUNCH_SPARKLE_BURST();
 }
 
-#include "overlays/bmagic/shared/Effect_ReplaceSlotPaletteFade.h"
-
-#include "overlays/bmagic/shared/Effect_FadePaletteIn.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_PaletteFadeIn.inc.c"
 
 /* func_801EF4D0 */
-
-#include "overlays/bmagic/shared/Effect_NextStepUnderTickLimit.h"
+#include "overlays/bmagic/shared/Effect_NextStepUnderTickLimit.inc.c"
 
 /* func_801EF518 */
-
-#include "overlays/bmagic/shared/Effect_FadePoisonedBattlerPalette.h"
+/* func_801EF6A4 */
+#include "overlays/bmagic/shared/Effect_PoisonFade.inc.c"
 
 /* func_801EF6A4 */
-
-#include "overlays/bmagic/shared/Effect_EndRecovery.h"
 
 static void Effect_SparkleDrawDisc(void);
 static void Effect_SparkleDrawRays(u16 angle, u16 radius);
@@ -55,10 +54,11 @@ MATCH static void BMagic_VigorSparkleUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SparkleLaunch.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SparkleLaunch.inc.c"
 
 /* func_801EFA50 */
-MATCH void BMagic_VigorSparkleSway(void) {
+MATCH static void BMagic_VigorSparkleSway(void) {
     s32 wave;
     u16 phase;
     u8  tick;
@@ -67,20 +67,17 @@ MATCH void BMagic_VigorSparkleSway(void) {
 }
 
 /* func_801EFB00 */
-MATCH void BMagic_VigorSparkleSwayEnd(void) {
+MATCH static void BMagic_VigorSparkleSwayEnd(void) {
     u16 phase;
     u8  timer;
 
     BMAGIC_SWAY_EFFECT_WORK(D_801F20DC, BMagic_VigorEffectClear)
 }
 
-#include "overlays/bmagic/shared/Effect_SparkleDrawRays.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SparkleDraw.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SparkleDrawWedges.h"
-
-#include "overlays/bmagic/shared/Effect_SparkleDrawDisc.h"
-
-StepHandlers6 g_BMagicVigorRunStepHandlers = {
+const StepHandlers6 g_BMagicVigorRunStepHandlers = {
     {BMagic_VigorActorStart, Effect_ReplaceSlotPaletteFade, Effect_FadePaletteIn, Effect_NextStepUnderTickLimit, Effect_FadePoisonedBattlerPalette, Effect_EndRecovery}};
 
-StepHandlers3 D_801EEC1C = {{Effect_SparkleLaunch, BMagic_VigorSparkleSway, BMagic_VigorSparkleSwayEnd}};
+static const StepHandlers3 D_801EEC1C = {{Effect_SparkleLaunch, BMagic_VigorSparkleSway, BMagic_VigorSparkleSwayEnd}};

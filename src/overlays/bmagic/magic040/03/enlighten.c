@@ -1,12 +1,14 @@
 /* magic040: one source file; the bytes show no boundary inside this image. */
 #include "magic040_03.h"
 
+static const StepHandlers4 D_801EEC10;
+
 void BMagic_EnlightenRaysDrawDisc(void);
 void BMagic_EnlightenRingStart(void);
 
 void BMagic_EnlightenRingStart(void);
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC80 */
 MATCH static void BMagic_EnlightenStart(void) {
@@ -94,7 +96,7 @@ MATCH static void BMagic_EnlightenRaysUpdate(void) {
 }
 
 /* func_801EF074 */
-MATCH void BMagic_EnlightenRaysPlace(void) {
+MATCH static void BMagic_EnlightenRaysPlace(void) {
     SELF(PartyMember)->facing      = BATTLE_ACTIVE_WORK->facing;
     SELF(PartyMember)->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed;
@@ -105,12 +107,13 @@ MATCH void BMagic_EnlightenRaysPlace(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpTimersAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpTimersAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountUpAndStepAt32.h"
+#include "overlays/bmagic/shared/Effect_CountUpAndStepAt32.inc.c"
 
 /* func_801EF1D0 */
-MATCH void Effect_CountDownTimer(void) {
+MATCH static void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }
 
@@ -152,7 +155,8 @@ MATCH static void BMagic_EnlightenRingShrink(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_OffsetByTargetPose.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_OffsetByTargetPose.inc.c"
 
 /* func_801EF430 */
 MATCH static void BMagic_EnlightenAnchorToActor(void* task) {
@@ -188,7 +192,8 @@ MATCH static void BMagic_EnlightenRaysDrawLines(u8 start, u16 radius) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-#include "overlays/bmagic/shared/Effect_DrawGlowFan.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_DrawGlowFan.inc.c"
 
 /* func_801EF7FC */
 MATCH static void BMagic_EnlightenRaysDrawDisc(void) {
@@ -228,4 +233,4 @@ MATCH static void BMagic_DrawShrinkingRing(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-StepHandlers4 D_801EEC10 = {{BMagic_EnlightenRaysPlace, Effect_CountUpTimersAndStep, Effect_CountUpAndStepAt32, Effect_CountDownTimer}};
+static const StepHandlers4 D_801EEC10 = {{BMagic_EnlightenRaysPlace, Effect_CountUpTimersAndStep, Effect_CountUpAndStepAt32, Effect_CountDownTimer}};

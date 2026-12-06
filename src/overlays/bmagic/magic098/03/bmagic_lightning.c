@@ -1,9 +1,9 @@
 /* magic098: code that recurs in other battle magic overlays. */
 #include "magic098_03.h"
 
-#include "overlays/bmagic/shared/Effect_CountDownByTwoAndEnd.h"
+#include "overlays/bmagic/shared/Effect_CountDownByTwoAndEnd.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.inc.c"
 
 /* func_801EF5D4 */
 MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask) {

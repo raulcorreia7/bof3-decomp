@@ -22,17 +22,12 @@ extern u8            D_801EC2E4;
 extern BattleEffect  D_801EC330[];
 extern StepHandlers4 D_801EEC04;
 /* D_801EEC14 */
-extern StepHandlers4 g_BMagicPilferCloneStepHandlers;
 /* The drop chance of each rate index. */
 extern s8            D_801EF508[];
 
 void func_801DE8C0(s32 arg0, s32 arg1, s32 arg2);
 u32  func_801E590C(u32 mode, u32 effect_type);
-void BMagic_SetTextItemName(u8 item_id, u8 category);
 
-void BMagic_PilferCloneMarkDamaged(void);
-void BMagic_PilferCloneRun(void);
-void Effect_End(void);
 void Effect_SetDuration(void);
 
 #endif
