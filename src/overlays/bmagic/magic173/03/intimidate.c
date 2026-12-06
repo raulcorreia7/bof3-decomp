@@ -1,6 +1,9 @@
 /* magic173: one source file; the bytes show no boundary inside this image. */
 #include "magic173_03.h"
 
+static Callback s_BMagicIntimidateStreakStepHandlers[];
+static Callback s_BMagicIntimidateImpactStepHandlers[];
+
 static void BMagic_IntimidateInit(void);
 static void BMagic_IntimidateDrawStreakNarrow(void);
 static void BMagic_IntimidateDrawStreakWide(void);
@@ -54,7 +57,7 @@ MATCH static void BMagic_IntimidateInit(void) {
 
 /* func_801EEE34 */
 MATCH static void BMagic_IntimidateStreakUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicIntimidateStreakStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicIntimidateStreakStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->pick.variant != 0) {
         if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
             BMagic_IntimidateDrawStreakNarrow();
@@ -351,7 +354,7 @@ MATCH static void BMagic_IntimidateDrawStreakWide(void) {
 /* func_801F0488 */
 MATCH static void BMagic_IntimidateImpactUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicIntimidateImpactStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicIntimidateImpactStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Battle_ProjectRange();
         BMagic_IntimidateDrawImpactBurst();
@@ -430,5 +433,5 @@ MATCH static void BMagic_IntimidateDrawImpactBurst(void) {
     }
 }
 
-Callback g_BMagicIntimidateStreakStepHandlers[4] = {BMagic_IntimidateStreakPlace, BMagic_IntimidateStreakFly, BMagic_IntimidateStreakSlide, Effect_EndTrail};
-Callback g_BMagicIntimidateImpactStepHandlers[4] = {BMagic_IntimidateImpactPlace, BMagic_IntimidateImpactRise, BMagic_IntimidateImpactPlay, Effect_TickOnTimerZero};
+static Callback s_BMagicIntimidateStreakStepHandlers[4] = {BMagic_IntimidateStreakPlace, BMagic_IntimidateStreakFly, BMagic_IntimidateStreakSlide, Effect_EndTrail};
+static Callback s_BMagicIntimidateImpactStepHandlers[4] = {BMagic_IntimidateImpactPlace, BMagic_IntimidateImpactRise, BMagic_IntimidateImpactPlay, Effect_TickOnTimerZero};
