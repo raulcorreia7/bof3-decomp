@@ -14,57 +14,19 @@ statements. A workaround stays only when the retail bytes need it, and its comme
   users.
 - An old name in the tree that breaks this page is not a pattern to copy.
 
-## Quick reference
-
-| Do                                                                                                                    | Don't                                                         |
-| --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Tag every name: `SND_SEPlay`, `Battle_ApplyDamage`, `g_BattleActors`                                                  | Leave a game name untagged, or write `g_BATTLE_Actors`        |
-| `Tag_VerbObject`; a family of 3+ is `Tag_ObjectVerb`: `UI_MessageWindowOpen`                                          | Glue the subject to the verb: `MessageSelectAnswerOpenMenu`   |
-| Keep the address name above a named definition: `/* Area_DeisDissolveUpdate */`                                       | Lose the `func_`/`D_` name a search from assembly needs       |
-| `snake_case` locals, parameters and members: `item_id`, `party_slot`                                                  | Hungarian or camelCase: `pItem`, `nCount`, `itemId`           |
-| Name the role: `BattlePanel`, `coord_x`                                                                               | Name the storage: `BattlePanelRow`, `half_3A`, `ByteView`     |
-| Acronyms keep their capitals: `EnemyAIBlock`, `Char_HPRestore`, `SND_XAIsIdle`                                        | Mixed case: `EnemyAiBlock`, `Char_RestoreHp`, `SND_IsXaIdle`  |
-| A type is an English noun phrase: `EnemyBattler`, `PartyMember`                                                       | The tag on a type: `BattlerEnemy`, `BattlerParty`             |
-| A slot is a filled position (`party_slot`); a fixed table position is an index (`CharacterIndex`)                     | `CharacterSlot` for the record array's position               |
-| An id is the value the game stores to identify a thing (`item_id`, `character_id`)                                    | `slot_id`, `item_index` for the stored value                  |
-| A fixed array position is an index (`element_index`); never abbreviate it                                             | `idx`, `slot_index`, `element_slot`                           |
-| A vector type names what it holds; a `u`/`s` suffix only where two widths share a role: `Vec3S32`, `Vec2U16`, `Step2` | `Point3l`, `Vec3i`, `Vec2us`                                  |
-| `mode`/`step`: state phase, `step++`; `timer` counts down; `frame` counts up per frame                                | `frame--`, a `timer` that counts up, a per-frame `_step`      |
-| A per-frame amount is a `_delta` or `speed`: `vz_delta`                                                               | `vz_step`                                                     |
-| Keep the address name until a caller proves the role                                                                  | Guess a name from a count, an offset or a tool's output       |
-| Members and typed pointers: `battler->hp`                                                                             | Casts and offsets: `*(s16*)((u8*)p + 0x1C)`                   |
-| `enum` for closed sets and flag words; `#define` for sizes and limits                                                 | An `enum` type as a member or parameter (it is an `int`)      |
-| Decimal quantities, hex bit patterns: `hp < 100`, `flags & 0x80`                                                      | `hp < 0x64`, `flags & 128`                                    |
-| Named bits: `INPUT_REPEATED(held, (PADLup \| PADLdown))`                                                              | `INPUT_REPEATED(held, 0x5000)`                                |
-| PsyQ functions and names directly; game macros for sets and checks                                                    | Raw SDK numbers, renamed SDK values, raw hardware addresses   |
-| Restate decompiler output as structured C with named locals                                                           | Keep `temp_v0`, `var_s1`, `goto loop_1` and pointer math      |
-| `BYTE_MASK`, `MIN`, `ARRAY_COUNT` and the other `util.h` helpers                                                      | A local copy of a helper, or a helper that shadows the SDK    |
-| A `static inline` helper for a repeated operation                                                                     | A macro where an inline matches the same bytes                |
-| Reusable helpers, at most two steps from the real thing                                                               | A `#define` that only renames or forwards, or a chain of them |
-| Braces on every body; parentheses around bitwise operands                                                             | `if (x) y();`, `if (a & B && c)`                              |
-| `/* FAKE: <reason>. */` beside every fake-match helper                                                                | A bare `register ... asm()`, `__asm__` or `.word` in C        |
-| One `extern` in the owning header                                                                                     | `extern` in a `.c`, or a second name for one address          |
-| [Header layout](layout.md#header-layout): one block per record, in table order                                        | Enums after their users, or an ID enum sorted by name         |
-| One-line `/* */` comments that say what a name cannot                                                                 | A comment that restates the name, tells history or evidence   |
-| Adjacent globals as one struct, array or union, members by role                                                       | Loose globals at one base or stride                           |
-
 ## Base layer
 
 ### Records
 
-| Rule                                                                           | Where               |
-| ------------------------------------------------------------------------------ | ------------------- |
-| `field_<OFF>` unknown role, `unk_<OFF>` unknown member, `pad_<OFF>` fill       | the owning header   |
-| `/* 0xNN */` before every member; `ASSERT_SIZE` and `ASSERT_OFFSET` per record | `include/types.h`   |
-| `FIELD` and `SP_REF` are seams, not a record style                             | `include/psx/mem.h` |
+- `field_<OFF>` unknown role, `unk_<OFF>` unknown member, `pad_<OFF>` fill → the owning header
+- `/* 0xNN */` before every member; `ASSERT_SIZE` and `ASSERT_OFFSET` per record → `include/types.h`
+- `FIELD` and `SP_REF` are seams, not a record style → `include/psx/mem.h`
 
 ### Shared bodies
 
-| Rule                                                                               | Where                        |
-| ---------------------------------------------------------------------------------- | ---------------------------- |
-| One body in an `.inc.c` included by each image's unit                              | `src/shared`, `src/overlays` |
-| A value that differs is a statement macro; a structural difference stays per image | the group header             |
-| Never `#include` a `.c` file, except a shared `.inc.c` body                        | `src`                        |
+- One body in an `.inc.c` included by each image's unit → `src/shared`, `src/overlays`
+- A value that differs is a statement macro; a structural difference stays per image → the group header
+- Never `#include` a `.c` file, except a shared `.inc.c` body → `src`
 
 ## Write it as the original programmer did
 
@@ -109,26 +71,6 @@ bytes.
 - `for` has its init, condition and step. A `do`-`while` or `goto` is allowed where the retail bytes
   need one ([tactics](matching.md#tactics-for-gcc-272)).
 
-**Do**
-
-```c
-if ((battler->flags & BATTLER_FLAG_KO) != 0 && battler->hp == 0) {
-    return;
-}
-
-for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-    Party_ResetMember(i);
-}
-```
-
-**Don't**
-
-```c
-if (battler->flags & BATTLER_FLAG_KO && battler->hp == 0) return;
-i = 0;
-while (i < 3) { Party_ResetMember(i); i++; }
-```
-
 ## Ids
 
 An id is the fixed-width integer the retail data stores, named `<thing>_id`; its values are
@@ -136,26 +78,6 @@ constants in an anonymous `enum` whose comment names the table they index. No ty
 it checks nothing that `item_id` does not already say, and an `enum` type would change the width
 ([compiler chain](toolchain.md#compiler-chain)). Each retail table has its own constants: `ITEM_ID_`, `WEAPON_ID_`,
 `ARMOR_ID_`, `ACCESSORY_ID_`, `VITAL_ITEM_ID_`.
-
-**Do**
-
-```c
-/* Item ids: the index into g_Items. */
-enum {
-    ITEM_ID_HEALING_HERB = 1,
-    /* ... */
-};
-
-void Item_Add(u16 item_id, u8 item_count);
-```
-
-**Don't**
-
-```c
-typedef u16 ItemId;                                        /* a name the compiler never checks */
-typedef enum ItemId { ITEM_ID_HEALING_HERB = 1 } ItemId;
-void Item_Add(ItemId item, u8 count);                 /* an int where retail passes a u16 */
-```
 
 ### Message ids
 
@@ -219,13 +141,11 @@ One definition per thing, in its owning header; local to an image only when one 
 second reader moves a type up ([lowest scope wins](layout.md#lowest-scope-wins)). A game type is shared only
 when two or more subsystems store the same layout.
 
-| Type                                    | Holds                                                                                                         |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `Pos2`, `Vec2U16`, `Vec3S32`, `Vec3S16` | a position (s16, u16, s32, packed s16 triple); also `Vec2U8`, `Vec2S8`, `Vec2S32`                             |
-| `Offset2`, `Step2`, `Cell2`             | role typedefs: an s32 offset pair; a byte step per move; a map cell                                           |
-| `Coord2`, `Coord3`                      | 16.16 pairs and triples (`WorldPos` over `Coord3`)                                                            |
-| `RGBU8`, `RGBS8`, `RGBU16`              | three colour channels r, g, b: unsigned bytes, signed bytes, unsigned halfwords; the use is the member's name |
-| `Coord`                                 | a 16.16 coordinate                                                                                            |
+- `Pos2`, `Vec2U16`, `Vec3S32`, `Vec3S16` → a position (s16, u16, s32, packed s16 triple); also `Vec2U8`, `Vec2S8`, `Vec2S32`
+- `Offset2`, `Step2`, `Cell2` → role typedefs: an s32 offset pair; a byte step per move; a map cell
+- `Coord2`, `Coord3` → 16.16 pairs and triples (`WorldPos` over `Coord3`)
+- `RGBU8`, `RGBS8`, `RGBU16` → three colour channels r, g, b: unsigned bytes, signed bytes, unsigned halfwords; the use is the member's name
+- `Coord` → a 16.16 coordinate
 
 The shared fundamentals are defined once in `include/common/geometry.h`, `include/common/color.h` and `include/common/fixed.h`. Local types with a proven
 matching layout use the shared type and member names; a recurring role is a typedef over one
@@ -240,19 +160,6 @@ Adjacent globals that callers read through one base, step with one stride or cle
 struct, array of structs or union, with members named by role. Declare it once in the owning header
 ([globals](layout.md#globals)). A lone address stays a plain global.
 
-**Do**
-
-```c
-extern PartySlot g_Party[PARTY_SLOT_COUNT];   /* one array, one stride */
-```
-
-**Don't**
-
-```c
-extern u8 g_PartyHp0;                         /* loose globals at one base and stride */
-extern u8 g_PartyHp1;
-```
-
 ### Widths and asserts
 
 `include/types.h` owns the widths (`s8`, `s16`, `s32`, `s64`, `u8`, `u16`, `u32`, `u64`), the
@@ -261,18 +168,16 @@ assert macros and `true`/`false`. `include/sys/math.h` owns the fixed-point unit
 `ASSERT_OFFSET(Type, member, offset)` for each proven member. An assert is a compile-time check,
 not a comment.
 
-| Concern                                                                                                                                                                    | Owner                                                                           |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| the umbrella header every unit starts from; no second umbrella and no shared type in `include/psx`                                                                         | `include/common.h`                                                              |
-| widths and assert macros                                                                                                                                                   | `include/types.h`                                                               |
-| positions, cells, steps; fixed-point `Coord`; colour records                                                                                                               | `include/common/geometry.h`, `include/common/color.h`, `include/common/fixed.h` |
-| generic helpers and masks                                                                                                                                                  | `include/common/util.h`                                                         |
-| the 14 `FAKE_*` helpers, the only matching constraints (one form each; every use carries `/* FAKE: reason. */`; no raw `__asm__`, `register ... asm` or `.word` elsewhere) | `include/match/match.h`                                                         |
-| `ABS`, the vendored PsyQ form                                                                                                                                              | `include/psyq/abs.h`                                                            |
-| PsyQ declarations and records                                                                                                                                              | the PsyQ headers (`include/psyq`); game-only additions in `include/psx/psyq.h`  |
-| game records                                                                                                                                                               | `include/<subsystem>/`                                                          |
-| image-local declarations                                                                                                                                                   | the image header ([lowest scope wins](layout.md#lowest-scope-wins))             |
-| declarations shared by one group's images                                                                                                                                  | the group header                                                                |
+- the umbrella header every unit starts from; no second umbrella and no shared type in `include/psx` → `include/common.h`
+- widths and assert macros → `include/types.h`
+- positions, cells, steps; fixed-point `Coord`; colour records → `include/common/geometry.h`, `include/common/color.h`, `include/common/fixed.h`
+- generic helpers and masks → `include/common/util.h`
+- the 14 `FAKE_*` helpers, the only matching constraints (one form each; every use carries `/* FAKE: reason. */`; no raw `__asm__`, `register ... asm` or `.word` elsewhere) → `include/match/match.h`
+- `ABS`, the vendored PsyQ form → `include/psyq/abs.h`
+- PsyQ declarations and records → the PsyQ headers (`include/psyq`); game-only additions in `include/psx/psyq.h`
+- game records → `include/<subsystem>/`
+- image-local declarations → the image header ([lowest scope wins](layout.md#lowest-scope-wins))
+- declarations shared by one group's images → the group header
 
 ### Values
 
@@ -282,15 +187,13 @@ not a comment.
 2. A value gets a name only when its evidence gives it one meaning
    ([constants](naming.md#constants-and-macros)). Its role picks `enum` or `#define`:
 
-| The value is                                             | Form                                                                                                                                                                                      |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A bit of one flag word, set with `\|` or tested with `&` | `typedef enum <Name>Flags { <TAG>_<NAME> = 1 << n, ... } <Name>Flags;`, one enum per flag word, bit 31 as `0x80000000`; a mask with one meaning is a member equal to the `\|` of its bits |
-| One of a closed set, compared with `==` or `switch`ed on | `typedef enum <Name> { <TAG>_<NAME> = 0, ... } <Name>;` with explicit values: states, steps, modes, types, commands, results                                                              |
-| An id                                                    | the retail fixed-width integer; an anonymous `enum` of its values ([ids](#ids))                                                                                                           |
-| A yes/no value: only 0 or 1, tested for truth            | `true` / `false` from `include/types.h`: full-word yes/no returns and locals are `bool` (`s32`); byte-wide yes/no members and returns stay `u8` with `true` / `false`                     |
-| A count, size, stride or limit                           | `#define` (it sizes arrays and works in `#if`)                                                                                                                                            |
-| A typed value, or one used outside C (asm, linker)       | `#define`                                                                                                                                                                                 |
-| A per-image value                                        | `#define` in the image header                                                                                                                                                             |
+- A bit of one flag word, set with `|` or tested with `&` → `typedef enum <Name>Flags { <TAG>_<NAME> = 1 << n, ... } <Name>Flags;`, one enum per flag word, bit 31 as `0x80000000`; a mask with one meaning is a member equal to the `|` of its bits
+- One of a closed set, compared with `==` or `switch`ed on → `typedef enum <Name> { <TAG>_<NAME> = 0, ... } <Name>;` with explicit values: states, steps, modes, types, commands, results
+- An id → the retail fixed-width integer; an anonymous `enum` of its values ([ids](#ids))
+- A yes/no value: only 0 or 1, tested for truth → `true` / `false` from `include/types.h`: full-word yes/no returns and locals are `bool` (`s32`); byte-wide yes/no members and returns stay `u8` with `true` / `false`
+- A count, size, stride or limit → `#define` (it sizes arrays and works in `#if`)
+- A typed value, or one used outside C (asm, linker) → `#define`
+- A per-image value → `#define` in the image header
 
 No struct member has an enum type: an enum-typed member is 4 bytes. A member keeps its width (`u8 mode; /* BattleMode */`, `u16 flags; /* BattlerFlags */`): an `enum`
 is an `int` to the retail compiler and would move the layout ([compiler chain](toolchain.md#compiler-chain)). An enum constant is an `int` constant, so
@@ -308,50 +211,26 @@ offsets in layout order, steps in flow order, a width beside its height. Within 
 values ascend, and an alias sits next to the value it aliases. Reordering never changes a value,
 and the vendor headers under `include/psyq` keep their original text.
 
-**Do**
-
-```c
-typedef enum BattlerFlags {
-    BATTLER_FLAG_OCCUPIED = 1 << 0,
-    BATTLER_FLAG_KO       = 1 << 6,
-} BattlerFlags;
-
-#define PARTY_SLOT_COUNT 3
-
-if (battler->state == BATTLER_STATE_IDLE && (battler->flags & BATTLER_FLAG_KO) == 0) {
-```
-
-**Don't**
-
-```c
-#define BATTLER_KO 0x40                 /* a flag bit outside its flag word's enum */
-enum { PARTY_SLOT_COUNT = 3 };          /* a size as an enum: unusable in #if */
-
-if (battler->state == 2 && !(battler->flags & 0x40)) {
-```
-
 ### How a value is written
 
 Write each number the way its users read it: decimal for quantities, hex for bit patterns and
 addresses. The access decides: find the reader in the retail assembly before choosing.
 
-| The users                                                 | Write                                                                                      | Example                            |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------- |
-| test, set or clear bits (`&`, `\|`, `^`, `~`, `<<`, `>>`) | a named flag when the bit has one meaning, else hex                                        | `ITEM_FLAG_VITAL`, `0x80`          |
-| byte or halfword mask                                     | `BYTE_MASK`, `HALF_MASK`                                                                   | `id & BYTE_MASK`                   |
-| other mask or field extraction                            | named for its field, else hex at the width of the field                                    | `0x0F`                             |
-| count, index, loop bound, size in elements, timer         | decimal                                                                                    | `8`, `24`                          |
-| coordinate, pixels, speed, HP, damage, price, color value | decimal, signed when negative                                                              | `-4`, `320`, `128`                 |
-| byte offset or stride inside a record                     | hex, matching the `/* 0x3C */` member comments; a stride becomes a typed array             | `0x140`                            |
-| angle (4096 = one turn)                                   | `ANGLE_<degrees>` when it is a whole number of degrees in the set, else decimal            | `ANGLE_90`, `ANGLE_45`, `341`      |
-| "none" or "empty" marker                                  | the named marker (`GAME_NONE`, `FORMATION_SLOT_EMPTY`), else hex at the width of the field | `slot != 0xFF`                     |
-| address, encoded multi-bit value                          | hex                                                                                        | `0x8080`                           |
-| sound effect                                              | `EMI_SE_ID(bank, index)` (`include/audio/se.h`), never the raw SE id                       | `EMI_SE_ID(SND_BANK_COMMON, 0x00)` |
-| fixed point (4096 = 1.0)                                  | `ONE`, `ONE / 2`, `ONE / 4`, else decimal; shifts by 12 stay literal                       | `ONE / 2`                          |
-| pad buttons and other SDK values                          | the PsyQ names; a game set where one exists                                                | `PADLup \| PADLdown`               |
-| character or text code                                    | the game's text encoding (`include/game/text.h`), never a bare byte                        | `STRING_END`                       |
-| function or data address                                  | the symbol, never a number                                                                 | `func_80196FFC`, `&g_Party`        |
-| unused fill or padding                                    | a `pad` or `unk` member, value as stored                                                   | `0xCC`                             |
+- test, set or clear bits (`&`, `|`, `^`, `~`, `<<`, `>>`) → a named flag when the bit has one meaning, else hex (`ITEM_FLAG_VITAL`, `0x80`)
+- byte or halfword mask → `BYTE_MASK`, `HALF_MASK` (`id & BYTE_MASK`)
+- other mask or field extraction → named for its field, else hex at the width of the field (`0x0F`)
+- count, index, loop bound, size in elements, timer → decimal (`8`, `24`)
+- coordinate, pixels, speed, HP, damage, price, color value → decimal, signed when negative (`-4`, `320`, `128`)
+- byte offset or stride inside a record → hex, matching the `/* 0x3C */` member comments; a stride becomes a typed array (`0x140`)
+- angle (4096 = one turn) → `ANGLE_<degrees>` when it is a whole number of degrees in the set, else decimal (`ANGLE_90`, `ANGLE_45`, `341`)
+- "none" or "empty" marker → the named marker (`GAME_NONE`, `FORMATION_SLOT_EMPTY`), else hex at the width of the field (`slot != 0xFF`)
+- address, encoded multi-bit value → hex (`0x8080`)
+- sound effect → `EMI_SE_ID(bank, index)` (`include/audio/se.h`), never the raw SE id (`EMI_SE_ID(SND_BANK_COMMON, 0x00)`)
+- fixed point (4096 = 1.0) → `ONE`, `ONE / 2`, `ONE / 4`, else decimal; shifts by 12 stay literal (`ONE / 2`)
+- pad buttons and other SDK values → the PsyQ names; a game set where one exists (`PADLup | PADLdown`)
+- character or text code → the game's text encoding (`include/game/text.h`), never a bare byte (`STRING_END`)
+- function or data address → the symbol, never a number (`func_80196FFC`, `&g_Party`)
+- unused fill or padding → a `pad` or `unk` member, value as stored (`0xCC`)
 
 Fixed point: the 16.16 `Coord` union (`include/common/fixed.h`) is used where code reads or writes
 one half, or uses a half together with the whole value (`COORD_INT`, `COORD_FRAC`). Elsewhere the
@@ -373,65 +252,26 @@ owning header, with a comment that says the unit: `AREA_CAMERA_STEP` (camera tur
 same number with two meanings is two constants, or stays literal where it is used once. A number
 used once stays literal, with a comment when its meaning is not plain.
 
-**Do**
-
-```c
-item_id = word & BYTE_MASK;
-trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
-actor->angle += ANGLE_90;
-actor->speed  = ONE / 2;
-g_AreaCameraAngle.vx += AREA_CAMERA_STEP;
-if (battler->hp < 100) {
-```
-
-**Don't**
-
-```c
-item_id = word & 255;
-trigger = INPUT_REPEATED(held, 0xF000);
-actor->angle += 0x400;
-actor->speed  = 0x800;
-g_AreaCameraAngle.vx += 22;              /* the same step, written again at each use */
-if (battler->hp < 0x64) {
-```
-
 ### How a string is written
 
 A string is `char` or `u8` by its reader, and always a string literal, never hex bytes.
 
-| The reader                                                | Type   | Example                                |
-| --------------------------------------------------------- | ------ | -------------------------------------- |
-| C library, SDK or disc (format strings, file names, tags) | `char` | `"BASLUS-00422BOF3%02d"`, `"MATH_TBL"` |
-| game text (the message and menu fonts)                    | `u8`   | `"Set" T_SP "rod"`                     |
+- C library, SDK or disc (format strings, file names, tags) → `char` (`"BASLUS-00422BOF3%02d"`, `"MATH_TBL"`)
+- game text (the message and menu fonts) → `u8` (`"Set" T_SP "rod"`)
 
 Build game text from the `include/game/text.h` pieces. There is no string typedef. One role name has
 one type in every image that declares it. Data that code reads as records is an array of the record
 struct, never a `u8` blob with casts.
-
-**Do**
-
-```c
-char s_SaveFileFormat[] = "BASLUS-00422BOF3%02d";
-u8 g_ItemName[] = "Set" T_SP "rod";
-```
-
-**Don't**
-
-```c
-u8 s_SaveFileFormat[] = { 0x42, 0x41, 0x53, 0x4C, 0x55, 0x53, 0x2D, 0x30, 0x30, 0x34, 0x32, 0x32 };
-```
 
 ### Casts become member access
 
 A `*(T *)(base + off)` cast becomes a member access only when the base has a struct whose layout its
 other accesses prove.
 
-| Evidence                                               | Result                                         |
-| ------------------------------------------------------ | ---------------------------------------------- |
-| two or more accesses at fixed offsets, widths agreeing | typed pointer and members                      |
-| one access, no other consumer                          | keep the access explicit; report `needs: type` |
-| different widths at one offset                         | union of the proven views, or separate views   |
-| volatile pointer reread at every access                | typed accessor macro, not a cached local       |
+- two or more accesses at fixed offsets, widths agreeing → typed pointer and members
+- one access, no other consumer → keep the access explicit; report `needs: type`
+- different widths at one offset → union of the proven views, or separate views
+- volatile pointer reread at every access → typed accessor macro, not a cached local
 
 Signedness comes from the load: `lb` makes `s8`, `lbu` makes `u8` (same for `lh`/`lhu`). It goes in
 the declaration, never in a cast at each site. A cast that breaks the match stays as
@@ -449,22 +289,6 @@ A pointer stays a pointer: never cast an object address or a call result through
 source. The fixed-address seams are the only spellings that may carry a literal address
 ([seams](matching.md#address-seams)).
 
-**Do**
-
-```c
-Character* character = &g_Characters[character_index];
-
-character->hp = character->max_hp;
-```
-
-**Don't**
-
-```c
-u8* base = (u8*)0x80145F04 + character_index * 0x140;
-
-*(s16*)(base + 0x1C) = *(s16*)(base + 0x1E);
-```
-
 ### Data tables
 
 A data range is a sequence of real variables, not one blob. Each table is its own variable at its
@@ -480,23 +304,6 @@ the designers authored as a unit (an item, a character, an enemy, an ability), o
 constant members or packed bits that a brace row would make easy to get wrong. Geometry and engine
 tables (UV rectangles, offsets, steps, sprite cells), matrices and lists of values stay plain data.
 
-**Do**
-
-```c
-/* Screen offset of each party slot, read by Battle_PlaceParty (0x801D2A10). */
-ScreenPoint g_BattlePartyOffsets[PARTY_SLOT_COUNT] = {
-    { 200, 96 },
-    { 232, 120 },
-    { 264, 144 },
-};
-```
-
-**Don't**
-
-```c
-u8 D_801E2F7C[] = { 0xC8, 0x00, 0x60, 0x00, 0xE8, 0x00, 0x78, 0x00, 0x08, 0x01, 0x90, 0x00 };
-```
-
 ### Function tables
 
 A function table is an array of function pointers the game indexes to run one entry. Its element
@@ -509,22 +316,6 @@ The index gets an `enum` when a dispatcher or a `switch` walks it, so a row read
 address), what the index and one row mean, and the count. Two tables share a type when they hold the
 same row. A different count alone never justifies a second type, and two jobs never share a type
 because their counts match.
-
-**Do**
-
-```c
-/* Battle commands by BattleCommand, run by Battle_DispatchCommand (0x801D3C40). */
-BattleCommandCallback g_BattleCommands[BATTLE_COMMAND_COUNT] = {
-    [BATTLE_COMMAND_ATTACK] = Battle_RunAttack,
-    [BATTLE_COMMAND_DEFEND] = Battle_RunDefend,
-};
-```
-
-**Don't**
-
-```c
-u32 D_801E3000[] = { 0x801D4410, 0x801D4580 };   /* literal addresses do not relocate */
-```
 
 ### File scope
 
@@ -565,30 +356,6 @@ tags build on PsyQ names and never copy, rename or forward them one-to-one.
 The match wins: a value inside an SDK macro or an SDK-defined initializer stays as the SDK writes
 it, and a site where a convenience macro would move the bytes keeps its form with `kept: <reason>`.
 
-**Do**
-
-```c
-/* The four directions of the pad. */
-#define INPUT_DIRECTIONAL       (PADLup | PADLright | PADLdown | PADLleft)
-
-trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
-input   = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown | PADL1 | PADR1));
-CdControl(CdlSetloc, (u8*)&loc, NULL);
-DrawSync(0);
-```
-
-**Don't**
-
-```c
-#define PAD_UP          PADLup                 /* a second name for an SDK value */
-#define DISC_CMD_SETLOC 0x02                   /* a copy of an SDK value */
-#define GFX_DrawSync DrawSync                  /* a second name for an SDK function */
-
-trigger = INPUT_REPEATED(held, 0xF000);
-CdControl(2, (u8*)&loc, NULL);
-*(volatile u16*)0x1F801C00 = volume;           /* a raw hardware address */
-```
-
 ## Helpers
 
 Repeated code becomes one helper; a helper is still plain C. Prefer, in order: an existing helper,
@@ -602,67 +369,42 @@ A use site is at most two steps from the real thing: a helper may build on one o
 earns its place when it is reused or when its name says something the raw form does not; one that
 only renames or forwards goes.
 
-| Keep                                                                                     | Remove                                                                               |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| A helper several sites share: `INPUT_REPEATED`, `HAS_STATUS`, `MIN`, `SYS_DISPATCH_BYTE` | A second name for one function or global: `#define BATTLE_AllocEffect func_801E590C` |
-| A constant that names a value, even with one user                                        | A macro that forwards another name with the same arguments                           |
-| An accessor several sites share while the type is open, named for the role               | An accessor used once that hides a cast: write the member, or `FIELD` at the site    |
-| A seam the hardware or a volatile access needs: `HW_REF`, `FAKE_VOLATILE`                | A third level: a macro on a macro on a macro                                         |
-| A cast view of a global where the bytes need it, with the reason in its comment          | An `#ifndef` default, or a second definition of the same name                        |
-| A per-image setting in each image header                                                 | A `#define` nothing uses and that holds no fact                                      |
+Keep:
+
+- a helper several sites share: `INPUT_REPEATED`, `HAS_STATUS`, `MIN`, `SYS_DISPATCH_BYTE`;
+- a constant that names a value, even with one user;
+- an accessor several sites share while the type is open, named for the role;
+- a seam the hardware or a volatile access needs: `HW_REF`, `FAKE_VOLATILE`;
+- a cast view of a global where the bytes need it, with the reason in its comment;
+- a per-image setting in each image header.
+
+Remove:
+
+- a second name for one function or global (`#define BATTLE_AllocEffect func_801E590C`) and a macro
+  that forwards another name with the same arguments;
+- an accessor used once that hides a cast: write the member, or `FIELD` at the site;
+- a third level, a macro on a macro on a macro;
+- an `#ifndef` default or a second definition of the same name;
+- a `#define` nothing uses and that holds no fact.
 
 A `#define` that only aliases a proven name folds into that name: add or fix the name's `config/symbols/<image>.toml`
 row, rename the definition and declaration to it, then delete the macro. Only a name with no
 evidence goes back to the address.
 
-**Do**
-
-```c
-/* The repeatable buttons of a pad mask: INPUT_GetRepeatedButtons sees the held keys
- * filtered to the buttons that repeat. */
-#define INPUT_REPEATED(pressed, buttons) (INPUT_GetRepeatedButtons((pressed) & (buttons)))
-
-trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
-Battle_AllocEffect();
-```
-
-**Don't**
-
-```c
-#define BATTLE_AllocEffect      func_801E590C          /* a second name for one function */
-#define BATTLE_GLOBAL_BYTE_62F3 (*(u8*)&D_801462F3)    /* a width view instead of a typed global */
-```
-
 ### Game helpers
 
 `include/common/util.h` holds the generic helpers. Use them instead of writing the expression out; a helper needs a use before it is added.
 
-| Helper                                               | Use                                                               |
-| ---------------------------------------------------- | ----------------------------------------------------------------- |
-| `ARRAY_COUNT(x)`, `ASSERT_OFFSET(type, member, off)` | element count of an array; member offset, checked at compile time |
-| `BYTE_MASK`, `HALF_MASK`                             | the low byte or halfword of a value; a mask, never a sentinel     |
-| `GAME_NONE`                                          | no slot, index or result in a byte field; compared, never a mask  |
-| `BIT(n)`                                             | one bit, a signed `int` like `1 << n`                             |
-| `MIN`, `MAX`, `ABS`                                  | arithmetic; `ABS` keeps the PsyQ spelling                         |
-| `CLAMP_MIN(value, min)`                              | raise an lvalue to a lower bound in place                         |
-| `RANDOM_MASK(mask)`                                  | `rand()` below a power of two                                     |
-| `LOB`, `LOBU`, `LOH`, `LOHU`, `HIH`, `LOW`, `LOWU`   | one byte, half or word of an object, in place (an lvalue)         |
+- `ARRAY_COUNT(x)`, `ASSERT_OFFSET(type, member, off)` → element count of an array; member offset, checked at compile time
+- `BYTE_MASK`, `HALF_MASK` → the low byte or halfword of a value; a mask, never a sentinel
+- `GAME_NONE` → no slot, index or result in a byte field; compared, never a mask
+- `BIT(n)` → one bit, a signed `int` like `1 << n`
+- `MIN`, `MAX`, `ABS` → arithmetic; `ABS` keeps the PsyQ spelling
+- `CLAMP_MIN(value, min)` → raise an lvalue to a lower bound in place
+- `RANDOM_MASK(mask)` → `rand()` below a power of two
+- `LOB`, `LOBU`, `LOH`, `LOHU`, `HIH`, `LOW`, `LOWU` → one byte, half or word of an object, in place (an lvalue)
 
 `include/sys/math.h` owns `ONE`; `include/common/geometry.h` owns the position, offset and coordinate types, and `include/common/color.h` the colour records.
-
-**Do**
-
-```c
-item_count = MIN(item_count + 1, ITEM_STACK_MAX);
-for (i = 0; i < ARRAY_COUNT(g_PartyFieldOrder); i++) {
-```
-
-**Don't**
-
-```c
-item_count = (item_count + 1 < 99) ? item_count + 1 : 99;
-for (i = 0; i < sizeof(g_PartyFieldOrder) / sizeof(g_PartyFieldOrder[0]); i++) {
-```
 
 ### Helpers and macros
 
@@ -676,30 +418,26 @@ so some bodies compile differently from the code in place
 the inline moves the bytes, the helper is a macro, and the report names the function and what
 moved.
 
-| The body                                              | Helper                                                     |
-| ----------------------------------------------------- | ---------------------------------------------------------- |
-| takes constants, scalars or locals; reads its globals | `static inline`                                            |
-| needs a global pointer after a call                   | `static inline` that reads the global itself, else a macro |
-| reads a volatile argument more than once              | macro: an inline reads it once                             |
-| assigns a parameter the caller sees change            | macro: an inline writes its own copy                       |
-| uses a value argument after a branch, loop or join    | statement macro                                            |
-| shares a pointer local `p = &GLOBAL` across accesses  | statement macro                                            |
-| works on any integer or pointer type                  | macro                                                      |
+- takes constants, scalars or locals; reads its globals → `static inline`
+- needs a global pointer after a call → `static inline` that reads the global itself, else a macro
+- reads a volatile argument more than once → macro: an inline reads it once
+- assigns a parameter the caller sees change → macro: an inline writes its own copy
+- uses a value argument after a branch, loop or join → statement macro
+- shares a pointer local `p = &GLOBAL` across accesses → statement macro
+- works on any integer or pointer type → macro
 
 One operation has one helper. An inline and a macro never do the same job, and the name shows the
 form: an inline is a function (`Battle_CanAct`), a macro is `TAG_UPPER_SNAKE` (`BATTLE_CAN_ACT`).
 When an inline moves the bytes and becomes a macro, it takes the macro name in the same commit, and
 no name is both a `#define` and a declaration.
 
-| Macro                                       | Form                                                                                                                                                                                       |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Constant or flag                            | An `enum` or `#define` by role ([values](#values))                                                                                                                                         |
-| Value (an expression)                       | `TAG_UPPER_SNAKE`, fully parenthesized, no `do`/`while`: `ABS(x)` for `(((x) >= 0) ? (x) : (-(x)))`                                                                                        |
-| A recurring game question                   | A value macro named for the question, object first, used where 3+ sites ask it: `HAS_STATUS(battler, STATUS_CONFUSED)`                                                                     |
-| One statement (a call, a store)             | The bare expression, used with `;`: `SYS_DISPATCH_BYTE(table, step);`                                                                                                                      |
-| Several statements                          | A `static inline` function; a twin body that an inline moves is a `do { ... } while (0)` statement macro, used inside each member's visible definition                                     |
-| Several statements, the wrapper moves bytes | A bare statement macro (no `do`/`while`), used only as a member's whole body or at the end of its body, never under an unbraced `if`/`else`; the member declares the locals the macro uses |
-| A whole function                            | Only where the bare statement macro also moves bytes: `<TAG>_DEFINE_<NAME>(name, values...)`; the report names the function and what moved                                                 |
+- Constant or flag → An `enum` or `#define` by role ([values](#values))
+- Value (an expression) → `TAG_UPPER_SNAKE`, fully parenthesized, no `do`/`while`: `ABS(x)` for `(((x) >= 0) ? (x) : (-(x)))`
+- A recurring game question → A value macro named for the question, object first, used where 3+ sites ask it: `HAS_STATUS(battler, STATUS_CONFUSED)`
+- One statement (a call, a store) → The bare expression, used with `;`: `SYS_DISPATCH_BYTE(table, step);`
+- Several statements → A `static inline` function; a twin body that an inline moves is a `do { ... } while (0)` statement macro, used inside each member's visible definition
+- Several statements, the wrapper moves bytes → A bare statement macro (no `do`/`while`), used only as a member's whole body or at the end of its body, never under an unbraced `if`/`else`; the member declares the locals the macro uses
+- A whole function → Only where the bare statement macro also moves bytes: `<TAG>_DEFINE_<NAME>(name, values...)`; the report names the function and what moved
 
 The compiler treats a `do { ... } while (0)` scope as a block that can steer register allocation (it
 is a benign fake helper), so a statement macro wrapped in one may move bytes. Use that form only
@@ -722,23 +460,6 @@ where every use is measured identical; never `if (1) { }` or bare braces.
 
 Which form a twin group takes: [shared bodies](#shared-bodies).
 
-**Do**
-
-```c
-/* Whether the party battler can act this turn: alive and awake. */
-static inline bool Battle_CanAct(PartyMember* battler) {
-    return battler->chr.hp != 0 && !HAS_STATUS(*battler, STATUS_SLEEPING);
-}
-```
-
-**Don't**
-
-```c
-#define CAN_ACT(b) b->chr.hp != 0 && !(b->chr.status & 0x40) /* untagged, unparenthesized, a raw flag */
-#define Battle_CanAct(b) ((b)->stats.current_hp != 0)                     /* a macro in a function's name */
-#define DO_STEP(body) do { body } while (0)                  /* code as an argument */
-```
-
 ## Comments
 
 A comment says what, never how, and only where a name or a type cannot
@@ -750,10 +471,8 @@ decomp-specific cases stay:
 - legal text and tool directives (`clang-format off`, the `M2CTX` and `PERMUTER` guards);
 - failed attempts in `config/attempts.jsonl`, never in source.
 
-| Where                              | Says                                                                                                 |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| above a type or table              | what it is in the game, units or ranges, when the name cannot say them                               |
-| above a shared-header function     | what it does in game terms, one line, when the name does not say it                                  |
-| beside a member                    | its offset, then its role when the name does not say it                                              |
-| at a fake-match helper             | `/* FAKE: <reason>. */`, the only marker form ([fake-match helpers](matching.md#fake-match-helpers)) |
-| at a retail bug kept for the match | `/* @bug <what goes wrong and when>. */`                                                             |
+- above a type or table → what it is in the game, units or ranges, when the name cannot say them
+- above a shared-header function → what it does in game terms, one line, when the name does not say it
+- beside a member → its offset, then its role when the name does not say it
+- at a fake-match helper → `/* FAKE: <reason>. */`, the only marker form ([fake-match helpers](matching.md#fake-match-helpers))
+- at a retail bug kept for the match → `/* @bug <what goes wrong and when>. */`

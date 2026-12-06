@@ -218,7 +218,7 @@ word says what kind of number it is:
 - `vars`, `args` → a record's scratch cells (0x03); the values a spawner passes (`vars[4]`, `args[2]`)
 - `cursor` → a byte pointer that walks a buffer (`cursor`)
 
-No `kind` and no `class`. A loop counter with no other meaning is `i` or `j`. Parameters put the
+A per-frame amount is a `_delta` or `speed` (`vz_delta`), never `_step`. No `kind` and no `class`. A loop counter with no other meaning is `i` or `j`. Parameters put the
 thing acted on first.
 
 A member name states the role, never the width or the offset. An unknown member is `unk_3C` with a
