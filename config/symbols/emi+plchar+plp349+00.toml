@@ -1,7 +1,7 @@
 ["emi/plchar/plp349/00"]
 Actor_EndRoute = { addr = 0x801B2D54, type = "func", source = "a handler another image defines; its table here lists it" }
 g_PlCharModuleId = { addr = 0x801CE400, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
-PlChar_RunTeepoRouteMode = { addr = 0x801CE404, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Teepo along its route: the turn toward the route facing, then the route script." }
+PlChar_UpdateTeepoRouteMode = { addr = 0x801CE404, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Teepo along its route: the turn toward the route facing, then the route script." }
 PlChar_StartTurnTeepo = { addr = 0x801CE448, type = "func", source = "Starts the character turn: picks the farther of this image's two turn facings from direction, stores it in byte 0x03 and its Actor_GetTurnStep sign in param.turn_step, sets timer to 2 and advances header.step. It is the step-table copy of Teepo, route 0 of this image's party row (the task's byte 0x2C selects the route)." }
 PlChar_RunStepScriptTeepo = { addr = 0x801CE514, type = "func", source = "Runs one step of the character route script with this image's turn facings: selects the turn script of direction, or counts the step timer down and runs the next script. It is the step-table copy of Teepo, route 0 of this image's party row (the task's byte 0x2C selects the route)." }
 PlChar_RunPersonalActionMode = { addr = 0x801CE610, type = "func", source = "Runs the step table, selected by header.step, of the mode that runs the personal action: turns to a free facing, then acts on the cell ahead." }
@@ -19,9 +19,9 @@ PlChar_UpdateReiRouteMode = { addr = 0x801CF328, type = "func", source = "Runs t
 PlChar_StartTurn = { addr = 0x801CF36C, type = "func", source = "Starts the character turn: picks the farther of this image's two turn facings from direction, stores it in byte 0x03 and its Actor_GetTurnStep sign in param.turn_step, sets timer to 2 and advances header.step." }
 PlChar_RunStepScript = { addr = 0x801CF438, type = "func", source = "Runs one step of the character route script with this image's turn facings: selects the turn script of direction, or counts the step timer down and runs the next script." }
 PlChar_ClearFieldMode = { addr = 0x801CF534, type = "func", source = "Clears the field mode value of the current character." }
-PlChar_UpdateCharacterRouteMode = { addr = 0x801CF564, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunTeepoRouteMode, PlChar_UpdateReiRouteMode, func_801CF544" }
+PlChar_UpdateCharacterRouteMode = { addr = 0x801CF564, type = "func", source = "indexed by the actor unk_2C over: PlChar_UpdateTeepoRouteMode, PlChar_UpdateReiRouteMode, func_801CF544" }
 PlChar_UpdateCharacterMode = { addr = 0x801CF5A8, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunPersonalActionMode, func_801CF534, func_801CF554" }
-g_PlCharTeepoRouteStepHandlers = { addr = 0x801CF5EC, source = "table PlChar_RunTeepoRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharTeepoRouteStepHandlers = { addr = 0x801CF5EC, source = "table PlChar_UpdateTeepoRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionStepHandlers = { addr = 0x801CF5F8, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionSubStepHandlers = { addr = 0x801CF600, source = "table of PlChar_RunPersonalActionSubMode" }
 g_PlCharFacingTurnSubStepHandlers = { addr = 0x801CF614, source = "table of PlChar_RunFacingTurnSubMode" }

@@ -179,7 +179,7 @@ MATCH static bool Scene_DrawSparks(void) {
 }
 
 /* func_801F77F8 */
-#include "overlays/scenario/shared/Scene_RunActorMode.h"
+#include "overlays/scenario/shared/Scene_UpdateActorMode.h"
 
 MATCH void func_801F783C(void) {
     Actor*       work;

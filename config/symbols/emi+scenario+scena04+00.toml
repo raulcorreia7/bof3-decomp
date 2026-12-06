@@ -8,7 +8,7 @@ Scene_ClearActor = { addr = 0x801F7064, type = "func", source = "same body as em
 Scene_BoxFillVertices = { addr = 0x801F7084, type = "func", source = "Fills the eight vertex records of the box from each cross-section corner and half extents." }
 Scene_BoxDrawQuad = { addr = 0x801F732C, type = "func", source = "Draws a Gouraud quad through four path points, flickering with the frame parity." }
 Scene_BoxDrawLines = { addr = 0x801F75BC, type = "func", source = "Draws LINE_G2 edges between the box path points with a flicker tint." }
-Scene_RunActorMode = { addr = 0x801F77A8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode = { addr = 0x801F77A8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_PathSpawnParticles = { addr = 0x801F78F4, type = "func", source = "Every 16 ticks spawns a particle from the path origin toward each path point." }
 Scene_ClearActor_801F7A64 = { addr = 0x801F7A64, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_RunActorMode_801F7A84 = { addr = 0x801F7A84, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
@@ -32,7 +32,7 @@ Party_ResetToRyuNinaYoung = { addr = 0x801FA0B4, type = "func", source = "Loads 
 Scene_SetPartyRyuYoungNinaYoungMomo = { addr = 0x801FA12C, type = "func", source = "Streams the EMI family for young Ryu, young Nina and Momo, empties g_Game.party_size and joins the three with Party_MemberJoin." }
 Scene_ModeIdle_801FA178 = { addr = 0x801FA178, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_SceneEntityDispatch = { addr = 0x801FA180, source = "scenario entity dispatch table" }
-g_SceneActorModeHandlers = { addr = 0x801FA198, source = "table Scene_RunActorMode dispatches by its mode, step or sub-step index" }
+g_SceneActorModeHandlers = { addr = 0x801FA198, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
 g_SceneFrameHandlers = { addr = 0x801FA204, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FA210, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FA224, source = "scenario actor dispatch table" }

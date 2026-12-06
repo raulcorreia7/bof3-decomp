@@ -52,7 +52,7 @@ MATCH static void Scene_BillboardEmitterEnd(void) {
 }
 
 /* func_801F707C */
-#include "overlays/scenario/shared/Scene_RunActorMode.h"
+#include "overlays/scenario/shared/Scene_UpdateActorMode.h"
 
 /* func_801F70C0 */
 MATCH static void Scene_SparkleStart(void) {

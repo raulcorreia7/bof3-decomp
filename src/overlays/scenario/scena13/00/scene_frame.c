@@ -70,7 +70,7 @@ MATCH static void func_801F70DC(void) {
 }
 
 /* func_801F7198 */
-#include "overlays/scenario/shared/Scene_RunActorMode.h"
+#include "overlays/scenario/shared/Scene_UpdateActorMode.h"
 
 MATCH void func_801F71DC(void) {
     Actor* work;

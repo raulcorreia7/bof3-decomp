@@ -107,7 +107,7 @@ static Scene00Tables D_801FC980_Tables = {
 };
 
 /* func_801F6DC0 */
-MATCH static void Scene_RunActorMode(void) {
+MATCH static void Scene_UpdateActorMode(void) {
     g_SceneActorModeHandlers[SELF(Actor)->header.mode]();
 }
 

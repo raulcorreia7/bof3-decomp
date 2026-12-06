@@ -6,7 +6,7 @@ jtbl_801F6C58 = { addr = 0x801F6C58, type = "Callback", size = 0x48, source = "T
 jtbl_801F6CA0 = { addr = 0x801F6CA0, type = "Callback", size = 0xD0, source = "The switch table of func_801FAF6C: 52 jump targets of its jr dispatch." }
 jtbl_801F6D70 = { addr = 0x801F6D70, type = "Callback", size = 0x28, source = "The switch table of func_801FB204: 10 jump targets of its jr dispatch." }
 jtbl_801F6D98 = { addr = 0x801F6D98, type = "Callback", size = 0x28, source = "The switch table of func_801FB924: 10 jump targets of its jr dispatch." }
-Scene_RunActorMode = { addr = 0x801F6DC0, type = "func", source = "dispatches a table by the actor header.mode" }
+Scene_UpdateActorMode = { addr = 0x801F6DC0, type = "func", source = "dispatches a table by the actor header.mode" }
 Scene_RunActorStep = { addr = 0x801F70F0, type = "func", source = "dispatches a table by the actor step" }
 Scene_ChapterFadeDraw = { addr = 0x801F7134, type = "func", source = "draws the full-screen subtract sprite of the chapter fade" }
 Scene_ChapterFadeStart = { addr = 0x801F7264, type = "func", source = "clears the tint channels and sets the timer to 0xF0" }
@@ -47,7 +47,7 @@ Scene_DispatchActor = { addr = 0x801FC7D0, type = "func", source = "Entry_04 of 
 Scene_ModeIdle_801FC810 = { addr = 0x801FC810, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_TestStepTrigger = { addr = 0x801FC818, type = "func", source = "Entry_08 of the scena00 handler block: Area_IsStepBlocked passes its handler_x and a nonzero result blocks the step; it starts scripted scenes by g_ScenarioState.state_04 at x 0x2B in area 2 and x 0x14 in area 24." }
 Scene_ClearParty = { addr = 0x801FC8FC, type = "func", source = "Resets the party to Whelp: streams the Whelp EMI family, sets the field and battle orders to 0xFF and g_Game.party_size to 0, sets the low three bits of the menu flags and joins CHAR_ID_WHELP with Party_MemberJoin." }
-g_SceneActorModeHandlers = { addr = 0x801FC980, source = "table Scene_RunActorMode dispatches by its mode, step or sub-step index" }
+g_SceneActorModeHandlers = { addr = 0x801FC980, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
 g_SceneActorStepHandlers = { addr = 0x801FC988, source = "table Scene_RunActorStep dispatches by its mode, step or sub-step index" }
 g_SceneFrameHandlers = { addr = 0x801FCA10, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FCA1C, source = "table of Scene_ModeRun" }

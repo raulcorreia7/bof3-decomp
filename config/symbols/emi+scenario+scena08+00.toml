@@ -13,7 +13,7 @@ func_801F6F50 = { addr = 0x801F6F50, alias = true, source = "Scene_DispatchEntit
 Scene_BillboardEmitterInit = { addr = 0x801F6F8C, type = "func", source = "clears the billboards and starts the emitter" }
 Scene_BillboardEmitterRun = { addr = 0x801F6FC4, type = "func", source = "every 4th frame spawns a billboard while vel.x turns, until the timer ends" }
 Scene_BillboardEmitterEnd = { addr = 0x801F7048, type = "func", source = "clears the actor once the billboards are gone" }
-Scene_RunActorMode = { addr = 0x801F707C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode = { addr = 0x801F707C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_SparkleStart = { addr = 0x801F70C0, type = "func", source = "seeds the sparkle counters, stirs the seed, plays cue 8" }
 Scene_SparkleGrow = { addr = 0x801F7164, type = "func", source = "sparkle step until reset 0x96 then next mode" }
 Scene_SparkleWait = { addr = 0x801F7200, type = "func", source = "waits for script var 0xB then sets frame count" }
@@ -87,7 +87,7 @@ Party_JoinRyuNinaReiAdult = { addr = 0x801FE800, type = "func", source = "Emptie
 Party_LoadAndJoinRyuNinaReiAdult = { addr = 0x801FE840, type = "func", source = "Loads the adult Ryu, Nina and Rei archives and joins them." }
 Party_RemoveGarr = { addr = 0x801FE874, type = "func", source = "Removes Garr from the party." }
 g_SceneEntityDispatch = { addr = 0x801FE894, source = "scenario entity dispatch table" }
-g_SceneActorModeHandlers = { addr = 0x801FE8A0, source = "table Scene_RunActorMode dispatches by its mode, step or sub-step index" }
+g_SceneActorModeHandlers = { addr = 0x801FE8A0, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
 g_SceneActorStepHandlers = { addr = 0x801FE8D8, source = "table of Scene_RunActorStep" }
 g_SceneFrameHandlers = { addr = 0x801FE964, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FE970, source = "table of Scene_ModeRun" }

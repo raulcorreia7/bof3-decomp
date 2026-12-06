@@ -26,7 +26,7 @@ void PlChar_PollScriptRequest(void);
 void PlChar_UpdateLinkSlotMode(void);
 void PlChar_UpdateMomoRouteMode(void);
 void PlChar_UpdateNinaRouteMode(void);
-void PlChar_RunRyuRouteMode(void);
+void PlChar_UpdateRyuRouteMode(void);
 void PlChar_RunSpawnedActorTurnMode(void);
 void PlChar_RunWalkInteractMode(void);
 void PlChar_StartFreeFacing(void);

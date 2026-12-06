@@ -79,7 +79,7 @@ extern Callback         g_SceneBandPart2Steps[];
 extern SceneBandEffect* g_SceneBandParent;
 
 /* func_801D0FAC */
-void Scene_BandPart0Run(void);
+void Scene_BandPart0Update(void);
 /* func_801D1034 */
 void Scene_BandPart0Place(void);
 /* func_801D10C8 */
@@ -89,7 +89,7 @@ void Scene_BandPart0Wait(void);
 /* func_801D11A0 */
 void Scene_BandPart0Fade(void);
 /* func_801D1218 */
-void Scene_BandPart1Run(void);
+void Scene_BandPart1Update(void);
 /* func_801D12A8 */
 void Scene_BandPart1Place(void);
 /* func_801D13C0 */
@@ -99,7 +99,7 @@ void Scene_BandPart1Orbit(void);
 /* func_801D1544 */
 void Scene_BandPart1OrbitFade(void);
 /* func_801D1D58 */
-void Scene_BandPart2Run(void);
+void Scene_BandPart2Update(void);
 /* func_801D1DE0 */
 void Scene_BandPart2Place(void);
 /* func_801D1EFC */

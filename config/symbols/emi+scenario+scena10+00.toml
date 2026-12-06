@@ -18,7 +18,7 @@ Scene_PartsWindowsGrow = { addr = 0x801F7068, type = "func", source = "the three
 Scene_PartsWindowsShow = { addr = 0x801F719C, type = "func", source = "draws the shown windows and the board" }
 Scene_PartsWindowsShrink = { addr = 0x801F73EC, type = "func", source = "the windows shrink out by the timer" }
 Scene_ClearActor = { addr = 0x801F74F8, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Scene_RunActorMode = { addr = 0x801F7518, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode = { addr = 0x801F7518, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_PartsBoardStart = { addr = 0x801F755C, type = "func", source = "sets unk_06 0x4E and starts the windows" }
 Scene_PartsBoardSelect = { addr = 0x801F7590, type = "func", source = "up and down move the selected part row of the 8" }
 Scene_PartsBoardShow = { addr = 0x801F7758, type = "func", source = "draws the board frame and waits for a press" }
@@ -74,7 +74,7 @@ Party_KeepOnlyRyuAdult = { addr = 0x801FE63C, type = "func", source = "Removes e
 Scene_StashPartyExceptRyuAdult = { addr = 0x801FE6F4, type = "func", source = "Copies the character ids of the party into D_80144908, removes every listed member except adult Ryu (7) and runs Party_LoadPalettes." }
 g_ItemWindowBoxes = { addr = 0x801FE7CC, source = "The window rectangles of the scena10 item scene: outlines, name rows and panels, read by the draw and grow handlers." }
 g_SceneEntityDispatch = { addr = 0x801FE80C, source = "scenario entity dispatch table" }
-g_SceneActorModeHandlers = { addr = 0x801FE820, source = "table of Scene_RunActorMode" }
+g_SceneActorModeHandlers = { addr = 0x801FE820, source = "table of Scene_UpdateActorMode" }
 g_SceneFrameHandlers = { addr = 0x801FE8F4, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FE900, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FE97C, source = "scenario actor dispatch table" }

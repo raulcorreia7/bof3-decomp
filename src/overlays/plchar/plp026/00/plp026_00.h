@@ -43,7 +43,7 @@ void PlChar_RunPecoRouteMode(void);
 void PlChar_RunPersonalAction(void);
 void PlChar_RunPersonalActionMode(void);
 void PlChar_RunPersonalActionSubMode(void);
-void PlChar_RunRyuRouteMode(void);
+void PlChar_UpdateRyuRouteMode(void);
 void PlChar_RunStepScript(void);
 void PlChar_RunWalkInteractMode(void);
 void PlChar_StartFacingScript(void);

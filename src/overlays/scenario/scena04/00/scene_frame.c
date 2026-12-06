@@ -235,7 +235,7 @@ MATCH void Scene_BoxDrawLines(u8 weight, u8 shade) {
 }
 
 /* func_801F77A8 */
-#include "overlays/scenario/shared/Scene_RunActorMode.h"
+#include "overlays/scenario/shared/Scene_UpdateActorMode.h"
 
 MATCH void func_801F77EC(void) {
     ScenePath* work;

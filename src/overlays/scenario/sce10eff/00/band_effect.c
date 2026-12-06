@@ -113,7 +113,7 @@ MATCH static void Scene_EffectSetMatrix(void) { /* func_801D0EE0 */
 }
 
 /* func_801D0FAC */
-MATCH void Scene_BandPart0Run(void) {
+MATCH void Scene_BandPart0Update(void) {
     g_SceneBandPart0Steps[SELF(SceneBandEffect)->step_index]();
     Scene_BandProjectOrigin();
     if (SELF(SceneBandEffect)->step_index != 0) {
@@ -185,7 +185,7 @@ MATCH void Scene_BandPart0Fade(void) {
 }
 
 /* func_801D1218 */
-MATCH void Scene_BandPart1Run(void) {
+MATCH void Scene_BandPart1Update(void) {
     SceneBandEffect* work;
 
     work = SELF(SceneBandEffect);
@@ -397,7 +397,7 @@ MATCH static void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask) 
 }
 
 /* func_801D1D58 */
-MATCH void Scene_BandPart2Run(void) {
+MATCH void Scene_BandPart2Update(void) {
     g_SceneBandPart2Steps[SELF(SceneBandEffect)->step_index]();
     Scene_BandProjectOrigin();
     if (SELF(SceneBandEffect)->step_index != 0) {

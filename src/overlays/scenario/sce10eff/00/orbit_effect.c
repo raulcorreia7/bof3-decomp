@@ -5,8 +5,8 @@ static void Scene_BandPart2OrbitFade(void);
 
 /* The state table Scene_UpdateEffectState dispatches through; the word after its last entry holds the work pointer Scene_EffectBegin publishes. */
 Callback g_SceneBandEffectStates[15] = {
-    Scene_BandPart0Run,  Scene_BandPart1Run,   Scene_BandPart2Run,       Scene_BandPart0Place, Scene_BandPart0Grow, Scene_BandPart0Wait,  Scene_BandPart0Fade,      Scene_BandPart1Place,
-    Scene_BandPart1Grow, Scene_BandPart1Orbit, Scene_BandPart1OrbitFade, Scene_BandPart2Place, Scene_BandPart2Grow, Scene_BandPart2Orbit, Scene_BandPart2OrbitFade,
+    Scene_BandPart0Update, Scene_BandPart1Update, Scene_BandPart2Update,    Scene_BandPart0Place, Scene_BandPart0Grow, Scene_BandPart0Wait,  Scene_BandPart0Fade,      Scene_BandPart1Place,
+    Scene_BandPart1Grow,   Scene_BandPart1Orbit,  Scene_BandPart1OrbitFade, Scene_BandPart2Place, Scene_BandPart2Grow, Scene_BandPart2Orbit, Scene_BandPart2OrbitFade,
 };
 
 SceneBandEffect* g_SceneBandParent = 0;

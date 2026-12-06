@@ -40,8 +40,8 @@ void func_801CFC7C(void);
 void PlChar_ClearFieldMode(void);
 void PlChar_RunPersonalActionMode(void);
 void PlChar_UpdateReiRouteMode(void);
-void PlChar_RunRyuRouteMode(void);
-void PlChar_RunTeepoRouteMode(void);
+void PlChar_UpdateRyuRouteMode(void);
+void PlChar_UpdateTeepoRouteMode(void);
 void PlChar_RunWalkInteractMode(void);
 
 /* func_801B2D54 */

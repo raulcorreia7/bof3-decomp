@@ -88,7 +88,7 @@ MATCH void func_801F73BC(void) {
 }
 
 /* func_801F7508 */
-#include "overlays/scenario/shared/Scene_RunActorMode.h"
+#include "overlays/scenario/shared/Scene_UpdateActorMode.h"
 
 #include "shared/Actor_StartFadePair.h"
 
