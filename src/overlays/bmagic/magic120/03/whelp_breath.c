@@ -1,6 +1,8 @@
 /* magic120: one source file; the bytes show no boundary inside this image. */
 #include "magic120_03.h"
 
+static Callback s_BMagicWhelpBreathStreamStepHandlers[];
+
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* Spawns the stream and the actors, copies the battle palette row and advances the task mode. */
@@ -106,7 +108,7 @@ static void BMagic_WhelpBreathDrawShadeWedge(void);
 /* Runs the stream step that header.step selects and draws the stream once it has started, until the task's byte 0x0B is 0xFF. */
 /* func_801EF054 */
 MATCH static void BMagic_WhelpBreathStreamUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicWhelpBreathStreamStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicWhelpBreathStreamStepHandlers, SELF(PartyMember)->header.step);
     if (g_BattleEffectBattler->param.timer != 0xFF) {
         if (SELF(PartyMember)->header.step != 0) {
             BMagic_WhelpBreathDrawStream();
@@ -547,5 +549,5 @@ MATCH static void BMagic_WhelpBreathDrawShadeWedge(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
-Callback g_BMagicWhelpBreathStreamStepHandlers[5] = {BMagic_WhelpBreathStreamStart, BMagic_WhelpBreathStreamGrow, Effect_CountUpTimerCallSelector, Effect_CountUpAndStepAt120,
-                                                     Effect_CountUpAndEndAt136};
+static Callback s_BMagicWhelpBreathStreamStepHandlers[5] = {BMagic_WhelpBreathStreamStart, BMagic_WhelpBreathStreamGrow, Effect_CountUpTimerCallSelector, Effect_CountUpAndStepAt120,
+                                                            Effect_CountUpAndEndAt136};
