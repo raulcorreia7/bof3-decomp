@@ -80,7 +80,8 @@ MATCH static void BMagic_BenedictionWait(void) {
     }
 }
 
-#include "shared/Effect_StartPlaying.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_StartPlaying.inc.c"
 
 /* func_801EF070 */
 MATCH static void BMagic_BenedictionDrawHalo(void) {
@@ -188,7 +189,8 @@ MATCH static void BMagic_BenedictionMemberFadeUp(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_NextStepUnderTickLimit.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_NextStepUnderTickLimit.inc.c"
 
 /* Darkens the palette fade row the effect timer indexes and, when its wait runs out, frees the battler byte 0x04 names and tells the battle UI. */
 /* func_801EF688 */
@@ -227,7 +229,8 @@ MATCH static void BMagic_BenedictionMemberUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicBenedictionMemberModeHandlers, mode, g_Self);
 }
 
-#include "overlays/bmagic/shared/Effect_DrawRings.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_DrawRings.inc.c"
 
 /* func_801EFA18 */
 MATCH static void BMagic_BenedictionMoteLaunch(void) {
@@ -259,13 +262,10 @@ MATCH static void BMagic_BenedictionMoteLaunch(void) {
 }
 
 /* func_801EFBC4 */
-
-#include "overlays/bmagic/shared/Effect_SpreadAlongAngleAndStep.h"
+/* func_801EFCF4 */
+#include "overlays/bmagic/shared/BMagic_RingSpread.inc.c"
 
 /* func_801EFCF4 */
 
-#include "overlays/bmagic/shared/Effect_SpreadAlongAngleAndClear.h"
 
-#include "overlays/bmagic/shared/BMagic_DrawRingTriangles.h"
 
-#include "overlays/bmagic/shared/BMagic_DrawRingQuads.h"

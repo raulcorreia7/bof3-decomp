@@ -1,7 +1,7 @@
 /* magic099: one source file; the bytes show no boundary inside this image. */
 #include "magic099_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC18.h"
+#include "overlays/bmagic/shared/func_801EEC18.inc.c"
 
 /* func_801EEC88 */
 MATCH static void BMagic_MyollnirStart(void) {
@@ -63,7 +63,8 @@ MATCH static void BMagic_MyollnirWaitChildren(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_BrightenPalette.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
 /* func_801EF0EC */
 MATCH static void BMagic_MyollnirEnd(void) {
@@ -80,7 +81,7 @@ MATCH static void BMagic_MyollnirEnd(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.inc.c"
 
 /* func_801EF264 */
 MATCH static void BMagic_MyollnirBoltUpdate(void) {
@@ -109,7 +110,8 @@ MATCH static void BMagic_MyollnirGrowHold(void) {
     BMagic_EffectTimerStep();
 }
 
-#include "overlays/bmagic/shared/Effect_Wait.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_Wait.inc.c"
 
 static void BMagic_MyollnirDrawFlash(void);
 
@@ -423,7 +425,8 @@ MATCH static void func_801F0314(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_DrawBolt.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_DrawBolt.inc.c"
 
 /* func_801F070C */
 MATCH static void BMagic_MyollnirDrawFlash(void) {

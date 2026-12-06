@@ -1,9 +1,9 @@
 /* magic073: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic073_03.h"
 
-#include "overlays/bmagic/shared/Effect_LaunchSparkleBurst.h"
+#include "overlays/bmagic/shared/Effect_LaunchSparkleBurst.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SpawnTargetFades.h"
+#include "overlays/bmagic/shared/Effect_SpawnTargetFades.inc.c"
 
 static void BMagic_VitalizeSpawn(void);
 static void BMagic_VitalizeEnd(void);

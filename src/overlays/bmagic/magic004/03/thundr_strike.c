@@ -1,9 +1,9 @@
 /* magic004: one source file; the bytes show no boundary inside this image. */
 #include "magic004_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC28.h"
+#include "overlays/bmagic/shared/func_801EEC28.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
+#include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
 
 static void func_801EF490(void);
 static void Effect_DrawScreenFade(void);
@@ -194,11 +194,10 @@ MATCH static void func_801EF490(void) {
 }
 
 /* func_801EF6E0 */
-
-#include "overlays/bmagic/shared/Effect_DrawScreenFade.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_DrawScreenFade.inc.c"
 
 /* func_801EF8CC */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF910 */
@@ -212,7 +211,8 @@ MATCH void BMagic_ThundrStrikeCopyUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetDuration.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
 /* func_801EF9E8 */
 MATCH void BMagic_ThundrStrikeCopyPlay(void) {
@@ -231,7 +231,8 @@ MATCH void BMagic_ThundrStrikeCopyPlay(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_LowerTickerStepOnReady.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_LowerTickerStepOnReady.inc.c"
 
 /* func_801EFAD4 */
 MATCH void Effect_End_801EFAD4(void) {
@@ -239,10 +240,10 @@ MATCH void Effect_End_801EFAD4(void) {
 }
 
 /* func_801EFAF4 */
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_UpdateStep.inc.c"
 
-#include "overlays/bmagic/shared/BMagic_UpdateStep.h"
-
-#include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
+#include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.inc.c"
 
 /* func_801EFBEC */
 MATCH static void BMagic_ThundrStrikePlaceAtActor(void) {

@@ -1,9 +1,9 @@
 /* magic167: code that recurs in other battle magic overlays. */
 #include "magic167_03.h"
 
-#include "overlays/bmagic/shared/Effect_BrightenPalette.h"
+#include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
-#include "overlays/bmagic/shared/Effect_Pause.h"
+#include "overlays/bmagic/shared/Effect_Pause.inc.c"
 
 /* Darkens the palette fade row the effect timer indexes and, when its red reaches zero, releases the selected battler's fades and advances the mode. */
 /* func_801EF080 */
@@ -18,12 +18,12 @@ MATCH void BMagic_LastResortFadeDown(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF2D8 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF31C */
@@ -41,9 +41,8 @@ MATCH static void BMagic_LastResortRingUpdate(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
+#include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.inc.c"
 
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* func_801EF4B0 */

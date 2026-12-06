@@ -1,3 +1,31 @@
+/* Raises the work counter at byte 0x09 and the timer at byte 0x0A each frame and, when the counter reaches 0x19, sets the high bit of the active battler's effect ticker byte and advances the effect state. */
+/* func_801EF6A4 (magic144), func_801EF990 (magic092) */
+MATCH void Effect_CountUpAndMarkBattler(void) {
+    SELF(PartyMember)->arg.count += 1;
+    SELF(PartyMember)->timer += 1;
+    if (SELF(PartyMember)->arg.count == 0x19) {
+        BATTLE_ACTIVE_WORK->param.timer |= 0x80;
+        SELF(PartyMember)->header.step += 1;
+    }
+}
+
+/* Counts the work counter at byte 0x09 down by 2 and raises the timer at byte 0x0A on odd frames; when the counter reaches 1 the active battler's effect ticker byte drops by one and the effect work record is cleared. */
+/* func_801EF738 (magic144), func_801EFA24 (magic092) */
+MATCH void Effect_CountDownByTwoEndAtOne(void) {
+    SELF(PartyMember)->arg.count -= 2;
+    if (g_FrameCount & 1) {
+        SELF(PartyMember)->timer += 1;
+    }
+    if (SELF(PartyMember)->arg.count == 1) {
+        BATTLE_ACTIVE_WORK->param.timer -= 1;
+        SELF(PartyMember)->header.flags = 0;
+        SELF(PartyMember)->header.mode  = 0;
+        SELF(PartyMember)->header.step  = 0;
+        SELF(PartyMember)->sub.sub_step = 0;
+        SELF(PartyMember)->pick.vars    = 0;
+    }
+}
+
 /* Every change must verify every member. */
 /* func_801EF818 (magic144), func_801EFB04 (magic092) */
 MATCH static void Effect_DrawFlameColumn(void) {

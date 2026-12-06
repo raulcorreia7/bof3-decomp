@@ -1,7 +1,7 @@
 /* magic002: one source file; the bytes show no boundary inside this image. */
 #include "magic002_00.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 MATCH static void func_801EEC78(void) {
     u32 index;
@@ -27,7 +27,8 @@ MATCH void func_801EEDE4(void) {
     }
 }
 
-#include "shared/Effect_StartPlaying.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_StartPlaying.inc.c"
 
 static void func_801EF1FC(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2);
 

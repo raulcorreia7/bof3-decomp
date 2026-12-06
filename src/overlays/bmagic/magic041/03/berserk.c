@@ -1,7 +1,7 @@
 /* magic041: one source file; the bytes show no boundary inside this image. */
 #include "magic041_03.h"
 
-#include "overlays/bmagic/shared/Effect_DispatchMode.h"
+#include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
 /* Places the effect on its battler and spawns its eight numbered parts and one mode-1 part, counting each. */
 /* func_801EECB0 */
@@ -62,7 +62,8 @@ MATCH static void BMagic_BerserkBrighten(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_NextStepOnWorkLastTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_NextStepOnWorkLastTick.inc.c"
 
 /* func_801EEFF8 */
 MATCH static void BMagic_BerserkFade(void) {
@@ -76,10 +77,10 @@ MATCH static void BMagic_BerserkFade(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EF190 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_BerserkRingDraw(void);
@@ -157,14 +158,14 @@ MATCH void func_801EF484(void) {
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.h"
-
-#include "overlays/bmagic/shared/Effect_NextStepOnLastTick.h"
-
 /* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.inc.c"
+
+#include "overlays/bmagic/shared/Effect_NextStepOnLastTick.inc.c"
+
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* Draws the effect's ring of 64 red quads, each joining the inner ring of jittered radius and height to the outer ring of radius 0x80. */
 /* func_801EF670 */

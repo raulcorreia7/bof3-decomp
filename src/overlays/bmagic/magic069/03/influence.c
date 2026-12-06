@@ -59,10 +59,10 @@ MATCH static void BMagic_InfluenceInit(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEE90 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* Runs the right ring step that header.step selects and draws its ring and fans, and from step 3 a cross. */
@@ -308,7 +308,8 @@ MATCH static void BMagic_InfluenceMarkGrow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickDownAndClear.inc.c"
 
 /* Draws the mark: a 48 wide textured quad as tall as the effect's timer. */
 /* func_801EFA84 */

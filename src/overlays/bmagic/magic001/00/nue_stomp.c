@@ -1,7 +1,7 @@
 /* magic001: one source file; the bytes show no boundary inside this image. */
 #include "magic001_00.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EECC4 */
 MATCH static void BMagic_NueStompStart(void) {
@@ -50,10 +50,10 @@ MATCH static void BMagic_NueStompEndWhenChildDone(void) {
     BMagic_ClearWorkFlagsAndStep();
 }
 
-#include "shared/Effect_StartPlaying.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_StartPlaying.inc.c"
 
 /* func_801EEFD8 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF01C */
@@ -208,7 +208,8 @@ MATCH void BMagic_NueStompChildDim(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_RampTintAndFinish.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RampTintAndFinish.inc.c"
 
 static void func_801F014C();
 static void BMagic_NueStompJumpChildDrawShadow(void);
@@ -283,7 +284,8 @@ MATCH void Effect_StartPlaying_801EFA84(void) {
 }
 
 /* func_801EFAB8 */
-#include "overlays/bmagic/shared/BMagic_DispatchEffectModeAt1.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DispatchEffectModeAt1.inc.c"
 
 /* func_801EFAFC */
 MATCH void BMagic_NueStompJumpChildRun(void) {
@@ -378,7 +380,8 @@ MATCH void BMagic_NueStompJumpChildReturn(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_PrimeTintOnScriptReady.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_PrimeTintOnScriptReady.inc.c"
 
 /* func_801EFFCC */
 MATCH void BMagic_NueStompJumpChildDim(void) {

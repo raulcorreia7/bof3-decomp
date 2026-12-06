@@ -1,7 +1,7 @@
 /* magic086: one source file; the bytes show no boundary inside this image. */
 #include "magic086_03.h"
 
-#include "overlays/bmagic/shared/Effect_DispatchMode.h"
+#include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
 /* func_801EEC94 */
 MATCH static void BMagic_BarrierStart(void) {
@@ -50,7 +50,8 @@ MATCH static void BMagic_BarrierTint(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_BrightenPalette.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
 /* func_801EEFF0 */
 MATCH static void BMagic_BarrierWaitRings(void) {
@@ -77,12 +78,12 @@ MATCH static void BMagic_BarrierFade(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF278 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_BarrierDiscDraw(void);
@@ -190,7 +191,8 @@ MATCH void BMagic_BarrierRingHold(void) {
     BMAGIC_STEP_TIMER(timer, 1, 22);
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownTickerAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownTickerAndStep.inc.c"
 
 /* func_801EF8EC */
 MATCH void BMagic_BarrierRingShrink(void) {
@@ -301,7 +303,8 @@ MATCH static void BMagic_BarrierSparkRun(void) {
     BMAGIC_DISPATCH_AND_DRAW(D_801F0384, BMagic_BarrierSparkDraw);
 }
 
-#include "overlays/bmagic/shared/Effect_NextStepOnLastTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_NextStepOnLastTick.inc.c"
 
 /* func_801F0100 */
 MATCH void BMagic_BarrierSparkWait(void) {

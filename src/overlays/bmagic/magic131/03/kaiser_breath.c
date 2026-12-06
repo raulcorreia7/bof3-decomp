@@ -499,9 +499,10 @@ MATCH void BMagic_KaiserBreathUpdateFlash(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_ClearTimerNextStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_ClearTimerNextStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.h"
+#include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.inc.c"
 
 /* func_801F01F8 */
 MATCH void BMagic_KaiserBreathFlashHold(void) {
@@ -516,7 +517,7 @@ MATCH void BMagic_KaiserBreathFlashHold(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
-#include "overlays/bmagic/shared/Effect_DrawFullScreenQuad.h"
+#include "overlays/bmagic/shared/Effect_DrawFullScreenQuad.inc.c"
 
 /* func_801F030C */
 MATCH static void BMagic_KaiserBreathDrawFlash(void) {
@@ -575,7 +576,8 @@ MATCH static void BMagic_KaiserBreathRingsEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* Draws the effect as 8 rings of 16 textured quads around the party member. */
 /* func_801F06B4 */

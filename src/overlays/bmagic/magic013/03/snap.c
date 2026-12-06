@@ -48,7 +48,8 @@ MATCH void BMagic_SnapStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_Pause.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_Pause.inc.c"
 
 /* func_801EEEA0 */
 MATCH void BMagic_SnapBuff(void) {
@@ -107,7 +108,8 @@ MATCH void BMagic_SnapWaveStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpWorkByteAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpWorkByteAndStep.inc.c"
 
 /* func_801EF1F0 */
 MATCH void BMagic_SnapWaveBurst(void) {
@@ -351,7 +353,7 @@ MATCH static void BMagic_SnapSparkDraw(void) {
 }
 
 /* func_801F0358 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 StepHandlers4 g_BMagicSnapStepHandlers = {{BMagic_SnapStart, Effect_Pause, BMagic_SnapBuff, Effect_StartOnZeroTick}};

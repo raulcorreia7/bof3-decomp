@@ -1,7 +1,7 @@
 /* magic104: one source file; the bytes show no boundary inside this image. */
 #include "magic104_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC14.h"
+#include "overlays/bmagic/shared/func_801EEC14.inc.c"
 
 /* func_801EEC80 */
 MATCH static void BMagic_SiroccoStart(void) {

@@ -1,9 +1,9 @@
 /* magic020: one source file; the bytes show no boundary inside this image. */
 #include "magic020_03.h"
 
-#include "overlays/bmagic/shared/Effect_DispatchMode.h"
+#include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
+#include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
 
 static void func_801EFD88(void);
 static void BMagic_DisembowelSlashStart(void);
@@ -100,12 +100,12 @@ MATCH static void BMagic_DisembowelEnd(void) {
     }
 }
 
-#include "shared/Effect_StartPlaying.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_StartPlaying.inc.c"
 
-#include "shared/Effect_PlayOnce.h"
+#include "shared/Effect_PlayOnce.inc.c"
 
 /* func_801EF398 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF3DC */

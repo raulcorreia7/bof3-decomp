@@ -1,7 +1,7 @@
 /* magic110: one source file; the bytes show no boundary inside this image. */
 #include "magic110_03.h"
 
-#include "overlays/bmagic/shared/Effect_DispatchMode.h"
+#include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
 static void BMagic_RagnarokDrawScreenTint(void);
 static void BMagic_RagnarokDrawSpark(void);
@@ -117,7 +117,8 @@ MATCH static void BMagic_RagnarokFadeOut(void) {
     }
 }
 
-#include "shared/Effect_StartPlaying.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_StartPlaying.inc.c"
 
 /* Covers the screen with two semi-transparent quads in one flat shade of timer times 15; the shade from byte 0x09 is stored first and overwritten. */
 /* func_801EF148 */
@@ -158,7 +159,8 @@ MATCH static void BMagic_RagnarokSpriteChild(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownTimerStep.inc.c"
 
 /* func_801EF528 */
 MATCH void BMagic_RagnarokSpriteInit(void) {
@@ -268,12 +270,12 @@ MATCH void BMagic_RagnarokRingGrow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StepWhileTickUnderThree.h"
-
 /* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StepWhileTickUnderThree.inc.c"
+
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EFA48 */
 MATCH static void BMagic_RagnarokDrawDisc(void) {
@@ -302,7 +304,8 @@ MATCH static void BMagic_RagnarokDrawDisc(void) {
     }
 }
 
-#include "overlays/bmagic/shared/BMagic_DarkRingQuads.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DarkRingQuads.inc.c"
 
 /* func_801EFC98 */
 MATCH void BMagic_DrawDarkRing(void) {

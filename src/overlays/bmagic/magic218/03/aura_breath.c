@@ -38,10 +38,10 @@ MATCH static void func_801EEC5C(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEE18 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEE5C */
@@ -118,7 +118,8 @@ MATCH static void BMagic_AuraBreathDomeFade(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF250 */
 MATCH static void BMagic_AuraBreathDomeDraw(void) {

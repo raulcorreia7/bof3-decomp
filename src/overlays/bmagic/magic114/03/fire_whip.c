@@ -119,7 +119,8 @@ MATCH static void BMagic_FireWhipCountdown(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.inc.c"
 
 /* func_801EF128 */
 MATCH static void BMagic_FireWhipDrawRing(void) {

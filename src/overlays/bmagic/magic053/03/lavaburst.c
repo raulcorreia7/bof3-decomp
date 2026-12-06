@@ -59,12 +59,12 @@ MATCH void BMagic_LavaburstStart(void) {
     g_GfxPalettePending                             = 1;
 }
 
-#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.inc.c"
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EF064 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF0A8 */
@@ -226,6 +226,7 @@ MATCH void BMagic_LavaburstChildEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActiveActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActiveActorMatrix.inc.c"
 
 StepHandlers3 g_BMagicLavaburstStepHandlers = {{BMagic_LavaburstStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};

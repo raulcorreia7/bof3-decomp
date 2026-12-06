@@ -2,8 +2,7 @@
 #include "magic064_03.h"
 
 /* func_801EEC7C */
-
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 static void BMagic_WeretigerRebuildMap(void);
 static void BMagic_WeretigerDrawSprite(u32 sprite, s32 blend, s32 color);
@@ -599,7 +598,8 @@ MATCH void BMagic_DispatchEffectStep(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers, step, g_Self);
 }
 
-#include "overlays/bmagic/shared/Effect_ClearTimerNextStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_ClearTimerNextStep.inc.c"
 
 /* func_801F0DD8 */
 MATCH void BMagic_WeretigerDimDown(void) {

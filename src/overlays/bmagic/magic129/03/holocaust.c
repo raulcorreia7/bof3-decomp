@@ -47,12 +47,12 @@ MATCH void BMagic_HolocaustStart(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.inc.c"
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEF80 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEFC4 */
@@ -103,7 +103,8 @@ MATCH void BMagic_HolocaustBeamAim(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpTimerByTwoAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpTimerByTwoAndStep.inc.c"
 
 /* func_801EF3DC */
 MATCH void BMagic_HolocaustBeamSpawnSparks(void) {
@@ -392,11 +393,10 @@ MATCH static void BMagic_HolocaustSparkDraw(void) {
 }
 
 /* func_801F0500 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801F0564 */
-
-#include "overlays/bmagic/shared/Actor_Clear.h"
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 StepHandlers3 g_BMagicHolocaustStepHandlers = {{BMagic_HolocaustStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};

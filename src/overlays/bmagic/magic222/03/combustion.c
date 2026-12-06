@@ -2,7 +2,7 @@
 #include "magic222_03.h"
 #include "sys/scene.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
 MATCH static void BMagic_CombustionInit(void) {
@@ -43,12 +43,12 @@ MATCH static void BMagic_CombustionInit(void) {
     g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW][0]   = g_AreaPaletteArena[AREA_PALETTE_BMAGIC_ROW][0];
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerQueueEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownTimerQueueEffect.inc.c"
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEEE0 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEF24 */
@@ -147,7 +147,8 @@ MATCH void BMagic_CombustionActorSpawnWave(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StartTint.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartTint.inc.c"
 
 /* func_801EF4F0 */
 MATCH void BMagic_CombustionActorFade(void) {
@@ -204,7 +205,7 @@ MATCH void BMagic_CombustionShadowGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF87C */
 MATCH static void BMagic_CombustionDrawShadow(void) {
@@ -233,7 +234,8 @@ MATCH static void BMagic_CombustionDrawShadow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/BMagic_DarkRingQuads.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DarkRingQuads.inc.c"
 
 /* func_801EFACC */
 MATCH void BMagic_DrawDarkRing(void) {

@@ -126,7 +126,8 @@ MATCH static void func_800C1C18(void) {
     }
 }
 
-#include "shared/Effect_StartPlaying.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_StartPlaying.inc.c"
 
 MATCH void func_800C1D30(void) {
     Callback handlers[1];

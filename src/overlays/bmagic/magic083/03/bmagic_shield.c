@@ -91,7 +91,8 @@ MATCH static void BMagic_ShieldGemUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), step, g_Self);
 }
 
-#include "overlays/bmagic/shared/Effect_LaunchFromRing.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_LaunchFromRing.inc.c"
 
 static void BMagic_SetXFixed(s32 radius);
 static void BMagic_ShieldDrawGem(void);

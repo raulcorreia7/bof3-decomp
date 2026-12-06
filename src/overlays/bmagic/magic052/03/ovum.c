@@ -5,7 +5,7 @@ void BMagic_OvumChildUpdate(void);
 
 void BMagic_OvumChildUpdate(void);
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC7C */
 MATCH static void BMagic_OvumStart(void) {

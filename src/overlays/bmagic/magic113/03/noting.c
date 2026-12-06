@@ -148,9 +148,10 @@ MATCH void BMagic_NotingWait(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF4F0 */
 MATCH static void BMagic_NotingDrawShadow(void) {
@@ -443,7 +444,8 @@ MATCH void BMagic_NotingActorUpdate(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownTimerStep.inc.c"
 
 /* func_801F08B4 */
 MATCH void BMagic_NotingActorPlace(void) {

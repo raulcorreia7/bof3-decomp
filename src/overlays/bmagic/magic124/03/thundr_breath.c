@@ -55,7 +55,8 @@ MATCH void BMagic_ThundrBreathStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.inc.c"
 
 /* func_801EEFF0 */
 MATCH void BMagic_ThundrBreathWaitBolts(void) {
@@ -70,7 +71,8 @@ MATCH void BMagic_ThundrBreathWaitBolts(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EF0B0 */
 MATCH static void BMagic_ThundrBreathDrawOrb(void) {
@@ -432,11 +434,10 @@ MATCH static void BMagic_ThundrBreathThunderSparkDrawRing(void) {
 }
 
 /* func_801F0828 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801F088C */
-
-#include "overlays/bmagic/shared/Actor_Clear.h"
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 StepHandlers4 g_BMagicThundrBreathStepHandlers = {{BMagic_ThundrBreathStart, Effect_RequestTargetOnTimerZero, BMagic_ThundrBreathWaitBolts, Effect_MarkDamagedOnZeroTick}};

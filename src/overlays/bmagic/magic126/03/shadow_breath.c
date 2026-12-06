@@ -63,10 +63,10 @@ MATCH static void BMagic_ShadowBreathInit(void) {
     g_GfxPalettePending = 1;
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEED0 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEF14 */
@@ -81,7 +81,8 @@ MATCH static void BMagic_ShadowBreathGlowUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CopyBattlerCoords.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CopyBattlerCoords.inc.c"
 
 /* func_801EF00C */
 MATCH void BMagic_ShadowBreathGlowGrow(void) {
@@ -92,12 +93,12 @@ MATCH void BMagic_ShadowBreathGlowGrow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
-
 /* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.inc.c"
+
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* The glow ring scratch: the inner and outer radius and the inner-edge colour, then the quad corners (g_ScratchPadVectors). */
 #define GLOW_RING_INNER g_ScratchPad.cells.halves[0]
@@ -246,7 +247,8 @@ MATCH void BMagic_ShadowBreathPillarStart(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpTimersAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpTimersAndStep.inc.c"
 
 /* func_801EFC94 */
 MATCH void BMagic_ShadowBreathPillarRise(void) {
@@ -398,7 +400,8 @@ MATCH void BMagic_ShadowBreathOrbBurst(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_TickOnTimerNegative.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickOnTimerNegative.inc.c"
 
 /* func_801F06AC */
 MATCH static void BMagic_ShadowBreathDrawOrb(void) {
@@ -560,8 +563,8 @@ MATCH static void BMagic_DrawMote(void) {
 }
 
 /* func_801F1110 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801F116C */
 MATCH static void BMagic_ShadowBreathMoteFree(void) {

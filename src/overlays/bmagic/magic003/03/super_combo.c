@@ -422,7 +422,8 @@ MATCH void BMagic_SuperComboHitImagePlay(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
 
 /* func_801EFD4C */
 MATCH void BMagic_SuperComboStrikeSpawn(void) {
@@ -608,12 +609,11 @@ MATCH void BMagic_SuperComboDrawBox(s32 box_index) {
 }
 
 /* func_801F09C4 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801F0A28 */
-
-#include "overlays/bmagic/shared/Actor_Clear.h"
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 StepHandlers5 g_BMagicSuperComboStrikeStepHandlers = {
     {BMagic_SuperComboStrikeStart, BMagic_SuperComboStrikeJump, BMagic_SuperComboStrikeHit, BMagic_SuperComboStrikeReturn, BMagic_SuperComboStrikeEnd}};

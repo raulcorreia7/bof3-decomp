@@ -377,12 +377,11 @@ MATCH static void BMagic_TornadoMoteDraw(void) {
 }
 
 /* func_801F0490 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801F04F4 */
-
-#include "overlays/bmagic/shared/Actor_Clear.h"
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* Sets the effect height to the mean z of the unblocked battlers on the side opposite the active battler. */
 MATCH static void func_801F0544(void) {

@@ -57,20 +57,21 @@ MATCH void BMagic_WallOfFireFlameUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StartAtTarget.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartAtTarget.inc.c"
 
 /* func_801EF654 */
 MATCH void BMagic_WallOfFireFlameGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(4, 0x11);
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpAndMarkBattler.h"
+/* func_801EF818 */
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_FlameColumn.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountDownByTwoEndAtOne.h"
 
 /* func_801EF818 */
 
-#include "overlays/bmagic/shared/Effect_DrawFlameColumn.h"
 
 /* func_801EFF74 */
 MATCH void BMagic_WallOfFireGlowUpdate(void) {
@@ -96,16 +97,17 @@ MATCH void BMagic_WallOfFireGlowUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_AppearAtTarget.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_AppearAtTarget.inc.c"
 
 /* func_801F00A0 */
 MATCH void BMagic_WallOfFireGlowGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(2, 0x10);
 }
 
-#include "overlays/bmagic/shared/Effect_StepOnTickFlag.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickSteps.inc.c"
 
-#include "overlays/bmagic/shared/Effect_TickCounter.h"
 
 /* func_801F01D0 */
 MATCH static void BMagic_WallOfFireDrawGlow(void) {

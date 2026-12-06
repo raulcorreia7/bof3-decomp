@@ -63,7 +63,8 @@ MATCH void BMagic_TyphoonHit(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerNextStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownTimerNextStep.inc.c"
 
 /* func_801EEF20 */
 MATCH void BMagic_TyphoonWait(void) {
@@ -76,9 +77,10 @@ MATCH void BMagic_TyphoonWait(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF07C */
 MATCH static void BMagic_TyphoonDrawFan(void) {

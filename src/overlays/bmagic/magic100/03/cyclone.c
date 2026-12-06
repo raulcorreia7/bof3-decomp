@@ -1,7 +1,7 @@
 /* magic100: one source file; the bytes show no boundary inside this image. */
 #include "magic100_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
 MATCH static void BMagic_CycloneStart(void) {
@@ -48,10 +48,10 @@ MATCH static void BMagic_CycloneWait(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEE58 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void func_801EF434(void);

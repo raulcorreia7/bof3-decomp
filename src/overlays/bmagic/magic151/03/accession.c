@@ -1,7 +1,7 @@
 /* magic151: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic151_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 static void BMagic_AccessionMergeUpdate(void);
 static void BMagic_AccessionSoloUpdate(void);
@@ -418,7 +418,8 @@ MATCH void BMagic_AccessionDomeSpawnRays(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StepOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StepOnZeroTick.inc.c"
 
 /* func_801F00E8 */
 MATCH void BMagic_AccessionDomeDim(void) {
@@ -448,7 +449,8 @@ MATCH void BMagic_AccessionDomeEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801F026C */
 MATCH static void BMagic_AccessionDrawDome(void) {
@@ -706,9 +708,10 @@ MATCH void BMagic_AccessionBandGrow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_Wait.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_Wait.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountDownByTwoAndEnd.h"
+#include "overlays/bmagic/shared/Effect_CountDownByTwoAndEnd.inc.c"
 
 StepHandlers5 g_BMagicAccessionSoloStepHandlers = {{BMagic_AccessionCastStart, BMagic_AccessionCastWait, BMagic_AccessionSoloLoad, BMagic_AccessionSoloShow, BMagic_AccessionTransformEnd}};
 

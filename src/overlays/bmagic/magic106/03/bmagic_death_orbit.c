@@ -2,8 +2,7 @@
 #include "magic106_03.h"
 
 /* func_801EEFAC */
-
-#include "overlays/bmagic/shared/Effect_StartOrbit.h"
+#include "overlays/bmagic/shared/Effect_StartOrbit.inc.c"
 
 /* func_801EF16C */
 MATCH static void BMagic_DeathSparkConverge(void) {
@@ -26,8 +25,8 @@ MATCH static void BMagic_DeathSparkConverge(void) {
 }
 
 /* func_801EF29C */
-
-#include "overlays/bmagic/shared/Effect_StepOrbit.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StepOrbit.inc.c"
 
 static void BMagic_DeathSparkClear(void);
 
@@ -37,8 +36,8 @@ MATCH static void BMagic_DeathSparkRun(void) {
 }
 
 /* func_801EF52C */
-
-#include "overlays/bmagic/shared/Effect_SetOrbitModelMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetOrbitModelMatrix.inc.c"
 
 /* func_801EF5F4 */
 MATCH void BMagic_DeathDrawSpark(void) {

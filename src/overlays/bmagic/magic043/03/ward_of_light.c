@@ -128,10 +128,10 @@ MATCH void BMagic_WardOfLightFade(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EF360 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF3A4 */
@@ -265,7 +265,7 @@ MATCH static void BMagic_WardOfLightMoteDraw(void) {
 }
 
 /* func_801EFC24 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 StepHandlers5 g_BMagicWardOfLightStepHandlers = {{func_801EED30, func_801EEEF0, BMagic_WardOfLightBrighten, BMagic_WardOfLightFade, Effect_MarkDamagedOnZeroTick}};

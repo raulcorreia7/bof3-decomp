@@ -2,8 +2,7 @@
 #include "magic057_03.h"
 
 /* func_801EEC50 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 static void BMagic_BoneDanceShakeDown(void);
 static void BMagic_BoneDanceShakeUp(void);

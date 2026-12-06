@@ -3,7 +3,7 @@
 
 static void BMagic_NotingStart(void);
 
-#include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.h"
+#include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 
 /* func_801EED04 */
 MATCH static void BMagic_NotingStart(void) {
@@ -187,12 +187,11 @@ MATCH void BMagic_NotingSparkleEnd(void) {
 }
 
 /* func_801EF7EC */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801EF850 */
-
-#include "overlays/bmagic/shared/Actor_Clear.h"
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 Callback g_BMagicNotingTargetStepHandlers[4] = {BMagic_NotingTargetStart, BMagic_NotingTargetFadeUp, BMagic_NotingTargetFadeDown, Effect_TickOnZeroTick};
 Callback D_801EF8B4[3]                       = {BMagic_NotingSparkleDraw, BMagic_NotingSparklePlace, BMagic_NotingSparkleEnd};

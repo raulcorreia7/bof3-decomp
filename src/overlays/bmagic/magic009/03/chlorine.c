@@ -1,7 +1,7 @@
 /* magic009: one source file; the bytes show no boundary inside this image. */
 #include "magic009_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC28.h"
+#include "overlays/bmagic/shared/func_801EEC28.inc.c"
 
 /* func_801EEC98 */
 MATCH static void BMagic_ChlorineStart(void) {
@@ -83,9 +83,10 @@ MATCH static void BMagic_ChlorineRelease(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerNextStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownTimerNextStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_NextStepOnZeroTick.h"
+#include "overlays/bmagic/shared/Effect_NextStepOnZeroTick.inc.c"
 
 MATCH void func_801EF09C(void) {
     u16* battle_flags;
@@ -133,7 +134,8 @@ MATCH void BMagic_ChlorineCloudStart(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpTimersByTwoNextStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpTimersByTwoNextStep.inc.c"
 
 /* func_801EF340 */
 MATCH void Effect_CountDownTimer(void) {
@@ -174,7 +176,8 @@ MATCH void BMagic_ChlorineCopyTask(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetDuration.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
 /* func_801EF788 */
 MATCH void BMagic_ChlorineCopyPlay(void) {

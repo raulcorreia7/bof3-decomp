@@ -1,7 +1,7 @@
 /* magic150: one source file; the bytes show no boundary inside this image. */
 #include "magic150_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC20.h"
+#include "overlays/bmagic/shared/func_801EEC20.inc.c"
 
 static void BMagic_EyeBeamSparksSpawn(void);
 static u8   BMagic_EyeBeamSparksDraw(void);
@@ -91,7 +91,8 @@ MATCH void BMagic_EyeBeamShrink(void) {
     }
 }
 
-#include "shared/Effect_StartPlaying.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_StartPlaying.inc.c"
 
 /* func_801EF040 */
 MATCH static void BMagic_EyeBeamDrawRing(void) {

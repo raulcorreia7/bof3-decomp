@@ -2,10 +2,8 @@
 #include "magic226_03.h"
 
 /* func_801EF814 */
+#include "overlays/bmagic/shared/BMagic_DrawDiscs.inc.c"
 
-#include "overlays/bmagic/shared/Effect_DrawShadedDisc.h"
-
-#include "overlays/bmagic/shared/BMagic_DrawDarkRing.h"
 
 static void BMagic_MeteorStrikeDrawFragment(void);
 static void BMagic_MeteorStrikeDrawRing(void);
@@ -178,7 +176,8 @@ MATCH void BMagic_MeteorStrikeRingFade(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801F07D4 */
 MATCH static void BMagic_MeteorStrikeDrawRing(void) {
@@ -232,12 +231,11 @@ MATCH static void BMagic_MeteorStrikeDrawRing(void) {
 }
 
 /* func_801F0B8C */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801F0BF0 */
-
-#include "overlays/bmagic/shared/Actor_Clear.h"
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_MeteorStrikeUpdate};
 

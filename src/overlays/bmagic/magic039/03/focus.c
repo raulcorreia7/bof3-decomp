@@ -1,7 +1,7 @@
 /* magic039: one source file; the bytes show no boundary inside this image. */
 #include "magic039_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC94 */
 MATCH static void BMagic_FocusStart(void) {
@@ -45,9 +45,10 @@ MATCH static void BMagic_FocusStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-#include "overlays/bmagic/shared/Effect_NextStepOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_NextStepOnZeroTick.inc.c"
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEF3C */
 MATCH static s32 BMagic_FocusPickVariant(void) {
@@ -231,7 +232,8 @@ MATCH static void BMagic_FocusMoteDraw(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(POLY_G4));
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* Draw the magic039 flame as 64 shaded quads round the effect. */
 /* func_801EFAA4 */

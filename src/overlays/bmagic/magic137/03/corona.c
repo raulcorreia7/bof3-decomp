@@ -1,7 +1,7 @@
 /* magic137: one source file; the bytes show no boundary inside this image. */
 #include "magic137_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* Starts the spell's effects and prepares the palette. */
 /* func_801EEC7C */
@@ -252,7 +252,8 @@ MATCH static void BMagic_CoronaFlashDraw(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
 }
 
-#include "overlays/bmagic/shared/Effect_DispatchStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_DispatchStep.inc.c"
 
 /* func_801F001C */
 MATCH static void BMagic_CoronaEnemyStart(void) {

@@ -1,7 +1,7 @@
 /* magic096: one source file; the bytes show no boundary inside this image. */
 #include "magic096_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 static void BMagic_BlizzardTargetCenter(void);
 static void BMagic_DrawGlowRing(void);
@@ -48,10 +48,10 @@ MATCH static void BMagic_BlizzardHit(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEEA0 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEEE4 */
@@ -146,11 +146,12 @@ MATCH void BMagic_BlizzardShardGrow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownTickerAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownTickerAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerStep.h"
+#include "overlays/bmagic/shared/Effect_CountDownTimerStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountDownAndEnd.h"
+#include "overlays/bmagic/shared/Effect_CountDownAndEnd.inc.c"
 
 /* func_801EF43C */
 MATCH static void BMagic_BlizzardShardSetMatrix(void) {
@@ -227,7 +228,8 @@ MATCH static void BMagic_BlizzardShardDrawCrystal(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EFB3C */
 MATCH static void BMagic_BlizzardShardDrawFan(void) {

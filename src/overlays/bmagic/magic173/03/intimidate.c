@@ -46,10 +46,10 @@ MATCH static void BMagic_IntimidateInit(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEDF0 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEE34 */
@@ -191,8 +191,8 @@ MATCH static void BMagic_IntimidateStreakSlide(void) {
 }
 
 /* func_801EF484 */
-
-#include "overlays/bmagic/shared/Effect_EndTrail.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_EndTrail.inc.c"
 
 /* func_801EF4EC */
 MATCH static void BMagic_IntimidateDrawStreakNarrow(void) {
@@ -342,12 +342,12 @@ MATCH static void BMagic_IntimidateDrawStreakWide(void) {
 }
 
 /* func_801F02B0 */
-
-#include "overlays/bmagic/shared/Effect_RecordTrail.h"
+/* func_801F03A0 */
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_Trail.inc.c"
 
 /* func_801F03A0 */
 
-#include "overlays/bmagic/shared/Effect_ClearTrail.h"
 
 /* func_801F0488 */
 MATCH static void BMagic_IntimidateImpactUpdate(void) {

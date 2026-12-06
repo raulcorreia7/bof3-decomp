@@ -4,11 +4,11 @@
 static void func_801EED04(void);
 static void BMagic_CharmMoteDraw(void);
 
-#include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.h"
+#include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 
-#include "overlays/bmagic/shared/func_801EED04.h"
+#include "overlays/bmagic/shared/func_801EED04.inc.c"
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEEF0 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"

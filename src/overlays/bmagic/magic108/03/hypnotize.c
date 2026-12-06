@@ -28,7 +28,8 @@ MATCH static void func_801EEC5C(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.inc.c"
 
 /* func_801EED7C */
 MATCH static void BMagic_HypnotizeChild(void) {
@@ -101,7 +102,8 @@ MATCH static void BMagic_HypnotizeChildChime(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_AdvanceOnTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_AdvanceOnTick.inc.c"
 
 /* func_801EF0E0 */
 MATCH static void BMagic_HypnotizeChildHold(void) {

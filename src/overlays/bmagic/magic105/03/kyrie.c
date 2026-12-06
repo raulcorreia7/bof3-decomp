@@ -65,10 +65,10 @@ MATCH static void BMagic_KyrieStart(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEF78 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEFBC */
@@ -269,8 +269,8 @@ MATCH static void BMagic_KyrieMoteDrift(void) {
 }
 
 /* func_801EFC8C */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801EFCF0 */
 MATCH static void BMagic_KyrieMoteDraw(void) {

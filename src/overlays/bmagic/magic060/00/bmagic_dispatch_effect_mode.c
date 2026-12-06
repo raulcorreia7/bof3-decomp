@@ -14,7 +14,8 @@ MATCH static void BMagic_IdentifyDimUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_ClearTimerNextStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_ClearTimerNextStep.inc.c"
 
 /* func_801F0030 */
 MATCH static void BMagic_IdentifyDimIn(void) {

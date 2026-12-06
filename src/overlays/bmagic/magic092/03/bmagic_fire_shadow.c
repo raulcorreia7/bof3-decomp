@@ -57,20 +57,21 @@ MATCH void BMagic_FireblastFlameUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StartAtTarget.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartAtTarget.inc.c"
 
 /* func_801EF940 */
 MATCH void BMagic_FireblastFlameGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(4, 0x11);
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpAndMarkBattler.h"
+/* func_801EFB04 */
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_FlameColumn.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountDownByTwoEndAtOne.h"
 
 /* func_801EFB04 */
 
-#include "overlays/bmagic/shared/Effect_DrawFlameColumn.h"
 
 /* func_801F0260 */
 MATCH void BMagic_FireblastGlowUpdate(void) {
@@ -96,16 +97,17 @@ MATCH void BMagic_FireblastGlowUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_AppearAtTarget.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_AppearAtTarget.inc.c"
 
 /* func_801F038C */
 MATCH void BMagic_FireblastGlowGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(2, 0x10);
 }
 
-#include "overlays/bmagic/shared/Effect_StepOnTickFlag.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickSteps.inc.c"
 
-#include "overlays/bmagic/shared/Effect_TickCounter.h"
 
 /* Draws the glow fan at the effect point. */
 /* func_801F04BC */

@@ -64,10 +64,10 @@ MATCH static void BMagic_FlameBreathStart(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.inc.c"
 
 /* func_801EEE5C */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEEA0 */
@@ -146,11 +146,10 @@ MATCH static void BMagic_FlameBreathBeamWiden(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpTimerCallSelector.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpSteps.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountUpAndStepAt120.h"
 
-#include "overlays/bmagic/shared/Effect_CountUpAndEndAt136.h"
 
 /* func_801EF324 */
 MATCH static void BMagic_FlameBreathBeamDrawTextured(void) {

@@ -1,7 +1,7 @@
 /* magic066: one source file; the bytes show no boundary inside this image. */
 #include "magic066_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
 MATCH static void BMagic_TsunamiStart(void) {
@@ -58,10 +58,10 @@ MATCH static void BMagic_TsunamiRings(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.inc.c"
 
 /* func_801EEEBC */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEF00 */
@@ -230,7 +230,8 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, tpage);
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 static void BMagic_TsunamiRingsDraw(void);
 static void BMagic_TsunamiRingSetMatrix(void);

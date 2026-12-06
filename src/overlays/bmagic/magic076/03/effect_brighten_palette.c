@@ -1,7 +1,7 @@
 /* magic076: code that recurs in other battle magic overlays. */
 #include "magic076_03.h"
 
-#include "overlays/bmagic/shared/Effect_BrightenPalette.h"
+#include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
 /* func_801EF11C */
 MATCH void Effect_NextStep(void) {
@@ -18,7 +18,8 @@ MATCH void Effect_DarkenPalette(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* Whether the queued action is an ability other than Raise Dead (the spell or the skill). */
 /* func_801EF2E8 */
@@ -143,7 +144,8 @@ MATCH void BMagic_DispatchEffectModeAt6(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), mode, g_Self);
 }
 
-#include "overlays/bmagic/shared/Effect_DrawRings.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_DrawRings.inc.c"
 
 MATCH static void func_801EFA60(void) {
     s16* angle;
@@ -177,16 +179,14 @@ MATCH static void func_801EFA60(void) {
 }
 
 /* func_801EFC30 */
-
-#include "overlays/bmagic/shared/Effect_SpreadAlongAngleAndStep.h"
+/* func_801EFD60 */
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_RingSpread.inc.c"
 
 /* func_801EFD60 */
 
-#include "overlays/bmagic/shared/Effect_SpreadAlongAngleAndClear.h"
 
-#include "overlays/bmagic/shared/BMagic_DrawRingTriangles.h"
 
-#include "overlays/bmagic/shared/BMagic_DrawRingQuads.h"
 
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_RevivePillarUpdate};
 

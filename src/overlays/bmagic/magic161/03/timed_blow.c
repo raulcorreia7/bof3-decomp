@@ -1,7 +1,7 @@
 /* magic161: one source file; the bytes show no boundary inside this image. */
 #include "magic161_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC84 */
 MATCH static void BMagic_TimedBlowStart(void) {
@@ -51,7 +51,8 @@ MATCH static void BMagic_TimedBlowWait(void) {
     }
 }
 
-#include "shared/Effect_StartPlaying.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_StartPlaying.inc.c"
 
 MATCH s32 func_801EEF3C(void) {
     SYS_DISPATCH_BYTE(g_BMagicEffectModeHandlers, SELF(PartyMember)->header.mode);
@@ -68,7 +69,8 @@ MATCH void BMagic_TimedBlowCopyUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetDuration.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
 static void BMagic_TimedBlowDrawFlash(void);
 
@@ -101,7 +103,8 @@ MATCH void BMagic_TimedBlowCopyFlash(void) {
     Script_AnimStepOnce();
 }
 
-#include "overlays/bmagic/shared/Effect_LowerTickerStepOnReady.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_LowerTickerStepOnReady.inc.c"
 
 /* func_801EF1BC */
 MATCH void Effect_End(void) {

@@ -1,7 +1,7 @@
 /* magic082: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic082_03.h"
 
-#include "overlays/bmagic/shared/Effect_DispatchMode.h"
+#include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
 /* func_801EEC94 */
 MATCH static void BMagic_SteroidsStart(void) {
@@ -59,4 +59,4 @@ MATCH static void BMagic_SteroidsStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-#include "overlays/bmagic/shared/Effect_ReplacePaletteFade.h"
+#include "overlays/bmagic/shared/Effect_ReplacePaletteFade.inc.c"

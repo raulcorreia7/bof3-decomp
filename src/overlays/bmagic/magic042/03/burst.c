@@ -29,10 +29,10 @@ MATCH static void BMagic_BurstInit(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEDA4 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEDE8 */
@@ -122,7 +122,8 @@ MATCH void BMagic_BurstFlareEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_OffsetByTargetPose.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_OffsetByTargetPose.inc.c"
 
 /* func_801EF1B0 */
 MATCH static void BMagic_BurstFlareOffset(void) {
@@ -202,7 +203,8 @@ MATCH static void BMagic_BurstDrawSpokes(u8 start, u16 radius) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-#include "overlays/bmagic/shared/Effect_DrawGlowFan.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_DrawGlowFan.inc.c"
 
 /* func_801EF920 */
 MATCH static void BMagic_BurstDrawGlow(void) {

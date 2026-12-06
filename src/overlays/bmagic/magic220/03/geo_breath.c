@@ -1,7 +1,7 @@
 /* magic220: one source file; the bytes show no boundary inside this image. */
 #include "magic220_03.h"
 
-#include "overlays/bmagic/shared/Effect_RunSlots.h"
+#include "overlays/bmagic/shared/Effect_RunSlots.inc.c"
 
 /* Mode entry: clears the effect slots, moves the task to the scroll target, spawns effect 0x61 and brightens the palette rows. */
 /* func_801EED18 */
@@ -35,12 +35,12 @@ MATCH static void BMagic_GeoBreathStart(void) {
     g_GfxPalettePending                             = 1;
 }
 
-#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.inc.c"
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEF78 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEFBC */
@@ -196,7 +196,8 @@ MATCH void BMagic_GeoBreathChildSettle(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StepWhileTickUnderThree.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StepWhileTickUnderThree.inc.c"
 
 /* func_801EF8CC */
 MATCH void BMagic_GeoBreathChildEnd(void) {
@@ -212,7 +213,8 @@ MATCH void BMagic_GeoBreathChildEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActiveActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActiveActorMatrix.inc.c"
 
 /* func_801EF9F0 */
 MATCH static void BMagic_GeoBreathChildDrawGlow(void) {
@@ -241,7 +243,8 @@ MATCH static void BMagic_GeoBreathChildDrawGlow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/BMagic_DarkRingQuads.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_DarkRingQuads.inc.c"
 
 static void BMagic_GeoBreathRecordDraw(void);
 
@@ -319,7 +322,8 @@ MATCH void BMagic_GeoBreathRecordSpiralSlow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* Draw the magic220 glow as a textured diamond around the effect, its shade set by the timer. */
 /* func_801F0334 */
@@ -351,12 +355,11 @@ MATCH static void BMagic_GeoBreathRecordDraw(void) {
 }
 
 /* func_801F0628 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801F068C */
-
-#include "overlays/bmagic/shared/Actor_Clear.h"
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_GeoBreathChildUpdate};
 

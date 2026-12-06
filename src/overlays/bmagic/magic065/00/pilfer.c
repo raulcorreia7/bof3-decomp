@@ -1,7 +1,7 @@
 /* magic065: one source file; the bytes show no boundary inside this image. */
 #include "magic065_00.h"
 
-#include "overlays/bmagic/shared/func_801EEC24.h"
+#include "overlays/bmagic/shared/func_801EEC24.inc.c"
 
 /* Sets the steal task up from the effect battler, queues the stolen-item effect, then rolls the steal. */
 /* func_801EEC90 */
@@ -137,7 +137,8 @@ MATCH void BMagic_PilferCloneTask(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetDuration.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
 /* func_801EF328 */
 MATCH void BMagic_PilferCloneRun(void) {

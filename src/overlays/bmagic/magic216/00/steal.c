@@ -1,7 +1,7 @@
 /* magic216: one source file; the bytes show no boundary inside this image. */
 #include "magic216_00.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 MATCH static void func_801EEC70(void) {
     PartyMember* work;

@@ -4,7 +4,7 @@
 static void func_801EED04(void);
 static s32  BMagic_ShieldVariant(void);
 
-#include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.h"
+#include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 
 /* Clears the effect slot table, then spawns one effect on each selectable battler of the targeted side at its position. */
 /* func_801EED04 */
@@ -149,7 +149,8 @@ MATCH static void BMagic_ShieldBattlerGlow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_StepOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StepOnZeroTick.inc.c"
 
 /* func_801EF55C */
 MATCH static void BMagic_ShieldBattlerRestore(void) {
@@ -180,6 +181,6 @@ MATCH static void BMagic_ShieldBattlerRestore(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_TickOnZeroTick.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 Callback g_BMagicShieldBattlerStepHandlers[5] = {BMagic_ShieldBattlerStart, BMagic_ShieldBattlerGlow, Effect_StepOnZeroTick, BMagic_ShieldBattlerRestore, Effect_TickOnZeroTick};

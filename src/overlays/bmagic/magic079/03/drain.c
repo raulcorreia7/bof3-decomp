@@ -28,10 +28,10 @@ MATCH static void BMagic_DrainStart(void) {
     SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EED98 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_DrainOrbDraw(void);
@@ -198,7 +198,8 @@ MATCH void BMagic_DrainOrbBEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* Draws the effect's spiral. */
 /* func_801EF458 */

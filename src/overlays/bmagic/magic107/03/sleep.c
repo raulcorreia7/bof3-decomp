@@ -29,7 +29,8 @@ MATCH static void BMagic_SleepStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.inc.c"
 
 static void BMagic_SleepDrawStem(void);
 static void BMagic_SleepDrawDome(void);
@@ -71,7 +72,8 @@ MATCH static void BMagic_SleepChildGrow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_AdvanceOnTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_AdvanceOnTick.inc.c"
 
 /* func_801EEF5C */
 MATCH static void BMagic_SleepChildFade(void) {
@@ -237,7 +239,8 @@ MATCH static void BMagic_SleepDrawDome(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrixQuarterRoll.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrixQuarterRoll.inc.c"
 
 /* func_801EFAE0 */
 MATCH static void BMagic_SleepDrawTrail(void) {

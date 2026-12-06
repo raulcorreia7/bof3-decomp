@@ -1,7 +1,7 @@
 /* magic063: code that recurs in other battle magic overlays. */
 #include "magic063_03.h"
 
-#include "overlays/bmagic/shared/Effect_StartOrbit.h"
+#include "overlays/bmagic/shared/Effect_StartOrbit.inc.c"
 
 /* func_801EF5CC */
 MATCH static void BMagic_SuddenDeathBurstClose(void) {
@@ -24,16 +24,16 @@ MATCH static void BMagic_SuddenDeathBurstClose(void) {
 }
 
 /* func_801EF704 */
-
-#include "overlays/bmagic/shared/Effect_StepOrbit.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StepOrbit.inc.c"
 
 MATCH static void func_801EF880(void) {
     BMAGIC_ORBIT_BATTLER_AND_CLEAR(func_801F03B0);
 }
 
 /* func_801EF994 */
-
-#include "overlays/bmagic/shared/Effect_SetOrbitModelMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetOrbitModelMatrix.inc.c"
 
 /* Draws the four sparkle wedges round the orbiting effect. */
 /* func_801EFA5C */

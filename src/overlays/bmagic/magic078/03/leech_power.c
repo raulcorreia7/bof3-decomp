@@ -51,10 +51,10 @@ MATCH static void BMagic_LeechPowerStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.inc.c"
 
 /* func_801EEEE4 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEF28 */
@@ -441,7 +441,8 @@ MATCH static void BMagic_LeechPowerOrbDrawRings(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 Callback g_BMagicEffectModeHandlers[9] = {BMagic_LeechPowerShellTask, BMagic_LeechPowerOrbTask,      BMagic_LeechPowerShellGrow, Effect_CountDownAndStep,  BMagic_LeechPowerShellAim,
                                           BMagic_LeechPowerSignal,    BMagic_LeechPowerShellWaitOrb, BMagic_LeechPowerRamp,      BMagic_LeechPowerShellEnd};

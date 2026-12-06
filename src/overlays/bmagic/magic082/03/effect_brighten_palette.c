@@ -1,7 +1,7 @@
 /* magic082: code that recurs in other battle magic overlays. */
 #include "magic082_03.h"
 
-#include "overlays/bmagic/shared/Effect_BrightenPalette.h"
+#include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
 /* func_801EF0C4 */
 MATCH static void Effect_NextStep(void) {
@@ -90,10 +90,10 @@ MATCH s32 BMagic_SteroidsPickVariant(void) {
     return result;
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF56C */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_SteroidsRingDrawBand(void);
@@ -113,9 +113,8 @@ MATCH static void BMagic_SteroidsRingUpdate(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_StepWhileTickUnderThree.h"
+#include "overlays/bmagic/shared/Effect_StepWhileTickUnderThree.inc.c"
 
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* Draw the magic082 disc as a fan of sixteen shaded triangles, grey at the centre and tinted at the rim by the colour row the effect picks, both scaled by the effect timer byte. */
@@ -214,7 +213,7 @@ MATCH static void BMagic_DispatchEffectStepAt5(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_CountDownAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_LaunchFromRing.h"
+#include "overlays/bmagic/shared/Effect_LaunchFromRing.inc.c"
 
 MATCH static void func_801EFEF4(void) {
     s32          timer;

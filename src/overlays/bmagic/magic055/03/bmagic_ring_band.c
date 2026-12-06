@@ -3,19 +3,15 @@
 
 static void BMagic_RingBandDraw(void);
 
-#include "overlays/bmagic/shared/BMagic_RingBandUpdate.h"
+/* func_801EEFFC */
+#include "overlays/bmagic/shared/BMagic_RingBand.inc.c"
 
 /* func_801EEFFC */
 
-#include "overlays/bmagic/shared/BMagic_RingBandWait.h"
 
-#include "overlays/bmagic/shared/BMagic_RingBandShrink.h"
 
-#include "overlays/bmagic/shared/BMagic_RingBandEnd.h"
 
-#include "overlays/bmagic/shared/func_801EF1B8.h"
 
-#include "overlays/bmagic/shared/BMagic_RingBandDraw.h"
 
 /* func_801EF240 */
 MATCH static void BMagic_RingBandDraw(void) {
@@ -31,4 +27,4 @@ MATCH static void BMagic_RingBandDraw(void) {
     BMAGIC_DRAW_RING_BAND(TPAGE_ABR_SUB);
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"

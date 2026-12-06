@@ -1,7 +1,7 @@
 /* magic138: one source file; the bytes show no boundary inside this image. */
 #include "magic138_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 MATCH static void func_801EEC88(void) {
     PartyMember* work;
@@ -215,7 +215,8 @@ MATCH void func_801EF6A4(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickDownAndClear.inc.c"
 
 StepHandlers3 g_BMagicMainCannonShellStepHandlers = {{BMagic_MainCannonShellAim, BMagic_MainCannonShellFly, Effect_End}};
 StepHandlers3 g_BMagicMainCannonBlastStepHandlers = {{BMagic_MainCannonBlastStart, func_801EF6A4, Effect_TickDownAndClear}};

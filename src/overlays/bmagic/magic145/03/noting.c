@@ -1,7 +1,7 @@
 /* magic145: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic145_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
 MATCH static void BMagic_NotingStart(void) {
@@ -35,12 +35,12 @@ MATCH static void BMagic_NotingStart(void) {
     Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
 }
 
-#include "overlays/bmagic/shared/Effect_NextStepOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_NextStepOnZeroTick.inc.c"
 
-#include "shared/Effect_PlayOnce.h"
+#include "shared/Effect_PlayOnce.inc.c"
 
 /* func_801EEE2C */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEE70 */
@@ -76,7 +76,8 @@ MATCH static void BMagic_NotingQuadPlace(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpTimersByTwoNextStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpTimersByTwoNextStep.inc.c"
 
 /* func_801EF0A0 */
 MATCH static void Effect_CountDownTimer(void) {

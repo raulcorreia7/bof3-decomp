@@ -130,10 +130,11 @@ MATCH void func_801EF080(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickDownAndClear.inc.c"
 
 /* func_801EF36C */
-#include "overlays/bmagic/shared/BMagic_DispatchEffectModeAt1.h"
+#include "overlays/bmagic/shared/BMagic_DispatchEffectModeAt1.inc.c"
 
 MATCH static void func_801EF3B0(void) {
     StepHandlers3 handlers;
@@ -197,7 +198,8 @@ MATCH static void func_801EF61C(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 MATCH static void func_801EF74C(void) {
     POLY_G4* prim;
@@ -293,11 +295,10 @@ MATCH static s32 func_801EFDD4(void* battler) {
 }
 
 /* func_801EFE38 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801EFE9C */
-
-#include "overlays/bmagic/shared/Actor_Clear.h"
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 Callback g_BMagicEffectModeHandlers[2] = {func_801EEF74, func_801EF3B0};

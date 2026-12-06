@@ -1,7 +1,7 @@
 /* magic132: one source file; the bytes show no boundary inside this image. */
 #include "magic132_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC18.h"
+#include "overlays/bmagic/shared/func_801EEC18.inc.c"
 
 /* func_801EEC88 */
 MATCH static void BMagic_DoomBreathStart(void) {
@@ -56,7 +56,8 @@ MATCH static void BMagic_DoomBreathFade(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.inc.c"
 
 /* func_801EF0A4 */
 MATCH static void BMagic_DoomBreathEnd(void) {

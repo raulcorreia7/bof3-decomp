@@ -46,7 +46,8 @@ MATCH void BMagic_JoltBoltUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownAndPickRandom.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownAndPickRandom.inc.c"
 
 /* func_801EF1A4 */
 MATCH void BMagic_JoltBoltRise(void) {
@@ -71,6 +72,7 @@ MATCH void BMagic_JoltBoltRise(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_ReleaseTarget.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_ReleaseTarget.inc.c"
 
 Callback g_BMagicEffectModeHandlers[5] = {BMagic_JoltBoltUpdate, Effect_CountDownAndPickRandom, BMagic_JoltBoltRise, Effect_ReleaseTarget, Effect_CountDownByTwoAndEnd};

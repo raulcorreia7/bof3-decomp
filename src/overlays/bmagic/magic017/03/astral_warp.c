@@ -1,9 +1,9 @@
 /* magic017: one source file; the bytes show no boundary inside this image. */
 #include "magic017_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
+#include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
 
 /* func_801EEC98 */
 MATCH static void BMagic_AstralWarpStart(void) {
@@ -38,7 +38,8 @@ MATCH static void BMagic_AstralWarpStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-#include "overlays/bmagic/shared/Effect_ReleaseActiveBattlerOnTickerZero.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_ReleaseActiveBattlerOnTickerZero.inc.c"
 
 /* func_801EEFD8 */
 MATCH static void BMagic_AstralWarpEnd(void) {

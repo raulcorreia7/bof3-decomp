@@ -41,10 +41,10 @@ MATCH static void BMagic_DivineBreathStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEEC0 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEF04 */
@@ -95,10 +95,10 @@ MATCH void Effect_Rise(void) {
 }
 
 /* func_801EF148 */
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RiseUntilTimerZero.inc.c"
 
-#include "overlays/bmagic/shared/Effect_RiseUntilTimerZero.h"
-
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF258 */
 MATCH static void BMagic_DivineBreathBeamDrawDisc(void) {
@@ -385,12 +385,11 @@ MATCH static void BMagic_DivineBreathMoteDrawRing(void) {
 }
 
 /* func_801F0524 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* func_801F0588 */
-
-#include "overlays/bmagic/shared/Actor_Clear.h"
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 Callback g_BMagicEffectModeHandlers[5] = {BMagic_DivineBreathBeamUpdate, BMagic_DivineBreathBeamWallRun, BMagic_DivineBreathBeamPlace, Effect_Rise, Effect_RiseUntilTimerZero};
 Callback D_801F05EC[6] = {BMagic_DivineBreathBurstWait, BMagic_DivineBreathBurstShrink, func_801EFAB0, BMagic_DivineBreathMoteUpdate, BMagic_DivineBreathMoteLaunch, BMagic_DivineBreathMoteOrbit};

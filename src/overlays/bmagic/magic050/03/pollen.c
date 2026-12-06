@@ -2,8 +2,7 @@
 #include "magic050_03.h"
 
 /* func_801EEC10 */
-
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
 MATCH static void BMagic_PollenStart(void) {
@@ -70,10 +69,10 @@ MATCH static void BMagic_PollenSounds(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEF08 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_PollenMoteDrawSparks(void);
@@ -114,7 +113,8 @@ MATCH static void BMagic_PollenMoteStart(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpTimerByTwoAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpTimerByTwoAndStep.inc.c"
 
 MATCH static void func_801EF138(void) {
     PartyMember* work;

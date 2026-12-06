@@ -1,7 +1,7 @@
 /* magic103: one source file; the bytes show no boundary inside this image. */
 #include "magic103_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
 MATCH static void BMagic_SimoonInit(void) {
@@ -40,12 +40,12 @@ MATCH static void BMagic_SimoonInit(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_Hit.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_Hit.inc.c"
 
-#include "shared/Effect_StartPlaying.h"
+#include "shared/Effect_StartPlaying.inc.c"
 
 /* func_801EEEC8 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_SimoonDrawDome(void);
@@ -99,7 +99,8 @@ MATCH void BMagic_SimoonDomeEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* Draws an eight-band textured dome: band 24 down to 17 is a ring of 32 semi-transparent GT4 quads between the radii and heights that rcos and rsin of the band give for the scratch radius word 0, each quad placed in its area cell. */
 /* func_801EF1D8 */
@@ -353,9 +354,9 @@ MATCH void BMagic_SimoonShadowGrow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpAndStepAt30.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TimerSteps.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerCapped.h"
 
 /* func_801F04E0 */
 MATCH static void BMagic_SimoonDrawShadow(void) {

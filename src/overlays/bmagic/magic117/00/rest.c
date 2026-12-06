@@ -1,7 +1,7 @@
 /* magic117: one source file; the bytes show no boundary inside this image. */
 #include "magic117_00.h"
 
-#include "overlays/bmagic/shared/func_801EEC24.h"
+#include "overlays/bmagic/shared/func_801EEC24.inc.c"
 
 /* func_801EEC90 */
 MATCH static void BMagic_RestTintSet(void) {
@@ -42,7 +42,8 @@ MATCH static void BMagic_RestDim(void) {
     }
 }
 
-#include "shared/Effect_PlayOnce.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_PlayOnce.inc.c"
 
 /* func_801EF000 */
 MATCH void BMagic_RestTaskB(void) {
@@ -52,7 +53,8 @@ MATCH void BMagic_RestTaskB(void) {
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
-#include "overlays/bmagic/shared/Effect_StartPaletteFade.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_StartPaletteFade.inc.c"
 
 MATCH void func_801EF0F8(void) {
     g_PaletteFades[SELF(PartyMember)->param.timer].offset.r--;

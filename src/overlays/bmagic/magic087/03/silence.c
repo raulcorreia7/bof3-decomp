@@ -6,7 +6,7 @@ static void BMagic_SilenceDrawColumn(s32 phase);
 static void func_801EFF50(void);
 static void BMagic_SilenceDrawTriangle(void);
 
-#include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.h"
+#include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 
 /* Clears the effect slot table and spawns one effect 0x27 at each selectable battler, the enemies (raised by the enemy type's height) when the target selector holds 0x40 and the party otherwise, each starting 8 frames after the one before by slot. */
 /* func_801EED04 */
@@ -54,10 +54,10 @@ MATCH static void BMagic_SilenceStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EF0A8 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF0EC */
@@ -419,8 +419,8 @@ MATCH static void BMagic_SilenceDrawTriangle(void) {
 }
 
 /* func_801F04A4 */
-
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 Callback g_BMagicSilenceOrbitStepHandlers[4] = {BMagic_SilenceOrbitStart, BMagic_SilenceOrbitSpin, BMagic_SilenceOrbitWait, BMagic_SilenceOrbitEnd};
 Callback D_801F0540[2]                       = {BMagic_SilenceRiseStart, func_801EFE90};

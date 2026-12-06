@@ -8,7 +8,8 @@ MATCH void BMagic_ChargeUpdate(void) {
     SYS_DISPATCH_TASK(table.steps, mode, g_Self);
 }
 
-#include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
 
 /* func_801EED0C */
 MATCH static void BMagic_ChargeInit(void) {
@@ -52,16 +53,18 @@ MATCH static void BMagic_ChargeInit(void) {
     Battle_SetCellPaletteStp(SELF(PartyMember));
 }
 
-#include "overlays/bmagic/shared/Effect_RestorePaletteAndReleaseActive.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RestorePaletteAndReleaseActive.inc.c"
 
 /* func_801EF150 */
 MATCH static void BMagic_ChargeEnd(void) {
     EFFECT_RESTORE_PALETTE_AND_RELEASE_ACTIVE();
 }
 
-#include "shared/Effect_StartPlaying.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_StartPlaying.inc.c"
 
-#include "shared/Effect_PlayOnce.h"
+#include "shared/Effect_PlayOnce.inc.c"
 
 /* func_801EF248 */
 MATCH void BMagic_RestTaskB(void) {
@@ -370,7 +373,8 @@ MATCH static void BMagic_ChargeTrailReturn(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickDownAndClear.inc.c"
 
 static void BMagic_PushGroundMatrix(void);
 static void BMagic_PushTargetMatrix(void);
@@ -558,7 +562,8 @@ MATCH static void BMagic_FlyingKickImageRejoin_801F0A94(void) {
     EFFECT_APPEAR_AT_BATTLER();
 }
 
-#include "overlays/bmagic/shared/Effect_RampTintAndFinish.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RampTintAndFinish.inc.c"
 
 /* func_801F0B8C */
 MATCH static void BMagic_ChargeImageFade(void) {

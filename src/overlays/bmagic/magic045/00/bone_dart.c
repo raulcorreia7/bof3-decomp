@@ -148,7 +148,8 @@ MATCH static void BMagic_BoneDartShaftBounce(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickDownAndClear.inc.c"
 
 /* func_801EF40C */
 MATCH static void BMagic_BoneDartShadowUpdate(void) {

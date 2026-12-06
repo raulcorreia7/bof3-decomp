@@ -1,6 +1,7 @@
 /* magic073: code that recurs in other battle magic overlays. */
 #include "magic073_03.h"
-#include "overlays/bmagic/shared/Effect_LaunchSparkleBurst.h"
+
+#include "overlays/bmagic/shared/Effect_LaunchSparkleBurst.inc.c"
 
 /* func_801EF06C */
 MATCH void BMagic_VitalizeActorStart(void) {
@@ -13,21 +14,18 @@ MATCH void BMagic_VitalizeActorStart(void) {
     EFFECT_LAUNCH_SPARKLE_BURST();
 }
 
-#include "overlays/bmagic/shared/Effect_ReplaceSlotPaletteFade.h"
-
-#include "overlays/bmagic/shared/Effect_FadePaletteIn.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_PaletteFadeIn.inc.c"
 
 /* func_801EF4E4 */
-
-#include "overlays/bmagic/shared/Effect_NextStepUnderTickLimit.h"
+#include "overlays/bmagic/shared/Effect_NextStepUnderTickLimit.inc.c"
 
 /* func_801EF52C */
-
-#include "overlays/bmagic/shared/Effect_FadePoisonedBattlerPalette.h"
+/* func_801EF6B8 */
+#include "overlays/bmagic/shared/Effect_PoisonFade.inc.c"
 
 /* func_801EF6B8 */
 
-#include "overlays/bmagic/shared/Effect_EndRecovery.h"
 
 static void Effect_SparkleDrawDisc(void);
 static void Effect_SparkleDrawRays(u16 angle, u16 radius);
@@ -55,7 +53,8 @@ MATCH static void BMagic_VitalizeSparkleUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SparkleLaunch.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SparkleLaunch.inc.c"
 
 /* func_801EFA64 */
 MATCH void BMagic_VitalizeSparkleSway(void) {
@@ -74,11 +73,10 @@ MATCH void BMagic_VitalizeSparkleSwayEnd(void) {
     BMAGIC_SWAY_EFFECT_WORK(D_801F21F0, BMagic_VitalizeEffectClear)
 }
 
-#include "overlays/bmagic/shared/Effect_SparkleDrawRays.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SparkleDraw.inc.c"
 
-#include "overlays/bmagic/shared/Effect_SparkleDrawWedges.h"
 
-#include "overlays/bmagic/shared/Effect_SparkleDrawDisc.h"
 
 StepHandlers6 g_BMagicVitalizeRunStepHandlers = {
     {BMagic_VitalizeActorStart, Effect_ReplaceSlotPaletteFade, Effect_FadePaletteIn, Effect_NextStepUnderTickLimit, Effect_FadePoisonedBattlerPalette, Effect_EndRecovery}};

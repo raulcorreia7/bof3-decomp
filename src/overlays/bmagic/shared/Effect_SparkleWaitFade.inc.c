@@ -1,3 +1,8 @@
+/* Task mode 3: once fewer than EFFECT_SPARKLE_FEW_LEFT sparkles are alive, reloads the timer with 8 and advances header.mode. */
+MATCH static void Effect_SparkleWait(void) {
+    BMagic_AdvanceEffectStep(EFFECT_SPARKLE_FEW_LEFT);
+}
+
 /* Darkens the palette fade row indexed by the effect timer (work byte 0x0A) by one on each colour channel. */
 /* func_801EF1A0 (magic162), func_801EF1A0 (magic168) */
 MATCH static void Effect_FadePaletteOut(void) {

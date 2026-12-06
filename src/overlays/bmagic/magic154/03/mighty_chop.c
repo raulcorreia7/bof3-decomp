@@ -1,9 +1,9 @@
 /* magic154: one source file; the bytes show no boundary inside this image. */
 #include "magic154_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC24.h"
+#include "overlays/bmagic/shared/func_801EEC24.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
+#include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
 
 /* func_801EEC90 */
 MATCH static void BMagic_MightyChopStart(void) {
@@ -75,10 +75,10 @@ MATCH static void BMagic_MightyChopEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EF0C0 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF104 */
@@ -172,7 +172,8 @@ MATCH void BMagic_MightyChopCopyUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetDuration.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
 /* func_801EF58C */
 MATCH void BMagic_MightyChopCopyPlay(void) {

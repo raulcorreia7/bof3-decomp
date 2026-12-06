@@ -30,10 +30,10 @@ MATCH static void BMagic_MindSwordStart(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEE04 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEE48 */
@@ -406,7 +406,8 @@ MATCH void BMagic_MindSwordFlashGrow(void) {
     BMAGIC_STEP_TIMER(arg.count, 4, 16);
 }
 
-#include "overlays/bmagic/shared/Effect_NextStepOnLastTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_NextStepOnLastTick.inc.c"
 
 MATCH void Effect_TickOnTimerZero_801F0684(void) {
     PartyMember* work;
@@ -414,7 +415,8 @@ MATCH void Effect_TickOnTimerZero_801F0684(void) {
     BMAGIC_TICK_ON_TIMER_ZERO(EFFECT_TIMER_TICK);
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801F0790 */
 MATCH static void BMagic_MindSwordFlashDraw(void) {

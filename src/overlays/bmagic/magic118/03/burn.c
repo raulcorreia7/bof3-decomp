@@ -67,11 +67,12 @@ MATCH void BMagic_ApplyBurnDamage(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_NextStepOnWorkLastTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_NextStepOnWorkLastTick.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerNextStep.h"
+#include "overlays/bmagic/shared/Effect_CountDownTimerNextStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEF6C */
 MATCH static void BMagic_UpdateBurnSprites(void) {
@@ -187,7 +188,8 @@ MATCH static void BMagic_DrawBurnSprites(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* The dark ring scratch. */
 #define DARK_RING_INNER g_ScratchPad.cells.halves[1]

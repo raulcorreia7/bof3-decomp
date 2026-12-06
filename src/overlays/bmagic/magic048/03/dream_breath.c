@@ -1,7 +1,7 @@
 /* magic048: one source file; the bytes show no boundary inside this image. */
 #include "magic048_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
 MATCH static void BMagic_DreamBreathStart(void) {
@@ -28,12 +28,12 @@ MATCH static void BMagic_DreamBreathStart(void) {
     } while (i < 12);
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerQueueEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountDownTimerQueueEffect.inc.c"
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEE70 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_DreamBreathMotePushMatrix(void);

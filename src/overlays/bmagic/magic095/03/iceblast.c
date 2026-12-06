@@ -126,7 +126,8 @@ MATCH static void BMagic_IceblastEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* Draws a six-row ring of semi-transparent gouraud line quads around the effect, eight steps per turn. */
 /* func_801EF1FC */

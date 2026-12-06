@@ -1,7 +1,7 @@
 /* magic115: one source file; the bytes show no boundary inside this image. */
 #include "magic115_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC14.h"
+#include "overlays/bmagic/shared/func_801EEC14.inc.c"
 
 /* func_801EEC80 */
 MATCH static void BMagic_RemedyStart(void) {
@@ -56,10 +56,10 @@ MATCH static void func_801EEEB0(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EF054 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF098 */
@@ -158,7 +158,8 @@ MATCH static void BMagic_RemedyOrbitFade(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TickDownAndClear.inc.c"
 
 /* func_801EF5F8 */
 MATCH static void BMagic_RemedyMoteUpdate(void) {

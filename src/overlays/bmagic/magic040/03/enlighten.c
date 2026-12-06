@@ -6,7 +6,7 @@ void BMagic_EnlightenRingStart(void);
 
 void BMagic_EnlightenRingStart(void);
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC80 */
 MATCH static void BMagic_EnlightenStart(void) {
@@ -105,9 +105,10 @@ MATCH void BMagic_EnlightenRaysPlace(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpTimersAndStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CountUpTimersAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountUpAndStepAt32.h"
+#include "overlays/bmagic/shared/Effect_CountUpAndStepAt32.inc.c"
 
 /* func_801EF1D0 */
 MATCH void Effect_CountDownTimer(void) {
@@ -152,7 +153,8 @@ MATCH static void BMagic_EnlightenRingShrink(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_OffsetByTargetPose.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_OffsetByTargetPose.inc.c"
 
 /* func_801EF430 */
 MATCH static void BMagic_EnlightenAnchorToActor(void* task) {
@@ -188,7 +190,8 @@ MATCH static void BMagic_EnlightenRaysDrawLines(u8 start, u16 radius) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-#include "overlays/bmagic/shared/Effect_DrawGlowFan.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_DrawGlowFan.inc.c"
 
 /* func_801EF7FC */
 MATCH static void BMagic_EnlightenRaysDrawDisc(void) {

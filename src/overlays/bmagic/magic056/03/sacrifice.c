@@ -1,7 +1,7 @@
 /* magic056: one source file; the bytes show no boundary inside this image. */
 #include "magic056_03.h"
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* Starts the effect: centres the camera, queues a copy of the acting battler as effect 0x55 in mode 3, sets STP on colours 1 to 15 of the first two palettes of work row 26 and clears their colour 0, then fills bytes 0x24, 0x27 and 0x28 of the effect from the effect battler and marks the battler busy. */
 /* func_801EEC94 */
@@ -81,10 +81,10 @@ MATCH static s32 BMagic_SacrificeEnd(void) {
     }
 }
 
-#include "shared/Effect_StartPlaying.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_StartPlaying.inc.c"
 
 /* func_801EF1B0 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_SacrificeDrawDome(void);
@@ -95,7 +95,8 @@ MATCH void BMagic_SacrificeDomeUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicSacrificeDomeStepHandlers, BMagic_SacrificeDrawDome);
 }
 
-#include "overlays/bmagic/shared/Effect_CopyBattlerCoords.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CopyBattlerCoords.inc.c"
 
 /* func_801EF2DC */
 MATCH void BMagic_SacrificeDomeExpand(void) {
@@ -126,7 +127,8 @@ MATCH void BMagic_SacrificeDomeEnd(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF4C0 */
 MATCH static void BMagic_SacrificeDrawDome(void) {
@@ -219,9 +221,9 @@ MATCH void BMagic_SacrificeShadowGrow(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountUpAndStepAt30.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_TimerSteps.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountDownTimerCapped.h"
 
 /* Draws the shadow disc of sixteen subtractive triangles behind the battlers round the effect point. */
 /* func_801EFC74 */
@@ -272,7 +274,8 @@ MATCH void BMagic_SacrificeCloneStart(void) {
     SELF(PartyMember)->header.step++;
 }
 
-#include "overlays/bmagic/shared/Effect_PrimeTintOnScriptReady.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_PrimeTintOnScriptReady.inc.c"
 
 /* func_801F00C8 */
 MATCH void BMagic_SacrificeCloneHide(void) {

@@ -42,9 +42,10 @@ MATCH void func_801EEF6C(void) {
     }
 }
 
-#include "shared/Effect_StartPlaying.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_StartPlaying.inc.c"
 
-#include "shared/Effect_PlayOnce.h"
+#include "shared/Effect_PlayOnce.inc.c"
 
 /* func_801EF058 */
 MATCH void BMagic_SkillStrikeGlowUpdate(void) {
@@ -134,7 +135,8 @@ MATCH static void BMagic_SkillStrikeDashInit(void) {
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
 }
 
-#include "overlays/bmagic/shared/Effect_RestorePaletteAndReleaseActive.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_RestorePaletteAndReleaseActive.inc.c"
 
 /* func_801EF6AC */
 MATCH static void BMagic_SkillStrikeDashEnd(void) {
@@ -198,7 +200,8 @@ MATCH void BMagic_SkillStrikeThreeBlowsUpdate(void) {
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
-#include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
 
 static u32  BMagic_SkillStrikeFollowUp(void);
 static void Effect_DrawScreenFade(void);
@@ -554,7 +557,8 @@ MATCH static void BMagic_SkillStrikeEffectEnd(void) {
     Effect_Reset();
 }
 
-#include "overlays/bmagic/shared/Effect_DrawScreenFade.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_DrawScreenFade.inc.c"
 
 /* func_801F0DA8 */
 MATCH void BMagic_SkillStrikeDashRun(void) {
@@ -666,7 +670,8 @@ MATCH void BMagic_SkillStrikeTwoBlowsUpdate(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetDuration.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
 /* func_801F1384 */
 MATCH static void BMagic_SkillStrikeTwoBlowsStrike(void) {

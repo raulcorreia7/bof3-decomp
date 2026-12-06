@@ -3,8 +3,7 @@
 #include "menu/clock.h"
 
 /* func_801EEF68 */
-
-#include "overlays/bmagic/shared/Effect_BrightenPalette.h"
+#include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
 /* func_801EF078 */
 MATCH static void Effect_NextStep(void) {
@@ -74,10 +73,10 @@ MATCH void BMagic_CelerityAddStat(s32 stat) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF4C4 */
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 static void BMagic_CelerityAuraDrawSpokes();
@@ -97,9 +96,8 @@ MATCH void BMagic_CelerityAuraUpdate(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_StepWhileTickUnderThree.h"
+#include "overlays/bmagic/shared/Effect_StepWhileTickUnderThree.inc.c"
 
-/* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
 /* func_801EF678 */
@@ -186,7 +184,7 @@ MATCH void BMagic_DispatchEffectStepAt5(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_CountDownAndStep.inc.c"
 
-#include "overlays/bmagic/shared/Effect_LaunchFromRing.h"
+#include "overlays/bmagic/shared/Effect_LaunchFromRing.inc.c"
 
 MATCH void func_801EFD80(void) {
     s32          timer;
