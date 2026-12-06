@@ -1,22 +1,21 @@
 sha1: fc2b012d32f27163b2eaa0825d966778162590cc
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x14, .data, pilfer]
-      - [0x24, c, pilfer]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x908
-    vram: 0x801EF508
+    start: 0x14
+    vram: 0x801EEC14
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
+      - [0x14, .rodata, pilfer]
+      - [0x24, c, pilfer]
       - [0x908, bin, pilfer_data]
       - [0x910, bin, g_BMagicEffectModeHandlers]
   - [0x914]
