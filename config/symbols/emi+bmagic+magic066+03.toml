@@ -13,7 +13,7 @@ BMagic_TsunamiStart = { addr = 0x801EEC70, type = "func", source = "Tsunami effe
 BMagic_TsunamiRings = { addr = 0x801EEDB8, type = "func", source = "Tsunami effect routine: rings. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_PlayOnIdleTick = { addr = 0x801EEE5C, type = "func", source = "When the effect ticker (byte 0x0B) is 0xFF marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic066 (Tsunami)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEEBC, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic066." }
-BMagic_TsunamiWaveRun = { addr = 0x801EEF00, type = "func", source = "Tsunami effect routine: wave run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_TsunamiWaveUpdate = { addr = 0x801EEF00, type = "func", source = "Tsunami effect routine: wave run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TsunamiWaveStart = { addr = 0x801EEF78, type = "func", source = "Tsunami effect routine: wave start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TsunamiWaveRise = { addr = 0x801EEFF8, type = "func", source = "Lifts the wave by 0xC000 on y a frame until the counter ends in magic066 (Tsunami)." }
 BMagic_TsunamiWaveGrow = { addr = 0x801EF04C, type = "func", source = "Tsunami effect routine: wave grow. Role read from the body, with the port's routine at the same address as evidence." }
@@ -29,4 +29,4 @@ BMagic_TsunamiRingsDraw = { addr = 0x801EF984, type = "func", source = "Draws th
 BMagic_TsunamiRingDrawQuads = { addr = 0x801EFCC8, type = "func", source = "Tsunami effect routine: ring draw quads. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TsunamiRingSetMatrix = { addr = 0x801EFFB0, type = "func", source = "Pushes the ring's rotation and position as the GTE matrix in magic066 (Tsunami)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0064, source = "Handlers of magic066 (Tsunami), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
-g_BMagicTsunamiWaveStepHandlers = { addr = 0x801F006C, source = "table BMagic_TsunamiWaveRun dispatches by its mode, step or sub-step index" }
+g_BMagicTsunamiWaveStepHandlers = { addr = 0x801F006C, source = "table BMagic_TsunamiWaveUpdate dispatches by its mode, step or sub-step index" }

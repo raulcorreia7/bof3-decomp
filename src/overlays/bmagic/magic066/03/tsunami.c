@@ -65,7 +65,7 @@ MATCH static void BMagic_TsunamiRings(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEF00 */
-MATCH static void BMagic_TsunamiWaveRun(void) {
+MATCH static void BMagic_TsunamiWaveUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicTsunamiWaveStepHandlers, SELF(PartyMember)->header.step);
     if (BATTLE_ACTIVE_WORK->param.timer != 0xFF) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_TsunamiWaveDraw);
@@ -376,5 +376,5 @@ MATCH static void BMagic_TsunamiRingSetMatrix(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-Callback g_BMagicEffectModeHandlers[2]      = {BMagic_TsunamiWaveRun, BMagic_DispatchEffectStepAt7};
+Callback g_BMagicEffectModeHandlers[2]      = {BMagic_TsunamiWaveUpdate, BMagic_DispatchEffectStepAt7};
 Callback g_BMagicTsunamiWaveStepHandlers[5] = {BMagic_TsunamiWaveStart, BMagic_TsunamiWaveRise, BMagic_TsunamiWaveGrow, BMagic_TsunamiWaveShrink, BMagic_TsunamiWaveEnd};

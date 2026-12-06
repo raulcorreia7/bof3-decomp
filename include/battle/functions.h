@@ -105,7 +105,7 @@ void Battle_EnemyEnterStep1(void);
 void Battle_EnemyRunDamage(void);
 void Battle_EnemyRunRecoil(void);
 void Battle_EnemyRunCast(void);
-void Battle_EnemyRunAction(void);
+void Battle_EnemyUpdateAction(void);
 void Battle_EnemyRunEscapeStep(void);
 void func_801E5288(void);
 void Battle_EnemyDoNothing(void);

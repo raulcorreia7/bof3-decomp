@@ -367,7 +367,7 @@ Battle_EnemyRunCast = { addr = 0x801E4AE8, type = "func", source = "dispatches t
 Battle_EnemyStartCast = { addr = 0x801E4B2C, type = "func", source = "EMI ready, ability command: voice line and cast setup" }
 Battle_EnemyPlayCastSE = { addr = 0x801E4C7C, type = "func", source = "countdown then the enemy sound effect" }
 Battle_EnemyAdvanceMode = { addr = 0x801E4D34, type = "func", source = "after the animation mode + 1 step 0" }
-Battle_EnemyRunAction = { addr = 0x801E4D8C, type = "func", source = "dispatches the mode 8 table by header.step, then resets on effect" }
+Battle_EnemyUpdateAction = { addr = 0x801E4D8C, type = "func", source = "dispatches the mode 8 table by header.step, then resets on effect" }
 Battle_EnemyWaitAnimNextStep = { addr = 0x801E4DD8, type = "func", source = "anim wait then step + 1" }
 Battle_EnemyPayCommandAP = { addr = 0x801E4E10, type = "func", source = "an ability command spends unk_E8 AP and the command is cleared" }
 Battle_EnemyResetWhenEffectPlaying = { addr = 0x801E4F34, type = "func", source = "effect-playing flag set: Battle_ResetEnemyTurn" }
@@ -539,7 +539,7 @@ g_BattleEnemyRecoilStepHandlers = { addr = 0x801EB430, source = "phase table ind
 g_BattleEnemyDefeatStepHandlers = { addr = 0x801EB444, source = "phase table indexed by unk_03 in Battle_EnemyRunDefeat" }
 g_BattleEnemyHPChangeStepHandlers = { addr = 0x801EB454, source = "phase table indexed by unk_03 in Battle_EnemyRunHPChange" }
 g_BattleEnemyCastStepHandlers = { addr = 0x801EB460, source = "step table indexed by header.step in Battle_EnemyRunCast" }
-g_BattleEnemyActionStepHandlers = { addr = 0x801EB46C, source = "step table indexed by header.step in Battle_EnemyRunAction" }
+g_BattleEnemyActionStepHandlers = { addr = 0x801EB46C, source = "step table indexed by header.step in Battle_EnemyUpdateAction" }
 g_BattleEnemyEscapeStepHandlers = { addr = 0x801EB478, source = "step table indexed by header.step in Battle_EnemyRunEscapeStep" }
 s_BattleBattlerStepIds = { addr = 0x801EB494, source = "Step ids of the battlers." }
 g_BattleActorTurn = { addr = 0x801EB4D8, source = "the acting party battler's BattleTurn, set with g_BattleMessageSlot in Battle_NextCommandMember (emi/battle/battle/03 owns the cell); the target pickers write command.target, command.type and command.id, Battle_StartDefend sets the defending damage flag" }

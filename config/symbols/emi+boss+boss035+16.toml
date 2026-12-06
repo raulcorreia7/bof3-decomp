@@ -39,6 +39,6 @@ Battle_EnemyModeStartAction = { addr = 0x801E3980, type = "func", source = "requ
 Battle_EnemyRunStrike = { addr = 0x801E3A00, type = "func", source = "dispatches the mode 5 table by header.step" }
 Battle_EnemyRunHit = { addr = 0x801E3B68, type = "func", source = "dispatches the mode 6 table by header.step" }
 Battle_EnemyRunCast = { addr = 0x801E4AE8, type = "func", source = "dispatches the mode 7 table by header.step" }
-Battle_EnemyRunAction = { addr = 0x801E4D8C, type = "func", source = "dispatches the mode 8 table by header.step, then resets on effect" }
+Battle_EnemyUpdateAction = { addr = 0x801E4D8C, type = "func", source = "dispatches the mode 8 table by header.step, then resets on effect" }
 Battle_EnemyRunEscapeStep = { addr = 0x801E4F64, type = "func", source = "dispatches the mode 9 table by header.step" }
 Battle_EnemyDoNothing = { addr = 0x801E52E8, type = "func", source = "empty; slot 10 of the enemy mode table" }

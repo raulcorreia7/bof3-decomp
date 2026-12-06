@@ -85,7 +85,7 @@ static void BMagic_TempestFlashDraw(void);
 static void BMagic_TempestGustDraw(void);
 
 /* func_801EF050 */
-MATCH void BMagic_TempestFlashRun(void) {
+MATCH void BMagic_TempestFlashUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, step, g_Self);
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_TempestFlashDraw();
@@ -127,7 +127,7 @@ MATCH static void BMagic_TempestFlashDraw(void) {
 }
 
 /* func_801EF3C0 */
-MATCH static void BMagic_TempestGustRun(void) {
+MATCH static void BMagic_TempestGustUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicTempestGustModeHandlers, mode, g_Self);
 }
 
@@ -239,4 +239,4 @@ MATCH static void BMagic_TempestGustDraw(void) {
 
 #include "overlays/bmagic/shared/Actor_Clear.h"
 
-Callback g_BMagicEffectModeHandlers[5] = {BMagic_TempestFlashRun, Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
+Callback g_BMagicEffectModeHandlers[5] = {BMagic_TempestFlashUpdate, Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};

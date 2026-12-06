@@ -48,7 +48,7 @@ MATCH static void BMagic_VenomStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEF18 */
-MATCH static void BMagic_VenomSpriteRun(void) {
+MATCH static void BMagic_VenomSpriteUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     g_BMagicVenomSpriteStepHandlers[SELF(PartyMember)->header.step]();
     if ((SELF(PartyMember)->header.flags & ACTOR_FLAG_IN_USE) && (SELF(PartyMember)->header.step != 0)) {
@@ -121,7 +121,7 @@ MATCH void func_801EF1E0(void) {
 }
 
 /* func_801EF284 */
-MATCH static void BMagic_VenomRingRun(void) {
+MATCH static void BMagic_VenomRingUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicVenomRingStepHandlers, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {

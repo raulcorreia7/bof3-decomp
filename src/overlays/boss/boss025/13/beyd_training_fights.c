@@ -603,21 +603,21 @@ u16 g_BossBeydEnemyActions[4] = {0x0600, 0x0600, 0x0601, 0x0601};
 u16 D_800C3194[4] = {0x0602, 0x0602, 0x0603, 0x0603};
 
 Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript, Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle,       Battle_EnemyModeStartAction, Battle_EnemyRunStrike,
-                                   Boss_RunStep,         Battle_EnemyRunCast,   Battle_EnemyRunAction,     Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+                                   Boss_RunStep,         Battle_EnemyRunCast,   Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyRunDamage, Battle_EnemyEnterStep1, Battle_EnemyRunRecoil, Boss_StartDeath, Battle_EnemyRunHPChange};
 
 Callback g_BossBeydEnemyScriptModeHandlers[3] = {Boss_BeydForceAttack, Boss_DoNothing, Boss_BeydShowActorEntry};
 
 Callback g_BossModeEnemy2Handlers[12] = {Boss_InitEnemyScriptEnemy2, Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle,       Battle_EnemyModeStartAction, Battle_EnemyRunStrike,
-                                         Boss_RunStepEnemy2,         Battle_EnemyRunCast,   Battle_EnemyRunAction,     Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+                                         Boss_RunStepEnemy2,         Battle_EnemyRunCast,   Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 Callback g_BossEnemy2StepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyRunDamage, Battle_EnemyEnterStep1, Battle_EnemyRunRecoil, Boss_StartDeathEnemy2, Battle_EnemyRunHPChange};
 
 Callback g_BossEnemyScriptEnemy2ModeHandlers[3] = {Boss_BeydSelectTarget, Boss_DoNothing_800C1D78, Boss_DoNothing_800C1D80};
 
-Callback g_BossEnemy3ModeHandlers[12] = {Boss_InitEnemyScriptEnemy3, Battle_EnemyDoNothing, Boss_BeydPickEnemyScript, Battle_EnemyRunIdle,   Battle_EnemyModeStartAction,
-                                         Boss_RunStepEnemy3,         Boss_RunStep4,         Battle_EnemyRunCast,      Battle_EnemyRunAction, Battle_EnemyRunEscapeStep,
+Callback g_BossEnemy3ModeHandlers[12] = {Boss_InitEnemyScriptEnemy3, Battle_EnemyDoNothing, Boss_BeydPickEnemyScript, Battle_EnemyRunIdle,      Battle_EnemyModeStartAction,
+                                         Boss_RunStepEnemy3,         Boss_RunStep4,         Battle_EnemyRunCast,      Battle_EnemyUpdateAction, Battle_EnemyRunEscapeStep,
                                          Battle_EnemyDoNothing,      func_801E5288};
 
 Callback g_BossEnemy3StepHandlers[2] = {Boss_BeydWaitThenPlaySound, Boss_BeydApplyHit};

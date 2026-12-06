@@ -1117,7 +1117,7 @@ MATCH void Battle_EnemyAdvanceMode(void) {
 }
 
 /* func_801E4D8C */
-MATCH void Battle_EnemyRunAction(void) {
+MATCH void Battle_EnemyUpdateAction(void) {
     g_BattleEnemyActionStepHandlers[SELF(PartyMember)->header.step]();
     Battle_EnemyResetWhenEffectPlaying();
 }

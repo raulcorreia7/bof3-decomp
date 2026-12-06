@@ -19,7 +19,7 @@ static inline BattleWorkImage* BMagic_MemberImage(PartyMember* member) {
 extern StepHandlers4 g_BMagicWeretigerChildStepHandlers;
 /* D_801EEC50 */
 extern StepHandlers3 g_BMagicWeretigerCopyStepHandlers;
-/* The five step handlers of BMagic_WeretigerBurstRun, copied to the stack and run by header.step. */
+/* The five step handlers of BMagic_WeretigerBurstUpdate, copied to the stack and run by header.step. */
 extern StepHandlers5 D_801EEC5C;
 /* D_801EEC70 */
 extern StepHandlers3 g_BMagicWeretigerImageStepHandlers;
@@ -33,7 +33,7 @@ extern Vec2U16 D_801F13A4[];
 /* The record D_801F28B4 points at: a ring of line segments that spreads from its centre. */
 typedef struct Magic064Ring {
     u8    active;      /* +0x00 nonzero while the ring is live */
-    u8    mode;        /* +0x01 the handler BMagic_WeretigerStreakRun runs */
+    u8    mode;        /* +0x01 the handler BMagic_WeretigerStreakUpdate runs */
     s16   angle;       /* +0x02 the angle of the first segment */
     s32   x;           /* +0x04 the centre */
     s32   y;           /* +0x08 */
@@ -53,7 +53,7 @@ ASSERT_OFFSET(Magic064Ring, inner_speed, 0x14);
 ASSERT_OFFSET(Magic064Ring, outer_speed, 0x18);
 ASSERT_SIZE(Magic064Ring, 0x1C);
 
-/* The 0xC0 rings; BMagic_WeretigerBurstRun runs each live one through D_801F28B4. */
+/* The 0xC0 rings; BMagic_WeretigerBurstUpdate runs each live one through D_801F28B4. */
 #define MAGIC064_RING_COUNT 0xC0
 
 extern u16 D_80149336;
@@ -76,9 +76,9 @@ void BMagic_WeretigerReturn(void);
 void BMagic_WeretigerWaitPose(void);
 void BMagic_WeretigerWaitScript(void);
 void BMagic_DispatchEffectStep(void);
-void BMagic_WeretigerBurstRun(void);
-void BMagic_WeretigerCopyRun(void);
-void BMagic_WeretigerImageRun(void);
+void BMagic_WeretigerBurstUpdate(void);
+void BMagic_WeretigerCopyUpdate(void);
+void BMagic_WeretigerImageUpdate(void);
 void BMagic_WeretigerBurstEnd(void);
 void BMagic_WeretigerBurstGrow(void);
 void BMagic_WeretigerBurstSpawn(void);

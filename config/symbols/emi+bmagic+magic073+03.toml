@@ -24,7 +24,7 @@ Effect_NextStepUnderTickLimit = { addr = 0x801EF4E4, type = "func", source = "Wh
 Effect_FadePoisonedBattlerPalette = { addr = 0x801EF52C, type = "func", source = "Counts the palette fade offsets of the poisoned battler down and, when byte 0x09 reaches zero, updates the battler and advances the step." }
 Effect_EndRecovery = { addr = 0x801EF6B8, type = "func", source = "Finishes the Vitalize effect on selected battlers once its ticker reaches zero." }
 BMagic_DispatchEffectModeAt1 = { addr = 0x801EF724, type = "func", source = "Runs the handler that byte 0x01 of D_801F21F0 selects from g_BMagicEffectModeHandlers, starting at entry 1." }
-BMagic_VitalizeSparkleRun = { addr = 0x801EF768, type = "func", source = "Runs the sparkle's step handler, then draws its disc and rays in magic073 (Vitalize)." }
+BMagic_VitalizeSparkleUpdate = { addr = 0x801EF768, type = "func", source = "Runs the sparkle's step handler, then draws its disc and rays in magic073 (Vitalize)." }
 Effect_SparkleLaunch = { addr = 0x801EF864, type = "func", source = "Counts the launch delay (byte 0x05) down; at zero places the sparkle at the battler's screen point plus a random launch offset, picks its drift (byte 0x08), sway phase (+0x0C), rise (byte 0x07), resets the delay to 16 and advances header.step (byte 0x02)." }
 BMagic_VitalizeSparkleSway = { addr = 0x801EFA64, type = "func", source = "Advances the sparkle's sway phase and moves it by the sway wave in magic073 (Vitalize)." }
 BMagic_VitalizeSparkleSwayEnd = { addr = 0x801EFB14, type = "func", source = "Sways the sparkle until the timer ends, then clears the effect in magic073 (Vitalize)." }

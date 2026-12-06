@@ -13,7 +13,7 @@ BMagic_WarShoutStart = { addr = 0x801EEC70, type = "func", source = "WarShout ef
 BMagic_WarShoutRally = { addr = 0x801EEE14, type = "func", source = "WarShout effect routine: rally. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartOnZeroTick = { addr = 0x801EF084, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic038 (War Shout)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF0D0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic038." }
-BMagic_WarShoutMoteRun = { addr = 0x801EF114, type = "func", source = "WarShout effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WarShoutMoteUpdate = { addr = 0x801EF114, type = "func", source = "WarShout effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WarShoutMoteAppear = { addr = 0x801EF1AC, type = "func", source = "WarShout effect routine: mote appear. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WarShoutMoteRise = { addr = 0x801EF3BC, type = "func", source = "WarShout effect routine: mote rise. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WarShoutMoteCircle = { addr = 0x801EF590, type = "func", source = "WarShout effect routine: mote circle. Role read from the body, with the port's routine at the same address as evidence." }
@@ -23,4 +23,4 @@ BMagic_DispatchEffectStepAt11 = { addr = 0x801EF8B8, type = "func", source = "di
 Effect_QueueEntry = { addr = 0x801EF8FC, type = "func", source = "Writes a battle queue entry from bytes 0x04 and 0x03 (func_800AEEC8), sets the effect ticker (byte 0x0B) to 1 and advances header.step (byte 0x02) in magic038 (War Shout)." }
 Effect_TickOnZeroTick = { addr = 0x801EF954, type = "func", source = "When the effect ticker (byte 0x0B) is zero lowers the ticker of g_BattleEffectBattler and clears the effect in magic038 (War Shout)." }
 g_BMagicEffectModeHandlers = { addr = 0x801EF9A4, source = "Handlers of magic038 (War Shout), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
-g_BMagicWarShoutMoteHandlers = { addr = 0x801EF9A8, source = "table BMagic_WarShoutMoteRun dispatches by its mode, step or sub-step index" }
+g_BMagicWarShoutMoteHandlers = { addr = 0x801EF9A8, source = "table BMagic_WarShoutMoteUpdate dispatches by its mode, step or sub-step index" }

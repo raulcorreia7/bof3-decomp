@@ -96,7 +96,7 @@ MATCH static void BMagic_WarShoutRally(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF114 */
-MATCH static void BMagic_WarShoutMoteRun(void) {
+MATCH static void BMagic_WarShoutMoteUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicWarShoutMoteHandlers + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
