@@ -21,6 +21,6 @@ Callback g_PlCharFacingTurnSubStepHandlers[3]     = {func_801CF180, PlChar_Relea
 
 Callback g_PlCharRyuAdultRouteStepHandlers[3] = {PlChar_StartFacingTurn, PlChar_RunStepScriptRyuAdult, Actor_EndRoute};
 
-Callback g_PlCharWalkInteractModeHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingInteract, PlChar_AdvanceScript};
+Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingInteract, PlChar_AdvanceScript};
 Callback g_PlCharRouteModeHandlers[3]        = {PlChar_RunReiRouteMode, PlChar_RunPecoRouteMode, PlChar_RunRyuAdultRouteMode};
 Callback g_PlCharCharacterModeHandlers[3]    = {PlChar_ClearFieldMode, PlChar_RunPersonalActionMode, PlChar_RunWalkInteractMode};

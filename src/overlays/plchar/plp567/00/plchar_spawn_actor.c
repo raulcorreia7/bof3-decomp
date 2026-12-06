@@ -22,6 +22,6 @@ Callback g_PlCharFacingTurnSubStepHandlers[3]     = {PlChar_StartFacingTurn, PlC
 
 Callback g_PlCharRyuAdultRouteStepHandlers[3] = {PlChar_StartNearestFacingTurn, PlChar_RunStepScriptRyuAdult, Actor_EndRoute};
 
-Callback g_PlCharWalkInteractModeHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingInteract, PlChar_AdvanceScript};
+Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingInteract, PlChar_AdvanceScript};
 Callback g_PlCharRouteModeHandlers[3]        = {PlChar_RunMomoRouteMode, PlChar_RunPecoRouteMode, PlChar_RunRyuAdultRouteMode};
 Callback g_PlCharCharacterModeHandlers[3]    = {PlChar_RunLinkSlotMode, PlChar_RunPersonalActionMode, PlChar_RunWalkInteractMode};

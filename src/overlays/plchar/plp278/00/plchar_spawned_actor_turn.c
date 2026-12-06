@@ -5,7 +5,7 @@
 
 /* func_801CFA64 */
 MATCH void PlChar_RunSpawnedActorTurnMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeHandlers, step, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnStepHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_ClaimSpawnedSlotStep.h"
@@ -29,10 +29,10 @@ Callback g_PlCharGarrFieldTaskStepHandlers[2] = {PlChar_RunGarrFieldTask, PlChar
 
 Callback g_PlCharRyuAdultRouteStepHandlers[3] = {PlChar_StartFacingTurn, PlChar_RunStepScript, Actor_EndRoute};
 
-Callback g_PlCharWalkInteractModeHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingInteract, PlChar_AdvanceScript};
+Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingInteract, PlChar_AdvanceScript};
 
 Callback g_PlCharNinaAdultRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptNinaAdult, Actor_EndRoute};
 
-Callback g_PlCharSpawnedActorTurnModeHandlers[2] = {PlChar_StartSpawnedActorTurn, PlChar_ClearModeIfSlotFree};
+Callback g_PlCharSpawnedActorTurnStepHandlers[2] = {PlChar_StartSpawnedActorTurn, PlChar_ClearModeIfSlotFree};
 Callback g_PlCharRouteModeHandlers[3]            = {PlChar_RunGarrRouteMode, PlChar_RunRyuAdultRouteMode, PlChar_RunNinaAdultRouteMode};
 Callback g_PlCharCharacterModeHandlers[3]        = {PlChar_RunGarrFieldTaskMode, PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode};

@@ -27,9 +27,9 @@ PlChar_PollScriptRequest = { addr = 0x801CFA28, type = "func", source = "With op
 PlChar_RunCharacterRouteMode = { addr = 0x801CFAFC, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunRyuRouteMode, PlChar_RunNinaRouteMode, PlChar_RunMomoRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801CFB40, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode, PlChar_RunLinkSlotMode" }
 g_PlCharRyuRouteModeStepHandlers = { addr = 0x801CFB84, source = "table of PlChar_RunRyuRouteMode: the routine its step byte selects" }
-g_PlCharWalkInteractModeHandlers = { addr = 0x801CFB90, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
+g_PlCharWalkInteractStepHandlers = { addr = 0x801CFB90, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharNinaRouteStepHandlers = { addr = 0x801CFB9C, source = "table PlChar_RunNinaRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharSpawnedActorTurnModeHandlers = { addr = 0x801CFBA8, source = "table PlChar_RunSpawnedActorTurnMode dispatches by its mode, step or sub-step index" }
+g_PlCharSpawnedActorTurnStepHandlers = { addr = 0x801CFBA8, source = "table PlChar_RunSpawnedActorTurnMode dispatches by its mode, step or sub-step index" }
 g_PlCharMomoRouteStepHandlers = { addr = 0x801CFBB0, source = "table PlChar_RunMomoRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharLinkSlotStepHandlers = { addr = 0x801CFBBC, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801CFBC8, source = "table of PlChar_RunCharacterRouteMode" }

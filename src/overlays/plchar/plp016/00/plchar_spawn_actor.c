@@ -19,7 +19,7 @@ MATCH void PlChar_RunNinaRouteMode(void) {
 
 /* func_801CF338 */
 MATCH void PlChar_RunSpawnedActorTurnMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeHandlers, step, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnStepHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_ClaimSpawnedSlotStep.h"

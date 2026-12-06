@@ -23,7 +23,7 @@ MATCH void func_801CF554(void) {
 /* func_801CF5A8 */
 #include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
 
-Callback g_PlCharTeepoRouteModeHandlers[3] = {PlChar_StartTurnTeepo, PlChar_RunStepScriptTeepo, Actor_EndRoute};
+Callback g_PlCharTeepoRouteStepHandlers[3] = {PlChar_StartTurnTeepo, PlChar_RunStepScriptTeepo, Actor_EndRoute};
 
 Callback g_PlCharPersonalActionStepHandlers[2]    = {PlChar_RunPersonalActionSubMode, PlChar_RunFacingTurnSubMode};
 Callback g_PlCharPersonalActionSubStepHandlers[5] = {func_801CE698, PlChar_RunPersonalAction, PlChar_AdvancePaletteScript, PlChar_StartFacingScript, PlChar_ClearSlotRefIfUnused};

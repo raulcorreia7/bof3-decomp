@@ -4,7 +4,7 @@
 
 /* func_801CE404 */
 MATCH void PlChar_RunTeepoRouteMode(void) {
-    g_PlCharTeepoRouteModeHandlers[SELF(Actor)->header.step]();
+    g_PlCharTeepoRouteStepHandlers[SELF(Actor)->header.step]();
 }
 
 MATCH void PlChar_StartTurnTeepo(void) {

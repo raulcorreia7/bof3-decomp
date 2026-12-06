@@ -16,7 +16,7 @@
 #define PLCHAR_STEP_TABLE_COUNT      28
 
 /* D_801D030C */
-extern Callback g_PlCharTeepoRouteModeHandlers[];
+extern Callback g_PlCharTeepoRouteStepHandlers[];
 
 /* func_801CF940 */
 s32 PlChar_SpawnLinkedFromCell(s16 x, s16 y);

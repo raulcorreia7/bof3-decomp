@@ -21,7 +21,7 @@ PlChar_RunStepScript = { addr = 0x801CF438, type = "func", source = "Runs one st
 PlChar_ClearFieldMode = { addr = 0x801CF534, type = "func", source = "Clears the field mode value of the current character." }
 PlChar_RunCharacterRouteMode = { addr = 0x801CF564, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunTeepoRouteMode, PlChar_RunReiRouteMode, func_801CF544" }
 PlChar_RunCharacterMode = { addr = 0x801CF5A8, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunPersonalActionMode, func_801CF534, func_801CF554" }
-g_PlCharTeepoRouteModeHandlers = { addr = 0x801CF5EC, source = "table PlChar_RunTeepoRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharTeepoRouteStepHandlers = { addr = 0x801CF5EC, source = "table PlChar_RunTeepoRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionStepHandlers = { addr = 0x801CF5F8, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }
 g_PlCharPersonalActionSubStepHandlers = { addr = 0x801CF600, source = "table of PlChar_RunPersonalActionSubMode" }
 g_PlCharFacingTurnSubStepHandlers = { addr = 0x801CF614, source = "table of PlChar_RunFacingTurnSubMode" }

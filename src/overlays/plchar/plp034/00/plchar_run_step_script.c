@@ -19,9 +19,9 @@ MATCH void PlChar_ClearFieldMode(void) {
 
 Callback g_PlCharRyuRouteModeStepHandlers[3] = {PlChar_StartTurnRyu, PlChar_RunStepScriptRyu, Actor_EndRoute};
 
-Callback g_PlCharWalkInteractModeHandlers[3] = {PlChar_StartFacingInteract, PlChar_RunFacingInteract, PlChar_AdvanceScript};
+Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_StartFacingInteract, PlChar_RunFacingInteract, PlChar_AdvanceScript};
 
-Callback g_PlCharTeepoRouteModeHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptTeepo, Actor_EndRoute};
+Callback g_PlCharTeepoRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptTeepo, Actor_EndRoute};
 
 Callback g_PlCharPersonalActionStepHandlers[2]    = {PlChar_RunPersonalActionSubMode, PlChar_RunFacingTurnSubMode};
 Callback g_PlCharPersonalActionSubStepHandlers[5] = {func_801CF3C0, PlChar_RunPersonalAction, PlChar_AdvancePaletteScript, PlChar_StartFacingScript, PlChar_ClearSlotRefIfUnused};

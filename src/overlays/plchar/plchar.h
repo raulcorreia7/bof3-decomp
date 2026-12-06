@@ -192,9 +192,9 @@ s32 PlChar_PickUpCell(s16 x, s16 y);
     }
 
 extern Callback g_PlCharRyuRouteModeStepHandlers[];
-extern Callback g_PlCharWalkInteractModeHandlers[];
+extern Callback g_PlCharWalkInteractStepHandlers[];
 extern Callback g_PlCharNinaRouteStepHandlers[];
-extern Callback g_PlCharSpawnedActorTurnModeHandlers[];
+extern Callback g_PlCharSpawnedActorTurnStepHandlers[];
 extern Callback g_PlCharGarrRouteStepHandlers[];
 extern Callback g_PlCharGarrFieldTaskStepHandlers[];
 extern Callback g_PlCharRouteModeHandlers[];

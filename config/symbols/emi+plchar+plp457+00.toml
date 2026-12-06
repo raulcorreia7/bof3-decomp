@@ -27,6 +27,6 @@ PlChar_RunCharacterMode = { addr = 0x801CF8BC, type = "func", source = "indexed 
 g_PlCharReiRouteStepHandlers = { addr = 0x801CF900, source = "table PlChar_RunReiRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharLinkSlotStepHandlers = { addr = 0x801CF918, source = "table PlChar_RunLinkSlotMode dispatches by its mode, step or sub-step index" }
 g_PlCharRyuAdultRouteStepHandlers = { addr = 0x801CF924, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharWalkInteractModeHandlers = { addr = 0x801CF930, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
+g_PlCharWalkInteractStepHandlers = { addr = 0x801CF930, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801CF93C, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801CF948, source = "table of PlChar_RunCharacterMode" }

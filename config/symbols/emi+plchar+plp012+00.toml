@@ -29,9 +29,9 @@ PlChar_CheckFacingFollower = { addr = 0x801CFBDC, type = "func", source = "Probe
 PlChar_RunCharacterRouteMode = { addr = 0x801CFCF8, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunRyuRouteMode, PlChar_RunNinaRouteMode, PlChar_RunGarrRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801CFD3C, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode, PlChar_RunGarrFieldTaskMode" }
 g_PlCharRyuRouteModeStepHandlers = { addr = 0x801CFD80, source = "table of PlChar_RunRyuRouteMode: the routine its step byte selects" }
-g_PlCharWalkInteractModeHandlers = { addr = 0x801CFD8C, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
+g_PlCharWalkInteractStepHandlers = { addr = 0x801CFD8C, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharNinaRouteStepHandlers = { addr = 0x801CFD98, source = "table PlChar_RunNinaRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharSpawnedActorTurnModeHandlers = { addr = 0x801CFDA4, source = "table PlChar_RunSpawnedActorTurnMode dispatches by its mode, step or sub-step index" }
+g_PlCharSpawnedActorTurnStepHandlers = { addr = 0x801CFDA4, source = "table PlChar_RunSpawnedActorTurnMode dispatches by its mode, step or sub-step index" }
 g_PlCharGarrRouteStepHandlers = { addr = 0x801CFDAC, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharGarrFieldTaskStepHandlers = { addr = 0x801CFDB8, source = "table PlChar_RunGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801CFDC0, source = "table of PlChar_RunCharacterRouteMode" }

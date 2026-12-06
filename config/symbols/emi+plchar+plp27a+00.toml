@@ -25,6 +25,6 @@ PlChar_RunCharacterRouteMode = { addr = 0x801CF878, type = "func", source = "ind
 PlChar_RunCharacterMode = { addr = 0x801CF8BC, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunGarrFieldTaskMode, PlChar_RunWalkInteractMode, func_801CF868" }
 g_PlCharGarrRouteStepHandlers = { addr = 0x801CF900, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharRyuAdultRouteStepHandlers = { addr = 0x801CF914, source = "table PlChar_RunRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharWalkInteractModeHandlers = { addr = 0x801CF920, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
+g_PlCharWalkInteractStepHandlers = { addr = 0x801CF920, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801CF92C, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801CF938, source = "table of PlChar_RunCharacterMode" }
