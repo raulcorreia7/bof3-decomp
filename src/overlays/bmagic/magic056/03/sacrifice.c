@@ -1,6 +1,10 @@
 /* magic056: one source file; the bytes show no boundary inside this image. */
 #include "magic056_03.h"
 
+static const StepHandlers9 s_BMagicSacrificeCloneStepHandlers;
+static Callback            s_BMagicSacrificeDomeStepHandlers[];
+static Callback            s_BMagicSacrificeShadowStepHandlers[];
+
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* Starts the effect: centres the camera, queues a copy of the acting battler as effect 0x55 in mode 3, sets STP on colours 1 to 15 of the first two palettes of work row 26 and clears their colour 0, then fills bytes 0x24, 0x27 and 0x28 of the effect from the effect battler and marks the battler busy. */
@@ -91,15 +95,15 @@ static void BMagic_SacrificeDrawDome(void);
 static void BMagic_SacrificeDrawShadow(void);
 
 /* func_801EF1F4 */
-MATCH void BMagic_SacrificeDomeUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW(g_BMagicSacrificeDomeStepHandlers, BMagic_SacrificeDrawDome);
+MATCH static void BMagic_SacrificeDomeUpdate(void) {
+    BMAGIC_DISPATCH_AND_DRAW(s_BMagicSacrificeDomeStepHandlers, BMagic_SacrificeDrawDome);
 }
 
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_CopyBattlerCoords.inc.c"
 
 /* func_801EF2DC */
-MATCH void BMagic_SacrificeDomeExpand(void) {
+MATCH static void BMagic_SacrificeDomeExpand(void) {
     u8 counter;
 
     if (SELF(PartyMember)->arg.count == 4) {
@@ -114,7 +118,7 @@ MATCH void BMagic_SacrificeDomeExpand(void) {
 }
 
 /* func_801EF37C */
-MATCH void BMagic_SacrificeDomeEnd(void) {
+MATCH static void BMagic_SacrificeDomeEnd(void) {
     u8 count;
 
     g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->arg.count * 4) + 0x120;
@@ -199,8 +203,8 @@ MATCH static void BMagic_SacrificeDrawDome(void) {
 }
 
 /* func_801EFA50 */
-MATCH void BMagic_SacrificeShadowUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW(g_BMagicSacrificeShadowStepHandlers, BMagic_SacrificeDrawShadow);
+MATCH static void BMagic_SacrificeShadowUpdate(void) {
+    BMAGIC_DISPATCH_AND_DRAW(s_BMagicSacrificeShadowStepHandlers, BMagic_SacrificeDrawShadow);
 }
 
 MATCH void Effect_CopyBattlerCoords_801EFAD8(void) {
@@ -208,7 +212,7 @@ MATCH void Effect_CopyBattlerCoords_801EFAD8(void) {
 }
 
 /* func_801EFB38 */
-MATCH void BMagic_SacrificeShadowGrow(void) {
+MATCH static void BMagic_SacrificeShadowGrow(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -257,10 +261,10 @@ MATCH static void BMagic_SacrificeDrawShadow(void) {
 }
 
 /* func_801EFF28 */
-MATCH void BMagic_SacrificeCloneUpdate(void) {
+MATCH static void BMagic_SacrificeCloneUpdate(void) {
     StepHandlers9 handlers;
 
-    handlers = g_BMagicSacrificeCloneStepHandlers;
+    handlers = s_BMagicSacrificeCloneStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
@@ -268,7 +272,7 @@ MATCH void BMagic_SacrificeCloneUpdate(void) {
 }
 
 /* func_801EFFE8 */
-MATCH void BMagic_SacrificeCloneStart(void) {
+MATCH static void BMagic_SacrificeCloneStart(void) {
     SELF(PartyMember)->unk_27 = BATTLE_ACTIVE_WORK->unk_27;
     SELF(PartyMember)->header.step++;
 }
@@ -277,7 +281,7 @@ MATCH void BMagic_SacrificeCloneStart(void) {
 #include "overlays/bmagic/shared/Effect_PrimeTintOnScriptReady.inc.c"
 
 /* func_801F00C8 */
-MATCH void BMagic_SacrificeCloneHide(void) {
+MATCH static void BMagic_SacrificeCloneHide(void) {
     PartyMember* work;
     PartyMember* source;
 
@@ -293,7 +297,7 @@ MATCH void BMagic_SacrificeCloneHide(void) {
 }
 
 /* func_801F0178 */
-MATCH void BMagic_SacrificeCloneShow(void) {
+MATCH static void BMagic_SacrificeCloneShow(void) {
     SELF(PartyMember)->unk_5D += 0x10;
     SELF(PartyMember)->unk_5E += 0x10;
     SELF(PartyMember)->unk_5F += 0x10;
@@ -306,7 +310,7 @@ MATCH void BMagic_SacrificeCloneShow(void) {
 }
 
 /* func_801F023C */
-MATCH void BMagic_SacrificeCloneCast(void) {
+MATCH static void BMagic_SacrificeCloneCast(void) {
     PartyMember* saved;
     PartyMember* task;
     u8           slot;
@@ -345,7 +349,7 @@ MATCH void BMagic_SacrificeCloneCast(void) {
 }
 
 /* func_801F042C */
-MATCH void BMagic_SacrificeCloneHold(void) {
+MATCH static void BMagic_SacrificeCloneHold(void) {
     u8 count;
 
     Script_AnimStepLoop();
@@ -362,7 +366,7 @@ MATCH void BMagic_SacrificeCloneHold(void) {
 }
 
 /* func_801F04EC */
-MATCH void BMagic_SacrificeCloneVanish(void) {
+MATCH static void BMagic_SacrificeCloneVanish(void) {
     PartyMember* member;
     PartyMember* work;
 
@@ -393,7 +397,7 @@ MATCH void BMagic_SacrificeCloneVanish(void) {
 }
 
 /* func_801F0658 */
-MATCH void BMagic_SacrificeCloneReturn(void) {
+MATCH static void BMagic_SacrificeCloneReturn(void) {
     if (g_BattleEffectBattler->param.timer == 1) {
         SELF(PartyMember)->unk_5D += 0x10;
         SELF(PartyMember)->unk_5E += 0x10;
@@ -406,15 +410,15 @@ MATCH void BMagic_SacrificeCloneReturn(void) {
 }
 
 /* func_801F0724 */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
-const StepHandlers9 g_BMagicSacrificeCloneStepHandlers = {{BMagic_SacrificeCloneStart, Effect_PrimeTintOnScriptReady, BMagic_SacrificeCloneHide, BMagic_SacrificeCloneShow, BMagic_SacrificeCloneCast,
-                                                           BMagic_SacrificeCloneHold, BMagic_SacrificeCloneVanish, BMagic_SacrificeCloneReturn, Effect_End}};
+static const StepHandlers9 s_BMagicSacrificeCloneStepHandlers = {{BMagic_SacrificeCloneStart, Effect_PrimeTintOnScriptReady, BMagic_SacrificeCloneHide, BMagic_SacrificeCloneShow,
+                                                                  BMagic_SacrificeCloneCast, BMagic_SacrificeCloneHold, BMagic_SacrificeCloneVanish, BMagic_SacrificeCloneReturn, Effect_End}};
 
 Callback g_BMagicEffectModeHandlers[4] = {BMagic_SacrificeDomeUpdate, BMagic_SacrificeDomeUpdate, BMagic_SacrificeShadowUpdate, BMagic_SacrificeCloneUpdate};
 
-Callback g_BMagicSacrificeDomeStepHandlers[3] = {Effect_CopyBattlerCoords, BMagic_SacrificeDomeExpand, BMagic_SacrificeDomeEnd};
+static Callback s_BMagicSacrificeDomeStepHandlers[3] = {Effect_CopyBattlerCoords, BMagic_SacrificeDomeExpand, BMagic_SacrificeDomeEnd};
 
-Callback g_BMagicSacrificeShadowStepHandlers[4] = {Effect_CopyBattlerCoords_801EFAD8, BMagic_SacrificeShadowGrow, Effect_CountUpAndStepAt30, Effect_CountDownTimerCapped};
+static Callback s_BMagicSacrificeShadowStepHandlers[4] = {Effect_CopyBattlerCoords_801EFAD8, BMagic_SacrificeShadowGrow, Effect_CountUpAndStepAt30, Effect_CountDownTimerCapped};
