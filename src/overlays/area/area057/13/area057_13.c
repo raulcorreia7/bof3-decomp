@@ -4,6 +4,9 @@
 /* func_801F2C04 */
 #include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.inc.c"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(57);
+
 /* Area_ClaimPartySlot0Type2 */
 /* Area_ClaimPartySlot0Type2 */
 /* func_801F2C30 */
