@@ -37,4 +37,4 @@ BMagic_SteroidsSpikeOrbit = { addr = 0x801F00EC, type = "func", source = "Draws 
 BMagic_SteroidsSpikeDraw = { addr = 0x801F026C, type = "func", source = "Draws the spike star as Gouraud triangles with 16 depths in magic062 (Celerity)." }
 BMagic_SteroidsSpikeDrawGlow = { addr = 0x801F0910, type = "func", source = "Draws eight additive glow triangles shaded by the argument and the variant's colour in magic062 (Celerity)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0C10, source = "Handlers of magic062 (Celerity), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
-g_BMagicCelerityAuraStepHandlers = { addr = 0x801F0C18, source = "Handlers that BMagic_CelerityAuraUpdate runs by the step byte (header.step) in magic062." }
+s_BMagicCelerityAuraStepHandlers = { addr = 0x801F0C18, source = "Handlers that BMagic_CelerityAuraUpdate runs by the step byte (header.step) in magic062." }
