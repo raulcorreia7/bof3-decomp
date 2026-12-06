@@ -1,6 +1,9 @@
 /* area119: one source file; the bytes show no boundary inside this image. */
 #include "area119_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(119);
+
 static void Area_HugeSlugDrawSlide(void);
 static void Area_HugeSlugDrawColumn(s32 steps);
 
