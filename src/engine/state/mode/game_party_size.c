@@ -26,7 +26,7 @@ MATCH s8 Game_FindPartyMemberAt(s32 pos_x, s32 pos_y, s32 range_mode) {
                 }
             }
             limit = g_Game.party_size;
-            FAKE_USE(limit); /* FAKE: preserves the retail register allocation. */
+            FAKE_BARRIER(); /* FAKE: preserves the retail register allocation. */
             index += 1;
             off += BATTLE_PARTY_STRIDE;
         } while (index < limit);

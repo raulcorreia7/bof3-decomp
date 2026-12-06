@@ -531,7 +531,7 @@ MATCH void func_801D8680(void) {
     flag_value = 0xFF;
     panel      = &D_801484CC;
     *panel     = 0x18;
-    FAKE_USE(flag_value);
+    FAKE_BARRIER();
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 1;
     task                                           = (MenuPanelTask*)&panel[0x76];
     g_UIPanelTasks[18].v.vars[4]                   = flag_value;

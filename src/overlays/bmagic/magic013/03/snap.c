@@ -288,7 +288,7 @@ MATCH void BMagic_SnapSparkLaunch(void) {
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         phase                          = SELF(PartyMember)->param.timer;
-        angle_cell                     = &D_1F800004;
+        angle_cell                     = &g_ScratchPad.cells.words[1];
         *angle_cell                    = phase << 7;
         actor                          = g_Battle.selected_actor;
         SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed + ((rsin(*angle_cell) * 0x100) >> 9);
@@ -304,7 +304,7 @@ MATCH void BMagic_SnapSparkLaunch(void) {
 MATCH void func_801EFF88(void) {
     s32* angle_cell;
 
-    angle_cell  = &D_1F800004;
+    angle_cell  = &g_ScratchPad.cells.words[1];
     *angle_cell = SELF(PartyMember)->param.timer << 7;
     SELF(PartyMember)->pos.x.fixed += (rsin(*angle_cell) * 0x400) >> 9;
     SELF(PartyMember)->pos.y.fixed += (rcos(*angle_cell) * 0x400) >> 9;

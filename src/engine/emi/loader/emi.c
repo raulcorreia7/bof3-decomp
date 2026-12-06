@@ -82,8 +82,8 @@ MATCH void EMI_ArchiveLoad(u32 emi_id) {
     g_EmiNextSlot       = slot + 1;
     EMI_NextEntry(slot);
 
-    g_EmiBytesLeft   = EMI_SECTOR_SIZE;
-    g_EmiStreamState = 0;
+    g_EmiBytesLeft    = EMI_SECTOR_SIZE;
+    g_EmiStream.state = 0;
     CdReadyCallback(CD_OnReady);
     CdSyncCallback((CdlCB)CD_OnSync);
     EMI_ArchiveStart();
@@ -100,15 +100,15 @@ MATCH void EMI_ArchiveStart(void) {
     s8           state;
     u32          lba;
 
-    read_progress         = &g_EmiStreamState;
-    *read_progress        = 0;
-    lba                   = g_EmiSectorCursor;
-    g_EmiStreamIdleFrames = 0;
-    CdIntToPos(lba, (CdlLOC*)(&g_EmiStreamState + 0x2E4));
-    g_EmiSeekRetries = 3;
-    g_EmiReadStatus  = 0;
-    state            = D_8014648B;
-    g_CDState        = state == 1 ? CD_STATE_PAUSE : CD_STATE_SET_SPEED;
+    read_progress           = &g_EmiStream.state;
+    *read_progress          = 0;
+    lba                     = g_EmiSectorCursor;
+    g_EmiStream.idle_frames = 0;
+    CdIntToPos(lba, (CdlLOC*)(&g_EmiStream.state + 0x2E4));
+    g_EmiStream.seek_retries = 3;
+    g_EmiReadStatus          = 0;
+    state                    = D_8014648B;
+    g_CDState                = state == 1 ? CD_STATE_PAUSE : CD_STATE_SET_SPEED;
 }
 
 #include "engine/cd/drive/cd_on_sync.c"
@@ -282,8 +282,8 @@ MATCH void EMI_VABLoadBody(void) {
         SsVabClose(g_EmiBanks[g_EmiEntryBank].vab_id);
         entry_index = g_EmiEntryBank;
         if (SsVabOpenHeadSticky((unsigned char*)g_EmiBanks[entry_index].vab_header, g_EmiBanks[entry_index].vab_id, g_EmiBanks[entry_index].spu_address) == -1) {
-            g_EmiReadStatus  = 2;
-            g_EmiStreamState = 0;
+            g_EmiReadStatus   = 2;
+            g_EmiStream.state = 0;
             return;
         }
 
@@ -338,19 +338,19 @@ MATCH s32 EMI_NextEntry(u8 slot) {
         g_EmiBytesLeft = EMI_SECTOR_SIZE;
         /* FAKE: statement boundary keeps the retail register order and schedule; the plain form without barriers is 12 bytes short. */
         do {
-            g_EmiEntryType = EMI_LOADER_STATE_ARCHIVE_HEADER;
+            g_EmiStream.entry_type = EMI_LOADER_STATE_ARCHIVE_HEADER;
         } while (0);
         result           = 1;
         g_EmiStep        = result;
         g_EmiStartSector = first_sector;
     } else {
-        g_EmiStartSector = g_EmiSlotSectors[slot];
-        toc_entry        = D_80146844.slots - -slot;
-        g_EmiBytesLeft   = toc_entry->size;
-        g_EmiLoadArg     = toc_entry->load_arg;
-        g_EmiFirstWord   = toc_entry->first_word;
-        g_EmiStep        = 0;
-        g_EmiEntryType   = toc_entry->type;
+        g_EmiStartSector       = g_EmiSlotSectors[slot];
+        toc_entry              = D_80146844.slots - -slot;
+        g_EmiBytesLeft         = toc_entry->size;
+        g_EmiLoadArg           = toc_entry->load_arg;
+        g_EmiStream.first_word = toc_entry->first_word;
+        g_EmiStep              = 0;
+        g_EmiStream.entry_type = toc_entry->type;
         /* FAKE: barrier holds the return constant after the state store. */
         FAKE_ORDER_FENCE();
         result = 1;
@@ -432,7 +432,7 @@ MATCH void EMI_UpdateStream(void) {
     head      = &g_EmiReadStatus;
     callbacks = g_EmiRingSteps;
     if (*head != 0) {
-        g_EmiStreamState = 0;
+        g_EmiStream.state = 0;
         EMI_ArchiveStart();
     }
     /* FAKE: the scheduler sinks the zeroing past the call; hold it in the call's delay slot, where retail keeps the move. */
@@ -455,21 +455,21 @@ MATCH void EMI_UpdateStream(void) {
         } while ((g_EmiRingStates[*slot] & 0x80) == 0);
     }
     if (count == 0) {
-        u8* read_progress = &g_EmiStreamState;
+        u8* read_progress = &g_EmiStream.state;
 
         if (*read_progress == 2) {
             *read_progress   = 3;
             g_EmiStreamFlags = 0;
         }
     }
-    frame_counter = &g_EmiStreamIdleFrames;
+    frame_counter = &g_EmiStream.idle_frames;
     if ((s16)(*frame_counter)++ >= EMI_STREAM_TIMEOUT_FRAMES) {
-        if (g_EmiStreamState == 1) {
+        if (g_EmiStream.state == 1) {
             EMI_ArchiveStart();
         }
     }
     if (g_EmiReadStatus != 0) {
-        g_EmiStreamState = 0;
+        g_EmiStream.state = 0;
         EMI_ArchiveStart();
     }
 }

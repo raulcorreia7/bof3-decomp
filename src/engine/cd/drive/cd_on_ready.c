@@ -13,7 +13,7 @@ MATCH void CD_OnReady(u8 status, u8* result) {
     s8*           cursor;
     volatile u32* counter;
 
-    read_progress  = &g_EmiStreamState;
+    read_progress  = &g_EmiStream.state;
     callback_ready = *read_progress;
     if (callback_ready != 1) {
         return;
@@ -43,18 +43,18 @@ MATCH void CD_OnReady(u8 status, u8* result) {
 
         transfer_size = g_EmiBytesLeft;
         if (transfer_size > EMI_SECTOR_SIZE) {
-            pending                                = transfer_size - EMI_SECTOR_SIZE;
-            g_EmiBytesLeft                         = pending;
-            ((u32*)&g_EmiStreamState)[0x21 + slot] = EMI_SECTOR_SIZE;
+            pending                                 = transfer_size - EMI_SECTOR_SIZE;
+            g_EmiBytesLeft                          = pending;
+            ((u32*)&g_EmiStream.state)[0x21 + slot] = EMI_SECTOR_SIZE;
         } else {
-            ((u32*)&g_EmiStreamState)[0x21 + slot] = transfer_size;
-            g_EmiBytesLeft                         = 0;
+            ((u32*)&g_EmiStream.state)[0x21 + slot] = transfer_size;
+            g_EmiBytesLeft                          = 0;
         }
 
         CdGetSector((void*)(g_EmiRingBase + (g_EmiRingSlot << 11)), 0x200);
-        if ((g_EmiStep == 0) && ((g_EmiFirstWord != *(u32*)((g_EmiRingSlot << 11) + g_EmiRingBase)) || (g_EmiStartSector != g_EmiSectorCursor))) {
-            g_EmiReadStatus  = 1;
-            g_EmiStreamState = 0;
+        if ((g_EmiStream.step == 0) && ((g_EmiFirstWord != *(u32*)((g_EmiRingSlot << 11) + g_EmiRingBase)) || (g_EmiStartSector != g_EmiSectorCursor))) {
+            g_EmiReadStatus   = 1;
+            g_EmiStream.state = 0;
             return;
         }
 

@@ -31,8 +31,8 @@ MATCH static void BMagic_QuakeStart(void) {
         }
     }
     offset                         = D_801F0CBC * 2;
-    D_801F0CC4                     = g_AreaTargetCellX + D_801F0C94[offset];
-    D_801F0CC8                     = g_AreaTargetCellY + D_801F0C94[offset + 1];
+    D_801F0CC4                     = COORD_INT(g_AreaScrollTargetCoordX) + D_801F0C94[offset];
+    D_801F0CC8                     = COORD_INT(g_AreaScrollTargetCoordY) + D_801F0C94[offset + 1];
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0;
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {

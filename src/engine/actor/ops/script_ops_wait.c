@@ -11,9 +11,9 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
 
     switch (base[state->cursor]) {
         case ACTOR_SCRIPT_WAIT_SNAP_PARTY_TO_SCROLL:
-            g_PartyX       = g_AreaScrollTargetX;
-            g_PartyY       = g_AreaScrollTargetY;
-            g_ScrollHeight = Area_HeightSample(g_PartyX, g_PartyY);
+            g_PartyPos.x.fixed = g_AreaScrollTargetX;
+            g_PartyPos.y.fixed = g_AreaScrollTargetY;
+            g_ScrollHeight     = Area_HeightSample(g_PartyPos.x.fixed, g_PartyPos.y.fixed);
             return value;
         case ACTOR_SCRIPT_WAIT_PLAY_CUE_ON_SCRIPT:
             if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
@@ -56,8 +56,8 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
             state->cursor += 7;
             break;
         case ACTOR_SCRIPT_WAIT_WAIT_PARTY_SLOT_MOVE:
-            D_1F800001 = g_CurrentActor - g_PartyActors;
-            index      = D_1F800001;
+            g_ScratchPad.cells.bytes[1] = g_CurrentActor - g_PartyActors;
+            index                       = g_ScratchPad.cells.bytes[1];
             if (index < 4) {
                 if (g_ActorTurnRamps[index].frames_z + g_ActorTurnRamps[index].frames_xy == 0)
                     return value;

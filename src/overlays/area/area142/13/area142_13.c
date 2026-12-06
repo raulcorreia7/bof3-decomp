@@ -129,7 +129,7 @@ MATCH void func_801F3118(void) {
     long    depth;
     long    flag;
 
-    if (abs(g_AreaTargetCellX - COORD_INT(SELF(Actor)->pos.x)) + abs(g_AreaTargetCellY - COORD_INT(SELF(Actor)->pos.y)) >= 0x15) {
+    if (abs(COORD_INT(g_AreaScrollTargetCoordX) - COORD_INT(SELF(Actor)->pos.x)) + abs(COORD_INT(g_AreaScrollTargetCoordY) - COORD_INT(SELF(Actor)->pos.y)) >= 0x15) {
         return;
     }
 

@@ -41,7 +41,7 @@ MATCH static void BMagic_MonopolizeStarPlace(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        angle_cell                     = &D_1F800004;
+        angle_cell                     = &g_ScratchPad.cells.halves[2];
         phase                          = SELF(PartyMember)->param.timer & 0xF;
         *angle_cell                    = phase << 8;
         /* kept: (s16) types the rsin angle; without it GCC folds the two shifts. */
@@ -65,7 +65,7 @@ MATCH static void func_801EF138(void) {
     u8   phase;
     u8   count;
 
-    angle_cell  = &D_1F800004;
+    angle_cell  = &g_ScratchPad.cells.halves[2];
     phase       = SELF(PartyMember)->param.timer & 0x1F;
     *angle_cell = phase << 7;
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(phase << 7), 0x1000);

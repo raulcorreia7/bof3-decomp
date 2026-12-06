@@ -101,7 +101,7 @@ MATCH static void func_801EF118(void) {
     PartyMember* work;
 
     work                           = SELF(PartyMember);
-    cell                           = (s16*)&D_1F80000E;
+    cell                           = (s16*)&g_ScratchPad.cells.halves[7];
     angle                          = work->arg.count + 1;
     work->arg.count                = angle;
     *cell                          = angle << 4;

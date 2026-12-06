@@ -15,7 +15,7 @@ MATCH void SND_XAStartStream(s32 key, s32 unused) {
     g_SndXARetryCount    = 0;
     g_SndXAWaitFrames    = 0;
     g_EmiStreamMode      = 2;
-    g_EmiStreamState     = 0;
+    g_EmiStream.state    = 0;
     SND_XAResolveStream(key);
     CdIntToPos(g_SndXAStartSector, (CdlLOC*)((u8*)req + 0x20));
     CdSyncCallback((CdlCB)SND_XASetSyncResult);
@@ -241,7 +241,7 @@ MATCH void SND_XAStatePauseResult(void) {
         g_EmiServiceState = SND_XA_STATE_IDLE;
         g_SndXAWaitFrames = 0;
         *flag             = 0;
-        g_EmiStreamState  = 3;
+        g_EmiStream.state = 3;
         CdSyncCallback(0);
     }
 }

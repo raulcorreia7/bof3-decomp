@@ -12,7 +12,7 @@ MATCH void BMagic_SteroidsSpikeOrbit(void) {
     phase                          = SELF(PartyMember)->param.timer + 2;
     SELF(PartyMember)->param.timer = phase;
     phase &= 0x1F;
-    angle                          = &D_1F800004;
+    angle                          = &g_ScratchPad.cells.words[1];
     *angle                         = phase << 7;
     g_ScratchPadHalves             = SELF(PartyMember)->timer * SELF(PartyMember)->vars[1] + 0xB0;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + ((rsin(phase << 7) * g_ScratchPadHalves) >> 3);

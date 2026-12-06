@@ -1396,9 +1396,9 @@ MATCH void Scene_Mode6Run(void) {
             D_801FE9DC = 1;
             UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaScrollTargetX = 0x510000;
-            g_PartyX            = 0x510000;
+            g_PartyPos.x.fixed  = 0x510000;
             g_AreaScrollTargetY = 0x80000;
-            g_PartyY            = 0x80000;
+            g_PartyPos.y.fixed  = 0x80000;
             Area_InitMapRenderer();
             COORD_INT(g_PartyPos.z) = -0x560;
             Area_ScrollAdvance(-0x560);
@@ -1426,9 +1426,9 @@ MATCH void Scene_Mode6Run(void) {
             }
             UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaScrollTargetX = 0x580000;
-            g_PartyX            = 0x580000;
+            g_PartyPos.x.fixed  = 0x580000;
             g_AreaScrollTargetY = 0x390000;
-            g_PartyY            = 0x390000;
+            g_PartyPos.y.fixed  = 0x390000;
             Area_InitMapRenderer();
             slot       = func_8019601C();
             D_801FE9D8 = slot;
@@ -1534,11 +1534,11 @@ MATCH void Scene_Mode6Run(void) {
                 break;
             }
             g_AreaScrollTargetX = 0x240000;
-            g_PartyX            = 0x240000;
+            g_PartyPos.x.fixed  = 0x240000;
             g_AreaDrawFlags     = 0;
             D_801FE9DC          = 0;
             g_AreaScrollTargetY = 0x2E0000;
-            g_PartyY            = 0x2E0000;
+            g_PartyPos.y.fixed  = 0x2E0000;
             Area_InitMapRenderer();
             COORD_INT(g_PartyPos.z)  = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
             g_ScenarioState.timer    = 4;
@@ -1558,10 +1558,10 @@ MATCH void Scene_Mode6Run(void) {
             }
             D_801FE9DC          = 1;
             g_AreaScrollTargetX = 0x50000;
-            g_PartyX            = 0x50000;
+            g_PartyPos.x.fixed  = 0x50000;
             g_AreaDrawFlags     = 0;
             g_AreaScrollTargetY = 0x460000;
-            g_PartyY            = 0x460000;
+            g_PartyPos.y.fixed  = 0x460000;
             Area_InitMapRenderer();
             COORD_INT(g_PartyPos.z)  = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
             g_ScenarioState.timer    = 4;
@@ -1580,11 +1580,11 @@ MATCH void Scene_Mode6Run(void) {
                 break;
             }
             g_AreaScrollTargetX = 0x240000;
-            g_PartyX            = 0x240000;
+            g_PartyPos.x.fixed  = 0x240000;
             g_AreaDrawFlags     = 0;
             D_801FE9DC          = 0;
             g_AreaScrollTargetY = 0x2E0000;
-            g_PartyY            = 0x2E0000;
+            g_PartyPos.y.fixed  = 0x2E0000;
             Area_InitMapRenderer();
             COORD_INT(g_PartyPos.z)  = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
             g_ScenarioState.timer    = 4;
@@ -1628,10 +1628,10 @@ MATCH void Scene_Mode6Run(void) {
             }
             D_801FE9DC          = 1;
             g_AreaScrollTargetX = 0x50000;
-            g_PartyX            = 0x50000;
+            g_PartyPos.x.fixed  = 0x50000;
             g_AreaDrawFlags     = 0;
             g_AreaScrollTargetY = 0x460000;
-            g_PartyY            = 0x460000;
+            g_PartyPos.y.fixed  = 0x460000;
             Area_InitMapRenderer();
             COORD_INT(g_PartyPos.z)  = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
             g_ScenarioState.timer    = 4;
@@ -1650,11 +1650,11 @@ MATCH void Scene_Mode6Run(void) {
                 break;
             }
             g_AreaScrollTargetX = 0x1A0000;
-            g_PartyX            = 0x1A0000;
+            g_PartyPos.x.fixed  = 0x1A0000;
             g_AreaDrawFlags     = 0;
             D_801FE9DC          = 0;
             g_AreaScrollTargetY = 0x110000;
-            g_PartyY            = 0x110000;
+            g_PartyPos.y.fixed  = 0x110000;
             Area_InitMapRenderer();
             COORD_INT(g_PartyPos.z) = 0x320;
             Area_ScrollAdvance(0x320);
@@ -1752,9 +1752,9 @@ MATCH void Scene_Mode6Run(void) {
             }
             UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaScrollTargetX = 0x240000;
-            g_PartyX            = 0x240000;
+            g_PartyPos.x.fixed  = 0x240000;
             g_AreaScrollTargetY = 0x2F0000;
-            g_PartyY            = 0x2F0000;
+            g_PartyPos.y.fixed  = 0x2F0000;
             Area_InitMapRenderer();
             g_AreaCameraAngle.vx = -0x2AA;
             g_AreaCameraAngle.vz = 0x74;
@@ -1789,10 +1789,10 @@ MATCH void Scene_Mode6Run(void) {
             }
             D_801FE9DC          = 1;
             g_AreaScrollTargetX = 0x50000;
-            g_PartyX            = 0x50000;
+            g_PartyPos.x.fixed  = 0x50000;
             g_AreaDrawFlags     = 0;
             g_AreaScrollTargetY = 0x460000;
-            g_PartyY            = 0x460000;
+            g_PartyPos.y.fixed  = 0x460000;
             Area_InitMapRenderer();
             g_ScenarioState.timer    = 4;
             g_ScenarioState.sub_step = 0x2C;

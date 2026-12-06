@@ -93,7 +93,7 @@ MATCH static void BMagic_BenedictionDrawHalo(void) {
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 1, sizeof(DR_MODE));
-    shade  = &D_1F800006;
+    shade  = &g_ScratchPad.cells.halves[3];
     prim   = GFX_CURSOR(POLY_FT4);
     *shade = SELF(PartyMember)->arg.count * 8;
     x      = SELF(PartyMember)->screen_x.value;
@@ -240,7 +240,7 @@ MATCH static void BMagic_BenedictionMoteLaunch(void) {
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         SELF(PartyMember)->vars[0]     = 8;
-        angle_cell                     = &D_1F800004;
+        angle_cell                     = &g_ScratchPad.cells.halves[2];
         phase                          = SELF(PartyMember)->param.timer & 0xF;
         *angle_cell                    = phase << 8;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(*angle_cell) * SELF(PartyMember)->vars[0];

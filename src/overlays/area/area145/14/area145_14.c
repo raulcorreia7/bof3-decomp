@@ -281,7 +281,7 @@ MATCH static void func_801F3CE4(void) {
     s32          delta;
     ScriptState* state;
 
-    index                              = &D_1F800001;
+    index                              = &g_ScratchPad.cells.bytes[1];
     *index                             = (s32)(-(((s32)g_CurrentActor - (s32)g_PartyActors) * 0xD79435E5)) >> 3;
     g_ActorTurnRamps[*index].frames_z  = 0x10;
     g_ActorTurnRamps[*index].frames_xy = 0;

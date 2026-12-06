@@ -11,7 +11,7 @@ MATCH void UI_MessageReset(void) {
     /* FAKE: opaque base keeps one register for the -4..0x2A record accesses (match.h operand fake-match helper). */
     FAKE_OPAQUE(base);
     base[-4]               = 0;
-    g_UIMessageStep        = 0;
+    g_UIMessageState.step  = 0;
     g_UIMessageChoiceMode  = 0;
     g_UIMessageChoiceStep  = 0;
     *D_801490BA            = 0;

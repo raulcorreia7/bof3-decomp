@@ -271,7 +271,7 @@ MATCH void BMagic_GeoBreathRecordStart(void) {
     s16* angle_cell;
     u8   phase;
 
-    angle_cell                     = &D_1F800004;
+    angle_cell                     = &g_ScratchPad.cells.halves[2];
     phase                          = SELF(PartyMember)->param.timer;
     *angle_cell                    = phase << 8;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s8)phase << 8) * 24;
@@ -288,7 +288,7 @@ MATCH void BMagic_GeoBreathRecordSpiralFast(void) {
     s32  phase;
     u8   count;
 
-    angle_cell  = &D_1F800004;
+    angle_cell  = &g_ScratchPad.cells.halves[2];
     phase       = SELF(PartyMember)->param.timer;
     *angle_cell = phase << 8;
     SELF(PartyMember)->pos.x.fixed += rsin((s16)(phase << 8)) * 3;
@@ -306,7 +306,7 @@ MATCH void BMagic_GeoBreathRecordSpiralSlow(void) {
     s32  phase;
     u8   count;
 
-    angle_cell  = &D_1F800004;
+    angle_cell  = &g_ScratchPad.cells.halves[2];
     phase       = SELF(PartyMember)->param.timer;
     *angle_cell = phase << 8;
     SELF(PartyMember)->pos.x.fixed += rsin((s16)(phase << 8)) * 2;

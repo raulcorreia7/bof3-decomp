@@ -4,5 +4,5 @@
 MATCH void UI_MessageUpdateBoxEnd(void) {
     void (*table[2])(void) = {UI_MessageTickBoxEnd, UI_MessageConfirmWhenClosed};
 
-    table[g_UIMessageStep]();
+    table[g_UIMessageState.step]();
 }
