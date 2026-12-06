@@ -17,10 +17,8 @@ void BMagic_VigorEffectClear(void);
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BMagicEffect D_801F055C[];
-#define BMAGIC_EFFECT_SLOTS D_801F055C
-#define BMAGIC_EFFECT_COUNT 160
-
-extern const StepHandlers3 D_801EEC1C;
+#define BMAGIC_EFFECT_SLOTS    D_801F055C
+#define BMAGIC_EFFECT_COUNT    160
 
 /* The sparkle record being updated, its launch offset row and the shortest rise per type. */
 #define EFFECT_SPARKLE_TASK    D_801F20DC
@@ -36,11 +34,8 @@ extern u8 D_801F054C[];
 #define EFFECT_SPARKLE_COLORS D_801F0530
 extern u8 D_801F0530[][4][3];
 
-void BMagic_VigorSparkleSway(void);
-void BMagic_VigorSparkleSwayEnd(void);
 void Effect_SparkleLaunch(void);
 
-void BMagic_VigorActorStart(void);
 void Effect_EndRecovery(void);
 void Effect_FadePaletteIn(void);
 void Effect_FadePoisonedBattlerPalette(void);
