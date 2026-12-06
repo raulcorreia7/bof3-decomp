@@ -1,6 +1,8 @@
 /* magic154: one source file; the bytes show no boundary inside this image. */
 #include "magic154_03.h"
 
+static const StepHandlers4 s_BMagicMightyChopCopyStepHandlers;
+
 #include "overlays/bmagic/shared/func_801EEC24.inc.c"
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
@@ -82,7 +84,7 @@ MATCH static void BMagic_MightyChopEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF104 */
-MATCH void BMagic_MightyChopBladeUpdate(void) {
+MATCH static void BMagic_MightyChopBladeUpdate(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicEffectModeHandlers + 2, SELF(PartyMember)->header.step);
@@ -93,7 +95,7 @@ MATCH void BMagic_MightyChopBladeUpdate(void) {
 }
 
 /* func_801EF1EC */
-MATCH void BMagic_MightyChopBladeStart(void) {
+MATCH static void BMagic_MightyChopBladeStart(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -126,7 +128,7 @@ MATCH void BMagic_MightyChopBladeStart(void) {
 }
 
 /* func_801EF380 */
-MATCH void BMagic_MightyChopBladeGrow(void) {
+MATCH static void BMagic_MightyChopBladeGrow(void) {
     PartyMember* work;
     u8           count;
 
@@ -141,7 +143,7 @@ MATCH void BMagic_MightyChopBladeGrow(void) {
 }
 
 /* func_801EF3E4 */
-MATCH void BMagic_MightyChopBladeShrink(void) {
+MATCH static void BMagic_MightyChopBladeShrink(void) {
     PartyMember* work = SELF(PartyMember);
     u8           timer;
     work->scale.x -= 0x4000;
@@ -154,7 +156,7 @@ MATCH void BMagic_MightyChopBladeShrink(void) {
     }
 }
 
-MATCH void func_801EF454(void) {
+MATCH static void func_801EF454(void) {
     SELF(PartyMember)->scale.y -= 0x1000;
     if ((s8)SELF(PartyMember)->unk_5F == -0x80) {
         g_BattleEffectBattler->param.timer -= 1;
@@ -163,8 +165,8 @@ MATCH void func_801EF454(void) {
 }
 
 /* func_801EF4B4 */
-MATCH void BMagic_MightyChopCopyUpdate(void) {
-    StepHandlers4 handlers = g_BMagicMightyChopCopyStepHandlers;
+MATCH static void BMagic_MightyChopCopyUpdate(void) {
+    StepHandlers4 handlers = s_BMagicMightyChopCopyStepHandlers;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
@@ -176,7 +178,7 @@ MATCH void BMagic_MightyChopCopyUpdate(void) {
 #include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
 /* func_801EF58C */
-MATCH void BMagic_MightyChopCopyPlay(void) {
+MATCH static void BMagic_MightyChopCopyPlay(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -195,7 +197,7 @@ MATCH void BMagic_MightyChopCopyPlay(void) {
 }
 
 /* func_801EF648 */
-MATCH void Effect_LowerTickerStepOnReady(void) {
+MATCH static void Effect_LowerTickerStepOnReady(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         BATTLE_ACTIVE_WORK->arg.count--;
         SELF(PartyMember)->header.step++;
@@ -203,11 +205,11 @@ MATCH void Effect_LowerTickerStepOnReady(void) {
 }
 
 /* func_801EF6AC */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
-const StepHandlers4 g_BMagicMightyChopCopyStepHandlers = {{Effect_SetDuration, BMagic_MightyChopCopyPlay, Effect_LowerTickerStepOnReady, Effect_End}};
+static const StepHandlers4 s_BMagicMightyChopCopyStepHandlers = {{Effect_SetDuration, BMagic_MightyChopCopyPlay, Effect_LowerTickerStepOnReady, Effect_End}};
 
 Callback g_BMagicEffectModeHandlers[6] = {BMagic_MightyChopBladeUpdate, BMagic_MightyChopCopyUpdate,  BMagic_MightyChopBladeStart,
                                           BMagic_MightyChopBladeGrow,   BMagic_MightyChopBladeShrink, func_801EF454};
