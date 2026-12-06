@@ -270,11 +270,11 @@ MATCH static void func_801F7AD0(void) {
 }
 
 MATCH static void func_801F7B2C(void) {
-    D_800E4C1E         = 0xC0;
-    SELF(Actor)->pos.x = 7012352;
-    SELF(Actor)->pos.y = 4587520;
-    SELF(Actor)->pos.z = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, 4587520));
-    SELF(Actor)->timer = 32;
+    D_800E4C1E               = 0xC0;
+    SELF(Actor)->pos.x.fixed = 7012352;
+    SELF(Actor)->pos.y.fixed = 4587520;
+    SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, 4587520));
+    SELF(Actor)->timer       = 32;
     SELF(Actor)->header.step += 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
 }
@@ -295,10 +295,10 @@ MATCH void func_801F7BA8(void) {
 
 MATCH static void func_801F7C08(void) {
     if (--SELF(Actor)->timer == 0) {
-        SELF(Actor)->pos.x = 6553600;
-        SELF(Actor)->pos.y = 7733248;
-        SELF(Actor)->pos.z = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, 7733248));
-        SELF(Actor)->timer = 32;
+        SELF(Actor)->pos.x.fixed = 6553600;
+        SELF(Actor)->pos.y.fixed = 7733248;
+        SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, 7733248));
+        SELF(Actor)->timer       = 32;
         SELF(Actor)->header.step += 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
     }
@@ -805,10 +805,10 @@ MATCH static void func_801F98B0(void) {
 
 MATCH static void func_801F98E0(void) {
     if (--SELF(Actor)->timer == 0) {
-        SELF(Actor)->pos.x = 5308416;
-        SELF(Actor)->pos.y = 4325376;
-        SELF(Actor)->pos.z = 0x2C00000;
-        SELF(Actor)->vel.z = 8388608;
+        SELF(Actor)->pos.x.fixed = 5308416;
+        SELF(Actor)->pos.y.fixed = 4325376;
+        SELF(Actor)->pos.z.fixed = 0x2C00000;
+        SELF(Actor)->vel.z       = 8388608;
         SELF(Actor)->header.mode += 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x03));
@@ -844,12 +844,12 @@ MATCH static void func_801F9A10(void) {
 
 MATCH static void func_801F9AC0(void) {
     if (--SELF(Actor)->timer == 0) {
-        SELF(Actor)->pos.x = 4915200;
-        SELF(Actor)->pos.y = 4915200;
-        SELF(Actor)->pos.z = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, 4915200));
-        SELF(Actor)->vel.x = 0xFFFF4925;
-        SELF(Actor)->vel.y = 0xFFFF0000;
-        SELF(Actor)->vel.z = 4993220;
+        SELF(Actor)->pos.x.fixed = 4915200;
+        SELF(Actor)->pos.y.fixed = 4915200;
+        SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, 4915200));
+        SELF(Actor)->vel.x       = 0xFFFF4925;
+        SELF(Actor)->vel.y       = 0xFFFF0000;
+        SELF(Actor)->vel.z       = 4993220;
         SELF(Actor)->header.mode += 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x03));
