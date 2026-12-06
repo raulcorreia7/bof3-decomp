@@ -2,7 +2,7 @@
 #include "magic054_03.h"
 
 /* func_801EEC2C */
-MATCH void BMagic_HowlingTask(void) {
+MATCH static void BMagic_HowlingTask(void) {
     StepHandlers4 table;
 
     table = g_BMagicHowlingStepHandlers;
@@ -93,7 +93,7 @@ MATCH static void BMagic_HowlingStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF19C */
-MATCH void BMagic_HowlingChildUpdate(void) {
+MATCH static void BMagic_HowlingChildUpdate(void) {
     StepHandlers6 handlers;
 
     handlers = g_BMagicHowlingChildStepHandlers;
