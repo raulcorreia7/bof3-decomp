@@ -231,4 +231,4 @@ MATCH static void BMagic_DrawShrinkingRing(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-StepHandlers4 D_801EEC10 = {{BMagic_EnlightenRaysPlace, Effect_CountUpTimersAndStep, Effect_CountUpAndStepAt32, Effect_CountDownTimer}};
+const StepHandlers4 D_801EEC10 = {{BMagic_EnlightenRaysPlace, Effect_CountUpTimersAndStep, Effect_CountUpAndStepAt32, Effect_CountDownTimer}};
