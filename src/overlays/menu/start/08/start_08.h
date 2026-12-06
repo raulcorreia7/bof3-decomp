@@ -1107,4 +1107,14 @@ s32  func_801E7EBC(u8 character_index, u8 record_index);
 s32  func_801E8BA0(void);
 
 void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values);
+
+/* step values of g_MenuCampStepHandlers: one per handler. */
+typedef enum MenuCampStep {
+    MENU_CAMP_STEP_INIT             = 0,
+    MENU_CAMP_STEP_UPDATE_CHOICE    = 1,
+    MENU_CAMP_STEP_UPDATE           = 2,
+    MENU_CAMP_STEP_UPDATE_LOAD_GAME = 3,
+    MENU_CAMP_STEP_EXIT             = 4,
+} MenuCampStep;
+
 #endif
