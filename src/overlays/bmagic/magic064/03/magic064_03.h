@@ -16,13 +16,13 @@ static inline BattleWorkImage* BMagic_MemberImage(PartyMember* member) {
 }
 
 /* D_801EEC40 */
-extern StepHandlers4 g_BMagicWeretigerChildStepHandlers;
+extern const StepHandlers4 g_BMagicWeretigerChildStepHandlers;
 /* D_801EEC50 */
-extern StepHandlers3 g_BMagicWeretigerCopyStepHandlers;
+extern const StepHandlers3 g_BMagicWeretigerCopyStepHandlers;
 /* The five step handlers of BMagic_WeretigerBurstUpdate, copied to the stack and run by header.step. */
-extern StepHandlers5 D_801EEC5C;
+extern const StepHandlers5 D_801EEC5C;
 /* D_801EEC70 */
-extern StepHandlers3 g_BMagicWeretigerImageStepHandlers;
+extern const StepHandlers3 g_BMagicWeretigerImageStepHandlers;
 
 /* The screen offset of the ring centre from a battler, by facing. */
 extern s8 D_801F138C[][2];

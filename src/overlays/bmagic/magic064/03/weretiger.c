@@ -754,12 +754,12 @@ MATCH static void BMagic_ProjectCell(s32 px, s32 py, AreaCell* out) {
     out->tile_y = 0;
 }
 
-StepHandlers12 D_801EEC10 = {{BMagic_WeretigerPose, BMagic_WeretigerWaitPose, BMagic_WeretigerFocusActor, BMagic_WeretigerBurst, BMagic_DoNothing, BMagic_WeretigerCopyAlloc,
-                              BMagic_WeretigerFreeFadeTarget, BMagic_DoNothing_801EF29C, BMagic_WeretigerLoadForm, BMagic_WeretigerFadeIn, BMagic_WeretigerWaitScript, BMagic_WeretigerReturn}};
+const StepHandlers12 D_801EEC10 = {{BMagic_WeretigerPose, BMagic_WeretigerWaitPose, BMagic_WeretigerFocusActor, BMagic_WeretigerBurst, BMagic_DoNothing, BMagic_WeretigerCopyAlloc,
+                                    BMagic_WeretigerFreeFadeTarget, BMagic_DoNothing_801EF29C, BMagic_WeretigerLoadForm, BMagic_WeretigerFadeIn, BMagic_WeretigerWaitScript, BMagic_WeretigerReturn}};
 
-StepHandlers4 g_BMagicWeretigerChildStepHandlers = {{BMagic_WeretigerCopyUpdate, BMagic_WeretigerBurstUpdate, BMagic_WeretigerImageUpdate, BMagic_DispatchEffectStep}};
+const StepHandlers4 g_BMagicWeretigerChildStepHandlers = {{BMagic_WeretigerCopyUpdate, BMagic_WeretigerBurstUpdate, BMagic_WeretigerImageUpdate, BMagic_DispatchEffectStep}};
 
-StepHandlers3 g_BMagicWeretigerCopyStepHandlers = {{BMagic_WeretigerNextStep, BMagic_WeretigerCopyDispatch, Effect_End}};
-StepHandlers5 D_801EEC5C                        = {{BMagic_WeretigerBurstStart, BMagic_WeretigerBurstSpawn, BMagic_WeretigerBurstGrow, BMagic_WeretigerBurstWaitOwner, BMagic_WeretigerBurstEnd}};
+const StepHandlers3 g_BMagicWeretigerCopyStepHandlers = {{BMagic_WeretigerNextStep, BMagic_WeretigerCopyDispatch, Effect_End}};
+const StepHandlers5 D_801EEC5C                        = {{BMagic_WeretigerBurstStart, BMagic_WeretigerBurstSpawn, BMagic_WeretigerBurstGrow, BMagic_WeretigerBurstWaitOwner, BMagic_WeretigerBurstEnd}};
 
-StepHandlers3 g_BMagicWeretigerImageStepHandlers = {{BMagic_WeretigerImagePlay, BMagic_WeretigerImageNext, BMagic_WeretigerImageEnd}};
+const StepHandlers3 g_BMagicWeretigerImageStepHandlers = {{BMagic_WeretigerImagePlay, BMagic_WeretigerImageNext, BMagic_WeretigerImageEnd}};
