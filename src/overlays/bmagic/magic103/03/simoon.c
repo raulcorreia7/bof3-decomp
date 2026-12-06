@@ -1,6 +1,8 @@
 /* magic103: one source file; the bytes show no boundary inside this image. */
 #include "magic103_03.h"
 
+static Callback s_BMagicSimoonDomeStepHandlers[];
+
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
@@ -54,11 +56,11 @@ static void BMagic_SimoonDrawShadow(void);
 
 /* func_801EEF0C */
 MATCH static void BMagic_SimoonDomeUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW(g_BMagicSimoonDomeStepHandlers, BMagic_SimoonDrawDome);
+    BMAGIC_DISPATCH_AND_DRAW(s_BMagicSimoonDomeStepHandlers, BMagic_SimoonDrawDome);
 }
 
 /* func_801EEF94 */
-MATCH void BMagic_SimoonDomePlace(void) {
+MATCH static void BMagic_SimoonDomePlace(void) {
     PartyMember* src;
 
     src                                 = g_Battle.selected_actor;
@@ -71,7 +73,7 @@ MATCH void BMagic_SimoonDomePlace(void) {
 }
 
 /* func_801EEFF4 */
-MATCH void BMagic_SimoonDomeGrow(void) {
+MATCH static void BMagic_SimoonDomeGrow(void) {
     u8 counter;
 
     if (SELF(PartyMember)->arg.count == 4) {
@@ -86,7 +88,7 @@ MATCH void BMagic_SimoonDomeGrow(void) {
 }
 
 /* func_801EF094 */
-MATCH void BMagic_SimoonDomeEnd(void) {
+MATCH static void BMagic_SimoonDomeEnd(void) {
     u8 count;
 
     g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->arg.count * 4) + 0xC0;
@@ -393,4 +395,4 @@ MATCH static void BMagic_SimoonDrawShadow(void) {
 
 Callback g_BMagicEffectModeHandlers[3] = {BMagic_SimoonDomeUpdate, BMagic_SimoonGlowUpdate, BMagic_SimoonShadowUpdate};
 
-Callback g_BMagicSimoonDomeStepHandlers[3] = {BMagic_SimoonDomePlace, BMagic_SimoonDomeGrow, BMagic_SimoonDomeEnd};
+static Callback s_BMagicSimoonDomeStepHandlers[3] = {BMagic_SimoonDomePlace, BMagic_SimoonDomeGrow, BMagic_SimoonDomeEnd};
