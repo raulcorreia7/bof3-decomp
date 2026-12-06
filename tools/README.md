@@ -123,6 +123,7 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 | `check-headers` | a public header does not compile alone                                                  | compiler   |
 | `objdiff`       | a unit has no compiled object, or the objdiff project cannot be written (about 10 s)  | disc       |
 | `check-plain`   | a source does not build as plain C                                                      | compiler   |
+| `symbol-rows`   | an image references a readable name that no row of its symbol tables or layout defines, so the link has no address for it | compiler   |
 | `check-tree`    | an added line has a register pin, decompiler local, stack name, task offset, m2c macro, raw address (a 7- or 8-digit hex literal inside the RAM, scratchpad or hardware ranges), duplicate prototype, wrong header guard or shared body; a prototype differs from its definition without a `sig-kept:` note; a tracked file is game data or over 1 MiB, a relative include or import, a `../` splat row, an old-style (K&R) definition, or an enum member | none |
 | `externs`       | a `.c` file gains an `extern` line                                                      | none       |
 | `check-asm`   | there are more `INCLUDE_ASM` lines than at the base ref, in total or in one image       | none       |
@@ -144,6 +145,8 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 `check-plain` skips a source whose plain preprocessed text compiled before: the keys are empty files
 under `~/.cache/bof3-cc/plain`, shared like the object cache, so a header change recompiles only the
 sources that include it. `BOF3_CC_CACHE=0` turns that off, and `HEAVY_JOBS` caps its jobs.
+`symbol-rows` compiles the same plain text to assembly and reads the names it references; its cache is
+`~/.cache/bof3-cc/rows`.
 
 ## Worktrees
 

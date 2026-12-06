@@ -358,7 +358,8 @@ extern Callback        D_800B44D4[4];
 /* D_800B44E4 */
 extern Callback        g_BattleEscapeScrollModeHandlers[3];
 /* D_800B46E4 */
-extern u8*             D_800B470C[4];
+/* D_800B470C */
+extern u8*             g_BattleCategoryEffectIds[4];
 /* D_800B471C */
 extern Callback        g_BattleItemEffects[130];
 extern u8              g_BattleEscapeThresholds[];
@@ -430,7 +431,8 @@ extern u8 g_BattleBossModule[];
 /* D_800B65F8 */
 extern BattleSelection       g_BattleSelections[];
 extern BattleSelectionAction D_800B65FC[];
-extern u8                    D_800B6BF0[4];
+/* D_800B6BF0 */
+extern u8                    g_BattleStatChangeStats[4];
 /* D_800B6BF4 */
 extern Callback              g_BattleEffectActorModeHandlers[4];
 /* D_800B6C04 */
@@ -749,7 +751,8 @@ void        Battle_CureAilments(void);
 void        Battle_ReviveOneHP(void);
 /* func_8009E184 */
 void        Battle_CastChlorine(void);
-void        func_8009E1E0(void);
+/* func_8009E1E0 */
+void        Battle_ChangePower(void);
 /* func_8009E200 */
 void        Battle_Heal20AP(void);
 /* func_8009E224 */
@@ -758,8 +761,10 @@ void        Battle_Heal100AP(void);
 void        Battle_DrainHP(void);
 /* func_8009E500 */
 extern void Battle_DrainAP(void);
-void        func_8009E7C4(void);
-void        func_8009E7E4(void);
+/* func_8009E7C4 */
+void        Battle_ChangeDefense(void);
+/* func_8009E7E4 */
+void        Battle_ChangeAgility(void);
 /* func_8009E804 */
 void        Battle_InflictSleep(void);
 /* func_8009E824 */
@@ -781,7 +786,8 @@ void        func_8009EC48(void);
 void        Battle_CastCharge(void);
 /* func_8009EECC */
 void        Battle_CastChill(void);
-void        func_8009EF08(void);
+/* func_8009EF08 */
+void        Battle_ChangeIntelligence(void);
 void        func_8009EF28(void);
 /* func_8009EFB8 */
 void        Battle_DealActionElementDamage(void);
@@ -962,12 +968,12 @@ s32         Battle_CalcHeal(u8 unused, u8 battler_index);
 void        Battle_AddStatus(u8 battler_index, u16 status_mask);
 /* func_800A36F0 */
 u16         Battle_CureStatus(u8 battler_index, u16 status_mask);
-extern void Battle_AddStatClamped(s16 delta, u8 battler_index);
+extern void Battle_AddStatClamped(s16 delta, u8 stat_index);
 u8          Battle_PickAbility(u8 battler_index, u8 selection_type);
 u8          Battle_RollKyrieHit(u8 battler_index, u8 selection_type);
 void        Battle_MarkDamageApplied(void);
 /* func_800A403C */
-u8          Battle_ApplyStatChange(u8 battler_index);
+u8          Battle_ApplyStatChange(u8 stat_index);
 /* func_800A41D8 */
 u8          Battle_InflictStatus(s32 status_mask);
 /* func_800A4238 */
@@ -1351,10 +1357,10 @@ static inline void Battle_SeedQueuedSlotPanel(u8 unk14, u8 unk08) {
     g_UIPanelCurrent->state         = (u8)(g_UIPanelCurrent->state + 1);
 }
 
-u8 Battle_AddAbilityStat(u8 battler_index);
+u8 Battle_AddAbilityStat(u8 stat_index);
 
 /* func_800AED5C */
-u8 Battle_CanTarget(s32 selector, u32 battler_index);
+u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
 
 void Battle_MoveRangeToward(BattleRange* target, s32 step);
 

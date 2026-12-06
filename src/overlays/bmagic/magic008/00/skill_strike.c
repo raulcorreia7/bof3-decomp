@@ -294,7 +294,7 @@ MATCH static void BMagic_SkillStrikeSpawnFollowUp(void) {
         SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
         SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
-        if (Battle_CanTarget(g_BMagicSkillStrikeSpawnFollowUpStepHandlers[SELF(PartyMember)->pick.variant & 3], g_Battle.target_selector) & BYTE_MASK) {
+        if (Battle_TryStatChange(g_BattleStatChangeStats[SELF(PartyMember)->pick.variant & 3], g_Battle.target_selector) & BYTE_MASK) {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72);
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;

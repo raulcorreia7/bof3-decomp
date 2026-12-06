@@ -5974,7 +5974,7 @@ MATCH void Fishing_FishSwim(void) {
                 work = SELF(FishingState);
                 if (work->bounce.half.key == 0 && !(roll & 0x3) && D_80145E92[0] != 4 && work->cue_index != FISHING_IDLE_CUE) {
                     D_801E3200 = 1;
-                    Area_SceneSelectRecord(*(u16*)(D_801E2ACA + work->cue_index * sizeof(FishingSceneCue)));
+                    Area_SceneSelectRecord(FISHING_ENTRY(work->cue_index)->hook_scene_id);
                     if (!(*SELF(u8) & ACTOR_FLAG_OFFSCREEN)) {
                         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
                     }
@@ -6040,7 +6040,7 @@ MATCH void Fishing_FishTurn(void) {
 
     if ((Script_AnimStepLoop() & BYTE_MASK) != 0) {
         D_801E3200 = 0;
-        Area_SceneSelectRecord(*(u16*)(g_FishingSpecies + SELF(FishingState)->cue_index * 0x24));
+        Area_SceneSelectRecord(FISHING_ENTRY(SELF(FishingState)->cue_index)->scene_id);
 
         work        = SELF(FishingState);
         work->flags = (work->flags | ACTOR_FLAG_SEMI_TRANSPARENT);
@@ -6565,7 +6565,7 @@ MATCH void Fishing_StartCueScene(void) {
     SELF(FishingState)->bounce.unk_3C = 0;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
 
-    Area_SceneSelectRecord(*(u16*)(D_801E2ACA + SELF(FishingState)->cue_index * 36));
+    Area_SceneSelectRecord(FISHING_ENTRY(SELF(FishingState)->cue_index)->hook_scene_id);
 
     record        = SELF(FishingState);
     record->flags = (record->flags & ~ACTOR_FLAG_SEMI_TRANSPARENT);
@@ -6924,7 +6924,7 @@ MATCH static s32 Fishing_CatchScore(u8 row_index, u16 value) {
     s32 limit;
     s32 q;
 
-    limit = D_801E2AD7[row_index * 0x24];
+    limit = FISHING_ENTRY(row_index)->catch_limit;
     if (value >= (u32)limit) {
         return *(u16*)(D_801E2ADA + row_index * 0x24);
     }

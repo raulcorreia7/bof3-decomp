@@ -15,7 +15,7 @@ extern BattleEffect D_801EFCA4[];
 #define BMAGIC_EFFECT_SLOTS D_801EFCA4
 #define BMAGIC_EFFECT_COUNT 64
 /* func_800AED5C */
-u8 Battle_CanTarget(s32 selector, u32 battler_index);
+u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
 
 void BMagic_WardOfLightBrighten(void);
 void BMagic_WardOfLightFade(void);

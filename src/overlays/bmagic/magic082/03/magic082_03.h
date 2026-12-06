@@ -21,10 +21,11 @@ void BMagic_SteroidsSpikeDraw(void);
 /* func_801F0A84 */
 void BMagic_SteroidsSpikeDrawGlow(s32 radius);
 
-/* battle/battle/15: the target selector of each effect side, and the test of a selector against the target. */
-extern u8 D_800B6BF0[];
+/* battle/battle/15: the stat each variant of the stat change effect changes, and the try of that change on a battler. */
+/* D_800B6BF0 */
+extern u8 g_BattleStatChangeStats[];
 /* func_800AED5C */
-u8        Battle_CanTarget(s32 selector, u32 battler_index);
+u8        Battle_TryStatChange(s32 stat_index, u32 battler_index);
 
 /* The colours of the four triangles of the upper and the lower fan, per colour row. */
 extern u8 D_801F0C9C[][4][3];

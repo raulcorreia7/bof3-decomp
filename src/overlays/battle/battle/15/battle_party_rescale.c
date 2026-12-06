@@ -212,7 +212,7 @@ MATCH static bool Battle_RollLearn(s32 slot) {
     if (Battle_SlotIsBlocked(slot) & BYTE_MASK) {
         return 0;
     }
-    if (!(g_Game.members[slot].u.turn.damage_flags.volatile_value & BATTLER_DAMAGE_COMMAND_ENTERED)) {
+    if (!(g_Game.members[slot].u.turn.damage_flags.volatile_value & BATTLER_DAMAGE_EXAMINING)) {
         return 0;
     }
     if (g_Game.members[slot].u.turn.command.target != LOBU(g_Battle.active_battler)) {
@@ -233,7 +233,7 @@ MATCH static bool Battle_RollLearn(s32 slot) {
 }
 
 /* For an ability that cannot be learned: the slot must be free, examining the
- * active battler (BATTLER_DAMAGE_COMMAND_ENTERED, which only the Examine confirm
+ * active battler (BATTLER_DAMAGE_EXAMINING, which only the Examine confirm
  * sets) and have a free skill row; then a one-in-two roll.
  */
 /* func_800AA7A0 */
@@ -244,7 +244,7 @@ MATCH static bool Battle_RollCantLearn(u8 slot) {
     if (Battle_SlotIsBlocked(slot) != 0) {
         return 0;
     }
-    if ((g_Game.members[slot].u.turn.damage_flags.value & BATTLER_DAMAGE_COMMAND_ENTERED) == 0) {
+    if ((g_Game.members[slot].u.turn.damage_flags.value & BATTLER_DAMAGE_EXAMINING) == 0) {
         return 0;
     }
     if (g_Game.members[slot].u.turn.command.target != g_Battle.active_battler) {

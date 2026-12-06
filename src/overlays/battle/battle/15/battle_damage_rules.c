@@ -443,14 +443,14 @@ MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
  * resolves the semantic names; they do not affect compilation. */
 
 /* func_800A39B4 */
-MATCH void Battle_AddStatClamped(s16 delta, u8 battler_index) {
+MATCH void Battle_AddStatClamped(s16 delta, u8 stat_index) {
     s8* record;
     s8  stat;
     s32 total;
     s8  clamped;
 
     /* FAKE: volatile-drop cell read. */
-    record = *(s8**)&g_Battle.target_record + battler_index;
+    record = *(s8**)&g_Battle.target_record + stat_index;
     stat   = record[0x14];
     total  = stat + delta;
     if (total >= 51) {
@@ -560,12 +560,12 @@ MATCH void Battle_MarkDamageApplied(void) {
 }
 
 /* func_800A403C */
-MATCH u8 Battle_ApplyStatChange(u8 battler_index) {
+MATCH u8 Battle_ApplyStatChange(u8 stat_index) {
     u16 index;
     u8  saved;
 
     Battle_MarkDamageApplied();
-    saved = battler_index;
+    saved = stat_index;
     if (Battle_PickAbility(g_BattleActiveBattler, g_BattleTarget) != 0) {
         return 1;
     }
@@ -576,7 +576,7 @@ MATCH u8 Battle_ApplyStatChange(u8 battler_index) {
     return 0;
 }
 
-MATCH u8 Battle_AddAbilityStat(u8 battler_index) {
+MATCH u8 Battle_AddAbilityStat(u8 stat_index) {
     u16 index;
 
     if (Battle_PickAbility(g_BattleActiveBattler, g_BattleTarget) != 0) {
@@ -584,19 +584,19 @@ MATCH u8 Battle_AddAbilityStat(u8 battler_index) {
     }
     index = g_BattleActionId;
     /* kept: the volatile table read changes the retail register schedule. */
-    Battle_AddStatClamped((s8)((Ability*)g_Abilities)[index].power, battler_index);
+    Battle_AddStatClamped((s8)((Ability*)g_Abilities)[index].power, stat_index);
     Battle_RescaleStats(g_Battle.target);
     return false;
 }
 
-MATCH static s32 Battle_AddStatDirect(s32 selection_type, s32 battler_index) {
+MATCH static s32 Battle_AddStatDirect(s32 stat_index, s32 delta) {
     u8 type;
 
-    type = selection_type;
+    type = stat_index;
     if (Battle_PickAbility(g_Battle.active_battler, g_Battle.target) != 0) {
         return 1;
     }
-    Battle_AddStatClamped((s8)battler_index, type);
+    Battle_AddStatClamped((s8)delta, type);
     Battle_RescaleStats(g_Battle.target);
     return 0;
 }

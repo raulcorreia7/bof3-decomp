@@ -13,7 +13,7 @@
 #define BMAGIC_SKILL_STRIKE_FOLLOW_UP_MIND_FLAY 7
 
 /* D_800B6BF0 */
-extern u8            g_BMagicSkillStrikeSpawnFollowUpStepHandlers[];
+extern u8            g_BattleStatChangeStats[];
 extern StepHandlers4 D_801EEC04;
 
 extern StepHandlers3 D_801EEC14;
@@ -34,7 +34,7 @@ extern StepHandlers7  g_BMagicSkillStrikeTwoBlowsStepHandlers;
 extern StepHandlers10 D_801EECC8;
 extern Offset2        D_801F1C04[];
 /* func_800AED5C */
-u8                    Battle_CanTarget(s32 selector, u32 battler_index);
+u8                    Battle_TryStatChange(s32 stat_index, u32 battler_index);
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */
 /* func_800AFB48 */
 u32                   Battle_CopyCellPalette(PartyMember* record);

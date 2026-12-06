@@ -136,7 +136,7 @@ MATCH u8 Battle_CanPartyReprisal(void) {
     }
 
     work = g_Game.current;
-    if ((work->u.turn.damage_flags.value & BATTLER_DAMAGE_COMMAND_ENTERED) != 0u) {
+    if ((work->u.turn.damage_flags.value & BATTLER_DAMAGE_EXAMINING) != 0u) {
         return 0u;
     }
     if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {

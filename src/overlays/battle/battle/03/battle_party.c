@@ -513,7 +513,7 @@ MATCH void Battle_PartyDamageStart(void) {
     if (HAS_STATUS(*stats_work, 0x800)) {
         D_801EC2EE = 1;
     }
-    if (stats_work->u.turn.damage_flags.value & BATTLER_DAMAGE_COMMAND_ENTERED) {
+    if (stats_work->u.turn.damage_flags.value & BATTLER_DAMAGE_EXAMINING) {
         D_801EC303 = (D_801EC303 + 25 >= 100) ? 100 : D_801EC303 + 25;
     }
     switch (LOBU(g_Battle.action_type)) {

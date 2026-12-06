@@ -3,7 +3,7 @@
 
 static void Area_MyriaStationCopyRect(s32 source_y, s32 dest_y);
 static void Area_MyriaStationDoorDrawPart(s32 frame);
-static void Area_MyriaStationPanelDraw(s32 mode, s32 value);
+static void Area_MyriaStationPanelDraw(s32 half, s32 value);
 
 /* func_801F2C48 */
 MATCH static void Area_RunStep(void) {
@@ -361,9 +361,10 @@ MATCH static void Area_MyriaStationPanelClose(void) {
     Area_MyriaStationPanelDraw(1, 1);
 }
 
-/* Draws the three runs of the mode's board: a draw-mode packet and a projected quad per run. */
+/* Draws the three runs of one half of the panel, shifted by the open amount (screen_y) times the
+ * half's g_AreaMyriaStationPanelShifts entry: a draw-mode packet and a projected quad per run. */
 /* func_801F3FBC */
-MATCH static void Area_MyriaStationPanelDraw(s32 mode, s32 value) {
+MATCH static void Area_MyriaStationPanelDraw(s32 half, s32 value) {
     POLY_FT4* prim;
     s32       tpage;
     s32       i;
@@ -372,8 +373,8 @@ MATCH static void Area_MyriaStationPanelDraw(s32 mode, s32 value) {
     long      p;
     long      flag;
 
-    factor                 = g_AreaMyriaStationPanelDrawModeHandlers[mode];
-    g_ScratchPad.unk_34[0] = (((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) - 0x40) + mode * 0xC0 - SELF(Actor)->screen_y * factor;
+    factor                 = g_AreaMyriaStationPanelShifts[half];
+    g_ScratchPad.unk_34[0] = (((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) - 0x40) + half * 0xC0 - SELF(Actor)->screen_y * factor;
     g_ScratchPad.unk_34[1] = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) - 0x40;
 
     i = 0;
@@ -391,7 +392,7 @@ MATCH static void Area_MyriaStationPanelDraw(s32 mode, s32 value) {
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
                       &flag);
-        Area_ApplyTileToQuad(D_801F5358[SELF(Actor)->param.value][mode][i], prim, 1);
+        Area_ApplyTileToQuad(D_801F5358[SELF(Actor)->param.value][half][i], prim, 1);
         i++;
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)value, sizeof(POLY_FT4));
     } while (i < 3);
