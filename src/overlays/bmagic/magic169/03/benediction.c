@@ -7,7 +7,7 @@ static void BMagic_DrawRingQuads(void);
 static void BMagic_DrawRingTriangles(void);
 
 /* func_801EEC38 */
-MATCH void BMagic_BenedictionTask(void) {
+MATCH static void BMagic_BenedictionTask(void) {
     StepHandlers4 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
