@@ -20,11 +20,8 @@ typedef enum BMagicInfluenceEffectMode {
 #define BMAGIC_INFLUENCE_RING_COUNT 3
 
 /* D_801F0504 */
-extern Callback g_BMagicInfluenceRightRingStepHandlers[];
 /* D_801F0518 */
-extern Callback g_BMagicInfluenceLeftRingStepHandlers[];
 /* The mark steps follow the left ring's two steps. */
-extern Callback g_BMagicInfluenceMarkStepHandlers[];
 
 /* The edge phases of the three triangles of each fan, in 64ths of a turn. */
 /* D_801F0534 */
