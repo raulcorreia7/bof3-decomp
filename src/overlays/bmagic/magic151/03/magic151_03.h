@@ -33,7 +33,9 @@ extern s32         D_801EC368;
 extern s32         D_801EC36C;
 
 void func_800A68A4(void);
+
 void func_801DE190(u8 slot);
+
 void func_801DE1B0(u8 slot);
 /* func_801F14D0 */
 void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask);

@@ -1,7 +1,10 @@
 /* magic111: one source file; the bytes show no boundary inside this image. */
 #include "magic111_03.h"
 
-static const StepHandlers3 D_801EEC10;
+static void Effect_End(void);
+static void func_801EF0F0(void);
+
+static const StepHandlers3 D_801EEC10 = {{func_801EF0C0, func_801EF0F0, Effect_End}};
 static Callback            D_801EFAA8[];
 static Callback            D_801EFAB8[];
 
@@ -199,8 +202,6 @@ MATCH static void func_801EF970(void) {
 
     EFFECT_DRAW_FULL_SCREEN_QUAD(BMAGIC_LAYER_OVER_BATTLERS);
 }
-
-static const StepHandlers3 D_801EEC10 = {{func_801EF0C0, func_801EF0F0, Effect_End}};
 
 Callback g_BMagicEffectModeHandlers[3] = {func_801EF03C, func_801EF158, func_801EF7F8};
 
