@@ -194,7 +194,7 @@ NON_MATCHING void UI_WindowDrawOutline(s32 x, s32 y, s32 width, s32 height, s32 
 
     frame_height = height;
     mode_a       = 2;
-    color        = *(u16*)(MEM_PTR(u8, 0x80033A08u) + ((GAME_WINDOW_STYLE << 6) | 0x20));
+    color        = *(u16*)((u8*)D_80033A08 + ((GAME_WINDOW_STYLE << 6) | 0x20));
     r            = PSX_COLOR_R(color) << 3;
     g            = PSX_COLOR_G(color) << 3;
     b            = PSX_COLOR_B(color) << 3;
