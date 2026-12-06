@@ -103,7 +103,7 @@ MATCH void BMagic_WardOfLightFade(void) {
         selector = (u8*)&g_Battle.target_selector;
         Battle_FadePoisonedBattler(*selector);
         if (g_Battle.action_id == ABILITY_WARDOFLIGHT) {
-            if (Battle_CanTarget(1, *selector) & BYTE_MASK) {
+            if (Battle_TryStatChange(1, *selector) & BYTE_MASK) {
                 slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72);
                 work                               = SELF(PartyMember);
                 g_BattleEffects[slot].pick.vars    = 0;

@@ -15,6 +15,6 @@ void Effect_CountDownTimer(void);
 void Effect_CountUpAndStepAt32(void);
 void Effect_CountUpTimersAndStep(void);
 
-u8 Battle_CanTarget(s32 selector, u32 battler_index);
+u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
 
 #endif

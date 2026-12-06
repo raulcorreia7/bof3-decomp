@@ -21,7 +21,7 @@ MATCH static void BMagic_SteroidsFade(void) {
     if (timer == 0) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
-        if (Battle_CanTarget(D_800B6BF0[SELF(PartyMember)->pick.variant], g_Battle.target_selector) & BYTE_MASK) {
+        if (Battle_TryStatChange(g_BattleStatChangeStats[SELF(PartyMember)->pick.variant], g_Battle.target_selector) & BYTE_MASK) {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72) & BYTE_MASK;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;

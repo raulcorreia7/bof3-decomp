@@ -106,7 +106,7 @@ MATCH static void BMagic_MolassesApply(void) {
     if (SELF(PartyMember)->param.timer != 0) {
         return;
     }
-    if (Battle_CanTarget(D_800B6BF0[SELF(PartyMember)->pick.variant], g_Battle.target_selector) & BYTE_MASK) {
+    if (Battle_TryStatChange(g_BattleStatChangeStats[SELF(PartyMember)->pick.variant], g_Battle.target_selector) & BYTE_MASK) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant + 4;
