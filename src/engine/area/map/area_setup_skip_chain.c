@@ -8,7 +8,7 @@ MATCH u8* Area_SkipSetupIf(u8* script) {
 
     /* The barrier keeps the +3 cursor bump below the callee-save stores. */
     /* FAKE: FAKE_BARRIER holds the retail store order. */
-    FAKE_BARRIER();
+    FAKE_ORDER_FENCE();
     script += 3;
     opcode = *script;
     while (opcode != AREA_SETUP_CONTROL_BLOCK_END) {

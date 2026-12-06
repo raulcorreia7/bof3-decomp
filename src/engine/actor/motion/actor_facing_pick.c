@@ -97,8 +97,7 @@ MATCH u8 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
     u8  best;
     u8  i;
     u8  route;
-    /* FAKE: retail keeps the x coordinate in a0. */
-    FAKE_REG(s32, wx, "a0");
+    s32 wx;
     /* FAKE: retail keeps the y coordinate in v0. */
     FAKE_REG(s32, wy, "v0");
     const s32* px;
@@ -122,7 +121,8 @@ MATCH u8 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
         if ((Actor_IsAheadBlocked(entity) & BYTE_MASK) == 0) {
             route = SELF(Actor)->direction;
             wx    = SELF(Actor)->pos.x.fixed;
-            wy    = SELF(Actor)->pos.y.fixed;
+            FAKE_USE(wx); /* FAKE: preserves the retail register allocation. */
+            wy = SELF(Actor)->pos.y.fixed;
             route &= 7;
             px = &g_FacingStepOffsets[route].x;
             py = &g_FacingStepY[route * 2];

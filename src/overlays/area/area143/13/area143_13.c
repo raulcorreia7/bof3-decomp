@@ -404,7 +404,7 @@ MATCH static void func_801F3AF4(void) {
             g_ScenarioState.sub_step = 8;
             g_UIMessageRequest       = MSG_AREA143_075;
             /* FAKE: retail keeps the count load after the request store. */
-            FAKE_BARRIER();
+            FAKE_ORDER_FENCE();
             work->unk_7E++;
         } else {
             g_ScenarioState.sub_step = 0xA;

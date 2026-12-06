@@ -28,20 +28,19 @@ MATCH void Game_BattleQueueEncounterTurns(void) {
 
 /* func_801BEE5C */
 MATCH bool Game_BattleLoadPartyScripts(void) {
-    s32 slot;
-    s32 off;
-    u8  count;
-    s32 initial_count;
-    s32 phase2_count;
-    s32 index;
-    s32 type;
-    u8  sel;
-    s32 scan;
-    u16 flags;
-    u8* rec;
-    u8* phase2_rec;
-    /* FAKE: pin base to v0 for copy. */
-    FAKE_REG(u8*, phase2_base, "v0");
+    s32  slot;
+    s32  off;
+    u8   count;
+    s32  initial_count;
+    s32  phase2_count;
+    s32  index;
+    s32  type;
+    u8   sel;
+    s32  scan;
+    u16  flags;
+    u8*  rec;
+    u8*  phase2_rec;
+    u8*  phase2_base;
     u8*  tbl;
     u8*  base;
     u16* source;
@@ -108,6 +107,7 @@ phase2:
     do {
         index       = 0;
         phase2_base = (u8*)g_Game.members + off;
+        FAKE_USE(phase2_base); /* FAKE: preserves the retail register allocation. */
         phase2_rec  = phase2_base;
         g_GameState = phase2_rec;
         SELF_SET(phase2_rec);
@@ -530,7 +530,7 @@ MATCH void func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode) {
     u8* base;
     u8* order;
     u8* dest;
-    FAKE_REG(u8*, feed, "t1"); /* FAKE: record base reloads into t1. */
+    u8* feed;
     u8* mask;
     FAKE_REG(u32, addr, "v0"); /* FAKE: work base staged in v0. */
     u8  type;
@@ -615,8 +615,8 @@ MATCH void func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode) {
                     SELF(Actor)->pos.x.fixed                  = 0;
                     SELF(Actor)->pos.y.fixed                  = 0;
                     SELF(Actor)->pos.z.fixed                  = 0;
-                    type                                      = g_CharSlot[*order];
                     feed                                      = D_80145F04;
+                    type                                      = g_CharSlot[*order];
                     dest                                      = feed + off;
                     koff                                      = (type & BYTE_MASK) * PARTY_RECORD_STRIDE;
                     rec                                       = (Character*)(koff + (u32)base);
@@ -624,7 +624,7 @@ MATCH void func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode) {
                     *(Character*)dest                         = *rec;
                     if (!(SELF(Actor)->active_flags & 0x1)) {
                         Party_MemberLoadSprite(*order, i & BYTE_MASK);
-                        FAKE_BARRIER(); /* FAKE: keeps order++ past the call. */
+                        FAKE_ORDER_FENCE(); /* FAKE: keeps order++ past the call. */
                         order++;
                     } else {
                         Party_MemberLoadSprite(*order, i & BYTE_MASK);

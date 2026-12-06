@@ -101,7 +101,7 @@ MATCH void func_801BEBB0(void) {
                     g_SpawnedActors[id].vx           = s_BattleStartOffsets[cell[0]][0];
                     g_SpawnedActors[id].selection    = s_BattleStartOffsets[cell[0]][1];
                     /* FAKE: keeps the selection store ahead of the work record's id store (retail order). */
-                    FAKE_BARRIER();
+                    FAKE_ORDER_FENCE();
                     D_80145E9B = id;
                 }
                 count++;

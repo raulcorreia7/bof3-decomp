@@ -130,7 +130,7 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
                 work                = SELF(Actor);
                 GAME_ENTITY_COUNTER = mode;
                 /* FAKE: counter store before work read. */
-                FAKE_BARRIER();
+                FAKE_ORDER_FENCE();
                 if ((work->script_pc != mode) && (mode == *(table + state->cursor + 2)))
                     SND_SEPlay((u16)(0x200u | *(table + state->cursor + 1)));
             }

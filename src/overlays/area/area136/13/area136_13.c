@@ -206,7 +206,7 @@ MATCH void Area_BoostCounterEvent(void) {
             break;
         case 10:
             SYS_SetFlag(g_SceneFlags, 0x2E);
-            FAKE_BARRIER(); /* FAKE: sets the state address after the flag call. */
+            FAKE_ORDER_FENCE(); /* FAKE: sets the state address after the flag call. */
             state = &g_GameStateIndex;
             if (*state != GAME_REQUEST_MESSAGE) {
                 UI_MessageStartArea(MSG_AREA136_ID_ACCEPTED);

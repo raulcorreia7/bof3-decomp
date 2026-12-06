@@ -12,7 +12,7 @@ MATCH void Area_TrailStart(void) {
     SELF(Actor)->pos.x.fixed = TO_COORD(1);
     SELF(Actor)->pos.y.fixed = TO_COORD(37);
     SELF(Actor)->pos.z.fixed = 0x03800000;
-    FAKE_BARRIER(); /* FAKE: keeps the D_800E4B3E store below the work stores */
+    FAKE_ORDER_FENCE(); /* FAKE: keeps the D_800E4B3E store below the work stores */
     D_800E4B3E = 0x60;
     do {
         Trail_Update(AREA_TRAIL);

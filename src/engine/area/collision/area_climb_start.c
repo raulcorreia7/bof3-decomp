@@ -157,7 +157,7 @@ MATCH void Area_ClimbDismountBegin(void) {
     *(u16*)(MEM_PTR(u8, 0x8003963Eu) + (slot << 6)) = 0;
     facing                                          = actor->direction;
     /* FAKE: barrier keeps saved ra from sinking below actor load. */
-    FAKE_BARRIER();
+    FAKE_ORDER_FENCE();
     animation = 52;
     if (facing == FACING_LEFT) {
         animation = 55;

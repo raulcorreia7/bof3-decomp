@@ -52,8 +52,8 @@ MATCH static void BMagic_DreamBreathMoteUpdate(void) {
 
 MATCH s32 func_801EEF3C(void) {
     PartyMember* member;
-    FAKE_REG(s32, scroll, "a1"); /* FAKE: pins the scroll offset to retail a1; the best plain form differs in 6 instructions (scroll and battler registers). */
-    u8 count;
+    s32          scroll;
+    u8           count;
 
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
@@ -69,9 +69,9 @@ MATCH s32 func_801EEF3C(void) {
         Effect_RotatePosition(SELF(PartyMember));
         member = SELF(PartyMember);
         member->vars[0] += g_AreaScrollTargetX;
-        FAKE_BARRIER(); /* FAKE: keeps the height read below the velocity store. */
         member->vars[2] = COORD_INT(member->pos.z) + 0x100;
         scroll          = g_AreaScrollTargetY;
+        FAKE_ORDER_FENCE(); /* FAKE: preserves the retail instruction order. */
         member->vars[1] += scroll;
         COORD_INT(member->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;
         member->arg.count        = 0;

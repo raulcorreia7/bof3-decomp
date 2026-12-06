@@ -5791,18 +5791,18 @@ MATCH void Fishing_SpawnFish(void) {
     s32 row_offset;
     s32 walk;
     s32 offset;
-    /* FAKE: the five pins give the retry and clamp retail registers; local-alloc ranks them in another order. */
+    /* FAKE: these pins keep the retry and clamp operands in the retail registers. */
     FAKE_REG(u32, roll, "a1");
     u32 masked;
     FAKE_REG(u32, value, "v1");
     FAKE_REG(u32, next, "v0");
-    FAKE_REG(u32, half, "a0");
+    u32    half;
     Actor* fish;
     Actor* row;
-    FAKE_REG(Actor*, task, "a0");
-    u8  limit;
-    u8  type;
-    u8* table;
+    Actor* task;
+    u8     limit;
+    u8     type;
+    u8*    table;
 
     column    = 0;
     row_index = 0;
@@ -5829,16 +5829,16 @@ MATCH void Fishing_SpawnFish(void) {
                 fish->roll_90 = next;
                 goto retry;
             }
-            half  = limit >> 1;
+            half = limit >> 1;
+            FAKE_USE(half); /* FAKE: preserves the retail register allocation. */
             value = roll;
             if (masked < half) {
                 value = half;
             }
             fish->roll_90 = value;
-            FAKE_BARRIER(); /* FAKE: keep the clamp store before the row and task loads. */
-            row = FISHING_ROW;
-            FAKE_ORDER_FENCE(); /* FAKE: load the row before the task as retail. */
-            /* FAKE: the type offset goes through walk; the permuter found it brings the frame to retail 0x30. */
+            FAKE_ORDER_FENCE(); /* FAKE: keep the clamp store before the row and task loads. */
+            row        = FISHING_ROW;
+            /* FAKE: assigning the type offset to walk preserves the 0x30-byte frame. */
             ROW_VALUE  = FISH_TYPES[SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE] * (row->roll_90 * 10 / LIMIT_TABLE[walk = SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE]) / 10;
             ROW_VALUE2 = ROW_VALUE;
             type       = SELF(Actor)->vars[3];

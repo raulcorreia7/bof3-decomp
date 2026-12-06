@@ -117,7 +117,7 @@ MATCH void Party_FlashDamage(s32 color_index) {
     } while (index < 32);
     g_GfxPalettePending = 1;
     /* FAKE: hold cue arg after store. */
-    FAKE_BARRIER();
+    FAKE_ORDER_FENCE();
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 8));
     g_Game.current->status.field.flags.unsigned_value |= 8;
 }
@@ -274,7 +274,7 @@ MATCH s32 Party_StartFloorDamage(s32 wanted_code, s32 damage_index, s32 find_fac
     }
     enabled = find_facing & BYTE_MASK;
     /* FAKE: holds the loop init after the gate mask. */
-    FAKE_BARRIER();
+    FAKE_ORDER_FENCE();
     i = 0;
     if (enabled) {
         for (;;) {
@@ -282,7 +282,7 @@ MATCH s32 Party_StartFloorDamage(s32 wanted_code, s32 damage_index, s32 find_fac
             result = Game_TestPlacement(SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[route].x * 2, SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[route].y * 2, 0, COORD_INT(SELF(Actor)->pos.z)) &
                      BYTE_MASK;
             /* FAKE: holds the increment after the probe call. */
-            FAKE_BARRIER();
+            FAKE_ORDER_FENCE();
             i++;
             if (!result) {
                 break;

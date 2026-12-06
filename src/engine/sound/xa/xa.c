@@ -30,12 +30,11 @@ MATCH void SND_XAResolveStream(s32 stream_id) {
     s32  limit;
     s32  index;
     s32  base;
-    /* FAKE: bound stays in v1. */
-    FAKE_REG(s32, bound, "v1");
-    s32 second_offset;
+    s32  bound;
+    s32  second_offset;
     /* FAKE: address-taken 8-byte local reserves retail's unused frame slot; the pointer itself is never dereferenced. */
-    u8  buffer[8];
-    u8* buffer_ptr;
+    u8   buffer[8];
+    u8*  buffer_ptr;
     /* FAKE: extra stays in a1. */
     FAKE_REG(s32, extra, "a1");
     /* FAKE: filter_file pointer stays in a2. */
@@ -68,6 +67,7 @@ MATCH void SND_XAResolveStream(s32 stream_id) {
     *(s32*)(filter_file - 0x28) = base;
     extra                       = filter_file[1];
     bound                       = base + (((*entry & 0x7FFF) * scale) + extra);
+    FAKE_USE(bound); /* FAKE: preserves the retail register allocation. */
     *(s32*)(filter_file - 0x28) = bound;
     second_offset               = (((entry[1] & 0x7FFF) * scale) + extra);
     base -= 0x96;

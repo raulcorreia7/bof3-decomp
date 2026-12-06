@@ -242,7 +242,9 @@ MATCH void Area_SetDrawMode(void) {
 
 /* Advances the scratchpad work record's sort key from its grid position, retires the record when the key leaves the ordering table, and otherwise writes the packed key, projects its 16.16 position through the GTE and publishes the resulting screen pair. */
 /* FAKE: the key readers load unk_32 unsigned; the s16 member takes a (u16) cast at the two reads. */
-/* FAKE: pins hold the two cell terms, their sum, the x-whole flag and both pointers in retail's registers; the clobbers keep the origin and fraction loads out of a1 and t0; the fences keep the row offset after the flag copy; the dead count = 0 keeps the flag copy apart from the flag. Best without them: 25 rows. */
+/* FAKE: the pins keep the column, key, whole-X flag and table pointers in retail's registers.
+ * The clobber keeps the origin load out of a1, and the extra use keeps the fraction load out of t0.
+ * The final count assignment keeps the flag copy apart from the flag. */
 /* func_8014D290 */
 MATCH void Area_AddGridActor(void) {
     SVECTOR vec;
@@ -250,7 +252,7 @@ MATCH void Area_AddGridActor(void) {
     s32     p;
     s32     flag;
     FAKE_REG(s32, whole_x, "t0");
-    FAKE_REG(s32, row, "v0");
+    s32 row;
     FAKE_REG(s32, col, "a1");
     const s8* table;
     s16       sort;
@@ -282,17 +284,15 @@ MATCH void Area_AddGridActor(void) {
     if (COORD_FRAC(work->pos.x) != 0) {
         row++;
     }
-    key    = col + row;
-    table  = g_SpriteCellRotations;
-    frac_x = COORD_FRAC(SELF(Actor)->pos.x);
-    FAKE_CLOBBER("t0");
+    key      = col + row;
+    table    = g_SpriteCellRotations;
+    frac_x   = COORD_FRAC(SELF(Actor)->pos.x);
     whole_x  = (frac_x == 0);
     rotation = SELF(Actor)->rotation;
     count    = whole_x;
-    FAKE_ORDER_FENCE();
+    FAKE_USE(frac_x); /* FAKE: keeps the fraction in the retail register. */
     table = rotation * 3 + table;
-    FAKE_ORDER_FENCE();
-    cell = table;
+    cell  = table;
     if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
         base = table + 1;
         cell = base + whole_x;

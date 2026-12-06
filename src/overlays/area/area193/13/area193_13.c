@@ -52,7 +52,7 @@ MATCH static void func_801F2DC8(void) {
     table              = *(struct MessageSelections*)D_801F2C04;
     g_UIMessageRequest = table.pair[selection].first;
     /* FAKE: Retail stores the first field before it loads the second. */
-    FAKE_BARRIER();
+    FAKE_ORDER_FENCE();
     g_SceneEventState.step = table.pair[selection].second;
 }
 

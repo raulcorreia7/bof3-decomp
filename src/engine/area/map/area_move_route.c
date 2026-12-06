@@ -108,7 +108,7 @@ MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) 
     }
     SELF_SET(work);
     /* FAKE: keeps the scratchpad store ahead of the call-argument setup. */
-    FAKE_BARRIER();
+    FAKE_ORDER_FENCE();
     Area_GetRoutePointOffset((s32*)&buf.vx, selector_type);
     current = SELF(Actor);
     buf.vx += current->pos.x.fixed;

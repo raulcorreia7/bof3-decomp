@@ -144,7 +144,7 @@ MATCH s32 func_800AA368(void) {
     mask   = (u8)((D_801CA71C[action->unk_02].mask >> 9) & 1);
     active = g_Battle.target_selector;
     /* FAKE: keeps the count clear at the head of the branch (it fills the branch delay slot, not the load delay). */
-    FAKE_BARRIER();
+    FAKE_ORDER_FENCE();
     count = 0;
     if (active & 0xC0) {
         for (slot = 0; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {

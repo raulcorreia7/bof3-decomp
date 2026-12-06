@@ -254,7 +254,7 @@ MATCH void EMI_VABLoadHeader(void) {
         *table_word                     = g_EmiBankLinks[(u8)index].word;
         g_EmiBankLinks[(u8)index].state = 0;
         /* FAKE: keeps the owner-byte reload below both table stores. */
-        FAKE_BARRIER();
+        FAKE_ORDER_FENCE();
 
         if (g_SelectionEffectVoices[g_EmiEntryBank] != -1) {
             SsUtAllKeyOff(0);
@@ -352,7 +352,7 @@ MATCH s32 EMI_NextEntry(u8 slot) {
         g_EmiStep        = 0;
         g_EmiEntryType   = toc_entry->type;
         /* FAKE: barrier holds the return constant after the state store. */
-        FAKE_BARRIER();
+        FAKE_ORDER_FENCE();
         result = 1;
     }
 

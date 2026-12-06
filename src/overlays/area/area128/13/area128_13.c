@@ -111,7 +111,7 @@ MATCH static void func_801F3184(void* entity) {
     actor = entity;
     Scene_StartEvent(0x38, 0);
     /* FAKE: preserve the store order. */
-    FAKE_BARRIER();
+    FAKE_ORDER_FENCE();
     actor->unk_7E = actor->unk_7E + 1;
 }
 

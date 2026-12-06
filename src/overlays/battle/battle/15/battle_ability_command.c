@@ -144,7 +144,7 @@ MATCH void Battle_ChooseAbility(void) {
     }
     message = (u8*)&D_80148656;
     /* FAKE: materialize the message address before the group address. */
-    FAKE_BARRIER();
+    FAKE_ORDER_FENCE();
     group = (BattleSelectionGroup*)&D_8014857B;
     /* FAKE: keep the group pointer across Party_GetAbilities so the cursor load uses it. */
     FAKE_OPAQUE(group);

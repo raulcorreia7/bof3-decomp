@@ -475,7 +475,7 @@ MATCH void Battle_CopyCharactersToMembers(void) {
         *(u32*)dest = *(u32*)src;
         /* FAKE: FAKE_BARRIER holds the trailing-word copy before the increment;
          * without it the load-delay nop slot is filled by the increment. */
-        FAKE_BARRIER();
+        FAKE_ORDER_FENCE(); /* FAKE: preserves the retail instruction order. */
         index++;
     }
 }

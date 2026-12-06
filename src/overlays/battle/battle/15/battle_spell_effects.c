@@ -237,7 +237,7 @@ MATCH void Battle_CastMindSword(void) {
     battler_index  = g_BattleActiveBattler;
     selection_type = g_Battle.target;
     /* FAKE: keeps the 0xFFFF load in the jal delay slot. */
-    FAKE_BARRIER();
+    FAKE_ORDER_FENCE();
     selection                         = Battle_CalcDamage(battler_index, selection_type, BATTLE_ELEMENT_FROM_WEAPON);
     g_Battle.target_record->hp_change = selection;
 }
@@ -310,7 +310,7 @@ MATCH void Battle_CastAura(void) {
     battler_index  = g_BattleActiveBattler;
     selection_type = g_Battle.target;
     /* FAKE: keeps the type-0x20 materialization in the jal delay slot. */
-    FAKE_BARRIER();
+    FAKE_ORDER_FENCE();
     res                               = Battle_CalcDamage(battler_index, selection_type, ELEM_HOLY);
     g_Battle.target_record->hp_change = res;
 }
