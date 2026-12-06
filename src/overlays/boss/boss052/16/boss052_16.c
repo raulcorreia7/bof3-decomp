@@ -100,7 +100,7 @@ MATCH static void Boss_EndBattle(void) {
 /* func_800C1D54 */
 #include "overlays/boss/shared/Boss_UpdateModeEnemy2.h"
 
-#include "overlays/boss/shared/Boss_RunSubStep.h"
+#include "overlays/boss/shared/Boss_UpdateSubStep.h"
 
 MATCH static void func_800C1DF8(void) {
     u8 type;

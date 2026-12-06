@@ -7,7 +7,7 @@ Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table
 Boss_InitEnemyScript = { addr = 0x800C1848, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_RunStep = { addr = 0x800C18A0, type = "func", source = "body runs the table the task step byte selects" }
 Boss_DoNothing = { addr = 0x800C1B50, type = "func", source = "empty body" }
-Boss_RunStep2 = { addr = 0x800C1B58, type = "func", source = "body runs the table the task step byte selects" }
+Boss_UpdateStep2 = { addr = 0x800C1B58, type = "func", source = "body runs the table the task step byte selects" }
 Boss_EnemyScriptMode = { addr = 0x800C1CA4, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing_800C1D68 = { addr = 0x800C1D68, type = "func", source = "empty body" }
 Boss_InstallBattleHooks = { addr = 0x800C1D70, type = "func", source = "Installs the boss battle hooks of boss033: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
@@ -20,7 +20,7 @@ g_BossEnemyScript = { addr = 0x800C2744, source = "enemy script passed to Boss_S
 g_BossEnemyActions = { addr = 0x800C2750, source = "enemy actions passed to Boss_StartEnemyScript" }
 g_BossModeHandlers = { addr = 0x800C275C, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C278C, source = "table of Boss_RunStep" }
-g_BossStep2Handlers = { addr = 0x800C2798, source = "table Boss_RunStep2 dispatches by its mode, step or sub-step index" }
+g_BossStep2Handlers = { addr = 0x800C2798, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C27A0, source = "table of Boss_EnemyScriptMode" }
 g_BossModeEnemy2Handlers = { addr = 0x800C27AC, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }

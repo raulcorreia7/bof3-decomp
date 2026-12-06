@@ -52,7 +52,7 @@ MATCH void func_800C1980(void) {
 }
 
 /* func_800C1A54 */
-#include "overlays/boss/shared/Boss_RunStep2.h"
+#include "overlays/boss/shared/Boss_UpdateStep2.h"
 
 MATCH void func_800C1A98(void) {
     Actor* work = SELF(Actor);
@@ -166,9 +166,9 @@ MATCH static void Boss_EndBattleSet2(void) {
 }
 
 /* func_800C1EA0 */
-#include "overlays/boss/shared/Boss_RunModeEnemy3.h"
+#include "overlays/boss/shared/Boss_UpdateModeEnemy3.h"
 
-#include "overlays/boss/shared/Boss_RunSubStep.h"
+#include "overlays/boss/shared/Boss_UpdateSubStep.h"
 
 MATCH static void func_800C1F44(void) {
     SELF(Actor)->param.value = 0;
@@ -197,16 +197,16 @@ u8 D_800C2020[12] = {0x00, 0x00, 0x04, 0x04, 0x03, 0x03, 0x02, 0x02, 0x00, 0x00,
 
 u16 D_800C202C[4] = {0x0600, 0x0601, 0xFFFF, 0xFFFF};
 
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyAction,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Boss_RunStep,          Boss_RunStep2,
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyAction,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Boss_RunStep,          Boss_UpdateStep2,
                                    Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
 
 Callback g_BossStepHandlers[2]            = {func_800C18FC, func_800C1980};
 Callback g_BossStep2Handlers[2]           = {func_800C1A98, func_800C1AE8};
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1B64, func_800C1B6C};
 
-Callback g_BossModeEnemy2Handlers[12] = {Boss_InitEnemyActionEnemy2, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Boss_RunStep,          Boss_RunStep2,
+Callback g_BossModeEnemy2Handlers[12] = {Boss_InitEnemyActionEnemy2, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Boss_RunStep,          Boss_UpdateStep2,
                                          Battle_EnemyUpdateHit,      Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
 
 Callback g_BossEnemyScriptEnemy2ModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1B64, func_800C1B6C};
 
-Callback g_BossEnemy3ModeHandlers[1] = {Boss_RunSubStep};
+Callback g_BossEnemy3ModeHandlers[1] = {Boss_UpdateSubStep};

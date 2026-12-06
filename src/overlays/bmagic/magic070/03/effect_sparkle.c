@@ -3,7 +3,7 @@
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-#include "overlays/bmagic/shared/Effect_SparkleRunMode.h"
+#include "overlays/bmagic/shared/Effect_SparkleUpdateMode.h"
 
 static void Effect_SparkleDrawDisc(void);
 static void Effect_SparkleDrawRays(u16 angle, u16 radius);

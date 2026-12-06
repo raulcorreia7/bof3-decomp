@@ -126,13 +126,13 @@ Actor_ScreenSpriteFade = { addr = 0x8019A6AC, type = "func", source = "Darkens a
 Actor_ScreenSpriteEnd = { addr = 0x8019A7D4, type = "func", source = "Resets the tint and clears the actor." }
 Actor_ScreenSpriteDriftUpdate = { addr = 0x8019A804, type = "func", source = "Runs the drifting screen sprite by its mode." }
 Actor_ScreenSpriteDriftTypeUpdate = { addr = 0x8019A848, type = "func", source = "Runs the drifting sprite's handler by its type, then moves it by its velocity." }
-Camera_PanAngleRun = { addr = 0x8019A8B4, type = "func", source = "Actor type 0x13 step: runs g_CameraAnglePanModeHandlers[mode] and asks for two camera refreshes." }
+Camera_PanAngleUpdate = { addr = 0x8019A8B4, type = "func", source = "Actor type 0x13 step: runs g_CameraAnglePanModeHandlers[mode] and asks for two camera refreshes." }
 Camera_PanAngleStart = { addr = 0x8019A904, type = "func", source = "Mode 0 of g_CameraAnglePanModeHandlers: sets the per-frame step from the camera angle to the actor's angle over its timer." }
 Camera_PanAngleStep = { addr = 0x8019AA44, type = "func", source = "Mode 1 of g_CameraAnglePanModeHandlers: adds the step to the camera angle each frame until the timer runs out." }
 Camera_PanAngleEnd = { addr = 0x8019AAFC, type = "func", source = "Mode 2 of g_CameraAnglePanModeHandlers: sets the camera angle to the target, clears the camera-moving flag and frees the actor." }
 Scene_StepToggleLock = { addr = 0x8019AB5C, type = "func", source = "Actor type 4 step: counts its timer down, then clears scene flag 28 and frees the actor." }
 Scene_StartToggleLock = { addr = 0x8019ABB0, type = "func", source = "Sets scene flag 28 and spawns the type 4 actor that clears it after its layer byte counts of frames; callers test flag 28 before toggling a scene flag." }
-Camera_PanZoomRun = { addr = 0x8019AC34, type = "func", source = "Actor type 0x31 step: runs g_CameraZoomPanModeHandlers[mode] and asks for two camera refreshes." }
+Camera_PanZoomUpdate = { addr = 0x8019AC34, type = "func", source = "Actor type 0x31 step: runs g_CameraZoomPanModeHandlers[mode] and asks for two camera refreshes." }
 Camera_PanZoomStart = { addr = 0x8019AC84, type = "func", source = "Mode 0 of g_CameraZoomPanModeHandlers: starts the angle pan and sets the step of g_AreaCameraOffsetZ toward the actor's target." }
 Camera_PanZoomStep = { addr = 0x8019ACF4, type = "func", source = "Mode 1 of g_CameraZoomPanModeHandlers: steps the angle pan and moves g_AreaCameraOffsetZ toward its target without passing it." }
 Camera_PanZoomEnd = { addr = 0x8019AD70, type = "func", source = "Mode 2 of g_CameraZoomPanModeHandlers: sets g_AreaCameraOffsetZ to the target and ends the angle pan." }
@@ -658,8 +658,8 @@ s_ActorScreenSpriteScripts = { addr = 0x801C809C, size = 0x8, source = "Scene ha
 g_ActorScreenSpriteTypeHandlers = { addr = 0x801C80A4, size = 0x18, source = "The six type handlers Actor_ScreenSpriteTypeUpdate runs by the sprite type." }
 g_ActorScreenSpriteDriftModeHandlers = { addr = 0x801C80BC, size = 0xC, source = "The three drifting screen sprite mode handlers Actor_ScreenSpriteDriftUpdate runs by header.mode." }
 g_ActorScreenSpriteDriftTypeHandlers = { addr = 0x801C80C8, size = 0x18, source = "The six type handlers Actor_ScreenSpriteDriftTypeUpdate runs by the sprite type." }
-g_CameraAnglePanModeHandlers = { addr = 0x801C80E0, source = "Indexed by header.mode in Camera_PanAngleRun: start, step, end." }
-g_CameraZoomPanModeHandlers = { addr = 0x801C80EC, source = "Indexed by header.mode in Camera_PanZoomRun: start, step, end." }
+g_CameraAnglePanModeHandlers = { addr = 0x801C80E0, source = "Indexed by header.mode in Camera_PanAngleUpdate: start, step, end." }
+g_CameraZoomPanModeHandlers = { addr = 0x801C80EC, source = "Indexed by header.mode in Camera_PanZoomUpdate: start, step, end." }
 g_ActorTossModeHandlers = { addr = 0x801C80F8, source = "Indexed by header.mode in Actor_TossRun: start, launch, fall, clear." }
 s_ActorTossArcs = { addr = 0x801C8108, source = "Actor_TossLaunch starts a toss at step 0..2 with its vertical speed in the first member and gravity in the second", size = 0x18 }
 D_801C810C = { addr = 0x801C810C, alias = true, source = "s_ActorTossArcs +0x4, folded into that table in #400" }

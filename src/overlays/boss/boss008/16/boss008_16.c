@@ -165,7 +165,7 @@ MATCH void Boss_DoNothing_800C1DBC(void) {
 }
 
 /* func_800C1DC4 */
-#include "overlays/boss/shared/Boss_RunModeEnemy3.h"
+#include "overlays/boss/shared/Boss_UpdateModeEnemy3.h"
 
 /* func_800C1E08 */
 MATCH static void Boss_InitEnemyScriptEnemy3(void) {
@@ -188,7 +188,7 @@ MATCH void Boss_DoNothing_800C1EA8(void) {
 }
 
 /* func_800C1EB0 */
-#include "overlays/boss/shared/Boss_RunModeEnemy4.h"
+#include "overlays/boss/shared/Boss_UpdateModeEnemy4.h"
 
 /* func_800C1EF4 */
 MATCH static void Boss_InitEnemyScriptEnemy4(void) {

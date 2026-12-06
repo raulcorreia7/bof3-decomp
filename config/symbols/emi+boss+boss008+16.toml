@@ -15,13 +15,13 @@ Boss_EnemyScriptModeEnemy2 = { addr = 0x800C1D74, type = "func", source = "same 
 Boss_DoNothing_800C1DAC = { addr = 0x800C1DAC, type = "func", source = "empty body" }
 Boss_DoNothing_800C1DB4 = { addr = 0x800C1DB4, type = "func", source = "empty body" }
 Boss_DoNothing_800C1DBC = { addr = 0x800C1DBC, type = "func", source = "empty body" }
-Boss_RunModeEnemy3 = { addr = 0x800C1DC4, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 3, numbered by the image's run-mode routines in address order" }
+Boss_UpdateModeEnemy3 = { addr = 0x800C1DC4, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 3, numbered by the image's run-mode routines in address order" }
 Boss_InitEnemyScriptEnemy3 = { addr = 0x800C1E08, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_EnemyScriptModeEnemy3 = { addr = 0x800C1E60, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing_800C1E98 = { addr = 0x800C1E98, type = "func", source = "empty body" }
 Boss_DoNothing_800C1EA0 = { addr = 0x800C1EA0, type = "func", source = "empty body" }
 Boss_DoNothing_800C1EA8 = { addr = 0x800C1EA8, type = "func", source = "empty body" }
-Boss_RunModeEnemy4 = { addr = 0x800C1EB0, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 4, numbered by the image's run-mode routines in address order" }
+Boss_UpdateModeEnemy4 = { addr = 0x800C1EB0, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 4, numbered by the image's run-mode routines in address order" }
 Boss_InitEnemyScriptEnemy4 = { addr = 0x800C1EF4, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_EnemyScriptModeEnemy4 = { addr = 0x800C1F4C, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing_800C1F84 = { addr = 0x800C1F84, type = "func", source = "empty body" }
@@ -48,9 +48,9 @@ g_BossStepHandlers = { addr = 0x800C2690, source = "table of Boss_RunStep" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C26C0, source = "table of Boss_EnemyScriptMode" }
 g_BossModeEnemy2Handlers = { addr = 0x800C26CC, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
 g_BossEnemyScriptEnemy2ModeHandlers = { addr = 0x800C26FC, source = "table Boss_EnemyScriptModeEnemy2 dispatches by its mode, step or sub-step index" }
-g_BossEnemy3ModeHandlers = { addr = 0x800C2708, source = "table of Boss_RunModeEnemy3: the routine its mode byte selects" }
+g_BossEnemy3ModeHandlers = { addr = 0x800C2708, source = "table of Boss_UpdateModeEnemy3: the routine its mode byte selects" }
 g_BossEnemyScriptEnemy3ModeHandlers = { addr = 0x800C2738, source = "table of Boss_EnemyScriptModeEnemy3: the routine its mode byte selects" }
-g_BossEnemy4ModeHandlers = { addr = 0x800C2744, source = "table of Boss_RunModeEnemy4: the routine its mode byte selects" }
+g_BossEnemy4ModeHandlers = { addr = 0x800C2744, source = "table of Boss_UpdateModeEnemy4: the routine its mode byte selects" }
 g_BossEnemyScriptEnemy4ModeHandlers = { addr = 0x800C2774, source = "table of Boss_EnemyScriptModeEnemy4: the routine its mode byte selects" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }

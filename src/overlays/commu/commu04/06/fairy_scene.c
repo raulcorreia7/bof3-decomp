@@ -5,7 +5,7 @@ static void Fairy_SetupCopyItemPanel(void);
 /* The commu04 overlay entry: the shared commu step byte selects the handler,
  * then the menu panels refresh while the game state is still zero. */
 /* func_801D0C04 */
-MATCH static void Fairy_RunCopyShop(void) {
+MATCH static void Fairy_UpdateCopyShop(void) {
     g_Commu04StepHandlers[D_801F294C]();
     if (g_GameStateIndex == GAME_REQUEST_IDLE) {
         UI_PanelUpdateTasks();
@@ -13,7 +13,7 @@ MATCH static void Fairy_RunCopyShop(void) {
 }
 
 /* func_801D0C5C */
-MATCH void Fairy_RunCopyShopSteps(void) {
+MATCH void Fairy_UpdateCopyShopSteps(void) {
     SYS_DISPATCH_BYTE(g_Commu04Step0StepHandlers, D_801F294D);
 }
 
@@ -262,7 +262,7 @@ MATCH static void Fairy_SetupCopyItemPanel(void) {
 }
 
 void Fairy_EndCommuScene(void);
-void Fairy_RunCopyShopSteps(void);
+void Fairy_UpdateCopyShopSteps(void);
 void Fairy_AskCopyItem(void);
 void Fairy_OpenCopyItemPanel(void);
 void Fairy_PickCopyItem(void);
@@ -271,7 +271,7 @@ void Fairy_ConfirmCopyItem(void);
 void Fairy_StartCopyJob(void);
 void Fairy_AskChooseOtherItem(void);
 
-Callback  g_Commu04StepHandlers[2]      = {Fairy_RunCopyShopSteps, Fairy_EndCommuScene};
+Callback  g_Commu04StepHandlers[2]      = {Fairy_UpdateCopyShopSteps, Fairy_EndCommuScene};
 Callback  g_Commu04Step0StepHandlers[7] = {Fairy_AskCopyItem,     Fairy_OpenCopyItemPanel, Fairy_PickCopyItem,      Fairy_CloseCopyItemPanel,
                                            Fairy_ConfirmCopyItem, Fairy_StartCopyJob,      Fairy_AskChooseOtherItem};
 static u8 s_gap_801D1774[4]             = {0x00, 0x00, 0x00, 0x00};

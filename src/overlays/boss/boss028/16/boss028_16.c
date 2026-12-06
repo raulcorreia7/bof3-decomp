@@ -46,7 +46,7 @@ MATCH static void Boss_DoNothing_800C1A08(void) {
 }
 
 /* func_800C1A10 */
-#include "overlays/boss/shared/Boss_RunStep2.h"
+#include "overlays/boss/shared/Boss_UpdateStep2.h"
 
 MATCH void func_800C1A54(void) {
     u8* selector = (u8*)&g_Battle.target_selector;

@@ -107,7 +107,7 @@ FairyVillage D_801F24FC_Data = {
         {ITEM_BEADS, ITEM_CATEGORY_ITEM},
         {ITEM_RARE_BOOK, ITEM_CATEGORY_ITEM},
     },
-    {Fairy_LoadCommu02, Fairy_EndEventLoad, Fairy_RunCommu02Events, Fairy_ReloadPartySprites, Fairy_EndCommu02Load},
+    {Fairy_LoadCommu02, Fairy_EndEventLoad, Fairy_UpdateCommu02Events, Fairy_ReloadPartySprites, Fairy_EndCommu02Load},
     {func_801D0C50, func_801D3568, func_801D5034, func_801D5D5C},
     {Fairy_LoadCommu03, Fairy_EndEventLoad, func_801D0C44, Fairy_ReloadPartySprites, Fairy_EndCommu02Load},
     {Fairy_GrantCopyResult, Fairy_EndGiftScene, Fairy_LoadCommu04, Fairy_EndEventLoad, func_801D0C04, Fairy_ReloadPartySprites, Fairy_EndCommu02Load},

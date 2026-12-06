@@ -19,19 +19,19 @@ Boss_DoNothing = { addr = 0x800C1AF8, type = "func", source = "empty body" }
 Boss_BeydShowActorEntry = { addr = 0x800C1B00, type = "func", source = "Shows the actor entry when the window effect goes idle in boss025." }
 Boss_UpdateModeEnemy2 = { addr = 0x800C1B6C, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_InitEnemyScriptEnemy2 = { addr = 0x800C1BB0, type = "func", source = "the same for the second enemy, with its own mode routine" }
-Boss_RunStepEnemy2 = { addr = 0x800C1C6C, type = "func", source = "body runs the table the task step byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
+Boss_UpdateStepEnemy2 = { addr = 0x800C1C6C, type = "func", source = "body runs the table the task step byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_StartDeathEnemy2 = { addr = 0x800C1CB0, type = "func", source = "the same for the second enemy" }
 Boss_EnemyScriptModeEnemy2 = { addr = 0x800C1D2C, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_BeydSelectTarget = { addr = 0x800C1D64, type = "func", source = "Sets the target selector in boss025." }
 Boss_DoNothing_800C1D78 = { addr = 0x800C1D78, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Boss_DoNothing_800C1D80 = { addr = 0x800C1D80, type = "func", source = "empty body" }
-Boss_RunModeEnemy3 = { addr = 0x800C1D88, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 3, numbered by the image's run-mode routines in address order" }
+Boss_UpdateModeEnemy3 = { addr = 0x800C1D88, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 3, numbered by the image's run-mode routines in address order" }
 Boss_InitEnemyScriptEnemy3 = { addr = 0x800C1DCC, type = "func", source = "the same for the third enemy, facing right" }
 Boss_BeydPickEnemyScript = { addr = 0x800C1E34, type = "func", source = "Requests the enemy script by the defend and state flags in boss025." }
-Boss_RunStepEnemy3 = { addr = 0x800C1EC8, type = "func", source = "body runs the table the task step byte selects; it belongs to the boss's enemy 3, numbered by the image's run-mode routines in address order" }
+Boss_UpdateStepEnemy3 = { addr = 0x800C1EC8, type = "func", source = "body runs the table the task step byte selects; it belongs to the boss's enemy 3, numbered by the image's run-mode routines in address order" }
 Boss_BeydWaitThenPlaySound = { addr = 0x800C1F0C, type = "func", source = "Counts down, then plays the enemy sound and steps in boss025." }
 Boss_BeydApplyHit = { addr = 0x800C1F90, type = "func", source = "Marks the target damaged and rolls a critical when the animation ends in boss025." }
-Boss_RunStep4 = { addr = 0x800C2030, type = "func", source = "body runs the table the task step byte selects" }
+Boss_UpdateStep4 = { addr = 0x800C2030, type = "func", source = "body runs the table the task step byte selects" }
 Boss_StartDeathEnemy3 = { addr = 0x800C2074, type = "func", source = "the same for the third enemy with script 0xD" }
 Boss_EnemyScriptModeEnemy3 = { addr = 0x800C20F0, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_BeydSelectTargetOrSkip = { addr = 0x800C2128, type = "func", source = "Selects target 3 or clears the action by a boss flag in boss025." }
@@ -48,7 +48,7 @@ Boss_InstallBattleHooks = { addr = 0x800C2B60, type = "func", source = "Installs
 Boss_RunBattleEvent = { addr = 0x800C2B98, type = "func", source = "Handles the boss battle events of boss025: g_BossBattleEventHook calls it with the event mode (0 to 6) from the battle loop and tests its u8 result." }
 Boss_ChooseBattleEnding = { addr = 0x800C2D7C, type = "func", source = "Chooses how the boss battle of boss025 ends: the ending hook (g_BattleChooseEndingHook) of this set." }
 Boss_EndBattle = { addr = 0x800C2F74, type = "func", source = "Ends the boss battle of boss025: the battle-end hook (g_BattleEndHook) of this set." }
-Boss_RunModeEnemy4 = { addr = 0x800C2FF4, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 4, numbered by the image's run-mode routines in address order" }
+Boss_UpdateModeEnemy4 = { addr = 0x800C2FF4, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 4, numbered by the image's run-mode routines in address order" }
 Boss_BeydWaitPanel = { addr = 0x800C3038, type = "func", source = "Steps the mode when the panel task and outcome event flag are idle in boss025." }
 Boss_BeydDrawTurnCounter = { addr = 0x800C3088, type = "func", source = "Draws the remaining turn count and its caption in boss025." }
 g_BossBeydEnemyScript = { addr = 0x800C3174, source = "Enemy script of the first enemy in boss025." }
@@ -57,13 +57,13 @@ g_BossModeHandlers = { addr = 0x800C319C, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C31CC, source = "table of Boss_RunStep" }
 g_BossBeydEnemyScriptModeHandlers = { addr = 0x800C31E4, source = "table of Boss_EnemyScriptMode: the routine its mode runs" }
 g_BossModeEnemy2Handlers = { addr = 0x800C31F0, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
-g_BossEnemy2StepHandlers = { addr = 0x800C3220, source = "table of Boss_RunStepEnemy2: the routine its step byte selects" }
+g_BossEnemy2StepHandlers = { addr = 0x800C3220, source = "table of Boss_UpdateStepEnemy2: the routine its step byte selects" }
 g_BossEnemyScriptEnemy2ModeHandlers = { addr = 0x800C3238, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
-g_BossEnemy3ModeHandlers = { addr = 0x800C3244, source = "table of Boss_RunModeEnemy3: the routine its mode byte selects" }
-g_BossEnemy3StepHandlers = { addr = 0x800C3274, source = "table of Boss_RunStepEnemy3: the routine its step byte selects" }
-g_BossBeydStepHandlers = { addr = 0x800C327C, source = "Handlers that Boss_RunStep4 runs by the step in boss025." }
+g_BossEnemy3ModeHandlers = { addr = 0x800C3244, source = "table of Boss_UpdateModeEnemy3: the routine its mode byte selects" }
+g_BossEnemy3StepHandlers = { addr = 0x800C3274, source = "table of Boss_UpdateStepEnemy3: the routine its step byte selects" }
+g_BossBeydStepHandlers = { addr = 0x800C327C, source = "Handlers that Boss_UpdateStep4 runs by the step in boss025." }
 g_BossEnemyScriptEnemy3ModeHandlers = { addr = 0x800C3294, source = "table of Boss_EnemyScriptModeEnemy3: the routine its mode byte selects" }
-g_BossEnemy4ModeHandlers = { addr = 0x800C32A0, source = "table of Boss_RunModeEnemy4: the routine its mode byte selects" }
+g_BossEnemy4ModeHandlers = { addr = 0x800C32A0, source = "table of Boss_UpdateModeEnemy4: the routine its mode byte selects" }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script.", alias = true }
 Battle_RequestEnemyScript = { addr = 0x801E2314, type = "func", source = "Requests the script at index script_index of the current enemy (g_BattleCurrentEnemy) for the task actor, by its facing; bit 0x80 of the script byte sets the actor flag unk_2A.", alias = true }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }

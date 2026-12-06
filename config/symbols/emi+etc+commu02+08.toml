@@ -1,18 +1,18 @@
 ["emi/etc/commu02/08"]
 g_CasinoPayoutSet = { addr = 0x801448F2, source = "The set the casino games read: 0 or 1 picks the row of their payout and prize rates." }
 g_EmiOverlayHeader = { addr = 0x801D0C00, source = "The overlay's payload prologue: the overlay id word the EMI loader compares with the archive's table of contents." }
-FairyCasino_RunHighLow = { addr = 0x801D0C50, type = "func", source = "Overlay entry: dispatches g_Commu02Event0StepHandlers, the high-low game (commu02 scene event 0); its messages are the AREA175 HIGH_LOW and ASK_HOW_MUCH_BET set." }
-FairyCasino_HighLowRunStart = { addr = 0x801D0C8C, type = "func", source = "Step 0 of event 0: switches the BGM to BGM_COMMU02 and plays it." }
+FairyCasino_UpdateHighLow = { addr = 0x801D0C50, type = "func", source = "Overlay entry: dispatches g_Commu02Event0StepHandlers, the high-low game (commu02 scene event 0); its messages are the AREA175 HIGH_LOW and ASK_HOW_MUCH_BET set." }
+FairyCasino_HighLowUpdateStart = { addr = 0x801D0C8C, type = "func", source = "Step 0 of event 0: switches the BGM to BGM_COMMU02 and plays it." }
 FairyCasino_StartBGM = { addr = 0x801D0CC8, type = "func", source = "Saves g_SndBGMId, stops its sequence and requests BGM_COMMU02." }
 FairyCasino_PlayBGM = { addr = 0x801D0D54, type = "func", source = "Plays BGM_COMMU02 once EMI_IsReady and moves to step 1." }
-FairyCasino_HighLowRunRound = { addr = 0x801D0DA4, type = "func", source = "Step 1 of event 0: the bet and the card rounds." }
+FairyCasino_HighLowUpdateRound = { addr = 0x801D0DA4, type = "func", source = "Step 1 of event 0: the bet and the card rounds." }
 FairyCasino_HighLowOpenBetWindows = { addr = 0x801D0DE0, type = "func", source = "Slides the zenny and value windows in, then starts MSG_AREA175_ASK_HOW_MUCH_BET." }
 FairyCasino_HighLowWaitBetMessage = { addr = 0x801D0EEC, type = "func", source = "Draws the windows until the ASK_HOW_MUCH_BET message ends." }
-FairyCasino_HighLowRunBet = { addr = 0x801D0F4C, type = "func", source = "Sub-step 2 of event 0 step 1: the bet entry handlers." }
+FairyCasino_HighLowUpdateBet = { addr = 0x801D0F4C, type = "func", source = "Sub-step 2 of event 0 step 1: the bet entry handlers." }
 FairyCasino_HighLowEditBet = { addr = 0x801D0F88, type = "func", source = "Edits the three-digit bet (0 to 100, capped by g_Zenny) and takes it from the zenny on confirm." }
 FairyCasino_HighLowSlideInWindows = { addr = 0x801D136C, type = "func", source = "Slides the zenny and value windows to their rest place; the count reaching 0 ends the step." }
 FairyCasino_HighLowSlideOutBetWindows = { addr = 0x801D143C, type = "func", source = "Slides the windows away on cancel, then runs FairyCasino_HighLowDecline." }
-FairyCasino_HighLowRunCards = { addr = 0x801D14D0, type = "func", source = "Sub-step 3 of event 0 step 1: the card shuffle and deal handlers." }
+FairyCasino_HighLowUpdateCards = { addr = 0x801D14D0, type = "func", source = "Sub-step 3 of event 0 step 1: the card shuffle and deal handlers." }
 FairyCasino_HighLowShuffleCards = { addr = 0x801D150C, type = "func", source = "Clears the nine card slots and deals nine distinct values with FairyCasino_ShuffleCards." }
 FairyCasino_HighLowDealCards = { addr = 0x801D15A4, type = "func", source = "Slides the nine face-down cards in one by one and rolls the bonus mask." }
 FairyCasino_HighLowShowBonusCards = { addr = 0x801D1774, type = "func", source = "Shows the bonus cards and starts MSG_AREA175_ASK_HIGH_OR_LOW." }
@@ -41,14 +41,14 @@ FairyCasino_DrawFramePiece = { addr = 0x801D2EDC, type = "func", source = "draws
 FairyCasino_DrawFrame = { addr = 0x801D2FA4, type = "func", source = "draws the casino window frame: the grey background draw mode, then the nine frame pieces of the zenny window at (x, y)" }
 FairyCasino_DrawZennyWindow = { addr = 0x801D3184, type = "func", source = "Draws the window with the label and g_Zenny." }
 FairyCasino_DrawValueWindow = { addr = 0x801D32A0, type = "func", source = "Draws the fairy casino value window; mode is the digit width the value is aligned to." }
-FairyCasino_RunNumbers = { addr = 0x801D3568, type = "func", source = "Overlay entry for the numbers game (commu02 scene event 1): dispatches g_Commu02Event1StepHandlers; its messages are the AREA175 NUMBERS set." }
-FairyCasino_NumbersRunStart = { addr = 0x801D35A4, type = "func", source = "Step 0 of event 1." }
+FairyCasino_UpdateNumbers = { addr = 0x801D3568, type = "func", source = "Overlay entry for the numbers game (commu02 scene event 1): dispatches g_Commu02Event1StepHandlers; its messages are the AREA175 NUMBERS set." }
+FairyCasino_NumbersUpdateStart = { addr = 0x801D35A4, type = "func", source = "Step 0 of event 1." }
 FairyCasino_StartBGM_801D35E0 = { addr = 0x801D35E0, type = "func", source = "Same bytes as FairyCasino_StartBGM." }
 FairyCasino_NumbersPlayBGM = { addr = 0x801D364C, type = "func", source = "Plays BGM_COMMU02 once EMI_IsReady and starts MSG_AREA175_NUMBERS_START." }
 FairyCasino_NumbersWaitStartMessage = { addr = 0x801D36A8, type = "func", source = "Waits for NUMBERS_START to end, then clears the value and slides in." }
 FairyCasino_NumbersSlideInPanels = { addr = 0x801D3700, type = "func", source = "Slides the guess record, zenny and value windows in." }
-FairyCasino_NumbersRunRound = { addr = 0x801D37EC, type = "func", source = "Step 1 of event 1." }
-FairyCasino_NumbersRunDeal = { addr = 0x801D3828, type = "func", source = "Sub-step 0 of event 1 step 1: the answer pick and the tile deal." }
+FairyCasino_NumbersUpdateRound = { addr = 0x801D37EC, type = "func", source = "Step 1 of event 1." }
+FairyCasino_NumbersUpdateDeal = { addr = 0x801D3828, type = "func", source = "Sub-step 0 of event 1 step 1: the answer pick and the tile deal." }
 FairyCasino_NumbersPickAnswer = { addr = 0x801D3864, type = "func", source = "Takes the 500 zenny entry and picks three distinct digits as the answer." }
 FairyCasino_NumbersDealTiles = { addr = 0x801D39A4, type = "func", source = "Slides the answer and the first guess tiles in." }
 FairyCasino_NumbersAskGuess = { addr = 0x801D3B04, type = "func", source = "Starts MSG_AREA175_ASK_NUMBER_GUESS and draws the guess record." }
@@ -77,37 +77,37 @@ Fairy_EndWordPhraseMessage = { addr = 0x801D5A48, type = "func", source = "Event
 Fairy_EndCommuScene = { addr = 0x801D5A9C, type = "func", source = "Last slot of g_Commu02Event2StepHandlers; adds 1 to g_SceneEventStep unless g_GameStateIndex is GAME_REQUEST_MESSAGE, which hands the village on to its next step." }
 Fairy_RollWordIndex = { addr = 0x801D5AD0, type = "func", source = "Rolls an index below the limit, biased low." }
 Fairy_DrawWordPhrase = { addr = 0x801D5B2C, type = "func", source = "Builds and draws the phrase text of the two words g_WordPhraseFirst and g_WordPhraseSecond." }
-Fairy_RunNickname = { addr = 0x801D5D5C, type = "func", source = "Overlay entry of event 3: dispatches g_Commu02Event3StepHandlers; its messages are the AREA175 NICKNAME set." }
+Fairy_UpdateNickname = { addr = 0x801D5D5C, type = "func", source = "Overlay entry of event 3: dispatches g_Commu02Event3StepHandlers; its messages are the AREA175 NICKNAME set." }
 Fairy_StartEventMessage = { addr = 0x801D5D98, type = "func", source = "starts area message 0xEE and advances the event step once" }
-Fairy_RunNameFairy = { addr = 0x801D5DF4, type = "func", source = "Step 1 of event 3: the nickname screens of the fairies (Fairy_FindActiveJob rows)." }
+Fairy_UpdateNameFairy = { addr = 0x801D5DF4, type = "func", source = "Step 1 of event 3: the nickname screens of the fairies (Fairy_FindActiveJob rows)." }
 Fairy_Confirm = { addr = 0x801D5E30, type = "func", source = "confirm and cancel cues set the list offset and the selected job row" }
 Fairy_NameFairySlideIn = { addr = 0x801D5E94, type = "func", source = "Slides the header bar and fairy list in." }
 Fairy_NameFairyPick = { addr = 0x801D5F7C, type = "func", source = "Left and right walk the fairies by Fairy_CountFairies; confirm picks, cancel leaves." }
 Fairy_NameFairyAsk = { addr = 0x801D6124, type = "func", source = "Two-choice cursor after the pick; confirm moves on, cancel steps back." }
 Fairy_NameFairySlideOut = { addr = 0x801D62C8, type = "func", source = "Slides the header bar and fairy list away." }
 Fairy_NameFairyWaitPickAnswer = { addr = 0x801D6390, type = "func", source = "Event 3 fairy step: after the pick message, answer 0 goes to the generated name, else to the typed name." }
-Fairy_RunNameFairyConfirm = { addr = 0x801D640C, type = "func", source = "Sub-step 6 of event 3 step 1: the nickname confirmation." }
+Fairy_UpdateNameFairyConfirm = { addr = 0x801D640C, type = "func", source = "Sub-step 6 of event 3 step 1: the nickname confirmation." }
 Fairy_NameFairyStartConfirm = { addr = 0x801D6448, type = "func", source = "Calls Fairy_GenerateName and starts MSG_AREA175_CONFIRM_NICKNAME." }
 Fairy_NameFairyWaitConfirm = { addr = 0x801D64E0, type = "func", source = "Waits for the CONFIRM_NICKNAME answer: yes goes on, no restarts." }
 Fairy_NameFairyApplyGenerated = { addr = 0x801D6574, type = "func", source = "Event 3 fairy step: slides the box out, then stores the generated name." }
-Fairy_RunNameFairyEntry = { addr = 0x801D65F8, type = "func", source = "Sub-step 7 of event 3 step 1: the name entry grid." }
+Fairy_UpdateNameFairyEntry = { addr = 0x801D65F8, type = "func", source = "Sub-step 7 of event 3 step 1: the name entry grid." }
 Fairy_NameFairyEntrySlideIn = { addr = 0x801D6634, type = "func", source = "Slides the letter grid and legend in and loads the fairy's name." }
 Fairy_NameFairyEntryEdit = { addr = 0x801D67F0, type = "func", source = "Edits the five-letter name on the grid with func_801DA114." }
 Fairy_NameFairyEntrySlideOut = { addr = 0x801D68AC, type = "func", source = "Slides the grid out, then starts ASK_LIKE_NICKNAME or BYE_SEE_YOU." }
 Fairy_NameFairyWaitLike = { addr = 0x801D6AC8, type = "func", source = "Waits for the ASK_LIKE_NICKNAME answer." }
 Fairy_NameFairyApplyEntered = { addr = 0x801D6B60, type = "func", source = "Event 3 fairy step: slides the box out, then stores the typed name." }
 Fairy_NameFairyQuit = { addr = 0x801D6BE4, type = "func", source = "Slides the header bar and fairy list out and starts BYE_SEE_YOU." }
-Fairy_RunNameMember = { addr = 0x801D6CDC, type = "func", source = "Step 2 of event 3: the nickname screens of the joined party members." }
+Fairy_UpdateNameMember = { addr = 0x801D6CDC, type = "func", source = "Step 2 of event 3: the nickname screens of the joined party members." }
 Fairy_NameMemberSlideIn = { addr = 0x801D6D18, type = "func", source = "Slides the header bar and joined member boxes in." }
 Fairy_SelectMember = { addr = 0x801D6E70, type = "func", source = "the party-member pick step: confirm stores the 0xF1 handshake byte and advances, cancel returns to step 8, the pad moves the cursor over the joined characters and the display redraws" }
 Fairy_NameMemberAsk = { addr = 0x801D708C, type = "func", source = "Two-choice cursor after the member pick; confirm moves on, cancel steps back." }
 Fairy_NameMemberSlideApart = { addr = 0x801D7234, type = "func", source = "Slides the joined members apart: the picked one eases into its grid cell, the rest slide out to the sides." }
 Fairy_NameMemberWaitPickAnswer = { addr = 0x801D73F8, type = "func", source = "Event 3 member step: after the pick message, answer 0 goes to the generated name, else to the typed name." }
-Fairy_RunNameMemberConfirm = { addr = 0x801D7474, type = "func", source = "Sub-step 6 of event 3 step 2: the nickname confirmation." }
+Fairy_UpdateNameMemberConfirm = { addr = 0x801D7474, type = "func", source = "Sub-step 6 of event 3 step 2: the nickname confirmation." }
 Fairy_NameMemberStartConfirm = { addr = 0x801D74B0, type = "func", source = "Calls Fairy_GenerateName and starts MSG_AREA175_CONFIRM_NICKNAME." }
 Fairy_NameMemberWaitConfirm = { addr = 0x801D7548, type = "func", source = "Waits for the CONFIRM_NICKNAME answer: yes goes on, no restarts." }
 Fairy_NameMemberApplyGenerated = { addr = 0x801D75DC, type = "func", source = "Event 3 member step: slides the member window out, then stores the generated name." }
-Fairy_RunNameMemberEntry = { addr = 0x801D7660, type = "func", source = "Sub-step 7 of event 3 step 2: the name entry grid." }
+Fairy_UpdateNameMemberEntry = { addr = 0x801D7660, type = "func", source = "Sub-step 7 of event 3 step 2: the name entry grid." }
 Fairy_NameMemberEntrySlideIn = { addr = 0x801D769C, type = "func", source = "Slides the letter grid in and loads the member's name." }
 Fairy_NameMemberEntryEdit = { addr = 0x801D7878, type = "func", source = "Edits the name on the grid with func_801DA114." }
 Fairy_NameMemberEntrySlideOut = { addr = 0x801D7934, type = "func", source = "Slides the grid out, then starts ASK_LIKE_NICKNAME or BYE_SEE_YOU." }

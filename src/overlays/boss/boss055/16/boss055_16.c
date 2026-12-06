@@ -61,7 +61,7 @@ MATCH static void func_800C19FC(void) {
 }
 
 /* func_800C1A48 */
-#include "overlays/boss/shared/Boss_RunStep2.h"
+#include "overlays/boss/shared/Boss_UpdateStep2.h"
 
 MATCH static void func_800C1A8C(void) {
     u8 type;
@@ -84,7 +84,7 @@ MATCH static void func_800C1B08(void) {
 }
 
 /* func_800C1B6C */
-MATCH static void Boss_RunStep3(void) {
+MATCH static void Boss_UpdateStep3(void) {
     SYS_DISPATCH_TASK(D_800C35AC, step, g_Self);
 }
 
@@ -96,7 +96,7 @@ MATCH static void func_800C1BB0(void) {
 #include "overlays/boss/shared/Boss_RaiseEffectPlaying.h"
 
 /* func_800C1C40 */
-MATCH static void Boss_RunStep4(void) {
+MATCH static void Boss_UpdateStep4(void) {
     SYS_DISPATCH_TASK(D_800C35B4, step, g_Self);
 }
 
@@ -123,7 +123,7 @@ MATCH static void Boss_StartDeath(void) {
 }
 
 /* func_800C1D8C */
-MATCH static void Boss_RunStep5(void) {
+MATCH static void Boss_UpdateStep5(void) {
     SYS_DISPATCH_TASK(D_800C35CC, step, g_Self);
 }
 

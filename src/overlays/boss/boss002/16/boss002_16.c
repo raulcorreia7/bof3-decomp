@@ -89,7 +89,7 @@ MATCH static void Boss_InitEnemyScriptEnemy2(void) {
 }
 
 /* func_800C1B44 */
-#include "overlays/boss/shared/Boss_RunStepEnemy2.h"
+#include "overlays/boss/shared/Boss_UpdateStepEnemy2.h"
 
 MATCH static void Boss_EndDefeat(void) {
     BOSS_END_DEFEAT();
@@ -111,7 +111,7 @@ MATCH void Boss_DoNothing_800C1C50(void) {
 }
 
 /* func_800C1C58 */
-#include "overlays/boss/shared/Boss_RunModeEnemy3.h"
+#include "overlays/boss/shared/Boss_UpdateModeEnemy3.h"
 
 /* func_800C1C9C */
 MATCH static void Boss_InitEnemyActionEnemy3(void) {
@@ -211,7 +211,7 @@ Callback g_BossStepHandlers[2]            = {func_800C18E4, func_800C191C};
 Callback g_BossEnemyScriptModeHandlers[3] = {func_800C1A00, func_800C1A4C, Boss_DoNothing_800C1AA0};
 
 Callback g_BossModeEnemy2Handlers[12] = {Boss_InitEnemyScriptEnemy2,  Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-                                         Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunStepEnemy2,        Battle_EnemyUpdateCast,
+                                         Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_UpdateStepEnemy2,     Battle_EnemyUpdateCast,
                                          Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
 
 Callback g_BossEnemy2StepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_EndDefeat, Battle_EnemyRunHPChange};

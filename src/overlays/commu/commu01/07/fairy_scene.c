@@ -22,7 +22,7 @@ static void Fairy_DrawRoomIcon(s16 x, s16 y, u8 icon);
 
 /* The scene entry: the commu step byte selects the step handler. */
 /* func_801D0C2C */
-MATCH static void Fairy_Commu01Run(void) {
+MATCH static void Fairy_Commu01Update(void) {
     SYS_DISPATCH_BYTE(g_Commu01StepHandlers, D_801F294C);
 }
 

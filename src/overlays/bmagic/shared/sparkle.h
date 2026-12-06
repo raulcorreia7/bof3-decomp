@@ -41,7 +41,7 @@ extern BMagicEffect  g_BMagicSparkles[EFFECT_SPARKLE_COUNT];
 extern BMagicEffect* g_BMagicSparkle;
 
 /* func_801EF33C */
-void Effect_SparkleRunMode(void);
+void Effect_SparkleUpdateMode(void);
 /* func_801F0000 */
 u8   Effect_SparkleAlloc(void);
 

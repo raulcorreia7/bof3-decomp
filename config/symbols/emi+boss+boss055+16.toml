@@ -5,12 +5,12 @@ g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word ev
 Boss_RunMode = { addr = 0x800C1864, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemyScript = { addr = 0x800C18A8, type = "func", source = "sets the enemy script, mode handler and action table, then starts the animation loop; same shape as the other bosses' Boss_InitEnemyScript" }
 Boss_RunStep = { addr = 0x800C1960, type = "func", source = "body runs the table the task step byte selects" }
-Boss_RunStep2 = { addr = 0x800C1A48, type = "func", source = "body runs the table the task step byte selects" }
-Boss_RunStep3 = { addr = 0x800C1B6C, type = "func", source = "body runs the table the task step byte selects" }
+Boss_UpdateStep2 = { addr = 0x800C1A48, type = "func", source = "body runs the table the task step byte selects" }
+Boss_UpdateStep3 = { addr = 0x800C1B6C, type = "func", source = "body runs the table the task step byte selects" }
 Boss_RaiseEffectPlaying = { addr = 0x800C1BF0, type = "func", source = "raises BATTLE_STATE_EFFECT_PLAYING and runs Battle_TriggerCritical and func_801E567C when func_801E30F8 is ready in boss055" }
-Boss_RunStep4 = { addr = 0x800C1C40, type = "func", source = "body runs the table the task step byte selects" }
+Boss_UpdateStep4 = { addr = 0x800C1C40, type = "func", source = "body runs the table the task step byte selects" }
 Boss_StartDeath = { addr = 0x800C1CFC, type = "func", source = "requests the defeat script, plays the defeat step, unhides the enemy" }
-Boss_RunStep5 = { addr = 0x800C1D8C, type = "func", source = "body runs the table the task step byte selects" }
+Boss_UpdateStep5 = { addr = 0x800C1D8C, type = "func", source = "body runs the table the task step byte selects" }
 Boss_EnemyScriptMode = { addr = 0x800C22F0, type = "func", source = "handler passed to EnemyBattler_SetScript that dispatches D_800C35EC by mode; same shape as the other bosses' Boss_EnemyScriptMode" }
 Boss_DoNothing = { addr = 0x800C2328, type = "func", source = "empty body" }
 Boss_DoNothing_800C2330 = { addr = 0x800C2330, type = "func", source = "empty body" }
@@ -26,7 +26,7 @@ Area_RoundSpriteCoordinate = { addr = 0x800C3254, type = "func", source = "Round
 Boss_CopyEffectTransform = { addr = 0x800C3284, type = "func", source = "copies the g_BattleEffectBattler transform, scale and flags into the task and rounds the sprite coordinates" }
 g_BossModeHandlers = { addr = 0x800C356C, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C359C, source = "table of Boss_RunStep" }
-g_BossStep2Handlers = { addr = 0x800C35A4, source = "table Boss_RunStep2 dispatches by its mode, step or sub-step index" }
+g_BossStep2Handlers = { addr = 0x800C35A4, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C35EC, source = "table Boss_EnemyScriptMode dispatches by its mode, step or sub-step index" }
 g_BossEffectModeHandlers = { addr = 0x800C35F8, source = "table of Boss_UpdateEffectMode: the routine its mode byte selects" }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }

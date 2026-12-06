@@ -179,7 +179,7 @@ MATCH void func_800C1DC4(void) {
 }
 
 /* func_800C1EE4 */
-MATCH static void Boss_RunStep_800C1EE4(void) {
+MATCH static void Boss_UpdateStep_800C1EE4(void) {
     SYS_DISPATCH_TASK(D_800C2D94, step, g_Self);
 }
 
@@ -531,8 +531,18 @@ Callback D_800C2D24[12] = {func_800C1BC8,         Battle_EnemyDoNothing,  Battle
 
 Callback D_800C2D54[3] = {func_800C1CA4, Boss_DoNothing_800C1CC8, Boss_DoNothing_800C1CD0};
 
-Callback D_800C2D60[13] = {func_800C1DC4,         Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                           Boss_RunStep_800C1EE4, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288,
+Callback D_800C2D60[13] = {func_800C1DC4,
+                           Battle_EnemyDoNothing,
+                           Battle_EnemyRequestStance,
+                           Battle_EnemyUpdateIdle,
+                           Battle_EnemyModeStartAction,
+                           Battle_EnemyUpdateStrike,
+                           Boss_UpdateStep_800C1EE4,
+                           Battle_EnemyUpdateCast,
+                           Battle_EnemyUpdateAction,
+                           Battle_EnemyRunEscapeStep,
+                           Battle_EnemyDoNothing,
+                           func_801E5288,
                            Boss_RunStep};
 
 Callback D_800C2D94[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, func_800C1F28, Battle_EnemyRunHPChange};

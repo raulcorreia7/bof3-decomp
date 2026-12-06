@@ -134,7 +134,7 @@ MATCH static void Boss_InitEnemyScriptEnemy2(void) {
 }
 
 /* func_800C1C6C */
-#include "overlays/boss/shared/Boss_RunStepEnemy2.h"
+#include "overlays/boss/shared/Boss_UpdateStepEnemy2.h"
 
 /* func_800C1CB0 */
 MATCH static void Boss_StartDeathEnemy2(void) {
@@ -166,7 +166,7 @@ MATCH void Boss_DoNothing_800C1D80(void) {
 }
 
 /* func_800C1D88 */
-#include "overlays/boss/shared/Boss_RunModeEnemy3.h"
+#include "overlays/boss/shared/Boss_UpdateModeEnemy3.h"
 
 /* func_800C1DCC */
 MATCH static void Boss_InitEnemyScriptEnemy3(void) {
@@ -197,7 +197,7 @@ MATCH static void Boss_BeydPickEnemyScript(void) {
 }
 
 /* func_800C1EC8 */
-MATCH static void Boss_RunStepEnemy3(void) {
+MATCH static void Boss_UpdateStepEnemy3(void) {
     SYS_DISPATCH_TASK(g_BossEnemy3StepHandlers, step, g_Self);
 }
 
@@ -229,7 +229,7 @@ MATCH void Boss_BeydApplyHit(void) {
 }
 
 /* func_800C2030 */
-MATCH static void Boss_RunStep4(void) {
+MATCH static void Boss_UpdateStep4(void) {
     SYS_DISPATCH_TASK(g_BossBeydStepHandlers, step, g_Self);
 }
 
@@ -566,7 +566,7 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* func_800C2FF4 */
-#include "overlays/boss/shared/Boss_RunModeEnemy4.h"
+#include "overlays/boss/shared/Boss_UpdateModeEnemy4.h"
 #include "common.h"
 
 /* func_800C3038 */
@@ -610,16 +610,15 @@ Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDama
 Callback g_BossBeydEnemyScriptModeHandlers[3] = {Boss_BeydForceAttack, Boss_DoNothing, Boss_BeydShowActorEntry};
 
 Callback g_BossModeEnemy2Handlers[12] = {Boss_InitEnemyScriptEnemy2,  Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-                                         Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunStepEnemy2,        Battle_EnemyUpdateCast,
+                                         Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_UpdateStepEnemy2,     Battle_EnemyUpdateCast,
                                          Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
 
 Callback g_BossEnemy2StepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_StartDeathEnemy2, Battle_EnemyRunHPChange};
 
 Callback g_BossEnemyScriptEnemy2ModeHandlers[3] = {Boss_BeydSelectTarget, Boss_DoNothing_800C1D78, Boss_DoNothing_800C1D80};
 
-Callback g_BossEnemy3ModeHandlers[12] = {Boss_InitEnemyScriptEnemy3, Battle_EnemyDoNothing, Boss_BeydPickEnemyScript, Battle_EnemyUpdateIdle,   Battle_EnemyModeStartAction,
-                                         Boss_RunStepEnemy3,         Boss_RunStep4,         Battle_EnemyUpdateCast,   Battle_EnemyUpdateAction, Battle_EnemyRunEscapeStep,
-                                         Battle_EnemyDoNothing,      func_801E5288};
+Callback g_BossEnemy3ModeHandlers[12] = {Boss_InitEnemyScriptEnemy3, Battle_EnemyDoNothing,  Boss_BeydPickEnemyScript, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Boss_UpdateStepEnemy3,
+                                         Boss_UpdateStep4,           Battle_EnemyUpdateCast, Battle_EnemyUpdateAction, Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 Callback g_BossEnemy3StepHandlers[2] = {Boss_BeydWaitThenPlaySound, Boss_BeydApplyHit};
 

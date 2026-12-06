@@ -19,7 +19,7 @@ Boss_UpdateMode2 = { addr = 0x800C1B84, type = "func", source = "body runs the t
 Boss_EnemyScriptMode3 = { addr = 0x800C1C6C, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing_800C1CC8 = { addr = 0x800C1CC8, type = "func", source = "empty body" }
 Boss_DoNothing_800C1CD0 = { addr = 0x800C1CD0, type = "func", source = "empty body" }
-Boss_RunStep_800C1EE4 = { addr = 0x800C1EE4, type = "func", source = "dispatches a table by header.mode or header.step" }
+Boss_UpdateStep_800C1EE4 = { addr = 0x800C1EE4, type = "func", source = "dispatches a table by header.mode or header.step" }
 Boss_RunStep = { addr = 0x800C1FF8, type = "func", source = "body runs the table the task step byte selects" }
 Boss_DoNothing_800C2064 = { addr = 0x800C2064, type = "func", source = "empty body" }
 Boss_DoNothing_800C206C = { addr = 0x800C206C, type = "func", source = "empty body" }

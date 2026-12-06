@@ -28,7 +28,7 @@ void  Camera_ProjectPoint(s32* pos, DVECTOR* screen_xy);
 #define OVERLAY_CAMERA_H_LOCAL
 
 /* func_8019A8B4 */
-void Camera_PanAngleRun(void);
+void Camera_PanAngleUpdate(void);
 /* func_8019A904 */
 void Camera_PanAngleStart(void);
 /* func_8019AA44 */
@@ -36,7 +36,7 @@ void Camera_PanAngleStep(void);
 /* func_8019AAFC */
 void Camera_PanAngleEnd(void);
 /* func_8019AC34 */
-void Camera_PanZoomRun(void);
+void Camera_PanZoomUpdate(void);
 /* func_8019AC84 */
 void Camera_PanZoomStart(void);
 /* func_8019ACF4 */

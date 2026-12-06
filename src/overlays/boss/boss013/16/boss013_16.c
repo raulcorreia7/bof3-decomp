@@ -72,7 +72,7 @@ MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C1A34 */
-MATCH static void Boss_RunMode_800C1A34(void) {
+MATCH static void Boss_UpdateMode_800C1A34(void) {
     SYS_DISPATCH_TASK(D_800C265C, mode, g_Self);
 }
 
@@ -160,7 +160,7 @@ MATCH static void func_800C1D08(void) {
 }
 
 /* func_800C1D58 */
-#include "overlays/boss/shared/Boss_RunStepEnemy2.h"
+#include "overlays/boss/shared/Boss_UpdateStepEnemy2.h"
 
 MATCH static void func_800C1D9C(void) {
     Area_SceneSelectRecord(0xF9);
@@ -369,7 +369,7 @@ Callback D_800C265C[12] = {func_800C1A78,         Battle_EnemyDoNothing,  Battle
 Callback g_BossEnemyScriptModeHandlers[3] = {func_800C1B4C, func_800C1C4C, Boss_DoNothing_800C1CBC};
 
 Callback g_BossModeEnemy2Handlers[12] = {func_800C1D08,         Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle, Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                         Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Boss_RunStepEnemy2,     Battle_EnemyDoNothing,       func_801E5288};
+                                         Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Boss_UpdateStepEnemy2,  Battle_EnemyDoNothing,       func_801E5288};
 
 Callback g_BossEnemy2StepHandlers[3] = {func_800C1D9C, func_800C1DF4, Battle_EnemyEndEscape};
 

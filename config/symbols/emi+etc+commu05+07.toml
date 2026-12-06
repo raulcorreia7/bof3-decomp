@@ -1,6 +1,6 @@
 ["emi/etc/commu05/07"]
 g_EmiOverlayHeader = { addr = 0x801D0C00, source = "The overlay's payload prologue: the overlay id word the EMI loader compares with the archive's table of contents." }
-Fairy_RunVillageReport = { addr = 0x801D0C10, type = "func", source = "Overlay entry of the commu05 scene: dispatches g_Commu05StepHandlers on the step byte D_801F294C." }
+Fairy_UpdateVillageReport = { addr = 0x801D0C10, type = "func", source = "Overlay entry of the commu05 scene: dispatches g_Commu05StepHandlers on the step byte D_801F294C." }
 Fairy_CountReportPages = { addr = 0x801D0C4C, type = "func", source = "Counts the pages of the death, birth and update lists." }
 Fairy_BrowseReport = { addr = 0x801D0D4C, type = "func", source = "Draws the report page picked by the pad; left and right turn the page." }
 Fairy_EndVillageReport = { addr = 0x801D0F34, type = "func", source = "Ends the village report: adds one to the scene step." }
