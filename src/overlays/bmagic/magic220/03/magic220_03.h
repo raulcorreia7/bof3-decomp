@@ -8,12 +8,9 @@
 extern s16 D_1F800004;
 
 /* D_801F06E0 */
-extern Callback g_BMagicGeoBreathChildStepHandlers[];
-/* g_BMagicGeoBreathRecordModeHandlers */
+/* s_BMagicGeoBreathRecordModeHandlers */
 /* D_801F0700 */
-extern Callback g_BMagicGeoBreathRecordModeHandlers[];
 
-extern Callback     D_801F0704[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801F0710[];
 #define BMAGIC_EFFECT_SLOTS     D_801F0710
@@ -44,16 +41,6 @@ extern BattleEffect D_801F0710[];
     }
 extern StepHandlers3 D_801EEC04;
 
-void BMagic_GeoBreathChildBurst(void);
-void BMagic_GeoBreathChildEnd(void);
-void BMagic_GeoBreathChildJolt(void);
-void BMagic_GeoBreathChildQuake(void);
-void BMagic_GeoBreathChildSettle(void);
-void BMagic_GeoBreathChildStart(void);
-void BMagic_GeoBreathChildSwirl(void);
 void Effect_StepWhileTickUnderThree(void);
-void BMagic_GeoBreathRecordSpiralFast(void);
-void BMagic_GeoBreathRecordSpiralSlow(void);
-void BMagic_GeoBreathRecordStart(void);
 
 #endif
