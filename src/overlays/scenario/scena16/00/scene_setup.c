@@ -2,6 +2,8 @@
 #include "scena16_00.h"
 #include "area/map.h"
 
+static void Scene_RestorePalette(void);
+
 static void func_801F6F30(void);
 static void func_801F6EB0(void);
 static void func_801F6E30(void);

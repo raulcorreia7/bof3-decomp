@@ -4,6 +4,8 @@
 
 #include "shared/Actor_SeedPartySlot.h"
 
+static void func_801FC8A0(s32 variant);
+
 MATCH void func_801FC380(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:

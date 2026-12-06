@@ -4,11 +4,14 @@
 #include "engine/area/collision/collision.h"
 #include "engine/sound/sound.h"
 
+static void func_801FD000(void);
+static void func_801FCFB4(void);
+
 /* Advances the scene through its messages and actor effects. */
 /* func_801FC2D0 */
 MATCH static void Scene_Mode6Run(void) {
-    SpawnedActor* func_801FD610(u8 mode);
-    u8            slot;
+    static SpawnedActor* func_801FD610(u8 mode);
+    u8                   slot;
 
     switch (g_ScenarioState.sub_step) {
         case 0:
