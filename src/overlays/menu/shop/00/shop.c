@@ -312,11 +312,14 @@ MATCH void Shop_BuyChooseItem(void) {
 }
 
 /* func_801D1A90 */
-#ifdef NON_MATCHING
-NON_MATCHING void Shop_BuyChooseCount(void) {
+MATCH void Shop_BuyChooseCount(void) {
     s32            buttons;
     u8             cursor;
     MenuPanelTask* panel;
+    /* FAKE: retail holds the copied x and the price percent in a0; one pinned local keeps the percent store behind the y store. */
+    FAKE_REG(u16, value, "a0");
+    /* FAKE: retail holds the copied y in v0; the pin keeps its read ahead of the percent read. */
+    FAKE_REG(u16, y, "v0");
 
     panel         = &g_UIPanelTasks[9];
     panel->active = 1;
@@ -324,13 +327,16 @@ NON_MATCHING void Shop_BuyChooseCount(void) {
     /* FAKE: hides the base from cse so the slot-8 reads stay relative to it, as retail. */
     FAKE_OPAQUE(panel);
     D_8014847F                       = g_ShopStockIndex;
-    g_UIPanelTasks[9].pos.vx         = panel[-1].pos.vx;
+    value                            = panel[-1].pos.vx;
+    g_UIPanelTasks[9].pos.vx         = value;
     D_80148480                       = g_ShopItemCount;
     D_80148494                       = D_8018E7CC;
     g_UIPanelTasks[9].mode           = 8;
     g_UIPanelTasks[8].v.stock.dimmed = 1;
-    g_UIPanelTasks[9].pos.vy         = panel[-1].pos.vy + 0x2D;
-    g_UIPanelTasks[9].v.buy.percent  = g_ShopPricePercent;
+    y                                = panel[-1].pos.vy;
+    g_UIPanelTasks[9].pos.vy         = y + 0x2D;
+    value                            = g_ShopPricePercent;
+    g_UIPanelTasks[9].v.buy.percent  = value;
     D_80148628                       = panel[-1].pos.vx + 4;
     D_8014862A                       = panel[-1].pos.vy + 0x33;
 
@@ -378,10 +384,6 @@ NON_MATCHING void Shop_BuyChooseCount(void) {
         g_MenuStep.state -= 1;
     }
 }
-
-#else
-INCLUDE_ASM(Shop_BuyChooseCount);
-#endif
 
 /* func_801D1D60 */
 MATCH void Shop_BuyConfirm(void) {
