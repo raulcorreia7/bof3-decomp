@@ -1,6 +1,8 @@
 /* magic218: one source file; the bytes show no boundary inside this image. */
 #include "magic218_03.h"
 
+static Callback D_801EF774[];
+
 static void func_801EEC5C(void);
 static bool func_801EF70C(EnemyBattler* enemy);
 
@@ -198,4 +200,4 @@ MATCH static bool func_801EF70C(EnemyBattler* enemy) {
     return horizontal <= record_y;
 }
 
-Callback D_801EF774[2] = {func_801EEEE4, BMagic_AuraBreathDomeGrowHit};
+static Callback D_801EF774[2] = {func_801EEEE4, BMagic_AuraBreathDomeGrowHit};
