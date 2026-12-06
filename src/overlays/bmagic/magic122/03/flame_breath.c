@@ -3,8 +3,8 @@
 
 static Callback s_BMagicFlameBreathBeamStepHandlers[];
 
-void BMagic_FlameBreathBeamDrawTextured(void);
-void BMagic_FlameBreathStart(void);
+static void BMagic_FlameBreathBeamDrawTextured(void);
+static void BMagic_FlameBreathStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_FlameBreathTask(void) {

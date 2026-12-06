@@ -96,6 +96,8 @@ MATCH static void BMagic_EyeBeamShrink(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Effect_StartPlaying.inc.c"
 
+static void BMagic_EyeBeamDrawPath(void);
+
 /* func_801EF040 */
 MATCH static void BMagic_EyeBeamDrawRing(void) {
     POLY_F4* prim;

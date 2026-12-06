@@ -3,8 +3,8 @@
 
 static const StepHandlers4 D_801EEC10;
 
-void BMagic_EnlightenRaysDrawDisc(void);
-void BMagic_EnlightenRingStart(void);
+static void BMagic_EnlightenRaysDrawDisc(void);
+static void BMagic_EnlightenRingStart(void);
 
 static void BMagic_EnlightenRingStart(void);
 
