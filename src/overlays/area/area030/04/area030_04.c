@@ -219,14 +219,14 @@ MATCH void Fishing_CopyPlayerAnim(void) {
     if (COORD_INT(g_AreaCamera.scroll_y) >= 0x39) {
         SELF(Actor)->header.step = 3;
     }
-    SELF(Actor)->mirror         = g_Game.members[0].unk_2A;
-    SELF(Actor)->unk_49         = g_Game.members[0].unk_49;
-    SELF(Actor)->unk_4A         = g_Game.members[0].unk_4A;
-    SELF(Actor)->script_record  = g_Game.members[0].unk_4B;
-    SELF(Actor)->script         = (u8*)g_Game.members[0].unk_50;
+    SELF(Actor)->mirror        = g_Game.members[0].unk_2A;
+    SELF(Actor)->unk_49        = g_Game.members[0].unk_49;
+    SELF(Actor)->unk_4A        = g_Game.members[0].unk_4A;
+    SELF(Actor)->script_record = g_Game.members[0].unk_4B;
+    SELF(Actor)->script        = (u8*)g_Game.members[0].unk_50;
     SELF(Actor)->range_54.raw  = g_Game.members[0].unk_54;
-    SELF(Actor)->script_pc   = g_Game.members[0].unk_58;
-    SELF(Actor)->frame_cells  = g_Game.members[0].unk_5A;
+    SELF(Actor)->script_pc     = g_Game.members[0].unk_58;
+    SELF(Actor)->frame_cells   = g_Game.members[0].unk_5A;
     Area_AddActor();
 }
 
@@ -3765,14 +3765,14 @@ MATCH void Fishing_ReadyBegin(void) {
 
     Fishing_SelectGear();
 
-    g_FishingHookedFish      = GAME_NONE;
-    SELF(Actor)->vel.x       = 0;
-    SELF(Actor)->vel.y       = 0;
-    SELF(Actor)->vel.z       = 0;
-    SELF(Actor)->args[0]     = 0;
-    SELF(Actor)->args[1]     = 0;
-    SELF(Actor)->gravity     = 0;
-    SELF(Actor)->timer       = 0;
+    g_FishingHookedFish  = GAME_NONE;
+    SELF(Actor)->vel.x   = 0;
+    SELF(Actor)->vel.y   = 0;
+    SELF(Actor)->vel.z   = 0;
+    SELF(Actor)->args[0] = 0;
+    SELF(Actor)->args[1] = 0;
+    SELF(Actor)->gravity = 0;
+    SELF(Actor)->timer   = 0;
 
     mode = (g_FishingEquipment.lure_id && g_FishingEquipment.rod_id) ? 0 : 6;
     Fishing_BannerRequest(mode);
