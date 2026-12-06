@@ -1,23 +1,22 @@
 sha1: d3de073dea6fa35411fb2756480806a4ba1d134a
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x4, .data, snap]
-      - [0x14, c, snap]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+  - name: main
     type: code
-    start: 0x17BC
-    vram: 0x801F03BC
+    start: 0x4
+    vram: 0x801EEC04
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x17BC, .data, bmagic_snap_wave_handlers]
+      - [0x4, .rodata, snap]
+      - [0x14, c, snap]
+      - [0x17BC, .data, snap]
       - [0x17D4, bin, D_801F03D4]
       - [0x17DC, .data, snap_handlers_2]
       - [0x17E4, bin, D_801F03E4]

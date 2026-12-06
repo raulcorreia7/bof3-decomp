@@ -356,4 +356,8 @@ MATCH static void BMagic_SnapSparkDraw(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
-StepHandlers4 g_BMagicSnapStepHandlers = {{BMagic_SnapStart, Effect_Pause, BMagic_SnapBuff, Effect_StartOnZeroTick}};
+const StepHandlers4 g_BMagicSnapStepHandlers = {{BMagic_SnapStart, Effect_Pause, BMagic_SnapBuff, Effect_StartOnZeroTick}};
+
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_SnapWaveUpdate};
+
+Callback g_BMagicSnapWaveStepHandlers[5] = {BMagic_SnapWaveStart, Effect_CountUpWorkByteAndStep, BMagic_SnapWaveBurst, BMagic_SnapWaveSwing, func_801EF484};

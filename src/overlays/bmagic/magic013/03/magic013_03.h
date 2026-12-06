@@ -8,7 +8,7 @@
 extern s32 D_1F800004;
 
 /* D_801EEC04 */
-extern StepHandlers4 g_BMagicSnapStepHandlers;
+extern const StepHandlers4 g_BMagicSnapStepHandlers;
 
 /* D_801F03C0 */
 extern Callback     g_BMagicSnapWaveStepHandlers[];
