@@ -634,7 +634,7 @@ NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
             bottom = &((u8*)g_SpriteCellBottomV)[base];
             prim   = (POLY_FT4*)g_GfxPrimCursor;
             top    = (u8*)(base + tops);
-            for (; j < 2; j++) {
+            for (; j < 2; top++, bottom++, j++) {
                 p = &prim[j];
                 SetPolyFT4(p);
                 SetShadeTex(p, 0);
@@ -656,8 +656,6 @@ NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
                 tpage         = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
                 p->tpage      = tpage;
                 GFX_AddPrim((u8)order, sizeof(POLY_FT4));
-                bottom++;
-                top++;
             }
             row_x = (u16*)D_8017F7A8 + (base + index) * 2;
             row_y = (u16*)D_8017F814 + (base + index) * 2;
