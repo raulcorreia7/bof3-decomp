@@ -199,9 +199,23 @@ serves every image. maspsx runs with `--aspsx-version=2.56 --expand-div` for eve
 expands each `div`/`divu` with the zero-divisor (`bnez`/`break 7`) and overflow (`break 6`) guards
 wherever the source divides, and code without a division is unchanged, so the flag is global.
 
-Every object compiles with the same compiler and flags: the November 2026 trial of 22 older GCC
-builds, PsyQ `CC1PSX` 4.0 to 4.3, 46 flag settings and 14 maspsx settings matched no open draft, and
-every flag that matched a helper-free function broke other matched functions of its image.
+Every object compiles with the same compiler and flags. Trials of 22 older GCC builds, PsyQ
+`CC1PSX` 4.0 to 4.6, 77 flag and assembler settings and the real ASPSX 2.56 found no better
+configuration; the two single-function gains (`-fno-force-mem` for `fairy_events.c`, GCC 2.6.3 for
+`actor_spawn_search_spot.c`) save four helper lines and need a per-unit flag table.
+
+### Compiler identity
+
+`toolchains/gcc-2.7.2-psx/cc1` (sha256 `11f093cbb18b9ef1…cdb`, from decompals/old-gcc 0.13, archive
+checked in `tools/setup.sh`) reports `GNU C version 2.7.2 [AL 1.1, MM 40] Sony Playstation`: GNU 2.7.2
+with Sony's PSX patch set, not 2.8.x. PsyQ 4.0 `CC1PSX.EXE` (`2.7.2.SN32.3.7.0002 [AL 1.1, MM 40]`, run
+under wibo) gives the same bytes as ours on all 263 functions that carry a helper or a draft. On
+those functions, built from the original sources against retail, GCC 2.6.3 reproduces 43 of the 253
+that match, 2.8.0 and 2.8.1 one each, 2.95.2 none. A trivial loop gets a 40-byte frame here and 32
+under 2.8.1; retail has 40. The real ASPSX 2.56 assembles cc1's output to the same code and data as
+maspsx and GNU `as` in 1,628 of 1,651 units (the rest need `.include`, GTE or the object parser).
+The hand-staged `toolchains/gcc-variants` and `psyq-compilers` have no recorded origin; the build
+does not use them.
 
 The global `--expand-div` covers every division trap; C is never rewritten to fake an
 assembler expansion.
@@ -219,26 +233,12 @@ Known compiler residuals:
 
 ### Compiler wrapper
 
-`tools/cc.py` is the one compiler driver. It runs GCC 2.7.2 PSX, translates the assembly through
-`third_party/maspsx`, rewrites the DMPSX placeholders (`tools/psxdecomp/dmpsx.py`) and assembles
-with `bin/internal/binutils/as`. Unknown arguments pass through. `meson setup` writes the project
-flags to `build/meson/tools/build/emit/cflags.txt`, so a one-off compile is:
-
-```sh
-.venv/bin/python tools/cc.py $(cat build/meson/tools/build/emit/cflags.txt) -O2 \
-  -c src/<path>.c -o work/<image>/<ADDR>/out.o
-```
-
-For a source under `src/` the wrapper adds `-I<its folder>` and `-DASM_DIR`. `PSX_GCC=<path>`
-selects a compiler binary directly. The wrapper compiles one file for comparison; only `check`
-accepts.
-
-Objects are cached in `~/.cache/bof3-cc`, shared by every worktree and keyed on the preprocessed
-source, the arguments and the hashes of GCC, maspsx, DMPSX and `as`; `BOF3_CC_CACHE=0` turns it off,
-`BOF3_CC_CACHE_DIR` moves it. Each key is one file; the cache keeps at most 30,000 entries and 256 MiB (a full build is 7,300
-entries, 46 MB; `BOF3_CC_MAX_ENTRIES` and `BOF3_CC_MAX_BYTES` change that). `tools/cc.py --prune`
-removes the least recently used entries, `--stats` prints entries, bytes and inodes, and scratch
-measurements (`MATCH_SRC`, the permuter) bypass the cache.
+`tools/cc.py` is the one compiler driver: GCC 2.7.2 PSX, then `third_party/maspsx`, the DMPSX
+placeholders (`tools/psxdecomp/dmpsx.py`) and `bin/internal/binutils/as`; unknown arguments pass
+through. The project flags are in `build/meson/tools/build/emit/cflags.txt`, so a one-off compile is
+`.venv/bin/python tools/cc.py $(cat <that file>) -O2 -c src/<path>.c -o work/<image>/<ADDR>/out.o`.
+A source under `src/` also gets `-I<its folder>` and `-DASM_DIR`; `PSX_GCC=<path>` picks a compiler.
+Only `check` accepts. Objects are cached in `~/.cache/bof3-cc` (`BOF3_CC_CACHE=0` turns it off; `tools/cc.py --help`).
 
 ## Inline functions and byte identity
 
