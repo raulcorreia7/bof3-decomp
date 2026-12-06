@@ -28,13 +28,13 @@ BMagic_IdentifyDrawName = { addr = 0x801EF924, type = "func", source = "draws a 
 BMagic_IdentifyDrawNumber = { addr = 0x801EFB00, type = "func", source = "draws a decimal number with leading zeros skipped" }
 BMagic_IdentifyDrawResistances = { addr = 0x801EFCE8, type = "func", source = "Draws the targeted enemy's resistance bar, one 12x12 segment per element, in magic060 (Identify)." }
 BMagic_DispatchEffectMode = { addr = 0x801EFF44, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic060." }
-BMagic_IdentifyDimRun = { addr = 0x801EFF88, type = "func", source = "Runs the dim effect's step handler and draws the full-screen shade once it has a flag and a step in magic060 (Identify)." }
+BMagic_IdentifyDimUpdate = { addr = 0x801EFF88, type = "func", source = "Runs the dim effect's step handler and draws the full-screen shade once it has a flag and a step in magic060 (Identify)." }
 Effect_ClearTimerNextStep = { addr = 0x801F0000, type = "func", source = "Clears the effect timer (byte 0x09) and runs the next-step routine in magic060 (Identify)." }
 BMagic_IdentifyDimIn = { addr = 0x801F0030, type = "func", source = "Counts the shade up to 16, then sets the battler's ticker to 1 in magic060 (Identify)." }
 BMagic_IdentifyDimHold = { addr = 0x801F0090, type = "func", source = "Waits for the effect battler's ticker to reach 0x83 in magic060 (Identify)." }
 Effect_TickOnTimerZero = { addr = 0x801F00D0, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic060 (Identify)." }
 BMagic_IdentifyDimDraw = { addr = 0x801F012C, type = "func", source = "Draws a full-screen subtractive tile shaded by the effect counter in magic060 (Identify)." }
-BMagic_IdentifySquareRun = { addr = 0x801F0254, type = "func", source = "Runs the square effect's step handler and draws the turning square once it has a flag and a step in magic060 (Identify)." }
+BMagic_IdentifySquareUpdate = { addr = 0x801F0254, type = "func", source = "Runs the square effect's step handler and draws the turning square once it has a flag and a step in magic060 (Identify)." }
 BMagic_IdentifySquareWait = { addr = 0x801F02CC, type = "func", source = "Waits for the effect battler's ticker to be 1 in magic060 (Identify)." }
 BMagic_IdentifySquareSpin = { addr = 0x801F031C, type = "func", source = "Counts to 30 while the square turns, then sets the battler's ticker to 2 in magic060 (Identify)." }
 BMagic_IdentifySquareHold = { addr = 0x801F037C, type = "func", source = "Waits for the effect battler's ticker to reach 0x83 in magic060 (Identify)." }
@@ -46,5 +46,5 @@ BMagic_IdentifyFadeUp = { addr = 0x801F08B8, type = "func", source = "Raises the
 BMagic_IdentifyFadeDown = { addr = 0x801F09E0, type = "func", source = "Lowers the palette fade offset to zero, then ends the effect in magic060 (Identify)." }
 g_BMagicIdentifyResistanceCells = { addr = 0x801F0B98, source = "The texture origin (u, v) of the glyph of each of the six resistance elements that BMagic_IdentifyDrawResistances draws." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0BB0, source = "Handlers of magic060 (Identify), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
-g_BMagicIdentifyDimStepHandlers = { addr = 0x801F0BBC, source = "Handlers that BMagic_IdentifyDimRun runs by the step byte (header.step) in magic060." }
-g_BMagicIdentifySquareStepHandlers = { addr = 0x801F0BCC, source = "Handlers that BMagic_IdentifySquareRun runs by the step byte (header.step) in magic060." }
+g_BMagicIdentifyDimStepHandlers = { addr = 0x801F0BBC, source = "Handlers that BMagic_IdentifyDimUpdate runs by the step byte (header.step) in magic060." }
+g_BMagicIdentifySquareStepHandlers = { addr = 0x801F0BCC, source = "Handlers that BMagic_IdentifySquareUpdate runs by the step byte (header.step) in magic060." }

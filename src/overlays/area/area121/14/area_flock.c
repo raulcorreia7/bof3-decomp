@@ -4,7 +4,7 @@
 #include "overlays/area/shared/Area_DrawHUDBanner.h"
 
 /* func_801F418C */
-MATCH static void Area_RunMode_801F418C(void) {
+MATCH static void Area_UpdateMode_801F418C(void) {
     SYS_DISPATCH_BYTE(D_801F6870, SELF(Actor)->header.mode);
 }
 
@@ -15,7 +15,7 @@ MATCH static void Area_RunMode_801F418C(void) {
 #include "overlays/area/shared/Actor_Fly.h"
 
 /* func_801F45E0 */
-MATCH static void Area_RunMode_801F45E0(void) {
+MATCH static void Area_UpdateMode_801F45E0(void) {
     SYS_DISPATCH_BYTE(D_801F6894, SELF(Actor)->header.mode);
 }
 

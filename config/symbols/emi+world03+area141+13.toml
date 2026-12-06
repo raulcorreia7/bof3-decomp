@@ -2,13 +2,13 @@
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "The switch table of func_801F2F14: 5 jump targets of its jr dispatch." }
 jtbl_801F2C18 = { addr = 0x801F2C18, type = "Callback", size = 0xD0, source = "The switch table of func_801F3D28: 52 jump targets of its jr dispatch." }
-Area_RyuDreamTilesRun = { addr = 0x801F2CE8, type = "func", source = "Dispatches the tile effect's steps; port routine at the same address as evidence" }
+Area_RyuDreamTilesUpdate = { addr = 0x801F2CE8, type = "func", source = "Dispatches the tile effect's steps; port routine at the same address as evidence" }
 Area_RyuDreamTilesPlace = { addr = 0x801F2D2C, type = "func", source = "Sets the tile rectangle its variant names; port routine as evidence" }
 Area_RyuDreamTilesFade = { addr = 0x801F2FE4, type = "func", source = "Fades the tile rectangle's palette; port routine as evidence" }
 Area_RyuDreamShadeOff = { addr = 0x801F3588, type = "func", source = "area141 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_WalkToColumn69 = { addr = 0x801F35E4, type = "func", source = "walks the script object to column 69" }
-Area_RyuDreamRunShadeDown = { addr = 0x801F3688, type = "func", source = "area141 routine; role read from the body, the PC port routine at the same address agrees" }
-Area_RyuDreamRunShadeUp = { addr = 0x801F3838, type = "func", source = "area141 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_RyuDreamUpdateShadeDown = { addr = 0x801F3688, type = "func", source = "area141 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_RyuDreamUpdateShadeUp = { addr = 0x801F3838, type = "func", source = "area141 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_RyuDreamShadeUpStart = { addr = 0x801F387C, type = "func", source = "area141 routine; role read from the body, the PC port routine at the same address agrees" }
 UI_MessageClear = { addr = 0x801F3AC0, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 5 and g_SceneEventSelection to 0xFF." }
 Area_RyuDreamInitCells = { addr = 0x801F3B04, type = "func", source = "sets the cell runs on from the story flags on entry" }
@@ -19,6 +19,6 @@ Area_SpawnPairAnimated = { addr = 0x801F4400, type = "func", source = "spawns tw
 Area_SpawnOneAnimated = { addr = 0x801F4508, type = "func", source = "spawns one field actor from a record and starts its script" }
 Area_SpawnPair = { addr = 0x801F4584, type = "func", source = "spawns two field actors from their records" }
 Area_SpawnOne = { addr = 0x801F4764, type = "func", source = "spawns one field actor from its record" }
-g_AreaRyuDreamTilesStepHandlers = { addr = 0x801F47E8, source = "table Area_RyuDreamTilesRun dispatches by its mode, step or sub-step index" }
-g_AreaRyuDreamShadeDownHandlers = { addr = 0x801F4DC4, source = "table Area_RyuDreamRunShadeDown dispatches by its mode, step or sub-step index" }
-g_AreaRyuDreamShadeUpHandlers = { addr = 0x801F4DCC, source = "table Area_RyuDreamRunShadeUp dispatches by its mode, step or sub-step index" }
+g_AreaRyuDreamTilesStepHandlers = { addr = 0x801F47E8, source = "table Area_RyuDreamTilesUpdate dispatches by its mode, step or sub-step index" }
+g_AreaRyuDreamShadeDownHandlers = { addr = 0x801F4DC4, source = "table Area_RyuDreamUpdateShadeDown dispatches by its mode, step or sub-step index" }
+g_AreaRyuDreamShadeUpHandlers = { addr = 0x801F4DCC, source = "table Area_RyuDreamUpdateShadeUp dispatches by its mode, step or sub-step index" }

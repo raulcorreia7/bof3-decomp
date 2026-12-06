@@ -51,7 +51,7 @@ MATCH static void BMagic_BoneDartStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEEE8 */
-MATCH static void BMagic_BoneDartShaftRun(void) {
+MATCH static void BMagic_BoneDartShaftUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicBoneDartShaftHandlers + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -151,7 +151,7 @@ MATCH static void BMagic_BoneDartShaftBounce(void) {
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
 /* func_801EF40C */
-MATCH static void BMagic_BoneDartShadowRun(void) {
+MATCH static void BMagic_BoneDartShadowUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicBoneDartShadowHandlers + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -231,5 +231,5 @@ MATCH static void Effect_TickDownAndClear_801EF8A4(void) {
     EFFECT_TICK_DOWN_AND_CLEAR();
 }
 
-Callback g_BMagicBoneDartShaftHandlers[4]  = {BMagic_BoneDartShadowRun, BMagic_BoneDartShaftStart, BMagic_BoneDartShaftFly, BMagic_BoneDartShaftBounce};
+Callback g_BMagicBoneDartShaftHandlers[4]  = {BMagic_BoneDartShadowUpdate, BMagic_BoneDartShaftStart, BMagic_BoneDartShaftFly, BMagic_BoneDartShaftBounce};
 Callback g_BMagicBoneDartShadowHandlers[5] = {Effect_TickDownAndClear, BMagic_BoneDartShadowStart, BMagic_BoneDartShadowFollow, BMagic_BoneDartShadowFade, Effect_TickDownAndClear_801EF8A4};

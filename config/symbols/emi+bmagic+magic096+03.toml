@@ -15,7 +15,7 @@ BMagic_BlizzardStart = { addr = 0x801EEC84, type = "func", source = "Blizzard ef
 BMagic_BlizzardHit = { addr = 0x801EEDD8, type = "func", source = "Counts down, then applies the damage flags 0x200 to the target and advances the mode in magic096 (Blizzard)." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEE40, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic096 (Blizzard)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEEA0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic096." }
-BMagic_BlizzardShardRun = { addr = 0x801EEEE4, type = "func", source = "Runs the shard's step handler from a stack copy, then sets the matrix and draws the crystal in magic096 (Blizzard)." }
+BMagic_BlizzardShardUpdate = { addr = 0x801EEEE4, type = "func", source = "Runs the shard's step handler from a stack copy, then sets the matrix and draws the crystal in magic096 (Blizzard)." }
 BMagic_BlizzardShardStart = { addr = 0x801EEFB8, type = "func", source = "After its delay takes the effect battler's facing and the variant's offsets and starts the shard in magic096 (Blizzard)." }
 BMagic_BlizzardShardGrow = { addr = 0x801EF2CC, type = "func", source = "Blizzard effect routine: shard grow. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountDownTickerAndStep = { addr = 0x801EF348, type = "func", source = "Counts the effect ticker (byte 0x0B) down and advances header.step (byte 0x02) at zero in magic096 (Blizzard)." }

@@ -41,7 +41,7 @@ static void BMagic_DreamBreathMoteDraw(void);
 static void BMagic_DreamBreathTargetMeanZ(void);
 
 /* func_801EEEB4 */
-MATCH static void BMagic_DreamBreathMoteRun(void) {
+MATCH static void BMagic_DreamBreathMoteUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicDreamBreathMoteStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         BMagic_DreamBreathMotePushMatrix();

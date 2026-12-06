@@ -7,8 +7,8 @@ g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle m
 BMagic_DeathTask = { addr = 0x801EEC04, type = "func", source = "Death effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DeathStart = { addr = 0x801EECE4, type = "func", source = "Death effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEE80, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic106 (Death)." }
-BMagic_DeathRunMode = { addr = 0x801EEEE0, type = "func", source = "Runs the handler of the orbiting spark's mode in magic106 (Death)." }
-BMagic_DeathRunStep = { addr = 0x801EEF24, type = "func", source = "Runs the spark's step handler, then sets the orbit matrix and draws it in magic106 (Death)." }
+BMagic_DeathUpdateMode = { addr = 0x801EEEE0, type = "func", source = "Runs the handler of the orbiting spark's mode in magic106 (Death)." }
+BMagic_DeathUpdateStep = { addr = 0x801EEF24, type = "func", source = "Runs the spark's step handler, then sets the orbit matrix and draws it in magic106 (Death)." }
 Effect_StartOrbit = { addr = 0x801EEFAC, type = "func", source = "Starts the next cycle of the orbiting effect of magic106: picks its angle, radius and random timers." }
 BMagic_DeathSparkConverge = { addr = 0x801EF16C, type = "func", source = "Death effect routine: spark converge. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StepOrbit = { addr = 0x801EF29C, type = "func", source = "Turns the orbiting effect of magic106 one step around its battler and ages its timers." }

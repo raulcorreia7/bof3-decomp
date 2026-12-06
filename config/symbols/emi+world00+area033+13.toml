@@ -14,7 +14,7 @@ Actor_SlideScreenLeft = { addr = 0x801F3440, type = "func", source = "Sets the a
 Actor_SlideScreenX = { addr = 0x801F3490, type = "func", source = "Adds ACTOR_SCREEN_X_STEP to the screen origin of the work record and, once it reaches ACTOR_SCREEN_X_THRESHOLD, adds 1 to the step (byte 0x02); runs Area_Update." }
 Area_Update = { addr = 0x801F34EC, type = "func", source = "Sets header.step (byte 0x02) to 3 when D_801454F2 is 2, then draws the area HUD at the actor screen_x with Area_DrawHUD." }
 Area_SlideHUDBannerLeft = { addr = 0x801F353C, type = "func", source = "Moves the HUD banner screen_x 16 pixels left per frame and sets header.step (byte 0x02) to 0 below -47; sets it to 1 when D_801454F2 is not 2; draws HUD record 0x10 at the banner x." }
-Area_RunSubStepByWork0 = { addr = 0x801F35C0, type = "func", source = "dispatch table indexed by the actor unk_03" }
+Area_UpdateSubStepByWork0 = { addr = 0x801F35C0, type = "func", source = "dispatch table indexed by the actor unk_03" }
 Actor_SetScreenBottom = { addr = 0x801F3604, type = "func", source = "Sets the actor screen_y to 0xF0 and adds 1 to byte 0x03, when D_801454F2 is 0 or byte 0x0B is 0, no message is requested and no script is active." }
 Area_HUDBoxSlideIn = { addr = 0x801F3684, type = "func", source = "moves the box up by 10 per frame until it reaches y 201" }
 Area_HUDBoxHold = { addr = 0x801F375C, type = "func", source = "holds the box for 90 frames" }

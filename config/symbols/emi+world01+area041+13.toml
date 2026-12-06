@@ -2,7 +2,7 @@
 g_MenuMasterStep = { addr = 0x801D4285, source = "Current step of the master menu (retail text Master), indexing the step handlers." }
 g_MenuMasterSubStep = { addr = 0x801D4286, source = "Current sub-step of the master menu that the step handlers advance." }
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-Area_RunStep_801F2C04 = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_UpdateStep_801F2C04 = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_SlideStart = { addr = 0x801F2C48, type = "func", source = "picks the step by the scene flag of the column" }
 Area_SlideWait = { addr = 0x801F2DA8, type = "func", source = "waits for the flag" }
 Area_SlideDown = { addr = 0x801F2E3C, type = "func", source = "lowers 32 frames and clears the cell code" }

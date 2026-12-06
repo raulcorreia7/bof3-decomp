@@ -84,7 +84,7 @@ MATCH static void func_801EEEAC(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF03C */
-MATCH static void BMagic_BlitzBoltRun(void) {
+MATCH static void BMagic_BlitzBoltUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), step, g_Self);
 }
 
@@ -258,6 +258,6 @@ MATCH static void BMagic_BlitzBoltDraw(u8 unused, s32 semi) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_FT4));
 }
 
-Callback g_BMagicEffectModeHandlers[13] = {BMagic_BlitzBoltRun,  BMagic_BlitzBoltStart,   BMagic_BlitzBoltSeek, BMagic_BlitzBoltBounce, BMagic_BlitzBoltNext,
-                                           BMagic_BlitzBoltSeek, BMagic_BlitzBoltBounce,  BMagic_BlitzBoltNext, BMagic_BlitzBoltSeek,   BMagic_BlitzBoltBounce,
-                                           BMagic_BlitzBoltNext, Effect_TickDownAndClear, BMagic_BlitzBoltDrift};
+Callback g_BMagicEffectModeHandlers[13] = {BMagic_BlitzBoltUpdate, BMagic_BlitzBoltStart,   BMagic_BlitzBoltSeek, BMagic_BlitzBoltBounce, BMagic_BlitzBoltNext,
+                                           BMagic_BlitzBoltSeek,   BMagic_BlitzBoltBounce,  BMagic_BlitzBoltNext, BMagic_BlitzBoltSeek,   BMagic_BlitzBoltBounce,
+                                           BMagic_BlitzBoltNext,   Effect_TickDownAndClear, BMagic_BlitzBoltDrift};

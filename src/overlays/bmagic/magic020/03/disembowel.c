@@ -109,7 +109,7 @@ MATCH static void BMagic_DisembowelEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF3DC */
-MATCH void BMagic_DisembowelLeadRun(void) {
+MATCH void BMagic_DisembowelLeadUpdate(void) {
     StepHandlers8 handlers = g_BMagicDisembowelLeadStepHandlers;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -216,7 +216,7 @@ MATCH void Effect_End(void) {
 }
 
 /* func_801EF894 */
-MATCH void BMagic_DisembowelShadowRun(void) {
+MATCH void BMagic_DisembowelShadowUpdate(void) {
     StepHandlers3 handlers;
 
     handlers = g_BMagicDisembowelShadowStepHandlers;

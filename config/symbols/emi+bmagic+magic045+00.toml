@@ -12,16 +12,16 @@ BMagic_BoneDartTask = { addr = 0x801EEC04, type = "func", source = "BoneDart eff
 BMagic_BoneDartStart = { addr = 0x801EEC5C, type = "func", source = "BoneDart effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartOnZeroTick = { addr = 0x801EEE58, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic045 (Bone Dart)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEEA4, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic045." }
-BMagic_BoneDartShaftRun = { addr = 0x801EEEE8, type = "func", source = "BoneDart effect routine: shaft run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_BoneDartShaftUpdate = { addr = 0x801EEEE8, type = "func", source = "BoneDart effect routine: shaft run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BoneDartShaftStart = { addr = 0x801EEF80, type = "func", source = "BoneDart effect routine: shaft start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BoneDartShaftFly = { addr = 0x801EF118, type = "func", source = "BoneDart effect routine: shaft fly. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BoneDartShaftBounce = { addr = 0x801EF2B0, type = "func", source = "BoneDart effect routine: shaft bounce. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_TickDownAndClear = { addr = 0x801EF3D8, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and clears the effect in magic045 (Bone Dart)." }
-BMagic_BoneDartShadowRun = { addr = 0x801EF40C, type = "func", source = "BoneDart effect routine: shadow run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_BoneDartShadowUpdate = { addr = 0x801EF40C, type = "func", source = "BoneDart effect routine: shadow run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BoneDartShadowStart = { addr = 0x801EF4A4, type = "func", source = "BoneDart effect routine: shadow start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BoneDartShadowFollow = { addr = 0x801EF608, type = "func", source = "BoneDart effect routine: shadow follow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BoneDartShadowFade = { addr = 0x801EF724, type = "func", source = "BoneDart effect routine: shadow fade. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_TickDownAndClear_801EF8A4 = { addr = 0x801EF8A4, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and clears the effect in magic045 (Bone Dart)." }
 g_BMagicEffectModeHandlers = { addr = 0x801EF8D8, source = "Handlers of magic045 (Bone Dart), run by header.mode (byte 0x01)." }
-g_BMagicBoneDartShaftHandlers = { addr = 0x801EF8DC, source = "table BMagic_BoneDartShaftRun dispatches by its mode, step or sub-step index" }
-g_BMagicBoneDartShadowHandlers = { addr = 0x801EF8EC, source = "table BMagic_BoneDartShadowRun dispatches by its mode, step or sub-step index" }
+g_BMagicBoneDartShaftHandlers = { addr = 0x801EF8DC, source = "table BMagic_BoneDartShaftUpdate dispatches by its mode, step or sub-step index" }
+g_BMagicBoneDartShadowHandlers = { addr = 0x801EF8EC, source = "table BMagic_BoneDartShadowUpdate dispatches by its mode, step or sub-step index" }

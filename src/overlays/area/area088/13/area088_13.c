@@ -214,7 +214,7 @@ MATCH void func_801F3BC4(void) {
 
 static void Actor_SetScreenOrigin(void);
 static void Area_RunStep(void);
-static void Area_RunSubStepByWork0(void);
+static void Area_UpdateSubStepByWork0(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
 
 MATCH void func_801F3C50(void) {
@@ -249,7 +249,7 @@ MATCH static void Area_UpdateMode_801F3F80(void) {
 /* func_801F4004 */
 MATCH void Area_RunStepAndSubStep_801F4004(void) {
     Area_RunStep();
-    Area_RunSubStepByWork0();
+    Area_UpdateSubStepByWork0();
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
@@ -266,7 +266,7 @@ MATCH void Area_RunStepAndSubStep_801F4004(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F41F0 */
-#include "overlays/area/shared/Area_RunSubStepByWork0.h"
+#include "overlays/area/shared/Area_UpdateSubStepByWork0.h"
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 

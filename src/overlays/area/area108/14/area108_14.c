@@ -12,7 +12,7 @@ static void Area_DrawExpandQuad(s32 step, s32 shade);
 static void Area_SetCellsRaised(u8 raise);
 
 /* func_801F2C44 */
-MATCH static void Area_ZombieDragonShardsRun(void) {
+MATCH static void Area_ZombieDragonShardsUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaZombieDragonShardsModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -271,7 +271,7 @@ MATCH static void Area_ZombieDragonTurnPiece(u8* dest, u8* src, AreaTransform* s
 }
 
 /* func_801F36A4 */
-MATCH static void Area_ZombieDragonDiscRun(void) {
+MATCH static void Area_ZombieDragonDiscUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaZombieDragonDiscModeHandlers, SELF(Actor)->header.mode);
 }
 

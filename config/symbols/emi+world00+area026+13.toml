@@ -1,6 +1,6 @@
 ["emi/world00/area026/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-Area_RunSpinEffect = { addr = 0x801F2C04, type = "func", source = "Dispatches the actor's mode through the spin effect mode table; the port's area 26 runs effect type 33." }
+Area_UpdateSpinEffect = { addr = 0x801F2C04, type = "func", source = "Dispatches the actor's mode through the spin effect mode table; the port's area 26 runs effect type 33." }
 Area_StartSpinEffect = { addr = 0x801F2C48, type = "func", source = "Starts the spin effect: sets the timer to 10, zeroes the turn angle and advances the mode; the port's effect type 33 start." }
 Area_TurnSpinEffect = { addr = 0x801F2C94, type = "func", source = "Turns the spin effect by 0x1199 a frame until the timer ends, then plays area SE 13 and advances the mode; the port's effect type 33 grow." }
 Area_ClearActor = { addr = 0x801F2D1C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }

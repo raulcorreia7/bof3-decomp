@@ -14,7 +14,7 @@ Actor_SlideScreenLeft = { addr = 0x801F347C, type = "func", source = "Sets the a
 Actor_SlideScreenX = { addr = 0x801F34CC, type = "func", source = "Adds ACTOR_SCREEN_X_STEP to the screen origin of the work record and, once it reaches ACTOR_SCREEN_X_THRESHOLD, adds 1 to the step (byte 0x02); runs Area_Update." }
 Area_Update = { addr = 0x801F3528, type = "func", source = "Sets header.step (byte 0x02) to 3 when D_801454F2 is 2, then draws the area HUD at the actor screen_x with Area_DrawHUD." }
 Area_SlideHUDBannerLeft = { addr = 0x801F3578, type = "func", source = "Moves the HUD banner screen_x 16 pixels left per frame and sets header.step (byte 0x02) to 0 below -47; sets it to 1 when D_801454F2 is not 2; draws HUD record 0x10 at the banner x." }
-Area_RunSubStepByWork0 = { addr = 0x801F35FC, type = "func", source = "dispatch table indexed by the actor unk_03" }
+Area_UpdateSubStepByWork0 = { addr = 0x801F35FC, type = "func", source = "dispatch table indexed by the actor unk_03" }
 Actor_SetScreenBottom = { addr = 0x801F3640, type = "func", source = "Sets the actor screen_y to 0xF0 and adds 1 to byte 0x03, when D_801454F2 is 0 or byte 0x0B is 0, no message is requested and no script is active." }
 Area_RaiseHUDBanner = { addr = 0x801F36C0, type = "func", source = "Moves the HUD banner screen_y 10 units up per frame and adds 1 to byte 0x03 below y 201; D_801454F2 with the flag at byte 0x0B, a message request or an active script set byte 0x03 to 3; draws banner record 0x5C at screen_y." }
 Area_CountHUDBannerHold = { addr = 0x801F3798, type = "func", source = "same body as emi/world02/area087/13@0x801F385C Area_CountHUDBannerHold" }
@@ -27,7 +27,7 @@ Area_UpdateMode_801F40E4 = { addr = 0x801F40E4, type = "func", source = "dispatc
 Actor_SpawnFlock = { addr = 0x801F4128, type = "func", source = "Every 1024 frames, spawns a flock of up to three actors (type 0x16) at the focus point, 0x400 above the ground, with one random facing of four." }
 Actor_StartFlying = { addr = 0x801F4264, type = "func", source = "Gives each flock member a velocity from its facing and backs it off along it so the flock enters from out of view, members 1 and 2 two cells to either side; selects the script for that facing. Step after Actor_SpawnFlock; Actor_Fly follows." }
 Actor_Fly = { addr = 0x801F4494, type = "func", source = "same body as emi/world00/area016/13@0x801F4528 Actor_Fly" }
-Area_RunMode_801F4538 = { addr = 0x801F4538, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_UpdateMode_801F4538 = { addr = 0x801F4538, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_StepStreamSetDrawMode = { addr = 0x801F46AC, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 WorldMap_UpdateClouds = { addr = 0x801F46D4, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
 g_AreaModeHandlers = { addr = 0x801F5440, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }

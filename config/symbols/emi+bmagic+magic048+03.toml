@@ -14,9 +14,9 @@ BMagic_DreamBreathStart = { addr = 0x801EEC70, type = "func", source = "Mode 0 s
 Effect_CountDownTimerQueueEffect = { addr = 0x801EEDB0, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero queues the selection sound (0x100) and advances header.mode (byte 0x01) in magic048 (Dream Breath)." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEE10, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic048 (Dream Breath)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEE70, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic048." }
-BMagic_DreamBreathMoteRun = { addr = 0x801EEEB4, type = "func", source = "Runs the mote's step handler, then pushes the matrix and draws the mote in magic048 (Dream Breath)." }
+BMagic_DreamBreathMoteUpdate = { addr = 0x801EEEB4, type = "func", source = "Runs the mote's step handler, then pushes the matrix and draws the mote in magic048 (Dream Breath)." }
 BMagic_DreamBreathMoteDraw = { addr = 0x801EF234, type = "func", source = "DreamBreath effect routine: mote draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DreamBreathMotePushMatrix = { addr = 0x801EF5C8, type = "func", source = "DreamBreath effect routine: mote push matrix. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DreamBreathTargetMeanZ = { addr = 0x801EF6A0, type = "func", source = "Takes the mean z of the unblocked battlers on the targeted side for the effect in magic048 (Dream Breath)." }
 g_BMagicEffectModeHandlers = { addr = 0x801EF818, source = "Handlers of magic048 (Dream Breath), run by header.mode (byte 0x01)." }
-g_BMagicDreamBreathMoteStepHandlers = { addr = 0x801EF81C, source = "Handlers that BMagic_DreamBreathMoteRun runs by the step byte (header.step) in magic048." }
+g_BMagicDreamBreathMoteStepHandlers = { addr = 0x801EF81C, source = "Handlers that BMagic_DreamBreathMoteUpdate runs by the step byte (header.step) in magic048." }

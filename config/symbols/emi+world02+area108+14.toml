@@ -2,7 +2,7 @@
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x18, source = "The switch table of func_801F4414: 6 jump targets of its jr dispatch." }
 jtbl_801F2C1C = { addr = 0x801F2C1C, type = "Callback", size = 0x28, source = "The switch table of func_801F50F0: 10 jump targets of its jr dispatch." }
-Area_ZombieDragonShardsRun = { addr = 0x801F2C44, type = "func", source = "Dispatches the shard effect's mode routines; port routine at the same address as evidence" }
+Area_ZombieDragonShardsUpdate = { addr = 0x801F2C44, type = "func", source = "Dispatches the shard effect's mode routines; port routine at the same address as evidence" }
 Area_ZombieDragonShardsStart = { addr = 0x801F2C88, type = "func", source = "Sets up the shards and splits the model; port routine as evidence" }
 Area_ZombieDragonShardsBurst = { addr = 0x801F2CC8, type = "func", source = "Steps the pieces and draws the shards; port routine as evidence" }
 Area_ClearFollowerAndSelf = { addr = 0x801F2D18, type = "func", source = "clears party actor 1 and the running actor" }
@@ -15,7 +15,7 @@ Area_ZombieDragonShardDrift = { addr = 0x801F3198, type = "func", source = "Lets
 Area_ZombieDragonSplitModel = { addr = 0x801F321C, type = "func", source = "Copies the dragon model's vertices into shard pieces; port routine as evidence" }
 Area_ZombieDragonStepPieces = { addr = 0x801F34B8, type = "func", source = "Moves and turns each piece of the split model; port routine as evidence" }
 Area_ZombieDragonTurnPiece = { addr = 0x801F3588, type = "func", source = "Turns one piece by random angles; port routine as evidence" }
-Area_ZombieDragonDiscRun = { addr = 0x801F36A4, type = "func", source = "Dispatches the disc effect's mode routines; port routine as evidence" }
+Area_ZombieDragonDiscUpdate = { addr = 0x801F36A4, type = "func", source = "Dispatches the disc effect's mode routines; port routine as evidence" }
 Area_ZombieDragonDiscGrow = { addr = 0x801F376C, type = "func", source = "Projects the point and grows the disc; port routine as evidence" }
 Area_ZombieDragonDiscHold = { addr = 0x801F384C, type = "func", source = "Holds the disc until its timer ends; port routine as evidence" }
 Area_ZombieDragonDiscShrink = { addr = 0x801F3920, type = "func", source = "Shrinks the disc over a full-screen tint; port routine as evidence" }
@@ -53,7 +53,7 @@ Area_TestCellFacing = { addr = 0x801F4F60, type = "func", source = "finds the ce
 Area_ZombieDragonPlaceEvent = { addr = 0x801F50F0, type = "func", source = "event tail with the placement steps" }
 Area_SetCellsRaised = { addr = 0x801F55F0, type = "func", source = "raises or lowers the four listed cells by height and code" }
 Area_DoNothing = { addr = 0x801F56E0, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-g_AreaZombieDragonShardsModeHandlers = { addr = 0x801F56E8, source = "routine table dispatched by Area_ZombieDragonShardsRun (Mode byte)" }
-g_AreaZombieDragonDiscModeHandlers = { addr = 0x801F56FC, source = "routine table dispatched by Area_ZombieDragonDiscRun (Mode byte)" }
+g_AreaZombieDragonShardsModeHandlers = { addr = 0x801F56E8, source = "routine table dispatched by Area_ZombieDragonShardsUpdate (Mode byte)" }
+g_AreaZombieDragonDiscModeHandlers = { addr = 0x801F56FC, source = "routine table dispatched by Area_ZombieDragonDiscUpdate (Mode byte)" }
 g_AreaStepHandlers = { addr = 0x801F5718, source = "table of Area_RunStep" }
 g_AreaSubStepHandlers = { addr = 0x801F63C4, source = "table of Area_RunSubStep" }

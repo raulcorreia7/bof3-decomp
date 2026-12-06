@@ -13,12 +13,12 @@ g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle m
 BMagic_InfernoStart = { addr = 0x801EED04, type = "func", source = "Mode 0 start of magic093 (Inferno): clears the effects, finds the target centre and spawns the effects per live target." }
 BMagic_InfernoEnd = { addr = 0x801EF02C, type = "func", source = "Once the spawned effects have counted themselves out raises the effect-playing battle state and clears the effect in magic093 (Inferno)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF080, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic093." }
-BMagic_InfernoScorchRun = { addr = 0x801EF0C4, type = "func", source = "Runs the scorch effect's step handler in magic093 (Inferno)." }
+BMagic_InfernoScorchUpdate = { addr = 0x801EF0C4, type = "func", source = "Runs the scorch effect's step handler in magic093 (Inferno)." }
 BMagic_InfernoScorchStart = { addr = 0x801EF108, type = "func", source = "After its delay darkens the target's palette and applies the damage flags in magic093 (Inferno)." }
 BMagic_InfernoScorchHit = { addr = 0x801EF264, type = "func", source = "Inferno effect routine: scorch hit. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_InfernoScorchEnd = { addr = 0x801EF3A4, type = "func", source = "Lowers the active effect's counter and clears the effect in magic093 (Inferno)." }
 BMagic_DispatchEffectModeAt4 = { addr = 0x801EF3D8, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 4." }
-BMagic_InfernoFlameColumnRun = { addr = 0x801EF41C, type = "func", source = "Runs the flame column's step handler and draws its disc and band in the actor matrix in magic093 (Inferno)." }
+BMagic_InfernoFlameColumnUpdate = { addr = 0x801EF41C, type = "func", source = "Runs the flame column's step handler and draws its disc and band in the actor matrix in magic093 (Inferno)." }
 BMagic_InfernoFlameColumnStart = { addr = 0x801EF4C8, type = "func", source = "Inferno effect routine: flame column start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_InfernoFlameColumnPlace = { addr = 0x801EF600, type = "func", source = "Puts the flame column on a circle around the target by its pick byte in magic093 (Inferno)." }
 BMagic_InfernoFlameColumnHold = { addr = 0x801EF710, type = "func", source = "Inferno effect routine: flame column hold. Role read from the body, with the port's routine at the same address as evidence." }

@@ -27,9 +27,9 @@ void BMagic_HolocaustBeamSpawnSparks(void);
 void BMagic_HolocaustSparkEnd(void);
 void BMagic_HolocaustSparkPlace(void);
 void BMagic_HolocaustSparkRise(void);
-void BMagic_HolocaustSparkRun(void);
+void BMagic_HolocaustSparkUpdate(void);
 void Effect_CountUpTimerByTwoAndStep(void);
 
-void BMagic_HolocaustBeamRun(void);
+void BMagic_HolocaustBeamUpdate(void);
 
 #endif

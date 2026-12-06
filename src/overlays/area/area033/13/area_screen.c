@@ -5,7 +5,7 @@
 
 static void Actor_SetScreenOrigin(void);
 static void Area_RunStep(void);
-static void Area_RunSubStepByWork0(void);
+static void Area_UpdateSubStepByWork0(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
 
 MATCH void func_801F3020(void) {
@@ -37,7 +37,7 @@ MATCH void func_801F3020(void) {
 /* func_801F33D4 */
 MATCH void Area_RunStepAndSubStep_801F33D4(void) {
     Area_RunStep();
-    Area_RunSubStepByWork0();
+    Area_UpdateSubStepByWork0();
 }
 
 /* func_801F33FC */
@@ -52,7 +52,7 @@ MATCH void Area_RunStepAndSubStep_801F33D4(void) {
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
 /* func_801F35C0 */
-#include "overlays/area/shared/Area_RunSubStepByWork0.h"
+#include "overlays/area/shared/Area_UpdateSubStepByWork0.h"
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 

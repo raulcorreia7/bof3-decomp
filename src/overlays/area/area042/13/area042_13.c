@@ -205,7 +205,7 @@ MATCH static void func_801F37A8(s32 depth, s32 color) {
 }
 
 /* func_801F3944 */
-MATCH static s32 Area_RunStep2(void) {
+MATCH static s32 Area_UpdateStep2(void) {
     SYS_DISPATCH_BYTE(D_801F5334, SELF(Actor)->header.step);
 }
 

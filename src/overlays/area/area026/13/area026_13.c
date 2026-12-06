@@ -12,7 +12,7 @@ static u16            g_AreaAnswerScriptMessages[2];
 static u8             D_801F4CE0[4];
 
 /* func_801F2C04 */
-MATCH static s32 Area_RunSpinEffect(void) {
+MATCH static s32 Area_UpdateSpinEffect(void) {
     SYS_DISPATCH_BYTE(s_SpinEffectModeHandlers, SELF(Actor)->header.mode);
 }
 

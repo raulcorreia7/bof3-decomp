@@ -11,7 +11,7 @@ Area_BeamBarrierDrawLine = { addr = 0x801F2E78, type = "func", source = "line, e
 Area_BeamBarrierDrawEnd = { addr = 0x801F30C0, type = "func", source = "triangle fan at a beam end" }
 Area_BeamBarrierDrawSides = { addr = 0x801F3280, type = "func", source = "two quads along the beam" }
 Area_RunStep = { addr = 0x801F35FC, type = "func", source = "body runs the table the task mode or step selects" }
-Area_RunStep2 = { addr = 0x801F3944, type = "func", source = "body runs the table the task mode or step selects" }
+Area_UpdateStep2 = { addr = 0x801F3944, type = "func", source = "body runs the table the task mode or step selects" }
 Area_LightColumnStart = { addr = 0x801F3988, type = "func", source = "first frame and step by column and flag" }
 Area_LightColumnWaitLit = { addr = 0x801F3A0C, type = "func", source = "waits for the column flag, plays the SE" }
 Area_LightColumnLightUp = { addr = 0x801F3A88, type = "func", source = "plays the light-up frames" }

@@ -11,8 +11,8 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicDisembowelLeadStepHandlers = { addr = 0x801EEC1C, type = "Magic020StepHandlers", source = "table of BMagic_DisembowelLeadRun: the routine its step byte selects" }
-g_BMagicDisembowelShadowStepHandlers = { addr = 0x801EEC3C, source = "table of BMagic_DisembowelShadowRun: the routine its step byte selects" }
+g_BMagicDisembowelLeadStepHandlers = { addr = 0x801EEC1C, type = "Magic020StepHandlers", source = "table of BMagic_DisembowelLeadUpdate: the routine its step byte selects" }
+g_BMagicDisembowelShadowStepHandlers = { addr = 0x801EEC3C, source = "table of BMagic_DisembowelShadowUpdate: the routine its step byte selects" }
 Effect_DispatchMode = { addr = 0x801EEC48, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the six-handler table at the module head in magic020 (Disembowel)." }
 BMagic_DisembowelStart = { addr = 0x801EECC0, type = "func", source = "Disembowel effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DisembowelDarken = { addr = 0x801EF0F8, type = "func", source = "Disembowel effect routine: darken. Role read from the body, with the port's routine at the same address as evidence." }
@@ -20,13 +20,13 @@ BMagic_DisembowelEnd = { addr = 0x801EF2A8, type = "func", source = "Disembowel 
 Effect_StartPlaying = { addr = 0x801EF31C, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic020 (Disembowel)." }
 Effect_PlayOnce = { addr = 0x801EF350, type = "func", source = "Plays the effect the target selector chose, raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic020 (Disembowel)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF398, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic020." }
-BMagic_DisembowelLeadRun = { addr = 0x801EF3DC, type = "func", source = "Disembowel effect routine: lead run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DisembowelLeadUpdate = { addr = 0x801EF3DC, type = "func", source = "Disembowel effect routine: lead run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DisembowelLeadStart = { addr = 0x801EF498, type = "func", source = "Disembowel effect routine: lead start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DisembowelLeadApproach = { addr = 0x801EF518, type = "func", source = "Disembowel effect routine: lead approach. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DisembowelLeadWaitSlashes = { addr = 0x801EF608, type = "func", source = "Disembowel effect routine: lead wait slashes. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DisembowelLeadBrighten = { addr = 0x801EF7D0, type = "func", source = "Disembowel effect routine: lead brighten. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_End = { addr = 0x801EF874, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
-BMagic_DisembowelShadowRun = { addr = 0x801EF894, type = "func", source = "Disembowel effect routine: shadow run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DisembowelShadowUpdate = { addr = 0x801EF894, type = "func", source = "Disembowel effect routine: shadow run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DisembowelShadowStart = { addr = 0x801EF928, type = "func", source = "Disembowel effect routine: shadow start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DisembowelShadowApproach = { addr = 0x801EFA70, type = "func", source = "Disembowel effect routine: shadow approach. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_End_801EFAD4 = { addr = 0x801EFAD4, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
