@@ -23,30 +23,22 @@ typedef enum BMagicSuperComboMode {
 #define BMAGIC_SUPER_COMBO_HIT_MAX 32
 
 /* D_801EEC04 */
-extern const StepHandlers5 g_BMagicSuperComboStrikeStepHandlers;
 
 /* func_801EF324 */
-void BMagic_SuperComboStrikeUpdate(void);
 
 /* func_801EF708 */
-void BMagic_SuperComboAfterimageUpdate(void);
 
 /* func_801EFB8C */
-void BMagic_SuperComboHitImageStart(void);
 
 /* func_801EFCF8 */
-void BMagic_SuperComboHitImagePlay(void);
 
 /* func_801EFD4C */
-void BMagic_SuperComboStrikeSpawn(void);
 
 /* func_801EFEC8 */
-void BMagic_SuperComboAfterimageSpawn(void);
 
 /* The target column of g_BattleEffects: each store forms its own slot base. */
 extern BattleEffectTargetColumn D_801EC3A4[];
 /* D_801EEC18 */
-extern const StepHandlers4      g_BMagicSuperComboAfterimageStepHandlers;
 /* D_801F0A84 */
 extern u8                       g_BMagicSuperComboPressTimes[];
 /* D_801F0A98 */
@@ -55,7 +47,6 @@ extern u8                       g_BMagicSuperComboButtonMasks[];
 extern Callback                 g_BMagicSuperComboModeHandlers[];
 extern u8                       D_801F0B04[];
 /* func_801F03F0 */
-void                            BMagic_SuperComboDrawButton(s32 button);
 
 /* A palette fade colour per row: the signed red, green and blue steps. */
 /* D_801F0A78 */
@@ -79,14 +70,10 @@ extern BattleEffect D_801F0B38[];
 #define BMAGIC_EFFECT_COUNT 32
 
 /* func_801F0078 */
-void BMagic_SuperComboHitImageSpawn(void);
 
 /* func_801F0164 */
-void BMagic_SuperComboDrawLabel(s32 label_index);
 /* func_801F0550 */
-void BMagic_SuperComboDrawHitCount(s32 hits);
 /* func_801F07B0 */
-void BMagic_SuperComboDrawBox(s32 box_index);
 
 void BMagic_SuperComboEnd(void);
 void BMagic_SuperComboEndAttack(void);
@@ -98,15 +85,5 @@ void BMagic_SuperComboShowHitCount(void);
 void BMagic_SuperComboShowReady(void);
 void BMagic_SuperComboStartAttack(void);
 void BMagic_SuperComboWaitResult(void);
-
-void BMagic_SuperComboStrikeEnd(void);
-void BMagic_SuperComboStrikeHit(void);
-void BMagic_SuperComboStrikeJump(void);
-void BMagic_SuperComboStrikeReturn(void);
-void BMagic_SuperComboStrikeStart(void);
-void BMagic_SuperComboAfterimageEnd(void);
-void BMagic_SuperComboAfterimageJump(void);
-void BMagic_SuperComboAfterimageStart(void);
-void BMagic_SuperComboAfterimageTurn(void);
 
 #endif
