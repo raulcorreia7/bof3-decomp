@@ -215,6 +215,9 @@ NON_MATCHING void UI_WindowDrawOutline(s32 x, s32 y, s32 width, s32 height, s32 
         i++;
         bit *= 2;
     } while ((i & BYTE_MASK) < 4U);
+    /* FAKE: gives x the last saved register and keeps y ahead of x without raising the colour channels' priority. */
+    FAKE_USE(x);
+    FAKE_USE(y);
     left   = x;
     bottom = y + height;
     GFX_DrawLine(left, y + corner[0], left, bottom - (corner[2] + 1), r, g, b, mode_a);
@@ -232,10 +235,7 @@ NON_MATCHING void UI_WindowDrawOutline(s32 x, s32 y, s32 width, s32 height, s32 
     }
     GFX_DrawLine(right - corner[1], y, x + (corner[0] + 1), y, r, g, b, mode_a);
     if ((s16)corner[3] != 0) {
-        /* FAKE: the block doubles this call's y reference so y (9 refs) takes a saved register before x (8), as retail; pure C best 104 rows. */
-        do {
-            GFX_DrawLine(x + (corner[0] + 1), y, left, y + corner[0], r, g, b, mode_a);
-        } while (0);
+        GFX_DrawLine(x + (corner[0] + 1), y, left, y + corner[0], r, g, b, mode_a);
     }
 }
 #else
