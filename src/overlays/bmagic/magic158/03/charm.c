@@ -31,7 +31,7 @@ MATCH static void func_801EEFBC(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        angle_cell                     = &D_1F800004;
+        angle_cell                     = &g_ScratchPad.cells.halves[2];
         phase                          = SELF(PartyMember)->param.timer & 0xF;
         *angle_cell                    = phase << 8;
         /* kept: (s16) types the rsin angle; without it GCC folds the two shifts and the body is 4 bytes short. */
@@ -73,7 +73,7 @@ MATCH static void func_801EF1C8(void) {
     s16* angle_cell;
     u8   phase;
 
-    angle_cell  = &D_1F800004;
+    angle_cell  = &g_ScratchPad.cells.halves[2];
     phase       = SELF(PartyMember)->param.timer & 0xF;
     *angle_cell = phase << 8;
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(phase << 8), 0x1000);

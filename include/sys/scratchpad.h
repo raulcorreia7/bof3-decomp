@@ -80,10 +80,6 @@ extern s16     g_ScratchPadVectorHalves[];
     g_ScratchPadVectors[2].vx = FIXED_MUL(rsin(angle), (radius)); \
     g_ScratchPadVectors[2].vy = FIXED_MUL(rcos(angle), (radius))
 
-/* Scratchpad base + 1; battle/battle/03 and etc/game/00 write it directly. */
-extern u8  D_1F800001;
-/* ScratchPad.cells.halves[3]. */
-extern s16 D_1F800006;
 extern s16 D_1F800016;
 extern s16 D_1F800018;
 extern s16 D_1F800034[2];

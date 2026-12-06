@@ -65,7 +65,7 @@ extern BMagicEffect* g_BMagicKaiserBreathParticle;
 /* Places the orbit point of a KaiserBreath orb or spark. */
 #define MAGIC131_ORBIT_PLACE(TABLE, SHIFT)                                                                                                           \
     phase                                     = TABLE[g_BMagicKaiserBreathParticle->unk_07];                                                         \
-    angle_cell                                = &D_1F800006;                                                                                         \
+    angle_cell                                = &g_ScratchPad.cells.halves[3];                                                                       \
     *angle_cell                               = phase << (SHIFT);                                                                                    \
     g_BMagicKaiserBreathParticle->pos.x.fixed = g_AreaScrollTargetX + ((rsin(phase << (SHIFT)) * (s16)g_BMagicKaiserBreathParticle->phase_0C) >> 3); \
     g_BMagicKaiserBreathParticle->pos.y.fixed = g_AreaScrollTargetY + ((rcos(*angle_cell) * (s16)g_BMagicKaiserBreathParticle->phase_0C) >> 3)

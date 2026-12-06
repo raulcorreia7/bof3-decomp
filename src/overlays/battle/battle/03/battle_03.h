@@ -178,7 +178,6 @@ typedef struct {
 } BattlePanelTaskStepHandlers;
 
 /* Overlay data and routines the sources use; names are the retail addresses. */
-extern u8              D_1F800002;
 extern u16*            D_800B4A64;
 extern u16*            D_800B4A68;
 /* D_800B65F8 */

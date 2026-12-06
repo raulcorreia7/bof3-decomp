@@ -31,7 +31,7 @@ MATCH static void BMagic_LastResortRingUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicLastResortRingStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
-        D_1F800004 = SELF(PartyMember)->arg.count * 5;
+        g_ScratchPad.cells.words[1] = SELF(PartyMember)->arg.count * 5;
         BMagic_LastResortRingDrawDisc();
         BMagic_LastResortRingDrawBand();
         PopMatrix();
@@ -69,7 +69,7 @@ MATCH static void BMagic_LastResortRingDrawDisc(void) {
         SetPolyG3(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, &depth, &flag);
-        shade = &D_1F800004;
+        shade = &g_ScratchPad.cells.words[1];
         setRGB0(poly, *shade, *shade, *shade);
         setRGB1(poly, *shade, *shade / 2, 1);
         setRGB2(poly, *shade, *shade / 2, 1);
@@ -110,7 +110,7 @@ MATCH static void BMagic_LastResortRingDrawBand(void) {
         PSX_SET_SEMI_TRANSPARENT(poly);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                       &depth, &flag);
-        shade = &D_1F800004;
+        shade = &g_ScratchPad.cells.words[1];
         setRGB0(poly, *shade, *shade / 2, 1);
         setRGB1(poly, *shade, *shade / 2, 1);
         setRGB2(poly, 1, 1, 1);
@@ -360,7 +360,7 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
 
     /* The angle word sits three scratch words after the radius word; the depth word lies between them. */
     i     = 1;
-    angle = &D_1F80000C;
+    angle = &g_ScratchPad.cells.words[3];
     for (; i < 24; i += step) {
         if (i >= SELF(PartyMember)->arg.count) {
             break;
@@ -369,15 +369,15 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
             if (SELF(PartyMember)->timer + i >= 25) {
                 break;
             }
-            jitter     = rand();
-            rise       = (SELF(PartyMember)->timer + i) * (step + 2);
-            D_1F800004 = 0x80 - (SELF(PartyMember)->timer + i) * 5;
-            height     = rise + (jitter & 3);
+            jitter                      = rand();
+            rise                        = (SELF(PartyMember)->timer + i) * (step + 2);
+            g_ScratchPad.cells.words[1] = 0x80 - (SELF(PartyMember)->timer + i) * 5;
+            height                      = rise + (jitter & 3);
         } else {
-            jitter     = rand();
-            rise       = i * (step + 2);
-            D_1F800004 = 0x80 - i * 5;
-            height     = rise + (jitter & 3);
+            jitter                      = rand();
+            rise                        = i * (step + 2);
+            g_ScratchPad.cells.words[1] = 0x80 - i * 5;
+            height                      = rise + (jitter & 3);
         }
         work                      = SELF(PartyMember);
         turn                      = ((work->param.timer - i) & 0x1F) << 7;
@@ -399,7 +399,7 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
         SetTile1(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers(g_ScratchPadVectors, (long*)&prim->x0, &p, &flag);
-        shade = &D_1F800004;
+        shade = &g_ScratchPad.cells.words[1];
         setRGB0(prim, *shade, *shade, *shade);
         /* Retail advances the cell by 0x24 bytes here, more than the tile takes. */
         Area_CellAddPrim(x, y, 0, 0x24);

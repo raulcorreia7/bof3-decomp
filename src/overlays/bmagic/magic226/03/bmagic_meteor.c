@@ -31,7 +31,7 @@ MATCH void BMagic_MeteorStrikeFragmentLaunch(void) {
     s32  phase;
 
     if (--SELF(PartyMember)->arg.count == 0) {
-        angle_cell                     = &D_1F800004;
+        angle_cell                     = &g_ScratchPad.cells.halves[2];
         phase                          = (SELF(PartyMember)->param.timer - 2) & 0xF;
         *angle_cell                    = phase << 8;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(phase << 8)) * 24;
@@ -52,7 +52,7 @@ MATCH void BMagic_MeteorStrikeFragmentRise(void) {
     s32  phase;
     u8   count;
 
-    angle_cell  = &D_1F800004;
+    angle_cell  = &g_ScratchPad.cells.halves[2];
     phase       = (SELF(PartyMember)->param.timer - 2) & 0xF;
     /* kept: (s16) types the rsin angle; without it GCC loads the ticker into a0 and the body is 4 bytes short. */
     *angle_cell = phase << 8;
@@ -77,7 +77,7 @@ MATCH void BMagic_MeteorStrikeFragmentFall(void) {
     s32  angle;
     s8   timer;
 
-    angle_cell  = &D_1F800004;
+    angle_cell  = &g_ScratchPad.cells.halves[2];
     angle       = (SELF(PartyMember)->param.timer - 2) & 0xF;
     *angle_cell = angle << 8;
     SELF(PartyMember)->pos.x.fixed += rsin((s16)(angle << 8));

@@ -3,7 +3,7 @@
 MATCH void BMagic_CombustionSparkPlace(void) {
     s32  r;
     s32  direction;
-    s16* angle = &D_1F800004;
+    s16* angle = &g_ScratchPad.cells.words[1];
 
     r                              = rand();
     direction                      = SELF(PartyMember)->param.timer;

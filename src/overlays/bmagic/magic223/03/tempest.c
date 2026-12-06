@@ -116,10 +116,10 @@ MATCH static void BMagic_TempestFlashDraw(void) {
     } else {
         setXY4(prim, 0x13F, 0, 0, 0, 0x13F, 0xEF, 0, 0xEF);
     }
-    dark       = &D_1F800008;
-    *dark      = SELF(PartyMember)->arg.count;
-    D_1F80000C = SELF(PartyMember)->arg.count * 8;
-    setRGB0(prim, prim->r3 = D_1F80000C, prim->g3 = D_1F80000C, prim->b3 = D_1F80000C);
+    dark                        = &g_ScratchPad.cells.words[2];
+    *dark                       = SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.words[3] = SELF(PartyMember)->arg.count * 8;
+    setRGB0(prim, prim->r3 = g_ScratchPad.cells.words[3], prim->g3 = g_ScratchPad.cells.words[3], prim->b3 = g_ScratchPad.cells.words[3]);
     setRGB1(prim, prim->r2 = *dark, prim->g2 = *dark, prim->b2 = *dark);
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_G4));
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
@@ -150,7 +150,7 @@ MATCH void BMagic_TempestGustLaunch(void) {
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
         Battle_ProjectRange();
-        angle_cell  = &D_1F800004;
+        angle_cell  = &g_ScratchPad.cells.words[1];
         phase       = (SELF(PartyMember)->param.timer & 7) << 8;
         *angle_cell = phase;
         phase += ANGLE_90;

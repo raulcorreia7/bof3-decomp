@@ -56,8 +56,8 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
             state->cursor += 7;
             break;
         case ACTOR_SCRIPT_WAIT_WAIT_PARTY_SLOT_MOVE:
-            D_1F800001 = g_CurrentActor - g_PartyActors;
-            index      = D_1F800001;
+            g_ScratchPad.cells.bytes[1] = g_CurrentActor - g_PartyActors;
+            index                       = g_ScratchPad.cells.bytes[1];
             if (index < 4) {
                 if (g_ActorTurnRamps[index].frames_z + g_ActorTurnRamps[index].frames_xy == 0)
                     return value;

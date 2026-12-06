@@ -126,7 +126,7 @@ MATCH static void BMagic_RagnarokDrawScreenTint(void) {
     s16*     shade;
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
-    shade  = &D_1F800004;
+    shade  = &g_ScratchPad.cells.halves[2];
     prim   = GFX_CURSOR(POLY_G4);
     *shade = SELF(PartyMember)->arg.count * 15;
     *shade = SELF(PartyMember)->timer * 15;

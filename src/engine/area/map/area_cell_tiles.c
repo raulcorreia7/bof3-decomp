@@ -600,15 +600,13 @@ MATCH void func_8015642C(u8* obj, s32 x, s32 y) {
     POLY_FT4* prim;
     /* FAKE: puts the packet step before the V steps and the top step in the branch slot. */
     FAKE_REG(POLY_FT4*, p, "s0");
-    u8* top;
-    u8* bottom;
-    u8* tops;
-    s32 base;
-    /* FAKE: keeps the halved corner index in v1 for the column calculation. */
-    FAKE_REG(s32, corner_pair, "v1");
-    s32 column_base;
-    /* FAKE: keeps the first table row in t1 so the scratchpad base takes t0. */
-    FAKE_REG(const u16*, row_x, "t1");
+    u8*        top;
+    u8*        bottom;
+    u8*        tops;
+    s32        base;
+    s32        corner_pair;
+    s32        column_base;
+    const u16* row_x;
     const u16* row_y;
     /* FAKE: keeps the scratchpad Y sample in t0 before the vector stores. */
     FAKE_REG(u16, vy, "t0");
@@ -695,12 +693,12 @@ MATCH void func_8015642C(u8* obj, s32 x, s32 y) {
                 }
                 j    = 0;
                 cell = g_ScratchPad.cells.words;
-                /* FAKE: the two barriers keep the scratchpad base, the first row and the column base in source order. */
-                FAKE_BARRIER();
+                /* FAKE: the two fences keep the scratchpad base, the first row and the column base in source order. */
+                FAKE_ORDER_FENCE();
                 table      = (const u8*)D_8017F7A8;
                 row_offset = (base + index) * 4;
                 row_x      = (const u16*)(row_offset + table);
-                FAKE_BARRIER();
+                FAKE_ORDER_FENCE();
                 column_base = part * 2;
                 table       = (const u8*)D_8017F814;
                 row_y       = (const u16*)(row_offset + table);

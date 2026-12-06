@@ -455,7 +455,7 @@ MATCH void BMagic_ShadowBreathMoteStart(void) {
     if (timer != 0) {
         return;
     }
-    angle_cell                        = &D_1F800004;
+    angle_cell                        = &g_ScratchPad.cells.halves[2];
     angle_step                        = g_BMagicShadowBreathMote->pick.vars & 0xF;
     *angle_cell                       = angle_step << 8;
     g_ScratchPadHalves                = ((g_BMagicShadowBreathMote->pick.vars >> 4) + 1) << 3;
@@ -479,7 +479,7 @@ MATCH void BMagic_ShadowBreathMoteRise(void) {
         g_BMagicShadowBreathMote->fade.vars += 1;
     }
     angle                             = g_BMagicShadowBreathMote->pick.vars & 0xF;
-    angle_cell                        = &D_1F800004;
+    angle_cell                        = &g_ScratchPad.cells.halves[2];
     *angle_cell                       = angle << 8;
     g_BMagicShadowBreathMote->vars[1] = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(angle << 8)) * g_BMagicShadowBreathMote->fade.vars;
     g_BMagicShadowBreathMote->vars[2] = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * g_BMagicShadowBreathMote->fade.vars;
@@ -501,7 +501,7 @@ MATCH void BMagic_ShadowBreathMoteAccelerate(void) {
     }
     PARTY_MEMBER_WORD_08(g_BMagicShadowBreathMote) += 0x80000;
     angle                             = g_BMagicShadowBreathMote->pick.vars & 0xF;
-    angle_cell                        = &D_1F800004;
+    angle_cell                        = &g_ScratchPad.cells.halves[2];
     *angle_cell                       = angle << 8;
     g_BMagicShadowBreathMote->vars[1] = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(angle << 8)) * g_BMagicShadowBreathMote->fade.vars;
     g_BMagicShadowBreathMote->vars[2] = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * g_BMagicShadowBreathMote->fade.vars;
@@ -521,7 +521,7 @@ MATCH void BMagic_ShadowBreathMoteEnd(void) {
         g_BMagicShadowBreathMote->fade.vars += 1;
     }
     angle                             = g_BMagicShadowBreathMote->pick.vars & 0xF;
-    angle_cell                        = &D_1F800004;
+    angle_cell                        = &g_ScratchPad.cells.halves[2];
     *angle_cell                       = angle << 8;
     g_BMagicShadowBreathMote->vars[1] = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(angle << 8)) * g_BMagicShadowBreathMote->fade.vars;
     g_BMagicShadowBreathMote->vars[2] = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * g_BMagicShadowBreathMote->fade.vars;

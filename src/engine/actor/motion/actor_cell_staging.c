@@ -22,7 +22,7 @@ MATCH void func_801B13BC(void) {
     }
     value2    = D_1F80000E;
     flag2     = D_1F80000C;
-    counter2  = &D_1F800006;
+    counter2  = &g_ScratchPad.cells.halves[3];
     *counter2 = value2;
     if ((flag2 != 0) && (g_FacingOffsets[SELF(Actor)->direction].y > 0)) {
         *counter2 = value2 + 1;
