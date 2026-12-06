@@ -1,7 +1,7 @@
 ["emi/bmagic/magic013/03"]
 Battle_ApplyDamageFlags = { addr = 0x800A9610, alias = true, source = "Applies the damage flags to the selected battlers." }
 Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the selected battlers as damaged." }
-Battle_CanTarget = { addr = 0x800AED5C, type = "func", source = "Tells whether the battler can be a target of the selector: it makes the battler the current target, runs the selector's target test and restores the target; true when the test passes. battle/15 owns the body." }
+Battle_TryStatChange = { addr = 0x800AED5C, type = "func", source = "Changes the battler's stat multiplier stat_index (0 power, 1 defense, 2 agility, 3 intelligence) by the action's ability power: it makes the battler the current target, copies its stats to g_BattleCalcStats and calls Battle_AddAbilityStat, which skips the change when Battle_PickAbility's roll fails; restores the target and returns true when the change lands. battle/15 owns the body." }
 Battle_SlotIsBlocked = { addr = 0x801DB524, alias = true, source = "Tells whether a battler slot can not be selected." }
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", source = "Integrates the effect velocity pairs the effect steps read; battle/03 owns the body." }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }

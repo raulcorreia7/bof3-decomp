@@ -2,7 +2,7 @@
 
 /* HAND_ASM: `$t0`/`$t3` stay live across calls, `$ra` is parked in `$s6`, `$s0`-`$s7` are saved in the context and `jr $t4` dispatches through an absolute resume table; C89 cannot express them. */
 #if HAND_ASM_MODEL
-/* C model, checked on the host by tools/tests/test_lz77_model.py: resumable stream decoder. decodes the scratchpad window [src, limit) into ctx->dst until the window runs out or the 0xFF control byte appears, saving a resume state so the caller can refill the window and call again. */
+/* C model, run by tools/tests/test_lz77_model.py. In: the context D_800327A0 and the scratchpad window [src, limit). Out: the decoded bytes at ctx->dest, 0 when the window ran out with the resume state saved in the context, 15 at the 0xFF control byte; `$s0`-`$s7` are saved and restored through the context. */
 /* Resume states; the original stores state * 4 as a byte offset into the absolute case-address table at 0x801640C0. */
 typedef enum Lz77DecoderState {
     LZ77_DECODER_MAIN           = 0,  /* read a fresh control byte */

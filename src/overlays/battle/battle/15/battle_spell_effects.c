@@ -158,7 +158,8 @@ MATCH void Battle_CastChill(void) {
 
 /* @calls Battle_ApplyStatChange with argument 3
  */
-MATCH void func_8009EF08(void) {
+/* func_8009EF08 */
+MATCH void Battle_ChangeIntelligence(void) {
     Battle_ApplyStatChange(3);
 }
 

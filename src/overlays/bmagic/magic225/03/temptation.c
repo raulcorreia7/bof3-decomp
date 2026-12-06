@@ -89,7 +89,7 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                     j       = 0;
                     battler = i + BATTLE_PARTY_CHARACTERS_COUNT;
                     do {
-                        if (Battle_CanTarget(D_800B6BF0[j & BYTE_MASK], battler & BYTE_MASK) & BYTE_MASK) {
+                        if (Battle_TryStatChange(g_BattleStatChangeStats[j & BYTE_MASK], battler & BYTE_MASK) & BYTE_MASK) {
                             slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 2);
                             if (slot != 0xFF) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -121,7 +121,7 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                 if (!(Battle_SlotIsBlocked(i & BYTE_MASK) & BYTE_MASK)) {
                     j = 0;
                     do {
-                        if (Battle_CanTarget(D_800B6BF0[j & BYTE_MASK], i & BYTE_MASK) & BYTE_MASK) {
+                        if (Battle_TryStatChange(g_BattleStatChangeStats[j & BYTE_MASK], i & BYTE_MASK) & BYTE_MASK) {
                             slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 2);
                             if (slot != 0xFF) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);

@@ -1,9 +1,10 @@
 /* The target range: who can be targeted, the range steps, the palette copies and the camera. */
 #include "battle_15.h"
 
-/* Makes the battler the current target, snapshots its stats and runs the selector's target test;
- * restores the target and tells whether the test passes. */
-MATCH u8 Battle_CanTarget(s32 selector, u32 battler_index) {
+/* Makes the battler the current target, snapshots its stats and changes its stat multiplier
+ * stat_index by the ability power unless the roll fails; restores the target and tells whether
+ * the change landed. */
+MATCH u8 Battle_TryStatChange(s32 stat_index, u32 battler_index) {
     u8*         target;
     BattleTurn* saved_record;
     u8          saved_target;
@@ -31,7 +32,7 @@ MATCH u8 Battle_CanTarget(s32 selector, u32 battler_index) {
         g_Battle.target             = battler_index;
         *(Cpy32u*)g_BattleCalcStats = *(Cpy32u*)stats;
     }
-    if (Battle_AddAbilityStat(selector & BYTE_MASK) != 0) {
+    if (Battle_AddAbilityStat(stat_index & BYTE_MASK) != 0) {
         g_Battle.target        = saved_target;
         g_Battle.target_record = saved_record;
         return 0;
@@ -41,21 +42,22 @@ MATCH u8 Battle_CanTarget(s32 selector, u32 battler_index) {
     return 1;
 }
 
-/* Queues a 0x48 effect for the current task with the given mode, or mode 8 when the target check fails. */
+/* Tries the stat change of variant effect_mode on the target and queues a 0x48 effect for the
+ * current task with that variant, or variant 8 when the change misses. */
 /* func_800AEEC8 */
 MATCH static void Battle_QueueModeEffect(s32 effect_mode, u8 target_slot) {
     u8 mode;
-    u8 selector;
+    u8 stat_index;
     u8 slot;
     mode = effect_mode;
     slot = target_slot;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-        selector = D_800B6BF0[effect_mode & 3];
-        slot     = target_slot + 3;
+        stat_index = g_BattleStatChangeStats[effect_mode & 3];
+        slot       = target_slot + 3;
     } else {
-        selector = D_800B6BF0[effect_mode & 3];
+        stat_index = g_BattleStatChangeStats[effect_mode & 3];
     }
-    if ((u8)Battle_CanTarget(selector, slot) == 0) {
+    if ((u8)Battle_TryStatChange(stat_index, slot) == 0) {
         mode = 8;
     }
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x48);
