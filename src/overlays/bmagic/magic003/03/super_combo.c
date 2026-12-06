@@ -615,7 +615,7 @@ MATCH void BMagic_SuperComboDrawBox(s32 box_index) {
 /* func_801F0A28 */
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
-StepHandlers5 g_BMagicSuperComboStrikeStepHandlers = {
+const StepHandlers5 g_BMagicSuperComboStrikeStepHandlers = {
     {BMagic_SuperComboStrikeStart, BMagic_SuperComboStrikeJump, BMagic_SuperComboStrikeHit, BMagic_SuperComboStrikeReturn, BMagic_SuperComboStrikeEnd}};
 
-StepHandlers4 g_BMagicSuperComboAfterimageStepHandlers = {{BMagic_SuperComboAfterimageStart, BMagic_SuperComboAfterimageJump, BMagic_SuperComboAfterimageTurn, BMagic_SuperComboAfterimageEnd}};
+const StepHandlers4 g_BMagicSuperComboAfterimageStepHandlers = {{BMagic_SuperComboAfterimageStart, BMagic_SuperComboAfterimageJump, BMagic_SuperComboAfterimageTurn, BMagic_SuperComboAfterimageEnd}};

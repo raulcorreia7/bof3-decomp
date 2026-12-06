@@ -23,7 +23,7 @@ typedef enum BMagicSuperComboMode {
 #define BMAGIC_SUPER_COMBO_HIT_MAX 32
 
 /* D_801EEC04 */
-extern StepHandlers5 g_BMagicSuperComboStrikeStepHandlers;
+extern const StepHandlers5 g_BMagicSuperComboStrikeStepHandlers;
 
 /* func_801EF324 */
 void BMagic_SuperComboStrikeUpdate(void);
@@ -46,7 +46,7 @@ void BMagic_SuperComboAfterimageSpawn(void);
 /* The target column of g_BattleEffects: each store forms its own slot base. */
 extern BattleEffectTargetColumn D_801EC3A4[];
 /* D_801EEC18 */
-extern StepHandlers4            g_BMagicSuperComboAfterimageStepHandlers;
+extern const StepHandlers4      g_BMagicSuperComboAfterimageStepHandlers;
 /* D_801F0A84 */
 extern u8                       g_BMagicSuperComboPressTimes[];
 /* D_801F0A98 */
