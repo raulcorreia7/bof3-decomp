@@ -37,7 +37,7 @@ MATCH void Battle_ApplyQueuedHit(void) {
         effect = g_BattleAbilityEffectIds[(u16)g_Battle.action_id];
     } else {
         action_word = g_Battle.action->unk_02;
-        effect      = D_800B470C[action_word >> 8][(u8)action_word];
+        effect      = g_BattleCategoryEffectIds[action_word >> 8][(u8)action_word];
     }
     g_BattleItemEffects[effect]();
 
@@ -543,7 +543,7 @@ static u8 g_BattleArmorEffectIds[72]     = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
                                             0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x17, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 static u8 g_BattleAccessoryEffectIds[40] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                                             0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-u8*       D_800B470C[4]                  = {g_BattleItemEffectIds, g_BattleWeaponEffectIds, g_BattleArmorEffectIds, g_BattleAccessoryEffectIds};
+u8*       g_BattleCategoryEffectIds[4]   = {g_BattleItemEffectIds, g_BattleWeaponEffectIds, g_BattleArmorEffectIds, g_BattleAccessoryEffectIds};
 Callback  g_BattleItemEffects[130]       = {Battle_DealNoDamage,
                                             func_8009DAB4,
                                             Battle_CastThunderStrike,
