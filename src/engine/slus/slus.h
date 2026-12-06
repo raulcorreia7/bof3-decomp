@@ -321,9 +321,9 @@ extern u8  D_1F800004;
 extern u32 D_1F80000C;
 
 /* Retail data below D_80145000 (one declaration each). */
-extern s32                D_80010004;
-extern EMIDecodeContext   D_800327A0[];
-extern u8                 D_800E3800;
+extern s32              D_80010004;
+extern EMIDecodeContext D_800327A0[];
+extern u8               D_800E3800;
 
 extern u8                    D_80142CC0[];
 /* D_80143740 */

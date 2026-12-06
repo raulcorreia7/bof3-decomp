@@ -50,9 +50,9 @@ typedef enum XAState {
 } XAState;
 
 /* The area message table offset the HUD value text reads (AREA_MESSAGE_TABLE slot 4). */
-extern u16          D_80010008;
+extern u16 D_80010008;
 /* 0x80143xxx: shared area and UI state. */
-extern u8           D_80142CC4[];
+extern u8  D_80142CC4[];
 
 /* One list of the cell ordering table: its first and its last packet. */
 typedef struct AreaCellPacketList {
@@ -65,29 +65,29 @@ ASSERT_SIZE(AreaCellPacketList, 0x8);
 /* D_80142CC0 as lists: six per grid row. */
 extern AreaCellPacketList g_AreaCellPacketLists[][6];
 /* D_80143B92 */
-extern u16          g_GameEntrySubstate;
+extern u16                g_GameEntrySubstate;
 /* D_80143C10 */
-extern volatile u16 g_UITitleState;
+extern volatile u16       g_UITitleState;
 /* D_80143C20 */
-extern u16          g_UITitleTimer;
+extern u16                g_UITitleTimer;
 /* D_80143C22 */
-extern volatile u16 g_UITitleBannerScroll;
+extern volatile u16       g_UITitleBannerScroll;
 /* D_80143C24 */
-extern volatile u16 g_UITitleBannerAlpha;
+extern volatile u16       g_UITitleBannerAlpha;
 /* D_80143C26 */
-extern volatile u16 g_UITitlePrimaryAlpha;
+extern volatile u16       g_UITitlePrimaryAlpha;
 /* D_80143C28 */
-extern volatile u16 g_UITitleSecondaryAlpha;
+extern volatile u16       g_UITitleSecondaryAlpha;
 /* D_80143C31 */
-extern volatile u8  g_UITitleFadePhase;
+extern volatile u8        g_UITitleFadePhase;
 /* D_80143C32 */
-extern volatile u8  g_UITitleChoicePhase;
+extern volatile u8        g_UITitleChoicePhase;
 /* D_80143C33 */
-extern u8           g_UITitleInputGate;
+extern u8                 g_UITitleInputGate;
 /* D_80143D40 */
-extern Thread*      g_SysCurrentThread;
+extern Thread*            g_SysCurrentThread;
 /* D_80143D44 */
-extern u8           g_GfxBufferIndex;
+extern u8                 g_GfxBufferIndex;
 
 /* The double-buffered display record: the display and draw environments and the eight ordering-table heads, 0x90 bytes per buffer. */
 typedef struct GfxFrame {

@@ -349,7 +349,7 @@ MATCH void Area_CellAddPrim(s32 x, s32 y, s32 depth, s32 size) {
         if (next < limit) {
             packet = (u8*)g_AreaCellPacketLists[count][g_GfxBufferIndex + 4].tail;
             setaddr(packet, cursor);
-            g_GfxPrimCursor = next;
+            g_GfxPrimCursor                                         = next;
             g_AreaCellPacketLists[count][g_GfxBufferIndex + 4].tail = (u32)cursor;
         }
     }
