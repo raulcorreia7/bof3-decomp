@@ -7,9 +7,9 @@
 
 extern const StepHandlers3 D_801EEC10;
 
-extern StepHandlers3 D_801EEC1C;
+extern const StepHandlers3 D_801EEC1C;
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect  D_801EFF3C[];
+extern BattleEffect        D_801EFF3C[];
 #define BMAGIC_EFFECT_SLOTS D_801EFF3C
 #define BMAGIC_EFFECT_COUNT BATTLE_EFFECT_COUNT
 

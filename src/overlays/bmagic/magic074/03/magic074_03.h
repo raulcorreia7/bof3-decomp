@@ -20,7 +20,7 @@ extern BMagicEffect D_801F055C[];
 #define BMAGIC_EFFECT_SLOTS D_801F055C
 #define BMAGIC_EFFECT_COUNT 160
 
-extern StepHandlers3 D_801EEC1C;
+extern const StepHandlers3 D_801EEC1C;
 
 /* The sparkle record being updated, its launch offset row and the shortest rise per type. */
 #define EFFECT_SPARKLE_TASK    D_801F20DC

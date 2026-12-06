@@ -12,7 +12,7 @@ extern s16 g_ScratchPadHalves;
 /* D_801EEC04 */
 extern StepHandlers3       g_BMagicSanctuaryStepHandlers;
 extern const StepHandlers3 D_801EEC10;
-extern StepHandlers3       D_801EEC1C;
+extern const StepHandlers3 D_801EEC1C;
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect        D_801EFEF4[];
 #define BMAGIC_EFFECT_SLOTS D_801EFEF4
