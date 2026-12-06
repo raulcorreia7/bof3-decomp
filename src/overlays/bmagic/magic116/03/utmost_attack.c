@@ -3,6 +3,9 @@
 
 #include "overlays/bmagic/shared/func_801EEC14.inc.c"
 
+static void BMagic_UtmostAttackClearStreaks(void);
+static void func_801EF258(void);
+
 static u8 BMagic_UtmostAttackDrawStreaks(void);
 
 /* func_801EEC80 */

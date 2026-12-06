@@ -4,7 +4,7 @@
 static Callback s_BMagicBoneDartShaftHandlers[];
 static Callback s_BMagicBoneDartShadowHandlers[];
 
-void BMagic_BoneDartStart(void);
+static void BMagic_BoneDartStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_BoneDartTask(void) {

@@ -1,6 +1,9 @@
 /* magic225: one source file; the bytes show no boundary inside this image. */
 #include "magic225_03.h"
 
+static void BMagic_TemptationSlotUpdate(void);
+static void BMagic_TemptationDrawFlash(void);
+
 /* func_801EEC14 */
 MATCH static void BMagic_TemptationUpdate(void) {
     ModeHandlers4 handlers = g_BMagicTemptationModeHandlers;

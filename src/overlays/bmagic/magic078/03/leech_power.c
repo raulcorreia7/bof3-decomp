@@ -57,6 +57,8 @@ MATCH static void BMagic_LeechPowerStart(void) {
 /* func_801EEEE4 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_LeechPowerShellDraw(void);
+
 /* func_801EEF28 */
 MATCH static void BMagic_LeechPowerShellTask(void) {
     s32 tpage;
