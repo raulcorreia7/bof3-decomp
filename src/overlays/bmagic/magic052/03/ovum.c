@@ -120,4 +120,4 @@ MATCH void Effect_End(void) {
     Effect_Reset();
 }
 
-StepHandlers3 g_BMagicOvumChildStepHandlers = {{BMagic_OvumChildStart, func_801EF070, Effect_End}};
+const StepHandlers3 g_BMagicOvumChildStepHandlers = {{BMagic_OvumChildStart, func_801EF070, Effect_End}};
