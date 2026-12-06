@@ -60,7 +60,11 @@
 /* The tone a record reader looked up last. */
 #define SE_TONE(vab_header)        ((VagAtr*)(D_8018B40C + (vab_header)))
 #define g_SceneRecord              (*(RecordKey*)&g_ScenarioState)
-#define g_CurrentActor             (*(u8**)&g_CurrentActor)
+#ifdef MATCHING
+#define g_CurrentActor ((u8*)g_CurrentActor)
+#else
+#define g_CurrentActor (*(u8**)&g_CurrentActor)
+#endif
 
 /* Kept: as an inline the row literal folds into `addiu` where retail shifts first (instruction 4 differs in 4 of 4 members); the member also returns from inside. */
 #define SLUS_SELECT_ANSWER_MESSAGE(row, delay0, delay1)                                   \

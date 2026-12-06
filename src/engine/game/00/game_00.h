@@ -256,7 +256,11 @@ extern s16 D_800E4D42; /* 0x800E4D42 */
 extern u8  D_80143BB1;
 /* A unit that must keep the read where it is written (Actor_SpawnFromDefRow) defines FAKE_DECL_GAME_AREA_ID_VOLATILE before its first include. */
 #ifdef FAKE_DECL_GAME_AREA_ID_VOLATILE
+#ifdef MATCHING
+extern volatile u16 g_GameAreaId;
+#else
 #define g_GameAreaId (*(volatile u16*)&g_GameAreaId)
+#endif
 #endif
 /* D_80143F06 */
 extern u8                  g_GameLastCellType; /* 0x80143F06 */
