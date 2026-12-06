@@ -1,6 +1,8 @@
 /* magic161: one source file; the bytes show no boundary inside this image. */
 #include "magic161_03.h"
 
+static const StepHandlers5 s_BMagicTimedBlowCopyStepHandlers;
+
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC84 */
@@ -59,10 +61,10 @@ MATCH s32 func_801EEF3C(void) {
 }
 
 /* func_801EEF80 */
-MATCH void BMagic_TimedBlowCopyUpdate(void) {
+MATCH static void BMagic_TimedBlowCopyUpdate(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicTimedBlowCopyStepHandlers;
+    handlers = s_BMagicTimedBlowCopyStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
@@ -75,7 +77,7 @@ MATCH void BMagic_TimedBlowCopyUpdate(void) {
 static void BMagic_TimedBlowDrawFlash(void);
 
 /* func_801EF06C */
-MATCH void BMagic_TimedBlowCopyStrike(void) {
+MATCH static void BMagic_TimedBlowCopyStrike(void) {
     u8 count;
 
     Script_AnimStepOnce();
@@ -89,7 +91,7 @@ MATCH void BMagic_TimedBlowCopyStrike(void) {
 }
 
 /* func_801EF0E8 */
-MATCH void BMagic_TimedBlowCopyFlash(void) {
+MATCH static void BMagic_TimedBlowCopyFlash(void) {
     u8 count;
 
     count = SELF(PartyMember)->arg.count;
@@ -107,7 +109,7 @@ MATCH void BMagic_TimedBlowCopyFlash(void) {
 #include "overlays/bmagic/shared/Effect_LowerTickerStepOnReady.inc.c"
 
 /* func_801EF1BC */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
@@ -144,4 +146,4 @@ MATCH static void BMagic_TimedBlowDrawFlash(void) {
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, tpage);
 }
 
-const StepHandlers5 g_BMagicTimedBlowCopyStepHandlers = {{Effect_SetDuration, BMagic_TimedBlowCopyStrike, BMagic_TimedBlowCopyFlash, Effect_LowerTickerStepOnReady, Effect_End}};
+static const StepHandlers5 s_BMagicTimedBlowCopyStepHandlers = {{Effect_SetDuration, BMagic_TimedBlowCopyStrike, BMagic_TimedBlowCopyFlash, Effect_LowerTickerStepOnReady, Effect_End}};
