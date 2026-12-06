@@ -6,42 +6,20 @@ with no fact keeps its address name (`func_<ADDR>`, `D_<ADDR>`, `unk_<OFF>`).
 
 ## Register
 
-| Thing                                    | Form                        | Example                                  |
-| ---------------------------------------- | --------------------------- | ---------------------------------------- |
-| system function                          | `TAG_PascalName`            | `SND_SEPlay`, `EMI_Init`                 |
-| game function                            | `Tag_PascalName`            | `Battle_ApplyDamage`, `Item_Add`         |
-| global                                   | `g_` + tag word + name      | `g_BattleActors`, `g_SndVolume`          |
-| file static                              | `s_` + tag word + name      | `s_BattleDamageScale`                    |
-| type                                     | PascalCase, no tag, no `_t` | `Battler`, `PartyMember`, `ScreenPoint`  |
-| constant, enum value, macro              | `TAG_UPPER_SNAKE`           | `BATTLE_ACTOR_MAX`, `SYS_DISPATCH_BYTE`  |
-| generic helper (`include/common/util.h`) | untagged capitals           | `ABS`, `MIN`, `ARRAY_COUNT`, `BYTE_MASK` |
-| local, parameter, member                 | `snake_case`                | `item_id`, `party_slot`, `hp`            |
-| SDK, BIOS, hardware                      | unchanged                   | `CdControl`, `PADLup`, `GPU_GP0`         |
+- system function → `TAG_PascalName` (`SND_SEPlay`, `EMI_Init`)
+- game function → `Tag_PascalName` (`Battle_ApplyDamage`, `Item_Add`)
+- global → `g_` + tag word + name (`g_BattleActors`, `g_SndVolume`)
+- file static → `s_` + tag word + name (`s_BattleDamageScale`)
+- type → PascalCase, no tag, no `_t` (`Battler`, `PartyMember`, `ScreenPoint`)
+- constant, enum value, macro → `TAG_UPPER_SNAKE` (`BATTLE_ACTOR_MAX`, `SYS_DISPATCH_BYTE`)
+- generic helper (`include/common/util.h`) → untagged capitals (`ABS`, `MIN`, `ARRAY_COUNT`, `BYTE_MASK`)
+- local, parameter, member → `snake_case` (`item_id`, `party_slot`, `hp`)
+- SDK, BIOS, hardware → unchanged (`CdControl`, `PADLup`, `GPU_GP0`)
 
 Whole words, one spelling per concept across every image. A name is a game or engine name, as a game
 programmer of the era would write it: `BattleEffect`, `EncounterTable`, `g_Party`, `timer`. It never
 describes storage, offsets, widths or how the thing was found. A member keeps its `_XX` offset suffix
 only while its role is unknown.
-
-**Don't**
-
-```c
-typedef struct { u8 b; } Word08;         /* a width */
-extern PartyRef g_PartyView;             /* how it was found */
-#define MAP_TABLE_OFFSET 0x40            /* an offset */
-#define SCRATCH_ADDRESS  0x1F800000      /* an address */
-```
-
-**Do**
-
-```c
-#define PARTY_SLOT_COUNT 3
-
-extern u8  g_PartyCount;
-static s16 s_BattleDamageScale;
-
-void Item_Add(u16 item_id, u8 item_count);
-```
 
 ## Tags
 
@@ -130,77 +108,73 @@ evidence is silent or points the other way. Counts are unique identifiers; the r
 `New`, `Make`, `Delete`, `Do`, `Process`, `Check`, `Test`, `context` and `system` are period words and
 are not rejected; a name does not change to or from them for the word alone.
 
-| Concept                       | Word                                        | Definition                                                                                                                                                    | Replaces                                                                 | Basis                                                                                                                                                                                               |
-| ----------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data table                    | the element plural                          | An indexed sequence in memory, named for the plural of what its index selects                                                                                 | `Table`, `Array`, `Set`, `Pool`, `States`; `List` for a data table       | owner: no shared period word (list 417, table 278, array 447)                                                                                                                                       |
-| Table of functions            | `Handlers`                                  | The functions a state byte selects, named for the byte: `ModeHandlers` (byte 0x01), `StepHandlers` (0x02), `SubStepHandlers` (0x03); one entry is a `handler` | `Routines`, `Funcs`, `Procs`, `Steps`/`Modes` alone                      | owner: period has `func` 389, `table` 318, `list` 439, `handler` 74, `routine` 15; SDK has no word                                                                                                  |
-| Function-pointer element      | `<Role>Callback`                            | A function pointer typed for one signature, named for what the pointed-to function does                                                                       | `Func`, `Proc`, `Fn`, `Cb`                                               | SDK: `Callback`/`CB` 26, `Proc` 7, `Func` 3                                                                                                                                                         |
-| Callback type                 | `Callback`                                  | The no-argument `void (*)(void)` entry                                                                                                                        | —                                                                        | SDK                                                                                                                                                                                                 |
-| Event hook                    | `Hook`                                      | A function pointer the engine calls at one event                                                                                                              | `Callback` for the pointer                                               | owner                                                                                                                                                                                               |
-| Scheduler thread              | `Thread`                                    | One cooperative task the main loop runs each frame                                                                                                            | `CallbackSlot`, `Callback` for the slot                                  | SDK: `OpenTh`, `TCB`; period `process` 98                                                                                                                                                           |
-| Dispatch                      | `Dispatch`                                  | Call one entry of a table by index                                                                                                                            | `Handle`                                                                 | owner: SDK silent; period `handle` 66 means handle an event                                                                                                                                         |
-| Type                          | `Type`                                      | The category a retail value selects                                                                                                                           | `Kind`, `Class`                                                          | period: `type` 620, `kind` 0 in the SDK and all eleven                                                                                                                                              |
-| Index                         | `Index`                                     | A position in a runtime array                                                                                                                                 | `Idx`                                                                    | period: `index` 375, `idx` 17                                                                                                                                                                       |
-| Id                            | `Id`                                        | The value the retail data stores to identify a thing                                                                                                          | —                                                                        | SDK `id` 69; period 460                                                                                                                                                                             |
-| Slot                          | `Slot`                                      | A filled position in a fixed container the player sees                                                                                                        | —                                                                        | period 67; tree 388                                                                                                                                                                                 |
-| Count and value               | `Count`, `Value`                            | How many elements a collection holds; a generic number whose role the type names                                                                              | `Cnt`, `Amount`, `Quantity`                                              | owner: period `num` 954 and `max` 1,419 against `count` 417; `cnt` 46 (SDK `RCnt` only)                                                                                                             |
-| Size                          | `Size`                                      | Bytes of storage a record, buffer or primitive takes                                                                                                          | `Len` for bytes                                                          | SDK: `size` 29; period 806                                                                                                                                                                          |
-| Length                        | `Length`                                    | The number of elements or characters in a run                                                                                                                 | `Len`                                                                    | period: `length` 258, `len` 125                                                                                                                                                                     |
-| Max and limit                 | `Max`, `Limit`                              | The largest value of a quantity; a bound one operation stays within                                                                                           | —                                                                        | SDK `max` 17; period 1,419                                                                                                                                                                          |
-| Buffer                        | `Buffer`                                    | A byte region that data passes through                                                                                                                        | `Buf`                                                                    | period: `buffer` 810, `buf` 158 (the SDK writes `buf` in 7 parameters)                                                                                                                              |
-| Current record                | `work`                                      | The local that holds the running task's record: `work = SELF(Actor)`; its scratch cells are the member `vars[]`, so `work->vars[0]`                           | `self`, `scratch`, `record` for it                                       | SDK `work` 7 and the period's word for a work area; owner: `self = SELF(T)` reads as a tautology and makes `SELF` searches noisy. `Scratch` is only the hardware scratchpad (SDK `scratch` pointer) |
-| Temporary                     | `temp`                                      | A value held for a few lines when no game noun names it                                                                                                       | `tmp`                                                                    | period: `temp` 173, `tmp` 24; SDK silent (weak)                                                                                                                                                     |
-| Queue                         | `Queue`                                     | A first-in first-out list of requests                                                                                                                         | —                                                                        | owner (not measured)                                                                                                                                                                                |
-| Sound bank                    | `Bank`                                      | A VAB loaded into one SPU bank slot                                                                                                                           | —                                                                        | SDK                                                                                                                                                                                                 |
-| Primitive packet              | `prim`                                      | A GPU primitive packet or its pointer                                                                                                                         | `primitive`                                                              | SDK: `prim` 15, `primitive` 0                                                                                                                                                                       |
-| Current                       | `current`                                   | The item a loop or a state is on now                                                                                                                          | `cur`, `curr`                                                            | period: `current` 281, `cur` 105                                                                                                                                                                    |
-| Position and geometry         | `Pos`, `Point`, `Coord`, `Vector`, `Offset` | A position value; a point type; a fixed-point coordinate; a math vector; a displacement                                                                       | `Position` for a point                                                   | SDK `pos` 4, `coord` 8; period `pos` 284, `position` 164; `offset` 359 over `off` 164                                                                                                               |
-| Destination and source        | `dest`, `src`                               | The target and the origin of a copy                                                                                                                           | `dst`                                                                    | SDK `dest` 2, `dst` 0; period `dest` 131, `dst` 47; `src` 110 and `source` 170 split                                                                                                                |
-| Color, tint, RGB              | `Color`, `Tint`, `RGB`                      | A color value; a color delta; the packed pixel format                                                                                                         | `Colour`                                                                 | SDK `color` 53; period 856, `colour` 17                                                                                                                                                             |
-| Flag and flags                | `Flag`, `Flags`                             | One bit; a word of packed bits                                                                                                                                | `Bits`, `flg`                                                            | period: `flag` 480, `flg` 0; SDK `flag` 5                                                                                                                                                           |
-| Mask                          | `Mask`                                      | A bit pattern that selects bits                                                                                                                               | —                                                                        | period 250; SDK 5                                                                                                                                                                                   |
-| Selection                     | `sel`, `selection`, `Select`                | The chosen row or value; `cursor` is the highlight                                                                                                            | —                                                                        | period: `sel` 48, `selection` 28, `select` 141; both stay, no rename between them                                                                                                                   |
-| Timer, counter, frame         | `Timer`, `Counter`, `Frame`                 | A countdown; a count of events; a count of rendered frames. The member is `timer`, never `tick`                                                               | `Countdown`, `Remaining` for a countdown; `Tick` as a noun for the value | period: `timer` 171, `countdown` 19; SDK has none                                                                                                                                                   |
-| Wait and delay                | `Wait`, `Delay`                             | Hold until a condition; a count of frames before an action                                                                                                    | —                                                                        | SDK `delay` 8, `wait` 2; period `wait` 289                                                                                                                                                          |
-| State phase                   | `Mode`, `Step`, `SubStep`                   | The three state bytes of a task or machine: `mode` selects a mode table, `step` a step table inside it, `sub_step` a third; never `state` or `state_04`       | `Kind` for either                                                        | SDK `mode` 59; `Step` is the owner's: period `state` 347, `step` 77                                                                                                                                 |
-| Initialize                    | `Init`                                      | Bring a system or record to ready for first use                                                                                                               | `Create` as a lifecycle verb                                             | SDK: `init` 32; period 746. `Setup` and `New` are allowed where they fit (period 139, 186)                                                                                                          |
-| Start and begin               | `Start`, `Begin`                            | Begin an ongoing operation; enter a discrete script or record                                                                                                 | —                                                                        | SDK `start` 15; period `start` 252, `begin` 90                                                                                                                                                      |
-| End                           | `End`                                       | Finish a phase or record                                                                                                                                      | `Finish`                                                                 | period: `end` 165, `finish` 26; SDK `end` 2                                                                                                                                                         |
-| Stop, exit, close             | `Stop`, `Exit`, `Close`                     | Stop a playback; leave a system; close a window                                                                                                               | —                                                                        | SDK: `stop` 9, `close` 6, `exit` 3                                                                                                                                                                  |
-| Quit                          | `Quit`                                      | The player's command to abandon an activity (disc word: name entry, shop, fishing)                                                                            | `Exit`, `Leave` for it                                                   | owner: an SDK shutdown keeps the SDK's `Quit` (`SpuQuit`)                                                                                                                                           |
-| Free, release, remove         | `Free`, `Release`, `Remove`                 | Release a slot; give up a claim; take an element out of a collection                                                                                          | `Destroy`, `Kill`                                                        | SDK `free` 4, `remove` 2; period `free` 146, `remove` 81; `Delete` (117) is allowed                                                                                                                 |
-| Reset and clear               | `Reset`, `Clear`                            | Restart a system; zero one record's fields                                                                                                                    | —                                                                        | SDK: `clear` 13, `reset` 7; period 222, 146                                                                                                                                                         |
-| Open                          | `Open`                                      | Open a player-visible window, panel or shop                                                                                                                   | —                                                                        | SDK `open` 13                                                                                                                                                                                       |
-| Update, tick, run             | `Update`, `Tick`, `Run`                     | Run a frame, including the function that dispatches on `mode` or `step`; advance a countdown; execute one named action                                        | `Exec`, `Handle` for a frame                                             | period: `update` 195, `run` 65; SDK silent. `Do` (515) and `Process` (98) are allowed                                                                                                               |
-| Read and load                 | `Read`, `Load`                              | Transfer bytes from the device; bring a resource into memory                                                                                                  | `Fetch`                                                                  | period: `read` 413, `load` 371                                                                                                                                                                      |
-| Get and find                  | `Get`, `Find`                               | Read one known value; search and return `GAME_NONE`                                                                                                           | `Lookup`, `Search` as a verb                                             | SDK `get` 100; period 1,375                                                                                                                                                                         |
-| Set, write and save           | `Set`, `Write`, `Save`                      | Write one value by key; write a record back; write the memory card                                                                                            | `Store`, `Put`                                                           | SDK: `set` 220 (`Put` only in `PutDispEnv`/`PutDrawEnv`)                                                                                                                                            |
-| Verdict about a state         | `Check`                                     | Report whether a state holds                                                                                                                                  | `Probe`                                                                  | period: `check` 436, `test` 77; SDK `check` 2, `test` 2; `Probe` is 0 in the SDK and all eleven. The tree's `Test` names stay                                                                       |
-| Yes/no questions              | `Is`, `Has`, `Can`                          | A property, a possession, an ability                                                                                                                          | —                                                                        | SDK `IsEndPrim`; period `is` 142                                                                                                                                                                    |
-| Create, alloc, spawn, add     | `Alloc`, `Spawn`, `Add`                     | Claim a slot; place it in the world; append an element                                                                                                        | `Append`, `Insert`                                                       | SDK `alloc` 5, `add` 5; period `add` 325, `spawn` 188. `Create`, `New`, `Make` are allowed                                                                                                          |
-| Do nothing                    | `DoNothing`                                 | A function with an empty body                                                                                                                                 | —                                                                        | owner: SDK writes `dmy_` (37); period `idle` 27, `empty` 10                                                                                                                                         |
-| Draw, show, display           | `Draw`, `Show`, `Display`                   | Queue primitives; make a message visible; the hardware display buffer                                                                                         | `Render`                                                                 | SDK `draw` 23; period `draw` 1,103, `render` 109                                                                                                                                                    |
-| Pad                           | `Pad`                                       | The controller                                                                                                                                                | `Key`, `Joy`                                                             | SDK `pad` 26                                                                                                                                                                                        |
-| Character and char            | `Character`, `Char`                         | The record and its id; the function and constant tag                                                                                                          | `Chara`                                                                  | owner (not measured)                                                                                                                                                                                |
-| Party, party member, player   | `Party`, `PartyMember`, `Player`            | The group; one member record; a playback object                                                                                                               | `Member` for a party member                                              | owner                                                                                                                                                                                               |
-| Enemy and boss                | `Enemy`, `Boss`                             | The BENEMY definition and its battle row; a boss battle module                                                                                                | `Monster`                                                                | owner                                                                                                                                                                                               |
-| Message, text and string      | `Message`, `Text`, `String`                 | A message request or window; game text content; a byte sequence                                                                                               | `Msg`                                                                    | period: `message` 363, `msg` 214 (no shared habit)                                                                                                                                                  |
-| Anim, animation, motion       | `Anim`, `Animation`, `Motion`               | The actor's animation stream; a frame sequence; physical movement                                                                                             | —                                                                        | owner                                                                                                                                                                                               |
-| Effect, magic, ability, skill | `Effect`, `Magic`, `Ability`, `Skill`       | A visual effect; the battle magic program; the ability record; an ability of type SKILL                                                                       | `Fx`, `Spell`                                                            | owner                                                                                                                                                                                               |
-| Item                          | `Item`                                      | The item records and their ids                                                                                                                                | `Goods`                                                                  | owner                                                                                                                                                                                               |
-| Area, map, scene, field       | `Area`, `Map`, `Scene`, `Field`             | The level; its grid data; what the scene window runs; the field state                                                                                         | —                                                                        | owner                                                                                                                                                                                               |
-| World map                     | `WorldMap`                                  | Code and data only the world-map areas use                                                                                                                    | `World` in a code name                                                   | owner                                                                                                                                                                                               |
-| Later-era words               | none                                        | `manager`, `controller`, `variant` as a type or an index, `helper`: say what the thing does                                                                   | `Manager`, `Controller`, `Variant`, `Helper`                             | period: `manager` 32 in 2 of 11, `controller` 14, `variant` 18 in 1, `helper` 0; SDK 0. `FairyVariant`, a visual variation, stays                                                                   |
+- Data table → the element plural; definition: An indexed sequence in memory, named for the plural of what its index selects; replaces: `Table`, `Array`, `Set`, `Pool`, `States`; `List` for a data table; basis: owner: no shared period word (list 417, table 278, array 447)
+- Table of functions → `Handlers`; definition: The functions a state byte selects, named for the byte: `ModeHandlers` (byte 0x01), `StepHandlers` (0x02), `SubStepHandlers` (0x03); one entry is a `handler`; replaces: `Routines`, `Funcs`, `Procs`, `Steps`/`Modes` alone; basis: owner: period has `func` 389, `table` 318, `list` 439, `handler` 74, `routine` 15; SDK has no word
+- Function-pointer element → `<Role>Callback`; definition: A function pointer typed for one signature, named for what the pointed-to function does; replaces: `Func`, `Proc`, `Fn`, `Cb`; basis: SDK: `Callback`/`CB` 26, `Proc` 7, `Func` 3
+- Callback type → `Callback`; definition: The no-argument `void (*)(void)` entry; basis: SDK
+- Event hook → `Hook`; definition: A function pointer the engine calls at one event; replaces: `Callback` for the pointer; basis: owner
+- Scheduler thread → `Thread`; definition: One cooperative task the main loop runs each frame; replaces: `CallbackSlot`, `Callback` for the slot; basis: SDK: `OpenTh`, `TCB`; period `process` 98
+- Dispatch → `Dispatch`; definition: Call one entry of a table by index; replaces: `Handle`; basis: owner: SDK silent; period `handle` 66 means handle an event
+- Type → `Type`; definition: The category a retail value selects; replaces: `Kind`, `Class`; basis: period: `type` 620, `kind` 0 in the SDK and all eleven
+- Index → `Index`; definition: A position in a runtime array; replaces: `Idx`; basis: period: `index` 375, `idx` 17
+- Id → `Id`; definition: The value the retail data stores to identify a thing; basis: SDK `id` 69; period 460
+- Slot → `Slot`; definition: A filled position in a fixed container the player sees; basis: period 67; tree 388
+- Count and value → `Count`, `Value`; definition: How many elements a collection holds; a generic number whose role the type names; replaces: `Cnt`, `Amount`, `Quantity`; basis: owner: period `num` 954 and `max` 1,419 against `count` 417; `cnt` 46 (SDK `RCnt` only)
+- Size → `Size`; definition: Bytes of storage a record, buffer or primitive takes; replaces: `Len` for bytes; basis: SDK: `size` 29; period 806
+- Length → `Length`; definition: The number of elements or characters in a run; replaces: `Len`; basis: period: `length` 258, `len` 125
+- Max and limit → `Max`, `Limit`; definition: The largest value of a quantity; a bound one operation stays within; basis: SDK `max` 17; period 1,419
+- Buffer → `Buffer`; definition: A byte region that data passes through; replaces: `Buf`; basis: period: `buffer` 810, `buf` 158 (the SDK writes `buf` in 7 parameters)
+- Current record → `work`; definition: The local that holds the running task's record: `work = SELF(Actor)`; its scratch cells are the member `vars[]`, so `work->vars[0]`; replaces: `self`, `scratch`, `record` for it; basis: SDK `work` 7 and the period's word for a work area; owner: `self = SELF(T)` reads as a tautology and makes `SELF` searches noisy. `Scratch` is only the hardware scratchpad (SDK `scratch` pointer)
+- Temporary → `temp`; definition: A value held for a few lines when no game noun names it; replaces: `tmp`; basis: period: `temp` 173, `tmp` 24; SDK silent (weak)
+- Queue → `Queue`; definition: A first-in first-out list of requests; basis: owner (not measured)
+- Sound bank → `Bank`; definition: A VAB loaded into one SPU bank slot; basis: SDK
+- Primitive packet → `prim`; definition: A GPU primitive packet or its pointer; replaces: `primitive`; basis: SDK: `prim` 15, `primitive` 0
+- Current → `current`; definition: The item a loop or a state is on now; replaces: `cur`, `curr`; basis: period: `current` 281, `cur` 105
+- Position and geometry → `Pos`, `Point`, `Coord`, `Vector`, `Offset`; definition: A position value; a point type; a fixed-point coordinate; a math vector; a displacement; replaces: `Position` for a point; basis: SDK `pos` 4, `coord` 8; period `pos` 284, `position` 164; `offset` 359 over `off` 164
+- Destination and source → `dest`, `src`; definition: The target and the origin of a copy; replaces: `dst`; basis: SDK `dest` 2, `dst` 0; period `dest` 131, `dst` 47; `src` 110 and `source` 170 split
+- Color, tint, RGB → `Color`, `Tint`, `RGB`; definition: A color value; a color delta; the packed pixel format; replaces: `Colour`; basis: SDK `color` 53; period 856, `colour` 17
+- Flag and flags → `Flag`, `Flags`; definition: One bit; a word of packed bits; replaces: `Bits`, `flg`; basis: period: `flag` 480, `flg` 0; SDK `flag` 5
+- Mask → `Mask`; definition: A bit pattern that selects bits; basis: period 250; SDK 5
+- Selection → `sel`, `selection`, `Select`; definition: The chosen row or value; `cursor` is the highlight; basis: period: `sel` 48, `selection` 28, `select` 141; both stay, no rename between them
+- Timer, counter, frame → `Timer`, `Counter`, `Frame`; definition: A countdown; a count of events; a count of rendered frames. The member is `timer`, never `tick`; replaces: `Countdown`, `Remaining` for a countdown; `Tick` as a noun for the value; basis: period: `timer` 171, `countdown` 19; SDK has none
+- Wait and delay → `Wait`, `Delay`; definition: Hold until a condition; a count of frames before an action; basis: SDK `delay` 8, `wait` 2; period `wait` 289
+- State phase → `Mode`, `Step`, `SubStep`; definition: The three state bytes of a task or machine: `mode` selects a mode table, `step` a step table inside it, `sub_step` a third; never `state` or `state_04`; replaces: `Kind` for either; basis: SDK `mode` 59; `Step` is the owner's: period `state` 347, `step` 77
+- Initialize → `Init`; definition: Bring a system or record to ready for first use; replaces: `Create` as a lifecycle verb; basis: SDK: `init` 32; period 746. `Setup` and `New` are allowed where they fit (period 139, 186)
+- Start and begin → `Start`, `Begin`; definition: Begin an ongoing operation; enter a discrete script or record; basis: SDK `start` 15; period `start` 252, `begin` 90
+- End → `End`; definition: Finish a phase or record; replaces: `Finish`; basis: period: `end` 165, `finish` 26; SDK `end` 2
+- Stop, exit, close → `Stop`, `Exit`, `Close`; definition: Stop a playback; leave a system; close a window; basis: SDK: `stop` 9, `close` 6, `exit` 3
+- Quit → `Quit`; definition: The player's command to abandon an activity (disc word: name entry, shop, fishing); replaces: `Exit`, `Leave` for it; basis: owner: an SDK shutdown keeps the SDK's `Quit` (`SpuQuit`)
+- Free, release, remove → `Free`, `Release`, `Remove`; definition: Release a slot; give up a claim; take an element out of a collection; replaces: `Destroy`, `Kill`; basis: SDK `free` 4, `remove` 2; period `free` 146, `remove` 81; `Delete` (117) is allowed
+- Reset and clear → `Reset`, `Clear`; definition: Restart a system; zero one record's fields; basis: SDK: `clear` 13, `reset` 7; period 222, 146
+- Open → `Open`; definition: Open a player-visible window, panel or shop; basis: SDK `open` 13
+- Update, tick, run → `Update`, `Tick`, `Run`; definition: Run a frame, including the function that dispatches on `mode` or `step`; advance a countdown; execute one named action; replaces: `Exec`, `Handle` for a frame; basis: period: `update` 195, `run` 65; SDK silent. `Do` (515) and `Process` (98) are allowed
+- Read and load → `Read`, `Load`; definition: Transfer bytes from the device; bring a resource into memory; replaces: `Fetch`; basis: period: `read` 413, `load` 371
+- Get and find → `Get`, `Find`; definition: Read one known value; search and return `GAME_NONE`; replaces: `Lookup`, `Search` as a verb; basis: SDK `get` 100; period 1,375
+- Set, write and save → `Set`, `Write`, `Save`; definition: Write one value by key; write a record back; write the memory card; replaces: `Store`, `Put`; basis: SDK: `set` 220 (`Put` only in `PutDispEnv`/`PutDrawEnv`)
+- Verdict about a state → `Check`; definition: Report whether a state holds; replaces: `Probe`; basis: period: `check` 436, `test` 77; SDK `check` 2, `test` 2; `Probe` is 0 in the SDK and all eleven. The tree's `Test` names stay
+- Yes/no questions → `Is`, `Has`, `Can`; definition: A property, a possession, an ability; basis: SDK `IsEndPrim`; period `is` 142
+- Create, alloc, spawn, add → `Alloc`, `Spawn`, `Add`; definition: Claim a slot; place it in the world; append an element; replaces: `Append`, `Insert`; basis: SDK `alloc` 5, `add` 5; period `add` 325, `spawn` 188. `Create`, `New`, `Make` are allowed
+- Do nothing → `DoNothing`; definition: A function with an empty body; basis: owner: SDK writes `dmy_` (37); period `idle` 27, `empty` 10
+- Draw, show, display → `Draw`, `Show`, `Display`; definition: Queue primitives; make a message visible; the hardware display buffer; replaces: `Render`; basis: SDK `draw` 23; period `draw` 1,103, `render` 109
+- Pad → `Pad`; definition: The controller; replaces: `Key`, `Joy`; basis: SDK `pad` 26
+- Character and char → `Character`, `Char`; definition: The record and its id; the function and constant tag; replaces: `Chara`; basis: owner (not measured)
+- Party, party member, player → `Party`, `PartyMember`, `Player`; definition: The group; one member record; a playback object; replaces: `Member` for a party member; basis: owner
+- Enemy and boss → `Enemy`, `Boss`; definition: The BENEMY definition and its battle row; a boss battle module; replaces: `Monster`; basis: owner
+- Message, text and string → `Message`, `Text`, `String`; definition: A message request or window; game text content; a byte sequence; replaces: `Msg`; basis: period: `message` 363, `msg` 214 (no shared habit)
+- Anim, animation, motion → `Anim`, `Animation`, `Motion`; definition: The actor's animation stream; a frame sequence; physical movement; basis: owner
+- Effect, magic, ability, skill → `Effect`, `Magic`, `Ability`, `Skill`; definition: A visual effect; the battle magic program; the ability record; an ability of type SKILL; replaces: `Fx`, `Spell`; basis: owner
+- Item → `Item`; definition: The item records and their ids; replaces: `Goods`; basis: owner
+- Area, map, scene, field → `Area`, `Map`, `Scene`, `Field`; definition: The level; its grid data; what the scene window runs; the field state; basis: owner
+- World map → `WorldMap`; definition: Code and data only the world-map areas use; replaces: `World` in a code name; basis: owner
+- Later-era words → none; definition: `manager`, `controller`, `variant` as a type or an index, `helper`: say what the thing does; replaces: `Manager`, `Controller`, `Variant`, `Helper`; basis: period: `manager` 32 in 2 of 11, `controller` 14, `variant` 18 in 1, `helper` 0; SDK 0. `FairyVariant`, a visual variation, stays
 
 Conventions the owner settled and the period code does not follow; they stay and no lane renames
 them without the owner:
 
-| Convention                       | Tree                                  | Period code                                           |
-| -------------------------------- | ------------------------------------- | ----------------------------------------------------- |
-| `g_` prefix on a global          | 1,412 names (89% of globals)          | none (63%) or a module prefix (16%); the SDK has none |
-| `count` over `num`               | `count` 480, `num` 3                  | `num` 954, `count` 417; `cnt` 46                      |
-| `step` as the state-machine word | `step` 1,022 identifiers, `state` 224 | `state` 347, `step` 77                                |
-| `DoNothing`                      | 7 functions and a phrase              | SDK `dmy_` 37; period `idle` 27, `empty` 10, `null` 8 |
+- `g_` prefix on a global → 1,412 names (89% of globals); period code: none (63%) or a module prefix (16%); the SDK has none
+- `count` over `num` → `count` 480, `num` 3; period code: `num` 954, `count` 417; `cnt` 46
+- `step` as the state-machine word → `step` 1,022 identifiers, `state` 224; period code: `state` 347, `step` 77
+- `DoNothing` → 7 functions and a phrase; period code: SDK `dmy_` 37; period `idle` 27, `empty` 10, `null` 8
 
 ## Functions
 
@@ -222,25 +196,6 @@ A function the game calls through a table or a hook takes a plain name for what 
 `Cb`, `Callback`, `Handler` or `Routine` suffix: in PsyQ, `Callback` names the function that registers one. One
 function pointer the engine calls at an event is `g_<Tag><Event>Hook`.
 
-**Do**
-
-```c
-void Battle_RunAttack(Battler* battler);
-u8   Party_FindMember(u8 character_id);   /* GAME_NONE when absent */
-void UI_MessageWindowOpen(u8 window_id);    /* one of the UI_MessageWindow family */
-s32  UI_MessageWindowIsOpen(u8 window_id);
-```
-
-**Don't**
-
-```c
-void MessageOpenAnswer(void);   /* no tag */
-void UI_MessageOpenWindow(u8 window_id); /* a family member in verb-first order */
-void Battle_AttackCb(Battler* battler);
-void Battle_AttackHandler(Battler* battler);
-u8   Party_GetMember(u8 character_id);    /* Get never fails; this searches */
-```
-
 The name test, for every name: it says what the thing is for in the game, what the player or the
 engine sees; it has at most three words after the tag (`Effect_FollowTarget`, not
 `Effect_CopyBattlerCoordsSetTimers`); its word order follows the two orders above; it has no `And`
@@ -252,18 +207,16 @@ colleague could guess it before reading the body (`Item_Add`, `Battle_EndTurn`, 
 Locals, parameters and members are `snake_case`, with no Hungarian prefixes (`p`, `n`, `i`). The
 word says what kind of number it is:
 
-| Word               | Holds                                                          | Example                        |
-| ------------------ | -------------------------------------------------------------- | ------------------------------ |
-| `<thing>_id`       | which thing in the game's data; the retail fixed-width integer | `item_id`, `character_id`      |
-| `<thing>_index`    | a position in a runtime array                                  | `fairy_index`, `battler_index` |
-| `<thing>_slot`     | a position in a fixed container the player sees                | `party_slot`, `save_slot`      |
-| `<thing>_count`    | how many                                                       | `item_count`                   |
-| `<thing>_type`     | a category                                                     | `ability_type`                 |
-| `mode`             | a system's current state                                       | `mode`                         |
-| `step`, `sub_step` | the second and third state byte of a task or machine           | `step`, `sub_step`             |
-| `timer`            | a countdown byte or word                                       | `timer`                        |
-| `vars`, `args`     | a record's scratch cells (0x03); the values a spawner passes   | `vars[4]`, `args[2]`           |
-| `cursor`           | a byte pointer that walks a buffer                             | `cursor`                       |
+- `<thing>_id` → which thing in the game's data; the retail fixed-width integer (`item_id`, `character_id`)
+- `<thing>_index` → a position in a runtime array (`fairy_index`, `battler_index`)
+- `<thing>_slot` → a position in a fixed container the player sees (`party_slot`, `save_slot`)
+- `<thing>_count` → how many (`item_count`)
+- `<thing>_type` → a category (`ability_type`)
+- `mode` → a system's current state (`mode`)
+- `step`, `sub_step` → the second and third state byte of a task or machine (`step`, `sub_step`)
+- `timer` → a countdown byte or word (`timer`)
+- `vars`, `args` → a record's scratch cells (0x03); the values a spawner passes (`vars[4]`, `args[2]`)
+- `cursor` → a byte pointer that walks a buffer (`cursor`)
 
 No `kind` and no `class`. A loop counter with no other meaning is `i` or `j`. Parameters put the
 thing acted on first.
@@ -273,112 +226,34 @@ A member name states the role, never the width or the offset. An unknown member 
 role (`tint_mode` and `blend_mode`, not `mode_a`). One name per member in every image; a divergence
 is open work until the use sites decide the role word.
 
-**Do**
-
-```c
-typedef struct Battler {
-    /* 0x1C */ s16 hp;      /* 0 on KO */
-    /* 0x1E */ s16 unk_1E;
-    /* 0x20 */ u8  pad_20[4];
-    /* 0x24 */ DVECTOR coord;
-} Battler;
-
-void Fairy_SetJob(u8 fairy_index, u8 job_type);
-```
-
-**Don't**
-
-```c
-typedef struct Battler {
-    s16 half_1C;            /* the width and offset, not the role */
-    s16 hp2;                /* a guess with a number */
-    u8  data[4];
-    DVECTOR pos_24;
-} Battler;
-
-void Fairy_SetJob(u8 job, u8 idx);   /* the thing acted on last; abbreviated */
-```
-
 ## Globals, arrays, structs and unions
 
 Name each one for what the game keeps in it, in the words its programmer would use:
 
-| Thing                 | Form                                                     | Example                                     |
-| --------------------- | -------------------------------------------------------- | ------------------------------------------- |
-| one value             | `g_<Tag><Thing>`, singular                               | `g_ShopSelectedItem`, `g_PartyCount`        |
-| a system's state      | `g_<Tag>State`, one per system, typed `<Tag>State`       | `g_ShopState`                               |
-| an array              | the plural of one element, sized by its `_COUNT`         | `g_Weapons[WEAPON_COUNT]`, `g_PartyMembers` |
-| parallel arrays       | the shared noun, then what each holds                    | `g_InventoryIds`, `g_InventoryCounts`       |
-| a struct              | the game noun, singular                                  | `Battler`, `ShopStock`, `EncounterTable`    |
-| a struct inside one   | the member named for its role                            | `stats`, `coord`, `cursor`                  |
-| a union               | the value, with one member per role it plays             | `argument`: `item_id` or `ability_id`       |
-| a pointer to a record | the record's own noun                                    | `Battler* battler = &g_Battlers[i];`        |
-| a yes/no local        | the state word                                           | `found`, `done`, `visible`                  |
-| a counter             | `timer` counts down to zero; `frame` counts up from zero | `timer`, `frame`                            |
+- one value → `g_<Tag><Thing>`, singular (`g_ShopSelectedItem`, `g_PartyCount`)
+- a system's state → `g_<Tag>State`, one per system, typed `<Tag>State` (`g_ShopState`)
+- an array → the plural of one element, sized by its `_COUNT` (`g_Weapons[WEAPON_COUNT]`, `g_PartyMembers`)
+- parallel arrays → the shared noun, then what each holds (`g_InventoryIds`, `g_InventoryCounts`)
+- a struct → the game noun, singular (`Battler`, `ShopStock`, `EncounterTable`)
+- a struct inside one → the member named for its role (`stats`, `coord`, `cursor`)
+- a union → the value, with one member per role it plays (`argument`: `item_id` or `ability_id`)
+- a pointer to a record → the record's own noun (`Battler* battler = &g_Battlers[i];`)
+- a yes/no local → the state word (`found`, `done`, `visible`)
+- a counter → `timer` counts down to zero; `frame` counts up from zero (`timer`, `frame`)
 
 Locals use short game words: `battler`, `item`, `price`, `page`, `cursor`, `count`. A temporary that
 matching forces keeps the name of the value it holds.
-
-**Do**
-
-```c
-extern Battler   g_Battlers[BATTLER_COUNT];
-extern ShopState g_ShopState;
-
-Battler* battler = &g_Battlers[battler_index];
-```
-
-**Don't**
-
-```c
-extern u8 g_ShopSelectStep;              /* a step of the code, not the item */
-extern u8 g_ShopVars[0x40];               /* a filler word, raw bytes */
-
-Battler* ptr = &g_Battlers[i];            /* a storage word for a game object */
-s32 tmp2, val;                            /* names that say nothing */
-```
 
 ### Nested members
 
 A large record groups a run of members that has one meaning. Each group needs evidence: the code
 reads the members together, copies them as a unit, or a shared type already names them.
 
-**Do**
-
-```c
-typedef struct BattlePosition { Coord x; Coord y; Coord z; } BattlePosition;  /* a point */
-typedef struct PartyMember {
-    u8 flags, mode, step;       /* the task header */
-    BattlePosition pos;         /* copied whole by Effect_CopyBattlerCoords */
-    union { u8 byte[4]; u32 word; } cell;  /* only when two readers see the same bytes in two roles */
-} PartyMember;
-```
-
-**Don't**
-
-```c
-struct { s32 a, b, c; } group;  /* nested to look tidy: no reader uses the three together */
-Coord z;                        /* a member named z whose role is a frame counter */
-```
-
 ## Types
 
 Types are PascalCase with no tag. A game concept that shares a layout gets its own typedef of the
 shared type, with its comment, so the meaning stays when the layout is reused. A two-letter acronym in a type name is
 written in capitals (`UIMode`), matching its function tag.
-
-**Do**
-
-```c
-/* A point on the 320x240 screen, in pixels. */
-typedef Vec2U16 ScreenPoint;
-```
-
-**Don't**
-
-```c
-typedef struct { u16 x; u16 y; } ScreenPointData;   /* a second layout, a filler word */
-```
 
 Generic value types are `Vec<n><U|S><bits>` (`Vec2S8`, `Vec2U16`, `Vec3S16`, `Vec3S32`; `RGBU8` for colours):
 `n` members `x`, `y`, `z` of that sign and width, packed. Where the SDK has the exact layout, its type
@@ -401,16 +276,14 @@ A name says what a thing is, never how it is stored or found. Drop the storage w
 usually the name. The same holds for `Ref`, `View`, `Window`, `Row`, `Scratch`, `_ADDRESS` and
 `_OFFSET` in a new name.
 
-| The word leaks | Words                                                                 | Write instead                                                                                              |
-| -------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| width          | `Byte`, `Half`, `Word`, `Bytes`, `Words`                              | the role; `unk_<OFF>` until it is known                                                                    |
-| shape          | `Record`, `Rec`, `Entry`, `Row`, `Block`, `Chunk`, `Raw`              | the thing itself: `BattlePanel`, not `BattlePanelRow`                                                      |
-| a second view  | `View`, `As<Type>`                                                    | a union member named by role; a byte or half of one value is `LOBU(x)`, `LOH(x)` (`include/common/util.h`) |
-| nothing        | `Data`, `Info`, `Obj`, `Object`, `Work`, `Misc`                       | what it holds: `FishingState`, not `Area030Work`                                                           |
-| a number       | `Table6`, `Area016`, `Callback3`                                      | what the index selects (`g_BattleCommands`); the place or system once proven (`Fishing`, `Town`)           |
-| a category     | `Kind`, `Class`                                                       | `Type`: `BattleOwnerType`, not `BattleOwnerKind`                                                           |
-| a saved key    | `Ptr`, `Buf`, `Tmp`, `Cur`, `Idx`, `Cnt`, `Obj`, `Ctrl`, `Mgr`, `Spr` | the word: `index`, `count`, `buffer`, `current`, `temp`, the thing a pointer names                         |
-| a callable     | `Handler`, `Proc`, `Routine`, `Cb`                                    | the action the function runs; `<Role>Callback` for a pointer type, `Callback` for `void (*)(void)`         |
+- width → `Byte`, `Half`, `Word`, `Bytes`, `Words`; write instead: the role; `unk_<OFF>` until it is known
+- shape → `Record`, `Rec`, `Entry`, `Row`, `Block`, `Chunk`, `Raw`; write instead: the thing itself: `BattlePanel`, not `BattlePanelRow`
+- a second view → `View`, `As<Type>`; write instead: a union member named by role; a byte or half of one value is `LOBU(x)`, `LOH(x)` (`include/common/util.h`)
+- nothing → `Data`, `Info`, `Obj`, `Object`, `Work`, `Misc`; write instead: what it holds: `FishingState`, not `Area030Work`
+- a number → `Table6`, `Area016`, `Callback3`; write instead: what the index selects (`g_BattleCommands`); the place or system once proven (`Fishing`, `Town`)
+- a category → `Kind`, `Class`; write instead: `Type`: `BattleOwnerType`, not `BattleOwnerKind`
+- a saved key → `Ptr`, `Buf`, `Tmp`, `Cur`, `Idx`, `Cnt`, `Obj`, `Ctrl`, `Mgr`, `Spr`; write instead: the word: `index`, `count`, `buffer`, `current`, `temp`, the thing a pointer names
+- a callable → `Handler`, `Proc`, `Routine`, `Cb`; write instead: the action the function runs; `<Role>Callback` for a pointer type, `Callback` for `void (*)(void)`
 
 One exception: a record that exists only to make a struct assignment give the retail block move
 is a copy unit from `include/common/copy.h` (`Cpy16`, `Cpy16u`), named for its size and
@@ -435,22 +308,6 @@ the player sees, the PlayStation `Scratchpad`, an SDK name.
 - Until the index is known, a table keeps its address name. Per-image tables of different tasks
   never share a numbered name.
 
-**Do**
-
-```c
-typedef void (*BattleCommandCallback)(Battler* battler);
-
-extern Weapon            g_Weapons[WEAPON_COUNT];
-extern BattleCommandCallback g_BattleCommands[BATTLE_COMMAND_COUNT];
-```
-
-**Don't**
-
-```c
-extern u8    g_WeaponsTable[];         /* a Table word, raw bytes */
-extern void* g_BattleHandlerTable5[];  /* untyped entries, a number */
-```
-
 ## Constants and macros
 
 A value gets a name only when a header, the SDK, a string or a table gives it one meaning; one
@@ -462,13 +319,11 @@ The generic helpers in `include/common/util.h` stay untagged capitals
 
 ## Game terms
 
-| Thing               | Name                                                                                                                                                    |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Character id        | `character_id` (`CHAR_ID_*`, 11 values with forms)                                                                                                      |
-| Character data      | `Character`, `g_Characters[CHAR_INDEX_COUNT]`, `g_CharSlot[id]`                                                                                         |
-| Battle participants | `Battler`; `PartyMember`, `EnemyBattler`                                                                                                                |
-| Enemy definition    | `Enemy` (the BENEMY definition)                                                                                                                         |
-| Item category 3     | `Accessory` (`g_Accessories`, `AccessoryId`, `ACCESSORY_*`, `ITEM_CATEGORY_ACCESSORY`): the worn accessories, the fishing lures and the rods, one table |
+- Character id → `character_id` (`CHAR_ID_*`, 11 values with forms)
+- Character data → `Character`, `g_Characters[CHAR_INDEX_COUNT]`, `g_CharSlot[id]`
+- Battle participants → `Battler`; `PartyMember`, `EnemyBattler`
+- Enemy definition → `Enemy` (the BENEMY definition)
+- Item category 3 → `Accessory` (`g_Accessories`, `AccessoryId`, `ACCESSORY_*`, `ITEM_CATEGORY_ACCESSORY`): the worn accessories, the fishing lures and the rods, one table
 
 A game object keeps the short noun the disc, the retail text or the reference notes use, without a
 system prefix, when the noun means one thing across the game. A system prefix is added only where
@@ -477,25 +332,23 @@ two systems have their own thing under one noun. `B` in a disc label marks the b
 
 ### Disc words
 
-| Disc label               | Game term                                                                                         |
-| ------------------------ | ------------------------------------------------------------------------------------------------- |
-| `BATTLE`                 | battle program                                                                                    |
-| `BENEMY`                 | `Enemy`                                                                                           |
-| `BMAGIC`, `MAGIC#`       | magic (`BMagic_` in battle)                                                                       |
-| `PLCHAR`, `BPLCHAR`      | character archive                                                                                 |
-| `PLP###`                 | code of one party: the three digits name its characters (`PLP012`: Ryu, Nina, Garr)               |
-| `COMMU00` to `COMMU05`   | Fairy Village: the village program (`COMMU00`) and its event scripts (`COMMU01` to `COMMU05`)     |
-| `BATE`                   | ability menu (`Game_AbilityMenuLoad` loads it)                                                    |
-| `SHISU`                  | the scena11 shisu screen, where the player mixes the four ingredients (`Game_ShisuLoad` loads it) |
-| `SISYOU` (師匠)          | `Master` menu                                                                                     |
-| `SHOP`                   | shop program                                                                                      |
-| `START`                  | start menu                                                                                        |
-| `GAME` (slot 0 / slot 1) | engine `game`; `title` screen                                                                     |
-| `BGM###`, `COMN_SE`      | music (`BGM`), sound effect (`SE`)                                                                |
-| `SCENA##`, `SCE##EF*`    | scene controller, scene effect                                                                    |
-| `WORLD##/AREA###`        | area code                                                                                         |
-| `SLUS_004.22`            | main executable                                                                                   |
-| `LOGO/LOGO.EXE`          | logo player                                                                                       |
+- `BATTLE` → battle program
+- `BENEMY` → `Enemy`
+- `BMAGIC`, `MAGIC#` → magic (`BMagic_` in battle)
+- `PLCHAR`, `BPLCHAR` → character archive
+- `PLP###` → code of one party: the three digits name its characters (`PLP012`: Ryu, Nina, Garr)
+- `COMMU00` to `COMMU05` → Fairy Village: the village program (`COMMU00`) and its event scripts (`COMMU01` to `COMMU05`)
+- `BATE` → ability menu (`Game_AbilityMenuLoad` loads it)
+- `SHISU` → the scena11 shisu screen, where the player mixes the four ingredients (`Game_ShisuLoad` loads it)
+- `SISYOU` (師匠) → `Master` menu
+- `SHOP` → shop program
+- `START` → start menu
+- `GAME` (slot 0 / slot 1) → engine `game`; `title` screen
+- `BGM###`, `COMN_SE` → music (`BGM`), sound effect (`SE`)
+- `SCENA##`, `SCE##EF*` → scene controller, scene effect
+- `WORLD##/AREA###` → area code
+- `SLUS_004.22` → main executable
+- `LOGO/LOGO.EXE` → logo player
 
 Archive families (`BGM`, `BENEMY`, `BOSS`, `BMAGIC`, `BPLCHAR`, `PLCHAR`, `ETC`, `SCENARIO`) name
 shipped containers, not code folders. Where each disc label lives in the tree: [tree](layout.md#tree).
