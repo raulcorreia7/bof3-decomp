@@ -1,6 +1,9 @@
 /* magic009: one source file; the bytes show no boundary inside this image. */
 #include "magic009_03.h"
 
+static const StepHandlers4 s_BMagicChlorineCopyStepHandlers;
+static Callback            D_801EF8A4[];
+
 #include "overlays/bmagic/shared/func_801EEC28.inc.c"
 
 /* func_801EEC98 */
@@ -103,7 +106,7 @@ MATCH void func_801EF09C(void) {
 
 static void BMagic_ChlorineCloudDraw(void);
 
-MATCH void func_801EF120(void) {
+MATCH static void func_801EF120(void) {
     SYS_DISPATCH_BYTE(D_801EF8A4, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_ChlorineCloudDraw();
@@ -111,7 +114,7 @@ MATCH void func_801EF120(void) {
 }
 
 /* func_801EF198 */
-MATCH void BMagic_ChlorineCloudStart(void) {
+MATCH static void BMagic_ChlorineCloudStart(void) {
     PartyMember* actor;
     PartyMember* member;
     u8           count;
@@ -138,7 +141,7 @@ MATCH void BMagic_ChlorineCloudStart(void) {
 #include "overlays/bmagic/shared/Effect_CountUpTimersByTwoNextStep.inc.c"
 
 /* func_801EF340 */
-MATCH void Effect_CountDownTimer(void) {
+MATCH static void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }
 
@@ -166,10 +169,10 @@ MATCH static void BMagic_ChlorineCloudDraw(void) {
 }
 
 /* func_801EF6B0 */
-MATCH void BMagic_ChlorineCopyTask(void) {
+MATCH static void BMagic_ChlorineCopyTask(void) {
     StepHandlers4 handlers;
 
-    handlers = g_BMagicChlorineCopyStepHandlers;
+    handlers = s_BMagicChlorineCopyStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
@@ -180,7 +183,7 @@ MATCH void BMagic_ChlorineCopyTask(void) {
 #include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
 /* func_801EF788 */
-MATCH void BMagic_ChlorineCopyPlay(void) {
+MATCH static void BMagic_ChlorineCopyPlay(void) {
     u8 timer;
     u8 next;
 
@@ -198,7 +201,7 @@ MATCH void BMagic_ChlorineCopyPlay(void) {
     }
 }
 
-MATCH void func_801EF814(void) {
+MATCH static void func_801EF814(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count - 1;
@@ -210,12 +213,12 @@ MATCH void func_801EF814(void) {
 }
 
 /* func_801EF87C */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
-const StepHandlers4 g_BMagicChlorineCopyStepHandlers = {{Effect_SetDuration, BMagic_ChlorineCopyPlay, func_801EF814, Effect_End}};
+static const StepHandlers4 s_BMagicChlorineCopyStepHandlers = {{Effect_SetDuration, BMagic_ChlorineCopyPlay, func_801EF814, Effect_End}};
 
 Callback g_BMagicEffectModeHandlers[2] = {func_801EF120, BMagic_ChlorineCopyTask};
 
-Callback D_801EF8A4[3] = {BMagic_ChlorineCloudStart, Effect_CountUpTimersByTwoNextStep, Effect_CountDownTimer};
+static Callback D_801EF8A4[3] = {BMagic_ChlorineCloudStart, Effect_CountUpTimersByTwoNextStep, Effect_CountDownTimer};
