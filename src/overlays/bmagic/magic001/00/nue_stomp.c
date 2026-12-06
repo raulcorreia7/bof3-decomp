@@ -15,8 +15,19 @@ static void func_801EF408(void);
 
 static const StepHandlers11 D_801EEC10 = {{BMagic_NueStompChildBegin, BMagic_NueStompChildLeap, BMagic_NueStompChildRise, BMagic_NueStompChildDrop, BMagic_NueStompChildCrouch,
                                            BMagic_NueStompChildBounce, func_801EF408, BMagic_NueStompChildStomp, BMagic_NueStompChildLand, BMagic_NueStompChildDim, BMagic_NueStompChildFade}};
-static const StepHandlers3  s_BMagicNueStompJumpStepHandlers;
-static const Callback       D_801EEC48[];
+static void                 BMagic_NueStompEndWhenChildDone_801EFA14(void);
+static void                 BMagic_NueStompJumpStart(void);
+
+static const StepHandlers3 s_BMagicNueStompJumpStepHandlers = {{BMagic_NueStompJumpStart, BMagic_NueStompEndWhenChildDone_801EFA14, Effect_StartPlaying_801EFA84}};
+static void                BMagic_NueStompJumpChildBegin(void);
+static void                BMagic_NueStompJumpChildDim(void);
+static void                BMagic_NueStompJumpChildFade(void);
+static void                BMagic_NueStompJumpChildHover(void);
+static void                BMagic_NueStompJumpChildReturn(void);
+static void                BMagic_NueStompJumpChildRise(void);
+
+static const Callback D_801EEC48[7] = {BMagic_NueStompJumpChildBegin, BMagic_NueStompJumpChildRise, BMagic_NueStompJumpChildHover, BMagic_NueStompJumpChildReturn,
+                                       Effect_PrimeTintOnScriptReady, BMagic_NueStompJumpChildDim,  BMagic_NueStompJumpChildFade};
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -488,9 +499,5 @@ MATCH static void BMagic_NueStompJumpChildDrawShadow(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
-
-static const StepHandlers3 s_BMagicNueStompJumpStepHandlers = {{BMagic_NueStompJumpStart, BMagic_NueStompEndWhenChildDone_801EFA14, Effect_StartPlaying_801EFA84}};
-static const Callback      D_801EEC48[7]                    = {BMagic_NueStompJumpChildBegin, BMagic_NueStompJumpChildRise, BMagic_NueStompJumpChildHover, BMagic_NueStompJumpChildReturn,
-                                                               Effect_PrimeTintOnScriptReady, BMagic_NueStompJumpChildDim,  BMagic_NueStompJumpChildFade};
 
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_NueStompChildRun, BMagic_NueStompJumpChildRun};
