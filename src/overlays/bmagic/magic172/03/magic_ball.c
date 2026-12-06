@@ -1,6 +1,9 @@
 /* magic172: one source file; the bytes show no boundary inside this image. */
 #include "magic172_03.h"
 
+static Callback s_BMagicMagicBallCoreStepHandlers[];
+static Callback s_BMagicMagicBallTrailStepHandlers[];
+
 static void BMagic_MagicBallInit(void);
 static void BMagic_MagicBallDrawBoltWide(s32 angle, s32 spread);
 static void BMagic_MagicBallDrawBoltNarrow(s32 angle, s32 spread);
@@ -59,7 +62,7 @@ MATCH static void BMagic_MagicBallInit(void) {
 
 /* func_801EEE7C */
 MATCH static void BMagic_MagicBallCoreUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicMagicBallCoreStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicMagicBallCoreStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         switch (SELF(PartyMember)->header.step) {
             /* FAKE: retail compare tree needs a third case below 2 on the default body; the bytes do not say which step. */
@@ -196,7 +199,7 @@ MATCH static void BMagic_MagicBallCoreFade(void) {
 
 /* func_801EF518 */
 MATCH static void BMagic_MagicBallTrailUpdate(void) {
-    g_BMagicMagicBallTrailStepHandlers[SELF(PartyMember)->header.step]();
+    s_BMagicMagicBallTrailStepHandlers[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags & SELF(PartyMember)->header.step) {
         Battle_ProjectRange();
         BMagic_MagicBallDrawTrail();
@@ -447,5 +450,5 @@ MATCH static void BMagic_MagicBallDrawTrail(void) {
     }
 }
 
-Callback g_BMagicMagicBallCoreStepHandlers[5]  = {BMagic_MagicBallCorePlace, BMagic_MagicBallCoreFly, BMagic_MagicBallCoreBurst, BMagic_MagicBallCoreFade, Effect_TickOnTimerZero};
-Callback g_BMagicMagicBallTrailStepHandlers[3] = {BMagic_MagicBallTrailPlace, BMagic_MagicBallTrailFly, Effect_TickOnTimerNegative};
+static Callback s_BMagicMagicBallCoreStepHandlers[5]  = {BMagic_MagicBallCorePlace, BMagic_MagicBallCoreFly, BMagic_MagicBallCoreBurst, BMagic_MagicBallCoreFade, Effect_TickOnTimerZero};
+static Callback s_BMagicMagicBallTrailStepHandlers[3] = {BMagic_MagicBallTrailPlace, BMagic_MagicBallTrailFly, Effect_TickOnTimerNegative};
