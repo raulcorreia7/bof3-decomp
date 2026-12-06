@@ -1,6 +1,8 @@
 /* magic083: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic083_03.h"
 
+static Callback s_BMagicShieldBattlerStepHandlers[];
+
 static void func_801EED04(void);
 static s32  BMagic_ShieldVariant(void);
 
@@ -86,7 +88,7 @@ MATCH static s32 BMagic_ShieldVariant(void) {
 
 /* func_801EF14C */
 MATCH static void BMagic_ShieldBattlerUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicShieldBattlerStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicShieldBattlerStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         BMagic_ShieldDrawRing();
@@ -183,4 +185,4 @@ MATCH static void BMagic_ShieldBattlerRestore(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
-Callback g_BMagicShieldBattlerStepHandlers[5] = {BMagic_ShieldBattlerStart, BMagic_ShieldBattlerGlow, Effect_StepOnZeroTick, BMagic_ShieldBattlerRestore, Effect_TickOnZeroTick};
+static Callback s_BMagicShieldBattlerStepHandlers[5] = {BMagic_ShieldBattlerStart, BMagic_ShieldBattlerGlow, Effect_StepOnZeroTick, BMagic_ShieldBattlerRestore, Effect_TickOnZeroTick};
