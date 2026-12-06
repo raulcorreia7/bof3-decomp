@@ -6,7 +6,7 @@ static void BMagic_DivineBreathBeamDrawWall(void);
 static void BMagic_DivineBreathMoteDrawStar(void);
 static void BMagic_DivineBreathMoteDrawRing(void);
 
-void BMagic_DivineBreathStart(void);
+static void BMagic_DivineBreathStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_DivineBreathTask(void) {
@@ -46,6 +46,8 @@ MATCH static void BMagic_DivineBreathStart(void) {
 /* func_801EEEC0 */
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
+
+static void BMagic_DivineBreathBeamDrawDisc(void);
 
 /* func_801EEF04 */
 MATCH void BMagic_DivineBreathBeamUpdate(void) {

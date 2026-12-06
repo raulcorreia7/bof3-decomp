@@ -1,7 +1,7 @@
 /* magic079: one source file; the bytes show no boundary inside this image. */
 #include "magic079_03.h"
 
-void BMagic_DrainStart(void);
+static void BMagic_DrainStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_DrainTask(void) {

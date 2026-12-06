@@ -36,6 +36,9 @@ MATCH static void BMagic_MindSwordStart(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_MindSwordBladeDraw(void);
+static void BMagic_MindSwordBladeDrawLead(void);
+
 /* func_801EEE48 */
 MATCH void BMagic_MindSwordBladeUpdate(void) {
     StepHandlers6 handlers;

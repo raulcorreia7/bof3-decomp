@@ -1,10 +1,10 @@
 /* magic040: one source file; the bytes show no boundary inside this image. */
 #include "magic040_03.h"
 
-void BMagic_EnlightenRaysDrawDisc(void);
-void BMagic_EnlightenRingStart(void);
+static void BMagic_EnlightenRaysDrawDisc(void);
+void        BMagic_EnlightenRingStart(void);
 
-void BMagic_EnlightenRingStart(void);
+static void BMagic_EnlightenRingStart(void);
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
@@ -79,6 +79,10 @@ MATCH static void BMagic_EnlightenApply(void) {
 /* func_801EEF48 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_EnlightenRaysDrawLines(u8 start, u16 radius);
+static void BMagic_EnlightenAnchorToActor(void* task);
+static void BMagic_DrawShrinkingRing(void);
+
 /* func_801EEF8C */
 MATCH static void BMagic_EnlightenRaysUpdate(void) {
     StepHandlers4 handlers = D_801EEC10;
@@ -114,7 +118,7 @@ MATCH void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }
 
-void BMagic_EnlightenRingShrink(void);
+static void BMagic_EnlightenRingShrink(void);
 
 /* func_801EF248 */
 MATCH static void BMagic_EnlightenRingUpdate(void) {

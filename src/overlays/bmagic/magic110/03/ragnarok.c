@@ -160,6 +160,8 @@ MATCH static void BMagic_RagnarokSpriteChild(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownTimerStep.h"
 
+static void BMagic_RagnarokDrawDisc(void);
+
 /* func_801EF528 */
 MATCH void BMagic_RagnarokSpriteInit(void) {
     PartyMember* work;

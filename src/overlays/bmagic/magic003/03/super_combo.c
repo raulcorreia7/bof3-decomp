@@ -1,6 +1,17 @@
 /* magic003: one source file; the bytes show no boundary inside this image. */
 #include "magic003_03.h"
 
+/* func_801EF324 */
+static void BMagic_SuperComboStrikeUpdate(void);
+/* func_801EFB8C */
+static void BMagic_SuperComboHitImageStart(void);
+/* func_801EFD4C */
+static void BMagic_SuperComboStrikeSpawn(void);
+/* func_801F0078 */
+static void BMagic_SuperComboHitImageSpawn(void);
+/* func_801F0164 */
+static void BMagic_SuperComboDrawLabel(s32 label_index);
+
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_SuperComboDrawLabel(s32 label_index);
 static void BMagic_SuperComboStrikeSpawn(void);

@@ -260,6 +260,8 @@ MATCH static void BMagic_WhelpBreathDrawStream(void) {
 
 #include "overlays/bmagic/shared/BMagic_UpdateStep.h"
 
+static void BMagic_WhelpBreathDrawPuffs(void);
+
 /* Actor step 0: sets the actor up and, by its role, picks its script and its next step. */
 /* func_801EFDD4 */
 MATCH static void BMagic_WhelpBreathActorStart(void) {

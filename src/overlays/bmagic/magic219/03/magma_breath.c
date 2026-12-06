@@ -80,6 +80,8 @@ MATCH void func_801EEF54(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_MagmaBreathRecordDrawGlow(void);
+
 /* func_801EF068 */
 MATCH void BMagic_MagmaBreathRecordRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;

@@ -43,6 +43,8 @@ MATCH static void BMagic_GeoBreathStart(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_GeoBreathChildDrawGlow(void);
+
 /* func_801EEFBC */
 MATCH static void BMagic_GeoBreathChildUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;

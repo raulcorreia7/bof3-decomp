@@ -1,7 +1,7 @@
 /* magic107: one source file; the bytes show no boundary inside this image. */
 #include "magic107_03.h"
 
-void BMagic_SleepStart(void);
+static void BMagic_SleepStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_SleepTask(void) {

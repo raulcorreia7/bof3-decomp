@@ -26,6 +26,11 @@ MATCH void BMagic_LastResortFadeDown(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_LastResortRingDrawDisc(void);
+static void BMagic_LastResortRingDrawBand(void);
+static void BMagic_LastResortBeamDrawColumn(void);
+static void BMagic_LastResortBeamDrawSparks(s32 step);
+
 /* func_801EF31C */
 MATCH static void BMagic_LastResortRingUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicLastResortRingStepHandlers, SELF(PartyMember)->header.step);

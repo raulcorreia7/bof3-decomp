@@ -1,7 +1,7 @@
 /* magic045: one source file; the bytes show no boundary inside this image. */
 #include "magic045_00.h"
 
-void BMagic_BoneDartStart(void);
+static void BMagic_BoneDartStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_BoneDartTask(void) {

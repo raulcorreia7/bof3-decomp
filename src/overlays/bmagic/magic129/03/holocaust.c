@@ -55,6 +55,8 @@ MATCH void BMagic_HolocaustStart(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_HolocaustBeamDraw(void);
+
 /* func_801EEFC4 */
 MATCH void BMagic_HolocaustBeamUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicHolocaustBeamStepHandlers, SELF(PartyMember)->header.step);

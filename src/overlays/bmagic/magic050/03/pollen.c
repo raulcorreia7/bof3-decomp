@@ -76,6 +76,9 @@ MATCH static void BMagic_PollenSounds(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_PollenMoteDrawFan(void);
+static void BMagic_PollenMoteDrawRing(void);
+
 static void BMagic_PollenMoteDrawSparks(void);
 
 /* func_801EEF4C */

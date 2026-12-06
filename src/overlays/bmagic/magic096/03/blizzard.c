@@ -54,6 +54,10 @@ MATCH static void BMagic_BlizzardHit(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_BlizzardShardSetMatrix(void);
+static void BMagic_BlizzardShardDrawCrystal(void);
+static void BMagic_BlizzardShardDrawFan(void);
+
 /* func_801EEEE4 */
 MATCH void BMagic_BlizzardShardUpdate(void) {
     StepHandlers5 handlers = D_801EEC10;

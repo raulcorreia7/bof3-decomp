@@ -3,6 +3,8 @@
 
 #include "overlays/bmagic/shared/func_801EEC20.h"
 
+static void BMagic_EyeBeamSparksClear(void);
+
 static void BMagic_EyeBeamSparksSpawn(void);
 static u8   BMagic_EyeBeamSparksDraw(void);
 static void BMagic_EyeBeamDraw(void);
