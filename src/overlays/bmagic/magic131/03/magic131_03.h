@@ -29,7 +29,7 @@ typedef enum BMagicKaiserBreathParticleMode {
 extern u16* g_BattleDragonArchives[26][2];
 
 /* D_801EEC04 */
-extern Callback g_BMagicKaiserBreathModeHandlers[];
+extern const Callback g_BMagicKaiserBreathModeHandlers[];
 
 /* D_801F1BD4 */
 extern Callback      g_BMagicKaiserBreathDragonStepHandlers[];
