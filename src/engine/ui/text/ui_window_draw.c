@@ -1,8 +1,8 @@
 /* The window, icon, frame and outline drawing. */
 #include "engine/game/00/game_00.h"
 
-/* The window colours (D_80033A08) by address: retail adds the style offset to the literal. */
-#define UI_WINDOW_COLORS MEM_PTR(u8, 0x80033A08u)
+/* A window colour (D_80033A08) by address: retail adds the style offset to the literal. */
+#define UI_WINDOW_COLOR(offset) (*(u16*)(MEM_PTR(u8, 0x80033A08u) + (offset)))
 
 MATCH void UI_WindowDraw(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u8 palette) {
     RECT*     texture_window;
@@ -166,7 +166,7 @@ MATCH void UI_WindowDrawFrame(s16 frame_x, s16 frame_y, s16 frame_width, s16 fra
     x     = frame_x;
     far_x = frame_y + frame_height;
 
-    color = *(u16*)(UI_WINDOW_COLORS + ((GAME_WINDOW_STYLE << 6) | 0x20));
+    color = UI_WINDOW_COLOR(((GAME_WINDOW_STYLE << 6) | 0x20));
     r     = PSX_COLOR_R(color) << 3;
     g     = PSX_COLOR_G(color) << 3;
     b     = PSX_COLOR_B(color) << 3;
@@ -205,7 +205,7 @@ MATCH void UI_WindowDrawOutline(s32 frame_x, s32 frame_y, s32 frame_width, s32 h
     width        = frame_width;
     mode_a       = 2;
     color_offset = (GAME_WINDOW_STYLE << 6) | 0x20;
-    color        = *(u16*)(UI_WINDOW_COLORS + color_offset);
+    color        = UI_WINDOW_COLOR(color_offset);
     frame_height = height;
     r            = PSX_COLOR_R(color) << 3;
     g            = PSX_COLOR_G(color) << 3;
