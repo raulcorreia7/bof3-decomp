@@ -116,8 +116,8 @@ MATCH static void BMagic_TempestFlashDraw(void) {
     } else {
         setXY4(prim, 0x13F, 0, 0, 0, 0x13F, 0xEF, 0, 0xEF);
     }
-    dark       = &g_ScratchPad.cells.words[2];
-    *dark      = SELF(PartyMember)->arg.count;
+    dark                        = &g_ScratchPad.cells.words[2];
+    *dark                       = SELF(PartyMember)->arg.count;
     g_ScratchPad.cells.words[3] = SELF(PartyMember)->arg.count * 8;
     setRGB0(prim, prim->r3 = g_ScratchPad.cells.words[3], prim->g3 = g_ScratchPad.cells.words[3], prim->b3 = g_ScratchPad.cells.words[3]);
     setRGB1(prim, prim->r2 = *dark, prim->g2 = *dark, prim->b2 = *dark);

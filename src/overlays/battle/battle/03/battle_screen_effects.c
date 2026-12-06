@@ -148,8 +148,8 @@ MATCH void Battle_RaiseScreenFade(void) {
     u8 next;
 
     shade                       = SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.bytes[2]                  = shade;
-    g_ScratchPad.cells.bytes[1]                  = shade;
+    g_ScratchPad.cells.bytes[2] = shade;
+    g_ScratchPad.cells.bytes[1] = shade;
     g_ScratchPad.cells.bytes[0] = shade;
     Battle_DrawFadeTile(0, 0, 11);
     next                         = SELF(PartyMember)->arg.count + 1;

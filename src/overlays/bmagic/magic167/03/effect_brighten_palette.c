@@ -369,15 +369,15 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
             if (SELF(PartyMember)->timer + i >= 25) {
                 break;
             }
-            jitter     = rand();
-            rise       = (SELF(PartyMember)->timer + i) * (step + 2);
+            jitter                      = rand();
+            rise                        = (SELF(PartyMember)->timer + i) * (step + 2);
             g_ScratchPad.cells.words[1] = 0x80 - (SELF(PartyMember)->timer + i) * 5;
-            height     = rise + (jitter & 3);
+            height                      = rise + (jitter & 3);
         } else {
-            jitter     = rand();
-            rise       = i * (step + 2);
+            jitter                      = rand();
+            rise                        = i * (step + 2);
             g_ScratchPad.cells.words[1] = 0x80 - i * 5;
-            height     = rise + (jitter & 3);
+            height                      = rise + (jitter & 3);
         }
         work                      = SELF(PartyMember);
         turn                      = ((work->param.timer - i) & 0x1F) << 7;
