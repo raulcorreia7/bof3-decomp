@@ -1,9 +1,11 @@
 /* magic053: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic053_03.h"
 
+static const StepHandlers3 s_BMagicLavaburstStepHandlers;
+
 /* func_801EEC10 */
-MATCH void BMagic_LavaburstTask(void) {
-    StepHandlers3 handlers = g_BMagicLavaburstStepHandlers;
+MATCH static void BMagic_LavaburstTask(void) {
+    StepHandlers3 handlers = s_BMagicLavaburstStepHandlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -14,7 +16,7 @@ MATCH void BMagic_LavaburstTask(void) {
 }
 
 /* func_801EED18 */
-MATCH void BMagic_LavaburstStart(void) {
+MATCH static void BMagic_LavaburstStart(void) {
     PartyMember* owner;
     s32          i;
     u8           slot;
@@ -229,4 +231,4 @@ MATCH void BMagic_LavaburstChildEnd(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SetActiveActorMatrix.inc.c"
 
-const StepHandlers3 g_BMagicLavaburstStepHandlers = {{BMagic_LavaburstStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};
+static const StepHandlers3 s_BMagicLavaburstStepHandlers = {{BMagic_LavaburstStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};
