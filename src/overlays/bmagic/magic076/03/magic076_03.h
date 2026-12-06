@@ -9,7 +9,6 @@ extern s16                 D_1F800004;
 extern StepHandlers6       D_801EEC04;
 extern const StepHandlers3 D_801EEC1C;
 /* The number of effects each type spawns. */
-extern u8                  D_801F049C[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect        D_801F04A4[];
 #define BMAGIC_EFFECT_SLOTS D_801F04A4
@@ -25,8 +24,6 @@ void Effect_BrightenPalette(void);
 void Effect_DarkenPalette(void);
 void Effect_NextStep(void);
 void Effect_PreparePalette(void);
-void BMagic_RevivePillarPlace(void);
-void BMagic_RevivePillarSpawnSparks(void);
 void Effect_CountDownAndStep(void);
 void Effect_TickOnTimerZero(void);
 

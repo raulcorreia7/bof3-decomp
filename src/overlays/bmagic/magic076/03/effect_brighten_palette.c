@@ -1,6 +1,8 @@
 /* magic076: code that recurs in other battle magic overlays. */
 #include "magic076_03.h"
 
+static u8 D_801F049C[];
+
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
 /* func_801EF11C */
@@ -56,7 +58,7 @@ MATCH static void BMagic_RevivePillarUpdate(void) {
 }
 
 /* func_801EF3F4 */
-MATCH void BMagic_RevivePillarPlace(void) {
+MATCH static void BMagic_RevivePillarPlace(void) {
     PartyMember* work;
     u8           timer;
 
@@ -75,7 +77,7 @@ MATCH void BMagic_RevivePillarPlace(void) {
 }
 
 /* func_801EF4A8 */
-MATCH void BMagic_RevivePillarSpawnSparks(void) {
+MATCH static void BMagic_RevivePillarSpawnSparks(void) {
     PartyMember* battler;
     u8           tick;
     u8           i;
@@ -189,4 +191,4 @@ Callback g_BMagicEffectModeHandlers[1] = {BMagic_RevivePillarUpdate};
 
 Callback D_801F048C[4] = {BMagic_RevivePillarPlace, BMagic_RevivePillarSpawnSparks, Effect_CountDownAndStep, Effect_TickOnTimerZero};
 
-u8 D_801F049C[8] = {0x10, 0x18, 0x00, 0x00, 0xEC, 0xF8, 0x1E, 0x80};
+static u8 D_801F049C[8] = {0x10, 0x18, 0x00, 0x00, 0xEC, 0xF8, 0x1E, 0x80};
