@@ -1,6 +1,8 @@
 /* magic082: code that recurs in other battle magic overlays. */
 #include "magic082_03.h"
 
+static Callback s_BMagicSteroidsRingStepHandlers[];
+
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
 /* func_801EF0C4 */
@@ -101,7 +103,7 @@ static void BMagic_SteroidsRingDrawDisc(void);
 
 /* func_801EF5B0 */
 MATCH static void BMagic_SteroidsRingUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicSteroidsRingStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicSteroidsRingStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
         BMagic_SteroidsRingDrawBand();
@@ -265,5 +267,5 @@ MATCH static void func_801EFFE8(void) {
     }
 }
 
-Callback g_BMagicEffectModeHandlers[2]       = {BMagic_SteroidsRingUpdate, BMagic_DispatchEffectStepAt5};
-Callback g_BMagicSteroidsRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
+Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_SteroidsRingUpdate, BMagic_DispatchEffectStepAt5};
+static Callback s_BMagicSteroidsRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};

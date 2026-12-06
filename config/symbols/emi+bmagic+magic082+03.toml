@@ -34,4 +34,4 @@ BMagic_SteroidsSpikeOrbit = { addr = 0x801F0260, type = "func", source = "Steroi
 BMagic_SteroidsSpikeDraw = { addr = 0x801F03E0, type = "func", source = "Steroids effect routine: spike draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SteroidsSpikeDrawGlow = { addr = 0x801F0A84, type = "func", source = "same body as emi/bmagic/magic083/03@0x801F0BA8 BMagic_SetXFixed" }
 g_BMagicEffectModeHandlers = { addr = 0x801F0D14, source = "Handlers of magic082 (Steroids, Magic Belt, Protect…), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
-g_BMagicSteroidsRingStepHandlers = { addr = 0x801F0D1C, source = "Handlers that BMagic_SteroidsRingUpdate runs by the step byte (header.step) in magic082." }
+s_BMagicSteroidsRingStepHandlers = { addr = 0x801F0D1C, source = "Handlers that BMagic_SteroidsRingUpdate runs by the step byte (header.step) in magic082." }
