@@ -1,6 +1,8 @@
 /* magic107: one source file; the bytes show no boundary inside this image. */
 #include "magic107_03.h"
 
+static Callback s_BMagicSleepChildModeHandlers[];
+
 void BMagic_SleepStart(void);
 
 /* func_801EEC04 */
@@ -41,7 +43,7 @@ static void BMagic_SleepDrawTrailLines(void);
 
 /* func_801EEDA0 */
 MATCH static void BMagic_SleepChild(void) {
-    SYS_DISPATCH_BYTE(g_BMagicSleepChildModeHandlers, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE(s_BMagicSleepChildModeHandlers, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0) {
         func_801EEFD4();
         BMagic_SleepDrawStem();
@@ -375,4 +377,4 @@ MATCH static void BMagic_SleepDrawShadowFan(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-Callback g_BMagicSleepChildModeHandlers[4] = {func_801EEE50, BMagic_SleepChildGrow, Effect_AdvanceOnTick, BMagic_SleepChildFade};
+static Callback s_BMagicSleepChildModeHandlers[4] = {func_801EEE50, BMagic_SleepChildGrow, Effect_AdvanceOnTick, BMagic_SleepChildFade};
