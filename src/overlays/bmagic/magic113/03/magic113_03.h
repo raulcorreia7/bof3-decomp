@@ -57,20 +57,13 @@ static inline void Effect_CountUpTimer(void) {
     SELF(PartyMember)->header.mode += 1
 
 /* D_801EEC04 */
-extern const StepHandlers8 g_BMagicNotingStepHandlers;
 
 /* D_801F0BA4 */
-extern s32      g_BMagicNotingRingRadii[];
 /* D_801F0BAC */
-extern Callback g_BMagicNotingRingStepHandlers[];
 /* D_801F0BB8: the corner angles of the star, in steps of 273 (a fifteenth of a turn). */
-extern s8       g_BMagicNotingStarCorners[];
 /* D_801F0BC0 */
-extern Callback g_BMagicNotingStarStepHandlers[];
 /* D_801F0BCC */
-extern Callback g_BMagicNotingWallStepHandlers[];
 /* D_801F0BD8 */
-extern Callback g_BMagicNotingActorStepHandlers[];
 
 /* Advance the effect's step when the effect battler's stage (byte 0x0B) is `param_value`. */
 #define BMAGIC_NOTING_ADVANCE_AT_STAGE(param_value) \
@@ -80,30 +73,7 @@ extern Callback g_BMagicNotingActorStepHandlers[];
         work->header.step = work->header.step + 1;  \
     }
 
-void BMagic_NotingInit(void);
-void BMagic_NotingRelease(void);
-void BMagic_NotingSpawnActors(void);
-void BMagic_NotingSpawnRings(void);
-void BMagic_NotingSpawnStar(void);
-void BMagic_NotingSpawnWall(void);
-void BMagic_NotingWait(void);
 void Effect_CountDownAndMarkDamaged(void);
-void BMagic_NotingRingFade(void);
-void BMagic_NotingRingGrow(void);
-void BMagic_NotingRingHold(void);
-void BMagic_NotingStarFade(void);
-void BMagic_NotingStarGrow(void);
-void BMagic_NotingStarHold(void);
-void BMagic_NotingWallFade(void);
-void BMagic_NotingWallHold(void);
-void BMagic_NotingWallRise(void);
-void BMagic_NotingActorPlace(void);
-void BMagic_NotingActorPlay(void);
 void Effect_CountDownTimerStep(void);
-
-void BMagic_NotingActorUpdate(void);
-void BMagic_NotingRingUpdate(void);
-void BMagic_NotingStarUpdate(void);
-void BMagic_NotingWallUpdate(void);
 
 #endif
