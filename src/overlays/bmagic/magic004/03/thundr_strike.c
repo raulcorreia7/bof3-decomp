@@ -1,6 +1,8 @@
 /* magic004: one source file; the bytes show no boundary inside this image. */
 #include "magic004_03.h"
 
+static const StepHandlers4 s_BMagicThundrStrikeCopyStepHandlers;
+
 #include "overlays/bmagic/shared/func_801EEC28.inc.c"
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
@@ -201,10 +203,10 @@ MATCH static void func_801EF490(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF910 */
-MATCH void BMagic_ThundrStrikeCopyUpdate(void) {
+MATCH static void BMagic_ThundrStrikeCopyUpdate(void) {
     StepHandlers4 handlers;
 
-    handlers = g_BMagicThundrStrikeCopyStepHandlers;
+    handlers = s_BMagicThundrStrikeCopyStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
@@ -215,7 +217,7 @@ MATCH void BMagic_ThundrStrikeCopyUpdate(void) {
 #include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
 /* func_801EF9E8 */
-MATCH void BMagic_ThundrStrikeCopyPlay(void) {
+MATCH static void BMagic_ThundrStrikeCopyPlay(void) {
     u8 counter;
 
     Script_AnimStepOnce();
@@ -235,7 +237,7 @@ MATCH void BMagic_ThundrStrikeCopyPlay(void) {
 #include "overlays/bmagic/shared/Effect_LowerTickerStepOnReady.inc.c"
 
 /* func_801EFAD4 */
-MATCH void Effect_End_801EFAD4(void) {
+MATCH static void Effect_End_801EFAD4(void) {
     Effect_Reset();
 }
 
@@ -296,4 +298,4 @@ MATCH static void func_801EFD84(void) {
     Area_AddGridActor();
 }
 
-const StepHandlers4 g_BMagicThundrStrikeCopyStepHandlers = {{Effect_SetDuration, BMagic_ThundrStrikeCopyPlay, Effect_LowerTickerStepOnReady, Effect_End_801EFAD4}};
+static const StepHandlers4 s_BMagicThundrStrikeCopyStepHandlers = {{Effect_SetDuration, BMagic_ThundrStrikeCopyPlay, Effect_LowerTickerStepOnReady, Effect_End_801EFAD4}};
