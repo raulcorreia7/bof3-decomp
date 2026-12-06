@@ -76,7 +76,7 @@ MATCH void Menu_InnClose(void) {
 
 /* func_801D6184 */
 MATCH void Shop_RunCampRest(void) {
-    SYS_DISPATCH_BYTE(g_ShopCampRestStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_ShopCampRestSubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* File-local declarations: frontend flag word, party-size byte, party pointer table, and helpers owned by this target or the executable overlay. */

@@ -1,9 +1,9 @@
 #include "shisu_00.h"
 
 Callback g_ShisuStepHandlers[5]          = {Shisu_Begin, Menu_RunShisuStep1, Menu_RunShisuStep2, Menu_RunShisuStep3, Shisu_End};
-Callback g_ShisuStep1StepHandlers[2]     = {Shisu_FadeInStart, Shisu_FadeInWait};
-Callback g_ShisuStep3StepHandlers[2]     = {Shisu_FadeOutStart, Shisu_FadeOutWait};
-Callback g_ShisuStep2StepHandlers[3]     = {Shisu_RunCommandMenu, Shisu_RunIngredientMenu, Menu_RunShisuStep2Sub2};
+Callback g_ShisuStep1SubStepHandlers[2]  = {Shisu_FadeInStart, Shisu_FadeInWait};
+Callback g_ShisuStep3SubStepHandlers[2]  = {Shisu_FadeOutStart, Shisu_FadeOutWait};
+Callback g_ShisuStep2SubStepHandlers[3]  = {Shisu_RunCommandMenu, Shisu_RunIngredientMenu, Menu_RunShisuStep2Sub2};
 Callback g_ShisuStep2Sub2StepHandlers[5] = {Menu_SetState, func_801D1910, Shisu_StartColorFade, func_801D1A20, Shisu_StepColorFade};
 Callback g_ShisuBaseModeHandlers[5]      = {Menu_DoNothing, Shisu_TurnBaseRight, Shisu_TurnBaseStep, Shisu_DropBase, Shisu_BaseHold};
 Callback g_ShisuToppingModeHandlers[6]   = {Menu_DoNothing_801D2DE4, Shisu_TurnToppingLeft, Shisu_TurnToppingStep, Shisu_ToppingFall, Shisu_ToppingHold, Shisu_TurnToppingRight};

@@ -94,14 +94,14 @@ Menu_SaveAskNext = { addr = 0x801D5D98, type = "func", source = "Step 18 of g_Sa
 Menu_SaveWaitMessage = { addr = 0x801D5E88, type = "func", source = "Step 19 of g_SaveStepHandlers, referenced nowhere else; its role is the index" }
 Menu_SaveWaitAnswer = { addr = 0x801D6018, type = "func", source = "Step 20 of g_SaveStepHandlers, referenced nowhere else; its role is the index" }
 Menu_InnClose = { addr = 0x801D60B0, type = "func", source = "Step 4 of g_InnSubStepHandlers, referenced nowhere else; its role is the index" }
-Shop_RunCampRest = { addr = 0x801D6184, type = "func", source = "step 10 of g_MenuScreenStepHandlers: runs the g_ShopCampRestStepHandlers step the sub-step byte selects" }
-Shop_CampRestPauseMusic = { addr = 0x801D61C0, type = "func", source = "Step 0 of g_ShopCampRestStepHandlers, referenced nowhere else; its role is the index" }
-Shop_CampRestRestoreArea = { addr = 0x801D62DC, type = "func", source = "Step 1 of g_ShopCampRestStepHandlers, referenced nowhere else; its role is the index" }
-Shop_CampRestPlayJingle = { addr = 0x801D65A0, type = "func", source = "Step 2 of g_ShopCampRestStepHandlers, referenced nowhere else; its role is the index" }
-Shop_CampRestWaitJingle = { addr = 0x801D65EC, type = "func", source = "Step 3 of g_ShopCampRestStepHandlers, referenced nowhere else; its role is the index" }
-Shop_CampRestWaitFade = { addr = 0x801D6668, type = "func", source = "Step 4 of g_ShopCampRestStepHandlers, referenced nowhere else; its role is the index" }
-Shop_CampRestDone = { addr = 0x801D66AC, type = "func", source = "Step 5 of g_ShopCampRestStepHandlers, referenced nowhere else; its role is the index" }
-Shop_CampRestWaitMessage = { addr = 0x801D66C8, type = "func", source = "Step 6 of g_ShopCampRestStepHandlers, referenced nowhere else; its role is the index" }
+Shop_RunCampRest = { addr = 0x801D6184, type = "func", source = "step 10 of g_MenuScreenStepHandlers: runs the g_ShopCampRestSubStepHandlers step the sub-step byte selects" }
+Shop_CampRestPauseMusic = { addr = 0x801D61C0, type = "func", source = "Step 0 of g_ShopCampRestSubStepHandlers, referenced nowhere else; its role is the index" }
+Shop_CampRestRestoreArea = { addr = 0x801D62DC, type = "func", source = "Step 1 of g_ShopCampRestSubStepHandlers, referenced nowhere else; its role is the index" }
+Shop_CampRestPlayJingle = { addr = 0x801D65A0, type = "func", source = "Step 2 of g_ShopCampRestSubStepHandlers, referenced nowhere else; its role is the index" }
+Shop_CampRestWaitJingle = { addr = 0x801D65EC, type = "func", source = "Step 3 of g_ShopCampRestSubStepHandlers, referenced nowhere else; its role is the index" }
+Shop_CampRestWaitFade = { addr = 0x801D6668, type = "func", source = "Step 4 of g_ShopCampRestSubStepHandlers, referenced nowhere else; its role is the index" }
+Shop_CampRestDone = { addr = 0x801D66AC, type = "func", source = "Step 5 of g_ShopCampRestSubStepHandlers, referenced nowhere else; its role is the index" }
+Shop_CampRestWaitMessage = { addr = 0x801D66C8, type = "func", source = "Step 6 of g_ShopCampRestSubStepHandlers, referenced nowhere else; its role is the index" }
 SAVE_DrawSlots = { addr = 0x801D67B0, type = "func", source = "Draws the visible rows of the shop stock list from g_SaveSlotFirst for g_SaveSlotCount rows, and the panel header." }
 Shop_RestoreParty = { addr = 0x801D68D0, type = "func", source = "restores HP and AP of the party slots, optionally resetting the slots" }
 SAVE_BuildSlotImage = { addr = 0x801D69E0, type = "func", source = "Builds the save image at D_801448D8: copies g_ScenarioState, the party order and the five-byte name, sums the image and stores the sum in D_800C1A70." }
@@ -287,7 +287,7 @@ g_InnSubStepHandlers = { addr = 0x801E52C4, source = "5 sub-step handlers of ste
 g_InnMenuStepHandlers = { addr = 0x801E52D8, source = "6 handlers of sub-step 1 of step 3 of the shop, called by func_801D3AA8 (the sub-step 1 handler of step 3) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_InnRestStepHandlers = { addr = 0x801E52F0, source = "7 handlers of sub-step 2 of step 3 of the shop, called by func_801D41B0 (the sub-step 2 handler of step 3) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_SaveStepHandlers = { addr = 0x801E530C, source = "the 21 state handlers of the save screen of the shop overlay, called by SAVE_DispatchState and indexed by the menu sub-sub-step byte g_MenuStep.state" }
-g_ShopCampRestStepHandlers = { addr = 0x801E5360, source = "7 sub-step handlers of step 10 of the shop, called by func_801D6184 (the step 10 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
+g_ShopCampRestSubStepHandlers = { addr = 0x801E5360, source = "7 sub-step handlers of step 10 of the shop, called by func_801D6184 (the step 10 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_InoculationSubStepHandlers = { addr = 0x801E545C, source = "8 sub-step handlers of step 5 of the shop, called by func_801D7344 (the step 5 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_MenuCharacterFrameSprites = { addr = 0x801E547C, source = "Sprite run drawn over the character window by Menu_DrawCharacterWindow." }
 g_MenuStatFrameLeft = { addr = 0x801E550C, source = "Sprite run of the left end of the stat panel border, drawn by Menu_DrawStatPanel." }

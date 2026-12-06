@@ -18,7 +18,7 @@ Callback g_SaveStepHandlers[SAVE_STATE_COUNT] = {
     Menu_SaveCreateSlot, Menu_SaveAskFormat,     Menu_SaveConfirmFormat,    Menu_SaveFormatCard,    Menu_SaveAskNext,    Menu_SaveWaitMessage,  Menu_SaveWaitAnswer,
 };
 
-Callback g_ShopCampRestStepHandlers[SHOP_STEP10_COUNT] = {
+Callback g_ShopCampRestSubStepHandlers[SHOP_STEP10_COUNT] = {
     Shop_CampRestPauseMusic, Shop_CampRestRestoreArea, Shop_CampRestPlayJingle, Shop_CampRestWaitJingle, Shop_CampRestWaitFade, Shop_CampRestDone, Shop_CampRestWaitMessage,
 };
 

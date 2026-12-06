@@ -238,7 +238,7 @@ extern Callback      g_InnRestStepHandlers[INN_REST_STATE_COUNT];
 /* D_801E530C */
 extern Callback      g_SaveStepHandlers[SAVE_STATE_COUNT];
 /* D_801E5360 */
-extern Callback      g_ShopCampRestStepHandlers[SHOP_STEP10_COUNT];
+extern Callback      g_ShopCampRestSubStepHandlers[SHOP_STEP10_COUNT];
 extern s32           D_801E537C[];
 extern s32           D_801E5380[];
 extern s32           D_801E5384[];

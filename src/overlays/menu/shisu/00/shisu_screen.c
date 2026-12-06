@@ -36,7 +36,7 @@ MATCH void Shisu_Begin(void) {
 
 /* func_801D0E4C */
 MATCH void Menu_RunShisuStep1(void) {
-    SYS_DISPATCH_BYTE(g_ShisuStep1StepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_ShisuStep1SubStepHandlers, g_MenuStep.sub_step);
 }
 
 MATCH void Shisu_FadeInStart(void) {
@@ -61,7 +61,7 @@ MATCH void Shisu_FadeInWait(void) {
 
 /* func_801D0F24 */
 MATCH void Menu_RunShisuStep3(void) {
-    SYS_DISPATCH_BYTE(g_ShisuStep3StepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_ShisuStep3SubStepHandlers, g_MenuStep.sub_step);
 }
 
 MATCH void Shisu_FadeOutStart(void) {
@@ -129,7 +129,7 @@ MATCH void Shisu_End(void) {
 /* func_801D11A4 */
 MATCH void Menu_RunShisuStep2(void) {
     Menu_DrawClutStrip(g_WindowClut);
-    g_ShisuStep2StepHandlers[g_MenuStep.sub_step]();
+    g_ShisuStep2SubStepHandlers[g_MenuStep.sub_step]();
 }
 
 /* Reads the command row input: left and right flip mix or leave, up and down open the ingredient list. */
