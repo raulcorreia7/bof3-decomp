@@ -12,7 +12,7 @@ MATCH u8 Script_OpsRunStage(ScriptState* state, ScriptStream table, u8 value) {
     u32       span_y;
     s32       step;
     s16       span;
-    s32       buf[3];
+    VECTOR    pos;
     AreaLoad* entry;
     u32*      list;
 
@@ -33,10 +33,10 @@ MATCH u8 Script_OpsRunStage(ScriptState* state, ScriptStream table, u8 value) {
             state->flags |= ACTOR_INTERACTION_FADE_BLACK;
             break;
         case ACTOR_SCRIPT_STAGE_SET_TARGET_POS: {
-            Area_GetActorSelectorPos(buf, SCRIPT_ARG8(table, state, 1), SCRIPT_ARG8(table, state, 2));
-            SELF(Actor)->pos.x.fixed = buf[0];
-            SELF(Actor)->pos.y.fixed = buf[1];
-            SELF(Actor)->pos.z       = buf[2];
+            Area_GetActorSelectorPos(&pos, SCRIPT_ARG8(table, state, 1), SCRIPT_ARG8(table, state, 2));
+            SELF(Actor)->pos.x.fixed = pos.vx;
+            SELF(Actor)->pos.y.fixed = pos.vy;
+            SELF(Actor)->pos.z.fixed = pos.vz;
             state->cursor += 2;
             break;
         }

@@ -121,14 +121,14 @@ MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) 
 
 MATCH static void func_801AC0A0(s8 tuning_delta) {
     Actor* work;
-    s32    buf[4];
+    VECTOR pos;
     s8     arg;
     s8     step;
     s8     next;
 
     arg  = tuning_delta;
     step = arg;
-    Area_GetActorSelectorPos((VECTOR*)buf, LOBU(SELF(Actor)->args[0]), LOBU(SELF(Actor)->args[1]));
+    Area_GetActorSelectorPos(&pos, LOBU(SELF(Actor)->args[0]), LOBU(SELF(Actor)->args[1]));
     next = step;
     if (arg == 0) {
         next = 1;
@@ -136,9 +136,9 @@ MATCH static void func_801AC0A0(s8 tuning_delta) {
     step               = next;
     SELF(Actor)->timer = step;
     work               = SELF(Actor);
-    work->vel.x        = (buf[0] - work->pos.x.fixed) / step;
-    work->vel.y        = (buf[1] - work->pos.y.fixed) / step;
-    work->vel.z        = (buf[2] - COORD_INT(work->pos.z)) / step;
+    work->vel.x        = (pos.vx - work->pos.x.fixed) / step;
+    work->vel.y        = (pos.vy - work->pos.y.fixed) / step;
+    work->vel.z        = (pos.vz - COORD_INT(work->pos.z)) / step;
 }
 
 /* func_801AC1DC */
