@@ -54,7 +54,7 @@ MATCH void Battle_ConfirmExamine(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
     g_Battle.selection_latch        = 0;
     g_BattleActorTurn->command.type = BATTLE_COMMAND_EXAMINE;
-    g_BattleActorTurn->damage_flags.value |= BATTLER_DAMAGE_COMMAND_ENTERED;
+    g_BattleActorTurn->damage_flags.value |= BATTLER_DAMAGE_EXAMINING;
 
     BATTLE_ACTIVE_MEMBER->header.mode = 2;
     counter                           = g_Battle.command_count;

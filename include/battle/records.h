@@ -634,7 +634,7 @@ ASSERT_OFFSET(PartyMember, character_index, 0x13C);
  * marks a damage row present; bit 12 skips the action gate; bit 15 counters;
  * bit 16 zeroes damage and the HP-bar numerator. */
 typedef enum BattlerDamageFlags {
-    BATTLER_DAMAGE_COMMAND_ENTERED     = 1 << 0,
+    BATTLER_DAMAGE_EXAMINING           = 1 << 0, /* the Examine command is queued: only Battle_ConfirmExamine sets it */
     BATTLER_DAMAGE_DEFENDING           = 1 << 1,
     BATTLER_DAMAGE_WILLPOWER_SURVIVED  = 1 << 2,
     BATTLER_DAMAGE_LEARNING            = 1 << 3, /* picked to learn the ability the active battler used */
