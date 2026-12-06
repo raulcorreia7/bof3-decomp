@@ -1,6 +1,9 @@
 /* area080: one source file; the bytes show no boundary inside this image. */
 #include "area080_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(80);
+
 static void Area_ClearSparks(void);
 static void Area_ProjectRing(AreaRing* ring);
 static void Area_ContestRingDraw(AreaRing* ring);
