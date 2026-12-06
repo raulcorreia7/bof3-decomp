@@ -126,7 +126,6 @@ MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, s32 dir) {
 
 /* func_801F4BB0 */
 
-
 /* func_801F4D24 */
 
 MATCH static void func_801F4DE0(void) {
@@ -169,9 +168,6 @@ MATCH static bool Area_TestViewInput(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunGauge.inc.c"
 
-
-
-
 /* func_801F53D4 */
 MATCH static void Area_UpdateMode_801F53D4(void) {
     SYS_DISPATCH_BYTE(D_801F6B18, SELF(Actor)->header.mode);
@@ -180,17 +176,11 @@ MATCH static void Area_UpdateMode_801F53D4(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_TorchGaugeDraw.inc.c"
 
-
 #include "overlays/area/shared/Area_UpdateTorchGauge.h"
 
 /* func_801F564C */
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_TorchTurnUpdate.inc.c"
-
-
-
-
-
 
 MATCH static void func_801F5B24(void) {
     Actor* work;

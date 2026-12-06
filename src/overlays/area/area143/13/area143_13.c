@@ -153,7 +153,6 @@ MATCH static s32 Area_SparksStep(void) {
 
 /* func_801F2FE0 */
 MATCH static void Area_SparkEmittersSeed(void){AREA_SEED_SPARK_EMITTERS(D_801F42E8)}
-
 /* func_801F30A0 */
 /* Shared code, placed here for link order. */
 #include "shared/Area_StepSparkEmitters.inc.c"

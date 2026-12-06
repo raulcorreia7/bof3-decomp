@@ -54,7 +54,6 @@ MATCH static void Area_RunStep(void) {
 
 #include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
-
 /* func_801F3550 */
 MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4C48 + 0x13C, SELF(Actor)->vars[0]);
@@ -93,5 +92,3 @@ done:
 #include "overlays/area/shared/Area_StepHUDBannerDown.inc.c"
 
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"
-
-

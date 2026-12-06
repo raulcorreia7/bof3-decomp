@@ -12,8 +12,6 @@ MATCH static void Area_UpdateMode_801F4CD8(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Actor_Flock.inc.c"
 
-
-
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F512C */
 MATCH static void Area_DispatchMode(void) {

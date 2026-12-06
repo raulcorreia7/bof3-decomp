@@ -143,7 +143,6 @@ MATCH static void Area_BlackShipLaunchRise(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_SpawnUpdate.inc.c"
 
-
 /* func_801F364C */
 MATCH static void Area_BlackShipLaunchSparks(void) {
     AREA_SPAWN_SLOT_STEP(Area_BlackShipDrawSlots);

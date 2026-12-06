@@ -8,5 +8,3 @@
 #include "overlays/area/shared/Area_QueueSelectEffect.inc.c"
 
 #include "overlays/area/shared/Area_FairyVillageCells.inc.c"
-
-

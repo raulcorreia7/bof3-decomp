@@ -5,7 +5,6 @@
 /* func_801F2C80 */
 #include "overlays/area/shared/Area_AnswerMessage.inc.c"
 
-
 /* func_801F2CFC */
 MATCH static void Area_AnswerPickRecordPair_801F2CFC(void) {
     Actor* record;

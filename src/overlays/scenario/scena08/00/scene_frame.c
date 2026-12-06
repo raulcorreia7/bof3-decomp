@@ -735,9 +735,6 @@ MATCH static void Scene_SparkStepFly(FallingSpark* spark) {
 /* Shared code, placed here for link order. */
 #include "shared/Trail_Run.inc.c"
 
-
-
-
 /* func_801F95D4 */
 MATCH static void Scene_UpdateActorMode_801F95D4(void) {
     SYS_DISPATCH_TASK(D_801FE908, mode, g_Self);

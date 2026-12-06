@@ -143,39 +143,11 @@ MATCH static void Area_DolphinDrawDisc(s16 x, s16 y, s16 radius) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Fairy_Answers.inc.c"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* func_801F3D60 */
-
 
 /* func_801F3D94 */
 
-
 /* func_801F3DB8 */
-
-
-
-
-
 
 /* func_801F3F2C */
 MATCH s32 Area_FairyVillageDolphinReturnFromCell(s32 entry_x, s32 entry_y) {

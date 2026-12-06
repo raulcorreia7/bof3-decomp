@@ -70,5 +70,3 @@ MATCH void Area_StepHUDBannerDown(void) {
 }
 
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"
-
-

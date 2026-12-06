@@ -6,4 +6,3 @@
 #include "shared/Area_ClearWorkColumn.inc.c"
 
 #include "overlays/area/shared/Area_SpawnSlots.inc.c"
-

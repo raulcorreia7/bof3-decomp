@@ -379,7 +379,6 @@ MATCH static s32 Scene_Scenario15SparksStep(void) {
 
 /* func_801D19A0 */
 MATCH static void Scene_Scenario15SparksSeed(void){AREA_SEED_SPARK_EMITTERS(g_SceneSparkEmitterOffsets)}
-
 /* func_801D1A60 */
 /* Shared code, placed here for link order. */
 #include "shared/Area_StepSparkEmitters.inc.c"

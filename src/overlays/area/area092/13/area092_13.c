@@ -103,7 +103,6 @@ MATCH static void Area_AnswerRunByFlag27(void) {
 /* Give the first party member a field actor: claim a free slot and seed its row from the member. */
 /* func_801F2E9C */
 MATCH static void Area_BeydSpawnType4AtMember0(void){ACTOR_SEED_PARTY_SLOT(0, D_801F41C8, 6, 4)}
-
 /* Shared code, placed here for link order. */
 #include "shared/Actor_SeedPartySlot.inc.c"
 

@@ -36,5 +36,4 @@ MATCH void func_801F2C48(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_ScreenSlide.inc.c"
 
-
 Callback g_AreaStepHandlers[5] = {func_801F2C48, WorldMap_AdvanceAreaWhenPartyNear, Actor_SlideScreenToEdge, Actor_AdvanceOutsidePartyCell, Area_AdvanceCountdown};

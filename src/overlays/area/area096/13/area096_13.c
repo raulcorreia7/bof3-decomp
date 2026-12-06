@@ -38,7 +38,6 @@ MATCH void Area_FloorTilesWait(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_FloorSweep.inc.c"
 
-
 /* Area_SweepDepthStep */
 /* Area_SweepDepthStep */
 /* func_801F2E50 */
@@ -48,7 +47,6 @@ MATCH void Area_SweepDepthStep(void) {
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_FloorTiles.inc.c"
-
 
 MATCH static void func_801F3078(void) {
     AREA_REWIND_CURSOR_FOR_SPAWNED_ACTOR_BODY();
@@ -100,9 +98,5 @@ MATCH static void func_801F32FC(void) {
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_CellScripts.inc.c"
-
-
-
-
 
 Callback g_AreaStepHandlers[4] = {Area_FloorTilesStart, Area_FloorTilesWait, Area_FloorTilesCountdown, Area_SweepDepthStep};

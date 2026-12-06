@@ -588,9 +588,6 @@ MATCH static void Scene_DrawScreenDarken(u8 shade) {
 /* Shared code, placed here for link order. */
 #include "shared/Trail_Run.inc.c"
 
-
-
-
 MATCH static void func_801F90F4(Scena07BurstBuffer* buffer) {
     s32    dir[3];
     s32    pos[3];

@@ -329,7 +329,6 @@ MATCH static void Area_TeepoDrawRing(void* position, s32 radius, s32 colors) {
 
 #include "overlays/area/shared/Area_SpawnSlots.inc.c"
 
-
 /* The grey variant of the shared spawn slot fan: grey corner shades, and it joins order list 1. */
 MATCH void Area_DrawSpawnSlot(AreaSpawnSlot* slot) {
     u16      size[2];

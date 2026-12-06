@@ -58,5 +58,3 @@ MATCH static void Area_RunStepAndSubStep_801F34B8(void) {
 #include "overlays/area/shared/Area_StepHUDBannerDown.inc.c"
 
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"
-
-

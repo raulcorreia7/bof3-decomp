@@ -37,4 +37,3 @@ MATCH void func_801F2CA0(void) {
 #include "overlays/area/shared/WorldMap_AdvanceWhenPartyNear.h"
 
 #include "overlays/area/shared/Area_ScreenSlide.inc.c"
-

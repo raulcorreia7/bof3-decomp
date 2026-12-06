@@ -116,5 +116,3 @@ MATCH void Area_HUDBoxSlideOut(void) {
 }
 
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"
-
-

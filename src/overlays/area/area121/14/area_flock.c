@@ -11,8 +11,6 @@ MATCH static void Area_UpdateMode_801F418C(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Actor_Flock.inc.c"
 
-
-
 /* func_801F45E0 */
 MATCH static void Area_UpdateMode_801F45E0(void) {
     SYS_DISPATCH_BYTE(D_801F6894, SELF(Actor)->header.mode);

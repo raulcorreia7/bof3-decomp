@@ -166,7 +166,6 @@ MATCH void Area_RunStep(void) {
 
 #include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
-
 /* func_801F36C4 */
 MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->vars[0]);
@@ -247,8 +246,6 @@ MATCH static void Area_HUDBoxSlideOut(void) {
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"
-
-
 
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */
 WorldMapKey D_801F4DB4[11] = {{0x0047, 0x09, 0x00}, {0x002A, 0x04, 0x00}, {0x0036, 0x02, 0x00}, {0x0044, 0x05, 0x00}, {0x0031, 0x06, 0x00}, {0x0034, 0x07, 0x00},

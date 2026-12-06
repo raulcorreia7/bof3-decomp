@@ -101,7 +101,6 @@ MATCH static void Area_MyriaRoomSinkAndBrighten(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Actor_BeginAreaScript.inc.c"
 
-
 /* func_801F4278 */
 MATCH static void Area_MyriaRoomSpawnAheadActor0(void) {
     AREA_SPAWN_AHEAD_ACTOR(0);

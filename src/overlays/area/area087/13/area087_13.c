@@ -189,5 +189,3 @@ MATCH void Area_RaiseHUDBanner(void) {
 #include "overlays/area/shared/Area_StepHUDBannerDown.inc.c"
 
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"
-
-

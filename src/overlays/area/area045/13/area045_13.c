@@ -136,7 +136,6 @@ MATCH void func_801F34C8(void) {
 
 #include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
-
 MATCH void func_801F368C(void) {
     SYS_DISPATCH_BYTE(D_801F5364, SELF(Actor)->vars[0]);
 }
@@ -146,5 +145,3 @@ MATCH void func_801F368C(void) {
 #include "overlays/area/shared/Area_PanelSteps.inc.c"
 
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"
-
-

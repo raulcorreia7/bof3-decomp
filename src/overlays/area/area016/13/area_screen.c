@@ -38,5 +38,3 @@ MATCH static void Area_UpdateMode_801F341C(void) {
 #include "overlays/area/shared/Area_PanelSteps.inc.c"
 
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"
-
-

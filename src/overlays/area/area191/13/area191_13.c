@@ -63,7 +63,6 @@ MATCH void Area_DrawScreenTint(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_AnswerMessage.inc.c"
 
-
 /* func_801F2F94 */
 MATCH static void Area_AnswerPickRecordPair(void) {
     Actor* record;

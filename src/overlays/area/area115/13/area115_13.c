@@ -176,8 +176,6 @@ MATCH static void Area_RunStepAndSubStep_801F34A4(void) {
 
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"
 
-
-
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */
 WorldMapKey D_801F4D7C[5] = {{0x0001, 0x04, 0x00}, {0x0015, 0x05, 0x00}, {0x002B, 0x06, 0x00}, {0x0074, 0x02, 0x00}, {0x0023, 0x07, 0x00}};
 

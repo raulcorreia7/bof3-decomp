@@ -7,8 +7,6 @@
 
 #include "overlays/area/shared/Actor_Flock.inc.c"
 
-
-
 /* func_801F45CC */
 MATCH static void Area_UpdateMode2(void) {
     SYS_DISPATCH_BYTE(D_801F5408, SELF(Actor)->header.mode);
