@@ -25,6 +25,7 @@ help: ## List the targets (default).
 need-meson:
 	@command -v $(MESON) >/dev/null 2>&1 || { echo "make: Meson is missing. Run: make setup" >&2; exit 1; }
 need-payloads: need-meson
+	@[ -x .venv/bin/python ] && [ -x toolchains/gcc-2.7.2-psx/gcc ] || { echo "make: the Python environment or the compiler is missing. Run: make setup" >&2; exit 1; }
 	@[ -d build/bin ] || [ -d build/disc ] || { echo "make: no extracted disc (build/disc). Put your disc in inputs/external, then run: make setup" >&2; exit 1; }
 need-disc: need-payloads
 	@[ -d build/disc ] || { echo "make: build/disc is missing. Put your disc in inputs/external, then run: make setup" >&2; exit 1; }
