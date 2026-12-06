@@ -2,7 +2,7 @@
 #include "magic008_00.h"
 
 /* func_801EECF0 */
-MATCH void BMagic_SkillStrikeGrowUpdate(void) {
+MATCH static void BMagic_SkillStrikeGrowUpdate(void) {
     StepHandlers4 handlers;
 
     handlers = D_801EEC04;
@@ -48,7 +48,7 @@ MATCH void func_801EEF6C(void) {
 #include "shared/Effect_PlayOnce.inc.c"
 
 /* func_801EF058 */
-MATCH void BMagic_SkillStrikeGlowUpdate(void) {
+MATCH static void BMagic_SkillStrikeGlowUpdate(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC14;
@@ -96,7 +96,7 @@ MATCH static void BMagic_SkillStrikeGlowEnd(void) {
 }
 
 /* func_801EF384 */
-MATCH void BMagic_SkillStrikeDashUpdate(void) {
+MATCH static void BMagic_SkillStrikeDashUpdate(void) {
     StepHandlers4 handlers;
 
     handlers = D_801EEC20;
@@ -151,7 +151,7 @@ MATCH static void Effect_StartPlaying_801EF728(void) {
 
 /* BMagic_SkillStrikeGrowUpdate_801EF75C */
 /* func_801EF75C */
-MATCH void BMagic_SkillStrikeGrowUpdate_801EF75C(void) {
+MATCH static void BMagic_SkillStrikeGrowUpdate_801EF75C(void) {
     StepHandlers4 handlers;
 
     handlers = D_801EEC30;
@@ -193,7 +193,7 @@ MATCH static void Effect_StartPlaying_801EFA40(void) {
 }
 
 /* func_801EFA74 */
-MATCH void BMagic_SkillStrikeThreeBlowsUpdate(void) {
+MATCH static void BMagic_SkillStrikeThreeBlowsUpdate(void) {
     StepHandlers3 handlers;
 
     handlers = g_BMagicSkillStrikeThreeBlowsStepHandlers;
@@ -238,7 +238,7 @@ MATCH static void Effect_StartPlaying_801EFCFC(void) {
 }
 
 /* func_801EFD30 */
-MATCH void BMagic_SkillStrikeUpdate(void) {
+MATCH static void BMagic_SkillStrikeUpdate(void) {
     StepHandlers3 handlers;
 
     handlers = g_BMagicSkillStrikeModeHandlers;
@@ -332,7 +332,7 @@ MATCH static u32 BMagic_SkillStrikeFollowUp(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801F0294 */
-MATCH void BMagic_SkillStrikeGrowRun(void) {
+MATCH static void BMagic_SkillStrikeGrowRun(void) {
     StepHandlers6 handlers;
 
     handlers = D_801EEC58;
@@ -411,7 +411,7 @@ MATCH static void Effect_End(void) {
 }
 
 /* func_801F0568 */
-MATCH void BMagic_SkillStrikeGlowRun(void) {
+MATCH static void BMagic_SkillStrikeGlowRun(void) {
     StepHandlers5 handlers;
 
     handlers = D_801EEC70;
@@ -503,7 +503,7 @@ MATCH static void BMagic_SkillStrikeGlowDim(void) {
 }
 
 /* func_801F0964 */
-MATCH void BMagic_SkillStrikeEffectUpdate(void) {
+MATCH static void BMagic_SkillStrikeEffectUpdate(void) {
     StepHandlers4 handlers;
 
     handlers = g_BMagicSkillStrikeStepHandlers;
@@ -561,7 +561,7 @@ MATCH static void BMagic_SkillStrikeEffectEnd(void) {
 #include "overlays/bmagic/shared/Effect_DrawScreenFade.inc.c"
 
 /* func_801F0DA8 */
-MATCH void BMagic_SkillStrikeDashRun(void) {
+MATCH static void BMagic_SkillStrikeDashRun(void) {
     StepHandlers6 handlers;
 
     handlers = D_801EEC94;
@@ -660,7 +660,7 @@ MATCH static void Effect_End_801F1274(void) {
 }
 
 /* func_801F1294 */
-MATCH void BMagic_SkillStrikeTwoBlowsUpdate(void) {
+MATCH static void BMagic_SkillStrikeTwoBlowsUpdate(void) {
     StepHandlers7 handlers;
 
     handlers = g_BMagicSkillStrikeTwoBlowsStepHandlers;
@@ -705,7 +705,7 @@ MATCH static void Effect_End_801F16E8(void) {
 }
 
 /* func_801F1708 */
-MATCH void BMagic_SkillStrikeThreeBlowsRun(void) {
+MATCH static void BMagic_SkillStrikeThreeBlowsRun(void) {
     StepHandlers10 handlers;
 
     handlers = D_801EECC8;
