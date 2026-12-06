@@ -23,7 +23,7 @@ Effect_CountUpTimerCallSelector = { addr = 0x801EF2EC, type = "func", source = "
 Effect_CountUpAndStepAt120 = { addr = 0x801EF374, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 120 in magic120 (Whelp Breath)." }
 Effect_CountUpAndEndAt136 = { addr = 0x801EF3C4, type = "func", source = "Raises the effect ticker (byte 0x0B), lowers byte 0x04 and counts the effect timer (byte 0x09) up; at 136 sets the active battler's ticker to 0xFF and clears the effect in magic120 (Whelp Breath)." }
 BMagic_WhelpBreathDrawStream = { addr = 0x801EF44C, type = "func", source = "Draws the Whelp Breath effect while its active mode runs." }
-BMagic_RunStep = { addr = 0x801EFD20, type = "func", source = "Runs the battle magic effect step with the script table set for the overlay." }
+BMagic_UpdateStep = { addr = 0x801EFD20, type = "func", source = "Runs the battle magic effect step with the script table set for the overlay." }
 BMagic_WhelpBreathActorStart = { addr = 0x801EFDD4, type = "func", source = "Actor step 0: sets the actor's pose from the effect battler and, by its role in byte 0x0B, selects its script and first step." }
 BMagic_WhelpBreathActorPlay = { addr = 0x801F0008, type = "func", source = "Actor step 1: draws the actor and plays its script once, then clears the effect." }
 BMagic_WhelpBreathActorLoop = { addr = 0x801F0044, type = "func", source = "Actor step 2: draws the actor and loops its script for 120 frames, then clears the effect." }
@@ -40,7 +40,7 @@ BMagic_WhelpBreathDrawShadeWedge = { addr = 0x801F0974, type = "func", source = 
 Effect_SetActorMatrix = { addr = 0x801F0BF8, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic120 (Whelp Breath)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0CA8, source = "Handlers of magic120 (Whelp Breath), run by header.mode (byte 0x01)." }
 g_BMagicWhelpBreathStreamStepHandlers = { addr = 0x801F0CB0, source = "The stream's step routines, run by header.step (byte 0x02) through SYS_DISPATCH_BYTE." }
-BMagic_StepHandlers = { addr = 0x801F0CC4, source = "Step handlers of magic120 (Whelp Breath), run by header.step (byte 0x02) through BMagic_RunStep." }
+BMagic_StepHandlers = { addr = 0x801F0CC4, source = "Step handlers of magic120 (Whelp Breath), run by header.step (byte 0x02) through BMagic_UpdateStep." }
 g_BMagicWhelpBreathPuffOffsets = { addr = 0x801F0CE4, source = "The offset of each of the three rows of puffs from an enemy, in 16.16." }
 g_BMagicWhelpBreathShadePhases = { addr = 0x801F0D08, source = "The phase of the shade wedge for each facing, in 1/64 turn." }
 g_BMagicWhelpBreathPuffAges = { addr = 0x801F0D0C, source = "The age of each of the six puffs." }

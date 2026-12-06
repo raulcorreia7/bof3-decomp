@@ -8,17 +8,17 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicMainCannonShellStepHandlers = { addr = 0x801EEC10, source = "table of BMagic_MainCannonShellRun: the routine its step byte selects" }
-g_BMagicMainCannonBlastStepHandlers = { addr = 0x801EEC1C, type = "Magic138StepHandlers", source = "table of BMagic_MainCannonBlastRun: the routine its step byte selects" }
+g_BMagicMainCannonShellStepHandlers = { addr = 0x801EEC10, source = "table of BMagic_MainCannonShellUpdate: the routine its step byte selects" }
+g_BMagicMainCannonBlastStepHandlers = { addr = 0x801EEC1C, type = "Magic138StepHandlers", source = "table of BMagic_MainCannonBlastUpdate: the routine its step byte selects" }
 BMagic_DispatchMode = { addr = 0x801EEC28, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic138 (Main Cannon)." }
 BMagic_MainCannonFire = { addr = 0x801EED60, type = "func", source = "MainCannon effect routine: fire. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MainCannonEnd = { addr = 0x801EEED8, type = "func", source = "MainCannon effect routine: end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EEF60, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic138." }
-BMagic_MainCannonShellRun = { addr = 0x801EEFA4, type = "func", source = "MainCannon effect routine: shell run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_MainCannonShellUpdate = { addr = 0x801EEFA4, type = "func", source = "MainCannon effect routine: shell run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MainCannonShellAim = { addr = 0x801EF04C, type = "func", source = "MainCannon effect routine: shell aim. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MainCannonShellFly = { addr = 0x801EF3A0, type = "func", source = "MainCannon effect routine: shell fly. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_End = { addr = 0x801EF50C, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
-BMagic_MainCannonBlastRun = { addr = 0x801EF52C, type = "func", source = "MainCannon effect routine: blast run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_MainCannonBlastUpdate = { addr = 0x801EF52C, type = "func", source = "MainCannon effect routine: blast run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MainCannonBlastStart = { addr = 0x801EF5D0, type = "func", source = "MainCannon effect routine: blast start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_TickDownAndClear = { addr = 0x801EF6F8, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and clears the effect in magic138 (Main Cannon)." }
 g_BMagicEffectModeHandlers = { addr = 0x801EF72C, source = "Handlers of magic138 (Main Cannon), run by header.mode (byte 0x01)." }

@@ -15,18 +15,18 @@ BMagic_LastResortFadeDown = { addr = 0x801EF080, type = "func", source = "Lowers
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EF1C8, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic167 (Last Resort)." }
 Effect_SetActorMatrix = { addr = 0x801EF228, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic167 (Last Resort)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF2D8, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic167." }
-BMagic_LastResortRingRun = { addr = 0x801EF31C, type = "func", source = "Runs the ring's step handler, then draws its disc and band in the actor matrix in magic167 (Last Resort)." }
+BMagic_LastResortRingUpdate = { addr = 0x801EF31C, type = "func", source = "Runs the ring's step handler, then draws its disc and band in the actor matrix in magic167 (Last Resort)." }
 Effect_CountUpAndStep = { addr = 0x801EF3C0, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic167 (Last Resort)." }
 Effect_StepWhileTickUnderTwo = { addr = 0x801EF410, type = "func", source = "Advances header.step (byte 0x02) while the ticker (byte 0x0B) of battler g_BattleEffectBattler is under 2 in magic167 (Last Resort)." }
 Effect_TickOnTimerZero = { addr = 0x801EF454, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of battler g_BattleEffectBattler and clears the effect in magic167 (Last Resort)." }
 BMagic_LastResortRingDrawDisc = { addr = 0x801EF4B0, type = "func", source = "LastResort effect routine: ring draw disc. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LastResortRingDrawBand = { addr = 0x801EF708, type = "func", source = "LastResort effect routine: ring draw band. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_LastResortBeamRun = { addr = 0x801EF9B8, type = "func", source = "LastResort effect routine: beam run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_LastResortBeamUpdate = { addr = 0x801EF9B8, type = "func", source = "LastResort effect routine: beam run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LastResortBeamWait = { addr = 0x801EFA70, type = "func", source = "Counts down, then sets the timer to 1 and advances in magic167 (Last Resort)." }
 BMagic_LastResortBeamRise = { addr = 0x801EFACC, type = "func", source = "LastResort effect routine: beam rise. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LastResortBeamShrink = { addr = 0x801EFB5C, type = "func", source = "LastResort effect routine: beam shrink. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LastResortBeamDrawColumn = { addr = 0x801EFC44, type = "func", source = "LastResort effect routine: beam draw column. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LastResortBeamDrawSparks = { addr = 0x801F05C8, type = "func", source = "LastResort effect routine: beam draw sparks. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801F08B0, source = "Handlers of magic167 (Last Resort), run by header.mode (byte 0x01)." }
-g_BMagicLastResortRingStepHandlers = { addr = 0x801F08B8, source = "Handlers that BMagic_LastResortRingRun runs by the step byte (header.step) in magic167." }
+g_BMagicLastResortRingStepHandlers = { addr = 0x801F08B8, source = "Handlers that BMagic_LastResortRingUpdate runs by the step byte (header.step) in magic167." }
 D_801F08C4 = { addr = 0x801F08C4, source = "Step handlers of magic167, run by header.step (byte 0x02) from func_801EF9B8." }

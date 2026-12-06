@@ -15,7 +15,7 @@ BMagic_LavaburstStart = { addr = 0x801EED18, type = "func", source = "Lavaburst 
 Effect_RequestTargetOnTimerZero = { addr = 0x801EEF9C, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero asks the target selector for targets (Battle_ApplyDamageFlags with 0x10) and advances header.mode (byte 0x01) in magic053 (Lavaburst)." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EF004, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic053 (Lavaburst)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF064, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic053." }
-BMagic_LavaburstChildRun = { addr = 0x801EF0A8, type = "func", source = "Lavaburst effect routine: child run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_LavaburstChildUpdate = { addr = 0x801EF0A8, type = "func", source = "Lavaburst effect routine: child run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LavaburstChildLaunch = { addr = 0x801EF174, type = "func", source = "Lavaburst effect routine: child launch. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LavaburstChildRise = { addr = 0x801EF420, type = "func", source = "Lavaburst effect routine: child rise. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LavaburstChildQuake = { addr = 0x801EF5C0, type = "func", source = "Steps the script and shakes the camera angle on odd counts in magic053 (Lavaburst)." }
@@ -32,4 +32,4 @@ BMagic_LavaburstRecordDraw = { addr = 0x801F01C0, type = "func", source = "Lavab
 BMagic_AllocEffect = { addr = 0x801F0494, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 32 slots are in use in magic053 (Lavaburst)." }
 Actor_Clear = { addr = 0x801F04F8, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0550, source = "Handlers of magic053 (Lavaburst), run by header.mode (byte 0x01)." }
-g_BMagicLavaburstChildStepHandlers = { addr = 0x801F0554, source = "table BMagic_LavaburstChildRun dispatches by its mode, step or sub-step index" }
+g_BMagicLavaburstChildStepHandlers = { addr = 0x801F0554, source = "table BMagic_LavaburstChildUpdate dispatches by its mode, step or sub-step index" }

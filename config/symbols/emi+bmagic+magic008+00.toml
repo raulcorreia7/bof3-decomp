@@ -21,7 +21,7 @@ g_BMagicSkillStrikeModeHandlers = { addr = 0x801EEC4C, source = "The mode routin
 D_801EEC58 = { addr = 0x801EEC58, source = "Six step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F0294." }
 D_801EEC70 = { addr = 0x801EEC70, type = "Magic008ThirdStepHandlers", source = "Five step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F0568." }
 g_BMagicSkillStrikeStepHandlers = { addr = 0x801EEC84, source = "The step routines of the strike effect: Start, Swing, Hit, End." }
-g_BMagicSkillStrikeTwoBlowsStepHandlers = { addr = 0x801EECAC, type = "Magic008EarlyStepHandlers", source = "table of BMagic_SkillStrikeTwoBlowsRun: the routine its step byte selects" }
+g_BMagicSkillStrikeTwoBlowsStepHandlers = { addr = 0x801EECAC, type = "Magic008EarlyStepHandlers", source = "table of BMagic_SkillStrikeTwoBlowsUpdate: the routine its step byte selects" }
 D_801EECC8 = { addr = 0x801EECC8, type = "Magic008StepHandlers", source = "Ten step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F1708." }
 BMagic_SkillStrikeGrowUpdate = { addr = 0x801EECF0, type = "func", source = "Runs the step routines of the grow variant of the skill strike on the caster." }
 BMagic_SkillStrikeGrowInit = { addr = 0x801EED5C, type = "func", source = "Starts the grow variant of the skill strike: places the caster, selects its battle script and spawns the grow effect." }
@@ -74,7 +74,7 @@ BMagic_SkillStrikeDashStrike = { addr = 0x801F1090, type = "func", source = "Pla
 BMagic_SkillStrikeDashWait = { addr = 0x801F117C, type = "func", source = "Waits for the dash strike effect's animation to end." }
 BMagic_SkillStrikeDashFade = { addr = 0x801F11C4, type = "func", source = "Lowers the tint of the dash strike effect until it is dark." }
 Effect_End_801F1274 = { addr = 0x801F1274, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
-BMagic_SkillStrikeTwoBlowsRun = { addr = 0x801F1294, type = "func", source = "Runs the step routines of the two-blow strike effect, and keeps it on the grid while it shows." }
+BMagic_SkillStrikeTwoBlowsUpdate = { addr = 0x801F1294, type = "func", source = "Runs the step routines of the two-blow strike effect, and keeps it on the grid while it shows." }
 Effect_SetDuration = { addr = 0x801F133C, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic008 (Gambit, Mind Flay, Blind…)." }
 BMagic_SkillStrikeTwoBlowsStrike = { addr = 0x801F1384, type = "func", source = "Plays the two-blow strike effect's animation and marks the target damaged when the timer runs out." }
 BMagic_SkillStrikeTwoBlowsWait = { addr = 0x801F1400, type = "func", source = "Waits for the two-blow strike effect's animation to end." }

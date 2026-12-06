@@ -72,7 +72,7 @@ MATCH static void BMagic_KyrieStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEFBC */
-MATCH static void BMagic_KyrieOrbRun(void) {
+MATCH static void BMagic_KyrieOrbUpdate(void) {
     StepHandlers4 handlers;
 
     handlers = D_801EEC04;
@@ -210,7 +210,7 @@ MATCH static void BMagic_DispatchEffectModeAt11(void) {
 }
 
 /* func_801EF8C4 */
-MATCH static void BMagic_KyrieMoteRun(void) {
+MATCH static void BMagic_KyrieMoteUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicKyrieMoteStepHandlers, SELF(PartyMember)->header.step);
     Battle_ProjectRange();

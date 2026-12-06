@@ -19,7 +19,7 @@ BMagic_KaiserBreathLoadCharacterForm = { addr = 0x801EF3D0, type = "func", sourc
 BMagic_KaiserBreathShowParty = { addr = 0x801EF488, type = "func", source = "Shows the party again with the pose script their status selects, once the archive is ready." }
 Effect_StartOnZeroTick = { addr = 0x801EF61C, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic131 (KaiserBreath)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF668, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic131." }
-BMagic_KaiserBreathRunDragon = { addr = 0x801EF6AC, type = "func", source = "Runs the dragon's step with the character sprites installed, then cycles its palette every fourth frame." }
+BMagic_KaiserBreathUpdateDragon = { addr = 0x801EF6AC, type = "func", source = "Runs the dragon's step with the character sprites installed, then cycles its palette every fourth frame." }
 BMagic_KaiserBreathDragonStart = { addr = 0x801EF7FC, type = "func", source = "Places the dragon at the screen edge the battle scrolls from and starts its animation after the delay." }
 BMagic_KaiserBreathDragonFlyIn = { addr = 0x801EFA68, type = "func", source = "Moves the dragon in, then reverses its velocity." }
 BMagic_KaiserBreathDragonSettle = { addr = 0x801EFB64, type = "func", source = "Slows the dragon until the delay ends." }
@@ -28,7 +28,7 @@ BMagic_KaiserBreathDragonBreathe = { addr = 0x801EFC74, type = "func", source = 
 BMagic_KaiserBreathDragonBreatheEnd = { addr = 0x801EFEF0, type = "func", source = "Waits for the breath script to end." }
 BMagic_KaiserBreathDragonLeave = { addr = 0x801EFF48, type = "func", source = "Marks the targets damaged and sends the dragon away." }
 BMagic_KaiserBreathDragonEnd = { addr = 0x801F0034, type = "func", source = "Moves the dragon away and ends it when the timer runs out." }
-BMagic_KaiserBreathRunFlash = { addr = 0x801F0100, type = "func", source = "Runs the flash's step and draws it once it has started." }
+BMagic_KaiserBreathUpdateFlash = { addr = 0x801F0100, type = "func", source = "Runs the flash's step and draws it once it has started." }
 Effect_ClearTimerNextStep = { addr = 0x801F0178, type = "func", source = "Clears the effect timer (byte 0x09) and advances header.step (byte 0x02) in magic131 (KaiserBreath)." }
 Effect_CountUpByTwoAndStep = { addr = 0x801F01A8, type = "func", source = "Counts the effect timer (byte 0x09) up by two and advances header.step (byte 0x02) at 16 in magic131 (KaiserBreath)." }
 BMagic_KaiserBreathFlashHold = { addr = 0x801F01F8, type = "func", source = "Holds the flash until the loaded archive is ready." }
@@ -48,12 +48,12 @@ BMagic_KaiserBreathBeamHold = { addr = 0x801F0C98, type = "func", source = "Coun
 BMagic_KaiserBreathBeamEnd = { addr = 0x801F0CE4, type = "func", source = "Widens the beam while it fades and ends it." }
 Effect_SetActorMatrix_801F0D44 = { addr = 0x801F0D44, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic131 (KaiserBreath)." }
 BMagic_KaiserBreathDrawBeam = { addr = 0x801F0DF4, type = "func", source = "Draws the beam as a ring of 16 textured quads along the view depth." }
-BMagic_KaiserBreathRunParticle = { addr = 0x801F10F4, type = "func", source = "Runs the orb or spark handler the particle's mode selects." }
-BMagic_KaiserBreathRunOrb = { addr = 0x801F1138, type = "func", source = "Runs the orb's step and draws its glow once it has started." }
+BMagic_KaiserBreathUpdateParticle = { addr = 0x801F10F4, type = "func", source = "Runs the orb or spark handler the particle's mode selects." }
+BMagic_KaiserBreathUpdateOrb = { addr = 0x801F1138, type = "func", source = "Runs the orb's step and draws its glow once it has started." }
 BMagic_KaiserBreathOrbStart = { addr = 0x801F11B8, type = "func", source = "Places the orb on its orbit around the area scroll target." }
 BMagic_KaiserBreathOrbGrow = { addr = 0x801F12A0, type = "func", source = "Widens the orb's orbit until it reaches its full radius." }
 BMagic_KaiserBreathOrbEnd = { addr = 0x801F13A4, type = "func", source = "Widens the orb's orbit while it fades and ends it." }
-BMagic_KaiserBreathRunSpark = { addr = 0x801F14A0, type = "func", source = "Waits out the spark's delay, then runs its step and draws its glow." }
+BMagic_KaiserBreathUpdateSpark = { addr = 0x801F14A0, type = "func", source = "Waits out the spark's delay, then runs its step and draws its glow." }
 BMagic_KaiserBreathSparkStart = { addr = 0x801F153C, type = "func", source = "Places the spark on its orbit around the area scroll target." }
 BMagic_KaiserBreathSparkGrow = { addr = 0x801F1644, type = "func", source = "Widens the spark's orbit until it reaches its full radius." }
 BMagic_KaiserBreathSparkEnd = { addr = 0x801F1748, type = "func", source = "Widens the spark's orbit while it fades and ends it." }

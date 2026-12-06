@@ -76,7 +76,7 @@ MATCH void BMagic_SnapBuff(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF014 */
-MATCH void BMagic_SnapWaveRun(void) {
+MATCH void BMagic_SnapWaveUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicSnapWaveStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         func_801EF4F0();

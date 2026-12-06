@@ -7,7 +7,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 BMagic_EffectStepHandlers = { addr = 0x801EEC1C, source = "Step handlers of magic076, run by header.step (byte 0x02) through Effect_DrawRings." }
-BMagic_ReviveRun = { addr = 0x801EEC28, type = "func", source = "Runs the module mode handler, then every effect slot in magic076 (revive light, tests Raise Dead)." }
+BMagic_ReviveUpdate = { addr = 0x801EEC28, type = "func", source = "Runs the module mode handler, then every effect slot in magic076 (revive light, tests Raise Dead)." }
 BMagic_ReviveStart = { addr = 0x801EED48, type = "func", source = "Mode 0 start of magic076: clears the effects, notes whether the action is Raise Dead and spawns the light effect." }
 Effect_PreparePalette = { addr = 0x801EEF5C, type = "func", source = "Prepares the selected battler palette fade after the effect timer reaches zero in magic076." }
 Effect_BrightenPalette = { addr = 0x801EF00C, type = "func", source = "Raises the red, green and blue offsets of the palette fade entry the effect counter (byte 0x0A) names by one per frame and advances header.mode (byte 0x01) when the effect timer (byte 0x09) reaches zero in magic076." }
@@ -16,7 +16,7 @@ Effect_DarkenPalette = { addr = 0x801EF160, type = "func", source = "Lowers the 
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EF288, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic076." }
 BMagic_ActionIsNotRaiseDead = { addr = 0x801EF2E8, type = "func", source = "Whether the queued action is an ability other than Raise Dead (the spell or the skill) in magic076." }
 BMagic_DispatchEffectMode = { addr = 0x801EF330, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic076." }
-BMagic_RevivePillarRun = { addr = 0x801EF374, type = "func", source = "Runs the pillar's step handler and draws it once it has a flag and a step in magic076." }
+BMagic_RevivePillarUpdate = { addr = 0x801EF374, type = "func", source = "Runs the pillar's step handler and draws it once it has a flag and a step in magic076." }
 BMagic_RevivePillarPlace = { addr = 0x801EF3F4, type = "func", source = "After its delay puts the pillar above the effect battler and copies its variant in magic076." }
 BMagic_RevivePillarSpawnSparks = { addr = 0x801EF4A8, type = "func", source = "At count 16 spawns the variant's number of spark effects in magic076." }
 Effect_CountDownAndStep = { addr = 0x801EF5F0, type = "func", source = "Counts the effect counter (byte 0x0A) down and advances header.step (byte 0x02) at zero in magic076." }

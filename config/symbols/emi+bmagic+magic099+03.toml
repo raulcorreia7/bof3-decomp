@@ -18,22 +18,22 @@ Effect_BrightenPalette = { addr = 0x801EEFDC, type = "func", source = "Raises th
 BMagic_MyollnirEnd = { addr = 0x801EF0EC, type = "func", source = "Myollnir effect routine: end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EF16C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic099." }
 Effect_SetActorMatrixRolled = { addr = 0x801EF1B0, type = "func", source = "Sets the actor's GTE matrix like Effect_SetActorMatrix, rolled by 512 (an eighth of a turn) in magic099 (Myollnir)." }
-BMagic_MyollnirBoltRun = { addr = 0x801EF264, type = "func", source = "Myollnir effect routine: bolt run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_MyollnirBoltUpdate = { addr = 0x801EF264, type = "func", source = "Myollnir effect routine: bolt run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MyollnirBoltStart = { addr = 0x801EF2EC, type = "func", source = "Myollnir effect routine: bolt start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MyollnirGrowHold = { addr = 0x801EF374, type = "func", source = "Myollnir effect routine: grow hold. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_Wait = { addr = 0x801EF3E4, type = "func", source = "Raises the effect ticker (byte 0x0B) and counts the effect timer (byte 0x09) down; advances header.step (byte 0x02) at zero in magic099 (Myollnir)." }
-BMagic_MyollnirOrbRun = { addr = 0x801EF4C4, type = "func", source = "Myollnir effect routine: orb run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_MyollnirOrbUpdate = { addr = 0x801EF4C4, type = "func", source = "Myollnir effect routine: orb run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MyollnirOrbStart = { addr = 0x801EF554, type = "func", source = "Myollnir effect routine: orb start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MyollnirOrbWait = { addr = 0x801EF654, type = "func", source = "Steps the effect timer in magic099 (Myollnir)." }
 BMagic_MyollnirOrbCircle = { addr = 0x801EF6C4, type = "func", source = "Myollnir effect routine: orb circle. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MyollnirDrawBand = { addr = 0x801EF8F0, type = "func", source = "Myollnir effect routine: draw band. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_MyollnirRingRun = { addr = 0x801F0008, type = "func", source = "Myollnir effect routine: ring run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_MyollnirRingUpdate = { addr = 0x801F0008, type = "func", source = "Myollnir effect routine: ring run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MyollnirRingStart = { addr = 0x801F0090, type = "func", source = "Myollnir effect routine: ring start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MyollnirRingGrow = { addr = 0x801F01AC, type = "func", source = "Myollnir effect routine: ring grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MyollnirRingCircle = { addr = 0x801F0200, type = "func", source = "Myollnir effect routine: ring circle. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_DrawBolt = { addr = 0x801F043C, type = "func", source = "Draws the lightning bolt of the effect as LINE_G2 segments: each segment swings by the effect ticker, its length and brightness flicker at random, and it goes into the depth cell of the effect's position." }
 BMagic_MyollnirDrawFlash = { addr = 0x801F070C, type = "func", source = "Myollnir effect routine: draw flash. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0994, source = "Handlers of magic099 (Myollnir), run by header.mode (byte 0x01)." }
-g_BMagicMyollnirBoltStepHandlers = { addr = 0x801F09A0, source = "table BMagic_MyollnirBoltRun dispatches by its mode, step or sub-step index" }
-g_BMagicMyollnirOrbStepHandlers = { addr = 0x801F09B0, source = "table BMagic_MyollnirOrbRun dispatches by its mode, step or sub-step index" }
-g_BMagicMyollnirRingStepHandlers = { addr = 0x801F09C0, source = "table BMagic_MyollnirRingRun dispatches by its mode, step or sub-step index" }
+g_BMagicMyollnirBoltStepHandlers = { addr = 0x801F09A0, source = "table BMagic_MyollnirBoltUpdate dispatches by its mode, step or sub-step index" }
+g_BMagicMyollnirOrbStepHandlers = { addr = 0x801F09B0, source = "table BMagic_MyollnirOrbUpdate dispatches by its mode, step or sub-step index" }
+g_BMagicMyollnirRingStepHandlers = { addr = 0x801F09C0, source = "table BMagic_MyollnirRingUpdate dispatches by its mode, step or sub-step index" }
