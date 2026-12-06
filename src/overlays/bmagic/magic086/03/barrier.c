@@ -1,6 +1,10 @@
 /* magic086: one source file; the bytes show no boundary inside this image. */
 #include "magic086_03.h"
 
+static Callback s_BMagicBarrierDiscStepHandlers[];
+static Callback s_BMagicBarrierRingStepHandlers[];
+static Callback D_801F0384[];
+
 #include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
 /* func_801EEC94 */
@@ -92,12 +96,12 @@ static void BMagic_BarrierSparkDraw(void);
 
 /* func_801EF2BC */
 MATCH static void BMagic_BarrierDiscUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicBarrierDiscStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicBarrierDiscStepHandlers, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_ALIVE(BMagic_BarrierDiscDraw);
 }
 
 /* func_801EF334 */
-MATCH void BMagic_BarrierDiscGrow(void) {
+MATCH static void BMagic_BarrierDiscGrow(void) {
     SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->timer += 1;
     if (SELF(PartyMember)->arg.count == 0x10) {
@@ -106,7 +110,7 @@ MATCH void BMagic_BarrierDiscGrow(void) {
 }
 
 /* func_801EF3A0 */
-MATCH void BMagic_BarrierDiscWait(void) {
+MATCH static void BMagic_BarrierDiscWait(void) {
     PartyMember* active;
     PartyMember* work;
 
@@ -118,7 +122,7 @@ MATCH void BMagic_BarrierDiscWait(void) {
 }
 
 /* func_801EF3E0 */
-MATCH void BMagic_BarrierDiscEnd(void) {
+MATCH static void BMagic_BarrierDiscEnd(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -164,7 +168,7 @@ MATCH static void BMagic_BarrierDiscDraw(void) {
 
 /* func_801EF70C */
 MATCH static void BMagic_BarrierRingUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicBarrierRingStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicBarrierRingStepHandlers, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_ALIVE(BMagic_BarrierRingDraw);
 }
 
@@ -172,7 +176,7 @@ MATCH static void BMagic_BarrierRingUpdate(void) {
 #include "overlays/bmagic/shared/Effect_CountUpAndStep.inc.c"
 
 /* func_801EF7D4 */
-MATCH void BMagic_BarrierRingGrow(void) {
+MATCH static void BMagic_BarrierRingGrow(void) {
     u8 count;
 
     SELF(PartyMember)->timer += 1;
@@ -185,7 +189,7 @@ MATCH void BMagic_BarrierRingGrow(void) {
 }
 
 /* func_801EF850 */
-MATCH void BMagic_BarrierRingHold(void) {
+MATCH static void BMagic_BarrierRingHold(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(timer, 1, 22);
@@ -195,7 +199,7 @@ MATCH void BMagic_BarrierRingHold(void) {
 #include "overlays/bmagic/shared/Effect_CountDownTickerAndStep.inc.c"
 
 /* func_801EF8EC */
-MATCH void BMagic_BarrierRingShrink(void) {
+MATCH static void BMagic_BarrierRingShrink(void) {
     SELF(PartyMember)->arg.count -= 1;
     SELF(PartyMember)->timer -= 1;
     if (SELF(PartyMember)->arg.count == 0x10) {
@@ -205,7 +209,7 @@ MATCH void BMagic_BarrierRingShrink(void) {
 }
 
 /* func_801EF974 */
-MATCH void BMagic_BarrierRingEnd(void) {
+MATCH static void BMagic_BarrierRingEnd(void) {
     u8 count;
     u8 timer_next;
 
@@ -307,7 +311,7 @@ MATCH static void BMagic_BarrierSparkRun(void) {
 #include "overlays/bmagic/shared/Effect_NextStepOnLastTick.inc.c"
 
 /* func_801F0100 */
-MATCH void BMagic_BarrierSparkWait(void) {
+MATCH static void BMagic_BarrierSparkWait(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count - 1;
@@ -320,7 +324,7 @@ MATCH void BMagic_BarrierSparkWait(void) {
 }
 
 /* func_801F0154 */
-MATCH void BMagic_BarrierSparkFall(void) {
+MATCH static void BMagic_BarrierSparkFall(void) {
     s32 dz;
 
     dz                                  = SELF(PartyMember)->vars[2] + SELF(PartyMember)->vars[5];
@@ -355,6 +359,7 @@ MATCH static void BMagic_BarrierSparkDraw(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(LINE_G3));
 }
 
-Callback g_BMagicBarrierDiscStepHandlers[3] = {BMagic_BarrierDiscGrow, BMagic_BarrierDiscWait, BMagic_BarrierDiscEnd};
-Callback g_BMagicBarrierRingStepHandlers[6] = {Effect_CountUpAndStep, BMagic_BarrierRingGrow, BMagic_BarrierRingHold, Effect_CountDownTickerAndStep, BMagic_BarrierRingShrink, BMagic_BarrierRingEnd};
-Callback D_801F0384[3]                      = {Effect_NextStepOnLastTick, BMagic_BarrierSparkWait, BMagic_BarrierSparkFall};
+static Callback s_BMagicBarrierDiscStepHandlers[3] = {BMagic_BarrierDiscGrow, BMagic_BarrierDiscWait, BMagic_BarrierDiscEnd};
+static Callback s_BMagicBarrierRingStepHandlers[6] = {Effect_CountUpAndStep,         BMagic_BarrierRingGrow,   BMagic_BarrierRingHold,
+                                                      Effect_CountDownTickerAndStep, BMagic_BarrierRingShrink, BMagic_BarrierRingEnd};
+static Callback D_801F0384[3]                      = {Effect_NextStepOnLastTick, BMagic_BarrierSparkWait, BMagic_BarrierSparkFall};
