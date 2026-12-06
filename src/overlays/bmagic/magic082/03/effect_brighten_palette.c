@@ -99,7 +99,7 @@ static void BMagic_SteroidsRingDrawBand(void);
 static void BMagic_SteroidsRingDrawDisc(void);
 
 /* func_801EF5B0 */
-MATCH static void BMagic_SteroidsRingRun(void) {
+MATCH static void BMagic_SteroidsRingUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicSteroidsRingStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
@@ -262,5 +262,5 @@ MATCH static void func_801EFFE8(void) {
     }
 }
 
-Callback g_BMagicEffectModeHandlers[2]       = {BMagic_SteroidsRingRun, BMagic_DispatchEffectStepAt5};
+Callback g_BMagicEffectModeHandlers[2]       = {BMagic_SteroidsRingUpdate, BMagic_DispatchEffectStepAt5};
 Callback g_BMagicSteroidsRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};

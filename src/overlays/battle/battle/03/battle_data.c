@@ -443,7 +443,7 @@ u8 s_BattleFullPartyTargetWeights[6][3] = {
 Callback g_BattleEnemyModeHandlers[12] = {
     (Callback)Battle_EnemyModeInit,        (Callback)Battle_EnemyRunEntrance,   (Callback)Battle_EnemyRequestStance, (Callback)Battle_EnemyRunIdle,
     (Callback)Battle_EnemyModeStartAction, (Callback)Battle_EnemyRunStrike,     (Callback)Battle_EnemyRunHit,        (Callback)Battle_EnemyRunCast,
-    (Callback)Battle_EnemyRunAction,       (Callback)Battle_EnemyRunEscapeStep, (Callback)Battle_EnemyDoNothing,     (Callback)func_801E5288,
+    (Callback)Battle_EnemyUpdateAction,    (Callback)Battle_EnemyRunEscapeStep, (Callback)Battle_EnemyDoNothing,     (Callback)func_801E5288,
 };
 
 /* 0x801EB3E0 */

@@ -22,10 +22,10 @@ extern s32          D_801EFC50[];
 extern BattleEffect D_801EFC60[];
 #define BMAGIC_EFFECT_SLOTS     D_801EFC60
 #define BMAGIC_EFFECT_COUNT     64
-#define BMAGIC_EFFECT_SLOT_STEP BMagic_TempestGustRun
+#define BMAGIC_EFFECT_SLOT_STEP BMagic_TempestGustUpdate
 extern StepHandlers3 D_801EEC04;
 
-void BMagic_TempestFlashRun(void);
+void BMagic_TempestFlashUpdate(void);
 void Effect_ArmCounterNextStep(void);
 void Effect_CountUpAndStep(void);
 void Effect_StepWhileTickUnderTwo(void);

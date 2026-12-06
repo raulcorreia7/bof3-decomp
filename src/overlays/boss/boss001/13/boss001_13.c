@@ -237,7 +237,7 @@ u16 D_800C21AC[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 u16 D_800C21B4[4] = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
 
 Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript, Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle,       Battle_EnemyModeStartAction, Battle_EnemyRunStrike,
-                                   Boss_RunStep,         Battle_EnemyRunCast,   Battle_EnemyRunAction,     Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Boss_RunStep_800C1980};
+                                   Boss_RunStep,         Battle_EnemyRunCast,   Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Boss_RunStep_800C1980};
 
 Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyRunDamage, Battle_EnemyEnterStep1, Battle_EnemyRunRecoil, Boss_EndDefeat2, Battle_EnemyRunHPChange};
 
@@ -245,7 +245,7 @@ Callback D_800C2204[3] = {func_800C19C4, func_800C1A08, Boss_StepScriptAnimation
 Callback D_800C2210[3] = {Boss_DoNothing, Boss_DoNothing_800C1B30, Boss_DoNothing_800C1B38};
 
 Callback D_800C221C[12] = {Boss_InitEnemyScript2, Battle_EnemyDoNothing, Battle_EnemyRequestStance, Battle_EnemyRunIdle,       Battle_EnemyModeStartAction, Battle_EnemyRunStrike,
-                           Boss_RunStep2,         Battle_EnemyRunCast,   Battle_EnemyRunAction,     Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Boss_RunStep3};
+                           Boss_RunStep2,         Battle_EnemyRunCast,   Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Boss_RunStep3};
 
 Callback g_BossStep2Handlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyRunDamage, Battle_EnemyEnterStep1, Battle_EnemyRunRecoil, Boss_EndDefeat, Battle_EnemyRunHPChange};
 

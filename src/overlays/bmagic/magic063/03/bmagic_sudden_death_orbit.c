@@ -2,7 +2,7 @@
 #include "magic063_03.h"
 
 /* func_801EFD7C */
-MATCH static void BMagic_SuddenDeathOrbitRun(void) {
+MATCH static void BMagic_SuddenDeathOrbitUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicSuddenDeathOrbitStepHandlers, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();

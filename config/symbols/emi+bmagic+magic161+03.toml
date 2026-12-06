@@ -8,12 +8,12 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicTimedBlowCopyStepHandlers = { addr = 0x801EEC10, source = "table of BMagic_TimedBlowCopyRun: the routine its step byte selects" }
+g_BMagicTimedBlowCopyStepHandlers = { addr = 0x801EEC10, source = "table of BMagic_TimedBlowCopyUpdate: the routine its step byte selects" }
 BMagic_DispatchMode = { addr = 0x801EEC24, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic161 (Timed Blow)." }
 BMagic_TimedBlowStart = { addr = 0x801EEC84, type = "func", source = "TimedBlow effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TimedBlowWait = { addr = 0x801EEE9C, type = "func", source = "TimedBlow effect routine: wait. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartPlaying = { addr = 0x801EEF08, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic161 (Timed Blow)." }
-BMagic_TimedBlowCopyRun = { addr = 0x801EEF80, type = "func", source = "TimedBlow effect routine: copy run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_TimedBlowCopyUpdate = { addr = 0x801EEF80, type = "func", source = "TimedBlow effect routine: copy run. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SetDuration = { addr = 0x801EF024, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic161 (Timed Blow)." }
 BMagic_TimedBlowCopyStrike = { addr = 0x801EF06C, type = "func", source = "TimedBlow effect routine: copy strike. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TimedBlowCopyFlash = { addr = 0x801EF0E8, type = "func", source = "TimedBlow effect routine: copy flash. Role read from the body, with the port's routine at the same address as evidence." }

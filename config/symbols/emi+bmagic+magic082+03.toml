@@ -20,7 +20,7 @@ Effect_StartOnZeroTick = { addr = 0x801EF354, type = "func", source = "When the 
 BMagic_SteroidsPickVariant = { addr = 0x801EF3A0, type = "func", source = "Steroids effect routine: picks the effect variant. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SetActorMatrix = { addr = 0x801EF4BC, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic082 (Steroids, Magic Belt, Protect…)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF56C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic082." }
-BMagic_SteroidsRingRun = { addr = 0x801EF5B0, type = "func", source = "Runs the ring's step handler, then draws its band and disc in the actor matrix in magic082 (Steroids)." }
+BMagic_SteroidsRingUpdate = { addr = 0x801EF5B0, type = "func", source = "Runs the ring's step handler, then draws its band and disc in the actor matrix in magic082 (Steroids)." }
 Effect_CountUpAndStep = { addr = 0x801EF630, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic082 (Steroids, Magic Belt, Protect…)." }
 Effect_StepWhileTickUnderThree = { addr = 0x801EF680, type = "func", source = "Advances header.step (byte 0x02) while the ticker (byte 0x0B) of g_BattleEffectBattler is under 3 in magic082 (Steroids, Magic Belt, Protect…)." }
 Effect_TickOnTimerZero = { addr = 0x801EF6C4, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic082 (Steroids, Magic Belt, Protect…)." }
@@ -34,4 +34,4 @@ BMagic_SteroidsSpikeOrbit = { addr = 0x801F0260, type = "func", source = "Steroi
 BMagic_SteroidsSpikeDraw = { addr = 0x801F03E0, type = "func", source = "Steroids effect routine: spike draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SteroidsSpikeDrawGlow = { addr = 0x801F0A84, type = "func", source = "same body as emi/bmagic/magic083/03@0x801F0BA8 BMagic_SetXFixed" }
 g_BMagicEffectModeHandlers = { addr = 0x801F0D14, source = "Handlers of magic082 (Steroids, Magic Belt, Protect…), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
-g_BMagicSteroidsRingStepHandlers = { addr = 0x801F0D1C, source = "Handlers that BMagic_SteroidsRingRun runs by the step byte (header.step) in magic082." }
+g_BMagicSteroidsRingStepHandlers = { addr = 0x801F0D1C, source = "Handlers that BMagic_SteroidsRingUpdate runs by the step byte (header.step) in magic082." }
