@@ -171,8 +171,7 @@ MATCH static void BMagic_BonebreakMoteLaunch(void) {
         phase                  = RANDOM_MASK(0x7);
         D_1F800004             = phase << 9;
         SELF(PartyMember)->pos.x.fixed += (rsin(phase << 9) * *radius_cell) >> 3;
-        FAKE_ORDER_FENCE(); /* FAKE: keeps the angle load after the x update, as retail does. */
-        SELF(PartyMember)->pos.y.fixed += (rcos(D_1F800004) * *radius_cell) >> 3;
+        SELF(PartyMember)->pos.y.fixed += (rcos(g_ScratchPad.cells.halves[2]) * *radius_cell) >> 3;
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->timer     = 16;
         SELF(PartyMember)->header.step += 1;

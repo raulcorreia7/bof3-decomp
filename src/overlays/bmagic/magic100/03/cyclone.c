@@ -180,10 +180,9 @@ MATCH static void BMagic_CycloneFunnelRise(void) {
         angle = position_task->vars[5] - ANGLE_45;
     }
     position_task->vars[5] = angle & ANGLE_MASK;
-    FAKE_ORDER_FENCE(); /* FAKE: keeps the timer load after the angle store. */
-    timer_task        = SELF(PartyMember);
-    timer             = timer_task->timer - 1;
-    timer_task->timer = timer;
+    timer_task             = (PartyMember*)SPAD(0u)->self;
+    timer                  = timer_task->timer - 1;
+    timer_task->timer      = timer;
     if (timer == 0) {
         battler = g_BattleEffectBattler;
         battler->param.timer -= 1;
