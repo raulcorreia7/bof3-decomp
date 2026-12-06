@@ -39,4 +39,10 @@ void Scene_RunInn(void);
 /* func_801A83DC */
 void Scene_RunGeneFound(void);
 
+/* step values of g_SceneStepHandlers: one per handler. */
+typedef enum SceneStep {
+    SCENE_STEP_RESET_EVENT_STATE = 0,
+    SCENE_STEP_UPDATE_EVENT      = 1,
+} SceneStep;
+
 #endif

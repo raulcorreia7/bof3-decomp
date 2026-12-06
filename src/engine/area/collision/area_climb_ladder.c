@@ -13,14 +13,14 @@ MATCH void Area_ClimbMountApproachBeginStep(void) {
     if ((SELF(Actor)->vars[2] == 0) && ((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0) {
         Area_ScrollUpdateWalk();
     }
-    SELF(Actor)->vars[0] = 1;
+    SELF(Actor)->vars[0] = AREA_CLIMB_MOUNT_STEP_APPROACH;
 }
 
 /* func_801B3388 */
 /* Mount phase 1: runs the approach and moves to phase 2 when it ends. */
 MATCH void Area_ClimbMountApproachStep(void) {
     if (Area_ClimbMountApproach() & BYTE_MASK) {
-        SELF(Actor)->vars[0] = 2;
+        SELF(Actor)->vars[0] = AREA_CLIMB_MOUNT_STEP_TURN;
     }
 }
 
@@ -28,7 +28,7 @@ MATCH void Area_ClimbMountApproachStep(void) {
 /* Mount phase 2: runs the turn and moves to phase 3 when it ends. */
 MATCH void Area_ClimbMountTurnStep(void) {
     if (Area_ClimbMountTurn() & BYTE_MASK) {
-        SELF(Actor)->vars[0] = 3;
+        SELF(Actor)->vars[0] = AREA_CLIMB_MOUNT_STEP_TURN_WAIT;
     }
 }
 
@@ -36,7 +36,7 @@ MATCH void Area_ClimbMountTurnStep(void) {
 /* Mount phase 3: waits out the turn animation and moves to phase 4. */
 MATCH void Area_ClimbMountTurnWaitStep(void) {
     if (Area_ClimbMountTurnWait() & BYTE_MASK) {
-        SELF(Actor)->vars[0] = 4;
+        SELF(Actor)->vars[0] = AREA_CLIMB_MOUNT_STEP_LOWER;
     }
 }
 
@@ -45,7 +45,7 @@ MATCH void Area_ClimbMountTurnWaitStep(void) {
 MATCH void Area_ClimbMountLowerStep(void) {
     if (Area_ClimbMountLower() & BYTE_MASK) {
         SELF(Actor)->header.step = 2;
-        SELF(Actor)->vars[0]     = 0;
+        SELF(Actor)->vars[0]     = AREA_CLIMB_MOUNT_STEP_APPROACH_BEGIN;
     }
 }
 
@@ -75,14 +75,14 @@ MATCH void Area_ClimbDismount(void) {
 /* Dismount phase 0: begins the dismount and moves to phase 1. */
 MATCH void Area_ClimbDismountBeginStep(void) {
     Area_ClimbDismountBegin();
-    SELF(Actor)->vars[0] = 1;
+    SELF(Actor)->vars[0] = AREA_CLIMB_DISMOUNT_STEP_RISE;
 }
 
 /* func_801B35B0 */
 /* Dismount phase 1: runs the rise and moves to phase 2 when it ends. */
 MATCH void Area_ClimbDismountRiseStep(void) {
     if (Area_ClimbDismountRise() & BYTE_MASK) {
-        SELF(Actor)->vars[0] = 2;
+        SELF(Actor)->vars[0] = AREA_CLIMB_DISMOUNT_STEP_EXIT_BEGIN;
     }
 }
 
@@ -93,7 +93,7 @@ MATCH void Area_ClimbDismountExitBeginStep(void) {
         if ((SELF(Actor)->vars[2] == 0) && ((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0) {
             Area_ScrollUpdateWalk();
         }
-        SELF(Actor)->vars[0] = 3;
+        SELF(Actor)->vars[0] = AREA_CLIMB_DISMOUNT_STEP_EXIT;
     }
 }
 
