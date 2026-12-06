@@ -10,10 +10,10 @@ MATCH void Actor_TossRun(void) {
 /* func_8019ADE8 */
 /* Puts the actor on the position of its source actor, faces it like the leader, starts its route move and launches it. */
 MATCH void Actor_TossStart(void) {
-    Actor*           actor;
-    Actor*           work2;
-    s32              z;
-    ScriptState      request;
+    Actor*      actor;
+    Actor*      work2;
+    s32         z;
+    ScriptState request;
 
     SELF(Actor)->direction = g_Game.members[0].facing & 0x7;
     Area_SceneSelectRecord(0x18);
