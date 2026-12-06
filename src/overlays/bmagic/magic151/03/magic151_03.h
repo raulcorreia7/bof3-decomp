@@ -39,7 +39,8 @@ extern StepHandlers5 g_BMagicAccessionMergeStepHandlers;
 
 /* D_801EEC38 */
 extern StepHandlers6 g_BMagicAccessionSequenceStepHandlers;
-void                 func_800A68A4(void);
+/* func_800A68A4 */
+void                 Battle_EnterDragonForm(void);
 void                 func_801DE190(u8 slot);
 void                 func_801DE1B0(u8 slot);
 /* func_801F14D0 */

@@ -13,7 +13,7 @@ static void BMagic_AccessionDrawRay(u8 azimuth, u8 polar);
 MATCH static void BMagic_AccessionInit(void) {
     u8* text;
 
-    func_800A68A4();
+    Battle_EnterDragonForm();
     g_BattleMessageState = 1;
     text                 = UI_MessageGetText(g_DragonFormMessageIds[g_Battle.dragon_form]);
     SYS_CopyString(D_80149298, text, 8);

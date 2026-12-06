@@ -284,6 +284,7 @@ Battle_GeneEditConfirmPrompt = { addr = 0x800A632C, type = "func", source = "tog
 Battle_GeneEditCopyRow = { addr = 0x800A6488, type = "func", source = "copies the picked left row into the right list slot" }
 Battle_GeneEditLeftListPick = { addr = 0x800A65BC, type = "func", source = "picks a left list row with message 0x60" }
 Battle_GeneEditClose = { addr = 0x800A6870, type = "func", source = "sets panel mode 4 and returns the ui to step 3" }
+Battle_EnterDragonForm = { addr = 0x800A68A4, type = "func", source = "Turns the active battler into the dragon form its genes pick: clears its ability effects, sets the dragon form flags and stats, and records the form." }
 Battle_PickGeneFormRow = { addr = 0x800A6C2C, type = "func", source = "Picks the dragon form row whose three gene slots are all free." }
 Battle_CheckGeneSlotFree = { addr = 0x800A6CF8, type = "func", source = "Reports a slot as free while its gene is the 0xFF wildcard or already queued." }
 Battle_PickFusionFormation = { addr = 0x800A6D84, type = "func", source = "When a fusion gene is queued with three living members, returns the formation pick." }

@@ -1106,7 +1106,8 @@ MATCH static void Battle_GeneEditClose(void) {
     g_Battle.ui_mode         = 2;
 }
 
-MATCH void func_800A68A4(void) {
+/* func_800A68A4 */
+MATCH void Battle_EnterDragonForm(void) {
     volatile u8* battler;
     u8           i;
     u8           slot;
