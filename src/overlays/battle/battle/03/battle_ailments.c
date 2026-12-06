@@ -59,28 +59,28 @@ MATCH void Battle_StartAilmentActor(void) {
     s32 index;
     u8  slot;
 
-    SELF(PartyMember)->param.tick = 0;
-    slot                          = Battle_NextAilment();
-    index                         = slot & BYTE_MASK;
+    SELF(PartyMember)->param.timer = 0;
+    slot                           = Battle_NextAilment();
+    index                          = slot & BYTE_MASK;
     if ((index != GAME_NONE) && (s_BattleBattlerStepIds[index] != 0xFF)) {
-        SELF(PartyMember)->param.tick = slot;
-        SELF(PartyMember)->unk_29     = 2;
-        SELF(PartyMember)->unk_25     = 5;
-        SELF(PartyMember)->unk_26     = 0xF0;
-        SELF(PartyMember)->unk_24     = 0x80;
-        SELF(PartyMember)->unk_27     = 0xFF;
-        SELF(PartyMember)->unk_28     = 0;
-        member                        = SELF(PartyMember);
-        member->unk_2B                = 0;
-        next                          = SELF(PartyMember);
-        member->unk_2C.value          = 1;
-        next->unk_48                  = 0;
-        member                        = SELF(PartyMember);
-        member->scale.y               = 0x10000;
-        member->scale.x               = 0x10000;
-        member->vars[3]               = 0x666;
-        member->vars[0]               = 0;
-        member->timer                 = 60;
+        SELF(PartyMember)->param.timer = slot;
+        SELF(PartyMember)->unk_29      = 2;
+        SELF(PartyMember)->unk_25      = 5;
+        SELF(PartyMember)->unk_26      = 0xF0;
+        SELF(PartyMember)->unk_24      = 0x80;
+        SELF(PartyMember)->unk_27      = 0xFF;
+        SELF(PartyMember)->unk_28      = 0;
+        member                         = SELF(PartyMember);
+        member->unk_2B                 = 0;
+        next                           = SELF(PartyMember);
+        member->unk_2C.value           = 1;
+        next->unk_48                   = 0;
+        member                         = SELF(PartyMember);
+        member->scale.y                = 0x10000;
+        member->scale.x                = 0x10000;
+        member->vars[3]                = 0x666;
+        member->vars[0]                = 0;
+        member->timer                  = 60;
         Battle_PlaceAilmentActor();
         Script_Select(s_BattleBattlerStepIds[index]);
         member              = SELF(PartyMember);
@@ -115,9 +115,9 @@ MATCH void Battle_RunAilmentActor(void) {
         }
         SELF(PartyMember)->unk_27 = 0xFF;
         SELF(PartyMember)->timer  = 60;
-        if (SELF(PartyMember)->param.tick != id) {
+        if (SELF(PartyMember)->param.timer != id) {
             Script_Select(s_BattleBattlerStepIds[id]);
-            SELF(PartyMember)->param.tick = id;
+            SELF(PartyMember)->param.timer = id;
         }
     } else {
         SELF(PartyMember)->timer -= 1;

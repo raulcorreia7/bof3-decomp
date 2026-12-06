@@ -138,7 +138,7 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
             break;
         }
         case ACTOR_SCRIPT_MOTION_SET_SCENARIO_STATE:
-            g_ScenarioState.state_04 = *(table + state->cursor + 1);
+            g_ScenarioState.step = *(table + state->cursor + 1);
             /* Retail shares the +1 cursor advance with case 0xF8. */
             goto advance_one;
         case ACTOR_SCRIPT_MOTION_WALK_TO: {

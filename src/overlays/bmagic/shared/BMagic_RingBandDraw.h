@@ -4,7 +4,7 @@
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 4;                                                                                                                              \
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->arg.count * 3;                                                                                                                              \
     g_ScratchPad.cells.halves[3] = (SELF(PartyMember)->timer + 16) * 4;                                                                                                                           \
-    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->param.tick & 0xF) << 8;                                                                                                                    \
+    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->param.timer & 0xF) << 8;                                                                                                                   \
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);                                                                                                              \
     g_ScratchPadVectors[1].vy    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);                                                                                                              \
     g_ScratchPadVectors[1].vz    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]) - g_ScratchPad.cells.halves[3];                                                    \
@@ -12,7 +12,7 @@
     g_ScratchPadVectors[3].vy    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[2]);                                                                                                              \
     g_ScratchPadVectors[3].vz    = 0;                                                                                                                                                             \
     for (i = 1; i <= 32; i++) {                                                                                                                                                                   \
-        phase                        = SELF(PartyMember)->param.tick;                                                                                                                             \
+        phase                        = SELF(PartyMember)->param.timer;                                                                                                                            \
         g_ScratchPad.cells.halves[4] = ((i + phase) & 0xF) << 8;                                                                                                                                  \
         g_ScratchPadVectors[0].vx    = g_ScratchPadVectors[1].vx;                                                                                                                                 \
         g_ScratchPadVectors[0].vy    = g_ScratchPadVectors[1].vy;                                                                                                                                 \
@@ -36,9 +36,9 @@
         SetSemiTrans(prim, 1);                                                                                                                                                                    \
         setTPage(prim, TPAGE_DEPTH_4BIT, (ABR), 832, 256);                                                                                                                                        \
         setClut(prim, 0, 506);                                                                                                                                                                    \
-        setUV4(prim, i * 4, SELF(PartyMember)->param.tick * 4 + 32, i * 4 + 4, SELF(PartyMember)->param.tick * 4 + 32, i * 4, SELF(PartyMember)->param.tick * 4 + 48, i * 4 + 4,                  \
-               SELF(PartyMember)->param.tick * 4 + 48);                                                                                                                                           \
-        g_ScratchPad.cells.halves[5] = 104 - SELF(PartyMember)->param.tick * 3;                                                                                                                   \
+        setUV4(prim, i * 4, SELF(PartyMember)->param.timer * 4 + 32, i * 4 + 4, SELF(PartyMember)->param.timer * 4 + 32, i * 4, SELF(PartyMember)->param.timer * 4 + 48, i * 4 + 4,               \
+               SELF(PartyMember)->param.timer * 4 + 48);                                                                                                                                          \
+        g_ScratchPad.cells.halves[5] = 104 - SELF(PartyMember)->param.timer * 3;                                                                                                                  \
         setRGB0(prim, 1, 1, 1);                                                                                                                                                                   \
         setRGB1(prim, 1, 1, 1);                                                                                                                                                                   \
         setRGB2(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);                                                                                  \

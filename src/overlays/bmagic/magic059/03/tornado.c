@@ -32,41 +32,41 @@ MATCH void BMagic_TornadoStart(void) {
         BMAGIC_EFFECT_SLOTS[i].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[i].header.step  = 0;
     }
-    SELF(PartyMember)->param.tick      = 0;
+    SELF(PartyMember)->param.timer     = 0;
     slot                               = Battle_AllocEffect(1, 0x40) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
-    SELF(PartyMember)->param.tick++;
+    SELF(PartyMember)->param.timer++;
 
     for (i = 0; i < 8; i++) {
         slot                                   = BMagic_AllocEffect() & BYTE_MASK;
         BMAGIC_EFFECT_SLOTS[slot].target.party = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = i << 3;
-        BMAGIC_EFFECT_SLOTS[slot].param.tick   = 3;
+        BMAGIC_EFFECT_SLOTS[slot].param.timer  = 3;
         BMAGIC_EFFECT_SLOTS[slot].vars[0]      = 0x80;
         BMAGIC_EFFECT_SLOTS[slot].vars[2]      = 0x800000;
-        SELF(PartyMember)->param.tick++;
+        SELF(PartyMember)->param.timer++;
     }
     for (i = 0; i < 8; i++) {
         slot                                   = BMagic_AllocEffect() & BYTE_MASK;
         BMAGIC_EFFECT_SLOTS[slot].target.party = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 8 + 2;
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-        BMAGIC_EFFECT_SLOTS[slot].param.tick   = 2;
+        BMAGIC_EFFECT_SLOTS[slot].param.timer  = 2;
         BMAGIC_EFFECT_SLOTS[slot].vars[0]      = 0xC0;
         BMAGIC_EFFECT_SLOTS[slot].vars[2]      = 0x400000;
-        SELF(PartyMember)->param.tick++;
+        SELF(PartyMember)->param.timer++;
     }
     for (i = 0; i < 8; i++) {
         slot                                   = BMagic_AllocEffect() & BYTE_MASK;
         BMAGIC_EFFECT_SLOTS[slot].target.party = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 8 + 4;
-        BMAGIC_EFFECT_SLOTS[slot].param.tick   = 1;
+        BMAGIC_EFFECT_SLOTS[slot].param.timer  = 1;
         BMAGIC_EFFECT_SLOTS[slot].vars[0]      = 0x100;
         BMAGIC_EFFECT_SLOTS[slot].vars[2]      = 0;
-        SELF(PartyMember)->param.tick++;
+        SELF(PartyMember)->param.timer++;
     }
 
     i            = 0;
@@ -107,7 +107,7 @@ MATCH static void func_801EF118(void) {
     *cell                          = angle << 4;
     SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->vars[3] + (rsin((s16)(angle << 4)) << 6);
     SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->vars[4] + (rcos(*cell) << 6);
-    if (SELF(PartyMember)->param.tick == 0) {
+    if (SELF(PartyMember)->param.timer == 0) {
         func_800A9820(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();
@@ -349,7 +349,7 @@ MATCH static void func_801F012C(void) {
     count       = work->timer - 1;
     work->timer = count;
     if (count == 0) {
-        BATTLE_ACTIVE_WORK->param.tick--;
+        BATTLE_ACTIVE_WORK->param.timer--;
         Actor_Clear();
     }
 }
@@ -371,7 +371,7 @@ MATCH static void BMagic_TornadoMoteDraw(void) {
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
     prim->clut  = GetClut(0, 506);
     setUVWH(prim, 0, 0, 31, 32);
-    g_ScratchPad.cells.halves[6] = SELF(PartyMember)->timer * SELF(PartyMember)->param.tick;
+    g_ScratchPad.cells.halves[6] = SELF(PartyMember)->timer * SELF(PartyMember)->param.timer;
     setRGB0(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6]);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_FT4));
 }

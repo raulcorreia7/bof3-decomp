@@ -83,7 +83,7 @@ MATCH static void BMagic_SuddenDeathOrbitFade(void) {
     g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin((s16)g_BMagicOrbit->angle) << 5);
     g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos((s16)g_BMagicOrbit->angle) << 5);
     if (--g_BMagicOrbit->unk_09 == 0) {
-        g_BattleEffectBattler->param.tick--;
+        g_BattleEffectBattler->param.timer--;
         func_801F03B0();
     }
 }

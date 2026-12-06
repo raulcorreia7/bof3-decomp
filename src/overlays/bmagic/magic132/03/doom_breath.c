@@ -27,8 +27,8 @@ MATCH static void BMagic_DoomBreathStart(void) {
     GFX_PaletteFreeFadeTarget(*selected);
     SELF(PartyMember)->timer = GFX_PaletteAllocFade(*selected, 0, 0, 0, 1);
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -60,7 +60,7 @@ MATCH static void BMagic_DoomBreathFade(void) {
 
 /* func_801EF0A4 */
 MATCH static void BMagic_DoomBreathEnd(void) {
-    if (SELF(PartyMember)->param.tick == 0xFF) {
+    if (SELF(PartyMember)->param.timer == 0xFF) {
         g_BattleActiveActor->unk_29 = 4;
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
@@ -109,11 +109,11 @@ MATCH static void BMagic_DoomBreathOrbLaunch(void) {
         SELF(PartyMember)->vars[1]     = 0;
         SELF(PartyMember)->pos.z.fixed = z;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->param.tick = 0x1A;
-        SELF(PartyMember)->arg.count  = 0x2C;
-        SELF(PartyMember)->timer      = 0;
-        SELF(PartyMember)->vars[4]    = 0;
-        SELF(PartyMember)->vars[5]    = 0x80;
+        SELF(PartyMember)->param.timer = 0x1A;
+        SELF(PartyMember)->arg.count   = 0x2C;
+        SELF(PartyMember)->timer       = 0;
+        SELF(PartyMember)->vars[4]     = 0;
+        SELF(PartyMember)->vars[5]     = 0x80;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -136,9 +136,9 @@ MATCH static void func_801EF324(void) {
 MATCH static void BMagic_DoomBreathOrbGrow(void) {
     s32 phase;
 
-    SELF(PartyMember)->param.tick = (SELF(PartyMember)->param.tick - 1) & 0x3F;
-    phase                         = SELF(PartyMember)->vars[4] + 2;
-    SELF(PartyMember)->vars[4]    = phase;
+    SELF(PartyMember)->param.timer = (SELF(PartyMember)->param.timer - 1) & 0x3F;
+    phase                          = SELF(PartyMember)->vars[4] + 2;
+    SELF(PartyMember)->vars[4]     = phase;
     if (phase == 0x80) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -146,7 +146,7 @@ MATCH static void BMagic_DoomBreathOrbGrow(void) {
 
 /* func_801EF3E0 */
 MATCH static void BMagic_DoomBreathOrbShrink(void) {
-    SELF(PartyMember)->param.tick = (SELF(PartyMember)->param.tick - 1) & 0x3F;
+    SELF(PartyMember)->param.timer = (SELF(PartyMember)->param.timer - 1) & 0x3F;
     SELF(PartyMember)->vars[4] -= 2;
     SELF(PartyMember)->vars[5] -= 2;
     if (SELF(PartyMember)->vars[4] == 0x20) {
@@ -159,7 +159,7 @@ MATCH static void BMagic_DoomBreathOrbEnd(void) {
     SELF(PartyMember)->vars[4] -= 1;
     SELF(PartyMember)->vars[5] -= 2;
     if (SELF(PartyMember)->vars[4] == 0) {
-        BATTLE_ACTIVE_WORK->param.tick = 0xFF;
+        BATTLE_ACTIVE_WORK->param.timer = 0xFF;
         Effect_Reset();
     }
 }
@@ -202,7 +202,7 @@ MATCH static void BMagic_DoomBreathOrbDrawStream(void) {
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[5];
-    g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.tick & 0x3F) << 7;
+    g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.timer & 0x3F) << 7;
     if (SELF(PartyMember)->header.step == 4) {
         g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->vars[4] / 2) << 3;
     } else {
@@ -217,7 +217,7 @@ MATCH static void BMagic_DoomBreathOrbDrawStream(void) {
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy;
         g_ScratchPadVectors[0].vz = g_ScratchPadVectors[2].vz;
         setVector(&g_ScratchPadVectors[1], 0xE00, g_ScratchPadVectors[2].vy, g_ScratchPadVectors[2].vz);
-        g_ScratchPad.cells.halves[1] = ((SELF(PartyMember)->param.tick + i) & 0x3F) << 7;
+        g_ScratchPad.cells.halves[1] = ((SELF(PartyMember)->param.timer + i) & 0x3F) << 7;
         setVector(&g_ScratchPadVectors[2], 0, i << 6, FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]));
         setVector(&g_ScratchPadVectors[3], 0xE00, g_ScratchPadVectors[2].vy, g_ScratchPadVectors[2].vz);
         setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
@@ -251,7 +251,7 @@ MATCH static void BMagic_DoomBreathOrbDrawGlow(void) {
         g_ScratchPad.cells.halves[2] = 0x80;
     }
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[5];
-    phase                        = SELF(PartyMember)->param.tick & 0x3F;
+    phase                        = SELF(PartyMember)->param.timer & 0x3F;
     g_ScratchPadVectors[2].vx    = 0;
     g_ScratchPadVectors[2].vy    = -0x80;
     g_ScratchPad.cells.halves[1] = phase << 7;
@@ -266,7 +266,7 @@ MATCH static void BMagic_DoomBreathOrbDrawGlow(void) {
         g_ScratchPadVectors[1].vx    = 0xC00;
         g_ScratchPadVectors[1].vy    = g_ScratchPadVectors[2].vy;
         g_ScratchPadVectors[1].vz    = g_ScratchPadVectors[2].vz;
-        g_ScratchPad.cells.halves[1] = ((SELF(PartyMember)->param.tick + i) & 0x3F) << 7;
+        g_ScratchPad.cells.halves[1] = ((SELF(PartyMember)->param.timer + i) & 0x3F) << 7;
         setVector(&g_ScratchPadVectors[2], 0, (i - 1) << 6, FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]));
         g_ScratchPadVectors[3].vx = 0xC00;
         g_ScratchPadVectors[3].vy = g_ScratchPadVectors[2].vy;

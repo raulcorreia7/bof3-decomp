@@ -90,8 +90,8 @@ MATCH static void Battle_GeneIconPlace(void) {
     u8                    index;
 
     work                 = SELF(PartyMember);
-    first                = work->param.tick;
-    second               = work->param.tick;
+    first                = work->param.timer;
+    second               = work->param.timer;
     remainder            = (u8)first % 6;
     work->screen_x.value = g_UIPanelTasks[21].pos.vx + (remainder * 0x1E + 0x13);
     work->screen_y.value = (second / 3 * 0x10 & 0x1FE0) + (0x30 + g_UIPanelTasks[21].pos.vy);
@@ -99,7 +99,7 @@ MATCH static void Battle_GeneIconPlace(void) {
     if (g_Battle.gene_count != 0) {
         do {
             ptr = SELF(PartyMember);
-            if (g_Battle.genes[index] == ptr->param.tick) {
+            if (g_Battle.genes[index] == ptr->param.timer) {
                 ptr->header.step += 1;
             }
             index++;
@@ -117,7 +117,7 @@ MATCH static void Battle_GeneIconFindSlot(void) {
     i = 0;
     if (g_Battle.gene_count != 0) {
         work  = SELF(PartyMember);
-        count = work->param.tick;
+        count = work->param.timer;
         base  = (u16*)(&g_UIPanelTasks[21].pos.vx);
         do {
             if (g_Battle.genes[i] == count) {

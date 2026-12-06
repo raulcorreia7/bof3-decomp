@@ -11,7 +11,7 @@ MATCH void func_801EFF24(void) {
 
     task       = SELF(PartyMember);
     angle_cell = &D_1F800004;
-    direction  = task->param.tick;
+    direction  = task->param.timer;
     task->vars[0] += 2;
     *angle_cell                    = direction << 9;
     velocity                       = rsin((s16)(direction << 9)) * SELF(PartyMember)->vars[0];
@@ -29,7 +29,7 @@ MATCH void func_801F0018(void) {
     u8   count;
 
     angle_cell = &D_1F800004;
-    phase      = SELF(PartyMember)->param.tick;
+    phase      = SELF(PartyMember)->param.timer;
     SELF(PartyMember)->vars[0] += 1;
     *angle_cell                    = phase << 9;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(phase << 9)) * SELF(PartyMember)->vars[0];

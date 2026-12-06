@@ -3,8 +3,8 @@
 MATCH void Effect_CountDownTickerAndStep(void) {
     u8 timer;
 
-    timer                         = SELF(PartyMember)->param.tick - 1;
-    SELF(PartyMember)->param.tick = timer;
+    timer                          = SELF(PartyMember)->param.timer - 1;
+    SELF(PartyMember)->param.timer = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }

@@ -30,8 +30,8 @@ extern u8 D_801F5CDF[];
     if (g_Game.members[0].chr.character_id == 6) {                       \
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING; \
         Game_SetScriptActive();                                          \
-        g_ScenarioState.state_04 = 4;                                    \
-        g_ScenarioState.step     = (step_next);                          \
+        g_ScenarioState.step     = 4;                                    \
+        g_ScenarioState.sub_step = (step_next);                          \
     } else {                                                             \
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING; \
     }

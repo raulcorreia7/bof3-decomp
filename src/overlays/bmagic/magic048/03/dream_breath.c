@@ -9,8 +9,8 @@ MATCH static void BMagic_DreamBreathStart(void) {
     u32          slot;
     u8           i;
 
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
     SELF(PartyMember)->arg.count = 10;
     SELF(PartyMember)->header.mode += 1;
@@ -19,11 +19,11 @@ MATCH static void BMagic_DreamBreathStart(void) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 30) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
-        g_BattleEffects[slot].param.tick   = i;
+        g_BattleEffects[slot].param.timer  = i;
         g_BattleEffects[slot].arg.count    = ((i ^ 0xF) - 3) * 8;
         g_BattleEffects[slot].target.party = work;
         g_BattleEffects[slot].facing       = SELF(PartyMember)->facing;
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
         i++;
     } while (i < 12);
 }
@@ -104,7 +104,7 @@ MATCH void func_801EF158(void) {
     count                        = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer     = count;
     if (!(count & BYTE_MASK)) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }

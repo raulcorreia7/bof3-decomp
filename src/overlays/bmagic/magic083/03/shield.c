@@ -20,7 +20,7 @@ MATCH static void func_801EED04(void) {
     count = 0;
     BMAGIC_CLEAR_EFFECTS(i);
     SELF(PartyMember)->pick.variant = BMagic_ShieldVariant();
-    SELF(PartyMember)->param.tick   = 0;
+    SELF(PartyMember)->param.timer  = 0;
     SELF(PartyMember)->header.mode++;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
@@ -32,12 +32,12 @@ MATCH static void func_801EED04(void) {
                 g_BattleEffects[slot].sub.battler  = i;
                 g_BattleEffects[slot].target.party = owner;
                 g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
-                g_BattleEffects[slot].param.tick   = count;
+                g_BattleEffects[slot].param.timer  = count;
                 g_BattleEffects[slot].arg.count    = (count * 16) + 1;
                 g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;
                 g_BattleEffects[slot].pos.y.fixed  = g_BattleEnemyBattlers[i].pos.y.fixed;
                 g_BattleEffects[slot].pos.z.fixed  = g_BattleEnemyBattlers[i].pos.z.fixed;
-                SELF(PartyMember)->param.tick++;
+                SELF(PartyMember)->param.timer++;
                 count++;
             }
         }
@@ -50,12 +50,12 @@ MATCH static void func_801EED04(void) {
                 g_BattleEffects[slot].sub.battler  = i;
                 g_BattleEffects[slot].target.party = owner;
                 g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
-                g_BattleEffects[slot].param.tick   = count;
+                g_BattleEffects[slot].param.timer  = count;
                 g_BattleEffects[slot].arg.count    = (count * 16) + 1;
                 g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;
                 g_BattleEffects[slot].pos.y.fixed  = g_Game.members[i].pos.y.fixed;
                 g_BattleEffects[slot].pos.z.fixed  = g_Game.members[i].pos.z.fixed;
-                SELF(PartyMember)->param.tick++;
+                SELF(PartyMember)->param.timer++;
                 count++;
             }
         }
@@ -127,8 +127,8 @@ MATCH static void BMagic_ShieldBattlerGlow(void) {
         g_PaletteFades[SELF(PartyMember)->timer].offset.b++;
     }
     if (++SELF(PartyMember)->arg.count == 16) {
-        base                          = SELF(PartyMember)->param.tick;
-        SELF(PartyMember)->param.tick = 0;
+        base                           = SELF(PartyMember)->param.timer;
+        SELF(PartyMember)->param.timer = 0;
         for (i = 0; i < 3; i++) {
             slot = BMagic_AllocEffect();
             if (slot != 0xFF) {
@@ -138,10 +138,10 @@ MATCH static void BMagic_ShieldBattlerGlow(void) {
                 BMAGIC_EFFECT_SLOTS[slot].sub.battler  = base + (i << 4);
                 BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
                 BMAGIC_EFFECT_SLOTS[slot].pick.variant = SELF(PartyMember)->pick.variant;
-                BMAGIC_EFFECT_SLOTS[slot].param.tick   = i * 10;
+                BMAGIC_EFFECT_SLOTS[slot].param.timer  = i * 10;
                 BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 8 + 1;
                 BMAGIC_EFFECT_SLOTS[slot].timer        = 1;
-                SELF(PartyMember)->param.tick++;
+                SELF(PartyMember)->param.timer++;
             }
         }
         SELF(PartyMember)->header.step++;
@@ -171,7 +171,7 @@ MATCH static void BMagic_ShieldBattlerRestore(void) {
         GFX_PaletteFreeFadeTarget(battler);
         Battle_FadePoisonedBattler(slot);
         func_800AEEC8(SELF(PartyMember)->pick.variant, SELF(PartyMember)->sub.battler);
-        SELF(PartyMember)->param.tick++;
+        SELF(PartyMember)->param.timer++;
         SELF(PartyMember)->header.step++;
     }
 }

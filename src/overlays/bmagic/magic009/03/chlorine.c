@@ -13,7 +13,7 @@ MATCH static void BMagic_ChlorineStart(void) {
     u32           i;
     u8            active;
 
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
     active = g_Battle.active_battler;
     if (BATTLER_IS_PLAYER(active)) {
@@ -45,7 +45,7 @@ MATCH static void BMagic_ChlorineStart(void) {
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = 42;
     g_BattleEffects[index & BYTE_MASK].target.party = work;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     i    = 1;
     src  = MEM_PTR(u16, AREA_PALETTE_ARENA + 0x3402u);
     dest = MEM_PTR(u16, AREA_PALETTE_WORK + 0x3402u);
@@ -64,15 +64,15 @@ MATCH static void BMagic_ChlorineRelease(void) {
     u32 slot;
     u32 i;
 
-    if (SELF(PartyMember)->param.tick == 0) {
+    if (SELF(PartyMember)->param.timer == 0) {
         i = 0;
         do {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 42) & BYTE_MASK;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 0;
-            g_BattleEffects[slot].param.tick   = i;
+            g_BattleEffects[slot].param.timer  = i;
             g_BattleEffects[slot].arg.count    = i * 4 + 1;
-            SELF(PartyMember)->param.tick += 1;
+            SELF(PartyMember)->param.timer += 1;
             i++;
         } while (i < 3);
         Battle_SelectActiveBattlerScript(4, 0);
@@ -121,12 +121,12 @@ MATCH void BMagic_ChlorineCloudStart(void) {
         actor                     = g_BattleSelectedActor;
         SELF(PartyMember)->facing = actor->facing;
         member                    = SELF(PartyMember);
-        member->vars[0]           = D_801EF8B0[member->param.tick].x;
-        member->vars[1]           = D_801EF8B0[member->param.tick].y;
+        member->vars[0]           = D_801EF8B0[member->param.timer].x;
+        member->vars[1]           = D_801EF8B0[member->param.timer].y;
         Effect_RotatePosition(member);
         SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed + SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed + SELF(PartyMember)->vars[1];
-        SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed + D_801EF8B0[SELF(PartyMember)->param.tick].z;
+        SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed + D_801EF8B0[SELF(PartyMember)->param.timer].z;
         func_800AF764();
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;
@@ -201,7 +201,7 @@ MATCH void func_801EF814(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }

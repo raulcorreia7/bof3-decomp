@@ -31,7 +31,7 @@ MATCH static void BMagic_CelerityApply(void) {
             g_BattleEffects[slot].arg.count    = i * 5 + 1;
             g_BattleEffects[slot].timer        = i * 12 + 1;
             g_BattleEffects[slot].target.party = owner;
-            SELF(PartyMember)->param.tick++;
+            SELF(PartyMember)->param.timer++;
         }
         SELF(PartyMember)->header.mode++;
     }
@@ -41,7 +41,7 @@ MATCH static void BMagic_CelerityApply(void) {
 MATCH static void BMagic_CelerityEnd(void) {
     u16* flags;
 
-    if (SELF(PartyMember)->param.tick == 0) {
+    if (SELF(PartyMember)->param.timer == 0) {
         flags                     = &g_Battle.flags;
         g_GameCelerityTimer.hours = 5;
         *flags |= BATTLE_STATE_EFFECT_PLAYING;
@@ -230,7 +230,7 @@ MATCH void func_801EFE74(void) {
     task->vars[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
-        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.tick;
+        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.timer;
         SELF(PartyMember)->header.step += 1;
     }
 }

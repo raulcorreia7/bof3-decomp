@@ -46,15 +46,15 @@ MATCH static void Boss_InitEnemyScript(void) {
 #include "overlays/boss/shared/Boss_RunStep.h"
 
 MATCH static void func_800C19A4(void) {
-    SELF(PartyMember)->param.tick = 1;
-    g_Battle.work                 = 0;
+    SELF(PartyMember)->param.timer = 1;
+    g_Battle.work                  = 0;
     Battle_RequestEnemyScript(0);
     func_801E30F8();
     SELF(PartyMember)->header.step++;
 }
 
 MATCH static void func_800C19FC(void) {
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->param.timer = 0;
     func_801E30F8();
     SELF(PartyMember)->header.mode++;
     SELF(PartyMember)->header.step = 0;
@@ -80,7 +80,7 @@ MATCH static void func_800C1B08(void) {
     if (timer == 0) {
         Battle_PlayEnemySE(*g_BattleCurrentEnemy->sound_ids);
     }
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->param.timer = 0;
 }
 
 /* func_800C1B6C */
@@ -118,8 +118,8 @@ MATCH static void Boss_StartDeath(void) {
     work->turn.damage_flags.value |= BATTLER_DAMAGE_SKIP_ACTION_STEP;
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     ACTOR_SET_MODE(2);
-    SELF(PartyMember)->header.step = 0;
-    SELF(PartyMember)->sub.step    = 0;
+    SELF(PartyMember)->header.step  = 0;
+    SELF(PartyMember)->sub.sub_step = 0;
 }
 
 /* func_800C1D8C */
@@ -172,8 +172,8 @@ MATCH static u8 func_800C1DD0(void) {
 MATCH static void func_800C1FBC(void) {
     u8 count;
 
-    SELF(PartyMember)->param.tick = 0;
-    count                         = SELF(PartyMember)->arg.count;
+    SELF(PartyMember)->param.timer = 0;
+    count                          = SELF(PartyMember)->arg.count;
     if (count == 0) {
         if ((g_Battle.work == 3) || (g_Battle.work == 5)) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 2));
@@ -227,7 +227,7 @@ MATCH static void func_800C21E4(void) {
 }
 
 MATCH static void func_800C2234(void) {
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->param.timer = 0;
 }
 
 MATCH static void func_800C2244(void) {
@@ -239,7 +239,7 @@ MATCH static void func_800C2244(void) {
 MATCH static void func_800C227C(void) {
     if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
         if (g_Battle.action_id == ABILITY_HOLOCAUST) {
-            SELF(PartyMember)->param.tick  = 1;
+            SELF(PartyMember)->param.timer = 1;
             g_Battle.work                  = 8;
             SELF(PartyMember)->header.step = 3;
             return;
@@ -268,8 +268,8 @@ MATCH static void Boss_DoNothing_800C2338(void) {
 /* func_800C2340 */
 MATCH static void Boss_StartEffectAction(u8 mode, u8 index, u8 value) {
     Boss_SpawnEnemyEffect(mode, index);
-    SELF(PartyMember)->param.tick = 1;
-    g_Battle.work                 = value;
+    SELF(PartyMember)->param.timer = 1;
+    g_Battle.work                  = value;
 }
 
 /* func_800C238C */
@@ -311,7 +311,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
         BOSS_SEND_PARTY_TO_ENDING_POSE(0)
         BOSS_SEND_PARTY_TO_ENDING_POSE(1)
         BOSS_SEND_PARTY_TO_ENDING_POSE(2)
-        g_ScenarioState.step = 15;
+        g_ScenarioState.sub_step = 15;
         Battle_EndToArea();
         g_SndBGMId = BGM_NONE;
         return;
@@ -348,7 +348,7 @@ MATCH static void func_800C27E8(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1804;
-    if (g_BattleEffectBattler->param.tick != 0) {
+    if (g_BattleEffectBattler->param.timer != 0) {
         Script_Select(scripts.byte[g_Battle.work]);
     }
     func_801E30F8();
@@ -375,7 +375,7 @@ MATCH static void func_800C2948(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1810;
-    if (g_BattleEffectBattler->param.tick != 0) {
+    if (g_BattleEffectBattler->param.timer != 0) {
         Script_Select(scripts.byte[g_Battle.work]);
     }
     func_801E30F8();
@@ -402,7 +402,7 @@ MATCH static void func_800C2AA8(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C181C;
-    if (g_BattleEffectBattler->param.tick != 0) {
+    if (g_BattleEffectBattler->param.timer != 0) {
         Script_Select(scripts.byte[g_Battle.work]);
     }
     func_801E30F8();
@@ -530,7 +530,7 @@ MATCH static void func_800C3134(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1858;
-    if (g_BattleEffectBattler->param.tick != 0) {
+    if (g_BattleEffectBattler->param.timer != 0) {
         Script_Select(scripts.byte[g_Battle.work]);
         SELF(PartyMember)->header.step++;
     }

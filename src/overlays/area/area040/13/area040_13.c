@@ -34,9 +34,9 @@ MATCH static void Area_ChoiceSetGateFlag5(void) {
 
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
-        g_ScenarioState.step = 0x1E;
+        g_ScenarioState.sub_step = 0x1E;
     } else {
-        g_ScenarioState.step = 0x1C;
+        g_ScenarioState.sub_step = 0x1C;
     }
     SYS_SetFlag(g_SceneFlags, 5);
     flags = &g_ScenarioState.flags_01;

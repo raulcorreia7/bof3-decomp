@@ -5,8 +5,8 @@ MATCH void Effect_Drift(void) {
     u8           timer;
     u8           ticks;
 
-    ticks                         = SELF(PartyMember)->param.tick + 1;
-    SELF(PartyMember)->param.tick = ticks + (SELF(PartyMember)->arg.count >> 6);
+    ticks                          = SELF(PartyMember)->param.timer + 1;
+    SELF(PartyMember)->param.timer = ticks + (SELF(PartyMember)->arg.count >> 6);
     if (g_FrameCount & 1) {
         SELF(PartyMember)->timer -= 1;
     }
@@ -19,7 +19,7 @@ MATCH void Effect_Drift(void) {
     member->pos.x.fixed += member->vars[0];
     member->pos.y.fixed += member->vars[1];
     if (timer == 48) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }

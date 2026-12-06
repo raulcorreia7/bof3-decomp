@@ -12,7 +12,7 @@ MATCH void BMagic_CombustionSparkFly(void) {
 
     task       = SELF(PartyMember);
     angle_cell = &D_1F800004;
-    direction  = task->param.tick;
+    direction  = task->param.timer;
     task->vars[0] += 1;
     *angle_cell                    = direction << 9;
     velocity                       = rsin((s16)(direction << 9)) * SELF(PartyMember)->vars[0];
@@ -31,7 +31,7 @@ MATCH void BMagic_CombustionSparkEnd(void) {
     u8   count;
 
     angle_cell = &D_1F800004;
-    phase      = SELF(PartyMember)->param.tick;
+    phase      = SELF(PartyMember)->param.timer;
     SELF(PartyMember)->vars[0] += 1;
     *angle_cell                    = phase << 9;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(phase << 9)) * SELF(PartyMember)->vars[0];
@@ -39,7 +39,7 @@ MATCH void BMagic_CombustionSparkEnd(void) {
     count                          = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer       = count;
     if (count == 0) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }
@@ -99,9 +99,9 @@ MATCH void BMagic_CombustionWavePlace(void) {
     SELF(PartyMember)->screen_x.value = src->screen_x.value;
     SELF(PartyMember)->screen_y.value = src->screen_y.value;
     func_800A9610(g_Battle.target_selector, 16);
-    SELF(PartyMember)->param.tick = 8;
-    SELF(PartyMember)->arg.count  = 0;
-    SELF(PartyMember)->timer      = 4;
+    SELF(PartyMember)->param.timer = 8;
+    SELF(PartyMember)->arg.count   = 0;
+    SELF(PartyMember)->timer       = 4;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -124,7 +124,7 @@ MATCH void BMagic_CombustionWaveRise(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    work->param.tick += 4;
+    work->param.timer += 4;
     work = SELF(PartyMember);
     work->timer--;
     if (work->timer == 0) {
@@ -140,13 +140,13 @@ MATCH void BMagic_CombustionWaveEnd(void) {
     u8           count;
 
     work = SELF(PartyMember);
-    work->param.tick += 4;
+    work->param.timer += 4;
     work            = SELF(PartyMember);
     count           = work->arg.count - 1;
     work->arg.count = count;
     if (count == 0) {
         active = BATTLE_ACTIVE_WORK;
-        active->param.tick--;
+        active->param.timer--;
         Effect_Reset();
     }
 }
@@ -163,8 +163,8 @@ MATCH static void BMagic_CombustionDrawWave(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
     work                         = SELF(PartyMember);
-    g_ScratchPad.cells.halves[0] = work->param.tick;
-    g_ScratchPad.cells.halves[1] = work->param.tick * 2;
+    g_ScratchPad.cells.halves[0] = work->param.timer;
+    g_ScratchPad.cells.halves[1] = work->param.timer * 2;
     g_ScratchPad.cells.halves[5] = work->arg.count * 15;
     g_ScratchPad.cells.halves[6] = work->arg.count * 8;
     g_ScratchPad.cells.halves[7] = work->arg.count * 8;

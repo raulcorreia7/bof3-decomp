@@ -23,14 +23,14 @@ MATCH static void BMagic_GloomInit(void) {
     work->pos.x.fixed = g_BattleSelectedActor->pos.x.fixed;
     work->pos.y.fixed = g_BattleSelectedActor->pos.y.fixed;
     work->pos.z.fixed = g_BattleSelectedActor->pos.z.fixed;
-    work->param.tick  = 0;
+    work->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_GLOOM) & BYTE_MASK;
     target                             = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.count    = 8;
     g_BattleEffects[slot].target.party = target;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     BMAGIC_BRIGHTEN_PALETTE_ROW(dest, src, i);
     g_GfxPalettePending = 1;
     Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
@@ -109,7 +109,7 @@ MATCH static void BMagic_GloomFlareEnd(void) {
     work->timer = count;
     if (count == 0) {
         active = BATTLE_ACTIVE_WORK;
-        active->param.tick--;
+        active->param.timer--;
         Effect_Reset();
     }
 }

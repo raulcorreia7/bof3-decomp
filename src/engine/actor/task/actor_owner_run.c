@@ -35,11 +35,11 @@ MATCH static void Actor_StartMemberAttach(s32 slot, u8 field_1c, u8 field_18) {
 MATCH void Actor_StartMemberFloorDamage(s32 slot, u8 value) {
     u32 index;
 
-    index                             = slot & BYTE_MASK;
-    g_Game.members[index].header.mode = 2;
-    g_Game.members[index].header.step = PARTY_MOVE_STEP_FLOOR_DAMAGE;
-    g_Game.members[index].sub.step    = 0;
-    g_Game.members[index].param.vars  = value;
+    index                              = slot & BYTE_MASK;
+    g_Game.members[index].header.mode  = 2;
+    g_Game.members[index].header.step  = PARTY_MOVE_STEP_FLOOR_DAMAGE;
+    g_Game.members[index].sub.sub_step = 0;
+    g_Game.members[index].param.vars   = value;
 }
 
 /* Dispatch ABI of the reviewed dispatch table this unit owns (0x801821D0, 16 bytes): four handler entries taking the caller's seven arguments and returning a byte result code. */

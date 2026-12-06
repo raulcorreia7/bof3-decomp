@@ -35,8 +35,8 @@ MATCH static void BMagic_BenedictionStart(void) {
     MEM(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW)) = MEM(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW));
     g_GfxPalettePending                                          = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
-    SELF(PartyMember)->arg.count  = 0;
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->arg.count   = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -58,7 +58,7 @@ MATCH static void BMagic_BenedictionSpawn(void) {
                     g_BattleEffects[slot].pick.battler = i;
                     g_BattleEffects[slot].arg.count    = row * 0x28 + 1;
                     g_BattleEffects[slot].target.party = work;
-                    SELF(PartyMember)->param.tick += 1;
+                    SELF(PartyMember)->param.timer += 1;
                     row++, i++;
                 } while (i < g_Battle.party_count);
             }
@@ -71,7 +71,7 @@ MATCH static void BMagic_BenedictionSpawn(void) {
 MATCH static void BMagic_BenedictionWait(void) {
     u8 timer;
 
-    if (SELF(PartyMember)->param.tick == 0) {
+    if (SELF(PartyMember)->param.timer == 0) {
         timer                        = SELF(PartyMember)->arg.count - 1;
         SELF(PartyMember)->arg.count = timer;
         if (!(timer & BYTE_MASK)) {
@@ -133,9 +133,9 @@ MATCH static void BMagic_BenedictionChildStart(void) {
         actor                     = &g_Game.members[SELF(PartyMember)->pick.battler];
         SELF(PartyMember)->facing = actor->facing;
         WorldPos_Copy(&SELF(PartyMember)->pos, &actor->pos);
-        SELF(PartyMember)->param.tick = 0;
-        SELF(PartyMember)->arg.count  = 8;
-        SELF(PartyMember)->timer      = 0;
+        SELF(PartyMember)->param.timer = 0;
+        SELF(PartyMember)->arg.count   = 8;
+        SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;
         i = 0;
         do {
@@ -143,10 +143,10 @@ MATCH static void BMagic_BenedictionChildStart(void) {
             if (slot != GAME_NONE) {
                 work                                   = SELF(PartyMember);
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-                BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
+                BMAGIC_EFFECT_SLOTS[slot].param.timer  = i;
                 BMAGIC_EFFECT_SLOTS[slot].arg.count    = ((i & BYTE_MASK) >> 2) + 0x10;
                 BMAGIC_EFFECT_SLOTS[slot].target.party = work;
-                SELF(PartyMember)->param.tick += 1;
+                SELF(PartyMember)->param.timer += 1;
             }
             i++;
         } while (i < 24);
@@ -213,8 +213,8 @@ MATCH static void BMagic_BenedictionChildFade(void) {
 
 /* func_801EF7D0 */
 MATCH static void BMagic_BenedictionMemberEnd(void) {
-    if (SELF(PartyMember)->param.tick == 0) {
-        BATTLE_ACTIVE_WORK->param.tick -= 1;
+    if (SELF(PartyMember)->param.timer == 0) {
+        BATTLE_ACTIVE_WORK->param.timer -= 1;
         if (Battle_SlotIsBlocked(SELF(PartyMember)->pick.battler) & BYTE_MASK) {
             Battle_MarkDamaged(SELF(PartyMember)->pick.battler);
         }
@@ -241,7 +241,7 @@ MATCH static void BMagic_BenedictionMoteLaunch(void) {
     if (count == 0) {
         SELF(PartyMember)->vars[0]     = 8;
         angle_cell                     = &D_1F800004;
-        phase                          = SELF(PartyMember)->param.tick & 0xF;
+        phase                          = SELF(PartyMember)->param.timer & 0xF;
         *angle_cell                    = phase << 8;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(*angle_cell) * SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * SELF(PartyMember)->vars[0];

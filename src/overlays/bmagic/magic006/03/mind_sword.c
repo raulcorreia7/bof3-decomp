@@ -17,16 +17,16 @@ MATCH static void BMagic_MindSwordStart(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 4; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 83) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
-        g_BattleEffects[slot].param.tick   = i;
+        g_BattleEffects[slot].param.timer  = i;
         g_BattleEffects[slot].arg.count    = i + 1;
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
     }
 }
 
@@ -44,7 +44,7 @@ MATCH void BMagic_MindSwordBladeRun(void) {
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
-        if (SELF(PartyMember)->param.tick != 0) {
+        if (SELF(PartyMember)->param.timer != 0) {
             BMagic_MindSwordBladeDraw();
         } else {
             BMagic_MindSwordBladeDrawLead();
@@ -85,7 +85,7 @@ MATCH void BMagic_MindSwordBladeSpin(void) {
     timer             = member->arg.count - 1;
     member->arg.count = timer;
     if (timer == 0) {
-        SELF(PartyMember)->arg.count = SELF(PartyMember)->param.tick + 0xC;
+        SELF(PartyMember)->arg.count = SELF(PartyMember)->param.timer + 0xC;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -114,7 +114,7 @@ MATCH void BMagic_MindSwordBladeFly(void) {
     SELF(PartyMember)->vars[1] = SELF(PartyMember)->vars[0];
     SELF(PartyMember)->vars[0] = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
     if (func_800AF66C((BattleRange*)actor, 0x20000) != 0) {
-        ticker = SELF(PartyMember)->param.tick;
+        ticker = SELF(PartyMember)->param.timer;
     } else {
         diff                       = (SELF(PartyMember)->vars[1] & ANGLE_MASK) - (SELF(PartyMember)->vars[0] & ANGLE_MASK);
         SELF(PartyMember)->vars[1] = diff;
@@ -124,7 +124,7 @@ MATCH void BMagic_MindSwordBladeFly(void) {
         if ((u32)(SELF(PartyMember)->vars[1] - 0x601) >= 0x3FF) {
             return;
         }
-        ticker = SELF(PartyMember)->param.tick;
+        ticker = SELF(PartyMember)->param.timer;
     }
     if (ticker == 0) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
@@ -137,26 +137,26 @@ MATCH void BMagic_MindSwordBladeBurst(void) {
     u8 slot;
     u8 i;
 
-    if (SELF(PartyMember)->param.tick == 0) {
+    if (SELF(PartyMember)->param.timer == 0) {
         i = 0;
         do {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 83);
             g_BattleEffects[slot].target.party = g_BattleEffectBattler;
             g_BattleEffects[slot].header.mode  = 1;
-            g_BattleEffects[slot].param.tick   = i;
+            g_BattleEffects[slot].param.timer  = i;
             i++;
             g_BattleEffects[slot].arg.count = RANDOM_MASK(0xF) + 1;
-            g_BattleEffectBattler->param.tick += 1;
+            g_BattleEffectBattler->param.timer += 1;
         } while (i < 8);
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 83);
         g_BattleEffects[slot].target.party = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = 2;
-        g_BattleEffectBattler->param.tick += 1;
+        g_BattleEffectBattler->param.timer += 1;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x02));
         SELF(PartyMember)->arg.count = 0x10;
         SELF(PartyMember)->header.step += 1;
     } else {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }
@@ -321,7 +321,7 @@ MATCH void BMagic_MindSwordSparkStart(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        phase                                   = SELF(PartyMember)->param.tick;
+        phase                                   = SELF(PartyMember)->param.timer;
         angle_cell                              = &D_1F800008;
         *angle_cell                             = phase << 9;
         actor                                   = g_Battle.selected_actor;

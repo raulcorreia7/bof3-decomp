@@ -41,7 +41,7 @@ MATCH static void BMagic_DeathStart(void) {
     work->pos.x.fixed            = g_Battle.selected_actor->pos.x.fixed;
     work->pos.y.fixed            = g_Battle.selected_actor->pos.y.fixed;
     work->pos.z.fixed            = g_Battle.selected_actor->pos.z.fixed + TO_COORD(256);
-    work->param.tick             = 0;
+    work->param.timer            = 0;
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 96; i++) {
@@ -53,7 +53,7 @@ MATCH static void BMagic_DeathStart(void) {
         growth                = ((i >> 1) & 0x70) + RANDOM_MASK(0xF) + 1;
         D_801EF9F8[row + 10]  = growth;
         D_801EF9F8[row + 8]   = 0x40 - growth;
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));

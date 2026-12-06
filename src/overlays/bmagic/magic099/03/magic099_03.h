@@ -30,7 +30,7 @@ static inline void BMagic_EffectTimerStep(void) {
     PartyMember* work;
 
     /* A store through the pointer may alias the cell, so each step reloads it. */
-    SELF(PartyMember)->param.tick++;
+    SELF(PartyMember)->param.timer++;
     work = SELF(PartyMember);
     if (work->timer < 16) {
         work->timer += 2;
@@ -49,7 +49,7 @@ static inline void BMagic_OrbitProjectionStep(s32 depth) {
     FAKE_REG(s32*, angle_cell, "s0");
     s32 velocity;
 
-    SELF(PartyMember)->param.tick++;
+    SELF(PartyMember)->param.timer++;
 
     member                      = SELF(PartyMember);
     counter                     = member->vars[0] + 1;

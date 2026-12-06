@@ -23,7 +23,7 @@
     work   = g_Self;                                                           \
     rot.vx = 0x400;                                                            \
     rot.vy = 0xE00;                                                            \
-    if (work->param.tick & 1) {                                                \
+    if (work->param.timer & 1) {                                               \
         roll = g_FrameCount ^ 0x1F;                                            \
     } else {                                                                   \
         roll = g_FrameCount;                                                   \

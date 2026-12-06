@@ -6,30 +6,30 @@
 
 /* func_801F9678 */
 MATCH static void Scene_Battle9Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             Scene_SetupParty(26);
             Area_ScrollStartRoute(1);
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             break;
         case 1:
             if (g_ScriptVars[0] == 0x15) {
                 Scene_SetupParty(5);
-                g_ScenarioState.step = 2;
+                g_ScenarioState.sub_step = 2;
             }
             break;
         case 2:
             if (g_ScriptVars[0] == 0x1F) {
                 Game_BattleStartEncounter(TO_COORD(5), TO_COORD(55), 9);
                 Game_BattleStartScripted(9);
-                g_ScenarioState.step = 3;
+                g_ScenarioState.sub_step = 3;
             }
             break;
         case 3:
             if (g_ScriptVars[0] == 0x20) {
                 Scene_SetupParty(21);
-                g_ScenarioState.step = 4;
+                g_ScenarioState.sub_step = 4;
             }
             break;
         case 4:
@@ -37,7 +37,7 @@ MATCH static void Scene_Battle9Run(void) {
                 SYS_SetFlag(g_SceneFlags, 0x11);
                 g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
                 Game_ClearScriptActive();
-                Scene_ClearScriptState(&g_ScenarioState.step);
+                Scene_ClearScriptState(&g_ScenarioState.sub_step);
             }
             break;
     }

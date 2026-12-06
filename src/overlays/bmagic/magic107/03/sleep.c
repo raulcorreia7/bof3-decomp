@@ -25,7 +25,7 @@ MATCH static void BMagic_SleepStart(void) {
     FIELD(s32, D_801EC368, offset)          = g_AreaScrollTargetY;
     FIELD(s32, D_801EC36C, offset)          = work->pos.z.fixed + 0x04000000;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -56,9 +56,9 @@ MATCH static void BMagic_SleepChild(void) {
 }
 
 MATCH static void func_801EEE50(void) {
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0;
-    SELF(PartyMember)->timer      = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0;
+    SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.mode++;
 }
 
@@ -80,8 +80,8 @@ MATCH static void BMagic_SleepChildFade(void) {
     SELF(PartyMember)->arg.count = SELF(PartyMember)->arg.count + 1;
     SELF(PartyMember)->timer     = SELF(PartyMember)->timer - 1;
     if (SELF(PartyMember)->timer == 0) {
-        active             = BATTLE_ACTIVE_WORK;
-        active->param.tick = 255;
+        active              = BATTLE_ACTIVE_WORK;
+        active->param.timer = 255;
         Effect_Reset();
     }
 }

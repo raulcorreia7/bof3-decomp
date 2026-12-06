@@ -26,7 +26,7 @@ MATCH static void BMagic_FrostStart(void) {
     g_BattleEffects[effect_slot].pos.x.fixed  = actor->pos.x.fixed;
     g_BattleEffects[effect_slot].pos.y.fixed  = actor->pos.y.fixed;
     g_BattleEffects[effect_slot].pos.z.fixed  = actor->pos.z.fixed;
-    SELF(PartyMember)->param.tick             = 0;
+    SELF(PartyMember)->param.timer            = 0;
     SELF(PartyMember)->header.mode++;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
@@ -40,7 +40,7 @@ MATCH static void BMagic_FrostWait(void) {
 
     SELF(PartyMember)->screen_x.value = g_BattleSelectedActor->screen_x.value;
     SELF(PartyMember)->screen_y.value = g_BattleSelectedActor->screen_y.value - 0x10;
-    if (SELF(PartyMember)->param.tick == 0xFF) {
+    if (SELF(PartyMember)->param.timer == 0xFF) {
         BMAGIC_RELEASE_TARGET_AND_PLAY();
     }
 }
@@ -48,7 +48,7 @@ MATCH static void BMagic_FrostWait(void) {
 /* func_801EEE4C */
 MATCH static void BMagic_FrostRingTask(void) {
     SYS_DISPATCH_BYTE(g_BMagicFrostRingTaskHandlers, SELF(PartyMember)->header.mode);
-    if (g_BattleEffectBattler->param.tick != 0xFF) {
+    if (g_BattleEffectBattler->param.timer != 0xFF) {
         BMagic_FrostRingSetMatrix();
         BMagic_FrostRingDraw();
         func_801EF710();
@@ -112,7 +112,7 @@ MATCH static void BMagic_FrostRingFade(void) {
     count                        = SELF(PartyMember)->arg.count + 1;
     SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x20) {
-        g_BattleEffectBattler->param.tick = 0xFF;
+        g_BattleEffectBattler->param.timer = 0xFF;
         Effect_Reset();
     }
 }

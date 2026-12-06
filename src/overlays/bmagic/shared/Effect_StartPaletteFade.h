@@ -4,7 +4,7 @@ MATCH void Effect_StartPaletteFade(void) {
 
     actor = &g_Battle.selected_actor;
     GFX_PaletteFreeFadeTarget(*actor);
-    SELF(PartyMember)->param.tick = GFX_PaletteAllocFade(*actor, 0, 0, 0, 1);
-    SELF(PartyMember)->arg.count  = 0;
+    SELF(PartyMember)->param.timer = GFX_PaletteAllocFade(*actor, 0, 0, 0, 1);
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->header.mode += 1;
 }

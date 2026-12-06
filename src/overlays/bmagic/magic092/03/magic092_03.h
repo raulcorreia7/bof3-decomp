@@ -32,7 +32,7 @@ void            BMagic_FireblastDrawShadow(void);
 /* D_801F07E8 */
 extern Callback g_BMagicFireblastGlowStepHandlers[];
 
-/* The pixels BMagic_FireblastGlowUpdate moves a glow each frame: toward the side param.tick picks, and up. */
+/* The pixels BMagic_FireblastGlowUpdate moves a glow each frame: toward the side param.timer picks, and up. */
 #define BMAGIC_FIREBLAST_GLOW_DRIFT_X 16
 #define BMAGIC_FIREBLAST_GLOW_RISE_Y  12
 

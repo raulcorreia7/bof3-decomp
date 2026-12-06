@@ -6,9 +6,9 @@ MATCH void Effect_CountDownAndPickRandom(void) {
     counter                      = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = counter;
     if (!(counter & BYTE_MASK)) {
-        SELF(PartyMember)->param.tick = RANDOM_MASK(0xF);
-        SELF(PartyMember)->arg.count  = 0;
-        SELF(PartyMember)->timer      = 0;
+        SELF(PartyMember)->param.timer = RANDOM_MASK(0xF);
+        SELF(PartyMember)->arg.count   = 0;
+        SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }

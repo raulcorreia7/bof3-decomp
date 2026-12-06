@@ -241,9 +241,9 @@ MATCH void func_801F3440(void) {
         g_ScriptVars[1] = 0xFE;
         step            = 0x1E;
     }
-    g_ScriptVars[2]      = 0;
-    g_ScriptVars[3]      = 0;
-    g_ScenarioState.step = step;
+    g_ScriptVars[2]          = 0;
+    g_ScriptVars[3]          = 0;
+    g_ScenarioState.sub_step = step;
     SELF_SET(actor);
     Actor_Clear();
 }
@@ -263,7 +263,7 @@ MATCH void func_801F34DC(void) {
         *(void**)&g_Self = g_Game.members;
         g_Self           = work;
     } while (0);
-    g_ScenarioState.step = scene_step;
+    g_ScenarioState.sub_step = scene_step;
     Actor_Clear();
 }
 
@@ -490,18 +490,18 @@ MATCH void func_801F3D88(void) {
     s32*   edge_address;
     s32    edge;
 
-    work                 = SELF(Actor);
-    address              = D_801468BC;
-    edge_address         = address;
-    edge                 = edge_address[0];
-    g_Self               = g_Actors;
-    address              = g_Game.members;
-    g_GameState          = g_Game.members;
-    work->pos.x.fixed    = g_Game.members[0].pos.x.fixed - edge;
-    g_Self               = work;
-    *(void**)&g_Self     = address;
-    g_Self               = work;
-    g_ScenarioState.step = 0x1E;
+    work                     = SELF(Actor);
+    address                  = D_801468BC;
+    edge_address             = address;
+    edge                     = edge_address[0];
+    g_Self                   = g_Actors;
+    address                  = g_Game.members;
+    g_GameState              = g_Game.members;
+    work->pos.x.fixed        = g_Game.members[0].pos.x.fixed - edge;
+    g_Self                   = work;
+    *(void**)&g_Self         = address;
+    g_Self                   = work;
+    g_ScenarioState.sub_step = 0x1E;
     Actor_Clear();
 }
 
@@ -527,10 +527,10 @@ MATCH void func_801F3E8C(void) {
     g_Game.current = (PartyMember*)&D_80146110;
     SELF_SET(&D_80146110);
     if (g_Game.members[2].pos.x.fixed > 0x33FFFF) {
-        *state               = 0xFF;
-        g_ScriptVars[2]      = 0;
-        g_ScriptVars[3]      = 0;
-        g_ScenarioState.step = 0x14;
+        *state                   = 0xFF;
+        g_ScriptVars[2]          = 0;
+        g_ScriptVars[3]          = 0;
+        g_ScenarioState.sub_step = 0x14;
         SELF_SET(actor);
         Actor_Clear();
     } else {
@@ -554,10 +554,10 @@ MATCH void func_801F3F78(void) {
     g_Game.current = (PartyMember*)&D_80146110;
     SELF_SET(&D_80146110);
     if (g_Game.members[2].pos.x.fixed > 0x33FFFF) {
-        *state               = 0xFF;
-        g_ScriptVars[2]      = 0;
-        g_ScriptVars[3]      = 0;
-        g_ScenarioState.step = 0x14;
+        *state                   = 0xFF;
+        g_ScriptVars[2]          = 0;
+        g_ScriptVars[3]          = 0;
+        g_ScenarioState.sub_step = 0x14;
         SELF_SET(actor);
         Actor_Clear();
         return;
@@ -592,16 +592,16 @@ MATCH void func_801F40C8(void) {
     g_Game.current = (PartyMember*)&D_80146110;
     SELF_SET(&D_80146110);
     if (g_Game.members[2].pos.x.fixed > 0x33FFFF) {
-        *state               = 0xFF;
-        g_ScriptVars[2]      = 0;
-        g_ScriptVars[3]      = 0;
-        g_ScenarioState.step = 0x14;
+        *state                   = 0xFF;
+        g_ScriptVars[2]          = 0;
+        g_ScriptVars[3]          = 0;
+        g_ScenarioState.sub_step = 0x14;
         SELF_SET(actor);
         Actor_Clear();
     } else {
         SELF_SET(actor);
         if (SELF(Actor)->timer-- == 0) {
-            g_ScenarioState.timer_06 = 0;
+            g_ScenarioState.timer    = 0;
             SELF(Actor)->header.mode = 1;
         }
     }

@@ -8,16 +8,16 @@
 MATCH static void Scene_Battle10Run(void) {
     u8 slot;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             Scene_SetupParty(6);
             Area_ScrollStartRoute(2);
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             break;
         case 1:
             if (g_ScriptVars[0] == 0x2B) {
                 Game_BattleStartEncounter(TO_COORD(0x10), TO_COORD(7), 0xA);
-                g_ScenarioState.step = 2;
+                g_ScenarioState.sub_step = 2;
             }
             break;
         case 2:
@@ -30,19 +30,19 @@ MATCH static void Scene_Battle10Run(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x260;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x14;
-                g_ScenarioState.step                                        = 3;
+                g_ScenarioState.sub_step                                    = 3;
             }
             break;
         case 3:
             if (g_ScriptVars[0] == 0x2F) {
                 Game_BattleStartScripted(0xA);
-                g_ScenarioState.step = 4;
+                g_ScenarioState.sub_step = 4;
             }
             break;
         case 4:
             if (g_ScriptVars[0] == 0x30) {
                 Scene_SetupParty(0x16);
-                g_ScenarioState.step = 5;
+                g_ScenarioState.sub_step = 5;
             }
             break;
         case 5:
@@ -55,7 +55,7 @@ MATCH static void Scene_Battle10Run(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x14;
-                g_ScenarioState.step                                        = 6;
+                g_ScenarioState.sub_step                                    = 6;
             }
             break;
         case 6:

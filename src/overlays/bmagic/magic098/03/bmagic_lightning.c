@@ -14,7 +14,7 @@ MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_
     s32      i;
 
     g_ScratchPad.cells.halves[0] = radius;
-    g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.tick & 0x1F) << 7;
+    g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.timer & 0x1F) << 7;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->timer * 15;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer * 2;
     g_ScratchPad.cells.halves[6] = band_height - RANDOM_MASK(3);
@@ -24,7 +24,7 @@ MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     for (i = 1; i < 18; i++) {
-        g_ScratchPad.cells.halves[1] = ((SELF(PartyMember)->param.tick + i) & 0x1F) << 7;
+        g_ScratchPad.cells.halves[1] = ((SELF(PartyMember)->param.timer + i) & 0x1F) << 7;
         if RANDOM_MASK (1) {
             g_ScratchPad.cells.halves[0] = radius + (jitter_mask & rand());
         } else {
@@ -133,7 +133,7 @@ MATCH void BMagic_LightningBoltDrawArcs(void) {
     d                         = g_ScratchPadHalves;
     vec                       = g_ScratchPadVectorHalves;
     d[0]                      = 0x80;
-    D_1F800002                = ((SELF(PartyMember)->param.tick + 2) & 0xF) << 8;
+    D_1F800002                = ((SELF(PartyMember)->param.timer + 2) & 0xF) << 8;
     D_1F800008                = SELF(PartyMember)->timer;
     i                         = 1;
     D_1F800004                = RANDOM_MASK(0x3F);
@@ -152,7 +152,7 @@ MATCH void BMagic_LightningBoltDrawArcs(void) {
             } else {
                 g_ScratchPadHalves[0] = 0xA0 - RANDOM_MASK(0x1F);
             }
-            page    = (SELF(PartyMember)->param.tick + i + 2) & 0xF;
+            page    = (SELF(PartyMember)->param.timer + i + 2) & 0xF;
             vec[0]  = 0;
             cell[0] = page << 8;
             vec[1]  = FIXED_MUL(rsin(page << 8), cell[-1]);

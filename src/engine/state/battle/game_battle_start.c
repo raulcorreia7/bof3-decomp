@@ -812,10 +812,10 @@ MATCH void func_801C0AB4(void) {
                 do {
                     if (((g_GameFlags >> *count) & 0x1) == 0) {
                         g_Game.members[index].header.flags &= 0xBF;
-                        g_Game.members[index].header.mode = 2;
-                        g_Game.members[index].header.step = 2;
-                        g_Game.members[index].sub.step    = 0;
-                        g_Game.members[index].pick.vars   = 0;
+                        g_Game.members[index].header.mode  = 2;
+                        g_Game.members[index].header.step  = 2;
+                        g_Game.members[index].sub.sub_step = 0;
+                        g_Game.members[index].pick.vars    = 0;
                         g_Game.members[index].status.field.flags.unsigned_value &= 0xFD;
                         g_AreaWalkFlags &= ~(BIT(*count));
                     }
@@ -968,10 +968,10 @@ scan_slot:
 
         if (((g_Game.flags >> *cursor) & 0x1) == 0) {
             g_Game.members[*cursor].header.flags &= ~ACTOR_FLAG_HIDDEN;
-            g_Game.members[*cursor].header.mode = D_801CD4AC[source_row].unk_00;
-            g_Game.members[*cursor].header.step = D_801CD4AC[source_row].unk_01;
-            g_Game.members[*cursor].sub.step    = D_801CD4AC[source_row].unk_02;
-            g_Game.members[*cursor].pick.vars   = D_801CD4AC[source_row].unk_03;
+            g_Game.members[*cursor].header.mode  = D_801CD4AC[source_row].unk_00;
+            g_Game.members[*cursor].header.step  = D_801CD4AC[source_row].unk_01;
+            g_Game.members[*cursor].sub.sub_step = D_801CD4AC[source_row].unk_02;
+            g_Game.members[*cursor].pick.vars    = D_801CD4AC[source_row].unk_03;
             g_Game.members[*cursor].status.field.flags.unsigned_value &= 0xFD;
         }
         (*cursor)++;

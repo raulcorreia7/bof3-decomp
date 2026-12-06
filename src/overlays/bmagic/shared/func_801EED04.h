@@ -19,17 +19,17 @@ MATCH static void func_801EED04(void) {
     work->pos.x               = battler->pos.x;
     work->pos.y               = battler->pos.y;
     work->pos.z               = battler->pos.z;
-    work->param.tick          = 0;
+    work->param.timer         = 0;
     SELF(PartyMember)->header.mode++;
     /* kept: the GAME_NONE local holds 0xFF in a callee-saved register across the spawn loop; the literal is reloaded each pass. */
     for (i = 0, none = GAME_NONE; i < BMAGIC_EFFECT_SPAWN_COUNT; i++) {
         slot = BMagic_AllocEffect();
         if (slot != none) {
             BMAGIC_EFFECT_SLOTS[slot].target.party = SELF(PartyMember);
-            BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
+            BMAGIC_EFFECT_SLOTS[slot].param.timer  = i;
             BMAGIC_EFFECT_SLOTS[slot].header.flags |= BMAGIC_EFFECT_IN_USE | ACTOR_FLAG_HIDDEN;
             BMAGIC_EFFECT_SLOTS[slot].arg.count = RANDOM_MASK(0x1F) + 1;
-            SELF(PartyMember)->param.tick++;
+            SELF(PartyMember)->param.timer++;
         }
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));

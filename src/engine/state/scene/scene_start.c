@@ -9,11 +9,11 @@ MATCH void Scene_Start(u8 scenario_index) {
     none_sel           = 0xFFFFu;
     state              = &g_ScenarioState;
     state->scenario_id = scenario_index;
-    state->mode_02     = 0u;
+    state->mode        = 0u;
     state->unk_03      = 0u;
-    state->state_04    = 0u;
-    state->timer_06    = 0u;
     state->step        = 0u;
+    state->timer       = 0u;
+    state->sub_step    = 0u;
     state->flags_01    = 0u;
     state->unk_08      = 0u;
 

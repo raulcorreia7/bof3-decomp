@@ -6,7 +6,7 @@ MATCH static void Area_SceneResumeAfterMessage(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Game_SetScriptActive();
-        g_ScenarioState.state_04 = 1;
-        g_ScenarioState.step     = 0x14;
+        g_ScenarioState.step     = 1;
+        g_ScenarioState.sub_step = 0x14;
     }
 }

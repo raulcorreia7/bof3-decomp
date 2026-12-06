@@ -23,8 +23,8 @@ resume:
         g_SceneEventState.mode = 0;
         Game_SetScriptActive();
         Scene_SetupParty(2);
-        g_ScenarioState.state_04 = 2;
-        g_ScenarioState.step     = 0;
+        g_ScenarioState.step     = 2;
+        g_ScenarioState.sub_step = 0;
     }
 }
 

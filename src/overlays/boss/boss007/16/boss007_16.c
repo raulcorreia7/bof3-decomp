@@ -131,14 +131,14 @@ MATCH static void Boss_ChooseBattleEnding(void) {
     result = &g_BattleResult;
     if (*result & BATTLE_RESULT_DEFEAT) {
         g_Game.battle_order      = 6;
-        g_ScenarioState.state_04 = 6;
-        g_ScenarioState.step     = 50;
+        g_ScenarioState.step     = 6;
+        g_ScenarioState.sub_step = 50;
     } else {
         g_Game.battle_order = 2;
         g_AreaDrawFlags     = 0;
         *result |= BATTLE_RESULT_NO_BGM;
         g_SndBGMId = 4;
-        g_ScenarioState.step++;
+        g_ScenarioState.sub_step++;
     }
     Battle_EndToArea();
 }

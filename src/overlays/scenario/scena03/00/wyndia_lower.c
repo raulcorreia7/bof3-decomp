@@ -6,34 +6,34 @@
 MATCH static void Scene_WyndiaLowerRun(void) {
     u16 timer;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             Scene_SetupParty(0);
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             break;
 
         case 1:
             if (g_ScriptVars[0] == 4) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
-                g_ScenarioState.timer_06 = 60;
-                g_ScenarioState.step     = 2;
+                g_ScenarioState.timer    = 60;
+                g_ScenarioState.sub_step = 2;
             }
             break;
 
         case 2:
             if (WINDOW_EFFECT_IDLE()) {
                 UI_MessageStartArea(MSG_SCENA03_032);
-                g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-                g_AreaDrawFlags      = 0;
-                g_ScenarioState.step = 3;
+                g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                g_AreaDrawFlags          = 0;
+                g_ScenarioState.sub_step = 3;
             }
             break;
 
         case 3:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_RequestAreaChange(AREA_ID_WYNDIA_LOWER, TO_COORD(45), TO_COORD(40), AREA_ENTRY_MAP_LOADING | FACING_UP);
-                g_GameEntryMode      = GAME_NONE;
-                g_ScenarioState.step = 4;
+                g_GameEntryMode          = GAME_NONE;
+                g_ScenarioState.sub_step = 4;
             }
             break;
 
@@ -41,32 +41,32 @@ MATCH static void Scene_WyndiaLowerRun(void) {
             if (WINDOW_EFFECT_IDLE()) {
                 g_ScriptVars[0]++;
                 Game_ClearScriptActive();
-                g_ScenarioState.step = 5;
+                g_ScenarioState.sub_step = 5;
             }
             break;
 
         case 5:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE && g_UIMessageRequest == 0x33) {
-                g_ScenarioState.step = 10;
+                g_ScenarioState.sub_step = 10;
             }
             break;
 
         case 6:
-            timer = g_ScenarioState.timer_06;
+            timer = g_ScenarioState.timer;
             if (timer != 0) {
-                g_ScenarioState.timer_06 = timer - 1;
+                g_ScenarioState.timer = timer - 1;
                 break;
             }
             Game_SetScriptActive();
             SYS_SetFlag(g_SceneFlags, 0x15);
             g_ScriptVars[0] = 1;
             Game_RequestAreaChange(AREA_ID_WYNDIA_LOWER, TO_COORD(45), TO_COORD(40), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
-            g_ScenarioState.step = 7;
+            g_ScenarioState.sub_step = 7;
             break;
 
         case 7:
             if (WINDOW_EFFECT_IDLE()) {
-                g_ScenarioState.step = 8;
+                g_ScenarioState.sub_step = 8;
                 g_ScriptVars[0]++;
             }
             break;
@@ -75,8 +75,8 @@ MATCH static void Scene_WyndiaLowerRun(void) {
             if (g_ScriptVars[0] == 0xF) {
                 g_ScriptVars[0] = 0;
                 Game_ClearScriptActive();
-                g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
+                g_ScenarioState.sub_step = 0;
             }
             break;
 
@@ -85,7 +85,7 @@ MATCH static void Scene_WyndiaLowerRun(void) {
 
         case 10:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScenarioState.step = 5;
+                g_ScenarioState.sub_step = 5;
                 g_GameFlags &= ~0x100;
             }
             break;

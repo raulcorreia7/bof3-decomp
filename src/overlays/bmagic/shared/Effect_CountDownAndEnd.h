@@ -6,8 +6,8 @@ MATCH void Effect_CountDownAndEnd(void) {
     work        = SELF(PartyMember);
     work->timer = work->timer - 1;
     if (work->timer == 0) {
-        work             = BATTLE_ACTIVE_WORK;
-        work->param.tick = work->param.tick - 1;
+        work              = BATTLE_ACTIVE_WORK;
+        work->param.timer = work->param.timer - 1;
         Effect_Reset();
     }
 }

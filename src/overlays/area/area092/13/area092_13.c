@@ -9,15 +9,15 @@ MATCH void Area_AnswerSetScenarioStep(void) {
     switch (choice) {
         case 2:
             Game_SetScriptActive();
-            g_ScenarioState.step = 10;
+            g_ScenarioState.sub_step = 10;
             break;
         case 3:
             Game_SetScriptActive();
-            g_ScenarioState.step = 30;
+            g_ScenarioState.sub_step = 30;
             break;
         case 4:
             Game_SetScriptActive();
-            g_ScenarioState.step = 20;
+            g_ScenarioState.sub_step = 20;
             break;
         case 0:
         case 1:
@@ -25,11 +25,11 @@ MATCH void Area_AnswerSetScenarioStep(void) {
         default:
             return;
     }
-    g_ScriptVars[0]          = 0;
-    g_ScriptVars[1]          = 0;
-    g_ScriptVars[2]          = 0;
-    g_ScriptVars[3]          = 0;
-    g_ScenarioState.state_04 = 8;
+    g_ScriptVars[0]      = 0;
+    g_ScriptVars[1]      = 0;
+    g_ScriptVars[2]      = 0;
+    g_ScriptVars[3]      = 0;
+    g_ScenarioState.step = 8;
 }
 
 /* func_801F2CD8 */
@@ -44,8 +44,8 @@ MATCH static void Area_AnswerRunStep0(void) {
         g_ScriptVars[1]          = 0;
         g_ScriptVars[2]          = 0;
         g_ScriptVars[3]          = 0;
-        g_ScenarioState.step     = 0;
-        g_ScenarioState.state_04 = 8;
+        g_ScenarioState.sub_step = 0;
+        g_ScenarioState.step     = 8;
     }
 }
 
@@ -56,12 +56,12 @@ MATCH static void func_801F2D54(void) {
     g_UIMessageRequest = D_801F41C0[choice];
     if (choice == 0) {
         Game_SetScriptActive();
-        g_ScenarioState.step     = 0x28;
+        g_ScenarioState.sub_step = 0x28;
         g_ScriptVars[0]          = 0;
         g_ScriptVars[1]          = 0;
         g_ScriptVars[2]          = 0;
         g_ScriptVars[3]          = 0;
-        g_ScenarioState.state_04 = 8;
+        g_ScenarioState.step     = 8;
     }
 }
 
@@ -89,12 +89,12 @@ MATCH static void Area_AnswerRunByFlag27(void) {
         default:
             return;
     }
-    g_ScenarioState.step     = event;
+    g_ScenarioState.sub_step = event;
     g_ScriptVars[0]          = 0;
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
     g_ScriptVars[3]          = 0;
-    g_ScenarioState.state_04 = 7;
+    g_ScenarioState.step     = 7;
 }
 
 #include "shared/Actor_SeedPartySlot.h"

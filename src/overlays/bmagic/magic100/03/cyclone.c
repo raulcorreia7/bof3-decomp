@@ -17,7 +17,7 @@ MATCH static void BMagic_CycloneStart(void) {
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_Battle.selected_actor->pos.z.fixed;
     SELF(PartyMember)->arg.count   = 0;
-    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
     i   = 0;
     odd = 1;
@@ -25,16 +25,16 @@ MATCH static void BMagic_CycloneStart(void) {
         slot                              = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 10) & BYTE_MASK;
         work                              = SELF(PartyMember);
         g_BattleEffects[slot].header.mode = 0;
-        g_BattleEffects[slot].param.tick  = i;
+        g_BattleEffects[slot].param.timer = i;
         g_BattleEffects[slot].arg.count   = odd;
         counter                           = SELF(PartyMember);
         /* FAKE: the target link stays before the loop counter update. */
         do {
             g_BattleEffects[slot].target.party = work;
         } while (0);
-        count = counter->param.tick;
+        count = counter->param.timer;
         i += 1;
-        counter->param.tick = count + 1;
+        counter->param.timer = count + 1;
         odd += 2;
     } while (i < 8);
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -90,7 +90,7 @@ MATCH static s32 BMagic_CycloneFunnelWait(void) {
         work                           = SELF(PartyMember);
         WorldPos_Copy(&work->pos, &battler->pos);
         SELF(PartyMember)->vars[5] = (ratan2(battler->pos.x.fixed - work->pos.x.fixed, battler->pos.y.fixed - work->pos.y.fixed) + ANGLE_180) & ANGLE_MASK;
-        if (SELF(PartyMember)->param.tick & 1) {
+        if (SELF(PartyMember)->param.timer & 1) {
             SELF(PartyMember)->vars[3] = -(RANDOM_MASK(3) + 4);
         } else {
             SELF(PartyMember)->vars[3] = RANDOM_MASK(3) + 4;
@@ -113,7 +113,7 @@ MATCH static void BMagic_CycloneFunnelApproach(void) {
     } else {
         battler = (PartyMember*)(g_BattleEnemies + slot * BATTLE_ENEMY_STRIDE);
     }
-    if (SELF(PartyMember)->param.tick & 0x1) {
+    if (SELF(PartyMember)->param.timer & 0x1) {
         SELF(PartyMember)->vars[5] = (SELF(PartyMember)->vars[5] + ANGLE_45) & ANGLE_MASK;
     } else {
         SELF(PartyMember)->vars[5] = (SELF(PartyMember)->vars[5] - ANGLE_45) & ANGLE_MASK;
@@ -137,7 +137,7 @@ MATCH static void BMagic_CycloneFunnelOrbit(void) {
     } else {
         battler = (PartyMember*)(g_BattleEnemies + slot * BATTLE_ENEMY_STRIDE);
     }
-    if (SELF(PartyMember)->param.tick & 0x1) {
+    if (SELF(PartyMember)->param.timer & 0x1) {
         SELF(PartyMember)->vars[5] = (SELF(PartyMember)->vars[5] + ANGLE_45) & ANGLE_MASK;
     } else {
         SELF(PartyMember)->vars[5] = (SELF(PartyMember)->vars[5] - ANGLE_45) & ANGLE_MASK;
@@ -174,7 +174,7 @@ MATCH static void BMagic_CycloneFunnelRise(void) {
     position_task->pos.x.fixed = position_task->pos.x.fixed + position_task->vars[0];
     position_task->pos.y.fixed = position_task->pos.y.fixed + position_task->vars[1];
     COORD_INT(position_task->pos.z) += 0x40;
-    if (position_task->param.tick & 1) {
+    if (position_task->param.timer & 1) {
         angle = position_task->vars[5] + ANGLE_45;
     } else {
         angle = position_task->vars[5] - ANGLE_45;
@@ -186,7 +186,7 @@ MATCH static void BMagic_CycloneFunnelRise(void) {
     timer_task->timer = timer;
     if (timer == 0) {
         battler = g_BattleEffectBattler;
-        battler->param.tick -= 1;
+        battler->param.timer -= 1;
         Effect_Reset();
     }
 }

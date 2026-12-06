@@ -3,9 +3,9 @@
 
 /* func_801FA8EC */
 MATCH void Scene_MaekyssGorgePart1Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             if (!SYS_TestFlag(g_SceneFlags, 39)) {
                 UI_MessageStartArea(MSG_SCENA06_008);
             } else {
@@ -20,8 +20,8 @@ MATCH void Scene_MaekyssGorgePart1Run(void) {
                 g_ScriptVars[1]          = 0;
                 g_ScriptVars[2]          = 0;
                 g_ScriptVars[3]          = 0;
+                g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0;
-                g_ScenarioState.state_04 = 0;
             }
             break;
         case 5:
@@ -33,13 +33,13 @@ MATCH void Scene_MaekyssGorgePart1Run(void) {
                 SCENARIO_MESSAGE_WAIT(MSG_SCENA06_009, 6);
                 break;
             }
-            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-            g_ScenarioState.step = 1;
+            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_ScenarioState.sub_step = 1;
             break;
         case 6:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 if (g_ScriptVars[0] == 1) {
-                    g_ScenarioState.step = 7;
+                    g_ScenarioState.sub_step = 7;
                     break;
                 }
                 Game_ClearScriptActive();
@@ -47,19 +47,19 @@ MATCH void Scene_MaekyssGorgePart1Run(void) {
                 g_ScriptVars[1]          = 0;
                 g_ScriptVars[2]          = 0;
                 g_ScriptVars[3]          = 0;
+                g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0;
-                g_ScenarioState.state_04 = 0;
             }
             break;
         case 7:
             Scene_SetupParty(0);
-            g_ScenarioState.step = 8;
+            g_ScenarioState.sub_step = 8;
             break;
         case 8:
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            g_ScenarioState.step = 9;
+            g_ScenarioState.sub_step = 9;
             break;
         case 9:
             if (g_ScriptVars[0] != 3) {
@@ -67,7 +67,7 @@ MATCH void Scene_MaekyssGorgePart1Run(void) {
             }
             SYS_SetFlag(g_SceneFlags, 37);
             Game_ClearScriptActive();
-            Scene_ClearScriptState(&g_ScenarioState.step);
+            Scene_ClearScriptState(&g_ScenarioState.sub_step);
             break;
     }
 }
@@ -75,45 +75,45 @@ MATCH void Scene_MaekyssGorgePart1Run(void) {
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801FAB08 */
 MATCH void Scene_MaekyssGorgePart2Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             func_801FCB80(0x91);
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             break;
         case 1:
             Scene_SetupParty(0);
             Area_ScrollStartRoute(0);
-            g_ScenarioState.step = 2;
+            g_ScenarioState.sub_step = 2;
             break;
         case 2:
             if (g_ScriptVars[0] == 1) {
                 SND_SeqStop(0, 0);
                 SND_BGMPlay(0x45, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-                g_ScenarioState.step = 3;
+                g_ScenarioState.sub_step = 3;
             }
             break;
         case 3:
             if (g_ScriptVars[0] == 3) {
                 Game_BattleStartEncounter(TO_COORD(0x1D), TO_COORD(0x1D), 0x17);
-                g_ScenarioState.step = 4;
+                g_ScenarioState.sub_step = 4;
             }
             break;
         case 4:
             if (g_ScriptVars[0] == 5) {
                 Game_BattleStartScripted(0x17);
-                g_ScenarioState.step = 5;
+                g_ScenarioState.sub_step = 5;
             }
             break;
         case 5:
             if (g_ScriptVars[0] == 10) {
                 Scene_SetupParty(1);
-                g_ScenarioState.step = 6;
+                g_ScenarioState.sub_step = 6;
             }
             break;
         case 6:
             if (g_ScriptVars[0] == 0x1D) {
                 UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
-                g_ScenarioState.step = 7;
+                g_ScenarioState.sub_step = 7;
             }
             break;
         case 7:
@@ -128,57 +128,57 @@ MATCH void Scene_MaekyssGorgePart2Run(void) {
         case 8:
             if (g_UIWindowChannel & 2) {
                 Party_MemberAdd(2);
-                g_GameStateIndex     = GAME_REQUEST_SHOP;
-                D_8014865F           = 0;
-                g_ScenarioState.step = 10;
+                g_GameStateIndex         = GAME_REQUEST_SHOP;
+                D_8014865F               = 0;
+                g_ScenarioState.sub_step = 10;
             }
             break;
         case 10:
             if (D_8014865F != 0) {
-                g_ScenarioState.step = 11;
+                g_ScenarioState.sub_step = 11;
             }
             break;
         case 11:
             g_Characters[g_CharSlot[CHAR_ID_GARR]].party_flags &= ~0x02;
-            g_GameStateIndex     = GAME_REQUEST_MENU;
-            D_80148660           = 1;
-            g_ScenarioState.step = 12;
+            g_GameStateIndex         = GAME_REQUEST_MENU;
+            D_80148660               = 1;
+            g_ScenarioState.sub_step = 12;
             break;
         case 12:
             if (D_80148660 == 0) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 Game_BattleStartEncounter(TO_COORD(0x1D), TO_COORD(0x1D), 0x18);
                 SND_BGMPlay(0x45, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-                g_ScenarioState.step = 13;
+                g_ScenarioState.sub_step = 13;
             }
         case 13:
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
-                g_ScriptVars[0]      = 0x28;
-                g_ScenarioState.step = 14;
+                g_ScriptVars[0]          = 0x28;
+                g_ScenarioState.sub_step = 14;
             }
             break;
         case 14:
             if (g_ScriptVars[0] == 0x3C) {
                 Game_BattleStartScripted(0x18);
-                g_ScenarioState.step = 15;
+                g_ScenarioState.sub_step = 15;
             }
             break;
         case 15:
             if (g_ScriptVars[0] == 5) {
                 Scene_SetupParty(3);
                 SYS_SetFlag(g_SceneFlags, 0);
-                g_ScenarioState.step = 16;
+                g_ScenarioState.sub_step = 16;
                 UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             }
             break;
         case 16:
             if (WINDOW_EFFECT_IDLE()) {
-                g_AreaDrawFlags      = 0;
-                g_ScenarioState.step = 17;
+                g_AreaDrawFlags          = 0;
+                g_ScenarioState.sub_step = 17;
             }
             break;
         case 17:
-            g_ScenarioState.step = 18;
+            g_ScenarioState.sub_step = 18;
             SYS_SetFlag(g_SceneFlags, 1);
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 0:
@@ -200,8 +200,8 @@ MATCH void Scene_MaekyssGorgePart2Run(void) {
             }
             break;
         case 18:
-            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-            g_ScenarioState.step = 19;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+            g_ScenarioState.sub_step = 19;
             break;
         case 19:
             if (g_ScriptVars[0] == 0x14) {
@@ -221,7 +221,7 @@ MATCH void Scene_MaekyssGorgePart3Run(void) {
     SpawnedActor* actor;
     s32           index;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_012, 1);
             break;
@@ -238,18 +238,18 @@ MATCH void Scene_MaekyssGorgePart3Run(void) {
             }
             SYS_ClearFlag(g_SceneFlags, 38);
             SYS_SetFlag(g_SceneFlags, 45);
-            g_ScenarioState.step = 2;
+            g_ScenarioState.sub_step = 2;
             break;
         case 2:
             if (!SYS_TestFlag(g_SceneFlags, 45)) {
-                g_ScenarioState.step = 3;
+                g_ScenarioState.sub_step = 3;
             }
             break;
         case 3:
             if (SYS_TestFlag(g_SceneFlags, 38)) {
-                g_ScenarioState.step = 4;
+                g_ScenarioState.sub_step = 4;
             } else {
-                g_ScenarioState.step = 6;
+                g_ScenarioState.sub_step = 6;
             }
             break;
         case 4:
@@ -257,7 +257,7 @@ MATCH void Scene_MaekyssGorgePart3Run(void) {
             SYS_SetFlag(g_SceneEventFlags, 47);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             Scene_SetupParty(1);
-            g_ScenarioState.step = 5;
+            g_ScenarioState.sub_step = 5;
             break;
         case 5:
             if (g_ScriptVars[0] != 1) {
@@ -270,7 +270,7 @@ MATCH void Scene_MaekyssGorgePart3Run(void) {
         case 6:
             Area_CellSetCode(93, 46, 81);
             if (!SYS_TestFlag(g_SceneFlags, 37)) {
-                g_ScenarioState.step = 7;
+                g_ScenarioState.sub_step = 7;
                 break;
             }
             SYS_SetFlag(g_SceneEventFlags, 47);
@@ -279,7 +279,7 @@ MATCH void Scene_MaekyssGorgePart3Run(void) {
             SND_BGMPlay(91, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             Scene_SetupParty(2);
             SYS_ClearFlag(g_SceneFlags, 37);
-            g_ScenarioState.step = 8;
+            g_ScenarioState.sub_step = 8;
             break;
         case 7:
             SYS_ClearFlag(g_SceneEventFlags, 47);
@@ -299,6 +299,6 @@ clear_script_state:
     g_ScriptVars[2] = 0;
     g_ScriptVars[3] = 0;
     Game_ClearScriptActive();
+    g_ScenarioState.sub_step = 0;
     g_ScenarioState.step     = 0;
-    g_ScenarioState.state_04 = 0;
 }

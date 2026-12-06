@@ -188,7 +188,7 @@ MATCH static u8 Boss_RunBattleEventSet3(u32 mode) {
 
 MATCH static void Boss_ChooseBattleEndingSet3(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
-        g_ScenarioState.step = 5;
+        g_ScenarioState.sub_step = 5;
         Battle_EndVictory();
     } else {
         Battle_EndDefeat();

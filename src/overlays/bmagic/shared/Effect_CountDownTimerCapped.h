@@ -17,7 +17,7 @@ MATCH void Effect_CountDownTimerCapped(void) {
     work->timer = count;
     if (count == 0) {
         active = BATTLE_ACTIVE_WORK;
-        active->param.tick--;
+        active->param.timer--;
         Effect_Reset();
     }
 }

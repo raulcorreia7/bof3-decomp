@@ -11,27 +11,27 @@ MATCH static void BMagic_PollenStart(void) {
     u32          slot;
     u8           i;
 
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->param.timer = 0;
     Battle_CenterCamera();
     SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->arg.count   = 0;
-    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
     i = 0;
     do {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 4) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
-        g_BattleEffects[slot].param.tick   = i;
+        g_BattleEffects[slot].param.timer  = i;
         g_BattleEffects[slot].target.party = work;
         g_BattleEffects[slot].arg.count    = D_801EFA90[i] + 1;
         g_BattleEffects[slot].facing       = SELF(PartyMember)->facing;
         g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
         g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
         g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
         i++;
     } while (i < 10);
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -99,13 +99,13 @@ MATCH static void BMagic_PollenMoteStart(void) {
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         next          = SELF(PartyMember);
-        next->vars[0] = D_801EFAA0[next->param.tick].x;
-        next->vars[1] = D_801EFAA0[next->param.tick].y;
+        next->vars[0] = D_801EFAA0[next->param.timer].x;
+        next->vars[1] = D_801EFAA0[next->param.timer].y;
         Effect_RotatePosition(next);
         member              = SELF(PartyMember);
         member->pos.x.fixed = g_AreaScrollTargetX + member->vars[0];
         member->pos.y.fixed = g_AreaScrollTargetY + member->vars[1];
-        if (member->param.tick == 0) {
+        if (member->param.timer == 0) {
             Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
         }
         SELF(PartyMember)->arg.count = 32;
@@ -126,7 +126,7 @@ MATCH static void func_801EF138(void) {
     count           = work->arg.count - 1;
     work->arg.count = count;
     if (count == 0) {
-        BATTLE_ACTIVE_WORK->param.tick--;
+        BATTLE_ACTIVE_WORK->param.timer--;
         Effect_Reset();
     }
 }

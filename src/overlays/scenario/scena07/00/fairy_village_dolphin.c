@@ -4,21 +4,21 @@
 
 /* func_801FB6DC */
 MATCH static void Scene_FairyVillageDolphinRun(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_ScriptVars[0] == 3) {
-                g_ScenarioState.step = 1;
+                g_ScenarioState.sub_step = 1;
             }
             break;
         case 1:
             if (g_ScriptVars[0] == 0xD) {
-                g_ScenarioState.step = 2;
+                g_ScenarioState.sub_step = 2;
             }
             break;
         case 2:
             if (g_ScriptVars[0] == 0x10) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
-                g_ScenarioState.step = 3;
+                g_ScenarioState.sub_step = 3;
             }
             break;
         case 3:
@@ -27,8 +27,8 @@ MATCH static void Scene_FairyVillageDolphinRun(void) {
                 func_801C16B8();
                 SND_BGMPause(g_SndBGMId);
                 SND_XAStartStream(0, 1);
-                g_AreaDrawFlags      = 0;
-                g_ScenarioState.step = 4;
+                g_AreaDrawFlags          = 0;
+                g_ScenarioState.sub_step = 4;
             }
             break;
         case 4:
@@ -37,16 +37,16 @@ MATCH static void Scene_FairyVillageDolphinRun(void) {
                 g_ScenarioState.flags_01 &= 0xFE;
                 SYS_SetFlag(g_SceneFlags, 2);
                 Game_RequestAreaChange(AREA_ID_FAIRY_VILLAGE_DOLPHIN, TO_COORD(0x2D) + COORD_HALF, TO_COORD(0x5E), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
-                g_GameArea.request_type = GAME_NONE;
-                g_GameArea.entry_mode   = GAME_NONE;
-                g_ScenarioState.step    = 5;
+                g_GameArea.request_type  = GAME_NONE;
+                g_GameArea.entry_mode    = GAME_NONE;
+                g_ScenarioState.sub_step = 5;
             }
             break;
         case 5:
             if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
-                g_ScenarioState.step = 6;
+                g_ScenarioState.sub_step = 6;
             }
             break;
         case 6:
@@ -54,8 +54,8 @@ MATCH static void Scene_FairyVillageDolphinRun(void) {
                 g_ScriptVars[0]++;
                 Game_ClearScriptActive();
                 g_GameFlags &= ~GAME_FLAG_SCROLL_LOCK;
-                g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
+                g_ScenarioState.sub_step = 0;
             }
             break;
     }

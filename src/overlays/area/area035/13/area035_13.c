@@ -5,11 +5,11 @@ static inline void Area_BeginChoiceScript(u8 choice) {
     ((Actor*)g_CurrentActor)->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     Game_SetScriptActive();
     g_ScriptVars[0]          = choice;
-    g_ScenarioState.state_04 = 4;
+    g_ScenarioState.step     = 4;
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
     g_ScriptVars[3]          = 0;
-    g_ScenarioState.step     = 20;
+    g_ScenarioState.sub_step = 20;
 }
 
 /* func_801F2C04 */

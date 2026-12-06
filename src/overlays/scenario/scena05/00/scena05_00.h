@@ -7,7 +7,7 @@
 #include "sys/exe.h"
 
 /* The scene starter func_801FD178 and func_801FD208 share. Every change must keep both members matching. */
-#define SCENA05_START_SCENE(event_flag, timer)                                      \
+#define SCENA05_START_SCENE(event_flag, next_step)                                  \
     if (SYS_TestFlag(g_SceneFlags, 6) == 0 || SYS_TestFlag(g_SceneFlags, 9) != 0) { \
         return -1;                                                                  \
     }                                                                               \
@@ -16,8 +16,8 @@
     g_ScriptVars[2] = 0;                                                            \
     g_ScriptVars[3] = 0;                                                            \
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));                                        \
-    g_ScenarioState.step     = timer;                                               \
-    g_ScenarioState.timer_06 = 0;                                                   \
+    g_ScenarioState.sub_step = next_step;                                           \
+    g_ScenarioState.timer    = 0;                                                   \
     return 1
 
 /* D_801FD5A8 */
@@ -36,8 +36,8 @@ extern s8 (*D_801FD674[])(void);
     g_ScriptVars[1]          = 0;  \
     g_ScriptVars[2]          = 0;  \
     g_ScriptVars[3]          = 0;  \
-    g_ScenarioState.step     = 0;  \
-    g_ScenarioState.state_04 = 13;
+    g_ScenarioState.sub_step = 0;  \
+    g_ScenarioState.step     = 13;
 
 void func_801FC808(void);
 

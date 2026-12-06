@@ -77,7 +77,7 @@ extern Callback g_SceneScenario3TestCellTriggerHandlers[];
         u16* scroll;                                          \
         u16  dir;                                             \
                                                               \
-        dir    = g_ScenarioState.timer_06 & (mask);           \
+        dir    = g_ScenarioState.timer & (mask);              \
         scroll = (u16*)&g_Game.members[0].pos.z.part.integer; \
         *scroll += (table)[dir] * 16;                         \
         D_8014600E += (table)[dir] * 16;                      \
