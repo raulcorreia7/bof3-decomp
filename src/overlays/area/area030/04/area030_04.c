@@ -5784,23 +5784,25 @@ MATCH static void Fishing_StepLabelSlots(void) {
 /* Spawns the area-030 state rows for the active spawn columns, rolling and clamping each row's hit value into
  * the type table words. */
 /* func_801DE1C0 */
-#ifdef NON_MATCHING
-NON_MATCHING void Fishing_SpawnFish(void) {
-    s32    column;
-    s32    row_index;
-    s32    count;
-    s32    row_offset;
-    s32    walk;
-    s32    offset;
-    u32    roll;
-    u32    masked;
-    u32    value;
-    u32    half;
+MATCH void Fishing_SpawnFish(void) {
+    s32 column;
+    s32 row_index;
+    s32 count;
+    s32 row_offset;
+    s32 walk;
+    s32 offset;
+    /* FAKE: the five pins give the retry and clamp retail registers; local-alloc ranks them in another order. */
+    FAKE_REG(u32, roll, "a1");
+    u32 masked;
+    FAKE_REG(u32, value, "v1");
+    FAKE_REG(u32, next, "v0");
+    FAKE_REG(u32, half, "a0");
     Actor* fish;
-    Actor* task;
-    u8     limit;
-    u8     type;
-    u8*    table;
+    Actor* row;
+    FAKE_REG(Actor*, task, "a0");
+    u8  limit;
+    u8  type;
+    u8* table;
 
     column    = 0;
     row_index = 0;
@@ -5823,20 +5825,23 @@ NON_MATCHING void Fishing_SpawnFish(void) {
             limit  = LIMIT_TABLE[offset];
             masked = roll & 0xFFFF;
             if (limit < masked) {
-                fish->roll_90 = roll - (limit >> 1);
+                next          = roll - (limit >> 1);
+                fish->roll_90 = next;
                 goto retry;
             }
-            half = limit >> 1;
-            if (masked >= half) {
-                value = roll;
-            } else {
+            half  = limit >> 1;
+            value = roll;
+            if (masked < half) {
                 value = half;
             }
             fish->roll_90 = value;
+            FAKE_BARRIER(); /* FAKE: keep the clamp store before the row and task loads. */
+            row = FISHING_ROW;
+            FAKE_ORDER_FENCE(); /* FAKE: load the row before the task as retail. */
             /* FAKE: the type offset goes through walk; the permuter found it brings the frame to retail 0x30. */
-            ROW_VALUE     = FISH_TYPES[SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE] * (ROW_ROLL * 10 / LIMIT_TABLE[walk = SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE]) / 10;
-            ROW_VALUE2    = ROW_VALUE;
-            type          = SELF(Actor)->vars[3];
+            ROW_VALUE  = FISH_TYPES[SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE] * (row->roll_90 * 10 / LIMIT_TABLE[walk = SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE]) / 10;
+            ROW_VALUE2 = ROW_VALUE;
+            type       = SELF(Actor)->vars[3];
             if (type != 0x15 && ROW_ROLL == LIMIT_TABLE[type * FISHING_TYPE_STRIDE]) {
                 table = &LIMIT_TABLE[type * FISHING_TYPE_STRIDE];
                 limit = *table;
@@ -5857,9 +5862,6 @@ NON_MATCHING void Fishing_SpawnFish(void) {
         }
     }
 }
-#else
-INCLUDE_ASM(Fishing_SpawnFish);
-#endif
 
 /* Walks the 30 state records (stride 0x98) at g_Actors; for every
  * live record it publishes the record pointer to the scratch work slot
