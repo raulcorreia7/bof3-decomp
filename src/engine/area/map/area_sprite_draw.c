@@ -260,6 +260,10 @@ NON_MATCHING void Area_AddGridActor(void) {
     const s8* ptr;
     Actor*    task;
     s32       sum;
+    s32 n;
+    const s8* p2;
+    s32 off;
+    s32 tmp;
 
     if (SP_REF(Actor*, 0x44)->active_flags & 0x80) {
         Area_AddActor();
@@ -274,20 +278,28 @@ NON_MATCHING void Area_AddGridActor(void) {
         sum = col;
     }
     key += sum;
-
+    table = g_SpriteCellRotations;
     zero  = (COORD_FRAC(SELF(Actor)->pos.x) == 0);
-    table = &g_SpriteCellRotations[SELF(Actor)->rotation * 3];
+    table = SELF(Actor)->rotation * 3 + table;
+    n     = zero;
+    ptr   = table;
     if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
-        ptr = table + 1 + zero;
+        n++;
+        ptr++;
+        p2  = table + 1;
+        ptr = p2 + zero;
     } else {
-        ptr = table + zero;
+        ptr += n;
     }
+    off = *ptr;
     if (COORD_FRAC(SELF(Actor)->pos.y) != 0) {
-        sum = key + (*ptr + 1);
+        tmp = off + 1;
+        sum = key + tmp;
     } else {
-        sum = key + *ptr;
+        sum = key + off;
     }
     work->sort_key = sum;
+    n              = 0;
     task           = SELF(Actor);
     if ((u16)task->sort_key >= 0x37) {
         task->header.flags |= ACTOR_FLAG_OFFSCREEN;
