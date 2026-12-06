@@ -9,7 +9,7 @@ static void BMagic_WeretigerRebuildMap(void);
 static void BMagic_WeretigerDrawSprite(u32 sprite, s32 blend, s32 color);
 static void BMagic_WeretigerCopySpawn(void);
 static void BMagic_WeretigerCopyAdvance(void);
-static void BMagic_WeretigerStreakRun(void);
+static void BMagic_WeretigerStreakUpdate(void);
 static void BMagic_WeretigerStreakAlloc(void);
 static void BMagic_WeretigerStreakStart(void);
 static void BMagic_WeretigerStreakGrow();
@@ -22,7 +22,7 @@ MATCH static void BMagic_WeretigerNextMode(void) {
 }
 
 /* func_801EECFC */
-MATCH void BMagic_WeretigerRun(void) {
+MATCH void BMagic_WeretigerUpdate(void) {
     StepHandlers12 steps;
 
     steps = D_801EEC10;
@@ -279,7 +279,7 @@ MATCH void BMagic_WeretigerChildTask(void) {
 }
 
 /* func_801EF7F8 */
-MATCH void BMagic_WeretigerCopyRun(void) {
+MATCH void BMagic_WeretigerCopyUpdate(void) {
     StepHandlers3 handlers;
 
     handlers = g_BMagicWeretigerCopyStepHandlers;
@@ -410,7 +410,7 @@ MATCH void Effect_End(void) {
 
 /* Run the magic064 step, then draw every live ring under one draw mode. */
 /* func_801F009C */
-MATCH void BMagic_WeretigerBurstRun(void) {
+MATCH void BMagic_WeretigerBurstUpdate(void) {
     StepHandlers5 handlers;
     s32           tpage;
     u16           i;
@@ -422,7 +422,7 @@ MATCH void BMagic_WeretigerBurstRun(void) {
     for (i = 0; i < MAGIC064_RING_COUNT; i++) {
         if (D_801F13B4[i].active != 0) {
             D_801F28B4 = &D_801F13B4[i];
-            BMagic_WeretigerStreakRun();
+            BMagic_WeretigerStreakUpdate();
         }
     }
 }
@@ -506,7 +506,7 @@ MATCH static void BMagic_WeretigerStreakAlloc(void) {
 }
 
 /* func_801F0448 */
-MATCH static void BMagic_WeretigerStreakRun(void) {
+MATCH static void BMagic_WeretigerStreakUpdate(void) {
     Callback table[2] = {BMagic_WeretigerStreakStart, BMagic_WeretigerStreakGrow};
 
     table[D_801F28B4->mode]();
@@ -565,7 +565,7 @@ MATCH static void BMagic_WeretigerStreakDrawLine(s16 x0, s16 y0, s16 x1, s16 y1)
 }
 
 /* func_801F0C38 */
-MATCH void BMagic_WeretigerImageRun(void) {
+MATCH void BMagic_WeretigerImageUpdate(void) {
     StepHandlers3 handlers;
 
     handlers = g_BMagicWeretigerImageStepHandlers;
@@ -757,7 +757,7 @@ MATCH static void BMagic_ProjectCell(s32 px, s32 py, AreaCell* out) {
 StepHandlers12 D_801EEC10 = {{BMagic_WeretigerPose, BMagic_WeretigerWaitPose, BMagic_WeretigerFocusActor, BMagic_WeretigerBurst, BMagic_DoNothing, BMagic_WeretigerCopyAlloc,
                               BMagic_WeretigerFreeFadeTarget, BMagic_DoNothing_801EF29C, BMagic_WeretigerLoadForm, BMagic_WeretigerFadeIn, BMagic_WeretigerWaitScript, BMagic_WeretigerReturn}};
 
-StepHandlers4 g_BMagicWeretigerChildStepHandlers = {{BMagic_WeretigerCopyRun, BMagic_WeretigerBurstRun, BMagic_WeretigerImageRun, BMagic_DispatchEffectStep}};
+StepHandlers4 g_BMagicWeretigerChildStepHandlers = {{BMagic_WeretigerCopyUpdate, BMagic_WeretigerBurstUpdate, BMagic_WeretigerImageUpdate, BMagic_DispatchEffectStep}};
 
 StepHandlers3 g_BMagicWeretigerCopyStepHandlers = {{BMagic_WeretigerNextStep, BMagic_WeretigerCopyDispatch, Effect_End}};
 StepHandlers5 D_801EEC5C                        = {{BMagic_WeretigerBurstStart, BMagic_WeretigerBurstSpawn, BMagic_WeretigerBurstGrow, BMagic_WeretigerBurstWaitOwner, BMagic_WeretigerBurstEnd}};

@@ -304,7 +304,7 @@ void Fairy_WarnGiftItemsFull(void);
 void Fairy_RollExploreReward(void);
 void Fairy_LoadCommu02(void);
 /* func_801F1F10 */
-void Fairy_RunCommu02Events(void);
+void Fairy_UpdateCommu02Events(void);
 /* func_801F1F4C */
 void Fairy_EndCommu02Load(void);
 void Fairy_LoadCommu03(void);

@@ -3,7 +3,7 @@ g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word ev
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_BalioSunderInitEnemyScript = { addr = 0x800C1848, type = "func", source = "Sets the enemy script, starts the palette animation and enters mode 2 in boss012 (Balio and Sunder, ident bosses.tsv)." }
 Boss_RunStep = { addr = 0x800C18B4, type = "func", source = "body runs the table the task step byte selects" }
-Boss_BalioSunderRunDeathStep = { addr = 0x800C18F8, type = "func", source = "Runs the defeat sequence step table in boss012 (Balio and Sunder)." }
+Boss_BalioSunderUpdateDeathStep = { addr = 0x800C18F8, type = "func", source = "Runs the defeat sequence step table in boss012 (Balio and Sunder)." }
 Boss_BalioSunderDeathWait = { addr = 0x800C193C, type = "func", source = "Waits for the script animation to finish, then step 1 of the defeat sequence in boss012." }
 Boss_BalioSunderDeathStart = { addr = 0x800C1978, type = "func", source = "Loads the effect, moves the actor to the screen corner and starts the wipe in boss012." }
 Boss_BalioSunderDeathWipe = { addr = 0x800C1A24, type = "func", source = "Draws the growing wipe each tick until it reaches full height in boss012." }
@@ -23,7 +23,7 @@ g_BossBalioSunderEnemyActions = { addr = 0x800C1E20, source = "Action table that
 g_BossBalioSunderPaletteAnimation = { addr = 0x800C1E64, source = "Palette animation that Boss_BalioSunderInitEnemyScript starts in boss012." }
 g_BossModeHandlers = { addr = 0x800C1E74, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C1EA4, source = "table of Boss_RunStep" }
-g_BossBalioSunderDeathStepHandlers = { addr = 0x800C1EBC, source = "Handlers that Boss_BalioSunderRunDeathStep runs by the step index in boss012." }
+g_BossBalioSunderDeathStepHandlers = { addr = 0x800C1EBC, source = "Handlers that Boss_BalioSunderUpdateDeathStep runs by the step index in boss012." }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C1ECC, source = "table of Boss_EnemyScriptMode" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }

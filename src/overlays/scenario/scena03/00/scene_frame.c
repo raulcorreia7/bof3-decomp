@@ -12,7 +12,7 @@ MATCH static void Scene_FreePaletteFades(void) {
 }
 
 /* func_801F7A9C */
-MATCH static void Scene_RunActorMode_801F7A9C(void) {
+MATCH static void Scene_UpdateActorMode_801F7A9C(void) {
     SYS_DISPATCH_TASK(D_801FCF70, mode, g_Self);
 }
 
@@ -112,7 +112,7 @@ MATCH static void func_801F7D80(void) {
 }
 
 /* func_801F7DF0 */
-MATCH static void Scene_RunActorMode_801F7DF0(void) {
+MATCH static void Scene_UpdateActorMode_801F7DF0(void) {
     SYS_DISPATCH_TASK(D_801FCF88, mode, g_Self);
 }
 
@@ -248,7 +248,7 @@ MATCH static void Scene_ArmDrawTriangle(s32* vertices, s32 v0, s32 v1, s32 v2) {
 }
 
 /* func_801F82E4 */
-MATCH static void Scene_RunActorMode_801F82E4(void) {
+MATCH static void Scene_UpdateActorMode_801F82E4(void) {
     SYS_DISPATCH_TASK(D_801FCF94, mode, g_Self);
 }
 
@@ -284,7 +284,7 @@ MATCH static void Scene_ClearActor(void) {
 }
 
 /* func_801F844C */
-MATCH static void Scene_RunActorMode_801F844C(void) {
+MATCH static void Scene_UpdateActorMode_801F844C(void) {
     SYS_DISPATCH_TASK(D_801FCFA0, mode, g_Self);
 }
 
@@ -337,7 +337,7 @@ MATCH static void Scene_ClearActor_801F85DC(void) {
 }
 
 /* func_801F85FC */
-MATCH static void Scene_RunActorMode_801F85FC(void) {
+MATCH static void Scene_UpdateActorMode_801F85FC(void) {
     SYS_DISPATCH_TASK(D_801FCFAC, mode, g_Self);
 }
 

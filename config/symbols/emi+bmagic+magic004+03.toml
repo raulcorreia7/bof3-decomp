@@ -14,7 +14,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, source = "Battle enemy battlers, one per enemy slot." }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicThundrStrikeCopyStepHandlers = { addr = 0x801EEC18, source = "table of BMagic_ThundrStrikeCopyRun: the routine its step byte selects" }
+g_BMagicThundrStrikeCopyStepHandlers = { addr = 0x801EEC18, source = "table of BMagic_ThundrStrikeCopyUpdate: the routine its step byte selects" }
 BMagic_ThundrStrikeStart = { addr = 0x801EEC98, type = "func", source = "ThundrStrike effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ThundrStrikeTint = { addr = 0x801EEF8C, type = "func", source = "ThundrStrike effect routine: tint. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ThundrStrikeHit = { addr = 0x801EF158, type = "func", source = "ThundrStrike effect routine: hit. Role read from the body, with the port's routine at the same address as evidence." }
@@ -22,7 +22,7 @@ BMagic_ThundrStrikeFade = { addr = 0x801EF1F0, type = "func", source = "ThundrSt
 BMagic_ThundrStrikeEnd = { addr = 0x801EF3E0, type = "func", source = "ThundrStrike effect routine: end. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_DrawScreenFade = { addr = 0x801EF6E0, type = "func", source = "Draws the two-part screen fade whose shade is the effect timer (byte 0x09) times 16 in magic004 (ThundrStrike)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF8CC, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic004." }
-BMagic_ThundrStrikeCopyRun = { addr = 0x801EF910, type = "func", source = "ThundrStrike effect routine: copy run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_ThundrStrikeCopyUpdate = { addr = 0x801EF910, type = "func", source = "ThundrStrike effect routine: copy run. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SetDuration = { addr = 0x801EF9A0, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic004 (ThundrStrike)." }
 BMagic_ThundrStrikeCopyPlay = { addr = 0x801EF9E8, type = "func", source = "ThundrStrike effect routine: copy play. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_LowerTickerStepOnReady = { addr = 0x801EFA70, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and advances header.step (byte 0x02) once the script stream reports ready (Script_AnimStepOnce) in magic004 (ThundrStrike)." }

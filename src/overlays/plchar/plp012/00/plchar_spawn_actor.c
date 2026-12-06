@@ -8,7 +8,7 @@
 #include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
 
 /* func_801CF12C */
-MATCH void PlChar_RunNinaRouteMode(void) {
+MATCH void PlChar_UpdateNinaRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharNinaRouteStepHandlers, step, g_Self);
 }
 
@@ -31,7 +31,7 @@ MATCH void PlChar_StartSpawnedActorTurn(void) {
 #include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"
 
 /* func_801CF500 */
-MATCH void PlChar_RunGarrRouteMode(void) {
+MATCH void PlChar_UpdateGarrRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharGarrRouteStepHandlers, step, g_Self);
 }
 

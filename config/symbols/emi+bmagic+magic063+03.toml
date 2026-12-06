@@ -19,7 +19,7 @@ BMagic_SuddenDeathBurstClose = { addr = 0x801EF5CC, type = "func", source = "Sud
 Effect_StepOrbit = { addr = 0x801EF704, type = "func", source = "Turns the orbiting effect of magic063 one step around its battler and ages its timers." }
 Effect_SetOrbitModelMatrix = { addr = 0x801EF994, type = "func", source = "Sets the model matrix from the orbit effect's angle and position." }
 BMagic_SuddenDeathMoteDraw = { addr = 0x801EFA5C, type = "func", source = "SuddenDeath effect routine: mote draw. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_SuddenDeathOrbitRun = { addr = 0x801EFD7C, type = "func", source = "SuddenDeath effect routine: orbit run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_SuddenDeathOrbitUpdate = { addr = 0x801EFD7C, type = "func", source = "SuddenDeath effect routine: orbit run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SuddenDeathOrbitStart = { addr = 0x801EFE04, type = "func", source = "SuddenDeath effect routine: orbit start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SuddenDeathOrbitBrighten = { addr = 0x801EFF18, type = "func", source = "SuddenDeath effect routine: orbit brighten. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SuddenDeathOrbitCircle = { addr = 0x801EFFE8, type = "func", source = "SuddenDeath effect routine: orbit circle. Role read from the body, with the port's routine at the same address as evidence." }
@@ -27,5 +27,5 @@ BMagic_SuddenDeathOrbitSpin = { addr = 0x801F00F0, type = "func", source = "Sudd
 BMagic_SuddenDeathOrbitFade = { addr = 0x801F0220, type = "func", source = "SuddenDeath effect routine: orbit fade. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SuddenDeathMoteAlloc = { addr = 0x801F0354, type = "func", source = "SuddenDeath effect routine: mote alloc. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0400, source = "Handlers of magic063 (SuddenDeath), run by header.mode (byte 0x01)." }
-g_BMagicSuddenDeathOrbitStepHandlers = { addr = 0x801F0440, source = "table BMagic_SuddenDeathOrbitRun dispatches by its mode, step or sub-step index" }
+g_BMagicSuddenDeathOrbitStepHandlers = { addr = 0x801F0440, source = "table BMagic_SuddenDeathOrbitUpdate dispatches by its mode, step or sub-step index" }
 g_BMagicOrbit = { addr = 0x801F1054, type = "BMagicOrbit*", source = "Work record of the orbiting sub-effect of magic063 whose handlers run by header.step (byte 0x02)." }

@@ -58,7 +58,7 @@ MATCH s32 func_801EEF3C(void) {
 }
 
 /* func_801EEF80 */
-MATCH void BMagic_TimedBlowCopyRun(void) {
+MATCH void BMagic_TimedBlowCopyUpdate(void) {
     StepHandlers5 handlers;
 
     handlers = g_BMagicTimedBlowCopyStepHandlers;

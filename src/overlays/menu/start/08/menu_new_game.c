@@ -22,7 +22,7 @@ MATCH void Menu_StartNewGame(void) {
             *p = 0;
             p -= 2;
         }
-        SYS_ThreadReplace(Game_RunMain);
+        SYS_ThreadReplace(Game_UpdateMain);
     }
     if (WINDOW_EFFECT_BUSY()) {
         Menu_DrawClutStrip(g_WindowClut);

@@ -2,7 +2,7 @@
 g_SceneEventStep_u8 = { addr = 0x801448EC, type = "u8", alias = true, source = "The scene event step byte as a u8 array; the commu01 menu steps read and step it." }
 g_EmiOverlayHeader = { addr = 0x801D0C00, source = "The overlay's payload prologue: the overlay id word the EMI loader compares with the archive's table of contents." }
 g_FairyChannelColors = { addr = 0x801D0C04, type = "u8", source = "The RGB colours of the four channel bars, one triple each." }
-Fairy_Commu01Run = { addr = 0x801D0C2C, type = "func", source = "Entry of the commu01 scene: runs the step handler the commu step byte selects from g_Commu01StepHandlers." }
+Fairy_Commu01Update = { addr = 0x801D0C2C, type = "func", source = "Entry of the commu01 scene: runs the step handler the commu step byte selects from g_Commu01StepHandlers." }
 Fairy_Commu01Start = { addr = 0x801D0C68, type = "func", source = "Step 0: puts the cell cursor on the idle fairies, shows the overview message and advances the step." }
 Fairy_Commu01PickCell = { addr = 0x801D0CAC, type = "func", source = "Step 1: moves the cell cursor over the idle fairies, rooms and job types; confirming a cell that has jobs, or an unlocked room, advances the step." }
 Fairy_Commu01DispatchMode = { addr = 0x801D0E44, type = "func", source = "Step 2: runs the handler the saved cursor zone selects from g_Commu01Step2StepHandlers." }

@@ -201,12 +201,12 @@ extern u8                           D_801EC328;
 extern PanelOwner D_801ED9B0[];
 /* Prototypes the images of this group share. */
 /* func_80096A74 */
-void              Battle_RunAttackCommand(void);
+void              Battle_UpdateAttackCommand(void);
 /* func_80096F00 */
-void              Battle_RunAbilityCommand(void);
-void              Battle_RunExamineCommand(void);
+void              Battle_UpdateAbilityCommand(void);
+void              Battle_UpdateExamineCommand(void);
 /* func_8009834C */
-void              Battle_RunItemCommand(void);
+void              Battle_UpdateItemCommand(void);
 /* func_8009B274 */
 void              Battle_RunEscapeCommand(void);
 void              Battle_TriggerEnemyEvents(void);

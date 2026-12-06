@@ -5,7 +5,7 @@
 /* Mode table for the shop's current menu state, indexed by the shared shop-state byte g_MenuStep.sub_step. */
 
 /* func_801D39BC */
-MATCH void Menu_RunInn(void) {
+MATCH void Menu_UpdateInn(void) {
     SYS_DISPATCH_BYTE(g_InnSubStepHandlers, g_MenuStep.sub_step);
 }
 
@@ -34,7 +34,7 @@ MATCH void Menu_InnOpen(void) {
 /* Step table dispatched by the shop state counter. */
 
 /* func_801D3AA8 */
-MATCH void Menu_RunInnMenu(void) {
+MATCH void Menu_UpdateInnMenu(void) {
     SYS_DISPATCH_BYTE(g_InnMenuStepHandlers, g_MenuStep.state);
 }
 
@@ -211,7 +211,7 @@ MATCH void Menu_InnMenuChoiceOut(void) {
 /* Step table dispatched by the shop state counter. */
 
 /* func_801D41B0 */
-MATCH void Menu_RunInnRest(void) {
+MATCH void Menu_UpdateInnRest(void) {
     SYS_DISPATCH_BYTE(g_InnRestStepHandlers, g_MenuStep.state);
 }
 

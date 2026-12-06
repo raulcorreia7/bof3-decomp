@@ -1,7 +1,7 @@
 ["emi/scenario/scena17/00"]
 g_SceneOverlayHeader = { addr = 0x801F6C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
 g_CreditsText = { addr = 0x801F6C04, source = "Start of the scena17 strings: the staff credits text lines that begin with Presented by." }
-Scene_EndingRunStart = { addr = 0x801F771C, type = "func", source = "Dispatches the ending start handlers by index." }
+Scene_EndingUpdateStart = { addr = 0x801F771C, type = "func", source = "Dispatches the ending start handlers by index." }
 Scene_EnterSaveArea = { addr = 0x801F7750, type = "func", source = "resets the palette, enables area drawing and requests the end-game save area, then advances the scene mode" }
 Scene_EndingSaveSnapshot = { addr = 0x801F77B4, type = "func", source = "Draws the end-game save area and copies the frame to VRAM x 0x2C0." }
 Scene_EndingRunStage = { addr = 0x801F789C, type = "func", source = "Dispatches D_801F9748 by the stage byte D_80146873." }

@@ -320,7 +320,7 @@ MATCH static void BMagic_ThundrBreathThunderBoltDraw(void) {
 }
 
 /* func_801F020C */
-MATCH void BMagic_ThundrBreathThunderSparkRun(void) {
+MATCH void BMagic_ThundrBreathThunderSparkUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicThundrBreathThunderSparkStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_ThundrBreathThunderSparkDrawFan();

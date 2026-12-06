@@ -18,10 +18,10 @@ MATCH void func_801CF554(void) {
 }
 
 /* func_801CF564 */
-#include "overlays/plchar/shared/PlChar_RunCharacterRouteMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
 
 /* func_801CF5A8 */
-#include "overlays/plchar/shared/PlChar_RunCharacterMode.h"
+#include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
 
 Callback g_PlCharTeepoRouteStepHandlers[3] = {PlChar_StartTurnTeepo, PlChar_RunStepScriptTeepo, Actor_EndRoute};
 
@@ -31,5 +31,5 @@ Callback g_PlCharFacingTurnSubStepHandlers[3]     = {func_801CEF54, PlChar_Updat
 
 Callback g_PlCharReiRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
 
-Callback g_PlCharRouteModeHandlers[3]     = {PlChar_RunTeepoRouteMode, PlChar_RunReiRouteMode, func_801CF544};
+Callback g_PlCharRouteModeHandlers[3]     = {PlChar_UpdateTeepoRouteMode, PlChar_UpdateReiRouteMode, func_801CF544};
 Callback g_PlCharCharacterModeHandlers[3] = {PlChar_RunPersonalActionMode, PlChar_ClearFieldMode, func_801CF554};

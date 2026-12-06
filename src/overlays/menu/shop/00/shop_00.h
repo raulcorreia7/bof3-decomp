@@ -279,7 +279,7 @@ extern u8            g_MenuCommandRows[][5];
 extern u8*           g_MenuAbilityListNames[4];
 extern u8            D_801E5BC8[];
 /* D_801E5BEC */
-extern Callback      g_PartySwapStepHandlers[PARTY_SWAP_STEP_COUNT];
+extern Callback      g_PartySwapSubStepHandlers[PARTY_SWAP_STEP_COUNT];
 /* D_801E5BFC */
 extern Callback      g_PartySwapOpenStepHandlers[PARTY_SWAP_SUB0_COUNT];
 /* D_801E5C08 */
@@ -300,7 +300,7 @@ extern SpriteRunPart g_ShopSkillInkCaptionLeft[4];
 extern SpriteRunPart g_ShopSkillInkCaptionMiddle[3];
 extern SpriteRunPart g_ShopSkillInkCaptionRight[4];
 /* D_801E5CE8 */
-extern Callback      g_SkillInkStepHandlers[SKILL_INK_STEP_COUNT];
+extern Callback      g_SkillInkSubStepHandlers[SKILL_INK_STEP_COUNT];
 /* D_801E5CFC */
 extern Callback      g_SkillInkSub2StepHandlers[SKILL_INK_SUB2_COUNT];
 /* D_801E5D10 */
@@ -310,7 +310,7 @@ extern u8            D_801E5D1C[];
 extern Callback      g_AbilityStockCommands[];
 extern u8            D_801E5D38[];
 /* D_801E5D3C */
-extern Callback      g_ShopStep9StepHandlers[SHOP_STEP9_COUNT];
+extern Callback      g_ShopStep9SubStepHandlers[SHOP_STEP9_COUNT];
 /* D_801E5D48 */
 extern Callback      g_ShopStep9Sub0StepHandlers[SHOP_STEP9_SUB0_COUNT];
 /* D_801E5D50 */
@@ -468,11 +468,11 @@ void Shop_SellOnlyClose(void);
 s32  Shop_ApplyPercent(s32 value, s32 percent);
 u32  Shop_GetSellPrice(ItemCategory category, s32 item_id, s32 antique_shop);
 /* func_801D39BC */
-void Menu_RunInn(void);
+void Menu_UpdateInn(void);
 /* func_801D39F8 */
 void Menu_InnOpen(void);
 /* func_801D3AA8 */
-void Menu_RunInnMenu(void);
+void Menu_UpdateInnMenu(void);
 /* func_801D3AE4 */
 void Menu_InnMenuHeaderIn(void);
 /* func_801D3B98 */
@@ -486,7 +486,7 @@ void Menu_InnMenuNoMoney(void);
 /* func_801D408C */
 void Menu_InnMenuChoiceOut(void);
 /* func_801D41B0 */
-void Menu_RunInnRest(void);
+void Menu_UpdateInnRest(void);
 /* func_801D41EC */
 void Menu_InnRestFadeOut(void);
 /* func_801D430C */
@@ -547,7 +547,7 @@ void Menu_SaveWaitAnswer(void);
 /* func_801D60B0 */
 void Menu_InnClose(void);
 /* func_801D6184 */
-void Shop_RunCampRest(void);
+void Shop_UpdateCampRest(void);
 /* func_801D61C0 */
 void Shop_CampRestPauseMusic(void);
 /* func_801D62DC */
@@ -571,7 +571,7 @@ void func_801D6F00(void);
 /* Menu_ClearSaveSlots */
 void Menu_ClearSaveSlots(void);
 /* func_801D7344 */
-void Menu_RunInoculation(void);
+void Menu_UpdateInoculation(void);
 /* func_801D7380 */
 void Menu_InoculationSlideIn(void);
 /* func_801D7444 */
@@ -607,9 +607,9 @@ void Menu_DrawInventoryWindow(MenuPanelTask* task);
 void SAVE_DrawSlot(u8 index, s32 left, s32 top, SaveSlotRow* slot);
 void SAVE_DrawPortTabs(s16 x, s16 y, u32 tab_flags, u8 port, u8 variant);
 /* func_801DE188 */
-void Menu_RunPartySwap(void);
+void Menu_UpdatePartySwap(void);
 /* func_801DE1C4 */
-void Menu_RunPartySwapOpen(void);
+void Menu_UpdatePartySwapOpen(void);
 /* func_801DE200 */
 void Menu_PartySwapOpenInit(void);
 void Menu_StartFadeIn(void);
@@ -620,7 +620,7 @@ void Menu_PartySwapSlideIn(void);
 /* func_801DE4C8 */
 void Menu_PickPartyMember(void);
 /* func_801DE850 */
-void Menu_RunPartySwapReplace(void);
+void Menu_UpdatePartySwapReplace(void);
 /* func_801DE88C */
 void Menu_PartySwapReplaceOpen(void);
 /* func_801DE8E8 */
@@ -631,13 +631,13 @@ void Menu_PartySwapReplaceChoose(void);
 void Menu_PartySwapReplaceEnd(void);
 void func_801DF00C(s32 panel_x, s32 panel_y);
 /* func_801DF978 */
-void Menu_RunSkillInk(void);
+void Menu_UpdateSkillInk(void);
 /* func_801DF9B4 */
 void Menu_SkillInkOpen(void);
 /* func_801DF9EC */
 void Menu_SkillInkChooseCommand(void);
 /* func_801DFDB8 */
-void Menu_RunSkillInkSub2(void);
+void Menu_UpdateSkillInkSub2(void);
 /* func_801DFDF4 */
 void Menu_SkillInkSub2Step0(void);
 /* func_801E0028 */
@@ -649,7 +649,7 @@ void Menu_SkillInkSub2Step3(void);
 /* func_801E05E0 */
 void Menu_SkillInkSub2Step4(void);
 /* func_801E092C */
-void Menu_RunSkillInkSub3(void);
+void Menu_UpdateSkillInkSub3(void);
 /* func_801E0968 */
 void Menu_SkillInkSub3Step0(void);
 /* func_801E09F4 */
@@ -663,7 +663,7 @@ void Shop_DrawAbilityStock(MenuPanelTask* task);
 /* func_801E1710 */
 void Shop_DrawSkillList(MenuPanelTask* task);
 /* func_801E1B80 */
-void Menu_RunAbilityStockSort(s32 cursor_row);
+void Menu_UpdateAbilityStockSort(s32 cursor_row);
 /* func_801E1BCC */
 void Menu_PackAbilityStock(void);
 /* func_801E1C88 */
@@ -673,15 +673,15 @@ void Menu_SortAbilityStockByCostAscending(void);
 /* func_801E1E80 */
 void Shop_DrawSkillInkCount(s16 panel_x, s16 panel_y);
 /* func_801E200C */
-void Shop_RunStep9(void);
+void Shop_UpdateStep9(void);
 /* func_801E2048 */
-void Shop_RunStep9Sub0(void);
+void Shop_UpdateStep9Sub0(void);
 /* func_801E2084 */
 void Shop_Step9Sub0Step0(void);
 /* func_801E20CC */
 void Shop_Step9Sub0Step1(void);
 /* func_801E2114 */
-void Shop_RunStep9Sub1(void);
+void Shop_UpdateStep9Sub1(void);
 /* func_801E2150 */
 void Shop_Step9Sub1Step0(void);
 /* func_801E2474 */
@@ -689,7 +689,7 @@ void Shop_Step9Sub1Step1(void);
 /* func_801E254C */
 void Shop_Step9Sub1Step2(void);
 /* func_801E2590 */
-void Shop_RunStep9Sub2(void);
+void Shop_UpdateStep9Sub2(void);
 /* func_801E25CC */
 void Shop_Step9Sub2Step0(void);
 /* func_801E2610 */

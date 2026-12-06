@@ -31,7 +31,7 @@ MATCH void func_800B0118(void) {
 }
 
 /* func_800B0180 */
-MATCH static void Battle_RunChoicePanelMode(void) {
+MATCH static void Battle_UpdateChoicePanelMode(void) {
     ModeHandlers5 handlers;
 
     handlers = g_BattleChoicePanelModeHandlers;
@@ -629,7 +629,7 @@ MATCH static void Battle_DrawSelectionFrame(s16 x, s16 y, s32 width, s16 height,
 }
 
 /* func_800B2088 */
-MATCH void Battle_RunPanelMode(void) {
+MATCH void Battle_UpdatePanelMode(void) {
     g_BattlePanelModeHandlers[g_UIPanelCurrent->mode]();
 }
 
@@ -690,7 +690,7 @@ MATCH void Battle_PanelSlideOutOption(void) {
 }
 
 /* func_800B2258 */
-MATCH void Battle_RunAbilityListPanel(void) {
+MATCH void Battle_UpdateAbilityListPanel(void) {
     g_BattleAbilityListPanelStepHandlers[g_UIPanelCurrent->state]();
     func_800B2C90(g_UIPanelCurrent);
 }
@@ -717,7 +717,7 @@ MATCH void Battle_AbilityListPanelSlideIn(void) {
  * panel renderer.
  */
 /* func_800B232C */
-MATCH void Battle_RunEquipComparePanel(void) {
+MATCH void Battle_UpdateEquipComparePanel(void) {
     g_BattleEquipComparePanelStepHandlers[BATTLE_PANEL_TASK->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
     Battle_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_PartyBattleOrder[g_UIPanelCurrent->v.selection.member]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy,
@@ -749,7 +749,7 @@ MATCH void Battle_EquipComparePanelSlideIn(void) {
 }
 
 /* func_800B2478 */
-MATCH void Battle_RunEquipChoicePanel(void) {
+MATCH void Battle_UpdateEquipChoicePanel(void) {
     g_BattleEquipChoicePanelStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawEquipChoiceWindow(g_UIPanelCurrent);
 }
@@ -1323,9 +1323,10 @@ static u8     s_gap_800B6DDA_1          = 0x00;
 SpriteRunPart s_BattlePanelValueRun[14] = {
     {0, 0, 11}, {1, 0, 12}, {4, 0, 1}, {5, 0, 1}, {6, 0, 1}, {7, 0, 1}, {8, 0, 1}, {9, 0, 1}, {10, 0, 1}, {11, 0, 1}, {12, 0, 9}, {14, 0, 10}, {15, 0, 3}, {0, 0, SPRITE_RUN_END},
 };
-static u8 s_gap_800B6E06_0             = 0x00;
-static u8 s_gap_800B6E06_1             = 0x00;
-Callback  g_BattlePanelModeHandlers[6] = {UI_CursorDrawPanel, Battle_DrawInventoryPanel, Battle_RunAbilityListPanel, Battle_RunEquipComparePanel, Battle_RunEquipChoicePanel, Battle_RunUseEquipPanel};
+static u8 s_gap_800B6E06_0                         = 0x00;
+static u8 s_gap_800B6E06_1                         = 0x00;
+Callback  g_BattlePanelModeHandlers[6]             = {UI_CursorDrawPanel,     Battle_DrawInventoryPanel, Battle_UpdateAbilityListPanel, Battle_UpdateEquipComparePanel, Battle_UpdateEquipChoicePanel,
+                                                      Battle_RunUseEquipPanel};
 Callback  g_BattleInventoryPanelStepHandlers[5]    = {Battle_DoNothing_800B20CC, Battle_PanelSlideLeft, Battle_InventoryPanelSlideRight, Battle_InventoryPanelSlideSettle, Battle_PanelSlideOutOption};
 Callback  g_BattleAbilityListPanelStepHandlers[3]  = {Battle_DoNothing_800B20CC, Battle_PanelSlideOutOption_800B22AC, Battle_AbilityListPanelSlideIn};
 Callback  g_BattleEquipComparePanelStepHandlers[4] = {Battle_DoNothing_800B20CC, Battle_PanelSlideOutMenu, Menu_SetPosX_800B23F8, Battle_EquipComparePanelSlideIn};

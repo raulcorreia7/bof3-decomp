@@ -9,7 +9,7 @@ static u8   Shisu_ScoreDish(void);
 
 /* The shisu overlay entry: the shared menu step byte selects the handler. */
 /* func_801D0D80 */
-MATCH void Menu_RunShisuStep(void) {
+MATCH void Menu_UpdateShisuStep(void) {
     SYS_DISPATCH_BYTE(g_ShisuStepHandlers, g_MenuStep.step);
 }
 
@@ -35,7 +35,7 @@ MATCH void Shisu_Begin(void) {
 }
 
 /* func_801D0E4C */
-MATCH void Menu_RunShisuStep1(void) {
+MATCH void Menu_UpdateShisuStep1(void) {
     SYS_DISPATCH_BYTE(g_ShisuStep1SubStepHandlers, g_MenuStep.sub_step);
 }
 
@@ -60,7 +60,7 @@ MATCH void Shisu_FadeInWait(void) {
 }
 
 /* func_801D0F24 */
-MATCH void Menu_RunShisuStep3(void) {
+MATCH void Menu_UpdateShisuStep3(void) {
     SYS_DISPATCH_BYTE(g_ShisuStep3SubStepHandlers, g_MenuStep.sub_step);
 }
 
@@ -127,7 +127,7 @@ MATCH void Shisu_End(void) {
 }
 
 /* func_801D11A4 */
-MATCH void Menu_RunShisuStep2(void) {
+MATCH void Menu_UpdateShisuStep2(void) {
     Menu_DrawClutStrip(g_WindowClut);
     g_ShisuStep2SubStepHandlers[g_MenuStep.sub_step]();
 }
@@ -192,8 +192,8 @@ MATCH void Shisu_RunCommandMenu(void) {
     if (g_ShisuIngredients.rounds != 0) {
         D_801DA0FC = D_801DA084 + g_ShisuBaseScale * 0xA00;
     }
-    Shisu_RunBase();
-    Shisu_RunTopping();
+    Shisu_UpdateBase();
+    Shisu_UpdateTopping();
 }
 
 MATCH void Shisu_RunIngredientMenu(void) {
@@ -304,8 +304,8 @@ MATCH void Shisu_RunIngredientMenu(void) {
     if (g_ShisuIngredients.rounds != 0) {
         D_801DA0FC = D_801DA084 + g_ShisuBaseScale * 0xA00;
     }
-    Shisu_RunBase();
-    Shisu_RunTopping();
+    Shisu_UpdateBase();
+    Shisu_UpdateTopping();
 }
 
 /* func_801D1898 */
@@ -314,8 +314,8 @@ MATCH void Menu_RunShisuStep2Sub2(void) {
 
     handler = g_ShisuStep2Sub2StepHandlers[g_MenuStep.state];
     handler();
-    Shisu_RunBase();
-    Shisu_RunTopping();
+    Shisu_UpdateBase();
+    Shisu_UpdateTopping();
 }
 
 /* func_801D18E4 */

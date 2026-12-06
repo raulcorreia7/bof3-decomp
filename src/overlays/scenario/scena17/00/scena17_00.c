@@ -13,7 +13,7 @@ static void func_801F8FAC(s32 x, s32 y, s32 color, u8 semi_trans);
 static void Scene_RunSaveMenu(void);
 
 /* func_801F771C */
-MATCH static void Scene_EndingRunStart(void) {
+MATCH static void Scene_EndingUpdateStart(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
 

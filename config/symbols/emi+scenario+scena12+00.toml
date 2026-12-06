@@ -28,7 +28,7 @@ Scene_StartScript_801F7518 = { addr = 0x801F7518, type = "func", source = "start
 Scene_BoostCounterRun = { addr = 0x801F759C, type = "func", source = "draws the counter and ends the task once the message request is gone" }
 Scene_BoostCounterDraw = { addr = 0x801F75EC, type = "func", source = "draws the header bar and the boost counter number" }
 Menu_DrawHeaderBar = { addr = 0x801F765C, type = "func", source = "Draws the header bar window from x, y, width and height with window_style (the callers pass the master menu frame rect and D_80144952)." }
-Scene_RunActorMode = { addr = 0x801F7BA8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorMode = { addr = 0x801F7BA8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ClearActor = { addr = 0x801F7E14, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_DrawBeamLine = { addr = 0x801F7E34, type = "func", source = "draws one additive line between two projected points at a shade" }
 Scene_RunFrame = { addr = 0x801F7F28, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
@@ -72,7 +72,7 @@ Scene_RemoveMomo = { addr = 0x801FD128, type = "func", source = "Removes charact
 Scene_RemoveAdultNina = { addr = 0x801FD150, type = "func", source = "Removes character 8 (CHAR_ID_NINA_ADULT) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 g_SceneEntityDispatch = { addr = 0x801FD178, source = "scenario entity dispatch table" }
 g_SceneActorStepHandlers = { addr = 0x801FD184, source = "table Scene_RunActorStep dispatches by its mode, step or sub-step index" }
-g_SceneActorModeHandlers = { addr = 0x801FD198, source = "table of Scene_RunActorMode" }
+g_SceneActorModeHandlers = { addr = 0x801FD198, source = "table of Scene_UpdateActorMode" }
 g_SceneFrameHandlers = { addr = 0x801FD1B8, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FD1C4, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FD1EC, source = "scenario actor dispatch table" }

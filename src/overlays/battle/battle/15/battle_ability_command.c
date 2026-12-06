@@ -5,12 +5,12 @@ static void Battle_InitAbilityPanel(void);
 static bool Battle_IsAbilityLocked(void);
 
 /* func_80096F00 */
-MATCH void Battle_RunAbilityCommand(void) {
+MATCH void Battle_UpdateAbilityCommand(void) {
     g_BattleAbilityCommandStepHandlers[g_Battle.ui_step]();
 }
 
 /* func_80096F3C */
-MATCH void Battle_RunAbilityCommandMode(void) {
+MATCH void Battle_UpdateAbilityCommandMode(void) {
     g_BattleAbilityCommandStepHandlers[g_Battle.ui_mode + 6u]();
 }
 
@@ -242,7 +242,7 @@ MATCH void Battle_RouteAbilityTarget(void) {
 }
 
 /* func_8009773C */
-MATCH void Battle_RunAbilityCommandSubstate(void) {
+MATCH void Battle_UpdateAbilityCommandSubstate(void) {
     u8* substate_base;
     u32 substate;
 
@@ -382,7 +382,7 @@ MATCH void Battle_SetPhaseStep(void) {
 }
 
 /* func_80097D1C */
-MATCH void Battle_RunExamineCommandMode(void) {
+MATCH void Battle_UpdateExamineCommandMode(void) {
     g_BattleExamineStepHandlers[g_Battle.ui_mode - 4]();
 }
 
@@ -504,7 +504,7 @@ MATCH void Battle_OpenChoicePanel(void) {
 }
 
 Callback g_BattleAbilityCommandStepHandlers[17] = {
-    Battle_RunAbilityCommandMode,    Battle_ChooseAbility,       Battle_ResetAbilitySelection, Battle_RouteAbilityTarget,   Battle_RunAbilityCommandSubstate,
-    Battle_RunExamineCommandMode,    Battle_AddMessageAndStep,   Battle_SetCommandType,        Battle_SetCommandId,         Battle_SelectAbilityEnemyTarget,
+    Battle_UpdateAbilityCommandMode, Battle_ChooseAbility,       Battle_ResetAbilitySelection, Battle_RouteAbilityTarget,   Battle_UpdateAbilityCommandSubstate,
+    Battle_UpdateExamineCommandMode, Battle_AddMessageAndStep,   Battle_SetCommandType,        Battle_SetCommandId,         Battle_SelectAbilityEnemyTarget,
     Battle_SelectAbilityPartyTarget, Battle_ResetSelectionLatch, Battle_SetPhaseStep,          Battle_SetAbilityTargetSide, Battle_ToggleAbilityTargetSide,
     Battle_ResetSelectionLatch,      Battle_SetPhaseStep};

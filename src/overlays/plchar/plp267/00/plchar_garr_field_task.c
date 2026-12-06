@@ -5,7 +5,7 @@
 #include "overlays/plchar/shared/PlChar_RunStepScriptGarr.h"
 
 /* func_801CE610 */
-MATCH void PlChar_RunGarrFieldTaskMode(void) {
+MATCH void PlChar_UpdateGarrFieldTaskMode(void) {
     SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskStepHandlers, step, g_Self);
 }
 

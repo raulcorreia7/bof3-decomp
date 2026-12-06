@@ -327,7 +327,7 @@ extern u16                D_801CD0F4[4];
 /* D_801CD0FC */
 extern Callback           g_GameLeaderSwitchStepHandlers[5];
 /* D_801CD110 */
-extern Callback           g_GameMenuRunHandlers[2];
+extern Callback           g_GameMenuRunStepHandlers[2];
 /* D_801CD118 */
 extern Callback           g_GameBattleGatherStepHandlers[2];
 /* D_801CD120 */

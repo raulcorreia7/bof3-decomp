@@ -78,7 +78,7 @@ MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1B58 */
-#include "overlays/boss/shared/Boss_RunStep2.h"
+#include "overlays/boss/shared/Boss_UpdateStep2.h"
 
 MATCH static void func_800C1B9C(void) {
     Script_Select(0);
@@ -152,7 +152,7 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* func_800C1E2C */
-#include "overlays/boss/shared/Boss_RunModeEnemy2.h"
+#include "overlays/boss/shared/Boss_UpdateModeEnemy2.h"
 
 MATCH static void func_800C1E70(void) {
     D_800C27B4[SELF(Actor)->header.step]();

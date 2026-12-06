@@ -2,7 +2,7 @@
 #include "start_08.h"
 
 /* func_801E4ED4 */
-MATCH void Menu_RunLoadGame(void) {
+MATCH void Menu_UpdateLoadGame(void) {
     SYS_DISPATCH_BYTE(g_MenuLoadGameStepHandlers, g_MenuCampStep);
 }
 

@@ -13,7 +13,7 @@ BMagic_ThunderClapTask = { addr = 0x801EEC04, type = "func", source = "ThunderCl
 BMagic_ThunderClapStart = { addr = 0x801EEC5C, type = "func", source = "ThunderClap effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartOnZeroTick = { addr = 0x801EED24, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic143 (Thunder Clap)." }
 BMagic_DispatchEffectMode = { addr = 0x801EED70, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic143." }
-BMagic_ThunderClapBoltRun = { addr = 0x801EEDB4, type = "func", source = "ThunderClap effect routine: bolt run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_ThunderClapBoltUpdate = { addr = 0x801EEDB4, type = "func", source = "ThunderClap effect routine: bolt run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ThunderClapBoltStart = { addr = 0x801EEF10, type = "func", source = "ThunderClap effect routine: bolt start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ThunderClapBoltRise = { addr = 0x801EEF78, type = "func", source = "ThunderClap effect routine: bolt rise. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ThunderClapBoltFade = { addr = 0x801EF054, type = "func", source = "ThunderClap effect routine: bolt fade. Role read from the body, with the port's routine at the same address as evidence." }

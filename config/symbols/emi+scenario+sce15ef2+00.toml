@@ -1,21 +1,21 @@
 ["emi/scenario/sce15ef2/00"]
 g_SceneOverlayHeader = { addr = 0x801D0C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-Scene_Scenario15GlowRun = { addr = 0x801D0C04, type = "func", source = "Runs the glow disc by mode and draws it at the actor position with the radius in vel.x." }
+Scene_Scenario15GlowUpdate = { addr = 0x801D0C04, type = "func", source = "Runs the glow disc by mode and draws it at the actor position with the radius in vel.x." }
 func_801D0C0C = { addr = 0x801D0C0C, alias = true, source = "func_801D0C04+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_Scenario15GlowStart = { addr = 0x801D0C70, type = "func", source = "Starts the glow disc: sets the mode timer to 0x10 and clears the radius word." }
 Scene_Scenario15GlowGrow = { addr = 0x801D0CA0, type = "func", source = "Grows the glow disc radius by 0x10 per frame until the timer runs out." }
 Scene_Scenario15GlowHold = { addr = 0x801D0D00, type = "func", source = "Holds the glow disc for 16 frames." }
 Scene_Scenario15GlowShrink = { addr = 0x801D0D5C, type = "func", source = "Shrinks the glow disc radius by 0x10 per frame and clears the actor at the end." }
-Scene_Scenario15ScanRun = { addr = 0x801D0DA4, type = "func", source = "Runs the scan-bar effect by mode." }
+Scene_Scenario15ScanUpdate = { addr = 0x801D0DA4, type = "func", source = "Runs the scan-bar effect by mode." }
 Scene_EndScan = { addr = 0x801D0DE8, type = "func", source = "Sets the scan effect actor screen_x to 300, clears its timer, clears the scan bars and advances header.mode (byte 0x01)." }
 Scene_Scenario15ScanSpawn = { addr = 0x801D0E30, type = "func", source = "Claims a scan bar every 24 to 39 frames, updates the bars and leaves the mode when script var 0 reaches 14." }
 Scene_Scenario15ScanDrain = { addr = 0x801D0EC4, type = "func", source = "Updates the scan bars until none remain, then clears the actor." }
-Scene_Scenario15EllipseRun = { addr = 0x801D0EF8, type = "func", source = "Runs the screen ellipse by mode and draws it with the half sizes kept in screen_x and screen_y." }
+Scene_Scenario15EllipseUpdate = { addr = 0x801D0EF8, type = "func", source = "Runs the screen ellipse by mode and draws it with the half sizes kept in screen_x and screen_y." }
 Scene_Scenario15EllipseStart = { addr = 0x801D0F68, type = "func", source = "Starts the screen ellipse: 10 frames, half sizes cleared." }
 Scene_Scenario15EllipseGrow = { addr = 0x801D0F9C, type = "func", source = "Grows the screen ellipse by 0x15 and 9 per frame until the timer runs out." }
 Scene_Scenario15EllipseHold = { addr = 0x801D1008, type = "func", source = "Holds the screen ellipse until script var 0 reaches 9." }
 Scene_Scenario15EllipseShrink = { addr = 0x801D1050, type = "func", source = "Shrinks the screen ellipse by 7 and 3 per frame and clears the actor at the end." }
-Scene_Scenario15RedGradientRun = { addr = 0x801D10A4, type = "func", source = "Runs the red gradient fade by mode." }
+Scene_Scenario15RedGradientUpdate = { addr = 0x801D10A4, type = "func", source = "Runs the red gradient fade by mode." }
 Scene_Scenario15RedGradientStart = { addr = 0x801D10E8, type = "func", source = "Starts the red gradient fade with a 16 frame timer." }
 Scene_Scenario15RedGradientFadeIn = { addr = 0x801D1118, type = "func", source = "Draws the red gradient with a rising level for 16 frames." }
 Scene_Scenario15RedGradientFadeOut = { addr = 0x801D11A4, type = "func", source = "Draws the red gradient at full level, then lower for 16 frames, and ends the effect." }
@@ -27,6 +27,6 @@ Scene_UpdateScanBars = { addr = 0x801D1624, type = "func", source = "Steps and d
 Scene_Scenario15EllipseDraw = { addr = 0x801D17A0, type = "func", source = "Draws the shaded ellipse of triangles around the screen point 0xA0,0xF0." }
 Scene_DrawRedGradient = { addr = 0x801D19A8, type = "func", source = "Draws two red shaded polygons across the screen, with red at the center and black at the edges." }
 g_SceneEntityDispatch = { addr = 0x801D1B1C, source = "Mode table of the sce15ef2 scene effect: the entity handler calls the callback at the actor mode." }
-g_SceneScenario15ScanModeHandlers = { addr = 0x801D1B2C, source = "table Scene_Scenario15ScanRun dispatches by its mode, step or sub-step index" }
-g_SceneScenario15EllipseModeHandlers = { addr = 0x801D1B38, source = "table Scene_Scenario15EllipseRun dispatches by its mode, step or sub-step index" }
-g_SceneScenario15RedGradientModeHandlers = { addr = 0x801D1B48, source = "table Scene_Scenario15RedGradientRun dispatches by its mode, step or sub-step index" }
+g_SceneScenario15ScanModeHandlers = { addr = 0x801D1B2C, source = "table Scene_Scenario15ScanUpdate dispatches by its mode, step or sub-step index" }
+g_SceneScenario15EllipseModeHandlers = { addr = 0x801D1B38, source = "table Scene_Scenario15EllipseUpdate dispatches by its mode, step or sub-step index" }
+g_SceneScenario15RedGradientModeHandlers = { addr = 0x801D1B48, source = "table Scene_Scenario15RedGradientUpdate dispatches by its mode, step or sub-step index" }

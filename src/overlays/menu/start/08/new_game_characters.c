@@ -170,13 +170,13 @@ static u8 s_gap_801EBA44[2320] = {
     0xF8, 0xC0, 0x00, 0x2A, 0x08, 0x62, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 u8 s_CampMenuPanelIds[8] = {0x02, 0x01, 0x00, 0x0A, 0x08, 0x13, 0x09, 0x00};
-Callback g_MenuStartStepHandlers[MENU_START_STEP_COUNT] = {Menu_StartInit, Menu_RunStartMain, Menu_RunItems, Menu_RunSkills, Menu_RunEquip, Menu_RunPartyScreen, Menu_RunStats, Menu_RunConfig, Menu_StartStep8};
+Callback g_MenuStartStepHandlers[MENU_START_STEP_COUNT] = {Menu_StartInit, Menu_RunStartMain, Menu_UpdateItems, Menu_UpdateSkills, Menu_UpdateEquip, Menu_UpdatePartyScreen, Menu_RunStats, Menu_UpdateConfig, Menu_StartStep8};
 Callback g_MenuStartMainSubStepHandlers[3] = {Menu_StartChooseCampIcon, Menu_StartEnterCommand, func_801D1FB4};
 static u8 s_gap_801EC38C[8] = {
     0x09, 0x0B, 0x0A, 0x0C, 0x08, 0x0D, 0x0E, 0x00,
 };
 Callback g_MenuStatsSubStepHandlers[MENU_START_STEP6_COUNT] = {Menu_StatsOpen, Menu_StatsOpenWait, Menu_StatsChooseMember, Menu_StatsShowMember, Menu_StatsClose};
-Callback g_MenuItemsSubStepHandlers[MENU_START_STEP2_COUNT] = {Menu_ItemsOpen, Menu_ItemsOpenWait, Menu_ItemsChooseCommand, Menu_ItemsChooseItem, Menu_ItemsClose, Menu_RunItemsSort, Menu_ItemsConfirmDiscard, Menu_ItemsChooseTarget, Menu_ItemsIdle, Menu_ItemsBrowseVital, Menu_ItemsWaitUse};
+Callback g_MenuItemsSubStepHandlers[MENU_START_STEP2_COUNT] = {Menu_ItemsOpen, Menu_ItemsOpenWait, Menu_ItemsChooseCommand, Menu_ItemsChooseItem, Menu_ItemsClose, Menu_UpdateItemsSort, Menu_ItemsConfirmDiscard, Menu_ItemsChooseTarget, Menu_ItemsIdle, Menu_ItemsBrowseVital, Menu_ItemsWaitUse};
 Callback g_MenuItemsSortStepHandlers[3] = {func_801D3884, func_801D3A98, func_801D3D00};
 static u8 s_gap_801EC3E0[32] = {
     0x03, 0x00, 0x01, 0x02, 0x00, 0x00, 0x02, 0x00, 0x03, 0x00, 0x00, 0x00, 0x03, 0x00, 0x04, 0x05,
@@ -189,7 +189,7 @@ static u8 s_gap_801EC440[24] = {
     0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00,
 };
 u8 s_EquipSlotCategories[8] = {0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x46, 0x5F};
-Callback g_MenuSkillsStepHandlers[10] = {Menu_StartCursorReset, Menu_SkillsOpenWait, Menu_SkillsChooseCommand, Menu_SkillOrderPickMember, func_801D78FC, func_801D7E4C, func_801D8188, Menu_RunSkillsSubStep, func_801D8BA0, Menu_RunStartSkillsListStep};
+Callback g_MenuSkillsStepHandlers[10] = {Menu_StartCursorReset, Menu_SkillsOpenWait, Menu_SkillsChooseCommand, Menu_SkillOrderPickMember, func_801D78FC, func_801D7E4C, func_801D8188, Menu_UpdateSkillsSubStep, func_801D8BA0, Menu_UpdateStartSkillsListStep};
 static u8 s_gap_801EC488[16] = {
     0x2C, 0x00, 0x00, 0x00, 0x2D, 0x00, 0x00, 0x00, 0x2E, 0x00, 0x00, 0x00, 0x26, 0x00, 0x00, 0x00,
 };
@@ -610,7 +610,7 @@ SpriteRunPart g_NameEntryControlsFrame[54] = {
     {13, 5, 14}, {14, 0, 18}, {14, 1, 16}, {14, 2, 16}, {14, 3, 16}, {14, 4, 16}, {14, 5, 19}, {15, 0, 49}, {0, 0, SPRITE_RUN_END},
 };
 u8       s_CampMenuState[8] __attribute__((aligned(4))) = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00};
-Callback g_MenuCampStepHandlers[5]                      = {Menu_CampInit, Menu_RunCampChoice, Menu_UpdateCamp, Menu_RunLoadGame, Menu_ExitCamp};
+Callback g_MenuCampStepHandlers[5]                      = {Menu_CampInit, Menu_UpdateCampChoice, Menu_UpdateCamp, Menu_UpdateLoadGame, Menu_ExitCamp};
 Callback g_MenuCampChoiceStepHandlers[7]                = {Menu_CampChoiceBegin,   Menu_CampChoiceDelay, Menu_CampChoiceScanCards, Menu_CampChoiceSetupSlide,
                                                            Menu_CampChoiceSlideIn, Menu_CampChoicePick,  Menu_CampChoiceEnd};
 Callback D_801ED138[4]                                  = {Menu_NameEntryInit, Menu_NameEntryFadeIn, Menu_NameEntryPick, Menu_NameEntryEnd};

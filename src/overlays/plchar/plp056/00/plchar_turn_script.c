@@ -3,7 +3,7 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801CE404 */
-MATCH void PlChar_RunRyuRouteMode(void) {
+MATCH void PlChar_UpdateRyuRouteMode(void) {
     g_PlCharRyuRouteModeStepHandlers[SELF(Actor)->header.step]();
 }
 

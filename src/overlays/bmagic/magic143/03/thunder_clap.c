@@ -39,7 +39,7 @@ static void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitt
 static void BMagic_ThunderClapBoltDrawFlash(void);
 
 /* func_801EEDB4 */
-MATCH static void BMagic_ThunderClapBoltRun(void) {
+MATCH static void BMagic_ThunderClapBoltUpdate(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
     func_800AF764();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
@@ -243,4 +243,4 @@ MATCH static void BMagic_ThunderClapBoltDrawFlash(void) {
     }
 }
 
-Callback g_BMagicEffectModeHandlers[5] = {BMagic_ThunderClapBoltRun, BMagic_ThunderClapBoltStart, BMagic_ThunderClapBoltRise, BMagic_ThunderClapBoltFade, Effect_CountDownByTwoAndEnd};
+Callback g_BMagicEffectModeHandlers[5] = {BMagic_ThunderClapBoltUpdate, BMagic_ThunderClapBoltStart, BMagic_ThunderClapBoltRise, BMagic_ThunderClapBoltFade, Effect_CountDownByTwoAndEnd};

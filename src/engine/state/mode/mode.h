@@ -7,11 +7,11 @@
 void Game_ClearScriptActive(void);
 
 /* func_80196F78 */
-void       Game_RunCampMenu(void);
+void       Game_UpdateCampMenu(void);
 /* func_80196FFC */
 void       Game_LoadCampMenu(void);
 /* func_80197068 */
-void       Game_RunMain(void);
+void       Game_UpdateMain(void);
 /* func_801970EC */
 void       Game_NewGame(void);
 /* func_8019FA28 */
@@ -104,7 +104,7 @@ void Game_FadeStartBlack(void);
 /* func_801A8CB4 */
 s8   Game_CallArea(s32 handler_x, s32 handler_y);
 /* func_801B1AE8 */
-void Game_LeaderSwitchRun(void);
+void Game_LeaderSwitchUpdate(void);
 /* func_801B2950 */
 void Game_LeaderSwitchEnd(void);
 /* func_801B2A00 */

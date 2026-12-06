@@ -66,13 +66,13 @@ struct FishingPanelRows {
 };
 
 Callback g_FishingHUDStepHandlers[5] = {
-    (Callback)Fishing_HUDInit, (Callback)Area_DoNothing, (Callback)Fishing_HUDSlideIn, (Callback)Fishing_HUDRunMode, (Callback)Fishing_HUDSlideOut,
+    (Callback)Fishing_HUDInit, (Callback)Area_DoNothing, (Callback)Fishing_HUDSlideIn, (Callback)Fishing_HUDUpdateMode, (Callback)Fishing_HUDSlideOut,
 };
 Callback g_FishingHUDModeHandlers[4] = {
     (Callback)Area_DoNothing,
-    (Callback)Fishing_RunSubStep,
+    (Callback)Fishing_UpdateSubStep,
     (Callback)Fishing_CopyPlayerAnim,
-    (Callback)Fishing_RunHUDInitStep,
+    (Callback)Fishing_UpdateHUDInitStep,
 };
 Callback g_FishingSubStepHandlers[2] = {
     (Callback)Fishing_LoadAreaClut,
@@ -120,7 +120,7 @@ Callback g_FishingReelGaugeStepHandlers[3] = {
     (Callback)Fishing_ReelGaugeInit,
     (Callback)Fishing_ReelGaugeUpdate,
 };
-Callback g_FishingPopupStepHandlers[5] = {
+Callback g_FishingPopupModeHandlers[5] = {
     (Callback)Area_DoNothing, (Callback)Fishing_PopupInit, (Callback)Fishing_PopupSlideIn, (Callback)Fishing_PopupHold, (Callback)Fishing_PopupSlideOut,
 };
 u16 D_801E1DA0[6] = {
@@ -167,10 +167,10 @@ Callback g_FishingStepHandlers[17] = {
     (Callback)Area_DoNothing,          (Callback)Fishing_InitCursor,        (Callback)Fishing_StepPanelBack,    (Callback)Fishing_DrawCue0,      (Callback)Fishing_DrawCue1,
     (Callback)Fishing_ShopPageSlideIn, (Callback)Fishing_CatchPageNext,     (Callback)Fishing_CatchPageSlideIn, (Callback)Fishing_CatchPageShow, (Callback)Fishing_CatchPageIconOut,
     (Callback)Fishing_CatchPageIconIn, (Callback)Fishing_CatchPageSlideOut, (Callback)Fishing_RecordInit,       (Callback)func_801D5398,         (Callback)Fishing_RecordShow,
-    (Callback)func_801D5574,           (Callback)Fishing_RunSubStepByMode,
+    (Callback)func_801D5574,           (Callback)Fishing_UpdateSubStepByMode,
 };
-Callback g_FishingModeStepHandlers[6] = {
-    (Callback)Fishing_RunSubStep_801D576C, (Callback)Fishing_RunSubStep_801D5C48, (Callback)Fishing_RunSubStep_801D6000,
+Callback g_FishingModeModeHandlers[6] = {
+    (Callback)Fishing_UpdateSubStep_801D576C, (Callback)Fishing_RunSubStep_801D5C48, (Callback)Fishing_RunSubStep_801D6000,
     (Callback)Fishing_RunSubStep_801D6554, (Callback)Fishing_RunSubStep_801D69E8, (Callback)Fishing_RunSubStep_801D6EC4,
 };
 Callback D_801E1FD4[5] = {
@@ -304,7 +304,7 @@ Callback D_801E22C8[2] = {
     (Callback)Fishing_EntryEnd,
 };
 Callback g_FishingMenuStepHandlers[5] = {
-    (Callback)Fishing_MenuOpen, (Callback)Fishing_MenuWaitOpen, (Callback)Fishing_MenuTabSelect, (Callback)Fishing_MenuTabRun, (Callback)Fishing_MenuClose,
+    (Callback)Fishing_MenuOpen, (Callback)Fishing_MenuWaitOpen, (Callback)Fishing_MenuTabSelect, (Callback)Fishing_MenuTabUpdate, (Callback)Fishing_MenuClose,
 };
 Callback g_FishingMenuTabHandlers[3] = {
     (Callback)Fishing_MenuEquipRun,

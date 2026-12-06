@@ -1,7 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Runs the page step that g_UIMessageStep selects: wait for input, then the phase ticker. */
-MATCH void UI_MessageRunPage(void) {
+MATCH void UI_MessageUpdatePage(void) {
     void (*table[2])(void) = {UI_MessageWaitInput, func_8015102C};
 
     table[g_UIMessageStep]();

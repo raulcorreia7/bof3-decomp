@@ -682,9 +682,9 @@ MATCH void func_801C05AC(void) {
                 g_GameState = member;
                 SELF_SET(member);
                 if (g_Game.members[i].slot == 0) {
-                    Party_RunLeader();
+                    Party_UpdateLeader();
                 } else {
-                    Party_RunFollower();
+                    Party_UpdateFollower();
                 }
             }
         }

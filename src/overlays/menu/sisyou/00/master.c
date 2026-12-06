@@ -21,7 +21,7 @@ static inline void Master_RequestMasterMessage(u8* state, s32 offset) {
     g_MenuMasterSubStep++;
 }
 
-/* Sisyou step table: the seven step handlers Master_Start, Master_RunGreeting, Master_RunOffer, Master_RunEnroll, Master_RunQuit, Master_RunLesson and Menu_ApplyMasterMode, indexed by the step byte g_MenuMasterStep. */
+/* Sisyou step table: the seven step handlers Master_Start, Master_UpdateGreeting, Master_UpdateOffer, Master_UpdateEnroll, Master_UpdateQuit, Master_UpdateLesson and Menu_ApplyMasterMode, indexed by the step byte g_MenuMasterStep. */
 
 MATCH void Menu_UpdateMaster(void) {
     SYS_DISPATCH_BYTE(g_MasterMenuStepHandlers, g_MenuMasterStep);
@@ -45,10 +45,10 @@ MATCH void Master_Start(void) {
     g_MenuMasterStep = step;
 }
 
-/* Sub-handler table of sisyou step 1 (g_MasterMenuStepHandlers[1] is Master_RunGreeting); the sub-step byte g_MenuMasterSubStep selects the entry. */
+/* Sub-handler table of sisyou step 1 (g_MasterMenuStepHandlers[1] is Master_UpdateGreeting); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D2688 */
-MATCH void Master_RunGreeting(void) {
+MATCH void Master_UpdateGreeting(void) {
     SYS_DISPATCH_BYTE(g_MasterGreetingStepHandlers, g_MenuMasterSubStep);
 }
 
@@ -76,10 +76,10 @@ MATCH void Master_GreetingEnd(void) {
     g_MenuMasterSubStep = 0;
 }
 
-/* Sub-handler table of sisyou step 2 (g_MasterMenuStepHandlers[2] is Master_RunOffer); the sub-step byte g_MenuMasterSubStep selects the entry. */
+/* Sub-handler table of sisyou step 2 (g_MasterMenuStepHandlers[2] is Master_UpdateOffer); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D278C */
-MATCH void Master_RunOffer(void) {
+MATCH void Master_UpdateOffer(void) {
     SYS_DISPATCH_BYTE(g_MasterOfferSubStepHandlers, g_MenuMasterSubStep);
 }
 
@@ -165,10 +165,10 @@ MATCH void Master_StartFarewell(void) {
     g_MenuMasterSubStep = 0;
 }
 
-/* Sub-handler table of sisyou step 3 (g_MasterMenuStepHandlers[3] is Master_RunEnroll); the sub-step byte g_MenuMasterSubStep selects the entry. */
+/* Sub-handler table of sisyou step 3 (g_MasterMenuStepHandlers[3] is Master_UpdateEnroll); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D2BE8 */
-MATCH void Master_RunEnroll(void) {
+MATCH void Master_UpdateEnroll(void) {
     SYS_DISPATCH_BYTE(g_MasterEnrollSubStepHandlers, g_MenuMasterSubStep);
 }
 
@@ -255,10 +255,10 @@ MATCH void Master_WaitEnrollMessage(void) {
     Master_RunActivePanelMessage(state);
 }
 
-/* Sub-handler table of sisyou step 4 (g_MasterMenuStepHandlers[4] is Master_RunQuit); the sub-step byte g_MenuMasterSubStep selects the entry. */
+/* Sub-handler table of sisyou step 4 (g_MasterMenuStepHandlers[4] is Master_UpdateQuit); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D32D4 */
-MATCH void Master_RunQuit(void) {
+MATCH void Master_UpdateQuit(void) {
     SYS_DISPATCH_BYTE(g_MasterQuitSubStepHandlers, g_MenuMasterSubStep);
 }
 
@@ -341,10 +341,10 @@ MATCH void Master_WaitQuitMessage(void) {
     Master_RunActivePanelMessage(state);
 }
 
-/* Sub-handler table of sisyou step 5 (g_MasterMenuStepHandlers[5] is Master_RunLesson); the sub-step byte g_MenuMasterSubStep selects the entry. */
+/* Sub-handler table of sisyou step 5 (g_MasterMenuStepHandlers[5] is Master_UpdateLesson); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D3924 */
-MATCH void Master_RunLesson(void) {
+MATCH void Master_UpdateLesson(void) {
     SYS_DISPATCH_BYTE(g_MasterLessonSubStepHandlers, g_MenuMasterSubStep);
 }
 
@@ -646,7 +646,7 @@ s16 g_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT] = {
 
 /* Step and sub-step handlers. */
 Callback g_MasterMenuStepHandlers[MASTER_MENU_STEP_COUNT] = {
-    Master_Start, Master_RunGreeting, Master_RunOffer, Master_RunEnroll, Master_RunQuit, Master_RunLesson, Menu_ApplyMasterMode,
+    Master_Start, Master_UpdateGreeting, Master_UpdateOffer, Master_UpdateEnroll, Master_UpdateQuit, Master_UpdateLesson, Menu_ApplyMasterMode,
 };
 
 Callback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT] = {

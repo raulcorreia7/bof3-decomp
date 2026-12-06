@@ -70,7 +70,7 @@ MATCH static void func_801F70DC(void) {
 }
 
 /* func_801F7198 */
-#include "overlays/scenario/shared/Scene_RunActorMode.h"
+#include "overlays/scenario/shared/Scene_UpdateActorMode.h"
 
 MATCH void func_801F71DC(void) {
     Actor* work;
@@ -160,7 +160,7 @@ MATCH static void func_801F7568(void) {
 }
 
 /* func_801F75F8 */
-MATCH static void Scene_RunActorMode_801F75F8(void) {
+MATCH static void Scene_UpdateActorMode_801F75F8(void) {
     SYS_DISPATCH_TASK(D_801FBF10, mode, g_Self);
 }
 

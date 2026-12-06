@@ -8,7 +8,7 @@ static u8   Menu_SwapPartyMembers(void);
 static void func_801DB510(void);
 
 /* func_801D970C */
-MATCH void Menu_RunPartyScreen(void) {
+MATCH void Menu_UpdatePartyScreen(void) {
     SYS_DISPATCH_BYTE(g_MenuPartySubStepHandlers, g_MenuStep.sub_step);
 }
 
@@ -784,7 +784,7 @@ MATCH void Menu_DoNothing_801DB5A4(void) {
 }
 
 /* func_801DB5AC */
-MATCH void Menu_RunConfig(void) {
+MATCH void Menu_UpdateConfig(void) {
     SYS_DISPATCH_BYTE(g_MenuConfigScreenSubStepHandlers, g_MenuStep.sub_step);
 }
 

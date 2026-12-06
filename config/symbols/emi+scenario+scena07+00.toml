@@ -13,32 +13,32 @@ Scene_SparkEmitterInit = { addr = 0x801F6E54, type = "func", source = "runs the 
 Scene_SparkEmitterRun = { addr = 0x801F6E90, type = "func", source = "every 8th frame takes a free spark and starts it" }
 Scene_SparkEmitterEnd = { addr = 0x801F6F14, type = "func", source = "clears the actor once no spark is alive" }
 func_801F6F48 = { addr = 0x801F6F48, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
-Scene_RunActorStep_801F700C = { addr = 0x801F700C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorStep_801F700C = { addr = 0x801F700C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_TrailDropStep = { addr = 0x801F70F8, type = "func", source = "moves the trail back one cell and accelerates z until it reaches the target" }
 Scene_TrailWaitSound = { addr = 0x801F71C0, type = "func", source = "draws the trail and plays the sound when the timer ends" }
 Scene_PanelBrightenStep = { addr = 0x801F724C, type = "func", source = "runs the panel brighten step" }
 Scene_PanelFadeStep = { addr = 0x801F72E0, type = "func", source = "runs the panel fade step" }
 Scene_ClearActor = { addr = 0x801F73A4, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Scene_RunActorStep_801F73C4 = { addr = 0x801F73C4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorStep_801F73C4 = { addr = 0x801F73C4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_EffectEmitterInit = { addr = 0x801F7408, type = "func", source = "puts the actor on the ground height and clears the effect rows" }
 Scene_EffectEmitterRun = { addr = 0x801F7480, type = "func", source = "spawns effect rows by the timer tables until the actor timer ends" }
 Scene_EffectEmitterEnd = { addr = 0x801F75C0, type = "func", source = "clears the actor once no effect row is active" }
-Scene_RunActorStep_801F75F4 = { addr = 0x801F75F4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorStep_801F75F4 = { addr = 0x801F75F4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_BurstColumnStart = { addr = 0x801F7638, type = "func", source = "places the burst column record at the actor on the ground height" }
 Scene_BurstColumnRise = { addr = 0x801F76D0, type = "func", source = "raises the column by the step tables and draws it until the count ends" }
 Scene_BurstColumnGrow = { addr = 0x801F77AC, type = "func", source = "raises the column by 4 per frame and draws it until the count ends" }
 Scene_BurstColumnLift = { addr = 0x801F7810, type = "func", source = "lifts the column by a fixed amount per frame and ends the scene past the limit" }
-Scene_RunActorStep_801F786C = { addr = 0x801F786C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorStep_801F786C = { addr = 0x801F786C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_BurstRingsStart = { addr = 0x801F78B0, type = "func", source = "places the burst buffer at the actor and starts the rings" }
 Scene_TurnBurstRight = { addr = 0x801F7960, type = "func", source = "turns the burst by 64" }
-Scene_RunActorStep_801F79EC = { addr = 0x801F79EC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorStep_801F79EC = { addr = 0x801F79EC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_BurstRingsRun = { addr = 0x801F7AB0, type = "func", source = "draws the rings and spawns a spark every fourth frame" }
-Scene_RunSparksThenClear = { addr = 0x801F7B68, type = "func", source = "Same body as the copies of Scene_RunSparksThenClear in 3 images: Runs Scene_SparksRun and clears the actor when done." }
-Scene_RunActorStep_801F7B9C = { addr = 0x801F7B9C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_RunSparksThenClear = { addr = 0x801F7B68, type = "func", source = "Same body as the copies of Scene_RunSparksThenClear in 3 images: Runs Scene_SparksUpdate and clears the actor when done." }
+Scene_UpdateActorStep_801F7B9C = { addr = 0x801F7B9C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_BurstRingsStartAtLead = { addr = 0x801F7BE0, type = "func", source = "places the burst buffer at the leader and starts the rings" }
 Scene_TurnBurstLeft = { addr = 0x801F7C9C, type = "func", source = "turns the burst by -64" }
-Scene_RunActorStep_801F7D28 = { addr = 0x801F7D28, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
-Scene_RunActorStep_801F7E24 = { addr = 0x801F7E24, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorStep_801F7D28 = { addr = 0x801F7D28, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateActorStep_801F7E24 = { addr = 0x801F7E24, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_TrailPrime = { addr = 0x801F7E68, type = "func", source = "steps the trail 32 times and plays the sound when work 3 is set" }
 Scene_TrailGlideStep = { addr = 0x801F7EF8, type = "func", source = "moves the trail by the velocity until it reaches the target point" }
 Scene_ClearActor_801F81B4 = { addr = 0x801F81B4, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
@@ -47,7 +47,7 @@ Scene_RunActorEvent = { addr = 0x801F8358, type = "func", source = "calls the ev
 Scene_SparkFindFree = { addr = 0x801F8394, type = "func", source = "returns the first inactive FallingSpark of 8 or NULL" }
 Scene_InitSpark = { addr = 0x801F83D0, type = "func", source = "Starts one spark at a random point near the actor position, falling from rest; one body shared by scena07, scena08 and area088." }
 Scene_SparkStart = { addr = 0x801F8478, type = "func", source = "sets a spark active with type 0, life 8, shade 0" }
-Scene_SparksRun = { addr = 0x801F85D8, type = "func", source = "runs every active spark step by type and reports whether any is alive" }
+Scene_SparksUpdate = { addr = 0x801F85D8, type = "func", source = "runs every active spark step by type and reports whether any is alive" }
 Scene_SparkStepGlow = { addr = 0x801F86BC, type = "func", source = "brightens the shade for life frames, then advances the spark type" }
 Actor_Wait = { addr = 0x801F8730, type = "func", source = "Counts the actor wait byte down reloads it at zero and advances the handler index." }
 Scene_DrawScreenDarken = { addr = 0x801F8804, type = "func", source = "subtractive full-screen tile" }

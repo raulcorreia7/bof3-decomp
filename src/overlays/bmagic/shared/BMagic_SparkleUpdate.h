@@ -11,7 +11,7 @@ MATCH void BMagic_SparkleUpdate(void) {
             active                = g_BattleEffectBattler;
             g_BMagicSparkle       = &g_BMagicSparkles[i];
             g_BattleEffectBattler = g_BMagicSparkles[i].battler;
-            Effect_SparkleRunMode();
+            Effect_SparkleUpdateMode();
             g_BattleEffectBattler = active;
         }
     }
