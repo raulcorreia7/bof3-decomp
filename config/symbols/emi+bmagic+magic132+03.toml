@@ -25,4 +25,4 @@ BMagic_DoomBreathOrbEnd = { addr = 0x801EF44C, type = "func", source = "DoomBrea
 BMagic_DoomBreathOrbDrawStream = { addr = 0x801EF5B0, type = "func", source = "DoomBreath effect routine: orb draw stream. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DoomBreathOrbDrawGlow = { addr = 0x801EF914, type = "func", source = "DoomBreath effect routine: orb draw glow. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFD58, source = "Handlers of magic132 (Doom Breath), run by header.mode (byte 0x01)." }
-g_BMagicDoomBreathOrbHandlers = { addr = 0x801EFD5C, source = "table BMagic_DoomBreathOrbRun dispatches by its mode, step or sub-step index" }
+g_BMagicDoomBreathOrbStepHandlers = { addr = 0x801EFD5C, source = "table BMagic_DoomBreathOrbRun dispatches by its mode, step or sub-step index" }

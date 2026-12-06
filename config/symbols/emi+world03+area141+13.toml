@@ -19,6 +19,6 @@ Area_SpawnPairAnimated = { addr = 0x801F4400, type = "func", source = "spawns tw
 Area_SpawnOneAnimated = { addr = 0x801F4508, type = "func", source = "spawns one field actor from a record and starts its script" }
 Area_SpawnPair = { addr = 0x801F4584, type = "func", source = "spawns two field actors from their records" }
 Area_SpawnOne = { addr = 0x801F4764, type = "func", source = "spawns one field actor from its record" }
-g_AreaRyuDreamTilesHandlers = { addr = 0x801F47E8, source = "table Area_RyuDreamTilesRun dispatches by its mode, step or sub-step index" }
+g_AreaRyuDreamTilesStepHandlers = { addr = 0x801F47E8, source = "table Area_RyuDreamTilesRun dispatches by its mode, step or sub-step index" }
 g_AreaRyuDreamShadeDownHandlers = { addr = 0x801F4DC4, source = "table Area_RyuDreamRunShadeDown dispatches by its mode, step or sub-step index" }
 g_AreaRyuDreamShadeUpHandlers = { addr = 0x801F4DCC, source = "table Area_RyuDreamRunShadeUp dispatches by its mode, step or sub-step index" }

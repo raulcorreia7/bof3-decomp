@@ -151,7 +151,7 @@ MATCH static void BMagic_RagnarokDrawScreenTint(void) {
 /* func_801EF43C */
 MATCH static void BMagic_RagnarokSpriteChild(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicRagnarokSpriteChildHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicRagnarokSpriteChildStepHandlers, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & 0x1) && SELF(PartyMember)->header.step >= 2) {
         Area_AddGridActor();
     }
@@ -379,6 +379,6 @@ MATCH static void BMagic_RagnarokDrawSpark(void) {
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_FT4));
 }
 
-Callback g_BMagicRagnarokSpriteChildHandlers[5] = {Effect_CountDownTimerStep, BMagic_RagnarokSpriteInit, BMagic_RagnarokSpriteRise, BMagic_RagnarokSpriteClimb, BMagic_RagnarokSpriteLeave};
-Callback D_801F048C[4]                          = {BMagic_RagnarokRingInit, BMagic_RagnarokRingGrow, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
-Callback D_801F049C[2]                          = {BMagic_RagnarokSparkInit, func_801F00D8};
+Callback g_BMagicRagnarokSpriteChildStepHandlers[5] = {Effect_CountDownTimerStep, BMagic_RagnarokSpriteInit, BMagic_RagnarokSpriteRise, BMagic_RagnarokSpriteClimb, BMagic_RagnarokSpriteLeave};
+Callback D_801F048C[4]                              = {BMagic_RagnarokRingInit, BMagic_RagnarokRingGrow, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
+Callback D_801F049C[2]                              = {BMagic_RagnarokSparkInit, func_801F00D8};

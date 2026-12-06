@@ -13,7 +13,7 @@ extern Actor D_80143F48;
 
 /* The state handler tables the dispatchers index. */
 /* D_801F47E8 */
-extern Callback g_AreaRyuDreamTilesHandlers[];
+extern Callback g_AreaRyuDreamTilesStepHandlers[];
 /* The angular speed of the marker ring's wave, one per row parity. */
 extern s8       D_801F47F4[];
 extern u8       D_801F4D94;

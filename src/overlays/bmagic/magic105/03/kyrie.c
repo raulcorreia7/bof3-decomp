@@ -212,7 +212,7 @@ MATCH static void BMagic_DispatchEffectModeAt11(void) {
 /* func_801EF8C4 */
 MATCH static void BMagic_KyrieMoteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicKyrieMoteHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicKyrieMoteStepHandlers, SELF(PartyMember)->header.step);
     Battle_ProjectRange();
     g_Scripts = AREA_SCRIPT_TABLE;
 }
@@ -326,4 +326,4 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
     }
 }
 
-Callback g_BMagicKyrieMoteHandlers[2] = {BMagic_KyrieMoteStart, BMagic_KyrieMoteDrift};
+Callback g_BMagicKyrieMoteStepHandlers[2] = {BMagic_KyrieMoteStart, BMagic_KyrieMoteDrift};

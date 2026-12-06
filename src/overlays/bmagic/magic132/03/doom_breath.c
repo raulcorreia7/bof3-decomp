@@ -78,7 +78,7 @@ static void BMagic_DoomBreathOrbDrawGlow(void);
 
 /* func_801EF158 */
 MATCH static void BMagic_DoomBreathOrbRun(void) {
-    g_BMagicDoomBreathOrbHandlers[SELF(PartyMember)->header.step]();
+    g_BMagicDoomBreathOrbStepHandlers[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if (SELF(PartyMember)->header.step >= 2) {
             SELF(PartyMember)->timer += 1;
@@ -295,4 +295,4 @@ MATCH static void BMagic_DoomBreathOrbDrawGlow(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
 }
 
-Callback g_BMagicDoomBreathOrbHandlers[5] = {BMagic_DoomBreathOrbLaunch, func_801EF324, BMagic_DoomBreathOrbGrow, BMagic_DoomBreathOrbShrink, BMagic_DoomBreathOrbEnd};
+Callback g_BMagicDoomBreathOrbStepHandlers[5] = {BMagic_DoomBreathOrbLaunch, func_801EF324, BMagic_DoomBreathOrbGrow, BMagic_DoomBreathOrbShrink, BMagic_DoomBreathOrbEnd};

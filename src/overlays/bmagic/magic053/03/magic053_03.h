@@ -23,7 +23,7 @@ void BMagic_LavaburstRecordDraw(void);
 extern StepHandlers3 g_BMagicLavaburstStepHandlers;
 
 /* D_801F0554 */
-extern Callback g_BMagicLavaburstChildHandlers[];
+extern Callback g_BMagicLavaburstChildStepHandlers[];
 
 void BMagic_LavaburstStart(void);
 void Effect_RequestTargetOnTimerZero(void);

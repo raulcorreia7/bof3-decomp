@@ -26,4 +26,4 @@ Area_SpawnShardsOnFlag = { addr = 0x80117C58, type = "func", source = "plays the
 Area_GlowFadeOut = { addr = 0x80117DF0, type = "func", source = "timer fade and clear" }
 Area_GlowDraw = { addr = 0x80117E78, type = "func", source = "glow quad at a brightness" }
 g_AreaStepHandlers = { addr = 0x801181AC, source = "table of Area_RunStep" }
-g_AreaStep2Handlers = { addr = 0x801181B4, source = "table Area_RunStep2 dispatches by its mode, step or sub-step index" }
+g_AreaStep2StepHandlers = { addr = 0x801181B4, source = "table Area_RunStep2 dispatches by its mode, step or sub-step index" }

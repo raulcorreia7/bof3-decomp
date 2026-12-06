@@ -72,7 +72,7 @@ MATCH static void BMagic_FlameBreathStart(void) {
 
 /* func_801EEEA0 */
 MATCH static void BMagic_FlameBreathBeamRun(void) {
-    SYS_DISPATCH_BYTE(g_BMagicFlameBreathBeamHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicFlameBreathBeamStepHandlers, SELF(PartyMember)->header.step);
     if (g_BattleEffectBattler->param.timer != 0xFF) {
         if (SELF(PartyMember)->header.step != 0) {
             BMagic_FlameBreathBeamDrawGlow();
@@ -318,4 +318,4 @@ MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
 }
 
-Callback g_BMagicFlameBreathBeamHandlers[5] = {BMagic_FlameBreathBeamAim, BMagic_FlameBreathBeamWiden, Effect_CountUpTimerCallSelector, Effect_CountUpAndStepAt120, Effect_CountUpAndEndAt136};
+Callback g_BMagicFlameBreathBeamStepHandlers[5] = {BMagic_FlameBreathBeamAim, BMagic_FlameBreathBeamWiden, Effect_CountUpTimerCallSelector, Effect_CountUpAndStepAt120, Effect_CountUpAndEndAt136};

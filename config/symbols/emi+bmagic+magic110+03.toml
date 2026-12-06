@@ -33,5 +33,5 @@ BMagic_RagnarokSparkInit = { addr = 0x801F0040, type = "func", source = "Ragnaro
 Effect_SetActorMatrix_801F0138 = { addr = 0x801F0138, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic110 (Ragnarok)." }
 BMagic_RagnarokDrawSpark = { addr = 0x801F01E8, type = "func", source = "Ragnarok effect routine: draw spark. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801F046C, source = "Handlers of magic110 (Ragnarok), run by header.mode (byte 0x01)." }
-g_BMagicRagnarokSpriteChildHandlers = { addr = 0x801F0478, source = "table BMagic_RagnarokSpriteChild dispatches by its mode, step or sub-step index" }
+g_BMagicRagnarokSpriteChildStepHandlers = { addr = 0x801F0478, source = "table BMagic_RagnarokSpriteChild dispatches by its mode, step or sub-step index" }
 D_801F04A4 = { addr = 0x801F04A4, type = "Offset2", size = 0x30, source = "Six points." }

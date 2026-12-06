@@ -4,4 +4,4 @@ u8 D_801EF9E8[24] = {0x00, 0x08, 0x04, 0x00, 0x08, 0x04, 0x08, 0x04, 0x10, 0x0C,
 
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_MagmaBreathRecordRun};
 
-Callback g_BMagicMagmaBreathRecordHandlers[4] = {BMagic_MagmaBreathRecordLaunch, BMagic_MagmaBreathRecordFly, BMagic_MagmaBreathRecordLand, func_801EF5DC};
+Callback g_BMagicMagmaBreathRecordStepHandlers[4] = {BMagic_MagmaBreathRecordLaunch, BMagic_MagmaBreathRecordFly, BMagic_MagmaBreathRecordLand, func_801EF5DC};

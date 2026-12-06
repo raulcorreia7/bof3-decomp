@@ -348,7 +348,7 @@ MATCH static void Area_DimPalette(s32 scale) {
 
 /* func_80117BF4 */
 MATCH static void Area_RunStep2(void) {
-    SYS_DISPATCH_BYTE(g_AreaStep2Handlers, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStep2StepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_80117C38 */
@@ -456,4 +456,4 @@ Callback D_8011819C[4] = {Area_ShardsStart, Area_ShardsEmit, Area_ShardsEmitSlow
 
 Callback g_AreaStepHandlers[2] = {Area_DimPaletteStart, Area_DimPaletteFade};
 
-Callback g_AreaStep2Handlers[3] = {Area_AdvanceActorStepOp, Area_SpawnShardsOnFlag, Area_GlowFadeOut};
+Callback g_AreaStep2StepHandlers[3] = {Area_AdvanceActorStepOp, Area_SpawnShardsOnFlag, Area_GlowFadeOut};

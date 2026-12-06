@@ -21,4 +21,4 @@ BMagic_CycloneFunnelRise = { addr = 0x801EF358, type = "func", source = "Cyclone
 BMagic_CycloneFunnelDraw = { addr = 0x801EF4E8, type = "func", source = "Cyclone effect routine: funnel draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_CycloneFunnelDrawGround = { addr = 0x801EF9D4, type = "func", source = "Cyclone effect routine: funnel draw ground. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFDCC, source = "Handlers of magic100 (Cyclone), run by header.mode (byte 0x01)." }
-g_BMagicCycloneFunnelTaskHandlers = { addr = 0x801EFDD0, source = "table BMagic_CycloneFunnelTask dispatches by its mode, step or sub-step index" }
+g_BMagicCycloneFunnelTaskStepHandlers = { addr = 0x801EFDD0, source = "table BMagic_CycloneFunnelTask dispatches by its mode, step or sub-step index" }

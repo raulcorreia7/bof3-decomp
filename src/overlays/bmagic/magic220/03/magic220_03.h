@@ -8,7 +8,7 @@
 extern s16 D_1F800004;
 
 /* D_801F06E0 */
-extern Callback g_BMagicGeoBreathChildHandlers[];
+extern Callback g_BMagicGeoBreathChildStepHandlers[];
 /* g_BMagicGeoBreathRecordModeHandlers */
 /* D_801F0700 */
 extern Callback g_BMagicGeoBreathRecordModeHandlers[];

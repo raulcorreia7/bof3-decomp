@@ -47,7 +47,7 @@ MATCH static void BMagic_FrostWait(void) {
 
 /* func_801EEE4C */
 MATCH static void BMagic_FrostRingTask(void) {
-    SYS_DISPATCH_BYTE(g_BMagicFrostRingTaskHandlers, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE(g_BMagicFrostRingTaskModeHandlers, SELF(PartyMember)->header.mode);
     if (g_BattleEffectBattler->param.timer != 0xFF) {
         BMagic_FrostRingSetMatrix();
         BMagic_FrostRingDraw();
@@ -252,4 +252,4 @@ MATCH static void func_801EF710(void) {
     } while (i < 32);
 }
 
-Callback g_BMagicFrostRingTaskHandlers[4] = {BMagic_FrostRingHit, BMagic_FrostRingGrow, BMagic_FrostRingSpin, BMagic_FrostRingFade};
+Callback g_BMagicFrostRingTaskModeHandlers[4] = {BMagic_FrostRingHit, BMagic_FrostRingGrow, BMagic_FrostRingSpin, BMagic_FrostRingFade};

@@ -32,7 +32,7 @@ MATCH static void func_801EEC5C(void) {
 
 /* func_801EED7C */
 MATCH static void BMagic_HypnotizeChild(void) {
-    SYS_DISPATCH_BYTE(g_BMagicHypnotizeChildHandlers, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE(g_BMagicHypnotizeChildModeHandlers, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0) {
         func_801EF5C0();
         BMagic_HypnotizeDrawQuads();
@@ -292,5 +292,5 @@ MATCH static void BMagic_HypnotizeDrawQuads(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(POLY_G4));
 }
 
-Callback g_BMagicHypnotizeChildHandlers[6] = {BMagic_HypnotizeChildInit, BMagic_HypnotizeChildFly,  BMagic_HypnotizeChildChime,
-                                              Effect_AdvanceOnTick,      BMagic_HypnotizeChildHold, BMagic_HypnotizeChildEnd};
+Callback g_BMagicHypnotizeChildModeHandlers[6] = {BMagic_HypnotizeChildInit, BMagic_HypnotizeChildFly,  BMagic_HypnotizeChildChime,
+                                                  Effect_AdvanceOnTick,      BMagic_HypnotizeChildHold, BMagic_HypnotizeChildEnd};
