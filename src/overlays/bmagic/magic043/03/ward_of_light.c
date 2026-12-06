@@ -1,23 +1,27 @@
 /* magic043: one source file; the bytes show no boundary inside this image. */
 #include "magic043_03.h"
 
+static const StepHandlers5 s_BMagicWardOfLightStepHandlers;
+static Callback            D_801EFC8C[];
+static u16                 D_801EFC9C[];
+
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_WardOfLightMoteDraw(void);
 
 /* func_801EEC18 */
-MATCH void BMagic_WardOfLightTask(void) {
+MATCH static void BMagic_WardOfLightTask(void) {
     StepHandlers5 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
 
-    handlers = g_BMagicWardOfLightStepHandlers;
+    handlers = s_BMagicWardOfLightStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectMode);
 }
 
-MATCH void func_801EED30(void) {
+MATCH static void func_801EED30(void) {
     PartyMember* actor;
     PartyMember* work;
     u16*         src;
@@ -69,7 +73,7 @@ MATCH void func_801EEEF0(void) {
 }
 
 /* func_801EEF98 */
-MATCH void BMagic_WardOfLightBrighten(void) {
+MATCH static void BMagic_WardOfLightBrighten(void) {
     u8 count;
 
     g_PaletteFades[SELF(PartyMember)->timer].offset.r += 2;
@@ -84,7 +88,7 @@ MATCH void BMagic_WardOfLightBrighten(void) {
 }
 
 /* func_801EF0B4 */
-MATCH void BMagic_WardOfLightFade(void) {
+MATCH static void BMagic_WardOfLightFade(void) {
     u8*          selector;
     u8           slot;
     PartyMember* work;
@@ -135,12 +139,12 @@ MATCH void BMagic_WardOfLightFade(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF3A4 */
-MATCH void BMagic_WardOfLightMoteRun(void) {
+MATCH static void BMagic_WardOfLightMoteRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EFC8C, BMagic_WardOfLightMotePushMatrix, BMagic_WardOfLightMoteDraw);
 }
 
 /* func_801EF42C */
-MATCH void BMagic_WardOfLightMoteLaunch(void) {
+MATCH static void BMagic_WardOfLightMoteLaunch(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count - 1;
@@ -164,7 +168,7 @@ MATCH void BMagic_WardOfLightMoteLaunch(void) {
 }
 
 /* func_801EF55C */
-MATCH void BMagic_WardOfLightMoteGrow(void) {
+MATCH static void BMagic_WardOfLightMoteGrow(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
     SELF(PartyMember)->arg.count += 1;
@@ -175,7 +179,7 @@ MATCH void BMagic_WardOfLightMoteGrow(void) {
 }
 
 /* func_801EF5E0 */
-MATCH void BMagic_WardOfLightMoteFly(void) {
+MATCH static void BMagic_WardOfLightMoteFly(void) {
     PartyMember* member;
     u8           count;
 
@@ -189,7 +193,7 @@ MATCH void BMagic_WardOfLightMoteFly(void) {
     }
 }
 
-MATCH void func_801EF64C(void) {
+MATCH static void func_801EF64C(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
     SELF(PartyMember)->arg.count += 1;
@@ -268,10 +272,10 @@ MATCH static void BMagic_WardOfLightMoteDraw(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
-const StepHandlers5 g_BMagicWardOfLightStepHandlers = {{func_801EED30, func_801EEEF0, BMagic_WardOfLightBrighten, BMagic_WardOfLightFade, Effect_MarkDamagedOnZeroTick}};
+static const StepHandlers5 s_BMagicWardOfLightStepHandlers = {{func_801EED30, func_801EEEF0, BMagic_WardOfLightBrighten, BMagic_WardOfLightFade, Effect_MarkDamagedOnZeroTick}};
 
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_WardOfLightMoteRun};
 
-Callback D_801EFC8C[4] = {BMagic_WardOfLightMoteLaunch, BMagic_WardOfLightMoteGrow, BMagic_WardOfLightMoteFly, func_801EF64C};
+static Callback D_801EFC8C[4] = {BMagic_WardOfLightMoteLaunch, BMagic_WardOfLightMoteGrow, BMagic_WardOfLightMoteFly, func_801EF64C};
 
-u16 D_801EFC9C[4] = {0x0400, 0x0800, 0x0C00, 0x0000};
+static u16 D_801EFC9C[4] = {0x0400, 0x0800, 0x0C00, 0x0000};
