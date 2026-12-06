@@ -144,4 +144,4 @@ MATCH static void BMagic_TimedBlowDrawFlash(void) {
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, tpage);
 }
 
-StepHandlers5 g_BMagicTimedBlowCopyStepHandlers = {{Effect_SetDuration, BMagic_TimedBlowCopyStrike, BMagic_TimedBlowCopyFlash, Effect_LowerTickerStepOnReady, Effect_End}};
+const StepHandlers5 g_BMagicTimedBlowCopyStepHandlers = {{Effect_SetDuration, BMagic_TimedBlowCopyStrike, BMagic_TimedBlowCopyFlash, Effect_LowerTickerStepOnReady, Effect_End}};
