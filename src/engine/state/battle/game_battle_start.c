@@ -28,18 +28,18 @@ MATCH void Game_BattleQueueEncounterTurns(void) {
 
 /* func_801BEE5C */
 MATCH bool Game_BattleLoadPartyScripts(void) {
-    s32 slot;
-    s32 off;
-    u8  count;
-    s32 initial_count;
-    s32 phase2_count;
-    s32 index;
-    s32 type;
-    u8  sel;
-    s32 scan;
-    u16 flags;
-    u8* rec;
-    u8* phase2_rec;
+    s32  slot;
+    s32  off;
+    u8   count;
+    s32  initial_count;
+    s32  phase2_count;
+    s32  index;
+    s32  type;
+    u8   sel;
+    s32  scan;
+    u16  flags;
+    u8*  rec;
+    u8*  phase2_rec;
     u8*  phase2_base;
     u8*  tbl;
     u8*  base;

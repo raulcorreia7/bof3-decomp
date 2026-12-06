@@ -284,15 +284,15 @@ MATCH void Area_AddGridActor(void) {
     if (COORD_FRAC(work->pos.x) != 0) {
         row++;
     }
-    key    = col + row;
-    table  = g_SpriteCellRotations;
-    frac_x = COORD_FRAC(SELF(Actor)->pos.x);
+    key      = col + row;
+    table    = g_SpriteCellRotations;
+    frac_x   = COORD_FRAC(SELF(Actor)->pos.x);
     whole_x  = (frac_x == 0);
     rotation = SELF(Actor)->rotation;
     count    = whole_x;
     FAKE_USE(frac_x); /* FAKE: keeps the fraction in the retail register. */
     table = rotation * 3 + table;
-    cell = table;
+    cell  = table;
     if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
         base = table + 1;
         cell = base + whole_x;

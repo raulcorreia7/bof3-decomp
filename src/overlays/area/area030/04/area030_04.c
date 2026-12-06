@@ -5800,9 +5800,9 @@ MATCH void Fishing_SpawnFish(void) {
     Actor* fish;
     Actor* row;
     Actor* task;
-    u8  limit;
-    u8  type;
-    u8* table;
+    u8     limit;
+    u8     type;
+    u8*    table;
 
     column    = 0;
     row_index = 0;
@@ -5829,7 +5829,7 @@ MATCH void Fishing_SpawnFish(void) {
                 fish->roll_90 = next;
                 goto retry;
             }
-            half  = limit >> 1;
+            half = limit >> 1;
             FAKE_USE(half); /* FAKE: preserves the retail register allocation. */
             value = roll;
             if (masked < half) {
@@ -5837,7 +5837,7 @@ MATCH void Fishing_SpawnFish(void) {
             }
             fish->roll_90 = value;
             FAKE_ORDER_FENCE(); /* FAKE: keep the clamp store before the row and task loads. */
-            row = FISHING_ROW;
+            row        = FISHING_ROW;
             /* FAKE: assigning the type offset to walk preserves the 0x30-byte frame. */
             ROW_VALUE  = FISH_TYPES[SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE] * (row->roll_90 * 10 / LIMIT_TABLE[walk = SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE]) / 10;
             ROW_VALUE2 = ROW_VALUE;

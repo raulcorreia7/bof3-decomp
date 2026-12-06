@@ -53,7 +53,7 @@ MATCH static void BMagic_DreamBreathMoteUpdate(void) {
 MATCH s32 func_801EEF3C(void) {
     PartyMember* member;
     s32          scroll;
-    u8 count;
+    u8           count;
 
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;

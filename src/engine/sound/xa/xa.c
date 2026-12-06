@@ -31,10 +31,10 @@ MATCH void SND_XAResolveStream(s32 stream_id) {
     s32  index;
     s32  base;
     s32  bound;
-    s32 second_offset;
+    s32  second_offset;
     /* FAKE: address-taken 8-byte local reserves retail's unused frame slot; the pointer itself is never dereferenced. */
-    u8  buffer[8];
-    u8* buffer_ptr;
+    u8   buffer[8];
+    u8*  buffer_ptr;
     /* FAKE: extra stays in a1. */
     FAKE_REG(s32, extra, "a1");
     /* FAKE: filter_file pointer stays in a2. */
