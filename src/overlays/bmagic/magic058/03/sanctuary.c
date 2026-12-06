@@ -7,7 +7,7 @@ static s32  func_801EFDD4(void* battler);
 static void func_801EFA78(void);
 
 /* func_801EEC28 */
-MATCH void BMagic_SanctuaryTask(void) {
+MATCH static void BMagic_SanctuaryTask(void) {
     StepHandlers3 handlers = g_BMagicSanctuaryStepHandlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
