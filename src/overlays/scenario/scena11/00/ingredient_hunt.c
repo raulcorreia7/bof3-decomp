@@ -8,10 +8,10 @@ MATCH void Scene_IngredientHuntRun(void) {
     u8* name;
     u32 roll;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_Game.members[0].chr.character_id != CHAR_ID_PECO) {
-                g_ScenarioState.step = 0x32;
+                g_ScenarioState.sub_step = 0x32;
                 break;
             }
             index                       = Actor_FindFreeSpawned();
@@ -28,17 +28,17 @@ MATCH void Scene_IngredientHuntRun(void) {
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.mode = D_801FAECC[roll];
             switch (D_801FAECC[roll]) {
                 case 0:
-                    g_ScenarioState.step = 0x32;
+                    g_ScenarioState.sub_step = 0x32;
                     break;
                 case 2:
-                    g_ScenarioState.step = 1;
+                    g_ScenarioState.sub_step = 1;
                     break;
                 case 4:
-                    g_ScenarioState.step = 0x32;
+                    g_ScenarioState.sub_step = 0x32;
                     break;
                 case 5:
                     func_801F82D8(g_ScratchPad.cells.bytes[0]);
-                    g_ScenarioState.step = 5;
+                    g_ScenarioState.sub_step = 5;
                     break;
             }
             break;
@@ -48,14 +48,14 @@ MATCH void Scene_IngredientHuntRun(void) {
             Party_FlashDamage(PARTY_DAMAGE_COLOR_RED);
             Char_HPLose(1, CHAR_ID_PECO);
             UI_MessageRequest(MSG_SYSTEM_STUNG_BY_CATERPILLAR);
-            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-            g_ScenarioState.step = 2;
+            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_ScenarioState.sub_step = 2;
             break;
         case 2:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            g_ScenarioState.step = 0x32;
+            g_ScenarioState.sub_step = 0x32;
             break;
         case 5:
             if ((Item_Add(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED, 9, 0) & BYTE_MASK) == 0) {
@@ -63,12 +63,12 @@ MATCH void Scene_IngredientHuntRun(void) {
                 strncpy((char*)g_TextVariables[0], (char*)name, 12);
                 D_801490E4[0] = 0;
                 UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM_NO_ROOM);
-                g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-                g_ScenarioState.step = 2;
+                g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                g_ScenarioState.sub_step = 2;
             } else {
                 UI_MessageStartArea(MSG_SCENA11_066);
-                g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-                g_ScenarioState.step = 6;
+                g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                g_ScenarioState.sub_step = 6;
             }
             break;
         case 6:
@@ -76,24 +76,24 @@ MATCH void Scene_IngredientHuntRun(void) {
                 break;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-            g_ScenarioState.step = 0x32;
+            g_ScenarioState.sub_step = 0x32;
             break;
         case 0x14:
             if (g_Game.members[0].chr.character_id != CHAR_ID_RYU_ADULT) {
-                g_ScenarioState.step = 0x32;
+                g_ScenarioState.sub_step = 0x32;
                 break;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             UI_MessageStartArea(MSG_SCENA11_000);
-            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-            g_ScenarioState.step = 0x15;
+            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_ScenarioState.sub_step = 0x15;
             break;
         case 0x15:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Item_Add(ITEM_CATEGORY_ITEM, ITEM_HORSERADISH, 1, 0);
-            g_ScenarioState.step = 0x32;
+            g_ScenarioState.sub_step = 0x32;
             break;
         case 0x32:
             Game_ClearScriptActive();
@@ -101,8 +101,8 @@ MATCH void Scene_IngredientHuntRun(void) {
             g_ScriptVars[1]          = 0;
             g_ScriptVars[2]          = 0;
             g_ScriptVars[3]          = 0;
+            g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 0;
             break;
     }
 }

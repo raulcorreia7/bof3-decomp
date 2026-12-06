@@ -16,8 +16,8 @@ MATCH static void BMagic_DisembowelStart(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
     for (i = 0; (u32)(i & BYTE_MASK) < 4; i++) {
@@ -29,7 +29,7 @@ MATCH static void BMagic_DisembowelStart(void) {
         g_BattleEffects[index & BYTE_MASK].header.step  = 0;
         g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
         g_BattleEffects[index & BYTE_MASK].arg.count    = (i ^ 3) + 1;
-        g_BattleEffects[index & BYTE_MASK].param.tick   = i ^ 3;
+        g_BattleEffects[index & BYTE_MASK].param.timer  = i ^ 3;
     }
     index = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 46);
     Effect_CopyActiveBattlerToSlot(index);
@@ -55,23 +55,23 @@ MATCH static void BMagic_DisembowelDarken(void) {
     u8           i;
     u8           count;
 
-    if (SELF(PartyMember)->param.tick == 0xFF) {
+    if (SELF(PartyMember)->param.timer == 0xFF) {
         func_801EFD88();
         count                        = SELF(PartyMember)->arg.count + 4;
         SELF(PartyMember)->arg.count = count;
         if (count == 16) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-            SELF(PartyMember)->param.tick = 0;
+            SELF(PartyMember)->param.timer = 0;
             SELF(PartyMember)->header.mode += 1;
             for (i = 0; i < 8; i++) {
                 slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 46) & BYTE_MASK;
                 work                               = SELF(PartyMember);
                 g_BattleEffects[slot].header.mode  = 2;
                 g_BattleEffects[slot].header.step  = 0;
-                g_BattleEffects[slot].param.tick   = i;
+                g_BattleEffects[slot].param.timer  = i;
                 g_BattleEffects[slot].arg.count    = (i * 8) + 1;
                 g_BattleEffects[slot].target.party = work;
-                SELF(PartyMember)->param.tick += 1;
+                SELF(PartyMember)->param.timer += 1;
             }
         }
     }
@@ -81,7 +81,7 @@ MATCH static void func_801EF234(void) {
     u8 timer;
 
     func_801EFD88();
-    if (SELF(PartyMember)->param.tick == 0) {
+    if (SELF(PartyMember)->param.timer == 0) {
         timer                        = SELF(PartyMember)->arg.count - 1;
         SELF(PartyMember)->arg.count = timer;
         if (timer == 0) {
@@ -92,7 +92,7 @@ MATCH static void func_801EF234(void) {
 
 /* func_801EF2A8 */
 MATCH static void BMagic_DisembowelEnd(void) {
-    if (SELF(PartyMember)->param.tick == 0xFF) {
+    if (SELF(PartyMember)->param.timer == 0xFF) {
         func_800AFC54();
         BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         Battle_SelectActiveBattlerScript(4, 0);
@@ -141,8 +141,8 @@ MATCH void BMagic_DisembowelLeadApproach(void) {
     selected = &g_Battle.selected_actor;
     func_800AF2B4(*selected, 0x60);
     if (func_800AF66C(*selected, 0x20000)) {
-        SELF(PartyMember)->arg.vars    = func_800AFF98();
-        BATTLE_ACTIVE_WORK->param.tick = 0xFF;
+        SELF(PartyMember)->arg.vars     = func_800AFF98();
+        BATTLE_ACTIVE_WORK->param.timer = 0xFF;
         SELF(PartyMember)->header.step++;
     }
 }
@@ -160,7 +160,7 @@ MATCH void func_801EF5A4(void) {
 
 /* func_801EF608 */
 MATCH void BMagic_DisembowelLeadWaitSlashes(void) {
-    if ((BATTLE_ACTIVE_WORK->param.tick == 0) && (Script_AnimStepOnce() & BYTE_MASK)) {
+    if ((BATTLE_ACTIVE_WORK->param.timer == 0) && (Script_AnimStepOnce() & BYTE_MASK)) {
         SELF(PartyMember)->arg.count = 0x10;
         SELF(PartyMember)->header.step += 1;
     }
@@ -205,7 +205,7 @@ MATCH void BMagic_DisembowelLeadBrighten(void) {
     SELF(PartyMember)->unk_5E += 0x10;
     SELF(PartyMember)->unk_5F += 0x10;
     if ((s8)SELF(PartyMember)->unk_5D == 0) {
-        BATTLE_ACTIVE_WORK->param.tick = 0xFF;
+        BATTLE_ACTIVE_WORK->param.timer = 0xFF;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -237,9 +237,9 @@ MATCH void BMagic_DisembowelShadowStart(void) {
     if (!(count & BYTE_MASK)) {
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
         SELF(PartyMember)->unk_5C = 1;
-        SELF(PartyMember)->unk_5D = -((SELF(PartyMember)->param.tick + 1) * 20);
-        SELF(PartyMember)->unk_5E = -((SELF(PartyMember)->param.tick + 1) * 20);
-        SELF(PartyMember)->unk_5F = -((SELF(PartyMember)->param.tick + 1) * 20);
+        SELF(PartyMember)->unk_5D = -((SELF(PartyMember)->param.timer + 1) * 20);
+        SELF(PartyMember)->unk_5E = -((SELF(PartyMember)->param.timer + 1) * 20);
+        SELF(PartyMember)->unk_5F = -((SELF(PartyMember)->param.timer + 1) * 20);
         SELF(PartyMember)->unk_2B = 0;
         SELF(PartyMember)->unk_27 = g_BattleEffectBattler->unk_27;
         work                      = SELF(PartyMember);
@@ -295,23 +295,23 @@ MATCH static void BMagic_DisembowelSlashStart(void) {
         work->unk_2B              = 0;
         work->unk_2C.value        = 0;
         SELF(PartyMember)->unk_28 = 0;
-        SELF(PartyMember)->unk_27 = D_801EFEC4[SELF(PartyMember)->param.tick] + 0xB0;
+        SELF(PartyMember)->unk_27 = D_801EFEC4[SELF(PartyMember)->param.timer] + 0xB0;
         if (SELF(PartyMember)->facing == FACING_UP || SELF(PartyMember)->facing == FACING_UP_RIGHT) {
             SELF(PartyMember)->unk_2A = 1;
         } else {
             SELF(PartyMember)->unk_2A = 0;
         }
-        Script_Select(SELF(PartyMember)->param.tick);
+        Script_Select(SELF(PartyMember)->param.timer);
         SELF(PartyMember)->header.step += 1;
     }
 }
 
 MATCH static void func_801EFD10(void) {
     if (Script_AnimStepLoop() & BYTE_MASK) {
-        if (SELF(PartyMember)->param.tick == 7) {
+        if (SELF(PartyMember)->param.timer == 7) {
             Battle_MarkDamaged(g_Battle.target_selector);
         }
-        BATTLE_ACTIVE_WORK->param.tick -= 1;
+        BATTLE_ACTIVE_WORK->param.timer -= 1;
         Effect_Reset();
     }
 }

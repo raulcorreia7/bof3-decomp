@@ -4,14 +4,14 @@
 
 /* func_801F7C38 */
 MATCH static void Scene_ManorCourtyardPart1Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_AREA, TO_COORD(0x36), TO_COORD(0x50), AREA_ENTRY_MAP_LOADING);
             break;
         case 1:
-            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-            g_ScenarioState.step = 2;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+            g_ScenarioState.sub_step = 2;
             break;
         case 2:
             if (g_ScriptVars[0] == 8) {
@@ -25,7 +25,7 @@ MATCH static void Scene_ManorCourtyardPart1Run(void) {
             break;
         case 5:
             Scene_SetupParty(1);
-            g_ScenarioState.step = 6;
+            g_ScenarioState.sub_step = 6;
             break;
         case 6:
             if (g_ScriptVars[0] == 0x22) {
@@ -41,15 +41,15 @@ MATCH static void Scene_ManorCourtyardPart1Run(void) {
             break;
         case 7:
             Scene_SetupParty(2);
-            g_ScenarioState.step = 8;
+            g_ScenarioState.sub_step = 8;
             break;
         case 8:
             if (g_ScriptVars[0] == 0x22) {
                 Game_ClearScriptActive();
                 g_ScriptVars[1]          = 0;
                 g_ScriptVars[2]          = 0;
-                g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
+                g_ScenarioState.sub_step = 0;
                 SYS_SetFlag(g_SceneFlags, 5);
                 SYS_SetFlag(g_SceneFlags, 6);
                 g_GameFlags ^= 0xB0;
@@ -77,8 +77,8 @@ MATCH static void Scene_ManorCourtyardPart1Run(void) {
             }
             vars = g_ScriptVars;
             if (vars[0] == 0x64) {
-                vars[0]              = 0;
-                g_ScenarioState.step = 0x1F;
+                vars[0]                  = 0;
+                g_ScenarioState.sub_step = 0x1F;
                 UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 Char_RebuildPartyStats();
                 SND_SeqFadeOut(0, 1, 4, 0x1E);
@@ -91,7 +91,7 @@ MATCH static void Scene_ManorCourtyardPart1Run(void) {
         }
         case 31:
             SND_XAStartStream(0, 1);
-            g_ScenarioState.step = 0x20;
+            g_ScenarioState.sub_step = 0x20;
             break;
         case 32:
             if (WINDOW_EFFECT_BUSY()) {
@@ -99,13 +99,13 @@ MATCH static void Scene_ManorCourtyardPart1Run(void) {
             }
             g_AreaDrawFlags = 0;
             if (SND_XAIsIdle() != 0) {
-                g_ScenarioState.step = 0x21;
+                g_ScenarioState.sub_step = 0x21;
             }
             break;
         case 33:
             UI_ModeSet(UI_MODE_LONG_FADE_IN);
-            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-            g_ScenarioState.step = 0x22;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+            g_ScenarioState.sub_step = 0x22;
             break;
         case 34:
             if (WINDOW_EFFECT_BUSY()) {
@@ -131,9 +131,9 @@ MATCH static void Scene_ModeIdle_801F8068(void) {
 
 /* func_801F8070 */
 MATCH static void Scene_ManorCourtyardPart3Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_AREA, TO_COORD(44), TO_COORD(67), AREA_ENTRY_MAP_LOADING);
             break;
         case 1:
@@ -148,7 +148,7 @@ MATCH static void Scene_ManorCourtyardPart3Run(void) {
             break;
         case 5:
             Scene_SetupParty(1);
-            g_ScenarioState.step = 6;
+            g_ScenarioState.sub_step = 6;
             break;
         case 6:
             if (g_ScriptVars[0] == 0x22) {
@@ -165,15 +165,15 @@ MATCH static void Scene_ManorCourtyardPart3Run(void) {
             break;
         case 7:
             Scene_SetupParty(2);
-            g_ScenarioState.step = 8;
+            g_ScenarioState.sub_step = 8;
             break;
         case 8:
             if (g_ScriptVars[0] == 0x22) {
                 Game_ClearScriptActive();
                 g_ScriptVars[1]          = 0;
                 g_ScriptVars[2]          = 0;
-                g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
+                g_ScenarioState.sub_step = 0;
                 SYS_SetFlag(g_SceneFlags, 5);
                 SYS_SetFlag(g_SceneFlags, 6);
                 g_GameFlags ^= 0x80;
@@ -190,7 +190,7 @@ MATCH static void Scene_ManorCourtyardPart3Run(void) {
 MATCH static void Scene_ManorCourtyardPart4Run(void) {
     u8* state;
 
-    state = &g_ScenarioState.step;
+    state = &g_ScenarioState.sub_step;
     switch (*state) {
         case 0:
             MESSAGE_START_WAIT(MSG_SCENA02_062);
@@ -199,8 +199,8 @@ MATCH static void Scene_ManorCourtyardPart4Run(void) {
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                *state                   = 0;
-                g_ScenarioState.state_04 = 0;
+                *state               = 0;
+                g_ScenarioState.step = 0;
             }
             return;
     }

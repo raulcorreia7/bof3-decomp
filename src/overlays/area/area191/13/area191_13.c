@@ -40,7 +40,7 @@ MATCH static void Area_DesertCampTintWaitMessage(void) {
     u8* state;
 
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-        state                    = &g_ScenarioState.step;
+        state                    = &g_ScenarioState.sub_step;
         *state                   = *state + 1;
         SELF(Actor)->header.mode = 3;
     }
@@ -95,8 +95,8 @@ MATCH static void Area_AnswerBreakCamp(void) {
         Scene_StartEvent(0x35, 0x1E);
     } else if (g_UIMessageChoice == 2) {
         Game_SetScriptActive();
-        g_ScenarioState.state_04 = 1;
-        g_ScenarioState.step     = 0x14;
+        g_ScenarioState.step     = 1;
+        g_ScenarioState.sub_step = 0x14;
     }
 }
 
@@ -114,8 +114,8 @@ MATCH static void func_801F3130(void) {
     work->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     work = g_CurrentActor;
     work->unk_7E++;
-    g_ScenarioState.state_04 = 2;
-    g_ScenarioState.step     = 0x19;
+    g_ScenarioState.step     = 2;
+    g_ScenarioState.sub_step = 0x19;
 }
 
 /* func_801F31A0 */

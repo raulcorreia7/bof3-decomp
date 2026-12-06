@@ -5,7 +5,7 @@ MATCH void Effect_NextStepOnLastTick(void) {
     PartyMember* work;
 
     active = BATTLE_ACTIVE_WORK;
-    if (active->param.tick == 1) {
+    if (active->param.timer == 1) {
         work              = SELF(PartyMember);
         work->header.step = work->header.step + 1;
     }

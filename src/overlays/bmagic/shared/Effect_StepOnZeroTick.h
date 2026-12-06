@@ -4,7 +4,7 @@ MATCH void Effect_StepOnZeroTick(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    if (work->param.tick == 0) {
+    if (work->param.timer == 0) {
         work->header.step++;
     }
 }

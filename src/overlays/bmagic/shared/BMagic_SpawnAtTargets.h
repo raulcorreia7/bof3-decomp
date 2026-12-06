@@ -4,8 +4,8 @@
 /* Clears the effect count, then spawns one effect of type PART at each target the target check passes on the selected side (the enemies when target selector has the enemy side, else the party). */
 /* func_801EEC5C (magic097), func_801EEC5C (magic098) */
 #define BMAGIC_SPAWN_AT_TARGETS(PART)                                                           \
-    slot                          = 0;                                                          \
-    SELF(PartyMember)->param.tick = 0;                                                          \
+    slot                           = 0;                                                         \
+    SELF(PartyMember)->param.timer = 0;                                                         \
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {                                  \
         for (i = 0; i < 8; i++) {                                                               \
             if (!(Battle_SlotIsBlocked((u8)(i + BATTLE_PARTY_CHARACTERS_COUNT)) & BYTE_MASK)) { \
@@ -17,8 +17,8 @@
                 g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;      \
                 g_BattleEffects[slot].pos.y.fixed  = g_BattleEnemyBattlers[i].pos.y.fixed;      \
                 g_BattleEffects[slot].pos.z.fixed  = g_BattleEnemyBattlers[i].pos.z.fixed;      \
-                g_BattleEffects[slot].arg.count    = SELF(PartyMember)->param.tick * 10 + 1;    \
-                SELF(PartyMember)->param.tick++;                                                \
+                g_BattleEffects[slot].arg.count    = SELF(PartyMember)->param.timer * 10 + 1;   \
+                SELF(PartyMember)->param.timer++;                                               \
             }                                                                                   \
         }                                                                                       \
     } else {                                                                                    \
@@ -32,8 +32,8 @@
                 g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;             \
                 g_BattleEffects[slot].pos.y.fixed  = g_Game.members[i].pos.y.fixed;             \
                 g_BattleEffects[slot].pos.z.fixed  = g_Game.members[i].pos.z.fixed;             \
-                g_BattleEffects[slot].arg.count    = SELF(PartyMember)->param.tick * 10 + 1;    \
-                SELF(PartyMember)->param.tick++;                                                \
+                g_BattleEffects[slot].arg.count    = SELF(PartyMember)->param.timer * 10 + 1;   \
+                SELF(PartyMember)->param.timer++;                                               \
             }                                                                                   \
         }                                                                                       \
     }                                                                                           \

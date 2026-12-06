@@ -39,8 +39,8 @@ MATCH static void Scene_ModeEnterArea(void) {
                 func_801FD6FC(3);
                 func_801FD6FC(4);
                 SCRIPT_VARS_CLEAR_ALL();
-                g_ScenarioState.state_04 = 0x15;
-                g_ScenarioState.step     = 0;
+                g_ScenarioState.step     = 0x15;
+                g_ScenarioState.sub_step = 0;
             }
             if (!SYS_TestFlag(g_SceneFlags, 0x20)) {
                 SND_BGMRequest(0xF);
@@ -66,17 +66,17 @@ MATCH static void Scene_ModeEnterArea(void) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 break;
             case 4:
-                g_ScenarioState.step     = 3;
+                g_ScenarioState.sub_step = 3;
                 g_ScriptVars[0]          = 0;
-                g_ScenarioState.state_04 = 6;
+                g_ScenarioState.step     = 6;
                 break;
             case 6:
                 if (!SYS_TestFlag(g_SceneFlags, 0x19)) {
-                    g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
-                    g_ScriptVars[0]          = 0;
-                    g_ScriptVars[1]          = 0;
-                    g_ScriptVars[3]          = 0;
-                    g_ScenarioState.state_04 = 0x11;
+                    g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
+                    g_ScriptVars[0]      = 0;
+                    g_ScriptVars[1]      = 0;
+                    g_ScriptVars[3]      = 0;
+                    g_ScenarioState.step = 0x11;
                     SYS_SetFlag(g_SceneFlags, 0x19);
                     SYS_SetFlag(g_SceneFlags, 0x37);
                 }
@@ -85,10 +85,10 @@ MATCH static void Scene_ModeEnterArea(void) {
     }
     if (g_GameAreaId == AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER) {
         if (!SYS_TestFlag(g_SceneFlags, 0x1D)) {
-            g_ScenarioState.state_04 = 0x13;
+            g_ScenarioState.step     = 0x13;
             g_AreaDrawFlags          = 0;
             g_ScriptVars[0]          = 0;
-            g_ScenarioState.step     = 0xA;
+            g_ScenarioState.sub_step = 0xA;
         }
     }
     if (g_GameAreaId == AREA_ID_FARM) {
@@ -102,9 +102,9 @@ MATCH static void Scene_ModeEnterArea(void) {
                     g_ScriptVars[0]          = 0;
                     g_ScriptVars[1]          = 0;
                     *script_phase            = 0;
-                    g_ScenarioState.step     = 5;
+                    g_ScenarioState.sub_step = 5;
                     g_ScriptVars[3]          = 0;
-                    g_ScenarioState.state_04 = 0x12;
+                    g_ScenarioState.step     = 0x12;
                 }
                 break;
             case 1:
@@ -121,16 +121,16 @@ MATCH static void Scene_ModeEnterArea(void) {
             Game_SetScriptActive();
             g_GameFlags |= 0x30;
             SCRIPT_VARS_CLEAR_ALL();
-            g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 2;
+            g_ScenarioState.sub_step = 0;
+            g_ScenarioState.step     = 2;
         }
     }
     area_id = g_GameAreaId;
     if (area_id == AREA_ID_YRAAL_ROAD || (area_id >= AREA_ID_NUE_CAVE && area_id <= AREA_ID_MOUNT_GLAUS) || area_id == AREA_ID_YRAAL_BATTLEFIELD_BEFORE_NUE || area_id == AREA_ID_WYNDIA_WORLD_MAP) {
         SCRIPT_VARS_CLEAR_ALL();
+        g_ScenarioState.sub_step = 0;
         g_ScenarioState.step     = 0;
-        g_ScenarioState.state_04 = 0;
-        g_ScenarioState.timer_06 = 0;
+        g_ScenarioState.timer    = 0;
     }
     if (g_GameAreaId == AREA_ID_MCNEIL_MANOR_COURTYARD) {
         u8* script_phase = &g_ScriptVars[2];
@@ -145,18 +145,18 @@ MATCH static void Scene_ModeEnterArea(void) {
                 break;
             case 1:
                 if (!SYS_TestFlag(g_SceneFlags, 7)) {
-                    g_ScriptVars[0]      = 0;
-                    g_ScriptVars[1]      = 0;
-                    g_ScriptVars[3]      = 0;
-                    g_ScenarioState.step = 4;
+                    g_ScriptVars[0]          = 0;
+                    g_ScriptVars[1]          = 0;
+                    g_ScriptVars[3]          = 0;
+                    g_ScenarioState.sub_step = 4;
                 }
                 break;
             case 3:
                 if (!SYS_TestFlag(g_SceneFlags, 0xC)) {
-                    g_ScriptVars[0]      = 0;
-                    g_ScriptVars[1]      = 0;
-                    g_ScriptVars[3]      = 0;
-                    g_ScenarioState.step = 0xF;
+                    g_ScriptVars[0]          = 0;
+                    g_ScriptVars[1]          = 0;
+                    g_ScriptVars[3]          = 0;
+                    g_ScenarioState.sub_step = 0xF;
                 }
                 break;
         }
@@ -192,8 +192,8 @@ MATCH static void Scene_ModeEnterArea(void) {
                     *script_phase            = 0;
                     g_ScriptVars[3]          = 0;
                     g_AreaDrawFlags          = 0;
-                    g_ScenarioState.step     = 0;
-                    g_ScenarioState.state_04 = 0x10;
+                    g_ScenarioState.sub_step = 0;
+                    g_ScenarioState.step     = 0x10;
                 }
                 break;
             case 1:
@@ -217,9 +217,9 @@ MATCH static void Scene_ModeEnterArea(void) {
     }
     if (g_GameAreaId == AREA_ID_YRAAL_WORLD_MAP) {
         SCRIPT_VARS_CLEAR_ALL();
+        g_ScenarioState.sub_step = 0;
         g_ScenarioState.step     = 0;
-        g_ScenarioState.state_04 = 0;
-        g_ScenarioState.timer_06 = 0;
+        g_ScenarioState.timer    = 0;
         if ((g_ScenarioState.flags_01 & 1) != 0 && g_GameLastAreaId == AREA_ID_CAMP_ANGEL_TOWER) {
             SYS_ClearFlag(g_SceneFlags, 2);
             SND_SeqStop(0, 0);
@@ -230,7 +230,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             SND_BGMPlay(0x11, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         }
     }
-    g_ScenarioState.mode_02 = 2;
+    g_ScenarioState.mode = 2;
 }
 
 #include "shared/Actor_SeedPartySlot.h"

@@ -23,8 +23,8 @@ MATCH static void BMagic_NotingStart(void) {
     u8           i;
 
     BMAGIC_CLEAR_EFFECTS(i);
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 8;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 8;
     SELF(PartyMember)->header.mode++;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
@@ -35,9 +35,9 @@ MATCH static void BMagic_NotingStart(void) {
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].pick.battler = index;
                 g_BattleEffects[slot].target.party = owner;
-                g_BattleEffects[slot].param.tick   = SELF(PartyMember)->param.tick;
-                g_BattleEffects[slot].arg.count    = (SELF(PartyMember)->param.tick << 4) + 1;
-                SELF(PartyMember)->param.tick++;
+                g_BattleEffects[slot].param.timer  = SELF(PartyMember)->param.timer;
+                g_BattleEffects[slot].arg.count    = (SELF(PartyMember)->param.timer << 4) + 1;
+                SELF(PartyMember)->param.timer++;
             }
         }
     } else {
@@ -48,9 +48,9 @@ MATCH static void BMagic_NotingStart(void) {
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].pick.battler = i;
                 g_BattleEffects[slot].target.party = owner;
-                g_BattleEffects[slot].param.tick   = SELF(PartyMember)->param.tick;
-                g_BattleEffects[slot].arg.count    = (SELF(PartyMember)->param.tick << 4) + 1;
-                SELF(PartyMember)->param.tick++;
+                g_BattleEffects[slot].param.timer  = SELF(PartyMember)->param.timer;
+                g_BattleEffects[slot].arg.count    = (SELF(PartyMember)->param.timer << 4) + 1;
+                SELF(PartyMember)->param.timer++;
             }
         }
     }
@@ -95,17 +95,17 @@ MATCH static void BMagic_NotingTargetStart(void) {
         SELF(PartyMember)->facing = battler->facing;
         task                      = SELF(PartyMember);
         WorldPos_Copy(&task->pos, &battler->pos);
-        task->param.tick = 0;
+        task->param.timer = 0;
         SELF(PartyMember)->header.step++;
         for (i = 0; i < 3; i++) {
             slot = BMagic_AllocEffect();
             if (slot != 0xFF) {
                 owner                                  = SELF(PartyMember);
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-                BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
+                BMAGIC_EFFECT_SLOTS[slot].param.timer  = i;
                 BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 2 + 1;
                 BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
-                SELF(PartyMember)->param.tick++;
+                SELF(PartyMember)->param.timer++;
             }
         }
         Battle_ApplyDamageFlags(SELF(PartyMember)->pick.battler, 0x10);
@@ -137,12 +137,12 @@ MATCH static void BMagic_NotingQuadPlace(void) {
         battler                   = g_BattleEffectBattler;
         member                    = SELF(PartyMember);
         WorldPos_Copy(&member->pos, &battler->pos);
-        member->vars[0] = D_801EF9D0[member->param.tick].x;
-        member->vars[1] = D_801EF9D0[member->param.tick].y;
+        member->vars[0] = D_801EF9D0[member->param.timer].x;
+        member->vars[1] = D_801EF9D0[member->param.timer].y;
         Effect_RotatePosition(member);
         SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
-        SELF(PartyMember)->pos.z.fixed += D_801EF9D0[SELF(PartyMember)->param.tick].z;
+        SELF(PartyMember)->pos.z.fixed += D_801EF9D0[SELF(PartyMember)->param.timer].z;
         Battle_ProjectRange();
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->timer     = 0;
@@ -165,7 +165,7 @@ MATCH static void BMagic_NotingQuadEnd(void) {
     work->timer = count;
     if (count == 0) {
         active = BATTLE_ACTIVE_WORK;
-        active->param.tick--;
+        active->param.timer--;
         Actor_Clear();
     }
 }

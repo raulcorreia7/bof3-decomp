@@ -453,8 +453,8 @@ MATCH s32 Area_MyriaChimeraStepHook(s32 entry_x, s32 entry_y) {
             return 0;
         }
         Game_SetScriptActive();
-        g_ScenarioState.state_04 = 5;
-        g_ScenarioState.step     = 0x14;
+        g_ScenarioState.step     = 5;
+        g_ScenarioState.sub_step = 0x14;
         return 1;
     }
     return 0;

@@ -261,9 +261,9 @@ MATCH static void Scene_WaitEmi(void) {
 MATCH static void Area_AnswerPickStep(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
-        g_ScenarioState.step = 0x1E;
+        g_ScenarioState.sub_step = 0x1E;
     } else {
-        g_ScenarioState.step = 0xA;
+        g_ScenarioState.sub_step = 0xA;
     }
 }
 

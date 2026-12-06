@@ -16,8 +16,8 @@ MATCH static void BMagic_InfernoStart(void) {
 
     BMAGIC_CLEAR_EFFECTS(i);
     BMagic_InfernoTargetCenter();
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->header.mode++;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
@@ -50,16 +50,16 @@ MATCH static void BMagic_InfernoStart(void) {
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[slot].pick.vars    = i;
         BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
-        SELF(PartyMember)->param.tick++;
+        SELF(PartyMember)->param.timer++;
     }
     for (i = 0; i < 16; i++) {
         slot                                   = BMagic_AllocEffect() & BYTE_MASK;
         owner                                  = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 1;
-        BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
+        BMAGIC_EFFECT_SLOTS[slot].param.timer  = i;
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 8 + 24;
         BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
-        SELF(PartyMember)->param.tick++;
+        SELF(PartyMember)->param.timer++;
     }
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < AREA_PALETTE_COLORS; i++) {
@@ -115,7 +115,7 @@ MATCH void BMagic_InfernoScorchStart(void) {
 
 /* func_801EF264 */
 MATCH static void BMagic_InfernoScorchHit(void) {
-    if (g_BattleEffectBattler->param.tick < 8U) {
+    if (g_BattleEffectBattler->param.timer < 8U) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
             Battle_MarkDamaged((SELF(PartyMember)->sub.battler + 3) & BYTE_MASK);
             GFX_PaletteFreeFadeTarget(&g_BattleEnemyBattlers[SELF(PartyMember)->sub.battler]);
@@ -143,7 +143,7 @@ MATCH static void BMagic_DispatchEffectModeAt4(void) {
 /* func_801EF41C */
 MATCH static void BMagic_InfernoFlameColumnRun(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 6), SELF(PartyMember)->header.step);
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         BMagic_InfernoFlameColumnDrawDisc();
@@ -167,7 +167,7 @@ MATCH static void BMagic_InfernoFlameColumnStart(void) {
     phase                               = D_1F80000A;
     SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + ((rcos(phase) * g_ScratchPad.cells.halves[0]) >> 3);
     SELF(PartyMember)->pos.z.fixed      = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->param.tick       = rand();
+    SELF(PartyMember)->param.timer      = rand();
     SELF(PartyMember)->arg.count        = 0;
     SELF(PartyMember)->header.step += 1;
 }
@@ -199,7 +199,7 @@ MATCH static void BMagic_InfernoFlameColumnHold(void) {
     PartyMember* work;
 
     active = BATTLE_ACTIVE_WORK;
-    if (active->param.tick == 8) {
+    if (active->param.timer == 8) {
         work              = SELF(PartyMember);
         work->header.step = work->header.step + 1;
     }
@@ -212,8 +212,8 @@ MATCH static void BMagic_InfernoFlameColumnEnd(void) {
     work            = SELF(PartyMember);
     work->arg.count = work->arg.count - 1;
     if (work->arg.count == 0) {
-        work             = (PartyMember*)g_BattleEffectBattler;
-        work->param.tick = work->param.tick - 1;
+        work              = (PartyMember*)g_BattleEffectBattler;
+        work->param.timer = work->param.timer - 1;
         Actor_Clear();
     }
 }
@@ -233,7 +233,7 @@ MATCH static void BMagic_InfernoFlameColumnDrawDisc(void) {
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    g_ScratchPad.cells.halves[0] = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x1F) << 7), 16) + 0x100;
+    g_ScratchPad.cells.halves[0] = FIXED_MUL(rsin((SELF(PartyMember)->param.timer & 0x1F) << 7), 16) + 0x100;
     red                          = SELF(PartyMember)->arg.count * 10;
     core                         = SELF(PartyMember)->arg.count * 9;
     blue                         = SELF(PartyMember)->arg.count * 2;
@@ -268,8 +268,8 @@ MATCH static void BMagic_InfernoFlameColumnDrawBand(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    g_ScratchPad.cells.halves[0] = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x1F) << 7), 16) + 0x100;
-    g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x1F) << 7), 16) + 0x180;
+    g_ScratchPad.cells.halves[0] = FIXED_MUL(rsin((SELF(PartyMember)->param.timer & 0x1F) << 7), 16) + 0x100;
+    g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin((SELF(PartyMember)->param.timer & 0x1F) << 7), 16) + 0x180;
     red                          = SELF(PartyMember)->arg.count * 10;
     green                        = SELF(PartyMember)->arg.count * 4;
     blue                         = SELF(PartyMember)->arg.count * 2;
@@ -330,7 +330,7 @@ MATCH static void BMagic_InfernoFlameSparkStart(void) {
         g_ScratchPad.cells.halves[5]   = phase << 9;
         SELF(PartyMember)->pos.x.fixed += (rsin(phase << 9) * *radius) >> 3;
         SELF(PartyMember)->pos.y.fixed += (rcos(g_ScratchPad.cells.halves[5]) * *radius) >> 3;
-        flags = SELF(PartyMember)->param.tick;
+        flags = SELF(PartyMember)->param.timer;
         if (flags & 1) {
             pick = (flags >> 1) % 3;
             switch (pick) {
@@ -347,9 +347,9 @@ MATCH static void BMagic_InfernoFlameSparkStart(void) {
             }
             SND_SEQueueSelection(id);
         }
-        SELF(PartyMember)->param.tick = 0x10;
-        SELF(PartyMember)->arg.count  = 0;
-        SELF(PartyMember)->timer      = 0x40;
+        SELF(PartyMember)->param.timer = 0x10;
+        SELF(PartyMember)->arg.count   = 0;
+        SELF(PartyMember)->timer       = 0x40;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -381,10 +381,10 @@ MATCH static void BMagic_InfernoFlameSparkEnd(void) {
 
     SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->timer -= 1;
-    ticks                         = SELF(PartyMember)->param.tick - 1;
-    SELF(PartyMember)->param.tick = ticks;
+    ticks                          = SELF(PartyMember)->param.timer - 1;
+    SELF(PartyMember)->param.timer = ticks;
     if (!(ticks & BYTE_MASK)) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Actor_Clear();
     }
 }
@@ -395,7 +395,7 @@ MATCH static void BMagic_InfernoFlameSparkDraw(void) {
     s32       tpage;
     u8        shade;
 
-    shade                        = SELF(PartyMember)->param.tick * 8;
+    shade                        = SELF(PartyMember)->param.timer * 8;
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->arg.count;
     g_ScratchPad.cells.halves[7] = SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->screen_x.value;

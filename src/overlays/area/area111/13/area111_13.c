@@ -178,8 +178,8 @@ MATCH static void func_801F33F8(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Game_SetScriptActive();
-        g_ScenarioState.state_04 = 5;
-        g_ScenarioState.step     = 0;
+        g_ScenarioState.step     = 5;
+        g_ScenarioState.sub_step = 0;
     }
 }
 

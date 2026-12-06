@@ -16,7 +16,7 @@ MATCH void Effect_DrawBolt(void) {
     d                         = &g_ScratchPad.cells.words[0];
     vec                       = g_ScratchPadVectorHalves;
     d[0]                      = BOLT_RADIUS;
-    D_1F800004                = ((SELF(PartyMember)->param.tick + 2) & 0xF) << 8;
+    D_1F800004                = ((SELF(PartyMember)->param.timer + 2) & 0xF) << 8;
     D_1F80000C                = SELF(PartyMember)->timer;
     i                         = 1;
     D_1F800008                = RANDOM_MASK(0x3F);
@@ -40,7 +40,7 @@ MATCH void Effect_DrawBolt(void) {
             } else {
                 BOLT_FLICKER_CELL = BOLT_FLICKER_BASE - RANDOM_MASK(BOLT_FLICKER_MASK);
             }
-            page     = ((SELF(PartyMember)->param.tick + i + 2) & 0xF) << 8;
+            page     = ((SELF(PartyMember)->param.timer + i + 2) & 0xF) << 8;
             point[0] = 0;
             cell[0]  = page;
             point[1] = FIXED_MUL(rsin(page), cell[-1]);

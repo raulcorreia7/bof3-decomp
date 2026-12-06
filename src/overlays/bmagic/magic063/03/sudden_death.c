@@ -36,8 +36,8 @@ MATCH static void BMagic_SuddenDeathSpawn(void) {
         D_801F0454[(i << 5) + 1] = 0;
         D_801F0454[(i << 5) + 2] = 0;
     }
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 8; i++) {
         battler = i + BATTLE_PARTY_CHARACTERS_COUNT;
@@ -46,7 +46,7 @@ MATCH static void BMagic_SuddenDeathSpawn(void) {
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 0;
             g_BattleEffects[slot].pick.vars    = battler;
-            SELF(PartyMember)->param.tick += 1;
+            SELF(PartyMember)->param.timer += 1;
         }
     }
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
@@ -56,7 +56,7 @@ MATCH static void BMagic_SuddenDeathSpawn(void) {
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 0;
             g_BattleEffects[slot].pick.vars    = i;
-            SELF(PartyMember)->param.tick += 1;
+            SELF(PartyMember)->param.timer += 1;
         }
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -91,13 +91,13 @@ MATCH static void func_801EEFE4(void) {
     } else {
         record = (PartyMember*)&g_BattleEnemies[index * BATTLE_ENEMY_STRIDE];
     }
-    target                        = SELF(PartyMember);
-    target->pos.x.fixed           = record->pos.x.fixed;
-    target->pos.y.fixed           = record->pos.y.fixed;
-    target->pos.z.fixed           = record->pos.z.fixed + TO_COORD(512);
-    random                        = RANDOM_MASK(0xF);
-    SELF(PartyMember)->arg.count  = random + 1;
-    SELF(PartyMember)->param.tick = 0;
+    target                         = SELF(PartyMember);
+    target->pos.x.fixed            = record->pos.x.fixed;
+    target->pos.y.fixed            = record->pos.y.fixed;
+    target->pos.z.fixed            = record->pos.z.fixed + TO_COORD(512);
+    random                         = RANDOM_MASK(0xF);
+    SELF(PartyMember)->arg.count   = random + 1;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.step += 1;
     claimed = BMagic_SuddenDeathMoteAlloc();
     if (claimed != GAME_NONE) {
@@ -106,7 +106,7 @@ MATCH static void func_801EEFE4(void) {
         D_801F0454[offset + 1]                  = 1;
         count                                   = SELF(PartyMember);
         FIELD(PartyMember*, D_801F0470, offset) = claims;
-        count->param.tick++;
+        count->param.timer++;
     }
 }
 
@@ -116,17 +116,17 @@ MATCH static void func_801EF110(void) {
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
-        if (g_BattleEffectBattler->param.tick == 1) {
+        if (g_BattleEffectBattler->param.timer == 1) {
             SELF(PartyMember)->header.step = 3;
         } else {
-            g_BattleEffectBattler->param.tick -= 1;
+            g_BattleEffectBattler->param.timer -= 1;
             SELF(PartyMember)->header.step += 1;
         }
     }
 }
 
 MATCH void func_801EF190(void) {
-    if (SELF(PartyMember)->param.tick == 0) {
+    if (SELF(PartyMember)->param.timer == 0) {
         Effect_Reset();
     }
 }
@@ -138,7 +138,7 @@ MATCH static void func_801EF1C8(void) {
     s32          off;
     PartyMember* task;
 
-    if (SELF(PartyMember)->param.tick != 0) {
+    if (SELF(PartyMember)->param.timer != 0) {
         return;
     }
     i = 0;
@@ -153,7 +153,7 @@ MATCH static void func_801EF1C8(void) {
             val                                  = ((i >> 1) & 0x70) + (RANDOM_MASK(0xF)) + 1;
             D_801F0454[off + 10]                 = val;
             D_801F0454[off + 8]                  = 0x40 - val;
-            SELF(PartyMember)->param.tick++;
+            SELF(PartyMember)->param.timer++;
         }
         i++;
     } while (i < 0x5C);

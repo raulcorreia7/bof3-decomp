@@ -22,13 +22,13 @@ MATCH static void BMagic_SiroccoStart(void) {
         }
     }
     Battle_CenterCamera();
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 8; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 11);
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
-        g_BattleEffects[slot].param.tick   = i;
+        g_BattleEffects[slot].param.timer  = i;
         g_BattleEffects[slot].arg.count    = 0;
         g_BattleEffects[slot].timer        = i * 2;
         SELF(PartyMember)->vars[0]         = D_801F08A8[i].x;
@@ -43,7 +43,7 @@ MATCH static void BMagic_SiroccoStart(void) {
 
 /* func_801EEE7C */
 MATCH static void BMagic_SiroccoWaitFirstRing(void) {
-    if (SELF(PartyMember)->param.tick == 7) {
+    if (SELF(PartyMember)->param.timer == 7) {
         SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.mode += 1;
     }
@@ -58,13 +58,13 @@ MATCH static void BMagic_SiroccoSecondRing(void) {
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
-        SELF(PartyMember)->param.tick = 0;
+        SELF(PartyMember)->param.timer = 0;
         SELF(PartyMember)->header.mode += 1;
         for (i = 0; i < 8; i++) {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 11);
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 0;
-            g_BattleEffects[slot].param.tick   = i;
+            g_BattleEffects[slot].param.timer  = i;
             g_BattleEffects[slot].arg.count    = 0;
             g_BattleEffects[slot].timer        = i * 16 + 1;
             SELF(PartyMember)->vars[0]         = D_801F08A8[i].x;
@@ -79,7 +79,7 @@ MATCH static void BMagic_SiroccoSecondRing(void) {
 
 /* func_801EF03C */
 MATCH static void BMagic_SiroccoEnd(void) {
-    if (SELF(PartyMember)->param.tick == 7) {
+    if (SELF(PartyMember)->param.timer == 7) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();
@@ -116,7 +116,7 @@ MATCH static void func_801EF178(void) {
     SELF(PartyMember)->timer = timer_next;
     if (!(timer_next & BYTE_MASK)) {
         cue = 0x100;
-        if (SELF(PartyMember)->param.tick & 0x1) {
+        if (SELF(PartyMember)->param.timer & 0x1) {
             cue = 0x101;
         }
         SND_SEQueueSelection(cue);
@@ -161,8 +161,8 @@ MATCH static void BMagic_SiroccoWhirlEnd(void) {
     work            = SELF(PartyMember);
     work->arg.count = work->arg.count + 1;
     if (work->arg.count == 0x18) {
-        active             = BATTLE_ACTIVE_WORK;
-        active->param.tick = SELF(PartyMember)->param.tick;
+        active              = BATTLE_ACTIVE_WORK;
+        active->param.timer = SELF(PartyMember)->param.timer;
         Effect_Reset();
     }
 }
@@ -390,7 +390,7 @@ MATCH static void func_801F034C(void) {
     COORD_INT(work->pos.z) -= 64;
     work->arg.count = next;
     if (next == 0) {
-        g_BattleEffectBattler->param.tick = SELF(PartyMember)->param.tick;
+        g_BattleEffectBattler->param.timer = SELF(PartyMember)->param.timer;
         Effect_Reset();
     }
 }

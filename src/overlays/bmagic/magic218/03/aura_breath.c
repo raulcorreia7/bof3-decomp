@@ -25,14 +25,14 @@ MATCH static void func_801EEC5C(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     task                      = SELF(PartyMember);
     WorldPos_Copy(&task->pos, &g_BattleEffectBattler->pos);
-    task->param.tick = 0;
+    task->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 103) & BYTE_MASK;
     target                             = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.count    = 1;
     g_BattleEffects[slot].target.party = target;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     BMAGIC_BRIGHTEN_PALETTE_ROW(dest, src, i);
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
@@ -113,7 +113,7 @@ MATCH static void BMagic_AuraBreathDomeFade(void) {
     count                     = SELF(PartyMember)->unk_5D - 1;
     SELF(PartyMember)->unk_5D = count;
     if ((count << 24) == 0) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }

@@ -18,7 +18,7 @@ MATCH static void BMagic_ForetellStart(void) {
     task                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = task;
-    SELF(PartyMember)->param.tick      = 1;
+    SELF(PartyMember)->param.timer     = 1;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -36,7 +36,7 @@ MATCH static void BMagic_ForetellRead(void) {
 
     adjust = 0;
     score  = 0;
-    if (SELF(PartyMember)->param.tick == 0) {
+    if (SELF(PartyMember)->param.timer == 0) {
         party_count  = 0;
         party_levels = 0;
         for (i = 0; i < PARTY_SLOT_COUNT; i++) {
@@ -184,22 +184,22 @@ MATCH static void BMagic_ForetellRead(void) {
         for (i = 0; i < 8; i++) {
             if (Battle_SlotIsBlocked((u8)(i + 3)) == 0) {
                 if (g_BattleEnemyBattlers[i].stats.resistances[RES_INDEX_FIRE] < 2) {
-                    SELF(PartyMember)->param.tick |= 1;
+                    SELF(PartyMember)->param.timer |= 1;
                 }
                 if (g_BattleEnemyBattlers[i].stats.resistances[RES_INDEX_FROST] < 2) {
-                    SELF(PartyMember)->param.tick |= 2;
+                    SELF(PartyMember)->param.timer |= 2;
                 }
                 if (g_BattleEnemyBattlers[i].stats.resistances[RES_INDEX_ELECTRIC] < 2) {
-                    SELF(PartyMember)->param.tick |= 4;
+                    SELF(PartyMember)->param.timer |= 4;
                 }
                 if (g_BattleEnemyBattlers[i].stats.resistances[RES_INDEX_WIND] < 2) {
-                    SELF(PartyMember)->param.tick |= 8;
+                    SELF(PartyMember)->param.timer |= 8;
                 }
                 if (g_BattleEnemyBattlers[i].stats.resistances[RES_INDEX_EARTH] < 2) {
-                    SELF(PartyMember)->param.tick |= 0x10;
+                    SELF(PartyMember)->param.timer |= 0x10;
                 }
                 if (g_BattleEnemyBattlers[i].stats.resistances[RES_INDEX_HOLY] < 4) {
-                    SELF(PartyMember)->param.tick |= 0x20;
+                    SELF(PartyMember)->param.timer |= 0x20;
                 }
             }
         }
@@ -256,7 +256,7 @@ MATCH static void BMagic_ForetellDrawTiles(void) {
     g_ScratchPad.cells.words[0] = 0xE8;
     g_ScratchPad.cells.words[1] = SELF(PartyMember)->arg.count;
     for (i = 0; i < 6; i++) {
-        if ((SELF(PartyMember)->param.tick >> i) & 1) {
+        if ((SELF(PartyMember)->param.timer >> i) & 1) {
             prim = (TILE*)g_GfxPrimCursor;
             SetTile(prim);
             setXY0(prim, g_ScratchPad.cells.words[0], g_ScratchPad.cells.words[1]);
@@ -266,7 +266,7 @@ MATCH static void BMagic_ForetellDrawTiles(void) {
             GFX_AddPrim(GFX_LAYER_TOP, sizeof(TILE));
         }
     }
-    if (SELF(PartyMember)->param.tick == 0) {
+    if (SELF(PartyMember)->param.timer == 0) {
         prim = (TILE*)g_GfxPrimCursor;
         SetTile(prim);
         setXY0(prim, g_ScratchPad.cells.words[0], g_ScratchPad.cells.words[1]);
@@ -293,9 +293,9 @@ MATCH static void BMagic_ForetellOrbStart(void) {
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x02000000;
     Battle_ProjectRange();
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0xF;
-    SELF(PartyMember)->timer      = 3;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0xF;
+    SELF(PartyMember)->timer       = 3;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -321,7 +321,7 @@ MATCH static void BMagic_ForetellOrbCount(void) {
             SELF(PartyMember)->header.step -= 1;
         } else {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
-            SELF(PartyMember)->param.tick = 0xC;
+            SELF(PartyMember)->param.timer = 0xC;
             SELF(PartyMember)->header.step += 1;
         }
     }
@@ -354,7 +354,7 @@ MATCH static void BMagic_ForetellOrbDraw(void) {
     setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
     prim->clut  = GetClut(0, 480);
-    setUV4(prim, SELF(PartyMember)->param.tick, 36, SELF(PartyMember)->param.tick + 11, 36, SELF(PartyMember)->param.tick, 46, SELF(PartyMember)->param.tick + 11, 46);
+    setUV4(prim, SELF(PartyMember)->param.timer, 36, SELF(PartyMember)->param.timer + 11, 36, SELF(PartyMember)->param.timer, 46, SELF(PartyMember)->param.timer + 11, 46);
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_FT4));
 }
 

@@ -14,7 +14,7 @@ MATCH static void BMagic_BerserkStart(void) {
     SELF(PartyMember)->pos.x.fixed = battler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = battler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = battler->pos.z.fixed;
-    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0xA;
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.mode += 1;
@@ -24,12 +24,12 @@ MATCH static void BMagic_BerserkStart(void) {
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].arg.count    = count * 8 + 1;
-        SELF(PartyMember)->param.tick++;
+        SELF(PartyMember)->param.timer++;
     }
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 61);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
-    SELF(PartyMember)->param.tick++;
+    SELF(PartyMember)->param.timer++;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
@@ -130,7 +130,7 @@ MATCH void func_801EF358(void) {
     work->timer = count;
     if (count == 0) {
         active = BATTLE_ACTIVE_WORK;
-        active->param.tick--;
+        active->param.timer--;
         Effect_Reset();
     }
 }

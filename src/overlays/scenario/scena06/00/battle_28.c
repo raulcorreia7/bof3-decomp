@@ -7,11 +7,11 @@
 MATCH void Scene_Battle28Part1Run(void) {
     u8 i;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             Scene_SetupParty(3);
             Area_ScrollStartRoute(0);
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             break;
         case 1:
             if (g_ScriptVars[0] != 4) {
@@ -32,8 +32,8 @@ MATCH void Scene_Battle28Part1Run(void) {
                     UI_MessageStartArea(MSG_SCENA06_016);
                 }
             }
-            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-            g_ScenarioState.step = 2;
+            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_ScenarioState.sub_step = 2;
             break;
         case 2:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -78,8 +78,8 @@ MATCH void Scene_Battle28Part1Run(void) {
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_y     = SELF(Actor)->screen_y;
                 }
             }
-            g_ScenarioState.step = 5;
-            g_ScriptVars[0]      = 5;
+            g_ScenarioState.sub_step = 5;
+            g_ScriptVars[0]          = 5;
             break;
         case 5:
             if (g_ScriptVars[0] != 10) {
@@ -88,15 +88,15 @@ MATCH void Scene_Battle28Part1Run(void) {
             SYS_SetFlag(g_SceneFlags, 40);
             SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
             Game_ClearScriptActive();
+            g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 0;
             break;
         case 10:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             func_801FCB80(0x93);
-            g_ScenarioState.step = 11;
+            g_ScenarioState.sub_step = 11;
             break;
         case 11:
             func_801FBC88();
@@ -106,7 +106,7 @@ MATCH void Scene_Battle28Part1Run(void) {
                 break;
             }
             Scene_SetupParty(4);
-            g_ScenarioState.step = 13;
+            g_ScenarioState.sub_step = 13;
             break;
         case 13:
             if (g_ScriptVars[0] != 15) {
@@ -115,28 +115,28 @@ MATCH void Scene_Battle28Part1Run(void) {
             SYS_SetFlag(g_SceneFlags, 41);
             SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
             Game_ClearScriptActive();
+            g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 0;
             break;
         case 20:
             g_GameFlags |= 8;
             SND_SeqStop(0, 0);
             Scene_SetupParty(5);
-            g_ScenarioState.step = 21;
+            g_ScenarioState.sub_step = 21;
             break;
         case 21:
             if (g_ScriptVars[0] != 0x15) {
                 break;
             }
             Area_ScrollStartRoute(1);
-            g_ScenarioState.step = 22;
+            g_ScenarioState.sub_step = 22;
             break;
         case 22:
             if (g_ScriptVars[0] != 0x1A) {
                 break;
             }
             Game_BattleStartEncounter(0x2E0000, 0x60000, 0x1C);
-            g_ScenarioState.step = 23;
+            g_ScenarioState.sub_step = 23;
             break;
         case 23:
             if (g_ScriptVars[0] != 0x1C) {
@@ -157,15 +157,15 @@ MATCH void Scene_Battle28Part1Run(void) {
                     UI_MessageStartArea(MSG_SCENA06_023);
                 }
             }
-            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-            g_ScenarioState.step = 30;
+            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_ScenarioState.sub_step = 30;
             break;
         case 30:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Game_BattleStartScripted(0x1C);
-            g_ScenarioState.step = 35;
+            g_ScenarioState.sub_step = 35;
             break;
         case 35:
             if (g_ScriptVars[0] != 30) {
@@ -177,8 +177,8 @@ MATCH void Scene_Battle28Part1Run(void) {
             g_ScriptVars[2] = 0;
             g_ScriptVars[3] = 0;
             Game_ClearScriptActive();
+            g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 0;
             break;
     }
 }
@@ -201,8 +201,8 @@ MATCH static void func_801FBC88(void) {
             UI_MessageStartArea(MSG_SCENA06_020);
         }
     }
-    g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-    g_ScenarioState.step = 0xC;
+    g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+    g_ScenarioState.sub_step = 0xC;
 }
 
 /* func_801FBD88 */
@@ -211,7 +211,7 @@ MATCH void Scene_Battle28Part2Run(void) {
     u8            slot;
     u8            i;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_026, 1);
             break;
@@ -221,8 +221,8 @@ MATCH void Scene_Battle28Part2Run(void) {
             }
             SCRIPT_VARS_CLEAR_ALL();
             Game_ClearScriptActive();
+            g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 0;
             break;
         case 5:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_027, 6);
@@ -242,14 +242,14 @@ MATCH void Scene_Battle28Part2Run(void) {
             SYS_SetFlag(g_SceneEventFlags, 7);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
-            g_ScenarioState.step = 9;
+            g_ScenarioState.sub_step = 9;
             break;
         case 9:
             if (g_ScriptVars[0] != 0x29) {
                 break;
             }
             UI_ModeSet(UI_MODE_LONG_WHITE_OUT);
-            g_ScenarioState.step = 10;
+            g_ScenarioState.sub_step = 10;
             break;
         case 10:
             if (WINDOW_EFFECT_BUSY()) {
@@ -258,14 +258,14 @@ MATCH void Scene_Battle28Part2Run(void) {
             UI_ModeSet(UI_MODE_LONG_WHITE_IN);
             Scene_SetupParty(7);
             Area_ScrollStartRoute(2);
-            g_ScenarioState.step = 11;
+            g_ScenarioState.sub_step = 11;
             break;
         case 11:
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            g_ScriptVars[0]      = 0x2A;
-            g_ScenarioState.step = 12;
+            g_ScriptVars[0]          = 0x2A;
+            g_ScenarioState.sub_step = 12;
             break;
         case 12:
             if (g_ScriptVars[0] != 0x2D) {
@@ -280,7 +280,7 @@ MATCH void Scene_Battle28Part2Run(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = g_AreaCameraAngle.vz;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x50;
-                g_ScenarioState.step                                        = 13;
+                g_ScenarioState.sub_step                                    = 13;
                 g_ScriptVars[3]                                             = g_ScratchPad.cells.bytes[0];
             }
             break;
@@ -297,7 +297,7 @@ MATCH void Scene_Battle28Part2Run(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = g_AreaCameraAngle.vz;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x28;
-                g_ScenarioState.step                                        = 14;
+                g_ScenarioState.sub_step                                    = 14;
                 g_ScriptVars[3]                                             = g_ScratchPad.cells.bytes[0];
             }
             break;
@@ -305,9 +305,9 @@ MATCH void Scene_Battle28Part2Run(void) {
             if (g_SpawnedActors[g_ScriptVars[3]].header.flags != 0) {
                 break;
             }
-            g_ScriptVars[0]      = 0x2F;
-            g_ScriptVars[3]      = 0;
-            g_ScenarioState.step = 17;
+            g_ScriptVars[0]          = 0x2F;
+            g_ScriptVars[3]          = 0;
+            g_ScenarioState.sub_step = 17;
             break;
         case 17:
             if (g_ScriptVars[0] != 0x35) {
@@ -315,7 +315,7 @@ MATCH void Scene_Battle28Part2Run(void) {
             }
             SND_SeqStop(0, 2);
             SND_BGMPlay(0x5C, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-            g_ScenarioState.step = 18;
+            g_ScenarioState.sub_step = 18;
             break;
         case 18:
             if (g_ScriptVars[0] != 0x42) {
@@ -323,15 +323,15 @@ MATCH void Scene_Battle28Part2Run(void) {
             }
             SND_SeqFadeOut(0, 1, 4, 0x1E);
             SND_XAStartStream(2, 1);
-            g_ScenarioState.step = 19;
+            g_ScenarioState.sub_step = 19;
             break;
         case 19:
             if ((u8)SND_XAIsIdle() == 0) {
                 break;
             }
             SND_BGMPlay(0x5C, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-            g_ScriptVars[0]      = 0x43;
-            g_ScenarioState.step = 20;
+            g_ScriptVars[0]          = 0x43;
+            g_ScenarioState.sub_step = 20;
             break;
         case 20:
             if (g_ScriptVars[0] != 0x47) {
@@ -352,15 +352,15 @@ MATCH void Scene_Battle28Part2Run(void) {
                     UI_MessageStartArea(MSG_SCENA06_035);
                 }
             }
-            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-            g_ScenarioState.step = 21;
+            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_ScenarioState.sub_step = 21;
             break;
         case 21:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            g_ScriptVars[0]      = 0x48;
-            g_ScenarioState.step = 22;
+            g_ScriptVars[0]          = 0x48;
+            g_ScenarioState.sub_step = 22;
             break;
         case 22:
             if (g_ScriptVars[0] != 0x49) {
@@ -372,8 +372,8 @@ MATCH void Scene_Battle28Part2Run(void) {
             g_ScriptVars[2] = 0;
             g_ScriptVars[3] = 0;
             Game_ClearScriptActive();
+            g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 0;
             break;
         case 30:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_038, 1);

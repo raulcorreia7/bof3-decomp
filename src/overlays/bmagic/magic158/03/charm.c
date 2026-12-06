@@ -32,7 +32,7 @@ MATCH static void func_801EEFBC(void) {
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         angle_cell                     = &D_1F800004;
-        phase                          = SELF(PartyMember)->param.tick & 0xF;
+        phase                          = SELF(PartyMember)->param.timer & 0xF;
         *angle_cell                    = phase << 8;
         /* kept: (s16) types the rsin angle; without it GCC folds the two shifts and the body is 4 bytes short. */
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin((s16)(phase << 8)), 0x8000);
@@ -74,18 +74,18 @@ MATCH static void func_801EF1C8(void) {
     u8   phase;
 
     angle_cell  = &D_1F800004;
-    phase       = SELF(PartyMember)->param.tick & 0xF;
+    phase       = SELF(PartyMember)->param.timer & 0xF;
     *angle_cell = phase << 8;
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(phase << 8), 0x1000);
     SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(*angle_cell), 0x1000);
     SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
     COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
     if (--SELF(PartyMember)->timer == 0) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;
-        SELF(PartyMember)->sub.step     = 0;
+        SELF(PartyMember)->sub.sub_step = 0;
         SELF(PartyMember)->pick.vars    = 0;
     }
 }

@@ -4,7 +4,7 @@ MATCH void Effect_StepOnOwnTickFlag(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    if (work->param.tick & 0x80) {
+    if (work->param.timer & 0x80) {
         work->header.step++;
     }
 }

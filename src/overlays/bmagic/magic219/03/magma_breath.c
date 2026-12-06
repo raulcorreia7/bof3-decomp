@@ -25,7 +25,7 @@ MATCH void func_801EED28(void) {
 
     BMAGIC_CLEAR_EFFECTS(i);
     Battle_CenterCamera();
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
     i        = 0;
     row_dest = g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW];
@@ -52,10 +52,10 @@ MATCH void BMagic_MagmaBreathSpawn(void) {
         if (slot != GAME_NONE) {
             volatile void* task           = g_Self;
             D_801EFA14[slot].header.mode  = 0;
-            D_801EFA14[slot].param.tick   = i;
+            D_801EFA14[slot].param.timer  = i;
             D_801EFA14[slot].target.party = (PartyMember*)task;
             D_801EFA14[slot].arg.count    = D_801EF9E8[i] + (RANDOM_MASK(0x1)) + 1;
-            SELF(PartyMember)->param.tick++;
+            SELF(PartyMember)->param.timer++;
         }
     }
     SELF(PartyMember)->arg.count = 8;
@@ -109,8 +109,8 @@ MATCH void BMagic_MagmaBreathRecordLaunch(void) {
         SELF(PartyMember)->pos.x.fixed  = cell->pos.x.fixed + SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.y.fixed  = cell->pos.y.fixed + SELF(PartyMember)->vars[1];
         SELF(PartyMember)->pos.z.fixed  = cell->pos.z.fixed + 0x800000;
-        MAGIC219_RING_RADIUS            = (SELF(PartyMember)->param.tick >> 3) * 16 + 32;
-        MAGIC219_ORBIT_ANGLE            = (((SELF(PartyMember)->param.tick & 7) * 2 + (SELF(PartyMember)->param.tick >> 3)) & 0xF) << 8;
+        MAGIC219_RING_RADIUS            = (SELF(PartyMember)->param.timer >> 3) * 16 + 32;
+        MAGIC219_ORBIT_ANGLE            = (((SELF(PartyMember)->param.timer & 7) * 2 + (SELF(PartyMember)->param.timer >> 3)) & 0xF) << 8;
         SELF(PartyMember)->vars[0]      = g_BattleEffectBattler->pos.x.fixed + rsin(MAGIC219_ORBIT_ANGLE) * MAGIC219_RING_RADIUS;
         SELF(PartyMember)->vars[1]      = g_BattleEffectBattler->pos.y.fixed + rcos(MAGIC219_ORBIT_ANGLE) * MAGIC219_RING_RADIUS;
         SELF(PartyMember)->vars[2]      = g_BattleEffectBattler->pos.z.fixed;
@@ -204,7 +204,7 @@ MATCH void func_801EF5DC(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Actor_Clear();
     }
 }

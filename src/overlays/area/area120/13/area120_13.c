@@ -545,8 +545,8 @@ MATCH static void Area_AnswerTakeYourTime(void) {
         count = &g_ScriptWorkRecord->unk_7E;
         MESSAGE_REQUEST_CLEAR();
         *count += 1;
-        g_ScenarioState.state_04 = 0xD;
-        g_ScenarioState.step     = 8;
+        g_ScenarioState.step     = 0xD;
+        g_ScenarioState.sub_step = 8;
     } else {
         g_UIMessageRequest = MSG_AREA120_DECLINE_TAKE_TIME;
     }

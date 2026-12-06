@@ -5,6 +5,6 @@
     SELF(PartyMember)->unk_5E += 0x10;            \
     SELF(PartyMember)->unk_5F += 0x10;            \
     if ((s8)SELF(PartyMember)->unk_5D == -0x40) { \
-        BATTLE_ACTIVE_WORK->param.tick -= 1;      \
+        BATTLE_ACTIVE_WORK->param.timer -= 1;     \
         Effect_Reset();                           \
     }

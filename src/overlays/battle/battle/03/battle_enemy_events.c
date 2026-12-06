@@ -71,9 +71,9 @@ MATCH void Battle_DefeatEnemy(void) {
     GFX_PaletteFreeFadeTarget(SELF(void));
     g_BattleCurrentEnemy->turn.damage_flags.value &= ~(BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN);
     Battle_ClearSlotPending(SELF(PartyMember)->slot);
-    SELF(PartyMember)->header.mode = 2;
-    SELF(PartyMember)->header.step = 0;
-    SELF(PartyMember)->sub.step    = 0;
+    SELF(PartyMember)->header.mode  = 2;
+    SELF(PartyMember)->header.step  = 0;
+    SELF(PartyMember)->sub.sub_step = 0;
 }
 
 /* func_801E567C */
@@ -106,8 +106,8 @@ MATCH void Battle_TriggerCritical(void) {
 /* func_801E5768 */
 MATCH void Battle_RunDesertDefeat(void) {
     if (((g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) != 0u) && (g_GameLastAreaId == AREA_ID_DESERT_OF_DEATH_MAP)) {
-        g_ScenarioState.state_04 = 1u;
-        g_ScenarioState.step     = 0x19u;
+        g_ScenarioState.step     = 1u;
+        g_ScenarioState.sub_step = 0x19u;
         Game_SetScriptActive();
         Battle_EndToArea();
     }

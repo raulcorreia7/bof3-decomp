@@ -25,15 +25,15 @@ MATCH static void BMagic_BarrierStart(void) {
     slot                                   = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 29);
     g_BattleEffects[slot].target.party     = SELF(PartyMember);
     g_BattleEffects[slot].header.mode      = 1;
-    g_BattleEffects[slot].param.tick       = 48;
+    g_BattleEffects[slot].param.timer      = 48;
     g_BattleEffects[slot].arg.count        = 0;
     g_BattleEffects[slot].timer            = 0;
     g_BattleEffects[slot].pos.x            = SELF(PartyMember)->pos.x;
     g_BattleEffects[slot].pos.y            = SELF(PartyMember)->pos.y;
     COORD_INT(g_BattleEffects[slot].pos.z) = COORD_INT(SELF(PartyMember)->pos.z);
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -42,7 +42,7 @@ MATCH static void BMagic_BarrierTint(void) {
     PartyMember* battler;
 
     battler = g_Battle.selected_actor;
-    if (SELF(PartyMember)->param.tick == 1) {
+    if (SELF(PartyMember)->param.timer == 1) {
         GFX_PaletteFreeFadeTarget(battler);
         SELF(PartyMember)->timer     = GFX_PaletteAllocFade(battler, 1, 1, 1, 0);
         SELF(PartyMember)->arg.count = 0x10;
@@ -57,7 +57,7 @@ MATCH static void BMagic_BarrierWaitRings(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    if (work->param.tick == 2) {
+    if (work->param.timer == 2) {
         work->header.mode = (work->header.mode + 1);
     }
 }
@@ -110,7 +110,7 @@ MATCH void BMagic_BarrierDiscWait(void) {
     PartyMember* work;
 
     active = BATTLE_ACTIVE_WORK;
-    if (active->param.tick == 2) {
+    if (active->param.timer == 2) {
         work              = SELF(PartyMember);
         work->header.step = work->header.step + 1;
     }
@@ -177,7 +177,7 @@ MATCH void BMagic_BarrierRingGrow(void) {
     count                        = SELF(PartyMember)->arg.count + 1;
     SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x18) {
-        g_BattleEffectBattler->param.tick = 1;
+        g_BattleEffectBattler->param.timer = 1;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -196,7 +196,7 @@ MATCH void BMagic_BarrierRingShrink(void) {
     SELF(PartyMember)->arg.count -= 1;
     SELF(PartyMember)->timer -= 1;
     if (SELF(PartyMember)->arg.count == 0x10) {
-        g_BattleEffectBattler->param.tick = 2;
+        g_BattleEffectBattler->param.timer = 2;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -213,7 +213,7 @@ MATCH void BMagic_BarrierRingEnd(void) {
     timer_next               = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer_next;
     if (!(timer_next & BYTE_MASK)) {
-        g_BattleEffectBattler->param.tick = 0xFF;
+        g_BattleEffectBattler->param.timer = 0xFF;
         Effect_Reset();
     }
 }
@@ -334,8 +334,8 @@ MATCH static void BMagic_BarrierSparkDraw(void) {
     long     depth;
     long     flag;
 
-    setVector(&g_ScratchPadVectors[0], g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = rsin(SELF(PartyMember)->param.tick << 9) >> 5,
-              g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = rcos(SELF(PartyMember)->param.tick << 9) >> 5, 32);
+    setVector(&g_ScratchPadVectors[0], g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = rsin(SELF(PartyMember)->param.timer << 9) >> 5,
+              g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = rcos(SELF(PartyMember)->param.timer << 9) >> 5, 32);
     g_ScratchPadVectors[1].vz = 24;
     g_ScratchPadVectors[2].vz = 0;
     tpage                     = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);

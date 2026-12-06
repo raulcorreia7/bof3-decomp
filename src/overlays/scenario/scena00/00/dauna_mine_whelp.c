@@ -11,7 +11,7 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
     s32  distance;
     s32  delta;
 
-    if (((g_ScenarioState.step - 4) < 3U) && ((g_FrameCount & 0xFu) == 0u)) {
+    if (((g_ScenarioState.sub_step - 4) < 3U) && ((g_FrameCount & 0xFu) == 0u)) {
         bit             = (1 << (RANDOM_MOD(3)));
         g_ScriptVars[3] = bit;
         if ((bit & BYTE_MASK) >= 2u) {
@@ -19,22 +19,22 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
         }
     }
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             g_GameFlags |= 0x80u;
             SYS_SetFlag(g_SceneFlags, 0u);
             SYS_SetFlag(g_SceneFlags, 1u);
             SYS_SetFlag(g_SceneFlags, 2u);
             SYS_SetFlag(g_SceneFlags, 3u);
-            g_ScenarioState.timer_06 = 0x90u;
-            g_ScenarioState.step     = 1u;
+            g_ScenarioState.timer    = 0x90u;
+            g_ScenarioState.sub_step = 1u;
             return;
 
         case 1:
         case 2: {
             u16* counter;
 
-            counter = &g_ScenarioState.timer_06;
+            counter = &g_ScenarioState.timer;
             if (*counter != 0u) {
                 g_AreaCameraOffsetZ = ((u32)*counter << 0x13 >> 0x10);
                 (*counter)--;
@@ -42,14 +42,14 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
             }
             g_AreaCameraRefreshCount = 2u;
             g_AreaCameraOffsetZ      = 0u;
-            g_ScenarioState.step     = 3u;
+            g_ScenarioState.sub_step = 3u;
             return;
         }
 
         case 3:
             if (g_ScriptVarsReq.byte == 0xCu) {
-                g_ScenarioState.timer_06 = 0x3Cu;
-                g_ScenarioState.step     = 4u;
+                g_ScenarioState.timer    = 0x3Cu;
+                g_ScenarioState.sub_step = 4u;
                 D_80146866               = 0u;
             }
             break;
@@ -58,14 +58,14 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
             u16* counter;
             u8*  fade;
 
-            counter = &g_ScenarioState.timer_06;
+            counter = &g_ScenarioState.timer;
             if (*counter != 0u) {
                 (*counter)--;
             } else {
                 u8* scene;
 
-                g_ScenarioState.step = 5u;
-                scene                = &g_ScriptVarsReq.byte;
+                g_ScenarioState.sub_step = 5u;
+                scene                    = &g_ScriptVarsReq.byte;
                 (*scene)++;
             }
             fade = &D_80146866;
@@ -86,8 +86,8 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
             FAKE_REG(s32, index_raw, "v0");
 
             if (g_ScriptVarsReq.byte == 0x11u) {
-                g_ScenarioState.timer_06 = 0x3Cu;
-                g_ScenarioState.step     = 6u;
+                g_ScenarioState.timer    = 0x3Cu;
+                g_ScenarioState.sub_step = 6u;
             }
             if (D_80146866 == 0u) {
                 break;
@@ -120,7 +120,7 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
             u16* counter;
             u8*  scene;
 
-            counter = &g_ScenarioState.timer_06;
+            counter = &g_ScenarioState.timer;
             if (*counter != 0u) {
                 (*counter)--;
                 return;
@@ -136,9 +136,9 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.z.fixed = distance;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].unk_29      = 0;
             }
-            *counter             = 0x84u;
-            g_ScenarioState.step = 7u;
-            scene                = &g_ScriptVarsReq.byte;
+            *counter                 = 0x84u;
+            g_ScenarioState.sub_step = 7u;
+            scene                    = &g_ScriptVarsReq.byte;
             (*scene)++;
             return;
         }
@@ -146,11 +146,11 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
         case 7: {
             u16* counter;
 
-            counter = &g_ScenarioState.timer_06;
+            counter = &g_ScenarioState.timer;
             (*counter)--;
             if (*counter == 32u) {
                 UI_ModeSet(UI_MODE_WHITE_OUT);
-                g_ScenarioState.step = 8u;
+                g_ScenarioState.sub_step = 8u;
                 return;
             }
             break;
@@ -159,7 +159,7 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
         case 8: {
             u16* counter;
 
-            counter = &g_ScenarioState.timer_06;
+            counter = &g_ScenarioState.timer;
             if (*counter != 0u) {
                 (*counter)--;
                 if (WINDOW_EFFECT_IDLE()) {
@@ -167,9 +167,9 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
                     return;
                 }
             } else {
-                g_ScriptVarsReq.byte = 0x14u;
-                *counter             = 0x40u;
-                g_ScenarioState.step = 0xAu;
+                g_ScriptVarsReq.byte     = 0x14u;
+                *counter                 = 0x40u;
+                g_ScenarioState.sub_step = 0xAu;
                 return;
             }
             break;
@@ -178,8 +178,8 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
         case 9:
             if (g_ScriptVarsReq.byte == 0x14u) {
                 func_80164020(0u, 1u);
-                g_ScenarioState.timer_06 = 0x25Cu;
-                g_ScenarioState.step     = 0xAu;
+                g_ScenarioState.timer    = 0x25Cu;
+                g_ScenarioState.sub_step = 0xAu;
                 return;
             }
             break;
@@ -187,23 +187,23 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
         case 10: {
             u16* counter;
 
-            counter = &g_ScenarioState.timer_06;
+            counter = &g_ScenarioState.timer;
             if (*counter != 0u) {
                 (*counter)--;
                 return;
             }
             SYS_SetFlag(g_SceneFlags, 4u);
             Game_RequestAreaChange(AREA_ID_DAUNA_MINE_WHELP, TO_COORD(99), TO_COORD(17), FACING_RIGHT);
-            g_GameRequestType    = UI_MODE_WHITE_IN;
-            g_GameEntryMode      = GAME_NONE;
-            g_ScenarioState.step = 0xBu;
+            g_GameRequestType        = UI_MODE_WHITE_IN;
+            g_GameEntryMode          = GAME_NONE;
+            g_ScenarioState.sub_step = 0xBu;
             return;
         }
 
         case 11:
             if (WINDOW_EFFECT_IDLE()) {
-                g_ScriptVarsReq.byte = 1u;
-                g_ScenarioState.step = 0xCu;
+                g_ScriptVarsReq.byte     = 1u;
+                g_ScenarioState.sub_step = 0xCu;
                 return;
             }
             break;
@@ -211,15 +211,15 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
         case 12:
             if ((g_ScriptVarsReq.byte == 4u) && (EMI_IsReady() != 0)) {
                 SND_BGMPlay(3u, 0x69, BGM_CUE_SHAPE_DEFAULT);
-                g_ScenarioState.step = 0xDu;
+                g_ScenarioState.sub_step = 0xDu;
                 return;
             }
             break;
 
         case 13:
             if (g_ScriptVarsReq.byte == 5u) {
-                g_ScenarioState.timer_06 = 0x20u;
-                g_ScenarioState.step     = 0xEu;
+                g_ScenarioState.timer    = 0x20u;
+                g_ScenarioState.sub_step = 0xEu;
                 return;
             }
             break;
@@ -229,7 +229,7 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
             u16  count;
             s32* pos;
 
-            counter = &g_ScenarioState.timer_06;
+            counter = &g_ScenarioState.timer;
             count   = *counter;
             if (count != 0u) {
                 pos = &g_Actors[2].pos.x.fixed;
@@ -239,7 +239,7 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
                 g_Actors[2].pos.y.fixed -= delta;
                 return;
             }
-            g_ScenarioState.step = 0xFu;
+            g_ScenarioState.sub_step = 0xFu;
             return;
         }
 
@@ -248,7 +248,7 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
                 Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 1u);
                 Game_BattleStartScripted(1u);
                 SYS_SetFlag(g_SceneFlags, 5u);
-                g_ScenarioState.step = 0x10u;
+                g_ScenarioState.sub_step = 0x10u;
                 return;
             }
             break;
@@ -260,8 +260,8 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
             (*scene)++;
             Game_ClearScriptActive();
             Scene_SetupParty(6u);
-            g_ScenarioState.state_04 = 0u;
             g_ScenarioState.step     = 0u;
+            g_ScenarioState.sub_step = 0u;
             break;
         }
 
@@ -272,23 +272,23 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
 
 /* func_801FAF6C */
 MATCH void Scene_DaunaMineWhelpPart2Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
-            g_ScenarioState.step = D_801FCA5C[g_GameCellType];
+            g_ScenarioState.sub_step = D_801FCA5C[g_GameCellType];
             break;
 
         case 10:
             Game_SetScriptActive();
             Scene_SetupParty(3);
             SYS_SetFlag(g_SceneFlags, 7);
-            g_ScenarioState.step = 0xB;
+            g_ScenarioState.sub_step = 0xB;
             break;
 
         case 11:
             if (g_ScriptVarsReq.byte == 0xB) {
                 Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 4);
                 Game_BattleStartScripted(4);
-                g_ScenarioState.step = 0xC;
+                g_ScenarioState.sub_step = 0xC;
             }
             break;
 
@@ -303,7 +303,7 @@ MATCH void Scene_DaunaMineWhelpPart2Run(void) {
                 Game_SetScriptActive();
                 Scene_SetupParty(4);
                 SYS_SetFlag(g_SceneFlags, 8);
-                g_ScenarioState.step = 0x15;
+                g_ScenarioState.sub_step = 0x15;
             }
             break;
 
@@ -311,7 +311,7 @@ MATCH void Scene_DaunaMineWhelpPart2Run(void) {
             if (g_ScriptVarsReq.byte == 5) {
                 Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 5);
                 Game_BattleStartScripted(5);
-                g_ScenarioState.step = 0x16;
+                g_ScenarioState.sub_step = 0x16;
             }
             break;
 
@@ -320,7 +320,7 @@ MATCH void Scene_DaunaMineWhelpPart2Run(void) {
                 Game_SetScriptActive();
                 Scene_SetupParty(5);
                 SYS_SetFlag(g_SceneFlags, 9);
-                g_ScenarioState.step = 0x1F;
+                g_ScenarioState.sub_step = 0x1F;
             }
             break;
 
@@ -328,7 +328,7 @@ MATCH void Scene_DaunaMineWhelpPart2Run(void) {
             if (g_ScriptVarsReq.byte == 4) {
                 Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 6);
                 Game_BattleStartScripted(6);
-                g_ScenarioState.step = 0x20;
+                g_ScenarioState.sub_step = 0x20;
             }
             break;
 
@@ -342,8 +342,8 @@ MATCH void Scene_DaunaMineWhelpPart2Run(void) {
         case 50:
             Game_RequestAreaChange(AREA_ID_TITLE_INTRO, TO_COORD(4), TO_COORD(36), FACING_UP);
             g_GamePrevSelection      = 4;
-            g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
+            g_ScenarioState.sub_step = 0;
             break;
     }
 }

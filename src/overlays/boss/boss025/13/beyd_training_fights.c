@@ -60,9 +60,9 @@ MATCH static void Boss_StartDeath(void) {
     Script_AnimStepOnce();
     Battle_DefeatEnemy();
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    SELF(PartyMember)->header.mode = 3;
-    SELF(PartyMember)->header.step = 0;
-    SELF(PartyMember)->sub.step    = 0;
+    SELF(PartyMember)->header.mode  = 3;
+    SELF(PartyMember)->header.step  = 0;
+    SELF(PartyMember)->sub.sub_step = 0;
     if (g_Battle.encounter == 0x19) {
         g_UIPanelMode = 2;
         UI_MessageStartArea(MSG_BOSS025_032);
@@ -143,9 +143,9 @@ MATCH static void Boss_StartDeathEnemy2(void) {
     Script_AnimStepOnce();
     Battle_DefeatEnemy();
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    SELF(PartyMember)->header.mode = 3;
-    SELF(PartyMember)->header.step = 0;
-    SELF(PartyMember)->sub.step    = 0;
+    SELF(PartyMember)->header.mode  = 3;
+    SELF(PartyMember)->header.step  = 0;
+    SELF(PartyMember)->sub.sub_step = 0;
 }
 
 /* func_800C1D2C */
@@ -240,9 +240,9 @@ MATCH static void Boss_StartDeathEnemy3(void) {
     Script_AnimStepOnce();
     Battle_DefeatEnemy();
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    SELF(PartyMember)->header.mode = 3;
-    SELF(PartyMember)->header.step = 0;
-    SELF(PartyMember)->sub.step    = 0;
+    SELF(PartyMember)->header.mode  = 3;
+    SELF(PartyMember)->header.step  = 0;
+    SELF(PartyMember)->sub.sub_step = 0;
 }
 
 /* func_800C20F0 */
@@ -385,9 +385,9 @@ MATCH static u8 Boss_BeydRunBattleEvent(u32 mode) {
 
 /* func_800C2634 */
 MATCH static void Boss_BeydChooseBattleEnding(void) {
-    g_ScenarioState.step = 4;
-    D_80145F18           = D_800C32B4;
-    D_80145F1A[0]        = D_800C32B8;
+    g_ScenarioState.sub_step = 4;
+    D_80145F18               = D_800C32B4;
+    D_80145F1A[0]            = D_800C32B8;
     Battle_EndToArea();
 }
 
@@ -543,13 +543,13 @@ MATCH static void Boss_ChooseBattleEnding(void) {
     BOSS_SEND_PARTY_TO_ENDING_POSE(2)
     flags = &g_Battle.boss_flags;
     if (*flags & 0x1) {
-        g_ScenarioState.step = 0xF;
+        g_ScenarioState.sub_step = 0xF;
     }
     if (*flags & 0x2) {
-        g_ScenarioState.step = 7;
+        g_ScenarioState.sub_step = 7;
     }
     if (*flags & 0x4) {
-        g_ScenarioState.step = 0x14;
+        g_ScenarioState.sub_step = 0x14;
     }
     Battle_EndToArea();
 }

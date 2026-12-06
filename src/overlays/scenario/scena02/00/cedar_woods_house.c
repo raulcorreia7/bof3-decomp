@@ -7,7 +7,7 @@
 
 /* func_801F936C */
 MATCH static void Scene_CedarWoodsHouseRun(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0: {
             u8* vars;
 
@@ -15,7 +15,7 @@ MATCH static void Scene_CedarWoodsHouseRun(void) {
             if (vars[0] == 0x64) {
                 vars[0] = 0;
                 UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-                g_ScenarioState.step = 0x14;
+                g_ScenarioState.sub_step = 0x14;
             }
             if (vars[0] == 0x65) {
                 vars[0]         = 0;
@@ -32,27 +32,27 @@ MATCH static void Scene_CedarWoodsHouseRun(void) {
             }
             g_AreaDrawFlags = 0;
             Char_RebuildPartyStats();
-            g_ScenarioState.step = 0x15;
+            g_ScenarioState.sub_step = 0x15;
             SND_SeqFadeOut(0, 0, 4, 0x1E);
             break;
         case 0x15:
             SND_XAStartStream(0, 1);
-            g_ScenarioState.step = 0x16;
+            g_ScenarioState.sub_step = 0x16;
             break;
         case 0x16:
             if ((SND_XAIsIdle() & BYTE_MASK) == 0) {
                 break;
             }
-            g_ScenarioState.step = 0x17;
+            g_ScenarioState.sub_step = 0x17;
             break;
         case 0x17:
             if (g_Game.party_size == 3) {
-                g_ScriptVars[2]      = 5;
-                g_ScenarioState.step = 0x18;
+                g_ScriptVars[2]          = 5;
+                g_ScenarioState.sub_step = 0x18;
                 Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x51), TO_COORD(8), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             } else {
-                g_ScriptVars[2]      = 5;
-                g_ScenarioState.step = 0x18;
+                g_ScriptVars[2]          = 5;
+                g_ScenarioState.sub_step = 0x18;
                 Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x50), TO_COORD(5), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
             }
             SND_BGMPlay(7, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -76,12 +76,12 @@ MATCH static void Scene_CedarWoodsHouseRun(void) {
                 break;
             }
             if (g_ScriptVars[0] == 0xC8) {
-                D_8014865C           = -2;
-                D_80148698           = 1;
-                g_GameEntryState     = GAME_MODE_SHOP;
-                g_MenuStep.step      = 0;
-                D_80148699           = 0;
-                g_ScenarioState.step = 3;
+                D_8014865C               = -2;
+                D_80148698               = 1;
+                g_GameEntryState         = GAME_MODE_SHOP;
+                g_MenuStep.step          = 0;
+                D_80148699               = 0;
+                g_ScenarioState.sub_step = 3;
             } else if (g_ScriptVars[0] == 0xC9) {
                 g_ScriptVars[0] = 0;
                 g_ScriptVars[1] = 0;
@@ -95,12 +95,12 @@ MATCH static void Scene_CedarWoodsHouseRun(void) {
                 break;
             }
             if (g_ScriptVars[0] == 0xC8) {
-                D_8014865C           = -2;
-                D_80148698           = 1;
-                g_GameEntryState     = GAME_MODE_SHOP;
-                g_MenuStep.step      = 0;
-                D_80148699           = 0;
-                g_ScenarioState.step = 3;
+                D_8014865C               = -2;
+                D_80148698               = 1;
+                g_GameEntryState         = GAME_MODE_SHOP;
+                g_MenuStep.step          = 0;
+                D_80148699               = 0;
+                g_ScenarioState.sub_step = 3;
             } else if (g_ScriptVars[0] == 0xC9) {
                 g_ScriptVars[0] = 0;
                 g_ScriptVars[1] = 0;

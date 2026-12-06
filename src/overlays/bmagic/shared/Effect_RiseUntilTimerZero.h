@@ -8,7 +8,7 @@ MATCH void Effect_RiseUntilTimerZero(void) {
     timer             = member->arg.count - 1;
     member->arg.count = timer;
     if (timer == 0) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }

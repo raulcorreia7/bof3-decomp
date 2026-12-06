@@ -15,7 +15,7 @@ MATCH static void BMagic_NotingStart(void) {
     u8           i;
 
     BMAGIC_CLEAR_EFFECTS(i);
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
@@ -26,8 +26,8 @@ MATCH static void BMagic_NotingStart(void) {
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].pick.battler = index;
                 g_BattleEffects[slot].target.party = work;
-                g_BattleEffects[slot].arg.count    = SELF(PartyMember)->param.tick * 16 + 1;
-                SELF(PartyMember)->param.tick += 1;
+                g_BattleEffects[slot].arg.count    = SELF(PartyMember)->param.timer * 16 + 1;
+                SELF(PartyMember)->param.timer += 1;
             }
         }
     } else {
@@ -38,8 +38,8 @@ MATCH static void BMagic_NotingStart(void) {
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].pick.battler = i;
                 g_BattleEffects[slot].target.party = work;
-                g_BattleEffects[slot].arg.count    = SELF(PartyMember)->param.tick * 16 + 1;
-                SELF(PartyMember)->param.tick += 1;
+                g_BattleEffects[slot].arg.count    = SELF(PartyMember)->param.timer * 16 + 1;
+                SELF(PartyMember)->param.timer += 1;
             }
         }
     }
@@ -83,7 +83,7 @@ MATCH void BMagic_NotingTargetStart(void) {
     SELF(PartyMember)->pos.x.fixed = battler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = battler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = battler->pos.z.fixed;
-    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0x10;
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.step += 1;
@@ -92,10 +92,10 @@ MATCH void BMagic_NotingTargetStart(void) {
         if (slot != 0xFF) {
             work                                   = SELF(PartyMember);
             BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-            BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
+            BMAGIC_EFFECT_SLOTS[slot].param.timer  = i;
             BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 4 + 1;
             BMAGIC_EFFECT_SLOTS[slot].target.party = work;
-            SELF(PartyMember)->param.tick += 1;
+            SELF(PartyMember)->param.timer += 1;
         }
     }
     GFX_PaletteFreeFadeTarget(battler);
@@ -150,7 +150,7 @@ MATCH void BMagic_NotingSparklePlace(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        angle                          = SELF(PartyMember)->param.tick & 0x7;
+        angle                          = SELF(PartyMember)->param.timer & 0x7;
         g_ScratchPad.cells.halves[0]   = angle << 9;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(g_ScratchPad.cells.halves[0]) * 0xC;
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(g_ScratchPad.cells.halves[0]) * 0xC;
@@ -169,7 +169,7 @@ MATCH void BMagic_NotingSparklePlace(void) {
         work                           = SELF(PartyMember);
         work->unk_2B                   = 1;
         work->unk_2C.value             = 0;
-        Script_Select((SELF(PartyMember)->param.tick % 3) & BYTE_MASK);
+        Script_Select((SELF(PartyMember)->param.timer % 3) & BYTE_MASK);
         SELF(PartyMember)->header.step++;
     }
 }
@@ -179,8 +179,8 @@ MATCH void BMagic_NotingSparkleEnd(void) {
     PartyMember* work;
 
     if (Script_AnimStepOnce() != 0u) {
-        work             = (PartyMember*)g_BattleEffectBattler;
-        work->param.tick = work->param.tick - 1;
+        work              = (PartyMember*)g_BattleEffectBattler;
+        work->param.timer = work->param.timer - 1;
         Actor_Clear();
     }
 }

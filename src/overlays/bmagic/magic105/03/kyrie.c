@@ -47,14 +47,14 @@ MATCH static void BMagic_KyrieStart(void) {
     SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->vars[0];
     SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->vars[1];
     SELF(PartyMember)->vars[0]     = ratan2(g_AreaScrollTargetCoordX.fixed - SELF(PartyMember)->pos.x.fixed, g_AreaScrollTargetCoordY.fixed - SELF(PartyMember)->pos.y.fixed);
-    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->param.timer = 0;
     for (i = 0; i < 7; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 51);
         owner                              = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].pick.variant = i;
         g_BattleEffects[slot].target.party = owner;
-        SELF(PartyMember)->param.tick++;
+        SELF(PartyMember)->param.timer++;
     }
     for (i = 0; i < 16; i++) {
         MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW))[i] = MEM_PTR(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW))[i] | PSX_COLOR_STP_BIT;
@@ -97,7 +97,7 @@ MATCH static void BMagic_KyrieOrbPlace(void) {
     member->pos.z                = src->pos.z;
     member->vars[0]              = src->vars[0] + D_801F004C[member->pick.variant];
     member->vars[1]              = src->vars[0] + D_801F004E[member->pick.variant];
-    member->param.tick           = 0;
+    member->param.timer          = 0;
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->timer     = 0;
     SELF(PartyMember)->header.step += 1;
@@ -116,7 +116,7 @@ MATCH static void BMagic_KyrieOrbEmit(void) {
             BMAGIC_EFFECT_SLOTS[slot].header.step  = 0;
             BMAGIC_EFFECT_SLOTS[slot].arg.count    = SELF(PartyMember)->arg.count;
             BMAGIC_EFFECT_SLOTS[slot].vars[1]      = SELF(PartyMember)->vars[1];
-            SELF(PartyMember)->param.tick += 1;
+            SELF(PartyMember)->param.timer += 1;
         }
     }
     if (g_FrameCount & 0x1) {
@@ -260,7 +260,7 @@ MATCH static void BMagic_KyrieMoteDrift(void) {
     SELF(PartyMember)->pos.y.fixed += (rcos((SELF(PartyMember)->timer & 0x3F) << 8) * 8) >> 3;
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) - 8;
     if ((Script_AnimStepOnce() & BYTE_MASK) || (COORD_INT(SELF(PartyMember)->pos.z) < SELF(PartyMember)->vars[2])) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;

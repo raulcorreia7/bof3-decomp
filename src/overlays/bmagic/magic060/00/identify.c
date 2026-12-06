@@ -30,7 +30,7 @@ MATCH static void BMagic_IdentifyStart(void) {
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].target.party = work2;
     BMagic_IdentifyRoll();
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -39,7 +39,7 @@ MATCH static void BMagic_IdentifyWaitOpen(void) {
     u32          slot;
     PartyMember* work;
 
-    if (SELF(PartyMember)->param.tick == 2) {
+    if (SELF(PartyMember)->param.timer == 2) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 18) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 2;
@@ -73,7 +73,7 @@ MATCH static void BMagic_IdentifyShowUntilInput(void) {
         BMagic_IdentifyDrawEnemyStats();
     }
     if (g_PadStates[0].pressed != 0) {
-        SELF(PartyMember)->param.tick = 0x83;
+        SELF(PartyMember)->param.timer = 0x83;
         SELF(PartyMember)->header.mode++;
     }
 }
@@ -82,7 +82,7 @@ MATCH static void BMagic_IdentifyShowUntilInput(void) {
 MATCH static void BMagic_IdentifyEnd(void) {
     u16* flags;
 
-    if (SELF(PartyMember)->param.tick == 0x80) {
+    if (SELF(PartyMember)->param.timer == 0x80) {
         BATTLE_RAISE_STATE(BATTLE_STATE_EFFECT_PLAYING);
         Effect_Reset();
     }

@@ -5,7 +5,7 @@
 MATCH static void Scene_MomoTowerPart1Run(void) {
     u8 slot;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             if (D_8014623B == 3) {
                 break;
@@ -13,14 +13,14 @@ MATCH static void Scene_MomoTowerPart1Run(void) {
             g_GameFlags |= 8;
             Scene_SetupParty(5);
             Area_ScrollStartRoute(1);
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             break;
         case 1:
             if (*g_ScriptVars != 2) {
                 break;
             }
             Scene_SetupParty(6);
-            g_ScenarioState.step = 2;
+            g_ScenarioState.sub_step = 2;
             break;
         case 2:
             if (*g_ScriptVars != 0x25) {
@@ -32,7 +32,7 @@ MATCH static void Scene_MomoTowerPart1Run(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type         = 0x9A;
             }
-            g_ScenarioState.step = 3;
+            g_ScenarioState.sub_step = 3;
             break;
         case 3:
             if (*g_ScriptVars != 0x28) {
@@ -40,7 +40,7 @@ MATCH static void Scene_MomoTowerPart1Run(void) {
             }
             Game_BattleStartEncounter(0xE8000, 0xE8000, 0x36);
             Game_BattleStartScripted(0x36);
-            g_ScenarioState.step = 4;
+            g_ScenarioState.sub_step = 4;
             break;
         case 4:
             if (*g_ScriptVars != 0x32) {
@@ -49,14 +49,14 @@ MATCH static void Scene_MomoTowerPart1Run(void) {
             *g_ScriptVars = 0;
             Scene_SetupParty(9);
             UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
-            g_ScenarioState.step = 5;
+            g_ScenarioState.sub_step = 5;
             break;
         case 5:
             if (g_SysThreads[2].state) {
                 break;
             }
-            g_AreaDrawFlags      = 0;
-            g_ScenarioState.step = 6;
+            g_AreaDrawFlags          = 0;
+            g_ScenarioState.sub_step = 6;
             SYS_SetFlag(g_SceneFlags, 0x1E);
             Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_HUGE_SLUG, 0xA8000, 0xB0000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             g_GamePrevSelection = 0x61;
@@ -68,14 +68,14 @@ MATCH static void Scene_MomoTowerPart1Run(void) {
             UI_ModeSet(UI_MODE_SLOW_FADE_IN);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
-            g_ScenarioState.step = 7;
+            g_ScenarioState.sub_step = 7;
             break;
         case 7:
             if (g_SysThreads[2].state) {
                 break;
             }
-            *g_ScriptVars        = 2;
-            g_ScenarioState.step = 8;
+            *g_ScriptVars            = 2;
+            g_ScenarioState.sub_step = 8;
             break;
         case 8:
             if (*g_ScriptVars != 0x0E) {
@@ -94,7 +94,7 @@ MATCH static void Scene_MomoTowerPart1Run(void) {
                 goto clear_script_state;
             }
             Scene_SetupParty(8);
-            g_ScenarioState.step = 0x16;
+            g_ScenarioState.sub_step = 0x16;
             break;
         case 22:
             if (*g_ScriptVars != 0x19) {
@@ -115,15 +115,15 @@ MATCH static void Scene_MomoTowerPart1Run(void) {
 
 clear_script_state:
     Game_ClearScriptActive();
+    g_ScenarioState.sub_step = 0;
     g_ScenarioState.step     = 0;
-    g_ScenarioState.state_04 = 0;
 }
 
 /* func_801FAC88 */
 MATCH static void Scene_MomoTowerPart2Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             Game_RequestAreaChange(AREA_ID_CAMP_BEFORE_ANGEL_TOWER, TO_COORD_HALF(61), TO_COORD(11), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             break;
         case 1:
@@ -131,19 +131,19 @@ MATCH static void Scene_MomoTowerPart2Run(void) {
                 UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 Char_RebuildPartyStats();
                 SND_XAStartStream(0, 1);
-                g_ScenarioState.step = 2;
+                g_ScenarioState.sub_step = 2;
             }
             break;
         case 2:
             if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = 0;
                 if (SND_XAIsIdle() != 0) {
-                    g_ScenarioState.step = 3;
+                    g_ScenarioState.sub_step = 3;
                 }
             }
             break;
         case 3:
-            g_ScenarioState.step = 4;
+            g_ScenarioState.sub_step = 4;
             Game_RequestAreaChange(AREA_ID_MOMO_TOWER_WORLD_MAP, TO_COORD(41), TO_COORD(50), FACING_DOWN_RIGHT);
             break;
         case 4:
@@ -152,7 +152,7 @@ MATCH static void Scene_MomoTowerPart2Run(void) {
             g_GameFlags ^= 0x0E;
             Game_ClearScriptActive();
             *g_ScriptVars = 0;
-            Scene_ClearScriptState(&g_ScenarioState.step);
+            Scene_ClearScriptState(&g_ScenarioState.sub_step);
             break;
         case 14:
             break;

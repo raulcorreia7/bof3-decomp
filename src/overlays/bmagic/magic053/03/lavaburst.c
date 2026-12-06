@@ -35,8 +35,8 @@ MATCH void BMagic_LavaburstStart(void) {
             SELF(PartyMember)->facing = g_BattleActiveActor->facing ^ 2;
         }
     }
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 16;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 16;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 8; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 94);
@@ -44,9 +44,9 @@ MATCH void BMagic_LavaburstStart(void) {
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].target.party = owner;
         g_BattleEffects[slot].pick.vars    = D_801F0548[i] >> 4;
-        g_BattleEffects[slot].param.tick   = i;
+        g_BattleEffects[slot].param.timer  = i;
         g_BattleEffects[slot].arg.count    = D_801F0548[i] + 1;
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
     }
     for (i = 0; i < AREA_PALETTE_COLORS; i++) {
         MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW))[i] = MEM_PTR(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW))[i] | PSX_COLOR_STP_BIT;
@@ -97,7 +97,7 @@ MATCH void BMagic_LavaburstChildLaunch(void) {
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         angle                          = &g_ScratchPad.cells.halves[2];
-        *angle                         = SELF(PartyMember)->param.tick << 9;
+        *angle                         = SELF(PartyMember)->param.timer << 9;
         g_ScratchPad.cells.halves[0]   = (RANDOM_MASK(0x10)) + 0x18;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(*angle) * g_ScratchPad.cells.halves[0];
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle) * g_ScratchPad.cells.halves[0];
@@ -132,9 +132,9 @@ MATCH void BMagic_LavaburstChildLaunch(void) {
         sprite->unk_2C.value      = 0;
         SELF(PartyMember)->unk_24 = 0;
         Script_Select(0);
-        SELF(PartyMember)->param.tick = 0;
-        SELF(PartyMember)->arg.count  = 16;
-        SELF(PartyMember)->timer      = 16;
+        SELF(PartyMember)->param.timer = 0;
+        SELF(PartyMember)->arg.count   = 16;
+        SELF(PartyMember)->timer       = 16;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -152,7 +152,7 @@ MATCH void BMagic_LavaburstChildRise(void) {
     member->pos.y.fixed += member->vars[1];
     member->vars[2] -= member->vars[5];
     member->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + member->vars[2];
-    member->param.tick += 8;
+    member->param.timer += 8;
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
@@ -167,7 +167,7 @@ MATCH void BMagic_LavaburstChildRise(void) {
             if (slot != GAME_NONE) {
                 owner                                  = SELF(PartyMember);
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-                BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
+                BMAGIC_EFFECT_SLOTS[slot].param.timer  = i;
                 BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
                 SELF(PartyMember)->pick.vars++;
             }
@@ -220,8 +220,8 @@ MATCH void BMagic_LavaburstChildEnd(void) {
     PartyMember* work;
 
     if (SELF(PartyMember)->pick.vars == 0) {
-        work             = (PartyMember*)g_BattleEffectBattler;
-        work->param.tick = work->param.tick - 1;
+        work              = (PartyMember*)g_BattleEffectBattler;
+        work->param.timer = work->param.timer - 1;
         Effect_Reset();
     }
 }

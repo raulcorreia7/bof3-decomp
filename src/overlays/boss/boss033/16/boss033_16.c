@@ -43,7 +43,7 @@ MATCH static void func_800C18E4(void) {
     g_BattleEffects[slot & BYTE_MASK].header.step  = 0;
     g_BattleEffects[slot & BYTE_MASK].sub.vars     = 0;
     g_BattleEffects[slot & BYTE_MASK].pick.vars    = 0;
-    g_BattleEffects[slot & BYTE_MASK].param.tick   = slot;
+    g_BattleEffects[slot & BYTE_MASK].param.timer  = slot;
     g_BattleEffects[slot & BYTE_MASK].target.party = SELF(PartyMember);
     SELF(PartyMember)->arg.count                   = slot;
     SELF(PartyMember)->timer                       = 16;
@@ -139,9 +139,9 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 MATCH static void Boss_ChooseBattleEnding(void) {
     if (FIELD(u32, &g_Battle.outcome.result, 0x0) & 0x6) {
         func_800AC934(0U);
-        g_ScenarioState.step = 8;
-        g_AreaScrollTargetX  = g_Game.members[0].pos.x.fixed;
-        g_AreaScrollTargetY  = g_Game.members[0].pos.y.fixed;
+        g_ScenarioState.sub_step = 8;
+        g_AreaScrollTargetX      = g_Game.members[0].pos.x.fixed;
+        g_AreaScrollTargetY      = g_Game.members[0].pos.y.fixed;
         Battle_EndVictory();
         return;
     }
@@ -224,10 +224,10 @@ MATCH static void func_800C20CC(void) {
         g_BattleEffects[index & BYTE_MASK].header.flags = g_BattleEffects[index & BYTE_MASK].header.flags & 0xBF;
         work                                            = SELF_BYTES;
         g_BattleEffects[index & BYTE_MASK].target.bytes = work;
-        g_BattleEffects[index & BYTE_MASK].param.tick   = ((PartyMember*)work)->param.tick;
+        g_BattleEffects[index & BYTE_MASK].param.timer  = ((PartyMember*)work)->param.timer;
         work                                            = SELF_BYTES;
-        if (((PartyMember*)work)->param.tick != 0) {
-            ((PartyMember*)work)->param.tick--;
+        if (((PartyMember*)work)->param.timer != 0) {
+            ((PartyMember*)work)->param.timer--;
         }
     }
     type = (u8*)&g_Battle.target_selector;
@@ -326,11 +326,11 @@ MATCH static void func_800C25D4(void) {
     work            = SELF(PartyMember);
     work->unk_5C    = 3u;
     work            = SELF(PartyMember);
-    work->unk_5D    = -(work->param.tick * 16);
+    work->unk_5D    = -(work->param.timer * 16);
     work            = SELF(PartyMember);
-    work->unk_5F    = -(work->param.tick * 16);
+    work->unk_5F    = -(work->param.timer * 16);
     work            = SELF(PartyMember);
-    work->unk_5E    = -(work->param.tick * 16);
+    work->unk_5E    = -(work->param.timer * 16);
     work            = SELF(PartyMember);
     work->arg.count = 8u;
     work            = SELF(PartyMember);

@@ -87,8 +87,8 @@ MATCH void Scene_ModeEnterArea(void) {
                 *sub                     = 0;
                 g_ScriptVars[3]          = 0;
                 g_AreaDrawFlags          = 0;
-                g_ScenarioState.step     = 0;
-                g_ScenarioState.state_04 = 8;
+                g_ScenarioState.sub_step = 0;
+                g_ScenarioState.step     = 8;
                 switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                     case 7:
                         Game_ScenarioDispatch(1);
@@ -230,15 +230,15 @@ MATCH void Scene_ModeEnterArea(void) {
         g_ScriptVars[1]          = 0;
         g_ScriptVars[2]          = 0;
         g_ScriptVars[3]          = 0;
+        g_ScenarioState.sub_step = 0;
         g_ScenarioState.step     = 0;
-        g_ScenarioState.state_04 = 0;
     }
-    g_ScenarioState.mode_02 = 2;
+    g_ScenarioState.mode = 2;
 }
 
 /* func_801F7748 */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801F7784 */

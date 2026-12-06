@@ -21,7 +21,7 @@ MATCH static void BMagic_MolassesStart(void) {
     SELF(PartyMember)->pos.y.fixed  = actor->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed  = actor->pos.z.fixed;
     SELF(PartyMember)->pick.variant = BMagic_MolassesActionIndex();
-    SELF(PartyMember)->param.tick   = 0;
+    SELF(PartyMember)->param.timer  = 0;
     SELF(PartyMember)->arg.count    = 16;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 32);
@@ -32,7 +32,7 @@ MATCH static void BMagic_MolassesStart(void) {
     g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
     g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
     g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 32);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
@@ -42,7 +42,7 @@ MATCH static void BMagic_MolassesStart(void) {
     g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
     g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
     g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     for (i = 0, dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW], src = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW]; i < 16; i++) {
         dest[i]      = src[i];
         dest[i + 16] = src[i + 16];
@@ -103,7 +103,7 @@ MATCH static void BMagic_MolassesLighten(void) {
 MATCH static void BMagic_MolassesApply(void) {
     u32 slot;
 
-    if (SELF(PartyMember)->param.tick != 0) {
+    if (SELF(PartyMember)->param.timer != 0) {
         return;
     }
     if (Battle_CanTarget(D_800B6BF0[SELF(PartyMember)->pick.variant], g_Battle.target_selector) & BYTE_MASK) {
@@ -112,14 +112,14 @@ MATCH static void BMagic_MolassesApply(void) {
         g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant + 4;
         g_BattleEffects[slot].arg.count    = 1;
         g_BattleEffects[slot].timer        = 0;
-        SELF(PartyMember)->param.tick++;
+        SELF(PartyMember)->param.timer++;
     } else {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].pick.variant = 8;
         g_BattleEffects[slot].arg.count    = 1;
         g_BattleEffects[slot].timer        = 0;
-        SELF(PartyMember)->param.tick++;
+        SELF(PartyMember)->param.timer++;
     }
     SELF(PartyMember)->header.mode++;
 }
@@ -234,7 +234,7 @@ MATCH void BMagic_MolassesWaveWait(void) {
     timer_next               = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer_next;
     if (!(timer_next & BYTE_MASK)) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }

@@ -64,15 +64,15 @@ MATCH static void Area_SparkDraw(AreaSprite* sprite) {
     flags       = sprite->unk_26;
     red         = 0;
     if (flags & 4) {
-        red = sprite->tick;
+        red = sprite->timer;
     }
     green = 0;
     if (flags & 2) {
-        green = sprite->tick;
+        green = sprite->timer;
     }
     blue = 0;
     if (flags & 1) {
-        blue = sprite->tick;
+        blue = sprite->timer;
     }
     setRGB0(prim, red, green, blue);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_FT4));
@@ -101,7 +101,7 @@ MATCH static void Area_SparkScatter(void) {
         D_801181DC->flags     = 1;
         D_801181DC->stage     = 0;
         D_801181DC->half_size = 0;
-        D_801181DC->tick      = 0x40;
+        D_801181DC->timer     = 0x40;
         D_801181DC->unk_26    = 7;
         D_801181DC->count     = 4;
         i++;
@@ -158,7 +158,7 @@ MATCH void Area_SparkDrift(void) {
     u8          count;
 
     work->origin.x += work->normal.vx;
-    work->tick--;
+    work->timer--;
     work->origin.y += work->normal.vy;
     count = --((AreaSprite*)D_801181DC)->count;
     if (!(count & BYTE_MASK)) {
@@ -284,7 +284,7 @@ MATCH static u8 Area_ShardsDraw(void) {
         work = D_801181DC;
         if (work->flags != 0) {
             work->origin.z += work->normal.vz;
-            work->tick -= 6;
+            work->timer -= 6;
             work->half_size += 8;
             count = --D_801181DC->count;
             if (!(count & BYTE_MASK)) {

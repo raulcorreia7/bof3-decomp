@@ -9,16 +9,16 @@
 MATCH void Scene_BeydTrainingRun(void) {
     u8* state;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScenarioState.step = 1;
+                g_ScenarioState.sub_step = 1;
             }
             break;
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScriptVars[2]      = 1;
-                g_ScenarioState.step = 2;
+                g_ScriptVars[2]          = 1;
+                g_ScenarioState.sub_step = 2;
                 g_ScenarioState.flags_01 |= 1;
                 Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(14), TO_COORD(60), AREA_ENTRY_MAP_LOADING);
                 g_GamePrevSelection = GAME_NONE;
@@ -31,42 +31,42 @@ MATCH void Scene_BeydTrainingRun(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 Area_ScrollStartRoute(0);
-                g_ScenarioState.step = 4;
+                g_ScenarioState.sub_step = 4;
             }
             break;
         case 4:
             if (g_ScriptVars[0] == 2) {
-                g_GameStateIndex     = GAME_REQUEST_ABILITY_MENU;
-                D_8018E244           = 0;
-                g_AreaDrawFlags      = 0;
-                g_ScenarioState.step = 5;
+                g_GameStateIndex         = GAME_REQUEST_ABILITY_MENU;
+                D_8018E244               = 0;
+                g_AreaDrawFlags          = 0;
+                g_ScenarioState.sub_step = 5;
             }
             break;
         case 5:
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
-                g_ScenarioState.step = 6;
+                g_ScenarioState.sub_step = 6;
             }
             break;
         case 6:
             if (g_Characters[7].equip.weapon == WEAPON_NOTHING) {
-                g_ScenarioState.step = 0xE;
+                g_ScenarioState.sub_step = 0xE;
             } else if (g_Characters[7].equip.armor != ARMOR_NOTHING) {
-                g_ScenarioState.step = 0xA;
+                g_ScenarioState.sub_step = 0xA;
             } else {
-                g_ScenarioState.step = 0xE;
+                g_ScenarioState.sub_step = 0xE;
             }
             break;
         case 10:
-            g_ScriptVars[2]      = 2;
-            g_ScenarioState.step = 0xB;
+            g_ScriptVars[2]          = 2;
+            g_ScenarioState.sub_step = 0xB;
             SYS_SetFlag(g_SceneFlags, 0x1A);
             SYS_SetFlag(g_SceneFlags, 0x1B);
             Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60), AREA_ENTRY_MAP_LOADING | FACING_UP);
             g_GamePrevSelection = 0x3C;
             break;
         case 14:
-            g_ScriptVars[2]      = 2;
-            g_ScenarioState.step = 0xF;
+            g_ScriptVars[2]          = 2;
+            g_ScenarioState.sub_step = 0xF;
             SYS_SetFlag(g_SceneFlags, 0x17);
             Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             break;
@@ -74,19 +74,19 @@ MATCH void Scene_BeydTrainingRun(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 1;
                 SYS_SetFlag(g_SceneFlags, 0x1B);
-                g_ScenarioState.step = 0x13;
+                g_ScenarioState.sub_step = 0x13;
             }
             break;
         case 19:
             if (g_ScriptVars[0] == 2) {
                 Party_AddZenny(1000, 0);
-                g_ScriptVars[0]      = 3;
-                g_ScenarioState.step = 0x14;
+                g_ScriptVars[0]          = 3;
+                g_ScenarioState.sub_step = 0x14;
             }
             break;
         case 20:
             if (g_ScriptVars[0] == 4) {
-                g_ScenarioState.step = 0x15;
+                g_ScenarioState.sub_step = 0x15;
                 Char_RebuildPartyStats();
                 g_ScenarioState.flags_01 ^= 1;
                 SYS_ClearFlag(g_SceneFlags, 0x15);
@@ -101,13 +101,13 @@ MATCH void Scene_BeydTrainingRun(void) {
             break;
         case 25:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScenarioState.step = 0x1A;
+                g_ScenarioState.sub_step = 0x1A;
             }
             break;
         case 26:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_AreaDrawFlags      = 0;
-                g_ScenarioState.step = 0x1B;
+                g_AreaDrawFlags          = 0;
+                g_ScenarioState.sub_step = 0x1B;
                 g_ScenarioState.flags_01 |= 1;
                 Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(14), TO_COORD(60), AREA_ENTRY_MAP_LOADING);
             }
@@ -119,47 +119,47 @@ MATCH void Scene_BeydTrainingRun(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 Area_ScrollStartRoute(0);
-                g_ScenarioState.step = 0x1D;
+                g_ScenarioState.sub_step = 0x1D;
             }
             break;
         case 29:
             if (g_ScriptVars[0] == 2) {
-                g_GameStateIndex     = GAME_REQUEST_ABILITY_MENU;
-                D_8018E244           = 0;
-                g_AreaDrawFlags      = 0;
-                g_ScenarioState.step = 0x1E;
+                g_GameStateIndex         = GAME_REQUEST_ABILITY_MENU;
+                D_8018E244               = 0;
+                g_AreaDrawFlags          = 0;
+                g_ScenarioState.sub_step = 0x1E;
             }
             break;
         case 30:
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
-                g_ScenarioState.step = 0x1F;
+                g_ScenarioState.sub_step = 0x1F;
             }
             break;
         case 31:
             if (g_Characters[7].equip.weapon == WEAPON_NOTHING) {
-                g_ScenarioState.step = 0x20;
+                g_ScenarioState.sub_step = 0x20;
             } else if (g_Characters[7].equip.armor != ARMOR_NOTHING) {
-                g_ScenarioState.step = 0x28;
+                g_ScenarioState.sub_step = 0x28;
             } else {
-                g_ScenarioState.step = 0x20;
+                g_ScenarioState.sub_step = 0x20;
             }
             break;
         case 32:
-            g_ScriptVars[2]      = 2;
-            g_ScenarioState.step = 0x21;
+            g_ScriptVars[2]          = 2;
+            g_ScenarioState.sub_step = 0x21;
             SYS_SetFlag(g_SceneFlags, 0x17);
             Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             break;
         case 35:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScriptVars[0]      = 1;
-                g_ScenarioState.step = 0x24;
+                g_ScriptVars[0]          = 1;
+                g_ScenarioState.sub_step = 0x24;
                 Scene_SetupParty(3);
             }
             break;
         case 36:
             if (g_ScriptVars[0] == 3) {
-                g_ScenarioState.step = 0x25;
+                g_ScenarioState.sub_step = 0x25;
                 Char_RebuildPartyStats();
                 g_ScenarioState.flags_01 ^= 1;
                 SYS_ClearFlag(g_SceneFlags, 0x15);
@@ -173,8 +173,8 @@ MATCH void Scene_BeydTrainingRun(void) {
             SCENARIO_RETURN_TO_START();
             break;
         case 40:
-            g_ScenarioState.step = 0x2D;
-            g_ScriptVars[2]      = 2;
+            g_ScenarioState.sub_step = 0x2D;
+            g_ScriptVars[2]          = 2;
             SYS_SetFlag(g_SceneFlags, 0x1A);
             SYS_SetFlag(g_SceneFlags, 0x1B);
             Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60), AREA_ENTRY_MAP_LOADING | FACING_UP);
@@ -182,8 +182,8 @@ MATCH void Scene_BeydTrainingRun(void) {
             break;
         case 50:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScenarioState.step = 0x33;
-                g_ScriptVars[2]      = 1;
+                g_ScenarioState.sub_step = 0x33;
+                g_ScriptVars[2]          = 1;
                 g_ScenarioState.flags_01 |= 1;
                 Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60), 0x88);
             }
@@ -204,23 +204,23 @@ MATCH void Scene_BeydTrainingRun(void) {
             if (*state == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            *state               = 7;
-            D_8018E244           = 0;
-            g_AreaDrawFlags      = 0;
-            g_ScenarioState.step = 0x3D;
+            *state                   = 7;
+            D_8018E244               = 0;
+            g_AreaDrawFlags          = 0;
+            g_ScenarioState.sub_step = 0x3D;
             break;
         case 61:
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
-                g_ScenarioState.step = 0x3E;
+                g_ScenarioState.sub_step = 0x3E;
             }
             break;
         case 62:
             if (g_Characters[7].equip.weapon == WEAPON_NOTHING) {
-                g_ScenarioState.step = 0x20;
+                g_ScenarioState.sub_step = 0x20;
             } else if (g_Characters[7].equip.armor != ARMOR_NOTHING) {
-                g_ScenarioState.step = 0x28;
+                g_ScenarioState.sub_step = 0x28;
             } else {
-                g_ScenarioState.step = 0x20;
+                g_ScenarioState.sub_step = 0x20;
             }
             break;
     }

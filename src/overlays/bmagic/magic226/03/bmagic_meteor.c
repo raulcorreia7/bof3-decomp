@@ -32,12 +32,12 @@ MATCH void BMagic_MeteorStrikeFragmentLaunch(void) {
 
     if (--SELF(PartyMember)->arg.count == 0) {
         angle_cell                     = &D_1F800004;
-        phase                          = (SELF(PartyMember)->param.tick - 2) & 0xF;
+        phase                          = (SELF(PartyMember)->param.timer - 2) & 0xF;
         *angle_cell                    = phase << 8;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(phase << 8)) * 24;
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * 24;
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-        SELF(PartyMember)->vars[2]     = g_BMagicMeteorStrikeFragmentRiseSpeeds[SELF(PartyMember)->param.tick & 0x3];
+        SELF(PartyMember)->vars[2]     = g_BMagicMeteorStrikeFragmentRiseSpeeds[SELF(PartyMember)->param.timer & 0x3];
         SELF(PartyMember)->vars[5]     = -(SELF(PartyMember)->vars[2] / 16);
         SELF(PartyMember)->unk_5E      = 16;
         SELF(PartyMember)->arg.count   = 32;
@@ -53,7 +53,7 @@ MATCH void BMagic_MeteorStrikeFragmentRise(void) {
     u8   count;
 
     angle_cell  = &D_1F800004;
-    phase       = (SELF(PartyMember)->param.tick - 2) & 0xF;
+    phase       = (SELF(PartyMember)->param.timer - 2) & 0xF;
     /* kept: (s16) types the rsin angle; without it GCC loads the ticker into a0 and the body is 4 bytes short. */
     *angle_cell = phase << 8;
     SELF(PartyMember)->pos.x.fixed += rsin((s16)(phase << 8)) * 2;
@@ -63,7 +63,7 @@ MATCH void BMagic_MeteorStrikeFragmentRise(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        SELF(PartyMember)->vars[2]   = g_BMagicMeteorStrikeFragmentRiseSpeeds[SELF(PartyMember)->param.tick & 0x3];
+        SELF(PartyMember)->vars[2]   = g_BMagicMeteorStrikeFragmentRiseSpeeds[SELF(PartyMember)->param.timer & 0x3];
         SELF(PartyMember)->vars[5]   = -(SELF(PartyMember)->vars[2] / 8);
         SELF(PartyMember)->arg.count = 16;
         SELF(PartyMember)->header.step += 1;
@@ -78,7 +78,7 @@ MATCH void BMagic_MeteorStrikeFragmentFall(void) {
     s8   timer;
 
     angle_cell  = &D_1F800004;
-    angle       = (SELF(PartyMember)->param.tick - 2) & 0xF;
+    angle       = (SELF(PartyMember)->param.timer - 2) & 0xF;
     *angle_cell = angle << 8;
     SELF(PartyMember)->pos.x.fixed += rsin((s16)(angle << 8));
     SELF(PartyMember)->pos.y.fixed += rcos(*angle_cell);
@@ -89,7 +89,7 @@ MATCH void BMagic_MeteorStrikeFragmentFall(void) {
         SELF(PartyMember)->unk_5E = timer - 1;
     }
     if (--SELF(PartyMember)->arg.count == 0) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Actor_Clear();
     }
 }

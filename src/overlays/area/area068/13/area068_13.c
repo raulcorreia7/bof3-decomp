@@ -344,14 +344,14 @@ MATCH static void Well_TestRaiseCount(void) {
 
 /* func_801F37BC */
 MATCH static void Well_EndPass(void) {
-    g_ScriptVars[0]      = 0;
-    g_ScenarioState.step = 0xF;
+    g_ScriptVars[0]          = 0;
+    g_ScenarioState.sub_step = 0xF;
     Actor_Clear();
 }
 
 /* func_801F37F0 */
 MATCH static void Well_EndFail(void) {
-    g_ScenarioState.step = 8;
+    g_ScenarioState.sub_step = 8;
     Actor_Clear();
 }
 

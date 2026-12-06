@@ -44,7 +44,7 @@ MATCH void BMagic_SnapStart(void) {
     g_GfxPalettePending                        = 1;
     effect_index                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 41) & BYTE_MASK;
     g_BattleEffects[effect_index].target.party = SELF(PartyMember);
-    SELF(PartyMember)->param.tick              = 2;
+    SELF(PartyMember)->param.timer             = 2;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -64,7 +64,7 @@ MATCH void BMagic_SnapBuff(void) {
         g_BattleEffects[slot].arg.count    = 0x18;
         g_BattleEffects[slot].timer        = 4;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
     }
     SELF(PartyMember)->header.mode += 1;
 }
@@ -100,10 +100,10 @@ MATCH void BMagic_SnapWaveStart(void) {
     SELF(PartyMember)->vars[0]     = -0x6000;
     SELF(PartyMember)->vars[1]     = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pick.vars  = 0;
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 16;
-    SELF(PartyMember)->timer      = 4;
+    SELF(PartyMember)->pick.vars   = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 16;
+    SELF(PartyMember)->timer       = 4;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -125,9 +125,9 @@ MATCH void BMagic_SnapWaveBurst(void) {
             if (slot != 0xFF) {
                 BMAGIC_EFFECT_SLOTS[slot].target.party = SELF(PartyMember);
                 BMAGIC_EFFECT_SLOTS[slot].header.flags |= 0x41;
-                BMAGIC_EFFECT_SLOTS[slot].param.tick = i;
-                BMAGIC_EFFECT_SLOTS[slot].arg.count  = RANDOM_MASK(7) + 1;
-                SELF(PartyMember)->param.tick += 1;
+                BMAGIC_EFFECT_SLOTS[slot].param.timer = i;
+                BMAGIC_EFFECT_SLOTS[slot].arg.count   = RANDOM_MASK(7) + 1;
+                SELF(PartyMember)->param.timer += 1;
             }
         }
         if (SELF(PartyMember)->timer == 4) {
@@ -155,7 +155,7 @@ MATCH void BMagic_SnapWaveSwing(void) {
         if (--SELF(PartyMember)->timer == 0) {
             Battle_MarkDamaged(g_Battle.target_selector);
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 1));
-            g_BattleEffectBattler->param.tick -= 1;
+            g_BattleEffectBattler->param.timer -= 1;
             SELF(PartyMember)->header.step += 1;
         } else {
             SELF(PartyMember)->vars[0] = -0x6000;
@@ -171,11 +171,11 @@ MATCH void func_801EF484(void) {
     PartyMember* active;
 
     work = SELF(PartyMember);
-    if (work->param.tick == 0) {
+    if (work->param.timer == 0) {
         work->pick.vars = work->pick.vars - 1;
         if (work->pick.vars == 0) {
-            active             = BATTLE_ACTIVE_WORK;
-            active->param.tick = active->param.tick - 1;
+            active              = BATTLE_ACTIVE_WORK;
+            active->param.timer = active->param.timer - 1;
             Effect_Reset();
         }
     }
@@ -287,7 +287,7 @@ MATCH void BMagic_SnapSparkLaunch(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        phase                          = SELF(PartyMember)->param.tick;
+        phase                          = SELF(PartyMember)->param.timer;
         angle_cell                     = &D_1F800004;
         *angle_cell                    = phase << 7;
         actor                          = g_Battle.selected_actor;
@@ -305,17 +305,17 @@ MATCH void func_801EFF88(void) {
     s32* angle_cell;
 
     angle_cell  = &D_1F800004;
-    *angle_cell = SELF(PartyMember)->param.tick << 7;
+    *angle_cell = SELF(PartyMember)->param.timer << 7;
     SELF(PartyMember)->pos.x.fixed += (rsin(*angle_cell) * 0x400) >> 9;
     SELF(PartyMember)->pos.y.fixed += (rcos(*angle_cell) * 0x400) >> 9;
     SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
     COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
     if (--SELF(PartyMember)->arg.count == 0) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;
-        SELF(PartyMember)->sub.step     = 0;
+        SELF(PartyMember)->sub.sub_step = 0;
         SELF(PartyMember)->pick.vars    = 0;
     }
 }

@@ -46,7 +46,7 @@ MATCH static void BMagic_IceblastStart(void) {
         g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
         g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
         g_BattleEffects[slot].arg.count    = 48 - i * 4;
-        g_BattleEffects[slot].param.tick   = i;
+        g_BattleEffects[slot].param.timer  = i;
         g_BattleEffects[slot].timer        = 0;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -367,7 +367,7 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
     s32      tpage;
     s16      z;
 
-    row = SELF(PartyMember)->param.tick >> 1;
+    row = SELF(PartyMember)->param.timer >> 1;
     for (i = 1; i < 33; i++) {
         g_ScratchPad.cells.words[1] = 0x100 - row * 41;
         g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + D_801F065C[row * 8 + (i / 8 & 7)];
@@ -377,7 +377,7 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
             g_ScratchPad.cells.words[0] += SELF(PartyMember)->arg.count * 4;
         }
         setVector(&center, FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.words[0]), -(D_801F065C[row * 8 + (i / 8 & 7)] + row * 72));
-        if (SELF(PartyMember)->param.tick & 1) {
+        if (SELF(PartyMember)->param.timer & 1) {
             center.vz -= 0x24;
         }
         center.vx += D_801F065C[i + row];

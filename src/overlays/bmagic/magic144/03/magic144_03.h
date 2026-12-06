@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* The pixels BMagic_WallOfFireGlowUpdate moves a glow each frame: toward the side param.tick picks, and up. */
+/* The pixels BMagic_WallOfFireGlowUpdate moves a glow each frame: toward the side param.timer picks, and up. */
 #define BMAGIC_WALL_OF_FIRE_GLOW_DRIFT_X 16
 #define BMAGIC_WALL_OF_FIRE_GLOW_RISE_Y  12
 

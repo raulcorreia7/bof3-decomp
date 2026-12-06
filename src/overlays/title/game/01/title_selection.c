@@ -76,7 +76,7 @@ MATCH void Title_WaitInput(void) { /* func_801D0F00 */
     if (EMI_IsReady() && WINDOW_EFFECT_IDLE() && (g_PadStates[0].pressed & INPUT_ACTION_BUTTONS) != 0u) {
         u8  sel;
         u16 bank;
-        g_ScenarioState.state_04 = 1u;
+        g_ScenarioState.step = 1u;
         UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
         sel  = g_SndBGMId;
         bank = D_80143F20;

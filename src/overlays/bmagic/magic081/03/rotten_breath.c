@@ -73,8 +73,8 @@ MATCH void BMagic_RottenBreathCloudSpawn(void) {
     g_BattleEffects[index].target.party = published;
     g_Self                              = D_801EC2E0->target.party;
     Script_AnimStepOnce();
-    g_Self            = saved;
-    saved->param.tick = 1;
+    g_Self             = saved;
+    saved->param.timer = 1;
     SELF(PartyMember)->header.mode++;
 }
 
@@ -86,7 +86,7 @@ MATCH void BMagic_RottenBreathEnd(void) {
     g_Self     = D_801EC2E0->target.party;
     Script_AnimStepOnce();
     g_Self = saved_work;
-    if (saved_work->param.tick == 0) {
+    if (saved_work->param.timer == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();
@@ -121,8 +121,8 @@ MATCH void BMagic_RottenBreathCloudStart(void) {
     g_BattleEffects[effect_index].target.party = task;
     SELF(PartyMember)->timer                   = slot;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -134,14 +134,14 @@ MATCH void BMagic_RottenBreathCloudSpawnMotes(void) {
     if ((g_FrameCount & 0x3) == 0x3) {
         slot                                   = BMagic_AllocEffect();
         BMAGIC_EFFECT_SLOTS[slot].target.party = SELF(PartyMember);
-        BMAGIC_EFFECT_SLOTS[slot].param.tick   = SELF(PartyMember)->arg.count;
+        BMAGIC_EFFECT_SLOTS[slot].param.timer  = SELF(PartyMember)->arg.count;
         tick                                   = SELF(PartyMember)->arg.count;
         if (tick < 100) {
             BMAGIC_EFFECT_SLOTS[slot].timer = 8;
         } else {
             BMAGIC_EFFECT_SLOTS[slot].timer = 8 - (tick - 100) / 4;
         }
-        SELF(PartyMember)->param.tick += 1;
+        SELF(PartyMember)->param.timer += 1;
     }
     tick                         = SELF(PartyMember)->arg.count + 1;
     SELF(PartyMember)->arg.count = tick;
@@ -190,7 +190,7 @@ MATCH void BMagic_RottenBreathMoteSwirl(void) {
     s32 phase;
     u8  count;
 
-    phase                        = (SELF(PartyMember)->arg.count + SELF(PartyMember)->param.tick) & 0x3F;
+    phase                        = (SELF(PartyMember)->arg.count + SELF(PartyMember)->param.timer) & 0x3F;
     g_ScratchPad.cells.halves[1] = BMAGIC_PHASE_ANGLE(phase);
     angle                        = SELF(PartyMember)->vars[2] + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
     SELF(PartyMember)->vars[0]   = angle;
@@ -223,11 +223,11 @@ MATCH void BMagic_RottenBreathMoteFly(void) {
 MATCH void BMagic_RottenBreathMoteEnd(void) {
     Battle_ProjectRange();
     BMagic_RottenBreathMoteDraw();
-    BATTLE_ACTIVE_WORK->param.tick -= 1;
+    BATTLE_ACTIVE_WORK->param.timer -= 1;
     SELF(PartyMember)->header.flags = 0;
     SELF(PartyMember)->header.mode  = 0;
     SELF(PartyMember)->header.step  = 0;
-    SELF(PartyMember)->sub.step     = 0;
+    SELF(PartyMember)->sub.sub_step = 0;
     SELF(PartyMember)->pick.vars    = 0;
 }
 

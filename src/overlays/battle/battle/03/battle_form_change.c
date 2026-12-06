@@ -138,16 +138,16 @@ MATCH void Battle_RebuildFormBattler(void) {
         D_801EB4D4 &= 0xFFF884FD;
     }
 
-    slot                                                = SELF(PartyMember)->slot;
-    facing                                              = g_Game.members[slot].facing;
-    g_Game.members[slot]                                = s_BattleBattlerTemplates[slot];
-    g_Game.members[SELF(PartyMember)->slot].header.mode = 6;
-    g_Game.members[SELF(PartyMember)->slot].header.step = 4;
-    g_Game.members[SELF(PartyMember)->slot].sub.step    = 4;
-    g_Game.members[SELF(PartyMember)->slot].pick.vars   = 1;
-    g_Game.members[SELF(PartyMember)->slot].facing      = facing;
-    g_Game.members[SELF(PartyMember)->slot].unk_48      = 2;
-    g_Game.members[SELF(PartyMember)->slot].scale.x     = 0;
+    slot                                                 = SELF(PartyMember)->slot;
+    facing                                               = g_Game.members[slot].facing;
+    g_Game.members[slot]                                 = s_BattleBattlerTemplates[slot];
+    g_Game.members[SELF(PartyMember)->slot].header.mode  = 6;
+    g_Game.members[SELF(PartyMember)->slot].header.step  = 4;
+    g_Game.members[SELF(PartyMember)->slot].sub.sub_step = 4;
+    g_Game.members[SELF(PartyMember)->slot].pick.vars    = 1;
+    g_Game.members[SELF(PartyMember)->slot].facing       = facing;
+    g_Game.members[SELF(PartyMember)->slot].unk_48       = 2;
+    g_Game.members[SELF(PartyMember)->slot].scale.x      = 0;
     g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value |= BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
     g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed = g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].x.fixed;
     g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed = g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].y.fixed;
@@ -224,15 +224,15 @@ MATCH static void Battle_StartFormRestore(void) {
 
     saved = SELF(PartyMember);
     SELF_SET(g_BattleEffectBattler);
-    g_GameState                                         = &g_Game.members[SELF(PartyMember)->slot];
-    SELF(PartyMember)->scale.x                          = 0;
-    g_Game.members[SELF(PartyMember)->slot]             = s_BattleBattlerTemplates[SELF(PartyMember)->slot];
-    g_Game.members[SELF(PartyMember)->slot].header.mode = 6;
-    g_Game.members[SELF(PartyMember)->slot].header.step = 4;
-    g_Game.members[SELF(PartyMember)->slot].sub.step    = 4;
-    g_Game.members[SELF(PartyMember)->slot].pick.vars   = 1;
-    g_Game.members[SELF(PartyMember)->slot].unk_48      = 2;
-    g_Game.members[SELF(PartyMember)->slot].scale.x     = 0;
+    g_GameState                                          = &g_Game.members[SELF(PartyMember)->slot];
+    SELF(PartyMember)->scale.x                           = 0;
+    g_Game.members[SELF(PartyMember)->slot]              = s_BattleBattlerTemplates[SELF(PartyMember)->slot];
+    g_Game.members[SELF(PartyMember)->slot].header.mode  = 6;
+    g_Game.members[SELF(PartyMember)->slot].header.step  = 4;
+    g_Game.members[SELF(PartyMember)->slot].sub.sub_step = 4;
+    g_Game.members[SELF(PartyMember)->slot].pick.vars    = 1;
+    g_Game.members[SELF(PartyMember)->slot].unk_48       = 2;
+    g_Game.members[SELF(PartyMember)->slot].scale.x      = 0;
     g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value |= BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
     g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed = g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].x.fixed;
     g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed = g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].y.fixed;
@@ -340,7 +340,7 @@ MATCH u8 Battle_NextAilment(void) {
         mask = ENEMY_COMBATANT(*field).status;
     }
 
-    start_index = SELF(PartyMember)->param.tick;
+    start_index = SELF(PartyMember)->param.timer;
     mask &= 0x58u;
     index = (start_index + 1u) & 0xFu;
     while (index != start_index) {
@@ -350,5 +350,5 @@ MATCH u8 Battle_NextAilment(void) {
         index = (index + 1u) & 0xFu;
     }
 
-    return SELF(PartyMember)->param.tick;
+    return SELF(PartyMember)->param.timer;
 }

@@ -4,11 +4,11 @@
 
 /* func_801FC498 */
 MATCH void Scene_RhapalaCheckpointPart1Run(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScriptVars[0]      = 0x1E;
-                g_ScenarioState.step = 1;
+                g_ScriptVars[0]          = 0x1E;
+                g_ScenarioState.sub_step = 1;
             }
             break;
         case 1: {
@@ -23,22 +23,22 @@ MATCH void Scene_RhapalaCheckpointPart1Run(void) {
                 *progress       = 0x20;
                 g_ScriptVars[1] = 0;
                 Game_ClearScriptActive();
+                g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0;
-                g_ScenarioState.state_04 = 0;
             } else {
                 strncpy((char*)g_TextVariables[0], (char*)Item_GetRecord(ITEM_CATEGORY_WEAPON, (u8)(*stored + 1)), ITEM_NAME_LENGTH);
                 g_TextVariables[0][ITEM_NAME_LENGTH] = 0;
                 MESSAGE_START_WAIT(MSG_SCENA06_148);
                 SYS_SetFlag(g_SceneFlags, 0x22);
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-                g_ScenarioState.step = 0x15;
+                g_ScenarioState.sub_step = 0x15;
             }
             break;
         }
         case 10:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_ScriptVars[0]      = 0x23;
-                g_ScenarioState.step = 0xC;
+                g_ScriptVars[0]          = 0x23;
+                g_ScenarioState.sub_step = 0xC;
             }
             break;
         case 12: {
@@ -53,30 +53,30 @@ MATCH void Scene_RhapalaCheckpointPart1Run(void) {
                 *progress       = 0x25;
                 g_ScriptVars[1] = 0;
                 Game_ClearScriptActive();
+                g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0;
-                g_ScenarioState.state_04 = 0;
             } else {
                 strncpy((char*)g_TextVariables[1], (char*)Item_GetRecord(ITEM_CATEGORY_ARMOR, (u8)(*stored + 1)), ITEM_NAME_LENGTH);
                 g_TextVariables[1][ITEM_NAME_LENGTH] = 0;
                 MESSAGE_START_WAIT(MSG_SCENA06_149);
                 SYS_SetFlag(g_SceneFlags, 0x23);
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-                g_ScenarioState.step = 0x15;
+                g_ScenarioState.sub_step = 0x15;
             }
             break;
         }
         case 20:
             UI_MessageRequest(MSG_SYSTEM_NOTHING_FOUND);
-            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
-            g_ScenarioState.step = 0x15;
+            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_ScenarioState.sub_step = 0x15;
             break;
         case 21:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 0;
                 g_ScriptVars[1] = 0;
                 Game_ClearScriptActive();
+                g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0;
-                g_ScenarioState.state_04 = 0;
             }
             break;
     }
@@ -86,25 +86,25 @@ MATCH void Scene_RhapalaCheckpointPart1Run(void) {
 MATCH void Scene_RhapalaCheckpointPart2Run(void) {
     u8 slot;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
-            g_ScenarioState.step = 1;
+            g_ScenarioState.sub_step = 1;
             Game_RequestAreaChange(AREA_ID_RHAPALA_CHECKPOINT, 0xF8000, 0x2B0000, AREA_ENTRY_MAP_LOADING);
             break;
         case 1:
             UI_ModeSet(UI_MODE_FADE_IN);
-            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-            g_ScenarioState.step = 2;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+            g_ScenarioState.sub_step = 2;
             break;
         case 2:
             if (WINDOW_EFFECT_IDLE()) {
-                g_ScriptVars[0]      = 3;
-                g_ScenarioState.step = 3;
+                g_ScriptVars[0]          = 3;
+                g_ScenarioState.sub_step = 3;
             }
             break;
         case 3:
             if (g_ScriptVars[0] == 0xF) {
-                g_ScenarioState.step = 4;
+                g_ScenarioState.sub_step = 4;
                 g_GameFlags |= 8;
             }
             break;
@@ -119,7 +119,7 @@ MATCH void Scene_RhapalaCheckpointPart2Run(void) {
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0xF8;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x1E;
-                    g_ScenarioState.step                                        = 5;
+                    g_ScenarioState.sub_step                                    = 5;
                 }
             }
             break;
@@ -134,23 +134,23 @@ MATCH void Scene_RhapalaCheckpointPart2Run(void) {
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x1E;
-                    g_ScenarioState.step                                        = 6;
+                    g_ScenarioState.sub_step                                    = 6;
                 }
             }
             break;
         case 6:
             if (g_ScriptVars[0] == 0x1B) {
-                g_ScenarioState.step = 7;
+                g_ScenarioState.sub_step = 7;
                 Game_RequestAreaChange(AREA_ID_CHECKPOINT_BRIDGE, 0x2F0000, 0x530000, AREA_ENTRY_MAP_LOADING);
             }
             break;
         case 7:
-            g_ScenarioState.step = 8;
+            g_ScenarioState.sub_step = 8;
             g_GameFlags ^= 8;
             break;
         case 8:
             if (g_ScriptVars[0] == 9) {
-                g_ScenarioState.step = 10;
+                g_ScenarioState.sub_step = 10;
                 SYS_SetFlag(g_SceneFlags, 0x3D);
                 Game_RequestAreaChange(AREA_ID_RHAPALA_WORLD_MAP, 0x220000, 0x390000, FACING_UP);
             }
@@ -163,8 +163,8 @@ MATCH void Scene_RhapalaCheckpointPart2Run(void) {
             g_ScriptVars[1]          = 0;
             g_ScriptVars[2]          = 0;
             g_ScriptVars[3]          = 0;
+            g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 0;
             break;
     }
 }

@@ -123,7 +123,7 @@ ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
     timer            = (WORK)->timer_05 - 1;                                              \
     (WORK)->timer_05 = timer;                                                             \
     if (timer == 0) {                                                                     \
-        g_BattleEffectBattler->param.tick -= 1;                                           \
+        g_BattleEffectBattler->param.timer -= 1;                                          \
         CLEAR();                                                                          \
     }
 
@@ -149,14 +149,14 @@ typedef Pos2 BMagicTrailPoint;
 /* Shift the points of the trail TRAIL[unk_04] from unk_0B up to unk_0A - 1 one place toward the end, freeing the point at unk_0B. A statement macro. */
 #define BMAGIC_SHIFT_TRAIL(TRAIL)                                                                            \
     i = SELF(PartyMember)->timer - 1;                                                                        \
-    while (i >= SELF(PartyMember)->param.tick) {                                                             \
+    while (i >= SELF(PartyMember)->param.timer) {                                                            \
         (TRAIL)[SELF(PartyMember)->pick.variant][i + 1].vx = (TRAIL)[SELF(PartyMember)->pick.variant][i].vx; \
         (TRAIL)[SELF(PartyMember)->pick.variant][i + 1].vy = (TRAIL)[SELF(PartyMember)->pick.variant][i].vy; \
         i -= 1;                                                                                              \
     }
 
 /* Decrement the active effect ticker. */
-#define BMAGIC_TICK_EFFECT_WORK() (BATTLE_ACTIVE_WORK->param.tick--)
+#define BMAGIC_TICK_EFFECT_WORK() (BATTLE_ACTIVE_WORK->param.timer--)
 
 /* Kept: as an inline taking the table by value the frame is 56 bytes where retail has 48 (func_801EEC1C in magic086). */
 #define BMAGIC_DISPATCH_STEP_HANDLERS(table, field) \
@@ -195,7 +195,7 @@ static inline void BMagic_ResetLocalWork(void) {
     SELF(PartyMember)->header.flags = 0;
     SELF(PartyMember)->header.mode  = 0;
     SELF(PartyMember)->header.step  = 0;
-    SELF(PartyMember)->sub.step     = 0;
+    SELF(PartyMember)->sub.sub_step = 0;
     SELF(PartyMember)->pick.vars    = 0;
 }
 
@@ -241,7 +241,7 @@ static inline void BMagic_CountDownEffectTimer(u8 step) {
     work->timer = count;
     if (count == 0) {
         active = BATTLE_ACTIVE_WORK;
-        active->param.tick--;
+        active->param.timer--;
         Effect_Reset();
     }
 }
@@ -251,7 +251,7 @@ static inline void BMagic_AdvanceEffectStep(u8 limit) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    if (work->param.tick < limit) {
+    if (work->param.timer < limit) {
         work->arg.count   = 8;
         work              = SELF(PartyMember);
         work->header.mode = work->header.mode + 1;
@@ -372,7 +372,7 @@ extern BMagicOrbit* g_BMagicOrbit;
     g_BMagicOrbit->unk_0B++;                                                                                                   \
     if (g_FrameCount & 0x1) {                                                                                                  \
         if (--g_BMagicOrbit->unk_09 == 0) {                                                                                    \
-            g_BattleEffectBattler->param.tick--;                                                                               \
+            g_BattleEffectBattler->param.timer--;                                                                              \
             CLEAR();                                                                                                           \
         }                                                                                                                      \
     }

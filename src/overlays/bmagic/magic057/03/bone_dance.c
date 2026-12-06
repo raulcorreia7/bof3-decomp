@@ -239,7 +239,7 @@ MATCH void BMagic_BoneDanceShakeRun(void) {
     u8           stage;
     s32          ramp;
 
-    handlers[SELF(PartyMember)->sub.step]();
+    handlers[SELF(PartyMember)->sub.sub_step]();
     if (SELF(PartyMember)->timer != 0xFF && --SELF(PartyMember)->timer == 0) {
         work            = SELF(PartyMember);
         stage           = work->arg.count + 1;
@@ -250,15 +250,15 @@ MATCH void BMagic_BoneDanceShakeRun(void) {
             g_BattleEffectBattler->header.step++;
             SELF(PartyMember)->timer = 0xFF;
         } else {
-            SELF(PartyMember)->sub.step = 0;
+            SELF(PartyMember)->sub.sub_step = 0;
         }
     }
     if ((g_BattleEffectBattler->header.flags & 1) == 0) {
         tail_record = SELF(PartyMember);
         tail_record->header.step += 1;
-        tail_record->vars[1]   = 0;
-        phase_record           = SELF(PartyMember);
-        phase_record->sub.step = 0;
+        tail_record->vars[1]       = 0;
+        phase_record               = SELF(PartyMember);
+        phase_record->sub.sub_step = 0;
     }
     ramp                     = SELF(PartyMember)->vars[1];
     g_AreaCameraRefreshCount = 2;
@@ -273,7 +273,7 @@ MATCH static void BMagic_BoneDanceShakeDown(void) {
     if (member->vars[1] >= -2) {
         member->vars[1]--;
     } else {
-        member->sub.step++;
+        member->sub.sub_step++;
     }
 }
 
@@ -286,7 +286,7 @@ MATCH static void BMagic_BoneDanceShakeUp(void) {
     if (member->vars[1] < 0) {
         member->vars[1]++;
     } else {
-        member->sub.step--;
+        member->sub.sub_step--;
     }
 }
 

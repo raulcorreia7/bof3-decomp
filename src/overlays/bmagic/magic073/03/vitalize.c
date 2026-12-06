@@ -40,7 +40,7 @@ MATCH static void BMagic_VitalizeSpawn(void) {
 MATCH static void BMagic_VitalizeEnd(void) {
     u16* flags;
 
-    if (SELF(PartyMember)->param.tick == 0 && func_801F04A4() == 0) {
+    if (SELF(PartyMember)->param.timer == 0 && func_801F04A4() == 0) {
         BATTLE_RAISE_STATE(BATTLE_STATE_EFFECT_PLAYING);
         Effect_Reset();
     }

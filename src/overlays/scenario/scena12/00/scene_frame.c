@@ -60,8 +60,8 @@ MATCH void Scene_StepCounter(void) {
 /* The statements of Scene_StartScript and Scene_StartScript_801F7518, byte-identical twins: unless a message is pending, the entry state is 4 or scene flag 0x2E is set, queue script step 5 with g_ScenarioState.step = 0x19, raise the script-active flag and clear the work. */
 #define SCENA12_START_SCRIPT()                                                                                        \
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_GameEntryState != 4 && SYS_TestFlag(g_SceneFlags, 0x2E) == 0) { \
-        g_ScenarioState.step     = 0x19;                                                                              \
-        g_ScenarioState.state_04 = 5;                                                                                 \
+        g_ScenarioState.sub_step = 0x19;                                                                              \
+        g_ScenarioState.step     = 5;                                                                                 \
         g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;                                                                       \
         Actor_Clear();                                                                                                \
     }
@@ -254,8 +254,8 @@ MATCH void func_801F7F78(void) {
     if (g_GameAreaId == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
         if (SYS_TestFlag(g_SceneFlags, 0x24) && !SYS_TestFlag(g_SceneFlags, 0x26) && g_GameCellType == 2) {
             Game_SetScriptActive();
-            g_ScenarioState.step     = 0x19;
-            g_ScenarioState.state_04 = 5;
+            g_ScenarioState.sub_step = 0x19;
+            g_ScenarioState.step     = 5;
         }
         switch (g_ScriptVars[2]) {
             case 0:
@@ -305,8 +305,8 @@ MATCH void func_801F7F78(void) {
             SYS_SetFlag(g_SceneFlags, 0x2F);
             Game_SetScriptActive();
             SCRIPT_VARS_CLEAR_ALL();
-            g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 9;
+            g_ScenarioState.sub_step = 0;
+            g_ScenarioState.step     = 9;
         }
     }
     if (g_GameAreaId == AREA_ID_BLACK_SHIP_EARLY) {
@@ -427,15 +427,15 @@ MATCH void func_801F7F78(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_WORLD_MAP || g_GameAreaId == AREA_ID_MOMO_TOWER_WORLD_MAP || g_GameAreaId == AREA_ID_RHAPALA_WORLD_MAP || g_GameAreaId == AREA_ID_YRAAL_WORLD_MAP ||
         g_GameAreaId == AREA_ID_DAUNA_WORLD_MAP) {
         SCRIPT_VARS_CLEAR_ALL();
+        g_ScenarioState.sub_step = 0;
         g_ScenarioState.step     = 0;
-        g_ScenarioState.state_04 = 0;
     }
     D_80146872 = 2;
 }
 
 /* func_801F886C */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801F88A8 */
@@ -446,7 +446,7 @@ MATCH void func_801F88B0(void) {
     u8* state;
     u8* script;
 
-    state = &g_ScenarioState.step;
+    state = &g_ScenarioState.sub_step;
     switch (*state) {
         case 0xA:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -459,20 +459,20 @@ MATCH void func_801F88B0(void) {
             if (*script == 0xA) {
                 *script = 0;
                 Game_ClearScriptActive();
-                *state                   = 0;
-                g_ScenarioState.state_04 = 0;
+                *state               = 0;
+                g_ScenarioState.step = 0;
             }
             return;
     }
 }
 
 MATCH void func_801F894C(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 51:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
+                g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0;
-                g_ScenarioState.state_04 = 0;
             }
             break;
 
@@ -499,16 +499,16 @@ MATCH void func_801F8A04(void) {
     u8*  state;
     u32  alpha;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
-            g_ScriptVars[0]      = 0;
-            g_ScriptVars[2]      = 0;
-            g_ScenarioState.step = 1;
+            g_ScriptVars[0]          = 0;
+            g_ScriptVars[2]          = 0;
+            g_ScenarioState.sub_step = 1;
             Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(5), TO_COORD(93), AREA_ENTRY_MAP_LOADING);
             break;
         case 1:
             Area_ScrollStartRoute(0);
-            g_ScenarioState.step = 2;
+            g_ScenarioState.sub_step = 2;
             break;
         case 2:
             if (g_ScriptVars[0] != 5) {
@@ -522,8 +522,8 @@ MATCH void func_801F8A04(void) {
             SYS_SetFlag(g_SceneFlags, 0);
             Game_ClearScriptActive();
             SCRIPT_VARS_CLEAR_ALL();
+            g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 0;
             break;
         case 10:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA12_011, 11);
@@ -533,8 +533,8 @@ MATCH void func_801F8A04(void) {
                 break;
             }
             Game_ClearScriptActive();
+            g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 0;
             break;
         case 20:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -542,15 +542,15 @@ MATCH void func_801F8A04(void) {
             }
             g_ScriptVars[0] = 1;
             Scene_SetupParty(1);
-            g_ScenarioState.step = 21;
+            g_ScenarioState.sub_step = 21;
             break;
         case 21:
             if (g_ScriptVars[0] != 6) {
                 break;
             }
-            g_ScriptVars[2]      = 2;
-            g_ScriptVars[0]      = 0;
-            g_ScenarioState.step = 22;
+            g_ScriptVars[2]          = 2;
+            g_ScriptVars[0]          = 0;
+            g_ScenarioState.sub_step = 22;
             SYS_SetFlag(g_SceneFlags, 0x17);
             Game_RequestAreaChange(AREA_ID_LEGENDARY_MARINER_HUT, TO_COORD(68), TO_COORD_HALF(8), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GamePrevSelection = GAME_NONE;
@@ -575,19 +575,19 @@ MATCH void func_801F8A04(void) {
                     line[column] = gray | (alpha | (gray << 10) | (gray << 5));
                 }
             }
-            g_GfxPalettePending  = 1;
-            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-            g_ScriptVars[0]      = 1;
-            g_ScriptVars[2]      = 0;
-            g_ScenarioState.step = 24;
+            g_GfxPalettePending      = 1;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+            g_ScriptVars[0]          = 1;
+            g_ScriptVars[2]          = 0;
+            g_ScenarioState.sub_step = 24;
             break;
         case 24:
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            g_ScriptVars[2]      = 0;
-            g_ScriptVars[0]      = 0;
-            g_ScenarioState.step = 25;
+            g_ScriptVars[2]          = 0;
+            g_ScriptVars[0]          = 0;
+            g_ScenarioState.sub_step = 25;
             SYS_SetFlag(g_SceneFlags, 0x18);
             Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(30), TO_COORD(93), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             SND_BGMPlay(0x8F, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -597,7 +597,7 @@ MATCH void func_801F8A04(void) {
                 break;
             }
             UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
-            g_ScenarioState.step = 26;
+            g_ScenarioState.sub_step = 26;
             break;
         case 26:
             if (WINDOW_EFFECT_BUSY()) {
@@ -613,14 +613,14 @@ MATCH void func_801F8A04(void) {
             if (*state == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            *state               = GAME_REQUEST_SHOP;
-            g_ScenarioState.step = 28;
+            *state                   = GAME_REQUEST_SHOP;
+            g_ScenarioState.sub_step = 28;
             break;
         case 28:
             if (g_GameStateIndex != GAME_REQUEST_IDLE) {
                 break;
             }
-            g_ScenarioState.step = 29;
+            g_ScenarioState.sub_step = 29;
             SYS_SetFlag(g_SceneFlags, 0x19);
             Char_RebuildPartyStats();
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
@@ -664,7 +664,7 @@ MATCH void func_801F8A04(void) {
             if (D_8014865F != 1) {
                 break;
             }
-            g_ScenarioState.step = 39;
+            g_ScenarioState.sub_step = 39;
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     SYS_SetFlag(g_SceneFlags, 0x1A);
@@ -794,8 +794,8 @@ MATCH void func_801F8A04(void) {
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             Game_ClearScriptActive();
             SCRIPT_VARS_CLEAR_ALL();
+            g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 0;
             break;
     }
 }
@@ -805,7 +805,7 @@ MATCH void func_801F9680(void) {
     u8* state;
     u8  slot;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA12_002, 1);
             break;
@@ -830,7 +830,7 @@ MATCH void func_801F9680(void) {
                 UI_MessageStartArea(MSG_SCENA12_013);
                 *state = GAME_REQUEST_MESSAGE;
             }
-            g_ScenarioState.step = 3;
+            g_ScenarioState.sub_step = 3;
             break;
         case 3:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -847,27 +847,27 @@ MATCH void func_801F9680(void) {
         case 5:
             g_GameFlags |= 0x20;
             Scene_SetupParty(3);
-            g_ScenarioState.step = 6;
+            g_ScenarioState.sub_step = 6;
             break;
         case 6:
             if (g_ScriptVars[0] != 4) {
                 break;
             }
-            g_ScenarioState.step = 7;
-            g_ScriptVars[2]      = 2;
+            g_ScenarioState.sub_step = 7;
+            g_ScriptVars[2]          = 2;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(4), TO_COORD(1), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             break;
         case 7:
             Area_ScrollStartRoute(0);
-            g_ScenarioState.step = 8;
+            g_ScenarioState.sub_step = 8;
             break;
         case 8:
             if (g_ScriptVars[0] != 10) {
                 break;
             }
-            g_ScriptVars[0]      = 0;
-            g_ScriptVars[2]      = 1;
-            g_ScenarioState.step = 9;
+            g_ScriptVars[0]          = 0;
+            g_ScriptVars[2]          = 1;
+            g_ScenarioState.sub_step = 9;
             SYS_SetFlag(g_SceneFlags, 0x24);
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(12), TO_COORD(89), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             break;
@@ -897,19 +897,19 @@ MATCH void func_801F9680(void) {
             if (D_801FD288.bytes[0] >= 0x62 && D_801FD288.bytes[0] < 0x67) {
                 Scene_SetupParty(9);
                 SYS_SetFlag(g_SceneFlags, 0x16);
-                g_ScenarioState.step = 40;
+                g_ScenarioState.sub_step = 40;
             } else {
                 Scene_SetupParty(6);
-                g_ScenarioState.step = 21;
+                g_ScenarioState.sub_step = 21;
             }
             break;
         case 21:
             if (g_ScriptVars[0] != 0x23) {
                 break;
             }
-            g_ScriptVars[0]      = 0;
-            g_ScriptVars[1]      = 1;
-            g_ScenarioState.step = 22;
+            g_ScriptVars[0]          = 0;
+            g_ScriptVars[1]          = 1;
+            g_ScenarioState.sub_step = 22;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(12), TO_COORD(89), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             break;
         case 22:
@@ -932,7 +932,7 @@ MATCH void func_801F9680(void) {
             }
             break;
         case 25:
-            g_ScenarioState.step = 26;
+            g_ScenarioState.sub_step = 26;
             switch (g_GameAreaId) {
                 case AREA_ID_BOAT_AFTER_BLACK_SHIP:
                     Scene_SetupParty(4);
@@ -949,10 +949,10 @@ MATCH void func_801F9680(void) {
             if (g_ScriptVars[0] != 0x28) {
                 break;
             }
-            g_ScriptVars[0]      = 0;
-            g_ScriptVars[1]      = 1;
-            g_ScriptVars[2]      = 0;
-            g_ScenarioState.step = 22;
+            g_ScriptVars[0]          = 0;
+            g_ScriptVars[1]          = 1;
+            g_ScriptVars[2]          = 0;
+            g_ScenarioState.sub_step = 22;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(12), TO_COORD(89), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             break;
         case 27:
@@ -963,16 +963,16 @@ MATCH void func_801F9680(void) {
                 break;
             }
             Game_ClearScriptActive();
-            g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
+            g_ScenarioState.sub_step = 0;
             break;
         case 40:
             if (g_ScriptVars[0] != 0x14) {
                 break;
             }
-            g_ScriptVars[0]      = 0;
-            g_ScriptVars[2]      = 3;
-            g_ScenarioState.step = 41;
+            g_ScriptVars[0]          = 0;
+            g_ScriptVars[2]          = 3;
+            g_ScenarioState.sub_step = 41;
             SYS_SetFlag(g_SceneFlags, 0x26);
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 17:
@@ -997,9 +997,9 @@ MATCH void func_801F9680(void) {
             if (g_ScriptVars[0] != 10) {
                 break;
             }
-            g_ScenarioState.step = 42;
-            g_ScriptVars[0]      = 0;
-            g_ScriptVars[2]      = 0;
+            g_ScenarioState.sub_step = 42;
+            g_ScriptVars[0]          = 0;
+            g_ScriptVars[2]          = 0;
             SYS_SetFlag(g_SceneFlags, 0x27);
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 8:
@@ -1013,22 +1013,22 @@ MATCH void func_801F9680(void) {
         case 42:
             g_ScriptVars[1] = 0;
             Area_ScrollStartRoute(1);
-            g_ScenarioState.step = 43;
+            g_ScenarioState.sub_step = 43;
             break;
         case 43:
             if (g_ScriptVars[0] != 5) {
                 break;
             }
             UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
-            g_ScenarioState.step = 44;
+            g_ScenarioState.sub_step = 44;
             break;
         case 44:
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            g_ScenarioState.step = 45;
-            g_ScriptVars[0]      = 0;
-            g_AreaDrawFlags      = 0;
+            g_ScenarioState.sub_step = 45;
+            g_ScriptVars[0]          = 0;
+            g_AreaDrawFlags          = 0;
             g_GameFlags ^= 0xE;
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 7:
@@ -1074,19 +1074,19 @@ MATCH void func_801F9680(void) {
             break;
         case 45:
             SCRIPT_VARS_CLEAR_ALL();
-            g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.sub_step = 0;
+            g_ScenarioState.step     = 6;
             break;
     }
 }
 
 /* Word 1 of the overlay's secondary-state handler run: the step sequence of primary state 6. */
 MATCH void func_801F9F0C(void) {
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
-            g_ScriptVars[2]      = 1;
-            g_ScriptVars[1]      = 0;
-            g_ScenarioState.step = 1;
+            g_ScriptVars[2]          = 1;
+            g_ScriptVars[1]          = 0;
+            g_ScenarioState.sub_step = 1;
             g_GameFlags ^= 0x20;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x68000, 0x598000, AREA_ENTRY_MAP_LOADING);
             g_GamePrevSelection = GAME_NONE;
@@ -1094,7 +1094,7 @@ MATCH void func_801F9F0C(void) {
         case 1:
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             Area_ScrollStartRoute(0);
-            g_ScenarioState.step = 2;
+            g_ScenarioState.sub_step = 2;
             break;
         case 2: {
             u8* progress = &g_ScriptVars[0];
@@ -1102,9 +1102,9 @@ MATCH void func_801F9F0C(void) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 0x28);
-            *progress            = 0;
-            g_ScriptVars[2]      = 1;
-            g_ScenarioState.step = 3;
+            *progress                = 0;
+            g_ScriptVars[2]          = 1;
+            g_ScenarioState.sub_step = 3;
             SYS_SetFlag(g_SceneFlags, 0x15);
             Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, 0x238000, 0x310000, FACING_DOWN_LEFT);
             g_GamePrevSelection = GAME_NONE;
@@ -1122,7 +1122,7 @@ MATCH void func_801F9F0C(void) {
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 4;
-            g_ScenarioState.step                                        = 4;
+            g_ScenarioState.sub_step                                    = 4;
             g_ScriptVars[3]                                             = g_ScratchPad.cells.bytes[0];
             break;
         case 4: {
@@ -1130,9 +1130,9 @@ MATCH void func_801F9F0C(void) {
             if (g_SpawnedActors[*record_index].header.flags != 0) {
                 break;
             }
-            *record_index        = 0;
-            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
-            g_ScenarioState.step = 5;
+            *record_index            = 0;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+            g_ScenarioState.sub_step = 5;
             break;
         }
         case 5: {
@@ -1140,10 +1140,10 @@ MATCH void func_801F9F0C(void) {
             if (*progress != 5) {
                 break;
             }
-            *progress            = 0;
-            g_ScriptVars[2]      = 2;
-            g_ScriptVars[1]      = 1;
-            g_ScenarioState.step = 6;
+            *progress                = 0;
+            g_ScriptVars[2]          = 2;
+            g_ScriptVars[1]          = 1;
+            g_ScenarioState.sub_step = 6;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x68000, 0x598000, AREA_ENTRY_MAP_LOADING | FACING_UP);
             g_GamePrevSelection = 0x8F;
             break;
@@ -1153,47 +1153,47 @@ MATCH void func_801F9F0C(void) {
             if (*progress != 0xA) {
                 break;
             }
-            *progress            = 0;
-            g_ScriptVars[2]      = 3;
-            g_ScriptVars[1]      = 2;
-            g_ScenarioState.step = 7;
-            g_GamePrevSelection  = GAME_NONE;
+            *progress                = 0;
+            g_ScriptVars[2]          = 3;
+            g_ScriptVars[1]          = 2;
+            g_ScenarioState.sub_step = 7;
+            g_GamePrevSelection      = GAME_NONE;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x100000, 0x490000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GamePrevSelection = 0x90;
             break;
         }
         case 7:
             Area_ScrollStartRoute(1);
-            g_ScenarioState.step = 8;
+            g_ScenarioState.sub_step = 8;
             break;
         case 8: {
             u8* progress = &g_ScriptVars[0];
             if (*progress != 2) {
                 break;
             }
-            *progress            = 0;
-            g_ScriptVars[2]      = 4;
-            g_ScriptVars[1]      = 3;
-            g_ScenarioState.step = 9;
-            g_GamePrevSelection  = GAME_NONE;
+            *progress                = 0;
+            g_ScriptVars[2]          = 4;
+            g_ScriptVars[1]          = 3;
+            g_ScenarioState.sub_step = 9;
+            g_GamePrevSelection      = GAME_NONE;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x3C0000, 0x2F0000, AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             g_GamePrevSelection = 0x90;
             break;
         }
         case 9:
             Area_ScrollStartRoute(2);
-            g_ScenarioState.step = 0xA;
+            g_ScenarioState.sub_step = 0xA;
             break;
         case 10: {
             u8* progress = &g_ScriptVars[0];
             if (*progress != 1) {
                 break;
             }
-            *progress            = 0;
-            g_ScriptVars[2]      = 4;
-            g_ScriptVars[1]      = 4;
-            g_ScenarioState.step = 0xB;
-            g_GamePrevSelection  = GAME_NONE;
+            *progress                = 0;
+            g_ScriptVars[2]          = 4;
+            g_ScriptVars[1]          = 4;
+            g_ScenarioState.sub_step = 0xB;
+            g_GamePrevSelection      = GAME_NONE;
             g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x68000, 0x88000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             g_GamePrevSelection = 0x90;
@@ -1204,11 +1204,11 @@ MATCH void func_801F9F0C(void) {
             if (*progress != 1) {
                 break;
             }
-            *progress            = 0;
-            g_ScriptVars[1]      = 5;
-            g_ScenarioState.step = 0xC;
-            g_ScriptVars[2]      = 0;
-            g_GamePrevSelection  = GAME_NONE;
+            *progress                = 0;
+            g_ScriptVars[1]          = 5;
+            g_ScenarioState.sub_step = 0xC;
+            g_ScriptVars[2]          = 0;
+            g_GamePrevSelection      = GAME_NONE;
             g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x78000, 0x1F0000, AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             g_GamePrevSelection = 0x90;
@@ -1220,11 +1220,11 @@ MATCH void func_801F9F0C(void) {
                 break;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
-            *progress            = 0;
-            g_ScriptVars[2]      = 4;
-            g_ScriptVars[1]      = 6;
-            g_ScenarioState.step = 0xD;
-            g_GamePrevSelection  = GAME_NONE;
+            *progress                = 0;
+            g_ScriptVars[2]          = 4;
+            g_ScriptVars[1]          = 6;
+            g_ScenarioState.sub_step = 0xD;
+            g_GamePrevSelection      = GAME_NONE;
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x120000, 0x340000, 0x89);
             g_GamePrevSelection = 0x90;
@@ -1232,18 +1232,18 @@ MATCH void func_801F9F0C(void) {
         }
         case 13:
             Area_ScrollStartRoute(3);
-            g_ScenarioState.step = 0xE;
+            g_ScenarioState.sub_step = 0xE;
             break;
         case 14: {
             u8* progress = &g_ScriptVars[0];
             if (*progress != 3) {
                 break;
             }
-            *progress            = 0;
-            g_ScriptVars[1]      = 7;
-            g_ScenarioState.step = 0xF;
-            g_ScriptVars[2]      = 0;
-            g_GamePrevSelection  = GAME_NONE;
+            *progress                = 0;
+            g_ScriptVars[1]          = 7;
+            g_ScenarioState.sub_step = 0xF;
+            g_ScriptVars[2]          = 0;
+            g_GamePrevSelection      = GAME_NONE;
             g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x1D8000, 0x98000, 0x8A);
             g_GamePrevSelection = 0x90;
@@ -1254,11 +1254,11 @@ MATCH void func_801F9F0C(void) {
             if (*progress != 1) {
                 break;
             }
-            *progress            = 0;
-            g_ScriptVars[1]      = 8;
-            g_ScenarioState.step = 0x10;
-            g_ScriptVars[2]      = 0;
-            g_GamePrevSelection  = GAME_NONE;
+            *progress                = 0;
+            g_ScriptVars[1]          = 8;
+            g_ScenarioState.sub_step = 0x10;
+            g_ScriptVars[2]          = 0;
+            g_GamePrevSelection      = GAME_NONE;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x40000, 0x3E0000, 0x8B);
             g_GamePrevSelection = 0x90;
             break;
@@ -1268,11 +1268,11 @@ MATCH void func_801F9F0C(void) {
             if (*progress != 1) {
                 break;
             }
-            *progress            = 0;
-            g_ScenarioState.step = 0x11;
-            g_ScriptVars[2]      = 0;
-            g_ScriptVars[1]      = 0;
-            g_GamePrevSelection  = GAME_NONE;
+            *progress                = 0;
+            g_ScenarioState.sub_step = 0x11;
+            g_ScriptVars[2]          = 0;
+            g_ScriptVars[1]          = 0;
+            g_GamePrevSelection      = GAME_NONE;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0xA0000, 0x5A0000, 0x8C);
             g_GamePrevSelection = 0x90;
             break;
@@ -1282,11 +1282,11 @@ MATCH void func_801F9F0C(void) {
             if (*progress != 1) {
                 break;
             }
-            *progress            = 0;
-            g_ScriptVars[2]      = 5;
-            g_ScriptVars[1]      = 9;
-            g_ScenarioState.step = 0x12;
-            g_GamePrevSelection  = GAME_NONE;
+            *progress                = 0;
+            g_ScriptVars[2]          = 5;
+            g_ScriptVars[1]          = 9;
+            g_ScenarioState.sub_step = 0x12;
+            g_GamePrevSelection      = GAME_NONE;
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x120000, 0x400000, 0x8D);
             g_GamePrevSelection = 0x90;
             break;
@@ -1303,7 +1303,7 @@ MATCH void func_801F9F0C(void) {
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.flags = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type         = 0x7A;
             *progress                                                 = 4;
-            g_ScenarioState.step                                      = 0x13;
+            g_ScenarioState.sub_step                                  = 0x13;
             break;
         }
         case 19:
@@ -1312,20 +1312,20 @@ MATCH void func_801F9F0C(void) {
             }
             SND_SeqFadeOut(0, 1, 4, 0x1E);
             UI_ModeSet(UI_MODE_LONG_FADE_OUT);
-            g_ScenarioState.step = 0x14;
+            g_ScenarioState.sub_step = 0x14;
             break;
         case 20:
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            g_AreaDrawFlags      = 0;
-            g_ScenarioState.step = 0x15;
+            g_AreaDrawFlags          = 0;
+            g_ScenarioState.sub_step = 0x15;
             break;
         case 21:
-            g_ScriptVars[2]      = 6;
-            g_ScriptVars[0]      = 0;
-            g_ScriptVars[1]      = 0;
-            g_ScenarioState.step = 0x16;
+            g_ScriptVars[2]          = 6;
+            g_ScriptVars[0]          = 0;
+            g_ScriptVars[1]          = 0;
+            g_ScenarioState.sub_step = 0x16;
             SYS_SetFlag(g_SceneFlags, 0x29);
             Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x120000, 0x400000, 0x8E);
             g_GamePrevSelection = GAME_NONE;
@@ -1339,8 +1339,8 @@ MATCH void func_801F9F0C(void) {
             g_ScriptVars[3] = 0;
             g_GameFlags |= 0x20;
             Game_ClearScriptActive();
+            g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 0;
-            g_ScenarioState.state_04 = 0;
             break;
     }
 }

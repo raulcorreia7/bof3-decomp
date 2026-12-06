@@ -80,7 +80,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
         entry->callback();
 
     SYS_ClearFlag(g_SceneEventFlags, 0x1Cu);
-    g_ScenarioState.mode_02 = 1u;
+    g_ScenarioState.mode = 1u;
     Game_ScenarioUpdate();
     func_801C05AC();
 

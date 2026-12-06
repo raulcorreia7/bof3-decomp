@@ -36,7 +36,7 @@ static inline void Effect_CountUpTimer(void) {
     next        = work->timer + 1;
     work->timer = next;
     if (next == 0xC) {
-        BATTLE_ACTIVE_WORK->param.tick--;
+        BATTLE_ACTIVE_WORK->param.timer--;
         Effect_Reset();
     }
 }
@@ -75,7 +75,7 @@ extern Callback g_BMagicNotingActorStepHandlers[];
 /* Advance the effect's step when the effect battler's stage (byte 0x0B) is `param_value`. */
 #define BMAGIC_NOTING_ADVANCE_AT_STAGE(param_value) \
     active = BATTLE_ACTIVE_WORK;                    \
-    if (active->param.tick == (param_value)) {      \
+    if (active->param.timer == (param_value)) {     \
         work              = SELF(PartyMember);      \
         work->header.step = work->header.step + 1;  \
     }

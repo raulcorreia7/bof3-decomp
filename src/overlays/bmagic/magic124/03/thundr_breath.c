@@ -38,19 +38,19 @@ MATCH void BMagic_ThundrBreathStart(void) {
     func_800B0118();
     SELF(PartyMember)->screen_x.value += SELF(PartyMember)->vars[0];
     SELF(PartyMember)->screen_y.value += SELF(PartyMember)->vars[1];
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 8;
-    SELF(PartyMember)->timer      = 16;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 8;
+    SELF(PartyMember)->timer       = 16;
     SELF(PartyMember)->header.mode++;
     for (i = 0; i < 32; i++) {
         slot                                   = BMagic_AllocEffect() & BYTE_MASK;
         task                                   = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[slot].pick.vars    = i;
-        BMAGIC_EFFECT_SLOTS[slot].param.tick   = 0;
+        BMAGIC_EFFECT_SLOTS[slot].param.timer  = 0;
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 4 + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = task;
-        SELF(PartyMember)->param.tick++;
+        SELF(PartyMember)->param.timer++;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
@@ -61,7 +61,7 @@ MATCH void BMagic_ThundrBreathStart(void) {
 MATCH void BMagic_ThundrBreathWaitBolts(void) {
     u8 timer_next;
 
-    if (SELF(PartyMember)->param.tick < 3U) {
+    if (SELF(PartyMember)->param.timer < 3U) {
         timer_next               = SELF(PartyMember)->timer - 1;
         SELF(PartyMember)->timer = timer_next;
         if (!(timer_next & BYTE_MASK)) {
@@ -114,9 +114,9 @@ MATCH void BMagic_ThundrBreathThunderBoltTask(void) {
 
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 2, step, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        SELF(PartyMember)->param.tick++;
+        SELF(PartyMember)->param.timer++;
         BMagic_ThundrBreathThunderBoltDraw();
-        if ((SELF(PartyMember)->param.tick & 3) == 0) {
+        if ((SELF(PartyMember)->param.timer & 3) == 0) {
             if (SELF(PartyMember)->header.step == 1) {
                 if (SELF(PartyMember)->timer != 0) {
                     slot = BMagic_AllocEffect();
@@ -126,7 +126,7 @@ MATCH void BMagic_ThundrBreathThunderBoltTask(void) {
                         BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
                         BMAGIC_EFFECT_SLOTS[slot].screen_x     = g_ScratchPad.cells.halves[4];
                         BMAGIC_EFFECT_SLOTS[slot].screen_y     = g_ScratchPad.cells.halves[5];
-                        g_BattleEffectBattler->param.tick++;
+                        g_BattleEffectBattler->param.timer++;
                     }
                 }
             }
@@ -152,10 +152,10 @@ MATCH void BMagic_ThundrBreathThunderBoltAim(void) {
         } else {
             SELF(PartyMember)->vars[2] -= RANDOM_MASK(7) << 6;
         }
-        SELF(PartyMember)->vars[0]    = 0;
-        SELF(PartyMember)->param.tick = RANDOM_MASK(0x3F);
-        SELF(PartyMember)->arg.count  = 0x10;
-        SELF(PartyMember)->timer      = 0;
+        SELF(PartyMember)->vars[0]     = 0;
+        SELF(PartyMember)->param.timer = RANDOM_MASK(0x3F);
+        SELF(PartyMember)->arg.count   = 0x10;
+        SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step++;
     }
 }
@@ -169,7 +169,7 @@ MATCH void BMagic_ThundrBreathThunderBoltGrow(void) {
 
 /* func_801EF5D8 */
 MATCH void BMagic_ThundrBreathThunderBoltHold(void) {
-    SELF(PartyMember)->timer = 16 + FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x3F) << 6), 4);
+    SELF(PartyMember)->timer = 16 + FIXED_MUL(rsin((SELF(PartyMember)->param.timer & 0x3F) << 6), 4);
     SELF(PartyMember)->vars[0]++;
     if (SELF(PartyMember)->vars[0] == 0x10) {
         SELF(PartyMember)->header.step++;
@@ -180,11 +180,11 @@ MATCH void BMagic_ThundrBreathThunderBoltHold(void) {
 MATCH void BMagic_ThundrBreathThunderBoltEnd(void) {
     u8 timer;
 
-    SELF(PartyMember)->timer     = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x3F) << 6), 4) + 16;
+    SELF(PartyMember)->timer     = FIXED_MUL(rsin((SELF(PartyMember)->param.timer & 0x3F) << 6), 4) + 16;
     timer                        = SELF(PartyMember)->arg.count - 2;
     SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Actor_Clear();
     }
 }
@@ -215,7 +215,7 @@ MATCH static void BMagic_ThundrBreathThunderBoltDraw(void) {
     g_ScratchPadVectors[0].vx = RIBBON_PREV_X = SELF(PartyMember)->screen_x.value;
     g_ScratchPadVectors[0].vy = RIBBON_PREV_Y = SELF(PartyMember)->screen_y.value;
     angle                                     = SELF(PartyMember)->vars[2] - ANGLE_90;
-    sway                                      = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x1F) << 7), 4);
+    sway                                      = FIXED_MUL(rsin((SELF(PartyMember)->param.timer & 0x1F) << 7), 4);
     RIBBON_NEXT_X                             = g_ScratchPadVectors[0].vx + FIXED_MUL(rsin(angle), sway);
     RIBBON_NEXT_Y                             = g_ScratchPadVectors[0].vy + FIXED_MUL(rcos(angle), sway);
     RIBBON_NEXT_ANGLE                         = ratan2(RIBBON_PREV_X - RIBBON_NEXT_X, RIBBON_PREV_Y - RIBBON_NEXT_Y) - ANGLE_90;
@@ -228,7 +228,7 @@ MATCH static void BMagic_ThundrBreathThunderBoltDraw(void) {
         RIBBON_PREV_Y = RIBBON_NEXT_Y;
         g_ScratchPadVectors[0].vx += FIXED_MUL(rsin(SELF(PartyMember)->vars[2]), 16);
         g_ScratchPadVectors[0].vy += FIXED_MUL(rcos(SELF(PartyMember)->vars[2]), 16);
-        sway              = FIXED_MUL(rsin(((SELF(PartyMember)->param.tick + i) & 0x1F) << 7), FIXED_MUL(rsin(i * (ANGLE_180 / SELF(PartyMember)->timer)), RANDOM_MASK(0xF) + 0x18));
+        sway              = FIXED_MUL(rsin(((SELF(PartyMember)->param.timer + i) & 0x1F) << 7), FIXED_MUL(rsin(i * (ANGLE_180 / SELF(PartyMember)->timer)), RANDOM_MASK(0xF) + 0x18));
         RIBBON_NEXT_X     = g_ScratchPadVectors[0].vx + FIXED_MUL(rsin(angle), sway);
         RIBBON_NEXT_Y     = g_ScratchPadVectors[0].vy + FIXED_MUL(rcos(angle), sway);
         RIBBON_PREV_ANGLE = RIBBON_NEXT_ANGLE + ANGLE_90;
@@ -362,7 +362,7 @@ MATCH void func_801F0368(void) {
     count           = work->arg.count - 4;
     work->arg.count = count;
     if (count == 0) {
-        BATTLE_ACTIVE_WORK->param.tick--;
+        BATTLE_ACTIVE_WORK->param.timer--;
         Actor_Clear();
     }
 }

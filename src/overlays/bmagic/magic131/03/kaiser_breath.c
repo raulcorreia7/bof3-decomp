@@ -50,15 +50,15 @@ MATCH void BMagic_KaiserBreathInit(void) {
     }
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     Battle_CenterCamera();
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 10;
-    SELF(PartyMember)->timer      = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 10;
+    SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
     target                             = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_FLASH;
     g_BattleEffects[slot].target.party = target;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     BMAGIC_BRIGHTEN_PALETTE_ROW(dest, src, i);
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x02));
@@ -108,7 +108,7 @@ MATCH void BMagic_KaiserBreathStartDragon(void) {
     g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_DRAGON;
     g_BattleEffects[slot].arg.count    = 0x18;
     g_BattleEffects[slot].target.party = work;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     for (i = 0; i < AREA_PALETTE_COLORS; i++) {
         MEM(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BMAGIC_ROW) + i * 2) = MEM(u16, AREA_PALETTE_ARENA_33C00 + i * 2);
     }
@@ -121,12 +121,12 @@ MATCH void BMagic_KaiserBreathWaitDragon(void) {
     PartyMember* work;
     u32          slot;
 
-    if (SELF(PartyMember)->param.tick == 0) {
+    if (SELF(PartyMember)->param.timer == 0) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_FLASH;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.tick++;
+        SELF(PartyMember)->param.timer++;
         SELF(PartyMember)->arg.count = 10;
         SELF(PartyMember)->header.mode++;
     }
@@ -398,12 +398,12 @@ MATCH void BMagic_KaiserBreathDragonBreathe(void) {
     battler                            = g_BattleEffectBattler;
     g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_RINGS;
     g_BattleEffects[slot].target.party = battler;
-    g_BattleEffectBattler->param.tick += 1;
+    g_BattleEffectBattler->param.timer += 1;
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
     battler                            = g_BattleEffectBattler;
     g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_BEAM;
     g_BattleEffects[slot].target.party = battler;
-    g_BattleEffectBattler->param.tick += 1;
+    g_BattleEffectBattler->param.timer += 1;
     for (i = 0; i < BMAGIC_KAISER_BREATH_ORB_COUNT; i++) {
         slot = BMagic_KaiserBreathAllocParticle();
         if (slot == GAME_NONE) {
@@ -414,7 +414,7 @@ MATCH void BMagic_KaiserBreathDragonBreathe(void) {
         g_BMagicKaiserBreathParticles[slot].header.step = 0;
         g_BMagicKaiserBreathParticles[slot].unk_07      = i;
         g_BMagicKaiserBreathParticles[slot].battler     = ring_battler;
-        g_BattleEffectBattler->param.tick += 1;
+        g_BattleEffectBattler->param.timer += 1;
     }
     for (i = 0; i < BMAGIC_KAISER_BREATH_SPARK_COUNT; i++) {
         slot = BMagic_KaiserBreathAllocParticle();
@@ -427,7 +427,7 @@ MATCH void BMagic_KaiserBreathDragonBreathe(void) {
         g_BMagicKaiserBreathParticles[slot].unk_07      = i;
         g_BMagicKaiserBreathParticles[slot].battler     = spark_battler;
         g_BMagicKaiserBreathParticles[slot].unk_26      = (i < 16) ? ((i & 0xF) >> 1) + 1 : (i & 0xF) + 1;
-        g_BattleEffectBattler->param.tick += 1;
+        g_BattleEffectBattler->param.timer += 1;
     }
     SELF(PartyMember)->header.step++;
 }
@@ -486,7 +486,7 @@ MATCH void BMagic_KaiserBreathDragonEnd(void) {
     member->screen_x.value += member->vars[0];
     member->screen_y.value += member->vars[1];
     if (!(timer & BYTE_MASK)) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }
@@ -569,7 +569,7 @@ MATCH static void BMagic_KaiserBreathRingsEnd(void) {
     work->unk_5D = count;
     if (count == 0) {
         active = BATTLE_ACTIVE_WORK;
-        active->param.tick--;
+        active->param.timer--;
         Effect_Reset();
     }
 }
@@ -653,7 +653,7 @@ MATCH void BMagic_KaiserBreathBeamStart(void) {
     member->pos.y.fixed          = g_AreaScrollTargetCoordY.fixed;
     member->pos.z.fixed          = source->pos.z.fixed;
     member->vars[2]              = 0x40;
-    member->param.tick           = 0;
+    member->param.timer          = 0;
     SELF(PartyMember)->arg.count = 0x10;
     SELF(PartyMember)->timer     = 1;
     SELF(PartyMember)->header.step++;
@@ -666,7 +666,7 @@ MATCH void BMagic_KaiserBreathBeamGrow(void) {
     radius                     = SELF(PartyMember)->vars[2] + 0x20;
     SELF(PartyMember)->vars[2] = radius;
     if (radius == 0x200) {
-        SELF(PartyMember)->param.tick = 1;
+        SELF(PartyMember)->param.timer = 1;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -685,7 +685,7 @@ MATCH void BMagic_KaiserBreathBeamEnd(void) {
     timer             = member->arg.count - 2;
     member->arg.count = timer;
     if (timer == 0) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }
@@ -708,7 +708,7 @@ MATCH static void BMagic_KaiserBreathDrawBeam(void) {
     s32       tpage;
     s32       u;
 
-    tpage = getTPage(TPAGE_DEPTH_4BIT, SELF(PartyMember)->param.tick, 320, 256);
+    tpage = getTPage(TPAGE_DEPTH_4BIT, SELF(PartyMember)->param.timer, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[2];
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->arg.count << 3;
@@ -731,8 +731,8 @@ MATCH static void BMagic_KaiserBreathDrawBeam(void) {
         g_ScratchPadVectors[3].vz = 0;
         prim                      = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
-        SetSemiTrans(prim, SELF(PartyMember)->param.tick);
-        prim->tpage = GetTPage(TPAGE_DEPTH_8BIT, SELF(PartyMember)->param.tick, 832, 256);
+        SetSemiTrans(prim, SELF(PartyMember)->param.timer);
+        prim->tpage = GetTPage(TPAGE_DEPTH_8BIT, SELF(PartyMember)->param.timer, 832, 256);
         prim->clut  = GetClut(0, 506);
         u           = (i & 1) << 6;
         setUV4(prim, u, 0, u + 63, 0, u, 191, u + 63, 191);

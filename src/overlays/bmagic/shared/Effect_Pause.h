@@ -4,7 +4,7 @@ MATCH void Effect_Pause(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    if (work->param.tick < 2) {
+    if (work->param.timer < 2) {
         work->header.mode++;
     }
 }

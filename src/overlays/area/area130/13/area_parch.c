@@ -96,10 +96,10 @@ MATCH static void func_801F35B0(void) {
     g_UIMessageRequest = D_801F5058[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
-            g_ScenarioState.step = 0xA;
-            *g_ScriptVars        = 0;
+            g_ScenarioState.sub_step = 0xA;
+            *g_ScriptVars            = 0;
             SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
-            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.step = 6;
             break;
         case 1:
             *g_ScriptVars = 0;
@@ -322,7 +322,7 @@ MATCH static void Area_ParchStartEvent3F(void) {
 MATCH void Area_ParchGiveItemEvent(void) {
     u8* record;
 
-    switch (g_ScenarioState.step) {
+    switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;

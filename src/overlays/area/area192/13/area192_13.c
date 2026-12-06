@@ -38,8 +38,8 @@ MATCH static void func_801F2DBC(void) {
         Scene_StartEvent(0x36, 0x1E);
     } else if (g_UIMessageChoice == 2) {
         Game_SetScriptActive();
-        g_ScenarioState.state_04 = 1;
-        g_ScenarioState.step     = 0x14;
+        g_ScenarioState.step     = 1;
+        g_ScenarioState.sub_step = 0x14;
     }
 }
 

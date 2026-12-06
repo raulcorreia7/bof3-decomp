@@ -6,7 +6,7 @@ MATCH static void Effect_SpreadAlongAngleAndClear(void) {
     u8   count;
 
     angle_cell = &D_1F800004;
-    phase      = SELF(PartyMember)->param.tick & 0xF;
+    phase      = SELF(PartyMember)->param.timer & 0xF;
     SELF(PartyMember)->vars[0] += 1;
     *angle_cell                    = phase << 8;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(*angle_cell) * SELF(PartyMember)->vars[0];
@@ -20,7 +20,7 @@ MATCH static void Effect_SpreadAlongAngleAndClear(void) {
         count                        = SELF(PartyMember)->arg.count - 1;
         SELF(PartyMember)->arg.count = count;
         if (count == 0) {
-            g_BattleEffectBattler->param.tick -= 1;
+            g_BattleEffectBattler->param.timer -= 1;
             Actor_Clear();
         }
     }

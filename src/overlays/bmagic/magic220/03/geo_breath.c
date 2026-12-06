@@ -15,14 +15,14 @@ MATCH static void BMagic_GeoBreathStart(void) {
     Battle_CenterCamera();
     SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed;
     SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed;
-    SELF(PartyMember)->param.tick  = 0;
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0x38;
     SELF(PartyMember)->header.mode += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 97) & BYTE_MASK;
     g_BattleEffects[slot].target.party = g_Self;
     g_BattleEffects[slot].header.mode  = 0;
-    SELF(PartyMember)->param.tick += 1;
+    SELF(PartyMember)->param.timer += 1;
     BMAGIC_BRIGHTEN_PALETTE_ROW(dest, src, i);
     i    = 0;
     dest = g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW];
@@ -79,10 +79,10 @@ MATCH void BMagic_GeoBreathChildStart(void) {
     SELF(PartyMember)->unk_2B       = 0;
     SELF(PartyMember)->unk_24       = 0;
     Script_Select(0U);
-    SELF(PartyMember)->unk_5D     = 0x10;
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 10;
-    SELF(PartyMember)->timer      = 0;
+    SELF(PartyMember)->unk_5D      = 0x10;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 10;
+    SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -91,7 +91,7 @@ MATCH void BMagic_GeoBreathChildSwirl(void) {
     u8 count;
 
     Script_AnimStepOnce();
-    SELF(PartyMember)->param.tick += 0xC;
+    SELF(PartyMember)->param.timer += 0xC;
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
@@ -115,9 +115,9 @@ MATCH void BMagic_GeoBreathChildBurst(void) {
                 if (slot != GAME_NONE) {
                     battler                                = g_BattleEffectBattler;
                     BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-                    BMAGIC_EFFECT_SLOTS[slot].param.tick   = i;
+                    BMAGIC_EFFECT_SLOTS[slot].param.timer  = i;
                     BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
-                    g_BattleEffectBattler->param.tick += 1;
+                    g_BattleEffectBattler->param.timer += 1;
                 }
             }
             if (SELF(PartyMember)->timer == 2) {
@@ -207,7 +207,7 @@ MATCH void BMagic_GeoBreathChildEnd(void) {
         SELF(PartyMember)->unk_5D = count - 2;
     }
     if (Script_AnimStepOnce() & BYTE_MASK) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }
@@ -224,7 +224,7 @@ MATCH static void BMagic_GeoBreathChildDrawGlow(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->param.tick;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->param.timer;
     g_ScratchPad.cells.halves[5] = LOB(SELF(PartyMember)->unk_5D) * 4;
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
     g_ScratchPadVectors[1].vz = 0;
@@ -248,8 +248,8 @@ static void BMagic_GeoBreathRecordDraw(void);
 /* func_801EFC40 */
 MATCH void BMagic_DrawDarkRing(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256));
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->param.tick;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.tick * 2;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->param.timer;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.timer * 2;
     g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->unk_5D * 4;
     BMAGIC_DRAW_DARK_RING_QUADS(BMAGIC_LAYER_BEHIND_BATTLERS, 5);
 }
@@ -272,7 +272,7 @@ MATCH void BMagic_GeoBreathRecordStart(void) {
     u8   phase;
 
     angle_cell                     = &D_1F800004;
-    phase                          = SELF(PartyMember)->param.tick;
+    phase                          = SELF(PartyMember)->param.timer;
     *angle_cell                    = phase << 8;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s8)phase << 8) * 24;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * 24;
@@ -289,7 +289,7 @@ MATCH void BMagic_GeoBreathRecordSpiralFast(void) {
     u8   count;
 
     angle_cell  = &D_1F800004;
-    phase       = SELF(PartyMember)->param.tick;
+    phase       = SELF(PartyMember)->param.timer;
     *angle_cell = phase << 8;
     SELF(PartyMember)->pos.x.fixed += rsin((s16)(phase << 8)) * 3;
     SELF(PartyMember)->pos.y.fixed += rcos(*angle_cell) * 3;
@@ -307,14 +307,14 @@ MATCH void BMagic_GeoBreathRecordSpiralSlow(void) {
     u8   count;
 
     angle_cell  = &D_1F800004;
-    phase       = SELF(PartyMember)->param.tick;
+    phase       = SELF(PartyMember)->param.timer;
     *angle_cell = phase << 8;
     SELF(PartyMember)->pos.x.fixed += rsin((s16)(phase << 8)) * 2;
     SELF(PartyMember)->pos.y.fixed += rcos(*angle_cell) * 2;
     count                    = SELF(PartyMember)->timer - 2;
     SELF(PartyMember)->timer = count;
     if (count == 0) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Actor_Clear();
     }
 }

@@ -13,8 +13,8 @@ MATCH static void BMagic_AstralWarpStart(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->arg.count  = 0;
+    SELF(PartyMember)->param.timer = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 0);
     for (i = 0; i < 6; i++) {
@@ -25,10 +25,10 @@ MATCH static void BMagic_AstralWarpStart(void) {
         g_BattleEffects[index & BYTE_MASK].effect_type  = 33;
         g_BattleEffects[index & BYTE_MASK].header.mode  = 0;
         g_BattleEffects[index & BYTE_MASK].header.step  = 0;
-        g_BattleEffects[index & BYTE_MASK].param.tick   = i;
+        g_BattleEffects[index & BYTE_MASK].param.timer  = i;
         g_BattleEffects[index & BYTE_MASK].arg.count    = (i & 0xFE) + 1;
         g_BattleEffects[index & BYTE_MASK].target.party = work;
-        SELF(PartyMember)->param.tick++;
+        SELF(PartyMember)->param.timer++;
     }
     SELF(PartyMember)->unk_27 = Battle_CopyCellPalette(g_BattleEffectBattler);
     SELF(PartyMember)->unk_28 = g_BattleEffectBattler->unk_28;
@@ -82,7 +82,7 @@ MATCH void BMagic_AstralWarpImageStart(void) {
     SELF(PartyMember)->unk_5E = tint;
     SELF(PartyMember)->unk_5F = tint;
     SELF(PartyMember)->unk_27 = g_BattleEffectBattler->unk_27;
-    if ((SELF(PartyMember)->param.tick & 1) == 0) {
+    if ((SELF(PartyMember)->param.timer & 1) == 0) {
         SELF(PartyMember)->vars[0] = 0;
         SELF(PartyMember)->vars[1] = -ONE;
     } else {
@@ -115,7 +115,7 @@ MATCH void BMagic_AstralWarpImageLeap(void) {
     if ((count & BYTE_MASK) != 0x10) {
         return;
     }
-    if ((SELF(PartyMember)->param.tick & 1) != 0) {
+    if ((SELF(PartyMember)->param.timer & 1) != 0) {
         SELF(PartyMember)->vars[0] = -0x20000;
         SELF(PartyMember)->vars[1] = -0x10000;
     } else {
@@ -126,7 +126,7 @@ MATCH void BMagic_AstralWarpImageLeap(void) {
     SELF(PartyMember)->pos.x.fixed = g_Battle.selected_actor->pos.x.fixed + SELF(PartyMember)->vars[0];
     SELF(PartyMember)->pos.y.fixed = g_Battle.selected_actor->pos.y.fixed + SELF(PartyMember)->vars[1];
     SELF(PartyMember)->pos.z.fixed = g_Battle.selected_actor->pos.z.fixed;
-    if ((SELF(PartyMember)->param.tick & 1) != 0) {
+    if ((SELF(PartyMember)->param.timer & 1) != 0) {
         SELF(PartyMember)->vars[0] = 0;
         SELF(PartyMember)->vars[1] = 0x1000;
     } else {
@@ -134,7 +134,7 @@ MATCH void BMagic_AstralWarpImageLeap(void) {
         SELF(PartyMember)->vars[1] = -0x1000;
     }
     Effect_RotatePosition(SELF(PartyMember));
-    if (SELF(PartyMember)->param.tick == 0) {
+    if (SELF(PartyMember)->param.timer == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     SELF(PartyMember)->arg.count = 0x10;
@@ -155,7 +155,7 @@ MATCH void BMagic_AstralWarpImageReturn(void) {
     timer                       = SELF(PartyMember)->arg.vars - 1;
     SELF(PartyMember)->arg.vars = timer;
     if (timer == 0) {
-        if (SELF(PartyMember)->param.tick == 0) {
+        if (SELF(PartyMember)->param.timer == 0) {
             SELF(PartyMember)->header.flags &= 0xDF;
             SELF(PartyMember)->unk_5C = 0;
             SELF(PartyMember)->unk_2B = 0;
@@ -169,7 +169,7 @@ MATCH void BMagic_AstralWarpImageReturn(void) {
             SELF(PartyMember)->header.step += 1;
             return;
         }
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }
@@ -178,7 +178,7 @@ MATCH void BMagic_AstralWarpImageReturn(void) {
 MATCH void BMagic_AstralWarpImageStrike(void) {
     u8 counter;
 
-    if (BATTLE_ACTIVE_WORK->param.tick == 1) {
+    if (BATTLE_ACTIVE_WORK->param.timer == 1) {
         Script_AnimStepOnce();
         counter                      = SELF(PartyMember)->arg.count - 1;
         SELF(PartyMember)->arg.count = counter;
@@ -248,7 +248,7 @@ MATCH void BMagic_AstralWarpImageBrighten(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
-        g_BattleEffectBattler->param.tick -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }

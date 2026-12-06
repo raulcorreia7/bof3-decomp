@@ -240,9 +240,9 @@ MATCH static void Area_SpawnSparksForMomo(void) {
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
         Area_CellSetCode(11, 85, 0xC0);
         Area_CellSetCode(12, 85, 0xC0);
-        g_ScenarioState.state_04 = 4;
+        g_ScenarioState.step     = 4;
         *g_ScriptVars            = 0;
-        g_ScenarioState.step     = 0x1E;
+        g_ScenarioState.sub_step = 0x1E;
         return;
     }
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;

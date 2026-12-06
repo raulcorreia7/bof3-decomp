@@ -48,7 +48,7 @@ MATCH static void func_801F2E60(void) {
     if (SELF(Actor)->counter-- == 0) {
         SELF(Actor)->vars[1] = 0;
     }
-    if (g_ScenarioState.timer_06 == 0) {
+    if (g_ScenarioState.timer == 0) {
         SELF(Actor)->vars[1] = 0;
         SELF(Actor)->counter = 0;
     } else {

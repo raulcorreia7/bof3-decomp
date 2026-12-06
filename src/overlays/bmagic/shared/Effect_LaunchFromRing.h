@@ -9,7 +9,7 @@ MATCH void Effect_LaunchFromRing(void) {
 
     if (--SELF(PartyMember)->arg.count == 0) {
         angle_cell                     = &D_1F800004;
-        angle                          = SELF(PartyMember)->param.tick & 0x1F;
+        angle                          = SELF(PartyMember)->param.timer & 0x1F;
         *angle_cell                    = angle << 7;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + ((rsin(angle << 7) * 0xB0) >> 3);
         dy                             = (rcos(*angle_cell) * 0xB0) >> 3;

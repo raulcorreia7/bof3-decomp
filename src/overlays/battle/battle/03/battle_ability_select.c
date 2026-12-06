@@ -267,10 +267,10 @@ MATCH void Battle_TurnEffectPlay(void) {
 
     for (i = 0; (i & BYTE_MASK) < BATTLE_PARTY_CHARACTERS_COUNT; i += 1) {
         if (((g_Game.members[i].u.turn.damage_flags.value & BATTLER_DAMAGE_TAKEN) != 0) && (g_Game.members[i].header.mode != 6)) {
-            g_Game.members[i].header.mode = 6;
-            g_Game.members[i].header.step = 0;
-            g_Game.members[i].sub.step    = 0;
-            g_Game.members[i].pick.vars   = 0;
+            g_Game.members[i].header.mode  = 6;
+            g_Game.members[i].header.step  = 0;
+            g_Game.members[i].sub.sub_step = 0;
+            g_Game.members[i].pick.vars    = 0;
             Battle_SetSlotPending(i);
         }
     }

@@ -8,7 +8,7 @@ typedef struct AreaSprite {
     u8      flags;
     u8      stage;
     u8      count;
-    u8      tick;
+    u8      timer;
     Vec3S32 origin;
     u8      unk_10[4];
     VECTOR  normal;

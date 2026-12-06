@@ -24,7 +24,7 @@ MATCH void BMagic_SteroidsSpikeSpin(void) {
         value3                   = SELF(PartyMember)->timer - 1;
         SELF(PartyMember)->timer = value3;
         if (!(value3 & BYTE_MASK)) {
-            if (SELF(PartyMember)->param.tick == 0) {
+            if (SELF(PartyMember)->param.timer == 0) {
                 SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
             }
             SELF(PartyMember)->vars[1] = 8;

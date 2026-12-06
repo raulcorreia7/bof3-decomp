@@ -40,7 +40,7 @@ MATCH s32 Game_IsScenarioStateEqual(u8** cursor) {
 
     result = **cursor;
     /* FAKE: retail reads g_ScenarioState.state_04 as RecordKey. */
-    if ((*(RecordKey*)&g_ScenarioState.state_04).ubyte != result) {
+    if ((*(RecordKey*)&g_ScenarioState.step).ubyte != result) {
         result = 0;
         return result;
     }
