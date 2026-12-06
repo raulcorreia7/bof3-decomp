@@ -223,7 +223,11 @@ typedef struct FishingSceneCue {
     u16 hook_scene_id; /* the scene Fishing_FishFight selects when the fish bites */
     u8  pad_04[6];
     u8  count;
-    u8  pad_0B[0x19];
+    u8  pad_0B[4];
+    u8  catch_limit; /* the value at which Fishing_CatchScore pays in full */
+    u8  pad_10[2];
+    u16 catch_score; /* the score a catch at the limit pays; Fishing_CatchScore reads it through D_801E2ADA (the member form changes the bytes) */
+    u8  pad_14[0x10];
 } FishingSceneCue;
 
 ASSERT_OFFSET(FishingSceneCue, scene_id, 0x00);
