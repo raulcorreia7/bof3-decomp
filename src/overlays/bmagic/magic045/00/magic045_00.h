@@ -6,9 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EF8DC */
-extern Callback g_BMagicBoneDartShaftHandlers[];
 /* D_801EF8EC */
-extern Callback g_BMagicBoneDartShadowHandlers[];
 
 /* func_800AF3A0 */
 void Battle_StepRangeToward(VECTOR pos, s16 step);
