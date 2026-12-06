@@ -332,9 +332,9 @@ MATCH void Game_BattleScrollToLeader(void) {
         dest  = 0;
         do {
             index++;
-            temp                                                  = ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + src))->x.fixed;
+            temp                                                      = ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + src))->x.fixed;
             ((PartyMember*)((u8*)g_Game.members + dest))->pos.x.fixed = temp;
-            temp                                                  = ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + src))->y.fixed;
+            temp                                                      = ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + src))->y.fixed;
             ((PartyMember*)((u8*)g_Game.members + dest))->pos.y.fixed = temp;
             src += 2 * sizeof(s32);
             dest += BATTLE_PARTY_STRIDE;
@@ -510,8 +510,8 @@ MATCH void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode
             type <<= 3;
             ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + type))->x.fixed = SELF(Actor)->pos.x.fixed;
             ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + type))->y.fixed = SELF(Actor)->pos.y.fixed;
-            SELF(Actor)->scale_flag                                   = 0;
-            SELF(Actor)->direction                                    = s_BattleScrollFacings[g_Battle.scroll_dir];
+            SELF(Actor)->scale_flag                                                = 0;
+            SELF(Actor)->direction                                                 = s_BattleScrollFacings[g_Battle.scroll_dir];
             Script_Request(SELF(Actor)->direction);
             offset += BATTLE_PARTY_STRIDE;
             count += 1;
