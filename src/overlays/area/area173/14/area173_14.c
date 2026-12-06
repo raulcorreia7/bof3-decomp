@@ -372,7 +372,7 @@ MATCH static void Area_MyriaStationPanelDraw(s32 mode, s32 value) {
     long      p;
     long      flag;
 
-    factor        = g_AreaMyriaStationPanelDrawModeHandlers[mode];
+    factor                 = g_AreaMyriaStationPanelDrawModeHandlers[mode];
     g_ScratchPad.unk_34[0] = (((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) - 0x40) + mode * 0xC0 - SELF(Actor)->screen_y * factor;
     g_ScratchPad.unk_34[1] = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) - 0x40;
 

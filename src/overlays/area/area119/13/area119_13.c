@@ -357,8 +357,8 @@ MATCH void Area_HugeSlugDrawRays(s32 level) {
         prim = (POLY_FT4*)g_GfxPrimCursor;
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        setXY4(prim, (u16)g_ScratchPad.unk_34[0] - half, (u16)g_ScratchPad.unk_34[1] - half, (u16)g_ScratchPad.unk_34[0] + half, (u16)g_ScratchPad.unk_34[1] - half, (u16)g_ScratchPad.unk_34[0] - half, (u16)g_ScratchPad.unk_34[1] + half,
-               (u16)g_ScratchPad.unk_34[0] + half, (u16)g_ScratchPad.unk_34[1] + half);
+        setXY4(prim, (u16)g_ScratchPad.unk_34[0] - half, (u16)g_ScratchPad.unk_34[1] - half, (u16)g_ScratchPad.unk_34[0] + half, (u16)g_ScratchPad.unk_34[1] - half, (u16)g_ScratchPad.unk_34[0] - half,
+               (u16)g_ScratchPad.unk_34[1] + half, (u16)g_ScratchPad.unk_34[0] + half, (u16)g_ScratchPad.unk_34[1] + half);
         SetSemiTrans(prim, 1);
         setUV4(prim, 0xE0, 0x30, 0xFF, 0x30, 0xE0, 0x4F, 0xFF, 0x4F);
         prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);

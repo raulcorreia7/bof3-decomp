@@ -126,7 +126,7 @@ MATCH static void Area_DrawRingCone(s32 tint) {
     long      flag;
 
     /* The scratchpad screen pair: the actor's projected x and y at +0x00, the projected rim point at +0x0C. */
-    row           = 0;
+    row                    = 0;
     g_ScratchPad.unk_34[0] = (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
     g_ScratchPad.unk_34[1] = (SELF(PartyMember)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
 
@@ -194,8 +194,8 @@ MATCH static void Area_DrawRingCone(s32 tint) {
             quad = GFX_CURSOR(POLY_GT4);
             SetPolyFT4(((POLY_FT4*)quad));
             SetShadeTex(((POLY_FT4*)quad), 0);
-            setXY4(((POLY_FT4*)quad), (u16)g_ScratchPad.unk_34[6] - size, (u16)g_ScratchPad.unk_34[7] - size, (u16)g_ScratchPad.unk_34[6] + size, (u16)g_ScratchPad.unk_34[7] - size, (u16)g_ScratchPad.unk_34[6] - size, (u16)g_ScratchPad.unk_34[7] + size,
-                   (u16)g_ScratchPad.unk_34[6] + size, (u16)g_ScratchPad.unk_34[7] + size);
+            setXY4(((POLY_FT4*)quad), (u16)g_ScratchPad.unk_34[6] - size, (u16)g_ScratchPad.unk_34[7] - size, (u16)g_ScratchPad.unk_34[6] + size, (u16)g_ScratchPad.unk_34[7] - size,
+                   (u16)g_ScratchPad.unk_34[6] - size, (u16)g_ScratchPad.unk_34[7] + size, (u16)g_ScratchPad.unk_34[6] + size, (u16)g_ScratchPad.unk_34[7] + size);
             SetSemiTrans(((POLY_FT4*)quad), 1);
             setUV4(((POLY_FT4*)quad), 0xE0, 0x30, 0xFF, 0x30, 0xE0, 0x4F, 0xFF, 0x4F);
             ((POLY_FT4*)quad)->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
