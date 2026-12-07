@@ -1,6 +1,9 @@
 /* area125: one source file; the bytes show no boundary inside this image. */
 #include "area125_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(125);
+
 static s32  Area_DesertBattlefieldQuadSpritesRun(void);
 static void Area_DesertBattlefieldQuadSpritesSpawnRandom(u8 count);
 
