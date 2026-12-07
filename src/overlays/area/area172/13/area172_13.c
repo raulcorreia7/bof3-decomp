@@ -1,6 +1,9 @@
 /* area172: one source file; the bytes show no boundary inside this image. */
 #include "area172_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(172);
+
 static void Area_TeepoRedrawSprites(void);
 
 static void Area_TeepoDrawScreenTint(s32 blend_mode);
