@@ -35,6 +35,5 @@ extern Callback g_AreaAngelTowerSkyStepHandlers[];
 /* func_801F393C */
 void Area_AddSpark(void);
 
-void func_801F3C7C(void);
 
 #endif

@@ -357,7 +357,7 @@ MATCH static void Area_AngelTowerSpinStart(void) {
     Area_AngelTowerSpinDrawImage();
 }
 
-MATCH void func_801F3C7C(void) {
+MATCH static void func_801F3C7C(void) {
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 17U) {
         SELF(Actor)->timer       = 0;
