@@ -5,7 +5,7 @@
 /* func_801F2C70 */
 #include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.inc.c"
 
-MATCH s32 func_801F2C9C(void) {
+MATCH void func_801F2C9C(void) {
     g_UIMessageRequest = D_801F3A08[g_UIMessageChoice];
     if (g_UIMessageChoice == 1) {
         Game_SetScriptActive();

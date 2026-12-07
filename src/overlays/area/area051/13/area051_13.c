@@ -1,7 +1,7 @@
 /* area051: one source file; the bytes show no boundary inside this image. */
 #include "area051_13.h"
 
-MATCH s32 func_801F2C04(void) {
+MATCH void func_801F2C04(void) {
     u8 code;
 
     code = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.raw);

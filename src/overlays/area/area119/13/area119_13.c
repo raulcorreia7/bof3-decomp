@@ -10,7 +10,7 @@ static void Area_HugeSlugDrawSlide(void);
 static void Area_HugeSlugDrawColumn(s32 steps);
 
 /* func_801F2C04 */
-MATCH static s32 Area_HugeSlugShakeUpdate(void) {
+MATCH static void Area_HugeSlugShakeUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F45C4 + 0x8, SELF(Actor)->header.mode);
 }
 

@@ -8,7 +8,7 @@ static void func_801F372C(s32 pos0, s32 pos1);
 static s32  Area_IsPuzzleSolved(void);
 
 /* func_801F2C04 */
-MATCH static s32 Area_SpawnActorFromRecord(void) {
+MATCH static void Area_SpawnActorFromRecord(void) {
     s16 slot;
 
     slot = g_ScratchPad.cells.halves[0] = Actor_FindFreeField();

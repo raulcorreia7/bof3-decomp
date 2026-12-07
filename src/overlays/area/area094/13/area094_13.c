@@ -7,7 +7,7 @@ const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(94);
 /* area094's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
-MATCH static s32 Area_AnswerPickMessage(void) {
+MATCH static void Area_AnswerPickMessage(void) {
     g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
 }
 
@@ -143,7 +143,7 @@ MATCH static void Area_RhapalaClearCells(void) {
 }
 
 /* func_801F3118 */
-MATCH static s32 Area_ClaimSlotType1AtMember1(void) {
+MATCH static void Area_ClaimSlotType1AtMember1(void) {
     u8  index;
     s16 y;
     s16 x;

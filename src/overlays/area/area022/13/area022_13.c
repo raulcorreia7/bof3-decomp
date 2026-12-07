@@ -2,7 +2,7 @@
 #include "area022_13.h"
 
 /* func_801F2C04 */
-MATCH static s32 Area_AnswerSelectValue(void) {
+MATCH static void Area_AnswerSelectValue(void) {
     Area_WorldMapSelectAnswerValue(0xFFFFu, 30, 50);
 }
 

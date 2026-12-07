@@ -27,7 +27,7 @@ static void Area_ActorInitSlot(s32 type);
 static void Area_LighthouseDrawPanel(s16 x, s16 y);
 
 /* func_801F2C04 */
-MATCH static s32 Area_LighthouseTraceUpdate(void) {
+MATCH static void Area_LighthouseTraceUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F6250, SELF(Actor)->header.mode);
 }
 

@@ -13,7 +13,7 @@ static void Area_ExpandSpriteStep(void);
 static void Area_DebrisPiecesInit(void);
 static void Area_DebrisShardsInit(void);
 static void func_801F3314(void);
-static s32  Area_DebrisDrawModel(u8 shade);
+static void  Area_DebrisDrawModel(u8 shade);
 static void Area_DebrisPiecesDraw(void);
 static void func_801F362C(void);
 static s32  Area_DebrisShardsDraw(void);
@@ -723,7 +723,7 @@ MATCH static void Area_DebrisPiecesDraw(void) {
 }
 
 /* func_801F3E48 */
-MATCH static s32 Area_DebrisDrawModel(u8 shade) {
+MATCH static void Area_DebrisDrawModel(u8 shade) {
     SVECTOR         verts[4];
     VECTOR          vec;
     MATRIX          matrix;

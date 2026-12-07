@@ -367,7 +367,7 @@ MATCH static void Area_ZombieDragonDiscWaitCue(void) {
 }
 
 /* func_801F3A6C */
-MATCH static s32 Area_ZombieDragonDiscFade(void) {
+MATCH static void Area_ZombieDragonDiscFade(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
         SELF(Actor)->tint.bytes.rgb.r -= 6;
@@ -477,7 +477,7 @@ MATCH static void Area_ExpandQuadRun(void) {
 }
 
 /* func_801F4108 */
-MATCH static s32 Area_AdvanceActorStepOp_801F4108(void) {
+MATCH static void Area_AdvanceActorStepOp_801F4108(void) {
     Actor* actor;
 
     actor = SELF(Actor);
@@ -566,7 +566,7 @@ MATCH static void Area_ClearScriptVar1Pair1(void) {
 }
 
 /* func_801F43DC */
-MATCH static s32 Area_ClearScriptVar1Pair2(void) {
+MATCH static void Area_ClearScriptVar1Pair2(void) {
     u8* state;
 
     state = &g_ScriptVars[1];
@@ -706,7 +706,7 @@ MATCH static void Area_PlaceActor_801F4998(void) {
 }
 
 /* func_801F4A18 */
-MATCH s32 Area_PickScriptByFlags(void) {
+MATCH void Area_PickScriptByFlags(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 30)) {
         g_CurrentActor->unk_77 = 0x12;
     } else if (SYS_TestFlag(g_SceneEventFlags, 31)) {

@@ -688,7 +688,7 @@ void Fishing_ShopDrawLureList(s16 panel_x, s16 panel_y);
 /* func_801D88E0 */
 void Fishing_ShopDrawEquipment(s16 x, s16 y);
 /* func_801D9534 */
-s32  Fishing_DrawWindowFrame(s16 frame_x, u16 frame_y, s16 frame_width, s16 frame_height, u8 frame_mode);
+void  Fishing_DrawWindowFrame(s16 frame_x, u16 frame_y, s16 frame_width, s16 frame_height, u8 frame_mode);
 /* func_801D9B58 */
 void Fishing_EntryRun(void);
 /* func_801D9B9C */

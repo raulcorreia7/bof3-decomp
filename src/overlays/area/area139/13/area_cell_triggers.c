@@ -2,7 +2,7 @@
 #include "area139_13.h"
 
 /* func_801F42F4 */
-MATCH s32 Area_SetFlagForMomoLeader(void) {
+MATCH void Area_SetFlagForMomoLeader(void) {
     u8* work;
 
     work = g_CurrentActor;

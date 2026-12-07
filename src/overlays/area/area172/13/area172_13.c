@@ -16,7 +16,7 @@ static void Area_TeepoFightDrawPanel(s16 x, s16 y);
 static void Area_TeepoDrawShade(s32 x, s32 y);
 
 /* func_801F2C04 */
-MATCH static s32 Area_TeepoFlashUpdate(void) {
+MATCH static void Area_TeepoFlashUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F507C, SELF(Actor)->header.mode);
 }
 

@@ -10,7 +10,7 @@ static void Area_AngelTowerShadePalette(s32 scale);
 static void Area_DrawGradient(s32 colors);
 
 /* func_801F2C04 */
-MATCH static s32 Area_AngelTowerRingUpdate(void) {
+MATCH static void Area_AngelTowerRingUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaAngelTowerRingModeHandlers, SELF(Actor)->header.mode);
     if (SELF(Actor)->header.mode != 0) {
         Area_AngelTowerRingDraw();
@@ -30,7 +30,7 @@ MATCH static void Area_AngelTowerRingStart(void) {
 }
 
 /* func_801F2C9C */
-MATCH static s32 Area_AngelTowerRingGrow(void) {
+MATCH static void Area_AngelTowerRingGrow(void) {
     u16 remaining;
 
     remaining                   = SELF(Actor)->script_section - 1;
@@ -676,7 +676,7 @@ MATCH static void Area_AngelTowerSkyUpdate(void) {
 }
 
 /* func_801F4A18 */
-MATCH static s32 Area_AngelTowerSkyStart(void) {
+MATCH static void Area_AngelTowerSkyStart(void) {
     s32    x_offset = TO_COORD(35) + COORD_HALF;
     s32    y_offset = TO_COORD(27) + COORD_HALF;
     Actor* work     = SELF(Actor);
