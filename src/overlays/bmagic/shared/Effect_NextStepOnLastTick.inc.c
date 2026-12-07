@@ -4,7 +4,7 @@ MATCH void Effect_NextStepOnLastTick(void) {
     PartyMember* active;
     PartyMember* work;
 
-    active = BATTLE_ACTIVE_WORK;
+    active = g_BattleEffectBattler;
     if (active->param.timer == 1) {
         work              = SELF(PartyMember);
         work->header.step = work->header.step + 1;

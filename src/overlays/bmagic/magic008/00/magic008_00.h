@@ -99,11 +99,11 @@ extern BattleEffectTargetColumn D_801EC3A4[];
     }
 
 /* Release the active battler and advance the effect mode once the effect target's byte 0x0B is 0xFF. */
-#define MAGIC008_RELEASE_ACTIVE_AT_END()                                     \
-    if (SELF(PartyMember)->param.timer == 0xFF) {                            \
-        BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY; \
-        Battle_SelectActiveBattlerScript(4, 0);                              \
-        SELF(PartyMember)->header.mode += 1;                                 \
+#define MAGIC008_RELEASE_ACTIVE_AT_END()                                        \
+    if (SELF(PartyMember)->param.timer == 0xFF) {                               \
+        g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY; \
+        Battle_SelectActiveBattlerScript(4, 0);                                 \
+        SELF(PartyMember)->header.mode += 1;                                    \
     }
 
 #endif

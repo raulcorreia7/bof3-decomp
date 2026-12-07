@@ -816,8 +816,6 @@ ASSERT_SIZE(BattleRange, 0x40);
  * sets when no enemy is left. */
 #define BATTLE_IS_VICTORY()           (g_Battle.outcome.result & BATTLE_RESULT_VICTORY)
 
-#define BATTLE_ACTIVE_WORK            ((PartyMember*)g_BattleEffectBattler)
-
 /* A hit's target answers with a reprisal when its reprisal roll passes
  * (Character.stats.reprisal_chance, or the enemy's event_flags bit 2): the hit's
  * ending step sets REPRISAL_PENDING, the turn's closing step hands the action

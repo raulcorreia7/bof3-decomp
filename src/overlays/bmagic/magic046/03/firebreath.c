@@ -116,9 +116,9 @@ MATCH static void BMagic_FirebreathBreathSpawnMotes(void) {
 
 /* func_801EF250 */
 MATCH static void BMagic_FirebreathBreathEnemyStart(void) {
-    g_Self                          = g_BattleEffectBattler;
-    BATTLE_ACTIVE_WORK->param.timer = 0;
-    SELF(PartyMember)->arg.count    = 0;
+    g_Self                             = g_BattleEffectBattler;
+    g_BattleEffectBattler->param.timer = 0;
+    SELF(PartyMember)->arg.count       = 0;
     Script_Select(2U);
     SELF(PartyMember)->header.mode = 1;
     SELF(PartyMember)->header.step = 1;
@@ -275,7 +275,7 @@ MATCH static void BMagic_FirebreathBreathMoteSetMatrix(void) {
     rot.vz = 0;
     rot.vy = 0;
     rot.vx = 0;
-    BMAGIC_PROJECT_ACTOR_MATRIX(BATTLE_ACTIVE_WORK);
+    BMAGIC_PROJECT_ACTOR_MATRIX(g_BattleEffectBattler);
 }
 
 /* func_801EFC48 */

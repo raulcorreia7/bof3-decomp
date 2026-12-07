@@ -626,7 +626,7 @@ MATCH void BMagic_WeretigerDimWaitOwner(void) {
     PartyMember* active;
     PartyMember* work;
 
-    active = BATTLE_ACTIVE_WORK;
+    active = g_BattleEffectBattler;
     if (active->header.step == 10) {
         work              = SELF(PartyMember);
         work->header.step = work->header.step + 1;

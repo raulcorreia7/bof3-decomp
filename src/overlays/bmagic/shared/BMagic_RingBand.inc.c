@@ -19,7 +19,7 @@ MATCH static void BMagic_RingBandWait(void) {
     delay                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = delay;
     if (delay == 0) {
-        src                            = BATTLE_ACTIVE_WORK;
+        src                            = g_BattleEffectBattler;
         work                           = SELF(PartyMember);
         work->pos.x                    = src->pos.x;
         work->pos.y                    = src->pos.y;
@@ -70,7 +70,7 @@ MATCH static void func_801EF1B8(void) {
     timer                    = SELF(PartyMember)->timer + 1;
     SELF(PartyMember)->timer = timer;
     if ((timer & BYTE_MASK) == 0x10) {
-        BATTLE_ACTIVE_WORK->param.timer = 0xFF;
+        g_BattleEffectBattler->param.timer = 0xFF;
         Effect_Reset();
     }
 }

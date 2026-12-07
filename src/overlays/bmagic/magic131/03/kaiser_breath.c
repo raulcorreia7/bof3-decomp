@@ -512,7 +512,7 @@ MATCH static void BMagic_KaiserBreathUpdateFlash(void) {
 
 /* func_801F01F8 */
 MATCH static void BMagic_KaiserBreathFlashHold(void) {
-    if ((BATTLE_ACTIVE_WORK->arg.count == 0) && (EMI_IsReady() != 0)) {
+    if ((g_BattleEffectBattler->arg.count == 0) && (EMI_IsReady() != 0)) {
         SELF(PartyMember)->timer = 8;
         SELF(PartyMember)->header.step += 1;
     }
@@ -576,7 +576,7 @@ MATCH static void BMagic_KaiserBreathRingsEnd(void) {
     count        = work->unk_5D - 4;
     work->unk_5D = count;
     if (count == 0) {
-        active = BATTLE_ACTIVE_WORK;
+        active = g_BattleEffectBattler;
         active->param.timer--;
         Effect_Reset();
     }

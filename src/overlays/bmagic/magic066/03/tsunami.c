@@ -71,7 +71,7 @@ static void BMagic_TsunamiWaveDraw(void);
 /* func_801EEF00 */
 MATCH static void BMagic_TsunamiWaveUpdate(void) {
     SYS_DISPATCH_BYTE(s_BMagicTsunamiWaveStepHandlers, SELF(PartyMember)->header.step);
-    if (BATTLE_ACTIVE_WORK->param.timer != 0xFF) {
+    if (g_BattleEffectBattler->param.timer != 0xFF) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_TsunamiWaveDraw);
     }
 }

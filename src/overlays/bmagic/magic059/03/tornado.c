@@ -352,7 +352,7 @@ MATCH static void func_801F012C(void) {
     count       = work->timer - 1;
     work->timer = count;
     if (count == 0) {
-        BATTLE_ACTIVE_WORK->param.timer--;
+        g_BattleEffectBattler->param.timer--;
         Actor_Clear();
     }
 }

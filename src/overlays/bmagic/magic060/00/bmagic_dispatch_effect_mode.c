@@ -104,7 +104,7 @@ MATCH static void BMagic_IdentifyEffectEnd(void) {
 
     SELF(PartyMember)->arg.count = SELF(PartyMember)->arg.count - 2;
     if (SELF(PartyMember)->arg.count == 0) {
-        active              = BATTLE_ACTIVE_WORK;
+        active              = g_BattleEffectBattler;
         active->param.timer = active->param.timer - 1;
         Effect_Reset();
     }

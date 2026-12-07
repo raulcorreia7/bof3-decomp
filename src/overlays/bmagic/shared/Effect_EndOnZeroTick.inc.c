@@ -3,7 +3,7 @@
 MATCH static void Effect_EndOnZeroTick(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         Battle_MarkDamaged(SELF(PartyMember)->pick.vars);
-        BATTLE_ACTIVE_WORK->param.timer -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }

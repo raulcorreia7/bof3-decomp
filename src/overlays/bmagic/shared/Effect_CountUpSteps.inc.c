@@ -38,7 +38,7 @@ MATCH static void Effect_CountUpAndEndAt136(void) {
     counter                      = SELF(PartyMember)->arg.count + 1;
     SELF(PartyMember)->arg.count = counter;
     if ((counter & BYTE_MASK) == 0x88) {
-        BATTLE_ACTIVE_WORK->param.timer = 0xFF;
+        g_BattleEffectBattler->param.timer = 0xFF;
         Effect_Reset();
     }
 }

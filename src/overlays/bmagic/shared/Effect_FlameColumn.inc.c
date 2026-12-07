@@ -4,7 +4,7 @@ MATCH void Effect_CountUpAndMarkBattler(void) {
     SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->timer += 1;
     if (SELF(PartyMember)->arg.count == 0x19) {
-        BATTLE_ACTIVE_WORK->param.timer |= 0x80;
+        g_BattleEffectBattler->param.timer |= 0x80;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -17,7 +17,7 @@ MATCH void Effect_CountDownByTwoEndAtOne(void) {
         SELF(PartyMember)->timer += 1;
     }
     if (SELF(PartyMember)->arg.count == 1) {
-        BATTLE_ACTIVE_WORK->param.timer -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;

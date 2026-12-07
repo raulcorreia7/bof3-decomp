@@ -131,7 +131,7 @@ MATCH static void func_801EF138(void) {
     count           = work->arg.count - 1;
     work->arg.count = count;
     if (count == 0) {
-        BATTLE_ACTIVE_WORK->param.timer--;
+        g_BattleEffectBattler->param.timer--;
         Effect_Reset();
     }
 }

@@ -181,16 +181,16 @@ MATCH static void Battle_CopyBattlerGhost(void) {
     work->scale.x = g_BattleEffectBattler->scale.x;
     work->scale.y = g_BattleEffectBattler->scale.y;
     work->unk_58  = g_BattleEffectBattler->unk_58;
-    work->unk_5A  = BATTLE_ACTIVE_WORK->unk_5A;
+    work->unk_5A  = g_BattleEffectBattler->unk_5A;
     work->unk_4B  = g_BattleEffectBattler->unk_4B;
 
     SELF(PartyMember)->unk_4A = g_BattleEffectBattler->unk_4A;
     SELF(PartyMember)->unk_49 = g_BattleEffectBattler->unk_49;
 
     work         = SELF(PartyMember);
-    work->unk_4C = BATTLE_ACTIVE_WORK->unk_4C;
-    work->unk_50 = BATTLE_ACTIVE_WORK->unk_50;
-    work->unk_54 = BATTLE_ACTIVE_WORK->unk_54;
+    work->unk_4C = g_BattleEffectBattler->unk_4C;
+    work->unk_50 = g_BattleEffectBattler->unk_50;
+    work->unk_54 = g_BattleEffectBattler->unk_54;
     work->unk_27 = g_BattleEffectBattler->unk_27;
 
     SELF(PartyMember)->unk_28 = g_BattleEffectBattler->unk_28;

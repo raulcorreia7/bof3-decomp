@@ -93,7 +93,7 @@ MATCH static void BMagic_KyrieOrbPlace(void) {
     PartyMember* member;
     FAKE_STACK_PADS(u8, 8);
 
-    src                          = BATTLE_ACTIVE_WORK;
+    src                          = g_BattleEffectBattler;
     member                       = SELF(PartyMember);
     member->pos.x.fixed          = src->pos.x.fixed;
     member->pos.y.fixed          = src->pos.y.fixed;
@@ -231,9 +231,9 @@ MATCH static void BMagic_KyrieMoteStart(void) {
     cell                                = &g_ScratchPad.cells.halves[1];
     *cell                               = ((u32)(rsin(SELF(PartyMember)->arg.count << 6) * 3) >> 4);
     g_ScratchPad.cells.halves[0]        = (SELF(PartyMember)->arg.count << 6) + 0x40;
-    SELF(PartyMember)->pos.x.fixed      = BATTLE_ACTIVE_WORK->pos.x.fixed + ((rsin(SELF(PartyMember)->vars[1]) * g_ScratchPad.cells.halves[0]) >> 3);
-    SELF(PartyMember)->pos.y.fixed      = BATTLE_ACTIVE_WORK->pos.y.fixed + ((rcos(SELF(PartyMember)->vars[1]) * g_ScratchPad.cells.halves[0]) >> 3);
-    COORD_INT(SELF(PartyMember)->pos.z) = (COORD_INT(BATTLE_ACTIVE_WORK->pos.z) + *cell) - 0x20;
+    SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + ((rsin(SELF(PartyMember)->vars[1]) * g_ScratchPad.cells.halves[0]) >> 3);
+    SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + ((rcos(SELF(PartyMember)->vars[1]) * g_ScratchPad.cells.halves[0]) >> 3);
+    COORD_INT(SELF(PartyMember)->pos.z) = (COORD_INT(g_BattleEffectBattler->pos.z) + *cell) - 0x20;
     height                              = TO_COORD(Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed));
     member                              = SELF(PartyMember);
     member->unk_25                      = 0x1D;

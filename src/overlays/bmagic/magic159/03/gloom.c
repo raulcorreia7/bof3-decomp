@@ -112,7 +112,7 @@ MATCH static void BMagic_GloomFlareEnd(void) {
     count       = work->timer - 2;
     work->timer = count;
     if (count == 0) {
-        active = BATTLE_ACTIVE_WORK;
+        active = g_BattleEffectBattler;
         active->param.timer--;
         Effect_Reset();
     }

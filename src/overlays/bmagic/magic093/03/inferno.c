@@ -139,7 +139,7 @@ MATCH static void BMagic_InfernoScorchHit(void) {
 
 /* func_801EF3A4 */
 MATCH static void BMagic_InfernoScorchEnd(void) {
-    BATTLE_ACTIVE_WORK->arg.count--;
+    g_BattleEffectBattler->arg.count--;
     Effect_Reset();
 }
 
@@ -206,7 +206,7 @@ MATCH static void BMagic_InfernoFlameColumnHold(void) {
     PartyMember* active;
     PartyMember* work;
 
-    active = BATTLE_ACTIVE_WORK;
+    active = g_BattleEffectBattler;
     if (active->param.timer == 8) {
         work              = SELF(PartyMember);
         work->header.step = work->header.step + 1;
