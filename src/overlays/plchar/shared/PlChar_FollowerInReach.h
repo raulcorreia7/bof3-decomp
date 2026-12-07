@@ -1,6 +1,7 @@
 #ifndef PLCHAR_FOLLOWER_IN_REACH_H
 #define PLCHAR_FOLLOWER_IN_REACH_H
 
+#include "game/state.h"
 /* func_801CEA10 (plp247, plp278, plp27a), func_801CF738 (plp025), func_801CFB0C (plp012) */
 MATCH static s32 PlChar_FollowerInReach(u8 index) {
     s32 i;

@@ -789,8 +789,8 @@ MATCH static void func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index) {
 }
 
 MATCH void func_801C0A68(void) {
-    if (g_Game.unk_3CE[2] != 0) {
-        D_801CD49C[g_Game.unk_3CE[3]]();
+    if (g_Game.gather.active != 0) {
+        D_801CD49C[g_Game.gather.mode]();
     }
 }
 
@@ -845,7 +845,7 @@ MATCH void func_801C0CDC(void) {
     u8  state;
     s32 mode;
 
-    state = g_Game.members[g_Game.unk_3CE[4]].facing;
+    state = g_Game.members[g_Game.gather.member_index].facing;
     if (state == 5 || state == 3) {
         mode = 2;
     } else {
@@ -932,9 +932,9 @@ MATCH static s32 func_801C0F9C(u8 source_row) {
     s32 i;
     s32 prev;
 
-    if (g_Game.unk_3CE[4] != 0) {
-        if (((g_Game.flags >> g_Game.unk_3CE[4]) & 0x1) == 0) {
-            prev = g_Game.unk_3CE[4] - 1;
+    if (g_Game.gather.member_index != 0) {
+        if (((g_Game.flags >> g_Game.gather.member_index) & 0x1) == 0) {
+            prev = g_Game.gather.member_index - 1;
             if (((g_Game.flags >> prev) & 0x1) != 0) {
                 goto select_slot;
             }
@@ -944,11 +944,11 @@ MATCH static s32 func_801C0F9C(u8 source_row) {
         }
     }
 check_prev:
-    if (((g_Game.flags >> (g_Game.unk_3CE[4] - 0x1)) & 1) == 0) {
+    if (((g_Game.flags >> (g_Game.gather.member_index - 0x1)) & 1) == 0) {
         goto reload_slot;
     }
 select_slot:
-    i = g_Game.unk_3CE[4];
+    i = g_Game.gather.member_index;
     if (i != 2) {
         goto scan_slot;
     }
@@ -956,7 +956,7 @@ select_slot:
         return 0;
     }
 reload_slot:
-    i = g_Game.unk_3CE[4];
+    i = g_Game.gather.member_index;
 scan_slot:
     if (i != 0) {
         if (((g_Game.flags >> i) & 0x1) == 0) {
@@ -969,10 +969,10 @@ scan_slot:
             }
         }
     clear_bit:
-        g_AreaWalkFlags &= ~BIT(g_Game.unk_3CE[4]);
+        g_AreaWalkFlags &= ~BIT(g_Game.gather.member_index);
     }
     {
-        u8* cursor = &g_Game.unk_3CE[4];
+        u8* cursor = &g_Game.gather.member_index;
 
         if (((g_Game.flags >> *cursor) & 0x1) == 0) {
             g_Game.members[*cursor].header.flags &= ~ACTOR_FLAG_HIDDEN;
@@ -986,7 +986,7 @@ scan_slot:
         if (*cursor != g_Game.party_size) {
             return 1;
         }
-        g_Game.unk_3CE[2] = 0;
+        g_Game.gather.active = 0;
         g_Game.walk_flags &= ~AREA_WALK_ACCEPT_LOCK;
         return 2;
     }
