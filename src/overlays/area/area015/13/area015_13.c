@@ -32,19 +32,21 @@ MATCH static void Area_EnableAllDrawFlags(void) {
 /* func_801F2D78 */
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
-MATCH static void func_801F2DBC(void) {
+/* func_801F2DBC */
+MATCH static void Area_GuardLookStart(void) {
     s32 index;
 
     index                = (g_FrameCount & 0x2) >> 1;
     SELF(Actor)->counter = RANDOM_MASK(7);
     index                = index * 2;
-    Script_Request(D_801F40F8[index]);
-    SELF(Actor)->mirror  = D_801F40F9[index];
+    Script_Request(g_AreaGuardLookAnims[index]);
+    SELF(Actor)->mirror  = g_AreaGuardLookMirrors[index];
     SELF(Actor)->vars[1] = 1;
     g_ScriptState->cursor -= 2;
 }
 
-MATCH static void func_801F2E60(void) {
+/* func_801F2E60 */
+MATCH static void Area_GuardLookWait(void) {
     if (SELF(Actor)->counter-- == 0) {
         SELF(Actor)->vars[1] = 0;
     }
@@ -58,17 +60,18 @@ MATCH static void func_801F2E60(void) {
 
 /* func_801F2EE8 */
 MATCH static void Area_UpdateSubStep_801F2EE8(void) {
-    SYS_DISPATCH_BYTE(D_801F40FC, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE(g_AreaPatrolStepHandlers, SELF(Actor)->vars[1]);
 }
 
-MATCH static void func_801F2F2C(void) {
+/* func_801F2F2C */
+MATCH static void Area_PatrolLookStart(void) {
     s32 index;
 
     index                = (g_FrameCount & 0x2) >> 1;
     SELF(Actor)->counter = RANDOM_MASK(7);
     index                = index * 2;
-    Script_Request(D_801F40F8[index + 12]);
-    SELF(Actor)->mirror  = D_801F40F9[index + 12];
+    Script_Request(g_AreaGuardLookAnims[index + 12]);
+    SELF(Actor)->mirror  = g_AreaGuardLookMirrors[index + 12];
     SELF(Actor)->vars[1] = 1;
     g_ScriptState->cursor -= 2;
 }
@@ -348,6 +351,11 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        Area_SetEncounterRatesByFlag};
 
-u8 D_801F40F0[16] = {188, 45, 31, 128, 96, 46, 31, 128, 1, 1, 0, 1, 44, 47, 31, 128};
-
-u8 D_801F4100[8] = {96, 46, 31, 128, 1, 1, 0, 1};
+/* D_801F40F0 */
+Callback g_AreaSubStepHandlers[2]    = {Area_GuardLookStart, Area_GuardLookWait};
+/* D_801F40F8 */
+u8       g_AreaGuardLookAnims[4]     = {1, 1, 0, 1};
+/* D_801F40FC */
+Callback g_AreaPatrolStepHandlers[2] = {Area_PatrolLookStart, Area_GuardLookWait};
+/* D_801F4104 */
+u8       g_AreaPatrolLookAnims[4]    = {1, 1, 0, 1};

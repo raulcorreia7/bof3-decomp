@@ -8,11 +8,16 @@
 
 #include "overlays/area/worlds/world00.h"
 
-extern char D_801F2C04[];
+/* D_801F2C04 */
+extern char g_AreaPriceFormat[];
 
-void Area_AnswerPayZenny(void);
+/* func_801F2C08 */
 void Area_DoNothing(void);
+/* func_801F2C10 */
+void Area_AnswerPayZenny(void);
+/* func_801F2C6C */
 void UI_MessageAnswerSetFromAnswerMessages(void);
-void func_801F2C98(void);
+/* func_801F2C98 */
+void Area_AnswerSellHerb(void);
 
 #endif

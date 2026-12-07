@@ -1,14 +1,15 @@
 ["emi/world00/area008/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaScoreFormat = { addr = 0x801F2C14, source = "Decimal format string for the woodchopping trial score." }
 Area_UpdateMode_801F2C18 = { addr = 0x801F2C18, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_TrialStart = { addr = 0x801F2C5C, type = "func", source = "timer 0, mode 1" }
 Area_TrialBegin = { addr = 0x801F2C88, type = "func", source = "poses record 1 for the trial" }
-Area_TrialWaitPose4 = { addr = 0x801F2D24, type = "func", source = "waits for pose 4" }
+Area_TrialWaitReady = { addr = 0x801F2D24, type = "func", source = "Waits for the woodchopper's ready pose before starting the cue countdown." }
 Area_TrialCountdown = { addr = 0x801F2E1C, type = "func", source = "counts the cue down" }
 Area_DrawSelectMode = { addr = 0x801F2F24, type = "func", source = "calls Area_FieldSelectDrawMode" }
 Area_TrialCooldown = { addr = 0x801F2F78, type = "func", source = "cooldown after a strike" }
 Area_TrialHit = { addr = 0x801F3010, type = "func", source = "records the hit and plays the SE" }
-Area_TrialWaitPose8 = { addr = 0x801F30B8, type = "func", source = "waits for pose 8" }
+Area_TrialWaitSwing = { addr = 0x801F30B8, type = "func", source = "Waits for the woodchopper's follow-through pose before cooling down." }
 Area_DrawSelectMode_801F317C = { addr = 0x801F317C, type = "func", source = "calls Area_FieldSelectDrawMode" }
 Area_TrialEnd = { addr = 0x801F31D0, type = "func", source = "returns record 1 to its animation" }
 Area_RunMode = { addr = 0x801F3244, type = "func", source = "body runs the table the task mode or step selects" }
@@ -16,17 +17,21 @@ Area_TargetStart = { addr = 0x801F3288, type = "func", source = "timer 0, mode 1
 Area_TargetArm = { addr = 0x801F32AC, type = "func", source = "arms the target object" }
 Area_TargetCue = { addr = 0x801F3344, type = "func", source = "cues the target" }
 Area_TargetStrike = { addr = 0x801F33F0, type = "func", source = "strike scoring" }
-Area_TargetWaitPose2 = { addr = 0x801F34FC, type = "func", source = "waits for pose 2" }
+Area_TargetWaitMiss = { addr = 0x801F34FC, type = "func", source = "Waits for the missed-log pose before rearming the target." }
 Area_TargetRearm = { addr = 0x801F357C, type = "func", source = "activates the actor again" }
 Area_DoNothing = { addr = 0x801F3654, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_TargetWaitPose8 = { addr = 0x801F365C, type = "func", source = "waits for pose 8" }
+Area_TargetWaitSplit = { addr = 0x801F365C, type = "func", source = "Waits for the split-log pose after a successful strike." }
+Area_TargetResetSplit = { addr = 0x801F36DC, type = "func", source = "Hides and rearms the target log after a successful split." }
 Area_DoNothing_801F37B4 = { addr = 0x801F37B4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_TargetRecoil = { addr = 0x801F37BC, type = "func", source = "recoil pose" }
+Area_TargetWaitRecoil = { addr = 0x801F385C, type = "func", source = "Waits for the recoil animation pose before resetting the target." }
+Area_TargetResetRecoil = { addr = 0x801F38DC, type = "func", source = "Hides and rearms the target log after a recoil." }
 Area_DoNothing_801F39B4 = { addr = 0x801F39B4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_TargetEnd = { addr = 0x801F39BC, type = "func", source = "hides the target object" }
 Area_UpdateMode2 = { addr = 0x801F3A64, type = "func", source = "body runs the table the task mode or step selects" }
 Area_TimerStart = { addr = 0x801F3AA8, type = "func", source = "timer 0:30" }
 Area_TimerTick = { addr = 0x801F3AE8, type = "func", source = "draws and counts the timer down" }
+Area_TimerEnd = { addr = 0x801F3BB4, type = "func", source = "Concludes the woodchopping timer, sets pass/done bits and stops BGM." }
 Area_TimerDrawTime = { addr = 0x801F3C2C, type = "func", source = "draws the time box" }
 Area_TimerDrawCount = { addr = 0x801F3D18, type = "func", source = "draws the count box" }
 Menu_DrawHeaderBar = { addr = 0x801F3D88, type = "func", source = "Draws the header bar window from x, y, width and height with window_style (the callers pass the master menu frame rect and D_80144952)." }
@@ -34,14 +39,19 @@ Area_AnswerPickMessageScript = { addr = 0x801F42D4, type = "func", source = "cho
 Area_SetCellCodes = { addr = 0x801F4334, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_ShowMasterTestFailed = { addr = 0x801F437C, type = "func", source = "Shows the failed-test message with the score." }
 Area_ShowMasterTestPassed = { addr = 0x801F43C8, type = "func", source = "Shows the passed-test message with the score and plays the pass music." }
-Area_AddCameraOffsetX20 = { addr = 0x801F450C, type = "func", source = "Adds 0x14 to g_AreaCameraOffsetX, the X shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
-Area_SubCameraOffsetX20 = { addr = 0x801F4534, type = "func", source = "Subtracts 0x14 from g_AreaCameraOffsetX, the X shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
+Area_SpawnTrialTarget = { addr = 0x801F4424, type = "func", source = "Spawns the linked woodchopping target log actor." }
+Area_PanCameraRight = { addr = 0x801F450C, type = "func", source = "Shifts the area camera X offset right by 20 and refreshes the camera." }
+Area_PanCameraLeft = { addr = 0x801F4534, type = "func", source = "Shifts the area camera X offset left by 20 and refreshes the camera." }
 Area_ResetCameraOffsetX = { addr = 0x801F455C, type = "func", source = "Zeroes g_AreaCameraOffsetX, the X shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_AddCameraOffsetY20 = { addr = 0x801F4578, type = "func", source = "Adds 0x14 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_SubCameraOffsetY20 = { addr = 0x801F45A0, type = "func", source = "Subtracts 0x14 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetY = { addr = 0x801F45C8, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
-Area_Actor6StepRight = { addr = 0x801F45E4, type = "func", source = "actor 6 x + 0x800" }
-Area_Actor6StepLeft = { addr = 0x801F4600, type = "func", source = "actor 6 x - 0x800" }
+Area_StepChopperRight = { addr = 0x801F45E4, type = "func", source = "Nudges the woodchopper actor right by half a cell." }
+Area_StepChopperLeft = { addr = 0x801F4600, type = "func", source = "Nudges the woodchopper actor left by half a cell." }
 Area_ClearCellCodes = { addr = 0x801F461C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+g_AreaCueDelays = { addr = 0x801F4674, source = "Random frame delays before cueing the next woodchopping log." }
+g_AreaCooldownDelays = { addr = 0x801F4680, source = "Random cooldown frame delays between woodchopping swings." }
+g_AreaTargetModeHandlers = { addr = 0x801F46B0, source = "Mode handlers for the woodchopping target log actor." }
 g_AreaMode2ModeHandlers = { addr = 0x801F46EC, source = "table Area_UpdateMode2 dispatches by header.mode" }
 g_AreaAnswerScriptMessages = { addr = 0x801F53F0, source = "message id chosen by state in Area_AnswerPickMessageScript" }
+g_AreaTrialDelay = { addr = 0x801F53F4, source = "Current frame delay countdown for the woodchopping trial." }

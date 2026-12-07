@@ -10,7 +10,8 @@ MATCH static void Area_SetScriptActorSlot(void) {
     g_ScriptVars[3] = g_CurrentActor - g_Actors;
 }
 
-MATCH static void func_801F2CD4(void) {
+/* func_801F2CD4 */
+MATCH static void Area_SpawnMineSpark(void) {
     u8 actor_slot;
 
     if (g_ScriptVars[2] < 7) {
@@ -228,7 +229,7 @@ AreaDefRow g_AreaDefRows[5] = {
 
 u8 g_AreaRoutePoints[36] = {0, 0, 176, 255, 208, 255, 0, 0, 0, 0, 64, 255, 0, 0, 96, 1, 160, 254, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 192, 255, 0, 0, 112, 0, 64, 255};
 
-Callback g_AreaSteps[4] = {UI_MessageClear, UI_MessageClearRequest, Area_SetScriptActorSlot, func_801F2CD4};
+Callback g_AreaSteps[4] = {UI_MessageClear, UI_MessageClearRequest, Area_SetScriptActorSlot, Area_SpawnMineSpark};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

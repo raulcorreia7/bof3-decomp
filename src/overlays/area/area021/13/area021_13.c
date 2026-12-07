@@ -29,7 +29,8 @@ MATCH void Area_AnswerPayZenny(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.inc.c"
 
-MATCH void func_801F2C98(void) {
+/* func_801F2C98 */
+MATCH void Area_AnswerSellHerb(void) {
     u16 value;
     s32 amount;
     u8  count;
@@ -37,7 +38,7 @@ MATCH void func_801F2C98(void) {
     if (g_UIMessageChoice == 0) {
         if (Item_Count(ITEM_CATEGORY_ITEM, ITEM_HEALING_HERB, 0) != 0) {
             amount = (g_ScriptVars[3] != 0) ? (g_ScriptVars[3] * 10 + 10) : 10;
-            sprintf(g_TextVariables[1], D_801F2C04, amount);
+            sprintf(g_TextVariables[1], g_AreaPriceFormat, amount);
             g_UIMessageState.request = MSG_AREA021_SOLD_HERB_THANKS;
             Party_AddZenny(amount, 0);
             Item_Remove(ITEM_CATEGORY_ITEM, ITEM_HEALING_HERB, 1, 0);

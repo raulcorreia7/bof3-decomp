@@ -34,7 +34,8 @@ MATCH static void Area_SkipScriptUnlessNina(void) {
     }
 }
 
-MATCH static void func_801F2CEC(void) {
+/* func_801F2CEC */
+MATCH static void Area_WalkToGateX(void) {
     Actor* work = SELF(Actor);
     s32    diff = TO_COORD(28) + COORD_HALF - work->pos.x.fixed;
 
@@ -45,7 +46,8 @@ MATCH static void func_801F2CEC(void) {
     }
 }
 
-MATCH static void func_801F2D88(void) {
+/* func_801F2D88 */
+MATCH static void Area_WalkToExitY(void) {
     Actor* work = SELF(Actor);
 
     work->direction      = FACING_UP;
@@ -274,7 +276,7 @@ u8 g_AreaDefTarget0[1440] = {
 
 AreaDefRow g_AreaDefRows[1] = {{{36, 2, 2, 0}, g_AreaDefTarget0}};
 
-Callback g_AreaSteps[6] = {Area_AnswerPickMessageScript, Area_ClearCellCodes, Area_SkipScriptUnlessNina, func_801F2CEC, func_801F2D88, Area_RotateActorDirection};
+Callback g_AreaSteps[6] = {Area_AnswerPickMessageScript, Area_ClearCellCodes, Area_SkipScriptUnlessNina, Area_WalkToGateX, Area_WalkToExitY, Area_RotateActorDirection};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -297,4 +299,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[1],
                        NULL};
 
-u8 D_801F4344[4] = {19, 0, 20, 0};
+/* D_801F4344 */
+u16 g_AreaAnswerMessages[2] = {19, 20};

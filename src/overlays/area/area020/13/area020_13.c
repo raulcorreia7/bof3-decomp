@@ -22,5 +22,6 @@ u8* g_AreaScripts[1]       = {g_AreaScript0};
 AreaSpawnCell g_AreaSpawnPositions[8] = {{0x15, 0x10}, {0x23, 0x13}, {0x1F, 0x20}, {0x0C, 0x25}, {0x1F, 0x1B}, {0x15, 0x16}, {0x25, 0x0B}, {0x23, 0x23}};
 /* D_801F2DD0 */
 u8            g_AreaSpawnWeights[8]   = {0x10, 0x0C, 0x0C, 0x08, 0x08, 0x04, 0x02, 0x02};
-AreaLoad      D_801F2DD8              = {
+/* D_801F2DD8 */
+AreaLoad      g_AreaLoad              = {
     g_AreaSetupStream, NULL, (u8*)g_AreaSpawnPositions, NULL, (u8*)g_AreaScripts, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 0, 0x06, 0, NULL, NULL, NULL, Area_BattlefieldSpawnWeightedActor};

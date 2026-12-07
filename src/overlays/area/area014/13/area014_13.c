@@ -1,9 +1,8 @@
 /* area014: one source file; the bytes show no boundary inside this image. */
 #include "area014_13.h"
 
-/* Area_SelectionFromMessageChoice */
 /* func_801F2C04 */
-MATCH static void Area_StartScrollRoute0(void) {
+MATCH static void Area_StartCameraPan(void) {
     Area_ScrollStartRoute(0);
 }
 
@@ -68,7 +67,7 @@ u8 g_AreaCameraScript0[12] = {13, 12, 0, 31, 0, 131, 160, 25, 239, 0, 0, 0};
 
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
-Callback g_AreaAreaScripts[1] = {Area_StartScrollRoute0};
+Callback g_AreaAreaScripts[1] = {Area_StartCameraPan};
 
 u8 g_AreaDefTarget0[1640] = {
     3, 0, 144, 0,   80,  0,   0,   0,   144, 0,   0,   0,   0,   0,   144, 0,   80,  0,   176, 255, 144, 0,   0,   0,   176, 255, 0,   240, 19,  0,   0,   0,   95,  194, 75,  194, 95,  174, 75,  174,

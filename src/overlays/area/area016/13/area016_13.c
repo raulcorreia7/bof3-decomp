@@ -31,14 +31,14 @@ MATCH void Fishing_ShowLocation(void) {
             pos = &COORD_INT(g_Game.members[0].pos.x);
             if ((Area_CellGetCode(pos[0], COORD_INT(g_Game.members[0].pos.y)) & BYTE_MASK) == 0xA1) {
                 for (index = 0; index < 9; index++) {
-                    if (g_GameArea.request_area_id == D_801F4FC4[index][0]) {
+                    if (g_GameArea.request_area_id == g_AreaRegionMessages[index][0]) {
                         break;
                     }
                 }
-                UI_MessageStartArea((s16)D_801F4FC4[index][g_ScenarioState.scenario_id]);
+                UI_MessageStartArea((s16)g_AreaRegionMessages[index][g_ScenarioState.scenario_id]);
             } else {
                 at    = pos;
-                point = D_801F4DA0;
+                point = g_AreaMapPoints;
                 for (;;) {
                     s16 x = at[0];
 
@@ -48,20 +48,20 @@ MATCH void Fishing_ShowLocation(void) {
                     point++;
                 }
                 for (offset = 0, index = 0; index < 3; index++, offset += 5) {
-                    if (point->type == D_801F50E4[offset]) {
+                    if (point->type == g_AreaFishingSpots[offset]) {
                         break;
                     }
                 }
                 count = 1;
                 slot  = 0;
                 dest  = (u8*)g_TextVariables;
-                from  = D_801F50E5 + index * 5;
+                from  = g_AreaFishingSpotFish + index * 5;
             next:
                 id = *from;
                 if ((id & BYTE_MASK) != GAME_NONE) {
                     if (g_SaveData.fish_best_catch[id & BYTE_MASK] != 0) {
                         if ((id & BYTE_MASK) == 0x16) {
-                            src = D_801F50F4;
+                            src = g_AreaManilloName;
                         } else {
                             src = Item_GetRecord(ITEM_CATEGORY_ITEM, (id + 0x38) & BYTE_MASK);
                         }

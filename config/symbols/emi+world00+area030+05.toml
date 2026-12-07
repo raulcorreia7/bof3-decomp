@@ -1,4 +1,5 @@
 ["emi/world00/area030/05"]
+g_FishingShopHeader = { addr = 0x800F5000, source = "Manillo fishing shop overlay header: module id and quantity format string." }
 Fishing_ShopUpdate = { addr = 0x800F500C, type = "func", source = "Runs the shop's current state." }
 Fishing_ShopOpen = { addr = 0x800F5048, type = "func", source = "Runs the shop's open steps and draws the window." }
 Fishing_ShopInit = { addr = 0x800F50B4, type = "func", source = "Resets the trade cursor and counts the stock." }

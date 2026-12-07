@@ -19,8 +19,10 @@
 #define WORLD00_AREA024_PTR_7AAC       MEM(volatile u8*, 0x80147AACu)
 #define WORLD00_AREA024_SCRATCH_PTR    SP_REF(volatile Actor*, 0x44u)
 
-extern VECTOR   D_801F2C04;
-extern Callback D_801F4214[];
+/* D_801F2C04 */
+extern VECTOR   g_AreaDebrisOrigin;
+/* D_801F4214 */
+extern Callback g_AreaShardStepHandlers[];
 
 /* Area_ExpandSpriteStep */
 /* Area_ExpandSpriteStep */

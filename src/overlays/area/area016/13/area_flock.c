@@ -7,7 +7,8 @@
 /* Local view: this caller passes s16 arguments; the s32 definition only
  * changes the callee prologue save order. */
 
-MATCH void func_801F40C4(s16 x, s16 y) {
+/* func_801F40C4 */
+MATCH static void Area_DrawLocationBanner(s16 x, s16 y) {
     if ((g_AreaDrawFlags & (AREA_DRAW_SORTED_RECORDS | AREA_DRAW_NEGATIVE_DEPTH | AREA_DRAW_APPEND_ACTOR_PRIMITIVES | AREA_DRAW_APPEND_AREA_PRIMITIVES)) == 0) {
         return;
     }
@@ -30,7 +31,8 @@ MATCH static void Area_RunMode(void) {
 /* Each access reloads the work cell: the stores go through its pointer, which
  * the compiler must assume may alias the cell. */
 
-MATCH void func_801F4610(void) {
+/* func_801F4610 */
+MATCH void Area_InitMapMarker(void) {
     s32 row;
     s32 map_offset;
 
@@ -46,9 +48,9 @@ MATCH void func_801F4610(void) {
     SELF(Actor)->mirror       = 0;
     ACTOR_CLEAR_TINT();
 
-    row                                                 = SELF(Actor)->param.value;
-    map_offset                                          = D_801F4DA0[row].y * g_AreaMapBundle.width;
-    *(g_AreaCellCodes + map_offset + D_801F4DA0[row].x) = 0xA0;
+    row                                                      = SELF(Actor)->param.value;
+    map_offset                                               = g_AreaMapPoints[row].y * g_AreaMapBundle.width;
+    *(g_AreaCellCodes + map_offset + g_AreaMapPoints[row].x) = 0xA0;
     Script_Select(0);
     SELF(Actor)->header.mode = 1;
 }
@@ -59,7 +61,8 @@ MATCH void func_801F4610(void) {
 #include "overlays/area/shared/world_cloud.h"
 
 /* FAKE: the vertex stores cast to s16 inline to keep retail's add order. CLEANUP: name the vertex fields. */
-MATCH void func_801F4768(void) {
+/* func_801F4768 */
+MATCH static void Area_UpdateMapCloud(void) {
     POLY_FT4* prim;
     POLY_FT4* cell;
     SVECTOR*  quad;
@@ -136,11 +139,14 @@ MATCH void func_801F4768(void) {
             prim->clut     = getClut(176, 483);
             prim->tpage    = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 704, 256);
             setRGB0(prim, 40, 40, 40);
-            setUV4(prim, D_801F51D8[width] + col * D_801F51E0[width], D_801F51DC[width] + row * D_801F51E0[width] - D_801F51E0[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000,
-                   D_801F51E0[width] + (D_801F51D8[width] + D_801F51E0[width] * col), D_801F51DC[width] + row * D_801F51E0[width] - D_801F51E0[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000,
-                   D_801F51D8[width] + col * D_801F51E0[width], D_801F51E0[width] + (u8)(D_801F51DC[width] + row * D_801F51E0[width] - D_801F51E0[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000),
-                   D_801F51E0[width] + (D_801F51D8[width] + D_801F51E0[width] * col),
-                   D_801F51E0[width] + (u8)(D_801F51DC[width] + row * D_801F51E0[width] - D_801F51E0[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000));
+            setUV4(prim, g_AreaCloudShadowU[width] + col * g_AreaCloudShadowSteps[width],
+                   g_AreaCloudShadowV[width] + row * g_AreaCloudShadowSteps[width] - g_AreaCloudShadowSteps[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000,
+                   g_AreaCloudShadowSteps[width] + (g_AreaCloudShadowU[width] + g_AreaCloudShadowSteps[width] * col),
+                   g_AreaCloudShadowV[width] + row * g_AreaCloudShadowSteps[width] - g_AreaCloudShadowSteps[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000,
+                   g_AreaCloudShadowU[width] + col * g_AreaCloudShadowSteps[width],
+                   g_AreaCloudShadowSteps[width] + (u8)(g_AreaCloudShadowV[width] + row * g_AreaCloudShadowSteps[width] - g_AreaCloudShadowSteps[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000),
+                   g_AreaCloudShadowSteps[width] + (g_AreaCloudShadowU[width] + g_AreaCloudShadowSteps[width] * col),
+                   g_AreaCloudShadowSteps[width] + (u8)(g_AreaCloudShadowV[width] + row * g_AreaCloudShadowSteps[width] - g_AreaCloudShadowSteps[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000));
             Area_CellAddPrim(TO_COORD(COORD_INT(SELF(Actor)->pos.x) - (2 - width) + col), TO_COORD(COORD_INT(SELF(Actor)->pos.y) - (2 - width) + row), 1, 0x28);
         }
     }

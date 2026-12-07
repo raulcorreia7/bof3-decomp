@@ -23,8 +23,8 @@ ASSERT_SIZE(AreaTrail, WORLD_TRAIL_SIZE);
 #define RESET_SENTINEL 0xFFFF
 
 /* func_801F37E4 */
-void Area_DropInEvent1(void);
+void Area_RunEastDropIn(void);
 /* func_801F394C */
-void Area_DropInEvent2(void);
+void Area_RunWestDropIn(void);
 
 #endif

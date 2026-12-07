@@ -2,15 +2,15 @@
 #include "area026_13.h"
 #include "menu/save_data.h"
 
-static void func_801F2D5C(s32* center, s32 radius);
+static void Area_DrawSpinRing(s32* center, s32 radius);
 static void Area_ZubloRingDrawSegment(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);
 
 /* Defined at their addresses after the functions. */
 static const Callback s_SpinEffectModeHandlers[4];
-static const s32      D_801F33FC[4];
-static const s32      D_801F340C[4];
+static const s32      s_AreaRingSignsX[4];
+static const s32      s_AreaRingSignsY[4];
 static u16            g_AreaAnswerScriptMessages[2];
-static u8             D_801F4CE0[4];
+static u8             s_AreaEmotionHeights[4];
 
 /* func_801F2C04 */
 MATCH static void Area_UpdateSpinEffect(void) {
@@ -50,7 +50,7 @@ MATCH static void Area_TurnSpinEffect(void) {
     u8     count;
 
     work = SELF(Actor);
-    func_801F2D5C(&work->vel.x, work->args[1]);
+    Area_DrawSpinRing(&work->vel.x, work->args[1]);
     work2 = SELF(Actor);
     work->args[1] += 0x1199;
     count        = (work2->timer - 1);
@@ -75,20 +75,21 @@ MATCH static void Area_ClearActor_801F2D3C(void) {
 /* The table pointers must stay non-const: the original build reads them
  * through writable pointers, which keeps the outgoing 5th argument store
  * ordered before the table loads. */
-MATCH static void func_801F2D5C(s32* center, s32 radius) {
+/* func_801F2D5C */
+MATCH static void Area_DrawSpinRing(s32* center, s32 radius) {
     u8   scratch[0x20];
-    s32* tbl33fc;
-    s32* tbl340c;
+    s32* signs_x;
+    s32* signs_y;
     s32  i;
     s32  table_index;
 
     Camera_SetMatrix(scratch);
     i       = 0;
-    tbl33fc = (s32*)D_801F33FC;
-    tbl340c = (s32*)D_801F340C;
+    signs_x = (s32*)s_AreaRingSignsX;
+    signs_y = (s32*)s_AreaRingSignsY;
     do {
         table_index = i & BYTE_MASK;
-        Area_ZubloRingDrawSegment(center, radius, (table_index << 10), tbl33fc[table_index], tbl340c[table_index]);
+        Area_ZubloRingDrawSegment(center, radius, (table_index << 10), signs_x[table_index], signs_y[table_index]);
         i += 1;
     } while (((i & BYTE_MASK)) < 4u);
 }
@@ -120,43 +121,43 @@ MATCH void UI_MessageAnswerSelectValue(void) {
 }
 
 /* func_801F309C */
-MATCH void Area_SetFlag41ClearFlag40(void) {
+MATCH void Area_SwitchGuardWatchY(void) {
     SYS_SetFlag(g_SceneFlags, 41u);
     SYS_ClearFlag(g_SceneFlags, 40u);
 }
 
 /* func_801F30D4 */
-MATCH void Area_ClearFlag41(void) {
+MATCH void Area_DisableGuardWatchY(void) {
     SYS_ClearFlag(g_SceneFlags, 41u);
 }
 
 /* func_801F30FC */
-MATCH void Area_SetFlag40(void) {
+MATCH void Area_EnableGuardWatchX(void) {
     SYS_SetFlag(g_SceneFlags, 40u);
 }
 
 /* func_801F3124 */
-MATCH void Area_ClearFlag40(void) {
+MATCH void Area_DisableGuardWatchX(void) {
     SYS_ClearFlag(g_SceneFlags, 40u);
 }
 
 /* func_801F314C */
-MATCH void Area_SetFlag43(void) {
+MATCH void Area_EnablePatrolWatchX(void) {
     SYS_SetFlag(g_SceneFlags, 43u);
 }
 
 /* func_801F3174 */
-MATCH void Area_ClearFlag43(void) {
+MATCH void Area_DisablePatrolWatchX(void) {
     SYS_ClearFlag(g_SceneFlags, 43u);
 }
 
 /* func_801F319C */
-MATCH void Area_SetFlag44(void) {
+MATCH void Area_EnablePatrolWatchY(void) {
     SYS_SetFlag(g_SceneFlags, 44u);
 }
 
 /* func_801F31C4 */
-MATCH void Area_ClearFlag44(void) {
+MATCH void Area_DisablePatrolWatchY(void) {
     SYS_ClearFlag(g_SceneFlags, 44u);
 }
 
@@ -172,14 +173,16 @@ MATCH void Area_GiveEgg(void) {
 
 #include "overlays/area/shared/Area_AddCameraOffsetY20.inc.c"
 
-MATCH void func_801F3280(void) {
+/* func_801F3280 */
+MATCH void Area_ResetCameraBGM(void) {
     g_AreaCameraOffsetY      = 0;
     g_AreaCameraRefreshCount = 2;
     SND_SeqStop(0u, 0);
 }
 
 /* Slot re-read per site so each emits its own address load. */
-MATCH void func_801F32B8(void) {
+/* func_801F32B8 */
+MATCH void Area_SpawnEmotionIcon(void) {
     Actor* work;
     u8     index;
     s16    y;
@@ -191,7 +194,7 @@ MATCH void func_801F32B8(void) {
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][0];
     y         = g_Game.members[0].screen_y.signed_value;
     x         = g_Game.members[0].screen_x.signed_value;
-    selection = D_801F4CE0[index];
+    selection = s_AreaEmotionHeights[index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != GAME_NONE) {
         work              = SELF(Actor);
@@ -200,14 +203,15 @@ MATCH void func_801F32B8(void) {
 }
 
 /* func_801F3338 */
-MATCH void Area_SetFlag46(void) {
+MATCH void Area_DisableGateWatch(void) {
     SYS_SetFlag(g_SceneFlags, 46u);
 }
 
 /* Original sets no mode argument (etc/game/00 revision ignores it); declared
  * arg-less to match. Table is the etc/game/00 SpawnedActor table. */
 
-MATCH void func_801F3360(void) {
+/* func_801F3360 */
+MATCH void Area_SpawnSpinEffect(void) {
     s32           actor_slot;
     SpawnedActor* slot;
 
@@ -232,15 +236,18 @@ static const Callback s_SpinEffectModeHandlers[4] = {
 };
 
 /* Per-effect signed deltas passed to Area_ZubloRingDrawSegment. */
-static const s32 D_801F33FC[4] = {1, -1, -1, 1};
-static const s32 D_801F340C[4] = {1, 1, -1, -1};
+/* D_801F33FC */
+static const s32 s_AreaRingSignsX[4] = {1, -1, -1, 1};
+/* D_801F340C */
+static const s32 s_AreaRingSignsY[4] = {1, 1, -1, -1};
 
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
 
 /* Request codes for state 0/1, and the party-order byte table. */
 /* D_801F4CDC */
 static u16 g_AreaAnswerScriptMessages[2] = {0x0031, 0xFFFF};
-static u8  D_801F4CE0[4]                 = {0x1C, 0x00, 0x00, 0x1C};
+/* D_801F4CE0 */
+static u8  s_AreaEmotionHeights[4]       = {0x1C, 0x00, 0x00, 0x1C};
 
 /* Last payload byte; no reader in this target. */
 u8 D_801F4CE4 = 0x30;

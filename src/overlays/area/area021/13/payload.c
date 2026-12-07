@@ -77,7 +77,7 @@ u8 g_AreaDefTarget0[240] = {
 
 AreaDefRow g_AreaDefRows[1] = {{{6, 0, 0, 0}, g_AreaDefTarget0}};
 
-Callback g_AreaSteps[5] = {Area_DoNothing, Area_AnswerPayZenny, UI_MessageAnswerSetFromAnswerMessages, func_801F2C98, func_801F2C98};
+Callback g_AreaSteps[5] = {Area_DoNothing, Area_AnswerPayZenny, UI_MessageAnswerSetFromAnswerMessages, Area_AnswerSellHerb, Area_AnswerSellHerb};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -100,4 +100,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        NULL};
 
-u8 D_801F33B4[10] = {18, 0, 19, 0, 20, 0, 21, 0, 22, 0};
+/* D_801F33B4 */
+u16 g_AreaAnswerMessages[5] = {18, 19, 20, 21, 22};
