@@ -157,7 +157,7 @@ MATCH static void func_801EF4AC(void) {
     timer                    = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer;
     if (!(timer & BYTE_MASK)) {
-        BATTLE_ACTIVE_WORK->param.timer -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Actor_Clear();
         return;
     }
@@ -166,7 +166,7 @@ MATCH static void func_801EF4AC(void) {
 
 /* func_801EF550 */
 MATCH static void Effect_ClearEffect(void) {
-    BATTLE_ACTIVE_WORK->param.timer--;
+    g_BattleEffectBattler->param.timer--;
     Actor_Clear();
 }
 

@@ -6,4 +6,4 @@ MATCH void PlChar_UpdateGarrRouteMode(void) {
     g_PlCharGarrRouteStepHandlers[SELF(Actor)->header.step]();
 }
 
-#include "overlays/plchar/shared/PlChar_StartTurnGarr.h"
+#include "overlays/plchar/shared/PlChar_StartTurnGarr.inc.c"

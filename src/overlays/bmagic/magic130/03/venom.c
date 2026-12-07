@@ -122,7 +122,7 @@ MATCH void func_801EF1E0(void) {
     SELF(PartyMember)->unk_5E -= 8;
     SELF(PartyMember)->unk_5F -= 8;
     if ((s8)SELF(PartyMember)->unk_5D == -0x80) {
-        BATTLE_ACTIVE_WORK->param.timer -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }

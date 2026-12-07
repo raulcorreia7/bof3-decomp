@@ -1,7 +1,7 @@
 /* magic010: one source file; the bytes show no boundary inside this image. */
 #include "magic010_00.h"
 
-#include "overlays/bmagic/shared/func_801EEC14.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 
 #include "overlays/bmagic/shared/Effect_StartPaletteFade.inc.c"
 

@@ -1,0 +1,9 @@
+/* Dispatches spad-work task 1 through the module head's five-handler table. */
+/* func_801EEC28 (magic004), func_801EEC28 (magic009) */
+/* func_801EEC28 */
+MATCH static void BMagic_UpdateEffectSteps(void) {
+    StepHandlers5 handlers;
+
+    handlers = D_801EEC04;
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
+}

@@ -1,7 +1,7 @@
 /* The result of a hit: the screen shake, the death touch, the damage flags and the damaged mark. */
 #include "battle_15.h"
 
-#include "shared/Effect_ShakeScreen.h"
+#include "shared/Effect_ShakeScreen.inc.c"
 
 /* Rolls the death touch of weapons 0x1B, 0x3F and 0x44: each unblocked target with death resistance under 6
  * gets damage flag 0x100 at 1 in 12; returns whether any target did. */

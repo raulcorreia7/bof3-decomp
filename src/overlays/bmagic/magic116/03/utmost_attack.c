@@ -1,7 +1,7 @@
 /* magic116: one source file; the bytes show no boundary inside this image. */
 #include "magic116_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC14.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 
 static void BMagic_UtmostAttackClearStreaks(void);
 static void func_801EF258(void);

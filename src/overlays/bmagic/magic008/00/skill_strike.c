@@ -37,7 +37,7 @@ MATCH static void BMagic_SkillStrikeGrowInit(void) {
 MATCH void func_801EEF6C(void) {
     if (SELF(PartyMember)->param.timer == 0xFF) {
         Battle_SelectActiveBattlerScript(4, 0);
-        BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
+        g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -497,7 +497,7 @@ MATCH static void BMagic_SkillStrikeGlowDim(void) {
     counter                      = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = counter;
     if (!(counter & BYTE_MASK)) {
-        BATTLE_ACTIVE_WORK->param.timer = 0xFF;
+        g_BattleEffectBattler->param.timer = 0xFF;
         Effect_Reset();
     }
 }
@@ -539,7 +539,7 @@ MATCH static void BMagic_SkillStrikeEffectSwing(void) {
 MATCH static void BMagic_SkillStrikeEffectHit(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_MarkDamaged(g_Battle.target_selector);
-        BATTLE_ACTIVE_WORK->param.timer -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.step += 1;
     }
     Area_AddGridActor();

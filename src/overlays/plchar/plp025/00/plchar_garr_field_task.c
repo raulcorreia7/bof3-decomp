@@ -1,7 +1,7 @@
 /* plp025: garr field task. */
 #include "plp025_00.h"
 
-#include "overlays/plchar/shared/Char_RunFacingProbe.h"
+#include "overlays/plchar/shared/Char_RunFacingProbe.inc.c"
 
 MATCH void PlChar_RunStepScript(void) {
     CHAR_RUN_STEP_SCRIPT(CHARACTER_FACING_AWAY, CHARACTER_FACING_BACK);
@@ -16,25 +16,28 @@ MATCH void PlChar_UpdateGarrFieldTaskMode(void) {
 static s8  PlChar_FindGarrActorSlot(void);
 static s32 PlChar_FollowerInReach(u8 index);
 
-#include "overlays/plchar/shared/PlChar_RunGarrFieldTask.h"
+/* Shared code, placed here for link order. */
+#include "overlays/plchar/shared/PlChar_RunGarrFieldTask.inc.c"
 
 MATCH void PlChar_RunGarrFieldTask(void) {
     PLCHAR_RUN_GARR_FIELD_TASK(func_801CF808);
 }
 
-#include "overlays/plchar/shared/PlChar_TickPauseTimer.h"
+/* func_801CF5D4 */
+/* Shared code, placed here for link order. */
+#include "overlays/plchar/shared/PlChar_TickPauseTimer.inc.c"
 
 /* func_801CF5D4 */
-#include "overlays/plchar/shared/PlChar_FindGarrActorSlot.h"
 
 /* func_801CF738 */
 #include "overlays/plchar/shared/PlChar_FollowerInReach.h"
 
-#include "overlays/plchar/shared/PlChar_CheckFacingFollower.h"
+/* Shared code, placed here for link order. */
+#include "overlays/plchar/shared/PlChar_CheckFacingFollower.inc.c"
 
 /* func_801CF924 */
 MATCH void PlChar_UpdateMomoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharMomoRouteStepHandlers, step, g_Self);
 }
 
-#include "overlays/plchar/shared/PlChar_StartTurnMomo.h"
+#include "overlays/plchar/shared/PlChar_StartTurnMomo.inc.c"

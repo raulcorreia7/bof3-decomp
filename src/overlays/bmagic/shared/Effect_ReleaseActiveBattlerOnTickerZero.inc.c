@@ -3,7 +3,7 @@
 MATCH static void Effect_ReleaseActiveBattlerOnTickerZero(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         Battle_SelectActiveBattlerScript(4, 0);
-        BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
+        g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         SELF(PartyMember)->header.mode += 1;
     }
 }

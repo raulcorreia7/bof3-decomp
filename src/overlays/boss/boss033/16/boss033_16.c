@@ -7,7 +7,7 @@ static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
 /* func_800C1804 */
-#include "overlays/boss/shared/Boss_RunMode.h"
+#include "overlays/boss/shared/Boss_RunMode.inc.c"
 
 /* func_800C1848 */
 MATCH static void Boss_InitEnemyScript(void) {
@@ -15,7 +15,8 @@ MATCH static void Boss_InitEnemyScript(void) {
 }
 
 /* func_800C18A0 */
-#include "overlays/boss/shared/Boss_RunStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_RunStep.inc.c"
 
 MATCH static void func_800C18E4(void) {
     u32    slot;
@@ -78,7 +79,8 @@ MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1B58 */
-#include "overlays/boss/shared/Boss_UpdateStep2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_UpdateStep2.inc.c"
 
 MATCH static void func_800C1B9C(void) {
     Script_Select(0);
@@ -103,7 +105,8 @@ MATCH static void func_800C1BD4(void) {
 }
 
 /* func_800C1CA4 */
-#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
 MATCH static void func_800C1CDC(void) {
     if (g_BattleCurrentEnemy->hp == 65535) {
@@ -130,7 +133,8 @@ MATCH static void func_800C1D14(void) {
 MATCH static void Boss_DoNothing_800C1D68(void) {
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
@@ -152,7 +156,8 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* func_800C1E2C */
-#include "overlays/boss/shared/Boss_UpdateModeEnemy2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_UpdateModeEnemy2.inc.c"
 
 MATCH static void func_800C1E70(void) {
     D_800C27B4[SELF(Actor)->header.step]();
@@ -338,7 +343,8 @@ MATCH static void func_800C25D4(void) {
     Script_AnimStepOnce();
 }
 
-#include "shared/Effect_ShakeScreen.h"
+/* Shared code, placed here for link order. */
+#include "shared/Effect_ShakeScreen.inc.c"
 
 Callback g_BossStepHandlers[3]            = {func_800C18E4, func_800C1A58, func_800C1AF8};
 Callback g_BossStep2Handlers[2]           = {func_800C1B9C, func_800C1BD4};

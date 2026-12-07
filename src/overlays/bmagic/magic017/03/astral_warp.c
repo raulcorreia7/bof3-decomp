@@ -193,7 +193,7 @@ MATCH static void BMagic_AstralWarpImageReturn(void) {
 MATCH static void BMagic_AstralWarpImageStrike(void) {
     u8 counter;
 
-    if (BATTLE_ACTIVE_WORK->param.timer == 1) {
+    if (g_BattleEffectBattler->param.timer == 1) {
         Script_AnimStepOnce();
         counter                      = SELF(PartyMember)->arg.count - 1;
         SELF(PartyMember)->arg.count = counter;

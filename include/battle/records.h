@@ -782,67 +782,39 @@ ASSERT_SIZE(BattleRange, 0x40);
     *flags |= (flag)
 
 /* The party rows 0-2 and enemy rows 3-10 share one battler index space. */
-#define COMBATANT_COUNT                   11
+#define COMBATANT_COUNT               11
 /* The drop list cap Battle_RollEnemyDrops walks. */
-#define BATTLE_DROP_COUNT_MAX             15
+#define BATTLE_DROP_COUNT_MAX         15
 
 /* Battle_FindLevelThreshold reads six threshold bytes per row. */
-#define BATTLE_LEVEL_THRESHOLD_COUNT      6u
+#define BATTLE_LEVEL_THRESHOLD_COUNT  6u
 
-#define BATTLE_PARTY_CHARACTERS_COUNT     3 /* player slots 0-2; enemy slots start at 3 */
-#define BATTLE_PARTY_STRIDE               0x140
-#define BATTLE_ENEMY_STRIDE               0x118
-#define BATTLE_EFFECT_STRIDE              0x78
-#define BATTLE_RING_STRIDE                0x08
-#define BATTLE_TYPE_STRIDE                0x14
+#define BATTLE_PARTY_CHARACTERS_COUNT 3 /* player slots 0-2; enemy slots start at 3 */
+#define BATTLE_PARTY_STRIDE           0x140
+#define BATTLE_ENEMY_STRIDE           0x118
+#define BATTLE_EFFECT_STRIDE          0x78
+#define BATTLE_RING_STRIDE            0x08
 
-#define ENEMY_COMBATANT_BASE              0x801EB630u
-#define BATTLE_EFFECT_BASE                0x801EC330u
+#define ENEMY_COMBATANT_BASE          0x801EB630u
 
-/* Parent base of the enemy records: ENEMY_COMBATANT_BASE - 3 * enemy stride, so
- * player slots 0-2 and enemy slots 3-10 share one battler index space. */
-#define ENEMY_COMBATANT_PARENT_BASE       0x801EB2E8u
-
-/*
- * Data tables every overlay loaded at 0x80096800 carries its own copy of
- * (battle/battle/15 and the boss archives). Each is indexed directly by the record id
- * and holds one byte per entry, so a table read is `table[id]`.
- */
-#define BATTLE_ABILITY_CALL_TABLE         0x800B44F8u
-#define BATTLE_ITEM_CALL_TABLE            0x800B45E0u
-#define BATTLE_ITEM_ANIM_TABLE            0x800B6AC0u
-/* Six u8 escape thresholds: 32, 36, 40, 44, 48, 52. */
-#define BATTLE_ESCAPE_THRESHOLD_TABLE     0x800B44F0u
-/* Eight u8 difficulty thresholds: 1, 2, 4, 8, 12, 16, 24, 48; indexed by the
- * ability record's high nibble at offset 0x0D. */
-#define BATTLE_LEARNING_DIFFICULTY_TABLE  0x800B50DCu
-/* Four-byte function pointers, indexed by accessory id - 1 (bound 0x17). */
-#define BATTLE_ACCESSORY_CALL_TABLE       0x80149EC8u
 /* The 0x40-stride action blocks GFX_PaletteLoad copies an action step into, one
  * per battler slot (index << 6). */
-#define BATTLE_ACTION_BLOCK_TABLE         0x80035600u
-/* The encounter block: formations and 0x88-stride enemy records from +0x48 (ENCOUNTER_ENEMIES in game/enemy.h). Block
- * +0xCA and +0xCB are the reach and height of enemy record +0x82 and +0x83. */
-#define BATTLE_ENCOUNTER_TABLE            0x800E4000u
+#define BATTLE_ACTION_BLOCK_TABLE     0x80035600u
 
 /* The enemy battler row for a battler slot: enemy slots begin after the party
  * slots, so slot 3 is the first enemy row. An lvalue, so reads, writes and
  * member access all use it. */
-#define ENEMY_COMBATANT(slot)             (g_BattleEnemyBattlers[(slot) - BATTLE_PARTY_CHARACTERS_COUNT])
+#define ENEMY_COMBATANT(slot)         (g_BattleEnemyBattlers[(slot) - BATTLE_PARTY_CHARACTERS_COUNT])
 /* A battler slot on the player side: slots 0-2 are the party rows. */
-#define BATTLER_IS_PLAYER(slot)           ((slot) < BATTLE_PARTY_CHARACTERS_COUNT)
+#define BATTLER_IS_PLAYER(slot)       ((slot) < BATTLE_PARTY_CHARACTERS_COUNT)
 
 /* A random battle has encounter 0; a scripted battle holds its s_BattleModeRecords index. */
-#define BATTLE_IS_RANDOM()                (g_Battle.encounter == 0)
-#define BATTLE_IS_SCRIPTED()              (g_Battle.encounter != 0)
+#define BATTLE_IS_RANDOM()            (g_Battle.encounter == 0)
+#define BATTLE_IS_SCRIPTED()          (g_Battle.encounter != 0)
 
 /* The battle ended with the party's victory: the result bit the ending step
  * sets when no enemy is left. */
-#define BATTLE_IS_VICTORY()               (g_Battle.outcome.result & BATTLE_RESULT_VICTORY)
-
-#define BATTLE_SELECTION_RECORD_HANDLE(i) MEM(u8* volatile, 0x801EB5B4u + (u32)(i) * BATTLE_RING_STRIDE)
-
-#define BATTLE_ACTIVE_WORK                ((PartyMember*)g_BattleEffectBattler)
+#define BATTLE_IS_VICTORY()           (g_Battle.outcome.result & BATTLE_RESULT_VICTORY)
 
 /* A hit's target answers with a reprisal when its reprisal roll passes
  * (Character.stats.reprisal_chance, or the enemy's event_flags bit 2): the hit's

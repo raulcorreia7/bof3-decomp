@@ -295,7 +295,7 @@ MATCH static void BMagic_SuperComboStrikeEnd(void) {
     PartyMember* work;
     u8           step;
 
-    work = BATTLE_ACTIVE_WORK;
+    work = g_BattleEffectBattler;
     step = work->param.timer;
     if (step < 2) {
         work->param.timer = step - 1;

@@ -14,7 +14,7 @@ extern s16 D_1F800004;
 extern BattleEffect g_BMagicShieldGems[];
 #define BMAGIC_EFFECT_SLOTS         g_BMagicShieldGems
 #define BMAGIC_EFFECT_COUNT         24
-#define BMAGIC_EFFECT_SETUP_HANDLER func_801EED04
+#define BMAGIC_EFFECT_SETUP_HANDLER BMagic_ShieldStart
 #define BMAGIC_EFFECT_START_HANDLER Effect_StartOnZeroTick
 #define BMAGIC_EFFECT_SLOT_STEP     BMagic_ShieldGemDispatch
 /* func_801EF844 */

@@ -4,13 +4,14 @@
 static void     BMagic_MonopolizeStarSetMatrix(void);
 static Callback D_801EF788[];
 
-static void func_801EED04(void);
+/* func_801EED04 */
+static void BMagic_SpawnHiddenEffects(void);
 static void BMagic_CharmMoteDraw(void);
 static void BMagic_DispatchEffectMode(void);
 
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 
-#include "overlays/bmagic/shared/func_801EED04.inc.c"
+#include "overlays/bmagic/shared/BMagic_SpawnHiddenEffects.inc.c"
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
@@ -67,7 +68,7 @@ MATCH static void BMagic_CharmMoteToOwner(void) {
     if (timer != 16) {
         SELF(PartyMember)->timer = timer + 2;
     }
-    if (COORD_INT(SELF(PartyMember)->pos.z) == COORD_INT(BATTLE_ACTIVE_WORK->pos.z)) {
+    if (COORD_INT(SELF(PartyMember)->pos.z) == COORD_INT(g_BattleEffectBattler->pos.z)) {
         SELF(PartyMember)->header.step += 1;
     }
 }

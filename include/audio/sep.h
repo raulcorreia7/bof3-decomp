@@ -9,7 +9,6 @@
  * (@source: wiki:formats/audio#sep-package). Multi-byte
  * fields are big-endian and unaligned, so the headers are byte arrays. */
 #define SEP_MAGIC_SIZE           4
-#define SEP_SEQUENCE_COUNT       4 /* sequences in every retail package */
 #define SEP_FILE_HEADER_SIZE     6
 #define SEP_SEQUENCE_HEADER_SIZE 13
 

@@ -4,23 +4,6 @@
 #include "types.h"
 
 /*
- * Assembly-match switch for asm-authored originals (hand-written or an
- * inline-asm macro): the bytes were authored in assembly, not emitted by the
- * compiler. Default 1: the included, byte-exact assembly is the build path.
- * Set -DBOF3_ASM_MATCH=0 to compile the file's INFERRED C semantic model
- * instead (documentation note; NOT byte-checked). A build without MATCHING
- * always uses the model.
- */
-#ifndef BOF3_ASM_MATCH
-#define BOF3_ASM_MATCH 1
-#endif
-#if BOF3_ASM_MATCH && defined(MATCHING)
-#define BOF3_USE_ASM 1
-#else
-#define BOF3_USE_ASM 0
-#endif
-
-/*
  * Fake-match helpers, `FAKE_*`. Prefer idiomatic C that naturally matches;
  * reach for a helper only when compiler behavior prevents a clean match. Every
  * use gets an adjacent `FAKE:` note with the reason and the best pure-C score.
@@ -128,7 +111,7 @@
  * Unmatched code/data inclusion for C source. `ASM_DIR` is the image's one asm folder, passed as
  * `-DASM_DIR="build/asm/<target>"` (or its `hand` subfolder for authored assembly).
  */
-#if defined(MATCHING) && !defined(M2CTX) && !defined(PERMUTER)
+#if defined(MATCHING) && !defined(M2CTX)
 #ifndef ASM_DIR
 #error "INCLUDE_ASM needs -DASM_DIR=\"build/asm/<target>\" from the build"
 #endif

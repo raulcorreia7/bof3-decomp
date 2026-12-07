@@ -367,7 +367,7 @@ MATCH static void func_801F0368(void) {
     count           = work->arg.count - 4;
     work->arg.count = count;
     if (count == 0) {
-        BATTLE_ACTIVE_WORK->param.timer--;
+        g_BattleEffectBattler->param.timer--;
         Actor_Clear();
     }
 }

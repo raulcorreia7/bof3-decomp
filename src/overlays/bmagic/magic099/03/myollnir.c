@@ -6,7 +6,7 @@ static Callback s_BMagicMyollnirBoltStepHandlers[4];
 static Callback s_BMagicMyollnirOrbStepHandlers[4];
 static Callback s_BMagicMyollnirRingStepHandlers[4];
 
-#include "overlays/bmagic/shared/func_801EEC18.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateTaskSteps.inc.c"
 
 /* func_801EEC88 */
 MATCH static void BMagic_MyollnirStart(void) {
@@ -131,7 +131,7 @@ MATCH static void func_801EF44C(void) {
     count       = work->timer - 1;
     work->timer = count;
     if (count == 0) {
-        active = BATTLE_ACTIVE_WORK;
+        active = g_BattleEffectBattler;
         active->param.timer++;
         Effect_Reset();
     }
@@ -173,12 +173,12 @@ MATCH static void BMagic_MyollnirOrbStart(void) {
 
     velocity            = rcos(angle) * g_ScratchPad.cells.words[0];
     member              = SELF(PartyMember);
-    member->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed + velocity;
+    member->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + velocity;
 
     velocity                       = rsin(*angle_cell) * g_ScratchPad.cells.words[0];
-    SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed + velocity;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + velocity;
 
-    COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(BATTLE_ACTIVE_WORK->pos.z);
+    COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z);
     SELF(PartyMember)->header.step++;
 }
 
@@ -211,13 +211,13 @@ MATCH static void func_801EF7D8(void) {
 
     velocity            = rcos(angle) * g_ScratchPad.cells.words[0];
     member              = SELF(PartyMember);
-    member->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed + velocity;
+    member->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + velocity;
 
     velocity                       = rsin(*angle_cell) * g_ScratchPad.cells.words[0];
-    SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed + velocity;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + velocity;
 
     if (--SELF(PartyMember)->timer == 0) {
-        BATTLE_ACTIVE_WORK->param.timer++;
+        g_BattleEffectBattler->param.timer++;
         Effect_Reset();
     }
 }
@@ -369,12 +369,12 @@ MATCH static void BMagic_MyollnirRingStart(void) {
     g_ScratchPad.cells.words[0] = 0x18;
 
     velocity                       = rcos(angle) * g_ScratchPad.cells.words[0];
-    SELF(PartyMember)->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed + velocity;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + velocity;
 
     velocity                       = rsin(*angle_cell) * g_ScratchPad.cells.words[0];
-    SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed + velocity;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + velocity;
 
-    COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(BATTLE_ACTIVE_WORK->pos.z);
+    COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z);
     SELF(PartyMember)->header.step++;
 }
 
@@ -417,15 +417,15 @@ MATCH static void func_801F0314(void) {
 
     velocity          = rcos(angle) * g_ScratchPad.cells.words[0];
     work              = SELF(PartyMember);
-    work->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed + velocity;
+    work->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + velocity;
 
     velocity             = rsin(*angle_cell) * g_ScratchPad.cells.words[0];
     scratch              = SELF(PartyMember);
-    scratch->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed + velocity;
+    scratch->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + velocity;
     scratch->timer -= 2;
 
     if (SELF(PartyMember)->timer == 0) {
-        BATTLE_ACTIVE_WORK->param.timer++;
+        g_BattleEffectBattler->param.timer++;
         Effect_Reset();
     }
 }

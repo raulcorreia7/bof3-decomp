@@ -26,7 +26,7 @@ from bof3.status.claims import NON_MATCHING, marked_names, source_text
 OBJDUMP_ARGUMENTS = ["-drz", "-m", "mips:4300"]
 # C23 (the host cpp default) hides the types.h bool typedef from the permuter's parser; _ASM_H skips
 # the psyq register names (v0 -> $2), which the parser rejects in a member name.
-PERMUTER_FLAGS = "-O2 -DNON_MATCHING -DBOF3_ASM_MATCH=0 -U__STDC_VERSION__ -D_ASM_H"
+PERMUTER_FLAGS = "-O2 -DNON_MATCHING -U__STDC_VERSION__ -D_ASM_H"
 
 
 def function_name(source: Path) -> str:

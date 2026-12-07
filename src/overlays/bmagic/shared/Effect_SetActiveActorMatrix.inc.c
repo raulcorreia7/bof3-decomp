@@ -6,5 +6,5 @@ MATCH static void Effect_SetActiveActorMatrix(void) {
     MATRIX  matrix;
     long    flags;
 
-    BMAGIC_SET_ACTOR_MATRIX_SPAN(BATTLE_ACTIVE_WORK);
+    BMAGIC_SET_ACTOR_MATRIX_SPAN(g_BattleEffectBattler);
 }

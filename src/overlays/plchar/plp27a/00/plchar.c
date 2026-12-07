@@ -6,4 +6,4 @@ MATCH void PlChar_UpdateGarrRouteMode(void) {
     D_801CF900[SELF(Actor)->header.step]();
 }
 
-#include "overlays/plchar/shared/PlChar_StartTurn.h"
+#include "overlays/plchar/shared/PlChar_StartTurn.inc.c"

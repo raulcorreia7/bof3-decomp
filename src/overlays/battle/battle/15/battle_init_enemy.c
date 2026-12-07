@@ -1,4 +1,3 @@
-#define TASK_VOLATILE
 #include "battle_15.h"
 
 /* The enemy record the enemy id is read from. */

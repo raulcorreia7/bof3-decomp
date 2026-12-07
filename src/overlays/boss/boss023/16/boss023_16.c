@@ -29,7 +29,8 @@ MATCH static void func_800C1848(void) {
 }
 
 /* func_800C1934 */
-#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
 /* func_800C196C */
 MATCH static void Boss_DoNothing(void) {
@@ -43,13 +44,16 @@ MATCH static void Boss_DoNothing_800C1974(void) {
 MATCH static void Boss_DoNothing_800C197C(void) {
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-#include "overlays/boss/shared/Boss_ChooseBattleEndingSet3.h"
-#include "overlays/boss/shared/Boss_EndBattleSet2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_ChooseBattleEndingSet3.inc.c"
+
+#include "overlays/boss/shared/Boss_EndBattleSet2.inc.c"
 
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1974, Boss_DoNothing_800C197C};

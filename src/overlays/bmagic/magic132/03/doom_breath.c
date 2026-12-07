@@ -3,7 +3,7 @@
 
 static Callback s_BMagicDoomBreathOrbStepHandlers[];
 
-#include "overlays/bmagic/shared/func_801EEC18.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateTaskSteps.inc.c"
 
 /* func_801EEC88 */
 MATCH static void BMagic_DoomBreathStart(void) {
@@ -162,7 +162,7 @@ MATCH static void BMagic_DoomBreathOrbEnd(void) {
     SELF(PartyMember)->vars[4] -= 1;
     SELF(PartyMember)->vars[5] -= 2;
     if (SELF(PartyMember)->vars[4] == 0) {
-        BATTLE_ACTIVE_WORK->param.timer = 0xFF;
+        g_BattleEffectBattler->param.timer = 0xFF;
         Effect_Reset();
     }
 }

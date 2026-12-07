@@ -11,7 +11,7 @@ static void Boss_ChooseBattleEndingSet2(void);
 static void Boss_EndBattleSet2(void);
 
 /* func_800C1810 */
-#include "overlays/boss/shared/Boss_RunMode.h"
+#include "overlays/boss/shared/Boss_RunMode.inc.c"
 
 /* func_800C1854 */
 MATCH static void Boss_InitEnemyAction(void) {
@@ -19,7 +19,8 @@ MATCH static void Boss_InitEnemyAction(void) {
 }
 
 /* func_800C18B8 */
-#include "overlays/boss/shared/Boss_RunStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_RunStep.inc.c"
 
 MATCH void func_800C18FC(void) {
     u8 type;
@@ -52,7 +53,8 @@ MATCH static void func_800C1980(void) {
 }
 
 /* func_800C1A54 */
-#include "overlays/boss/shared/Boss_UpdateStep2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_UpdateStep2.inc.c"
 
 MATCH static void func_800C1A98(void) {
     Actor* work = SELF(Actor);
@@ -73,7 +75,8 @@ MATCH static void func_800C1AE8(void) {
 }
 
 /* func_800C1B24 */
-#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
 /* func_800C1B5C */
 MATCH void Boss_DoNothing(void) {
@@ -126,7 +129,8 @@ MATCH void func_800C1B6C(void) {
 }
 
 /* func_800C1C98 */
-#include "overlays/boss/shared/Boss_UpdateModeEnemy2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_UpdateModeEnemy2.inc.c"
 
 /* func_800C1CDC */
 MATCH static void Boss_InitEnemyActionEnemy2(void) {
@@ -134,9 +138,10 @@ MATCH static void Boss_InitEnemyActionEnemy2(void) {
 }
 
 /* func_800C1D40 */
-#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.inc.c"
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
@@ -154,21 +159,24 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 MATCH static void Boss_EndBattle(void) {
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooksSet2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InstallBattleHooksSet2.inc.c"
 
 MATCH static u8 Boss_RunBattleEventSet2(u32 mode) {
     return 0;
 }
 
-#include "overlays/boss/shared/Boss_ChooseBattleEndingSet2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_ChooseBattleEndingSet2.inc.c"
 
 MATCH static void Boss_EndBattleSet2(void) {
 }
 
 /* func_800C1EA0 */
-#include "overlays/boss/shared/Boss_UpdateModeEnemy3.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_UpdateModeEnemy3.inc.c"
 
-#include "overlays/boss/shared/Boss_UpdateSubStep.h"
+#include "overlays/boss/shared/Boss_UpdateSubStep.inc.c"
 
 MATCH static void func_800C1F44(void) {
     SELF(Actor)->param.value = 0;

@@ -1,5 +1,4 @@
 # rule	file	count	reason; the counts only shrink (tools/check_portability.py)
-address	include/area/area.h	1	address table row inside a comment-annotated define list
 address	src/engine/slus/ui_window_line_data_2.c	9	overlay entry addresses in a static initializer; a hook is not a constant expression
 address	src/engine/sound/sound.c	1	heap base held in an integer variable
 address	src/engine/sys/boot/boot.c	2	boot loader load address and thread stacks held in integers

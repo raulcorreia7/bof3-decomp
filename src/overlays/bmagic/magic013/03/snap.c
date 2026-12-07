@@ -179,7 +179,7 @@ MATCH static void func_801EF484(void) {
     if (work->param.timer == 0) {
         work->pick.vars = work->pick.vars - 1;
         if (work->pick.vars == 0) {
-            active              = BATTLE_ACTIVE_WORK;
+            active              = g_BattleEffectBattler;
             active->param.timer = active->param.timer - 1;
             Effect_Reset();
         }

@@ -1,7 +1,7 @@
 /* magic068: one source file; the bytes show no boundary inside this image. */
 #include "magic068_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC18.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateTaskSteps.inc.c"
 
 static void BMagic_ForetellDrawTiles(void);
 

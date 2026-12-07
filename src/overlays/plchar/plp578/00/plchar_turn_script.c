@@ -6,4 +6,4 @@ MATCH void PlChar_UpdateMomoRouteMode(void) {
     g_PlCharMomoRouteStepHandlers[SELF(Actor)->header.step]();
 }
 
-#include "overlays/plchar/shared/PlChar_StartTurnMomo.h"
+#include "overlays/plchar/shared/PlChar_StartTurnMomo.inc.c"

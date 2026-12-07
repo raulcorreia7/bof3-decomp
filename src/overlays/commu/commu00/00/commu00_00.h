@@ -15,16 +15,6 @@
  * and the 60 job rows that pair with them at 0x801455C8. */
 #define FAIRY_VILLAGE_COUNT                   60
 
-/* The village culture levels, 0 to 6 (D_801455C4, gated by `sltiu 7`). */
-#define FAIRY_CULTURE_MAX                     6
-
-/* The exploration trip types: the success roll each one needs
- * (D_801EEC04, read signed by Fairy_ResolveExploreTrips) and the label cap that bounds
- * its random label roll (D_801EEC08, read by Fairy_RollType8Labels). */
-#define FAIRY_EXPLORE_TRIP_NEAR               0
-#define FAIRY_EXPLORE_TRIP_MIDDLE             1
-#define FAIRY_EXPLORE_TRIP_FAR                2
-
 #define FAIRY_EXPLORE_SUCCESS_NEAR            65
 #define FAIRY_EXPLORE_SUCCESS_MIDDLE          55
 #define FAIRY_EXPLORE_SUCCESS_FAR             15
@@ -33,12 +23,8 @@
 #define FAIRY_LABEL_CAP_MIDDLE                20
 #define FAIRY_LABEL_CAP_FAR                   25
 
-/* The job-progress step the copy shop needs before it opens (D_801455C3). */
-#define FAIRY_JOB_PROGRESS_COPY               0xA
-
 /* The fairy job row: 8 bytes, the stride the village code walks
  * (Fairy_UpdateFoodStock, Fairy_QueueCopyJobs). */
-#define FAIRY_JOB_SIZE                        0x8
 #define FAIRY_VARIANT_SIZE                    0x6
 #define FAIRY_VILLAGE_OVERLAY_HEADER_SIZE     0xC
 #define FAIRY_EXPLORE_TRIP_COUNT              3

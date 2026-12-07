@@ -49,7 +49,7 @@ MATCH static void func_801EEC7C(void) {
 MATCH static void func_801EEF44(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         Battle_SelectActiveBattlerScript(4, 0);
-        BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
+        g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         Battle_MarkDamaged(g_Battle.target_selector);
         SELF(PartyMember)->header.mode += 1;
     }

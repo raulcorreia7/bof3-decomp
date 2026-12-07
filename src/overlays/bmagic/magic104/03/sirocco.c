@@ -4,7 +4,7 @@
 static Callback s_BMagicSiroccoWhirlStepHandlers[];
 static Callback s_BMagicSiroccoBurstStepHandlers[];
 
-#include "overlays/bmagic/shared/func_801EEC14.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 
 /* func_801EEC80 */
 MATCH static void BMagic_SiroccoStart(void) {
@@ -164,7 +164,7 @@ MATCH static void BMagic_SiroccoWhirlEnd(void) {
     work            = SELF(PartyMember);
     work->arg.count = work->arg.count + 1;
     if (work->arg.count == 0x18) {
-        active              = BATTLE_ACTIVE_WORK;
+        active              = g_BattleEffectBattler;
         active->param.timer = SELF(PartyMember)->param.timer;
         Effect_Reset();
     }

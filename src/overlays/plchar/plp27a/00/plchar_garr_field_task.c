@@ -1,7 +1,7 @@
 /* plp27a: garr field task. */
 #include "plp27a_00.h"
 
-#include "overlays/plchar/shared/PlChar_RunStepScriptGarr.h"
+#include "overlays/plchar/shared/PlChar_RunStepScriptGarr.inc.c"
 
 /* func_801CE610 */
 MATCH void PlChar_UpdateGarrFieldTaskMode(void) {
@@ -12,24 +12,27 @@ MATCH void PlChar_UpdateGarrFieldTaskMode(void) {
 static s8  PlChar_FindGarrActorSlot(void);
 static s32 PlChar_FollowerInReach(u8 index);
 
-#include "overlays/plchar/shared/PlChar_RunGarrFieldTask.h"
+/* Shared code, placed here for link order. */
+#include "overlays/plchar/shared/PlChar_RunGarrFieldTask.inc.c"
 
 MATCH void PlChar_RunGarrFieldTask(void) {
     PLCHAR_RUN_GARR_FIELD_TASK(func_801CEAE0);
 }
 
-#include "overlays/plchar/shared/PlChar_TickPauseTimer.h"
+/* func_801CE8AC */
+/* Shared code, placed here for link order. */
+#include "overlays/plchar/shared/PlChar_TickPauseTimer.inc.c"
 
 /* func_801CE8AC */
-#include "overlays/plchar/shared/PlChar_FindGarrActorSlot.h"
 
 #include "overlays/plchar/shared/PlChar_FollowerInReach.h"
 
-#include "overlays/plchar/shared/PlChar_CheckFacingFollower.h"
+/* Shared code, placed here for link order. */
+#include "overlays/plchar/shared/PlChar_CheckFacingFollower.inc.c"
 
 /* func_801CEBFC */
 MATCH void PlChar_RunRyuAdultRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharRyuAdultRouteStepHandlers, step, g_Self);
 }
 
-#include "overlays/plchar/shared/PlChar_StartFacingTurn.h"
+#include "overlays/plchar/shared/PlChar_StartFacingTurn.inc.c"

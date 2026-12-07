@@ -22,7 +22,7 @@ static void func_800C2ECC(void);
 static void func_800C2FA4(void);
 
 /* func_800C1864 */
-#include "overlays/boss/shared/Boss_RunMode.h"
+#include "overlays/boss/shared/Boss_RunMode.inc.c"
 
 /* func_800C18A8 */
 MATCH static void Boss_InitEnemyScript(void) {
@@ -43,7 +43,8 @@ MATCH static void Boss_InitEnemyScript(void) {
 }
 
 /* func_800C1960 */
-#include "overlays/boss/shared/Boss_RunStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_RunStep.inc.c"
 
 MATCH static void func_800C19A4(void) {
     SELF(PartyMember)->param.timer = 1;
@@ -61,7 +62,8 @@ MATCH static void func_800C19FC(void) {
 }
 
 /* func_800C1A48 */
-#include "overlays/boss/shared/Boss_UpdateStep2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_UpdateStep2.inc.c"
 
 MATCH static void func_800C1A8C(void) {
     u8 type;
@@ -93,7 +95,8 @@ MATCH static void func_800C1BB0(void) {
     SELF(PartyMember)->header.step++;
 }
 
-#include "overlays/boss/shared/Boss_RaiseEffectPlaying.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_RaiseEffectPlaying.inc.c"
 
 /* func_800C1C40 */
 MATCH static void Boss_UpdateStep4(void) {
@@ -300,7 +303,8 @@ MATCH static void Boss_SpawnEnemyEffect(u8 mode, u8 index) {
     g_BattleEffects[effect_slot & BYTE_MASK].action_step  = index;
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;

@@ -7,4 +7,4 @@ MATCH void PlChar_UpdateReiRouteMode(void) {
     g_PlCharReiRouteStepHandlers[SELF(Actor)->header.step]();
 }
 
-#include "overlays/plchar/shared/PlChar_StartTurn.h"
+#include "overlays/plchar/shared/PlChar_StartTurn.inc.c"

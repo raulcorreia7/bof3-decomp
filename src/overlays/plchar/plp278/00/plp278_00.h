@@ -6,10 +6,7 @@
 #include "overlays/plchar/plchar.h"
 
 /* The SE id multiplier of this image's rare spawn cue. */
-#define CHAR_SPAWN_CUE_SCALE    20
-
-/* The tail callback table's entry count in this image. */
-#define PLCHAR_STEP_TABLE_COUNT 22
+#define CHAR_SPAWN_CUE_SCALE 20
 
 void PlChar_RunGarrFieldTask(void);
 void PlChar_TickPauseTimer(void);

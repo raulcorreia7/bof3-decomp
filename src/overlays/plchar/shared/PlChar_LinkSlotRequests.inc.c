@@ -1,0 +1,28 @@
+/* Launches the facing probe from a free actor slot once the script reaches CHAR_LAUNCH_SCRIPT_PC. */
+MATCH void PlChar_ClaimLinkSlot(void) {
+    Script_AnimStepLoop();
+    if (SELF(Actor)->script_pc == CHAR_LAUNCH_SCRIPT_PC) {
+        SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
+        if (SELF(Actor)->param.actor_slot != GAME_NONE) {
+            g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
+            g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = ACTOR_TYPE_FACING_PROBE;
+        }
+        /* FAKE: retail reads SND_SEPlay as void(s32). */
+        ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);
+        SELF(Actor)->option_flags = 0;
+        SELF(Actor)->header.step++;
+    }
+}
+
+/* Answers the character's script request once ready. */
+MATCH void PlChar_PollScriptRequest(void) {
+    if (SELF(Actor)->option_flags != 0) {
+        if (Script_AnimStepOnce() & BYTE_MASK) {
+            Script_Request(SELF(Actor)->direction);
+            SELF(Actor)->option_flags = 0;
+        }
+    } else if ((Script_AnimStepOnce() & BYTE_MASK) && (g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags == 0)) {
+        SELF(Actor)->rotation              = 0;
+        g_Game.current->u.field.mode.value = 0;
+    }
+}

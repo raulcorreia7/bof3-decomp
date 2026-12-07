@@ -4,7 +4,7 @@
 static void                BMagic_SetTextItemName(u8 item_id, u8 category);
 static const StepHandlers4 s_BMagicPilferCloneStepHandlers;
 
-#include "overlays/bmagic/shared/func_801EEC24.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateRingSteps.inc.c"
 
 /* Sets the steal task up from the effect battler, queues the stolen-item effect, then rolls the steal. */
 /* func_801EEC90 */
@@ -90,7 +90,7 @@ MATCH static void BMagic_PilferWait(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         if (SELF(PartyMember)->arg.count == 0x1E) {
             Battle_SelectActiveBattlerScript(4, 0);
-            BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
+            g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         }
         counter                      = SELF(PartyMember)->arg.count - 1;
         SELF(PartyMember)->arg.count = counter;
@@ -160,7 +160,7 @@ MATCH static void BMagic_PilferCloneRun(void) {
 MATCH static void BMagic_PilferCloneMarkDamaged(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_MarkDamaged(g_Battle.target_selector);
-        BATTLE_ACTIVE_WORK->param.timer -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }

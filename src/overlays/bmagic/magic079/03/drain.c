@@ -358,7 +358,7 @@ MATCH static void BMagic_DrainOrbCEnd(void) {
     work            = SELF(PartyMember);
     work->arg.count = work->arg.count - 1;
     if (work->arg.count == 4) {
-        active              = BATTLE_ACTIVE_WORK;
+        active              = g_BattleEffectBattler;
         active->param.timer = active->param.timer - 1;
         Effect_Reset();
     }
@@ -410,7 +410,7 @@ MATCH static void BMagic_DrainOrbDiscEnd(void) {
     work            = SELF(PartyMember);
     work->arg.count = work->arg.count - 1;
     if (work->arg.count == 4) {
-        active              = BATTLE_ACTIVE_WORK;
+        active              = g_BattleEffectBattler;
         active->param.timer = active->param.timer - 1;
         Effect_Reset();
     }

@@ -41,20 +41,9 @@
 #define ENCOUNTER_ENEMY_COUNT          8
 
 #define MASTER_COUNT                   17
-#define DRAGON_POINTER_COUNT           10
-
-#define ENEMY_COUNT                    1400
-#define ENCOUNTER_COUNT                1600
-#define CHEST_COUNT                    224
-#define GENE_COUNT                     17
-#define CHRYSM_COUNT                   13
-#define FAIRY_COUNT                    720
-#define MANILLO_ITEM_COUNT             165
-#define MANILLO_STOCK_COUNT            16
 
 #define FAIRY_GIFT_COUNT               20
 #define FAIRY_EXPLORE_COUNT            48
-#define FAIRY_PRIZE_COUNT              48
 
 #define ITEM_COUNT                     92
 #define WEAPON_COUNT                   83
@@ -63,7 +52,6 @@
 #define VITAL_ITEM_COUNT               16
 #define SHOP_COUNT                     40
 #define ABILITY_COUNT                  228
-#define LEVEL_COUNT                    693
 #define LEVEL_GROWTH_CHARACTER_COUNT   7
 #define LEVEL_GROWTH_LEVEL_COUNT       99
 
@@ -78,7 +66,6 @@
 #define MANILLO_STOCK_STRIDE           0x0a
 #define FAIRY_GIFT_STRIDE              0x04
 #define FAIRY_EXPLORE_STRIDE           0x02
-#define FAIRY_PRIZE_STRIDE             0x02
 #define ITEM_STRIDE                    0x12
 #define VITAL_ITEM_STRIDE              0x10
 #define WEAPON_STRIDE                  0x18
@@ -87,7 +74,6 @@
 #define SHOP_STRIDE                    0x17
 #define ABILITY_STRIDE                 0x14
 #define LEVEL_STRIDE                   0x08
-#define LEVEL_GROWTH_CHARACTER_STRIDE  (LEVEL_GROWTH_LEVEL_COUNT * LEVEL_STRIDE)
 
 /* The SpawnedActor.type values that have a named handler in g_ActorTypes. */
 typedef enum ActorType {

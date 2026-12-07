@@ -2,7 +2,7 @@
 #include "plp349_00.h"
 #include "engine/game/00/game_00.h"
 
-#include "overlays/plchar/shared/PlChar_RunStepScript.h"
+#include "overlays/plchar/shared/PlChar_RunStepScript.inc.c"
 
 /* func_801CF534 */
 MATCH void PlChar_ClearFieldMode(void) {
@@ -18,10 +18,11 @@ MATCH static void func_801CF554(void) {
 }
 
 /* func_801CF564 */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
+/* func_801CF5A8 */
+/* Shared code, placed here for link order. */
+#include "overlays/plchar/shared/PlChar_UpdateCharacterModes.inc.c"
 
 /* func_801CF5A8 */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
 
 Callback g_PlCharTeepoRouteStepHandlers[3] = {PlChar_StartTurnTeepo, PlChar_RunStepScriptTeepo, Actor_EndRoute};
 
