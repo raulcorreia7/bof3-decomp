@@ -491,7 +491,7 @@ MATCH static void func_801F81F4(u16 value) {
     D_801FE9EC[0] = value;
 }
 
-MATCH void func_801F823C(s16 x, s16 y, s16 height, s16 width) {
+MATCH static void func_801F823C(s16 x, s16 y, s16 height, s16 width) {
     POLY_GT4* prim;
     s16       row;
     s32       half;
