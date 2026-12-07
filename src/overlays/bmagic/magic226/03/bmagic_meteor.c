@@ -130,8 +130,8 @@ MATCH static void BMagic_MeteorStrikeRingPlace(void) {
     s32          z;
 
     if (--SELF(PartyMember)->arg.count == 0) {
-        SELF(PartyMember)->facing = BATTLE_ACTIVE_WORK->facing;
-        src                       = BATTLE_ACTIVE_WORK;
+        SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+        src                       = g_BattleEffectBattler;
         dest                      = SELF(PartyMember);
         dest->pos.x.fixed         = src->pos.x.fixed;
         dest->pos.y.fixed         = src->pos.y.fixed;

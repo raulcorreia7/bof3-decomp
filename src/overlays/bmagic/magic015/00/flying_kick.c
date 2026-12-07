@@ -157,7 +157,7 @@ MATCH static void BMagic_FlyingKickInit(void) {
 MATCH static void BMagic_FlyingKickEnd(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         func_800AFC54();
-        BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
+        g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         Battle_SelectActiveBattlerScript(4, 0);
         SELF(PartyMember)->header.mode += 1;
     }
@@ -594,7 +594,7 @@ MATCH static void BMagic_FlyingKickImageUpdate(void) {
 MATCH static void BMagic_FlyingKickImageStart(void) {
     SELF(PartyMember)->vars[2]   = 0x80;
     SELF(PartyMember)->vars[5]   = -0x10;
-    SELF(PartyMember)->unk_27    = BATTLE_ACTIVE_WORK->unk_27;
+    SELF(PartyMember)->unk_27    = g_BattleEffectBattler->unk_27;
     SELF(PartyMember)->arg.count = 0x14;
     SELF(PartyMember)->timer     = 7;
     SELF(PartyMember)->header.step += 1;

@@ -337,8 +337,8 @@ MATCH static void BMagic_AccessionSequenceWait(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        BATTLE_ACTIVE_WORK->param.timer = 1;
-        SELF(PartyMember)->header.step  = SELF(PartyMember)->header.step + 1;
+        g_BattleEffectBattler->param.timer = 1;
+        SELF(PartyMember)->header.step     = SELF(PartyMember)->header.step + 1;
     }
 }
 
@@ -348,7 +348,7 @@ MATCH static void func_801EFD80(void) {
     PartyMember* active;
     PartyMember* work;
 
-    active = BATTLE_ACTIVE_WORK;
+    active = g_BattleEffectBattler;
     if (active->header.mode == 2) {
         work              = SELF(PartyMember);
         work->header.step = work->header.step + 1;

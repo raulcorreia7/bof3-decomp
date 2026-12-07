@@ -247,7 +247,7 @@ MATCH static void BMagic_TyphoonSpiralSetMatrix(void) {
     long    flags;
 
     PushMatrix();
-    if (BATTLE_ACTIVE_WORK->facing & 0x1) {
+    if (g_BattleEffectBattler->facing & 0x1) {
         setVector(&rot, 0, SELF(PartyMember)->vars[0], 0);
     } else {
         setVector(&rot, SELF(PartyMember)->vars[0], 0, 0);

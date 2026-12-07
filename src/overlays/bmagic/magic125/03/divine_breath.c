@@ -254,7 +254,7 @@ MATCH static void func_801EFAB0(void) {
         counter                      = SELF(PartyMember)->arg.count - 1;
         SELF(PartyMember)->arg.count = counter;
         if (!(counter & BYTE_MASK)) {
-            BATTLE_ACTIVE_WORK->param.timer -= 1;
+            g_BattleEffectBattler->param.timer -= 1;
             Effect_Reset();
         }
     }

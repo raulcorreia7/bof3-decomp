@@ -382,7 +382,7 @@ MATCH static void BMagic_NotingWallFade(void) {
     next        = work->timer + 1;
     work->timer = next;
     if (next == 0x10) {
-        BATTLE_ACTIVE_WORK->param.timer--;
+        g_BattleEffectBattler->param.timer--;
         Effect_Reset();
     }
 }

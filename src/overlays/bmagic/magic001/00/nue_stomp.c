@@ -230,7 +230,7 @@ MATCH static void BMagic_NueStompChildDim(void) {
     }
     if ((s8)SELF(PartyMember)->unk_5D == -128) {
         work   = SELF(PartyMember);
-        source = BATTLE_ACTIVE_WORK;
+        source = g_BattleEffectBattler;
         WorldPos_Copy(&work->pos, &source->pos);
         work->header.step += 1;
     }
@@ -430,7 +430,7 @@ MATCH static void BMagic_NueStompJumpChildDim(void) {
     }
     if ((s8)SELF(PartyMember)->unk_5D == -128) {
         work   = SELF(PartyMember);
-        source = BATTLE_ACTIVE_WORK;
+        source = g_BattleEffectBattler;
         WorldPos_Copy(&work->pos, &source->pos);
         work->header.step += 1;
     }

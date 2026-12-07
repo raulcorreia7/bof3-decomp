@@ -97,7 +97,7 @@ MATCH static void func_801EF234(void) {
 MATCH static void BMagic_DisembowelEnd(void) {
     if (SELF(PartyMember)->param.timer == 0xFF) {
         func_800AFC54();
-        BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
+        g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         Battle_SelectActiveBattlerScript(4, 0);
         SELF(PartyMember)->header.mode += 1;
     }
@@ -144,8 +144,8 @@ MATCH static void BMagic_DisembowelLeadApproach(void) {
     selected = &g_Battle.selected_actor;
     func_800AF2B4(*selected, 0x60);
     if (func_800AF66C(*selected, 0x20000)) {
-        SELF(PartyMember)->arg.vars     = func_800AFF98();
-        BATTLE_ACTIVE_WORK->param.timer = 0xFF;
+        SELF(PartyMember)->arg.vars        = func_800AFF98();
+        g_BattleEffectBattler->param.timer = 0xFF;
         SELF(PartyMember)->header.step++;
     }
 }
@@ -163,7 +163,7 @@ MATCH static void func_801EF5A4(void) {
 
 /* func_801EF608 */
 MATCH static void BMagic_DisembowelLeadWaitSlashes(void) {
-    if ((BATTLE_ACTIVE_WORK->param.timer == 0) && (Script_AnimStepOnce() & BYTE_MASK)) {
+    if ((g_BattleEffectBattler->param.timer == 0) && (Script_AnimStepOnce() & BYTE_MASK)) {
         SELF(PartyMember)->arg.count = 0x10;
         SELF(PartyMember)->header.step += 1;
     }
@@ -196,7 +196,7 @@ MATCH static void func_801EF720(void) {
     SELF(PartyMember)->unk_5F -= 8;
     if ((s8)SELF(PartyMember)->unk_5D == -128) {
         work   = SELF(PartyMember);
-        source = BATTLE_ACTIVE_WORK;
+        source = g_BattleEffectBattler;
         WorldPos_Copy(&work->pos, &source->pos);
         work->header.step += 1;
     }
@@ -208,7 +208,7 @@ MATCH static void BMagic_DisembowelLeadBrighten(void) {
     SELF(PartyMember)->unk_5E += 0x10;
     SELF(PartyMember)->unk_5F += 0x10;
     if ((s8)SELF(PartyMember)->unk_5D == 0) {
-        BATTLE_ACTIVE_WORK->param.timer = 0xFF;
+        g_BattleEffectBattler->param.timer = 0xFF;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -246,7 +246,7 @@ MATCH static void BMagic_DisembowelShadowStart(void) {
         SELF(PartyMember)->unk_2B = 0;
         SELF(PartyMember)->unk_27 = g_BattleEffectBattler->unk_27;
         work                      = SELF(PartyMember);
-        source                    = BATTLE_ACTIVE_WORK;
+        source                    = g_BattleEffectBattler;
         WorldPos_Copy(&work->pos, &source->pos);
         work->header.step += 1;
     }
@@ -314,7 +314,7 @@ MATCH static void func_801EFD10(void) {
         if (SELF(PartyMember)->param.timer == 7) {
             Battle_MarkDamaged(g_Battle.target_selector);
         }
-        BATTLE_ACTIVE_WORK->param.timer -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }

@@ -230,7 +230,7 @@ MATCH static void BMagic_RottenBreathMoteFly(void) {
 MATCH static void BMagic_RottenBreathMoteEnd(void) {
     Battle_ProjectRange();
     BMagic_RottenBreathMoteDraw();
-    BATTLE_ACTIVE_WORK->param.timer -= 1;
+    g_BattleEffectBattler->param.timer -= 1;
     SELF(PartyMember)->header.flags = 0;
     SELF(PartyMember)->header.mode  = 0;
     SELF(PartyMember)->header.step  = 0;

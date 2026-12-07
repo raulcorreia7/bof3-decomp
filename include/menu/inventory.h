@@ -19,11 +19,9 @@
  * Category codes match ITEM_CATEGORY_* in game/item.h.
  */
 
-#define INV_SLOTS_PER_CATEGORY  128
-#define INV_ID_PTR_TABLE_COUNT  5
-#define INV_QTY_PTR_TABLE_COUNT 4
+#define INV_SLOTS_PER_CATEGORY 128
 
-#define INV_VITAL_ITEM_SLOTS    32
+#define INV_VITAL_ITEM_SLOTS   32
 
 /* One id row and one count row per ITEM_CATEGORY_ITEM..ITEM_CATEGORY_ACCESSORY. */
 /* D_8014504C */

@@ -7,38 +7,30 @@
 #include <string.h>
 
 /* Save-directory entries and the address of the save file buffer (g_SaveHeader, then the save data). */
-#define SAVE_DIR_NAME_MAX        20
-#define SAVE_DIR_SIZE            0x18
-#define SAVE_FILE_ADDR           0x800C1800u
+#define SAVE_DIR_NAME_MAX    20
+#define SAVE_DIR_SIZE        0x18
+#define SAVE_FILE_ADDR       0x800C1800u
 
 /* Card-name table dimensions. */
-#define CARD_NAME_MAX            8
-#define CARD_NAME_SIZE           0x30
-#define CARD_WILDCARD_MAX        4
-#define CARD_PORT_PREFIX_LENGTH  6
-#define CARD_GAME_ID_LENGTH      6
-#define CARD_PORT_PATTERN_LENGTH 7
+#define CARD_NAME_MAX        8
+#define CARD_NAME_SIZE       0x30
+#define CARD_WILDCARD_MAX    4
 
-/* PSX TIM constants and record dimensions. */
-#define TIM_MAGIC                0x10
-
-#define TIM_HEADER_SIZE          0x08
-#define TIM_CLUT_BLOCK_SIZE      0x2C
-#define TIM_IMAGE_BLOCK_SIZE     0x8C
-#define TIM_ICON_SIZE            0xC0
-#define TIM_CLUT_COLORS          16
-#define TIM_IMAGE_WORDS          64
-#define TIM_ICON_COUNT           3
-#define TIM_ICON_PIXEL_SIZE      16
+#define TIM_HEADER_SIZE      0x08
+#define TIM_CLUT_BLOCK_SIZE  0x2C
+#define TIM_IMAGE_BLOCK_SIZE 0x8C
+#define TIM_ICON_SIZE        0xC0
+#define TIM_CLUT_COLORS      16
+#define TIM_IMAGE_WORDS      64
 
 /* Memory card file header layout (the PsyQ sample's _CARD). */
-#define SAVE_MAGIC_SIZE          2
-#define SAVE_TITLE_SIZE          64
-#define SAVE_RESERVE_SIZE        28
-#define SAVE_ICON_CLUT_SIZE      0x20
-#define SAVE_ICON_SIZE           0x80
-#define SAVE_ICON_COUNT          3
-#define SAVE_HEADER_SIZE         0x200
+#define SAVE_MAGIC_SIZE      2
+#define SAVE_TITLE_SIZE      64
+#define SAVE_RESERVE_SIZE    28
+#define SAVE_ICON_CLUT_SIZE  0x20
+#define SAVE_ICON_SIZE       0x80
+#define SAVE_ICON_COUNT      3
+#define SAVE_HEADER_SIZE     0x200
 
 typedef enum TimFlags {
     TIM_FLAG_CLUT = 1 << 3,

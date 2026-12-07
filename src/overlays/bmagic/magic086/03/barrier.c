@@ -114,7 +114,7 @@ MATCH static void BMagic_BarrierDiscWait(void) {
     PartyMember* active;
     PartyMember* work;
 
-    active = BATTLE_ACTIVE_WORK;
+    active = g_BattleEffectBattler;
     if (active->param.timer == 2) {
         work              = SELF(PartyMember);
         work->header.step = work->header.step + 1;

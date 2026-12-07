@@ -55,10 +55,10 @@ static inline void BMagic_OrbitProjectionStep(s32 depth) {
 
     velocity            = rcos(angle) * g_ScratchPad.cells.words[0];
     member              = SELF(PartyMember);
-    member->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed + velocity;
+    member->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + velocity;
 
     velocity                       = rsin(*angle_cell) * g_ScratchPad.cells.words[0];
-    SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed + velocity;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + velocity;
 
     if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->header.step++;

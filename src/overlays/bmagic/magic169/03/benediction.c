@@ -216,7 +216,7 @@ MATCH static void BMagic_BenedictionChildFade(void) {
 /* func_801EF7D0 */
 MATCH static void BMagic_BenedictionMemberEnd(void) {
     if (SELF(PartyMember)->param.timer == 0) {
-        BATTLE_ACTIVE_WORK->param.timer -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         if (Battle_SlotIsBlocked(SELF(PartyMember)->pick.battler) & BYTE_MASK) {
             Battle_MarkDamaged(SELF(PartyMember)->pick.battler);
         }

@@ -273,7 +273,7 @@ MATCH static void BMagic_SacrificeCloneUpdate(void) {
 
 /* func_801EFFE8 */
 MATCH static void BMagic_SacrificeCloneStart(void) {
-    SELF(PartyMember)->unk_27 = BATTLE_ACTIVE_WORK->unk_27;
+    SELF(PartyMember)->unk_27 = g_BattleEffectBattler->unk_27;
     SELF(PartyMember)->header.step++;
 }
 
@@ -290,7 +290,7 @@ MATCH static void BMagic_SacrificeCloneHide(void) {
     SELF(PartyMember)->unk_5F -= 16;
     if ((s8)SELF(PartyMember)->unk_5D == -128) {
         work   = SELF(PartyMember);
-        source = BATTLE_ACTIVE_WORK;
+        source = g_BattleEffectBattler;
         WorldPos_Copy(&work->pos, &source->pos);
         work->header.step += 1;
     }

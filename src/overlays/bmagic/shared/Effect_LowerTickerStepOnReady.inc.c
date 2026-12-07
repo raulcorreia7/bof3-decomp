@@ -2,7 +2,7 @@
 /* func_801EFA70 (magic004), func_801EF158 (magic161) */
 MATCH void Effect_LowerTickerStepOnReady(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
-        BATTLE_ACTIVE_WORK->param.timer--;
+        g_BattleEffectBattler->param.timer--;
         SELF(PartyMember)->header.step++;
     }
 }

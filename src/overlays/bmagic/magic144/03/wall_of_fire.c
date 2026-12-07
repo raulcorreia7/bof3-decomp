@@ -109,7 +109,7 @@ MATCH void BMagic_WallOfFireTargetEnd(void) {
     if (SELF(PartyMember)->param.timer == 0x80) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
-        BATTLE_ACTIVE_WORK->param.timer -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }

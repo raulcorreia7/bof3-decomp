@@ -168,7 +168,7 @@ MATCH static void BMagic_NotingQuadEnd(void) {
     count       = work->timer - 1;
     work->timer = count;
     if (count == 0) {
-        active = BATTLE_ACTIVE_WORK;
+        active = g_BattleEffectBattler;
         active->param.timer--;
         Actor_Clear();
     }
