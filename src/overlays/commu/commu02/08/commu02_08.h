@@ -156,7 +156,7 @@ extern u8             D_801F2944;
 extern u8             D_801F2945;
 extern u8             D_801F294F;
 
-u8 Party_FindJoinedCharacter(u8);
+u8 Party_FindJoinedCharacter(u8 arg);
 
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 /* func_801D2E60 */
@@ -168,7 +168,7 @@ void FairyCasino_DrawZennyWindow(s32 x, s32 y);
 void FairyCasino_DrawValueWindow(s32 x, s32 y, u8 mode);
 /* Fairy_RollWordIndex */
 /* func_801D7EA0 */
-u8   Fairy_FindActiveJob(u8);
+u8   Fairy_FindActiveJob(u8 arg);
 /* func_801DA114 */
 s8   Fairy_UpdateNameEntry();
 /* func_801DA8E8 */

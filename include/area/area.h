@@ -522,7 +522,7 @@ void Area_DrawScreenTint(void);
 void Actor_FreePaletteFades(void);
 void Actor_Reveal(void);
 void Actor_TrackFocus(void);
-void GFX_DrawShadedDisc(s16, s16, s16, u8, u8);
+void GFX_DrawShadedDisc(s16 x, s16 y, s16 radius, u8 center_shade, u8 rim_shade);
 
 /* The flock tables the area flocks share: four velocities and their script rows. */
 extern Vec2U16 g_FlockVelocity[4];

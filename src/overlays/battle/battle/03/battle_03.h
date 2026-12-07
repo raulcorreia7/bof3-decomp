@@ -1057,7 +1057,7 @@ void               Battle_BuildTurnOrder(void);
 void               Battle_CancelTurn(u8 battler_index);
 void               Battle_DrawEventPanelFrame(s32 x, s32 y);
 void               Battle_StepGaugeScale(u8* scale, s16* max_value, s16* last_max, s16* value, s16* target, u8* delta, s16* steps, s8* direction);
-void               func_801EA530(u8* active_flag, u32, u32, u32, s16* share, u8* budget, s16* counter, u8* clear_flag);
+void               func_801EA530(u8* active_flag, u32 arg1, u32 arg2, u32 arg3, s16* share, u8* budget, s16* counter, u8* clear_flag);
 extern volatile u8 D_801F0000[];
 /* The effect entry points this overlay calls by their fixed address. */
 void               func_801EEEC8(void);
