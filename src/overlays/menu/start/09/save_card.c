@@ -111,7 +111,7 @@ MATCH s32 SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset) {
 
 /* Tests software-card events in order and returns the first active event. */
 /* func_801EEEC8 */
-MATCH s32 Menu_SaveWaitSoftwareEvent(void) {
+MATCH static s32 Menu_SaveWaitSoftwareEvent(void) {
     for (;;) {
         if (TestEvent(g_SysCardSoftwareIoEvent) != 0) {
             return CARD_EVENT_OK;
