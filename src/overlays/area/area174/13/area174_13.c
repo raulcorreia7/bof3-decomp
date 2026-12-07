@@ -1,12 +1,12 @@
 /* area174: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area174_13.h"
 
-static void Area_MyriaRoomClearParticles(void);
+static void      Area_MyriaRoomClearParticles(void);
 static AreaShot* Area_MyriaRoomFindParticle(void);
-static void Area_MyriaRoomInitParticle(AreaShot* shot);
-static u8   Area_UpdateShots(void);
-static void Area_MyriaRoomDrawBurst(s32* pos, s16 radius_x, s16 radius_y, u16 rotation, u8 center_shade, u8 rim_shade);
-static u16  Area_MyriaRoomScreenAngle(s32* from, s32* to);
+static void      Area_MyriaRoomInitParticle(AreaShot* shot);
+static u8        Area_UpdateShots(void);
+static void      Area_MyriaRoomDrawBurst(s32* pos, s16 radius_x, s16 radius_y, u16 rotation, u8 center_shade, u8 rim_shade);
+static u16       Area_MyriaRoomScreenAngle(s32* from, s32* to);
 
 /* func_801F2C04 */
 MATCH static s32 Area_MyriaRoomParticlesUpdate(void) {
