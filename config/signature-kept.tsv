@@ -16,20 +16,18 @@ src/engine/sound/xa/xa.c	SND_XAStartStream	cast-function-type	left by the engine
 src/engine/state/mode/game_scenario_dispatch.c	func_801C2018	cast-function-type	left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter
 src/engine/ui/message/ui_message_rows.c	UI_MessageDrawPresetCursor	cast-function-type	left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter
 src/engine/worldmap/worldmap.c	Actor_ScreenSpriteStart	cast-function-type	left by the engine and scenario pass: retail call passes 2 arguments to a function that takes 1, the rest left in registers
-src/overlays/area/area016/13/area_flock.c	func_801F40C4	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area033/13/area_flock.c	Area_WorldMapDrawHUD	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area052/13/area052_13.c	func_801F4290	cast-function-type	pending area: caller reads the result as s32, the definition returns s16
-src/overlays/area/area052/13/area052_13.c	func_801F431C	cast-function-type	pending area: caller reads the result as s32, the definition returns s16
-src/overlays/area/area074/13/area074_13.h	func_801F2D48	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area077/14/area077_14.c	Area_LighthouseTraceAim	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area077/14/area077_14.c	Area_LighthouseTraceTune	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area086/13/area086_13.c	func_801F2D28	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area099/13/area099_13.c	Area_StartTurnScript	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area150/13/area150_13.h	func_801F2C38	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area172/13/area172_13.c	Area_TeepoFightFallStep	cast-function-type	pending area: caller reads the result as s32, the definition returns s16
-src/overlays/area/area193/13/area193_13.h	Area_RefillWaterJugs	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/shared/Area_DrawHUDBanner.inc.c	Area_DrawHUDBanner	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/shared/Area_DrawHUDValue.inc.c	Area_DrawHUDValue	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
+src/overlays/area/area016/13/area_flock.c	func_801F40C4	cast-function-type	plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48
+src/overlays/area/area033/13/area_flock.c	Area_WorldMapDrawHUD	cast-function-type	plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48
+src/overlays/area/area052/13/area052_13.c	func_801F4290	cast-function-type	plain Area_HeightSample call (s16 return) adds the sign extension: first differing instruction sll v0,v0,0x8 becomes sll v0,v0,0x10
+src/overlays/area/area052/13/area052_13.c	func_801F431C	cast-function-type	plain Area_HeightSample call (s16 return) adds the sign extension: first differing instruction sll v0,v0,0x8 becomes sll v0,v0,0x10
+src/overlays/area/area074/13/area074_13.h	func_801F2D48	cast-function-type	plain SND_SEPlay call (u16 parameter) adds the mask and moves the code after it: first differing instruction bne v1,v0 targets 0x260 instead of 0x258
+src/overlays/area/area086/13/area086_13.c	func_801F2D28	cast-function-type	plain SYS_ClearFlag call (u8 parameter) narrows the load: first differing instruction lhu a1,52(a1) becomes lbu
+src/overlays/area/area099/13/area099_13.c	Area_StartTurnScript	cast-function-type	plain SND_SEPlay call (u16 parameter) adds the mask: first differing instruction addiu a0,a0,256 moves out of the jal delay slot
+src/overlays/area/area150/13/area150_13.h	func_801F2C38	cast-function-type	plain Item_Add call (u8 parameters) adds the mask: first differing instruction andi v0,v0,0xffff moves
+src/overlays/area/area172/13/area172_13.c	Area_TeepoFightFallStep	cast-function-type	plain Area_HeightRead call (s16 return) adds the sign extension: first differing instruction sll v0,v0,0x10 reads a1 instead of v0
+src/overlays/area/area193/13/area193_13.h	Area_RefillWaterJugs	cast-function-type	plain Item_Add call (u8 parameters) adds the mask: first differing instruction andi v0,v0,0xffff moves
+src/overlays/area/shared/Area_DrawHUDBanner.inc.c	Area_DrawHUDBanner	cast-function-type	plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48
+src/overlays/area/shared/Area_DrawHUDValue.inc.c	Area_DrawHUDValue	cast-function-type	plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48
 src/overlays/battle/battle/15/battle_15.h	Battle_ApplyFormationStats	cast-function-type	Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)
 src/overlays/battle/battle/15/battle_15.h	Battle_CastCharge	cast-function-type	Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)
 src/overlays/battle/battle/15/battle_15.h	Battle_CastFlyingKick	cast-function-type	Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)
