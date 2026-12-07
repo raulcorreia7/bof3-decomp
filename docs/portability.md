@@ -24,6 +24,6 @@ never edits a game file. The decomp holds no port hooks.
 4. A new seam macro needs a line naming the compiler or platform cause, a site that needs it, and both definitions.
    Prefer standard C at the site when the bytes hold.
 
-`config/portability-kept.tsv` lists each remaining violation as `rule<TAB>file<TAB>count<TAB>reason`. A count that differs
+`config/kept/portability.tsv` lists each remaining violation as `rule<TAB>file<TAB>count<TAB>reason`. A count that differs
 from the file's real count fails, so the list only shrinks. `tools/tests/test_mem_seam.py` compiles with a translating
 `PSX_ADDR` and checks that no literal-to-pointer cast is left outside the hook.

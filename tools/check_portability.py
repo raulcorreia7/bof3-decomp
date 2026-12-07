@@ -6,7 +6,7 @@
    (a `#define` that names an address is the one other place).
 3. No `__attribute__`, `asm`, `typeof` or statement expression outside include/match/match.h.
 
-A violation must be counted in config/portability-kept.tsv (`rule<TAB>file<TAB>count<TAB>reason`). A count that differs from the
+A violation must be counted in config/kept/portability.tsv (`rule<TAB>file<TAB>count<TAB>reason`). A count that differs from the
 file's real count fails both ways, so the list only shrinks.
 
 Usage: tools/check_portability.py
@@ -21,7 +21,7 @@ from collections import Counter
 from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
 
-KEPT = "config/portability-kept.tsv"
+KEPT = "config/kept/portability.tsv"
 SEAMS = {"include/match/match.h", "include/psx/mem.h"}
 MEMORY_SEAM = ("include/psx/",)
 CONDITIONAL = re.compile(r"^\s*#\s*(?:if|ifdef|ifndef|elif)\b(.*)")

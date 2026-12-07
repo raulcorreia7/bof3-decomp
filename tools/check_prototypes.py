@@ -10,7 +10,7 @@ Sites, one per (file, function, class); the SDK headers in include/psyq/ are the
 - empty-parens: a declaration written `f()`: unprototyped, so the caller promotes narrow arguments; write `(void)` or the
   full list. A definition written with empty parentheses is the same.
 
-A site must be a row of config/prototypes-kept.tsv (`file<TAB>function<TAB>class<TAB>reason`). A site with no row, a
+A site must be a row of config/kept/prototypes.tsv (`file<TAB>function<TAB>class<TAB>reason`). A site with no row, a
 row with no reason and a row for a site that no longer exists each fail the check, so the list only shrinks. A reason
 that starts with `pending` marks a family not processed yet; the check lists those by family.
 `--fix` rewrites prototypes from their definition (unnamed, name-differs, empty-parens); the build then decides per site.
@@ -29,7 +29,7 @@ from pathlib import Path
 from bof3.core.paths import ROOT
 from bof3.source import ctext, decls
 
-KEPT = "config/prototypes-kept.tsv"
+KEPT = "config/kept/prototypes.tsv"
 CLASSES = ("unnamed", "name-differs", "placeholder", "empty-parens")
 PLACEHOLDER = re.compile(r"^(?:arg\d+|a\d+|param_\d+)$")
 NAMED_POINTER = re.compile(r"\(\s*\*\s*\w+\s*\)")
