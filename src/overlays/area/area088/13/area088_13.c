@@ -278,7 +278,7 @@ MATCH void Area_RunStepAndSubStep_801F4004(void) {
 
 /* D_801F58DC */
 Callback g_AreaModeHandlers[9] = {
-    Area_TrailStart, (Callback)Area_TrailRise, Area_TrailHold, Area_TrailFade, Area_AdvanceMode, Area_AdvanceMode_801F2EA8, Area_AdvanceMode_801F2EC8, Area_AdvanceMode_801F2EE8, Area_ClearActor,
+    Area_TrailStart, Area_TrailRise, Area_TrailHold, Area_TrailFade, Area_AdvanceMode, Area_AdvanceMode_801F2EA8, Area_AdvanceMode_801F2EC8, Area_AdvanceMode_801F2EE8, Area_ClearActor,
 };
 
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */
