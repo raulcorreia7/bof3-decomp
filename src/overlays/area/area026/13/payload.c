@@ -452,23 +452,9 @@ PanelPiece g_AreaDefTarget0[7] = {
 
 AreaDefRow g_AreaDefRows[1] = {{{7, 255, 0, 0}, g_AreaDefTarget0}};
 
-Callback g_AreaSteps[17] = {Area_AnswerPickMessageScript,
-                            UI_MessageAnswerSelectValue,
-                            Area_SetFlag41ClearFlag40,
-                            Area_ClearFlag41,
-                            Area_SetFlag40,
-                            Area_ClearFlag40,
-                            Area_SetFlag43,
-                            Area_ClearFlag43,
-                            Area_SetFlag44,
-                            Area_ClearFlag44,
-                            Area_GiveEgg,
-                            Area_SubCameraOffsetY20,
-                            Area_AddCameraOffsetY20,
-                            func_801F3280,
-                            func_801F32B8,
-                            Area_SetFlag46,
-                            func_801F3360};
+Callback g_AreaSteps[17] = {Area_AnswerPickMessageScript, UI_MessageAnswerSelectValue, Area_SwitchGuardWatchY,  Area_DisableGuardWatchY,  Area_EnableGuardWatchX, Area_DisableGuardWatchX,
+                            Area_EnablePatrolWatchX,      Area_DisablePatrolWatchX,    Area_EnablePatrolWatchY, Area_DisablePatrolWatchY, Area_GiveEgg,           Area_SubCameraOffsetY20,
+                            Area_AddCameraOffsetY20,      Area_ResetCameraBGM,         Area_SpawnEmotionIcon,   Area_DisableGateWatch,    Area_SpawnSpinEffect};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

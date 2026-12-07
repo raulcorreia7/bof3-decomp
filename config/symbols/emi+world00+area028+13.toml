@@ -2,13 +2,20 @@
 g_RingScreenPoints = { addr = 0x800E4A04, source = "Screen points of the area028 ring: 4 bytes per ring cell, whose halfwords place the cell on the screen." }
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RingStart = { addr = 0x801F2C48, type = "func", source = "Clears the roof ring particle slots and starts the ring expansion." }
+Area_RingUpdate = { addr = 0x801F2C80, type = "func", source = "Expands the roof ring radius and updates its glowing fan and particles." }
 Area_ClearActor = { addr = 0x801F2D1C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_RingDrawDot = { addr = 0x801F2D3C, type = "func", source = "Projects and draws one particle dot clipped inside the roof ring polygon." }
 Area_ClearRingSlots = { addr = 0x801F2F5C, type = "func", source = "clears every slot of the position ring work" }
 Area_InitRingSlot = { addr = 0x801F2FB0, type = "func", source = "marks a slot used with a random offset and scale" }
 Area_FindFreeRingSlot = { addr = 0x801F3004, type = "func", source = "first work slot whose in-use byte is zero" }
+Area_RingUpdateDots = { addr = 0x801F3060, type = "func", source = "Shrinks and draws active roof ring particles and spawns replacements." }
+Area_RingDrawFan = { addr = 0x801F318C, type = "func", source = "Projects the 32-vertex Gouraud triangle fan for the manor roof ring." }
 Area_DoNothing = { addr = 0x801F3414, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_DoNothing_801F341C = { addr = 0x801F341C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_SpawnRingEffect = { addr = 0x801F3424, type = "func", source = "Spawns the McNeil Manor roof ring effect actor at the rooftop point." }
 g_AreaExits = { addr = 0x801F34B4, source = "Exit records of the area program, 12 bytes each, read by Area_RequestLinkAtCell through AreaLoad.exits." }
+g_AreaUnk2C = { addr = 0x801F34F0, source = "AreaLoad.unk_2C records for McNeil Manor Roof." }
 g_AreaSetupStream = { addr = 0x801F3568, source = "Setup stream of the area program, run by Area_RunSetupStream when the area loads." }
 g_AreaScript0 = { addr = 0x801F363C, source = "Actor script 0, run by Script_Run through AreaLoad.scripts." }
 g_AreaScript1 = { addr = 0x801F36C4, source = "Actor script 1, run by Script_Run through AreaLoad.scripts." }
@@ -55,3 +62,5 @@ g_AreaCameraScripts = { addr = 0x801F3D94, source = "Table of the camera scripts
 g_AreaSetupChain0 = { addr = 0x801F3DA0, source = "Setup chain 0 of the area program, read by the actor turn and wander steps through AreaLoad.setup_lists." }
 g_AreaSetupLists = { addr = 0x801F3DAC, source = "Table of the area program setup chains, indexed by message id." }
 g_AreaAreaScripts = { addr = 0x801F3DB0, source = "Area script handlers of the area program, run by op CALL_AREA_SCRIPT (AreaLoad.area_scripts)." }
+g_AreaLoad = { addr = 0x801F3DBC, source = "Area program record referenced by g_AreaLoads[AREA_MCNEIL_MANOR_ROOF]." }
+s_AreaRingSlot = { addr = 0x801F3E00, source = "Active ring particle slot pointer walked by the roof ring handlers." }

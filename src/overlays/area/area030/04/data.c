@@ -87,7 +87,8 @@ Callback g_FishingHUDInitStepHandlers[3] = {
     Fishing_HUDTintDarken,
     Fishing_SelectHUDMode,
 };
-u8 D_801E1D0C[4] = {
+/* D_801E1D0C */
+u8 g_FishingMarkerFrames[4] = {
     0xC0,
     0xD0,
     0xE0,
@@ -134,7 +135,8 @@ Callback g_FishingReelGaugeStepHandlers[3] = {
 Callback g_FishingPopupModeHandlers[5] = {
     Area_DoNothing, Fishing_PopupInit, Fishing_PopupSlideIn, Fishing_PopupHold, Fishing_PopupSlideOut,
 };
-u16 D_801E1DA0[6] = {
+/* D_801E1DA0 */
+u16 g_FishingPopupScenes[6] = {
     0x0208, 0xFFFF, 0x0209, 0x020A, 0xFFFF, 0x0000,
 };
 static u8             s_FishingCastingLabel[12]       = "Casting>>>";
@@ -178,33 +180,35 @@ Callback g_FishingPromptStepHandlers[13] = {
 };
 /* D_801E1F78 */
 Callback g_FishingStepHandlers[17] = {
-    Area_DoNothing,          Fishing_InitCursor,        Fishing_StepPanelBack,    Fishing_DrawCue0,      Fishing_DrawCue1,
+    Area_DoNothing,          Fishing_InitCursor,        Fishing_StepPanelBack,    Fishing_DrawRodPage,   Fishing_DrawLurePage,
     Fishing_ShopPageSlideIn, Fishing_CatchPageNext,     Fishing_CatchPageSlideIn, Fishing_CatchPageShow, Fishing_CatchPageIconOut,
-    Fishing_CatchPageIconIn, Fishing_CatchPageSlideOut, Fishing_RecordInit,       func_801D5398,         Fishing_RecordShow,
-    func_801D5574,           Fishing_UpdateSubStepByMode,
+    Fishing_CatchPageIconIn, Fishing_CatchPageSlideOut, Fishing_RecordInit,       Fishing_RecordSlideIn, Fishing_RecordShow,
+    Fishing_RecordSlideOut,  Fishing_UpdateSubStepByMode,
 };
 /* D_801E1FBC */
 Callback g_FishingModeModeHandlers[6] = {
     Fishing_UpdateSubStep_801D576C, Fishing_RunSubStep_801D5C48, Fishing_RunSubStep_801D6000,
     Fishing_RunSubStep_801D6554, Fishing_RunSubStep_801D69E8, Fishing_RunSubStep_801D6EC4,
 };
-Callback D_801E1FD4[5] = {
-    func_801D57B0, func_801D5958, func_801D5A48, Fishing_AnimateActor, func_801D5B70,
+/* D_801E1FD4 */
+Callback g_FishingGuideIntroHandlers[5] = {
+    Fishing_GuideRyuInit, Fishing_GuideRyuStep, Fishing_GuideFishInit, Fishing_GuideStepActor, Fishing_GuideCastInit,
 };
 /* Step rows: a sound byte, a state byte, the handler table and two more
  * byte columns, all read with the same row index. */
 static struct FishingStepRows s_FishingStepRows = {
     {0x01},
     {0x10, 0x02, 0x14, 0x03, 0x1E, 0x04, 0x10, 0x03, 0x10, 0x04, 0x10, 0x03, 0x10, 0x05, 0x1E, 0x03, 0x10, 0x06, 0x1E, 0xFF, 0x02, 0x00, 0x00},
-    {func_801D5C8C, Fishing_ScrollBanner},
+    {Fishing_GuideGaugeInit, Fishing_ScrollBanner},
     {0x01},
     {0x3C},
     {0x00, 0x02, 0x1E, 0x01, 0x03, 0x3C, 0x02, 0xFF, 0x00, 0x00},
 };
-Callback D_801E2014[4] = {
-    func_801D6044,
+/* D_801E2014 */
+Callback g_FishingGuideDepthHandlers[4] = {
+    Fishing_GuideDepthInit,
     Fishing_ScrollTitleBanner,
-    func_801D6414,
+    Fishing_GuideBiteInit,
     Fishing_BlinkUntilTimeout,
 };
 static struct FishingBannerRows s_FishingBannerRows = {
@@ -214,46 +218,57 @@ static struct FishingBannerRows s_FishingBannerRows = {
         0, 2, 16, 0, 3, 30, 1, 4, 8, -1, 3, 8, -1, 4, 8, -1, 3, 16, 1, 5, 30, 1, 3, 16, 1, 6, 30, 1, 9, 90, 80, 0, 0, 0,
     },
 };
-Callback D_801E2048[2] = {
-    func_801D6598,
-    func_801D6684,
+/* D_801E2048 */
+Callback g_FishingGuideTechHandlers[2] = {
+    Fishing_GuideTechInit,
+    Fishing_GuideTechStep,
 };
 static u8 s_FishingCells[32] = {
     0x01, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0xFF,
 };
-u8       D_801E2070[][2] = {{0x92, 0x00}, {0x81, 0x00}};
-Callback D_801E2074[2]   = {
-    func_801D6A2C,
-    func_801D6CB0,
+/* D_801E2070 */
+u8       g_FishingTechGlyphs[][2]      = {{0x92, 0x00}, {0x81, 0x00}};
+/* D_801E2074 */
+Callback g_FishingGuideReelHandlers[2] = {
+    Fishing_GuideReelInit,
+    Fishing_GuideReelStep,
 };
-FishingAnimationStep D_801E207C[] = {
+/* D_801E207C */
+FishingAnimationStep g_FishingGuideReelSteps[] = {
     {7, 16, -1, -1}, {8, 8, -2, -2},  {7, 8, -1, -1}, {8, 8, -2, -2},  {7, 8, -1, 1}, {-121, 16, 0, 1}, {0, 16, 2, 2},  {6, 8, -1, 0},  {-121, 8, 0, 1},
     {5, 8, -1, -1},  {-121, 8, 0, 0}, {0, 16, 2, 1},  {-121, 8, 0, 0}, {0, 8, 2, 1},  {8, 8, -2, -2},   {7, 8, -1, -1}, {5, 8, -1, -1}, {-1, 0, 0, 0},
 };
-Callback D_801E20C4[2] = {
-    func_801D6F08,
-    func_801D6F34,
+/* D_801E20C4 */
+Callback g_FishingGuideTensionHandlers[2] = {
+    Fishing_GuideTensionInit,
+    Fishing_GuideTensionStep,
 };
-FishingAnimationStep D_801E20CC[] = {
+/* D_801E20CC */
+FishingAnimationStep g_FishingGuideTensionSteps[] = {
     {7, 8, -1, 2}, {5, 8, -1, 1},  {7, 8, -1, -1}, {5, 8, -1, -1}, {-121, 16, 0, 1}, {8, 8, -2, -2}, {-121, 8, 0, 1}, {0, 16, 2, 1},  {-121, 8, 0, 2},
     {7, 8, -1, 1}, {8, 8, -2, -1}, {7, 8, -1, 0},  {6, 8, -1, -1}, {-121, 8, 0, 2},  {7, 8, -1, 1},  {8, 8, -2, -2},  {9, 90, -1, 2}, {-1, 0, 0, 0},
 };
-u16 D_801E2114[6] = {
+/* D_801E2114 */
+u16 g_FishingGuideTitles[6] = {
     0x0071, 0x0075, 0x007A, 0x0081, 0x008A, 0x008A,
 };
-u16 D_801E2120[54] = {
+/* D_801E2120 */
+u16 g_FishingGuideLines[54] = {
     0x0072, 0x0073, 0xFFFF, 0x0074, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0x0076, 0x0077, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0x0078, 0x0079,
     0x007B, 0x007C, 0x0093, 0xFFFF, 0x007D, 0x007E, 0x007F, 0x0080, 0xFFFF, 0x0082, 0x0083, 0x0084, 0x0085, 0xFFFF, 0x0086, 0x0087, 0x0088, 0x0089,
     0x008B, 0x008C, 0x008D, 0x008E, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0x008F, 0x0090, 0x0091, 0x0092, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
 };
-PanelTexture D_801E218C[] = {
+/* D_801E218C */
+PanelTexture g_FishingWindowFills[] = {
     {0x0000, 0x0098, 0x0008, 0x0008, 0x0340}, {0x0010, 0x0098, 0x0008, 0x0008, 0x0340}, {0x0000, 0x00C8, 0x0008, 0x0008, 0x0380},
     {0x0010, 0x00C8, 0x0008, 0x0008, 0x0380}, {0x00A0, 0x0090, 0x0010, 0x0008, 0x0340},
 };
 static u8                       s_FishingGearRule[12] = "GearDataRule";
-u8                              D_801E21CC[]      = "ROD";
+/* D_801E21CC */
+u8                              g_FishingRodLabel[]   = "ROD";
 /* "LURE" read as a word by the cursor draw. */
-s32                             D_801E21D0        = 0x4552554C;
+/* D_801E21D0 */
+s32                             g_FishingLureLabel    = 0x4552554C;
 static struct FishingMenuLabels s_FishingMenuLabels       = {
     "EQUIP",
     "GUIDE",
@@ -289,7 +304,7 @@ Callback g_FishingCastStepHandlers[4] = {
     Fishing_CastStart,
     Fishing_CastInput,
     Fishing_CastWaitAnim,
-    func_801DA78C,
+    Fishing_CastSteerLure,
 };
 /* D_801E2258 */
 Callback g_FishingWaitStepHandlers[4] = {
@@ -300,9 +315,9 @@ Callback g_FishingWaitStepHandlers[4] = {
 };
 /* D_801E2268 */
 Callback g_FishingHookedStepHandlers[15] = {
-    Fishing_HookedStart,        Fishing_HookedWaitBanner, Fishing_HookedReel,      Fishing_CatchRecord,
-    Fishing_CatchBarSlideIn,    Fishing_CatchIconSlideIn, Fishing_CatchRowSlideIn, Fishing_CatchCountLength,
-    Fishing_CatchRankSlideIn,   Fishing_CatchPage,        func_801DBD6C,           Fishing_CatchWaitConfirm,
+    Fishing_HookedStart,        Fishing_HookedWaitBanner, Fishing_HookedReel,         Fishing_CatchRecord,
+    Fishing_CatchBarSlideIn,    Fishing_CatchIconSlideIn, Fishing_CatchRowSlideIn,    Fishing_CatchCountLength,
+    Fishing_CatchRankSlideIn,   Fishing_CatchPage,        Fishing_CatchPromptSlideIn, Fishing_CatchWaitConfirm,
     Fishing_CatchWaitAnyButton, Fishing_CatchChoose,      Fishing_CatchSlideOut,
 };
 /* D_801E22A4 */
@@ -311,17 +326,20 @@ Callback g_FishingFailStepHandlers[3] = {
     Fishing_FailWaitBanner,
     Fishing_EndWait,
 };
-Callback D_801E22B0[3] = {
+/* D_801E22B0 */
+Callback g_FishingLineBrokeHandlers[3] = {
     Fishing_LureConsume,
-    Fishing_AdvanceToSubState4,
+    Fishing_ShowLineBroke,
     Fishing_EndWait,
 };
-Callback D_801E22BC[3] = {
+/* D_801E22BC */
+Callback g_FishingEscapedHandlers[3] = {
     Fishing_FailStart,
-    Fishing_AdvanceToSubState5,
+    Fishing_ShowCatchEscaped,
     Fishing_EndWait,
 };
-Callback D_801E22C8[2] = {
+/* D_801E22C8 */
+Callback g_FishingResetHandlers[2] = {
     Fishing_EntryStart,
     Fishing_EntryEnd,
 };
@@ -341,8 +359,9 @@ Callback g_FishingMenuEquipStepHandlers[3] = {
     Fishing_MenuEquipList,
     Fishing_MenuEquipConfirm,
 };
-Callback D_801E22FC[2] = {
-    func_801DD9A0,
+/* D_801E22FC */
+Callback g_FishingSurveyHandlers[2] = {
+    Fishing_SurveyPond,
     Fishing_ResumeWhenCameraStops,
 };
 /* D_801E2304 */
@@ -354,7 +373,7 @@ Callback g_FishingExitStepHandlers[4] = {
 };
 /* D_801E2314 */
 Callback g_FishingFishStepHandlers[7] = {
-    (Callback)Fishing_FishAppear, (Callback)Fishing_FishSwim,        (Callback)Fishing_FishTurn,   (Callback)func_801DECDC,
+    (Callback)Fishing_FishAppear, (Callback)Fishing_FishSwim,        (Callback)Fishing_FishTurn,   (Callback)Fishing_FishChase,
     (Callback)Fishing_FishFight,  (Callback)Fishing_RunCellSnapStep, (Callback)Fishing_RunCueStep,
 };
 static struct FishingPanelRows s_FishingPanelRows = {
@@ -369,29 +388,35 @@ Callback g_FishingCellSnapStepHandlers[2] = {
 Callback g_FishingCueStepHandlers[3] = {
     Fishing_StartCueScene,
     Fishing_WaitCueFlags,
-    func_801E023C,
+    Fishing_CueClear,
 };
-u16 D_801E2354[24] = {
+/* D_801E2354 */
+u16 g_FishingCueEndFlags[24] = {
     0x0010, 0x0012, 0x000E, 0x0010, 0x000E, 0x000E, 0x0010, 0x0014, 0x0010, 0x000C, 0x0010, 0x000E, 0x000E, 0x000E, 0x000E, 0x0010, 0x0012, 0x000E, 0x0018, 0x0012, 0x0028, 0x0010, 0x001A, 0x0000,
 };
 /* The four word columns of the 16-byte AREA030 graphic draw records,
  * indexed by graphic id with Fishing_SetDrawMode's `(graphic & 0xff) * 4`. */
-s32 D_801E2384[1] = {
+/* D_801E2384 */
+s32 g_FishingDrawModeDepth[1] = {
     0x00000001,
 };
-s32 D_801E2388[1] = {
+/* D_801E2388 */
+s32 g_FishingDrawModeBlend[1] = {
     0x00000000,
 };
-s32 D_801E238C[1] = {
+/* D_801E238C */
+s32 g_FishingDrawModeX[1] = {
     0x00000240,
 };
-s32 D_801E2390[37] = {
+/* D_801E2390 */
+s32 g_FishingDrawModeY[37] = {
     0x00000100, 0x00000000, 0x00000000, 0x00000300, 0x00000100, 0x00000000, 0x00000000, 0x00000340, 0x00000000, 0x00000001, 0x00000000, 0x00000140, 0x00000100,
     0x00000001, 0x00000002, 0x00000140, 0x00000000, 0x00000002, 0x00000000, 0x00000340, 0x00000100, 0x00000000, 0x00000000, 0x000003C0, 0x00000000, 0x00000000,
     0x00000001, 0x000003C0, 0x00000000, 0x00000000, 0x00000000, 0x00000380, 0x00000100, 0x00000000, 0x00000000, 0x00000340, 0x00000100,
 };
 /* 74 panel icon rows; D_801E2720 and D_801E2748 name byte views inside them. */
-PanelIcon D_801E2424[] = {
+/* D_801E2424 */
+PanelIcon g_FishingSprites[] = {
     {0x00000000, 0x000001EA, 0x0100, 0x0040, 0x00, 0x70, {0, 0}}, {0x00000000, 0x000001EA, 0x0030, 0x0040, 0x00, 0xB8, {0, 0}}, {0x00000070, 0x000001EC, 0x0040, 0x0028, 0xC0, 0xC8, {0, 0}},
     {0x00000000, 0x000001EA, 0x0070, 0x0018, 0x70, 0xB8, {0, 0}}, {0x00000000, 0x000001EA, 0x0040, 0x0018, 0x78, 0xD0, {0, 0}}, {0x00000000, 0x000001EA, 0x0040, 0x0018, 0x30, 0xB8, {0, 0}},
     {0x00000000, 0x000001EA, 0x0058, 0x0038, 0xA8, 0x00, {0, 0}}, {0x00000000, 0x000001EA, 0x0038, 0x0038, 0x00, 0x48, {0, 0}}, {0x00000000, 0x000001EA, 0x0060, 0x0010, 0x38, 0x48, {0, 0}},
@@ -418,8 +443,10 @@ PanelIcon D_801E2424[] = {
     {0x00000070, 0x000001E2, 0x0010, 0x0018, 0xB0, 0x80, {0, 0}}, {0x00000070, 0x000001E2, 0x0010, 0x0010, 0xA0, 0x80, {0, 0}}, {0x00000000, 0x000001EA, 0x0050, 0x0010, 0x38, 0x68, {0, 0}},
     {0x00000000, 0x000001EA, 0x0008, 0x0008, 0x90, 0x68, {0, 0}}, {0x00000000, 0x000001EA, 0x0060, 0x0010, 0x98, 0x68, {0, 0}},
 };
-u8 D_801E28C4[12] = "Manillo";
-u8 D_801E28D0[12] = {
+/* D_801E28C4 */
+u8 g_FishingManilloLabel[12] = "Manillo";
+/* D_801E28D0 */
+u8 g_FishingUnknownLabel[12] = {
     0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C,
 };
 static u8               s_FishingLureState0[4]        = {0x01, 0x00, 0x01, 0x80};
@@ -450,7 +477,8 @@ static u8 s_FishingLureTail[420] = {
     0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xFC, 0xFF, 0x00, 0x00, 0xFC, 0xFF, 0xF2, 0x02, 0x80, 0x03, 0x1E, 0x02, 0x00, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00,
     0x04, 0x00, 0x18, 0x02, 0x84, 0x03, 0x1E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0xFE, 0xFF, 0x1C, 0x03, 0x85, 0x03, 0x1E, 0x00, 0x00, 0x00,
 };
-u8 D_801E2AB8[16] = {
+/* D_801E2AB8 */
+u8 g_FishingPullPatterns[16] = {
     0x00, 0x04, 0x08, 0x10, 0x04, 0x08, 0x00, 0x10, 0x00, 0x04, 0x10, 0x10, 0x04, 0x00, 0x08, 0x10,
 };
 /* The 0x24-byte area SE rows; D_801E2ACA..D_801E2ADA name columns inside. */

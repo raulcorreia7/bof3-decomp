@@ -21,12 +21,14 @@ MATCH static void Area_SetCellCodes(void) {
     Area_CellSetCode(73, 12, 0xA1);
 }
 
-MATCH static void func_801F2D38(void) {
+/* func_801F2D38 */
+MATCH static void Area_TiltCameraUp(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetY      = g_AreaCameraOffsetY - 0x12;
 }
 
-MATCH static void func_801F2D60(void) {
+/* func_801F2D60 */
+MATCH static void Area_TiltCameraDown(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetY      = g_AreaCameraOffsetY + 0x12;
 }
@@ -180,7 +182,7 @@ u8 g_AreaCameraScript6[24] = {232, 5, 160, 0, 243, 3, 58, 4, 0, 232, 2, 243, 4, 
 
 u8* g_AreaCameraScripts[7] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2, g_AreaCameraScript3, g_AreaCameraScript4, g_AreaCameraScript5, g_AreaCameraScript6};
 
-Callback g_AreaSteps[7] = {UI_MessageClear, UI_MessageClearRequest, Area_ClearCellCodes, Area_SetCellCodes, func_801F2D38, func_801F2D60, Area_ResetCameraOffsetY};
+Callback g_AreaSteps[7] = {UI_MessageClear, UI_MessageClearRequest, Area_ClearCellCodes, Area_SetCellCodes, Area_TiltCameraUp, Area_TiltCameraDown, Area_ResetCameraOffsetY};
 
 u8 g_AreaSetupChain0[8] = {208, 0, 0, 18, 255, 0, 0, 0};
 

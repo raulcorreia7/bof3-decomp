@@ -360,18 +360,25 @@ extern FishingSelectionState D_801468A4[];
 extern u8                    D_80146918[];
 /* D_80181AC0 */
 extern Offset2               g_FacingOffsets[];
-extern char                  D_801D0C04[];
-extern char                  D_801D0C08[];
-extern char                  D_801D0C10[];
-extern char                  D_801D0C14[];
-extern FishingAnchors        D_801D0C30;
+/* D_801D0C04 */
+extern char                  g_FishingTwoDigitFormat[];
+/* D_801D0C08 */
+extern char                  g_FishingGuidePageFormat[];
+/* D_801D0C10 */
+extern char                  g_FishingSpeciesCountText[];
+/* D_801D0C14 */
+extern char                  g_FishingCountFormat[];
+/* D_801D0C30 */
+extern FishingAnchors        g_FishingCatchAnchors;
 /* The format that prints a catch row's count and score. */
 /* D_801D0C38 */
 extern char                  g_FishingCatchRowFormat[];
 /* D_801D0C3C */
 extern FishingIcons          g_FishingRankIcons;
-extern FishingThreshold      D_801D0C70;
-extern u8                    D_801D0C8C[];
+/* D_801D0C70 */
+extern FishingThreshold      g_FishingRankThresholds;
+/* D_801D0C8C */
+extern char                  g_FishingPointsFormat[];
 /* D_801E1CD4 */
 extern Callback              g_FishingHUDStepHandlers[];
 /* D_801E1CE8 */
@@ -380,7 +387,8 @@ extern Callback              g_FishingHUDModeHandlers[];
 extern Callback              g_FishingSubStepHandlers[];
 /* D_801E1D00 */
 extern Callback              g_FishingHUDInitStepHandlers[];
-extern u8                    D_801E1D0C[];
+/* D_801E1D0C */
+extern u8                    g_FishingMarkerFrames[];
 /* D_801E1D10 */
 extern Callback              g_FishingCastGaugeStepHandlers[];
 /* D_801E1D20 */
@@ -395,7 +403,8 @@ extern Callback              g_FishingActorRunHandlers[];
 extern Callback              g_FishingReelGaugeStepHandlers[];
 /* D_801E1D8C */
 extern Callback              g_FishingPopupModeHandlers[];
-extern u16                   D_801E1DA0[];
+/* D_801E1DA0 */
+extern u16                   g_FishingPopupScenes[];
 extern u8                    D_801E1E78[];
 extern u32                   D_801E1E7C[];
 extern u8                    D_801E1E80[];
@@ -409,30 +418,43 @@ extern Callback              g_FishingPromptStepHandlers[];
 extern Callback              g_FishingStepHandlers[];
 /* D_801E1FBC */
 extern Callback              g_FishingModeModeHandlers[];
-extern Callback              D_801E1FD4[];
+/* D_801E1FD4 */
+extern Callback              g_FishingGuideIntroHandlers[];
 extern u8                    D_801E1FE8[];
 extern u8                    D_801E1FE9[];
 extern Callback              D_801E2000[];
 extern u8                    D_801E2008[];
 extern u8                    D_801E2009[];
 extern u8                    D_801E200A[];
-extern Callback              D_801E2014[];
+/* D_801E2014 */
+extern Callback              g_FishingGuideDepthHandlers[];
 extern s8                    D_801E2024[];
 extern u8                    D_801E2025[];
 extern s8                    D_801E2026[];
-extern Callback              D_801E2048[];
+/* D_801E2048 */
+extern Callback              g_FishingGuideTechHandlers[];
 extern u8                    D_801E2050[][8];
-extern u8                    D_801E2070[][2];
-extern Callback              D_801E2074[];
-extern FishingAnimationStep  D_801E207C[];
-extern Callback              D_801E20C4[];
-extern FishingAnimationStep  D_801E20CC[];
-extern u16                   D_801E2114[];
-extern u16                   D_801E2120[];
-extern PanelTexture          D_801E218C[];
+/* D_801E2070 */
+extern u8                    g_FishingTechGlyphs[][2];
+/* D_801E2074 */
+extern Callback              g_FishingGuideReelHandlers[];
+/* D_801E207C */
+extern FishingAnimationStep  g_FishingGuideReelSteps[];
+/* D_801E20C4 */
+extern Callback              g_FishingGuideTensionHandlers[];
+/* D_801E20CC */
+extern FishingAnimationStep  g_FishingGuideTensionSteps[];
+/* D_801E2114 */
+extern u16                   g_FishingGuideTitles[];
+/* D_801E2120 */
+extern u16                   g_FishingGuideLines[];
+/* D_801E218C */
+extern PanelTexture          g_FishingWindowFills[];
 extern u8                    D_801E21C0;
-extern u8                    D_801E21CC[];
-extern s32                   D_801E21D0;
+/* D_801E21CC */
+extern u8                    g_FishingRodLabel[];
+/* D_801E21D0 */
+extern s32                   g_FishingLureLabel;
 extern u8                    D_801E21D4[];
 extern u8                    D_801E21D9[];
 /* D_801E21E0 */
@@ -449,37 +471,51 @@ extern Callback              g_FishingWaitStepHandlers[];
 extern Callback              g_FishingHookedStepHandlers[];
 /* D_801E22A4 */
 extern Callback              g_FishingFailStepHandlers[];
-extern Callback              D_801E22B0[];
-extern Callback              D_801E22BC[];
-extern Callback              D_801E22C8[];
+/* D_801E22B0 */
+extern Callback              g_FishingLineBrokeHandlers[];
+/* D_801E22BC */
+extern Callback              g_FishingEscapedHandlers[];
+/* D_801E22C8 */
+extern Callback              g_FishingResetHandlers[];
 /* D_801E22D0 */
 extern Callback              g_FishingMenuStepHandlers[];
 /* D_801E22E4 */
 extern Callback              g_FishingMenuTabHandlers[];
 /* D_801E22F0 */
 extern Callback              g_FishingMenuEquipStepHandlers[];
-extern Callback              D_801E22FC[];
+/* D_801E22FC */
+extern Callback              g_FishingSurveyHandlers[];
 /* D_801E2304 */
 extern Callback              g_FishingExitStepHandlers[];
+/* D_801E2314 */
 extern Callback              g_FishingFishStepHandlers[];
 extern u8                    D_801E2330[][2]; /* the script and swim state of each swim heading */
 /* D_801E2340 */
 extern Callback              g_FishingCellSnapStepHandlers[];
 /* D_801E2348 */
 extern Callback              g_FishingCueStepHandlers[];
-extern u16                   D_801E2354[];
-extern s32                   D_801E2384[];
-extern s32                   D_801E2388[];
-extern s32                   D_801E238C[];
-extern s32                   D_801E2390[];
-extern PanelIcon             D_801E2424[];
+/* D_801E2354 */
+extern u16                   g_FishingCueEndFlags[];
+/* D_801E2384 */
+extern s32                   g_FishingDrawModeDepth[];
+/* D_801E2388 */
+extern s32                   g_FishingDrawModeBlend[];
+/* D_801E238C */
+extern s32                   g_FishingDrawModeX[];
+/* D_801E2390 */
+extern s32                   g_FishingDrawModeY[];
+/* D_801E2424 */
+extern PanelIcon             g_FishingSprites[];
 extern u8                    D_801E2720[];
 extern u8                    D_801E2748[];
-extern u8                    D_801E28C4[];
-extern u8                    D_801E28D0[];
+/* D_801E28C4 */
+extern u8                    g_FishingManilloLabel[];
+/* D_801E28D0 */
+extern u8                    g_FishingUnknownLabel[];
 extern u8                    D_801E28F4[];
 extern s8                    D_801E28F8[];
-extern u8                    D_801E2AB8[];
+/* D_801E2AB8 */
+extern u8                    g_FishingPullPatterns[];
 /* D_801E2AC8 */
 extern u8                    g_FishingSpecies[];
 extern u8                    D_801E2ACA[];
@@ -500,12 +536,18 @@ extern u8                    D_801E3044[30][8];
 extern FishingCompanionCells g_FishingShopStock;
 extern u8                    D_801E31E0[];
 extern u8                    D_801E31E3;
-extern u8                    D_801E31E4[];
-extern u8                    D_801E31F0;
-extern u8                    D_801E31F4;
-extern u8                    D_801E31F8;
-extern u8                    D_801E31FC;
-extern u8                    D_801E3200;
+/* D_801E31E4 */
+extern u8                    g_FishingTechTimers[];
+/* D_801E31F0 */
+extern u8                    g_FishingTechPressed;
+/* D_801E31F4 */
+extern u8                    g_FishingTechPrevPressed;
+/* D_801E31F8 */
+extern u8                    g_FishingReelState;
+/* D_801E31FC */
+extern u8                    g_FishingReelPrevState;
+/* D_801E3200 */
+extern u8                    g_FishingSplashActive;
 /* D_801E3204 */
 extern u8                    g_FishingFullNoticeShown;
 /* D_801E3208 */
@@ -607,9 +649,9 @@ void Fishing_InitCursor(void);
 /* func_801D4378 */
 void Fishing_StepPanelBack(void);
 /* func_801D4570 */
-void Fishing_DrawCue0(void);
+void Fishing_DrawRodPage(void);
 /* func_801D45F8 */
-void Fishing_DrawCue1(void);
+void Fishing_DrawLurePage(void);
 /* func_801D4680 */
 void Fishing_ShopPageSlideIn(void);
 /* func_801D4884 */
@@ -626,55 +668,70 @@ void Fishing_CatchPageIconIn(void);
 void Fishing_CatchPageSlideOut(void);
 /* func_801D52D4 */
 void Fishing_RecordInit(void);
-void func_801D5398(void);
+/* func_801D5398 */
+void Fishing_RecordSlideIn(void);
 /* func_801D54F8 */
 void Fishing_RecordShow(void);
-void func_801D5574(void);
+/* func_801D5574 */
+void Fishing_RecordSlideOut(void);
 /* func_801D56F4 */
 void Fishing_UpdateSubStepByMode(void);
 /* func_801D576C */
 void Fishing_UpdateSubStep_801D576C(void);
-void func_801D57B0(void);
-void func_801D5958(void);
-void func_801D5A48(void);
+/* func_801D57B0 */
+void Fishing_GuideRyuInit(void);
+/* func_801D5958 */
+void Fishing_GuideRyuStep(void);
+/* func_801D5A48 */
+void Fishing_GuideFishInit(void);
 /* func_801D5B48 */
-void Fishing_AnimateActor(void);
-void func_801D5B70(void);
+void Fishing_GuideStepActor(void);
+/* func_801D5B70 */
+void Fishing_GuideCastInit(void);
 /* Fishing_RunSubStep_801D5C48 */
 /* Fishing_RunSubStep_801D5C48 */
 /* func_801D5C48 */
 void Fishing_RunSubStep_801D5C48(void);
-void func_801D5C8C(void);
+/* func_801D5C8C */
+void Fishing_GuideGaugeInit(void);
 /* func_801D5D88 */
 void Fishing_ScrollBanner(void);
 /* Fishing_RunSubStep_801D6000 */
 /* Fishing_RunSubStep_801D6000 */
 /* func_801D6000 */
 void Fishing_RunSubStep_801D6000(void);
-void func_801D6044(void);
+/* func_801D6044 */
+void Fishing_GuideDepthInit(void);
 /* func_801D6128 */
 void Fishing_ScrollTitleBanner(void);
-void func_801D6414(void);
+/* func_801D6414 */
+void Fishing_GuideBiteInit(void);
 /* func_801D64E8 */
 void Fishing_BlinkUntilTimeout(void);
 /* Fishing_RunSubStep_801D6554 */
 /* Fishing_RunSubStep_801D6554 */
 /* func_801D6554 */
 void Fishing_RunSubStep_801D6554(void);
-void func_801D6598(void);
-void func_801D6684(void);
+/* func_801D6598 */
+void Fishing_GuideTechInit(void);
+/* func_801D6684 */
+void Fishing_GuideTechStep(void);
 /* Fishing_RunSubStep_801D69E8 */
 /* Fishing_RunSubStep_801D69E8 */
 /* func_801D69E8 */
 void Fishing_RunSubStep_801D69E8(void);
-void func_801D6A2C(void);
-void func_801D6CB0(void);
+/* func_801D6A2C */
+void Fishing_GuideReelInit(void);
+/* func_801D6CB0 */
+void Fishing_GuideReelStep(void);
 /* Fishing_RunSubStep_801D6EC4 */
 /* Fishing_RunSubStep_801D6EC4 */
 /* func_801D6EC4 */
 void Fishing_RunSubStep_801D6EC4(void);
-void func_801D6F08(void);
-void func_801D6F34(void);
+/* func_801D6F08 */
+void Fishing_GuideTensionInit(void);
+/* func_801D6F34 */
+void Fishing_GuideTensionStep(void);
 /* func_801D799C */
 void Fishing_DrawWindowFill(s16 x, s16 y, u8 height, u8 style);
 /* func_801D7C10 */
@@ -725,7 +782,8 @@ void Fishing_CastStart(void);
 void Fishing_CastInput(void);
 /* func_801DA714 */
 void Fishing_CastWaitAnim(void);
-void func_801DA78C(void);
+/* func_801DA78C */
+void Fishing_CastSteerLure(void);
 /* Fishing_WaitRun */
 /* Fishing_WaitRun */
 /* func_801DA8E8 */
@@ -760,7 +818,8 @@ void Fishing_CatchCountLength(void);
 void Fishing_CatchRankSlideIn(void);
 /* func_801DBBAC */
 void Fishing_CatchPage(void);
-void func_801DBD6C(void);
+/* func_801DBD6C */
+void Fishing_CatchPromptSlideIn(void);
 /* func_801DBEDC */
 void Fishing_CatchWaitConfirm(void);
 /* func_801DBFC8 */
@@ -784,13 +843,13 @@ void Fishing_EndWait(void);
 /* func_801DC590 */
 void Fishing_RunSubStep_801DC590(void);
 /* func_801DC5D4 */
-void Fishing_AdvanceToSubState4(void);
+void Fishing_ShowLineBroke(void);
 /* Fishing_RunSubStep_801DC64C */
 /* Fishing_RunSubStep_801DC64C */
 /* func_801DC64C */
 void Fishing_RunSubStep_801DC64C(void);
 /* func_801DC690 */
-void Fishing_AdvanceToSubState5(void);
+void Fishing_ShowCatchEscaped(void);
 /* Fishing_RunSubStep_801DC708 */
 /* Fishing_RunSubStep_801DC708 */
 /* func_801DC708 */
@@ -829,7 +888,8 @@ void Fishing_MenuClose(void);
 /* Fishing_RunSubStep_801DD95C */
 /* func_801DD95C */
 void Fishing_RunSubStep_801DD95C(void);
-void func_801DD9A0(void);
+/* func_801DD9A0 */
+void Fishing_SurveyPond(void);
 /* func_801DDB74 */
 void Fishing_ResumeWhenCameraStops(void);
 /* Fishing_RunExitStep */
@@ -854,7 +914,8 @@ void Fishing_FishAppear(void);
 void Fishing_FishSwim(void);
 /* func_801DEBC4 */
 void Fishing_FishTurn(void);
-void func_801DECDC(void);
+/* func_801DECDC */
+void Fishing_FishChase(void);
 /* func_801DF334 */
 void Fishing_FishFight(void);
 /* Fishing_RunCellSnapStep */
@@ -873,7 +934,8 @@ void Fishing_RunCueStep(void);
 void Fishing_StartCueScene(void);
 /* func_801E01DC */
 void Fishing_WaitCueFlags(void);
-void func_801E023C(void);
+/* func_801E023C */
+void Fishing_CueClear(void);
 
 /* When the AREA030 state byte is 3, arm the selection cue and advance the
  * sub-state, then run the shared world update. */

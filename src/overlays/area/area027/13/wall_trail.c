@@ -7,10 +7,10 @@ static void      Area_WallTrailStart(void);
 static void      Area_WallTrailArm(void);
 static void      Area_WallTrailShut(void);
 static void      Area_WallTrailSwing(void);
-static void      func_801F304C(AreaTrail* trail);
+static void      Area_WallTrailInit(AreaTrail* trail);
 static void      Area_WallTrailPush(AreaTrail* trail);
 static void      Area_WallTrailDraw(const void* trail);
-static POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 texture);
+static POLY_FT4* Area_DrawDoorPanel(const Vec3S16* point, s32 angle, u32 texture);
 
 /* Dispatch handlers, indexed by work byte +0x01. */
 static Callback s_WallTrailModeHandlers[6] = {
@@ -38,7 +38,7 @@ MATCH static void Area_WallTrailStart(void) {
         dest[4]          = TO_COORD(2);
         angle            = (((i & BYTE_MASK) << 12) / 3);
         ((s16*)dest)[10] = angle;
-        func_801F304C((AreaTrail*)dest);
+        Area_WallTrailInit((AreaTrail*)dest);
         dest += 0x26;
         i++;
     } while ((i & BYTE_MASK) < 3u);
@@ -139,7 +139,8 @@ MATCH static void Area_WallTrailDraw(const void* trail) {
     } while (i < 31u);
 }
 
-MATCH static void func_801F304C(AreaTrail* trail) {
+/* func_801F304C */
+MATCH static void Area_WallTrailInit(AreaTrail* trail) {
     s32 out[4];
     s32 scratch[8];
     s32 i;
@@ -183,13 +184,13 @@ MATCH static void Area_WallTrailShut(void) {
     point[0] = 0xE340u;
     point[1] = 0xE3C0u;
     point[2] = 0;
-    func_801F3480((const Vec3S16*)point, 0, 0x13500126u);
+    Area_DrawDoorPanel((const Vec3S16*)point, 0, 0x13500126u);
     Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(71) + COORD_HALF, 0, 0x28);
 
     point[0] = 0xE340u;
     point[1] = 0xE4C0u;
     point[2] = 0;
-    func_801F3480((const Vec3S16*)point, ONE / 2, 0x13510125u);
+    Area_DrawDoorPanel((const Vec3S16*)point, ONE / 2, 0x13510125u);
     Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(73) + COORD_HALF, -1, 0x28);
 }
 
@@ -206,13 +207,13 @@ MATCH static void Area_WallTrailSwing(void) {
     point[0] = 0xE340u;
     point[1] = 0xE3C0u;
     point[2] = 0;
-    func_801F3480((const Vec3S16*)point, *(s16*)&SELF(Actor)->vel.x, 0x13500126u);
+    Area_DrawDoorPanel((const Vec3S16*)point, *(s16*)&SELF(Actor)->vel.x, 0x13500126u);
     Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(71) + COORD_HALF, -1, 0x28);
 
     point[0] = 0xE340u;
     point[1] = 0xE4C0u;
     point[2] = 0;
-    func_801F3480((const Vec3S16*)point, (s16)(ONE / 2 - SELF(Actor)->vel.x), 0x13510125u);
+    Area_DrawDoorPanel((const Vec3S16*)point, (s16)(ONE / 2 - SELF(Actor)->vel.x), 0x13510125u);
     Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(73) + COORD_HALF, -1, 0x28);
 }
 
@@ -229,11 +230,12 @@ MATCH static void Area_WallTrailOpen(void) {
     point[0] = ((u >> 9) - AREA_CELL_ORIGIN);
     point[1] = ((v >> 9) - AREA_CELL_ORIGIN);
     point[2] = 0;
-    func_801F3480((const Vec3S16*)point, ONE / 4, 0x13500126u);
+    Area_DrawDoorPanel((const Vec3S16*)point, ONE / 4, 0x13500126u);
     Area_CellAddPrim(u, v, -1, 0x28);
 }
 
-MATCH static POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 texture) {
+/* func_801F3480 */
+MATCH static POLY_FT4* Area_DrawDoorPanel(const Vec3S16* point, s32 angle, u32 texture) {
     SVECTOR   rotation;
     MATRIX    matrix;
     long      depth;
@@ -281,7 +283,7 @@ MATCH static POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 textur
 }
 
 /* func_801F35E0 */
-MATCH static void Area_AnswerSetMode1(void) {
+MATCH static void Area_AnswerDropEast(void) {
     g_UIMessageState.request = RESET_SENTINEL;
     if ((g_UIMessageChoice & 0x1) == 0) {
         g_SaveData.scene_event.mode = 1;
@@ -290,7 +292,7 @@ MATCH static void Area_AnswerSetMode1(void) {
 }
 
 /* func_801F3618 */
-MATCH static void Area_AnswerSetMode2(void) {
+MATCH static void Area_AnswerDropWest(void) {
     g_UIMessageState.request = RESET_SENTINEL;
     if ((g_UIMessageChoice & 0x1) == 0) {
         g_SaveData.scene_event.mode = 2;
@@ -355,7 +357,8 @@ MATCH static void Area_AnswerPickScript_801F36D0(void) {
 /* Original sets no mode argument (etc/game/00 revision ignores it); declared
  * arg-less to match. Table is the etc/game/00 SpawnedActor table. */
 
-MATCH static void func_801F3710(void) {
+/* func_801F3710 */
+MATCH static void Area_SpawnWallTrail(void) {
     s32           actor_slot;
     SpawnedActor* slot;
 
@@ -379,7 +382,7 @@ MATCH static void Area_ClearCellCodes(void) {
 }
 
 /* func_801F37E4 */
-MATCH void Area_DropInEvent1(void) {
+MATCH void Area_RunEastDropIn(void) {
     switch (g_SaveData.scene_event.step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -745,7 +748,7 @@ AreaDefRow g_AreaDefRows[1] = {{{17, 0, 2, 8}, g_AreaDefTarget0}};
 
 u8 g_AreaRoutePoints[24] = {160, 255, 227, 255, 223, 255, 60, 0, 227, 255, 223, 255, 0, 0, 84, 0, 223, 255, 0, 0, 0, 0, 192, 253};
 
-Callback g_AreaSteps[7] = {Area_AnswerSetMode1, Area_AnswerSetMode2, Area_AnswerPickScript, Area_AnswerPickScript_801F3690, Area_AnswerPickScript_801F36D0, func_801F3710, Area_ClearCellCodes};
+Callback g_AreaSteps[7] = {Area_AnswerDropEast, Area_AnswerDropWest, Area_AnswerPickScript, Area_AnswerPickScript_801F3690, Area_AnswerPickScript_801F36D0, Area_SpawnWallTrail, Area_ClearCellCodes};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

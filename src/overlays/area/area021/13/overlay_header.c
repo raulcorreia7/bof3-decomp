@@ -5,9 +5,5 @@
 u32 g_AreaModuleId = 73;
 
 /* Header strings and their alignment bytes. */
-u8 D_801F2C04[4] = {
-    0x25,
-    0x64,
-    0x00,
-    0x00,
-};
+/* D_801F2C04 */
+char g_AreaPriceFormat[4] = "%d\0";
