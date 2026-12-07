@@ -22,7 +22,7 @@ holds the dependency paths and the object (BOF3_CC_CACHE_DIR moves it), keyed on
 preprocessed source, the arguments and the hashes of GCC, maspsx, DMPSX and the assembler, so
 every worktree shares them; the first compiler of a key writes it and the rest wait on a lock
 file that is deleted when the compile ends. BOF3_CC_CACHE=0 turns the cache off; scratch
-measurements (`MATCH_SRC`, the permuter) set it, so one-off variants never enter the cache.
+measurements (`MATCH_SRC`) set it, so one-off variants never enter the cache.
 
 The cache holds at most BOF3_CC_MAX_ENTRIES entries (default 30000) and BOF3_CC_MAX_BYTES
 bytes (default 256 MiB); a full build of every image is 7,300 entries and 46 MB. One write in
