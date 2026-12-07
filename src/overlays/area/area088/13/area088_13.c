@@ -5,7 +5,7 @@
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
 /* func_801F2C48 */
-MATCH void Area_TrailStart(void) {
+MATCH static void Area_TrailStart(void) {
     s32 i;
 
     i                        = 0;
@@ -23,7 +23,7 @@ MATCH void Area_TrailStart(void) {
 }
 
 /* func_801F2CE4 */
-MATCH s32 Area_TrailRise(void) {
+MATCH static s32 Area_TrailRise(void) {
     u8  tick;
     s32 x;
 
