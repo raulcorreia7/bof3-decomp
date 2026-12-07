@@ -14,7 +14,7 @@ static void FairyCasino_DrawColumnPanels(s16 x, s16 y, u8 mode);
 static void FairyCasino_DrawGuessRecord(s16 x, s16 y, u8 flag);
 static void FairyCasino_DrawAnswerTiles(s32 x, s32 y, s32 show_values);
 static void FairyCasino_DrawGuessTiles(s16 left, s16 top, u8 icon_row, u8 raised);
-static void Fairy_DrawCellSprite();
+static void Fairy_DrawCellSprite(s32 x_in, s32 y_in, s32 index);
 static s32  Fairy_RollWordIndex(s32 limit);
 static void Fairy_DrawWordPhrase(void);
 static void Fairy_DrawFairyBox(s32 x, s32 y, u8 fairy_id, u8 mode);
@@ -2427,12 +2427,9 @@ MATCH static void Fairy_DrawStatBar(s16 x, s16 y, s32 width, u8 index) {
 }
 
 /* func_801D875C */
-/* clang-format off */
-MATCH static void Fairy_DrawCellSprite(x, y, index)
-s16 x;
-s16 y;
-s32 index;
-{ /* clang-format on */
+MATCH static void Fairy_DrawCellSprite(s32 x_in, s32 y_in, s32 index) {
+    s16   x = x_in;
+    s16   y = y_in;
     s32   tpage;
     SPRT* sprt;
     u8    slot;

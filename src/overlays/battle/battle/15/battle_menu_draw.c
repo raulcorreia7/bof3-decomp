@@ -10,7 +10,7 @@ static void Battle_DrawGeneList(void);
 static void Battle_DrawTitledFrame(s16 x, s16 y, s32 unused_a, s32 unused_b, u8 title_index);
 static void Battle_DrawAbilityIcon(s16 x, s16 y, u8 ability_type);
 static void Battle_DrawCommandList(void);
-static void Battle_DrawSelectionFrame();
+static void Battle_DrawSelectionFrame(s32 x_in, s32 y_in, s32 width, s32 height_in, s32 color_in, s32 mask_in);
 void        Menu_DrawInventoryWindow(MenuPanelTask* task);
 static void func_800B2C90(MenuPanelTask* task);
 static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patch, u8 hide_changes, MenuPanelTask* task);
@@ -578,15 +578,12 @@ MATCH static void Battle_DrawAbilityIcon(s16 x, s16 y, u8 ability_type) {
 }
 
 /* func_800B1F04 */
-/* clang-format off */
-MATCH static void Battle_DrawSelectionFrame(x, y, width, height, color, mask)
-s16 x;
-s16 y;
-s32 width;
-s16 height;
-u8 color;
-u8 mask;
-{ /* clang-format on */
+MATCH static void Battle_DrawSelectionFrame(s32 x_in, s32 y_in, s32 width, s32 height_in, s32 color_in, s32 mask_in) {
+    s16      x      = x_in;
+    s16      y      = y_in;
+    s16      height = height_in;
+    u8       color  = color_in;
+    u8       mask   = mask_in;
     u8       rgb[3];
     u8       base;
     u8       i;
