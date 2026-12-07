@@ -781,7 +781,7 @@ MATCH void Area_DesertMapLeaderControl(void) {
             break;
         case 1:
             g_Game.current->u.field.mode.unsigned_value = 1;
-            angle                                       = &D_801492DC;
+            angle                                       = &g_AreaCameraAngle.vz;
             *angle                                      = (*angle + (s8)SELF(Actor)->param.value) & 0xFFF;
             SELF(Actor)->header.step                    = 4;
             break;
@@ -826,7 +826,7 @@ MATCH void Area_DesertMapLeaderTurn(void) {
     u16*   angle;
 
     work   = SELF(Actor);
-    angle  = &D_801492DC;
+    angle  = &g_AreaCameraAngle.vz;
     *angle = (*angle + (s8)work->param.value) & ANGLE_MASK;
     if ((((0x12 - work->direction) & 0xF) << 8) == *angle) {
         g_Game.current->u.field.mode.value = 0;
