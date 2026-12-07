@@ -9,7 +9,7 @@
 static void func_801F7678(s32);
 static void func_801F7DCC(s32 red, s32 green, s32 blue);
 static void func_801F7EDC(void);
-u8 Area_StepSparks(void);
+u8          Area_StepSparks(void);
 
 MATCH void func_801F71C0(void) {
     POLY_G4* prim;

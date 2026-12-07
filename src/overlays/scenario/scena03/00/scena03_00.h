@@ -53,6 +53,8 @@ extern Callback D_801FCFAC[];
 
 /* D_801FD00C */
 
+static s32 Scene_BeginStep6WhenFourFlagsSet(void);
+
 /* Sets one scene flag bit, then runs Scene_BeginStep6WhenFourFlagsSet. */
 static inline void Scene_SetFlagThenContinue(void* flags, u8 bit) {
     SYS_SetFlag(flags, bit);

@@ -6,7 +6,7 @@ static u8*  Area_MyriaRoomFindParticle(void);
 static void Area_MyriaRoomInitParticle(AreaShot* shot);
 static u8   Area_UpdateShots(void);
 static void Area_MyriaRoomDrawBurst(s32* pos, s16, s16, u16 angle, u8, u8);
-static u16 Area_MyriaRoomScreenAngle(s32* from, s32* to);
+static u16  Area_MyriaRoomScreenAngle(s32* from, s32* to);
 
 /* func_801F2C04 */
 MATCH static s32 Area_MyriaRoomParticlesUpdate(void) {

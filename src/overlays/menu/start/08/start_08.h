@@ -47,7 +47,6 @@ typedef enum MenuStartMode {
     MENU_START_MODE_ABILITIES     = 17,
 } MenuStartMode;
 
-
 /* Kept: tested as an inline, the member's local frame disappears and the bytes move; the do/while form moves bytes too. */
 #define ETC_TICK_SCENE_TIMER()        \
     Menu_DrawClutStrip(g_WindowClut); \

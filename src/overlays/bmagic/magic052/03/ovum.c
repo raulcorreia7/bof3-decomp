@@ -3,10 +3,6 @@
 
 static const StepHandlers3 s_BMagicOvumChildStepHandlers;
 
-void BMagic_OvumChildUpdate(void);
-
-static void BMagic_OvumChildUpdate(void);
-static void BMagic_OvumChildUpdate(void);
 static void BMagic_OvumChildUpdate(void);
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"

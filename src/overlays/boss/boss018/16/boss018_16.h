@@ -5,7 +5,6 @@
 
 #include "overlays/boss/boss.h"
 
-
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss018+16.toml. */
 
 extern u8       D_800C2C38[];

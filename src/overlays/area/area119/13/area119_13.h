@@ -9,7 +9,6 @@
 #include "overlays/area/worlds/world03.h"
 #include <rand.h>
 
-
 extern u8  D_80144ED0[];
 /* The per-cell byte-code table the map bundle publishes. */
 /* The area camera position words the route tests. */

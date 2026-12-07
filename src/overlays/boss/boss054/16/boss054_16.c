@@ -76,7 +76,7 @@ MATCH static void func_800C1AB4(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 1));
         SELF(PartyMember)->header.mode += 1;
     }
-    saved_work          = (SELF(PartyMember));
+    saved_work = (SELF(PartyMember));
     SELF_SET(D_801EC2E0->target.party);
     Script_AnimStepOnce();
     SELF_SET(saved_work);
