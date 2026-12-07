@@ -34,7 +34,7 @@ MATCH static void Boss_DoNothing_800C1984(void) {
 MATCH static void func_800C198C(void) {
     if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
         Battle_TriggerCritical();
-        func_801E567C();
+        Battle_ResetEnemyTurn();
     }
 }
 

@@ -254,7 +254,7 @@ void      EMI_Init(void);   /* code in a format header */
 - Audio → `include/audio/*.h`; owns: audio SEs, VAB data, audio state
 - Disc and file formats → `include/sys/{cd_format,emi,lz77,str}.h`, `include/audio/{bank,bgm,se,sep,vab}.h`; owns: one self-contained header per format ([format headers](#format-headers))
 - Text → `include/game/{encoding,text}.h`; owns: text encodings, control codes, text records
-- Game records → `include/game/*.h`; owns: shared database records: items, abilities, characters, enemies, genes, fairies
+- Game records → `include/game/*.h`; owns: shared database records (items, abilities, characters, enemies, genes, fairies) and live party/game state (`state.h`)
 - Menu → `include/menu/*.h`; owns: menu panels, inventory, saves, shops
 - Area → `include/area/*.h`; owns: area tasks, maps, area data
 - Battle → `include/battle/*.h`; owns: battle handlers, actors, work records, battle state
@@ -304,7 +304,7 @@ flowchart TD
 
     game_h --> slus & scenario & battle & game & area & common_h & audio
     slus --> menu & scenario & battle & game & area & gfx & sys & audio
-    menu --> scenario & game & area & gfx & msg
+    menu --> scenario & game & area & gfx & sys & msg
     scenario --> game & gfx
     battle --> game & sys
     game --> gfx & sys

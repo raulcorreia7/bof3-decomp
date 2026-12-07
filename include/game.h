@@ -7,6 +7,7 @@
 #include "scenario/state.h"
 #include "area/area.h"
 #include "game/game.h"
+#include "game/state.h"
 #include "battle/bmagic.h"
 #include "battle/records.h"
 #include "slus/data.h"

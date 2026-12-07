@@ -142,8 +142,8 @@ MATCH static void BMagic_DisembowelLeadApproach(void) {
     PartyMember** selected;
 
     selected = &g_Battle.selected_actor;
-    func_800AF2B4(*selected, 0x60);
-    if (func_800AF66C(*selected, 0x20000)) {
+    func_800AF2B4((BattleRange*)*selected, 0x60);
+    if (Battle_IsInRange((BattleRange*)*selected, 0x20000)) {
         SELF(PartyMember)->arg.vars        = func_800AFF98();
         g_BattleEffectBattler->param.timer = 0xFF;
         SELF(PartyMember)->header.step++;
@@ -257,8 +257,8 @@ MATCH static void BMagic_DisembowelShadowApproach(void) {
     PartyMember** selected;
 
     selected = &g_Battle.selected_actor;
-    func_800AF2B4(*selected, 0x60);
-    if (func_800AF66C(*selected, 0x20000)) {
+    func_800AF2B4((BattleRange*)*selected, 0x60);
+    if (Battle_IsInRange((BattleRange*)*selected, 0x20000)) {
         SELF(PartyMember)->header.step++;
     }
 }

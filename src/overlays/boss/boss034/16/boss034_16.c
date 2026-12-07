@@ -48,7 +48,7 @@ MATCH static void func_800C199C(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 1));
             *flags |= 4;
         }
-        func_801D9DBC(0, 0, 11, 65535, 1);
+        Battle_DrawTile(0, 0, 11, 65535, 1);
         SELF(PartyMember)->timer = SELF(PartyMember)->timer >> 1;
     } else {
         SELF(PartyMember)->arg.count = timer - 1;

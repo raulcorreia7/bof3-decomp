@@ -21,6 +21,7 @@ static void Boss_InitStrikeOverlay(void);
 static void Boss_StepStrikeOverlay(void);
 static void Boss_InitReactOverlay(void);
 static void Boss_StepReactOverlay(void);
+static void Boss_CopyEffectTransform(void);
 
 /* func_800C1864 */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
@@ -38,7 +39,7 @@ MATCH static void Boss_InitEnemyScript(void) {
     Boss_SpawnEnemyEffect(0, 6);
     Boss_SpawnEnemyEffect(1, 6);
     Boss_SpawnEnemyEffect(2, 6);
-    func_80196CF0(g_Self, D_800C352C);
+    GFX_PaletteStartAnimation(SELF(u8), D_800C352C);
     SELF(PartyMember)->header.mode = 2;
     Script_AnimStepLoop();
 }
@@ -250,7 +251,7 @@ MATCH static void Boss_ClearPartSync(void) {
 
 /* func_800C2244 */
 MATCH static void Boss_EndHolocaustAction(void) {
-    func_801E567C();
+    Battle_ResetEnemyTurn();
     ACTOR_SET_MODE(2);
     SELF(PartyMember)->header.step = 0;
 }
@@ -264,7 +265,7 @@ MATCH static void Boss_CheckMagicDone(void) {
             SELF(PartyMember)->header.step = 3;
             return;
         }
-        func_801E567C();
+        Battle_ResetEnemyTurn();
     }
 }
 
@@ -597,7 +598,8 @@ MATCH static void Boss_EndHolocaustOverlay(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Area_RoundSpriteCoordinate.inc.c"
 
-MATCH static void func_800C3284(void) {
+/* func_800C3284 */
+MATCH static void Boss_CopyEffectTransform(void) {
     SELF(PartyMember)->header.flags   = g_BattleEffectBattler->header.flags;
     SELF(PartyMember)->unk_48         = g_BattleEffectBattler->unk_48;
     SELF(PartyMember)->scale.x        = g_BattleEffectBattler->scale.x;

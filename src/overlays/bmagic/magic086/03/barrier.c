@@ -76,7 +76,7 @@ MATCH static void BMagic_BarrierFade(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
     if (g_PaletteFades[SELF(PartyMember)->timer].offset.r == 0) {
-        func_80196718(battler);
+        GFX_PaletteFreeFadeTarget(battler);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
         SELF(PartyMember)->header.mode++;
     }

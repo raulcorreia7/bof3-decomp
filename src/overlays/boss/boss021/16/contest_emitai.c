@@ -121,8 +121,8 @@ MATCH static void Boss_EndBattle(void) {
     SELF_SET(work);
     work[0x2A] = 0;
     Script_Select(4);
-    func_800AC934(1);
-    func_800AC934(2);
+    Battle_ClearActorEntry(1);
+    Battle_ClearActorEntry(2);
 }
 
 /* D_800C1CB0 */

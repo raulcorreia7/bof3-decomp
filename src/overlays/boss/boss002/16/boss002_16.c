@@ -162,7 +162,7 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 /* func_800C1DD4 */
 MATCH static void Boss_ChooseBattleEnding(void) {
     if (FIELD(u32, &g_Battle.outcome.result, 0x0) & 0x6) {
-        func_800AC934(0);
+        Battle_ClearActorEntry(0);
         g_ScriptVars[0]       = 0x24;
         g_SaveData.snd_bgm_id = 0x1B;
         Battle_EndVictory();

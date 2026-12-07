@@ -87,8 +87,8 @@ MATCH static void BMagic_FrostRingGrow(void) {
         } else {
             battler = (PartyMember*)(g_BattleEnemies + slot * BATTLE_ENEMY_STRIDE);
         }
-        func_80196718(battler);
-        func_8019651C(battler, 6, 4, 8, 0);
+        GFX_PaletteFreeFadeTarget(battler);
+        GFX_PaletteAllocFade(battler, 6, 4, 8, 0);
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->header.mode++;
     }
