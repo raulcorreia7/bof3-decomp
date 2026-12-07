@@ -7,10 +7,11 @@ static void Area_DrawMemberTrails(void);
 static void Area_DrawLightPillar(void);
 static void Area_DrawRisingGlow(void);
 static void Area_DrawShadedRing(s32 x, s32 y, s32 radius, s32 shade);
+static void Area_EndSaveDiscDraw(s32 x, s32 y, s32 radius, s32 shade_in);
 void        func_801F2E14(void);
 
 /* func_801F2C04 */
-MATCH static s32 Area_RunSceneMode(void) {
+MATCH static void Area_RunSceneMode(void) {
     Callback handler;
 
     handler = D_801F44B8[g_AreaSceneMode];
@@ -33,7 +34,7 @@ MATCH static void Area_EndSaveOverlaySlide(void) {
     Area_DrawBackdrop(x);
 }
 
-MATCH s32 func_801F2CC0(void) {
+MATCH void func_801F2CC0(void) {
     Area_DrawBackdrop(0);
 }
 
@@ -285,7 +286,8 @@ MATCH static void Area_DrawShadedRing(s32 x, s32 y, s32 radius, s32 shade) {
     } while (i < 64);
 }
 
-MATCH static void Area_EndSaveDiscDraw(s32 x, s32 y, s32 radius, u8 shade) {
+MATCH static void Area_EndSaveDiscDraw(s32 x, s32 y, s32 radius, s32 shade_in) {
+    u8       shade = shade_in;
     POLY_G3* prim;
     s32      i;
 

@@ -15,3 +15,4 @@ conditional	src/overlays/battle/battle/15/battle_range.c	1	asm alias for the sam
 dialect	src/overlays/area/area030/04/data_801E31E0.c	7	aligned(4) on single bytes: retail pads each to a word; no standard-C form
 dialect	src/overlays/battle/battle/15/battle_range.c	1	asm alias for the same $a1-keeping name; matching-only
 dialect	src/overlays/menu/start/08/new_game_characters.c	2	aligned(4) on byte tables: retail word alignment; no standard-C form
+avoid-ub	src/engine/emi/loader/emi.c	1	EMI_NextEntry reads the header entry count through a pointer retail has not set yet

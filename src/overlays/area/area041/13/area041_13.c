@@ -9,7 +9,7 @@ static void Area_ToppleDrawTilted(s32 angle);
 static void Area_TintUp(void);
 
 /* func_801F2C04 */
-MATCH static s32 Area_UpdateStep_801F2C04(void) {
+MATCH static void Area_UpdateStep_801F2C04(void) {
     SYS_DISPATCH_BYTE(D_801F42DC, SELF(Actor)->header.step);
 }
 
@@ -192,7 +192,7 @@ MATCH void Area_ToppleWaitPush(void) {
 /* Area_ToppleFall */
 /* Area_ToppleFall */
 /* func_801F3400 */
-MATCH s32 Area_ToppleFall(void) {
+MATCH void Area_ToppleFall(void) {
     Area_ToppleDrawTilted(D_801F4308[SELF(Actor)->timer] << 4);
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 41U) {
@@ -393,7 +393,7 @@ MATCH static void Area_AnswerTradeItems(void) {
 }
 
 /* Area_RingSlotsStart */
-MATCH static s32 Area_AnswerMasterSubStep3(void) {
+MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
@@ -408,7 +408,7 @@ MATCH static void Area_AnswerComeAgain(void) {
 }
 
 /* func_801F3D78 */
-MATCH static s32 Area_AnswerComeAgain_801F3D78(void) {
+MATCH static void Area_AnswerComeAgain_801F3D78(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA041_COME_AGAIN);
 }
 
@@ -446,7 +446,7 @@ MATCH void Area_TintRise(void) {
     g_Game.current->u.field.unk_122 -= 2;
 }
 
-MATCH s32 func_801F3F68(void) {
+MATCH void func_801F3F68(void) {
     Actor* actor;
     s32    speed;
 

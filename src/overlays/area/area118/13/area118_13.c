@@ -2,7 +2,7 @@
 #include "area118_13.h"
 
 /* func_801F2C04 */
-MATCH static s32 Area_FactoryClockUpdate(void) {
+MATCH static void Area_FactoryClockUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F511C + 0x8, SELF(Actor)->header.mode);
 }
 

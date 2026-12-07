@@ -2,7 +2,7 @@
 #include "area014_13.h"
 
 /* Area_SelectionFromMessageChoice */
-MATCH static s32 Area_StartScrollRoute0(void) {
+MATCH static void Area_StartScrollRoute0(void) {
     Area_ScrollStartRoute(0);
 }
 

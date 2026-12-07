@@ -1,5 +1,5 @@
 /* Shared by 2 units; verify every image after a change. */
-MATCH static s32 Area_AnswerSelectValue(void) {
+MATCH static void Area_AnswerSelectValue(void) {
     Area_WorldMapSelectAnswerValue(0xFFFF, 0x64, 0x65);
 }
 

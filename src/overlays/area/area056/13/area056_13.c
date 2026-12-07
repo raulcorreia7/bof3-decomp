@@ -2,7 +2,7 @@
 #include "area056_13.h"
 
 /* func_801F2C04 */
-MATCH static s32 Area_ChoiceSetFlag8(void) {
+MATCH static void Area_ChoiceSetFlag8(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         D_80145E91[0] = 2;

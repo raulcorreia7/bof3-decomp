@@ -16,93 +16,18 @@ src/engine/sound/xa/xa.c	SND_XAStartStream	cast-function-type	left by the engine
 src/engine/state/mode/game_scenario_dispatch.c	func_801C2018	cast-function-type	left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter
 src/engine/ui/message/ui_message_rows.c	UI_MessageDrawPresetCursor	cast-function-type	left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter
 src/engine/worldmap/worldmap.c	Actor_ScreenSpriteStart	cast-function-type	left by the engine and scenario pass: retail call passes 2 arguments to a function that takes 1, the rest left in registers
-src/overlays/area/area007/13/area007_13.c	Area_StartScrollRoute0	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area007/13/area007_13.c	Area_StartScrollRoute3	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area011/13/area011_13.c	Area_StepCameraDistance	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area012/13/area012_13.c	Area_WaitForSceneFlag	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area014/13/area014_13.c	Area_StartScrollRoute0	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area016/13/area_flock.c	func_801F40C4	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area018/13/area018_13.c	Area_SetEncounterRateByScenario	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area019/13/area019_13.c	Area_PushCameraOut	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area022/13/area022_13.c	Area_AnswerSelectValue	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area024/14/area024_14.c	Area_DebrisDrawModel	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area026/13/area026_13.c	Area_UpdateSpinEffect	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area030/04/area030_04.c	Fishing_DrawWindowFrame	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area032/13/area032_13.c	Area_UpdateMarker	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area033/13/area_flock.c	Area_WorldMapDrawHUD	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area038/13/area038_13.c	Area_ClearCellColumn	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area039/13/area039_13.c	Area_RunSubStep	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area040/13/area040_13.c	Area_SpawnActorFromRecord	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area041/13/area041_13.c	Area_AnswerComeAgain_801F3D78	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area041/13/area041_13.c	Area_AnswerMasterSubStep3	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area041/13/area041_13.c	Area_ToppleFall	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area041/13/area041_13.c	Area_UpdateStep_801F2C04	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area041/13/area041_13.c	func_801F3F68	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area042/13/area042_13.c	Area_UpdateStep2	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area043/13/area043_13.c	Area_UpdateActorStep	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area048/13/area048_13.c	Area_DoorPairHold	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area049/14/area049_14.c	Area_AnswerPickMessageFlag59	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area050/13/area050_13.c	Area_AnswerComeBackAnytime	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area051/13/area051_13.c	func_801F2C04	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area052/13/area052_13.c	func_801F4290	cast-function-type	pending area: caller reads the result as s32, the definition returns s16
-src/overlays/area/area052/13/area052_13.c	func_801F431C	cast-function-type	pending area: caller reads the result as s32, the definition returns s16
-src/overlays/area/area053/13/area053_13.c	Area_DoNothing_801F2C64	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area056/13/area056_13.c	Area_ChoiceSetFlag8	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area061/13/area061_13.c	Area_AnswerMasterApprenticeOffer	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area062/13/area062_13.c	Area_StartPecoEvent	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area068/13/area068_13.c	Area_UpdateMode_801F2C04	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area068/13/area068_13.c	Well_RaiseCount	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area069/13/area069_13.c	Area_UpdateGlideStep	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area074/13/area074_13.c	Area_AnswerMasterFarewell	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area074/13/area074_13.h	func_801F2D48	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area075/13/area075_13.c	func_801F2CE4	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area077/14/area077_14.c	Area_LighthouseTraceAim	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area077/14/area077_14.c	Area_LighthouseTraceTune	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area077/14/area077_14.c	Area_LighthouseTraceUpdate	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area081/13/area081_13.c	Area_AnswerPickScript	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area082/13/area082_13.c	Area_AngelTowerRingGrow	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area082/13/area082_13.c	Area_AngelTowerRingUpdate	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area082/13/area082_13.c	Area_AngelTowerSkyStart	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area084/13/area084_13.c	func_801F2C04	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area085/13/area085_13.c	Area_GarrFightFlashUpdate	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area086/13/area086_13.c	func_801F2D28	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area088/13/area088_13.c	Area_TrailRise	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area091/13/area091_13.c	Area_AnswerMasterFarewell	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area094/13/area094_13.c	Area_AnswerPickMessage	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area094/13/area094_13.c	Area_ClaimSlotType1AtMember1	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area098/13/area098_13.c	Area_DeisDissolveUpdate	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area099/13/area099_13.c	Area_StartTurnScript	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area100/13/area100_13.c	Area_WyndiaBasementBeamStart	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area103/13/area103_13.c	Area_ZubloSpiralUpdate	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area108/14/area108_14.c	Area_AdvanceActorStepOp_801F4108	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area108/14/area108_14.c	Area_ClearScriptVar1Pair2	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area108/14/area108_14.c	Area_PickScriptByFlags	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area108/14/area108_14.c	Area_ZombieDragonDiscFade	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area113/13/area113_13.c	Area_AnswerMasterFarewell	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area116/13/area116_13.c	Area_AnswerMasterSubStep5	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area118/13/area118_13.c	Area_FactoryClockUpdate	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area119/13/area119_13.c	Area_HugeSlugShakeUpdate	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area127/13/area127_13.c	func_801F2C04	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area131/13/area131_13.c	Area_DoNothing	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area139/13/area_cell_triggers.c	Area_SetFlagForMomoLeader	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area142/13/area142_13.c	func_801F2C04	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area144/13/area144_13.c	Area_DragnierPanesUpdate	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area146/13/area146_13.c	Area_EnterRelayPointPortal	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area150/13/area150_13.h	func_801F2C38	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area172/13/area172_13.c	Area_TeepoFightFallStep	cast-function-type	pending area: caller reads the result as s32, the definition returns s16
-src/overlays/area/area172/13/area172_13.c	Area_TeepoFlashUpdate	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area174/13/area174_13.c	Area_MyriaRoomParticlesUpdate	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area193/13/area193_13.c	func_801F2C9C	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area193/13/area193_13.h	Area_RefillWaterJugs	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/area197/13/area197_13.c	Area_ChimeraShardsUpdate	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area198/13/area198_13.c	Area_MyriaFightFadeUpdate	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area199/13/area199_13.c	Area_RunSceneMode	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/area199/13/area199_13.c	func_801F2CC0	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/shared/Area_AnswerValue.inc.c	Area_AnswerSelectValue	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/shared/Area_DrawHUDBanner.inc.c	Area_DrawHUDBanner	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/shared/Area_DrawHUDValue.inc.c	Area_DrawHUDValue	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
-src/overlays/area/shared/func_801F2C04.inc.c	func_801F2C04	return-type	pending area: no value is returned although the declaration says one
-src/overlays/area/shared/func_801F2C04_2.inc.c	func_801F2C04	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area016/13/area_flock.c	func_801F40C4	cast-function-type	plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48
+src/overlays/area/area033/13/area_flock.c	Area_WorldMapDrawHUD	cast-function-type	plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48
+src/overlays/area/area052/13/area052_13.c	func_801F4290	cast-function-type	plain Area_HeightSample call (s16 return) adds the sign extension: first differing instruction sll v0,v0,0x8 becomes sll v0,v0,0x10
+src/overlays/area/area052/13/area052_13.c	func_801F431C	cast-function-type	plain Area_HeightSample call (s16 return) adds the sign extension: first differing instruction sll v0,v0,0x8 becomes sll v0,v0,0x10
+src/overlays/area/area074/13/area074_13.h	func_801F2D48	cast-function-type	plain SND_SEPlay call (u16 parameter) adds the mask and moves the code after it: first differing instruction bne v1,v0 targets 0x260 instead of 0x258
+src/overlays/area/area086/13/area086_13.c	func_801F2D28	cast-function-type	plain SYS_ClearFlag call (u8 parameter) narrows the load: first differing instruction lhu a1,52(a1) becomes lbu
+src/overlays/area/area099/13/area099_13.c	Area_StartTurnScript	cast-function-type	plain SND_SEPlay call (u16 parameter) adds the mask: first differing instruction addiu a0,a0,256 moves out of the jal delay slot
+src/overlays/area/area150/13/area150_13.h	func_801F2C38	cast-function-type	plain Item_Add call (u8 parameters) adds the mask: first differing instruction andi v0,v0,0xffff moves
+src/overlays/area/area172/13/area172_13.c	Area_TeepoFightFallStep	cast-function-type	plain Area_HeightRead call (s16 return) adds the sign extension: first differing instruction sll v0,v0,0x10 reads a1 instead of v0
+src/overlays/area/area193/13/area193_13.h	Area_RefillWaterJugs	cast-function-type	plain Item_Add call (u8 parameters) adds the mask: first differing instruction andi v0,v0,0xffff moves
+src/overlays/area/shared/Area_DrawHUDBanner.inc.c	Area_DrawHUDBanner	cast-function-type	plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48
+src/overlays/area/shared/Area_DrawHUDValue.inc.c	Area_DrawHUDValue	cast-function-type	plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48
 src/overlays/battle/battle/15/battle_15.h	Battle_ApplyFormationStats	cast-function-type	Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)
 src/overlays/battle/battle/15/battle_15.h	Battle_CastCharge	cast-function-type	Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)
 src/overlays/battle/battle/15/battle_15.h	Battle_CastFlyingKick	cast-function-type	Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)
@@ -186,7 +111,6 @@ src/overlays/area/area170/13/area170_13.c	Area_HeShellsSetMap	implicit-declarati
 src/overlays/area/area174/13/Actor_RunScriptRowStep.h	Area_MyriaRoomTurnRightStep	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/area/area189/13/area189_13.c	Area_DesertMapLeaderStart	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/area/area189/13/area189_13.c	Area_DesertMapStepArrive	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/area/area199/13/area199_13.c	Area_DrawRisingGlow	implicit-declaration	kept: a prototype of Area_EndSaveDiscDraw (u8 shade) narrows the argument; the image bytes differ (first differing instruction not measured)
 src/overlays/area/shared/Area_DrawRadialLight.inc.c	Area_DrawRadialLight	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/area/shared/Area_FloorTiles.inc.c	Area_FloorTilesDraw	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/shared/Area_WalkByPad.inc.c	Area_SteelBeachWalkLeaderByPad	implicit-declaration	kept: the callee is named by its address (func_801B0DFC, func_801BDF08) while its definition carries another name; not a prototype job
@@ -196,7 +120,6 @@ src/overlays/battle/battle/03/battle_ability_select.c	Battle_TurnAbilityStart	ar
 src/overlays/battle/battle/03/battle_ability_select.c	Battle_TurnItemStart	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/battle/battle/15/battle_damage_rules.c	Battle_PickAbility	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/battle/battle/15/battle_damage_rules.c	Battle_RollKyrieHit	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/battle/battle/15/battle_menu_draw.c	Battle_DrawGeneList	implicit-declaration	kept: a prototype of Battle_DrawSelectionFrame (s16/u8 parameters) narrows the arguments; the image grows and no longer links
 src/overlays/battle/battle/15/battle_menu_draw.c	func_800B2C90	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/bmagic/bmagic.h	BMagic_FrostWait	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/bmagic/bmagic.h	BMagic_IceblastEnd	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
@@ -277,7 +200,6 @@ src/overlays/boss/boss055/16/boss055_16.c	func_800C27E8	implicit-declaration	the
 src/overlays/boss/shared/Boss_EndBattleSet2.inc.c	Boss_EndBattle	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/boss/shared/Boss_RaiseEffectPlaying.inc.c	Boss_RaiseEffectPlaying	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/commu/commu01/07/fairy_scene.c	Fairy_DrawChannelBox	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/commu/commu02/08/fairy_casino.c	Fairy_DrawFairySlotRow	implicit-declaration	kept: a prototype of Fairy_DrawCellSprite (s16 parameters) narrows the arguments; the image bytes differ (first differing instruction not measured)
 src/overlays/commu/commu02/08/fairy_casino.c	Fairy_NameFairyEntryEdit	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/menu/bate/00/equip_windows.c	Menu_DrawCharacterWindow	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/menu/shared/Menu_DrawExperienceWindow.inc.c	Menu_DrawExpWindow	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site

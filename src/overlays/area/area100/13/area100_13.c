@@ -20,7 +20,7 @@ MATCH static void Area_DispatchMode_801F2C7C(void) {
 }
 
 /* func_801F2CC0 */
-MATCH static s32 Area_WyndiaBasementBeamStart(void) {
+MATCH static void Area_WyndiaBasementBeamStart(void) {
     s32 ground_z;
 
     SELF(Actor)->pos.x.fixed = TO_COORD(10);

@@ -1,4 +1,4 @@
-MATCH s32 func_801F2C04(void) {
+MATCH void func_801F2C04(void) {
     Actor* record;
 
     record = g_ScriptWorkRecord;

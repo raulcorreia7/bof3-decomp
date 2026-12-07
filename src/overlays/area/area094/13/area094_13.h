@@ -15,7 +15,7 @@ extern u16 D_801F5358[];
 extern u16 D_801F535C[];
 extern u8  D_801F536C[];
 
-s32  Area_AnswerPickMessage(void);
+void Area_AnswerPickMessage(void);
 void Area_AnswerRhapalaPickMessage(void);
 void Area_AnswerRunByFlag32(void);
 void Area_AnswerRunByFlags22And26(void);
@@ -25,7 +25,7 @@ void Area_ClaimPartySlot0Type3(void);
 void Area_ClaimPartySlot0Type4(void);
 void Area_ClaimPartySlot1Type3(void);
 void Area_ClaimPartySlot2Type3(void);
-s32  Area_ClaimSlotType1AtMember1(void);
+void Area_ClaimSlotType1AtMember1(void);
 void Area_ClaimSlotType1AtMember2(void);
 void Area_ClaimSlotType4AtMember1(void);
 void Area_ClaimSlotType4AtMember2(void);
