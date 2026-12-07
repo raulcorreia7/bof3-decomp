@@ -172,7 +172,7 @@
 
 /* 1 where a HAND_ASM model builds: the draft build, or a builder that defines HAND_ASM_MODEL=1. */
 #ifndef HAND_ASM_MODEL
-#ifdef NON_MATCHING
+#if defined(NON_MATCHING)
 #define HAND_ASM_MODEL 1
 #else
 #define HAND_ASM_MODEL 0
