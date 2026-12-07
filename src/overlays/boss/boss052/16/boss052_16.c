@@ -111,7 +111,7 @@ MATCH static void func_800C1DF8(void) {
 
     SELF(Actor)->param.value = 0;
     type                     = g_BattleEnemyBattlers[0].type;
-    SELF(Actor)->timer       = ENCOUNTER_ENEMIES[type].unk_84[2];
+    SELF(Actor)->timer       = ENCOUNTER_ENEMIES[type].script_args[2];
     Script_Select(4);
     Script_AnimStepLoop();
     Area_AddActor();

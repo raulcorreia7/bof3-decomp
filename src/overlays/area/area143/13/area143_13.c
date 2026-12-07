@@ -476,8 +476,8 @@ MATCH void func_801F3E60(s32 shift) {
     s32        blue;
 
     block       = 3;
-    destination = MEM_PTR(u16, AREA_PALETTE_WORK + 0x600u);
-    source      = MEM_PTR(const u16, AREA_PALETTE_ARENA_33E00);
+    destination = g_AreaPaletteCopy[3];
+    source      = g_AreaPaletteArena[3];
 
     do {
         i   = 0;
