@@ -103,7 +103,7 @@ class TargetManifest:
 
 def _load_toml(path: Path) -> dict[str, Any]:
     _validate_manifest_path(path)
-    flags = os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW
+    flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
     descriptor = os.open(path, flags)
     try:
         if not stat.S_ISREG(os.fstat(descriptor).st_mode):
