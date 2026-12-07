@@ -1,6 +1,5 @@
 /* The follower run and its helpers. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_801BBE48 */
 /* Runs a follower's frame: the per-frame helper, then the mode handler. */

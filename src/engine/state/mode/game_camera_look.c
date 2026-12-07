@@ -1,6 +1,5 @@
 /* The scroll to the party, the return from battle and the camera look. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 static void Game_CameraLookEnd(void);
 
