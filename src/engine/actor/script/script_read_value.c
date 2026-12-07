@@ -1,5 +1,4 @@
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* func_8015B870 */
 /* Returns the value the script test id selects; 0xFF for an id with no value. */

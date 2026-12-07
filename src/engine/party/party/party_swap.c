@@ -1,6 +1,5 @@
 /* The member swap and the battler row swap. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* The battler rows embed the character record as `chr`; byte 0x79 indexes g_CharSlot and `character_index` stores the mapped record id. */
 /* func_801BE738 */

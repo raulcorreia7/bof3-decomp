@@ -1,6 +1,5 @@
 /* The member join and removal. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_801C187C */
 MATCH s32 Party_MemberJoin(s32 char_id) {

@@ -1,6 +1,8 @@
 /* area174: code that recurs in other area overlays. */
 #include "area174_13.h"
 
+static void Area_MyriaRoomSetPose(u8* pairs, s32 facing);
+
 /* func_801F3C8C */
 MATCH static void Area_StartPaletteAnimation(void) {
     GFX_PaletteFreeSlotOwner(g_Self);

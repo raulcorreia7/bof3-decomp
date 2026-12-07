@@ -1,6 +1,5 @@
 #include "engine/slus/slus.h"
 
-#include "slus.h"
 /* Route, step and lookup tables of the resident executable. */
 
 /* D_80181AC0 */
@@ -59,7 +58,6 @@ static const ScriptEntry D_80181BDC[40] = {
     {0x01B0, 0x01, 0x00}, {0x01B1, 0x00, 0x01}, {0x0000, 0x00, 0x00}, {0x003C, 0x00, 0x01}, {0x003C, 0x01, 0x01}, {0x003D, 0x00, 0x00}, {0x003D, 0x01, 0x00}, {0x0000, 0x00, 0x00},
 };
 
-#include "slus.h"
 /* The 0x80181BDC table is declared by the image header; this data unit needs only the record type, so it names the base table it points into. */
 
 /* Start of each list inside D_80181BDC; Script_Begin selects an entry by the scratchpad work index. */
@@ -68,7 +66,6 @@ const ScriptEntry* const D_80181C7C[11] = {
     &D_80181BDC[0], &D_80181BDC[10], &D_80181BDC[15], &D_80181BDC[20], &D_80181BDC[21], &D_80181BDC[29], &D_80181BDC[30], &D_80181BDC[31], &D_80181BDC[34], &D_80181BDC[35], &D_80181BDC[39],
 };
 
-#include "slus.h"
 /* Formation offsets, byte records and the {list, count} index into the byte records, read by the emi/etc/game/00 consumers. */
 
 const s32 D_80181CA8[30][2] = {

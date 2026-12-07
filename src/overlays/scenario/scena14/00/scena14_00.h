@@ -25,6 +25,7 @@ extern u8  D_801FC4C0;
 
 void func_801F4400(void);
 void func_801F4508(void);
+void func_801F4584(void);
 void func_801F4674(void);
 void func_801F4764(void);
 void func_801F7960(void);

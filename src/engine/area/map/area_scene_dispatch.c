@@ -1,6 +1,5 @@
 /* The scene dispatch, init and step timer. */
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* Installs the mode work area and dispatches through the D_80183A60 table. */
 /* func_80167344 */

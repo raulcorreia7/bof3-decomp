@@ -1,6 +1,5 @@
 /* The idle actor timer and update. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 static void func_801BCD60(s32 target_x, s32 target_y);
 
