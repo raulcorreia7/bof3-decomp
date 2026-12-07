@@ -6,7 +6,7 @@ score, a marker or a disassembler opinion is a lead.
 ## Route
 
 Every function is matched. To redo or polish one, start from its asm with [m2c](toolchain.md#m2c),
-`tools/match.sh`, [diagnose](#diagnose) and [permuter](#permuter).
+`tools/match.sh` and [diagnose](#diagnose).
 
 An `EXACT` draft still needs `check-<image>`, a name from evidence and the
 [shared-body](conventions.md#shared-bodies) treatment.
@@ -21,8 +21,7 @@ Fix causes before functions:
   `bin/coddog cluster <target>` names the lead, `bin/coddog match <target> <lead> -t 0.99` lists
   the members. Every cluster in the 64 area images is fully matched, so the twin route is spent
   there.
-- Take functions whose callees are exact first, then the smallest, then the highest scores. Run the
-  permuter on near matches while working others.
+- Take functions whose callees are exact first, then the smallest, then the highest scores.
 - A reviewed span that is the head of a longer function is fixed by a `splat.yaml` merge.
 - An SDK, BIOS or hardware unit is classified (`sdk`, `hand-asm` in `tools/objdiff_config.py`) and
   counted, never recovered as game source.
@@ -190,14 +189,14 @@ instruction can be data: confirm the range is code.
 
 Shape matches, registers differ. Try a pointer local or an address recomputed from the index, keep
 retail's home order for more than four arguments, and write an index initialised once and stepped
-in the back-edge delay slot as a `for` counter. Compare frame size and saved-register set. Use the
-permuter late; pin a register only with a FAKE note and byte proof.
+in the back-edge delay slot as a `for` counter. Compare frame size and saved-register set; pin a
+register only with a FAKE note and byte proof.
 
 #### Replacing a pin or other matching aid
 
 1. Compare candidate and retail before changing code. A frame or opcode mismatch comes before
    register work. A discrepancy that appears only in cc1's `.s` is the assembler's.
-2. Read `.lreg` and `.greg` with `rtl_dump.sh`. For a saved-register swap, find both pseudos,
+2. Read GCC's `.lreg` and `.greg` dumps (`-dl -dg`). For a saved-register swap, find both pseudos,
    their first definitions, uses across calls and conflicts. Change a real source lifetime: split
    a temporary by branch, narrow only at its use, or move an invariant's definition to where it is
    needed. A `register` declaration is a probe, not proof.
@@ -262,11 +261,11 @@ Asm shows, then what to write. The compiler rules behind these, ordered by pass,
 - a loop over records at a fixed offset from a held pointer (`addiu a3,s0,-252` before the loop), the draft folding the offset into each pass → the shifted base in the `for` header, members by index: `for (i = 0, cards = closed - 7; i < 6; i++) cards[i].state = 1;`
 - a saved register holds a value set before a loop that a spilled local copies at entry and mid-body (`sw s7,56(sp); lw t0,56(sp)`) → two locals: the register value (`span = timer * 2`) and the spilled copy (`join = span`) set before the loop and where retail stores it
 - two loop values derived from `i` in swapped saved registers → assign both inside the `if`, the index first: `j = i + 1; x = (s16)(0x30 + i * 0x20);`
-- two loop temporaries swap registers (`lh a2`/`lhu a3`) and no expression order moves them → write `for` or `do`-`while`, never a `goto` loop; compare the ranks in `tools/rtl_dump.sh l`
+- two loop temporaries swap registers (`lh a2`/`lhu a3`) and no expression order moves them → write `for` or `do`-`while`, never a `goto` loop; compare the ranks in the `-dl` dump
 - saved registers off by one value where the repeated block is a `do { ... } while (0)` macro → a plain `{ ... }` block: `do while (0)` counts as a loop
 - a fixed-address base (`g_ScratchPadVectors`) loses its saved register to a loop counter → a pointer local set before the loop, the call's other corner arguments taken from it (`RotTransPers4(v, &v[1], &v[2], &v[3], ...)`)
 - a flag in a saved register cleared above earlier calls, `li v0,1` beside it for a compare → a `u8` flag set to 1 before the call in the loop
-- constants stored by a per-quad loop (`li v1,1`, `li v0,0x20`) held in extra saved registers s3/s4 → name the scratchpad cells as globals, not through a pointer local (`tools/rtl_dump.sh L`)
+- constants stored by a per-quad loop (`li v1,1`, `li v0,0x20`) held in extra saved registers s3/s4 → name the scratchpad cells as globals, not through a pointer local (check the `-dL` loop dump)
 - a register differs through a whole basic block, nothing else does → delete the pin: plain declarator, another width, the computation inline; a `FAKE_BARRIER` between two statements → delete it unless a store or reload order changes
 - a frame size no local explains, and the callee takes a buffer → `u8 scratch[N]` passed to it; `FAKE_STACK_PADS` only when no callee takes one
 - a frame 8 bytes per read larger than retail, one symbol-plus-index table read twice → cast the second index, `D_TABLE[(s16)(g_Self->unk_06 * 3)]`
@@ -335,7 +334,7 @@ Asm shows, then what to write. The compiler rules behind these, ordered by pass,
 - a store of the unmultiplied operand between `mult` and `mflo` → keep the raw member in the local and multiply at the use (`step[0] = task->unk_64; cur[0] = to[0] + step[0] * frame;`)
 - sprite record stores in retail order (`u0 v0`, `w h`, clut, `0x80` colour bytes last) → permute the store groups with `match.sh` (24 orders), copy the last parameter first (`slot = index;` ahead of the `GetGraphType()` test); same for 3-4 init stores sharing a `g_Self` load
 - frame 8 bytes larger in retail, every instruction equal, no callee takes a buffer → `FAKE_STACK_PADS(u8, 8)`; one `Coord x = {value};` on almost any argument gives the same 8 bytes, so replace a pad only when the union count equals the plain-word arguments of its position calls
-- frame bytes no local explains, `rtl_dump.sh l` lists a pseudo `ST_REGS or none` that no insn uses → an orphan (reload gives it a slot, 4 bytes, 8 when narrow) from an `s16` compare's `sll`/`sra` pair, a symbol-plus-index row read before and after a call, or a `u8 [][3]` table read through a cast record pointer (`((Rgb3*)T)[i].g`) or offset base (`(&T[0][k])[i * 3]`); change the form (read the member after the call through its own byte view with the index narrowed, `D_COUNT[(s16)(i * sizeof(Row))]`; typed table or separate byte symbols), never pad
+- frame bytes no local explains, GCC `-dl` lists a pseudo `ST_REGS or none` that no insn uses → an orphan (reload gives it a slot, 4 bytes, 8 when narrow) from an `s16` compare's `sll`/`sra` pair, a symbol-plus-index row read before and after a call, or a `u8 [][3]` table read through a cast record pointer (`((Rgb3*)T)[i].g`) or offset base (`(&T[0][k])[i * 3]`); change the form (read the member after the call through its own byte view with the index narrowed, `D_COUNT[(s16)(i * sizeof(Row))]`; typed table or separate byte symbols), never pad
 - frame 8 bytes larger in retail, extra slot above every spill slot, in a function adding a constant to fixed-point members after its projection calls → a brace-built `Coord v = {value};` for the constant in a block opened after the last spilled value is set; before the first `RotTransPers` it takes a lower slot
 - frame bytes per call of a small helper → a `static inline` helper whose local is a record or has its address taken: each inline site keeps its own slot
 - frame 8 bytes off per narrow counter or member stepped by one → switch `x--` against `x -= 1` (`++` against `+= 1`)
@@ -344,7 +343,7 @@ Asm shows, then what to write. The compiler rules behind these, ordered by pass,
 - frame bytes no local explains, 8 per fixed-point argument of a call (0x10 per `Area_HeightSample` or `Area_CellAddPrim` call), often with a load or `addiu sp` one cycle off → a brace-initialised union local per argument in a block at the call: `Coord x = {value}; Coord y = {value}; f(x.fixed, y.fixed);`. The constructor leaves a `(clobber (reg x))` no pass deletes, so the pseudo gets an 8-byte slot and fills a scheduler cycle. Never pad
 - an unused or oversized array local sizing a draft's frame (`u8 scratch[32]`, `s32 point[8]` for three words) in a function with position calls → the constructors above in disguise: size the array for its use and write `Coord x = {value}; Coord y = {value};` at the call
 - a frame 16 bytes larger than locals and calls need in a function that draws or places at a cell, or an empty function with a 16-byte frame → a position pair for a call that compiles to nothing: two unused `Coord x = {v};` reproduce it with any value; keep `FAKE_STACK_PADS(u8, 16)`
-- a load on the other side of a store than retail, or two stores swapped (`rtl_dump.sh S`): class each access fixed (global plus constant) or varying (register in the address), record (member, element) or plain (name, `*p`, `LOH()`). Fixed and fixed pass when the symbols differ; varying and varying never pass unless each names its own global (`gA[i]`, `(&gB)[i]`, a cast view); fixed and varying pass only when the fixed one is plain (scalar, `LOH(g)`) and the varying one a non-char record access (`p->m`, `p[i]`, `gA[i]`). Store pairs the same
+- a load on the other side of a store than retail, or two stores swapped (`-dS`): class each access fixed (global plus constant) or varying (register in the address), record (member, element) or plain (name, `*p`, `LOH()`). Fixed and fixed pass when the symbols differ; varying and varying never pass unless each names its own global (`gA[i]`, `(&gB)[i]`, a cast view); fixed and varying pass only when the fixed one is plain (scalar, `LOH(g)`) and the varying one a non-char record access (`p->m`, `p[i]`, `gA[i]`). Store pairs the same
 - to hold a load or store behind a store, read the fixed global as a member or element or store through a plain view (`LOH(prim->y3)`); a char-typed varying access passes nothing; to let it pass, the reverse. `volatile` orders only against `volatile`
 - an angle byte sign-extended then shifted (`sll a0,v0,24`, `sra a0,a0,16`) ahead of `rsin` → `rsin((s8)phase << 8)`, the scratch cell storing the unsigned `phase << 8`
 - a per-actor record read as `lui at; addu at,at,idx; lw lo(at)` for every member → byte arithmetic from the array start, `*(s32*)((u8*)g_Actors + ofs + 0x34)` with `ofs` a `u32`
@@ -399,7 +398,7 @@ Asm shows, then what to write. The compiler rules behind these, ordered by pass,
 - a read-modify-write member loaded right after its first store into its own register (`a2`, `a3`) and stored back late → `prim->y2--;`, not `prim->y2 -= 1;`
 - two prim fields reloaded into `a2`/`a3` right after their first stores and written back after later adjustments → typed locals stored after the adjustments they span
 - a frame 16 bytes larger, row products in stack slots (`mflo t0`, `sw t0,40(sp)`) while loop constants hold the saved registers → store each product once: `prim->y0 = prim->y1 = base - row * step;` in place of `setXY4`, which reads it twice
-- saved registers rotate among values that live across calls, or two swap → `tools/alloc_priority.py`; change a use count (re-read or reuse, inline or a local, an earlier or later last use). Ties go to the lower pseudo: parameters, named locals in declaration order, then temporaries in evaluation order; swap the declarations or operand order
+- saved registers rotate among values that live across calls, or two swap → change a use count (re-read or reuse, inline or a local, an earlier or later last use). Ties go to the lower pseudo: parameters, named locals in declaration order, then temporaries in evaluation order; swap the declarations or operand order
 - callee-saved registers saved in another order in the prologue → make one local 8-bit (`u8`, `s8`)
 - a parameter lands in a saved register where retail consumes it from `a0`/`a1` (`move s5,a0`, `sw s5,44(sp)`), a pinned copy only adds `move t0,s5` → its pseudo is allocated before any local, so `FAKE_REG` and local copies cannot reach it: lower the pressure around it or accept the frame word
 - a 0/1 flag or byte argument made in `v0`/`a0` and copied to an `s` register (`sltu v0`, `move s2,v0` in a delay slot) → declare the flag `u8` (`u8 blocked = F() != -1;`) and the parameter at its stored width (`u8 type` for an `sb`)
@@ -428,7 +427,7 @@ Asm shows, then what to write. The compiler rules behind these, ordered by pass,
 - an `lh` into `v1` copied to a saved register before a loop (`lh v1,54(v0)`, `move s4,v1`), the other coordinate copied too (`move s7,s5`) → `s32` locals with an `(s16)` cast at each use
 - the loop preheader computes hoisted invariants (scratchpad addresses, a constant `1`) before the counters' starting values → write each stepped value from the loop counter (`i * 18`, `(i - 1) * 18`) and each constant as a literal
 - two inner-loop invariants hoisted in the other order (retail `sltu t5,v1,t8` before the row address) → assign both as locals at the top of the inner loop body in retail's order; give a `u32` + `u8` sum both `u8`
-- a loop-invariant address or constant in a saved register (`lui s7; addiu s7`) that retail forms at each use in the loop, or the reverse → `tools/rtl_dump.sh <file> L <func>` prints `N real insns`; change N by an instruction combine deletes later (a wide local narrowed at its use adds one, `x + i * 48` adds its multiply)
+- a loop-invariant address or constant in a saved register (`lui s7; addiu s7`) that retail forms at each use in the loop, or the reverse → `-dL` prints `N real insns`; change N by an instruction combine deletes later (a wide local narrowed at its use adds one, `x + i * 48` adds its multiply)
 - the counter kept beside a register stepped by an invariant (`addu s2,s2,s8`), `j * 8` rebuilt from a spilled value each pass → `j = i * steps;` at the loop top, not `j += steps`
 - a record member or array element re-read every pass while a global scalar sits in a register, or the reverse → a global scalar is hoisted past array and member stores (`g_Out[i]`, `p[i]`, `p->a`), a member or element only from a loop with no store; a plain `*p` store or a call reloads both
 - `lw sym+4(reg)` with the counter gone and the test against `n << 3`, or the counter kept beside a byte offset stepped by the stride → the counter goes only for a power-of-two element size with an `s32`/`u32` counter used only as the index; stride 3, 6, 12 or 36, a second use of `i`, a bound re-read after a call or a `u8`/`s16` counter keeps it
@@ -531,18 +530,12 @@ GCC 2.7.2 at `-O2`. A near miss (the same instructions, other registers or order
 about one compiler pass: name the pass, then change what that pass reads; do not permute spellings.
 Ask the compiler before guessing:
 
-- `tools/rtl_dump.sh <file.c> [letters] [function]` prints GCC's dumps (`l` local, `g` global
-  allocation, `L` loop, `S` schedule, `c` combine, `s` cse, `j` jump). `.lreg` lists each pseudo
-  with its uses and hard register; `.greg` the allocation order, conflicts and spills; `L` what the
-  loop pass moved out and why.
-- `tools/alloc_priority.py <file.c> <func>` ranks the values that live across a call by allocator
-  priority.
-- `tools/opcode_diff.py <target>@0x<ADDR>` first for a large function: fix the structural hunks
-  top-down before reading any register.
+- Pass `-d<letters>` (`l` local, `g` global allocation, `L` loop, `S` schedule, `c` combine, `s`
+  cse, `j` jump) to GCC 2.7.2 to inspect `.lreg` (each pseudo's uses and hard register), `.greg`
+  (allocation order, conflicts and spills), and `.loop` (what the loop pass moved out and why).
 - Choose one hypothesis and write its alternatives as complete bodies; measure each with
-  `MATCH_SRC=variant.c tools/match.sh <target>@0x<ADDR>` (the first differing instruction decides),
-  and let `tools/bodyfit.py` sweep a rule over every site when the form is mechanical. Keep a clean
-  candidate first in input order. For an aid-dependent match,
+  `MATCH_SRC=variant.c tools/match.sh <target>@0x<ADDR>` (the first differing instruction decides).
+  Keep a clean candidate first in input order. For an aid-dependent match,
   [test each aid independently](#replacing-a-pin-or-other-matching-aid) before promoting.
 - A row count can rise when a body gets closer but shorter: compare the aligned (difflib) distance
   too. `__builtin_memcpy` is not 1997 source: write a constant copy into a local as
@@ -614,23 +607,6 @@ Each rule below: what the pass does, then the symptom it explains.
 
 A register tie in cc1's own `.s` (`-S` before maspsx) is allocation, not assembler expansion. A cc1 flag (`-fno-strength-reduce`, `-fno-expensive-optimizations`, `-fno-rerun-cse-after-loop`, `-fno-cse-follow-jumps`, `-fno-schedule-insns`) did not replace a loop-offset pin, and the build has one `-O2` for every unit (`Fairy_ProgressType5Rooms`).
 
-## Permuter
-
-For clean C with the right structure whose difference is mostly register allocation; poor at stack
-differences. Import with `tools/permuter_import.py <source.c>`
-([toolchain](toolchain.md#permuter)), let it search, and restate the best candidate as clean C89,
-keeping only the changes the score needs. A zero score is not proof; the image link is.
-
-The importer takes the first `NON_MATCHING` of the file, so a unit with several drafts feeds it the
-wrong function and every search works on a target it was not asked for. Isolate the draft: keep the
-file's includes, append one `#ifdef NON_MATCHING` block holding the function, import through a
-throwaway source beside the unit, then delete it.
-
-A size difference dominates the score (each shifted instruction counts against the whole tail), so
-a run steers allocation only when the draft already has the target's instruction count. Restate the
-candidate in the unit and measure with `tools/match.sh`; a lower score that compiles worse is not
-progress.
-
 ## Polish
 
 Polish is part of every match: an exact function lands only after it reads the way its original
@@ -683,7 +659,7 @@ What already failed or helped; read the lever before a long try.
 
 - the scheduler orders loads, stores or `volatile` `g_Self` accesses unlike retail → every statement order, a local sharing the load, the `volatile` cell macro, `FIELD`; `volatile` stores still let it hoist constant addresses above them
 - a saved register goes to another value → the allocator keeps its ranking when uses times life already differ
-- no usable draft → a draft from the assembly, structure first with `tools/opcode_diff.py`; keep the closest
+- no usable draft → a draft from the assembly, structure first with `tools/match.sh --diff`; keep the closest
 - frame 8 bytes off, same instructions → most stay "cause unknown"
 - a flags read-modify-write that retail loads before the step store → read it into a local, store `bits & ~1` last
 - retail `sll` of a sample result with no `sra` → `TO_COORD(Area_HeightSample(...))`

@@ -1,6 +1,5 @@
 /* The block task: run, wait, slide, shatter and the blocked tests. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 static void Actor_BlockReleaseCells(void);
 

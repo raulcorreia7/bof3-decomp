@@ -1,5 +1,4 @@
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* Advances the record halfword toward its limit by delta, clamping at the limit. */
 /* func_8016534C */

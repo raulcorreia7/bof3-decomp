@@ -1,6 +1,5 @@
 /* The party leader run and the leader input routines. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 static void func_801B0C88(void);
 

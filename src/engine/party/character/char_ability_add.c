@@ -1,5 +1,4 @@
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* Stores the value in the first empty slot of a byte table. */
 /* func_801651DC */

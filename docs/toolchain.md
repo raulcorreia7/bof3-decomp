@@ -438,21 +438,6 @@ Use `include/common.h` when the image has no header yet. `m2ctx.py` preprocesses
 GCC 2.7.2 PSX, so the context compiles under that compiler and pastes into decomp.me as is. A draft
 is a starting point; only `check-<image>` accepts it.
 
-### Permuter
-
-`.venv/bin/python tools/permuter_import.py <source.c>` imports the unit's first `NON_MATCHING`
-definition, else its first `MATCH` definition, into `work/permute/nonmatchings/<func>` for
-`third_party/decomp-permuter` (`tools/setup.sh --matching`), with the flags in `build/meson/tools/build/emit/cflags.txt`. The settings call the repo's
-`bin/internal/binutils/objdump` and `as`, so the permuter needs no MIPS binutils on `PATH`. Search the
-imported function with:
-
-```sh
-.venv/bin/python third_party/decomp-permuter/permuter.py work/permute/nonmatchings/<func> -j 8
-```
-
-The permuter directory is scratch and never enters `src/`. When to use it:
-[matching](matching.md#permuter).
-
 ## Copy targets
 
 A copy target is a disc entry whose payload is a configured target's payload byte for byte at the same
