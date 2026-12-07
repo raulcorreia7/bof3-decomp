@@ -1,6 +1,9 @@
 /* area198: one source file; the bytes show no boundary inside this image. */
 #include "area198_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(198);
+
 static void Area_MyriaFightFadePalette(s32 scale);
 
 /* area198's code in link order: one translation unit for the whole .text run. */
