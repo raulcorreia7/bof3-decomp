@@ -106,11 +106,6 @@ void func_800C1E58(s32 mode);
         SELF(Actor)->vars[0]     = 0;                                     \
     } while (0)
 
-/* Prototypes the images of this group share. */
-void func_800C18C4(s32);
-void func_800C1A80(s32);
-void func_800C1C88(s32);
-
 extern Callback g_BossStepHandlers[];
 extern Callback g_BossStep2Handlers[];
 extern Callback g_BossEnemyScriptModeHandlers[];

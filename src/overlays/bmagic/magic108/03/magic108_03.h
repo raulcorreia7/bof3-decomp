@@ -12,6 +12,6 @@
 
 /* func_800AF3A0 */
 /* battle/15 defines this as func_800AF3A0(VECTOR, s16). */
-void Battle_StepRangeToward(s32, s32, s32, s32, s32);
+void Battle_StepRangeToward(s32 vx, s32 vy, s32 vz, s32 pad, s32 step);
 
 #endif
