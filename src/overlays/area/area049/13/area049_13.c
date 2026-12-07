@@ -264,7 +264,8 @@ MATCH static void Area_ShardInit(void* shard) {
     p->unk_0C = v;
 }
 
-#include "overlays/area/shared/Area_FindFreeWorkRow.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_FindFreeWorkRow.inc.c"
 
 /* func_80117900 */
 MATCH static u8 Area_ShardsDraw(void) {

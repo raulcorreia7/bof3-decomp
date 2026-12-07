@@ -3,15 +3,16 @@
 #include "menu/save_data.h"
 #include "area/map.h"
 
-#include "overlays/area/shared/Area_DrawSpinTriangle.h"
+#include "overlays/area/shared/Area_DrawSpinTriangle.inc.c"
 
 MATCH static void Area_DrawSpinTriangle(const SpinEffect* spin) {
     Area_DrawSpinTriangleOn(spin, 2);
 }
 
-#include "shared/Area_InitSpin.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_InitSpin.inc.c"
 
-#include "overlays/area/shared/Area_DrawSlotRecords.h"
+#include "overlays/area/shared/Area_DrawSlotRecords.inc.c"
 
 /* func_801F5940 */
 MATCH void Area_DeisBurstDrawShards(void) {

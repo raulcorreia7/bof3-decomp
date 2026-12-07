@@ -12,7 +12,8 @@ MATCH void func_801F2C48(void) {
     g_Game.current->u.field.unk_122 -= 2;
 }
 
-#include "overlays/area/shared/Area_SlideActorStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SlideActorStep.inc.c"
 
 MATCH void func_801F2C88(void) {
     AREA_SLIDE_ACTOR_STEP(D_801F3DF0);

@@ -297,7 +297,8 @@ MATCH static void Scene_BalioSunderPart3Run(void) {
     }
 }
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FB0E8 */
 MATCH static void Scene_ModeIdle_801FB0E8(void) {

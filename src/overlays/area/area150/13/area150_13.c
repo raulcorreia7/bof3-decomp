@@ -13,7 +13,8 @@ MATCH static void func_801F2C38(void) {
 }
 
 /* func_801F2CB0 */
-#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.inc.c"
 
 /* func_801F2CDC */
 MATCH static void Area_AnswerPickStep(void) {

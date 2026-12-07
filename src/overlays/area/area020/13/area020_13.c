@@ -1,7 +1,7 @@
 /* area020: one source file; the bytes show no boundary inside this image. */
 #include "area020_13.h"
 
-#include "overlays/area/shared/Area_SpawnWeightedActor.h"
+#include "overlays/area/shared/Area_SpawnWeightedActor.inc.c"
 
 /* func_801F2D2C */
 MATCH static void Area_BattlefieldSpawnWeightedActor(void) {

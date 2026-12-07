@@ -3,7 +3,7 @@
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 /* Area_LiftCameraStart */
 /* func_801F2C48 */
@@ -59,13 +59,15 @@ MATCH static void func_801F2DAC(void) {
     Actor_Clear();
 }
 
-#include "shared/Area_DrawScreenTint.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_DrawScreenTint.inc.c"
 
 MATCH void Area_DrawScreenTint(void) {
     Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
 
-#include "overlays/area/shared/Actor_PlaceAtFocus.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_PlaceAtFocus.inc.c"
 
 static void Area_LiftDustSpawn(s8 span);
 

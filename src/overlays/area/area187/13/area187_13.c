@@ -3,17 +3,17 @@
 #include "menu/save_data.h"
 
 /* area187's code in link order: one translation unit for the whole .text run. */
+#include "overlays/area/shared/func_801F2C04.inc.c"
 
-#include "overlays/area/shared/func_801F2C04.h"
-
-#include "overlays/area/shared/UI_MessageClearOnCancel.h"
+#include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
 /* func_801F2C90 */
 MATCH static void Area_AdultCampStartEvent1D(void) {
     g_SceneEventState.mode = 0x1D;
 }
 
-#include "shared/Scene_ClearEventState.h"
+/* Shared code, placed here for link order. */
+#include "shared/Scene_ClearEventState.inc.c"
 
 MATCH void func_801F2CDC(void) {
     s8* state;

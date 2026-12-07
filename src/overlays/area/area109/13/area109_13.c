@@ -1,6 +1,9 @@
 /* area109: one source file; the bytes show no boundary inside this image. */
 #include "area109_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(109);
+
 static s32 Area_SwitchPatternState(void);
 
 /* area109's code in link order: one translation unit for the whole .text run. */

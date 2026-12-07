@@ -140,9 +140,8 @@ MATCH static void Area_BlackShipLaunchRise(void) {
     }
 }
 
-#include "overlays/area/shared/Area_UpdateSpawn.h"
-
-#include "overlays/area/shared/Area_SpawnSlotStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SpawnUpdate.inc.c"
 
 /* func_801F364C */
 MATCH static void Area_BlackShipLaunchSparks(void) {
@@ -206,7 +205,8 @@ MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
-#include "overlays/area/shared/Area_DrawRadialLight.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_DrawRadialLight.inc.c"
 
 /* Draws a fan of colored triangles. */
 /* func_801F38E0 */

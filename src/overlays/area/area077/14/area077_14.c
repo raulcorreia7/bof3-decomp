@@ -3,6 +3,9 @@
 #define Area_LighthouseDrawPanel Area_SharedVoidProto
 #include "area077_14.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(77);
+
 static void Area_LighthouseDrawTrace(s32 x, s32 y);
 static void Area_LighthouseTrailPush(void);
 static void Area_LighthouseDrawTrail(void);
@@ -647,13 +650,15 @@ MATCH static void Area_LighthouseDrawFan(s32* pos, s16 radius, u8 center_shade, 
     } while ((u16)angle < ONE);
 }
 
-#include "overlays/area/shared/Area_DrawSpinTriangle.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_DrawSpinTriangle.inc.c"
 
 MATCH static void Area_DrawSpinTriangle(const SpinEffect* spin) {
     Area_DrawSpinTriangleOn(spin, 1);
 }
 
-#include "shared/Area_InitSpin.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_InitSpin.inc.c"
 
 /* func_801F4B80 */
 MATCH static void Area_LighthouseDrawSpark(void) {
@@ -979,7 +984,8 @@ MATCH static void Area_StartGeneFoundEvent(void) {
 }
 
 /* func_801F59DC */
-#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.inc.c"
 
 /* func_801F5A08 */
 MATCH static void Area_AnswerPickScript(void) {
@@ -1048,9 +1054,10 @@ MATCH static void Area_LighthouseLowerCameraWithSound(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
 }
 
-#include "overlays/area/shared/Area_AddCameraOffsetY20.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_AddCameraOffsetY20.inc.c"
 
-#include "overlays/area/shared/Area_ResetCameraOffsetY.h"
+#include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"
 
 /* func_801F5E04 */
 MATCH static void Area_LighthouseSpawnType4AtMember1(void) {

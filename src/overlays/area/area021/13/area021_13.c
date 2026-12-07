@@ -25,7 +25,8 @@ MATCH static void Area_AnswerPayZenny(void) {
 }
 
 /* func_801F2C6C */
-#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.inc.c"
 
 MATCH void func_801F2C98(void) {
     u16 value;

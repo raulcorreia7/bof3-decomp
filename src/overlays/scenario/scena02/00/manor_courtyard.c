@@ -123,7 +123,8 @@ MATCH static void Scene_ManorCourtyardPart1Run(void) {
     }
 }
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8068 */
 MATCH static void Scene_ModeIdle_801F8068(void) {
@@ -184,7 +185,8 @@ MATCH static void Scene_ManorCourtyardPart3Run(void) {
     }
 }
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8264 */
 MATCH static void Scene_ManorCourtyardPart4Run(void) {

@@ -97,42 +97,49 @@ MATCH static void Area_AnswerRunByFlag27(void) {
     g_ScenarioState.step     = 7;
 }
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* Give the first party member a field actor: claim a free slot and seed its row from the member. */
 /* func_801F2E9C */
 MATCH static void Area_BeydSpawnType4AtMember0(void){ACTOR_SEED_PARTY_SLOT(0, D_801F41C8, 6, 4)}
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* Give the first party member a field actor: claim a free slot and seed its row from the member. */
 /* func_801F304C */
 MATCH static void Area_BeydSpawnType3AtMember0(void){ACTOR_SEED_PARTY_SLOT(0, D_801F3A88, 6, 3)}
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* Give the second party member a field actor: claim a free slot and seed its row from the member. */
 /* func_801F31FC */
 MATCH static void Area_BeydSpawnType3AtMember1(void){ACTOR_SEED_PARTY_SLOT(1, D_801F3A88, 6, 3)}
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* Give the third party member a field actor: claim a free slot and seed its row from the member. */
 /* func_801F33AC */
 MATCH static void Area_BeydSpawnType3AtMember2(void){ACTOR_SEED_PARTY_SLOT(2, D_801F3A88, 6, 3)}
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* Give the first party member a field actor: claim a free slot and seed its row from the member. */
 /* func_801F355C */
 MATCH static void Area_BeydSpawnType1AtMember0(void){ACTOR_SEED_PARTY_SLOT(0, D_801F3A90, 6, 1)}
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* Give the second party member a field actor: claim a free slot and seed its row from the member. */
 /* func_801F3708 */
 MATCH static void Area_BeydSpawnType1AtMember1(void){ACTOR_SEED_PARTY_SLOT(1, D_801F3A90, 6, 1)}
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* Give the third party member a field actor: claim a free slot and seed its row from the member. */
 /* func_801F38B4 */

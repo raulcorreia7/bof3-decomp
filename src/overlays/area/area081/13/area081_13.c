@@ -56,4 +56,4 @@ MATCH static void Area_ContestAddCameraOffsetY15(void) {
     g_AreaCameraOffsetY      = g_AreaCameraOffsetY + 0xF;
 }
 
-#include "overlays/area/shared/Area_ResetCameraOffsetY.h"
+#include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"

@@ -9,7 +9,7 @@ static s32  Scene_EventBegin(void);
 static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mode);
 
 /* func_801F2C40 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 /* func_801F2C84 */
 MATCH static void Area_BeamBarrierStart(void) {
@@ -285,7 +285,8 @@ MATCH void Area_LightColumnCopyFrame(s32 column) {
 }
 
 /* func_801F3D90 */
-#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.inc.c"
 
 /* func_801F3DBC */
 MATCH static void Area_StartTimer(void) {
@@ -523,7 +524,8 @@ MATCH static s32 Area_TestArriveResetFlags(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-#include "overlays/area/shared/UI_WindowDrawPanel.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_WindowDrawPanel.inc.c"
 
 #include "game/spawn.h"
 

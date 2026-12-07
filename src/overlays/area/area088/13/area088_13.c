@@ -2,7 +2,7 @@
 #include "area088_13.h"
 
 /* func_801F2C04 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 /* func_801F2C48 */
 MATCH void Area_TrailStart(void) {
@@ -90,16 +90,12 @@ MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
-#include "shared/Trail_Update.h"
-
-#include "shared/Trail_Draw.h"
-
-#include "shared/MATH_AverageAngle.h"
+/* func_801F3600 */
+/* Shared code, placed here for link order. */
+#include "shared/Trail_Run.inc.c"
 
 /* func_801F3600 */
-#include "shared/GFX_DrawFan.h"
-
-#include "overlays/area/shared/UI_MessageClearOnCancel.h"
+#include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
 /* func_801F3798 */
 MATCH void Fishing_ShowLocation(void) {
@@ -195,7 +191,8 @@ MATCH void Fishing_ShowLocation(void) {
     }
 }
 
-#include "overlays/area/shared/Area_RunCellTypeStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunCellTypeStep.inc.c"
 
 MATCH void func_801F3A50(void) {
     AREA_RUN_CELL_TYPE_STEP(D_801F61A0);
@@ -210,7 +207,8 @@ MATCH void func_801F3BC4(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-#include "overlays/area/shared/WorldMap_SelectKeyScript.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/WorldMap_SelectKeyScript.inc.c"
 
 static void Actor_SetScreenOrigin(void);
 static void Area_RunStep(void);
@@ -228,13 +226,12 @@ MATCH void func_801F3C50(void) {
     WORLD_MAP_SELECT_KEY_SCRIPT(D_801F5900);
 }
 
-#include "overlays/area/shared/Area_WidenActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RestartOnEntry.inc.c"
 
-#include "overlays/area/shared/Area_RequestRestartOnEntryChange.h"
+#include "overlays/area/shared/Actor_ZoomOut.inc.c"
 
-#include "overlays/area/shared/Actor_ZoomOut.h"
-
-#include "overlays/area/shared/Actor_SetScreenOrigin.h"
+#include "overlays/area/shared/Actor_SetScreenOrigin.inc.c"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3F80 */
@@ -242,7 +239,8 @@ MATCH static void Area_UpdateMode_801F3F80(void) {
     SYS_DISPATCH_BYTE(D_801F61B4, SELF(Actor)->header.mode);
 }
 
-#include "overlays/area/shared/Actor_NextStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_NextStep.inc.c"
 
 /* Area_RunStepAndSubStep_801F4004 */
 /* Area_RunStepAndSubStep_801F4004 */
@@ -257,31 +255,25 @@ MATCH void Area_RunStepAndSubStep_801F4004(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenLeft.h"
+#include "overlays/area/shared/Actor_SlideScreenLeft.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.h"
+#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
 
-#include "overlays/area/shared/Area_Update.h"
-
-#include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
+#include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F41F0 */
-#include "overlays/area/shared/Area_UpdateSubStepByWork0.h"
+#include "overlays/area/shared/Area_UpdateSubStepByWork0.inc.c"
 
-#include "overlays/area/shared/Actor_SetScreenBottom.h"
+#include "overlays/area/shared/Actor_SetScreenBottom.inc.c"
 
-#include "overlays/area/shared/Area_RaiseHUDBanner.h"
+#include "overlays/area/shared/Area_RaiseHUDBanner.inc.c"
 
-#include "overlays/area/shared/Area_CountHUDBannerHold.h"
+#include "overlays/area/shared/Area_CountHUDBannerHold.inc.c"
 
-#include "overlays/area/shared/Area_StepHUDBannerDown.h"
+#include "overlays/area/shared/Area_StepHUDBannerDown.inc.c"
 
-#include "overlays/area/shared/Area_DrawHUDSprite.h"
-
-#include "overlays/area/shared/Area_DrawHUD.h"
-
-#include "overlays/area/shared/Area_DrawGradientDiamond.h"
+#include "overlays/area/shared/Area_DrawHUDParts.inc.c"
 
 Callback g_AreaModeHandlers[9] = {
     Area_TrailStart, (Callback)Area_TrailRise, Area_TrailHold, Area_TrailFade, Area_AdvanceMode, Area_AdvanceMode_801F2EA8, Area_AdvanceMode_801F2EC8, Area_AdvanceMode_801F2EE8, Area_ClearActor,

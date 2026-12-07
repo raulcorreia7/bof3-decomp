@@ -1,7 +1,7 @@
 /* The screen slide and area update shared by the area overlays. */
 #include "area157_13.h"
 
-#include "overlays/area/shared/Actor_SlideScreenDown.h"
+#include "overlays/area/shared/Actor_SlideScreenDown.inc.c"
 
 /* Draws the area157 floor quad at the work record's cell: the four corner vectors the GTE
  * projects, the tile word of the sprite row, and the cell primitive before and after it. */

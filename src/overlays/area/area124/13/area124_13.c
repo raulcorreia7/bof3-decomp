@@ -2,8 +2,7 @@
 #include "area124_13.h"
 
 /* area124's code in link order: one translation unit for the whole .text run. */
-
-#include "overlays/area/shared/Area_SpawnWeightedActor.h"
+#include "overlays/area/shared/Area_SpawnWeightedActor.inc.c"
 
 /* func_801F2D2C */
 MATCH static void Area_BattlefieldSpawnWeightedActor(void) {

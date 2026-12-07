@@ -9,7 +9,8 @@ MATCH static void Area_StartPaletteAnimation(void) {
     Script_Select(9);
 }
 
-#include "overlays/area/shared/Area_PaletteFreeOnChange.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_PaletteFreeOnChange.inc.c"
 
 /* func_801F3D40 */
 MATCH static void Area_MyriaRoomWaitWhileAreaChange(void) {
@@ -97,9 +98,8 @@ MATCH static void Area_MyriaRoomSinkAndBrighten(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_BeginScriptFromAreaTable.h"
-
-#include "overlays/area/shared/Actor_BeginScriptFromAreaTableAtStart.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_BeginAreaScript.inc.c"
 
 /* func_801F4278 */
 MATCH static void Area_MyriaRoomSpawnAheadActor0(void) {

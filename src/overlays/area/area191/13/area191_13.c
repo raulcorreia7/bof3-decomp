@@ -52,16 +52,16 @@ MATCH static void Area_DrawScreenTintOp(void) {
     Area_DrawScreenTint();
 }
 
-#include "shared/Area_DrawScreenTint.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_DrawScreenTint.inc.c"
 
 MATCH void Area_DrawScreenTint(void) {
     Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
 
 /* func_801F2F18 */
-#include "overlays/area/shared/Area_AnswerSelectMessage.h"
-
-#include "overlays/area/shared/Area_SceneResumeAfterMessage.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_AnswerMessage.inc.c"
 
 /* func_801F2F94 */
 MATCH static void Area_AnswerPickRecordPair(void) {
@@ -81,7 +81,8 @@ MATCH static void Area_AnswerSelectMessage_801F2FEC(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0x6C);
 }
 
-#include "overlays/area/shared/WorldMap_SelectEventStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/WorldMap_SelectEventStep.inc.c"
 
 /* func_801F3014 */
 MATCH static void Area_RunSelectEventStep(void) {
@@ -100,7 +101,8 @@ MATCH static void Area_AnswerBreakCamp(void) {
     }
 }
 
-#include "overlays/area/shared/Area_CloseTalk.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_CloseTalk.inc.c"
 
 static void func_801F3AB0(void);
 static u16  Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode);
@@ -307,7 +309,8 @@ MATCH void Area_BreakCampEvent(void) {
     }
 }
 
-#include "overlays/area/shared/Area_StartEntryEvent.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_StartEntryEvent.inc.c"
 
 /* func_801F3658 */
 MATCH static u8 Area_DesertCampFirstStartEntryEvent35(s32 x, s32 y) {
@@ -354,7 +357,8 @@ MATCH u16 Area_CampTalkMessage(u8 character_id) {
     return D_801F41E8[row];
 }
 
-#include "overlays/area/shared/Area_IndexedEntry.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_IndexedEntry.inc.c"
 
 /* func_801F3924 */
 MATCH static u16 Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode) {

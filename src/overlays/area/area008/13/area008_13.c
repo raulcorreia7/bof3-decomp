@@ -370,7 +370,8 @@ MATCH void Area_TargetEnd(void) {
 }
 
 /* func_801F3A64 */
-#include "overlays/area/shared/Area_UpdateMode2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_UpdateMode2.inc.c"
 
 /* Thirty-second field countdown: Area_TimerStart starts it, Area_TimerTick
  * advances it at 30 frames per second, and Area_TimerDrawTime draws

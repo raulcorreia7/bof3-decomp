@@ -1,9 +1,9 @@
 /* area098: code that recurs in other area overlays. */
 #include "area098_13.h"
 
-#include "overlays/area/shared/Area_DrawYellowLine.h"
+#include "overlays/area/shared/Area_DrawYellowLine.inc.c"
 
-#include "shared/GFX_DrawProjectedDisc.h"
+#include "shared/GFX_DrawProjectedDisc.inc.c"
 
 /* func_801F4BC0 */
 MATCH void Area_DeisDrawMote(FallingSpark* slot) {
@@ -26,7 +26,8 @@ MATCH void Area_DeisClearMotes(void) {
     D_801F6514 = 0;
 }
 
-#include "overlays/area/shared/Area_FindFreeWorkRow.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_FindFreeWorkRow.inc.c"
 
 /* func_801F4DBC */
 MATCH void Area_DeisInitMote(FallingSpark* slot) {
@@ -149,8 +150,6 @@ MATCH void Area_DeisDrawWall(u8 shade) {
     }
 }
 
-#include "shared/Area_ClearWorkColumn.h"
+#include "shared/Area_ClearWorkColumn.inc.c"
 
-#include "overlays/area/shared/Area_ClaimSpawnSlot.h"
-
-#include "overlays/area/shared/Area_UpdateSpawnSlots.h"
+#include "overlays/area/shared/Area_SpawnSlots.inc.c"

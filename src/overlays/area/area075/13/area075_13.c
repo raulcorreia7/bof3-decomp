@@ -8,7 +8,7 @@ static void Area_ContestDrawCounters(void);
 static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mode);
 
 /* func_801F2CA0 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 MATCH s32 func_801F2CE4(void) {
     D_801F58CE[SELF(Actor)->param.value] = SELF(SpawnedActor) - g_SpawnedActors;
@@ -691,7 +691,8 @@ MATCH static void Area_ContestDrawCounters(void) {
     }
 }
 
-#include "overlays/area/shared/UI_WindowDrawPanel.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_WindowDrawPanel.inc.c"
 #include "common.h"
 
 /* func_801F4FCC */

@@ -1,6 +1,9 @@
 /* area080: one source file; the bytes show no boundary inside this image. */
 #include "area080_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(80);
+
 static void Area_ClearSparks(void);
 static void Area_ProjectRing(AreaRing* ring);
 static void Area_ContestRingDraw(AreaRing* ring);
@@ -413,7 +416,10 @@ MATCH static void Area_AnswerPickMessageScript_801F3C94(void) {
     }
 }
 
-#include "overlays/area/shared/Area_SubCameraOffsetY20.h"
-#include "overlays/area/shared/Area_AddCameraOffsetY20.h"
-#include "overlays/area/shared/Area_ResetCameraOffsetY.h"
-#include "overlays/area/shared/Actor_Spawn.h"
+#include "overlays/area/shared/Area_SubCameraOffsetY20.inc.c"
+
+#include "overlays/area/shared/Area_AddCameraOffsetY20.inc.c"
+
+#include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"
+
+#include "overlays/area/shared/Actor_Spawn.inc.c"

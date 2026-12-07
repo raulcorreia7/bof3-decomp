@@ -1,7 +1,7 @@
 /* area121: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area121_14.h"
 
-#include "overlays/area/shared/UI_MessageClearOnCancel.h"
+#include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
 /* func_801F2C3C */
 MATCH static void Area_SteelBeachUpdateCamera(void) {
@@ -86,7 +86,8 @@ MATCH void func_801F2E1C(void) {
     }
 }
 
-#include "overlays/area/shared/Area_RunCellTypeStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunCellTypeStep.inc.c"
 
 MATCH void func_801F2F04(void) {
     AREA_RUN_CELL_TYPE_STEP(D_801F67C4);

@@ -1,6 +1,9 @@
 /* area028: one source file; the bytes show no boundary inside this image. */
 #include "area028_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(28);
+
 static void Area_ClearActor(void);
 static void Area_ClearRingSlots(void);
 static void func_801F318C(s16 radius);

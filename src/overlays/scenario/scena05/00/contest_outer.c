@@ -2,7 +2,7 @@
 #include "scena05_00.h"
 #include "area/map.h"
 
-#include "shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8564 */
 MATCH static void Scene_ContestOuterPart1Run(void) {
@@ -73,7 +73,8 @@ MATCH static void Scene_ContestOuterPart1Run(void) {
     }
 }
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F87C4 */
 MATCH static void Scene_ContestOuterPart2Run(void) {
@@ -221,7 +222,8 @@ MATCH static void Scene_ContestOuterPart2Run(void) {
     }
 }
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8B94 */
 MATCH static void Scene_ContestOuterPart3Run(void) {
@@ -255,7 +257,8 @@ MATCH static void Scene_ContestOuterPart4Run(void) {
     }
 }
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8CAC */
 MATCH static void Scene_ContestOuterPart5Run(void) {
@@ -309,7 +312,8 @@ MATCH static void Scene_ContestOuterPart5Run(void) {
     }
 }
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8EB0 */
 MATCH static void Scene_ContestOuterPart6Run(void) {
@@ -382,7 +386,8 @@ MATCH static void Scene_ContestOuterPart6Run(void) {
     }
 }
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F9148 */
 MATCH static void Scene_ContestOuterPart7Run(void) {

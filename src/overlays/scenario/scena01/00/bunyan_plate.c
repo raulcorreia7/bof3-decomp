@@ -3,7 +3,8 @@
 #include "area/map.h"
 
 #include "shared/Area_DrawDimQuad.h"
-#include "shared/Actor_SeedPartySlot.h"
+
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F9874 */
 MATCH static void Scene_BunyanPlateRun(void) {

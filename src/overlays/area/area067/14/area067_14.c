@@ -9,7 +9,7 @@ static void Area_DropLaunch(s16* row);
 static void Area_RippleDrawDisc(AreaRippleQuad* quad);
 
 /* func_801F2C04 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 static void Area_ClearEffectRows(void);
 

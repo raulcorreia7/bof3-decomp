@@ -1,18 +1,15 @@
 /* The flock of birds and the world map clouds shared by the area overlays. */
 #include "area152_13.h"
 
-#include "overlays/area/shared/Area_DrawHUDBanner.h"
+#include "overlays/area/shared/Area_DrawHUDBanner.inc.c"
 
 /* func_801F4038 */
 MATCH static void Area_UpdateMode_801F4038(void) {
     SYS_DISPATCH_BYTE(D_801F4C48 + 0x1BC, SELF(Actor)->header.mode);
 }
 
-#include "overlays/area/shared/Actor_SpawnFlock.h"
-
-#include "overlays/area/shared/Actor_StartFlying.h"
-
-#include "overlays/area/shared/Actor_Fly.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_Flock.inc.c"
 
 /* func_801F448C */
 MATCH static void Area_UpdateMode_801F448C(void) {
@@ -45,6 +42,6 @@ MATCH static void func_801F44D0(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-#include "overlays/area/shared/Area_StepStreamSetDrawMode.h"
+#include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"
 
-#include "overlays/area/shared/WorldMap_UpdateClouds.h"
+#include "overlays/area/shared/WorldMap_UpdateClouds.inc.c"

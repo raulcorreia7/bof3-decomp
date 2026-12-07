@@ -65,7 +65,8 @@ MATCH static void func_801F7260(void) {
     SELF(Actor)->header.mode                    = 2;
 }
 
-#include "shared/Actor_FreePaletteFades.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_FreePaletteFades.inc.c"
 
 MATCH void func_801F73BC(void) {
     RECT     rect;
@@ -90,11 +91,12 @@ MATCH void func_801F73BC(void) {
 /* func_801F7508 */
 #include "overlays/scenario/shared/Scene_UpdateActorMode.h"
 
-#include "shared/Actor_StartFadePair.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_StartFadePair.inc.c"
 
 /* func_801F754C */
 MATCH static void Scene_FadePairStart(void) {
     ACTOR_START_FADE_PAIR(D_801FCF5C);
 }
 
-#include "shared/Actor_Reveal.h"
+#include "shared/Actor_Reveal.inc.c"

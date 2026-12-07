@@ -44,7 +44,8 @@ MATCH static void func_801F6FD0(void) {
     func_801F70DC();
 }
 
-#include "shared/Area_DrawScreenTint.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_DrawScreenTint.inc.c"
 
 MATCH void Area_DrawScreenTint(void) {
     Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));

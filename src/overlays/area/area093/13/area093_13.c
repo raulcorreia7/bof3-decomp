@@ -2,8 +2,7 @@
 #include "area093_13.h"
 
 /* area093's code in link order: one translation unit for the whole .text run. */
-
-#include "overlays/area/shared/func_801F2C04_2.h"
+#include "overlays/area/shared/func_801F2C04_2.inc.c"
 
 /* Payload data after the last function. */
 u8       g_AreaExits[12]       = {0x11, 0x0D, 0x41, 0x00, 0x00, 0x3A, 0x00, 0x3B, 0x00, 0x05, 0x04, 0x00};

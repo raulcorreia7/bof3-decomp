@@ -2,7 +2,7 @@
 #include "scena15_00.h"
 #include "menu/save_data.h"
 
-#include "shared/Area_DrawScreenTint.h"
+#include "shared/Area_DrawScreenTint.inc.c"
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
@@ -154,9 +154,10 @@ MATCH static void Scene_DrawSparkDot(AreaSpark* spark) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE_1));
 }
 
-#include "shared/Area_ClearWorkColumn.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_ClearWorkColumn.inc.c"
 
-#include "shared/Area_AddSpark.h"
+#include "shared/Area_AddSpark.inc.c"
 
 /* func_801F7748 */
 MATCH static bool Scene_DrawSparks(void) {

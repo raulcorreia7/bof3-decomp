@@ -1,7 +1,7 @@
 /* The screen slide, zoom and HUD banner routines shared by the area overlays. */
 #include "area121_14.h"
 
-#include "overlays/area/shared/WorldMap_SelectKeyScript.h"
+#include "overlays/area/shared/WorldMap_SelectKeyScript.inc.c"
 
 static void Actor_SetScreenOrigin(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
@@ -17,18 +17,17 @@ MATCH static void func_801F3104(void) {
     WORLD_MAP_SELECT_KEY_SCRIPT(D_801F64D8);
 }
 
-#include "overlays/area/shared/Area_WidenActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RestartOnEntry.inc.c"
 
-#include "overlays/area/shared/Area_RequestRestartOnEntryChange.h"
+#include "overlays/area/shared/Area_NarrowActorOrClear.inc.c"
 
-#include "overlays/area/shared/Area_NarrowActorOrClear.h"
-
-#include "overlays/area/shared/Actor_SetScreenOrigin.h"
+#include "overlays/area/shared/Actor_SetScreenOrigin.inc.c"
 
 /* func_801F3434 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
-#include "overlays/area/shared/Actor_NextStep.h"
+#include "overlays/area/shared/Actor_NextStep.inc.c"
 
 /* Area_RunStepAndSubStep_801F34B8 */
 /* Area_RunStepAndSubStep_801F34B8 */
@@ -41,27 +40,21 @@ MATCH static void Area_RunStepAndSubStep_801F34B8(void) {
 /* func_801F34E0 */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenLeft.h"
+#include "overlays/area/shared/Actor_SlideScreenLeft.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.h"
+#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
 
-#include "overlays/area/shared/Area_Update.h"
-
-#include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
+#include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
 /* func_801F36A4 */
-#include "overlays/area/shared/Area_UpdateSubStepByWork0.h"
+#include "overlays/area/shared/Area_UpdateSubStepByWork0.inc.c"
 
-#include "overlays/area/shared/Actor_SetScreenBottom.h"
+#include "overlays/area/shared/Actor_SetScreenBottom.inc.c"
 
-#include "overlays/area/shared/Area_RaiseHUDBanner.h"
+#include "overlays/area/shared/Area_RaiseHUDBanner.inc.c"
 
-#include "overlays/area/shared/Area_CountHUDBannerHold.h"
+#include "overlays/area/shared/Area_CountHUDBannerHold.inc.c"
 
-#include "overlays/area/shared/Area_StepHUDBannerDown.h"
+#include "overlays/area/shared/Area_StepHUDBannerDown.inc.c"
 
-#include "overlays/area/shared/Area_DrawHUDSprite.h"
-
-#include "overlays/area/shared/Area_DrawHUD.h"
-
-#include "overlays/area/shared/Area_DrawGradientDiamond.h"
+#include "overlays/area/shared/Area_DrawHUDParts.inc.c"

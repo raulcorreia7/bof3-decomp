@@ -448,7 +448,8 @@ MATCH static void Scene_ClearActor_801F81B4(void) {
     Actor_Clear();
 }
 
-#include "shared/GFX_DrawProjectedDisc.h"
+/* Shared code, placed here for link order. */
+#include "shared/GFX_DrawProjectedDisc.inc.c"
 
 /* func_801F81D4 */
 MATCH void Scene_SparkDraw(FallingSpark* spark) {
@@ -586,13 +587,8 @@ MATCH static void Scene_DrawScreenDarken(u8 shade) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
-#include "shared/Trail_Update.h"
-
-#include "shared/Trail_Draw.h"
-
-#include "shared/MATH_AverageAngle.h"
-
-#include "shared/GFX_DrawFan.h"
+/* Shared code, placed here for link order. */
+#include "shared/Trail_Run.inc.c"
 
 MATCH static void func_801F90F4(Scena07BurstBuffer* buffer) {
     s32    dir[3];

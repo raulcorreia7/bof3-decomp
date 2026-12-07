@@ -10,7 +10,7 @@ static void Area_ZubloRingDrawSegment(s32* center, s32 radius, u16 angle, s32 of
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 /* func_801F2C48 */
 MATCH void Area_BlackShipAmmoniteEnterMode1(void) {
@@ -506,7 +506,8 @@ MATCH void func_801F3D88(void) {
 }
 
 /* func_801F3E0C */
-#include "overlays/area/shared/Area_DispatchMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_DispatchMode.inc.c"
 
 /* func_801F3E50 */
 MATCH void Area_WaitPressRight(void) {
@@ -685,7 +686,8 @@ MATCH void Area_ZubloRingStart(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
 }
 
-#include "overlays/area/shared/Area_ZubloRingGrow.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ZubloRingGrow.inc.c"
 
 /* func_801F44C0 */
 MATCH void Area_ZubloRingFade(void) {
@@ -828,7 +830,8 @@ MATCH u8* Area_FindFreeEffectRow(void) {
     return NULL;
 }
 
-#include "shared/Area_ClearWorkColumn.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_ClearWorkColumn.inc.c"
 
 /* Steps the quad sprites whose owner byte is the acting row: grow, fade, shrink, then free. */
 /* func_801F49A0 */
@@ -890,7 +893,8 @@ MATCH static s32 Area_QuadSpritesRun(void) {
     return found;
 }
 
-#include "overlays/area/shared/Area_DrawRingColumn.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_DrawRingColumn.inc.c"
 
 /* func_801F4B6C */
 MATCH static void Area_ZubloRingDrawColumn(void) {
@@ -912,7 +916,8 @@ MATCH void Area_ZubloRingDraw(s32* center, s32 radius) {
     } while (((i & BYTE_MASK)) < 4u);
 }
 
-#include "overlays/area/shared/Area_ZubloRingDrawSegment.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ZubloRingDrawSegment.inc.c"
 
 u8 D_801F5724[32] = {0x03, 0x04, 0x04, 0x05, 0x03, 0x05, 0x04, 0x04, 0x04, 0x03, 0x04, 0x04, 0x05, 0x05, 0x04, 0x05,
                      0x1E, 0x1E, 0x3C, 0x3C, 0x3C, 0x3C, 0x1E, 0x1E, 0x1E, 0x3C, 0x3C, 0x3C, 0x28, 0x28, 0x28, 0x28};

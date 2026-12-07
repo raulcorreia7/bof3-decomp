@@ -3,9 +3,9 @@
 
 #include "area/map.h"
 
-#include "overlays/area/shared/Area_EnterWyndiaTeleporter.h"
+#include "overlays/area/shared/Area_EnterWyndiaTeleporter.inc.c"
 
-#include "overlays/area/shared/Actor_RunAreaStep.h"
+#include "overlays/area/shared/Actor_RunAreaStep.inc.c"
 
 /* func_801F2C64 */
 MATCH static s32 Area_TestStepTrigger(s32 x, s32 y) {
@@ -13,10 +13,12 @@ MATCH static s32 Area_TestStepTrigger(s32 x, s32 y) {
 }
 
 /* func_801F2D18 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
-#include "overlays/area/shared/Actor_SnapToGround.h"
+#include "overlays/area/shared/Actor_SnapToGround.inc.c"
 
 static void Area_DrawLightPillar(s32* pos);
-#include "overlays/area/shared/Area_DrawLinkedLightPillar.h"
-#include "overlays/area/shared/Area_DrawLightPillar.h"
+
+#include "overlays/area/shared/Area_DrawLinkedLightPillar.inc.c"
+
+#include "overlays/area/shared/Area_DrawLightPillar.inc.c"

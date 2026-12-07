@@ -34,7 +34,8 @@ static const Callback D_801F4908[2] = {
     func_801F3920,
 };
 
-#include "shared/Actor_FreePaletteFades.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_FreePaletteFades.inc.c"
 
 MATCH static void func_801F363C(void) {
     u8* previous;

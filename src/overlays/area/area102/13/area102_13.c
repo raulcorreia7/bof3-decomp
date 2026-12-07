@@ -167,7 +167,8 @@ MATCH void Area_TickTaskTimer_801F3388(void) {
     AREA_TICK_TASK_TIMER();
 }
 
-#include "overlays/area/shared/Area_TimedDrawStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_TimedDrawStep.inc.c"
 
 /* Area_DrawTimedStep */
 /* Area_DrawTimedStep */

@@ -6,7 +6,8 @@ MATCH static void Area_MyriaWorkersLiftUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F4A68 + 0x20, SELF(Actor)->header.step);
 }
 
-#include "overlays/area/shared/func_801F2C48.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/func_801F2C48.inc.c"
 
 /* func_801F2CCC */
 MATCH static void Area_MyriaWorkersLiftStart(void) {

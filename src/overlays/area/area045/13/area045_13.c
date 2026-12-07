@@ -1,6 +1,6 @@
 #include "area045_13.h"
 
-#include "overlays/area/shared/UI_MessageClearOnCancel.h"
+#include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
 MATCH void Fishing_ShowLocation(void) {
     s8*            state;
@@ -96,61 +96,52 @@ MATCH void Fishing_ShowLocation(void) {
 }
 
 /* func_801F2EEC */
-#include "overlays/area/shared/Area_StepByCellCode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_StepByCellCode.inc.c"
 
-#include "overlays/area/shared/func_801F3060.h"
+#include "overlays/area/shared/func_801F3060.inc.c"
 
-#include "overlays/area/shared/func_801F30EC.h"
+#include "overlays/area/shared/func_801F30EC.inc.c"
 
 static void Actor_SetScreenOrigin(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
 
-#include "overlays/area/shared/Area_WidenActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RestartOnEntry.inc.c"
 
-#include "overlays/area/shared/Area_RequestRestartOnEntryChange.h"
+#include "overlays/area/shared/Actor_ZoomOut.inc.c"
 
-#include "overlays/area/shared/Actor_ZoomOut.h"
-
-#include "overlays/area/shared/Actor_SetScreenOrigin.h"
+#include "overlays/area/shared/Actor_SetScreenOrigin.inc.c"
 
 /* func_801F341C */
 MATCH static void Area_UpdateMode_801F341C(void) {
     SYS_DISPATCH_BYTE(D_801F534C, SELF(Actor)->header.mode);
 }
 
-#include "overlays/area/shared/Actor_NextStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_NextStep.inc.c"
 
 void func_801F34C8(void); /* extern */
 void func_801F368C(void); /* extern */
-
-#include "overlays/area/shared/func_801F34A0.h"
+#include "overlays/area/shared/func_801F34A0.inc.c"
 
 MATCH void func_801F34C8(void) {
     SYS_DISPATCH_BYTE(D_801F5354, SELF(Actor)->header.step);
 }
 
-#include "overlays/area/shared/Actor_SlideScreenLeft.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_SlideScreenLeft.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.h"
+#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
 
-#include "overlays/area/shared/Area_Update.h"
-
-#include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
+#include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
 MATCH void func_801F368C(void) {
     SYS_DISPATCH_BYTE(D_801F5364, SELF(Actor)->vars[0]);
 }
 
-#include "overlays/area/shared/Actor_SetScreenBottom.h"
+#include "overlays/area/shared/Actor_SetScreenBottom.inc.c"
 
-#include "overlays/area/shared/func_801F3750.h"
+#include "overlays/area/shared/Area_PanelSteps.inc.c"
 
-#include "overlays/area/shared/func_801F3828.h"
-
-#include "overlays/area/shared/func_801F3928.h"
-
-#include "overlays/area/shared/Area_DrawHUDSprite.h"
-
-#include "overlays/area/shared/Area_DrawHUD.h"
-
-#include "overlays/area/shared/Area_DrawGradientDiamond.h"
+#include "overlays/area/shared/Area_DrawHUDParts.inc.c"

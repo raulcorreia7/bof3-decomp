@@ -68,6 +68,6 @@ MATCH static void Area_StopSequence(void) {
     SND_SeqStop(0, 0);
 }
 
-#include "overlays/area/shared/Area_SubCameraOffsetY10.h"
-#include "overlays/area/shared/Area_AddCameraOffsetY10.h"
-#include "overlays/area/shared/Area_ResetCameraOffsetY.h"
+#include "overlays/area/shared/Area_CameraOffsetY10.inc.c"
+
+#include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"

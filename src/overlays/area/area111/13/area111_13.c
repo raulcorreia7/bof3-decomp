@@ -4,7 +4,7 @@
 static void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2);
 
 /* func_801F2C64 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 static void Area_RelayPlatformDrawSlide(void);
 static void Area_RelayPlatformArmEvent(s32 direction);

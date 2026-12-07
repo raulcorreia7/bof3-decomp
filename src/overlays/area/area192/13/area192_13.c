@@ -3,9 +3,7 @@
 #include "menu/save_data.h"
 
 /* func_801F2C80 */
-#include "overlays/area/shared/Area_AnswerSelectMessage.h"
-
-#include "overlays/area/shared/Area_SceneResumeAfterMessage.h"
+#include "overlays/area/shared/Area_AnswerMessage.inc.c"
 
 /* func_801F2CFC */
 MATCH static void Area_AnswerPickRecordPair_801F2CFC(void) {
@@ -25,7 +23,8 @@ MATCH static void Area_AnswerSelectMessage_801F2D54(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0x6C);
 }
 
-#include "overlays/area/shared/WorldMap_SelectEventStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/WorldMap_SelectEventStep.inc.c"
 
 /* func_801F2D7C */
 MATCH static void Area_RunSelectEventStep(void) {
@@ -43,7 +42,8 @@ MATCH static void func_801F2DBC(void) {
     }
 }
 
-#include "overlays/area/shared/Area_CloseTalk.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_CloseTalk.inc.c"
 
 static void func_801F3548(void);
 static u16  Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode);
@@ -138,7 +138,8 @@ MATCH void func_801F2E98(void) {
     }
 }
 
-#include "overlays/area/shared/Area_StartEntryEvent.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_StartEntryEvent.inc.c"
 
 /* func_801F3118 */
 MATCH static u8 Area_DesertCampSecondStartEntryEvent36(s32 x, s32 y) {
@@ -184,7 +185,8 @@ MATCH u16 func_801F326C(u8 character_id) {
     return D_801F3818[row];
 }
 
-#include "overlays/area/shared/Area_IndexedEntry.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_IndexedEntry.inc.c"
 
 /* func_801F33E4 */
 MATCH static u16 Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode) {

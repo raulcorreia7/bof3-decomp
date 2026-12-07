@@ -35,9 +35,8 @@ MATCH void Area_FloorTilesWait(void) {
     }
 }
 
-#include "overlays/area/shared/Area_FloorTilesCountdown.h"
-
-#include "overlays/area/shared/Area_DepthSweepStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_FloorSweep.inc.c"
 
 /* Area_SweepDepthStep */
 /* Area_SweepDepthStep */
@@ -46,9 +45,8 @@ MATCH void Area_SweepDepthStep(void) {
     AREA_DEPTH_SWEEP_STEP(Area_FloorTilesDraw);
 }
 
-#include "overlays/area/shared/Area_FloorTilesDraw.h"
-
-#include "overlays/area/shared/Area_RewindCursorForSpawnedActorBody.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_FloorTiles.inc.c"
 
 MATCH static void func_801F3078(void) {
     AREA_REWIND_CURSOR_FOR_SPAWNED_ACTOR_BODY();
@@ -84,7 +82,8 @@ MATCH static void func_801F3188(void) {
     }
 }
 
-#include "overlays/area/shared/Area_StepToGround.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_StepToGround.inc.c"
 
 MATCH static void func_801F32FC(void) {
     Actor* work;
@@ -97,14 +96,7 @@ MATCH static void func_801F32FC(void) {
     AREA_STEP_TO_GROUND();
 }
 
-#include "overlays/area/shared/Area_StartDirectionalScript.h"
-
-#include "overlays/area/shared/Area_TurnAtCell.h"
-
-#include "overlays/area/shared/Area_ToggleCellCode.h"
-
-#include "overlays/area/shared/Area_FlipStoredActorFacingX.h"
-
-#include "overlays/area/shared/Area_UpdateCameraHeight.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_CellScripts.inc.c"
 
 Callback g_AreaStepHandlers[4] = {Area_FloorTilesStart, Area_FloorTilesWait, Area_FloorTilesCountdown, Area_SweepDepthStep};

@@ -1,6 +1,9 @@
 /* area094: one source file; the bytes show no boundary inside this image. */
 #include "area094_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(94);
+
 /* area094's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
@@ -182,7 +185,8 @@ MATCH static void Area_ClaimSlotType1AtMember2(void) {
 }
 
 /* func_801F3218 */
-#include "overlays/area/shared/Area_SaveLeaderFacing.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SaveLeaderFacing.inc.c"
 
 /* Area_ClaimPartySlot0Type3 */
 /* Area_ClaimPartySlot0Type3 */

@@ -5,7 +5,7 @@
 /* func_801F2C04 */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
-#include "overlays/area/shared/func_801F2C48.h"
+#include "overlays/area/shared/func_801F2C48.inc.c"
 
 MATCH void func_801F2C48(void) {
     Actor* work;
@@ -33,8 +33,7 @@ MATCH void func_801F2C48(void) {
 
 #include "overlays/area/shared/WorldMap_AdvanceWhenPartyNear.h"
 
-#include "overlays/area/shared/WorldMap_AdvanceAreaWhenPartyNear.h"
-
-#include "overlays/area/shared/Actor_SlideScreenToEdge.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ScreenSlide.inc.c"
 
 Callback g_AreaStepHandlers[5] = {func_801F2C48, WorldMap_AdvanceAreaWhenPartyNear, Actor_SlideScreenToEdge, Actor_AdvanceOutsidePartyCell, Area_AdvanceCountdown};

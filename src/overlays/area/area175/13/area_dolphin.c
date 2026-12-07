@@ -2,7 +2,7 @@
 #include "area175_13.h"
 #include "menu/save_data.h"
 
-#include "shared/Area_InitSpin.h"
+#include "shared/Area_InitSpin.inc.c"
 
 /* func_801F31E4 */
 MATCH static void Area_DolphinFadeUpdate(void) {
@@ -62,7 +62,8 @@ MATCH static void Area_ClearActor_801F3418(void) {
     Actor_Clear();
 }
 
-#include "shared/Area_DrawScreenTint.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_DrawScreenTint.inc.c"
 
 static void Area_DolphinDrawDisc(s16 x, s16 y, s16 radius);
 
@@ -136,69 +137,17 @@ MATCH static void Area_DolphinDrawDisc(s16 x, s16 y, s16 radius) {
     } while ((u16)angle < ONE);
 }
 
-#include "overlays/area/shared/Fairy_AnswerWaitForNightfall.h"
-
-#include "overlays/area/shared/Fairy_AnswerReplayScene.h"
-
-#include "overlays/area/shared/FairyMusician_AnswerPlaySongs.h"
-
-#include "overlays/area/shared/FairyCopyShop_AnswerGiveItem.h"
-
-#include "overlays/area/shared/FairyCopyShop_AnswerConfirmItem.h"
-
-#include "overlays/area/shared/FairyCopyShop_AnswerChooseOther.h"
-
-#include "overlays/area/shared/FairyCasino_AnswerPlayGames.h"
-
-#include "overlays/area/shared/FairyCasino_AnswerHighLowRulesKnown.h"
-
-#include "overlays/area/shared/FairyCasino_AnswerHighLowRulesUnderstood.h"
-
-#include "overlays/area/shared/FairyCasino_AnswerHighLowKeepPlaying.h"
-
-#include "overlays/area/shared/FairyCasino_AnswerGameChoice.h"
-
-#include "overlays/area/shared/FairyCasino_AnswerNumbersRulesNeeded.h"
-
-#include "overlays/area/shared/FairyCasino_AnswerNumbersRulesUnderstood.h"
-
-#include "overlays/area/shared/FairyCasino_AnswerNumbersGiveUp.h"
-
-#include "overlays/area/shared/FairyCasino_AnswerNumbersPlayAgain.h"
-
-#include "overlays/area/shared/FairyCasino_AnswerPickNumbersInvite.h"
-
-#include "overlays/area/shared/FairyCasino_AnswerPickNumbersRulesRemembered.h"
-
-#include "overlays/area/shared/FairyCasino_AnswerPickNumbersRulesUnderstood.h"
-
-#include "overlays/area/shared/FairyCasino_AnswerPickNumbersTryAgain.h"
-
-#include "overlays/area/shared/FairyFortuneTeller_AnswerPreviousLifeName.h"
-
-#include "overlays/area/shared/FairyCasino_AnswerHighLowPlayAgain.h"
-
-#include "overlays/area/shared/FairyNickname_AnswerHelpNicknames.h"
+/* func_801F3D60 */
+/* func_801F3D94 */
+/* func_801F3DB8 */
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Fairy_Answers.inc.c"
 
 /* func_801F3D60 */
 
-#include "overlays/area/shared/FairyNickname_AnswerWhoGivesNicknames.h"
-
 /* func_801F3D94 */
 
-#include "overlays/area/shared/FairyNickname_AnswerThinkNewNickname.h"
-
 /* func_801F3DB8 */
-
-#include "overlays/area/shared/FairyNickname_AnswerLikeNickname.h"
-
-#include "overlays/area/shared/FairyNickname_AnswerKeepMakingNicknames.h"
-
-#include "overlays/area/shared/Fairy_AnswerKnowsWhatToDo.h"
-
-#include "overlays/area/shared/UI_MessageAnswerSet.h"
-
-#include "overlays/area/shared/FairySinger_AnswerHearSong.h"
 
 /* func_801F3F2C */
 MATCH s32 Area_FairyVillageDolphinReturnFromCell(s32 entry_x, s32 entry_y) {
@@ -217,7 +166,8 @@ MATCH s32 Area_FairyVillageDolphinReturnFromCell(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-#include "overlays/area/shared/Area_QueueSelectEffect.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_QueueSelectEffect.inc.c"
 
 /* Area_PinActorToScrollX */
 /* Area_PinActorToScrollX */

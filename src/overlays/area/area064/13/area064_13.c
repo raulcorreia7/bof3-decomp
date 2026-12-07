@@ -1,7 +1,7 @@
 /* area064: one source file; the bytes show no boundary inside this image. */
 #include "area064_13.h"
 
-#include "overlays/area/shared/Area_SpawnWeightedActor.h"
+#include "overlays/area/shared/Area_SpawnWeightedActor.inc.c"
 
 /* Area_BattlefieldSpawnWeightedActor */
 MATCH static void Area_SpawnWeightedActorOp(void) {

@@ -92,7 +92,8 @@ MATCH static void func_801F2D5C(s32* center, s32 radius) {
     } while (((i & BYTE_MASK)) < 4u);
 }
 
-#include "overlays/area/shared/Area_ZubloRingDrawSegment.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ZubloRingDrawSegment.inc.c"
 
 /* func_801F300C */
 MATCH static void Area_AnswerPickMessageScript(void) {
@@ -165,9 +166,10 @@ MATCH static void Area_GiveEgg(void) {
     SYS_SetFlag(g_SceneFlags, 51u);
 }
 
-#include "overlays/area/shared/Area_SubCameraOffsetY20.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SubCameraOffsetY20.inc.c"
 
-#include "overlays/area/shared/Area_AddCameraOffsetY20.h"
+#include "overlays/area/shared/Area_AddCameraOffsetY20.inc.c"
 
 MATCH static void func_801F3280(void) {
     g_AreaCameraOffsetY      = 0;
