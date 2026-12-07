@@ -684,7 +684,7 @@ MATCH void Area_DesertMapLeaderStart(void) {
     y                        = LOW(SELF(Actor)->pos.y.fixed);
     g_AreaCameraRefreshCount = 4;
     SELF(Actor)->pos.z.fixed = TO_COORD(func_801F4A04(x, y));
-    Actor_ClearVelocity_801F5F20();
+    Actor_ClearVelocity();
     SELF(Actor)->active_flags  = 0;
     SELF(Actor)->script_record = 0;
     g_EncounterSteps           = 0;
@@ -863,7 +863,7 @@ MATCH static void Area_DesertMapStepMove(void) {
 MATCH static void Area_DesertMapStepArrive(void) {
     s32 i;
 
-    Actor_ClearVelocity_801F5F20();
+    Actor_ClearVelocity();
     g_EncounterSteps++;
     g_SaveData.desert.clock++;
     if (g_SaveData.desert.clock == 0x1E0) {

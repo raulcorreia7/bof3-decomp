@@ -93,6 +93,12 @@ kind = "cast-function-type"
 reason = "plain Item_Add call (u8 parameters) adds the mask: first differing instruction andi v0,v0,0xffff moves"
 
 [[kept]]
+file = "src/overlays/area/area170/13/area170_13.c"
+name = "Area_HeShellsSetMap"
+kind = "cast-function-type"
+reason = "plain Area_CellSetCode call (u8 code parameter) adds andi a2,v1,0xff and grows the function 8 bytes: first differing instruction move s2,zero becomes move s3,zero"
+
+[[kept]]
 file = "src/overlays/area/area172/13/area172_13.c"
 name = "Area_TeepoFightFallStep"
 kind = "cast-function-type"
@@ -339,160 +345,34 @@ kind = "cast-function-type"
 reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
 
 [[kept]]
-file = "src/overlays/scenario/scena04/00/scene_frame.c"
-name = "func_801F7B00"
-kind = "uninitialized"
-reason = "left by the engine and scenario pass: reads a value the retail code never sets"
-
-[[kept]]
 file = "src/overlays/scenario/scena08/00/scene_frame.c"
 name = "Scene_ModeEnterArea"
 kind = "cast-function-type"
-reason = "left by the engine and scenario pass: retail call passes 3 arguments to a function that takes 2, the rest left in registers"
+reason = "retail bug passes 3 arguments (g_SceneFlags, g_SceneFlags, 20) to 2-parameter SYS_SetFlag, shifting 20 into a2; a plain call drops the extra register setup"
+
+[[kept]]
+file = "src/overlays/scenario/scena10/00/scena10_00.c"
+name = "Scene_FirstPartCount"
+kind = "cast-function-type"
+reason = "plain Item_Count call (u8 parameters) moves the mask after the add: first differing instruction andi a1,s0,0xff becomes addiu a1,s0,78"
 
 [[kept]]
 file = "src/overlays/scenario/scena10/00/scena10_00.c"
 name = "Scene_PickUpItem"
 kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.h"
-name = "Scene_FirstPartCount"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.h"
-name = "Scene_PartsBoardDrawCounts"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.h"
-name = "Scene_PartsBoardSelect"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.h"
-name = "Scene_PartsWindowsShow"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
+reason = "plain SYS_SetFlag call (u8 bit parameter) adds andi a1,a1,0xff after addiu a1,a1,32 in the jal delay slot"
 
 [[kept]]
 file = "src/overlays/scenario/scena17/00/scena17_00.c"
 name = "Scene_EnterSaveMenu"
 kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/overlays/area/area042/13/area042_13.c"
-name = "func_801F37A8"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/area/area067/14/area067_14.c"
-name = "Area_RippleOpen"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/area/area098/13/area098_13.c"
-name = "Area_DeisMoteRise"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/area/area103/13/area103_13.c"
-name = "Area_ZubloRingFade"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/area/area112/13/area112_13.c"
-name = "Area_RelayChangeArea"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/area/area132/13/area132_13.c"
-name = "Area_ZubloRingFade"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/area/area135/14/area135_14.c"
-name = "Area_ShowPlatformActivated"
-kind = "argument-type"
-reason = "kept: the verbatim SDK prototype takes char* for the format and buffer; the game's text is u8 and const; no declaration of ours to change"
-
-[[kept]]
-file = "src/overlays/area/area135/14/area135_14.c"
-name = "func_801F529C"
-kind = "argument-type"
-reason = "kept: the verbatim SDK prototype takes char* for the format and buffer; the game's text is u8 and const; no declaration of ours to change"
+reason = "plain SYS_ClearFlag call (u8 bit parameter) adds andi a1,s0,0xff in place of move a1,s0 in the jal delay slot"
 
 [[kept]]
 file = "src/overlays/area/area140/13/area140_13.c"
 name = "func_801F35B0"
 kind = "implicit-declaration"
-reason = "kept: a prototype of Area_CellAllocPrimSlot (returns u16) adds a return mask; the image bytes differ (first differing instruction not measured)"
-
-[[kept]]
-file = "src/overlays/area/area145/14/area145_14.c"
-name = "Area_BeamBarrierStart"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/area/area170/13/area170_13.c"
-name = "Area_HeShellsSetMap"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/area/area174/13/Actor_RunScriptRowStep.h"
-name = "Area_MyriaRoomTurnRightStep"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/area/area189/13/area189_13.c"
-name = "Area_DesertMapLeaderStart"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/area/area189/13/area189_13.c"
-name = "Area_DesertMapStepArrive"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/area/shared/Area_DrawRadialLight.inc.c"
-name = "Area_DrawRadialLight"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/area/shared/Area_FloorTiles.inc.c"
-name = "Area_FloorTilesDraw"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/area/shared/Area_WalkByPad.inc.c"
-name = "Area_SteelBeachWalkLeaderByPad"
-kind = "implicit-declaration"
-reason = "kept: the callee is named by its address (func_801B0DFC, func_801BDF08) while its definition carries another name; not a prototype job"
-
-[[kept]]
-file = "src/overlays/area/shared/Area_WalkByPad.inc.c"
-name = "Area_TidalCavesWalkLeaderByPad"
-kind = "implicit-declaration"
-reason = "kept: the callee is named by its address (func_801B0DFC, func_801BDF08) while its definition carries another name; not a prototype job"
+reason = "plain Area_CellAllocPrimSlot prototype (u16 return) moves the mask onto v0: first differing instruction andi v1,v0,0xffff becomes andi v0,v0,0xffff"
 
 [[kept]]
 file = "src/overlays/bmagic/bmagic.h"
@@ -1019,143 +899,5 @@ reason = "the callee has no body in the decomp (another image or not yet decompi
 [[kept]]
 file = "src/overlays/plchar/plp349/00/plchar_run_personal_action.c"
 name = "func_801CE698"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/sce15ef1/00/shards_and_ring.c"
-name = "Scene_Scenario15OrbDrawTrail"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/scenario/sce15ef2/00/sce15ef2_00.c"
-name = "Scene_Scenario15RedGradientFadeIn"
-kind = "implicit-declaration"
-reason = "kept: a prototype of Scene_DrawRedGradient (s8 parameter) narrows the argument; the image grows and no longer links"
-
-[[kept]]
-file = "src/overlays/scenario/sce15ef3/00/sce15ef3_00.c"
-name = "Scene_Scenario15RedGradientFadeIn"
-kind = "implicit-declaration"
-reason = "kept: a prototype of Scene_DrawRedGradient (s8 parameter) narrows the argument; the image grows and no longer links"
-
-[[kept]]
-file = "src/overlays/scenario/scena01/00/scene_frame.c"
-name = "func_801F8050"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/scenario/scena04/00/scene_frame.c"
-name = "Scene_ParticlesDrawAll"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/scenario/scena04/00/scene_frame.c"
-name = "Scene_PathSpawnParticles"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/scenario/scena04/00/scene_frame.c"
-name = "func_801F6F2C"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/scenario/scena07/00/battle_30.c"
-name = "Scene_Battle30Part2Run"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena07/00/fairy_village_dolphin.c"
-name = "Scene_FairyVillageDolphinRun"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena07/00/scena07_00.h"
-name = "Scene_TurnBurst"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena07/00/scenario_triggers.c"
-name = "Scene_Mode6Run"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena07/00/scene_frame.c"
-name = "Scene_Mode2Run"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena07/00/scene_frame.c"
-name = "Scene_ModeEnterArea"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena07/00/scene_frame.c"
-name = "func_801F90F4"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/scenario/scena09/00/scene_frame.c"
-name = "func_801F75BC"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.c"
-name = "Scene_Mode1Run"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.c"
-name = "Scene_Mode7Run"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.c"
-name = "Scene_ModeEnterArea"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.c"
-name = "func_801F7C34"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.c"
-name = "func_801FCD80"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena14/00/scene_frame.c"
-name = "Scene_ModeEnterArea"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "func_801F8358"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/scenario/scenario.h"
-name = "Scene_Scenario15RedGradientFadeOut"
 kind = "implicit-declaration"
 reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"

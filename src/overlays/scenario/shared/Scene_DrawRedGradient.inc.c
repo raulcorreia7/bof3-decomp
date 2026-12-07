@@ -1,5 +1,5 @@
 /* func_801D19A8 (sce15ef2), func_801D1BAC (sce15ef3) */
-MATCH void Scene_DrawRedGradient(s8 red) {
+MATCH void Scene_DrawRedGradient(s32 red) {
     POLY_G4* prim;
 
     GFX_AddDitheredDrawMode(GFX_LAYER_BACKDROP, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100) & HALF_MASK);
