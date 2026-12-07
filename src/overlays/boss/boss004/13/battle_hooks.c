@@ -5,14 +5,6 @@ static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
-/* The 4 bytes from 0x800C1820 to 0x800C1824. */
-const u8 D_800C1820[4] = {
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-};
-
 /* func_800C1860 */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
 
@@ -139,3 +131,11 @@ MATCH static void Boss_EndBattle(void) {
 
 Callback g_BossStepHandlers[3]            = {func_800C1A04, func_800C1A4C, Boss_StepScriptAnimation};
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1BFC, Boss_DoNothing_800C1C04};
+
+/* The 4 bytes from 0x800C1820 to 0x800C1824. */
+const u8 D_800C1820[4] = {
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+};
