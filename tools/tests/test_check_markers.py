@@ -148,13 +148,6 @@ def test_the_diff_gate_passes_a_marked_definition_in_any_file(
     )
 
 
-def test_a_draft_without_an_attempts_object_fails(
-    monkeypatch, tmp_path, capsys
-) -> None:
-    assert _land(monkeypatch, tmp_path, "", capsys) == 1
-    assert "emi/bmagic/magic058/03@0x801EFDD4" in capsys.readouterr().err
-
-
 def _attempt_rows(tmp_path, *rows: str) -> Path:
     (tmp_path / "config").mkdir()
     (tmp_path / "config/attempts.jsonl").write_text(

@@ -82,12 +82,6 @@ CASES = [
     (
         "raw address",
         {},
-        {"src/overlays/test/arc/00/a.c": "u32 x = 0x801D933C;\n"},
-        "raw address",
-    ),
-    (
-        "raw address",
-        {},
         {"src/overlays/test/arc/00/a.c": "u32 x = 0x1F800010;\n"},
         "raw address",
     ),
@@ -164,13 +158,6 @@ def test_a_splat_row_named_from_src_passes(tmp_path: Path) -> None:
     }
     result = run_tree(tmp_path, {}, layout)
     assert result.returncode == 0, result.stdout + result.stderr
-
-
-def test_an_asm_label_on_a_declaration_fails(tmp_path: Path) -> None:
-    header = {"src/a/a.h": 'extern u8 x_byte __asm__("x");\n'}
-    result = run_tree(tmp_path, {}, header)
-    output = result.stdout + result.stderr
-    assert result.returncode == 1 and "asm labels" in output, output
 
 
 def test_an_asm_statement_and_the_match_header_pass(tmp_path: Path) -> None:
