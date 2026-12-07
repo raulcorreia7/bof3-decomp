@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 import re
 import subprocess
@@ -24,6 +25,7 @@ from pathlib import Path
 
 from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
+from pre_hash import c32_compiler_id, load_pre_hashes
 
 KEPT = "config/kept/c32.tsv"
 FLAGS = [
@@ -63,17 +65,30 @@ def classify(message: str) -> str:
     return next(name for name, pattern in CLASSES if re.search(pattern, message))
 
 
-def compile_unit(unit: str, cache: Path | None) -> tuple[str, str] | None:
+def compile_unit(
+    unit: str,
+    cache: Path | None,
+    pre_hash: str | None = None,
+    compiler_id: str = "",
+) -> tuple[str, str] | None:
     """Return (class, first error) when the unit does not compile, else None."""
     cmd = [*FLAGS, f"-I{Path(unit).parent}", unit]
     key = None
     if cache is not None:
-        text = subprocess.run(
-            [*cmd[:-1], "-E", unit], capture_output=True, check=False, cwd=ROOT
-        ).stdout
-        key = cache / hashlib.sha1(text + b"c32").hexdigest()
-        if key.exists():
-            return None
+        if pre_hash is None:
+            text = subprocess.run(
+                [*cmd[:-1], "-E", unit], capture_output=True, check=False, cwd=ROOT
+            ).stdout
+            pre_hash = hashlib.sha1(text).hexdigest()
+        key = (
+            cache
+            / hashlib.sha1(f"c32v2\0{compiler_id}\0{pre_hash}".encode()).hexdigest()
+        )
+        if key.is_file() and key.stat().st_size:
+            stored = json.loads(key.read_text(encoding="utf-8"))
+            if stored["ok"]:
+                return None
+            return stored["cls"], stored["first"]
     proc = subprocess.run(
         [*cmd[:-1], "-fsyntax-only", unit],
         capture_output=True,
@@ -83,11 +98,17 @@ def compile_unit(unit: str, cache: Path | None) -> tuple[str, str] | None:
     )
     if proc.returncode == 0:
         if key is not None:
-            key.touch()
+            key.write_text('{"ok":true}', encoding="utf-8")
         return None
     errors = [m[1] for m in map(ERROR.match, proc.stderr.splitlines()) if m]
     first = errors[0] if errors else "no diagnostic"
-    return classify(first), first
+    result = (classify(first), first)
+    if key is not None:
+        key.write_text(
+            json.dumps({"ok": False, "cls": result[0], "first": result[1]}),
+            encoding="utf-8",
+        )
+    return result
 
 
 def kept_rows(text: str) -> tuple[dict[str, tuple[str, str]], list[str]]:
@@ -151,8 +172,14 @@ def main() -> int:
         )
         cache.mkdir(parents=True, exist_ok=True)
     every = units()
+    pre_hashes = load_pre_hashes("c32") if cache is not None else {}
+    compiler_id = c32_compiler_id() if cache is not None else ""
     with ThreadPoolExecutor(args.jobs) as pool:
-        results = list(pool.map(lambda u: compile_unit(u, cache), every))
+        results = list(
+            pool.map(
+                lambda u: compile_unit(u, cache, pre_hashes.get(u), compiler_id), every
+            )
+        )
     failing = {u: r for u, r in zip(every, results, strict=True) if r}
     if args.list:
         for unit, (cls, first) in failing.items():

@@ -131,10 +131,12 @@ def analyze(
     rows: dict[str, set[str]],
     borrowed: dict[str, set[str]],
     images: dict[str, str],
+    tree: decls.Tree | None = None,
 ) -> dict[str, list[str]]:
     """Return the hits of every rule; texts maps path to source, images maps a unit to its image."""
-    texts = {n: drop_dead(t) for n, t in texts.items()}
-    tree = decls.Tree(texts)
+    if tree is None:
+        texts = {n: drop_dead(t) for n, t in texts.items()}
+        tree = decls.Tree(texts)
     BODIES.clear()
     for found_decls in tree.decls.values():
         for d in found_decls:
@@ -146,6 +148,10 @@ def analyze(
                 BODIES.add(d.file)
     units = sorted(n for n in texts if n.endswith(".c") and not n.endswith(".inc.c"))
     closure = {u: tree.closure(u) for u in units}
+    units_including: dict[str, list[str]] = collections.defaultdict(list)
+    for u in units:
+        for f in closure[u]:
+            units_including[f].append(u)
     image = lambda path, _keys=None: images.get(path, "")  # noqa: E731
     keys = None
     named_in_rows = set().union(*rows.values()) if rows else set()
@@ -153,8 +159,12 @@ def analyze(
     found: dict[str, list[str]] = {rule: [] for rule in RULES}
     where = lambda d: f"{d.file}:{d.line}"  # noqa: E731
     info = {}
+    defs_by_file: dict[str, set[str]] = collections.defaultdict(set)
     for name, found_decls in tree.decls.items():
         info[name] = [(d, marks(texts, d)) for d in found_decls]
+        for d in found_decls:
+            if d.kind == "def":
+                defs_by_file[d.file].add(name)
     # What each unit's own text (the .c and the bodies it includes) refers to.
     body_files = {u: {f for f in closure[u] if not is_header(f)} for u in units}
     refs: dict[str, set[str]] = {}
@@ -163,15 +173,13 @@ def analyze(
         for f in body_files[u]:
             names.update(IDENT.findall(tree.stripped[f]))
         refs[u] = names
-    unit_defs = {
-        u: {
-            n
-            for n, L in info.items()
-            for d, _ in L
-            if d.kind == "def" and d.file in closure[u]
-        }
-        for u in units
-    }
+    unit_defs: dict[str, set[str]] = {}
+    for u in units:
+        u_defs: set[str] = set()
+        for f in closure[u]:
+            if f in defs_by_file:
+                u_defs.update(defs_by_file[f])
+        unit_defs[u] = u_defs
     public: dict[str, set[str]] = collections.defaultdict(set)
     for name, L in info.items():
         for d, m in L:
@@ -188,8 +196,8 @@ def analyze(
                     f"{where(p)}: {name}: static prototype in a header"
                 )
             elif "static" not in m:
-                for u in units:
-                    if p.file in closure[u] and any(
+                for u in units_including.get(p.file, ()):
+                    if any(
                         "static" in dm
                         and d.file in closure[u]
                         and not is_header(d.file)
@@ -208,7 +216,7 @@ def analyze(
         for d, m in defs:
             if "static" not in m or is_header(d.file):
                 continue
-            owners = {u for u in units if d.file in closure[u]}
+            owners = set(units_including.get(d.file, ()))
             elsewhere = sorted(
                 u
                 for u in units
@@ -278,7 +286,7 @@ def analyze(
             d.file.startswith("src/") or d.file.startswith("include/") for d, _ in L
         ):
             continue
-        for u in (u for u in units if call.file in closure[u]):
+        for u in units_including.get(call.file, ()):
             if name in unit_defs[u]:
                 continue
             seen = [
@@ -349,13 +357,17 @@ def main() -> int:
         print(__doc__.strip())
         return 0
     root = repo_layout().root
-    found = find(root)
+    texts = {n: drop_dead(ctext.read(root, n)) for n in ctext.tracked_c(root)}
+    rows, borrowed = symbol_rows(root)
+    images = image_of(root)
+    tree = decls.Tree(texts)
+    found = analyze(texts, rows, borrowed, images, tree=tree)
     import linkage_audit
 
     path = root / KEPT
     extra, notes = audited(
         path.read_text(encoding="utf-8") if path.is_file() else "",
-        linkage_audit.audit(root),
+        linkage_audit.classify(texts, rows, borrowed, images, tree=tree),
     )
     found.update(extra)
     for note in notes:
