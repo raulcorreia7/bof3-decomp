@@ -82,9 +82,5 @@ static inline void Area_DrawFadeQuad(void) {
     D_801F68A0               = 0xF; \
     D_801F689C               = 0;
 
-void Area_BlackShipPulseReleaseStart(void);
-void Area_BlackShipPulseReleaseStep(void);
-void Area_BlackShipPulseStart(void);
-void Area_BlackShipPulseStep(void);
 
 #endif
