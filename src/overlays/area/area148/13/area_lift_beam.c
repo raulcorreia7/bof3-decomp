@@ -1,6 +1,8 @@
 /* area148: code that recurs in other area overlays. */
 #include "area148_13.h"
 
+static void Area_LiftBeamDraw(s32 mode, s32 value);
+
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F35D8 */
 MATCH static void Area_UpdateStep_801F35D8(void) {
@@ -8,7 +10,7 @@ MATCH static void Area_UpdateStep_801F35D8(void) {
 }
 
 /* func_801F361C */
-MATCH void Area_LiftBeamArm(void) {
+MATCH static void Area_LiftBeamArm(void) {
     s32 mode;
     s32 value;
 
@@ -29,7 +31,7 @@ MATCH void Area_LiftBeamArm(void) {
 
 /* Area_LiftBeamWaitFlag */
 /* func_801F36A0 */
-MATCH void Area_LiftBeamWaitFlag(void) {
+MATCH static void Area_LiftBeamWaitFlag(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 90) != 0) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
@@ -42,7 +44,7 @@ MATCH void Area_LiftBeamWaitFlag(void) {
 
 /* Area_LiftBeamOpen */
 /* func_801F3720 */
-MATCH void Area_LiftBeamOpen(void) {
+MATCH static void Area_LiftBeamOpen(void) {
     SELF(Actor)->screen_y = (SELF(Actor)->screen_y + 8);
     if (SELF(Actor)->screen_y >= 0x80) {
         SELF(Actor)->header.step++;
@@ -53,14 +55,14 @@ MATCH void Area_LiftBeamOpen(void) {
 
 /* Area_LiftBeamHold */
 /* func_801F3788 */
-MATCH void Area_LiftBeamHold(void) {
+MATCH static void Area_LiftBeamHold(void) {
     g_AreaSceneMode = 1;
     Area_LiftBeamDraw(2, 0);
 }
 
 /* Area_LiftBeamDraw */
 /* func_801F37B8 */
-MATCH void Area_LiftBeamDraw(s32 mode, s32 value) {
+MATCH static void Area_LiftBeamDraw(s32 mode, s32 value) {
     POLY_FT4* prim;
     s32       i;
     s32       j;
@@ -271,7 +273,7 @@ MATCH static void Area_LiftBeamUpdate(void) {
 }
 
 /* func_801F42C0 */
-MATCH void Area_LiftBeamStart(void) {
+MATCH static void Area_LiftBeamStart(void) {
     SELF(Actor)->direction        = SELF(Actor)->param.facing;
     COORD_INT(SELF(Actor)->pos.z) = (u16)COORD_INT(SELF(Actor)->pos.z) + 0xC0;
     Area_HeightSampleForward();
@@ -283,7 +285,7 @@ MATCH void Area_LiftBeamStart(void) {
 }
 
 /* func_801F435C */
-MATCH void Area_LiftBeamSweep(void) {
+MATCH static void Area_LiftBeamSweep(void) {
     Actor* actor;
 
     if (g_GameStateIndex != GAME_REQUEST_IDLE) {
@@ -309,7 +311,7 @@ MATCH void Area_LiftBeamSweep(void) {
 }
 
 /* func_801F44B8 */
-MATCH void Area_LiftBeamPause(void) {
+MATCH static void Area_LiftBeamPause(void) {
     Area_LiftDrawBeam(&SELF(Actor)->pos.x, &SELF(Actor)->args[0]);
     Area_LiftBeamTurnMembers();
     SELF(Actor)->counter -= 1;
