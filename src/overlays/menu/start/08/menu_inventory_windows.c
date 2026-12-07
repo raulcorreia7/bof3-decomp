@@ -1,5 +1,6 @@
 /* The inventory window and the save slot row shared by the menu overlays. */
 #include "start_08.h"
+#include "menu/save_data.h"
 
 /* func_801DFBF4 */
 #include "overlays/menu/shared/Menu_DrawInventoryWindow.inc.c"
@@ -20,7 +21,7 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
     u8  flags;
     u8  n;
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 154, 160, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 154, 160, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     text = Party_GetAbilities(task->v.abilities.member, task->v.abilities.ability_type, 0);
     y    = task->pos.vy;
     for (n = 0; n < 10; n++, y += 13, text++) {
@@ -32,7 +33,7 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
             }
             level   = Char_AbilityGetElement(*text);
             entry   = (u8*)&g_Abilities[*text];
-            ability = Char_AbilityGetCost(g_CharSlot[g_PartyFieldOrder[(s8)D_80148656]], *text, 0);
+            ability = Char_AbilityGetCost(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_80148656]], *text, 0);
             if (n == task->flags || n == task->v.abilities.cursor) {
                 if ((u8)color != 7) {
                     UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, entry, ability, 1);

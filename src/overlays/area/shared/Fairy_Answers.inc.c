@@ -41,8 +41,8 @@ MATCH void FairyMusician_AnswerPlaySongs(void) {
 /* func_801F392C, func_801F2CD8 */
 MATCH void FairyCopyShop_AnswerGiveItem(void) {
     if (g_UIMessageChoice == 1) {
-        g_UIMessageRequest     = MSG_AREA175_SEE_YOU_LATER;
-        g_SceneEventState.step = 1;
+        g_UIMessageRequest          = MSG_AREA175_SEE_YOU_LATER;
+        g_SaveData.scene_event.step = 1;
     } else {
         MESSAGE_REQUEST_CLEAR();
     }
@@ -111,11 +111,11 @@ MATCH void FairyCasino_AnswerHighLowKeepPlaying(void) {
 /* func_801F3AC8, func_801F2E74 */
 MATCH void FairyCasino_AnswerGameChoice(void) {
     if (MENU_SELECTION_IDLE()) {
-        g_UIMessageRequest          = MSG_AREA175_ASK_RULES_KNOWN;
-        g_SceneEventState.selection = 0;
-    } else if (g_Zenny >= 500u) {
-        g_UIMessageRequest          = MSG_AREA175_ASK_NEED_RULES;
-        g_SceneEventState.selection = 1;
+        g_UIMessageRequest               = MSG_AREA175_ASK_RULES_KNOWN;
+        g_SaveData.scene_event.selection = 0;
+    } else if (g_SaveData.zenny >= 500u) {
+        g_UIMessageRequest               = MSG_AREA175_ASK_NEED_RULES;
+        g_SaveData.scene_event.selection = 1;
     } else {
         g_UIMessageRequest                 = MSG_AREA175_NOT_ENOUGH_ZENNY;
         g_ScriptWorkRecord->callback_index = GAME_NONE;
@@ -148,7 +148,7 @@ MATCH void FairyCasino_AnswerNumbersPlayAgain(void) {
 
     if (MENU_SELECTION_ARMED()) {
         value = MSG_AREA175_DECLINE_NUMBERS;
-    } else if (g_Zenny < 500u) {
+    } else if (g_SaveData.zenny < 500u) {
         value = MSG_AREA175_NOT_ENOUGH_ZENNY;
     } else {
         g_UIMessageRequest = MSG_AREA175_NUMBERS_START;

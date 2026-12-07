@@ -197,14 +197,14 @@ void Fairy_DrawMemberGrid(void);
 #define COMMU02_START_SCENE_BGM()                                                              \
     if (D_801F294D == 0) {                                                                     \
         if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {                                        \
-            bgm_offset = g_SndBGMId * 4;                                                       \
+            bgm_offset = g_SaveData.snd_bgm_id * 4;                                            \
             SND_SeqStop(g_SelectionSepSlots[bgm_offset], g_SelectionSepSlots[bgm_offset + 1]); \
             SND_BGMRequest(g_Commu02SavedBGM);                                                 \
             D_801F294D += 1;                                                                   \
         }                                                                                      \
     } else if (EMI_IsReady() != 0) {                                                           \
         SND_BGMPlay(g_Commu02SavedBGM, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);          \
-        step  = &g_SceneEventState.step;                                                       \
+        step  = &g_SaveData.scene_event.step;                                                  \
         *step = *step + 1;                                                                     \
     }
 

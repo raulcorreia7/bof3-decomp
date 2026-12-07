@@ -443,7 +443,7 @@ MATCH static void Area_CellPaletteFlash(void) {
         Area_CellSetPalette(COORD_INT(actor->pos.x), COORD_INT(actor->pos.y));
     }
     if (SELF(Actor)->timer == 15) {
-        SYS_ClearFlag(g_SceneEventFlags, 28);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 28);
         Actor_Clear();
     }
 }
@@ -527,19 +527,19 @@ MATCH static void Area_ChoiceSetStoryFlag(void) {
     }
     return;
 block_3:
-    flags  = &g_SceneEventState.selection;
+    flags  = &g_SaveData.scene_event.selection;
     *flags = 3;
     flags += 0x63B;
     flag = 0x1E;
     goto block_5;
 block_4:
-    flags  = &g_SceneEventState.selection;
+    flags  = &g_SaveData.scene_event.selection;
     *flags = 2;
     flags += 0x63B;
     flag = 0x1F;
 block_5:
     SYS_SetFlag(flags, flag);
-    g_SceneEventState.mode = SCENE_EVENT_MINE_ENTRY;
+    g_SaveData.scene_event.mode = SCENE_EVENT_MINE_ENTRY;
 }
 
 /* Shared code, placed here for link order. */
@@ -616,12 +616,12 @@ MATCH static void Area_ZombieDragonPlaceScene(void) {
                 }
             }
             Scene_SetupParty(mask);
-            if (!SYS_TestFlag(g_SceneEventFlags, 0x18)) {
+            if (!SYS_TestFlag(g_SaveData.scene_event_flags, 0x18)) {
                 g_CurrentActor->unk_77 = 1;
-            } else if (!SYS_TestFlag(g_SceneEventFlags, 0x19)) {
+            } else if (!SYS_TestFlag(g_SaveData.scene_event_flags, 0x19)) {
                 Area_SetCellsRaised(1);
                 g_CurrentActor->unk_77 = 2;
-            } else if (!SYS_TestFlag(g_SceneEventFlags, 0x1A)) {
+            } else if (!SYS_TestFlag(g_SaveData.scene_event_flags, 0x1A)) {
                 g_CurrentActor->unk_77 = 3;
             } else {
                 g_CurrentActor->unk_77 = 4;
@@ -669,7 +669,7 @@ MATCH static void Area_ZombieDragonPlaceScene(void) {
                 }
             }
             Scene_SetupParty(mask);
-            if (SYS_TestFlag(g_SceneEventFlags, 0x1B)) {
+            if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1B)) {
                 g_CurrentActor->unk_77 = 9;
             } else {
                 g_CurrentActor->unk_77 = 8;
@@ -686,9 +686,9 @@ MATCH static void Area_ZombieDragonPlaceScene(void) {
     active = &g_ActorTurnRamps[1].flags;
     *active |= 1;
     Game_SetScriptActive();
-    g_SceneEventState.mode = 0xC;
-    g_SceneEventState.step = 0;
-    D_801448EE             = 0xF;
+    g_SaveData.scene_event.mode  = 0xC;
+    g_SaveData.scene_event.step  = 0;
+    g_SaveData.scene_event_timer = 0xF;
 }
 
 /* Area_PlaceActor */
@@ -707,9 +707,9 @@ MATCH static void Area_PlaceActor_801F4998(void) {
 
 /* func_801F4A18 */
 MATCH void Area_PickScriptByFlags(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, 30)) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 30)) {
         g_CurrentActor->unk_77 = 0x12;
-    } else if (SYS_TestFlag(g_SceneEventFlags, 31)) {
+    } else if (SYS_TestFlag(g_SaveData.scene_event_flags, 31)) {
         g_CurrentActor->unk_77 = 0x11;
     }
     g_CurrentActor->unk_7E = 0xFFFE;
@@ -719,7 +719,7 @@ MATCH void Area_PickScriptByFlags(void) {
 MATCH static void Area_SetFlagForSlot5Leader(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if (g_CharSlot[g_Game.members[0].chr.character_id] == 5) {
-        SYS_SetFlag(g_SceneEventFlags, 48U);
+        SYS_SetFlag(g_SaveData.scene_event_flags, 48U);
         Area_CellSetPalette(1, 11);
         SELF(Actor)->header.flags = 0;
     }
@@ -824,12 +824,12 @@ MATCH static void func_801F4E9C(void) {
 
 /* func_801F4EBC */
 MATCH static void Area_PauseBGM(void) {
-    SND_BGMPause(g_SndBGMId);
+    SND_BGMPause(g_SaveData.snd_bgm_id);
 }
 
 /* func_801F4EE4 */
 MATCH static void Area_ResumeBGM(void) {
-    SND_BGMResume(g_SndBGMId);
+    SND_BGMResume(g_SaveData.snd_bgm_id);
 }
 
 /* func_801F4F0C */
@@ -854,14 +854,14 @@ MATCH static u8 Area_TestCellFacing(s32 x, s32 y) {
     if (i == AREA108_TRIGGER_COUNT) {
         return 0;
     }
-    if (SYS_TestFlag(g_SceneEventFlags, 0x1C) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {
         return 0;
     }
-    SYS_ToggleFlag(g_SceneEventFlags, D_801F63CC[i].flag);
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F63CC[i].flag);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
     actor_slot = Actor_FindFreeSpawned();
     if (actor_slot != GAME_NONE) {
-        SYS_SetFlag(g_SceneEventFlags, 0x1C);
+        SYS_SetFlag(g_SaveData.scene_event_flags, 0x1C);
         g_SpawnedActors[actor_slot].type             = 0x18;
         g_SpawnedActors[actor_slot].link             = 0x1B;
         g_SpawnedActors[actor_slot].header.mode      = 0;
@@ -878,13 +878,13 @@ MATCH void Area_ZombieDragonPlaceEvent(void) {
     u8                i;
     u8                index;
 
-    switch (g_SceneEventStep) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             if (--g_SaveData.scene_event_timer == 0) {
                 g_AreaScrollTargetX = g_PartyActors[1].pos.x.fixed;
                 g_AreaScrollTargetY = g_PartyActors[1].pos.y.fixed;
                 g_AreaCameraSpeed   = g_RouteSpeedScale[3] * 8;
-                g_SceneEventStep++;
+                g_SaveData.scene_event.step++;
             }
             break;
         case 1:
@@ -893,27 +893,27 @@ MATCH void Area_ZombieDragonPlaceEvent(void) {
                 ((void (*)(u8))Area_ScrollStartRoute)((u8)(g_PartyActors[1].unk_77 - 1));
                 D_80143FC0      = 4;
                 g_ScriptVars[3] = 1;
-                g_SceneEventState.step++;
+                g_SaveData.scene_event.step++;
             }
             break;
         case 2:
             if (g_ScriptVars[3] == 2) {
                 g_ScriptVars[3] = 0;
                 if (g_PartyActors[1].unk_77 == 9) {
-                    g_SceneEventStep = 4;
+                    g_SaveData.scene_event.step = 4;
                 } else {
                     g_AreaScrollTargetX = g_Game.members[0].pos.x.fixed;
                     g_AreaScrollTargetY = g_Game.members[0].pos.y.fixed;
                     g_AreaCameraSpeed   = g_RouteSpeedScale[4] * 8;
-                    g_SceneEventState.step++;
+                    g_SaveData.scene_event.step++;
                 }
             }
             break;
         case 3:
             if (!g_AreaCameraMoving) {
                 Area_ScrollAdvance(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY));
-                g_SceneEventStep       = 0;
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 Game_ClearScriptActive();
             }
             break;
@@ -931,7 +931,7 @@ MATCH void Area_ZombieDragonPlaceEvent(void) {
                     slot->pos.z.fixed  = Area_HeightSample(slot->pos.x.fixed, slot->pos.y.fixed);
                 }
                 g_SaveData.scene_event_timer = 0x1E;
-                g_SceneEventStep             = 5;
+                g_SaveData.scene_event.step  = 5;
                 D_801F6298.flags             = (D_801F6298.flags & 0xF0) | 0x41;
             }
             break;
@@ -968,15 +968,15 @@ MATCH void Area_ZombieDragonPlaceEvent(void) {
                 Area_CellSetPalette(0x20, 0x2F);
                 g_PartyActors[0].header.flags = 0;
                 *timer                        = 0x1E;
-                g_SceneEventStep              = 9;
+                g_SaveData.scene_event.step   = 9;
             }
         } break;
         case 9:
             if (--g_SaveData.scene_event_timer == 0) {
-                g_SceneEventStep         = 0;
-                g_SceneEventState.mode   = SCENE_EVENT_NONE;
-                g_ScenarioState.step     = 3;
-                g_ScenarioState.sub_step = 0;
+                g_SaveData.scene_event.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_ScenarioState.step        = 3;
+                g_ScenarioState.sub_step    = 0;
             }
             break;
     }

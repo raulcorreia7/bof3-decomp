@@ -1,4 +1,5 @@
 #include "commu02_08.h"
+#include "menu/save_data.h"
 
 #include "overlays/commu/shared/Commu_CursorTriangle.inc.c"
 
@@ -15,7 +16,7 @@ MATCH void Fairy_DrawMemberWindow(s32 x, s32 y, s32 character, s32 frame_mode) {
 
     slot = character;
     UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 125, 45, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
-    Menu_DrawPortrait((u16)(x + 6), (u16)(y + 2), g_Characters[slot].character_id, 0);
+    Menu_DrawPortrait((u16)(x + 6), (u16)(y + 2), g_SaveData.characters[slot].character_id, 0);
     frame_x = x;
     frame_y = y;
     if ((u8)frame_mode == 0) {
@@ -34,7 +35,7 @@ MATCH void Fairy_DrawMemberGrid(void) {
 
     drawn = 0;
     for (i = 0; i < 7; i++) {
-        if (g_Characters[i].party_flags & PARTY_FLAG_JOINED) {
+        if (g_SaveData.characters[i].party_flags & PARTY_FLAG_JOINED) {
             Fairy_DrawMemberWindow(((drawn & 1) * 0x88) + 0x20, (((u8)drawn >> 1) * 0x38) + 0x2B, (u8)i, 0);
             drawn++;
         }
@@ -47,7 +48,7 @@ MATCH s32 Fairy_CountJoinedMembers(void) {
     s32 i;
 
     for (i = 0; i < 7; i++) {
-        if (g_Characters[i].party_flags & PARTY_FLAG_JOINED) {
+        if (g_SaveData.characters[i].party_flags & PARTY_FLAG_JOINED) {
             count++;
         }
     }
@@ -60,7 +61,7 @@ MATCH u8 Party_FindJoinedCharacter(u8 arg) {
 
     active_count = 0;
     for (i = 0; i < 7; i++) {
-        if (g_Characters[i].party_flags & PARTY_FLAG_JOINED) {
+        if (g_SaveData.characters[i].party_flags & PARTY_FLAG_JOINED) {
             if ((active_count & BYTE_MASK) == arg) {
                 return (u8)i;
             }
@@ -136,7 +137,7 @@ MATCH void Fairy_DrawNameGrid(s32 raw_page, s32 raw_left, s32 raw_top, s32 raw_c
     u16 col;
 
     memcpy(tags, D_801D0C3C, sizeof(tags));
-    UI_WindowDraw(left, top, 0x110, 123, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw(left, top, 0x110, 123, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     cell = D_801DAAAC[page][0];
     y    = top + 6;
     for (row = 0; row < 8; row++) {
@@ -197,7 +198,7 @@ MATCH void Fairy_DrawStatLegend(s32 unused, s32 x, s32 y) {
 
     left = x;
     top  = y;
-    UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 0x4D, 0x2F, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 0x4D, 0x2F, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     for (row = 0; row < 5; row++) {
         UI_TextDrawString((s16)(x + 0x2A), (s16)(top + (row * 8) + 6), 0, MENU_LABEL_LENGTH, D_801DB038[row]);
     }
@@ -476,14 +477,14 @@ MATCH void Fairy_ApplyMemberName(void) {
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        g_TextVariables[0][i] = g_Characters[Party_FindJoinedCharacter(g_Commu02Selection)].name[i];
+        g_TextVariables[0][i] = g_SaveData.characters[Party_FindJoinedCharacter(g_Commu02Selection)].name[i];
     }
     g_TextVariables[0][5] = 0;
     for (i = 0; i < 6; i++) {
         D_801490F8[i] = g_Commu02Scratch.bytes[i];
     }
     for (i = 0; i < 5; i++) {
-        g_Characters[Party_FindJoinedCharacter(g_Commu02Selection)].name[i] = g_Commu02Scratch.bytes[i];
+        g_SaveData.characters[Party_FindJoinedCharacter(g_Commu02Selection)].name[i] = g_Commu02Scratch.bytes[i];
     }
     MESSAGE_START_WAIT(MSG_AREA175_NICKNAME_REMINDER);
     D_801F294C = 3;

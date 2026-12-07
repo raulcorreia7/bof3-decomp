@@ -1,5 +1,6 @@
 /* The party leader run and the leader input routines. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 static void func_801B0C88(void);
 
@@ -69,7 +70,7 @@ MATCH void Party_LeaderIdle(void) {
             g_Game.current->u.field.step.value = 0;
             return;
         }
-        if ((g_Game.input != 0) && !(g_Characters[g_Game.current->character_index].status & STATUS_CONFUSED)) {
+        if ((g_Game.input != 0) && !(g_SaveData.characters[g_Game.current->character_index].status & STATUS_CONFUSED)) {
             g_Game.current->u.field.step.value = 0;
         }
         if (!(Game_WorldMapRequest() & BYTE_MASK) && !(Game_RequestInteract() & BYTE_MASK) && !(Game_LeaderSwitchRequest() & BYTE_MASK) && !(Game_MenuRequestField() & BYTE_MASK) &&
@@ -274,15 +275,15 @@ MATCH static void func_801B0C88(void) {
     index = 0;
     if ((total & BYTE_MASK) > 0) {
         do {
-            sel = g_CharSlot[g_PartyFieldOrder[index]];
-            if (g_Characters[sel].status & STATUS_POISONED) {
+            sel = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][index]];
+            if (g_SaveData.characters[sel].status & STATUS_POISONED) {
                 goto store3;
             }
             index++;
         } while (index < (total & BYTE_MASK));
     }
     if (!(g_Game.flags & 0x200)) {
-        flag = g_AutoRun;
+        flag = g_SaveData.auto_run;
         if (g_Game.input & g_InputMasks[FIELD_INPUT_RUN]) {
             if ((flag ^ 0x1) == 0) {
                 goto store3;

@@ -1,12 +1,13 @@
 /* area169: code that recurs in other area overlays. */
 #include "area169_13.h"
+#include "menu/save_data.h"
 
 #include "overlays/area/shared/Area_PlantPulseDraw.inc.c"
 
 /* func_801F3524 */
 MATCH void Area_ClearCellEventFlag(void) {
     if (g_GameArea.cell_type != 1) {
-        SYS_ClearFlag(g_SceneEventFlags, 116);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 116);
     }
 }
 
@@ -84,7 +85,7 @@ MATCH void func_801F3628(void) {
 MATCH void func_801F390C(void) {
     s8* state;
 
-    state = &g_SceneEventState.step;
+    state = &g_SaveData.scene_event.step;
     switch (*state) {
         case 0:
             UI_ModeSet(UI_MODE_WHITE_OUT);
@@ -108,8 +109,8 @@ MATCH void func_801F390C(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(state + 0x63C, 116);
-                g_SceneEventState.mode = 0;
-                *state                 = 0;
+                g_SaveData.scene_event.mode = 0;
+                *state                      = 0;
             }
             break;
     }
@@ -118,7 +119,7 @@ MATCH void func_801F390C(void) {
 /* func_801F3A28 */
 MATCH static s32 Area_TestCellEventTrigger(void) {
     if (g_GameArea.cell_type == 1) {
-        if (!SYS_TestFlag(g_SceneEventFlags, 116)) {
+        if (!SYS_TestFlag(g_SaveData.scene_event_flags, 116)) {
             Scene_StartEvent(0x2F, 0);
             return 1;
         }

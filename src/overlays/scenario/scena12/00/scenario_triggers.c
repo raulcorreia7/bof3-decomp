@@ -1,5 +1,6 @@
 /* scena12: scenario triggers. */
 #include "scena12_00.h"
+#include "menu/save_data.h"
 #include "area/map.h"
 #include "sys/exe.h"
 
@@ -130,7 +131,7 @@ MATCH void func_801FA7DC(void) {
             SND_SeqStop(0, 1);
             SYS_SetFlag(g_SceneFlags, 0x2C);
             Char_RebuildPartyStats();
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     SYS_SetFlag(g_SceneFlags, 0x32);
                     break;
@@ -314,7 +315,7 @@ MATCH void func_801FAE04(void) {
                 break;
             }
             g_ScenarioState.sub_step = 0x15;
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     SYS_SetFlag(g_SceneFlags, 0x32);
                     SYS_ClearFlag(g_SceneFlags, 0x33);
@@ -562,22 +563,22 @@ MATCH void func_801FB864(void) {
                 break;
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_GARR) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_GARR) {
                     UI_MessageStartArea(5);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_NINA_ADULT) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_NINA_ADULT) {
                     UI_MessageStartArea(4);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_MOMO) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_MOMO) {
                     UI_MessageStartArea(3);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_REI) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_REI) {
                     UI_MessageStartArea(2);
                 }
             }

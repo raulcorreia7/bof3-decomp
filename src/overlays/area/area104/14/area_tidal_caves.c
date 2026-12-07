@@ -236,8 +236,8 @@ MATCH void func_801F5E4C(void) {
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, TO_COORD(25), TO_COORD(45), FACING_LEFT);
                 g_GameFlags &= ~(GAME_FLAG_SCRIPT_ACTIVE | GAME_FLAG_MENU_LOCK);
-                g_SceneEventMode = SCENE_EVENT_NONE;
-                *state           = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                *state                      = 0;
             }
             break;
         case 2:
@@ -266,10 +266,10 @@ MATCH void func_801F5E4C(void) {
                     COORD_INT(g_SpawnedActors[actor_index].pos.x) = COORD_INT(g_Game.members[0].pos.x);
                     COORD_INT(g_SpawnedActors[actor_index].pos.y) = COORD_INT(g_Game.members[0].pos.y);
                 }
-                SND_SeqStop(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence);
+                SND_SeqStop(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence);
                 SND_BGMPlay(0x94, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-                g_SceneEventMode = SCENE_EVENT_NONE;
-                *state           = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                *state                      = 0;
             }
             break;
     }
@@ -296,7 +296,7 @@ MATCH void func_801F60C0(void) {
             SELF(Actor)->counter--;
         }
     }
-    FAKE_NO_PROTO(UI_WindowDraw)(0x7E, 0x2E, 0x48, 0x11, 0xF2, (s8)g_WindowStyle);
+    FAKE_NO_PROTO(UI_WindowDraw)(0x7E, 0x2E, 0x48, 0x11, 0xF2, (s8)g_SaveData.window_style);
     UI_WindowDrawFrame(0x80, 0x30, 0x44, 0xD, 2);
     if (g_GameStateIndex == GAME_REQUEST_IDLE) {
         digit = RANDOM_MASK(3);

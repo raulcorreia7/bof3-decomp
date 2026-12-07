@@ -1,5 +1,6 @@
 /* scena05: emitai fight. */
 #include "scena05_00.h"
+#include "menu/save_data.h"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
@@ -56,7 +57,7 @@ MATCH void Scene_EmitaiFightRun(void) {
             g_ScriptVars[0]          = 0;
             g_ScenarioState.sub_step = 8;
             SYS_SetFlag(g_SceneFlags, 0x28);
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 1:
                     Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_UP);
                     break;
@@ -114,7 +115,7 @@ MATCH void Scene_EmitaiFightRun(void) {
             }
             g_ScenarioState.sub_step = 16;
             SYS_SetFlag(g_SceneFlags, 0x29);
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 1:
                     Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                     g_GamePrevSelection = GAME_NONE;
@@ -144,7 +145,7 @@ MATCH void Scene_EmitaiFightRun(void) {
             }
             g_ScenarioState.sub_step = 24;
             g_ScriptVars[2]          = 2;
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 1:
                     Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(197), TO_COORD(14), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                     g_GamePrevSelection = GAME_NONE;
@@ -169,7 +170,7 @@ MATCH void Scene_EmitaiFightRun(void) {
             }
             SYS_SetFlag(g_SceneFlags, 0x3C);
             g_ScenarioState.sub_step = 26;
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 1:
                     Scene_SetupParty(8);
                     break;
@@ -183,7 +184,7 @@ MATCH void Scene_EmitaiFightRun(void) {
                 break;
             }
             g_ScenarioState.sub_step = 27;
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 1:
                     Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(52), TO_COORD(9), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
                     g_GamePrevSelection = 0x4E;
@@ -216,7 +217,7 @@ MATCH void Scene_EmitaiFightRun(void) {
             }
             g_ScenarioState.sub_step = 30;
             SYS_SetFlag(g_SceneFlags, 0x2B);
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 1:
                     Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(52), TO_COORD(7), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_DOWN_RIGHT);
                     break;

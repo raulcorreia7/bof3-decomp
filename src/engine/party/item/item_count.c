@@ -1,5 +1,6 @@
 /* The item counts. */
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 /* Counts how many of one item_id the party holds. */
 MATCH s32 Item_Count(u8 category, u8 item_id, u8 mode) {
@@ -22,7 +23,7 @@ MATCH s32 Item_Count(u8 category, u8 item_id, u8 mode) {
     }
     count = 0;
     for (i = 0; i < CHAR_INDEX_COUNT; i++) {
-        record = &g_Characters[i];
+        record = &g_SaveData.characters[i];
         if (record->party_flags & 0x1) {
             switch (category) {
                 case ITEM_CATEGORY_ITEM:
@@ -50,10 +51,10 @@ MATCH s32 Item_Count(u8 category, u8 item_id, u8 mode) {
         }
     }
     if (category == ITEM_CATEGORY_ACCESSORY) {
-        if (g_FishingEquipment.rod_id == item_id)
+        if (g_SaveData.fishing_equipment.rod_id == item_id)
             count++;
-        if (g_FishingEquipment.lure_id == item_id)
-            count += g_FishingEquipment.lure_count;
+        if (g_SaveData.fishing_equipment.lure_id == item_id)
+            count += g_SaveData.fishing_equipment.lure_count;
     }
     return count;
 }

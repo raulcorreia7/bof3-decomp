@@ -54,7 +54,7 @@ MATCH static void Menu_DrawAbilityList(MenuListPanel* panel) {
             element = Char_AbilityGetElement(*list);
             ability = &g_Abilities[*list];
             /* needs: type: D_80148656 is read signed here and unsigned above */
-            cost    = Char_AbilityGetCost(g_CharSlot[g_PartyFieldOrder[(s8)D_80148656]], *list, 0);
+            cost    = Char_AbilityGetCost(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_80148656]], *list, 0);
             if (n == panel->selected || n == panel->unk_0C) {
                 if (shade != UI_TEXT_DIM) {
                     UI_ListDrawAbilityRow(panel->pos.x + MENU_ABILITY_LIST_ICON_X, y + MENU_ABILITY_LIST_ROW_Y + MENU_ABILITY_LIST_SHADOW_DY, UI_TEXT_DIM, element, ability, cost,

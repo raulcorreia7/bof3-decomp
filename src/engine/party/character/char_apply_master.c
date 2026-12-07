@@ -1,5 +1,6 @@
 /* The master bonus of a character, the stat rebuild and the equipment preview. */
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 MATCH void Char_ApplyMaster(Character* character) {
     u8* pc;
@@ -122,7 +123,7 @@ MATCH void Char_RebuildStats(Character* record) {
     }
 
     for (index = 0; index < CHAR_INDEX_COUNT; index++) {
-        if (record == &g_Characters[index]) {
+        if (record == &g_SaveData.characters[index]) {
             entry = D_8014866C + index * 5;
             if (record->stats.surprise_chance != 0) {
                 Char_AddPercent(&record->stats.surprise_chance, entry[0]);
@@ -153,7 +154,7 @@ MATCH void Char_PreviewEquip(u8 character_id, u8 slot, u8 item_id, u8* flags, u1
     u8         i;
     s32        j;
 
-    character                          = &g_Characters[character_id];
+    character                          = &g_SaveData.characters[character_id];
     before[EQUIP_PREVIEW_POWER]        = &character->stats.power;
     before[EQUIP_PREVIEW_DEFENSE]      = &character->stats.defense;
     before[EQUIP_PREVIEW_INTELLIGENCE] = &character->stats.intelligence;

@@ -1,5 +1,6 @@
 /* scena03: scenario triggers. */
 #include "game.h"
+#include "menu/save_data.h"
 
 static s32 Scene_BeginStep6WhenFourFlagsSet(void);
 
@@ -352,7 +353,7 @@ MATCH static void Scene_Mode8Run(void) {
                 break;
             }
             g_AreaDrawFlags = 0;
-            SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+            SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.sub_step = 17;
             break;
         case 17:
@@ -512,13 +513,13 @@ MATCH static s32 Scene_BeginStep6WhenFourFlagsSet(void) {
 MATCH static void Scene_GiveFlier(void) {
     Item_VitalAdd(VITAL_ITEM_FLIER);
     MESSAGE_START_WAIT(MSG_SCENA03_047);
-    SND_BGMPause(g_SndBGMId);
+    SND_BGMPause(g_SaveData.snd_bgm_id);
     SND_XAStartStream(2, 1);
     while (!(SND_XAIsIdle() & BYTE_MASK)) {
         Area_RunLoadingFrame();
         SYS_ThreadWait(1U);
     }
-    SND_BGMResume(g_SndBGMId);
+    SND_BGMResume(g_SaveData.snd_bgm_id);
 }
 
 /* func_801FC688 */
@@ -755,13 +756,13 @@ MATCH void Scene_Mode7BeginWithMessage(void) {
 /* func_801FCE6C */
 MATCH void Party_ResetToRyuYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR, EMI_FAMILY_PL);
-    g_PartyFieldOrder[0]  = GAME_NONE;
-    D_80144F5B            = 255;
-    D_80144F5C            = 255;
-    g_PartyBattleOrder[0] = GAME_NONE;
-    D_80144F5E[0]         = 255;
-    D_80144F5F            = 255;
-    g_Game.party_size     = 0;
+    g_SaveData.party.order[PARTY_ORDER_FIELD][0]  = GAME_NONE;
+    D_80144F5B                                    = 255;
+    D_80144F5C                                    = 255;
+    g_SaveData.party.order[PARTY_ORDER_BATTLE][0] = GAME_NONE;
+    D_80144F5E[0]                                 = 255;
+    D_80144F5F                                    = 255;
+    g_Game.party_size                             = 0;
     Party_MemberJoin(CHAR_ID_RYU_YOUNG);
 }
 

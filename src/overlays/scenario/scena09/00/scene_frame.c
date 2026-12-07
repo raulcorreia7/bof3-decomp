@@ -1,5 +1,6 @@
 /* scena09: scene modes. */
 #include "scena09_00.h"
+#include "menu/save_data.h"
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
@@ -143,7 +144,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_AreaDrawFlags          = 0;
             g_ScenarioState.sub_step = 0xA;
             g_ScriptVars[0]          = 0;
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     Game_ScenarioDispatch(2);
                     Scene_RunScenario(0xA);
@@ -235,7 +236,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_ScenarioState.sub_step = 0;
             g_ScriptVars[0]          = 0;
             g_AreaCameraOffsetZ += 0xA80;
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     Game_ScenarioDispatch(1);
                     Scene_RunScenario(2);
@@ -274,7 +275,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_ScenarioState.step     = 1;
             g_ScenarioState.sub_step = 0;
             g_ScriptVars[0]          = 0;
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     Game_ScenarioDispatch(0);
                     Scene_RunScenario(0);
@@ -291,7 +292,7 @@ MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_PLANT) {
         if (SYS_TestFlag(g_SceneFlags, 2) && !SYS_TestFlag(g_SceneFlags, 3)) {
             Area_ScrollStartRoute(2);
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     Game_ScenarioDispatch(1);
                     Scene_RunScenario(2);

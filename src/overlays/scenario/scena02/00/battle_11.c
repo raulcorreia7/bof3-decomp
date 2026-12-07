@@ -1,5 +1,6 @@
 /* scena02: battle 11. */
 #include "scena02_00.h"
+#include "menu/save_data.h"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
@@ -7,7 +8,7 @@
 MATCH static void Scene_Battle11Run(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            Scene_SetupParty(g_PartyFieldOrder[0] == CHAR_ID_RYU_YOUNG ? 8 : 9);
+            Scene_SetupParty(g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG ? 8 : 9);
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
@@ -37,7 +38,7 @@ MATCH static void Scene_Battle11Run(void) {
             break;
         case 5:
             if (g_ScriptVars[0] == 0x44) {
-                Scene_SetupParty(g_PartyFieldOrder[0] == CHAR_ID_RYU_YOUNG ? 23 : 24);
+                Scene_SetupParty(g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG ? 23 : 24);
                 g_ScenarioState.sub_step = 6;
             }
             break;
@@ -45,7 +46,7 @@ MATCH static void Scene_Battle11Run(void) {
             if (g_ScriptVars[0] == 0x46) {
                 g_ScriptVars[2]          = 1;
                 g_ScenarioState.sub_step = 7;
-                if (g_PartyFieldOrder[0] == CHAR_ID_RYU_YOUNG) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG) {
                     Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(59), TO_COORD(26), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
                 } else {
                     Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(59), TO_COORD(26), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_RIGHT);
@@ -62,7 +63,7 @@ MATCH static void Scene_Battle11Run(void) {
                 SYS_SetFlag(g_SceneFlags, 0x14);
                 g_ScriptVars[2]          = 1;
                 g_ScenarioState.sub_step = 10;
-                if (g_PartyFieldOrder[0] == CHAR_ID_RYU_YOUNG) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG) {
                     Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(60), TO_COORD(72), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
                 } else {
                     Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(60), TO_COORD(72), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_RIGHT);

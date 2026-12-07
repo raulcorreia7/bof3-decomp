@@ -19,7 +19,7 @@ ASSERT_SIZE(WorldMapMessageRow, 0x20);
         s8*                 step;                                                   \
         u8*                 counter;                                                \
                                                                                     \
-        step = &g_SceneEventState.step;                                             \
+        step = &g_SaveData.scene_event.step;                                        \
         switch (*step) {                                                            \
             case 0:                                                                 \
                 Game_SetScriptActive();                                             \
@@ -32,16 +32,16 @@ ASSERT_SIZE(WorldMapMessageRow, 0x20);
                 rows = (table);                                                     \
                 UI_MessageStartArea(rows[i].messages[g_ScenarioState.scenario_id]); \
                 g_GameStateIndex = 2;                                               \
-                counter          = (u8*)&g_SceneEventState.step;                    \
+                counter          = (u8*)&g_SaveData.scene_event.step;               \
                 *counter += 1;                                                      \
                 break;                                                              \
                                                                                     \
             case 1:                                                                 \
                 if (g_GameStateIndex != 2) {                                        \
                     Game_ClearScriptActive();                                       \
-                    g_SceneEventState.mode      = 0;                                \
-                    *step                       = 0;                                \
-                    g_SceneEventState.selection = 0;                                \
+                    g_SaveData.scene_event.mode      = 0;                           \
+                    *step                            = 0;                           \
+                    g_SaveData.scene_event.selection = 0;                           \
                 }                                                                   \
                 break;                                                              \
         }                                                                           \

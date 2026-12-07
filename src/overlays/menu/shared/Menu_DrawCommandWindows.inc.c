@@ -36,7 +36,7 @@ MATCH void Menu_DrawZennyWindow(s32 panel_x, s32 panel_y, s32 panel_type, s32 ca
     base_x   = panel_x;
     base_y   = y;
     scaled_y = y << 16;
-    UI_WindowDraw(panel_x + 3, y + 3, MENU_ZENNY_WINDOW_WIDTH, MENU_ZENNY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw(panel_x + 3, y + 3, MENU_ZENNY_WINDOW_WIDTH, MENU_ZENNY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     TEXT_Format(g_UITextFormatBuffer, g_MenuZennyFormat, caption_value);
     y += 4;
     UI_TextDrawASCII((s16)(panel_x + 20), y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
@@ -62,12 +62,12 @@ MATCH void Menu_DrawPlayTimeWindow(u16 panel_x, u16 panel_y) {
     y        = panel_y;
     window_y = y + 3;
     text_y   = y + 4;
-    UI_WindowDraw((u16)(x + 3), (u16)window_y, MENU_PLAY_TIME_WINDOW_WIDTH, MENU_PLAY_TIME_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
-    TEXT_Format(g_UITextFormatBuffer, g_MenuClockFormat, g_PlayClock.hours);
+    UI_WindowDraw((u16)(x + 3), (u16)window_y, MENU_PLAY_TIME_WINDOW_WIDTH, MENU_PLAY_TIME_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    TEXT_Format(g_UITextFormatBuffer, g_MenuClockFormat, g_SaveData.play_clock.hours);
     UI_TextDrawASCII(x + 33, text_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
-    TEXT_Format(g_UITextFormatBuffer, g_MenuClockFormat, g_PlayClock.minutes);
+    TEXT_Format(g_UITextFormatBuffer, g_MenuClockFormat, g_SaveData.play_clock.minutes);
     UI_TextDrawASCII(x + 60, text_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
-    if (g_PlayClock.thirtieths < 0xF) {
+    if (g_SaveData.play_clock.thirtieths < 0xF) {
         UI_TextDrawString(x + 52, window_y, 0, TEXT_LENGTH_MAX, g_MenuClockColon);
         UI_TextDrawString(x + 52, y + 7, 0, TEXT_LENGTH_MAX, g_MenuClockColon);
     }
@@ -126,7 +126,7 @@ MATCH void Menu_DrawCommandRow(s16 x, s16 y, u8 row, u8 selected, s32 unused) {
         return;
     }
     do {
-        UI_WindowDraw((s32)(u16)(x + i * 48), (s32)(u16)y, 45, 20, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+        UI_WindowDraw((s32)(u16)(x + i * 48), (s32)(u16)y, 45, 20, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
         color = UI_TEXT_NORMAL;
         if (selected < g_MenuCommandRows[row][0]) {
             color = (i != selected) ? UI_TEXT_DIM : UI_TEXT_NORMAL;

@@ -3,6 +3,7 @@
 #define FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
 #define FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
 #include "scena08_00.h"
+#include "menu/save_data.h"
 
 static void Scene_SpawnTwoPartyActors(void);
 static void Scene_SetUpRei(void);
@@ -38,14 +39,14 @@ MATCH static void Scene_Mode7Run(void) {
             if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = 0;
                 Char_RebuildPartyStats();
-                SND_BGMPause(g_SndBGMId);
+                SND_BGMPause(g_SaveData.snd_bgm_id);
                 SND_XAStartStream(0, 1);
                 g_ScenarioState.sub_step = 13;
             }
             break;
         case 13:
             if (SND_XAIsIdle() != 0) {
-                SND_BGMResume(g_SndBGMId);
+                SND_BGMResume(g_SaveData.snd_bgm_id);
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.sub_step = 14;
@@ -173,13 +174,13 @@ MATCH static void Scene_Mode8Run(void) {
                     g_SpawnedActors[D_801FEA6C].layer          = 0x20;
                     g_ScenarioState.sub_step                   = 12;
                     g_ScenarioState.timer                      = 0x20;
-                    SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], BGM_CUE_LEVEL_DEFAULT, 0x20);
+                    SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4], g_SelectionSequences[g_SaveData.snd_bgm_id * 4], BGM_CUE_LEVEL_DEFAULT, 0x20);
                 }
             }
             break;
         case 12:
             if (g_ScenarioState.timer-- == 0) {
-                SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, 0x20);
+                SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                 g_ScenarioState.sub_step = 13;
                 g_ScriptVars[0]++;
@@ -204,8 +205,8 @@ MATCH static void Scene_Mode8Run(void) {
             if (!(g_SpawnedActors[D_801FEA6C].header.flags & 1)) {
                 g_GameFlags |= 0x20;
                 g_ScriptVars[0] = g_ScriptVars[0] + 1;
-                D_801FEA7C[0]   = g_PartyBattleOrder[0];
-                D_801FEA7C[1]   = g_PartyBattleOrder[1];
+                D_801FEA7C[0]   = g_SaveData.party.order[PARTY_ORDER_BATTLE][0];
+                D_801FEA7C[1]   = g_SaveData.party.order[PARTY_ORDER_BATTLE][1];
                 Game_ScenarioDispatch(0);
                 Scene_SpawnTwoPartyActors();
                 g_ScenarioState.sub_step = 15;
@@ -265,7 +266,7 @@ MATCH static void Scene_Mode8Run(void) {
         case 24:
             if (g_ScriptVars[0] == 0x1A) {
                 Game_ClearScriptActive();
-                SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+                SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 SYS_SetFlag(g_SceneFlags, 0xD);
                 g_ScenarioState.timer    = 0x3C;
                 g_ScenarioState.sub_step = 25;
@@ -292,13 +293,13 @@ MATCH static void Scene_Mode8Run(void) {
                 g_GameFlags &= ~0x20;
                 g_Actors[D_801FEA70].header.flags = 0;
                 Scene_RunScenario(2);
-                g_PartyBattleOrder[0]              = D_801FEA7C[0];
-                g_PartyBattleOrder[1]              = D_801FEA7C[1];
-                g_Game.members[1].pos.x.fixed      = D_801FEA74;
-                g_Game.members[1].pos.y.fixed      = D_801FEA78;
-                COORD_INT(g_Game.members[1].pos.z) = Area_HeightSample(D_801FEA74, D_801FEA78);
-                g_ScenarioState.step               = 0;
-                g_ScenarioState.sub_step           = 0;
+                g_SaveData.party.order[PARTY_ORDER_BATTLE][0] = D_801FEA7C[0];
+                g_SaveData.party.order[PARTY_ORDER_BATTLE][1] = D_801FEA7C[1];
+                g_Game.members[1].pos.x.fixed                 = D_801FEA74;
+                g_Game.members[1].pos.y.fixed                 = D_801FEA78;
+                COORD_INT(g_Game.members[1].pos.z)            = Area_HeightSample(D_801FEA74, D_801FEA78);
+                g_ScenarioState.step                          = 0;
+                g_ScenarioState.sub_step                      = 0;
             }
             break;
     }
@@ -560,7 +561,7 @@ MATCH static void Scene_Mode11Run(void) {
                 break;
             }
             g_AreaDrawFlags = 0;
-            SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, 0x20);
+            SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, 0x20);
             SCENARIO_MESSAGE_WAIT(MSG_SCENA08_009, 7);
             break;
         case 7: {
@@ -572,10 +573,10 @@ MATCH static void Scene_Mode11Run(void) {
             }
             Scene_SetUpRei();
             *state = 6;
-            g_Characters[slots[CHAR_ID_RYU_ADULT]].party_flags |= 0x02;
-            g_Characters[slots[CHAR_ID_REI]].party_flags |= 0x02;
-            g_Characters[slots[CHAR_ID_REI]].hp = 0;
-            g_Characters[slots[CHAR_ID_REI]].status |= 0x6000;
+            g_SaveData.characters[slots[CHAR_ID_RYU_ADULT]].party_flags |= 0x02;
+            g_SaveData.characters[slots[CHAR_ID_REI]].party_flags |= 0x02;
+            g_SaveData.characters[slots[CHAR_ID_REI]].hp = 0;
+            g_SaveData.characters[slots[CHAR_ID_REI]].status |= 0x6000;
             g_ScenarioState.sub_step = 8;
             break;
         }
@@ -645,7 +646,7 @@ MATCH static void Scene_Mode11Run(void) {
             if (g_ScriptVars[0] != 0x3A) {
                 break;
             }
-            SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+            SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             SND_XAStartStream(3, 1);
             g_ScenarioState.sub_step = 17;
             break;
@@ -671,8 +672,8 @@ MATCH static void Scene_Mode11Run(void) {
                 break;
             }
             *state = 6;
-            g_Characters[slots[CHAR_ID_RYU_ADULT]].party_flags |= 0x02;
-            g_Characters[slots[CHAR_ID_REI]].party_flags &= ~0x02;
+            g_SaveData.characters[slots[CHAR_ID_RYU_ADULT]].party_flags |= 0x02;
+            g_SaveData.characters[slots[CHAR_ID_REI]].party_flags &= ~0x02;
             g_ScenarioState.sub_step = 20;
             break;
         }
@@ -706,13 +707,13 @@ MATCH static void Scene_Mode11Run(void) {
 
 /* func_801FDF84 */
 MATCH static void Scene_SetUpRei(void) {
-    g_Characters[CHAR_INDEX_REI].exp += 10000;
+    g_SaveData.characters[CHAR_INDEX_REI].exp += 10000;
     Char_ApplyLevelUps(CHAR_INDEX_REI);
-    g_Characters[CHAR_INDEX_REI].equip.weapon = WEAPON_MOON_SWORD;
-    g_Characters[CHAR_INDEX_REI].equip.shield = ARMOR_STEEL_GAUNTLETS;
-    g_Characters[CHAR_INDEX_REI].equip.helmet = ARMOR_BANDANA;
-    g_Characters[CHAR_INDEX_REI].equip.armor  = ARMOR_LIGHT_CLOTHING;
-    Char_RebuildStats(&g_Characters[CHAR_INDEX_REI]);
+    g_SaveData.characters[CHAR_INDEX_REI].equip.weapon = WEAPON_MOON_SWORD;
+    g_SaveData.characters[CHAR_INDEX_REI].equip.shield = ARMOR_STEEL_GAUNTLETS;
+    g_SaveData.characters[CHAR_INDEX_REI].equip.helmet = ARMOR_BANDANA;
+    g_SaveData.characters[CHAR_INDEX_REI].equip.armor  = ARMOR_LIGHT_CLOTHING;
+    Char_RebuildStats(&g_SaveData.characters[CHAR_INDEX_REI]);
     Char_HPRestore(CHAR_INDEX_REI, 0, 0);
     Char_APRestore(CHAR_INDEX_REI, 0, 0);
 }
@@ -751,7 +752,7 @@ MATCH void Scene_ReplacePassportWithOldPassport(void) {
     s32 index;
     u8* item;
 
-    item  = g_VitalItemIds;
+    item  = g_SaveData.vital_item_ids;
     index = 0;
     do {
         if (*item == 4) {
@@ -859,7 +860,7 @@ MATCH static void Scene_SetPartyWhelp(void) {
 
 /* func_801FE6DC */
 MATCH static void Scene_SetPartyRyuAdult(void) {
-    g_Characters[g_CharSlot[10]].party_flags &= ~PARTY_FLAG_JOINED;
+    g_SaveData.characters[g_CharSlot[10]].party_flags &= ~PARTY_FLAG_JOINED;
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
 }

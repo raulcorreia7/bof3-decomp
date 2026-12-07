@@ -10,7 +10,7 @@ MATCH static void func_801F2CB0(void) {
 
     mode = g_GameArea.cell_type;
     if (mode == 0 || mode == 2) {
-        flags           = g_SceneEventFlags;
+        flags           = g_SaveData.scene_event_flags;
         g_ScriptVars[2] = 0;
         g_ScriptVars[3] = 0;
         SYS_ClearFlag(flags, 0x16);
@@ -192,12 +192,12 @@ MATCH s32 func_801F33A8(s32 x, s32 y) {
     if (i == 4) {
         return 0;
     }
-    SYS_ToggleFlag(g_SceneEventFlags, D_801F3FC7[i * 5]);
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F3FC7[i * 5]);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
     Game_SetScriptActive();
-    next_mode              = D_801F3FC8[i * 5];
-    g_SceneEventState.step = 0;
-    g_SceneEventState.mode = next_mode;
+    next_mode                   = D_801F3FC8[i * 5];
+    g_SaveData.scene_event.step = 0;
+    g_SaveData.scene_event.mode = next_mode;
     return 1;
 }
 
@@ -214,14 +214,14 @@ MATCH void func_801F34A0(void) {
     state_type = state & 3;
     slot       = (state & 0x30) >> 4;
 
-    switch (g_SceneEventStep) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             if (state_type == 0) {
                 if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x16) != 0) {
                     func_801F318C(FACING_RIGHT, 0);
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
-                    g_ScriptVars[3]  = (g_ScriptVars[3] & 0xF0) | 1;
-                    g_SceneEventStep = 1;
+                    g_ScriptVars[3]             = (g_ScriptVars[3] & 0xF0) | 1;
+                    g_SaveData.scene_event.step = 1;
                     break;
                 }
             } else if (state_type == 1) {
@@ -229,11 +229,11 @@ MATCH void func_801F34A0(void) {
                     func_801F318C(FACING_LEFT, 0);
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                     g_ScriptVars[3] &= 0xF0;
-                    g_SceneEventStep = 1;
+                    g_SaveData.scene_event.step = 1;
                     break;
                 }
             }
-            g_SceneEventStep = 10;
+            g_SaveData.scene_event.step = 10;
             break;
 
         case 1:
@@ -248,16 +248,16 @@ MATCH void func_801F34A0(void) {
             if (slot == 0) {
                 if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x16) != 0) {
                     func_801F318C(FACING_UP, 1);
-                    SND_SEPlay((g_SceneEventStep == 1) ? EMI_SE_ID(SND_BANK_AREA, 0x0E) : EMI_SE_ID(SND_BANK_AREA, 1));
-                    g_ScriptVars[3]  = (g_ScriptVars[3] & 0x0F) | 0x10;
-                    g_SceneEventStep = 11;
+                    SND_SEPlay((g_SaveData.scene_event.step == 1) ? EMI_SE_ID(SND_BANK_AREA, 0x0E) : EMI_SE_ID(SND_BANK_AREA, 1));
+                    g_ScriptVars[3]             = (g_ScriptVars[3] & 0x0F) | 0x10;
+                    g_SaveData.scene_event.step = 11;
                 }
             } else if (slot == 1) {
                 if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x16) == 0) {
                     func_801F318C(FACING_DOWN, 1);
-                    SND_SEPlay((g_SceneEventStep == 1) ? EMI_SE_ID(SND_BANK_AREA, 0x0E) : EMI_SE_ID(SND_BANK_AREA, 1));
+                    SND_SEPlay((g_SaveData.scene_event.step == 1) ? EMI_SE_ID(SND_BANK_AREA, 0x0E) : EMI_SE_ID(SND_BANK_AREA, 1));
                     g_ScriptVars[3] &= 0x0F;
-                    g_SceneEventStep = 11;
+                    g_SaveData.scene_event.step = 11;
                 }
             }
             step = &g_SaveData.scene_event.step;
@@ -273,13 +273,13 @@ MATCH void func_801F34A0(void) {
             if (g_PartyActors[1].timer == 0) {
                 func_801F2DF4();
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
-                g_SceneEventStep = 20;
+                g_SaveData.scene_event.step = 20;
             }
             break;
 
         case 20:
-            g_SceneEventMode = SCENE_EVENT_NONE;
-            g_SceneEventStep = 0;
+            g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+            g_SaveData.scene_event.step = 0;
             Game_ClearScriptActive();
             break;
     }

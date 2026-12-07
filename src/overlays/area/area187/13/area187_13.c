@@ -9,7 +9,7 @@
 
 /* func_801F2C90 */
 MATCH static void Area_AdultCampStartEvent1D(void) {
-    g_SceneEventState.mode = 0x1D;
+    g_SaveData.scene_event.mode = 0x1D;
 }
 
 /* Shared code, placed here for link order. */
@@ -18,7 +18,7 @@ MATCH static void Area_AdultCampStartEvent1D(void) {
 MATCH void func_801F2CDC(void) {
     s8* state;
 
-    state = &g_SceneEventState.step;
+    state = &g_SaveData.scene_event.step;
     switch (*state) {
         case 0:
             Game_SetScriptActive();

@@ -1,5 +1,6 @@
 /* The follower climb and its ladder. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* func_801BD7F8 */
 /* Runs the follower's ladder step that header.step selects. */
@@ -60,7 +61,7 @@ MATCH bool func_801BD938(void) {
         return 0;
     }
     index = g_Game.current->character_index;
-    if (g_Characters[index].status & STATUS_CONFUSED) {
+    if (g_SaveData.characters[index].status & STATUS_CONFUSED) {
         return 0;
     }
     g_Game.current->u.field.step.unsigned_value++;

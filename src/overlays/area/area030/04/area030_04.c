@@ -611,10 +611,10 @@ MATCH void Fishing_CastGaugeShowGear(void) {
     s8 elapsed;
 
     if (g_FrameCount & 0x40) {
-        label = g_FishingEquipment.rod_id;
+        label = g_SaveData.fishing_equipment.rod_id;
         UI_TextDraw(138, 200, UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)((label * ACCESSORY_STRIDE) + (u32)g_Accessories));
     } else {
-        label = g_FishingEquipment.lure_id;
+        label = g_SaveData.fishing_equipment.lure_id;
         UI_TextDraw(138, 200, UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)((label * ACCESSORY_STRIDE) + (u32)g_Accessories));
     }
 
@@ -1790,7 +1790,7 @@ MATCH void Fishing_CatchPageNext(void) {
     scan                       = record;
 loop:
     index = scan->bounce.half.key;
-    if (g_FishingBestCatch[index] == 0) {
+    if (g_SaveData.fish_best_catch[index] == 0) {
         next                  = index + 1;
         scan->bounce.half.key = next;
         if (next >= 0x20) {
@@ -1824,9 +1824,9 @@ MATCH void Fishing_CatchPageSlideIn(void) {
     SELF(FishingState)->timer--;
     Fishing_DrawCatchBar(-(SELF(FishingState)->timer * 80), FISHING_CATCH_BAR_Y);
     key = SELF(FishingState)->bounce.half.key;
-    if (g_FishingBestCatch[key] != 0) {
+    if (g_SaveData.fish_best_catch[key] != 0) {
         Fishing_DrawCatchIcon(SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, key);
-        Fishing_DrawCatchRow(SELF(FishingState)->bounce.half.key & BYTE_MASK, g_FishingBestCatch[SELF(FishingState)->bounce.half.key], SELF(FishingState)->timer);
+        Fishing_DrawCatchRow(SELF(FishingState)->bounce.half.key & BYTE_MASK, g_SaveData.fish_best_catch[SELF(FishingState)->bounce.half.key], SELF(FishingState)->timer);
     } else {
         Fishing_DrawCatchIcon(SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, GAME_NONE);
         Fishing_DrawCatchRow(0xFF, 0, SELF(FishingState)->timer);
@@ -1857,7 +1857,7 @@ MATCH void Fishing_CatchPageShow(void) {
 
     Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
     key  = SELF(FishingState)->bounce.half.key;
-    fish = g_FishingBestCatch[key];
+    fish = g_SaveData.fish_best_catch[key];
     if (fish != 0) {
         Fishing_DrawCatchRow(key & BYTE_MASK, fish, 0);
         Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, SELF(FishingState)->bounce.half.key);
@@ -1887,19 +1887,19 @@ MATCH void Fishing_CatchPageIconOut(void) {
 
     SELF(FishingState)->timer++;
     Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
-    if (g_FishingBestCatch[SELF(FishingState)->bounce.half.key] != 0) {
-        Fishing_DrawCatchRow(SELF(FishingState)->bounce.half.key & BYTE_MASK, g_FishingBestCatch[SELF(FishingState)->bounce.half.key], 0);
+    if (g_SaveData.fish_best_catch[SELF(FishingState)->bounce.half.key] != 0) {
+        Fishing_DrawCatchRow(SELF(FishingState)->bounce.half.key & BYTE_MASK, g_SaveData.fish_best_catch[SELF(FishingState)->bounce.half.key], 0);
     } else {
         Fishing_DrawCatchRow(0xFF, 0, 0);
     }
     if (SELF(FishingState)->counter_08 == 0) {
-        if (g_FishingBestCatch[SELF(FishingState)->bounce.half.key] != 0) {
+        if (g_SaveData.fish_best_catch[SELF(FishingState)->bounce.half.key] != 0) {
             Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X - SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP, FISHING_CATCH_ICON_Y, SELF(FishingState)->bounce.half.key);
         } else {
             Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X - SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP, FISHING_CATCH_ICON_Y, GAME_NONE);
         }
     } else {
-        if (g_FishingBestCatch[SELF(FishingState)->bounce.half.key] != 0) {
+        if (g_SaveData.fish_best_catch[SELF(FishingState)->bounce.half.key] != 0) {
             Fishing_DrawCatchIcon(SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, SELF(FishingState)->bounce.half.key);
         } else {
             Fishing_DrawCatchIcon(SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, GAME_NONE);
@@ -1935,7 +1935,7 @@ MATCH void Fishing_CatchPageIconIn(void) {
     SELF(FishingState)->timer--;
     Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
     key   = SELF(FishingState)->bounce.half.key;
-    fish  = g_FishingBestCatch[key];
+    fish  = g_SaveData.fish_best_catch[key];
     index = key & BYTE_MASK;
     if (fish == 0) {
         index = GAME_NONE;
@@ -1945,14 +1945,14 @@ MATCH void Fishing_CatchPageIconIn(void) {
     work = SELF(FishingState);
     if (work->counter_08 == 0) {
         key_a = work->bounce.half.key;
-        if (g_FishingBestCatch[key_a] != 0) {
+        if (g_SaveData.fish_best_catch[key_a] != 0) {
             Fishing_DrawCatchIcon((work->timer * FISHING_CATCH_ICON_STEP) + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, key_a & BYTE_MASK);
         } else {
             Fishing_DrawCatchIcon((work->timer * FISHING_CATCH_ICON_STEP) + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, GAME_NONE);
         }
     } else {
         key_b = work->bounce.half.key;
-        if (g_FishingBestCatch[key_b] != 0) {
+        if (g_SaveData.fish_best_catch[key_b] != 0) {
             Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X - (work->timer * FISHING_CATCH_ICON_STEP), FISHING_CATCH_ICON_Y, key_b & BYTE_MASK);
         } else {
             Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X - (work->timer * FISHING_CATCH_ICON_STEP), FISHING_CATCH_ICON_Y, GAME_NONE);
@@ -1995,9 +1995,9 @@ MATCH void Fishing_CatchPageSlideOut(void) {
 draw:
     SELF(FishingState)->timer++;
     Fishing_DrawCatchBar((-(SELF(FishingState)->timer * TO_COORD(80)) >> 0x10), FISHING_CATCH_BAR_Y);
-    if (g_FishingBestCatch[SELF(FishingState)->bounce.half.key] != 0) {
+    if (g_SaveData.fish_best_catch[SELF(FishingState)->bounce.half.key] != 0) {
         Fishing_DrawCatchIcon(SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, SELF(FishingState)->bounce.half.key & BYTE_MASK);
-        Fishing_DrawCatchRow(SELF(FishingState)->bounce.half.key & BYTE_MASK, g_FishingBestCatch[SELF(FishingState)->bounce.half.key], SELF(FishingState)->timer);
+        Fishing_DrawCatchRow(SELF(FishingState)->bounce.half.key & BYTE_MASK, g_SaveData.fish_best_catch[SELF(FishingState)->bounce.half.key], SELF(FishingState)->timer);
     } else {
         Fishing_DrawCatchIcon(SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, GAME_NONE);
         Fishing_DrawCatchRow(0xFF, 0, SELF(FishingState)->timer);
@@ -2925,7 +2925,7 @@ MATCH static void Fishing_DrawRecordWindow(s16 panel_x, s16 panel_y) {
     /* FAKE: unused frame, 8 bytes. */
     FAKE_STACK_PADS(u8, 8);
 
-    UI_WindowDraw(panel_x & HALF_MASK, panel_y & HALF_MASK, 242, 159, UI_WINDOW_OPEN_ALL, (s32)g_WindowStyle);
+    UI_WindowDraw(panel_x & HALF_MASK, panel_y & HALF_MASK, 242, 159, UI_WINDOW_OPEN_ALL, (s32)g_SaveData.window_style);
     if (SELF(FishingState)->counter_08 != 0) {
         if (SELF(FishingState)->timer == 0) {
             health = SELF(FishingState)->bounce.half.unk_3C;
@@ -3157,7 +3157,7 @@ MATCH void Fishing_DrawTabs(s32 x, s32 y, s32 flags) {
 MATCH static void Fishing_DrawTab(s16 x, s16 y, u8 column_mode) {
     s32 i;
 
-    UI_WindowDraw((x + 2), (y + 2), 40, 16, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw((x + 2), (y + 2), 40, 16, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     Fishing_SetDrawMode(8, GFX_LAYER_UI);
     Fishing_DrawSprite((u8)(column_mode * 4 + 0x1D), GFX_LAYER_UI, x, y);
     Fishing_DrawSprite((u8)(column_mode * 4 + 0x1E), GFX_LAYER_UI, x, y + 16);
@@ -3196,7 +3196,7 @@ MATCH void Fishing_ShopDrawRodList(s16 x, u16 y) {
         if (D_80145E94[0] == 2 && !(((work = SELF(FishingState))->counter_07) & 1) && work->pos_x == row) {
             UI_TextDraw(x + 5, (s16)(y + 25 + row * FISHING_ACCESSORY_ROW_HEIGHT), UI_TEXT_DIM, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*slot_list]);
             UI_TextDraw(x + 5, (s16)(y + 23 + row * FISHING_ACCESSORY_ROW_HEIGHT), UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*slot_list]);
-            qty = g_InventoryCounts[3][slot];
+            qty = g_SaveData.inventory_counts[3][slot];
             if (qty >= 2) {
                 TEXT_Format(buffer, D_801D0C14, qty);
                 UI_TextDrawGlyphString(x + 104, (s16)(y + 29 + row * FISHING_ACCESSORY_ROW_HEIGHT), UI_TEXT_DIM, buffer);
@@ -3204,7 +3204,7 @@ MATCH void Fishing_ShopDrawRodList(s16 x, u16 y) {
             }
         } else {
             UI_TextDraw(x + 5, (s16)(y + 25 + row * FISHING_ACCESSORY_ROW_HEIGHT), UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*slot_list]);
-            qty = g_InventoryCounts[3][slot];
+            qty = g_SaveData.inventory_counts[3][slot];
             if (qty >= 2) {
                 TEXT_Format(buffer, D_801D0C14, qty);
                 UI_TextDrawGlyphString(x + 104, (s16)(y + 29 + row * FISHING_ACCESSORY_ROW_HEIGHT), UI_TEXT_NORMAL, buffer);
@@ -3274,7 +3274,7 @@ MATCH void Fishing_ShopDrawLureList(s16 panel_x, s16 panel_y) {
     u8  max_rows;
     s32 last;
 
-    UI_WindowDraw(panel_x, panel_y + 1, 139, 158, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
+    UI_WindowDraw(panel_x, panel_y + 1, 139, 158, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
     if (SELF(FishingState)->step_index != 0) {
         SELF(FishingState)->step_index--;
         if (SELF(FishingState)->counter_08 != 0) {
@@ -3297,20 +3297,20 @@ MATCH void Fishing_ShopDrawLureList(s16 panel_x, s16 panel_y) {
     row   = 0;
     index = 0;
     do {
-        if (g_Accessories[g_InventoryIds[3][slot]].type == ITEM_TYPE_FISHING_LURE) {
+        if (g_Accessories[g_SaveData.inventory_ids[3][slot]].type == ITEM_TYPE_FISHING_LURE) {
             if (row >= max_rows && index < max_count) {
                 if (*D_80145E94 == 2 && (SELF(FishingState)->counter_07 & 1) && SELF(FishingState)->cursor_10 == index) {
-                    UI_TextDraw(panel_x + 5, panel_y + offset_y + (s16)(index * 13), UI_TEXT_DIM, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_InventoryIds[3][slot]]);
-                    UI_TextDraw(panel_x + 5, panel_y + offset_y + (s16)(index * 13 - 2), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_InventoryIds[3][slot]]);
-                    if (g_InventoryCounts[3][slot] >= 2) {
-                        TEXT_Format(g_UITextFormatBuffer, D_801D0C14, g_InventoryCounts[3][slot]);
+                    UI_TextDraw(panel_x + 5, panel_y + offset_y + (s16)(index * 13), UI_TEXT_DIM, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_SaveData.inventory_ids[3][slot]]);
+                    UI_TextDraw(panel_x + 5, panel_y + offset_y + (s16)(index * 13 - 2), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_SaveData.inventory_ids[3][slot]]);
+                    if (g_SaveData.inventory_counts[3][slot] >= 2) {
+                        TEXT_Format(g_UITextFormatBuffer, D_801D0C14, g_SaveData.inventory_counts[3][slot]);
                         UI_TextDrawGlyphString(panel_x + 104, panel_y + offset_y + (s16)(index * 13 + 4), UI_TEXT_DIM, g_UITextFormatBuffer);
                         UI_TextDrawGlyphString(panel_x + 104, panel_y + offset_y + (s16)(index * 13 + 2), 0, g_UITextFormatBuffer);
                     }
                 } else {
-                    UI_TextDraw(panel_x + 5, panel_y + offset_y + (s16)(index * 13), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_InventoryIds[3][slot]]);
-                    if (g_InventoryCounts[3][slot] >= 2) {
-                        TEXT_Format(g_UITextFormatBuffer, D_801D0C14, g_InventoryCounts[3][slot]);
+                    UI_TextDraw(panel_x + 5, panel_y + offset_y + (s16)(index * 13), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_SaveData.inventory_ids[3][slot]]);
+                    if (g_SaveData.inventory_counts[3][slot] >= 2) {
+                        TEXT_Format(g_UITextFormatBuffer, D_801D0C14, g_SaveData.inventory_counts[3][slot]);
                         UI_TextDrawGlyphString(panel_x + 104, panel_y + offset_y + (s16)(index * 13 + 4), 0, g_UITextFormatBuffer);
                     }
                 }
@@ -3332,7 +3332,7 @@ MATCH void Fishing_ShopDrawLureList(s16 panel_x, s16 panel_y) {
     slot  = 0;
     index = 0;
     do {
-        if (g_Accessories[g_InventoryIds[3][slot]].type == ITEM_TYPE_FISHING_LURE) {
+        if (g_Accessories[g_SaveData.inventory_ids[3][slot]].type == ITEM_TYPE_FISHING_LURE) {
             index++;
         }
         slot++;
@@ -3371,31 +3371,31 @@ MATCH void Fishing_ShopDrawEquipment(s16 x, s16 y) {
     if (SELF(Actor)->option_flags & 0x80) {
         u8* rod;
 
-        rod = &g_FishingEquipment.rod_id;
+        rod = &g_SaveData.fishing_equipment.rod_id;
         Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 28), *rod, 3, 0);
         UI_TextDraw((s16)(x + 28), (s16)(y + 26), UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*rod]);
-        Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 44), g_FishingEquipment.lure_id, 3, 0);
-        UI_TextDraw((s16)(x + 28), (s16)(y + 42), UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
+        Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 44), g_SaveData.fishing_equipment.lure_id, 3, 0);
+        UI_TextDraw((s16)(x + 28), (s16)(y + 42), UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_SaveData.fishing_equipment.lure_id]);
     } else if ((SELF(Actor)->option_flags & 1) == 0) {
         u8* rod;
 
-        rod = &g_FishingEquipment.rod_id;
+        rod = &g_SaveData.fishing_equipment.rod_id;
         Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 28), *rod, 3, 1);
         UI_TextDraw((s16)(x + 28), (s16)(y + 26), UI_TEXT_DIM, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*rod]);
         Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 26), *rod, 3, 0);
         UI_TextDraw((s16)(x + 28), (s16)(y + 24), SELF(Actor)->option_flags, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*rod]);
-        Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 44), g_FishingEquipment.lure_id, 3, 0);
-        UI_TextDraw((s16)(x + 28), (s16)(y + 42), UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
+        Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 44), g_SaveData.fishing_equipment.lure_id, 3, 0);
+        UI_TextDraw((s16)(x + 28), (s16)(y + 42), UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_SaveData.fishing_equipment.lure_id]);
     } else {
         u8* rod;
 
-        rod = &g_FishingEquipment.rod_id;
+        rod = &g_SaveData.fishing_equipment.rod_id;
         Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 28), *rod, 3, 0);
         UI_TextDraw((s16)(x + 28), (s16)(y + 26), UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*rod]);
-        Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 44), g_FishingEquipment.lure_id, 3, 1);
-        UI_TextDraw((s16)(x + 28), (s16)(y + 42), UI_TEXT_DIM, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
-        Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 42), g_FishingEquipment.lure_id, 3, 0);
-        UI_TextDraw((s16)(x + 28), (s16)(y + 40), SELF(Actor)->option_flags & ACTOR_OPT_KEEP_FACING, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
+        Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 44), g_SaveData.fishing_equipment.lure_id, 3, 1);
+        UI_TextDraw((s16)(x + 28), (s16)(y + 42), UI_TEXT_DIM, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_SaveData.fishing_equipment.lure_id]);
+        Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 42), g_SaveData.fishing_equipment.lure_id, 3, 0);
+        UI_TextDraw((s16)(x + 28), (s16)(y + 40), SELF(Actor)->option_flags & ACTOR_OPT_KEEP_FACING, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_SaveData.fishing_equipment.lure_id]);
     }
     UI_TextDraw((s16)(x0 + 51), (s16)(y0 + 71), UI_TEXT_NORMAL, 5U, D_801E21D9);
     guide = SELF(Actor)->script_section;
@@ -3475,7 +3475,7 @@ MATCH static void Fishing_ShopDrawListHeader(s32 x, s16 y) {
     s32 i;
 
     panel_x = x;
-    UI_WindowDraw(panel_x, (y + 2), 139, 20, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw(panel_x, (y + 2), 139, 20, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     Fishing_SetDrawMode(9, GFX_LAYER_UI);
     Fishing_DrawSprite(63, GFX_LAYER_UI, sx, sy);
     Fishing_DrawSprite(64, GFX_LAYER_UI, (sx + 8), sy);
@@ -3507,7 +3507,7 @@ MATCH static void Fishing_DrawWindowBody(u16 x, u16 y, u16 width, u16 height) {
     u8       green;
     u8       blue;
 
-    style          = (s8)g_WindowStyle;
+    style          = (s8)g_SaveData.window_style;
     palette_offset = (style << 6) | 0x20;
     color          = MEM(u16, AREA_PALETTE_ARENA_33A00 + 8u + palette_offset);
     red            = PSX_COLOR_R(color) << 3;
@@ -3573,7 +3573,7 @@ MATCH static void Fishing_DrawWindowOutline(u16 x, u16 y, u16 w, u16 h, u8 shade
     u8       green;
     u8       blue;
 
-    style          = (s8)g_WindowStyle;
+    style          = (s8)g_SaveData.window_style;
     palette_offset = (style << 6) | 0x20;
     color          = MEM(u16, AREA_PALETTE_ARENA_33A00 + 8u + palette_offset);
     red            = PSX_COLOR_R(color) << 3;
@@ -3778,7 +3778,7 @@ MATCH void Fishing_ReadyBegin(void) {
     SELF(Actor)->gravity = 0;
     SELF(Actor)->timer   = 0;
 
-    mode = (g_FishingEquipment.lure_id && g_FishingEquipment.rod_id) ? 0 : 6;
+    mode = (g_SaveData.fishing_equipment.lure_id && g_SaveData.fishing_equipment.rod_id) ? 0 : 6;
     Fishing_BannerRequest(mode);
 
     if (g_Game.current->chr.character_id == CHAR_ID_RYU_YOUNG) {
@@ -3822,7 +3822,7 @@ MATCH void Fishing_ChooseAction(void) {
             break;
         case PADRdown:
             g_SpawnedActors[3].header.mode = 7;
-            if (g_FishingEquipment.lure_id == 0 || g_FishingEquipment.rod_id == 0) {
+            if (g_SaveData.fishing_equipment.lure_id == 0 || g_SaveData.fishing_equipment.rod_id == 0) {
                 g_SpawnedActors[1].header.mode = 4;
                 SELF(FishingState)->mode_index = 9;
                 SELF(FishingState)->sub_index  = 0;
@@ -4478,9 +4478,9 @@ MATCH void Fishing_CatchRecord(void) {
     if (g_SpawnedActors[4].header.mode == 4) {
         fish_type = g_Actors[g_FishingHookedFish].vars[3];
         limit     = g_Actors[g_FishingHookedFish].roll_90;
-        if (g_FishingBestCatch[fish_type] < limit) {
-            g_FishingBestCatch[fish_type] = limit;
-            g_FishingNewRecord            = 1;
+        if (g_SaveData.fish_best_catch[fish_type] < limit) {
+            g_SaveData.fish_best_catch[fish_type] = limit;
+            g_FishingNewRecord                    = 1;
         }
 
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
@@ -4876,10 +4876,10 @@ MATCH void Fishing_RunFailStep(void) {
 MATCH void Fishing_LureConsume(void) {
     u8* flags;
 
-    flags = &g_FishingEquipment.lure_id;
+    flags = &g_SaveData.fishing_equipment.lure_id;
     if (Item_Remove(ITEM_CATEGORY_ACCESSORY, *flags, 1, 0) == 0) {
-        *flags                        = 0;
-        g_FishingEquipment.lure_count = 0;
+        *flags                                  = 0;
+        g_SaveData.fishing_equipment.lure_count = 0;
     }
     Fishing_FailStart();
 }
@@ -5171,10 +5171,10 @@ MATCH void Fishing_MenuEquipList(void) {
 
     if (!(g_SpawnedActors[6].unk_07 & 0x80)) {
         if (!(g_SpawnedActors[6].unk_07 & 0x1)) {
-            value = g_FishingEquipment.rod_id;
+            value = g_SaveData.fishing_equipment.rod_id;
             value = (value != 0) ? value + 4 : 0xFFFF;
         } else {
-            value = g_FishingEquipment.lure_id;
+            value = g_SaveData.fishing_equipment.lure_id;
             value = (value != 0) ? value + 4 : 0xFFFF;
         }
         D_801442AC = value;
@@ -5215,10 +5215,10 @@ MATCH void Fishing_MenuEquipConfirm(void) {
             if (g_Accessories[(u8)item].type == ITEM_TYPE_FISHING_ROD) {
                 saved = item;
                 Item_Remove(ITEM_CATEGORY_ACCESSORY, item, 1, 0);
-                if (g_FishingEquipment.rod_id != 0) {
-                    Item_Add(ITEM_CATEGORY_ACCESSORY, g_FishingEquipment.rod_id, 1, 0);
+                if (g_SaveData.fishing_equipment.rod_id != 0) {
+                    Item_Add(ITEM_CATEGORY_ACCESSORY, g_SaveData.fishing_equipment.rod_id, 1, 0);
                 }
-                g_FishingEquipment.rod_id = saved;
+                g_SaveData.fishing_equipment.rod_id = saved;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             g_SpawnedActors[6].unk_07 &= ~2;
@@ -5251,14 +5251,14 @@ MATCH void Fishing_MenuEquipConfirm(void) {
         if (*pad_state & g_InputMasks[FISHING_INPUT_CAST]) {
             item = FISHING_ACCESSORY_SLOT(COORD_INT(g_SpawnedActors[6].pos.y));
             if (g_Accessories[(u8)item].type == ITEM_TYPE_FISHING_LURE) {
-                if (g_FishingEquipment.lure_id != (u8)item) {
+                if (g_SaveData.fishing_equipment.lure_id != (u8)item) {
                     saved = item;
                     Item_Remove(ITEM_CATEGORY_ACCESSORY, item, 1, 0);
-                    if (g_FishingEquipment.lure_id != 0) {
-                        Item_Add(ITEM_CATEGORY_ACCESSORY, g_FishingEquipment.lure_id, 1, 0);
+                    if (g_SaveData.fishing_equipment.lure_id != 0) {
+                        Item_Add(ITEM_CATEGORY_ACCESSORY, g_SaveData.fishing_equipment.lure_id, 1, 0);
                     }
-                    g_FishingEquipment.lure_id    = saved;
-                    g_FishingEquipment.lure_count = 1;
+                    g_SaveData.fishing_equipment.lure_id    = saved;
+                    g_SaveData.fishing_equipment.lure_count = 1;
                     for (i = 0, count = 0; i < FISHING_ACCESSORY_SLOT_COUNT; i++) {
                         if (g_Accessories[FISHING_ACCESSORY_SLOT(i)].type == ITEM_TYPE_FISHING_LURE) {
                             count++;
@@ -5615,11 +5615,11 @@ MATCH void Fishing_FailStart(void) {
  * (20-byte and 10-byte strides) when their selector bytes are set. */
 /* func_801DDE2C */
 MATCH static void Fishing_SelectGear(void) {
-    if (g_FishingEquipment.lure_id != 0) {
-        g_FishingLureRow = (FishingTarget*)(D_801E2720 + g_FishingEquipment.lure_id * sizeof(FishingTarget));
+    if (g_SaveData.fishing_equipment.lure_id != 0) {
+        g_FishingLureRow = (FishingTarget*)(D_801E2720 + g_SaveData.fishing_equipment.lure_id * sizeof(FishingTarget));
     }
-    if (g_FishingEquipment.rod_id != 0) {
-        g_FishingRodRow = (FishingRod*)(D_801E2748 + g_FishingEquipment.rod_id * sizeof(FishingRod));
+    if (g_SaveData.fishing_equipment.rod_id != 0) {
+        g_FishingRodRow = (FishingRod*)(D_801E2748 + g_SaveData.fishing_equipment.rod_id * sizeof(FishingRod));
     }
 }
 
@@ -6943,8 +6943,8 @@ MATCH static s32 Fishing_TotalScore(void) {
 
     total = 0;
     for (i = 0; i < FISHING_RECORD_COUNT; i++) {
-        if (g_FishingBestCatch[i] != 0) {
-            total += Fishing_CatchScore(i, g_FishingBestCatch[i]);
+        if (g_SaveData.fish_best_catch[i] != 0) {
+            total += Fishing_CatchScore(i, g_SaveData.fish_best_catch[i]);
         }
     }
     return total & HALF_MASK;
@@ -7193,7 +7193,7 @@ MATCH static void Fishing_DrawPromptBox(s32 x, s32 y) {
 
     sy = y;
     sx = x;
-    UI_WindowDraw(sx, y + 1, 100, 56, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
+    UI_WindowDraw(sx, y + 1, 100, 56, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
     Fishing_SetDrawMode(9, GFX_LAYER_UI);
     Fishing_DrawSprite(37, GFX_LAYER_UI, sx, sy);
     for (i = 0; i < 8; i++) {
@@ -7222,7 +7222,7 @@ MATCH static void Fishing_DrawCautionBox(s32 x, s32 y) {
     s32 i;
 
     panel_x = x;
-    UI_WindowDraw(panel_x, ((y + 1)), 179, 66, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
+    UI_WindowDraw(panel_x, ((y + 1)), 179, 66, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
     Fishing_SetDrawMode(9, GFX_LAYER_UI);
     Fishing_DrawSprite(37, GFX_LAYER_UI, sx, sy);
     for (i = 0; i < 15; i++) {
@@ -7253,7 +7253,7 @@ MATCH static bool Fishing_FishStacksFull(void) {
     count = 0;
     while (fish <= ITEM_MACKEREL) {
         for (i = 0; i < INV_SLOTS_PER_CATEGORY; i++) {
-            if (g_InventoryIds[ITEM_CATEGORY_ITEM][i] == fish && g_InventoryCounts[ITEM_CATEGORY_ITEM][i] == ITEM_STACK_MAX) {
+            if (g_SaveData.inventory_ids[ITEM_CATEGORY_ITEM][i] == fish && g_SaveData.inventory_counts[ITEM_CATEGORY_ITEM][i] == ITEM_STACK_MAX) {
                 count++;
             }
         }

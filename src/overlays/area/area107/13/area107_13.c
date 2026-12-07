@@ -1,5 +1,6 @@
 /* area107: one source file; the bytes show no boundary inside this image. */
 #include "area107_13.h"
+#include "menu/save_data.h"
 
 /* area107's code in link order: one translation unit for the whole .text run. */
 /* func_801F2C04 */
@@ -18,7 +19,7 @@ MATCH static void Area_WaitForBattle(void) {
 /* func_801F2C74 */
 MATCH static void Area_CheckBattleCount(void) {
     if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
-        if (g_BattleCount % 5 != 0) {
+        if (g_SaveData.battle_count % 5 != 0) {
             SELF(Actor)->header.mode = 0;
         } else {
             Game_SetScriptActive();
@@ -31,7 +32,7 @@ MATCH static void Area_CheckBattleCount(void) {
 MATCH static void Area_WaitInputToggleTide(void) {
     if (g_PadStates[0].held != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
-        SYS_ToggleFlag(g_SceneEventFlags, 79);
+        SYS_ToggleFlag(g_SaveData.scene_event_flags, 79);
         SELF(Actor)->timer       = 0x3C;
         SELF(Actor)->header.mode = 3;
     }

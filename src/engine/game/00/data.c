@@ -1,4 +1,5 @@
 #include "game_00.h"
+#include "menu/save_data.h"
 
 /* Game front-end data, 0x801C7AC0..0x801CD958, in retail order. */
 
@@ -587,9 +588,9 @@ AreaActionCallback g_AreaActions[11] = {(AreaActionCallback)AreaAction_UpdateSte
 
 u8 g_FindZenny[4] = {0x00, 0x00, 0x01, 0x0A};
 
-u8* g_ItemCategoryIds[5] = {g_InventoryIds[0], g_InventoryIds[1], g_InventoryIds[2], g_InventoryIds[3], g_VitalItemIds};
+u8* g_ItemCategoryIds[5] = {g_SaveData.inventory_ids[0], g_SaveData.inventory_ids[1], g_SaveData.inventory_ids[2], g_SaveData.inventory_ids[3], g_SaveData.vital_item_ids};
 
-u8* g_ItemCategoryCounts[5] = {g_InventoryCounts[0], g_InventoryCounts[1], g_InventoryCounts[2], g_InventoryCounts[3], (u8*)0};
+u8* g_ItemCategoryCounts[5] = {g_SaveData.inventory_counts[0], g_SaveData.inventory_counts[1], g_SaveData.inventory_counts[2], g_SaveData.inventory_counts[3], (u8*)0};
 
 Item g_Items[ITEM_COUNT] = {
     ITEM("Nothing", 0, ITEM_TYPE_ITEM, 0x4000, 0),

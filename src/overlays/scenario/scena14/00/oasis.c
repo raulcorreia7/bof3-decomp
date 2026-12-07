@@ -1,5 +1,6 @@
 /* scena14: oasis. */
 #include "scena14_00.h"
+#include "menu/save_data.h"
 
 /* func_801F88DC */
 MATCH void Scene_OasisRun(void) {
@@ -80,7 +81,7 @@ MATCH void Scene_OasisRun(void) {
             if (*mode == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            g_Characters[g_CharSlot[CHAR_ID_NINA_ADULT]].fatigue = 0;
+            g_SaveData.characters[g_CharSlot[CHAR_ID_NINA_ADULT]].fatigue = 0;
             Char_RebuildPartyStats();
             SYS_ThreadWait(1);
             *mode                    = 6;

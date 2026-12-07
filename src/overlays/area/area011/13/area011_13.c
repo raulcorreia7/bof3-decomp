@@ -1,5 +1,6 @@
 /* area011: one source file; the bytes show no boundary inside this image. */
 #include "area011_13.h"
+#include "menu/save_data.h"
 
 /* func_801F2C04 */
 MATCH static void Area_StepCameraDistance(void) {
@@ -17,7 +18,7 @@ MATCH void func_801F2C44(void) {
     s32 result;
 
     SELF_SET(g_Game.members);
-    index     = g_PartyFieldOrder[2];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][2];
     y         = g_Game.members[0].screen_y.signed_value;
     x         = g_Game.members[0].screen_x.signed_value;
     selection = D_801F2D78[index];
@@ -30,10 +31,10 @@ MATCH void func_801F2C44(void) {
 MATCH void func_801F2CC4(void) {
     u32* p;
 
-    if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 19) == 0) {
+    if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 19) == 0) {
         return;
     }
-    if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 20) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 20) != 0) {
         return;
     }
     p = (u32*)(MAP_BUNDLE_BASE + (AREA_MAP_BUNDLE->record_list_offset << 2));

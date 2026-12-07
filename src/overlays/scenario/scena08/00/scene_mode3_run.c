@@ -1,4 +1,5 @@
 #include "scena08_00.h"
+#include "menu/save_data.h"
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801FB270 */
@@ -50,7 +51,7 @@ MATCH static void Scene_Mode3Run(void) {
             }
             g_ScenarioState.timer    = 0x20;
             g_ScenarioState.sub_step = 4;
-            SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], ((u8*)g_SelectionSequences)[g_SndBGMId * 4], BGM_CUE_LEVEL_DEFAULT, 0x20);
+            SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4], ((u8*)g_SelectionSequences)[g_SaveData.snd_bgm_id * 4], BGM_CUE_LEVEL_DEFAULT, 0x20);
             break;
         case 4:
             if (g_ScenarioState.timer-- != 0) {
@@ -58,7 +59,7 @@ MATCH static void Scene_Mode3Run(void) {
             }
             g_ScriptVars[0]++;
             Game_BattleStartEncounter(0x1C8000, 0x418000, 0x20);
-            SND_SeqStop(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4]);
+            SND_SeqStop(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4], g_SelectionSequences[g_SaveData.snd_bgm_id * 4]);
             g_ScenarioState.sub_step = 5;
             break;
         case 5:

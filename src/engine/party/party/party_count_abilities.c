@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 /* Selects one ability panel by type (or the shared default table), then counts its nonzero entries. */
 MATCH u8 Party_CountAbilities(u8 character_index, u8 ability_type, u8 mode) {
@@ -9,7 +10,7 @@ MATCH u8 Party_CountAbilities(u8 character_index, u8 ability_type, u8 mode) {
     u8         i;
 
     if (mode == 0) {
-        record = &g_Characters[character_index];
+        record = &g_SaveData.characters[character_index];
     } else {
         record = &g_Game.members[character_index].chr;
     }

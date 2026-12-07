@@ -1,5 +1,6 @@
 /* area043: one source file; the bytes show no boundary inside this image. */
 #include "area043_13.h"
+#include "menu/save_data.h"
 
 /* func_801F2C04 */
 MATCH static void Area_UpdateActorStep(void) {
@@ -94,7 +95,7 @@ MATCH static void func_801F2FBC(void) {
 }
 
 MATCH void func_801F3070(void) {
-    SYS_SetFlag(g_SceneEventFlags, 127U);
+    SYS_SetFlag(g_SaveData.scene_event_flags, 127U);
     Area_CellSetPalette(68, 11);
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
 }

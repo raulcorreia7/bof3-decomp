@@ -25,7 +25,7 @@ MATCH static void func_801C1E88(s32 key, s32* counter) {
             next  = outer + 1;
             inner = 0;
             do {
-                if ((((u8*)g_FairyJobs)[inner] != 0) && (((u8*)g_FairyJobs)[inner + 1] == next)) {
+                if ((((u8*)g_SaveData.fairy_jobs)[inner] != 0) && (((u8*)g_SaveData.fairy_jobs)[inner + 1] == next)) {
                     total += 1;
                 }
                 inner += FAIRY_JOB_STRIDE;
@@ -57,7 +57,7 @@ MATCH static void func_801C1F4C(s32 key) {
             next  = outer + 1;
             inner = 0;
             do {
-                if ((((u8*)g_FairyJobs)[inner] != 0) && (((u8*)g_FairyJobs)[inner + 1] == next)) {
+                if ((((u8*)g_SaveData.fairy_jobs)[inner] != 0) && (((u8*)g_SaveData.fairy_jobs)[inner + 1] == next)) {
                     total += 1;
                 }
                 inner += FAIRY_JOB_STRIDE;
@@ -103,12 +103,12 @@ MATCH void func_801C2018(void) {
             counter_word   = gate_byte_ptr - 0x1B;
         loop_7:
             /* Retail passes the full s32 selector despite the helpers' u8 prototypes. */
-            if (((s32 (*)(void*, s32))SYS_TestFlag)(&g_SceneEventFlags, bit_index) == 0) {
+            if (((s32 (*)(void*, s32))SYS_TestFlag)(&g_SaveData.scene_event_flags, bit_index) == 0) {
                 type_10_count         = 0;
                 selected_record_count = 0;
                 for (record_byte_offset = 0; record_byte_offset < FAIRY_JOB_COUNT * FAIRY_JOB_STRIDE; record_byte_offset += FAIRY_JOB_STRIDE) {
-                    if (((u8*)g_FairyJobs)[record_byte_offset] != 0) {
-                        record_type = ((u8*)g_FairyJobs)[record_byte_offset + 1];
+                    if (((u8*)g_SaveData.fairy_jobs)[record_byte_offset] != 0) {
+                        record_type = ((u8*)g_SaveData.fairy_jobs)[record_byte_offset + 1];
                         if (record_type == record_type_10) {
                             type_10_count += 1;
                         } else if (record_type == record_type_11) {
@@ -149,8 +149,8 @@ MATCH void func_801C2018(void) {
             func_801C1F4C(0xB);
         }
     }
-    if ((SYS_TestFlag(g_SceneEventFlags, 245U) == 0) && (D_801455C4 >= 4U)) {
-        SYS_SetFlag(g_SceneEventFlags, 245U);
+    if ((SYS_TestFlag(g_SaveData.scene_event_flags, 245U) == 0) && (D_801455C4 >= 4U)) {
+        SYS_SetFlag(g_SaveData.scene_event_flags, 245U);
     }
 }
 

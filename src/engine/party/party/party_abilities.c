@@ -1,12 +1,13 @@
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 MATCH u8* Party_GetAbilities(u32 formation_index, u32 ability_type, u32 mode) {
     Character* record;
     u32        slot;
 
     if ((mode & BYTE_MASK) == 0) {
-        slot   = g_CharSlot[g_PartyFieldOrder[formation_index & BYTE_MASK]];
-        record = &g_Characters[slot];
+        slot   = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][formation_index & BYTE_MASK]];
+        record = &g_SaveData.characters[slot];
     } else {
         record = &g_Game.members[formation_index & BYTE_MASK].chr;
     }

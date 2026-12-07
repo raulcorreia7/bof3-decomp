@@ -1,5 +1,6 @@
 /* The battle result: the end overlay load and the reload of party sprites, audio and text. */
 #include "battle_03.h"
+#include "menu/save_data.h"
 
 /* func_801D6774 */
 MATCH void Battle_UpdateResult(void) {
@@ -218,7 +219,7 @@ MATCH void Battle_ReloadPartySprites(void) {
             Script_Stage(work->unk_4B, (u16)(half - 2u), MEM_PTR(u8, BATTLE_SCRIPT_TABLE), 0x1800);
         }
     }
-    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
+    EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
     {
         volatile u8* state = &g_Battle.phase.sub_step;
 
@@ -275,7 +276,7 @@ MATCH void Battle_ReloadMusicBank(void) {
         g_Battle.end_hook();
         if ((g_Battle.outcome.options & BATTLE_OPT_KEEP_BGM) == 0u) {
             SND_SeqStopAll();
-            action = g_SndBGMId;
+            action = g_SaveData.snd_bgm_id;
             if (action != 0xFFu) {
                 unk_02           = g_BGMTracks[action].sep_slot;
                 state            = g_EmiStreamFlags;
@@ -320,16 +321,16 @@ MATCH void Battle_WriteBackParty(void) {
             index = i & BYTE_MASK;
             off   = index * BATTLE_PARTY_STRIDE;
             if ((g_Game.members[index].chr.status & STATUS_KO) != 0u) {
-                rec                         = g_Game.members[index].character_index;
-                value                       = g_Characters[rec].fatigue;
-                g_Characters[rec].hp        = 1;
-                g_Characters[rec].willpower = 1;
+                rec                                  = g_Game.members[index].character_index;
+                value                                = g_SaveData.characters[rec].fatigue;
+                g_SaveData.characters[rec].hp        = 1;
+                g_SaveData.characters[rec].willpower = 1;
                 if (value < 5u) {
-                    g_Characters[rec].fatigue = value + 1;
+                    g_SaveData.characters[rec].fatigue = value + 1;
                 }
-                g_Characters[rec].status &= ~STATUS_KO;
-                g_Characters[rec].party_flags &= 0xFBu;
-                Char_RebuildStats(&g_Characters[rec]);
+                g_SaveData.characters[rec].status &= ~STATUS_KO;
+                g_SaveData.characters[rec].party_flags &= 0xFBu;
+                Char_RebuildStats(&g_SaveData.characters[rec]);
             }
             i += 1;
         } while ((u32)(i & BYTE_MASK) < g_Battle.party_count);

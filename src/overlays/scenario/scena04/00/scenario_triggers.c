@@ -1,5 +1,6 @@
 /* scena04: scenario triggers. */
 #include "scena04_00.h"
+#include "menu/save_data.h"
 
 static s32  Scene_ShowMessage(s32 message_index);
 static void func_801F9CFC(void);
@@ -33,7 +34,7 @@ MATCH void Scene_Mode2Run(void) {
             if (g_ScriptVars[0] != 0xC) {
                 break;
             }
-            SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+            SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             g_ScenarioState.sub_step = 2;
             break;
@@ -332,13 +333,13 @@ MATCH static void Scene_Mode2Begin(void) {
 /* func_801FA0B4 */
 MATCH static void Party_ResetToRyuNinaYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
-    g_PartyFieldOrder     = GAME_NONE;
-    D_80144F5B            = 255;
-    D_80144F5C            = 255;
-    g_PartyBattleOrder[0] = GAME_NONE;
-    D_80144F5E            = 255;
-    D_80144F5F            = 255;
-    g_Game.party_size     = 0;
+    g_SaveData.party.order[PARTY_ORDER_FIELD][0]  = GAME_NONE;
+    D_80144F5B                                    = 255;
+    D_80144F5C                                    = 255;
+    g_SaveData.party.order[PARTY_ORDER_BATTLE][0] = GAME_NONE;
+    D_80144F5E                                    = 255;
+    D_80144F5F                                    = 255;
+    g_Game.party_size                             = 0;
     Party_MemberJoin(CHAR_ID_RYU_YOUNG);
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);
 }

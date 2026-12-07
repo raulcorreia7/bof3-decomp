@@ -1,5 +1,6 @@
 /* area140: one source file; the bytes show no boundary inside this image. */
 #include "area140_13.h"
+#include "menu/save_data.h"
 
 static u8 Area_BlockRoomCellHook(s32 x, s32 y);
 
@@ -22,7 +23,7 @@ MATCH static void Area_BlockRoomGateStart(void) {
     COORD_INT(SELF(Actor)->pos.z) = -1472;
     SELF(Actor)->screen_y         = 0;
     SELF(Actor)->header.step++;
-    if (!SYS_TestFlag(g_SceneEventFlags, 84)) {
+    if (!SYS_TestFlag(g_SaveData.scene_event_flags, 84)) {
         SELF(Actor)->header.step = 5;
     } else {
         work = SELF(Actor);
@@ -101,7 +102,7 @@ MATCH static void Area_BlockRoomGateClose(void) {
 
 /* func_801F2FEC */
 MATCH static void Area_BlockRoomGateWaitFlag(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, 84) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 84) != 0) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
         }
@@ -171,7 +172,7 @@ MATCH static void Area_BlockRoomLiftWaitFlag(void) {
     u8 direction;
 
     direction = SELF(Actor)->direction;
-    if (direction != SYS_TestFlag(g_SceneEventFlags, (s32)SELF(Actor)->param.scene_event_flag) &&
+    if (direction != SYS_TestFlag(g_SaveData.scene_event_flags, (s32)SELF(Actor)->param.scene_event_flag) &&
         (s8)Area_BlockRoomMemberNear(SELF(Actor)->pos.x.fixed | COORD_HALF, SELF(Actor)->pos.y.fixed | COORD_HALF) < 0) {
         Area_CellSetPalette((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), (s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
         SELF(Actor)->header.step += 1;
@@ -249,7 +250,7 @@ MATCH static void Area_BlockRoomLiftWaitFlagBack(void) {
     u8 direction;
 
     direction = SELF(Actor)->direction;
-    if (SYS_TestFlag(g_SceneEventFlags, (s32)SELF(Actor)->param.scene_event_flag) == 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, (s32)SELF(Actor)->param.scene_event_flag) == 0) {
         if ((direction ^ 0x1) != 0) {
             goto replay; /* FAKE: both flag branches enter the same block; an if/else duplicate changes the frame */
         }
@@ -351,7 +352,7 @@ MATCH static void func_801F3D4C(void) {
 MATCH static void func_801F3DAC(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if (g_Game.members[0].chr.character_id == CHAR_ID_MOMO || g_Game.members[0].chr.character_id == CHAR_ID_PECO || g_Game.members[0].chr.character_id == CHAR_ID_RYU_ADULT) {
-        SYS_SetFlag(g_SceneEventFlags, 84);
+        SYS_SetFlag(g_SaveData.scene_event_flags, 84);
         Area_CellSetPalette(2, 7);
         SELF(Actor)->header.flags = 0;
     }
@@ -364,7 +365,7 @@ MATCH static void func_801F3E30(void) {
     u16 y;
     s32 index;
 
-    if (SYS_TestFlag(g_SceneEventFlags, 0x66) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x66) != 0) {
         SELF(Actor)->direction = g_Game.members[0].facing;
         shift_x                = D_80181B00[SELF(Actor)->direction][0];
         shift_y                = D_80181B00[SELF(Actor)->direction][1];
@@ -410,7 +411,7 @@ MATCH void func_801F40C0(void) {
     u16  low_buttons;
     u8   button_index;
 
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             active = 1;
             Game_ClearScriptActive();
@@ -418,14 +419,14 @@ MATCH void func_801F40C0(void) {
             flags                    = g_GameFlags;
             g_Game.members[0].unk_48 = active;
             g_GameFlags              = flags | 0x1270;
-            SYS_SetFlag(g_SceneEventFlags, 102);
-            g_SceneEventState.step = active;
+            SYS_SetFlag(g_SaveData.scene_event_flags, 102);
+            g_SaveData.scene_event.step = active;
             break;
         case 1:
             if (g_AreaCameraOffsetZ != 1664) {
                 g_AreaCameraOffsetZ += 64;
             } else {
-                g_SceneEventState.step = 2;
+                g_SaveData.scene_event.step = 2;
             }
             g_AreaCameraRefreshCount = 2;
             break;
@@ -442,14 +443,14 @@ MATCH void func_801F40C0(void) {
             }
             break;
         case 5:
-            g_ScriptVars[3]        = 1;
-            g_SceneEventState.step = 6;
+            g_ScriptVars[3]             = 1;
+            g_SaveData.scene_event.step = 6;
             break;
         case 6:
             if (g_AreaCameraOffsetZ != 0) {
                 g_AreaCameraOffsetZ -= 64;
             } else {
-                g_SceneEventState.step = 7;
+                g_SaveData.scene_event.step = 7;
             }
             Game_SetScriptActive();
             g_AreaCameraRefreshCount = 2;
@@ -459,20 +460,20 @@ MATCH void func_801F40C0(void) {
             flags                    = g_GameFlags;
             g_Game.members[0].unk_48 = 0;
             g_GameFlags              = flags & 0xED8F;
-            SYS_ClearFlag(g_SceneEventFlags, 102);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 102);
             Area_EncounterRollThreshold(0);
-            g_SceneEventState.mode = SCENE_EVENT_NONE;
-            g_SceneEventState.step = 0;
+            g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+            g_SaveData.scene_event.step = 0;
             break;
         case 10:
             MESSAGE_START_WAIT(MSG_AREA140_BLOCK_WARNING);
-            g_SceneEventState.step = 11;
+            g_SaveData.scene_event.step = 11;
             break;
         case 11:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
     }
@@ -480,13 +481,13 @@ MATCH void func_801F40C0(void) {
 
 /* func_801F42F4 */
 MATCH s32 Area_BlockRoomStepHook(s32 entry_x, s32 entry_y) {
-    if (g_GameArea.cell_type == 0 && SYS_TestFlag(g_SceneEventFlags, 102)) {
+    if (g_GameArea.cell_type == 0 && SYS_TestFlag(g_SaveData.scene_event_flags, 102)) {
         if (entry_x != TO_COORD(85) + COORD_HALF) {
             return 0;
         }
         if (FIX_INT(entry_y) >= 10 && FIX_INT(entry_y) <= 11) {
             Game_SetScriptActive();
-            g_SceneEventState.step = 5;
+            g_SaveData.scene_event.step = 5;
         }
     }
     return 0;
@@ -510,7 +511,7 @@ MATCH static u8 Area_BlockRoomCellHook(s32 x, s32 y) {
     if (i == AREA140_TRIGGER_COUNT) {
         return 0;
     }
-    if (SYS_TestFlag(g_SceneEventFlags, D_801F4A84[i].flag) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F4A84[i].flag) != 0) {
         return 0;
     }
     if (D_801F4A84[i].type != 0) {
@@ -519,13 +520,13 @@ MATCH static u8 Area_BlockRoomCellHook(s32 x, s32 y) {
             ahead_y = g_Game.members[j].pos.y.fixed + g_Game.members[j].vars[1] * g_Game.members[j].arg.count;
             if ((u16)(FIX_INT(ahead_y) - D_801F4AB4[D_801F4A84[i].type].y) < 2 && (u16)(FIX_INT(ahead_x) - D_801F4AB4[D_801F4A84[i].type].x) < 2) {
                 Game_SetScriptActive();
-                g_SceneEventMode = 0x29;
-                g_SceneEventStep = 0xA;
+                g_SaveData.scene_event.mode = 0x29;
+                g_SaveData.scene_event.step = 0xA;
                 return 0;
             }
         }
     }
-    SYS_SetFlag(g_SceneEventFlags, D_801F4A84[i].flag);
+    SYS_SetFlag(g_SaveData.scene_event_flags, D_801F4A84[i].flag);
     Area_CellSetPalette(D_801F4A84[i].x, D_801F4A84[i].y);
     if (D_801F4A84[i].spawn != 0) {
         actor_slot = Actor_FindFreeSpawned();
@@ -543,7 +544,7 @@ MATCH static u8 Area_BlockRoomCellHook(s32 x, s32 y) {
 
 MATCH void func_801F4674(void) {
     Game_SetScriptActive();
-    g_SceneEventState.step = 5;
+    g_SaveData.scene_event.step = 5;
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
@@ -577,7 +578,7 @@ MATCH static void Area_BlockRoomCountdownEnd(void) {
     u8* work;
 
     work = SELF(u8);
-    SYS_ClearFlag(g_SceneEventFlags, work[0xB]);
+    SYS_ClearFlag(g_SaveData.scene_event_flags, work[0xB]);
     work = SELF(u8);
     Area_CellSetPalette(FIELD(s16, work, 0x36), FIELD(s16, work, 0x3A));
     Actor_Clear();

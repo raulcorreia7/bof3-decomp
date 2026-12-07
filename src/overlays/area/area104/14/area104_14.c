@@ -1,5 +1,6 @@
 /* area104: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area104_14.h"
+#include "menu/save_data.h"
 
 /* The sine wave that ripples through the map's cell heights around the target cell. */
 MATCH void func_801F2C14(void) {
@@ -51,14 +52,14 @@ MATCH void func_801F2C14(void) {
 
 /* func_801F2E8C */
 MATCH void Area_TidalCavesInit(void) {
-    g_SceneEventState.mode = 0x28;
+    g_SaveData.scene_event.mode = 0x28;
     g_GameFlags |= (GAME_FLAG_MENU_LOCK | GAME_FLAG_SCRIPT_ACTIVE);
     if (!Item_VitalHas(VITAL_ITEM_SEA_CHARTS)) {
-        g_SceneEventState.step = 0;
+        g_SaveData.scene_event.step = 0;
         g_AreaSceneMode++;
     } else {
         Area_BuildMinimap();
-        g_SceneEventState.step = 2;
+        g_SaveData.scene_event.step = 2;
     }
 }
 

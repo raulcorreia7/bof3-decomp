@@ -1,5 +1,6 @@
 /* scena02: one object of the overlay link; its role is not known yet. */
 #include "scena02_00.h"
+#include "menu/save_data.h"
 
 /* func_801FB0F0 */
 MATCH static void Scene_CedarWoodsBunyanPart1Run(void) {
@@ -88,7 +89,7 @@ MATCH static void Scene_CedarWoodsBunyanPart3Run(void) {
                 break;
             }
             g_ScriptVars[0] = 1;
-            switch (g_PartyFieldOrder[0]) {
+            switch (g_SaveData.party.order[PARTY_ORDER_FIELD][0]) {
                 case CHAR_ID_RYU_YOUNG:
                     Scene_SetupParty(0xC);
                     break;

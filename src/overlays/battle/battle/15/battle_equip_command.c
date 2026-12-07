@@ -1,5 +1,6 @@
 /* The equip command: choosing the slot and the item, the preview and the menu panels. */
 #include "battle_15.h"
+#include "menu/save_data.h"
 
 static void Battle_InitEquipUsePanel(void);
 static void Battle_InitEquipChangePanel(void);
@@ -518,7 +519,7 @@ MATCH static void Battle_ApplyEquipment(void) {
     u32 member_offset;
     u32 party_slot;
 
-    record   = (u8*)&g_Characters[g_CharSlot[g_PartyBattleOrder[g_UIPanelTasks[18].v.selection.member]]];
+    record   = (u8*)&g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][g_UIPanelTasks[18].v.selection.member]]];
     slots[0] = record + 0xE;
     slots[1] = record + 0xF;
     slots[2] = record + 0x10;
@@ -547,7 +548,7 @@ MATCH static void Battle_ApplyEquipment(void) {
                 member_offset <<= 6;
                 record                                     = (u8*)g_Game.members[0].chr.name + member_offset;
                 character_index                            = g_Game.members[0].chr.name[member_offset + 0xC8];
-                cell                                       = (u8*)&g_Characters[character_index];
+                cell                                       = (u8*)&g_SaveData.characters[character_index];
                 ((Character*)record)->equip.weapon         = ((Character*)cell)->equip.weapon;
                 ((Character*)record)->equip.shield         = ((Character*)cell)->equip.shield;
                 ((Character*)record)->equip.helmet         = ((Character*)cell)->equip.helmet;
@@ -592,7 +593,7 @@ MATCH static void Battle_PreviewEquipment(void) {
     u32 select_bit;
 
     save_buffer = g_UIPanelTasks[17].flags;
-    select_bit  = g_CharSlot[g_PartyBattleOrder[g_UIPanelTasks[18].v.selection.member]];
+    select_bit  = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][g_UIPanelTasks[18].v.selection.member]];
     if (((Item_GetEquipability(g_UIPanelTasks[17].v.equip.category, save_buffer) & BYTE_MASK) >> select_bit) & 0x1) {
         g_UIPanelTasks[18].flags = 0;
         bit_index                = select_bit & BYTE_MASK;
@@ -601,12 +602,12 @@ MATCH static void Battle_PreviewEquipment(void) {
         bit_index                = select_bit & BYTE_MASK;
     }
     record                               = bit_index;
-    s_BattleEquipment[0]                 = g_Characters[record].equip.weapon;
-    s_BattleEquipment[1]                 = g_Characters[record].equip.shield;
-    s_BattleEquipment[2]                 = g_Characters[record].equip.helmet;
-    s_BattleEquipment[3]                 = g_Characters[record].equip.armor;
-    s_BattleEquipment[4]                 = g_Characters[record].equip.accessories[0];
-    s_BattleEquipment[5]                 = g_Characters[record].equip.accessories[1];
+    s_BattleEquipment[0]                 = g_SaveData.characters[record].equip.weapon;
+    s_BattleEquipment[1]                 = g_SaveData.characters[record].equip.shield;
+    s_BattleEquipment[2]                 = g_SaveData.characters[record].equip.helmet;
+    s_BattleEquipment[3]                 = g_SaveData.characters[record].equip.armor;
+    s_BattleEquipment[4]                 = g_SaveData.characters[record].equip.accessories[0];
+    s_BattleEquipment[5]                 = g_SaveData.characters[record].equip.accessories[1];
     s_BattleEquipment[g_BattleEquipSlot] = save_buffer;
 }
 
@@ -621,7 +622,7 @@ MATCH static bool Battle_Unequip(void) {
     u32 i;
     u32 member_offset;
     u32 party_slot;
-    record   = (u8*)&g_Characters[g_CharSlot[g_PartyBattleOrder[g_UIPanelTasks[18].v.selection.member]]];
+    record   = (u8*)&g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][g_UIPanelTasks[18].v.selection.member]]];
     slots[0] = record + 0xE;
     slots[1] = record + 0xF;
     slots[2] = record + 0x10;
@@ -646,7 +647,7 @@ MATCH static bool Battle_Unequip(void) {
                 member_offset <<= 6;
                 record                                     = (u8*)g_Game.members[0].chr.name + member_offset;
                 character_index                            = g_Game.members[0].chr.name[member_offset + 0xC8];
-                cell                                       = (u8*)&g_Characters[character_index];
+                cell                                       = (u8*)&g_SaveData.characters[character_index];
                 ((Character*)record)->equip.weapon         = ((Character*)cell)->equip.weapon;
                 ((Character*)record)->equip.shield         = ((Character*)cell)->equip.shield;
                 ((Character*)record)->equip.helmet         = ((Character*)cell)->equip.helmet;

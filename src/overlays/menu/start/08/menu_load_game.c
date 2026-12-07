@@ -1,5 +1,6 @@
 /* The load game steps: card scan, slot choice, verify and restore. */
 #include "start_08.h"
+#include "menu/save_data.h"
 
 /* func_801E4ED4 */
 MATCH void Menu_UpdateLoadGame(void) {
@@ -15,8 +16,8 @@ MATCH void Menu_LoadGameFadeIn(void) {
 
 /* func_801E4F50 */
 MATCH void Menu_LoadGameHeaderIn(void) {
-    Menu_DrawClutStrip(g_WindowClut);
-    Menu_DrawHeaderBar(MENU_HEADER_X, (g_MenuStartTimer * 20 + 0x12) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (g_MenuStartTimer * 20 + 0x12) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     if (g_MenuStartTimer > 0) {
         g_MenuStartTimer--;
     }
@@ -27,7 +28,7 @@ MATCH void Menu_LoadGameHeaderIn(void) {
 
 /* func_801E4FFC */
 MATCH void Menu_LoadGameShowChecking(void) {
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
     g_MenuStartTimer      = 2;
     D_801ED7FC            = 2;
@@ -43,7 +44,7 @@ MATCH void Menu_LoadGameScanCards(void) {
     s32 first_status;
     s32 second_status;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
     UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0xA8));
     g_SaveCardPort = 0;
@@ -88,7 +89,7 @@ MATCH void Menu_LoadGameCardPanelIn(void) {
     if (g_MenuStartTimer == 4) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
     Menu_DrawCardPanel(0x62 - g_MenuStartTimer * 0x30, 0x4C, D_801ED870, g_SaveCardPort, 0);
     count            = g_MenuStartTimer - 1;
@@ -105,7 +106,7 @@ MATCH void Menu_LoadGameChooseCard(void) {
     u16* pad;
     u8   count;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
     WinDrawCueText(28, 21, 0xAA);
     Menu_DrawCardPanel(0x62, 0x4C, D_801ED870, g_SaveCardPort, 0);
@@ -138,7 +139,7 @@ MATCH void Menu_LoadGameChooseCard(void) {
 
 /* func_801E54A4 */
 MATCH void Menu_LoadGameReadDirectory(void) {
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
     Menu_DrawCardPanel(0x62, 0x4C, D_801ED870, g_SaveCardPort, 0);
     SAVE_AccessFile(0, 0, 0, 0, 0);
@@ -162,7 +163,7 @@ MATCH void Menu_LoadGameReadDirectory(void) {
 MATCH void Menu_LoadGameCardPanelOut(void) {
     s8 count;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
     Menu_DrawCardPanel(0x62 + g_MenuStartTimer * 0x30, 0x4C, D_801ED870, g_SaveCardPort, 0);
     count            = g_MenuStartTimer + 1;
@@ -179,7 +180,7 @@ MATCH void Menu_LoadGameSlotsIn(void) {
     if (g_MenuStartTimer == 4) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
     SAVE_DrawSlots(SAVE_SLOTS_X - g_MenuStartTimer * 0x50, SAVE_SLOTS_Y, 1);
     count            = g_MenuStartTimer - 1;
@@ -198,7 +199,7 @@ MATCH void Menu_LoadGameChooseSlot(void) {
     u8  prev_slot;
     u8  slot;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
     UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0xAC));
     SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 1U);
@@ -241,7 +242,7 @@ MATCH void Menu_LoadGameChooseSlot(void) {
 MATCH void Menu_LoadGameConfirm(void) {
     u8 count;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
     WinDrawCueText(28, 21, 0xB9);
     SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
@@ -267,7 +268,7 @@ MATCH void SAVE_RunLoadVerify(void) {
     u16 stored;
     u32 sum;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
     SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
     SAVE_AccessFile(0, 0, 0, 0, 0);
@@ -310,7 +311,7 @@ MATCH void SAVE_RunLoadVerify(void) {
 
 /* func_801E5BCC */
 MATCH void Menu_LoadGameSlotsOut(void) {
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
     SAVE_DrawSlots((g_MenuStartTimer * 0x50) + SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
     g_MenuStartTimer += 1;
@@ -325,7 +326,7 @@ MATCH void Menu_LoadGameReportStatus(void) {
     u16 step;
 
     step = 3;
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
     g_MenuStartReturnStep = 2;
     switch (g_SaveCardStatus) {
@@ -374,7 +375,7 @@ MATCH void Menu_LoadGameReportStatus(void) {
 
 /* func_801E5E30 */
 MATCH void Menu_LoadGameShowMessage(void) {
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
     switch (D_801ED7FC) {
         case 0:
@@ -395,7 +396,7 @@ MATCH void Menu_LoadGameShowMessage(void) {
 
 /* func_801E5F34 */
 MATCH void Menu_LoadGameFadeOut(void) {
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
     SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
     WinDrawCueText(28, 21, 0xB1);
@@ -426,11 +427,11 @@ MATCH void SAVE_RunLoadRestore(void) {
             g_InputMasks[INPUT_SLOT_UNUSED]  = PADselect;
         }
         g_Game.party_size = Party_CountOrder(PARTY_ORDER_FIELD);
-        EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PLP);
+        EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PLP);
         while (EMI_IsReady() == 0) {
             SYS_ThreadWait(1);
         }
-        EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
+        EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
         while (EMI_IsReady() == 0) {
             SYS_ThreadWait(1);
         }
@@ -444,10 +445,10 @@ MATCH void SAVE_RunLoadRestore(void) {
             memcpy(dest, src, 0x10);
             g_SceneFlags = (u32*)g_SaveData.scene_flag_rows[*dest];
         }
-        g_ScriptVars[0] = g_SavedScriptVars[0];
-        g_ScriptVars[1] = g_SavedScriptVars[1];
-        g_ScriptVars[2] = g_SavedScriptVars[2];
-        g_ScriptVars[3] = g_SavedScriptVars[3];
+        g_ScriptVars[0] = g_SaveData.script_vars[0];
+        g_ScriptVars[1] = g_SaveData.script_vars[1];
+        g_ScriptVars[2] = g_SaveData.script_vars[2];
+        g_ScriptVars[3] = g_SaveData.script_vars[3];
         Scene_LoadOverlay();
         while (EMI_IsReady() == 0) {
             SYS_ThreadWait(1);
@@ -459,7 +460,7 @@ MATCH void SAVE_RunLoadRestore(void) {
         if (g_PadStates[0].held & PADstart) {
             D_801ED18C = 1;
         }
-        Menu_DrawClutStrip(g_WindowClut);
+        Menu_DrawClutStrip(g_SaveData.window_clut);
         MENU_DRAW_HEADER();
         SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
         UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0xB1));

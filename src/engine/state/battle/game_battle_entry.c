@@ -1,5 +1,6 @@
 /* The walk into a battle: encounter turn, party sprites, archive load and entrance. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* func_80197A60 */
 MATCH void Game_BattleTurnToEncounter(void) {
@@ -46,9 +47,9 @@ MATCH void Game_BattleLoadPartySprites(void) {
         }
         if ((*flags & 0x10) == 0) {
             if (g_Battle.scroll_dir & 0x2) {
-                EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_BPLU);
+                EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_BPLU);
             } else {
-                EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_BPLD);
+                EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_BPLD);
             }
         }
         state                    = &g_GameEntrySubstate;
@@ -86,12 +87,12 @@ MATCH void Game_BattleLoadArchive(void) {
     Actor_RunInteractions();
     Area_RunLoadingFrame();
     if ((g_Battle.outcome.options & BATTLE_OPT_KEEP_BGM) == 0) {
-        if (g_SndBGMId != GAME_NONE) {
-            SsSepPause(g_SelectionEffectVoices[g_BGMTracks[g_SndBGMId].sep_slot], g_BGMTracks[g_SndBGMId].sequence);
+        if (g_SaveData.snd_bgm_id != GAME_NONE) {
+            SsSepPause(g_SelectionEffectVoices[g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot], g_BGMTracks[g_SaveData.snd_bgm_id].sequence);
             for (i = 0; i < 1376; i++) {
                 D_8018E268[i] = D_80148A50[i];
             }
-            SND_SeqStop(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence);
+            SND_SeqStop(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence);
         }
         g_EmiStreamFlags |= 0x40;
     }

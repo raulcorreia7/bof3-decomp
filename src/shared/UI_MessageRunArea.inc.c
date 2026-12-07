@@ -2,7 +2,7 @@
 MATCH void UI_MessageRunArea(void) {
     s8* state;
 
-    state = &g_SceneEventState.step;
+    state = &g_SaveData.scene_event.step;
     switch (*state) {
         case 0:
             Game_SetScriptActive();
@@ -13,9 +13,9 @@ MATCH void UI_MessageRunArea(void) {
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode      = SCENE_EVENT_NONE;
-                *state                      = 0;
-                g_SceneEventState.selection = 0;
+                g_SaveData.scene_event.mode      = SCENE_EVENT_NONE;
+                *state                           = 0;
+                g_SaveData.scene_event.selection = 0;
             }
             return;
     }

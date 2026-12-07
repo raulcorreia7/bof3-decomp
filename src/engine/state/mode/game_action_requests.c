@@ -1,5 +1,6 @@
 /* The zenny reward and the personal action requests: rock kick and push. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* func_801B5E58 */
 MATCH void Game_RewardZenny(s32 zenny) {
@@ -166,7 +167,7 @@ MATCH bool func_801B6470(void) {
     s32 x;
     s32 y;
 
-    if ((g_Game.flags & 0x4000) == 0 && (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) != 0xC) {
+    if ((g_Game.flags & 0x4000) == 0 && (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) != 0xC) {
         if (LOHU(g_GameAreaId) != AREA_ID_DESERT_OF_DEATH_MAP) {
             if ((func_801B6610(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)) & BYTE_MASK) != 0) {
                 return 0;

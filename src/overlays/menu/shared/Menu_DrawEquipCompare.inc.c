@@ -101,7 +101,7 @@ MATCH static void Menu_DrawRowIcons(u8* entry, s32 palette_index) {
     u8 palette;
 
     palette = palette_index & BYTE_MASK;
-    UI_WindowDraw(*(u16*)(entry + 4), *(u16*)(entry + 6), 139, 159, (palette_index + 0xF0) & BYTE_MASK, g_WindowStyle);
+    UI_WindowDraw(*(u16*)(entry + 4), *(u16*)(entry + 6), 139, 159, (palette_index + 0xF0) & BYTE_MASK, g_SaveData.window_style);
     Menu_DrawEquipment(*(u16*)(entry + 4), *(u16*)(entry + 6), g_Game.members[entry[0xC]].character_index, palette);
     Menu_DrawItemRow(*(u16*)(entry + 4), *(u16*)(entry + 6), g_Game.members[entry[0xC]].character_index, palette);
 }

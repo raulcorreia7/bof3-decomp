@@ -1,5 +1,6 @@
 /* The flock of birds and the world map clouds shared by the area overlays. */
 #include "area016_13.h"
+#include "menu/save_data.h"
 
 /* Holds the text stream's offset in the 0x80010000 block. */
 
@@ -33,7 +34,7 @@ MATCH void func_801F4610(void) {
     s32 row;
     s32 map_offset;
 
-    if (g_Characters[CHAR_INDEX_RYU].character_id == CHAR_ID_RYU_PAJAMAS || (g_ScenarioState.flags_01 & 0x1)) {
+    if (g_SaveData.characters[CHAR_INDEX_RYU].character_id == CHAR_ID_RYU_PAJAMAS || (g_ScenarioState.flags_01 & 0x1)) {
         Actor_Clear();
         return;
     }

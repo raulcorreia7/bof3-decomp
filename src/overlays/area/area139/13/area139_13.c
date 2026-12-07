@@ -1,5 +1,6 @@
 /* area139: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area139_13.h"
+#include "menu/save_data.h"
 
 static void Area_LineEffectDrawSegment(s32* first, s32* second);
 
@@ -17,10 +18,10 @@ MATCH void Area_LineEffectStart(void) {
     Actor* work;
     u8     step;
 
-    if (g_GameArea.cell_type == 2 && !SYS_TestFlag(g_SceneEventFlags, 92)) {
+    if (g_GameArea.cell_type == 2 && !SYS_TestFlag(g_SaveData.scene_event_flags, 92)) {
         work = SELF(Actor);
         step = 1;
-    } else if (g_GameArea.cell_type == 3 && SYS_TestFlag(g_SceneEventFlags, 93)) {
+    } else if (g_GameArea.cell_type == 3 && SYS_TestFlag(g_SaveData.scene_event_flags, 93)) {
         work = SELF(Actor);
         step = 2;
     } else {
@@ -59,7 +60,7 @@ MATCH static void Area_LineEffectAlongZ(void) {
         SELF(Actor)->args[1] += TO_COORD(2);
     }
 
-    if (SYS_TestFlag(g_SceneEventFlags, 0x5C) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x5C) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
         SELF(Actor)->header.mode = 3;
     }
@@ -94,7 +95,7 @@ MATCH static void Area_LineEffectAlongX(void) {
         SELF(Actor)->args[0] += TO_COORD(2);
     }
 
-    if (SYS_TestFlag(g_SceneEventFlags, 0x5D) == 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x5D) == 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
         SELF(Actor)->header.mode = 3;
     }
@@ -102,11 +103,11 @@ MATCH static void Area_LineEffectAlongX(void) {
 
 /* func_801F2FF0 */
 MATCH void Area_LineEffectWatch(void) {
-    if (g_GameArea.cell_type == 2 && !SYS_TestFlag(g_SceneEventFlags, 92)) {
+    if (g_GameArea.cell_type == 2 && !SYS_TestFlag(g_SaveData.scene_event_flags, 92)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x06));
         SELF(Actor)->header.mode = 0;
     }
-    if (g_GameArea.cell_type == 3 && SYS_TestFlag(g_SceneEventFlags, 93)) {
+    if (g_GameArea.cell_type == 3 && SYS_TestFlag(g_SaveData.scene_event_flags, 93)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x06));
         SELF(Actor)->header.mode = 0;
     }

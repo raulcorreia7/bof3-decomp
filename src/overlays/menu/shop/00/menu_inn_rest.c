@@ -62,7 +62,7 @@ MATCH void Menu_InnClose(void) {
 
     counter = &D_80148654;
     cursor  = *counter;
-    Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - cursor * 20) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - cursor * 20) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     count = *counter;
     count++;
     *counter = count;
@@ -88,13 +88,13 @@ MATCH void Shop_CampRestPauseMusic(void) {
     s16 i;
     s16 next;
 
-    if (SYS_TestFlag(g_SceneEventFlags, 119) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 119) != 0) {
         g_MenuStep.sub_step = 6;
         UI_MessageStartArea(MSG_AREA175_PICK_NICKNAME_TARGET);
         return;
     }
     if (g_ScenarioState.scenario_id != 0xE || SYS_TestFlag((u8*)g_SceneFlags, 5) == 0) {
-        SYS_SetFlag(g_SceneEventFlags, 119);
+        SYS_SetFlag(g_SaveData.scene_event_flags, 119);
     }
     i = 0;
     do {

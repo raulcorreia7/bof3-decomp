@@ -1,5 +1,6 @@
 /* area168: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area168_13.h"
+#include "menu/save_data.h"
 
 static void Area_MainHallDrawBeamSegment(s32* first, s32* second);
 static void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1);
@@ -38,7 +39,7 @@ MATCH static void Area_MainHallBeamDraw(void) {
         work->vel.z   = z;
         Area_MainHallDrawBeamSegment(&work->vel.x, &work->args[0]);
     }
-    if (SYS_TestFlag(g_SceneEventFlags, 145) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 145) != 0) {
         SELF(Actor)->header.mode = 2;
     }
 }

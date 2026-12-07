@@ -1,5 +1,6 @@
 /* The start menu panels: character, zenny, play time, icons, title, stats, equipment and message. */
 #include "start_08.h"
+#include "menu/save_data.h"
 
 static void Menu_DrawGenePanel(MenuPanelTask* task);
 
@@ -28,7 +29,7 @@ MATCH static void Menu_DrawCharacterPanel(MenuPanelTask* task) {
     u8* table;
     u8* order;
 
-    table = g_PartyFieldOrder;
+    table = g_SaveData.party.order[PARTY_ORDER_FIELD];
     order = table + task->v.member.row * 3;
     Menu_DrawCharacterWindow((u16)task->pos.vx, (u16)task->pos.vy, g_CharSlot[order[task->v.member.order]], task->v.member.shaded, 0);
     GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
@@ -127,7 +128,7 @@ MATCH void Menu_CharacterPanelSlideLeft2(void) {
 /* func_801E9140 */
 MATCH void Menu_ZennyPanel(void) {
     g_MenuStartZennyStepHandlers[g_UIPanelCurrent->state]();
-    Menu_DrawZennyWindow((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, 0, g_Zenny);
+    Menu_DrawZennyWindow((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, 0, g_SaveData.zenny);
 }
 
 /* func_801E91A4 */
@@ -218,7 +219,7 @@ MATCH void Menu_TitlePanel(void) {
     u32 label_dx;
 
     g_MenuStartTitleStepHandlers[g_UIPanelCurrent->state]();
-    Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_SHORT_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_SHORT_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     resource = UI_MessageGetText((u16)g_UIPanelCurrent->u.message.id);
     label_dx = (Game_ReadCommand(resource) & BYTE_MASK) * 4 - 0x25;
     panel_x  = (s16)(g_UIPanelCurrent->pos.vx - label_dx);
@@ -238,7 +239,7 @@ MATCH void Menu_TitlePanelSlideIn(void) {
 /* func_801E96CC */
 MATCH void Menu_StatsPanel(void) {
     g_MenuStartStatsStepHandlers[g_UIPanelCurrent->state]();
-    Menu_DrawStatPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->v.member.order]]);
+    Menu_DrawStatPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_UIPanelCurrent->v.member.order]]);
 }
 
 /* func_801E9748 */
@@ -301,7 +302,7 @@ MATCH void Menu_StatsPanelSlideRight(void) {
 /* func_801E98F8 */
 MATCH void Menu_EquipmentPanel(void) {
     g_MenuStartEquipmentStepHandlers[g_UIPanelCurrent->state]();
-    Menu_DrawEquipmentPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->v.member.order]]);
+    Menu_DrawEquipmentPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_UIPanelCurrent->v.member.order]]);
 }
 
 /* func_801E9974 */
@@ -324,7 +325,7 @@ MATCH void Menu_EquipmentPanelSlideLeft(void) {
 /* func_801E99F4 */
 MATCH void Menu_ExperiencePanel(void) {
     g_MenuExperienceStepHandlers[g_UIPanelCurrent->state]();
-    Menu_DrawExpWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->v.member.order]], 0);
+    Menu_DrawExpWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_UIPanelCurrent->v.member.order]], 0);
 }
 
 /* func_801E9A70 */
@@ -351,7 +352,7 @@ MATCH void Menu_ExperiencePanelSlideRight(void) {
 /* func_801E9AF0 */
 MATCH void Menu_ExperienceNextPanel(void) {
     g_MenuExperienceNextStepHandlers[g_UIPanelCurrent->state]();
-    Menu_DrawExpWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->v.member.order]], 1);
+    Menu_DrawExpWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_UIPanelCurrent->v.member.order]], 1);
 }
 
 /* func_801E9B6C */
@@ -375,7 +376,7 @@ MATCH void Menu_ExperienceNextPanelSlideRight(void) {
 
 MATCH void Menu_MessagePanel(void) {
     g_MenuStartMessageStepHandlers[g_UIPanelCurrent->state]();
-    Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     if (g_UIPanelCurrent->u.message.id != 0) {
         WinDrawCueText((g_UIPanelCurrent->pos.vx + 7), (g_UIPanelCurrent->pos.vy + 3), (u16)g_UIPanelCurrent->u.message.id);
         if (g_UIPanelCurrent->u.message.id == 0x1A || g_UIPanelCurrent->u.message.id == 0x31) {
@@ -511,7 +512,7 @@ MATCH static void Menu_DrawSortPanel(MenuPanelTask* task) {
     s16 row;
     u8  i;
     u8* color;
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 101, (g_MenuSortLists[task->v.sort.list][0] * 16) + 25, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 101, (g_MenuSortLists[task->v.sort.list][0] * 16) + 25, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     UI_TextDraw((task->pos.vx + 39), (task->pos.vy + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_MenuSortLabels[0]);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_MenuSortWindowHeader, UI_SPRITE_ALT_PAGE);
     group_index = task->v.sort.list;
@@ -545,7 +546,7 @@ MATCH static void Menu_DrawSortPanel(MenuPanelTask* task) {
 MATCH void Menu_EquipComparePanel(void) {
     g_MenuStartEquipCompareStepHandlers[g_UIPanelCurrent->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
-    Menu_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_PartyFieldOrder[g_UIPanelCurrent->v.selection.member]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy,
+    Menu_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_SaveData.party.order[PARTY_ORDER_FIELD][g_UIPanelCurrent->v.selection.member]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy,
                                 (u8*)g_UIPanelCurrent->item_table, g_UIPanelCurrent->flags, g_UIPanelCurrent);
 }
 
@@ -675,7 +676,7 @@ MATCH static void Menu_DrawPartyListPanel(MenuPanelTask* task) {
     label_x    = task->pos.vx + 0x37;
     stat_x     = task->pos.vx + 0x1F;
     do {
-        character = &g_Characters[g_CharSlot[*item]];
+        character = &g_SaveData.characters[g_CharSlot[*item]];
         shaded    = 1;
         if (character->party_flags & 2) {
             color = UI_TEXT_DIM;
@@ -683,7 +684,7 @@ MATCH static void Menu_DrawPartyListPanel(MenuPanelTask* task) {
             shaded = 0;
             color  = 0;
         }
-        UI_WindowDraw(x, y, MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT, (u8)(shaded + 0x80), g_WindowStyle);
+        UI_WindowDraw(x, y, MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT, (u8)(shaded + 0x80), g_SaveData.window_style);
         Menu_DrawCharacterPortrait(portrait_x, y, character->character_id, shaded == 0 ? (character->status >> 6) & 2 : 1);
         text_color = color;
         UI_TextDraw((s16)(x + 20), (s16)(y + 1), text_color, CHARACTER_NAME_LENGTH, (u8*)character);
@@ -788,7 +789,7 @@ MATCH static void Menu_DrawGenePanel(MenuPanelTask* task) {
         D_801ED878[count] = 0;
         count++;
     }
-    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     first  = UI_ScrollList(&task->v.rows.first, &scroll_y, &scroll_rows, &task->v.rows.scroll);
     /* FAKE: retail reads the scroll byte with lbu and sign-extends it by shifts; pure C best 6 hunks. */
     dy     = (s8)FAKE_VOLATILE(u8, scroll_y);

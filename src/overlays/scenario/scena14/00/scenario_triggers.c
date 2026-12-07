@@ -1,5 +1,6 @@
 /* scena14: scenario triggers. */
 #include "scena14_00.h"
+#include "menu/save_data.h"
 
 static u16 func_801FA904(u8* tags, u16* messages);
 
@@ -125,7 +126,7 @@ MATCH void func_801F9320(void) {
             if (g_ScriptVars[0] != 1) {
                 break;
             }
-            SND_BGMPause(g_SndBGMId);
+            SND_BGMPause(g_SaveData.snd_bgm_id);
             SND_XAStartStream(2, 1);
             Item_VitalAdd(VITAL_ITEM_CARD_KEY_B);
             SCENARIO_MESSAGE_WAIT(MSG_SCENA14_029, 0x20);
@@ -137,7 +138,7 @@ MATCH void func_801F9320(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            SND_BGMResume(g_SndBGMId);
+            SND_BGMResume(g_SaveData.snd_bgm_id);
             g_ScenarioState.sub_step = 0x21;
             g_ScriptVars[0]++;
             break;
@@ -191,7 +192,7 @@ MATCH void func_801F9834(void) {
             if (g_ScriptVars[3] != 0x14) {
                 break;
             }
-            SYS_SetFlag(g_SceneEventFlags, 0x4E);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x4E);
             Game_RequestAreaChange(AREA_ID_EDEN_TEEPO_FIGHT, TO_COORD(38), TO_COORD(54), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             g_ScenarioState.sub_step = 2;
             break;
@@ -312,14 +313,14 @@ MATCH void func_801F9834(void) {
                 break;
             }
             UI_ModeSet(UI_MODE_FADE_OUT);
-            SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
+            SND_StartDecrescendo(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
             g_ScenarioState.sub_step = 0x13;
             break;
         case 19:
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            SND_SeqStop(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence);
+            SND_SeqStop(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence);
             g_AreaDrawFlags = 0;
             SCENARIO_MESSAGE_WAIT(MSG_SCENA14_048, 0x14);
             break;
@@ -662,7 +663,7 @@ MATCH void func_801FA9C8(void) {
                 break;
             }
             g_AreaDrawFlags = 0;
-            SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, 4);
+            SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, 4);
             g_ScenarioState.timer    = 8;
             g_ScenarioState.sub_step = 7;
             break;
@@ -773,15 +774,15 @@ MATCH void func_801FA9C8(void) {
             Scene_SetupParty(0xA);
             Game_BattleStartEncounter(TO_COORD_HALF(37), TO_COORD_HALF(39), 0x22);
             for (g_ScratchPad.cells.bytes[0] = 1; g_ScratchPad.cells.bytes[0] < 8; g_ScratchPad.cells.bytes[0]++) {
-                if (g_Characters[g_ScratchPad.cells.bytes[0]].party_flags & 1) {
-                    g_Characters[g_ScratchPad.cells.bytes[0]].willpower = g_Characters[g_ScratchPad.cells.bytes[0]].stats.willpower;
-                    g_Characters[g_ScratchPad.cells.bytes[0]].hp        = g_Characters[g_ScratchPad.cells.bytes[0]].stats.max_hp;
-                    g_Characters[g_ScratchPad.cells.bytes[0]].ap        = g_Characters[g_ScratchPad.cells.bytes[0]].stats.max_ap;
-                    g_Characters[g_ScratchPad.cells.bytes[0]].status    = 0;
+                if (g_SaveData.characters[g_ScratchPad.cells.bytes[0]].party_flags & 1) {
+                    g_SaveData.characters[g_ScratchPad.cells.bytes[0]].willpower = g_SaveData.characters[g_ScratchPad.cells.bytes[0]].stats.willpower;
+                    g_SaveData.characters[g_ScratchPad.cells.bytes[0]].hp        = g_SaveData.characters[g_ScratchPad.cells.bytes[0]].stats.max_hp;
+                    g_SaveData.characters[g_ScratchPad.cells.bytes[0]].ap        = g_SaveData.characters[g_ScratchPad.cells.bytes[0]].stats.max_ap;
+                    g_SaveData.characters[g_ScratchPad.cells.bytes[0]].status    = 0;
                 }
             }
             for (g_ScratchPad.cells.bytes[0] = 1; g_ScratchPad.cells.bytes[0] < g_PartySize; g_ScratchPad.cells.bytes[0]++) {
-                g_Game.members[g_ScratchPad.cells.bytes[0]].chr = g_Characters[g_CharSlot[g_PartyFieldOrder[g_ScratchPad.cells.bytes[0]]]];
+                g_Game.members[g_ScratchPad.cells.bytes[0]].chr = g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_ScratchPad.cells.bytes[0]]]];
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             UI_ModeSet(UI_MODE_FADE_IN);
@@ -804,7 +805,7 @@ MATCH void func_801FA9C8(void) {
             g_ScenarioState.sub_step = 0;
             break;
         case 30:
-            SND_BGMPause(g_SndBGMId);
+            SND_BGMPause(g_SaveData.snd_bgm_id);
             SND_XAStartStream(2, 1);
             Item_VitalAdd(0xC);
             SCENARIO_MESSAGE_WAIT(MSG_SCENA14_042, 31);
@@ -813,7 +814,7 @@ MATCH void func_801FA9C8(void) {
             if (!SND_XAIsIdle() || g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            SND_BGMResume(g_SndBGMId);
+            SND_BGMResume(g_SaveData.snd_bgm_id);
             g_ScenarioState.sub_step = 32;
             g_ScriptVars[0]++;
             break;
@@ -956,7 +957,7 @@ MATCH static s8 Scene_Scenario14TestArriveTrigger(s32 x, s32 y) {
                 }
             }
         }
-        if (g_GameCellType == 1 && SYS_TestFlag(g_SceneEventFlags, 0x7A)) {
+        if (g_GameCellType == 1 && SYS_TestFlag(g_SaveData.scene_event_flags, 0x7A)) {
             if (!SYS_TestFlag(g_SceneFlags, 25)) {
                 if (x < TO_COORD_HALF(57) && (u32)(FIX_INT(y) - 0x31) < 4) {
                     Game_SetScriptActive();
@@ -1050,7 +1051,7 @@ MATCH static void Party_SaveCompanionAndReplaceWithWhelp(void) {
 
 /* func_801FBF18 */
 MATCH static void Party_JoinRyuReiNinaAdult(void) {
-    g_Characters[g_CharSlot[10]].party_flags &= 0xFE;
+    g_SaveData.characters[g_CharSlot[10]].party_flags &= 0xFE;
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_NINA_ADULT, EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
@@ -1067,9 +1068,9 @@ MATCH static void Party_JoinRyuNinaMomoYoung(void) {
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);
     Party_MemberJoin(CHAR_ID_MOMO);
     Party_LoadPalettes();
-    g_PartyBattleOrder[0] = 7;
-    D_80144F5E[0]         = 8;
-    D_80144F5F            = 5;
+    g_SaveData.party.order[PARTY_ORDER_BATTLE][0] = 7;
+    D_80144F5E[0]                                 = 8;
+    D_80144F5F                                    = 5;
 }
 
 MATCH static void Scene_SetPartyRyuAdultGarrPeco(void) {

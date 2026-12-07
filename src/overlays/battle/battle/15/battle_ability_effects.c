@@ -1,5 +1,6 @@
 /* The ability effects: rewards, reprisal, always hits, damage immunity and death. */
 #include "battle_15.h"
+#include "menu/save_data.h"
 
 /* func_800A0000 */
 MATCH void Battle_CastCharm(void) {
@@ -419,15 +420,15 @@ MATCH void Battle_CastDisembowel(void) {
 
     if (g_Battle.active_battler < 3) {
         record_index = g_Game.members[g_Battle.active_battler].character_index;
-        timer        = g_Characters[record_index].fatigue;
+        timer        = g_SaveData.characters[record_index].fatigue;
         if (timer < 5) {
-            g_Characters[record_index].fatigue = timer + 1;
+            g_SaveData.characters[record_index].fatigue = timer + 1;
             g_Game.members[g_Battle.active_battler].chr.fatigue += 1;
         }
-        Char_RebuildStats(&g_Characters[g_Game.members[g_Battle.active_battler].character_index]);
+        Char_RebuildStats(&g_SaveData.characters[g_Game.members[g_Battle.active_battler].character_index]);
         for (i = 0; i < g_Battle.party_count; i++) {
             member_chr                       = &g_Game.members[i].chr;
-            cell                             = &g_Characters[g_Game.members[i].character_index];
+            cell                             = &g_SaveData.characters[g_Game.members[i].character_index];
             member_chr->equip.weapon         = cell->equip.weapon;
             member_chr->equip.shield         = cell->equip.shield;
             member_chr->equip.helmet         = cell->equip.helmet;
@@ -696,15 +697,15 @@ MATCH void Battle_UseMandrake(void) {
 
     if (g_Battle.target < BATTLE_ACTIVE_MEMBER_COUNT) {
         record_index = g_Game.members[g_Battle.target].character_index;
-        timer        = g_Characters[record_index].fatigue;
+        timer        = g_SaveData.characters[record_index].fatigue;
         if (timer < BATTLE_TIMER_MAX) {
-            g_Characters[record_index].fatigue = timer + 1;
+            g_SaveData.characters[record_index].fatigue = timer + 1;
             g_Game.members[g_Battle.target].chr.fatigue += 1;
         }
-        Char_RebuildStats(&g_Characters[g_Game.members[g_Battle.target].character_index]);
+        Char_RebuildStats(&g_SaveData.characters[g_Game.members[g_Battle.target].character_index]);
         for (i = 0; i < g_Battle.party_count; i++) {
             member_chr                       = &g_Game.members[i].chr;
-            cell                             = &g_Characters[g_Game.members[i].character_index];
+            cell                             = &g_SaveData.characters[g_Game.members[i].character_index];
             member_chr->equip.weapon         = cell->equip.weapon;
             member_chr->equip.shield         = cell->equip.shield;
             member_chr->equip.helmet         = cell->equip.helmet;

@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* func_801C38F4 */
 /* Counts the character's equipment slots of a group (weapon, shield/helmet/armor, accessories) that hold the item id. */
@@ -10,7 +11,7 @@ MATCH s32 Char_CountEquipped(s32 character_index, s32 equip_group, s32 item_id) 
 
     group  = equip_group & BYTE_MASK;
     count  = character_index & BYTE_MASK;
-    record = &g_Characters[g_CharSlot[count]];
+    record = &g_SaveData.characters[g_CharSlot[count]];
     count  = 0;
     if (group == EQUIP_GROUP_WEAPON) {
         goto weapon;

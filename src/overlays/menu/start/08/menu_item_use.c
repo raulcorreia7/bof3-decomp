@@ -1,9 +1,10 @@
 /* The effects of the usable items: healing, curing, reviving and stat boosts. */
 #include "start_08.h"
+#include "menu/save_data.h"
 
 static inline Character* Menu_PickPartyRecord(s32 character_index, s32 record_index) {
     if ((record_index & BYTE_MASK) == 0) {
-        return &g_Characters[character_index & BYTE_MASK];
+        return &g_SaveData.characters[character_index & BYTE_MASK];
     } else {
         return &g_Game.members[character_index & BYTE_MASK].chr;
     }
@@ -33,7 +34,7 @@ MATCH s32 Menu_Item_RestoreHP100Party(s32 slot_count, s32 record_index) {
 
     result = 0;
     for (i = 0; i < (Party_CountOrder(PARTY_ORDER_FIELD) & BYTE_MASK); i++) {
-        result |= Char_HPRestore(g_CharSlot[g_PartyFieldOrder[i]], 100, record_index & BYTE_MASK);
+        result |= Char_HPRestore(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][i]], 100, record_index & BYTE_MASK);
     }
     return -((result & BYTE_MASK) == 0) & 0x3;
 }
@@ -60,7 +61,7 @@ MATCH s32 Menu_Item_RestoreHP5CureStatusChance(s32 character_index, s32 record_i
     mode     = record_index & BYTE_MASK;
     restored = Char_HPRestore(index, 5, mode);
     if (mode == 0) {
-        record = &g_Characters[index];
+        record = &g_SaveData.characters[index];
     } else {
         record = &g_Game.members[index].chr;
     }
@@ -101,7 +102,7 @@ MATCH s32 Item_Revive(s32 character_index, s32 record_index) {
     Character* rec;
 
     if ((record_index & BYTE_MASK) == 0) {
-        rec = &g_Characters[character_index & BYTE_MASK];
+        rec = &g_SaveData.characters[character_index & BYTE_MASK];
     } else {
         rec = &g_Game.members[character_index & BYTE_MASK].chr;
     }
@@ -117,7 +118,7 @@ MATCH s32 Menu_Item_RestoreHPFullCureStatusParty(s32 first_index, u8 last_index,
 
     flags = 0;
     for (i = 0; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
-        id = g_CharSlot[g_PartyFieldOrder[i]];
+        id = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][i]];
         flags |= Char_ClearStatus(id, STATUS_CONFUSED | STATUS_POISONED, last_index);
         flags |= Char_HPRestore(id, 0, last_index);
     }
@@ -221,7 +222,7 @@ MATCH s32 Item_AddWillpower(s32 character_index, s32 record_index) {
     u8         b;
 
     if ((record_index & BYTE_MASK) == 0) {
-        rec = &g_Characters[character_index & BYTE_MASK];
+        rec = &g_SaveData.characters[character_index & BYTE_MASK];
     } else {
         rec = &g_Game.members[character_index & BYTE_MASK].chr;
     }
@@ -242,7 +243,7 @@ MATCH s32 Menu_Item_AddFatigueFullHP(s32 record_index, s32 use_battle_record) {
     u16        limit;
 
     if ((use_battle_record & BYTE_MASK) == 0) {
-        rec = &g_Characters[record_index & BYTE_MASK];
+        rec = &g_SaveData.characters[record_index & BYTE_MASK];
     } else {
         rec = &g_Game.members[record_index & BYTE_MASK].chr;
     }
@@ -285,7 +286,7 @@ MATCH s32 Menu_Item_RestoreHP80Party(s32 slot_count, u8 record_index) {
 
     changed = 0;
     for (i = 0; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
-        changed |= Char_HPRestore(g_CharSlot[g_PartyFieldOrder[i]], 80, record_index);
+        changed |= Char_HPRestore(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][i]], 80, record_index);
     }
     return (changed & BYTE_MASK) == 0 ? 3 : 0;
 }
@@ -297,7 +298,7 @@ MATCH s32 Menu_Item_RestoreHP240Party(s32 slot_count, u8 record_index) {
 
     changed = 0;
     for (i = 0; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
-        changed |= Char_HPRestore(g_CharSlot[g_PartyFieldOrder[i]], 240, record_index);
+        changed |= Char_HPRestore(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][i]], 240, record_index);
     }
     return (changed & BYTE_MASK) == 0 ? 3 : 0;
 }
@@ -308,7 +309,7 @@ MATCH s32 Item_CurePoisonParty(s32 slot_count, u8 record_index) {
 
     changed = 0;
     for (i = 0; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
-        changed |= Char_ClearStatus(g_CharSlot[g_PartyFieldOrder[i]], STATUS_POISONED, record_index);
+        changed |= Char_ClearStatus(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][i]], STATUS_POISONED, record_index);
     }
     return (changed & BYTE_MASK) == 0 ? 3 : 0;
 }
@@ -337,7 +338,7 @@ MATCH s32 func_801E8BA0(void) {
 
     Item_Add(ITEM_CATEGORY_ITEM, ITEM_FAERIE_TIARA, 1, 0);
     bit_index       = GAME_NONE;
-    bitset          = g_SceneEventFlags;
+    bitset          = g_SaveData.scene_event_flags;
     counter_address = &D_8014869D;
     /* FAKE: keep pointer in register. */
     FAKE_BARRIER();

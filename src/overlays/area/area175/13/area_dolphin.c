@@ -292,9 +292,9 @@ MATCH static void Area_FairyVillageDisarmReturn(void) {
 MATCH s32 Area_FairyVillageCheckEventCell(u16 handler_x, u16 handler_y) {
     if (handler_x == 0x3F && handler_y == 0xE && g_Game.members[0].facing == FACING_UP) {
         if (g_ScenarioState.scenario_id >= 8) {
-            g_SceneEventState.mode = 0x1A;
+            g_SaveData.scene_event.mode = 0x1A;
         } else {
-            g_SceneEventState.mode = SCENE_EVENT_MESSAGE;
+            g_SaveData.scene_event.mode = SCENE_EVENT_MESSAGE;
         }
         return 1;
     }
@@ -306,7 +306,7 @@ MATCH static void func_801F4594(Actor* actor) {
     actor->unk_78      = 2;
     actor->unk_77      = 0xD;
     actor->unk_7E      = 0;
-    SYS_SetFlag(g_SceneEventFlags, 149);
+    SYS_SetFlag(g_SaveData.scene_event_flags, 149);
     Scene_SetupParty(4);
     g_ScriptVars[0] = 0;
 }

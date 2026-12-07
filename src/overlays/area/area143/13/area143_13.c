@@ -1,5 +1,6 @@
 /* area143: one source file; the bytes show no boundary inside this image. */
 #include "area143_13.h"
+#include "menu/save_data.h"
 #include "game/functions.h"
 #include "area/map.h"
 
@@ -454,11 +455,11 @@ MATCH s32 func_801F3D78(s32 x, s32 y) {
 
 MATCH static s32 func_801F3E00(void) {
     Game_SetScriptActive();
-    g_SceneEventState.mode      = SCENE_EVENT_MASTER;
-    g_SceneEventState.selection = 0xF;
+    g_SaveData.scene_event.mode      = SCENE_EVENT_MASTER;
+    g_SaveData.scene_event.selection = 0xF;
     if (g_AreaSceneMode == 0) {
-        g_AreaSceneMode        = 1;
-        g_SceneEventState.step = 5;
+        g_AreaSceneMode             = 1;
+        g_SaveData.scene_event.step = 5;
     }
     return 0;
 }

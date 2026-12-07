@@ -1,4 +1,5 @@
 #include "scena13_00.h"
+#include "menu/save_data.h"
 
 static void Scene_PulseVoiceVolume(u16 phase);
 
@@ -133,7 +134,7 @@ MATCH void Scene_Mode5Run(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+            SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
             g_ScenarioState.sub_step = 1;
@@ -173,7 +174,7 @@ MATCH void Scene_Mode5Run(void) {
         case 5:
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
-            SND_BGMPlay(g_SndBGMId, 0x6E, 0x20);
+            SND_BGMPlay(g_SaveData.snd_bgm_id, 0x6E, 0x20);
             g_ScenarioState.timer    = 0x30;
             g_ScenarioState.sub_step = 6;
             break;
@@ -244,7 +245,7 @@ MATCH void Scene_Mode5Run(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            SND_BGMPlay(g_SndBGMId, 0x6E, 0x20);
+            SND_BGMPlay(g_SaveData.snd_bgm_id, 0x6E, 0x20);
             progress                 = &g_ScriptVars[0];
             g_ScenarioState.sub_step = 0x10;
             *progress                = *progress + 1;

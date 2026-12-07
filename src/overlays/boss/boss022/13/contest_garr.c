@@ -1,5 +1,6 @@
 /* boss022: one source file; the bytes show no boundary inside this image. */
 #include "boss022_13.h"
+#include "menu/save_data.h"
 
 static void Boss_EnemyScriptMode(s32 mode);
 static u8   Boss_RunBattleEvent(u32 mode);
@@ -55,10 +56,10 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 }
 
 MATCH static void Boss_ChooseBattleEnding(void) {
-    g_ScriptVars[0]    = 0xC;
-    g_BattlePartyOrder = 3;
-    g_SndBGMId         = 0x6A;
-    g_BattlePartyOrder = 3;
+    g_ScriptVars[0]       = 0xC;
+    g_BattlePartyOrder    = 3;
+    g_SaveData.snd_bgm_id = 0x6A;
+    g_BattlePartyOrder    = 3;
     g_Battle.outcome.result |= BATTLE_RESULT_NO_BGM;
     g_Battle.outcome.options &= ~BATTLE_OPT_KEEP_BGM;
     Battle_EndToArea();

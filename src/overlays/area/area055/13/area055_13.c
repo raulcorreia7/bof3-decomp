@@ -1,5 +1,6 @@
 /* area055: one source file; the bytes show no boundary inside this image. */
 #include "area055_13.h"
+#include "menu/save_data.h"
 
 /* func_801F2C04 */
 MATCH static s32 Area_AnswerMasterWisdomFruit(void) {
@@ -39,8 +40,8 @@ MATCH static void Area_AnswerMasterFarewell_801F2D2C(void) {
 /* func_801F2D70 */
 MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
-    g_SceneEventState.mode      = 4;
-    g_SceneEventState.selection = 2;
+    g_SaveData.scene_event.mode      = 4;
+    g_SaveData.scene_event.selection = 2;
     return 0;
 }
 

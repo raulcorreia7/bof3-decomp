@@ -1,5 +1,6 @@
 /* area049: one source file; the bytes show no boundary inside this image. */
 #include "area049_14.h"
+#include "menu/save_data.h"
 
 /* func_801F2C04 */
 MATCH static void Area_AnswerPickMessageFlag59(void) {
@@ -18,8 +19,8 @@ MATCH static void Area_AnswerPickMessageFlag59(void) {
 
 /* func_801F2C80 */
 MATCH static void Area_MoveEventFlag2To3(void) {
-    SYS_ClearFlag(g_SceneEventFlags, 2U);
-    SYS_SetFlag(g_SceneEventFlags, 3U);
+    SYS_ClearFlag(g_SaveData.scene_event_flags, 2U);
+    SYS_SetFlag(g_SaveData.scene_event_flags, 3U);
 }
 
 void Area_MoveEventFlag2To3(void); /* extern */
@@ -146,10 +147,10 @@ MATCH s32 func_801F3194(s32 x, s32 y) {
     if (i == 9) {
         return 0;
     }
-    if (SYS_TestFlag(g_SceneEventFlags, 0x1C) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {
         return 0;
     }
-    SYS_ToggleFlag(g_SceneEventFlags, D_801F5CDF[i * 4]);
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F5CDF[i * 4]);
     Scene_StartToggleLock(0xF);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
     return 1;
@@ -181,13 +182,13 @@ MATCH static void Area_SetCellCodes(void) {
 }
 
 MATCH static void func_801F33A0(void) {
-    if (g_PartyFieldOrder[1] == CHAR_ID_REI) {
+    if (g_SaveData.party.order[PARTY_ORDER_FIELD][1] == CHAR_ID_REI) {
         g_ScriptVars[1] = 1;
     }
 }
 
 MATCH static void func_801F33C4(void) {
-    if (g_PartyFieldOrder[2] == CHAR_ID_REI) {
+    if (g_SaveData.party.order[PARTY_ORDER_FIELD][2] == CHAR_ID_REI) {
         g_ScriptVars[2] = 1;
     }
 }

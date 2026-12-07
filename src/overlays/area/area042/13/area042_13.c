@@ -24,7 +24,7 @@ MATCH static void Area_BeamBarrierStart(void) {
     SELF(Actor)->gravity          = beam_z;
     COORD_INT(SELF(Actor)->pos.z) = height;
     SELF(Actor)->voice_flags.raw  = 0;
-    if (SYS_TestFlag(g_SceneEventFlags, 0xB) == 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0xB) == 0) {
         SELF(Actor)->header.mode = 1;
     } else {
         SELF(Actor)->header.mode = 2;
@@ -33,7 +33,7 @@ MATCH static void Area_BeamBarrierStart(void) {
 
 /* func_801F2D08 */
 MATCH static void Area_BeamBarrierWaitFlag(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, 11) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) != 0) {
         SELF(Actor)->header.mode = 0;
     }
 }
@@ -42,7 +42,7 @@ MATCH static void Area_BeamBarrierWaitFlag(void) {
 MATCH static void Area_BeamBarrierRun(void) {
     Area_BeamBarrierDrawLine(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
     Area_BeamBarrierHurtParty();
-    if (SYS_TestFlag(g_SceneEventFlags, 11) == 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) {
         SELF(Actor)->header.mode = 0;
     }
 }
@@ -142,7 +142,7 @@ MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 ang
 MATCH static void func_801F3640(void) {
     Actor* actor;
 
-    if (SYS_TestFlag(g_SceneEventFlags, 17)) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 17)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
         actor              = SELF(Actor);
         actor->param.value = 0x80;
@@ -172,7 +172,7 @@ MATCH static void func_801F3720(void) {
     work->param.value -= 4;
     work->pos.z.fixed += 4;
     if (SELF(Actor)->pos.z.fixed >= -0x7F) {
-        g_SceneEventState.step = 4;
+        g_SaveData.scene_event.step = 4;
         Actor_Clear();
     }
 }
@@ -213,7 +213,7 @@ MATCH static void Area_UpdateStep2(void) {
 /* func_801F3988 */
 MATCH static void Area_LightColumnStart(void) {
     SELF(Actor)->timer = 0;
-    if (SYS_TestFlag(g_SceneEventFlags, D_801F532C[COORD_INT(SELF(Actor)->pos.x)])) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F532C[COORD_INT(SELF(Actor)->pos.x)])) {
         Area_LightColumnCopyFrame(3);
         SELF(Actor)->header.step = 3;
     } else {
@@ -224,7 +224,7 @@ MATCH static void Area_LightColumnStart(void) {
 
 /* func_801F3A0C */
 MATCH static void Area_LightColumnWaitLit(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, D_801F532C[COORD_INT(SELF(Actor)->pos.x)]) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F532C[COORD_INT(SELF(Actor)->pos.x)]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
@@ -243,7 +243,7 @@ MATCH static void Area_LightColumnLightUp(void) {
 
 /* func_801F3B24 */
 MATCH static void Area_LightColumnLit(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, D_801F532C[COORD_INT(SELF(Actor)->pos.x)]) == 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F532C[COORD_INT(SELF(Actor)->pos.x)]) == 0) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
     }
@@ -291,27 +291,27 @@ MATCH void Area_LightColumnCopyFrame(s32 column) {
 /* func_801F3DBC */
 MATCH static void Area_StartTimer(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
-    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SceneEventFlags, 11) == 0) && (SYS_TestFlag(g_SceneEventFlags, 17) == 0)) {
-        SYS_SetFlag(g_SceneEventFlags, 11U);
-        g_SceneEventState.mode = 7;
-        g_SceneEventState.step = 0xA;
-        D_801448EE             = 0x384;
+    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 17) == 0)) {
+        SYS_SetFlag(g_SaveData.scene_event_flags, 11U);
+        g_SaveData.scene_event.mode  = 7;
+        g_SaveData.scene_event.step  = 0xA;
+        g_SaveData.scene_event_timer = 0x384;
         g_Game.flags |= 0x20;
     }
 }
 
 /* func_801F3E80 */
 MATCH static void Area_ClearMemberFlag(void) {
-    SYS_ClearFlag(g_SceneEventFlags, (g_CurrentActor->action_index + 0x10) & BYTE_MASK);
+    SYS_ClearFlag(g_SaveData.scene_event_flags, (g_CurrentActor->action_index + 0x10) & BYTE_MASK);
 }
 
 /* func_801F3EB8 */
 MATCH static void Area_PressSwitch18(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
-    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SceneEventFlags, 18) == 0)) {
-        SYS_SetFlag(g_SceneEventFlags, 18U);
+    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SaveData.scene_event_flags, 18) == 0)) {
+        SYS_SetFlag(g_SaveData.scene_event_flags, 18U);
         Area_EventBegin();
-        if (SYS_TestFlag(g_SceneEventFlags, 11) == 0) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) {
             g_CurrentActor->unk_7E += 1;
         }
     }
@@ -320,10 +320,10 @@ MATCH static void Area_PressSwitch18(void) {
 /* func_801F3F6C */
 MATCH static void Area_PressSwitch19(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
-    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SceneEventFlags, 19) == 0)) {
-        SYS_SetFlag(g_SceneEventFlags, 19U);
+    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SaveData.scene_event_flags, 19) == 0)) {
+        SYS_SetFlag(g_SaveData.scene_event_flags, 19U);
         Area_EventBegin();
-        if (SYS_TestFlag(g_SceneEventFlags, 11) == 0) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) {
             g_CurrentActor->unk_7E += 1;
         }
     }
@@ -332,10 +332,10 @@ MATCH static void Area_PressSwitch19(void) {
 /* func_801F4020 */
 MATCH static void Area_PressSwitch20(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
-    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SceneEventFlags, 20) == 0)) {
-        SYS_SetFlag(g_SceneEventFlags, 20U);
+    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SaveData.scene_event_flags, 20) == 0)) {
+        SYS_SetFlag(g_SaveData.scene_event_flags, 20U);
         Area_EventBegin();
-        if (SYS_TestFlag(g_SceneEventFlags, 11) == 0) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) {
             g_CurrentActor->unk_7E += 1;
         }
     }
@@ -344,10 +344,10 @@ MATCH static void Area_PressSwitch20(void) {
 /* func_801F40D4 */
 MATCH static void Area_PressSwitch21(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
-    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SceneEventFlags, 21) == 0)) {
-        SYS_SetFlag(g_SceneEventFlags, 21U);
+    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SaveData.scene_event_flags, 21) == 0)) {
+        SYS_SetFlag(g_SaveData.scene_event_flags, 21U);
         Area_EventBegin();
-        if (SYS_TestFlag(g_SceneEventFlags, 11) == 0) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) {
             g_CurrentActor->unk_7E += 1;
         }
     }
@@ -360,13 +360,13 @@ MATCH static s32 Area_EventBegin(void) {
     u8 i;
     u8 phase;
 
-    if (SYS_TestFlag(g_SceneEventFlags, 0x12) && SYS_TestFlag(g_SceneEventFlags, 0x13) && SYS_TestFlag(g_SceneEventFlags, 0x14) && SYS_TestFlag(g_SceneEventFlags, 0x15) &&
-        !SYS_TestFlag(g_SceneEventFlags, 0x11)) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x12) && SYS_TestFlag(g_SaveData.scene_event_flags, 0x13) && SYS_TestFlag(g_SaveData.scene_event_flags, 0x14) &&
+        SYS_TestFlag(g_SaveData.scene_event_flags, 0x15) && !SYS_TestFlag(g_SaveData.scene_event_flags, 0x11)) {
         Game_SetScriptActive();
-        g_SceneEventState.step      = 0;
-        g_SceneEventState.mode      = 7;
-        g_SceneEventState.selection = 0x3C;
-        phase                       = g_SaveData.scene_event_timer / 30;
+        g_SaveData.scene_event.step      = 0;
+        g_SaveData.scene_event.mode      = 7;
+        g_SaveData.scene_event.selection = 0x3C;
+        phase                            = g_SaveData.scene_event_timer / 30;
         if (phase >= 6) {
             D_801F56F8 = 2;
         } else if (phase == 5) {
@@ -396,9 +396,9 @@ MATCH void Area_TimerEvent(void) {
     u16 seconds;
     u16 hundredths;
 
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 0: {
-            u8* selection = &g_SceneEventState.selection;
+            u8* selection = &g_SaveData.scene_event.selection;
 
             if (*selection != 0) {
                 timer      = g_SaveData.scene_event_timer;
@@ -415,10 +415,10 @@ MATCH void Area_TimerEvent(void) {
         }
         /* fallthrough */
         case 1:
-            g_AreaScrollTargetX    = TO_COORD(21);
-            g_AreaScrollTargetY    = TO_COORD(25);
-            g_AreaCameraSpeed      = 0x40;
-            g_SceneEventState.step = 2;
+            g_AreaScrollTargetX         = TO_COORD(21);
+            g_AreaScrollTargetY         = TO_COORD(25);
+            g_AreaCameraSpeed           = 0x40;
+            g_SaveData.scene_event.step = 2;
             break;
 
         case 2:
@@ -433,14 +433,14 @@ MATCH void Area_TimerEvent(void) {
                     g_SpawnedActors[g_SaveData.scene_event.selection].camera_angle.z = g_AreaCameraAngle.vz;
                     g_SpawnedActors[g_SaveData.scene_event.selection].layer          = 0x10;
                 }
-                g_SceneEventState.step = 3;
+                g_SaveData.scene_event.step = 3;
             }
             break;
 
         case 3:
             if ((g_SpawnedActors[g_SaveData.scene_event.selection].header.flags & ACTOR_FLAG_IN_USE) == 0) {
                 SYS_SetFlag(g_SaveData.scene_event_flags, 0x11);
-                g_SceneEventState.step = 9;
+                g_SaveData.scene_event.step = 9;
             }
             break;
 
@@ -454,15 +454,15 @@ MATCH void Area_TimerEvent(void) {
                 g_SpawnedActors[g_SaveData.scene_event.selection].camera_angle.z = g_AreaCameraAngle.vz;
                 g_SpawnedActors[g_SaveData.scene_event.selection].layer          = 0x10;
             }
-            g_SceneEventState.step = 5;
+            g_SaveData.scene_event.step = 5;
             break;
 
         case 5:
             if ((g_SpawnedActors[g_SaveData.scene_event.selection].header.flags & ACTOR_FLAG_IN_USE) == 0) {
-                g_AreaCameraSpeed      = 0x40;
-                g_SceneEventState.step = 6;
-                g_AreaScrollTargetX    = g_Game.members[0].pos.x.fixed;
-                g_AreaScrollTargetY    = g_Game.members[0].pos.y.fixed;
+                g_AreaCameraSpeed           = 0x40;
+                g_SaveData.scene_event.step = 6;
+                g_AreaScrollTargetX         = g_Game.members[0].pos.x.fixed;
+                g_AreaScrollTargetY         = g_Game.members[0].pos.y.fixed;
             }
             break;
 
@@ -471,8 +471,8 @@ MATCH void Area_TimerEvent(void) {
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 0x0B);
                 Game_ClearScriptActive();
                 g_AreaCameraSpeed            = 0;
-                g_SceneEventState.mode       = SCENE_EVENT_NONE;
-                g_SceneEventState.step       = 0;
+                g_SaveData.scene_event.mode  = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step  = 0;
                 g_SaveData.scene_event_timer = 0;
                 g_GameFlags &= 0xFFDF;
             }
@@ -496,8 +496,8 @@ MATCH void Area_TimerEvent(void) {
             SYS_ClearFlag(g_SaveData.scene_event_flags, 0x13);
             SYS_ClearFlag(g_SaveData.scene_event_flags, 0x14);
             SYS_ClearFlag(g_SaveData.scene_event_flags, 0x15);
-            g_SceneEventState.mode       = SCENE_EVENT_NONE;
-            g_SceneEventState.step       = 0;
+            g_SaveData.scene_event.mode  = SCENE_EVENT_NONE;
+            g_SaveData.scene_event.step  = 0;
             g_SaveData.scene_event_timer = 0;
             g_GameFlags &= 0xFFDF;
             break;
@@ -508,17 +508,17 @@ MATCH void Area_TimerEvent(void) {
 /* func_801F4A18 */
 MATCH static s32 Area_TestArriveResetFlags(s32 entry_x, s32 entry_y) {
     if (((entry_y == TO_COORD(48) + COORD_HALF) && (((entry_x >> 0x10) - 123) < 2U)) || ((entry_y == TO_COORD(54) + COORD_HALF) && (((entry_x >> 0x10) - 29) < 3U))) {
-        SYS_ClearFlag(g_SceneEventFlags, 17U);
-        SYS_ClearFlag(g_SceneEventFlags, 11U);
-        SYS_ClearFlag(g_SceneEventFlags, 18U);
-        SYS_ClearFlag(g_SceneEventFlags, 19U);
-        SYS_ClearFlag(g_SceneEventFlags, 20U);
-        SYS_ClearFlag(g_SceneEventFlags, 21U);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 17U);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 11U);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 18U);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 19U);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 20U);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 21U);
         g_GameFlags &= 0xFFDF;
-        if (g_SceneEventMode == 7) {
-            g_SceneEventMode = SCENE_EVENT_NONE;
-            g_SceneEventStep = 0;
-            D_801448EE       = 0;
+        if (g_SaveData.scene_event.mode == 7) {
+            g_SaveData.scene_event.mode  = SCENE_EVENT_NONE;
+            g_SaveData.scene_event.step  = 0;
+            g_SaveData.scene_event_timer = 0;
         }
     }
     return 0;
@@ -535,7 +535,7 @@ MATCH static void func_801F5088(void) {
     s16 field;
 
     if (g_GameArea.cell_type == 0) {
-        if (!SYS_TestFlag(g_SceneEventFlags, 0x11)) {
+        if (!SYS_TestFlag(g_SaveData.scene_event_flags, 0x11)) {
             for (i = 0; i < 3; i++) {
                 if (!SYS_TestFlag(D_80144FC4, i + 0x5C)) {
                     D_801F56F8 = i;

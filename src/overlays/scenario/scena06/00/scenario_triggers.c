@@ -1,8 +1,9 @@
 /* scena06: scenario triggers. */
 #include "scena06_00.h"
+#include "menu/save_data.h"
 
 MATCH void func_801FCD38(void) {
-    switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+    switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
         case 0:
             Game_ScenarioDispatch(3);
             Scene_RunScenario(1);
@@ -183,19 +184,19 @@ MATCH static s32 Scene_CheckNever(void) {
 }
 
 MATCH void func_801FD29C(void) {
-    g_Characters[7].hp                 = D_801FE464[0];
-    g_Characters[7].equip.weapon       = D_801FE464[6];
-    g_Characters[7].equip.armor        = D_801FE464[7];
-    g_Characters[7].stats.max_hp       = D_801FE464[1];
-    g_Characters[7].base.max_hp        = D_801FE464[1];
-    g_Characters[7].stats.power        = D_801FE464[2];
-    g_Characters[7].base.power         = D_801FE464[2];
-    g_Characters[7].stats.defense      = D_801FE464[3];
-    g_Characters[7].base.defense       = D_801FE464[3];
-    g_Characters[7].stats.agility      = D_801FE464[4];
-    g_Characters[7].base.agility       = D_801FE464[4];
-    g_Characters[7].stats.intelligence = D_801FE464[5];
-    g_Characters[7].base.intelligence  = D_801FE464[5];
+    g_SaveData.characters[7].hp                 = D_801FE464[0];
+    g_SaveData.characters[7].equip.weapon       = D_801FE464[6];
+    g_SaveData.characters[7].equip.armor        = D_801FE464[7];
+    g_SaveData.characters[7].stats.max_hp       = D_801FE464[1];
+    g_SaveData.characters[7].base.max_hp        = D_801FE464[1];
+    g_SaveData.characters[7].stats.power        = D_801FE464[2];
+    g_SaveData.characters[7].base.power         = D_801FE464[2];
+    g_SaveData.characters[7].stats.defense      = D_801FE464[3];
+    g_SaveData.characters[7].base.defense       = D_801FE464[3];
+    g_SaveData.characters[7].stats.agility      = D_801FE464[4];
+    g_SaveData.characters[7].base.agility       = D_801FE464[4];
+    g_SaveData.characters[7].stats.intelligence = D_801FE464[5];
+    g_SaveData.characters[7].base.intelligence  = D_801FE464[5];
 }
 
 MATCH s8 func_801FD34C(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
@@ -425,7 +426,7 @@ MATCH static s32 func_801FDEA4(void) {
         g_ScenarioState.sub_step = 0;
         g_ScenarioState.step     = 15;
         return 1;
-    } else if (SYS_TestFlag(g_SceneEventFlags, 5) == 0 || SYS_TestFlag(g_SceneEventFlags, 6) == 0) {
+    } else if (SYS_TestFlag(g_SaveData.scene_event_flags, 5) == 0 || SYS_TestFlag(g_SaveData.scene_event_flags, 6) == 0) {
         Game_SetScriptActive();
         g_ScriptVars[0]          = 0;
         g_ScriptVars[1]          = 0;

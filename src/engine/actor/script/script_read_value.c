@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 /* func_8015B870 */
 /* Returns the value the script test id selects; 0xFF for an id with no value. */
@@ -32,7 +33,7 @@ MATCH s32 Script_ReadValue(u32 type) {
             return g_Game.members[0].chr.character_id;
         case SCRIPT_TEST_EVENT_FLAG:
             /* FAKE: retail reads g_SceneEventFlags as u32. */
-            return (*(u32*)g_SceneEventFlags);
+            return (*(u32*)g_SaveData.scene_event_flags);
         case SCRIPT_TEST_VITAL_ITEM:
             return 1;
         default:

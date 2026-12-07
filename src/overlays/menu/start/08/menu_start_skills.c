@@ -1,5 +1,6 @@
 /* The skill screen of the start menu: the order list, the pack and the sort by cost. */
 #include "start_08.h"
+#include "menu/save_data.h"
 
 /* The start menu's skill order screen, which runs in the battle selection work area at 0x80148570: Menu_ReorderSkills moves the cursor and swaps two skills, Menu_PackSkills packs the empty slots to the end. func_80166AE4 resolves the character's ability list by party slot and ability group. */
 typedef struct SkillOrder {
@@ -36,7 +37,7 @@ MATCH void Menu_SkillsChooseCommand(void) {
     s32 buttons;
     u8  old;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     g_UIPanelTasks[16].v.abilities.type                           = 0;
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id     = (&D_801EC488)[(s8)D_801ED648];
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active                = 1;
@@ -113,7 +114,7 @@ MATCH void Menu_SkillOrderPickMember(void) {
     u8             style;
     u8             message_state;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     window = g_StartSkillWindow;
     style  = 3;
     if (D_801ED648 == 0) {
@@ -132,7 +133,7 @@ MATCH void Menu_SkillOrderPickMember(void) {
     } else {
         window[0x64] = 0;
     }
-    UI_MessageSetVariable(0, 5, (u8*)&g_Characters[g_CharSlot[g_PartyFieldOrder[D_8014857A]]]);
+    UI_MessageSetVariable(0, 5, (u8*)&g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_8014857A]]]);
     D_801484CC = 0x2F;
     input      = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & INPUT_DIRECTIONAL);
     D_8014857C = 0xFF;
@@ -201,7 +202,7 @@ MATCH void func_801D78FC(void) {
     u8             i;
     s8             result;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     panel = &g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME];
     if (g_BattleMessageState == 0) {
         panel->active             = 1;
@@ -264,7 +265,7 @@ MATCH void func_801D78FC(void) {
                 return;
             }
             if (g_Abilities[ability_id].targeting_flags & ABILITY_TARGET_FLAG_ALL) {
-                result     = Menu_Ability_Use(g_CharSlot[g_PartyFieldOrder[panel->v.abilities.member]], 0,
+                result     = Menu_Ability_Use(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][panel->v.abilities.member]], 0,
                                               Party_GetAbilities(panel->v.abilities.member, panel->v.abilities.ability_type, 0)[panel->v.abilities.cursor], 0);
                 D_801ED654 = result;
                 if (result == 1 || result == 5) {
@@ -326,7 +327,7 @@ MATCH void func_801D7E4C(void) {
     s8  result;
 
     u8* flag;
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     state = g_UIPanelTasks[MENU_START_PANEL_ITEMS].state;
     flag  = &g_StartSkillLatch[0x48];
     latch = flag - 0x48;
@@ -365,7 +366,7 @@ MATCH void func_801D7E4C(void) {
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x30;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         /* D_8014857A stays its own symbol: a g_UIPanelTasks[16] view shifts the base registers */
-        result     = Menu_Ability_Use(g_CharSlot[g_PartyFieldOrder[D_8014857A]], g_CharSlot[g_PartyFieldOrder[*sel]],
+        result     = Menu_Ability_Use(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_8014857A]], g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][*sel]],
                                       Party_GetAbilities(D_8014857A, g_UIPanelTasks[16].v.abilities.ability_type, 0)[g_UIPanelTasks[16].v.abilities.cursor], 0);
         D_801ED654 = result;
         if (result == 1 || result == 5) {
@@ -399,7 +400,7 @@ MATCH void func_801D8188(void) {
     s16  bar;
     s32  sel;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     /* FAKE: hides slot's constant so the bar read stays s1-relative; pure form 87.93%. */
     FAKE_OPAQUE(slot);
     bar                                                       = *(u16*)(slot - 0x164);
@@ -448,7 +449,7 @@ MATCH void func_801D8390(void) {
     s32            pad;
     u8             count;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     message                                                     = &g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id;
     frame                                                       = &g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME];
     *message                                                    = 0x17;
@@ -526,7 +527,7 @@ MATCH void func_801D8680(void) {
     u8             next_count;
     s32            row_index;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     /* FAKE: pure C reaches 92.0% after the panel, table, mask, and counter rewrites. */
     flag_value = 0xFF;
     panel      = &g_StartPanels[0].u.message.id;
@@ -591,7 +592,7 @@ MATCH void Menu_ReorderSkills(void) {
     u8*         index;
     u8*         flag;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     flag                                                      = &g_UIPanelTasks[18].v.vars[4];
     *flag                                                     = 0;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active            = 1;
@@ -650,7 +651,7 @@ MATCH void func_801D8BA0(void) {
     s32 cell_value;
     u8* cell;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     cell       = &D_80148654;
     cell_value = *cell - 1;
     *cell      = cell_value;
@@ -684,7 +685,7 @@ MATCH void Menu_UpdateStartSkillsListStep(void) {
 MATCH void Menu_SkillsListOpen(void) {
     u8* counter;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     counter = &D_80148654;
     *counter -= 1;
     if (*counter == 0) {
@@ -703,7 +704,7 @@ MATCH void Menu_SkillsListSlideIn(void) {
     u8* timer = &D_80148654;
     u8  count;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     count  = *timer - 1;
     *timer = count;
     if (count == 0) {
@@ -731,7 +732,7 @@ MATCH void Menu_SkillsListChoose(void) {
     u8             column;
     s32            next;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     panel = &g_UIPanelTasks[17];
     if (g_UIPanelTasks[17].v.rows.mark != 0) {
         g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = g_UIPanelTasks[17].v.rows.mark + START_LIST_DESCRIPTION_ID;
@@ -798,7 +799,7 @@ MATCH void Menu_SkillsListChoose(void) {
 MATCH void Menu_SkillsListSlideOut(void) {
     u8* timer;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     timer = &D_80148654;
     if (TIMER_EXPIRED(*timer)) {
         g_BattleChoicePhase = 2;
@@ -814,7 +815,7 @@ MATCH void Menu_SkillsListClose(void) {
     u8* timer = &D_80148654;
     u8  count;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     count  = *timer - 1;
     *timer = count;
     if (count == 0) {

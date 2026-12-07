@@ -50,24 +50,24 @@ static u16  Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mod
 static void func_801F3444(void);
 
 MATCH void func_801F2E98(void) {
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             MESSAGE_START_WAIT(MSG_AREA192_ASK_BREAK_CAMP);
-            g_SceneEventState.step = 1;
+            g_SaveData.scene_event.step = 1;
             break;
         case 2:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
-                g_SceneEventState.step = 3;
+                g_SaveData.scene_event.step = 3;
             }
             break;
         case 3:
             if (!WINDOW_EFFECT_BUSY()) {
                 g_AreaDrawFlags = 0;
-                SND_BGMPause(g_SndBGMId);
+                SND_BGMPause(g_SaveData.snd_bgm_id);
                 func_801F3548();
                 SND_XAStartStream(0, 1);
-                g_SceneEventState.step = 4;
+                g_SaveData.scene_event.step = 4;
             }
             break;
         case 4:
@@ -75,7 +75,7 @@ MATCH void func_801F2E98(void) {
                 u8* flag;
                 u8  flag_value;
 
-                SYS_SetFlag(g_SceneEventFlags, 0x82);
+                SYS_SetFlag(g_SaveData.scene_event_flags, 0x82);
                 g_SaveData.desert.clock = 0x1E0;
                 flag                    = &g_ScenarioState.flags_01;
                 D_80146880              = 0;
@@ -87,7 +87,7 @@ MATCH void func_801F2E98(void) {
                     write_value = *flag;
                     flag_value  = write_value;
                 }
-                g_SceneEventState.step = 0xA;
+                g_SaveData.scene_event.step = 0xA;
                 flag_value &= ~1;
                 *flag = flag_value;
             }
@@ -103,15 +103,15 @@ MATCH void func_801F2E98(void) {
                 g_SaveData.return_point.pending = 0;
                 /* The scene-event flag block sits 0x120 bytes before the saved area id. */
                 SYS_ClearFlag((u8*)area - 0x120, 0x77);
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
         case 20:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
         case 30:
@@ -127,10 +127,10 @@ MATCH void func_801F2E98(void) {
                 *word = 0;
                 /* The scene-event flag block sits 0x122 bytes before the saved area byte. */
                 SYS_ClearFlag((u8*)word - 0x122, 0x77);
-                flag                   = &g_ScenarioState.flags_01;
-                value                  = *flag;
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                flag                        = &g_ScenarioState.flags_01;
+                value                       = *flag;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
                 value &= ~1;
                 *flag = value;
             }
@@ -166,7 +166,7 @@ MATCH u16 func_801F326C(u8 character_id) {
         area = CAMP_MESSAGE_AREA_LAST;
     }
     slot    = g_CharSlot[character_id];
-    fatigue = g_Characters[slot].fatigue;
+    fatigue = g_SaveData.characters[slot].fatigue;
     if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 0xA) != 0) {
         return Area_SelectIndexedEntry(row, character_id, area, fatigue);
     }
@@ -205,7 +205,7 @@ MATCH static void func_801F3444(void) {
     s16 slot;
 
     /* The flag rows lie in the save block above the record; retail reaches them from its base. */
-    flags   = &g_Characters[0].fatigue;
+    flags   = &g_SaveData.characters[0].fatigue;
     fatigue = flags[0];
     if (SYS_TestFlag(flags + 0x5A6, 0x77) != 0) {
         return;
@@ -247,12 +247,12 @@ MATCH static void func_801F3548(void) {
 
     buffer_ptr = buffer;
     count      = 0;
-    record     = g_Characters;
+    record     = g_SaveData.characters;
     do {
-        if (g_Characters[count].party_flags & 0x1) {
-            g_Characters[count].status = 0;
-            g_Characters[count].hp     = g_Characters[count].stats.max_hp;
-            g_Characters[count].ap     = g_Characters[count].stats.max_ap;
+        if (g_SaveData.characters[count].party_flags & 0x1) {
+            g_SaveData.characters[count].status = 0;
+            g_SaveData.characters[count].hp     = g_SaveData.characters[count].stats.max_hp;
+            g_SaveData.characters[count].ap     = g_SaveData.characters[count].stats.max_ap;
         }
         record += 1;
         count += 1;
@@ -261,12 +261,12 @@ MATCH static void func_801F3548(void) {
     /* Signed gate: retail tests the party byte with blez. */
     count = 0;
     if ((s16)g_Game.party_size > 0) {
-        src_base  = g_Characters;
+        src_base  = g_SaveData.characters;
         dest_base = D_80145F04;
         dest_off  = 0;
         do {
             /* Destination offset-first addition keeps retail's addu operand order. */
-            *MEM_PTR(Character, dest_off + (u32)dest_base) = src_base[g_CharSlot[g_PartyFieldOrder[count]]];
+            *MEM_PTR(Character, dest_off + (u32)dest_base) = src_base[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][count]]];
             dest_off += BATTLE_PARTY_STRIDE;
             count += 1;
         } while (count < g_PartySize);
@@ -276,7 +276,7 @@ MATCH static void func_801F3548(void) {
 MATCH void func_801F3678(void) {
     u8* flag;
 
-    if (SYS_TestFlag(g_SceneEventFlags, 119)) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 119)) {
         flag                    = &g_ScenarioState.flags_01;
         g_SaveData.desert.clock = 0x1E0;
         D_80146880              = 0;

@@ -1,5 +1,6 @@
 /* The scene start and the overlay load. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 MATCH void Scene_Start(u8 scenario_index) {
     ScenarioState* state;
@@ -17,9 +18,9 @@ MATCH void Scene_Start(u8 scenario_index) {
     state->flags_01    = 0u;
     state->unk_08      = 0u;
 
-    *(u32*)g_SceneFlagRows[(s8)scenario_index] = 0u;
-    g_SceneFlags                               = (u32*)g_SceneFlagRows[state->scenario_id];
-    ready_phase                                = GAME_REQUEST_AREA_CHANGE;
+    *(u32*)g_SaveData.scene_flag_rows[(s8)scenario_index] = 0u;
+    g_SceneFlags                                          = (u32*)g_SaveData.scene_flag_rows[state->scenario_id];
+    ready_phase                                           = GAME_REQUEST_AREA_CHANGE;
     Scene_LoadOverlay();
 
     while (!EMI_IsReady()) {

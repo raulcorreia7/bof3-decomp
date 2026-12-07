@@ -37,7 +37,7 @@ static const WinGlyphGeometry D_801D1C6C[WIN_GLYPH_GEOMETRY_COUNT] = {
 MATCH void Title_StartSelectionEffect(void) { /* func_801D1134 */
     u8 selection;
 
-    selection = g_SndBGMId;
+    selection = g_SaveData.snd_bgm_id;
 
     if (selection != 0xFFu) {
         u32 offset = selection << 2;

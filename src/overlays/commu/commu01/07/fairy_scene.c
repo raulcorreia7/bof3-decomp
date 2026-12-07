@@ -51,7 +51,7 @@ MATCH static void Fairy_Commu01PickCell(void) {
 
     pad = g_PadStates[0].pressed;
     if (pad & g_InputMasks[MENU_INPUT_CANCEL]) {
-        counter        = (u8*)&g_SceneEventState.step;
+        counter        = (u8*)&g_SaveData.scene_event.step;
         g_FairyMessage = MESSAGE_NONE;
         *counter += 1;
     } else if (pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
@@ -64,7 +64,7 @@ MATCH static void Fairy_Commu01PickCell(void) {
         switch (mode) {
             case FAIRY_CURSOR_IDLE:
             case FAIRY_CURSOR_JOBS:
-                if (Fairy_CountActiveJobs(g_SceneEventState.selection) != 0) {
+                if (Fairy_CountActiveJobs(g_SaveData.scene_event.selection) != 0) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
                     Fairy_ShowTypeMessage();
                     D_801F294C++;
@@ -73,7 +73,7 @@ MATCH static void Fairy_Commu01PickCell(void) {
                 }
                 break;
             case FAIRY_CURSOR_ROOMS:
-                if (D_801F286D[g_GameArea.area_id] < g_SceneEventState.selection) {
+                if (D_801F286D[g_GameArea.area_id] < g_SaveData.scene_event.selection) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                 } else {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
@@ -86,10 +86,10 @@ MATCH static void Fairy_Commu01PickCell(void) {
                 break;
         }
     } else {
-        Fairy_MoveCursor(&g_SceneEventState.selection);
+        Fairy_MoveCursor(&g_SaveData.scene_event.selection);
     }
     Fairy_DrawOverview();
-    Fairy_DrawCellFrame(g_SceneEventState.selection, 0);
+    Fairy_DrawCellFrame(g_SaveData.scene_event.selection, 0);
 }
 
 /* Runs the handler the saved cursor zone selects. */
@@ -128,10 +128,10 @@ MATCH static void Fairy_Commu01PickJob(void) {
     } else if (pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         g_FairyMessage = 0x44;
-        D_801D4E28     = g_SceneEventState.selection;
+        D_801D4E28     = g_SaveData.scene_event.selection;
         D_801F294D++;
     } else {
-        count     = Fairy_CountActiveJobs(g_SceneEventState.selection);
+        count     = Fairy_CountActiveJobs(g_SaveData.scene_event.selection);
         direction = INPUT_REPEATED(*pad_word, (PADLleft | PADLright));
         ordinal   = g_FairyJobOrdinal;
         if (direction & PADLright) {
@@ -150,7 +150,7 @@ MATCH static void Fairy_Commu01PickJob(void) {
         }
     }
     Fairy_DrawOverview();
-    row = &g_SceneEventState.selection;
+    row = &g_SaveData.scene_event.selection;
     Fairy_DrawCellFrame(*row, 1);
     if (*row == 0) {
         ordinal = g_FairyJobOrdinal;
@@ -195,7 +195,7 @@ MATCH static void Fairy_Commu01PickTarget(void) {
         Fairy_ShowTargetMessage(row);
     }
     Fairy_DrawOverview();
-    row = &g_SceneEventState.selection;
+    row = &g_SaveData.scene_event.selection;
     Fairy_DrawCellFrame(*row, 1);
     Fairy_DrawCellFrame(D_801D4E28, 0);
     if ((committed & BYTE_MASK) == 0) {
@@ -208,7 +208,7 @@ MATCH static void Fairy_Commu01PickTarget(void) {
             y          = (*row - FAIRY_JOB_HUNT) * 54 + (line * 7 + line_inset);
             Fairy_DrawCursor(col * 8 + 0xFA, (s16)y, 1);
         }
-        Fairy_DrawChannelBox(0xA0, 0x3E, Fairy_FindJob(g_SceneEventState.selection, g_FairyJobOrdinal), 1);
+        Fairy_DrawChannelBox(0xA0, 0x3E, Fairy_FindJob(g_SaveData.scene_event.selection, g_FairyJobOrdinal), 1);
     }
 }
 
@@ -239,10 +239,10 @@ MATCH static void Fairy_Commu01PickRoomJob(void) {
         row = g_FairyJobOrdinal;
         if (row != 0) {
             g_FairyMessage = 68;
-            D_801D4E28     = g_SceneEventState.selection;
+            D_801D4E28     = g_SaveData.scene_event.selection;
             D_801F294D++;
         } else {
-            room = g_SceneEventState.selection - 1;
+            room = g_SaveData.scene_event.selection - 1;
             if (g_FairyRooms[room * 8] == 0) {
                 D_801D4E28 = 0;
             } else {
@@ -257,7 +257,7 @@ MATCH static void Fairy_Commu01PickRoomJob(void) {
     } else {
         buttons = INPUT_REPEATED(g_PadStates[0].pressed, (PADLright | PADLleft));
         old_row = g_FairyJobOrdinal;
-        count   = Fairy_CountActiveJobs(g_SceneEventState.selection);
+        count   = Fairy_CountActiveJobs(g_SaveData.scene_event.selection);
         if (buttons & PADLleft) {
             g_FairyJobOrdinal--;
             if ((s8)g_FairyJobOrdinal < 0) {
@@ -275,7 +275,7 @@ MATCH static void Fairy_Commu01PickRoomJob(void) {
     }
 
     Fairy_DrawOverview();
-    selection = &g_SceneEventState.selection;
+    selection = &g_SaveData.scene_event.selection;
     Fairy_DrawCellFrame(*selection, 1);
     Fairy_GetJobPos(&x, &y, *selection, g_FairyJobOrdinal);
     row = g_FairyJobOrdinal;
@@ -309,7 +309,7 @@ MATCH static void Fairy_Commu01PickRoomTarget(void) {
         Fairy_ShowTargetMessage(&D_801D4E28);
     }
     Fairy_DrawOverview();
-    selection = &g_SceneEventState.selection;
+    selection = &g_SaveData.scene_event.selection;
     Fairy_DrawCellFrame(*selection, 1);
     Fairy_DrawCellFrame(D_801D4E28, 0);
     if (!(result & BYTE_MASK)) {
@@ -344,7 +344,7 @@ MATCH static void Fairy_Commu01PickRoomType(void) {
         if (type == 0xFF) {
             Fairy_AskConfirm();
         } else {
-            rooms_offset = (g_SceneEventState.selection - 1) * 8;
+            rooms_offset = (g_SaveData.scene_event.selection - 1) * 8;
             if (srow == g_FairyRooms[rooms_offset] - 4) {
                 D_801D4E2C = g_FairyRooms[rooms_offset + 1];
             } else {
@@ -379,7 +379,7 @@ MATCH static void Fairy_Commu01PickRoomType(void) {
         g_FairyMessage = g_FairyListMessages[srow];
     }
     Fairy_DrawOverview();
-    cursor = &g_SceneEventState.selection;
+    cursor = &g_SaveData.scene_event.selection;
     Fairy_DrawCellFrame(*cursor, 1);
     Fairy_GetJobPos(&x, &y, *cursor, 0);
     Fairy_DrawCursor(x, y, 1);
@@ -411,7 +411,7 @@ MATCH static void Fairy_Commu01PickRoomLine(void) {
             Fairy_AskConfirm();
         } else {
             srow         = D_801D4E28;
-            rooms_offset = (g_SceneEventState.selection - 1) * 8;
+            rooms_offset = (g_SaveData.scene_event.selection - 1) * 8;
             if (srow == g_FairyRooms[rooms_offset] - 4) {
                 D_801D4E30 = g_FairyRooms[rooms_offset + 2];
             } else {
@@ -443,7 +443,7 @@ MATCH static void Fairy_Commu01PickRoomLine(void) {
         }
     }
     Fairy_DrawOverview();
-    cursor = &g_SceneEventState.selection;
+    cursor = &g_SaveData.scene_event.selection;
     Fairy_DrawCellFrame(*cursor, 1);
     Fairy_GetJobPos(&x, &y, *cursor, 0);
     Fairy_DrawCursor(x, y, 1);
@@ -481,7 +481,7 @@ MATCH static void Fairy_Commu01PickRoomPair(void) {
         }
     }
     Fairy_DrawOverview();
-    row = &g_SceneEventState.selection;
+    row = &g_SaveData.scene_event.selection;
     Fairy_DrawCellFrame(*row, 1);
     Fairy_GetJobPos(&x, &y, *row, 0);
     Fairy_DrawCursor(x, y, 1);
@@ -520,25 +520,25 @@ MATCH static void Fairy_Commu01ConfirmRoom(void) {
             g_FairyMessage = g_FairyReturnMessage;
             D_801F294D     = g_FairyReturnStep;
         } else {
-            index = g_SceneEventSelection - 1;
+            index = g_SaveData.scene_event.selection - 1;
             if (g_FairyRooms[index * 8] != (s8)D_801D4E28 + 4 || D_801457A9[index][0] != (s8)D_801D4E2C || D_801457AA[index][0] != (s8)D_801D4E30) {
                 stale = 1;
             }
             if (stale) {
                 rec = &g_SaveData.scene_event.selection;
                 for (i = 0; i < FAIRY_JOB_COUNT; i++) {
-                    if (g_FairyJobs[i].type == *rec) {
-                        anchor                         = COMMU_REQUEST_ANCHOR(rec);
-                        g_FairyJobs[i].record_state    = 0;
-                        g_FairyJobs[i].unk_03          = 0;
-                        g_FairyJobs[i].progress_anchor = anchor;
+                    if (g_SaveData.fairy_jobs[i].type == *rec) {
+                        anchor                                   = COMMU_REQUEST_ANCHOR(rec);
+                        g_SaveData.fairy_jobs[i].record_state    = 0;
+                        g_SaveData.fairy_jobs[i].unk_03          = 0;
+                        g_SaveData.fairy_jobs[i].progress_anchor = anchor;
                     }
                 }
                 sel                      = &g_SaveData.scene_event.selection;
                 index                    = *sel - 1;
                 D_801457AB[index][0]     = 0;
                 index                    = *sel - 1;
-                (&D_801457AC)[index * 2] = g_BattleCount;
+                (&D_801457AC)[index * 2] = g_SaveData.battle_count;
             }
             cursor                      = &g_SaveData.scene_event.selection;
             /* The room-type byte leads the row the grid-line column starts. */
@@ -752,7 +752,7 @@ MATCH static void Fairy_DrawOverview(void) {
     u8    i;
     u8    job;
 
-    UI_WindowDraw(0x14, 0x12, 0x118, 0x13, 0xF2, g_WindowStyle);
+    UI_WindowDraw(0x14, 0x12, 0x118, 0x13, 0xF2, g_SaveData.window_style);
     UI_WindowDrawOutline(0x16, 0x14, 0x113, 0x0F, 0);
     if (g_FairyMessage != MESSAGE_NONE) {
         UI_TextDraw(0x1D, 0x15, UI_TEXT_NORMAL, 0xFF, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMessage));
@@ -771,7 +771,7 @@ MATCH static void Fairy_DrawOverview(void) {
         }
     }
 
-    UI_WindowDraw(0x15, 0x2E, 0x114, 0xAA, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
+    UI_WindowDraw(0x15, 0x2E, 0x114, 0xAA, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
     Fairy_DrawOverviewGrid(0x14, 0x2D);
     UI_WindowDrawOutline(0x20, 0x38, 0xA8, 0x10, 1);
 
@@ -795,7 +795,7 @@ MATCH static void Fairy_DrawOverview(void) {
     for (i = 0; i < FAIRY_OVERVIEW_ROOM_COUNT; i++) {
         UI_WindowDrawOutline((s16)(FAIRY_OVERVIEW_ROOM_X(i) + 0x20), (s16)(FAIRY_OVERVIEW_ROOM_Y(i) + 0x6B), 0x28, 0x28, 1);
         if (i >= D_801F286D[g_GameArea.area_id]) {
-            UI_WindowDraw(FAIRY_OVERVIEW_ROOM_X(i) + 0x20, FAIRY_OVERVIEW_ROOM_Y(i) + 0x6B, 0x28, 0x28, UI_WINDOW_STYLE_DARK, g_WindowStyle);
+            UI_WindowDraw(FAIRY_OVERVIEW_ROOM_X(i) + 0x20, FAIRY_OVERVIEW_ROOM_Y(i) + 0x6B, 0x28, 0x28, UI_WINDOW_STYLE_DARK, g_SaveData.window_style);
         } else {
             Fairy_DrawPiece(FAIRY_OVERVIEW_ROOM_X(i) + 0x1A, FAIRY_OVERVIEW_ROOM_Y(i) + 0x5B, 0);
             room_type = g_FairyRooms[i * 8];
@@ -899,8 +899,8 @@ MATCH static u8 Fairy_CountActiveJobs(u8 job_type) {
     s32 i;
 
     for (i = 0; i < FAIRY_JOB_COUNT; i++) {
-        if (g_FairyJobs[i].active != 0) {
-            if (g_FairyJobs[i].type == job_type) {
+        if (g_SaveData.fairy_jobs[i].active != 0) {
+            if (g_SaveData.fairy_jobs[i].type == job_type) {
                 count++;
             }
         }
@@ -916,8 +916,8 @@ MATCH static u8 Fairy_FindJob(u8 type, u8 index) {
 
     count = 0;
     for (i = 0; i < FAIRY_JOB_COUNT; i++) {
-        if (g_FairyJobs[i].active != 0) {
-            if (g_FairyJobs[i].type == type) {
+        if (g_SaveData.fairy_jobs[i].active != 0) {
+            if (g_SaveData.fairy_jobs[i].type == type) {
                 if (count == index) {
                     return (u8)i;
                 }
@@ -1091,9 +1091,9 @@ MATCH static void Fairy_DrawTypeMenu(s16 x, s16 y, u8 mode) {
     height = *count << 4;
     span   = height;
     if (mode == 0) {
-        UI_WindowDraw((u16)(x + 4), (u16)(y + 5), 0x30, span, UI_WINDOW_OPEN_TOP_LEFT | UI_WINDOW_STYLE_DARK, g_WindowStyle);
+        UI_WindowDraw((u16)(x + 4), (u16)(y + 5), 0x30, span, UI_WINDOW_OPEN_TOP_LEFT | UI_WINDOW_STYLE_DARK, g_SaveData.window_style);
     }
-    UI_WindowDraw((u16)x, (u16)y, 0x50, height | 1, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
+    UI_WindowDraw((u16)x, (u16)y, 0x50, height | 1, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
     Fairy_DrawMenuFrame((s16)x, (s16)(y - 1), span & 0xF0);
     i = 0;
     if (i < *count) {
@@ -1170,9 +1170,9 @@ MATCH static s16 Fairy_DrawOptionMenu(s16 x, s16 y, u8 type, u8 mode) {
         y = 0xD4 - height;
     }
     if (mode == 0) {
-        UI_WindowDraw((u16)(x + 4), (u16)(y + 6), 0x30, span, UI_WINDOW_OPEN_TOP_LEFT | UI_WINDOW_STYLE_DARK, g_WindowStyle);
+        UI_WindowDraw((u16)(x + 4), (u16)(y + 6), 0x30, span, UI_WINDOW_OPEN_TOP_LEFT | UI_WINDOW_STYLE_DARK, g_SaveData.window_style);
     }
-    UI_WindowDraw((u16)x, (u16)y, 0x50, height | 1, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
+    UI_WindowDraw((u16)x, (u16)y, 0x50, height | 1, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
     Fairy_DrawMenuFrame((s16)x, (s16)(y - 1), span & 0xF0);
     i = 0;
     if (i < g_FairyOptionRows[type].count) {
@@ -1252,21 +1252,21 @@ MATCH static s32 Fairy_MoveJob(s32 ordinal_offset) {
             }
         case FAIRY_CURSOR_IDLE:
         case FAIRY_CURSOR_JOBS:
-            if ((s8)D_801D4E28 == g_SceneEventState.selection) {
+            if ((s8)D_801D4E28 == g_SaveData.scene_event.selection) {
                 break;
             }
-            g_FairyCursorColumn               = g_FairySavedCursorColumn;
-            g_FairyCursorGridRow              = g_FairySavedCursorGridRow;
-            g_FairyCursorZone                 = g_FairySavedCursorZone;
-            slot                              = Fairy_FindJob(g_SceneEventState.selection, g_FairyJobOrdinal - ordinal_offset);
-            g_FairyJobs[slot].type            = D_801D4E28;
-            anchor                            = g_BattleCount;
-            g_FairyJobs[slot].record_state    = 0;
-            g_FairyJobs[slot].unk_03          = 0;
-            step                              = D_801F294C - 1;
-            g_FairyJobs[slot].progress_anchor = anchor;
-            D_801F294C                        = step;
-            committed                         = 1;
+            g_FairyCursorColumn                         = g_FairySavedCursorColumn;
+            g_FairyCursorGridRow                        = g_FairySavedCursorGridRow;
+            g_FairyCursorZone                           = g_FairySavedCursorZone;
+            slot                                        = Fairy_FindJob(g_SaveData.scene_event.selection, g_FairyJobOrdinal - ordinal_offset);
+            g_SaveData.fairy_jobs[slot].type            = D_801D4E28;
+            anchor                                      = g_SaveData.battle_count;
+            g_SaveData.fairy_jobs[slot].record_state    = 0;
+            g_SaveData.fairy_jobs[slot].unk_03          = 0;
+            step                                        = D_801F294C - 1;
+            g_SaveData.fairy_jobs[slot].progress_anchor = anchor;
+            D_801F294C                                  = step;
+            committed                                   = 1;
             break;
     }
     SND_SEPlay((committed & BYTE_MASK) ? EMI_SE_ID(SND_BANK_COMMON, 3) : EMI_SE_ID(SND_BANK_COMMON, 7));
@@ -1285,7 +1285,7 @@ MATCH static void Fairy_ShowTypeMessage(void) {
     u16 room_text_id;
 
     memcpy(text_ids, D_801D0C18, sizeof(text_ids));
-    row = g_SceneEventState.selection;
+    row = g_SaveData.scene_event.selection;
     if ((row & BYTE_MASK) == 0) {
         text_id = 0x6A;
     } else if ((row & BYTE_MASK) >= FAIRY_JOB_HUNT) {
@@ -1319,7 +1319,7 @@ MATCH static void Fairy_ShowTargetMessage(u8* target) {
     u16 row_text_id;
 
     row = *target;
-    if (row == g_SceneEventState.selection) {
+    if (row == g_SaveData.scene_event.selection) {
         text_id = 0x44;
     } else if (row == 0) {
         text_id = 0x69;

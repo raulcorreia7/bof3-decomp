@@ -1,5 +1,6 @@
 /* The scene lock toggle: step and start. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* func_8019AB5C */
 MATCH void Scene_StepToggleLock(void) {
@@ -9,7 +10,7 @@ MATCH void Scene_StepToggleLock(void) {
     work  = SELF(Actor);
     timer = work->timer;
     if (timer == 0) {
-        SYS_ClearFlag(g_SceneEventFlags, 28u);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 28u);
         Actor_Clear();
         return;
     }
@@ -28,6 +29,6 @@ MATCH void Scene_StartToggleLock(s32 frames) {
         g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[index].type         = 4;
         g_SpawnedActors[index].layer        = frames;
-        SYS_SetFlag(g_SceneEventFlags, 28);
+        SYS_SetFlag(g_SaveData.scene_event_flags, 28);
     }
 }

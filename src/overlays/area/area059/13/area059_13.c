@@ -1,5 +1,6 @@
 /* area059: one source file; the bytes show no boundary inside this image. */
 #include "area059_13.h"
+#include "menu/save_data.h"
 
 /* func_801F2C04 */
 MATCH static void UI_MessageAnswerOpen(void) {
@@ -85,9 +86,9 @@ MATCH static s32 func_801F2F34(void) {
     record         = g_ScriptWorkRecord;
     record->unk_7E = 0;
     AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);
-    step                        = 5;
-    g_SceneEventState.mode      = request;
-    g_SceneEventState.selection = step;
+    step                             = 5;
+    g_SaveData.scene_event.mode      = request;
+    g_SaveData.scene_event.selection = step;
     return 0;
 }
 

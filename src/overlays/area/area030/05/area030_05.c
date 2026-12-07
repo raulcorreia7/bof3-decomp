@@ -1,5 +1,6 @@
 /* area030: one source file; the bytes show no boundary inside this image. */
 #include "area030_05.h"
+#include "menu/save_data.h"
 
 const FishingShopOverlayHeader D_800F5000 = {{0x17}, "*%2d", {0x64, 0x72, 0x0D}};
 
@@ -443,7 +444,7 @@ MATCH static void Fishing_ShopDrawListWindow(u16 x, u16 y, u8 color) {
     s16 x2;
     s16 y2;
 
-    UI_WindowDraw(x, (y + 1), 140, 160, (color | 0x80), g_WindowStyle);
+    UI_WindowDraw(x, (y + 1), 140, 160, (color | 0x80), g_SaveData.window_style);
     Fishing_SetDrawMode(9, GFX_LAYER_UI);
     Fishing_DrawSprite(37, GFX_LAYER_UI, x, y);
 
@@ -545,7 +546,7 @@ MATCH static void Fishing_ShopDrawNeededWindow(u16 x, u16 y) {
     s16 x2;
     s16 y2;
 
-    UI_WindowDraw(x, (y + 1), 132, 66, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
+    UI_WindowDraw(x, (y + 1), 132, 66, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
 
     Fishing_SetDrawMode(9, GFX_LAYER_UI);
     Fishing_DrawSprite(37, GFX_LAYER_UI, x, y);
@@ -616,7 +617,7 @@ MATCH static void Fishing_ShopDrawQuantityWindow(u16 x, u16 y) {
     s32 offset;
     s16 y2;
 
-    UI_WindowDraw(x, y, 136, 54, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
+    UI_WindowDraw(x, y, 136, 54, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
     Fishing_SetDrawMode(8, GFX_LAYER_UI);
     Fishing_DrawSprite(51, GFX_LAYER_UI, x, y);
 

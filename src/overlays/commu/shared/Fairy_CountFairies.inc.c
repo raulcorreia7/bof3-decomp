@@ -5,7 +5,7 @@ MATCH s32 Fairy_CountFairies(void) {
     s32 index;
 
     for (index = 0; index < FAIRY_JOB_COUNT; index++) {
-        if (g_FairyJobs[index].active != 0) {
+        if (g_SaveData.fairy_jobs[index].active != 0) {
             count++;
         }
     }

@@ -1,5 +1,6 @@
 /* scena05: one object of the overlay link; its role is not known yet. */
 #include "scena05_00.h"
+#include "menu/save_data.h"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
@@ -7,7 +8,7 @@ MATCH void func_801F9384(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_UIWindowChannel & 2) {
-                switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+                switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                     case 1:
                         g_ScenarioState.sub_step = 0xF;
                         break;

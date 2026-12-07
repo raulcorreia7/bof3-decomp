@@ -1,4 +1,5 @@
 #include "shisu_00.h"
+#include "menu/save_data.h"
 
 static void Shisu_CountIngredients(void);
 static s32  Shisu_GetToppingSize(void);
@@ -49,7 +50,7 @@ MATCH void Shisu_FadeInStart(void) {
 }
 
 MATCH void Shisu_FadeInWait(void) {
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     if (WINDOW_EFFECT_IDLE()) {
         u8* step = &g_MenuStep.step;
 
@@ -65,7 +66,7 @@ MATCH void Menu_UpdateShisuStep3(void) {
 }
 
 MATCH void Shisu_FadeOutStart(void) {
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     UI_ModeSet(UI_MODE_FAST_FADE_OUT);
     Shisu_ClosePanels();
     {
@@ -86,7 +87,7 @@ MATCH void Shisu_FadeOutWait(void) {
         *step += 1;
         return;
     }
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
 }
 
 MATCH void Shisu_End(void) {
@@ -128,7 +129,7 @@ MATCH void Shisu_End(void) {
 
 /* func_801D11A4 */
 MATCH void Menu_UpdateShisuStep2(void) {
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     g_ShisuStep2SubStepHandlers[g_MenuStep.sub_step]();
 }
 

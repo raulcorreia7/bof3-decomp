@@ -1,5 +1,6 @@
 /* The skill ink steps and their sub steps. */
 #include "shop_00.h"
+#include "menu/save_data.h"
 
 static void func_801E0F78(void);
 
@@ -224,7 +225,7 @@ MATCH void Menu_SkillInkSub2Step2(void) {
     /* FAKE: pin keeps the shared 0xFF constant in a0, so its load schedules before the other constants. */
     FAKE_REG(s32, ff, "a0");
 
-    UI_MessageSetVariable(0, 5, g_Characters[D_801E6264[D_801E625C]].name);
+    UI_MessageSetVariable(0, 5, g_SaveData.characters[D_801E6264[D_801E625C]].name);
     D_80148340 = 0x75;
     if (g_UIPanelTasks[3].state == 0) {
         g_UIPanelTasks[21].active = 1;
@@ -292,7 +293,7 @@ MATCH void Menu_SkillInkSub2Step3(void) {
     u8  previous;
     s8  next;
 
-    entry      = (u8*)&g_Characters[g_UIPanelTasks[3].v.skills.member] + DECOMP_OFFSETOF(Character, abilities.skill) + g_UIPanelTasks[3].v.skills.cursor;
+    entry      = (u8*)&g_SaveData.characters[g_UIPanelTasks[3].v.skills.member] + DECOMP_OFFSETOF(Character, abilities.skill) + g_UIPanelTasks[3].v.skills.cursor;
     D_80148340 = g_Abilities[*entry].description;
     if (g_UIPanelTasks[3].state == 0) {
         g_UIPanelTasks[21].active = 1;
@@ -323,7 +324,7 @@ MATCH void Menu_SkillInkSub2Step3(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
     g_UIPanelTasks[3].v.skills.mark = GAME_NONE;
-    cell                            = (u8*)&g_Characters[g_UIPanelTasks[3].v.skills.member] + DECOMP_OFFSETOF(Character, abilities.skill) + *index;
+    cell                            = (u8*)&g_SaveData.characters[g_UIPanelTasks[3].v.skills.member] + DECOMP_OFFSETOF(Character, abilities.skill) + *index;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         u8* step;
 
@@ -427,7 +428,7 @@ MATCH void Menu_SkillInkSub2Step4(void) {
     }
     if (D_801483CD == 0) {
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-            item_ptr = (u8*)&g_Characters[D_801483A6] + DECOMP_OFFSETOF(Character, abilities.skill) + D_801483A7;
+            item_ptr = (u8*)&g_SaveData.characters[D_801483A6] + DECOMP_OFFSETOF(Character, abilities.skill) + D_801483A7;
             slot     = g_SaveData.ability_stock[*cursor_ptr];
             if ((slot != 0) || (*item_ptr != 0)) {
                 swapped                               = *item_ptr;
@@ -638,7 +639,7 @@ MATCH static void func_801E0F78(void) {
 
     D_801E6258 = 0;
     for (count = 0; count < CHAR_INDEX_COUNT; count++) {
-        if (g_Characters[count].party_flags & PARTY_FLAG_JOINED) {
+        if (g_SaveData.characters[count].party_flags & PARTY_FLAG_JOINED) {
             D_801E6264[D_801E6258++] = count;
         }
     }

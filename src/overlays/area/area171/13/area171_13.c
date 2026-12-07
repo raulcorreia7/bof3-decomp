@@ -1,5 +1,6 @@
 /* area171: one source file; the bytes show no boundary inside this image. */
 #include "area171_13.h"
+#include "menu/save_data.h"
 
 static void Area_DrawEntryCellQuads(s32 sample_ground);
 
@@ -178,7 +179,7 @@ MATCH void Area_AnswerStartInn(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(SCENE_EVENT_INN, 5);
-        g_SceneEventState.selection = 0xFF;
+        g_SaveData.scene_event.selection = 0xFF;
     }
 }
 
@@ -188,7 +189,7 @@ MATCH void func_801F3558(void) {
     g_CurrentActor->interaction_flags &= 0xFE;
 
     if (g_Game.members[0].chr.character_id == CHAR_ID_MOMO) {
-        state = &g_Characters[5].equip.weapon;
+        state = &g_SaveData.characters[5].equip.weapon;
         if (*state != 0x4B) {
             return;
         }
@@ -226,7 +227,7 @@ MATCH void func_801F3650(void) {
 /* func_801F3764 */
 MATCH void Area_ClearCellEventFlag(void) {
     if (g_GameArea.cell_type != 3) {
-        SYS_ClearFlag(g_SceneEventFlags, 116);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 116);
     }
 }
 
@@ -302,15 +303,15 @@ MATCH void func_801F3868(void) {
 }
 
 MATCH void Area_PlantHealPartyEvent(void) {
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             if (g_GameArea.cell_type == 3) {
                 UI_ModeSet(UI_MODE_WHITE_OUT);
-                g_SceneEventState.step = 1;
+                g_SaveData.scene_event.step = 1;
             } else {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
         case 1:
@@ -318,40 +319,40 @@ MATCH void Area_PlantHealPartyEvent(void) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
                 Char_RebuildPartyStats();
                 UI_ModeSet(UI_MODE_WHITE_IN);
-                g_SceneEventState.step = 2;
+                g_SaveData.scene_event.step = 2;
             }
             break;
         case 2:
             if (!WINDOW_EFFECT_BUSY()) {
                 MESSAGE_START_WAIT(MSG_AREA171_PARTY_HEALED);
-                g_SceneEventState.step = 3;
+                g_SaveData.scene_event.step = 3;
             }
             break;
         case 3:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                SYS_SetFlag(g_SceneEventFlags, 0x74);
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                SYS_SetFlag(g_SaveData.scene_event_flags, 0x74);
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
         case 10:
             if (g_Game.members[0].u.field.mode.unsigned_value == 0) {
                 Game_ClearScriptActive();
                 Scene_SetupParty(0);
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
         case 20:
             MESSAGE_START_WAIT(MSG_AREA171_PLANT_BLOCKS_ENTRANCE);
-            g_SceneEventState.step = 0x15;
+            g_SaveData.scene_event.step = 0x15;
             break;
         case 21:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
     }
@@ -362,7 +363,7 @@ MATCH u8 func_801F3CF0(s32 x, s32 y) {
     s32 cy;
 
     if (g_GameArea.cell_type == 2) {
-        if (SYS_TestFlag(g_SceneEventFlags, 115) == 0) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 115) == 0) {
             g_ScratchPad.cells.bytes[0] = 0;
             cx                          = FIX_INT(x);
             cy                          = FIX_INT(y);
@@ -395,7 +396,7 @@ MATCH u8 func_801F3CF0(s32 x, s32 y) {
 /* func_801F3EBC */
 MATCH static s32 Area_TestCellEventTrigger(void) {
     if (g_GameArea.cell_type == 3) {
-        if (!SYS_TestFlag(g_SceneEventFlags, 116)) {
+        if (!SYS_TestFlag(g_SaveData.scene_event_flags, 116)) {
             Scene_StartEvent(0x30, 0);
             return 1;
         }

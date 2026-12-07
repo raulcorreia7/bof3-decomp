@@ -1,5 +1,6 @@
 /* scena03: scene modes. */
 #include "scena03_00.h"
+#include "menu/save_data.h"
 #include "area/map.h"
 #include "common/palette_fades.h"
 
@@ -489,7 +490,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 SYS_SetFlag(g_SceneFlags, 0x16);
             } else if (g_GameLastCellType == 1 && !SYS_TestFlag(g_SceneFlags, 0x18)) {
                 Game_SetScriptActive();
-                SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+                SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 SND_BGMPlay(20, 0, BGM_CUE_SHAPE_DEFAULT);
                 g_GameFlags |= 0x80;
                 Scene_SetupParty(5);
@@ -738,7 +739,7 @@ MATCH static void Scene_Mode3Run(void) {
             if (g_ScriptVars[0] != 9) {
                 break;
             }
-            SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+            SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             SND_BGMPlay(0x55, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.sub_step = 6;
             break;
@@ -813,7 +814,7 @@ MATCH static void Scene_Mode3Run(void) {
             if (g_ScriptVars[0] != 0x1D) {
                 break;
             }
-            SND_BGMPause(g_SndBGMId);
+            SND_BGMPause(g_SaveData.snd_bgm_id);
             SND_XAStartStream(3, 1);
             g_ScenarioState.sub_step = 15;
             break;
@@ -821,7 +822,7 @@ MATCH static void Scene_Mode3Run(void) {
             if ((u8)SND_XAIsIdle() == 0) {
                 break;
             }
-            SND_BGMPlay(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+            SND_BGMPlay(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.sub_step = 16;
             g_ScriptVars[0]++;
             break;
@@ -870,7 +871,7 @@ MATCH static void Scene_Mode3Run(void) {
             if (g_ScriptVars[0] != 0x55) {
                 break;
             }
-            SND_BGMPause(g_SndBGMId);
+            SND_BGMPause(g_SaveData.snd_bgm_id);
             SND_XAStartStream(3, 1);
             g_ScenarioState.sub_step = 25;
             break;
@@ -878,7 +879,7 @@ MATCH static void Scene_Mode3Run(void) {
             if ((u8)SND_XAIsIdle() == 0) {
                 break;
             }
-            SND_BGMPlay(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+            SND_BGMPlay(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.sub_step = 26;
             g_ScriptVars[0]++;
             break;

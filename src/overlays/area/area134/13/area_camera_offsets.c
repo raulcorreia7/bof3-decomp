@@ -1,5 +1,6 @@
 /* area134: code that recurs in other area overlays. */
 #include "area134_13.h"
+#include "menu/save_data.h"
 
 /* func_801F5114 */
 MATCH static void Area_SpawnType4AtLeader(void) {
@@ -11,7 +12,7 @@ MATCH static void Area_SpawnType4AtLeader(void) {
     s32    result;
 
     SELF_SET((u8*)g_Game.members);
-    index     = g_PartyFieldOrder[0];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][0];
     y         = g_Game.members[0].screen_y.signed_value;
     x         = g_Game.members[0].screen_x.signed_value;
     selection = D_801F5724[0x150u + index];
@@ -45,7 +46,7 @@ MATCH static void Area_SpawnType1AtLeader(void) {
     s32    result;
 
     SELF_SET((u8*)g_Game.members);
-    index     = g_PartyFieldOrder[0];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][0];
     y         = g_Game.members[0].screen_y.signed_value;
     x         = g_Game.members[0].screen_x.signed_value;
     selection = D_801F5724[0x144u + index];

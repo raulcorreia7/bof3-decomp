@@ -1,5 +1,6 @@
 /* area117: one source file; the bytes show no boundary inside this image. */
 #include "area117_13.h"
+#include "menu/save_data.h"
 
 static void Area_FactoryEntranceDrawGate(void);
 
@@ -293,7 +294,7 @@ MATCH static void Area_ClaimPartySlot2Type2(void) {
 /* func_801F3F70 */
 MATCH static void Area_HiddenFactoryStartEvent2CSelection5(void) {
     Scene_StartEvent(0x2C, 0);
-    g_SceneEventState.selection = 5;
+    g_SaveData.scene_event.selection = 5;
 }
 
 /* Shared code, placed here for link order. */
@@ -378,7 +379,7 @@ MATCH void func_801F41D8(void) {
                 saved->param.vars |= BIT(index);
                 g_AreaWalkFlags |= BIT(index);
                 SELF(PartyMember)->facing = D_801F5590[bounds * 6];
-                if (SYS_TestFlag(g_SceneEventFlags, D_801F5591[bounds * 6]) != 0) {
+                if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F5591[bounds * 6]) != 0) {
                     SELF(PartyMember)->facing ^= 4;
                 }
                 Script_Request(SELF(PartyMember)->facing);
@@ -391,7 +392,7 @@ MATCH void func_801F41D8(void) {
                 }
             } else {
                 type = D_801F558C[bounds * 6 + 4];
-                if (SYS_TestFlag(g_SceneEventFlags, D_801F5591[bounds * 6]) != 0) {
+                if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F5591[bounds * 6]) != 0) {
                     type ^= 4;
                 }
                 if (SELF(PartyMember)->facing != type) {
@@ -434,10 +435,10 @@ MATCH s32 func_801F4534(s32 x, s32 y) {
     if (i == 1) {
         return 0;
     }
-    if (SYS_TestFlag(g_SceneEventFlags, 0x1C) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {
         return 0;
     }
-    SYS_ToggleFlag(g_SceneEventFlags, D_801F55F3[i * 4]);
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F55F3[i * 4]);
     Scene_StartToggleLock(0xF);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
     return 1;

@@ -1,5 +1,6 @@
 /* The config window: frame, option rows, labels, the button rows and their captions. */
 #include "start_08.h"
+#include "menu/save_data.h"
 
 static void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index);
 
@@ -31,7 +32,7 @@ static u8   s_ConfigRowFlags[8]         = {0x0C, 0x0C, 0x0E, 0x09, 0x08, 0x0C, 0
 
 /* func_801E2668 */
 MATCH void Menu_DrawConfigCommandRow(s32 icon_type, s32 icon_x, s32 icon_y) {
-    Menu_DrawCommandRow(icon_x, icon_y, 6, icon_type & BYTE_MASK, g_WindowStyle);
+    Menu_DrawCommandRow(icon_x, icon_y, 6, icon_type & BYTE_MASK, g_SaveData.window_style);
 }
 
 /* One config row's option and its current value. */
@@ -43,7 +44,7 @@ typedef struct {
 /* Draws the config window: the frame and six option rows, the selected row with its value. */
 /* func_801E26A8 */
 MATCH void Menu_DrawConfigWindow(s32 x, s32 y) {
-    ConfigPair pairs[6] = {{0, g_MessageSpeed}, {1, g_WindowStyle}, {2, g_WindowClut}, {3, g_SndMono}, {4, g_AutoRun}, {5, 0}};
+    ConfigPair pairs[6] = {{0, g_SaveData.message_speed}, {1, g_SaveData.window_style}, {2, g_SaveData.window_clut}, {3, g_SndMono}, {4, g_SaveData.auto_run}, {5, 0}};
     u16        left;
     s32        row;
     s16        i;

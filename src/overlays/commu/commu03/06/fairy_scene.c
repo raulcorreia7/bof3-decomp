@@ -1,4 +1,5 @@
 #include "commu03_06.h"
+#include "menu/save_data.h"
 
 const OverlayHeader g_EmiOverlayHeader = {ETC_OVERLAY_COMMU03};
 
@@ -26,13 +27,13 @@ MATCH void Fairy_InitMusicRoom(void) {
 
     for (i = 0; i < 7; i++) {
         for (j = 0; j < 5; j++) {
-            g_TextVariables[i][j] = g_Characters[i].name[j];
+            g_TextVariables[i][j] = g_SaveData.characters[i].name[j];
         }
         g_TextVariables[i][5] = 0;
     }
     D_801D1948 = 4;
     D_801D1940 = 0;
-    D_801D1944 = g_SndBGMId;
+    D_801D1944 = g_SaveData.snd_bgm_id;
     D_801F294D++;
 }
 
@@ -64,8 +65,8 @@ MATCH void Fairy_SelectMusicTrack(void) {
     u16           held;
     s16           cue;
 
-    index   = g_SceneEventSelection;
-    count   = D_801457AB[(g_FairyJobs[index].type - 1) << 3];
+    index   = g_SaveData.scene_event.selection;
+    count   = D_801457AB[(g_SaveData.fairy_jobs[index].type - 1) << 3];
     pad     = &g_PadStates[0].pressed;
     buttons = INPUT_REPEATED(*pad, PADLleft | PADLright);
     if (buttons != 0) {
@@ -84,13 +85,13 @@ MATCH void Fairy_SelectMusicTrack(void) {
     } else {
         held = *pad;
         if ((held & PADRdown) != 0) {
-            if (g_SndBGMId != BGM_NONE) {
-                bgm_offset = g_SndBGMId * 4;
+            if (g_SaveData.snd_bgm_id != BGM_NONE) {
+                bgm_offset = g_SaveData.snd_bgm_id * 4;
                 SND_SeqStop(*(g_SelectionSepSlots + bgm_offset), *(g_SelectionSequences + bgm_offset));
             }
             cue = D_801D1918[D_801D1940];
-            if (g_SndBGMId == cue) {
-                g_SndBGMId = BGM_NONE;
+            if (g_SaveData.snd_bgm_id == cue) {
+                g_SaveData.snd_bgm_id = BGM_NONE;
             } else {
                 SND_BGMRequest(cue);
                 D_801F294D += 1;
@@ -123,9 +124,9 @@ MATCH void Fairy_RunMusicRoomClose(void) {
 MATCH void Fairy_RestoreMusicRoomBGM(void) {
     s32 bgm_offset;
 
-    if (g_SndBGMId != BGM_NONE) {
-        if (g_SndBGMId != D_801D1944) {
-            bgm_offset = g_SndBGMId * 4;
+    if (g_SaveData.snd_bgm_id != BGM_NONE) {
+        if (g_SaveData.snd_bgm_id != D_801D1944) {
+            bgm_offset = g_SaveData.snd_bgm_id * 4;
             SND_SeqStop(*(g_SelectionSepSlots + bgm_offset), *(g_SelectionSequences + bgm_offset));
         }
     }
@@ -170,18 +171,18 @@ MATCH static void Fairy_DrawMusicRoom(s16 x, s16 y) {
     s32       sums[2];
     POLY_FT4* prim;
 
-    FAKE_NO_PROTO(UI_WindowDraw)(x, y, 0xDC, 0x6E, 0xF0, (s8)g_WindowStyle);
+    FAKE_NO_PROTO(UI_WindowDraw)(x, y, 0xDC, 0x6E, 0xF0, (s8)g_SaveData.window_style);
     UI_WindowDrawOutline(x + 4, y + 4, 0xD2, 0x66, 0);
     UI_WindowDrawOutline(x + 8, y + 8, 0xCA, 0x5E, 0);
     UI_WindowDrawOutline(x + 0x10, y + 0x12, 0xBC, 0x22, 1);
 
-    if (g_SndBGMId == D_801D1918[D_801D1940]) {
+    if (g_SaveData.snd_bgm_id == D_801D1918[D_801D1940]) {
         UI_TextDraw(x + 0x14, y + 0x17, 2, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, D_801D1940 + 0x271));
     } else {
         UI_TextDraw(x + 0x14, y + 0x17, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, D_801D1940 + 0x271));
     }
 
-    FAKE_NO_PROTO(UI_WindowDraw)(x + 0x48, y + 0x3C, 0x7C, 0xE, 1, (s8)g_WindowStyle);
+    FAKE_NO_PROTO(UI_WindowDraw)(x + 0x48, y + 0x3C, 0x7C, 0xE, 1, (s8)g_SaveData.window_style);
     UI_WindowDrawOutline(x + 0x48, y + 0x3C, 0x7C, 0xE, 1);
 
     if (g_SndMono == 0) {
@@ -273,7 +274,7 @@ MATCH static void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text) {
 MATCH static void func_801D18AC(void) {
     u8* state;
 
-    state = &g_SceneEventState.step;
+    state = &g_SaveData.scene_event.step;
     *state += 1;
 }
 

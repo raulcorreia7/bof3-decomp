@@ -1,5 +1,6 @@
 /* The damage rules: hit rolls, base damage, defense, scaling and poison damage. */
 #include "battle_03.h"
+#include "menu/save_data.h"
 
 static u32 Battle_RollBaseDamage(u8 attacker_slot, u8 target_slot, u8 skip_reduction);
 static u32 Battle_RollHitOnParty(s16 damage, u32 battler_index, u32 target_index);
@@ -172,7 +173,7 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
     if (g_Battle.flags & BATTLE_STATE_CRITICAL) {
         damage = damage * 2 + (s16)Battle_RollBaseDamage(attacker_slot, target_slot, 1) / 4;
     }
-    if (BATTLER_IS_PLAYER(target_slot) && g_PartyFormation == 2) {
+    if (BATTLER_IS_PLAYER(target_slot) && g_SaveData.party.formation == 2) {
         damage -= damage >> 2;
     }
     if (status & STATUS_POISONED) {
@@ -429,7 +430,7 @@ MATCH static void Battle_CopyMembersToCharacters(void) {
         do {
             party_slot    = index & BYTE_MASK;
             member_offset = party_slot * BATTLE_PARTY_STRIDE;
-            dest          = (Cpy16*)(&g_Characters[g_Game.members[party_slot].character_index]);
+            dest          = (Cpy16*)(&g_SaveData.characters[g_Game.members[party_slot].character_index]);
             src           = (Cpy16*)(D_80145F04 + member_offset);
             end           = (Cpy16*)(((u8*)src) + 0xA0u);
             do {
@@ -462,7 +463,7 @@ MATCH void Battle_CopyCharactersToMembers(void) {
 
         work_offset    = index * BATTLE_PARTY_STRIDE;
         template_index = g_Game.members[index].character_index;
-        src            = (Cpy16*)(&g_Characters[template_index]);
+        src            = (Cpy16*)(&g_SaveData.characters[template_index]);
         dest           = (Cpy16*)(g_Game.members[0].chr.name + work_offset);
         end            = src + 10;
         do {

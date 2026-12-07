@@ -48,7 +48,7 @@ MATCH void Menu_InnMenuHeaderIn(void) {
 
     counter = &D_80148654;
     cursor  = *counter;
-    Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - cursor * 20) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - cursor * 20) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     count = *counter;
     count--;
     *counter = count;
@@ -71,7 +71,7 @@ MATCH void Menu_InnMenuAskStay(void) {
         TEXT_Format(g_UITextFormatBuffer, D_801D0C1C, D_80148699 * 10);
         UI_MessageSetVariable(0, 8, g_UITextFormatBuffer);
         WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA1);
-        Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_Zenny);
+        Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_SaveData.zenny);
     }
     if (g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) {
         count      = D_80148652;
@@ -91,7 +91,7 @@ MATCH void Menu_InnMenuChoiceIn(void) {
     MENU_DRAW_HEADER();
     if (D_8014865C != -1) {
         WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA1);
-        Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_Zenny);
+        Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_SaveData.zenny);
     }
     count = *counter;
     count--;
@@ -112,7 +112,7 @@ MATCH void Menu_InnMenuChooseStay(void) {
     MENU_DRAW_HEADER();
     if (D_8014865C != -1) {
         WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA1);
-        Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_Zenny);
+        Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_SaveData.zenny);
     }
     prev = D_801E60F0;
     if (g_PadStates[0].pressed & PADLup) {
@@ -166,7 +166,7 @@ MATCH void Menu_InnMenuNoMoney(void) {
     Menu_InnDrawChoiceWindow(0x6E, 0x4C);
     MENU_DRAW_HEADER();
     if (D_8014865C != -1) {
-        Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_Zenny);
+        Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_SaveData.zenny);
     }
     WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA2);
     if (g_PadStates[0].pressed != 0) {
@@ -185,7 +185,7 @@ MATCH void Menu_InnMenuChoiceOut(void) {
     Menu_InnDrawChoiceWindow(*counter * 48 + 0x6E, 0x4C);
     MENU_DRAW_HEADER();
     if (D_8014865C != -1) {
-        Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_Zenny);
+        Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_SaveData.zenny);
     }
     count    = *counter;
     count    = count + 1;
@@ -791,7 +791,7 @@ MATCH void Menu_SaveCreateSlot(void) {
     SAVE_AccessFile(0, 0, 0, 0, 0);
     if (g_SaveCardStatus == CARD_EVENT_OK) {
         TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
-        TEXT_Format(g_UITextFormatBuffer, D_801D0C68, g_PlayClock.hours, g_PlayClock.minutes, g_PlayClock.seconds);
+        TEXT_Format(g_UITextFormatBuffer, D_801D0C68, g_SaveData.play_clock.hours, g_SaveData.play_clock.minutes, g_SaveData.play_clock.seconds);
         strcpy(save_name, (char*)g_UITextFormatBuffer);
         TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
         strcpy(date_label, (char*)g_UITextFormatBuffer);

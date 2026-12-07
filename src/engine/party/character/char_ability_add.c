@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 /* Stores the value in the first empty slot of a byte table. */
 MATCH s32 Char_AbilityAdd(s32 ability_id, s32 character_index, s32 to_stock, s32 mode) {

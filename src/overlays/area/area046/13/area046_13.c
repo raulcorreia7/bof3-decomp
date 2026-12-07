@@ -1,8 +1,9 @@
 /* area046: one source file; the bytes show no boundary inside this image. */
 #include "area046_13.h"
+#include "menu/save_data.h"
 
 MATCH void func_801F2C04(void) {
-    s8* step = &g_SceneEventState.step;
+    s8* step = &g_SaveData.scene_event.step;
     u8* script_var;
 
     switch (*step) {
@@ -16,9 +17,9 @@ MATCH void func_801F2C04(void) {
                 break;
             }
             Game_ClearScriptActive();
-            *script_var            = 0;
-            g_SceneEventState.mode = SCENE_EVENT_NONE;
-            *step                  = 0;
+            *script_var                 = 0;
+            g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+            *step                       = 0;
             break;
 
         case 10:
@@ -29,8 +30,8 @@ MATCH void func_801F2C04(void) {
         case 11:
             if (g_ScriptVars[1] == 0) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                *step                  = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                *step                       = 0;
             }
             break;
     }
@@ -40,13 +41,13 @@ MATCH s32 func_801F2CE4(s32 entry_x, s32 entry_y) {
     if (entry_y <= TO_COORD(33) + COORD_HALF) {
         if ((((entry_x >> 0x10) - 14) < 3U) && (Item_VitalHas(VITAL_ITEM_PASSPORT) == 0)) {
             Game_SetScriptActive();
-            g_ScriptVars[1]        = 1;
-            g_SceneEventState.mode = 0xB;
+            g_ScriptVars[1]             = 1;
+            g_SaveData.scene_event.mode = 0xB;
             if (g_ScenarioState.scenario_id < 8) {
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.step = 0;
                 return 1;
             }
-            g_SceneEventState.step = 0xA;
+            g_SaveData.scene_event.step = 0xA;
             return 1;
         }
         return 0;
@@ -63,13 +64,13 @@ MATCH static void Area_StartScrollRoute0(void) {
 MATCH static s32 Area_PressSwitch(void) {
     s32 bit;
 
-    SYS_SetFlag(g_SceneEventFlags, 112);
+    SYS_SetFlag(g_SaveData.scene_event_flags, 112);
     for (bit = 109; bit < 113; bit++) {
-        if (SYS_TestFlag(g_SceneEventFlags, bit) == 0) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, bit) == 0) {
             return 0;
         }
     }
-    SYS_SetFlag(g_SceneEventFlags, 113);
+    SYS_SetFlag(g_SaveData.scene_event_flags, 113);
     return 0;
 }
 

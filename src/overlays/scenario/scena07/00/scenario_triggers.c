@@ -1,5 +1,6 @@
 /* scena07: scenario triggers. */
 #include "scena07_00.h"
+#include "menu/save_data.h"
 
 static void func_801FD000(void);
 static void func_801FCFB4(void);
@@ -218,7 +219,7 @@ MATCH static void Scene_Mode6Run(void) {
         case 27:
             if (g_ScriptVars[0] == 0x1A) {
                 g_AreaDrawFlags = 0;
-                SND_BGMPause(g_SndBGMId);
+                SND_BGMPause(g_SaveData.snd_bgm_id);
                 UI_MessageStartArea(MSG_SCENA07_017);
                 g_GameStateIndex         = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 28;
@@ -281,7 +282,7 @@ MATCH static void Scene_Mode6Run(void) {
                 g_ScenarioState.timer    = 0x3C;
                 g_ScenarioState.sub_step = 34;
                 g_ScriptVars[0]++;
-                SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+                SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             } else {
                 g_ScenarioState.timer--;
             }
@@ -410,7 +411,7 @@ MATCH static void func_801FD0DC(void) {
             if (*progress != 0x1F) {
                 break;
             }
-            stored = &g_Characters[7].equip.weapon;
+            stored = &g_SaveData.characters[7].equip.weapon;
             if ((u8)Item_Add(ITEM_CATEGORY_WEAPON, *stored + 1, 1, 0) == 0) {
                 *progress       = 0x20;
                 g_ScriptVars[1] = 0;
@@ -440,7 +441,7 @@ MATCH static void func_801FD0DC(void) {
             if (*progress != 0x24) {
                 break;
             }
-            stored = &g_Characters[7].equip.armor;
+            stored = &g_SaveData.characters[7].equip.armor;
             if ((u8)Item_Add(ITEM_CATEGORY_ARMOR, *stored + 1, 1, 0) == 0) {
                 *progress       = 0x25;
                 g_ScriptVars[1] = 0;
@@ -615,7 +616,7 @@ MATCH static s32 Scene_Battle30Part1Begin(s32 x, s32 y) {
         if ((SYS_TestFlag(g_SceneFlags, 3) == 0) && (y <= TO_COORD(32))) {
             if ((FIX_INT(x) - 74) < 2U) {
                 Game_SetScriptActive();
-                value = g_SndBGMId * 4;
+                value = g_SaveData.snd_bgm_id * 4;
                 SND_StartDecrescendo(g_SelectionSepSlots[value], g_SelectionSepSlots[value + 1], BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_ScenarioState.step     = 4;
                 g_ScenarioState.sub_step = 0;
@@ -663,8 +664,8 @@ MATCH static void Party_RemoveThirdMember(void) {
 /* func_801FDBF4 */
 MATCH static void Party_RemoveCompanions(void) {
     Party_MemberRemove(CHAR_ID_GARR);
-    g_Characters[g_CharSlot[CHAR_ID_NINA_YOUNG]].party_flags &= ~PARTY_FLAG_JOINED;
-    g_Characters[g_CharSlot[CHAR_ID_MOMO]].party_flags &= ~PARTY_FLAG_JOINED;
-    g_Characters[g_CharSlot[CHAR_ID_PECO]].party_flags &= ~PARTY_FLAG_JOINED;
-    g_Characters[g_CharSlot[CHAR_ID_GARR]].party_flags &= ~PARTY_FLAG_JOINED;
+    g_SaveData.characters[g_CharSlot[CHAR_ID_NINA_YOUNG]].party_flags &= ~PARTY_FLAG_JOINED;
+    g_SaveData.characters[g_CharSlot[CHAR_ID_MOMO]].party_flags &= ~PARTY_FLAG_JOINED;
+    g_SaveData.characters[g_CharSlot[CHAR_ID_PECO]].party_flags &= ~PARTY_FLAG_JOINED;
+    g_SaveData.characters[g_CharSlot[CHAR_ID_GARR]].party_flags &= ~PARTY_FLAG_JOINED;
 }

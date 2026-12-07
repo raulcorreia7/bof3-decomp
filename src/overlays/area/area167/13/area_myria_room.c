@@ -61,7 +61,7 @@ MATCH static void Area_MyriaWorkersCueFlagWaitCue(void) {
         SELF(Actor)->header.step += 1;
     }
 
-    if (SYS_TestFlag(g_SceneEventFlags, 143)) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 143)) {
         if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) <= COORD_HALF) {
             if (abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y))) <= TO_COORD(1) ||
                 abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y) + 1)) <= TO_COORD(1)) {
@@ -187,9 +187,9 @@ MATCH static void func_801F3CE0(void) {
         }
         g_ScriptVars[2] = variant;
         Game_SetScriptActive();
-        g_ScriptVars[3]        = 0x40;
-        g_SceneEventState.mode = 0x20;
-        g_SceneEventState.step = 0x15;
+        g_ScriptVars[3]             = 0x40;
+        g_SaveData.scene_event.mode = 0x20;
+        g_SaveData.scene_event.step = 0x15;
     }
 }
 
@@ -202,9 +202,9 @@ MATCH static void func_801F3D54(void) {
             g_ScriptVars[2] = 2;
         }
         Game_SetScriptActive();
-        g_ScriptVars[3]        = 0x40;
-        g_SceneEventState.mode = 0x20;
-        g_SceneEventState.step = 0x14;
+        g_ScriptVars[3]             = 0x40;
+        g_SaveData.scene_event.mode = 0x20;
+        g_SaveData.scene_event.step = 0x14;
     }
 }
 
@@ -217,9 +217,9 @@ MATCH static void func_801F3DD4(void) {
             g_ScriptVars[2] = 1;
         }
         Game_SetScriptActive();
-        g_ScriptVars[3]        = 0x40;
-        g_SceneEventState.mode = 0x20;
-        g_SceneEventState.step = 0x14;
+        g_ScriptVars[3]             = 0x40;
+        g_SaveData.scene_event.mode = 0x20;
+        g_SaveData.scene_event.step = 0x14;
     }
 }
 
@@ -243,26 +243,26 @@ MATCH static void Area_MyriaWorkersSetSceneMode2(void) {
 
 MATCH static void func_801F3F58(void) {
     if (g_GameCellType == 2) {
-        if (SYS_TestFlag(g_SceneEventFlags, 76)) {
-            SYS_ClearFlag(g_SceneEventFlags, 76);
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 76)) {
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 76);
             g_ScriptState->script_index = 5;
             g_ScriptState->cursor       = 0xFFFE;
             return;
         }
-        if (!SYS_TestFlag(g_SceneEventFlags, 75)) {
+        if (!SYS_TestFlag(g_SaveData.scene_event_flags, 75)) {
             COORD_INT(SELF(Actor)->pos.z) = -0x240;
             SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
             return;
         }
     }
     if (g_GameCellType == 1) {
-        if (SYS_TestFlag(g_SceneEventFlags, 76)) {
-            SYS_ClearFlag(g_SceneEventFlags, 76);
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 76)) {
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 76);
             g_ScriptState->script_index = 4;
             g_ScriptState->cursor       = 0xFFFE;
             return;
         }
-        if (SYS_TestFlag(g_SceneEventFlags, 75)) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 75)) {
             COORD_INT(SELF(Actor)->pos.z) = 2496;
             SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
             return;
@@ -277,7 +277,7 @@ MATCH static void func_801F4080(void) {
     work = SELF(Actor);
     if (COORD_INT(work->pos.z) != 960) {
         work->header.flags &= ~ACTOR_FLAG_HIDDEN;
-        SYS_ToggleFlag(g_SceneEventFlags, 75);
+        SYS_ToggleFlag(g_SaveData.scene_event_flags, 75);
     } else {
         g_ScriptState->cursor += 8;
     }
@@ -285,15 +285,15 @@ MATCH static void func_801F4080(void) {
 
 /* func_801F40F4 */
 MATCH static void Area_MyriaWorkersSkipScriptUnlessFlag75(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, 75) == 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 75) == 0) {
         g_ScriptState->cursor += 3;
     }
 }
 
 MATCH void func_801F4140(void) {
     if (g_GameCellType == 2) {
-        if (SYS_TestFlag(g_SceneEventFlags, 74)) {
-            SYS_ClearFlag(g_SceneEventFlags, 74);
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 74)) {
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 74);
             g_ScriptState->cursor = 0xFFFE;
             if (g_GameLastCellType == 0) {
                 g_ScriptState->script_index = 7;
@@ -302,8 +302,8 @@ MATCH void func_801F4140(void) {
             g_ScriptState->script_index = 8;
             return;
         }
-        if (SYS_TestFlag(g_SceneEventFlags, 72) == 0) {
-            if (SYS_TestFlag(g_SceneEventFlags, 73) == 0) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 72) == 0) {
+            if (SYS_TestFlag(g_SaveData.scene_event_flags, 73) == 0) {
                 COORD_INT(SELF(Actor)->pos.z) = 2496;
             } else {
                 COORD_INT(SELF(Actor)->pos.z) = -0x240;
@@ -314,13 +314,13 @@ MATCH void func_801F4140(void) {
     }
 
     if (g_GameCellType == 1) {
-        if (SYS_TestFlag(g_SceneEventFlags, 74)) {
-            SYS_ClearFlag(g_SceneEventFlags, 74);
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 74)) {
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 74);
             g_ScriptState->script_index = 7;
             g_ScriptState->cursor       = 0xFFFE;
             return;
         }
-        if (SYS_TestFlag(g_SceneEventFlags, 73) == 0) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 73) == 0) {
             COORD_INT(SELF(Actor)->pos.z) = 2496;
             SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
             return;
@@ -334,14 +334,14 @@ MATCH static void func_801F42C4(void) {
     if (COORD_INT(SELF(Actor)->pos.z) != 960) {
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
         if (g_GameCellType == 1) {
-            SYS_SetFlag(g_SceneEventFlags, 72);
-            SYS_ClearFlag(g_SceneEventFlags, 73);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 72);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 73);
         } else if (g_GameCellType == 2) {
-            SYS_ClearFlag(g_SceneEventFlags, 72);
-            SYS_SetFlag(g_SceneEventFlags, 73);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 72);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 73);
         } else if (g_GameCellType == 3) {
-            SYS_ClearFlag(g_SceneEventFlags, 72);
-            SYS_ClearFlag(g_SceneEventFlags, 73);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 72);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 73);
         }
     } else {
         g_ScriptState->cursor += 8;
@@ -376,16 +376,16 @@ MATCH void func_801F4494(void) {
     u8*  mode;
     u16* countdown;
 
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             Scene_SetupParty(0);
-            g_SceneEventState.step = 1;
+            g_SaveData.scene_event.step = 1;
             break;
         case 1:
             if (g_ScriptVars[3] == 0x18) {
-                mode                   = &g_SceneEventState.mode;
-                *mode                  = 0;
-                g_SceneEventState.step = 0;
+                mode                        = &g_SaveData.scene_event.mode;
+                *mode                       = 0;
+                g_SaveData.scene_event.step = 0;
                 /* FAKE: retail reaches g_SceneEventFlags as the mode byte plus 0x63D. */
                 SYS_SetFlag(mode + 0x63D, 0x46);
                 Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_RIDE, TO_COORD(8), TO_COORD(12), AREA_ENTRY_MAP_LOADING | FACING_UP);
@@ -393,20 +393,20 @@ MATCH void func_801F4494(void) {
             break;
         case 5:
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
-            g_SceneEventState.step = 6;
-            D_801448EE             = 0xA;
+            g_SaveData.scene_event.step  = 6;
+            g_SaveData.scene_event_timer = 0xA;
             break;
         case 6:
-            if (--LOHU(D_801448EE) == 0) {
+            if (--LOHU(g_SaveData.scene_event_timer) == 0) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = 0;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = 0;
+                g_SaveData.scene_event.step = 0;
             }
             break;
         case 10:
             if (g_ScriptVars[3] == 0x64) {
                 Scene_SetupParty(5);
-                g_SceneEventState.step = 0xB;
+                g_SaveData.scene_event.step = 0xB;
             }
             break;
         case 11:
@@ -416,9 +416,9 @@ MATCH void func_801F4494(void) {
                 } else {
                     Game_RequestAreaChange(AREA_ID_MYRIA_STATION_WORKERS, TO_COORD(10), TO_COORD(30), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                 }
-                SYS_ToggleFlag(g_SceneEventFlags, 0x4B);
-                SYS_SetFlag(g_SceneEventFlags, 0x4C);
-                g_SceneEventState.step = 0xC;
+                SYS_ToggleFlag(g_SaveData.scene_event_flags, 0x4B);
+                SYS_SetFlag(g_SaveData.scene_event_flags, 0x4C);
+                g_SaveData.scene_event.step = 0xC;
             }
             break;
         case 12:
@@ -426,20 +426,20 @@ MATCH void func_801F4494(void) {
                 if (g_GameCellType == 0) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
                 }
-                g_ScriptVars[2]        = 0;
-                g_SceneEventState.mode = 0;
-                g_SceneEventState.step = 0;
+                g_ScriptVars[2]             = 0;
+                g_SaveData.scene_event.mode = 0;
+                g_SaveData.scene_event.step = 0;
             }
             break;
         case 20:
             if (g_ScriptVars[3] == 0x44) {
                 Scene_SetupParty(2);
-                g_SceneEventState.step = 0x18;
+                g_SaveData.scene_event.step = 0x18;
             }
             break;
         case 21:
             Scene_SetupParty(8);
-            g_SceneEventState.step = 0x18;
+            g_SaveData.scene_event.step = 0x18;
             break;
         case 24:
             flag = &g_ScriptVars[3];
@@ -448,32 +448,32 @@ MATCH void func_801F4494(void) {
                     *flag = 0;
                     Game_ClearScriptActive();
                     Game_RequestAreaChange(AREA_ID_MYRIA_STATION_WORKERS, TO_COORD(26) + COORD_HALF, TO_COORD(86), FACING_DOWN);
-                    SYS_ClearFlag(g_SceneEventFlags, 0x48);
-                    SYS_ClearFlag(g_SceneEventFlags, 0x49);
+                    SYS_ClearFlag(g_SaveData.scene_event_flags, 0x48);
+                    SYS_ClearFlag(g_SaveData.scene_event_flags, 0x49);
                 } else if (g_ScriptVars[2] == 1) {
                     Game_RequestAreaChange(AREA_ID_MYRIA_STATION_WORKERS, TO_COORD(32), TO_COORD(15), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
-                    SYS_SetFlag(g_SceneEventFlags, 0x48);
-                    SYS_ClearFlag(g_SceneEventFlags, 0x49);
+                    SYS_SetFlag(g_SaveData.scene_event_flags, 0x48);
+                    SYS_ClearFlag(g_SaveData.scene_event_flags, 0x49);
                 } else if (g_ScriptVars[2] == 2) {
                     Game_RequestAreaChange(AREA_ID_MYRIA_STATION_WORKERS, TO_COORD(41), TO_COORD(139), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
-                    SYS_ClearFlag(g_SceneEventFlags, 0x48);
-                    SYS_SetFlag(g_SceneEventFlags, 0x49);
+                    SYS_ClearFlag(g_SaveData.scene_event_flags, 0x48);
+                    SYS_SetFlag(g_SaveData.scene_event_flags, 0x49);
                 }
                 if (g_GameCellType == 0) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
                 }
-                SYS_SetFlag(g_SceneEventFlags, 0x4A);
-                g_SceneEventState.step = 0xC;
+                SYS_SetFlag(g_SaveData.scene_event_flags, 0x4A);
+                g_SaveData.scene_event.step = 0xC;
             }
             break;
         case 30:
-            g_SceneEventState.step = 0x1F;
+            g_SaveData.scene_event.step = 0x1F;
             break;
         case 31:
             if (!WINDOW_EFFECT_BUSY()) {
-                g_AreaSceneMode        = 0x20;
-                D_801448EE             = 0x1E;
-                g_SceneEventState.step = 0x20;
+                g_AreaSceneMode              = 0x20;
+                g_SaveData.scene_event_timer = 0x1E;
+                g_SaveData.scene_event.step  = 0x20;
             }
             break;
         case 32:
@@ -484,8 +484,8 @@ MATCH void func_801F4494(void) {
                 SYS_SetFlag(countdown + 0x31D, 0x90);
                 Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MAIN_HALL, TO_COORD(21), TO_COORD(4), FACING_LEFT);
                 g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
-                g_SceneEventState.mode = 0;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = 0;
+                g_SaveData.scene_event.step = 0;
             }
             break;
     }
@@ -520,20 +520,20 @@ MATCH s32 Area_MyriaStationWorkersStartTrigger(s32 x, s32 y) {
     if (i == 1) {
         return 0;
     }
-    SYS_ToggleFlag(g_SceneEventFlags, D_801F68B4[i * 4 + 3]);
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F68B4[i * 4 + 3]);
     Game_SetScriptActive();
-    g_SceneEventState.mode = 0x20;
-    g_SceneEventState.step = 5;
+    g_SaveData.scene_event.mode = 0x20;
+    g_SaveData.scene_event.step = 5;
     return 1;
 }
 
 /* Area_MyriaWorkersInit */
 /* func_801F49F0 */
 MATCH static void Area_MyriaWorkersInit(void) {
-    if ((g_GameCellType == 0) && (SYS_TestFlag(g_SceneEventFlags, 143) != 0) && (SYS_TestFlag(g_SceneEventFlags, 144) == 0)) {
-        g_AreaCameraOffsetZ    = 0x980;
-        g_SceneEventState.mode = 0x20;
-        g_SceneEventState.step = 0x1E;
+    if ((g_GameCellType == 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 143) != 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 144) == 0)) {
+        g_AreaCameraOffsetZ         = 0x980;
+        g_SaveData.scene_event.mode = 0x20;
+        g_SaveData.scene_event.step = 0x1E;
     }
 }
 

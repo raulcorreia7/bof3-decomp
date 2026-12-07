@@ -1,5 +1,6 @@
 /* The area link request at a cell and the checks that follow it. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 typedef struct {
     u8                 pad_00[0x20]; /* 0x00-0x1F */
@@ -40,7 +41,7 @@ MATCH bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y) {
                 choice = bank->keys[link->index];
                 count  = bank->counts[link->index];
                 for (n = 0; n < count; n++, choice++) {
-                    if (SYS_TestFlag(g_SceneFlagRows[choice->flag_row], choice->flag_bit) != 0) {
+                    if (SYS_TestFlag(g_SaveData.scene_flag_rows[choice->flag_row], choice->flag_bit) != 0) {
                         break;
                     }
                 }
@@ -101,7 +102,7 @@ MATCH void func_801A0380(s16 x, s16 y, u16 type) {
     FAKE_STACK_PADS(u8, 8);
 
     if (g_Game.flags & 0x80) {
-        result = g_SndBGMId;
+        result = g_SaveData.snd_bgm_id;
     } else {
         record = Area_EncounterFindZoneOf(x, y, type);
         if (record[7] == 0) {
@@ -115,7 +116,7 @@ MATCH void func_801A0380(s16 x, s16 y, u16 type) {
             } while (0);
             entry = *(u8**)(D_80181E40 + index);
             if (count > 0) {
-                table  = (u8*)g_SceneFlagRows; /* the row offset is added first: retail's addu order */
+                table  = (u8*)g_SaveData.scene_flag_rows; /* the row offset is added first: retail's addu order */
                 limit  = count;
                 cursor = entry + 2;
                 do {

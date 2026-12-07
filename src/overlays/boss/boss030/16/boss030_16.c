@@ -1,5 +1,6 @@
 /* boss030: one source file; the bytes show no boundary inside this image. */
 #include "boss030_16.h"
+#include "menu/save_data.h"
 
 static void Boss_EnemyScriptMode(s32 mode);
 static void Boss_EnemyScriptMode2(s32 mode);
@@ -73,7 +74,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
         (*visit_count)++;
         g_ScenarioState.sub_step = 0xC;
         Battle_EndVictory();
-        g_SndBGMId = 0x5A;
+        g_SaveData.snd_bgm_id = 0x5A;
     } else {
         Battle_EndDefeat();
     }

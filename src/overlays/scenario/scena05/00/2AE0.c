@@ -1,5 +1,6 @@
 /* scena05: one object of the overlay link; its role is not known yet. */
 #include "scena05_00.h"
+#include "menu/save_data.h"
 
 MATCH void func_801F96E0(void) {
     switch (g_ScenarioState.sub_step) {
@@ -7,7 +8,7 @@ MATCH void func_801F96E0(void) {
             if (!(g_UIWindowChannel & FRONTEND_FLAG_CONFIRM)) {
                 break;
             }
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 1:
                     UI_MessageStartArea(MSG_SCENA05_035);
                     break;

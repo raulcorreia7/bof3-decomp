@@ -1,5 +1,6 @@
 /* The leader switch: run, gather, spin and end, and the menu request. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* func_801B1AE8 */
 MATCH void Game_LeaderSwitchUpdate(void) {
@@ -212,7 +213,7 @@ MATCH void Game_LeaderSwitchPlaceMembers(void) {
             }
             /* FAKE: the loop weight on the record copy puts g_GameState in v0 ahead of the character id. */
             do {
-                src = g_Characters;
+                src = g_SaveData.characters;
                 src += g_CharSlot[g_GameState->chr.character_id];
                 g_GameState->chr = *src;
             } while (0);
@@ -390,7 +391,7 @@ MATCH void func_801B2C38(void) {
     if (g_Game.input != 0) {
         g_Game.current->u.field.mode.unsigned_value = 0U;
     } else {
-        D_801CD1D8[g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK]();
+        D_801CD1D8[g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK]();
     }
     if (g_Game.current->u.field.mode.unsigned_value == 0) {
         Script_Request(SELF(Actor)->direction);

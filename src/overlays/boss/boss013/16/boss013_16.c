@@ -1,5 +1,6 @@
 /* boss013: one source file; the bytes show no boundary inside this image. */
 #include "boss013_16.h"
+#include "menu/save_data.h"
 
 static void Boss_EnemyScriptMode(s32 mode);
 static void Boss_EnemyScriptModeEnemy2(s32 mode);
@@ -210,7 +211,7 @@ MATCH static void func_800C1F24(void) {
     u8* flags;
 
     func_801D9484();
-    SYS_CopyString(*g_TextVariables, g_Characters[D_80181B11].name, 8);
+    SYS_CopyString(*g_TextVariables, g_SaveData.characters[D_80181B11].name, 8);
     func_801DE560(2, 0, 0, 45, UI_MessageGetText(0x25U));
     D_800C26E0 = 0;
     Party_MemberLoadSprite(CHAR_ID_NINA_YOUNG, 1);
@@ -275,7 +276,7 @@ MATCH static u8 func_800C2138(u32 mode) {
                 break;
             }
             func_801D9484();
-            SYS_CopyString(*g_TextVariables, g_Characters[D_80181B11].name, 8);
+            SYS_CopyString(*g_TextVariables, g_SaveData.characters[D_80181B11].name, 8);
             func_801DE560(2, 0, 0, 0x2D, UI_MessageGetText(0x25U));
             D_800C26E0 = 0;
             SELF_SET(&D_801EB860);
@@ -310,7 +311,7 @@ MATCH static void func_800C2348(void) {
         *g_ScriptVars = 0x50;
         Battle_EndToArea();
     }
-    g_SndBGMId = 0x31;
+    g_SaveData.snd_bgm_id = 0x31;
     g_GameFlags &= 0xFF7F;
 }
 

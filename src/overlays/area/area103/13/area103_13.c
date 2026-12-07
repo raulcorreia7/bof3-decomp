@@ -1,5 +1,6 @@
 /* area103: one source file; the bytes show no boundary inside this image. */
 #include "area103_13.h"
+#include "menu/save_data.h"
 
 static void Area_ZubloInitSpirals(void);
 
@@ -959,7 +960,7 @@ MATCH static void Area_SpawnType4DAtActor(void) {
 /* func_801F58F4 */
 MATCH static void Area_ZubloStartEvent2CSelection8(void) {
     Scene_StartEvent(0x2C, 0);
-    g_SceneEventState.selection = 8;
+    g_SaveData.scene_event.selection = 8;
 }
 
 u8 D_801F5934[12] = {72, 44, 31, 128, 176, 44, 31, 128, 92, 46, 31, 128};

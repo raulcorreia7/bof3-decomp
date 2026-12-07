@@ -1,5 +1,6 @@
 /* area086: one source file; the bytes show no boundary inside this image. */
 #include "area086_13.h"
+#include "menu/save_data.h"
 
 static void func_801F2DE8(void);
 static s8   Area_FindMemberAt(s32 x, s32 y);
@@ -16,7 +17,7 @@ MATCH void func_801F2C48(void) {
 }
 
 MATCH static void func_801F2CAC(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, COORD_FRAC(SELF(Actor)->pos.x)) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, COORD_FRAC(SELF(Actor)->pos.x)) != 0) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
@@ -31,7 +32,7 @@ MATCH static void func_801F2D28(void) {
     if (SELF(Actor)->timer >= 16) {
         COORD_INT(SELF(Actor)->pos.y) = (COORD_INT(SELF(Actor)->pos.y) + 1) & 3;
         /* FAKE: retail reads SYS_ClearFlag as void(void*, u16). */
-        ((void (*)(void*, u16))SYS_ClearFlag)(g_SceneEventFlags, COORD_FRAC(SELF(Actor)->pos.x));
+        ((void (*)(void*, u16))SYS_ClearFlag)(g_SaveData.scene_event_flags, COORD_FRAC(SELF(Actor)->pos.x));
         SELF(Actor)->header.step--;
     }
     func_801F2DE8();
@@ -132,10 +133,10 @@ MATCH s32 func_801F3350(s32 x, s32 y) {
             rect = i * 4;
         } while (cell_x < D_801F3CFA[rect]);
     }
-    if (SYS_TestFlag(g_SceneEventFlags, 0x1C) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {
         return 0;
     }
-    SYS_ToggleFlag(g_SceneEventFlags, D_801F3CEF[i * 4]);
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F3CEF[i * 4]);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
     Scene_StartToggleLock(0xF);
     return 1;

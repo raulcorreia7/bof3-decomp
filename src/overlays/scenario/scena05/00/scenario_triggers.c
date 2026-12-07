@@ -1,5 +1,6 @@
 /* scena05: scenario triggers. */
 #include "scena05_00.h"
+#include "menu/save_data.h"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
@@ -13,7 +14,7 @@ MATCH void func_801FC380(void) {
             break;
         case 1:
             g_ScenarioState.sub_step = 2;
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 1:
                     Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(37), TO_COORD(174), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
                     break;
@@ -27,7 +28,7 @@ MATCH void func_801FC380(void) {
                 g_ScenarioState.sub_step = 3;
                 SYS_SetFlag(g_SceneFlags, 0x30);
                 g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
-                switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+                switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                     case 1:
                         Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(39), TO_COORD(173), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_DOWN_RIGHT);
                         break;
@@ -42,7 +43,7 @@ MATCH void func_801FC380(void) {
                 g_ScenarioState.sub_step = 4;
                 SYS_SetFlag(g_SceneFlags, 0x31);
                 g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
-                switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+                switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                     case 1:
                         Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(34), TO_COORD(114), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_DOWN_LEFT);
                         break;
@@ -55,10 +56,10 @@ MATCH void func_801FC380(void) {
         case 4:
             if (g_ScriptVars[0] == 0x4) {
                 g_ScenarioState.sub_step = 5;
-                g_Characters[CHAR_INDEX_NINA].party_flags |= PARTY_FLAG_JOINED;
-                g_Characters[CHAR_INDEX_MOMO].party_flags |= PARTY_FLAG_JOINED;
-                g_Characters[CHAR_INDEX_PECO].party_flags |= PARTY_FLAG_JOINED;
-                switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+                g_SaveData.characters[CHAR_INDEX_NINA].party_flags |= PARTY_FLAG_JOINED;
+                g_SaveData.characters[CHAR_INDEX_MOMO].party_flags |= PARTY_FLAG_JOINED;
+                g_SaveData.characters[CHAR_INDEX_PECO].party_flags |= PARTY_FLAG_JOINED;
+                switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                     case 1:
                         Scene_RunScenario(3);
                         break;
@@ -139,12 +140,12 @@ MATCH void func_801FC808(void) {
     u8 i;
 
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-        if (g_PartyFieldOrder[i] == CHAR_ID_MOMO) {
+        if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_MOMO) {
             g_ScriptVars[1] = 1;
         }
     }
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-        if (g_PartyFieldOrder[i] == CHAR_ID_PECO) {
+        if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_PECO) {
             g_ScriptVars[1] = 2;
         }
     }
@@ -308,7 +309,7 @@ MATCH static s32 func_801FD208(void) {
 
 /* func_801FD298 */
 MATCH static void Scene_JoinMomoNinaPeco(void) {
-    g_Characters[g_CharSlot[6]].party_flags |= PARTY_FLAG_JOINED;
+    g_SaveData.characters[g_CharSlot[6]].party_flags |= PARTY_FLAG_JOINED;
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_MOMO);
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);

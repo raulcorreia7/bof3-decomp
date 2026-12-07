@@ -1,5 +1,6 @@
 /* area026: one source file; the bytes show no boundary inside this image. */
 #include "area026_13.h"
+#include "menu/save_data.h"
 
 static void func_801F2D5C(s32* center, s32 radius);
 static void Area_ZubloRingDrawSegment(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);
@@ -187,7 +188,7 @@ MATCH void func_801F32B8(void) {
     s32    result;
 
     SELF_SET((Actor*)g_Game.members);
-    index     = g_PartyFieldOrder[0];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][0];
     y         = g_Game.members[0].screen_y.signed_value;
     x         = g_Game.members[0].screen_x.signed_value;
     selection = D_801F4CE0[index];

@@ -31,18 +31,9 @@ extern u16         g_SaveAreaId;
 extern u8          g_SaveEntryFacing;
 extern u32         g_SaveEntryX;
 extern u32         g_SaveEntryY;
-extern u8          g_SceneFlagRows[SCENARIO_COUNT][SCENE_FLAG_ROW_BYTES]; /* 0x80144E88 */
-/* D_80144950 */
-extern s8          g_MessageSpeed;
-/* D_80144953 */
-extern u8          g_WindowClut;
 extern u8          D_80144954;
-/* D_80144956 */
-extern u8          g_AutoRun;
 /* D_80144F28 */
 extern u8          g_SceneEventFlags[];
-/* D_80144F58 */
-extern u8          g_PartyFormation;
 /* D_80144F59. Bits 3, 4 and 5 (1 << CharacterIndex of Teepo, Rei, Momo): the first reward of that
  * character's special master was given. The master menu sets them, the start menu arms a choice
  * panel for each and the shop enables item classes 11, 13 and 14 from them. */

@@ -1,5 +1,6 @@
 /* area168: code that recurs in other area overlays. */
 #include "area168_13.h"
+#include "menu/save_data.h"
 
 static void func_801F4158_area168(s32 index, s32 row);
 
@@ -210,7 +211,7 @@ MATCH void func_801F4764(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 3) {
         Scene_StartEvent(SCENE_EVENT_INN, 0x5);
-        g_SceneEventState.selection = 0xFF;
+        g_SaveData.scene_event.selection = 0xFF;
     }
     record          = (u8*)g_ScriptWorkRecord;
     record->args[0] = D_801F4F94[g_UIMessageChoice * 2];
@@ -250,7 +251,7 @@ MATCH static s32 Area_AnswerTestKeyCard_801F48B4(void) {
 MATCH static void func_801F4920(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
-        SYS_SetFlag(g_SceneEventFlags, 143U);
+        SYS_SetFlag(g_SaveData.scene_event_flags, 143U);
         Scene_StartEvent(0x3B, 0);
     }
 }
@@ -275,34 +276,34 @@ MATCH static void Area_AnswerNavigatorExplain(void) {
 }
 
 MATCH void func_801F4A0C(void) {
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_SceneEventState.step = 1;
+                g_SaveData.scene_event.step = 1;
             }
             break;
         case 1:
             Game_RequestAreaChange(AREA_ID_MYRIA_STATION_WORKERS, 0xB0000, 0x698000, 0x89);
-            g_SceneEventState.mode = SCENE_EVENT_NONE;
-            g_SceneEventState.step = 0;
+            g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+            g_SaveData.scene_event.step = 0;
             break;
         case 10:
             Area_ScrollStartRoute(0);
-            g_SceneEventState.step = 11;
+            g_SaveData.scene_event.step = 11;
             break;
         case 11:
             if (g_ScriptVars[0] == 1) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
-                SYS_SetFlag(g_SceneEventFlags, 145);
-                g_SceneEventState.step = 12;
+                SYS_SetFlag(g_SaveData.scene_event_flags, 145);
+                g_SaveData.scene_event.step = 12;
             }
             break;
         case 12:
             if (g_ScriptVars[0] == 2) {
                 Game_ClearScriptActive();
-                g_ScriptVars[0]        = 0;
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_ScriptVars[0]             = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
     }

@@ -1,5 +1,6 @@
 /* area130: code that recurs in other area overlays. */
 #include "area130_13.h"
+#include "menu/save_data.h"
 
 #include "shared/Area_InitSpin.inc.c"
 
@@ -137,7 +138,7 @@ MATCH static void Area_FadeOutSequence(void) {
 /* func_801F37B8 */
 MATCH static void Area_PlayBGM(void) {
     SND_SeqPlay(0, 0, 0x64, 0x64);
-    g_SndBGMId = 0x83;
+    g_SaveData.snd_bgm_id = 0x83;
 }
 
 /* func_801F37F0 */
@@ -316,8 +317,8 @@ MATCH static void Area_GiveSeaCharts(void) {
 /* func_801F3C9C */
 MATCH static void Area_ParchStartEvent3F(void) {
     Game_SetScriptActive();
-    g_SceneEventState.mode      = 0x3F;
-    g_SceneEventState.selection = 0;
+    g_SaveData.scene_event.mode      = 0x3F;
+    g_SaveData.scene_event.selection = 0;
 }
 
 /* func_801F3CD0 */
@@ -329,7 +330,7 @@ MATCH void Area_ParchGiveItemEvent(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            switch (g_Characters[CHAR_INDEX_WHELP].abilities.skill[0]) {
+            switch (g_SaveData.characters[CHAR_INDEX_WHELP].abilities.skill[0]) {
                 case 0:
                     record = Item_GetRecord(ITEM_CATEGORY_ITEM, ITEM_AMMONIA);
                     strncpy((char*)g_TextVariables[0], (char*)record, ITEM_NAME_LENGTH);
@@ -370,10 +371,10 @@ MATCH void Area_ParchGiveItemEvent(void) {
                 break;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-            SYS_SetFlag(g_SceneEventFlags, 0x98);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x98);
             Game_ClearScriptActive();
-            g_SceneEventState.mode      = 0;
-            g_SceneEventState.selection = 0;
+            g_SaveData.scene_event.mode      = 0;
+            g_SaveData.scene_event.selection = 0;
             break;
     }
 }

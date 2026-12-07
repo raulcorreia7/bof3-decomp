@@ -1,5 +1,6 @@
 /* area128: one source file; the bytes show no boundary inside this image. */
 #include "area128_13.h"
+#include "menu/save_data.h"
 
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(128);
@@ -85,7 +86,7 @@ MATCH static void Area_SkipIfGarr(void) {
 MATCH void func_801F30BC(void) {
     s8* state;
 
-    state = &g_SceneEventState.step;
+    state = &g_SaveData.scene_event.step;
     switch (*state) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -101,8 +102,8 @@ MATCH void func_801F30BC(void) {
                 SYS_SetFlag(state + 0x63C, 137);
                 Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, TO_COORD(0x2A), TO_COORD(0x1A), FACING_LEFT);
             done:
-                g_SceneEventState.mode = 0;
-                *state                 = 0;
+                g_SaveData.scene_event.mode = 0;
+                *state                      = 0;
             }
             break;
     }
@@ -120,11 +121,11 @@ MATCH static void func_801F3184(void* entity) {
 
 MATCH static void func_801F31D0(void) {
     if (g_GameArea.last_area_id == AREA_ID_STEEL_BEACH_MAP) {
-        SYS_SetFlag(g_SceneEventFlags, 67);
-        SYS_ClearFlag(g_SceneEventFlags, 66);
+        SYS_SetFlag(g_SaveData.scene_event_flags, 67);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 66);
         Area_RunBundleObjects();
     }
-    if (g_ScenarioState.scenario_id >= 11 && SYS_TestFlag(g_SceneEventFlags, 67)) {
+    if (g_ScenarioState.scenario_id >= 11 && SYS_TestFlag(g_SaveData.scene_event_flags, 67)) {
         Area_CellSetCode(31, 57, 0xC0);
         Area_CellSetCode(32, 57, 0xC0);
         Area_CellSetCode(31, 58, 0xA1);

@@ -1,5 +1,6 @@
 /* scena06: beyd training. */
 #include "scena06_00.h"
+#include "menu/save_data.h"
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801F97C0 */
@@ -45,9 +46,9 @@ MATCH void Scene_BeydTrainingRun(void) {
             }
             break;
         case 6:
-            if (g_Characters[7].equip.weapon == WEAPON_NOTHING) {
+            if (g_SaveData.characters[7].equip.weapon == WEAPON_NOTHING) {
                 g_ScenarioState.sub_step = 0xE;
-            } else if (g_Characters[7].equip.armor != ARMOR_NOTHING) {
+            } else if (g_SaveData.characters[7].equip.armor != ARMOR_NOTHING) {
                 g_ScenarioState.sub_step = 0xA;
             } else {
                 g_ScenarioState.sub_step = 0xE;
@@ -133,9 +134,9 @@ MATCH void Scene_BeydTrainingRun(void) {
             }
             break;
         case 31:
-            if (g_Characters[7].equip.weapon == WEAPON_NOTHING) {
+            if (g_SaveData.characters[7].equip.weapon == WEAPON_NOTHING) {
                 g_ScenarioState.sub_step = 0x20;
-            } else if (g_Characters[7].equip.armor != ARMOR_NOTHING) {
+            } else if (g_SaveData.characters[7].equip.armor != ARMOR_NOTHING) {
                 g_ScenarioState.sub_step = 0x28;
             } else {
                 g_ScenarioState.sub_step = 0x20;
@@ -212,9 +213,9 @@ MATCH void Scene_BeydTrainingRun(void) {
             }
             break;
         case 62:
-            if (g_Characters[7].equip.weapon == WEAPON_NOTHING) {
+            if (g_SaveData.characters[7].equip.weapon == WEAPON_NOTHING) {
                 g_ScenarioState.sub_step = 0x20;
-            } else if (g_Characters[7].equip.armor != ARMOR_NOTHING) {
+            } else if (g_SaveData.characters[7].equip.armor != ARMOR_NOTHING) {
                 g_ScenarioState.sub_step = 0x28;
             } else {
                 g_ScenarioState.sub_step = 0x20;

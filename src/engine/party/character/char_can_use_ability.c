@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* Reports whether the character may use the ability in this context: 0 is locked. */
 MATCH u8 Char_CanUseAbility(s32 item_category, s32 character_index, s32 ability_type) {
@@ -12,8 +13,8 @@ MATCH u8 Char_CanUseAbility(s32 item_category, s32 character_index, s32 ability_
                 return 1;
 
             case 1:
-                character = g_CharSlot[g_PartyFieldOrder[(u8)character_index]];
-                if (g_Characters[character].ap < (u8)Char_AbilityGetCost(character, (u8)ability_type, 0)) {
+                character = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(u8)character_index]];
+                if (g_SaveData.characters[character].ap < (u8)Char_AbilityGetCost(character, (u8)ability_type, 0)) {
                     return 0;
                 }
                 if ((ability->targeting_flags & ABILITY_USABLE_IN_FIELD) != 0) {
@@ -41,10 +42,10 @@ MATCH u8 Char_CanUseAbility(s32 item_category, s32 character_index, s32 ability_
                         } while (0);
                     } while (0);
                 }
-                if ((u8)ability_type == ABILITY_BONEBREAK && LOW(g_GameBonebreakTimer) != 0) {
+                if ((u8)ability_type == ABILITY_BONEBREAK && LOW(g_SaveData.bonebreak_timer) != 0) {
                     return 0;
                 }
-                if ((u8)ability_type == ABILITY_CELERITY && LOW(g_GameCelerityTimer) != 0) {
+                if ((u8)ability_type == ABILITY_CELERITY && LOW(g_SaveData.celerity_timer) != 0) {
                     return 0;
                 }
                 if ((u8)ability_type == ABILITY_TRUMP && g_Game.members[(u8)character_index].chr.ap != 0) {

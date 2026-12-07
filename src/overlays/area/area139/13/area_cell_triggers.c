@@ -1,5 +1,6 @@
 /* area139: code that recurs in other area overlays. */
 #include "area139_13.h"
+#include "menu/save_data.h"
 
 /* func_801F42F4 */
 MATCH void Area_SetFlagForMomoLeader(void) {
@@ -8,7 +9,7 @@ MATCH void Area_SetFlagForMomoLeader(void) {
     work = g_CurrentActor;
     work[0x74] &= 0xFE;
     if (g_Game.members[0].chr.character_id == CHAR_ID_MOMO) {
-        SYS_SetFlag(g_SceneEventFlags, 77);
+        SYS_SetFlag(g_SaveData.scene_event_flags, 77);
         Area_CellSetPalette(4, 13);
         SELF(Actor)->header.flags = 0;
     }
@@ -34,7 +35,7 @@ MATCH s32 Area_FactoryOutsideCellHook(s32 x, s32 y) {
     if (i == 2) {
         return 0;
     }
-    SYS_ToggleFlag(g_SceneEventFlags, D_801F45E4[i * 4 + 3]);
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F45E4[i * 4 + 3]);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
     return 1;
 }

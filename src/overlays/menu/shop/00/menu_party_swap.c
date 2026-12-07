@@ -1,5 +1,6 @@
 /* The port tabs and the party swap: open, pick a member and replace. */
 #include "shop_00.h"
+#include "menu/save_data.h"
 #include "area/map.h"
 
 #include "overlays/menu/shared/SAVE_DrawPortTabs.inc.c"
@@ -48,16 +49,16 @@ MATCH static void Menu_PartySwapOpenInit(void) {
     /* The retail copies the whole $v0 (move t1,v0); shop_00.h declares Party_CountOrder as u8(u8), so the call is made through a word-typed pointer. */
     count         = ((s32 (*)(u8))Party_CountOrder)(0);
     search_limit  = count & BYTE_MASK;
-    record        = &g_Characters[0].character_id;
+    record        = &g_SaveData.characters[0].character_id;
     record_offset = 0;
     D_801E6250    = 0;
     do {
         order_index = 0;
-        if (((u8*)&g_Characters[0].party_flags)[record_offset] & 0x1) {
+        if (((u8*)&g_SaveData.characters[0].party_flags)[record_offset] & 0x1) {
             limit = search_limit;
             if (search_limit != 0) {
             loop_4:
-                if (*record != g_PartyFieldOrder[order_index]) {
+                if (*record != g_SaveData.party.order[PARTY_ORDER_FIELD][order_index]) {
                     order_index += 1;
                     if (order_index < limit) {
                         goto loop_4; /* retail branch */
@@ -72,7 +73,7 @@ MATCH static void Menu_PartySwapOpenInit(void) {
         }
         record += PARTY_RECORD_STRIDE;
         record_offset += PARTY_RECORD_STRIDE;
-    } while ((s32)record < (s32)&g_Characters[CHAR_INDEX_COUNT].character_id);
+    } while ((s32)record < (s32)&g_SaveData.characters[CHAR_INDEX_COUNT].character_id);
     party_count = count & BYTE_MASK;
     marked      = 0;
     if (party_count > 0) {
@@ -145,7 +146,7 @@ MATCH static void Menu_PartySwapSlideIn(void) {
     u8* timer;
     u8  count;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     Menu_PartySwapSlideRows();
     timer = &D_80148654;
     if (TIMER_EXPIRED(*timer)) {
@@ -168,7 +169,7 @@ MATCH static void Menu_PickPartyMember(void) {
     if (D_801E6254 == GAME_NONE) {
         UI_TextDraw(26, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_AREA175_PICK_ITEM));
     } else {
-        UI_MessageSetVariable(0, 5, g_Characters[MEM_PTR(u8, g_CharSlot)[D_801E6254]].name);
+        UI_MessageSetVariable(0, 5, g_SaveData.characters[MEM_PTR(u8, g_CharSlot)[D_801E6254]].name);
         UI_TextDraw(26, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_AREA175_CONFIRM_ITEM));
     }
     buttons    = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
@@ -307,7 +308,7 @@ MATCH static void Menu_PartySwapReplaceChoose(void) {
     party = g_SaveData.party.order[0];
     actor = &g_Game.members[0].chr.character_id;
     mode  = actor[0];
-    EMI_PartyLoadArchives(party[0], g_PartyFieldOrder[1], g_PartyFieldOrder[2], EMI_FAMILY_PL);
+    EMI_PartyLoadArchives(party[0], g_SaveData.party.order[PARTY_ORDER_FIELD][1], g_SaveData.party.order[PARTY_ORDER_FIELD][2], EMI_FAMILY_PL);
     if (g_SaveData.return_point.pending == 0 || (SYS_TestFlag(g_SaveData.scene_event_flags, 119) != 0 && g_GameArea.area_id != AREA_ID_ADULT_CAMP) ||
         g_GameArea.area_id == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
         g_PartySize = Party_CountOrder(PARTY_ORDER_FIELD);
@@ -411,8 +412,8 @@ MATCH static void Menu_PartySwapSlideRows(void) {
     for (slot = 0; slot < count; slot++) {
         counter = &D_80148654;
         row_y   = slot * 0x36;
-        id      = g_CharSlot[g_PartyFieldOrder[slot]];
-        Menu_DrawCharacterWindow((0x11 - (*counter * 0x28)) & HALF_MASK, (row_y + 0x3E) & 0xFFFE, id, g_Characters[id].party_flags & 0x2, 0);
+        id      = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][slot]];
+        Menu_DrawCharacterWindow((0x11 - (*counter * 0x28)) & HALF_MASK, (row_y + 0x3E) & 0xFFFE, id, g_SaveData.characters[id].party_flags & 0x2, 0);
         TEXT_Format(g_UITextFormatBuffer, D_801D0E60, slot + 1);
         row_y += 0x43;
         UI_TextDrawGlyphString(26 - (*counter * 40), row_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
@@ -420,7 +421,7 @@ MATCH static void Menu_PartySwapSlideRows(void) {
     /* FAKE: second pointer local for the post-loop use, pure-C best 85.85%. */
     counter_end = &D_80148654;
     func_801DF00C(((*counter_end * 0x2D) + 0x96) & HALF_MASK, 0x3B);
-    Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - (*counter_end * 8)) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - (*counter_end * 8)) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
 }
 
 MATCH static void func_801DF00C(s32 x, s32 y) {
@@ -445,9 +446,9 @@ MATCH static void func_801DF00C(s32 x, s32 y) {
         clut = 0;
         /* FAKE: hides the reset so the first shade test loads its own zero; pure C leaves 216 rows. */
         FAKE_OPAQUE(clut);
-        party  = g_Characters;
+        party  = g_SaveData.characters;
         record = &party[g_CharSlot[D_801E6244[row]]];
-        UI_WindowDraw(base_x, base_y, MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
+        UI_WindowDraw(base_x, base_y, MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
         Menu_DrawCharacterPortrait(x + 0x5D, base_y, record->character_id, shaded ? 1 : (record->status >> 6) & 2);
         index = clut & BYTE_MASK;
         UI_TextDraw(base_x + 20, base_y + 1, index, CHARACTER_NAME_LENGTH, record->name);
@@ -523,34 +524,34 @@ MATCH static s32 Menu_PartySwapApply(void) {
 
     if (D_80148658 == D_8014865A) {
         if (D_80148658 == 0) {
-            Menu_SwapBytes_801DF464(&g_PartyFieldOrder[D_80148659], &g_PartyFieldOrder[(s8)D_8014865D]);
+            Menu_SwapBytes_801DF464(&g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148659], &g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_8014865D]);
         } else {
             Menu_SwapBytes_801DF464(&D_801E6244[D_80148659], &D_801E6244[(s8)D_8014865D]);
         }
         return 0xFF;
     }
     if (D_80148658 == 0) {
-        field_id   = g_PartyFieldOrder[D_80148659];
+        field_id   = g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148659];
         standby_id = D_801E6244[(s8)D_8014865D];
     } else {
-        field_id   = g_PartyFieldOrder[(s8)D_8014865D];
+        field_id   = g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_8014865D];
         standby_id = D_801E6244[D_80148659];
     }
     record_offset = g_CharSlot[field_id] * PARTY_RECORD_STRIDE;
-    if (((u8*)&g_Characters[0].party_flags)[record_offset] & 0x2) {
+    if (((u8*)&g_SaveData.characters[0].party_flags)[record_offset] & 0x2) {
         return field_id;
     }
     record_offset = g_CharSlot[standby_id] * PARTY_RECORD_STRIDE;
-    if (((u8*)&g_Characters[0].party_flags)[record_offset] & 0x2) {
+    if (((u8*)&g_SaveData.characters[0].party_flags)[record_offset] & 0x2) {
         return standby_id;
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
     for (slot = 0; slot < (Party_CountOrder(PARTY_ORDER_FIELD) & BYTE_MASK); slot++) {
-        if (g_PartyFieldOrder[slot] == field_id) {
-            g_PartyFieldOrder[slot] = standby_id;
+        if (g_SaveData.party.order[PARTY_ORDER_FIELD][slot] == field_id) {
+            g_SaveData.party.order[PARTY_ORDER_FIELD][slot] = standby_id;
         }
-        if (g_PartyBattleOrder[slot] == field_id) {
-            g_PartyBattleOrder[slot] = standby_id;
+        if (g_SaveData.party.order[PARTY_ORDER_BATTLE][slot] == field_id) {
+            g_SaveData.party.order[PARTY_ORDER_BATTLE][slot] = standby_id;
         }
     }
     for (slot = 0; slot < D_801E6250; slot++) {
@@ -570,15 +571,15 @@ MATCH static void Menu_PartySwapDrawRows(void) {
     u16 y;
 
     slot = 0;
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     count = Party_CountOrder(PARTY_ORDER_FIELD);
     MENU_DRAW_HEADER();
     if (count != 0) {
         do {
-            record = g_CharSlot[g_PartyFieldOrder[slot]];
-            Menu_DrawCharacterWindow(0x11, (slot * 0x36 + 0x3E) & 0xFFFE, record, (g_Characters[record].party_flags >> 1) & 1, 0);
+            record = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][slot]];
+            Menu_DrawCharacterWindow(0x11, (slot * 0x36 + 0x3E) & 0xFFFE, record, (g_SaveData.characters[record].party_flags >> 1) & 1, 0);
             TEXT_Format(g_UITextFormatBuffer, D_801D0E60, slot + 1);
-            UI_TextDrawGlyphString(26, (s16)(slot * 54 + 67), -((g_Characters[record].party_flags & 2) != 0) & 7, g_UITextFormatBuffer);
+            UI_TextDrawGlyphString(26, (s16)(slot * 54 + 67), -((g_SaveData.characters[record].party_flags & 2) != 0) & 7, g_UITextFormatBuffer);
             slot += 1;
         } while (slot < count);
     }

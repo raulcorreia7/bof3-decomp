@@ -13,7 +13,6 @@
 #define SCRATCH_ROW_OFFSET 0x00
 
 extern u16      D_800E4C1E;
-extern s16      D_801448EE;
 extern u8       D_80144EC8[];
 extern u8       D_80145FD0;
 extern u8       D_80148660;

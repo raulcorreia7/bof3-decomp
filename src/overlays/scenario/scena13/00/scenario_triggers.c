@@ -1,5 +1,6 @@
 /* scena13: scenario triggers. */
 #include "scena13_00.h"
+#include "menu/save_data.h"
 
 static void Scene_ShowCaption(s32 message, u8 frames);
 static void Scene_RestorePalette(void);
@@ -338,7 +339,7 @@ MATCH static void Scene_Mode6BeginAtStep25(void) {
 MATCH static void func_801FB414(void) {
     SYS_SetFlag(g_SceneFlags, 28);
     Scene_StartEvent(44, 0);
-    g_SceneEventState.selection = 17;
+    g_SaveData.scene_event.selection = 17;
 }
 
 /* func_801FB464 */
@@ -414,8 +415,8 @@ MATCH s8 Scene_Scenario13TestStepTrigger(s32 x, s32 y) {
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_COLONY_OUTSIDE && SYS_TestFlag(g_SceneEventFlags, 45) != 0 && SYS_TestFlag(g_SceneFlags, 11) == 0 && (u32)(FIX_INT(x) - 10) < 2U && (u32)(FIX_INT(y) - 98) < 3U &&
-        (g_Game.members[0].facing == FACING_UP_LEFT || (u32)(g_Game.members[0].facing - 6) < 2U)) {
+    if (g_GameAreaId == AREA_ID_COLONY_OUTSIDE && SYS_TestFlag(g_SaveData.scene_event_flags, 45) != 0 && SYS_TestFlag(g_SceneFlags, 11) == 0 && (u32)(FIX_INT(x) - 10) < 2U &&
+        (u32)(FIX_INT(y) - 98) < 3U && (g_Game.members[0].facing == FACING_UP_LEFT || (u32)(g_Game.members[0].facing - 6) < 2U)) {
         g_ScriptVars[0] = 0;
         Scene_SetupParty(9);
         g_ScenarioState.step     = 3;
@@ -479,8 +480,8 @@ MATCH static void Party_SaveAndReplaceWithRyuReiNina(void) {
     u8 slot;
 
     for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
-        D_80144908[slot] = g_PartyFieldOrder[slot];
-        D_8014490B[slot] = g_PartyBattleOrder[slot];
+        D_80144908[slot] = g_SaveData.party.order[PARTY_ORDER_FIELD][slot];
+        D_8014490B[slot] = g_SaveData.party.order[PARTY_ORDER_BATTLE][slot];
     }
     for (slot = 0; slot < 3; slot++) {
         Party_MemberRemove(D_80144908[slot]);
@@ -512,7 +513,7 @@ MATCH static void Party_RestoreSavedParty(void) {
     Party_MemberJoin(ids[1]);
     Party_MemberJoin(ids[2]);
     for (slot = 3; slot < 6; slot++) {
-        g_PartyFieldOrder[slot] = D_80144908[slot];
+        g_SaveData.party.order[PARTY_ORDER_FIELD][slot] = D_80144908[slot];
     }
 }
 

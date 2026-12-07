@@ -92,12 +92,12 @@ MATCH void Game_NewGame(void) {
     g_Game.walk_flags        = world_flags | (0x4000u | AREA_WALK_ENTRY_PENDING);
     Game_RequestAreaChange(area_id, entry_x, entry_y, entry_facing);
 
-    if (LOWU(g_PlayClock) != 0u) {
-        g_GamePrevSelection = g_SndBGMId;
+    if (LOWU(g_SaveData.play_clock) != 0u) {
+        g_GamePrevSelection = g_SaveData.snd_bgm_id;
     }
 
-    g_SndBGMId       = BGM_NONE;
-    g_GameEntryState = GAME_MODE_AREA_LOAD;
+    g_SaveData.snd_bgm_id = BGM_NONE;
+    g_GameEntryState      = GAME_MODE_AREA_LOAD;
 }
 
 MATCH void Game_UpdateAreaLoad(void) {
@@ -190,7 +190,7 @@ MATCH void Game_UpdateField(void) {
             u8 selection;
 
             g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
-            selection = g_SndBGMId;
+            selection = g_SaveData.snd_bgm_id;
             if (selection != GAME_NONE && g_GamePrevSelection != selection) {
                 SND_StartDecrescendo(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence, BGM_CUE_LEVEL_DEFAULT, 16);
             }
@@ -198,7 +198,7 @@ MATCH void Game_UpdateField(void) {
                 UI_ModeSet(g_GameEntryMode);
                 Area_WaitWindowEffect(0);
             }
-            selection = g_SndBGMId;
+            selection = g_SaveData.snd_bgm_id;
             if (selection != GAME_NONE && g_GamePrevSelection != selection) {
                 SND_SeqStop(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence);
             }
@@ -294,7 +294,7 @@ MATCH void Game_MenuReturn(void) {
         D_80148661 = 0u;
     }
     g_EmiStreamFlags = 0x20;
-    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
+    EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
     while (EMI_IsReady() == 0) {
         SYS_ThreadWait(1u);
     }

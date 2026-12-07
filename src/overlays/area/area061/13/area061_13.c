@@ -1,5 +1,6 @@
 /* area061: one source file; the bytes show no boundary inside this image. */
 #include "area061_13.h"
+#include "menu/save_data.h"
 
 /* func_801F2C04 */
 MATCH static void Area_AnswerMasterApprenticeOffer(void) {
@@ -7,7 +8,7 @@ MATCH static void Area_AnswerMasterApprenticeOffer(void) {
 
     sel = g_UIMessageChoice;
     if (sel == 0) {
-        g_Zenny            = 0;
+        g_SaveData.zenny   = 0;
         g_UIMessageRequest = MSG_AREA061_MASTER_OFFER_APPRENTICE;
     } else {
         g_UIMessageRequest = MSG_AREA061_MASTER_ASK_QUIT;
@@ -38,8 +39,8 @@ MATCH static void Area_AnswerMasterComeBackStronger_801F2CF4(void) {
 /* func_801F2D38 */
 MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
-    g_SceneEventState.mode      = 4;
-    g_SceneEventState.selection = 1;
+    g_SaveData.scene_event.mode      = 4;
+    g_SaveData.scene_event.selection = 1;
     return 0;
 }
 

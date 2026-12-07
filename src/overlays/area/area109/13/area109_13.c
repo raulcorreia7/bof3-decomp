@@ -1,5 +1,6 @@
 /* area109: one source file; the bytes show no boundary inside this image. */
 #include "area109_13.h"
+#include "menu/save_data.h"
 
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(109);
@@ -39,7 +40,7 @@ MATCH static s32 Area_SwitchPatternState(void) {
     flags = 0;
     i     = 0;
     do {
-        if (SYS_TestFlag(g_SceneEventFlags, D_801F2E90[i]) != 0) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F2E90[i]) != 0) {
             flags |= 1 << i;
         }
         i++;
@@ -61,15 +62,15 @@ MATCH s32 Area_SwitchHook(s32 cell_x, s32 cell_y) {
     if (g_Game.members[0].facing != FACING_RIGHT) {
         return 0;
     }
-    if (SYS_TestFlag(g_SceneEventFlags, 0x1C) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {
         return 0;
     }
     flag_id = D_801F2E90;
     roll    = Area_SwitchPatternState() % 6;
     do {
-        SYS_ClearFlag(g_SceneEventFlags, *flag_id);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, *flag_id);
         if (roll & 1) {
-            SYS_SetFlag(g_SceneEventFlags, *flag_id);
+            SYS_SetFlag(g_SaveData.scene_event_flags, *flag_id);
         }
         flag_id += 1;
         roll >>= 1;

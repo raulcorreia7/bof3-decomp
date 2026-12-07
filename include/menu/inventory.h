@@ -24,12 +24,6 @@
 #define INV_VITAL_ITEM_SLOTS   32
 
 /* One id row and one count row per ITEM_CATEGORY_ITEM..ITEM_CATEGORY_ACCESSORY. */
-/* D_8014504C */
-extern u8 g_InventoryIds[4][INV_SLOTS_PER_CATEGORY];
-/* D_8014524C */
-extern u8 g_InventoryCounts[4][INV_SLOTS_PER_CATEGORY];
-/* D_8014544C */
-extern u8 g_VitalItemIds[INV_VITAL_ITEM_SLOTS];
 
 /* The five list titles the inventory and equip menus draw. */
 extern u8* g_MenuInventoryTitles[5];

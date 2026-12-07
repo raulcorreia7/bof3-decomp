@@ -1,16 +1,17 @@
 /* area152: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area152_13.h"
+#include "menu/save_data.h"
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
 /* func_801F2C38 */
 MATCH static void Area_Init(void) {
-    SYS_ClearFlag(g_SceneEventFlags, 117U);
-    SYS_ClearFlag(g_SceneEventFlags, 118U);
-    SYS_ClearFlag(g_SceneEventFlags, 139U);
-    SYS_ClearFlag(g_SceneEventFlags, 140U);
-    SYS_ClearFlag(g_SceneEventFlags, 141U);
-    SYS_ClearFlag(g_SceneEventFlags, 142U);
+    SYS_ClearFlag(g_SaveData.scene_event_flags, 117U);
+    SYS_ClearFlag(g_SaveData.scene_event_flags, 118U);
+    SYS_ClearFlag(g_SaveData.scene_event_flags, 139U);
+    SYS_ClearFlag(g_SaveData.scene_event_flags, 140U);
+    SYS_ClearFlag(g_SaveData.scene_event_flags, 141U);
+    SYS_ClearFlag(g_SaveData.scene_event_flags, 142U);
 }
 
 MATCH void func_801F2CA8(void){WORLD_MAP_SHOW_MESSAGE(D_801F4CF8, WORLD_MAP_MESSAGE_ROWS)}

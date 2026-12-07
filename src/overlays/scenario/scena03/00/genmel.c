@@ -1,5 +1,6 @@
 /* scena03: genmel. */
 #include "scena03_00.h"
+#include "menu/save_data.h"
 
 /* func_801FA34C */
 MATCH static void Scene_GenmelPart1Run(void) {
@@ -264,7 +265,7 @@ MATCH static void Scene_GenmelPart2Run(void) {
             if (g_ScenarioState.timer != 0) {
                 g_ScenarioState.timer--;
             } else {
-                SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+                SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 SND_XAStartStream(0, 1);
                 Char_RebuildPartyStats();
                 g_ScenarioState.sub_step = 10;

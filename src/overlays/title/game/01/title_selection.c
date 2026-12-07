@@ -1,4 +1,5 @@
 #include "game_01.h"
+#include "menu/save_data.h"
 
 /* The handler counts down the frontend timer. At zero, it selects fade phase
  * `3`, opens the window phase, rearms 900 ticks, and advances the state.
@@ -51,11 +52,11 @@ MATCH void Title_StartSelectedGame(void) { /* func_801D0E54 */
         Title_StopSelectionEffect();
         SND_SetBankLayout(0u);
         Actor_ClearAll();
-        g_PlayClock.thirtieths = 0u;
-        g_PlayClock.seconds    = 0u;
-        g_PlayClock.minutes    = 0u;
-        g_PlayClock.hours      = 0u;
-        g_AreaDrawFlags        = 0u;
+        g_SaveData.play_clock.thirtieths = 0u;
+        g_SaveData.play_clock.seconds    = 0u;
+        g_SaveData.play_clock.minutes    = 0u;
+        g_SaveData.play_clock.hours      = 0u;
+        g_AreaDrawFlags                  = 0u;
         Scene_Start(SCENARIO_TITLE);
         SYS_ThreadRegister(0, Game_UpdateMain);
         g_SysThreads[1].tail.title_screen.state = g_SysThreads[1].tail.title_screen.state + 1u;
@@ -78,7 +79,7 @@ MATCH void Title_WaitInput(void) { /* func_801D0F00 */
         u16 bank;
         g_ScenarioState.step = 1u;
         UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
-        sel  = g_SndBGMId;
+        sel  = g_SaveData.snd_bgm_id;
         bank = D_80143F20;
         SND_BGMFadeOut(sel, bank, BGM_CUE_SHAPE_DEFAULT);
         g_UITitleState = g_UITitleState + 1u;
@@ -93,7 +94,7 @@ MATCH void Title_WaitInput(void) { /* func_801D0F00 */
 /* func_801D0FB8 */
 MATCH void Title_UpdateChoicePrompt(void) { /* func_801D0FB8 */
     if (g_SysThreads[0].state == 0u) {
-        g_EmiLoadedCharacterIndex               = GAME_NONE;
+        g_SaveData.emi_loaded_character_index   = GAME_NONE;
         g_SysThreads[1].tail.title_screen.state = 0u;
     } else {
         Title_DrawChoicePrompt();

@@ -1,5 +1,6 @@
 /* scena07: battle 30. */
 #include "scena07_00.h"
+#include "menu/save_data.h"
 #include "area/map.h"
 #include "engine/game/00/game_00.h"
 
@@ -44,7 +45,7 @@ MATCH static void Scene_Battle30Part1Run(void) {
             if (g_ScriptVars[0] != 9) {
                 break;
             }
-            SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+            SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.sub_step = 4;
             break;
         case 4:

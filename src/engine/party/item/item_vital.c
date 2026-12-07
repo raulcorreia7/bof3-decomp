@@ -1,12 +1,13 @@
 /* The vital item has, add and remove. */
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 /* Scans the 0x20-byte table g_VitalItemIds for (item_id & 0xFF), returning 1 on a hit and 0 otherwise. */
 MATCH bool Item_VitalHas(s32 item_id) {
     u8* entry;
     s32 index;
 
-    entry = g_VitalItemIds;
+    entry = g_SaveData.vital_item_ids;
     index = 0;
     while ((index & BYTE_MASK) < 32U) {
         if ((item_id & BYTE_MASK) == *entry) {
@@ -23,7 +24,7 @@ MATCH s32 Item_VitalAdd(u8 item_id) {
     u8* entry;
     u32 index;
 
-    entry = g_VitalItemIds;
+    entry = g_SaveData.vital_item_ids;
     index = 0;
     while ((index & BYTE_MASK) < 32U) {
         if (*entry == 0) {
@@ -41,7 +42,7 @@ MATCH s32 Item_VitalRemove(s32 item_id) {
     u8* entry;
     s32 index;
 
-    entry = g_VitalItemIds;
+    entry = g_SaveData.vital_item_ids;
     index = 0;
     while ((index & BYTE_MASK) < 32U) {
         if (*entry == (item_id & BYTE_MASK)) {

@@ -1,5 +1,6 @@
 /* The ability stock: its list screen and the sort by cost. */
 #include "shop_00.h"
+#include "menu/save_data.h"
 
 /* Draws the ability stock panel. */
 /* func_801E112C */
@@ -101,7 +102,7 @@ MATCH void Shop_DrawSkillList(MenuPanelTask* task) {
         y += 13;
         list++;
     } while (n < 10);
-    record     = g_Characters[task->v.skills.member].name;
+    record     = g_SaveData.characters[task->v.skills.member].name;
     name_width = Game_ReadCommand(record);
     if ((u8)name_width >= 6) {
         name_width = 5;
@@ -222,7 +223,7 @@ MATCH void Shop_DrawSkillInkCount(s16 panel_x, s16 panel_y) {
     base_y = y;
 
     scaled_y = TO_COORD(y);
-    UI_WindowDraw(x + 3, y + 3, MENU_PLAY_TIME_WINDOW_WIDTH, MENU_PLAY_TIME_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw(x + 3, y + 3, MENU_PLAY_TIME_WINDOW_WIDTH, MENU_PLAY_TIME_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     y += 4;
     UI_TextDraw(x + 4, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, D_801E5D38);
     value = Item_Count(ITEM_CATEGORY_ITEM, ITEM_SKILL_INK, 0);

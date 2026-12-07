@@ -1,5 +1,6 @@
 /* magic151: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic151_03.h"
+#include "menu/save_data.h"
 
 static const StepHandlers5 s_BMagicAccessionSoloStepHandlers;
 static const StepHandlers5 s_BMagicAccessionMergeStepHandlers;
@@ -101,9 +102,9 @@ MATCH static void BMagic_AccessionSoloLoad(void) {
 
     if (SELF(PartyMember)->param.timer == 1) {
         if (g_BattleEffectBattler->facing < 2) {
-            archive_id = g_BattleDragonArchives[g_Battle.dragon_form][0][g_EmiLoadedCharacterIndex];
+            archive_id = g_BattleDragonArchives[g_Battle.dragon_form][0][g_SaveData.emi_loaded_character_index];
         } else {
-            archive_id = g_BattleDragonArchives[g_Battle.dragon_form][1][g_EmiLoadedCharacterIndex];
+            archive_id = g_BattleDragonArchives[g_Battle.dragon_form][1][g_SaveData.emi_loaded_character_index];
         }
         EMI_ArchiveLoad(archive_id);
         SELF(PartyMember)->sub.sub_step += 1;
@@ -239,7 +240,7 @@ MATCH static void BMagic_AccessionMerge(void) {
     SELF_SET(&g_Game.members[g_Battle.active_battler]);
     func_801DE190(SELF(PartyMember)->slot);
     SELF(PartyMember)->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    Party_MemberLoadSprite(D_80181B34[g_EmiLoadedCharacterIndex][0], 0);
+    Party_MemberLoadSprite(D_80181B34[g_SaveData.emi_loaded_character_index][0], 0);
     GFX_PaletteLoad(GAME_PALETTE_STAGE + SELF(PartyMember)->slot * 0x40, g_Battle.unk_D6[3]);
     func_801DDAB4(g_Game.members[g_Battle.active_battler].chr.status);
     GFX_PaletteUploadRows();

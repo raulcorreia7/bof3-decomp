@@ -1,5 +1,6 @@
 /* The shop panel modes: message, commands, zenny, equipment stat, items and cue panels. */
 #include "shop_00.h"
+#include "menu/save_data.h"
 
 static void Shop_DrawItems(MenuListPanel* panel);
 static void Shop_DrawSortWindow(MenuPanelTask* panel);
@@ -17,7 +18,7 @@ MATCH void Menu_IdleStep(void) {
 
 MATCH void Menu_MessagePanel(void) {
     g_ShopMessageStepHandlers[g_UIPanelCurrent->state]();
-    Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     if (g_UIPanelCurrent->u.message.id != 0) {
         WinDrawCueText((g_UIPanelCurrent->pos.vx + 7), (g_UIPanelCurrent->pos.vy + 3), (u16)g_UIPanelCurrent->u.message.id);
         if (g_UIPanelCurrent->u.message.id == 0x36 || (u16)(g_UIPanelCurrent->u.message.id - 0x49) < 2 || g_UIPanelCurrent->u.message.id == 0x52) {
@@ -55,7 +56,7 @@ MATCH void Menu_AdvancePanelY(void) {
 /* func_801E2AB0 */
 MATCH void Menu_ZennyPanel(void) {
     g_ShopZennyStepHandlers[g_UIPanelCurrent->state]();
-    Menu_DrawZennyWindow((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, 0, g_Zenny);
+    Menu_DrawZennyWindow((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, 0, g_SaveData.zenny);
 }
 
 /* func_801E2B14 */
@@ -97,8 +98,8 @@ MATCH void Menu_CursorFramePanel(void) {
 MATCH void Menu_EquipStatPanel(void) {
     g_ShopEquipStatStepHandlers[g_UIPanelCurrent->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
-    Menu_DrawEquipStatWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, ((u8*)g_CharSlot)[g_PartyFieldOrder[g_UIPanelCurrent->v.equip_stat.order]], g_UIPanelCurrent->v.equip_stat.item_type,
-                             g_UIPanelCurrent->v.equip_stat.item_id);
+    Menu_DrawEquipStatWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, ((u8*)g_CharSlot)[g_SaveData.party.order[PARTY_ORDER_FIELD][g_UIPanelCurrent->v.equip_stat.order]],
+                             g_UIPanelCurrent->v.equip_stat.item_type, g_UIPanelCurrent->v.equip_stat.item_id);
 }
 
 /* func_801E2C9C */
@@ -144,7 +145,7 @@ MATCH void Shop_EquipStatPanelSlideToMember(void) {
 /* func_801E2DB4 */
 MATCH void Menu_EquipmentPanel(void) {
     g_ShopEquipmentStepHandlers[g_UIPanelCurrent->state]();
-    Menu_DrawEquipmentPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->v.member.order]]);
+    Menu_DrawEquipmentPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_UIPanelCurrent->v.member.order]]);
 }
 
 /* func_801E2E30 */
@@ -195,7 +196,7 @@ MATCH static void Shop_DrawItems(MenuListPanel* panel) {
     u8  dim;
 
     UI_WindowDraw(panel->pos.x + SHOP_ITEM_LIST_SHADOW_OFFSET, panel->pos.y + SHOP_ITEM_LIST_SHADOW_OFFSET, SHOP_ITEM_LIST_WINDOW_WIDTH, SHOP_ITEM_LIST_WINDOW_HEIGHT, panel->source.items.dimmed,
-                  g_WindowStyle);
+                  g_SaveData.window_style);
 
     names = panel->names;
     y     = panel->pos.y + SHOP_ITEM_LIST_FIRST_ROW_Y;
@@ -206,7 +207,7 @@ MATCH static void Shop_DrawItems(MenuListPanel* panel) {
         price    = Shop_ApplyPercent(Item_GetPrice(group, item), panel->source.items.price_percent);
         icon     = Item_GetIcon(group, item);
         resource = Item_GetRecord(group, item);
-        if (panel->source.items.dimmed != 0 || g_Zenny < price) {
+        if (panel->source.items.dimmed != 0 || g_SaveData.zenny < price) {
             color = UI_TEXT_DIM;
             dim   = SHOP_ITEM_ICON_DIMMED;
         } else {
@@ -297,7 +298,7 @@ MATCH static void Shop_DrawBuyCountWindow(MenuPanelTask* task) {
     icon  = Item_GetRecord(group, key);
 
     UI_WindowDraw((task->pos.vx + SHOP_COUNTS_SHADOW_OFFSET) & HALF_MASK, (task->pos.vy + SHOP_COUNTS_SHADOW_OFFSET) & HALF_MASK, SHOP_COUNTS_WINDOW_WIDTH, SHOP_COUNTS_WINDOW_HEIGHT,
-                  UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+                  UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     UI_IconDraw(((u16)task->pos.vx + SHOP_COUNTS_ICON_X) & HALF_MASK, ((u16)task->pos.vy + SHOP_COUNTS_ICON_Y) & HALF_MASK, D_801E5E1C[Item_GetIcon(group, key) & BYTE_MASK], 0);
     UI_TextDraw((task->pos.vx + SHOP_COUNTS_NAME_X), (task->pos.vy + SHOP_COUNTS_NAME_Y), UI_TEXT_NORMAL, Game_ReadCommand(icon) & BYTE_MASK, icon);
 
@@ -393,7 +394,7 @@ MATCH static void Shop_DrawSaleWindow(MenuPanelTask* task) {
     price    = Shop_GetSellPrice(category, item_id, discount);
     record   = Item_GetRecord(category, item_id);
     UI_WindowDraw((task->pos.vx + SHOP_DESC_SHADOW_OFFSET) & HALF_MASK, (task->pos.vy + SHOP_DESC_SHADOW_OFFSET) & HALF_MASK, SHOP_DESC_PANEL_WIDTH, SHOP_DESC_PANEL_HEIGHT, UI_WINDOW_STYLE_PLAIN,
-                  g_WindowStyle);
+                  g_SaveData.window_style);
     UI_IconDraw(((u16)task->pos.vx + SHOP_DESC_ICON_X) & HALF_MASK, ((u16)task->pos.vy + SHOP_DESC_ICON_Y) & HALF_MASK, D_801E5E38[Item_GetIcon(category, item_id) & BYTE_MASK], 0);
     UI_TextDraw(task->pos.vx + SHOP_DESC_NAME_X, task->pos.vy + SHOP_DESC_NAME_Y, UI_TEXT_NORMAL, Game_ReadCommand(record) & BYTE_MASK, record);
     buffer = (char*)g_UITextFormatBuffer;
@@ -511,7 +512,7 @@ MATCH static void Shop_DrawSortWindow(MenuPanelTask* panel) {
 
     count = &D_801E5F0C;
 
-    UI_WindowDraw(((u16)panel->pos.vx + 3), ((u16)panel->pos.vy + 3), 101, *count * 16 + 25, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw(((u16)panel->pos.vx + 3), ((u16)panel->pos.vy + 3), 101, *count * 16 + 25, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     UI_TextDraw(((u16)panel->pos.vx + 39), ((u16)panel->pos.vy + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)D_801E5EFC[0]);
     UI_SpriteDrawRun((u16)panel->pos.vx, (u16)panel->pos.vy, g_MenuSortWindowHeader, UI_SPRITE_ALT_PAGE);
     i = 0;
@@ -732,16 +733,16 @@ MATCH static s32 Shop_IsTypeEnabled(s32 item_class) {
 
     switch (item_class & BYTE_MASK) {
         case 11:
-            enabled = g_PartyMenuFlags & 0x8;
+            enabled = g_SaveData.party.menu_flags & 0x8;
             break;
         case 12:
-            enabled = SYS_TestFlag(g_SceneEventFlags, 108);
+            enabled = SYS_TestFlag(g_SaveData.scene_event_flags, 108);
             break;
         case 13:
-            enabled = g_PartyMenuFlags & 0x10;
+            enabled = g_SaveData.party.menu_flags & 0x10;
             break;
         case 14:
-            enabled = g_PartyMenuFlags & 0x20;
+            enabled = g_SaveData.party.menu_flags & 0x20;
             break;
         default:
             goto scan;
@@ -778,7 +779,7 @@ MATCH static bool Party_HasSkill(s32 item_id) {
     u8  j;
 
     for (j = 0; j < CHAR_INDEX_WHELP; j++) {
-        abilities = g_Characters[0].abilities.skill + j * sizeof(Character);
+        abilities = g_SaveData.characters[0].abilities.skill + j * sizeof(Character);
         for (i = 0; i < CHARACTER_ABILITY_COUNT; i++) {
             if (*abilities == (item_id & BYTE_MASK)) {
                 return 1;
@@ -801,7 +802,7 @@ MATCH static void Menu_DrawCuePanel(MenuPanelTask* panel_task) {
     u8* bytes;
 
     bytes = (u8*)panel_task;
-    UI_WindowDraw((u16)(panel_task->pos.vx + 3), (u16)(panel_task->pos.vy + 3), 154, 57, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw((u16)(panel_task->pos.vx + 3), (u16)(panel_task->pos.vy + 3), 154, 57, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     Menu_DrawPanelFrame(panel_task->pos.vx, panel_task->pos.vy, 18, 6);
     WinDrawCueText((panel_task->pos.vx + 14), (panel_task->pos.vy + 4), bytes[0xA] | 0x100);
 }

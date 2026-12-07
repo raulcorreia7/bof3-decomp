@@ -1,5 +1,6 @@
 /* The config screen steps: header, options and buttons. */
 #include "start_08.h"
+#include "menu/save_data.h"
 
 /* func_801E1680 */
 MATCH void Menu_RunConfigStep(void) {
@@ -20,8 +21,8 @@ MATCH void Menu_ConfigFadeIn(void) {
 
 /* func_801E1734 */
 MATCH void Menu_ConfigShow(void) {
-    Menu_DrawClutStrip(g_WindowClut);
-    Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
+    Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     Menu_DrawConfigWindow(0x1C, 0x40);
     Menu_DrawConfigCommandRow(0xFF, 0x70, 0x26);
     if (WINDOW_EFFECT_IDLE()) {
@@ -39,8 +40,8 @@ MATCH void Menu_ConfigSlideIn(void) {
     if (D_80148654 == 5) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
-    Menu_DrawClutStrip(g_WindowClut);
-    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - D_80148654 * 0x10) & 0xFFF0, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - D_80148654 * 0x10) & 0xFFF0, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     Menu_DrawConfigWindow((D_80148654 << 6) | 0x1C, 0x40);
     Menu_DrawConfigCommandRow(0xFF, 0x70, 0x26 - D_80148654 * 0x10);
     next       = D_80148654 - 1;
@@ -59,8 +60,8 @@ MATCH void Menu_ConfigChooseHeader(void) {
     s32 pressed;
 
     D_80148654 = 0;
-    Menu_DrawClutStrip(g_WindowClut);
-    Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
+    Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     WinDrawCueText(28, 19, (u16)((s8)D_80148655 + 0xBC));
     Menu_DrawConfigWindow(0x1C, 0x40);
     Menu_DrawConfigCommandRow(0xFF, 0x70, 0x26);
@@ -103,18 +104,18 @@ MATCH void Menu_ConfigChooseHeader(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         Menu_DrawConfigCommandRow((u8)*mode, 0x70, 0x26);
         UI_CursorDraw(((*mode * 0x30) + 0x76) & 0xFFFE, 42, 0);
-        g_MessageSpeed                  = 1;
+        g_SaveData.message_speed        = 1;
         g_InputMasks[INPUT_SLOT_SPEAK]  = PADRdown | PADL2 | PADR2;
         g_InputMasks[INPUT_SLOT_MOVE]   = PADRright;
         g_InputMasks[INPUT_SLOT_ACTION] = PADRup;
         g_InputMasks[INPUT_SLOT_MENU]   = PADRleft;
         g_InputMasks[INPUT_SLOT_VIEW]   = PADR1;
-        g_WindowStyle                   = 0;
-        g_WindowClut                    = 0;
+        g_SaveData.window_style         = 0;
+        g_SaveData.window_clut          = 0;
         g_SndMono                       = 0;
         D_80144954                      = 0;
         D_80144955                      = 0;
-        g_AutoRun                       = 0;
+        g_SaveData.auto_run             = 0;
         g_InputMasks[INPUT_SLOT_CHANGE] = PADL1;
         return;
     }
@@ -148,8 +149,8 @@ MATCH void Menu_ConfigChooseOption(void) {
     s32  input;
 
     selection = &D_80148655;
-    Menu_DrawClutStrip(g_WindowClut);
-    Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
+    Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     WinDrawCueText(28, 19, (u16)((s8)*selection + 0xBC));
     Menu_DrawConfigWindow(0x1C, 0x40);
     Menu_DrawConfigCommandRow(*selection, 0x70, 0x26);
@@ -283,8 +284,8 @@ MATCH void Menu_ConfigChooseButtons(void) {
     s32 i;
     u8* step;
 
-    Menu_DrawClutStrip(g_WindowClut);
-    Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
+    Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     Menu_DrawConfigWindow(0x1C, 0x40);
     cursor = &D_80148655;
     Menu_DrawConfigCommandRow(*cursor, 0x70, 0x26);
@@ -294,7 +295,7 @@ MATCH void Menu_ConfigChooseButtons(void) {
         cue = (u16)cue;
         WinDrawCueText(28, 19, cue);
     } else {
-        WinDrawCueText(28, 19, (g_AutoRun == 0) ? 0xC5 : 0xCA);
+        WinDrawCueText(28, 19, (g_SaveData.auto_run == 0) ? 0xC5 : 0xCA);
     }
     Menu_DrawButtonConfigWindow(0xA8, 0x62);
     UI_CursorDraw(0xB0, (((s8)D_80148655 - 8) * 0x12 + 0x6A) & 0xFFFE, 0);
@@ -365,9 +366,9 @@ MATCH void Menu_ConfigSlideOut(void) {
     u8* level;
     u8  value;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     if (g_GameEntryState == GAME_MODE_FIELD) {
-        Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+        Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
         Menu_DrawConfigWindow(0x1C, 0x40);
         Menu_DrawConfigCommandRow(0, 0x70, 0x26);
         UI_ModeSet(UI_MODE_FADE_OUT);
@@ -376,7 +377,7 @@ MATCH void Menu_ConfigSlideOut(void) {
         return;
     }
     level = &D_80148654;
-    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - *level * 0x10) & 0xFFF0, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - *level * 0x10) & 0xFFF0, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     Menu_DrawConfigWindow((*level << 6) | 0x1C, 0x40);
     Menu_DrawConfigCommandRow(0, 0x70, 0x26 - *level * 0x10);
     value  = *level + 1;

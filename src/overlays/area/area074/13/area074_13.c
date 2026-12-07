@@ -1,5 +1,6 @@
 /* area074: one source file; the bytes show no boundary inside this image. */
 #include "area074_13.h"
+#include "menu/save_data.h"
 
 /* func_801F2C04 */
 MATCH static s32 Area_AnswerMasterApprentice(void) {
@@ -79,8 +80,8 @@ MATCH static void func_801F2E74(void) {
 /* func_801F2E94 */
 MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
-    g_SceneEventState.mode      = 4;
-    g_SceneEventState.selection = 7;
+    g_SaveData.scene_event.mode      = 4;
+    g_SaveData.scene_event.selection = 7;
     return 0;
 }
 

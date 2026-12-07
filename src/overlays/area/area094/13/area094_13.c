@@ -1,5 +1,6 @@
 /* area094: one source file; the bytes show no boundary inside this image. */
 #include "area094_13.h"
+#include "menu/save_data.h"
 
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(94);
@@ -124,7 +125,7 @@ MATCH void func_801F3050(void) {
     u8* work;
 
     SELF_SET((u8*)g_Game.members);
-    index     = g_PartyFieldOrder[0];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][0];
     y         = g_Game.members[0].screen_y.signed_value;
     x         = g_Game.members[0].screen_x.signed_value;
     selection = (D_801F3504 + 8)[index];
@@ -152,7 +153,7 @@ MATCH void Area_ClaimSlotType1AtMember1(void) {
     u8* work;
 
     SELF_SET((u8*)&g_Game.members[1]);
-    index     = g_PartyFieldOrder[1];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
     y         = g_Game.members[1].screen_y.signed_value;
     x         = g_Game.members[1].screen_x.signed_value;
     selection = (D_801F3504 + 16)[index];
@@ -173,7 +174,7 @@ MATCH void Area_ClaimSlotType1AtMember2(void) {
     u8* work;
 
     SELF_SET((u8*)&g_Game.members[2]);
-    index     = g_PartyFieldOrder[2];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][2];
     y         = g_Game.members[2].screen_y.signed_value;
     x         = g_Game.members[2].screen_x.signed_value;
     selection = (D_801F3504 + 16)[index];
@@ -205,7 +206,7 @@ MATCH void Area_ClaimSlotType4AtMember1(void) {
     u8* work;
 
     SELF_SET((u8*)&g_Game.members[1]);
-    index     = g_PartyFieldOrder[1];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
     y         = g_Game.members[1].screen_y.signed_value;
     x         = g_Game.members[1].screen_x.signed_value;
     selection = (D_801F3504 + 8)[index];
@@ -226,7 +227,7 @@ MATCH void Area_ClaimSlotType4AtMember2(void) {
     u8* work;
 
     SELF_SET((u8*)&g_Game.members[2]);
-    index     = g_PartyFieldOrder[2];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][2];
     y         = g_Game.members[2].screen_y.signed_value;
     x         = g_Game.members[2].screen_x.signed_value;
     selection = (D_801F3504 + 8)[index];
@@ -253,8 +254,8 @@ MATCH void Area_ClaimPartySlot0Type4(void) {
 /* func_801F3460 */
 MATCH void Area_InitFromLastArea(void) {
     if (g_GameArea.last_area_id == AREA_ID_STEEL_BEACH_MAP) {
-        SYS_SetFlag(g_SceneEventFlags, 66);
-        SYS_ClearFlag(g_SceneEventFlags, 67);
+        SYS_SetFlag(g_SaveData.scene_event_flags, 66);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 67);
         Area_RunBundleObjects();
     }
 }

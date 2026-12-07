@@ -32,7 +32,7 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
         item = *ids;
         if (item != 0) {
             unusable = false;
-            if (task->v.items.dimmed != 0 || (Item_PassesTest(task->v.items.type, g_CharSlot[g_PartyFieldOrder[(s8)D_80148656]], task->v.items.group, item) & BYTE_MASK) == 0) {
+            if (task->v.items.dimmed != 0 || (Item_PassesTest(task->v.items.type, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_80148656]], task->v.items.group, item) & BYTE_MASK) == 0) {
                 unusable = true;
             }
             dim         = unusable;

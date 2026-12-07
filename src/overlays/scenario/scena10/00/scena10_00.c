@@ -1,5 +1,6 @@
 /* scena10: one source file; the bytes show no boundary inside this image. */
 #include "scena10_00.h"
+#include "menu/save_data.h"
 
 const u32 g_SceneOverlayHeader = 0X010F;
 
@@ -254,7 +255,7 @@ MATCH static void Scene_PartsBoardDrawCounts(void) {
     u8       i;
 
     rect = &g_ItemWindowBoxes[4];
-    UI_WindowDraw(rect->box.x, rect->box.y, rect->box.w, rect->box.h, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw(rect->box.x, rect->box.y, rect->box.w, rect->box.h, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     x = rect->box.x + 8;
     y = rect->box.y + 4;
     i = 0;
@@ -276,7 +277,7 @@ MATCH static void func_801F7C34(void) {
     RectU16*  rect;
 
     rect = &g_ItemWindowBoxes[6];
-    func_801AE3F0((u16)rect->box.x, (u16)rect->box.y, rect->box.w, rect->box.h, 0, g_WindowStyle);
+    func_801AE3F0((u16)rect->box.x, (u16)rect->box.y, rect->box.w, rect->box.h, 0, g_SaveData.window_style);
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
@@ -290,7 +291,7 @@ MATCH static void func_801F7C34(void) {
 
 /* Draw the "Choose parts" window with its item list and cursor, then place and step the cursor actor. */
 MATCH static void Scene_PartsBoardDrawWindow(void) {
-    UI_WindowDraw(g_ItemWindowBoxes[3].box.x, g_ItemWindowBoxes[3].box.y, g_ItemWindowBoxes[3].box.w, g_ItemWindowBoxes[3].box.h, UI_WINDOW_STYLE_TRANSLUCENT, g_WindowStyle);
+    UI_WindowDraw(g_ItemWindowBoxes[3].box.x, g_ItemWindowBoxes[3].box.y, g_ItemWindowBoxes[3].box.w, g_ItemWindowBoxes[3].box.h, UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
     sprintf(g_UITextFormatBuffer, g_FormatString, D_801FE874);
     UI_TextDraw((u16)g_ItemWindowBoxes[3].box.x + 8, g_ItemWindowBoxes[3].box.y + 2, UI_TEXT_NORMAL, ITEM_NAME_LENGTH, g_UITextFormatBuffer);
     Scene_PartsBoardDrawCounts();
@@ -342,7 +343,7 @@ MATCH void Scene_ModeEnterArea(void) {
     }
     if (g_GameAreaId == AREA_ID_TIDAL_CAVES_OUTSIDE) {
         if ((g_GameCellType == 0) && (SYS_TestFlag(g_SceneFlags, 0x35) == 0)) {
-            SYS_SetFlag(g_SceneEventFlags, 0x4F);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x4F);
         }
         if (g_GameCellType == 1) {
             SYS_SetFlag(g_SceneFlags, 0x36);
@@ -716,12 +717,12 @@ MATCH void Scene_Mode2Run(void) {
                 }
                 g_ScenarioState.timer    = 0xC8;
                 g_ScenarioState.sub_step = 11;
-                SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], BGM_CUE_LEVEL_DEFAULT, 0xC8);
+                SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4], g_SelectionSequences[g_SaveData.snd_bgm_id * 4], BGM_CUE_LEVEL_DEFAULT, 0xC8);
             }
             break;
         case 11:
             if (--g_ScenarioState.timer == 0) {
-                SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, 1);
+                SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, 1);
                 g_ScenarioState.sub_step = 12;
                 g_ScriptVars[0]++;
             }
@@ -1236,14 +1237,14 @@ MATCH void Scene_Mode5Run(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_ScriptVars[0] == 0x1F) {
-                SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
+                SND_StartDecrescendo(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_ScenarioState.sub_step = 1;
             }
             break;
         case 1:
             g_AreaCameraOffsetZ -= 5;
             if (g_AreaCameraOffsetZ == -0x280) {
-                SND_SeqStop(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence);
+                SND_SeqStop(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence);
                 g_AreaDrawMode           = GFX_LAYER_BATTLE_SCENE;
                 D_8014933F               = 0;
                 g_AreaCameraRefreshCount = 2;
@@ -2082,7 +2083,7 @@ MATCH void Scene_Mode12Run(void) {
             Scene_ShakeCameraY();
             timer = &g_ScenarioState.timer;
             if (--*timer == 0) {
-                SYS_ClearFlag(g_SceneEventFlags, 0x4F);
+                SYS_ClearFlag(g_SaveData.scene_event_flags, 0x4F);
                 HIH(g_AreaScrollTargetY) += 7;
                 g_AreaSceneMode   = 1;
                 g_AreaCameraSpeed = D_80181BD7 << 3;
@@ -2483,7 +2484,7 @@ MATCH static s8 Scene_Scenario10TestArriveTrigger(s32 x, s32 y) {
         if (SYS_TestFlag(g_SceneFlags, 8) && SYS_TestFlag(g_SceneFlags, 9) == 0 && y >= TO_COORD(48) && (u32)(FIX_INT(x) - 28) < 5) {
             Game_SetScriptActive();
             SYS_SetFlag(g_SceneFlags, 9);
-            SYS_SetFlag(g_SceneEventFlags, 67);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 67);
             g_ScriptVars[0] = 10;
             return 1;
         }
@@ -2575,7 +2576,7 @@ MATCH static void Party_RestoreSavedMembers(void) {
 
 /* func_801FE5B0 */
 MATCH static void Party_RemoveMomo(void) {
-    g_Characters[g_CharSlot[5]].party_flags &= 254;
+    g_SaveData.characters[g_CharSlot[5]].party_flags &= 254;
     Party_MemberRemove(CHAR_ID_MOMO);
     Party_LoadPalettes();
 }

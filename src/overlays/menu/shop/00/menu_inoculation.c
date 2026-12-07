@@ -71,7 +71,7 @@ MATCH void Menu_InoculationChooseMember(void) {
         }
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        if (g_Characters[g_Game.members[(s8)D_80148656].character_index].inoculations != 0) {
+        if (g_SaveData.characters[g_Game.members[(s8)D_80148656].character_index].inoculations != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
             D_8014865B = 1;
             D_8014865F = 2;
@@ -119,7 +119,7 @@ MATCH void Menu_InoculationChooseType(void) {
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         id = g_Game.members[(s8)D_80148656].character_index;
-        if (g_Zenny < (g_Characters[id].level * 10)) {
+        if (g_SaveData.zenny < (g_SaveData.characters[id].level * 10)) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
             D_8014865B = 0xB;
             D_8014865F = 0xC;
@@ -152,7 +152,7 @@ MATCH void Menu_InoculationConfirm(void) {
             u8 turns;
 
             turns_left = &g_SaveData.zenny;
-            turns      = g_Characters[g_Game.members[(s8)state[0]].character_index].level;
+            turns      = g_SaveData.characters[g_Game.members[(s8)state[0]].character_index].level;
             D_8014865B = 0xC;
             D_80148654 = 0x3C;
             D_80148651 += 2;
@@ -189,8 +189,8 @@ MATCH void Menu_InoculationDoneMessage(void) {
     Menu_InoculationDrawPanel(0);
     Menu_DrawCursorFrame(17U, (((s8)state[0] * 0x36) + 0x3E) & 0xFFFE, 128, 52, 0U, 6);
     if (Menu_InoculationDrawCursor(state + 5, 15) & BYTE_MASK) {
-        g_Characters[g_Game.members[(s8)state[0]].character_index].inoculations = 1 << (s8)D_8014865D;
-        Char_RebuildStats(&g_Characters[g_Game.members[(s8)state[0]].character_index]);
+        g_SaveData.characters[g_Game.members[(s8)state[0]].character_index].inoculations = 1 << (s8)D_8014865D;
+        Char_RebuildStats(&g_SaveData.characters[g_Game.members[(s8)state[0]].character_index]);
         D_80148651 -= 4;
     }
 }
@@ -244,10 +244,10 @@ MATCH static void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u
     UI_WindowDraw(x + 3, y + 3, 158, 112, UI_WINDOW_STYLE_PLAIN, enabled);
     Menu_DrawPanelFrame(x, y, 18, 13);
     item  = g_Game.members[slot].character_index;
-    value = g_Characters[item].level * 10;
+    value = g_SaveData.characters[item].level * 10;
     xpos  = x;
     row_y = y + 6;
-    if (g_Zenny < value || g_Characters[item].inoculations != 0) {
+    if (g_SaveData.zenny < value || g_SaveData.characters[item].inoculations != 0) {
         sel = 7;
     } else {
         sel = -(enabled != 0) & 0x7;
@@ -257,7 +257,7 @@ MATCH static void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u
     rec = item * 164 + x - x;
     gx  = xpos + 8;
     do {
-        if (((((u8*)&g_Characters[0].inoculations)[rec] >> (u8)i) & 0x1) || (u8)i == cursor) {
+        if (((((u8*)&g_SaveData.characters[0].inoculations)[rec] >> (u8)i) & 0x1) || (u8)i == cursor) {
             UI_TextDraw(gx, row_y, UI_TEXT_HIGHLIGHT, TEXT_LENGTH_MAX, UI_MessageGetText((i & BYTE_MASK) + 0xDE));
         } else {
             UI_TextDraw(gx, row_y, sel & BYTE_MASK, TEXT_LENGTH_MAX, UI_MessageGetText((i & BYTE_MASK) + 0xDE));
@@ -286,7 +286,7 @@ MATCH static void Menu_InoculationDrawPanel(s32 panel_x) {
         s2 = 0;
     }
     s0        = s2 & BYTE_MASK;
-    call_arg4 = g_WindowStyle;
+    call_arg4 = g_SaveData.window_style;
     Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - (s0 * 0xA)) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, call_arg4);
     s1 = 0;
     s0 = s0 << 5;
@@ -295,7 +295,7 @@ loop:
     cnt = Party_CountOrder(PARTY_ORDER_FIELD);
     if ((s1 & BYTE_MASK) < (cnt & BYTE_MASK)) {
         id = g_Game.members[(s1 & BYTE_MASK)].character_index;
-        if (g_Characters[id].inoculations != 0) {
+        if (g_SaveData.characters[id].inoculations != 0) {
             Menu_DrawCharacterWindow(s0 & HALF_MASK, (((s1 & BYTE_MASK) * 0x36) + 0x3E) & 0xFFFE, id, 1, 0);
         } else {
             Menu_DrawCharacterWindow(s0 & HALF_MASK, (((s1 & BYTE_MASK) * 0x36) + 0x3E) & 0xFFFE, id, 0, 0);
@@ -303,7 +303,7 @@ loop:
         s1 += 1;
         goto loop;
     }
-    Menu_DrawZennyWindow((s2 << 5) + 0xB4, 0x26, 0, g_Zenny);
+    Menu_DrawZennyWindow((s2 << 5) + 0xB4, 0x26, 0, g_SaveData.zenny);
 }
 
 MATCH static u8 Menu_InoculationDrawCursor(u8* cursor_byte, s32 palette_index) {

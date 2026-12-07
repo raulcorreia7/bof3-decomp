@@ -22,7 +22,7 @@ MATCH void EMI_PartyLoadCode(u8 member_a, u8 member_b, u8 member_c) {
     u8 slot;
 
     slot = EMI_PartyFindArchive(member_a, member_b, member_c);
-    if ((g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) != slot) {
+    if ((g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) != slot) {
         EMI_ArchiveLoadFamily(slot, EMI_FAMILY_PLP);
     }
 }
@@ -33,7 +33,7 @@ MATCH void EMI_PartyLoad(u8 member_a, u8 member_b, u8 member_c, u8 family) {
     s32 hint;
 
     slot = EMI_PartyFindArchive(member_a, member_b, member_c);
-    hint = g_EmiLoadedCharacterIndex;
+    hint = g_SaveData.emi_loaded_character_index;
     if (family != 0u) {
         if (hint != slot) {
             goto rearm;
@@ -85,7 +85,7 @@ MATCH static u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c) {
             }
         }
         if (i >= 3) {
-            return g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK;
+            return g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK;
         }
     }
     i     = 0;

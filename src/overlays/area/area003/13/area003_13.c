@@ -1,5 +1,6 @@
 /* area003: one source file; the bytes show no boundary inside this image. */
 #include "area003_13.h"
+#include "menu/save_data.h"
 
 /* func_801F2C04 */
 MATCH static void UI_MessageAnswerOpen(void) {
@@ -40,8 +41,8 @@ MATCH static void Area_SetCellCodes(void) {
 /* func_801F2DE0 */
 MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
-    g_SceneEventState.mode      = 4;
-    g_SceneEventState.selection = 0;
+    g_SaveData.scene_event.mode      = 4;
+    g_SaveData.scene_event.selection = 0;
     return 0;
 }
 

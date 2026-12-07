@@ -1,5 +1,6 @@
 /* The master's stock list: the panel reset, the stock rows and the pick of an entry. */
 #include "sisyou_00.h"
+#include "menu/save_data.h"
 
 MATCH static void Menu_ResetMasterPanel(void) {
     g_MenuMasterStep         = MASTER_STEP_START;
@@ -41,7 +42,7 @@ MATCH void Master_PartyListSlideIn(void) {
             row++;
         } while (row < g_Game.party_size);
     }
-    Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, (MASTER_MENU_FRAME_Y - (g_MenuMasterScrollOffset * 10)) & 0xFFFE, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, (MASTER_MENU_FRAME_Y - (g_MenuMasterScrollOffset * 10)) & 0xFFFE, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT, g_SaveData.window_style);
     if (g_MenuMasterScrollOffset == 0) {
         g_MenuMasterCursor = 0;
         g_MenuMasterSubStep += 1;
@@ -69,7 +70,7 @@ MATCH void func_801D0DD4(s32 message_id, s32 confirm) {
 
     if (pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
         item = g_Game.members[g_MenuMasterCursor].character_index;
-        if (g_Characters[item].master_id == g_SceneEventState.selection) {
+        if (g_SaveData.characters[item].master_id == g_SaveData.scene_event.selection) {
             if ((confirm & BYTE_MASK) == 0) {
                 goto play_stop;
             }
@@ -122,7 +123,7 @@ after_input:
     }
 
     Menu_DrawSelectionBox(MASTER_MENU_ROW_X, (g_MenuMasterCursor * MASTER_MENU_ROW_PITCH + MASTER_MENU_ROW_TOP) & 0xFFFE, MASTER_MENU_SELECT_WIDTH, MASTER_MENU_SELECT_HEIGHT, 1, 6);
-    Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, MASTER_MENU_FRAME_Y, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, MASTER_MENU_FRAME_Y, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT, g_SaveData.window_style);
     /* MESSAGE_TABLE_TEXT here changes the stock-row loop's register allocation. */
     i = (s32)&AREA_MESSAGE_TABLE->offsets[message_id & HALF_MASK];
     UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)(MEM(u16, i) + (u32)AREA_MESSAGE_TABLE));
@@ -179,7 +180,7 @@ MATCH void func_801D10AC(u32 message_id) {
     }
 
     Menu_DrawSelectionBox(MASTER_MENU_ROW_X, (g_MenuMasterCursor * MASTER_MENU_ROW_PITCH + MASTER_MENU_ROW_TOP) & 0xFFFE, MASTER_MENU_SELECT_WIDTH, MASTER_MENU_SELECT_HEIGHT, 0, 6);
-    Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, MASTER_MENU_FRAME_Y, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, MASTER_MENU_FRAME_Y, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT, g_SaveData.window_style);
     /* MESSAGE_TABLE_TEXT here changes the stock-row loop's register allocation. */
     i = (s32)&AREA_MESSAGE_TABLE->offsets[message_id & HALF_MASK];
     UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)(MEM(u16, i) + (u32)AREA_MESSAGE_TABLE));
@@ -210,7 +211,7 @@ MATCH void func_801D12FC(void) {
             row++;
         } while (row < g_Game.party_size);
     }
-    Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, (MASTER_MENU_FRAME_Y - (g_MenuMasterScrollOffset * 10)) & 0xFFFE, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, (MASTER_MENU_FRAME_Y - (g_MenuMasterScrollOffset * 10)) & 0xFFFE, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT, g_SaveData.window_style);
     if (g_MenuMasterScrollOffset == 4) {
         g_MenuMasterSubStep += 1;
     }

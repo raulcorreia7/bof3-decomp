@@ -1,5 +1,6 @@
 /* scena05: contest first fight. */
 #include "scena05_00.h"
+#include "menu/save_data.h"
 
 /* func_801F98A4 */
 MATCH void Scene_ContestFirstFightRun(void) {
@@ -46,7 +47,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
             break;
 
         case 4:
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 1:
                     g_ScenarioState.sub_step = 5;
                     break;
@@ -57,9 +58,9 @@ MATCH void Scene_ContestFirstFightRun(void) {
             break;
 
         case 5:
-            switch (g_PartyBattleOrder[0]) {
+            switch (g_SaveData.party.order[PARTY_ORDER_BATTLE][0]) {
                 case CHAR_ID_RYU_YOUNG:
-                    switch (g_PartyBattleOrder[1]) {
+                    switch (g_SaveData.party.order[PARTY_ORDER_BATTLE][1]) {
                         case CHAR_ID_NINA_YOUNG:
                             g_ScriptVars[3] = 1;
                             break;
@@ -71,7 +72,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     }
                     break;
                 case CHAR_ID_NINA_YOUNG:
-                    switch (g_PartyBattleOrder[1]) {
+                    switch (g_SaveData.party.order[PARTY_ORDER_BATTLE][1]) {
                         case CHAR_ID_RYU_YOUNG:
                             g_ScriptVars[3] = 3;
                             break;
@@ -83,7 +84,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     }
                     break;
                 case CHAR_ID_MOMO:
-                    switch (g_PartyBattleOrder[1]) {
+                    switch (g_SaveData.party.order[PARTY_ORDER_BATTLE][1]) {
                         case CHAR_ID_RYU_YOUNG:
                             g_ScriptVars[3] = 5;
                             break;
@@ -100,9 +101,9 @@ MATCH void Scene_ContestFirstFightRun(void) {
             g_ScenarioState.sub_step = 15;
             break;
         case 6:
-            switch (g_PartyBattleOrder[0]) {
+            switch (g_SaveData.party.order[PARTY_ORDER_BATTLE][0]) {
                 case CHAR_ID_RYU_YOUNG:
-                    switch (g_PartyBattleOrder[1]) {
+                    switch (g_SaveData.party.order[PARTY_ORDER_BATTLE][1]) {
                         case CHAR_ID_NINA_YOUNG:
                             g_ScriptVars[3] = 11;
                             break;
@@ -114,7 +115,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     }
                     break;
                 case CHAR_ID_NINA_YOUNG:
-                    switch (g_PartyBattleOrder[1]) {
+                    switch (g_SaveData.party.order[PARTY_ORDER_BATTLE][1]) {
                         case CHAR_ID_RYU_YOUNG:
                             g_ScriptVars[3] = 13;
                             break;
@@ -126,7 +127,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     }
                     break;
                 case CHAR_ID_PECO:
-                    switch (g_PartyBattleOrder[1]) {
+                    switch (g_SaveData.party.order[PARTY_ORDER_BATTLE][1]) {
                         case CHAR_ID_RYU_YOUNG:
                             g_ScriptVars[3]          = 15;
                             g_ScenarioState.sub_step = 15;
@@ -317,7 +318,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
             if (g_ScriptVars[0] != 0x16) {
                 break;
             }
-            switch (g_PartyFieldOrder[0]) {
+            switch (g_SaveData.party.order[PARTY_ORDER_FIELD][0]) {
                 case CHAR_ID_RYU_YOUNG:
                     message = 62;
                     break;
@@ -463,7 +464,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                 break;
             }
             g_ScenarioState.sub_step = 31;
-            switch (g_PartyFieldOrder[0]) {
+            switch (g_SaveData.party.order[PARTY_ORDER_FIELD][0]) {
                 case CHAR_ID_RYU_YOUNG:
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8A);
                     break;
@@ -488,7 +489,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
             if (g_ScriptVars[0] != 0x16) {
                 break;
             }
-            switch (g_PartyFieldOrder[0]) {
+            switch (g_SaveData.party.order[PARTY_ORDER_FIELD][0]) {
                 case CHAR_ID_RYU_YOUNG:
                     message = 73;
                     break;
@@ -539,7 +540,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                 break;
             }
             g_ScenarioState.sub_step = 37;
-            switch (g_PartyFieldOrder[0]) {
+            switch (g_SaveData.party.order[PARTY_ORDER_FIELD][0]) {
                 case CHAR_ID_RYU_YOUNG:
                     Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(195), TO_COORD(14), 0x8A);
                     break;
@@ -564,7 +565,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
             if (g_ScriptVars[0] != 0x16) {
                 break;
             }
-            switch (g_PartyFieldOrder[0]) {
+            switch (g_SaveData.party.order[PARTY_ORDER_FIELD][0]) {
                 case CHAR_ID_RYU_YOUNG:
                     message = 77;
                     break;
@@ -769,7 +770,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
             }
             if (SYS_TestFlag(g_SceneFlags, 0x1E) != 0) {
                 if (SYS_TestFlag(g_SceneFlags, 0x1F) != 0) {
-                    switch (g_PartyFieldOrder[0]) {
+                    switch (g_SaveData.party.order[PARTY_ORDER_FIELD][0]) {
                         case CHAR_ID_RYU_YOUNG:
                             MESSAGE_START_WAIT(MSG_SCENA05_077);
                             break;
@@ -787,7 +788,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                             break;
                     }
                 } else {
-                    switch (g_PartyFieldOrder[0]) {
+                    switch (g_SaveData.party.order[PARTY_ORDER_FIELD][0]) {
                         case CHAR_ID_RYU_YOUNG:
                             MESSAGE_START_WAIT(MSG_SCENA05_073);
                             break;
@@ -807,7 +808,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     }
                 }
             } else {
-                switch (g_PartyFieldOrder[0]) {
+                switch (g_SaveData.party.order[PARTY_ORDER_FIELD][0]) {
                     case CHAR_ID_RYU_YOUNG:
                         MESSAGE_START_WAIT(MSG_SCENA05_062);
                         break;
@@ -1108,7 +1109,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
             }
             if (SYS_TestFlag(g_SceneFlags, 0x1E) != 0) {
                 if (SYS_TestFlag(g_SceneFlags, 0x1F) != 0) {
-                    switch (g_PartyFieldOrder[0]) {
+                    switch (g_SaveData.party.order[PARTY_ORDER_FIELD][0]) {
                         case CHAR_ID_RYU_YOUNG:
                             MESSAGE_START_WAIT(MSG_SCENA05_077);
                             break;
@@ -1126,7 +1127,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                             break;
                     }
                 } else {
-                    switch (g_PartyFieldOrder[0]) {
+                    switch (g_SaveData.party.order[PARTY_ORDER_FIELD][0]) {
                         case CHAR_ID_RYU_YOUNG:
                             MESSAGE_START_WAIT(MSG_SCENA05_073);
                             break;
@@ -1146,7 +1147,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                     }
                 }
             } else {
-                switch (g_PartyFieldOrder[0]) {
+                switch (g_SaveData.party.order[PARTY_ORDER_FIELD][0]) {
                     case CHAR_ID_RYU_YOUNG:
                         MESSAGE_START_WAIT(MSG_SCENA05_062);
                         break;

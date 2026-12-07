@@ -1,5 +1,6 @@
 /* The battle start from the field: encounter turns, party scripts, placement and walk in. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 static void Game_PlaceParty(s32 x, s32 y, u8 type);
 static void func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index);
@@ -77,7 +78,7 @@ scan_loop:
         g_Game.current = rec;
         SELF_SET(rec);
         type  = rec[0x13C];
-        flags = g_Characters[type].status;
+        flags = g_SaveData.characters[type].status;
         if ((flags & 0x4000) != 0) {
             Script_Stage(rec[0x4B], 0, MEM_PTR(u8, BATTLE_SCRIPT_TABLE), 0xA00);
             SELF(Actor)->param.value = 0;
@@ -239,7 +240,7 @@ MATCH void Game_BattlePlaceMembers(void) {
             work                     = SELF(Actor);
             work->param.value        = 0;
             COORD_INT(work->pos.z)   = val;
-            if ((g_Characters[g_GameState->character_index].status & STATUS_KO) != 0)
+            if ((g_SaveData.characters[g_GameState->character_index].status & STATUS_KO) != 0)
                 Script_Select((g_Battle.scroll_dir + 0x1C));
             else
                 Script_Select(g_Battle.scroll_dir);
@@ -255,11 +256,11 @@ MATCH static void Game_BattleSetEncounterSpot(s32 x, s32 y, s32 party_slot) {
     u8 base;
 
     if (g_PartySize == 2) {
-        base = g_PartyFormation + 1;
+        base = g_SaveData.party.formation + 1;
     } else if (g_PartySize == 3) {
-        base = g_PartyFormation + 4;
+        base = g_SaveData.party.formation + 4;
     } else {
-        base = g_PartyFormation;
+        base = g_SaveData.party.formation;
     }
     if (s_CameraScrollDeltas[g_Battle.scroll_dir].x != 0) {
         Actor* actor = SELF(Actor);
@@ -552,13 +553,13 @@ MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
     z = entry_facing;
     g_GameFlags &= 0xEFFF;
     if (!(g_Game.walk_flags & AREA_WALK_MAP_LOADING) && (((LOBU(g_GameRequestFlags) & 0x9) != 0) || (LOHU(g_GameAreaId) == AREA_ID_DESERT_OF_DEATH_MAP) || (LOHU(g_GameAreaId) == AREA_ID_ADULT_CAMP) ||
-                                                         (((LOBU(g_GameRequestFlags) & 0x40) != 0) && (SYS_TestFlag(g_SceneEventFlags, 119U) == 0)))) {
+                                                         (((LOBU(g_GameRequestFlags) & 0x40) != 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 119U) == 0)))) {
         count = Party_CountOrder(PARTY_ORDER_FIELD);
         for (i = 0; i < count; i++) {
-            g_Characters[g_CharSlot[g_PartyFieldOrder[i]]].status &= ~STATUS_CONFUSED;
+            g_SaveData.characters[g_CharSlot[g_PartyFieldOrder[i]]].status &= ~STATUS_CONFUSED;
         }
         for (i = 0; i < count; i++) {
-            if (g_Characters[g_CharSlot[g_PartyFieldOrder[i]]].status & STATUS_POISONED) {
+            if (g_SaveData.characters[g_CharSlot[g_PartyFieldOrder[i]]].status & STATUS_POISONED) {
                 g_Game.members[0].u.turn.command.target = 0xA;
                 break;
             }
@@ -566,22 +567,22 @@ MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
         SELF_SET(g_BattlePartyBattlers);
         g_Game.party_size                              = 1;
         g_Game.members[0].slot                         = 0;
-        g_BattlePartyBattlers[0].chr                   = g_Characters[0];
+        g_BattlePartyBattlers[0].chr                   = g_SaveData.characters[0];
         g_Game.members[CHAR_INDEX_RYU].character_index = CHAR_INDEX_RYU;
         flags                                          = &D_80145FBC;
         *flags &= 0xFE;
         SELF(Actor)->scale_flag = 0;
         if (LOBU(g_GameRequestFlags) & 0x1) {
-            if (g_Characters[CHAR_INDEX_RYU].character_id == CHAR_ID_RYU_YOUNG) {
+            if (g_SaveData.characters[CHAR_INDEX_RYU].character_id == CHAR_ID_RYU_YOUNG) {
                 id = 0x52;
                 goto set_mode;
             }
-            if (g_Characters[CHAR_INDEX_RYU].character_id == CHAR_ID_RYU_PAJAMAS) {
+            if (g_SaveData.characters[CHAR_INDEX_RYU].character_id == CHAR_ID_RYU_PAJAMAS) {
                 id = 0xCB;
                 goto set_mode;
             }
             id = 0x27A;
-            if (g_Characters[CHAR_INDEX_RYU].character_id == CHAR_ID_RYU_ADULT) {
+            if (g_SaveData.characters[CHAR_INDEX_RYU].character_id == CHAR_ID_RYU_ADULT) {
             set_mode:
                 Area_SceneSelectRecord(id);
             }
@@ -609,7 +610,7 @@ MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
             i = 0;
             if (i < g_Game.party_size) {
                 addr  = g_BattlePartyBattlers;
-                base  = (u8*)g_Characters;
+                base  = (u8*)g_SaveData.characters;
                 order = base + 0x5F2;        /* party order field follows the records */
                 mask  = (u8*)(addr + 0x12C); /* row flag byte */
                 work  = (u8*)addr;

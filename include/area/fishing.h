@@ -35,9 +35,6 @@ ASSERT_OFFSET(FishingEquipment, lure_count, 0x01);
 ASSERT_OFFSET(FishingEquipment, rod_id, 0x02);
 ASSERT_SIZE(FishingEquipment, 0x03);
 
-/* D_80145026 */
-extern FishingEquipment g_FishingEquipment;
-
 #define FISHING_RECORD_COUNT               32 /* func_801E0B6C walks all 32 bytes */
 /* [inferred] the six rod accessories, ids 46 to 51; no code bounds the rod selector. */
 #define FISHING_ROD_STRIDE                 0x0a
@@ -79,8 +76,5 @@ ASSERT_SIZE(FishingLure, FISHING_LURE_STRIDE);
 ASSERT_OFFSET(FishingLure, idle_float, FISHING_LURE_IDLE_FLOAT_OFFSET);
 ASSERT_OFFSET(FishingLure, reeling_float, FISHING_LURE_REELING_FLOAT_OFFSET);
 ASSERT_OFFSET(FishingLure, sideways_float, FISHING_LURE_SIDEWAYS_FLOAT_OFFSET);
-
-/* D_80144FE4 */
-extern u8 g_FishingBestCatch[FISHING_RECORD_COUNT];
 
 #endif

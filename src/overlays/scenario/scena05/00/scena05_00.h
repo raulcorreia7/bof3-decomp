@@ -11,7 +11,7 @@
     if (SYS_TestFlag(g_SceneFlags, 6) == 0 || SYS_TestFlag(g_SceneFlags, 9) != 0) { \
         return -1;                                                                  \
     }                                                                               \
-    SYS_SetFlag(g_SceneEventFlags, event_flag);                                     \
+    SYS_SetFlag(g_SaveData.scene_event_flags, event_flag);                          \
     Game_SetScriptActive();                                                         \
     g_ScriptVars[2] = 0;                                                            \
     g_ScriptVars[3] = 0;                                                            \

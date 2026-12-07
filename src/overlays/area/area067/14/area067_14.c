@@ -1,5 +1,6 @@
 /* area067: one source file; the bytes show no boundary inside this image. */
 #include "area067_14.h"
+#include "menu/save_data.h"
 
 static void Area_RippleDrawRays(AreaRippleQuad* quad);
 static void Area_RippleDrawRings(AreaRippleQuad* quad);
@@ -508,7 +509,7 @@ MATCH void func_801F3F80(void) {
     s32 result;
 
     SELF_SET(&g_Game.members[0]);
-    index     = g_PartyFieldOrder[0];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][0];
     y         = g_Game.members[0].pos.y.fixed;
     x         = g_Game.members[0].pos.x.fixed;
     selection = D_801F4644[index];
@@ -526,7 +527,7 @@ MATCH void func_801F400C(void) {
     s32 result;
 
     SELF_SET(&g_Game.members[1]);
-    index     = g_PartyFieldOrder[1];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
     y         = g_Game.members[1].screen_y.signed_value;
     x         = g_Game.members[1].screen_x.signed_value;
     selection = D_801F4644[index];
@@ -544,7 +545,7 @@ MATCH void func_801F4098(void) {
     s32 result;
 
     SELF_SET(&g_Game.members[2]);
-    index     = g_PartyFieldOrder[2];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][2];
     y         = g_Game.members[2].screen_y.signed_value;
     x         = g_Game.members[2].screen_x.signed_value;
     selection = D_801F4644[index];
@@ -651,7 +652,7 @@ MATCH void func_801F45BC(void) {
 /* func_801F45E4 */
 MATCH static void Area_StartGeneFoundEvent(void) {
     Scene_StartEvent(0x2C, 0);
-    g_SceneEventState.selection = 1;
+    g_SaveData.scene_event.selection = 1;
 }
 
 Callback g_AreaModeHandlers[] = {

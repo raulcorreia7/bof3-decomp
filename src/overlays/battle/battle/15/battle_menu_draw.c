@@ -1,5 +1,6 @@
 /* The battle menu drawing: choice boxes, the gene list, the command list, the inventory and equip windows. */
 #include "battle_15.h"
+#include "menu/save_data.h"
 #include "menu/inventory.h"
 #include "sys/exe.h"
 
@@ -244,7 +245,7 @@ MATCH static void Battle_DrawChoiceBoxes(s16 base_x, s16 base_y) {
 
     slot = 0;
     do {
-        UI_WindowDraw(base_x + slot * 0x30, base_y, 45, 20, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+        UI_WindowDraw(base_x + slot * 0x30, base_y, 45, 20, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
         selection = g_Battle.selection;
         if (selection & 0x80) {
             if (slot == (selection & 0x7F)) {
@@ -726,7 +727,7 @@ MATCH static void Battle_AbilityListPanelSlideIn(void) {
 MATCH static void Battle_UpdateEquipComparePanel(void) {
     g_BattleEquipComparePanelStepHandlers[BATTLE_PANEL_TASK->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
-    Battle_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_PartyBattleOrder[g_UIPanelCurrent->v.selection.member]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy,
+    Battle_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_SaveData.party.order[PARTY_ORDER_BATTLE][g_UIPanelCurrent->v.selection.member]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy,
                                   g_UIPanelCurrent->item_table, BATTLE_PANEL_TASK->cursor, g_UIPanelCurrent);
 }
 
@@ -813,7 +814,7 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
     u8   length;
     s32  title_x;
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 153, 130, task->v.items.dimmed, g_WindowStyle);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 153, 130, task->v.items.dimmed, g_SaveData.window_style);
     first  = UI_ScrollList(&task->v.items.first, &scroll_y, &line_count, (u8*)&task->u.list.scroll);
     y      = task->pos.vy + (s8)scroll_y;
     ids    = g_ItemCategoryIds[task->v.items.group] + first;
@@ -822,7 +823,8 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
         item = *ids;
         if (item != 0) {
             unusable = false;
-            if (task->v.items.dimmed != 0 || (Item_PassesTest(task->v.items.type, g_CharSlot[g_PartyBattleOrder[(s8)D_80148656]], task->v.items.group, item) & BYTE_MASK) == 0) {
+            if (task->v.items.dimmed != 0 ||
+                (Item_PassesTest(task->v.items.type, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][(s8)D_80148656]], task->v.items.group, item) & BYTE_MASK) == 0) {
                 unusable = true;
             }
             dim   = unusable;
@@ -912,7 +914,7 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
     char*    text_table;
     u8       flags;
 
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 153, 130, UI_WINDOW_STYLE_PLAIN, (s32)g_WindowStyle);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 153, 130, UI_WINDOW_STYLE_PLAIN, (s32)g_SaveData.window_style);
     index     = 0;
     selection = UI_ScrollList(&task->u.battle.cursor, &scroll_y, &count, &task->u.battle.row_base);
     types     = Party_GetAbilities((u32)task->v.abilities.member, (u32)task->v.abilities.ability_type, 1U) + (u8)selection;
@@ -943,7 +945,7 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
             line_y += 0xD;
         } while (index < count + 7);
     }
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 153, 20, UI_WINDOW_STYLE_PLAIN, (s32)g_WindowStyle);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 153, 20, UI_WINDOW_STYLE_PLAIN, (s32)g_SaveData.window_style);
     if ((s16)task->u.addr.unk_14 != 0) {
         text_table = D_800B6ED4;
     } else {
@@ -1074,7 +1076,8 @@ MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patc
         record = Item_GetRecord(s_BattlePanelEquipTables.slot_categories[i], items[i]);
         shade  = (i == task->v.selection.selected) ? UI_TEXT_HIGHLIGHT : UI_TEXT_NORMAL;
         if ((task->flags & 2) != 0) {
-            if ((Item_PassesTest(ITEM_TEST_SELECTABLE, g_CharSlot[g_PartyBattleOrder[(s8)D_80148656]], s_BattlePanelEquipTables.slot_categories[i], items[i]) & BYTE_MASK) == 0) {
+            if ((Item_PassesTest(ITEM_TEST_SELECTABLE, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][(s8)D_80148656]], s_BattlePanelEquipTables.slot_categories[i], items[i]) & BYTE_MASK) ==
+                0) {
                 shade = UI_TEXT_DIM;
             } else if (i == task->v.selection.cursor) {
                 task->u.addr.unk_10 = (s_BattlePanelEquipTables.slot_categories[i] << 8) + items[i];
@@ -1153,7 +1156,7 @@ MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
     ids     = g_ItemCategoryIds[task->v.equip.category];
     counts  = g_ItemCategoryCounts[task->v.equip.category];
     for (slot = 0; slot < INV_SLOTS_PER_CATEGORY; slot++) {
-        if ((Item_PassesTest(ITEM_TEST_EQUIPPABLE, g_CharSlot[g_PartyBattleOrder[task->v.equip.member]], task->v.equip.category, *ids) & BYTE_MASK) &&
+        if ((Item_PassesTest(ITEM_TEST_EQUIPPABLE, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][task->v.equip.member]], task->v.equip.category, *ids) & BYTE_MASK) &&
             (task->v.equip.category != ITEM_CATEGORY_ARMOR || task->v.equip.slot - EQUIP_SLOT_SHIELD == (Item_GetIcon(ITEM_CATEGORY_ARMOR, *ids) & BYTE_MASK) - ITEM_TYPE_SHIELD)) {
             choices++;
             g_MenuEquipChoiceIds[i]    = *ids;

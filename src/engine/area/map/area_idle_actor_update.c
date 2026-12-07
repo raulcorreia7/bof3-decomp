@@ -1,5 +1,6 @@
 /* The idle actor timer and update. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 static void func_801BCD60(s32 target_x, s32 target_y);
 
@@ -314,7 +315,7 @@ MATCH void func_801BD394(void) {
     if ((g_Game.walk_flags & (AREA_WALK_LEADER_SWITCH_ACTIVE | AREA_WALK_MENU_ACTIVE | AREA_WALK_TRANSITION)) || flag) {
         g_Game.current->u.field.mode.unsigned_value = 0;
     } else {
-        D_801CD1D8[g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK]();
+        D_801CD1D8[g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK]();
     }
     if (g_Game.current->u.field.mode.unsigned_value == 0) {
         Script_Request(SELF(Actor)->direction);

@@ -1,5 +1,6 @@
 /* area062: one source file; the bytes show no boundary inside this image. */
 #include "area062_13.h"
+#include "menu/save_data.h"
 
 /* func_801F2C04 */
 MATCH static void Area_StartPecoEvent(void) {
@@ -9,9 +10,9 @@ MATCH static void Area_StartPecoEvent(void) {
     actor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if (g_Game.members[0].chr.character_id == CHAR_ID_PECO) {
         Game_SetScriptActive();
-        actor                  = g_CurrentActor;
-        g_SceneEventState.mode = 0x2A;
-        g_SceneEventState.step = 0;
+        actor                       = g_CurrentActor;
+        g_SaveData.scene_event.mode = 0x2A;
+        g_SaveData.scene_event.step = 0;
         actor->unk_7E += 1;
     }
 }
@@ -21,7 +22,7 @@ MATCH void func_801F2C7C(void) {
     u8* record;
     u8  i;
 
-    state = &g_SceneEventState.step;
+    state = &g_SaveData.scene_event.step;
     switch (*state) {
         case 0:
             g_ScriptVars[0] = 0xA;
@@ -39,21 +40,21 @@ MATCH void func_801F2C7C(void) {
                 if (Item_Add(ITEM_CATEGORY_ITEM, ITEM_FLOWER_JEWEL, 1, 0) & BYTE_MASK) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x06));
                     UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM);
-                    SYS_SetFlag(g_SceneEventFlags, 104);
+                    SYS_SetFlag(g_SaveData.scene_event_flags, 104);
                 } else {
                     UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM_NO_ROOM);
                 }
-                g_GameStateIndex       = GAME_REQUEST_MESSAGE;
-                g_SceneEventState.step = 2;
+                g_GameStateIndex            = GAME_REQUEST_MESSAGE;
+                g_SaveData.scene_event.step = 2;
             }
             break;
 
         case 2:
             if (g_GameStateIndex != *state) {
                 Game_ClearScriptActive();
-                g_ScriptVars[0]        = 0;
-                g_SceneEventState.mode = 0;
-                *state                 = 0;
+                g_ScriptVars[0]             = 0;
+                g_SaveData.scene_event.mode = 0;
+                *state                      = 0;
             }
             break;
     }

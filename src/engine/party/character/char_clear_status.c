@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 /* Clears mask bits in a record's status word, reading either the field records (0x80144968, stride 0xA4) or their battle copies (0x80145F04, stride 0x140). */
 MATCH u32 Char_ClearStatus(u8 index, u16 mask, u8 mode) {
@@ -9,7 +10,7 @@ MATCH u32 Char_ClearStatus(u8 index, u16 mask, u8 mode) {
 
     i = index & BYTE_MASK;
     if ((mode & BYTE_MASK) == 0) {
-        record = &g_Characters[i];
+        record = &g_SaveData.characters[i];
     } else {
         record = &g_Game.members[i].chr;
     }

@@ -1,5 +1,6 @@
 /* area040: one source file; the bytes show no boundary inside this image. */
 #include "area040_13.h"
+#include "menu/save_data.h"
 
 static s32  Area_GateUpdateCells(void);
 static void Area_DrawMarkedCellQuads(void);
@@ -121,19 +122,19 @@ MATCH static void Area_AnswerStartPuzzle(void) {
     *request = MESSAGE_NONE;
     if (MENU_SELECTION_IDLE()) {
         if (g_Game.members[0].chr.character_id != CHAR_ID_GARR) {
-            mode = &g_SceneEventState.mode;
+            mode = &g_SaveData.scene_event.mode;
             if (*mode == 0) {
                 Game_SetScriptActive();
-                *mode                  = 0x10;
-                g_SceneEventState.step = 0;
+                *mode                       = 0x10;
+                g_SaveData.scene_event.step = 0;
             }
         } else {
             *request = 0x3C;
         }
     } else {
         g_GameFlags &= ~0x1006;
-        g_SceneEventState.mode = 0;
-        g_SceneEventState.step = 0;
+        g_SaveData.scene_event.mode = 0;
+        g_SaveData.scene_event.step = 0;
     }
 }
 
@@ -201,7 +202,7 @@ MATCH void Area_PuzzleRun(void) {
     u16* input;
     s8*  step;
 
-    step = &g_SceneEventState.step;
+    step = &g_SaveData.scene_event.step;
     switch (*step) {
         case 0:
             Game_ClearScriptActive();
@@ -233,9 +234,9 @@ MATCH void Area_PuzzleRun(void) {
             Area_DrawMarkedCellQuads();
             break;
     }
-    if (g_GameAreaId != AREA_ID_MOMO_TOWER_FIRST_FLOOR || g_SceneEventState.step == 10 || g_GameCellType != 6) {
-        g_SceneEventState.mode = 0;
-        g_SceneEventState.step = 0;
+    if (g_GameAreaId != AREA_ID_MOMO_TOWER_FIRST_FLOOR || g_SaveData.scene_event.step == 10 || g_GameCellType != 6) {
+        g_SaveData.scene_event.mode = 0;
+        g_SaveData.scene_event.step = 0;
         g_GameFlags &= ~0x1006;
     }
 }
@@ -258,10 +259,10 @@ MATCH s32 Area_PuzzleArriveHook(s32 x, s32 y) {
     if (LOBU(g_Game.current->unk_2B) != 0) {
         return 0;
     }
-    if (SYS_TestFlag(g_SceneEventFlags, 0x27) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x27) != 0) {
         return 0;
     }
-    if (g_SceneEventState.mode != 0x10) {
+    if (g_SaveData.scene_event.mode != 0x10) {
         return 0;
     }
     Area_PuzzleClearGrid();
@@ -302,12 +303,12 @@ MATCH static s32 Area_IsPuzzleSolved(void) {
         }
     }
 
-    SYS_SetFlag(g_SceneEventFlags, 0x27);
+    SYS_SetFlag(g_SaveData.scene_event_flags, 0x27);
     Area_CellSetCode(0x92, 0x1C, 0xA1);
     Area_CellSetCode(0x93, 0x1C, 0xA1);
     Area_CellSetCode(0x92, 0x1D, 0xC0);
     Area_CellSetCode(0x93, 0x1D, 0xC0);
-    g_SceneEventState.step = 0xA;
+    g_SaveData.scene_event.step = 0xA;
     Area_CellSetPalette(0x92, 0x1D);
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
     return 1;
@@ -399,7 +400,7 @@ MATCH static void Area_PuzzleInitCells(void) {
             Area_CellSetCode(0x44, y + 3, 0xA4);
         }
     }
-    if (g_GameCellType == 6 && SYS_TestFlag(g_SceneEventFlags, 0x27) == 0) {
+    if (g_GameCellType == 6 && SYS_TestFlag(g_SaveData.scene_event_flags, 0x27) == 0) {
         Area_CellSetCode(0x92, 0x1D, 0);
         Area_CellSetCode(0x93, 0x1D, 0);
         Area_CellSetCode(0x92, 0x1C, 0x50);
@@ -408,7 +409,7 @@ MATCH static void Area_PuzzleInitCells(void) {
     if (g_GameLastCellType == 6) {
         if (g_GameCellType == 2) {
             g_GameFlags &= ~BIT(12);
-            SYS_ClearFlag(g_SceneEventFlags, 0x27);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 0x27);
             g_ScriptVars[0] = 0;
         }
     }

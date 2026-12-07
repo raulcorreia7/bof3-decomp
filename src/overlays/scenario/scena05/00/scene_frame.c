@@ -1,5 +1,6 @@
 /* scena05: scene modes. */
 #include "scena05_00.h"
+#include "menu/save_data.h"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
@@ -181,7 +182,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_ScenarioState.step     = 6;
             g_ScenarioState.sub_step = 0;
             SCRIPT_VARS_CLEAR_ALL();
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 2:
                     Game_ScenarioDispatch(3);
                     Scene_RunScenario(5);
@@ -216,7 +217,7 @@ MATCH void Scene_ModeEnterArea(void) {
                     break;
                 case 4:
                     g_ScriptVars[0] = 0;
-                    SYS_ClearFlag(g_SceneEventFlags, 0x26);
+                    SYS_ClearFlag(g_SaveData.scene_event_flags, 0x26);
                     break;
                 case 5:
                     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
@@ -272,8 +273,8 @@ MATCH void Scene_ModeEnterArea(void) {
                     g_ScenarioState.step     = 0xA;
                     g_ScenarioState.sub_step = 0;
                     SCRIPT_VARS_CLEAR_ALL();
-                    g_Characters[CHAR_ID_PECO].party_flags &= 0xFE;
-                    g_Characters[CHAR_ID_MOMO].party_flags |= PARTY_FLAG_JOINED;
+                    g_SaveData.characters[CHAR_ID_PECO].party_flags &= 0xFE;
+                    g_SaveData.characters[CHAR_ID_MOMO].party_flags |= PARTY_FLAG_JOINED;
                 }
                 break;
             case 1:
@@ -320,8 +321,8 @@ MATCH void Scene_ModeEnterArea(void) {
                     SCRIPT_VARS_CLEAR_ALL();
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
                     Scene_RunScenario(7);
-                    g_Characters[CHAR_ID_MOMO].party_flags &= 0xFE;
-                    g_Characters[CHAR_ID_PECO].party_flags |= PARTY_FLAG_JOINED;
+                    g_SaveData.characters[CHAR_ID_MOMO].party_flags &= 0xFE;
+                    g_SaveData.characters[CHAR_ID_PECO].party_flags |= PARTY_FLAG_JOINED;
                     Scene_SetupParty(4);
                 }
                 break;
@@ -332,8 +333,8 @@ MATCH void Scene_ModeEnterArea(void) {
                 SCRIPT_VARS_CLEAR_ALL();
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
                 Scene_RunScenario(7);
-                g_Characters[CHAR_ID_MOMO].party_flags &= 0xFE;
-                g_Characters[CHAR_ID_PECO].party_flags |= PARTY_FLAG_JOINED;
+                g_SaveData.characters[CHAR_ID_MOMO].party_flags &= 0xFE;
+                g_SaveData.characters[CHAR_ID_PECO].party_flags |= PARTY_FLAG_JOINED;
                 Scene_SetupParty(0xF);
                 break;
             case 6:
@@ -343,8 +344,8 @@ MATCH void Scene_ModeEnterArea(void) {
                 SCRIPT_VARS_CLEAR_ALL();
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
                 Scene_RunScenario(5);
-                g_Characters[CHAR_ID_PECO].party_flags &= 0xFE;
-                g_Characters[CHAR_ID_MOMO].party_flags |= PARTY_FLAG_JOINED;
+                g_SaveData.characters[CHAR_ID_PECO].party_flags &= 0xFE;
+                g_SaveData.characters[CHAR_ID_MOMO].party_flags |= PARTY_FLAG_JOINED;
                 Scene_SetupParty(0x10);
                 break;
         }

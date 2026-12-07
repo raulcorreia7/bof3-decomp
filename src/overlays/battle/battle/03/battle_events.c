@@ -1,5 +1,6 @@
 /* The event slots and the messages queued by scripts. */
 #include "battle_03.h"
+#include "menu/save_data.h"
 
 static u8 Battle_IsEventIdle(s8 event_type);
 
@@ -192,7 +193,7 @@ MATCH void Battle_SetTextActionName(u32 action_index, s8 queue_type) {
  */
 
 MATCH void Battle_SetTextPartyName(u32 party_slot) {
-    SYS_CopyString(g_TextVariables[0], (u8*)g_Characters[g_CharSlot[g_Game.members[(party_slot & BYTE_MASK)].chr.character_id]].name, 5u);
+    SYS_CopyString(g_TextVariables[0], (u8*)g_SaveData.characters[g_CharSlot[g_Game.members[(party_slot & BYTE_MASK)].chr.character_id]].name, 5u);
 }
 
 MATCH void Battle_SetTextEnemyName(u32 enemy_index) {

@@ -1,4 +1,5 @@
 #include "commu05_07.h"
+#include "menu/save_data.h"
 
 static void Fairy_DrawDeathPage(s16 x, s16 y, u8 group);
 
@@ -81,7 +82,7 @@ MATCH void Fairy_BrowseReport(void) {
 /* func_801D0F34 */
 MATCH void Fairy_EndVillageReport(void) {
     /* FAKE: retail reads g_SceneEventState.step as u8[]. */
-    ((u8*)&g_SceneEventState.step)[0] += 1;
+    ((u8*)&g_SaveData.scene_event.step)[0] += 1;
 }
 
 /* func_801D0F50 */

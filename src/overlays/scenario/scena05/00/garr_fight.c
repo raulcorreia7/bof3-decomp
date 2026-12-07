@@ -1,5 +1,6 @@
 /* scena05: garr fight. */
 #include "scena05_00.h"
+#include "menu/save_data.h"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
@@ -40,7 +41,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             SYS_SetFlag(g_SceneFlags, 0x2E);
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 1:
                     Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                     g_GamePrevSelection = GAME_NONE;
@@ -66,7 +67,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 1:
                     Game_ScenarioDispatch(0);
                     break;
@@ -131,7 +132,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             g_ScenarioState.sub_step = 14;
             break;
         case 14:
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 1:
                     g_ScenarioState.sub_step = 15;
                     Scene_RunScenario(1);

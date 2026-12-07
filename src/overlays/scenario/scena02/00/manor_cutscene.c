@@ -1,5 +1,6 @@
 /* scena02: manor cutscene. */
 #include "scena02_00.h"
+#include "menu/save_data.h"
 
 /* func_801F9EA4 */
 MATCH static void Scene_ManorCutsceneRun(void) {
@@ -46,7 +47,7 @@ MATCH static void Scene_ManorCutsceneRun(void) {
             if (g_Game.party_size == 3) {
                 g_ScenarioState.sub_step = 5;
                 Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(0x5E), TO_COORD(0x49), 0x8E);
-            } else if (g_PartyFieldOrder[0] == CHAR_ID_RYU_YOUNG) {
+            } else if (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG) {
                 g_ScenarioState.sub_step = 5;
                 Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(0x5E), TO_COORD(0x49), 0x8C);
             } else {

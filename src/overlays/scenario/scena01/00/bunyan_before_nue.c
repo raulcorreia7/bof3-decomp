@@ -1,5 +1,6 @@
 /* scena01: bunyan before nue. */
 #include "scena01_00.h"
+#include "menu/save_data.h"
 
 #include "shared/Area_DrawDimQuad.inc.c"
 
@@ -65,7 +66,7 @@ MATCH static void Scene_BunyanBeforeNuePart1Run(void) {
                 g_ScenarioState.sub_step = 0x10;
                 g_ScriptVars[2]          = 4;
                 g_AreaDrawFlags          = 0;
-                g_Characters[g_CharSlot[CHAR_ID_REI]].party_flags &= ~PARTY_FLAG_JOINED;
+                g_SaveData.characters[g_CharSlot[CHAR_ID_REI]].party_flags &= ~PARTY_FLAG_JOINED;
                 Game_ScenarioDispatch(0);
                 SYS_SetFlag(g_SceneFlags, 5);
                 Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, TO_COORD(0x32), TO_COORD(0x12), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
