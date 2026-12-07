@@ -224,7 +224,7 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-MATCH void func_801F7BA0(void) {
+MATCH static void func_801F7BA0(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -334,7 +334,7 @@ MATCH void func_801F7BA0(void) {
     }
 }
 
-MATCH void func_801F7FB8(void) {
+MATCH static void func_801F7FB8(void) {
     u8* char_slots;
     u8* flags;
     u8* exit_flags;

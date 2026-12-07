@@ -247,7 +247,7 @@ MATCH void Battle_ResetFocusCounter(void) {
 }
 
 /* func_801D4AC0 */
-MATCH void Battle_UpdateRoundEnd(void) {
+MATCH static void Battle_UpdateRoundEnd(void) {
     g_BattleRoundEndStepHandlers[g_Battle.phase.step]();
 }
 

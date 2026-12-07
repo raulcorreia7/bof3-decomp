@@ -95,7 +95,7 @@ MATCH static void BMagic_InfernoScorchUpdate(void) {
 }
 
 /* func_801EF108 */
-MATCH void BMagic_InfernoScorchStart(void) {
+MATCH static void BMagic_InfernoScorchStart(void) {
     void* battler;
     u8    count;
 

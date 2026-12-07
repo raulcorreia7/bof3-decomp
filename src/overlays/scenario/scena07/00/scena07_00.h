@@ -8,8 +8,6 @@
 #include "area/effects.h"
 
 void            func_801F3C3C(s32 value);
-/* func_801F8358 */
-void            Scene_RunActorEvent(void);
 extern u16      D_800E4C1E;
 extern s8       D_80144EC0;
 extern Callback D_801FDD48[];
@@ -196,7 +194,6 @@ extern Callback g_ScenePositionDispatch[];
 
 void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);
-void func_801FA698(void);
 
 void func_801F7364(void);
 

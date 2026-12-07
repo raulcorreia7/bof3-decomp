@@ -1,5 +1,7 @@
 #include "commu03_06.h"
 
+static void Fairy_DrawMusicRoom(s16 x, s16 y);
+
 static void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
 
 void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
@@ -158,7 +160,7 @@ MATCH void Fairy_SlideOutMusicRoom(void) {
 /* Draws the fairy's leave-taking screen: the cue's text in the two windows, the
  * volume labels and the left and right volume bars. */
 /* func_801D1250 */
-MATCH void Fairy_DrawMusicRoom(s16 x, s16 y) {
+MATCH static void Fairy_DrawMusicRoom(s16 x, s16 y) {
     s16       vol_l;
     s16       vol_r;
     s32       i;

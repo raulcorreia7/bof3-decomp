@@ -1,6 +1,8 @@
 /* The start menu panels: character, zenny, play time, icons, title, stats, equipment and message. */
 #include "start_08.h"
 
+static void Menu_DrawGenePanel(MenuPanelTask* task);
+
 static void Menu_DrawCharacterPanel(MenuPanelTask* task);
 static void Menu_DrawCampIcons(void);
 static void Menu_DrawSortPanel(MenuPanelTask* task);
@@ -760,7 +762,7 @@ MATCH void Menu_GenePanelSlideLeft(void) {
 
 /* Draws the gene list panel of the character menu. */
 /* func_801EAF98 */
-MATCH void Menu_DrawGenePanel(MenuPanelTask* task) {
+MATCH static void Menu_DrawGenePanel(MenuPanelTask* task) {
     u8   scroll_y;
     u8   scroll_rows;
     u8   first;

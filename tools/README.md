@@ -38,6 +38,7 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 - Check the symbol table: `tools/symbol.py check` ([symbols](../docs/layout.md#symbols-and-the-link))
 - Generate the message-id header: `tools/message_ids.py` (`--check`, `--rewrite`, `--seed`, `--list`) ([messages](../docs/conventions.md#message-ids))
 - Count readability debt, gate touched files: `tools/quality.py`, `--queue`, `--diff BASE`, `--markdown [--update]` ([quality](#quality))
+- List every function's linkage and what differs: `tools/linkage_audit.py [--tsv PATH]`; make the extern functions only their own file uses `static`, one image-verified transaction each: `tools/static_transactions.py TSV PREFIX LOG.json`
 - Check type loss between two revisions: `tools/typeloss.py HEAD~5 HEAD`
 - Format: `meson compile -C build/meson format` (or `tools/format.sh`) ([toolchain: commands](../docs/toolchain.md#commands))
 - Write the progress report: `meson compile -C build/meson report` ([toolchain: commands](../docs/toolchain.md#commands))

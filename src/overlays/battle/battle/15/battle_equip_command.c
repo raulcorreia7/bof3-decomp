@@ -328,7 +328,7 @@ MATCH void Battle_UpdateEquipItemMode(void) {
 }
 
 /* func_80099FCC */
-MATCH void Battle_SetEquipTarget(void) {
+MATCH static void Battle_SetEquipTarget(void) {
     u16 packed;
     u32 flags;
 
@@ -349,7 +349,7 @@ MATCH void Battle_SetEquipTarget(void) {
     g_Battle.selection_latch = 1;
 }
 
-MATCH void func_8009A0A4(void) {
+MATCH static void func_8009A0A4(void) {
     s32          buttons;
     u16          type_index;
     volatile u8* dest;
@@ -389,7 +389,7 @@ MATCH void func_8009A0A4(void) {
     }
 }
 
-MATCH void func_8009A254(void) {
+MATCH static void func_8009A254(void) {
     u16 slot_data;
     s32 input;
 
@@ -435,7 +435,7 @@ MATCH void func_8009A254(void) {
 }
 
 /* func_8009A468 */
-MATCH void Battle_ConfirmEquipItem(void) {
+MATCH static void Battle_ConfirmEquipItem(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
     g_Battle.selection_latch        = 0;
     g_BattleActorTurn->command.type = BATTLE_COMMAND_ITEM;
@@ -451,7 +451,7 @@ MATCH void Battle_ConfirmEquipItem(void) {
 }
 
 /* func_8009A518 */
-MATCH void Battle_CancelEquipItem(void) {
+MATCH static void Battle_CancelEquipItem(void) {
     u8 mode;
 
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));

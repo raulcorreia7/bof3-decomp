@@ -13,7 +13,7 @@ MATCH static void Battle_DispatchVictoryStep(void) {
 }
 
 /* func_801EEC94 */
-MATCH void Battle_DispatchVictoryExp(void) {
+MATCH static void Battle_DispatchVictoryExp(void) {
     g_BattleVictoryExpModeHandlers[g_Battle.ui_mode]();
 }
 
@@ -105,7 +105,7 @@ MATCH static void Battle_WaitVictoryLoad(void) {
 }
 
 /* func_801EF018 */
-MATCH void Battle_DispatchVictoryLevelUp(void) {
+MATCH static void Battle_DispatchVictoryLevelUp(void) {
     g_BattleVictoryLevelUpModeHandlers[g_Battle.ui_mode]();
 }
 
@@ -183,7 +183,7 @@ MATCH static void Battle_OpenLevelUpPanel(void) {
 }
 
 /* func_801EF30C */
-MATCH void Battle_DispatchVictoryRewards(void) {
+MATCH static void Battle_DispatchVictoryRewards(void) {
     g_BattleVictoryRewardsModeHandlers[g_Battle.ui_mode]();
 }
 

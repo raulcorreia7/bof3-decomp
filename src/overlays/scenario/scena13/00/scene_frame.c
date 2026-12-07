@@ -76,7 +76,7 @@ static void Scene_DrawScreenTint(void);
 static void func_801F8C1C(void);
 static void func_801F8D0C(void);
 
-MATCH void func_801F71DC(void) {
+MATCH static void func_801F71DC(void) {
     Actor* work;
 
     work                     = SELF(Actor);
@@ -88,7 +88,7 @@ MATCH void func_801F71DC(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH void func_801F7248(void) {
+MATCH static void func_801F7248(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         SELF(Actor)->timer       = 30;
         SELF(Actor)->header.mode = 2;
@@ -135,7 +135,7 @@ MATCH void func_801F735C(void) {
     func_801F7568();
 }
 
-MATCH void func_801F7444(void) {
+MATCH static void func_801F7444(void) {
     if (g_ScriptVars[0] == 0x35) {
         Actor_Clear();
     }
@@ -168,7 +168,7 @@ MATCH static void Scene_UpdateActorMode_801F75F8(void) {
     SYS_DISPATCH_TASK(D_801FBF10, mode, g_Self);
 }
 
-MATCH void func_801F763C(void) {
+MATCH static void func_801F763C(void) {
     u8*    work;
     u8*    data;
     Actor* cell;
@@ -213,7 +213,7 @@ MATCH void func_801F763C(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH void func_801F7958(void) {
+MATCH static void func_801F7958(void) {
     if (SELF(Actor)->timer != 0) {
         g_Actors[SELF(Actor)->vars[0]].pos.y.fixed += 0x800;
         g_Actors[SELF(Actor)->vars[1]].pos.y.fixed -= 0x800;
@@ -224,7 +224,7 @@ MATCH void func_801F7958(void) {
     }
 }
 
-MATCH void func_801F7A1C(void) {
+MATCH static void func_801F7A1C(void) {
     if (SELF(Actor)->timer != 0) {
         g_Actors[SELF(Actor)->vars[0]].tint.bytes.rgb.r += 8;
         g_Actors[SELF(Actor)->vars[0]].tint.bytes.rgb.g += 8;
@@ -240,7 +240,7 @@ MATCH void func_801F7A1C(void) {
 }
 
 /* func_801F7C24 */
-MATCH void Scene_ReleaseActors(void) {
+MATCH static void Scene_ReleaseActors(void) {
     g_Actors[SELF(Actor)->vars[0]].header.flags = 0;
     g_Actors[SELF(Actor)->vars[1]].header.flags = 0;
     GFX_PaletteFreeFadeTarget(&g_Actors[SELF(Actor)->vars[0]]);

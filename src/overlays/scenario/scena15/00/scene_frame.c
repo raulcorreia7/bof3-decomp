@@ -6,6 +6,10 @@
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
+static void Scene_GlowFollow(void);
+
+static void Scene_GlowDrawBright(s16 x, s16 y);
+
 static void Scene_DrawLightPillar(u8 fade);
 static bool Scene_DrawSparks(void);
 static void Scene_DrawDarkenLayer(void);
@@ -181,7 +185,7 @@ MATCH static bool Scene_DrawSparks(void) {
 /* func_801F77F8 */
 #include "overlays/scenario/shared/Scene_UpdateActorMode.h"
 
-MATCH void func_801F783C(void) {
+MATCH static void func_801F783C(void) {
     Actor*       work;
     PartyMember* battler;
     s32          i;
@@ -206,12 +210,12 @@ MATCH void func_801F783C(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH void Scene_DarkenRun(void) {
+MATCH static void Scene_DarkenRun(void) {
     Scene_DrawDarkenLayer();
 }
 
 /* func_801F7920 */
-MATCH void Scene_TintFadeOutStep(void) {
+MATCH static void Scene_TintFadeOutStep(void) {
     Actor* work;
     u8*    counter;
 
@@ -229,7 +233,7 @@ MATCH void Scene_TintFadeOutStep(void) {
 }
 
 /* func_801F79BC */
-MATCH void Scene_ModeIdle_801F79BC(void) {
+MATCH static void Scene_ModeIdle_801F79BC(void) {
 }
 
 /* func_801F79C4 */
@@ -244,7 +248,7 @@ MATCH static void Scene_UpdateActorMode_801F7AA8(void) {
 
 void Scene_GlowFollow(void);
 
-MATCH void func_801F7AEC(void) {
+MATCH static void func_801F7AEC(void) {
     TILE* tile;
     u8*   cursor;
     u32   index;
@@ -308,7 +312,7 @@ MATCH void func_801F7AEC(void) {
     }
 }
 
-MATCH void Scene_GlowFollow(void) {
+MATCH static void Scene_GlowFollow(void) {
     Vec2U16 pos;
 
     if (g_GameStateIndex == 3 || g_GameStateIndex == 1) {
@@ -323,7 +327,7 @@ MATCH void Scene_GlowFollow(void) {
     }
 }
 
-MATCH void Scene_GlowFadeIn(void) {
+MATCH static void Scene_GlowFadeIn(void) {
     Vec2U16 pos;
 
     Scene_GlowProject(&pos);
@@ -344,7 +348,7 @@ MATCH void Scene_GlowFadeIn(void) {
     }
 }
 
-MATCH void Scene_GlowFadeOut(void) {
+MATCH static void Scene_GlowFadeOut(void) {
     Vec2U16 pos;
 
     Scene_GlowProject(&pos);
@@ -361,7 +365,7 @@ MATCH void Scene_GlowFadeOut(void) {
 }
 
 /* Draw the sprite quad in a fixed grey with the tint's red and green lifted into the lower vertices. */
-MATCH void Scene_GlowDrawBright(s16 x, s16 y) {
+MATCH static void Scene_GlowDrawBright(s16 x, s16 y) {
     POLY_GT4* prim;
     u8        red;
     u8        green;
@@ -429,7 +433,7 @@ MATCH static void Scene_UpdateActorMode_801F8488(void) {
     SELF(Actor)->header.mode = 1
 
 /* func_801F84CC */
-MATCH void Scene_PartySetup(void) {
+MATCH static void Scene_PartySetup(void) {
     Actor* work;
     u8     i;
 
@@ -437,7 +441,7 @@ MATCH void Scene_PartySetup(void) {
 }
 
 /* func_801F8548 */
-MATCH void Scene_TintFadeInStep(void) {
+MATCH static void Scene_TintFadeInStep(void) {
     Actor* work;
     u8*    counter;
 
@@ -455,12 +459,12 @@ MATCH void Scene_TintFadeInStep(void) {
     Scene_TintPartyExceptRyu();
 }
 
-MATCH void Scene_DarkenPartyRun(void) {
+MATCH static void Scene_DarkenPartyRun(void) {
     Scene_DrawDarkenLayer();
     Scene_TintPartyExceptRyu();
 }
 
-MATCH void func_801F8618(void) {
+MATCH static void func_801F8618(void) {
     u8 i;
 
     if (SELF(Actor)->tint.steps.delta.r != 0) {
@@ -503,14 +507,14 @@ MATCH static void Scene_UpdateActorMode_801F87B4(void) {
     SYS_DISPATCH_TASK(D_801FE5C0, mode, g_Self);
 }
 
-MATCH void func_801F87F8(void) {
+MATCH static void func_801F87F8(void) {
     Actor* work;
     u8     i;
 
     SCENA15_PARTY_SETUP();
 }
 
-MATCH void func_801F8874(void) {
+MATCH static void func_801F8874(void) {
     Actor* work;
     u8*    counter;
 
@@ -564,7 +568,7 @@ MATCH static void Scene_UpdateActorMode_801F8A5C(void) {
     SYS_DISPATCH_TASK(D_801FE5CC, mode, g_Self);
 }
 
-MATCH void Scene_BandStart(void) {
+MATCH static void Scene_BandStart(void) {
     s32 cue;
 
     SELF(Actor)->vel.x = 0;
@@ -598,11 +602,11 @@ MATCH void Scene_BandStart(void) {
 
 #include "overlays/scenario/shared/Scene_AdvanceBandMotion.h"
 
-MATCH void Scene_BandGrow(void) {
+MATCH static void Scene_BandGrow(void) {
     SCENE_ADVANCE_BAND_MOTION(+, Scene_BandDrawLines);
 }
 
-MATCH void Scene_BandFlash(void) {
+MATCH static void Scene_BandFlash(void) {
     MATRIX matrix;
     Actor* work;
 
@@ -649,7 +653,7 @@ MATCH void func_801F8D30(void) {
     }
 }
 
-MATCH void func_801F8EA8(void) {
+MATCH static void func_801F8EA8(void) {
     MATRIX matrix;
     Actor* work;
     s32    cue;
@@ -668,7 +672,7 @@ MATCH void func_801F8EA8(void) {
     }
 }
 
-MATCH void Scene_BandShrink(void) {
+MATCH static void Scene_BandShrink(void) {
     SCENE_ADVANCE_BAND_MOTION(-, Scene_BandDrawLines);
 }
 

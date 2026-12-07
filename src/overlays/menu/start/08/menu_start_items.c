@@ -2,6 +2,8 @@
 #include "start_08.h"
 #include "menu/inventory.h"
 
+static void Menu_UpdateStartSortStep(s32 step_index);
+
 static void Menu_ItemsOpenPanels(void);
 static void Menu_ItemsClosePanels(void);
 static void Menu_UpdateStartSortStep(s32 step_index);
@@ -784,7 +786,7 @@ MATCH static void Menu_ItemsOpenPanels(void) {
 }
 
 /* func_801D49F8 */
-MATCH void Menu_UpdateStartSortStep(s32 step_index) {
+MATCH static void Menu_UpdateStartSortStep(s32 step_index) {
     g_MenuItemSortStepHandlers[step_index & BYTE_MASK]();
 }
 

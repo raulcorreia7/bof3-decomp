@@ -2,6 +2,10 @@
 #include "scena00_00.h"
 #include "area/map.h"
 
+static void Scene_TraceGreyLineDraw(void);
+
+static void Scene_BladesGrowFans4(void);
+
 static void func_801F6E04(void);
 static void func_801F6E48(void);
 static void Scene_ChapterFadeStart(void);
@@ -319,7 +323,7 @@ MATCH static void func_801F7484(void) {
 
 /* Draws the forward scenario line from the active work point toward the actor point in 0x8000 steps. */
 /* func_801F74EC */
-MATCH void Scene_TraceGreyLineDraw(void) {
+MATCH static void Scene_TraceGreyLineDraw(void) {
     SceneEffect*   work;
     Actor*         actor;
     SceneLinePoint point;
@@ -546,7 +550,7 @@ MATCH static void Scene_BladesGrowFans3(void) {
 }
 
 /* func_801F7CF0 */
-MATCH void Scene_BladesGrowFans4(void) {
+MATCH static void Scene_BladesGrowFans4(void) {
     SceneEffect* work;
 
     Scene_DrawTriangle(SELF(SceneEffect)->channel_18, 0x200, 0, 0);

@@ -4,6 +4,8 @@
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
+static void Scene_BoxDrawLines(u8 weight, u8 shade);
+
 static void           func_801F747C(void);
 static void           Scene_BoxFillVertices(SceneBox* box);
 static void           Scene_BoxDrawQuad(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 shade1);
@@ -204,7 +206,7 @@ MATCH static void func_801F747C(void) {
 #define KEY_WORD(off, n) (*(s32*)((u8*)D_801FA2C0 + (off) + (n) * 4))
 
 /* func_801F75BC */
-MATCH void Scene_BoxDrawLines(u8 weight, u8 shade) {
+MATCH static void Scene_BoxDrawLines(u8 weight, u8 shade) {
     LINE_G2* line;
     s32      point[3];
     u8       i;
@@ -237,7 +239,7 @@ MATCH void Scene_BoxDrawLines(u8 weight, u8 shade) {
 /* func_801F77A8 */
 #include "overlays/scenario/shared/Scene_UpdateActorMode.h"
 
-MATCH void func_801F77EC(void) {
+MATCH static void func_801F77EC(void) {
     ScenePath* work;
     u8         i;
 
@@ -262,7 +264,7 @@ MATCH void func_801F77EC(void) {
 
 /* Every 16 ticks, spawn a particle from the path origin toward each path point; then follow the focus and leave on the last tick. */
 /* func_801F78F4 */
-MATCH void Scene_PathSpawnParticles(void) {
+MATCH static void Scene_PathSpawnParticles(void) {
     /* FAKE: retail reserves 16 bytes of unused stack. */
     FAKE_STACK_PADS(u8, 16);
     ScenePath*     work;
@@ -295,7 +297,7 @@ MATCH void Scene_PathSpawnParticles(void) {
 }
 
 /* func_801F7A64 */
-MATCH void Scene_ClearActor_801F7A64(void) {
+MATCH static void Scene_ClearActor_801F7A64(void) {
     Actor_Clear();
 }
 
@@ -312,7 +314,7 @@ MATCH void func_801F7AC8(void) {
     work->header.mode += 1;
 }
 
-MATCH void func_801F7B00(void) {
+MATCH static void func_801F7B00(void) {
     /* FAKE: unused frame, 16 bytes; `particle` and `shade` also stay uninitialized when the frame count skips the spawn, as in retail. */
     FAKE_STACK_PADS(u8, 16);
     SceneParticle* particle;
@@ -378,7 +380,7 @@ MATCH static void func_801F7CA8(void) {
 
 /* Draw one particle as a semi-transparent billboard quad at its projected position, shaded by its brightness. */
 /* func_801F7CF0 */
-MATCH void Scene_ParticleDraw(SceneParticle* particle) {
+MATCH static void Scene_ParticleDraw(SceneParticle* particle) {
     POLY_FT4* prim;
     DVECTOR   screen;
     DVECTOR   scale;
@@ -524,14 +526,14 @@ MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
-MATCH void func_801F8160(void) {
+MATCH static void func_801F8160(void) {
     D_80146872 = 1;
     D_80144EA8 = 0;
 }
 
 /* Momo Tower First Floor: run the scene hand-over for area 0x28, then the area 0x2A, 0x30, 0x36 and 0x41 tail. */
 /* func_801F817C */
-MATCH void Scene_MomoTowerHandOver(void) {
+MATCH static void Scene_MomoTowerHandOver(void) {
     u8  index;
     u8* slot;
     u8* pad_flag;

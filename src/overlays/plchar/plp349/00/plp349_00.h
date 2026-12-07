@@ -32,8 +32,6 @@ void PlChar_ClearFieldMode(void);
 void PlChar_RunPersonalActionMode(void);
 void PlChar_UpdateReiRouteMode(void);
 void PlChar_UpdateTeepoRouteMode(void);
-void func_801CF544(void);
-void func_801CF554(void);
 
 /* func_801B2D54 */
 void Actor_EndRoute(void);

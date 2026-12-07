@@ -29,8 +29,6 @@ void Area_AddSpark(void);
 
 void func_801FD28C(s32 variant);
 
-void Scene_EnterCedarWoods(void);
 void Scene_ModeRun(void);
-void func_801F8050(void);
 
 #endif
