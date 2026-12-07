@@ -88,10 +88,10 @@ MATCH static void BMagic_RemedyOrbitStart(void) {
     SELF(PartyMember)->unk_27           = 0xA0;
     SELF(PartyMember)->unk_28           = 0;
     SELF(PartyMember)->unk_24           = 4;
-    SELF(PartyMember)->unk_5D           = 0;
-    SELF(PartyMember)->unk_5E           = 0;
-    SELF(PartyMember)->unk_5F           = 0;
-    SELF(PartyMember)->unk_5C           = 0;
+    SELF(PartyMember)->tint.bytes.rgb.r = 0;
+    SELF(PartyMember)->tint.bytes.rgb.g = 0;
+    SELF(PartyMember)->tint.bytes.rgb.b = 0;
+    SELF(PartyMember)->tint.bytes.flags = 0;
     SELF(PartyMember)->unk_2A           = 0;
     SELF(PartyMember)->unk_29           = 4;
     SELF(PartyMember)->unk_2C.value     = 0;
@@ -132,11 +132,11 @@ MATCH static void BMagic_RemedyOrbit(void) {
     }
     if (SELF(PartyMember)->arg.count == 0x40) {
         SELF(PartyMember)->header.flags |= 0x20;
-        SELF(PartyMember)->unk_5C = 1;
-        tint                      = -0x40;
-        SELF(PartyMember)->unk_5D = tint;
-        SELF(PartyMember)->unk_5E = tint;
-        SELF(PartyMember)->unk_5F = tint;
+        SELF(PartyMember)->tint.bytes.flags = 1;
+        tint                                = -0x40;
+        SELF(PartyMember)->tint.bytes.rgb.r = tint;
+        SELF(PartyMember)->tint.bytes.rgb.g = tint;
+        SELF(PartyMember)->tint.bytes.rgb.b = tint;
         SELF(PartyMember)->header.step++;
     }
 }
@@ -147,17 +147,17 @@ MATCH static void BMagic_RemedyOrbitFade(void) {
     s32* d;
     u8   tick;
 
-    SELF(PartyMember)->unk_5D -= 4;
-    SELF(PartyMember)->unk_5E -= 4;
-    SELF(PartyMember)->unk_5F -= 4;
+    SELF(PartyMember)->tint.bytes.rgb.r -= 4;
+    SELF(PartyMember)->tint.bytes.rgb.g -= 4;
+    SELF(PartyMember)->tint.bytes.rgb.b -= 4;
     Script_AnimStepLoop();
-    tick                           = SELF(PartyMember)->arg.count + 1;
-    SELF(PartyMember)->arg.count   = tick;
-    d                              = &g_ScratchPad.cells.words[0];
-    d[0]                           = BMAGIC_PHASE_ANGLE(tick & BMAGIC_PHASE_MASK);
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(d[0]), 0xC000);
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(d[0]), 0xC000);
-    SELF(PartyMember)->unk_5D      = value;
+    tick                                = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count        = tick;
+    d                                   = &g_ScratchPad.cells.words[0];
+    d[0]                                = BMAGIC_PHASE_ANGLE(tick & BMAGIC_PHASE_MASK);
+    SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(d[0]), 0xC000);
+    SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(d[0]), 0xC000);
+    SELF(PartyMember)->tint.bytes.rgb.r = value;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -176,22 +176,22 @@ MATCH static void BMagic_RemedyMoteUpdate(void) {
 
 /* func_801EF690 */
 MATCH static void BMagic_RemedyMoteStart(void) {
-    SELF(PartyMember)->unk_25       = 0x1D;
-    SELF(PartyMember)->unk_26       = 0;
-    SELF(PartyMember)->scale.x      = 0x10000;
-    SELF(PartyMember)->scale.y      = 0x10000;
-    SELF(PartyMember)->unk_48       = 1;
-    SELF(PartyMember)->unk_27       = 0xA0;
-    SELF(PartyMember)->unk_28       = 0;
-    SELF(PartyMember)->unk_24       = 4;
-    SELF(PartyMember)->unk_5D       = 0;
-    SELF(PartyMember)->unk_5E       = 0;
-    SELF(PartyMember)->unk_5F       = 0;
-    SELF(PartyMember)->unk_5C       = 0;
-    SELF(PartyMember)->unk_2A       = 0;
-    SELF(PartyMember)->unk_29       = 4;
-    SELF(PartyMember)->unk_2C.value = 0;
-    SELF(PartyMember)->unk_2B       = 0;
+    SELF(PartyMember)->unk_25           = 0x1D;
+    SELF(PartyMember)->unk_26           = 0;
+    SELF(PartyMember)->scale.x          = 0x10000;
+    SELF(PartyMember)->scale.y          = 0x10000;
+    SELF(PartyMember)->unk_48           = 1;
+    SELF(PartyMember)->unk_27           = 0xA0;
+    SELF(PartyMember)->unk_28           = 0;
+    SELF(PartyMember)->unk_24           = 4;
+    SELF(PartyMember)->tint.bytes.rgb.r = 0;
+    SELF(PartyMember)->tint.bytes.rgb.g = 0;
+    SELF(PartyMember)->tint.bytes.rgb.b = 0;
+    SELF(PartyMember)->tint.bytes.flags = 0;
+    SELF(PartyMember)->unk_2A           = 0;
+    SELF(PartyMember)->unk_29           = 4;
+    SELF(PartyMember)->unk_2C.value     = 0;
+    SELF(PartyMember)->unk_2B           = 0;
     Script_Select(1U);
     SELF(PartyMember)->header.step += 1;
 }
@@ -206,11 +206,11 @@ MATCH static void BMagic_RemedyMoteTick(void) {
 
 MATCH static void func_801EF7F4(void) {
     s32 value = -0x80;
-    SELF(PartyMember)->unk_5D -= 4;
-    SELF(PartyMember)->unk_5E -= 4;
-    SELF(PartyMember)->unk_5F -= 4;
+    SELF(PartyMember)->tint.bytes.rgb.r -= 4;
+    SELF(PartyMember)->tint.bytes.rgb.g -= 4;
+    SELF(PartyMember)->tint.bytes.rgb.b -= 4;
     Script_AnimStepOnce();
-    SELF(PartyMember)->unk_5D = value;
+    SELF(PartyMember)->tint.bytes.rgb.r = value;
     SELF(PartyMember)->header.step += 1;
 }
 

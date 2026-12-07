@@ -23,6 +23,7 @@ typedef struct AreaZombieDragonWork {
 
 ASSERT_OFFSET(AreaZombieDragonWork, states, 0x280);
 ASSERT_OFFSET(AreaZombieDragonWork, vertices, 0x7A8);
+ASSERT_SIZE(AreaZombieDragonWork, 0x1040);
 
 #define AREA_ZOMBIE_DRAGON_WORK AREA_WORK_AS(AreaZombieDragonWork)
 

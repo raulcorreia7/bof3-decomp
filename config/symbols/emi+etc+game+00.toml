@@ -203,7 +203,7 @@ Actor_DebrisDriftRun = { addr = 0x8019E918, type = "func", source = "Runs the de
 Actor_DebrisDriftStart = { addr = 0x8019E95C, type = "func", source = "Gives the piece its downward drift velocity." }
 Actor_DebrisDriftMove = { addr = 0x8019EA60, type = "func", source = "Moves the piece by its velocity until it leaves the screen." }
 Actor_DebrisEnd = { addr = 0x8019EAD4, type = "func", source = "Clears the actor." }
-Actor_FacingCheckRun = { addr = 0x8019EAF4, type = "func", source = "actor type 0x3A (ACTOR_TYPE_FACING_PROBE) handler; it places the actor one facing step ahead of the leader and runs its mode table" }
+Actor_FacingCheckRun = { addr = 0x8019EAF4, type = "func", source = "actor type 0x3A (ACTOR_TYPE_FACING_CHECK) handler; it places the actor one facing step ahead of the leader and runs its mode table" }
 Actor_FacingCheckStart = { addr = 0x8019EB38, type = "func", source = "starts one step ahead of the leader moving in his facing for 14 frames" }
 Actor_FacingCheckMove = { addr = 0x8019EC20, type = "func", source = "advances, on a hit marks the target pending and plays sound 14" }
 Actor_FacingCheckHitRun = { addr = 0x8019ED40, type = "func", source = "plays the hit script then frees the actor" }

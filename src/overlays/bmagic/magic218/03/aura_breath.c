@@ -63,7 +63,7 @@ MATCH void func_801EEEE4(void) {
         dest->pos.x.fixed            = src->pos.x.fixed;
         dest->pos.y.fixed            = src->pos.y.fixed;
         dest->pos.z                  = src->pos.z;
-        dest->unk_5D                 = 0x10;
+        dest->tint.bytes.rgb.r       = 0x10;
         SELF(PartyMember)->arg.count = 0x10;
         SELF(PartyMember)->timer     = 4;
         SELF(PartyMember)->header.step++;
@@ -114,8 +114,8 @@ MATCH static void BMagic_AuraBreathDomeFade(void) {
         }
     }
     SELF(PartyMember)->arg.count += 1;
-    count                     = SELF(PartyMember)->unk_5D - 1;
-    SELF(PartyMember)->unk_5D = count;
+    count                               = SELF(PartyMember)->tint.bytes.rgb.r - 1;
+    SELF(PartyMember)->tint.bytes.rgb.r = count;
     if ((count << 24) == 0) {
         g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
@@ -137,9 +137,9 @@ MATCH static void BMagic_AuraBreathDomeDraw(void) {
     u8        i;
     s16       angle;
 
-    g_ScratchPad.cells.halves[4] = (s8)SELF(PartyMember)->unk_5D * 8;
-    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->unk_5D * 8;
-    g_ScratchPad.cells.halves[6] = (s8)SELF(PartyMember)->unk_5D * 8;
+    g_ScratchPad.cells.halves[4] = (s8)SELF(PartyMember)->tint.bytes.rgb.r * 8;
+    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.bytes.rgb.r * 8;
+    g_ScratchPad.cells.halves[6] = (s8)SELF(PartyMember)->tint.bytes.rgb.r * 8;
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->timer * 16;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count * 16;
     g_ScratchPadVectors[1].vz    = -FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);

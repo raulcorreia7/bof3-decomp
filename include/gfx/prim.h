@@ -17,6 +17,10 @@ typedef struct UvRect {
     u8 h;
 } UvRect;
 
+ASSERT_OFFSET(UvRect, u, 0x00);
+ASSERT_OFFSET(UvRect, v, 0x01);
+ASSERT_OFFSET(UvRect, w, 0x02);
+ASSERT_OFFSET(UvRect, h, 0x03);
 ASSERT_SIZE(UvRect, 0x4);
 
 /* One sprite of a run: its offset from the run's origin in 8-pixel units and its UI_SpriteDraw sprite id. A run ends

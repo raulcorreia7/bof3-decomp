@@ -203,6 +203,19 @@ typedef struct Stats {
     u8  pad_1D[3];
 } Stats;
 
+ASSERT_OFFSET(Stats, max_hp, 0x00);
+ASSERT_OFFSET(Stats, max_ap, 0x02);
+ASSERT_OFFSET(Stats, power, 0x04);
+ASSERT_OFFSET(Stats, defense, 0x06);
+ASSERT_OFFSET(Stats, agility, 0x08);
+ASSERT_OFFSET(Stats, intelligence, 0x0A);
+ASSERT_OFFSET(Stats, willpower, 0x0E);
+ASSERT_OFFSET(Stats, resistances, 0x0F);
+ASSERT_OFFSET(Stats, surprise_chance, 0x18);
+ASSERT_OFFSET(Stats, reprisal_chance, 0x19);
+ASSERT_OFFSET(Stats, critical_chance, 0x1A);
+ASSERT_OFFSET(Stats, evasion, 0x1B);
+ASSERT_OFFSET(Stats, accuracy, 0x1C);
 ASSERT_SIZE(Stats, 0x20);
 
 /* Equipped item ids, in EquipSlot order. */
@@ -214,6 +227,11 @@ typedef struct Equipment {
     u8 accessories[CHARACTER_ACCESSORY_COUNT];
 } Equipment;
 
+ASSERT_OFFSET(Equipment, weapon, 0x00);
+ASSERT_OFFSET(Equipment, shield, 0x01);
+ASSERT_OFFSET(Equipment, helmet, 0x02);
+ASSERT_OFFSET(Equipment, armor, 0x03);
+ASSERT_OFFSET(Equipment, accessories, 0x04);
 ASSERT_SIZE(Equipment, 0x06);
 
 /* The four learned-ability lists, in ability-type order. */
@@ -224,6 +242,10 @@ typedef struct AbilitySet {
     u8 skill[CHARACTER_ABILITY_COUNT];
 } AbilitySet;
 
+ASSERT_OFFSET(AbilitySet, healing, 0x00);
+ASSERT_OFFSET(AbilitySet, assist, 0x0A);
+ASSERT_OFFSET(AbilitySet, attack, 0x14);
+ASSERT_OFFSET(AbilitySet, skill, 0x1E);
 ASSERT_SIZE(AbilitySet, 0x28);
 
 /* Character.unk_07, the party flags: bit 0 marks the rows Party_MemberJoin joins. */
@@ -293,6 +315,12 @@ typedef struct MasterStats {
     s8 intelligence_bonus;
 } MasterStats;
 
+ASSERT_OFFSET(MasterStats, hp_bonus, 0x00);
+ASSERT_OFFSET(MasterStats, ap_bonus, 0x01);
+ASSERT_OFFSET(MasterStats, power_bonus, 0x02);
+ASSERT_OFFSET(MasterStats, defense_bonus, 0x03);
+ASSERT_OFFSET(MasterStats, agility_bonus, 0x04);
+ASSERT_OFFSET(MasterStats, intelligence_bonus, 0x05);
 ASSERT_SIZE(MasterStats, MASTER_STATS_STRIDE);
 
 typedef struct LevelGrowth {

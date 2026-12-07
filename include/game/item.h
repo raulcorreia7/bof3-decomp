@@ -260,6 +260,10 @@ typedef struct ManilloTrade {
     u8 fish_quantities[MANILLO_FISH_COUNT];
 } ManilloTrade;
 
+ASSERT_OFFSET(ManilloTrade, item_index, 0x00);
+ASSERT_OFFSET(ManilloTrade, item_type, 0x01);
+ASSERT_OFFSET(ManilloTrade, fish_indexes, 0x02);
+ASSERT_OFFSET(ManilloTrade, fish_quantities, 0x05);
 ASSERT_SIZE(ManilloTrade, MANILLO_ITEM_STRIDE);
 
 typedef struct ManilloStock {

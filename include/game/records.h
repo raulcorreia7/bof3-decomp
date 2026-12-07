@@ -79,7 +79,7 @@
 typedef enum ActorType {
     ACTOR_TYPE_ROCK         = 0x17, /* a rock the personal action kicks */
     ACTOR_TYPE_BLOCK        = 0x30, /* a block Garr pushes */
-    ACTOR_TYPE_FACING_PROBE = 0x3A,
+    ACTOR_TYPE_FACING_CHECK = 0x3A,
 } ActorType;
 
 typedef struct SpawnedActor {
@@ -112,7 +112,9 @@ typedef struct SpawnedActor {
     Coord3     pos;          /* 0x34 world position */
     u8         pad_40[0x0A]; /* 0x40-0x49 */
     u8         unk_4A;       /* 0x4A */
-    u8         pad_4B[0x19]; /* 0x4B-0x63 */
+    u8         pad_4B[0x11]; /* 0x4B-0x5B */
+    ActorTint  tint;         /* 0x5C */
+    u8         pad_60[4];    /* 0x60-0x63 */
     Angle3     camera_angle; /* 0x64 */
     u8         pad_70[4];    /* 0x70-0x73 */
 } SpawnedActor;
@@ -125,6 +127,7 @@ ASSERT_OFFSET(SpawnedActor, selection, 0x10);
 ASSERT_OFFSET(SpawnedActor, unk_20, 0x20);
 ASSERT_OFFSET(SpawnedActor, unk_2C, 0x2C);
 ASSERT_OFFSET(SpawnedActor, pos, 0x34);
+ASSERT_OFFSET(SpawnedActor, tint, 0x5C);
 ASSERT_OFFSET(SpawnedActor, camera_angle, 0x64);
 ASSERT_SIZE(SpawnedActor, ACTOR_SLOT_SIZE);
 

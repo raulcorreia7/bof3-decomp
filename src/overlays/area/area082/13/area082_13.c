@@ -798,12 +798,12 @@ MATCH static void Area_AngelTowerSkyDim(void) {
     Area_DrawGradient((s32)color);
     shade_cell = SELF(Actor);
     Area_AngelTowerShadePalette(0x80 - (u8)((u32)shade_cell->timer / 3));
-    offset_cell              = SELF(Actor);
-    offset                   = -(s32)offset_cell->timer / 3;
-    g_Game.members[0].unk_5F = offset;
-    g_Game.members[0].unk_5E = offset;
-    g_Game.members[0].unk_5D = offset;
-    inc_cell                 = SELF(Actor);
+    offset_cell                        = SELF(Actor);
+    offset                             = -(s32)offset_cell->timer / 3;
+    g_Game.members[0].tint.bytes.rgb.b = offset;
+    g_Game.members[0].tint.bytes.rgb.g = offset;
+    g_Game.members[0].tint.bytes.rgb.r = offset;
+    inc_cell                           = SELF(Actor);
     inc_cell->timer++;
     gate_cell = SELF(Actor);
     if (gate_cell->timer >= 0x5B) {

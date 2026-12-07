@@ -158,7 +158,7 @@ MATCH static void BMagic_MightyChopBladeShrink(void) {
 
 MATCH static void func_801EF454(void) {
     SELF(PartyMember)->scale.y -= 0x1000;
-    if ((s8)SELF(PartyMember)->unk_5F == -0x80) {
+    if ((s8)SELF(PartyMember)->tint.bytes.rgb.b == -0x80) {
         g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
