@@ -231,14 +231,6 @@ typedef struct AreaDefRow {
 
 ASSERT_SIZE(AreaDefRow, 8);
 
-/* An actor definition row: the setup bytes the scratchpad reads, then the actor's script. */
-typedef struct AreaDefRow {
-    u8  setup[4];
-    u8* script;
-} AreaDefRow;
-
-ASSERT_SIZE(AreaDefRow, 8);
-
 /* The area program record g_AreaLoads[area] points to, in the tail of the area's EMI image; every
  * pointer is an absolute address into that tail (docs/area-program.md). */
 typedef struct AreaLoad {
