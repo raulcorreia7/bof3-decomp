@@ -3,6 +3,7 @@
 
 #include "psx/psyq.h"
 #include "types.h"
+#include "match/match.h"
 #include "common/util.h"
 #include "common/geometry.h"
 #include "area/area.h"
@@ -20,11 +21,12 @@ extern u16         D_800C1A70;
 extern volatile u8 D_80140000[];
 /* D_80143C30 */
 extern u32         g_UIPopupRequest;
-/* D_80143F00 */
 /* A unit that must keep the read where it is written (Actor_SpawnFromDefRow) defines FAKE_DECL_GAME_AREA_ID_VOLATILE before its first include. */
 #ifdef FAKE_DECL_GAME_AREA_ID_VOLATILE
+/* D_80143F00 */
 extern volatile u16 g_GameAreaId;
 #else
+/* D_80143F00 */
 extern u16 g_GameAreaId;
 #endif
 /* The party's field position, 16.16; g_ScrollHeight is the integer half of z. */
