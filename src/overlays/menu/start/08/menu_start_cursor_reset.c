@@ -2,10 +2,9 @@
 #define FAKE_DECL_START08_PENDING_CURSOR_VOLATILE
 #include "start_08.h"
 
-EXTERN_PARTY_CURSOR_U8;
-
 /* func_801D7240 */
 MATCH void Menu_StartCursorReset(void) {
+    EXTERN_PARTY_CURSOR_U8;
     u8 state;
     u8 pending;
 
