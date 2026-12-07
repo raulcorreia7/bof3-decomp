@@ -35,7 +35,7 @@ FLAGS = [
     "-std=gnu89",
     "-w",
     "-funsigned-char",
-    "-DBOF3_PORT",
+    "-DHAND_ASM_MODEL=1",
     "-DAVOID_UB",
     "-DLANGUAGE_C",
     "-D_LANGUAGE_C",

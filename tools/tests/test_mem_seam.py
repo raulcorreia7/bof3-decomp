@@ -15,7 +15,7 @@ FLAGS = [
     "-m32",
     "-std=gnu89",
     "-w",
-    "-DBOF3_PORT",
+    "-DHAND_ASM_MODEL=1",
     "-DLANGUAGE_C",
     "-D_LANGUAGE_C",
     "-Isrc",
