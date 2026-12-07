@@ -1,5 +1,4 @@
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* FAKE: the step dispatch and its two pointer increments keep the symbol spelling; the record member moved them. */
 /* func_801A7CF0 */

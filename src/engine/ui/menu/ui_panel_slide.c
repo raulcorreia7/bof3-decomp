@@ -1,6 +1,5 @@
 /* The option, action and task panels: run, slide and position. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_801996A8 */
 /* Runs the option panel step of its state, then draws it. */

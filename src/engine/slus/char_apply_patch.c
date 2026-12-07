@@ -1,5 +1,4 @@
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* Copies one record, patches 6 bytes, recalculates it, then flags 4 field comparisons. */
 MATCH void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values) {

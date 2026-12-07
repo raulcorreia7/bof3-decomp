@@ -1,6 +1,5 @@
 /* The party stat rebuild. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_801C16B8 */
 MATCH void Char_RebuildPartyStats(void) {
