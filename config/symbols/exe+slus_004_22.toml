@@ -115,6 +115,7 @@ g_BattleCount = { addr = 0x8014502C, source = "Number of battles fought." }
 g_InventoryIds = { addr = 0x8014504C, size = 0x200, source = "Item ids of each inventory category." }
 g_InventoryCounts = { addr = 0x8014524C, size = 0x200, source = "Item counts of each inventory category." }
 g_VitalItemIds = { addr = 0x8014544C, size = 0x20, source = "Item_VitalHas scans it for an id, Item_VitalAdd stores an id in a free entry and returns 0 when the table is full (32 entries)" }
+D_8014546C = { addr = 0x8014546C, type = "u8", size = 0x80, source = "Ability stock slots, one byte each (SaveData.ability_stock, ABILITY_STOCK_SLOT_COUNT 128)." }
 g_BattleTargetRows = { addr = 0x80145500, type = "BattleSlot", source = "Gene selection rows of the battle." }
 g_GameCelerityTimer = { addr = 0x80145554, size = 0x4, source = "Time during which celerity can not be used again." }
 g_GameBonebreakTimer = { addr = 0x80145558, size = 0x4, source = "Time during which bonebreak can not be used again." }

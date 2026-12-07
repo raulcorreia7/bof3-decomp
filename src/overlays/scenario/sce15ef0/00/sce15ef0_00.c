@@ -252,19 +252,19 @@ MATCH static void Scene_Scenario15FanDrawBeams(s16 amount) {
 
     setVector(&start, TO_COORD(48) + COORD_HALF, TO_COORD(113) + COORD_HALF, TO_COORD(-768));
     setVector(&end, TO_COORD(48) + COORD_HALF, TO_COORD(113) + COORD_HALF, TO_COORD(-512));
-    Scene_Scenario15FanDrawBeam(&start, &end, amount);
+    Scene_Scenario15FanDrawBeam(&start.vx, &end.vx, amount);
 
     setVector(&start, TO_COORD(48), TO_COORD(113) + COORD_HALF, TO_COORD(-384));
-    Scene_Scenario15FanDrawBeam(&start, &end, amount);
+    Scene_Scenario15FanDrawBeam(&start.vx, &end.vx, amount);
 
     setVector(&end, TO_COORD(48), TO_COORD(113) + COORD_HALF, TO_COORD(-256));
-    Scene_Scenario15FanDrawBeam(&start, &end, amount);
+    Scene_Scenario15FanDrawBeam(&start.vx, &end.vx, amount);
 
     setVector(&start, TO_COORD(48) + COORD_HALF, TO_COORD(113) + COORD_HALF, TO_COORD(-128));
-    Scene_Scenario15FanDrawBeam(&start, &end, amount);
+    Scene_Scenario15FanDrawBeam(&start.vx, &end.vx, amount);
 
     setVector(&end, TO_COORD(48) + COORD_HALF, TO_COORD(113) + COORD_HALF, 0);
-    Scene_Scenario15FanDrawBeam(&start, &end, amount);
+    Scene_Scenario15FanDrawBeam(&start.vx, &end.vx, amount);
 }
 
 /* func_801D1A20 */

@@ -15,14 +15,14 @@
 #define DECOMP_JOIN_IMPL(a, b)                       a##b
 #define DECOMP_JOIN(a, b)                            DECOMP_JOIN_IMPL(a, b)
 
-#define STATIC_ASSERT(name, condition)               typedef char DECOMP_JOIN(static_assertion_, name)[(condition) ? 1 : -1]
+#define DECOMP_STATIC_ASSERT(name, condition)        typedef char DECOMP_JOIN(static_assertion_, name)[(condition) ? 1 : -1]
 
-#define ASSERT_SIZE(type, expected_size)             STATIC_ASSERT(type, sizeof(type) == (expected_size))
+#define ASSERT_SIZE(type, expected_size)             DECOMP_STATIC_ASSERT(type, sizeof(type) == (expected_size))
 
 /* PsyQ 3.7's <stddef.h> shadows the compiler's and does not define offsetof. */
 #define DECOMP_OFFSETOF(type, member)                ((size_t)&((type*)0)->member)
 
-#define ASSERT_OFFSET(type, member, expected_offset) STATIC_ASSERT(DECOMP_JOIN(type, DECOMP_JOIN(_offset_, member)), DECOMP_OFFSETOF(type, member) == (expected_offset))
+#define ASSERT_OFFSET(type, member, expected_offset) DECOMP_STATIC_ASSERT(DECOMP_JOIN(type, DECOMP_JOIN(_offset_, member)), DECOMP_OFFSETOF(type, member) == (expected_offset))
 
 /* PsyQ has no boolean type; the game returns flags as an int. C23 and C++ define bool,
  * true and false themselves, so this is only for older C. */
@@ -36,14 +36,22 @@ typedef signed int bool;
 #endif
 
 /* clang-format off */
+/* The SDK declares its 32-bit values as long. s32 and u32 are long wherever long is 32 bits
+ * (PS1, i686), so they are the SDK's type; elsewhere they stay 32 bits wide as int. */
+#if defined(__mips__) || (defined(__SIZEOF_LONG__) && __SIZEOF_LONG__ == 4)
+typedef signed long        s32;
+typedef unsigned long      u32;
+#else
+typedef signed int         s32;
+typedef unsigned int       u32;
+#endif
+
 typedef signed char        s8;
 typedef signed short       s16;
-typedef signed int         s32;
 typedef signed long long   s64;
 
 typedef unsigned char      u8;
 typedef unsigned short     u16;
-typedef unsigned int       u32;
 typedef unsigned long long u64;
 
 typedef float              f32;

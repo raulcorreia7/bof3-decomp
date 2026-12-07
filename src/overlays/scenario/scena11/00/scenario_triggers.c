@@ -1,6 +1,5 @@
 /* scena11: scenario triggers. */
 #include "scena11_00.h"
-#include "area/map.h"
 
 MATCH void func_801F9184(void) {
     switch (g_ScenarioState.sub_step) {
@@ -667,7 +666,7 @@ MATCH static void Scene_CafeBeginAtStep40(void) {
 
 /* func_801FAA74 */
 MATCH s8 Scene_Scenario11TestArriveTrigger(s32 y) {
-    if (g_GameAreaId == AREA_ID_STEEL_BEACH_MAP) {
+    if (g_GameArea.area_id == AREA_ID_STEEL_BEACH_MAP) {
         if (SYS_TestFlag(g_SceneFlags, 0) == 0) {
             if (y <= TO_COORD(22)) {
                 if (((g_Game.members[0].facing - 6) < 2U) || (g_Game.members[0].facing == FACING_UP_LEFT)) {

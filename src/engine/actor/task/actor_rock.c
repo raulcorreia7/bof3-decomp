@@ -530,7 +530,7 @@ MATCH static s32 Actor_RockIsPointBlocked(s32 x, s32 y) {
         }
         pos = TO_COORD(xh) | COORD_HALF;
         Area_HeightGet(pos, y, SELF(Actor)->direction);
-        if (SP_REF(u8, 0x0u) != 0) {
+        if (g_ScratchPad.cells.bytes[0] != 0) {
             if (COORD_INT(SELF(Actor)->pos.z) < Area_HeightSample(pos, y)) {
                 return 1;
             }
@@ -546,7 +546,7 @@ MATCH static s32 Actor_RockIsPointBlocked(s32 x, s32 y) {
         }
         pos = TO_COORD(yh) | COORD_HALF;
         Area_HeightGet(x, pos, SELF(Actor)->direction);
-        if (SP_REF(u8, 0x0u) != 0) {
+        if (g_ScratchPad.cells.bytes[0] != 0) {
             if (COORD_INT(SELF(Actor)->pos.z) < Area_HeightSample(x, pos)) {
                 return 1;
             }

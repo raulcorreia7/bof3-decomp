@@ -27,7 +27,7 @@ MATCH void Area_MoveActorRoute(ScriptState* sub, s32 route) {
     pos_y              = SELF(Actor)->pos.y.fixed + high * SELF(Actor)->timer;
     if ((sub->flags & GAME_CURSOR_FLAG_MOVING) == 0) {
         result = Area_HeightGet(pos_x, pos_y, slot);
-        if (SP_REF(volatile u8, 0x0u) != 0) {
+        if (g_ScratchPad.cells.bytes[0] != 0) {
             result = Area_HeightSample(pos_x, pos_y);
         }
         SELF(Actor)->vel.z = (result - COORD_INT(SELF(Actor)->pos.z)) / SELF(Actor)->timer;
@@ -158,7 +158,7 @@ MATCH void Area_GetRoutePointOffset(s32* out, u8 selector) {
     TransMatrix(&matrix, &trans);
     SetRotMatrix(&matrix);
     SetTransMatrix(&matrix);
-    world = g_GameAreaId;
+    world = g_GameArea.area_id;
     setVector(&rot, *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6), *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 2),
               *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 4));
     RotTrans(&rot, &trans, &flags);

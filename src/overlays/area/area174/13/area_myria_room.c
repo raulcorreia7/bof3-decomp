@@ -171,7 +171,7 @@ MATCH static void Area_MyriaRoomFaceAwayFromLeader(void) {
     u8* row;
     u8  step;
 
-    bank  = g_AreaLoads[g_GameAreaId];
+    bank  = g_AreaLoads[g_GameArea.area_id];
     table = FIELD(u8*, bank, 0x10);
     row   = FIELD(u8*, table, g_ScriptState->script_index * 4);
     row += g_ScriptState->cursor;

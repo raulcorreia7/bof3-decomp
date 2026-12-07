@@ -1,6 +1,5 @@
 /* scena08: dauna mine worker. */
 #include "scena08_00.h"
-#include "area/map.h"
 
 /* func_801FB8A0 */
 MATCH static void Scene_DaunaMineWorkerPart1Run(void) {
@@ -62,7 +61,7 @@ MATCH static void Scene_DaunaMineWorkerPart2Run(void) {
             g_ScenarioState.sub_step = 100;
             break;
         case 100:
-            if (g_GameAreaId == AREA_ID_DAUNA_MINE_WORKER) {
+            if (g_GameArea.area_id == AREA_ID_DAUNA_MINE_WORKER) {
                 index = Actor_FindFreeSpawned();
                 if (index != GAME_NONE) {
                     actor               = &g_SpawnedActors[index];

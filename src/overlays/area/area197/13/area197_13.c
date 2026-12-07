@@ -328,12 +328,12 @@ MATCH static void Area_ChimeraDrawFloor(s32 shade, s32 rise) {
             SPAD(0u)->vectors[0].vx = (col - 0x80) << 7;
             SPAD(0u)->vectors[0].vy = ((row - 0x80) << 7) - rise * 2;
             SPAD(0u)->vectors[0].vz = ((row - 0x80) << 4) + 0x90;
-            RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.unk_34, &depth, &flag);
+            RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.screen, &depth, &flag);
             prim = GFX_CURSOR(POLY_FT4);
             size = abs(3 - ((g_FrameCount / 3 + (row + col)) & 7)) + 0x18;
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
-            setXYWH(prim, g_ScratchPad.unk_34[0] - size, g_ScratchPad.unk_34[1] - size, size * 2, size * 2);
+            setXYWH(prim, g_ScratchPad.screen[0] - size, g_ScratchPad.screen[1] - size, size * 2, size * 2);
             PSX_SET_SEMI_TRANSPARENT(prim);
             u = 0xE0;
             setUVWH(prim, u, 0x30, 0x1F, 0x1F);
@@ -447,7 +447,7 @@ MATCH void Area_ChimeraEvent(void) {
 
 /* func_801F41F4 */
 MATCH s32 Area_MyriaChimeraStepHook(s32 entry_x, s32 entry_y) {
-    if (g_GameCellType == 4) {
+    if (g_GameArea.cell_type == 4) {
         if ((((entry_y == TO_COORD(112) + COORD_HALF) || (entry_y == TO_COORD(115) + COORD_HALF)) && (((entry_x >> 0x10) - 3) < 3U)) ||
             ((entry_x == TO_COORD(2) + COORD_HALF) && (((entry_y >> 0x10) - 113) < 3U)) || ((entry_x == TO_COORD(5) + COORD_HALF) && (((entry_y >> 0x10) - 113) < 3U))) {
             if (Item_VitalHas(VITAL_ITEM_CARD_KEY_B) != 0) {

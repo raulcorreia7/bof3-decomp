@@ -5,7 +5,7 @@
 #include "game/game.h"
 #include "match/match.h"
 #include "psx/mem.h"
-#include "psyq/libgte.h"
+#include <libgte.h>
 #include "slus/data.h"
 #include "slus/exports.h"
 

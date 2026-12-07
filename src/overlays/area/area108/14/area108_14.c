@@ -298,7 +298,7 @@ MATCH static void Area_ZombieDragonDiscGrow(void) {
     u16*   screen;
     u16    screen_y;
 
-    screen = (u16*)g_ScratchPad.unk_34;
+    screen = (u16*)g_ScratchPad.screen;
     Camera_ProjectPoint((s32*)&SELF(Actor)->pos, (DVECTOR*)screen);
     SELF(Actor)->screen_x = screen[0];
     screen_y              = screen[1];
@@ -318,9 +318,9 @@ MATCH static void Area_ZombieDragonDiscHold(void) {
     u16 y;
     u8  timer;
 
-    Camera_ProjectPoint(&SELF(Actor)->pos.x.fixed, (DVECTOR*)g_ScratchPad.unk_34);
-    SELF(Actor)->screen_x = g_ScratchPad.unk_34[0];
-    y                     = g_ScratchPad.unk_34[1];
+    Camera_ProjectPoint(&SELF(Actor)->pos.x.fixed, (DVECTOR*)g_ScratchPad.screen);
+    SELF(Actor)->screen_x = g_ScratchPad.screen[0];
+    y                     = g_ScratchPad.screen[1];
     SELF(Actor)->screen_y = y;
     GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, (s16)y, (s16)SELF(Actor)->args[0], 0xFF, 0xFF);
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
@@ -340,9 +340,9 @@ MATCH static void Area_ZombieDragonDiscShrink(void) {
     Actor* task;
     u16    y;
 
-    Camera_ProjectPoint(&SELF(Actor)->pos.x.fixed, (DVECTOR*)g_ScratchPad.unk_34);
-    SELF(Actor)->screen_x = g_ScratchPad.unk_34[0];
-    y                     = g_ScratchPad.unk_34[1];
+    Camera_ProjectPoint(&SELF(Actor)->pos.x.fixed, (DVECTOR*)g_ScratchPad.screen);
+    SELF(Actor)->screen_x = g_ScratchPad.screen[0];
+    y                     = g_ScratchPad.screen[1];
     SELF(Actor)->screen_y = y;
     GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, (s16)y, (s16)SELF(Actor)->args[0], 0xFF, SELF(Actor)->tint.bytes.flags);
     Area_DrawScreenTint();

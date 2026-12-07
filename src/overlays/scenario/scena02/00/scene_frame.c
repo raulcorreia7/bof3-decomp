@@ -1,6 +1,5 @@
 /* scena02: scene modes. */
 #include "scena02_00.h"
-#include "area/map.h"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
@@ -25,7 +24,7 @@ MATCH static void Scene_ModeEnterArea(void) {
     u8* flags_byte;
     u16 area_id;
 
-    if (g_GameAreaId == AREA_ID_MCNEIL) {
+    if (g_GameArea.area_id == AREA_ID_MCNEIL) {
         if (!SYS_TestFlag(g_SceneFlags, 0x37)) {
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
         }
@@ -33,7 +32,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             SYS_SetFlag(g_SceneFlags, 3);
         }
     }
-    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_BUNYAN) {
+    if (g_GameArea.area_id == AREA_ID_CEDAR_WOODS_BUNYAN) {
         if (SYS_TestFlag(g_SceneFlags, 0x1D)) {
             if (!SYS_TestFlag(g_SceneFlags, 0x1F)) {
                 Game_ScenarioDispatch(1);
@@ -52,7 +51,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_HOUSE) {
+    if (g_GameArea.area_id == AREA_ID_CEDAR_WOODS_HOUSE) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -84,7 +83,7 @@ MATCH static void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER) {
+    if (g_GameArea.area_id == AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER) {
         if (!SYS_TestFlag(g_SceneFlags, 0x1D)) {
             g_ScenarioState.step     = 0x13;
             g_AreaDrawFlags          = 0;
@@ -92,12 +91,12 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_ScenarioState.sub_step = 0xA;
         }
     }
-    if (g_GameAreaId == AREA_ID_FARM) {
+    if (g_GameArea.area_id == AREA_ID_FARM) {
         u8* script_phase = &g_ScriptVars[2];
 
         switch (*script_phase) {
             case 0:
-                if (SYS_TestFlag(g_SceneFlags, 0x1A) && !SYS_TestFlag(g_SceneFlags, 0x1B) && g_GameCellType == 1) {
+                if (SYS_TestFlag(g_SceneFlags, 0x1A) && !SYS_TestFlag(g_SceneFlags, 0x1B) && g_GameArea.cell_type == 1) {
                     g_AreaDrawFlags = 0;
                     Game_SetScriptActive();
                     g_ScriptVars[0]          = 0;
@@ -113,7 +112,7 @@ MATCH static void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_MCNEIL_MANOR_AREA) {
+    if (g_GameArea.area_id == AREA_ID_MCNEIL_MANOR_AREA) {
         if (!SYS_TestFlag(g_SceneFlags, 0)) {
             SYS_SetFlag(g_SceneFlags, 0);
             flags_byte = &g_ScenarioState.flags_01;
@@ -126,14 +125,14 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_ScenarioState.step     = 2;
         }
     }
-    area_id = g_GameAreaId;
+    area_id = g_GameArea.area_id;
     if (area_id == AREA_ID_YRAAL_ROAD || (area_id >= AREA_ID_NUE_CAVE && area_id <= AREA_ID_MOUNT_GLAUS) || area_id == AREA_ID_YRAAL_BATTLEFIELD_BEFORE_NUE || area_id == AREA_ID_WYNDIA_WORLD_MAP) {
         SCRIPT_VARS_CLEAR_ALL();
         g_ScenarioState.sub_step = 0;
         g_ScenarioState.step     = 0;
         g_ScenarioState.timer    = 0;
     }
-    if (g_GameAreaId == AREA_ID_MCNEIL_MANOR_COURTYARD) {
+    if (g_GameArea.area_id == AREA_ID_MCNEIL_MANOR_COURTYARD) {
         u8* script_phase = &g_ScriptVars[2];
 
         switch (*script_phase) {
@@ -162,7 +161,7 @@ MATCH static void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_MCNEIL_MANOR) {
+    if (g_GameArea.area_id == AREA_ID_MCNEIL_MANOR) {
         switch (g_ScriptVars[2]) {
             case 0:
                 if (!SYS_TestFlag(g_SceneFlags, 8)) {
@@ -182,7 +181,7 @@ MATCH static void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_MCNEIL_MANOR_ROOF) {
+    if (g_GameArea.area_id == AREA_ID_MCNEIL_MANOR_ROOF) {
         u8* script_phase = &g_ScriptVars[2];
 
         switch (*script_phase) {
@@ -205,7 +204,7 @@ MATCH static void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_CAMP_ANGEL_TOWER) {
+    if (g_GameArea.area_id == AREA_ID_CAMP_ANGEL_TOWER) {
         if ((g_ScenarioState.flags_01 & 1) != 0 && !SYS_TestFlag(g_SceneFlags, 2)) {
             SYS_SetFlag(g_SceneFlags, 2);
             SND_SeqStop(0, 0);
@@ -216,12 +215,12 @@ MATCH static void Scene_ModeEnterArea(void) {
             SND_BGMPlay(0x4D, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         }
     }
-    if (g_GameAreaId == AREA_ID_YRAAL_WORLD_MAP) {
+    if (g_GameArea.area_id == AREA_ID_YRAAL_WORLD_MAP) {
         SCRIPT_VARS_CLEAR_ALL();
         g_ScenarioState.sub_step = 0;
         g_ScenarioState.step     = 0;
         g_ScenarioState.timer    = 0;
-        if ((g_ScenarioState.flags_01 & 1) != 0 && g_GameLastAreaId == AREA_ID_CAMP_ANGEL_TOWER) {
+        if ((g_ScenarioState.flags_01 & 1) != 0 && g_GameArea.last_area_id == AREA_ID_CAMP_ANGEL_TOWER) {
             SYS_ClearFlag(g_SceneFlags, 2);
             SND_SeqStop(0, 0);
             SND_BGMRequest(0x11);
@@ -241,7 +240,7 @@ MATCH static void Scene_ModeEnterArea(void) {
 #include "overlays/scenario/shared/Scene_ModeRun.inc.c"
 
 MATCH void func_801F7A9C(void) {
-    if ((SYS_TestFlag(g_SceneFlags, 0x3F) == 0) && (g_GameAreaId == AREA_ID_MCNEIL_MANOR_COURTYARD)) {
+    if ((SYS_TestFlag(g_SceneFlags, 0x3F) == 0) && (g_GameArea.area_id == AREA_ID_MCNEIL_MANOR_COURTYARD)) {
         if (SYS_TestFlag(g_SceneFlags, 0x28) != 0) {
             Scene_TestPartyBehindX(0);
         }

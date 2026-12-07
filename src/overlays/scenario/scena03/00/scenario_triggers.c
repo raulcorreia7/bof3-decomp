@@ -19,7 +19,12 @@ static s32  Scene_SpawnStandInAtMember(s32 member_index);
 static void func_801FC3B4(void);
 static void func_801FC410(void);
 static s32  Scene_BeginStep6WhenFourFlagsSet(void);
-static s32  Scene_BeginStep6WhenFourFlagsSet(void);
+
+/* Sets one scene flag bit, then runs Scene_BeginStep6WhenFourFlagsSet. */
+static inline void Scene_SetFlagThenContinue(void* flags, u8 bit) {
+    SYS_SetFlag(flags, bit);
+    Scene_BeginStep6WhenFourFlagsSet();
+}
 
 /* func_801FB268 */
 MATCH static void Scene_Mode7Run(void) {
@@ -413,9 +418,9 @@ MATCH static s32 Scene_SpawnStandInAtMember(s32 member_index) {
         return 0;
     }
 
-    actor          = &g_Actors[actor_index];
-    SPAD(0u)->self = actor;
-    g_CurrentActor = actor;
+    actor             = &g_Actors[actor_index];
+    g_ScratchPad.self = actor;
+    g_CurrentActor    = actor;
     Actor_ResetMotion();
     Area_SceneSelectRecord(0x67);
     SELF(Actor)->header.flags = ACTOR_FLAG_IN_USE;
@@ -540,7 +545,7 @@ MATCH static s32 Scene_Mode7Begin(void) {
 /* func_801FC704 */
 MATCH static s8 Scene_Scenario3TestStepTrigger(s32 entry_x, s32 entry_y) {
     /* kept: the LOHU halfword compare matches retail; the plain u16 lvalue adds four bytes. */
-    switch (g_GameAreaId) {
+    switch (g_GameArea.area_id) {
         case AREA_ID_WYNDIA_LOWER:
             return Scene_WyndiaLowerBeginAtStep5(entry_x, entry_y);
         case AREA_ID_WYNDIA_CASTLE_BASEMENT:
@@ -666,7 +671,7 @@ MATCH static s8 Scene_GenmelPart1BeginAtStep16(s32 entry_x, s32 entry_y) {
 /* func_801FCB4C */
 MATCH static s8 Scene_MountBoumoreFirstBegin(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 0x1B) == 0) {
-        if (g_GameCellType != 2) {
+        if (g_GameArea.cell_type != 2) {
             return 0;
         }
         if (entry_x != TO_COORD(10) + COORD_HALF) {
@@ -680,7 +685,7 @@ MATCH static s8 Scene_MountBoumoreFirstBegin(s32 entry_x, s32 entry_y) {
         g_ScenarioState.sub_step = 5;
         return Scene_ShowMessage(MSG_SCENA03_012);
     }
-    if (g_GameCellType == 3 && entry_y == TO_COORD(11) + COORD_HALF && (FIX_INT(entry_x) - 5) < 2U) {
+    if (g_GameArea.cell_type == 3 && entry_y == TO_COORD(11) + COORD_HALF && (FIX_INT(entry_x) - 5) < 2U) {
         if (SYS_TestFlag(g_SceneFlags, 0x1C) == 0) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 0xF;
@@ -700,7 +705,7 @@ MATCH static s8 Scene_MountBoumoreFirstBegin(s32 entry_x, s32 entry_y) {
 
 /* func_801FCCDC */
 MATCH static s8 Scene_Scenario3TestArriveTrigger(s32 x, s32 y) {
-    if (g_GameAreaId == AREA_ID_MOUNT_BOUMORE_SECOND) {
+    if (g_GameArea.area_id == AREA_ID_MOUNT_BOUMORE_SECOND) {
         return Scene_MountBoumoreSecondBegin(x, y);
     }
     return 0;

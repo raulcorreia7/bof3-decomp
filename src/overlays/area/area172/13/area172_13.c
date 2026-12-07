@@ -146,19 +146,19 @@ MATCH static void Area_TeepoRingGrow(void) {
 
 /* func_801F30F8 */
 MATCH static void Area_TeepoRingWaitCue(void) {
-    s32 i;
-    s32 value;
+    s32         i;
+    SpinEffect* value;
 
     Area_TeepoDrawRing(&SELF(Actor)->pos.x, (s16)SELF(Actor)->screen_x, 7);
     if (*g_ScriptVars == 0xA) {
         Area_ClearWorkColumn();
-        value = (s32)AREA_BURST_WORK->spins;
+        value = AREA_BURST_WORK->spins;
         PushMatrix();
         i = 0;
         do {
             Area_InitSpin(value);
             i += 1;
-            value += 0x2C;
+            value++;
         } while ((i & BYTE_MASK) < 0x20U);
         PopMatrix();
         SELF(Actor)->vars[3]          = 0;
@@ -426,19 +426,19 @@ MATCH static void Area_TeepoDrawDebrisPiece(const SpinEffect* spin) {
 
 /* func_801F3FAC */
 MATCH static void Area_TeepoDrawDebris(void) {
-    MATRIX matrix;
-    s32    spin;
-    s32    angle;
-    s32    i;
+    MATRIX      matrix;
+    SpinEffect* spin;
+    s32         angle;
+    s32         i;
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
     Camera_SetMatrix(&matrix);
-    spin  = (s32)AREA_BURST_WORK->spins;
+    spin  = AREA_BURST_WORK->spins;
     i     = 0;
     angle = (s32)&AREA_BURST_WORK->spins[0].spin_angle;
     do {
         Area_TeepoDrawDebrisPiece(spin);
-        spin += 0x2C;
+        spin++;
         FIELD(u16, angle, 0x0) += 0x10;
         i += 1;
         angle += 0x2C;
@@ -727,7 +727,7 @@ MATCH void Area_TeepoFightEvent(void) {
  * queues g_SceneEventState.mode = 0x23. */
 /* func_801F4CC4 */
 MATCH s32 Area_TeepoStepHook(s32 x, s32 y) {
-    if (g_GameCellType == 0) {
+    if (g_GameArea.cell_type == 0) {
         if (x == TO_COORD(36) + COORD_HALF && (FIX_INT(y) - 53) < 3U && ((g_Game.members[0].facing - 6) < 2U || g_Game.members[0].facing == FACING_UP_LEFT)) {
             Scene_StartEvent(0x23, 0);
             return 1;

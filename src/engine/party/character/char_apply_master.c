@@ -84,10 +84,10 @@ MATCH void Char_RebuildStats(Character* record) {
 
     record->stats = record->base;
 
-    Char_ApplyWeapon((u8*)record);
-    Char_ApplyArmor((u8*)record);
-    Char_ApplyAccessories((u8*)record);
-    Char_ApplyMaster((u8*)record);
+    Char_ApplyWeapon(record);
+    Char_ApplyArmor(record);
+    Char_ApplyAccessories(record);
+    Char_ApplyMaster(record);
 
     prod                 = record->base.max_hp * record->fatigue;
     quot                 = (prod + 5) / 10;

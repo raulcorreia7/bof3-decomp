@@ -1,6 +1,5 @@
 /* scena02: balio sunder. */
 #include "scena02_00.h"
-#include "area/map.h"
 
 /* func_801FA548 */
 MATCH static void Scene_BalioSunderPart1Run(void) {
@@ -195,7 +194,7 @@ MATCH static void Scene_BalioSunderPart2Run(void) {
             }
             break;
         case 7:
-            if (g_GameCellType == 0) {
+            if (g_GameArea.cell_type == 0) {
                 SND_BGMPlay(16, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_ScriptVars[0] = 0;
                 SCENARIO_RETURN_TO_START();

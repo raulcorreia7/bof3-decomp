@@ -1,6 +1,5 @@
 /* scena05: scene modes. */
 #include "scena05_00.h"
-#include "area/map.h"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
@@ -169,7 +168,7 @@ MATCH void Scene_SelectFrameHandler1(void) {
 
 /* func_801F7AC8 */
 MATCH void Scene_ModeEnterArea(void) {
-    if (g_GameAreaId == AREA_ID_WYNDIA_WORLD_MAP) {
+    if (g_GameArea.area_id == AREA_ID_WYNDIA_WORLD_MAP) {
         if (SYS_TestFlag(g_SceneFlags, 0x32)) {
             if (!SYS_TestFlag(g_SceneFlags, 0x3E)) {
                 SYS_SetFlag(g_SceneFlags, 0x3E);
@@ -177,7 +176,7 @@ MATCH void Scene_ModeEnterArea(void) {
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_PLANT) {
+    if (g_GameArea.area_id == AREA_ID_PLANT) {
         if (SYS_TestFlag(g_SceneFlags, 9) && !SYS_TestFlag(g_SceneFlags, 0xA)) {
             g_ScenarioState.step     = 6;
             g_ScenarioState.sub_step = 0;
@@ -199,7 +198,7 @@ MATCH void Scene_ModeEnterArea(void) {
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_DUMP) {
+    if (g_GameArea.area_id == AREA_ID_DUMP) {
         if (!SYS_TestFlag(g_SceneFlags, 9)) {
             switch (g_ScriptVars[2]) {
                 case 0:
@@ -225,7 +224,7 @@ MATCH void Scene_ModeEnterArea(void) {
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_MOMO_TOWER_WORLD_MAP) {
+    if (g_GameArea.area_id == AREA_ID_MOMO_TOWER_WORLD_MAP) {
         if (!SYS_TestFlag(g_SceneFlags, 0xC)) {
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
@@ -236,7 +235,7 @@ MATCH void Scene_ModeEnterArea(void) {
             SCRIPT_VARS_CLEAR_ALL();
         }
     }
-    if (g_GameAreaId == AREA_ID_CAFE) {
+    if (g_GameArea.area_id == AREA_ID_CAFE) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -248,7 +247,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_EYGNOCK_ROAD) {
+    if (g_GameArea.area_id == AREA_ID_EYGNOCK_ROAD) {
         if (g_ScriptVars[2] == 0) {
             if (!SYS_TestFlag(g_SceneFlags, 0x10)) {
                 SND_BGMRequest(1);
@@ -261,7 +260,7 @@ MATCH void Scene_ModeEnterArea(void) {
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_CONTEST_OUTER) {
+    if (g_GameArea.area_id == AREA_ID_CONTEST_OUTER) {
         switch (g_ScriptVars[2]) {
             case 0:
                 if (!SYS_TestFlag(g_SceneFlags, 0x18)) {
@@ -350,7 +349,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_CONTEST_FIRST_FIGHT) {
+    if (g_GameArea.area_id == AREA_ID_CONTEST_FIRST_FIGHT) {
         u8* script_phase = &g_ScriptVars[2];
 
         if (*script_phase == 0) {
@@ -362,7 +361,7 @@ MATCH void Scene_ModeEnterArea(void) {
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_CONTEST_GARR_FIGHT) {
+    if (g_GameArea.area_id == AREA_ID_CONTEST_GARR_FIGHT) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -376,7 +375,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_CONTEST_EMITAI_FIGHT) {
+    if (g_GameArea.area_id == AREA_ID_CONTEST_EMITAI_FIGHT) {
         u8* script_phase = &g_ScriptVars[2];
 
         switch (*script_phase) {

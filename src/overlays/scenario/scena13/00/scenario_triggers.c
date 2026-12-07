@@ -249,7 +249,7 @@ MATCH static void Scene_RestorePalette(void) {
 
     i = 0;
     do {
-        g_GraphicsPaletteDest[i] = MEM_PTR(const volatile u16, AREA_PALETTE_ARENA)[i];
+        g_GraphicsPaletteDest[i] = g_AreaPaletteArena[0][i];
         i++;
     } while (i < 16);
     g_GfxPalettePending = (g_GfxPalettePending + 1u);

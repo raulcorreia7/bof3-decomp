@@ -9,15 +9,15 @@ MATCH static void Area_RunMode(void) {
 }
 
 MATCH static void func_801F2C60(void) {
-    s32 i;
-    s32 work;
+    s32         i;
+    SpinEffect* work;
 
-    work = (s32)AREA_SPIN_EFFECTS;
+    work = AREA_SPIN_EFFECTS;
     i    = 0;
     do {
         Area_InitSpin(work);
         i += 1;
-        work += 0x2C;
+        work++;
     } while ((i & BYTE_MASK) < 0x20U);
     SELF(Actor)->timer = 0;
     SELF(Actor)->header.mode += 1;

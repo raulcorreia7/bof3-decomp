@@ -74,7 +74,7 @@ MATCH void Area_CellDrawRing(void) {
         distance_inset = base_inset - (s16)distance_steps;
     }
     SCRATCH(s32, 0xC) = distance_inset;
-    if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+    if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         world_map_inset = 0;
         if (distance_inset >= 2) {
             world_map_inset = distance_inset - 2;
@@ -102,7 +102,7 @@ MATCH void Area_CellDrawRing(void) {
         }
         grid_col = wrapped_col;
         for (draw_col = 0; draw_col < (0x1C - (SCRATCH(s32, 0xC) * 2)); draw_col++) {
-            screen_xy         = g_ScratchPad.unk_34;
+            screen_xy         = g_ScratchPad.screen;
             remaining_corners = SCRATCH_AT(SVECTOR, 0x1C);
             next_col          = 0;
             if (grid_col != 27) {

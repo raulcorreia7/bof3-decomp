@@ -530,7 +530,7 @@ MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s
         stats   = &records[character_index];
         Menu_DrawCharacterPortrait(px + 0x56, py + 2, stats->character_id, (u8)shaded == 0 ? (stats->status >> 6) & 2 : 1);
         text_clut = clut & BYTE_MASK;
-        UI_TextDraw(x + 20, y + 3, text_clut, CHARACTER_NAME_LENGTH, stats);
+        UI_TextDraw(x + 20, y + 3, text_clut, CHARACTER_NAME_LENGTH, stats->name);
     } while (0);
     TEXT_Format(g_UITextFormatBuffer, g_MenuStatFormat, stats->level);
     text_y = (s16)(y + 0x17);

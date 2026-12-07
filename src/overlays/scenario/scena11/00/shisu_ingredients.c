@@ -1,6 +1,5 @@
 /* scena11: shisu ingredients. */
 #include "scena11_00.h"
-#include "area/map.h"
 
 /* func_801F7CC8 */
 MATCH void Scene_ShisuIngredientsRun(void) {

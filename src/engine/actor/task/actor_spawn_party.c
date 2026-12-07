@@ -38,7 +38,7 @@ MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
     off    = script[9] * 8;
     SELF_SET(&g_PartyActors[script[0xB]]);
     g_CurrentActor         = &g_PartyActors[script[0xB]];
-    src                    = *(u8**)((u8*)g_AreaLoads[g_GameAreaId] + 8) + off;
+    src                    = *(u8**)((u8*)g_AreaLoads[g_GameArea.area_id] + 8) + off;
     SELF(Actor)->direction = script[0] & 0xF;
 
     Actor_ResetMotion();
@@ -125,12 +125,12 @@ MATCH void Actor_SpawnAttachedFixedFlags(u8* script) {
     SELF(Actor)->args[0]          = script[0x10];
     SELF(Actor)->args[1]          = script[0x11];
 
-    FIELD(u16, &D_80146914, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[3];
-    FIELD(s16, &D_80146916, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[4];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                      = (script[0xE] | (script[0xD] << 8));
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_77                      = script[0xF];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_78                      = script[0xA];
-    g_Actors[g_ScratchPad.cells.halves[0]].action_index                = 0x7F;
+    g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_width  = script[3];
+    g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_height = script[4];
+    g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                 = (script[0xE] | (script[0xD] << 8));
+    g_Actors[g_ScratchPad.cells.halves[0]].unk_77                 = script[0xF];
+    g_Actors[g_ScratchPad.cells.halves[0]].unk_78                 = script[0xA];
+    g_Actors[g_ScratchPad.cells.halves[0]].action_index           = 0x7F;
 
     Actor_SetOptionFlags(script + 0xC);
 

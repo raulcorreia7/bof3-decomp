@@ -10,7 +10,7 @@ MATCH s32 Area_IsStepTooHigh(s16 from_x0, s16 from_x1, s16 from_y0, s16 from_y1,
 
     (void)work;
     step_height = ((s32 (*)(s32, s32, u8, s16))Area_HeightReadStep)(((from_x0 + from_x1) << 16) >> 1, ((from_y0 + from_y1) << 16) >> 1, probe_mode, from_y1);
-    if (SP_REF(u8, 0x0u) != 0 && (step_height << 16) > 0x400000) {
+    if (g_ScratchPad.cells.bytes[0] != 0 && (step_height << 16) > 0x400000) {
         return 1;
     }
     return 0;

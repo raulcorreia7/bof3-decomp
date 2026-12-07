@@ -77,7 +77,7 @@ MATCH u8 Script_OpsUpdateFlow(ScriptState* state, ScriptStream base, s32 seed) {
                     state->cursor = Script_FindLabel(state, (u8)state->cursor, base);
                     break;
                 case ACTOR_SCRIPT_FLOW_CALL_AREA_SCRIPT:
-                    area = g_AreaLoads[g_GameAreaId];
+                    area = g_AreaLoads[g_GameArea.area_id];
                     ((AreaScriptCallback*)area->area_scripts)[SCRIPT_ARG8(base, state, 1)](area);
                     sel = SELF(Actor)->direction;
                     state->cursor += 2;

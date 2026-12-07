@@ -1,6 +1,5 @@
 /* Glyph cell drawing. */
 #include "start_08.h"
-#include "sys/actor.h"
 
 static void Menu_SetGlyphPage(u16 line_index);
 

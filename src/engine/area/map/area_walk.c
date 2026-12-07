@@ -37,7 +37,7 @@ MATCH void Area_SetWalkVelocity(void) {
     pos_x              = SELF(Actor)->pos.x.fixed + SELF(Actor)->vel.x * SELF(Actor)->timer;
     pos_y              = SELF(Actor)->pos.y.fixed + high * SELF(Actor)->timer;
     result             = Area_HeightReadStep(pos_x, pos_y, SELF(Actor)->direction);
-    if (SP_REF(volatile u8, 0x0u) != 0) {
+    if (g_ScratchPad.cells.bytes[0] != 0) {
         result = Area_HeightRead(pos_x, pos_y);
     }
     SELF(Actor)->vel.z = (result - COORD_INT(SELF(Actor)->pos.z)) / SELF(Actor)->timer;

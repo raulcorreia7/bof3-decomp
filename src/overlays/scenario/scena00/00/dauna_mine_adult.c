@@ -1,6 +1,5 @@
 /* scena00: dauna mine adult. */
 #include "scena00_00.h"
-#include "area/map.h"
 
 /* func_801FB204 */
 MATCH void Scene_DaunaMineAdultPart1Run(void) {

@@ -1,6 +1,5 @@
 /* The config screen steps: header, options and buttons. */
 #include "start_08.h"
-#include "sys/actor.h"
 
 /* func_801E1680 */
 MATCH void Menu_RunConfigStep(void) {

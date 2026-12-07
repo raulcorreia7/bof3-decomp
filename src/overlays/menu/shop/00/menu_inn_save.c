@@ -1,6 +1,5 @@
 /* The inn menu and its rest steps, and the save menu steps that follow. */
 #include "shop_00.h"
-#include "area/map.h"
 
 /* Mode table for the shop's current menu state, indexed by the shared shop-state byte g_MenuStep.sub_step. */
 
@@ -20,7 +19,8 @@ MATCH void Menu_InnOpen(void) {
     D_80148651 = count + 1;
     D_801E60F0 = 0;
     D_80148652 = 0;
-    if (g_GameRequestFlags == AREA_LOAD_FLAG_SHOP || g_GameAreaId == AREA_ID_BLACK_SHIP || g_GameAreaId == AREA_ID_BOAT_AFTER_BLACK_SHIP || g_GameAreaId == AREA_ID_DESERT_ENTRANCE_CAMP) {
+    if (g_GameArea.request_flags == AREA_LOAD_FLAG_SHOP || g_GameArea.area_id == AREA_ID_BLACK_SHIP || g_GameArea.area_id == AREA_ID_BOAT_AFTER_BLACK_SHIP ||
+        g_GameArea.area_id == AREA_ID_DESERT_ENTRANCE_CAMP) {
         selection  = D_8014865C;
         D_8014865C = -2;
         D_8014865F = selection;

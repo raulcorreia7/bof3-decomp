@@ -56,7 +56,7 @@ extern u16 D_80145A54[];
 #define AREA_CODE_BASE ((0x800Fu << 16) | 0x5000u)
 
 /* func_801F5BB0 */
-void Area_DrawRisingGroundQuad(s32 actor);
+void Area_DrawRisingGroundQuad(void* actor);
 
 /* func_801F656C */
 void Area_BuildMinimap(void);

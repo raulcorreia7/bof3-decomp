@@ -45,18 +45,18 @@ MATCH static void BMagic_SacrificeInit(void) {
     g_BattleEffects[index].effect_type  = BMAGIC_EFFECT_SACRIFICE;
     g_BattleEffects[index].target.party = work;
     SELF(PartyMember)->param.timer += 1;
-    dest = MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW));
-    src  = MEM_PTR(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW));
+    dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW];
+    src  = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW];
     for (i = 1; i < 16; i++) {
         dest[i]      = src[i] | PSX_COLOR_STP_BIT;
         dest[i + 16] = src[i + 16] | PSX_COLOR_STP_BIT;
     }
-    *MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW))        = 0;
-    *MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW) + 0x20) = 0;
-    g_GfxPalettePending                                                      = 1;
-    SELF(PartyMember)->unk_27                                                = Battle_CopyCellPalette(g_BattleEffectBattler);
-    SELF(PartyMember)->unk_28                                                = g_BattleEffectBattler->unk_28;
-    SELF(PartyMember)->unk_24                                                = g_BattleEffectBattler->unk_24;
+    *g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW]    = 0;
+    g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][16] = 0;
+    g_GfxPalettePending                              = 1;
+    SELF(PartyMember)->unk_27                        = Battle_CopyCellPalette(g_BattleEffectBattler);
+    SELF(PartyMember)->unk_28                        = g_BattleEffectBattler->unk_28;
+    SELF(PartyMember)->unk_24                        = g_BattleEffectBattler->unk_24;
     Battle_SetCellPaletteStp(SELF(PartyMember));
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
 }

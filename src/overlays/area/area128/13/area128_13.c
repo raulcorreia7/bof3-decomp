@@ -119,7 +119,7 @@ MATCH static void func_801F3184(void* entity) {
 }
 
 MATCH static void func_801F31D0(void) {
-    if (g_GameLastAreaId == AREA_ID_STEEL_BEACH_MAP) {
+    if (g_GameArea.last_area_id == AREA_ID_STEEL_BEACH_MAP) {
         SYS_SetFlag(g_SceneEventFlags, 67);
         SYS_ClearFlag(g_SceneEventFlags, 66);
         Area_RunBundleObjects();

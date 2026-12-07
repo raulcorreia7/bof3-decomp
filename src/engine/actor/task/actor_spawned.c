@@ -95,7 +95,7 @@ MATCH void Actor_PaletteFadesApply(void) {
             count     = s_PaletteFadeCounts[fade->table_index] << 4;
             for (j = 0; j < count; j++) {
                 src  = g_GraphicsPaletteDest + src_bank * 256;
-                dest = MEM_PTR(u16, AREA_PALETTE_WORK) + dest_bank * 256;
+                dest = g_AreaPaletteCopy[0] + dest_bank * 256;
                 high = 1;
                 if (!(fade->flags & 2)) {
                     high = src[src_cell + j] >> 15;

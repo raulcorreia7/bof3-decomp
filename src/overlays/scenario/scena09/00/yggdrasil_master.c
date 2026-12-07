@@ -1,6 +1,5 @@
 /* scena09: yggdrasil master. */
 #include "scena09_00.h"
-#include "menu/gameui.h"
 
 /* func_801F8504 */
 MATCH static void Scene_YggdrasilMasterPart1Run(void) {

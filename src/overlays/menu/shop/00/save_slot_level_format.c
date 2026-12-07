@@ -1,5 +1,3 @@
-#include "shop_00.h"
-
 /* clang-format off */
 /* D_801D0E44 */
 char g_SaveSlotLevelFormat[] = "%2d";

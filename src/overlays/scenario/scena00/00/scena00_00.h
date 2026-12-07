@@ -82,7 +82,7 @@ ASSERT_OFFSET(SceneEffect, step, 0x01);
 ASSERT_OFFSET(SceneEffect, channel_18, 0x18);
 ASSERT_OFFSET(SceneEffect, pos, 0x34);
 ASSERT_SIZE(SceneEffect, 0x70);
-STATIC_ASSERT(SceneEffect_pos_z, DECOMP_OFFSETOF(SceneEffect, pos.z) == 0x3C);
+DECOMP_STATIC_ASSERT(SceneEffect_pos_z, DECOMP_OFFSETOF(SceneEffect, pos.z) == 0x3C);
 ASSERT_OFFSET(SceneEffect, unk_54, 0x54);
 ASSERT_OFFSET(SceneEffect, color, 0x5D);
 ASSERT_OFFSET(SceneEffect, projected, 0x60);

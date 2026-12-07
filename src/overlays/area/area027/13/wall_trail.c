@@ -1,5 +1,4 @@
 #include "area027_13.h"
-#include "area/map.h"
 
 static void Area_WallTrailOpen(void);
 

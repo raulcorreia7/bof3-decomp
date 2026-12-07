@@ -800,7 +800,7 @@ ASSERT_SIZE(BattleRange, 0x40);
 
 /* The 0x40-stride action blocks GFX_PaletteLoad copies an action step into, one
  * per battler slot (index << 6). */
-#define BATTLE_ACTION_BLOCK_TABLE     0x80035600u
+#define BATTLE_ACTION_BLOCK_TABLE     GAME_PALETTE_STAGE
 
 /* The enemy battler row for a battler slot: enemy slots begin after the party
  * slots, so slot 3 is the first enemy row. An lvalue, so reads, writes and

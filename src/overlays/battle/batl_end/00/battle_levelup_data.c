@@ -1,5 +1,3 @@
-#include "batl_end_00.h"
-
 /* The "%d" format and the strings after it. */
 const char D_801EEC40[4]  = "%d";
 const char D_801EEC44[28] = {

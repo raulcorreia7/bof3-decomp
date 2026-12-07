@@ -1,6 +1,5 @@
 /* plp349: plchar. */
 #include "plp349_00.h"
-#include "engine/game/00/game_00.h"
 
 /* func_801CE404 */
 MATCH void PlChar_UpdateTeepoRouteMode(void) {

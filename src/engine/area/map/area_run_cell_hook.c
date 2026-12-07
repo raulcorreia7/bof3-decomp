@@ -3,7 +3,7 @@
 /* func_801A8728 */
 MATCH s8 Area_RunCellHook(s32 entry_x, s32 entry_y) {
     if (!(Scene_TestReturnPoint(entry_x, entry_y) & BYTE_MASK)) {
-        switch (g_GameAreaId) {
+        switch (g_GameArea.area_id) {
             case AREA_ID_NO_SCRIPT_36:
                 return func_801F2C64(entry_x, entry_y);
             case AREA_ID_MOMO_TOWER_OUTSIDE:

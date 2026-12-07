@@ -150,7 +150,7 @@ MATCH static void Area_RingEffectDrawGlow(s16 scale) {
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100) & HALF_MASK);
     setVector(&pos, g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, g_Game.members[0].pos.z.fixed + 0x800000);
-    Area_RingEffectDrawFan(&pos, scale, 0x60, 0);
+    Area_RingEffectDrawFan(&pos.vx, scale, 0x60, 0);
 }
 
 /* func_801F3298 */

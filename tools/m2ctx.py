@@ -23,7 +23,7 @@ from bof3.core.paths import ROOT
 
 # Reads like the build: src/ before include/, LANGUAGE_C defined (hides <asm.h> register names), 32-bit types.
 PSX_GCC = os.environ.get("PSX_GCC") or str(ROOT / "toolchains/gcc-2.7.2-psx/gcc")
-INCLUDES = ("-Isrc", "-Iinclude", "-Iinclude/psyq")
+INCLUDES = ("-Isrc", "-Iinclude", "-isystem", "include/psyq")
 DEFINES = ("-D__attribute__(x)=", "-D__asm__(x)=", "-D__extension__=")
 QUOTED = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
 

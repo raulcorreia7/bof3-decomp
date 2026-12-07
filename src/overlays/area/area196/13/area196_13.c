@@ -128,25 +128,25 @@ MATCH static void Area_DrawRingCone(s32 tint) {
 
     /* The scratchpad screen pair: the actor's projected x and y at +0x00, the projected rim point at +0x0C. */
     row                    = 0;
-    g_ScratchPad.unk_34[0] = (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
-    g_ScratchPad.unk_34[1] = (SELF(PartyMember)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
+    g_ScratchPad.screen[0] = (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
+    g_ScratchPad.screen[1] = (SELF(PartyMember)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
 
     for (; row < 16; row++) {
         for (i = 7; i >= 0; i--) {
             quad = GFX_CURSOR(POLY_GT4);
             SetPolyGT4(quad);
             PSX_SET_SEMI_TRANSPARENT(quad);
-            g_ScratchPadVectors[0].vx = (u16)g_ScratchPad.unk_34[0] + (rsin(row << 8) >> 8) * D_801F4150[i];
-            g_ScratchPadVectors[0].vy = (u16)g_ScratchPad.unk_34[1] + (rcos(row << 8) >> 8) * D_801F4150[i];
+            g_ScratchPadVectors[0].vx = (u16)g_ScratchPad.screen[0] + (rsin(row << 8) >> 8) * D_801F4150[i];
+            g_ScratchPadVectors[0].vy = (u16)g_ScratchPad.screen[1] + (rcos(row << 8) >> 8) * D_801F4150[i];
             g_ScratchPadVectors[0].vz = -(D_801F415C[i] << 5);
-            g_ScratchPadVectors[1].vx = (u16)g_ScratchPad.unk_34[0] + (rsin((row + 1) << 8) >> 8) * D_801F4150[i];
-            g_ScratchPadVectors[1].vy = (u16)g_ScratchPad.unk_34[1] + (rcos((row + 1) << 8) >> 8) * D_801F4150[i];
+            g_ScratchPadVectors[1].vx = (u16)g_ScratchPad.screen[0] + (rsin((row + 1) << 8) >> 8) * D_801F4150[i];
+            g_ScratchPadVectors[1].vy = (u16)g_ScratchPad.screen[1] + (rcos((row + 1) << 8) >> 8) * D_801F4150[i];
             g_ScratchPadVectors[1].vz = -(D_801F415C[i] << 5);
-            g_ScratchPadVectors[2].vx = (u16)g_ScratchPad.unk_34[0] + (rsin(row << 8) >> 8) * D_801F4150[i + 1];
-            g_ScratchPadVectors[2].vy = (u16)g_ScratchPad.unk_34[1] + (rcos(row << 8) >> 8) * D_801F4150[i + 1];
+            g_ScratchPadVectors[2].vx = (u16)g_ScratchPad.screen[0] + (rsin(row << 8) >> 8) * D_801F4150[i + 1];
+            g_ScratchPadVectors[2].vy = (u16)g_ScratchPad.screen[1] + (rcos(row << 8) >> 8) * D_801F4150[i + 1];
             g_ScratchPadVectors[2].vz = -(D_801F415C[i + 1] << 5);
-            g_ScratchPadVectors[3].vx = (u16)g_ScratchPad.unk_34[0] + (rsin((row + 1) << 8) >> 8) * D_801F4150[i + 1];
-            g_ScratchPadVectors[3].vy = (u16)g_ScratchPad.unk_34[1] + (rcos((row + 1) << 8) >> 8) * D_801F4150[i + 1];
+            g_ScratchPadVectors[3].vx = (u16)g_ScratchPad.screen[0] + (rsin((row + 1) << 8) >> 8) * D_801F4150[i + 1];
+            g_ScratchPadVectors[3].vy = (u16)g_ScratchPad.screen[1] + (rcos((row + 1) << 8) >> 8) * D_801F4150[i + 1];
             g_ScratchPadVectors[3].vz = -(D_801F415C[i + 1] << 5);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&quad->x0, (long*)&quad->x1, (long*)&quad->x2, (long*)&quad->x3,
                           &p, &flag);
@@ -186,17 +186,17 @@ MATCH static void Area_DrawRingCone(s32 tint) {
         /* Two sprites ride the rim of the copy, their size scaled by the camera depth. */
         for (i = 0; i < 2; i++) {
             angle                     = (row << 8) + (i << 7);
-            g_ScratchPadVectors[2].vx = (u16)g_ScratchPad.unk_34[0] + (rsin(angle) >> 8) * D_801F4150[8];
-            g_ScratchPadVectors[2].vy = (u16)g_ScratchPad.unk_34[1] + (rcos(angle) >> 8) * D_801F4150[8];
+            g_ScratchPadVectors[2].vx = (u16)g_ScratchPad.screen[0] + (rsin(angle) >> 8) * D_801F4150[8];
+            g_ScratchPadVectors[2].vy = (u16)g_ScratchPad.screen[1] + (rcos(angle) >> 8) * D_801F4150[8];
             g_ScratchPadVectors[2].vz = -(D_801F415C[8] << 5);
-            RotTransPers(&g_ScratchPadVectors[2], (long*)&g_ScratchPad.unk_34[6], &p, &flag);
+            RotTransPers(&g_ScratchPadVectors[2], (long*)&g_ScratchPad.screen[6], &p, &flag);
             size = (abs(3 - ((g_FrameCount + row / 2) & 7)) + 0x10) * 0x1194;
             size = size / (g_AreaCameraOffsetZ + 0x1194) + (i << 3);
             quad = GFX_CURSOR(POLY_GT4);
             SetPolyFT4(((POLY_FT4*)quad));
             SetShadeTex(((POLY_FT4*)quad), 0);
-            setXY4(((POLY_FT4*)quad), (u16)g_ScratchPad.unk_34[6] - size, (u16)g_ScratchPad.unk_34[7] - size, (u16)g_ScratchPad.unk_34[6] + size, (u16)g_ScratchPad.unk_34[7] - size,
-                   (u16)g_ScratchPad.unk_34[6] - size, (u16)g_ScratchPad.unk_34[7] + size, (u16)g_ScratchPad.unk_34[6] + size, (u16)g_ScratchPad.unk_34[7] + size);
+            setXY4(((POLY_FT4*)quad), (u16)g_ScratchPad.screen[6] - size, (u16)g_ScratchPad.screen[7] - size, (u16)g_ScratchPad.screen[6] + size, (u16)g_ScratchPad.screen[7] - size,
+                   (u16)g_ScratchPad.screen[6] - size, (u16)g_ScratchPad.screen[7] + size, (u16)g_ScratchPad.screen[6] + size, (u16)g_ScratchPad.screen[7] + size);
             SetSemiTrans(((POLY_FT4*)quad), 1);
             setUV4(((POLY_FT4*)quad), 0xE0, 0x30, 0xFF, 0x30, 0xE0, 0x4F, 0xFF, 0x4F);
             ((POLY_FT4*)quad)->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);

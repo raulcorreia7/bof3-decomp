@@ -30,7 +30,7 @@ MATCH void Fishing_ShowLocation(void) {
             pos = &COORD_INT(g_Game.members[0].pos.x);
             if ((Area_CellGetCode(pos[0], COORD_INT(g_Game.members[0].pos.y)) & BYTE_MASK) == 0xA1) {
                 for (index = 0; index < 9; index++) {
-                    if (g_GameEntryAreaId == D_801F4FC4[index][0]) {
+                    if (g_GameArea.request_area_id == D_801F4FC4[index][0]) {
                         break;
                     }
                 }

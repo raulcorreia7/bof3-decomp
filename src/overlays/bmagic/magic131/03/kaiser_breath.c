@@ -116,7 +116,7 @@ MATCH static void BMagic_KaiserBreathStartDragon(void) {
     g_BattleEffects[slot].target.party = work;
     SELF(PartyMember)->param.timer += 1;
     for (i = 0; i < AREA_PALETTE_COLORS; i++) {
-        MEM(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BMAGIC_ROW) + i * 2) = MEM(u16, AREA_PALETTE_ARENA_33C00 + i * 2);
+        g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW][i] = g_AreaPaletteArena[AREA_PALETTE_BMAGIC_ROW][i];
     }
     g_GfxPalettePending = 1;
     SELF(PartyMember)->header.mode += 1;

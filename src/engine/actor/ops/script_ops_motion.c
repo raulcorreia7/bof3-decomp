@@ -57,7 +57,7 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
                     D_1F800002 = (s16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4));
                     Area_SetFacingOffsetX(value);
                     step       = (0x80 / g_AreaCameraSpeed) * D_80143FC3;
-                    D_80143F5C = ((SP_REF(s16, 0x2u) - *counter) << 16) / step;
+                    D_80143F5C = ((g_ScratchPad.cells.halves[1] - *counter) << 16) / step;
                     state->flags |= ACTOR_INTERACTION_SCRIPT_RUNNING;
                 }
             }

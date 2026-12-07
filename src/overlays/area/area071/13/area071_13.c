@@ -16,8 +16,6 @@ MATCH static void Area_SpawnLinkedEffect(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
 }
 
-#include "game/spawn.h"
-
 MATCH static void func_801F2CF4(void) {
     u8 index;
 

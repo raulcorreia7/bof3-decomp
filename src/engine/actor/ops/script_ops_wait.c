@@ -18,8 +18,8 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
             return value;
         case ACTOR_SCRIPT_WAIT_PLAY_CUE_ON_SCRIPT:
             if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
-                pc                        = Actor_ReadState();
-                SPAD(0u)->cells.halves[0] = pc;
+                pc                           = Actor_ReadState();
+                g_ScratchPad.cells.halves[0] = pc;
                 if (SELF(Actor)->script_pc != pc) {
                     cmd = base + state->cursor;
                     if (pc == cmd[3])
@@ -100,7 +100,7 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
             Area_CellClearPalette(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
             return value;
         case ACTOR_SCRIPT_WAIT_CALL_AREA_SCRIPT:
-            area = g_AreaLoads[g_GameAreaId];
+            area = g_AreaLoads[g_GameArea.area_id];
             ((AreaScriptCallback*)area->area_scripts)[SCRIPT_ARG8(base, state, 1)](area);
             value = SELF(Actor)->direction;
             state->cursor += 1;

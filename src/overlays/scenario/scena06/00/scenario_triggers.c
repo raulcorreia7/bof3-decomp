@@ -291,7 +291,7 @@ MATCH static s8 func_801FD748(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 v
 
 /* func_801FD800 */
 MATCH static s8 Scene_Scenario6TestStepTrigger(s32 x, s32 y) {
-    if (g_GameAreaId == AREA_ID_WYNDIA_CASTLE) {
+    if (g_GameArea.area_id == AREA_ID_WYNDIA_CASTLE) {
         if ((x == TO_COORD(49) || x == TO_COORD_HALF(49)) && (u32)(y - TO_COORD(39)) <= TO_COORD_HALF(2)) {
             Game_SetScriptActive();
             g_ScriptVars[0]          = 10;
@@ -308,7 +308,7 @@ MATCH static s8 Scene_Scenario6TestStepTrigger(s32 x, s32 y) {
             g_ScenarioState.step     = 3;
         }
     }
-    if (g_GameAreaId == AREA_ID_RHAPALA_ENTRANCE && SYS_TestFlag(g_SceneFlags, 16) && SYS_TestFlag(g_SceneFlags, 17) == 0 && (y == TO_COORD(82) || y == TO_COORD_HALF(82)) &&
+    if (g_GameArea.area_id == AREA_ID_RHAPALA_ENTRANCE && SYS_TestFlag(g_SceneFlags, 16) && SYS_TestFlag(g_SceneFlags, 17) == 0 && (y == TO_COORD(82) || y == TO_COORD_HALF(82)) &&
         (u32)(x - TO_COORD(39)) <= TO_COORD_HALF(11)) {
         Game_SetScriptActive();
         SCRIPT_VARS_CLEAR_ALL();
@@ -316,14 +316,14 @@ MATCH static s8 Scene_Scenario6TestStepTrigger(s32 x, s32 y) {
         g_ScenarioState.step     = 5;
         return 1;
     }
-    if (g_GameAreaId == AREA_ID_MAEKYSS_GORGE && SYS_TestFlag(g_SceneFlags, 0) == 0 && (y == TO_COORD(31) || y == TO_COORD_HALF(31)) && (u32)(x - TO_COORD(28)) <= TO_COORD_HALF(3)) {
+    if (g_GameArea.area_id == AREA_ID_MAEKYSS_GORGE && SYS_TestFlag(g_SceneFlags, 0) == 0 && (y == TO_COORD(31) || y == TO_COORD_HALF(31)) && (u32)(x - TO_COORD(28)) <= TO_COORD_HALF(3)) {
         Game_SetScriptActive();
         SCRIPT_VARS_CLEAR_ALL();
         g_ScenarioState.sub_step = 0;
         g_ScenarioState.step     = 12;
         return 1;
     }
-    if (g_GameAreaId == AREA_ID_LIGHTHOUSE_INSIDE) {
+    if (g_GameArea.area_id == AREA_ID_LIGHTHOUSE_INSIDE) {
         if (SYS_TestFlag(g_SceneFlags, 40) == 0 && SYS_TestFlag(g_SceneFlags, 39) && (x == TO_COORD(48) || x == TO_COORD_HALF(49)) && (u32)(y - TO_COORD(4)) <= TO_COORD_HALF(5)) {
             Game_SetScriptActive();
             SCRIPT_VARS_CLEAR_ALL();
@@ -340,7 +340,7 @@ MATCH static s8 Scene_Scenario6TestStepTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if (g_GameAreaId == AREA_ID_RHAPALA_DOCK) {
+    if (g_GameArea.area_id == AREA_ID_RHAPALA_DOCK) {
         if (SYS_TestFlag(g_SceneFlags, 13) && SYS_TestFlag(g_SceneFlags, 14) == 0 && (x == TO_COORD(67) || x == TO_COORD_HALF(67)) && (u32)(y - TO_COORD(50)) <= TO_COORD_HALF(2)) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 10;

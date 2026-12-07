@@ -718,9 +718,9 @@ MATCH static void Scene_DrawBurstColumn(Scena07Burst* burst) {
 
     angle = 0;
     setVector(&point, burst->pos.vx + (rcos(0) << 5), burst->pos.vy + (rsin(0) << 5), burst->pos.vz);
-    Camera_ProjectPoint(&point, &low);
+    Camera_ProjectPoint(&point.vx, &low);
     point.vz = burst->pos.vz + TO_COORD(0x700);
-    Camera_ProjectPoint(&point, &high);
+    Camera_ProjectPoint(&point.vx, &high);
     level = burst->unk_10;
     shade = 0x80;
     if (level >= 0x100) {
@@ -735,9 +735,9 @@ MATCH static void Scene_DrawBurstColumn(Scena07Burst* burst) {
         setXY2(prim, low.vx, low.vy, high.vx, high.vy);
         setRGB0(prim, level, level, level);
         setRGB1(prim, level, level, level);
-        Camera_ProjectPoint(&point, &low);
+        Camera_ProjectPoint(&point.vx, &low);
         point.vz = burst->pos.vz + TO_COORD(0x700);
-        Camera_ProjectPoint(&point, &high);
+        Camera_ProjectPoint(&point.vx, &high);
         prim->x2 = low.vx;
         prim->y2 = low.vy;
         prim->x3 = high.vx;

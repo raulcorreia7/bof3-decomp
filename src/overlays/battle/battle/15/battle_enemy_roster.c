@@ -102,8 +102,8 @@ MATCH void Battle_LoadEnemyBattler(u8 slot, u8 enemy_index) {
     g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_DEATH]            = ENCOUNTER_ENEMIES[enemy_index].resistances[RES_INDEX_DEATH];
     g_BattleEnemyBattlers[slot].stats                                        = g_BattleEnemyBattlers[slot].base;
 
-    g_BattleEnemyBattlers[slot].unk_F0                  = ENCOUNTER_ENEMIES[enemy_index].unk_84[0];
-    g_BattleEnemyBattlers[slot].unk_F1                  = ENCOUNTER_ENEMIES[enemy_index].unk_84[1];
+    g_BattleEnemyBattlers[slot].unk_F0                  = ENCOUNTER_ENEMIES[enemy_index].script_args[0];
+    g_BattleEnemyBattlers[slot].unk_F1                  = ENCOUNTER_ENEMIES[enemy_index].script_args[1];
     g_BattleEnemyBattlers[slot].type                    = enemy_index;
     g_BattleEnemyBattlers[slot].turn.counter            = 0;
     g_BattleEnemyBattlers[slot].turn.damage_flags.value = g_BattleEnemyBattlers[slot].turn.action_flags.value = 0;
@@ -391,20 +391,20 @@ MATCH static void Battle_SetEnemyDefeated(u32 bit_index) {
 MATCH void Battle_SetEnemyPanelOffset(s32 enemy_slot, s32 enemy_id) {
     switch (SELF(PartyMember)->facing) {
         case 0:
-            g_BattleEnemyBattlers[(enemy_slot & BYTE_MASK)].panel_offset_x = MEM_PTR(u8, 0x800E40BDu)[(enemy_id & HALF_MASK) * 0x88];
-            g_BattleEnemyBattlers[(enemy_slot & BYTE_MASK)].panel_offset_y = MEM_PTR(u8, 0x800E40BFu)[(enemy_id & HALF_MASK) * 0x88];
+            g_BattleEnemyBattlers[(enemy_slot & BYTE_MASK)].panel_offset_x = ENCOUNTER_ENEMIES[enemy_id & HALF_MASK].panel_offset[1];
+            g_BattleEnemyBattlers[(enemy_slot & BYTE_MASK)].panel_offset_y = ENCOUNTER_ENEMIES[enemy_id & HALF_MASK].panel_offset[3];
             break;
         case 1:
-            g_BattleEnemyBattlers[(enemy_slot & BYTE_MASK)].panel_offset_x = -MEM_PTR(u8, 0x800E40BDu)[(enemy_id & HALF_MASK) * 0x88];
-            g_BattleEnemyBattlers[(enemy_slot & BYTE_MASK)].panel_offset_y = MEM_PTR(u8, 0x800E40BFu)[(enemy_id & HALF_MASK) * 0x88];
+            g_BattleEnemyBattlers[(enemy_slot & BYTE_MASK)].panel_offset_x = -ENCOUNTER_ENEMIES[enemy_id & HALF_MASK].panel_offset[1];
+            g_BattleEnemyBattlers[(enemy_slot & BYTE_MASK)].panel_offset_y = ENCOUNTER_ENEMIES[enemy_id & HALF_MASK].panel_offset[3];
             break;
         case 2:
-            g_BattleEnemyBattlers[(enemy_slot & BYTE_MASK)].panel_offset_x = -MEM_PTR(u8, 0x800E40BCu)[(enemy_id & HALF_MASK) * 0x88];
-            g_BattleEnemyBattlers[(enemy_slot & BYTE_MASK)].panel_offset_y = MEM_PTR(u8, 0x800E40BEu)[(enemy_id & HALF_MASK) * 0x88];
+            g_BattleEnemyBattlers[(enemy_slot & BYTE_MASK)].panel_offset_x = -ENCOUNTER_ENEMIES[enemy_id & HALF_MASK].panel_offset[0];
+            g_BattleEnemyBattlers[(enemy_slot & BYTE_MASK)].panel_offset_y = ENCOUNTER_ENEMIES[enemy_id & HALF_MASK].panel_offset[2];
             break;
         case 3:
-            g_BattleEnemyBattlers[(enemy_slot & BYTE_MASK)].panel_offset_x = MEM_PTR(u8, 0x800E40BCu)[(enemy_id & HALF_MASK) * 0x88];
-            g_BattleEnemyBattlers[(enemy_slot & BYTE_MASK)].panel_offset_y = MEM_PTR(u8, 0x800E40BEu)[(enemy_id & HALF_MASK) * 0x88];
+            g_BattleEnemyBattlers[(enemy_slot & BYTE_MASK)].panel_offset_x = ENCOUNTER_ENEMIES[enemy_id & HALF_MASK].panel_offset[0];
+            g_BattleEnemyBattlers[(enemy_slot & BYTE_MASK)].panel_offset_y = ENCOUNTER_ENEMIES[enemy_id & HALF_MASK].panel_offset[2];
             break;
     }
 }

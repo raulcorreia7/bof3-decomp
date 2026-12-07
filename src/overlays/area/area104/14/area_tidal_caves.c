@@ -209,7 +209,7 @@ MATCH static void func_801F5B24(void) {
 #include "overlays/area/shared/Area_DrawRisingGroundQuad.inc.c"
 
 /* func_801F5BB0 */
-MATCH void Area_DrawRisingGroundQuad(s32 actor) {
+MATCH void Area_DrawRisingGroundQuad(void* actor) {
     AREA_DRAW_RISING_GROUND_QUAD();
 }
 

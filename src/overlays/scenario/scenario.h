@@ -141,4 +141,16 @@ extern Callback           g_SceneStateHandlers[];
 
 void Game_ScenarioDispatch(s32 handler_index);
 
+void Area_DrawSpawnSlot(AreaSpawnSlot* slot);
+
+void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode);
+
+s32 Camera_TurnX(s16 target_degrees, s8 step_degrees);
+
+s32 Camera_TurnZ(s16 target_degrees, s8 step_degrees);
+
+void UI_WindowDrawPanelBox(s16 x, s16 y, u8 w, u8 h);
+
+void Party_FlashDamage(s32 color_index);
+
 #endif

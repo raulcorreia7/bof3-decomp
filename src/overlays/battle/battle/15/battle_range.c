@@ -498,8 +498,8 @@ MATCH u32 Battle_CopyCellPalette(PaletteOwner* record) {
         base = quotient + 0x10;
     }
     for (i = 0; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
-        clut                         = (u32)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
-        MEM(u16, 0x80037C00 + i * 2) = *(u16*)(clut + ((product & BYTE_MASK) + i) * 2);
+        clut                                          = (u32)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
+        g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW][i] = *(u16*)(clut + ((product & BYTE_MASK) + i) * 2);
     }
     g_GfxPalettePending = 1;
     return (s_BattleCellRowDivisor[record->palette_type] * 2) & 0xFE;
@@ -512,8 +512,8 @@ MATCH static void Battle_CopyPalette(void) {
     const u16* src;
 
     i    = 0u;
-    dest = MEM_PTR(u16, 0x80037C00u);
-    src  = MEM_PTR(const u16, 0x80033C00u);
+    dest = g_AreaPaletteCopy[2];
+    src  = g_AreaPaletteArena[2];
     do {
         *dest++ = *src++;
         i++;

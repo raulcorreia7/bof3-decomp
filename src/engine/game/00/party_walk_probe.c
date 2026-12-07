@@ -16,11 +16,11 @@ MATCH s32 func_801BC4D0(void) {
     rate               = g_RouteSpeedScale[g_Game.current->u.field.counter.unsigned_value];
     SELF(Actor)->timer = (SELF(Actor)->timer / (rate & BYTE_MASK));
     if (SELF(Actor)->voice_flags.scene_flag == 0) {
-        SP_REF(s32, 0x8) = SELF(Actor)->pos.x.fixed + g_FacingOffsets[SELF(Actor)->direction].x * rate * SELF(Actor)->timer;
-        SP_REF(s32, 0xC) = SELF(Actor)->pos.y.fixed + g_FacingOffsets[SELF(Actor)->direction].y * rate * SELF(Actor)->timer;
+        g_ScratchPad.cells.words[2] = SELF(Actor)->pos.x.fixed + g_FacingOffsets[SELF(Actor)->direction].x * rate * SELF(Actor)->timer;
+        g_ScratchPad.cells.words[3] = SELF(Actor)->pos.y.fixed + g_FacingOffsets[SELF(Actor)->direction].y * rate * SELF(Actor)->timer;
     } else {
-        SP_REF(s32, 0x8) = SELF(Actor)->pos.x.fixed + g_FacingOffsets[SELF(Actor)->direction].x * rate * SELF(Actor)->timer * 2;
-        SP_REF(s32, 0xC) = SELF(Actor)->pos.y.fixed + g_FacingOffsets[SELF(Actor)->direction].y * rate * SELF(Actor)->timer * 2;
+        g_ScratchPad.cells.words[2] = SELF(Actor)->pos.x.fixed + g_FacingOffsets[SELF(Actor)->direction].x * rate * SELF(Actor)->timer * 2;
+        g_ScratchPad.cells.words[3] = SELF(Actor)->pos.y.fixed + g_FacingOffsets[SELF(Actor)->direction].y * rate * SELF(Actor)->timer * 2;
     }
     switch (type & BYTE_MASK) {
         case 0:
@@ -33,7 +33,7 @@ MATCH s32 func_801BC4D0(void) {
             Coord step_y = {FIELD(s32, (&g_ScratchPad.cells.halves[4]), 0x4u)};
 
             result = Area_HeightReadStep(step_x.fixed, step_y.fixed, SELF(Actor)->direction);
-            if (SP_REF(u8, 0) != 0) {
+            if (g_ScratchPad.cells.bytes[0] != 0) {
                 if ((s16)result >= 0x41) {
                     SELF(Actor)->direction = saved;
                     return 1;

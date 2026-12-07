@@ -44,10 +44,10 @@ MATCH void Party_LeaderStart(void) {
     g_Game.current->u.field.mode.value       = 0;
     g_Game.current->status.field.flags.value = 0;
     SELF(Actor)->script_record               = GAME_NONE;
-    if (g_GameRequestFlags & AREA_LOAD_FLAG_NO_ACTOR_SCRIPT) {
+    if (g_GameArea.request_flags & AREA_LOAD_FLAG_NO_ACTOR_SCRIPT) {
         SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
         SELF(Actor)->header.mode = 0xC;
-    } else if (LOHU(g_GameAreaId) == AREA_ID_DESERT_OF_DEATH_MAP) {
+    } else if (LOHU(g_GameArea.area_id) == AREA_ID_DESERT_OF_DEATH_MAP) {
         SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
         SELF(Actor)->header.mode = 0xD;
     } else {
@@ -164,7 +164,7 @@ MATCH void Party_LeaderWalk(void) {
             Area_RunWalk();
             func_801C4C48();
             SELF(Actor)->param.value = 0;
-            if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+            if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
                 if (g_Game.walk_flags & (AREA_WALK_TRANSITION | 0x2000)) {
                     temp5          = SELF(Actor);
                     temp1          = temp5->timer;

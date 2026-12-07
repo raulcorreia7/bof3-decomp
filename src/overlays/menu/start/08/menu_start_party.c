@@ -76,7 +76,7 @@ MATCH void Menu_ChoosePartyCommand(void) {
     if (*pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
         if (g_MenuPartyCommand == 0) {
             Menu_OpenFormation(*pad);
-        } else if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+        } else if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
             Menu_OpenPartyChange(*pad);
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));

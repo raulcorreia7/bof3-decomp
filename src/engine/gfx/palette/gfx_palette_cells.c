@@ -15,8 +15,8 @@ MATCH u8 GFX_PaletteFindFreeCell(u8 mode) {
         for (column = 0; column < PALETTE_MAP_COLUMNS; column++) {
             map = g_PaletteCells[row];
             if (map[column] == 0xFFu) {
-                SP_REF(u8, 0x00u) = row;
-                SP_REF(u8, 0x01u) = column;
+                g_ScratchPad.cells.bytes[0] = row;
+                g_ScratchPad.cells.bytes[1] = column;
                 switch (mode) {
                     case PALETTE_TYPE_CELL:
                         return (column + row * 16u - 0x40u);

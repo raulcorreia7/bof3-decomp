@@ -39,7 +39,7 @@ MATCH static void Area_Row0AdvanceMode3(void) {
 MATCH static void Area_Row0TestCaughtMode4(void) {
     Actor* work;
 
-    AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 4);
+    AREA_SET_MODE_OR_END(g_Actors, g_Actors[0].pos.x.fixed, 4);
 }
 
 /* func_801F2E68 */
@@ -55,7 +55,7 @@ MATCH static void Area_Row0AdvanceMode5(void) {
 MATCH static void Area_Row0TestCaughtMode6(void) {
     Actor* work;
 
-    AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 6);
+    AREA_SET_MODE_OR_END(g_Actors, g_Actors[0].pos.x.fixed, 6);
 }
 
 /* func_801F2F3C */
@@ -71,7 +71,7 @@ MATCH static void Area_Row0AdvanceMode7(void) {
 MATCH static void Area_Row0TestCaughtMode8(void) {
     Actor* work;
 
-    AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 8);
+    AREA_SET_MODE_OR_END(g_Actors, g_Actors[0].pos.x.fixed, 8);
 }
 
 /* func_801F3010 */
@@ -87,7 +87,7 @@ MATCH static void Area_Row0AdvanceMode9(void) {
 MATCH static void Area_Row0TestCaughtMode10(void) {
     Actor* work;
 
-    AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 0xA);
+    AREA_SET_MODE_OR_END(g_Actors, g_Actors[0].pos.x.fixed, 0xA);
 }
 
 /* func_801F30E4 */
@@ -103,7 +103,7 @@ MATCH static void Area_Row0AdvanceMode11(void) {
 MATCH static void Area_Row0TestCaughtMode12(void) {
     Actor* work;
 
-    AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 0xC);
+    AREA_SET_MODE_OR_END(g_Actors, g_Actors[0].pos.x.fixed, 0xC);
 }
 
 /* func_801F31B8 */

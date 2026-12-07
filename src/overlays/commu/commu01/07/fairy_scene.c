@@ -72,7 +72,7 @@ MATCH static void Fairy_Commu01PickCell(void) {
                 }
                 break;
             case FAIRY_CURSOR_ROOMS:
-                if (D_801F286D[g_GameAreaId] < g_SceneEventState.selection) {
+                if (D_801F286D[g_GameArea.area_id] < g_SceneEventState.selection) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                 } else {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
@@ -793,7 +793,7 @@ MATCH static void Fairy_DrawOverview(void) {
 
     for (i = 0; i < FAIRY_OVERVIEW_ROOM_COUNT; i++) {
         UI_WindowDrawOutline((s16)(FAIRY_OVERVIEW_ROOM_X(i) + 0x20), (s16)(FAIRY_OVERVIEW_ROOM_Y(i) + 0x6B), 0x28, 0x28, 1);
-        if (i >= D_801F286D[g_GameAreaId]) {
+        if (i >= D_801F286D[g_GameArea.area_id]) {
             UI_WindowDraw(FAIRY_OVERVIEW_ROOM_X(i) + 0x20, FAIRY_OVERVIEW_ROOM_Y(i) + 0x6B, 0x28, 0x28, UI_WINDOW_STYLE_DARK, g_WindowStyle);
         } else {
             Fairy_DrawPiece(FAIRY_OVERVIEW_ROOM_X(i) + 0x1A, FAIRY_OVERVIEW_ROOM_Y(i) + 0x5B, 0);
@@ -853,7 +853,7 @@ MATCH static void Fairy_DrawCellFrame(s32 cell, s32 selected) {
 
     prim = GFX_CURSOR(LINE_F3);
     SetLineF3(prim);
-    if (cell_index != 0 && cell_index < COMMU_CELL_FRAME_COUNT && D_801F286D[g_GameAreaId] < cell_index) {
+    if (cell_index != 0 && cell_index < COMMU_CELL_FRAME_COUNT && D_801F286D[g_GameArea.area_id] < cell_index) {
         prim->x0 = g_FairyCellFrames[cell_index].points[1][0];
     } else {
         prim->x0 = g_FairyCellFrames[cell_index].points[0][0];
@@ -868,7 +868,7 @@ MATCH static void Fairy_DrawCellFrame(s32 cell, s32 selected) {
 
     prim = GFX_CURSOR(LINE_F3);
     SetLineF3(prim);
-    if (cell_index != 0 && cell_index < COMMU_CELL_FRAME_COUNT && D_801F286D[g_GameAreaId] < cell_index) {
+    if (cell_index != 0 && cell_index < COMMU_CELL_FRAME_COUNT && D_801F286D[g_GameArea.area_id] < cell_index) {
         prim->y0 = g_FairyCellFrames[cell_index].points[0][1];
     } else {
         prim->y0 = g_FairyCellFrames[cell_index].points[1][1];
@@ -1246,7 +1246,7 @@ MATCH static s32 Fairy_MoveJob(s32 ordinal_offset) {
             if (Fairy_CountActiveJobs(D_801D4E28) == 3) {
                 break;
             }
-            if (D_801F286D[g_GameAreaId] < (s8)D_801D4E28) {
+            if (D_801F286D[g_GameArea.area_id] < (s8)D_801D4E28) {
                 break;
             }
         case FAIRY_CURSOR_IDLE:
@@ -1325,7 +1325,7 @@ MATCH static void Fairy_ShowTargetMessage(u8* target) {
     } else if (row >= FAIRY_JOB_HUNT) {
         text_id = g_FairyJobMessages[row];
     } else {
-        limit = D_801F286D[g_GameAreaId];
+        limit = D_801F286D[g_GameArea.area_id];
         if (limit < row) {
             row_text_id = 0x44;
         } else {

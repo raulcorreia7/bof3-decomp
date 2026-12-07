@@ -1,6 +1,5 @@
 /* The effects of the usable items: healing, curing, reviving and stat boosts. */
 #include "start_08.h"
-#include "menu/save_data.h"
 
 static inline Character* Menu_PickPartyRecord(s32 character_index, s32 record_index) {
     if ((record_index & BYTE_MASK) == 0) {
@@ -359,7 +358,7 @@ MATCH s32 func_801E8BA0(void) {
     } while (bit_index >= 246);
     g_SaveData.return_point.x       = g_Game.members[0].pos.x.fixed;
     g_SaveData.return_point.y       = g_Game.members[0].pos.y.fixed;
-    g_SaveData.return_point.area_id = g_GameAreaId;
+    g_SaveData.return_point.area_id = g_GameArea.area_id;
     return 0;
 }
 

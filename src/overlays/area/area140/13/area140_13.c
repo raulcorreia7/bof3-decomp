@@ -480,7 +480,7 @@ MATCH void func_801F40C0(void) {
 
 /* func_801F42F4 */
 MATCH s32 Area_BlockRoomStepHook(s32 entry_x, s32 entry_y) {
-    if (g_GameCellType == 0 && SYS_TestFlag(g_SceneEventFlags, 102)) {
+    if (g_GameArea.cell_type == 0 && SYS_TestFlag(g_SceneEventFlags, 102)) {
         if (entry_x != TO_COORD(85) + COORD_HALF) {
             return 0;
         }

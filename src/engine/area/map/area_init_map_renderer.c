@@ -37,12 +37,12 @@ MATCH void Area_InitMapRenderer(void) {
     g_AreaCameraY       = 0x8000 - (target_y >> 8);
     g_AreaTileOriginX   = (target_x >> 0x10) - 24;
     g_AreaTileOriginY   = (target_y >> 0x10) + 3;
-    if (g_GameRequestFlags & AREA_LOAD_FLAG_FISHING) {
+    if (g_GameArea.request_flags & AREA_LOAD_FLAG_FISHING) {
         g_AreaCameraHeight = 0;
     } else {
         g_AreaCameraHeight = (s32)Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
     }
-    if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+    if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         D_8014933A = 0x80;
     } else {
         D_8014933A = 0;

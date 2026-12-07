@@ -1,6 +1,5 @@
 /* scena02: manor area. */
 #include "scena02_00.h"
-#include "area/map.h"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 

@@ -237,67 +237,6 @@ def test_hand_lz77_model_uses_retail_split(
     assert p.source_asm(image, source) == ([split], "game")
 
 
-@pytest.mark.parametrize(
-    "size,body",
-    [(0x8C, COMPILED_BODY), (0x84, COMPILED_BODY), (0x8C, INCLUDE_BODY)],
-    ids=["covers tail", "stops before tail", "different tail bytes"],
-)
-def test_sdk_tail_coverage_keeps_the_adjacent_function(
-    tmp_path: Path, size: int, body: bytes
-) -> None:
-    image = "exe/slus_004_22"
-    p = objdiff_config.Project(tmp_path, tmp_path / "build/meson")
-    p.build_dir.mkdir(parents=True)
-    split = tmp_path / "build/asm" / image
-    split.mkdir(parents=True)
-    member = "toolchains/psyq/3.7/libgte/msc02.o"
-    unit_object(
-        tmp_path / member,
-        bytes(0x84) + body,
-        ((b"InvSquareRoot", 0, 0),),
-    )
-    link_map = p.build_dir / "exe+slus_004_22.map"
-    lines = [
-        " .text 0x80178764 0x98 src+engine+slus+func_80178764.c.o\n",
-        "        0x80178778 InvSquareRoot\n",
-    ]
-    for address in (0x801787FC, 0x80178804):
-        name = f"func_{address:08X}"
-        (split / f"{name}.s").touch()
-        lines.append(
-            f" .text {address:#x} 0x8 asm+exe+slus_004_22+{name}.s.o\n"
-            f"        {address:#x} {name}\n"
-        )
-    link_map.write_text("".join(lines))
-    library = [
-        {
-            "id": f"{image}@0x80178778",
-            "object": member,
-            "symbol": "InvSquareRoot",
-            "size": size,
-        }
-    ]
-
-    class FixtureProject(objdiff_config.Project):
-        def assemble(
-            self,
-            sources: list[Path],
-            output: Path,
-            readable: dict[str, int] | None = None,
-        ) -> Path:
-            return unit_object(
-                output, COMPILED_BODY, ((sources[0].stem.encode(), 0, 8),)
-            )
-
-    units = objdiff_config._unlifted_units(
-        FixtureProject(p.root, p.build_dir), {"id": image}, set(), set(), library
-    )
-    expected = [f"{image}/func_80178804"]
-    if size != 0x8C or body != COMPILED_BODY:
-        expected.insert(0, f"{image}/func_801787FC")
-    assert [unit["name"] for unit in units] == expected
-
-
 def test_a_match_marker_scored_under_100_is_a_disagreement(tmp_path: Path) -> None:
     """The published count is the functions scored at 100%; each MATCH marker must be one."""
     (tmp_path / "src").mkdir()
@@ -317,4 +256,13 @@ def test_a_match_marker_scored_under_100_is_a_disagreement(tmp_path: Path) -> No
     assert "1 at 100%" in found
     assert "below 100%: g" in found
     unit["functions"][1]["fuzzy_match_percent"] = 100.0
+    assert objdiff_config.disagreements(tmp_path, {"units": [unit]}) == []
+
+
+def test_a_game_unit_without_a_source_is_not_compared(tmp_path: Path) -> None:
+    """Reviewed asm with no C source has no markers and no source_path."""
+    unit = {
+        "name": "img/func_80178804",
+        "metadata": {"progress_categories": ["game"], "complete": False},
+    }
     assert objdiff_config.disagreements(tmp_path, {"units": [unit]}) == []

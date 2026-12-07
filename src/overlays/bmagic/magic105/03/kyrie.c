@@ -60,7 +60,7 @@ MATCH static void BMagic_KyrieStart(void) {
         SELF(PartyMember)->param.timer++;
     }
     for (i = 0; i < 16; i++) {
-        MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW))[i] = MEM_PTR(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW))[i] | PSX_COLOR_STP_BIT;
+        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][i] | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = 0;
     g_GfxPalettePending                             = 1;

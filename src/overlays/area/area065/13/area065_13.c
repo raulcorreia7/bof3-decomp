@@ -28,7 +28,7 @@ MATCH void func_801F2C6C(void) {
             pos = &COORD_INT(g_Game.members[0].pos.x);
             if ((Area_CellGetCode(pos[0], COORD_INT(g_Game.members[0].pos.y)) & BYTE_MASK) == 0xA1) {
                 for (index = 0; index < 11; index++) {
-                    if (g_GameEntryAreaId == D_801F50FC[index][0]) {
+                    if (g_GameArea.request_area_id == D_801F50FC[index][0]) {
                         break;
                     }
                 }
