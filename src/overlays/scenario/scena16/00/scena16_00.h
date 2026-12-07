@@ -4,7 +4,7 @@
 /* The scena16 scenario overlay's local declarations. */
 #include "overlays/scenario/scenario.h"
 
-#define SCENA16_PALETTE_SRC MEM_PTR(const volatile u16, 0x80033800u)
+#define SCENA16_PALETTE_SRC g_AreaPaletteArena[0]
 #define SCENA16_VRAM_BASE   (0x80010000u)
 
 /* D_801448FC */

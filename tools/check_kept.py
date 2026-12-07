@@ -88,7 +88,8 @@ CLANG_FLAGS = [
     "-DLANGUAGE_C",
     "-Isrc",
     "-Iinclude",
-    "-Iinclude/psyq",
+    "-isystem",
+    "include/psyq",
 ]
 DEFAULT_NAME = re.compile(
     r"^(?:(?:func|D|jtbl|jpt|s_gap|L)_[0-9A-Fa-f]{8}\w*|unk\w*|pad\w*|field_\w*|_+\w*)$"

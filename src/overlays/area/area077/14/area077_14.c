@@ -417,8 +417,8 @@ MATCH static void Area_LighthouseScatterUpdate(void) {
 
 /* func_801F3E48 */
 MATCH static void Area_LighthouseScatterStart(void) {
-    u8* spin;
-    s32 i;
+    SpinEffect* spin;
+    s32         i;
 
     SELF(Actor)->pos.x.fixed = 0x738000;
     SELF(Actor)->pos.y.fixed = 0xB8000;
@@ -429,12 +429,12 @@ MATCH static void Area_LighthouseScatterStart(void) {
         SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(sample_x.fixed, sample_y.fixed)) + 0x800000;
     }
     PushMatrix();
-    spin = (u8*)AREA_LIGHTHOUSE_TRAIL->spins;
+    spin = AREA_LIGHTHOUSE_TRAIL->spins;
     i    = 0;
     do {
         Area_InitSpin(spin);
         i += 1;
-        spin += 0x2C;
+        spin++;
     } while ((i & BYTE_MASK) < 0x20U);
     PopMatrix();
     SELF(Actor)->vel.x = 0;
@@ -1107,7 +1107,7 @@ MATCH static void func_801F60C4(void) {
     s32          distance;
 
     state = g_ScriptState;
-    load  = g_AreaLoads[g_GameAreaId];
+    load  = g_AreaLoads[g_GameArea.area_id];
     table = load->scripts;
     base  = *(u8**)(table + state->script_index * 4);
     entry = base + state->cursor;

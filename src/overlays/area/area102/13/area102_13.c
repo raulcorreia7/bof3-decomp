@@ -82,7 +82,7 @@ MATCH static void Area_PillarDraw(s32 steps) {
     height  = (s16) - (COORD_INT(SELF(Actor)->pos.z) / 2);
     i       = 0;
     corners = g_ScratchPadVectors;
-    out     = g_ScratchPad.unk_34;
+    out     = g_ScratchPad.screen;
     order   = 0;
 loop:
     prim = g_GfxPrimCursor;
@@ -91,7 +91,7 @@ loop:
     corners->vx               = x;
     g_ScratchPadVectors[0].vz = height - step - (order << 3);
     g_ScratchPadVectors[0].vy = y;
-    RotTransPers(corners, (long*)g_ScratchPad.unk_34, &p, &flag);
+    RotTransPers(corners, (long*)g_ScratchPad.screen, &p, &flag);
     spread   = step / 16 + 4 + ((i < 4) ? order / 2 : steps * 2);
     shade    = (7 - i) * 8 + 7;
     shade    = ((shade - phase) << 17) / (8 - steps);
@@ -119,8 +119,8 @@ MATCH s32 func_801F3194(void) {
     vy = (COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7;
     vz = -(COORD_INT(SELF(Actor)->pos.z) / 2);
     setVector(&g_ScratchPadVectors[0], vx, vy, vz);
-    RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.unk_34, &depth, &flag);
-    if ((u16)(g_ScratchPad.unk_34[0] + 0x14) >= 0x169 || (u16)(g_ScratchPad.unk_34[1] + 0x14) >= 0x169) {
+    RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.screen, &depth, &flag);
+    if ((u16)(g_ScratchPad.screen[0] + 0x14) >= 0x169 || (u16)(g_ScratchPad.screen[1] + 0x14) >= 0x169) {
         return 0;
     }
     return 1;
@@ -257,7 +257,7 @@ MATCH static void Area_LeaningPillarDraw(s32 steps) {
     height  = (s16) - (COORD_INT(SELF(Actor)->pos.z) / 2);
     i       = 0;
     corners = g_ScratchPadVectors;
-    out     = g_ScratchPad.unk_34;
+    out     = g_ScratchPad.screen;
     order   = 0;
 loop:
     prim = g_GfxPrimCursor;
@@ -267,7 +267,7 @@ loop:
     corners->vx               = x + rise * SELF(Actor)->vel.x;
     g_ScratchPadVectors[0].vy = y + rise * SELF(Actor)->vel.y;
     g_ScratchPadVectors[0].vz = height;
-    RotTransPers(corners, (long*)g_ScratchPad.unk_34, &depth, &flag);
+    RotTransPers(corners, (long*)g_ScratchPad.screen, &depth, &flag);
     spread   = step / 16 + 4 + ((i < 4) ? order / 2 : steps * 2);
     shade    = (7 - i) * 8 + 7;
     shade    = ((shade - phase) << 17) / (8 - steps);

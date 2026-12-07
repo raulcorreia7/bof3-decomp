@@ -20,6 +20,8 @@
 #include <memory.h>
 #include <stdio.h>
 
+void func_801576FC(u8* record);
+
 /* A ring of glow points around `center`: screen positions of the ring points, projected each frame. */
 typedef struct AreaRing {
     VECTOR  base;                     /* 0x00 */
@@ -286,7 +288,7 @@ ASSERT_SIZE(SceneTrigger, 0x4);
 /* Whether a step to (x, y) enters the trigger band that starts at `first_row`: with the scene ready it clears
  * the first script variable and runs script entry 0, which starts the area scene and blocks the step. */
 static inline s32 Area_StepIntoTrigger(s32 x, s32 y, s32 first_row) {
-    if (g_GameCellType == 2 && SYS_TestFlag(g_SceneEventFlags, 0x33) != 0 && (u32)(FIX_INT(x) - 70) < 3U) {
+    if (g_GameArea.cell_type == 2 && SYS_TestFlag(g_SceneEventFlags, 0x33) != 0 && (u32)(FIX_INT(x) - 70) < 3U) {
         if ((u32)(FIX_INT(y) - first_row) < 3U && (g_Game.members[0].facing == FACING_UP_LEFT || (u32)(g_Game.members[0].facing - 6) < 2U)) {
             *g_ScriptVars = 0;
             Scene_SetupParty(0);
@@ -357,5 +359,19 @@ s8              Area_FindOverlappingActor(void);
 u8              Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas);
 extern Callback g_AreaStepHandlers[];
 extern u16      g_AreaAnswerMessages[];
+
+void Area_ScrollUpdateWalk(void);
+
+void Area_SetWalkVelocity(void);
+
+s32 Char_CountEquipped(s32 character_index, s32 equip_group, s32 item_id);
+
+void Party_FlashDamage(s32 color_index);
+
+void Party_FloorDamageApply(u8 damage_index);
+
+bool Game_RequestInteract(void);
+
+bool Game_WorldMapRequest(void);
 
 #endif

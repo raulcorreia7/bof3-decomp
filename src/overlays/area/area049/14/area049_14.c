@@ -26,7 +26,7 @@ void Area_MoveEventFlag2To3(void); /* extern */
 
 /* func_801F2CC0 */
 MATCH static s32 Area_TestEntryTrigger(s32 entry_x) {
-    if ((entry_x == TO_COORD(77) + COORD_HALF) && (g_GameCellType == 0)) {
+    if ((entry_x == TO_COORD(77) + COORD_HALF) && (g_GameArea.cell_type == 0)) {
         Area_MoveEventFlag2To3();
     }
     return 0;
@@ -48,7 +48,7 @@ MATCH void func_801F2DCC(void) {
     u8           type;
     u16          one;
 
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE && g_GameAreaId != g_GameEntryAreaId) {
+    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE && g_GameArea.area_id != g_GameArea.request_area_id) {
         Area_MoveEventFlag2To3();
         return;
     }

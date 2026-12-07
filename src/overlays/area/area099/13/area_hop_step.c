@@ -50,7 +50,7 @@ MATCH static void Area_BoumoreToggleSceneFlag31(void) {
 MATCH static void Area_SetCellCodeFromFlags(void) {
     u8* flags;
 
-    if (g_GameCellType == 1) {
+    if (g_GameArea.cell_type == 1) {
         flags = D_80144EA0;
         if (SYS_TestFlag(flags, 28) && !SYS_TestFlag(flags, 29)) {
             Area_CellSetCode(35, 79, 0x51);

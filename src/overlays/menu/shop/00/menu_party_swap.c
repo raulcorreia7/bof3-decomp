@@ -308,7 +308,8 @@ MATCH static void Menu_PartySwapReplaceChoose(void) {
     actor = &g_Game.members[0].chr.character_id;
     mode  = actor[0];
     EMI_PartyLoadArchives(party[0], g_PartyFieldOrder[1], g_PartyFieldOrder[2], EMI_FAMILY_PL);
-    if (g_SaveData.return_point.pending == 0 || (SYS_TestFlag(g_SaveData.scene_event_flags, 119) != 0 && g_GameAreaId != AREA_ID_ADULT_CAMP) || g_GameAreaId == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
+    if (g_SaveData.return_point.pending == 0 || (SYS_TestFlag(g_SaveData.scene_event_flags, 119) != 0 && g_GameArea.area_id != AREA_ID_ADULT_CAMP) ||
+        g_GameArea.area_id == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
         g_PartySize = Party_CountOrder(PARTY_ORDER_FIELD);
         Party_BattlersBuild(PARTY_ORDER_FIELD);
         i = 0;
@@ -350,7 +351,7 @@ MATCH static void Menu_PartySwapReplaceChoose(void) {
         SELF(Actor)->vars[0]     = 0;
         SELF(Actor)->vars[1]     = 0;
     }
-    if (g_GameAreaId == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
+    if (g_GameArea.area_id == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
         i = 0;
         if (i < g_PartySize) {
             count = g_PartySize;
@@ -366,7 +367,7 @@ MATCH static void Menu_PartySwapReplaceChoose(void) {
             Area_InitMapRenderer();
         }
     }
-    if (g_GameAreaId == AREA_ID_BEYD_TRAINING) {
+    if (g_GameArea.area_id == AREA_ID_BEYD_TRAINING) {
         if ((i = 0) < g_Game.party_size) {
             scroll_x = TO_COORD(25);
             scroll_y = TO_COORD(60);
@@ -449,7 +450,7 @@ MATCH static void func_801DF00C(s32 x, s32 y) {
         UI_WindowDraw(base_x, base_y, MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
         Menu_DrawCharacterPortrait(x + 0x5D, base_y, record->character_id, shaded ? 1 : (record->status >> 6) & 2);
         index = clut & BYTE_MASK;
-        UI_TextDraw(base_x + 20, base_y + 1, index, CHARACTER_NAME_LENGTH, record);
+        UI_TextDraw(base_x + 20, base_y + 1, index, CHARACTER_NAME_LENGTH, record->name);
         Menu_DrawIcon(base_x + 2, base_y + 0x15, 3, D_801D0E78[0]);
         TEXT_Format(g_UITextFormatBuffer, D_801D0E64, record->level);
         UI_TextDrawGlyphString(x + 0x1F, base_y + 0x15, index, g_UITextFormatBuffer);

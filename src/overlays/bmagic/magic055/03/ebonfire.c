@@ -29,13 +29,13 @@ MATCH static void BMagic_RingStart(void) {
         delay += BMAGIC_RING_STAGGER;
     }
     i    = 1;
-    dest = MEM_PTR(u16, 0x8003AC02u);
-    src  = MEM_PTR(u16, 0x80036C02u);
+    dest = &g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][1];
+    src  = &g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][1];
     for (; i < 16; i++) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
-    *MEM_PTR(u16, 0x8003AC00u) = 0;
-    g_GfxPalettePending        = 1;
+    g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = 0;
+    g_GfxPalettePending                             = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
     SELF(PartyMember)->arg.count = 1;

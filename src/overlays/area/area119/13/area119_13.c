@@ -358,14 +358,14 @@ MATCH static void Area_HugeSlugDrawRays(s32 level) {
         FAKE_BARRIER();
         FAKE_ORDER_FENCE();
         setVector(&g_ScratchPadVectors[0], center_x, band_y, glow_z);
-        RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.unk_34, &depth, &flag);
+        RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.screen, &depth, &flag);
 
         half = abs(3 - ((g_FrameCount / 3 + i) & 7)) + 0x10;
         prim = (POLY_FT4*)g_GfxPrimCursor;
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        setXY4(prim, (u16)g_ScratchPad.unk_34[0] - half, (u16)g_ScratchPad.unk_34[1] - half, (u16)g_ScratchPad.unk_34[0] + half, (u16)g_ScratchPad.unk_34[1] - half, (u16)g_ScratchPad.unk_34[0] - half,
-               (u16)g_ScratchPad.unk_34[1] + half, (u16)g_ScratchPad.unk_34[0] + half, (u16)g_ScratchPad.unk_34[1] + half);
+        setXY4(prim, (u16)g_ScratchPad.screen[0] - half, (u16)g_ScratchPad.screen[1] - half, (u16)g_ScratchPad.screen[0] + half, (u16)g_ScratchPad.screen[1] - half, (u16)g_ScratchPad.screen[0] - half,
+               (u16)g_ScratchPad.screen[1] + half, (u16)g_ScratchPad.screen[0] + half, (u16)g_ScratchPad.screen[1] + half);
         SetSemiTrans(prim, 1);
         setUV4(prim, 0xE0, 0x30, 0xFF, 0x30, 0xE0, 0x4F, 0xFF, 0x4F);
         prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
@@ -486,15 +486,15 @@ MATCH static void Area_HugeSlugDrawColumn(s32 steps) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         setVector(&g_ScratchPadVectors[0], x, y, top - step - i * steps * 8);
-        RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.unk_34, &depth, &flag);
+        RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.screen, &depth, &flag);
         spread   = step / 16 + 4 + ((i < 4) ? i * steps / 2 : steps * 2);
         band     = ((7 - i) * 8 + (7 - phase)) << 17;
         shade    = 8 - steps;
         shade    = band / shade;
-        prim->x0 = prim->x2 = (u16)g_ScratchPad.unk_34[0] - spread;
-        prim->x1 = prim->x3 = (u16)g_ScratchPad.unk_34[0] + spread;
-        prim->y0 = prim->y1 = (u16)g_ScratchPad.unk_34[1] - spread;
-        prim->y2 = prim->y3 = (u16)g_ScratchPad.unk_34[1] + spread;
+        prim->x0 = prim->x2 = (u16)g_ScratchPad.screen[0] - spread;
+        prim->x1 = prim->x3 = (u16)g_ScratchPad.screen[0] + spread;
+        prim->y0 = prim->y1 = (u16)g_ScratchPad.screen[1] - spread;
+        prim->y2 = prim->y3 = (u16)g_ScratchPad.screen[1] + spread;
         Area_ApplyTileToQuad((shade & 0xF80000) | (0xBAu << 24) | 0x9124u, prim, 1);
         prim->g0 >>= 1;
         i++;

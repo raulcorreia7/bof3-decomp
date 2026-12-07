@@ -207,7 +207,7 @@ MATCH void func_801FAE04(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            switch (g_GameCellType) {
+            switch (g_GameArea.cell_type) {
                 case 2:
                     switch (g_Game.members[0].chr.character_id) {
                         case CHAR_ID_GARR:
@@ -853,7 +853,7 @@ MATCH static void Scene_Mode1BeginAtStep10(void) {
 
 /* func_801FC80C */
 MATCH s8 Scene_Scenario12TestArriveTrigger(s32 y) {
-    if ((g_GameAreaId == AREA_ID_STEEL_BEACH_MAP) && (SYS_TestFlag(g_SceneFlags, 0) != 0)) {
+    if ((g_GameArea.area_id == AREA_ID_STEEL_BEACH_MAP) && (SYS_TestFlag(g_SceneFlags, 0) != 0)) {
         if (y <= TO_COORD(22)) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 0x3C;
@@ -869,7 +869,7 @@ MATCH s8 Scene_Scenario12TestArriveTrigger(s32 y) {
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
 /* func_801FC890 */
 MATCH s8 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
-    if (g_GameAreaId == AREA_ID_BLACK_SHIP_AMMONITE) {
+    if (g_GameArea.area_id == AREA_ID_BLACK_SHIP_AMMONITE) {
         if (!SYS_TestFlag(g_SceneFlags, 1)) {
             if ((u32)(x - TO_COORD_HALF(31)) <= TO_COORD(1) && (u32)(y - TO_COORD_HALF(36)) <= TO_COORD_HALF(2)) {
                 Game_SetScriptActive();
@@ -897,7 +897,7 @@ MATCH s8 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if (g_GameAreaId == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
+    if (g_GameArea.area_id == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
         if (!SYS_TestFlag(g_SceneFlags, 0x19) && (u32)(x - TO_COORD(51)) <= TO_COORD_HALF(1) && (u32)(y - TO_COORD(41)) <= COORD_HALF) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 0xA;
@@ -906,13 +906,13 @@ MATCH s8 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if (g_GameAreaId == AREA_ID_BLACK_SHIP_BOOST_COUNTER && SYS_TestFlag(g_SceneFlags, 0x25) && !SYS_TestFlag(g_SceneFlags, 0x26) && x > TO_COORD(27) && (u32)(FIX_INT(y) - 7) < 5) {
+    if (g_GameArea.area_id == AREA_ID_BLACK_SHIP_BOOST_COUNTER && SYS_TestFlag(g_SceneFlags, 0x25) && !SYS_TestFlag(g_SceneFlags, 0x26) && x > TO_COORD(27) && (u32)(FIX_INT(y) - 7) < 5) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 5;
         g_ScenarioState.sub_step = 0x1B;
         return 1;
     }
-    if (g_GameAreaId == AREA_ID_BLACK_SHIP && !SYS_TestFlag(g_SceneFlags, 0x2B)) {
+    if (g_GameArea.area_id == AREA_ID_BLACK_SHIP && !SYS_TestFlag(g_SceneFlags, 0x2B)) {
         if ((u32)(x - TO_COORD(28)) <= TO_COORD_HALF(1) && (u32)(y - TO_COORD_HALF(3)) <= TO_COORD(1)) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 5;

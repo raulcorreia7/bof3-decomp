@@ -211,7 +211,7 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
             }
             break;
         case 27:
-            if (g_GameCellType == 4) {
+            if (g_GameArea.cell_type == 4) {
                 g_ScenarioState.sub_step = 0x1A;
             }
             break;

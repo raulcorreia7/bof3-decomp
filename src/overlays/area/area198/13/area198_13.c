@@ -55,8 +55,8 @@ MATCH static void Area_MyriaFightFadePalette(s32 scale) {
 
     /* The two palette blocks this pass scales: destination then source. */
     block       = 0;
-    destination = MEM_PTR(u16, AREA_PALETTE_WORK + 0x800u);
-    source      = MEM_PTR(const u16, AREA_PALETTE_ARENA + 0x800u);
+    destination = g_AreaPaletteCopy[4];
+    source      = g_AreaPaletteArena[4];
     do {
         out   = destination;
         in    = source;

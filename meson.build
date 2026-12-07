@@ -1,4 +1,4 @@
-project('rebof3', version: '0.1.0', meson_version: '>=1.3.0')
+project('rebof3', version: '0.1.0', license: 'CC0-1.0', license_files: 'LICENSE', meson_version: '>=1.3.0')
 
 # The PSX images, byte-for-byte, with the period toolchain (docs/toolchain.md#commands).
 #
@@ -55,6 +55,12 @@ if not have_game
   message('Disc-free build: no game images. Missing: ' + ', '.join(reasons) + '. To enable the game build, follow README.md, then run: meson setup --reconfigure build/meson')
 endif
 
+
+# The C sources of every image, from the committed layouts alone: no disc, no compiler. A
+# consumer that compiles the game's C reads this instead of a compile database.
+if fs.exists(root / '.venv/bin/python')
+  run_command(root / '.venv/bin/python', tools / 'emit_units.py', '--output', bld / 'units.tsv', check: true)
+endif
 
 # One unit per image: its retail identity, its symbol maps and its rows in link order. A
 # draft row is a source with a NON_MATCHING function, compiled again for the report.
@@ -129,7 +135,7 @@ if have_compiler
   # The compiler wrapper is part of the compiler: a change to it rebuilds every object.
   cc_deps = [tools / 'cc.py', tools / 'psxdecomp/dmpsx.py']
 
-  cpp_includes = ['-Isrc', '-Iinclude', '-Iinclude/psyq']
+  cpp_includes = ['-Isrc', '-Iinclude', '-isystem', 'include/psyq']
   cpp_defines = ['-DMATCHING']
   cc_opt = ['-O2']
   cc_target = ['-G0', '-funsigned-char', '-msoft-float', '-gcoff']
@@ -385,12 +391,12 @@ if fs.exists(root / '.venv/bin/pytest')
   # The suite compiles the hand-asm C models natively, which can pass Meson's 30 s default
   # on a slow CI runner.
   pytest = find_program(root / '.venv/bin/pytest')
-  test('tools', pytest, args: ['-q', '-m', 'not slow'], workdir: root, timeout: 120)
-  test('tools-slow', pytest, args: ['-q', '-m', 'slow'], workdir: root, timeout: 120)
+  test('tools', pytest, args: ['-q', '-m', 'not slow'], workdir: root, timeout: 120, suite: 'tools')
+  test('tools-slow', pytest, args: ['-q', '-m', 'slow'], workdir: root, timeout: 120, suite: 'tools')
 else
   # `meson test` with no test defined exits 0, so a missing pytest must fail it.
   message('Tool tests cannot run: pytest is missing. Run tools/setup.sh --dev, then meson setup --reconfigure build/meson')
-  test('tools', sh, args: ['-c', 'echo "pytest is missing: run tools/setup.sh --dev, then meson setup --reconfigure build/meson" >&2; exit 1'])
+  test('tools', sh, args: ['-c', 'echo "pytest is missing: run tools/setup.sh --dev, then meson setup --reconfigure build/meson" >&2; exit 1'], suite: 'tools')
 endif
 
 if have_game

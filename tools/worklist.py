@@ -10,14 +10,14 @@ reads `plain` (an m2c draft, the diagnose loop, the permuter). A function record
 `config/attempts.jsonl` sorts after the untried ones and shows its attempts. Build first
 (`meson compile -C build/meson`): the function index comes from the built images.
 
-`--order strategy` lists one lane's open functions in the order that pays most first: promote (the
+`--order strategy` lists an image's open functions in the order that pays most first: promote (the
 draft matches), twin (open functions with one body), near (sched, regalloc or frame, at most four
 hunks), medium (shape), undrafted (150 words or fewer), hard, stub (a draft under half of retail),
 blocked (nocompile). A unit-order function (code before it in its file has another size) follows its
 culprit, the lowest-address open function of the file, and names it in `after`. `--image` takes a
 directory glob (`emi/battle` covers `emi/battle/...`); `--except` drops functions by name.
 Each draft is measured with `tools/match.sh --diff` once per source hash and kept in `build/worklist/`;
-`--measure` measures the lane's drafts again, and an unmeasured draft shows kind `unmeasured`.
+`--measure` measures the drafts again, and an unmeasured draft shows kind `unmeasured`.
 """
 
 from __future__ import annotations
@@ -236,7 +236,7 @@ def place(f: Func, m: dict | None, draft: bool, tries: int, twin: bool):
 
 
 def strategy(images: list[str], skip: list[str], refresh: bool = False) -> list[Pick]:
-    """Return one lane's open functions in strategy order."""
+    """Return an image's open functions in strategy order."""
     open_funcs = [f for f in asm_functions() if f.src and not is_hand_asm(f.src)]
     groups = twin_groups(open_funcs)
     notes = attempt_notes()
@@ -296,7 +296,7 @@ def main(argv: list[str] | None = None) -> int:
         metavar="NAME",
         help="drop a function by name (repeat for more); with --order",
     )
-    parser.add_argument("--order", choices=("strategy",), help="the lane order")
+    parser.add_argument("--order", choices=("strategy",), help="the match order")
     parser.add_argument(
         "--measure", action="store_true", help="measure the drafts again; with --order"
     )

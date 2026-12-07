@@ -10,15 +10,15 @@ MATCH static void Area_RunMode(void) {
 
 /* func_801F2C5C */
 MATCH void Area_FairyVillageDolphinInitSpins(void) {
-    u8* spin;
-    s32 i;
+    SpinEffect* spin;
+    s32         i;
 
-    spin = (u8*)AREA_SPIN_EFFECTS;
+    spin = AREA_SPIN_EFFECTS;
     i    = 0;
     do {
         Area_InitSpin(spin);
         i += 1;
-        spin += 0x2C;
+        spin++;
     } while ((i & BYTE_MASK) < 0x20U);
     SELF(Actor)->timer = 0;
     SELF(Actor)->header.mode += 1;

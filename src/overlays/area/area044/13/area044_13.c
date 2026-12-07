@@ -8,7 +8,7 @@ MATCH static void func_801F2CB0(void) {
     u8  row;
     u8* flags;
 
-    mode = g_GameCellType;
+    mode = g_GameArea.cell_type;
     if (mode == 0 || mode == 2) {
         flags           = g_SceneEventFlags;
         g_ScriptVars[2] = 0;

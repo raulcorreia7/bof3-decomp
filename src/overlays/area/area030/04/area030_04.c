@@ -259,7 +259,7 @@ MATCH void Fishing_InitHUDClut(void) {
     i        = 1;
     selected = &g_Game.members[0].unk_27;
     palette  = AREA_PALETTE_WORK;
-    dest     = MEM_PTR(u16, 0x80039602u);
+    dest     = &g_AreaPaletteCopy[15][1];
     do {
         entry  = *selected;
         offset = i * 2;
@@ -5644,7 +5644,7 @@ MATCH void Fishing_BannerRequest(s8 request) {
     g_SpawnedActors[3].unk_06 = saved;
 }
 
-#define WORLD00_FISHING_DRAW_ENABLE SP_REF(u8, 0u)
+#define WORLD00_FISHING_DRAW_ENABLE g_ScratchPad.cells.bytes[0]
 
 /* Holds the AREA030 fade flag: a pad-1 input bit forces the flag on
  * and refills the fade counter, otherwise a pad-2 bit drains the counter and

@@ -23,8 +23,7 @@ invented history.
 
 ## Evidence
 
-Measured over all 428 images (12,529 functions). The scripts and per-boundary rows are outside the
-repository (`~/.cache/bof3-swarm/tu/`); the list below is the rule they found.
+Measured over all 428 images (12,529 functions). The list below is the rule the measurement found.
 
 - `.rodata` start → each object's `.rodata` starts at an 8-byte offset from the image's rodata run; a zero word fills the gap (119 of 127 fills fit); grade: proven
 - a literal pooled twice → GCC keeps one copy of a string per object, so two copies lie in two objects (`"%d"` in `game/00`); grade: proven
@@ -232,8 +231,7 @@ A group of globals is declared as one record only when the code shows one object
 register, a stride, a block copy or a passed address) and the retail addressing survives: GCC 2.7.2
 shares one `lui` across the members of a record, where separate symbols get one each, so a regroup
 can change matched bytes. Where it does, the group stays loose: the EMI ring and stream loader names,
-the XA block and the `g_UITitle*` words
-(`config/attempts/polish+records-1228-palette-owner.jsonl`), and the message-state words
+the XA block, the `g_UITitle*` words and the message-state words
 (`config/attempts.jsonl`, `exe/slus_004_22@0x80151D8C`).
 
 ## Splitting a unit

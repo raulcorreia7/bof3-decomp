@@ -390,11 +390,11 @@ MATCH static void Area_LightColumnDrawGlow(s32 mode) {
     g_ScratchPadVectors[0].vz = -(D_801F4E80[mode] << 3);
     cell_x                    = D_801F4E78[mode] << 16;
     cell_y                    = D_801F4E7C[mode] << 16;
-    depth                     = RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.unk_34, &p, &flag);
-    if (((u32)((u16)g_ScratchPad.unk_34[0] + 0x3C) & HALF_MASK) >= 0x1B9) {
+    depth                     = RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.screen, &p, &flag);
+    if (((u32)((u16)g_ScratchPad.screen[0] + 0x3C) & HALF_MASK) >= 0x1B9) {
         return;
     }
-    if (((u32)((u16)g_ScratchPad.unk_34[1] + 0x96) & HALF_MASK) >= 0x1C3) {
+    if (((u32)((u16)g_ScratchPad.screen[1] + 0x96) & HALF_MASK) >= 0x1C3) {
         return;
     }
     if (depth == 0) {
@@ -402,7 +402,7 @@ MATCH static void Area_LightColumnDrawGlow(s32 mode) {
     }
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(cell_x, cell_y, 1, sizeof(DR_MODE));
-    screen                    = g_ScratchPad.unk_34;
+    screen                    = g_ScratchPad.screen;
     g_ScratchPadVectors[2].vx = screen[0];
     g_ScratchPadVectors[0].vx = screen[0];
     offset                    = 1125 * D_801F4E84[mode] / depth;
@@ -587,7 +587,7 @@ MATCH static s32 Area_TestArriveTrigger(s32 x, s32 y) {
 
 /* func_801F4D2C */
 MATCH static void Area_PlayCellTypeSound(void) {
-    if (g_GameCellType == 5) {
+    if (g_GameArea.cell_type == 5) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
     }
 }

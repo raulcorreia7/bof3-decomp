@@ -334,7 +334,7 @@ MATCH static s32 Scene_CheckNever(void) {
 
 /* func_801FDA6C */
 MATCH static s32 Scene_StartPositionEvent(s32 x, s32 y) {
-    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE) {
+    if (g_GameArea.area_id == AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE) {
         if (SYS_TestFlag(g_SceneFlags, 28) == 0 && x == TO_COORD_HALF(105) && (u32)(FIX_INT(y) - 6) < 2U) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 0;
@@ -342,7 +342,7 @@ MATCH static s32 Scene_StartPositionEvent(s32 x, s32 y) {
             return 1;
         }
     }
-    if (g_GameAreaId == AREA_ID_MCNEIL_BEFORE_NUE) {
+    if (g_GameArea.area_id == AREA_ID_MCNEIL_BEFORE_NUE) {
         if (SYS_TestFlag(g_SceneFlags, 27) == 0) {
             if ((x == TO_COORD(1) || x == COORD_HALF) && (u32)(y - TO_COORD(19)) <= TO_COORD_HALF(2)) {
                 Game_SetScriptActive();
@@ -367,7 +367,7 @@ MATCH static s32 Scene_StartPositionEvent(s32 x, s32 y) {
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE) {
+    if (g_GameArea.area_id == AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE) {
         if (SYS_TestFlag(g_SceneFlags, 6) == 0) {
             if (x == TO_COORD_HALF(84) && (u32)(FIX_INT(y) - 28) < 2U) {
                 Game_SetScriptActive();
@@ -382,7 +382,7 @@ MATCH static s32 Scene_StartPositionEvent(s32 x, s32 y) {
             return 1;
         }
     }
-    if (g_GameAreaId == AREA_ID_YRAAL_ROAD_BEFORE_NUE) {
+    if (g_GameArea.area_id == AREA_ID_YRAAL_ROAD_BEFORE_NUE) {
         if (SYS_TestFlag(g_SceneFlags, 27) != 0 && SYS_TestFlag(g_SceneFlags, 2) == 0 && (u32)(x - TO_COORD(26)) <= TO_COORD_HALF(2) && (u32)(y - TO_COORD(26)) <= TO_COORD_HALF(3)) {
             Game_SetScriptActive();
             g_ScriptVars[0]          = 30;
@@ -398,7 +398,7 @@ MATCH static s32 Scene_StartPositionEvent(s32 x, s32 y) {
             return 1;
         }
     }
-    if (g_GameAreaId == AREA_ID_MOUNT_GLAUS) {
+    if (g_GameArea.area_id == AREA_ID_MOUNT_GLAUS) {
         if (SYS_TestFlag(g_SceneFlags, 10) == 0 && (u32)(y - TO_COORD_HALF(12)) <= TO_COORD(1) && (u32)(x - TO_COORD(72)) <= TO_COORD_HALF(1)) {
             Game_SetScriptActive();
             g_ScriptVars[0] = 0;
@@ -407,7 +407,7 @@ MATCH static s32 Scene_StartPositionEvent(s32 x, s32 y) {
             return 1;
         }
     }
-    if (g_GameAreaId == AREA_ID_NUE_CAVE) {
+    if (g_GameArea.area_id == AREA_ID_NUE_CAVE) {
         if (SYS_TestFlag(g_SceneFlags, 12) != 0) {
             if (SYS_TestFlag(g_SceneFlags, 13) == 0) {
                 if ((u32)(y - TO_COORD_HALF(31)) <= COORD_HALF && (u32)(x - TO_COORD(81)) <= TO_COORD(1)) {
@@ -433,7 +433,7 @@ MATCH static s32 Scene_StartPositionEvent(s32 x, s32 y) {
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_BEFORE_MOUNT_GLAUS_BEFORE_NUE) {
+    if (g_GameArea.area_id == AREA_ID_BEFORE_MOUNT_GLAUS_BEFORE_NUE) {
         if ((x == TO_COORD(1) || x == TO_COORD_HALF(1)) && (u32)(y - TO_COORD(17)) <= TO_COORD_HALF(1)) {
             SYS_SetFlag(g_SceneFlags, 24);
         }

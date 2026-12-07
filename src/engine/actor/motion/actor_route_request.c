@@ -5,7 +5,7 @@
 MATCH void Actor_RequestRoute(u8 route_index) {
     u32 index;
 
-    if (!(g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP)) {
+    if (!(g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP)) {
         Script_Request(route_index);
         return;
     }
@@ -30,7 +30,7 @@ MATCH void* Actor_FindExamineRecord(void) {
     s32       origin;
     s8        delta;
 
-    entry = GAME_TILE_RUN(g_GameAreaId);
+    entry = GAME_TILE_RUN(g_GameArea.area_id);
     index = entry->last_run;
     run   = entry->runs;
     if (index < 0)

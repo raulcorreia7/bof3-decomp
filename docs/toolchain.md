@@ -267,7 +267,7 @@ executables link all their SDK code (`slus_004_22` and `logo`); the EMI overlays
 the main executable. Both executables carry the SCE 3.7 version word `DA 94 37 00`.
 
 `include/psyq/` holds the whole PsyQ 3.7 `INCLUDE/` tree, one lowercase copy each and unmodified, and
-the build compiles against it with `-Iinclude/psyq`. `include/psx/psyq.h` is the one barrel: it
+the build puts it on the system include path (`-isystem include/psyq`), so the game includes the SDK the 1997 way (`#include <libgte.h>`). Decomp helpers and fixes never live in an SDK header. `include/psx/psyq.h` is the one barrel: it
 includes the SDK libraries and declares what the game needs beyond them; it includes no game header
 but `types.h`. `include/psx/` also holds the hardware registers. `tools/psyq.sh` checks the pinned
 archive's sha256 and stages every `LIB/*.LIB` and `LIB/*.OBJ` member, converted to

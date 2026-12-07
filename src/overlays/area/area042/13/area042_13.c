@@ -534,7 +534,7 @@ MATCH static void func_801F5088(void) {
     u8  slot;
     s16 field;
 
-    if (g_GameCellType == 0) {
+    if (g_GameArea.cell_type == 0) {
         if (!SYS_TestFlag(g_SceneEventFlags, 0x11)) {
             for (i = 0; i < 3; i++) {
                 if (!SYS_TestFlag(D_80144FC4, i + 0x5C)) {
@@ -552,7 +552,7 @@ MATCH static void func_801F5088(void) {
             Actor_SpawnSearchSpot(&D_801F56D0[D_801F56F8 * 13]);
         }
     }
-    if (g_GameCellType == 1) {
+    if (g_GameArea.cell_type == 1) {
         slot                        = Actor_FindFreeSpawned();
         g_ScratchPad.cells.bytes[0] = slot;
         if (slot != GAME_NONE) {

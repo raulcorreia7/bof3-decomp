@@ -51,10 +51,10 @@ MATCH static void BMagic_SilenceStart(void) {
         }
     }
     for (i = 1; i < 16; i++) {
-        MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW))[i] = MEM_PTR(u16, AREA_PALETTE_ARENA)[i] | PSX_COLOR_STP_BIT;
+        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] = g_AreaPaletteArena[0][i] | PSX_COLOR_STP_BIT;
     }
     g_GfxPalettePending                             = 1;
-    g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = *MEM_PTR(u16, AREA_PALETTE_ARENA);
+    g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = *g_AreaPaletteArena[0];
     SELF(PartyMember)->header.mode += 1;
 }
 
