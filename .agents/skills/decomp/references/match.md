@@ -8,10 +8,8 @@ procedure; [matching](../../../../docs/matching.md) holds the markers, tactics t
    callees and callers. Read `hints.md` first: it names each detected assembly fact and the
    [tactics](../../../../docs/matching.md#tactics-for-gcc-272) row it maps to.
 
-2. **Queue.** Build first (`make`; the worklist reads the built images),
-   fetch, and start from current `origin/main` without moving workspace pins.
-   `tools/worklist.py --order strategy --measure` surfaces exact drafts before near misses;
-   `-n 10` lists the open functions. `bin/coddog match <target> <func>` lists matched bodies close
+2. **Queue.** Build first (`make`), fetch, and start from current `origin/main` without moving
+   workspace pins. `bin/coddog match <target> <func>` lists matched bodies close
    to it.
 
 3. **Look.** `git grep -l 'func_<ADDR>' -- src` finds the unit's `.c`: read its `INCLUDE_ASM`
@@ -26,7 +24,7 @@ procedure; [matching](../../../../docs/matching.md) holds the markers, tactics t
    ([shape](../../../../docs/matching.md#markers-and-unmatched-bodies)). Write the SDK's own macros,
    never their expansion ([SDK names](../../../../docs/conventions.md)), and
    `getTPage(tp, abr, x, y)` for a `GetGraphType()` pair of page constants (decode both into one
-   argument set). Write a macro open only when it changes the bytes, and say so in the attempts row.
+   argument set). Write a macro open only when it changes the bytes, and say so in the PR.
 
 5. **Measure.** `tools/match.sh <target> <func>` compiles the unit and compares the function's
    `.text` with retail in about 0.1 s: exit 0 match, 1 a difference (the first differing
@@ -62,7 +60,6 @@ procedure; [matching](../../../../docs/matching.md) holds the markers, tactics t
      allocator priority.
    - `tools/opcode_diff.py <target>@0x<ADDR>` first for a large function: fix the structural
      hunks top-down before reading any register.
-   - `tools/match_context.sh <target>@0x<ADDR>` prints the assembly, recorded attempts and C file.
    - Choose one hypothesis and write its alternatives as complete bodies; measure each with
      `MATCH_SRC=variant.c tools/match.sh <target>@0x<ADDR>` (the first differing instruction decides),
      and let `tools/bodyfit.py` sweep a rule over every site when the form is mechanical.
@@ -92,15 +89,12 @@ procedure; [matching](../../../../docs/matching.md) holds the markers, tactics t
 
 7. **Accept.** Replace the draft with a plain `MATCH` definition, or `HAND_ASM` for authored
    assembly, and name it from evidence or keep `func_<ADDR>`
-   ([names](../../../../docs/naming.md#names)). After three structurally different tries keep the
-   closest draft under `NON_MATCHING` and append a row with `tools/attempts.py add` (the form
-   reached, the first differing instruction). Then `format` and `pre-push` decide
+   ([names](../../../../docs/naming.md#names)). Then `format` and `pre-push` decide
    ([gates](../../../../tools/README.md#pre-push)).
 
 **Before you report**
 
 - The gate ran on this exact head, after the last commit, on the current base.
-- The attempts files keep every row they had.
 - No `config/**/splat.yaml`, header, target-map or compiler-config edit unless the task's `writes`
   list names it; otherwise a `needs: config` line.
 - The report names a function only when it matched; a miss is an escalation.

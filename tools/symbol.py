@@ -16,8 +16,7 @@
 `config/` that holds a `splat.yaml`; any other id is refused.
 
 `rename` changes a function or global in every tracked file of the scope: the definition, each
-prototype and use, `config/` references, and the unit file `OLD.c` (`git mv`). It never edits
-`config/attempts.jsonl`: the history keeps the names it was written with. It writes the
+prototype and use, `config/` references, and the unit file `OLD.c` (`git mv`). It writes the
 row of config/symbols/<image>.toml: a new row for an address name (`--source` describes the symbol), or the
 renamed key of an existing row. Naming an address replaces the row already keyed with its address
 name and keeps its `type`, `size` and `alias` unless `--type` or `--size` set them. An address name (`func_<ADDR>`, `D_<ADDR>`) stays in a comment
