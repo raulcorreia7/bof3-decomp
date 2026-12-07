@@ -79,22 +79,10 @@ count = 1
 reason = "asm alias for the same $a1-keeping name; matching-only"
 
 [[kept]]
-file = "src/overlays/area/area030/04/data_801E31E0.c"
-kind = "dialect"
-count = 7
-reason = "aligned(4) on single bytes: retail pads each to a word; no standard-C form"
-
-[[kept]]
 file = "src/overlays/battle/battle/15/battle_range.c"
 kind = "dialect"
 count = 1
 reason = "asm alias for the same $a1-keeping name; matching-only"
-
-[[kept]]
-file = "src/overlays/menu/start/08/new_game_characters.c"
-kind = "dialect"
-count = 2
-reason = "aligned(4) on byte tables: retail word alignment; no standard-C form"
 
 [[kept]]
 file = "src/engine/emi/loader/emi.c"
