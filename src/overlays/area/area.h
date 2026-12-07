@@ -212,6 +212,8 @@ void            func_801F41D8(void);
 void            func_801F455C(void);
 void            func_801F45CC(void);
 void            func_801F4768(void);
+void            func_801F34C8(void);
+void            func_801F368C(void);
 extern u8       D_801F3424[];
 extern u8       D_801F4624[];
 extern Callback D_801F4F64[];
