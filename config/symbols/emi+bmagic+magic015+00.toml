@@ -16,6 +16,7 @@ g_BMagicRestTaskBStepHandlers = { addr = 0x801EEC14, source = "table of BMagic_R
 g_BMagicFlyingKickTaskModeHandlers = { addr = 0x801EEC24, source = "The task modes of Flying Kick (g_BattleSelections row 55): init, end, start playing, play once." }
 g_BMagicChargeLeadStepHandlers = { addr = 0x801EEC34, type = "Magic015SecondStepHandlers", source = "The steps of the lead image of Charge, run by header.step (byte 0x02) from BMagic_ChargeLeadUpdate; the eight Callback slots are copied to a local table first." }
 g_BMagicChargeTrailStepHandlers = { addr = 0x801EEC54, source = "The steps of a trailing image of Charge, run by header.step from BMagic_ChargeTrailUpdate." }
+g_BMagicChargeImageStepHandlers = { addr = 0x801EEC68, type = "Callback", source = "Step handlers for the Charge battler afterimage." }
 g_BMagicFlyingKickImageStepHandlers = { addr = 0x801EEC84, source = "The steps of the kicker image of Flying Kick, run by header.step from BMagic_FlyingKickImageUpdate." }
 BMagic_ChargeUpdate = { addr = 0x801EECA0, type = "func", source = "Runs the task mode of Charge, the callback of g_BattleSelections row 4." }
 BMagic_ChargeInit = { addr = 0x801EED0C, type = "func", source = "Starts the lead image and the four trailing images at the active battler and waits." }

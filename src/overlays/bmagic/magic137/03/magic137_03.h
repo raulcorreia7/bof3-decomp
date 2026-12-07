@@ -6,7 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 #include "sys/exe.h"
 
-extern const StepHandlers3 D_801EEC10;
+/* D_801EEC10 */
+extern const StepHandlers3 g_BMagicEffectStepHandlers;
 
 void Effect_ArmCounterNextStep(void);
 void Effect_CountDownAndStep(void);

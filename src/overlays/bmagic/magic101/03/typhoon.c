@@ -2,9 +2,9 @@
 #include "magic101_03.h"
 
 static const StepHandlers5 s_BMagicTyphoonStepHandlers;
-static u16                 D_801EFCC0[];
-static u16                 D_801EFCE0[];
-static Callback            D_801EFCE8[];
+static u16                 s_BMagicTyphoonRingSeeds[];
+static u16                 s_BMagicTyphoonFacingPhases[];
+static Callback            s_BMagicTyphoonSpiralStepHandlers[];
 
 static void BMagic_TyphoonDrawFan(void);
 static void BMagic_TyphoonSpiralDraw(void);
@@ -132,7 +132,7 @@ static void BMagic_TyphoonSpiralSetMatrix(void);
 /* BMagic_TyphoonSpiralRun */
 /* func_801EF354 */
 MATCH static void BMagic_TyphoonSpiralRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EFCE8, BMagic_TyphoonSpiralSetMatrix, BMagic_TyphoonSpiralDraw);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicTyphoonSpiralStepHandlers, BMagic_TyphoonSpiralSetMatrix, BMagic_TyphoonSpiralDraw);
 }
 
 /* func_801EF3DC */
@@ -150,7 +150,7 @@ MATCH static void BMagic_TyphoonSpiralStart(void) {
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x01800000;
         SELF(PartyMember)->param.timer = SELF(PartyMember)->pick.variant * 0x4 & 0x3F;
         member                         = SELF(PartyMember);
-        value                          = D_801EFCC0[member->pick.variant];
+        value                          = s_BMagicTyphoonRingSeeds[member->pick.variant];
         member->vars[1]                = 0x60;
         member->vars[2]                = 0x20;
         member->arg.count              = member->pick.variant * 4 + 1;
@@ -198,7 +198,7 @@ MATCH static void BMagic_TyphoonSpiralHold(void) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     effect_for_facing              = SELF(PartyMember);
-    effect_for_facing->param.timer = D_801EFCE0[effect_for_facing->facing];
+    effect_for_facing->param.timer = s_BMagicTyphoonFacingPhases[effect_for_facing->facing];
     effect_for_setup               = SELF(PartyMember);
     effect_for_setup->vars[1]      = 128;
     effect_for_setup->vars[2]      = 128;
@@ -207,7 +207,8 @@ MATCH static void BMagic_TyphoonSpiralHold(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EF690(void) {
+/* func_801EF690 */
+MATCH static void BMagic_TyphoonSpiralSpin(void) {
     u8           counter;
     PartyMember* member;
 
@@ -221,7 +222,8 @@ MATCH static void func_801EF690(void) {
     }
 }
 
-MATCH static void func_801EF700(void) {
+/* func_801EF700 */
+MATCH static void BMagic_TyphoonSpiralFade(void) {
     u8           counter;
     s32          value;
     PartyMember* member;
@@ -315,8 +317,11 @@ static const StepHandlers5 s_BMagicTyphoonStepHandlers = {{BMagic_TyphoonStart, 
 /* D_801EFCBC */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_TyphoonSpiralRun};
 
-static u16 D_801EFCC0[16] = {0x0002, 0x0006, 0x000D, 0x000B, 0x0000, 0x0008, 0x0004, 0x000C, 0x0001, 0x0007, 0x0003, 0x0005, 0x000E, 0x000A, 0x0009, 0x000F};
+/* D_801EFCC0 */
+static u16 s_BMagicTyphoonRingSeeds[16] = {0x0002, 0x0006, 0x000D, 0x000B, 0x0000, 0x0008, 0x0004, 0x000C, 0x0001, 0x0007, 0x0003, 0x0005, 0x000E, 0x000A, 0x0009, 0x000F};
 
-static u16 D_801EFCE0[4] = {0x000F, 0x0000, 0x001F, 0x002F};
+/* D_801EFCE0 */
+static u16 s_BMagicTyphoonFacingPhases[4] = {0x000F, 0x0000, 0x001F, 0x002F};
 
-static Callback D_801EFCE8[5] = {BMagic_TyphoonSpiralStart, BMagic_TyphoonSpiralGrow, BMagic_TyphoonSpiralHold, func_801EF690, func_801EF700};
+/* D_801EFCE8 */
+static Callback s_BMagicTyphoonSpiralStepHandlers[5] = {BMagic_TyphoonSpiralStart, BMagic_TyphoonSpiralGrow, BMagic_TyphoonSpiralHold, BMagic_TyphoonSpiralSpin, BMagic_TyphoonSpiralFade};

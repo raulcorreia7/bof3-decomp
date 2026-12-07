@@ -2,13 +2,14 @@
 #include "magic087_03.h"
 
 static Callback s_BMagicSilenceOrbitStepHandlers[];
-static Callback D_801F0540[];
+static Callback s_BMagicSilenceRiseStepHandlers[];
 
 static void BMagic_SilenceStart(void);
 static void BMagic_SilenceDrawColumn(s32 phase);
-static void func_801EFF50(void);
+/* func_801EFF50 */
+static void BMagic_SilenceTriangleMatrix(void);
 static void BMagic_SilenceDrawTriangle(void);
-static void BMagic_DispatchEffectModeAt6(void);
+static void BMagic_SilenceSlotUpdate(void);
 
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 
@@ -227,7 +228,7 @@ MATCH static void BMagic_SilenceDrawColumn(s32 phase) {
 }
 
 /* func_801EF958 */
-MATCH static void BMagic_DispatchEffectModeAt6(void) {
+MATCH static void BMagic_SilenceSlotUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), mode, g_Self);
 }
 
@@ -236,7 +237,7 @@ MATCH static void BMagic_SilenceOrbitUpdate(void) {
     SYS_DISPATCH_BYTE(s_BMagicSilenceOrbitStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.step != 3) {
-            func_801EFF50();
+            BMagic_SilenceTriangleMatrix();
             BMagic_SilenceDrawTriangle();
             PopMatrix();
         }
@@ -328,7 +329,7 @@ MATCH static void BMagic_SilenceOrbitEnd(void) {
 /* BMagic_SilenceTriangleRun */
 /* func_801EFD7C */
 MATCH static void BMagic_SilenceTriangleRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801F0540, func_801EFF50, BMagic_SilenceDrawTriangle);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicSilenceRiseStepHandlers, BMagic_SilenceTriangleMatrix, BMagic_SilenceDrawTriangle);
 }
 
 /* func_801EFE04 */
@@ -346,7 +347,8 @@ MATCH static void BMagic_SilenceRiseStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EFE90(void) {
+/* func_801EFE90 */
+MATCH static void BMagic_SilenceTriangleRise(void) {
     PartyMember* work;
     u8           timer;
 
@@ -365,7 +367,8 @@ MATCH static void func_801EFE90(void) {
     }
 }
 
-MATCH static void func_801EFF50(void) {
+/* func_801EFF50 */
+MATCH static void BMagic_SilenceTriangleMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -403,7 +406,7 @@ MATCH static void BMagic_SilenceDrawTriangle(void) {
     setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x600), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(0x600), g_ScratchPad.cells.words[0]), 0);
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0xA00), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(0xA00), g_ScratchPad.cells.words[0]), 0);
     RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
-    g_ScratchPad.cells.words[2] = SELF(PartyMember)->timer * D_801F0548[SELF(PartyMember)->pick.variant];
+    g_ScratchPad.cells.words[2] = SELF(PartyMember)->timer * g_BMagicSilenceRadiusScales[SELF(PartyMember)->pick.variant];
     setRGB0(prim, g_ScratchPad.cells.words[2], 1, g_ScratchPad.cells.words[2]);
     setRGB1(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], 1);
     setRGB2(prim, g_ScratchPad.cells.words[2], 1, g_ScratchPad.cells.words[2]);
@@ -428,6 +431,8 @@ MATCH static void BMagic_SilenceDrawTriangle(void) {
 
 /* D_801F0530 */
 static Callback s_BMagicSilenceOrbitStepHandlers[4] = {BMagic_SilenceOrbitStart, BMagic_SilenceOrbitSpin, BMagic_SilenceOrbitWait, BMagic_SilenceOrbitEnd};
-static Callback D_801F0540[2]                       = {BMagic_SilenceRiseStart, func_801EFE90};
+/* D_801F0540 */
+static Callback s_BMagicSilenceRiseStepHandlers[2]                       = {BMagic_SilenceRiseStart, BMagic_SilenceTriangleRise};
 
-u8 D_801F0548[4] = {6, 4, 3, 2};
+/* D_801F0548 */
+u8 g_BMagicSilenceRadiusScales[4] = {6, 4, 3, 2};

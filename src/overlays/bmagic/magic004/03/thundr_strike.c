@@ -7,7 +7,8 @@ static const StepHandlers4 s_BMagicThundrStrikeCopyStepHandlers;
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
 
-static void func_801EF490(void);
+/* func_801EF490 */
+static void BMagic_ThundrStrikeSelect(void);
 static void Effect_DrawScreenFade(void);
 
 /* func_801EEC98 */
@@ -29,7 +30,7 @@ MATCH static void BMagic_ThundrStrikeStart(void) {
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.mode++;
     Battle_SelectActiveBattlerScript(12, 2);
-    func_801EF490();
+    BMagic_ThundrStrikeSelect();
     slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 70) & BYTE_MASK;
     Effect_CopyActiveBattlerToSlot(slot);
     owner                              = SELF(PartyMember);
@@ -63,8 +64,8 @@ MATCH static void BMagic_ThundrStrikeTint(void) {
     if (SELF(PartyMember)->param.timer < 2) {
         BMAGIC_SELECT_TARGET_BATTLER();
         SELF(PartyMember)->unk_5D = D_801EFE10[SELF(PartyMember)->pick.variant * 3];
-        SELF(PartyMember)->unk_5E = D_801EFE11[SELF(PartyMember)->pick.variant * 3];
-        SELF(PartyMember)->unk_5F = D_801EFE12[SELF(PartyMember)->pick.variant * 3];
+        SELF(PartyMember)->unk_5E = g_BMagicThundrStrikeTintG[SELF(PartyMember)->pick.variant * 3];
+        SELF(PartyMember)->unk_5F = g_BMagicThundrStrikeTintB[SELF(PartyMember)->pick.variant * 3];
         GFX_PaletteFreeFadeTarget(battler);
         SELF(PartyMember)->timer = GFX_PaletteAllocFade(battler, (s8)SELF(PartyMember)->unk_5D, (s8)SELF(PartyMember)->unk_5E, (s8)SELF(PartyMember)->unk_5F, 0);
         Battle_SelectActiveBattlerScript(4, 0);
@@ -140,7 +141,8 @@ MATCH static void BMagic_ThundrStrikeEnd(void) {
     Effect_Reset();
 }
 
-MATCH static void func_801EF490(void) {
+/* func_801EF490 */
+MATCH static void BMagic_ThundrStrikeSelect(void) {
     switch (g_Battle.action_id) {
         case ABILITY_THUNDER_STRIKE:
             SELF(PartyMember)->sub.sub_step = 0;
@@ -275,11 +277,12 @@ MATCH static void BMagic_ThundrStrikePlaceAtActor(void) {
     SELF(PartyMember)->unk_2C.value = 0;
     SELF(PartyMember)->unk_2B       = 1;
     Script_Select(0);
-    SELF(PartyMember)->arg.vars = D_801EFE34[SELF(PartyMember)->pick.variant];
+    SELF(PartyMember)->arg.vars = g_BMagicThundrStrikePlaceAtActorStepHandlers[SELF(PartyMember)->pick.variant];
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EFD84(void) {
+/* func_801EFD84 */
+MATCH static void BMagic_ThundrStrikeBurst(void) {
     u8 count;
 
     count = SELF(PartyMember)->arg.count;

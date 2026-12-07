@@ -1,16 +1,18 @@
 /* magic098: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic098_03.h"
 
-static void func_801EEC5C(void);
+/* func_801EEC5C */
+static void BMagic_LightningStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_LightningTask(void) {
-    BMagic_DispatchTaskPair(func_801EEC5C, func_801EEF38);
+    BMagic_DispatchTaskPair(BMagic_LightningStart, func_801EEF38);
 }
 
 #include "overlays/bmagic/shared/BMagic_SpawnAtTargets.h"
 
-MATCH static void func_801EEC5C(void) {
+/* func_801EEC5C */
+MATCH static void BMagic_LightningStart(void) {
     u32          i;
     u32          slot;
     PartyMember* work;

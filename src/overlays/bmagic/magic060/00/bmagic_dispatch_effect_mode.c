@@ -139,7 +139,7 @@ MATCH static void BMagic_IdentifySquareDraw(void) {
 }
 
 /* func_801F07E8 */
-MATCH static void BMagic_DispatchEffectStepAt11(void) {
+MATCH static void BMagic_IdentifyFadeUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 11, step, g_Self);
 }
 
@@ -185,7 +185,7 @@ MATCH static void BMagic_IdentifyFadeDown(void) {
 }
 
 /* D_801F0BB0 */
-Callback        g_BMagicEffectModeHandlers[3]         = {BMagic_IdentifyDimUpdate, BMagic_IdentifySquareUpdate, BMagic_DispatchEffectStepAt11};
+Callback        g_BMagicEffectModeHandlers[3]         = {BMagic_IdentifyDimUpdate, BMagic_IdentifySquareUpdate, BMagic_IdentifyFadeUpdate};
 /* D_801F0BBC */
 static Callback s_BMagicIdentifyDimStepHandlers[4]    = {Effect_ClearTimerNextStep, BMagic_IdentifyDimIn, BMagic_IdentifyDimHold, Effect_TickOnTimerZero};
 /* D_801F0BCC */

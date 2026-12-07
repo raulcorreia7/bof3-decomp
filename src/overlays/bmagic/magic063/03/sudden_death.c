@@ -2,7 +2,7 @@
 #include "magic063_03.h"
 
 static void BMagic_SuddenDeathSpawn(void);
-static void BMagic_DispatchEffectModeAt1(void);
+static void BMagic_SuddenDeathSlotUpdate(void);
 
 /* func_801EEC18 */
 MATCH static void BMagic_SuddenDeathTask(void) {
@@ -13,12 +13,12 @@ MATCH static void BMagic_SuddenDeathTask(void) {
     BMagic_DispatchTaskPair(BMagic_SuddenDeathSpawn, Effect_StartOnZeroTick);
     count = 0;
     do {
-        if (D_801F0454[(u8)count << 5] & 0x1) {
+        if (g_BMagicSuddenDeathOrbits[(u8)count << 5] & 0x1) {
             saved                 = g_BattleEffectBattler;
             swap                  = BMagic_ClaimTask((u8)count << 5);
-            g_BMagicOrbit         = D_801F0454 + ((u8)count << 5);
+            g_BMagicOrbit         = g_BMagicSuddenDeathOrbits + ((u8)count << 5);
             g_BattleEffectBattler = swap;
-            BMagic_DispatchEffectModeAt1();
+            BMagic_SuddenDeathSlotUpdate();
             g_BattleEffectBattler = saved;
         }
         count += 1;
@@ -32,9 +32,9 @@ MATCH static void BMagic_SuddenDeathSpawn(void) {
     u8 battler;
 
     for (i = 0; i < 0x60; i++) {
-        D_801F0454[i << 5]       = 0;
-        D_801F0454[(i << 5) + 1] = 0;
-        D_801F0454[(i << 5) + 2] = 0;
+        g_BMagicSuddenDeathOrbits[i << 5]       = 0;
+        g_BMagicSuddenDeathOrbits[(i << 5) + 1] = 0;
+        g_BMagicSuddenDeathOrbits[(i << 5) + 2] = 0;
     }
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0;
@@ -68,14 +68,16 @@ MATCH static void BMagic_SuddenDeathSpawn(void) {
 /* func_801EEF30 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
-MATCH void func_801EEF74(void) {
+/* func_801EEF74 */
+MATCH void BMagic_SuddenDeathTargetRun(void) {
     StepHandlers5 handlers;
 
-    handlers = D_801EEC04;
+    handlers = g_BMagicSuddenDeathStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 
-MATCH static void func_801EEFE4(void) {
+/* func_801EEFE4 */
+MATCH static void BMagic_SuddenDeathTargetStart(void) {
     PartyMember* record;
     PartyMember* target;
     PartyMember* claims;
@@ -103,14 +105,15 @@ MATCH static void func_801EEFE4(void) {
     if (claimed != GAME_NONE) {
         offset                                  = claimed << 5;
         claims                                  = SELF(PartyMember);
-        D_801F0454[offset + 1]                  = 1;
+        g_BMagicSuddenDeathOrbits[offset + 1]                  = 1;
         count                                   = SELF(PartyMember);
         FIELD(PartyMember*, D_801F0470, offset) = claims;
         count->param.timer++;
     }
 }
 
-MATCH static void func_801EF110(void) {
+/* func_801EF110 */
+MATCH static void BMagic_SuddenDeathTargetWait(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -125,13 +128,15 @@ MATCH static void func_801EF110(void) {
     }
 }
 
-MATCH void func_801EF190(void) {
+/* func_801EF190 */
+MATCH void BMagic_SuddenDeathTargetEnd(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         Effect_Reset();
     }
 }
 
-MATCH static void func_801EF1C8(void) {
+/* func_801EF1C8 */
+MATCH static void BMagic_SuddenDeathBurstSpawn(void) {
     u8           i;
     u8           slot;
     u8           val;
@@ -147,12 +152,12 @@ MATCH static void func_801EF1C8(void) {
         if (slot != GAME_NONE) {
             off                                  = slot << 5;
             task                                 = SELF(PartyMember);
-            D_801F0454[off + 1]                  = 0;
-            D_801F0454[off + 4]                  = i;
+            g_BMagicSuddenDeathOrbits[off + 1]                  = 0;
+            g_BMagicSuddenDeathOrbits[off + 4]                  = i;
             FIELD(PartyMember*, D_801F0470, off) = task;
             val                                  = ((i >> 1) & 0x70) + (RANDOM_MASK(0xF)) + 1;
-            D_801F0454[off + 10]                 = val;
-            D_801F0454[off + 8]                  = 0x40 - val;
+            g_BMagicSuddenDeathOrbits[off + 10]                 = val;
+            g_BMagicSuddenDeathOrbits[off + 8]                  = 0x40 - val;
             SELF(PartyMember)->param.timer++;
         }
         i++;
@@ -166,12 +171,13 @@ MATCH static void func_801EF1C8(void) {
 #include "overlays/bmagic/shared/Effect_EndOnZeroTick.inc.c"
 
 /* func_801EF340 */
-MATCH static void BMagic_DispatchEffectModeAt1(void) {
+MATCH static void BMagic_SuddenDeathSlotUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, mode, g_BMagicOrbit);
 }
 
-MATCH static void func_801EF384(void) {
-    SYS_DISPATCH_BYTE(D_801F040C, g_BMagicOrbit->header.step);
+/* func_801EF384 */
+MATCH static void BMagic_SuddenDeathBurstUpdate(void) {
+    SYS_DISPATCH_BYTE(g_BMagicSuddenDeathBurstStepHandlers, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();
         BMagic_SuddenDeathMoteDraw();

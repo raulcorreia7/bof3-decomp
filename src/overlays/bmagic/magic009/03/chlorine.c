@@ -2,7 +2,7 @@
 #include "magic009_03.h"
 
 static const StepHandlers4 s_BMagicChlorineCopyStepHandlers;
-static Callback            D_801EF8A4[];
+static Callback            s_BMagicChlorineCloudStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_UpdateEffectSteps.inc.c"
 
@@ -91,7 +91,8 @@ MATCH static void BMagic_ChlorineRelease(void) {
 
 #include "overlays/bmagic/shared/Effect_NextStepOnZeroTick.inc.c"
 
-MATCH void func_801EF09C(void) {
+/* func_801EF09C */
+MATCH void BMagic_ChlorineApply(void) {
     u16* battle_flags;
 
     battle_flags = &g_BattleState;
@@ -106,8 +107,9 @@ MATCH void func_801EF09C(void) {
 
 static void BMagic_ChlorineCloudDraw(void);
 
-MATCH static void func_801EF120(void) {
-    SYS_DISPATCH_BYTE(D_801EF8A4, SELF(PartyMember)->header.step);
+/* func_801EF120 */
+MATCH static void BMagic_ChlorineCloudUpdate(void) {
+    SYS_DISPATCH_BYTE(s_BMagicChlorineCloudStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_ChlorineCloudDraw();
     }
@@ -201,7 +203,8 @@ MATCH static void BMagic_ChlorineCopyPlay(void) {
     }
 }
 
-MATCH static void func_801EF814(void) {
+/* func_801EF814 */
+MATCH static void BMagic_ChlorineCopyHold(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count - 1;
@@ -218,9 +221,10 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801EEC18 */
-static const StepHandlers4 s_BMagicChlorineCopyStepHandlers = {{Effect_SetDuration, BMagic_ChlorineCopyPlay, func_801EF814, Effect_End}};
+static const StepHandlers4 s_BMagicChlorineCopyStepHandlers = {{Effect_SetDuration, BMagic_ChlorineCopyPlay, BMagic_ChlorineCopyHold, Effect_End}};
 
 /* D_801EF89C */
-Callback g_BMagicEffectModeHandlers[2] = {func_801EF120, BMagic_ChlorineCopyTask};
+Callback g_BMagicEffectModeHandlers[2] = {BMagic_ChlorineCloudUpdate, BMagic_ChlorineCopyTask};
 
-static Callback D_801EF8A4[3] = {BMagic_ChlorineCloudStart, Effect_CountUpTimersByTwoNextStep, Effect_CountDownTimer};
+/* D_801EF8A4 */
+static Callback s_BMagicChlorineCloudStepHandlers[3] = {BMagic_ChlorineCloudStart, Effect_CountUpTimersByTwoNextStep, Effect_CountDownTimer};

@@ -9,6 +9,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+Effect_RunSlotsWithSetup = { addr = 0x801EEC04, type = "func", source = "Runs the setup or start handler by header.mode, then updates every active effect slot." }
 BMagic_NotingStart = { addr = 0x801EED04, type = "func", source = "Mode 0 start of magic213 (Noting): clears the effects and spawns one target effect per live target." }
 Effect_StartOnZeroTick = { addr = 0x801EEF74, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic213 (Noting)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEFC0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic213." }
@@ -25,3 +26,5 @@ BMagic_AllocEffect = { addr = 0x801EF7EC, type = "func", source = "Claims the fi
 Actor_Clear = { addr = 0x801EF850, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeHandlers = { addr = 0x801EF8A0, source = "Handlers of magic213 (Noting), run by header.mode (byte 0x01)." }
 g_BMagicNotingTargetStepHandlers = { addr = 0x801EF8A4, source = "Handlers that BMagic_NotingTargetUpdate runs by the step byte (header.step) in magic213." }
+s_BMagicNotingSparkleStepHandlers = { addr = 0x801EF8B4, source = "Step handlers for Noting sparkles." }
+g_BMagicNotingEffects = { addr = 0x801EF8C0, type = "BattleEffect", source = "Effect slots allocated by Noting." }

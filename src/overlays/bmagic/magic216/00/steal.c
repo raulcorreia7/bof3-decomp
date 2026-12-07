@@ -1,18 +1,20 @@
 /* magic216: one source file; the bytes show no boundary inside this image. */
 #include "magic216_00.h"
 
-static void func_801EEC70(void);
+/* func_801EEC70 */
+static void BMagic_StealStart(void);
 static void BMagic_StealRoll(void);
 static void BMagic_PilferEndWhenIdle(void);
 
 /* D_801EEC00 */
-MagicModule g_BMagicModule = {0x1B7, {{func_801EEC70, BMagic_StealRoll, BMagic_PilferEndWhenIdle}}};
+MagicModule g_BMagicModule = {0x1B7, {{BMagic_StealStart, BMagic_StealRoll, BMagic_PilferEndWhenIdle}}};
 
 static void BMagic_SetTextItemName(s32 index, s32 category);
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
-MATCH static void func_801EEC70(void) {
+/* func_801EEC70 */
+MATCH static void BMagic_StealStart(void) {
     PartyMember* work;
     PartyMember* actor;
     s32          z;

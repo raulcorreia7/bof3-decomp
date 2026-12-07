@@ -14,4 +14,11 @@ void Effect_CountUpAndStep(void);
 void Effect_CountUpByTwoAndStep(void);
 void Effect_TickOnTimerZero(void);
 
+/* func_801EF0C0 */
+void BMagic_PrismActorShow(void);
+/* func_801EF158 */
+void BMagic_PrismWaveUpdate(void);
+/* func_801EF330 */
+void BMagic_PrismDrawWave(void);
+
 #endif

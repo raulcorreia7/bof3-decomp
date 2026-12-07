@@ -11,10 +11,12 @@ static void BMagic_NueStompChildLand(void);
 static void BMagic_NueStompChildLeap(void);
 static void BMagic_NueStompChildRise(void);
 static void BMagic_NueStompChildStomp(void);
-static void func_801EF408(void);
+/* func_801EF408 */
+static void BMagic_NueStompFall(void);
 
-static const StepHandlers11 D_801EEC10 = {{BMagic_NueStompChildBegin, BMagic_NueStompChildLeap, BMagic_NueStompChildRise, BMagic_NueStompChildDrop, BMagic_NueStompChildCrouch,
-                                           BMagic_NueStompChildBounce, func_801EF408, BMagic_NueStompChildStomp, BMagic_NueStompChildLand, BMagic_NueStompChildDim, BMagic_NueStompChildFade}};
+/* D_801EEC10 */
+static const StepHandlers11 s_BMagicNueStompChildStepHandlers = {{BMagic_NueStompChildBegin, BMagic_NueStompChildLeap, BMagic_NueStompChildRise, BMagic_NueStompChildDrop, BMagic_NueStompChildCrouch,
+                                           BMagic_NueStompChildBounce, BMagic_NueStompFall, BMagic_NueStompChildStomp, BMagic_NueStompChildLand, BMagic_NueStompChildDim, BMagic_NueStompChildFade}};
 static void                 BMagic_NueStompEndWhenChildDone_801EFA14(void);
 static void                 BMagic_NueStompJumpStart(void);
 
@@ -27,7 +29,8 @@ static void                BMagic_NueStompJumpChildHover(void);
 static void                BMagic_NueStompJumpChildReturn(void);
 static void                BMagic_NueStompJumpChildRise(void);
 
-static const Callback D_801EEC48[7] = {BMagic_NueStompJumpChildBegin, BMagic_NueStompJumpChildRise, BMagic_NueStompJumpChildHover, BMagic_NueStompJumpChildReturn,
+/* D_801EEC48 */
+static const Callback s_BMagicNueStompJumpChildStepHandlers[7] = {BMagic_NueStompJumpChildBegin, BMagic_NueStompJumpChildRise, BMagic_NueStompJumpChildHover, BMagic_NueStompJumpChildReturn,
                                        Effect_PrimeTintOnScriptReady, BMagic_NueStompJumpChildDim,  BMagic_NueStompJumpChildFade};
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
@@ -89,7 +92,7 @@ MATCH static void BMagic_NueStompEndWhenChildDone(void) {
 MATCH static void BMagic_NueStompChildRun(void) {
     StepHandlers11 handlers;
 
-    handlers = D_801EEC10;
+    handlers = s_BMagicNueStompChildStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
@@ -173,7 +176,8 @@ MATCH static void BMagic_NueStompChildBounce(void) {
     }
 }
 
-MATCH static void func_801EF408(void) {
+/* func_801EF408 */
+MATCH static void BMagic_NueStompFall(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer  = member->timer - 1;
     s32          value  = member->vars[2] + member->vars[5];
@@ -240,7 +244,8 @@ MATCH static void BMagic_NueStompChildDim(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_RampTintAndFinish.inc.c"
 
-static void func_801F014C(void);
+/* func_801F014C */
+static void BMagic_NueStompMatrix(void);
 static void BMagic_NueStompJumpChildDrawShadow(void);
 
 /* func_801EF688 */
@@ -321,12 +326,12 @@ MATCH void Effect_StartPlaying_801EFA84(void) {
 MATCH static void BMagic_NueStompJumpChildRun(void) {
     Callback handlers[7];
 
-    memcpy(handlers, D_801EEC48, sizeof(handlers));
+    memcpy(handlers, s_BMagicNueStompJumpChildStepHandlers, sizeof(handlers));
     SYS_DISPATCH_BYTE(handlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
         if (SELF(PartyMember)->header.step < 5) {
-            func_801F014C();
+            BMagic_NueStompMatrix();
             BMagic_NueStompJumpChildDrawShadow();
             PopMatrix();
         }
@@ -443,7 +448,8 @@ MATCH static void BMagic_NueStompJumpChildFade(void) {
     EFFECT_RAMP_TINT_AND_END();
 }
 
-MATCH static void func_801F014C(void) {
+/* func_801F014C */
+MATCH static void BMagic_NueStompMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;

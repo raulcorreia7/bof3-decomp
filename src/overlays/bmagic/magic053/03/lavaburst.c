@@ -14,7 +14,7 @@ MATCH static void BMagic_LavaburstTask(void) {
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801F0578, BMagic_DispatchEffectModeAt6);
+    BMAGIC_RUN_EFFECT_SLOTS(D_801F0578, BMagic_LavaburstSlotUpdate);
 }
 
 /* func_801EED18 */
@@ -47,9 +47,9 @@ MATCH static void BMagic_LavaburstStart(void) {
         owner                              = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].target.party = owner;
-        g_BattleEffects[slot].pick.vars    = D_801F0548[i] >> 4;
+        g_BattleEffects[slot].pick.vars    = g_BMagicLavaburstSlotDelays[i] >> 4;
         g_BattleEffects[slot].param.timer  = i;
-        g_BattleEffects[slot].arg.count    = D_801F0548[i] + 1;
+        g_BattleEffects[slot].arg.count    = g_BMagicLavaburstSlotDelays[i] + 1;
         SELF(PartyMember)->param.timer += 1;
     }
     for (i = 0; i < AREA_PALETTE_COLORS; i++) {

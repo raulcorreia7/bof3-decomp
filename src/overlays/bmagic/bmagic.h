@@ -415,9 +415,7 @@ extern u16 D_80036C00[256];
 
 /* Pointers to character-indexed archive ids, one pair per g_Battle.dragon_form. */
 extern u16*     g_BattleDragonArchives[26][2];
-extern Callback D_801F048C[];
 extern u8       D_801F0548[];
-extern Callback D_801F08C4[];
 
 /* Per-image effect entry points whose name is a different symbol in another overlay; battle/battle/03 keeps its own view. */
 void func_800AFC54(void);

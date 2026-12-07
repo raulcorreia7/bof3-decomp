@@ -5,11 +5,13 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepHandlers4 D_801EEC04;
+/* D_801EEC04 */
+extern StepHandlers4 g_BMagicKyrieModeHandlers;
 /* The x/y speed pairs the step indexes by the work counter. */
 extern s16           D_801F004C[];
 /* func_801EF2F0 */
-extern s16           D_801F004E[];
+/* D_801F004E */
+extern s16           g_BMagicKyrieWaveOffsets[];
 /* The ray colours the work counter picks: red, green and blue per row. */
 extern u8            D_801F005C[][3];
 /* The step handlers the bank-swap runner dispatches. */
@@ -20,6 +22,6 @@ extern BattleEffect  D_801F00A0[];
 #define BMAGIC_EFFECT_COUNT 64
 
 /* The sprite cell sizes the cell record picks with its low nibble: width and height. */
-extern u8 D_801F0080[][2];
+extern u8 g_BMagicKyrieSpriteSizes[][2];
 
 #endif

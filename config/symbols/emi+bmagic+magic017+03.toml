@@ -11,7 +11,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-D_801EEC10 = { addr = 0x801EEC10, type = "Magic017StepHandlers", source = "Step handlers of magic017 (Astral Warp, Shadowwalk), run by header.step (byte 0x02) from func_801EF058; the eight Callback slots are copied to a local table first." }
+s_BMagicAstralWarpImageStepHandlers = { addr = 0x801EEC10, type = "Magic017StepHandlers", source = "Step handlers of magic017 (Astral Warp, Shadowwalk), run by header.step (byte 0x02) from func_801EF058; the eight Callback slots are copied to a local table first." }
 BMagic_DispatchMode = { addr = 0x801EEC38, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic017 (Astral Warp, Shadowwalk)." }
 BMagic_AstralWarpStart = { addr = 0x801EEC98, type = "func", source = "AstralWarp effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_ReleaseActiveBattlerOnTickerZero = { addr = 0x801EEF68, type = "func", source = "When the effect ticker (byte 0x0B) is zero advances the active battler's script (Battle_SelectActiveBattlerScript), clears its busy flag and advances header.mode (byte 0x01) in magic017 (Astral Warp, Shadowwalk)." }
@@ -24,6 +24,7 @@ BMagic_AstralWarpImageLeap = { addr = 0x801EF300, type = "func", source = "Astra
 BMagic_AstralWarpImageReturn = { addr = 0x801EF460, type = "func", source = "AstralWarp effect routine: image return. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AstralWarpImageStrike = { addr = 0x801EF5FC, type = "func", source = "AstralWarp effect routine: image strike. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AstralWarpImageScript = { addr = 0x801EF694, type = "func", source = "AstralWarp effect routine: image script. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_AstralWarpFade = { addr = 0x801EF6EC, type = "func", source = "Counts down before turning the Astral Warp image semi-transparent and dimmed." }
 BMagic_AstralWarpImageDim = { addr = 0x801EF7E0, type = "func", source = "Lowers the image's tint by eight a frame until the counter ends in magic017 (Astral Warp)." }
 BMagic_AstralWarpImageBrighten = { addr = 0x801EF8B4, type = "func", source = "Raises the image's tint by eight a frame until the counter ends in magic017 (Astral Warp)." }
 Effect_End = { addr = 0x801EF970, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }

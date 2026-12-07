@@ -1,19 +1,22 @@
 /* magic218: one source file; the bytes show no boundary inside this image. */
 #include "magic218_03.h"
 
-static Callback D_801EF774[];
+static Callback s_BMagicAuraBreathDomeStepHandlers[];
 
-static void func_801EEC5C(void);
-static bool func_801EF70C(EnemyBattler* enemy);
+/* func_801EEC5C */
+static void BMagic_AuraBreathStart(void);
+/* func_801EF70C */
+static bool BMagic_AuraBreathInRadius(EnemyBattler* enemy);
 
 /* func_801EEC04 */
 MATCH static void BMagic_AuraBreathTask(void) {
-    Callback handlers[2] = {func_801EEC5C, func_801EEDB8};
+    Callback handlers[2] = {BMagic_AuraBreathStart, func_801EEDB8};
 
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 
-MATCH static void func_801EEC5C(void) {
+/* func_801EEC5C */
+MATCH static void BMagic_AuraBreathStart(void) {
     PartyMember* task;
     PartyMember* target;
     u16*         src;
@@ -50,10 +53,11 @@ static void BMagic_AuraBreathDomeDraw(void);
 
 /* func_801EEE5C */
 MATCH static void BMagic_AuraBreathDomeRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW(D_801EF774, BMagic_AuraBreathDomeDraw);
+    BMAGIC_DISPATCH_AND_DRAW(s_BMagicAuraBreathDomeStepHandlers, BMagic_AuraBreathDomeDraw);
 }
 
-MATCH void func_801EEEE4(void) {
+/* func_801EEEE4 */
+MATCH void BMagic_AuraBreathDomeStart(void) {
     PartyMember* src;
     PartyMember* dest;
 
@@ -82,7 +86,7 @@ MATCH static void BMagic_AuraBreathDomeGrowHit(void) {
         if (D_801EF790[i & BYTE_MASK] == 0) {
             slot = (i + BATTLE_PARTY_CHARACTERS_COUNT) & BYTE_MASK;
             if (!(Battle_SlotIsBlocked(slot) & BYTE_MASK)) {
-                if (func_801EF70C(&g_BattleEnemyBattlers[i & BYTE_MASK]) != 0) {
+                if (BMagic_AuraBreathInRadius(&g_BattleEnemyBattlers[i & BYTE_MASK]) != 0) {
                     if (g_Battle.active_battler != (i & BYTE_MASK) + BATTLE_PARTY_CHARACTERS_COUNT) {
                         D_801EF790[i & BYTE_MASK] = -1;
                         Battle_ApplyDamageFlags(slot, 0x10);
@@ -176,8 +180,8 @@ MATCH static void BMagic_AuraBreathDomeDraw(void) {
             PSX_SET_SEMI_TRANSPARENT(poly);
             poly->tpage = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 0x340, 0x100);
             poly->clut  = GetClut(0, 0x1FA);
-            setUV4(poly, ((i & 1) + (ring - 1) / 4 * 2) << 6, D_801EF780[ring - 1], (((i & 1) + (ring - 1) / 4 * 2) << 6) + 0x3F, D_801EF780[ring - 1], ((i & 1) + (ring - 1) / 4 * 2) << 6,
-                   D_801EF788[ring - 1] - 1 + D_801EF780[ring - 1], (((i & 1) + (ring - 1) / 4 * 2) << 6) + 0x3F, D_801EF788[ring - 1] - 1 + D_801EF780[ring - 1]);
+            setUV4(poly, ((i & 1) + (ring - 1) / 4 * 2) << 6, g_BMagicAuraBreathRingStarts[ring - 1], (((i & 1) + (ring - 1) / 4 * 2) << 6) + 0x3F, g_BMagicAuraBreathRingStarts[ring - 1], ((i & 1) + (ring - 1) / 4 * 2) << 6,
+                   g_BMagicAuraBreathRingHeights[ring - 1] - 1 + g_BMagicAuraBreathRingStarts[ring - 1], (((i & 1) + (ring - 1) / 4 * 2) << 6) + 0x3F, g_BMagicAuraBreathRingHeights[ring - 1] - 1 + g_BMagicAuraBreathRingStarts[ring - 1]);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                           &depth, &flag);
             setRGB0(poly, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -186,7 +190,8 @@ MATCH static void BMagic_AuraBreathDomeDraw(void) {
     }
 }
 
-MATCH static bool func_801EF70C(EnemyBattler* enemy) {
+/* func_801EF70C */
+MATCH static bool BMagic_AuraBreathInRadius(EnemyBattler* enemy) {
     s32 dx;
     s32 dy;
     s32 horizontal;
@@ -205,4 +210,5 @@ MATCH static bool func_801EF70C(EnemyBattler* enemy) {
 /* D_801EF770 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_AuraBreathDomeRun};
 
-static Callback D_801EF774[2] = {func_801EEEE4, BMagic_AuraBreathDomeGrowHit};
+/* D_801EF774 */
+static Callback s_BMagicAuraBreathDomeStepHandlers[2] = {BMagic_AuraBreathDomeStart, BMagic_AuraBreathDomeGrowHit};

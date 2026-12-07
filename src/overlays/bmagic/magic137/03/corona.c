@@ -1,7 +1,7 @@
 /* magic137: one source file; the bytes show no boundary inside this image. */
 #include "magic137_03.h"
 
-static Callback D_801F0104[];
+static Callback s_BMagicCoronaRayStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -80,8 +80,9 @@ static void BMagic_CoronaRayDraw(void);
 static void Effect_SetFacingMatrix(void);
 static void BMagic_CoronaFlashDraw(void);
 
-MATCH static void func_801EF018(void) {
-    SYS_DISPATCH_BYTE(D_801F0104, SELF(PartyMember)->header.step);
+/* func_801EF018 */
+MATCH static void BMagic_CoronaRayUpdate(void) {
+    SYS_DISPATCH_BYTE(s_BMagicCoronaRayStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetFacingMatrix();
         BMagic_CoronaRayDraw();
@@ -127,7 +128,8 @@ MATCH static void BMagic_ChillRayGrow(void) {
     }
 }
 
-MATCH static void func_801EF21C(void) {
+/* func_801EF21C */
+MATCH static void BMagic_CoronaRayHold(void) {
     PartyMember* work = SELF(PartyMember);
     u8           count;
     u8           phase = work->param.timer;
@@ -217,7 +219,8 @@ MATCH static void BMagic_CoronaRayDraw(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
 }
 
-MATCH static void func_801EFC58(void) {
+/* func_801EFC58 */
+MATCH static void BMagic_CoronaFlashUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), step, g_Self);
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_CoronaFlashDraw();
@@ -278,6 +281,7 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801F00F8 */
-Callback        g_BMagicEffectModeHandlers[3] = {func_801EF018, func_801EFC58, Effect_DispatchStep};
-static Callback D_801F0104[8]                 = {BMagic_CoronaRayStart,     BMagic_ChillRayGrow,   func_801EF21C,           Effect_Drift,
+Callback        g_BMagicEffectModeHandlers[3] = {BMagic_CoronaRayUpdate, BMagic_CoronaFlashUpdate, Effect_DispatchStep};
+/* D_801F0104 */
+static Callback s_BMagicCoronaRayStepHandlers[8]                 = {BMagic_CoronaRayStart,     BMagic_ChillRayGrow,   BMagic_CoronaRayHold,           Effect_Drift,
                                                  Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};

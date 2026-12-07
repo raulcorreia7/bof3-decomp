@@ -1,7 +1,7 @@
 /* magic096: one source file; the bytes show no boundary inside this image. */
 #include "magic096_03.h"
 
-static const StepHandlers5 D_801EEC10;
+static const StepHandlers5 s_BMagicBlizzardShardStepHandlers;
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -25,7 +25,7 @@ MATCH static void BMagic_BlizzardStart(void) {
     for (i = 0; i < 16; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 76) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
-        g_BattleEffects[slot].arg.count    = D_801F0498[i] + 1;
+        g_BattleEffects[slot].arg.count    = g_BMagicBlizzardShardDelays[i] + 1;
         g_BattleEffects[slot].pick.variant = i;
         SELF(PartyMember)->param.timer += 1;
     }
@@ -62,7 +62,7 @@ static void BMagic_BlizzardShardDrawFan(void);
 
 /* func_801EEEE4 */
 MATCH static void BMagic_BlizzardShardUpdate(void) {
-    StepHandlers5 handlers = D_801EEC10;
+    StepHandlers5 handlers = s_BMagicBlizzardShardStepHandlers;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -84,8 +84,8 @@ MATCH static void BMagic_BlizzardShardStart(void) {
     SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
-        SELF(PartyMember)->vars[0] = D_801F0408[SELF(PartyMember)->pick.variant].x;
-        SELF(PartyMember)->vars[1] = D_801F0408[SELF(PartyMember)->pick.variant].y;
+        SELF(PartyMember)->vars[0] = g_BMagicBlizzardShardOffsets[SELF(PartyMember)->pick.variant].x;
+        SELF(PartyMember)->vars[1] = g_BMagicBlizzardShardOffsets[SELF(PartyMember)->pick.variant].y;
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
@@ -136,7 +136,7 @@ MATCH static void BMagic_BlizzardShardStart(void) {
                 }
                 break;
         }
-        SELF(PartyMember)->param.timer = 30 - D_801F0498[SELF(PartyMember)->pick.variant];
+        SELF(PartyMember)->param.timer = 30 - g_BMagicBlizzardShardDelays[SELF(PartyMember)->pick.variant];
         SELF(PartyMember)->arg.count   = 0;
         SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;
@@ -343,7 +343,9 @@ MATCH static void BMagic_BlizzardTargetCenter(void) {
     COORD_INT(SELF(PartyMember)->pos.z) = MAGIC096_SUM_Z / MAGIC096_SUM_COUNT;
 }
 
-static const StepHandlers5 D_801EEC10 = {{BMagic_BlizzardShardStart, BMagic_BlizzardShardGrow, Effect_CountDownTickerAndStep, Effect_CountDownTimerStep, Effect_CountDownAndEnd}};
+/* D_801EEC10 */
+static const StepHandlers5 s_BMagicBlizzardShardStepHandlers = {{BMagic_BlizzardShardStart, BMagic_BlizzardShardGrow, Effect_CountDownTickerAndStep, Effect_CountDownTimerStep, Effect_CountDownAndEnd}};
 
-Offset2 D_801F0408[16] = {{-131072, -65536}, {-131072, 65536}, {-65536, -131072}, {-65536, 131072}, {0, -98304},       {0, 98304},       {0, -196608},     {0, 196608},
+/* D_801F0408 */
+Offset2 g_BMagicBlizzardShardOffsets[16] = {{-131072, -65536}, {-131072, 65536}, {-65536, -131072}, {-65536, 131072}, {0, -98304},       {0, 98304},       {0, -196608},     {0, 196608},
                           {65536, -98304},   {65536, 98304},   {65536, -163840},  {65536, 163840},  {131072, -131072}, {131072, 131072}, {262144, -65536}, {262144, 65536}};

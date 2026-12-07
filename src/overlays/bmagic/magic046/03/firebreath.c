@@ -1,7 +1,7 @@
 /* magic046: one source file; the bytes show no boundary inside this image. */
 #include "magic046_03.h"
 
-static const StepHandlers3 D_801EEC1C;
+static const StepHandlers3 s_BMagicFirebreathMoteStepHandlers;
 
 static void BMagic_FirebreathBreathStart(void);
 static void BMagic_FirebreathBreathMoteUpdate(void);
@@ -17,7 +17,7 @@ MATCH static void BMagic_FirebreathBreathTask(void) {
 
     BMagic_DispatchTaskPair(BMagic_FirebreathBreathStart, Effect_MarkDamagedOnZeroTick);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801EFF3C, BMagic_FirebreathBreathMoteUpdate);
+    BMAGIC_RUN_EFFECT_SLOTS(g_BMagicFirebreathEffects, BMagic_FirebreathBreathMoteUpdate);
 }
 
 /* func_801EED28 */
@@ -137,7 +137,7 @@ MATCH static void BMagic_FirebreathBreathMoteUpdate(void) {
     /* Retail dispatches a stack copy of the handlers. */
     StepHandlers3 handlers;
 
-    handlers = D_801EEC1C;
+    handlers = s_BMagicFirebreathMoteStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_FirebreathBreathMoteSetMatrix();
@@ -317,9 +317,11 @@ MATCH static void BMagic_FirebreathBreathMoteDrawFlare(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
-static const StepHandlers3 D_801EEC1C = {{BMagic_FirebreathBreathMoteStart, BMagic_FirebreathBreathMoteFlow, BMagic_FirebreathBreathMoteFade}};
+/* D_801EEC1C */
+static const StepHandlers3 s_BMagicFirebreathMoteStepHandlers = {{BMagic_FirebreathBreathMoteStart, BMagic_FirebreathBreathMoteFlow, BMagic_FirebreathBreathMoteFade}};
 
 /* D_801EFF34 */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_FirebreathBreathUpdate, Effect_DispatchStep};
 
-BattleEffect D_801EFF3C[48] = {0};
+/* D_801EFF3C */
+BattleEffect g_BMagicFirebreathEffects[48] = {0};

@@ -8,7 +8,7 @@ MATCH static void BMagic_FireWhipTask(void) {
     Callback handlers[7];
     s32      tpage;
 
-    __builtin_memcpy(handlers, D_801EEC04, sizeof(handlers));
+    __builtin_memcpy(handlers, g_BMagicFireWhipModeHandlers, sizeof(handlers));
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
@@ -136,13 +136,13 @@ MATCH static void BMagic_FireWhipDrawRing(void) {
     i    = 0;
     do {
         row                        = i & 3;
-        SELF(PartyMember)->vars[0] = D_801F11F4[row][0] * SELF(PartyMember)->timer;
-        SELF(PartyMember)->vars[1] = D_801F11F4[row][1] * SELF(PartyMember)->timer;
+        SELF(PartyMember)->vars[0] = g_BMagicFireWhipDirs[row][0] * SELF(PartyMember)->timer;
+        SELF(PartyMember)->vars[1] = g_BMagicFireWhipDirs[row][1] * SELF(PartyMember)->timer;
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->vars[1];
-        SELF(PartyMember)->vars[0]     = D_801F11F4[row + 1][0] * SELF(PartyMember)->timer;
-        SELF(PartyMember)->vars[1]     = D_801F11F4[row + 1][1] * SELF(PartyMember)->timer;
+        SELF(PartyMember)->vars[0]     = g_BMagicFireWhipDirs[row + 1][0] * SELF(PartyMember)->timer;
+        SELF(PartyMember)->vars[1]     = g_BMagicFireWhipDirs[row + 1][1] * SELF(PartyMember)->timer;
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->param.timer = i;
         BMagic_FireWhipDrawTriangle(values);

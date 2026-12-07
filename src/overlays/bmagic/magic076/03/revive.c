@@ -8,10 +8,10 @@ MATCH static void BMagic_ReviveUpdate(void) {
     PartyMember*  saved_battler;
     u8            i;
 
-    handlers = D_801EEC04;
+    handlers = g_BMagicReviveModeHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 
-    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectModeAt6);
+    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_ReviveSlotUpdate);
 }
 
 /* func_801EED48 */

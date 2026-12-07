@@ -5,7 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepHandlers6 D_801EEC04;
+/* D_801EEC04 */
+extern StepHandlers6 g_BMagicOverlayModeHandlers;
 
 void Effect_CountUpByTwoAndStep(void);
 void Effect_NextStepOnLastTick(void);
@@ -13,4 +14,5 @@ void Effect_TickOnTimerZero(void);
 
 #endif
 
-void func_801EF27C(void);
+/* func_801EF27C */
+void BMagic_BerserkRingStart(void);

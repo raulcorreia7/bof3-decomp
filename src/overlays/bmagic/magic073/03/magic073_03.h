@@ -9,7 +9,8 @@
 extern const StepHandlers6 g_BMagicVitalizeRunStepHandlers;
 extern BMagicEffect*       D_801F21F0;
 
-u8 func_801F04A4(void);
+/* func_801F04A4 */
+u8 BMagic_VitalizeCountBusy(void);
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BMagicEffect D_801F0670[];
@@ -33,7 +34,7 @@ extern u8 D_801F0644[][4][3];
 
 void Effect_SparkleLaunch(void);
 
-void BMagic_DispatchEffectModeAt1(void);
+void BMagic_VitalizeSlotUpdate(void);
 void Effect_EndRecovery(void);
 void Effect_FadePaletteIn(void);
 void Effect_FadePoisonedBattlerPalette(void);

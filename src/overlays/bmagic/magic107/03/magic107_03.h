@@ -18,4 +18,7 @@ extern u8 D_801EC3A4[];
 
 void func_801EED40(void);
 
+/* func_801EEFD4 */
+void BMagic_SleepWaveMatrix(void);
+
 #endif

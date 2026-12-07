@@ -2,8 +2,10 @@
 #include "magic121_03.h"
 
 static void BMagic_DragonBreathStart(void);
-static void func_801F0198(u8 count);
-static void func_801F06E8(u8 count);
+/* func_801F0198 */
+static void BMagic_DragonBreathDrawLeftBolt(u8 count);
+/* func_801F06E8 */
+static void BMagic_DragonBreathDrawRightBolt(u8 count);
 static void BMagic_DrawDragonBreath(void);
 
 /* func_801EEC04 */
@@ -72,12 +74,12 @@ MATCH static void BMagic_UpdateDragonBreath(void) {
             SELF(PartyMember)->unk_5E = RANDOM_MASK(3);
             SELF(PartyMember)->unk_5F = RANDOM_MASK(3);
         }
-        func_801F0198(SELF(PartyMember)->unk_5D + 3);
-        func_801F0198(SELF(PartyMember)->unk_5E + 7);
-        func_801F0198(11 - SELF(PartyMember)->unk_5F);
-        func_801F06E8(4 - SELF(PartyMember)->unk_5D);
-        func_801F06E8(SELF(PartyMember)->unk_5F + 8);
-        func_801F06E8(12 - SELF(PartyMember)->unk_5E);
+        BMagic_DragonBreathDrawLeftBolt(SELF(PartyMember)->unk_5D + 3);
+        BMagic_DragonBreathDrawLeftBolt(SELF(PartyMember)->unk_5E + 7);
+        BMagic_DragonBreathDrawLeftBolt(11 - SELF(PartyMember)->unk_5F);
+        BMagic_DragonBreathDrawRightBolt(4 - SELF(PartyMember)->unk_5D);
+        BMagic_DragonBreathDrawRightBolt(SELF(PartyMember)->unk_5F + 8);
+        BMagic_DragonBreathDrawRightBolt(12 - SELF(PartyMember)->unk_5E);
         BMagic_DrawDragonBreath();
     }
 }
@@ -327,7 +329,8 @@ MATCH static void BMagic_DrawDragonBreath(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-MATCH static void func_801F0198(u8 count) {
+/* func_801F0198 */
+MATCH static void BMagic_DragonBreathDrawLeftBolt(u8 count) {
     LINE_F2* line;
     s32      tpage;
     s32      i;
@@ -337,7 +340,8 @@ MATCH static void func_801F0198(u8 count) {
     MAGIC121_DRAW_BOLT(count, 0x400);
 }
 
-MATCH static void func_801F06E8(u8 count) {
+/* func_801F06E8 */
+MATCH static void BMagic_DragonBreathDrawRightBolt(u8 count) {
     LINE_F2* line;
     s32      tpage;
     s32      i;

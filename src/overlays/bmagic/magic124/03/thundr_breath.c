@@ -357,7 +357,8 @@ MATCH static void BMagic_ThundrBreathThunderSparkGrow(void) {
     }
 }
 
-MATCH static void func_801F0368(void) {
+/* func_801F0368 */
+MATCH static void BMagic_ThundrBreathSparkFade(void) {
     PartyMember* work;
     u8           count;
 
@@ -450,6 +451,7 @@ static const StepHandlers4 s_BMagicThundrBreathStepHandlers = {{BMagic_ThundrBre
 Callback        g_BMagicEffectModeHandlers[6]                   = {BMagic_ThundrBreathThunderBoltTask, BMagic_ThundrBreathThunderSparkUpdate, BMagic_ThundrBreathThunderBoltAim,
                                                                    BMagic_ThundrBreathThunderBoltGrow, BMagic_ThundrBreathThunderBoltHold,    BMagic_ThundrBreathThunderBoltEnd};
 /* D_801F08F4 */
-static Callback s_BMagicThundrBreathThunderSparkStepHandlers[3] = {BMagic_ThundrBreathThunderSparkStart, BMagic_ThundrBreathThunderSparkGrow, func_801F0368};
+static Callback s_BMagicThundrBreathThunderSparkStepHandlers[3] = {BMagic_ThundrBreathThunderSparkStart, BMagic_ThundrBreathThunderSparkGrow, BMagic_ThundrBreathSparkFade};
 
-BattleEffect D_801F0900[64] = {0};
+/* D_801F0900 */
+BattleEffect g_BMagicThundrBreathEffects[64] = {0};

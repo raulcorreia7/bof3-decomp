@@ -56,19 +56,21 @@ MATCH static void BMagic_CycloneWait(void) {
 /* func_801EEE58 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
-static void func_801EF434(void);
+/* func_801EF434 */
+static void BMagic_CycloneUpperMatrix(void);
 static void BMagic_CycloneFunnelDraw(void);
-static void func_801EF8E8(void);
+/* func_801EF8E8 */
+static void BMagic_CycloneGroundMatrix(void);
 static void BMagic_CycloneFunnelDrawGround(void);
 
 /* func_801EEE9C */
 MATCH static void BMagic_CycloneFunnelTask(void) {
     SYS_DISPATCH_BYTE(s_BMagicCycloneFunnelTaskStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        func_801EF434();
+        BMagic_CycloneUpperMatrix();
         BMagic_CycloneFunnelDraw();
         PopMatrix();
-        func_801EF8E8();
+        BMagic_CycloneGroundMatrix();
         BMagic_CycloneFunnelDrawGround();
         PopMatrix();
     }
@@ -192,7 +194,8 @@ MATCH static void BMagic_CycloneFunnelRise(void) {
     }
 }
 
-MATCH static void func_801EF434(void) {
+/* func_801EF434 */
+MATCH static void BMagic_CycloneUpperMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -251,7 +254,8 @@ MATCH static void BMagic_CycloneFunnelDraw(void) {
     }
 }
 
-MATCH static void func_801EF8E8(void) {
+/* func_801EF8E8 */
+MATCH static void BMagic_CycloneGroundMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;

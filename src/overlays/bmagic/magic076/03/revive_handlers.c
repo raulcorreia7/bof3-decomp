@@ -1,3 +1,4 @@
 #include "magic076_03.h"
 
-StepHandlers6 D_801EEC04 = {{BMagic_ReviveStart, Effect_PreparePalette, Effect_BrightenPalette, Effect_NextStep, Effect_DarkenPalette, Effect_MarkDamagedOnZeroTick}};
+/* D_801EEC04 */
+StepHandlers6 g_BMagicReviveModeHandlers = {{BMagic_ReviveStart, Effect_PreparePalette, Effect_BrightenPalette, Effect_NextStep, Effect_DarkenPalette, Effect_MarkDamagedOnZeroTick}};

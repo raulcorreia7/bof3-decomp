@@ -6,9 +6,11 @@
 #include "overlays/bmagic/bmagic.h"
 
 extern u8            D_801EC2E4;
-extern StepHandlers5 D_801EEC04;
+/* D_801EEC04 */
+extern StepHandlers5 g_BMagicOverlayModeHandlers;
 /* The Foretell score bonus, indexed by the standing party count less the standing enemy count. */
-extern s8            D_801EFC9F[];
+/* D_801EFC9F */
+extern s8            g_BMagicForetellCountBias[];
 extern u16           D_801EFCA4[][3];
 
 void func_801DE8C0(s8 index, s8 record_type, u8* text);

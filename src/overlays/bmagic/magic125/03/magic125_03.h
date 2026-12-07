@@ -6,8 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801F0604[];
-#define BMAGIC_EFFECT_SLOTS D_801F0604
+extern BattleEffect g_BMagicDivineBreathEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicDivineBreathEffects
 #define BMAGIC_EFFECT_COUNT 64
 
 void Effect_RiseUntilTimerZero(void);

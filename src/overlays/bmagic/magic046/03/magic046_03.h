@@ -5,11 +5,12 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern const StepHandlers3 D_801EEC10;
+/* D_801EEC10 */
+extern const StepHandlers3 g_BMagicEffectStepHandlers;
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801EFF3C[];
-#define BMAGIC_EFFECT_SLOTS D_801EFF3C
+extern BattleEffect g_BMagicFirebreathEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicFirebreathEffects
 #define BMAGIC_EFFECT_COUNT BATTLE_EFFECT_COUNT
 
 #endif

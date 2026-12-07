@@ -45,7 +45,7 @@ static void BMagic_SleepDrawTrailLines(void);
 MATCH static void BMagic_SleepChild(void) {
     SYS_DISPATCH_BYTE(s_BMagicSleepChildModeHandlers, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0) {
-        func_801EEFD4();
+        BMagic_SleepWaveMatrix();
         BMagic_SleepDrawStem();
         BMagic_SleepDrawDome();
         BMagic_SleepDrawFan();
@@ -58,7 +58,8 @@ MATCH static void BMagic_SleepChild(void) {
     }
 }
 
-MATCH static void func_801EEE50(void) {
+/* func_801EEE50 */
+MATCH static void BMagic_SleepChildStart(void) {
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->timer       = 0;
@@ -90,7 +91,8 @@ MATCH static void BMagic_SleepChildFade(void) {
     }
 }
 
-MATCH void func_801EEFD4(void) {
+/* func_801EEFD4 */
+MATCH void BMagic_SleepWaveMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -378,4 +380,4 @@ MATCH static void BMagic_SleepDrawShadowFan(void) {
 }
 
 /* D_801F048C */
-static Callback s_BMagicSleepChildModeHandlers[4] = {func_801EEE50, BMagic_SleepChildGrow, Effect_AdvanceOnTick, BMagic_SleepChildFade};
+static Callback s_BMagicSleepChildModeHandlers[4] = {BMagic_SleepChildStart, BMagic_SleepChildGrow, Effect_AdvanceOnTick, BMagic_SleepChildFade};

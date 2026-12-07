@@ -9,6 +9,8 @@ BMagic_DispatchMode = { addr = 0x801EEC1C, type = "func", source = "Runs the han
 BMagic_OvumStart = { addr = 0x801EEC7C, type = "func", source = "Ovum effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_OvumSpawn = { addr = 0x801EECBC, type = "func", source = "Ovum effect routine: spawn. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_OvumEnd = { addr = 0x801EEE30, type = "func", source = "Ovum effect routine: end. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_OvumSlotUpdate = { addr = 0x801EEE94, type = "func", source = "Dispatches an Ovum child effect's mode handler." }
 BMagic_OvumChildUpdate = { addr = 0x801EEEE0, type = "func", source = "Ovum effect routine: child run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_OvumChildStart = { addr = 0x801EEF84, type = "func", source = "Ovum effect routine: child start. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_OvumChildPlay = { addr = 0x801EF070, type = "func", source = "Plays the Ovum child sprite animation until the loop finishes." }
 Effect_End = { addr = 0x801EF0C4, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }

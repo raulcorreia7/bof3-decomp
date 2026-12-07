@@ -6,7 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 
 extern BattleEffect* D_801EC2E0;
-extern StepHandlers4 D_801EEC04;
+/* D_801EEC04 */
+extern StepHandlers4 g_BMagicOverlayModeHandlers;
 
 /* Draws every live streak segment and moves it one frame; returns 1 while any segment is live. */
 

@@ -8,4 +8,7 @@
 void Effect_CountDownTimerNextStep(void);
 void Effect_NextStepOnWorkLastTick(void);
 
+/* func_801EF108 */
+void BMagic_BurnFlameFade(void);
+
 #endif

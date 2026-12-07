@@ -24,7 +24,8 @@ extern StepHandlers4       g_BMagicFlyingKickTaskModeHandlers;
 extern StepHandlers8       g_BMagicChargeLeadStepHandlers;
 /* D_801EEC54 */
 extern StepHandlers5       g_BMagicChargeTrailStepHandlers;
-extern Callback            D_801EEC68[];
+/* D_801EEC68 */
+extern Callback            g_BMagicChargeImageStepHandlers[];
 /* Per-strength tint steps of the magic015 landing effect: the red step, then the green and blue step. */
 extern u8                  D_801F1640[][2];
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */

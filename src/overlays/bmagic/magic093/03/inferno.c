@@ -4,15 +4,15 @@
 static void BMagic_InfernoStart(void);
 static void BMagic_InfernoFlameSparkDraw(void);
 
-static void BMagic_DispatchEffectModeAt4(void);
+static void BMagic_InfernoSlotUpdate(void);
 
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 
 static void BMagic_InfernoTargetCenter(void);
 static void BMagic_InfernoFlameColumnDrawDisc(void);
 static void BMagic_InfernoFlameColumnDrawBand(void);
-static void BMagic_DispatchEffectModeAt4(void);
-static void BMagic_DispatchEffectModeAt4(void);
+static void BMagic_InfernoSlotUpdate(void);
+static void BMagic_InfernoSlotUpdate(void);
 
 /* func_801EED04 */
 MATCH static void BMagic_InfernoStart(void) {
@@ -144,7 +144,7 @@ MATCH static void BMagic_InfernoScorchEnd(void) {
 }
 
 /* func_801EF3D8 */
-MATCH static void BMagic_DispatchEffectModeAt4(void) {
+MATCH static void BMagic_InfernoSlotUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 4), mode, g_Self);
 }
 
@@ -311,7 +311,7 @@ MATCH static void BMagic_InfernoFlameColumnDrawBand(void) {
 
 /* func_801EFE5C */
 MATCH static void BMagic_InfernoFlameSparkTask(void) {
-    SYS_DISPATCH_BYTE(D_801F08C4, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicInfernoSparkStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         BMagic_InfernoFlameSparkDraw();
@@ -487,6 +487,8 @@ MATCH static void BMagic_InfernoTargetCenter(void) {
 /* D_801F089C */
 Callback g_BMagicEffectModeHandlers[10] = {BMagic_InfernoScorchUpdate,   BMagic_InfernoScorchStart,      BMagic_InfernoScorchHit,        BMagic_InfernoScorchEnd,       BMagic_InfernoFlameColumnUpdate,
                                            BMagic_InfernoFlameSparkTask, BMagic_InfernoFlameColumnStart, BMagic_InfernoFlameColumnPlace, BMagic_InfernoFlameColumnHold, BMagic_InfernoFlameColumnEnd};
-Callback D_801F08C4[4]                  = {BMagic_InfernoFlameSparkStart, BMagic_InfernoFlameSparkGrow, BMagic_InfernoFlameSparkStretch, BMagic_InfernoFlameSparkEnd};
+/* D_801F08C4 */
+Callback g_BMagicInfernoSparkStepHandlers[4]                  = {BMagic_InfernoFlameSparkStart, BMagic_InfernoFlameSparkGrow, BMagic_InfernoFlameSparkStretch, BMagic_InfernoFlameSparkEnd};
 
-BattleEffect D_801F08D4[32] = {0};
+/* D_801F08D4 */
+BattleEffect g_BMagicInfernoEffects[32] = {0};

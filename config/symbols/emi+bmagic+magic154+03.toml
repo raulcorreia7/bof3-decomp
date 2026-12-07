@@ -10,6 +10,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
 s_BMagicMightyChopCopyStepHandlers = { addr = 0x801EEC14, type = "Magic154StepHandlers", source = "table of BMagic_MightyChopCopyUpdate: the routine its step byte selects" }
 BMagic_UpdateRingSteps = { addr = 0x801EEC24, type = "func", source = "Dispatches the work task through the module head's ring table." }
 BMagic_MightyChopStart = { addr = 0x801EEC90, type = "func", source = "MightyChop effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
@@ -21,6 +22,7 @@ BMagic_MightyChopBladeUpdate = { addr = 0x801EF104, type = "func", source = "Mig
 BMagic_MightyChopBladeStart = { addr = 0x801EF1EC, type = "func", source = "MightyChop effect routine: blade start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MightyChopBladeGrow = { addr = 0x801EF380, type = "func", source = "MightyChop effect routine: blade grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MightyChopBladeShrink = { addr = 0x801EF3E4, type = "func", source = "MightyChop effect routine: blade shrink. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_MightyChopBladeFade = { addr = 0x801EF454, type = "func", source = "Shrinks the Mighty Chop blade vertically and resets when fully dimmed." }
 BMagic_MightyChopCopyUpdate = { addr = 0x801EF4B4, type = "func", source = "MightyChop effect routine: copy run. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SetDuration = { addr = 0x801EF544, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic154 (Mighty Chop)." }
 BMagic_MightyChopCopyPlay = { addr = 0x801EF58C, type = "func", source = "MightyChop effect routine: copy play. Role read from the body, with the port's routine at the same address as evidence." }

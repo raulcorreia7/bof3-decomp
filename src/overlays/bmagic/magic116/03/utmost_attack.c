@@ -4,7 +4,8 @@
 #include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 
 static void BMagic_UtmostAttackClearStreaks(void);
-static void func_801EF258(void);
+/* func_801EF258 */
+static void BMagic_UtmostAttackSpawnStreaks(void);
 
 static u8 BMagic_UtmostAttackDrawStreaks(void);
 
@@ -42,7 +43,7 @@ MATCH static void BMagic_UtmostAttackWaitCaster(void) {
 MATCH static void BMagic_UtmostAttackStream(void) {
     u8 timer;
 
-    func_801EF258();
+    BMagic_UtmostAttackSpawnStreaks();
     BMagic_UtmostAttackDrawStreaks();
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
@@ -53,7 +54,8 @@ MATCH static void BMagic_UtmostAttackStream(void) {
     }
 }
 
-MATCH static void func_801EEE34(void) {
+/* func_801EEE34 */
+MATCH static void BMagic_UtmostAttackEnd(void) {
     u16* flags;
 
     if ((BMagic_UtmostAttackDrawStreaks() & BYTE_MASK) == 0) {
@@ -89,7 +91,8 @@ MATCH static void BMagic_UtmostAttackDrawStreak(BMagicStreakSegment* segment) {
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
 }
 
-MATCH static BMagicStreakSegment* func_801EEFB8(void) {
+/* func_801EEFB8 */
+MATCH static BMagicStreakSegment* BMagic_UtmostAttackAllocStreak(void) {
     BMagicStreakSegment* record;
     u8                   index;
 
@@ -163,12 +166,13 @@ MATCH static u8 BMagic_UtmostAttackDrawStreaks(void) {
     return drawn;
 }
 
-MATCH static void func_801EF258(void) {
+/* func_801EF258 */
+MATCH static void BMagic_UtmostAttackSpawnStreaks(void) {
     BMagicStreakSegment* record;
     u8                   i;
 
     for (i = 0; i < 8; i++) {
-        record = func_801EEFB8();
+        record = BMagic_UtmostAttackAllocStreak();
         if (record != NULL) {
             BMagic_UtmostAttackInitStreak(record);
         }

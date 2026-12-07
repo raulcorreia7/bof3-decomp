@@ -4,7 +4,7 @@
 static void     BMagic_KyrieOrbSetMatrix(void);
 static Callback s_BMagicKyrieMoteStepHandlers[];
 
-static void BMagic_DispatchEffectModeAt11(void);
+static void BMagic_KyrieSlotUpdate(void);
 static void BMagic_KyrieMoteDraw(void);
 static void BMagic_KyrieDrawOrb(void);
 
@@ -26,7 +26,7 @@ MATCH static void BMagic_KyrieTask(void) {
             swap                  = BMAGIC_EFFECT_SLOTS[(u8)count].target.party;
             g_Self                = MEM_PTR(PartyMember, &BMAGIC_EFFECT_SLOTS[(u8)count]);
             g_BattleEffectBattler = swap;
-            BMagic_DispatchEffectModeAt11();
+            BMagic_KyrieSlotUpdate();
             BMagic_KyrieMoteDraw();
             g_BattleEffectBattler = saved_active;
             g_Self                = saved_work;
@@ -78,7 +78,7 @@ MATCH static void BMagic_KyrieStart(void) {
 MATCH static void BMagic_KyrieOrbUpdate(void) {
     StepHandlers4 handlers;
 
-    handlers = D_801EEC04;
+    handlers = g_BMagicKyrieModeHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 3) {
         BMagic_KyrieOrbSetMatrix();
@@ -99,7 +99,7 @@ MATCH static void BMagic_KyrieOrbPlace(void) {
     member->pos.y.fixed          = src->pos.y.fixed;
     member->pos.z                = src->pos.z;
     member->vars[0]              = src->vars[0] + D_801F004C[member->pick.variant];
-    member->vars[1]              = src->vars[0] + D_801F004E[member->pick.variant];
+    member->vars[1]              = src->vars[0] + g_BMagicKyrieWaveOffsets[member->pick.variant];
     member->param.timer          = 0;
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->timer     = 0;
@@ -209,7 +209,7 @@ MATCH static void BMagic_KyrieDrawOrb(void) {
 }
 
 /* func_801EF880 */
-MATCH static void BMagic_DispatchEffectModeAt11(void) {
+MATCH static void BMagic_KyrieSlotUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 11), mode, g_Self);
 }
 
@@ -309,7 +309,7 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
         GFX_ADD_LAYER_DRAW_MODE((u8)SELF(PartyMember)->unk_29, tpage);
         prim = GFX_CURSOR(SPRT);
         SetSprt(prim);
-        setWH(prim, D_801F0080[cell[0] & 0xF][0], D_801F0080[cell[0] & 0xF][1]);
+        setWH(prim, g_BMagicKyrieSpriteSizes[cell[0] & 0xF][0], g_BMagicKyrieSpriteSizes[cell[0] & 0xF][1]);
         setUV0(prim, cell[3], SELF(PartyMember)->unk_26 + cell[4]);
         prim->clut = clut;
         shade      = SELF(PartyMember)->unk_5D - 0x80;
@@ -333,4 +333,5 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
 /* D_801F0078 */
 static Callback s_BMagicKyrieMoteStepHandlers[2] = {BMagic_KyrieMoteStart, BMagic_KyrieMoteDrift};
 
-u8 D_801F0080[16][2] = {{8, 8}, {16, 8}, {24, 8}, {32, 8}, {8, 16}, {16, 16}, {24, 16}, {32, 16}, {8, 24}, {16, 24}, {24, 24}, {32, 24}, {8, 32}, {16, 32}, {24, 32}, {32, 32}};
+/* D_801F0080 */
+u8 g_BMagicKyrieSpriteSizes[16][2] = {{8, 8}, {16, 8}, {24, 8}, {32, 8}, {8, 16}, {16, 16}, {24, 16}, {32, 16}, {8, 24}, {16, 24}, {24, 24}, {32, 24}, {8, 32}, {16, 32}, {24, 32}, {32, 32}};

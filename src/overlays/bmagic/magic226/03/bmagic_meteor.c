@@ -250,7 +250,8 @@ Callback g_BMagicMeteorStrikeStepHandlers[5] = {BMagic_MeteorStrikeStart, BMagic
 /* D_801F0C58 */
 u8 g_BMagicMeteorStrikeFragmentTints[4] = {0x60, 0x40, 0x20, 0x10};
 
-u8 D_801F0C5C[4] = {0x20, 0x24, 0x28, 0x2C};
+/* D_801F0C5C */
+u8 g_BMagicMeteorWaveTimers[4] = {0x20, 0x24, 0x28, 0x2C};
 
 /* D_801F0C60 */
 static Callback s_BMagicMeteorStrikeSlotModeHandlers[2] = {BMagic_MeteorStrikeFragmentUpdate, BMagic_MeteorStrikeRingUpdate};

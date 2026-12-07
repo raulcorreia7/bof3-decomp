@@ -1,7 +1,8 @@
 /* Runs the effect step the task mode selects (the setup step, then the image's start handler). */
 /* func_801EEC04 (magic083), func_801EEC04 (magic087), func_801EEC04 (magic093), func_801EEC04 (magic158),
    func_801EEC04 (magic213) */
-MATCH void func_801EEC04(void) {
+/* func_801EEC04 */
+MATCH void Effect_RunSlotsWithSetup(void) {
     Callback     handlers[2] = {BMAGIC_EFFECT_SETUP_HANDLER, BMAGIC_EFFECT_START_HANDLER};
     PartyMember* saved_task;
     PartyMember* saved_battler;

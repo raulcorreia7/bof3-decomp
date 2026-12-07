@@ -2,8 +2,8 @@
 #include "magic043_03.h"
 
 static const StepHandlers5 s_BMagicWardOfLightStepHandlers;
-static Callback            D_801EFC8C[];
-static u16                 D_801EFC9C[];
+static Callback            s_BMagicWardOfLightMoteStepHandlers[];
+static u16                 s_BMagicWardOfLightAngles[];
 
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_WardOfLightMoteDraw(void);
@@ -21,7 +21,8 @@ MATCH static void BMagic_WardOfLightTask(void) {
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectMode);
 }
 
-MATCH static void func_801EED30(void) {
+/* func_801EED30 */
+MATCH static void BMagic_WardOfLightStart(void) {
     PartyMember* actor;
     PartyMember* work;
     u16*         src;
@@ -57,7 +58,8 @@ MATCH static void func_801EED30(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
 }
 
-MATCH static void func_801EEEF0(void) {
+/* func_801EEEF0 */
+MATCH static void BMagic_WardOfLightArmFade(void) {
     PartyMember* battler;
     u8           frames_left;
 
@@ -142,7 +144,7 @@ static void BMagic_WardOfLightMotePushMatrix(void);
 
 /* func_801EF3A4 */
 MATCH static void BMagic_WardOfLightMoteRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EFC8C, BMagic_WardOfLightMotePushMatrix, BMagic_WardOfLightMoteDraw);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicWardOfLightMoteStepHandlers, BMagic_WardOfLightMotePushMatrix, BMagic_WardOfLightMoteDraw);
 }
 
 /* func_801EF42C */
@@ -195,7 +197,8 @@ MATCH static void BMagic_WardOfLightMoteFly(void) {
     }
 }
 
-MATCH static void func_801EF64C(void) {
+/* func_801EF64C */
+MATCH static void BMagic_WardOfLightMoteFade(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
     SELF(PartyMember)->arg.count += 1;
@@ -214,7 +217,7 @@ MATCH static void BMagic_WardOfLightMotePushMatrix(void) {
     long    flags;
 
     PushMatrix();
-    setVector(&rot, 1024, D_801EFC9C[SELF(PartyMember)->facing], 0);
+    setVector(&rot, 1024, s_BMagicWardOfLightAngles[SELF(PartyMember)->facing], 0);
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
@@ -275,13 +278,16 @@ MATCH static void BMagic_WardOfLightMoteDraw(void) {
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* D_801EEC04 */
-static const StepHandlers5 s_BMagicWardOfLightStepHandlers = {{func_801EED30, func_801EEEF0, BMagic_WardOfLightBrighten, BMagic_WardOfLightFade, Effect_MarkDamagedOnZeroTick}};
+static const StepHandlers5 s_BMagicWardOfLightStepHandlers = {{BMagic_WardOfLightStart, BMagic_WardOfLightArmFade, BMagic_WardOfLightBrighten, BMagic_WardOfLightFade, Effect_MarkDamagedOnZeroTick}};
 
 /* D_801EFC88 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_WardOfLightMoteRun};
 
-static Callback D_801EFC8C[4] = {BMagic_WardOfLightMoteLaunch, BMagic_WardOfLightMoteGrow, BMagic_WardOfLightMoteFly, func_801EF64C};
+/* D_801EFC8C */
+static Callback s_BMagicWardOfLightMoteStepHandlers[4] = {BMagic_WardOfLightMoteLaunch, BMagic_WardOfLightMoteGrow, BMagic_WardOfLightMoteFly, BMagic_WardOfLightMoteFade};
 
-static u16 D_801EFC9C[4] = {0x0400, 0x0800, 0x0C00, 0x0000};
+/* D_801EFC9C */
+static u16 s_BMagicWardOfLightAngles[4] = {0x0400, 0x0800, 0x0C00, 0x0000};
 
-BattleEffect D_801EFCA4[64] = {0};
+/* D_801EFCA4 */
+BattleEffect g_BMagicWardOfLightEffects[64] = {0};

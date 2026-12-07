@@ -5,6 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepHandlers5 D_801EEC04;
+/* D_801EEC04 */
+extern StepHandlers5 g_BMagicOverlayModeHandlers;
 
 #endif

@@ -21,6 +21,11 @@ BMagic_TyphoonSpiralRun = { addr = 0x801EF354, type = "func", source = "dispatch
 BMagic_TyphoonSpiralStart = { addr = 0x801EF3DC, type = "func", source = "After its delay copies the effect battler's facing and position and starts the spiral in magic101 (Typhoon)." }
 BMagic_TyphoonSpiralGrow = { addr = 0x801EF4DC, type = "func", source = "Typhoon effect routine: spiral grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TyphoonSpiralHold = { addr = 0x801EF580, type = "func", source = "Typhoon effect routine: spiral hold. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_TyphoonSpiralSpin = { addr = 0x801EF690, type = "func", source = "Spins and widens the Typhoon spiral until its hold counter expires." }
+BMagic_TyphoonSpiralFade = { addr = 0x801EF700, type = "func", source = "Decelerates and fades out the Typhoon spiral until reset." }
 BMagic_TyphoonSpiralSetMatrix = { addr = 0x801EF78C, type = "func", source = "Pushes the spiral's rotation, mirrored by the active actor's facing, as the GTE matrix in magic101 (Typhoon)." }
 BMagic_TyphoonSpiralDraw = { addr = 0x801EF88C, type = "func", source = "Typhoon effect routine: spiral draw. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFCBC, source = "Handlers of magic101 (Typhoon), run by header.mode (byte 0x01)." }
+s_BMagicTyphoonRingSeeds = { addr = 0x801EFCC0, type = "u16", source = "Per-slot starting phase order for the 16 Typhoon wind rings." }
+s_BMagicTyphoonFacingPhases = { addr = 0x801EFCE0, type = "u16", source = "Facing-indexed initial rotation phases for Typhoon." }
+s_BMagicTyphoonSpiralStepHandlers = { addr = 0x801EFCE8, source = "Step handlers for the Typhoon wind spiral." }

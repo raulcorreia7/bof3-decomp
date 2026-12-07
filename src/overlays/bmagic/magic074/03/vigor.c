@@ -19,7 +19,7 @@ MATCH static void BMagic_VigorTask(void) {
             saved                 = g_BattleEffectBattler;
             D_801F20DC            = &BMAGIC_EFFECT_SLOTS[i];
             g_BattleEffectBattler = BMAGIC_EFFECT_SLOTS[i].battler;
-            BMagic_DispatchEffectModeAt1();
+            BMagic_VigorSlotUpdate();
             g_BattleEffectBattler = saved;
         }
     }

@@ -242,7 +242,7 @@ static void BMagic_TsunamiRingSetMatrix(void);
 static void BMagic_TsunamiRingDrawQuads(void);
 
 /* func_801EF834 */
-MATCH static void BMagic_DispatchEffectStepAt7(void) {
+MATCH static void BMagic_TsunamiRingsUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), step, g_Self);
 }
 
@@ -382,6 +382,6 @@ MATCH static void BMagic_TsunamiRingSetMatrix(void) {
 }
 
 /* D_801F0064 */
-Callback        g_BMagicEffectModeHandlers[2]      = {BMagic_TsunamiWaveUpdate, BMagic_DispatchEffectStepAt7};
+Callback        g_BMagicEffectModeHandlers[2]      = {BMagic_TsunamiWaveUpdate, BMagic_TsunamiRingsUpdate};
 /* D_801F006C */
 static Callback s_BMagicTsunamiWaveStepHandlers[5] = {BMagic_TsunamiWaveStart, BMagic_TsunamiWaveRise, BMagic_TsunamiWaveGrow, BMagic_TsunamiWaveShrink, BMagic_TsunamiWaveEnd};

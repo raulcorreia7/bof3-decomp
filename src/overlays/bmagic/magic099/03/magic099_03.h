@@ -17,7 +17,8 @@
 extern s32           D_1F800004;
 extern s32           D_1F800008;
 extern s32           D_1F80000C;
-extern StepHandlers5 D_801EEC04;
+/* D_801EEC04 */
+extern StepHandlers5 g_BMagicOverlayModeHandlers;
 
 /* Advance the effect timer: one step of the counter, reloading the work cell on every store. */
 static inline void BMagic_EffectTimerStep(void) {

@@ -2,7 +2,7 @@
 #include "magic110_03.h"
 
 static Callback s_BMagicRagnarokSpriteChildStepHandlers[];
-static Callback D_801F049C[];
+static Callback s_BMagicRagnarokSparkStepHandlers[];
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
@@ -240,8 +240,9 @@ MATCH static void BMagic_RagnarokSpriteLeave(void) {
     }
 }
 
-MATCH static void func_801EF7B4(void) {
-    SYS_DISPATCH_BYTE(D_801F048C, SELF(PartyMember)->header.step);
+/* func_801EF7B4 */
+MATCH static void BMagic_RagnarokRingUpdate(void) {
+    SYS_DISPATCH_BYTE(g_BMagicRagnarokRingStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         BMagic_RagnarokDrawDisc();
@@ -325,7 +326,7 @@ MATCH void BMagic_DrawDarkRing(void) {
 /* BMagic_RagnarokSparkRun */
 /* func_801EFFB8 */
 MATCH static void BMagic_RagnarokSparkRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801F049C, func_801F0138, BMagic_RagnarokDrawSpark);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicRagnarokSparkStepHandlers, func_801F0138, BMagic_RagnarokDrawSpark);
 }
 
 /* func_801F0040 */
@@ -335,15 +336,16 @@ MATCH static void BMagic_RagnarokSparkInit(void) {
 
     work                     = SELF(PartyMember);
     channel                  = &g_AreaScrollTargetX;
-    work->pos.x.fixed        = channel[0] + D_801F04A4[work->param.timer].x;
-    work->pos.y.fixed        = channel[1] + D_801F04A4[work->param.timer].y;
+    work->pos.x.fixed        = channel[0] + g_BMagicRagnarokSparkOffsets[work->param.timer].x;
+    work->pos.y.fixed        = channel[1] + g_BMagicRagnarokSparkOffsets[work->param.timer].y;
     work->pos.z.fixed        = g_BattleEffectBattler->pos.z.fixed;
     work->arg.count          = 0x60;
     SELF(PartyMember)->timer = 0x40;
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801F00D8(void) {
+/* func_801F00D8 */
+MATCH static void BMagic_RagnarokSparkFade(void) {
     PartyMember* work;
 
     work            = SELF(PartyMember);
@@ -390,11 +392,14 @@ MATCH static void BMagic_RagnarokDrawSpark(void) {
 }
 
 /* D_801F046C */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_RagnarokSpriteChild, func_801EF7B4, BMagic_RagnarokSparkRun};
+Callback g_BMagicEffectModeHandlers[3] = {BMagic_RagnarokSpriteChild, BMagic_RagnarokRingUpdate, BMagic_RagnarokSparkRun};
 
 /* D_801F0478 */
 static Callback s_BMagicRagnarokSpriteChildStepHandlers[5] = {Effect_CountDownTimerStep, BMagic_RagnarokSpriteInit, BMagic_RagnarokSpriteRise, BMagic_RagnarokSpriteClimb, BMagic_RagnarokSpriteLeave};
-Callback        D_801F048C[4]                              = {BMagic_RagnarokRingInit, BMagic_RagnarokRingGrow, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
-static Callback D_801F049C[2]                              = {BMagic_RagnarokSparkInit, func_801F00D8};
+/* D_801F048C */
+Callback        g_BMagicRagnarokRingStepHandlers[4]                              = {BMagic_RagnarokRingInit, BMagic_RagnarokRingGrow, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
+/* D_801F049C */
+static Callback s_BMagicRagnarokSparkStepHandlers[2]                              = {BMagic_RagnarokSparkInit, BMagic_RagnarokSparkFade};
 
-Offset2 D_801F04A4[6] = {{131072, 0}, {-262144, 0}, {-65536, 196608}, {-163840, -327680}, {131072, 131072}, {131072, -196608}};
+/* D_801F04A4 */
+Offset2 g_BMagicRagnarokSparkOffsets[6] = {{131072, 0}, {-262144, 0}, {-65536, 196608}, {-163840, -327680}, {131072, 131072}, {131072, -196608}};

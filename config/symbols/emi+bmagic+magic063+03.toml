@@ -8,15 +8,23 @@ g_BattleEnemies = { addr = 0x801EB2E8, alias = true, source = "The enemy battler
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicSuddenDeathStepHandlers = { addr = 0x801EEC04, type = "StepHandlers5", source = "Per-target step handlers for Sudden Death." }
 BMagic_SuddenDeathTask = { addr = 0x801EEC18, type = "func", source = "SuddenDeath effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SuddenDeathSpawn = { addr = 0x801EECF8, type = "func", source = "SuddenDeath effect routine: spawn. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartOnZeroTick = { addr = 0x801EEEE4, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic063 (SuddenDeath)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEF30, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic063." }
+BMagic_SuddenDeathTargetRun = { addr = 0x801EEF74, type = "func", source = "Dispatches the per-target Sudden Death step handler." }
+BMagic_SuddenDeathTargetStart = { addr = 0x801EEFE4, type = "func", source = "Places the Sudden Death target effect above the battler and spawns its first mote." }
+BMagic_SuddenDeathTargetWait = { addr = 0x801EF110, type = "func", source = "Counts down before releasing the Sudden Death target or triggering the burst." }
+BMagic_SuddenDeathTargetEnd = { addr = 0x801EF190, type = "func", source = "Resets the Sudden Death target effect once all its motes finish." }
+BMagic_SuddenDeathBurstSpawn = { addr = 0x801EF1C8, type = "func", source = "Spawns 92 orbiting burst motes around the Sudden Death target and plays sounds." }
 Effect_EndOnZeroTick = { addr = 0x801EF2E4, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the targets of the side mask in byte 0x04, lowers the active battler's ticker and clears the effect in magic063 (SuddenDeath)." }
-BMagic_DispatchEffectModeAt1 = { addr = 0x801EF340, type = "func", source = "Runs the handler that byte 0x01 of g_BMagicOrbit selects from g_BMagicEffectModeHandlers, starting at entry 1." }
+BMagic_SuddenDeathSlotUpdate = { addr = 0x801EF340, type = "func", source = "Runs the handler that byte 0x01 of g_BMagicOrbit selects from g_BMagicEffectModeHandlers, starting at entry 1." }
+BMagic_SuddenDeathBurstUpdate = { addr = 0x801EF384, type = "func", source = "Dispatches Sudden Death burst steps and draws the orbiting mote." }
 Effect_StartOrbit = { addr = 0x801EF40C, type = "func", source = "Starts the next cycle of the orbiting effect of magic063: picks its angle, radius and random timers." }
 BMagic_SuddenDeathBurstClose = { addr = 0x801EF5CC, type = "func", source = "SuddenDeath effect routine: burst close. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StepOrbit = { addr = 0x801EF704, type = "func", source = "Turns the orbiting effect of magic063 one step around its battler and ages its timers." }
+BMagic_SuddenDeathBurstEnd = { addr = 0x801EF880, type = "func", source = "Steps the Sudden Death orbit burst and clears its slot when finished." }
 Effect_SetOrbitModelMatrix = { addr = 0x801EF994, type = "func", source = "Sets the model matrix from the orbit effect's angle and position." }
 BMagic_SuddenDeathMoteDraw = { addr = 0x801EFA5C, type = "func", source = "SuddenDeath effect routine: mote draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SuddenDeathOrbitUpdate = { addr = 0x801EFD7C, type = "func", source = "SuddenDeath effect routine: orbit run. Role read from the body, with the port's routine at the same address as evidence." }
@@ -26,6 +34,14 @@ BMagic_SuddenDeathOrbitCircle = { addr = 0x801EFFE8, type = "func", source = "Su
 BMagic_SuddenDeathOrbitSpin = { addr = 0x801F00F0, type = "func", source = "SuddenDeath effect routine: orbit spin. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SuddenDeathOrbitFade = { addr = 0x801F0220, type = "func", source = "SuddenDeath effect routine: orbit fade. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SuddenDeathMoteAlloc = { addr = 0x801F0354, type = "func", source = "SuddenDeath effect routine: mote alloc. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_SuddenDeathOrbitClear = { addr = 0x801F03B0, type = "func", source = "Clears the active Sudden Death orbit slot header and scratch bytes." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0400, source = "Handlers of magic063 (SuddenDeath), run by header.mode (byte 0x01)." }
+g_BMagicSuddenDeathBurstStepHandlers = { addr = 0x801F040C, type = "Callback", source = "Step handlers for Sudden Death burst motes." }
+g_BMagicSuddenDeathWedgeInner = { addr = 0x801F041C, type = "s16", source = "Inner radii for the four Sudden Death sparkle wedges." }
+g_BMagicSuddenDeathWedgeOuter = { addr = 0x801F0424, type = "s16", source = "Outer radii for the four Sudden Death sparkle wedges." }
+g_BMagicSuddenDeathWedgeStartAngles = { addr = 0x801F042C, type = "s16", source = "Start angles for the four Sudden Death sparkle wedges." }
+g_BMagicSuddenDeathWedgeEndAngles = { addr = 0x801F0434, type = "s16", source = "End angles for the four Sudden Death sparkle wedges." }
+g_BMagicSuddenDeathWedgePhases = { addr = 0x801F043C, type = "u8", source = "Phase offsets for the four Sudden Death sparkle wedges." }
 s_BMagicSuddenDeathOrbitStepHandlers = { addr = 0x801F0440, source = "table BMagic_SuddenDeathOrbitUpdate dispatches by its mode, step or sub-step index" }
+g_BMagicSuddenDeathOrbits = { addr = 0x801F0454, type = "u8", source = "Orbit slot buffer allocated by Sudden Death." }
 g_BMagicOrbit = { addr = 0x801F1054, type = "BMagicOrbit*", source = "Work record of the orbiting sub-effect of magic063 whose handlers run by header.step (byte 0x02)." }

@@ -9,7 +9,7 @@ extern Pos2 D_801EFC74[][2];
 extern Pos2 D_801EFCCC[][2];
 extern u8   D_801EFD24[];
 
-void Effect_CountUpAndStepAt32(void);
+void Effect_HoldWaveStep(void);
 void Effect_CountUpTimersAndStep(void);
 
 u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);

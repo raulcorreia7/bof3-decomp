@@ -20,7 +20,8 @@ BMagic_DivineBreathBeamDrawWall = { addr = 0x801EF508, type = "func", source = "
 BMagic_DivineBreathBeamWallRun = { addr = 0x801EF808, type = "func", source = "dispatches the step table then draws with BMagic_DivineBreathBeamDrawWall" }
 BMagic_DivineBreathBurstWait = { addr = 0x801EF890, type = "func", source = "DivineBreath effect routine: burst wait. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DivineBreathBurstShrink = { addr = 0x801EF960, type = "func", source = "DivineBreath effect routine: burst shrink. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_DispatchEffectModeAt8 = { addr = 0x801EFB48, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 8." }
+BMagic_DivineBreathBurstFade = { addr = 0x801EFAB0, type = "func", source = "Lowers Divine Breath burst intensity and fades out on alternate frames." }
+BMagic_DivineBreathSlotUpdate = { addr = 0x801EFB48, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 8." }
 BMagic_DivineBreathMoteUpdate = { addr = 0x801EFB8C, type = "func", source = "DivineBreath effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DivineBreathMoteLaunch = { addr = 0x801EFCE4, type = "func", source = "DivineBreath effect routine: mote launch. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DivineBreathMoteOrbit = { addr = 0x801EFE8C, type = "func", source = "Orbits the mote around its battler with a shrinking radius and releases the battler at the end in magic125 (Divine Breath)." }
@@ -29,3 +30,5 @@ BMagic_DivineBreathMoteDrawRing = { addr = 0x801F020C, type = "func", source = "
 BMagic_AllocEffect = { addr = 0x801F0524, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic125 (DivineBreath)." }
 Actor_Clear = { addr = 0x801F0588, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeHandlers = { addr = 0x801F05D8, source = "Handlers of magic125 (DivineBreath), run by header.mode (byte 0x01)." }
+s_BMagicDivineBreathBeamStepHandlers = { addr = 0x801F05EC, source = "Step handlers for the Divine Breath light wall." }
+g_BMagicDivineBreathEffects = { addr = 0x801F0604, type = "BattleEffect", source = "Effect slots allocated by Divine Breath." }

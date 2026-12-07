@@ -19,6 +19,7 @@ extern BattleEffect D_801EFE14[];
 /* D_801EEC04 */
 extern StepHandlers3 g_BMagicBonebreakStepHandlers;
 
-extern const StepHandlers6 D_801EEC10;
+/* D_801EEC10 */
+extern const StepHandlers6 g_BMagicBonebreakHitStepHandlers;
 
 #endif

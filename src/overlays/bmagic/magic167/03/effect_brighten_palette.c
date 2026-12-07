@@ -131,7 +131,7 @@ MATCH static void BMagic_LastResortRingDrawBand(void) {
 
 /* func_801EF9B8 */
 MATCH static void BMagic_LastResortBeamUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F08C4, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicLastResortBeamStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         if (SELF(PartyMember)->header.step < 3) {
@@ -180,7 +180,8 @@ MATCH static void BMagic_LastResortBeamShrink(void) {
     }
 }
 
-MATCH static void func_801EFBE4(void) {
+/* func_801EFBE4 */
+MATCH static void BMagic_LastResortBeamEnd(void) {
     PartyMember* work;
     u8           next;
 
@@ -419,4 +420,5 @@ Callback g_BMagicEffectModeHandlers[2] = {BMagic_LastResortRingUpdate, BMagic_La
 
 /* D_801F08B8 */
 static Callback s_BMagicLastResortRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
-Callback        D_801F08C4[4]                         = {BMagic_LastResortBeamWait, BMagic_LastResortBeamRise, BMagic_LastResortBeamShrink, func_801EFBE4};
+/* D_801F08C4 */
+Callback        g_BMagicLastResortBeamStepHandlers[4]                         = {BMagic_LastResortBeamWait, BMagic_LastResortBeamRise, BMagic_LastResortBeamShrink, BMagic_LastResortBeamEnd};

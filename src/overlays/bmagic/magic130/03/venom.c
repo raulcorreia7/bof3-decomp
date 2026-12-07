@@ -117,7 +117,8 @@ MATCH static void BMagic_VenomSpriteShadeUp(void) {
 static void BMagic_VenomRingDrawFan(void);
 static void BMagic_VenomRingDrawBand(void);
 
-MATCH void func_801EF1E0(void) {
+/* func_801EF1E0 */
+MATCH void BMagic_VenomSpriteFade(void) {
     SELF(PartyMember)->unk_5D -= 8;
     SELF(PartyMember)->unk_5E -= 8;
     SELF(PartyMember)->unk_5F -= 8;
@@ -144,7 +145,7 @@ MATCH static void BMagic_VenomRingStart(void) {
 
     task                     = SELF(PartyMember);
     task->screen_x.value     = task->param.timer * 26 + 0x98;
-    value                    = D_801EFA6C[task->param.timer];
+    value                    = g_BMagicVenomSpriteWidths[task->param.timer];
     task->vars[2]            = 0x20;
     task->arg.count          = 0x3C;
     task->screen_y.value     = value + 0x50;
@@ -227,8 +228,9 @@ MATCH static void BMagic_VenomRingDrawBand(void) {
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_VenomSpriteUpdate, BMagic_VenomRingUpdate};
 
 /* D_801EFA4C */
-static Callback s_BMagicVenomSpriteStepHandlers[4] = {BMagic_VenomSpriteStart, BMagic_VenomSpriteShadeUp, Effect_CountDownTimerStep, func_801EF1E0};
+static Callback s_BMagicVenomSpriteStepHandlers[4] = {BMagic_VenomSpriteStart, BMagic_VenomSpriteShadeUp, Effect_CountDownTimerStep, BMagic_VenomSpriteFade};
 /* D_801EFA5C */
 static Callback s_BMagicVenomRingStepHandlers[4]   = {BMagic_VenomRingStart, BMagic_VenomRingGrow, Effect_CountDownTimerStep_801EF42C, Effect_CountDownAndEnd};
 
-u16 D_801EFA6C[6] = {100, 108, 116, 116, 108, 100};
+/* D_801EFA6C */
+u16 g_BMagicVenomSpriteWidths[6] = {100, 108, 116, 116, 108, 100};

@@ -4,12 +4,15 @@
 static const StepHandlers4 s_BMagicSnapStepHandlers;
 static Callback            s_BMagicSnapWaveStepHandlers[];
 
-static void BMagic_DispatchEffectModeAt7(void);
-static void func_801EF4F0(void);
+static void BMagic_SnapSlotUpdate(void);
+/* func_801EF4F0 */
+static void BMagic_SnapUpperMatrix(void);
 static void BMagic_SnapWaveDrawRingA(void);
-static void func_801EF648(void);
+/* func_801EF648 */
+static void BMagic_SnapLowerMatrix(void);
 static void BMagic_SnapWaveDrawRingB(void);
-static void func_801F00A8(void);
+/* func_801F00A8 */
+static void BMagic_SnapSparkMatrix(void);
 static void BMagic_SnapSparkDraw(void);
 
 /* func_801EEC14 */
@@ -21,7 +24,7 @@ MATCH static void BMagic_SnapTask(void) {
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectModeAt7);
+    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_SnapSlotUpdate);
 }
 
 /* func_801EED28 */
@@ -83,10 +86,10 @@ MATCH static void BMagic_SnapBuff(void) {
 MATCH static void BMagic_SnapWaveUpdate(void) {
     SYS_DISPATCH_BYTE(s_BMagicSnapWaveStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
-        func_801EF4F0();
+        BMagic_SnapUpperMatrix();
         BMagic_SnapWaveDrawRingA();
         PopMatrix();
-        func_801EF648();
+        BMagic_SnapLowerMatrix();
         BMagic_SnapWaveDrawRingB();
         PopMatrix();
     }
@@ -171,7 +174,8 @@ MATCH static void BMagic_SnapWaveSwing(void) {
     }
 }
 
-MATCH static void func_801EF484(void) {
+/* func_801EF484 */
+MATCH static void BMagic_SnapWaveEnd(void) {
     PartyMember* work;
     PartyMember* active;
 
@@ -186,7 +190,8 @@ MATCH static void func_801EF484(void) {
     }
 }
 
-MATCH static void func_801EF4F0(void) {
+/* func_801EF4F0 */
+MATCH static void BMagic_SnapUpperMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -217,7 +222,8 @@ MATCH static void func_801EF4F0(void) {
     Camera_SetModelMatrix(&rot, &matrix);
 }
 
-MATCH static void func_801EF648(void) {
+/* func_801EF648 */
+MATCH static void BMagic_SnapLowerMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -269,14 +275,15 @@ MATCH static void BMagic_SnapWaveDrawRingB(void) {
 }
 
 /* func_801EFDB4 */
-MATCH static void BMagic_DispatchEffectModeAt7(void) {
+MATCH static void BMagic_SnapSlotUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), mode, g_Self);
 }
 
-MATCH static void func_801EFDF8(void) {
-    SYS_DISPATCH_BYTE(D_801F03DC, SELF(PartyMember)->header.step);
+/* func_801EFDF8 */
+MATCH static void BMagic_SnapSparkUpdate(void) {
+    SYS_DISPATCH_BYTE(g_BMagicSnapSparkStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->arg.count != 0) {
-        func_801F00A8();
+        BMagic_SnapSparkMatrix();
         BMagic_SnapSparkDraw();
         PopMatrix();
     }
@@ -306,7 +313,8 @@ MATCH void BMagic_SnapSparkLaunch(void) {
     }
 }
 
-MATCH void func_801EFF88(void) {
+/* func_801EFF88 */
+MATCH void BMagic_SnapSparkFly(void) {
     s32* angle_cell;
 
     angle_cell  = &g_ScratchPad.cells.words[1];
@@ -325,7 +333,8 @@ MATCH void func_801EFF88(void) {
     }
 }
 
-MATCH static void func_801F00A8(void) {
+/* func_801F00A8 */
+MATCH static void BMagic_SnapSparkMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -366,6 +375,7 @@ static const StepHandlers4 s_BMagicSnapStepHandlers = {{BMagic_SnapStart, Effect
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_SnapWaveUpdate};
 
 /* D_801F03C0 */
-static Callback s_BMagicSnapWaveStepHandlers[5] = {BMagic_SnapWaveStart, Effect_CountUpWorkByteAndStep, BMagic_SnapWaveBurst, BMagic_SnapWaveSwing, func_801EF484};
+static Callback s_BMagicSnapWaveStepHandlers[5] = {BMagic_SnapWaveStart, Effect_CountUpWorkByteAndStep, BMagic_SnapWaveBurst, BMagic_SnapWaveSwing, BMagic_SnapWaveEnd};
 
-u8 D_801F03D4[8] = {16, 8, 0, 24, 248, 253, 30, 128};
+/* D_801F03D4 */
+u8 g_BMagicSnapWaveAngles[8] = {16, 8, 0, 24, 248, 253, 30, 128};

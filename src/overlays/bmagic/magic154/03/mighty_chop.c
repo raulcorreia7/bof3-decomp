@@ -156,7 +156,8 @@ MATCH static void BMagic_MightyChopBladeShrink(void) {
     }
 }
 
-MATCH static void func_801EF454(void) {
+/* func_801EF454 */
+MATCH static void BMagic_MightyChopBladeFade(void) {
     SELF(PartyMember)->scale.y -= 0x1000;
     if ((s8)SELF(PartyMember)->unk_5F == -0x80) {
         g_BattleEffectBattler->param.timer -= 1;
@@ -214,4 +215,4 @@ static const StepHandlers4 s_BMagicMightyChopCopyStepHandlers = {{Effect_SetDura
 
 /* D_801EF6CC */
 Callback g_BMagicEffectModeHandlers[6] = {BMagic_MightyChopBladeUpdate, BMagic_MightyChopCopyUpdate,  BMagic_MightyChopBladeStart,
-                                          BMagic_MightyChopBladeGrow,   BMagic_MightyChopBladeShrink, func_801EF454};
+                                          BMagic_MightyChopBladeGrow,   BMagic_MightyChopBladeShrink, BMagic_MightyChopBladeFade};

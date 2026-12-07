@@ -4,7 +4,7 @@
 static void BMagic_RottenBreathMoteUpdate(void);
 
 static const StepHandlers4 s_BMagicRottenBreathStepHandlers;
-static const StepHandlers3 D_801EEC14;
+static const StepHandlers3 s_BMagicRottenBreathCloudStepHandlers;
 static const StepHandlers4 s_BMagicRottenBreathMoteStepHandlers;
 
 /* func_801EEC30 */
@@ -108,7 +108,7 @@ MATCH static void BMagic_RottenBreathEnd(void) {
 MATCH static void BMagic_RottenBreathCloudUpdate(void) {
     StepHandlers3 handlers;
 
-    handlers = D_801EEC14;
+    handlers = s_BMagicRottenBreathCloudStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 
@@ -278,7 +278,8 @@ MATCH static void BMagic_RottenBreathMoteDraw(void) {
 
 /* D_801EEC04 */
 static const StepHandlers4 s_BMagicRottenBreathStepHandlers = {{BMagic_RottenBreathStart, BMagic_RottenBreathWaitScript, BMagic_RottenBreathCloudSpawn, BMagic_RottenBreathEnd}};
-static const StepHandlers3 D_801EEC14                       = {{BMagic_RottenBreathCloudStart, BMagic_RottenBreathCloudSpawnMotes, Effect_TickOnZeroTick}};
+/* D_801EEC14 */
+static const StepHandlers3 s_BMagicRottenBreathCloudStepHandlers                       = {{BMagic_RottenBreathCloudStart, BMagic_RottenBreathCloudSpawnMotes, Effect_TickOnZeroTick}};
 
 /* D_801EEC20 */
 static const StepHandlers4 s_BMagicRottenBreathMoteStepHandlers = {{BMagic_RottenBreathMoteStart, BMagic_RottenBreathMoteSwirl, BMagic_RottenBreathMoteFly, BMagic_RottenBreathMoteEnd}};
@@ -286,4 +287,5 @@ static const StepHandlers4 s_BMagicRottenBreathMoteStepHandlers = {{BMagic_Rotte
 /* D_801EFA84 */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_RottenBreathCloudUpdate, BMagic_RottenBreathAimRun};
 
-BattleEffect D_801EFA8C[48] = {0};
+/* D_801EFA8C */
+BattleEffect g_BMagicRottenBreathEffects[48] = {0};

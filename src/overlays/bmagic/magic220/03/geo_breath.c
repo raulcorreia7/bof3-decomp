@@ -3,7 +3,7 @@
 
 static Callback s_BMagicGeoBreathChildStepHandlers[];
 static Callback s_BMagicGeoBreathRecordModeHandlers[];
-static Callback D_801F0704[];
+static Callback s_BMagicGeoBreathSpiralStepHandlers[];
 
 static void BMagic_GeoBreathRecordTask(void);
 
@@ -276,7 +276,7 @@ MATCH static void BMagic_GeoBreathRecordTask(void) {
 /* BMagic_GeoBreathRecordRun */
 /* func_801EFFA4 */
 MATCH static void BMagic_GeoBreathRecordRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW(D_801F0704, BMagic_GeoBreathRecordDraw);
+    BMAGIC_DISPATCH_AND_DRAW(s_BMagicGeoBreathSpiralStepHandlers, BMagic_GeoBreathRecordDraw);
 }
 
 /* func_801F002C */
@@ -381,6 +381,8 @@ static Callback s_BMagicGeoBreathChildStepHandlers[8] = {BMagic_GeoBreathChildSt
 /* D_801F0700 */
 static Callback s_BMagicGeoBreathRecordModeHandlers[1] = {BMagic_GeoBreathRecordRun};
 
-static Callback D_801F0704[3] = {BMagic_GeoBreathRecordStart, BMagic_GeoBreathRecordSpiralFast, BMagic_GeoBreathRecordSpiralSlow};
+/* D_801F0704 */
+static Callback s_BMagicGeoBreathSpiralStepHandlers[3] = {BMagic_GeoBreathRecordStart, BMagic_GeoBreathRecordSpiralFast, BMagic_GeoBreathRecordSpiralSlow};
 
-BattleEffect D_801F0710[64] = {0};
+/* D_801F0710 */
+BattleEffect g_BMagicGeoBreathEffects[64] = {0};

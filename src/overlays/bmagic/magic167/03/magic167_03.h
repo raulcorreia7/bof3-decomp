@@ -12,6 +12,9 @@ extern s32 D_1F800008;
 
 /* The spark trail angle word; the trail reads its radius and depth words before it. */
 extern s32           D_1F80000C;
-extern StepHandlers6 D_801EEC04;
+/* D_801EEC04 */
+extern StepHandlers6 g_BMagicOverlayModeHandlers;
+
+extern Callback g_BMagicLastResortBeamStepHandlers[];
 
 #endif

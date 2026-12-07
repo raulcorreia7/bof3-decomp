@@ -14,7 +14,7 @@ extern Callback g_BMagicMeteorStrikeStepHandlers[];
 /* The per-row bytes the meteor copies into each effect slot it spawns. */
 /* D_801F0C58 */
 extern u8 g_BMagicMeteorStrikeFragmentTints[];
-extern u8 D_801F0C5C[];
+extern u8 g_BMagicMeteorWaveTimers[];
 
 /* The four rise speeds (z velocity) the meteor's arc picks by param.timer & 3. */
 
@@ -25,11 +25,13 @@ typedef enum BMagicMeteorStrikeSlotMode {
 } BMagicMeteorStrikeSlotMode;
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801F0C90[];
-#define BMAGIC_EFFECT_SLOTS     D_801F0C90
+/* D_801F0C90 */
+extern BattleEffect g_BMagicMeteorEffects[];
+#define BMAGIC_EFFECT_SLOTS     g_BMagicMeteorEffects
 #define BMAGIC_EFFECT_COUNT     BATTLE_EFFECT_COUNT
 #define BMAGIC_EFFECT_SLOT_STEP BMagic_MeteorStrikeSlotUpdate
-extern StepHandlers3 D_801EEC04;
+/* D_801EEC04 */
+extern StepHandlers3 g_BMagicOverlayModeHandlers;
 
 void BMagic_MeteorStrikeEnd(void);
 void BMagic_MeteorStrikeFall(void);

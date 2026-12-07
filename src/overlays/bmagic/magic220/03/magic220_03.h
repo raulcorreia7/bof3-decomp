@@ -8,8 +8,8 @@
 extern s16 D_1F800004;
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801F0710[];
-#define BMAGIC_EFFECT_SLOTS     D_801F0710
+extern BattleEffect g_BMagicGeoBreathEffects[];
+#define BMAGIC_EFFECT_SLOTS     g_BMagicGeoBreathEffects
 #define BMAGIC_EFFECT_COUNT     64
 #define BMAGIC_EFFECT_SLOT_STEP BMagic_GeoBreathRecordTask
 
@@ -35,7 +35,8 @@ extern BattleEffect D_801F0710[];
             }                                                                                             \
         }                                                                                                 \
     }
-extern StepHandlers3 D_801EEC04;
+/* D_801EEC04 */
+extern StepHandlers3 g_BMagicOverlayModeHandlers;
 
 void Effect_StepWhileTickUnderThree(void);
 

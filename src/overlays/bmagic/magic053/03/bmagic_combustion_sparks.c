@@ -3,7 +3,8 @@
 
 #include "overlays/bmagic/shared/BMagic_CombustionSparkPlace.inc.c"
 
-MATCH void func_801EFF24(void) {
+/* func_801EFF24 */
+MATCH void BMagic_LavaburstSparkExpand(void) {
     PartyMember* task;
     s16*         angle_cell;
     s32          direction;
@@ -23,7 +24,8 @@ MATCH void func_801EFF24(void) {
     }
 }
 
-MATCH void func_801F0018(void) {
+/* func_801F0018 */
+MATCH void BMagic_LavaburstSparkFade(void) {
     s16* angle_cell;
     s32  phase;
     u8   count;

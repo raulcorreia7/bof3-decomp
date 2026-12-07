@@ -17,10 +17,10 @@ static inline BattleWorkImage* BMagic_MemberImage(PartyMember* member) {
 /* The five step handlers of BMagic_WeretigerBurstUpdate, copied to the stack and run by header.step. */
 
 /* The screen offset of the ring centre from a battler, by facing. */
-extern s8 D_801F138C[][2];
+extern s8 g_BMagicWeretigerCenterOffsets[][2];
 
 /* One sprite cell's texture coordinates: u and v of the cell in the effect's texture page. */
-extern Vec2U16 D_801F13A4[];
+extern Vec2U16 g_BMagicWeretigerSpriteUVs[];
 
 /* The record D_801F28B4 points at: a ring of line segments that spreads from its centre. */
 typedef struct Magic064Ring {
@@ -52,8 +52,8 @@ extern u16 D_80149336;
 /* D_8014933D */
 extern u8  g_AreaCellPacketCount;
 
-extern Magic064Ring  D_801F13B4[MAGIC064_RING_COUNT];
-extern Magic064Ring* D_801F28B4;
+extern Magic064Ring  g_BMagicWeretigerRings[MAGIC064_RING_COUNT];
+extern Magic064Ring* g_BMagicWeretigerActiveRing;
 
 void BMagic_WeretigerDimDown(void);
 void BMagic_WeretigerDimUp(void);

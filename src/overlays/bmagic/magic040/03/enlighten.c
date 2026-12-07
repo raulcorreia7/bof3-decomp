@@ -1,7 +1,7 @@
 /* magic040: one source file; the bytes show no boundary inside this image. */
 #include "magic040_03.h"
 
-static const StepHandlers4 D_801EEC10;
+static const StepHandlers4 s_BMagicEnlightenRayStepHandlers;
 
 static void BMagic_EnlightenRaysDrawDisc(void);
 static void BMagic_EnlightenRingStart(void);
@@ -87,7 +87,7 @@ static void BMagic_DrawShrinkingRing(void);
 
 /* func_801EEF8C */
 MATCH static void BMagic_EnlightenRaysUpdate(void) {
-    StepHandlers4 handlers = D_801EEC10;
+    StepHandlers4 handlers = s_BMagicEnlightenRayStepHandlers;
     u8            next_09;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -238,7 +238,8 @@ MATCH static void BMagic_DrawShrinkingRing(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-static const StepHandlers4 D_801EEC10 = {{BMagic_EnlightenRaysPlace, Effect_CountUpTimersAndStep, Effect_CountUpAndStepAt32, Effect_CountDownTimer}};
+/* D_801EEC10 */
+static const StepHandlers4 s_BMagicEnlightenRayStepHandlers = {{BMagic_EnlightenRaysPlace, Effect_CountUpTimersAndStep, Effect_HoldWaveStep, Effect_CountDownTimer}};
 
 /* D_801EFC6C */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_EnlightenRaysUpdate, BMagic_EnlightenRingUpdate};

@@ -10,7 +10,7 @@ extern const StepHandlers6 g_BMagicVigorRunStepHandlers;
 extern BMagicEffect*       D_801F20DC;
 
 /* func_801EF710 */
-void BMagic_DispatchEffectModeAt1(void);
+void BMagic_VigorSlotUpdate(void);
 /* func_801F0440 */
 void BMagic_VigorEffectClear(void);
 

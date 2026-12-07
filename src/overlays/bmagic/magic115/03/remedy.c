@@ -47,7 +47,8 @@ MATCH static void BMagic_RemedyTintUp(void) {
     }
 }
 
-MATCH static void func_801EEEB0(void) {
+/* func_801EEEB0 */
+MATCH static void BMagic_RemedyFadeOut(void) {
     if (g_FrameCount & 1) {
         g_PaletteFades[SELF(PartyMember)->timer].offset.r -= 1;
         g_PaletteFades[SELF(PartyMember)->timer].offset.g -= 1;
@@ -204,7 +205,8 @@ MATCH static void BMagic_RemedyMoteTick(void) {
     }
 }
 
-MATCH static void func_801EF7F4(void) {
+/* func_801EF7F4 */
+MATCH static void BMagic_RemedyMoteDim(void) {
     s32 value = -0x80;
     SELF(PartyMember)->unk_5D -= 4;
     SELF(PartyMember)->unk_5E -= 4;
@@ -225,4 +227,4 @@ Callback g_BMagicEffectModeHandlers[1] = {BMagic_RemedyOrbitUpdate};
 /* D_801EF8C0 */
 static Callback s_BMagicRemedyOrbitHandlers[4] = {BMagic_RemedyMoteUpdate, BMagic_RemedyOrbitStart, BMagic_RemedyOrbit, BMagic_RemedyOrbitFade};
 /* D_801EF8D0 */
-static Callback s_BMagicRemedyMoteHandlers[5]  = {Effect_TickDownAndClear, BMagic_RemedyMoteStart, BMagic_RemedyMoteTick, func_801EF7F4, Effect_TickDownAndClear_801EF888};
+static Callback s_BMagicRemedyMoteHandlers[5]  = {Effect_TickDownAndClear, BMagic_RemedyMoteStart, BMagic_RemedyMoteTick, BMagic_RemedyMoteDim, Effect_TickDownAndClear_801EF888};

@@ -14,25 +14,34 @@
 
 /* D_800B6BF0 */
 extern u8            g_BattleStatChangeStats[];
-extern StepHandlers4 D_801EEC04;
+/* D_801EEC04 */
+extern StepHandlers4 g_BMagicSkillStrikeGrowModeHandlers;
 
-extern const StepHandlers3 D_801EEC14;
-extern StepHandlers4       D_801EEC20;
-extern StepHandlers4       D_801EEC30;
+/* D_801EEC14 */
+extern const StepHandlers3 g_BMagicSkillStrikeGlowModeHandlers;
+/* D_801EEC20 */
+extern StepHandlers4       g_BMagicSkillStrikeDashModeHandlers;
+/* D_801EEC30 */
+extern StepHandlers4       g_BMagicSkillStrikeSurgeModeHandlers;
 /* D_801EEC40 */
 extern StepHandlers3       g_BMagicSkillStrikeThreeBlowsStepHandlers;
 /* D_801EEC4C */
 extern StepHandlers3       g_BMagicSkillStrikeModeHandlers;
-extern StepHandlers6       D_801EEC58;
-extern StepHandlers5       D_801EEC70;
+/* D_801EEC58 */
+extern StepHandlers6       g_BMagicSkillStrikeGrowStepHandlers;
+/* D_801EEC70 */
+extern StepHandlers5       g_BMagicSkillStrikeGlowStepHandlers;
 /* D_801EEC84 */
 extern StepHandlers4       g_BMagicSkillStrikeStepHandlers;
 
-extern StepHandlers6  D_801EEC94;
+/* D_801EEC94 */
+extern StepHandlers6  g_BMagicSkillStrikeDashStepHandlers;
 /* D_801EECAC */
 extern StepHandlers7  g_BMagicSkillStrikeTwoBlowsStepHandlers;
-extern StepHandlers10 D_801EECC8;
-extern Offset2        D_801F1C04[];
+/* D_801EECC8 */
+extern StepHandlers10 g_BMagicSkillStrikeComboStepHandlers;
+/* D_801F1C04 */
+extern Offset2        g_BMagicSkillStrikeDashOffsets[];
 /* func_800AED5C */
 u8                    Battle_TryStatChange(s32 stat_index, u32 battler_index);
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */

@@ -1,17 +1,20 @@
 /* magic012: one source file; the bytes show no boundary inside this image. */
 #include "magic012_00.h"
 
-static void func_801EEC5C(void);
-static void func_801EEEAC(void);
+/* func_801EEC5C */
+static void BMagic_BlitzStart(void);
+/* func_801EEEAC */
+static void BMagic_BlitzRecoil(void);
 static void BMagic_BlitzBoltDraw(u8 unused, s32 semi);
 
 /* func_801EEC04 */
 MATCH static void BMagic_BlitzTask(void) {
-    BMagic_DispatchTaskPair(func_801EEC5C, func_801EEEAC);
+    BMagic_DispatchTaskPair(BMagic_BlitzStart, BMagic_BlitzRecoil);
 }
 
 /* Copies the battler's facing and position. */
-MATCH static void func_801EEC5C(void) {
+/* func_801EEC5C */
+MATCH static void BMagic_BlitzStart(void) {
     PartyMember* battler;
     PartyMember* work;
     u16          i;
@@ -61,7 +64,8 @@ MATCH static void func_801EEC5C(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-MATCH static void func_801EEEAC(void) {
+/* func_801EEEAC */
+MATCH static void BMagic_BlitzRecoil(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
             g_Game.members[g_Battle.active_battler].chr.hp >>= 1;

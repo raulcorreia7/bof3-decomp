@@ -2,7 +2,8 @@
 #include "magic080_00.h"
 
 static void BMagic_RecallDrawGlyphs(void);
-static void func_801EED94(void);
+/* func_801EED94 */
+static void BMagic_RecallDrawCells(void);
 
 static void BMagic_RecallRun(void);
 static void BMagic_RecallStart(void);
@@ -41,7 +42,7 @@ MATCH static void BMagic_RecallRun(void) {
     if (ticks != 0) {
         BMagic_RecallDrawGlyphs();
     } else {
-        func_801EED94();
+        BMagic_RecallDrawCells();
     }
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
@@ -52,7 +53,8 @@ MATCH static void BMagic_RecallRun(void) {
     }
 }
 
-MATCH static void func_801EED94(void) {
+/* func_801EED94 */
+MATCH static void BMagic_RecallDrawCells(void) {
     POLY_FT4* prim;
     s32       i;
 

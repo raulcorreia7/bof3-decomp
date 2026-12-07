@@ -323,5 +323,5 @@ MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_FlameBreathBeamUpdate};
 
 /* D_801F02D0 */
-static Callback s_BMagicFlameBreathBeamStepHandlers[5] = {BMagic_FlameBreathBeamAim, BMagic_FlameBreathBeamWiden, Effect_CountUpTimerCallSelector, Effect_CountUpAndStepAt120,
-                                                          Effect_CountUpAndEndAt136};
+static Callback s_BMagicFlameBreathBeamStepHandlers[5] = {BMagic_FlameBreathBeamAim, BMagic_FlameBreathBeamWiden, Effect_CountUpTimerCallSelector, Effect_HoldBreathStream,
+                                                          Effect_FadeBreathStream};

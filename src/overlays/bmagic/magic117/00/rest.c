@@ -58,7 +58,8 @@ MATCH static void BMagic_RestTaskB(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_StartPaletteFade.inc.c"
 
-MATCH static void func_801EF0F8(void) {
+/* func_801EF0F8 */
+MATCH static void BMagic_RestDarken(void) {
     g_PaletteFades[SELF(PartyMember)->param.timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->param.timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->param.timer].offset.b--;
@@ -85,4 +86,4 @@ MATCH static void Effect_PlayOnce_801EF344(void) {
 }
 
 /* D_801EEC14 */
-static const StepHandlers4 g_BMagicRestTaskBStepHandlers = {{Effect_StartPaletteFade, func_801EF0F8, BMagic_RestLighten, Effect_PlayOnce_801EF344}};
+static const StepHandlers4 g_BMagicRestTaskBStepHandlers = {{Effect_StartPaletteFade, BMagic_RestDarken, BMagic_RestLighten, Effect_PlayOnce_801EF344}};

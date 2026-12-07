@@ -1,3 +1,4 @@
 #include "magic053_03.h"
 
-Callback D_801F056C[3] = {BMagic_CombustionSparkPlace, func_801EFF24, func_801F0018};
+/* D_801F056C */
+Callback g_BMagicLavaburstSparkStepHandlers[3] = {BMagic_CombustionSparkPlace, BMagic_LavaburstSparkExpand, BMagic_LavaburstSparkFade};

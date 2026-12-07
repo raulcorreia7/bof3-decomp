@@ -58,11 +58,11 @@ MATCH void BMagic_DeathDrawSpark(void) {
     g_ScratchPad.vectors[0].vy   = 0;
     g_ScratchPadVectors[0].vx    = 0;
     for (i = 0; i < 4; i++) {
-        g_ScratchPad.cells.halves[0] = D_801EF9D4[i];
-        g_ScratchPad.cells.halves[1] = D_801EF9DC[i];
-        g_ScratchPad.cells.halves[2] = D_801EF9E4[i];
-        g_ScratchPad.cells.halves[3] = D_801EF9EC[i];
-        g_ScratchPad.cells.halves[4] = ((g_BMagicOrbit->unk_0B + D_801EF9F4[i]) & 0xF) << 8;
+        g_ScratchPad.cells.halves[0] = g_BMagicDeathWedgeInner[i];
+        g_ScratchPad.cells.halves[1] = g_BMagicDeathWedgeOuter[i];
+        g_ScratchPad.cells.halves[2] = g_BMagicDeathWedgeStartAngles[i];
+        g_ScratchPad.cells.halves[3] = g_BMagicDeathWedgeEndAngles[i];
+        g_ScratchPad.cells.halves[4] = ((g_BMagicOrbit->unk_0B + g_BMagicDeathWedgePhases[i]) & 0xF) << 8;
         prim                         = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
@@ -83,8 +83,8 @@ MATCH u32 BMagic_DeathSparkAlloc(void) {
     u8 index;
 
     for (index = 0u; index < 96; index++) {
-        if ((D_801EF9F8[index << 5] & 0x1) == 0) {
-            D_801EF9F8[index << 5] |= 1;
+        if ((g_BMagicDeathOrbits[index << 5] & 0x1) == 0) {
+            g_BMagicDeathOrbits[index << 5] |= 1;
             return index;
         }
     }
@@ -100,4 +100,5 @@ MATCH static void BMagic_DeathSparkClear(void) {
     g_BMagicOrbit->unk_04       = 0;
 }
 
-Callback D_801EF9C4[4] = {Effect_StartOrbit, BMagic_DeathSparkConverge, Effect_StepOrbit, BMagic_DeathSparkRun};
+/* D_801EF9C4 */
+Callback g_BMagicDeathSparkStepHandlers[4] = {Effect_StartOrbit, BMagic_DeathSparkConverge, Effect_StepOrbit, BMagic_DeathSparkRun};

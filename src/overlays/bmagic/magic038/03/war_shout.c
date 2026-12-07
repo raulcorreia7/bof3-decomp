@@ -225,7 +225,7 @@ MATCH static void BMagic_WarShoutMoteFade(void) {
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.inc.c"
 
 /* func_801EF8B8 */
-MATCH static void BMagic_DispatchEffectStepAt11(void) {
+MATCH static void BMagic_WarShoutSlotUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 11), step, g_Self);
 }
 
