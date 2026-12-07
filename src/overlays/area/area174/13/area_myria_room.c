@@ -251,7 +251,7 @@ MATCH static void Area_MyriaRoomSpawnLinkedActorA3(void) {
 }
 
 /* func_801F4F28 */
-MATCH static void Scene_WaitEmi(void) {
+MATCH static void Area_WaitEmi(void) {
     if (!EMI_IsReady()) {
         g_ScriptState->cursor -= 2;
     }
@@ -636,7 +636,7 @@ Callback g_AreaAreaScripts[21] = {Area_StartPaletteAnimation,
                                   Area_PaletteFreeOnAreaChange,
                                   func_801F4D54,
                                   Area_MyriaRoomSpawnLinkedActorA3,
-                                  Scene_WaitEmi};
+                                  Area_WaitEmi};
 
 Callback g_AreaSteps[1] = {Area_AnswerPickStep};
 

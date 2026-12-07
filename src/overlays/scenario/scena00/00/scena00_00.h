@@ -153,7 +153,7 @@ extern s16* volatile D_1F800010;
 extern u8                D_80145518[][4];
 extern s32               D_801468A4;
 extern u32               D_80147B28;
-extern const RGBU8             D_801F6C04;
+extern const RGBU8       D_801F6C04;
 extern Callback          D_801FC99C[];
 extern Callback          D_801FC9AC[];
 extern Callback          D_801FC9D4[];
