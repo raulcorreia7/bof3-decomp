@@ -1039,6 +1039,8 @@ def disagreements(root: Path, data: dict[str, Any]) -> list[str]:
         meta = unit.get("metadata", {})
         if "game" not in meta.get("progress_categories", []):
             continue
+        if "source_path" not in meta:
+            continue
         source = root / SRC / meta["source_path"]
         marked = _marked_matches(source_text(source)) if source.is_file() else set()
         scored = {
