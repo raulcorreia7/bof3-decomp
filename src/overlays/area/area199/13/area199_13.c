@@ -1,6 +1,8 @@
 /* area199: one source file; the bytes show no boundary inside this image. */
 #include "area199_13.h"
 
+static void Area_DrawBackdrop(s32 y_offset);
+
 static void Area_DrawMemberTrails(void);
 static void Area_DrawLightPillar(void);
 static void Area_DrawRisingGlow(void);
@@ -16,13 +18,13 @@ MATCH static s32 Area_RunSceneMode(void) {
     Area_DrawLightPillar();
 }
 
-MATCH void func_801F2C50(void) {
+MATCH static void func_801F2C50(void) {
     if (g_AreaCameraX == 0x16FF) {
         SELF(Actor)->header.step = 4;
     }
 }
 
-MATCH void Area_EndSaveOverlaySlide(void) {
+MATCH static void Area_EndSaveOverlaySlide(void) {
     s32 x;
 
     x                        = SELF(Actor)->pos.x.fixed - ((g_FrameCount & 0x3) < 1);
@@ -102,7 +104,7 @@ MATCH void func_801F2E14(void) {
 /* Draws the area backdrop: the two opening panels, then the cell sprites of the payload table,
  * scrolled by y_offset. */
 /* func_801F2E80 */
-MATCH void Area_DrawBackdrop(s32 y_offset) {
+MATCH static void Area_DrawBackdrop(s32 y_offset) {
     RECT*     window;
     POLY_FT4* prim;
     s32       i;

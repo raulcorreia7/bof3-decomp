@@ -55,11 +55,7 @@ extern Area199TrailCell g_Area199TrailCells[32][2]; /* D_801F54D0 */
 extern s8               D_801F54D2;
 extern s8               D_801F54D5;
 
-/* func_801F2E80 */
-void Area_DrawBackdrop(s32 y_offset);
 
-void Area_EndSaveOverlaySlide(void);
-void func_801F2C50(void);
 s32  func_801F2CC0(void);
 void func_801F2CE0(void);
 void func_801F2D7C(void);
