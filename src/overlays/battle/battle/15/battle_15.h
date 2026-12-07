@@ -919,7 +919,7 @@ void        Battle_CommandGridSlideOut(void);
 /* func_801AF930 */
 void        UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
 /* func_801DB5CC */
-u8          Battle_TargetNext(s32 start_slot);
+u8          Battle_TargetNext(u32 start_slot);
 /* func_801DB6F4 */
 s32         Battle_WrapTargetIndex(s32 max_index, s32 min_index, s32 index);
 /* func_801DD978 */
