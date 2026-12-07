@@ -7,7 +7,7 @@ point to.
 
 ## Route
 
-Every function is matched. To redo one, start from its asm with `tools/seed.py`, `tools/match.sh`, [diagnose](#diagnose) and [permuter](#permuter).
+Every function is matched. To redo one, start from its asm with [m2c](toolchain.md#m2c), `tools/match.sh`, [diagnose](#diagnose) and [permuter](#permuter).
 After three structurally different tries (another instruction count, call sequence or branch
 sequence) keep the closest draft under `NON_MATCHING` and record the attempt.
 

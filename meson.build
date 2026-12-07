@@ -63,10 +63,8 @@ if fs.exists(root / '.venv/bin/python')
   run_command(root / '.venv/bin/python', tools / 'emit_images.py', '--output-dir', bld / 'images', check: true)
 endif
 
-# One unit per image: its retail identity, its symbol maps and its rows in link order. A
-# draft row is a source with a NON_MATCHING function, compiled again for the report.
+# One unit per image: its retail identity, its symbol maps and its rows in link order.
 units = []
-drafts = []
 payload_of = {}
 if have_game
   split = run_command(venv_python, tools / 'split.py', check: false)
@@ -83,14 +81,12 @@ if have_game
   foreach block : split.stdout().split('\ntarget\t')
     lines = block.strip().split('\n')
 
-    # The first block lists what the graph depends on, then the draft sources.
-    if lines[0].startswith('dep\t') or lines[0].startswith('d\t')
+    # The first block lists what the graph depends on.
+    if lines[0].startswith('dep\t')
       foreach line : lines
         row = line.split('\t')
         if row[0] == 'dep'
           fs.read(row[1])
-        else
-          drafts += [[row[1], row[2], row[3]]]
         endif
       endforeach
       continue
@@ -208,19 +204,6 @@ if have_compiler
   cdb_opt = '"' + '", "'.join(cc_opt) + '"'
 
   as_cmd = [env, '-C', root, as, asflags]
-
-  # A draft compiles its source with -DNON_MATCHING, for the progress report.
-  draft_targets = []
-  foreach row : drafts
-    draft_targets += custom_target(row[0],
-      input: row[1],
-      output: row[0],
-      depfile: row[0] + '.d',
-      depend_files: cc_deps,
-      command: [cc, '--empty-on-failure', cflags, '-DNON_MATCHING',
-                '-DASM_DIR="' + row[2] + '"', '-I' + fs.parent(row[1]), cc_opt, dep_flags,
-                '-c', row[1], '-o', '@OUTPUT@'])
-  endforeach
 
   foreach unit : units
     objs = []
@@ -418,7 +401,7 @@ if have_game
 
   objdiff_json = custom_target('objdiff.json',
     output: ['objdiff.json', 'sdk.json'],
-    depends: image_bins + draft_targets,
+    depends: image_bins,
     depend_files: ['config/sdk/library-units.jsonl', 'tools/objdiff_config.py'],
     command: [venv_python, tools / 'objdiff_config.py', 'generate', '--root', root,
               '--build-dir', bld])

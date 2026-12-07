@@ -20,8 +20,6 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 - Show GCC's register-allocation dumps: `tools/rtl_dump.sh <file.c> [letters] [func]`
 - Rank the values that live across a call: `tools/alloc_priority.py <file.c> <func>`
 - Rewrite bodies by rule and keep what still matches: `tools/bodyfit.py [--apply] [--rules goto_skip,...] <file-or-dir>...` ([bodyfit](#match-tools))
-- Try one C body for an assembly function: `tools/try_body.py <target>@<func> body.c` ([try body](#try-body))
-- Draft one function with m2c, write its seed bundle: `tools/seed.py <target>@<func>` ([seed](#seed))
 - Find twins in one image: `bin/coddog match <target> <func> -t 0.95` ([coddog](../docs/toolchain.md#coddog))
 - Rename a function or global everywhere: `tools/symbol.py rename OLD NEW` (an address name: `--image <target> --local`); its layout rows and unit file follow, unless the unit holds other functions: it keeps its name ([rename steps](../docs/naming.md#rename-steps))
 - Rename parameters: `tools/symbol.py params <func> old=new ...`
@@ -34,8 +32,8 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 - Check the symbol table: `tools/symbol.py check` ([symbols](../docs/layout.md#symbols-and-the-link))
 - Generate the message-id header: `tools/message_ids.py` (`--check`, `--rewrite`, `--seed`, `--list`) ([messages](../docs/conventions.md#message-ids))
 - Count readability debt, gate touched files: `tools/quality.py`, `--queue`, `--diff BASE`, `--markdown [--update]` ([quality](#quality))
-- Check, list or write the address breadcrumbs above every definition: `tools/check_crumbs.py [REF]`, `--tsv PATH`, `--fix`
-- List every function's linkage and what differs: `tools/linkage_audit.py [--tsv PATH]`; make the extern functions only their own file uses `static`, one image-verified transaction each: `tools/static_transactions.py TSV PREFIX LOG.json`
+- Check, list or write the address breadcrumbs above every definition: `tools/check_crumbs.py`, `--tsv PATH`, `--fix`
+- List every function's linkage and what differs: `tools/linkage_audit.py [--tsv PATH]`
 - Check every source compiles as 32-bit C: `tools/check_c32.py [--list]`
 - Check every function's signature against its callers (host gcc `-Wreturn-type -Wcast-function-type -Wuninitialized -Wincompatible-pointer-types -Wint-conversion -Wimplicit-function-declaration`): `tools/check_hazards.py [--list] [--count]`
 - Check every prototype names its parameters as its definition does, with no `f()` declarations (`config/kept/prototypes.toml`): `tools/check_prototypes.py [--list] [--count] [--fix CLASS --skip NAMES]`
@@ -44,20 +42,6 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 - Write the progress report: `meson compile -C build/meson report` ([toolchain: commands](../docs/toolchain.md#commands))
 - Set up a worktree for parallel work: `tools/worktree.sh --from <checkout> [--dir <dir>] <branch>` ([worktrees](#worktrees))
 - Read bytes through Rizin: `bin/rz <target> 'pdf @ <func>'` ([rizin](../docs/toolchain.md#rizin))
-
-## Try body
-
-`try_body.py` puts a C body in place of one `INCLUDE_ASM(<func>);` line, runs `tools/match.sh` and
-keeps the edits only on `match`; otherwise it restores each touched file.
-
-```sh
-tools/try_body.py <target>@<func> body.c        # or `-` for stdin
-tools/try_body.py --batch rows.tsv              # rows: <target>@<func> <TAB> body.c
-```
-
-A line `@decl <declaration>` in the body file (an `extern`, a prototype or a `#define`) moves to the
-image header, the first include of the C file, unless an include already declares the name. Output:
-`EXACT`, `FAIL` with the first difference, or `SKIP`.
 
 ## Match tools
 
@@ -84,13 +68,6 @@ Helpers for one function against the retail bytes; each prints its usage with `-
 tools/opcode_diff.py exe/slus_004_22@0x801530D0 2
 tools/alloc_priority.py src/engine/area/map/area_cell_draw_ring.c Area_CellDrawRing
 ```
-
-## Seed
-
-`tools/seed.py <target>@<func>` writes the m2c draft, callers and callees of one function into
-`work/<image>/<ADDR>/`, and keeps a draft that `tools/try_body.py` proves exact. The m2c context
-declares `g_SpadView`, a pointer to the mode's work record, so drafts name members instead of
-`->unkN`; a context without a complete record keeps the raw cell.
 
 ## Lookup
 
@@ -131,14 +108,13 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 | `test`          | a tool test fails                                                                       | none       |
 | `typeloss`      | a rename, move or retype weakens a type                                                 | none       |
 | `markers`       | a definition in `src/` lacks exactly one status marker, or a change adds a `NON_MATCHING` draft | none |
-| `drafts`        | a `.c` file the change touches holds a `NON_MATCHING` draft that does not compile with `-DNON_MATCHING` | compiler   |
 | `names`         | a new name carries an 8-digit address, a listed legacy one is gone, an added line (not one the change also removes, as when files fold into one unit) names a parameter `argN`, a changed image keeps an address-named layout row for a named symbol, or a renamed `func_<ADDR>` loses its `/* func_<ADDR> */` comment or its symbol row | none |
 | `linkage`       | a function is `static` where a header, another unit or another image's table needs it extern; a header prototype has no body, symbol row or INCLUDE_ASM; a call has no header prototype; two headers differ on a signature; a header holds a non-inline body; a function has a prototype inside a .c, two header prototypes in one unit, no header prototype for a user in another file, an empty-parentheses prototype, or is `static` while another file uses it (a row of `config/kept/linkage.toml` with a reason excuses one) | none       |
 | `c32`           | a source does not compile as plain 32-bit C with the host gcc (an entry of `config/kept/c32.toml` with a reason excuses one; a stale entry fails; skipped without a 32-bit gcc) | compiler   |
 | `hazards`       | a function returns no value its callers read, is called through a cast to another function type, reads a value no path sets, takes an argument of another pointer or integer type than its prototype, or is called with no prototype (a row of `config/kept/signature.toml` with a reason excuses one; `pending` entries mark families not processed yet; a stale row fails; skipped without a 32-bit gcc) | compiler   |
 | `prototypes`    | a prototype leaves a parameter unnamed, names it other than its definition does, uses a placeholder (`argN`, or `unused` for a parameter the body reads) or is written `f()` (a row of `config/kept/prototypes.toml` with a reason excuses one; a stale row fails) | none       |
 | `portability`   | a platform `#if` (MATCHING, port, compiler, OS), dialect syntax (`__attribute__`, `asm`, `typeof`, a statement expression) or a raw RAM, scratchpad or hardware address outside `mem.h` and `match.h` (an entry of `config/kept/portability.toml` with a reason excuses one; a count that differs fails) | none       |
-| `crumbs`        | a named definition lacks the `/* func_ADDR */` or `/* D_ADDR */` comment above it that spells the address of its symbol row, or carries a wrong one (a row of `config/kept/crumbs.tsv` with a reason excuses one; a stale row fails; the list only shrinks) | none       |
+| `crumbs`        | a named definition lacks the `/* func_ADDR */` or `/* D_ADDR */` comment above it that spells the address of its symbol row, or carries a wrong one | none       |
 | `addrs`         | a symbol address that `config/symbols/<image>.toml` records on `main` is gone                   | none       |
 | `kept`          | a named helper, define, global, type, member or function is lost or degraded; a `FAKE_` name may go | none       |
 | `matches`       | a function that is `MATCH` C at the base is not at an address of its image, without `Match-Removed:` | none       |
