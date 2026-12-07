@@ -10,16 +10,25 @@
 void            func_801F3C3C(s32 value);
 extern u16      D_800E4C1E;
 extern s8       D_80144EC0;
-extern Callback D_801FDD48[];
-extern Callback D_801FDD50[];
-extern Callback D_801FDD70[];
-extern Callback D_801FDD8C[];
-extern Callback D_801FDDAC[];
-extern Callback D_801FDDB4[];
-extern Callback D_801FDDC0[];
-extern Callback D_801FDDC8[];
-extern Callback D_801FDDD0[];
-extern void (*D_801FDDF0[])(FallingSpark* spark);
+/* D_801FDD48 */
+extern Callback g_SceneAreaTintSteps[];
+/* D_801FDD50 */
+extern Callback g_SceneDropTrailSteps[];
+/* D_801FDD70 */
+extern Callback g_SceneStreakSteps[];
+/* D_801FDD8C */
+extern Callback g_SceneColumnSteps[];
+/* D_801FDDAC */
+extern Callback g_SceneRightRingSteps[];
+/* D_801FDDB4 */
+extern Callback g_SceneRingSparkSteps[];
+/* D_801FDDC0 */
+extern Callback g_SceneLeftRingSteps[];
+/* D_801FDDC8 */
+extern Callback g_SceneSphereSteps[];
+/* D_801FDDD0 */
+extern Callback g_SceneGlideTrailSteps[];
+extern void (*g_SceneSparkCallbacks[])(FallingSpark* spark);
 
 /* One 32-byte row of SceneSphereWork.effects; a row is free while active is 0. */
 typedef struct SceneEffectRow {
@@ -50,16 +59,25 @@ typedef struct SceneTimerSpawn {
 ASSERT_OFFSET(SceneTimerSpawn, y, 0x02);
 ASSERT_OFFSET(SceneTimerSpawn, timer, 0x04);
 ASSERT_SIZE(SceneTimerSpawn, 6);
-extern u8              D_801FDD7C[];
-extern u8              D_801FDD84[];
-extern u8              D_801FDD9C[];
-extern u8              D_801FDDA4[];
-extern SceneTimerSpawn D_801FDE40[12];
-extern u8              D_801FDE88[4];
-extern u8              D_801FDE8C[];
-extern u8              D_801FDF7C[];
+/* D_801FDD7C */
+extern u8              g_SceneStreakMasks[];
+/* D_801FDD84 */
+extern u8              g_SceneStreakCounts[];
+/* D_801FDD9C */
+extern u8              g_SceneColumnMasks[];
+/* D_801FDDA4 */
+extern u8              g_SceneColumnDeltas[];
+/* D_801FDE40 */
+extern SceneTimerSpawn g_SceneVolcanoSpawns[12];
+/* D_801FDE88 */
+extern u8              g_SceneTowerShakeY[4];
+/* D_801FDE8C */
+extern u8              g_SceneRubbleRecords[];
+/* D_801FDF7C */
+extern u8              g_SceneRubbleDelays[];
 /* D_801FDF8C */
-extern u8              D_801FDFC4;
+/* D_801FDFC4 */
+extern u8              g_SceneSparkGlowPlayed;
 
 /* The record D_801FDFBC points at: a world position the burst draws around and its size. */
 typedef struct Scena07Burst {
@@ -73,7 +91,8 @@ ASSERT_SIZE(Scena07Burst, 0x14);
 /* The burst position record the start step fills. */
 #define SCENA07_BURST_RECORD (&SCENE_SPHERE_WORK->burst)
 
-extern Scena07Burst* D_801FDFBC;
+/* D_801FDFBC */
+extern Scena07Burst* g_SceneBurstRecord;
 
 /* The burst buffer D_801FDFC0 points at, at D_800E4C24. */
 typedef struct Scena07BurstBuffer {
@@ -123,15 +142,16 @@ ASSERT_SIZE(SceneSphereWork, 0x39E8);
 extern s32                 D_800E81D8;
 extern s32                 D_800E81DC;
 extern s32                 D_800E81E0;
-extern Scena07BurstBuffer* D_801FDFC0;
+/* D_801FDFC0 */
+extern Scena07BurstBuffer* g_SceneBurstBuffer;
 /* func_801F9330 */
 void                       Scene_DrawBurstRings(Scena07BurstBuffer* buffer);
 
 /* The burst rotation step Scene_TurnBurstRight and Scene_TurnBurstLeft share. Every change must keep both members matching. */
 static inline void Scene_TurnBurst(s32 step) {
-    Scene_DrawBurstRings(D_801FDFC0);
+    Scene_DrawBurstRings(g_SceneBurstBuffer);
     if (SELF(Actor)->vel.x >= 9) {
-        D_801FDFC0->angle += step;
+        g_SceneBurstBuffer->angle += step;
     }
     if (--SELF(Actor)->vel.x == 0) {
         Actor_Clear();
@@ -157,7 +177,8 @@ static inline void Scene_PlaceAtLead(void) {
 void Area_TrailUpdate(Trail* trail);
 
 void      Area_TrailDraw(Trail* trail);
-extern u8 D_801FDFC8;
+/* D_801FDFC8 */
+extern u8 g_SceneSparkRisePlayed;
 
 /* The panel's trail in the work memory: 32 points of 0x18 bytes. kept: a folded constant, so a symbol cannot replace it without growing every panel step. */
 #define SCENA07_TRAIL (&SCENE_SPHERE_WORK->panel_trail)
@@ -185,7 +206,7 @@ extern u8 D_801FDFC8;
 
 extern u8  D_80144EB8[];
 extern u16 D_80146258;
-extern void (*D_801FDDF0[])(FallingSpark* spark);
+extern void (*g_SceneSparkCallbacks[])(FallingSpark* spark);
 /* D_801FDFA0 */
 extern u8       g_ScenePositions;
 /* D_801FDFA8 */
@@ -194,6 +215,7 @@ extern Callback g_ScenePositionDispatch[];
 void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);
 
-void func_801F7364(void);
+/* func_801F7364 */
+void Scene_HoldDropPanel(void);
 
 #endif

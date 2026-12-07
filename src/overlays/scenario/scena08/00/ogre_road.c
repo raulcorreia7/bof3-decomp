@@ -24,21 +24,21 @@ MATCH static void Scene_OgreRoadRun(void) {
             break;
         case 2:
             if (g_ScriptVars[0] == 1) {
-                slot       = Actor_FindFreeSpawned();
-                D_801FEA6C = slot;
+                slot                 = Actor_FindFreeSpawned();
+                g_SceneActiveCamSlot = slot;
                 if (slot != GAME_NONE) {
-                    g_SpawnedActors[slot].header.flags         = ACTOR_FLAG_IN_USE;
-                    g_SpawnedActors[D_801FEA6C].type           = 0x13;
-                    g_SpawnedActors[D_801FEA6C].camera_angle.x = -0x318;
-                    g_SpawnedActors[D_801FEA6C].camera_angle.y = g_AreaCameraAngle.vy;
-                    g_SpawnedActors[D_801FEA6C].camera_angle.z = g_AreaCameraAngle.vz;
-                    g_SpawnedActors[D_801FEA6C].layer          = 0x1E;
+                    g_SpawnedActors[slot].header.flags                   = ACTOR_FLAG_IN_USE;
+                    g_SpawnedActors[g_SceneActiveCamSlot].type           = 0x13;
+                    g_SpawnedActors[g_SceneActiveCamSlot].camera_angle.x = -0x318;
+                    g_SpawnedActors[g_SceneActiveCamSlot].camera_angle.y = g_AreaCameraAngle.vy;
+                    g_SpawnedActors[g_SceneActiveCamSlot].camera_angle.z = g_AreaCameraAngle.vz;
+                    g_SpawnedActors[g_SceneActiveCamSlot].layer          = 0x1E;
                 }
                 g_ScenarioState.sub_step = 3;
             }
             break;
         case 3:
-            if (!(g_SpawnedActors[D_801FEA6C].header.flags & 1)) {
+            if (!(g_SpawnedActors[g_SceneActiveCamSlot].header.flags & 1)) {
                 slot                        = Actor_FindFreeSpawned();
                 g_ScratchPad.cells.bytes[0] = slot;
                 if (slot != GAME_NONE) {
@@ -47,31 +47,31 @@ MATCH static void Scene_OgreRoadRun(void) {
                     actor->type         = 0x5F;
                     actor->header.mode  = 0;
                 }
-                slot       = Actor_FindFreeSpawned();
-                D_801FEA6C = slot;
+                slot                 = Actor_FindFreeSpawned();
+                g_SceneActiveCamSlot = slot;
                 if (slot != GAME_NONE) {
-                    g_SpawnedActors[slot].header.flags         = ACTOR_FLAG_IN_USE;
-                    g_SpawnedActors[D_801FEA6C].type           = 0x13;
-                    g_SpawnedActors[D_801FEA6C].camera_angle.x = g_AreaCameraAngle.vx;
-                    g_SpawnedActors[D_801FEA6C].camera_angle.y = g_AreaCameraAngle.vy;
-                    g_SpawnedActors[D_801FEA6C].camera_angle.z = 0x1C;
-                    g_SpawnedActors[D_801FEA6C].layer          = 0xB4;
+                    g_SpawnedActors[slot].header.flags                   = ACTOR_FLAG_IN_USE;
+                    g_SpawnedActors[g_SceneActiveCamSlot].type           = 0x13;
+                    g_SpawnedActors[g_SceneActiveCamSlot].camera_angle.x = g_AreaCameraAngle.vx;
+                    g_SpawnedActors[g_SceneActiveCamSlot].camera_angle.y = g_AreaCameraAngle.vy;
+                    g_SpawnedActors[g_SceneActiveCamSlot].camera_angle.z = 0x1C;
+                    g_SpawnedActors[g_SceneActiveCamSlot].layer          = 0xB4;
                 }
                 g_ScenarioState.sub_step = 4;
                 g_ScriptVars[0]++;
             }
             break;
         case 4:
-            if (!(g_SpawnedActors[D_801FEA6C].header.flags & 1)) {
-                slot       = Actor_FindFreeSpawned();
-                D_801FEA6C = slot;
+            if (!(g_SpawnedActors[g_SceneActiveCamSlot].header.flags & 1)) {
+                slot                 = Actor_FindFreeSpawned();
+                g_SceneActiveCamSlot = slot;
                 if (slot != GAME_NONE) {
-                    g_SpawnedActors[slot].header.flags         = ACTOR_FLAG_IN_USE;
-                    g_SpawnedActors[D_801FEA6C].type           = 0x13;
-                    g_SpawnedActors[D_801FEA6C].camera_angle.x = -0x2AA;
-                    g_SpawnedActors[D_801FEA6C].camera_angle.y = 0;
-                    g_SpawnedActors[D_801FEA6C].camera_angle.z = ANGLE_45;
-                    g_SpawnedActors[D_801FEA6C].layer          = 0x5A;
+                    g_SpawnedActors[slot].header.flags                   = ACTOR_FLAG_IN_USE;
+                    g_SpawnedActors[g_SceneActiveCamSlot].type           = 0x13;
+                    g_SpawnedActors[g_SceneActiveCamSlot].camera_angle.x = -0x2AA;
+                    g_SpawnedActors[g_SceneActiveCamSlot].camera_angle.y = 0;
+                    g_SpawnedActors[g_SceneActiveCamSlot].camera_angle.z = ANGLE_45;
+                    g_SpawnedActors[g_SceneActiveCamSlot].layer          = 0x5A;
                 }
                 g_ScriptVars[0]++;
                 Game_BattleStartEncounter(TO_COORD(0x43), TO_COORD(0x38), 0x21);
@@ -80,7 +80,7 @@ MATCH static void Scene_OgreRoadRun(void) {
             }
             break;
         case 5:
-            if (!(g_SpawnedActors[D_801FEA6C].header.flags & 1)) {
+            if (!(g_SpawnedActors[g_SceneActiveCamSlot].header.flags & 1)) {
                 g_ScenarioState.sub_step = 6;
                 g_ScriptVars[0]++;
             }

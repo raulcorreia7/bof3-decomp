@@ -4,12 +4,13 @@
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
-static void func_801FC8A0(s32 variant);
+static void Scene_SeedContestActor(s32 script_id);
 
-MATCH void func_801FC380(void) {
+/* func_801FC380 */
+MATCH void Scene_RunContestEnding(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            func_801FC8A0(0x91);
+            Scene_SeedContestActor(0x91);
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
@@ -88,7 +89,8 @@ MATCH void func_801FC380(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Actor_SeedPartySlot.inc.c"
 
-MATCH void func_801FC6A8(void) {
+/* func_801FC6A8 */
+MATCH void Scene_RunArenaPan(void) {
     u8* state;
     u8  next;
 
@@ -117,7 +119,8 @@ MATCH void func_801FC6A8(void) {
     }
 }
 
-MATCH void func_801FC778(void) {
+/* func_801FC778 */
+MATCH void Scene_ShowArenaClosed(void) {
     u8* state;
 
     state = &g_ScenarioState.sub_step;
@@ -136,7 +139,8 @@ MATCH void func_801FC778(void) {
     }
 }
 
-MATCH void func_801FC808(void) {
+/* func_801FC808 */
+MATCH void Scene_DetectArenaPartner(void) {
     u8 i;
 
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
@@ -152,7 +156,8 @@ MATCH void func_801FC808(void) {
 }
 
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
-MATCH static void func_801FC8A0(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FD5C0, 6, variant + 112)}
+/* func_801FC8A0 */
+MATCH static void Scene_SeedContestActor(s32 script_id){ACTOR_SEED_PARTY_SLOT(0, g_SceneContestSeedIds, 6, script_id + 112)}
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
@@ -161,7 +166,7 @@ MATCH static void Scene_ModeIdle_801FCA98(void) {
 }
 
 /* func_801FCAA0 */
-MATCH static void Scene_Mode21Begin(void) {
+MATCH static void Scene_BeginArenaPan(void) {
     if (SYS_TestFlag(g_SceneFlags, 2) == 0) {
         SYS_SetFlag(g_SceneFlags, 2U);
         Game_SetScriptActive();
@@ -175,7 +180,7 @@ MATCH static void Scene_Mode21Begin(void) {
 }
 
 /* func_801FCB1C */
-MATCH static void Scene_ContestOuterPart5Begin(void) {
+MATCH static void Scene_BeginPlantRest(void) {
     SYS_SetFlag(g_SceneFlags, 11);
     Game_SetScriptActive();
     g_ScriptVars[0]          = 0;
@@ -187,14 +192,15 @@ MATCH static void Scene_ContestOuterPart5Begin(void) {
 }
 
 /* func_801FCB80 */
-MATCH static void Scene_Mode12Begin(void) {
+MATCH static void Scene_BeginContestWait(void) {
     Game_SetScriptActive();
     SCRIPT_VARS_CLEAR_ALL();
     g_ScenarioState.sub_step = 0;
     g_ScenarioState.step     = 12;
 }
 
-MATCH static void func_801FCBD4(void) {
+/* func_801FCBD4 */
+MATCH static void Scene_BeginPartnerSwap(void) {
     SCENE_ENTER_STATE_13();
 }
 
@@ -215,14 +221,15 @@ MATCH static void Scene_EmitaiFightBegin(void) {
 }
 
 /* func_801FCCC0 */
-MATCH static void Scene_GarrFightPart1Begin(void) {
+MATCH static void Scene_BeginGarrMatch(void) {
     Game_SetScriptActive();
     SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
     g_ScenarioState.sub_step = 0;
     g_ScenarioState.step     = 18;
 }
 
-MATCH static void func_801FCD0C(void) {
+/* func_801FCD0C */
+MATCH static void Scene_PromptPartnerSwap(void) {
     SCENE_ENTER_STATE_13();
 }
 
@@ -242,7 +249,7 @@ MATCH static s32 Scene_CheckNever(void) {
     g_ScenarioState.step     = state
 
 /* func_801FCD68 */
-MATCH static s8 Scene_Scenario5TestStepTrigger(s32 x, s32 y) {
+MATCH static s8 Scene_CheckContestStep(s32 x, s32 y) {
     if (g_GameArea.area_id == AREA_ID_PLANT) {
         if (SYS_TestFlag(g_SceneFlags, 9) && SYS_TestFlag(g_SceneFlags, 11) == 0 && (x == TO_COORD(77) || x == TO_COORD_HALF(77)) && (u32)(y - TO_COORD(33)) <= TO_COORD_HALF(4)) {
             SCENE_ENTER_STATE(7);
@@ -295,15 +302,17 @@ MATCH static s8 Scene_Scenario5TestStepTrigger(s32 x, s32 y) {
 }
 
 /* func_801FD110 */
-MATCH static s8 Scene_Scenario5TestCellTrigger(s32 x, s32 y) {
-    SCENE_PROBE_POSITION(D_801FD668, 2, D_801FD674);
+MATCH static s8 Scene_CheckContestCell(s32 x, s32 y) {
+    SCENE_PROBE_POSITION(g_SceneDumpCellTriggers, 2, g_SceneDumpCellHandlers);
 }
 
-MATCH static s32 func_801FD178(void) {
+/* func_801FD178 */
+MATCH static s32 Scene_PullDumpLever(void) {
     SCENA05_START_SCENE(0x26, 1);
 }
 
-MATCH static s32 func_801FD208(void) {
+/* func_801FD208 */
+MATCH static s32 Scene_OpenDumpGate(void) {
     SCENA05_START_SCENE(0x25, 0x19);
 }
 

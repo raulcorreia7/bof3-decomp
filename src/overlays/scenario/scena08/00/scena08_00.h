@@ -15,8 +15,10 @@ extern u8       D_80144EC8[];
 extern u8       D_80145FD0;
 extern u8       D_80148660;
 /* D_801FE894 */
-extern Callback D_801FE8D0[];
-extern Callback D_801FE8E4[];
+/* D_801FE8D0 */
+extern Callback g_SceneBillboardModes[];
+/* D_801FE8E4 */
+extern Callback g_SceneSweepTrailSteps[];
 
 /* A billboard row of the sprite work table: the world point it stands on, its shade and its size word. */
 typedef struct Scena08Billboard {
@@ -38,21 +40,31 @@ ASSERT_SIZE(Scena08Billboard, 0x28);
 /* The panel trail work record: the same 32-point record scena07 keeps after its sparks. */
 #define SCENA08_TRAIL       MEM_PTR(Trail, AREA_WORK + SCENA08_SPARK_COUNT * sizeof(FallingSpark))
 
-extern void (*D_801FE8FC[])(FallingSpark* spark);
+extern void (*g_SceneAdultSparkSteps[])(FallingSpark* spark);
 
-extern Callback D_801FE908[];
-extern Callback D_801FE910[];
+/* D_801FE908 */
+extern Callback g_SceneVignetteModes[];
+/* D_801FE910 */
+extern Callback g_SceneShadowLeapModes[];
 
-extern Callback D_801FE938[];
-extern u8       D_801FE9A0[];
+/* D_801FE938 */
+extern Callback g_SceneSlashLineModes[];
+/* D_801FE9A0 */
+extern u8       g_SceneReunionRecords[];
 /* D_801FE9C0 */
-extern u16      D_801FE9EC[];
-extern u8       D_801FEA6C;
-extern u8       D_801FEA70;
-extern s32      D_801FEA74;
-extern s32      D_801FEA78;
+/* D_801FE9EC */
+extern u16      g_SceneRippleWaves[];
+/* D_801FEA6C */
+extern u8       g_SceneActiveCamSlot;
+/* D_801FEA70 */
+extern u8       g_SceneSavedFacing;
+/* D_801FEA74 */
+extern s32      g_SceneSavedPosX;
+/* D_801FEA78 */
+extern s32      g_SceneSavedPosY;
 /* The party battle order the transition restores when it ends. */
-extern u8       D_801FEA7C[2];
+/* D_801FEA7C */
+extern u8       g_SceneReunionOrder[2];
 
 /* func_801F8D98 */
 void Area_TrailUpdate(Trail* trail);
@@ -62,17 +74,17 @@ void Area_TrailDraw(Trail* trail);
 void Scene_ReplacePassportWithOldPassport(void);
 
 /* The two screen-effect steps of 348.c. */
-#define SCENA08_SCREEN_EFFECT_STEP(work, step)                                                    \
-    func_801F85F0((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key); \
-    (work) = g_Self;                                                                              \
-    (work)->sort_key += (step);                                                                   \
-    if (--(work)->frame_cells == 0) {                                                             \
-        Actor_Clear();                                                                            \
+#define SCENA08_SCREEN_EFFECT_STEP(work, step)                                                           \
+    Scene_DrawRippleDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key); \
+    (work) = g_Self;                                                                                     \
+    (work)->sort_key += (step);                                                                          \
+    if (--(work)->frame_cells == 0) {                                                                    \
+        Actor_Clear();                                                                                   \
     }
 
 /* The two sparkle steps of 348.c: stir the seed, advance the frame counters and move to the next mode after `reset` frames. They differ only in `reset`. */
 #define SCENA08_SPARKLE_STEP(count, timer, reset)            \
-    func_801F8534();                                         \
+    Scene_StepRippleOrb();                                   \
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);        \
     if ((SELF(Actor)->frame_cells & 3) == 0) {               \
         SELF(Actor)->script_section += 1;                    \
@@ -93,7 +105,7 @@ void Scene_ReplacePassportWithOldPassport(void);
     SELF(Actor)->script_pc   = 0;                         \
     for ((i) = 0; (i) < 0x40; (i)++) {                    \
         SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK); \
-        func_801F81F4(SELF(Actor)->script_pc);            \
+        Scene_PushRippleWave(SELF(Actor)->script_pc);     \
     }                                                     \
     SELF(Actor)->script_section = 0;                      \
     SND_SEPlay(cue);                                      \

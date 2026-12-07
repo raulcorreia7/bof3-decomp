@@ -150,36 +150,51 @@ extern s16* volatile D_1F800010;
 extern u8                D_80145518[][4];
 extern s32               D_801468A4;
 extern u32               D_80147B28;
-extern const RGBU8       D_801F6C04;
-extern Callback          D_801FC99C[];
-extern Callback          D_801FC9AC[];
-extern Callback          D_801FC9D4[];
-extern s8                D_801FC9E8;
-extern s8                D_801FC9E9;
-extern s8                D_801FC9EC[];
-extern u8                D_801FCA4C[];
-extern u8                D_801FCA5C[];
-extern u8                D_801FCA64[];
-extern u8                D_801FCA65[];
+/* D_801F6C04 */
+extern const RGBU8       g_SceneFuseLineColor;
+/* D_801FC99C */
+extern Callback          g_SceneFuseStepHandlers[];
+/* D_801FC9AC */
+extern Callback          g_SceneBladesStepHandlers[];
+/* D_801FC9D4 */
+extern Callback          g_SceneSteamModeHandlers[];
+/* D_801FC9E8 */
+extern s8                g_SceneSteamOffsetX;
+/* D_801FC9E9 */
+extern s8                g_SceneSteamOffsetY;
+/* D_801FC9EC */
+extern s8                g_SceneSteamDriftY[];
+/* D_801FCA4C */
+extern u8                g_SceneQuakeOffsets[];
+/* D_801FCA5C */
+extern u8                g_SceneWhelpRoomSteps[];
+/* D_801FCA64 */
+extern u8                g_SceneCagePadActive[];
+/* D_801FCA65 */
+extern u8                g_SceneCagePadDirs[];
 /* D_801FCA90 */
 extern SceneSampleEffect g_SceneEffect;
 
 void func_80164020(s32 stream_id, s32 mode);
-void func_801F8D70(void);
+/* func_801F8D70 */
+void Scene_UpdateTetherCable(void);
 /* func_801FA7D8 */
-void Scene_DaunaMineWhelpPart1Run(void);
+void Scene_RunWhelpAwakening(void);
 /* func_801FAF6C */
-void Scene_DaunaMineWhelpPart2Run(void);
+void Scene_RunWhelpEscape(void);
 /* func_801FB204 */
-void Scene_DaunaMineAdultPart1Run(void);
+void Scene_RunWhelpCapture(void);
 /* func_801FB620 */
-void Scene_DaunaMineAdultPart2Run(void);
+void Scene_BeginMineBreakout(void);
 /* func_801FB67C */
-void Scene_DaunaMineAdultPart3Run(void);
+void Scene_EnterCageDock(void);
 /* func_801FB744 */
-void Scene_DaunaMineAdultPart4Run(void);
-void func_801FB924(void);
+void Scene_RattleTrainCage(void);
+/* func_801FB924 */
+void Scene_RunCageEscape(void);
 void Scene_DispatchActor(Actor* entity);
 s32  Scene_TestStepTrigger(s32 x);
+/* func_801FC8F4 */
+s32  Scene_SkipMineTrigger(void);
 
 #endif

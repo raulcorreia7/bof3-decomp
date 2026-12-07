@@ -163,7 +163,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
             SYS_SetFlag(g_SceneFlags, 0x1D);
             SND_SeqStop(0, 0);
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
-            func_801FC808();
+            Scene_DetectArenaPartner();
             if (g_ScriptVars[1] == 1) {
                 g_ScriptVars[0] = 0;
                 g_ScriptVars[1] = 0;

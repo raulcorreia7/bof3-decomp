@@ -5,7 +5,7 @@
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FBDBC */
-MATCH void Scene_GarrFightPart1Run(void) {
+MATCH void Scene_RunGarrMatch(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if ((g_UIMessageState.flags & 2) == 0) {
@@ -168,7 +168,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FC2F0 */
-MATCH void Scene_GarrFightPart2Run(void) {
+MATCH void Scene_ShowGarrPrompt(void) {
     u8* state;
 
     state = &g_ScenarioState.sub_step;

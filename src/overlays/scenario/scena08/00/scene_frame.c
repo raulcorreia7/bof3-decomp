@@ -7,20 +7,20 @@
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
 static void Scene_BillboardSpawn(void);
-static void func_801F8534(void);
-static void func_801F81F4(u16 value);
+static void Scene_StepRippleOrb(void);
+static void Scene_PushRippleWave(u16 value);
 
 static void          Scene_BillboardsClear(void);
 static s32           Scene_BillboardsRun(void);
-static void          func_801F85F0(s16 x, s16 y, s16 radius);
-static void          func_801F8108(s32 x, s32 y);
+static void          Scene_DrawRippleDisc(s16 x, s16 y, s16 radius);
+static void          Scene_CaptureRippleVRAM(s32 x, s32 y);
 static void          Scene_SparkPoolClear(void);
 static FallingSpark* Scene_SparkFindFree(void);
 static void          Scene_InitSpark(FallingSpark* spark);
 static u8            Scene_SparksUpdate(void);
-static void          func_801F9688(void);
-static void          func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 layer);
-static void          func_801FA19C(WorldPos* pos, s32* vx);
+static void          Scene_DrawMineVignette(void);
+static void          Scene_DrawShadowDisc(WorldPos* pos, s32 unused, s16 jitter, s32 layer);
+static void          Scene_DrawSlashLine(WorldPos* pos, s32* vx);
 static void          Party_RebuildAllStats(void);
 
 /* func_801F6F8C */
@@ -73,7 +73,7 @@ MATCH static void Scene_SparkleGrow(void) {
 
 /* func_801F7200 */
 MATCH static void Scene_SparkleWait(void) {
-    func_801F8534();
+    Scene_StepRippleOrb();
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);
     if (g_ScriptVars[0] == 0xB) {
         SELF(Actor)->frame_cells = 0x20;
@@ -85,7 +85,7 @@ MATCH static void Scene_SparkleWait(void) {
 MATCH static void Scene_SparkleShrink(void) {
     u16 timer;
 
-    func_801F8534();
+    Scene_StepRippleOrb();
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);
     if ((SELF(Actor)->frame_cells & 0x3) == 0) {
         SELF(Actor)->script_section -= 1;
@@ -106,7 +106,7 @@ MATCH static void Scene_SparkleRingTighten(void) {
     u16 count;
     u16 timer;
 
-    func_801F85F0((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key);
+    Scene_DrawRippleDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key);
     if ((SELF(Actor)->frame_cells & 3) == 0) {
         SELF(Actor)->sort_key--;
     }
@@ -143,7 +143,7 @@ MATCH static void Scene_SmallSparkleGrow(void) {
 
 /* func_801F757C */
 MATCH static void Scene_SmallSparkleWait(void) {
-    func_801F8534();
+    Scene_StepRippleOrb();
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);
     if (g_ScriptVars[0] == 0xB) {
         SELF(Actor)->frame_cells = 0x20;
@@ -157,7 +157,7 @@ MATCH static void Scene_SmallSparkleRingTighten(void) {
     u16 count;
     u16 timer;
 
-    func_801F85F0((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key);
+    Scene_DrawRippleDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key);
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);
     if ((SELF(Actor)->frame_cells & 0x3) == 0) {
         SELF(Actor)->script_section -= 1;
@@ -171,7 +171,8 @@ MATCH static void Scene_SmallSparkleRingTighten(void) {
     }
 }
 
-MATCH static void func_801F7688(void) {
+/* func_801F7688 */
+MATCH static void Scene_StartRippleDisc(void) {
     s32     pos[3];
     DVECTOR screen;
     MATRIX  camera;
@@ -188,8 +189,8 @@ MATCH static void func_801F7688(void) {
     work->sort_key = 0x140;
     work->header.mode += 1;
     work->frame_cells = 0x14;
-    func_801F8108((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y);
-    func_801F85F0((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key);
+    Scene_CaptureRippleVRAM((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y);
+    Scene_DrawRippleDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key);
 }
 
 /* func_801F774C */
@@ -200,7 +201,8 @@ MATCH static void Scene_SparkleRingShrink(void) {
 }
 
 /* Draw a red-tinted billboard sprite of the given half size at the sprite's world position. */
-MATCH static void func_801F77B4(Scena08Billboard* sprite) {
+/* func_801F77B4 */
+MATCH static void Scene_DrawRedBillboard(Scena08Billboard* sprite) {
     POLY_FT4* prim;
     DVECTOR   screen;
     DVECTOR   scale;
@@ -227,7 +229,7 @@ MATCH static void func_801F77B4(Scena08Billboard* sprite) {
 
 /* func_801F7928 */
 MATCH static void Scene_UpdateActorMode_801F7928(void) {
-    SYS_DISPATCH_TASK(D_801FE8D0, mode, g_Self);
+    SYS_DISPATCH_TASK(g_SceneBillboardModes, mode, g_Self);
 }
 
 /* func_801F796C */
@@ -267,13 +269,15 @@ MATCH static void Scene_SparkEmitterRun(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_SparkEmitterEnd.inc.c"
 
-MATCH static void func_801F7AD0(void) {
-    SYS_DISPATCH_TASK(D_801FE8E4, step, g_Self);
+/* func_801F7AD0 */
+MATCH static void Scene_StepSweepTrail(void) {
+    SYS_DISPATCH_TASK(g_SceneSweepTrailSteps, step, g_Self);
     Area_TrailUpdate(SCENA08_TRAIL);
     Area_TrailDraw(SCENA08_TRAIL);
 }
 
-MATCH static void func_801F7B2C(void) {
+/* func_801F7B2C */
+MATCH static void Scene_StartTrailSweep(void) {
     D_800E4C1E               = 0xC0;
     SELF(Actor)->pos.x.fixed = 7012352;
     SELF(Actor)->pos.y.fixed = 4587520;
@@ -283,7 +287,8 @@ MATCH static void func_801F7B2C(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
 }
 
-MATCH void func_801F7BA8(void) {
+/* func_801F7BA8 */
+MATCH void Scene_AdvanceTrailSweep(void) {
     Actor* work;
     u8     timer;
 
@@ -297,7 +302,8 @@ MATCH void func_801F7BA8(void) {
     }
 }
 
-MATCH static void func_801F7C08(void) {
+/* func_801F7C08 */
+MATCH static void Scene_ResetTrailSweep(void) {
     if (--SELF(Actor)->timer == 0) {
         SELF(Actor)->pos.x.fixed = 6553600;
         SELF(Actor)->pos.y.fixed = 7733248;
@@ -308,7 +314,8 @@ MATCH static void func_801F7C08(void) {
     }
 }
 
-MATCH static void func_801F7C98(void) {
+/* func_801F7C98 */
+MATCH static void Scene_RetractTrailSweep(void) {
     Actor* work;
     u8     timer;
 
@@ -322,7 +329,8 @@ MATCH static void func_801F7C98(void) {
     }
 }
 
-MATCH static void func_801F7CF8(void) {
+/* func_801F7CF8 */
+MATCH static void Scene_HoldTrailSweep(void) {
     u8 timer;
 
     timer              = SELF(Actor)->timer - 1;
@@ -333,7 +341,8 @@ MATCH static void func_801F7CF8(void) {
     }
 }
 
-MATCH static void func_801F7D54(void) {
+/* func_801F7D54 */
+MATCH static void Scene_FadeTrailSweep(void) {
     u8 timer;
 
     D_800E4C1E -= 0x18;
@@ -418,7 +427,7 @@ MATCH static s32 Scene_BillboardsRun(void) {
             }
             pos = billboard->pos;
             pos.vz <<= 8;
-            func_801F77B4(billboard);
+            Scene_DrawRedBillboard(billboard);
             billboard->pos.vx += ((VECTOR*)billboard->unk_14)->vx;
             billboard->pos.vy += ((VECTOR*)billboard->unk_14)->vy;
             billboard->pos.vz += ((VECTOR*)billboard->unk_14)->vz;
@@ -454,7 +463,8 @@ MATCH static void Scene_BillboardSpawn(void) {
     }
 }
 
-MATCH static void func_801F8108(s32 x, s32 y) {
+/* func_801F8108 */
+MATCH static void Scene_CaptureRippleVRAM(s32 x, s32 y) {
     RECT rect;
     s32  width;
     s32  height;
@@ -479,7 +489,8 @@ MATCH static void func_801F8108(s32 x, s32 y) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MOVE));
 }
 
-MATCH static void func_801F81F4(u16 value) {
+/* func_801F81F4 */
+MATCH static void Scene_PushRippleWave(u16 value) {
     s32 count;
     s32 index;
 
@@ -487,12 +498,13 @@ MATCH static void func_801F81F4(u16 value) {
     do {
         index = count & BYTE_MASK;
         count -= 1;
-        D_801FE9EC[index] = D_801FE9EC[index - 1];
+        g_SceneRippleWaves[index] = g_SceneRippleWaves[index - 1];
     } while (count & BYTE_MASK);
-    D_801FE9EC[0] = value;
+    g_SceneRippleWaves[0] = value;
 }
 
-MATCH static void func_801F823C(s16 x, s16 y, s16 height, s16 width) {
+/* func_801F823C */
+MATCH static void Scene_DrawRippleOrb(s16 x, s16 y, s16 height, s16 width) {
     POLY_GT4* prim;
     s16       row;
     s32       half;
@@ -502,7 +514,7 @@ MATCH static void func_801F823C(s16 x, s16 y, s16 height, s16 width) {
     row = height - 1;
     for (i = 0; i < height * 2; i++) {
         half = SquareRoot0(height * height - row * row);
-        skew = (width * rsin(D_801FE9EC[i])) >> 12;
+        skew = (width * rsin(g_SceneRippleWaves[i])) >> 12;
         prim = (POLY_GT4*)g_GfxPrimCursor;
         row--;
         SetPolyGT4(prim);
@@ -546,7 +558,8 @@ MATCH static void func_801F823C(s16 x, s16 y, s16 height, s16 width) {
     }
 }
 
-MATCH static void func_801F8534(void) {
+/* func_801F8534 */
+MATCH static void Scene_StepRippleOrb(void) {
     s32     point[3];
     DVECTOR sxy;
     u8      camera[0x20];
@@ -560,13 +573,14 @@ MATCH static void func_801F8534(void) {
     SELF(Actor)->screen_x = sxy.vx;
     screen_y              = sxy.vy;
     SELF(Actor)->screen_y = screen_y;
-    func_801F8108((s16)SELF(Actor)->screen_x, (s16)screen_y);
-    func_801F81F4(SELF(Actor)->script_pc);
-    func_801F823C((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key, (s16)SELF(Actor)->script_section);
+    Scene_CaptureRippleVRAM((s16)SELF(Actor)->screen_x, (s16)screen_y);
+    Scene_PushRippleWave(SELF(Actor)->script_pc);
+    Scene_DrawRippleOrb((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key, (s16)SELF(Actor)->script_section);
 }
 
 /* Draw a 16-slice disc of blended quads around (x, y); the colours keep retail's store order, which setRGB0..3 change. */
-MATCH static void func_801F85F0(s16 x, s16 y, s16 radius) {
+/* func_801F85F0 */
+MATCH static void Scene_DrawRippleDisc(s16 x, s16 y, s16 radius) {
     POLY_GT4* prim;
     u16       angle;
     s32       a;
@@ -695,7 +709,7 @@ MATCH static u8 Scene_SparksUpdate(void) {
     spark = AREA_FALLING_SPARKS;
     for (i = 0; i < SCENA08_SPARK_COUNT; i += 1, spark += 1) {
         if (spark->header.active != 0) {
-            D_801FE8FC[spark->header.type](spark);
+            g_SceneAdultSparkSteps[spark->header.type](spark);
             live = 1;
             Scene_SparkDraw(spark);
         }
@@ -740,11 +754,12 @@ MATCH static void Scene_SparkStepFly(FallingSpark* spark) {
 
 /* func_801F95D4 */
 MATCH static void Scene_UpdateActorMode_801F95D4(void) {
-    SYS_DISPATCH_TASK(D_801FE908, mode, g_Self);
+    SYS_DISPATCH_TASK(g_SceneVignetteModes, mode, g_Self);
 }
 
-MATCH static void func_801F9618(void) {
-    func_801F9688();
+/* func_801F9618 */
+MATCH static void Scene_HoldMineVignette(void) {
+    Scene_DrawMineVignette();
     /* kept: the LOHU halfword compare matches retail; the plain u16 lvalue adds four bytes. */
     if (g_GameAreaId != AREA_ID_DAUNA_MINE_WORKER) {
         SELF(Actor)->header.mode += 1;
@@ -757,7 +772,8 @@ MATCH static void Scene_ClearActor(void) {
 }
 
 /* Draw the 16 semi-transparent segments of a screen-sized ellipse ring, dark at the inner edge and bright at the outer. */
-MATCH static void func_801F9688(void) {
+/* func_801F9688 */
+MATCH static void Scene_DrawMineVignette(void) {
     DVECTOR  inner;
     DVECTOR  outer;
     POLY_G4* prim;
@@ -796,16 +812,18 @@ MATCH static void func_801F9688(void) {
 
 /* func_801F986C */
 MATCH static void Scene_UpdateActorMode_801F986C(void) {
-    SYS_DISPATCH_TASK(D_801FE910, mode, g_Self);
+    SYS_DISPATCH_TASK(g_SceneShadowLeapModes, mode, g_Self);
 }
 
 /* Stores 60 in timer and increments mode of the current task. */
-MATCH static void func_801F98B0(void) {
+/* func_801F98B0 */
+MATCH static void Scene_WaitShadowLeap(void) {
     SELF(Actor)->timer = 60;
     SELF(Actor)->header.mode++;
 }
 
-MATCH static void func_801F98E0(void) {
+/* func_801F98E0 */
+MATCH static void Scene_StartShadowArc(void) {
     if (--SELF(Actor)->timer == 0) {
         SELF(Actor)->pos.x.fixed = 5308416;
         SELF(Actor)->pos.y.fixed = 4325376;
@@ -817,11 +835,12 @@ MATCH static void func_801F98E0(void) {
     }
 }
 
-MATCH static void func_801F995C(void) {
+/* func_801F995C */
+MATCH static void Scene_StepShadowWest(void) {
     SELF(Actor)->pos.x.fixed -= COORD_ONE;
     SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
     SELF(Actor)->vel.z -= 2097152;
-    func_801F9F8C(&SELF(Actor)->pos, 0x20, 8, 0);
+    Scene_DrawShadowDisc(&SELF(Actor)->pos, 0x20, 8, 0);
     if (SELF(Actor)->pos.x.fixed == 0x490000) {
         SELF(Actor)->vel.x = 14563;
         SELF(Actor)->vel.y = 65536;
@@ -832,19 +851,21 @@ MATCH static void func_801F995C(void) {
     }
 }
 
-MATCH static void func_801F9A10(void) {
+/* func_801F9A10 */
+MATCH static void Scene_StepShadowSouth(void) {
     SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
     SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
     SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
     SELF(Actor)->vel.z -= 2097152;
-    func_801F9F8C(&SELF(Actor)->pos, 0x20, 8, 0);
+    Scene_DrawShadowDisc(&SELF(Actor)->pos, 0x20, 8, 0);
     if (SELF(Actor)->pos.y.fixed == 0x4B0000) {
         SELF(Actor)->timer = 60;
         SELF(Actor)->header.mode += 1;
     }
 }
 
-MATCH static void func_801F9AC0(void) {
+/* func_801F9AC0 */
+MATCH static void Scene_StartShadowExit(void) {
     if (--SELF(Actor)->timer == 0) {
         SELF(Actor)->pos.x.fixed = 4915200;
         SELF(Actor)->pos.y.fixed = 4915200;
@@ -858,18 +879,20 @@ MATCH static void func_801F9AC0(void) {
     }
 }
 
-MATCH static void func_801F9B68(void) {
+/* func_801F9B68 */
+MATCH static void Scene_StepShadowExit(void) {
     SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
     SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
     SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
     SELF(Actor)->vel.z -= 1048576;
-    func_801F9F8C(&SELF(Actor)->pos, 0x20, 8, 0);
+    Scene_DrawShadowDisc(&SELF(Actor)->pos, 0x20, 8, 0);
     if (SELF(Actor)->pos.y.fixed == 0x360000) {
         Actor_Clear();
     }
 }
 
-MATCH static void func_801F9C00(void) {
+/* func_801F9C00 */
+MATCH static void Scene_StartFarmShadow(void) {
     Actor* work;
 
     work              = SELF(Actor);
@@ -882,17 +905,19 @@ MATCH static void func_801F9C00(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
 }
 
-MATCH static void func_801F9C58(void) {
+/* func_801F9C58 */
+MATCH static void Scene_StepFarmShadow(void) {
     SELF(Actor)->pos.y.fixed += COORD_ONE;
     SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
     SELF(Actor)->vel.z -= 2097152;
-    func_801F9F8C(&SELF(Actor)->pos, 0x20, 8, 0);
+    Scene_DrawShadowDisc(&SELF(Actor)->pos, 0x20, 8, 0);
     if (SELF(Actor)->pos.x.fixed == 0xF0000) {
         Actor_Clear();
     }
 }
 
-MATCH static void func_801F9CE0(void) {
+/* func_801F9CE0 */
+MATCH static void Scene_StartMikbaShadow(void) {
     Actor* work;
 
     work              = SELF(Actor);
@@ -904,11 +929,12 @@ MATCH static void func_801F9CE0(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
 }
 
-MATCH static void func_801F9D30(void) {
+/* func_801F9D30 */
+MATCH static void Scene_StepMikbaShadow(void) {
     SELF(Actor)->pos.y.fixed += COORD_ONE;
     SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
     SELF(Actor)->vel.z -= 2097152;
-    func_801F9F8C(&SELF(Actor)->pos, 0x20, 8, 4);
+    Scene_DrawShadowDisc(&SELF(Actor)->pos, 0x20, 8, 4);
     if (SELF(Actor)->pos.y.fixed > 0x18FFFF) {
         Actor_Clear();
     }
@@ -916,10 +942,11 @@ MATCH static void func_801F9D30(void) {
 
 /* func_801F9DBC */
 MATCH static void Scene_UpdateActorMode_801F9DBC(void) {
-    SYS_DISPATCH_TASK(D_801FE938, mode, g_Self);
+    SYS_DISPATCH_TASK(g_SceneSlashLineModes, mode, g_Self);
 }
 
-MATCH static void func_801F9E00(void) {
+/* func_801F9E00 */
+MATCH static void Scene_InitSlashLine(void) {
     Actor* work;
     u8     mode;
 
@@ -934,18 +961,20 @@ MATCH static void func_801F9E00(void) {
     work->header.mode = mode;
 }
 
-MATCH static void func_801F9E50(void) {
+/* func_801F9E50 */
+MATCH static void Scene_SweepSlashLine(void) {
     SELF(Actor)->pos.x.fixed -= TO_COORD(2);
     SELF(Actor)->vel.x -= TO_COORD(2);
-    func_801FA19C(&SELF(Actor)->pos, &SELF(Actor)->vel.x);
+    Scene_DrawSlashLine(&SELF(Actor)->pos, &SELF(Actor)->vel.x);
     if (SELF(Actor)->pos.x.fixed == 0x98000) {
         SELF(Actor)->header.mode += 1;
     }
 }
 
-MATCH static void func_801F9EC4(void) {
+/* func_801F9EC4 */
+MATCH static void Scene_CloseSlashLine(void) {
     SELF(Actor)->vel.x -= TO_COORD(2);
-    func_801FA19C(&SELF(Actor)->pos, &SELF(Actor)->vel.x);
+    Scene_DrawSlashLine(&SELF(Actor)->pos, &SELF(Actor)->vel.x);
     if (SELF(Actor)->vel.x == 622592) {
         SELF(Actor)->header.mode += 1;
     }
@@ -956,7 +985,8 @@ MATCH static void Scene_StepAdvanceActorMode(void) {
     Scene_AdvanceActorMode();
 }
 
-MATCH static void func_801F9F4C(void) {
+/* func_801F9F4C */
+MATCH static void Scene_EndSlashLine(void) {
     Scene_AdvanceActorMode();
 }
 
@@ -966,7 +996,8 @@ MATCH static void Scene_ClearActor_801F9F6C(void) {
 }
 
 /* Draws a dark half-transparent disc of line rows at the position, each row shifted by a random wobble. */
-MATCH static void func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 layer) {
+/* func_801F9F8C */
+MATCH static void Scene_DrawShadowDisc(WorldPos* pos, s32 unused, s16 jitter, s32 layer) {
     LINE_F2* line;
     DVECTOR  screen;
     DVECTOR  size;
@@ -1010,7 +1041,8 @@ MATCH static void func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 layer
     }
 }
 
-MATCH static void func_801FA19C(WorldPos* pos, s32* vx) {
+/* func_801FA19C */
+MATCH static void Scene_DrawSlashLine(WorldPos* pos, s32* vx) {
     LINE_G2* prim;
     DVECTOR  xy;
     MATRIX   camera;
@@ -1109,9 +1141,9 @@ MATCH void Scene_ModeEnterArea(void) {
         g_AreaDrawFlags          = 0;
         g_ScenarioState.step     = 8;
         g_ScenarioState.sub_step = 0;
-        D_801FEA70               = g_Game.members[0].facing;
-        D_801FEA74               = g_Game.members[0].pos.x.fixed;
-        D_801FEA78               = g_Game.members[0].pos.y.fixed;
+        g_SceneSavedFacing       = g_Game.members[0].facing;
+        g_SceneSavedPosX         = g_Game.members[0].pos.x.fixed;
+        g_SceneSavedPosY         = g_Game.members[0].pos.y.fixed;
     }
     if (g_GameAreaId == AREA_ID_MCNEIL_MANOR_AREA) {
         if (SYS_TestFlag(g_SceneFlags, 14) && !SYS_TestFlag(g_SceneFlags, 15)) {
@@ -1196,7 +1228,7 @@ MATCH static void Scene_ModeIdle(void) {
 }
 
 /* func_801FABA0 */
-MATCH static void Scene_Mode1Run(void) {
+MATCH static void Scene_RunAdultAwakening(void) {
     SpawnedActor* actor;
     SpawnedActor* spawned;
     u8*           character;
@@ -1341,7 +1373,7 @@ MATCH static void Scene_Mode1Run(void) {
 }
 
 /* func_801FB168 */
-MATCH static void Scene_Mode2Run(void) {
+MATCH static void Scene_EnterDaunaMine(void) {
     u8* step;
 
     step = &g_ScenarioState.sub_step;

@@ -12,12 +12,17 @@ Scene_RunActorStep = { addr = 0x801F6E10, type = "func", source = "dispatches a 
 Scene_SparkEmitterInit = { addr = 0x801F6E54, type = "func", source = "runs the actor event callback and starts the 0x40 frame countdown" }
 Scene_SparkEmitterRun = { addr = 0x801F6E90, type = "func", source = "every 8th frame takes a free spark and starts it" }
 Scene_SparkEmitterEnd = { addr = 0x801F6F14, type = "func", source = "clears the actor once no spark is alive" }
-func_801F6F48 = { addr = 0x801F6F48, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_StepAreaTint = { addr = 0x801F6F48, type = "func", source = "dispatches the current step of the Angel Tower area tint actor" }
+Scene_InitAreaTint = { addr = 0x801F6F8C, type = "func", source = "seeds the area tint sweep counter to -8 and advances to fading" }
+Scene_FadeAreaTint = { addr = 0x801F6FB0, type = "func", source = "steps the area tint level every sixteen frames until cleared" }
 Scene_UpdateActorStep_801F700C = { addr = 0x801F700C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_InitDropTrail = { addr = 0x801F7050, type = "func", source = "lifts the ribbon trail along a sixteen-step arc, plays SE 2, and reverses velocity" }
 Scene_TrailDropStep = { addr = 0x801F70F8, type = "func", source = "moves the trail back one cell and accelerates z until it reaches the target" }
 Scene_TrailWaitSound = { addr = 0x801F71C0, type = "func", source = "draws the trail and plays the sound when the timer ends" }
 Scene_PanelBrightenStep = { addr = 0x801F724C, type = "func", source = "runs the panel brighten step" }
 Scene_PanelFadeStep = { addr = 0x801F72E0, type = "func", source = "runs the panel fade step" }
+Scene_HoldDropPanel = { addr = 0x801F7364, type = "func", source = "advances the first hold step after the drop-trail panel fade" }
+Scene_EndDropPanel = { addr = 0x801F7384, type = "func", source = "advances the final step before clearing the drop-trail actor" }
 Scene_ClearActor = { addr = 0x801F73A4, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_UpdateActorStep_801F73C4 = { addr = 0x801F73C4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_EffectEmitterInit = { addr = 0x801F7408, type = "func", source = "puts the actor on the ground height and clears the effect rows" }
@@ -32,15 +37,23 @@ Scene_UpdateActorStep_801F786C = { addr = 0x801F786C, type = "func", source = "d
 Scene_BurstRingsStart = { addr = 0x801F78B0, type = "func", source = "places the burst buffer at the actor and starts the rings" }
 Scene_TurnBurstRight = { addr = 0x801F7960, type = "func", source = "turns the burst by 64" }
 Scene_UpdateActorStep_801F79EC = { addr = 0x801F79EC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_InitRingSparks = { addr = 0x801F7A30, type = "func", source = "places the ring-spark emitter at the lead actor and clears the spark pool" }
 Scene_BurstRingsRun = { addr = 0x801F7AB0, type = "func", source = "draws the rings and spawns a spark every fourth frame" }
 Scene_RunSparksThenClear = { addr = 0x801F7B68, type = "func", source = "Same body as the copies of Scene_RunSparksThenClear in 3 images: Runs Scene_SparksUpdate and clears the actor when done." }
 Scene_UpdateActorStep_801F7B9C = { addr = 0x801F7B9C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_BurstRingsStartAtLead = { addr = 0x801F7BE0, type = "func", source = "places the burst buffer at the leader and starts the rings" }
 Scene_TurnBurstLeft = { addr = 0x801F7C9C, type = "func", source = "turns the burst by -64" }
 Scene_UpdateActorStep_801F7D28 = { addr = 0x801F7D28, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_InitLightSphere = { addr = 0x801F7D6C, type = "func", source = "places the light-sphere actor at the lead actor and builds the sphere mesh" }
+Scene_StepLightSphere = { addr = 0x801F7DDC, type = "func", source = "draws the Angel Tower light sphere each frame until its timer ends" }
 Scene_UpdateActorStep_801F7E24 = { addr = 0x801F7E24, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_TrailPrime = { addr = 0x801F7E68, type = "func", source = "steps the trail 32 times and plays the sound when work 3 is set" }
 Scene_TrailGlideStep = { addr = 0x801F7EF8, type = "func", source = "moves the trail by the velocity until it reaches the target point" }
+Scene_HoldGlideTrail = { addr = 0x801F7FA4, type = "func", source = "holds the glide ribbon trail and transitions to panel brightening or clears" }
+Scene_BrightenGlidePanel = { addr = 0x801F805C, type = "func", source = "brightens the glide-trail panel overlay for its timer duration" }
+Scene_FadeGlidePanel = { addr = 0x801F80F0, type = "func", source = "fades the glide-trail panel overlay down for its timer duration" }
+Scene_HoldGlidePanel = { addr = 0x801F8174, type = "func", source = "advances the first hold step after the glide-trail panel fade" }
+Scene_EndGlidePanel = { addr = 0x801F8194, type = "func", source = "advances the final step before clearing the glide-trail actor" }
 Scene_ClearActor_801F81B4 = { addr = 0x801F81B4, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_SparkDraw = { addr = 0x801F81D4, type = "func", source = "draws one spark as a projected disc by its shade" }
 Scene_RunActorEvent = { addr = 0x801F8358, type = "func", source = "calls the event callback of the actor by callback_index" }
@@ -50,46 +63,81 @@ Scene_SparkStart = { addr = 0x801F8478, type = "func", source = "sets a spark ac
 Scene_SparksUpdate = { addr = 0x801F85D8, type = "func", source = "runs every active spark step by type and reports whether any is alive" }
 Scene_SparkStepGlow = { addr = 0x801F86BC, type = "func", source = "brightens the shade for life frames, then advances the spark type" }
 Actor_Wait = { addr = 0x801F8730, type = "func", source = "Counts the actor wait byte down reloads it at zero and advances the handler index." }
+Scene_RiseSpark = { addr = 0x801F8764, type = "func", source = "accelerates an active spark upward while brightening until its life expires" }
 Scene_DrawScreenDarken = { addr = 0x801F8804, type = "func", source = "subtractive full-screen tile" }
 Area_TrailUpdate = { addr = 0x801F88B8, type = "func", source = "Pushes the task position onto a chain of 32 points, projects every point to the screen with its width, and sets each point's angle from the headings to its neighbours." }
 Area_TrailDraw = { addr = 0x801F8BE8, type = "func", source = "Draws the trail as a ribbon: a fan at each end and two shaded POLY_G4 quads between each pair of points that differ on screen; one body shared by scena07, scena08 and area088." }
 MATH_AverageAngle = { addr = 0x801F8F40, type = "func", source = "Averages two 12-bit angles along the shorter arc." }
 GFX_DrawFan = { addr = 0x801F8F90, type = "func", source = "Draws a fan of eight semi-transparent POLY_G3 triangles from a screen point, the centre corner shaded by the colour byte; one body shared by scena07, scena08 and area088" }
+Scene_InitBurstRings = { addr = 0x801F90F4, type = "func", source = "normalizes burst ring lighting and projects the initial eight ring rows" }
 Scene_DrawBurstRings = { addr = 0x801F9330, type = "func", source = "Shifts the burst rings back one row, relights and reprojects the front ring, and draws them as a mesh fading by row." }
 Scene_DrawBurstColumn = { addr = 0x801F97E0, type = "func", source = "Draws 32 semi-transparent Gouraud quads between a ring of radius 32 and the ring 0x700 units higher." }
+Scene_DrawLightStreak = { addr = 0x801F9A80, type = "func", source = "draws a vertical translucent light streak and reports whether it hit ground" }
 Scene_DrawGroundRing = { addr = 0x801F9BDC, type = "func", source = "Draws a ring of 16 translucent triangles around the effect on the ground below it." }
 Scene_EffectRowsClear = { addr = 0x801F9DA8, type = "func", source = "zeroes the active byte of the 64 effect rows" }
 Scene_EffectRowFindFree = { addr = 0x801F9DD4, type = "func", source = "returns the first unused 32-byte effect row" }
 Scene_EffectRowStart = { addr = 0x801F9E10, type = "func", source = "fills a free effect row" }
 Scene_EffectRowsRun = { addr = 0x801F9EFC, type = "func", source = "draws and steps every active effect row" }
 Scene_BuildSphereMesh = { addr = 0x801FA01C, type = "func", source = "Builds the 482-vertex sphere mesh, fills its cap and band quad index tables, and shades each vertex against the normalized light direction." }
+Scene_DrawLightSphere = { addr = 0x801FA38C, type = "func", source = "projects the 482 sphere vertices and emits its 512 Gouraud quads" }
 Scene_RunFrame = { addr = 0x801FA65C, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
+Scene_InitAngelChapter = { addr = 0x801FA698, type = "func", source = "clears the Angel Tower chapter flag and advances to area entry mode" }
 Scene_ModeEnterArea = { addr = 0x801FA6B4, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801FAA2C, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_ModeIdle = { addr = 0x801FAA68, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
-Scene_Mode1Run = { addr = 0x801FAA70, type = "func", source = "port run 1 of the state table" }
-Scene_Mode2Run = { addr = 0x801FABD8, type = "func", source = "port run 2 of the state table" }
+Scene_RunDolphinIntro = { addr = 0x801FAA70, type = "func", source = "runs the Fairy Village Dolphin arrival message and camera fade-in" }
+Scene_RunDolphinBattle = { addr = 0x801FABD8, type = "func", source = "runs the Fairy Village Dolphin cutscene, camera pans, and boss encounter" }
 Scene_FairyVillageDolphinRun = { addr = 0x801FB6DC, type = "func", source = "scene mode 3 of the state_04 table, in the fairy_village_dolphin unit" }
-Scene_Battle30Part1Run = { addr = 0x801FB914, type = "func", source = "scene mode 4 of the state_04 table, in the battle_30 unit" }
-Scene_Battle30Part2Run = { addr = 0x801FC1C4, type = "func", source = "scene mode 5 of the state_04 table, in the battle_30 unit" }
-Scene_Mode6Run = { addr = 0x801FC2D0, type = "func", source = "port run 6 of the state table" }
-Scene_Mode8Run = { addr = 0x801FD35C, type = "func", source = "port run 8 of the state table" }
+Scene_RunGisshanBattle = { addr = 0x801FB914, type = "func", source = "runs the Mount Zublo eruption sequence and scripted Gisshan boss fight" }
+Scene_SpawnVolcanoRocks = { addr = 0x801FC094, type = "func", source = "spawns timed Mount Zublo eruption rock actors matching the scene timer" }
+Scene_RunUrkanCamp = { addr = 0x801FC1C4, type = "func", source = "runs the camp cutscene before Angel Tower and returns to the Urkan world map" }
+Scene_RunAngelTower = { addr = 0x801FC2D0, type = "func", source = "runs the Angel Tower Garr showdown, dragon-seal effects, collapse, and timeskip warp" }
+Scene_ShakeTowerCamera = { addr = 0x801FCFB4, type = "func", source = "applies the four-frame vertical camera tremor during Angel Tower collapse" }
+Scene_SpawnTowerRubble = { addr = 0x801FD000, type = "func", source = "spawns fourteen falling Angel Tower ceiling rubble actors with staggered delays" }
+Scene_RunLoanedGear = { addr = 0x801FD0DC, type = "func", source = "runs the weapon and armor chest pickup sequence for Beyd's loaned equipment" }
+Scene_WaitTidalNotice = { addr = 0x801FD35C, type = "func", source = "waits for the Tidal Caves boundary warning message to close" }
 Scene_DispatchActor = { addr = 0x801FD3BC, type = "func", source = "dispatches a scenario actor to its callback handler" }
-Scene_Mode7BeginAtStepByFlag34 = { addr = 0x801FD524, type = "func", source = "state 7 at step 0 or 0x14 by flag 34" }
-Scene_Mode7BeginAtStepByFlag35 = { addr = 0x801FD5A0, type = "func", source = "state 7 at step 0xA or 0x14 by flag 35" }
-Scene_Scenario7TestStepTrigger = { addr = 0x801FD67C, type = "func", source = "Scenario 7's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
-Scene_Battle30Part1Begin = { addr = 0x801FD960, type = "func", source = "trigger that sets the scene mode to 4 at step 0" }
+Scene_TriggerUrkanTalk = { addr = 0x801FD3FC, type = "func", source = "sets flag 10 and starts the Urkan Tapa actor dialogue script" }
+Scene_GrantGuildLetter = { addr = 0x801FD45C, type = "func", source = "sets flag 11, adds the Guild Letter vital item, and starts the actor script" }
+Scene_TriggerTowerDoor = { addr = 0x801FD4C4, type = "func", source = "sets flag 12 and starts the Angel Tower entrance actor script" }
+Scene_BeginLoanWeapon = { addr = 0x801FD524, type = "func", source = "starts the loaned weapon chest pickup sequence" }
+Scene_BeginLoanArmor = { addr = 0x801FD5A0, type = "func", source = "starts the loaned armor chest pickup sequence" }
+Scene_SpawnTowerEffect = { addr = 0x801FD610, type = "func", source = "allocates a type 0x49 Angel Tower visual effect actor in the requested mode" }
+Scene_CheckAngelStep = { addr = 0x801FD67C, type = "func", source = "checks step triggers across Urkan Tapa, Angel Tower, Tidal Caves, and Fairy Village" }
+Scene_BeginGisshanFight = { addr = 0x801FD960, type = "func", source = "triggers the Mount Zublo Gisshan encounter when crossing the summit ridge" }
 Scene_PartyHasGarr = { addr = 0x801FDA34, type = "func", source = "returns 1 when a party member is Garr" }
 Scene_DispatchByPosition = { addr = 0x801FDA98, type = "func", source = "dispatches a scene handler by position index" }
-Scene_Mode6BeginAtStep10 = { addr = 0x801FDAFC, type = "func", source = "trigger that sets the scene mode to 6 at step 10" }
+Scene_BeginAngelTower = { addr = 0x801FDAFC, type = "func", source = "starts the Angel Tower Garr confrontation sequence" }
 Scene_SetPartyRyuYoungNinaYoungMomo = { addr = 0x801FDB34, type = "func", source = "Streams the EMI family for young Ryu, young Nina and Momo, empties g_Game.party_size and joins the three with Party_MemberJoin." }
 Scene_SetPartyRyuYoungNinaYoungGarr = { addr = 0x801FDB80, type = "func", source = "Streams the EMI family for young Ryu, young Nina and Garr, empties g_Game.party_size and joins the three in that order with Party_MemberJoin." }
 Party_RemoveThirdMember = { addr = 0x801FDBCC, type = "func", source = "Removes the member in party slot 2." }
 Party_RemoveCompanions = { addr = 0x801FDBF4, type = "func", source = "Removes Garr and clears the joined flag of young Nina, Momo, Peco and Garr." }
 g_SceneEntityDispatch = { addr = 0x801FDD14, source = "scenario entity dispatch table" }
 g_SceneActorStepHandlers = { addr = 0x801FDD3C, source = "table Scene_RunActorStep dispatches by its mode, step or sub-step index" }
+g_SceneAreaTintSteps = { addr = 0x801FDD48, source = "step dispatch table for the Angel Tower area tint sweep actor" }
+g_SceneDropTrailSteps = { addr = 0x801FDD50, source = "step dispatch table for the dropping ribbon trail panel actor" }
+g_SceneStreakSteps = { addr = 0x801FDD70, source = "step dispatch table for the Angel Tower light-streak emitter actor" }
+g_SceneStreakMasks = { addr = 0x801FDD7C, source = "frame interval bitmasks per phase for light-streak spawning" }
+g_SceneStreakCounts = { addr = 0x801FDD84, source = "spawn count per phase for the light-streak emitter" }
+g_SceneColumnSteps = { addr = 0x801FDD8C, source = "step dispatch table for the Angel Tower burst-column actor" }
+g_SceneColumnMasks = { addr = 0x801FDD9C, source = "frame interval bitmasks per phase for burst-column growth" }
+g_SceneColumnDeltas = { addr = 0x801FDDA4, source = "size increments per phase for burst-column growth" }
+g_SceneRightRingSteps = { addr = 0x801FDDAC, source = "step dispatch table for the clockwise-rotating burst rings actor" }
+g_SceneRingSparkSteps = { addr = 0x801FDDB4, source = "step dispatch table for the burst-ring spark emitter actor" }
+g_SceneLeftRingSteps = { addr = 0x801FDDC0, source = "step dispatch table for the counterclockwise-rotating burst rings actor" }
+g_SceneSphereSteps = { addr = 0x801FDDC8, source = "step dispatch table for the Angel Tower light-sphere actor" }
+g_SceneGlideTrailSteps = { addr = 0x801FDDD0, source = "step dispatch table for the gliding ribbon trail panel actor" }
+g_SceneSparkCallbacks = { addr = 0x801FDDF0, source = "phase update callbacks for Angel Tower falling sparks" }
 g_SceneFrameHandlers = { addr = 0x801FDE10, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FDE1C, source = "table of Scene_ModeRun" }
+g_SceneVolcanoSpawns = { addr = 0x801FDE40, source = "timed coordinate records for Mount Zublo eruption rock spawns" }
+g_SceneTowerShakeY = { addr = 0x801FDE88, source = "four-frame vertical camera shake offsets for Angel Tower collapse" }
+g_SceneRubbleRecords = { addr = 0x801FDE8C, source = "fourteen actor spawn records for falling Angel Tower ceiling rubble" }
+g_SceneRubbleDelays = { addr = 0x801FDF7C, source = "initial drop delay frames paired with g_SceneRubbleRecords" }
 g_SceneActorDispatch = { addr = 0x801FDF8C, source = "scenario actor dispatch table" }
 g_ScenePositions = { addr = 0x801FDFA0, source = "scene position lookup table" }
 g_ScenePositionDispatch = { addr = 0x801FDFA8, source = "scene position dispatch handlers" }
+g_SceneBurstRecord = { addr = 0x801FDFBC, source = "pointer to the active burst-column world position and size record" }
+g_SceneBurstBuffer = { addr = 0x801FDFC0, source = "pointer to the active eight-row burst-rings projection buffer" }
+g_SceneSparkGlowPlayed = { addr = 0x801FDFC4, source = "one-shot flag tracking whether the spark glow sound effect has played" }
+g_SceneSparkRisePlayed = { addr = 0x801FDFC8, source = "one-shot flag tracking whether the spark rise sound effect has played" }

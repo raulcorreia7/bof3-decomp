@@ -2,14 +2,14 @@
 #include "scena07_00.h"
 #include "menu/save_data.h"
 
-static void func_801FD000(void);
-static void func_801FCFB4(void);
+static void Scene_SpawnTowerRubble(void);
+static void Scene_ShakeTowerCamera(void);
 
-static SpawnedActor* func_801FD610(u8 mode);
+static SpawnedActor* Scene_SpawnTowerEffect(u8 mode);
 
 /* Advances the scene through its messages and actor effects. */
 /* func_801FC2D0 */
-MATCH static void Scene_Mode6Run(void) {
+MATCH static void Scene_RunAngelTower(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
@@ -57,7 +57,7 @@ MATCH static void Scene_Mode6Run(void) {
         case 12: {
             SpawnedActor* actor;
             if (g_ScriptVars[0] == 3) {
-                actor                    = func_801FD610(0);
+                actor                    = Scene_SpawnTowerEffect(0);
                 actor->pos.x.fixed       = 0x160000;
                 actor->pos.y.fixed       = 0x3E0000;
                 g_ScenarioState.timer    = 0xC8;
@@ -67,7 +67,7 @@ MATCH static void Scene_Mode6Run(void) {
         }
         case 13:
             if (g_ScenarioState.timer == 0x88) {
-                func_801FD610(1);
+                Scene_SpawnTowerEffect(1);
             }
             if (g_ScenarioState.timer == 0) {
                 g_ScenarioState.sub_step = 14;
@@ -79,7 +79,7 @@ MATCH static void Scene_Mode6Run(void) {
         case 14: {
             SpawnedActor* actor;
             if (g_ScriptVars[0] == 7) {
-                actor                    = func_801FD610(0);
+                actor                    = Scene_SpawnTowerEffect(0);
                 actor->pos.x.fixed       = 0x360000;
                 actor->pos.y.fixed       = 0x410000;
                 g_ScenarioState.timer    = 0xA8;
@@ -92,7 +92,7 @@ MATCH static void Scene_Mode6Run(void) {
             if (g_ScenarioState.timer != 0) {
                 g_ScenarioState.timer--;
             } else {
-                landed              = func_801FD610(2);
+                landed              = Scene_SpawnTowerEffect(2);
                 landed->vx          = 0x270000;
                 landed->pos.x.fixed = 0x390000;
                 landed->pos.y.fixed = 0x410000;
@@ -153,7 +153,7 @@ MATCH static void Scene_Mode6Run(void) {
         case 22: {
             SpawnedActor* actor;
             if (g_ScriptVars[0] == 0x15) {
-                actor              = func_801FD610(9);
+                actor              = Scene_SpawnTowerEffect(9);
                 actor->unk_06      = 0;
                 actor->pos.x.fixed = 0x170000;
                 actor->pos.y.fixed = 0x3F0000;
@@ -174,7 +174,7 @@ MATCH static void Scene_Mode6Run(void) {
         case 23: {
             SpawnedActor* actor;
             if (g_ScenarioState.timer == 0) {
-                actor                    = func_801FD610(9);
+                actor                    = Scene_SpawnTowerEffect(9);
                 actor->unk_06            = 1;
                 actor->pos.x.fixed       = 0x2D0000;
                 actor->pos.y.fixed       = 0x410000;
@@ -259,10 +259,10 @@ MATCH static void Scene_Mode6Run(void) {
         case 32: {
             SpawnedActor* actor;
             if (g_ScriptVars[0] == 0x1F) {
-                actor                    = func_801FD610(3);
+                actor                    = Scene_SpawnTowerEffect(3);
                 actor->pos.x.fixed       = 0x258000;
                 actor->pos.y.fixed       = 0x410000;
-                actor                    = func_801FD610(4);
+                actor                    = Scene_SpawnTowerEffect(4);
                 actor->pos.x.fixed       = 0x258000;
                 actor->pos.y.fixed       = 0x410000;
                 g_ScenarioState.timer    = 0x70;
@@ -273,10 +273,10 @@ MATCH static void Scene_Mode6Run(void) {
         case 33: {
             SpawnedActor* actor;
             if (g_ScenarioState.timer == 0) {
-                actor                    = func_801FD610(5);
+                actor                    = Scene_SpawnTowerEffect(5);
                 actor->pos.x.fixed       = 0x258000;
                 actor->pos.y.fixed       = 0x410000;
-                actor                    = func_801FD610(8);
+                actor                    = Scene_SpawnTowerEffect(8);
                 actor->pos.x.fixed       = 0x258000;
                 actor->pos.y.fixed       = 0x410000;
                 g_ScenarioState.timer    = 0x3C;
@@ -300,10 +300,10 @@ MATCH static void Scene_Mode6Run(void) {
         case 35: {
             SpawnedActor* actor;
             if (g_ScenarioState.timer == 0) {
-                actor                    = func_801FD610(6);
+                actor                    = Scene_SpawnTowerEffect(6);
                 actor->pos.x.fixed       = 0x258000;
                 actor->pos.y.fixed       = 0x410000;
-                actor                    = func_801FD610(7);
+                actor                    = Scene_SpawnTowerEffect(7);
                 actor->pos.x.fixed       = 0x258000;
                 actor->pos.y.fixed       = 0x410000;
                 g_ScenarioState.timer    = 0x3C;
@@ -345,7 +345,7 @@ MATCH static void Scene_Mode6Run(void) {
             break;
         case 38:
             if (g_ScriptVars[0] == 0x27) {
-                func_801FD000();
+                Scene_SpawnTowerRubble();
                 g_ScenarioState.sub_step = 39;
             }
             break;
@@ -364,20 +364,22 @@ MATCH static void Scene_Mode6Run(void) {
             break;
     }
     if (g_ScenarioState.sub_step >= 0x20) {
-        func_801FCFB4();
+        Scene_ShakeTowerCamera();
     }
     if (g_ScenarioState.sub_step >= 0x27) {
-        func_801FCFB4();
+        Scene_ShakeTowerCamera();
     }
 }
 
-MATCH static void func_801FCFB4(void) {
-    u8 cam                   = D_801FDE88[g_FrameCount & 0x3];
+/* func_801FCFB4 */
+MATCH static void Scene_ShakeTowerCamera(void) {
+    u8 cam                   = g_SceneTowerShakeY[g_FrameCount & 0x3];
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetY      = g_AreaCameraOffsetY + ((cam << 24) >> 22);
 }
 
-MATCH static void func_801FD000(void) {
+/* func_801FD000 */
+MATCH static void Scene_SpawnTowerRubble(void) {
     u8 i;
     u8 index;
 
@@ -385,10 +387,10 @@ MATCH static void func_801FD000(void) {
         g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
         if (g_ScratchPad.cells.halves[0] != GAME_NONE) {
             index = i;
-            Actor_SpawnFromRecord(&D_801FDE8C[index * 17]);
+            Actor_SpawnFromRecord(&g_SceneRubbleRecords[index * 17]);
             COORD_INT(SELF(Actor)->pos.z) = 0xA00;
-            if (D_801FDF7C[index] != 0) {
-                g_CurrentActor->timer_75 = D_801FDF7C[index];
+            if (g_SceneRubbleDelays[index] != 0) {
+                g_CurrentActor->timer_75 = g_SceneRubbleDelays[index];
                 SELF(Actor)->vars[0]     = SELF(Actor)->header.mode;
                 SELF(Actor)->header.mode = 5;
             }
@@ -396,7 +398,8 @@ MATCH static void func_801FD000(void) {
     }
 }
 
-MATCH static void func_801FD0DC(void) {
+/* func_801FD0DC */
+MATCH static void Scene_RunLoanedGear(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -476,7 +479,7 @@ MATCH static void func_801FD0DC(void) {
 }
 
 /* func_801FD35C */
-MATCH static void Scene_Mode8Run(void) {
+MATCH static void Scene_WaitTidalNotice(void) {
     u8* timer;
 
     timer = &g_ScenarioState.sub_step;
@@ -492,27 +495,30 @@ MATCH static void Scene_Mode8Run(void) {
 
 static bool Scene_PartyHasGarr(void);
 
-MATCH static void func_801FD3FC(Actor* actor) {
+/* func_801FD3FC */
+MATCH static void Scene_TriggerUrkanTalk(Actor* actor) {
     SYS_SetFlag(g_SceneFlags, 10);
     Game_SetScriptActive();
     SCENE_START_ACTOR(actor, 3, 0x5);
 }
 
-MATCH static void func_801FD45C(Actor* actor) {
+/* func_801FD45C */
+MATCH static void Scene_GrantGuildLetter(Actor* actor) {
     SYS_SetFlag(g_SceneFlags, 11);
     Item_VitalAdd(VITAL_ITEM_GUILD_LETTER);
     Game_SetScriptActive();
     SCENE_START_ACTOR(actor, 4, 6);
 }
 
-MATCH static void func_801FD4C4(Actor* actor) {
+/* func_801FD4C4 */
+MATCH static void Scene_TriggerTowerDoor(Actor* actor) {
     SYS_SetFlag(g_SceneFlags, 12);
     Game_SetScriptActive();
     SCENE_START_ACTOR(actor, 9, 0x1D);
 }
 
 /* func_801FD524 */
-MATCH static void Scene_Mode7BeginAtStepByFlag34(void) {
+MATCH static void Scene_BeginLoanWeapon(void) {
     Game_SetScriptActive();
     g_ScriptVars[0] = 0;
     g_ScriptVars[1] = 0;
@@ -527,7 +533,7 @@ MATCH static void Scene_Mode7BeginAtStepByFlag34(void) {
 }
 
 /* func_801FD5A0 */
-MATCH static void Scene_Mode7BeginAtStepByFlag35(void) {
+MATCH static void Scene_BeginLoanArmor(void) {
     Game_SetScriptActive();
     g_ScriptVars[0] = 0;
     g_ScriptVars[1] = 0;
@@ -541,7 +547,8 @@ MATCH static void Scene_Mode7BeginAtStepByFlag35(void) {
     g_ScenarioState.step = 7;
 }
 
-MATCH static SpawnedActor* func_801FD610(u8 mode) {
+/* func_801FD610 */
+MATCH static SpawnedActor* Scene_SpawnTowerEffect(u8 mode) {
     SpawnedActor* slot;
     s32           index;
 
@@ -556,7 +563,7 @@ MATCH static SpawnedActor* func_801FD610(u8 mode) {
 }
 
 /* func_801FD67C */
-MATCH static s8 Scene_Scenario7TestStepTrigger(s32 x, s32 y) {
+MATCH static s8 Scene_CheckAngelStep(s32 x, s32 y) {
     if ((g_GameArea.area_id == AREA_ID_URKAN_TAPA) && (SYS_TestFlag(g_SceneFlags, 4) != 0) && (SYS_TestFlag(g_SceneFlags, 7) == 0) && (x == 0x348000) && ((u32)(FIX_INT(y) - 0x13) < 4U)) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 5;
@@ -609,7 +616,7 @@ MATCH static s8 Scene_Scenario7TestStepTrigger(s32 x, s32 y) {
 }
 
 /* func_801FD960 */
-MATCH static s32 Scene_Battle30Part1Begin(s32 x, s32 y) {
+MATCH static s32 Scene_BeginGisshanFight(s32 x, s32 y) {
     s32 value;
 
     if (g_GameArea.area_id == AREA_ID_MOUNT_ZUBLO_GISSHAN) {
@@ -643,7 +650,7 @@ MATCH static bool Scene_PartyHasGarr(void) {
 #include "overlays/scenario/shared/Scene_DispatchByPosition.inc.c"
 
 /* func_801FDAFC */
-MATCH static void Scene_Mode6BeginAtStep10(void) {
+MATCH static void Scene_BeginAngelTower(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 6;
     g_ScenarioState.sub_step = 0xA;

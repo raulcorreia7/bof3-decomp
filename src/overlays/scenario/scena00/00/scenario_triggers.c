@@ -1,12 +1,13 @@
 /* scena00: scenario triggers. */
 #include "scena00_00.h"
 
-static void func_801FBE88(void);
+static void Scene_RockTrainCage(void);
 static void Scene_ClearParty(void);
 static void Scene_ModeIdle_801FC810(void);
 
 /* Advances the scena00 transition sequence, handling input, camera state and audio cues. */
-MATCH void func_801FB924(void) {
+/* func_801FB924 */
+MATCH void Scene_RunCageEscape(void) {
     u16* counter;
     /* FAKE: keep the g_Game.members[0].unk_24 address for its masked load/store. */
     u8*  flags;
@@ -71,7 +72,7 @@ MATCH void func_801FB924(void) {
                 g_ScriptVars[1]      = 0;
                 g_ScriptVarsReq.byte = 0;
                 g_ScriptVars[2]      = 0x12;
-                func_801FBE88();
+                Scene_RockTrainCage();
                 *counter                 = 900;
                 g_ScenarioState.sub_step = 5;
             }
@@ -91,11 +92,11 @@ MATCH void func_801FB924(void) {
             if ((*counter & INPUT_DIRECTIONAL) != 0) {
                 g_ScriptVarsReq.byte = 0;
                 g_ScriptVars[1]++;
-                func_801FBE88();
+                Scene_RockTrainCage();
                 index = *counter >> 12;
-                if (D_801FCA64[index * 2] != 0) {
+                if (g_SceneCagePadActive[index * 2] != 0) {
                     SELF_SET((u8*)g_Actors);
-                    g_Actors[0].direction = D_801FCA65[index * 2];
+                    g_Actors[0].direction = g_SceneCagePadDirs[index * 2];
                     Script_Request(g_Actors[0].direction);
                 }
             } else {
@@ -174,7 +175,8 @@ MATCH void func_801FB924(void) {
 
 /* Scratchpad camera pointer cell, re-read on every use. */
 
-MATCH static void func_801FBE88(void) {
+/* func_801FBE88 */
+MATCH static void Scene_RockTrainCage(void) {
     u16* pad;
 
     pad           = &g_PadStates[0].pressed;
@@ -200,7 +202,8 @@ MATCH static void func_801FBE88(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
 }
 
-MATCH static void func_801FC01C(void) {
+/* func_801FC01C */
+MATCH static void Scene_SeedShatterSamples(void) {
     SceneSample* rec;
     u8*          base;
     s8           i;
@@ -264,7 +267,8 @@ typedef struct SceneLife {
     u8  unk_1A[0x0E];
 } SceneLife;
 
-MATCH static void func_801FC3A0(void) {
+/* func_801FC3A0 */
+MATCH static void Scene_StepShatterSamples(void) {
     SceneSample* rec;
     SceneLife*   dest;
     u8*          src_base;
@@ -362,7 +366,8 @@ MATCH s32 Scene_TestStepTrigger(s32 x) { /* func_801FC818 */
     return 0;
 }
 
-MATCH s32 func_801FC8F4(void) {
+/* func_801FC8F4 */
+MATCH s32 Scene_SkipMineTrigger(void) {
     return 0;
 }
 

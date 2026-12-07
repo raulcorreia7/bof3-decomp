@@ -84,14 +84,14 @@ MATCH static void Scene_McneilRun(void) {
             if (g_ScriptVars[0] != 0xB) {
                 break;
             }
-            func_801FD28C(0x92);
+            Scene_SeedLeadActor(0x92);
             g_ScenarioState.sub_step = 0xB;
             g_ScriptVars[0]          = 0xC;
             Scene_SetupParty(2);
             break;
         case 11:
             if (g_ScriptVars[0] == 0xD) {
-                func_801FD28C(0x93);
+                Scene_SeedLeadActor(0x93);
                 g_ScenarioState.sub_step = 0xC;
                 g_ScriptVars[0]          = 0xE;
             }

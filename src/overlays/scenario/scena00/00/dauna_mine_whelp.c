@@ -2,7 +2,7 @@
 #include "scena00_00.h"
 
 /* func_801FA7D8 */
-MATCH void Scene_DaunaMineWhelpPart1Run(void) {
+MATCH void Scene_RunWhelpAwakening(void) {
     u32  bit;
     u8   id;
     u8   value;
@@ -73,7 +73,7 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
             }
             /* FAKE: table load after the fade decrement. */
             do {
-                value = D_801FCA4C[g_FrameCount & 0xFu];
+                value = g_SceneQuakeOffsets[g_FrameCount & 0xFu];
             } while (0);
             (*fade)--;
             accum = &COORD_INT(g_AreaFocus.z);
@@ -100,7 +100,7 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
             D_80146866 = (D_80146866 - 1u);
             /* FAKE: the barrier is the schedule wall after the fade store. */
             FAKE_ORDER_FENCE();
-            value = D_801FCA4C[index_raw & 0xFu];
+            value = g_SceneQuakeOffsets[index_raw & 0xFu];
         }
         accumulate:
             {
@@ -232,8 +232,8 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
             count   = *counter;
             if (count != 0u) {
                 pos = &g_Actors[2].pos.x.fixed;
-                *pos += (s8)D_801FCA4C[count & 0xFu] << 11;
-                delta    = (((s8)D_801FCA4C[count & 0xFu])) << 11;
+                *pos += (s8)g_SceneQuakeOffsets[count & 0xFu] << 11;
+                delta    = (((s8)g_SceneQuakeOffsets[count & 0xFu])) << 11;
                 *counter = (count - 1u);
                 g_Actors[2].pos.y.fixed -= delta;
                 return;
@@ -270,10 +270,10 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
 }
 
 /* func_801FAF6C */
-MATCH void Scene_DaunaMineWhelpPart2Run(void) {
+MATCH void Scene_RunWhelpEscape(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            g_ScenarioState.sub_step = D_801FCA5C[g_GameArea.cell_type];
+            g_ScenarioState.sub_step = g_SceneWhelpRoomSteps[g_GameArea.cell_type];
             break;
 
         case 10:

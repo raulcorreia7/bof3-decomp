@@ -35,41 +35,58 @@ jtbl_801F7394 = { addr = 0x801F7394, type = "Callback", source = "The switch tab
 jtbl_801F73DC = { addr = 0x801F73DC, type = "Callback", source = "The switch table of func_801FC380: the jump targets of its jr dispatch." }
 Scene_DispatchEntity = { addr = 0x801F73F8, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F7400 = { addr = 0x801F7400, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
+Scene_InitAuraRing = { addr = 0x801F743C, type = "func", source = "resets the expanding aura ring angle and advances to drawing" }
+Scene_ExpandAuraRing = { addr = 0x801F745C, type = "func", source = "draws and expands the sixteen-quad aura ring until it dissipates" }
 Scene_ClearActor = { addr = 0x801F74CC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_UpdateActorMode = { addr = 0x801F74EC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_InitRingEmitter = { addr = 0x801F7530, type = "func", source = "arms the aura ring emitter timer and advances to spawning" }
+Scene_StepRingEmitter = { addr = 0x801F7554, type = "func", source = "spawns expanding aura rings at the actor every sixteen frames" }
 Scene_ClearActor_801F7640 = { addr = 0x801F7640, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_DrawAuraRing = { addr = 0x801F7660, type = "func", source = "draws one ring of sixteen shaded additive quads around a world point" }
 Scene_RunFrame = { addr = 0x801F7A78, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
-Scene_SelectFrameHandler1 = { addr = 0x801F7AB4, type = "func", source = "Sets the scene frame handler index D_80146872 to 1." }
+Scene_InitContestChapter = { addr = 0x801F7AB4, type = "func", source = "advances the Contest chapter frame handler to area entry mode" }
 Scene_ModeEnterArea = { addr = 0x801F7AC8, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F83EC, type = "func", source = "dispatches the state_04 table" }
 Scene_ModeIdle = { addr = 0x801F8428, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
+Scene_RunCafeVisit = { addr = 0x801F8430, type = "func", source = "runs the Coffee Shop cutscene and transfers into the Cafe" }
 Scene_ModeIdle_801F8554 = { addr = 0x801F8554, type = "func", source = "scene mode 2 of the state_04 table, in the scene_modes unit" }
 Scene_ModeIdle_801F855C = { addr = 0x801F855C, type = "func", source = "scene mode 3 of the state_04 table, in the scene_modes unit" }
-Scene_ContestOuterPart1Run = { addr = 0x801F8564, type = "func", source = "scene mode 4 of the state_04 table, in the contest_outer unit" }
-Scene_ContestOuterPart2Run = { addr = 0x801F87C4, type = "func", source = "scene mode 5 of the state_04 table, in the contest_outer unit" }
-Scene_ContestOuterPart3Run = { addr = 0x801F8B94, type = "func", source = "scene mode 6 of the state_04 table, in the contest_outer unit" }
-Scene_ContestOuterPart4Run = { addr = 0x801F8C1C, type = "func", source = "scene mode 7 of the state_04 table, in the contest_outer unit" }
-Scene_ContestOuterPart5Run = { addr = 0x801F8CAC, type = "func", source = "scene mode 8 of the state_04 table, in the contest_outer unit" }
-Scene_ContestOuterPart6Run = { addr = 0x801F8EB0, type = "func", source = "scene mode 9 of the state_04 table, in the contest_outer unit" }
-Scene_ContestOuterPart7Run = { addr = 0x801F9148, type = "func", source = "scene mode 10 of the state_04 table, in the contest_outer unit" }
-Scene_ContestOuterPart8Run = { addr = 0x801F92EC, type = "func", source = "scene mode 11 of the state_04 table, in the contest_outer unit" }
+Scene_RunDumpBattle = { addr = 0x801F8564, type = "func", source = "runs the Dump mutant scripted battle and Peco rescue" }
+Scene_RunPecoBirth = { addr = 0x801F87C4, type = "func", source = "runs the Dump gate puzzle and Peco's awakening and naming cutscene" }
+Scene_EndPlantReturn = { addr = 0x801F8B94, type = "func", source = "completes the return cutscene at the Plant after the Dump" }
+Scene_ShowPlantWarning = { addr = 0x801F8C1C, type = "func", source = "shows the Plant exit warning message before resting" }
+Scene_RunPlantRest = { addr = 0x801F8CAC, type = "func", source = "runs the Plant overnight rest, party heal, and departure to Eygnock Road" }
+Scene_RunContestTravel = { addr = 0x801F8EB0, type = "func", source = "runs the journey through Eygnock Road and Genmel to the Contest arena" }
+Scene_RunContestCheckin = { addr = 0x801F9148, type = "func", source = "runs the Contest Outer registration handoff based on partner choice" }
+Scene_ShowGorgeWarning = { addr = 0x801F92EC, type = "func", source = "shows the Maekyss Gorge boundary warning message" }
 Scene_ModeIdle_801F937C = { addr = 0x801F937C, type = "func", source = "scene mode 12 of the state_04 table, in the contest_outer unit" }
+Scene_SwapArenaPartner = { addr = 0x801F9384, type = "func", source = "runs the Contest waiting room prompt to swap between Momo and Peco" }
+Scene_PromptArenaEntry = { addr = 0x801F96E0, type = "func", source = "runs the Contest registration partner check and entry confirmation" }
 Scene_ModeIdle_801F989C = { addr = 0x801F989C, type = "func", source = "scene mode 15 of the state_04 table, in the 2AE0 unit" }
 Scene_ContestFirstFightRun = { addr = 0x801F98A4, type = "func", source = "scene mode 16 of the state_04 table, in the contest_first_fight unit" }
 Scene_EmitaiFightRun = { addr = 0x801FB66C, type = "func", source = "scene mode 17 of the state_04 table, in the emitai_fight unit" }
-Scene_GarrFightPart1Run = { addr = 0x801FBDBC, type = "func", source = "scene mode 18 of the state_04 table, in the garr_fight unit" }
-Scene_GarrFightPart2Run = { addr = 0x801FC2F0, type = "func", source = "scene mode 19 of the state_04 table, in the garr_fight unit" }
+Scene_RunGarrMatch = { addr = 0x801FBDBC, type = "func", source = "runs the Contest championship match against Garr and post-fight scene" }
+Scene_ShowGarrPrompt = { addr = 0x801FC2F0, type = "func", source = "shows the post-match prompt outside Garr's arena" }
+Scene_RunContestEnding = { addr = 0x801FC380, type = "func", source = "runs the post-Contest victory wrap-up and reunites the full party" }
+Scene_RunArenaPan = { addr = 0x801FC6A8, type = "func", source = "runs the Contest arena camera pan and spectator cutscene" }
+Scene_ShowArenaClosed = { addr = 0x801FC778, type = "func", source = "shows the message blocking re-entry into the Contest arena" }
+Scene_DetectArenaPartner = { addr = 0x801FC808, type = "func", source = "records whether Momo or Peco is currently in the field party" }
+Scene_SeedContestActor = { addr = 0x801FC8A0, type = "func", source = "allocates and seeds a cutscene field actor for the Contest party leader" }
 Scene_DispatchActor = { addr = 0x801FCA58, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_ModeIdle_801FCA98 = { addr = 0x801FCA98, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
-Scene_Mode21Begin = { addr = 0x801FCAA0, type = "func", source = "sets state Scene_Mode21Begin" }
-Scene_ContestOuterPart5Begin = { addr = 0x801FCB1C, type = "func", source = "trigger that sets the scene mode to 8 at step 0" }
-Scene_Mode12Begin = { addr = 0x801FCB80, type = "func", source = "trigger that sets the scene mode to 12 at step 0" }
+Scene_BeginArenaPan = { addr = 0x801FCAA0, type = "func", source = "starts the Contest arena camera pan once" }
+Scene_BeginPlantRest = { addr = 0x801FCB1C, type = "func", source = "starts the Plant overnight rest cutscene" }
+Scene_BeginContestWait = { addr = 0x801FCB80, type = "func", source = "enters the idle Contest wait state" }
+Scene_BeginPartnerSwap = { addr = 0x801FCBD4, type = "func", source = "starts the Contest partner swap prompt" }
 Scene_ContestFirstFightBegin = { addr = 0x801FCC28, type = "func", source = "trigger that sets the scene mode to 16 at step 0" }
 Scene_EmitaiFightBegin = { addr = 0x801FCC74, type = "func", source = "trigger that sets the scene mode to 17 at step 0" }
-Scene_GarrFightPart1Begin = { addr = 0x801FCCC0, type = "func", source = "trigger that sets the scene mode to 18 at step 0" }
+Scene_BeginGarrMatch = { addr = 0x801FCCC0, type = "func", source = "starts the Contest championship match against Garr" }
+Scene_PromptPartnerSwap = { addr = 0x801FCD0C, type = "func", source = "starts the Contest partner swap prompt from the alternate trigger" }
 Scene_CheckNever = { addr = 0x801FCD60, type = "func", source = "Returns 0; a placeholder verdict in the scene tables." }
-Scene_Scenario5TestStepTrigger = { addr = 0x801FCD68, type = "func", source = "Scenario 5's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
-Scene_Scenario5TestCellTrigger = { addr = 0x801FD110, type = "func", source = "Scenario 5's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
+Scene_CheckContestStep = { addr = 0x801FCD68, type = "func", source = "checks step triggers across the Plant, Dump, Cafe, Gorge, and Contest" }
+Scene_CheckContestCell = { addr = 0x801FD110, type = "func", source = "checks cell coordinate triggers in the Dump" }
+Scene_PullDumpLever = { addr = 0x801FD178, type = "func", source = "triggers the Dump lever sequence and plays the switch SE" }
+Scene_OpenDumpGate = { addr = 0x801FD208, type = "func", source = "triggers the Dump gate sequence for Peco's awakening" }
 Scene_JoinMomoNinaPeco = { addr = 0x801FD298, type = "func", source = "builds battlers and joins Momo, young Nina and Peco to the party for the scene" }
 Party_JoinNinaYoung = { addr = 0x801FD30C, type = "func", source = "Adds Nina Young to the party." }
 Party_JoinMomo = { addr = 0x801FD32C, type = "func", source = "Adds Momo to the party." }
@@ -88,6 +105,9 @@ Scene_RemovePeco = { addr = 0x801FD558, type = "func", source = "Removes charact
 Scene_RemoveRyuYoung = { addr = 0x801FD580, type = "func", source = "removes young Ryu from the party and restages party palettes" }
 g_SceneEntityDispatch = { addr = 0x801FD5A8, source = "scenario entity dispatch table" }
 g_SceneActorModeHandlers = { addr = 0x801FD5B4, source = "table of Scene_UpdateActorMode" }
+g_SceneContestSeedIds = { addr = 0x801FD5C0, source = "actor id list used to seed Contest lead party cutscene actors" }
 g_SceneFrameHandlers = { addr = 0x801FD5DC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FD5E8, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FD644, source = "scenario actor dispatch table" }
+g_SceneDumpCellTriggers = { addr = 0x801FD668, source = "cell coordinate trigger list for Dump lever and gate switches" }
+g_SceneDumpCellHandlers = { addr = 0x801FD674, source = "callback table for Dump cell coordinate triggers" }

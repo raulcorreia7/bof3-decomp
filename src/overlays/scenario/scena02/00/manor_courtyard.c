@@ -2,7 +2,7 @@
 #include "scena02_00.h"
 
 /* func_801F7C38 */
-MATCH static void Scene_ManorCourtyardPart1Run(void) {
+MATCH static void Scene_RunManorApproach(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScenarioState.sub_step = 1;
@@ -130,7 +130,7 @@ MATCH static void Scene_ModeIdle_801F8068(void) {
 }
 
 /* func_801F8070 */
-MATCH static void Scene_ManorCourtyardPart3Run(void) {
+MATCH static void Scene_RunWallInfiltration(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScenarioState.sub_step = 1;
@@ -188,7 +188,7 @@ MATCH static void Scene_ManorCourtyardPart3Run(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8264 */
-MATCH static void Scene_ManorCourtyardPart4Run(void) {
+MATCH static void Scene_ShowManorBoundary(void) {
     u8* state;
 
     state = &g_ScenarioState.sub_step;

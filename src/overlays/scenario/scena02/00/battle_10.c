@@ -4,7 +4,7 @@
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F9800 */
-MATCH static void Scene_Battle10Run(void) {
+MATCH static void Scene_RunGalleryFight(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
