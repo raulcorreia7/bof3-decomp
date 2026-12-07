@@ -16,9 +16,8 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
     u8*      types;
     Ability* ability;
 
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
-    /* The ability stock begins 0xB1A bytes past the window style the panel block opens with. */
-    types = MEM_PTR(u8, CHARACTER_BLOCK) + 0xB1A + (UI_ScrollList(&task->v.rows.first, &row_offset, &count, MEM_PTR(u8, &task->flags)) & BYTE_MASK);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    types = g_SaveData.ability_stock + (UI_ScrollList(&task->v.rows.first, &row_offset, &count, MEM_PTR(u8, &task->flags)) & BYTE_MASK);
     y     = task->pos.vy + (s8)row_offset;
     for (i = 0; i < count + 9; i++) {
         if (*types != 0) {
@@ -38,8 +37,8 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
         types++;
         y += 13;
     }
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, task->v.rows.shaded, CHARACTER_BLOCK->window_style);
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 146) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, task->v.rows.shaded, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, task->v.rows.shaded, g_SaveData.window_style);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 146) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, task->v.rows.shaded, g_SaveData.window_style);
     title_x = (Game_ReadCommand(D_801E5D1C) & BYTE_MASK) * 4 - 0x4E;
     UI_TextDraw((task->pos.vx - title_x), (task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, D_801E5D1C);
     TEXT_Format(g_UITextFormatBuffer, D_801D0E7C, Party_CountAbilities(CHAR_INDEX_RYU, 0xFF, 0) & BYTE_MASK, 0x80);
@@ -66,7 +65,7 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
         UI_SpriteDraw(task->pos.vx + (i + 11) * 8, task->pos.vy + 144, 0x1C, UI_SPRITE_ALT_PAGE);
     }
     UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 144, 0x1D, UI_SPRITE_ALT_PAGE);
-    UI_ListDrawScrollbar(D_8014546C, task->v.rows.first, task->pos.vx + 0x90, task->pos.vy + 0x18, 9, 0x80, 0x74);
+    UI_ListDrawScrollbar(g_SaveData.ability_stock, task->v.rows.first, task->pos.vx + 0x90, task->pos.vy + 0x18, 9, 0x80, 0x74);
 }
 
 /* Draws the skill-ability list panel of one character. */
@@ -149,7 +148,7 @@ MATCH void Menu_PackAbilityStock(void) {
     u8  j;
 
     for (i = 0; i < ABILITY_STOCK_SLOT_COUNT - 1; i++) {
-        abilities = D_8014546C;
+        abilities = g_SaveData.ability_stock;
         for (j = 0; j < ABILITY_STOCK_SLOT_COUNT - 1 - i; j++) {
             if (*abilities == 0 && *(abilities + 1) != 0) {
                 Menu_SwapBytes_801E1BB8(abilities, abilities + 1);
@@ -171,7 +170,7 @@ MATCH void Menu_SortAbilityStockByCostDescending(void) {
 
     Menu_PackAbilityStock();
     for (i = 0; i < ABILITY_STOCK_SLOT_COUNT - 1; i++) {
-        abilities = D_8014546C;
+        abilities = g_SaveData.ability_stock;
         for (j = 0; j < ABILITY_STOCK_SLOT_COUNT - 1 - i; j++) {
             current = *abilities;
             if (current != 0) {
@@ -196,7 +195,7 @@ MATCH void Menu_SortAbilityStockByCostAscending(void) {
 
     Menu_PackAbilityStock();
     for (i = 0; i < ABILITY_STOCK_SLOT_COUNT - 1; i++) {
-        abilities = D_8014546C;
+        abilities = g_SaveData.ability_stock;
         for (j = 0; j < ABILITY_STOCK_SLOT_COUNT - 1 - i; j++) {
             current = *abilities;
             if ((current != 0) && (*(abilities + 1) != 0) && (g_Abilities[current].cost > g_Abilities[*(abilities + 1)].cost)) {

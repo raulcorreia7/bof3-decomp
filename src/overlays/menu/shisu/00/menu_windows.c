@@ -12,12 +12,12 @@ MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s
     s32        y;
 
     clut = (u8)shaded ? 7 : 0;
-    UI_WindowDraw(px + 3, py + 3, MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT, (u8)shaded, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(px + 3, py + 3, MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT, (u8)shaded, g_SaveData.window_style);
     x = px;
     y = py;
     /* FAKE: the block keeps the x and y copies below the window call. */
     do {
-        records = (Character*)CHARACTER_BLOCK->records;
+        records = g_SaveData.characters;
         stats   = &records[character_index];
         Menu_DrawCharacterPortrait((px + 0x56) & HALF_MASK, (py + 2) & HALF_MASK, stats->character_id, (u8)shaded == 0 ? (stats->status >> 6) & 2 : 1);
         text_clut = clut & BYTE_MASK;
@@ -99,8 +99,8 @@ MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag) {
     /* FAKE: retail reserves 24 frame bytes between the outgoing arguments and the saved registers that no statement in the body uses. */
     FAKE_STACK_PADS(u8, 24);
 
-    UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 0x65, 0x25, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
-    character = (Character*)CHARACTER_BLOCK->records[index];
+    UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 0x65, 0x25, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    character = &g_SaveData.characters[index];
     text_x    = x;
     label_x   = text_x + 0x26;
     UI_TextDraw((flag == 0) ? text_x + 0x2C : label_x, (s16)(y + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (flag == 0) ? (u8*)&g_MenuLabelEquip[8] : (u8*)&g_MenuLabelEquip[0xC]);

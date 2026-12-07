@@ -51,7 +51,7 @@ MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
     }
     task->flags = g_MenuEquipChoiceIds[task->v.equip.cursor];
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     first  = UI_ScrollList(&task->v.equip.first, &scroll_y, &scroll_rows, (u8*)&task->u.addr.unk_10);
     ids    = &g_MenuEquipChoiceIds[first];
     counts = &g_MenuEquipChoiceCounts[first];
@@ -70,8 +70,8 @@ MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
         y += 13;
     }
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 146, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 146, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     title   = &g_MenuEquipTitles[task->v.equip.category];
     length  = Game_ReadCommand(*title);
     title_x = length * 4 - 78;

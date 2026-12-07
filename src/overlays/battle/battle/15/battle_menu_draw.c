@@ -134,7 +134,7 @@ MATCH static void Battle_DrawAPPanel(void) {
     FAKE_REG(s32, selection, "a3");
     Battle_DrawPanelFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.gauge.w, g_UIPanelCurrent->v.gauge.h);
 
-    style = &g_WindowStyle;
+    style = &g_SaveData.window_style;
     UI_WindowDraw((u16)(g_UIPanelCurrent->pos.vx + 6u), (u16)(g_UIPanelCurrent->pos.vy + 33u), (u16)(g_UIPanelCurrent->v.gauge.w * 8u - 15u), (u16)(g_UIPanelCurrent->v.gauge.h * 8u - 39u),
                   UI_WINDOW_STYLE_PLAIN, *style);
 
@@ -533,7 +533,7 @@ MATCH static void Battle_DrawTitledFrame(s16 x, s16 y, s32 unused_a, s32 unused_
     s32 shift;
     u8* style;
 
-    style = &g_WindowStyle;
+    style = &g_SaveData.window_style;
     UI_WindowDraw(x + 3, y + 3, 137, 130, UI_WINDOW_STYLE_PLAIN, *style);
     UI_WindowDraw(x + 3, y + 3, 137, 20, UI_WINDOW_STYLE_PLAIN, *style);
     UI_WindowDraw(x + 3, y + 122, 137, 8, UI_WINDOW_STYLE_PLAIN, *style);
@@ -843,8 +843,8 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
         y += 13;
     }
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 153, 20, task->v.items.dimmed, CHARACTER_BLOCK->window_style);
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 122, 153, 8, task->v.items.dimmed, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 153, 20, task->v.items.dimmed, g_SaveData.window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 122, 153, 8, task->v.items.dimmed, g_SaveData.window_style);
     title   = &g_MenuInventoryTitles[task->v.items.group];
     length  = Game_ReadCommand(*title);
     title_x = length * 4 - 78;
@@ -1013,8 +1013,8 @@ MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patc
     s32        left;
     s32        top;
 
-    UI_WindowDraw((u16)(x + 4), (u16)(y + 4), 0x78, 0xA3, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
-    chr = (Character*)CHARACTER_BLOCK->records[index];
+    UI_WindowDraw((u16)(x + 4), (u16)(y + 4), 0x78, 0xA3, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    chr = &g_SaveData.characters[index];
 
     shade = (u8)Game_ReadCommand((u8*)chr);
     left  = x;
@@ -1162,7 +1162,7 @@ MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
     }
     task->flags = g_MenuEquipChoiceIds[task->v.equip.cursor];
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 153, 130, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 153, 130, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     first  = UI_ScrollList(&task->v.equip.first, &scroll_y, &scroll_rows, (u8*)&task->u.addr.unk_10);
     ids    = &g_MenuEquipChoiceIds[first];
     counts = &g_MenuEquipChoiceCounts[first];
@@ -1181,8 +1181,8 @@ MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
         y += 13;
     }
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 153, 20, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 122, 153, 8, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 153, 20, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 122, 153, 8, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     title   = &g_MenuEquipTitles[task->v.equip.category];
     length  = Game_ReadCommand(*title);
     title_x = length * 4 - 78;
@@ -1227,7 +1227,7 @@ MATCH static void Battle_DrawUseEquipBoxes(s16 x, s16 y, u8 selected) {
     s16 slot_x;
     u8* style;
 
-    style = &g_WindowStyle;
+    style = &g_SaveData.window_style;
     UI_WindowDraw((u16)x, (u16)y, 45u, 20u, UI_WINDOW_STYLE_PLAIN, *style);
     UI_TextDraw((x + 12), (y + 3), selected != GAME_NONE && selected != 0 ? 7 : 0, MENU_LABEL_LENGTH, (u8*)&s_BattlePanelUseLabel);
     UI_SpriteDrawRun(x, y, selected == 0 ? s_BattlePanelUnselectedMarker : s_BattlePanelSelectedMarker, UI_SPRITE_ALT_PAGE);

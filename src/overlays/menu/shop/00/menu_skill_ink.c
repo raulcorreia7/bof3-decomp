@@ -372,7 +372,7 @@ MATCH void Menu_SkillInkSub2Step4(void) {
     u8  new_scroll;
     u8  old;
 
-    D_80148340 = *(s16*)&g_Abilities[D_8014546C[D_801483CB]].description;
+    D_80148340 = *(s16*)&g_Abilities[g_SaveData.ability_stock[D_801483CB]].description;
     D_80148624 = 1;
     D_80148628 = D_801483C4 + 7;
     cursor_y   = ((D_801483CB - D_801483CA) * 0xD) + 0x1A;
@@ -429,12 +429,12 @@ MATCH void Menu_SkillInkSub2Step4(void) {
     if (D_801483CD == 0) {
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
             item_ptr = (u8*)&g_Characters[D_801483A6] + DECOMP_OFFSETOF(Character, abilities.skill) + D_801483A7;
-            slot     = D_8014546C[*cursor_ptr];
+            slot     = g_SaveData.ability_stock[*cursor_ptr];
             if ((slot != 0) || (*item_ptr != 0)) {
-                swapped                 = *item_ptr;
-                *item_ptr               = slot;
-                D_8014546C[*cursor_ptr] = swapped;
-                cue                     = 0x103;
+                swapped                               = *item_ptr;
+                *item_ptr                             = slot;
+                g_SaveData.ability_stock[*cursor_ptr] = swapped;
+                cue                                   = 0x103;
                 goto block_32;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
@@ -544,7 +544,7 @@ MATCH void Menu_SkillInkSub3Step2(void) {
     u8   new_scroll;
     u8   old;
 
-    desc       = (u16*)&g_Abilities[D_8014546C[D_801483CB]].description;
+    desc       = (u16*)&g_Abilities[g_SaveData.ability_stock[D_801483CB]].description;
     D_80148340 = *desc;
     D_80148624 = 1;
     D_80148628 = D_801483C4;
@@ -601,7 +601,7 @@ MATCH void Menu_SkillInkSub3Step2(void) {
     if (D_801483CD == 0) {
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
             if (g_UIPanelTasks[4].v.skills.mark == GAME_NONE) {
-                if (D_8014546C[g_UIPanelTasks[4].v.skills.cursor] != 0) {
+                if (g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.cursor] != 0) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
                     g_UIPanelTasks[4].v.skills.mark = g_UIPanelTasks[4].v.skills.cursor;
                     return;
@@ -610,11 +610,11 @@ MATCH void Menu_SkillInkSub3Step2(void) {
                 return;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-            slot                                          = D_8014546C[g_UIPanelTasks[4].v.skills.cursor];
-            swapped                                       = D_8014546C[g_UIPanelTasks[4].v.skills.mark];
-            D_8014546C[g_UIPanelTasks[4].v.skills.mark]   = slot;
-            D_8014546C[g_UIPanelTasks[4].v.skills.cursor] = swapped;
-            g_UIPanelTasks[4].v.skills.mark               = GAME_NONE;
+            slot                                                        = g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.cursor];
+            swapped                                                     = g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.mark];
+            g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.mark]   = slot;
+            g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.cursor] = swapped;
+            g_UIPanelTasks[4].v.skills.mark                             = GAME_NONE;
             return;
         }
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {

@@ -522,7 +522,7 @@ MATCH void Menu_StatsChooseMember(void) {
     u16* pad_state;
     u16  pad_buttons;
 
-    panel_data = &g_WindowClut;
+    panel_data = &g_SaveData.window_clut;
     Menu_DrawClutStrip(*panel_data);
     panel_data += 0x15;
     selection                 = &D_80148656;
@@ -586,7 +586,7 @@ MATCH void Menu_StatsShowMember(void) {
     EXTERN_PARTY_CURSOR_S8;
     u8* records;
     u8* panel_data;
-    panel_data = &g_WindowClut;
+    panel_data = &g_SaveData.window_clut;
     Menu_DrawClutStrip(*panel_data);
     records = panel_data + 0x15;
     UI_MessageSetVariable(0, 5, g_CharSlot[g_PartyFieldOrder[D_80148656]] * PARTY_RECORD_STRIDE + records);
