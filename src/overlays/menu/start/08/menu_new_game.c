@@ -1,5 +1,6 @@
 /* The new game start: the countdown, then the first scene. */
 #include "start_08.h"
+#include "menu/save_data.h"
 
 extern void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style); /* local: void read; a sibling copy is s32 */
 
@@ -26,8 +27,8 @@ MATCH void Menu_StartNewGame(void) {
         SYS_ThreadReplace(Game_UpdateMain);
     }
     if (WINDOW_EFFECT_BUSY()) {
-        Menu_DrawClutStrip(g_WindowClut);
-        Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+        Menu_DrawClutStrip(g_SaveData.window_clut);
+        Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
         Menu_DrawConfigWindow(0x1C, 0x40);
         Menu_DrawConfigCommandRow(0, 0x70, 0x26);
     }

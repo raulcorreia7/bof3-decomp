@@ -1,5 +1,6 @@
 /* The item screen of the start menu: the category rows, the sort and the description panel. */
 #include "start_08.h"
+#include "menu/save_data.h"
 #include "menu/inventory.h"
 
 static void Menu_UpdateStartSortStep(s32 step_index);
@@ -36,7 +37,7 @@ MATCH void Menu_UpdateItems(void) {
 
 /* func_801D2DE8 */
 MATCH void Menu_ItemsOpen(void) {
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     Menu_ItemsOpenPanels();
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     D_801ED618 = 0;
@@ -49,7 +50,7 @@ MATCH void Menu_ItemsOpenWait(void) {
     u8* timer;
     u8  count;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     timer = &D_80148654;
     if (TIMER_EXPIRED(*timer)) {
         count      = D_80148651;
@@ -64,7 +65,7 @@ MATCH void Menu_ItemsChooseCommand(void) {
     s32 pad;
     u8  cursor;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     D_80148504.type                                               = 0;
     D_80148504.group_cursor                                       = 0xFF;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active                = 1;
@@ -160,7 +161,7 @@ MATCH void Menu_ItemsChooseItem(void) {
     s32 offset;
     u16 pad;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     step = &g_UIPanelTasks[13].v.items.type;
     mode = 3;
     if (D_801ED618 == 0) {
@@ -309,7 +310,7 @@ MATCH void Menu_ItemsClose(void) {
     u8  value;
     u8  i;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     counter  = &D_80148654;
     count    = *counter - 1;
     *counter = count;
@@ -342,7 +343,7 @@ MATCH void func_801D3884(void) {
     u8* state;
     u8* counter;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x17;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active            = 1;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx            = (u16)g_UIPanelTasks[MENU_START_PANEL_ITEMS].pos.vx + 0x2A;
@@ -399,7 +400,7 @@ MATCH void func_801D3A98(void) {
     u8             entry;
     u8*            rows;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor     = 0xFF;
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x18;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active            = 1;
@@ -452,7 +453,7 @@ MATCH void func_801D3D00(void) {
     s32              pressed;
     u32              span;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id =
         Item_GetDescription(g_UIPanelTasks[13].v.items.group, g_ItemCategoryIds[g_UIPanelTasks[13].v.items.group][g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]);
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 1;
@@ -544,7 +545,7 @@ MATCH void Menu_ItemsConfirmDiscard(void) {
     /* FAKE: retail keeps the toggle in s1; the best pure form (no pins) scores 16 rows. */
     FAKE_REG(s8*, toggle, "s1");
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     slot = &g_StartPanels[10];
     UI_MessageSetVariable(0, 0xC, Item_GetRecord(D_8014850E, g_ItemCategoryIds[D_8014850E][D_80148510]));
     D_801484CC                                     = 0x1A;
@@ -593,7 +594,7 @@ MATCH void Menu_ItemsChooseTarget(void) {
     u8  old;
     u8  result;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     items  = &g_ItemCategoryIds[g_UIPanelTasks[13].v.items.group][g_UIPanelTasks[13].v.items.cursor];
     counts = &g_ItemCategoryCounts[g_UIPanelTasks[13].v.items.group][g_UIPanelTasks[13].v.items.cursor];
     UI_MessageSetVariable(0, 0xC, (const u8*)&g_Items[*items]);
@@ -622,7 +623,7 @@ MATCH void Menu_ItemsChooseTarget(void) {
     }
 
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        result = Menu_Item_Use(g_CharSlot[g_PartyFieldOrder[*current]], *items, 0) & BYTE_MASK;
+        result = Menu_Item_Use(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][*current]], *items, 0) & BYTE_MASK;
         if ((result == 0) || (result == 4)) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             *counts -= 1;
@@ -659,7 +660,7 @@ MATCH void Menu_ItemsBrowseVital(void) {
     s32              pressed;
     u32              span;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id =
         Item_GetDescription(g_UIPanelTasks[13].v.items.group, g_ItemCategoryIds[g_UIPanelTasks[13].v.items.group][g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]);
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 1;
@@ -727,7 +728,7 @@ MATCH void Menu_ItemsBrowseVital(void) {
 
 /* func_801D485C */
 MATCH void Menu_ItemsWaitUse(void) {
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
 }
 
 /* func_801D4884 */
@@ -830,7 +831,7 @@ MATCH void Menu_ItemSortAllTargetsFirst(void) {
     Menu_ItemSortPack();
     i = 0;
     do {
-        row    = g_InventoryIds[0];
+        row    = g_SaveData.inventory_ids[0];
         mirror = row + 0x200;
         j      = 0;
         if (127 - (i & BYTE_MASK) > 0) {
@@ -869,7 +870,7 @@ MATCH void Menu_ItemSortSelectableFirst(void) {
 
     Menu_ItemSortPack();
     for (i = 0; (i & BYTE_MASK) < INV_SLOTS_PER_CATEGORY - 1; i++) {
-        a = g_InventoryIds[0];
+        a = g_SaveData.inventory_ids[0];
         c = a + 0x200;
         n = INV_SLOTS_PER_CATEGORY - 1 - (i & BYTE_MASK);
         j = 0;
@@ -912,13 +913,13 @@ MATCH void Menu_ItemSortWeaponsByPower(void) {
 
     Menu_ItemSortPack();
     for (ring = 0; (u32)(ring & BYTE_MASK) < INV_SLOTS_PER_CATEGORY - 1; ring += 1) {
-        left  = g_InventoryIds[1];
-        out   = g_InventoryIds[1] + 0x200;
+        left  = g_SaveData.inventory_ids[1];
+        out   = g_SaveData.inventory_ids[1] + 0x200;
         limit = 127 - (ring & BYTE_MASK);
         inner = 0;
         if (limit > 0) {
             span  = limit;
-            right = g_InventoryIds[1] + 1;
+            right = g_SaveData.inventory_ids[1] + 1;
             do {
                 left_id = *left;
                 if (left_id != 0) {
@@ -952,7 +953,7 @@ MATCH void Menu_ItemSortArmorsByPower(void) {
 
     Menu_ItemSortPack();
     for (i = 0; i < INV_SLOTS_PER_CATEGORY - 1; i++) {
-        ids  = g_InventoryIds[2];
+        ids  = g_SaveData.inventory_ids[2];
         qtys = ids + 0x200;
         for (j = 0; j < INV_SLOTS_PER_CATEGORY - 1 - i; j++) {
             current = *ids;
@@ -1007,7 +1008,7 @@ MATCH void Menu_ItemSortEquippableFirst(void) {
 
     Menu_ItemSortPack();
     type = D_80148504.group;
-    mask = 1 << g_CharSlot[g_PartyFieldOrder[D_80148656]];
+    mask = 1 << g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148656]];
     for (i = 0; i < INV_SLOTS_PER_CATEGORY - 1; i++) {
         left  = g_ItemCategoryIds[type];
         right = g_ItemCategoryCounts[type];
@@ -1036,7 +1037,7 @@ MATCH void Menu_UpdateEquip(void) {
 
 /* func_801D52E8 */
 MATCH void Menu_EquipOpen(void) {
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     Menu_EquipOpenPanels();
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     D_801ED620 = 0;
@@ -1057,7 +1058,7 @@ MATCH void Menu_EquipChooseCommand(void) {
     s32 pressed;
     u8  old;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id     = D_801EC440[(s8)D_801ED620];
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active                = 1;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx                = (u16)g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vx + (s8)D_801ED620 * 0x30;
@@ -1116,7 +1117,7 @@ MATCH void Menu_StartChooseMember(void) {
     u8             i;
 
     task = &g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME];
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     task->active                                         = 1;
     sel                                                  = &g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].pos.vx = g_UIPanelTasks[4].pos.vx;
@@ -1145,7 +1146,7 @@ MATCH void Menu_StartChooseMember(void) {
     if ((s8)D_801ED620 == 2) {
         Menu_PreviewLightestEquipment(task->v.items.cursor);
     }
-    UI_MessageSetVariable(0, 5, g_Characters[g_CharSlot[g_PartyFieldOrder[g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]]].name);
+    UI_MessageSetVariable(0, 5, g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]]].name);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = D_801EC448[(s8)D_801ED620];
     g_UIPanelTasks[MENU_START_PANEL_ITEMS].flags              = (u8)D_801EC450[(s8)D_801ED620];
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
@@ -1213,7 +1214,7 @@ MATCH void func_801D5A28(void) {
 
     task  = &g_UIPanelTasks[MENU_START_PANEL_CURSOR];
     group = &g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group;
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     task->active        = 1;
     task->pos.vx        = g_UIPanelTasks[MENU_START_PANEL_ITEMS].pos.vx + 6;
     task->pos.vy        = (u16)(g_UIPanelTasks[MENU_START_PANEL_ITEMS].pos.vy + (*group * 0xD + 0x57));
@@ -1251,7 +1252,7 @@ MATCH void func_801D5A28(void) {
     g_UIPanelTasks[14].v.equip.slot   = task->v.items.group;
     g_UIPanelTasks[14].v.equip.member = task->v.items.cursor;
     g_UIPanelTasks[14].v.equip.first  = s_SkillOrderGroups[g_UIPanelTasks[13].v.items.cursor][g_UIPanelTasks[13].v.items.group];
-    record                            = &g_Characters[g_CharSlot[g_PartyFieldOrder[task->v.items.cursor]]];
+    record                            = &g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][task->v.items.cursor]]];
     switch (task->v.items.group) {
         case EQUIP_SLOT_WEAPON:
         default:
@@ -1332,7 +1333,7 @@ MATCH void func_801D5E90(void) {
     u8             last_row;
     u8             next;
     u8             clut;
-    clut  = g_WindowClut;
+    clut  = g_SaveData.window_clut;
     panel = &g_UIPanelTasks[14];
     Menu_DrawClutStrip(clut);
     frame                                                     = panel + 7;
@@ -1420,7 +1421,7 @@ MATCH void func_801D62AC(void) {
     s32 cell_value;
     u8* cell;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     cell       = &D_80148654;
     cell_value = *cell + 1;
     *cell      = cell_value;
@@ -1458,7 +1459,7 @@ MATCH void func_801D639C(void) {
     choice = &g_SaveData.window_clut;
     Menu_DrawClutStrip(*choice);
     choice += 0x15;
-    record = (g_CharSlot[g_PartyFieldOrder[g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]] * PARTY_RECORD_STRIDE) + choice;
+    record = (g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]] * PARTY_RECORD_STRIDE) + choice;
     switch (g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group) {
         case EQUIP_SLOT_WEAPON:
         default:
@@ -1591,8 +1592,8 @@ MATCH static void Menu_PreviewStrongestEquipment(u8 character) {
     u8         i;
     u8         j;
 
-    character = g_CharSlot[g_PartyFieldOrder[character]];
-    record    = &g_Characters[character];
+    character = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][character]];
+    record    = &g_SaveData.characters[character];
 
     slots[EQUIP_SLOT_WEAPON] = &record->equip.weapon;
     slots[EQUIP_SLOT_SHIELD] = &record->equip.shield;
@@ -1642,8 +1643,8 @@ MATCH static void Menu_PreviewLightestEquipment(u8 character) {
     u8         i;
     u8         j;
 
-    character = g_CharSlot[g_PartyFieldOrder[character]];
-    record    = &g_Characters[character];
+    character = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][character]];
+    record    = &g_SaveData.characters[character];
 
     slots[EQUIP_SLOT_WEAPON] = &record->equip.weapon;
     slots[EQUIP_SLOT_SHIELD] = &record->equip.shield;
@@ -1696,7 +1697,7 @@ MATCH static void Menu_EquipApplyPreview(void) {
     u8         want;
 
     i       = 0;
-    record  = &g_Characters[g_CharSlot[g_PartyFieldOrder[g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]]];
+    record  = &g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]]];
     ptrs[0] = &record->equip.weapon;
     ptrs[1] = &record->equip.shield;
     ptrs[2] = &record->equip.helmet;
@@ -1725,7 +1726,7 @@ MATCH static void Menu_EquipLoadPreview(void) {
     s32 bit_index;
 
     index     = g_UIPanelTasks[14].flags;
-    bit_index = g_CharSlot[g_PartyFieldOrder[g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]];
+    bit_index = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]];
     if (((s32)(Item_GetEquipability(g_UIPanelTasks[14].v.equip.category, index) & BYTE_MASK) >> bit_index) & 0x1) {
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].flags = 0;
         record_index                                 = bit_index & BYTE_MASK;
@@ -1734,12 +1735,12 @@ MATCH static void Menu_EquipLoadPreview(void) {
         record_index                                 = bit_index & BYTE_MASK;
     }
     record                                                               = record_index;
-    g_EquipPreview[EQUIP_SLOT_WEAPON]                                    = g_Characters[record].equip.weapon;
-    g_EquipPreview[EQUIP_SLOT_SHIELD]                                    = g_Characters[record].equip.shield;
-    g_EquipPreview[EQUIP_SLOT_HELMET]                                    = g_Characters[record].equip.helmet;
-    g_EquipPreview[EQUIP_SLOT_ARMOR]                                     = g_Characters[record].equip.armor;
-    g_EquipPreview[EQUIP_SLOT_ACCESSORY_1]                               = g_Characters[record].equip.accessories[0];
-    g_EquipPreview[EQUIP_SLOT_ACCESSORY_2]                               = g_Characters[record].equip.accessories[1];
+    g_EquipPreview[EQUIP_SLOT_WEAPON]                                    = g_SaveData.characters[record].equip.weapon;
+    g_EquipPreview[EQUIP_SLOT_SHIELD]                                    = g_SaveData.characters[record].equip.shield;
+    g_EquipPreview[EQUIP_SLOT_HELMET]                                    = g_SaveData.characters[record].equip.helmet;
+    g_EquipPreview[EQUIP_SLOT_ARMOR]                                     = g_SaveData.characters[record].equip.armor;
+    g_EquipPreview[EQUIP_SLOT_ACCESSORY_1]                               = g_SaveData.characters[record].equip.accessories[0];
+    g_EquipPreview[EQUIP_SLOT_ACCESSORY_2]                               = g_SaveData.characters[record].equip.accessories[1];
     g_EquipPreview[g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group] = index;
 }
 
@@ -1747,13 +1748,13 @@ MATCH static void Menu_EquipLoadPreview(void) {
 MATCH static bool Menu_EquipClearSelectedSlot(void) {
     s32 record;
 
-    record                                 = g_CharSlot[g_PartyFieldOrder[g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]];
-    g_EquipPreview[EQUIP_SLOT_WEAPON]      = g_Characters[record].equip.weapon;
-    g_EquipPreview[EQUIP_SLOT_SHIELD]      = g_Characters[record].equip.shield;
-    g_EquipPreview[EQUIP_SLOT_HELMET]      = g_Characters[record].equip.helmet;
-    g_EquipPreview[EQUIP_SLOT_ARMOR]       = g_Characters[record].equip.armor;
-    g_EquipPreview[EQUIP_SLOT_ACCESSORY_1] = g_Characters[record].equip.accessories[0];
-    g_EquipPreview[EQUIP_SLOT_ACCESSORY_2] = g_Characters[record].equip.accessories[1];
+    record                                 = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]];
+    g_EquipPreview[EQUIP_SLOT_WEAPON]      = g_SaveData.characters[record].equip.weapon;
+    g_EquipPreview[EQUIP_SLOT_SHIELD]      = g_SaveData.characters[record].equip.shield;
+    g_EquipPreview[EQUIP_SLOT_HELMET]      = g_SaveData.characters[record].equip.helmet;
+    g_EquipPreview[EQUIP_SLOT_ARMOR]       = g_SaveData.characters[record].equip.armor;
+    g_EquipPreview[EQUIP_SLOT_ACCESSORY_1] = g_SaveData.characters[record].equip.accessories[0];
+    g_EquipPreview[EQUIP_SLOT_ACCESSORY_2] = g_SaveData.characters[record].equip.accessories[1];
     if (g_EquipPreview[g_UIPanelTasks[13].v.items.group] != 0) {
         g_EquipPreview[g_UIPanelTasks[13].v.items.group] = 0;
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].flags     = 0;

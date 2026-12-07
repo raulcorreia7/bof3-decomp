@@ -1,11 +1,12 @@
 /* The update, overlay load and return of the shop, fishing, ability menu and shisu modes. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 static inline void Game_RunMapLoadHandshake(void) {
     SYS_ThreadWait(1U);
     SYS_ThreadWait(1U);
     g_EmiStreamFlags = 0x20;
-    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
+    EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
     while (EMI_IsReady() == 0) {
         SYS_ThreadWait(1U);
     }
@@ -71,7 +72,7 @@ MATCH void Game_ShopLoadOverlay(void) {
 /* func_801983D8 */
 MATCH void Game_ShopReturn(void) {
     g_EmiStreamFlags = 0x20;
-    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
+    EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
     while (EMI_IsReady() == 0) {
         Area_RunLoadingFrame();
         SYS_ThreadWait(1u);
@@ -135,12 +136,12 @@ MATCH void Game_FishingReturn(void) {
 
     g_EmiStreamFlags = 0x20;
     g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
-    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
+    EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
     while (EMI_IsReady() == 0) {
         Fishing_RunSceneFrame();
         SYS_ThreadWait(1);
     }
-    selection = g_SndBGMId;
+    selection = g_SaveData.snd_bgm_id;
     if (selection != GAME_NONE && g_GamePrevSelection != selection) {
         SND_StartDecrescendo(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence, BGM_CUE_LEVEL_DEFAULT, 16);
     }
@@ -150,7 +151,7 @@ MATCH void Game_FishingReturn(void) {
         SYS_ThreadWait(1);
     }
     Game_RequestAreaChange(LOHU(g_GameLastAreaId), LOWU(g_GameLastX), LOWU(g_GameLastY), FACING_DOWN_RIGHT);
-    selection = g_SndBGMId;
+    selection = g_SaveData.snd_bgm_id;
     if (selection != GAME_NONE && g_GamePrevSelection != selection) {
         SND_SeqStop(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence);
     }

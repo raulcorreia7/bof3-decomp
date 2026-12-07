@@ -1,5 +1,6 @@
 /* The victory screen: the experience and zenny split, the item drops and the step to the level-up panel. */
 #include "batl_end_00.h"
+#include "menu/save_data.h"
 
 static u8  Battle_CountExpShareMembers(void);
 static s32 Battle_HasMidasStone(void);
@@ -29,7 +30,7 @@ MATCH static void Battle_VictoryExpSplit(void) {
     }
     TEXT_Format(g_TextVariables, D_801EEC04, g_Battle.outcome.reward_exp);
     g_BattleEventSlots[0].payload = UI_MessageGetText(5);
-    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
+    EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
     g_Battle.ui_mode += 1;
 }
 
@@ -155,8 +156,8 @@ MATCH static void Battle_OpenLevelUpPanel(void) {
         return;
     }
     func_801DE9A8((g_Battle.selection - 1) & BYTE_MASK);
-    g_Battle.level       = g_Characters[g_Battle.cursor.gene.column].level;
-    g_Battle.level_shown = g_Characters[g_Battle.cursor.gene.column].level + Battle_GetLevelUpGain(g_Battle.cursor.gene.column, 0);
+    g_Battle.level       = g_SaveData.characters[g_Battle.cursor.gene.column].level;
+    g_Battle.level_shown = g_SaveData.characters[g_Battle.cursor.gene.column].level + Battle_GetLevelUpGain(g_Battle.cursor.gene.column, 0);
     sprintf((char*)D_801490F8, D_801EEC04, g_Battle.level_shown);
     g_BattleEventSlots[0].payload = UI_MessageGetText(7);
     for (i = 1; i < 7; i++) {

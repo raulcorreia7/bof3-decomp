@@ -1,11 +1,12 @@
 /* area186: one source file; the bytes show no boundary inside this image. */
 #include "area186_13.h"
+#include "menu/save_data.h"
 
 /* area186's code in link order: one translation unit for the whole .text run. */
 
 MATCH void func_801F2C04(void) {
     u16 count;
-    s8* step = &g_SceneEventState.step;
+    s8* step = &g_SaveData.scene_event.step;
 
     switch (*step) {
         case 0:
@@ -21,23 +22,23 @@ MATCH void func_801F2C04(void) {
                 *party -= 0x1E0000;
                 Area_CellRefreshGrid();
             }
-            count = D_801448EE;
+            count = g_SaveData.scene_event_timer;
             count--;
-            D_801448EE = count;
+            g_SaveData.scene_event_timer = count;
             if (count == 0) {
-                g_ScriptVars[3] = 0x1C;
-                D_801448EE      = 0xF;
-                *step           = 1;
+                g_ScriptVars[3]              = 0x1C;
+                g_SaveData.scene_event_timer = 0xF;
+                *step                        = 1;
             }
             break;
         case 1:
-            count = D_801448EE;
+            count = g_SaveData.scene_event_timer;
             count--;
-            D_801448EE = count;
+            g_SaveData.scene_event_timer = count;
             if (count == 0) {
                 Game_RequestAreaChange(AREA_ID_MYRIA_STATION_AFTER_SAMPLES, 0x120000, 0x460000, AREA_ENTRY_MAP_LOADING | FACING_UP);
-                g_SceneEventState.mode = 0;
-                *step                  = 0;
+                g_SaveData.scene_event.mode = 0;
+                *step                       = 0;
             }
             break;
         case 10:
@@ -53,23 +54,23 @@ MATCH void func_801F2C04(void) {
                 *party += 0x1E0000;
                 Area_CellRefreshGrid();
             }
-            count = D_801448EE;
+            count = g_SaveData.scene_event_timer;
             count--;
-            D_801448EE = count;
+            g_SaveData.scene_event_timer = count;
             if (count == 0) {
-                g_ScriptVars[3] = 0x1C;
-                D_801448EE      = 0xF;
-                *step           = 11;
+                g_ScriptVars[3]              = 0x1C;
+                g_SaveData.scene_event_timer = 0xF;
+                *step                        = 11;
             }
             break;
         case 11:
-            count = D_801448EE;
+            count = g_SaveData.scene_event_timer;
             count--;
-            D_801448EE = count;
+            g_SaveData.scene_event_timer = count;
             if (count == 0) {
                 Game_RequestAreaChange(AREA_ID_MYRIA_STATION_AFTER_SAMPLES, 0x310000, 0x600000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
-                g_SceneEventState.mode = 0;
-                *step                  = 0;
+                g_SaveData.scene_event.mode = 0;
+                *step                       = 0;
             }
             break;
     }
@@ -94,13 +95,13 @@ MATCH static void func_801F2E58(s32 state) {
         g_PartyActors[0].unk_77      = 2;
     }
     Area_ScrollStartRoute(mode);
-    D_801448EE             = 0x96;
-    g_SceneEventState.mode = 0x27;
-    g_SceneEventState.step = state;
+    g_SaveData.scene_event_timer = 0x96;
+    g_SaveData.scene_event.mode  = 0x27;
+    g_SaveData.scene_event.step  = state;
 }
 
 MATCH void func_801F2F24(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, 88)) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 88)) {
         if (g_GameLastCellType == 1) {
             func_801F2E58(0xA);
         } else if (g_GameLastCellType == 2) {

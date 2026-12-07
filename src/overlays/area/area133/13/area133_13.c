@@ -1,5 +1,6 @@
 /* area133: one source file; the bytes show no boundary inside this image. */
 #include "area133_13.h"
+#include "menu/save_data.h"
 
 MATCH void func_801F2C1C(void) {
     Actor* work;
@@ -36,7 +37,7 @@ MATCH static void func_801F2CEC(void) {
     s32 result;
 
     SELF_SET((u8*)g_Game.members);
-    index     = g_PartyFieldOrder[0];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][0];
     y         = g_Game.members[0].screen_y.signed_value;
     x         = g_Game.members[0].screen_x.signed_value;
     selection = D_801F2DD4[index];

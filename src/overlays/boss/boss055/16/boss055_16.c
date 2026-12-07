@@ -1,5 +1,6 @@
 /* boss055: one source file; the bytes show no boundary inside this image. */
 #include "boss055_16.h"
+#include "menu/save_data.h"
 
 static void Boss_EnemyScriptMode(s32 mode);
 static void Boss_SpawnEnemyEffect(u8 mode, u8 index);
@@ -319,7 +320,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
         BOSS_SEND_PARTY_TO_ENDING_POSE(2)
         g_ScenarioState.sub_step = 15;
         Battle_EndToArea();
-        g_SndBGMId = BGM_NONE;
+        g_SaveData.snd_bgm_id = BGM_NONE;
         return;
     }
     Battle_EndDefeat();

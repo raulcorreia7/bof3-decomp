@@ -216,9 +216,9 @@ MATCH static void Area_SceneRunEvent(void) {
             }
             break;
         case 2:
-            g_ScriptVars[3]  = 0x20;
-            g_SceneEventMode = SCENE_EVENT_NONE;
-            *step            = 0;
+            g_ScriptVars[3]             = 0x20;
+            g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+            *step                       = 0;
             Game_RequestAreaChange(AREA_ID_MYRIA_STATION_WORKERS, TO_COORD(40), TO_COORD(99), AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
         case 10:
@@ -246,9 +246,9 @@ MATCH static void Area_SceneRunEvent(void) {
             }
             break;
         case 12:
-            g_ScriptVars[3]  = 0x20;
-            g_SceneEventMode = SCENE_EVENT_NONE;
-            *step            = 0;
+            g_ScriptVars[3]             = 0x20;
+            g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+            *step                       = 0;
             Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_AREA, TO_COORD(10), TO_COORD(25), AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
     }
@@ -270,19 +270,19 @@ MATCH static void Area_LiftRideInit(void) {
         g_PartyActors[0].unk_7E  = 0;
         COORD_INT(g_AreaFocus.z) = Area_HeightSample(x, y);
         g_AreaSceneMode          = 1;
-        if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 0x11) != 0) {
-            g_SceneEventMode = 0x21;
-            g_SceneEventStep = 0;
-            D_801448EE       = 0x5A;
+        if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 0x11) != 0) {
+            g_SaveData.scene_event.mode  = 0x21;
+            g_SaveData.scene_event.step  = 0;
+            g_SaveData.scene_event_timer = 0x5A;
         }
     }
     if (g_GameArea.last_area_id == AREA_ID_MYRIA_STATION_WORKERS) {
-        g_PartyActors[0].unk_77 = 2;
-        g_AreaSceneMode         = 2;
-        g_SceneEventMode        = 0x21;
-        g_SceneEventStep        = 0xA;
-        g_PartyActors[0].unk_7E = 0;
-        D_801448EE              = 0x5A;
+        g_PartyActors[0].unk_77      = 2;
+        g_AreaSceneMode              = 2;
+        g_SaveData.scene_event.mode  = 0x21;
+        g_SaveData.scene_event.step  = 0xA;
+        g_PartyActors[0].unk_7E      = 0;
+        g_SaveData.scene_event_timer = 0x5A;
     }
 }
 

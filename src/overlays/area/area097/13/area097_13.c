@@ -1,11 +1,12 @@
 /* area097: one source file; the bytes show no boundary inside this image. */
 #include "area097_13.h"
+#include "menu/save_data.h"
 
 /* area097's code in link order: one translation unit for the whole .text run. */
 
 MATCH void func_801F2C04(void) {
     u8* result;
-    s8* state = &g_SceneEventState.step;
+    s8* state = &g_SaveData.scene_event.step;
 
     switch (*state) {
         case 0:
@@ -16,9 +17,9 @@ MATCH void func_801F2C04(void) {
             result = &g_ScriptVars[3];
             if (*result == 2) {
                 Game_ClearScriptActive();
-                *result                = 0;
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                *state                 = 0;
+                *result                     = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                *state                      = 0;
             }
             break;
     }
@@ -29,9 +30,9 @@ MATCH s32 func_801F2C98(s32 x, s32 y) {
 
     if (y <= TO_COORD(58) && (FIX_INT(x) - 48) < 3U) {
         if ((facing < 2U || facing == FACING_UP_RIGHT) && Item_VitalHas(VITAL_ITEM_GUILD_LETTER) == 0) {
-            g_ScriptVars[3]        = 1;
-            g_SceneEventState.mode = 0xD;
-            g_SceneEventState.step = 0;
+            g_ScriptVars[3]             = 1;
+            g_SaveData.scene_event.mode = 0xD;
+            g_SaveData.scene_event.step = 0;
             return 1;
         }
         return 0;
@@ -42,7 +43,7 @@ MATCH s32 func_801F2C98(s32 x, s32 y) {
 /* func_801F2D28 */
 MATCH static s32 Area_TestGuildLetter(void) {
     if (Item_VitalHas(VITAL_ITEM_GUILD_LETTER)) {
-        SYS_SetFlag(g_SceneEventFlags, 35);
+        SYS_SetFlag(g_SaveData.scene_event_flags, 35);
     }
     return 0;
 }

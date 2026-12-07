@@ -35,7 +35,7 @@ MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
     ids     = g_ItemCategoryIds[task->v.equip.category];
     counts  = g_ItemCategoryCounts[task->v.equip.category];
     for (slot = 0; slot < INV_SLOTS_PER_CATEGORY; slot++) {
-        if ((Item_PassesTest(ITEM_TEST_EQUIPPABLE, g_CharSlot[g_PartyFieldOrder[task->v.equip.member]], task->v.equip.category, *ids) & BYTE_MASK) &&
+        if ((Item_PassesTest(ITEM_TEST_EQUIPPABLE, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][task->v.equip.member]], task->v.equip.category, *ids) & BYTE_MASK) &&
             (task->v.equip.category != ITEM_CATEGORY_ARMOR || task->v.equip.slot - EQUIP_SLOT_SHIELD == (Item_GetIcon(ITEM_CATEGORY_ARMOR, *ids) & BYTE_MASK) - ITEM_TYPE_SHIELD)) {
             choices++;
             g_MenuEquipChoiceIds[i]    = *ids;

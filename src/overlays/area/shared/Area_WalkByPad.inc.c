@@ -27,7 +27,7 @@
         if (SELF(Actor)->counter != 0) {                                                                                                                      \
             return;                                                                                                                                           \
         }                                                                                                                                                     \
-        if (g_Game.input != 0 && !(g_Characters[g_Game.current->character_index].status & STATUS_CONFUSED)) {                                                 \
+        if (g_Game.input != 0 && !(g_SaveData.characters[g_Game.current->character_index].status & STATUS_CONFUSED)) {                                        \
             g_Game.current->u.field.step.value = 0;                                                                                                           \
         }                                                                                                                                                     \
         if (Game_WorldMapRequest() & BYTE_MASK) {                                                                                                             \

@@ -1,5 +1,6 @@
 /* area021: one source file; the bytes show no boundary inside this image. */
 #include "area021_13.h"
+#include "menu/save_data.h"
 
 /* func_801F2C08 */
 MATCH void Area_DoNothing(void) {
@@ -12,7 +13,7 @@ MATCH void Area_AnswerPayZenny(void) {
 
     sel = g_UIMessageChoice;
     if (sel == 0) {
-        if (g_Zenny < 20) {
+        if (g_SaveData.zenny < 20) {
             request = 0x17;
         } else {
             Party_SpendZenny(20, 0);

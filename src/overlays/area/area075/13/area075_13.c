@@ -240,9 +240,9 @@ MATCH static void Area_AnswerForemanStartTest(void) {
 
     sel = g_UIMessageChoice;
     if (sel == 0) {
-        g_UIMessageState.request = MSG_AREA075_FOREMAN_START_TEST;
-        g_SceneEventState.step   = 0x14;
-        g_ScriptVars[0]          = 0x15;
+        g_UIMessageState.request    = MSG_AREA075_FOREMAN_START_TEST;
+        g_SaveData.scene_event.step = 0x14;
+        g_ScriptVars[0]             = 0x15;
     } else {
         g_UIMessageState.request = MSG_AREA075_FOREMAN_ASK_REPEAT;
     }
@@ -255,9 +255,9 @@ MATCH static void Area_AnswerForemanReady(void) {
     sel = g_UIMessageChoice;
     if (sel == 0) {
         MESSAGE_REQUEST_CLEAR();
-        g_SceneEventState.step = 0xF;
-        D_801448EE             = 0x1E;
-        g_ScriptVars[0]        = 0x14;
+        g_SaveData.scene_event.step  = 0xF;
+        g_SaveData.scene_event_timer = 0x1E;
+        g_ScriptVars[0]              = 0x14;
     } else {
         g_UIMessageState.request = MSG_AREA075_FOREMAN_ASK_READY;
     }
@@ -267,40 +267,40 @@ MATCH static void Area_AnswerForemanReady(void) {
  * music, hand the script request to the two actors and give the field back. */
 /* func_801F37EC */
 MATCH void Area_PressesEvent(void) {
-    switch (g_SceneEventStep) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             UI_ModeSet(UI_MODE_FADE_OUT);
-            g_SceneEventStep = 1;
+            g_SaveData.scene_event.step = 1;
             break;
         case 1:
             if (!g_SysThreads[2].state) {
-                g_AreaDrawFlags  = 0;
-                g_SceneEventStep = 2;
+                g_AreaDrawFlags             = 0;
+                g_SaveData.scene_event.step = 2;
             }
             break;
         case 2:
-            SYS_SetFlag(g_SceneEventFlags, 0x41);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x41);
             Game_RequestAreaChange(AREA_ID_STEEL_BEACH, 0x170000, 0x190000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GamePrevSelection = 0x58;
             /* The area's event flag word sits 0x50 bytes before g_SceneEventFlags. */
-            if (SYS_TestFlag(g_SceneEventFlags - 0x50, 1) != 0) {
+            if (SYS_TestFlag(g_SaveData.scene_event_flags - 0x50, 1) != 0) {
                 g_ScriptVars[0] = 0x13;
             } else {
                 g_ScriptVars[0] = 0;
             }
-            g_SceneEventStep = 3;
+            g_SaveData.scene_event.step = 3;
             break;
         case 3:
             if (!g_SysThreads[2].state) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
-                g_SceneEventStep = 4;
+                g_SaveData.scene_event.step = 4;
             }
             break;
         case 4:
             if (!g_SysThreads[2].state) {
-                g_ScriptVars[0]  = 1;
-                g_SceneEventStep = 5;
+                g_ScriptVars[0]             = 1;
+                g_SaveData.scene_event.step = 5;
             }
             break;
         case 5:
@@ -314,28 +314,28 @@ MATCH void Area_PressesEvent(void) {
                 *flags |= 8;
                 g_Self = &g_Actors[D_801F58D0];
                 Script_Request(2);
-                SELF(Actor)->mirror = 1;
-                g_SceneEventStep    = 6;
+                SELF(Actor)->mirror         = 1;
+                g_SaveData.scene_event.step = 6;
             }
             break;
         case 6:
             if (D_801F58CC < 0x579) {
-                D_801F58C0       = 0;
-                g_SceneEventStep = 7;
+                D_801F58C0                  = 0;
+                g_SaveData.scene_event.step = 7;
                 g_ScriptVars[0]++;
             }
             break;
         case 7:
             if (g_ScriptVars[0] == 6) {
-                D_801F58C0       = 2;
-                D_801F58C3       = 1;
-                g_SceneEventStep = 8;
+                D_801F58C0                  = 2;
+                D_801F58C3                  = 1;
+                g_SaveData.scene_event.step = 8;
             }
             break;
         case 8:
             if (D_801F58CA < 0x579) {
-                D_801F58C0       = 0;
-                g_SceneEventStep = 9;
+                D_801F58C0                  = 0;
+                g_SaveData.scene_event.step = 9;
                 g_ScriptVars[0]++;
             }
             break;
@@ -346,7 +346,7 @@ MATCH void Area_PressesEvent(void) {
                 UI_MessageStartArea(0x17);
                 g_GameStateIndex = GAME_REQUEST_MESSAGE;
                 *flags |= 4;
-                g_SceneEventStep = 0xA;
+                g_SaveData.scene_event.step = 0xA;
             }
             break;
         case 10:
@@ -356,34 +356,34 @@ MATCH void Area_PressesEvent(void) {
                 D_801F58C9 = 0;
                 g_Self     = &g_Actors[D_801F58D0];
                 Script_Request(2);
-                SELF(Actor)->mirror = 1;
-                g_SceneEventStep    = 0xB;
+                SELF(Actor)->mirror         = 1;
+                g_SaveData.scene_event.step = 0xB;
             }
             break;
         case 11:
             if (abs(D_801F58CA - D_801F58CC) >= 0x97) {
-                g_SceneEventStep = 0xC;
+                g_SaveData.scene_event.step = 0xC;
                 g_ScriptVars[0]++;
             }
             break;
         case 12:
             if (D_801F58CC < 0x47F) {
-                D_801F58C0       = 0;
-                g_SceneEventStep = 0xD;
+                D_801F58C0                  = 0;
+                g_SaveData.scene_event.step = 0xD;
                 g_ScriptVars[0]++;
             }
             break;
         case 13:
             if (g_ScriptVars[0] == 0xC) {
                 Area_ContestReset();
-                g_SceneEventStep = 0xE;
+                g_SaveData.scene_event.step = 0xE;
             }
             break;
         case 15: {
             u16* timer = &g_SaveData.scene_event_timer;
 
             if (TIMER_EXPIRED(*timer)) {
-                g_SceneEventStep = 4;
+                g_SaveData.scene_event.step = 4;
             }
         } break;
         case 20:
@@ -399,7 +399,7 @@ MATCH void Area_PressesEvent(void) {
                 Script_Request(2);
                 SELF(Actor)->mirror = 0;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
-                g_SceneEventStep = 0x15;
+                g_SaveData.scene_event.step = 0x15;
             }
             break;
         case 21:
@@ -408,34 +408,34 @@ MATCH void Area_PressesEvent(void) {
         case 30:
             g_Actors[D_801F58D0].unk_7E += 1;
             g_Game.members[0].u.field.unk_122 += 1;
-            g_SceneEventStep = 0x1F;
+            g_SaveData.scene_event.step = 0x1F;
             break;
         case 31:
             if (g_ScriptVars[0] == 0x1A) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
-                SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], BGM_CUE_LEVEL_DEFAULT, 0x20);
-                g_SceneEventStep = 0x20;
+                SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4], g_SelectionSequences[g_SaveData.snd_bgm_id * 4], BGM_CUE_LEVEL_DEFAULT, 0x20);
+                g_SaveData.scene_event.step = 0x20;
             }
             break;
         case 32:
             if (!g_SysThreads[2].state) {
                 g_AreaDrawFlags = 0;
-                SND_SeqStop(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4]);
+                SND_SeqStop(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4], g_SelectionSequences[g_SaveData.snd_bgm_id * 4]);
                 SND_XAStartStream(6, 1);
                 UI_MessageStartArea(0x1B);
-                g_GameStateIndex = GAME_REQUEST_MESSAGE;
-                g_SceneEventStep = 0x21;
+                g_GameStateIndex            = GAME_REQUEST_MESSAGE;
+                g_SaveData.scene_event.step = 0x21;
             }
             break;
         case 33:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE && (SND_XAIsIdle() & BYTE_MASK) != 0) {
-                g_SceneEventStep = 0x22;
+                g_SaveData.scene_event.step = 0x22;
             }
             break;
         case 34:
-            SYS_ClearFlag(g_SceneEventFlags, 0x41);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 0x41);
             Game_RequestAreaChange(AREA_ID_STEEL_BEACH, 0x198000, 0x1B8000, AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
-            g_SceneEventStep = 0x23;
+            g_SaveData.scene_event.step = 0x23;
             break;
         case 35:
             if (!g_SysThreads[2].state) {
@@ -443,14 +443,14 @@ MATCH void Area_PressesEvent(void) {
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScriptVars[0] = 1;
                 Game_ClearScriptActive();
-                g_SceneEventMode = SCENE_EVENT_NONE;
-                g_SceneEventStep = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
         default:
             break;
     }
-    if ((u8)(g_SceneEventStep - 6) < 9) {
+    if ((u8)(g_SaveData.scene_event.step - 6) < 9) {
         Area_ContestRunPhase();
     }
 }
@@ -468,7 +468,7 @@ MATCH static s32 Area_TestStepTrigger(s32 entry_x, s32 entry_y) {
 /* func_801F3FF4 */
 MATCH static void Area_StartGeneFoundEvent(void) {
     Scene_StartEvent(0x2C, 0);
-    g_SceneEventState.selection = 0xC;
+    g_SaveData.scene_event.selection = 0xC;
 }
 
 /* func_801F4034 */
@@ -577,7 +577,7 @@ MATCH static void Area_ContestPhasePlay(void) {
 /* func_801F443C */
 MATCH static void Area_ContestPhaseMissed(void) {
     SYS_SetFlag((u8*)&D_80144ED8, 1U);
-    g_SceneEventState.step = 0x1E;
+    g_SaveData.scene_event.step = 0x1E;
 }
 
 /* Clears event flag 0x41 and, in scenario 10, starts the area's party transition. */
@@ -585,17 +585,17 @@ MATCH static void Area_ContestPhaseMissed(void) {
 MATCH static void Area_ContestPhaseReached(void) {
     u8* actor_id;
 
-    SYS_ClearFlag(g_SceneEventFlags, 0x41);
+    SYS_ClearFlag(g_SaveData.scene_event_flags, 0x41);
     if (g_ScenarioState.scenario_id == 10) {
-        SYS_SetFlag(g_SceneEventFlags - 0x50, 0);
+        SYS_SetFlag(g_SaveData.scene_event_flags - 0x50, 0);
         actor_id                   = &D_801F58D1;
         g_Actors[*actor_id].unk_77 = 4;
         g_Actors[*actor_id].unk_7E = 0;
         FAKE_BARRIER(); /* FAKE: keeps the second actor's id load below the first actor's halfword store. */
         g_Actors[D_801F58D0].unk_77 = 5;
         g_Actors[D_801F58D0].unk_7E = 0;
-        g_SceneEventState.mode      = 0;
-        g_SceneEventState.step      = 0;
+        g_SaveData.scene_event.mode = 0;
+        g_SaveData.scene_event.step = 0;
         g_ScenarioState.step        = 5;
         g_ScenarioState.sub_step    = 0;
         Scene_SetupParty(5);

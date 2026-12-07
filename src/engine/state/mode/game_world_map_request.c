@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* func_801B6674 */
 MATCH bool Game_WorldMapRequest(void) {
@@ -25,7 +26,7 @@ MATCH bool Game_WorldMapRequest(void) {
             Game_RequestAreaChange(g_GameEntryAreaId, g_GameEntryPosX, g_GameEntryPosY, g_GameEntryFacing);
             return 1;
         }
-        g_SceneEventState.mode = 0x37;
+        g_SaveData.scene_event.mode = 0x37;
         ACTOR_CLEAR_STEP();
         return 1;
     }
@@ -59,7 +60,7 @@ MATCH bool Game_WorldMapRequest(void) {
         return 1;
     }
     if ((pressed & g_InputMasks[WORLD_INPUT_LOCATION_GUIDE]) && (u8)(cell + 0x60) < 2) {
-        g_SceneEventState.mode = 0x1B;
+        g_SaveData.scene_event.mode = 0x1B;
         if (!(flags & AREA_LOAD_FLAG_NO_ACTOR_SCRIPT)) {
             Actor_RequestRoute(SELF(Actor)->direction);
         }

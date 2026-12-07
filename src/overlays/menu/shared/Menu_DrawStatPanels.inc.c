@@ -80,7 +80,7 @@ MATCH void Menu_DrawEquipmentPanel(s16 x, s16 y, u8 record_index) {
     u8                   row;
 
     Menu_DrawFilledPanel(x, y, MENU_EQUIPMENT_PANEL_WIDTH, MENU_EQUIPMENT_PANEL_HEIGHT);
-    record = &g_Characters[record_index];
+    record = &g_SaveData.characters[record_index];
     UI_TextDraw((s16)(x + MENU_EQUIPMENT_CAPTION_X), (s16)(y + MENU_EQUIPMENT_CAPTION_Y), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_MenuLabelEquip);
     UI_IconDrawCell(0, (s32)(u16)(x + MENU_EQUIPMENT_EMBLEM_X), (s32)(u16)(y + MENU_EQUIPMENT_EMBLEM_Y), MENU_EQUIPMENT_EMBLEM_SIZE, MENU_EQUIPMENT_EMBLEM_SIZE, GFX_COLOR_NEUTRAL);
 

@@ -1,5 +1,6 @@
 /* area118: code that recurs in other area overlays. */
 #include "area118_13.h"
+#include "menu/save_data.h"
 
 #include "overlays/area/shared/Area_FindTriggerBox.h"
 
@@ -40,7 +41,7 @@ MATCH void func_801F4CD0(void) {
                 saved->param.vars |= BIT(index);
                 g_AreaWalkFlags |= BIT(index);
                 SELF(PartyMember)->facing = D_801F5998[bounds * 6];
-                if (SYS_TestFlag(g_SceneEventFlags, D_801F5999[bounds * 6]) != 0) {
+                if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F5999[bounds * 6]) != 0) {
                     SELF(PartyMember)->facing ^= 4;
                 }
                 Script_Request(SELF(PartyMember)->facing);
@@ -53,7 +54,7 @@ MATCH void func_801F4CD0(void) {
                 }
             } else {
                 type = D_801F5994[bounds * 6 + 4];
-                if (SYS_TestFlag(g_SceneEventFlags, D_801F5999[bounds * 6]) != 0) {
+                if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F5999[bounds * 6]) != 0) {
                     type ^= 4;
                 }
                 if (SELF(PartyMember)->facing != type) {
@@ -96,10 +97,10 @@ MATCH s32 func_801F502C(s32 x, s32 y) {
     if (i == 1) {
         return 0;
     }
-    if (SYS_TestFlag(g_SceneEventFlags, 0x1C) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {
         return 0;
     }
-    SYS_ToggleFlag(g_SceneEventFlags, D_801F59E3[i * 4]);
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F59E3[i * 4]);
     Scene_StartToggleLock(0xF);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
     return 1;

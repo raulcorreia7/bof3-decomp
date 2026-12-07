@@ -132,8 +132,6 @@ extern s8          g_SceneEventMode;
 extern s8          g_SceneEventStep;
 /* D_801448ED */
 extern u8          g_SceneEventSelection;
-/* D_801448F8 */
-extern u8          g_SavedScriptVars[4];
 /* D_80144951 */
 extern volatile u8 g_SndMono;
 /* D_80144952 */

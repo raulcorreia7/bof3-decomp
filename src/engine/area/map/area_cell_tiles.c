@@ -1,5 +1,6 @@
 /* The area cell palette, tile to quad, quad find, add and tint. */
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 #include <inline_c.h>
 
 /* Probes the bundle cell grid. */
@@ -488,10 +489,10 @@ MATCH s8 Area_TestCondition(s32 request) {
         return ((request & BYTE_MASK) ^ g_SceneRecord.sbyte) == 0;
     }
     if ((tag & 0xFF00) < 0x2000) {
-        return SYS_TestFlag(g_SceneFlagRows[shifted >> 24], request & BYTE_MASK);
+        return SYS_TestFlag(g_SaveData.scene_flag_rows[shifted >> 24], request & BYTE_MASK);
     }
     if ((tag & 0xFF00) < 0x4000) {
-        return SYS_TestFlag(g_SceneFlagRows[(shifted >> 24) & 0x1F], request & BYTE_MASK) == 0;
+        return SYS_TestFlag(g_SaveData.scene_flag_rows[(shifted >> 24) & 0x1F], request & BYTE_MASK) == 0;
     }
     return tag & 0x1;
 }

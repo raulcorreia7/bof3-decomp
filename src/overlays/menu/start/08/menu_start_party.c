@@ -1,5 +1,6 @@
 /* The party and formation screens of the start menu. */
 #include "start_08.h"
+#include "menu/save_data.h"
 
 static void Menu_OpenFormation();
 static void Menu_OpenPartyChange(u16 buttons);
@@ -43,7 +44,7 @@ MATCH void Menu_OpenPartyScreen(void) {
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].panel  = 6;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].mode   = MENU_START_MODE_CURSOR;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 0;
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     g_MenuPartyCommand = 0;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     D_80148654       = 5;
@@ -58,7 +59,7 @@ MATCH void Menu_ChoosePartyCommand(void) {
     u8*  slot;
     u8*  cursor;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = g_MenuPartyCommand + 0x1F;
     if (g_BattlePanelMode == 0) {
         g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 1;
@@ -118,7 +119,7 @@ MATCH void Menu_FormationOpen(void) {
     u8* timer;
     u8  i;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     timer = &D_80148654;
     if (TIMER_EXPIRED(*timer)) {
         i = 0;
@@ -151,7 +152,7 @@ MATCH void Menu_UpdateFormation(void) {
     dx         = 0;
     dy         = 0;
     old_column = 0;
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     frame         = &g_StartPanels[8];
     frame->active = 0;
     if (g_FormationPickColumn != 0x7F) {
@@ -201,7 +202,7 @@ MATCH void Menu_UpdateFormation(void) {
             g_FormationPickRow    = g_FormationCursorRow;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-            Menu_SwapBytes_801DAC08(&g_PartyBattleOrder[g_FormationCursorRow], &g_PartyBattleOrder[g_FormationPickRow]);
+            Menu_SwapBytes_801DAC08(&g_SaveData.party.order[PARTY_ORDER_BATTLE][g_FormationCursorRow], &g_SaveData.party.order[PARTY_ORDER_BATTLE][g_FormationPickRow]);
             if (g_FormationCursorRow != g_FormationPickRow) {
                 D_801ED660 = g_FormationCursorRow;
                 D_801ED664 = g_FormationPickRow;
@@ -222,8 +223,8 @@ MATCH void Menu_UpdateFormation(void) {
         } else if (*(entry = &D_80148660) != 1) {
             MenuPanelTask* cards;
 
-            D_80148654       = 0;
-            g_PartyFormation = (u8)g_FormationRow * 2 + (g_FormationColumn - 1);
+            D_80148654                 = 0;
+            g_SaveData.party.formation = (u8)g_FormationRow * 2 + (g_FormationColumn - 1);
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
             /* The six party cards sit seven slots before the cursor frame. */
             for (i = 0, cards = closed - 7; i < 6; i++) {
@@ -280,7 +281,7 @@ MATCH void Menu_UpdateFormation(void) {
     if (old_column != g_FormationCursorColumn || (s8)old_row != g_FormationCursorRow) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
-    g_PartyFormation = (u8)g_FormationColumn + (u8)g_FormationRow * 2 - 1;
+    g_SaveData.party.formation = (u8)g_FormationColumn + (u8)g_FormationRow * 2 - 1;
 }
 
 /* func_801DA27C */
@@ -288,7 +289,7 @@ MATCH void Menu_FormationClose(void) {
     u8* timer;
     u8  i;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     timer = &D_80148654;
     if (TIMER_EXPIRED(*timer)) {
         i = 0;
@@ -325,7 +326,7 @@ MATCH void func_801DA35C(void) {
         panel_data += 0x607;
         while (index < Party_CountOrder(PARTY_ORDER_FIELD)) {
             panel = (MenuPanelTask*)&g_UIPanelTasks[4].active + index;
-            if (g_Characters[g_CharSlot[*(panel_data + (panel->v.member.row * 3) + panel->v.member.order)]].party_flags & 0x2) {
+            if (g_SaveData.characters[g_CharSlot[*(panel_data + (panel->v.member.row * 3) + panel->v.member.order)]].party_flags & 0x2) {
                 panel->v.member.shaded = 1;
             }
             index += 1;
@@ -453,7 +454,7 @@ MATCH void func_801DA8E0(void) {
     u8* timer;
     u8  i;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     timer = &D_80148654;
     if (TIMER_EXPIRED(*timer)) {
         i = 0;
@@ -473,7 +474,7 @@ MATCH void Menu_ClosePartyScreen(void) {
     u8  value;
     u8  i;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     counter  = &D_80148654;
     count    = *counter - 1;
     *counter = count;
@@ -538,7 +539,7 @@ MATCH void Menu_OpenFormationScreen(void) {
         i++;
     }
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     Menu_OpenFormation();
     g_MenuStep.sub_step = 2;
     g_MenuStep.state    = 0;
@@ -548,7 +549,7 @@ MATCH void Menu_OpenFormationScreen(void) {
 /* Menu_DrawWindowClutStrip */
 /* func_801DABE0 */
 MATCH static void Menu_DrawWindowClutStrip(void) {
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
 }
 
 /* func_801DAC08 */
@@ -597,7 +598,7 @@ MATCH static void Menu_OpenFormation(void) {
                 table[col] = 0;
             }
             if (col != 0) {
-                if ((bit & g_PartyMenuFlags) != 0 && panel_index < limit) {
+                if ((bit & g_SaveData.party.menu_flags) != 0 && panel_index < limit) {
                     table[col]               = 1;
                     panel                    = &g_UIPanelTasks[MENU_PANEL_CARD_FIRST] + panel_index;
                     panel->panel             = 6;
@@ -622,8 +623,8 @@ MATCH static void Menu_OpenFormation(void) {
     g_FormationPickRow      = 0x7F;
     g_FormationCursorColumn = 0;
     g_FormationCursorRow    = 0;
-    g_FormationColumn       = (g_PartyFormation & 1) + 1;
-    g_FormationRow          = (u8)g_PartyFormation >> 1;
+    g_FormationColumn       = (g_SaveData.party.formation & 1) + 1;
+    g_FormationRow          = (u8)g_SaveData.party.formation >> 1;
 }
 
 /* Menu_OpenPartyChange: lists the joined characters outside the field party and opens the party change panel */
@@ -638,14 +639,14 @@ MATCH static void Menu_OpenPartyChange(u16 buttons) {
     n                                                        = count;
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.row = 0;
     for (i = 0; i < CHAR_INDEX_COUNT; i++) {
-        if (g_Characters[i].party_flags & PARTY_FLAG_JOINED) {
+        if (g_SaveData.characters[i].party_flags & PARTY_FLAG_JOINED) {
             for (j = 0; j < n; j++) {
-                if (g_Characters[i].character_id == g_PartyFieldOrder[j]) {
+                if (g_SaveData.characters[i].character_id == g_SaveData.party.order[PARTY_ORDER_FIELD][j]) {
                     break;
                 }
             }
             if (j == n) {
-                D_801ED690[g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.row++] = g_Characters[i].character_id;
+                D_801ED690[g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.row++] = g_SaveData.characters[i].character_id;
             }
         }
     }
@@ -695,7 +696,7 @@ MATCH static u8 Menu_SwapPartyMembers(void) {
             temp                                              = g_UIPanelTasks[D_80148658[1] + 4].v.member.shaded;
             g_UIPanelTasks[D_80148658[1] + 4].v.member.shaded = g_UIPanelTasks[D_80148658[5] + 4].v.member.shaded;
             g_UIPanelTasks[D_80148658[5] + 4].v.member.shaded = temp;
-            Menu_SwapBytes_801DAC08(&g_PartyFieldOrder[D_80148658[1]], &g_PartyFieldOrder[D_80148658[5]]);
+            Menu_SwapBytes_801DAC08(&g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148658[1]], &g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148658[5]]);
             for (i = 0; i < 4; i++) {
                 temp                                  = s_SkillOrderCursors[D_80148658[1]][i];
                 s_SkillOrderCursors[D_80148658[1]][i] = s_SkillOrderCursors[D_80148658[5]][i];
@@ -716,26 +717,26 @@ MATCH static u8 Menu_SwapPartyMembers(void) {
     }
     if (D_80148658[0] == 0) {
         row     = D_80148658[1];
-        member  = g_PartyFieldOrder[D_80148658[1]];
+        member  = g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148658[1]];
         reserve = D_801ED690[D_80148658[5]];
     } else {
         row     = D_80148658[5];
-        member  = g_PartyFieldOrder[D_80148658[5]];
+        member  = g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148658[5]];
         reserve = D_801ED690[D_80148658[1]];
     }
-    if (g_Characters[g_CharSlot[member]].party_flags & 0x2) {
+    if (g_SaveData.characters[g_CharSlot[member]].party_flags & 0x2) {
         return member;
     }
-    if (g_Characters[g_CharSlot[reserve]].party_flags & 0x2) {
+    if (g_SaveData.characters[g_CharSlot[reserve]].party_flags & 0x2) {
         return reserve;
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
     for (i = 0; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
-        if (g_PartyFieldOrder[i] == member) {
-            g_PartyFieldOrder[i] = reserve;
+        if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == member) {
+            g_SaveData.party.order[PARTY_ORDER_FIELD][i] = reserve;
         }
-        if (g_PartyBattleOrder[i] == member) {
-            g_PartyBattleOrder[i] = reserve;
+        if (g_SaveData.party.order[PARTY_ORDER_BATTLE][i] == member) {
+            g_SaveData.party.order[PARTY_ORDER_BATTLE][i] = reserve;
         }
     }
     /* FAKE: retail reads g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.row as u8[]. */
@@ -794,7 +795,7 @@ MATCH void func_801DB5E8(void) {
     u8 state;
     u8 pending;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     state      = D_80148651;
     pending    = D_80148655;
     D_80148654 = 5;
@@ -814,7 +815,7 @@ MATCH void func_801DB67C(void) {
     u8  value;
     s16 offset;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     i      = 0;
     value  = 4;
     offset = -0x96;

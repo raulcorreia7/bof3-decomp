@@ -1,5 +1,6 @@
 /* The request and the entry of an area change. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 static void Game_SetAreaEntry(s32 entry_mode, s32 entry_index, s32 entry_flags);
 
@@ -38,7 +39,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     if (seed != 0xFFu)
         SND_BGMStart(seed, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
     else
-        g_SndBGMId = BGM_NONE;
+        g_SaveData.snd_bgm_id = BGM_NONE;
 
     if (g_GameAreaId != area_id && g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
         g_GameAreaId = area_id;
@@ -79,7 +80,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     if (entry->callback != 0)
         entry->callback();
 
-    SYS_ClearFlag(g_SceneEventFlags, 0x1Cu);
+    SYS_ClearFlag(g_SaveData.scene_event_flags, 0x1Cu);
     g_ScenarioState.mode = 1u;
     Game_ScenarioUpdate();
     func_801C05AC();

@@ -588,7 +588,7 @@ MATCH static void FairyCasino_DrawColumnPanel(s16 x, s16 y, u8 column, u8 style)
     s32 left;
     s16 text_x;
 
-    UI_WindowDraw(x, y, 0x2A, 0x14, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw(x, y, 0x2A, 0x14, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     GFX_ADD_DRAW_MODE((GetGraphType() == 1 || GetGraphType() == 2) ? 0x2D : 0x1D);
     switch (style) {
         case 0:
@@ -700,10 +700,10 @@ MATCH static void FairyCasino_DrawFrame(s16 x, s16 y) {
 
 /* func_801D3184 */
 MATCH void FairyCasino_DrawZennyWindow(s32 x, s32 y) {
-    UI_WindowDraw(x + 1, y + 1, 0x6A, 0x28, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
+    UI_WindowDraw(x + 1, y + 1, 0x6A, 0x28, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
     FairyCasino_DrawFrame(x, y);
     UI_TextDraw(x + 0x24, y + 7, UI_TEXT_NORMAL, 4, D_801DACA8);
-    sprintf(g_UITextFormatBuffer, D_801D0C04, g_Zenny);
+    sprintf(g_UITextFormatBuffer, D_801D0C04, g_SaveData.zenny);
     y = (s16)(y + 0x18);
     UI_TextDrawASCII(x + 0x16, y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     UI_TextDraw(x + 0x4E, y, UI_TEXT_NORMAL, 1, D_801DACAC);
@@ -717,7 +717,7 @@ MATCH void FairyCasino_DrawValueWindow(s32 x, s32 y, u8 mode) {
 
     x2 = x;
     y2 = y;
-    UI_WindowDraw(x + 1, y + 1, 0x6A, 0x28, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
+    UI_WindowDraw(x + 1, y + 1, 0x6A, 0x28, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
     FairyCasino_DrawFrame(x, y);
     UI_TextDraw(x + 0x2C, y + 7, UI_TEXT_NORMAL, 3, D_801DACB0);
     switch (mode) {
@@ -772,9 +772,9 @@ MATCH static void FairyCasino_StartBGM_801D35E0(void) {
     u8* cues;
     u8* sequences;
 
-    g_Commu02SavedBGM = g_SndBGMId;
-    cues              = g_SelectionSepSlots + g_SndBGMId * 4;
-    sequences         = g_SelectionSequences + g_SndBGMId * 4;
+    g_Commu02SavedBGM = g_SaveData.snd_bgm_id;
+    cues              = g_SelectionSepSlots + g_SaveData.snd_bgm_id * 4;
+    sequences         = g_SelectionSequences + g_SaveData.snd_bgm_id * 4;
     SND_SeqStop(*cues, *sequences);
     SND_BGMRequest(BGM_COMMU02);
     D_801F294D += 1;
@@ -1218,7 +1218,7 @@ MATCH static void FairyCasino_DrawGuessRecord(s16 x, s16 y, u8 flag) {
     u8  k;
     s8  sel;
 
-    UI_WindowDraw(x, y, 0x52, 0x7A, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw(x, y, 0x52, 0x7A, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     FairyCasino_DrawRecordFrame(x, y);
     for (i = 0; i < 8; i++) {
         dy  = i * 14 + 7;
@@ -1331,7 +1331,7 @@ MATCH static void Fairy_StartWordPhraseBGM(void) {
     if (WINDOW_EFFECT_BUSY()) {
         return;
     }
-    bgm               = g_SndBGMId;
+    bgm               = g_SaveData.snd_bgm_id;
     g_AreaDrawFlags   = 0;
     g_Commu02SavedBGM = bgm;
     selection_offset  = bgm * BGM_TRACK_SIZE;
@@ -1518,7 +1518,7 @@ MATCH static void Fairy_RestoreWordPhraseBGM(void) {
     s32 offset;
 
     if (WINDOW_EFFECT_IDLE()) {
-        offset = g_SndBGMId * 4;
+        offset = g_SaveData.snd_bgm_id * 4;
         SND_SeqStop(g_SelectionSepSlots[offset], g_SelectionSepSlots[offset + 1]);
         SND_BGMRequest(g_Commu02SavedBGM);
         while (EMI_IsReady() == 0) {
@@ -1644,7 +1644,7 @@ MATCH static void Fairy_NameFairySlideIn(void) {
 
     count         = g_Commu02Tick - 1;
     g_Commu02Tick = count;
-    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - ((count & BYTE_MASK) * 8)) & 0xFFF8, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - ((count & BYTE_MASK) * 8)) & 0xFFF8, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     Fairy_DrawFairyBox(0x44 - ((u8)g_Commu02Tick * 0x1E), 0x32, Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, 0);
     Fairy_DrawFairyCountBar(0x4A, 0x64 - ((u8)g_Commu02Tick * 0x1E));
     check = g_Commu02Tick;
@@ -1729,7 +1729,7 @@ MATCH static void Fairy_NameFairySlideOut(void) {
 
     step          = g_Commu02Tick + 1;
     g_Commu02Tick = step;
-    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - ((step & BYTE_MASK) * 8)) & 0xFFF8, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - ((step & BYTE_MASK) * 8)) & 0xFFF8, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     Fairy_DrawFairyCountBar(0x4A, ((u8)g_Commu02Tick * 0x28) + 0x64);
     Fairy_DrawFairyBox(0x44, 0x32, Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, 0);
     if ((u8)g_Commu02Tick == 4) {
@@ -1901,7 +1901,7 @@ MATCH static void Fairy_NameFairyQuit(void) {
 
     step          = g_Commu02Tick + 1;
     g_Commu02Tick = step;
-    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - ((step & BYTE_MASK) * 8)) & 0xFFF8, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - ((step & BYTE_MASK) * 8)) & 0xFFF8, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     Fairy_DrawFairyBox(0x20 - ((u8)g_Commu02Tick * 0x1E), 0x32, Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, 0);
     Fairy_DrawFairyCountBar(0x4A, 0x64 - ((u8)g_Commu02Tick * 0x1E));
     if ((u8)g_Commu02Tick == 4) {
@@ -1925,9 +1925,9 @@ MATCH static void Fairy_NameMemberSlideIn(void) {
     drawn         = 0;
     step          = g_Commu02Tick - 1;
     g_Commu02Tick = step;
-    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - step * 8) & 0xFFF8, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - step * 8) & 0xFFF8, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     for (i = 0; i < 7; i++) {
-        if (g_Characters[i].party_flags & PARTY_FLAG_JOINED) {
+        if (g_SaveData.characters[i].party_flags & PARTY_FLAG_JOINED) {
             if ((drawn & 1) == 0) {
                 Fairy_DrawMemberWindow(0x20 - g_Commu02Tick * 40, (((u8)drawn >> 1) * 0x38) + 0x2B, (u8)i, 0);
             } else {
@@ -2041,9 +2041,9 @@ MATCH static void Fairy_NameMemberSlideApart(void) {
     drawn         = 0;
     step          = g_Commu02Tick + 1;
     g_Commu02Tick = step;
-    Menu_DrawHeaderBar(20, (0x10 - step * 8) & 0xFFF8, 280, 19, g_WindowStyle);
+    Menu_DrawHeaderBar(20, (0x10 - step * 8) & 0xFFF8, 280, 19, g_SaveData.window_style);
     for (i = 0; i < 7; i++) {
-        if (g_Characters[i].party_flags & PARTY_FLAG_JOINED) {
+        if (g_SaveData.characters[i].party_flags & PARTY_FLAG_JOINED) {
             drawn_index = drawn;
             if (drawn_index != (s8)g_Commu02Selection) {
                 if ((drawn & 1) == 0) {
@@ -2140,7 +2140,7 @@ MATCH static void Fairy_NameMemberEntrySlideIn(void) {
     Fairy_DrawWindowFrame(0x12, g_Commu02Tick * 30 + 0x61, 0x24, 0x11);
     Fairy_DrawNameGrid(g_NameEntryPage, 0x18, g_Commu02Tick * 30 + 0x67, g_NameEntryColumn, g_NameEntryRow);
     if (g_Commu02Tick == 0) {
-        chars = g_Characters;
+        chars = g_SaveData.characters;
         dest  = g_Commu02Scratch.bytes;
         for (i = 0; i < 5; i++, dest++) {
             letter = chars[Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK].name[i];
@@ -2231,9 +2231,9 @@ MATCH static void Fairy_NameMemberSlideOutBye(void) {
     drawn         = 0;
     step          = g_Commu02Tick + 1;
     g_Commu02Tick = step;
-    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - step * 8) & 0xFFF8, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - step * 8) & 0xFFF8, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     for (i = 0; i < 7; i++) {
-        if (g_Characters[i].party_flags & PARTY_FLAG_JOINED) {
+        if (g_SaveData.characters[i].party_flags & PARTY_FLAG_JOINED) {
             if ((drawn & 1) == 0) {
                 Fairy_DrawMemberWindow(0x18 - g_Commu02Tick * 40, (((u8)drawn >> 1) * 0x38) + 0x30, (u8)i, 0);
             } else {
@@ -2274,7 +2274,7 @@ MATCH u8 Fairy_FindActiveJob(u8 arg) {
 
     active_count = 0;
     for (i = 0; i < FAIRY_JOB_COUNT; i++) {
-        if (g_FairyJobs[i].active != 0) {
+        if (g_SaveData.fairy_jobs[i].active != 0) {
             if ((active_count & BYTE_MASK) == arg) {
                 return (u8)i;
             }
@@ -2310,7 +2310,7 @@ MATCH static void Fairy_DrawFairyCountBar(s32 left, s32 top) {
     x      = left;
     y      = top;
     base_x = x;
-    UI_WindowDraw(base_x, y, 172, 26, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
+    UI_WindowDraw(base_x, y, 172, 26, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
     i      = 0;
     grid_x = TO_COORD(x);
     Fairy_DrawFairySlotRow(FIX_INT(grid_x), y);
@@ -2331,7 +2331,7 @@ MATCH static void Fairy_DrawFairyCountBar(s32 left, s32 top) {
 MATCH static void Fairy_DrawHeaderMessage(void) {
     u16 index;
 
-    Menu_DrawHeaderBar(MENU_HEADER_X, 0x10, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar(MENU_HEADER_X, 0x10, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     index = g_Commu02HeaderMessage;
     if (index != 0xFFFF) {
         UI_TextDraw(0x1B, 0x13, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, index));

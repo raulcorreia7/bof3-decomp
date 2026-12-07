@@ -1,5 +1,6 @@
 /* area048: one source file; the bytes show no boundary inside this image. */
 #include "area048_13.h"
+#include "menu/save_data.h"
 
 static void Area_BeamBarrierDrawBeam(s32* first, s32* second, Actor* task);
 static void Area_BeamBarrierHurtParty(void);
@@ -15,7 +16,7 @@ MATCH static void Area_BeamBarrierStart(void) {
     Actor* work;
     u8     step;
 
-    if (!SYS_TestFlag(g_SceneEventFlags, 13)) {
+    if (!SYS_TestFlag(g_SaveData.scene_event_flags, 13)) {
         work = SELF(Actor);
         step = 2;
     } else {
@@ -41,7 +42,7 @@ MATCH static void Area_BeamBarrierOneBeam(void) {
     SELF(Actor)->vel.z   = beam_z;
     Area_BeamBarrierDrawBeam(&SELF(Actor)->vel.x, &SELF(Actor)->args[0], SELF(Actor));
     Area_BeamBarrierHurtParty();
-    if (SYS_TestFlag(g_SceneEventFlags, 13) == 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 13) == 0) {
         SELF(Actor)->header.mode = 2;
     }
 }
@@ -72,7 +73,7 @@ MATCH static void Area_BeamBarrierTwoBeams(void) {
     Area_BeamBarrierDrawBeam(&SELF(Actor)->vel.x, &SELF(Actor)->args[0], SELF(Actor));
     Area_BeamBarrierHurtParty();
 
-    if (SYS_TestFlag(g_SceneEventFlags, 13) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 13) != 0) {
         SELF(Actor)->header.mode = 1;
     }
 }
@@ -289,7 +290,7 @@ MATCH static void Area_UpdateStep_801F3D60(void) {
 /* func_801F3DA4 */
 MATCH static void Area_LightColumnStart(void) {
     SELF(Actor)->timer = 0;
-    if (COORD_INT(SELF(Actor)->pos.x) == 0 && SYS_TestFlag(g_SceneEventFlags, 13) != 0) {
+    if (COORD_INT(SELF(Actor)->pos.x) == 0 && SYS_TestFlag(g_SaveData.scene_event_flags, 13) != 0) {
         Area_LightColumnCopyFrame(0, 3);
         SELF(Actor)->header.step = 3;
     } else {
@@ -300,7 +301,7 @@ MATCH static void Area_LightColumnStart(void) {
 
 /* func_801F3E38 */
 MATCH static void Area_LightColumnWaitLit(void) {
-    if (((COORD_INT(SELF(Actor)->pos.x) == 0) && (SYS_TestFlag(g_SceneEventFlags, 13) != 0)) || ((COORD_INT(SELF(Actor)->pos.x) != 0) && (D_8014686B != 0))) {
+    if (((COORD_INT(SELF(Actor)->pos.x) == 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 13) != 0)) || ((COORD_INT(SELF(Actor)->pos.x) != 0) && (D_8014686B != 0))) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0D));
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
@@ -320,7 +321,7 @@ MATCH static void Area_LightColumnLightUp(void) {
 
 /* func_801F3F98 */
 MATCH static void Area_LightColumnLit(void) {
-    if (((COORD_INT(SELF(Actor)->pos.x) == 0) && (SYS_TestFlag(g_SceneEventFlags, 13) == 0)) || ((COORD_INT(SELF(Actor)->pos.x) != 0) && (D_8014686B == 0))) {
+    if (((COORD_INT(SELF(Actor)->pos.x) == 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 13) == 0)) || ((COORD_INT(SELF(Actor)->pos.x) != 0) && (D_8014686B == 0))) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
     }
@@ -466,7 +467,7 @@ MATCH static void func_801F4790(void) {
 MATCH static void Area_ToggleLightFlag(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if (g_CharSlot[g_Game.members[0].chr.character_id] == 1) {
-        SYS_ToggleFlag(g_SceneEventFlags, 13);
+        SYS_ToggleFlag(g_SaveData.scene_event_flags, 13);
     }
 }
 
@@ -528,7 +529,7 @@ MATCH void func_801F4B60(void) {
     u8* selector;
     u32 cue;
 
-    selector = &g_SceneEventState.selection;
+    selector = &g_SaveData.scene_event.selection;
     if (*selector == 1) {
         switch (D_8014686B) {
             case 8:
@@ -554,31 +555,31 @@ MATCH void func_801F4B60(void) {
         }
     }
     Game_ClearScriptActive();
-    g_SceneEventState.mode      = 0;
-    g_SceneEventState.step      = 0;
-    g_SceneEventState.selection = 0;
+    g_SaveData.scene_event.mode      = 0;
+    g_SaveData.scene_event.step      = 0;
+    g_SaveData.scene_event.selection = 0;
 }
 
 /* func_801F4C28 */
 MATCH static s32 Area_TestArriveTrigger(s32 x, s32 y) {
     if (FIX_INT(x) == 0x17 && (u32)(FIX_INT(y) - 0xD) < 2) {
-        g_SceneEventState.mode      = 3;
-        g_SceneEventState.selection = 0;
+        g_SaveData.scene_event.mode      = 3;
+        g_SaveData.scene_event.selection = 0;
         Game_SetScriptActive();
     }
 
     if (FIX_INT(y) == 6 || y == 360448) {
         if ((u32)(FIX_INT(x) - 0xC) < 2) {
-            g_SceneEventState.mode      = 3;
-            g_SceneEventState.selection = 1;
+            g_SaveData.scene_event.mode      = 3;
+            g_SaveData.scene_event.selection = 1;
             Game_SetScriptActive();
         }
     }
 
     if (FIX_INT(y) == 0xB || y == 688128) {
         if ((u32)(FIX_INT(x) - 0x13) < 2) {
-            g_SceneEventState.mode      = 3;
-            g_SceneEventState.selection = 2;
+            g_SaveData.scene_event.mode      = 3;
+            g_SaveData.scene_event.selection = 2;
             Game_SetScriptActive();
         }
     }

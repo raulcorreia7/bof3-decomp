@@ -1,4 +1,5 @@
 #include "area065_13.h"
+#include "menu/save_data.h"
 
 #include "overlays/area/shared/Area_DrawHUDValue.inc.c"
 
@@ -19,7 +20,7 @@ MATCH static void func_801F4648(void) {
     s32 row_offset;
     s32 map_offset;
 
-    if (g_Characters[CHAR_INDEX_RYU].character_id == CHAR_ID_RYU_PAJAMAS || (g_ScenarioState.flags_01 & 0x1)) {
+    if (g_SaveData.characters[CHAR_INDEX_RYU].character_id == CHAR_ID_RYU_PAJAMAS || (g_ScenarioState.flags_01 & 0x1)) {
         Actor_Clear();
         return;
     }

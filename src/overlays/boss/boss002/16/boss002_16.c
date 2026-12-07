@@ -1,5 +1,6 @@
 /* boss002: one source file; the bytes show no boundary inside this image. */
 #include "boss002_16.h"
+#include "menu/save_data.h"
 
 static void Boss_EnemyScriptMode(s32 mode);
 static void Boss_EnemyScriptModeEnemy2(s32 mode);
@@ -159,8 +160,8 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 MATCH static void Boss_ChooseBattleEnding(void) {
     if (FIELD(u32, &g_Battle.outcome.result, 0x0) & 0x6) {
         func_800AC934(0);
-        g_ScriptVars[0] = 0x24;
-        g_SndBGMId      = 0x1B;
+        g_ScriptVars[0]       = 0x24;
+        g_SaveData.snd_bgm_id = 0x1B;
         Battle_EndVictory();
     } else {
         Battle_EndDefeat();
@@ -183,8 +184,8 @@ MATCH static u8 Boss_RunBattleEventSet2(u32 mode) {
 MATCH static void Boss_ChooseBattleEndingSet2(void) {
     if (FIELD(u32, &g_Battle.outcome.result, 0x0) & 0x6) {
         Battle_CopyActorEntry(0, (PartyMember*)g_BattleEnemyBattlers, 0);
-        g_ScriptVars[0] = 0x6D;
-        g_SndBGMId      = 0x18;
+        g_ScriptVars[0]       = 0x6D;
+        g_SaveData.snd_bgm_id = 0x18;
         Battle_EndVictory();
     } else {
         Battle_EndDefeat();

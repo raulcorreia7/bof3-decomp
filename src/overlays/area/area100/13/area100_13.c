@@ -1,5 +1,6 @@
 /* area100: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area100_13.h"
+#include "menu/save_data.h"
 
 static void Area_WyndiaBasementBeamDraw(Vec3S32* pos, s32 height);
 
@@ -144,8 +145,8 @@ MATCH static void Area_WyndiaBasementChangeArea(void) {
     s32 base;
     u8  state;
 
-    base  = (SYS_TestFlag(g_SceneEventFlags, 147) != 0) << 1;
-    state = SYS_TestFlag(g_SceneEventFlags, 148) ? (base | 0x1) : base;
+    base  = (SYS_TestFlag(g_SaveData.scene_event_flags, 147) != 0) << 1;
+    state = SYS_TestFlag(g_SaveData.scene_event_flags, 148) ? (base | 0x1) : base;
     switch (state) {
         case 0:
         default:
@@ -168,7 +169,7 @@ MATCH static void Area_WyndiaBasementChangeArea(void) {
 
 /* func_801F3608 */
 MATCH static void Area_WyndiaBasementSetEventFlag69(void) {
-    SYS_SetFlag(g_SceneEventFlags, 69);
+    SYS_SetFlag(g_SaveData.scene_event_flags, 69);
 }
 
 /* Shared code, placed here for link order. */
@@ -222,28 +223,28 @@ MATCH static void Area_WyndiaBasementChoiceDestination(void) {
     switch (choice) {
         case 0:
         default:
-            SYS_SetFlag(g_SceneEventFlags, 0x93);
-            SYS_ClearFlag(g_SceneEventFlags, 0x94);
-            SYS_SetFlag(g_SceneEventFlags, 0x33);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x93);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 0x94);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x33);
             break;
         case 1:
-            SYS_ClearFlag(g_SceneEventFlags, 0x93);
-            SYS_SetFlag(g_SceneEventFlags, 0x94);
-            SYS_SetFlag(g_SceneEventFlags, 0x33);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 0x93);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x94);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x33);
             break;
         case 2:
-            SYS_ClearFlag(g_SceneEventFlags, 0x93);
-            SYS_ClearFlag(g_SceneEventFlags, 0x94);
-            SYS_SetFlag(g_SceneEventFlags, 0x33);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 0x93);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 0x94);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x33);
             break;
         case 3:
             if (Item_VitalHas(VITAL_ITEM_ID_CARD)) {
-                SYS_SetFlag(g_SceneEventFlags, 0x93);
-                SYS_SetFlag(g_SceneEventFlags, 0x94);
-                SYS_SetFlag(g_SceneEventFlags, 0x33);
+                SYS_SetFlag(g_SaveData.scene_event_flags, 0x93);
+                SYS_SetFlag(g_SaveData.scene_event_flags, 0x94);
+                SYS_SetFlag(g_SaveData.scene_event_flags, 0x33);
             } else {
                 g_UIMessageState.request = MSG_AREA100_PORTAL_CODE_FAILED;
-                SYS_ClearFlag(g_SceneEventFlags, 0x33);
+                SYS_ClearFlag(g_SaveData.scene_event_flags, 0x33);
             }
             break;
         case 4:

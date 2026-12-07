@@ -45,13 +45,13 @@ typedef enum MenuStartMode {
 } MenuStartMode;
 
 /* Kept: tested as an inline, the member's local frame disappears and the bytes move; the do/while form moves bytes too. */
-#define ETC_TICK_SCENE_TIMER()        \
-    Menu_DrawClutStrip(g_WindowClut); \
-    timer  = &D_80148654;             \
-    count  = *timer - 1;              \
-    *timer = count;                   \
-    if (count == 0) {                 \
-        D_80148651 += 1;              \
+#define ETC_TICK_SCENE_TIMER()                  \
+    Menu_DrawClutStrip(g_SaveData.window_clut); \
+    timer  = &D_80148654;                       \
+    count  = *timer - 1;                        \
+    *timer = count;                             \
+    if (count == 0) {                           \
+        D_80148651 += 1;                        \
     }
 
 /* Kept: as an inline the limit is an argument used after the branch and the store moves (tested; bytes differ in the member). */

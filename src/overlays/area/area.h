@@ -10,6 +10,7 @@
 #include "gfx/vram.h"
 #include "area/fishing.h"
 #include "sys/actor.h"
+#include "menu/save_data.h"
 #include "menu/inventory.h"
 #include "menu/panel.h"
 #include "scenario/party.h"
@@ -171,7 +172,6 @@ ASSERT_OFFSET(TorchGaugeCells, rows, 0x00);
 
 /* D_80143F06 */
 extern u8       g_GameLastCellType;
-extern s16      D_801448EE;
 void            func_801F2C18(void);
 void            func_801F2C30(void);
 /* func_801F2C38 */
@@ -233,7 +233,7 @@ static inline void Area_ClaimPartyActor(s32 slot, const u8* table, s32 type) {
     s32          result;
 
     SELF_SET(&g_Game.members[slot]);
-    index     = g_PartyFieldOrder[slot];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][slot];
     y         = g_Game.members[slot].screen_y.signed_value;
     x         = g_Game.members[slot].screen_x.signed_value;
     selection = table[index];
@@ -281,14 +281,14 @@ ASSERT_SIZE(SceneTrigger, 0x4);
         return 0;                                                                                              \
     }                                                                                                          \
     Game_SetScriptActive();                                                                                    \
-    g_SceneEventState.mode = (scene_mode);                                                                     \
-    g_SceneEventState.step = (table)[i].step;                                                                  \
+    g_SaveData.scene_event.mode = (scene_mode);                                                                \
+    g_SaveData.scene_event.step = (table)[i].step;                                                             \
     return 1
 
 /* Whether a step to (x, y) enters the trigger band that starts at `first_row`: with the scene ready it clears
  * the first script variable and runs script entry 0, which starts the area scene and blocks the step. */
 static inline s32 Area_StepIntoTrigger(s32 x, s32 y, s32 first_row) {
-    if (g_GameArea.cell_type == 2 && SYS_TestFlag(g_SceneEventFlags, 0x33) != 0 && (u32)(FIX_INT(x) - 70) < 3U) {
+    if (g_GameArea.cell_type == 2 && SYS_TestFlag(g_SaveData.scene_event_flags, 0x33) != 0 && (u32)(FIX_INT(x) - 70) < 3U) {
         if ((u32)(FIX_INT(y) - first_row) < 3U && (g_Game.members[0].facing == FACING_UP_LEFT || (u32)(g_Game.members[0].facing - 6) < 2U)) {
             *g_ScriptVars = 0;
             Scene_SetupParty(0);

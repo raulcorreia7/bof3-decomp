@@ -1,5 +1,6 @@
 /* The encounter zone lookup and the roll that decides a battle. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 static u8 Area_TestCellCodeAheadWide(u8 wanted_code);
 
@@ -156,7 +157,7 @@ MATCH s32 Area_EncounterCanStart(void) {
         SELF_SET(work);
         if (ok != 0) {
             for (i = 0; i < g_Game.party_size; i++) {
-                ok = Area_CellTestCorners(g_AreaEncounterPlacement.party[i].x.fixed, g_AreaEncounterPlacement.party[i].y.fixed, D_80181B1C[g_PartyBattleOrder[i]], 0x10, 1);
+                ok = Area_CellTestCorners(g_AreaEncounterPlacement.party[i].x.fixed, g_AreaEncounterPlacement.party[i].y.fixed, D_80181B1C[g_SaveData.party.order[PARTY_ORDER_BATTLE][i]], 0x10, 1);
                 if (ok == 0) {
                     break;
                 }
@@ -598,7 +599,7 @@ MATCH bool func_801B544C(void) {
     u8   index;
 
     index = g_Game.current->character_index;
-    if (g_Characters[index].status & STATUS_CONFUSED) {
+    if (g_SaveData.characters[index].status & STATUS_CONFUSED) {
         return false;
     }
     if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {

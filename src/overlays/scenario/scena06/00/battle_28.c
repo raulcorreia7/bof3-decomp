@@ -1,5 +1,6 @@
 /* scena06: battle 28. */
 #include "scena06_00.h"
+#include "menu/save_data.h"
 
 static void func_801FBC88(void);
 
@@ -19,17 +20,17 @@ MATCH void Scene_Battle28Part1Run(void) {
                 break;
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_GARR) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_GARR) {
                     UI_MessageStartArea(MSG_SCENA06_018);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_MOMO) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_MOMO) {
                     UI_MessageStartArea(MSG_SCENA06_017);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_NINA_YOUNG) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_NINA_YOUNG) {
                     UI_MessageStartArea(MSG_SCENA06_016);
                 }
             }
@@ -40,7 +41,7 @@ MATCH void Scene_Battle28Part1Run(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            if (g_PartyFieldOrder[0] == CHAR_ID_RYU_YOUNG) {
+            if (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG) {
                 SELF_SET(&g_Game.members[0]);
                 SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
                 if (SELF(Actor)->param.actor_slot != GAME_NONE) {
@@ -48,12 +49,12 @@ MATCH void Scene_Battle28Part1Run(void) {
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = 3;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = g_PartySlotSelection[g_PartyFieldOrder[0]];
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = g_PartySlotSelection[g_SaveData.party.order[PARTY_ORDER_FIELD][0]];
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_x     = SELF(Actor)->screen_x;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_y     = SELF(Actor)->screen_y;
                 }
             }
-            if (g_PartyFieldOrder[1] == CHAR_ID_RYU_YOUNG) {
+            if (g_SaveData.party.order[PARTY_ORDER_FIELD][1] == CHAR_ID_RYU_YOUNG) {
                 SELF_SET(&g_Game.members[1]);
                 SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
                 if (SELF(Actor)->param.actor_slot != GAME_NONE) {
@@ -61,12 +62,12 @@ MATCH void Scene_Battle28Part1Run(void) {
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = 3;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = g_PartySlotSelection[g_PartyFieldOrder[1]];
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = g_PartySlotSelection[g_SaveData.party.order[PARTY_ORDER_FIELD][1]];
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_x     = SELF(Actor)->screen_x;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_y     = SELF(Actor)->screen_y;
                 }
             }
-            if (g_PartyFieldOrder[2] == CHAR_ID_RYU_YOUNG) {
+            if (g_SaveData.party.order[PARTY_ORDER_FIELD][2] == CHAR_ID_RYU_YOUNG) {
                 SELF_SET(&g_Game.members[2]);
                 SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
                 if (SELF(Actor)->param.actor_slot != GAME_NONE) {
@@ -74,7 +75,7 @@ MATCH void Scene_Battle28Part1Run(void) {
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = 3;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = g_PartySlotSelection[g_PartyFieldOrder[2]];
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = g_PartySlotSelection[g_SaveData.party.order[PARTY_ORDER_FIELD][2]];
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_x     = SELF(Actor)->screen_x;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_y     = SELF(Actor)->screen_y;
                 }
@@ -144,17 +145,17 @@ MATCH void Scene_Battle28Part1Run(void) {
                 break;
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_MOMO) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_MOMO) {
                     UI_MessageStartArea(MSG_SCENA06_025);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_NINA_YOUNG) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_NINA_YOUNG) {
                     UI_MessageStartArea(MSG_SCENA06_024);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_GARR) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_GARR) {
                     UI_MessageStartArea(MSG_SCENA06_023);
                 }
             }
@@ -188,17 +189,17 @@ MATCH static void func_801FBC88(void) {
     u8 i;
 
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-        if (g_PartyFieldOrder[i] == CHAR_ID_GARR) {
+        if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_GARR) {
             UI_MessageStartArea(MSG_SCENA06_022);
         }
     }
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-        if (g_PartyFieldOrder[i] == CHAR_ID_NINA_YOUNG) {
+        if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_NINA_YOUNG) {
             UI_MessageStartArea(MSG_SCENA06_021);
         }
     }
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-        if (g_PartyFieldOrder[i] == CHAR_ID_MOMO) {
+        if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_MOMO) {
             UI_MessageStartArea(MSG_SCENA06_020);
         }
     }
@@ -240,7 +241,7 @@ MATCH void Scene_Battle28Part2Run(void) {
             }
             Scene_SetupParty(6);
             g_AreaSceneMode = 1;
-            SYS_SetFlag(g_SceneEventFlags, 7);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 7);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             g_ScenarioState.sub_step = 9;
@@ -339,17 +340,17 @@ MATCH void Scene_Battle28Part2Run(void) {
                 break;
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_GARR) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_GARR) {
                     UI_MessageStartArea(MSG_SCENA06_037);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_MOMO) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_MOMO) {
                     UI_MessageStartArea(MSG_SCENA06_036);
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_NINA_YOUNG) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_NINA_YOUNG) {
                     UI_MessageStartArea(MSG_SCENA06_035);
                 }
             }

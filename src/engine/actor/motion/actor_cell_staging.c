@@ -1,5 +1,6 @@
 /* The actor movement update and its helpers. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* Scratchpad map-coordinate staging. */
 

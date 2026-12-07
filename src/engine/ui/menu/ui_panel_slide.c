@@ -1,5 +1,6 @@
 /* The option, action and task panels: run, slide and position. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* func_801996A8 */
 /* Runs the option panel step of its state, then draws it. */
@@ -104,7 +105,7 @@ MATCH void func_801999F8(MenuPanelTask* task) {
     u16  field;
     s32  offset;
 
-    UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 3), 153, 154, task->v.items.dimmed, g_WindowStyle);
+    UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 3), 153, 154, task->v.items.dimmed, g_SaveData.window_style);
     value = UI_ScrollList(&task->v.items.first, &row, &count, (u8*)&task->u.list.scroll) & BYTE_MASK;
     y     = task->pos.vy + (s8)row;
     src   = g_ItemCategoryIds[task->v.items.group] + value;
@@ -113,7 +114,7 @@ MATCH void func_801999F8(MenuPanelTask* task) {
         byte = *src;
         if (byte != 0) {
             flag = 0;
-            if (task->v.items.dimmed != 0 || (Item_PassesTest(task->v.items.type, g_CharSlot[g_PartyFieldOrder[D_80148656]], task->v.items.group, byte) & BYTE_MASK) == 0) {
+            if (task->v.items.dimmed != 0 || (Item_PassesTest(task->v.items.type, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148656]], task->v.items.group, byte) & BYTE_MASK) == 0) {
                 flag = 1;
             }
             visible = flag;

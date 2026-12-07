@@ -1,5 +1,6 @@
 /* The encounter build, pick, roll and placement of party and enemies. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 static s32 Area_EncounterRollEnemies(s32 candidate_id);
 
@@ -66,7 +67,7 @@ MATCH s32 Area_EncounterBuild(u8 work_mode, s32 work_index) {
     i = 0;
 loop_16:
     if ((i & BYTE_MASK) < (Party_CountOrder(PARTY_ORDER_BATTLE) & BYTE_MASK)) {
-        type = g_PartyBattleOrder[i & BYTE_MASK];
+        type = g_SaveData.party.order[PARTY_ORDER_BATTLE][i & BYTE_MASK];
         x    = g_AreaEncounterPlacement.party[i & BYTE_MASK].x.fixed;
         y    = g_AreaEncounterPlacement.party[i & BYTE_MASK].y.fixed;
         if ((type == 2) || (type == 6)) {
@@ -125,14 +126,14 @@ MATCH static bool Area_EncounterPlaceParty(void) {
     /* FAKE: retail frame reserves 8 bytes no statement uses. */
     FAKE_STACK_PADS(u8, 8);
 
-    mode  = g_PartyFormation;
+    mode  = g_SaveData.party.formation;
     count = Party_CountOrder(PARTY_ORDER_BATTLE);
     slot  = D_801CD944;
     i     = 0;
     for (; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         s_PartySlotOrder[i] = i;
         slot->active        = 0;
-        if ((g_CharSlot[g_PartyBattleOrder[i]] == 2) || (g_CharSlot[g_PartyBattleOrder[i]] == 6)) {
+        if ((g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][i]] == 2) || (g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][i]] == 6)) {
             slot->key = 1;
         } else {
             slot->key = 0;

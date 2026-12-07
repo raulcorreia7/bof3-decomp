@@ -1,4 +1,5 @@
 #include "bate_00.h"
+#include "menu/save_data.h"
 
 static void func_801D2304(s32 x, s32 y);
 
@@ -110,7 +111,7 @@ MATCH static void Menu_BateFadeOutCountdown(void) {
     u8* timer = &D_80148654;
     u8  count;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     count  = *timer - 1;
     *timer = count;
     if (count == 0) {
@@ -129,7 +130,7 @@ MATCH static void Menu_BateFadeOutEnd(void) {
         strncpy(D_80144DE4, D_801D86F0, 5);
         return;
     }
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
 }
 
 /* Draws the equip menu's four stat rows, the six slot icons and the two equipped item names. */
@@ -149,10 +150,10 @@ MATCH static void Menu_BateDrawEquipPreview(s32 panel_x, s32 panel_y, u8 categor
     u16        icon_y;
     s16        row;
 
-    character = &g_Characters[MENU_BATE_CHARACTER_RECORD];
+    character = &g_SaveData.characters[MENU_BATE_CHARACTER_RECORD];
     left      = panel_x;
     top       = panel_y;
-    UI_WindowDraw(left, top, 0x8B, 0x9F, UI_WINDOW_OPEN_ALL, g_WindowStyle);
+    UI_WindowDraw(left, top, 0x8B, 0x9F, UI_WINDOW_OPEN_ALL, g_SaveData.window_style);
     UI_TextDraw((s16)(panel_x + 5), (s16)(panel_y + 2), UI_TEXT_NORMAL, CHARACTER_NAME_LENGTH, character->name);
     UI_WindowDrawOutline((s16)(panel_x + BATE_EQUIP_OUTLINE_INSET_X), (s16)(panel_y + 0x11), 0x88, 0x37, UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
     base[EQUIP_PREVIEW_POWER]           = character->base.power;
@@ -255,7 +256,7 @@ MATCH void func_801D1C90(void) {
     g_UIPanelTasks[0].pos.vx = 0x140;
     g_UIPanelTasks[0].pos.vy = 0x3E;
     do {
-        value = g_PartyFieldOrder[i];
+        value = g_SaveData.party.order[PARTY_ORDER_FIELD][i];
         if (value == 0 || value == terminator) {
             *selected = i;
             break;
@@ -308,12 +309,12 @@ MATCH static void Menu_ApplyEquipment(void) {
     u8  item;
     u8  slot;
 
-    slots[EQUIP_SLOT_WEAPON]      = &g_Characters[MENU_BATE_CHARACTER_RECORD].equip.weapon;
-    slots[EQUIP_SLOT_SHIELD]      = &g_Characters[MENU_BATE_CHARACTER_RECORD].equip.shield;
-    slots[EQUIP_SLOT_HELMET]      = &g_Characters[MENU_BATE_CHARACTER_RECORD].equip.helmet;
-    slots[EQUIP_SLOT_ARMOR]       = &g_Characters[MENU_BATE_CHARACTER_RECORD].equip.armor;
-    slots[EQUIP_SLOT_ACCESSORY_1] = &g_Characters[MENU_BATE_CHARACTER_RECORD].equip.accessories[0];
-    slots[EQUIP_SLOT_ACCESSORY_2] = &g_Characters[MENU_BATE_CHARACTER_RECORD].equip.accessories[1];
+    slots[EQUIP_SLOT_WEAPON]      = &g_SaveData.characters[MENU_BATE_CHARACTER_RECORD].equip.weapon;
+    slots[EQUIP_SLOT_SHIELD]      = &g_SaveData.characters[MENU_BATE_CHARACTER_RECORD].equip.shield;
+    slots[EQUIP_SLOT_HELMET]      = &g_SaveData.characters[MENU_BATE_CHARACTER_RECORD].equip.helmet;
+    slots[EQUIP_SLOT_ARMOR]       = &g_SaveData.characters[MENU_BATE_CHARACTER_RECORD].equip.armor;
+    slots[EQUIP_SLOT_ACCESSORY_1] = &g_SaveData.characters[MENU_BATE_CHARACTER_RECORD].equip.accessories[0];
+    slots[EQUIP_SLOT_ACCESSORY_2] = &g_SaveData.characters[MENU_BATE_CHARACTER_RECORD].equip.accessories[1];
 
     for (slot = 0; slot < EQUIP_SLOT_COUNT; slot++) {
         item = D_801D8ED4.equipped_items[slot];
@@ -327,7 +328,7 @@ MATCH static void Menu_ApplyEquipment(void) {
         Item_Add(D_801D875C[slot], *slots[slot], 1, 0);
         *slots[slot] = D_801D8ED4.equipped_items[slot];
     }
-    Char_RebuildStats(&g_Characters[MENU_BATE_CHARACTER_RECORD]);
+    Char_RebuildStats(&g_SaveData.characters[MENU_BATE_CHARACTER_RECORD]);
 }
 
 /* func_801D1FA0 */
@@ -340,13 +341,13 @@ MATCH static void Menu_BateSetEquipability(void) {
     } else {
         D_80148511 = 1;
     }
-    D_801D8ED4.equipped_items[0]                                    = g_Characters[7].equip.weapon;
-    D_801D8ED4.equipped_items[1]                                    = g_Characters[7].equip.shield;
-    D_801D8ED4.equipped_items[2]                                    = g_Characters[7].equip.helmet;
-    D_801D8ED4.equipped_items[3]                                    = g_Characters[7].equip.armor;
-    D_801D8ED4.equipped_items[4]                                    = g_Characters[7].equip.accessories[0];
+    D_801D8ED4.equipped_items[0]                                    = g_SaveData.characters[7].equip.weapon;
+    D_801D8ED4.equipped_items[1]                                    = g_SaveData.characters[7].equip.shield;
+    D_801D8ED4.equipped_items[2]                                    = g_SaveData.characters[7].equip.helmet;
+    D_801D8ED4.equipped_items[3]                                    = g_SaveData.characters[7].equip.armor;
+    D_801D8ED4.equipped_items[4]                                    = g_SaveData.characters[7].equip.accessories[0];
     /* @bug The trial set stores both accessories to the first accessory slot, so the second keeps its old value. */
-    D_801D8ED4.equipped_items[4]                                    = g_Characters[7].equip.accessories[1];
+    D_801D8ED4.equipped_items[4]                                    = g_SaveData.characters[7].equip.accessories[1];
     D_801D8ED4.equipped_items[g_UIPanelTasks[1].v.selection.cursor] = slot;
 }
 
@@ -371,7 +372,7 @@ MATCH static void Menu_StartFadeIn_801D20E8(void) {
 
 /* func_801D211C */
 MATCH static void Menu_BateStatsOpen(void) {
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     func_801D2304(0x37, 0x37);
     if (WINDOW_EFFECT_IDLE()) {
         Menu_BateStatsInit();
@@ -388,7 +389,7 @@ MATCH void Menu_BateStatsCount(void) {
     s32* shown;
     s32* counter;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     func_801D2304(55, 55);
     stat = &D_80148658;
     if (*stat < 6) {
@@ -415,7 +416,7 @@ MATCH void Menu_BateStatsEnd(void) {
         D_80148652 = 0;
         return;
     }
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     func_801D2304(0x37, 0x37);
 }
 
@@ -432,7 +433,7 @@ MATCH static void func_801D2304(s32 x, s32 y) {
 
     left = x;
     top  = y;
-    UI_WindowDraw((u16)(x - 4), (u16)(y - 8), 0xDC, 0x8C, UI_WINDOW_OPEN_ALL, g_WindowStyle);
+    UI_WindowDraw((u16)(x - 4), (u16)(y - 8), 0xDC, 0x8C, UI_WINDOW_OPEN_ALL, g_SaveData.window_style);
     Menu_DrawPanelFrame((s16)(x - 4), (s16)(y - 8), 26, 16);
     UI_TextDraw((s16)(x + BATE_RESULTS_TITLE_X), (s16)(y + BATE_RESULTS_TITLE_Y), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_SYSTEM_TRAINING_RESULTS));
     i = 0;
@@ -478,7 +479,7 @@ MATCH static void Menu_BateStatsInit(void) {
     } else if (D_801FE4F0 >= 80) {
         D_801D8EE8[5] = 6;
     }
-    character = &g_Characters[MENU_BATE_CHARACTER_RECORD];
+    character = &g_SaveData.characters[MENU_BATE_CHARACTER_RECORD];
     Char_AddStat(&character->base.defense, (s16)D_801D8EE8[3]);
     Char_AddStat(&character->stats.defense, (s16)D_801D8EE8[3]);
     Char_AddCappedStat(&character->base.max_hp, (u16)D_801D8EE8[4]);

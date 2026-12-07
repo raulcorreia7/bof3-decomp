@@ -1,5 +1,6 @@
 /* area039: one source file; the bytes show no boundary inside this image. */
 #include "area039_13.h"
+#include "menu/save_data.h"
 
 /* func_801F2C04 */
 MATCH static void Area_RunSubStep(void) {
@@ -71,7 +72,7 @@ MATCH static void Area_DoNothing_801F2E94(void) {
 
 /* func_801F2E9C */
 MATCH static void Area_PauseBGM(void) {
-    SND_BGMPause(g_SndBGMId);
+    SND_BGMPause(g_SaveData.snd_bgm_id);
 }
 
 /* func_801F2EC4 */
@@ -89,7 +90,7 @@ MATCH static void Area_GivePassport(void) {
     s32 index;
     u8* item;
 
-    item  = g_VitalItemIds;
+    item  = g_SaveData.vital_item_ids;
     index = 0;
     do {
         if (*item == 0xE) {
@@ -108,7 +109,7 @@ MATCH static void Area_FadeOutMusic(void) {
 }
 
 MATCH static void func_801F2F94(void) {
-    if (g_PartyFieldOrder[0] == CHAR_ID_REI) {
+    if (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_REI) {
         g_ScriptVars[1] = 0;
         return;
     }

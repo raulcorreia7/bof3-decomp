@@ -1,5 +1,6 @@
 /* scena08: one object of the overlay link; its role is not known yet. */
 #include "scena08_00.h"
+#include "menu/save_data.h"
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801FBCA4 */
@@ -9,13 +10,13 @@ MATCH static void Scene_OgreRoadRun(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
+            SND_StartDecrescendo(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
             g_ScenarioState.timer    = 0x20;
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
             if (g_ScenarioState.timer-- == 0) {
-                SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, 0x20);
+                SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_ScriptVars[0] = 0;
                 Scene_SetupParty(0);
                 g_ScenarioState.sub_step = 2;

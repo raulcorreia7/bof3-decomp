@@ -2,6 +2,7 @@
 /* The shared area.h gives this symbol no arguments; this image's function reads two. */
 #define Area_LighthouseDrawPanel Area_SharedVoidProto
 #include "area077_14.h"
+#include "menu/save_data.h"
 
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(77);
@@ -706,7 +707,7 @@ MATCH static void Area_LighthousePaletteStart(void) {
     u16 tile;
 
     tile = COORD_INT(SELF(Actor)->pos.y);
-    if (((FIELD(s32, g_SceneEventFlags, 0x0) >> 4) & ((tile >> 4) & 0xF)) == (tile & 0xF)) {
+    if (((FIELD(s32, g_SaveData.scene_event_flags, 0x0) >> 4) & ((tile >> 4) & 0xF)) == (tile & 0xF)) {
         SELF(Actor)->header.step = 3;
         Area_PaletteCopyRow(D_801F6278[COORD_INT(SELF(Actor)->pos.x)], 9, D_801F6278[COORD_INT(SELF(Actor)->pos.x)], 0);
     } else {
@@ -723,7 +724,7 @@ MATCH static void Area_LighthousePaletteIdle(void) {
     Area_PaletteCopyRow(D_801F6278[COORD_INT(SELF(Actor)->pos.x)], 1, D_801F6278[COORD_INT(SELF(Actor)->pos.x)], 0);
     Area_PaletteCopyRow(D_801F627D[COORD_INT(SELF(Actor)->pos.x)], 8, D_801F627D[COORD_INT(SELF(Actor)->pos.x)], 0);
     tile = COORD_INT(SELF(Actor)->pos.y);
-    if (((FIELD(s32, g_SceneEventFlags, 0x0) >> 4) & ((tile >> 4) & 0xF)) == (tile & 0xF)) {
+    if (((FIELD(s32, g_SaveData.scene_event_flags, 0x0) >> 4) & ((tile >> 4) & 0xF)) == (tile & 0xF)) {
         SELF(Actor)->timer   = 0;
         SELF(Actor)->counter = 0;
         SELF(Actor)->header.step += 1;
@@ -763,7 +764,7 @@ MATCH static void Area_LighthousePalettePulse(void) {
     }
     Area_PaletteCopyRow(D_801F6278[COORD_INT(SELF(Actor)->pos.x)], 9, D_801F6278[COORD_INT(SELF(Actor)->pos.x)], 0);
     tile = COORD_INT(SELF(Actor)->pos.y);
-    if (((LOW(g_SceneEventFlags) >> 4) & ((tile >> 4) & 0xF)) != (tile & 0xF)) {
+    if (((LOW(g_SaveData.scene_event_flags) >> 4) & ((tile >> 4) & 0xF)) != (tile & 0xF)) {
         if (((SELF(Actor)->timer >> 2) % 6) == 0) {
             SELF(Actor)->timer   = 0;
             SELF(Actor)->counter = 0;
@@ -911,7 +912,7 @@ MATCH static void Area_LighthouseGlowUpdate(void) {
 /* func_801F564C */
 MATCH static void Area_LighthouseGlowStart(void) {
     SELF(Actor)->timer = 0;
-    if (SYS_TestFlag(g_SceneEventFlags, 7)) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 7)) {
         SELF(Actor)->header.step = 3;
     } else {
         Area_PaletteCopyRow(3, 0, 3, 3);
@@ -921,7 +922,7 @@ MATCH static void Area_LighthouseGlowStart(void) {
 
 /* func_801F56C4 */
 MATCH static void Area_LighthouseGlowWait(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, 7) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 7) != 0) {
         SELF(Actor)->header.step++;
     }
 }
@@ -969,10 +970,10 @@ MATCH s32 func_801F5880(s32 x, s32 y) {
     if (i == 2) {
         return 0;
     }
-    if (SYS_TestFlag(g_SceneEventFlags, 0x1C) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {
         return 0;
     }
-    SYS_ToggleFlag(g_SceneEventFlags, D_801F6B17[i * 4]);
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F6B17[i * 4]);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
     Scene_StartToggleLock(0xF);
     return 1;
@@ -981,7 +982,7 @@ MATCH s32 func_801F5880(s32 x, s32 y) {
 /* func_801F599C */
 MATCH static void Area_StartGeneFoundEvent(void) {
     Scene_StartEvent(0x2C, 0);
-    g_SceneEventState.selection = 7;
+    g_SaveData.scene_event.selection = 7;
 }
 
 /* func_801F59DC */
@@ -1030,7 +1031,7 @@ MATCH static void Area_TakeFlameChrysm(void) {
 
 /* func_801F5BD8 */
 MATCH static void Area_LighthouseSetSceneEventFlag4(void) {
-    SYS_SetFlag(g_SceneEventFlags, 4U);
+    SYS_SetFlag(g_SaveData.scene_event_flags, 4U);
 }
 
 /* func_801F5C00 */

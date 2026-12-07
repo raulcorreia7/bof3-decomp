@@ -1,4 +1,5 @@
 #include "bate_00.h"
+#include "menu/save_data.h"
 
 /* The bate overlay entry: the shared menu step byte selects the handler. */
 /* func_801D0D9C */
@@ -57,7 +58,7 @@ MATCH void func_801D0EE4(void) {
 MATCH void func_801D0F70(void) {
     u8* timer;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     timer = &D_80148654;
     if (TIMER_EXPIRED(*timer)) {
         D_801D8ED4.unk_00 = 0;
@@ -72,7 +73,7 @@ MATCH void func_801D0F70(void) {
 /* func_801D0FF8 */
 MATCH void Menu_UpdateBateStep2Sub1(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep2Sub1StepHandlers, g_MenuStep.state);
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
 }
 
 MATCH void func_801D1044(void) {
@@ -93,10 +94,10 @@ MATCH void func_801D1044(void) {
     }
     g_UIPanelTasks[0].v.vars[1] = g_UIPanelTasks[1].v.selection.cursor;
     if (g_UIPanelTasks[1].v.selection.cursor == 0 || g_UIPanelTasks[1].v.selection.cursor != 3) {
-        item     = &g_Characters[7].equip.weapon;
+        item     = &g_SaveData.characters[7].equip.weapon;
         category = 1;
     } else {
-        item     = &g_Characters[7].equip.armor;
+        item     = &g_SaveData.characters[7].equip.armor;
         category = 2;
     }
     D_80148388 = Item_GetDescription(category, *item);

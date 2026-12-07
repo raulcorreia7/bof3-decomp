@@ -1,5 +1,6 @@
 /* The usable abilities: healing and curing, and the ability use dispatch. */
 #include "start_08.h"
+#include "menu/save_data.h"
 
 /* func_801E7934 */
 MATCH s32 Menu_Ability_RestoreHPByInt20(u8 character_index, u8 target_index, u8 record_index) {
@@ -8,7 +9,7 @@ MATCH s32 Menu_Ability_RestoreHPByInt20(u8 character_index, u8 target_index, u8 
     u8  updated;
     s32 outcome;
 
-    intelligence = g_Characters[character_index].stats.intelligence;
+    intelligence = g_SaveData.characters[character_index].stats.intelligence;
     amount       = (intelligence + 0x64) / 5;
     updated      = Char_HPRestore(target_index, amount, record_index) & BYTE_MASK;
     outcome      = 4;
@@ -24,7 +25,7 @@ MATCH s32 Menu_Ability_RestoreHPByInt40(s32 character_index, s32 quarter_limit, 
     u16        restore_hp;
     Character* rec;
 
-    rec        = &g_Characters[character_index & BYTE_MASK];
+    rec        = &g_SaveData.characters[character_index & BYTE_MASK];
     restore_hp = (rec->stats.intelligence + 0x64) * 0x28 / PERCENT_FULL;
 
     if (Char_HPRestore(quarter_limit & BYTE_MASK, restore_hp & HALF_MASK, record_index & BYTE_MASK) & BYTE_MASK) {
@@ -59,7 +60,7 @@ MATCH s32 Menu_Ability_RestoreHPByInt40Party(s32 character_index, s32 intelligen
     updated = 0;
     index   = 0;
     for (; index < Party_CountOrder(PARTY_ORDER_FIELD); index++) {
-        amount = (((g_Characters[character_index & BYTE_MASK].stats.intelligence + 0x64) * 0x28) / PERCENT_FULL);
+        amount = (((g_SaveData.characters[character_index & BYTE_MASK].stats.intelligence + 0x64) * 0x28) / PERCENT_FULL);
         updated |= Char_HPRestore(g_Game.members[index].character_index, amount, slot_count & BYTE_MASK);
     }
     result = 4;
@@ -88,8 +89,8 @@ MATCH s32 Menu_Ability_RestoreHPByInt120Party(s32 caster_index, s32 target_index
             break;
         }
         i++;
-        found |=
-            Char_HPRestore(g_Game.members[index].character_index, ((g_Characters[caster_index & BYTE_MASK].stats.intelligence + 0x64) * 0x78 / PERCENT_FULL) & HALF_MASK, use_battle_copy & BYTE_MASK);
+        found |= Char_HPRestore(g_Game.members[index].character_index, ((g_SaveData.characters[caster_index & BYTE_MASK].stats.intelligence + 0x64) * 0x78 / PERCENT_FULL) & HALF_MASK,
+                                use_battle_copy & BYTE_MASK);
     }
     result = 4;
     if (found & BYTE_MASK) {
@@ -153,7 +154,7 @@ MATCH s32 Menu_Ability_Use(s32 character_index, s32 target_index, s32 ability_id
     if (use_battle_record & BYTE_MASK) {
         record = &g_Game.members[character_index & BYTE_MASK].chr;
     } else {
-        record = &g_Characters[character_index & BYTE_MASK];
+        record = &g_SaveData.characters[character_index & BYTE_MASK];
     }
 
     ability = ability_id;

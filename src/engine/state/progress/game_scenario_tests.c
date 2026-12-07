@@ -1,5 +1,6 @@
 /* The scenario, area, cell, leader and event flag tests. */
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 /* Returns 1 when the first byte of the record at cursor equals g_ScenarioState. */
 /* func_8015B61C */
@@ -30,7 +31,7 @@ MATCH u8 Game_IsAreaEqual(u8** cursor) {
 /* Reports bit **cursor of the g_SceneFlagRows flag row selected by D_8014820C. */
 /* func_8015B66C */
 MATCH u8 Game_TestSceneFlag(u8** cursor) {
-    return SYS_TestFlag(g_SceneFlagRows[D_8014820C], **cursor) & BYTE_MASK;
+    return SYS_TestFlag(g_SaveData.scene_flag_rows[D_8014820C], **cursor) & BYTE_MASK;
 }
 
 /* Returns 1 when the first byte of the record at cursor equals g_ScenarioState.state_04. */
@@ -91,5 +92,5 @@ MATCH u8 Game_IsLeaderEqual(u8** cursor) {
 /* Reports bit **cursor of the g_SceneEventFlags flag byte. */
 /* func_8015B764 */
 MATCH u8 Game_TestEventFlag(u8** cursor) {
-    return SYS_TestFlag(g_SceneEventFlags, **cursor) & BYTE_MASK;
+    return SYS_TestFlag(g_SaveData.scene_event_flags, **cursor) & BYTE_MASK;
 }

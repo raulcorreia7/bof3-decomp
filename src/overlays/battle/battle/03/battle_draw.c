@@ -3,6 +3,7 @@
 #define Battle_DrawTile      func_801D9DBC_decl_guard
 #define Battle_DrawStatLabel func_801DA078_decl_guard
 #include "battle_03.h"
+#include "menu/save_data.h"
 #undef Battle_DrawFadeTile
 #undef Battle_DrawTile
 #undef Battle_DrawStatLabel
@@ -256,7 +257,7 @@ MATCH static void Battle_DrawTileSprite(s32 origin_x, s32 origin_y, s32 tile_off
     *(volatile u16*)&prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
     palette_index &= BYTE_MASK;
     /* FAKE: retail reads g_WindowStyle as s8. */
-    setClut(prim, (((LOB(g_WindowStyle)) * 2) + palette_index) * 16, STAGE_PALETTE_Y + 1);
+    setClut(prim, (((LOB(g_SaveData.window_style)) * 2) + palette_index) * 16, STAGE_PALETTE_Y + 1);
     start_x = x;
     setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     start_y = y;

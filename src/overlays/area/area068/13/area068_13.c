@@ -1,5 +1,6 @@
 /* area068: one source file; the bytes show no boundary inside this image. */
 #include "area068_13.h"
+#include "menu/save_data.h"
 
 /* Frames the lowering and raising phases last, picked at random by Well_Begin. */
 u8 g_WellTimeLimits[WELL_TIME_LIMIT_COUNT] = {
@@ -545,9 +546,9 @@ MATCH static s32 func_801F3F48(void) {
     base                 = (s32)g_Actors;
     record->unk_7E       = 0;
     AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);
-    step                        = 3;
-    g_SceneEventState.mode      = request;
-    g_SceneEventState.selection = step;
+    step                             = 3;
+    g_SaveData.scene_event.mode      = request;
+    g_SaveData.scene_event.selection = step;
     return 0;
 }
 

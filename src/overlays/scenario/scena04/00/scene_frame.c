@@ -1,5 +1,6 @@
 /* scena04: scene modes. */
 #include "scena04_00.h"
+#include "menu/save_data.h"
 #include "area/map.h"
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
@@ -544,7 +545,7 @@ MATCH static void Scene_MomoTowerHandOver(void) {
             if (SYS_TestFlag(g_SceneFlags, 3) == 0) {
                 SYS_SetFlag(g_SceneFlags, 3);
                 g_ScriptVarsWord = 0;
-                SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+                SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 SND_BGMPlay(0x3F, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 Game_SetScriptActive();
                 g_ScenarioState.step     = 1;
@@ -938,7 +939,7 @@ MATCH void Scene_Mode1Run(void) {
                 break;
             }
         case 30:
-            SND_BGMPlay(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+            SND_BGMPlay(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScriptVars[0] = 0;
             Game_ClearScriptActive();
             g_ScenarioState.step     = 0;

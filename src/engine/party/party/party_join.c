@@ -9,17 +9,17 @@ MATCH s32 Party_MemberJoin(s32 char_id) {
     func_801C1840();
     id = char_id & BYTE_MASK;
     /* FAKE: retail reads g_CharSlot as u8[]. */
-    g_Characters[((u8*)g_CharSlot)[id]].party_flags |= PARTY_FLAG_JOINED;
+    g_SaveData.characters[((u8*)g_CharSlot)[id]].party_flags |= PARTY_FLAG_JOINED;
     if (g_PartySize < PARTY_SLOT_COUNT) {
-        g_PartyFieldOrder[g_PartySize]           = char_id;
-        g_PartyBattleOrder[g_PartySize]          = char_id;
-        g_Game.members[g_PartySize].header.flags = PARTY_MEMBER_FLAG_OCCUPIED;
+        g_SaveData.party.order[PARTY_ORDER_FIELD][g_PartySize]  = char_id;
+        g_SaveData.party.order[PARTY_ORDER_BATTLE][g_PartySize] = char_id;
+        g_Game.members[g_PartySize].header.flags                = PARTY_MEMBER_FLAG_OCCUPIED;
         Party_BattlersClearState(g_PartySize);
         SELF_SET(&g_Game.members[g_PartySize]);
         SELF(Actor)->active_flags = 1;
         Party_MemberLoadSprite(id, g_Game.party_size);
         /* FAKE: retail reads g_CharSlot as u8[]. */
-        g_Game.members[g_Game.party_size].chr             = g_Characters[((u8*)g_CharSlot)[id]];
+        g_Game.members[g_Game.party_size].chr             = g_SaveData.characters[((u8*)g_CharSlot)[id]];
         SELF(Actor)->vars[2]                              = g_PartySize;
         SELF(Actor)->script_record                        = GAME_NONE;
         /* FAKE: retail reads g_CharSlot as u8[]. */
@@ -42,32 +42,32 @@ MATCH void Party_MemberRemove(s32 character_id) {
 
     func_801C1840();
     slot = 0;
-    while (slot < g_PartySize && g_PartyBattleOrder[slot] != (u8)character_id) {
+    while (slot < g_PartySize && g_SaveData.party.order[PARTY_ORDER_BATTLE][slot] != (u8)character_id) {
         slot++;
     }
-    g_PartyBattleOrder[slot] = GAME_NONE;
+    g_SaveData.party.order[PARTY_ORDER_BATTLE][slot] = GAME_NONE;
     for (; slot < g_PartySize - 1; slot++) {
-        if (g_PartyBattleOrder[slot] == GAME_NONE) {
-            g_PartyBattleOrder[slot]     = g_PartyBattleOrder[slot + 1];
-            g_PartyBattleOrder[slot + 1] = GAME_NONE;
+        if (g_SaveData.party.order[PARTY_ORDER_BATTLE][slot] == GAME_NONE) {
+            g_SaveData.party.order[PARTY_ORDER_BATTLE][slot]     = g_SaveData.party.order[PARTY_ORDER_BATTLE][slot + 1];
+            g_SaveData.party.order[PARTY_ORDER_BATTLE][slot + 1] = GAME_NONE;
         }
     }
     slot = 0;
-    while (slot < g_PartySize && g_PartyFieldOrder[slot] != (u8)character_id) {
+    while (slot < g_PartySize && g_SaveData.party.order[PARTY_ORDER_FIELD][slot] != (u8)character_id) {
         slot++;
     }
-    g_PartyFieldOrder[slot] = GAME_NONE;
+    g_SaveData.party.order[PARTY_ORDER_FIELD][slot] = GAME_NONE;
     for (slot = 0; slot < g_PartySize - 1; slot++) {
-        if (g_PartyFieldOrder[slot] == GAME_NONE) {
+        if (g_SaveData.party.order[PARTY_ORDER_FIELD][slot] == GAME_NONE) {
             SELF_SET(&g_Game.members[slot]);
-            g_PartyFieldOrder[slot]              = g_PartyFieldOrder[slot + 1];
-            g_PartyFieldOrder[slot + 1]          = GAME_NONE;
-            g_Game.members[slot]                 = g_Game.members[slot + 1];
-            SELF(Actor)->vars[2]                 = slot;
-            SELF(Actor)->sheet_row               = slot * 0x50;
-            SELF(Actor)->clut_select             = slot + 0x78;
-            SELF(Actor)->script_record           = GAME_NONE;
-            g_Game.members[slot].character_index = g_CharSlot[g_Game.members[slot].chr.character_id];
+            g_SaveData.party.order[PARTY_ORDER_FIELD][slot]     = g_SaveData.party.order[PARTY_ORDER_FIELD][slot + 1];
+            g_SaveData.party.order[PARTY_ORDER_FIELD][slot + 1] = GAME_NONE;
+            g_Game.members[slot]                                = g_Game.members[slot + 1];
+            SELF(Actor)->vars[2]                                = slot;
+            SELF(Actor)->sheet_row                              = slot * 0x50;
+            SELF(Actor)->clut_select                            = slot + 0x78;
+            SELF(Actor)->script_record                          = GAME_NONE;
+            g_Game.members[slot].character_index                = g_CharSlot[g_Game.members[slot].chr.character_id];
         }
     }
     g_Game.members[g_PartySize - 1].header.flags = 0;
@@ -81,7 +81,7 @@ MATCH void Party_MemberRemove(s32 character_id) {
         }
     }
     if (g_PartySize == 2) {
-        g_PartyFormation = 0;
+        g_SaveData.party.formation = 0;
     }
 done:
     g_PartySize = g_PartySize - 1;

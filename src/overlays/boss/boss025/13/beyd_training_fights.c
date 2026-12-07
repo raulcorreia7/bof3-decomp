@@ -1,5 +1,6 @@
 /* boss025: one source file; the bytes show no boundary inside this image. */
 #include "boss025_13.h"
+#include "menu/save_data.h"
 
 static void Boss_EnemyScriptMode(u8 index);
 static void Boss_EnemyScriptModeEnemy2(s32 mode);
@@ -35,16 +36,16 @@ MATCH static void Boss_InitEnemyScript(void) {
         g_BattleCurrentEnemy->unk_F0 = 30;
 
         enemy               = g_BattleCurrentEnemy;
-        v                   = g_Characters[CHAR_ID_RYU_ADULT].stats.max_hp;
+        v                   = g_SaveData.characters[CHAR_ID_RYU_ADULT].stats.max_hp;
         enemy->hp           = v;
         enemy->base.max_hp  = v;
         enemy->stats.max_hp = v;
 
-        v                  = g_Characters[CHAR_ID_RYU_ADULT].stats.power;
+        v                  = g_SaveData.characters[CHAR_ID_RYU_ADULT].stats.power;
         enemy->base.power  = v;
         enemy->stats.power = v;
 
-        v                    = g_Characters[CHAR_ID_RYU_ADULT].stats.defense;
+        v                    = g_SaveData.characters[CHAR_ID_RYU_ADULT].stats.defense;
         enemy->base.defense  = v;
         enemy->stats.defense = v;
     }
@@ -121,16 +122,16 @@ MATCH static void Boss_InitEnemyScriptEnemy2(void) {
     g_BattleCurrentEnemy->unk_7F = 1;
 
     enemy               = g_BattleCurrentEnemy;
-    v                   = g_Characters[CHAR_ID_RYU_ADULT].stats.max_hp;
+    v                   = g_SaveData.characters[CHAR_ID_RYU_ADULT].stats.max_hp;
     enemy->hp           = v;
     enemy->base.max_hp  = v;
     enemy->stats.max_hp = v;
 
-    v                  = g_Characters[CHAR_ID_RYU_ADULT].stats.power;
+    v                  = g_SaveData.characters[CHAR_ID_RYU_ADULT].stats.power;
     enemy->base.power  = v;
     enemy->stats.power = v;
 
-    v                    = g_Characters[CHAR_ID_RYU_ADULT].stats.defense;
+    v                    = g_SaveData.characters[CHAR_ID_RYU_ADULT].stats.defense;
     enemy->base.defense  = v;
     enemy->stats.defense = v;
 }
@@ -406,7 +407,7 @@ MATCH static void Boss_BeydEndBattle(void) {
     UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
     g_PartySize = D_801FE4E4;
     for (i = 0; i < g_PartySize; i++) {
-        g_PartyBattleOrder[i] = D_801FE4EC[i];
+        g_SaveData.party.order[PARTY_ORDER_BATTLE][i] = D_801FE4EC[i];
     }
     g_Game.party_size = 3;
 }

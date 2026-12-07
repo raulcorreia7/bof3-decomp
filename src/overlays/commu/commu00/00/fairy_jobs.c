@@ -1,4 +1,5 @@
 #include "commu00_00.h"
+#include "menu/save_data.h"
 
 #include "overlays/commu/shared/Fairy_CountFairies.inc.c"
 
@@ -28,8 +29,8 @@ MATCH void Fairy_SumClearBuildPower(void) {
     D_801455C6 = 0;
 
     for (i = 0; i < FAIRY_VILLAGE_COUNT; i++) {
-        if (g_FairyJobs[i].active != 0) {
-            type = g_FairyJobs[i].type;
+        if (g_SaveData.fairy_jobs[i].active != 0) {
+            type = g_SaveData.fairy_jobs[i].type;
             if (type == type_10) {
                 *new_var += D_801F2706[i][0];
             } else if (type == type_11) {
@@ -102,11 +103,11 @@ MATCH void Fairy_StartJobs(void) {
     record = 0;
     task   = 0;
     for (; record < FAIRY_VILLAGE_COUNT; record++) {
-        if (g_FairyJobs[record].active == 0) {
+        if (g_SaveData.fairy_jobs[record].active == 0) {
             continue;
         }
 
-        type = g_FairyJobs[record].type;
+        type = g_SaveData.fairy_jobs[record].type;
         if (type == FAIRY_JOB_IDLE) {
             Fairy_SetLabelRoomType0(task);
             Fairy_SetupJobActor(record, task);
@@ -202,7 +203,7 @@ MATCH static void Fairy_SpawnWorker(u8 source_index, u8 task_index) {
     s32 record_index;
     u8  index;
     s16 distance;
-    record_index                = g_FairyJobs[source_index].type - 1;
+    record_index                = g_SaveData.fairy_jobs[source_index].type - 1;
     index                       = record_index;
     g_Self                      = &g_Actors[task_index];
     SELF(Actor)->vars[2]        = source_index;

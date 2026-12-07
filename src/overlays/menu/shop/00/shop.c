@@ -38,7 +38,7 @@ MATCH void Menu_SelectScreen(void) {
     count = 0;
 
     /* retail walks the records from the status halfword: +0x8 is current_hp, +0x10 is max_hp */
-    character = &g_Characters[0];
+    character = &g_SaveData.characters[0];
     do {
         need = character->stats.max_hp >> 2;
         have = character->hp;
@@ -282,7 +282,7 @@ MATCH void Shop_BuyChooseItem(void) {
         g_ShopItemId       = pick[2];
         g_ShopItemCount    = 1;
         g_ShopItemPrice    = Shop_ApplyPercent(Item_GetPrice(g_ShopItemCategory, g_ShopItemId), g_ShopPricePercent);
-        g_ShopItemCountMax = g_Zenny / (u32)g_ShopItemPrice;
+        g_ShopItemCountMax = g_SaveData.zenny / (u32)g_ShopItemPrice;
         held               = Item_Count(g_ShopItemCategory, g_ShopItemId, 0) + Item_Count(g_ShopItemCategory, g_ShopItemId, 1);
         if ((u8)held >= 100) {
             g_ShopItemCount    = 0;
@@ -295,7 +295,7 @@ MATCH void Shop_BuyChooseItem(void) {
                 g_ShopItemCount = 0;
             }
         }
-        if (g_Zenny >= (u32)g_ShopItemPrice) {
+        if (g_SaveData.zenny >= (u32)g_ShopItemPrice) {
             D_8014865B = 1;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             D_80148652 += 1;
@@ -508,7 +508,7 @@ MATCH void Shop_BuyChooseMember(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        if ((Item_GetEquipability(g_ShopItemCategory, g_ShopItemId) >> g_CharSlot[g_PartyFieldOrder[(s8)*pick]]) & 1) {
+        if ((Item_GetEquipability(g_ShopItemCategory, g_ShopItemId) >> g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*pick]]) & 1) {
             for (i = 0; i < (u8)Party_CountOrder(PARTY_ORDER_FIELD); i++) {
                 if (i == (s8)D_80148656) {
                     g_UIPanelTasks[i + 3].state = 3;
@@ -569,8 +569,8 @@ MATCH void Shop_BuyEquip(void) {
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         cursor = &D_80148656;
-        Shop_Equip(g_CharSlot[g_PartyFieldOrder[(s8)*cursor]], (selection + (D_801E6054 + 0xFF)) & BYTE_MASK, g_ShopItemId);
-        Char_RebuildStats(&g_Characters[g_CharSlot[g_PartyFieldOrder[(s8)*cursor]]]);
+        Shop_Equip(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*cursor]], (selection + (D_801E6054 + 0xFF)) & BYTE_MASK, g_ShopItemId);
+        Char_RebuildStats(&g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*cursor]]]);
         D_80148652 += 1;
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -997,7 +997,7 @@ MATCH static void Shop_PickPricePercent(u16* result_code) {
     for (i = 0; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
         /* Shift form: it keeps the table symbol in the load's immediate field, which `i * 0x140` does not. */
         item  = g_Game.members[i].character_index;
-        entry = &g_Characters[item];
+        entry = &g_SaveData.characters[item];
         if (entry->equip.accessories[0] == ACCESSORY_COUPONS) {
             *result_code = 0x50;
             break;
@@ -1093,7 +1093,7 @@ MATCH static void func_801D3710(void) {
 MATCH static void Shop_Equip(u8 character_id, u8 slot, u8 item_id) {
     Character* character;
 
-    character = &g_Characters[character_id];
+    character = &g_SaveData.characters[character_id];
     switch (slot) {
         default:
         case EQUIP_SLOT_WEAPON:

@@ -1,5 +1,6 @@
 /* The window kit of the shisu menu: character, stat, equipment, item and save windows. */
 #include "shisu_00.h"
+#include "menu/save_data.h"
 
 void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 shade_mode);
 
@@ -169,7 +170,7 @@ MATCH static void func_801D835C(MenuChoicePanel* panel) {
     u8       flags;
     u8       n;
 
-    UI_WindowDraw((panel->pos.vx + 3) & HALF_MASK, (panel->pos.vy + 3) & HALF_MASK, 154, 160, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw((panel->pos.vx + 3) & HALF_MASK, (panel->pos.vy + 3) & HALF_MASK, 154, 160, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     n    = 0;
     list = Party_GetAbilities(panel->group, panel->group_first, 0);
     y    = panel->pos.vy;
@@ -182,7 +183,7 @@ MATCH static void func_801D835C(MenuChoicePanel* panel) {
             }
             level   = Char_AbilityGetElement(*list);
             ability = (Ability*)&g_Abilities[*list];
-            count   = Char_AbilityGetCost(g_CharSlot[g_PartyFieldOrder[(s8)D_80148656]], *list, 0);
+            count   = Char_AbilityGetCost(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_80148656]], *list, 0);
             if (n == panel->drawn_cursor || n == panel->group_cursor) {
                 if (shade != UI_TEXT_DIM) {
                     UI_ListDrawAbilityRow((s16)(panel->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, (u8*)ability, count, 1);

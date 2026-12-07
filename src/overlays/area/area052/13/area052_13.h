@@ -81,7 +81,7 @@ void                   Area_BlockShiftX(Coord x, Coord y);
                     g_ScriptState->cursor += 3;                              \
                     /* FAKE: keeps the step store after the cursor store. */ \
                     FAKE_BARRIER();                                          \
-                    g_SceneEventState.step = 45;                             \
+                    g_SaveData.scene_event.step = 45;                        \
                 }                                                            \
             }                                                                \
         }                                                                    \

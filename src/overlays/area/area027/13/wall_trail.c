@@ -285,8 +285,8 @@ MATCH static POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 textur
 MATCH static void Area_AnswerSetMode1(void) {
     g_UIMessageState.request = RESET_SENTINEL;
     if ((g_UIMessageChoice & 0x1) == 0) {
-        g_SceneEventState.mode = 1;
-        g_SceneEventState.step = 0;
+        g_SaveData.scene_event.mode = 1;
+        g_SaveData.scene_event.step = 0;
     }
 }
 
@@ -294,8 +294,8 @@ MATCH static void Area_AnswerSetMode1(void) {
 MATCH static void Area_AnswerSetMode2(void) {
     g_UIMessageState.request = RESET_SENTINEL;
     if ((g_UIMessageChoice & 0x1) == 0) {
-        g_SceneEventState.mode = 2;
-        g_SceneEventState.step = 0;
+        g_SaveData.scene_event.mode = 2;
+        g_SaveData.scene_event.step = 0;
     }
 }
 
@@ -381,22 +381,22 @@ MATCH static void Area_ClearCellCodes(void) {
 
 /* func_801F37E4 */
 MATCH void Area_DropInEvent1(void) {
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_SetScriptActive();
-                SYS_SetFlag(g_SceneEventFlags, 1);
-                g_SceneEventState.step = 1;
+                SYS_SetFlag(g_SaveData.scene_event_flags, 1);
+                g_SaveData.scene_event.step = 1;
             }
             break;
         case 1:
             Scene_SetupParty(1);
-            g_SceneEventState.step = 2;
+            g_SaveData.scene_event.step = 2;
             break;
         case 2:
             if (g_ScriptVars[3] == 0x20) {
-                D_801448EE             = 16;
-                g_SceneEventState.step = 3;
+                g_SaveData.scene_event_timer = 16;
+                g_SaveData.scene_event.step  = 3;
             }
             break;
         case 3: {
@@ -405,8 +405,8 @@ MATCH void Area_DropInEvent1(void) {
 
             if (TIMER_EXPIRED(*timer)) {
                 Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(75), TO_COORD(56), 143);
-                g_SceneEventState.step = 4;
-                flag                   = &g_ScriptVars[3];
+                g_SaveData.scene_event.step = 4;
+                flag                        = &g_ScriptVars[3];
                 (*flag)++;
             }
         } break;
@@ -416,9 +416,9 @@ MATCH void Area_DropInEvent1(void) {
             if (*flag == 0x31) {
                 *flag = 0;
                 Game_ClearScriptActive();
-                SYS_ClearFlag(g_SceneEventFlags, 1);
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                SYS_ClearFlag(g_SaveData.scene_event_flags, 1);
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
         } break;
     }

@@ -1,5 +1,6 @@
 /* scena11: scene modes. */
 #include "scena11_00.h"
+#include "menu/save_data.h"
 #include "area/map.h"
 
 MATCH static void func_801F70BC(void) {
@@ -90,7 +91,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 8;
-                switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+                switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                     case 7:
                         Game_ScenarioDispatch(1);
                         Game_ScenarioDispatch(0);

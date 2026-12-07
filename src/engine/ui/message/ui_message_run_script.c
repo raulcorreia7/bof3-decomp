@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 /* The channel record at g_UIWindowChannel is addressed by byte offsets from its flag halfword: +0 flags, +2 a result byte, +3 a repeat count, +0xC the script cursor, +0x10 the return cursor. */
 #define CHAN_CURSOR(base)  (*(u8**)((base) + 0xC))
@@ -173,9 +174,9 @@ MATCH void UI_MessageRunScript(void) {
             default:
                 if (!(CHAN_FLAGS(chan) & FRONTEND_FLAG_NO_INPUT_WAIT)) {
                     if (g_PadStates[0].held & g_InputMasks[MESSAGE_INPUT_SPEED_UP]) {
-                        chan[2] = D_8017F5B4[g_MessageSpeed];
+                        chan[2] = D_8017F5B4[g_SaveData.message_speed];
                     } else {
-                        chan[2] = D_8017F5B4[g_MessageSpeed + 1];
+                        chan[2] = D_8017F5B4[g_SaveData.message_speed + 1];
                     }
                     if (CHAN_FLAGS(chan) & FRONTEND_FLAG_FORCE_STEP) {
                         chan[2] = 3;

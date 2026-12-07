@@ -3,6 +3,7 @@
 #define FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
 #define FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
 #include "scena13_00.h"
+#include "menu/save_data.h"
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
@@ -261,8 +262,8 @@ MATCH void Scene_ModeStart(void) {
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     Char_RebuildPartyStats();
     Scene_RunScenario(0);
-    SYS_SetFlag(g_SceneEventFlags, 67);
-    SYS_ClearFlag(g_SceneEventFlags, 66);
+    SYS_SetFlag(g_SaveData.scene_event_flags, 67);
+    SYS_ClearFlag(g_SaveData.scene_event_flags, 66);
     D_80146872 = 1;
 }
 
@@ -670,7 +671,7 @@ MATCH void Scene_Mode3Run(void) {
             if (!(g_SpawnedActors[D_801FBFEC].header.flags & 1) && g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(g_SceneFlags, 9);
                 Game_RequestAreaChange(AREA_ID_COLONY_OUTSIDE, TO_COORD_HALF(63), TO_COORD(94), 0x88);
-                g_SndBGMId               = 0x5C;
+                g_SaveData.snd_bgm_id    = 0x5C;
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
             }

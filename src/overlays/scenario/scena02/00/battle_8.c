@@ -1,5 +1,6 @@
 /* scena02: battle 8. */
 #include "scena02_00.h"
+#include "menu/save_data.h"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
@@ -69,7 +70,7 @@ MATCH static void Scene_Battle8Part1Run(void) {
             }
             break;
         case 8:
-            if (g_PartyFieldOrder[0] == CHAR_ID_RYU_YOUNG) {
+            if (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG) {
                 if (!SYS_TestFlag(g_SceneFlags, 9) && (u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 4) < 2 && COORD_INT(g_Game.members[0].pos.y) < 5 && g_Game.members[0].unk_4B == 0x42 &&
                     g_Game.members[0].facing == FACING_UP) {
                     Game_SetScriptActive();

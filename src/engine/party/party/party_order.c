@@ -1,5 +1,6 @@
 /* The party order count. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* func_801BDB7C */
 MATCH u8 Party_CountOrder(u8 order) {
@@ -34,7 +35,7 @@ MATCH void func_801BDBC4(void) {
             count  = g_Game.party_size;
             offset = 0;
         loop:
-            if (g_Characters[(&g_Game.members[0].character_index)[offset]].status & STATUS_CONFUSED) {
+            if (g_SaveData.characters[(&g_Game.members[0].character_index)[offset]].status & STATUS_CONFUSED) {
                 found = 1;
             }
             i++;
@@ -44,7 +45,7 @@ MATCH void func_801BDBC4(void) {
                 goto loop;
             }
         }
-    } else if (g_Characters[g_Game.members[0].character_index].status & STATUS_CONFUSED) {
+    } else if (g_SaveData.characters[g_Game.members[0].character_index].status & STATUS_CONFUSED) {
         found = 1;
     }
     if (found != 0) {

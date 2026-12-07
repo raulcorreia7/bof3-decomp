@@ -1,5 +1,6 @@
 /* area146: one source file; the bytes show no boundary inside this image. */
 #include "area146_13.h"
+#include "menu/save_data.h"
 #include "area/map.h"
 
 /* area146's code in link order: one translation unit for the whole .text run. */
@@ -21,7 +22,7 @@ MATCH static void func_801F2C68(void) {
  * x and y fall in 0x44..0x46 and 0x2A..0x2C and g_Game.members[0].facing is 0, 6 or 7; the
  * match clears the first script variable and calls Scene_SetupParty(0). */
 MATCH s32 func_801F2C9C(s32 x, s32 y) {
-    if (g_GameArea.cell_type == 1 && SYS_TestFlag(g_SceneEventFlags, 51) != 0 && (FIX_INT(x) - 68) < 3U) {
+    if (g_GameArea.cell_type == 1 && SYS_TestFlag(g_SaveData.scene_event_flags, 51) != 0 && (FIX_INT(x) - 68) < 3U) {
         if ((FIX_INT(y) - 42) < 3U && (g_Game.members[0].facing == FACING_UP_LEFT || (g_Game.members[0].facing - 6) < 2U)) {
             *g_ScriptVars = 0;
             Scene_SetupParty(0);
@@ -34,7 +35,7 @@ MATCH s32 func_801F2C9C(s32 x, s32 y) {
 /* func_801F2D50 */
 MATCH static void Area_ContainerYardStartEvent2CSelection4(void) {
     Scene_StartEvent(0x2C, 0);
-    g_SceneEventState.selection = 4;
+    g_SaveData.scene_event.selection = 4;
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */

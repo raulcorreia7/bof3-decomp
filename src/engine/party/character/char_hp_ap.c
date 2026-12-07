@@ -1,5 +1,6 @@
 /* The HP and AP add, loss and spend. */
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 /* Clears bit 0x2000 of status in the record indexed by work byte +0x13C and in the work area's +0x80 when its max_hp >> 2 is below current_hp. */
 /* func_80167FDC */
@@ -8,7 +9,7 @@ MATCH void Char_HPAdd(s32 amount, u8 char_id) {
     s32        slot;
     u16        hp;
 
-    record = &g_Characters[g_CharSlot[char_id]];
+    record = &g_SaveData.characters[g_CharSlot[char_id]];
     hp     = record->hp;
     if (hp < record->stats.max_hp) {
         record->hp = hp + amount;
@@ -16,8 +17,8 @@ MATCH void Char_HPAdd(s32 amount, u8 char_id) {
             record->hp = record->stats.max_hp;
         }
         slot = g_GameState->character_index;
-        if ((g_Characters[slot].stats.max_hp >> 2) < g_Characters[slot].hp) {
-            g_Characters[slot].status &= ~STATUS_LOW_HP;
+        if ((g_SaveData.characters[slot].stats.max_hp >> 2) < g_SaveData.characters[slot].hp) {
+            g_SaveData.characters[slot].status &= ~STATUS_LOW_HP;
             g_GameState->chr.status &= ~STATUS_LOW_HP;
         }
     }
@@ -31,7 +32,7 @@ MATCH void Char_APAdd(s32 amount, s32 char_id) {
     u16        limit;
     u16        next;
 
-    rec     = &g_Characters[g_CharSlot[char_id & BYTE_MASK]];
+    rec     = &g_SaveData.characters[g_CharSlot[char_id & BYTE_MASK]];
     current = rec->ap;
     limit   = rec->stats.max_ap;
     if (current < limit) {
@@ -51,19 +52,19 @@ MATCH u16 Char_HPLose(s32 amount, s32 character_id) {
     s32          slot;
 
     slot  = g_CharSlot[(u8)character_id];
-    count = g_Characters[slot].hp;
+    count = g_SaveData.characters[slot].hp;
     if ((u16)amount >= count) {
         amount = count - 1;
     }
 
-    slot                  = g_CharSlot[character_id & BYTE_MASK];
-    count                 = g_Characters[slot].hp;
-    g_Characters[slot].hp = count - amount;
+    slot                           = g_CharSlot[character_id & BYTE_MASK];
+    count                          = g_SaveData.characters[slot].hp;
+    g_SaveData.characters[slot].hp = count - amount;
 
     block = g_GameState;
     slot  = block->character_index;
-    if ((g_Characters[slot].stats.max_hp >> 2) >= g_Characters[slot].hp) {
-        g_Characters[slot].status |= STATUS_LOW_HP;
+    if ((g_SaveData.characters[slot].stats.max_hp >> 2) >= g_SaveData.characters[slot].hp) {
+        g_SaveData.characters[slot].status |= STATUS_LOW_HP;
         block->chr.status |= STATUS_LOW_HP;
     }
     return amount & HALF_MASK;
@@ -77,12 +78,12 @@ MATCH s32 Char_APSpend(s32 requested, s32 character_id) {
     s32 slot;
 
     slot   = g_CharSlot[(u8)character_id];
-    gauge  = g_Characters[slot].ap;
+    gauge  = g_SaveData.characters[slot].ap;
     amount = requested;
     if ((u16)amount >= gauge) {
         amount = gauge - 1;
     }
     slot = g_CharSlot[character_id & BYTE_MASK];
-    g_Characters[slot].ap -= amount;
+    g_SaveData.characters[slot].ap -= amount;
     return (u16)amount;
 }

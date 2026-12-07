@@ -1,5 +1,6 @@
 /* area091: one source file; the bytes show no boundary inside this image. */
 #include "area091_13.h"
+#include "menu/save_data.h"
 
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(91);
@@ -46,7 +47,7 @@ MATCH static void Area_AnswerMasterFarewell_801F2D28(void) {
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
 MATCH void func_801F2DB0(void) {
-    if (*g_PartyFieldOrder != CHAR_ID_PECO && *g_PartyFieldOrder != CHAR_ID_TEEPO) {
+    if (*g_SaveData.party.order[PARTY_ORDER_FIELD] != CHAR_ID_PECO && *g_SaveData.party.order[PARTY_ORDER_FIELD] != CHAR_ID_TEEPO) {
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
         return;
     }
@@ -129,8 +130,8 @@ MATCH static void func_801F312C(void) {
     SELF(Actor)->counter += 1;
     if (SELF(Actor)->counter == 0x1E) {
         actor = SELF(Actor);
-        if (SYS_TestFlag(g_SceneEventFlags, 107) == 0) {
-            SYS_SetFlag(g_SceneEventFlags, 107U);
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 107) == 0) {
+            SYS_SetFlag(g_SaveData.scene_event_flags, 107U);
             value = 0;
         } else {
             value = 1;
@@ -255,8 +256,8 @@ MATCH static void func_801F3504(void) {
 /* func_801F35BC */
 MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
-    g_SceneEventState.mode      = SCENE_EVENT_MASTER;
-    g_SceneEventState.selection = 0x10;
+    g_SaveData.scene_event.mode      = SCENE_EVENT_MASTER;
+    g_SaveData.scene_event.selection = 0x10;
     return 0;
 }
 

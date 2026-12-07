@@ -1,5 +1,6 @@
 /* scena09: wyndia castle basement. */
 #include "scena09_00.h"
+#include "menu/save_data.h"
 
 /* func_801FAE0C */
 MATCH static void Scene_WyndiaCastleBasementPart2Run(void) {
@@ -129,8 +130,8 @@ MATCH static void Scene_WyndiaCastleBasementPart2Run(void) {
                 break;
             }
             SCENARIO_MESSAGE_WAIT(0x87, 71);
-            SYS_ClearFlag(g_SceneEventFlags, 0x45);
-            SYS_SetFlag(g_SceneEventFlags - 0x70, 0x3E);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 0x45);
+            SYS_SetFlag(g_SaveData.scene_event_flags - 0x70, 0x3E);
             break;
         case 71:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -384,7 +385,7 @@ MATCH static void Scene_WyndiaCastleBasementPart2Run(void) {
             g_ScriptVars[0]          = 0;
             g_ScenarioState.sub_step = 127;
             g_GameFlags ^= 0x80;
-            SYS_SetFlag(g_SceneEventFlags, 0x40);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x40);
             Game_RequestAreaChange(AREA_ID_DURANDAL, TO_COORD(72), TO_COORD(42), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             break;
         case 127:
@@ -475,7 +476,7 @@ MATCH static void Scene_WyndiaCastleBasementPart2Run(void) {
             Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(35), TO_COORD(36), FACING_DOWN_RIGHT);
             break;
         case 150:
-            SYS_SetFlag(g_SceneEventFlags, 0x33);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x33);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             Game_ClearScriptActive();
             g_ScriptVars[0] = 0;

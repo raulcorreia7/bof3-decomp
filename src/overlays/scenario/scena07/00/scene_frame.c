@@ -1110,7 +1110,7 @@ MATCH void Scene_ModeEnterArea(void) {
         }
     }
     if (g_GameAreaId == AREA_ID_TIDAL_CAVES_OUTSIDE) {
-        SYS_SetFlag(g_SceneEventFlags, 0x4F);
+        SYS_SetFlag(g_SaveData.scene_event_flags, 0x4F);
     }
     if (g_GameAreaId == AREA_ID_FAIRY_VILLAGE_DOLPHIN && g_GameCellType == 1) {
         if (!SYS_TestFlag(g_SceneFlags, 0)) {
@@ -1203,8 +1203,8 @@ MATCH static void Scene_Mode2Run(void) {
         case 3:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
-                if (g_SndBGMId != BGM_NONE) {
-                    SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+                if (g_SaveData.snd_bgm_id != BGM_NONE) {
+                    SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 }
                 g_ScenarioState.sub_step = 4;
             }

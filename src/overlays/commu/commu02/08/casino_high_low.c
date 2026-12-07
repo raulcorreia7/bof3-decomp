@@ -1,4 +1,5 @@
 #include "commu02_08.h"
+#include "menu/save_data.h"
 
 /* The commu02 overlay entry: the shared commu step byte selects the handler. */
 /* func_801D0C50 */
@@ -25,9 +26,9 @@ MATCH static void FairyCasino_StartBGM(void) {
         *dest-- = space;
         i--;
     }
-    g_Commu02SavedBGM = g_SndBGMId;
-    cues              = g_SelectionSepSlots + g_SndBGMId * 4;
-    sequences         = g_SelectionSequences + g_SndBGMId * 4;
+    g_Commu02SavedBGM = g_SaveData.snd_bgm_id;
+    cues              = g_SelectionSepSlots + g_SaveData.snd_bgm_id * 4;
+    sequences         = g_SelectionSequences + g_SaveData.snd_bgm_id * 4;
     SND_SeqStop(*cues, *sequences);
     SND_BGMRequest(BGM_COMMU02);
     D_801F294D += 1;

@@ -7,36 +7,36 @@
 MATCH void Area_RyuDreamEvent(void) {
     u8* request;
 
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             /* Wait for an open message to close, then unwind the event. */
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 Scene_SetupParty(5);
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
         case 10:
             UI_MessageStartArea(MSG_AREA141_003);
             g_GameStateIndex             = GAME_REQUEST_MESSAGE;
             g_SaveData.scene_event_timer = 0;
-            g_SceneEventState.step       = 11;
+            g_SaveData.scene_event.step  = 11;
             g_GameFlags |= AREA_WALK_BUSY_ALL;
             break;
         case 11:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_SceneEventState.step = 12;
+                g_SaveData.scene_event.step = 12;
             }
             break;
         case 12:
             /* Hold the beat for 450 frames; any button skips to the cancel step. */
             if (++g_SaveData.scene_event_timer < 450) {
                 if (g_PadStates[0].pressed != 0) {
-                    g_SceneEventState.step = 20;
+                    g_SaveData.scene_event.step = 20;
                 }
             } else {
-                g_SceneEventState.step = 13;
+                g_SaveData.scene_event.step = 13;
             }
             break;
         case 13:
@@ -47,7 +47,7 @@ MATCH void Area_RyuDreamEvent(void) {
             UI_MessageStartArea(MSG_AREA141_004);
             *request = GAME_REQUEST_MESSAGE;
             Area_ScrollStartRoute(2);
-            g_SceneEventState.step = 14;
+            g_SaveData.scene_event.step = 14;
             break;
         case 14:
             /* The script releases the row-2 cell band and starts a 60-frame beat. */
@@ -56,15 +56,15 @@ MATCH void Area_RyuDreamEvent(void) {
                 Area_CellSetRun(D_801F4D9E, 0);
                 Area_CellSetRun(D_801F4D9E + 5, 0);
                 g_SaveData.scene_event_timer = 60;
-                g_SceneEventState.step       = 15;
+                g_SaveData.scene_event.step  = 15;
             }
             break;
         case 15:
             /* The beat ends: recentre the camera scroll on the leader. */
             if (--g_SaveData.scene_event_timer == 0) {
-                g_SceneEventState.step = 16;
-                g_AreaScrollTargetX    = g_Game.members[0].pos.x.fixed;
-                g_AreaScrollTargetY    = g_Game.members[0].pos.y.fixed;
+                g_SaveData.scene_event.step = 16;
+                g_AreaScrollTargetX         = g_Game.members[0].pos.x.fixed;
+                g_AreaScrollTargetY         = g_Game.members[0].pos.y.fixed;
             }
             break;
         case 16:
@@ -73,43 +73,43 @@ MATCH void Area_RyuDreamEvent(void) {
                 break;
             }
             LOHU(g_UIMessageState.flags) |= FRONTEND_FLAG_MODE_LATCH;
-            g_SceneEventState.step = 20;
+            g_SaveData.scene_event.step = 20;
             break;
         case 20:
             /* Cancel: hand the field back and drop the three low flag bits. */
             Game_ClearScriptActive();
-            g_SceneEventState.mode = SCENE_EVENT_NONE;
-            g_SceneEventState.step = 0;
+            g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+            g_SaveData.scene_event.step = 0;
             g_GameFlags &= ~AREA_WALK_BUSY_ALL;
             break;
         case 30:
             /* Retire the row-4 cell band, or cancel if a flag already retired it. */
             if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x7B) != 0) {
-                g_SceneEventState.step = 20;
+                g_SaveData.scene_event.step = 20;
                 break;
             }
             SYS_SetFlag(g_SaveData.scene_event_flags, 0x7B);
             Area_CellSetRun(D_801F4DA8, 0);
             Area_CellSetRun(D_801F4DA8 + 5, 0);
             g_SaveData.scene_event_timer = 60;
-            g_SceneEventState.step       = 31;
+            g_SaveData.scene_event.step  = 31;
             break;
         case 40:
             /* Retire the row-6 cell band, or cancel if a flag already retired it. */
             if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x7C) != 0) {
-                g_SceneEventState.step = 20;
+                g_SaveData.scene_event.step = 20;
                 break;
             }
             SYS_SetFlag(g_SaveData.scene_event_flags, 0x7C);
             Area_CellSetRun(D_801F4DB2, 0);
             Area_CellSetRun(D_801F4DB2 + 5, 0);
             g_SaveData.scene_event_timer = 60;
-            g_SceneEventState.step       = 41;
+            g_SaveData.scene_event.step  = 41;
             break;
         case 31:
         case 41:
             if (--g_SaveData.scene_event_timer == 0) {
-                g_SceneEventState.step = 20;
+                g_SaveData.scene_event.step = 20;
             }
             break;
         case 50:
@@ -119,14 +119,14 @@ MATCH void Area_RyuDreamEvent(void) {
             }
             g_AreaSceneMode              = 1;
             g_SaveData.scene_event_timer = 60;
-            g_SceneEventState.step       = 51;
+            g_SaveData.scene_event.step  = 51;
             break;
         case 51:
             if (--g_SaveData.scene_event_timer != 0) {
                 break;
             }
-            g_SceneEventState.mode = SCENE_EVENT_NONE;
-            g_SceneEventState.step = 0;
+            g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+            g_SaveData.scene_event.step = 0;
             g_ScriptVars[0]++;
             break;
     }
@@ -148,13 +148,13 @@ MATCH static void func_801F4230(Actor* actor) {
         case 0xC001:
             Game_SetScriptActive();
             Char_RebuildPartyStats();
-            g_SceneEventState.mode = 0x34;
-            g_SceneEventState.step = 0;
+            g_SaveData.scene_event.mode = 0x34;
+            g_SaveData.scene_event.step = 0;
             break;
         case 0xC002:
             Game_SetScriptActive();
-            g_SceneEventState.mode = 0x34;
-            g_SceneEventState.step = 10;
+            g_SaveData.scene_event.mode = 0x34;
+            g_SaveData.scene_event.step = 10;
             break;
     }
 }

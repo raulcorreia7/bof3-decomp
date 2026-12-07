@@ -1,5 +1,6 @@
 /* The save slots: the slot list, the slot image and the slot format. */
 #include "shop_00.h"
+#include "menu/save_data.h"
 
 MATCH static s32 func_801D66F8(u8* cursor_byte, s32 palette_index) {
     u8* counter;
@@ -24,7 +25,7 @@ MATCH void Shop_RestoreParty(s32 reset_slots) {
     index = 0;
     do {
         id   = index & BYTE_MASK;
-        slot = &g_Characters[id];
+        slot = &g_SaveData.characters[id];
         if (reset_slots & BYTE_MASK) {
             slot->fatigue = 0;
             Char_ClearStatus(id, STATUS_CONFUSED | STATUS_POISONED, 0);
@@ -40,8 +41,8 @@ MATCH void Shop_RestoreParty(s32 reset_slots) {
         Char_ClearStatus(id, STATUS_LOW_HP, 0);
         index += 1;
     } while ((index & BYTE_MASK) < 8U);
-    if ((SYS_TestFlag((u8*)g_Characters + 0xBE4, 4) != 0) && (SYS_TestFlag((u8*)g_Characters + 0xBE7, 4) == 0) && (((u8*)g_Characters)[0xB8B] < 0x1EU)) {
-        ((u8*)g_Characters)[0xB8B] = 0;
+    if ((SYS_TestFlag((u8*)g_SaveData.characters + 0xBE4, 4) != 0) && (SYS_TestFlag((u8*)g_SaveData.characters + 0xBE7, 4) == 0) && (((u8*)g_SaveData.characters)[0xB8B] < 0x1EU)) {
+        ((u8*)g_SaveData.characters)[0xB8B] = 0;
     }
 }
 
@@ -134,7 +135,7 @@ MATCH void Menu_InnDrawChoiceWindow(s32 strip_x, s32 strip_y) {
 
     x = strip_x;
     y = strip_y;
-    UI_WindowDraw((x + 4), (y + 4), 82, 72, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw((x + 4), (y + 4), 82, 72, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     Menu_DrawPanelFrame(x, y, 9, 8);
     for (i = 0; (i & BYTE_MASK) < 3U; i++) {
         /* The inner u16 cast keeps the sum grouped as the retail code does. */
@@ -205,8 +206,9 @@ MATCH static void SAVE_FormatSlot(void) {
     for (i = 0; i < 64; i++) {
         g_UITextFormatBuffer[i] = STRING_END;
     }
-    TEXT_Format(g_UITextFormatBuffer, D_801D0C98, D_801E5434[D_801E6108], D_801E5434[g_PlayClock.hours / 10], D_801E5434[g_PlayClock.hours % 10], D_801E5434[g_PlayClock.minutes / 10],
-                D_801E5434[g_PlayClock.minutes % 10], D_801E5434[g_Characters[CHAR_INDEX_RYU].level / 10], D_801E5434[*MEM_PTR(u8, SHOP_CLOCK_SECONDS_ADDR) % 10]);
+    TEXT_Format(g_UITextFormatBuffer, D_801D0C98, D_801E5434[D_801E6108], D_801E5434[g_SaveData.play_clock.hours / 10], D_801E5434[g_SaveData.play_clock.hours % 10],
+                D_801E5434[g_SaveData.play_clock.minutes / 10], D_801E5434[g_SaveData.play_clock.minutes % 10], D_801E5434[g_SaveData.characters[CHAR_INDEX_RYU].level / 10],
+                D_801E5434[*MEM_PTR(u8, SHOP_CLOCK_SECONDS_ADDR) % 10]);
 }
 
 /* Source record block of the slot copy. */

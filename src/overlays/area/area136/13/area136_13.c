@@ -1,12 +1,13 @@
 /* area136: one source file; the bytes show no boundary inside this image. */
 #include "area136_13.h"
+#include "menu/save_data.h"
 
 /* func_801F2C3C */
 MATCH void Area_AnswerStartEvent_801F2C3C(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x13, 0);
-        g_SceneEventState.selection = 0;
+        g_SaveData.scene_event.selection = 0;
     }
 }
 
@@ -15,7 +16,7 @@ MATCH void Area_AnswerStartEvent(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x13, 0);
-        g_SceneEventState.selection = 1;
+        g_SaveData.scene_event.selection = 1;
     }
 }
 
@@ -60,7 +61,7 @@ MATCH void Area_SpawnMember1Effect2(void) {
     s32 result;
 
     SELF_SET((u8*)&g_Game.members[1]);
-    index     = g_PartyFieldOrder[1];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
     y         = g_Game.members[1].screen_y.signed_value;
     x         = g_Game.members[1].screen_x.signed_value;
     selection = D_801F3424[index];
@@ -81,7 +82,7 @@ MATCH void Area_SpawnMember2Effect2(void) {
     s32 result;
 
     SELF_SET((u8*)&g_Game.members[2]);
-    index     = g_PartyFieldOrder[2];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][2];
     y         = g_Game.members[2].screen_y.signed_value;
     x         = g_Game.members[2].screen_x.signed_value;
     selection = D_801F3424[index];
@@ -102,7 +103,7 @@ MATCH void Area_SpawnMember1Effect1(void) {
     s32 result;
 
     SELF_SET((u8*)&g_Game.members[1]);
-    index     = g_PartyFieldOrder[1];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
     y         = g_Game.members[1].screen_y.signed_value;
     x         = g_Game.members[1].screen_x.signed_value;
     selection = D_801F3424[0xCu + index];
@@ -141,7 +142,7 @@ MATCH void Area_SpawnMember1Effect3(void) {
     s32 result;
 
     SELF_SET((u8*)&g_Game.members[1]);
-    index     = g_PartyFieldOrder[1];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
     y         = g_Game.members[1].screen_y.signed_value;
     x         = g_Game.members[1].screen_x.signed_value;
     selection = D_801F3424[0xCu + index];
@@ -162,7 +163,7 @@ MATCH void Area_SpawnLeaderEffect1(void) {
     s32 result;
 
     SELF_SET((u8*)g_Game.members);
-    index     = g_PartyFieldOrder[1];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
     y         = g_Game.members[0].screen_y.signed_value;
     x         = g_Game.members[0].screen_x.signed_value;
     selection = D_801F3424[0xCu + index];
@@ -182,27 +183,27 @@ MATCH void Area_SpawnLeaderEffect1(void) {
 MATCH void Area_BoostCounterEvent(void) {
     u8* state;
 
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             if (Item_VitalHas(VITAL_ITEM_ID_CARD)) {
-                g_SceneEventState.step = 10;
+                g_SaveData.scene_event.step = 10;
             } else {
-                g_SceneEventState.step = 1;
+                g_SaveData.scene_event.step = 1;
             }
             break;
         case 1:
             state = &g_GameStateIndex;
             if (*state != GAME_REQUEST_MESSAGE) {
                 UI_MessageStartArea(MSG_AREA136_ID_REJECTED);
-                *state                 = GAME_REQUEST_MESSAGE;
-                g_SceneEventState.step = 2;
+                *state                      = GAME_REQUEST_MESSAGE;
+                g_SaveData.scene_event.step = 2;
             }
             break;
         case 2:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_SceneEventState.mode      = 0;
-                g_SceneEventState.step      = 0;
-                g_SceneEventState.selection = 0;
+                g_SaveData.scene_event.mode      = 0;
+                g_SaveData.scene_event.step      = 0;
+                g_SaveData.scene_event.selection = 0;
                 Game_ClearScriptActive();
             }
             break;
@@ -213,32 +214,32 @@ MATCH void Area_BoostCounterEvent(void) {
             if (*state != GAME_REQUEST_MESSAGE) {
                 UI_MessageStartArea(MSG_AREA136_ID_ACCEPTED);
                 *state = GAME_REQUEST_MESSAGE;
-                SYS_ToggleFlag(g_SceneEventFlags, 0x29);
-                g_SceneEventState.step = 0xB;
+                SYS_ToggleFlag(g_SaveData.scene_event_flags, 0x29);
+                g_SaveData.scene_event.step = 0xB;
             }
             break;
         case 11:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Scene_SetupParty(0);
-                g_SceneEventState.step = 0xC;
+                g_SaveData.scene_event.step = 0xC;
             }
             break;
         case 12:
             if (g_ScriptVars[3] == 0x28) {
-                if (g_SceneEventState.selection == 0) {
+                if (g_SaveData.scene_event.selection == 0) {
                     Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(51), TO_COORD(71), AREA_ENTRY_MAP_LOADING | FACING_UP);
                 } else {
                     Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(8), TO_COORD(34), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 }
-                g_SceneEventState.step = 0xD;
+                g_SaveData.scene_event.step = 0xD;
             }
             break;
         case 13:
             if (g_ScriptVars[3] == 0) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode      = 0;
-                g_SceneEventState.step      = 0;
-                g_SceneEventState.selection = 0;
+                g_SaveData.scene_event.mode      = 0;
+                g_SaveData.scene_event.step      = 0;
+                g_SaveData.scene_event.selection = 0;
                 SYS_ClearFlag(g_SceneFlags, 0x2E);
             }
             break;

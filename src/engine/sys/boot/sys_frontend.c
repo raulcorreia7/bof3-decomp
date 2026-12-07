@@ -1,5 +1,6 @@
 /* The frontend start and enter. */
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 static void SYS_EnterFrontend(void);
 
@@ -27,19 +28,19 @@ MATCH void SYS_StartFrontend(void) {
     for (i = 0; i < SAVE_BLOCK_SIZE; i++) {
         *clear++ = 0;
     }
-    i                         = 0;
-    dest                      = g_InputMasks;
-    src                       = s_DefaultInputMasks;
-    g_EmiLoadedCharacterIndex = GAME_NONE;
-    g_Game.flags              = 0;
-    g_Game.walk_flags         = 0;
-    g_MessageSpeed            = 1;
-    g_SndMono                 = 0;
-    g_WindowStyle             = 0;
-    g_WindowClut              = 0;
-    D_80144954                = 0;
-    D_80144955                = 0;
-    g_AutoRun                 = 0;
+    i                                     = 0;
+    dest                                  = g_InputMasks;
+    src                                   = s_DefaultInputMasks;
+    g_SaveData.emi_loaded_character_index = GAME_NONE;
+    g_Game.flags                          = 0;
+    g_Game.walk_flags                     = 0;
+    g_SaveData.message_speed              = 1;
+    g_SndMono                             = 0;
+    g_SaveData.window_style               = 0;
+    g_SaveData.window_clut                = 0;
+    D_80144954                            = 0;
+    D_80144955                            = 0;
+    g_SaveData.auto_run                   = 0;
     for (; i < 9U; i++) {
         word = *src;
         src += 1;

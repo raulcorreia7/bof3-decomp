@@ -1,5 +1,6 @@
 /* The gene menu: its archives, picker, gene grid, fusion and combo lists and the gene counts. */
 #include "battle_15.h"
+#include "menu/save_data.h"
 
 static void Battle_SetGeneCount(void);
 static bool Battle_CanPayLeftGeneRow(void);
@@ -1262,7 +1263,7 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     }
 
     chr       = &g_Game.members[g_Battle.active_battler].chr;
-    character = &g_Characters[g_Game.members[g_Battle.active_battler].character_index];
+    character = &g_SaveData.characters[g_Game.members[g_Battle.active_battler].character_index];
 
     for (i = 0; i < 14; i++) {
         D_800B6F60[i] = 0;
@@ -1628,7 +1629,7 @@ MATCH static void Battle_ApplyFormStats(u8 slot) {
     }
 
     battler   = &g_Game.members[g_Battle.active_battler].chr;
-    character = &g_Characters[g_Game.members[g_Battle.active_battler].character_index];
+    character = &g_SaveData.characters[g_Game.members[g_Battle.active_battler].character_index];
 
     g_BattleStatDisplayTemplate.max_hp = func_801DE0F8(character->base.max_hp, g_DragonFormStats[slot].multipliers[0] * 10);
     max_hp                             = g_BattleStatDisplayTemplate.max_hp - ((g_BattleStatDisplayTemplate.max_hp * character->fatigue + 5) / 10);

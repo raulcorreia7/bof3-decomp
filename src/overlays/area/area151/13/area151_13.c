@@ -36,7 +36,7 @@ MATCH static void func_801F2C38(void) {
                     if ((id & BYTE_MASK) == GAME_NONE) {
                         break;
                     }
-                    if (g_FishingBestCatch[id & BYTE_MASK] != 0) {
+                    if (g_SaveData.fish_best_catch[id & BYTE_MASK] != 0) {
                         if ((id & BYTE_MASK) == 0x16) {
                             src = D_801F5420;
                         } else {
@@ -58,15 +58,15 @@ MATCH static void func_801F2C38(void) {
                 UI_MessageStartArea(MSG_AREA151_TARGET_FISH_NOTICE);
             }
             g_GameStateIndex = GAME_REQUEST_MESSAGE;
-            LOBU(g_SceneEventStep)++;
+            LOBU(g_SaveData.scene_event.step)++;
             break;
 
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                g_SceneEventMode      = SCENE_EVENT_NONE;
-                *state                = 0;
-                g_SceneEventSelection = 0;
+                g_SaveData.scene_event.mode      = SCENE_EVENT_NONE;
+                *state                           = 0;
+                g_SaveData.scene_event.selection = 0;
             }
             break;
     }

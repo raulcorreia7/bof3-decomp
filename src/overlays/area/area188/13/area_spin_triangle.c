@@ -1,5 +1,6 @@
 /* area188: code that recurs in other area overlays. */
 #include "area188_13.h"
+#include "menu/save_data.h"
 
 #include "overlays/area/shared/Area_DrawSpinTriangle.inc.c"
 
@@ -40,7 +41,7 @@ MATCH static void Area_AnswerStartEvent(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x2B, 0);
-        g_SceneEventState.selection = 0;
+        g_SaveData.scene_event.selection = 0;
     }
 }
 
@@ -49,7 +50,7 @@ MATCH static void Area_AnswerStartEvent_801F4670(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x2B, 0);
-        g_SceneEventState.selection = 1;
+        g_SaveData.scene_event.selection = 1;
     }
 }
 
@@ -57,9 +58,9 @@ MATCH static void func_801F46CC(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_ScenarioState.scenario_id >= 0xD) {
         if (g_UIMessageChoice == 0) {
-            g_SceneEventState.mode      = SCENE_EVENT_INN;
-            g_SceneEventState.step      = 0;
-            g_SceneEventState.selection = 0xFF;
+            g_SaveData.scene_event.mode      = SCENE_EVENT_INN;
+            g_SaveData.scene_event.step      = 0;
+            g_SaveData.scene_event.selection = 0xFF;
         }
     } else if (g_UIMessageChoice != 0) {
         if (g_UIMessageChoice == 1) {
@@ -166,27 +167,27 @@ MATCH static void Area_BlackShipSpawnLaunch(void) {
 MATCH void func_801F4B80(void) {
     u8* state;
 
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             if ((Item_VitalHas(VITAL_ITEM_ID_CARD) & BYTE_MASK) != 0) {
-                g_SceneEventState.step = 0xA;
+                g_SaveData.scene_event.step = 0xA;
             } else {
-                g_SceneEventState.step = 1;
+                g_SaveData.scene_event.step = 1;
             }
             break;
         case 1:
             state = &g_GameStateIndex;
             if (*state != GAME_REQUEST_MESSAGE) {
                 UI_MessageStartArea(MSG_AREA188_ID_REJECTED);
-                *state                 = GAME_REQUEST_MESSAGE;
-                g_SceneEventState.step = 2;
+                *state                      = GAME_REQUEST_MESSAGE;
+                g_SaveData.scene_event.step = 2;
             }
             break;
         case 2:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_SceneEventState.mode      = SCENE_EVENT_NONE;
-                g_SceneEventState.step      = 0;
-                g_SceneEventState.selection = 0;
+                g_SaveData.scene_event.mode      = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step      = 0;
+                g_SaveData.scene_event.selection = 0;
                 Game_ClearScriptActive();
             }
             break;
@@ -195,32 +196,32 @@ MATCH void func_801F4B80(void) {
             if (*state != GAME_REQUEST_MESSAGE) {
                 UI_MessageStartArea(MSG_AREA188_ID_ACCEPTED);
                 *state = GAME_REQUEST_MESSAGE;
-                SYS_ToggleFlag(g_SceneEventFlags, 0x69);
-                g_SceneEventState.step = 0xB;
+                SYS_ToggleFlag(g_SaveData.scene_event_flags, 0x69);
+                g_SaveData.scene_event.step = 0xB;
             }
             break;
         case 11:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Scene_SetupParty(6);
-                g_SceneEventState.step = 0xC;
+                g_SaveData.scene_event.step = 0xC;
             }
             break;
         case 12:
             if (g_ScriptVars[3] == 0x28) {
-                if (g_SceneEventState.selection == 0) {
+                if (g_SaveData.scene_event.selection == 0) {
                     Game_RequestAreaChange(AREA_ID_BLACK_SHIP, TO_COORD(51), TO_COORD(71), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
                 } else {
                     Game_RequestAreaChange(AREA_ID_BLACK_SHIP, TO_COORD(8), TO_COORD(34), AREA_ENTRY_MAP_LOADING | 8);
                 }
-                g_SceneEventState.step = 0xD;
+                g_SaveData.scene_event.step = 0xD;
             }
             break;
         case 13:
             if (g_ScriptVars[3] == 0) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode      = SCENE_EVENT_NONE;
-                g_SceneEventState.step      = 0;
-                g_SceneEventState.selection = 0;
+                g_SaveData.scene_event.mode      = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step      = 0;
+                g_SaveData.scene_event.selection = 0;
             }
             break;
     }

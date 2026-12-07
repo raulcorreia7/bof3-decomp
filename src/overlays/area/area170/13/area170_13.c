@@ -1,5 +1,6 @@
 /* area170: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area170_13.h"
+#include "menu/save_data.h"
 
 static void func_801F31DC(s32 x, s32 y);
 static void Area_HeShellsDrawMode(u16 line_index);
@@ -44,13 +45,13 @@ MATCH static void Area_HeShellsDialInput(void) {
 
     if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
-        actor                      = SELF(Actor);
-        D_801F5990[actor->vars[3]] = MEM_PTR(u8, actor->unk_4C)[0];
-        D_801448EE                 = 1;
+        actor                        = SELF(Actor);
+        D_801F5990[actor->vars[3]]   = MEM_PTR(u8, actor->unk_4C)[0];
+        g_SaveData.scene_event_timer = 1;
         SELF(Actor)->header.mode += 1;
     } else if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
-        D_801448EE = 0xFF;
+        g_SaveData.scene_event_timer = 0xFF;
         SELF(Actor)->header.mode += 2;
     }
 
@@ -207,7 +208,7 @@ MATCH void Area_HeShellsSetMap(void) {
     u8   wrapped;
     s32  cell_id;
 
-    hidden = SYS_TestFlag(g_SceneEventFlags, 0x7E) == 0;
+    hidden = SYS_TestFlag(g_SaveData.scene_event_flags, 0x7E) == 0;
     row    = 0;
     do {
         col = 0;

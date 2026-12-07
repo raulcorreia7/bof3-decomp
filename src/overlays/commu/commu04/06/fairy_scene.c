@@ -53,7 +53,7 @@ MATCH static void Fairy_PickCopyItem(void) {
     if (D_801D1774 != 0) {
         D_801D1774--;
     }
-    UI_WindowDraw(0x14, (0x12 - (D_801D1774 * 12)) & 0xFFFE, 0x118, 0x13, UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, g_WindowStyle);
+    UI_WindowDraw(0x14, (0x12 - (D_801D1774 * 12)) & 0xFFFE, 0x118, 0x13, UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
     UI_WindowDrawOutline(0x16, 0x14 - (D_801D1774 * 12), 0x113, 0xF, 0);
     if (g_UIPanelTasks[0].state != 0) {
         return;
@@ -132,12 +132,12 @@ MATCH static void Fairy_PickCopyItem(void) {
                 return;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 5));
-            selection                            = &g_SaveData.scene_event.selection;
-            g_FairyJobs[*selection].record_state = item_entry;
-            g_FairyJobs[*selection].unk_03       = g_Commu04ItemPanel.group;
-            g_UIPanelTasks[0].state              = 1;
-            g_UIPanelTasks[1].active             = 0;
-            D_801F294D                           = 4;
+            selection                                      = &g_SaveData.scene_event.selection;
+            g_SaveData.fairy_jobs[*selection].record_state = item_entry;
+            g_SaveData.fairy_jobs[*selection].unk_03       = g_Commu04ItemPanel.group;
+            g_UIPanelTasks[0].state                        = 1;
+            g_UIPanelTasks[1].active                       = 0;
+            D_801F294D                                     = 4;
         }
         item_entry = g_ItemCategoryIds[g_Commu04ItemPanel.group][g_Commu04ItemPanel.group_cursor];
         if (item_entry != 0) {
@@ -151,7 +151,7 @@ MATCH static void Fairy_CloseCopyItemPanel(void) {
     if (D_801D1774 < 4U) {
         D_801D1774 += 1;
     }
-    UI_WindowDraw(0x14, (0x12 - (D_801D1774 * 12)) & 0xFFFE, 0x118, 0x13, UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, g_WindowStyle);
+    UI_WindowDraw(0x14, (0x12 - (D_801D1774 * 12)) & 0xFFFE, 0x118, 0x13, UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
     UI_WindowDrawOutline(0x16, 0x14 - (D_801D1774 * 12), 0x113, 0xF, 0);
     if (g_UIPanelTasks[0].state == 0) {
         UI_PanelResetTasks();
@@ -169,7 +169,7 @@ MATCH static void Fairy_ConfirmCopyItem(void) {
     if (D_801D1774 < 4U) {
         D_801D1774 += 1;
     }
-    UI_WindowDraw(0x14, (0x12 - (D_801D1774 * 12)) & 0xFFFE, 0x118, 0x13, UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, g_WindowStyle);
+    UI_WindowDraw(0x14, (0x12 - (D_801D1774 * 12)) & 0xFFFE, 0x118, 0x13, UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
     UI_WindowDrawOutline(0x16, 0x14 - (D_801D1774 * 12), 0x113, 0xF, 0);
     if (g_UIPanelTasks[0].state != 0) {
         return;
@@ -177,18 +177,18 @@ MATCH static void Fairy_ConfirmCopyItem(void) {
 
     UI_PanelResetTasks();
     /* kept: retail indexes g_FairyJobs by the selection at every use; a FairyJob local shrinks the image by 0x50 bytes. */
-    switch (g_FairyJobs[g_SceneEventState.selection].unk_03 & 0xF) {
+    switch (g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].unk_03 & 0xF) {
         case ITEM_CATEGORY_ITEM:
-            flags = g_Items[g_FairyJobs[g_SceneEventState.selection].record_state].flags;
+            flags = g_Items[g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].record_state].flags;
             break;
         case ITEM_CATEGORY_WEAPON:
-            flags = g_Weapons[g_FairyJobs[g_SceneEventState.selection].record_state].header.flags;
+            flags = g_Weapons[g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].record_state].header.flags;
             break;
         case ITEM_CATEGORY_ARMOR:
-            flags = g_Armors[g_FairyJobs[g_SceneEventState.selection].record_state].header.flags;
+            flags = g_Armors[g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].record_state].header.flags;
             break;
         default:
-            flags = g_Accessories[g_FairyJobs[g_SceneEventState.selection].record_state].header.flags;
+            flags = g_Accessories[g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].record_state].header.flags;
             break;
     }
 
@@ -197,7 +197,7 @@ MATCH static void Fairy_ConfirmCopyItem(void) {
         UI_MessageStartArea(MSG_AREA175_COPY_CANNOT_HELP);
         D_801F294D = 6;
     } else {
-        record = Item_GetRecord(g_FairyJobs[g_SceneEventState.selection].unk_03, g_FairyJobs[g_SceneEventState.selection].record_state);
+        record = Item_GetRecord(g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].unk_03, g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].record_state);
         for (i = 0; i < ITEM_NAME_LENGTH; i++) {
             g_TextVariables[0][i] = record[i];
         }
@@ -216,14 +216,14 @@ MATCH static void Fairy_StartCopyJob(void) {
     u8  job_index;
 
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-        selection = &g_SceneEventState.selection;
-        Item_Remove(g_FairyJobs[*selection].unk_03, g_FairyJobs[*selection].record_state, 1, 0);
-        g_FairyJobs[*selection].unk_03 |= 0x10;
+        selection = &g_SaveData.scene_event.selection;
+        Item_Remove(g_SaveData.fairy_jobs[*selection].unk_03, g_SaveData.fairy_jobs[*selection].record_state, 1, 0);
+        g_SaveData.fairy_jobs[*selection].unk_03 |= 0x10;
         step      = D_801F294C;
         job_index = *selection;
         step += 1;
-        g_FairyJobs[job_index].progress_anchor = g_BattleCount;
-        D_801F294C                             = step;
+        g_SaveData.fairy_jobs[job_index].progress_anchor = g_SaveData.battle_count;
+        D_801F294C                                       = step;
     }
 }
 

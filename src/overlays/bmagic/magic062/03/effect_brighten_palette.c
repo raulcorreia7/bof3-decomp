@@ -1,5 +1,6 @@
 /* magic062: code that recurs in other battle magic overlays. */
 #include "magic062_03.h"
+#include "menu/save_data.h"
 
 static void     BMagic_CelerityAddStat(s32 stat);
 static Callback s_BMagicCelerityAuraStepHandlers[];
@@ -43,8 +44,8 @@ MATCH static void BMagic_CelerityEnd(void) {
     u16* flags;
 
     if (SELF(PartyMember)->param.timer == 0) {
-        flags                     = &g_Battle.flags;
-        g_GameCelerityTimer.hours = 5;
+        flags                           = &g_Battle.flags;
+        g_SaveData.celerity_timer.hours = 5;
         *flags |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();
     }

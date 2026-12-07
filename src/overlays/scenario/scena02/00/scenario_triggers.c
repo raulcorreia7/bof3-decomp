@@ -1,5 +1,6 @@
 /* scena02: scenario triggers. */
 #include "scena02_00.h"
+#include "menu/save_data.h"
 #include "area/map.h"
 
 static void func_801FCD14(s32 variant);
@@ -77,7 +78,7 @@ MATCH static void func_801FB868(void) {
             break;
         case 5:
             g_ScriptVars[0] = 0x37;
-            switch (g_PartyFieldOrder[0]) {
+            switch (g_SaveData.party.order[PARTY_ORDER_FIELD][0]) {
                 case CHAR_ID_RYU_YOUNG:
                     Scene_SetupParty(0x10);
                     break;
@@ -416,7 +417,7 @@ MATCH void Scene_TestPartyNearX_801FC734(u8 actor_id) {
 }
 
 MATCH void func_801FC7E4(void) {
-    if ((g_PartyFieldOrder[0] == CHAR_ID_RYU_YOUNG) || (g_PartyFieldOrder[0] == CHAR_ID_TEEPO)) {
+    if ((g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG) || (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_TEEPO)) {
         if (((u16)(COORD_INT(g_Game.members[0].pos.x) - 0x44) < 2) && (COORD_INT(g_Game.members[0].pos.y) == 0x3F) && (g_Game.members[0].unk_4B == 0x42) && (g_Game.members[0].facing == FACING_UP)) {
             SCENA02_START_SCRIPT_1A();
         }
@@ -432,7 +433,7 @@ MATCH void func_801FC7E4(void) {
 }
 
 MATCH void func_801FC9CC(void) {
-    if (g_PartyFieldOrder[0] == CHAR_ID_RYU_YOUNG || g_PartyFieldOrder[0] == CHAR_ID_TEEPO) {
+    if (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG || g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_TEEPO) {
         if ((u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 0x44) < 2 && COORD_INT(g_Game.members[0].pos.y) == 0x3F && g_Game.members[0].unk_4B == 0x42 && g_Game.members[0].facing == FACING_UP) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0B));
             g_ScenarioState.sub_step = 0x1E;
@@ -734,7 +735,7 @@ MATCH void func_801FD6FC(u8 character) {
     u8* ability;
     u8  i;
 
-    ability = g_Characters[character].abilities.skill;
+    ability = g_SaveData.characters[character].abilities.skill;
     for (i = 0; i < 10; i++) {
         if (*ability != 0) {
             Char_AbilityAdd(*ability, 0, 1, 0);
@@ -960,8 +961,8 @@ MATCH static void Party_JoinRei(void) {
 /* Scene_RemoveReiTeepo */
 /* func_801FE1C0 */
 MATCH static void Scene_RemoveReiTeepo(void) {
-    g_Characters[g_CharSlot[CHAR_ID_REI]].party_flags &= ~PARTY_FLAG_JOINED;
-    g_Characters[g_CharSlot[CHAR_ID_TEEPO]].party_flags &= ~PARTY_FLAG_JOINED;
+    g_SaveData.characters[g_CharSlot[CHAR_ID_REI]].party_flags &= ~PARTY_FLAG_JOINED;
+    g_SaveData.characters[g_CharSlot[CHAR_ID_TEEPO]].party_flags &= ~PARTY_FLAG_JOINED;
     Party_MemberRemove(CHAR_ID_REI);
     Party_MemberRemove(CHAR_ID_TEEPO);
     Party_LoadPalettes();

@@ -1,5 +1,6 @@
 /* scena06: one object of the overlay link; its role is not known yet. */
 #include "scena06_00.h"
+#include "menu/save_data.h"
 
 /* func_801FA8EC */
 MATCH void Scene_MaekyssGorgePart1Run(void) {
@@ -139,7 +140,7 @@ MATCH void Scene_MaekyssGorgePart2Run(void) {
             }
             break;
         case 11:
-            g_Characters[g_CharSlot[CHAR_ID_GARR]].party_flags &= ~0x02;
+            g_SaveData.characters[g_CharSlot[CHAR_ID_GARR]].party_flags &= ~0x02;
             g_GameStateIndex         = GAME_REQUEST_MENU;
             D_80148660               = 1;
             g_ScenarioState.sub_step = 12;
@@ -180,7 +181,7 @@ MATCH void Scene_MaekyssGorgePart2Run(void) {
         case 17:
             g_ScenarioState.sub_step = 18;
             SYS_SetFlag(g_SceneFlags, 1);
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 0:
                     g_ScriptVars[2] = 0;
                     Game_RequestAreaChange(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
@@ -254,7 +255,7 @@ MATCH void Scene_MaekyssGorgePart3Run(void) {
             break;
         case 4:
             Area_CellSetCode(93, 46, 81);
-            SYS_SetFlag(g_SceneEventFlags, 47);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 47);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             Scene_SetupParty(1);
             g_ScenarioState.sub_step = 5;
@@ -273,7 +274,7 @@ MATCH void Scene_MaekyssGorgePart3Run(void) {
                 g_ScenarioState.sub_step = 7;
                 break;
             }
-            SYS_SetFlag(g_SceneEventFlags, 47);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 47);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             SND_BGMPlay(91, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -282,14 +283,14 @@ MATCH void Scene_MaekyssGorgePart3Run(void) {
             g_ScenarioState.sub_step = 8;
             break;
         case 7:
-            SYS_ClearFlag(g_SceneEventFlags, 47);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 47);
             g_ScriptVars[0] = 0;
             goto clear_script_state;
         case 8:
             if (g_ScriptVars[0] != 1) {
                 break;
             }
-            SYS_ClearFlag(g_SceneEventFlags, 47);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 47);
             goto clear_script_state;
     }
     return;

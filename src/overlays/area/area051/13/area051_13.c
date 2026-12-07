@@ -1,5 +1,6 @@
 /* area051: one source file; the bytes show no boundary inside this image. */
 #include "area051_13.h"
+#include "menu/save_data.h"
 
 MATCH void func_801F2C04(void) {
     u8 code;
@@ -30,10 +31,10 @@ MATCH static void UI_MessageAnswerSelect(void) {
 MATCH static void func_801F2D00(void) {
     u32* p;
 
-    if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 19) == 0) {
+    if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 19) == 0) {
         return;
     }
-    if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 20) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 20) != 0) {
         return;
     }
     p = (u32*)(MAP_BUNDLE_BASE + (AREA_MAP_BUNDLE->record_list_offset << 2));

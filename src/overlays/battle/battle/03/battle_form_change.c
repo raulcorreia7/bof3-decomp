@@ -1,5 +1,6 @@
 /* The form change and form restore of a battler. */
 #include "battle_03.h"
+#include "menu/save_data.h"
 
 static u8   Battle_IsDragonFormQueued(void);
 static void Battle_EndFormRestore(void);
@@ -41,28 +42,28 @@ MATCH void Battle_StartCharacterLoad(void) {
 
     if (g_Battle.flags & BATTLE_STATE_RELOAD_PARTY) {
         if (Battle_IsDragonFormQueued() & BYTE_MASK) {
-            if (g_EmiLoadedCharacterIndex == 7) {
+            if (g_SaveData.emi_loaded_character_index == 7) {
                 slot = EMI_SLOT_BRTU247;
                 if (g_BattleEffectBattler->facing < 2) {
                     slot = EMI_SLOT_BRTD247;
                 }
                 EMI_ArchiveLoad(slot);
             }
-            if (g_EmiLoadedCharacterIndex == 0xD) {
+            if (g_SaveData.emi_loaded_character_index == 0xD) {
                 slot = EMI_SLOT_BRTU457;
                 if (g_BattleEffectBattler->facing < 2) {
                     slot = EMI_SLOT_BRTD457;
                 }
                 EMI_ArchiveLoad(slot);
             }
-            if (g_EmiLoadedCharacterIndex == 0xE) {
+            if (g_SaveData.emi_loaded_character_index == 0xE) {
                 slot = EMI_SLOT_BRTU467;
                 if (g_BattleEffectBattler->facing < 2) {
                     slot = EMI_SLOT_BRTD467;
                 }
                 EMI_ArchiveLoad(slot);
             }
-            if (g_EmiLoadedCharacterIndex == 0xF) {
+            if (g_SaveData.emi_loaded_character_index == 0xF) {
                 slot = EMI_SLOT_BRTU478;
                 if (g_BattleEffectBattler->facing < 2) {
                     slot = EMI_SLOT_BRTD478;
@@ -70,14 +71,14 @@ MATCH void Battle_StartCharacterLoad(void) {
                 EMI_ArchiveLoad(slot);
             }
         } else if (g_BattleEffectBattler->facing < 2) {
-            EMI_ArchiveLoad(g_EmiLoadedCharacterIndex + EMI_SLOT_BPLD);
+            EMI_ArchiveLoad(g_SaveData.emi_loaded_character_index + EMI_SLOT_BPLD);
         } else {
-            EMI_ArchiveLoad(g_EmiLoadedCharacterIndex + EMI_SLOT_BPLU);
+            EMI_ArchiveLoad(g_SaveData.emi_loaded_character_index + EMI_SLOT_BPLU);
         }
     } else if (g_BattleEffectBattler->facing < 2) {
-        EMI_ArchiveLoad(D_800B4A64[g_EmiLoadedCharacterIndex]);
+        EMI_ArchiveLoad(D_800B4A64[g_SaveData.emi_loaded_character_index]);
     } else {
-        EMI_ArchiveLoad(D_800B4A68[g_EmiLoadedCharacterIndex]);
+        EMI_ArchiveLoad(D_800B4A68[g_SaveData.emi_loaded_character_index]);
     }
     SELF(PartyMember)->header.mode++;
 }
@@ -155,7 +156,7 @@ MATCH void Battle_RebuildFormBattler(void) {
     if (g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_ADULT || g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_YOUNG) {
         g_Game.members[SELF(PartyMember)->slot].chr.ap                    = D_801EB4C8;
         g_Game.members[SELF(PartyMember)->slot].chr.status                = D_801EB4CC;
-        g_Game.members[SELF(PartyMember)->slot].chr.fatigue               = g_Characters[g_Game.members[SELF(PartyMember)->slot].character_index].fatigue;
+        g_Game.members[SELF(PartyMember)->slot].chr.fatigue               = g_SaveData.characters[g_Game.members[SELF(PartyMember)->slot].character_index].fatigue;
         g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value = D_801EB4D0;
         g_Game.members[SELF(PartyMember)->slot].u.turn.action_flags.value = D_801EB4D4;
         for (i = 0; i < 8; i++) {
@@ -240,7 +241,7 @@ MATCH static void Battle_StartFormRestore(void) {
     if (g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_ADULT || g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_YOUNG) {
         g_Game.members[SELF(PartyMember)->slot].chr.ap                    = D_801EB4C8;
         g_Game.members[SELF(PartyMember)->slot].chr.status                = D_801EB4CC;
-        g_Game.members[SELF(PartyMember)->slot].chr.fatigue               = g_Characters[g_Game.members[SELF(PartyMember)->slot].character_index].fatigue;
+        g_Game.members[SELF(PartyMember)->slot].chr.fatigue               = g_SaveData.characters[g_Game.members[SELF(PartyMember)->slot].character_index].fatigue;
         g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value = D_801EB4D0;
         g_Game.members[SELF(PartyMember)->slot].u.turn.action_flags.value = D_801EB4D4;
         for (i = 0; i < 8; i++) {

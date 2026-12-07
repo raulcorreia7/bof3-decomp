@@ -1,5 +1,6 @@
 /* area037: one source file; the bytes show no boundary inside this image. */
 #include "area037_13.h"
+#include "menu/save_data.h"
 
 static void func_801F2D44(void);
 
@@ -229,7 +230,7 @@ MATCH static void func_801F3854(void) {
 
     if (choice == 0) {
         Game_SetScriptActive();
-        g_SceneEventState.mode = AREA_ORIGIN_OFFSET;
+        g_SaveData.scene_event.mode = AREA_ORIGIN_OFFSET;
         MESSAGE_REQUEST_CLEAR();
     } else if (choice == 1) {
         MESSAGE_REQUEST_CLEAR();
@@ -244,7 +245,7 @@ MATCH void func_801F38DC(void) {
     s8* state;
     u8* request;
 
-    state = &g_SceneEventState.step;
+    state = &g_SaveData.scene_event.step;
     switch (*state) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -272,9 +273,9 @@ MATCH void func_801F38DC(void) {
         case 3:
             if (WINDOW_EFFECT_IDLE()) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                *state                 = 0;
-                g_ScriptVars[3]        = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                *state                      = 0;
+                g_ScriptVars[3]             = 0;
             }
             break;
     }
@@ -283,32 +284,32 @@ MATCH void func_801F38DC(void) {
 /* func_801F3A34 */
 MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
-    g_SceneEventState.mode      = 4;
-    g_SceneEventState.selection = 11;
+    g_SaveData.scene_event.mode      = 4;
+    g_SaveData.scene_event.selection = 11;
     return 0;
 }
 
 /* func_801F3A6C */
 MATCH static s32 Area_StartMasterEvent_801F3A6C(void) {
     Game_SetScriptActive();
-    g_SceneEventState.mode      = 4;
-    g_SceneEventState.selection = 12;
+    g_SaveData.scene_event.mode      = 4;
+    g_SaveData.scene_event.selection = 12;
     return 0;
 }
 
 /* func_801F3AA4 */
 MATCH static s32 Area_StartMasterEvent_801F3AA4(void) {
     Game_SetScriptActive();
-    g_SceneEventState.mode      = 4;
-    g_SceneEventState.selection = 14;
+    g_SaveData.scene_event.mode      = 4;
+    g_SaveData.scene_event.selection = 14;
     return 0;
 }
 
 /* func_801F3ADC */
 MATCH static s32 Area_StartMasterEvent_801F3ADC(void) {
     Game_SetScriptActive();
-    g_SceneEventState.mode      = 4;
-    g_SceneEventState.selection = 13;
+    g_SaveData.scene_event.mode      = 4;
+    g_SaveData.scene_event.selection = 13;
     return 0;
 }
 

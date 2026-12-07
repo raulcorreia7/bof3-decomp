@@ -1,5 +1,6 @@
 /* area173: one source file; the bytes show no boundary inside this image. */
 #include "area173_14.h"
+#include "menu/save_data.h"
 
 static void Area_MyriaStationSetTileCodes(s32 index, s32 flag);
 
@@ -15,7 +16,7 @@ MATCH static void Area_RunStep(void) {
 /* func_801F2C8C */
 MATCH static void Area_MyriaStationTilesStart(void) {
     SELF(Actor)->timer = 0;
-    if (SYS_TestFlag(g_SceneEventFlags, 128)) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 128)) {
         SELF(Actor)->header.step = 5;
     } else {
         SELF(Actor)->header.step++;
@@ -48,7 +49,7 @@ MATCH static void Area_MyriaStationTilesSet(void) {
     s32  i;
     u32  value;
 
-    SYS_SetFlag(g_SceneEventFlags, 0x80);
+    SYS_SetFlag(g_SaveData.scene_event_flags, 0x80);
     SELF(Actor)->timer = 0;
     Area_MyriaStationCopyRect(0xC0, 0);
     for (i = 0; i < 2; i++) {
@@ -112,7 +113,7 @@ MATCH static void Area_MyriaStationDoorUpdate(void) {
 
 /* func_801F33C4 */
 MATCH static void Area_MyriaStationDoorStart(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, 129)) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 129)) {
         SELF(Actor)->header.step = 6;
     } else {
         g_AreaSceneMode = 3;
@@ -181,7 +182,7 @@ MATCH static void Area_MyriaStationDoorLift(void) {
     Area_MyriaStationDoorDrawPart(2);
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 49) {
-        SYS_SetFlag(g_SceneEventFlags, 129);
+        SYS_SetFlag(g_SaveData.scene_event_flags, 129);
         Area_CellSetPalette(48, 113);
         Actor_Clear();
     }
@@ -192,7 +193,7 @@ MATCH static void Area_MyriaStationDoorReopen(void) {
     s16* slot;
 
     if (g_AreaSceneMode == 2) {
-        SYS_ClearFlag(g_SceneEventFlags, 129);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 129);
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
         slot       = &D_1F800038;
         *slot      = -0x180;
@@ -279,7 +280,7 @@ MATCH static void Area_MyriaStationPanelPlace(void) {
     COORD_INT(SELF(Actor)->pos.x) = D_801F5304[index].x;
     COORD_INT(SELF(Actor)->pos.y) = D_801F5304[index].y;
     SELF(Actor)->direction        = D_801F5308[index];
-    SYS_SetFlag(g_SceneEventFlags, SELF(Actor)->direction);
+    SYS_SetFlag(g_SaveData.scene_event_flags, SELF(Actor)->direction);
     SELF(Actor)->screen_y = 0;
     SELF(Actor)->header.step++;
     Area_MyriaStationPanelDraw(0, 1);
@@ -302,7 +303,7 @@ MATCH static void Area_MyriaStationPanelWaitNear(void) {
     if (trigger == 0) {
         return;
     }
-    SYS_ClearFlag(g_SceneEventFlags, SELF(Actor)->direction);
+    SYS_ClearFlag(g_SaveData.scene_event_flags, SELF(Actor)->direction);
     if (g_GameStateIndex == GAME_REQUEST_IDLE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
     }
@@ -347,7 +348,7 @@ MATCH static void Area_MyriaStationPanelClose(void) {
     work = SELF(Actor);
     work->screen_y -= 0x10;
     if (work->screen_y <= 0) {
-        SYS_SetFlag(g_SceneEventFlags, work->direction);
+        SYS_SetFlag(g_SaveData.scene_event_flags, work->direction);
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
         }
@@ -570,10 +571,10 @@ MATCH void func_801F4BB0(void) {
 
 /* func_801F4C84 */
 MATCH void Area_AfterSamplesEvent(void) {
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             Scene_SetupParty(0);
-            g_SceneEventState.step = 1;
+            g_SaveData.scene_event.step = 1;
             break;
         case 1:
             if (g_ScriptVars[3] == 0x18) {
@@ -582,29 +583,29 @@ MATCH void Area_AfterSamplesEvent(void) {
                 } else {
                     Game_RequestAreaChange(AREA_ID_LOOP_ELEVATOR, TO_COORD(4) + COORD_HALF, TO_COORD(100), AREA_ENTRY_MAP_LOADING);
                 }
-                SYS_SetFlag(g_SceneEventFlags, 0x58);
-                g_SceneEventState.mode = 0;
-                g_SceneEventState.step = 0;
+                SYS_SetFlag(g_SaveData.scene_event_flags, 0x58);
+                g_SaveData.scene_event.mode = 0;
+                g_SaveData.scene_event.step = 0;
             }
             break;
         case 10:
             if (g_ScriptVars[3] == 0x20) {
-                g_AreaSceneMode        = 1;
-                D_801448EE             = 0x1E;
-                g_SceneEventState.step = 0xB;
+                g_AreaSceneMode              = 1;
+                g_SaveData.scene_event_timer = 0x1E;
+                g_SaveData.scene_event.step  = 0xB;
             }
             break;
         case 11:
-            if (--LOHU(D_801448EE) == 0) {
-                g_ScriptVars[3]        = 0x24;
-                g_SceneEventState.step = 0xC;
+            if (--LOHU(g_SaveData.scene_event_timer) == 0) {
+                g_ScriptVars[3]             = 0x24;
+                g_SaveData.scene_event.step = 0xC;
             }
             break;
         case 12:
             if (g_ScriptVars[3] == 0) {
-                SYS_ClearFlag(g_SceneEventFlags, 0x58);
-                g_SceneEventState.mode = 0;
-                g_SceneEventState.step = 0;
+                SYS_ClearFlag(g_SaveData.scene_event_flags, 0x58);
+                g_SaveData.scene_event.mode = 0;
+                g_SaveData.scene_event.step = 0;
             }
             break;
     }
@@ -622,8 +623,8 @@ MATCH s32 Area_MyriaStationArriveHook(s32 entry_x, s32 entry_y) {
 
 /* func_801F4E90 */
 MATCH void Area_MyriaStationInit(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, 88) != 0) {
-        g_SceneEventState.mode = 0x26;
-        g_SceneEventState.step = 0xA;
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 88) != 0) {
+        g_SaveData.scene_event.mode = 0x26;
+        g_SaveData.scene_event.step = 0xA;
     }
 }

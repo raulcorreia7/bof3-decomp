@@ -1,5 +1,6 @@
 /* The shisu base and topping steps and the panel tasks of the shisu menu. */
 #include "shisu_00.h"
+#include "menu/save_data.h"
 
 static void func_801D3320(MenuPanelTask* task);
 
@@ -189,7 +190,7 @@ MATCH void Menu_UpdateShisuTask1(void) {
     s16 id;
 
     g_ShisuTask1StepHandlers[g_UIPanelCurrent->state]();
-    Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     id = g_UIPanelCurrent->u.message.id;
     if (id != 0) {
         UI_TextDraw((s16)(g_UIPanelCurrent->pos.vx + 7), (s16)(g_UIPanelCurrent->pos.vy + 3), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, id));
@@ -268,7 +269,7 @@ MATCH void Shisu_Task3PanelSetPosX(void) {
 MATCH static void func_801D3320(MenuPanelTask* task) {
     u8 i;
 
-    UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 3), 0x95, 0xA0, UI_WINDOW_STYLE_PLAIN, g_WindowStyle);
+    UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 3), 0x95, 0xA0, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     i = 0;
     do {
         u8 shade;

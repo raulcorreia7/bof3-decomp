@@ -1,5 +1,6 @@
 /* The panel box and the box outline. */
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 /* func_80159B9C */
 MATCH void UI_WindowDrawPanelBox(s16 x, s16 y, u8 w, u8 h) {

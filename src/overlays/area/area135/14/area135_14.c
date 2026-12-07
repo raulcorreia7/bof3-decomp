@@ -373,7 +373,7 @@ MATCH static void Area_BlackShipGateUpdate(void) {
 
 /* func_801F3ABC */
 MATCH void Area_BlackShipGateStart(void) {
-    if (SYS_TestFlag(&g_SceneEventFlags, 42)) {
+    if (SYS_TestFlag(&g_SaveData.scene_event_flags, 42)) {
         SELF(Actor)->pos.z.fixed = -0x180;
         SELF(Actor)->header.step = 3;
     } else {
@@ -386,7 +386,7 @@ MATCH void Area_BlackShipGateStart(void) {
 /* func_801F3B28 */
 MATCH void Area_BlackShipGateWaitOpen(void) {
     g_AreaSceneMode = 1;
-    if (SYS_TestFlag(g_SceneEventFlags, 42) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 42) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
         SELF(Actor)->header.step++;
     }
@@ -411,7 +411,7 @@ MATCH void Area_BlackShipGateLower(void) {
 /* func_801F3BF4 */
 MATCH void Area_BlackShipGateWaitClose(void) {
     g_AreaSceneMode = 2;
-    if (SYS_TestFlag(g_SceneEventFlags, 42) == 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 42) == 0) {
         Area_CellSetPalette(39, 47);
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
         SELF(Actor)->header.step++;
@@ -482,9 +482,9 @@ MATCH static void Area_StartEvent12(void) {
 
 /* func_801F3F28 */
 MATCH static void Area_ShowPlatformActivated(void) {
-    g_UIMessageState.request    = MSG_AREA135_PLATFORM_ACTIVATED;
-    g_SceneEventState.selection = g_UIMessageChoice + 1;
-    sprintf(g_TextVariables, D_801F2C04, g_SceneEventState.selection & BYTE_MASK);
+    g_UIMessageState.request         = MSG_AREA135_PLATFORM_ACTIVATED;
+    g_SaveData.scene_event.selection = g_UIMessageChoice + 1;
+    sprintf(g_TextVariables, D_801F2C04, g_SaveData.scene_event.selection & BYTE_MASK);
     g_PartyActors[3].unk_77 = g_UIMessageChoice + 4;
 }
 
@@ -504,9 +504,9 @@ MATCH static void Area_BlackShipAnswerChoice(void) {
     }
 
     Game_SetScriptActive();
-    g_SceneEventMode = 0x12;
-    g_SceneEventStep = 0x14;
-    g_SceneActorSlot = Actor_FindFreeSpawned();
+    g_SaveData.scene_event.mode = 0x12;
+    g_SaveData.scene_event.step = 0x14;
+    g_SceneActorSlot            = Actor_FindFreeSpawned();
     if (g_SceneActorSlot != GAME_NONE) {
         g_SpawnedActors[g_SceneActorSlot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[g_SceneActorSlot].type         = 0x66;
@@ -519,16 +519,16 @@ MATCH static void Area_BlackShipAnswerChoice(void) {
 MATCH static void Area_BlackShipFlagFromMenu(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
-        SYS_SetFlag(g_SceneEventFlags, 55);
+        SYS_SetFlag(g_SaveData.scene_event_flags, 55);
     } else {
-        SYS_ClearFlag(g_SceneEventFlags, 55);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 55);
     }
 }
 
 /* func_801F40F8 */
 MATCH static void Area_BlackShipResetSelection(void) {
-    SYS_ClearFlag(g_SceneEventFlags, 12);
-    g_SceneEventState.selection = 0;
+    SYS_ClearFlag(g_SaveData.scene_event_flags, 12);
+    g_SaveData.scene_event.selection = 0;
 }
 
 /* func_801F4128 */
@@ -687,8 +687,8 @@ MATCH static void Area_BlackShipFallToFloor(void) {
         y &= 65535;
         y |= (hi + 1) << 16;
     } while (row < 2);
-    selection                   = Area_BlackShipFindActorAtCell(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
-    g_SceneEventState.selection = selection;
+    selection                        = Area_BlackShipFindActorAtCell(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+    g_SaveData.scene_event.selection = selection;
     if (selection != 0xFF) {
         func_801F5BCC(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) + 0x280);
     } else {
@@ -872,7 +872,7 @@ MATCH void Area_BlackShipSpawnSearchSpot(void) {
     }
     Area_BlackShipFreeCells();
     work = SELF(Actor);
-    Actor_SpawnSearchSpot(D_801F6B74[g_SceneEventState.selection]);
+    Actor_SpawnSearchSpot(D_801F6B74[g_SaveData.scene_event.selection]);
     next              = SELF(Actor);
     next->pos.x.fixed = work->pos.x.fixed;
     next->pos.y.fixed = work->pos.y.fixed;
@@ -912,7 +912,7 @@ MATCH static void Area_BlackShipSpawnAtLeader(void) {
     s32    result;
 
     SELF_SET((u8*)g_Game.members);
-    index     = g_PartyFieldOrder[1];
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
     y         = g_Game.members[0].screen_y.signed_value;
     x         = g_Game.members[0].screen_x.signed_value;
     selection = D_801F626C[index];
@@ -936,7 +936,7 @@ MATCH static s32 Area_BlackShipStepTrigger(s32 x, s32 y) {
     if (state != 4 && (u8)(state - 6) >= 2) {
         return 0;
     }
-    if (SYS_TestFlag(g_SceneEventFlags, 0xC) == 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0xC) == 0) {
         return 0;
     }
     if ((u8)Area_BlackShipIsInRange(x, y) == 0) {
@@ -955,25 +955,25 @@ MATCH void func_801F529C(void) {
     u16  countdown;
     u16* timer;
 
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             game_state = &g_GameStateIndex;
             if (*game_state != GAME_REQUEST_MESSAGE) {
                 Item_VitalAdd(VITAL_ITEM_ID_CARD);
                 UI_MessageStartArea(MSG_AREA135_FOUND_ID_CARD);
                 *game_state = GAME_REQUEST_MESSAGE;
-                SND_BGMPause(g_SndBGMId);
+                SND_BGMPause(g_SaveData.snd_bgm_id);
                 SND_XAStartStream(2, 1);
-                g_SceneEventState.step = 1;
+                g_SaveData.scene_event.step = 1;
             }
             break;
         case 1:
             xa_idle = SND_XAIsIdle();
             if (xa_idle != 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                SND_BGMResume(g_SndBGMId);
+                SND_BGMResume(g_SaveData.snd_bgm_id);
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
         case 5:
@@ -982,10 +982,10 @@ MATCH void func_801F529C(void) {
                 UI_MessageStartArea(MSG_AREA135_CATWALK_WARNING);
                 goto message_request;
             } else {
-                SYS_ToggleFlag(g_SceneEventFlags, 42);
+                SYS_ToggleFlag(g_SaveData.scene_event_flags, 42);
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
-                D_801448EE             = 10;
-                g_SceneEventState.step = 6;
+                g_SaveData.scene_event_timer = 10;
+                g_SaveData.scene_event.step  = 6;
             }
             break;
         case 6:
@@ -993,43 +993,43 @@ MATCH void func_801F529C(void) {
             countdown = *timer;
             if (countdown == 0) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             } else {
                 *timer = countdown - 1;
             }
             break;
         case 10:
-            if (SYS_TestFlag(g_SceneEventFlags, 12)) {
-                sprintf(g_TextVariables, D_801F2C04, g_SceneEventState.selection);
+            if (SYS_TestFlag(g_SaveData.scene_event_flags, 12)) {
+                sprintf(g_TextVariables, D_801F2C04, g_SaveData.scene_event.selection);
                 UI_MessageStartArea(MSG_AREA135_PLATFORM_ACTIVATED);
             } else {
                 UI_MessageStartArea(MSG_AREA135_PLATFORM_PROGRAM_NOTICE);
-                SYS_SetFlag(g_SceneEventFlags, 12);
+                SYS_SetFlag(g_SaveData.scene_event_flags, 12);
             }
         message_request:
-            g_GameStateIndex       = GAME_REQUEST_MESSAGE;
-            g_SceneEventState.step = 11;
+            g_GameStateIndex            = GAME_REQUEST_MESSAGE;
+            g_SaveData.scene_event.step = 11;
             break;
         case 11:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
         case 20:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Area_BlackShipSetCameraTarget(g_RouteSpeedScale[3] << 3);
-                g_AreaCameraHeightDelta = 0;
-                g_SceneEventState.step  = 21;
+                g_AreaCameraHeightDelta     = 0;
+                g_SaveData.scene_event.step = 21;
             }
             break;
         case 21:
             if (g_AreaCameraMoving == 0) {
                 Area_BlackShipOpenMessage(139);
                 g_SpawnedActors[g_SceneActorSlot].header.mode = 2;
-                g_SceneEventState.step                        = 22;
+                g_SaveData.scene_event.step                   = 22;
                 g_AreaCameraSpeed                             = g_RouteSpeedScale[3] << 3;
             }
             break;
@@ -1038,8 +1038,8 @@ MATCH void func_801F529C(void) {
                 Area_BlackShipOpenMessage(140);
                 g_SpawnedActors[g_SceneActorSlot].header.mode = 3;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
-                g_ScriptVars[3]        = 10;
-                g_SceneEventState.step = 23;
+                g_ScriptVars[3]             = 10;
+                g_SaveData.scene_event.step = 23;
             }
             break;
         case 23:
@@ -1047,12 +1047,12 @@ MATCH void func_801F529C(void) {
             if (g_ScriptVars[3] == 11) {
                 Area_BlackShipOpenMessage(141);
                 g_SpawnedActors[g_SceneActorSlot].header.mode = 2;
-                g_SceneEventState.step                        = 24;
+                g_SaveData.scene_event.step                   = 24;
             }
             break;
         case 24:
             if (g_PadStates[0].pressed & PADRdown) {
-                g_SceneEventState.step = 25;
+                g_SaveData.scene_event.step = 25;
             }
             break;
         case 25:
@@ -1060,21 +1060,21 @@ MATCH void func_801F529C(void) {
                 Area_BlackShipOpenMessage(142);
                 g_SpawnedActors[g_SceneActorSlot].header.mode = 3;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
-                g_ScriptVars[3]        = 12;
-                g_SceneEventState.step = 26;
+                g_ScriptVars[3]             = 12;
+                g_SaveData.scene_event.step = 26;
             }
             break;
         case 26:
             Area_BlackShipSetCameraTarget(0);
             if (g_ScriptVars[3] == 13) {
                 g_SpawnedActors[g_SceneActorSlot].header.mode = 4;
-                g_SceneEventState.step                        = 27;
+                g_SaveData.scene_event.step                   = 27;
             }
             break;
         case 27:
             Area_BlackShipSetCameraTarget(0);
             if (g_ScriptVars[3] == 16) {
-                selection = &g_SceneEventState.selection;
+                selection = &g_SaveData.scene_event.selection;
                 if (*selection != GAME_NONE) {
                     /* FAKE: each actor write reloads the selection byte; plain C measures 474 of 490 instructions. */
                     g_Actors[*selection].header.mode = 7;
@@ -1083,32 +1083,32 @@ MATCH void func_801F529C(void) {
                     g_Actors[*selection].args[1] = 5;
                     FAKE_BARRIER();
                     g_Actors[*selection].unk_7E += 3;
-                    g_SceneEventState.step = 28;
+                    g_SaveData.scene_event.step = 28;
                 } else {
                     Area_BlackShipOpenMessage(143);
-                    g_SceneEventState.step = 30;
+                    g_SaveData.scene_event.step = 30;
                 }
             }
             break;
         case 28:
             if (g_ScriptVars[3] == 17) {
-                u8* flags              = &D_801F69AF;
-                flag_bits              = *flags;
-                g_SceneEventState.step = 29;
-                *flags                 = flag_bits | 0x10;
+                u8* flags                   = &D_801F69AF;
+                flag_bits                   = *flags;
+                g_SaveData.scene_event.step = 29;
+                *flags                      = flag_bits | 0x10;
             }
             break;
         case 29:
             Area_BlackShipSetCameraTarget(0);
             if (g_ScriptVars[3] == 18) {
                 u8* flags                        = &D_801F69AF;
-                selection                        = &g_SceneEventState.selection;
+                selection                        = &g_SaveData.scene_event.selection;
                 g_Actors[*selection].header.mode = 4;
                 g_Actors[*selection].active_flags &= ~0x20;
                 g_Actors[*selection].unk_7E += 1;
                 *flags &= ~0x10;
                 Area_BlackShipOpenMessage(143);
-                g_SceneEventState.step = 30;
+                g_SaveData.scene_event.step = 30;
             }
             break;
         case 30:
@@ -1118,16 +1118,16 @@ MATCH void func_801F529C(void) {
                 g_AreaScrollTargetY                           = g_Game.members[0].pos.y.fixed;
                 g_AreaCameraSpeed                             = g_RouteSpeedScale[3] << 3;
                 g_SpawnedActors[g_SceneActorSlot].header.mode = 5;
-                g_SceneEventState.step                        = 31;
+                g_SaveData.scene_event.step                   = 31;
             }
             break;
         case 31:
             if (g_AreaCameraMoving == 0) {
                 Game_ClearScriptActive();
-                g_ScriptVars[3]             = 0;
-                g_SceneEventState.mode      = SCENE_EVENT_NONE;
-                g_SceneEventState.step      = 0;
-                g_SceneEventState.selection = 0;
+                g_ScriptVars[3]                  = 0;
+                g_SaveData.scene_event.mode      = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step      = 0;
+                g_SaveData.scene_event.selection = 0;
             }
             break;
     }
@@ -1138,8 +1138,8 @@ MATCH static void Area_BlackShipInit(void) {
     if (g_GameCellType == 4) {
         if (g_GameLastCellType == 1) {
             Actor_SpawnPartyFromDefRow(D_801F6BB0);
-            SYS_ClearFlag(g_SceneEventFlags, 0xC);
-            g_SceneEventState.selection = 0;
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 0xC);
+            g_SaveData.scene_event.selection = 0;
         }
         g_ActorTurnRamps[3].flags |= 1;
     }

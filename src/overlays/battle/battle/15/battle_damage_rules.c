@@ -1,5 +1,6 @@
 /* The damage rules: action damage, resistances, heals, and the status add and cure. */
 #include "battle_15.h"
+#include "menu/save_data.h"
 
 static s16  Battle_GetElementDamage(u8 battler_index, u16 element_mask);
 static s16  Battle_SumElementDamage(u8 battler_index, u16 element_mask);
@@ -44,7 +45,7 @@ MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u
     roll   = RANDOM_MASK(7);
     damage = (damage * D_800B492C[roll]) / 10000;
 
-    if ((BATTLER_IS_PLAYER(g_Battle.target)) && (g_PartyFormation == 2) && (damage > 0)) {
+    if ((BATTLER_IS_PLAYER(g_Battle.target)) && (g_SaveData.party.formation == 2) && (damage > 0)) {
         damage -= damage >> 2;
     }
 

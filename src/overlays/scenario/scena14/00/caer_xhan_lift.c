@@ -1,5 +1,6 @@
 /* scena14: caer xhan lift. */
 #include "scena14_00.h"
+#include "menu/save_data.h"
 
 static void func_801F924C(void);
 
@@ -56,7 +57,7 @@ MATCH void Scene_CaerXhanLiftRun(void) {
             g_ScenarioState.sub_step = 0xE;
             break;
         case 14:
-            SYS_SetFlag(g_SceneEventFlags, 0x46);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x46);
             Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_RIDE, TO_COORD(28), TO_COORD(12), AREA_ENTRY_MAP_LOADING | FACING_UP_LEFT);
             g_GameEntryMode          = GAME_NONE;
             g_GameRequestType        = GAME_NONE;

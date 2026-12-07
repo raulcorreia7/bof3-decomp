@@ -1,5 +1,6 @@
 /* area119: one source file; the bytes show no boundary inside this image. */
 #include "area119_13.h"
+#include "menu/save_data.h"
 
 static void Area_HugeSlugDrawRays(s32 level);
 
@@ -220,7 +221,7 @@ MATCH static void Area_HugeSlugSlideIn(void) {
 
 /* func_801F3298 */
 MATCH static void Area_HugeSlugSlideWaitFlag(void) {
-    if (SYS_TestFlag(g_SceneFlagRows[9], 15) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_flag_rows[9], 15) != 0) {
         g_AreaCellCodes[AREA_MAP_BUNDLE->width * 0x3E + 0x41] = 0xA1;
         g_AreaCellCodes[AREA_MAP_BUNDLE->width * 0x3F + 0x41] = 0xA1;
         SELF(Actor)->header.step                              = 1;

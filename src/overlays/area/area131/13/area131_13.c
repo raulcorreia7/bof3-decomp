@@ -84,7 +84,7 @@ MATCH void func_801F2EEC(void) {
 
 /* func_801F2F08 */
 MATCH static void Area_ZigBoatStartEvent22(void) {
-    g_SceneEventState.mode = 0x22;
+    g_SaveData.scene_event.mode = 0x22;
 }
 
 /* Shared code, placed here for link order. */
@@ -93,7 +93,7 @@ MATCH static void Area_ZigBoatStartEvent22(void) {
 MATCH void func_801F2F54(void) {
     s8* state;
 
-    state = &g_SceneEventState.step;
+    state = &g_SaveData.scene_event.step;
     switch (*state) {
         case 0:
             Game_SetScriptActive();

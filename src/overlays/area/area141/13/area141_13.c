@@ -1,5 +1,6 @@
 /* area141: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area141_13.h"
+#include "menu/save_data.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2CE8 */
@@ -33,7 +34,7 @@ MATCH void Area_RyuDreamTilesPlace(void) {
 MATCH void func_801F2F14(void) {
     switch (COORD_INT(SELF(Actor)->pos.x)) {
         case 0:
-            if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 20)) {
+            if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 20)) {
                 SELF(Actor)->header.step++;
             }
             break;
@@ -43,17 +44,17 @@ MATCH void func_801F2F14(void) {
             }
             break;
         case 2:
-            if (SYS_TestFlag(g_SceneEventFlags, 122)) {
+            if (SYS_TestFlag(g_SaveData.scene_event_flags, 122)) {
                 SELF(Actor)->header.step++;
             }
             break;
         case 3:
-            if (SYS_TestFlag(g_SceneEventFlags, 123)) {
+            if (SYS_TestFlag(g_SaveData.scene_event_flags, 123)) {
                 SELF(Actor)->header.step++;
             }
             break;
         case 4:
-            if (SYS_TestFlag(g_SceneEventFlags, 124)) {
+            if (SYS_TestFlag(g_SaveData.scene_event_flags, 124)) {
                 SELF(Actor)->header.step++;
             }
             break;
@@ -239,14 +240,14 @@ MATCH void func_801F390C(void) {
 }
 
 MATCH void func_801F3A38(void) {
-    SYS_SetFlag(g_SceneEventFlags, 125);
+    SYS_SetFlag(g_SaveData.scene_event_flags, 125);
     if (g_UIMessageChoice == 0) {
         Game_SetScriptActive();
         Area_ScrollStartRoute(3);
         Area_CellSetRun(D_801F4DBC, 0);
-        g_SceneEventState.mode   = 0x34;
-        g_SceneEventState.step   = 0x32;
-        g_UIMessageState.request = MSG_AREA141_005;
+        g_SaveData.scene_event.mode = 0x34;
+        g_SaveData.scene_event.step = 0x32;
+        g_UIMessageState.request    = MSG_AREA141_005;
     } else {
         g_UIMessageState.request = MSG_AREA141_006;
     }
@@ -264,7 +265,7 @@ MATCH static void Area_RyuDreamInitCells(void) {
         Area_CellSetRun(&D_801F4D94 + 5, 1);
     }
     if (g_GameCellType == 1) {
-        if (SYS_TestFlag(g_SceneEventFlags, 122) == 0) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 122) == 0) {
             i = 2;
             do {
                 Area_CellSetRun(i * 5 + &D_801F4D94, 1);
@@ -277,7 +278,7 @@ MATCH static void Area_RyuDreamInitCells(void) {
                 i++;
             } while (i < 4);
         }
-        if (SYS_TestFlag(g_SceneEventFlags, 123) == 0) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 123) == 0) {
             i = 4;
             do {
                 Area_CellSetRun(i * 5 + &D_801F4D94, 1);
@@ -290,7 +291,7 @@ MATCH static void Area_RyuDreamInitCells(void) {
                 i++;
             } while (i < 6);
         }
-        if (SYS_TestFlag(g_SceneEventFlags, 124) == 0) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 124) == 0) {
             i = 6;
             do {
                 Area_CellSetRun(i * 5 + &D_801F4D94, 1);

@@ -1,5 +1,6 @@
 /* area096: one source file; the bytes show no boundary inside this image. */
 #include "area096_13.h"
+#include "menu/save_data.h"
 
 static void Area_FloorTilesDraw(s32 depth, s32 height);
 
@@ -11,7 +12,7 @@ static void Area_FloorTilesDraw(s32 depth, s32 height);
 MATCH void Area_FloorTilesStart(void) {
     u8* width;
 
-    if (SYS_TestFlag(g_SceneEventFlags, 32) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 32) != 0) {
         g_AreaSceneMode = 1;
         Actor_Clear();
     } else {
@@ -25,7 +26,7 @@ MATCH void Area_FloorTilesStart(void) {
 
 /* func_801F2D04 */
 MATCH void Area_FloorTilesWait(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, 32) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 32) != 0) {
         g_AreaSceneMode          = 1;
         SELF(Actor)->pos.z.fixed = -0x100;
         SELF(Actor)->param.value = 0x80;
@@ -71,11 +72,11 @@ MATCH static void func_801F3188(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
 
         if (g_GameArea.area_id == AREA_ID_BEFORE_MOUNT_GLAUS_BEFORE_NUE) {
-            SYS_SetFlag(g_SceneEventFlags, 0x20);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x20);
         } else if (g_ScenarioState.scenario_id < 7) {
-            SYS_SetFlag(g_SceneEventFlags, 0x21);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x21);
         } else {
-            SYS_SetFlag(g_SceneEventFlags, 0x22);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x22);
         }
     } else {
         g_CurrentActor->unk_7E -= 2;

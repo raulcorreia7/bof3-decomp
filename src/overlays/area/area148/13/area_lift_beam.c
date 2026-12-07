@@ -15,7 +15,7 @@ MATCH static void Area_LiftBeamArm(void) {
     s32 mode;
     s32 value;
 
-    if (SYS_TestFlag(g_SceneEventFlags, 90) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 90) != 0) {
         mode                     = 0;
         value                    = -2;
         SELF(Actor)->screen_y    = 128;
@@ -33,7 +33,7 @@ MATCH static void Area_LiftBeamArm(void) {
 /* Area_LiftBeamWaitFlag */
 /* func_801F36A0 */
 MATCH static void Area_LiftBeamWaitFlag(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, 90) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 90) != 0) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
         }
@@ -127,7 +127,7 @@ MATCH static void UI_MessageAnswerSelect(void) {
 MATCH static void Area_AnswerLiftNormalMode(void) {
     if (MENU_SELECTION_IDLE()) {
         g_UIMessageState.request = MSG_AREA148_NORMAL_MODE_ENGAGED;
-        SYS_SetFlag(g_SceneEventFlags, 89);
+        SYS_SetFlag(g_SaveData.scene_event_flags, 89);
     } else {
         MESSAGE_REQUEST_CLEAR();
     }
@@ -141,16 +141,16 @@ MATCH void func_801F3C24(void) {
     u16  timer;
     u8   slot;
 
-    switch (g_SceneEventStep) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             Scene_SetupParty(0);
-            g_SceneEventStep = 1;
+            g_SaveData.scene_event.step = 1;
             break;
         case 1:
             if (g_ScriptVars[3] == 24) {
-                event_mode       = &g_SaveData.scene_event.mode;
-                *event_mode      = SCENE_EVENT_NONE;
-                g_SceneEventStep = 0;
+                event_mode                  = &g_SaveData.scene_event.mode;
+                *event_mode                 = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
                 SYS_SetFlag(event_mode + 0x63D, 70);
                 Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_RIDE, TO_COORD(28), TO_COORD(12), AREA_ENTRY_MAP_LOADING);
             }
@@ -169,20 +169,20 @@ MATCH void func_801F3C24(void) {
                 g_SpawnedActors[*selection].camera_angle.z = 400;
                 FAKE_BARRIER();
                 g_SpawnedActors[*selection].layer = 48;
-                g_SceneEventStep                  = 11;
+                g_SaveData.scene_event.step       = 11;
             }
             break;
         case 11:
-            if ((g_SpawnedActors[g_SceneEventSelection].header.flags & ACTOR_FLAG_IN_USE) == 0) {
+            if ((g_SpawnedActors[g_SaveData.scene_event.selection].header.flags & ACTOR_FLAG_IN_USE) == 0) {
                 Area_ScrollStartRoute(2);
-                g_SceneEventStep = 12;
+                g_SaveData.scene_event.step = 12;
             }
             break;
         case 12:
             if (g_ScriptVars[3] == 32) {
-                SYS_SetFlag(g_SceneEventFlags, 90);
-                D_801448EE       = 32;
-                g_SceneEventStep = 13;
+                SYS_SetFlag(g_SaveData.scene_event_flags, 90);
+                g_SaveData.scene_event_timer = 32;
+                g_SaveData.scene_event.step  = 13;
             }
             break;
         case 13:
@@ -191,19 +191,19 @@ MATCH void func_801F3C24(void) {
             timer--;
             *timer_ptr = timer;
             if (timer == 0) {
-                slot                  = Actor_FindFreeSpawned();
-                g_SceneEventSelection = slot;
+                slot                             = Actor_FindFreeSpawned();
+                g_SaveData.scene_event.selection = slot;
                 if (slot != GAME_NONE) {
-                    g_SpawnedActors[slot].header.flags                    = ACTOR_FLAG_IN_USE;
-                    g_SpawnedActors[g_SceneEventSelection].type           = 19;
-                    g_SpawnedActors[g_SceneEventSelection].camera_angle.x = -682;
+                    g_SpawnedActors[slot].header.flags                               = ACTOR_FLAG_IN_USE;
+                    g_SpawnedActors[g_SaveData.scene_event.selection].type           = 19;
+                    g_SpawnedActors[g_SaveData.scene_event.selection].camera_angle.x = -682;
                     FAKE_BARRIER();
-                    g_SpawnedActors[g_SceneEventSelection].camera_angle.y = g_AreaCameraAngle.vy;
+                    g_SpawnedActors[g_SaveData.scene_event.selection].camera_angle.y = g_AreaCameraAngle.vy;
                     FAKE_BARRIER();
-                    g_SpawnedActors[g_SceneEventSelection].camera_angle.z = 512;
+                    g_SpawnedActors[g_SaveData.scene_event.selection].camera_angle.z = 512;
                     FAKE_BARRIER();
-                    g_SpawnedActors[g_SceneEventSelection].layer = 32;
-                    g_SceneEventStep                             = 14;
+                    g_SpawnedActors[g_SaveData.scene_event.selection].layer = 32;
+                    g_SaveData.scene_event.step                             = 14;
                 }
             }
             break;
@@ -213,16 +213,16 @@ MATCH void func_801F3C24(void) {
             }
             break;
         case 20:
-            SYS_ToggleFlag(g_SceneEventFlags, 106);
+            SYS_ToggleFlag(g_SaveData.scene_event_flags, 106);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
-            if (SYS_TestFlag(g_SceneEventFlags, 106)) {
+            if (SYS_TestFlag(g_SaveData.scene_event_flags, 106)) {
                 Area_PaletteApplyTint(0, 0x380, -6, -4, -4);
             } else {
                 Area_PaletteApplyTint(0, 0x180, 0, 0, 0);
             }
-            D_801448EE       = 15;
-            g_AreaDrawFlags  = 0;
-            g_SceneEventStep = 21;
+            g_SaveData.scene_event_timer = 15;
+            g_AreaDrawFlags              = 0;
+            g_SaveData.scene_event.step  = 21;
             break;
         case 21:
             timer_ptr = &g_SaveData.scene_event_timer;
@@ -239,8 +239,8 @@ MATCH void func_801F3C24(void) {
 
 cleanup:
     Game_ClearScriptActive();
-    g_SceneEventMode = SCENE_EVENT_NONE;
-    g_SceneEventStep = 0;
+    g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+    g_SaveData.scene_event.step = 0;
 }
 
 /* func_801F4108 */
@@ -379,7 +379,7 @@ MATCH static void Area_LiftDrawBeam(void* first, void* second) {
     u16      radius1;
     u16      radius2;
 
-    if (g_AreaDrawFlags != 0 && SYS_TestFlag(g_SceneEventFlags, 0x6A) != 0) {
+    if (g_AreaDrawFlags != 0 && SYS_TestFlag(g_SaveData.scene_event_flags, 0x6A) != 0) {
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
         {
             Coord cell_x = {SELF(Actor)->args[0]};

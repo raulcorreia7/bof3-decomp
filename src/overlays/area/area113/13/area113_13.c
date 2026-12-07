@@ -1,5 +1,6 @@
 /* area113: one source file; the bytes show no boundary inside this image. */
 #include "area113_13.h"
+#include "menu/save_data.h"
 
 /* area113's code in link order: one translation unit for the whole .text run. */
 
@@ -44,8 +45,8 @@ MATCH static void Area_AnswerMasterFarewell_801F2D04(void) {
 /* func_801F2D48 */
 MATCH static void Area_StartMasterEvent(void) {
     Game_SetScriptActive();
-    g_SceneEventState.mode      = SCENE_EVENT_MASTER;
-    g_SceneEventState.selection = 6;
+    g_SaveData.scene_event.mode      = SCENE_EVENT_MASTER;
+    g_SaveData.scene_event.selection = 6;
 }
 
 /* Payload data after the last function. */

@@ -2,6 +2,7 @@
 #define FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
 #define FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
 #include "scena08_00.h"
+#include "menu/save_data.h"
 #include "area/map.h"
 #include "audio/audio.h"
 #include "menu/gameui.h"
@@ -1053,11 +1054,11 @@ MATCH static void Party_RebuildAllStats(void) {
     u8 i;
 
     for (i = 0; i < CHAR_INDEX_COUNT; i++) {
-        g_Characters[i].party_flags |= PARTY_FLAG_JOINED;
+        g_SaveData.characters[i].party_flags |= PARTY_FLAG_JOINED;
     }
     Char_RebuildPartyStats();
     for (i = 1; i < CHAR_INDEX_COUNT; i++) {
-        g_Characters[i].party_flags &= ~PARTY_FLAG_JOINED;
+        g_SaveData.characters[i].party_flags &= ~PARTY_FLAG_JOINED;
     }
 }
 
@@ -1270,21 +1271,21 @@ MATCH static void Scene_Mode1Run(void) {
             g_AreaDrawFlags       = 0;
             g_ScenarioState.timer = 0x40;
             /* FAKE: a writable table read keeps the slot load below the two stores, as retail has it. */
-            SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], BGM_CUE_LEVEL_DEFAULT, 0x40);
+            SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4], g_SelectionSequences[g_SaveData.snd_bgm_id * 4], BGM_CUE_LEVEL_DEFAULT, 0x40);
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
             if (--g_ScenarioState.timer != 0) {
                 break;
             }
-            SND_SeqStop(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4]);
-            character                                     = &D_80181B17;
-            g_Characters[*character].character_id         = CHAR_ID_RYU_ADULT;
-            g_Characters[*character].base.surprise_chance = 0x37;
-            g_Characters[*character].base.evasion         = 8;
-            g_Characters[*character].base.accuracy        = 0x64;
-            g_Characters[D_80181B18].character_id         = CHAR_ID_NINA_ADULT;
-            g_Characters[D_80181B18].base.evasion         = 0xC;
+            SND_SeqStop(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4], g_SelectionSequences[g_SaveData.snd_bgm_id * 4]);
+            character                                              = &D_80181B17;
+            g_SaveData.characters[*character].character_id         = CHAR_ID_RYU_ADULT;
+            g_SaveData.characters[*character].base.surprise_chance = 0x37;
+            g_SaveData.characters[*character].base.evasion         = 8;
+            g_SaveData.characters[*character].base.accuracy        = 0x64;
+            g_SaveData.characters[D_80181B18].character_id         = CHAR_ID_NINA_ADULT;
+            g_SaveData.characters[D_80181B18].base.evasion         = 0xC;
             Scene_RunScenario(0);
             Game_RequestAreaChange(AREA_ID_DAUNA_MINE_GARR, TO_COORD(101), TO_COORD(8), FACING_UP);
             g_GamePrevSelection      = GAME_NONE;
@@ -1363,11 +1364,11 @@ MATCH static void Scene_Mode2Run(void) {
         case 2:
             if (g_ScenarioState.timer-- == 0) {
                 SYS_SetFlag(g_SceneFlags, 3);
-                D_801448EE             = 1;
-                g_SceneEventState.mode = SCENE_EVENT_MINE_ENTRY;
-                g_SceneEventState.step = 3;
-                g_ScenarioState.step   = 0;
-                *step                  = 0;
+                g_SaveData.scene_event_timer = 1;
+                g_SaveData.scene_event.mode  = SCENE_EVENT_MINE_ENTRY;
+                g_SaveData.scene_event.step  = 3;
+                g_ScenarioState.step         = 0;
+                *step                        = 0;
             }
             break;
     }

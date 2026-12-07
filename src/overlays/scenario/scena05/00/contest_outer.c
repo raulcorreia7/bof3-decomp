@@ -1,5 +1,6 @@
 /* scena05: contest outer. */
 #include "scena05_00.h"
+#include "menu/save_data.h"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
@@ -358,7 +359,7 @@ MATCH static void Scene_ContestOuterPart6Run(void) {
             if (g_ScriptVars[0] == 0x1D) {
                 g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
                 SYS_SetFlag(g_SceneFlags, 0x12);
-                switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+                switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                     case 1:
                         g_ScriptVars[2] = 0;
                         SYS_SetFlag(g_SceneFlags, 0x13);

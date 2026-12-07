@@ -53,7 +53,7 @@ MATCH static void func_801F2DC8(void) {
     g_UIMessageState.request = table.pair[selection].first;
     /* FAKE: Retail stores the first field before it loads the second. */
     FAKE_ORDER_FENCE();
-    g_SceneEventState.step = table.pair[selection].second;
+    g_SaveData.scene_event.step = table.pair[selection].second;
 }
 
 MATCH static void func_801F2E38(void) {
@@ -65,61 +65,61 @@ MATCH static void func_801F2E38(void) {
 }
 
 MATCH void func_801F2EA0(void) {
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             break;
         case 10:
             MESSAGE_START_WAIT(MSG_AREA193_ASK_LEAVE_DESERT);
-            g_SceneEventState.step = 0xB;
+            g_SaveData.scene_event.step = 0xB;
             break;
         case 12:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 u8* flag;
 
-                SYS_ClearFlag(g_SceneEventFlags, 0x77);
+                SYS_ClearFlag(g_SaveData.scene_event_flags, 0x77);
                 Game_ClearScriptActive();
                 Game_RequestAreaChange(AREA_ID_DESERT_OF_DEATH_MAP, TO_COORD(0x1200), TO_COORD(0x17FF), FACING_UP_RIGHT);
                 g_SaveData.return_point.facing = FACING_UP_RIGHT;
                 g_SaveData.desert.reserve      = 0xF0;
                 g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
-                g_SaveData.desert.clock = 0;
-                g_SaveData.desert.days  = 0;
-                D_80146880              = 0;
-                D_80146881              = 0;
-                g_SceneEventState.mode  = SCENE_EVENT_NONE;
-                g_SceneEventState.step  = 0;
-                flag                    = &g_ScenarioState.flags_01;
+                g_SaveData.desert.clock     = 0;
+                g_SaveData.desert.days      = 0;
+                D_80146880                  = 0;
+                D_80146881                  = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
+                flag                        = &g_ScenarioState.flags_01;
                 *flag |= 1;
             }
             break;
         case 14:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                SYS_ClearFlag(g_SceneEventFlags, 0x77);
+                SYS_ClearFlag(g_SaveData.scene_event_flags, 0x77);
                 Game_ClearScriptActive();
                 Game_RequestAreaChange(AREA_ID_KOMBINAT_WORLD_MAP, TO_COORD(0x16), TO_COORD(0x15), FACING_RIGHT);
                 g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
         case 16:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
         case 20:
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 MESSAGE_START_WAIT(SYS_TestFlag(&g_Scenario2Flags[0x60], 3) ? 0x25 : 0x20);
-                g_SceneEventState.step = 0x15;
+                g_SaveData.scene_event.step = 0x15;
             }
             break;
         case 21:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Char_RebuildPartyStats();
                 SND_XAStartStream(0, 1);
-                g_SceneEventState.step = 0x16;
+                g_SaveData.scene_event.step = 0x16;
             }
             break;
         case 22:
@@ -133,8 +133,8 @@ MATCH void func_801F2EA0(void) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 SYS_ClearFlag(flags, 3);
                 SYS_ClearFlag(flags + 0x30, 0x8A);
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
     }
@@ -149,10 +149,10 @@ MATCH bool func_801F315C(s32 entry_x, s32 entry_y) {
 }
 
 MATCH static void func_801F31C0(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, 138)) {
-        g_SceneEventState.mode = 0x39;
-        g_AreaDrawFlags        = 0;
-        g_SceneEventState.step = 0x14;
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 138)) {
+        g_SaveData.scene_event.mode = 0x39;
+        g_AreaDrawFlags             = 0;
+        g_SaveData.scene_event.step = 0x14;
     } else {
         g_GameRequestType = UI_MODE_FADE_IN;
     }

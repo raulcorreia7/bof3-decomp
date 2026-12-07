@@ -1,5 +1,6 @@
 /* The block task: run, wait, slide, shatter and the blocked tests. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 static void Actor_BlockReleaseCells(void);
 
@@ -120,9 +121,9 @@ MATCH void Actor_BlockSlide(void) {
     if (work->timer == 0) {
         if (LOHU(g_GameArea.area_id) == AREA_ID_ANGEL_TOWER_LOWER) {
             if ((work->pos.x.fixed == TO_COORD(17) + COORD_HALF) && (moved == TO_COORD(74) + COORD_HALF)) {
-                SYS_SetFlag(g_SceneEventFlags, 54);
+                SYS_SetFlag(g_SaveData.scene_event_flags, 54);
             } else {
-                SYS_ClearFlag(g_SceneEventFlags, 54);
+                SYS_ClearFlag(g_SaveData.scene_event_flags, 54);
             }
         }
         Actor_BlockClaimCells();
@@ -141,7 +142,7 @@ MATCH void Actor_BlockShatter(void) {
     ACTOR_COUNT_DOWN(SELF(Actor), timer_left, timer);
     if ((timer_left & BYTE_MASK) == 0) {
         if (LOHU(g_GameArea.area_id) == AREA_ID_CONTAINER_YARD) {
-            SYS_SetFlag(g_SceneEventFlags, 68);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 68);
         }
         Actor_Clear();
         return;

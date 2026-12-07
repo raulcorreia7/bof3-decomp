@@ -1,5 +1,6 @@
 /* boss038: one source file; the bytes show no boundary inside this image. */
 #include "boss038_16.h"
+#include "menu/save_data.h"
 
 /* func_800C1804 */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
@@ -94,7 +95,7 @@ MATCH static void Boss_AmmoniteChooseBattleEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
         g_ScriptVars[0]          = 5;
         g_ScenarioState.sub_step = 0x20;
-        g_SndBGMId               = 0x77;
+        g_SaveData.snd_bgm_id    = 0x77;
         Battle_EndVictory();
         return;
     }

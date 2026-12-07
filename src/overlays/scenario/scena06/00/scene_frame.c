@@ -1,5 +1,6 @@
 /* scena06: scene modes. */
 #include "scena06_00.h"
+#include "menu/save_data.h"
 
 MATCH static void func_801F72A0(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
@@ -19,20 +20,20 @@ MATCH static void Scene_ModeEnterArea(void) {
         if (!SYS_TestFlag(g_SceneFlags, 3)) {
             g_ScriptVars[0] = 0;
             g_ScriptVars[1] = 0;
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 0:
-                    g_Characters[g_CharSlot[5]].party_flags &= 0xFE;
-                    g_Characters[g_CharSlot[6]].party_flags &= 0xFE;
+                    g_SaveData.characters[g_CharSlot[5]].party_flags &= 0xFE;
+                    g_SaveData.characters[g_CharSlot[6]].party_flags &= 0xFE;
                     Game_ScenarioDispatch(0);
                     break;
                 case 1:
-                    g_Characters[g_CharSlot[6]].party_flags &= 0xFE;
-                    g_Characters[g_CharSlot[2]].party_flags &= 0xFE;
+                    g_SaveData.characters[g_CharSlot[6]].party_flags &= 0xFE;
+                    g_SaveData.characters[g_CharSlot[2]].party_flags &= 0xFE;
                     Game_ScenarioDispatch(1);
                     break;
                 case 2:
-                    g_Characters[g_CharSlot[2]].party_flags &= 0xFE;
-                    g_Characters[g_CharSlot[5]].party_flags &= 0xFE;
+                    g_SaveData.characters[g_CharSlot[2]].party_flags &= 0xFE;
+                    g_SaveData.characters[g_CharSlot[5]].party_flags &= 0xFE;
                     Game_ScenarioDispatch(2);
                     break;
             }
@@ -46,7 +47,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 0x11;
             SYS_SetFlag(g_SceneFlags, 0x3C);
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 0:
                     break;
                 case 1:

@@ -1,5 +1,6 @@
 /* The end of a round: countdowns, status damage, and the messages that report them. */
 #include "battle_03.h"
+#include "menu/save_data.h"
 
 static void Battle_TickCountdowns(void);
 static u8   Battle_GetActionLock(u8 battler_index);
@@ -829,7 +830,7 @@ MATCH static u8 Battle_ApplyTurnDamage(void) {
             g_Game.members[slot].u.turn.ap_change = 0;
             /* FAKE: keeps the mode byte load after the two stores (the scheduler hoists it above them). */
             FAKE_BARRIER();
-            if (g_PartyFormation == 5) {
+            if (g_SaveData.party.formation == 5) {
                 g_Game.members[slot].u.turn.hp_change -= 1;
             }
             if (g_Game.members[slot].chr.character_id == CHAR_ID_PECO) {

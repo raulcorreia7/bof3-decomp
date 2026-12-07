@@ -482,7 +482,7 @@ MATCH void func_801F8664(void) {
     s8* state;
 
     if ((g_PadStates[0].pressed & PADRdown) || D_801F9DD8 != 0) {
-        SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, BGM_CUE_LEVEL_DEFAULT, 16);
+        SND_StartDecrescendo(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence, BGM_CUE_LEVEL_DEFAULT, 16);
         UI_ModeSet(UI_MODE_LONG_FADE_OUT);
         state = &g_ScenarioState.step;
         (*state)++;
@@ -803,7 +803,7 @@ MATCH void Scene_EnterSaveMenu(void) {
     s32  i;
     u16* substate;
 
-    SYS_SetFlag(g_SceneEventFlags, 146);
+    SYS_SetFlag(g_SaveData.scene_event_flags, 146);
     for (i = 9; i < 23; i++) {
         /* FAKE: retail passes the index as a word; the header's u8 parameter forces an andi. */
         ((void (*)(void*, s32))SYS_ClearFlag)(g_Scenario2Flags + 0x68, i);
@@ -813,7 +813,7 @@ MATCH void Scene_EnterSaveMenu(void) {
     Game_ClearScriptActive();
     g_Game.members[0].pos.x.fixed = TO_COORD(15);
     g_Game.members[0].facing      = FACING_RIGHT;
-    g_SndBGMId                    = 0x6F;
+    g_SaveData.snd_bgm_id         = 0x6F;
     g_ScenarioState.scenario_id   = 15;
     D_8014865C                    = -2;
     g_Game.members[0].pos.y.fixed = TO_COORD_HALF(33);

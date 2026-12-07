@@ -1106,7 +1106,7 @@ MATCH void Scene_ModeEnterArea(void) {
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_DESERT_OF_DEATH_MAP && SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], DESERT_FLAG_INTRO)) {
+    if (g_GameAreaId == AREA_ID_DESERT_OF_DEATH_MAP && SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], DESERT_FLAG_INTRO)) {
         g_SpawnedActors[0].header.flags |= ACTOR_FLAG_HIDDEN;
     }
     if (g_GameAreaId == AREA_ID_MYRIA_STATION_MYRIA_FIGHT) {
@@ -1193,13 +1193,13 @@ MATCH void func_801FA9DC(void) {
             if (g_ScriptVars[0] == 1) {
                 u8* flags;
 
-                SYS_SetFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], DESERT_FLAG_INTRO);
+                SYS_SetFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], DESERT_FLAG_INTRO);
                 Game_RequestAreaChange(AREA_ID_DESERT_OF_DEATH_MAP, TO_COORD(0x1000), TO_COORD(0x1400), FACING_UP_RIGHT);
                 flags                          = &g_ScenarioState.flags_01;
                 g_SaveData.return_point.facing = FACING_UP_RIGHT;
                 g_SaveData.desert.clock        = 0;
                 g_ScenarioState.sub_step       = 2;
-                g_GamePrevSelection            = g_SndBGMId;
+                g_GamePrevSelection            = g_SaveData.snd_bgm_id;
                 *flags |= 1;
             }
             break;
@@ -1239,7 +1239,7 @@ MATCH void func_801FA9DC(void) {
                 u8* flags;
 
                 Game_ClearScriptActive();
-                SYS_ClearFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], DESERT_FLAG_INTRO);
+                SYS_ClearFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], DESERT_FLAG_INTRO);
                 Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, 0x1A8000, 0x1C0000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 flags                    = &g_ScenarioState.flags_01;
                 g_ScenarioState.step     = 0;
@@ -1253,16 +1253,16 @@ MATCH void func_801FA9DC(void) {
         case 25:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 if (g_ScenarioState.sub_step == 20) {
-                    SYS_ClearFlag(g_SceneEventFlags, 0x77);
+                    SYS_ClearFlag(g_SaveData.scene_event_flags, 0x77);
                     g_SaveData.return_point.pending = 0;
                     Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, 0x1A8000, 0x1C0000, AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                 } else {
-                    SYS_SetFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 2);
-                    SYS_SetFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 3);
+                    SYS_SetFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 2);
+                    SYS_SetFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 3);
                     Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, 0x1A8000, 0x1C0000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                     g_GameEntryMode = GAME_NONE;
                 }
-                SYS_SetFlag(g_SceneEventFlags, 0x8A);
+                SYS_SetFlag(g_SaveData.scene_event_flags, 0x8A);
                 g_GameRequestType        = 0xFF;
                 g_GamePrevSelection      = GAME_NONE;
                 g_ScenarioState.step     = 0;
@@ -1362,7 +1362,7 @@ MATCH void func_801FAFA8(void) {
             }
             break;
         case 4:
-            if (SYS_TestFlag(g_SceneEventFlags, 0x81)) {
+            if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x81)) {
                 if ((u8)Scene_SpawnActor(0x13, -0x2AA, g_AreaCameraAngle.vy, ANGLE_45, 0x3C, 0)) {
                     g_ScenarioState.sub_step = 5;
                 }
@@ -1495,7 +1495,7 @@ MATCH void func_801FAFA8(void) {
                 SYS_SetFlag(g_SceneFlags, 5);
                 Game_RequestAreaChange(AREA_ID_JUNK_TOWN, 0x140000, 0x10000, AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_ScenarioState.sub_step = 0x2A;
-                g_GamePrevSelection      = g_SndBGMId;
+                g_GamePrevSelection      = g_SaveData.snd_bgm_id;
             }
             break;
         case 42:

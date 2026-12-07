@@ -25,13 +25,13 @@ extern u8 D_801F68B4[];
 #define AREA_ROW_SCALE_OFFSET                    0x34
 
 /* Clear the message request; when the selection is idle, hand the scene to its script with result 0x60. */
-#define AREA167_START_SCRIPT_ON_IDLE() \
-    MESSAGE_REQUEST_CLEAR();           \
-    if (MENU_SELECTION_IDLE()) {       \
-        Game_SetScriptActive();        \
-        g_ScriptVars[3]        = 0x60; \
-        g_SceneEventState.mode = 0x20; \
-        g_SceneEventState.step = 0xA;  \
+#define AREA167_START_SCRIPT_ON_IDLE()      \
+    MESSAGE_REQUEST_CLEAR();                \
+    if (MENU_SELECTION_IDLE()) {            \
+        Game_SetScriptActive();             \
+        g_ScriptVars[3]             = 0x60; \
+        g_SaveData.scene_event.mode = 0x20; \
+        g_SaveData.scene_event.step = 0xA;  \
     }
 
 #endif

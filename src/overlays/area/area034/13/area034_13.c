@@ -1,5 +1,6 @@
 /* area034: one source file; the bytes show no boundary inside this image. */
 #include "area034_13.h"
+#include "menu/save_data.h"
 
 MATCH void func_801F2C04(void) {
     u8* step;
@@ -7,20 +8,20 @@ MATCH void func_801F2C04(void) {
     MESSAGE_REQUEST_CLEAR();
     switch (g_UIMessageChoice) {
         case 0:
-            g_SceneEventState.selection = 5;
+            g_SaveData.scene_event.selection = 5;
             break;
         case 1:
-            g_SceneEventState.selection = 4;
+            g_SaveData.scene_event.selection = 4;
             break;
         default:
             goto resume;
     }
-    step  = &g_SceneEventState.mode;
+    step  = &g_SaveData.scene_event.mode;
     *step = 5;
     SYS_SetFlag(step + 0x63D, 30);
 resume:
     if (g_UIMessageChoice != 2 && g_ScenarioState.scenario_id == 8 && SYS_TestFlag(g_SceneFlags, 3) == 0) {
-        g_SceneEventState.mode = 0;
+        g_SaveData.scene_event.mode = 0;
         Game_SetScriptActive();
         Scene_SetupParty(2);
         g_ScenarioState.step     = 2;
@@ -56,13 +57,13 @@ MATCH static void func_801F2D1C(void) {
 MATCH static s32 Area_PressSwitch(void) {
     s32 bit;
 
-    SYS_SetFlag(g_SceneEventFlags, 109);
+    SYS_SetFlag(g_SaveData.scene_event_flags, 109);
     for (bit = 109; bit < 113; bit++) {
-        if (SYS_TestFlag(g_SceneEventFlags, bit) == 0) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, bit) == 0) {
             return 0;
         }
     }
-    SYS_SetFlag(g_SceneEventFlags, 113);
+    SYS_SetFlag(g_SaveData.scene_event_flags, 113);
     return 0;
 }
 

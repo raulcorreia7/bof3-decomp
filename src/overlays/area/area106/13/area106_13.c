@@ -1,5 +1,6 @@
 /* area106: one source file; the bytes show no boundary inside this image. */
 #include "area106_13.h"
+#include "menu/save_data.h"
 
 static void func_801F2F38(s32 index, s32 height);
 static void func_801F31DC(s32 depth, s32 height);
@@ -35,7 +36,7 @@ MATCH static void Area_TidalCavesInnerRingTurn(void) {
     func_801F2F38(SELF(Actor)->timer >= 12, D_801F3E90[SELF(Actor)->timer] << 4);
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 16U) {
-        if (SYS_TestFlag(g_SceneEventFlags, 79) != 0) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 79) != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
@@ -52,11 +53,11 @@ MATCH static void Area_TidalCavesInnerRingHold(void) {
         SELF(Actor)->timer += 1;
     }
     if (SELF(Actor)->timer == 0x17) {
-        SYS_SetFlag(g_SceneEventFlags, 0x50);
+        SYS_SetFlag(g_SaveData.scene_event_flags, 0x50);
         Area_CellSetPalette(0x13, 0x25);
         SELF(Actor)->timer = 0;
     }
-    if (SYS_TestFlag(g_SceneEventFlags, 0x4F) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x4F) != 0) {
         if (SELF(Actor)->counter < 0x19) {
             func_801F31DC(D_801F3E90[0x2C + SELF(Actor)->counter] << 2, D_801F3E90[0x48 + (SELF(Actor)->counter >> 1)]);
         }
@@ -263,10 +264,10 @@ MATCH static void func_801F38E8(void) {
 
 /* func_801F3940 */
 MATCH static void Area_PlaceByFlags(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, 81)) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 81)) {
         SELF(Actor)->pos.x.fixed = 0x128000;
         SELF(Actor)->pos.y.fixed = 0xB8000;
-        if (SYS_TestFlag(g_SceneEventFlags, 79)) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 79)) {
             COORD_INT(SELF(Actor)->pos.z) = 2128;
             g_ScriptState->cursor += 2;
         } else {
@@ -275,7 +276,7 @@ MATCH static void Area_PlaceByFlags(void) {
         }
         return;
     }
-    if (SYS_TestFlag(g_SceneEventFlags, 79)) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 79)) {
         SELF(Actor)->pos.x.fixed      = 0x128000;
         SELF(Actor)->pos.y.fixed      = 0x238000;
         COORD_INT(SELF(Actor)->pos.z) = 2128;
@@ -292,8 +293,8 @@ MATCH static void Area_PlaceByFlagPair(void) {
     s16 odd;
     s32 row;
 
-    odd = SYS_TestFlag(g_SceneEventFlags, 0x52) != 0;
-    if (SYS_TestFlag(g_SceneEventFlags, 0x53) == 0) {
+    odd = SYS_TestFlag(g_SaveData.scene_event_flags, 0x52) != 0;
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x53) == 0) {
         row = odd;
     } else {
         row = odd | 2;
@@ -301,7 +302,7 @@ MATCH static void Area_PlaceByFlagPair(void) {
 
     SELF(Actor)->pos.x.fixed = TO_COORD(D_801F4850[row].x) | COORD_HALF;
     SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4850[row].y) | COORD_HALF;
-    if (SYS_TestFlag(g_SceneEventFlags, 0x4F) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x4F) != 0) {
         COORD_INT(SELF(Actor)->pos.z) = 2128;
         g_ScriptState->cursor += 8;
     } else {
@@ -313,50 +314,50 @@ MATCH static void Area_PlaceByFlagPair(void) {
 MATCH void func_801F3B4C(void) {
     u8* step;
 
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             Scene_SetupParty(0);
-            step                   = &g_SceneEventState.mode;
-            *step                  = SCENE_EVENT_NONE;
-            g_SceneEventState.step = 0;
+            step                        = &g_SaveData.scene_event.mode;
+            *step                       = SCENE_EVENT_NONE;
+            g_SaveData.scene_event.step = 0;
             SYS_SetFlag(step + 0x63D, 0x51);
             break;
         case 2:
             Scene_SetupParty(1);
-            step                   = &g_SceneEventState.mode;
-            *step                  = SCENE_EVENT_NONE;
-            g_SceneEventState.step = 0;
+            step                        = &g_SaveData.scene_event.mode;
+            *step                       = SCENE_EVENT_NONE;
+            g_SaveData.scene_event.step = 0;
             SYS_ClearFlag(step + 0x63D, 0x51);
             break;
         case 10:
             Scene_SetupParty(2);
-            step                   = &g_SceneEventState.mode;
-            *step                  = SCENE_EVENT_NONE;
-            g_SceneEventState.step = 0;
+            step                        = &g_SaveData.scene_event.mode;
+            *step                       = SCENE_EVENT_NONE;
+            g_SaveData.scene_event.step = 0;
             SYS_SetFlag(step + 0x63D, 0x52);
             SYS_ClearFlag(step + 0x63D, 0x53);
             break;
         case 12:
             Scene_SetupParty(3);
-            step                   = &g_SceneEventState.mode;
-            *step                  = SCENE_EVENT_NONE;
-            g_SceneEventState.step = 0;
+            step                        = &g_SaveData.scene_event.mode;
+            *step                       = SCENE_EVENT_NONE;
+            g_SaveData.scene_event.step = 0;
             SYS_ClearFlag(step + 0x63D, 0x52);
             SYS_SetFlag(step + 0x63D, 0x53);
             break;
         case 14:
             Scene_SetupParty(4);
-            step                   = &g_SceneEventState.mode;
-            *step                  = SCENE_EVENT_NONE;
-            g_SceneEventState.step = 0;
+            step                        = &g_SaveData.scene_event.mode;
+            *step                       = SCENE_EVENT_NONE;
+            g_SaveData.scene_event.step = 0;
             SYS_SetFlag(step + 0x63D, 0x52);
             SYS_SetFlag(step + 0x63D, 0x53);
             break;
         case 16:
             Scene_SetupParty(5);
-            step                   = &g_SceneEventState.mode;
-            *step                  = SCENE_EVENT_NONE;
-            g_SceneEventState.step = 0;
+            step                        = &g_SaveData.scene_event.mode;
+            *step                       = SCENE_EVENT_NONE;
+            g_SaveData.scene_event.step = 0;
             SYS_ClearFlag(step + 0x63D, 0x52);
             SYS_ClearFlag(step + 0x63D, 0x53);
             break;
@@ -371,8 +372,8 @@ MATCH s32 Area_TidalCavesInnerStepHook(s32 entry_x, s32 entry_y) {
         return 0;
     }
 
-    if (SYS_TestFlag(g_SceneEventFlags, 0x4F) != 0) {
-        if (SYS_TestFlag(g_SceneEventFlags, 0x51) == 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x4F) != 0) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x51) == 0) {
             if (entry_y == TO_COORD(36) + COORD_HALF && (FIX_INT(entry_x) - 17) < 3U) {
                 Area_TidalCavesInnerStartEvent(0);
                 return 1;
@@ -384,9 +385,9 @@ MATCH s32 Area_TidalCavesInnerStepHook(s32 entry_x, s32 entry_y) {
         return 0;
     }
 
-    if (SYS_TestFlag(g_SceneEventFlags, 0x52) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x52) != 0) {
         if (entry_y == TO_COORD(37) + COORD_HALF && (FIX_INT(entry_x) - 26) < 2U) {
-            if (SYS_TestFlag(g_SceneEventFlags, 0x53) != 0) {
+            if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x53) != 0) {
                 Area_TidalCavesInnerStartEvent(0x10);
             } else {
                 Area_TidalCavesInnerStartEvent(0xC);
@@ -396,7 +397,7 @@ MATCH s32 Area_TidalCavesInnerStepHook(s32 entry_x, s32 entry_y) {
         return 0;
     }
 
-    if (SYS_TestFlag(g_SceneEventFlags, 0x53) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x53) != 0) {
         if (entry_x == TO_COORD(38) + COORD_HALF && (FIX_INT(entry_y) - 36) < 2U) {
             Area_TidalCavesInnerStartEvent(0xE);
             return 1;

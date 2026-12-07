@@ -61,8 +61,8 @@ MATCH static s32 Area_TestStepTrigger(s32 x, s32 y) {
 /* func_801F2E68 */
 MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
-    g_SceneEventState.mode      = SCENE_EVENT_MASTER;
-    g_SceneEventState.selection = 8;
+    g_SaveData.scene_event.mode      = SCENE_EVENT_MASTER;
+    g_SaveData.scene_event.selection = 8;
     return 0;
 }
 

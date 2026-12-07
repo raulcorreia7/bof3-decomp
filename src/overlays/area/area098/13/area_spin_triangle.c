@@ -94,15 +94,15 @@ MATCH static void Area_DeisInitCells(void) {
 MATCH void Area_ChangeAreaEvent(void) {
     s8* flag;
 
-    flag = &g_SceneEventState.step;
+    flag = &g_SaveData.scene_event.step;
     if (*flag == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         g_SaveData.return_point.x       = g_Game.members[0].pos.x.fixed;
         g_SaveData.return_point.y       = g_Game.members[0].pos.y.fixed;
         g_SaveData.return_point.area_id = g_GameArea.area_id;
         Game_RequestAreaChange(AREA_ID_DEIS_ROOM, TO_COORD(56), TO_COORD(44), FACING_UP);
         Game_ClearScriptActive();
-        g_SceneEventState.mode = SCENE_EVENT_NONE;
-        *flag                  = 0;
+        g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+        *flag                       = 0;
     }
 }
 
@@ -133,8 +133,8 @@ MATCH static s32 func_801F5EBC(void) {
     record         = g_ScriptWorkRecord;
     record->unk_7E = 0;
     AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);
-    step                        = 9;
-    g_SceneEventState.mode      = request;
-    g_SceneEventState.selection = step;
+    step                             = 9;
+    g_SaveData.scene_event.mode      = request;
+    g_SaveData.scene_event.selection = step;
     return 0;
 }

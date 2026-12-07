@@ -1,5 +1,6 @@
 /* scena15: scenario triggers. */
 #include "scena15_00.h"
+#include "menu/save_data.h"
 
 static void func_801FDB84(void);
 static void Scene_ShakeCameraY(s32 shift);
@@ -355,7 +356,7 @@ MATCH void Scene_Mode6Run(void) {
             break;
         case 41:
             SYS_SetFlag(g_SceneFlags, 0x15);
-            SYS_SetFlag(g_SceneEventFlags, 0x58);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x58);
             Game_RequestAreaChange(AREA_ID_MYRIA_STATION_AFTER_SAMPLES, TO_COORD(0x2E), TO_COORD(0x61), FACING_UP_LEFT);
             g_GameEntryMode          = GAME_NONE;
             g_GamePrevSelection      = 0xA1;
@@ -606,7 +607,7 @@ MATCH static s8 Scene_Scenario15TestStepTrigger(s32 x, s32 y) {
             }
         }
         if (g_GameCellType == 2) {
-            if (SYS_TestFlag(g_SceneEventFlags, 0x81) == 0 && FIX_INT(x) >= 45 && (u32)(FIX_INT(y) - 120) < 8) {
+            if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x81) == 0 && FIX_INT(x) >= 45 && (u32)(FIX_INT(y) - 120) < 8) {
                 Game_SetScriptActive();
                 g_ScenarioState.step     = 3;
                 g_ScenarioState.sub_step = 0;

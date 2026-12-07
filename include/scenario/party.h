@@ -68,10 +68,8 @@ ASSERT_SIZE(PartyOrders, 0x08);
 
 /* The field and battle party order rows, indexed by PartyOrder; each row holds character ids or
  * FORMATION_SLOT_EMPTY. Party_CountOrder reads a row as base + order * PARTY_SLOT_COUNT. */
-/* D_80144F50 */
-extern u32 g_Zenny;
 /* D_80144F5A */
-extern u8  g_PartyOrders[PARTY_ORDER_COUNT][PARTY_SLOT_COUNT];
+extern u8 g_PartyOrders[PARTY_ORDER_COUNT][PARTY_SLOT_COUNT];
 /* Stored character id -> character-record slot (Observed: `sel = map[party_order[slot]]`). */
 
 extern FormationLayout g_MenuFormations[FORMATION_COUNT];

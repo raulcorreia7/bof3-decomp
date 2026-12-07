@@ -1,5 +1,6 @@
 /* area102: one source file; the bytes show no boundary inside this image. */
 #include "area102_13.h"
+#include "menu/save_data.h"
 
 static void Area_PillarDraw(s32 steps);
 static void Area_LeaningPillarDraw(s32 steps);
@@ -204,7 +205,7 @@ MATCH static void Area_LeaningPillarHurt(void) {
         SELF_SET(member);
         result = Char_CountEquipped(g_GameState->character_index, EQUIP_GROUP_ACCESSORY, ACCESSORY_BALANCE_RING);
         if (result == 0) {
-            if ((g_Characters[g_GameState->character_index].status & 0x20) == 0) {
+            if ((g_SaveData.characters[g_GameState->character_index].status & 0x20) == 0) {
                 Party_FlashDamage(PARTY_DAMAGE_COLOR_YELLOW);
             }
             Party_FloorDamageApply(5);

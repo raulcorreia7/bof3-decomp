@@ -1,5 +1,6 @@
 /* area166: code that recurs in other area overlays. */
 #include "area166_13.h"
+#include "menu/save_data.h"
 
 #include "overlays/area/shared/Area_FloorQuad.inc.c"
 
@@ -69,7 +70,7 @@ MATCH void func_801F3674(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 3) {
         Scene_StartEvent(SCENE_EVENT_INN, 0x5);
-        g_SceneEventState.selection = 0xFF;
+        g_SaveData.scene_event.selection = 0xFF;
     }
     record          = (u8*)g_ScriptWorkRecord;
     record->args[0] = D_801F3940[g_UIMessageChoice * 2];

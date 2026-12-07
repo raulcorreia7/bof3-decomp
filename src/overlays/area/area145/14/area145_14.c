@@ -374,18 +374,18 @@ MATCH static void Area_SkipIfHasKey(void) {
 
 /* func_801F434C */
 MATCH static void Area_PauseBGM(void) {
-    SND_BGMPause(g_SndBGMId);
+    SND_BGMPause(g_SaveData.snd_bgm_id);
 }
 
 /* func_801F4374 */
 MATCH static void Area_ResumeBGM(void) {
-    SND_BGMResume(g_SndBGMId);
+    SND_BGMResume(g_SaveData.snd_bgm_id);
 }
 
 /* func_801F439C */
 MATCH static void Area_ColonyStartEvent2CSelection15(void) {
     Scene_StartEvent(0x2C, 0);
-    g_SceneEventState.selection = 0xF;
+    g_SaveData.scene_event.selection = 0xF;
 }
 
 /* Area_TestStepTrigger */
@@ -397,7 +397,7 @@ MATCH static s32 Area_TestStepTrigger(s32 entry_x, s32 entry_y) {
         return 1;
     }
     if (g_GameArea.cell_type == 4) {
-        if ((SYS_TestFlag(g_SceneEventFlags, 45) != 0) && (((entry_x >> 0x10) - 9) < 3U)) {
+        if ((SYS_TestFlag(g_SaveData.scene_event_flags, 45) != 0) && (((entry_x >> 0x10) - 9) < 3U)) {
             if ((((entry_y >> 0x10) - 98) < 3U) && ((g_Game.members[0].facing == FACING_UP_LEFT) || ((g_Game.members[0].facing - 6) < 2U))) {
                 *g_ScriptVars = 0;
                 Scene_SetupParty(3U);
@@ -426,8 +426,8 @@ MATCH static u8 Area_TestCellFacing(u8 x, u8 y) {
     }
     if (SYS_TestFlag(D_80144EF0, 9)) {
         Game_SetScriptActive();
-        g_SceneEventState.mode = 0x14;
-        g_SceneEventState.step = D_801F5CC0[i].step;
+        g_SaveData.scene_event.mode = 0x14;
+        g_SaveData.scene_event.step = D_801F5CC0[i].step;
         return 1;
     }
     return 0;
@@ -440,18 +440,18 @@ MATCH void Area_RunOpeningScene(void) {
     u8 slot;
     u8 result;
 
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 2:
         case 4:
         case 6:
-            g_ScriptVars[3]        = g_SceneEventState.step;
-            g_SceneEventState.step = 8;
+            g_ScriptVars[3]             = g_SaveData.scene_event.step;
+            g_SaveData.scene_event.step = 8;
             break;
         case 8:
             if (g_ScriptVars[3] == 0) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
         case 10:
@@ -469,13 +469,13 @@ MATCH void Area_RunOpeningScene(void) {
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x260;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x30;
-            g_SceneEventState.step                                      = 11;
+            g_SaveData.scene_event.step                                 = 11;
             break;
         case 11:
             if (g_ScriptVars[3] != 0x40) {
                 break;
             }
-            g_SceneEventState.step       = 12;
+            g_SaveData.scene_event.step  = 12;
             g_SaveData.scene_event_timer = 0;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             break;
@@ -488,12 +488,12 @@ MATCH void Area_RunOpeningScene(void) {
                     if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x2D) == 0) {
                         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
                         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
-                        g_SceneEventState.step = 0x1E;
+                        g_SaveData.scene_event.step = 0x1E;
                         break;
                     }
                 default:
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
-                    g_SceneEventState.step = 0x14;
+                    g_SaveData.scene_event.step = 0x14;
                     break;
             }
             break;
@@ -511,27 +511,27 @@ MATCH void Area_RunOpeningScene(void) {
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x30;
             g_AreaScrollTargetX                                         = g_Game.members[0].pos.x.fixed;
             g_AreaScrollTargetY                                         = g_Game.members[0].pos.y.fixed;
-            g_SceneEventState.step                                      = 0x15;
+            g_SaveData.scene_event.step                                 = 0x15;
             break;
         case 21:
             if (g_AreaCameraMoving != 0) {
                 break;
             }
-            g_ScriptVars[3]        = 0;
-            g_SceneEventState.step = 0x16;
+            g_ScriptVars[3]             = 0;
+            g_SaveData.scene_event.step = 0x16;
             break;
         case 22:
             SYS_ClearFlag(g_SaveData.scene_event_flags, 0x2C);
             Game_ClearScriptActive();
-            g_SceneEventState.mode = SCENE_EVENT_NONE;
-            g_SceneEventState.step = 0;
+            g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+            g_SaveData.scene_event.step = 0;
             break;
         case 25:
             g_Game.members[0].header.mode  = 2;
             g_Game.members[0].header.step  = 3;
             g_SaveData.scene_event_timer   = 0x17;
             g_Game.members[0].sub.sub_step = 0;
-            g_SceneEventState.step         = 0x1A;
+            g_SaveData.scene_event.step    = 0x1A;
             break;
         case 26:
             if (g_SaveData.scene_event_timer == 0) {
@@ -541,17 +541,17 @@ MATCH void Area_RunOpeningScene(void) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
                     SYS_SetFlag(g_SaveData.scene_event_flags, 0x2E);
                 }
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             } else {
                 g_SaveData.scene_event_timer--;
             }
             break;
         case 30:
             UI_ModeSet(UI_MODE_WHITE_OUT);
-            g_AreaScrollTargetX    = TO_COORD_HALF(48);
-            g_AreaScrollTargetY    = TO_COORD_HALF(99);
-            g_SceneEventState.step = 0x1F;
+            g_AreaScrollTargetX         = TO_COORD_HALF(48);
+            g_AreaScrollTargetY         = TO_COORD_HALF(99);
+            g_SaveData.scene_event.step = 0x1F;
             break;
         case 31:
             if (g_UIWindowEffectBusy != 0) {
@@ -564,18 +564,18 @@ MATCH void Area_RunOpeningScene(void) {
                 g_SpawnedActors[slot].header.flags                = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type = 0x3E;
             }
-            g_SceneEventState.step = 0x20;
+            g_SaveData.scene_event.step = 0x20;
             break;
         case 32:
             if (g_AreaCameraMoving != 0) {
                 break;
             }
             g_SaveData.scene_event_timer = 0x1E;
-            g_SceneEventState.step       = 0x21;
+            g_SaveData.scene_event.step  = 0x21;
             break;
         case 33:
             if (g_SaveData.scene_event_timer == 0) {
-                g_SceneEventState.step = 0x22;
+                g_SaveData.scene_event.step = 0x22;
             } else {
                 g_SaveData.scene_event_timer--;
             }
@@ -583,19 +583,19 @@ MATCH void Area_RunOpeningScene(void) {
         case 34:
             SYS_SetFlag(g_SaveData.scene_event_flags, 0x2D);
             Game_RequestAreaChange(AREA_ID_COLONY_OUTSIDE, TO_COORD(10), TO_COORD(99), AREA_ENTRY_MAP_LOADING | FACING_UP_LEFT);
-            g_SceneEventState.step = 0x23;
+            g_SaveData.scene_event.step = 0x23;
             break;
         case 35:
             if (g_UIWindowEffectBusy != 0) {
                 break;
             }
             g_SaveData.scene_event_timer = 0x5A;
-            g_SceneEventState.step       = 0x24;
+            g_SaveData.scene_event.step  = 0x24;
             break;
         case 36:
             if (g_SaveData.scene_event_timer == 0) {
                 Game_RequestAreaChange(AREA_ID_COLONY_OUTSIDE, TO_COORD(62), TO_COORD(95), FACING_UP);
-                g_SceneEventState.step = 0x16;
+                g_SaveData.scene_event.step = 0x16;
             } else {
                 g_SaveData.scene_event_timer--;
             }

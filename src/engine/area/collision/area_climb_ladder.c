@@ -1,5 +1,6 @@
 /* The climb mount and dismount steps of the ladder climb. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* func_801B32D0 */
 MATCH void Area_ClimbMount(void) {
@@ -114,7 +115,7 @@ MATCH void Area_ClimbDismountExitStep(void) {
 MATCH void Area_PersonalActionUpdate(void) {
     u8 hint;
 
-    hint = g_EmiLoadedCharacterIndex;
+    hint = g_SaveData.emi_loaded_character_index;
     g_PersonalActions[hint & 0x7F]();
     if (g_Game.current->u.field.mode.unsigned_value == 0) {
         Script_Request(SELF(Actor)->direction);

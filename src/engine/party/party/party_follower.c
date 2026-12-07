@@ -1,5 +1,6 @@
 /* The follower run and its helpers. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* func_801BBE48 */
 /* Runs a follower's frame: the per-frame helper, then the mode handler. */
@@ -135,7 +136,7 @@ MATCH void Party_FollowerWalk(void) {
                         temp7->header.step = 0;
                         return;
                     }
-                    if (!(g_Characters[g_Game.current->character_index].status & STATUS_CONFUSED)) {
+                    if (!(g_SaveData.characters[g_Game.current->character_index].status & STATUS_CONFUSED)) {
                         g_Game.current->u.field.step.value = 0;
                     }
                     Area_SetWalkVelocity();

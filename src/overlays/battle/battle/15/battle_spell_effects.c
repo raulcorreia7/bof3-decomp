@@ -1,5 +1,6 @@
 /* The spell effects: the casts, the fixed damage and heal effects. */
 #include "battle_15.h"
+#include "menu/save_data.h"
 
 /* func_8009EA30 */
 MATCH void Battle_CastBlind(void) {
@@ -129,7 +130,7 @@ MATCH void Battle_CastCharge(void) {
     slot       = g_Battle.active_battler;
     *flags     = flag_value | BATTLE_STATE_DAMAGE_APPLIED;
     if (slot < 3u) {
-        action = g_Characters[g_CharSlot[g_Game.members[slot].chr.character_id]].base.power;
+        action = g_SaveData.characters[g_CharSlot[g_Game.members[slot].chr.character_id]].base.power;
     } else {
         enemy_slot = slot - 3;
         action     = g_BattleEnemyBattlers[enemy_slot].base.power;
@@ -266,7 +267,7 @@ MATCH void Battle_CastFlyingKick(void) {
     slot       = g_Battle.active_battler;
     *flags     = flag_value | BATTLE_STATE_DAMAGE_APPLIED;
     if (slot < 3u) {
-        action = g_Characters[g_CharSlot[g_Game.members[slot].chr.character_id]].base.power;
+        action = g_SaveData.characters[g_CharSlot[g_Game.members[slot].chr.character_id]].base.power;
     } else {
         enemy_slot = slot - 3;
         action     = g_BattleEnemyBattlers[enemy_slot].base.power;
@@ -475,7 +476,7 @@ MATCH void Battle_CastBonebreak(void) {
     } while (0);
     result                            = Battle_CalcDamage(battler_index, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON);
     g_Battle.target_record->hp_change = (result * 2);
-    g_GameBonebreakTimer.hours        = 5;
+    g_SaveData.bonebreak_timer.hours  = 5;
 }
 
 /* func_8009F758 */
@@ -615,7 +616,7 @@ MATCH void Battle_CastWeretiger(void) {
     Battle_MarkDamageApplied();
     battler = g_Battle.target;
     if (battler < 3) {
-        dest = (u8*)&g_Characters[g_Game.members[battler].character_index];
+        dest = (u8*)&g_SaveData.characters[g_Game.members[battler].character_index];
         Char_RebuildStats((Character*)dest);
         index = 0;
         if (g_Battle.party_count != 0) {
@@ -626,7 +627,7 @@ MATCH void Battle_CastWeretiger(void) {
                 s32 offset;
 
                 offset     = index * BATTLE_PARTY_STRIDE;
-                chr        = &g_Characters[g_Game.members[index].character_index];
+                chr        = &g_SaveData.characters[g_Game.members[index].character_index];
                 dest       = (u8*)(offset + (u32)rows);
                 dest[0x0E] = chr->equip.weapon;
                 dest[0x0F] = chr->equip.shield;

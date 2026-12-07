@@ -422,7 +422,7 @@ MATCH static void Area_DesertMapSkyDraw(void) {
         Area_DesertMapSkyDrawGlow(shade, ((((g_AreaCameraAngle.vz + ANGLE_180) & ANGLE_MASK) - ANGLE_90) * 5 >> 4) - 0x28);
     }
 
-    if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 4) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 4) != 0) {
         dx    = *tx - 0x1780;
         dy    = *ty;
         shade = 0x100 - (abs(dx) + abs(dy - 0xE00)) / 4;
@@ -619,7 +619,7 @@ MATCH static void Area_DesertMapSkyDrawTwinkle(TILE_1* source) {
 
 /* func_801F4C38 */
 MATCH static void Area_DesertMapInit(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, 130)) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 130)) {
         g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     }
 }
@@ -647,13 +647,13 @@ MATCH void func_801F4D14(void) {
         Game_ClearScriptActive();
         flags  = &g_ScenarioState.flags_01;
         *flags = *flags & 0xFE;
-        if (g_SceneEventState.step != 0) {
+        if (g_SaveData.scene_event.step != 0) {
             Game_RequestAreaChange(AREA_ID_OASIS, TO_COORD(24), TO_COORD(48), FACING_UP);
         } else {
             Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, TO_COORD(26) + COORD_HALF, TO_COORD(28), FACING_UP);
         }
-        g_SceneEventState.mode = SCENE_EVENT_NONE;
-        g_SceneEventState.step = 0;
+        g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+        g_SaveData.scene_event.step = 0;
     }
 }
 
@@ -712,7 +712,7 @@ MATCH void Area_DesertMapLeaderStart(void) {
     }
     D_80145FB8 = value;
 
-    flags = g_SceneEventFlags;
+    flags = g_SaveData.scene_event_flags;
     SYS_ClearFlag(flags, 0x75);
     SYS_ClearFlag(flags, 0x76);
     SYS_ClearFlag(flags, 0x8B);
@@ -734,7 +734,7 @@ MATCH void Area_DesertMapLeaderProject(void) {
     g_ScratchPadVectors[0].vz = -COORD_INT(SELF(Actor)->pos.z) / 2;
     RotTransPers(&g_ScratchPadVectors[0], (long*)D_1F800034, &depth, &flag);
 
-    flags                 = g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH];
+    flags                 = g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH];
     SELF(Actor)->screen_y = D_1F800034[1];
     SELF(Actor)->vel.z    = 0;
     if (SYS_TestFlag(flags, 9) != 0 && SYS_TestFlag(flags, 10) == 0) {
@@ -794,7 +794,7 @@ MATCH void Area_DesertMapLeaderControl(void) {
                 *state = GAME_REQUEST_MESSAGE;
                 Area_DesertMapLeaderHalt();
                 return;
-            } else if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 4) && (u32)((x >> 24) - 0x15) < 5 && (y >> 24) < 0xF) {
+            } else if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 4) && (u32)((x >> 24) - 0x15) < 5 && (y >> 24) < 0xF) {
                 MESSAGE_START_WAIT(MSG_AREA189_ASK_RETURN_OASIS);
                 Area_DesertMapLeaderHalt();
                 return;
@@ -914,7 +914,7 @@ MATCH static void Area_DesertMapStepArrive(void) {
         }
     }
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-        if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 4) == 0 && (u32)((COORD_INT(SELF(Actor)->pos.x) >> 8) - 0x16) < 2 && (COORD_INT(SELF(Actor)->pos.y) >> 8) < 0x11) {
+        if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 4) == 0 && (u32)((COORD_INT(SELF(Actor)->pos.x) >> 8) - 0x16) < 2 && (COORD_INT(SELF(Actor)->pos.y) >> 8) < 0x11) {
             func_801F8850();
         } else if (Area_TestStepHooks(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) == 0) {
             if ((COORD_INT(SELF(Actor)->pos.x) >> 8) < 10) {
@@ -935,22 +935,22 @@ MATCH static void Area_DesertMapStepArrive(void) {
             if ((g_Game.flags & 0x20) == 0 && (u16)g_EncounterSteps >= D_80145FB8) {
                 g_EncounterSteps = 0;
                 if ((COORD_INT(SELF(Actor)->pos.x) >> 8) == 0x0B && (COORD_INT(SELF(Actor)->pos.y) >> 8) == 0x0F) {
-                    SYS_SetFlag(g_SceneEventFlags, 0x75);
+                    SYS_SetFlag(g_SaveData.scene_event_flags, 0x75);
                 }
                 if ((COORD_INT(SELF(Actor)->pos.x) >> 8) == 0x15 && (COORD_INT(SELF(Actor)->pos.y) >> 8) == 0x11) {
-                    SYS_SetFlag(g_SceneEventFlags, 0x76);
+                    SYS_SetFlag(g_SaveData.scene_event_flags, 0x76);
                 }
                 if ((COORD_INT(SELF(Actor)->pos.x) >> 8) == 0x0C && (COORD_INT(SELF(Actor)->pos.y) >> 8) == 0x14) {
-                    SYS_SetFlag(g_SceneEventFlags, 0x8B);
+                    SYS_SetFlag(g_SaveData.scene_event_flags, 0x8B);
                 }
                 if ((COORD_INT(SELF(Actor)->pos.x) >> 8) == 0x10 && (COORD_INT(SELF(Actor)->pos.y) >> 8) == 0x11) {
-                    SYS_SetFlag(g_SceneEventFlags, 0x8C);
+                    SYS_SetFlag(g_SaveData.scene_event_flags, 0x8C);
                 }
                 if ((COORD_INT(SELF(Actor)->pos.x) >> 8) == 0x1D && (COORD_INT(SELF(Actor)->pos.y) >> 8) == 0x17) {
-                    SYS_SetFlag(g_SceneEventFlags, 0x8D);
+                    SYS_SetFlag(g_SaveData.scene_event_flags, 0x8D);
                 }
                 if ((COORD_INT(SELF(Actor)->pos.x) >> 8) == 0x14 && (COORD_INT(SELF(Actor)->pos.y) >> 8) == 0x14) {
-                    SYS_SetFlag(g_SceneEventFlags, 0x8E);
+                    SYS_SetFlag(g_SaveData.scene_event_flags, 0x8E);
                 }
                 g_GameEntryAreaId              = AREA_ID_DESERT_BATTLEFIELD;
                 g_GameEntryPosX                = TO_COORD(25);
@@ -1046,7 +1046,7 @@ MATCH static void Char_AddFatigue(void) {
     u8         fatigue;
 
     i   = 0;
-    chr = g_Characters;
+    chr = g_SaveData.characters;
 loop:
     fatigue = chr->fatigue;
     if (fatigue < CHARACTER_FATIGUE_MAX) {
@@ -1066,13 +1066,13 @@ MATCH static void func_801F6088(void) {
     u16 loss;
 
     for (i = 0; i < 7; i++) {
-        amount = (g_Characters[i].base.max_hp + 25) / 50;
-        loss   = g_Characters[i].hp;
+        amount = (g_SaveData.characters[i].base.max_hp + 25) / 50;
+        loss   = g_SaveData.characters[i].hp;
         if (amount < loss) {
             loss = amount;
         } else {
             loss--;
         }
-        g_Characters[i].hp -= loss;
+        g_SaveData.characters[i].hp -= loss;
     }
 }

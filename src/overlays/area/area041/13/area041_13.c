@@ -1,4 +1,5 @@
 #include "area041_13.h"
+#include "menu/save_data.h"
 
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(41);
@@ -21,7 +22,7 @@ MATCH void Area_SlideStart(void) {
 
     SELF(Actor)->param.value = COORD_INT(SELF(Actor)->pos.x);
     index                    = SELF(Actor)->param.value;
-    if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[index]], D_801F42D0[index])) {
+    if (SYS_TestFlag(g_SaveData.scene_flag_rows[D_801F42CC[index]], D_801F42D0[index])) {
         SELF(Actor)->header.step = 3;
         SELF(Actor)->pos.y.fixed = D_801F42C8[SELF(Actor)->param.value] + 2;
     } else {
@@ -40,7 +41,7 @@ MATCH void Area_SlideStart(void) {
 /* Area_SlideWait */
 /* func_801F2DA8 */
 MATCH void Area_SlideWait(void) {
-    if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[SELF(Actor)->param.value]], D_801F42D0[SELF(Actor)->param.value])) {
+    if (SYS_TestFlag(g_SaveData.scene_flag_rows[D_801F42CC[SELF(Actor)->param.value]], D_801F42D0[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;
     }
@@ -509,8 +510,8 @@ MATCH static void Area_StartScrollRoute(void) {
 /* func_801F4250 */
 MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
-    g_SceneEventState.mode      = 4;
-    g_SceneEventState.selection = 10;
+    g_SaveData.scene_event.mode      = 4;
+    g_SaveData.scene_event.selection = 10;
     return 0;
 }
 
@@ -518,6 +519,6 @@ MATCH static s32 Area_StartMasterEvent(void) {
 /* Area_SetTriggerFlag */
 /* func_801F4288 */
 MATCH static void Area_SetTriggerFlag(u8* actor) {
-    SYS_SetFlag(g_SceneEventFlags, D_801F5651[actor[0x7A]]);
+    SYS_SetFlag(g_SaveData.scene_event_flags, D_801F5651[actor[0x7A]]);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
 }

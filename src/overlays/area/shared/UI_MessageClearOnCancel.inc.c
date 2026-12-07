@@ -6,7 +6,7 @@
    func_801F2C0C (area131), func_801F2C5C (area187), func_801F3764 (area088) */
 MATCH void UI_MessageClearOnCancel(void) {
     if (MENU_SELECTION_IDLE()) {
-        g_SceneEventState.step = 2;
+        g_SaveData.scene_event.step = 2;
     }
     MESSAGE_REQUEST_CLEAR();
 }

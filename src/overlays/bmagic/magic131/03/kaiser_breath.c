@@ -1,5 +1,6 @@
 /* magic131: one source file; the bytes show no boundary inside this image. */
 #include "magic131_03.h"
+#include "menu/save_data.h"
 
 static const Callback s_BMagicKaiserBreathModeHandlers[];
 static Callback       s_BMagicKaiserBreathDragonStepHandlers[];
@@ -156,16 +157,16 @@ MATCH static void BMagic_KaiserBreathLoadCharacter(void) {
         }
     }
     if (found) {
-        if (g_EmiLoadedCharacterIndex == 7) {
+        if (g_SaveData.emi_loaded_character_index == 7) {
             EMI_ArchiveLoad((g_Battle.scroll_dir & 0x2) ? EMI_SLOT_BRTU247 : EMI_SLOT_BRTD247);
         }
-        if (g_EmiLoadedCharacterIndex == 0xD) {
+        if (g_SaveData.emi_loaded_character_index == 0xD) {
             EMI_ArchiveLoad((g_Battle.scroll_dir & 0x2) ? EMI_SLOT_BRTU457 : EMI_SLOT_BRTD457);
         }
-        if (g_EmiLoadedCharacterIndex == 0xE) {
+        if (g_SaveData.emi_loaded_character_index == 0xE) {
             EMI_ArchiveLoad((g_Battle.scroll_dir & 0x2) ? EMI_SLOT_BRTU467 : EMI_SLOT_BRTD467);
         }
-        if (g_EmiLoadedCharacterIndex == 0xF) {
+        if (g_SaveData.emi_loaded_character_index == 0xF) {
             if (g_Battle.scroll_dir & 0x2) {
                 EMI_ArchiveLoad(EMI_SLOT_BRTU478);
             } else {
@@ -174,9 +175,9 @@ MATCH static void BMagic_KaiserBreathLoadCharacter(void) {
         }
     } else {
         if (g_Battle.scroll_dir & 0x2) {
-            EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_BPLU);
+            EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_BPLU);
         } else {
-            EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_BPLD);
+            EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_BPLD);
         }
     }
     SELF(PartyMember)->header.mode += 1;
@@ -188,9 +189,9 @@ MATCH static void BMagic_KaiserBreathLoadCharacterForm(void) {
         return;
     }
     if (g_Battle.scroll_dir & 0x2) {
-        EMI_ArchiveLoad(g_BattleDragonArchives[g_Battle.dragon_form][1][g_EmiLoadedCharacterIndex]);
+        EMI_ArchiveLoad(g_BattleDragonArchives[g_Battle.dragon_form][1][g_SaveData.emi_loaded_character_index]);
     } else {
-        EMI_ArchiveLoad(g_BattleDragonArchives[g_Battle.dragon_form][0][g_EmiLoadedCharacterIndex]);
+        EMI_ArchiveLoad(g_BattleDragonArchives[g_Battle.dragon_form][0][g_SaveData.emi_loaded_character_index]);
     }
     SELF(PartyMember)->header.mode += 1;
 }

@@ -20,17 +20,17 @@ MATCH void func_801F2C38(void) {
 MATCH void Area_AnswerPickStep(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
-        g_SceneEventState.step = 0xE;
+        g_SaveData.scene_event.step = 0xE;
     } else {
-        g_SceneEventState.step = 0xC;
+        g_SaveData.scene_event.step = 0xC;
     }
 }
 
 MATCH void func_801F2D0C(void) {
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 10:
             MESSAGE_START_WAIT(MSG_AREA150_ASK_WAIT_FOR_NIGHT);
-            g_SceneEventState.step = 11;
+            g_SaveData.scene_event.step = 11;
             break;
         case 12:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -42,8 +42,8 @@ MATCH void func_801F2D0C(void) {
                 g_SaveData.desert.days         = 0;
                 D_80146880                     = 0;
                 D_80146881                     = 0;
-                g_SceneEventState.mode         = 0;
-                g_SceneEventState.step         = 0;
+                g_SaveData.scene_event.mode    = 0;
+                g_SaveData.scene_event.step    = 0;
                 g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
                 g_ScenarioState.flags_01 |= 1;
             }
@@ -51,8 +51,8 @@ MATCH void func_801F2D0C(void) {
         case 14:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = 0;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = 0;
+                g_SaveData.scene_event.step = 0;
             }
             break;
         case 20:
@@ -62,15 +62,15 @@ MATCH void func_801F2D0C(void) {
                 } else {
                     UI_MessageStartArea(MSG_AREA150_032);
                 }
-                g_GameStateIndex       = GAME_REQUEST_MESSAGE;
-                g_SceneEventState.step = 21;
+                g_GameStateIndex            = GAME_REQUEST_MESSAGE;
+                g_SaveData.scene_event.step = 21;
             }
             break;
         case 21:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Char_RebuildPartyStats();
                 SND_XAStartStream(0, 1);
-                g_SceneEventState.step = 22;
+                g_SaveData.scene_event.step = 22;
             }
             break;
         case 22:
@@ -81,8 +81,8 @@ MATCH void func_801F2D0C(void) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 SYS_ClearFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 3);
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 0x8A);
-                g_SceneEventState.mode = 0;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = 0;
+                g_SaveData.scene_event.step = 0;
             }
             break;
     }

@@ -1,5 +1,6 @@
 /* scena14: scene modes. */
 #include "scena14_00.h"
+#include "menu/save_data.h"
 
 MATCH static void func_801F6FE0(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
@@ -243,7 +244,7 @@ MATCH static void func_801F7BA0(void) {
                 g_SaveData.return_point.facing = FACING_UP_RIGHT;
                 g_SaveData.desert.clock        = 0;
                 g_ScenarioState.sub_step       = 2;
-                g_GamePrevSelection            = g_SndBGMId;
+                g_GamePrevSelection            = g_SaveData.snd_bgm_id;
                 *flags |= 1;
             }
             break;
@@ -297,7 +298,7 @@ MATCH static void func_801F7BA0(void) {
         case 25:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 if (g_ScenarioState.sub_step == 20) {
-                    SYS_ClearFlag(g_SceneEventFlags, 0x77);
+                    SYS_ClearFlag(g_SaveData.scene_event_flags, 0x77);
                     g_SaveData.return_point.pending = 0;
                     Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, TO_COORD_HALF(26), TO_COORD(28), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                 } else {
@@ -306,7 +307,7 @@ MATCH static void func_801F7BA0(void) {
                     Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, TO_COORD_HALF(26), TO_COORD(28), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                     g_GameEntryMode = GAME_NONE;
                 }
-                SYS_SetFlag(g_SceneEventFlags, 0x8A);
+                SYS_SetFlag(g_SaveData.scene_event_flags, 0x8A);
                 g_GameRequestType        = GAME_NONE;
                 g_GamePrevSelection      = GAME_NONE;
                 g_ScenarioState.step     = 0;
@@ -481,9 +482,9 @@ MATCH static void func_801F7FB8(void) {
                 break;
             }
             /* FAKE: retail reads the const g_CharSlot row through a pointer. */
-            char_slots                        = (u8*)&g_CharSlot[CHAR_ID_NINA_ADULT];
-            g_Characters[*char_slots].fatigue = 9;
-            g_Characters[*char_slots].hp      = 1;
+            char_slots                                 = (u8*)&g_CharSlot[CHAR_ID_NINA_ADULT];
+            g_SaveData.characters[*char_slots].fatigue = 9;
+            g_SaveData.characters[*char_slots].hp      = 1;
             Game_ClearScriptActive();
             SYS_SetFlag(g_SceneFlags, 6);
             g_ScenarioState.step     = 0;

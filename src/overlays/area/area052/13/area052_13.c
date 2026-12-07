@@ -363,7 +363,7 @@ MATCH static bool Area_IsPartyInRect(void) {
     u8  i;
     s32 rect_index;
 
-    rect_index = g_SceneEventState.step != 0;
+    rect_index = g_SaveData.scene_event.step != 0;
     for (i = 0; i < g_Game.party_size; i++) {
         if ((u16)(COORD_INT(g_Game.members[i].pos.x) - D_801F510C[rect_index].x) < D_801F510C[rect_index].w) {
             if ((u16)(COORD_INT(g_Game.members[i].pos.y) - D_801F510C[rect_index].y) < D_801F510C[rect_index].h) {
@@ -388,11 +388,11 @@ MATCH u8 func_801F3E14(u8 x, u8 y) {
         return 0;
     }
     Game_SetScriptActive();
-    mode                   = &g_SceneEventState.mode;
-    *mode                  = 15;
-    g_SceneEventState.step = D_801F5114[i].step;
+    mode                        = &g_SaveData.scene_event.mode;
+    *mode                       = 15;
+    g_SaveData.scene_event.step = D_801F5114[i].step;
     if (Area_IsPartyInRect() & BYTE_MASK) {
-        g_SceneEventState.step = 10;
+        g_SaveData.scene_event.step = 10;
     } else {
         SYS_ToggleFlag(mode + 0x63D, D_801F5114[i].flag);
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
@@ -403,18 +403,18 @@ MATCH u8 func_801F3E14(u8 x, u8 y) {
 #include "menu/save_data.h"
 
 MATCH void func_801F3F34(void) {
-    switch (g_SceneEventState.step) {
+    switch (g_SaveData.scene_event.step) {
         case 0:
             g_ScriptVars[3]              = 1;
             g_SaveData.scene_event_timer = 16;
-            g_SceneEventState.step       = 1;
+            g_SaveData.scene_event.step  = 1;
             D_801F5071                   = 0;
             break;
 
         case 1:
             if (--g_SaveData.scene_event_timer < 4) {
-                g_ScriptVars[3]        = 0;
-                g_SceneEventState.step = 2;
+                g_ScriptVars[3]             = 0;
+                g_SaveData.scene_event.step = 2;
             }
             break;
 
@@ -423,21 +423,21 @@ MATCH void func_801F3F34(void) {
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 0x24);
                 D_801F5071 = -1;
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
 
         case 10:
             MESSAGE_START_WAIT(MSG_AREA052_CONVEYOR_WARNING);
-            g_SceneEventState.step = 11;
+            g_SaveData.scene_event.step = 11;
             break;
 
         case 11:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
 
@@ -445,13 +445,13 @@ MATCH void func_801F3F34(void) {
             g_ScriptVars[3]              = 10;
             g_SaveData.scene_event_timer = 16;
             D_801F5071                   = 0;
-            g_SceneEventState.step       = 21;
+            g_SaveData.scene_event.step  = 21;
             break;
 
         case 21:
             if (--g_SaveData.scene_event_timer < 4) {
-                g_ScriptVars[3]        = 0;
-                g_SceneEventState.step = 22;
+                g_ScriptVars[3]             = 0;
+                g_SaveData.scene_event.step = 22;
             }
             break;
 
@@ -460,8 +460,8 @@ MATCH void func_801F3F34(void) {
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 0x26);
                 D_801F5071 = -1;
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
 
@@ -469,13 +469,13 @@ MATCH void func_801F3F34(void) {
             g_ScriptVars[3]              = 20;
             g_SaveData.scene_event_timer = 16;
             D_801F5071                   = 0;
-            g_SceneEventState.step       = 41;
+            g_SaveData.scene_event.step  = 41;
             break;
 
         case 41:
             if (--g_SaveData.scene_event_timer < 4) {
-                g_ScriptVars[3]        = 0;
-                g_SceneEventState.step = 42;
+                g_ScriptVars[3]             = 0;
+                g_SaveData.scene_event.step = 42;
             }
             break;
 
@@ -484,20 +484,20 @@ MATCH void func_801F3F34(void) {
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 0x25);
                 D_801F5071 = -1;
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                g_SaveData.scene_event.step = 0;
             }
             break;
 
         case 45:
-            g_ScriptVars[3]        = 0;
-            g_SceneEventState.step = 46;
+            g_ScriptVars[3]             = 0;
+            g_SaveData.scene_event.step = 46;
             break;
 
         case 46:
             if (g_ScriptVars[3] == 30) {
                 func_801F3D24();
-                g_SceneEventState.step = 47;
+                g_SaveData.scene_event.step = 47;
             }
             break;
 
@@ -512,7 +512,7 @@ MATCH void func_801F3F34(void) {
                 Area_HeightSet(135, 18, 0);
                 Area_CellSetCode(135, 18, 16);
                 g_SaveData.scene_event_timer = 10;
-                g_SceneEventState.step       = 41;
+                g_SaveData.scene_event.step  = 41;
             }
             break;
     }
@@ -520,7 +520,7 @@ MATCH void func_801F3F34(void) {
 
 /* func_801F4268 */
 MATCH static void Area_ClearSceneFlag37(void) {
-    SYS_ClearFlag(g_SceneEventFlags, 37U);
+    SYS_ClearFlag(g_SaveData.scene_event_flags, 37U);
 }
 
 MATCH static void func_801F4290(void) {

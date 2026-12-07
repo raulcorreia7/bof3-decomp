@@ -1,5 +1,6 @@
 /* The level-up panel and the result window of the victory screen. */
 #include "batl_end_00.h"
+#include "menu/save_data.h"
 
 static void Battle_DrawLevelUpRows(void);
 static void Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height);
@@ -28,8 +29,8 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
     delta = 0;
     work  = 0;
     i     = 1;
-    level = g_Characters[(u8)id].level;
-    exp   = g_Characters[(u8)id].exp;
+    level = g_SaveData.characters[(u8)id].level;
+    exp   = g_SaveData.characters[(u8)id].exp;
     while ((u8)i < LEVEL_GROWTH_LEVEL_COUNT) {
         work += g_LevelGrowth[(u8)id][(u8)i].exp;
         if (exp < work) {
@@ -47,7 +48,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return (u8)new_level - level;
         case 1:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + g_LevelGrowth[(u8)id][(u8)i].hp + g_Characters[(u8)id].level_up_modifiers[0];
+                delta = delta + g_LevelGrowth[(u8)id][(u8)i].hp + g_SaveData.characters[(u8)id].level_up_modifiers[0];
             }
             if (delta < 0) {
                 return 0;
@@ -55,7 +56,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 2:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + g_LevelGrowth[(u8)id][(u8)i].ap + g_Characters[(u8)id].level_up_modifiers[1];
+                delta = delta + g_LevelGrowth[(u8)id][(u8)i].ap + g_SaveData.characters[(u8)id].level_up_modifiers[1];
             }
             if (delta < 0) {
                 return 0;
@@ -63,7 +64,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 3:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].power_defense >> 4) + g_Characters[(u8)id].level_up_modifiers[2];
+                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].power_defense >> 4) + g_SaveData.characters[(u8)id].level_up_modifiers[2];
             }
             if (delta < 0) {
                 return 0;
@@ -71,7 +72,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 4:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].power_defense & 0xF) + g_Characters[(u8)id].level_up_modifiers[3];
+                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].power_defense & 0xF) + g_SaveData.characters[(u8)id].level_up_modifiers[3];
             }
             if (delta < 0) {
                 return 0;
@@ -79,7 +80,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 5:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].agility_intelligence >> 4) + g_Characters[(u8)id].level_up_modifiers[4];
+                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].agility_intelligence >> 4) + g_SaveData.characters[(u8)id].level_up_modifiers[4];
             }
             if (delta < 0) {
                 return 0;
@@ -87,7 +88,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 6:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].agility_intelligence & 0xF) + g_Characters[(u8)id].level_up_modifiers[5];
+                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].agility_intelligence & 0xF) + g_SaveData.characters[(u8)id].level_up_modifiers[5];
             }
             if (delta < 0) {
                 return 0;
@@ -293,7 +294,7 @@ MATCH static void func_801F09D4(void) {
 /* func_801F09F4 */
 MATCH static void Battle_DrawVictoryZenny(void) {
     func_801D8270(0x6E, 0x28);
-    TEXT_Format(D_80149118, D_801EEC4C, g_Zenny);
+    TEXT_Format(D_80149118, D_801EEC4C, g_SaveData.zenny);
     UI_TextDrawASCII(126, 42, UI_TEXT_NORMAL, D_80149118);
     UI_TextDraw(182, 42, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_BattleZennyUnitText);
 }
@@ -328,12 +329,12 @@ MATCH static u32 Char_GetExpToNextLevel(s32 slot) {
     total = 0;
     index = Battle_GetCharacterSlot(g_Game.members[slot & BYTE_MASK].chr.character_id);
     i     = 0;
-    while (i <= g_Characters[index].level) {
+    while (i <= g_SaveData.characters[index].level) {
         total += g_LevelGrowth[index][i].exp;
         i++;
     }
-    if (total < g_Characters[index].exp) {
+    if (total < g_SaveData.characters[index].exp) {
         return 0;
     }
-    return total - g_Characters[index].exp;
+    return total - g_SaveData.characters[index].exp;
 }

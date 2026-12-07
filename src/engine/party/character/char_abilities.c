@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 /* Resolves one field record (0x80144968, stride 0xA4) or its battle copy (0x80145F04, stride 0x140) and returns the panel selected by the low two bits of its ability record. */
 /* func_80166B94 */
@@ -8,7 +9,7 @@ MATCH u8* Char_GetAbilities(u8 character_index, u8 ability_id, u8 mode) {
 
     i = character_index & BYTE_MASK;
     if ((mode & BYTE_MASK) == 0) {
-        record = &g_Characters[i];
+        record = &g_SaveData.characters[i];
     } else {
         record = &g_Game.members[i].chr;
     }

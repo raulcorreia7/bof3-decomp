@@ -1,5 +1,6 @@
 /* The stat, party, experience and portrait windows the master menu shares with the other menu overlays. */
 #include "sisyou_00.h"
+#include "menu/save_data.h"
 
 void        Menu_DrawPortrait(u16 x, u16 y, u8 sprite_id, u8 shade);
 static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
@@ -213,7 +214,7 @@ MATCH void Menu_DrawPortrait(u16 x, u16 y, u8 sprite_id, u8 shade) {
     s32                 tpage;
     u16                 clut;
 
-    if ((sprite_id & BYTE_MASK) == 4 && (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) != 5 && (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) != 0xC) {
+    if ((sprite_id & BYTE_MASK) == 4 && (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) != 5 && (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) != 0xC) {
         sprite_id = 0xB;
     }
     entry = &g_MenuPortraitAtlas[sprite_id & BYTE_MASK];

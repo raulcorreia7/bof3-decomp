@@ -1,5 +1,6 @@
 /* The cell walk and fall start, the floor damage and the confusion tick. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* func_801C2AAC */
 /* Starts the cell walk step when the actor stands on a cell of code 0xD0. */
@@ -77,16 +78,16 @@ MATCH void Party_FloorDamageApply(u8 damage_index) {
         g_Game.current->u.field.countdown = 0x28;
     }
     record_index1 = g_GameState->character_index;
-    if ((u32)(g_Characters[record_index1].stats.max_hp >> 2) >= g_Characters[record_index1].hp) {
-        g_Characters[record_index1].status |= STATUS_LOW_HP;
+    if ((u32)(g_SaveData.characters[record_index1].stats.max_hp >> 2) >= g_SaveData.characters[record_index1].hp) {
+        g_SaveData.characters[record_index1].status |= STATUS_LOW_HP;
         g_GameState->chr.status |= STATUS_LOW_HP;
     }
     status        = damage->status;
     record_index2 = g_GameState->character_index;
-    g_Characters[record_index2].status |= status;
+    g_SaveData.characters[record_index2].status |= status;
     if ((u8)Char_CountEquipped(g_GameState->character_index, EQUIP_GROUP_ACCESSORY, ACCESSORY_BALANCE_RING) != 0) {
         record_index3 = g_GameState->character_index;
-        g_Characters[record_index3].status &= ~STATUS_CONFUSED;
+        g_SaveData.characters[record_index3].status &= ~STATUS_CONFUSED;
         g_GameState->u.field.countdown = 0;
     }
 }
@@ -165,11 +166,11 @@ MATCH void Party_SetFieldFlagsByStatus(void) {
     u8 index;
 
     index = g_Game.current->character_index;
-    if (g_Characters[index].status & STATUS_POISONED) {
+    if (g_SaveData.characters[index].status & STATUS_POISONED) {
         g_Game.current->u.field.flags = 0x0A;
     }
     index = g_Game.current->character_index;
-    if (g_Characters[index].status & STATUS_CONFUSED) {
+    if (g_SaveData.characters[index].status & STATUS_CONFUSED) {
         g_Game.current->u.field.countdown = 0x28;
     }
 }
@@ -196,15 +197,15 @@ MATCH void func_801C329C(void) {
         index = 0;
         if ((s16)total > 0) {
             do {
-                sel = g_CharSlot[g_PartyFieldOrder[index]];
-                if (g_Characters[sel].status & STATUS_POISONED) {
+                sel = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][index]];
+                if (g_SaveData.characters[sel].status & STATUS_POISONED) {
                     found = 1;
                 }
                 index++;
             } while (index < (s16)total);
         }
     } else {
-        if (g_Characters[g_Game.current->character_index].status & STATUS_POISONED) {
+        if (g_SaveData.characters[g_Game.current->character_index].status & STATUS_POISONED) {
             found = 1;
         }
     }
@@ -218,9 +219,9 @@ MATCH void func_801C329C(void) {
                 index = 0;
                 if ((s16)total > 0) {
                     do {
-                        id  = g_PartyFieldOrder[index];
+                        id  = g_SaveData.party.order[PARTY_ORDER_FIELD][index];
                         sel = g_CharSlot[id];
-                        if ((g_Characters[sel].status & STATUS_POISONED) && ((Char_HPLose(1, id) & HALF_MASK) != 0)) {
+                        if ((g_SaveData.characters[sel].status & STATUS_POISONED) && ((Char_HPLose(1, id) & HALF_MASK) != 0)) {
                             found = 1;
                         }
                         index++;
@@ -258,11 +259,11 @@ MATCH void Party_TickConfusion(void) {
     u8 index;
 
     index = g_Game.current->character_index;
-    if (g_Characters[index].status & STATUS_CONFUSED) {
+    if (g_SaveData.characters[index].status & STATUS_CONFUSED) {
         g_Game.current->u.field.countdown--;
         if (g_Game.current->u.field.countdown == 0) {
             index = g_Game.current->character_index;
-            g_Characters[index].status &= ~STATUS_CONFUSED;
+            g_SaveData.characters[index].status &= ~STATUS_CONFUSED;
         }
     }
 }

@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 static void SND_SeqInstallFuncs(void);
 
@@ -833,7 +834,7 @@ MATCH void SND_BGMStart(u8 bgm_id, u8 cue_level, u8 cue_shape) {
                 SYS_ThreadWait(1);
             }
         }
-        if (g_SndBGMId != bgm_id) {
+        if (g_SaveData.snd_bgm_id != bgm_id) {
             SND_BGMPlay(bgm_id, cue_level, cue_shape);
         }
     }
@@ -846,7 +847,7 @@ MATCH bool SND_BGMRequest(s32 bgm_id) {
     u16 track_id;
 
     /* Byte-offset form: a plain array index spills the address pseudo and leaves an unused 8-byte frame slot that retail does not have. */
-    current  = g_SndBGMId;
+    current  = g_SaveData.snd_bgm_id;
     track_id = *(u16*)((u8*)g_BGMTracks + ((bgm_id & BYTE_MASK) << 2));
     if ((track_id != *(u16*)((u8*)g_BGMTracks + (current << 2))) || (current == GAME_NONE)) {
         EMI_ArchiveLoad(track_id);
@@ -864,8 +865,8 @@ MATCH void SND_BGMPlay(s32 selection_id, s32 cue_level, s32 cue_shape) {
         index = (selection_id & BYTE_MASK) * 4;
         SND_SeqPlay(g_SelectionSepSlots[index], ((u8*)g_SelectionSequences)[index], 0, 0);
         SND_SeqFadeIn(g_SelectionSepSlots[index], ((u8*)g_SelectionSequences)[index], (u8)cue_level, (u8)cue_shape);
-        D_80143F20 = cue_level & BYTE_MASK;
-        g_SndBGMId = selection_id;
+        D_80143F20            = cue_level & BYTE_MASK;
+        g_SaveData.snd_bgm_id = selection_id;
     }
 }
 

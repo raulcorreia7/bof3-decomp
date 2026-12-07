@@ -1,5 +1,6 @@
 /* area172: one source file; the bytes show no boundary inside this image. */
 #include "area172_13.h"
+#include "menu/save_data.h"
 
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(172);
@@ -513,7 +514,7 @@ MATCH static void Area_TeepoDrawBurst(s16 centre_x, s16 centre_y, s16 radius, s1
 
 /* func_801F4324 */
 MATCH static void Area_TeepoFightClearEventFlag78(void) {
-    SYS_ClearFlag(g_SceneEventFlags, 78);
+    SYS_ClearFlag(g_SaveData.scene_event_flags, 78);
 }
 
 /* func_801F434C */
@@ -679,9 +680,9 @@ MATCH static void func_801F4B3C(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Game_SetScriptActive();
-        if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 18)) {
-            g_SceneEventState.mode = 0x23;
-            g_SceneEventState.step = 5;
+        if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 18)) {
+            g_SaveData.scene_event.mode = 0x23;
+            g_SaveData.scene_event.step = 5;
         } else {
             g_ScenarioState.step     = 6;
             g_ScenarioState.sub_step = 0;
@@ -693,7 +694,7 @@ MATCH static void func_801F4B3C(void) {
 MATCH void Area_TeepoFightEvent(void) {
     s8* state;
 
-    state = &g_SceneEventState.step;
+    state = &g_SaveData.scene_event.step;
     switch (*state) {
         case 0:
             Scene_SetupParty(1);
@@ -703,8 +704,8 @@ MATCH void Area_TeepoFightEvent(void) {
             if (g_ScriptVars[3] == 0x14) {
                 SYS_SetFlag(state + 0x63C, 0x4E);
                 Game_RequestAreaChange(AREA_ID_EDEN_TEEPO_FIGHT, TO_COORD(10), TO_COORD(5), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                *state                 = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                *state                      = 0;
             }
             break;
         case 5:
@@ -715,8 +716,8 @@ MATCH void Area_TeepoFightEvent(void) {
             if (g_ScriptVars[3] == 0x14) {
                 SYS_SetFlag(state + 0x63C, 0x4E);
                 Game_RequestAreaChange(AREA_ID_EDEN_TEEPO_FIGHT, TO_COORD(38), TO_COORD(54), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                *state                 = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                *state                      = 0;
             }
             break;
     }

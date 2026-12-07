@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 /* Advances the record halfword toward its limit by delta, clamping at the limit. */
 /* func_8016534C */
@@ -8,7 +9,7 @@ MATCH s32 Char_APRestore(s32 character_index, s32 amount, s32 use_battle_copy) {
     s32        limit;
 
     if ((use_battle_copy & BYTE_MASK) == 0) {
-        rec = &g_Characters[character_index & BYTE_MASK];
+        rec = &g_SaveData.characters[character_index & BYTE_MASK];
     } else {
         rec = &g_Game.members[character_index & BYTE_MASK].chr;
     }

@@ -18,7 +18,7 @@ MATCH static void Menu_DrawItemRow(s32 x0, s32 y0, s32 item, s32 selection) {
     item_index = item & BYTE_MASK;
     UI_WindowDrawOutline((s16)(x0 + 2), (s16)(y0 + 2), 0x86, 0x2A, UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
     row_off = item_index * PARTY_RECORD_STRIDE;
-    stats   = (Stats*)((u8*)&g_Characters[0].stats + row_off);
+    stats   = (Stats*)((u8*)&g_SaveData.characters[0].stats + row_off);
     TEXT_Format(g_UITextFormatBuffer, g_MenuStatFormat, stats->power);
     stat_x = (s16)(x0 + 0x29);
     stat_y = (s16)(y0 + 5);
@@ -36,10 +36,10 @@ MATCH static void Menu_DrawItemRow(s32 x0, s32 y0, s32 item, s32 selection) {
     UI_WindowDrawOutline((s16)(x0 + 0x33), (s16)(y0 + 0x2E), 0x56, 0x14, UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
     icon_x = (x0 + 0x36) & HALF_MASK;
     Menu_DrawIcon(icon_x, (y0 + 0x30) & HALF_MASK, 4U, mode);
-    TEXT_Format(g_UITextFormatBuffer, g_MenuZennyFormat, (s32)g_Characters[item_index].exp);
+    TEXT_Format(g_UITextFormatBuffer, g_MenuZennyFormat, (s32)g_SaveData.characters[item_index].exp);
     UI_TextDrawGlyphString((s16)(x0 + 78), (s16)(y0 + 48), (u32)palette, g_UITextFormatBuffer);
     Menu_DrawIcon(icon_x, (y0 + 0x39) & HALF_MASK, 5U, mode);
-    count = g_Characters[item_index].level;
+    count = g_SaveData.characters[item_index].level;
     if (count < 0x63U) {
         count_y = y0;
         TEXT_Format(g_UITextFormatBuffer, g_MenuZennyFormat, Char_GetExpForLevel(item_index, (count + 1) & BYTE_MASK));
@@ -71,7 +71,7 @@ MATCH static void Menu_DrawEquipment(s32 origin_x, s32 origin_y, s32 index, s32 
     record_index = index;
     UI_WindowDrawOutline((s16)(x + 2), (s16)(y + 0x44), 0x87, 0x58, UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
     icon_x = (s16)(x + 0xF);
-    record = &g_Characters[record_index];
+    record = &g_SaveData.characters[record_index];
     UI_TextDraw(icon_x, (s16)(y + 70), palette, MENU_EQUIPMENT_NAME_LENGTH, (u8*)(&g_Weapons[record->equip.weapon]));
     UI_TextDraw(icon_x, (s16)(y + 83), palette, MENU_EQUIPMENT_NAME_LENGTH, (u8*)(&g_Armors[record->equip.shield]));
     UI_TextDraw(icon_x, (s16)(y + 96), palette, MENU_EQUIPMENT_NAME_LENGTH, (u8*)(&g_Armors[record->equip.helmet]));

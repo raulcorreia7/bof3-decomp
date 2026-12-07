@@ -9,7 +9,7 @@ MATCH void Menu_DrawEquipStatWindow(u16 x, u16 y, u8 character_index, u8 item_ty
     u8         category;
     u8         i;
 
-    character = &g_Characters[character_index];
+    character = &g_SaveData.characters[character_index];
     clut      = 0;
     switch (item_type) {
         case ITEM_TYPE_ITEM:
@@ -32,7 +32,7 @@ MATCH void Menu_DrawEquipStatWindow(u16 x, u16 y, u8 character_index, u8 item_ty
             break;
     }
     shaded = ((Item_GetEquipability(category, item_id) >> character_index) ^ 1) & 1;
-    UI_WindowDraw((x + MENU_EQUIP_STAT_INSET) & HALF_MASK, (y + MENU_EQUIP_STAT_INSET) & HALF_MASK, MENU_EQUIP_STAT_WINDOW_WIDTH, MENU_EQUIP_STAT_WINDOW_HEIGHT, shaded, g_WindowStyle);
+    UI_WindowDraw((x + MENU_EQUIP_STAT_INSET) & HALF_MASK, (y + MENU_EQUIP_STAT_INSET) & HALF_MASK, MENU_EQUIP_STAT_WINDOW_WIDTH, MENU_EQUIP_STAT_WINDOW_HEIGHT, shaded, g_SaveData.window_style);
     if (shaded == 0) {
         Char_PreviewEquip(character_index, EQUIP_SLOT_OF_TYPE(item_type), item_id, flags, values);
         values[EQUIP_STAT_ROW_AGILITY] = values[EQUIP_PREVIEW_AGILITY];

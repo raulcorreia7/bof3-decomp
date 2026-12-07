@@ -1,5 +1,6 @@
 /* area105: one source file; the bytes show no boundary inside this image. */
 #include "area105_13.h"
+#include "menu/save_data.h"
 
 static void func_801F2D9C(s32 phase);
 
@@ -101,13 +102,13 @@ MATCH static void func_801F2D9C(s32 phase) {
 /* func_801F3140 */
 MATCH static void Area_StartGeneFoundEvent(void) {
     Scene_StartEvent(0x2C, 0);
-    g_SceneEventState.selection = 9;
+    g_SaveData.scene_event.selection = 9;
 }
 
 MATCH void func_801F3180(void) {
     s8* state;
 
-    state = &g_SceneEventState.step;
+    state = &g_SaveData.scene_event.step;
     switch (*state) {
         case 0:
             MESSAGE_START_WAIT(MSG_AREA105_TIDE_BLOCKS_PATH);
@@ -116,8 +117,8 @@ MATCH void func_801F3180(void) {
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode = SCENE_EVENT_NONE;
-                *state                 = 0;
+                g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
+                *state                      = 0;
             }
             return;
     }
@@ -149,10 +150,10 @@ MATCH s32 func_801F3210(s32 x, s32 y) {
 MATCH static void func_801F32B0(void) {
     if (g_GameLastAreaId == AREA_ID_RHAPALA_WORLD_MAP) {
         if (g_GameCellType == 0) {
-            SYS_SetFlag(g_SceneEventFlags, 79);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 79);
         }
         if (g_GameCellType == 1) {
-            SYS_ClearFlag(g_SceneEventFlags, 79);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 79);
         }
     }
 }

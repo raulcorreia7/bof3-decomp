@@ -6,8 +6,8 @@
 MATCH static void UI_MessageClear(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
-        g_SceneEventState.mode      = SCENE_EVENT_INN;
-        g_SceneEventState.step      = 5;
-        g_SceneEventState.selection = 0xFF;
+        g_SaveData.scene_event.mode      = SCENE_EVENT_INN;
+        g_SaveData.scene_event.step      = 5;
+        g_SaveData.scene_event.selection = 0xFF;
     }
 }

@@ -1,5 +1,6 @@
 /* The party member records of a battle: experience, slots, stats kept for the end. */
 #include "battle_03.h"
+#include "menu/save_data.h"
 
 static u8 Battle_IsExpRecipient(u8 battler_index);
 
@@ -13,10 +14,10 @@ MATCH s32 Battle_GivePartyExp(s32 exp_gain) {
         do {
             index = i & BYTE_MASK;
             if (Battle_IsExpRecipient(index) != 0u) {
-                if ((g_Characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp + exp_gain) <= 0x98967Eu) {
-                    g_Characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp += exp_gain;
+                if ((g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp + exp_gain) <= 0x98967Eu) {
+                    g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp += exp_gain;
                 } else {
-                    g_Characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp = 9999999;
+                    g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp = 9999999;
                 }
             }
             i += 1u;
@@ -121,13 +122,13 @@ MATCH void Battle_SaveMemberStats(u32 battler_index) {
 
     battler_index &= BYTE_MASK;
     if ((g_Game.members[battler_index].header.flags & 0x1u) != 0u) {
-        character_index                          = g_Game.members[battler_index].character_index;
-        g_Characters[character_index].hp         = g_Game.members[battler_index].chr.hp;
-        g_Characters[character_index].ap         = g_Game.members[battler_index].chr.ap;
-        g_Characters[character_index].willpower  = g_Game.members[battler_index].chr.willpower;
-        flags                                    = g_Game.members[battler_index].chr.status & 0x60A0u;
-        g_Game.members[battler_index].chr.status = flags;
-        g_Characters[character_index].status     = flags;
+        character_index                                  = g_Game.members[battler_index].character_index;
+        g_SaveData.characters[character_index].hp        = g_Game.members[battler_index].chr.hp;
+        g_SaveData.characters[character_index].ap        = g_Game.members[battler_index].chr.ap;
+        g_SaveData.characters[character_index].willpower = g_Game.members[battler_index].chr.willpower;
+        flags                                            = g_Game.members[battler_index].chr.status & 0x60A0u;
+        g_Game.members[battler_index].chr.status         = flags;
+        g_SaveData.characters[character_index].status    = flags;
     }
 }
 

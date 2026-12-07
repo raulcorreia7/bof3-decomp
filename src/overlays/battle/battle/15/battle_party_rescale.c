@@ -1,5 +1,6 @@
 /* The rescaling of party stats and panels, the learned abilities and the formation stats. */
 #include "battle_15.h"
+#include "menu/save_data.h"
 
 static void Battle_RescalePanel(Character* rec, s32 slot);
 static bool Battle_RollLearn(s32 slot);
@@ -343,7 +344,7 @@ MATCH void Battle_ApplyFormationStats(void) {
     u16 copy;
     u8  slot;
 
-    switch (g_PartyFormation) {
+    switch (g_SaveData.party.formation) {
         case PARTY_FORMATION_ATTACK:
             Char_AddStat(&g_Game.members[0].chr.base.power, (g_Game.members[0].chr.base.power >> 1u));
             Char_AddStat(&g_Game.members[0].chr.base.defense, -((g_Game.members[0].chr.base.defense >> 2u)));

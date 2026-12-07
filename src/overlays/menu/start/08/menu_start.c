@@ -39,12 +39,12 @@ MATCH void func_801D0F2C(u8 start) {
         }
     }
     if (start >= 9) {
-        g_Characters[g_CharSlotView[7]].character_id         = 7;
-        g_Characters[g_CharSlotView[7]].base.surprise_chance = 0x37;
-        g_Characters[g_CharSlotView[7]].base.evasion         = 8;
-        g_Characters[g_CharSlotView[7]].base.accuracy        = 0x64;
-        g_Characters[D_80181B18].character_id                = 8;
-        g_Characters[D_80181B18].base.evasion                = 0xC;
+        g_SaveData.characters[g_CharSlotView[7]].character_id         = 7;
+        g_SaveData.characters[g_CharSlotView[7]].base.surprise_chance = 0x37;
+        g_SaveData.characters[g_CharSlotView[7]].base.evasion         = 8;
+        g_SaveData.characters[g_CharSlotView[7]].base.accuracy        = 0x64;
+        g_SaveData.characters[D_80181B18].character_id                = 8;
+        g_SaveData.characters[D_80181B18].base.evasion                = 0xC;
     }
     EMI_PartyLoadArchives(g_ScratchPad.cells.bytes[0], g_ScratchPad.cells.bytes[1], g_ScratchPad.cells.bytes[2], EMI_FAMILY_PL);
     g_PartySize = 0;
@@ -54,20 +54,20 @@ MATCH void func_801D0F2C(u8 start) {
         if (member != 0xFF && (member & 0x80) == 0) {
             Party_MemberJoin(member);
         } else {
-            g_PartyFieldOrder[i]  = 0xFF;
-            g_PartyBattleOrder[i] = 0xFF;
+            g_SaveData.party.order[PARTY_ORDER_FIELD][i]  = 0xFF;
+            g_SaveData.party.order[PARTY_ORDER_BATTLE][i] = 0xFF;
         }
         src++;
     }
     for (i = 0; i < 7; i++) {
-        g_Characters[i].party_flags |= D_801EBA44[start].party_flags[i];
+        g_SaveData.characters[i].party_flags |= D_801EBA44[start].party_flags[i];
         if (D_801EBA44[start].exp[i] != 0) {
-            g_Characters[i].exp = D_801EBA44[start].exp[i];
+            g_SaveData.characters[i].exp = D_801EBA44[start].exp[i];
         }
         Char_ApplyLevelUps((u8)i);
     }
     Char_RebuildPartyStats();
-    g_Zenny = D_801EBA44[start].zenny;
+    g_SaveData.zenny = D_801EBA44[start].zenny;
     for (i = 0; i < 8; i++) {
         item     = D_801EBA44[start].items[i];
         category = item >> 8;
@@ -144,10 +144,10 @@ MATCH void Party_InitDefaults(void) {
 
     for (index = 0; index < CHAR_INDEX_WHELP; index++) {
         RECORDS[index]                                = g_NewGameCharacters[index];
-        willpower                                     = (g_Characters[index].level << 4) / g_NewGameWillpowerCurves[index].level_divisor + g_NewGameWillpowerCurves[index].base;
+        willpower                                     = (g_SaveData.characters[index].level << 4) / g_NewGameWillpowerCurves[index].level_divisor + g_NewGameWillpowerCurves[index].base;
         START_PARTY->characters[index].base.willpower = willpower;
         START_PARTY->characters[index].willpower      = willpower;
-        g_Characters[index].stats.willpower           = willpower;
+        g_SaveData.characters[index].stats.willpower  = willpower;
     }
     RECORDS[D_80181B1A] = g_NewGameCharacters[CHAR_INDEX_WHELP];
 }
@@ -175,12 +175,12 @@ MATCH void Menu_StartInit(void) {
         D_80148668[i] = 0;
     }
     for (i = 0; i < g_Game.party_size; i++) {
-        Char_RebuildStats(&g_Characters[g_CharSlot[g_PartyFieldOrder[i]]]);
+        Char_RebuildStats(&g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][i]]]);
     }
     i = 0;
     while (i < (Party_CountOrder(PARTY_ORDER_FIELD) & BYTE_MASK)) {
-        s_PartyCharacterIds[i] = g_PartyFieldOrder[i];
-        D_801ED613[i]          = g_PartyBattleOrder[i];
+        s_PartyCharacterIds[i] = g_SaveData.party.order[PARTY_ORDER_FIELD][i];
+        D_801ED613[i]          = g_SaveData.party.order[PARTY_ORDER_BATTLE][i];
         i++;
     }
     for (; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
@@ -189,7 +189,7 @@ MATCH void Menu_StartInit(void) {
     }
     D_80148661 = 0;
     i          = 0;
-    chr        = g_Characters;
+    chr        = g_SaveData.characters;
     for (; i < 8; i++) {
         if (chr->hp < (chr->stats.max_hp >> 2)) {
             chr->status |= STATUS_LOW_HP;
@@ -252,7 +252,7 @@ MATCH void Menu_StartChooseCampIcon(void) {
     u16  total;
     u8   value;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     saved_work                      = SELF_BYTES;
     g_UIPanelTasks[9].v.pick.cursor = (s8)D_80148655;
     type                            = D_801EC38C[(s8)D_80148655];
@@ -336,7 +336,7 @@ MATCH void Menu_StartChooseCampIcon(void) {
 MATCH void Menu_StartEnterCommand(void) {
     u8* timer;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     timer = &D_80148654;
     if (TIMER_EXPIRED(*timer)) {
         *timer              = 5;
@@ -348,7 +348,7 @@ MATCH void Menu_StartEnterCommand(void) {
 }
 
 MATCH void func_801D1FB4(void) {
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
 }
 
 /* func_801D1FDC */
@@ -439,7 +439,7 @@ MATCH static void func_801D21F4(void) {
         if (s_PartyCharacterIds[i] != CHAR_ID_BLANK) {
             j = 0;
             do {
-                if (g_PartyFieldOrder[j] != CHAR_ID_BLANK && s_PartyCharacterIds[i] == g_PartyFieldOrder[j]) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][j] != CHAR_ID_BLANK && s_PartyCharacterIds[i] == g_SaveData.party.order[PARTY_ORDER_FIELD][j]) {
                     unmatched = 0;
                     goto add; /* a match skips the not-found flag */
                 }
@@ -457,10 +457,10 @@ MATCH static void func_801D21F4(void) {
             saved[i][j] = D_801454F4[i][j];
     }
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-        if (g_PartyBattleOrder[i] != CHAR_ID_BLANK) {
+        if (g_SaveData.party.order[PARTY_ORDER_BATTLE][i] != CHAR_ID_BLANK) {
             j = 0;
             do {
-                if (D_801ED613[j] != CHAR_ID_BLANK && g_PartyBattleOrder[i] == D_801ED613[j]) {
+                if (D_801ED613[j] != CHAR_ID_BLANK && g_SaveData.party.order[PARTY_ORDER_BATTLE][i] == D_801ED613[j]) {
                     D_801454F4[i][0] = saved[j][0];
                     D_801454F4[i][1] = saved[j][1];
                     D_801454F4[i][2] = saved[j][2];
@@ -488,7 +488,7 @@ MATCH void Menu_RunStats(void) {
 /* func_801D244C */
 MATCH void Menu_StatsOpen(void) {
     EXTERN_PARTY_CURSOR_U8;
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     Menu_StartOpenStatsPanels();
     D_80148656 = 0;
     D_80148654 = 8;
@@ -501,9 +501,9 @@ MATCH void Menu_StatsOpenWait(void) {
     EXTERN_PARTY_CURSOR_S8;
     u8 count;
 
-    UI_MessageSetVariable(0, 5, g_Characters[g_CharSlot[g_PartyFieldOrder[D_80148656]]].name);
+    UI_MessageSetVariable(0, 5, g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148656]]].name);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x12;
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     count      = D_80148654;
     D_80148654 = count + 0xFF;
     if (count == 0) {
@@ -532,7 +532,7 @@ MATCH void Menu_StatsChooseMember(void) {
     g_UIPanelTasks[19].active = 1;
     g_UIPanelTasks[19].pos.vx = g_UIPanelTasks[selection_index + 4].pos.vx;
     g_UIPanelTasks[19].pos.vy = g_UIPanelTasks[selection_index + 4].pos.vy;
-    UI_MessageSetVariable(0U, 5U, g_CharSlot[g_PartyFieldOrder[selection_index]] * PARTY_RECORD_STRIDE + panel_data);
+    UI_MessageSetVariable(0U, 5U, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][selection_index]] * PARTY_RECORD_STRIDE + panel_data);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x12;
     input                                                     = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown));
     count                                                     = Party_CountOrder(PARTY_ORDER_FIELD);
@@ -591,7 +591,7 @@ MATCH void Menu_StatsShowMember(void) {
     panel_data = &g_SaveData.window_clut;
     Menu_DrawClutStrip(*panel_data);
     records = panel_data + 0x15;
-    UI_MessageSetVariable(0, 5, g_CharSlot[g_PartyFieldOrder[D_80148656]] * PARTY_RECORD_STRIDE + records);
+    UI_MessageSetVariable(0, 5, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148656]] * PARTY_RECORD_STRIDE + records);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x12;
     if (D_80148654 == 0) {
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
@@ -612,7 +612,7 @@ MATCH void Menu_StatsClose(void) {
     u8  count;
     s32 i;
 
-    Menu_DrawClutStrip(g_WindowClut);
+    Menu_DrawClutStrip(g_SaveData.window_clut);
     counter = &D_80148654;
     count   = *counter;
     count--;

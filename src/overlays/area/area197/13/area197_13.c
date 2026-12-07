@@ -1,5 +1,6 @@
 /* area197: one source file; the bytes show no boundary inside this image. */
 #include "area197_13.h"
+#include "menu/save_data.h"
 #include "area/map.h"
 
 static void Area_ChimeraInitDots(u16 start, u16 end, Vec3S32* from, Vec3S32* to);
@@ -291,7 +292,7 @@ MATCH static void Area_AdvanceActorStepOp(void) {
 
 /* func_801F368C */
 MATCH static void Area_ChimeraFloorWait(void) {
-    if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 14)) {
+    if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 14)) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
     }
@@ -429,7 +430,7 @@ MATCH static void func_801F4050(void) {
 MATCH void Area_ChimeraEvent(void) {
     s8* state;
 
-    state = (s8*)&g_SceneEventState.step;
+    state = (s8*)&g_SaveData.scene_event.step;
     switch (*state) {
         case 0:
             Scene_SetupParty(0);

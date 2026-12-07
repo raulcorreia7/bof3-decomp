@@ -1,5 +1,6 @@
 /* area112: one source file; the bytes show no boundary inside this image. */
 #include "area112_13.h"
+#include "menu/save_data.h"
 
 static void func_801F3274(void);
 
@@ -17,7 +18,7 @@ MATCH void func_801F2C5C(void) {
 
     flag_id                        = D_801F420C[COORD_INT(SELF(Actor)->pos.x)];
     COORD_FRAC(SELF(Actor)->pos.x) = flag_id;
-    if (SYS_TestFlag(g_SceneEventFlags, flag_id) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, flag_id) != 0) {
         Actor* task = SELF(Actor);
 
         COORD_INT(task->pos.z) = D_801F4210[COORD_INT(task->pos.x)] - 0x80;
@@ -33,7 +34,7 @@ MATCH void func_801F2C5C(void) {
 }
 
 MATCH void func_801F2D18(void) {
-    if (SYS_TestFlag(g_SceneEventFlags, COORD_FRAC(SELF(Actor)->pos.x))) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, COORD_FRAC(SELF(Actor)->pos.x))) {
         SELF(Actor)->timer            = 0;
         SELF(Actor)->header.step      = 1;
         COORD_INT(SELF(Actor)->pos.y) = -8;
@@ -59,7 +60,7 @@ MATCH static void func_801F2DA0(void) {
 }
 
 MATCH static void func_801F2E14(void) {
-    if (!SYS_TestFlag(g_SceneEventFlags, COORD_FRAC(SELF(Actor)->pos.x))) {
+    if (!SYS_TestFlag(g_SaveData.scene_event_flags, COORD_FRAC(SELF(Actor)->pos.x))) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;
         COORD_INT(SELF(Actor)->pos.y) = 8;
@@ -83,7 +84,7 @@ MATCH static void func_801F2EA8(void) {
     s16 height;
 
     n    = 0;
-    flag = SYS_TestFlag(g_SceneEventFlags, COORD_FRAC(SELF(Actor)->pos.x));
+    flag = SYS_TestFlag(g_SaveData.scene_event_flags, COORD_FRAC(SELF(Actor)->pos.x));
     if (COORD_INT(SELF(Actor)->pos.x) == 0) {
         for (x = D_801F4218[COORD_INT(SELF(Actor)->pos.x)].x0; x < D_801F4218[COORD_INT(SELF(Actor)->pos.x)].x_end; x++) {
             for (y = D_801F4218[COORD_INT(SELF(Actor)->pos.x)].y0; y < D_801F4218[COORD_INT(SELF(Actor)->pos.x)].y_end; y++) {
@@ -154,8 +155,8 @@ MATCH static void Area_RelayChangeArea(void) {
     s32 base;
     u8  state;
 
-    base  = (SYS_TestFlag(g_SceneEventFlags, 52) != 0) << 1;
-    state = SYS_TestFlag(g_SceneEventFlags, 53) ? (base | 0x1) : base;
+    base  = (SYS_TestFlag(g_SaveData.scene_event_flags, 52) != 0) << 1;
+    state = SYS_TestFlag(g_SaveData.scene_event_flags, 53) ? (base | 0x1) : base;
     switch (state) {
         case 0:
         default:
@@ -182,24 +183,24 @@ MATCH static void Area_RelayChangeArea(void) {
 /* func_801F3730 */
 MATCH static void Area_RelayChoiceDestination(void) {
     g_UIMessageState.request = g_UIMessageChoice + 3;
-    SYS_SetFlag(g_SceneEventFlags, 0x33);
+    SYS_SetFlag(g_SaveData.scene_event_flags, 0x33);
     switch (g_UIMessageChoice) {
         case 0:
         default:
-            SYS_ClearFlag(g_SceneEventFlags, 0x34);
-            SYS_ClearFlag(g_SceneEventFlags, 0x35);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 0x34);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 0x35);
             break;
         case 1:
-            SYS_ClearFlag(g_SceneEventFlags, 0x34);
-            SYS_SetFlag(g_SceneEventFlags, 0x35);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 0x34);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x35);
             break;
         case 2:
-            SYS_SetFlag(g_SceneEventFlags, 0x34);
-            SYS_ClearFlag(g_SceneEventFlags, 0x35);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x34);
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 0x35);
             break;
         case 3:
-            SYS_SetFlag(g_SceneEventFlags, 0x34);
-            SYS_SetFlag(g_SceneEventFlags, 0x35);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x34);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x35);
             break;
         case 4:
             g_UIMessageState.request = MESSAGE_NONE;
@@ -221,21 +222,21 @@ MATCH static void UI_MessageAnswerSelect(void) {
 MATCH static void Area_RelayChoiceClearFlags(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
-        SYS_ClearFlag(g_SceneEventFlags, 60U);
-        SYS_ClearFlag(g_SceneEventFlags, 61U);
-        SYS_ClearFlag(g_SceneEventFlags, 62U);
-        SYS_ClearFlag(g_SceneEventFlags, 63U);
-        SYS_ClearFlag(g_SceneEventFlags, 56U);
-        SYS_ClearFlag(g_SceneEventFlags, 57U);
-        SYS_ClearFlag(g_SceneEventFlags, 58U);
-        SYS_ClearFlag(g_SceneEventFlags, 59U);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 60U);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 61U);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 62U);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 63U);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 56U);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 57U);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 58U);
+        SYS_ClearFlag(g_SaveData.scene_event_flags, 59U);
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
     }
 }
 
 /* func_801F3944 */
 MATCH s32 Area_RelayStepTrigger(s32 entry_x, s32 entry_y) {
-    if ((g_GameArea.cell_type == 3) && (SYS_TestFlag(g_SceneEventFlags, 51) != 0) && (SYS_TestFlag(g_SceneEventFlags - 0x38, 16) != 0) && (((entry_x >> 0x10) - 11) < 3U)) {
+    if ((g_GameArea.cell_type == 3) && (SYS_TestFlag(g_SaveData.scene_event_flags, 51) != 0) && (SYS_TestFlag(g_SaveData.scene_event_flags - 0x38, 16) != 0) && (((entry_x >> 0x10) - 11) < 3U)) {
         if ((((entry_y >> 0x10) - 87) < 3U) && ((g_Game.members[0].facing == FACING_UP_LEFT) || ((g_Game.members[0].facing - 6) < 2U))) {
             *g_ScriptVars = 0;
             Scene_SetupParty(0U);
@@ -261,27 +262,27 @@ MATCH u8 Area_RelayCellHook(u8 x, u8 y) {
     if (i == 4) {
         return 0;
     }
-    if (SYS_TestFlag(g_SceneEventFlags, 0x1C) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {
         return 0;
     }
-    if (SYS_TestFlag(g_SceneEventFlags, D_801F4908[i].flag_id) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F4908[i].flag_id) != 0) {
         return 0;
     }
     if ((Area_IsMemberNearBoxes() & BYTE_MASK) != 0) {
         Scene_StartEvent(SCENE_EVENT_INN, 10);
-        g_SceneEventState.selection = 0x15;
+        g_SaveData.scene_event.selection = 0x15;
         return 0;
     }
     for (j = 0; j < 8; j++) {
         if ((D_801F4908[i].flag_mask >> j) & 1) {
             if (j < 4) {
-                SYS_ClearFlag(g_SceneEventFlags, D_801F4928[j & 0x3]);
+                SYS_ClearFlag(g_SaveData.scene_event_flags, D_801F4928[j & 0x3]);
             } else {
-                SYS_SetFlag(g_SceneEventFlags, D_801F4928[j & 0x3]);
+                SYS_SetFlag(g_SaveData.scene_event_flags, D_801F4928[j & 0x3]);
             }
         }
     }
-    SYS_SetFlag(g_SceneEventFlags, D_801F4908[i].flag_id);
+    SYS_SetFlag(g_SaveData.scene_event_flags, D_801F4908[i].flag_id);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
     Scene_StartToggleLock(0xF);
     return 1;

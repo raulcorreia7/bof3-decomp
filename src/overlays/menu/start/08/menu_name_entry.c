@@ -1,5 +1,6 @@
 /* The name entry steps. */
 #include "start_08.h"
+#include "menu/save_data.h"
 
 /* Start-overlay state byte and the prompt/effect hooks this state runs. */
 
@@ -162,7 +163,7 @@ MATCH void Menu_NameEntryPick(void) {
             }
             if (count == 0) {
                 for (slot = 0; slot < 5; slot++) {
-                    s_CampMenuState[slot] = g_Characters[0].name[slot];
+                    s_CampMenuState[slot] = g_SaveData.characters[0].name[slot];
                 }
             } else if (count < 5) {
                 for (slot = 4; slot >= 0; slot--) {
@@ -173,7 +174,7 @@ MATCH void Menu_NameEntryPick(void) {
                 }
             }
             for (slot = 0; slot < 5; slot++) {
-                g_Characters[0].name[slot] = s_CampMenuState[slot];
+                g_SaveData.characters[0].name[slot] = s_CampMenuState[slot];
             }
             UI_ModeSet(UI_MODE_FADE_OUT);
             g_MenuCampStep += 1;

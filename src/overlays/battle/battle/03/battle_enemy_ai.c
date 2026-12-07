@@ -1,5 +1,6 @@
 /* The enemy actors: scripts, target choice and actions. */
 #include "battle_03.h"
+#include "menu/save_data.h"
 
 static void Battle_ChooseEnemyTarget(s8 enemy_index);
 static u8   Battle_PickEnemyTarget(u8 enemy_index);
@@ -351,7 +352,7 @@ MATCH static u8 Battle_PickFormationTarget(void) {
         case BATTLE_TWO_TARGET_COUNT:
             for (index = 0; index < BATTLE_TWO_TARGET_COUNT; index++) {
                 if (!Battle_SlotIsBlocked(index)) {
-                    total += s_BattlePartialPartyTargetWeights[g_PartyFormation][index];
+                    total += s_BattlePartialPartyTargetWeights[g_SaveData.party.formation][index];
                 }
             }
             pick = RANDOM_MOD(total);
@@ -359,7 +360,7 @@ MATCH static u8 Battle_PickFormationTarget(void) {
                 if (Battle_SlotIsBlocked(index)) {
                     continue;
                 }
-                running += s_BattlePartialPartyTargetWeights[g_PartyFormation][index];
+                running += s_BattlePartialPartyTargetWeights[g_SaveData.party.formation][index];
                 if (pick < running) {
                     return index;
                 }
@@ -368,7 +369,7 @@ MATCH static u8 Battle_PickFormationTarget(void) {
         case BATTLE_THREE_TARGET_COUNT:
             for (index = 0; index < BATTLE_THREE_TARGET_COUNT; index++) {
                 if (!Battle_SlotIsBlocked(index)) {
-                    total += s_BattleFullPartyTargetWeights[g_PartyFormation][index];
+                    total += s_BattleFullPartyTargetWeights[g_SaveData.party.formation][index];
                 }
             }
             pick = RANDOM_MOD(total);
@@ -376,7 +377,7 @@ MATCH static u8 Battle_PickFormationTarget(void) {
                 if (Battle_SlotIsBlocked(index)) {
                     continue;
                 }
-                running += s_BattleFullPartyTargetWeights[g_PartyFormation][index];
+                running += s_BattleFullPartyTargetWeights[g_SaveData.party.formation][index];
                 if (pick < running) {
                     return index;
                 }

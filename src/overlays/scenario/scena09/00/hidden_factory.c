@@ -1,5 +1,6 @@
 /* scena09: hidden factory. */
 #include "scena09_00.h"
+#include "menu/save_data.h"
 #include "sys/exe.h"
 
 /* func_801F9498 */
@@ -485,7 +486,7 @@ MATCH static void Scene_HiddenFactoryPart3Run(void) {
                 break;
             }
             for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-                if (g_PartyFieldOrder[i] != CHAR_ID_RYU_ADULT) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] != CHAR_ID_RYU_ADULT) {
                     continue;
                 }
                 g_Self                        = (Actor*)&g_Game.members[i];
@@ -510,22 +511,22 @@ MATCH static void Scene_HiddenFactoryPart3Run(void) {
                 break;
             }
             for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_GARR) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_GARR) {
                     UI_MessageStartArea(MSG_SCENA09_048);
                 }
             }
             for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_REI) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_REI) {
                     UI_MessageStartArea(MSG_SCENA09_047);
                 }
             }
             for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_NINA_ADULT) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_NINA_ADULT) {
                     UI_MessageStartArea(MSG_SCENA09_046);
                 }
             }
             for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-                if (g_PartyFieldOrder[i] == CHAR_ID_MOMO) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] == CHAR_ID_MOMO) {
                     UI_MessageStartArea(MSG_SCENA09_045);
                 }
             }

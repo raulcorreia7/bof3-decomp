@@ -1,5 +1,6 @@
 /* scena07: fairy village dolphin. */
 #include "scena07_00.h"
+#include "menu/save_data.h"
 
 /* func_801FB6DC */
 MATCH static void Scene_FairyVillageDolphinRun(void) {
@@ -24,7 +25,7 @@ MATCH static void Scene_FairyVillageDolphinRun(void) {
             if (WINDOW_EFFECT_IDLE()) {
                 g_ScriptVars[0]++;
                 func_801C16B8();
-                SND_BGMPause(g_SndBGMId);
+                SND_BGMPause(g_SaveData.snd_bgm_id);
                 SND_XAStartStream(0, 1);
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.sub_step = 4;
@@ -32,7 +33,7 @@ MATCH static void Scene_FairyVillageDolphinRun(void) {
             break;
         case 4:
             if (SND_XAIsIdle()) {
-                SND_BGMResume(g_SndBGMId);
+                SND_BGMResume(g_SaveData.snd_bgm_id);
                 g_ScenarioState.flags_01 &= 0xFE;
                 SYS_SetFlag(g_SceneFlags, 2);
                 Game_RequestAreaChange(AREA_ID_FAIRY_VILLAGE_DOLPHIN, TO_COORD(0x2D) + COORD_HALF, TO_COORD(0x5E), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);

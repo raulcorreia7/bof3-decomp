@@ -1,5 +1,6 @@
 /* The scene dispatch, init and step timer. */
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 /* Installs the mode work area and dispatches through the D_80183A60 table. */
 /* func_80167344 */
@@ -101,7 +102,7 @@ MATCH void func_80167428(void) {
             g_AreaCameraHeightDelta  = 0;
             SELF(Actor)->header.mode = 1;
         } else {
-            flag = g_AutoRun;
+            flag = g_SaveData.auto_run;
             if (D_8014625C & g_InputMasks[FIELD_INPUT_RUN]) {
                 if ((flag ^ 1) == 0) {
                     goto walk_speed;

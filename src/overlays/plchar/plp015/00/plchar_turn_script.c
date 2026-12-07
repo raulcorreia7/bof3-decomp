@@ -1,5 +1,6 @@
 /* plp015: plchar turn script. */
 #include "plp015_00.h"
+#include "menu/save_data.h"
 
 /* func_801CE404 */
 MATCH void PlChar_UpdateRyuRouteMode(void) {

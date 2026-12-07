@@ -1,5 +1,6 @@
 /* scena12: scene modes. */
 #include "scena12_00.h"
+#include "menu/save_data.h"
 #include "area/map.h"
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
@@ -266,7 +267,7 @@ MATCH void func_801F7F78(void) {
                 break;
             case 3:
                 g_GameFlags |= 0xE;
-                switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+                switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                     case 7:
                         break;
                     case 8:
@@ -624,7 +625,7 @@ MATCH void func_801F8A04(void) {
             g_ScenarioState.sub_step = 29;
             SYS_SetFlag(g_SceneFlags, 0x19);
             Char_RebuildPartyStats();
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     SYS_SetFlag(g_SceneFlags, 0x1A);
                     break;
@@ -666,7 +667,7 @@ MATCH void func_801F8A04(void) {
                 break;
             }
             g_ScenarioState.sub_step = 39;
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     SYS_SetFlag(g_SceneFlags, 0x1A);
                     SYS_ClearFlag(g_SceneFlags, 0x1B);
@@ -922,7 +923,7 @@ MATCH void func_801F9680(void) {
             g_ScriptVars[3] = 0;
             Game_ClearScriptActive();
             SCENARIO_RETURN_TO_START();
-            SYS_SetFlag(g_SceneEventFlags, 0x29);
+            SYS_SetFlag(g_SaveData.scene_event_flags, 0x29);
             SYS_ClearFlag(g_SceneFlags, 0x14);
             slot = Actor_FindFreeSpawned();
             if (slot != 0xFF) {
@@ -975,7 +976,7 @@ MATCH void func_801F9680(void) {
             g_ScriptVars[2]          = 3;
             g_ScenarioState.sub_step = 41;
             SYS_SetFlag(g_SceneFlags, 0x26);
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 17:
                     g_ScriptVars[1] = 0;
                     Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(6), TO_COORD(92), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
@@ -1002,7 +1003,7 @@ MATCH void func_801F9680(void) {
             g_ScriptVars[0]          = 0;
             g_ScriptVars[2]          = 0;
             SYS_SetFlag(g_SceneFlags, 0x27);
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 8:
                     Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD_HALF(49), TO_COORD_HALF(38), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
                     break;
@@ -1031,7 +1032,7 @@ MATCH void func_801F9680(void) {
             g_ScriptVars[0]          = 0;
             g_AreaDrawFlags          = 0;
             g_GameFlags ^= 0xE;
-            switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
+            switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 7:
                     Game_ScenarioDispatch(1);
                     Game_ScenarioDispatch(0);

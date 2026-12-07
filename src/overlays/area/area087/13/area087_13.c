@@ -1,5 +1,6 @@
 /* area087: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area087_13.h"
+#include "menu/save_data.h"
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
@@ -22,7 +23,7 @@ MATCH void func_801F2C6C(void) {
     u8             blank;
     u32            id;
 
-    state = &g_SceneEventState.step;
+    state = &g_SaveData.scene_event.step;
     switch (*state) {
         case 0:
             Game_SetScriptActive();
@@ -57,7 +58,7 @@ MATCH void func_801F2C6C(void) {
             next:
                 id = *from;
                 if ((id & BYTE_MASK) != GAME_NONE) {
-                    if (g_FishingBestCatch[id & BYTE_MASK] != 0) {
+                    if (g_SaveData.fish_best_catch[id & BYTE_MASK] != 0) {
                         if ((id & BYTE_MASK) == 0x16) {
                             src = D_801F5728;
                         } else {
@@ -84,15 +85,15 @@ MATCH void func_801F2C6C(void) {
                 UI_MessageStartArea((s16)(index + 22));
             }
             g_GameStateIndex = GAME_REQUEST_MESSAGE;
-            (LOBU(g_SceneEventState.step))++;
+            (LOBU(g_SaveData.scene_event.step))++;
             break;
 
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                g_SceneEventState.mode      = SCENE_EVENT_NONE;
-                *state                      = 0;
-                g_SceneEventState.selection = 0;
+                g_SaveData.scene_event.mode      = SCENE_EVENT_NONE;
+                *state                           = 0;
+                g_SaveData.scene_event.selection = 0;
             }
             break;
     }

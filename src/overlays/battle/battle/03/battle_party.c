@@ -1,5 +1,6 @@
 /* The party member actors: their modes and their actions. */
 #include "battle_03.h"
+#include "menu/save_data.h"
 
 static void Battle_DispatchPartyMode(void);
 static void Battle_PartyResetToMode2(void);
@@ -787,17 +788,17 @@ MATCH void Battle_PartyKnockoutStart(void) {
         }
         SELF(PartyMember)->sub.sub_step = 4;
     } else if (w->chr.equip.accessories[0] == ACCESSORY_SOUL_GEM) {
-        g_Characters[w->character_index].equip.accessories[0] = ACCESSORY_NOTHING;
-        SELF(PartyMember)->arg.count                          = 30;
-        SELF(PartyMember)->sub.sub_step                       = 3;
+        g_SaveData.characters[w->character_index].equip.accessories[0] = ACCESSORY_NOTHING;
+        SELF(PartyMember)->arg.count                                   = 30;
+        SELF(PartyMember)->sub.sub_step                                = 3;
     } else if (w->chr.equip.accessories[1] == ACCESSORY_SOUL_GEM) {
-        g_Characters[w->character_index].equip.accessories[1] = ACCESSORY_NOTHING;
-        SELF(PartyMember)->arg.count                          = 30;
-        SELF(PartyMember)->sub.sub_step                       = 6;
+        g_SaveData.characters[w->character_index].equip.accessories[1] = ACCESSORY_NOTHING;
+        SELF(PartyMember)->arg.count                                   = 30;
+        SELF(PartyMember)->sub.sub_step                                = 6;
     } else if (w->chr.equip.armor == ARMOR_MANLY_CLOTHES) {
-        g_Characters[w->character_index].equip.armor = ARMOR_NOTHING;
-        SELF(PartyMember)->arg.count                 = 30;
-        SELF(PartyMember)->sub.sub_step              = 5;
+        g_SaveData.characters[w->character_index].equip.armor = ARMOR_NOTHING;
+        SELF(PartyMember)->arg.count                          = 30;
+        SELF(PartyMember)->sub.sub_step                       = 5;
     } else {
         g_Battle.living_party_count -= 1;
         for (i = 0; (u8)i < 8; i++) {
@@ -846,7 +847,7 @@ MATCH void Battle_RebuildPartyStats(void) {
     u8* dest;
 
     field_index = g_Game.current->character_index;
-    Char_RebuildStats(&g_Characters[field_index]);
+    Char_RebuildStats(&g_SaveData.characters[field_index]);
 
     count = &g_BattlePartyCount;
     index = 0;
@@ -857,7 +858,7 @@ MATCH void Battle_RebuildPartyStats(void) {
             offset      = index * BATTLE_PARTY_STRIDE;
             dest        = (u8*)g_Game.members[0].chr.name + offset;
             field_index = D_80145FCC[offset];
-            src         = (u8*)&g_Characters[field_index];
+            src         = (u8*)&g_SaveData.characters[field_index];
             dest[0x0E]  = src[0x0E];
             dest[0x0F]  = src[0x0F];
             dest[0x10]  = src[0x10];
