@@ -131,39 +131,25 @@ void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index);
 /* sig-kept: the retail callers pass the panel position as words; the definition narrows it to s16. */
 #define Menu_DrawStatPanel ((void (*)(s32, s32, u8))Menu_DrawStatPanel)
 #endif
-/* func_801D2614 */
-void Master_Start(void);
-/* func_801D2688 */
-void Master_UpdateGreeting(void);
 /* func_801D26C4 */
 /* func_801D2738 */
-/* func_801D278C */
-void Master_UpdateOffer(void);
 /* func_801D282C */
 /* func_801D28B0 */
 /* func_801D29C8 */
 /* func_801D2A4C */
-/* func_801D2BE8 */
-void Master_UpdateEnroll(void);
 /* func_801D2C24 */
 /* func_801D2C64 */
 /* func_801D2CA4 */
 /* func_801D30C4 */
 /* func_801D3148 */
 /* func_801D3258 */
-/* func_801D32D4 */
-void Master_UpdateQuit(void);
 /* func_801D3350 */
 /* func_801D3390 */
 /* func_801D3714 */
 /* func_801D3798 */
 /* func_801D38A8 */
-/* func_801D3924 */
-void Master_UpdateLesson(void);
 /* func_801D3960 */
 /* func_801D3A24 */
-/* func_801D3E70 */
-void Menu_ApplyMasterMode(void);
 void Menu_DrawSelectionBox(s32 x, s32 y, s32 width, s32 height, u8 color, u8 mask);
 
 /* step values of g_MasterGreetingStepHandlers: one per handler. */

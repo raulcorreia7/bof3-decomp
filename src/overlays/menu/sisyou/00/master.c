@@ -41,7 +41,7 @@ MATCH static void Menu_UpdateMaster(void) {
 
 /* FAKE: retail materializes the byte address at each read; the record member reuses one. */
 /* func_801D2614 */
-MATCH void Master_Start(void) {
+MATCH static void Master_Start(void) {
     s32 step;
 
     if (SYS_TestFlag(D_8014554F, g_SceneEventSelection) != 0) {
@@ -58,7 +58,7 @@ MATCH void Master_Start(void) {
 /* Sub-handler table of sisyou step 1 (g_MasterMenuStepHandlers[1] is Master_UpdateGreeting); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D2688 */
-MATCH void Master_UpdateGreeting(void) {
+MATCH static void Master_UpdateGreeting(void) {
     SYS_DISPATCH_BYTE(g_MasterGreetingStepHandlers, g_MenuMasterSubStep);
 }
 
@@ -89,7 +89,7 @@ MATCH static void Master_GreetingEnd(void) {
 /* Sub-handler table of sisyou step 2 (g_MasterMenuStepHandlers[2] is Master_UpdateOffer); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D278C */
-MATCH void Master_UpdateOffer(void) {
+MATCH static void Master_UpdateOffer(void) {
     SYS_DISPATCH_BYTE(s_MasterOfferSubStepHandlers, g_MenuMasterSubStep);
 }
 
@@ -178,7 +178,7 @@ MATCH static void Master_StartFarewell(void) {
 /* Sub-handler table of sisyou step 3 (g_MasterMenuStepHandlers[3] is Master_UpdateEnroll); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D2BE8 */
-MATCH void Master_UpdateEnroll(void) {
+MATCH static void Master_UpdateEnroll(void) {
     SYS_DISPATCH_BYTE(s_MasterEnrollSubStepHandlers, g_MenuMasterSubStep);
 }
 
@@ -268,7 +268,7 @@ MATCH static void Master_WaitEnrollMessage(void) {
 /* Sub-handler table of sisyou step 4 (g_MasterMenuStepHandlers[4] is Master_UpdateQuit); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D32D4 */
-MATCH void Master_UpdateQuit(void) {
+MATCH static void Master_UpdateQuit(void) {
     SYS_DISPATCH_BYTE(s_MasterQuitSubStepHandlers, g_MenuMasterSubStep);
 }
 
@@ -354,7 +354,7 @@ MATCH static void Master_WaitQuitMessage(void) {
 /* Sub-handler table of sisyou step 5 (g_MasterMenuStepHandlers[5] is Master_UpdateLesson); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D3924 */
-MATCH void Master_UpdateLesson(void) {
+MATCH static void Master_UpdateLesson(void) {
     SYS_DISPATCH_BYTE(s_MasterLessonSubStepHandlers, g_MenuMasterSubStep);
 }
 
@@ -495,7 +495,7 @@ MATCH static void Master_LessonNext(void) {
 
 /* Work-entry stock list, its selector, and the per-entry stock table. */
 
-MATCH void Menu_ApplyMasterMode(void) {
+MATCH static void Menu_ApplyMasterMode(void) {
     u8 value;
 
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
