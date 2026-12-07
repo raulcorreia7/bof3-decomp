@@ -11,5 +11,5 @@ segments:
       - [0x4, c, area139_13]
       - [0x1314, c, area_screen_update]
       - [0x16F4, c, area_cell_triggers]
-      - [0x182C, bin, area139_13_payload]
+      - [0x182C, .data, area_cell_triggers]
   - [0x19EC]
