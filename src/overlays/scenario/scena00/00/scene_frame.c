@@ -1,7 +1,6 @@
 /* scena00: scene modes. */
 #include "scena00_00.h"
 #include "menu/save_data.h"
-#include "area/map.h"
 
 static void Scene_TraceGreyLineDraw(void);
 
@@ -50,15 +49,10 @@ static void func_801F9868(void);
 
 static Scene00Tables D_801FC980_Tables = {
     {
-        func_801F6E04,         func_801F6E48,         Scene_ChapterFadeStart,
-        Scene_ChapterFadeIn,   Scene_ChapterFadeHold, Scene_ChapterFadeHold,
-        Scene_ChapterFadeOut,  func_801F7484,         (Callback)Scene_TraceGreyLineDraw,
-        Scene_TraceLinesDraw,  Scene_ClearActor,      func_801F7A5C,
-        Scene_BladesGrowFans1, Scene_BladesGrowFans2, Scene_BladesGrowFans3,
-        Scene_BladesGrowFans4, Scene_BladesGrowFans5, Scene_BladesGrowFans6,
-        Scene_BladesGrowFans7, Scene_BladesGrowFans8, Scene_BladesSpin,
-        func_801F878C,         func_801F882C,         func_801F8930,
-        func_801F89F0,         func_801F8AB8,
+        func_801F6E04,         func_801F6E48,           Scene_ChapterFadeStart, Scene_ChapterFadeIn,   Scene_ChapterFadeHold, Scene_ChapterFadeHold, Scene_ChapterFadeOut,
+        func_801F7484,         Scene_TraceGreyLineDraw, Scene_TraceLinesDraw,   Scene_ClearActor,      func_801F7A5C,         Scene_BladesGrowFans1, Scene_BladesGrowFans2,
+        Scene_BladesGrowFans3, Scene_BladesGrowFans4,   Scene_BladesGrowFans5,  Scene_BladesGrowFans6, Scene_BladesGrowFans7, Scene_BladesGrowFans8, Scene_BladesSpin,
+        func_801F878C,         func_801F882C,           func_801F8930,          func_801F89F0,         func_801F8AB8,
     },
     0x0C,
     (s8)0xC8,

@@ -9,7 +9,6 @@
 
 #include "shared/etc.h"
 #include <stdio.h>
-#include <string.h>
 
 /* The fairy-village roster this overlay owns: the 60 stat rows at 0x801F2700
  * and the 60 job rows that pair with them at 0x801455C8. */

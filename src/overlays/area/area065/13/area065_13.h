@@ -5,6 +5,7 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world01.h"
+#include "overlays/area/shared/world_cloud.h"
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey D_801F4DB4[11];
@@ -35,7 +36,5 @@ extern u8                 D_801F5268[]; /* the "Manillo" text at +0x10 */
 
 void func_801F40FC(s16 x, s16 y);
 void Area_Update(void);
-
-#include "overlays/area/shared/world_cloud.h"
 
 #endif

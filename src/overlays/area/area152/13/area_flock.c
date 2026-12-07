@@ -1,6 +1,5 @@
 /* The flock of birds and the world map clouds shared by the area overlays. */
 #include "area152_13.h"
-#include "menu/save_data.h"
 
 #include "overlays/area/shared/Area_DrawHUDBanner.inc.c"
 
@@ -37,7 +36,7 @@ MATCH static void func_801F44D0(void) {
     ACTOR_CLEAR_TINT();
 
     row_offset                                               = SELF(Actor)->param.value * 4;
-    map_offset                                               = D_801F4C48[1 + row_offset] * MEM(u8, 0x80104000);
+    map_offset                                               = D_801F4C48[1 + row_offset] * g_AreaMapBundle.width;
     *(g_AreaCellCodes + map_offset + D_801F4C48[row_offset]) = 0xA0;
     Script_Select(0);
     SELF(Actor)->header.mode = 1;

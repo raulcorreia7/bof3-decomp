@@ -69,30 +69,30 @@ MATCH static void BMagic_GeoBreathChildUpdate(void) {
 
 /* func_801EF078 */
 MATCH static void BMagic_GeoBreathChildStart(void) {
-    SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed + TO_COORD(0x160);
-    SELF(PartyMember)->unk_25       = 0x1D;
-    SELF(PartyMember)->unk_26       = 0;
-    SELF(PartyMember)->unk_27       = 0x1A;
-    SELF(PartyMember)->unk_28       = 1;
-    SELF(PartyMember)->scale.x      = 0x10000;
-    SELF(PartyMember)->scale.y      = 0x10000;
-    SELF(PartyMember)->unk_48       = 0;
-    SELF(PartyMember)->unk_5D       = 0;
-    SELF(PartyMember)->unk_5E       = 0;
-    SELF(PartyMember)->unk_5F       = 0;
-    SELF(PartyMember)->unk_5C       = 0;
-    SELF(PartyMember)->unk_2A       = 0;
-    SELF(PartyMember)->unk_29       = 4;
-    SELF(PartyMember)->unk_2C.value = 0;
-    SELF(PartyMember)->unk_2B       = 0;
-    SELF(PartyMember)->unk_24       = 0;
+    SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed      = g_BattleEffectBattler->pos.z.fixed + TO_COORD(0x160);
+    SELF(PartyMember)->unk_25           = 0x1D;
+    SELF(PartyMember)->unk_26           = 0;
+    SELF(PartyMember)->unk_27           = 0x1A;
+    SELF(PartyMember)->unk_28           = 1;
+    SELF(PartyMember)->scale.x          = 0x10000;
+    SELF(PartyMember)->scale.y          = 0x10000;
+    SELF(PartyMember)->unk_48           = 0;
+    SELF(PartyMember)->tint.bytes.rgb.r = 0;
+    SELF(PartyMember)->tint.bytes.rgb.g = 0;
+    SELF(PartyMember)->tint.bytes.rgb.b = 0;
+    SELF(PartyMember)->tint.bytes.flags = 0;
+    SELF(PartyMember)->unk_2A           = 0;
+    SELF(PartyMember)->unk_29           = 4;
+    SELF(PartyMember)->unk_2C.value     = 0;
+    SELF(PartyMember)->unk_2B           = 0;
+    SELF(PartyMember)->unk_24           = 0;
     Script_Select(0U);
-    SELF(PartyMember)->unk_5D      = 0x10;
-    SELF(PartyMember)->param.timer = 0;
-    SELF(PartyMember)->arg.count   = 10;
-    SELF(PartyMember)->timer       = 0;
+    SELF(PartyMember)->tint.bytes.rgb.r = 0x10;
+    SELF(PartyMember)->param.timer      = 0;
+    SELF(PartyMember)->arg.count        = 10;
+    SELF(PartyMember)->timer            = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -213,9 +213,9 @@ MATCH static void BMagic_GeoBreathChildSettle(void) {
 MATCH static void BMagic_GeoBreathChildEnd(void) {
     s8 count;
 
-    count = SELF(PartyMember)->unk_5D;
+    count = SELF(PartyMember)->tint.bytes.rgb.r;
     if (count != 0) {
-        SELF(PartyMember)->unk_5D = count - 2;
+        SELF(PartyMember)->tint.bytes.rgb.r = count - 2;
     }
     if (Script_AnimStepOnce() & BYTE_MASK) {
         g_BattleEffectBattler->param.timer -= 1;
@@ -237,7 +237,7 @@ MATCH static void BMagic_GeoBreathChildDrawGlow(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->param.timer;
-    g_ScratchPad.cells.halves[5] = LOB(SELF(PartyMember)->unk_5D) * 4;
+    g_ScratchPad.cells.halves[5] = LOB(SELF(PartyMember)->tint.bytes.rgb.r) * 4;
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
     g_ScratchPadVectors[1].vz = 0;
     g_ScratchPadVectors[0].vz = 0;
@@ -263,7 +263,7 @@ MATCH void BMagic_DrawDarkRing(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256));
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->param.timer;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.timer * 2;
-    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->unk_5D * 4;
+    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.bytes.rgb.r * 4;
     BMAGIC_DRAW_DARK_RING_QUADS(BMAGIC_LAYER_BEHIND_BATTLERS, 5);
 }
 

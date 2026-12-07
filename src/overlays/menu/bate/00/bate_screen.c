@@ -1,5 +1,4 @@
 #include "bate_00.h"
-#include "menu/save_data.h"
 
 /* The bate overlay entry: the shared menu step byte selects the handler. */
 /* func_801D0D9C */

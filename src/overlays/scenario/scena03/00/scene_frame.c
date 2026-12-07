@@ -1,8 +1,7 @@
 /* scena03: scene modes. */
 #include "scena03_00.h"
-#include "menu/save_data.h"
-#include "area/map.h"
 #include "common/palette_fades.h"
+#include "engine/game/00/game_00.h"
 
 static void Scene_ArmBuildQuad(Scena03Quad* quad);
 

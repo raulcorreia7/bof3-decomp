@@ -3,10 +3,8 @@
 
 /* The etc/shisu/00 overlay's local declarations. */
 
-#include "scenario/party.h"
 #include "shared/etc.h"
 #include <stdio.h>
-#include "scenario/party.h"
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
@@ -29,9 +27,9 @@ extern char          g_SaveSlotTimeFormat[];
 /* D_801D0D74 */
 extern u8            g_SaveSlotTimeColon[];
 /* D_801D0D78 */
-extern char          g_SaveCardPortLabelFirst[];
+extern u8            g_SaveCardPortLabelFirst[];
 /* D_801D0D7C */
-extern char          g_SaveCardPortLabelSecond[];
+extern u8            g_SaveCardPortLabelSecond[];
 /* Entries of the handler tables. */
 #define SHISU_STEP_COUNT        5
 #define SHISU_TASK_COUNT        4

@@ -1,6 +1,6 @@
 /* scena14: scene modes. */
 #include "scena14_00.h"
-#include "menu/save_data.h"
+#include "engine/game/00/game_00.h"
 
 MATCH static void func_801F6FE0(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
@@ -192,9 +192,9 @@ MATCH void func_801F7960(void) {
     row = 0;
     do {
         col      = 0;
-        row_base = AREA_PALETTE_WORK + (row & BYTE_MASK) * AREA_PALETTE_ROW;
+        row_base = (u32)g_AreaPaletteCopy[row & BYTE_MASK];
         do {
-            cell    = MEM_PTR(u16, (col & HALF_MASK) * 2 + row_base);
+            cell    = (u16*)((col & HALF_MASK) * 2 + row_base);
             color   = *cell;
             red     = PSX_COLOR_R(color);
             rgb     = color & HALF_MASK;

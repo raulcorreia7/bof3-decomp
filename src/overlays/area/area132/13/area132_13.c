@@ -114,6 +114,11 @@ MATCH static void Area_UpdateMode_801F307C(void) {
     SYS_DISPATCH_BYTE(D_801F3E00, SELF(Actor)->header.mode);
 }
 
+static inline void Area_InitZubloRingWork(Actor* work, s32 active_word) {
+    ((s16*)work)[16] = 0;
+    ((s32*)work)[9]  = active_word;
+}
+
 /* func_801F30C0 */
 MATCH static void Area_ZubloRingStart(void) {
     Actor* work = SELF(Actor);
@@ -122,15 +127,14 @@ MATCH static void Area_ZubloRingStart(void) {
     s32    y = work->pos.y.fixed;
     s32    z = work->pos.z.fixed;
 
-    work->timer            = 64;
-    work2                  = SELF(Actor);
+    work->timer = 64;
+    work2       = SELF(Actor);
     /* FAKE: indexed stores across gravity and active_flags preserve the coordinate load order. */
-    MEM_PTR(s16, work)[16] = 0;
-    MEM_PTR(s32, work)[9]  = 0x1000000;
-    work->vel.x            = x;
-    work->vel.y            = y;
-    work->vel.z            = z;
-    work->args[1]          = z;
+    Area_InitZubloRingWork(work, 0x1000000);
+    work->vel.x   = x;
+    work->vel.y   = y;
+    work->vel.z   = z;
+    work->args[1] = z;
     work2->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
 }
@@ -228,7 +232,7 @@ MATCH static void func_801F37A4(u8* effect) {
 MATCH u8* Area_FindFreeEffectRow(void) {
     u8 i;
 
-    D_801F4A88 = MEM_PTR(u8, AREA_WORK);
+    D_801F4A88 = AREA_WORK_AS(u8);
     i          = 0u;
     do {
         if (D_801F4A88[0] != 0u) {
@@ -245,7 +249,7 @@ MATCH u8* Area_FindFreeEffectRow(void) {
 MATCH static void Area_ClearEffectRows(void) {
     u8 i;
 
-    D_801F4A88 = MEM_PTR(u8, AREA_WORK);
+    D_801F4A88 = AREA_WORK_AS(u8);
     i          = 0u;
     do {
         D_801F4A88[0] = 0u;
@@ -261,7 +265,7 @@ MATCH static u8 func_801F38B0(void) {
 
     Camera_SetMatrix(scratch);
     result     = 0;
-    D_801F4A88 = MEM_PTR(u8, AREA_WORK);
+    D_801F4A88 = AREA_WORK_AS(u8);
     index      = 0;
     do {
         if (D_801F4A88[0] != 0u) {

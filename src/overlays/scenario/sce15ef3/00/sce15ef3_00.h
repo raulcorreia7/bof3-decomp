@@ -5,12 +5,10 @@
 
 #include "overlays/scenario/scenario.h"
 
-#include "area/effects.h"
-
 #define SPARK_EMITTER_COUNT 8
 
 /* The scan bars follow the sprite sparks and the emitters. */
-#define g_ScanBars          MEM_PTR(ScanBar, AREA_WORK + SPRITE_SPARK_COUNT * sizeof(SpriteSpark) + SPARK_EMITTER_COUNT * sizeof(SparkEmitter))
+#define g_ScanBars          ((ScanBar*)(AREA_WORK_AS(u8) + SPRITE_SPARK_COUNT * sizeof(SpriteSpark) + SPARK_EMITTER_COUNT * sizeof(SparkEmitter)))
 
 /* D_801D27B0 */
 extern s8       g_SceneSparkEmitterOffsets[][2];

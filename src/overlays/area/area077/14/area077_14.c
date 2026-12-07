@@ -2,7 +2,6 @@
 /* The shared area.h gives this symbol no arguments; this image's function reads two. */
 #define Area_LighthouseDrawPanel Area_SharedVoidProto
 #include "area077_14.h"
-#include "menu/save_data.h"
 
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(77);

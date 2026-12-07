@@ -309,7 +309,7 @@ WorldMapRegion g_WorldMapRegions[WORLD_MAP_REGION_COUNT] = {
     {func_801F2F24, func_801F4604, func_801F41B0, func_801F3454, func_801F47A0, &D_801F4DE0, AREA_ID_MOMO_TOWER_WORLD_MAP, {0, 0, 0}},
     {func_801F2F20, func_801F45FC, func_801F41A8, func_801F3450, func_801F4798, &D_801F4DD4, AREA_ID_RHAPALA_WORLD_MAP, {0, 0, 0}},
     {func_801F3A50, func_801F512C, func_801F4CD8, func_801F3F80, func_801F52C8, &D_801F591C, AREA_ID_URKAN_TAPA_WORLD_MAP, {0, 0, 0}},
-    {func_801F2FB0, (Callback)0, (Callback)0, func_801F34E0, func_801F4238, (s32)0x00000000u, 104, {0, 0, 0}},
+    {func_801F2FB0, 0, 0, func_801F34E0, func_801F4238, (s32)0x00000000u, 104, {0, 0, 0}},
     {func_801F2EF0, func_801F45CC, func_801F4178, func_801F3420, func_801F4768, &D_801F4D90, AREA_ID_DAUNA_WORLD_MAP, {0, 0, 0}},
     {func_801F2F04, func_801F45E0, func_801F418C, func_801F3434, func_801F477C, &D_801F64E8, AREA_ID_STEEL_BEACH_MAP, {0, 0, 0}},
     {func_801F2E5C, func_801F4538, func_801F40E4, func_801F338C, func_801F46D4, &D_801F4D04, AREA_ID_KOMBINAT_WORLD_MAP, {0, 0, 0}},
@@ -527,13 +527,13 @@ u16 D_801C8384[28] = {0x0010, 0x0021, 0x002D, 0x0041, 0x0057, 0x0058, 0x0068, 0x
 /* Move pace handlers by ActorPace, called by the Actor_Run handlers with header.step; 7 rows. */
 /* D_801C83BC */
 ActorStepCallback g_ActorPaceStepHandlers[ACTOR_PACE_COUNT] = {
-    /* ACTOR_PACE_FREE */ (ActorStepCallback)Actor_PaceFree,
-    /* ACTOR_PACE_FREE_1 */ (ActorStepCallback)Actor_PaceFree,
-    /* ACTOR_PACE_FREE_2 */ (ActorStepCallback)Actor_PaceFree,
-    /* ACTOR_PACE_FREE_3 */ (ActorStepCallback)Actor_PaceFree,
-    /* ACTOR_PACE_PARTY_STEP */ (ActorStepCallback)Actor_PaceByPartyStep,
-    /* ACTOR_PACE_PARTY_STEP_DOUBLE */ (ActorStepCallback)Actor_PaceByPartyStepDouble,
-    /* ACTOR_PACE_PARTY_STEP_BIT1 */ (ActorStepCallback)Actor_PaceByPartyStepBit1,
+    /* ACTOR_PACE_FREE */ Actor_PaceFree,
+    /* ACTOR_PACE_FREE_1 */ Actor_PaceFree,
+    /* ACTOR_PACE_FREE_2 */ Actor_PaceFree,
+    /* ACTOR_PACE_FREE_3 */ Actor_PaceFree,
+    /* ACTOR_PACE_PARTY_STEP */ Actor_PaceByPartyStep,
+    /* ACTOR_PACE_PARTY_STEP_DOUBLE */ Actor_PaceByPartyStepDouble,
+    /* ACTOR_PACE_PARTY_STEP_BIT1 */ Actor_PaceByPartyStepBit1,
 };
 
 /* Field actor mode handlers by ActorMode, run by Actor_RunInteractions with header.mode; 11 rows. */
@@ -2010,7 +2010,7 @@ u8 D_801CD384[128] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00
 
 /* D_801CD404 */
 Callback g_PartyFollowerModeHandlers[15] = {Party_FollowerStart, Party_FollowerRun, Party_UpdateMoveStep, Area_WaitLeaderSwitch, Area_WaitMenu, Area_FollowerDoNothing, func_801BD394, func_801BD5A4,
-                                            Area_ClimbFollower,  (Callback)0,       (Callback)0,       (Callback)0,           (Callback)0,   (Callback)0,   Game_PartyFaceSceneCamera};
+                                            Area_ClimbFollower,  0,                 0,                    0,                     0,             0,                      Game_PartyFaceSceneCamera};
 
 /* D_801CD440 */
 Callback g_PartyFollowerStepHandlers[2] = {Party_FollowerWalk, Area_StepIdleActorTimer};

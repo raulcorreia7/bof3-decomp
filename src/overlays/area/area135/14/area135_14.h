@@ -4,9 +4,8 @@
 /* The world03/area135/14 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
-#include "sys/actor.h"
 #include "overlays/area/worlds/world03.h"
-#include "scenario/party.h"
+#include <stdio.h>
 
 /* The fixed work record the dispatch compares the work pointer against. */
 /* The area flag byte the request step sets. */

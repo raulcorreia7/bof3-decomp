@@ -1,6 +1,5 @@
 /* area175: code that recurs in other area overlays. */
 #include "area175_13.h"
-#include "menu/save_data.h"
 
 #include "shared/Area_InitSpin.inc.c"
 

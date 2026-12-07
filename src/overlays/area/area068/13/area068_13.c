@@ -1,6 +1,5 @@
 /* area068: one source file; the bytes show no boundary inside this image. */
 #include "area068_13.h"
-#include "menu/save_data.h"
 
 /* Frames the lowering and raising phases last, picked at random by Well_Begin. */
 u8 g_WellTimeLimits[WELL_TIME_LIMIT_COUNT] = {
@@ -578,7 +577,7 @@ Callback g_AreaModeHandlers[] = {
     Area_DoNothing_801F3530,
     Well_BeginRaise,
     Well_RaiseReady,
-    (Callback)Well_RaiseCount,
+    Well_RaiseCount,
     Well_RaiseRepeat,
     Area_DoNothing_801F375C,
     Well_TestRaiseCount,

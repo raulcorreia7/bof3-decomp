@@ -1,6 +1,5 @@
 /* The shisu base and topping steps and the panel tasks of the shisu menu. */
 #include "shisu_00.h"
-#include "menu/save_data.h"
 
 static void func_801D3320(MenuPanelTask* task);
 
@@ -275,7 +274,7 @@ MATCH static void func_801D3320(MenuPanelTask* task) {
         u8 shade;
         u8 flag;
 
-        if (MEM_PTR(u8, task->item_table)[i] != 0) {
+        if (task->item_table[i] != 0) {
             shade = 0;
             flag  = 0;
         } else {
@@ -283,12 +282,12 @@ MATCH static void func_801D3320(MenuPanelTask* task) {
             flag  = 1;
         }
         if (i != task->v.vars[2]) {
-            UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)((u32)task->pos.vy + (i * 13 + 0x1A)), shade, 0, D_801D9798[i], MEM_PTR(u8, task->item_table)[i], flag);
+            UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)((u32)task->pos.vy + (i * 13 + 0x1A)), shade, 0, D_801D9798[i], task->item_table[i], flag);
         } else {
-            if (MEM_PTR(u8, task->item_table)[i] != 0) {
-                UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)((u32)task->pos.vy + (i * 13 + 0x1A)), 7, 0, D_801D9798[i], MEM_PTR(u8, task->item_table)[i], 1);
+            if (task->item_table[i] != 0) {
+                UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)((u32)task->pos.vy + (i * 13 + 0x1A)), 7, 0, D_801D9798[i], task->item_table[i], 1);
             }
-            UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)(task->pos.vy + i * 13 + 0x18), shade, 0, D_801D9798[i], MEM_PTR(u8, task->item_table)[i], flag);
+            UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)(task->pos.vy + i * 13 + 0x18), shade, 0, D_801D9798[i], task->item_table[i], flag);
         }
         i++;
     } while (i < 4);

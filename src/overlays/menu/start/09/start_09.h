@@ -4,7 +4,6 @@
 /* The etc/start/09 save overlay's local declarations. */
 
 #include "shared/etc.h"
-#include <string.h>
 
 /* Save-directory entries and the address of the save file buffer (g_SaveHeader, then the save data). */
 #define SAVE_DIR_NAME_MAX    20

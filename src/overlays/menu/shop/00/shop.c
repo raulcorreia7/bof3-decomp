@@ -1,6 +1,5 @@
 /* The shop screen steps: buying, selling, price percent and equipping a bought item. */
 #include "shop_00.h"
-#include "menu/save_data.h"
 
 static void func_801D3710(void);
 static void Shop_PickPricePercent(u16* result_code);
@@ -1007,8 +1006,7 @@ MATCH static void Shop_PickPricePercent(u16* result_code) {
             break;
         }
     }
-    /* FAKE: retail reads Item_VitalHas as u8(s32). */
-    if (((u8 (*)(s32))Item_VitalHas)(VITAL_ITEM_FLIER) != 0) {
+    if ((Item_VitalHas(VITAL_ITEM_FLIER) & BYTE_MASK) != 0) {
         /* Unsigned compare matches retail's range test on the narrowed byte. */
         if ((u32)(D_80148699 - 6) < 2) {
             *result_code = 0x46;

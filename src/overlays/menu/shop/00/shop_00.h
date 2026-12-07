@@ -3,11 +3,7 @@
 
 /* The shop overlay's local declarations. */
 
-#include "game/character.h"
-#include "scenario/party.h"
 #include "shared/etc.h"
-#include "menu/save_data.h"
-#include <string.h>
 #include <stdio.h>
 
 /* Antique IDs: GAME.EMI item table, @source: wiki:data/records#gameemi-fixed-tables. */
@@ -15,8 +11,6 @@
 #define SHOP_ANTIQUE_COUNT            (ITEM_DRAGON_TEAR - ITEM_CLAY_VASE + 1U)
 #define SHOP_ANTIQUE_PRICE_MULTIPLIER 50
 
-/* The game clock's seconds byte. */
-#define SHOP_CLOCK_SECONDS_ADDR       0x8014496E
 #define g_AreaLoads                   ((s32**)g_AreaLoads)
 
 /* Kept: as an inline the frame grows 4 bytes (0xBC, retail 0xB8) and the do/while form moves bytes. */
@@ -57,15 +51,6 @@
             UI_ModeSet(UI_MODE_FADE_IN);             \
         }                                            \
     } while (0)
-
-ASSERT_OFFSET(MenuListPanel, pos, 0x04);
-ASSERT_OFFSET(MenuListPanel, type, 0x08);
-ASSERT_OFFSET(MenuListPanel, flags, 0x09);
-ASSERT_OFFSET(MenuListPanel, source, 0x0A);
-ASSERT_OFFSET(MenuListPanel, unk_0C, 0x0C);
-ASSERT_OFFSET(MenuListPanel, selected, 0x0D);
-ASSERT_OFFSET(MenuListPanel, unk_10, 0x10);
-ASSERT_OFFSET(MenuListPanel, names, 0x20);
 
 /* The scratchpad work row behind g_Self while Shop_CampRestRestoreArea fills it from the selection table (three words per row). */
 typedef struct ShopSelection {
@@ -150,9 +135,9 @@ extern char        g_SaveSlotLevelFormat[];
 extern char        g_SaveSlotTimeFormat[];
 extern char        g_SaveSlotTimeColon[];
 /* D_801D0E58 */
-extern char        g_SaveCardPortLabelFirst[];
+extern u8          g_SaveCardPortLabelFirst[];
 /* D_801D0E5C */
-extern char        g_SaveCardPortLabelSecond[];
+extern u8          g_SaveCardPortLabelSecond[];
 extern char        D_801D0E60[];
 extern char        D_801D0E64[];
 extern char        D_801D0E68[];
@@ -282,13 +267,21 @@ extern u8*              g_MenuCommandLabels[];
 extern u8               g_MenuCommandRows[][5];
 /* D_801E5B7C */
 extern u8*              g_MenuAbilityListNames[4];
-extern u8               D_801E5BC8[];
+
+typedef struct PartySwapCell {
+    u16 x;
+    u16 y;
+    u8  compact;
+    u8  pad_05;
+} PartySwapCell;
+
+extern PartySwapCell D_801E5BC8[3][2];
 /* D_801E5BEC */
-extern Callback         g_PartySwapSubStepHandlers[PARTY_SWAP_STEP_COUNT];
+extern Callback      g_PartySwapSubStepHandlers[PARTY_SWAP_STEP_COUNT];
 /* D_801E5BFC */
-extern Callback         g_PartySwapOpenStepHandlers[PARTY_SWAP_SUB0_COUNT];
+extern Callback      g_PartySwapOpenStepHandlers[PARTY_SWAP_SUB0_COUNT];
 /* D_801E5C08 */
-extern Callback         g_PartySwapReplaceStepHandlers[PARTY_SWAP_SUB3_COUNT];
+extern Callback      g_PartySwapReplaceStepHandlers[PARTY_SWAP_SUB3_COUNT];
 
 typedef VECTOR BoatPartyPos;
 

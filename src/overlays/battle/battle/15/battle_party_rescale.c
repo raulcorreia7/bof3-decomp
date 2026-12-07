@@ -1,6 +1,5 @@
 /* The rescaling of party stats and panels, the learned abilities and the formation stats. */
 #include "battle_15.h"
-#include "menu/save_data.h"
 
 static void Battle_RescalePanel(Character* rec, s32 slot);
 static bool Battle_RollLearn(s32 slot);

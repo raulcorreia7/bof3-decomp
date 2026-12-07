@@ -3,21 +3,22 @@
 #include "menu/save_data.h"
 
 static void Boss_EnemyScriptMode(s32 mode);
-static void Boss_EnemyScriptModeEnemy2(s32 mode);
+static void Boss_RunPartnerScript(s32 mode);
 static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
-static void func_800C2348(void);
-static void func_800C243C(void);
-static u8   func_800C2138(u32 mode);
+static void Boss_ChooseRescueEnding(void);
+static void Boss_EndRescueBattle(void);
+static u8   Boss_RunRescueEvent(u32 mode);
 
 /* func_800C181C */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
 
-MATCH void func_800C1860(void) {
-    g_BattleCurrentEnemy->script         = D_800C25D8;
-    g_BattleCurrentEnemy->script_handler = func_800C18FC;
-    g_BattleCurrentEnemy->sound_ids      = D_800C2608;
+/* func_800C1860 */
+MATCH void Boss_InitCaptorScript(void) {
+    g_BattleCurrentEnemy->script         = g_BossCaptorScripts;
+    g_BattleCurrentEnemy->script_handler = Boss_RunCaptorScript;
+    g_BattleCurrentEnemy->sound_ids      = g_BossCaptorSoundIds;
     SELF(PartyMember)->header.mode       = 2;
     if (g_Battle.encounter == 0xD) {
         g_BattleCurrentEnemy->base.max_hp  = 0xFFFF;
@@ -30,11 +31,12 @@ MATCH void func_800C1860(void) {
 }
 
 /* func_800C18FC */
-MATCH void func_800C18FC(s32 mode) {
-    D_800C2650[(u8)mode]();
+MATCH void Boss_RunCaptorScript(s32 mode) {
+    g_BossCaptorScriptHandlers[(u8)mode]();
 }
 
-MATCH static void func_800C1934(void) {
+/* func_800C1934 */
+MATCH static void Boss_SpeakCaptorLines(void) {
     register u8* flags;
 
     if (g_Battle.encounter != 0x10) {
@@ -59,7 +61,8 @@ MATCH static void func_800C1934(void) {
     *flags |= 0x20;
 }
 
-MATCH void func_800C1A04(void) {
+/* func_800C1A04 */
+MATCH void Boss_KeepCaptorAlive(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
@@ -74,13 +77,14 @@ MATCH void Boss_DoNothing(void) {
 
 /* func_800C1A34 */
 MATCH static void Boss_UpdateMode_800C1A34(void) {
-    SYS_DISPATCH_TASK(D_800C265C, mode, g_Self);
+    SYS_DISPATCH_TASK(g_BossSidekickModeHandlers, mode, g_Self);
 }
 
-MATCH static void func_800C1A78(void) {
-    g_BattleCurrentEnemy->script         = D_800C25E4;
+/* func_800C1A78 */
+MATCH static void Boss_InitSidekickScript(void) {
+    g_BattleCurrentEnemy->script         = g_BossSidekickScripts;
     g_BattleCurrentEnemy->script_handler = Boss_EnemyScriptMode;
-    g_BattleCurrentEnemy->sound_ids      = D_800C2610;
+    g_BattleCurrentEnemy->sound_ids      = g_BossSidekickSoundIds;
     SELF(PartyMember)->header.mode       = 2;
     if (g_Battle.encounter == 0xD) {
         g_BattleCurrentEnemy->base.max_hp  = 0xFFFF;
@@ -96,7 +100,8 @@ MATCH static void func_800C1A78(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
-MATCH static void func_800C1B4C(void) {
+/* func_800C1B4C */
+MATCH static void Boss_SpeakSidekickLines(void) {
     u8           flags;
     volatile u8* live;
 
@@ -128,7 +133,8 @@ MATCH static void func_800C1B4C(void) {
     }
 }
 
-MATCH static void func_800C1C4C(void) {
+/* func_800C1C4C */
+MATCH static void Boss_ClampSidekickHP(void) {
     EnemyBattler* work;
 
     if ((g_Battle.encounter == 16) && (g_Battle.active_battler == 8)) {
@@ -149,31 +155,34 @@ MATCH static void Boss_DoNothing_800C1CBC(void) {
 
 /* func_800C1CC4 */
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_UpdateModeEnemy2.inc.c"
+#include "overlays/boss/shared/Boss_RunPartnerMode.inc.c"
 
-MATCH static void func_800C1D08(void) {
+/* func_800C1D08 */
+MATCH static void Boss_InitNinaScript(void) {
     EnemyBattler* work;
 
     work                           = g_BattleCurrentEnemy;
-    work->script                   = D_800C25F0;
-    work->script_handler           = Boss_EnemyScriptModeEnemy2;
-    work->sound_ids                = D_800C2618;
+    work->script                   = g_BossNinaCaptiveScripts;
+    work->script_handler           = Boss_RunPartnerScript;
+    work->sound_ids                = g_BossNinaSoundIds;
     SELF(PartyMember)->facing      = FACING_UP;
     SELF(PartyMember)->header.mode = 2;
 }
 
 /* func_800C1D58 */
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_UpdateStepEnemy2.inc.c"
+#include "overlays/boss/shared/Boss_RunPartnerStep.inc.c"
 
-MATCH static void func_800C1D9C(void) {
+/* func_800C1D9C */
+MATCH static void Boss_StartNinaFlee(void) {
     Area_SceneSelectRecord(0xF9);
     SELF(PartyMember)->unk_24 &= 0xFE;
     Script_Select(2);
     SELF(PartyMember)->header.step++;
 }
 
-MATCH static void func_800C1DF4(void) {
+/* func_800C1DF4 */
+MATCH static void Boss_MoveNinaFlee(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -188,16 +197,17 @@ MATCH static void func_800C1DF4(void) {
 
 /* func_800C1E58 */
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.inc.c"
+#include "overlays/boss/shared/Boss_RunPartnerScript.inc.c"
 
-MATCH static void func_800C1E90(void) {
+/* func_800C1E90 */
+MATCH static void Boss_UpdateNinaTurn(void) {
     u8* flags;
 
     flags = &g_Battle.boss_flags;
     if (*flags & 0x1) {
         g_Battle.action_type = 3;
-    } else if (D_800C26E0 != 0) {
-        D_800C26E0--;
+    } else if (g_BossNinaEscapeTurns != 0) {
+        g_BossNinaEscapeTurns--;
         g_Battle.action_type = BATTLE_ACTION_NONE;
     } else {
         g_Battle.action_type     = BATTLE_ACTION_ATTACK;
@@ -207,16 +217,17 @@ MATCH static void func_800C1E90(void) {
     }
 }
 
-MATCH static void func_800C1F24(void) {
+/* func_800C1F24 */
+MATCH static void Boss_RevealNinaSprite(void) {
     u8* flags;
 
     func_801D9484();
     SYS_CopyString(*g_TextVariables, g_SaveData.characters[D_80181B11].name, 8);
     func_801DE560(2, 0, 0, 45, UI_MessageGetText(0x25U));
-    D_800C26E0 = 0;
+    g_BossNinaEscapeTurns = 0;
     Party_MemberLoadSprite(CHAR_ID_NINA_YOUNG, 1);
     SELF(PartyMember)->unk_29    = 4;
-    g_BattleCurrentEnemy->script = D_800C25FC;
+    g_BattleCurrentEnemy->script = g_BossNinaRevealedScripts;
     Script_Select((SELF(PartyMember)->facing + 4) & BYTE_MASK);
     flags = &g_Battle.boss_flags;
     *flags |= 0x40;
@@ -249,14 +260,16 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_EndBattle.inc.c"
 
-MATCH static void func_800C20D8(void) {
-    g_Battle.choose_ending_hook = func_800C2348;
-    g_Battle.end_hook           = func_800C243C;
-    g_Battle.boss_event_hook    = func_800C2138;
-    D_800C26E0                  = RANDOM_MASK(2) + 8;
+/* func_800C20D8 */
+MATCH static void Boss_InstallRescueHooks(void) {
+    g_Battle.choose_ending_hook = Boss_ChooseRescueEnding;
+    g_Battle.end_hook           = Boss_EndRescueBattle;
+    g_Battle.boss_event_hook    = Boss_RunRescueEvent;
+    g_BossNinaEscapeTurns       = RANDOM_MASK(2) + 8;
 }
 
-MATCH static u8 func_800C2138(u32 mode) {
+/* func_800C2138 */
+MATCH static u8 Boss_RunRescueEvent(u32 mode) {
     u8* flags;
 
     switch ((u8)mode) {
@@ -274,17 +287,17 @@ MATCH static u8 func_800C2138(u32 mode) {
             break;
         case BOSS_EVENT_TURN_END:
             flags = &g_Battle.boss_flags;
-            if ((*flags & 0x40) || D_800C26E0) {
+            if ((*flags & 0x40) || g_BossNinaEscapeTurns) {
                 break;
             }
             func_801D9484();
             SYS_CopyString(*g_TextVariables, g_SaveData.characters[D_80181B11].name, 8);
             func_801DE560(2, 0, 0, 0x2D, UI_MessageGetText(0x25U));
-            D_800C26E0 = 0;
+            g_BossNinaEscapeTurns = 0;
             SELF_SET(&D_801EB860);
             g_BattleCurrentEnemy = (EnemyBattler*)&D_801EB860;
             Party_MemberLoadSprite(1, 1);
-            g_BattleCurrentEnemy->script = D_800C25FC;
+            g_BattleCurrentEnemy->script = g_BossNinaRevealedScripts;
             SELF(PartyMember)->unk_29    = 4;
             Script_Select((SELF(PartyMember)->facing + 4) & BYTE_MASK);
             *flags |= 0x40;
@@ -297,7 +310,8 @@ MATCH static u8 func_800C2138(u32 mode) {
     return 0;
 }
 
-MATCH static void func_800C2348(void) {
+/* func_800C2348 */
+MATCH static void Boss_ChooseRescueEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
         *g_ScriptVars               = 0x14;
         g_Battle.outcome.reward_exp = ENEMY_COMBATANT(3).exp + ENEMY_COMBATANT(4).exp;
@@ -317,7 +331,8 @@ MATCH static void func_800C2348(void) {
     g_GameFlags &= 0xFF7F;
 }
 
-MATCH static void func_800C243C(void) {
+/* func_800C243C */
+MATCH static void Boss_EndRescueBattle(void) {
     if (!(g_Battle.outcome.result & BATTLE_RESULT_VICTORY)) {
         if (!(g_Battle.boss_flags & 0x1)) {
             Battle_ShowActorEntry(2);
@@ -353,40 +368,50 @@ MATCH static void func_800C243C(void) {
     }
 }
 
-u8 D_800C25D8[12] = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82, 0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
+/* D_800C25D8 */
+u8 g_BossCaptorScripts[12] = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82, 0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
 
-u8 D_800C25E4[12] = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82, 0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
+/* D_800C25E4 */
+u8 g_BossSidekickScripts[12] = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82, 0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
 
-u8 D_800C25F0[12] = {0x05, 0x85, 0x01, 0x81, 0x05, 0x05, 0x01, 0x81, 0x05, 0x85, 0x00, 0x00};
+/* D_800C25F0 */
+u8 g_BossNinaCaptiveScripts[12] = {0x05, 0x85, 0x01, 0x81, 0x05, 0x05, 0x01, 0x81, 0x05, 0x85, 0x00, 0x00};
 
-u8 D_800C25FC[12] = {0x05, 0x05, 0x0D, 0x0D, 0x11, 0x11, 0x01, 0x01, 0x05, 0x05, 0x00, 0x00};
+/* D_800C25FC */
+u8 g_BossNinaRevealedScripts[12] = {0x05, 0x05, 0x0D, 0x0D, 0x11, 0x11, 0x01, 0x01, 0x05, 0x05, 0x00, 0x00};
 
-u16 D_800C2608[4] = {0x0600, 0x0600, 0x0602, 0xFFFF};
+/* D_800C2608 */
+u16 g_BossCaptorSoundIds[4] = {0x0600, 0x0600, 0x0602, 0xFFFF};
 
-u16 D_800C2610[4] = {0x0600, 0x0600, 0x0603, 0xFFFF};
+/* D_800C2610 */
+u16 g_BossSidekickSoundIds[4] = {0x0600, 0x0600, 0x0603, 0xFFFF};
 
-u16 D_800C2618[4] = {0x0601, 0x0601, 0x0400, 0xFFFF};
+/* D_800C2618 */
+u16 g_BossNinaSoundIds[4] = {0x0601, 0x0601, 0x0400, 0xFFFF};
 
 /* D_800C2620 */
-Callback g_BossModeHandlers[12] = {func_800C1860,         Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+Callback g_BossModeHandlers[12] = {Boss_InitCaptorScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                                    Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
-Callback D_800C2650[3] = {func_800C1934, func_800C1A04, Boss_DoNothing};
+/* D_800C2650 */
+Callback g_BossCaptorScriptHandlers[3] = {Boss_SpeakCaptorLines, Boss_KeepCaptorAlive, Boss_DoNothing};
 
-Callback D_800C265C[12] = {func_800C1A78,         Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                           Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+/* D_800C265C */
+Callback g_BossSidekickModeHandlers[12] = {Boss_InitSidekickScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                           Battle_EnemyUpdateHit,   Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 /* D_800C268C */
-Callback g_BossEnemyScriptModeHandlers[3] = {func_800C1B4C, func_800C1C4C, Boss_DoNothing_800C1CBC};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_SpeakSidekickLines, Boss_ClampSidekickHP, Boss_DoNothing_800C1CBC};
 
 /* D_800C2698 */
-Callback g_BossModeEnemy2Handlers[12] = {func_800C1D08,         Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle, Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                         Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Boss_UpdateStepEnemy2,  Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossPartnerModeHandlers[12] = {Boss_InitNinaScript,   Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle, Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                          Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Boss_RunPartnerStep,    Battle_EnemyDoNothing,       func_801E5288};
 
 /* D_800C26C8 */
-Callback g_BossEnemy2StepHandlers[3] = {func_800C1D9C, func_800C1DF4, Battle_EnemyEndEscape};
+Callback g_BossPartnerStepHandlers[3] = {Boss_StartNinaFlee, Boss_MoveNinaFlee, Battle_EnemyEndEscape};
 
 /* D_800C26D4 */
-Callback g_BossEnemyScriptEnemy2ModeHandlers[3] = {func_800C1E90, func_800C1F24, Boss_DoNothing_800C2004};
+Callback g_BossPartnerScriptHandlers[3] = {Boss_UpdateNinaTurn, Boss_RevealNinaSprite, Boss_DoNothing_800C2004};
 
-u8 D_800C26E0 = 0x00;
+/* D_800C26E0 */
+u8 g_BossNinaEscapeTurns = 0x00;

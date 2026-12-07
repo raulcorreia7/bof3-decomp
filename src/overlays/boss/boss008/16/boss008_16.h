@@ -7,14 +7,18 @@
 
 /* The scratchpad work area is a PartyMember record in this image. */
 
-extern u8       D_800C264C[];
-extern u16      D_800C2658[];
-extern Callback D_800C26A8[];
-extern Callback D_800C26B0[];
+/* D_800C264C */
+extern u8       g_BossElementalScripts[];
+/* D_800C2658 */
+extern u16      g_BossElementalSoundIds[];
+/* D_800C26A8 */
+extern Callback g_BossDefeatSubStepHandlers[];
+/* D_800C26B0 */
+extern Callback g_BossDissolvePhaseHandlers[];
 /* D_800C2744 */
-extern Callback g_BossEnemy4ModeHandlers[];
+extern Callback g_BossFourthModeHandlers[];
 /* D_800C2774 */
-extern Callback g_BossEnemyScriptEnemy4ModeHandlers[];
+extern Callback g_BossFourthScriptHandlers[];
 
 /* The enemy-work mode dispatch each installer publishes at script_handler. */
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss008+16.toml. */
@@ -32,7 +36,8 @@ extern Callback g_BossEnemyScriptEnemy4ModeHandlers[];
     SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[0].unk_5A
 
 /* One enemy type's colour, from type 8 up. */
-extern RGBU8 D_800C2640[];
+/* D_800C2640 */
+extern RGBU8 g_BossDissolveColors[];
 void         func_801D9DBC(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans);
 
 void Boss_DoNothing(void);

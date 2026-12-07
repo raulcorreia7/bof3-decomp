@@ -1,6 +1,5 @@
 /* The inventory window and the save slot row shared by the menu overlays. */
 #include "start_08.h"
-#include "menu/save_data.h"
 
 /* func_801DFBF4 */
 #include "overlays/menu/shared/Menu_DrawInventoryWindow.inc.c"

@@ -4,9 +4,9 @@
 /* The scenario/scena06/00 overlay's local declarations. Only this image
  * includes the file. */
 
-#include "engine/slus/slus.h"
 #include "overlays/scenario/scenario.h"
-#include "sys/exe.h"
+#include "engine/slus/slus.h"
+#include <strings.h>
 
 void func_801FD29C(void);
 

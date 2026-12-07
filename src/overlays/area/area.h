@@ -4,22 +4,9 @@
 /* The area group's declarations: the symbols two or more area images read or call. */
 
 #include "game.h"
-#include "area/map.h"
-#include "sys/exe.h"
-#include "sys/scene.h"
-#include "gfx/vram.h"
-#include "area/fishing.h"
-#include "sys/actor.h"
-#include "menu/save_data.h"
-#include "menu/inventory.h"
-#include "menu/panel.h"
-#include "scenario/party.h"
-#include "common/facing.h"
-#include "scenario/runtime.h"
-#include "common/util.h"
 #include "area/effects.h"
-#include <memory.h>
-#include <stdio.h>
+#include "scenario/runtime.h"
+#include "menu/save_data.h"
 
 void func_801576FC(u8* record);
 
@@ -249,7 +236,7 @@ static inline void Area_ClaimPartyActor(s32 slot, const u8* table, s32 type) {
 static inline void Area_RunBundleObjects(void) {
     u8* record;
 
-    record = MEM_PTR(u8, MAP_BUNDLE_BASE + g_AreaMapBundle.object_list_28 * 4);
+    record = (u8*)AREA_MAP_SECTION(g_AreaMapBundle.object_list_28);
     while (LOWU(((AreaMapObjectHeader*)record)->tag) != 0) {
         func_801576FC(record);
         record += ((AreaMapObjectHeader*)record)->body_size * 4 + 4;

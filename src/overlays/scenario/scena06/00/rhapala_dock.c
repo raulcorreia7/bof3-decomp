@@ -1,6 +1,5 @@
 /* scena06: rhapala dock. */
 #include "scena06_00.h"
-#include "menu/save_data.h"
 
 /* func_801F7C6C */
 MATCH static void Scene_RhapalaDockPart1Run(void) {

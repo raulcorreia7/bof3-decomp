@@ -1,7 +1,5 @@
 /* The start menu steps: new game defaults, the first steps and the command step 6. */
 #include "start_08.h"
-#include "menu/save_data.h"
-#include "area/map.h"
 
 static void Menu_StartOpenCharacterPanels(void);
 static s32  func_801D2190(void);

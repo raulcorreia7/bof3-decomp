@@ -1,6 +1,5 @@
 /* The shop panel modes: message, commands, zenny, equipment stat, items and cue panels. */
 #include "shop_00.h"
-#include "menu/save_data.h"
 
 static void Shop_DrawItems(MenuListPanel* panel);
 static void Shop_DrawSortWindow(MenuPanelTask* panel);

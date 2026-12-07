@@ -201,9 +201,6 @@ MATCH s32 func_801F33A8(s32 x, s32 y) {
     return 1;
 }
 
-#include "menu/save_data.h"
-#include "common.h"
-
 /* FAKE: the scene event reads stay on the symbol cells; as record members they moved the schedule. */
 MATCH void func_801F34A0(void) {
     u8 state;

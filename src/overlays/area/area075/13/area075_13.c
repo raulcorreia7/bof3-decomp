@@ -1,6 +1,5 @@
 /* area075: one source file; the bytes show no boundary inside this image. */
 #include "area075_13.h"
-#include "menu/save_data.h"
 
 static void func_801F2E64(s32 phase, s32 semi_trans);
 static void Area_ContestReset(void);
@@ -694,7 +693,6 @@ MATCH static void Area_ContestDrawCounters(void) {
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/UI_WindowDrawPanel.inc.c"
-#include "common.h"
 
 /* func_801F4FCC */
 MATCH static void Area_DoNothing_801F4FCC(void) {
@@ -702,7 +700,7 @@ MATCH static void Area_DoNothing_801F4FCC(void) {
 
 /* D_801F4FD4 */
 Callback g_AreaModeHandlers[] = {
-    (Callback)func_801F2CE4,
+    func_801F2CE4,
     func_801F2D88,
     func_801F2DD8,
 };

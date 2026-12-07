@@ -1,7 +1,6 @@
 /* area121: code that recurs in other area overlays. */
 #include "area121_14.h"
-#include "area/map.h"
-#include "scenario/state.h"
+#include "overlays/area/shared/Area_UpdateTorchGauge.h"
 
 static void Area_UpdateRunGauge(void);
 static void Area_SteelBeachWalkLeaderStep(void);
@@ -111,8 +110,6 @@ MATCH static void Area_UpdateMode_801F5918(void) {
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_TorchGaugeDraw.inc.c"
-
-#include "overlays/area/shared/Area_UpdateTorchGauge.h"
 
 /* func_801F5B90 */
 /* Shared code, placed here for link order. */

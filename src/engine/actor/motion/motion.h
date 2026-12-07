@@ -6,9 +6,9 @@
 
 void Actor_ClearVelocity(void);
 /* func_8015C2D4 */
-s8   Actor_MovementInit(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, s32 flags);
+s8   Actor_MovementInit(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
 /* func_8015C540 */
-s8   Actor_MovementStep(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
+s8   Actor_MovementStep(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
 /* func_8015C9CC */
 void Actor_ApplyVelocity(void);
 /* func_801A0AE4 */
@@ -26,13 +26,13 @@ void Actor_RunRequestScript(u8* record);
 /* func_801A1A58 */
 bool Actor_IsAheadInHomeBox(Actor* actor);
 /* func_801A225C */
-s32  Actor_PaceFree(s32 unused, s32 divisor, s32 flag_bits);
+u8   Actor_PaceFree(Actor* unused, u8 divisor, s32 flag_bits);
 /* func_801A22CC */
-s32  Actor_PaceByPartyStep(Actor* value_a, s32 value_b, u8 flag_bits);
+u8   Actor_PaceByPartyStep(Actor* value_a, u8 value_b, s32 flag_bits);
 /* func_801A239C */
-s32  Actor_PaceByPartyStepDouble(Actor* value_a, s32 value_b, u8 flag_bits);
+u8   Actor_PaceByPartyStepDouble(Actor* value_a, u8 value_b, s32 flag_bits);
 /* func_801A246C */
-s32  Actor_PaceByPartyStepBit1(Actor* value_a, s32 value_b, s32 flag_bits);
+u8   Actor_PaceByPartyStepBit1(Actor* value_a, u8 value_b, s32 flag_bits);
 /* func_801A271C */
 void Actor_RunRouteWait(Actor* record);
 /* func_801A275C */

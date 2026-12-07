@@ -1,6 +1,5 @@
 /* The event slots and the messages queued by scripts. */
 #include "battle_03.h"
-#include "menu/save_data.h"
 
 static u8 Battle_IsEventIdle(s8 event_type);
 

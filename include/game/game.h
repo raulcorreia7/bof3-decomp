@@ -69,6 +69,10 @@ typedef struct PaletteAnimationStep {
     u8 frames;      /* 0x03 */
 } PaletteAnimationStep;
 
+ASSERT_OFFSET(PaletteAnimationStep, dest_column, 0x00);
+ASSERT_OFFSET(PaletteAnimationStep, src_column, 0x01);
+ASSERT_OFFSET(PaletteAnimationStep, count, 0x02);
+ASSERT_OFFSET(PaletteAnimationStep, frames, 0x03);
 ASSERT_SIZE(PaletteAnimationStep, 0x04);
 
 /* One 0x10-byte slot of the palette animation table at g_PaletteAnimations; bit 0 of flags marks it in use. */
@@ -82,6 +86,10 @@ typedef struct GraphicsPaletteAnimation {
     u8*                   owner;
 } GraphicsPaletteAnimation;
 
+ASSERT_OFFSET(GraphicsPaletteAnimation, flags, 0x00);
+ASSERT_OFFSET(GraphicsPaletteAnimation, source_table, 0x04);
+ASSERT_OFFSET(GraphicsPaletteAnimation, current_entry, 0x08);
+ASSERT_OFFSET(GraphicsPaletteAnimation, owner, 0x0C);
 ASSERT_SIZE(GraphicsPaletteAnimation, 0x10);
 
 /* D_80145BD4 */

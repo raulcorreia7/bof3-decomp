@@ -1,6 +1,6 @@
 /* The flock of birds and the world map clouds shared by the area overlays. */
 #include "area016_13.h"
-#include "menu/save_data.h"
+#include "overlays/area/shared/world_cloud.h"
 
 /* Holds the text stream's offset in the 0x80010000 block. */
 
@@ -55,8 +55,6 @@ MATCH void func_801F4610(void) {
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"
-
-#include "overlays/area/shared/world_cloud.h"
 
 /* FAKE: the vertex stores cast to s16 inline to keep retail's add order. CLEANUP: name the vertex fields. */
 MATCH void func_801F4768(void) {

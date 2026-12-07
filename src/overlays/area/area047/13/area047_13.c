@@ -172,7 +172,7 @@ MATCH static void Area_AllocRing(void) {
     u8* p;
     u8  i;
 
-    p = MEM_PTR(u8, AREA_WORK);
+    p = AREA_WORK_AS(u8);
     for (i = 0; i < AREA_RING_COUNT; i++) {
         if (p[AREA_RING_FLAG_OFFSET] == 0) {
             p[AREA_RING_FLAG_OFFSET]     = 1;
@@ -193,7 +193,7 @@ MATCH static u8 Area_RingEffectStep(void) {
     u8              i;
 
     alive = 0;
-    ring  = MEM_PTR(AreaRingEffect, AREA_WORK);
+    ring  = AREA_WORK_AS(AreaRingEffect);
     i     = 0;
     shade = 0x20;
     pos   = &g_Game.members[0].pos.x.fixed;

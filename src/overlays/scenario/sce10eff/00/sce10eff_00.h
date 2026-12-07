@@ -1,9 +1,7 @@
 #ifndef OVERLAY_SCENARIO_SCE10EFF_00_H
 #define OVERLAY_SCENARIO_SCE10EFF_00_H
 
-#include "common/geometry.h"
 #include "overlays/scenario/scenario.h"
-#include "menu/gameui.h"
 
 /* rsin/rcos take 4096 (ONE) units per turn. */
 #define SCE10EFF_ORBIT_STEPS          128
@@ -37,7 +35,7 @@
 /* Projected scenario bands. */
 typedef struct SceneBandEffect {
     u8             pad_00[0x01];
-    /* 0x01 */ u8  unk_01;     /* bumped once per record batch */
+    /* 0x01 */ u8  mode;       /* indexes D_801D0C04; bumped once per record batch */
     /* 0x02 */ u8  state;      /* indexes the g_SceneBandEffectStates state table */
     /* 0x03 */ u8  step_index; /* indexes the g_SceneBandPart0Steps sub-table; bumped once per step */
     /* 0x04 */ u8  orbit_seed; /* seeds the orbit counter */

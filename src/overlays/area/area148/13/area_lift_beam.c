@@ -1,6 +1,5 @@
 /* area148: code that recurs in other area overlays. */
 #include "area148_13.h"
-#include "menu/save_data.h"
 
 static void Area_LiftBeamDraw(s32 mode, s32 value);
 

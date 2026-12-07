@@ -1,5 +1,3 @@
-#include "menu/gameui.h"
-
 /* func_801F386C, func_801F2C18 */
 MATCH void Fairy_AnswerWaitForNightfall(void) {
     MESSAGE_REQUEST_CLEAR();
@@ -9,8 +7,6 @@ MATCH void Fairy_AnswerWaitForNightfall(void) {
         g_ScenarioState.sub_step = 3;
     }
 }
-
-#include "menu/gameui.h"
 
 /* func_801F389C, func_801F2C48 */
 MATCH void Fairy_AnswerReplayScene(void) {
@@ -24,8 +20,6 @@ MATCH void Fairy_AnswerReplayScene(void) {
     }
 }
 
-#include "menu/gameui.h"
-
 /* func_801F38E8, func_801F2C94 */
 MATCH void FairyMusician_AnswerPlaySongs(void) {
     if (g_UIMessageChoice == 1) {
@@ -35,8 +29,6 @@ MATCH void FairyMusician_AnswerPlaySongs(void) {
         MESSAGE_REQUEST_CLEAR();
     }
 }
-
-#include "menu/gameui.h"
 
 /* func_801F392C, func_801F2CD8 */
 MATCH void FairyCopyShop_AnswerGiveItem(void) {
@@ -48,14 +40,10 @@ MATCH void FairyCopyShop_AnswerGiveItem(void) {
     }
 }
 
-#include "overlays/area/shared/WorldAreaRequest.h"
-
 /* func_801F3970, func_801F2D1C */
 MATCH void FairyCopyShop_AnswerConfirmItem(void) {
     WORLD_SELECT_ANSWER_MESSAGE(MSG_AREA175_ASK_CHOOSE_OTHER, MSG_AREA175_COPY_SHOP_WORKING);
 }
-
-#include "menu/gameui.h"
 
 /* func_801F3998, func_801F2D44 */
 MATCH void FairyCopyShop_AnswerChooseOther(void) {
@@ -68,8 +56,6 @@ MATCH void FairyCopyShop_AnswerChooseOther(void) {
     }
 }
 
-#include "menu/gameui.h"
-
 /* func_801F39EC, func_801F2D98 */
 MATCH void FairyCasino_AnswerPlayGames(void) {
     if (MENU_SELECTION_IDLE()) {
@@ -80,21 +66,15 @@ MATCH void FairyCasino_AnswerPlayGames(void) {
     }
 }
 
-#include "overlays/area/shared/WorldAreaRequest.h"
-
 /* func_801F3A34, func_801F2DE0 */
 MATCH void FairyCasino_AnswerHighLowRulesKnown(void) {
     WORLD_SELECT_ANSWER_MESSAGE(MSG_AREA175_EXPLAIN_HIGH_LOW_RULES, MESSAGE_NONE);
 }
 
-#include "overlays/area/shared/WorldAreaRequest.h"
-
 /* func_801F3A5C, func_801F2E08 */
 MATCH void FairyCasino_AnswerHighLowRulesUnderstood(void) {
     WORLD_SELECT_ANSWER_MESSAGE(MSG_AREA175_EXPLAIN_HIGH_LOW_RULES, MESSAGE_NONE);
 }
-
-#include "menu/gameui.h"
 
 /* func_801F3A84, func_801F2E30 */
 MATCH void FairyCasino_AnswerHighLowKeepPlaying(void) {
@@ -105,8 +85,6 @@ MATCH void FairyCasino_AnswerHighLowKeepPlaying(void) {
         D_801F294D               = 0xA;
     }
 }
-
-#include "menu/gameui.h"
 
 /* func_801F3AC8, func_801F2E74 */
 MATCH void FairyCasino_AnswerGameChoice(void) {
@@ -122,14 +100,10 @@ MATCH void FairyCasino_AnswerGameChoice(void) {
     }
 }
 
-#include "overlays/area/shared/WorldAreaRequest.h"
-
 /* func_801F3B4C, func_801F2EF8 */
 MATCH void FairyCasino_AnswerNumbersRulesNeeded(void) {
     WORLD_SELECT_ANSWER_MESSAGE(MSG_AREA175_EXPLAIN_NUMBERS_RULES, MESSAGE_NONE);
 }
-
-#include "overlays/area/shared/WorldAreaRequest.h"
 
 /* func_801F3B74, func_801F2F20 */
 MATCH void FairyCasino_AnswerNumbersRulesUnderstood(void) {
@@ -139,8 +113,6 @@ MATCH void FairyCasino_AnswerNumbersRulesUnderstood(void) {
 /* func_801F3B9C, func_801F2F48 */
 MATCH void FairyCasino_AnswerNumbersGiveUp(void) {
 }
-
-#include "menu/gameui.h"
 
 /* func_801F3BA4, func_801F2F50 */
 MATCH void FairyCasino_AnswerNumbersPlayAgain(void) {
@@ -159,8 +131,6 @@ MATCH void FairyCasino_AnswerNumbersPlayAgain(void) {
     D_801F294F               = 1;
 }
 
-#include "menu/gameui.h"
-
 /* func_801F3C08, func_801F2FB4 */
 MATCH void FairyCasino_AnswerPickNumbersInvite(void) {
     if (MENU_SELECTION_IDLE()) {
@@ -171,14 +141,10 @@ MATCH void FairyCasino_AnswerPickNumbersInvite(void) {
     }
 }
 
-#include "overlays/area/shared/WorldAreaRequest.h"
-
 /* func_801F3C4C, func_801F2FF8 */
 MATCH void FairyCasino_AnswerPickNumbersRulesRemembered(void) {
     WORLD_SELECT_ANSWER_MESSAGE(MSG_AREA175_EXPLAIN_NUMBERS_DEMO, MESSAGE_NONE);
 }
-
-#include "overlays/area/shared/WorldAreaRequest.h"
 
 /* func_801F3C74, func_801F3020 */
 MATCH void FairyCasino_AnswerPickNumbersRulesUnderstood(void) {
@@ -189,14 +155,10 @@ MATCH void FairyCasino_AnswerPickNumbersRulesUnderstood(void) {
 MATCH void FairyCasino_AnswerPickNumbersTryAgain(void) {
 }
 
-#include "overlays/area/shared/WorldAreaRequest.h"
-
 /* func_801F3CA4, func_801F3050 */
 MATCH void FairyFortuneTeller_AnswerPreviousLifeName(void) {
     WORLD_SELECT_ANSWER_MESSAGE(MSG_AREA175_FORTUNE_NAME_WRONG, MSG_AREA175_FORTUNE_NAME_RIGHT);
 }
-
-#include "menu/gameui.h"
 
 /* func_801F3CCC, func_801F3078 */
 MATCH void FairyCasino_AnswerHighLowPlayAgain(void) {
@@ -210,8 +172,6 @@ MATCH void FairyCasino_AnswerHighLowPlayAgain(void) {
     D_801F294E = 0;
 }
 
-#include "menu/gameui.h"
-
 /* func_801F3D18, func_801F30C4 */
 MATCH void FairyNickname_AnswerHelpNicknames(void) {
     if (MENU_SELECTION_IDLE()) {
@@ -221,8 +181,6 @@ MATCH void FairyNickname_AnswerHelpNicknames(void) {
         g_ScriptWorkRecord->callback_index = GAME_NONE;
     }
 }
-
-#include "menu/gameui.h"
 
 /* func_801F3D60, func_801F310C */
 MATCH void FairyNickname_AnswerWhoGivesNicknames(void) {
@@ -244,8 +202,6 @@ MATCH void FairyNickname_AnswerLikeNickname(void) {
     UI_MessageAnswerCopy(&D_801F2945);
 }
 
-#include "menu/gameui.h"
-
 /* func_801F3DDC, func_801F3188 */
 MATCH void FairyNickname_AnswerKeepMakingNicknames(void) {
     if (MENU_SELECTION_IDLE()) {
@@ -256,8 +212,6 @@ MATCH void FairyNickname_AnswerKeepMakingNicknames(void) {
         D_801F294C               = 4;
     }
 }
-
-#include "overlays/area/shared/WorldAreaRequest.h"
 
 /* func_801F3E28, func_801F31D4 */
 MATCH void Fairy_AnswerKnowsWhatToDo(void) {
@@ -285,8 +239,6 @@ MATCH void UI_MessageAnswerSet(void) {
             break;
     }
 }
-
-#include "menu/gameui.h"
 
 /* func_801F3EB4, func_801F3260 */
 MATCH void FairySinger_AnswerHearSong(void) {

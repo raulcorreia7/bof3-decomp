@@ -4,7 +4,6 @@
 /* The scenario/scena09/00 overlay's local declarations. */
 
 #include "overlays/scenario/scenario.h"
-#include "area/effects.h"
 
 extern u8 D_80144908[];
 extern u8 D_80145F09;
@@ -20,7 +19,7 @@ extern u8             D_801FE430[4];
 /* One pool of sparks; the work memory at AREA_WORK + 0x800 holds two, picked by the actor's vars[3]. */
 typedef SparkParticle SceneSparkPool[SCENE_SPARK_COUNT];
 
-#define SCENE_SPARK_POOLS MEM_PTR(SceneSparkPool, AREA_WORK + 0x800)
+#define SCENE_SPARK_POOLS ((SceneSparkPool*)(AREA_WORK_AS(u8) + 0x800))
 
 /* D_801FE434 */
 

@@ -1,7 +1,5 @@
 /* The inn steps after the save: the wait for the message and the answer, closing the inn and the camp rest. */
 #include "shop_00.h"
-#include "menu/save_data.h"
-#include "area/map.h"
 
 /* func_801D5E88 */
 MATCH void Menu_SaveWaitMessage(void) {
@@ -168,7 +166,7 @@ MATCH void Shop_CampRestRestoreArea(void) {
         g_AreaScrollTargetX = g_Game.members[0].pos.x.fixed;
         g_AreaScrollTargetY = g_Game.members[0].pos.y.fixed;
         Area_InitMapRenderer();
-        Area_RunSetupStream(*g_AreaLoads[g_GameAreaId]);
+        Area_RunSetupStream(((AreaLoad*)g_AreaLoads[g_GameAreaId])->setup_stream);
     }
     (LOB(g_MenuStep.sub_step))++;
 }

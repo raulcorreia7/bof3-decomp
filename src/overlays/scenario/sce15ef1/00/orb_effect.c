@@ -1,9 +1,8 @@
 /* sce15ef1: orb effect. */
 #include "sce15ef1_00.h"
+#include "overlays/scenario/shared/Scene_AppendTrailDots.h"
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
-
-#include "overlays/scenario/shared/Scene_AppendTrailDots.h"
 
 /* func_801D0C48 */
 MATCH static void Scene_Scenario15OrbStart(void) {

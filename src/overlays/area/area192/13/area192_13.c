@@ -1,6 +1,5 @@
 /* area192: one source file; the bytes show no boundary inside this image. */
 #include "area192_13.h"
-#include "menu/save_data.h"
 
 /* func_801F2C80 */
 #include "overlays/area/shared/Area_AnswerMessage.inc.c"
@@ -266,7 +265,7 @@ MATCH static void func_801F3548(void) {
         dest_off  = 0;
         do {
             /* Destination offset-first addition keeps retail's addu operand order. */
-            *MEM_PTR(Character, dest_off + (u32)dest_base) = src_base[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][count]]];
+            *(Character*)(dest_off + (u32)dest_base) = src_base[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][count]]];
             dest_off += BATTLE_PARTY_STRIDE;
             count += 1;
         } while (count < g_PartySize);

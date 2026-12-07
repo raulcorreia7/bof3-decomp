@@ -40,9 +40,9 @@ MATCH void Area_ScrollStartRoute(s8 route_index) {
     D_80143FC0 = 3;
     D_80143FBF = route_index;
     D_80143FC1 |= 0x80;
-    g_PartyPos.x.fixed      = MEM(s32, 0x80149308u);
+    g_PartyPos.x.fixed      = g_AreaScrollTargetX;
     g_PartyPos.y.fixed      = g_AreaCamera.scroll_y.fixed;
-    dist                    = Area_HeightSample(first, MEM(s32, 0x8014930Cu));
+    dist                    = Area_HeightSample(first, g_AreaScrollTargetY);
     COORD_INT(g_PartyPos.z) = dist;
     Area_ScrollAdvance(dist);
     g_AreaScrollMode = 1;

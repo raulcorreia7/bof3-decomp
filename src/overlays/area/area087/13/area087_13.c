@@ -1,6 +1,5 @@
 /* area087: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area087_13.h"
-#include "menu/save_data.h"
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 

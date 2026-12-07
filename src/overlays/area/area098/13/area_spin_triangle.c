@@ -1,7 +1,5 @@
 /* area098: code that recurs in other area overlays. */
 #include "area098_13.h"
-#include "menu/save_data.h"
-#include "area/map.h"
 
 #include "overlays/area/shared/Area_DrawSpinTriangle.inc.c"
 

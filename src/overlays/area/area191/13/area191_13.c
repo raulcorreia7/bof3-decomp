@@ -1,6 +1,5 @@
 /* area191: one source file; the bytes show no boundary inside this image. */
 #include "area191_13.h"
-#include "menu/save_data.h"
 
 /* func_801F2C80 */
 MATCH static void Area_DesertCampTintUpdate(void) {
@@ -442,7 +441,7 @@ MATCH static void func_801F3AB0(void) {
         dest_off  = 0;
         do {
             /* kept: D_80145F04 is g_Game.members[0].chr; the member form and the offset-first sum change the bytes. */
-            *MEM_PTR(Character, dest_off + (u32)dest_base) = src_base[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][count]]];
+            *(Character*)(dest_off + (u32)dest_base) = src_base[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][count]]];
             dest_off += BATTLE_PARTY_STRIDE;
             count += 1;
         } while (count < g_PartySize); /* kept: g_Game.party_size here adds a load. */

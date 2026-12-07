@@ -1,6 +1,5 @@
 /* The equip command: choosing the slot and the item, the preview and the menu panels. */
 #include "battle_15.h"
-#include "menu/save_data.h"
 
 static void Battle_InitEquipUsePanel(void);
 static void Battle_InitEquipChangePanel(void);
@@ -127,10 +126,13 @@ MATCH void Battle_SelectEquipSlot(void) {
         }
     }
     if ((trigger & PADLdown) != 0) {
+        u8* equip_slot;
+
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        MEM(u8, (u32)&g_BattleEquipSlot) += 1;
-        if ((s8)MEM(u8, (u32)&g_BattleEquipSlot) >= 6) {
-            MEM(u8, (u32)&g_BattleEquipSlot) = 0;
+        equip_slot = &g_BattleEquipSlot;
+        *equip_slot += 1;
+        if ((s8)*equip_slot >= 6) {
+            *equip_slot = 0;
         }
     }
     g_UIPanelTasks[17].v.equip.slot = g_BattleEquipSlot;

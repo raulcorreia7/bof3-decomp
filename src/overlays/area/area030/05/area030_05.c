@@ -1,6 +1,5 @@
 /* area030: one source file; the bytes show no boundary inside this image. */
 #include "area030_05.h"
-#include "menu/save_data.h"
 
 const FishingShopOverlayHeader D_800F5000 = {{0x17}, "*%2d", {0x64, 0x72, 0x0D}};
 

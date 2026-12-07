@@ -143,7 +143,7 @@ MATCH bool Game_BattleWalkMembersIn(void) {
     u8           order;
     s32          clut_offset;
     u16*         dest;
-    u16*         src;
+    u8*          src;
     Actor*       actor;
     u16          color;
     s32          palette_offset;
@@ -180,11 +180,10 @@ MATCH bool Game_BattleWalkMembersIn(void) {
                 for (j = 0; j < 32; j++) {
                     clut_offset    = actor->vars[2] << 6;
                     dest           = (u16*)(GAME_PALETTE_MIRROR + clut_offset);
-                    src            = (u16*)(GAME_PALETTE_STAGE + clut_offset);
+                    src            = GAME_PALETTE_STAGE + clut_offset;
                     palette_offset = j << 1;
-                    color          = MEM(u16, (u32)src + palette_offset + 0xC0);
-                    palette_offset += (s32)dest;
-                    MEM(u16, palette_offset) = color;
+                    color          = ((u16*)(src + palette_offset))[0x60];
+                    dest[j]        = color;
                 }
                 g_GfxPalettePending = 1;
                 SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;

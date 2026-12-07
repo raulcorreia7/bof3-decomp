@@ -2,12 +2,8 @@
 #define BATTLE_FAMILY_H
 
 #include "game.h"
-#include "sys/cd.h"
-#include "sys/actor.h"
-#include "menu/panel.h"
-#include "scenario/effect.h"
-#include "sys/exe.h"
 #include "battle/functions.h"
+#include "scenario/effect.h"
 
 #define BATTLE_PANEL_BYTE_CELLS_SIZE 0x1E
 
@@ -237,7 +233,7 @@ void              func_800AD9CC(void);
 void              func_800ADCC4(void);
 void              Battle_RunActionEffect(void);
 void              Battle_LoadSelectionEffect(s32 selection_index);
-void              Battle_AllocActionEffect(u16 selection, u32 payload);
+void              Battle_AllocActionEffect(u16 selection, PartyMember* payload);
 void              func_800AE2D4(u32 selection);
 void              func_800AE34C(void);
 void              func_800AE4D0(void);

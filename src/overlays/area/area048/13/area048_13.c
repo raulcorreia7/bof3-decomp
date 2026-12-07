@@ -1,6 +1,5 @@
 /* area048: one source file; the bytes show no boundary inside this image. */
 #include "area048_13.h"
-#include "menu/save_data.h"
 
 static void Area_BeamBarrierDrawBeam(s32* first, s32* second, Actor* task);
 static void Area_BeamBarrierHurtParty(void);

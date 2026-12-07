@@ -73,6 +73,20 @@ MATCH s32 Area_CellUpload(s32 column, s32 row, POLY_FT4* context, s32 slot) {
     return flags;
 }
 
+typedef union AreaBundleRecord {
+    u32 words[3];
+
+    struct {
+        u16 tag;
+        u16 count;
+        u8  col;
+        u8  row;
+        u8  flags;
+        u8  kind;
+        u32 payload;
+    } fields;
+} AreaBundleRecord;
+
 /* Walks the bundle record list g_AreaMapBundle.object_list_28: a header of 0x8001 marks a palette entry whose low flag bit is cleared, and its twelve-byte entries each write their payload word into the map row that the halfword table and the entry's row and bits 14-19 select. */
 /* func_80154438 */
 MATCH void Area_BundleApplyObjects(void) {
@@ -93,8 +107,8 @@ MATCH void Area_BundleApplyObjects(void) {
     u32  shifted;
     u32  half;
     u32  base_offset;
-    u32  lookup;
-    u32  destination;
+    u16* lookup;
+    u32* destination;
     u16  table;
     u16  map_value;
     u8   width;
@@ -108,30 +122,30 @@ MATCH void Area_BundleApplyObjects(void) {
             if ((header & HALF_MASK) == 0x8001) {
                 clean_header = header & ~1u;
                 *record      = clean_header;
-                if (MEM(u8, (u32)record + 7u) < 2) {
+                if (((AreaBundleRecord*)record)->fields.kind < 2) {
                     entry_index = 0;
                     if ((s32)(clean_header >> 16) > 0) {
                         do {
-                            entry                 = record + entry_index;
-                            value                 = entry[1];
-                            entry_row             = MEM(u8, (u32)entry + 5u);
-                            table                 = *MEM_PTR(u16, &AREA_MAP_BUNDLE->grid_offset);
-                            width                 = *MEM_PTR(u8, &AREA_MAP_BUNDLE->width);
-                            stride                = *MEM_PTR(u8, &AREA_MAP_BUNDLE->height);
-                            row_product           = width * stride;
-                            lookup_product        = (value & BYTE_MASK) * width;
-                            table_offset          = table << 2;
-                            row_offset            = entry_row << 1;
-                            sum                   = table_offset + row_offset;
-                            shifted               = (value >> 14) & 0x3C;
-                            half                  = (row_product + 1) >> 1;
-                            base_offset           = MAP_BUNDLE_BASE + (half << 2);
-                            lookup                = (lookup_product << 1) + sum + MAP_BUNDLE_BASE;
-                            map_value             = MEM(u16, lookup);
-                            destination           = table_offset + base_offset + (map_value << 2) + shifted;
-                            payload               = entry[2];
-                            MEM(u32, destination) = payload;
-                        } while ((entry_index += 3) < MEM(u16, (u32)record + 2u));
+                            entry          = record + entry_index;
+                            value          = entry[1];
+                            entry_row      = ((AreaBundleRecord*)entry)->fields.row;
+                            table          = (&AREA_MAP_BUNDLE->grid_offset)[0];
+                            width          = (&AREA_MAP_BUNDLE->width)[0];
+                            stride         = (&AREA_MAP_BUNDLE->height)[0];
+                            row_product    = width * stride;
+                            lookup_product = (value & BYTE_MASK) * width;
+                            table_offset   = table << 2;
+                            row_offset     = entry_row << 1;
+                            sum            = table_offset + row_offset;
+                            shifted        = (value >> 14) & 0x3C;
+                            half           = (row_product + 1) >> 1;
+                            base_offset    = MAP_BUNDLE_BASE + (half << 2);
+                            lookup         = (u16*)((lookup_product << 1) + sum + MAP_BUNDLE_BASE);
+                            map_value      = *lookup;
+                            destination    = (u32*)(table_offset + base_offset + (map_value << 2) + shifted);
+                            payload        = entry[2];
+                            *destination   = payload;
+                        } while ((entry_index += 3) < ((AreaBundleRecord*)record)->fields.count);
                     }
                 }
             }
@@ -140,7 +154,7 @@ MATCH void Area_BundleApplyObjects(void) {
                 do {
                     do {
                         do {
-                            record += MEM(u16, (u32)record + 2u) + 1;
+                            record += ((AreaBundleRecord*)record)->fields.count + 1;
                         } while (0);
                     } while (0);
                 } while (0);

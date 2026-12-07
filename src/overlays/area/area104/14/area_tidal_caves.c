@@ -1,8 +1,6 @@
 /* area104: code that recurs in other area overlays. */
 #include "area104_14.h"
-#include "menu/save_data.h"
-#include "area/map.h"
-
+#include "overlays/area/shared/Area_UpdateTorchGauge.h"
 #include "overlays/area/shared/world_cloud.h"
 
 static void Area_UpdateRunGauge(void);
@@ -182,8 +180,6 @@ MATCH static void Area_UpdateMode_801F53D4(void) {
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_TorchGaugeDraw.inc.c"
-
-#include "overlays/area/shared/Area_UpdateTorchGauge.h"
 
 /* func_801F564C */
 /* Shared code, placed here for link order. */

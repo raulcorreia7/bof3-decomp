@@ -1,6 +1,5 @@
 /* area091: one source file; the bytes show no boundary inside this image. */
 #include "area091_13.h"
-#include "menu/save_data.h"
 
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(91);
@@ -167,9 +166,9 @@ MATCH static void func_801F3228(void) {
         do {
             cell      = SELF(Actor)->clut_select;
             row       = (cell >> 3) * AREA_PALETTE_ROW;
-            palette   = AREA_PALETTE_WORK + row;
+            palette   = (u32)g_AreaPaletteCopy + row;
             col       = (cell & 7) * AREA_PALETTE_UNIT;
-            colors    = MEM_PTR(u16, col + palette);
+            colors    = (u16*)(col + palette);
             colors[i] = 0;
             i++;
         } while (i < 32);
@@ -198,7 +197,7 @@ MATCH void func_801F3318(void) {
     u32  col;
     u32  palette;
     u32  srow;
-    u32  faded;
+    u16* faded;
     u32  rowbase;
     u32  coloff;
 
@@ -206,28 +205,28 @@ MATCH void func_801F3318(void) {
     if (SELF(Actor)->counter != 0) {
         cell    = SELF(Actor)->clut_select;
         row     = (cell >> 3) * AREA_PALETTE_ROW;
-        palette = AREA_PALETTE_ARENA + row;
+        palette = (u32)g_AreaPaletteArena + row;
         col     = (cell & 7) * AREA_PALETTE_UNIT;
-        colors  = MEM_PTR(u16, col + palette);
+        colors  = (u16*)(col + palette);
         index   = SELF(Actor)->param.value;
         color_a = (colors[index] & 0x7BDE) >> 1;
         color_b = (colors[31 - index] & 0x7BDE) >> 1;
     } else {
-        rowbase = AREA_PALETTE_ARENA + ((SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW);
+        rowbase = (u32)g_AreaPaletteArena + ((SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW);
         coloff  = (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT;
-        faded   = coloff + rowbase;
+        faded   = (u16*)(coloff + rowbase);
         index   = SELF(Actor)->param.value;
-        color_a = MEM_PTR(u16, faded)[index];
+        color_a = faded[index];
         mirror  = 31 - index;
-        color_b = MEM_PTR(u16, faded)[mirror];
+        color_b = faded[mirror];
     }
-    work                            = AREA_PALETTE_WORK;
+    work                            = (u32)g_AreaPaletteCopy;
     srow                            = Area_PaletteAddr(work, (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW);
-    entry                           = MEM_PTR(u16, Area_PaletteAddr((SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT, srow));
+    entry                           = (u16*)Area_PaletteAddr((SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT, srow);
     entry[SELF(Actor)->param.value] = color_a;
 
     palette                              = Area_PaletteAddr(work, (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW);
-    entry                                = MEM_PTR(u16, Area_PaletteAddr((SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT, palette));
+    entry                                = (u16*)Area_PaletteAddr((SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT, palette);
     entry[31 - SELF(Actor)->param.value] = color_b;
     if (SELF(Actor)->counter == 0) {
         SELF(Actor)->counter = 2;

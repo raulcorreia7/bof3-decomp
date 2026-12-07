@@ -5,14 +5,16 @@
 
 #include "overlays/boss/boss.h"
 
-extern u8       D_800C1AB4[];
-extern u8       D_800C1AC0[];
-extern u16      D_800C1ACC[];
-extern u16      D_800C1AD4[];
-extern Callback D_800C1B18[];
-extern Callback D_800C1B48[];
-extern u16      g_BossEnemyActions[];
 extern u8       g_BossEnemyScript[];
+/* D_800C1AC0 */
+extern u8       g_BossPartnerScripts[];
+extern u16      g_BossEnemyActions[];
+/* D_800C1AD4 */
+extern u16      g_BossPartnerSoundIds[];
+/* D_800C1B18 */
+extern Callback g_BossPartnerModeHandlers[];
+/* D_800C1B48 */
+extern Callback g_BossPartnerScriptHandlers[];
 
 void Boss_DoNothing(void);
 void Boss_DoNothing_800C18E0(void);

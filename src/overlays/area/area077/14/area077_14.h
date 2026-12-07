@@ -6,8 +6,6 @@
 
 #include "overlays/area/worlds/world02.h"
 
-#include "area/effects.h"
-
 #define AREA_SPIN_RADIUS     32
 #define AREA_SPIN_PITCH      RANDOM_MASK(0x3FF)
 #define AREA_SPIN_SCALE_MASK 0xf
@@ -51,6 +49,7 @@ typedef struct AreaLighthouseTrailWork {
 } AreaLighthouseTrailWork;
 
 ASSERT_OFFSET(AreaLighthouseTrailWork, spins, 0xD04);
+ASSERT_SIZE(AreaLighthouseTrailWork, 0x1284);
 
 #define AREA_LIGHTHOUSE_TRAIL AREA_WORK_AS(AreaLighthouseTrailWork)
 

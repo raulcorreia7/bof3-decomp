@@ -1,6 +1,5 @@
 /* The save slots: the slot list, the slot image and the slot format. */
 #include "shop_00.h"
-#include "menu/save_data.h"
 
 MATCH static s32 func_801D66F8(u8* cursor_byte, s32 palette_index) {
     u8* counter;
@@ -208,7 +207,7 @@ MATCH static void SAVE_FormatSlot(void) {
     }
     TEXT_Format(g_UITextFormatBuffer, D_801D0C98, D_801E5434[D_801E6108], D_801E5434[g_SaveData.play_clock.hours / 10], D_801E5434[g_SaveData.play_clock.hours % 10],
                 D_801E5434[g_SaveData.play_clock.minutes / 10], D_801E5434[g_SaveData.play_clock.minutes % 10], D_801E5434[g_SaveData.characters[CHAR_INDEX_RYU].level / 10],
-                D_801E5434[*MEM_PTR(u8, SHOP_CLOCK_SECONDS_ADDR) % 10]);
+                D_801E5434[g_SaveData.characters[CHAR_INDEX_RYU].level % 10]);
 }
 
 /* Source record block of the slot copy. */

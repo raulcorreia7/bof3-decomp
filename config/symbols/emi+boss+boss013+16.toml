@@ -3,24 +3,49 @@ Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", source = "Clears the
 g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 jtbl_800C1804 = { addr = 0x800C1804, type = "Callback", size = 0x18, source = "The switch table of func_800C2138: 6 jump targets of its jr dispatch." }
 Boss_RunMode = { addr = 0x800C181C, type = "func", source = "body runs the table the task mode byte selects" }
-func_800C18FC = { addr = 0x800C18FC, type = "func", source = "dispatches the enemy script mode table" }
+Boss_InitCaptorScript = { addr = 0x800C1860, type = "func", source = "Initializes the first captor's script, sound ids, and scripted HP." }
+Boss_RunCaptorScript = { addr = 0x800C18FC, type = "func", source = "Dispatches the first captor's battle script mode handlers." }
+Boss_SpeakCaptorLines = { addr = 0x800C1934, type = "func", source = "Shows the first captor's dialogue and triggers retreat in the rescue fight." }
+Boss_KeepCaptorAlive = { addr = 0x800C1A04, type = "func", source = "Clamps the first captor's HP to 1 so he cannot be defeated early." }
 Boss_DoNothing = { addr = 0x800C1A2C, type = "func", source = "empty body" }
 Boss_UpdateMode_800C1A34 = { addr = 0x800C1A34, type = "func", source = "dispatches a table by header.mode or header.step" }
+Boss_InitSidekickScript = { addr = 0x800C1A78, type = "func", source = "Initializes the second captor's script, sound ids, and scripted HP." }
 Boss_EnemyScriptMode = { addr = 0x800C1B14, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
+Boss_SpeakSidekickLines = { addr = 0x800C1B4C, type = "func", source = "Shows the second captor's dialogue and retreat lines in the rescue fight." }
+Boss_ClampSidekickHP = { addr = 0x800C1C4C, type = "func", source = "Guarantees minimum damage from Nina and keeps the second captor at 1 HP." }
 Boss_DoNothing_800C1CBC = { addr = 0x800C1CBC, type = "func", source = "empty body" }
-Boss_UpdateModeEnemy2 = { addr = 0x800C1CC4, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
-Boss_UpdateStepEnemy2 = { addr = 0x800C1D58, type = "func", source = "body runs the table the task step byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
-Boss_EnemyScriptModeEnemy2 = { addr = 0x800C1E58, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
+Boss_RunPartnerMode = { addr = 0x800C1CC4, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
+Boss_InitNinaScript = { addr = 0x800C1D08, type = "func", source = "Initializes captive Nina's battle script, sound ids, and facing." }
+Boss_RunPartnerStep = { addr = 0x800C1D58, type = "func", source = "body runs the table the task step byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
+Boss_StartNinaFlee = { addr = 0x800C1D9C, type = "func", source = "Switches captive Nina into her escape animation script." }
+Boss_MoveNinaFlee = { addr = 0x800C1DF4, type = "func", source = "Walks captive Nina off-screen during her escape step." }
+Boss_RunPartnerScript = { addr = 0x800C1E58, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
+Boss_UpdateNinaTurn = { addr = 0x800C1E90, type = "func", source = "Counts down Nina's rescue timer, triggers her strike, then flees." }
+Boss_RevealNinaSprite = { addr = 0x800C1F24, type = "func", source = "Loads young Nina's battle sprite and announces her reveal." }
 Boss_DoNothing_800C2004 = { addr = 0x800C2004, type = "func", source = "empty body" }
 Boss_InstallBattleHooks = { addr = 0x800C200C, type = "func", source = "Installs the boss battle hooks of boss013: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
 Boss_RunBattleEvent = { addr = 0x800C2044, type = "func", source = "Handles the boss battle events of boss013: ignores every event mode and returns 0." }
 Boss_ChooseBattleEnding = { addr = 0x800C204C, type = "func", source = "Chooses how the boss battle of boss013 ends (g_BattleChooseEndingHook). On victory sets script variable 0 to 0x32, runs Battle_EndVictory; otherwise sets script variable 0 to 0x32, runs Battle_EndToArea, sets g_Game.battle_order to 3." }
 Boss_EndBattle = { addr = 0x800C20B0, type = "func", source = "Ends the boss battle of boss013: the battle-end hook (g_BattleEndHook) of this set, which runs Battle_ShowActorEntry(0) and Battle_ShowActorEntry(1)." }
+Boss_InstallRescueHooks = { addr = 0x800C20D8, type = "func", source = "Installs the rescue encounter hooks and randomizes Nina's turn delay." }
+Boss_RunRescueEvent = { addr = 0x800C2138, type = "func", source = "Handles low-HP flags, blocks attacks on captors, and reveals Nina." }
+Boss_ChooseRescueEnding = { addr = 0x800C2348, type = "func", source = "Selects the victory or escape ending for the rescue battle." }
+Boss_EndRescueBattle = { addr = 0x800C243C, type = "func", source = "Restores the captors and Nina on the field after the rescue battle." }
+g_BossCaptorScripts = { addr = 0x800C25D8, source = "Animation script ids for the first captor." }
+g_BossSidekickScripts = { addr = 0x800C25E4, source = "Animation script ids for the second captor." }
+g_BossNinaCaptiveScripts = { addr = 0x800C25F0, source = "Animation script ids for captive Nina before her reveal." }
+g_BossNinaRevealedScripts = { addr = 0x800C25FC, source = "Animation script ids for young Nina after her reveal." }
+g_BossCaptorSoundIds = { addr = 0x800C2608, source = "Sound effect ids for the first captor." }
+g_BossSidekickSoundIds = { addr = 0x800C2610, source = "Sound effect ids for the second captor." }
+g_BossNinaSoundIds = { addr = 0x800C2618, source = "Sound effect ids for Nina." }
 g_BossModeHandlers = { addr = 0x800C2620, source = "table Boss_RunMode dispatches by its mode, step or sub-step index" }
+g_BossCaptorScriptHandlers = { addr = 0x800C2650, source = "Script mode handlers for the first captor." }
+g_BossSidekickModeHandlers = { addr = 0x800C265C, source = "Battle mode handlers for the second captor." }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C268C, source = "table of Boss_EnemyScriptMode" }
-g_BossModeEnemy2Handlers = { addr = 0x800C2698, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
-g_BossEnemy2StepHandlers = { addr = 0x800C26C8, source = "table of Boss_UpdateStepEnemy2: the routine its step byte selects" }
-g_BossEnemyScriptEnemy2ModeHandlers = { addr = 0x800C26D4, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
+g_BossPartnerModeHandlers = { addr = 0x800C2698, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossPartnerStepHandlers = { addr = 0x800C26C8, source = "table of Boss_UpdateStepEnemy2: the routine its step byte selects" }
+g_BossPartnerScriptHandlers = { addr = 0x800C26D4, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
+g_BossNinaEscapeTurns = { addr = 0x800C26E0, source = "Countdown of turns until captive Nina strikes and escapes." }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script.", alias = true }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }

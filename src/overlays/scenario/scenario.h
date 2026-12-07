@@ -2,20 +2,9 @@
 #define SCENARIO_FAMILY_H
 
 #include "game.h"
-#include "audio/bgm.h"
-#include "sys/scratchpad.h"
-#include "sys/scene.h"
-#include "gfx/prim.h"
-#include "area/map.h"
 #include "area/effects.h"
-#include "sys/actor.h"
 #include "scenario/effect.h"
-#include "sys/emi.h"
 #include "scenario/runtime.h"
-#include "sys/cd.h"
-#include <memory.h>
-#include <stdio.h>
-#include <strings.h>
 
 extern const BGMTrack g_BGMTracks[BGM_TRACK_COUNT];
 

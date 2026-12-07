@@ -1,6 +1,5 @@
 /* area097: one source file; the bytes show no boundary inside this image. */
 #include "area097_13.h"
-#include "menu/save_data.h"
 
 /* area097's code in link order: one translation unit for the whole .text run. */
 

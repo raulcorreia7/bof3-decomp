@@ -1,6 +1,5 @@
 /* The start menu panels: character, zenny, play time, icons, title, stats, equipment and message. */
 #include "start_08.h"
-#include "menu/save_data.h"
 
 static void Menu_DrawGenePanel(MenuPanelTask* task);
 

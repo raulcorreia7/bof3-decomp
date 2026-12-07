@@ -24,6 +24,7 @@ typedef struct IntrDispatch {
     s32 (*vsync_callback)();     /* 0x14: VSyncCallback */
 } IntrDispatch;
 
+ASSERT_OFFSET(IntrDispatch, reserved_00, 0x00);
 ASSERT_OFFSET(IntrDispatch, dma_callback, 0x04);
 ASSERT_OFFSET(IntrDispatch, interrupt_callback, 0x08);
 ASSERT_OFFSET(IntrDispatch, reset_callback, 0x0C);

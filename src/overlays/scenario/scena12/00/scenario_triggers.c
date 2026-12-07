@@ -1,8 +1,6 @@
 /* scena12: scenario triggers. */
 #include "scena12_00.h"
 #include "menu/save_data.h"
-#include "area/map.h"
-#include "sys/exe.h"
 
 /* Word 1 of the overlay's secondary-state handler run: the step sequence of primary state 7. */
 MATCH void func_801FA7DC(void) {

@@ -1,5 +1,4 @@
 #include "area027_13.h"
-#include "menu/save_data.h"
 
 static void Area_WallTrailOpen(void);
 
@@ -30,7 +29,7 @@ MATCH static void Area_WallTrailStart(void) {
     s32* dest;
     s16  angle;
 
-    dest = MEM_PTR(s32, AREA_WORK);
+    dest = AREA_WORK_AS(s32);
     i    = 0;
     do {
         dest[0]          = TO_COORD(2);
@@ -61,9 +60,9 @@ MATCH static void Area_WallTrailSpin(void) {
     u16 y;
     u8  v;
 
-    arg   = MEM_PTR(s32, AREA_WORK);
+    arg   = AREA_WORK_AS(s32);
     outer = 0;
-    fld   = MEM_PTR(volatile s32, 0x800E4814u);
+    fld   = &AREA_WORK_AS(volatile s32)[5];
     do {
         inner = 0;
         do {

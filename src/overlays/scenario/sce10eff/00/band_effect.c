@@ -31,7 +31,7 @@ MATCH static void Scene_UpdateEffect(void) { /* func_801D0C10 */
     StepHandlers3 handlers;
 
     handlers = D_801D0C04;
-    handlers.steps[SELF_BYTES[1]]();
+    handlers.steps[SELF(SceneBandEffect)->mode]();
 }
 
 /* func_801D0C70 */
@@ -73,7 +73,7 @@ MATCH static void Scene_EffectBegin(void) { /* func_801D0C70 */
     } while (i < 4);
 
     SELF(SceneBandEffect)->ticker = 0;
-    SELF(SceneBandEffect)->unk_01++;
+    SELF(SceneBandEffect)->mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
 }
 

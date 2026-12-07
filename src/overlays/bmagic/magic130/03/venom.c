@@ -87,14 +87,14 @@ MATCH static void BMagic_VenomSpriteStart(void) {
         task->scale.y = COORD_ONE;
     }
     SELF(PartyMember)->header.flags |= 0x20;
-    SELF(PartyMember)->unk_5C       = flag;
-    SELF(PartyMember)->unk_5D       = shade;
-    SELF(PartyMember)->unk_5E       = shade;
-    SELF(PartyMember)->unk_5F       = shade;
-    SELF(PartyMember)->unk_2A       = 0;
-    SELF(PartyMember)->unk_29       = 3;
-    SELF(PartyMember)->unk_2C.value = 0;
-    SELF(PartyMember)->unk_2B       = flag;
+    SELF(PartyMember)->tint.bytes.flags = flag;
+    SELF(PartyMember)->tint.bytes.rgb.r = shade;
+    SELF(PartyMember)->tint.bytes.rgb.g = shade;
+    SELF(PartyMember)->tint.bytes.rgb.b = shade;
+    SELF(PartyMember)->unk_2A           = 0;
+    SELF(PartyMember)->unk_29           = 3;
+    SELF(PartyMember)->unk_2C.value     = 0;
+    SELF(PartyMember)->unk_2B           = flag;
     Script_Select(0);
     SELF(PartyMember)->arg.count = 0x3C;
     SELF(PartyMember)->timer     = 0xFF;
@@ -103,10 +103,10 @@ MATCH static void BMagic_VenomSpriteStart(void) {
 
 /* func_801EF10C */
 MATCH static void BMagic_VenomSpriteShadeUp(void) {
-    SELF(PartyMember)->unk_5D += 8;
-    SELF(PartyMember)->unk_5E += 8;
-    SELF(PartyMember)->unk_5F += 8;
-    if ((s8)SELF(PartyMember)->unk_5D == 0) {
+    SELF(PartyMember)->tint.bytes.rgb.r += 8;
+    SELF(PartyMember)->tint.bytes.rgb.g += 8;
+    SELF(PartyMember)->tint.bytes.rgb.b += 8;
+    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == 0) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -118,10 +118,10 @@ static void BMagic_VenomRingDrawFan(void);
 static void BMagic_VenomRingDrawBand(void);
 
 MATCH void func_801EF1E0(void) {
-    SELF(PartyMember)->unk_5D -= 8;
-    SELF(PartyMember)->unk_5E -= 8;
-    SELF(PartyMember)->unk_5F -= 8;
-    if ((s8)SELF(PartyMember)->unk_5D == -0x80) {
+    SELF(PartyMember)->tint.bytes.rgb.r -= 8;
+    SELF(PartyMember)->tint.bytes.rgb.g -= 8;
+    SELF(PartyMember)->tint.bytes.rgb.b -= 8;
+    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == -0x80) {
         g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }

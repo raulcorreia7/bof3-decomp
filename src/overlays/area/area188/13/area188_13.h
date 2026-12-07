@@ -6,7 +6,6 @@
 
 #include "overlays/area/worlds/world04.h"
 
-#include "area/effects.h"
 #include "shared/Area_DrawDimQuad.inc.c"
 
 /* The shop panel byte the confirmed answer clears. */

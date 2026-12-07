@@ -1,6 +1,5 @@
 /* The ability stock: its list screen and the sort by cost. */
 #include "shop_00.h"
-#include "menu/save_data.h"
 
 /* Draws the ability stock panel. */
 /* func_801E112C */
@@ -18,7 +17,7 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
     Ability* ability;
 
     UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
-    types = g_SaveData.ability_stock + (UI_ScrollList(&task->v.rows.first, &row_offset, &count, MEM_PTR(u8, &task->flags)) & BYTE_MASK);
+    types = g_SaveData.ability_stock + (UI_ScrollList(&task->v.rows.first, &row_offset, &count, &task->flags) & BYTE_MASK);
     y     = task->pos.vy + (s8)row_offset;
     for (i = 0; i < count + 9; i++) {
         if (*types != 0) {

@@ -1,6 +1,5 @@
 /* area108: one source file; the bytes show no boundary inside this image. */
 #include "area108_14.h"
-#include "menu/save_data.h"
 
 static void Area_ZombieDragonInitShards(void);
 static void Area_ZombieDragonSplitModel(void);

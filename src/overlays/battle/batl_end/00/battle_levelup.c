@@ -1,6 +1,5 @@
 /* The level-up panel and the result window of the victory screen. */
 #include "batl_end_00.h"
-#include "menu/save_data.h"
 
 static void Battle_DrawLevelUpRows(void);
 static void Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height);
@@ -186,7 +185,7 @@ MATCH static void Battle_DrawLevelUpRows(void) {
 }
 
 /* The window colour of the current window style: one 15-bit colour word in the panel colour bank. */
-#define WINDOW_STYLE_COLOR MEM(u16, AREA_PALETTE_ARENA_33A00 + 8 + (((*(s8*)&g_SaveData.window_style) << 6) | 0x20))
+#define WINDOW_STYLE_COLOR (*(u16*)((u8*)&g_AreaPaletteArena[1][4] + (((*(s8*)&g_SaveData.window_style) << 6) | 0x20)))
 
 /* Draws a victory result window's frame: a half-transparent tile in the window colour, the top and bottom edge
  * shapes and the four border lines. */

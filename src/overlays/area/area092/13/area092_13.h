@@ -1,12 +1,11 @@
 #ifndef OVERLAY_WORLD02_AREA092_13_H
 #define OVERLAY_WORLD02_AREA092_13_H
 
-#include "area/map.h"
-
 /* The world02/area092/13 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world02.h"
+#include "sys/exe.h"
 
 extern u8  D_801F3A88[];
 extern u8  D_801F3A90[];

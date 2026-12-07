@@ -68,6 +68,10 @@ typedef struct EMISE {
                     * unknown. */
 } EMISE;
 
+ASSERT_OFFSET(EMISE, alias_bank, 0x00);
+ASSERT_OFFSET(EMISE, program, 0x01);
+ASSERT_OFFSET(EMISE, tone, 0x02);
+ASSERT_OFFSET(EMISE, voice, 0x03);
 ASSERT_SIZE(EMISE, EMI_SE_RECORD_SIZE);
 
 typedef enum EMISEProgramFlags {

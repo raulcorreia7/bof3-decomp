@@ -1,6 +1,5 @@
 /* area111: one source file; the bytes show no boundary inside this image. */
 #include "area111_13.h"
-#include "menu/save_data.h"
 
 static void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2);
 
@@ -188,7 +187,7 @@ MATCH static void func_801F33F8(void) {
 }
 
 MATCH void func_801F3448(void) {
-    g_PartyActors[0].angle.z = MEM(s32, 0x80147B5C);
+    g_PartyActors[0].angle.z = g_PartyActors[1].angle.z;
 }
 
 /* Walks the cell grid from the actor along its facing while the cells are empty and sets the script step count from the cells crossed. */

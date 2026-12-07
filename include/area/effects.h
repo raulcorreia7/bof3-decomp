@@ -25,6 +25,10 @@ typedef struct EffectSlotHeader {
     u8 shade;  /* the spark's color level, faded or added each frame */
 } EffectSlotHeader;
 
+ASSERT_OFFSET(EffectSlotHeader, active, 0x00);
+ASSERT_OFFSET(EffectSlotHeader, type, 0x01);
+ASSERT_OFFSET(EffectSlotHeader, life, 0x02);
+ASSERT_OFFSET(EffectSlotHeader, shade, 0x03);
 ASSERT_SIZE(EffectSlotHeader, 4);
 
 /* One spark of a scene effect table: type selects the per-frame handler. Used by the
@@ -110,6 +114,7 @@ typedef struct AreaBurstWork {
 } AreaBurstWork;
 
 ASSERT_OFFSET(AreaBurstWork, spins, 0xC0);
+ASSERT_SIZE(AreaBurstWork, 0x640);
 
 typedef union AreaWork {
     AreaBurstWork burst;
@@ -117,6 +122,8 @@ typedef union AreaWork {
     SpriteSpark   sprite_sparks[SPRITE_SPARK_COUNT];
     FallingSpark  falling_sparks[16]; /* the users run 16 (area098) or 8 (scena07, scena08) */
 } AreaWork;
+
+ASSERT_SIZE(AreaWork, 0x1800);
 
 /* The dissolve effects store the captured screen image (StoreImage, one 16-bit pixel each) at the work base and keep one
  * particle row per pixel after it; the pixel count is the image's width times height. */
@@ -197,6 +204,13 @@ typedef struct TrailDot {
     s8  dy;     /* 0x09 */
 } TrailDot;
 
+ASSERT_OFFSET(TrailDot, active, 0x00);
+ASSERT_OFFSET(TrailDot, life, 0x01);
+ASSERT_OFFSET(TrailDot, color, 0x02);
+ASSERT_OFFSET(TrailDot, x, 0x04);
+ASSERT_OFFSET(TrailDot, y, 0x06);
+ASSERT_OFFSET(TrailDot, dx, 0x08);
+ASSERT_OFFSET(TrailDot, dy, 0x09);
 ASSERT_SIZE(TrailDot, 10);
 
 #endif

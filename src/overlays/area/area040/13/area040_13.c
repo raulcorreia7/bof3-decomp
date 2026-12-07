@@ -1,6 +1,5 @@
 /* area040: one source file; the bytes show no boundary inside this image. */
 #include "area040_13.h"
-#include "menu/save_data.h"
 
 static s32  Area_GateUpdateCells(void);
 static void Area_DrawMarkedCellQuads(void);
@@ -147,6 +146,14 @@ MATCH static void Area_AnswerStartPuzzle(void) {
 
 #include "overlays/area/shared/UI_MessageClear.inc.c"
 
+static inline u16 Area_BundleReadU16(const u8* ptr) {
+    return *(const u16*)ptr;
+}
+
+static inline s32 Area_BundleReadS32(const u8* ptr) {
+    return *(const s32*)ptr;
+}
+
 /* func_801F30B8 */
 MATCH static s32 Area_PuzzleTileLit(s32 x, s32 y) {
     s16  dx;
@@ -185,12 +192,13 @@ MATCH static s32 Area_PuzzleTileLit(s32 x, s32 y) {
     }
     map   = (u8*)MAP_BUNDLE_BASE;
     entry = (u8*)(g_AreaMapBundle.cell_record_offset * 4 + (s32)(map + cell * 4));
-    end   = entry + ((MEM(u16, entry - 2) * 4) - 4);
+    end   = entry + ((Area_BundleReadU16(entry - 2) * 4) - 4);
     if (entry != end) {
         do {
-            word = MEM(s32, entry);
+            word = Area_BundleReadS32(entry);
             if ((word & BUNDLE_COMMAND_MASK) == BUNDLE_COMMAND(0x23) || (word & BUNDLE_COMMAND_MASK) == BUNDLE_COMMAND(0x24) || (word & BUNDLE_COMMAND_MASK) == BUNDLE_COMMAND(0x25)) {
-                object = MEM_PTR(s32, (*MEM_PTR(u16, MAP_BUNDLE_BASE + 0x28) * 4) + MAP_BUNDLE_BASE + MEM(u16, entry) * 4);
+                /* kept: the folded constant address keeps retail's own base load; the member form shares the register of map. */
+                object = (s32*)((*MEM_PTR(u16, MAP_BUNDLE_BASE + 0x28) * 4) + MAP_BUNDLE_BASE + Area_BundleReadU16(entry) * 4);
                 value  = *object;
                 if ((value & 0xF000) == 0x8000) {
                     return value & 1;

@@ -1,7 +1,6 @@
 /* scena09: hidden factory. */
 #include "scena09_00.h"
 #include "menu/save_data.h"
-#include "sys/exe.h"
 
 /* func_801F9498 */
 MATCH static void Scene_HiddenFactoryPart1Run(void) {

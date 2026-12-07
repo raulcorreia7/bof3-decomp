@@ -5,8 +5,8 @@
  * includes the file. */
 
 #include "overlays/area/worlds/world01.h"
-#include "shared/AreaSprite.h"
 #include "overlays/scenario/scenario.h"
+#include "shared/AreaSprite.h"
 
 /* The work-window byte offset and row stride this overlay scans. */
 #define SCRATCH_ROW_OFFSET 0x00

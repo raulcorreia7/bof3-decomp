@@ -86,19 +86,19 @@ MATCH static void Battle_DamageDelayWait(void) {
 }
 
 /* func_800AE108 */
-MATCH void Battle_StartActionEffect(s32 battler_index, s32 work_ptr) {
+MATCH void Battle_StartActionEffect(s32 battler_index, PartyMember* work_ptr) {
     s32           linked_slot;
-    s32           work_cell;
+    PartyMember*  work_cell;
     s32           queued_slot;
     u8            action_id;
     volatile u16* active_index;
 
-    work_cell                                   = work_ptr;
-    action_id                                   = battler_index;
-    active_index                                = &g_Battle.action_id;
-    *active_index                               = action_id & BYTE_MASK;
-    queued_slot                                 = Battle_AllocEffect(BATTLE_EFFECT_MODE_ACTION, g_BattleActionSelection[action_id & BYTE_MASK]) & BYTE_MASK;
-    g_BattleEffects[queued_slot].target.address = work_cell;
+    work_cell                                 = work_ptr;
+    action_id                                 = battler_index;
+    active_index                              = &g_Battle.action_id;
+    *active_index                             = action_id & BYTE_MASK;
+    queued_slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_ACTION, g_BattleActionSelection[action_id & BYTE_MASK]) & BYTE_MASK;
+    g_BattleEffects[queued_slot].target.party = work_cell;
     if (D_801CA71C[*active_index].mask & 0x1000) {
         linked_slot                                = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 67U) & BYTE_MASK;
         g_BattleEffects[linked_slot].target.effect = &g_BattleEffects[queued_slot];

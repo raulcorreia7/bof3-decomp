@@ -4,9 +4,7 @@
 /* The world03/area140/13 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
-#include "sys/actor.h"
 #include "overlays/area/worlds/world03.h"
-#include "game/spawn.h"
 
 typedef struct Area140InputSnapshot {
     u16 buttons;

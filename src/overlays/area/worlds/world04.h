@@ -1,7 +1,6 @@
 #ifndef WORLD04_FAMILY_H
 #define WORLD04_FAMILY_H
 
-#include "menu/gameui.h"
 #include "overlays/area/area.h"
 #include "overlays/area/shared/UI_MessageShowParty.h"
 #include "overlays/area/shared/WorldAreaRequest.h"

@@ -40,7 +40,7 @@ ASSERT_SIZE(LightRow, 0x1C);
 
 #define g_LightRows     AREA_WORK_AS(LightRow)
 /* The 14 projected points of D_801F3D80, after the six rows. */
-#define g_LightPoints   MEM_PTR(DVECTOR, AREA_WORK + LIGHT_ROW_COUNT * sizeof(LightRow))
+#define g_LightPoints   ((DVECTOR*)(AREA_WORK_AS(u8) + LIGHT_ROW_COUNT * sizeof(LightRow)))
 
 /* The 16-byte point rows. */
 extern VECTOR D_801F3D80[];

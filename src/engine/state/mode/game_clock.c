@@ -97,20 +97,24 @@ MATCH void Game_CameraOrbitByPad(void) {
         return;
     }
     if ((g_PadStates[0].held & PADLdown) && (g_AreaCameraAngle.vx >= -0x2A9)) {
+        u16* mirror = &D_801481D8;
         g_AreaCameraAngle.vx -= AREA_CAMERA_STEP;
-        *MEM_PTR(u16, (void*)&D_801481D8) -= AREA_CAMERA_STEP;
+        *mirror -= AREA_CAMERA_STEP;
     }
     if ((g_PadStates[0].held & PADLup) && (g_AreaCameraAngle.vx < -0x1C7)) {
+        u16* mirror = &D_801481D8;
         g_AreaCameraAngle.vx += AREA_CAMERA_STEP;
-        *MEM_PTR(u16, (void*)&D_801481D8) += AREA_CAMERA_STEP;
+        *mirror += AREA_CAMERA_STEP;
     }
     if ((g_PadStates[0].held & PADLright) && (g_AreaCameraAngle.vz < 853)) {
+        u16* mirror = &D_801481DC;
         g_AreaCameraAngle.vz += AREA_CAMERA_STEP;
-        *MEM_PTR(u16, (void*)&D_801481DC) += AREA_CAMERA_STEP;
+        *mirror += AREA_CAMERA_STEP;
     }
     if ((g_PadStates[0].held & PADLleft) && (g_AreaCameraAngle.vz >= 171)) {
+        u16* mirror = &D_801481DC;
         g_AreaCameraAngle.vz -= AREA_CAMERA_STEP;
-        *MEM_PTR(u16, (void*)&D_801481DC) -= AREA_CAMERA_STEP;
+        *mirror -= AREA_CAMERA_STEP;
     }
 }
 

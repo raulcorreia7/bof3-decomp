@@ -1,7 +1,6 @@
 /* area134: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area134_13.h"
-#include "Area_StepSceneModes.h"
-#include <rand.h>
+#include "overlays/area/area134/13/Area_StepSceneModes.h"
 
 static void Area_ZubloRingDraw(s32* center, s32 radius);
 
@@ -663,6 +662,11 @@ MATCH static void Area_UpdateMode_801F4344(void) {
     SYS_DISPATCH_BYTE(D_801F5828, SELF(Actor)->header.mode);
 }
 
+static inline void Area_InitZubloRingWork(Actor* work, s32 active_word) {
+    ((s16*)work)[16] = 0;
+    ((s32*)work)[9]  = active_word;
+}
+
 /* func_801F4388 */
 MATCH void Area_ZubloRingStart(void) {
     Actor* work;
@@ -672,19 +676,18 @@ MATCH void Area_ZubloRingStart(void) {
     s32    z;
 
     Area_ClearWorkColumn();
-    work                   = SELF(Actor);
-    x                      = work->pos.x.fixed;
-    y                      = work->pos.y.fixed;
-    z                      = work->pos.z.fixed;
-    work->timer            = 64;
-    work2                  = SELF(Actor);
+    work        = SELF(Actor);
+    x           = work->pos.x.fixed;
+    y           = work->pos.y.fixed;
+    z           = work->pos.z.fixed;
+    work->timer = 64;
+    work2       = SELF(Actor);
     /* FAKE: indexed stores across gravity and active_flags preserve the coordinate load order. */
-    MEM_PTR(s16, work)[16] = 0;
-    MEM_PTR(s32, work)[9]  = 0x1000000;
-    work->vel.x            = x;
-    work->vel.y            = y;
-    work->vel.z            = z;
-    work->args[1]          = z;
+    Area_InitZubloRingWork(work, 0x1000000);
+    work->vel.x   = x;
+    work->vel.y   = y;
+    work->vel.z   = z;
+    work->args[1] = z;
     work2->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
 }

@@ -5,6 +5,7 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world01.h"
+#include "sys/exe.h"
 
 /* Retail calls it with int-width arguments in this image. */
 
