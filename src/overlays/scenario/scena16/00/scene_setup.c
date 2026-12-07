@@ -4,9 +4,12 @@
 
 static void Scene_RestorePalette(void);
 
-static void func_801F6F30(void);
-static void func_801F6EB0(void);
-static void func_801F6E30(void);
+/* func_801F6F30 */
+static void Scene_EnterMineWorker(void);
+/* func_801F6EB0 */
+static void Scene_EnterMineIntro(void);
+/* func_801F6E30 */
+static void Scene_EnterTitleIntro(void);
 static void GFX_PaletteCopyCapped(u32 intensity);
 
 #define SCN_MODE_HANDLER_FIRST  5
@@ -30,14 +33,15 @@ typedef union ScenarioCallbacks {
 ASSERT_SIZE(ScenarioCallbacks, 0x40);
 
 /* Declared here for the handlers below; defined at its address after them. */
-static ScenarioCallbacks D_801F8538;
+/* D_801F8538 */
+static ScenarioCallbacks s_SceneCallbacks;
 
 /* func_801F6C90 */
 MATCH static void Scene_RunFrame(void) {
     s8 mode;
 
     mode = D_80146872;
-    D_801F8538.callbacks[SCN_MODE_HANDLER_FIRST + mode]();
+    s_SceneCallbacks.callbacks[SCN_MODE_HANDLER_FIRST + mode]();
 }
 
 /* func_801F6CCC */
@@ -65,24 +69,25 @@ MATCH static void Scene_ModeStart(void) {
 
 /* Current area id (u16) and the frontend popup word cell, both fixed by the shipped image layout. */
 
-MATCH static void func_801F6D90(void) {
+/* func_801F6D90 */
+MATCH static void Scene_ModeEnterArea(void) {
     u16 area_id;
 
     area_id = g_GameArea.area_id;
 
     switch (area_id) {
         case AREA_ID_DAUNA_MINE_WORKER:
-            func_801F6F30();
+            Scene_EnterMineWorker();
             LOBU(g_SysThreads[1].tail.title_screen.popup.request) = 1u;
             break;
 
         case AREA_ID_DAUNA_MINE_INTRO:
-            func_801F6EB0();
+            Scene_EnterMineIntro();
             LOBU(g_SysThreads[1].tail.title_screen.popup.request) = 1u;
             break;
 
         case AREA_ID_TITLE_INTRO:
-            func_801F6E30();
+            Scene_EnterTitleIntro();
             LOBU(g_SysThreads[1].tail.title_screen.popup.request) = 0u;
             break;
     }
@@ -90,7 +95,8 @@ MATCH static void func_801F6D90(void) {
     D_80146872 = 2;
 }
 
-MATCH static void func_801F6E30(void) {
+/* func_801F6E30 */
+MATCH static void Scene_EnterTitleIntro(void) {
     u32 state;
 
     g_AreaCameraAngle.vx = 256;
@@ -109,7 +115,8 @@ MATCH static void func_801F6E30(void) {
 
 /* Flag byte at 0x80143F03, read through the plain u8 view: the volatile SCENA16_D_80143F03 declaration would add a masking instruction here. */
 
-MATCH static void func_801F6EB0(void) {
+/* func_801F6EB0 */
+MATCH static void Scene_EnterMineIntro(void) {
     if (SYS_TestFlag(g_SceneFlags, 0) == 0) {
         g_AreaDrawFlags = 0u;
         SYS_SetFlag(g_SceneFlags, 0);
@@ -123,7 +130,8 @@ MATCH static void func_801F6EB0(void) {
     }
 }
 
-MATCH static void func_801F6F30(void) {
+/* func_801F6F30 */
+MATCH static void Scene_EnterMineWorker(void) {
     u8   object_index;
     u16* base;
 
@@ -158,18 +166,20 @@ MATCH static void func_801F6F30(void) {
     }
 }
 
-MATCH static void func_801F7144(void) {
+/* func_801F7144 */
+MATCH static void Scene_ModeRun(void) {
     s8 state;
 
     state = g_ScenarioState.step;
-    D_801F8538.callbacks[SCN_STATE_HANDLER_FIRST + state]();
+    s_SceneCallbacks.callbacks[SCN_STATE_HANDLER_FIRST + state]();
 }
 
 /* func_801F7180 */
 MATCH static void Scene_ModeIdle_801F7180(void) {
 }
 
-MATCH static void func_801F7188(void) {
+/* func_801F7188 */
+MATCH static void Scene_ExitTitleIntro(void) {
     u8* sel_ptr;
     u32 selection;
     u32 selection_offset;
@@ -196,7 +206,8 @@ MATCH static void func_801F7188(void) {
 }
 
 /* Boundary: the reviewed range stops at 0x801F743C, but this routine runs to the shared epilogue at 0x801F777C (0x801F7230..0x801F7790). */
-MATCH static void func_801F7230(void) {
+/* func_801F7230 */
+MATCH static void Scene_RunMineIntro(void) {
     switch (g_ScenarioState.sub_step) {
         case 0: {
             u8* next;
@@ -360,7 +371,8 @@ MATCH static void func_801F7230(void) {
     }
 }
 
-MATCH static void func_801F7790(void) {
+/* func_801F7790 */
+MATCH static void Scene_RunTitleIntro(void) {
     u8* state;
     u8  object_index;
 
@@ -501,7 +513,8 @@ MATCH static void func_801F7790(void) {
 
 /* local: this consumer reads the cell as u8; the shared declaration is u32. */
 
-MATCH static void func_801F7CC4(void) {
+/* func_801F7CC4 */
+MATCH static void Scene_RunMineDiscovery(void) {
     u8* state;
     u8  object_index;
 
@@ -686,11 +699,12 @@ MATCH static void func_801F7CC4(void) {
     }
 }
 
-MATCH static void func_801F8358(void* record) {
+/* func_801F8358 */
+MATCH static void Scene_DispatchIntroActor(void* record) {
     u8 callback_index;
 
     callback_index = ((Actor*)record)->callback_index;
-    D_801F8538.event.events[callback_index](record, g_SceneFlags);
+    s_SceneCallbacks.event.events[callback_index](record, g_SceneFlags);
 }
 
 /* func_801F8398 */
@@ -698,11 +712,13 @@ MATCH static s32 Scene_CheckNever(void) {
     return 0;
 }
 
-MATCH static s32 func_801F83A0(void) {
+/* func_801F83A0 */
+MATCH static s32 Scene_TestStepNone(void) {
     return 0;
 }
 
-MATCH static s32 func_801F83A8(void) {
+/* func_801F83A8 */
+MATCH static s32 Scene_TestArriveNone(void) {
     return 0;
 }
 
@@ -728,22 +744,23 @@ MATCH static void Scene_RestorePalette(void) {
 MATCH static void Scene_ModeIdle_801F8530(void) {
 }
 
-/* 16 handlers at 0x801F8538. Scene_RunFrame and func_801F7144 select from
- * entries 5 and 8; func_801F8358 calls entries 13-15 as (record, state). */
-static ScenarioCallbacks D_801F8538 = {{
+/* 16 handlers at 0x801F8538. Scene_RunFrame and Scene_ModeRun select from
+ * entries 5 and 8; Scene_DispatchIntroActor calls entries 13-15 as (record, state). */
+/* D_801F8538 */
+static ScenarioCallbacks s_SceneCallbacks = {{
     Scene_RunFrame,
-    (Callback)func_801F8358,
-    (Callback)func_801F83A0,
-    (Callback)func_801F83A8,
+    (Callback)Scene_DispatchIntroActor,
+    (Callback)Scene_TestStepNone,
+    (Callback)Scene_TestArriveNone,
     0,
     Scene_ModeStart,
-    func_801F6D90,
-    func_801F7144,
+    Scene_ModeEnterArea,
+    Scene_ModeRun,
     Scene_ModeIdle_801F7180,
-    func_801F7188,
-    func_801F7230,
-    func_801F7790,
-    func_801F7CC4,
+    Scene_ExitTitleIntro,
+    Scene_RunMineIntro,
+    Scene_RunTitleIntro,
+    Scene_RunMineDiscovery,
     (Callback)Scene_CheckNever,
     Scene_ClearParty,
     Scene_ModeIdle_801F8530,

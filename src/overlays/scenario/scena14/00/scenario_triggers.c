@@ -2,9 +2,11 @@
 #include "scena14_00.h"
 #include "engine/game/00/game_00.h"
 
-static u16 func_801FA904(u8* tags, u16* messages);
+/* func_801FA904 */
+static u16 Scene_ShowMemberReply(u8* tags, u16* messages);
 
-MATCH void func_801F9320(void) {
+/* func_801F9320 */
+MATCH void Scene_RunMyriaStation(void) {
     u16*          timer;
     u8            slot;
     SpawnedActor* actor;
@@ -82,7 +84,7 @@ MATCH void func_801F9320(void) {
                 *timer                   = 0x64;
                 g_ScenarioState.sub_step = 0xD;
             }
-            func_801F8800(4);
+            Scene_ShakeCameraY(4);
             break;
         case 13:
             g_ScenarioState.timer--;
@@ -91,7 +93,7 @@ MATCH void func_801F9320(void) {
                 g_ScenarioState.sub_step = 0xE;
                 g_ScriptVars[0]++;
             }
-            func_801F8800(4);
+            Scene_ShakeCameraY(4);
             break;
         case 14:
             g_ScenarioState.timer--;
@@ -156,21 +158,21 @@ MATCH void func_801F9320(void) {
     }
 }
 
-/* Spawns an actor of type 0x94 into the free g_SpawnedActors slot D_801FC4C0. */
-#define SCENE_SPAWN_SLOT_ACTOR()                         \
-    D_801FC4C0 = Actor_FindFreeSpawned();                \
-    if (D_801FC4C0 != GAME_NONE) {                       \
-        g_SpawnedActors[D_801FC4C0].header.flags = 1;    \
-        g_SpawnedActors[D_801FC4C0].type         = 0x94; \
+/* Spawns an actor of type 0x94 into the free g_SpawnedActors slot g_SceneActorSlot. */
+#define SCENE_SPAWN_SLOT_ACTOR()                               \
+    g_SceneActorSlot = Actor_FindFreeSpawned();                \
+    if (g_SceneActorSlot != GAME_NONE) {                       \
+        g_SpawnedActors[g_SceneActorSlot].header.flags = 1;    \
+        g_SpawnedActors[g_SceneActorSlot].type         = 0x94; \
     }
 
 /* The same spawn, started in header mode 3. */
-#define SCENE_SPAWN_SLOT_ACTOR_MODE3()                   \
-    D_801FC4C0 = Actor_FindFreeSpawned();                \
-    if (D_801FC4C0 != GAME_NONE) {                       \
-        g_SpawnedActors[D_801FC4C0].header.flags = 1;    \
-        g_SpawnedActors[D_801FC4C0].type         = 0x94; \
-        g_SpawnedActors[D_801FC4C0].header.mode  = 3;    \
+#define SCENE_SPAWN_SLOT_ACTOR_MODE3()                         \
+    g_SceneActorSlot = Actor_FindFreeSpawned();                \
+    if (g_SceneActorSlot != GAME_NONE) {                       \
+        g_SpawnedActors[g_SceneActorSlot].header.flags = 1;    \
+        g_SpawnedActors[g_SceneActorSlot].type         = 0x94; \
+        g_SpawnedActors[g_SceneActorSlot].header.mode  = 3;    \
     }
 
 /* Requests the area change with no entry mode, request type or previous selection. */
@@ -181,7 +183,8 @@ MATCH void func_801F9320(void) {
     g_GamePrevSelection = GAME_NONE
 
 /* Scene 14's event script: one case per g_ScenarioState.step. */
-MATCH void func_801F9834(void) {
+/* func_801F9834 */
+MATCH void Scene_RunEdenFlashback(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             Game_SetScriptActive();
@@ -200,10 +203,10 @@ MATCH void func_801F9834(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            if (g_SpawnedActors[D_801FC4C0].header.flags & 1) {
+            if (g_SpawnedActors[g_SceneActorSlot].header.flags & 1) {
                 break;
             }
-            func_801FA904(D_801FC450, D_801FC458);
+            Scene_ShowMemberReply(g_EdenIntroOrder, g_EdenIntroMessages);
             g_ScenarioState.sub_step = 3;
             break;
         case 3:
@@ -222,11 +225,11 @@ MATCH void func_801F9834(void) {
             }
             break;
         case 5:
-            if (g_SpawnedActors[D_801FC4C0].header.flags & 1) {
+            if (g_SpawnedActors[g_SceneActorSlot].header.flags & 1) {
                 break;
             }
             g_ScriptVars[0]++;
-            func_801FA904(D_801FC454, D_801FC460);
+            Scene_ShowMemberReply(g_EdenReplyOrder, g_EdenReplyMessages);
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
@@ -345,7 +348,7 @@ MATCH void func_801F9834(void) {
                 break;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            func_801F7960();
+            Scene_GrayscalePalettes();
             UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.sub_step++;
             break;
@@ -524,7 +527,7 @@ MATCH void func_801F9834(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            if (g_SpawnedActors[D_801FC4C0].header.flags & 1) {
+            if (g_SpawnedActors[g_SceneActorSlot].header.flags & 1) {
                 break;
             }
             SND_BGMRequest(0x50);
@@ -540,7 +543,7 @@ MATCH void func_801F9834(void) {
             }
             break;
         case 70:
-            if (g_SpawnedActors[D_801FC4C0].header.flags & 1) {
+            if (g_SpawnedActors[g_SceneActorSlot].header.flags & 1) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 0x14);
@@ -557,7 +560,7 @@ MATCH void func_801F9834(void) {
             }
             break;
         case 72:
-            if (g_SpawnedActors[D_801FC4C0].header.flags & 1) {
+            if (g_SpawnedActors[g_SceneActorSlot].header.flags & 1) {
                 break;
             }
             g_ScenarioState.sub_step = 0x49;
@@ -575,7 +578,8 @@ MATCH void func_801F9834(void) {
     }
 }
 
-MATCH static u16 func_801FA904(u8* tags, u16* messages) {
+/* func_801FA904 */
+MATCH static u16 Scene_ShowMemberReply(u8* tags, u16* messages) {
     u8 i;
     u8 j;
 
@@ -607,7 +611,8 @@ MATCH static u16 func_801FA904(u8* tags, u16* messages) {
 
 /* The scena14 Eden scenes: the party setups that end each one, the Teepo fight's approach and the
  * party restore after it. */
-MATCH void func_801FA9C8(void) {
+/* func_801FA9C8 */
+MATCH void Scene_RunTeepoFight(void) {
     u8  slot;
     u8* state;
 
@@ -847,34 +852,40 @@ MATCH void Scene_ModeIdle_801FB374(void) {
     }                                                 \
     g_GameStateIndex = GAME_REQUEST_MESSAGE
 
-MATCH static void func_801FB3BC(void) {
+/* func_801FB3BC */
+MATCH static void Scene_TalkNinaCamp(void) {
     SCENA14_START_AREA_MESSAGE(MSG_SCENA14_008);
 }
 
-MATCH static void func_801FB414(void) {
+/* func_801FB414 */
+MATCH static void Scene_TalkReiCamp(void) {
     SCENA14_START_AREA_MESSAGE(MSG_SCENA14_004);
 }
 
-MATCH static void func_801FB46C(void) {
+/* func_801FB46C */
+MATCH static void Scene_TalkGarrCamp(void) {
     SCENA14_START_AREA_MESSAGE(MSG_SCENA14_002);
 }
 
-MATCH static void func_801FB4C4(void) {
+/* func_801FB4C4 */
+MATCH static void Scene_TalkMomoCamp(void) {
     SCENA14_START_AREA_MESSAGE(MSG_SCENA14_005);
 }
 
-MATCH static void func_801FB51C(void) {
+/* func_801FB51C */
+MATCH static void Scene_TalkPecoCamp(void) {
     SCENA14_START_AREA_MESSAGE(MSG_SCENA14_006);
 }
 
 /* func_801FB574 */
-MATCH static void Scene_Mode5BeginAtStep5(void) {
+MATCH static void Scene_BeginStationScroll(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 5;
     g_ScenarioState.sub_step = 5;
 }
 
-MATCH static void func_801FB5A8(void* entity) {
+/* func_801FB5A8 */
+MATCH static void Scene_BeginCardKeyB(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -884,7 +895,8 @@ MATCH static void func_801FB5A8(void* entity) {
     actor->unk_7E            = actor->unk_7E + 1;
 }
 
-MATCH static void func_801FB5F8(void* entity) {
+/* func_801FB5F8 */
+MATCH static void Scene_BeginCardKeyA(void* entity) {
     Actor* actor;
 
     actor = entity;

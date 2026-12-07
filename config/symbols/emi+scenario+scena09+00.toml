@@ -13,47 +13,68 @@ jtbl_801F706C = { addr = 0x801F706C, type = "Callback", source = "The switch tab
 jtbl_801F72CC = { addr = 0x801F72CC, type = "Callback", source = "The switch table of func_801FBD6C: the jump targets of its jr dispatch." }
 Scene_DispatchEntity = { addr = 0x801F735C, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F7364 = { addr = 0x801F7364, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
-Scene_ClearWorkRows = { addr = 0x801F7574, type = "func", source = "clears 32 work rows at 0x800E5000 plus the task slot offset, zeroing each row header" }
+Scene_SparkInit = { addr = 0x801F73A0, type = "func", source = "Clears and spawns the scenario spark burst particles and advances the entity mode." }
+Scene_SparkUpdate = { addr = 0x801F73F0, type = "func", source = "Steps the active scenario spark burst and clears the entity when all sparks expire." }
+Scene_SparkDraw = { addr = 0x801F7424, type = "func", source = "Draws one additive spark triangle primitive for a scenario spark particle." }
+Scene_SparkClear = { addr = 0x801F7574, type = "func", source = "Clears the 32 spark particle slots in the active scenario spark pool." }
+Scene_SparkStep = { addr = 0x801F75BC, type = "func", source = "Advances spark particle physics, fades shade, draws live sparks, and reports if any remain." }
+Scene_SparkSpawn = { addr = 0x801F76D0, type = "func", source = "Populates all 32 scenario spark particles with initial positions and velocities." }
 Scene_RunFrame = { addr = 0x801F78D0, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
-Scene_SelectFrameHandler1 = { addr = 0x801F790C, type = "func", source = "Sets the scene frame handler index D_80146872 to 1." }
+Scene_ModeStart = { addr = 0x801F790C, type = "func", source = "Advances the scenario frame mode from startup to area entry." }
 Scene_ModeEnterArea = { addr = 0x801F7920, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F83D8, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
-Scene_ModeIdle = { addr = 0x801F8414, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
-Scene_YggdrasilMasterPart1Run = { addr = 0x801F8504, type = "func", source = "scene mode 2 of the state_04 table, in the yggdrasil_master unit" }
-Scene_YggdrasilMasterPart2Run = { addr = 0x801F8770, type = "func", source = "scene mode 3 of the state_04 table, in the yggdrasil_master unit" }
-Scene_YggdrasilMasterPart3Run = { addr = 0x801F8D30, type = "func", source = "scene mode 4 of the state_04 table, in the yggdrasil_master unit" }
-Scene_YggdrasilMasterPart4Run = { addr = 0x801F9354, type = "func", source = "scene mode 5 of the state_04 table, in the yggdrasil_master unit" }
-Scene_HiddenFactoryPart1Run = { addr = 0x801F9498, type = "func", source = "scene mode 6 of the state_04 table, in the hidden_factory unit" }
-Scene_HiddenFactoryPart2Run = { addr = 0x801FA08C, type = "func", source = "scene mode 7 of the state_04 table, in the hidden_factory unit" }
-Scene_HiddenFactoryPart3Run = { addr = 0x801FA1F0, type = "func", source = "scene mode 8 of the state_04 table, in the hidden_factory unit" }
-Scene_MomoTowerPart1Run = { addr = 0x801FA8B8, type = "func", source = "scene mode 9 of the state_04 table, in the momo_tower unit" }
-Scene_MomoTowerPart2Run = { addr = 0x801FAC88, type = "func", source = "scene mode 14 of the state_04 table, in the momo_tower unit" }
-Scene_WyndiaCastleBasementPart2Run = { addr = 0x801FAE0C, type = "func", source = "scene mode 15 of the state_04 table, in the wyndia_castle_basement unit" }
-Scene_WyndiaCastleBasementPart3Run = { addr = 0x801FBC78, type = "func", source = "scene mode 16 of the state_04 table, in the wyndia_castle_basement unit" }
-Scene_WyndiaCastleBasementPart1Run = { addr = 0x801FBD0C, type = "func", source = "scene mode 10 of the state_04 table, in the wyndia_castle_basement unit" }
-Scene_ModeIdle_801FC588 = { addr = 0x801FC588, type = "func", source = "scene mode 12 of the state_04 table, in the scenario_triggers unit" }
-Scene_ModeIdle_801FC5DC = { addr = 0x801FC5DC, type = "func", source = "scene mode 13 of the state_04 table, in the scenario_triggers unit" }
+Scene_ModeIdle = { addr = 0x801F8414, type = "func", source = "Idle scenario step handler." }
+Scene_RunEygnockRoad = { addr = 0x801F841C, type = "func", source = "Runs the Eygnock Road arrival cutscene." }
+Scene_RunPlantArrival = { addr = 0x801F8504, type = "func", source = "Runs the Plant arrival cutscene and XA stream transition." }
+Scene_RunYggdrasilMeet = { addr = 0x801F8770, type = "func", source = "Runs the Yggdrasil Master camera pan and meeting cutscene." }
+Scene_RunPlantSwitches = { addr = 0x801F8D30, type = "func", source = "Runs the Plant switch sequence that opens the Hidden Factory entrance." }
+Scene_RunPlantTalk = { addr = 0x801F9354, type = "func", source = "Runs the Plant dialogue follow-up script." }
+Scene_RunFactoryConsoles = { addr = 0x801F9498, type = "func", source = "Runs the Hidden Factory console sequence, door unlocks, and rest prompt." }
+Scene_RunFactoryRooms = { addr = 0x801FA08C, type = "func", source = "Runs the Hidden Factory room entry and warp sequence." }
+Scene_RunFactorySlug = { addr = 0x801FA1F0, type = "func", source = "Runs the Hidden Factory terminal logs and Huge Slug encounter sequence." }
+Scene_RunFactoryBoss = { addr = 0x801FA8B8, type = "func", source = "Runs the Hidden Factory boss encounter and exit prompt sequence." }
+Scene_RunPlantCamp = { addr = 0x801FAC88, type = "func", source = "Runs the Plant camp rest cutscene before heading to Momo's Tower." }
+Scene_RunWyndiaEscape = { addr = 0x801FAE0C, type = "func", source = "Runs the Wyndia Castle, basement, teleporter, and Durandal escape sequence." }
+Scene_RunRhapalaGate = { addr = 0x801FBC78, type = "func", source = "Runs the Rhapala checkpoint arrival cutscene." }
+Scene_RunCastleTalk = { addr = 0x801FBD0C, type = "func", source = "Runs the Wyndia Castle dialogue setup trigger." }
+Scene_RunAngelTower = { addr = 0x801FBD6C, type = "func", source = "Runs the Angel Tower exterior camera sequence and chapter advance." }
+Scene_ModeIdle_801FC588 = { addr = 0x801FC588, type = "func", source = "Idle scenario step handler." }
+Scene_ShakeCameraY = { addr = 0x801FC590, type = "func", source = "Applies a vertical camera shake offset from the scenario shake table." }
+Scene_ModeIdle_801FC5DC = { addr = 0x801FC5DC, type = "func", source = "Idle scenario step handler." }
 Scene_DispatchActor = { addr = 0x801FC5E4, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_ModeIdle_801FC624 = { addr = 0x801FC624, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
-Scene_YggdrasilMasterPart4Begin = { addr = 0x801FC62C, type = "func", source = "trigger that sets the scene mode to 5 at step 0" }
-Scene_YggdrasilMasterPart4BeginAtStep5 = { addr = 0x801FC668, type = "func", source = "trigger that sets the scene mode to 5 at step 5" }
-Scene_YggdrasilMasterPart3BeginAtStep5 = { addr = 0x801FC6A4, type = "func", source = "trigger that sets the scene mode to 4 at step 5" }
-Scene_WyndiaCastleBasementPart1Begin = { addr = 0x801FC6DC, type = "func", source = "trigger that sets the scene mode to 10 at step 0" }
-Scene_WyndiaCastleBasementPart1BeginAtStep1 = { addr = 0x801FC710, type = "func", source = "trigger that sets the scene mode to 10 at step 1" }
-Scene_SetFlag14 = { addr = 0x801FC788, type = "func", source = "sets Flag 14" }
-Scene_HiddenFactoryPart1BeginAtStep100 = { addr = 0x801FC7B0, type = "func", source = "trigger that sets the scene mode to 6 at step 100" }
-Scene_SetFlag16 = { addr = 0x801FC7E8, type = "func", source = "sets Flag 16" }
-Scene_SetFlag20 = { addr = 0x801FC810, type = "func", source = "sets Flag 20" }
-Scene_HiddenFactoryPart3BeginAtStep15 = { addr = 0x801FC838, type = "func", source = "trigger that sets the scene mode to 8 at step 15" }
+Scene_BeginPlantTalk = { addr = 0x801FC62C, type = "func", source = "Starts the Plant dialogue sequence." }
+Scene_BeginPlantPrompt = { addr = 0x801FC668, type = "func", source = "Starts the Plant prompt follow-up sequence." }
+Scene_BeginPlantSwitch = { addr = 0x801FC6A4, type = "func", source = "Starts the Plant switch activation check." }
+Scene_BeginCastleTalk = { addr = 0x801FC6DC, type = "func", source = "Starts the Wyndia Castle dialogue trigger." }
+Scene_SkipCastleTalk = { addr = 0x801FC710, type = "func", source = "Starts the Wyndia Castle dialogue trigger past its setup check." }
+Scene_ClearTriggerActor = { addr = 0x801FC748, type = "func", source = "Clears the calling actor and locks script input for the idle trigger." }
+Scene_UnlockSecondConsole = { addr = 0x801FC788, type = "func", source = "Sets the Hidden Factory flag that unlocks the second console." }
+Scene_BeginFactoryRest = { addr = 0x801FC7B0, type = "func", source = "Starts the Hidden Factory rest prompt sequence." }
+Scene_UnlockThirdConsole = { addr = 0x801FC7E8, type = "func", source = "Sets the Hidden Factory flag that unlocks the third console." }
+Scene_MarkFactoryEvent = { addr = 0x801FC810, type = "func", source = "Sets the Hidden Factory progress flag." }
+Scene_UnlockFourthConsole = { addr = 0x801FC838, type = "func", source = "Starts the Hidden Factory sequence that unlocks the fourth console." }
 Scene_ModeIdle_801FC870 = { addr = 0x801FC870, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
-Scene_WyndiaCastleBasementPart2Begin = { addr = 0x801FC878, type = "func", source = "trigger that sets the scene mode to 15 at step 0" }
-Scene_WyndiaCastleBasementPart2BeginAtStep20 = { addr = 0x801FC8AC, type = "func", source = "trigger that sets the scene mode to 15 at step 20" }
-Scene_WyndiaCastleBasementPart2BeginAtStep40 = { addr = 0x801FC8E4, type = "func", source = "trigger that sets the scene mode to 15 at step 40" }
+Scene_BeginWyndiaIntro = { addr = 0x801FC878, type = "func", source = "Starts the Wyndia return introduction sequence." }
+Scene_BeginCastleArrival = { addr = 0x801FC8AC, type = "func", source = "Starts the Wyndia Castle arrival sequence." }
+Scene_BeginCastleMeeting = { addr = 0x801FC8E4, type = "func", source = "Starts the Wyndia Castle meeting sequence." }
 Scene_Scenario9TestStepTrigger = { addr = 0x801FC91C, type = "func", source = "Scenario 9's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_CheckNever = { addr = 0x801FD278, type = "func", source = "Returns 0; a placeholder verdict in the scene tables." }
 Scene_Scenario9TestCellTrigger = { addr = 0x801FD280, type = "func", source = "Scenario 9's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
-Scene_HiddenFactoryPart3BeginAtStep6 = { addr = 0x801FDBA8, type = "func", source = "trigger that sets the scene mode to 8 at step 6" }
-Scene_MomoTowerPart1BeginAtStep20 = { addr = 0x801FDC1C, type = "func", source = "trigger that sets the scene mode to 9 at step 20" }
+Scene_CheckFirstConsole = { addr = 0x801FD2E8, type = "func", source = "Checks whether Momo operates the first Hidden Factory console." }
+Scene_CheckSecondConsole = { addr = 0x801FD388, type = "func", source = "Checks whether Momo operates the second Hidden Factory console." }
+Scene_CheckThirdConsole = { addr = 0x801FD498, type = "func", source = "Checks whether Momo operates the third Hidden Factory console." }
+Scene_CheckFourthConsole = { addr = 0x801FD5A8, type = "func", source = "Checks whether Momo operates the fourth Hidden Factory console." }
+Scene_CheckUpperDoor = { addr = 0x801FD6F8, type = "func", source = "Checks whether Momo activates the upper Hidden Factory room door." }
+Scene_CheckLowerDoor = { addr = 0x801FD7F4, type = "func", source = "Checks whether Momo activates the lower Hidden Factory room door." }
+Scene_ReadFirstTerminal = { addr = 0x801FD8F0, type = "func", source = "Reads the first Hidden Factory log terminal when power is restored." }
+Scene_ReadSecondTerminal = { addr = 0x801FD978, type = "func", source = "Reads the second Hidden Factory log terminal when power is restored." }
+Scene_ReadThirdTerminal = { addr = 0x801FDA04, type = "func", source = "Reads the third Hidden Factory log terminal when power is restored." }
+Scene_ReadFourthTerminal = { addr = 0x801FDA90, type = "func", source = "Reads the fourth Hidden Factory log terminal when power is restored." }
+Scene_ReadFifthTerminal = { addr = 0x801FDB1C, type = "func", source = "Reads the fifth Hidden Factory log terminal when power is restored." }
+Scene_TogglePowerSwitch = { addr = 0x801FDBA8, type = "func", source = "Flips the Hidden Factory power switch or shows its status message." }
+Scene_CheckFactoryExit = { addr = 0x801FDC1C, type = "func", source = "Checks the Hidden Factory exit prompt before it has been cleared." }
+Scene_CheckReiLock = { addr = 0x801FDC70, type = "func", source = "Checks whether Rei leads the party to pick the Wyndia Castle lock." }
 Scene_JoinAdultNinaWithGarr = { addr = 0x801FDCF4, type = "func", source = "loads RyuAdult/NinaAdult/Garr archives, builds field battlers, joins adult Nina and reloads palettes (scena09)" }
 Scene_JoinGarrWithAdultNina = { addr = 0x801FDD38, type = "func", source = "loads RyuAdult/NinaAdult/Garr archives, builds field battlers, joins Garr and reloads palettes (scena09)" }
 Scene_JoinAdultNinaMomo = { addr = 0x801FDD7C, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild, joins character 8 (CHAR_ID_NINA_ADULT) then character 5 (CHAR_ID_MOMO) with Party_MemberJoin and restages every party palette through Party_LoadPalettes." }
@@ -79,6 +100,11 @@ Scene_RemoveMomo = { addr = 0x801FE30C, type = "func", source = "Removes charact
 Scene_RemovePeco = { addr = 0x801FE334, type = "func", source = "Removes character 6 (CHAR_ID_PECO) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 Scene_RemoveRyuAdult = { addr = 0x801FE35C, type = "func", source = "removes adult Ryu from the party and restages the party palettes" }
 g_SceneEntityDispatch = { addr = 0x801FE384, source = "scenario entity dispatch table" }
+g_SceneSparkOffsets = { addr = 0x801FE38C, source = "Triangle vertex offsets for each scenario spark particle frame." }
 g_SceneFrameHandlers = { addr = 0x801FE3E0, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FE3EC, source = "table of Scene_ModeRun" }
+g_SceneShakeOffsets = { addr = 0x801FE430, source = "Vertical camera shake offsets indexed by the scenario timer." }
 g_SceneActorDispatch = { addr = 0x801FE434, source = "scenario actor dispatch table" }
+g_SceneTriggerCells = { addr = 0x801FE474, source = "Area cell trigger coordinates checked by Scenario 9." }
+g_SceneTriggerHandlers = { addr = 0x801FE4BC, source = "Cell trigger callbacks matched to the Scenario 9 cell table." }
+g_SceneCameraActorSlot = { addr = 0x801FE554, source = "Active spawned actor slot for the Angel Tower camera sequence." }

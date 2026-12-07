@@ -1,7 +1,8 @@
 /* scena11: ingredient hunt. */
 #include "scena11_00.h"
 
-static void func_801F82D8(s32 slot);
+/* func_801F82D8 */
+static void Scene_SetupShalySeed(s32 slot);
 
 /* func_801F7F08 */
 MATCH void Scene_IngredientHuntRun(void) {
@@ -26,8 +27,8 @@ MATCH void Scene_IngredientHuntRun(void) {
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.y.fixed = TO_COORD(11);
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.z.fixed = TO_COORD(1280);
             roll                                                     = RANDOM_MASK(0xF);
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.mode = D_801FAECC[roll];
-            switch (D_801FAECC[roll]) {
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.mode = g_SceneTreeDropModes[roll];
+            switch (g_SceneTreeDropModes[roll]) {
                 case 0:
                     g_ScenarioState.sub_step = 0x32;
                     break;
@@ -38,7 +39,7 @@ MATCH void Scene_IngredientHuntRun(void) {
                     g_ScenarioState.sub_step = 0x32;
                     break;
                 case 5:
-                    func_801F82D8(g_ScratchPad.cells.bytes[0]);
+                    Scene_SetupShalySeed(g_ScratchPad.cells.bytes[0]);
                     g_ScenarioState.sub_step = 5;
                     break;
             }
@@ -108,7 +109,8 @@ MATCH void Scene_IngredientHuntRun(void) {
     }
 }
 
-MATCH static void func_801F82D8(s32 slot) {
+/* func_801F82D8 */
+MATCH static void Scene_SetupShalySeed(s32 slot) {
     Actor* work;
     Actor* other;
 

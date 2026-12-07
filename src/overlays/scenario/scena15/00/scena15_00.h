@@ -22,9 +22,12 @@ s32  Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_GT4))
 
 /* D_801FE57C */
-extern Callback D_801FE5A0[];
-extern Callback D_801FE5B0[];
-extern Callback D_801FE5C0[];
+/* D_801FE5A0 */
+extern Callback g_GlowModeHandlers[];
+/* D_801FE5B0 */
+extern Callback g_PartyDarkenHandlers[];
+/* D_801FE5C0 */
+extern Callback g_MyriaDarkenHandlers[];
 
 /* One textured cell of the scene's sprite sheet. */
 typedef struct Scena15SpriteCell {
@@ -47,34 +50,52 @@ extern u8       g_AreaScrollMode;
 extern u8       D_80148660;
 extern s16      D_801492DA;
 extern s16      D_801492DC;
-extern Callback D_801FE5CC[];
-extern u8       D_801FE608[];
-extern u8       D_801FE694[];
+/* D_801FE5CC */
+extern Callback g_BandModeHandlers[];
+/* D_801FE608 */
+extern u8       g_SampleEncounters[];
+/* D_801FE694 */
+extern u8       g_MyriaActorSpawns[];
 
-extern u8      D_801FE6C8[];
-extern s8      D_801FE6E8[];
-extern u8      D_801FE71C[];
+/* D_801FE6C8 */
+extern u8      g_MyriaPartySpawns[];
+/* D_801FE6E8 */
+extern s8      g_SceneShakeOffsets[];
+/* D_801FE71C */
+extern u8      g_CampCharacterIds[];
 /* The scene band's velocity. */
-extern Vec3S32 D_801FE738;
-extern u8      D_801FE748;
-extern u8      D_801FE74C;
-extern u8      D_801FE750;
-extern u8      D_801FE754;
+/* D_801FE738 */
+extern Vec3S32 g_SceneBandVelocity;
+/* D_801FE748 */
+extern u8      g_SceneActorSlot;
+/* D_801FE74C */
+extern u8      g_ScenePulseTimer;
+/* D_801FE750 */
+extern u8      g_SceneShakeActive;
+/* D_801FE754 */
+extern u8      g_SceneShakeShift;
 
 void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);
-void Scene_SelectFrameHandler1(void);
+/* func_801F9CE8 */
+void Scene_ModeStart(void);
 
 void Scene_ClearActor(void);
-void func_801F8930(void);
-void func_801F8D30(void);
+/* func_801F8930 */
+void Scene_MyriaDarkenHold(void);
+/* func_801F8D30 */
+void Scene_BandHold(void);
 void Scene_CharacterSwapRun(void);
-void Scene_Mode2Run(void);
-void Scene_Mode6Run(void);
+/* func_801FADFC */
+void Scene_RunSampleFight(void);
+/* func_801FCBAC */
+void Scene_RunMyriaBattle(void);
 void Scene_ModeIdle(void);
 void Scene_TeepoMyriaFightsRun(void);
-void func_801FA9DC(void);
-void func_801FAFA8(void);
+/* func_801FA9DC */
+void Scene_RunDesertGuide(void);
+/* func_801FAFA8 */
+void Scene_RunStationVisions(void);
 
 void func_801F32D4(void);
 /* sig-kept: the retail callers compare the word result without a u16 mask. */

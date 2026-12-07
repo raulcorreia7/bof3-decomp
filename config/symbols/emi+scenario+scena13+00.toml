@@ -10,31 +10,48 @@ jtbl_801F6DFC = { addr = 0x801F6DFC, type = "Callback", source = "The switch tab
 jtbl_801F6E74 = { addr = 0x801F6E74, type = "Callback", source = "The switch table of func_801FB1B4: the jump targets of its jr dispatch." }
 Scene_DispatchEntity = { addr = 0x801F6EA4, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6EAC = { addr = 0x801F6EAC, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
+Scene_DarkenInit = { addr = 0x801F6EE8, type = "func", source = "Initializes the screen-darken overlay tint and countdown timer." }
+Scene_DarkenFade = { addr = 0x801F6F24, type = "func", source = "Gradually darkens the screen tint while keeping highlighted actors visible." }
+Scene_DarkenHold = { addr = 0x801F6FD0, type = "func", source = "Holds the darkened screen tint and redraws highlighted actors." }
 Area_DrawScreenTint = { addr = 0x801F6FF8, type = "func", source = "Draws a semi-transparent tile over the whole screen in the colour of the task tint." }
+Scene_DarkenDrawActors = { addr = 0x801F70DC, type = "func", source = "Draws tagged scene actors on a foreground layer above the darken tint." }
 Scene_UpdateActorMode = { addr = 0x801F7198, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_MonologueInit = { addr = 0x801F71DC, type = "func", source = "Clears the monologue tint and starts the first Elder monologue message." }
+Scene_MonologueWait = { addr = 0x801F7248, type = "func", source = "Waits for the current Elder monologue message to close while drawing the dimmed scene." }
+Scene_MonologueFade = { addr = 0x801F72A0, type = "func", source = "Darkens the screen tint between Elder monologue lines." }
+Scene_MonologueNext = { addr = 0x801F735C, type = "func", source = "Advances to the next Elder monologue message or completes the sequence." }
+Scene_MonologueHold = { addr = 0x801F7444, type = "func", source = "Holds the darkened monologue scene until the script completes." }
 Scene_DrawScreenTint = { addr = 0x801F7484, type = "func", source = "draws the scene screen tint layer through GFX_DrawTintLayer" }
+Scene_MonologueDrawPair = { addr = 0x801F7568, type = "func", source = "Draws the Elder speaker and party leader above the dimmed monologue backdrop." }
 Scene_UpdateActorMode_801F75F8 = { addr = 0x801F75F8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_SpiritSpawn = { addr = 0x801F763C, type = "func", source = "Spawns the red and blue semi-transparent spirit actors with palette fades." }
+Scene_SpiritMerge = { addr = 0x801F7958, type = "func", source = "Moves the two spirit actors together across 32 frames." }
+Scene_SpiritFlash = { addr = 0x801F7A1C, type = "func", source = "Brightens the merged spirit actors before releasing them." }
 Scene_ReleaseActors = { addr = 0x801F7C24, type = "func", source = "clears two task-linked actor slots, frees their palette fade targets and clears the actor" }
 Scene_RunFrame = { addr = 0x801F7D14, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeStart = { addr = 0x801F7D50, type = "func", source = "Scenario mode 0: sets up the first frame and moves the mode byte on to 1." }
 Scene_ModeEnterArea = { addr = 0x801F7DBC, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F8474, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
-Scene_ModeIdle = { addr = 0x801F84B0, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
-Scene_Mode1Run = { addr = 0x801F84B8, type = "func", source = "runs entry 1 of the scene mode table" }
-Scene_Mode2Run = { addr = 0x801F873C, type = "func", source = "runs entry 2 of the scene mode table" }
-Scene_Mode3Run = { addr = 0x801F8DFC, type = "func", source = "runs entry 3 of the scene mode table" }
-Scene_Mode4Run = { addr = 0x801F9570, type = "func", source = "runs entry 4 of the scene mode table" }
-Scene_Mode5Run = { addr = 0x801F9A44, type = "func", source = "runs entry 5 of the scene mode table" }
+Scene_ModeIdle = { addr = 0x801F84B0, type = "func", source = "Idle scenario step handler." }
+Scene_RunKombinatArrival = { addr = 0x801F84B8, type = "func", source = "Runs the Kombinat arrival camera pan and camp menu transition." }
+Scene_RunKombinatCamp = { addr = 0x801F873C, type = "func", source = "Runs the Kombinat night camp events and world map exit." }
+Scene_SpawnCampPair = { addr = 0x801F8C1C, type = "func", source = "Spawns the initial pair of party NPCs for the Kombinat camp cutscene." }
+Scene_SpawnNightPair = { addr = 0x801F8D0C, type = "func", source = "Spawns the second pair of party NPCs for the Kombinat night camp cutscene." }
+Scene_RunColonyPortal = { addr = 0x801F8DFC, type = "func", source = "Runs the Colony lighting sequence and warp to Relay Point A." }
+Scene_RunFreighterArrival = { addr = 0x801F9570, type = "func", source = "Runs the Steel Beach freighter arrival and camp prompt sequence." }
+Scene_RunRadioTuning = { addr = 0x801F9A44, type = "func", source = "Runs the container yard frequency tuning minigame and transmission." }
 Scene_PulseVoiceVolume = { addr = 0x801F9E70, type = "func", source = "sets the volume of voice 0x11 from the absolute sine of the phase" }
-Scene_DragnierSurfaceRun = { addr = 0x801F9F18, type = "func", source = "runs entry 6 of the scene mode table" }
-Scene_Mode7Run = { addr = 0x801FA844, type = "func", source = "runs entry 7 of the scene mode table" }
+Scene_DragnierSurfaceRun = { addr = 0x801F9F18, type = "func", source = "Runs the Dragnier surface arrival, camera pans, and party reunion cutscenes." }
+Scene_RunElderFight = { addr = 0x801FA844, type = "func", source = "Runs the Dragnier mural history captions and scripted Elder battle." }
 Scene_ShowCaption = { addr = 0x801FAFA0, type = "func", source = "draws the caption of the message index for the given frames" }
 GFX_PaletteCopyCapped = { addr = 0x801FB0B8, type = "func", source = "Copies 16 colours from 0x80033800, replaces each 5-bit component above the argument limit with the argument, stores them at 0x80037800 with bit 15 set on non-zero colours and raises g_GfxPalettePending." }
 Scene_RestorePalette = { addr = 0x801FB164, type = "func", source = "copies 16 palette words from 0x80033800 to the graphics palette destination and marks the palette pending" }
-Scene_Mode8Run = { addr = 0x801FB1B4, type = "func", source = "runs entry 8 of the scene mode table" }
+Scene_RunDragnierExit = { addr = 0x801FB1B4, type = "func", source = "Runs the Dragnier departure cutscene and chapter advance." }
 Scene_DispatchActor = { addr = 0x801FB350, type = "func", source = "dispatches a scenario actor to its callback handler" }
-Scene_Mode3BeginAtStep5 = { addr = 0x801FB3A4, type = "func", source = "trigger that sets the scene mode to 3 at step 5" }
-Scene_Mode6BeginAtStep25 = { addr = 0x801FB3DC, type = "func", source = "trigger that sets the scene mode to 6 at step 25" }
+Scene_AdvanceActor = { addr = 0x801FB390, type = "func", source = "Advances the calling scenario actor's script state byte." }
+Scene_BeginColonyTalk = { addr = 0x801FB3A4, type = "func", source = "Starts the Colony dialogue party setup step." }
+Scene_BeginDragnierReunion = { addr = 0x801FB3DC, type = "func", source = "Starts the Dragnier surface party reunion sequence." }
+Scene_BeginElderEvent = { addr = 0x801FB414, type = "func", source = "Sets the Dragnier Elder flag and starts the event selection scene." }
 Scene_Scenario13TestStepTrigger = { addr = 0x801FB464, type = "func", source = "Scenario 13's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario13TestArriveTrigger = { addr = 0x801FBA34, type = "func", source = "Scenario 13's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_JoinPartyRyuAdultPecoMomo = { addr = 0x801FBB78, type = "func", source = "Streams the EMI family for adult Ryu, Momo and Peco, empties g_Game.party_size and joins adult Ryu, Peco then Momo with Party_MemberJoin; the join order differs from the stream order." }
@@ -48,7 +65,11 @@ Scene_JoinGarr = { addr = 0x801FBEC0, type = "func", source = "joins Garr to the
 Scene_ModeIdle_801FBEE8 = { addr = 0x801FBEE8, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_SceneEntityDispatch = { addr = 0x801FBEF0, source = "scenario entity dispatch table" }
 g_SceneActorModeHandlers = { addr = 0x801FBEFC, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
+g_SceneSpiritModeHandlers = { addr = 0x801FBF10, source = "Mode handler table for the merging red and blue spirit actors." }
+g_SceneSpiritSpawn = { addr = 0x801FBF20, source = "Spawn bytes for the merging spirit actors in Scenario 13." }
 g_SceneFrameHandlers = { addr = 0x801FBF48, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FBF54, source = "table of Scene_ModeRun" }
+g_SceneCampIntroSpawns = { addr = 0x801FBF78, source = "Spawn templates for the two Kombinat camp party NPC pairs." }
+g_SceneCampNightSpawns = { addr = 0x801FBF98, source = "Spawn templates for the second Kombinat camp party NPC pair." }
 g_SceneActorDispatch = { addr = 0x801FBFB8, source = "scenario actor dispatch table" }
-D_801FBFEC = { addr = 0x801FBFEC, type = "u8", size = 0x1, source = "A byte the scene handlers store and reload." }
+g_SceneActorSlot = { addr = 0x801FBFEC, type = "u8", size = 0x1, source = "Active spawned actor slot used across Scenario 13 cutscenes." }

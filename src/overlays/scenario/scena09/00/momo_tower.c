@@ -2,7 +2,7 @@
 #include "scena09_00.h"
 
 /* func_801FA8B8 */
-MATCH static void Scene_MomoTowerPart1Run(void) {
+MATCH static void Scene_RunFactoryBoss(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
@@ -120,7 +120,7 @@ clear_script_state:
 }
 
 /* func_801FAC88 */
-MATCH static void Scene_MomoTowerPart2Run(void) {
+MATCH static void Scene_RunPlantCamp(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScenarioState.sub_step = 1;

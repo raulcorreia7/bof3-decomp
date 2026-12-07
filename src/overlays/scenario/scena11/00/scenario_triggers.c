@@ -1,7 +1,8 @@
 /* scena11: scenario triggers. */
 #include "scena11_00.h"
 
-MATCH void func_801F9184(void) {
+/* func_801F9184 */
+MATCH void Scene_RunMarinerVoyage(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScenarioState.sub_step = 1;
@@ -451,7 +452,8 @@ MATCH void func_801F9184(void) {
     }
 }
 
-MATCH void func_801FA3A4(void) {
+/* func_801FA3A4 */
+MATCH void Scene_RunVoyageEnd(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -521,7 +523,7 @@ MATCH static void Scene_ModeIdle_801FA5F8(void) {
 }
 
 /* func_801FA600 */
-MATCH static void Scene_ZigBoatPart2Begin(void) {
+MATCH static void Scene_BeginBoatArrival(void) {
     if (SYS_TestFlag(g_SceneFlags, 5) == 0) {
         Game_SetScriptActive();
         g_ScriptVars[1]          = 0;
@@ -554,7 +556,7 @@ MATCH static void Scene_CafeBegin(void) {
 }
 
 /* func_801FA70C */
-MATCH static void Scene_ShisuIngredientsBeginAtStep10(void) {
+MATCH static void Scene_CheckShisuItems(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0xa;
     g_ScriptVars[1]          = 0;
@@ -564,7 +566,7 @@ MATCH static void Scene_ShisuIngredientsBeginAtStep10(void) {
 }
 
 /* func_801FA75C */
-MATCH static void Scene_ParchPart1Begin(void) {
+MATCH static void Scene_BeginParchShisu(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -574,7 +576,7 @@ MATCH static void Scene_ParchPart1Begin(void) {
 }
 
 /* func_801FA7A8 */
-MATCH static void Scene_Mode7Begin(void) {
+MATCH static void Scene_BeginIdleWait(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -584,7 +586,7 @@ MATCH static void Scene_Mode7Begin(void) {
 }
 
 /* func_801FA7F4 */
-MATCH static void Scene_Mode9Begin(void) {
+MATCH static void Scene_BeginVoyageTalk(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -594,7 +596,7 @@ MATCH static void Scene_Mode9Begin(void) {
 }
 
 /* func_801FA840 */
-MATCH static void Scene_Mode9BeginAtStep5(void) {
+MATCH static void Scene_BeginVoyageEnd(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 5;
     g_ScriptVars[1]          = 0;
@@ -604,7 +606,7 @@ MATCH static void Scene_Mode9BeginAtStep5(void) {
 }
 
 /* func_801FA890 */
-MATCH static void Scene_Mode10BeginAtStep20(void) {
+MATCH static void Scene_StartHarborEvent(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0x14;
     g_ScriptVars[1]          = 0;
@@ -614,7 +616,7 @@ MATCH static void Scene_Mode10BeginAtStep20(void) {
 }
 
 /* func_801FA8E0 */
-MATCH static void Scene_Mode11BeginAtStep20(void) {
+MATCH static void Scene_StartDeckEvent(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0x14;
     g_ScriptVars[1]          = 0;
@@ -624,7 +626,7 @@ MATCH static void Scene_Mode11BeginAtStep20(void) {
 }
 
 /* func_801FA930 */
-MATCH static void Scene_Mode11BeginAtStep2(void) {
+MATCH static void Scene_ResetDeckEvent(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 2;
     g_ScriptVars[0]          = 0;
@@ -635,7 +637,7 @@ MATCH static void Scene_Mode11BeginAtStep2(void) {
 }
 
 /* func_801FA988 */
-MATCH static void Scene_Mode14Begin(void) {
+MATCH static void Scene_StartSeaEvent(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -645,7 +647,7 @@ MATCH static void Scene_Mode14Begin(void) {
 }
 
 /* func_801FA9D4 */
-MATCH static void Scene_Mode14BeginAtStep30(void) {
+MATCH static void Scene_ResumeSeaEvent(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0x1e;
     g_ScriptVars[1]          = 0;
@@ -655,7 +657,7 @@ MATCH static void Scene_Mode14BeginAtStep30(void) {
 }
 
 /* func_801FAA24 */
-MATCH static void Scene_CafeBeginAtStep40(void) {
+MATCH static void Scene_RetryCafeGame(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0x28;
     g_ScriptVars[1]          = 0;
