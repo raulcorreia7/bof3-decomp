@@ -147,7 +147,7 @@ MATCH static void BMagic_MagicBallCoreFly(void) {
     Battle_StepRangeToward(pos, 0x40);
     SELF(PartyMember)->vars[1] = SELF(PartyMember)->vars[0];
     SELF(PartyMember)->vars[0] = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
-    if (func_800AF66C((BattleRange*)actor, 0x8000) == 0) {
+    if (Battle_IsInRange((BattleRange*)actor, 0x8000) == 0) {
         diff                       = (SELF(PartyMember)->vars[1] & ANGLE_MASK) - (SELF(PartyMember)->vars[0] & ANGLE_MASK);
         SELF(PartyMember)->vars[1] = diff;
         if (diff < 0) {

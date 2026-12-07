@@ -213,7 +213,7 @@ MATCH static void BMagic_WeretigerFadeIn(void) {
         Script_Request(SELF(PartyMember)->facing);
         GFX_PaletteFreeFadeTarget(&g_Game.members[g_Battle.active_battler]);
         GFX_PaletteLoad((SELF(PartyMember)->slot << 6) + BATTLE_ACTION_BLOCK_TABLE, 0);
-        func_801DDAB4(g_Game.members[g_Battle.active_battler].chr.status);
+        Battle_StartStatusFade(g_Game.members[g_Battle.active_battler].chr.status);
         GFX_PaletteUploadRows();
         SELF(PartyMember)->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
@@ -343,7 +343,7 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     saved                         = SELF(PartyMember);
     SELF_SET(&g_BattleEffects[slot]);
     GFX_PaletteLoad(GAME_PALETTE_STAGE + 3 * 0x40, 0);
-    func_801DDAB4(BATTLE_ACTIVE_PARTY.chr.status);
+    Battle_StartStatusFade(BATTLE_ACTIVE_PARTY.chr.status);
     GFX_PaletteUploadRows();
     SELF_SET(saved);
 
@@ -379,7 +379,7 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     saved                         = SELF(PartyMember);
     SELF_SET(&g_BattleEffects[slot]);
     GFX_PaletteLoad(GAME_PALETTE_STAGE + 4 * 0x40, 1);
-    func_801DDAB4(BATTLE_ACTIVE_PARTY.chr.status);
+    Battle_StartStatusFade(BATTLE_ACTIVE_PARTY.chr.status);
     GFX_PaletteUploadRows();
     SELF_SET(saved);
 

@@ -190,7 +190,7 @@ MATCH void Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 m
 }
 
 /* func_800AC934 */
-MATCH static void Battle_ClearActorEntry(u8 entry_id) {
+MATCH void Battle_ClearActorEntry(u8 entry_id) {
     u8* entry = (u8*)Battle_FindActorEntry(entry_id);
     entry[0]  = 0;
     entry[1]  = 0;

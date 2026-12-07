@@ -95,7 +95,7 @@ MATCH static void BMagic_MolassesLighten(void) {
         return;
     }
     actor->tint.bytes.flags = 0;
-    func_80196718(actor);
+    GFX_PaletteFreeFadeTarget(actor);
     Battle_FadePoisonedBattler(g_Battle.target_selector);
     SELF(PartyMember)->header.mode += 1;
 }

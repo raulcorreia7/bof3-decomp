@@ -29,7 +29,7 @@ MATCH static void BMagic_BenedictionStart(void) {
     u16  i;
 
     BMAGIC_CLEAR_EFFECTS(i);
-    func_800AFD9C();
+    Battle_CenterCamera();
     SELF(PartyMember)->pos.z.fixed += TO_COORD(192);
     BMAGIC_BRIGHTEN_PALETTE_ROW(dest, src, i);
     g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][0];

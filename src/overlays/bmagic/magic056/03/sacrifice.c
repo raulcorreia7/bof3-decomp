@@ -342,7 +342,7 @@ MATCH static void BMagic_SacrificeCloneCast(void) {
             SELF_SET(task);
             Script_Select(task->facing + 16);
         } else {
-            func_801E257C(g_Battle.active_battler, 4);
+            Battle_RequestScriptForEnemy(g_Battle.active_battler, 4);
         }
         SELF(PartyMember)->arg.count = 30;
         SELF(PartyMember)->header.step += 1;
@@ -391,7 +391,7 @@ MATCH static void BMagic_SacrificeCloneVanish(void) {
             g_Self = work;
             Script_Select(work->facing + 0x1C);
         } else {
-            func_801E257C(g_Battle.active_battler, 4);
+            Battle_RequestScriptForEnemy(g_Battle.active_battler, 4);
         }
         SELF(PartyMember)->header.step += 1;
     }

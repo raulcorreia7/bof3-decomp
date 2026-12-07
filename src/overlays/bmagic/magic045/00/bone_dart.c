@@ -106,7 +106,7 @@ MATCH static void BMagic_BoneDartShaftFly(void) {
     selected = &g_Battle.selected_actor;
     setVector(&pos, ((*selected)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, ((*selected)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, (COORD_INT((*selected)->pos.z) + 0xC0) >> 1);
     Battle_StepRangeToward(pos, 0x30);
-    if (func_800AF66C(*selected, 0x8000)) {
+    if (Battle_IsInRange((BattleRange*)*selected, 0x8000)) {
         BATTLE_RAISE_STATE(BATTLE_STATE_DAMAGE_APPLIED);
         Battle_MarkDamaged(g_Battle.target_selector);
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 0x03));
