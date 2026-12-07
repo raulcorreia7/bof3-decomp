@@ -47,7 +47,7 @@ def test_the_row_keeps_the_spelling_of_the_last_row(tmp_path) -> None:
 def test_readers_take_the_main_table_and_the_branch_files(tmp_path) -> None:
     main = file(tmp_path, row("a@0x00000001", "one"))
     (tmp_path / "attempts").mkdir()
-    attempts.add(tmp_path / "attempts" / "branch.jsonl", "b@0x00000002", "two", "", None)
+    attempts.add(tmp_path / "attempts" / "rows.jsonl", "b@0x00000002", "two", "", None)
     assert [json.loads(line)["function"] for line in attempts.read_lines(main)] == [
         "a@0x00000001",
         "b@0x00000002",
@@ -56,7 +56,7 @@ def test_readers_take_the_main_table_and_the_branch_files(tmp_path) -> None:
 
 def test_a_row_already_recorded_is_refused(tmp_path) -> None:
     main = file(tmp_path, row("a@0x00000001", "one", "pc", 3))
-    rows = tmp_path / "attempts" / "branch.jsonl"
+    rows = tmp_path / "attempts" / "rows.jsonl"
     with pytest.raises(ValueError, match="already recorded"):
         attempts.add(rows, "a@0x00000001", "one", "pc", 3, attempts.read_lines(main))
     attempts.add(rows, "a@0x00000001", "two", "pc", 3, attempts.read_lines(main))
