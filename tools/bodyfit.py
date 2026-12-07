@@ -414,6 +414,7 @@ def clone(x):
 # ---- rules
 
 RULES = []
+HELPER_RULES = {"fake_drop", "reg_plain", "helper_combo"}
 GOTO_RULES = {"goto_jump", "goto_skip", "goto_loop"}
 
 
@@ -921,6 +922,109 @@ def r_retcollapse(cur):
         yield f"{m.group(1)} @{k}", mk(cur, nb)
 
 
+# ---------------------------------------------------------------- helpers removed together
+HELPER_STMT = re.compile(
+    r"^FAKE_(REG|OPAQUE|USE|CLOBBER|BARRIER|ORDER_FENCE|STACK_PADS)\b"
+)
+LOCAL = re.compile(r"^(u8|s8|u16|s16|u32|s32)\s+(\w+)(\s*=\s*[^;]*)?;$")
+INTS = ("s32", "u32", "u8", "s8", "u16", "s16")
+
+
+def nhelpers(body):
+    return sum(
+        1
+        for _l, _i, n, _a in walk(body)
+        if n["k"] == "simple" and HELPER_STMT.match(n["text"].strip())
+    )
+
+
+def _remove(lst, node):
+    for idx, x in enumerate(lst):
+        if x is node:
+            del lst[idx]
+            return
+
+
+def _decl_run(body):
+    """The leading top-level statements that declare locals."""
+    run = []
+    for n in body:
+        t = n["text"].strip() if n["k"] == "simple" else ""
+        if (
+            n["k"] == "simple"
+            and t
+            and not re.match(r"(return|goto|break|continue)\b", t)
+            and (DECL.match(t) or LOCAL.match(t))
+        ):
+            run.append(n)
+        else:
+            break
+    return run
+
+
+def _texts(body, ks):
+    walked = list(walk(body))
+    return [walked[k][2]["text"].strip() for k in ks]
+
+
+@rule
+def r_helper_combo(cur):
+    """Drop every helper of the function, then try forms that stand in for them, then keep one or two helpers."""
+    body = cur[1]
+    hs = [
+        k
+        for k, (_l, _i, n, _a) in enumerate(walk(body))
+        if n["k"] == "simple" and HELPER_STMT.match(n["text"].strip())
+    ]
+    if not hs:
+        return
+
+    def build(keep, register=False):
+        nb = clone(body)
+        walked = list(walk(nb))
+        for k in reversed(hs):
+            lst, _i, n, _a = walked[k]
+            if k in keep:
+                continue
+            if FREG.match(n["text"].strip()):
+                _reg_plain(n, register)
+            else:
+                _remove(lst, n)
+        return nb
+
+    yield "none plain", mk(cur, build(set()))
+    if any(FREG.match(t) for t in _texts(body, hs)):
+        yield "none register", mk(cur, build(set(), True))
+    base = build(set())
+    run = _decl_run(base)
+    for j in range(len(run) - 1):
+        nb = clone(base)
+        r = _decl_run(nb)
+        a, b = r[j], r[j + 1]
+        ia = next(x for x, n in enumerate(nb) if n is a)
+        nb[ia], nb[ia + 1] = b, a
+        b["blank"], a["blank"] = a.get("blank"), b.get("blank")
+        yield f"swap decls {j}", mk(cur, nb)
+    for j, d in enumerate(run):
+        m = LOCAL.match(d["text"].strip())
+        if not m:
+            continue
+        for t in INTS:
+            if t == m.group(1):
+                continue
+            nb = clone(base)
+            n = _decl_run(nb)[j]
+            n["text"] = f"{t} {m.group(2)}{m.group(3) or ''};"
+            yield f"type {m.group(2)} {m.group(1)}->{t}", mk(cur, nb)
+    if len(hs) >= 2:
+        for k in hs:
+            yield f"keep {k}", mk(cur, build({k}))
+    if 3 <= len(hs) <= 8:
+        for x in range(len(hs)):
+            for y in range(x + 1, len(hs)):
+                yield f"keep {hs[x]},{hs[y]}", mk(cur, build({hs[x], hs[y]}))
+
+
 def valid(cur):
     """no goto may enter a nested block (label list must enclose the goto)."""
     body = cur[1]
@@ -1220,17 +1324,23 @@ def reads_better(rname, old, new):
     """One step must not read worse: fewer gotos for a goto rule, shallow, no new double parens or dead temporaries."""
     if rname in GOTO_RULES and ngoto(new) >= ngoto(old):
         return False
+    if rname in HELPER_RULES and nhelpers(new) >= nhelpers(old):
+        return False
     if depth(new) > max(depth(old), 4):
         return False
     return nparens(new) <= nparens(old) and dead_temps(new) <= dead_temps(old)
 
 
-def final_better(old, new):
+def final_better(old, new, used):
     """A function's whole chain of steps must read better than the original."""
     if nparens(new) > nparens(old) or dead_temps(new) > dead_temps(old):
         return False
+    if used & HELPER_RULES and nhelpers(new) >= nhelpers(old):
+        return False
+    if not used & GOTO_RULES:
+        return True
     if ngoto(new) >= ngoto(old):
-        return ngoto(old) == 0
+        return False
     if ngoto(new) == 0:
         return depth(new) <= max(depth(old), 3)
     return depth(new) <= depth(old)
@@ -1240,12 +1350,18 @@ def process(path, meas, rules, apply, dry):
     text = Path(path).read_text()
     changed = False
     res = []
-    if not dry:
-        fl = split_funcs(text)
-        meas.base_warn[path] = True
-        if fl:
-            meas.run(path, fl[0][0], fl[0][3], text)
-        meas.base_warn[path] = bool(meas.lastwarn)
+    based = []
+
+    def compile_(name, bc, txt):
+        if not based:
+            based.append(1)
+            fl = split_funcs(text)
+            meas.base_warn[path] = True
+            if fl:
+                meas.run(path, fl[0][0], fl[0][3], text)
+            meas.base_warn[path] = bool(meas.lastwarn)
+        return meas.run(path, name, bc, txt)
+
     for name, s, e, bc in reversed(split_funcs(text)):
         try:
             head, body, tail = parse_function(text[s:e])
@@ -1269,7 +1385,7 @@ def process(path, meas, rules, apply, dry):
                     if dry:
                         res.append((name, rname, site))
                         continue
-                    st, det = meas.run(path, name, bc, text[:s] + ntxt + text[e:])
+                    st, det = compile_(name, bc, text[:s] + ntxt + text[e:])
                     if st == "MATCH":
                         hit = (rname, site, newtree, ntxt, deleted)
                         break
@@ -1285,7 +1401,7 @@ def process(path, meas, rules, apply, dry):
             cur = newtree
         if not pending:
             continue
-        if not final_better(orig[1], cur[1]):
+        if not final_better(orig[1], cur[1], {p[0] for p in pending}):
             for rname, site, _d in pending:
                 log_row(path, name, rname, site, "REJECTED-FINAL", "")
             text, e = text0, e0
