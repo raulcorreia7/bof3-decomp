@@ -259,7 +259,7 @@ MATCH void Fishing_InitHUDClut(void) {
     i        = 1;
     selected = &g_Game.members[0].unk_27;
     palette  = AREA_PALETTE_WORK;
-    dest     = MEM_PTR(u16, 0x80039602u);
+    dest     = &g_AreaPaletteCopy[15][1];
     do {
         entry  = *selected;
         offset = i * 2;
