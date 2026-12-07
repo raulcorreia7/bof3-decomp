@@ -199,3 +199,92 @@ def test_every_helper_is_dropped_together_then_forms_stand_in() -> None:
     assert "s32 x;" in plain
     assert bf.nhelpers(cur[1]) == 2
     assert all(bf.nhelpers(t[1]) < 2 for _, t in cands)
+
+
+TAIL = """\
+MATCH s8 Hook(s32 a) {
+    s32 shifted;
+
+    switch (a) {
+        case 1:
+            shifted = F(a) << 0x18;
+            goto out;
+        case 2:
+            shifted = G(a) << 0x18;
+            goto out;
+        out:
+            return shifted >> 0x18;
+        default:
+            return 0;
+    }
+}"""
+
+
+def test_gotos_to_a_return_tail_fold_into_returns_and_the_shift_pair_becomes_a_cast() -> (
+    None
+):
+    cands, cur = first("goto_tail", TAIL)
+    sites = [s for s, _ in cands]
+    assert "out copy x2" in sites
+    assert "out fold x2" in sites
+    tree = dict(cands)["out fold x2"]
+    text = bf.render_function(*tree)
+    assert "goto" not in text
+    assert "return (F(a) << 0x18) >> 0x18;" in text
+    assert text.count("shifted") == 1
+    casts, _ = first("shift_cast", text)
+    assert "return (s8)F(a);" in bf.render_function(*casts[0][1])
+
+
+def test_an_unread_local_and_a_return_cast_go() -> None:
+    src = "MATCH s8 F(void) {\n    s32 unused;\n    s32 used;\n\n    used = G();\n    Use(used);\n    return (s8)H();\n}"
+    cands, _ = first("dead_local", src)
+    assert [s.split()[0] for s, _ in cands] == ["unused"]
+    assert "unused" not in bf.render_function(*cands[0][1])
+    cands, _ = first("ret_cast", src)
+    assert "return H();" in bf.render_function(*cands[0][1])
+
+
+def test_a_byte_cast_through_a_record_pointer_becomes_its_member(monkeypatch) -> None:
+    monkeypatch.setattr(
+        bf, "members_at", lambda rtype, off: [("steps", "u8")] if off == 7 else []
+    )
+    monkeypatch.setattr(bf, "global_types", lambda: {"g_State": ("ScriptState", True)})
+    cands, _ = first(
+        "cast_member", "MATCH void F(s32 v) {\n    ((u8*)g_State)[7] = v;\n}"
+    )
+    assert "g_State->steps = v;" in bf.render_function(*cands[0][1])
+
+
+def test_the_first_difference_is_one_short_line() -> None:
+    out = (
+        "differs: x, first difference at 0x801AC904 (+0x14, instruction 6 of 56)\n"
+        "  retail    801AC904:  0806b272   j 0x801ac9c8\n"
+        "  candidate 801AC904:  1440000a   bnez v0,0x801ac930"
+    )
+    assert (
+        bf.first_difference(out)
+        == "+0x14 #6/56 retail 0806b272 j 0x801ac9c8 | cand 1440000a bnez v0,0x801ac930"
+    )
+
+
+def test_a_field_access_through_a_record_pointer_becomes_its_member(
+    monkeypatch,
+) -> None:
+    monkeypatch.setattr(
+        bf, "members_at", lambda rtype, off: [("timer", "u8")] if off == 0x75 else []
+    )
+    monkeypatch.setattr(bf, "global_types", lambda: {})
+    src = "MATCH void F(Actor* rec) {\n    rec->x = FIELD(u8, rec, 0x75u);\n}"
+    cands, _ = first("field_member", src)
+    assert "rec->x = rec->timer;" in bf.render_function(*cands[0][1])
+
+
+def test_a_literal_address_becomes_the_declared_global(monkeypatch) -> None:
+    monkeypatch.setattr(
+        bf, "declared_at", lambda addr: ("u8", False) if addr == 0x80145E98 else None
+    )
+    cands, _ = first(
+        "mem_global", "MATCH void F(void) {\n    G(MEM(u8, 0x80145E98u));\n}"
+    )
+    assert "G(D_80145E98);" in bf.render_function(*cands[0][1])
