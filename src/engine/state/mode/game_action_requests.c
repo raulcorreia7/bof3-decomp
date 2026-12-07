@@ -174,7 +174,7 @@ MATCH bool func_801B6470(void) {
             if ((g_Game.walk_flags & AREA_WALK_TRANSITION) != 0) {
                 return 0;
             }
-            world_id = MEM(u16, GAME_AREA_ID_ADDR);
+            world_id = g_GameAreaId;
             for (i = 0; i < WORLD_MAP_DESTINATION_COUNT; i++) {
                 if (world_id == D_801CD24C[i].area_id) {
                     g_GameEntryFacing = 4;

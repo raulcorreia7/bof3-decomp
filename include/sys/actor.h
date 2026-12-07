@@ -27,14 +27,14 @@
 #include "sys/task.h"
 
 /* The record's size, its stride in the table and the table's row count. */
-#define ACTOR_SIZE           0x98
-#define ACTOR_COUNT          30
+#define ACTOR_SIZE            0x98
+#define ACTOR_COUNT           30
 
 /* Ask whether a work row is live: the update walks only rows with the in-use bit set. */
-#define ACTOR_IN_USE(actor)  (((actor).header.flags & ACTOR_FLAG_IN_USE) != 0)
+#define ACTOR_IN_USE(actor)   (((actor).header.flags & ACTOR_FLAG_IN_USE) != 0)
 
 /* Set the scratchpad actor's mode: the byte SYS_DISPATCH_TASK dispatches on. */
-#define ACTOR_SET_MODE(mode) (SELF_BYTES[1] = (mode))
+#define ACTOR_SET_MODE(value) (SELF(TaskHeader)->mode = (value))
 
 /* Run the scratchpad actor's handler for its mode, the first or the second of two. A statement macro: the
  * inline form does not match. Use it as the first statement of a function body. */

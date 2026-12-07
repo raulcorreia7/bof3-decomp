@@ -41,12 +41,14 @@ MATCH void Party_JumpLaunch(void) {
             s32 dx;
             s32 dy;
 
-            dx                    = SELF(Actor)->vel.x * SELF(Actor)->timer;
-            dy                    = SELF(Actor)->vel.y * SELF(Actor)->timer;
-            MEM(s32, 0x80149308u) = SELF(Actor)->pos.x.fixed + dx;
-            MEM(s32, 0x8014930Cu) = SELF(Actor)->pos.y.fixed + dy;
-            MEM(s16, 0x8014932Eu) = rate * 8;
+            dx                  = SELF(Actor)->vel.x * SELF(Actor)->timer;
+            dy                  = SELF(Actor)->vel.y * SELF(Actor)->timer;
+            g_AreaScrollTargetX = SELF(Actor)->pos.x.fixed + dx;
+            g_AreaScrollTargetY = SELF(Actor)->pos.y.fixed + dy;
+            g_AreaCameraSpeed   = rate * 8;
         }
+        /* FAKE: retail reloads g_Self after the camera-target stores. */
+        FAKE_BARRIER();
         Script_Request((SELF(Actor)->direction == FACING_RIGHT) ? 0x3AU : 0x3BU);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         SELF(Actor)->timer -= 1;

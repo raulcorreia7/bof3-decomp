@@ -21,7 +21,7 @@ MATCH void Actor_SetSemiTransparent(void) {
         *entry = (color | 0x8000);
     } while (i < 31);
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    field                                                            = SELF(Actor)->vars[2];
-    g_GfxPalettePending                                              = 1;
-    *(u16*)(MEM_PTR(u8, GAME_PALETTE_MIRROR) + (field << 6) + 0x3Eu) = 0;
+    field                                        = SELF(Actor)->vars[2];
+    g_GfxPalettePending                          = 1;
+    GAME_PALETTE_MIRROR_U16[(field << 5) + 0x1F] = 0;
 }

@@ -40,7 +40,7 @@ MATCH static void BMagic_EvilEyeStart(void) {
     for (; i < 16; i++) {
         dest[i + AREA_PALETTE_UNIT / sizeof(u16)] = src[i + AREA_PALETTE_UNIT / sizeof(u16)] | PSX_COLOR_STP_BIT;
     }
-    *MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW) + AREA_PALETTE_UNIT) = 0;
+    g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][AREA_PALETTE_UNIT / sizeof(u16)] = 0;
 
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));

@@ -21,10 +21,10 @@ MATCH static void BMagic_KyrieTask(void) {
     count = 0;
     do {
         if (BMAGIC_EFFECT_SLOTS[(u8)count].header.flags & 0x1) {
-            saved_work            = SELF(PartyMember);
-            saved_active          = g_BattleEffectBattler;
-            swap                  = BMAGIC_EFFECT_SLOTS[(u8)count].target.party;
-            g_Self                = MEM_PTR(PartyMember, &BMAGIC_EFFECT_SLOTS[(u8)count]);
+            saved_work   = SELF(PartyMember);
+            saved_active = g_BattleEffectBattler;
+            swap         = BMAGIC_EFFECT_SLOTS[(u8)count].target.party;
+            SELF_SET(&BMAGIC_EFFECT_SLOTS[(u8)count]);
             g_BattleEffectBattler = swap;
             BMagic_DispatchEffectModeAt11();
             BMagic_KyrieMoteDraw();
