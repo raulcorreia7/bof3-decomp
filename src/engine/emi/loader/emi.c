@@ -143,14 +143,14 @@ MATCH void EMI_ReadToc(void) {
     volatile u32* loader_word;
     s32           next_count;
 
-    tag_index        = 7;
-    loader_word      = &g_EmiRingBase;
-    loader_state     = (u8*)loader_word + 0x30;
-    header_address   = *loader_word;
-    tag_count        = 7;
-    header           = (u8*)header_address;
-    D_80146848       = (u32*)header;
-    D_80146844.bytes = header;
+    tag_index             = 7;
+    loader_word           = &g_EmiRingBase;
+    loader_state          = (u8*)loader_word + 0x30;
+    header_address        = *loader_word;
+    tag_count             = 7;
+    header                = (u8*)header_address;
+    g_EmiHeaderEntryCount = (u32*)header;
+    D_80146844.bytes      = header;
 
     do {
         tag = header + tag_index;
@@ -166,7 +166,7 @@ MATCH void EMI_ReadToc(void) {
     sector_offsets    = g_EmiSlotSectors;
     next_offset       = sector_offsets[0] + 1;
     sector_offsets[1] = next_offset;
-    entry_count       = (s32*)D_80146848;
+    entry_count       = (s32*)g_EmiHeaderEntryCount;
     tag_index         = 2;
     if (*entry_count < 2) {
         return;
@@ -347,9 +347,16 @@ MATCH s32 EMI_NextEntry(u8 slot) {
     s32                   result;
     u32                   first_sector;
 
-    if (*D_80146848 < slot) {
+#ifdef AVOID_UB
+    /* Retail reads the entry count before EMI_ReadToc has set the pointer; the unsigned compare against slot 0 makes the result "continue". */
+    if (g_EmiHeaderEntryCount != NULL && *g_EmiHeaderEntryCount < slot) {
         return 0;
     }
+#else
+    if (*g_EmiHeaderEntryCount < slot) {
+        return 0;
+    }
+#endif
     if (((g_EmiStreamFlags & 0x20u) != 0) && (D_80146844.slots[slot].type < EMI_ENTRY_VAB_HEADER)) {
         return 0;
     }

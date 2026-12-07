@@ -342,19 +342,19 @@ MATCH u32 func_800AF720(u32 start, u32 end, u32 value) {
 
 /* func_800AF764 */
 MATCH void Battle_ProjectRange(void) {
-    s16          vec[3];
+    SVECTOR      vec;
     long         flags[2];
     TILE_1*      prim;
     BattleRange* work;
     BattleRange* store;
 
     work   = SELF(BattleRange);
-    vec[0] = ((s32)work->range_x >> 9) - AREA_CELL_ORIGIN;
+    vec.vx = ((s32)work->range_x >> 9) - AREA_CELL_ORIGIN;
     prim   = GFX_CURSOR(TILE_1);
-    vec[1] = (work->range_y >> 9) - AREA_CELL_ORIGIN;
-    vec[2] = -((s16)work->unk3E / 2);
+    vec.vy = (work->range_y >> 9) - AREA_CELL_ORIGIN;
+    vec.vz = -((s16)work->unk3E / 2);
     SetTile1(prim);
-    RotTransPers((SVECTOR*)vec, (long*)&prim->x0, &flags[0], &flags[1]);
+    RotTransPers(&vec, (long*)&prim->x0, &flags[0], &flags[1]);
     store         = SELF(BattleRange);
     store->unk_2E = prim->x0;
     store->unk_30 = prim->y0;
