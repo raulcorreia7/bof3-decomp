@@ -687,7 +687,7 @@ MATCH static void Menu_StartOpenEquipmentPanel(void) {
             g_UIPanelTasks[i + MENU_PANEL_CARD_FIRST].state = 5;
         }
     }
-    panel                    = &g_StartEquipPanel;
+    panel                    = &g_StartPanels[4];
     g_UIPanelTasks[15].panel = 6;
     g_UIPanelTasks[15].mode  = MENU_START_MODE_EQUIPMENT;
     g_UIPanelTasks[15].state = 2;

@@ -12,5 +12,5 @@ segments:
       - [0x1B8, c, area_screen_slide]
       - [0x464, c, actor_slide_screen_down]
       - [0x4D4, c, area_update]
-      - [0x818, bin, area160_13_payload]
+      - [0x818, .data, payload]
   - [0x920]

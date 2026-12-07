@@ -310,9 +310,9 @@ MATCH static void func_800C24DC(void) {
     index                                     = g_Battle.active_battler - 3;
     g_BattleEnemyBattlers[index].header.flags = g_BattleEnemyBattlers[index].header.flags & 0xBF;
     saved                                     = (SELF(PartyMember));
-    (SELF(PartyMember))                       = g_BattleEffectBattler;
+    SELF_SET(g_BattleEffectBattler);
     Script_Select(0U);
-    (SELF(PartyMember)) = saved;
+    SELF_SET(saved);
     Effect_Reset();
 }
 

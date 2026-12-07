@@ -31,8 +31,6 @@ typedef enum FishingMessageId {
     FISHING_MESSAGE_HOW_TO_PAGE_HINT = 112,
 } FishingMessageId;
 
-#define g_CurrentActor            ((u8*)g_CurrentActor)
-
 /* The fish species the pond holds: the fish items from ITEM_JELLYFISH to ITEM_MACKEREL. */
 #define FISHING_FISH_SPECIES      (ITEM_MACKEREL - ITEM_JELLYFISH + 1)
 

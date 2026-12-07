@@ -243,7 +243,7 @@ MATCH s16 Area_HeightRead(s32 x, s32 y) {
 }
 
 /* Reads the mode's map value for the point through Area_HeightGet and clears the mode's sub-state flag before returning it. */
-MATCH s16 Area_HeightReadStep(s32 x, s32 y, u8 mode) {
+MATCH s32 Area_HeightReadStep(s32 x, s32 y, u8 mode) {
     s16 dist;
 
     Area_HeightEnableOffset();

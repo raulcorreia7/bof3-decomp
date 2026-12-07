@@ -123,7 +123,7 @@ MATCH static void Menu_BateFadeOutEnd(void) {
         D_80148650 = 1;
         D_80148651 = 0;
         D_80148652 = 0;
-        strncpy(&D_80144DE4, D_801D86F0, 5);
+        strncpy(D_80144DE4, D_801D86F0, 5);
         return;
     }
     Menu_DrawClutStrip(g_WindowClut);
@@ -587,7 +587,7 @@ MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s
 #include "overlays/menu/shared/Menu_DrawExperienceWindow.h"
 
 /* func_801D31B0 */
-MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(D_801D8B48, D_801D8B4C, D_801D8984)}
+MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(g_MenuLabelExp, g_MenuLabelNext, D_801D8984)}
 /* Shared code, placed here for link order. */
 #include "overlays/menu/shared/Menu_DrawCursorFrame.inc.c"
 

@@ -1,7 +1,11 @@
 /* scena03: scenario triggers. */
-#include "scena03_00.h"
+#include "game.h"
 
 static s32 Scene_BeginStep6WhenFourFlagsSet(void);
+
+#include "scena03_00.h"
+
+static s32 Scene_ShowMessage(s32 message_index);
 static s8  Scene_WyndiaLowerBeginAtStep5(s32 entry_x, s32 entry_y);
 static s32 Scene_WyndiaCastleBasementBeginAtStep10(s32 entry_x, s32 entry_y);
 static s8  Scene_GenmelPart1BeginAtStep16(s32 entry_x, s32 entry_y);

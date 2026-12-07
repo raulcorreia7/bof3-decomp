@@ -990,7 +990,7 @@ MATCH static bool func_801BB6F0(s32 command) {
 MATCH static s32 Party_IsStepTooHighRead(s32 x, s32 y) {
     s32 step_height;
 
-    step_height = ((s32 (*)(s32, s32, u8))Area_HeightReadStep)(x, y, SELF(Actor)->direction);
+    step_height = Area_HeightReadStep(x, y, SELF(Actor)->direction);
     if (SP_REF(u8, 0x0u) != 0 && (step_height << 0x10) > 0x400000) {
         return 1;
     }

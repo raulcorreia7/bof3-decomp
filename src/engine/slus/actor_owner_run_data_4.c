@@ -13,7 +13,7 @@ const u8 s_ScriptCopyBlock[16] = {
     0x00, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x50, 0x50, 0x50, 0x50, 0x64, 0x64, 0xA0, 0x64,
 };
 
-const ScriptOpCallback g_AreaScriptTests[21] = {
+const ScriptOpCallback g_AreaScriptTests[17] = {
     (ScriptOpCallback)Game_IsScenarioEqual,
     (ScriptOpCallback)Game_IsAreaEqual,
     (ScriptOpCallback)Game_TestSceneFlag,
@@ -31,8 +31,12 @@ const ScriptOpCallback g_AreaScriptTests[21] = {
     (ScriptOpCallback)Game_IsScenarioAtMost,
     (ScriptOpCallback)Game_HasPartyFlag,
     (ScriptOpCallback)Game_IsGeneFound,
-    (ScriptOpCallback)Game_ScriptVarSet,
-    (ScriptOpCallback)Game_ScriptVarIsEqual,
-    (ScriptOpCallback)Game_ScriptVarInc,
-    (ScriptOpCallback)Game_TestNever,
+};
+
+/* The script variable ops by opcode & 3; the table g_AreaScriptTests ends where it begins. */
+const ScriptVarOpCallback g_ScriptFlowOperandHandlers[4] = {
+    Game_ScriptVarSet,
+    Game_ScriptVarIsEqual,
+    Game_ScriptVarInc,
+    Game_TestNever,
 };

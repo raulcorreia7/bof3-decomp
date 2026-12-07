@@ -47,8 +47,6 @@ typedef enum MenuStartMode {
     MENU_START_MODE_ABILITIES     = 17,
 } MenuStartMode;
 
-#define g_SceneFlags ((void*)g_SceneFlags)
-
 /* Kept: tested as an inline, the member's local frame disappears and the bytes move; the do/while form moves bytes too. */
 #define ETC_TICK_SCENE_TIMER()        \
     Menu_DrawClutStrip(g_WindowClut); \
@@ -221,11 +219,11 @@ extern s16             D_80148598;
 extern s16             D_8014859A;
 extern u16             D_801485BC;
 extern u16             D_801485BE;
-extern MenuPanelTask   g_StartCursorPanel; /* slot 21 of g_UIPanelTasks, the pointing-hand cursor */
-extern MenuPanelTask   g_StartEquipPanel;  /* slot 15 of g_UIPanelTasks, the equipment panel */
-extern MenuPanelTask   g_CursorFramePanel; /* slot 19 of g_UIPanelTasks, the cursor frame */
-extern MenuPanelTask   D_801484BC;         /* slot 11 of g_UIPanelTasks, the description bar, stepped on through one pointer */
 extern u8              D_801485E7;
+/* Slots 11 to 21 of g_UIPanelTasks under a symbol of their own: the start menu steps through them from one pointer; a g_UIPanelTasks view would share the base of the slot stores. */
+extern MenuPanelTask   g_StartPanels[11];
+extern u8              g_StartSkillWindow[0x65];
+extern u8              g_StartSkillLatch[0x49];
 extern s16             D_80148628; /* the computed bar length; func_801D8188 stores it with sh */
 extern u16             D_8014862A; /* the second bar length; func_801D8188 stores it with sh */
 extern u8              D_80148653;
@@ -365,7 +363,10 @@ extern SpriteRunPart      g_MenuExperienceSprites[30];
 extern u8                 g_MenuLabelAgility[4];
 extern u8                 g_MenuEquipRowIcons[8]; /* equipment-row sprites. @source: read:Menu_DrawEquipmentPanel */
 extern u8                 g_MenuLabelEquip[8];    /* the equipment panel caption. @source: read:Menu_DrawEquipmentPanel */
-extern u8                 g_MenuPortraitAtlas[96];
+extern u8                 g_MenuPortraitAtlas[48];
+extern u8                 g_MenuStatLabels[24];
+extern u8                 g_MenuLabelExp[4];
+extern u8                 g_MenuLabelNext[8];
 extern u8                 g_MenuCaptionIcon[4];
 extern u8*                g_MenuAbilityListNames[];
 /* D_801ECCF8 */
@@ -858,22 +859,34 @@ static inline void Menu_AdvancePanelYField6(void) {
     }
 }
 
-s32                    Char_GetExpForLevel(s32 character, s32 level);
-extern u8              D_801485B9;
-extern u8              D_801485BA;
-extern s8              D_80148659;
-extern u8              D_8014865A;
-extern u8              D_80181B1A;
-extern u8*             D_801C8940;
-extern u8*             D_801C8944;
+s32         Char_GetExpForLevel(s32 character, s32 level);
+extern u8   D_801485B9;
+extern u8   D_801485BA;
+extern s8   D_80148659;
+extern u8   D_8014865A;
+extern u8   D_80181B1A;
+extern u8*  D_801C8940;
+extern u8*  D_801C8944;
 /* D_801D0C50 */
-extern char            g_MenuCurrentValueFormat[8];
+extern char g_MenuCurrentValueFormat[8];
 /* D_801D0C58 */
-extern char            g_MenuMaxValueFormat[8];
-extern char            g_MenuClockFormat[];
-extern u8              D_801D0E20[];
-extern s32             D_801D0E28;
-extern s32             D_801D0EA8;
+extern char g_MenuMaxValueFormat[8];
+extern char g_MenuClockFormat[];
+extern u8   D_801D0E20[];
+
+/* The 0x7E-byte six-row panel table and the seven-byte attribute tail copied out of the fixed tables at the top of this unit. */
+typedef struct MenuPanelRows {
+    u8 rows[6][0x15];
+} MenuPanelRows;
+
+ASSERT_SIZE(MenuPanelRows, 0x7E);
+
+typedef struct MenuPanelTail {
+    u8 bytes[7];
+} MenuPanelTail;
+
+extern MenuPanelRows   D_801D0E28;
+extern MenuPanelTail   D_801D0EA8;
 extern char            D_801D0F18[];
 extern char            D_801D0F1C[];
 extern char            D_801D0F24[];

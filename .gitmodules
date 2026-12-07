@@ -3,7 +3,7 @@
 	url = https://github.com/simonlindholm/decomp-permuter.git
 [submodule "third_party/maspsx"]
 	path = third_party/maspsx
-	url = https://github.com/mkst/maspsx.git
+	url = https://github.com/raulcorreia7/maspsx.git
 	ignore = dirty
 [submodule "third_party/references/bof3-data-doc"]
 	path = third_party/references/bof3-data-doc

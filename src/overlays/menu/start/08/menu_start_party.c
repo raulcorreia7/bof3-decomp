@@ -151,13 +151,13 @@ MATCH void Menu_UpdateFormation(void) {
     dy         = 0;
     old_column = 0;
     Menu_DrawClutStrip(g_WindowClut);
-    frame         = &g_CursorFramePanel;
+    frame         = &g_StartPanels[8];
     frame->active = 0;
     if (g_FormationPickColumn != 0x7F) {
         s32 pick;
         u16 y2;
 
-        frame                                                       = &g_CursorFramePanel;
+        frame                                                       = &g_StartPanels[8];
         pick                                                        = g_FormationPickRow * 3 + g_FormationPickColumn;
         g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].pos.vx        = D_801EC4D0[pick].unk_00;
         y2                                                          = D_801EC4D0[pick].unk_02;

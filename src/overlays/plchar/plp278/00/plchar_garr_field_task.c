@@ -9,6 +9,9 @@ MATCH void PlChar_UpdateGarrFieldTaskMode(void) {
 }
 
 /* func_801CE654 */
+static s8  PlChar_FindGarrActorSlot(void);
+static s32 PlChar_FollowerInReach(u8 index);
+
 /* Shared code, placed here for link order. */
 #include "overlays/plchar/shared/PlChar_RunGarrFieldTask.inc.c"
 

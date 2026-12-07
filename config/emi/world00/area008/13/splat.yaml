@@ -19,6 +19,6 @@ segments:
       - [0x16D4, c, area_camera]
       - [0x1A74, .data, world_reload_tables]
       - [0x1A88, .data, area008_13]
-      - [0x1AF8, bin, area008_13_payload]
+      - [0x1AF8, .data, area_camera]
       - [0x27F0, .data, world_request_slots]
   - [0x27F8]

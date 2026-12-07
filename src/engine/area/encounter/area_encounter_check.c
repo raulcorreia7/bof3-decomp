@@ -235,7 +235,7 @@ MATCH static s32 Area_FindInteractTargetAt(s32 x, s32 y, s32 dir) {
 }
 
 /* func_801B4494 */
-MATCH u8 Area_TestCellCodeAhead(u8 wanted_code) {
+MATCH s32 Area_TestCellCodeAhead(u8 wanted_code) {
     u8 result;
 
     if (SELF(Actor)->voice_flags.scene_flag != 0) {
