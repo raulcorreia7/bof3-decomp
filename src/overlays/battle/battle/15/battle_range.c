@@ -75,7 +75,7 @@ MATCH static void Battle_QueueModeEffect(s32 effect_mode, u8 target_slot) {
  * the compiler keeps the $a1 write. The widths are the ones this caller
  * already used: a plain word for the selector and a plain word for the
  * payload. */
-#if defined(MATCHING)
+#if TARGET_PSX
 asm(".globl Actor_SelectScript_keep_a1\n.set Actor_SelectScript_keep_a1, Script_Select\n");
 #endif
 

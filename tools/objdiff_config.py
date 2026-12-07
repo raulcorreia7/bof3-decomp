@@ -65,7 +65,9 @@ FUNC_ADDRESS = re.compile(r"^func_([0-9A-Fa-f]{8})$")
 DATA_ADDRESS = re.compile(r"^(?:D|T|jtbl)_([0-9A-Fa-f]+)$")
 NONMATCHING_SUFFIX = ".NON_MATCHING"
 DATA_LABEL = "dlabel"
-HAND_MARKER = "\nHAND_ASM "
+HAND_GUARD = re.compile(
+    r"^[ \t]*#[ \t]*if[ \t]+USE_ASM\b.*?^[ \t]*#[ \t]*else\b", re.MULTILINE | re.DOTALL
+)
 HAND_DIR = "hand"
 DATA_DIR = "data"
 #: objdiff's progress categories: the game totals read `game` only.
@@ -306,9 +308,9 @@ class Project:
         return bool(self.draft.search(source_text(source)))
 
     def hand_complete(self, source: Path) -> bool:
-        """Return True for a hand-written unit marked `HAND_ASM`."""
+        """Return True for a hand-written unit with a `#if USE_ASM` ... `#else` C model."""
         text = source.read_text(encoding="utf-8", errors="replace")
-        return HAND_MARKER in text
+        return bool(HAND_GUARD.search(text))
 
 
 def _elf_sections(data: bytes, path: Path) -> list[tuple]:

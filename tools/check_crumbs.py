@@ -42,7 +42,7 @@ ROW = re.compile(r"^(\w+)\s*=\s*\{([^\n]*)", re.M)
 ADDR = re.compile(r"addr\s*=\s*0x([0-9A-Fa-f]+)")
 INCLUDE = re.compile(r'^\s*#\s*include\s*[<"]([^>"]+)[>"]', re.M)
 WORDS = frozenset(
-    "static extern inline INLINE STATIC MATCH NON_MATCHING HAND_ASM FAKE_MATCH MATCH_FAKE PACKED const volatile".split()
+    "static extern inline INLINE STATIC MATCH NON_MATCHING FAKE_MATCH MATCH_FAKE PACKED const volatile".split()
 )
 KEYWORDS = frozenset("typedef struct union enum".split())
 
@@ -57,6 +57,7 @@ class Stmt:
     kind: str  # "func" or "data"
     body: bool  # a function with a body, a data object with storage, INCLUDE_ASM
     extern: bool
+    asm: bool = False
 
 
 @dataclass
@@ -120,7 +121,7 @@ def top_statements(file: str, text: str) -> list[Stmt]:
 def classify(file: str, line: int, head: str, end: str) -> Stmt | None:
     asm = re.fullmatch(r"INCLUDE_ASM\s*\(\s*(\w+)\s*\)", head)
     if asm:
-        return Stmt(file, line, asm[1], "func", True, False)
+        return Stmt(file, line, asm[1], "func", True, False, asm=True)
     if not head or re.match(r"(?:typedef|#)", head):
         return None
     cut = head.split("=")[0] if "=" in head else head
@@ -163,10 +164,13 @@ def classify(file: str, line: int, head: str, end: str) -> Stmt | None:
 def unique(found: list[Stmt]) -> list[Stmt]:
     """Drop a forward declaration of an object the file defines later, and a second body of a name."""
     last = {s.name: s for s in found if s.kind == "data" and s.body and not s.extern}
+    c_funcs = {s.name for s in found if s.kind == "func" and s.body and not s.asm}
     seen: set[str] = set()
     out = []
     for s in found:
         if s.kind == "data" and s.body and not s.extern and last[s.name] is not s:
+            continue
+        if s.asm and s.name in c_funcs:
             continue
         if s.kind == "func" and s.body and s.name in seen:
             continue
