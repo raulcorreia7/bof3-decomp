@@ -29,7 +29,7 @@ MATCH static void BMagic_JoltStart(void) {
 /* func_801EEFC8 */
 MATCH static void BMagic_JoltBoltUpdate(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
-    func_800AF764();
+    Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();
         BMagic_JoltBoltDrawBand(MAGIC097_BAND_HEIGHT, 32, 0x7);

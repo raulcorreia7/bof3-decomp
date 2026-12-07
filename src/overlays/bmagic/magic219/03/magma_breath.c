@@ -149,12 +149,12 @@ MATCH static void BMagic_MagmaBreathRecordLaunch(void) {
 
 /* func_801EF3CC */
 MATCH static void BMagic_MagmaBreathRecordFly(void) {
-    s32 vec[4];
-    s32 x;
-    s32 y;
-    s32 z;
-    s32 diff;
-    u8  count;
+    VECTOR pos;
+    s32    x;
+    s32    y;
+    s32    z;
+    s32    diff;
+    u8     count;
 
     count = SELF(PartyMember)->arg.count;
     if (count != 0) {
@@ -164,12 +164,12 @@ MATCH static void BMagic_MagmaBreathRecordFly(void) {
     x                          = SELF(PartyMember)->vars[0];
     y                          = SELF(PartyMember)->vars[1];
     z                          = SELF(PartyMember)->vars[2];
-    vec[0]                     = (x >> 9) - AREA_CELL_ORIGIN;
-    vec[1]                     = (y >> 9) - AREA_CELL_ORIGIN;
-    vec[2]                     = ((z >> 16) + 0xC0) >> 1;
+    pos.vx                     = (x >> 9) - AREA_CELL_ORIGIN;
+    pos.vy                     = (y >> 9) - AREA_CELL_ORIGIN;
+    pos.vz                     = ((z >> 16) + 0xC0) >> 1;
     SELF(PartyMember)->vars[4] = SELF(PartyMember)->vars[3];
     SELF(PartyMember)->vars[3] = ratan2(x - SELF(PartyMember)->pos.x.fixed, y - SELF(PartyMember)->pos.y.fixed);
-    Battle_StepRangeToward(vec[0], vec[1], vec[2], vec[3], 0x40);
+    Battle_StepRangeToward(pos, 0x40);
     if (func_800AF720(x, y, 0x8000) != 0) {
         SELF(PartyMember)->header.step += 1;
     } else {

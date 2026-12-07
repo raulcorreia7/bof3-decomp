@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """`check-portability`: the three portability seams hold (docs/portability.md).
 
-1. No `#if` on MATCHING, a port symbol, a compiler or an OS outside the three seam headers (`#if HAND_ASM_MODEL` is the exception).
+1. No `#if` on TARGET_PSX, MATCHING, a port symbol, a compiler or an OS outside the three seam headers (`#if USE_ASM` is the exception).
 2. No integer-literal-to-pointer cast and no raw RAM, scratchpad or hardware address literal outside the memory-seam macros
    (a `#define` that names an address is the one other place).
 3. No `__attribute__`, `asm`, `typeof` or statement expression outside include/match/match.h.
@@ -28,7 +28,7 @@ SEAMS = {"include/match/match.h", "include/psx/mem.h", "include/types.h"}
 MEMORY_SEAM = ("include/psx/",)
 CONDITIONAL = re.compile(r"^\s*#\s*(?:if|ifdef|ifndef|elif)\b(.*)")
 PLATFORM = re.compile(
-    r"\b(?:MATCHING|NON_MATCHING|BOF3_PORT|M2CTX|PORT_\w+|__GNUC__|__clang__|_MSC_VER|__STDC__|"
+    r"\b(?:TARGET_PSX|MATCHING|NON_MATCHING|BOF3_PORT|M2CTX|PORT_\w+|__GNUC__|__clang__|_MSC_VER|__STDC__|"
     r"__STDC_VERSION__|__cplusplus|__linux__|_WIN32|__APPLE__|__mips__|__psx__|__x86_64__|__i386__)\b"
 )
 DIALECT = re.compile(

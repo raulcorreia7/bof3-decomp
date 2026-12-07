@@ -134,7 +134,7 @@ MATCH static void BMagic_BlitzBoltSeek(void) {
         SELF(PartyMember)->header.step = 0xB;
     }
     Battle_StepRangeToward(pos, 0x40);
-    if (func_800AF66C((BattleRange*)target, 0x8000)) {
+    if (Battle_IsInRange((BattleRange*)target, 0x8000)) {
         g_Battle.flags |= BATTLE_STATE_DAMAGE_APPLIED;
         Battle_MarkDamaged(SELF(PartyMember)->sub.battler);
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 0x03));
@@ -225,7 +225,7 @@ MATCH static void BMagic_BlitzBoltDrift(void) {
     if (!(count & BYTE_MASK)) {
         SELF(PartyMember)->header.step -= 1;
     }
-    func_800AF764();
+    Battle_ProjectRange();
     BMagic_BlitzBoltDraw(SELF(PartyMember)->param.timer, 0);
 }
 

@@ -122,7 +122,7 @@ MATCH static void BMagic_CycloneFunnelApproach(void) {
     } else {
         SELF(PartyMember)->vars[5] = (SELF(PartyMember)->vars[5] - ANGLE_45) & ANGLE_MASK;
     }
-    SELF(PartyMember)->vars[2] = func_800AF4A0(battler, 0xC000, SELF(PartyMember)->vars[3] << 6);
+    SELF(PartyMember)->vars[2] = Battle_StepRangeTowardOffset((BattleRange*)battler, 0xC000, SELF(PartyMember)->vars[3] << 6);
     timer                      = SELF(PartyMember)->timer + 4;
     SELF(PartyMember)->timer   = timer;
     if (timer == 16) {
@@ -147,8 +147,8 @@ MATCH static void BMagic_CycloneFunnelOrbit(void) {
         SELF(PartyMember)->vars[5] = (SELF(PartyMember)->vars[5] - ANGLE_45) & ANGLE_MASK;
     }
     SELF(PartyMember)->vars[1] = SELF(PartyMember)->vars[2];
-    SELF(PartyMember)->vars[2] = func_800AF4A0(battler, 0xC000, SELF(PartyMember)->vars[3] << 6);
-    if (func_800AF66C((BattleRange*)battler, 0xC000) == 0) {
+    SELF(PartyMember)->vars[2] = Battle_StepRangeTowardOffset((BattleRange*)battler, 0xC000, SELF(PartyMember)->vars[3] << 6);
+    if (Battle_IsInRange((BattleRange*)battler, 0xC000) == 0) {
         SELF(PartyMember)->vars[1] = (SELF(PartyMember)->vars[1] & ANGLE_MASK) - (SELF(PartyMember)->vars[2] & ANGLE_MASK);
         if (SELF(PartyMember)->vars[1] < 0) {
             SELF(PartyMember)->vars[1] = ~SELF(PartyMember)->vars[1] + 1;

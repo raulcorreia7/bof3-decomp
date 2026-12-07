@@ -50,7 +50,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 
 /* func_800C197C */
 MATCH static void Boss_EndBattle(void) {
-    func_800AC934(1);
+    Battle_ClearActorEntry(1);
 }
 
 /* D_800C19E0 */

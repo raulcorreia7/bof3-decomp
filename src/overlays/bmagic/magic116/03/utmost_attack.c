@@ -49,7 +49,7 @@ MATCH static void BMagic_UtmostAttackStream(void) {
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
-        func_800A9820(g_Battle.target_selector);
+        Battle_MarkDamaged(g_Battle.target_selector);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x01));
     }
 }

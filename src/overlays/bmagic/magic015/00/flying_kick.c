@@ -215,7 +215,7 @@ MATCH static void BMagic_ChargeLeadStrike(void) {
 
     actor_cell = &g_Battle.selected_actor;
     func_800AF2B4((BattleRange*)*actor_cell, 0x60);
-    if (func_800AF66C((BattleRange*)*actor_cell, 0xC000) != 0) {
+    if (Battle_IsInRange((BattleRange*)*actor_cell, 0xC000) != 0) {
         if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
             Battle_PlayActiveBattlerSE(2, 0);
         }
@@ -350,7 +350,7 @@ MATCH static void BMagic_ChargeTrailApproach(void) {
 
     selected = &g_Battle.selected_actor;
     func_800AF2B4((BattleRange*)*selected, 0x60);
-    if (func_800AF66C((BattleRange*)*selected, 0xC000) != 0) {
+    if (Battle_IsInRange((BattleRange*)*selected, 0xC000) != 0) {
         SELF(PartyMember)->vars[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
         member                     = SELF(PartyMember);
         member->vars[2]            = 0x40;
@@ -441,7 +441,7 @@ MATCH static void BMagic_ChargeImageRise(void) {
     u8            timer;
 
     selected = &g_Battle.selected_actor;
-    func_800AF4A0((BattleRange*)*selected, 0x1800, 0);
+    Battle_StepRangeTowardOffset((BattleRange*)*selected, 0x1800, 0);
     member                   = SELF(PartyMember);
     timer                    = member->arg.count - 1;
     dz                       = member->vars[2] + member->vars[5];
@@ -454,7 +454,7 @@ MATCH static void BMagic_ChargeImageRise(void) {
         SELF(PartyMember)->pos.x.fixed      = (*selected)->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed      = (*selected)->pos.y.fixed;
         COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT((*selected)->pos.z) + 0xC00;
-        func_800AF4A0((BattleRange*)g_BattleEffectBattler, 0x20000, 0);
+        Battle_StepRangeTowardOffset((BattleRange*)g_BattleEffectBattler, 0x20000, 0);
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -494,7 +494,7 @@ MATCH static void BMagic_ChargeImageFall(void) {
     PartyMember* flag;
     u8           countdown;
 
-    func_800AF4A0((BattleRange*)g_Battle.selected_actor, 0x2000, 0);
+    Battle_StepRangeTowardOffset((BattleRange*)g_Battle.selected_actor, 0x2000, 0);
     work                   = SELF(PartyMember);
     countdown              = work->arg.count + 1;
     work->arg.count        = countdown;
@@ -539,7 +539,7 @@ MATCH static void BMagic_ChargeImageRejoin(void) {
         SELF(PartyMember)->arg.count--;
     }
     Script_AnimStepOnce();
-    func_800AF4A0(g_BattleActiveActor, 0x2000, 0);
+    Battle_StepRangeTowardOffset((BattleRange*)g_BattleActiveActor, 0x2000, 0);
     speed                               = SELF(PartyMember)->vars[2] + SELF(PartyMember)->vars[5];
     SELF(PartyMember)->vars[2]          = speed;
     COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + speed;
@@ -607,7 +607,7 @@ MATCH static void BMagic_FlyingKickImageRise(void) {
     PartyMember* member;
     s32          dz;
     u8           timer;
-    func_800AF4A0((BattleRange*)g_BattleSelectedActor, 0x3800, 0);
+    Battle_StepRangeTowardOffset((BattleRange*)g_BattleSelectedActor, 0x3800, 0);
     member = SELF(PartyMember);
     dz     = member->vars[2] + member->vars[5];
     member->arg.count -= 1;
@@ -631,10 +631,10 @@ MATCH static void BMagic_FlyingKickImageStrike(void) {
     if (count < 20) {
         SELF(PartyMember)->arg.count = count + 1;
     }
-    if (func_800AF5FC((BattleRange*)*selected, 0xC000) != 0) {
+    if (Battle_IsInRangeDepth((BattleRange*)*selected, 0xC000) != 0) {
         SELF(PartyMember)->vars[2] = 0x48;
         SELF(PartyMember)->vars[5] = -8;
-        func_800A9820(g_Battle.target_selector);
+        Battle_MarkDamaged(g_Battle.target_selector);
         if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
             Battle_PlayActiveBattlerSE(2, 0);
         }
@@ -649,7 +649,7 @@ MATCH static void BMagic_FlyingKickImageFall(void) {
     u8  timer;
 
     Script_AnimStepOnce();
-    func_800AF4A0(g_BattleActiveActor, 0x2000, 0);
+    Battle_StepRangeTowardOffset((BattleRange*)g_BattleActiveActor, 0x2000, 0);
     speed                               = SELF(PartyMember)->vars[2] + SELF(PartyMember)->vars[5];
     SELF(PartyMember)->vars[2]          = speed;
     COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + speed;

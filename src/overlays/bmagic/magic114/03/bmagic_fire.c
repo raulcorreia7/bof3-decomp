@@ -124,7 +124,7 @@ MATCH static void BMagic_FireWhipSparkUpdate(void) {
 MATCH static void BMagic_FireWhipTrailStart(void) {
     PartyMember* work;
 
-    func_800AFD9C();
+    Battle_CenterCamera();
     SELF(PartyMember)->vars[2] = COORD_INT(SELF(PartyMember)->pos.z);
     SELF(PartyMember)->vars[0] = g_BMagicFireWhipDirs[2][0] * 32;
     SELF(PartyMember)->vars[1] = g_BMagicFireWhipDirs[2][1] * 32;

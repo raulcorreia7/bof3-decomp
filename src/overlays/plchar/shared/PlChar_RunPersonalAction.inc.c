@@ -18,7 +18,7 @@ MATCH void PlChar_RunPersonalAction(void) {
                 /* FAKE: retail reads SND_SEPlay as void(s32). */
                 ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);
             }
-            slot = ((s8 (*)(void))Game_FindRockAhead)();
+            slot = Game_FindRockAhead();
             if (slot != -1) {
                 u8 direction;
 

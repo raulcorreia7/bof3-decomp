@@ -29,7 +29,7 @@ MATCH static void BMagic_LightningStart(void) {
 /* func_801EEFC8 */
 MATCH static void BMagic_LightningBoltUpdate(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
-    func_800AF764();
+    Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();
         BMagic_LightningBoltDrawBand(24, 32, 3);
@@ -63,12 +63,12 @@ MATCH static void BMagic_LightningBoltRise(void) {
             battler = (PartyMember*)&g_BattleEnemyBattlers[SELF(PartyMember)->sub.battler];
             GFX_PaletteFreeFadeTarget(battler);
             GFX_PaletteAllocFade(battler, -8, -8, -8, 1);
-            func_800A9610((u8)(SELF(PartyMember)->sub.battler + 3), 0x10);
+            Battle_ApplyDamageFlags((u8)(SELF(PartyMember)->sub.battler + 3), 0x10);
         } else {
             battler = &g_Game.members[SELF(PartyMember)->sub.battler];
             GFX_PaletteFreeFadeTarget(battler);
             GFX_PaletteAllocFade(battler, -8, -8, -8, 1);
-            func_800A9610(SELF(PartyMember)->sub.battler, 0x10);
+            Battle_ApplyDamageFlags(SELF(PartyMember)->sub.battler, 0x10);
         }
         SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.step += 1;

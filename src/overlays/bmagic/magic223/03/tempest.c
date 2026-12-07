@@ -73,7 +73,7 @@ MATCH static void BMagic_TempestEnd(void) {
 
     if (SELF(PartyMember)->param.timer == 0) {
         BATTLE_RAISE_STATE(BATTLE_STATE_DAMAGE_APPLIED | BATTLE_STATE_EFFECT_PLAYING);
-        func_800A9820(g_Battle.target_selector);
+        Battle_MarkDamaged(g_Battle.target_selector);
         Effect_Reset();
     }
 }
