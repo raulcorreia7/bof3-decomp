@@ -224,7 +224,7 @@ extern u8              g_StartSkillLatch[0x49];
 extern s16             D_80148628; /* the computed bar length; func_801D8188 stores it with sh */
 extern u16             D_8014862A; /* the second bar length; func_801D8188 stores it with sh */
 extern u8              D_80148653;
-#ifdef FAKE_DECL_D_80148654_VOLATILE
+#ifdef FAKE_DECL_START08_TIMER_VOLATILE
 extern volatile u8 D_80148654;
 #else
 extern u8 D_80148654;
@@ -238,7 +238,7 @@ extern u8 D_80148660;
 extern s8 D_80148662;
 extern u8 D_80148663;
 extern s8 D_80148664;
-#ifdef FAKE_DECL_D_80148665_VOLATILE
+#ifdef FAKE_DECL_START08_PENDING_CURSOR_VOLATILE
 extern volatile u8 D_80148665;
 #else
 extern u8 D_80148665;

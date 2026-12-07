@@ -260,7 +260,7 @@ MATCH void Menu_StartChooseCampIcon(void) {
     g_UIPanelTasks[10].u.addr.unk_10 = (s16)type;
     /* func_801B6470 ignores $a0, but passing type keeps it allocated in $a0 before the call. */
     if ((g_SaveData.return_point.pending == 0 && ((g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) || g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) &&
-         (((bool (*)(s32))func_801B6470)(type)&BYTE_MASK)) ||
+         (((bool (*)(s32))(void*)func_801B6470)(type)&BYTE_MASK)) ||
         (g_SaveData.return_point.pending != 0 && (func_801D2190() & BYTE_MASK))) {
         g_UIPanelTasks[9].v.pick.disabled = 0;
     } else {
