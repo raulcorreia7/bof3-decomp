@@ -36,17 +36,17 @@ MATCH void Actor_ScrollScriptStep(void) {
     s32           range;
     s32           step;
 
-    if (g_ScrollActor.timer_75 != 0) {
-        g_ScrollActor.timer_75 -= 1;
+    if (g_ScrollActor.script_state.wait_timer != 0) {
+        g_ScrollActor.script_state.wait_timer -= 1;
         return;
     }
     list   = FIELD(ScriptStream*, g_AreaLoads[g_GameArea.area_id], 0x1Cu);
     target = list[D_80143FBF];
     SELF_SET(&g_ScrollActor);
-    sel        = Script_Run((ScriptState*)&g_ScrollActor.interaction_flags, target);
+    sel        = Script_Run(&g_ScrollActor.script_state, target);
     D_80143F50 = sel;
-    if (g_ScrollActor.interaction_flags & 0x8) {
-        g_ScrollActor.interaction_flags &= 0xF7;
+    if (g_ScrollActor.script_state.flags & 0x8) {
+        g_ScrollActor.script_state.flags &= 0xF7;
         g_AreaScrollMode = 0;
         g_AreaScrollStep = 0;
         D_80143F4B       = 0;
@@ -54,7 +54,7 @@ MATCH void Actor_ScrollScriptStep(void) {
         return;
     }
     if (sel == GAME_NONE) {
-        if (g_ScrollActor.interaction_flags & 0x4) {
+        if (g_ScrollActor.script_state.flags & 0x4) {
             px    = &g_AreaScrollTargetX;
             py    = &g_AreaScrollTargetY;
             dx    = *px - g_PartyX;
@@ -62,7 +62,7 @@ MATCH void Actor_ScrollScriptStep(void) {
             range = ABS(dx);
             CLAMP_MIN(range, ABS(dy));
             if (range == 0) {
-                g_ScrollActor.interaction_flags &= 0xFB;
+                g_ScrollActor.script_state.flags &= 0xFB;
             } else {
                 range *= 2;
                 g_AreaCameraSpeed       = (g_RouteSpeedScale[D_80143FC0] * 8);
@@ -82,11 +82,11 @@ MATCH void Actor_ScrollScriptStep(void) {
             D_80143F50 = 0;
         }
     } else {
-        if (g_ScrollActor.interaction_flags & 0x20) {
+        if (g_ScrollActor.script_state.flags & 0x20) {
             g_AreaScrollStep = 2;
             return;
         }
-        if (g_ScrollActor.interaction_flags & 0x80) {
+        if (g_ScrollActor.script_state.flags & 0x80) {
             g_AreaScrollStep = 4;
             return;
         }
