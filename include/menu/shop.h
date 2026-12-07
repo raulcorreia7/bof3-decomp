@@ -16,8 +16,8 @@ typedef union SaveSlotRow {
     s32 words[7];
 } SaveSlotRow;
 
-STATIC_ASSERT(SaveSlotRow_bytes_card_index, DECOMP_OFFSETOF(SaveSlotRow, bytes.card_index) == 0x15);
-STATIC_ASSERT(SaveSlotRow_bytes_size, sizeof(((SaveSlotRow*)0)->bytes) == 0x1C);
+DECOMP_STATIC_ASSERT(SaveSlotRow_bytes_card_index, DECOMP_OFFSETOF(SaveSlotRow, bytes.card_index) == 0x15);
+DECOMP_STATIC_ASSERT(SaveSlotRow_bytes_size, sizeof(((SaveSlotRow*)0)->bytes) == 0x1C);
 ASSERT_SIZE(SaveSlotRow, 0x1C);
 
 #endif

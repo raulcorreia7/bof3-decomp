@@ -15,7 +15,15 @@ def test_psyq_register_names_stay_out_of_the_preprocessed_source(
     flags = [f for f in PERMUTER_FLAGS.split() if f.startswith(("-D", "-U"))]
     assert "-D_ASM_H" in flags
     out = subprocess.run(
-        ["cpp", "-P", "-undef", f"-I{ROOT}/include/psyq", *flags, str(source)],
+        [
+            "cpp",
+            "-P",
+            "-undef",
+            "-isystem",
+            f"{ROOT}/include/psyq",
+            *flags,
+            str(source),
+        ],
         capture_output=True,
         text=True,
         check=True,

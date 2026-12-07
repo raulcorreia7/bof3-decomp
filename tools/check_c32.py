@@ -37,7 +37,8 @@ FLAGS = [
     "-D_LANGUAGE_C",
     "-Isrc",
     "-Iinclude",
-    "-Iinclude/psyq",
+    "-isystem",
+    "include/psyq",
 ]
 CLASSES = (
     ("static-after-extern", r"static declaration of .* follows non-static"),

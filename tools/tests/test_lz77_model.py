@@ -175,7 +175,8 @@ def harness(tmp_path_factory: pytest.TempPathFactory) -> Path:
         "-O1",
         "-I" + str(ROOT / "src"),
         "-I" + str(ROOT / "include"),
-        "-I" + str(ROOT / "include/psyq"),
+        "-isystem",
+        str(ROOT / "include/psyq"),
     ]
     for unit in UNITS:
         obj = work / (Path(unit).stem + ".o")
