@@ -8,7 +8,6 @@ import tempfile
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from bof3.core.binio import u32
 from bof3.core.hashing import file_digest
 from bof3.core.io import read_json
 from bof3.core.paths import BUILD
@@ -134,7 +133,7 @@ def verify_companion_relations(root: Path) -> list[dict[str, Any]]:
                     raise ValueError(
                         f"companion call outside caller payload: {manifest.id.value}"
                     )
-                word = u32(payload, offset)
+                word = int.from_bytes(payload[offset : offset + 4], "little")
                 if _jal_target(word, call.caller_address) != call.target_address:
                     raise ValueError(
                         f"companion call bytes differ: {manifest.id.value} at "

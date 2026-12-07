@@ -34,6 +34,7 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 - Count readability debt, gate touched files: `tools/quality.py`, `--queue`, `--diff BASE`, `--markdown [--update]` ([quality](#quality))
 - Check, list or write the address breadcrumbs above every definition: `tools/check_crumbs.py`, `--tsv PATH`, `--fix`
 - List every function's linkage and what differs: `tools/linkage_audit.py [--tsv PATH]`
+- Check every source compiles as plain C: `python3 tools/check_plain.py build/meson/plain-flags.txt`
 - Check every source compiles as 32-bit C: `tools/check_c32.py [--list]`
 - Check every function's signature against its callers (host gcc `-Wreturn-type -Wcast-function-type -Wuninitialized -Wincompatible-pointer-types -Wint-conversion -Wimplicit-function-declaration`): `tools/check_hazards.py [--list] [--count]`
 - Check every prototype names its parameters as its definition does, with no `f()` declarations (`config/kept/prototypes.toml`): `tools/check_prototypes.py [--list] [--count] [--fix CLASS --skip NAMES]`
@@ -122,7 +123,7 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 | `order`         | declarations or symbols in a changed file are out of their recorded order               | none       |
 | `message-ids`   | `include/menu/message_ids.h` is stale, or a message id has no line in `include/msg/messages.def` | none       |
 
-`check-plain` skips a source whose plain preprocessed text compiled before: the keys are empty files
+`check-plain` (`python3 tools/check_plain.py build/meson/plain-flags.txt`) skips a source whose plain preprocessed text compiled before: the keys are empty files
 under `~/.cache/bof3-cc/plain`, shared like the object cache, so a header change recompiles only the
 sources that include it. `BOF3_CC_CACHE=0` turns that off, and `HEAVY_JOBS` caps its jobs.
 `symbol-rows` compiles the same plain text to assembly and reads the names it references; its cache is

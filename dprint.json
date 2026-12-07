@@ -10,7 +10,6 @@
     "/AGENTS.md",
     "/CONTRIBUTING.md",
     "/docs/**/*.md",
-    "/.agents/**/*.md",
     "/*.toml",
     "/config/**/*.toml",
     "/*.json"

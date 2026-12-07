@@ -43,7 +43,7 @@ is `exe+slus_004_22`). This walkthrough needs a built checkout ([check](README.m
    ([match.sh](docs/toolchain.md#matchsh)).
 
 5. **Three tries, then record.** A try is a structurally different draft; after three, start
-   over from another reading ([match](.agents/skills/decomp/references/match.md)).
+   over from another reading ([matching](docs/matching.md)).
 
 6. **Accept.** Replace the draft with a `MATCH` definition and run
    `make check-emi+etc+commu01+07`. `: OK` is the acceptance
