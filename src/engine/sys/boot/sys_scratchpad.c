@@ -15,7 +15,7 @@ MATCH void SYS_InitScratchpad(u8* panel) {
     work                      = SELF(Actor);
     work->scale.x             = ONE;
     work->scale.y             = ONE;
-    value                     = FIELD(s32, panel, 0x4u);
+    value                     = (s32)((AreaDefRow*)panel)->quads;
     index                     = work->direction;
     work->range_54.table      = panel;
     work->angle.y             = 0;

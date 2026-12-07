@@ -81,9 +81,9 @@ MATCH void func_801F4238(void) {
 
 /* func_801F45BC */
 MATCH static void Area_UpdateStepGauge(void) {
-    u8* work = SELF(u8);
+    Actor* work = SELF(Actor);
 
-    ((Callback*)D_801F6B10)[FIELD(u8, work, 0x2u)]();
+    ((Callback*)D_801F6B10)[work->header.step]();
     Area_UpdateRunGauge();
 }
 

@@ -18,7 +18,7 @@ MATCH void Actor_TrackFocus(void) {
     result                     = RotTransPers(vertex, (long*)screen, &depth, &flag);
     work                       = SELF(Actor);
     work->unk_60               = result;
-    FIELD(u16, work, 0x2E)     = screen[0];
+    work->screen_x             = screen[0];
     other                      = g_ScratchPad.screen[1];
     work->timer                = 0;
     item                       = SELF(Actor);

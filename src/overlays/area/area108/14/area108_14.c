@@ -258,8 +258,8 @@ MATCH static void Area_ZombieDragonTurnPiece(u8* dest, u8* src, AreaTransform* s
     SetTransMatrix(&rot);
     SetRotMatrix(&rot);
 
-    corner = FIELD_PTR(s16, dest, 2);
-    result = FIELD_PTR(s16, src, 2);
+    corner = ((PanelPiece*)dest)->vertices[0];
+    result = ((PanelPiece*)src)->vertices[0];
     index  = 0;
     do {
         setVector(&in, *corner++, *corner++, *corner++);

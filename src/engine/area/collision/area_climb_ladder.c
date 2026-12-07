@@ -206,25 +206,25 @@ MATCH void Area_SearchEnd(void) {
     Actor* saved;
     /* FAKE: pin armed work pointer to v0 so the constant keeps v1. */
     FAKE_REG(Actor*, work, "v0");
-    s32 off;
+    s32 slot;
 
     if (g_GameStateIndex != GAME_REQUEST_IDLE) {
         return;
     }
     if (g_UIMessageState.request == 3u) {
-        off = g_Game.current->status.field.slot * ACTOR_SIZE;
-        if (!(FIELD(u8, D_80146893, off) & 0x1u)) {
+        slot = g_Game.current->status.field.slot;
+        if (!(g_Actors[slot].param.value & 0x1u)) {
             saved = SELF(Actor);
-            SELF_SET(((u8*)g_Actors + off));
+            SELF_SET(&g_Actors[slot]);
             Script_Select(0u);
             SELF_SET(saved);
         }
     } else {
-        off = g_Game.current->status.field.slot * ACTOR_SIZE;
-        if (FIELD(u8, D_80146893, off) & 0x1u) {
-            FIELD(u8, g_Actors, off) = 0u;
-        } else if ((FIELD(u16, D_801468BC, off) == 0u) && (FIELD(u16, D_801468C0, off) == 0u)) {
-            Area_CellSetCode(FIELD(s16, D_801468BE, off), FIELD(s16, D_801468C2, off), 0x10);
+        slot = g_Game.current->status.field.slot;
+        if (g_Actors[slot].param.value & 0x1u) {
+            g_Actors[slot].header.flags = 0u;
+        } else if ((COORD_FRAC(g_Actors[slot].pos.x) == 0u) && (COORD_FRAC(g_Actors[slot].pos.y) == 0u)) {
+            Area_CellSetCode(COORD_INT(g_Actors[slot].pos.x), COORD_INT(g_Actors[slot].pos.y), 0x10);
         }
     }
     if (g_GameArea.request_flags & AREA_LOAD_FLAG_NO_ACTOR_SCRIPT) {

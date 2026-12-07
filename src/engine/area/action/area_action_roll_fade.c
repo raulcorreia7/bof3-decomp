@@ -11,8 +11,8 @@ MATCH void AreaAction_RollFade(void) {
         Script_DispatchSelector(((g_Game.members[0].facing ^ 0x4) & 0x7));
     }
     g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
-    if ((FIELD(u8, GAME_WORK_AREA_PTR, 0x94u) & 0x80) == 0) {
-        FIELD(u8, GAME_WORK_AREA_PTR, 0x94u) |= 0x80;
+    if ((LOBU(GAME_WORK_AREA_PTR->action_index) & 0x80) == 0) {
+        LOBU(GAME_WORK_AREA_PTR->action_index) |= 0x80;
         switch ((u8)choice) {
             case 0:
             case 1:

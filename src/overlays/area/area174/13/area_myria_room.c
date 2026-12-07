@@ -165,14 +165,14 @@ MATCH static void Area_MyriaRoomTurnLeftStep(void) {
 
 /* func_801F49C8 */
 MATCH static void Area_MyriaRoomFaceAwayFromLeader(void) {
-    u8* bank;
-    u8* table;
-    u8* row;
-    u8  step;
+    AreaLoad* bank;
+    u8**      table;
+    u8*       row;
+    u8        step;
 
     bank  = g_AreaLoads[g_GameArea.area_id];
-    table = FIELD(u8*, bank, 0x10);
-    row   = FIELD(u8*, table, g_ScriptState->script_index * 4);
+    table = bank->scripts;
+    row   = table[g_ScriptState->script_index];
     row += g_ScriptState->cursor;
     step = row[2];
     Area_MyriaRoomSetPose(D_801F6748[step], g_Game.members[0].facing ^ 0x4);

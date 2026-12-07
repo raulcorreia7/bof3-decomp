@@ -16,8 +16,8 @@ extern BMagicSuddenDeathStepHandlers g_BMagicSuddenDeathStepHandlers;
 extern Callback                      g_BMagicSuddenDeathBurstStepHandlers[];
 
 /* D_801F0440 */
-extern u8 g_BMagicSuddenDeathOrbits[];
-extern u8 D_801F0470[];
+extern u8           g_BMagicSuddenDeathOrbits[];
+extern PartyMember* D_801F0470[];
 
 /* The task that claimed the claim-table row at `offset`. */
 static inline PartyMember* BMagic_ClaimTask(u32 offset) {

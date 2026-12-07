@@ -428,20 +428,20 @@ MATCH static void Area_TeepoDrawDebrisPiece(const SpinEffect* spin) {
 MATCH static void Area_TeepoDrawDebris(void) {
     MATRIX      matrix;
     SpinEffect* spin;
-    s32         angle;
+    u16*        angle;
     s32         i;
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
     Camera_SetMatrix(&matrix);
     spin  = AREA_BURST_WORK->spins;
     i     = 0;
-    angle = (s32)&AREA_BURST_WORK->spins[0].spin_angle;
+    angle = &AREA_BURST_WORK->spins[0].spin_angle;
     do {
         Area_TeepoDrawDebrisPiece(spin);
         spin++;
-        FIELD(u16, angle, 0x0) += 0x10;
+        *angle += 0x10;
         i += 1;
-        angle += 0x2C;
+        angle += sizeof(SpinEffect) / sizeof(u16);
     } while ((i & BYTE_MASK) < 0x20U);
 }
 
@@ -630,7 +630,7 @@ MATCH static void Area_TeepoDrift(void) {
         work->pos.x.fixed += D_801F6780[work->counter & 0xF] << 11;
         work->pos.y.fixed -= D_801F6780[work->counter & 0xF] << 11;
         work->counter--;
-        FIELD(u16, g_GameState, 0x122) -= 2;
+        g_GameState->u.field.unk_122 -= 2;
     } else {
         other = SELF(Actor);
         other->pos.x.fixed &= ~0x7FFF;

@@ -104,7 +104,7 @@ MATCH static void Battle_JumpAttackAscend(void) {
             member->pos.x.fixed = value;
             offset              = (g_Battle.scroll_dir ^ 0x2) * 2;
         }
-        FIELD(s32, member, 0x38) = g_AreaScrollTargetCoordY.fixed + ((s8*)g_BattleScrollDeltas)[offset + 1];
+        LOW(member->pos.y.fixed) = g_AreaScrollTargetCoordY.fixed + ((s8*)g_BattleScrollDeltas)[offset + 1];
         Script_Select((SELF(PartyMember)->facing + 0x40) & BYTE_MASK);
         SELF(PartyMember)->header.mode++;
     }

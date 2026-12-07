@@ -332,9 +332,7 @@ MATCH void Title_UpdateWindowFade(void) { /* func_801D1B00 */
 
     if (g_SysThreads[1].tail.title_screen.popup.bytes.choice_phase != 0u) {
         Title_DrawChoicePanels(secondary_active, LOBU(g_SysThreads[1].tail.title_screen.secondary_alpha));
-        /* FAKE: second read addressed off the primary word so the secondary
-         * address is not shared across the call. */
-        Title_DrawIconPair(26, 24, secondary_active, FIELD(u8, &g_SysThreads[1].tail.title_screen.primary_alpha, 2));
+        Title_DrawIconPair(26, 24, secondary_active, LOBU(g_SysThreads[1].tail.title_screen.secondary_alpha));
         Title_DrawLabelPair(-6, 28, primary_active, LOBU(g_SysThreads[1].tail.title_screen.primary_alpha));
     }
 }

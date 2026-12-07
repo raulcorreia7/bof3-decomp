@@ -40,7 +40,7 @@ MATCH void Actor_ScrollScriptStep(void) {
         g_ScrollActor.script_state.wait_timer -= 1;
         return;
     }
-    list   = FIELD(ScriptStream*, g_AreaLoads[g_GameArea.area_id], 0x1Cu);
+    list   = ((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->camera_scripts;
     target = list[D_80143FBF];
     SELF_SET(&g_ScrollActor);
     sel        = Script_Run(&g_ScrollActor.script_state, target);

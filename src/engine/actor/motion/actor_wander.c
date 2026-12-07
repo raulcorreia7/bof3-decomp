@@ -345,12 +345,12 @@ only_update:
 
 /* func_801A17A0 */
 MATCH s32 Actor_StartMessage(ScriptState* entry_record) {
-    u16    flags;
-    u8*    entry;
-    s32*   list;
-    u16    mode;
-    s32    result;
-    Actor* work;
+    u16       flags;
+    AreaLoad* entry;
+    u8**      list;
+    u16       mode;
+    s32       result;
+    Actor*    work;
 
     flags = entry_record->message_id;
     entry_record->flags &= ~ACTOR_INTERACTION_SCRIPT_REQUEST;
@@ -359,8 +359,8 @@ MATCH s32 Actor_StartMessage(ScriptState* entry_record) {
     }
     if (flags & 0x8000) {
         entry = g_AreaLoads[g_GameArea.area_id];
-        list  = FIELD(s32*, entry, 0x4u);
-        Area_RunSetupRecords((u8*)list[flags & 0xFFF]);
+        list  = entry->setup_lists;
+        Area_RunSetupRecords(list[flags & 0xFFF]);
         if ((u16)entry_record->message_id & 0x8000) {
             goto stored;
         }
@@ -451,7 +451,7 @@ MATCH bool Actor_IsAheadInHomeBox(Actor* actor) {
     dx += g_FacingStepOffsets[(route & 0x7)].x;
     dy_sum = entity->pos.y.fixed;
     dy_sum += g_FacingStepOffsets[route & 0x7].y;
-    dx      = FIX_INT(dx) - FIELD(s16, entity, 0x82u);
+    dx      = FIX_INT(dx) - HIH(entity->walk_dest_x);
     bound_x = entity->ext.bounds.half_width;
     dx      = ABS(dx);
     /* The comparison result reuses bound_x's register in retail. */
@@ -459,7 +459,7 @@ MATCH bool Actor_IsAheadInHomeBox(Actor* actor) {
     if (bound_x != 0) {
         return 0;
     }
-    dy_delta = FIX_INT(dy_sum) - FIELD(s16, entity, 0x86u);
+    dy_delta = FIX_INT(dy_sum) - HIH(entity->walk_dest_y);
     bound_y  = entity->ext.bounds.half_height;
     if (dy_delta < 0) {
         dy_delta = -dy_delta;

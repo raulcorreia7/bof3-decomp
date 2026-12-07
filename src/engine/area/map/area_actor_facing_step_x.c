@@ -31,12 +31,12 @@ MATCH s32 Area_GetActorFacingStepX(void) {
     if (ABS(diff) > 0x100) {
         dist = counter;
     }
-    for (i = 0, offset = 0; i < 34; i++, offset += ACTOR_SIZE) {
-        if (((u8*)g_Actors)[offset] != 0 && !((&g_Actors[0].option_flags)[offset] & 0x80)) {
-            rec = (Actor*)((u8*)g_Actors + offset);
+    for (i = 0; i < 34; i++) {
+        if (g_Actors[i].header.flags != 0 && !(g_Actors[i].option_flags & 0x80)) {
+            rec = &g_Actors[i];
             if (Actor_IsInRange(pos_x, pos_y, dist, SELF(Actor)->voice_flags.scene_flag, rec) & BYTE_MASK) {
                 found        = 1;
-                rec->roll_90 = FIELD(u16, D_80146918, offset) + 1;
+                rec->roll_90 = g_Actors[i].roll_90 + 1;
             }
         }
     }

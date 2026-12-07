@@ -34,18 +34,35 @@ MATCH void Actor_LeaderExamineRun(void) {
     Script_AnimStepLoop();
 }
 
+/* Active selector record Actor_FindExamineRecord returns; the item key at 0x4 is read as a halfword so its high byte arrives in one load. */
+typedef struct GameSelection {
+    u8 pad_00[4];
+
+    union {
+        struct {
+            u8 index; /* bit index into the D_80145004 marks */
+            u8 id;
+        } parts;
+
+        u16 raw;
+        s16 signed_raw;
+    } key;
+
+    u8 category; /* ITEM_CATEGORY_* of the selected record */
+} GameSelection;
+
 /* func_801B2DDC */
 MATCH void Actor_LeaderExamineStart(void) {
-    Actor  rec;
-    Actor* state;
-    Actor* work;
-    void*  sel;
-    void*  base;
-    u32*   list;
-    u32    entry;
-    s16    value;
-    u8     type;
-    u16    result;
+    Actor          rec;
+    Actor*         state;
+    Actor*         work;
+    GameSelection* sel;
+    AreaLoad*      base;
+    u8**           list;
+    u8*            entry;
+    s16            value;
+    u8             type;
+    u16            result;
 
     sel = Actor_FindExamineRecord();
     if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
@@ -54,8 +71,8 @@ MATCH void Actor_LeaderExamineStart(void) {
         work = SELF(Actor);
         Script_Request(((work->direction >> 1) + 0x10));
     }
-    value = FIELD(s16, sel, 0x4u);
-    if (((value & 0x8000) != 0) && ((type = FIELD(u8, sel, 0x6u)) != GAME_NONE)) {
+    value = sel->key.signed_raw;
+    if (((value & 0x8000) != 0) && ((type = sel->category) != GAME_NONE)) {
         switch (type) {
             case 0:
                 UI_MessageRequest(value & 0xFFF);
@@ -66,17 +83,17 @@ MATCH void Actor_LeaderExamineStart(void) {
             case 2:
                 rec.callback_index = GAME_NONE;
                 base               = g_AreaLoads[LOHU(g_GameArea.area_id)];
-                list               = FIELD(u32*, base, 0x4u);
-                entry              = list[FIELD(u16, sel, 0x4u) & 0xFFF];
+                list               = base->setup_lists;
+                entry              = list[sel->key.raw & 0xFFF];
                 g_CurrentActor     = &rec;
-                Area_RunSetupRecords((u8*)entry);
+                Area_RunSetupRecords(entry);
                 result = rec.unk_7C;
                 if (result != 0xFFFF) {
                     UI_MessageStartArea(result & 0xFFF);
                 }
                 g_Game.current->u.field.type  = g_CurrentActor->callback_index;
                 state                         = SELF(Actor);
-                g_Game.current->u.field.value = FIELD(u16, sel, 0x4u);
+                g_Game.current->u.field.value = sel->key.raw;
                 state->header.step++;
         }
         SELF(Actor)->header.step++;
@@ -86,14 +103,6 @@ MATCH void Actor_LeaderExamineStart(void) {
     g_GameStateIndex = GAME_REQUEST_MESSAGE;
     SELF(Actor)->header.step++;
 }
-
-/* Active selector record Actor_FindExamineRecord returns; the item key at 0x4 is read as a halfword so its high byte arrives in one load. */
-typedef struct GameSelection {
-    u8 pad_00[4];
-    u8 index; /* bit index into the D_80145004 marks */
-    u8 id;
-    u8 category; /* ITEM_CATEGORY_* of the selected record */
-} GameSelection;
 
 /* func_801B2FC8 */
 MATCH void Actor_LeaderExamineChest(void) {
@@ -107,26 +116,26 @@ MATCH void Actor_LeaderExamineChest(void) {
     if (g_GameStateIndex == GAME_REQUEST_IDLE) {
         sel      = Actor_FindExamineRecord();
         marks    = (u8*)&D_80145004;
-        marked   = SYS_TestFlag(marks, sel->index);
+        marked   = SYS_TestFlag(marks, sel->key.parts.index);
         resource = 1;
         if (marked == 0) {
             if (sel->category == GAME_NONE) {
                 D_80145034 += 1;
-                if (sel->index != GAME_NONE) {
-                    SYS_SetFlag(marks, sel->index);
+                if (sel->key.parts.index != GAME_NONE) {
+                    SYS_SetFlag(marks, sel->key.parts.index);
                 }
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-                Game_RewardZenny((FIELD(u16, sel, 0x4u) >> 8) * 0x28);
+                Game_RewardZenny((sel->key.raw >> 8) * 0x28);
                 goto state;
             }
-            item = Item_GetRecord(sel->category, FIELD(u16, sel, 0x4u) >> 8);
+            item = Item_GetRecord(sel->category, sel->key.raw >> 8);
             for (i = 0; i < 12; i++) {
                 g_TextVariables[0][i] = item[i];
             }
             D_801490E4[0] = 0;
-            if (Item_Add(sel->category, FIELD(u16, sel, 0x4u) >> 8, 1, 0) & BYTE_MASK) {
-                if (sel->index != GAME_NONE) {
-                    SYS_SetFlag(D_80145004, sel->index);
+            if (Item_Add(sel->category, sel->key.raw >> 8, 1, 0) & BYTE_MASK) {
+                if (sel->key.parts.index != GAME_NONE) {
+                    SYS_SetFlag(D_80145004, sel->key.parts.index);
                     D_80145034 += 1;
                 }
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
