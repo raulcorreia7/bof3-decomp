@@ -58,11 +58,11 @@ void Actor_RunMode(s32 mode_index);
 /* func_801A2A04 */
 u8   Actor_FindFreeFacing(Actor* entity);
 /* func_801A2C94 */
-u8   Actor_PickFleeFacing(Actor* actor);
+s32  Actor_PickFleeFacing(Actor* actor);
 /* func_801A2DB4 */
 u8   Actor_PickChaseFacing(Actor* entity);
 /* func_801A2ED4 */
-u8   Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step);
+s32  Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step);
 /* func_801A3410 */
 void Actor_RunAttach(void* work_index);
 /* func_801A3AC8 */

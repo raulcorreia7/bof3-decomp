@@ -166,7 +166,7 @@ loop:
 
 /* func_8019DAA0 */
 /* Draws one dust puff as a semi-transparent screen quad. */
-MATCH static s32 Actor_ShatterDrawPuff(s32* puff, s16 quad_size, u8 brightness) {
+MATCH static void Actor_ShatterDrawPuff(s32* puff, s16 quad_size, u8 brightness) {
     DVECTOR   screen;
     u16       size[2];
     POLY_FT4* prim;

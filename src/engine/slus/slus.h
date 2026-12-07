@@ -1072,7 +1072,7 @@ extern void                       func_8015A9A4(void);
 s8                                func_8015AD00(PanelSortItem* sort_list);
 void                              func_8015B2AC(s16* out, s32* in);
 /* func_8015B83C */
-s32                               Game_IsGeneFound(u8** cursor);
+u8                                Game_IsGeneFound(u8** cursor);
 void                              func_80163698(void);
 /* func_801642F4 */
 u8*                               LZ77_CopyBytes(u8* dest, const u8* src, u32 count);
