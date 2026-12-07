@@ -97,15 +97,13 @@ MATCH static void func_801FCEC0(void) {
             }
             if (g_ScriptVars[0] == 0x65) {
                 g_ScriptVars[0] = 0;
-                goto reset_vars;
+            } else {
+                break;
             }
-            break;
         reset_vars:
             g_ScriptVars[1] = 0;
             g_ScriptVars[2] = 0;
-        clear_script:
             Game_ClearScriptActive();
-        step_zero:
             g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 0;
             break;

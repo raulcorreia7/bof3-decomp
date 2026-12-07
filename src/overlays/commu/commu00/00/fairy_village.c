@@ -521,19 +521,19 @@ MATCH static s32 Fairy_QueueCopyJobs(void) {
             }
             if (value > chance) {
                 g_FairyJobs[job].unk_03 |= 0x20;
-                goto queue;
-            }
-            value  = 30 - g_Fairies[job][8] * 2;
-            roll   = RANDOM_MASK(0x7F);
-            chance = roll;
-            if (roll >= 0x65) {
-                chance = roll - 0x1C;
-            }
-            if (chance >= value) {
-                g_FairyJobs[job].unk_03 |= 0x30;
             } else {
-                g_FairyJobs[job].unk_03       = 0x40;
-                g_FairyJobs[job].record_state = 0x37;
+                value  = 30 - g_Fairies[job][8] * 2;
+                roll   = RANDOM_MASK(0x7F);
+                chance = roll;
+                if (roll >= 0x65) {
+                    chance = roll - 0x1C;
+                }
+                if (chance >= value) {
+                    g_FairyJobs[job].unk_03 |= 0x30;
+                } else {
+                    g_FairyJobs[job].unk_03       = 0x40;
+                    g_FairyJobs[job].record_state = 0x37;
+                }
             }
         queue:
             D_80145E60[g_FairyVillageUpdateCount * 2] = 3;

@@ -85,4 +85,21 @@ void Area_ClimbDown(void);
 /* func_801C56E4 */
 void Area_ClimbJumpOff(void);
 
+/* step values of g_AreaClimbDismountStepHandlers: one per handler. */
+typedef enum AreaClimbDismountStep {
+    AREA_CLIMB_DISMOUNT_STEP_BEGIN      = 0,
+    AREA_CLIMB_DISMOUNT_STEP_RISE       = 1,
+    AREA_CLIMB_DISMOUNT_STEP_EXIT_BEGIN = 2,
+    AREA_CLIMB_DISMOUNT_STEP_EXIT       = 3,
+} AreaClimbDismountStep;
+
+/* step values of g_AreaClimbMountStepHandlers: one per handler. */
+typedef enum AreaClimbMountStep {
+    AREA_CLIMB_MOUNT_STEP_APPROACH_BEGIN = 0,
+    AREA_CLIMB_MOUNT_STEP_APPROACH       = 1,
+    AREA_CLIMB_MOUNT_STEP_TURN           = 2,
+    AREA_CLIMB_MOUNT_STEP_TURN_WAIT      = 3,
+    AREA_CLIMB_MOUNT_STEP_LOWER          = 4,
+} AreaClimbMountStep;
+
 #endif

@@ -126,6 +126,8 @@ MATCH static void BMagic_TyphoonDrawFan(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_TyphoonSpiralSetMatrix(void);
+
 /* BMagic_TyphoonSpiralRun */
 /* BMagic_TyphoonSpiralRun */
 /* func_801EF354 */

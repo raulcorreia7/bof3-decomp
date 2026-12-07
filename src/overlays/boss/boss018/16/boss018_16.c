@@ -549,3 +549,7 @@ Callback D_800C2D94[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Batt
 
 Callback g_BossStepHandlers[3] = {func_800C203C, Boss_DoNothing_800C2064, Boss_DoNothing_800C206C};
 Callback D_800C2DB8[3]         = {Boss_ClearAction, func_800C20BC, Boss_DoNothing_800C210C};
+
+Cell2 D_800C2DC4[2] = {{199, 15}, {193, 15}};
+
+u32 D_800C2DC8[3] = {0x10101010, 0xA0A0A0A, 0x6060606};

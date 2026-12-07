@@ -27,7 +27,7 @@ MATCH void Camera_PanAngleStart(void) {
     D_801481F8.z             = ((work->angle.z - start_z) << 0x10) / work->timer;
     g_AreaCameraRefreshCount = work->timer;
     g_ScenarioState.flags_01 |= SCENARIO_STATE_CAMERA_MOVING;
-    work->header.mode = 1;
+    work->header.mode = CAMERA_ANGLE_PAN_MODE_STEP;
 }
 
 /* func_8019AA44 */
@@ -46,7 +46,7 @@ MATCH void Camera_PanAngleStep(void) {
         work->timer--;
         return;
     }
-    work->header.mode = 2;
+    work->header.mode = CAMERA_ANGLE_PAN_MODE_END;
 }
 
 /* func_8019AAFC */

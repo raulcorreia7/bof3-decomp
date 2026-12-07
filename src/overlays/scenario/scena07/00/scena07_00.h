@@ -198,4 +198,6 @@ void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);
 void func_801FA698(void);
 
+void func_801F7364(void);
+
 #endif

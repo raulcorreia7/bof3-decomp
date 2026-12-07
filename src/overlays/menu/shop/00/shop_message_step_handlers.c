@@ -9,22 +9,22 @@ void (*g_ShopMessageStepHandlers[SHOP_PANEL0_STATE_COUNT])() = {
 
 Callback g_ShopCommandsStepHandlers[SHOP_PANEL2_STATE_COUNT] = {
     Menu_IdleStep,
-    UI_PanelSlideOutTask_801E2A30,
+    Shop_CommandsPanelSlideOut,
     Menu_AdvancePanelY,
 };
 
 Callback g_ShopZennyStepHandlers[SHOP_PANEL1_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_ZennyPanelSlideOut,
-    Menu_AdvancePanelY_801E2B54,
+    Shop_ZennyPanelAdvanceY,
 };
 
 u16 D_801E5DD8[2] = { 0x0070, 0x0000 };
 
 Callback g_ShopEquipStatStepHandlers[SHOP_PANEL5_STATE_COUNT] = {
     Menu_IdleStep,
-    Menu_RetreatPanelX_801E2C9C,
-    UI_PanelSlideRight_801E2CDC,
+    Shop_EquipStatPanelRetreatX,
+    Shop_EquipStatPanelSlideRight,
     Shop_EquipStatPanelSlideUp,
     Shop_EquipStatPanelSlideToMember,
 };
@@ -32,14 +32,14 @@ Callback g_ShopEquipStatStepHandlers[SHOP_PANEL5_STATE_COUNT] = {
 Callback g_ShopEquipmentStepHandlers[SHOP_PANEL6_STATE_COUNT] = {
     Menu_IdleStep,
     Menu_RetreatPanelX,
-    UI_PanelSlideRight_801E2E70,
+    Shop_EquipmentPanelSlideRight,
 };
 
 Callback g_ShopItemsStepHandlers[SHOP_PANEL7_STATE_COUNT] = {
     Menu_IdleStep,
-    UI_PanelSlideOutOption_801E31C4,
-    UI_PanelSlideLeft_801E3204,
-    UI_PanelSlideLeft_801E3244,
+    Shop_ItemsPanelSlideOut,
+    Shop_ItemsPanelSlideLeft,
+    Shop_ItemsPanelSlideLeft2,
 };
 
 u8 D_801E5E0C[0x10] = {
@@ -54,8 +54,8 @@ u8 D_801E5E1C[0x10] = {
 
 Callback g_ShopInventoryStepHandlers[SHOP_PANEL9_STATE_COUNT] = {
     Menu_IdleStep,
-    UI_PanelSlideOutOption_801E3774,
-    UI_PanelSlideLeft_801E37B4,
+    Shop_InventoryPanelSlideOut,
+    Shop_InventoryPanelSlideLeft,
 };
 
 u8 D_801E5E38[0x10] = {
@@ -65,24 +65,24 @@ u8 D_801E5E38[0x10] = {
 
 Callback g_ShopAbilityStockStepHandlers[SHOP_PANEL11_STATE_COUNT] = {
     Menu_IdleStep,
-    UI_PanelSlideOutOption_801E3BF8,
-    UI_PanelSlideLeft_801E3C38,
-    UI_PanelSlideRight_801E3C78,
+    Shop_AbilityStockPanelSlideOut,
+    Shop_AbilityStockPanelSlideLeft,
+    Shop_AbilityStockPanelSlideRight,
     UI_PanelSlideLeft,
 };
 
 Callback g_ShopSkillListStepHandlers[SHOP_PANEL12_STATE_COUNT] = {
     Menu_IdleStep,
-    UI_PanelSlideOutOption_801E3D4C,
-    UI_PanelSlideLeft_801E3D8C,
-    UI_PanelSlideLeft_801E3DCC,
-    UI_PanelSlideRight_801E3E0C,
+    Shop_SkillListPanelSlideOut,
+    Shop_SkillListPanelSlideLeft,
+    Shop_SkillListPanelSlideEdge,
+    Shop_SkillListPanelSlideRight,
 };
 
 Callback g_ShopCharacterStepHandlers[SHOP_PANEL13_STATE_COUNT] = {
     Menu_IdleStep,
-    Menu_RetreatPanelX_801E3EB4,
-    UI_PanelSlideRight_801E3EF4,
+    Shop_CharacterPanelRetreatX,
+    Shop_CharacterPanelSlideRight,
 };
 
 SpriteRunPart g_MenuSortWindowHeader[12] = {
@@ -128,26 +128,26 @@ static struct {
 Callback g_ShopPanel15StepHandlers[SHOP_PANEL15_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_Panel15Step1,
-    UI_PanelSlideRight_801E42B8,
-    UI_PanelSlideLeft_801E42F8,
+    Shop_Panel15SlideRight,
+    Shop_Panel15SlideLeft,
 };
 
 Callback g_ShopCueStepHandlers[SHOP_PANEL16_STATE_COUNT] = {
     Menu_IdleStep,
-    UI_PanelSlideOutOption_801E438C,
-    UI_PanelSlideLeft_801E43CC,
+    Shop_CuePanelSlideOut,
+    Shop_CuePanelSlideLeft,
 };
 
 Callback g_ShopPanel17StepHandlers[SHOP_PANEL17_STATE_COUNT] = {
     Menu_IdleStep,
-    UI_PanelSlideDown_801E4460,
+    Shop_Panel17SlideDown,
     Shop_Panel17Step2,
 };
 
 Callback g_ShopSkillInkCountStepHandlers[SHOP_PANEL18_STATE_COUNT] = {
     Menu_IdleStep,
-    UI_PanelSlideOutOption_801E4540,
-    UI_PanelSlideLeft_801E4580,
+    Shop_SkillInkCountPanelSlideOut,
+    Shop_SkillInkCountPanelSlideLeft,
 };
 
 SpriteRunPart g_ShopMasterLine1Run[4] = {

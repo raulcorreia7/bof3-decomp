@@ -61,7 +61,8 @@ MATCH void Party_LeaderRun(void) {
     Script_AnimStepLoop();
 }
 
-MATCH void func_801B036C(void) {
+/* func_801B036C */
+MATCH void Party_LeaderIdle(void) {
     if (!(g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) && (g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) && !(Party_TestFloorDamageHeavy(1) & BYTE_MASK) &&
         !(Party_TestFloorDamageMedium(1) & BYTE_MASK)) {
         if (func_801B544C() & BYTE_MASK) {
@@ -83,7 +84,8 @@ MATCH void func_801B036C(void) {
     }
 }
 
-MATCH void func_801B0568(void) {
+/* func_801B0568 */
+MATCH void Party_LeaderWalk(void) {
     s32    temp0;
     s32    val0;
     s32    temp1;
@@ -300,7 +302,8 @@ MATCH static void func_801B0C88(void) {
     }
 }
 
-MATCH void func_801B0DA0(void) {
+/* func_801B0DA0 */
+MATCH void Party_LeaderMoveTimer(void) {
     Actor* work;
     u8     count;
 

@@ -16,7 +16,7 @@ segments:
     subsegments:
       - [0x10, .rodata, enlighten]
       - [0x20, c, enlighten]
-      - [0x106C, bin, g_BMagicEffectModeHandlers]
+      - [0x106C, .data, enlighten]
       - [0x1074, bin, D_801EFC74]
       - [0x10CC, bin, D_801EFCCC]
       - [0x1124, bin, D_801EFD24]

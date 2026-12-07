@@ -19,5 +19,4 @@ segments:
       - [0x186C, c, bmagic_alloc_effect]
       - [0x18D0, bin, g_BMagicEffectModeHandlers]
       - [0x18D4, .data, bmagic_fire_shadow]
-      - [0x190C, bin, g_BMagicWallOfFireEffects]
   - [0x2F8C]

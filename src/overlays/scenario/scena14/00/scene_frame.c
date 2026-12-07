@@ -594,3 +594,13 @@ Callback D_801FC418[3] = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_
 
 Callback g_SceneStateHandlers[10] = {Scene_ModeIdle, func_801F7BA0, func_801F7FB8, Scene_OasisRun, Scene_CaerXhanLiftRun,
                                      func_801F9320,  func_801F9834, func_801FA9C8, Scene_ModeIdle, Scene_ModeIdle_801FB374};
+
+s8 D_801FC44C[4] = {0, 1, 0, -1};
+
+u8 D_801FC450[4] = {8, 2, 5, 4};
+
+u8 D_801FC454[4] = {4, 5, 2, 8};
+
+u16 D_801FC458[4] = {2, 3, 4, 5};
+
+u16 D_801FC460[4] = {6, 7, 8, 9};

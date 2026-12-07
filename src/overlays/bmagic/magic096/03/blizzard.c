@@ -56,6 +56,10 @@ MATCH static void BMagic_BlizzardHit(void) {
 /* func_801EEEA0 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_BlizzardShardSetMatrix(void);
+static void BMagic_BlizzardShardDrawCrystal(void);
+static void BMagic_BlizzardShardDrawFan(void);
+
 /* func_801EEEE4 */
 MATCH static void BMagic_BlizzardShardUpdate(void) {
     StepHandlers5 handlers = D_801EEC10;
@@ -339,3 +343,6 @@ MATCH static void BMagic_BlizzardTargetCenter(void) {
 }
 
 static const StepHandlers5 D_801EEC10 = {{BMagic_BlizzardShardStart, BMagic_BlizzardShardGrow, Effect_CountDownTickerAndStep, Effect_CountDownTimerStep, Effect_CountDownAndEnd}};
+
+Offset2 D_801F0408[16] = {{-131072, -65536}, {-131072, 65536}, {-65536, -131072}, {-65536, 131072}, {0, -98304},       {0, 98304},       {0, -196608},     {0, 196608},
+                          {65536, -98304},   {65536, 98304},   {65536, -163840},  {65536, 163840},  {131072, -131072}, {131072, 131072}, {262144, -65536}, {262144, 65536}};

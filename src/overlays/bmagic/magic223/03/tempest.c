@@ -129,7 +129,7 @@ MATCH static void BMagic_TempestFlashDraw(void) {
 }
 
 /* func_801EF3C0 */
-MATCH static void BMagic_TempestGustUpdate(void) {
+MATCH void BMagic_TempestGustUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicTempestGustModeHandlers, mode, g_Self);
 }
 

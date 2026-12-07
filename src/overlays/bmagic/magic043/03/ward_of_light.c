@@ -138,6 +138,8 @@ MATCH static void BMagic_WardOfLightFade(void) {
 /* func_801EF360 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_WardOfLightMotePushMatrix(void);
+
 /* func_801EF3A4 */
 MATCH static void BMagic_WardOfLightMoteRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EFC8C, BMagic_WardOfLightMotePushMatrix, BMagic_WardOfLightMoteDraw);
@@ -279,3 +281,5 @@ Callback g_BMagicEffectModeHandlers[1] = {BMagic_WardOfLightMoteRun};
 static Callback D_801EFC8C[4] = {BMagic_WardOfLightMoteLaunch, BMagic_WardOfLightMoteGrow, BMagic_WardOfLightMoteFly, func_801EF64C};
 
 static u16 D_801EFC9C[4] = {0x0400, 0x0800, 0x0C00, 0x0000};
+
+BattleEffect D_801EFCA4[64] = {0};

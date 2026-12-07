@@ -53,3 +53,5 @@ MATCH static void Boss_EndBattleSet3(void) {
     SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[1].pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_BattleEnemyBattlers[1].pos.z.fixed;
 }
+
+u8 g_BossEnemyScript[12] = {0, 129, 2, 131, 4, 133, 2, 131, 0, 129, 0, 0};

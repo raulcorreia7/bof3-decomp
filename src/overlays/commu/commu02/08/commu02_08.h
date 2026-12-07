@@ -170,7 +170,7 @@ void FairyCasino_DrawValueWindow(s32 x, s32 y, u8 mode);
 /* func_801D7EA0 */
 u8   Fairy_FindActiveJob(u8);
 /* func_801DA114 */
-s8   Fairy_UpdateNameEntry();
+s8   Fairy_UpdateNameEntry(void);
 /* func_801DA8E8 */
 void Fairy_ApplyFairyName(void);
 /* The area text bank indexes of the tables the fairy name halves come from. */
@@ -181,7 +181,7 @@ void Fairy_DrawMemberWindow(s32 x, s32 y, s32 character, s32 frame_mode);
 /* func_801D9348 */
 void Fairy_DrawCursorFrame(u16 x, u16 y, s32 color, s32 frame_mode);
 /* func_801D94D0 */
-void Fairy_DrawNameGrid(s32 page, s32 left, s32 top, s32 cursor_col, s32 cursor_row);
+void Fairy_DrawNameGrid(s32 raw_page, s32 raw_left, s32 raw_top, s32 raw_cursor_col, s32 raw_cursor_row);
 /* func_801D97C8 */
 void Fairy_DrawStatLegend(s32 unused, s32 x, s32 y);
 /* func_801D9B80 */

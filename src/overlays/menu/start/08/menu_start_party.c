@@ -322,16 +322,15 @@ MATCH void func_801DA35C(void) {
     if (remaining == 0) {
         index = 0;
         panel_data += 0x607;
-    loop_2:
-        if (index < Party_CountOrder(PARTY_ORDER_FIELD)) {
+        while (index < Party_CountOrder(PARTY_ORDER_FIELD)) {
             panel = (MenuPanelTask*)&g_UIPanelTasks[4].active + index;
             if (g_Characters[g_CharSlot[*(panel_data + (panel->v.member.row * 3) + panel->v.member.order)]].party_flags & 0x2) {
                 panel->v.member.shaded = 1;
             }
             index += 1;
-            goto loop_2; /* retail back edge: a while form needs a second register (82.19%) */
         }
         /* FAKE: the counter copy keeps retail's base register; the direct store scores 94.29%. */
+        /* retail back edge: a while form needs a second register (82.19%) */
         state_counter = &g_MenuStep.state;
         *state_counter += 1;
     }

@@ -17,5 +17,4 @@ segments:
       - [0x4, c, noting]
       - [0xCA0, bin, g_BMagicEffectModeHandlers]
       - [0xCA4, .data, noting]
-      - [0xCC0, bin, D_801EF8C0]
   - [0x2AC0]

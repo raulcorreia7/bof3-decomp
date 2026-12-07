@@ -47,6 +47,8 @@ MATCH static void BMagic_GeoBreathStart(void) {
 /* func_801EEF78 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_GeoBreathChildDrawGlow(void);
+
 /* func_801EEFBC */
 MATCH static void BMagic_GeoBreathChildUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
@@ -373,3 +375,5 @@ static Callback s_BMagicGeoBreathChildStepHandlers[8] = {BMagic_GeoBreathChildSt
 static Callback s_BMagicGeoBreathRecordModeHandlers[1] = {BMagic_GeoBreathRecordRun};
 
 static Callback D_801F0704[3] = {BMagic_GeoBreathRecordStart, BMagic_GeoBreathRecordSpiralFast, BMagic_GeoBreathRecordSpiralSlow};
+
+BattleEffect D_801F0710[64] = {0};

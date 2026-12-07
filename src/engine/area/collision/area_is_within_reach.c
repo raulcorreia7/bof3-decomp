@@ -19,10 +19,9 @@ MATCH bool Area_IsWithinReach(s32 from_x, s32 from_y, s32 to_x, s32 to_y, u8 rea
         }
         goto outside_reach;
     }
-    if ((to_x - from_x) < combined_limit) {
-        goto check_y;
+    if ((to_x - from_x) >= combined_limit) {
+        goto outside_reach;
     }
-    goto outside_reach;
 check_y:
     delta_y          = from_y - to_y;
     combined_limit_y = extent + other_extent;
@@ -32,10 +31,9 @@ check_y:
         }
         goto outside_reach;
     }
-    if ((to_y - from_y) < combined_limit_y) {
-        goto within_reach;
+    if ((to_y - from_y) >= combined_limit_y) {
+        goto outside_reach;
     }
-    goto outside_reach;
 within_reach:
     return 0;
 outside_reach:

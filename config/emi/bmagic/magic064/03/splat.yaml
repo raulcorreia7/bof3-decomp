@@ -16,8 +16,6 @@ segments:
     subsegments:
       - [0x10, .rodata, weretiger]
       - [0x7C, c, weretiger]
-      - [0x278C, bin, D_801F138C]
+      - [0x278C, .data, weretiger]
       - [0x2794, .data, bmagic_effect_mode_handlers]
-      - [0x27B4, bin, D_801F13B4]
-      - [0x3CB4, bin, D_801F28B4]
   - [0x3CB8]

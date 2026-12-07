@@ -52,6 +52,9 @@ MATCH static void BMagic_EvilEyeStart(void) {
 /* func_801EEE00 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_EvilEyeBeamDrawThin(void);
+static void BMagic_EvilEyeBeamDrawWide(void);
+
 /* func_801EEE44 */
 MATCH static void BMagic_EvilEyeBeamUpdate(void) {
     SYS_DISPATCH_BYTE(s_BMagicEvilEyeBeamStepHandlers, SELF(PartyMember)->header.step);
@@ -346,3 +349,5 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
 static Callback s_BMagicEvilEyeBeamStepHandlers[4] = {BMagic_EvilEyeBeamAim, func_801EF138, BMagic_EvilEyeBeamTrail, Effect_EndTrail};
 
 Callback g_BMagicEvilEyeSparkStepHandlers[3] = {BMagic_EvilEyeSparkStart, BMagic_EvilEyeSparkGrow, BMagic_EvilEyeSparkFade};
+
+BMagicTrailPoint BMagic_Trail[2][32] = {0};

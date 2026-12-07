@@ -330,7 +330,7 @@ MATCH void Game_MenuRun(void) {
 
 /* func_801B2A00 */
 MATCH void Game_MenuRequest(void) {
-    SELF(Actor)->header.step = 1;
+    SELF(Actor)->header.step = GAME_MENU_RUN_STEP_WAIT_CLOSE;
     g_GameStateIndex         = GAME_REQUEST_MENU;
 }
 
@@ -367,7 +367,7 @@ MATCH void Game_BattleGatherStart(void) {
         }
         SELF(Actor)->param.value = 0xFF;
     }
-    SELF(Actor)->header.step = 1;
+    SELF(Actor)->header.step = GAME_BATTLE_GATHER_STEP_WAIT;
 }
 
 /* func_801B2B6C */
@@ -398,6 +398,6 @@ MATCH void func_801B2C38(void) {
         Party_BattlersClearState(CHAR_INDEX_RYU);
         SELF(Actor)->header.mode = 1;
         SELF(Actor)->param.value = 0;
-        func_801B036C();
+        Party_LeaderIdle();
     }
 }

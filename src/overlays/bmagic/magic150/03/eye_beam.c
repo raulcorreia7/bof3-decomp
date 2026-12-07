@@ -3,6 +3,8 @@
 
 #include "overlays/bmagic/shared/func_801EEC20.inc.c"
 
+static void BMagic_EyeBeamSparksClear(void);
+
 static void BMagic_EyeBeamSparksSpawn(void);
 static u8   BMagic_EyeBeamSparksDraw(void);
 static void BMagic_EyeBeamDraw(void);
@@ -93,6 +95,8 @@ MATCH static void BMagic_EyeBeamShrink(void) {
 
 /* Shared code, placed here for link order. */
 #include "shared/Effect_StartPlaying.inc.c"
+
+static void BMagic_EyeBeamDrawPath(void);
 
 /* func_801EF040 */
 MATCH static void BMagic_EyeBeamDrawRing(void) {

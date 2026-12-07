@@ -29,7 +29,7 @@ MATCH void func_8015A7E8(void) {
     i   = 0;
     for (base = rec; (i & BYTE_MASK) < 4; i++, rec += ACTOR_SIZE) {
         SELF_SET(rec);
-        g_CurrentActorBytes = rec;
+        g_CurrentActor = rec;
         if ((rec[0] & 0x1) == 0) {
             continue;
         }
@@ -45,7 +45,7 @@ MATCH void func_8015A7E8(void) {
                 continue;
             }
         }
-        if ((g_CurrentActorBytes[0x74] & ACTOR_INTERACTION_PENDING) != 0) {
+        if ((g_CurrentActor[0x74] & ACTOR_INTERACTION_PENDING) != 0) {
             Game_RunAreaAction();
             continue;
         }

@@ -154,6 +154,8 @@ MATCH static void BMagic_CombustionActorSpawnWave(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_StartTint.inc.c"
 
+static void BMagic_CombustionDrawShadow(void);
+
 /* func_801EF4F0 */
 MATCH static void BMagic_CombustionActorFade(void) {
     SELF(PartyMember)->unk_5D -= 0x10;

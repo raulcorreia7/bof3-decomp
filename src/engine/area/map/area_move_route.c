@@ -281,7 +281,8 @@ MATCH void Area_SetActorMode(ScriptState* cursor_state, s32 mode_byte, s32 value
             if (cursor_state->move_mode != 0) {
                 func_801AC0A0(extra_value);
             }
-            goto advance;
+            cursor_state->cursor = cursor_state->cursor + 3;
+            return;
         }
     } else {
         if (SELF(Actor)->header.step == status) {
@@ -296,7 +297,6 @@ MATCH void Area_SetActorMode(ScriptState* cursor_state, s32 mode_byte, s32 value
                 func_801AC0A0(extra_value);
                 cursor_state->steps = 1;
             }
-        advance:
             cursor_state->cursor = cursor_state->cursor + 3;
             return;
         }

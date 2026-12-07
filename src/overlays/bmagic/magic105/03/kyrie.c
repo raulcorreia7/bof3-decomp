@@ -8,7 +8,7 @@ static void BMagic_DispatchEffectModeAt11(void);
 static void BMagic_KyrieMoteDraw(void);
 static void BMagic_KyrieDrawOrb(void);
 
-void BMagic_KyrieStart(void);
+static void BMagic_KyrieStart(void);
 
 /* func_801EEC14 */
 MATCH static void BMagic_KyrieTask(void) {
@@ -331,3 +331,5 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
 }
 
 static Callback s_BMagicKyrieMoteStepHandlers[2] = {BMagic_KyrieMoteStart, BMagic_KyrieMoteDrift};
+
+u8 D_801F0080[16][2] = {{8, 8}, {16, 8}, {24, 8}, {32, 8}, {8, 16}, {16, 16}, {24, 16}, {32, 16}, {8, 24}, {16, 24}, {24, 24}, {32, 24}, {8, 32}, {16, 32}, {24, 32}, {32, 32}};

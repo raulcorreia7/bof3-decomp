@@ -12,7 +12,7 @@ MATCH void Menu_ExitCamp(void) {
         }
         if (D_801ED7EC != 0) {
             count               = &g_GameEntryState;
-            g_GameEntrySubstate = 0;
+            g_GameEntrySubstate = MENU_CAMP_STEP_INIT;
             (*count)++;
         } else {
             SYS_ThreadReplace(Game_UpdateMain);

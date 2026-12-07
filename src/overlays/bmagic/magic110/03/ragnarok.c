@@ -165,6 +165,8 @@ MATCH static void BMagic_RagnarokSpriteChild(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_CountDownTimerStep.inc.c"
 
+static void BMagic_RagnarokDrawDisc(void);
+
 /* func_801EF528 */
 MATCH static void BMagic_RagnarokSpriteInit(void) {
     PartyMember* work;
@@ -389,3 +391,5 @@ MATCH static void BMagic_RagnarokDrawSpark(void) {
 static Callback s_BMagicRagnarokSpriteChildStepHandlers[5] = {Effect_CountDownTimerStep, BMagic_RagnarokSpriteInit, BMagic_RagnarokSpriteRise, BMagic_RagnarokSpriteClimb, BMagic_RagnarokSpriteLeave};
 Callback        D_801F048C[4]                              = {BMagic_RagnarokRingInit, BMagic_RagnarokRingGrow, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
 static Callback D_801F049C[2]                              = {BMagic_RagnarokSparkInit, func_801F00D8};
+
+Offset2 D_801F04A4[6] = {{131072, 0}, {-262144, 0}, {-65536, 196608}, {-163840, -327680}, {131072, 131072}, {131072, -196608}};

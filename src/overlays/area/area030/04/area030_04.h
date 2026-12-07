@@ -77,7 +77,7 @@ ASSERT_SIZE(FishingMotion, 0x4);
 /* The bounce accumulator at 0x3C is a word; the key at 0x3E is its upper
  * half, read and written on its own. */
 typedef union FishingBounce {
-    s32 unk_3C;
+    s32 accum;
 
     struct {
         u16 unk_3C;
@@ -921,5 +921,14 @@ static inline void Fishing_DrawCue(u8 accessory_cue) {
 #define FISHING_ACCESSORY_SLOT_COUNT  128
 /* Each accessory row is one icon cell tall. */
 #define FISHING_ACCESSORY_ROW_HEIGHT  13
+
+/* func_801E0BD0 */
+void Fishing_RunFrame(void);
+
+/* func_801E0C40 */
+void Fishing_RunSceneFrame(void);
+
+/* func_801E0C20 */
+void Fishing_RunShopStep(void);
 
 #endif

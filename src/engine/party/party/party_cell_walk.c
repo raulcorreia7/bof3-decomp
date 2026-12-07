@@ -20,7 +20,7 @@ MATCH void Party_CellWalkStart(void) {
     SELF(Actor)->timer                             = 0;
     SELF(Actor)->param.value                       = SELF(Actor)->direction;
     g_Game.current->u.field.counter.unsigned_value = 4;
-    SELF(Actor)->vars[0]                           = 1;
+    SELF(Actor)->vars[0]                           = PARTY_CELL_WALK_STEP_MOVE;
 }
 
 /* func_801B87B8 */
@@ -37,7 +37,7 @@ MATCH void Party_CellWalkMove(void) {
         if (func_801B8D18() & BYTE_MASK) {
             Script_Request(SELF(Actor)->direction);
             SELF(Actor)->header.step = PARTY_MOVE_STEP_JUMP;
-            SELF(Actor)->vars[0]     = 0;
+            SELF(Actor)->vars[0]     = PARTY_CELL_WALK_STEP_START;
             return;
         }
         if ((Party_GetWalkType() & BYTE_MASK) == 0) {
@@ -274,7 +274,7 @@ MATCH void Party_FallThroughStart(void) {
     Area_RequestLinkAtCell(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
     SELF(Actor)->vel.z = 0;
     Script_Request(SELF(Actor)->direction);
-    SELF(Actor)->vars[0] = 1;
+    SELF(Actor)->vars[0] = PARTY_FALL_THROUGH_STEP_SPIN;
 }
 
 /* func_801B9100 */

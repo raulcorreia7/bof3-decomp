@@ -1,5 +1,10 @@
 #include "magic060_00.h"
 
+static void BMagic_IdentifyRoll(void);
+static void BMagic_IdentifyDrawPartyName(void);
+static bool Effect_TargetIsIdentified(void);
+static void Effect_MarkTargetIdentified(void);
+
 static void BMagic_IdentifyDrawEnemyStats(void);
 static void Effect_DrawText(u8* text, s32 x, s32 y);
 static void BMagic_IdentifyDrawCaption(u8* text, s32 x, s32 y);

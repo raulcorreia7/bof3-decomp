@@ -20,5 +20,4 @@ segments:
       - [0x40C, c, effect_brighten_palette]
       - [0x17D4, c, bmagic_alloc_effect]
       - [0x1888, .data, effect_brighten_palette]
-      - [0x18A4, bin, D_801F04A4]
   - [0x36A4]

@@ -71,7 +71,7 @@ MATCH void Party_ScriptWalkRead(void) {
             Party_SetFieldFlagsByStatus();
             SELF(Actor)->header.mode = 1;
             ACTOR_CLEAR_STEP();
-            SELF(Actor)->vars[0]      = 0;
+            SELF(Actor)->vars[0]      = PARTY_SCRIPT_WALK_STEP_ALIGN;
             SELF(Actor)->vars[1]      = 0;
             SELF(Actor)->option_flags = 0;
             SELF(Actor)->vars[3]      = 0;
@@ -83,7 +83,7 @@ MATCH void Party_ScriptWalkRead(void) {
                     SELF(Actor)->direction = sel;
                     Script_Request(SELF(Actor)->direction);
                 }
-                SELF(Actor)->vars[0] = 3;
+                SELF(Actor)->vars[0] = PARTY_SCRIPT_WALK_STEP_WAIT_MESSAGE;
                 return;
             }
         }
@@ -96,7 +96,7 @@ MATCH void Party_ScriptWalkRead(void) {
             SELF(Actor)->tint.steps.delta.b = -0x40;
             SELF(Actor)->tint.bytes.flags   = 1;
             Script_Request(SELF(Actor)->direction);
-            SELF(Actor)->vars[0] = 4;
+            SELF(Actor)->vars[0] = PARTY_SCRIPT_WALK_STEP_FADE_OUT;
             return;
         }
         if (flags & 0x4) {
@@ -104,7 +104,7 @@ MATCH void Party_ScriptWalkRead(void) {
             Actor_SetSemiTransparent();
             SELF(Actor)->tint.bytes.flags = 1;
             Script_Request(SELF(Actor)->direction);
-            SELF(Actor)->vars[0] = 5;
+            SELF(Actor)->vars[0] = PARTY_SCRIPT_WALK_STEP_FADE_IN;
             return;
         }
         work = SELF(Actor);
@@ -114,13 +114,13 @@ MATCH void Party_ScriptWalkRead(void) {
                 g_GameState->u.field.wait = (delay - 1);
             }
             SELF(Actor)->direction = sel;
-            SELF(Actor)->vars[0]   = 2;
+            SELF(Actor)->vars[0]   = PARTY_SCRIPT_WALK_STEP_MOVE;
             sel += 8;
             SELF(Actor)->timer = (SELF(Actor)->timer - 1);
             Actor_MovementUpdate();
         } else {
             work->direction      = sel;
-            SELF(Actor)->vars[0] = 1;
+            SELF(Actor)->vars[0] = PARTY_SCRIPT_WALK_STEP_READ;
         }
         if ((g_Game.current->u.field.flags & 0x40) == 0) {
             Script_Request(sel);
@@ -166,7 +166,7 @@ MATCH void Party_ScriptWalkWaitMessage(void) {
         return;
     }
     g_Game.current->u.field.flags &= 0xDFu;
-    SELF(Actor)->vars[0] = 0;
+    SELF(Actor)->vars[0] = PARTY_SCRIPT_WALK_STEP_ALIGN;
 }
 
 /* func_801B7024 */
@@ -178,7 +178,7 @@ MATCH void Party_ScriptWalkFadeOut(void) {
         return;
     flags                         = g_Game.current->u.field.flags;
     g_Game.current->u.field.flags = (flags & 0xFD);
-    SELF(Actor)->vars[0]          = 1;
+    SELF(Actor)->vars[0]          = PARTY_SCRIPT_WALK_STEP_READ;
 }
 
 /* func_801B707C */
@@ -186,7 +186,7 @@ MATCH void Party_ScriptWalkFadeOut(void) {
 MATCH void Party_ScriptWalkFadeIn(void) {
     if (Area_StepFadeIn(4) & BYTE_MASK) {
         g_Game.current->u.field.flags &= 0xFB;
-        SELF(Actor)->vars[0] = 1;
+        SELF(Actor)->vars[0] = PARTY_SCRIPT_WALK_STEP_READ;
     }
 }
 
@@ -230,7 +230,7 @@ MATCH void Party_FadeInStart(void) {
     SELF(Actor)->tint.bytes.flags               = 1;
     g_Game.current->u.field.mode.unsigned_value = 7;
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    SELF(Actor)->vars[0] = 1;
+    SELF(Actor)->vars[0] = PARTY_FADE_IN_STEP_WAIT;
 }
 
 /* func_801B7344 */
@@ -240,6 +240,6 @@ MATCH void Party_FadeInWait(void) {
         g_Game.current->u.field.mode.unsigned_value = 0;
         SELF(Actor)->header.mode                    = 1;
         ACTOR_CLEAR_STEP();
-        SELF(Actor)->vars[0] = 0;
+        SELF(Actor)->vars[0] = PARTY_FADE_IN_STEP_START;
     }
 }

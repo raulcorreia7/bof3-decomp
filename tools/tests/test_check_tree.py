@@ -166,6 +166,22 @@ def test_a_splat_row_named_from_src_passes(tmp_path: Path) -> None:
     assert result.returncode == 0, result.stdout + result.stderr
 
 
+def test_an_asm_label_on_a_declaration_fails(tmp_path: Path) -> None:
+    header = {"src/a/a.h": 'extern u8 x_byte __asm__("x");\n'}
+    result = run_tree(tmp_path, {}, header)
+    output = result.stdout + result.stderr
+    assert result.returncode == 1 and "asm labels" in output, output
+
+
+def test_an_asm_statement_and_the_match_header_pass(tmp_path: Path) -> None:
+    files = {
+        "src/a/a.h": 'asm(".globl a\n");\n',
+        "include/match/match.h": 'extern u8 x_byte __asm__("x");\n',
+    }
+    result = run_tree(tmp_path, {}, files)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
 def test_ansi_definitions_and_macro_lines_pass(tmp_path: Path) -> None:
     body = (
         "MATCH void f(void)\n{\n}\n"

@@ -39,7 +39,6 @@ MATCH s32 Char_AddWillpower(u8* value, u16 delta) {
 MATCH s16 Char_AddStat(u16* value, s16 delta) {
     u16 current;
     u16 next;
-    s16 result;
 
     current = *value;
     if (delta > 0) {
@@ -48,8 +47,7 @@ MATCH s16 Char_AddStat(u16* value, s16 delta) {
             *value = next;
             if (next >= 0x3E8U) {
                 *value = 0x3E7;
-                result = 0x3E7 - current;
-                return result;
+                return 0x3E7 - current;
             }
         }
         return 0;
@@ -62,8 +60,7 @@ MATCH s16 Char_AddStat(u16* value, s16 delta) {
                 return 0;
             }
             *value = 0;
-            result = -current;
-            return result;
+            return -current;
         }
     }
     return 0;

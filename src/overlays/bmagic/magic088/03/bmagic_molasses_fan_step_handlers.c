@@ -1,5 +1,10 @@
 #include "magic088_03.h"
 
+u8 g_BMagicMolassesWaveBandColors[4][6][3] = {{{10, 10, 0}, {5, 8, 0}, {3, 6, 0}, {2, 4, 0}, {1, 2, 0}, {0, 1, 0}},
+                                              {{6, 0, 10}, {5, 0, 9}, {4, 0, 8}, {3, 0, 7}, {2, 0, 6}, {1, 0, 5}},
+                                              {{10, 0, 10}, {8, 0, 5}, {6, 0, 3}, {4, 0, 2}, {2, 0, 1}, {1, 0, 0}},
+                                              {{0, 12, 12}, {0, 10, 6}, {0, 8, 3}, {0, 6, 2}, {0, 4, 1}, {0, 2, 0}}};
+
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_MolassesFanUpdate, BMagic_MolassesWaveUpdate};
 
 Callback g_BMagicMolassesFanStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};

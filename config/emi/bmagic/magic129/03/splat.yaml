@@ -17,5 +17,4 @@ segments:
       - [0x4, .rodata, holocaust]
       - [0x10, c, holocaust]
       - [0x19B4, .data, holocaust]
-      - [0x19D8, bin, D_801F05D8]
   - [0x37D8]

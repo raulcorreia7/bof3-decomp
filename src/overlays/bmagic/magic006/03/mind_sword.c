@@ -40,6 +40,9 @@ MATCH static void BMagic_MindSwordStart(void) {
 /* func_801EEE04 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_MindSwordBladeDraw(void);
+static void BMagic_MindSwordBladeDrawLead(void);
+
 /* func_801EEE48 */
 MATCH static void BMagic_MindSwordBladeUpdate(void) {
     StepHandlers6 handlers;
@@ -458,3 +461,7 @@ static const StepHandlers6 s_BMagicMindSwordBladeStepHandlers = {
     {BMagic_MindSwordBladeAppear, BMagic_MindSwordBladeSpin, func_801EF0B8, BMagic_MindSwordBladeFly, BMagic_MindSwordBladeBurst, Effect_TickOnTimerZero}};
 static const StepHandlers3 s_BMagicMindSwordSparkStepHandlers = {{BMagic_MindSwordSparkStart, BMagic_MindSwordSparkGrow, Effect_CountDownTimer}};
 static const StepHandlers4 s_BMagicMindSwordFlashStepHandlers = {{func_801F05A4, BMagic_MindSwordFlashGrow, Effect_NextStepOnLastTick, Effect_TickOnTimerZero_801F0684}};
+
+Callback g_BMagicEffectModeHandlers[3] = {BMagic_MindSwordBladeUpdate, BMagic_MindSwordSparkUpdate, BMagic_MindSwordFlashUpdate};
+
+s16 D_801F0A30[4] = {0, 16, 24, 16};

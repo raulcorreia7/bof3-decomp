@@ -337,7 +337,8 @@ MATCH void Game_MenuReturn(void) {
     g_GameEntrySubstate = 0u;
 }
 
-MATCH void func_801979D4(void) {
+/* func_801979D4 */
+MATCH void Game_MessageUpdate(void) {
     if ((g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) != 0u) {
         D_80146256                              = 0x10u;
         g_SysThreads[0].tail.game_entry.request = GAME_REQUEST_IDLE;

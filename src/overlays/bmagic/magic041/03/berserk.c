@@ -86,6 +86,8 @@ MATCH static void BMagic_BerserkFade(void) {
 /* func_801EF190 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_BerserkGlowDraw(void);
+
 static void BMagic_BerserkRingDraw(void);
 
 /* func_801EF1D4 */
@@ -257,3 +259,5 @@ MATCH static void BMagic_BerserkGlowDraw(void) {
 
 static const StepHandlers3 s_BMagicBerserkRingStepHandlers = {{func_801EF27C, BMagic_BerserkRingGrow, func_801EF358}};
 static const StepHandlers4 s_BMagicBerserkGlowStepHandlers = {{func_801EF484, Effect_CountUpByTwoAndStep, Effect_NextStepOnLastTick, Effect_TickOnTimerZero}};
+
+Callback g_BMagicEffectModeHandlers[2] = {BMagic_BerserkRingUpdate, BMagic_BerserkGlowUpdate};

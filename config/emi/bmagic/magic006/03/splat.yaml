@@ -16,5 +16,5 @@ segments:
     subsegments:
       - [0x4, .rodata, mind_sword]
       - [0x38, c, mind_sword]
-      - [0x1E24, bin, g_BMagicEffectModeHandlers]
+      - [0x1E24, .data, mind_sword]
   - [0x1E38]

@@ -16,6 +16,5 @@ segments:
     vram: 0x801EFFE0
     align: 4
     subsegments:
-      - [0x13E0, bin, g_BMagicMolassesWaveBandColors]
-      - [0x1428, .data, bmagic_molasses_fan_step_handlers]
+      - [0x13E0, .data, bmagic_molasses_fan_step_handlers]
   - [0x146C]

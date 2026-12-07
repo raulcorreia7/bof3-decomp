@@ -69,6 +69,8 @@ MATCH static void BMagic_InfluenceInit(void) {
 /* func_801EEE90 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_InfluenceDrawCross(void);
+
 /* Runs the right ring step that header.step selects and draws its ring and fans, and from step 3 a cross. */
 /* func_801EEED4 */
 MATCH static void BMagic_InfluenceRightRingUpdate(void) {
@@ -478,3 +480,5 @@ static Callback s_BMagicInfluenceRightRingStepHandlers[5] = {BMagic_InfluenceRig
                                                              BMagic_InfluenceRightRingEnd};
 static Callback s_BMagicInfluenceLeftRingStepHandlers[2]  = {BMagic_InfluenceLeftRingStart, BMagic_InfluenceLeftRingApproach};
 static Callback s_BMagicInfluenceMarkStepHandlers[5]      = {BMagic_InfluenceMarkStart, BMagic_InfluenceMarkFadeIn, BMagic_InfluenceMarkFadeOut, BMagic_InfluenceMarkGrow, Effect_TickDownAndClear};
+
+u8 g_BMagicInfluenceFanPhases[4] = {8, 32, 56, 8};
