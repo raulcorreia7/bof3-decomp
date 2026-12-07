@@ -1,6 +1,8 @@
 /* The battle panels: party, enemy, member, event and message panels. */
 #include "battle_03.h"
 
+static void Battle_DispatchPanelTaskStep(s32 panel_arg0, s32 panel_arg1, s32 panel_arg2, s32 panel_arg3, s32 panel_arg4, s32 panel_arg5, s32 panel_arg6, u8* selector);
+
 static u8   Battle_CountMessageChars(u8* message);
 static void Battle_DispatchPanelTaskStep(s32 panel_arg0, s32 panel_arg1, s32 panel_arg2, s32 panel_arg3, s32 panel_arg4, s32 panel_arg5, s32 panel_arg6, u8* selector);
 static void Battle_LightPanel(void);
@@ -435,7 +437,7 @@ MATCH static void Battle_DimPanel(void) {
 }
 
 /* func_801EA1E0 */
-MATCH void Battle_DispatchPanelTaskStep(s32 panel_arg0, s32 panel_arg1, s32 panel_arg2, s32 panel_arg3, s32 panel_arg4, s32 panel_arg5, s32 panel_arg6, u8* selector) {
+MATCH static void Battle_DispatchPanelTaskStep(s32 panel_arg0, s32 panel_arg1, s32 panel_arg2, s32 panel_arg3, s32 panel_arg4, s32 panel_arg5, s32 panel_arg6, u8* selector) {
     BattlePanelTaskStepHandlers local;
 
     local = g_BattlePanelTaskForwarders;

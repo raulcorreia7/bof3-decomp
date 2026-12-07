@@ -8,8 +8,6 @@
 void EMI_Init(void);
 /* func_80161FDC */
 void EMI_ArchiveLoad(u32 emi_id);
-/* func_80162178 */
-void EMI_ArchiveStart(void);
 /* func_801621E8 */
 void CD_OnSync(s32 status, u8* result);
 /* func_80162230 */

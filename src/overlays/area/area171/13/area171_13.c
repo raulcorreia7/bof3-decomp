@@ -1,6 +1,8 @@
 /* area171: one source file; the bytes show no boundary inside this image. */
 #include "area171_13.h"
 
+static void Area_DrawEntryCellQuads(s32 sample_ground);
+
 /* func_801F2C5C */
 MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F3F5C, SELF(Actor)->header.step);
@@ -102,7 +104,7 @@ MATCH static void Area_PlantDoorClose(void) {
 
 /* Draws the entry cell's two quads along the floor. */
 /* func_801F3070 */
-MATCH void Area_DrawEntryCellQuads(s32 sample_ground) {
+MATCH static void Area_DrawEntryCellQuads(s32 sample_ground) {
     POLY_FT4* prim;
     long      depth;
     long      flag;

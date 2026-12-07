@@ -3,6 +3,8 @@
 
 #include "shared/Area_InitSpin.inc.c"
 
+static void Area_ParchRingDraw(s16 x, s16 y, s16 radius_x, s16 radius_y);
+
 /* func_801F31E8 */
 MATCH static void Area_UpdateMode_801F31E8(void) {
     SYS_DISPATCH_BYTE(D_801F3ED8 + 0xC, SELF(Actor)->header.mode);
@@ -63,7 +65,7 @@ MATCH static void Area_ParchRingEnd(void) {
 /* Draws a 32-wedge triangle fan around the screen point, alternating red and white with the frame
  * clock, and files it into the actor's cell. */
 /* func_801F3400 */
-MATCH void Area_ParchRingDraw(s16 x, s16 y, s16 radius_x, s16 radius_y) {
+MATCH static void Area_ParchRingDraw(s16 x, s16 y, s16 radius_x, s16 radius_y) {
     POLY_F3* prim;
     Vec2U16  point;
     u16      angle;

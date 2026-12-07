@@ -8,7 +8,7 @@ static void Area_LeaningPillarDraw(s32 steps);
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
 /* func_801F2C48 */
-MATCH void Area_PillarStart(void) {
+MATCH static void Area_PillarStart(void) {
     Actor* work;
 
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
@@ -20,12 +20,12 @@ MATCH void Area_PillarStart(void) {
 }
 
 /* func_801F2D04 */
-MATCH void Area_TickTaskTimer(void) {
+MATCH static void Area_TickTaskTimer(void) {
     AREA_TICK_TASK_TIMER();
 }
 
 /* func_801F2D84 */
-MATCH void Area_PillarRise(void) {
+MATCH static void Area_PillarRise(void) {
     Area_PillarDraw(SELF(Actor)->timer);
     SELF(Actor)->timer += 1;
     if ((u8)SELF(Actor)->timer >= 8U) {
@@ -36,7 +36,7 @@ MATCH void Area_PillarRise(void) {
 }
 
 /* func_801F2E28 */
-MATCH void Area_PillarHold(void) {
+MATCH static void Area_PillarHold(void) {
     Area_PillarDraw(7);
     SELF(Actor)->timer += 1;
     if ((u8)SELF(Actor)->timer >= 31U) {
@@ -47,7 +47,7 @@ MATCH void Area_PillarHold(void) {
 }
 
 /* func_801F2EC0 */
-MATCH void Area_PillarSink(void) {
+MATCH static void Area_PillarSink(void) {
     Area_PillarDraw(SELF(Actor)->timer >> 2);
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer < 8U) {
@@ -131,7 +131,7 @@ MATCH static void Area_UpdateStep_801F3264(void) {
     SYS_DISPATCH_BYTE(D_801F3948, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F32A8(void) {
+MATCH static void func_801F32A8(void) {
     Actor* gate;
     Actor* level;
     Actor* from;
@@ -163,7 +163,7 @@ MATCH void func_801F32A8(void) {
 }
 
 /* func_801F3388 */
-MATCH void Area_TickTaskTimer_801F3388(void) {
+MATCH static void Area_TickTaskTimer_801F3388(void) {
     AREA_TICK_TASK_TIMER();
 }
 
@@ -180,7 +180,7 @@ MATCH void Area_DrawTimedStep(void) {
 /* Points the game at the party member each of the two cells behind the actor
  * holds, applies that member's status change, then advances the step timer. */
 /* func_801F3490 */
-MATCH void Area_LeaningPillarHurt(void) {
+MATCH static void Area_LeaningPillarHurt(void) {
     Actor*       work;
     PartyMember* member;
     Actor*       saved;
@@ -220,7 +220,7 @@ MATCH void Area_LeaningPillarHurt(void) {
 }
 
 /* func_801F3630 */
-MATCH void Area_LeaningPillarSink(void) {
+MATCH static void Area_LeaningPillarSink(void) {
     Area_LeaningPillarDraw(SELF(Actor)->timer >> 2);
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer < 8U) {

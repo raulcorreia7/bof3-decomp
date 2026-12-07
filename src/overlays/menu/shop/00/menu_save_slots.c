@@ -242,7 +242,7 @@ MATCH void Menu_ClearSaveSlots(void) {
                 offset = i * 24;
                 if ((&D_8018E9A1)[offset] - '0' == j) {
                     SAVE_AccessFile(1, &g_SaveCardDirectory[offset], 1, 0x1C, 0xEA0);
-                    *slot                  = *(SaveSlotRow*)0x800C26A0;
+                    *slot                  = MEM(SaveSlotRow, 0x800C26A0);
                     slot->bytes.card_index = i;
                 }
                 i++;

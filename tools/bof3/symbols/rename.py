@@ -517,7 +517,7 @@ def _rename_moves(
     """The ``old.c`` to ``new.c`` file moves the rename needs."""
     moves: list[tuple[str, str]] = []
 
-    def add_move(path: Path) -> None:
+    def add_move(path: Path, suffix: str = ".c") -> None:
         if (
             not path.is_file()
             or not under_scope(ctx, path, scope)
@@ -526,7 +526,7 @@ def _rename_moves(
             return
         pair = (
             path.relative_to(ctx.root).as_posix(),
-            path.with_name(f"{new}.c").relative_to(ctx.root).as_posix(),
+            path.with_name(f"{new}{suffix}").relative_to(ctx.root).as_posix(),
         )
         if pair not in moves:
             moves.append(pair)
@@ -537,6 +537,8 @@ def _rename_moves(
         path = ctx.root / name
         if path.name == f"{old}.c":
             add_move(path)
+        elif path.name == f"{old}.inc.c":
+            add_move(path, ".inc.c")
     return moves
 
 

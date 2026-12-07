@@ -23,8 +23,6 @@ extern PartyMemberMessages g_PartyMemberMessages[1];
 /* D_801F493C */
 extern Callback            g_AreaModeHandlers[];
 
-void func_801F3274(void);
-
 /* The map bundle as the bytes its 4-byte-unit offsets count in. */
 typedef union AreaMapBundleBytes {
     AreaMapBundle header;
@@ -73,11 +71,7 @@ extern CellZone D_801F492C[4];
 /* The height-table byte offset as the scalar retail reads: one lui per access.
  * Same cell as AreaMapBundle.height_offset. */
 extern u16 g_AreaMapHeightOffset;
-/* func_801F3CF0 */
-bool       Area_IsMemberNearBoxes(void);
 
-void func_801F2DA0(void);
-void func_801F2E14(void);
 void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);
 

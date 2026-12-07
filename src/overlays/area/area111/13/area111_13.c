@@ -10,7 +10,7 @@ static void Area_RelayPlatformDrawSlide(void);
 static void Area_RelayPlatformArmEvent(s32 direction);
 
 /* func_801F2CA8 */
-MATCH void Area_RingGrowStart(void) {
+MATCH static void Area_RingGrowStart(void) {
     Actor* work = SELF(Actor);
 
     work->timer    = 40;
@@ -21,7 +21,7 @@ MATCH void Area_RingGrowStart(void) {
 }
 
 /* func_801F2CFC */
-MATCH void Area_RingGrowRun(void) {
+MATCH static void Area_RingGrowRun(void) {
     u8     remaining;
     Actor* actor;
 
@@ -187,7 +187,7 @@ MATCH static void func_801F33F8(void) {
 }
 
 MATCH void func_801F3448(void) {
-    g_PartyActors[0].angle.z = *(s32*)0x80147B5C;
+    g_PartyActors[0].angle.z = MEM(s32, 0x80147B5C);
 }
 
 /* Walks the cell grid from the actor along its facing while the cells are empty and sets the script step count from the cells crossed. */

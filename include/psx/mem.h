@@ -4,12 +4,23 @@
 #include "types.h"
 
 /* PS1 scratchpad RAM: 0x1F800000-0x1F8003FF. Offsets are byte offsets. */
-#define SCRATCH_PAD                        0x1F800000u
-#define SCRATCH_PAD_SIZE                   0x400u
+#define SCRATCH_PAD      0x1F800000u
+#define SCRATCH_PAD_SIZE 0x400u
 
-/* Address conversion: no memory access occurs. Add const and volatile to the
- * type directly, e.g. MEM_PTR(const volatile u32, address). */
-#define MEM_PTR(type, address)             ((type*)(address))
+/* The one seam for PS1 absolute addresses. PSX_ADDR(address) is the host pointer
+ * value for a PS1 address (RAM, scratchpad, kernel RAM, hardware registers). The
+ * default is the address itself: PS1 memory sits at its PS1 addresses. A port
+ * that maps PS1 memory elsewhere defines PSX_ADDR before including this header.
+ * Only MEM_PTR (and so MEM, KERNEL_RAM, SP_PTR, SP_REF, HW_REF) calls it. */
+#ifndef PSX_ADDR
+#define PSX_ADDR(address) (address)
+#endif
+
+/* Address conversion: no memory access occurs. The address is a PS1 absolute
+ * address; for a pointer the program already holds use FIELD_PTR or a cast.
+ * Add const and volatile to the type directly, e.g.
+ * MEM_PTR(const volatile u32, address). */
+#define MEM_PTR(type, address)             ((type*)PSX_ADDR(address))
 
 /* Direct object access: an lvalue for an object stored at an address.
  *
@@ -21,13 +32,14 @@
 /* BIOS kernel RAM starts at physical address 0x100; offsets are byte offsets from 0x100. */
 #define KERNEL_RAM(offset)                 MEM_PTR(u8, 0x00000100u + (u32)(offset))
 
-/* Byte-offset field access while a structure is incomplete or its fields are
- * not yet named. Replace with real struct members once the layout is known.
+/* Byte-offset field access on a pointer the program holds: a plain cast, never
+ * translated by PSX_ADDR. Use it while a structure is incomplete or its fields
+ * are not yet named. Replace with real struct members once the layout is known.
  *
  *     FIELD_PTR(volatile u16, base, 0x80u)
  *     value = FIELD(u32, work, 0x18u)
  */
-#define FIELD_PTR(type, base, byte_offset) MEM_PTR(type, (u8*)(base) + (u32)(byte_offset))
+#define FIELD_PTR(type, base, byte_offset) ((type*)((u8*)(base) + (u32)(byte_offset)))
 #define FIELD(type, base, byte_offset)     (*FIELD_PTR(type, base, byte_offset))
 
 /* Scratchpad. SP(off) is the absolute address of a byte offset; SP_PTR is a

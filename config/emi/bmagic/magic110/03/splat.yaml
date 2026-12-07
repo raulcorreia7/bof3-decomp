@@ -15,5 +15,6 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x1C, c, ragnarok]
+      - [0x186C, .data, ragnarok]
       - [0x1878, .data, ragnarok]
   - [0x18D4]

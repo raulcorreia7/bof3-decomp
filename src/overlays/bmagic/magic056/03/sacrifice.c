@@ -207,7 +207,7 @@ MATCH static void BMagic_SacrificeShadowUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(s_BMagicSacrificeShadowStepHandlers, BMagic_SacrificeDrawShadow);
 }
 
-MATCH void Effect_CopyBattlerCoords_801EFAD8(void) {
+MATCH static void Effect_CopyBattlerCoords_801EFAD8(void) {
     BMAGIC_COPY_BATTLER_COORDS();
 }
 

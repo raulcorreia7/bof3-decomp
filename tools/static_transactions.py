@@ -64,7 +64,7 @@ def make(texts: dict[str, str], row: dict[str, str]) -> dict[str, str] | None:
     for header in row["prototype_location"].split(","):
         if header == "-" or not header.endswith(".h"):
             continue
-        if not header.startswith("src/"):
+        if not header.startswith(("src/", "include/")):
             return None
         body = out.get(header, texts[header]).split("\n")
         k, found = 0, False
@@ -110,14 +110,20 @@ def make(texts: dict[str, str], row: dict[str, str]) -> dict[str, str] | None:
 
 
 def named_elsewhere(
-    row: dict[str, str], words: dict[str, set[str]], toml: dict[str, str]
+    row: dict[str, str],
+    words: dict[str, set[str]],
+    toml: dict[str, str],
+    defines: dict[str, set[str]] | None = None,  # file -> names its units define
 ) -> str | None:
-    """Return a file that names the function besides its own file and prototype headers."""
+    """Return a file that uses the function besides its own file and prototype headers.
+
+    A comment and a file every including unit defines the name in are not uses."""
     name = row["function"]
     own = {row["file"], *(h for h in row["prototype_location"].split(",") if h != "-")}
     for other, found in words.items():
         if other not in own and name in found:
-            return other
+            if name not in (defines or {}).get(other, ()):
+                return other
     own_toml = row["image"].replace("/", "+") + ".toml"
     for fname, text in toml.items():
         if fname != own_toml and re.search(r"\b" + re.escape(name) + r"\b", text):
@@ -144,18 +150,45 @@ class Run:
         self.orig = {
             str(p.relative_to(root)): p.read_text(errors="replace") for p in paths
         }
-        self.words = {f: set(IDENT.findall(t)) for f, t in self.orig.items()}
+        self.words = {
+            f: set(IDENT.findall(re.sub(r"/\*.*?\*/|//[^\n]*", "", t, flags=re.S)))
+            for f, t in self.orig.items()
+        }
+        self.defines = {
+            f: set(
+                re.findall(
+                    r"^(?:MATCH |HAND_ASM |NON_MATCHING )?(?:static )?[A-Za-z_][\w \*]*?\b(\w+)\s*\([^;]*$",
+                    t,
+                    flags=re.M,
+                )
+            )
+            for f, t in self.orig.items()
+        }
         self.toml = {
             p.name: p.read_text() for p in (root / "config/symbols").glob("*.toml")
         }
         self.units = sorted(
             n for n in self.orig if n.endswith(".c") and not n.endswith(".inc.c")
         )
+        self.defined_by_header: dict[str, set[str]] | None = None
         self.tree = decls.Tree(
             {n: cl.drop_dead(ctext.read(root, n)) for n in ctext.tracked_c(root)}
         )
         self.closures: dict[str, set[str]] = {}
         self.changed: set[str] = set()
+
+    def header_defines(self) -> dict[str, set[str]]:
+        """Map each file to the names every unit that includes it defines."""
+        if self.defined_by_header is None:
+            found: dict[str, set[str]] = {}
+            for u in self.units:
+                names = set().union(
+                    *(self.defines.get(f, set()) for f in self.closure(u))
+                )
+                for f in self.closure(u):
+                    found[f] = found[f] & names if f in found else set(names)
+            self.defined_by_header = found
+        return self.defined_by_header
 
     def closure(self, unit: str) -> set[str]:
         if unit not in self.closures:
@@ -236,7 +269,7 @@ class Run:
 
 
 def commit(image: str) -> None:
-    subprocess.run(["git", "add", "-A", "src"], check=True)
+    subprocess.run(["git", "add", "-A", "src", "include"], check=True)
     subprocess.run(
         [
             "git",
@@ -267,7 +300,7 @@ def main() -> int:
             "image": r["image"],
             "row": r,
         }
-        why = named_elsewhere(r, run.words, run.toml)
+        why = named_elsewhere(r, run.words, run.toml, run.header_defines())
         if why:
             t["status"] = f"kept: named in {why}"
             log.append(t)

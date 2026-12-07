@@ -685,7 +685,7 @@ MATCH static void Battle_InventoryPanelSlideSettle(void) {
 }
 
 /* func_800B2218 */
-MATCH void Battle_PanelSlideOutOption(void) {
+MATCH static void Battle_PanelSlideOutOption(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
@@ -696,7 +696,7 @@ MATCH static void Battle_UpdateAbilityListPanel(void) {
 }
 
 /* func_800B22AC */
-MATCH void Battle_PanelSlideOutOption_800B22AC(void) {
+MATCH static void Battle_PanelSlideOutOption_800B22AC(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
@@ -725,13 +725,13 @@ MATCH static void Battle_UpdateEquipComparePanel(void) {
 }
 
 /* func_800B23B8 */
-MATCH void Battle_PanelSlideOutMenu(void) {
+MATCH static void Battle_PanelSlideOutMenu(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_FLOOR_X);
 }
 
 /* Menu step that sets the cursor x position. */
 /* func_800B23F8 */
-MATCH void Menu_SetPosX_800B23F8(void) {
+MATCH static void Menu_SetPosX_800B23F8(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 17);
 }
 

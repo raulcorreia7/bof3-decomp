@@ -31,10 +31,15 @@ extern u8  D_801F5018_U8[];
 extern u8                  D_801F5034[];
 extern u16                 D_801F5038[][4][3];
 extern u32                 D_801F5080[][3];
+extern u8*                 D_801F52BC[];
+extern u8                  D_801F52D4[];
+extern u8*                 D_801F54B4[];
+extern u8                  D_801F5504[];
 /* The red, green and blue bytes of each task colour. */
 extern u8                  D_801F6138[][3];
 /* D_801F6144 */
 extern PartyMemberMessages g_PartyMemberMessages[2];
+extern SceneTrigger        D_801F615C[];
 /* D_801F6160 */
 extern Callback            g_AreaLiftBeamModeHandlers[];
 /* The trail step of each follower per walk phase, and the cell offset of a
@@ -44,21 +49,4 @@ extern s8                  g_PartyTrailOffset[32][2];
 
 /* The setup step the selector enters. */
 /* Area_LiftBeamDraw */
-/* func_801F37B8 */
-void Area_LiftBeamDraw(s32 mode, s32 value);
-
-extern SceneTrigger D_801F615C[];
-
-void Area_LiftBeamArm(void);
-void Area_LiftBeamHold(void);
-void Area_LiftBeamOpen(void);
-void Area_LiftBeamWaitFlag(void);
-void Area_LiftBeamPause(void);
-void Area_LiftBeamStart(void);
-void Area_LiftBeamSweep(void);
-
-extern u8* D_801F52BC[];
-extern u8  D_801F52D4[];
-extern u8* D_801F54B4[];
-extern u8  D_801F5504[];
 #endif

@@ -6,6 +6,7 @@ static u8                  D_801EF9E8[];
 static Callback            s_BMagicMagmaBreathRecordStepHandlers[];
 
 static void BMagic_DispatchEffectMode(void);
+static void Effect_SetActiveActorMatrix(void);
 
 /* func_801EEC14 */
 MATCH static void BMagic_MagmaBreathTask(void) {

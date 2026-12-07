@@ -164,7 +164,7 @@ MATCH void func_801F3118(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
-MATCH void func_801F3458(void) {
+MATCH static void func_801F3458(void) {
     if (g_ScriptVars[0] != 1) {
         if (g_GameStateIndex == GAME_REQUEST_BATTLE) {
             SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
@@ -174,7 +174,7 @@ MATCH void func_801F3458(void) {
     }
 }
 
-MATCH void func_801F34D0(void) {
+MATCH static void func_801F34D0(void) {
     if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
         Script_Select(SELF(Actor)->direction);
