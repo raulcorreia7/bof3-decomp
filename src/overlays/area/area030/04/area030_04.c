@@ -159,7 +159,7 @@ MATCH void Fishing_LoadAreaClut(void) {
     i        = 1;
     selected = &g_Game.members[0].unk_27;
     palette  = AREA_PALETTE_WORK;
-    dest     = MEM_PTR(u8, 0x80039602u);
+    dest     = GAME_PALETTE_MIRROR + 2;
     do {
         entry  = *selected;
         offset = i * 2;
@@ -3510,7 +3510,7 @@ MATCH static void Fishing_DrawWindowBody(u16 x, u16 y, u16 width, u16 height) {
 
     style          = (s8)g_SaveData.window_style;
     palette_offset = (style << 6) | 0x20;
-    color          = MEM(u16, AREA_PALETTE_ARENA_33A00 + 8u + palette_offset);
+    color          = g_AreaPaletteArena[1][4 + (palette_offset >> 1)];
     red            = PSX_COLOR_R(color) << 3;
     green          = PSX_COLOR_G(color) << 3;
     blue           = PSX_COLOR_B(color) << 3;
@@ -3576,7 +3576,7 @@ MATCH static void Fishing_DrawWindowOutline(u16 x, u16 y, u16 w, u16 h, u8 shade
 
     style          = (s8)g_SaveData.window_style;
     palette_offset = (style << 6) | 0x20;
-    color          = MEM(u16, AREA_PALETTE_ARENA_33A00 + 8u + palette_offset);
+    color          = g_AreaPaletteArena[1][4 + (palette_offset >> 1)];
     red            = PSX_COLOR_R(color) << 3;
     green          = PSX_COLOR_G(color) << 3;
     blue           = PSX_COLOR_B(color) << 3;
@@ -5184,7 +5184,7 @@ MATCH void Fishing_MenuEquipList(void) {
 }
 
 /* One accessory slot of the slot list: the accessory id the row holds. */
-#define FISHING_ACCESSORY_SLOT(slot) (MEM_PTR(u8, (u8*)&g_SaveData.window_style + FISHING_ACCESSORY_SLOT_OFFSET)[(slot)])
+#define FISHING_ACCESSORY_SLOT(slot) (((u8*)&g_SaveData.window_style + FISHING_ACCESSORY_SLOT_OFFSET)[(slot)])
 
 /* The rod and lure equip panels: the pad repeat walks the cursor row, the page
  * keys step the lure page, and the pick button swaps the selected accessory with

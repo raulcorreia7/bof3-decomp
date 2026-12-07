@@ -186,7 +186,7 @@ MATCH static void Battle_DrawLevelUpRows(void) {
 }
 
 /* The window colour of the current window style: one 15-bit colour word in the panel colour bank. */
-#define WINDOW_STYLE_COLOR MEM(u16, AREA_PALETTE_ARENA_33A00 + 8 + (((*(s8*)&g_SaveData.window_style) << 6) | 0x20))
+#define WINDOW_STYLE_COLOR (*(u16*)((u8*)&g_AreaPaletteArena[1][4] + (((*(s8*)&g_SaveData.window_style) << 6) | 0x20)))
 
 /* Draws a victory result window's frame: a half-transparent tile in the window colour, the top and bottom edge
  * shapes and the four border lines. */

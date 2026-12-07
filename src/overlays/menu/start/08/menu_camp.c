@@ -20,7 +20,7 @@ MATCH void Menu_CampInit(void) {
     g_Game.current    = g_BattlePartyBattlers;
     SELF_SET(g_BattlePartyBattlers);
     Party_MemberLoadSprite(CHAR_ID_RYU_YOUNG, 0);
-    SELF_BYTES[0]                    = 1;
+    SELF(Actor)->header.flags        = ACTOR_FLAG_IN_USE;
     g_Game.current->chr.character_id = CHAR_ID_RYU_YOUNG;
     work                             = SELF(Actor);
     work->draw_layer                 = 0;
@@ -28,10 +28,10 @@ MATCH void Menu_CampInit(void) {
     work->screen_x                   = 0x10A;
     work->screen_y                   = 0x51;
     tail->scale_flag                 = 0;
-    SELF_BYTES[9]                    = 1;
-    SELF_BYTES[0x24]                 = 0x81;
-    SELF_BYTES[6]                    = 4;
-    SELF_BYTES[9]                    = 0;
+    SELF(Actor)->timer               = 1;
+    SELF(Actor)->active_flags        = 0x81;
+    SELF(Actor)->vars[3]             = 4;
+    SELF(Actor)->timer               = 0;
     Script_Select((SELF(Actor)->vars[3] + 8) & BYTE_MASK);
     D_801ED7EC     = 1;
     *hint          = 0xFF;

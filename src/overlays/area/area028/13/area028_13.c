@@ -279,7 +279,7 @@ MATCH static void func_801F2D3C(void) {
 MATCH static void Area_ClearRingSlots(void) {
     u8 i;
 
-    D_801F3E00 = MEM_PTR(AreaSlotWork, AREA_WORK);
+    D_801F3E00 = AREA_WORK_AS(AreaSlotWork);
     i          = 0u;
     do {
         D_801F3E00->unk_00[0] = 0u;
@@ -303,7 +303,7 @@ MATCH static void Area_InitRingSlot(void* slot) {
 MATCH static AreaSlotWork* Area_FindFreeRingSlot(void) {
     u8 i;
 
-    D_801F3E00 = MEM_PTR(AreaSlotWork, AREA_WORK);
+    D_801F3E00 = AREA_WORK_AS(AreaSlotWork);
     i          = 0u;
     do {
         if (D_801F3E00->unk_00[0] != 0u) {
@@ -325,7 +325,7 @@ MATCH void func_801F3060(void) {
     Camera_SetMatrix(scratch);
     GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
 
-    D_801F3E00 = MEM_PTR(AreaSlotWork, AREA_WORK);
+    D_801F3E00 = AREA_WORK_AS(AreaSlotWork);
     i          = 0u;
     do {
         if (D_801F3E00->unk_00[0] != 0u) {
@@ -371,7 +371,7 @@ MATCH static void func_801F318C(s16 radius) {
     Camera_ProjectPoint(pos, &center);
     D_800E4A00 = center;
 
-    ring   = MEM_PTR(DVECTOR, 0x800E4A00u);
+    ring   = (DVECTOR*)(AREA_WORK_AS(u8) + 0x200);
     pos[0] = SELF(Actor)->pos.x.fixed + ((radius * rcos(65408)) >> 4);
     pos[1] = SELF(Actor)->pos.y.fixed + ((radius * rsin(65408)) >> 4);
     pos[2] = SELF(Actor)->pos.z.fixed;

@@ -600,7 +600,7 @@ MATCH void Battle_CenterCamera(void) {
 
 /* func_800AFF98 */
 MATCH static u8 Battle_SelectStepRule(void) {
-    BATTLE_BATTLER_STEP_RULE(D_800B6C4C, D_800B6C40, MEM_PTR(u8, 0x800E40CEu));
+    BATTLE_BATTLER_STEP_RULE(D_800B6C4C, D_800B6C40, (&ENCOUNTER_ENEMIES[0].script_args[2]));
 }
 
 /* D_800B6C28 */

@@ -216,7 +216,7 @@ MATCH static u8 Battle_OtherEventsTriggered(s32 skip_index, s32 enemy_slot) {
     do {
         index = (count & BYTE_MASK);
         if (index != (skip_index & BYTE_MASK)) {
-            slot    = MEM_PTR(u8, 0x800E4048u) + g_BattleEnemyBattlers[enemy].type * 0x88u;
+            slot    = (u8*)&ENCOUNTER_ENEMIES[g_BattleEnemyBattlers[enemy].type];
             battler = slot + index * 0x10u;
             if (battler[0x34] == BATTLE_EVENT_NONE) {
                 return 0;

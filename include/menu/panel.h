@@ -560,7 +560,7 @@ typedef struct MenuPanelTask {
         MenuPanelRaw     addr;    /* cells whose purpose is not read yet, by address */
     } u;
 
-    s32 item_table; /* 0x20: the panel's item-table base; the retail loads it with a word */
+    u8* item_table; /* 0x20: the panel's item-table base */
 } MenuPanelTask;
 
 ASSERT_OFFSET(MenuPanelTask, pos, 0x04);
