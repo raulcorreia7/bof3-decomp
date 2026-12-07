@@ -1,6 +1,8 @@
 ["emi/boss/boss023/16"]
 Battle_ClearActorEntry = { addr = 0x800AC934, alias = true }
 g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+Boss_RunMode = { addr = 0x800C1804, type = "func", source = "Dispatches the boss's battle mode handlers." }
+Boss_InitEnemyScript = { addr = 0x800C1848, type = "func", source = "Assigns the per-slot script and sound ids and enters stance mode." }
 Boss_EnemyScriptMode = { addr = 0x800C1934, type = "func", source = "dispatches the enemy script mode table" }
 Boss_DoNothing = { addr = 0x800C196C, type = "func", source = "empty body" }
 Boss_DoNothing_800C1974 = { addr = 0x800C1974, type = "func", source = "empty body" }
