@@ -41,7 +41,7 @@ MATCH void FairyMusician_AnswerPlaySongs(void) {
 /* func_801F392C, func_801F2CD8 */
 MATCH void FairyCopyShop_AnswerGiveItem(void) {
     if (g_UIMessageChoice == 1) {
-        g_UIMessageState.request = MSG_AREA175_SEE_YOU_LATER;
+        g_UIMessageState.request    = MSG_AREA175_SEE_YOU_LATER;
         g_SaveData.scene_event.step = 1;
     } else {
         MESSAGE_REQUEST_CLEAR();
@@ -111,10 +111,10 @@ MATCH void FairyCasino_AnswerHighLowKeepPlaying(void) {
 /* func_801F3AC8, func_801F2E74 */
 MATCH void FairyCasino_AnswerGameChoice(void) {
     if (MENU_SELECTION_IDLE()) {
-        g_UIMessageState.request     = MSG_AREA175_ASK_RULES_KNOWN;
+        g_UIMessageState.request         = MSG_AREA175_ASK_RULES_KNOWN;
         g_SaveData.scene_event.selection = 0;
     } else if (g_SaveData.zenny >= 500u) {
-        g_UIMessageState.request     = MSG_AREA175_ASK_NEED_RULES;
+        g_UIMessageState.request         = MSG_AREA175_ASK_NEED_RULES;
         g_SaveData.scene_event.selection = 1;
     } else {
         g_UIMessageState.request           = MSG_AREA175_NOT_ENOUGH_ZENNY;

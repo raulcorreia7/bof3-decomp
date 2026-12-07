@@ -482,7 +482,7 @@ MATCH static void Area_StartEvent12(void) {
 
 /* func_801F3F28 */
 MATCH static void Area_ShowPlatformActivated(void) {
-    g_UIMessageState.request     = MSG_AREA135_PLATFORM_ACTIVATED;
+    g_UIMessageState.request         = MSG_AREA135_PLATFORM_ACTIVATED;
     g_SaveData.scene_event.selection = g_UIMessageChoice + 1;
     sprintf(g_TextVariables, D_801F2C04, g_SaveData.scene_event.selection & BYTE_MASK);
     g_PartyActors[3].unk_77 = g_UIMessageChoice + 4;
