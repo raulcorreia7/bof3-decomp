@@ -3,6 +3,8 @@
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
+static s32 func_801F75BC(void);
+
 static void Scene_ClearWorkRows(void);
 static void func_801F76D0(void);
 
@@ -59,7 +61,7 @@ MATCH static void Scene_ClearWorkRows(void) {
     }
 }
 
-MATCH s32 func_801F75BC(void) {
+MATCH static s32 func_801F75BC(void) {
     MATRIX         camera;
     SparkParticle* particle;
     u8             i;
