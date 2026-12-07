@@ -4,464 +4,6 @@
 # where start/09 defines it as u8; the direct call only keeps the bytes with the caller's word-wide argument.
 
 [[kept]]
-file = "src/engine/actor/script/actor_script.c"
-name = "Script_Begin"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: retail call passes 3 arguments to a function that takes 2, the rest left in registers"
-
-[[kept]]
-file = "src/engine/actor/task/actor_owner_run.c"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/engine/actor/task/actor_shatter.c"
-name = "Actor_ShatterBuildShards"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: retail call passes 3 arguments to a function that takes 2, the rest left in registers"
-
-[[kept]]
-file = "src/engine/actor/task/actor_turn_random.c"
-name = "Actor_TurnRandom"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: retail call passes 1 arguments to a function that takes 0, the rest left in registers"
-
-[[kept]]
-file = "src/engine/area/map/area_is_step_too_high.c"
-name = "Area_IsStepTooHigh"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: retail call passes 4 arguments to a function that takes 3, the rest left in registers"
-
-[[kept]]
-file = "src/engine/area/map/area_setup_script.c"
-name = "Area_RunSetupRecords"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: retail call passes 2 arguments to a function that takes 1, the rest left in registers"
-
-[[kept]]
-file = "src/engine/emi/loader/emi.c"
-name = "EMI_ArchiveLoad"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/engine/game/00/data.c"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller reads the result as u8, the definition returns s32"
-
-[[kept]]
-file = "src/engine/game/00/game_00.h"
-name = "func_801A1C5C"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller reads the result as u8, the definition returns s32"
-
-[[kept]]
-file = "src/engine/game/00/game_00.h"
-name = "func_801A1ED8"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller reads the result as u8, the definition returns s32"
-
-[[kept]]
-file = "src/engine/party/party/party_sprites.c"
-name = "Party_BattlersBuild"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/engine/slus/actor_owner_run_data_2.c"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: retail call passes 3 arguments to a function that takes 1, the rest left in registers"
-
-[[kept]]
-file = "src/engine/sound/xa/xa.c"
-name = "SND_XAStartStream"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/engine/state/mode/game_scenario_dispatch.c"
-name = "func_801C2018"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/engine/ui/message/ui_message_rows.c"
-name = "UI_MessageDrawPresetCursor"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/engine/worldmap/worldmap.c"
-name = "Actor_ScreenSpriteStart"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: retail call passes 2 arguments to a function that takes 1, the rest left in registers"
-
-[[kept]]
-file = "src/overlays/area/area016/13/area_flock.c"
-name = "func_801F40C4"
-kind = "cast-function-type"
-reason = "plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48"
-
-[[kept]]
-file = "src/overlays/area/area033/13/area_flock.c"
-name = "Area_WorldMapDrawHUD"
-kind = "cast-function-type"
-reason = "plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48"
-
-[[kept]]
-file = "src/overlays/area/area052/13/area052_13.c"
-name = "func_801F4290"
-kind = "cast-function-type"
-reason = "plain Area_HeightSample call (s16 return) adds the sign extension: first differing instruction sll v0,v0,0x8 becomes sll v0,v0,0x10"
-
-[[kept]]
-file = "src/overlays/area/area052/13/area052_13.c"
-name = "func_801F431C"
-kind = "cast-function-type"
-reason = "plain Area_HeightSample call (s16 return) adds the sign extension: first differing instruction sll v0,v0,0x8 becomes sll v0,v0,0x10"
-
-[[kept]]
-file = "src/overlays/area/area074/13/area074_13.h"
-name = "func_801F2D48"
-kind = "cast-function-type"
-reason = "plain SND_SEPlay call (u16 parameter) adds the mask and moves the code after it: first differing instruction bne v1,v0 targets 0x260 instead of 0x258"
-
-[[kept]]
-file = "src/overlays/area/area086/13/area086_13.c"
-name = "func_801F2D28"
-kind = "cast-function-type"
-reason = "plain SYS_ClearFlag call (u8 parameter) narrows the load: first differing instruction lhu a1,52(a1) becomes lbu"
-
-[[kept]]
-file = "src/overlays/area/area099/13/area099_13.c"
-name = "Area_StartTurnScript"
-kind = "cast-function-type"
-reason = "plain SND_SEPlay call (u16 parameter) adds the mask: first differing instruction addiu a0,a0,256 moves out of the jal delay slot"
-
-[[kept]]
-file = "src/overlays/area/area150/13/area150_13.h"
-name = "func_801F2C38"
-kind = "cast-function-type"
-reason = "plain Item_Add call (u8 parameters) adds the mask: first differing instruction andi v0,v0,0xffff moves"
-
-[[kept]]
-file = "src/overlays/area/area172/13/area172_13.c"
-name = "Area_TeepoFightFallStep"
-kind = "cast-function-type"
-reason = "plain Area_HeightRead call (s16 return) adds the sign extension: first differing instruction sll v0,v0,0x10 reads a1 instead of v0"
-
-[[kept]]
-file = "src/overlays/area/area193/13/area193_13.h"
-name = "Area_RefillWaterJugs"
-kind = "cast-function-type"
-reason = "plain Item_Add call (u8 parameters) adds the mask: first differing instruction andi v0,v0,0xffff moves"
-
-[[kept]]
-file = "src/overlays/area/shared/Area_DrawHUDBanner.inc.c"
-name = "Area_DrawHUDBanner"
-kind = "cast-function-type"
-reason = "plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48"
-
-[[kept]]
-file = "src/overlays/area/shared/Area_DrawHUDValue.inc.c"
-name = "Area_DrawHUDValue"
-kind = "cast-function-type"
-reason = "plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_15.h"
-name = "Battle_ApplyFormationStats"
-kind = "cast-function-type"
-reason = "Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_15.h"
-name = "Battle_CastCharge"
-kind = "cast-function-type"
-reason = "Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_15.h"
-name = "Battle_CastFlyingKick"
-kind = "cast-function-type"
-reason = "Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_escape.c"
-name = "Battle_StartEscapeScroll"
-kind = "cast-function-type"
-reason = "Area_HeightSample returns s16 but the caller reads the whole register; a plain call adds the sign extension (image 15 moves)"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_gene_menu.c"
-name = "Battle_GeneEditConfirmPrompt"
-kind = "cast-function-type"
-reason = "UI_CursorDraw takes u16 x, y; retail passes the unmasked s32 cursor expression; a plain call adds andi 0xffff (Battle_GeneEditConfirmPrompt, first difference at +0x80)"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_menu_draw.c"
-name = "Battle_DrawAPPanel"
-kind = "cast-function-type"
-reason = "retail passes a fourth word to UI_CursorDraw (three parameters) and unmasked coordinates; a plain call drops the word and adds the masks"
-
-[[kept]]
-file = "src/overlays/bmagic/magic086/03/barrier.c"
-name = "BMagic_BarrierFade"
-kind = "uninitialized"
-reason = "Area_CellAddPrim receives x and y the retail code never sets (leftover registers); setting them adds instructions and the frame shrinks 8 bytes (first difference at the prologue)"
-
-[[kept]]
-file = "src/overlays/bmagic/magic086/03/barrier.c"
-name = "BMagic_BarrierRingUpdate"
-kind = "uninitialized"
-reason = "Area_CellAddPrim receives x and y the retail code never sets (leftover registers); setting them adds instructions and the frame shrinks 8 bytes (first difference at the prologue)"
-
-[[kept]]
-file = "src/overlays/bmagic/magic150/03/eye_beam.c"
-name = "BMagic_EyeBeamDrawRing"
-kind = "cast-function-type"
-reason = "MATH_TriangleWinding returns s16 but the caller tests the whole register; a plain call adds sll (BMagic_EyeBeamDrawRing, first difference at +0x1C4: sll v0,v0,0x10 for bgez v0)"
-
-[[kept]]
-file = "src/overlays/bmagic/magic219/03/magma_breath.c"
-name = "BMagic_MagmaBreathRecordFly"
-kind = "uninitialized"
-reason = "Battle_StepRangeToward reads vec[3], a stack slot the retail code never sets; setting it adds sw zero,36(sp) (first difference at +0x38)"
-
-[[kept]]
-file = "src/overlays/boss/boss028/16/boss028_16.c"
-name = "func_800C1D90"
-kind = "cast-function-type"
-reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)"
-
-[[kept]]
-file = "src/overlays/boss/boss028/16/boss028_16.c"
-name = "func_800C1E80"
-kind = "cast-function-type"
-reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)"
-
-[[kept]]
-file = "src/overlays/boss/boss028/16/boss028_16.c"
-name = "func_800C1F2C"
-kind = "cast-function-type"
-reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)"
-
-[[kept]]
-file = "src/overlays/boss/boss054/16/boss054_16.c"
-name = "func_800C1FA8"
-kind = "cast-function-type"
-reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x48: sll v0,v0,0x10 for addiu v0,v0,384)"
-
-[[kept]]
-file = "src/overlays/menu/shisu/00/shisu_screen.c"
-name = "func_801D2308"
-kind = "cast-function-type"
-reason = "MATH_TriangleWinding returns s16 and the caller tests the whole register (> 0); a plain call adds the sign extension (sll v0,v0,0x10 where retail has blez v0)"
-
-[[kept]]
-file = "src/overlays/menu/shop/00/menu_party_swap.c"
-name = "Menu_PartySwapOpenInit"
-kind = "cast-function-type"
-reason = "the caller copies the whole result of Party_CountOrder (u8); a plain call adds andi t1,v0,0xff where retail has move t1,v0"
-
-[[kept]]
-file = "src/overlays/menu/shop/00/shop.c"
-name = "Shop_PickPricePercent"
-kind = "cast-function-type"
-reason = "Item_VitalHas returns bool and the caller tests the whole register; a plain call adds andi v0,v0,0xff before the beqz"
-
-[[kept]]
-file = "src/overlays/menu/start/08/menu_camp.c"
-name = "Menu_CampChoiceSetupSlide"
-kind = "cast-function-type"
-reason = "func_801E7720 takes s8 tile_type but the caller holds a u8; a plain call loads it with lb where retail has lbu a1,0(s0)"
-
-[[kept]]
-file = "src/overlays/menu/start/08/menu_camp.c"
-name = "Menu_CampChoiceSlideIn"
-kind = "cast-function-type"
-reason = "func_801E7720 takes s8 tile_type but the caller holds a u8; a plain call loads it with lb where retail has lbu a1,0(s0)"
-
-[[kept]]
-file = "src/overlays/menu/start/08/new_game_characters.c"
-kind = "cast-function-type"
-reason = "the ability-handler table holds members that take s32 parameters and members that take u8; the table type has u8 and the members cannot change without moving their bytes"
-
-[[kept]]
-file = "src/overlays/plchar/plp034/00/plchar_linked_actor.c"
-name = "func_801CFC7C"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/plp034/00/plchar_run_personal_action.c"
-name = "func_801CF3C0"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/plp349/00/plchar_linked_actor.c"
-name = "func_801CEF54"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/plp349/00/plchar_run_personal_action.c"
-name = "func_801CE698"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c"
-name = "func_801CF184"
-kind = "cast-function-type"
-reason = "the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were"
-
-[[kept]]
-file = "src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c"
-name = "func_801CF1A4"
-kind = "cast-function-type"
-reason = "the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were"
-
-[[kept]]
-file = "src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c"
-name = "func_801CF3C0"
-kind = "cast-function-type"
-reason = "the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were"
-
-[[kept]]
-file = "src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c"
-name = "func_801CF7A0"
-kind = "cast-function-type"
-reason = "the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were"
-
-[[kept]]
-file = "src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c"
-name = "func_801CF99C"
-kind = "cast-function-type"
-reason = "the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were"
-
-[[kept]]
-file = "src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c"
-name = "func_801CFEAC"
-kind = "cast-function-type"
-reason = "the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were"
-
-[[kept]]
-file = "src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c"
-name = "func_801D02A0"
-kind = "cast-function-type"
-reason = "the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were"
-
-[[kept]]
-file = "src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c"
-name = "func_801D04C8"
-kind = "cast-function-type"
-reason = "the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were"
-
-[[kept]]
-file = "src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c"
-name = "func_801D06C4"
-kind = "cast-function-type"
-reason = "the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were"
-
-[[kept]]
-file = "src/overlays/plchar/shared/PlChar_LinkSlotRequests.inc.c"
-name = "PlChar_ClaimLinkSlot"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/shared/PlChar_ClaimSpawnedSlotStep.h"
-name = "PlChar_ClaimSpawnedSlotStep"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/shared/PlChar_ReleaseSpawnedActor.inc.c"
-name = "PlChar_ReleaseSpawnedActor"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/shared/PlChar_RunGarrFieldTask.inc.c"
-name = "PlChar_RunGarrFieldTask"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/shared/PlChar_RunPersonalAction.inc.c"
-name = "PlChar_RunPersonalAction"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 (a plain call adds andi 0xffff, SND_SEQueueSelection shows it); Game_FindRockAhead is called with no arguments"
-
-[[kept]]
-file = "src/overlays/plchar/shared/PlChar_StartFacingInteract.inc.c"
-name = "PlChar_StartFacingInteract"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/shared/PlChar_StartSpawnedActorTurn.inc.c"
-name = "PlChar_StartSpawnedActorTurn"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/shared/PlChar_WalkStep.inc.c"
-name = "PlChar_WalkStep"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/scenario/scena04/00/scene_frame.c"
-name = "func_801F7B00"
-kind = "uninitialized"
-reason = "left by the engine and scenario pass: reads a value the retail code never sets"
-
-[[kept]]
-file = "src/overlays/scenario/scena08/00/scene_frame.c"
-name = "Scene_ModeEnterArea"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: retail call passes 3 arguments to a function that takes 2, the rest left in registers"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.c"
-name = "Scene_PickUpItem"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.h"
-name = "Scene_FirstPartCount"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.h"
-name = "Scene_PartsBoardDrawCounts"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.h"
-name = "Scene_PartsBoardSelect"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.h"
-name = "Scene_PartsWindowsShow"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/overlays/scenario/scena17/00/scena17_00.c"
-name = "Scene_EnterSaveMenu"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
 file = "include/psx/mem.h"
 name = "Area_AngelTowerGarrFightStartPaletteAnimation"
 kind = "argument-type"
@@ -558,6 +100,29 @@ kind = "argument-type"
 reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
 
 [[kept]]
+file = "src/engine/actor/script/actor_script.c"
+name = "Script_Begin"
+kind = "cast-function-type"
+reason = "left by the engine and scenario pass: retail call passes 3 arguments to a function that takes 2, the rest left in registers"
+
+[[kept]]
+file = "src/engine/actor/task/actor_owner_run.c"
+kind = "cast-function-type"
+reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
+
+[[kept]]
+file = "src/engine/actor/task/actor_shatter.c"
+name = "Actor_ShatterBuildShards"
+kind = "cast-function-type"
+reason = "left by the engine and scenario pass: retail call passes 3 arguments to a function that takes 2, the rest left in registers"
+
+[[kept]]
+file = "src/engine/actor/task/actor_turn_random.c"
+name = "Actor_TurnRandom"
+kind = "cast-function-type"
+reason = "left by the engine and scenario pass: retail call passes 1 arguments to a function that takes 0, the rest left in registers"
+
+[[kept]]
 file = "src/engine/actor/task/actor_turn_step.c"
 name = "Actor_LeaderExamineRecord"
 kind = "argument-type"
@@ -570,10 +135,45 @@ kind = "argument-type"
 reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
 
 [[kept]]
+file = "src/engine/area/map/area_is_step_too_high.c"
+name = "Area_IsStepTooHigh"
+kind = "cast-function-type"
+reason = "left by the engine and scenario pass: retail call passes 4 arguments to a function that takes 3, the rest left in registers"
+
+[[kept]]
 file = "src/engine/area/map/area_party_update.c"
 name = "func_8015A7E8"
 kind = "argument-type"
 reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
+
+[[kept]]
+file = "src/engine/area/map/area_setup_script.c"
+name = "Area_RunSetupRecords"
+kind = "cast-function-type"
+reason = "left by the engine and scenario pass: retail call passes 2 arguments to a function that takes 1, the rest left in registers"
+
+[[kept]]
+file = "src/engine/emi/loader/emi.c"
+name = "EMI_ArchiveLoad"
+kind = "cast-function-type"
+reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
+
+[[kept]]
+file = "src/engine/game/00/data.c"
+kind = "cast-function-type"
+reason = "left by the engine and scenario pass: caller reads the result as u8, the definition returns s32"
+
+[[kept]]
+file = "src/engine/game/00/game_00.h"
+name = "func_801A1C5C"
+kind = "cast-function-type"
+reason = "left by the engine and scenario pass: caller reads the result as u8, the definition returns s32"
+
+[[kept]]
+file = "src/engine/game/00/game_00.h"
+name = "func_801A1ED8"
+kind = "cast-function-type"
+reason = "left by the engine and scenario pass: caller reads the result as u8, the definition returns s32"
 
 [[kept]]
 file = "src/engine/party/party/party_script_walk.c"
@@ -582,112 +182,123 @@ kind = "argument-type"
 reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
 
 [[kept]]
-file = "src/overlays/area/area042/13/area042_13.c"
-name = "func_801F37A8"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
+file = "src/engine/party/party/party_sprites.c"
+name = "Party_BattlersBuild"
+kind = "cast-function-type"
+reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
 
 [[kept]]
-file = "src/overlays/area/area067/14/area067_14.c"
-name = "Area_RippleOpen"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
+file = "src/engine/slus/actor_owner_run_data_2.c"
+kind = "cast-function-type"
+reason = "left by the engine and scenario pass: retail call passes 3 arguments to a function that takes 1, the rest left in registers"
 
 [[kept]]
-file = "src/overlays/area/area098/13/area098_13.c"
-name = "Area_DeisMoteRise"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
+file = "src/engine/sound/xa/xa.c"
+name = "SND_XAStartStream"
+kind = "cast-function-type"
+reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
 
 [[kept]]
-file = "src/overlays/area/area103/13/area103_13.c"
-name = "Area_ZubloRingFade"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+file = "src/engine/state/mode/game_scenario_dispatch.c"
+name = "func_801C2018"
+kind = "cast-function-type"
+reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
 
 [[kept]]
-file = "src/overlays/area/area112/13/area112_13.c"
-name = "Area_RelayChangeArea"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+file = "src/engine/ui/message/ui_message_rows.c"
+name = "UI_MessageDrawPresetCursor"
+kind = "cast-function-type"
+reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
 
 [[kept]]
-file = "src/overlays/area/area132/13/area132_13.c"
-name = "Area_ZubloRingFade"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+file = "src/engine/worldmap/worldmap.c"
+name = "Actor_ScreenSpriteStart"
+kind = "cast-function-type"
+reason = "left by the engine and scenario pass: retail call passes 2 arguments to a function that takes 1, the rest left in registers"
 
 [[kept]]
-file = "src/overlays/area/area135/14/area135_14.c"
-name = "Area_ShowPlatformActivated"
-kind = "argument-type"
-reason = "kept: the verbatim SDK prototype takes char* for the format and buffer; the game's text is u8 and const; no declaration of ours to change"
+file = "src/overlays/area/area016/13/area_flock.c"
+name = "func_801F40C4"
+kind = "cast-function-type"
+reason = "plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48"
 
 [[kept]]
-file = "src/overlays/area/area135/14/area135_14.c"
-name = "func_801F529C"
-kind = "argument-type"
-reason = "kept: the verbatim SDK prototype takes char* for the format and buffer; the game's text is u8 and const; no declaration of ours to change"
+file = "src/overlays/area/area033/13/area_flock.c"
+name = "Area_WorldMapDrawHUD"
+kind = "cast-function-type"
+reason = "plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48"
+
+[[kept]]
+file = "src/overlays/area/area052/13/area052_13.c"
+name = "func_801F4290"
+kind = "cast-function-type"
+reason = "plain Area_HeightSample call (s16 return) adds the sign extension: first differing instruction sll v0,v0,0x8 becomes sll v0,v0,0x10"
+
+[[kept]]
+file = "src/overlays/area/area052/13/area052_13.c"
+name = "func_801F431C"
+kind = "cast-function-type"
+reason = "plain Area_HeightSample call (s16 return) adds the sign extension: first differing instruction sll v0,v0,0x8 becomes sll v0,v0,0x10"
+
+[[kept]]
+file = "src/overlays/area/area074/13/area074_13.h"
+name = "func_801F2D48"
+kind = "cast-function-type"
+reason = "plain SND_SEPlay call (u16 parameter) adds the mask and moves the code after it: first differing instruction bne v1,v0 targets 0x260 instead of 0x258"
+
+[[kept]]
+file = "src/overlays/area/area086/13/area086_13.c"
+name = "func_801F2D28"
+kind = "cast-function-type"
+reason = "plain SYS_ClearFlag call (u8 parameter) narrows the load: first differing instruction lhu a1,52(a1) becomes lbu"
+
+[[kept]]
+file = "src/overlays/area/area099/13/area099_13.c"
+name = "Area_StartTurnScript"
+kind = "cast-function-type"
+reason = "plain SND_SEPlay call (u16 parameter) adds the mask: first differing instruction addiu a0,a0,256 moves out of the jal delay slot"
 
 [[kept]]
 file = "src/overlays/area/area140/13/area140_13.c"
 name = "func_801F35B0"
 kind = "implicit-declaration"
-reason = "kept: a prototype of Area_CellAllocPrimSlot (returns u16) adds a return mask; the image bytes differ (first differing instruction not measured)"
+reason = "plain Area_CellAllocPrimSlot prototype (u16 return) moves the mask onto v0: first differing instruction andi v1,v0,0xffff becomes andi v0,v0,0xffff"
 
 [[kept]]
-file = "src/overlays/area/area145/14/area145_14.c"
-name = "Area_BeamBarrierStart"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
+file = "src/overlays/area/area150/13/area150_13.h"
+name = "func_801F2C38"
+kind = "cast-function-type"
+reason = "plain Item_Add call (u8 parameters) adds the mask: first differing instruction andi v0,v0,0xffff moves"
 
 [[kept]]
 file = "src/overlays/area/area170/13/area170_13.c"
 name = "Area_HeShellsSetMap"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+kind = "cast-function-type"
+reason = "plain Area_CellSetCode call (u8 code parameter) adds andi a2,v1,0xff and grows the function 8 bytes: first differing instruction move s2,zero becomes move s3,zero"
 
 [[kept]]
-file = "src/overlays/area/area174/13/Actor_RunScriptRowStep.h"
-name = "Area_MyriaRoomTurnRightStep"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+file = "src/overlays/area/area172/13/area172_13.c"
+name = "Area_TeepoFightFallStep"
+kind = "cast-function-type"
+reason = "plain Area_HeightRead call (s16 return) adds the sign extension: first differing instruction sll v0,v0,0x10 reads a1 instead of v0"
 
 [[kept]]
-file = "src/overlays/area/area189/13/area189_13.c"
-name = "Area_DesertMapLeaderStart"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+file = "src/overlays/area/area193/13/area193_13.h"
+name = "Area_RefillWaterJugs"
+kind = "cast-function-type"
+reason = "plain Item_Add call (u8 parameters) adds the mask: first differing instruction andi v0,v0,0xffff moves"
 
 [[kept]]
-file = "src/overlays/area/area189/13/area189_13.c"
-name = "Area_DesertMapStepArrive"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+file = "src/overlays/area/shared/Area_DrawHUDBanner.inc.c"
+name = "Area_DrawHUDBanner"
+kind = "cast-function-type"
+reason = "plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48"
 
 [[kept]]
-file = "src/overlays/area/shared/Area_DrawRadialLight.inc.c"
-name = "Area_DrawRadialLight"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/area/shared/Area_FloorTiles.inc.c"
-name = "Area_FloorTilesDraw"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/area/shared/Area_WalkByPad.inc.c"
-name = "Area_SteelBeachWalkLeaderByPad"
-kind = "implicit-declaration"
-reason = "kept: the callee is named by its address (func_801B0DFC, func_801BDF08) while its definition carries another name; not a prototype job"
-
-[[kept]]
-file = "src/overlays/area/shared/Area_WalkByPad.inc.c"
-name = "Area_TidalCavesWalkLeaderByPad"
-kind = "implicit-declaration"
-reason = "kept: the callee is named by its address (func_801B0DFC, func_801BDF08) while its definition carries another name; not a prototype job"
+file = "src/overlays/area/shared/Area_DrawHUDValue.inc.c"
+name = "Area_DrawHUDValue"
+kind = "cast-function-type"
+reason = "plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48"
 
 [[kept]]
 file = "src/overlays/battle/batl_end/00/battle_victory.c"
@@ -708,6 +319,24 @@ kind = "argument-type"
 reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
 
 [[kept]]
+file = "src/overlays/battle/battle/15/battle_15.h"
+name = "Battle_ApplyFormationStats"
+kind = "cast-function-type"
+reason = "Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_15.h"
+name = "Battle_CastCharge"
+kind = "cast-function-type"
+reason = "Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_15.h"
+name = "Battle_CastFlyingKick"
+kind = "cast-function-type"
+reason = "Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)"
+
+[[kept]]
 file = "src/overlays/battle/battle/15/battle_damage_rules.c"
 name = "Battle_PickAbility"
 kind = "argument-type"
@@ -720,352 +349,45 @@ kind = "argument-type"
 reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
 
 [[kept]]
+file = "src/overlays/battle/battle/15/battle_escape.c"
+name = "Battle_StartEscapeScroll"
+kind = "cast-function-type"
+reason = "Area_HeightSample returns s16 but the caller reads the whole register; a plain call adds the sign extension (image 15 moves)"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_gene_menu.c"
+name = "Battle_GeneEditConfirmPrompt"
+kind = "cast-function-type"
+reason = "UI_CursorDraw takes u16 x, y; retail passes the unmasked s32 cursor expression; a plain call adds andi 0xffff (Battle_GeneEditConfirmPrompt, first difference at +0x80)"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_menu_draw.c"
+name = "Battle_DrawAPPanel"
+kind = "cast-function-type"
+reason = "retail passes a fourth word to UI_CursorDraw (three parameters) and unmasked coordinates; a plain call drops the word and adds the masks"
+
+[[kept]]
 file = "src/overlays/battle/battle/15/battle_menu_draw.c"
 name = "func_800B2C90"
 kind = "argument-type"
 reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
 
 [[kept]]
-file = "src/overlays/bmagic/bmagic.h"
-name = "BMagic_FrostWait"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/bmagic.h"
-name = "BMagic_IceblastEnd"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic001/00/nue_stomp.c"
-name = "BMagic_NueStompChildBegin"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic006/03/mind_sword.c"
-name = "BMagic_MindSwordBladeFly"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic008/00/magic008_00.h"
-name = "BMagic_SkillStrikeTwoBlowsHit"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic009/03/chlorine.c"
-name = "BMagic_ChlorineCloudStart"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic012/00/blitz.c"
-name = "BMagic_BlitzBoltDrift"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic012/00/blitz.c"
-name = "BMagic_BlitzBoltSeek"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic015/00/flying_kick.c"
-name = "BMagic_ChargeImageRise"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic015/00/flying_kick.c"
-name = "BMagic_ChargeLeadStrike"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic015/00/flying_kick.c"
-name = "BMagic_FlyingKickImageStrike"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic017/03/astral_warp.c"
-name = "BMagic_AstralWarpImageReturn"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic020/03/disembowel.c"
-name = "BMagic_DisembowelLeadApproach"
-kind = "argument-type"
-reason = "kept: BattleRange is a view of a task record; callers pass PartyMember and enemy cells; one record type needs a union"
-
-[[kept]]
-file = "src/overlays/bmagic/magic020/03/disembowel.c"
-name = "BMagic_DisembowelLeadApproach"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic020/03/disembowel.c"
-name = "BMagic_DisembowelShadowApproach"
-kind = "argument-type"
-reason = "kept: BattleRange is a view of a task record; callers pass PartyMember and enemy cells; one record type needs a union"
-
-[[kept]]
-file = "src/overlays/bmagic/magic044/03/evil_eye.c"
-name = "func_801EF138"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic045/00/bone_dart.c"
-name = "BMagic_BoneDartShaftFly"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic054/03/howling.c"
-name = "BMagic_HowlingStart"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic056/03/sacrifice.c"
-name = "BMagic_SacrificeCloneCast"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic058/03/sanctuary.c"
-name = "BMagic_SanctuaryMessage"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/bmagic/magic059/03/tornado.c"
-name = "func_801EF118"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic060/00/bmagic_dispatch_effect_mode.c"
-name = "BMagic_IdentifyFadeDown"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic064/03/weretiger.c"
-name = "BMagic_WeretigerFadeIn"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic065/00/pilfer.c"
-name = "BMagic_PilferReport"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/bmagic/magic067/03/chill.c"
-name = "BMagic_ChillRayStart"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic078/03/leech_power.c"
-name = "BMagic_LeechPowerOrbMerge"
-kind = "argument-type"
-reason = "kept: BattleRange is a view of a task record; callers pass PartyMember and enemy cells; one record type needs a union"
-
-[[kept]]
-file = "src/overlays/bmagic/magic078/03/leech_power.c"
-name = "func_801F014C"
-kind = "argument-type"
-reason = "kept: BattleRange is a view of a task record; callers pass PartyMember and enemy cells; one record type needs a union"
-
-[[kept]]
-file = "src/overlays/bmagic/magic078/03/leech_power.c"
-name = "func_801F014C"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic083/03/shield.c"
-name = "BMagic_ShieldBattlerRestore"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+file = "src/overlays/bmagic/magic086/03/barrier.c"
+kind = "uninitialized"
+reason = "BMagic_BarrierRingDraw (inlined into BMagic_BarrierRingUpdate) passes x and y set in the matching else arm across RotTransPers4; initializing them grows BMagic_BarrierRingDraw from 0x658 to 0x660 (first difference at +0x4: sw s8,104(sp) for sw ra,108(sp))"
 
 [[kept]]
 file = "src/overlays/bmagic/magic086/03/barrier.c"
-name = "BMagic_BarrierFade"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+name = "BMagic_BarrierRingUpdate"
+kind = "uninitialized"
+reason = "BMagic_BarrierRingDraw (inlined into BMagic_BarrierRingUpdate) passes x and y set in the matching else arm across RotTransPers4; initializing them grows BMagic_BarrierRingDraw from 0x658 to 0x660 (first difference at +0x4: sw s8,104(sp) for sw ra,108(sp))"
 
 [[kept]]
-file = "src/overlays/bmagic/magic088/03/molasses.c"
-name = "BMagic_MolassesLighten"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic094/03/frost.c"
-name = "BMagic_FrostRingGrow"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic096/03/blizzard.c"
-name = "BMagic_BlizzardStart"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic097/03/jolt.c"
-name = "BMagic_JoltBoltUpdate"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic098/03/lightning.c"
-name = "BMagic_LightningBoltRise"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic098/03/lightning.c"
-name = "BMagic_LightningBoltUpdate"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic100/03/cyclone.c"
-name = "BMagic_CycloneFunnelApproach"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic100/03/cyclone.c"
-name = "BMagic_CycloneFunnelOrbit"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic110/03/ragnarok.c"
-name = "BMagic_RagnarokBurst"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic114/03/bmagic_fire.c"
-name = "BMagic_FireWhipTrailStart"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic116/03/utmost_attack.c"
-name = "BMagic_UtmostAttackStream"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic125/03/divine_breath.c"
-name = "BMagic_DivineBreathMoteUpdate"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic126/03/shadow_breath.c"
-name = "BMagic_ShadowBreathOrbSeek"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic129/03/holocaust.c"
-name = "BMagic_HolocaustSparkUpdate"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic131/03/kaiser_breath.c"
-name = "BMagic_KaiserBreathDragonBreathe"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic143/03/thunder_clap.c"
-name = "BMagic_ThunderClapBoltFade"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic143/03/thunder_clap.c"
-name = "BMagic_ThunderClapBoltUpdate"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic151/03/accession.c"
-name = "BMagic_AccessionSoloShow"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic169/03/benediction.c"
-name = "BMagic_BenedictionStart"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic172/03/magic_ball.c"
-name = "BMagic_MagicBallCoreFly"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic173/03/intimidate.c"
-name = "BMagic_IntimidateStreakFly"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic216/00/steal.c"
-name = "BMagic_SetTextItemName"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/bmagic/magic222/03/bmagic_combustion.c"
-name = "BMagic_CombustionWavePlace"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/magic223/03/tempest.c"
-name = "BMagic_TempestEnd"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/shared/Effect_PoisonFade.inc.c"
-name = "Effect_FadePoisonedBattlerPalette"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/bmagic/shared/Effect_QueueEntry.inc.c"
-name = "Effect_QueueEntry"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/boss/boss002/16/boss002_16.c"
-name = "Boss_ChooseBattleEnding"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+file = "src/overlays/bmagic/magic150/03/eye_beam.c"
+name = "BMagic_EyeBeamDrawRing"
+kind = "cast-function-type"
+reason = "MATH_TriangleWinding returns s16 but the caller tests the whole register; a plain call adds sll (BMagic_EyeBeamDrawRing, first difference at +0x1C4: sll v0,v0,0x10 for bgez v0)"
 
 [[kept]]
 file = "src/overlays/boss/boss002/16/boss002_16.c"
@@ -1074,64 +396,22 @@ kind = "implicit-declaration"
 reason = "kept: a prototype of Actor_Run (s8/u8 parameters) narrows the arguments; the image grows and no longer links"
 
 [[kept]]
-file = "src/overlays/boss/boss014/16/boss014_16.c"
-name = "Boss_EndBattle"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/boss/boss015/16/boss015_16.c"
-name = "Boss_EndBattle"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/boss/boss018/16/boss018_16.c"
-name = "Boss_ChooseBattleEnding"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/boss/boss021/16/contest_emitai.c"
-name = "Boss_EndBattle"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/boss/boss024/16/boss024_16.c"
-name = "Boss_EndBattle"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/boss/boss025/13/beyd_training_fights.c"
-name = "Boss_BeydApplyHit"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+file = "src/overlays/boss/boss028/16/boss028_16.c"
+name = "func_800C1D90"
+kind = "cast-function-type"
+reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)"
 
 [[kept]]
 file = "src/overlays/boss/boss028/16/boss028_16.c"
-name = "Boss_EndBattle"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+name = "func_800C1E80"
+kind = "cast-function-type"
+reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)"
 
 [[kept]]
-file = "src/overlays/boss/boss029/16/boss029_16.c"
-name = "Boss_EndBattle"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/boss/boss033/16/boss033_16.c"
-name = "Boss_ChooseBattleEnding"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/boss/boss033/16/boss033_16.c"
-name = "func_800C1AF8"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+file = "src/overlays/boss/boss028/16/boss028_16.c"
+name = "func_800C1F2C"
+kind = "cast-function-type"
+reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)"
 
 [[kept]]
 file = "src/overlays/boss/boss033/16/boss033_16.c"
@@ -1140,58 +420,10 @@ kind = "implicit-declaration"
 reason = "kept: a prototype of Actor_Run (s8/u8 parameters) narrows the arguments; the image grows and no longer links"
 
 [[kept]]
-file = "src/overlays/boss/boss033/16/boss033_16.c"
-name = "func_800C20CC"
-kind = "argument-type"
-reason = "kept: BattleRange is a view of a task record; callers pass PartyMember and enemy cells; one record type needs a union"
-
-[[kept]]
-file = "src/overlays/boss/boss033/16/boss033_16.c"
-name = "func_800C20CC"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/boss/boss034/16/boss034_16.c"
-name = "func_800C199C"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/boss/boss036/16/boss036_16.c"
-name = "func_800C1AE8"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/boss/boss051/16/boss051_16.c"
-name = "func_800C198C"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/boss/boss055/16/boss055_16.c"
-name = "Boss_InitEnemyScript"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/boss/boss055/16/boss055_16.c"
-name = "func_800C27E8"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/boss/shared/Boss_EndBattleSet2.inc.c"
-name = "Boss_EndBattle"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/boss/shared/Boss_RaiseEffectPlaying.inc.c"
-name = "Boss_RaiseEffectPlaying"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+file = "src/overlays/boss/boss054/16/boss054_16.c"
+name = "func_800C1FA8"
+kind = "cast-function-type"
+reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x48: sll v0,v0,0x10 for addiu v0,v0,384)"
 
 [[kept]]
 file = "src/overlays/commu/commu01/07/fairy_scene.c"
@@ -1224,10 +456,40 @@ kind = "argument-type"
 reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
 
 [[kept]]
+file = "src/overlays/menu/shisu/00/shisu_screen.c"
+name = "func_801D2308"
+kind = "cast-function-type"
+reason = "MATH_TriangleWinding returns s16 and the caller tests the whole register (> 0); a plain call adds the sign extension (sll v0,v0,0x10 where retail has blez v0)"
+
+[[kept]]
 file = "src/overlays/menu/shop/00/menu_inn_rest.c"
 name = "Shop_CampRestRestoreArea"
 kind = "argument-type"
 reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
+
+[[kept]]
+file = "src/overlays/menu/shop/00/menu_party_swap.c"
+name = "Menu_PartySwapOpenInit"
+kind = "cast-function-type"
+reason = "the caller copies the whole result of Party_CountOrder (u8); a plain call adds andi t1,v0,0xff where retail has move t1,v0"
+
+[[kept]]
+file = "src/overlays/menu/shop/00/shop.c"
+name = "Shop_PickPricePercent"
+kind = "cast-function-type"
+reason = "Item_VitalHas returns bool and the caller tests the whole register; a plain call adds andi v0,v0,0xff before the beqz"
+
+[[kept]]
+file = "src/overlays/menu/start/08/menu_camp.c"
+name = "Menu_CampChoiceSetupSlide"
+kind = "cast-function-type"
+reason = "func_801E7720 takes s8 tile_type but the caller holds a u8; a plain call loads it with lb where retail has lbu a1,0(s0)"
+
+[[kept]]
+file = "src/overlays/menu/start/08/menu_camp.c"
+name = "Menu_CampChoiceSlideIn"
+kind = "cast-function-type"
+reason = "func_801E7720 takes s8 tile_type but the caller holds a u8; a plain call loads it with lb where retail has lbu a1,0(s0)"
 
 [[kept]]
 file = "src/overlays/menu/start/08/menu_name_entry_screen.c"
@@ -1242,199 +504,102 @@ kind = "argument-type"
 reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
 
 [[kept]]
-file = "src/overlays/plchar/plp012/00/plchar_run_step_script_garr.c"
-name = "PlChar_RunGarrFieldTask"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+file = "src/overlays/menu/start/08/new_game_characters.c"
+kind = "cast-function-type"
+reason = "the ability-handler table holds members that take s32 parameters and members that take u8; the table type has u8 and the members cannot change without moving their bytes"
 
 [[kept]]
-file = "src/overlays/plchar/plp025/00/plchar_garr_field_task.c"
-name = "PlChar_RunGarrFieldTask"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/plchar/plp026/00/plchar_garr_field_task.c"
-name = "PlChar_RunGarrFieldTask"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+file = "src/overlays/plchar/plp034/00/plchar_linked_actor.c"
+name = "func_801CFC7C"
+kind = "cast-function-type"
+reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
 
 [[kept]]
 file = "src/overlays/plchar/plp034/00/plchar_run_personal_action.c"
 name = "func_801CF3C0"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+kind = "cast-function-type"
+reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
 
 [[kept]]
-file = "src/overlays/plchar/plp247/00/plchar_garr_field_task.c"
-name = "PlChar_RunGarrFieldTask"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/plchar/plp257/00/plchar_garr_field_task.c"
-name = "PlChar_RunGarrFieldTask"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/plchar/plp267/00/plchar_garr_field_task.c"
-name = "PlChar_RunGarrFieldTask"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/plchar/plp278/00/plchar_garr_field_task.c"
-name = "PlChar_RunGarrFieldTask"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/plchar/plp27a/00/plchar_garr_field_task.c"
-name = "PlChar_RunGarrFieldTask"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+file = "src/overlays/plchar/plp349/00/plchar_linked_actor.c"
+name = "func_801CEF54"
+kind = "cast-function-type"
+reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
 
 [[kept]]
 file = "src/overlays/plchar/plp349/00/plchar_run_personal_action.c"
 name = "func_801CE698"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+kind = "cast-function-type"
+reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
 
 [[kept]]
-file = "src/overlays/scenario/sce15ef1/00/shards_and_ring.c"
-name = "Scene_Scenario15OrbDrawTrail"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
+file = "src/overlays/plchar/shared/PlChar_ClaimSpawnedSlotStep.h"
+name = "PlChar_ClaimSpawnedSlotStep"
+kind = "cast-function-type"
+reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
 
 [[kept]]
-file = "src/overlays/scenario/sce15ef2/00/sce15ef2_00.c"
-name = "Scene_Scenario15RedGradientFadeIn"
-kind = "implicit-declaration"
-reason = "kept: a prototype of Scene_DrawRedGradient (s8 parameter) narrows the argument; the image grows and no longer links"
+file = "src/overlays/plchar/shared/PlChar_LinkSlotRequests.inc.c"
+name = "PlChar_ClaimLinkSlot"
+kind = "cast-function-type"
+reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
 
 [[kept]]
-file = "src/overlays/scenario/sce15ef3/00/sce15ef3_00.c"
-name = "Scene_Scenario15RedGradientFadeIn"
-kind = "implicit-declaration"
-reason = "kept: a prototype of Scene_DrawRedGradient (s8 parameter) narrows the argument; the image grows and no longer links"
+file = "src/overlays/plchar/shared/PlChar_ReleaseSpawnedActor.inc.c"
+name = "PlChar_ReleaseSpawnedActor"
+kind = "cast-function-type"
+reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
 
 [[kept]]
-file = "src/overlays/scenario/scena01/00/scene_frame.c"
-name = "func_801F8050"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
+file = "src/overlays/plchar/shared/PlChar_RunGarrFieldTask.inc.c"
+name = "PlChar_RunGarrFieldTask"
+kind = "cast-function-type"
+reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
 
 [[kept]]
-file = "src/overlays/scenario/scena04/00/scene_frame.c"
-name = "Scene_ParticlesDrawAll"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
+file = "src/overlays/plchar/shared/PlChar_RunPersonalAction.inc.c"
+name = "PlChar_RunPersonalAction"
+kind = "cast-function-type"
+reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEPlay from 0xA7C to 0xA80 and drops andi a0,a0,0xffff in SND_SEQueueSelection)"
 
 [[kept]]
-file = "src/overlays/scenario/scena04/00/scene_frame.c"
-name = "Scene_PathSpawnParticles"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
+file = "src/overlays/plchar/shared/PlChar_StartFacingInteract.inc.c"
+name = "PlChar_StartFacingInteract"
+kind = "cast-function-type"
+reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
 
 [[kept]]
-file = "src/overlays/scenario/scena04/00/scene_frame.c"
-name = "func_801F6F2C"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
+file = "src/overlays/plchar/shared/PlChar_StartSpawnedActorTurn.inc.c"
+name = "PlChar_StartSpawnedActorTurn"
+kind = "cast-function-type"
+reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
 
 [[kept]]
-file = "src/overlays/scenario/scena07/00/battle_30.c"
-name = "Scene_Battle30Part2Run"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+file = "src/overlays/plchar/shared/PlChar_WalkStep.inc.c"
+name = "PlChar_WalkStep"
+kind = "cast-function-type"
+reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
 
 [[kept]]
-file = "src/overlays/scenario/scena07/00/fairy_village_dolphin.c"
-name = "Scene_FairyVillageDolphinRun"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena07/00/scena07_00.h"
-name = "Scene_TurnBurst"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena07/00/scenario_triggers.c"
-name = "Scene_Mode6Run"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena07/00/scene_frame.c"
-name = "Scene_Mode2Run"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena07/00/scene_frame.c"
+file = "src/overlays/scenario/scena08/00/scene_frame.c"
 name = "Scene_ModeEnterArea"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena07/00/scene_frame.c"
-name = "func_801F90F4"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/scenario/scena09/00/scene_frame.c"
-name = "func_801F75BC"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
+kind = "cast-function-type"
+reason = "retail bug passes 3 arguments (g_SceneFlags, g_SceneFlags, 20) to 2-parameter SYS_SetFlag, shifting 20 into a2; a plain call drops the extra register setup"
 
 [[kept]]
 file = "src/overlays/scenario/scena10/00/scena10_00.c"
-name = "Scene_Mode1Run"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+name = "Scene_FirstPartCount"
+kind = "cast-function-type"
+reason = "plain Item_Count call (u8 parameters) moves the mask after the add: first differing instruction andi a1,s0,0xff becomes addiu a1,s0,78"
 
 [[kept]]
 file = "src/overlays/scenario/scena10/00/scena10_00.c"
-name = "Scene_Mode7Run"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+name = "Scene_PickUpItem"
+kind = "cast-function-type"
+reason = "plain SYS_SetFlag call (u8 bit parameter) adds andi a1,a1,0xff after addiu a1,a1,32 in the jal delay slot"
 
 [[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.c"
-name = "Scene_ModeEnterArea"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.c"
-name = "func_801F7C34"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.c"
-name = "func_801FCD80"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena14/00/scene_frame.c"
-name = "Scene_ModeEnterArea"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "func_801F8358"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/scenario/scenario.h"
-name = "Scene_Scenario15RedGradientFadeOut"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
+file = "src/overlays/scenario/scena17/00/scena17_00.c"
+name = "Scene_EnterSaveMenu"
+kind = "cast-function-type"
+reason = "plain SYS_ClearFlag call (u8 bit parameter) adds andi a1,s0,0xff in place of move a1,s0 in the jal delay slot"

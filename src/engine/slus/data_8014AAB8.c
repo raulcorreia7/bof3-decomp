@@ -1,4 +1,4 @@
-#include "slus.h"
+#include "engine/slus/slus.h"
 
 const u32 D_8014AAB8[4] = {
     0x00200000u,

@@ -1,6 +1,5 @@
 /* The zenny reward and the personal action requests: rock kick and push. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_801B5E58 */
 MATCH void Game_RewardZenny(s32 zenny) {
@@ -42,7 +41,7 @@ MATCH bool Game_RequestRockKick(s32 walk_speed) {
         return false;
     if ((walk_speed & BYTE_MASK) != FIELD_SPEED_RUN)
         return false;
-    result = Game_FindRockAhead(walk_speed, type);
+    result = Game_FindRockAhead();
     if (result == -1)
         return false;
     g_Game.current->u.field.mode.unsigned_value = GAME_PANEL_MODE_PERSONAL_ACTION;

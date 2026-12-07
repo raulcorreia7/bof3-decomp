@@ -42,6 +42,8 @@ s8 func_801A7AD8(u8* entry, u8 count, u16 x, u16 y);
     (actor)->unk_77      = (step);            \
     (actor)->unk_7E      = 0
 
+void Scene_DrawRedGradient(s32 red);
+
 /* The red-gradient fade step of the sce15ef images. */
 #define SCENE_RED_GRADIENT_FADE(timer, peak, shift)              \
     (timer) = SELF(Actor)->timer;                                \
@@ -51,7 +53,7 @@ s8 func_801A7AD8(u8* entry, u8 count, u16 x, u16 y);
         Scene_DrawRedGradient(((timer) << (shift)) & BYTE_MASK); \
     }                                                            \
     if (--SELF(Actor)->timer == 0) {                             \
-        func_80196070();                                         \
+        Actor_Clear();                                           \
     }
 
 #define SCRATCH_COLUMN_COUNT  0x80

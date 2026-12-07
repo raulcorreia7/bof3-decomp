@@ -85,7 +85,7 @@ MATCH static void Scene_FadeLaserBox(void) {
     work              = SELF(Actor);
     work->args[1]     = work->args[1] + 0x4000;
     work->pos.x.fixed = work->pos.x.fixed + TO_COORD(1);
-    Scene_BoxFillVertices(&work->vel.x);
+    Scene_BoxFillVertices((SceneBox*)&work->vel.x);
     level = SELF(Actor)->timer;
     Scene_BoxDrawLines(0x10, (level == 8) ? 0xFF : level << 5);
     actor        = SELF(Actor);
@@ -290,7 +290,7 @@ MATCH static void Scene_PathSpawnParticles(void) {
                 particle->velocity.vx      = (work->points[i].vx - work->focus.vx) >> 4;
                 particle->velocity.vy      = (work->points[i].vy - work->focus.vy) >> 4;
                 particle->velocity.vz      = (work->points[i].vz - work->focus.vz) >> 4;
-                VectorNormal(&particle->velocity.vx, &particle->velocity.vx);
+                VectorNormal(&particle->velocity, &particle->velocity);
                 particle->unk_24 = 0x80;
                 particle->unk_20 = 0x1000;
                 particle->life   = 0x80;
@@ -326,15 +326,13 @@ MATCH void Scene_InitRocketSmoke(void) {
 
 /* func_801F7B00 */
 MATCH static void Scene_EmitRocketSmoke(void) {
-    /* FAKE: unused frame, 16 bytes; `particle` and `shade` also stay uninitialized when the frame count skips the spawn, as in retail. */
+    /* FAKE: unused frame, 16 bytes. */
     FAKE_STACK_PADS(u8, 16);
     SceneParticle* particle;
-    s32            shade;
     s32            height;
 
     if ((g_FrameCount & 0x7) == 0) {
         particle = Scene_ParticleFindFree();
-        shade    = 0x80;
         if (particle != NULL) {
             particle->pos.vx      = D_80146954;
             particle->pos.vy      = g_Actors[1].pos.y.fixed;
@@ -342,13 +340,13 @@ MATCH static void Scene_EmitRocketSmoke(void) {
             particle->velocity.vx = 0;
             particle->velocity.vy = 0;
             particle->velocity.vz = 0;
-            particle->unk_24      = shade;
+            particle->unk_24      = 0x80;
             particle->unk_20      = 0x800;
-            particle->life        = shade;
+            particle->life        = 0x80;
             particle->pos.vz      = height >> 8;
         }
     }
-    Scene_ParticlesDrawAll(shade, particle);
+    Scene_ParticlesDrawAll();
     if (g_ScriptVarsReq.byte == 3) {
         Scene_AdvanceActorMode();
     }
@@ -449,7 +447,7 @@ MATCH static void Scene_ParticlesDrawAll() {
             if (particle->pos.vz < height) {
                 particle->pos.vz      = height;
                 particle->velocity.vz = 0;
-                VectorNormal(&particle->velocity.vx, &particle->velocity.vx);
+                VectorNormal(&particle->velocity, &particle->velocity);
             }
             particle->unk_24--;
             particle->unk_20 += 4;

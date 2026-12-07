@@ -1,5 +1,4 @@
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* Reports whether the character may use the ability in this context: 0 is locked. */
 /* func_801AF5B0 */

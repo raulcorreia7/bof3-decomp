@@ -1,4 +1,4 @@
-#include "game_00.h"
+#include "engine/game/00/game_00.h"
 
 MATCH s32 func_801C7518(s32 pos_x, s32 pos_y, s32 reach) {
     s32 off;

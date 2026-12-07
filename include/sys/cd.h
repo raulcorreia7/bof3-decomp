@@ -52,9 +52,10 @@ typedef struct EMIStream {
     /* 0x14 */ volatile u32 ring_base;
     /* 0x18 */ volatile u32 requested_slot;
     /* 0x1C */ u32          step;
-    /* 0x20 */ s32          upload_bytes_left; /* g_EmiUploadBytesLeft */
-    /* 0x24 */ volatile u32 upload_cursor;     /* D_80146478 */
-    /* 0x28 */ u8           pad_28[0x08];
+    /* 0x20 */ u8           pad_20[0x04];
+    /* 0x24 */ s32          upload_bytes_left; /* g_EmiUploadBytesLeft */
+    /* 0x28 */ volatile u32 upload_cursor;     /* D_80146478 */
+    /* 0x2C */ u8           pad_2C[0x04];
     /* 0x30 */ volatile u8  read_status;
     /* 0x31 */ volatile u8  next_slot;
     /* 0x32 */ u8           upload_bank;
@@ -69,7 +70,7 @@ typedef struct EMIStream {
     /* 0x3B */ s8           unk_3B;   /* D_8014648B: bit flags and the pre-start state */
     /* 0x3C */ s32          cd_sync_status;
     /* 0x40 */ u16          idle_frames;
-    /* 0x42 */ u16          seek_retries; /* g_EmiSeekRetries */
+    /* 0x42 */ u16          seek_retries;
     /* 0x44 */ u8           state;
     /* 0x45 */ u8           pad_45[0x03];
     /* 0x48 */ u8           sync_result[8]; /* g_EmiSyncResult */
@@ -83,8 +84,8 @@ ASSERT_OFFSET(EMIStream, entry_type, 0x10);
 ASSERT_OFFSET(EMIStream, ring_base, 0x14);
 ASSERT_OFFSET(EMIStream, requested_slot, 0x18);
 ASSERT_OFFSET(EMIStream, step, 0x1C);
-ASSERT_OFFSET(EMIStream, upload_bytes_left, 0x20);
-ASSERT_OFFSET(EMIStream, upload_cursor, 0x24);
+ASSERT_OFFSET(EMIStream, upload_bytes_left, 0x24);
+ASSERT_OFFSET(EMIStream, upload_cursor, 0x28);
 ASSERT_OFFSET(EMIStream, read_status, 0x30);
 ASSERT_OFFSET(EMIStream, next_slot, 0x31);
 ASSERT_OFFSET(EMIStream, upload_bank, 0x32);

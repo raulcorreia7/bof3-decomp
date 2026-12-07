@@ -1,5 +1,4 @@
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* func_80165280 */
 MATCH bool Char_HPRestore(s32 character_index, s32 amount, s32 use_battle_copy) {

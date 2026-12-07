@@ -68,10 +68,10 @@ MATCH static void Area_UpdateMode_801F2E88(void) {
 /* Area_BeamBarrierStart */
 /* func_801F2ECC */
 MATCH void Area_BeamBarrierStart(void) {
-    u8* work;
+    Actor* work;
 
-    work = SELF(u8);
-    func_801F332C(work + 0xC, work + 0x18);
+    work = SELF(Actor);
+    func_801F332C(&work->vel.x, work->args);
     SELF(Actor)->header.mode += 1;
 }
 

@@ -866,7 +866,7 @@ MATCH s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
     hx0 = TO_COORD((u32)x0);
     hy0 = TO_COORD((u32)y0);
     /* The retail pack preserves each old fraction until the high-half mask clears it. */
-#ifndef MATCHING
+#if !TARGET_PSX
     COORD_FRAC(to_x) = 0;
     COORD_FRAC(to_y) = 0;
 #endif
@@ -916,7 +916,7 @@ MATCH s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
         case 0x10:
             if ((code1 & 0xFF) == 0x11) {
                 if (g_Self == (void*)&D_8014626C)
-                    bit = g_Game.unk_3E7 & 1;
+                    bit = g_Game.height_zone_flags & 1;
                 else
                     bit = g_GameState->status.field.flags.unsigned_value & 1;
                 if (bit != 0)

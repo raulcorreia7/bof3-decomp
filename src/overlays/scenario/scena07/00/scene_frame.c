@@ -261,7 +261,7 @@ MATCH static void Scene_BurstColumnLift(void) {
     g_SceneBurstRecord->pos.vz += 0x1000000;
     Scene_DrawBurstColumn(g_SceneBurstRecord);
     if (g_SceneBurstRecord->pos.vz > 0xFFFFFFF) {
-        func_80196070();
+        Actor_Clear();
     }
 }
 
@@ -619,16 +619,16 @@ MATCH static void Scene_InitBurstRings(Scena07BurstBuffer* buffer) {
     s32    light;
 
     Camera_SetMatrix(&camera);
-    buffer->unk_514 = 0;
-    buffer->unk_518 = 0x1000;
-    buffer->unk_51C = 0x1000;
-    VectorNormal(&buffer->unk_514, &buffer->unk_514);
+    buffer->light_dir.vx = 0;
+    buffer->light_dir.vy = 0x1000;
+    buffer->light_dir.vz = 0x1000;
+    VectorNormal(&buffer->light_dir, &buffer->light_dir);
     phase = 0;
     for (i = 0; i < 32; i++) {
         dir[0] = FIXED_MUL(rsin(buffer->angle), rcos(phase));
         dir[1] = FIXED_MUL(rsin(buffer->angle), rsin(phase));
         dir[2] = rcos(buffer->angle);
-        light  = buffer->unk_514 * dir[0] + buffer->unk_518 * dir[1] + buffer->unk_51C * dir[2];
+        light  = buffer->light_dir.vx * dir[0] + buffer->light_dir.vy * dir[1] + buffer->light_dir.vz * dir[2];
         if (light <= 0) {
             buffer->shade[0][i] = 0x70;
         } else {
@@ -676,7 +676,7 @@ MATCH void Scene_DrawBurstRings(Scena07BurstBuffer* buffer) {
         dir[0] = FIXED_MUL(rsin(buffer->angle), rcos(phase));
         dir[1] = FIXED_MUL(rsin(buffer->angle), rsin(phase));
         dir[2] = rcos(buffer->angle);
-        light  = buffer->unk_514 * dir[0] + buffer->unk_518 * dir[1] + buffer->unk_51C * dir[2];
+        light  = buffer->light_dir.vx * dir[0] + buffer->light_dir.vy * dir[1] + buffer->light_dir.vz * dir[2];
         if (light <= 0) {
             buffer->shade[0][row] = 7;
         } else {
@@ -1087,8 +1087,8 @@ MATCH void Scene_ModeEnterArea(void) {
     u8* bgm;
 
     if (g_GameAreaId == AREA_ID_CAMP_BEFORE_ANGEL_TOWER && !SYS_TestFlag(g_SceneFlags, 7)) {
-        func_801C1DF0(1);
-        func_801BE1B0(2);
+        Scene_RunScenario(1);
+        Scene_SetupParty(2);
         COORD_INT(g_PartyPos.z) = 0xD80;
         Area_ScrollAdvance(0xD80);
     }
@@ -1098,7 +1098,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_AreaScrollTargetX = 0x5B8000;
             g_AreaScrollTargetY = 0x98000;
             Area_InitMapRenderer();
-            func_801BE1B0(0);
+            Scene_SetupParty(0);
             bgm = &g_SaveData.snd_bgm_id;
             SND_StartDecrescendo(g_BGMTracks[*bgm].sep_slot, g_BGMTracks[*bgm].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
             *bgm = 1;
@@ -1111,20 +1111,20 @@ MATCH void Scene_ModeEnterArea(void) {
         if (!SYS_TestFlag(g_SceneFlags, 8)) {
             Game_SetScriptActive();
             g_ScriptVars[0] = 0;
-            func_801BE1B0(0);
+            Scene_SetupParty(0);
             g_ScenarioState.step     = 6;
             g_ScenarioState.sub_step = 0;
         }
         if (!SYS_TestFlag(g_SceneFlags, 9)) {
-            func_801A4BC0(0x25, 0x3D, 0x51);
-            func_801A4BC0(0x26, 0x3D, 0x51);
+            Area_CellSetCode(0x25, 0x3D, 0x51);
+            Area_CellSetCode(0x26, 0x3D, 0x51);
         } else {
             EMI_ArchiveLoad(0x254);
             while (!EMI_IsReady()) {
                 SYS_ThreadWait(1);
             }
-            func_801A4BC0(0x25, 0x3D, 0x50);
-            func_801A4BC0(0x26, 0x3D, 0x50);
+            Area_CellSetCode(0x25, 0x3D, 0x50);
+            Area_CellSetCode(0x26, 0x3D, 0x50);
         }
     }
     if (g_GameAreaId == AREA_ID_TIDAL_CAVES_OUTSIDE) {
@@ -1134,8 +1134,8 @@ MATCH void Scene_ModeEnterArea(void) {
         if (!SYS_TestFlag(g_SceneFlags, 0)) {
             Game_SetScriptActive();
             g_ScriptVars[0] = 0;
-            func_801C1DF0(0);
-            func_801BE1B0(0);
+            Scene_RunScenario(0);
+            Scene_SetupParty(0);
             g_AreaDrawFlags          = 0;
             g_ScenarioState.step     = 1;
             g_ScenarioState.sub_step = 0;
@@ -1144,7 +1144,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_AreaScrollTargetX = 0x2D8000;
             g_AreaScrollTargetY = 0x5D0000;
             Area_InitMapRenderer();
-            func_801BE1B0(2);
+            Scene_SetupParty(2);
             g_ScenarioState.step     = 3;
             g_ScenarioState.sub_step = 0;
             D_80146258 |= 8;
@@ -1237,8 +1237,8 @@ MATCH static void Scene_RunDolphinBattle(void) {
         case 5:
             if (--g_ScenarioState.timer == 0) {
                 g_ScenarioState.flags_01 |= 1;
-                func_801C1DF0(0);
-                func_8019FA28(AREA_ID_FAIRY_VILLAGE_DOLPHIN, 0x240000, 0x1E0000, AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Scene_RunScenario(0);
+                Game_RequestAreaChange(AREA_ID_FAIRY_VILLAGE_DOLPHIN, 0x240000, 0x1E0000, AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GameArea.entry_mode    = GAME_NONE;
                 g_GameArea.request_type  = GAME_NONE;
                 g_ScenarioState.sub_step = 6;
@@ -1395,7 +1395,7 @@ MATCH static void Scene_RunDolphinBattle(void) {
             break;
         case 26:
             if (g_ScriptVars[0] == 0x46) {
-                func_801C7A54(0x1D);
+                Game_BattleStartScripted(0x1D);
                 SYS_SetFlag(g_SceneFlags, 1);
                 g_ScenarioState.sub_step = 0x1B;
             }

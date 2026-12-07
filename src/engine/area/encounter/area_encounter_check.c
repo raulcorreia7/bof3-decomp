@@ -1,6 +1,5 @@
 /* The encounter zone lookup and the roll that decides a battle. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 static u8 Area_TestCellCodeAheadWide(u8 wanted_code);
 
