@@ -300,7 +300,7 @@ MATCH static void Area_TargetWaitPose8(void) {
     g_Self = s;
 }
 
-MATCH void func_801F36DC(void) {
+MATCH static void func_801F36DC(void) {
     Area_FieldActivateActor();
 }
 
@@ -400,7 +400,7 @@ MATCH static void Area_TimerTick(void) {
     }
 }
 
-MATCH void func_801F3BB4(void) {
+MATCH static void func_801F3BB4(void) {
     u8* p;
     u8  flag;
 

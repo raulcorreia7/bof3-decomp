@@ -31,8 +31,6 @@ extern Callback    g_AreaModeHandlers[10];
 
 /* func_801F3654 */
 void Area_DoNothing(void);
-void func_801F36DC(void);
-void func_801F3BB4(void);
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 
 /* Select the work mode from the area flag bytes: mode 9 when bit 7 is set,
