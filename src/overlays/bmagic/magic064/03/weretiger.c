@@ -770,3 +770,5 @@ static const StepHandlers3 s_BMagicWeretigerCopyStepHandlers = {{BMagic_Weretige
 static const StepHandlers5 D_801EEC5C = {{BMagic_WeretigerBurstStart, BMagic_WeretigerBurstSpawn, BMagic_WeretigerBurstGrow, BMagic_WeretigerBurstWaitOwner, BMagic_WeretigerBurstEnd}};
 
 static const StepHandlers3 s_BMagicWeretigerImageStepHandlers = {{BMagic_WeretigerImagePlay, BMagic_WeretigerImageNext, BMagic_WeretigerImageEnd}};
+
+s8 D_801F138C[4][2] = {{0, -24}, {0, -24}, {4, -20}, {-4, -20}};

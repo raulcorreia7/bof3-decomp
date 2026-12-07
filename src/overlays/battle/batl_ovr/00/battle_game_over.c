@@ -254,3 +254,5 @@ MATCH void func_801EF47C(s32 x) {
 }
 
 Callback g_BattleGameOverStepHandlers[5] = {Battle_StartGameOver, Battle_PlaceGameOverParty, func_801EEEB8, Battle_RunDefeatFade, Battle_UpdateGameOver};
+
+s32 g_BattleGameOverPartyPositions[3][3][2] = {{{160, 132}, {0, 0}, {0, 0}}, {{128, 152}, {192, 112}, {0, 0}}, {{160, 122}, {112, 156}, {208, 148}}};

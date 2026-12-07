@@ -16,5 +16,4 @@ segments:
     subsegments:
       - [0x4, c, inferno]
       - [0x1C9C, .data, inferno]
-      - [0x1CD4, bin, D_801F08D4]
   - [0x2BD4]

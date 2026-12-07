@@ -364,3 +364,5 @@ static const StepHandlers4 s_BMagicSnapStepHandlers = {{BMagic_SnapStart, Effect
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_SnapWaveUpdate};
 
 static Callback s_BMagicSnapWaveStepHandlers[5] = {BMagic_SnapWaveStart, Effect_CountUpWorkByteAndStep, BMagic_SnapWaveBurst, BMagic_SnapWaveSwing, func_801EF484};
+
+u8 D_801F03D4[8] = {16, 8, 0, 24, 248, 253, 30, 128};

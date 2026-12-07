@@ -1,6 +1,8 @@
 /* boss012: one source file; the bytes show no boundary inside this image. */
 #include "boss012_16.h"
 
+OverlayHeader g_EmiOverlayHeader = {0x123};
+
 static void Boss_BalioSunderDeathStart(s32 mode);
 static void Boss_EnemyScriptMode(s32 mode);
 static void Boss_BalioSunderDeathDrawStrip(s32 mode);

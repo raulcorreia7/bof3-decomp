@@ -17,5 +17,4 @@ segments:
       - [0x1C, c, ragnarok]
       - [0x186C, bin, g_BMagicEffectModeHandlers]
       - [0x1878, .data, ragnarok]
-      - [0x18A4, bin, ragnarok_data]
   - [0x18D4]

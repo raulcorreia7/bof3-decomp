@@ -19,7 +19,6 @@ segments:
       - [0x190C, bin, D_801F050C]
       - [0x1920, bin, D_801F0520]
       - [0x1930, .data, silence]
-      - [0x1948, bin, D_801F0548]
       - [0x194C, bin, D_801F054C]
       - [0x1950, bin, D_801F0550]
       - [0x1954, bin, D_801F0554]

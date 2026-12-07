@@ -18,5 +18,4 @@ segments:
       - [0x1D84, bin, intimidate_data]
       - [0x1D88, bin, g_BMagicEffectModeHandlers]
       - [0x1D90, .data, intimidate]
-      - [0x1DB0, bin, BMagic_Trail]
   - [0x1EB0]
