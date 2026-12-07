@@ -701,7 +701,7 @@ MATCH static void Scene_RunMineDiscovery(void) {
 }
 
 /* func_801F8358 */
-MATCH static void Scene_DispatchActor(void* record) {
+MATCH static void Scene_DispatchIntroActor(void* record) {
     u8 callback_index;
 
     callback_index = ((Actor*)record)->callback_index;
@@ -746,11 +746,11 @@ MATCH static void Scene_ModeIdle_801F8530(void) {
 }
 
 /* 16 handlers at 0x801F8538. Scene_RunFrame and Scene_ModeRun select from
- * entries 5 and 8; Scene_DispatchActor calls entries 13-15 as (record, state). */
+ * entries 5 and 8; Scene_DispatchIntroActor calls entries 13-15 as (record, state). */
 /* D_801F8538 */
 static ScenarioCallbacks s_SceneCallbacks = {{
     Scene_RunFrame,
-    (Callback)Scene_DispatchActor,
+    (Callback)Scene_DispatchIntroActor,
     (Callback)Scene_TestStepNone,
     (Callback)Scene_TestArriveNone,
     0,

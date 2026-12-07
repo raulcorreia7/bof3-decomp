@@ -15,7 +15,7 @@ Scene_ExitTitleIntro = { addr = 0x801F7188, type = "func", source = "Step 1 hand
 Scene_RunMineIntro = { addr = 0x801F7230, type = "func", source = "Step 2 handler: runs the Dauna Mine opening intro sequence and credit text overlays." }
 Scene_RunTitleIntro = { addr = 0x801F7790, type = "func", source = "Step 3 handler: runs the scrolling title intro sequence with fading captions." }
 Scene_RunMineDiscovery = { addr = 0x801F7CC4, type = "func", source = "Step 4 handler: runs the Dauna Mine worker discovery cutscene before exiting the intro." }
-Scene_DispatchActor = { addr = 0x801F8358, type = "func", source = "Dispatches a scena16 actor callback from s_SceneCallbacks." }
+Scene_DispatchIntroActor = { addr = 0x801F8358, type = "func", source = "Dispatches a scena16 actor callback from s_SceneCallbacks." }
 Scene_CheckNever = { addr = 0x801F8398, type = "func", source = "Returns 0; a placeholder verdict in the scene tables." }
 Scene_TestStepNone = { addr = 0x801F83A0, type = "func", source = "No-op step trigger hook for scena16; always returns 0." }
 Scene_TestArriveNone = { addr = 0x801F83A8, type = "func", source = "No-op arrive trigger hook for scena16; always returns 0." }
