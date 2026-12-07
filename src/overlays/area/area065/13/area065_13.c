@@ -149,11 +149,7 @@ MATCH static void func_801F3124(void) {
 static void Area_RunStep(void);    /* extern */
 static void Area_RunSubStep(void); /* extern */
 
-/* func_801F34D8 */
-MATCH static void Area_UpdateHUD(void) {
-    Area_RunStep();
-    Area_RunSubStep();
-}
+#include "overlays/area/shared/Area_UpdateHUDSubStep.inc.c"
 
 /* func_801F3500 */
 MATCH void Area_RunStep(void) {

@@ -243,11 +243,7 @@ MATCH static void Area_UpdateMode_801F3F80(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_ActorNextStep.inc.c"
 
-/* func_801F4004 */
-MATCH void Area_UpdateHUD(void) {
-    Area_RunStep();
-    Area_UpdateSubStepByWork0();
-}
+#include "overlays/area/shared/Area_UpdateHUD.inc.c"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F402C */

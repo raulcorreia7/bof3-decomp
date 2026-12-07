@@ -31,11 +31,7 @@ MATCH static void func_801F3104(void) {
 
 #include "overlays/area/shared/Area_ActorNextStep.inc.c"
 
-/* func_801F34B8 */
-MATCH static void Area_UpdateHUD(void) {
-    Area_RunStep();
-    Area_UpdateSubStepByWork0();
-}
+#include "overlays/area/shared/Area_UpdateHUD.inc.c"
 
 /* func_801F34E0 */
 #include "overlays/area/shared/Area_RunStep.inc.c"
