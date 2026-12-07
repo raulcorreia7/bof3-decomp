@@ -223,16 +223,24 @@ typedef enum AreaLoadFlags {
     AREA_LOAD_FLAG_SHOP            = 1 << 6, /* a travelling shop opens with the area */
 } AreaLoadFlags;
 
+/* An actor definition row: the setup bytes the scratchpad reads, then the actor's script. */
+typedef struct AreaDefRow {
+    u8  setup[4];
+    u8* script;
+} AreaDefRow;
+
+ASSERT_SIZE(AreaDefRow, 8);
+
 /* The area program record g_AreaLoads[area] points to, in the tail of the area's EMI image; every
  * pointer is an absolute address into that tail (docs/area-program.md). */
 typedef struct AreaLoad {
     /* 0x00 */ void*     setup_stream;  /* records run by Area_RunSetupStream when the area loads */
     /* 0x04 */ u8**      setup_lists;   /* setup chains, indexed by the message id & 0xFFF */
-    /* 0x08 */ u8*       def_rows;      /* 8-byte actor definition rows */
+    /* 0x08 */ void*     def_rows;      /* AreaDefRow[], 8 bytes each */
     /* 0x0C */ u8*       route_points;  /* 6-byte route points: x, y, z as u16 */
-    /* 0x10 */ u8*       scripts;       /* actor script pointers, by ScriptState.script_index */
+    /* 0x10 */ void*     scripts;       /* u8*[]: actor script pointers, by ScriptState.script_index */
     /* 0x14 */ u8**      scripts_14;    /* actor script pointers; no reader, the 0x18 list is a slice of it */
-    /* 0x18 */ u32*      actor_indices; /* by SET_RECORD_INDEX operand and by party slot */
+    /* 0x18 */ void*     actor_indices; /* u32[] by SET_RECORD_INDEX operand and by party slot; a slice of scripts_14 */
     /* 0x1C */ u8**      camera_scripts;
     /* 0x20 */ u8*       exits;       /* 12-byte exit records, last_exit + 1 of them */
     /* 0x24 */ u8*       exit_lists;  /* 10-byte conditional exit rows, 10 areas */
