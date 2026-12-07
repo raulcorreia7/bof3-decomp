@@ -1154,7 +1154,7 @@ MATCH static void func_801FA6BC(u8 point) {
     g_AreaScrollTargetX = LOH(D_801FE608[row]) << 8;
     g_AreaScrollTargetY = LOH(D_801FE608[row + 2]) << 8;
     Area_InitMapRenderer();
-    g_Game.unk_3CE[2] = 0;
+    g_Game.gather.active = 0;
     Scene_SetupParty(0);
     x = LOH(D_801FE608[row + 4]) << 8;
     y = LOH(D_801FE608[row + 6]) << 8;

@@ -14,16 +14,21 @@ typedef struct InterruptHooks {
 
 ASSERT_SIZE(InterruptHooks, 0x0C);
 
-/* The dispatch table behind D_80185690. */
+/* The libetc interrupt dispatch table behind D_80185690 (0x80185670). */
 typedef struct IntrDispatch {
-    u32 unk_00;
-    s32 (*unk_04)();
-    s32 (*unk_08)();
-    s32 (*unk_0C)();
-    s32 (*unk_10)();
-    s32 (*unk_14)();
+    u32 reserved_00;
+    s32 (*dma_callback)();       /* 0x04: DMACallback */
+    s32 (*interrupt_callback)(); /* 0x08: InterruptCallback */
+    s32 (*reset_callback)();     /* 0x0C: ResetCallback */
+    s32 (*stop_callback)();      /* 0x10: StopCallback */
+    s32 (*vsync_callback)();     /* 0x14: VSyncCallback */
 } IntrDispatch;
 
+ASSERT_OFFSET(IntrDispatch, dma_callback, 0x04);
+ASSERT_OFFSET(IntrDispatch, interrupt_callback, 0x08);
+ASSERT_OFFSET(IntrDispatch, reset_callback, 0x0C);
+ASSERT_OFFSET(IntrDispatch, stop_callback, 0x10);
+ASSERT_OFFSET(IntrDispatch, vsync_callback, 0x14);
 ASSERT_SIZE(IntrDispatch, 0x18);
 
 #endif

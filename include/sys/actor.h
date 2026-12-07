@@ -301,6 +301,60 @@ ASSERT_OFFSET(Actor, ext, 0x8C);
 ASSERT_OFFSET(Actor, fish_row, 0x92);
 ASSERT_SIZE(Actor, ACTOR_SIZE);
 
+/* The scroll script's 0x80-byte actor record at 0x80143F48 (ends flush before g_SpawnedActors at 0x80143FC8):
+ * the shared 0x74-byte Actor prefix plus an embedded ScriptState at +0x74, without Actor's 0x80..0x97 walk tail. */
+typedef struct ScrollActor {
+    TaskHeader      header;         /* 0x00 */
+    u8              vars[4];        /* 0x03 */
+    u8              option_flags;   /* 0x07 */
+    u8              direction;      /* 0x08 */
+    u8              timer;          /* 0x09 */
+    u8              counter;        /* 0x0A */
+    ActorRole       param;          /* 0x0B */
+    Vec3S32         vel;            /* 0x0C */
+    s32             args[2];        /* 0x18 */
+    s32             gravity;        /* 0x20 */
+    u8              active_flags;   /* 0x24 */
+    u8              sheet_page;     /* 0x25 */
+    u8              sheet_row;      /* 0x26 */
+    u8              clut_select;    /* 0x27 */
+    u8              palette_8bit;   /* 0x28 */
+    u8              draw_layer;     /* 0x29 */
+    u8              mirror;         /* 0x2A */
+    u8              rotation;       /* 0x2B */
+    u16             script_section; /* 0x2C */
+    u16             screen_x;       /* 0x2E */
+    s16             screen_y;       /* 0x30 */
+    s16             sort_key;       /* 0x32 */
+    WorldPos        pos;            /* 0x34 - aliases g_PartyPos at 0x80143F7C */
+    SpriteScale     scale;          /* 0x40 */
+    u8              scale_flag;     /* 0x48 */
+    u8              unk_49;         /* 0x49 */
+    u8              unk_4A;         /* 0x4A */
+    u8              script_record;  /* 0x4B */
+    s32             unk_4C;         /* 0x4C */
+    u8*             script;         /* 0x50 */
+    ActorRange      range_54;       /* 0x54 */
+    u16             script_pc;      /* 0x58 */
+    u16             frame_cells;    /* 0x5A */
+    ActorTint       tint;           /* 0x5C */
+    s32             unk_60;         /* 0x60 */
+    Angle3          angle;          /* 0x64 */
+    ActorVoiceFlags voice_flags;    /* 0x70 */
+    ScriptState     script_state;   /* 0x74 */
+} ScrollActor;
+
+ASSERT_OFFSET(ScrollActor, direction, 0x08);
+ASSERT_OFFSET(ScrollActor, vel, 0x0C);
+ASSERT_OFFSET(ScrollActor, pos, 0x34);
+ASSERT_OFFSET(ScrollActor, tint, 0x5C);
+ASSERT_OFFSET(ScrollActor, voice_flags, 0x70);
+ASSERT_OFFSET(ScrollActor, script_state, 0x74);
+ASSERT_SIZE(ScrollActor, 0x80);
+
+/* D_80143F48: the actor the area scroll script runs on (Actor_ScrollScriptStep). */
+extern ScrollActor g_ScrollActor;
+
 /* A party slot's turn ramp: each frame Actor_TurnRampStep and Area_StepActorWalk add the steps to Actor.angle until the counts run out. */
 typedef struct ActorTurnRamp {
     u8     flags;     /* 0x00 - bit 0 set: func_801A3080 leaves the ramp alone */
@@ -320,9 +374,6 @@ ASSERT_SIZE(ActorTurnRamp, 0x10);
 extern Actor* g_CurrentActor; /* 0x80146884 */
 /* D_80146888 */
 extern Actor  g_Actors[ACTOR_COUNT];
-
-/* D_80143F48: the actor the area scroll script runs on (Actor_ScrollScriptStep). */
-extern Actor g_ScrollActor;
 
 /* The four party rows that follow the actor table; scripts and overlays index them by party slot. */
 #define PARTY_ACTOR_COUNT 4
