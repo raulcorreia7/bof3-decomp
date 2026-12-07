@@ -7,7 +7,7 @@ static u8   Area_DeisDrawRays(void);
 static void Area_DeisDrawRing(WorldPos* pos, s32 orange_radius, s32 black_radius);
 
 /* func_801F2C04 */
-MATCH static s32 Area_DeisDissolveUpdate(void) {
+MATCH static void Area_DeisDissolveUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaDeisDissolveModeHandlers, SELF(Actor)->header.mode);
 }
 

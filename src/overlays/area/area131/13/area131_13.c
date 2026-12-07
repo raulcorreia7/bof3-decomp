@@ -5,7 +5,7 @@
 /* area131's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
-MATCH static s32 Area_DoNothing(void) {
+MATCH static void Area_DoNothing(void) {
 }
 
 /* Shared code, placed here for link order. */

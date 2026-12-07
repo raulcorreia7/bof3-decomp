@@ -27,7 +27,7 @@ static void Area_ActorInitSlot(s32 type);
 static void Area_LighthouseDrawPanel(s16 x, s16 y);
 
 /* func_801F2C04 */
-MATCH static s32 Area_LighthouseTraceUpdate(void) {
+MATCH static void Area_LighthouseTraceUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F6250, SELF(Actor)->header.mode);
 }
 
@@ -64,7 +64,7 @@ MATCH static void Area_LighthouseTraceTune(void) {
     s16 count;
 
     /* FAKE: Area_LighthouseDrawPanel reads two arguments; the shared area prototype gives none. */
-    ((void (*)(s32, s32))Area_LighthouseDrawPanel)(130, 10);
+    Area_LighthouseDrawPanel(130, 10);
     i = 0;
     do {
         SELF(Actor)->screen_x++;
@@ -104,7 +104,7 @@ MATCH static void Area_LighthouseTraceAim(void) {
         SELF(Actor)->tint.steps.delta.r = -0x80;
     }
     /* FAKE: Area_LighthouseDrawPanel reads two arguments; the shared area prototype gives none. */
-    ((void (*)(s32, s32))Area_LighthouseDrawPanel)(130, 10);
+    Area_LighthouseDrawPanel(130, 10);
     i = 0;
     do {
         SELF(Actor)->screen_x++;

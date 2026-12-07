@@ -8,7 +8,7 @@ MATCH static void Area_DoNothing(void) {
 }
 
 /* func_801F2C64 */
-MATCH static s32 Area_DoNothing_801F2C64(void) {
+MATCH static void Area_DoNothing_801F2C64(void) {
 }
 
 u8 g_AreaExits[24] = {19, 19, 53, 0, 0, 62, 0, 16, 0, 2, 1, 0, 61, 17, 53, 0, 128, 19, 0, 20, 0, 3, 5, 0};

@@ -31,7 +31,7 @@ MATCH static void Area_AnswerMasterSubStep3(void) {
 }
 
 /* Area_AnswerMasterSubStep5 */
-MATCH static s32 Area_AnswerMasterSubStep5(void) {
+MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
