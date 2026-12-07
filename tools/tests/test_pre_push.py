@@ -38,9 +38,9 @@ def make_repo(tmp_path: Path, base: str) -> Path:
         ignore=shutil.ignore_patterns("tests", "__pycache__"),
     )
     shutil.copytree(REPO / "bin" / "internal", repo / "bin" / "internal")
-    for path in ("config", "src", "include", "docs", "build/meson"):
+    for path in ("config/names", "src", "include", "docs", "build/meson"):
         (repo / path).mkdir(parents=True)
-    (repo / "config/address_names.txt").write_text("")
+    (repo / "config/names/address_names.txt").write_text("")
     (repo / "config/symbols.toml").write_text("")
     (repo / "docs/subsystems.md").write_text(SUBSYSTEMS)
     (repo / "include/thing.h").write_text(base)

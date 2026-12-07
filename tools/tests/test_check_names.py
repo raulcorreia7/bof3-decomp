@@ -49,8 +49,8 @@ def tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 def test_the_ratchet_passes_on_the_baseline_and_fails_on_a_new_or_a_stale_name(
     tree: Path,
 ) -> None:
-    baseline = tree / "config/address_names.txt"
-    baseline.parent.mkdir()
+    baseline = tree / "config/names/address_names.txt"
+    baseline.parent.mkdir(parents=True)
 
     baseline.write_text("src/a.c\tFoo_801D933C\n")
     assert check_names.main([]) == 0
@@ -175,8 +175,8 @@ def rename_repo(root: Path) -> None:
         subprocess.run(["git", "config", key, value], cwd=root, check=True)
     (root / "src/a").mkdir(parents=True)
     (root / "src/a/A.c").write_text("extern u8 Foo_801D933C;\n")
-    (root / "config").mkdir()
-    (root / "config/address_names.txt").write_text("src/a/A.c\tFoo_801D933C\n")
+    (root / "config/names").mkdir(parents=True)
+    (root / "config/names/address_names.txt").write_text("src/a/A.c\tFoo_801D933C\n")
     subprocess.run(["git", "add", "."], cwd=root, check=True)
     subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
 
@@ -306,8 +306,8 @@ def test_a_new_mismatch_fails_and_a_listed_one_passes(
     assert (
         "Party_Load: the prefix is not a tag of this folder" in capsys.readouterr().err
     )
-    (tmp_path / "config").mkdir()
-    (tmp_path / "config/tag_mismatches.txt").write_text(
+    (tmp_path / "config/names").mkdir(parents=True)
+    (tmp_path / "config/names/tag_mismatches.txt").write_text(
         "src/engine/emi/loader/a.c\tParty_Load\n"
     )
     assert check_names.check_tags() is False
