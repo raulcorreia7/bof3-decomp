@@ -170,11 +170,13 @@
 #define HAND_ASM
 #endif
 
-/* 1 where a HAND_ASM model builds: the draft build and the port. */
-#if defined(NON_MATCHING) || defined(BOF3_PORT)
+/* 1 where a HAND_ASM model builds: the draft build, or a builder that defines HAND_ASM_MODEL=1. */
+#ifndef HAND_ASM_MODEL
+#if defined(NON_MATCHING)
 #define HAND_ASM_MODEL 1
 #else
 #define HAND_ASM_MODEL 0
+#endif
 #endif
 
 /* Record packing: the retail compiler packs the odd-offset rows of a record; a compiler without the GNU attribute gets plain C. */
