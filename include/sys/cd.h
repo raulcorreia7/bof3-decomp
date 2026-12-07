@@ -1,7 +1,6 @@
-#ifndef SYSTEM_CD_H
-#define SYSTEM_CD_H
+#ifndef SYS_CD_H
+#define SYS_CD_H
 
-#include "cd_format.h"
 #include "sys/emi.h"
 #include "types.h"
 

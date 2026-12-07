@@ -1,8 +1,7 @@
-#ifndef SYSTEM_SCHED_H
-#define SYSTEM_SCHED_H
+#ifndef SYS_SCHED_H
+#define SYS_SCHED_H
 
 #include "common/callback.h"
-#include "psx/mem.h"
 #include "types.h"
 
 #define SYS_THREAD_FORCE_SWITCH ((s32)0xff000000u)

@@ -41,12 +41,6 @@ s8         Game_FindPartyMemberAt(s32 pos_x, s32 pos_y, s32 range_mode);
 /* func_8015C088; int with no value returned (see its definition) */
 extern u8* Game_SetScriptActive(void);
 
-#endif
-
-/* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
-#if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_STATE_MODE_H_LOCAL)
-#define OVERLAY_STATE_MODE_H_LOCAL
-
 void Game_UpdateAreaLoad(void);
 void Game_UpdateField(void);
 void Game_MenuUpdate(void);

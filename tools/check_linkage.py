@@ -17,8 +17,7 @@ Rules, each one line per hit:
 7. local-extern, needs-extern, duplicate-proto, no-header-proto, implicit-proto: the per-function
    rule of tools/linkage_audit.py. One prototype in the owning module's header, none inside a .c
    file, `static` only for what no other file or image uses, and no empty-parentheses prototype.
-   A function that must stay as it is has an entry (`name`, `image`, `reason`) in
-   config/kept/linkage.toml; the check prints each reason, and an entry without one fails.
+   No exceptions are allowed.
 
 Usage: tools/check_linkage.py [--count]
 """
@@ -33,7 +32,6 @@ from pathlib import Path
 import check_sources
 from bof3.core.io import repo_layout
 from bof3.source import ctext, decls
-from kept_toml import entries
 
 RULES = (
     "static-vs-header",
@@ -50,7 +48,6 @@ AUDITED = (
     "no-header-proto",
     "implicit-proto",
 )
-KEPT = "config/kept/linkage.toml"
 ADDRESS = re.compile(r"(?:func|D|jtbl|jpt)_[0-9A-F]{8}")
 IDENT = re.compile(r"[A-Za-z_]\w*")
 ROW = re.compile(r"^(\w+)\s*=\s*\{([^\n]*)", re.M)
@@ -310,37 +307,16 @@ def analyze(
     return found
 
 
-def kept_rows(text: str) -> tuple[dict[tuple[str, str], str], list[str]]:
-    """Return (function, image) -> reason, and the entries that name no reason."""
-    rows, bad = entries(text, KEPT, ("name", "image", "reason"))
-    return {(r["name"], r["image"]): r["reason"].strip() for r in rows}, bad
-
-
-def audited(
-    kept_text: str, rows: list[dict[str, str]]
-) -> tuple[dict[str, list[str]], list[str]]:
-    """Return the hits of the per-function rule by name, and the notes that explain the kept rows."""
-    kept, bad = kept_rows(kept_text)
-    found: dict[str, list[str]] = {rule: [] for rule in (*AUDITED, "linkage-kept")}
-    found["linkage-kept"].extend(bad)
-    seen: set[tuple[str, str]] = set()
-    notes = []
+def audited(rows: list[dict[str, str]]) -> dict[str, list[str]]:
+    """Return the hits of the per-function rule by name; no exceptions are allowed."""
+    found: dict[str, list[str]] = {rule: [] for rule in AUDITED}
     for r in rows:
         if r["action"] not in AUDITED:
             continue
-        key = (r["function"], r["image"])
-        if key in kept:
-            seen.add(key)
-            notes.append(
-                f"{r['action']}: {r['function']} ({r['image']}) kept: {kept[key]}"
-            )
-        else:
-            found[r["action"]].append(
-                f"{r['file']}: {r['function']}: {r['action']}, prototypes {r['prototype_location']}"
-            )
-    for function, image in sorted(set(kept) - seen):
-        found["linkage-kept"].append(f"{KEPT}: stale row: {function} ({image})")
-    return found, notes
+        found[r["action"]].append(
+            f"{r['file']}: {r['function']}: {r['action']}, prototypes {r['prototype_location']}"
+        )
+    return found
 
 
 def main() -> int:
@@ -356,14 +332,9 @@ def main() -> int:
     found = analyze(texts, rows, borrowed, images, tree=tree)
     import linkage_audit
 
-    path = root / KEPT
-    extra, notes = audited(
-        path.read_text(encoding="utf-8") if path.is_file() else "",
-        linkage_audit.classify(texts, rows, borrowed, images, tree=tree),
+    found.update(
+        audited(linkage_audit.classify(texts, rows, borrowed, images, tree=tree))
     )
-    found.update(extra)
-    for note in notes:
-        print(f"check-linkage: {note}")
     if "--count" in args:
         for rule in found:
             print(f"{rule}\t{len(found[rule])}")

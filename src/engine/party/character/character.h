@@ -41,12 +41,6 @@ u16  Char_HPLose(s32 amount, s32 character_id);
 /* func_80168248 */
 s32  Char_APSpend(s32 requested, s32 character_id);
 
-#endif
-
-/* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
-#if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_PARTY_CHARACTER_H_LOCAL)
-#define OVERLAY_PARTY_CHARACTER_H_LOCAL
-
 void Char_ApplyMaster(Character* character);
 /* Retail calls this executable makes into its own units and the overlays. */
 void Char_ApplyWeapon(Character* character);

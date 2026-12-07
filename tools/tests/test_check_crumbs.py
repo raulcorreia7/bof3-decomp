@@ -129,6 +129,30 @@ def test_top_statements_read_bodies_and_initialisers() -> None:
     ]
 
 
+def test_aligned_and_packed_declarations_classify_as_data() -> None:
+    found = top_statements(
+        "a.c",
+        "u8 g_Data[8] ALIGNED(4) = {0};\n"
+        "u8 g_Packed[4] PACKED = {0};\n"
+        "struct PackedRow { u8 a; } PACKED;\n"
+        "static struct { u8 a; } PACKED s_Anon = {0};\n",
+    )
+    assert [(s.name, s.kind, s.body, s.extern) for s in found] == [
+        ("g_Data", "data", True, False),
+        ("g_Packed", "data", True, False),
+        ("s_Anon", "data", True, False),
+    ]
+    files = {
+        "src/a.h": "extern u8 g_Data[8];\n",
+        "src/one.c": '#include "a.h"\n/* D_80100100 */\nu8 g_Data[8] ALIGNED(4) = {0};\n',
+    }
+    items, _ = inventory(files, ROWS, UNITS)
+    assert {i.stmt.name: (i.stmt.kind, i.state) for i in items} == {
+        "g_Data": ("data", "ok")
+    }
+    assert judge(items) == []
+
+
 def test_judge_rejects_missing_and_stale_breadcrumbs() -> None:
     for text in (
         "MATCH void Run(void) {\n}\n",

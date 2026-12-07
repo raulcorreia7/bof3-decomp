@@ -35,12 +35,6 @@ u8*         Party_GetAbilities(u32 formation_index, u32 ability_type, u32 mode);
 /* func_80166CEC */
 void        Party_BattlersClearState(s32 character_index);
 
-#endif
-
-/* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
-#if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_PARTY_PARTY_H_LOCAL)
-#define OVERLAY_PARTY_PARTY_H_LOCAL
-
 void Party_BattlersShow(void);
 void Party_BattlersReset(void);
 void Party_BattlersClearActive(void);
