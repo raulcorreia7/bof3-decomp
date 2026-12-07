@@ -199,7 +199,7 @@ MATCH void func_801FD29C(void) {
     g_SaveData.characters[7].base.intelligence  = D_801FE464[5];
 }
 
-MATCH s8 func_801FD34C(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
+MATCH s8 func_801FD34C(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
     return D_801FE46C[SELF(Actor)->vars[1]](entry, dir_x, dir_y, vz_start, vz_delta, landing_script, flags);
 }
 

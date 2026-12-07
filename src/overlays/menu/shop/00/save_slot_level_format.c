@@ -1,3 +1,5 @@
+#include "types.h"
+
 /* clang-format off */
 /* D_801D0E44 */
 char g_SaveSlotLevelFormat[] = "%2d";
@@ -6,9 +8,9 @@ char g_SaveSlotTimeFormat[12] = "%02d %02d";
 /* D_801D0E54 */
 char g_SaveSlotTimeColon[] = "  :";
 /* D_801D0E58 */
-char g_SaveCardPortLabelFirst[4] = "1";
+u8 g_SaveCardPortLabelFirst[4] = "1";
 /* D_801D0E5C */
-char g_SaveCardPortLabelSecond[4] = "2";
+u8 g_SaveCardPortLabelSecond[4] = "2";
 char D_801D0E60[4] = "%d";
 char D_801D0E64[] = "%3d";
 char D_801D0E68[] = "%3d/   ";

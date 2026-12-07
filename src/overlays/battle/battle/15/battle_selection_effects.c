@@ -17,14 +17,14 @@ MATCH void Battle_LoadSelectionEffect(s32 selection_index) {
 }
 
 /* func_800AE260 */
-MATCH void Battle_AllocActionEffect(u16 selection, u32 payload) {
+MATCH void Battle_AllocActionEffect(u16 selection, PartyMember* payload) {
     u8* steps;
     u32 slot;
 
-    g_Battle.action_id                   = selection;
-    steps                                = g_BattleItemSelectionRows[(selection >> 8) & BYTE_MASK];
-    slot                                 = Battle_AllocEffect(BATTLE_EFFECT_MODE_ACTION, steps[selection & BYTE_MASK]) & BYTE_MASK;
-    g_BattleEffects[slot].target.address = payload;
+    g_Battle.action_id                 = selection;
+    steps                              = g_BattleItemSelectionRows[(selection >> 8) & BYTE_MASK];
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_ACTION, steps[selection & BYTE_MASK]) & BYTE_MASK;
+    g_BattleEffects[slot].target.party = payload;
 }
 
 /* Selection record at 0x800B65F8: a u16 id followed by the handler word. */

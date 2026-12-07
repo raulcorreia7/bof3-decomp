@@ -124,7 +124,16 @@ extern BattleScrollDelta g_BattleScrollDeltas[4];
 extern u8                g_BattleActionSelection[232];
 /* D_800B6AB0: the selection indices of an item action, by its category and then its id. */
 extern u8*               g_BattleItemSelectionRows[4];
-extern u8                g_BattleAIActionSlots[36];
+
+/* 2-bit action choices packed four per byte in g_BattleAIActionSlots. */
+typedef enum BattleAIAction {
+    BATTLE_AI_ACTION_ATTACK  = 0,
+    BATTLE_AI_ACTION_DEFEND  = 1,
+    BATTLE_AI_ACTION_ESCAPE  = 2,
+    BATTLE_AI_ACTION_ABILITY = 3,
+} BattleAIAction;
+
+extern u8 g_BattleAIActionSlots[36];
 
 /* One voice line of a g_BattleVoiceLists list: the stream, started as stream + 0x1000, and the id it answers. */
 typedef struct BattleVoiceLine {
@@ -228,7 +237,7 @@ void              func_800AD9CC(void);
 void              func_800ADCC4(void);
 void              Battle_RunActionEffect(void);
 void              Battle_LoadSelectionEffect(s32 selection_index);
-void              Battle_AllocActionEffect(u16 selection, u32 payload);
+void              Battle_AllocActionEffect(u16 selection, PartyMember* payload);
 void              func_800AE2D4(u32 selection);
 void              func_800AE34C(void);
 void              func_800AE4D0(void);

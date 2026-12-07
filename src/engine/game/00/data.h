@@ -104,7 +104,7 @@ typedef struct WorldMapRegion {
 /* g_WorldMapRegions[11] spans 0x134 bytes up to g_ActorScreenSpriteModeHandlers. */
 ASSERT_SIZE(WorldMapRegion, 0x1C);
 
-typedef u8 (*ActorStepCallback)(void* entity, u8 param, s32 phase);
+typedef u8 (*ActorStepCallback)(Actor* entity, u8 param, s32 phase);
 typedef void (*AreaActionCallback)(s32 character_id, s32 index);
 
 /* D_801C7B74 */

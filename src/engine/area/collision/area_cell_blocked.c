@@ -2,26 +2,26 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801A20F8 */
-MATCH s32 Area_CellIsBlocked(s16 cell_x, s16 cell_y) {
+MATCH u8 Area_CellIsBlocked(u16 cell_x, u16 cell_y) {
     s32 code_type;
 
-    code_type = Area_CellGetCode(cell_x, cell_y) & 0xF0;
+    code_type = Area_CellGetCode((s16)cell_x, (s16)cell_y) & AREA_CELL_TYPE_MASK;
     switch (code_type) {
-        case 0x10:
-        case 0x20:
-        case 0x30:
-        case 0x40:
-        case 0x50:
-        case 0xA0:
-        case 0xB0:
-        case 0xF0:
+        case AREA_CELL_SOLID:
+        case AREA_CELL_SPLIT_LAYER:
+        case AREA_CELL_COUNTER:
+        case AREA_CELL_BLOCKED_40:
+        case AREA_CELL_EXAMINE:
+        case AREA_CELL_EXIT:
+        case AREA_CELL_LADDER:
+        case AREA_CELL_PROP:
             return 1;
-        case 0x00:
-        case 0x60:
-        case 0xC0:
+        case AREA_CELL_OPEN:
+        case AREA_CELL_WALKABLE_60:
+        case AREA_CELL_THRESHOLD:
             return 0;
-        case 0x70:
-        case 0x80:
+        case AREA_CELL_LEDGE:
+        case AREA_CELL_HAZARD:
         default:
             return 0;
     }

@@ -94,6 +94,24 @@ typedef struct DropChances {
 
 ASSERT_SIZE(DropChances, 0x8);
 
+/* Sub-steps of Battle_RoundEndStatuses (g_Battle.phase.sub_step). */
+typedef enum BattleRoundEndStep {
+    BATTLE_ROUND_END_CHARGE_EXPIRE  = 0,  /* Battle_EndRound: resolve expired 3-turn charge/countdown */
+    BATTLE_ROUND_END_WAIT_CHARGE    = 1,  /* wait for charge-expire panel/animation */
+    BATTLE_ROUND_END_OVUM_HATCH     = 2,  /* hatch 5-turn Ovum (full HP/AP/willpower restore) */
+    BATTLE_ROUND_END_PARTY_WAKE     = 3,  /* Battle_RecoverPartySleep */
+    BATTLE_ROUND_END_ENEMY_WAKE     = 4,  /* Battle_RecoverEnemySleep */
+    BATTLE_ROUND_END_PARTY_CLARITY  = 5,  /* Battle_RecoverPartyConfusion */
+    BATTLE_ROUND_END_ENEMY_CLARITY  = 6,  /* Battle_RecoverEnemyConfusion */
+    BATTLE_ROUND_END_POISON         = 7,  /* Battle_ApplyPartyPoison (party and enemies) */
+    BATTLE_ROUND_END_WAIT_POISON    = 8,  /* wait for poison damage panel/animation */
+    BATTLE_ROUND_END_REGEN          = 9,  /* Battle_ApplyTurnDamage (equipment/status HP regen and drain) */
+    BATTLE_ROUND_END_WAIT_REGEN     = 10, /* wait for turn HP regen/drain animation */
+    BATTLE_ROUND_END_DRAGON_AP      = 11, /* Battle_StepBattlers (dragon form AP upkeep / revert) */
+    BATTLE_ROUND_END_WAIT_DRAGON_AP = 12, /* wait for dragon AP upkeep animation */
+    BATTLE_ROUND_END_DONE           = 13, /* reset sub_step and advance battle phase step */
+} BattleRoundEndStep;
+
 /* The two bevels of each window frame Battle_DrawFrameBevel draws, top then bottom. The frame's window tile is two
  * pixels wider than its bevel (D_801EAE50). */
 typedef enum BattleBevel {
@@ -475,7 +493,7 @@ s32                func_800ABBA4(void);
 /* func_800AC964 */
 void               Battle_PlaceEnemyPanels(void);
 void               func_800AD074(u8 bit_index);
-s32                Battle_StartActionEffect(u8 battler_index, s32 work_ptr);
+s32                Battle_StartActionEffect(u8 battler_index, PartyMember* work_ptr);
 /* func_800AE1F8 */
 /* defined by the battle/battle/15 chain */
 extern s32         D_80145FB4;

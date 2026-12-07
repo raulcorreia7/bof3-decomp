@@ -55,14 +55,16 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 MATCH static void Boss_EndBattle(void) {
 }
 
-MATCH static void func_800C19A8(void) {
+/* func_800C19A8 */
+MATCH static void Boss_RunAttackEffect(void) {
     Callback steps[3];
 
     memcpy(steps, D_800C1804, sizeof(steps));
     steps[SELF(Actor)->header.mode]();
 }
 
-MATCH static void func_800C1A08(void) {
+/* func_800C1A08 */
+MATCH static void Boss_StartAttackEffect(void) {
     PartyMember* saved;
 
     saved = (SELF(PartyMember));
@@ -73,7 +75,8 @@ MATCH static void func_800C1A08(void) {
     saved->header.mode += 1;
 }
 
-MATCH static void func_800C1A84(void) {
+/* func_800C1A84 */
+MATCH static void Boss_StepAttackEffect(void) {
     PartyMember* saved;
 
     saved = SELF(PartyMember);

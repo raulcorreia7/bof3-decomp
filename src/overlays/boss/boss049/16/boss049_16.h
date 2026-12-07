@@ -5,7 +5,8 @@
 
 #include "overlays/boss/boss.h"
 
-extern u16 D_800C1B28[];
+/* D_800C1B28 */
+extern u16 g_BossEnemySoundIds[];
 
 void Boss_DoNothing(void);
 void Boss_DoNothing_800C18EC(void);

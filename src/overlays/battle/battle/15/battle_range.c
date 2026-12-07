@@ -385,16 +385,17 @@ MATCH void Battle_FadePoisonedBattler(u32 battler_index) {
 }
 
 /* func_800AF8F0 */
-MATCH void Battle_SetCellPaletteStp(PaletteOwner* record) {
-    u8  index;
-    u32 quotient;
-    u32 remainder;
-    u8  base;
-    u32 product;
-    u32 dividend;
-    u32 divisor;
-    u32 i;
-    u32 clut;
+MATCH void Battle_SetCellPaletteStp(PartyMember* member) {
+    PaletteOwner* record = PALETTE_OWNER(member);
+    u8            index;
+    u32           quotient;
+    u32           remainder;
+    u8            base;
+    u32           product;
+    u32           dividend;
+    u32           divisor;
+    u32           i;
+    u32           clut;
 
     index     = record->palette_type;
     dividend  = record->saved_byte;
