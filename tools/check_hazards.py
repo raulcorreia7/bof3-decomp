@@ -5,8 +5,8 @@ Every C source is compiled with the host gcc as `check_c32.py` does, at -O2 with
 and -Wuninitialized, plus -Wincompatible-pointer-types and -Wint-conversion on an argument and
 -Wimplicit-function-declaration (the SDK headers are skipped). A warning is a site: a function that returns no value its callers read as one, a call through a
 cast to another function type, a value no path sets. The PS1 left the value in a register; a modern compiler does not.
-A site must be a row of config/kept/signature.tsv (`file<TAB>function<TAB>class<TAB>reason`, function `-` at file
-scope); a site with no row, a row with no reason and a row for a site that no longer warns each fail the check, so the
+A site must be a row of config/kept/signature.toml (`file`, `name`, `kind`, `reason`; no `name` at file
+scope); a site with no entry, an entry with no reason and an entry for a site that no longer warns each fail the check, so the
 list only shrinks. A reason that starts with `pending` marks a family not processed yet; the check lists those by
 family. A cast between function types that differ only in integer signedness is not a site (gcc 13 warns, gcc 16 does
 not). A unit whose preprocessed text produced no warning before is skipped (a key file in ~/.cache/bof3-cc/hazards,
@@ -29,8 +29,9 @@ from pathlib import Path
 
 from bof3.core.paths import ROOT
 from check_c32 import FLAGS, units
+from kept_toml import entries
 
-KEPT = "config/kept/signature.tsv"
+KEPT = "config/kept/signature.toml"
 WARNINGS = [
     "-O2",
     "-Wreturn-type",
@@ -136,18 +137,11 @@ def family(path: str) -> str:
 
 
 def kept_rows(text: str) -> tuple[dict[Site, str], list[str]]:
-    """Return site -> reason and the lines that name no reason."""
-    kept: dict[Site, str] = {}
-    bad: list[str] = []
-    for line in text.split("\n"):
-        if not line.strip() or line.startswith("#"):
-            continue
-        parts = line.split("\t")
-        if len(parts) < 4 or not parts[3].strip():
-            bad.append(f"{KEPT}: no reason: {line}")
-        else:
-            kept[(parts[0], parts[1], parts[2])] = parts[3].strip()
-    return kept, bad
+    """Return site -> reason and the entries that name no reason."""
+    rows, bad = entries(text, KEPT, ("file", "kind", "reason"))
+    return {
+        (r["file"], r.get("name", "-"), r["kind"]): r["reason"].strip() for r in rows
+    }, bad
 
 
 def judge(found: dict[Site, list[str]], kept_text: str) -> tuple[list[str], list[str]]:

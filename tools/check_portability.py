@@ -7,7 +7,7 @@
 3. No `__attribute__`, `asm`, `typeof` or statement expression outside include/match/match.h.
 4. Each `#ifdef AVOID_UB` (a retail defect with no byte-keeping fix) is counted in the same list, rule `avoid-ub`, with the defect as its reason.
 
-A violation must be counted in config/kept/portability.tsv (`rule<TAB>file<TAB>count<TAB>reason`). A count that differs from the
+A violation must be counted in config/kept/portability.toml (`kind` is the rule, then `file`, `count`, `reason`). A count that differs from the
 file's real count fails both ways, so the list only shrinks.
 
 Usage: tools/check_portability.py
@@ -17,12 +17,13 @@ from __future__ import annotations
 
 import re
 import sys
+import tomllib
 from collections import Counter
 
 from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
 
-KEPT = "config/kept/portability.tsv"
+KEPT = "config/kept/portability.toml"
 SEAMS = {"include/match/match.h", "include/psx/mem.h", "include/types.h"}
 MEMORY_SEAM = ("include/psx/",)
 CONDITIONAL = re.compile(r"^\s*#\s*(?:if|ifdef|ifndef|elif)\b(.*)")
@@ -95,12 +96,10 @@ def scan(path: str, text: str) -> Counter[str]:
 
 
 def kept_rows(text: str) -> dict[tuple[str, str], tuple[int, str]]:
-    rows = {}
-    for line in text.splitlines():
-        if line.strip() and not line.startswith("#"):
-            rule, file, count, reason = (line.split("\t") + ["", "", "", ""])[:4]
-            rows[(rule, file)] = (int(count or 0), reason)
-    return rows
+    return {
+        (r["kind"], r["file"]): (int(r.get("count", 0)), str(r.get("reason", "")))
+        for r in tomllib.loads(text).get("kept", [])
+    }
 
 
 def judge(
