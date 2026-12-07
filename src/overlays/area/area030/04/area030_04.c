@@ -736,7 +736,7 @@ MATCH void Fishing_LureFly(void) {
         work_b               = SELF(FishingState);
         work_b->timer        = 0;
         work_c               = SELF(FishingState);
-        work_b->bounce       = 0;
+        work_b->bounce.accum = 0;
         work_b->bounce_speed = 0;
         work_b->bounce_accel = 0;
         work_c->step_index   = 0;
@@ -761,7 +761,7 @@ MATCH void Fishing_LureFly(void) {
         work_e                = SELF(FishingState);
         work_e->motion.unk_34 = (work_e->motion.unk_34 + work_e->pos_x);
         work_e->y_38.pos_y    = (work_e->y_38.pos_y - 0x4000);
-        work_e->bounce.unk_3C = (work_e->bounce.unk_3C + work_e->bounce_speed);
+        work_e->bounce.accum  = (work_e->bounce.accum + work_e->bounce_speed);
         if (work_e->y_38.pos_y == TO_COORD(60)) {
             g_AreaCameraSpeed = 0x40;
         }
@@ -802,13 +802,13 @@ MATCH void Fishing_LureFloat(void) {
     }
     SELF(FishingState)->motion.unk_34 += SELF(FishingState)->pos_x;
     SELF(FishingState)->y_38.pos_y += SELF(FishingState)->cursor_10;
-    step                              = SELF(FishingState)->bounce_speed + SELF(FishingState)->bounce_accel;
-    total                             = SELF(FishingState)->bounce.unk_3C + step;
-    SELF(FishingState)->bounce_speed  = step;
-    SELF(FishingState)->bounce.unk_3C = total;
+    step                             = SELF(FishingState)->bounce_speed + SELF(FishingState)->bounce_accel;
+    total                            = SELF(FishingState)->bounce.accum + step;
+    SELF(FishingState)->bounce_speed = step;
+    SELF(FishingState)->bounce.accum = total;
     if (total > 0 && SELF(FishingState)->bounce_accel == 0) {
         if (SELF(FishingState)->saved_index == 0) {
-            SELF(FishingState)->bounce.unk_3C = 0;
+            SELF(FishingState)->bounce.accum = 0;
         } else {
             SELF(FishingState)->bounce_speed = 0x40000;
             SELF(FishingState)->bounce_accel = -0x8000;
@@ -819,11 +819,11 @@ MATCH void Fishing_LureFloat(void) {
             }
         }
     } else {
-        if (SELF(FishingState)->bounce.unk_3C < 0 && SELF(FishingState)->bounce_accel != 0) {
+        if (SELF(FishingState)->bounce.accum < 0 && SELF(FishingState)->bounce_accel != 0) {
             SELF(FishingState)->bounce_accel = 0;
             SELF(FishingState)->saved_index  = 0;
         } else {
-            if (SELF(FishingState)->bounce.unk_3C > 0) {
+            if (SELF(FishingState)->bounce.accum > 0) {
                 SELF(FishingState)->saved_index = 1;
             } else {
                 SELF(FishingState)->saved_index = 0;
@@ -1655,7 +1655,7 @@ MATCH void Fishing_InitCursor(void) {
 
     work->motion.unk_34 = 0;
     work->y_38.pos_y    = 0;
-    work->bounce.unk_3C = 0;
+    work->bounce.accum  = 0;
     work->pos_x         = 0;
     work->cursor_10     = 0;
 
@@ -2033,7 +2033,7 @@ MATCH void Fishing_RecordInit(void) {
     work                     = SELF(FishingState);
     work->step_index         = 0;
     stepped                  = SELF(FishingState);
-    work->bounce.unk_3C      = 0;
+    work->bounce.accum       = 0;
     work->bounce_speed       = 0;
     work->bounce_accel       = 0;
     stepped->timer           = 4;
@@ -6562,7 +6562,7 @@ MATCH void Fishing_RunCueStep(void) {
 MATCH void Fishing_StartCueScene(void) {
     FishingState* record;
 
-    SELF(FishingState)->bounce.unk_3C = 0;
+    SELF(FishingState)->bounce.accum = 0;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
 
     Area_SceneSelectRecord(FISHING_ENTRY(SELF(FishingState)->cue_index)->hook_scene_id);

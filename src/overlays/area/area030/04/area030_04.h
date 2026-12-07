@@ -77,7 +77,7 @@ ASSERT_SIZE(FishingMotion, 0x4);
 /* The bounce accumulator at 0x3C is a word; the key at 0x3E is its upper
  * half, read and written on its own. */
 typedef union FishingBounce {
-    s32 unk_3C;
+    s32 accum;
 
     struct {
         u16 unk_3C;
