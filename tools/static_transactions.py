@@ -155,7 +155,13 @@ class Run:
             for f, t in self.orig.items()
         }
         self.defines = {
-            f: set(re.findall(r"^(?:MATCH |HAND_ASM |NON_MATCHING )?(?:static )?[A-Za-z_][\w \*]*?\b(\w+)\s*\([^;]*$", t, flags=re.M))
+            f: set(
+                re.findall(
+                    r"^(?:MATCH |HAND_ASM |NON_MATCHING )?(?:static )?[A-Za-z_][\w \*]*?\b(\w+)\s*\([^;]*$",
+                    t,
+                    flags=re.M,
+                )
+            )
             for f, t in self.orig.items()
         }
         self.toml = {
@@ -176,7 +182,9 @@ class Run:
         if self.defined_by_header is None:
             found: dict[str, set[str]] = {}
             for u in self.units:
-                names = set().union(*(self.defines.get(f, set()) for f in self.closure(u)))
+                names = set().union(
+                    *(self.defines.get(f, set()) for f in self.closure(u))
+                )
                 for f in self.closure(u):
                     found[f] = found[f] & names if f in found else set(names)
             self.defined_by_header = found

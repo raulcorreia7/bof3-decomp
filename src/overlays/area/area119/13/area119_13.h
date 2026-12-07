@@ -31,6 +31,4 @@ static inline s32 Area_DistanceTo(s32 value, s32 point) {
     return ABS(delta);
 }
 
-
-
 #endif

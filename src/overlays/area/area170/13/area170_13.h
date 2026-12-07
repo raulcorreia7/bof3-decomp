@@ -32,14 +32,12 @@ extern u8 D_801F57BC[];
 /* The per-cell tile bytes and the cell primitives. */
 extern u8  D_801F57CC[2][7][9];
 extern u8  D_801F584C[7][9];
+/* The row scale bytes the floor quad multiplies by. */
+extern u8  D_801F58B8[];
 extern u32 D_801F58C8[];
 extern s8  D_801F58D0[3][7][9];
 extern u8  D_801F5990[];
 
 extern u8 D_801F64B8[];
-
-
-/* The row scale bytes the floor quad multiplies by. */
-extern u8 D_801F58B8[];
 
 #endif

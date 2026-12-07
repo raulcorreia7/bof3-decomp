@@ -78,7 +78,6 @@ static inline void Area_StepSceneFrame(void) {
     Area_ZubloSceneScrollTexture();
 }
 
-
 /* Area_ColumnDraw */
 /* Area_ColumnDraw */
 /* Area_ColumnDrawRing */

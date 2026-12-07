@@ -1,8 +1,10 @@
 #include "area027_13.h"
 #include "area/map.h"
 
-static void Area_WallTrailOpen(void);
+/* Alignment bytes between the two state tables; no reader. */
+const u8 D_801F2C18[4] = {0, 0, 0, 0};
 
+static void      Area_WallTrailOpen(void);
 static void      Area_WallTrailSpin(void);
 static void      Area_WallTrailStart(void);
 static void      Area_WallTrailArm(void);
@@ -423,6 +425,3 @@ MATCH void Area_DropInEvent1(void) {
         } break;
     }
 }
-
-/* Alignment bytes between the two state tables; no reader. */
-const u8 D_801F2C18[4] = {0, 0, 0, 0};

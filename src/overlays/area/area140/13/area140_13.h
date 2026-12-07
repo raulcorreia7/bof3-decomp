@@ -48,14 +48,13 @@ typedef struct AreaStart {
 
 ASSERT_SIZE(AreaStart, 0x4);
 
-extern AreaStart D_801F47F4[];
-
-
 /* The party proximity check's row count. */
 
 /* The x step of each facing in the resident facing table, and the y step as the
  * second byte. */
 extern u8 D_80181B00[][2];
+
+extern AreaStart D_801F47F4[];
 
 /* The script index and the mirror flag of each facing pair, read by func_801F3E30. */
 extern u8 D_801F4A6C[];

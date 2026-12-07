@@ -23,5 +23,4 @@ extern Callback g_AreaSubStepHandlers[];
 
 /* The overlay's companion step the wrapper enters. */
 
-
 #endif

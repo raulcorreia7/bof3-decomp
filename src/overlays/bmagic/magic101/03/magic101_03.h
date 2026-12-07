@@ -5,7 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-
 void Effect_CountDownTimerNextStep(void);
 
 #endif

@@ -12,10 +12,10 @@
 
 /* The executable's system, archive, input and decompression functions, in address order. */
 /* func_8014EA80 */
-void       SYS_StartFrontend(void);
+void SYS_StartFrontend(void);
 /* func_801501E4 */
-void       SYS_CopyString(u8* dest, u8* src, s32 limit);
+void SYS_CopyString(u8* dest, u8* src, s32 limit);
 /* func_8015AC8C */
-void       SYS_InitScratchpad(u8* panel);
+void SYS_InitScratchpad(u8* panel);
 
 #endif

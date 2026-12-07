@@ -23,7 +23,6 @@ extern PartyMemberMessages g_PartyMemberMessages[1];
 /* D_801F493C */
 extern Callback            g_AreaModeHandlers[];
 
-
 /* The map bundle as the bytes its 4-byte-unit offsets count in. */
 typedef union AreaMapBundleBytes {
     AreaMapBundle header;

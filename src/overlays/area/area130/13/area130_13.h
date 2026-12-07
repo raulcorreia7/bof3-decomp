@@ -28,5 +28,4 @@ extern u16 D_801469EA;
 extern u8  D_801F3ED8[];
 extern u16 D_801F5058[];
 
-
 #endif

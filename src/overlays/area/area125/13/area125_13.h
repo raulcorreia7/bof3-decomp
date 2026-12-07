@@ -22,5 +22,4 @@ extern u8 D_801F36F0[];
 extern u8 D_801F36F8[];
 extern u8 D_801F3834;
 
-
 #endif

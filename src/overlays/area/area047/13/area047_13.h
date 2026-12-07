@@ -36,7 +36,6 @@ ASSERT_OFFSET(AreaRingEffect, active, 0x14);
 ASSERT_OFFSET(AreaRingEffect, shade, 0x17);
 ASSERT_SIZE(AreaRingEffect, 0x18);
 
-
 extern s16 D_801492DC;
 
 #endif
