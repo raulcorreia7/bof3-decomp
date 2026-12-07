@@ -37,6 +37,7 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 - Check the symbol table: `tools/symbol.py check` ([symbols](../docs/layout.md#symbols-and-the-link))
 - Generate the message-id header: `tools/message_ids.py` (`--check`, `--rewrite`, `--seed`, `--list`) ([messages](../docs/conventions.md#message-ids))
 - Count readability debt, gate touched files: `tools/quality.py`, `--queue`, `--diff BASE`, `--markdown [--update]` ([quality](#quality))
+- Check, list or write the address breadcrumbs above every definition: `tools/check_crumbs.py [REF]`, `--tsv PATH`, `--fix`
 - List every function's linkage and what differs: `tools/linkage_audit.py [--tsv PATH]`; make the extern functions only their own file uses `static`, one image-verified transaction each: `tools/static_transactions.py TSV PREFIX LOG.json`
 - Check every source compiles as 32-bit C: `tools/check_c32.py [--list]`
 - Check every function's signature against its callers (host gcc `-Wreturn-type -Wcast-function-type -Wuninitialized`): `tools/check_hazards.py [--list] [--count]`
@@ -140,6 +141,7 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 | `c32`           | a source does not compile as plain 32-bit C with the host gcc (a row of `config/c32-kept.tsv` with a reason excuses one; a stale row fails; skipped without a 32-bit gcc) | compiler   |
 | `hazards`       | a function returns no value its callers read, is called through a cast to another function type, or reads a value no path sets (a row of `config/signature-kept.tsv` with a reason excuses one; `pending` rows mark families not processed yet; a stale row fails; skipped without a 32-bit gcc) | compiler   |
 | `portability`   | a platform `#if` (MATCHING, port, compiler, OS), dialect syntax (`__attribute__`, `asm`, `typeof`, a statement expression) or a raw RAM, scratchpad or hardware address outside `mem.h` and `match.h` (a row of `config/portability-kept.tsv` with a reason excuses one; a count that differs fails) | none       |
+| `crumbs`        | a named definition lacks the `/* func_ADDR */` or `/* D_ADDR */` comment above it that spells the address of its symbol row, or carries a wrong one (a row of `config/crumbs-kept.tsv` with a reason excuses one; a stale row fails; the list only shrinks) | none       |
 | `addrs`         | a symbol address that `config/symbols/<image>.toml` records on `main` is gone                   | none       |
 | `kept`          | a named helper, define, global, type, member or function is lost or degraded; a `FAKE_` name may go | none       |
 | `matches`       | a function that is `MATCH` C at the base is not at an address of its image, without `Match-Removed:` | none       |

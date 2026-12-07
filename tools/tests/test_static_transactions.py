@@ -56,3 +56,36 @@ def test_named_elsewhere_ignores_files_every_includer_defines():
     words = {"src/b.c": {"Helper"}}
     assert named_elsewhere(ROW, words, {}, {"src/b.c": {"Helper"}}) is None
     assert named_elsewhere(ROW, words, {}, {"src/b.c": set()}) == "src/b.c"
+
+
+def test_the_prototype_breadcrumb_moves_to_the_definition() -> None:
+    texts = {
+        "src/a.h": HEADER,
+        "src/a.c": '#include "a.h"\n\n/* Does the work. */\nMATCH void Helper(void) {\n}\n',
+    }
+    out = make(texts, ROW)
+    assert out is not None
+    assert "/* func_80123456 */\nMATCH static void Helper(void) {" in out["src/a.c"]
+    assert "func_80123456" not in out["src/a.h"]
+
+
+def test_a_definition_that_has_the_breadcrumb_does_not_get_a_second() -> None:
+    texts = {
+        "src/a.h": HEADER,
+        "src/a.c": '#include "a.h"\n\n/* func_80123456 */\nMATCH void Helper(void) {\n}\n',
+    }
+    out = make(texts, ROW)
+    assert out is not None
+    assert out["src/a.c"].count("func_80123456") == 1
+
+
+def test_a_shared_body_breadcrumb_moves_whole() -> None:
+    crumb = "/* func_801F2C04 (area001), func_801F2D10\n   (area002) */"
+    texts = {
+        "src/a.h": f"{crumb}\nvoid Helper(void);\n",
+        "src/a.c": "MATCH void Helper(void) {\n}\n",
+    }
+    out = make(texts, ROW)
+    assert out is not None
+    assert out["src/a.c"].startswith(crumb + "\nMATCH static void Helper")
+    assert out["src/a.h"] == ""
