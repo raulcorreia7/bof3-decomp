@@ -1,10 +1,8 @@
 #include "start_08.h"
 
-/* Shop panel table: 0x24-byte records owned by this overlay. */
-extern s8 D_80148656;
-
 /* func_801D2C7C */
 MATCH void Menu_StartCardsHighlight(void) {
+    EXTERN_PARTY_CURSOR_S8;
     u8 i;
 
     i = 0;

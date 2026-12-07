@@ -167,7 +167,7 @@ extern u8                D_801FCA65[];
 /* D_801FCA90 */
 extern SceneSampleEffect g_SceneEffect;
 
-void func_80164020();
+void func_80164020(s32 stream_id, s32 mode);
 void func_801F8D70(void);
 /* func_801FA7D8 */
 void Scene_DaunaMineWhelpPart1Run(void);

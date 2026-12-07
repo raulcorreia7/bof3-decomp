@@ -460,7 +460,7 @@ extern u8  D_801EC303;
 void               Battle_RunEnemyEvents(void);
 /* func_8009D198 */
 void               Battle_ApplyQueuedHit(void);
-u16                func_800A2AE0(u8 arg0);
+u16                func_800A2AE0(u8 battler_index);
 /* func_800A31E0 */
 void               Battle_AddStatus(u32 battler_index, u32 status_mask);
 /* func_800A36F0 */

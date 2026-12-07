@@ -348,6 +348,6 @@ MATCH static void SND_FadeCDVolume(s32 level) {
     SND_SetCDVolume(g_SndCDVolume);
 }
 
-/* Empty stub (retail `jr ra; nop`); callers still pass two arguments, a retail quirk kept in their prototypes. */
-MATCH void func_80164020(void) {
+/* Empty stub (retail `jr ra; nop`); callers pass two arguments. */
+MATCH void func_80164020(s32 stream_id, s32 mode) {
 }

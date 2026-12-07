@@ -8,6 +8,8 @@
 
 /* The scratchpad work pointer; the dispatch entry bytes select a handler. */
 
+void Area_Update(s32 arg);
+
 /* The active battle-step selector. */
 
 /* The shared flag word the close path clears a bit of. */

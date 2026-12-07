@@ -122,13 +122,7 @@ void Area_ClearWorkColumn(void);
 extern s8     D_80146872;
 /* Prototypes the images of this group share. */
 void          func_801D16DC(void);
-void          func_801F7180();
-void          func_801F78CC();
 FallingSpark* func_801F8394(void);
-void          func_801F845C();
-void          func_801F8530();
-void          func_801F9BD4();
-void          func_801FC810();
 s32           func_801FC8F4(void);
 
 /* The dispatch tables the scenario step code indexes. */
