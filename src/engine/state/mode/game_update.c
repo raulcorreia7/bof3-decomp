@@ -246,6 +246,7 @@ MATCH void Game_MenuUpdate(void) {
     handlers[state]();
 }
 
+/* func_80197620 */
 MATCH void Game_MenuLoad(void) {
     u8 sep_index;
     u8 seq_index;
@@ -275,6 +276,7 @@ MATCH void Game_MenuLoad(void) {
     }
 }
 
+/* func_801976EC */
 MATCH void Game_MenuReturn(void) {
     u8  sep_index;
     u8  seq_index;
