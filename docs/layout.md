@@ -271,7 +271,7 @@ or moves down to the lowest layer that covers its users ([lowest scope wins](#lo
 
 - L0 → `psyq`
 - L1 → `types.h`
-- L2 → `common/`, `audio`, `psx`, `match`
+- L2 → `common/`, `audio`, `psx`, `match`, `msg`
 - L3 → `gfx`, `sys`
 - L4 → `common.h`, `area`, `etc`
 - L5 → `game`
@@ -280,6 +280,44 @@ or moves down to the lowest layer that covers its users ([lowest scope wins](#lo
 - L8 → `menu`
 - L9 → `slus`
 - L10 → `game.h`
+
+```mermaid
+flowchart TD
+    game_h["L10: game.h"]
+    slus["L9: slus/"]
+    menu["L8: menu/"]
+    scenario["L7: scenario/"]
+    battle["L6: battle/"]
+    game["L5: game/"]
+    common_h["L4: common.h"]
+    area["L4: area/"]
+    etc["L4: etc/"]
+    gfx["L3: gfx/"]
+    sys["L3: sys/"]
+    common["L2: common/"]
+    audio["L2: audio/"]
+    psx["L2: psx/"]
+    match["L2: match/"]
+    msg["L2: msg/"]
+    types["L1: types.h"]
+    psyq["L0: psyq/"]
+
+    game_h --> slus & scenario & battle & game & area & common_h & audio
+    slus --> menu & scenario & battle & game & area & gfx & sys & audio
+    menu --> scenario & game & area & gfx & msg
+    scenario --> game & gfx
+    battle --> game & sys
+    game --> gfx & sys
+    area --> sys
+    common_h --> sys & common & psx & match
+    etc --> types
+    gfx --> psx
+    sys --> common & psx
+    common & audio & psx & match --> types
+    common & psx & types --> psyq
+```
+
+Edges into `types.h` and `common/`/`psx/` that are already covered transitively through a lower layer are omitted from the diagram above for readability.
 
 `game.h` stays small: the base and the headers every group needs. A group header
 (`src/overlays/<group>/<group>.h`, `src/shared/etc.h`, `src/engine/slus/slus.h`) includes `game.h`

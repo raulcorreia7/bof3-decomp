@@ -1,5 +1,5 @@
-#ifndef SYSTEM_EMI_H
-#define SYSTEM_EMI_H
+#ifndef SYS_EMI_H
+#define SYS_EMI_H
 
 #include "types.h"
 

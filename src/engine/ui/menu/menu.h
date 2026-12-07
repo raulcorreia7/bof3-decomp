@@ -18,12 +18,6 @@ void UI_CursorDrawPanel(void);
 /* func_8019973C */
 void UI_PanelSlideLeft(void);
 
-#endif
-
-/* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
-#if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_UI_MENU_H_LOCAL)
-#define OVERLAY_UI_MENU_H_LOCAL
-
 /* func_80198C38 */
 void        UI_WindowWaitEffect(u8 wait_steps);
 /* func_8019982C */

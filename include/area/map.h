@@ -2,7 +2,6 @@
 #define AREA_MAP_H
 
 #include "common/callback.h"
-#include "common/facing.h"
 #include "common/geometry.h"
 #include "types.h"
 

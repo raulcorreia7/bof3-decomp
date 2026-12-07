@@ -1,5 +1,5 @@
-#ifndef SYSTEM_STR_H
-#define SYSTEM_STR_H
+#ifndef SYS_STR_H
+#define SYS_STR_H
 
 #include "types.h"
 

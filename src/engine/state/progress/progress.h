@@ -3,12 +3,6 @@
 
 #include "types.h"
 
-#endif
-
-/* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
-#if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_STATE_PROGRESS_H_LOCAL)
-#define OVERLAY_STATE_PROGRESS_H_LOCAL
-
 /* func_801C39D8 */
 u8  Game_TestMapCells(s32 pos_x, s32 pos_y, s32 flag, s32 wanted_code, u8 mask_cells);
 /* func_801C3E40 */

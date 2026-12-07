@@ -4,7 +4,6 @@
 /* The main executable's exports to the overlays, in address order. */
 
 #include "types.h"
-#include "common/fixed.h"
 #include "common/geometry.h"
 #include "menu/gameui.h"
 #include "menu/panel.h"

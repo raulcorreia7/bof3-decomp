@@ -21,12 +21,6 @@ void* Camera_SetMatrix(void* out_matrix);
 /* func_801AFF04 */
 void  Camera_ProjectPoint(s32* pos, DVECTOR* screen_xy);
 
-#endif
-
-/* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
-#if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_CAMERA_H_LOCAL)
-#define OVERLAY_CAMERA_H_LOCAL
-
 /* func_8019A8B4 */
 void Camera_PanAngleUpdate(void);
 /* func_8019A904 */

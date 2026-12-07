@@ -6,12 +6,6 @@
 /* func_801C7A54 */
 void Game_BattleStartScripted(u8 mode_byte);
 
-#endif
-
-/* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
-#if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_STATE_BATTLE_H_LOCAL)
-#define OVERLAY_STATE_BATTLE_H_LOCAL
-
 /* func_80197A60 */
 void Game_BattleTurnToEncounter(void);
 void Game_BattleLoadPartySprites(void);

@@ -1,5 +1,5 @@
-#ifndef SYSTEM_CD_FORMAT_H
-#define SYSTEM_CD_FORMAT_H
+#ifndef SYS_CD_FORMAT_H
+#define SYS_CD_FORMAT_H
 
 #include "types.h"
 

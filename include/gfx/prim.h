@@ -1,5 +1,5 @@
-#ifndef GRAPHICS_PRIM_H
-#define GRAPHICS_PRIM_H
+#ifndef GFX_PRIM_H
+#define GFX_PRIM_H
 
 #include "psx/mem.h"
 #include "psx/psyq.h"
