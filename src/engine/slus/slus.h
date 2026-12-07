@@ -12,7 +12,10 @@
 #include "sys/loader_tail.h"
 #include "sys/lz77.h"
 #include "menu/save_data.h"
+#include "engine/actor/task/task.h"
+#include "engine/area/map/map.h"
 #include "engine/state/progress/progress.h"
+#include "engine/ui/text/text.h"
 
 /* Constants. */
 

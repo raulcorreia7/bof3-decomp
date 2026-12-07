@@ -10,8 +10,10 @@
 
 #include <stdio.h>
 #include "engine/actor/ops/ops.h"
+#include "engine/actor/task/task.h"
 #include "engine/area/action/action.h"
 #include "engine/area/encounter/encounter.h"
+#include "engine/area/map/map.h"
 #include "engine/state/progress/progress.h"
 #include "engine/game/00/data.h"
 
