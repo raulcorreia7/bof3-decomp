@@ -16,5 +16,5 @@ segments:
     subsegments:
       - [0x4, c, area068_13]
       - [0x13E4, .data, area068_13]
-      - [0x1460, bin, area068_13_payload]
+      - [0x1460, .data, area068_13]
   - [0x2218]
