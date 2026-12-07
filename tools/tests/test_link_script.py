@@ -39,7 +39,7 @@ def _prepare(
         "load_target",
         lambda *a, **k: SimpleNamespace(reviewed_code=[unit]),
     )
-    monkeypatch.setattr(script.status_model, "unit_state", lambda _: state)
+    monkeypatch.setattr(script, "unit_state", lambda _: state)
     monkeypatch.setattr(
         script, "parse_splat_layout", lambda *a: SimpleNamespace(image_base=0x801E0000)
     )

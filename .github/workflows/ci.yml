@@ -70,7 +70,7 @@ jobs:
             # The base commit and every commit of the pull request are in the clone (fetch-depth: 0).
             files=$(git diff --name-only "${{ github.event.pull_request.base.sha }}...HEAD") || files=unknown
             code=false
-            if printf '%s\n' "$files" | grep -qvE '^(.*\.md|docs/.*|LICENSE[^/]*|NOTICE|\.github/ISSUE_TEMPLATE/.*|\.agents/.*)$'; then code=true; fi
+            if printf '%s\n' "$files" | grep -qvE '^(.*\.md|docs/.*|LICENSE[^/]*|NOTICE|\.github/ISSUE_TEMPLATE/.*)$'; then code=true; fi
             if printf '%s\n' "$files" | grep -qE '^\.github/workflows/'; then code=true; fi
           fi
           echo "code=$code" >> "$GITHUB_OUTPUT"

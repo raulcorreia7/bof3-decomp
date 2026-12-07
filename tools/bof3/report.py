@@ -152,7 +152,7 @@ def render(
         )
         out.append(f"register map (retail->candidate): {pairs}")
     out.append("helpers: " + (", ".join(used) or "none"))
-    out.append("rules: .agents/skills/decomp/references/match.md")
+    out.append("rules: docs/matching.md")
     return "\n".join(out)
 
 
