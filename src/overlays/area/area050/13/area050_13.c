@@ -28,7 +28,7 @@ MATCH static void Area_AnswerMasterSubStep5(void) {
 }
 
 /* func_801F2CC0 */
-MATCH static s32 Area_AnswerComeBackAnytime(void) {
+MATCH static void Area_AnswerComeBackAnytime(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA050_COME_BACK_ANYTIME);
 }
 
