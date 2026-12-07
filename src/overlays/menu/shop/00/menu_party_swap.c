@@ -4,6 +4,8 @@
 
 #include "overlays/menu/shared/SAVE_DrawPortTabs.inc.c"
 
+static void func_801DF00C(s32 x, s32 y);
+
 static void Menu_PartySwapDrawRows(void);
 static void Menu_PartySwapSlideRows(void);
 static s32  Menu_PartySwapApply(void);
@@ -15,12 +17,12 @@ MATCH void Menu_UpdatePartySwap(void) {
 }
 
 /* func_801DE1C4 */
-MATCH void Menu_UpdatePartySwapOpen(void) {
+MATCH static void Menu_UpdatePartySwapOpen(void) {
     SYS_DISPATCH_BYTE(g_PartySwapOpenStepHandlers, g_MenuStep.state);
 }
 
 /* func_801DE200 */
-MATCH void Menu_PartySwapOpenInit(void) {
+MATCH static void Menu_PartySwapOpenInit(void) {
     /* FAKE: retail reserves 0x18 frame bytes no statement touches (only ra at 0x28 is accessed); no struct, array or argument explains them. */
     FAKE_STACK_PADS(u8, 24);
     s32 party_count;
@@ -125,7 +127,7 @@ MATCH void Menu_StartFadeIn(void) {
 }
 
 /* func_801DE40C */
-MATCH void Menu_PartySwapOpenWait(void) {
+MATCH static void Menu_PartySwapOpenWait(void) {
     u8* counter;
     u8  count;
 
@@ -139,7 +141,7 @@ MATCH void Menu_PartySwapOpenWait(void) {
 }
 
 /* func_801DE45C */
-MATCH void Menu_PartySwapSlideIn(void) {
+MATCH static void Menu_PartySwapSlideIn(void) {
     u8* timer;
     u8  count;
 
@@ -154,7 +156,7 @@ MATCH void Menu_PartySwapSlideIn(void) {
 }
 
 /* func_801DE4C8 */
-MATCH void Menu_PickPartyMember(void) {
+MATCH static void Menu_PickPartyMember(void) {
     u8  prev_index;
     u8  prev_side;
     u8* side;
@@ -253,12 +255,12 @@ MATCH void Menu_PickPartyMember(void) {
 }
 
 /* func_801DE850 */
-MATCH void Menu_UpdatePartySwapReplace(void) {
+MATCH static void Menu_UpdatePartySwapReplace(void) {
     SYS_DISPATCH_BYTE(g_PartySwapReplaceStepHandlers, g_MenuStep.state);
 }
 
 /* func_801DE88C */
-MATCH void Menu_PartySwapReplaceOpen(void) {
+MATCH static void Menu_PartySwapReplaceOpen(void) {
     u8 count;
 
     if (WINDOW_EFFECT_IDLE()) {
@@ -272,7 +274,7 @@ MATCH void Menu_PartySwapReplaceOpen(void) {
 }
 
 /* func_801DE8E8 */
-MATCH void Menu_PartySwapReplaceWait(void) {
+MATCH static void Menu_PartySwapReplaceWait(void) {
     /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
     volatile u8* timer = &D_80148654;
     u8           count;
@@ -287,7 +289,7 @@ MATCH void Menu_PartySwapReplaceWait(void) {
 
 /* Refreshes the status-panel rows and the field-camera scroll. */
 /* func_801DE944 */
-MATCH void Menu_PartySwapReplaceChoose(void) {
+MATCH static void Menu_PartySwapReplaceChoose(void) {
     u8*  party;
     u8*  actor;
     u8   mode;
@@ -386,7 +388,7 @@ MATCH void Menu_PartySwapReplaceChoose(void) {
 }
 
 /* func_801DEE20 */
-MATCH void Menu_PartySwapReplaceEnd(void) {
+MATCH static void Menu_PartySwapReplaceEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
         D_80148654          = 0;
         g_MenuStep.step     = 1;
@@ -420,7 +422,7 @@ MATCH static void Menu_PartySwapSlideRows(void) {
     Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - (*counter_end * 8)) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
 }
 
-MATCH void func_801DF00C(s32 x, s32 y) {
+MATCH static void func_801DF00C(s32 x, s32 y) {
     Character* record;
     Character* party;
     s32        base_x;
