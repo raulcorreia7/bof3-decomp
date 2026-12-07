@@ -11,6 +11,7 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+BMagic_UpdateTaskSteps = { addr = 0x801EEC18, type = "func", source = "Dispatches the work task through the module head's five-handler table." }
 BMagic_DoomBreathStart = { addr = 0x801EEC88, type = "func", source = "DoomBreath effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DoomBreathBrighten = { addr = 0x801EEDD0, type = "func", source = "DoomBreath effect routine: brighten. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DoomBreathFade = { addr = 0x801EEEF4, type = "func", source = "DoomBreath effect routine: fade. Role read from the body, with the port's routine at the same address as evidence." }

@@ -1,7 +1,7 @@
 /* plp478: spawned actor turn. */
 #include "plp478_00.h"
 
-#include "overlays/plchar/shared/PlChar_RunStepScriptNinaAdult.h"
+#include "overlays/plchar/shared/PlChar_RunStepScriptNinaAdult.inc.c"
 
 /* func_801CF488 */
 MATCH void PlChar_RunSpawnedActorTurnMode(void) {
@@ -15,13 +15,14 @@ MATCH void PlChar_StartSpawnedActorTurn(void) {
     PlChar_ClaimSpawnedSlotStep();
 }
 
-#include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"
+/* Shared code, placed here for link order. */
+#include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.inc.c"
 
 /* func_801CF650 */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
+/* func_801CF694 */
+#include "overlays/plchar/shared/PlChar_UpdateCharacterModes.inc.c"
 
 /* func_801CF694 */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
 
 Callback g_PlCharReiRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
 

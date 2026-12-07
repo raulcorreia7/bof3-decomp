@@ -4,7 +4,7 @@
 static Callback s_BMagicRemedyOrbitHandlers[];
 static Callback s_BMagicRemedyMoteHandlers[];
 
-#include "overlays/bmagic/shared/func_801EEC14.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 
 /* func_801EEC80 */
 MATCH static void BMagic_RemedyStart(void) {

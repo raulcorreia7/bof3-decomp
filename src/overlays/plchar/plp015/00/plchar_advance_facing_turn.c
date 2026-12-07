@@ -2,7 +2,7 @@
 #include "plp015_00.h"
 
 /* Runs one route step script: facing 5 requests script 0x41 and facing 3 requests 0x40, the reverse of the script ids in CHAR_RUN_STEP_SCRIPT (plchar.h). */
-#include "overlays/plchar/shared/PlChar_AdvanceFacingTurn.h"
+#include "overlays/plchar/shared/PlChar_AdvanceFacingTurn.inc.c"
 
 /* func_801CF70C */
 MATCH void PlChar_UpdateLinkSlotMode(void) {
@@ -14,15 +14,14 @@ MATCH void PlChar_StartFreeFacing(void) {
     CHAR_START_FREE_FACING;
 }
 
-#include "overlays/plchar/shared/PlChar_ClaimLinkSlot.h"
-
-#include "overlays/plchar/shared/PlChar_PollScriptRequest.h"
+/* Shared code, placed here for link order. */
+#include "overlays/plchar/shared/PlChar_LinkSlotRequests.inc.c"
 
 /* func_801CFAFC */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
+/* func_801CFB40 */
+#include "overlays/plchar/shared/PlChar_UpdateCharacterModes.inc.c"
 
 /* func_801CFB40 */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
 
 Callback g_PlCharRyuRouteModeStepHandlers[3] = {PlChar_StartTurnRyu, PlChar_RunStepScriptRyu, Actor_EndRoute};
 

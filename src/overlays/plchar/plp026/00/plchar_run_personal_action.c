@@ -2,10 +2,11 @@
 #include "plp026_00.h"
 #include "engine/game/00/game_00.h"
 
-#include "overlays/plchar/shared/Char_RunFacingProbe.h"
-#include "overlays/plchar/shared/PlChar_RunGarrFieldTask.h"
+#include "overlays/plchar/shared/Char_RunFacingProbe.inc.c"
 
-#include "overlays/plchar/shared/PlChar_RunStepScript.h"
+#include "overlays/plchar/shared/PlChar_RunGarrFieldTask.inc.c"
+
+#include "overlays/plchar/shared/PlChar_RunStepScript.inc.c"
 
 MATCH void PlChar_RunAnimation(void) {
     Script_AnimStepLoop();
@@ -25,4 +26,4 @@ MATCH void PlChar_FaceFreeDirection(void) {
     CHAR_FACE_FREE_DIRECTION(func_801D06C4, PlChar_CheckFacingClearance);
 }
 
-#include "overlays/plchar/shared/PlChar_RunPersonalAction.h"
+#include "overlays/plchar/shared/PlChar_RunPersonalAction.inc.c"

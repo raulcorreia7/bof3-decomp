@@ -1,7 +1,7 @@
 /* magic088: one source file; the bytes show no boundary inside this image. */
 #include "magic088_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC20.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateBattlerMode.inc.c"
 
 static s32  BMagic_MolassesActionIndex(void);
 static void BMagic_MolassesDrawFan(void);

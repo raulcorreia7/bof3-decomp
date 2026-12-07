@@ -7,9 +7,9 @@ static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
 /* func_800C1804 */
-#include "overlays/boss/shared/Boss_RunMode.h"
+#include "overlays/boss/shared/Boss_RunMode.inc.c"
 
-#include "overlays/boss/shared/Boss_InitEnemy.h"
+#include "overlays/boss/shared/Boss_InitEnemy.inc.c"
 
 /* func_800C18AC */
 MATCH static void func_800C18AC(s32 mode) {
@@ -28,7 +28,8 @@ MATCH static void Boss_DoNothing_800C18EC(void) {
 MATCH static void Boss_DoNothing_800C18F4(void) {
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;

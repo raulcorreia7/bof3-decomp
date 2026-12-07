@@ -1,13 +1,11 @@
 /* plp478: plchar spawn actor. */
 #include "plp478_00.h"
 
-#include "overlays/plchar/shared/PlChar_SpawnActor.h"
-
-#include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
+#include "overlays/plchar/shared/PlChar_SpawnActor.inc.c"
 
 /* func_801CF27C */
 MATCH void PlChar_RunNinaAdultRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharNinaAdultRouteStepHandlers, step, g_Self);
 }
 
-#include "overlays/plchar/shared/PlChar_StartTurnNinaAdult.h"
+#include "overlays/plchar/shared/PlChar_StartTurnNinaAdult.inc.c"

@@ -3,7 +3,7 @@
 
 static const StepHandlers4 s_BMagicMightyChopCopyStepHandlers;
 
-#include "overlays/bmagic/shared/func_801EEC24.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateRingSteps.inc.c"
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
 

@@ -3,7 +3,7 @@
 
 static const StepHandlers4 s_BMagicThundrStrikeCopyStepHandlers;
 
-#include "overlays/bmagic/shared/func_801EEC28.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateEffectSteps.inc.c"
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
 

@@ -7,6 +7,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 D_801EC2E4 = { addr = 0x801EC2E4, source = "Byte the magic065 effect tests against zero in func_801EF134 and func_801EF1CC." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 s_BMagicPilferCloneStepHandlers = { addr = 0x801EEC14, source = "table of BMagic_PilferCloneTask: the routine its step byte selects" }
+BMagic_UpdateRingSteps = { addr = 0x801EEC24, type = "func", source = "Dispatches the work task through the module head's ring table." }
 BMagic_PilferStart = { addr = 0x801EEC90, type = "func", source = "Pilfer effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_PilferWait = { addr = 0x801EF08C, type = "func", source = "Pilfer effect routine: wait. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_PilferReport = { addr = 0x801EF134, type = "func", source = "Pilfer effect routine: report. Role read from the body, with the port's routine at the same address as evidence." }

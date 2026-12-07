@@ -15,7 +15,7 @@ static void Boss_ChooseBattleEndingSet3(void);
 static void Boss_EndBattleSet3(void);
 
 /* func_800C1804 */
-#include "overlays/boss/shared/Boss_RunMode.h"
+#include "overlays/boss/shared/Boss_RunMode.inc.c"
 
 /* func_800C1848 */
 MATCH static void Boss_InitEnemyScript(void) {
@@ -23,7 +23,8 @@ MATCH static void Boss_InitEnemyScript(void) {
 }
 
 /* func_800C18A0 */
-#include "overlays/boss/shared/Boss_RunStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_RunStep.inc.c"
 
 MATCH static void func_800C18E4(void) {
     Script_Select(6);
@@ -47,7 +48,8 @@ MATCH static void func_800C191C(void) {
 }
 
 /* func_800C19C8 */
-#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
 MATCH static void func_800C1A00(void) {
     EnemyBattler* work;
@@ -81,7 +83,8 @@ MATCH static void Boss_DoNothing_800C1AA0(void) {
 }
 
 /* func_800C1AA8 */
-#include "overlays/boss/shared/Boss_UpdateModeEnemy2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_UpdateModeEnemy2.inc.c"
 
 /* func_800C1AEC */
 MATCH static void Boss_InitEnemyScriptEnemy2(void) {
@@ -89,14 +92,16 @@ MATCH static void Boss_InitEnemyScriptEnemy2(void) {
 }
 
 /* func_800C1B44 */
-#include "overlays/boss/shared/Boss_UpdateStepEnemy2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_UpdateStepEnemy2.inc.c"
 
 MATCH static void Boss_EndDefeat(void) {
     BOSS_END_DEFEAT();
 }
 
 /* func_800C1C08 */
-#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.inc.c"
 
 /* func_800C1C40 */
 MATCH void Boss_DoNothing(void) {
@@ -111,7 +116,8 @@ MATCH static void Boss_DoNothing_800C1C50(void) {
 }
 
 /* func_800C1C58 */
-#include "overlays/boss/shared/Boss_UpdateModeEnemy3.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_UpdateModeEnemy3.inc.c"
 
 /* func_800C1C9C */
 MATCH static void Boss_InitEnemyActionEnemy3(void) {
@@ -119,7 +125,8 @@ MATCH static void Boss_InitEnemyActionEnemy3(void) {
 }
 
 /* func_800C1D00 */
-#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy3.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy3.inc.c"
 
 /* func_800C1D38 */
 MATCH static void Boss_DoNothing_800C1D38(void) {
@@ -133,7 +140,8 @@ MATCH static void Boss_DoNothing_800C1D40(void) {
 MATCH static void Boss_DoNothing_800C1D48(void) {
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     if ((u8)mode == 0) {
@@ -159,7 +167,8 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 MATCH static void Boss_EndBattle(void) {
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooksSet2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InstallBattleHooksSet2.inc.c"
 
 MATCH static u8 Boss_RunBattleEventSet2(u32 mode) {
     return 0;
@@ -180,7 +189,8 @@ MATCH static void Boss_EndBattleSet2(void) {
     Battle_ShowActorEntry(0);
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooksSet3.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InstallBattleHooksSet3.inc.c"
 
 MATCH static u8 Boss_RunBattleEventSet3(u32 mode) {
     return 0;

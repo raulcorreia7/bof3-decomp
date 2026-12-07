@@ -11,9 +11,9 @@ static void Boss_ChooseBattleEndingSet2(void);
 static void Boss_EndBattleSet2(void);
 
 /* func_800C1804 */
-#include "overlays/boss/shared/Boss_RunMode.h"
+#include "overlays/boss/shared/Boss_RunMode.inc.c"
 
-#include "overlays/boss/shared/Boss_InitEnemy2.h"
+#include "overlays/boss/shared/Boss_InitEnemy2.inc.c"
 
 /* func_800C18AC */
 MATCH static void func_800C18AC(s32 mode) {
@@ -37,7 +37,8 @@ MATCH void func_800C18FC(void) {
     SYS_DISPATCH_TASK(D_800C1B6C, mode, g_Self);
 }
 
-#include "overlays/boss/shared/Boss_InitEnemy3.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InitEnemy3.inc.c"
 
 /* func_800C19A4 */
 MATCH static void func_800C19A4(s32 mode) {
@@ -57,18 +58,21 @@ MATCH void Boss_DoNothing_800C19E4(void) {
 MATCH void Boss_DoNothing_800C19EC(void) {
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-#include "overlays/boss/shared/Boss_ChooseBattleEnding.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_ChooseBattleEnding.inc.c"
 
 MATCH static void Boss_EndBattle(void) {
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooksSet2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InstallBattleHooksSet2.inc.c"
 
 MATCH static u8 Boss_RunBattleEventSet2(u32 mode) {
     return 0;

@@ -3,14 +3,15 @@
 
 static Callback s_BMagicShieldBattlerStepHandlers[];
 
-static void func_801EED04(void);
+static void BMagic_ShieldStart(void);
 static s32  BMagic_ShieldVariant(void);
 
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 
 /* Clears the effect slot table, then spawns one effect on each selectable battler of the targeted side at its position. */
+/* BMagic_ShieldStart */
 /* func_801EED04 */
-MATCH static void func_801EED04(void) {
+MATCH static void BMagic_ShieldStart(void) {
     PartyMember* owner;
     u16*         dest;
     u16*         src;

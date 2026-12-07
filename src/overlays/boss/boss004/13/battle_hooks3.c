@@ -4,7 +4,7 @@ static u8   Boss_RunBattleEventSet3(u32 mode);
 static void Boss_ChooseBattleEndingSet3(void);
 static void Boss_EndBattleSet3(void);
 
-#include "overlays/boss/shared/Boss_InstallBattleHooksSet3.h"
+#include "overlays/boss/shared/Boss_InstallBattleHooksSet3.inc.c"
 
 MATCH static u8 Boss_RunBattleEventSet3(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);

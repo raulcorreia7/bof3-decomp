@@ -4,7 +4,7 @@
 static const StepHandlers4 s_BMagicChlorineCopyStepHandlers;
 static Callback            D_801EF8A4[];
 
-#include "overlays/bmagic/shared/func_801EEC28.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateEffectSteps.inc.c"
 
 /* func_801EEC98 */
 MATCH static void BMagic_ChlorineStart(void) {

@@ -1,4 +1,5 @@
-MATCH static void func_800C1934(void) {
+/* func_800C1934 */
+MATCH static void Boss_EnemyInitStep(void) {
     EnemyBattler* work;
 
     work                 = g_BattleCurrentEnemy;

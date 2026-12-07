@@ -4,7 +4,7 @@
 static Callback s_BMagicSiroccoWhirlStepHandlers[];
 static Callback s_BMagicSiroccoBurstStepHandlers[];
 
-#include "overlays/bmagic/shared/func_801EEC14.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 
 /* func_801EEC80 */
 MATCH static void BMagic_SiroccoStart(void) {

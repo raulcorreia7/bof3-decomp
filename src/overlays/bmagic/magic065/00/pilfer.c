@@ -4,7 +4,7 @@
 static void                BMagic_SetTextItemName(u8 item_id, u8 category);
 static const StepHandlers4 s_BMagicPilferCloneStepHandlers;
 
-#include "overlays/bmagic/shared/func_801EEC24.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateRingSteps.inc.c"
 
 /* Sets the steal task up from the effect battler, queues the stolen-item effect, then rolls the steal. */
 /* func_801EEC90 */

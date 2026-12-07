@@ -3,7 +3,7 @@
 
 static const StepHandlers4 g_BMagicRestTaskBStepHandlers;
 
-#include "overlays/bmagic/shared/func_801EEC24.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateRingSteps.inc.c"
 
 /* func_801EEC90 */
 MATCH static void BMagic_RestTintSet(void) {

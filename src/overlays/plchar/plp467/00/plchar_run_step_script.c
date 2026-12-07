@@ -2,7 +2,7 @@
 #include "plp467_00.h"
 #include "engine/game/00/game_00.h"
 
-#include "overlays/plchar/shared/PlChar_RunStepScript.h"
+#include "overlays/plchar/shared/PlChar_RunStepScript.inc.c"
 
 /* func_801CE610 */
 MATCH void PlChar_ClearFieldMode(void) {
@@ -14,4 +14,4 @@ MATCH void PlChar_RunPecoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharPecoRouteStepHandlers, step, g_Self);
 }
 
-#include "overlays/plchar/shared/PlChar_StartTurnPeco.h"
+#include "overlays/plchar/shared/PlChar_StartTurnPeco.inc.c"
