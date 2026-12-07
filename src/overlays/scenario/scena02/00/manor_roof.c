@@ -1,6 +1,5 @@
 /* scena02: manor roof. */
 #include "scena02_00.h"
-#include "area/map.h"
 
 /* func_801FA1F0 */
 MATCH static void Scene_ManorRoofRun(void) {

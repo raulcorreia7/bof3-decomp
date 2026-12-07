@@ -1,6 +1,5 @@
 /* scena02: one object of the overlay link; its role is not known yet. */
 #include "scena02_00.h"
-#include "area/map.h"
 
 /* func_801FB0F0 */
 MATCH static void Scene_CedarWoodsBunyanPart1Run(void) {

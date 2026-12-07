@@ -3,9 +3,6 @@
 #define FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
 #define FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
 #include "scena08_00.h"
-#include "area/map.h"
-#include "engine/area/collision/collision.h"
-#include "engine/sound/sound.h"
 
 static void Scene_SpawnTwoPartyActors(void);
 static void Scene_SetUpRei(void);

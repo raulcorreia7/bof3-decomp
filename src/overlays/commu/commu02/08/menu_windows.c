@@ -1,7 +1,6 @@
 #include "commu02_08.h"
 
 #include "overlays/commu/shared/Commu_CursorTriangle.inc.c"
-#include "common/util.h"
 
 #include "shared/Menu_DrawPortrait.inc.c"
 

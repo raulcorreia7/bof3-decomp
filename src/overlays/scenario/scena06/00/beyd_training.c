@@ -1,8 +1,5 @@
 /* scena06: beyd training. */
 #include "scena06_00.h"
-#include "area/map.h"
-#include "menu/gameui.h"
-#include "menu/message_ids.h"
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801F97C0 */

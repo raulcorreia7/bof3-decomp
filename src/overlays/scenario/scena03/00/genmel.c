@@ -1,6 +1,5 @@
 /* scena03: genmel. */
 #include "scena03_00.h"
-#include "area/map.h"
 
 /* func_801FA34C */
 MATCH static void Scene_GenmelPart1Run(void) {

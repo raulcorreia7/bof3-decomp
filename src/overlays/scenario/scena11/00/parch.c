@@ -1,6 +1,5 @@
 /* scena11: parch. */
 #include "scena11_00.h"
-#include "area/map.h"
 
 /* func_801F8B84 */
 MATCH void Scene_ParchPart1Run(void) {

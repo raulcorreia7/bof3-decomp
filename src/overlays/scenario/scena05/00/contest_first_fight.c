@@ -1,6 +1,5 @@
 /* scena05: contest first fight. */
 #include "scena05_00.h"
-#include "area/map.h"
 
 /* func_801F98A4 */
 MATCH void Scene_ContestFirstFightRun(void) {

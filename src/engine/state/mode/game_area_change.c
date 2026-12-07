@@ -1,6 +1,5 @@
 /* The request and the entry of an area change. */
 #include "engine/game/00/game_00.h"
-#include "common/copy.h"
 
 static void Game_SetAreaEntry(s32 entry_mode, s32 entry_index, s32 entry_flags);
 

@@ -1,6 +1,5 @@
 /* scena04: scenario triggers. */
 #include "scena04_00.h"
-#include "area/map.h"
 
 static s32  Scene_ShowMessage(s32 message_index);
 static void func_801F9CFC(void);

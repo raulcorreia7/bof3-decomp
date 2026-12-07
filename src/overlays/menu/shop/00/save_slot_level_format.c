@@ -1,5 +1,3 @@
-#include "shop_00.h"
-
 /* clang-format off */
 char g_SaveSlotLevelFormat[] = "%2d";
 char g_SaveSlotTimeFormat[12] = "%02d %02d";
