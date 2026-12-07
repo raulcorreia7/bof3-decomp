@@ -158,7 +158,6 @@ void UI_ListDrawAbilityRow(s16 x, s16 y, u8 shade, u8 element, volatile Ability*
 /* func_801D78A8 */
 void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height);
 
-void func_801D2304(s32 x, s32 y);
 
 /* The stat, empty and blank cell formats. */
 extern char g_BateEquipStatFormat[];
