@@ -24,7 +24,7 @@ MATCH void Battle_RunGeneIcon(void) {
 }
 
 /* func_800AD2EC */
-MATCH void Battle_GeneIconStart(void) {
+MATCH static void Battle_GeneIconStart(void) {
     volatile u8* record;
     PartyMember* ptr;
     u32          first;
@@ -64,7 +64,7 @@ MATCH void Battle_GeneIconStart(void) {
     Area_AddActor();
 }
 
-MATCH void Battle_GeneIconRun(void) {
+MATCH static void Battle_GeneIconRun(void) {
     PartyMember* work;
     Callback     funcs[2] = {Battle_GeneIconPlace, Battle_GeneIconFindSlot};
     u8           two;
@@ -132,7 +132,7 @@ MATCH static void Battle_GeneIconFindSlot(void) {
 }
 
 /* func_800AD67C */
-MATCH void Battle_EndEffect(void) {
+MATCH static void Battle_EndEffect(void) {
     Effect_Reset();
 }
 
@@ -140,7 +140,7 @@ MATCH void func_800AD69C(void) {
     Battle_DispatchEffect(&D_800969A0);
 }
 
-MATCH void func_800AD71C(void) {
+MATCH static void func_800AD71C(void) {
     volatile PartyMember* record;
     s16                   label;
     u8                    count;
@@ -172,7 +172,7 @@ MATCH void func_800AD71C(void) {
     Area_AddActor();
 }
 
-MATCH void func_800AD808(void) {
+MATCH static void func_800AD808(void) {
     u8*      work;
     Callback funcs[2] = {func_800AD8D8, func_800AD930};
 
@@ -223,7 +223,7 @@ MATCH static void func_800AD930(void) {
 }
 
 /* func_800AD9AC */
-MATCH void Battle_EndEffect_800AD9AC(void) {
+MATCH static void Battle_EndEffect_800AD9AC(void) {
     Effect_Reset();
 }
 
@@ -231,7 +231,7 @@ MATCH void func_800AD9CC(void) {
     Battle_DispatchEffect(&D_800969AC);
 }
 
-MATCH void func_800ADA4C(void) {
+MATCH static void func_800ADA4C(void) {
     PartyMember* work;
     /* FAKE: retail holds the armed work pointer in a0. */
     FAKE_REG(PartyMember*, next, "a0");
@@ -269,7 +269,7 @@ MATCH void func_800ADA4C(void) {
     work->header.mode = work->header.mode + 1;
 }
 
-MATCH void func_800ADB74(void) {
+MATCH static void func_800ADB74(void) {
     PartyMember* work;
     BattleSlot*  entries;
     BattleSlot*  entry;
@@ -302,7 +302,7 @@ MATCH void func_800ADB74(void) {
 }
 
 /* func_800ADCA4 */
-MATCH void Battle_EndEffect_800ADCA4(void) {
+MATCH static void Battle_EndEffect_800ADCA4(void) {
     Effect_Reset();
 }
 

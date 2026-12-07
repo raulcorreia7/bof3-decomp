@@ -613,68 +613,10 @@ extern BattleTemplateStats       g_BattleTemplateStats[]; /* 0x801EC364 */
 /* func_80096F3C */
 void        Battle_UpdateDamageDelay(void);
 void        Battle_UpdateMemberActEffect(void);
-void        Battle_UpdateAbilityCommandMode(void);
-/* func_80096F78 */
-void        Battle_AddMessageAndStep(void);
-void        Battle_SetCommandType(void);
-void        Battle_ChooseAbility(void);
-/* func_8009761C */
-void        Battle_RouteAbilityTarget(void);
-/* func_8009773C */
-void        Battle_UpdateAbilityCommandSubstate(void);
-void        Battle_SetCommandId(void);
-/* func_80097844 */
-void        Battle_SelectAbilityEnemyTarget(void);
-/* func_800979E4 */
-void        Battle_SelectAbilityPartyTarget(void);
-void        Battle_ResetSelectionLatch(void);
-void        Battle_SetPhaseStep(void);
-/* func_80097D1C */
-void        Battle_UpdateExamineCommandMode(void);
-/* func_80097D58 */
-void        Battle_SetAbilityTargetSide(void);
-/* func_80097DC0 */
-void        Battle_ToggleAbilityTargetSide(void);
 /* func_80097FE8 */
 void        Battle_OpenChoicePanel(void);
-/* func_800980E4 */
-void        Battle_StartExamineTarget(void);
-/* func_80098144 */
-void        Battle_SelectExamineEnemyTarget(void);
 /* func_80098254 */
 void        Battle_ConfirmExamine(void);
-/* func_800982E4 */
-void        Battle_CancelExamine(void);
-/* func_80098388 */
-void        Battle_UpdateItemCommandMode(void);
-/* func_800983C4 */
-void        Battle_AddMessageAndStep_800983C4(void);
-/* func_80098408 */
-void        Battle_StartItemCommand(void);
-/* func_80098450 */
-void        Battle_SelectItem(void);
-/* func_800989FC */
-void        Battle_RouteItemTarget(void);
-/* func_80098B08 */
-void        Battle_UpdateItemTargetMode(void);
-/* func_80098B44 */
-void        Battle_StartItemTarget(void);
-/* func_80098C18 */
-void        Battle_SelectItemEnemyTarget(void);
-/* func_80098DC4 */
-void        Battle_SelectItemPartyTarget(void);
-/* func_80098FD4 */
-void        Battle_ConfirmItem(void);
-/* func_80099114 */
-void        Battle_CancelItem(void);
-/* func_80099178 */
-void        Battle_UpdateItemTargetSideMode(void);
-/* func_800991B4 */
-void        Battle_SetItemTargetSide(void);
-/* func_80099248 */
-void        Battle_ToggleItemTargetSide(void);
-/* func_80099328 */
-void        Battle_UpdateEquipChoiceMode(void);
 /* func_80099364 */
 void        Battle_ChooseEquipAction(void);
 /* func_80099568 */
@@ -687,92 +629,23 @@ void        Battle_SelectEquipItem(void);
 void        Battle_RouteEquipItem(void);
 /* func_80099F90 */
 void        Battle_UpdateEquipItemMode(void);
-/* func_80099FCC */
-void        Battle_SetEquipTarget(void);
-void        func_8009A0A4(void);
-void        func_8009A254(void);
-/* func_8009A468 */
-void        Battle_ConfirmEquipItem(void);
-/* func_8009A518 */
-void        Battle_CancelEquipItem(void);
 void        Battle_UpdateEquipCommandMode(void);
 /* func_8009AF84 */
 void        Battle_InitItemPanel(void);
 /* func_8009B20C */
 void        Battle_ClearMenuPanels(void);
-/* func_8009B2B0 */
-void        Battle_TryEscape(void);
-void        func_8009B44C(void);
-/* func_8009B488 */
-void        Battle_StartEscapeScroll(void);
-/* func_8009B700 */
-void        Battle_ScrollEscapeOut(void);
-/* func_8009B794 */
-void        Battle_ScrollEscapeBack(void);
-/* func_8009B828 */
-void        Battle_FailEscape(void);
-void        func_8009B964(void);
 /* func_8009CF80 */
 void        Battle_SetEnemyResistance(u8* record, s32 index, s32 new_value);
 /* func_8009CFEC */
 void        Battle_MergeEnemyPanels(void);
-/* func_8009DA94 */
-void        Battle_DealNoDamage(void);
-void        func_8009DAB4(void);
-/* func_8009DBA4 */
-void        Battle_CastThunderStrike(void);
-/* func_8009DC6C */
-void        Battle_CastBoneDart(void);
-/* func_8009DD20 */
-void        Battle_CurePoison(void);
-/* func_8009DD50 */
-void        Battle_CastWhelpBreath(void);
 /* func_8009DE18 */
 extern void Battle_ApplyHeal(void);
-/* func_8009DE50 */
-void        Battle_Heal20HP(void);
-/* func_8009DE64 */
-void        Battle_Heal40HP(void);
-/* func_8009DE78 */
-void        Battle_Heal100HP(void);
 /* func_8009DE8C */
 void        Battle_HealFullHP(void);
-/* func_8009DF70 */
-void        Battle_CureStatusChance(void);
-/* func_8009DFBC */
-void        Battle_CurePoison_8009DFBC(void);
-/* func_8009DFEC */
-void        Battle_CureBlindness(void);
-/* func_8009E01C */
-void        Battle_CurePetrification(void);
-/* func_8009E04C */
-void        Battle_CureAilments(void);
-/* func_8009E07C */
-void        Battle_ReviveOneHP(void);
-/* func_8009E184 */
-void        Battle_CastChlorine(void);
-/* func_8009E1E0 */
-void        Battle_ChangePower(void);
-/* func_8009E200 */
-void        Battle_Heal20AP(void);
-/* func_8009E224 */
-void        Battle_Heal100AP(void);
 /* func_8009E248 */
 void        Battle_DrainHP(void);
 /* func_8009E500 */
 extern void Battle_DrainAP(void);
-/* func_8009E7C4 */
-void        Battle_ChangeDefense(void);
-/* func_8009E7E4 */
-void        Battle_ChangeAgility(void);
-/* func_8009E804 */
-void        Battle_InflictSleep(void);
-/* func_8009E824 */
-void        Battle_InflictConfusion(void);
-/* func_8009E844 */
-void        Battle_ReviveQuarterHP(void);
-/* func_8009E98C */
-void        Battle_ReviveFullHP(void);
 /* func_8009EA30 */
 void        Battle_CastBlind(void);
 /* func_8009EA8C */
@@ -980,86 +853,8 @@ u8          Battle_InflictStatus(s32 status_mask);
 u8          Battle_TryAddStatus(s32 status_mask);
 /* func_800A4294 */
 s16         Battle_RollHPDamage(s32 divisor);
-/* func_800A46C4 */
-void        Battle_UpdateGeneLoad(void);
-/* func_800A4700 */
-void        Battle_LoadDraArchive(void);
-/* func_800A4744 */
-void        Battle_EndDraLoad(void);
-/* func_800A47AC */
-void        Battle_OpenMenu(void);
-/* func_800A4900 */
-void        Battle_UpdateGeneChoice(void);
-/* func_800A493C */
-void        Battle_GeneChoicePick(void);
-/* func_800A4AD0 */
-void        Battle_GeneChoiceEnter(void);
-/* func_800A4B08 */
-void        Battle_GeneChoiceClose(void);
-/* func_800A4B2C */
-void        Battle_LoadRe2Archive(void);
-/* func_800A4BB4 */
-void        Battle_EndRe2Load(void);
-/* func_800A4C08 */
-void        Battle_UpdateGeneLeftList(void);
-/* func_800A4C44 */
-void        Battle_GeneLeftListBegin(void);
-/* func_800A4C70 */
-void        Battle_GeneLeftListOpen(void);
-/* func_800A4D3C */
-void        Battle_GeneLeftListPick(void);
-/* func_800A50B8 */
-void        Battle_GeneLeftListOpenConfirm(void);
-/* func_800A5120 */
-void        Battle_GeneLeftListReturn(void);
-/* func_800A5164 */
-void        Battle_GeneLeftListApply(void);
-/* func_800A5244 */
-void        Battle_GeneLeftListQuit(void);
-/* func_800A52C4 */
-void        Battle_UpdateGeneGrid(void);
-/* func_800A5300 */
-void        Battle_GeneGridBegin(void);
-/* func_800A5330 */
-void        Battle_GeneGridPick(void);
-/* func_800A5874 */
-void        Battle_GeneGridQuit(void);
-/* func_800A58F4 */
-void        Battle_GeneGridEnd(void);
-/* func_800A59AC */
-void        Battle_UpdateGeneRightList(void);
-/* func_800A59E8 */
-void        Battle_GeneRightListBegin(void);
-/* func_800A5A18 */
-void        Battle_GeneRightListOpen(void);
-/* func_800A5AE4 */
-void        Battle_GeneRightListPick(void);
-/* func_800A5DE0 */
-void        Battle_GeneRightListOpenConfirm(void);
-/* func_800A5E54 */
-void        Battle_GeneRightListReturn(void);
-/* func_800A5E98 */
-void        Battle_GeneRightListApply(void);
-/* func_800A5F80 */
-void        Battle_GeneRightListQuit(void);
-/* func_800A5FF0 */
-void        Battle_UpdateGeneStep6(void);
-/* func_800A85A8 */
-void        Battle_JumpAttackTakeOff(void);
-/* func_800A8610 */
-void        Battle_JumpAttackWaitTakeOff(void);
 /* func_800A8678 */
 void        Battle_JumpAttackAscend(void);
-/* func_800A87D4 */
-void        Battle_JumpAttackStrike(void);
-/* func_800A8A28 */
-void        Battle_JumpAttackReturnStart(void);
-/* func_800A8B40 */
-void        Battle_JumpAttackReturnArc(void);
-/* func_800A8BD0 */
-void        Battle_JumpAttackEnd(void);
-void        func_800A8CC8(void);
-void        func_800A8D3C(void);
 /* Battle_PickRandomTarget at its battle/15 address: the shared name resolves to both images' copies. */
 u8          func_800AB760(u8 excluded_slot);
 /* func_800ABBE0 */
@@ -1069,19 +864,6 @@ extern void Battle_InitEnemies(void);
 extern void Battle_LoadEncounterEnemies(void);
 /* func_800AD0A8 */
 void        Battle_SetEnemyPanelOffset(s32 enemy_slot, s32 enemy_id);
-/* func_800AD2EC */
-void        Battle_GeneIconStart(void);
-void        Battle_GeneIconRun(void);
-/* func_800AD67C */
-void        Battle_EndEffect(void);
-void        func_800AD71C(void);
-void        func_800AD808(void);
-/* func_800AD9AC */
-void        Battle_EndEffect_800AD9AC(void);
-void        func_800ADA4C(void);
-void        func_800ADB74(void);
-/* func_800ADCA4 */
-void        Battle_EndEffect_800ADCA4(void);
 /* func_800ADD44 */
 void        Battle_CommandGridIconStart(void);
 /* func_800ADE6C */
@@ -1133,28 +915,6 @@ void        Battle_CommandGridOpen(void);
 void        Battle_CommandGridSlideIn(void);
 /* func_800B16D0 */
 void        Battle_CommandGridSlideOut(void);
-/* func_800B20CC */
-void        Battle_DoNothing_800B20CC(void);
-/* func_800B2104 */
-void        Battle_DrawInventoryPanel(void);
-/* func_800B2158 */
-void        Battle_PanelSlideLeft(void);
-/* func_800B2198 */
-void        Battle_InventoryPanelSlideRight(void);
-/* func_800B21D8 */
-void        Battle_InventoryPanelSlideSettle(void);
-/* func_800B2258 */
-void        Battle_UpdateAbilityListPanel(void);
-/* func_800B22EC */
-void        Battle_AbilityListPanelSlideIn(void);
-/* func_800B232C */
-void        Battle_UpdateEquipComparePanel(void);
-/* func_800B2438 */
-void        Battle_EquipComparePanelSlideIn(void);
-/* func_800B2478 */
-void        Battle_UpdateEquipChoicePanel(void);
-/* func_800B258C */
-void        Battle_RunUseEquipPanel(void);
 /* func_801AF494 */
 /* func_801AF930 */
 void        UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
