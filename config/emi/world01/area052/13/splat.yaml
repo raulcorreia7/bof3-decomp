@@ -17,5 +17,5 @@ segments:
       - [0x4, .rodata, area052_13]
       - [0xC4, c, area052_13]
       - [0x18B8, .data, area052_13]
-      - [0x18C4, bin, area052_13_payload]
+      - [0x18C4, .data, area052_13]
   - [0x2528]
