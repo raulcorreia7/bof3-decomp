@@ -75,7 +75,7 @@ MATCH void Party_BattlersBuild(u32 order) {
         g_Game.current = battler;
         SELF_SET(battler);
         battler->header.flags = PARTY_MEMBER_FLAG_OCCUPIED;
-        entry_table           = g_PartyFieldOrder;
+        entry_table           = g_SaveData.party.order[0];
         SELF(Actor)->vars[2]  = i;
         Party_MemberLoadSprite(*((entry_table + ((order & BYTE_MASK) * 3)) + i), i & BYTE_MASK);
         SELF(Actor)->scale_flag           = 0;
@@ -83,8 +83,7 @@ MATCH void Party_BattlersBuild(u32 order) {
         SELF(Actor)->scale.y              = 65536;
         type                              = g_CharSlot[*((entry_table + ((order & BYTE_MASK) * 3)) + i)];
         g_Game.members[i].character_index = type;
-        /* g_Characters is the 0xA4-byte character-record table; g_PartyFieldOrder is at +0x5F2. */
-        record_base                       = (Character*)(g_PartyFieldOrder - 0x5F2);
+        record_base                       = g_SaveData.characters;
         g_BattlePartyBattlers[i].chr      = record_base[type];
         g_BattlePartyBattlers[i].status.field.flags.unsigned_value &= 0xFE;
         if ((order & BYTE_MASK) != 0) {

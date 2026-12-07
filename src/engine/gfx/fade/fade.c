@@ -70,34 +70,34 @@ MATCH void GFX_FadeFromWhite(void) {
 /* Advances both coordinate words of the shared target and counts its distance cell down while the step reports incomplete; then releases the thread. */
 /* func_8014EF80 */
 MATCH void GFX_ZoomToBlackSlow(void) {
-    s32  flag;
-    u16* angle;
-    u16  fade_level;
-    u16  angle_x;
-    u16  angle_z;
-    u16  offset_z;
+    s32          flag;
+    CameraAngle* angle;
+    u16          fade_level;
+    u16          angle_x;
+    u16          angle_z;
+    u16          offset_z;
 
     flag       = 2;
-    angle      = (u16*)&g_AreaCameraAngle.vx;
+    angle      = &g_AreaCameraAngle;
     fade_level = 0;
 
 loop:
     if ((GFX_FadeUpdateScreen(&fade_level, 0x400, 1, GFX_LAYER_TOP, flag) & BYTE_MASK) == 0) {
-        angle_x                  = angle[0];
+        angle_x                  = angle->vx;
         offset_z                 = g_AreaCameraOffsetZ;
         g_AreaCameraRefreshCount = flag;
         angle_x += 0xB;
-        angle[0] = angle_x;
+        angle->vx = angle_x;
         /* FAKE: hold the second coordinate load after the first store. */
         do {
-            angle_z = angle[2];
+            angle_z = angle->vz;
         } while (0);
         offset_z -= 0x32;
         /* FAKE: hold the count store ahead of the coordinate add. */
         do {
             g_AreaCameraOffsetZ = offset_z;
         } while (0);
-        angle[2] = angle_z + 0xB;
+        angle->vz = angle_z + 0xB;
         SYS_ThreadWait(1);
         /* Retail keeps this spin as a goto loop (as in GFX_SpinToBlack). */
         goto loop;
@@ -109,15 +109,15 @@ loop:
 /* Initializes two coordinates and fades them toward an endpoint while waiting for the scheduler. */
 /* func_8014F024 */
 MATCH void GFX_ZoomFromBlackSlow(void) {
-    u16  level;
-    s32  iterations;
-    s32  status;
-    s32  masked_status;
-    u16* coordinates;
-    u16* second_coordinate;
-    u16  first_value;
-    u16  second_value;
-    u16  countdown;
+    u16          level;
+    s32          iterations;
+    s32          status;
+    s32          masked_status;
+    CameraAngle* coordinates;
+    u16*         second_coordinate;
+    u16          first_value;
+    u16          second_value;
+    u16          countdown;
 
     status                   = 0;
     iterations               = 0;
@@ -133,22 +133,22 @@ MATCH void GFX_ZoomFromBlackSlow(void) {
     } while (iterations < 5);
 
     masked_status     = status & BYTE_MASK;
-    coordinates       = (u16*)&g_AreaCameraAngle.vx;
-    second_coordinate = coordinates + 2;
+    coordinates       = &g_AreaCameraAngle;
+    second_coordinate = (u16*)&coordinates->vz;
     do {
         if (masked_status == 0) {
             status = GFX_FadeUpdateScreen(&level, -0x400, 1, GFX_LAYER_TOP, TPAGE_ABR_SUB);
         }
-        first_value              = *coordinates;
-        second_value             = coordinates[2];
+        first_value              = coordinates->vx;
+        second_value             = coordinates->vz;
         g_AreaCameraRefreshCount = 2;
         first_value -= 0xB;
-        *coordinates = first_value;
+        coordinates->vx = first_value;
         /* FAKE: keep counter load ordered. */
         FAKE_BARRIER();
         countdown = g_AreaCameraOffsetZ;
         second_value -= 0xB;
-        coordinates[2] = second_value;
+        coordinates->vz = second_value;
         countdown += 0x32;
         g_AreaCameraOffsetZ = countdown;
         if ((s16)countdown == 0x5DC) {
@@ -158,7 +158,7 @@ MATCH void GFX_ZoomFromBlackSlow(void) {
         masked_status = status & BYTE_MASK;
     } while (1);
 
-    *(s16*)coordinates       = -0x2AA;
+    coordinates->vx          = -0x2AA;
     *second_coordinate       = 0x200;
     g_AreaCameraRefreshCount = 2;
     SYS_ThreadExit();
@@ -199,34 +199,34 @@ MATCH void GFX_FadeFromWhiteSlower(void) {
 /* Spins GFX_FadeUpdateScreen until it reports a nonzero masked status. */
 /* func_8014F24C */
 MATCH void GFX_ZoomToBlackSlower(void) {
-    s32  refresh_count;
-    u16* angle;
-    u16  fade_level;
-    u16  angle_x;
-    u16  angle_z;
-    u16  offset_z;
+    s32          refresh_count;
+    CameraAngle* angle;
+    u16          fade_level;
+    u16          angle_x;
+    u16          angle_z;
+    u16          offset_z;
 
     refresh_count = 2;
-    angle         = (u16*)&g_AreaCameraAngle.vx;
+    angle         = &g_AreaCameraAngle;
     fade_level    = 0;
 
 loop:
     if ((GFX_FadeUpdateScreen(&fade_level, 0x200, 1, GFX_LAYER_TOP, refresh_count) & BYTE_MASK) == 0) {
-        angle_x                  = angle[0];
+        angle_x                  = angle->vx;
         offset_z                 = g_AreaCameraOffsetZ;
         g_AreaCameraRefreshCount = refresh_count;
         angle_x += 0xB;
-        angle[0] = angle_x;
+        angle->vx = angle_x;
         /* FAKE: hold the second coordinate load after the first store. */
         do {
-            angle_z = angle[2];
+            angle_z = angle->vz;
         } while (0);
         offset_z -= 0x32;
         /* FAKE: hold the count store ahead of the coordinate add. */
         do {
             g_AreaCameraOffsetZ = offset_z;
         } while (0);
-        angle[2] = angle_z + 0xB;
+        angle->vz = angle_z + 0xB;
         SYS_ThreadWait(1);
         /* Retail keeps this spin as a goto loop (as in GFX_SpinToBlack). */
         goto loop;
@@ -236,15 +236,15 @@ loop:
 
 /* Moves two shared coordinates toward a limit while waiting for the scheduler. */
 MATCH void func_8014F2F0(void) {
-    u16  level;
-    s32  iteration;
-    s32  result;
-    s32  active_result;
-    u16* position;
-    u16* next_position;
-    u16  first_coordinate;
-    u16  second_coordinate;
-    u16  offset_z;
+    u16          level;
+    s32          iteration;
+    s32          result;
+    s32          active_result;
+    CameraAngle* position;
+    u16*         next_position;
+    u16          first_coordinate;
+    u16          second_coordinate;
+    u16          offset_z;
 
     result                   = 0;
     iteration                = 0;
@@ -260,23 +260,23 @@ MATCH void func_8014F2F0(void) {
     } while (iteration < 5);
 
     active_result = result & BYTE_MASK;
-    position      = (u16*)&g_AreaCameraAngle.vx;
-    next_position = position + 2;
+    position      = &g_AreaCameraAngle;
+    next_position = (u16*)&position->vz;
     for (;;) {
         if (active_result == 0) {
             result = GFX_FadeUpdateScreen(&level, -0x400, 1, GFX_LAYER_TOP, TPAGE_ABR_SUB);
         }
 
-        first_coordinate         = *position;
-        second_coordinate        = position[2];
+        first_coordinate         = position->vx;
+        second_coordinate        = position->vz;
         g_AreaCameraRefreshCount = 2;
         first_coordinate -= 0xB;
-        *position = first_coordinate;
+        position->vx = first_coordinate;
         /* FAKE: keep offset_z load ordered. */
         FAKE_BARRIER();
         offset_z = g_AreaCameraOffsetZ;
         second_coordinate -= 0xB;
-        position[2] = second_coordinate;
+        position->vz = second_coordinate;
         offset_z += 0x32;
         g_AreaCameraOffsetZ = offset_z;
         if ((s16)offset_z == 1500) {
@@ -286,7 +286,7 @@ MATCH void func_8014F2F0(void) {
         active_result = result & BYTE_MASK;
     }
 
-    *(s16*)position          = -0x2AA;
+    position->vx             = -0x2AA;
     *next_position           = 0x200;
     g_AreaCameraRefreshCount = 2;
     SYS_ThreadExit();
@@ -339,7 +339,7 @@ MATCH static void GFX_FadeRunBlack(s32 delta, s32 semi_trans, s32 order) {
     delta16         = delta;
     semi_trans_copy = semi_trans;
     order_copy      = order;
-    if ((delta << 0x10) <= 0) {
+    if ((s32)((u32)delta << 0x10) <= 0) {
         level = 0x7FFF;
     } else {
         level = 0;
@@ -373,7 +373,7 @@ MATCH static void GFX_FadeRunWhite(s32 delta, s32 semi_trans, s32 order) {
     delta16         = delta;
     semi_trans_copy = semi_trans;
     order_copy      = order;
-    if ((delta << 0x10) <= 0) {
+    if ((s32)((u32)delta << 0x10) <= 0) {
         level = 0x7FFF;
     } else {
         level = 0;

@@ -22,12 +22,24 @@ from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
 
 PSX_COMPILER = Path("toolchains/gcc-2.7.2-psx")
+C32_FLAGS = [
+    "gcc",
+    "-m32",
+    "-std=gnu89",
+    "-w",
+    "-funsigned-char",
+    "-DTARGET_PSX=0",
+    "-DLANGUAGE_C",
+    "-D_LANGUAGE_C",
+    "-Isrc",
+    "-Iinclude",
+    "-isystem",
+    "include/psyq",
+]
 
 
 def _c32_flags() -> tuple[str, ...]:
-    from check_c32 import FLAGS
-
-    return tuple(f for f in FLAGS if f != "-w")
+    return tuple(f for f in C32_FLAGS if f != "-w")
 
 
 def tracked_sources() -> list[str]:

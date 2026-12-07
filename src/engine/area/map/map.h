@@ -3,8 +3,7 @@
 
 #include "types.h"
 #include "psx/psyq.h"
-#include "slus/part.h"
-#include "menu/gameui.h"
+#include "area/part.h"
 #include "area/area.h"
 #include "sys/actor.h"
 

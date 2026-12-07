@@ -17,12 +17,13 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  # A newer commit replaces the run for the same branch; the byte-exact check runs locally before a push.
-  cancel-in-progress: true
+  # Cancel superseded runs on feature branches and pull requests, never on main.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   # A squash merge carries the file content the pull request's `disc-free` run already checked.
-  # Skip the push run when that check passed, so main is checked only when the content differs.
+  # Skip the push run when that check passed, unless core headers or checker scripts changed so
+  # `main` refreshes the shared `check-cache` for downstream pull requests.
   checked:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
@@ -44,7 +45,14 @@ jobs:
             head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$number" --jq .head.sha)
             passed=$(gh api "repos/$GITHUB_REPOSITORY/commits/$head/check-runs?per_page=100" \
               --jq '[.check_runs[] | select(.name == "disc-free" and .conclusion == "success")] | length > 0')
-            if [ "$passed" = true ]; then skip=true; fi
+            if [ "$passed" = true ]; then
+              files=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename') || files=
+              file_count=$(printf '%s\n' "$files" | grep -c . || true)
+              if [ "$file_count" -gt 0 ] && [ "$file_count" -lt 300 ] && \
+                 ! printf '%s\n' "$files" | grep -qE '^(include/|tools/(check_[^/]+\.py|pre_hash\.py|setup\.sh))$'; then
+                skip=true
+              fi
+            fi
           fi
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
 
@@ -101,8 +109,10 @@ jobs:
             ~/.cache/bof3-cc/rows
             ~/.cache/bof3-cc/c32
             ~/.cache/bof3-cc/hazards
-          key: check-cache-${{ runner.os }}-${{ hashFiles('tools/pre_hash.py', 'tools/check_plain.py', 'tools/check_symbol_rows.py', 'tools/check_c32.py', 'tools/check_hazards.py', 'tools/setup.sh') }}
-          restore-keys: check-cache-${{ runner.os }}-
+          key: check-cache-${{ runner.os }}-${{ hashFiles('tools/pre_hash.py', 'tools/check_plain.py', 'tools/check_symbol_rows.py', 'tools/check_c32.py', 'tools/check_hazards.py', 'tools/setup.sh') }}-${{ github.run_id }}
+          restore-keys: |
+            check-cache-${{ runner.os }}-${{ hashFiles('tools/pre_hash.py', 'tools/check_plain.py', 'tools/check_symbol_rows.py', 'tools/check_c32.py', 'tools/check_hazards.py', 'tools/setup.sh') }}-
+            check-cache-${{ runner.os }}-
       # The compiler and tracked headers only: no SDK object is downloaded or built.
       - if: steps.changes.outputs.code == 'true'
         run: tools/setup.sh --dev --no-payloads --no-sdk
