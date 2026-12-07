@@ -103,7 +103,7 @@ MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag) {
     character = &g_SaveData.characters[index];
     text_x    = x;
     label_x   = text_x + 0x26;
-    UI_TextDraw((flag == 0) ? text_x + 0x2C : label_x, (s16)(y + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (flag == 0) ? (u8*)&g_MenuLabelEquip[8] : (u8*)&g_MenuLabelEquip[0xC]);
+    UI_TextDraw((flag == 0) ? text_x + 0x2C : label_x, (s16)(y + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (flag == 0) ? g_MenuLabelExp : g_MenuLabelNext);
     if (flag == 0) {
         exp_value = character->exp;
     } else {

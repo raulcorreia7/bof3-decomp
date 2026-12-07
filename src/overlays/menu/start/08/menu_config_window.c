@@ -167,17 +167,6 @@ MATCH void Menu_DrawButtonConfigWindow(s16 x, s32 y) {
     } while ((i & BYTE_MASK) < 6U);
 }
 
-/* The 0x7E-byte six-row panel table and the seven-byte attribute tail copied out of the fixed tables at the top of this unit. */
-typedef struct MenuPanelRows {
-    u8 rows[6][0x15];
-} MenuPanelRows;
-
-ASSERT_SIZE(MenuPanelRows, 0x7E);
-
-typedef struct MenuPanelTail {
-    u8 bytes[7];
-} MenuPanelTail;
-
 /* func_801E2E90 */
 MATCH static void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     MenuPanelRows table;
@@ -189,9 +178,9 @@ MATCH static void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     u8            icon;
     s32           text_left;
 
-    table = *(MenuPanelRows*)&D_801D0E28;
+    table = D_801D0E28;
     /* Retail copies the unused attribute tail and sizes its frame with it. */
-    tail  = *(MenuPanelTail*)&D_801D0EA8;
+    tail  = D_801D0EA8;
     index = row_index & BYTE_MASK;
     /* FAKE: a second name for the row pointer reorders the allocator's pseudo numbers. */
     row   = (entry = table.rows[index]);

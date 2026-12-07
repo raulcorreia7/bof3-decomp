@@ -544,7 +544,7 @@ MATCH void Menu_ItemsConfirmDiscard(void) {
     FAKE_REG(s8*, toggle, "s1");
 
     Menu_DrawClutStrip(g_WindowClut);
-    slot = &g_StartCursorPanel;
+    slot = &g_StartPanels[10];
     UI_MessageSetVariable(0, 0xC, Item_GetRecord(D_8014850E, g_ItemCategoryIds[D_8014850E][D_80148510]));
     D_801484CC                                     = 0x1A;
     toggle                                         = (s8*)&D_8014865B;
@@ -730,7 +730,7 @@ MATCH void Menu_ItemsWaitUse(void) {
 }
 
 MATCH static void Menu_ItemsOpenPanels(void) {
-    MenuPanelTask* ptr = &D_801484BC;
+    MenuPanelTask* ptr = g_StartPanels;
     u8             value;
 
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].panel        = 6;
@@ -1148,7 +1148,7 @@ MATCH void Menu_StartChooseMember(void) {
             for (i = 0; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
                 g_UIPanelTasks[i + 4].state = 7;
             }
-            frame                                                = &g_CursorFramePanel;
+            frame                                                = &g_StartPanels[8];
             frame->active                                        = 0;
             g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group = ITEM_CATEGORY_ITEM;
             g_UIPanelTasks[MENU_START_PANEL_ITEMS].state         = 3;
