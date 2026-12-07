@@ -88,14 +88,13 @@ MATCH u8 Actor_PickChaseFacing(Actor* entity) {
 /* func_801A2ED4 */
 /* Returns the free facing of the odd or even four that is nearest to, or with the flag farthest from, the leader. */
 MATCH u8 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
-    u32 target_x;
-    u32 target_y;
-    u8  best;
-    u8  i;
-    u8  route;
-    s32 wx;
-    /* FAKE: retail keeps the y coordinate in v0. */
-    FAKE_REG(s32, wy, "v0");
+    u32        target_x;
+    u32        target_y;
+    u8         best;
+    u8         i;
+    s32        route;
+    s32        wx;
+    s32        wy;
     const s32* px;
     s32*       py;
     s32        dx;
@@ -117,8 +116,8 @@ MATCH u8 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
         if ((Actor_IsAheadBlocked(entity) & BYTE_MASK) == 0) {
             route = SELF(Actor)->direction;
             wx    = SELF(Actor)->pos.x.fixed;
-            FAKE_USE(wx); /* FAKE: preserves the retail register allocation. */
-            wy = SELF(Actor)->pos.y.fixed;
+            /* FAKE: preserves the retail register allocation. */
+            wy    = SELF(Actor)->pos.y.fixed;
             route &= 7;
             px = &g_FacingStepOffsets[route].x;
             py = &g_FacingStepY[route * 2];
