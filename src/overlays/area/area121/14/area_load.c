@@ -67,7 +67,11 @@ Callback g_AreaSteps[1] = {UI_MessageClearOnCancel};
 AreaLoad g_AreaLoad = {g_AreaSetupStream, NULL, D_801F6750,        NULL, g_AreaScripts, g_AreaScripts14, &g_AreaScripts14[5], g_AreaCameraScripts, g_AreaExits, NULL, NULL, NULL, 8, 0, 33, 0,
                        g_AreaSteps,       NULL, g_AreaAreaScripts, NULL};
 
-u8 D_801F67B4[20] = {128, 44, 31, 128, 188, 44, 31, 128, 94, 0, 130, 0, 128, 0, 104, 0, 120, 48, 31, 128};
+Callback D_801F67B4[2] = {func_801F2C80, Area_SteelBeachCameraApproach};
+
+u16 D_801F67BC[4] = {94, 130, 128, 104};
+
+Callback D_801F67C4[1] = {Area_SceneInitActor};
 
 u8 D_801F67C8[12] = {4, 49, 31, 128, 60, 50, 31, 128, 184, 50, 31, 128};
 
@@ -85,6 +89,8 @@ u8 D_801F6874[36] = {12, 67, 31, 128, 60, 69, 31, 128, 0, 0, 0, 224, 0, 224, 0, 
 
 u8 D_801F6898[12] = {84, 71, 31, 128, 76, 75, 31, 128, 36, 83, 31, 128};
 
-u8 D_801F68A4[12] = {208, 92, 31, 128, 44, 94, 31, 128, 248, 95, 31, 128};
+Callback D_801F68A4[4] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, func_801F6068};
 
-u8 D_801F68B0[11] = {104, 96, 31, 128, 244, 96, 31, 128, 0, 120, 200};
+void (*D_801F68B4[1])(void*) = {Area_DrawRisingGroundQuad};
+
+u8 D_801F68B8[3] = {0, 120, 200};

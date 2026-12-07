@@ -5,7 +5,7 @@
 
 /* func_801F4038 */
 MATCH static void Area_UpdateMode_801F4038(void) {
-    SYS_DISPATCH_BYTE(D_801F4C48 + 0x1BC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(D_801F4E04, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */
@@ -13,7 +13,7 @@ MATCH static void Area_UpdateMode_801F4038(void) {
 
 /* func_801F448C */
 MATCH static void Area_UpdateMode_801F448C(void) {
-    SYS_DISPATCH_BYTE(D_801F4C48 + 0x1E0, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(D_801F4E28, SELF(Actor)->header.mode);
 }
 
 /* Each access reloads the work cell: the stores go through its pointer, which

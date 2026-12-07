@@ -347,7 +347,7 @@ MATCH static void Area_ContestSparkEmit(void) {
     D_801F44A4->velocity_z = 0;
 
     /* The eight spark colours follow the handler table in the image's data blob. */
-    colors             = (CVECTOR*)(D_801F3DAC + 0x18);
+    colors             = D_801F3DC4;
     D_801F44A4->color  = colors[RANDOM_MASK(7)];
     D_801F44A4->active = 1;
     D_801F44A4->life   = 0x20;
@@ -426,9 +426,9 @@ MATCH static void Area_AnswerPickMessageScript_801F3C94(void) {
 
 #include "overlays/area/shared/Area_ActorSpawn.inc.c"
 
-u8 D_801F3DAC[12] = {72, 44, 31, 128, 52, 45, 31, 128, 224, 45, 31, 128};
+Callback D_801F3DAC[6] = {Area_ContestRingStart, Area_ContestRingFadeIn, Area_ContestRingSparks, Area_ContestRingWiden, Area_ContestRingFollow, Area_ContestRingFadeOut};
 
-u8 D_801F3DB8[44] = {124, 46, 31, 128, 80, 47, 31, 128, 24, 48, 31, 128, 64, 0, 0, 0, 16, 16, 64, 0, 0, 64, 0, 0, 64, 64, 0, 0, 64, 32, 0, 0, 64, 32, 32, 0, 64, 64, 64, 0, 0, 64, 64, 0};
+CVECTOR D_801F3DC4[8] = {{64, 0, 0, 0}, {16, 16, 64, 0}, {0, 64, 0, 0}, {64, 64, 0, 0}, {64, 32, 0, 0}, {64, 32, 32, 0}, {64, 64, 64, 0}, {0, 64, 64, 0}};
 
 u8 g_AreaExits[72] = {36,  3, 79, 0, 0, 36,  128, 30, 1, 2, 3, 0, 36,  11, 80, 0, 0, 189, 128, 15, 1, 2, 3, 0, 129, 1,  79, 0, 128, 59,  0,   32, 0, 2, 1, 0,
                       126, 7, 80, 0, 0, 209, 128, 15, 1, 2, 7, 0, 188, 15, 80, 0, 0, 35,  128, 11, 1, 2, 7, 0, 210, 15, 80, 0, 0,   127, 128, 7,  1, 2, 3, 0};

@@ -376,7 +376,7 @@ MATCH static void Area_LighthouseFillRect(s16 x, s16 y, s16 w, s16 h) {
 
 /* func_801F3C74 */
 MATCH static void Area_LighthouseTrailUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F6250 + 0x10, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(D_801F6260, SELF(Actor)->header.mode);
 }
 
 /* func_801F3CB8 */
@@ -412,7 +412,7 @@ MATCH static void Area_LighthouseTrailFollow(void) {
 
 /* func_801F3E04 */
 MATCH static void Area_LighthouseScatterUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F6250 + 0x18, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(D_801F6268, SELF(Actor)->header.mode);
 }
 
 /* func_801F3E48 */
@@ -478,7 +478,7 @@ MATCH static void Area_LighthouseScatterSpread(void) {
 
 /* func_801F4034 */
 MATCH static void Area_DispatchMode(void) {
-    SYS_DISPATCH_BYTE(D_801F6250 + 0x20, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(D_801F6270, SELF(Actor)->header.mode);
 }
 
 MATCH static void func_801F4078(void) {
@@ -698,7 +698,7 @@ MATCH static void Area_LighthouseDrawSpark(void) {
 
 /* func_801F4CDC */
 MATCH static void Area_LighthousePaletteUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F6250 + 0x34, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(D_801F6284, SELF(Actor)->header.step);
 }
 
 /* func_801F4D20 */
@@ -825,7 +825,7 @@ MATCH static void Area_PaletteCopyRow(s32 src_x, s32 src_y, s32 dest_x, s32 dest
 
 /* func_801F52F8 */
 MATCH static void Area_LighthouseSlideUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F6250 + 0x58, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(D_801F62A8, SELF(Actor)->header.step);
 }
 
 /* func_801F533C */
@@ -905,7 +905,7 @@ MATCH static void Area_LighthouseSlideDraw(void) {
 
 /* func_801F5608 */
 MATCH static void Area_LighthouseGlowUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F6250 + 0x6C, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(D_801F62BC, SELF(Actor)->header.step);
 }
 
 /* func_801F564C */
@@ -1146,22 +1146,29 @@ MATCH static void Area_ActorInitSlot(s32 type) {
     }
 }
 
-u8 D_801F6250[12] = {72, 44, 31, 128, 12, 45, 31, 128, 192, 46, 31, 128};
+Callback D_801F6250[4] = {func_801F2C48, Area_LighthouseTraceTune, Area_LighthouseTraceAim, Area_LighthouseTraceEnd};
 
-u8 D_801F625C[12] = {124, 48, 31, 128, 184, 60, 31, 128, 36, 61, 31, 128};
+Callback D_801F6260[2] = {Area_LighthouseTrailStart, Area_LighthouseTrailFollow};
 
-u8 D_801F6268[12] = {72, 62, 31, 128, 8, 63, 31, 128, 120, 64, 31, 128};
+Callback D_801F6268[2] = {Area_LighthouseScatterStart, Area_LighthouseScatterSpread};
 
-u8 D_801F6274[24] = {212, 64, 31, 128, 5, 11, 12, 13, 14, 6, 7, 8, 9, 10, 0, 0, 32, 77, 31, 128, 248, 77, 31, 128};
+Callback D_801F6270[2] = {func_801F4078, Area_LighthouseCrackle};
 
-u8 D_801F628C[12] = {196, 78, 31, 128, 252, 79, 31, 128, 92, 81, 31, 128};
+u8 D_801F6278[12] = {5, 11, 12, 13, 14, 6, 7, 8, 9, 10, 0, 0};
 
-u8 D_801F6298[28] = {2, 3, 4, 5, 4, 3, 0, 0, 9, 10, 11, 12, 1, 0, 0, 0, 60, 83, 31, 128, 116, 83, 31, 128, 188, 83, 31, 128};
+Callback D_801F6284[5] = {Area_LighthousePaletteStart, Area_LighthousePaletteIdle, Area_LighthousePaletteFadeIn, Area_LighthousePalettePulse, Area_LighthousePaletteFadeOut};
 
-u8 D_801F62B4[12] = {28, 84, 31, 128, 100, 84, 31, 128, 76, 86, 31, 128};
+u8 D_801F6298[16] = {2, 3, 4, 5, 4, 3, 0, 0, 9, 10, 11, 12, 1, 0, 0, 0};
 
-u8 D_801F62C0[52] = {196, 86, 31, 128, 16, 87, 31, 128, 188, 87, 31, 128, 9, 0, 0,  0, 10, 0, 0,  0,  11, 0,  0,  0,  10, 0,
-                     0,   0,  9,  0,   0,  0,  11, 0,   0,   0,  13, 0,   0, 0, 11, 0, 0,  0, 20, 20, 48, 20, 40, 38, 18, 0};
+Callback D_801F62A8[5] = {Area_LighthouseSlideStart, Area_LighthouseSlideWaitScene, Area_LighthouseSlideOut, Area_LighthouseSlideWaitSceneEnd, Area_LighthouseSlideBack};
+
+Callback D_801F62BC[4] = {Area_LighthouseGlowStart, Area_LighthouseGlowWait, Area_LighthouseGlowBrighten, Area_LighthouseGlowCycle};
+
+s32 D_801F62CC[4] = {9, 10, 11, 10};
+
+s32 D_801F62DC[4] = {9, 11, 13, 11};
+
+u8 D_801F62EC[8] = {20, 20, 48, 20, 40, 38, 18, 0};
 
 u8 g_AreaMatrix[40] = {0, 16, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 16};
 

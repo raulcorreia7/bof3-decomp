@@ -122,7 +122,7 @@ MATCH static void func_801F3130(void) {
 
 /* func_801F31A0 */
 MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F41D0 + 0xC, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE(D_801F41DC, SELF(Actor)->vars[1]);
 }
 
 MATCH void func_801F31E4(void) {
@@ -473,9 +473,8 @@ MATCH void func_801F3BE0(void) {
     }
 }
 
-u8 D_801F3C54[12] = {196, 44, 31, 128, 0, 45, 31, 128, 188, 45, 31, 128};
-
-u8 D_801F3C60[4] = {20, 46, 31, 128};
+/* D_801F3C54 */
+Callback g_AreaDesertCampTintModeHandlers[4] = {Area_DesertCampTintStart, Area_DesertCampTintBrighten, Area_DesertCampTintWaitMessage, Area_DrawScreenTintOp};
 
 u8 g_AreaExits[24] = {30, 19, 191, 0, 0, 73, 0, 16, 0, 2, 1, 0, 72, 17, 191, 0, 128, 30, 0, 20, 0, 3, 5, 0};
 
@@ -596,7 +595,9 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[6],
                        Area_CampInit};
 
-u8 D_801F41D0[24] = {8, 0, 1, 0, 4, 0, 5, 0, 7, 0, 9, 0, 228, 49, 31, 128, 120, 50, 31, 128, 32, 51, 31, 128};
+u8 D_801F41D0[12] = {8, 0, 1, 0, 4, 0, 5, 0, 7, 0, 9, 0};
+
+Callback D_801F41DC[3] = {func_801F31E4, func_801F3278, func_801F3320};
 
 u8 D_801F41E8[508] = {1,   9,   14,  22,  27,  33,  38,  42,  47,  3,   10,  16,  23,  29,  34,  39,  43,  48,  4,   12,  17,  25,  30,  35,  40,  44,  49,  6,   13,  19,  26,  31,  36,  41,
                       45,  50,  8,   8,   21,  21,  32,  37,  32,  46,  51,  0,   0,   0,   62,  65,  67,  22,  74,  78,  83,  87,  92,  63,  10,  68,  71,  75,  79,  84,  88,  93,  4,   12,

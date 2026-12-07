@@ -14,19 +14,20 @@
 #define SCRATCH_COLUMN_STRIDE 0x18
 
 /* g_SaveData.desert.clock and .days, and g_SaveData.return_point.pending and .facing, as scalars. */
-extern u16 D_80144F54;
-extern u8  D_80144F56;
-extern u8  D_801455C7;
+extern u16      D_80144F54;
+extern u8       D_80144F56;
+extern u8       D_801455C7;
 /* The battle record rows whose first byte is a slot tag. */
 /* The global state byte the area update gates on. */
-extern u8  D_801F2944;
-extern u8  D_801F2945;
-extern u8  D_801F294C;
-extern u8  D_801F294D;
-extern u8  D_801F294E;
-extern u8  D_801F294F;
-/* The payload's handler pointers, then its entry coordinate pairs at 0x14. */
-extern u8  D_801F3418[];
+extern u8       D_801F2944;
+extern u8       D_801F2945;
+extern u8       D_801F294C;
+extern u8       D_801F294D;
+extern u8       D_801F294E;
+extern u8       D_801F294F;
+/* The payload's handler pointers, then its entry coordinate pairs. */
+extern Callback D_801F3418[];
+extern u8       D_801F342C[];
 
 /* The scenario state byte the request writes. */
 

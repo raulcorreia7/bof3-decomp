@@ -274,11 +274,11 @@ MATCH s32 func_801F4FA4(void) {
     return 0;
 }
 
-u8 D_801F4FAC[12] = {72, 44, 31, 128, 168, 44, 31, 128, 104, 45, 31, 128};
+Callback D_801F4FAC[4] = {Area_MyriaRoomParticlesStop, Area_MyriaRoomParticlesEmit, Area_MyriaRoomParticlesEmitOn, Area_MyriaRoomShotsRun};
 
-u8 D_801F4FB8[12] = {40, 46, 31, 128, 144, 52, 31, 128, 60, 54, 31, 128};
+Callback D_801F4FBC[5] = {Area_MyriaRoomCellLiftPlace, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX, Area_ActorAdvanceWhenPartyAway, Area_SlideScreenDown16};
 
-u8 D_801F4FC4[36] = {124, 55, 31, 128, 216, 55, 31, 128, 232, 56, 31, 128, 128, 253, 128, 252, 0, 2, 128, 1, 29, 1, 128, 1, 9, 1, 96, 21, 51, 1, 15, 39, 1, 255, 194, 206};
+u8 D_801F4FD0[24] = {128, 253, 128, 252, 0, 2, 128, 1, 29, 1, 128, 1, 9, 1, 96, 21, 51, 1, 15, 39, 1, 255, 194, 206};
 
 u8 g_AreaExits[36] = {51, 1, 173, 0, 128, 17, 0, 96, 0, 2, 1, 0, 15, 39, 174, 0, 0, 13, 128, 7, 1, 2, 7, 0, 14, 7, 174, 0, 0, 16, 128, 39, 1, 2, 3, 0};
 

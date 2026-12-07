@@ -462,7 +462,7 @@ MATCH void func_801F3B5C(void) {
 #include "overlays/area/shared/Area_SlideActorStep.inc.c"
 
 MATCH static void func_801F3B9C(void) {
-    AREA_SLIDE_ACTOR_STEP(D_801F4DCC);
+    AREA_SLIDE_ACTOR_STEP(D_801F4DD4);
 }
 
 /* func_801F3C2C */
@@ -483,7 +483,7 @@ MATCH static void func_801F3C70(void) {
 /* func_801F3CB0 */
 /* func_801F3CB0 */
 MATCH void func_801F3CB0(void) {
-    AREA_SLIDE_ACTOR_STEP(D_801F4DE4);
+    AREA_SLIDE_ACTOR_STEP(D_801F4DEC);
 }
 
 /* Area_ClaimPartySlot1Type1 */
@@ -804,6 +804,12 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u8 D_801F4DCC[28] = {92, 59, 31, 128, 156, 59, 31, 128, 255, 0, 1, 0, 255, 0, 1, 0, 255, 0, 1, 0, 255, 0, 1, 0, 112, 60, 31, 128};
+Callback D_801F4DCC[2] = {func_801F3B5C, func_801F3B9C};
 
-u8 D_801F4DE8[48] = {176, 60, 31, 128, 254, 0, 2, 0, 254, 0, 2, 0, 254, 0, 2, 0, 254, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+s8 D_801F4DD4[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
+
+Callback D_801F4DE4[2] = {func_801F3C70, func_801F3CB0};
+
+s8 D_801F4DEC[16] = {-2, 0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0};
+
+u8 D_801F4DFC[28] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};

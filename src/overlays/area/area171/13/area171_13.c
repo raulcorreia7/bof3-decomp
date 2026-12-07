@@ -10,7 +10,7 @@ MATCH static void Area_RunStep(void) {
 }
 
 /* func_801F2CA0 */
-MATCH static void Area_StartEntryCell(void) {
+MATCH void Area_StartEntryCell(void) {
     Actor* work;
     Actor* cell;
     Actor* actor;
@@ -23,16 +23,16 @@ MATCH static void Area_StartEntryCell(void) {
     work                   = SELF(Actor);
     entry                  = COORD_INT(work->pos.x);
     pair                   = entry * 2;
-    COORD_INT(work->pos.x) = AREA_PAYLOAD_FIELD(D_801F3F5C, u8, 0x20, pair);
-    COORD_INT(work->pos.y) = AREA_PAYLOAD_FIELD(D_801F3F5C, u8, 0x21, pair);
+    COORD_INT(work->pos.x) = AREA_PAYLOAD_FIELD(D_801F3F70, u8, 0xC, pair);
+    COORD_INT(work->pos.y) = AREA_PAYLOAD_FIELD(D_801F3F70, u8, 0xD, pair);
     height                 = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
 
     z                      = -height / 2;
-    point                  = (u16*)&D_801F3F5C[0x14 + pair];
+    point                  = (u16*)&D_801F3F70[pair];
     cell                   = SELF(Actor);
     COORD_INT(cell->pos.z) = z - *point;
     cell->sort_key         = *point;
-    cell->vel.x            = (s32)(AREA_PAYLOAD_FIELD(D_801F3F5C, u8, 0x1C, entry) << 24);
+    cell->vel.x            = (s32)(AREA_PAYLOAD_FIELD(D_801F3F70, u8, 0x8, entry) << 24);
     cell->header.step += 1;
     cell->screen_y = 0;
 
@@ -63,7 +63,7 @@ MATCH void Area_PlantDoorWait(void) {
 
 /* Draft matches; shared slide body needs typed origin and update. */
 /* func_801F2F00 */
-MATCH static void Area_PlantDoorOpen(void) {
+MATCH void Area_PlantDoorOpen(void) {
     u16 screen_y;
 
     screen_y              = SELF(Actor)->screen_y + 0x10;
@@ -74,7 +74,7 @@ MATCH static void Area_PlantDoorOpen(void) {
     Area_DrawEntryCellQuads(0);
 }
 
-MATCH static void func_801F2F5C(void) {
+MATCH void func_801F2F5C(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -92,7 +92,7 @@ advance:
 }
 
 /* func_801F3000 */
-MATCH static void Area_PlantDoorClose(void) {
+MATCH void Area_PlantDoorClose(void) {
     Actor* work;
 
     work = SELF(Actor);

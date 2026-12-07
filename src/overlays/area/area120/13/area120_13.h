@@ -6,7 +6,9 @@
 
 #include "overlays/area/worlds/world03.h"
 
-extern u8 D_801F43B8[];
+extern u8       D_801F43B8[];
+extern Callback D_801F43C0[];
+extern Callback D_801F43D0[];
 
 /* The image descriptor at the head of D_801F43B8: the rectangular area the
  * overlay stores, its x/y signed and its size unsigned. */
@@ -28,7 +30,8 @@ ASSERT_SIZE(AreaScreenRect, 0x8);
 #define AREA_GAIST_SPARKS  AREA_WORK_AS(AreaEffect)
 #define AREA120_IMAGE_RECT ((AreaScreenRect*)D_801F43B8)
 
-extern u8 D_801F43E4;
+extern u8       D_801F43E4;
+extern Callback D_801F43E8[];
 
 extern u16 D_801F4FD4;
 

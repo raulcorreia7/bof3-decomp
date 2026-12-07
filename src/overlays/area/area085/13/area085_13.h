@@ -8,7 +8,7 @@
 
 extern PartyMember D_801469B8;
 /* D_801F3D2C */
-extern u8          g_AreaGarrFightFlashModeHandlers[];
+extern Callback    g_AreaGarrFightFlashModeHandlers[];
 /* D_801F3D40 */
 extern Callback    g_AreaGarrFightBlinkModeHandlers[];
 extern u8          D_801F3D4C[0x24];

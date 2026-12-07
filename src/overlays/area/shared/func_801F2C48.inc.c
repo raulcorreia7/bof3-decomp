@@ -26,24 +26,24 @@
  * banner and starts the away step when the party already stands in that cell. The BODY form also runs the area update. */
 /* func_801F2C48 (area158), func_801F2C48 (area160), func_801F2C48 (area161), func_801F2C48 (area162),
  * func_801F2C48 (area163), func_801F2C48 (area164), func_801F2C48 (area165), func_801F2C48 (area166), func_801F3484 (area157) */
-#define AREA_START_ENTRY_CELL(payload, screen_y_value, edge)                \
-    Actor* work;                                                            \
-    Actor* cell;                                                            \
-    Actor* actor;                                                           \
-    s32    entry;                                                           \
-    s32    pair;                                                            \
-    s16    screen_y;                                                        \
-    work                     = g_Self;                                      \
-    entry                    = work->pos.x.part.integer;                    \
-    pair                     = entry * 2;                                   \
-    work->direction          = work->pos.y.part.integer == 0;               \
-    cell                     = g_Self;                                      \
-    cell->pos.x.part.integer = AREA_PAYLOAD_FIELD(payload, u8, 0x14, pair); \
-    cell->pos.y.part.integer = AREA_PAYLOAD_FIELD(payload, u8, 0x15, pair); \
-    cell->screen_y           = 0;                                           \
-    cell->header.step += 1;                                                 \
+#define AREA_START_ENTRY_CELL(cells, screen_y_value, edge)             \
+    Actor* work;                                                       \
+    Actor* cell;                                                       \
+    Actor* actor;                                                      \
+    s32    entry;                                                      \
+    s32    pair;                                                       \
+    s16    screen_y;                                                   \
+    work                     = g_Self;                                 \
+    entry                    = work->pos.x.part.integer;               \
+    pair                     = entry * 2;                              \
+    work->direction          = work->pos.y.part.integer == 0;          \
+    cell                     = g_Self;                                 \
+    cell->pos.x.part.integer = AREA_PAYLOAD_FIELD(cells, u8, 0, pair); \
+    cell->pos.y.part.integer = AREA_PAYLOAD_FIELD(cells, u8, 1, pair); \
+    cell->screen_y           = 0;                                      \
+    cell->header.step += 1;                                            \
     AREA_ENTRY_CELL_AWAY_STEP(screen_y_value, edge)
 
-#define AREA_START_WORK_AT_ENTRY_CELL_BODY(payload, screen_y_value) \
-    AREA_START_ENTRY_CELL(payload, screen_y_value, 1);              \
+#define AREA_START_WORK_AT_ENTRY_CELL_BODY(cells, screen_y_value) \
+    AREA_START_ENTRY_CELL(cells, screen_y_value, 1);              \
     Area_Update()

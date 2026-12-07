@@ -10,10 +10,10 @@ MATCH void Area_Update(void) {
 
 /* func_801F3418 */
 MATCH static void Area_UpdateStep_801F3418(void) {
-    SYS_DISPATCH_BYTE(D_801F3718 + 0x20, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(D_801F3738, SELF(Actor)->header.step);
 }
 
-MATCH static void func_801F345C(void) {
+MATCH void func_801F345C(void) {
     Actor* scratch;
     Actor* work;
     s32    index;
@@ -46,7 +46,7 @@ reset:
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_ActorAdvanceTimer.inc.c"
 
-MATCH static void func_801F35B8(void) {
+MATCH void func_801F35B8(void) {
     u16 screen_y;
 
     screen_y              = SELF(Actor)->screen_y + 16;

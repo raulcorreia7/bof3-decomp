@@ -3,14 +3,14 @@
 
 /* func_801F2C88 */
 MATCH static void Area_MyriaWorkersLiftUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4A68 + 0x20, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(D_801F4A88, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/func_801F2C48.inc.c"
 
 /* func_801F2CCC */
-MATCH static void Area_MyriaWorkersLiftStart(void) {
+MATCH void Area_MyriaWorkersLiftStart(void) {
     Actor* work;
     Actor* cell;
     Actor* actor;

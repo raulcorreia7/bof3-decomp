@@ -228,4 +228,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u8 D_801F37F8[8] = {72, 44, 31, 128, 12, 45, 31, 128};
+/* D_801F37F8 */
+Callback g_AreaActorStepHandlers[2] = {func_801F2C48, func_801F2D0C};

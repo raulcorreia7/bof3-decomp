@@ -28,7 +28,7 @@ MATCH void Area_FairyVillageDolphinInitSpins(void) {
 #include "overlays/area/shared/Area_UpdateSpin.inc.c"
 
 /* func_801F2E0C */
-MATCH static void Area_ClearActor(void) {
+MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
 

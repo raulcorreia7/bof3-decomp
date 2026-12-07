@@ -9,7 +9,7 @@
 /* Run the handler a byte value selects out of a callback table. The index keeps
  * its own type: a signed scenario mode byte loads with lb, an unsigned step
  * byte with lbu. */
-#define SYS_DISPATCH_BYTE(handlers, byte)         ((Callback*)(handlers))[(byte)]()
+#define SYS_DISPATCH_BYTE(handlers, byte)         (handlers)[(byte)]()
 
 /* SYS_DISPATCH_BYTE as one block; FAKE: the index shift of a call at function entry stays after the ra store (84.46% without, 99.85% with). */
 #define SYS_DISPATCH_INDEX(handlers, index) \

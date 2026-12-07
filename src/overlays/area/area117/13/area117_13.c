@@ -142,7 +142,7 @@ MATCH static void Area_FactoryEntranceDrawGate(void) {
 
 /* func_801F33B4 */
 MATCH static void Area_FactoryEntrancePanelUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4624 + 0x20, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(D_801F4644, SELF(Actor)->header.step);
 }
 
 /* func_801F33F8 */
@@ -267,28 +267,28 @@ MATCH static void Area_FactoryEntranceDrawPanelLine(void) {
 /* Area_ClaimPartySlot2Type3 */
 /* func_801F3D70 */
 MATCH static void Area_ClaimPartySlot2Type3(void) {
-    Area_ClaimPartyActor(2, (D_801F4624 + 0x3Cu), 3);
+    Area_ClaimPartyActor(2, (D_801F4658 + 0x8u), 3);
 }
 
 /* Area_ClaimPartySlot2Type4 */
 /* Area_ClaimPartySlot2Type4 */
 /* func_801F3DF0 */
 MATCH static void Area_ClaimPartySlot2Type4(void) {
-    Area_ClaimPartyActor(2, (D_801F4624 + 0x48u), 4);
+    Area_ClaimPartyActor(2, (D_801F4658 + 0x14u), 4);
 }
 
 /* Area_ClaimPartySlot2Type5 */
 /* Area_ClaimPartySlot2Type5 */
 /* func_801F3E70 */
 MATCH static void Area_ClaimPartySlot2Type5(void) {
-    Area_ClaimPartyActor(2, (D_801F4624 + 0x48u), 5);
+    Area_ClaimPartyActor(2, (D_801F4658 + 0x14u), 5);
 }
 
 /* Area_ClaimPartySlot2Type2 */
 /* Area_ClaimPartySlot2Type2 */
 /* func_801F3EF0 */
 MATCH static void Area_ClaimPartySlot2Type2(void) {
-    Area_ClaimPartyActor(2, (D_801F4624 + 0x54u), 2);
+    Area_ClaimPartyActor(2, (D_801F4658 + 0x20u), 2);
 }
 
 /* func_801F3F70 */
@@ -442,14 +442,14 @@ MATCH s32 func_801F4534(s32 x, s32 y) {
     return 1;
 }
 
-u8 D_801F4624[12] = {96, 44, 31, 128, 8, 46, 31, 128, 0, 47, 31, 128};
+Callback D_801F4624[6] = {Area_FactoryEntranceGateStart, Area_FactoryEntranceGateWait,  Area_FactoryEntranceGateSlideOut,
+                          Area_FactoryEntranceGateOpen,  Area_FactoryEntranceGateRaise, Area_FactoryEntranceGateClosed};
 
-u8 D_801F4630[12] = {92, 47, 31, 128, 36, 48, 31, 128, 172, 48, 31, 128};
+u8 D_801F463C[8] = {0, 12, 13, 15, 12, 13, 15, 17};
 
-u8 D_801F463C[20] = {0, 12, 13, 15, 12, 13, 15, 17, 248, 51, 31, 128, 200, 52, 31, 128, 144, 53, 31, 128};
+Callback D_801F4644[5] = {Area_FactoryEntrancePanelStart, Area_FactoryEntrancePanelShown, Area_FactoryEntrancePanelFall, Area_FactoryEntrancePanelHidden, Area_FactoryEntrancePanelRise};
 
-u8 D_801F4650[52] = {76, 54, 31, 128, 204, 54, 31, 128, 84, 46, 84, 43, 81, 48, 81, 41, 0,  0, 40, 0,  40, 48, 28, 38, 38, 0,
-                     0,  0,  0,  0,   40,  0,  38, 38,  18, 38, 38, 0,  0,  0,  0,  0,  40, 0, 38, 38, 18, 38, 38, 0,  0,  0};
+u8 D_801F4658[44] = {84, 46, 84, 43, 81, 48, 81, 41, 0, 0, 40, 0, 40, 48, 28, 38, 38, 0, 0, 0, 0, 0, 40, 0, 38, 38, 18, 38, 38, 0, 0, 0, 0, 0, 40, 0, 38, 38, 18, 38, 38, 0, 0, 0};
 
 u8 g_AreaExits[180] = {64, 9,  49,  0, 128, 11, 0,   85, 0, 2, 5,  0, 64, 5,  117, 0, 0,   14, 128, 20, 1, 2, 3,  0, 13, 20, 117, 0, 0, 63, 128, 5,  1, 2, 7, 0,
                        1,  21, 118, 0, 0,   14, 128, 8,  1, 2, 7,  0, 33, 19, 117, 0, 0,   10, 128, 70, 1, 2, 7,  0, 11, 70, 117, 0, 0, 34, 128, 19, 1, 2, 3, 0,
