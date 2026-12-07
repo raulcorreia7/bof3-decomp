@@ -1,7 +1,11 @@
 #include "logo/logo.h"
 
+static void Logo_WaitFrame(void);
+
+static void Logo_FadeOutAudio(void);
+
 /* func_801CEA98 */
-MATCH s32 Logo_DrawFrame(void) { /* func_801CEA98 */
+MATCH static s32 Logo_DrawFrame(void) { /* func_801CEA98 */
     u_long* vlc_data;
     u_long* frame;
     u_long* next_buf;
@@ -45,7 +49,7 @@ MATCH s32 Logo_DrawFrame(void) { /* func_801CEA98 */
 /* Unlifted post-main companions; signatures follow their call sites. */
 
 /* func_801CEBFC */
-MATCH void Logo_StopStream(void) { /* func_801CEBFC */
+MATCH static void Logo_StopStream(void) { /* func_801CEBFC */
     Logo_FadeOutAudio();
     StUnSetRing();
     CdReady(0, 0);
@@ -59,7 +63,7 @@ MATCH void Logo_StopStream(void) { /* func_801CEBFC */
 }
 
 /* func_801CEC88 */
-MATCH void Logo_WaitFrame(void) { /* func_801CEC88 */
+MATCH static void Logo_WaitFrame(void) { /* func_801CEC88 */
     while (D_801EB46C != 0) {
     }
 }
@@ -94,7 +98,7 @@ MATCH s32 Logo_FadeInAudio(void) { /* func_801CED48 */
 }
 
 /* func_801CEDA4 */
-MATCH void Logo_FadeOutAudio(void) { /* func_801CEDA4 */
+MATCH static void Logo_FadeOutAudio(void) { /* func_801CEDA4 */
     int level;
 
     for (level = 0x80; level >= 0; level -= 2) {

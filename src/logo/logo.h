@@ -41,15 +41,10 @@ extern u32          D_801ECEC0; /* end of the BSS __SN_ENTRY_POINT clears */
 
 /* Functions, in address order. */
 void Logo_Init(s32 work_base, u_long disc_lba);
-void Logo_InitDisplay(void);
 void Logo_FlipDisplay(void);
 s32  Logo_StartStream(u_long disc_lba);
-s32  Logo_DrawFrame(void);
-void Logo_StopStream(void);
-void Logo_WaitFrame(void);
 void Logo_DecodeSlice(void);
 s32  Logo_FadeInAudio(void);
-void Logo_FadeOutAudio(void);
 void Logo_Main(void);
 
 #endif
