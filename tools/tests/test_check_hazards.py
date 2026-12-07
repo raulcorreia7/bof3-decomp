@@ -67,3 +67,6 @@ def test_a_cast_that_differs_only_in_signedness_is_no_site() -> None:
     assert not sign_only("from 'void (*)(u8)' to 'void (*)(s32)'")
     assert not sign_only("from 'u8 (*)(void)' to 'void (*)(void)'")
     assert sign_only("from 'void (*)(u8)' to 'void (*)(s8)'")
+    assert not sign_only("from 's16 (*)(void)' to 'u16 (*)(void)'")
+    assert not sign_only("from 'short int (*)(void)' to 'short unsigned int (*)(void)'")
+    assert sign_only("from 's16 (*)(u8)' to 's16 (*)(s8)'")

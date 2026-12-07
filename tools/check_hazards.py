@@ -57,18 +57,21 @@ Site = tuple[str, str, str]
 
 
 def sign_only(message: str) -> bool:
-    """Return whether a cast-function-type message names two types that differ only in signedness.
+    """Return whether a cast-function-type message names two types that differ only in parameter signedness.
 
     gcc 13 warns on `void (*)(s8)` to `void (*)(u8)`, gcc 16 does not; the scan drops them so it reads the same on
-    every gcc. A signedness difference moves no register on the PS1 or on a host, and the hazard is a different width,
-    a pointer or a return value.
+    every gcc. A callee reads its own low bits of a parameter, so signedness at the same width moves nothing. A return
+    type must be identical: a caller reading the whole register sees a different value for s16 and u16.
     """
     m = CAST_TYPES.search(message)
     if not m:
         return False
-    src = SIGN.sub("", m[2] or m[1])
-    dst = SIGN.sub("", m[4] or m[3])
-    return src == dst
+    src, dst = m[2] or m[1], m[4] or m[3]
+    ret_src, sep, args_src = src.partition(" (*)(")
+    ret_dst, _, args_dst = dst.partition(" (*)(")
+    if not sep or ret_src != ret_dst:
+        return False
+    return SIGN.sub("", args_src) == SIGN.sub("", args_dst)
 
 
 def parse(stderr: str) -> dict[Site, list[str]]:
