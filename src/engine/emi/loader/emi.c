@@ -466,8 +466,7 @@ MATCH static void EMI_UpdateStream(void) {
         u8* read_progress = &g_EmiStream.state;
 
         if (*read_progress == 2) {
-            *read_progress = 3;
-            PORT_EMI_ARCHIVE_LOADED();
+            *read_progress   = 3;
             g_EmiStreamFlags = 0;
         }
     }
