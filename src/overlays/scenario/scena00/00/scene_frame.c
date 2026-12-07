@@ -1226,8 +1226,8 @@ MATCH static void func_801F9868(void) {
                     u16* pal2;
 
                     i    = 0;
-                    pal1 = MEM_PTR(u16, AREA_PALETTE_ARENA_33E00);
-                    pal2 = MEM_PTR(u16, AREA_PALETTE_WORK + 0x600u);
+                    pal1 = g_AreaPaletteArena[3];
+                    pal2 = g_AreaPaletteCopy[3];
                     for (; i < 16; i++) {
                         pal1[i + 0x40] = pal1[i + 0x50];
                         pal2[i + 0x40] = pal2[i + 0x50];

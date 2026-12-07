@@ -509,8 +509,8 @@ MATCH static void Battle_CopyPalette(void) {
     const u16* src;
 
     i    = 0u;
-    dest = MEM_PTR(u16, 0x80037C00u);
-    src  = MEM_PTR(const u16, 0x80033C00u);
+    dest = g_AreaPaletteCopy[2];
+    src  = g_AreaPaletteArena[2];
     do {
         *dest++ = *src++;
         i++;

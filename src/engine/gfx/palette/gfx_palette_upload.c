@@ -20,7 +20,7 @@ MATCH void GFX_PaletteReset(void) {
 
     for (row = AREA_PALETTE_ROWS - 4; row < AREA_PALETTE_ROWS; row++) {
         column   = 0;
-        row_base = (u16*)((u8*)MEM_PTR(const u16, AREA_PALETTE_ARENA) + row * AREA_PALETTE_ROW);
+        row_base = (u16*)((u8*)g_AreaPaletteArena[0] + row * AREA_PALETTE_ROW);
         while (column < AREA_PALETTE_COLORS) {
             row_base[column] = 0;
             column++;
@@ -28,7 +28,7 @@ MATCH void GFX_PaletteReset(void) {
     }
 
     for (row = 0; row < AREA_PALETTE_ROWS; row++) {
-        memcpy((u8*)g_GraphicsPaletteDest + row * AREA_PALETTE_ROW, (u8*)MEM_PTR(const u16, AREA_PALETTE_ARENA) + row * AREA_PALETTE_ROW, AREA_PALETTE_ROW);
+        memcpy((u8*)g_GraphicsPaletteDest + row * AREA_PALETTE_ROW, (u8*)g_AreaPaletteArena[0] + row * AREA_PALETTE_ROW, AREA_PALETTE_ROW);
     }
 }
 
@@ -42,8 +42,8 @@ MATCH void GFX_PaletteCopy(s32 slot) {
     u32        offset;
 
     count     = 0u;
-    base_dest = MEM_PTR(u16, AREA_PALETTE_WORK);
-    base_src  = MEM_PTR(const u16, 0x80033800u);
+    base_dest = g_AreaPaletteCopy[0];
+    base_src  = g_AreaPaletteArena[0];
     offset    = (slot & BYTE_MASK) * 0x100u;
     dest      = base_dest + offset;
     src       = base_src + offset;
