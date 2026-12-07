@@ -150,7 +150,6 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
             state->cursor = next_cursor;
         default:
         block_29:
-            result = selection & BYTE_MASK;
-            return result;
+            return selection & BYTE_MASK;
     }
 }

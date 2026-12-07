@@ -7,8 +7,7 @@ MATCH s32 Game_IsScenarioAtMost(u8** cursor) {
     result = **cursor;
     if (g_SceneRecord.ubyte > result) {
         /* the global is at or below the record byte */
-        result = 0;
-        return result;
+        return 0;
     }
     result = 1;
     return result;

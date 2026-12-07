@@ -7,8 +7,7 @@ MATCH s32 Game_IsScenarioEqual(u8** cursor) {
 
     result = **cursor;
     if (g_SceneRecord.ubyte != result) {
-        result = 0;
-        return result;
+        return 0;
     }
     result = 1;
     return result;
@@ -20,8 +19,7 @@ MATCH s32 Game_IsAreaEqual(u8** cursor) {
 
     result = **cursor;
     if (g_GameAreaId != result) {
-        result = 0;
-        return result;
+        return 0;
     }
     result = 1;
     return result;
@@ -41,8 +39,7 @@ MATCH s32 Game_IsScenarioStateEqual(u8** cursor) {
     result = **cursor;
     /* FAKE: retail reads g_ScenarioState.state_04 as RecordKey. */
     if ((*(RecordKey*)&g_ScenarioState.step).ubyte != result) {
-        result = 0;
-        return result;
+        return 0;
     }
     result = 1;
     return result;
@@ -56,8 +53,7 @@ MATCH s32 Game_IsCellTypeEqual(u8** cursor) {
 
     result = **cursor;
     if (g_GameCellType != result) {
-        result = 0;
-        return result;
+        return 0;
     }
     result = 1;
     return result;
@@ -80,8 +76,7 @@ MATCH s32 Game_IsLeaderEqual(u8** cursor) {
 
     result = **cursor;
     if (g_Game.members[0].chr.character_id != result) {
-        result = 0;
-        return result;
+        return 0;
     }
     result = 1;
     return result;

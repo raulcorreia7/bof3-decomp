@@ -7,8 +7,7 @@ MATCH s32 Game_IsScriptVar0Equal(u8** cursor) {
 
     result = **cursor;
     if (g_ScriptVars[0] != result) {
-        result = 0;
-        return result;
+        return 0;
     }
     result = 1;
     return result;
@@ -20,8 +19,7 @@ MATCH s32 Game_IsScriptVar1Equal(u8** cursor) {
 
     result = **cursor;
     if (g_ScriptVars[1] != result) {
-        result = 0;
-        return result;
+        return 0;
     }
     result = 1;
     return result;
@@ -33,8 +31,7 @@ MATCH s32 Game_IsScriptVar2Equal(u8** cursor) {
 
     result = **cursor;
     if (g_ScriptVars[2] != result) {
-        result = 0;
-        return result;
+        return 0;
     }
     result = 1;
     return result;
@@ -46,8 +43,7 @@ MATCH s32 Game_IsScriptVar3Equal(u8** cursor) {
 
     result = **cursor;
     if (g_ScriptVars[3] != result) {
-        result = 0;
-        return result;
+        return 0;
     }
     result = 1;
     return result;
