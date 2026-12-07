@@ -421,4 +421,4 @@ Callback g_BMagicEffectModeHandlers[2] = {BMagic_LastResortRingUpdate, BMagic_La
 /* D_801F08B8 */
 static Callback s_BMagicLastResortRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
 /* D_801F08C4 */
-Callback        g_BMagicLastResortBeamStepHandlers[4]                         = {BMagic_LastResortBeamWait, BMagic_LastResortBeamRise, BMagic_LastResortBeamShrink, BMagic_LastResortBeamEnd};
+Callback        g_BMagicLastResortBeamStepHandlers[4] = {BMagic_LastResortBeamWait, BMagic_LastResortBeamRise, BMagic_LastResortBeamShrink, BMagic_LastResortBeamEnd};

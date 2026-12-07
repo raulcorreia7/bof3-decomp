@@ -344,8 +344,9 @@ MATCH static void BMagic_BlizzardTargetCenter(void) {
 }
 
 /* D_801EEC10 */
-static const StepHandlers5 s_BMagicBlizzardShardStepHandlers = {{BMagic_BlizzardShardStart, BMagic_BlizzardShardGrow, Effect_CountDownTickerAndStep, Effect_CountDownTimerStep, Effect_CountDownAndEnd}};
+static const StepHandlers5 s_BMagicBlizzardShardStepHandlers = {
+    {BMagic_BlizzardShardStart, BMagic_BlizzardShardGrow, Effect_CountDownTickerAndStep, Effect_CountDownTimerStep, Effect_CountDownAndEnd}};
 
 /* D_801F0408 */
 Offset2 g_BMagicBlizzardShardOffsets[16] = {{-131072, -65536}, {-131072, 65536}, {-65536, -131072}, {-65536, 131072}, {0, -98304},       {0, 98304},       {0, -196608},     {0, 196608},
-                          {65536, -98304},   {65536, 98304},   {65536, -163840},  {65536, 163840},  {131072, -131072}, {131072, 131072}, {262144, -65536}, {262144, 65536}};
+                                            {65536, -98304},   {65536, 98304},   {65536, -163840},  {65536, 163840},  {131072, -131072}, {131072, 131072}, {262144, -65536}, {262144, 65536}};

@@ -105,7 +105,7 @@ MATCH static void BMagic_SuddenDeathTargetStart(void) {
     if (claimed != GAME_NONE) {
         offset                                  = claimed << 5;
         claims                                  = SELF(PartyMember);
-        g_BMagicSuddenDeathOrbits[offset + 1]                  = 1;
+        g_BMagicSuddenDeathOrbits[offset + 1]   = 1;
         count                                   = SELF(PartyMember);
         FIELD(PartyMember*, D_801F0470, offset) = claims;
         count->param.timer++;
@@ -152,12 +152,12 @@ MATCH static void BMagic_SuddenDeathBurstSpawn(void) {
         if (slot != GAME_NONE) {
             off                                  = slot << 5;
             task                                 = SELF(PartyMember);
-            g_BMagicSuddenDeathOrbits[off + 1]                  = 0;
-            g_BMagicSuddenDeathOrbits[off + 4]                  = i;
+            g_BMagicSuddenDeathOrbits[off + 1]   = 0;
+            g_BMagicSuddenDeathOrbits[off + 4]   = i;
             FIELD(PartyMember*, D_801F0470, off) = task;
             val                                  = ((i >> 1) & 0x70) + (RANDOM_MASK(0xF)) + 1;
-            g_BMagicSuddenDeathOrbits[off + 10]                 = val;
-            g_BMagicSuddenDeathOrbits[off + 8]                  = 0x40 - val;
+            g_BMagicSuddenDeathOrbits[off + 10]  = val;
+            g_BMagicSuddenDeathOrbits[off + 8]   = 0x40 - val;
             SELF(PartyMember)->param.timer++;
         }
         i++;

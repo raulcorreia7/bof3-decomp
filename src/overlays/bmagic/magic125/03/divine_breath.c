@@ -397,10 +397,10 @@ MATCH static void BMagic_DivineBreathMoteDrawRing(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801F05D8 */
-Callback        g_BMagicEffectModeHandlers[5] = {BMagic_DivineBreathBeamUpdate, BMagic_DivineBreathBeamWallRun, BMagic_DivineBreathBeamPlace, Effect_Rise, Effect_RiseUntilTimerZero};
+Callback        g_BMagicEffectModeHandlers[5]           = {BMagic_DivineBreathBeamUpdate, BMagic_DivineBreathBeamWallRun, BMagic_DivineBreathBeamPlace, Effect_Rise, Effect_RiseUntilTimerZero};
 /* D_801F05EC */
-static Callback s_BMagicDivineBreathBeamStepHandlers[6]                 = {BMagic_DivineBreathBurstWait,  BMagic_DivineBreathBurstShrink, BMagic_DivineBreathBurstFade,
-                                                 BMagic_DivineBreathMoteUpdate, BMagic_DivineBreathMoteLaunch,  BMagic_DivineBreathMoteOrbit};
+static Callback s_BMagicDivineBreathBeamStepHandlers[6] = {BMagic_DivineBreathBurstWait,  BMagic_DivineBreathBurstShrink, BMagic_DivineBreathBurstFade,
+                                                           BMagic_DivineBreathMoteUpdate, BMagic_DivineBreathMoteLaunch,  BMagic_DivineBreathMoteOrbit};
 
 /* D_801F0604 */
 BattleEffect g_BMagicDivineBreathEffects[64] = {0};

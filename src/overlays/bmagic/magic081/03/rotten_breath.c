@@ -277,9 +277,9 @@ MATCH static void BMagic_RottenBreathMoteDraw(void) {
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* D_801EEC04 */
-static const StepHandlers4 s_BMagicRottenBreathStepHandlers = {{BMagic_RottenBreathStart, BMagic_RottenBreathWaitScript, BMagic_RottenBreathCloudSpawn, BMagic_RottenBreathEnd}};
+static const StepHandlers4 s_BMagicRottenBreathStepHandlers      = {{BMagic_RottenBreathStart, BMagic_RottenBreathWaitScript, BMagic_RottenBreathCloudSpawn, BMagic_RottenBreathEnd}};
 /* D_801EEC14 */
-static const StepHandlers3 s_BMagicRottenBreathCloudStepHandlers                       = {{BMagic_RottenBreathCloudStart, BMagic_RottenBreathCloudSpawnMotes, Effect_TickOnZeroTick}};
+static const StepHandlers3 s_BMagicRottenBreathCloudStepHandlers = {{BMagic_RottenBreathCloudStart, BMagic_RottenBreathCloudSpawnMotes, Effect_TickOnZeroTick}};
 
 /* D_801EEC20 */
 static const StepHandlers4 s_BMagicRottenBreathMoteStepHandlers = {{BMagic_RottenBreathMoteStart, BMagic_RottenBreathMoteSwirl, BMagic_RottenBreathMoteFly, BMagic_RottenBreathMoteEnd}};

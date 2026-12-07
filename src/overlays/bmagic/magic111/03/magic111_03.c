@@ -222,6 +222,6 @@ MATCH static void BMagic_PrismDrawFlash(void) {
 Callback g_BMagicEffectModeHandlers[3] = {BMagic_PrismActorUpdate, BMagic_PrismWaveUpdate, BMagic_PrismFlashUpdate};
 
 /* D_801EFAA8 */
-static Callback s_BMagicPrismWaveStepHandlers[4] = {BMagic_PrismWaveStart, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};
+static Callback s_BMagicPrismWaveStepHandlers[4]  = {BMagic_PrismWaveStart, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};
 /* D_801EFAB8 */
 static Callback s_BMagicPrismFlashStepHandlers[3] = {BMagic_PrismFlashWait, Effect_CountUpByTwoAndStep, Effect_TickOnTimerZero_801EF914};

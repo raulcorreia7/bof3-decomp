@@ -29,7 +29,7 @@ u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));                                                                                         \
     WAVE_SHADE                = SELF(PartyMember)->pick.variant * 12;                                                                                                                             \
     WAVE_HEIGHT               = FIXED_MUL(rsin(0), 64);                                                                                                                                           \
-    WAVE_ANGLE                = g_BMagicSnapWaveAngles[SELF(PartyMember)->facing] << 7;                                                                                                                       \
+    WAVE_ANGLE                = g_BMagicSnapWaveAngles[SELF(PartyMember)->facing] << 7;                                                                                                           \
     g_ScratchPadVectors[3].vx = (u32)rsin(WAVE_ANGLE) >> 5;                                                                                                                                       \
     g_ScratchPadVectors[3].vy = (u32)rcos(WAVE_ANGLE) >> 5;                                                                                                                                       \
     g_ScratchPadVectors[3].vz = FIXED_MUL(rsin(0), WAVE_HEIGHT);                                                                                                                                  \
@@ -38,7 +38,7 @@ u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
         SetPolyG4(prim);                                                                                                                                                                          \
         SetSemiTrans(prim, 1);                                                                                                                                                                    \
         WAVE_HEIGHT               = FIXED_MUL(rsin(i << 7), 64);                                                                                                                                  \
-        WAVE_ANGLE                = ((g_BMagicSnapWaveAngles[SELF(PartyMember)->facing] + i) & 0x1F) << 7;                                                                                                    \
+        WAVE_ANGLE                = ((g_BMagicSnapWaveAngles[SELF(PartyMember)->facing] + i) & 0x1F) << 7;                                                                                        \
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[3].vx;                                                                                                                                    \
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[3].vy;                                                                                                                                    \
         g_ScratchPadVectors[0].vz = g_ScratchPadVectors[3].vz + (lift);                                                                                                                           \

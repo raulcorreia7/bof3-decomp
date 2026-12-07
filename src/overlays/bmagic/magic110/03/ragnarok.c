@@ -397,9 +397,9 @@ Callback g_BMagicEffectModeHandlers[3] = {BMagic_RagnarokSpriteChild, BMagic_Rag
 /* D_801F0478 */
 static Callback s_BMagicRagnarokSpriteChildStepHandlers[5] = {Effect_CountDownTimerStep, BMagic_RagnarokSpriteInit, BMagic_RagnarokSpriteRise, BMagic_RagnarokSpriteClimb, BMagic_RagnarokSpriteLeave};
 /* D_801F048C */
-Callback        g_BMagicRagnarokRingStepHandlers[4]                              = {BMagic_RagnarokRingInit, BMagic_RagnarokRingGrow, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
+Callback        g_BMagicRagnarokRingStepHandlers[4]        = {BMagic_RagnarokRingInit, BMagic_RagnarokRingGrow, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
 /* D_801F049C */
-static Callback s_BMagicRagnarokSparkStepHandlers[2]                              = {BMagic_RagnarokSparkInit, BMagic_RagnarokSparkFade};
+static Callback s_BMagicRagnarokSparkStepHandlers[2]       = {BMagic_RagnarokSparkInit, BMagic_RagnarokSparkFade};
 
 /* D_801F04A4 */
 Offset2 g_BMagicRagnarokSparkOffsets[6] = {{131072, 0}, {-262144, 0}, {-65536, 196608}, {-163840, -327680}, {131072, 131072}, {131072, -196608}};

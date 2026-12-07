@@ -363,9 +363,9 @@ MATCH static void BMagic_BarrierSparkDraw(void) {
 Callback g_BMagicEffectModeHandlers[3] = {BMagic_BarrierDiscUpdate, BMagic_BarrierRingUpdate, BMagic_BarrierSparkRun};
 
 /* D_801F0360 */
-static Callback s_BMagicBarrierDiscStepHandlers[3] = {BMagic_BarrierDiscGrow, BMagic_BarrierDiscWait, BMagic_BarrierDiscEnd};
+static Callback s_BMagicBarrierDiscStepHandlers[3]  = {BMagic_BarrierDiscGrow, BMagic_BarrierDiscWait, BMagic_BarrierDiscEnd};
 /* D_801F036C */
-static Callback s_BMagicBarrierRingStepHandlers[6] = {Effect_CountUpAndStep,         BMagic_BarrierRingGrow,   BMagic_BarrierRingHold,
-                                                      Effect_CountDownTickerAndStep, BMagic_BarrierRingShrink, BMagic_BarrierRingEnd};
+static Callback s_BMagicBarrierRingStepHandlers[6]  = {Effect_CountUpAndStep,         BMagic_BarrierRingGrow,   BMagic_BarrierRingHold,
+                                                       Effect_CountDownTickerAndStep, BMagic_BarrierRingShrink, BMagic_BarrierRingEnd};
 /* D_801F0384 */
-static Callback s_BMagicBarrierSparkStepHandlers[3]                      = {Effect_NextStepOnLastTick, BMagic_BarrierSparkWait, BMagic_BarrierSparkFall};
+static Callback s_BMagicBarrierSparkStepHandlers[3] = {Effect_NextStepOnLastTick, BMagic_BarrierSparkWait, BMagic_BarrierSparkFall};

@@ -536,20 +536,26 @@ MATCH static void BMagic_WeretigerStreakGrow(void) {
     g_BMagicWeretigerActiveRing->outer.fixed += g_BMagicWeretigerActiveRing->outer_speed;
     g_BMagicWeretigerActiveRing->inner_speed = g_BMagicWeretigerActiveRing->inner_speed * 5 / 4;
     g_BMagicWeretigerActiveRing->outer_speed = g_BMagicWeretigerActiveRing->outer_speed * 5 / 4;
-    BMagic_WeretigerStreakDrawLine(g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle), COORD_INT(g_BMagicWeretigerActiveRing->inner)), g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle), COORD_INT(g_BMagicWeretigerActiveRing->inner)),
-                                   g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle), COORD_INT(g_BMagicWeretigerActiveRing->outer)), g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle), COORD_INT(g_BMagicWeretigerActiveRing->outer)));
-    BMagic_WeretigerStreakDrawLine(
-        g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle + 1), COORD_INT(g_BMagicWeretigerActiveRing->inner)), g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle + 1), COORD_INT(g_BMagicWeretigerActiveRing->inner)),
-        g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle + 1), COORD_INT(g_BMagicWeretigerActiveRing->outer)), g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle + 1), COORD_INT(g_BMagicWeretigerActiveRing->outer)));
-    BMagic_WeretigerStreakDrawLine(
-        g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle + 2), COORD_INT(g_BMagicWeretigerActiveRing->inner)), g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle + 2), COORD_INT(g_BMagicWeretigerActiveRing->inner)),
-        g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle + 2), COORD_INT(g_BMagicWeretigerActiveRing->outer)), g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle + 2), COORD_INT(g_BMagicWeretigerActiveRing->outer)));
-    BMagic_WeretigerStreakDrawLine(
-        g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle + 3), COORD_INT(g_BMagicWeretigerActiveRing->inner)), g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle + 3), COORD_INT(g_BMagicWeretigerActiveRing->inner)),
-        g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle + 3), COORD_INT(g_BMagicWeretigerActiveRing->outer)), g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle + 3), COORD_INT(g_BMagicWeretigerActiveRing->outer)));
-    BMagic_WeretigerStreakDrawLine(
-        g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle + 4), COORD_INT(g_BMagicWeretigerActiveRing->inner)), g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle + 4), COORD_INT(g_BMagicWeretigerActiveRing->inner)),
-        g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle + 4), COORD_INT(g_BMagicWeretigerActiveRing->outer)), g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle + 4), COORD_INT(g_BMagicWeretigerActiveRing->outer)));
+    BMagic_WeretigerStreakDrawLine(g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle), COORD_INT(g_BMagicWeretigerActiveRing->inner)),
+                                   g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle), COORD_INT(g_BMagicWeretigerActiveRing->inner)),
+                                   g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle), COORD_INT(g_BMagicWeretigerActiveRing->outer)),
+                                   g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle), COORD_INT(g_BMagicWeretigerActiveRing->outer)));
+    BMagic_WeretigerStreakDrawLine(g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle + 1), COORD_INT(g_BMagicWeretigerActiveRing->inner)),
+                                   g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle + 1), COORD_INT(g_BMagicWeretigerActiveRing->inner)),
+                                   g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle + 1), COORD_INT(g_BMagicWeretigerActiveRing->outer)),
+                                   g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle + 1), COORD_INT(g_BMagicWeretigerActiveRing->outer)));
+    BMagic_WeretigerStreakDrawLine(g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle + 2), COORD_INT(g_BMagicWeretigerActiveRing->inner)),
+                                   g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle + 2), COORD_INT(g_BMagicWeretigerActiveRing->inner)),
+                                   g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle + 2), COORD_INT(g_BMagicWeretigerActiveRing->outer)),
+                                   g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle + 2), COORD_INT(g_BMagicWeretigerActiveRing->outer)));
+    BMagic_WeretigerStreakDrawLine(g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle + 3), COORD_INT(g_BMagicWeretigerActiveRing->inner)),
+                                   g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle + 3), COORD_INT(g_BMagicWeretigerActiveRing->inner)),
+                                   g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle + 3), COORD_INT(g_BMagicWeretigerActiveRing->outer)),
+                                   g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle + 3), COORD_INT(g_BMagicWeretigerActiveRing->outer)));
+    BMagic_WeretigerStreakDrawLine(g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle + 4), COORD_INT(g_BMagicWeretigerActiveRing->inner)),
+                                   g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle + 4), COORD_INT(g_BMagicWeretigerActiveRing->inner)),
+                                   g_BMagicWeretigerActiveRing->x + FIXED_MUL(rcos(g_BMagicWeretigerActiveRing->angle + 4), COORD_INT(g_BMagicWeretigerActiveRing->outer)),
+                                   g_BMagicWeretigerActiveRing->y + FIXED_MUL(rsin(g_BMagicWeretigerActiveRing->angle + 4), COORD_INT(g_BMagicWeretigerActiveRing->outer)));
     if (COORD_INT(g_BMagicWeretigerActiveRing->outer) > 0x1C0) {
         g_BMagicWeretigerActiveRing->active = 0;
         g_BMagicWeretigerActiveRing->mode   = 0;
@@ -761,17 +767,18 @@ MATCH static void BMagic_ProjectCell(s32 px, s32 py, AreaCell* out) {
 }
 
 /* D_801EEC10 */
-static const StepHandlers12 s_BMagicWeretigerStepHandlers = {{BMagic_WeretigerPose, BMagic_WeretigerWaitPose, BMagic_WeretigerFocusActor, BMagic_WeretigerBurst, BMagic_DoNothing, BMagic_WeretigerCopyAlloc,
-                                           BMagic_WeretigerFreeFadeTarget, BMagic_DoNothing_801EF29C, BMagic_WeretigerLoadForm, BMagic_WeretigerFadeIn, BMagic_WeretigerWaitScript,
-                                           BMagic_WeretigerReturn}};
+static const StepHandlers12 s_BMagicWeretigerStepHandlers = {{BMagic_WeretigerPose, BMagic_WeretigerWaitPose, BMagic_WeretigerFocusActor, BMagic_WeretigerBurst, BMagic_DoNothing,
+                                                              BMagic_WeretigerCopyAlloc, BMagic_WeretigerFreeFadeTarget, BMagic_DoNothing_801EF29C, BMagic_WeretigerLoadForm, BMagic_WeretigerFadeIn,
+                                                              BMagic_WeretigerWaitScript, BMagic_WeretigerReturn}};
 
 /* D_801EEC40 */
 static const StepHandlers4 s_BMagicWeretigerChildStepHandlers = {{BMagic_WeretigerCopyUpdate, BMagic_WeretigerBurstUpdate, BMagic_WeretigerImageUpdate, BMagic_DispatchEffectStep}};
 
 /* D_801EEC50 */
-static const StepHandlers3 s_BMagicWeretigerCopyStepHandlers = {{BMagic_WeretigerNextStep, BMagic_WeretigerCopyDispatch, Effect_End}};
+static const StepHandlers3 s_BMagicWeretigerCopyStepHandlers  = {{BMagic_WeretigerNextStep, BMagic_WeretigerCopyDispatch, Effect_End}};
 /* D_801EEC5C */
-static const StepHandlers5 s_BMagicWeretigerBurstStepHandlers = {{BMagic_WeretigerBurstStart, BMagic_WeretigerBurstSpawn, BMagic_WeretigerBurstGrow, BMagic_WeretigerBurstWaitOwner, BMagic_WeretigerBurstEnd}};
+static const StepHandlers5 s_BMagicWeretigerBurstStepHandlers = {
+    {BMagic_WeretigerBurstStart, BMagic_WeretigerBurstSpawn, BMagic_WeretigerBurstGrow, BMagic_WeretigerBurstWaitOwner, BMagic_WeretigerBurstEnd}};
 
 /* D_801EEC70 */
 static const StepHandlers3 s_BMagicWeretigerImageStepHandlers = {{BMagic_WeretigerImagePlay, BMagic_WeretigerImageNext, BMagic_WeretigerImageEnd}};

@@ -201,9 +201,9 @@ MATCH static void BMagic_NotingSparkleEnd(void) {
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_NotingTargetUpdate};
 
 /* D_801EF8A4 */
-static Callback g_BMagicNotingTargetStepHandlers[4] = {BMagic_NotingTargetStart, BMagic_NotingTargetFadeUp, BMagic_NotingTargetFadeDown, Effect_TickOnZeroTick};
+static Callback g_BMagicNotingTargetStepHandlers[4]  = {BMagic_NotingTargetStart, BMagic_NotingTargetFadeUp, BMagic_NotingTargetFadeDown, Effect_TickOnZeroTick};
 /* D_801EF8B4 */
-static Callback s_BMagicNotingSparkleStepHandlers[3]                       = {BMagic_NotingSparkleDraw, BMagic_NotingSparklePlace, BMagic_NotingSparkleEnd};
+static Callback s_BMagicNotingSparkleStepHandlers[3] = {BMagic_NotingSparkleDraw, BMagic_NotingSparklePlace, BMagic_NotingSparkleEnd};
 
 /* D_801EF8C0 */
 BattleEffect g_BMagicNotingEffects[64] = {0};

@@ -168,7 +168,8 @@ MATCH static void BMagic_IceblastDrawSpires(void) {
             g_ScratchPadVectors[3].vz   = g_ScratchPadVectors[0].vz;
             g_ScratchPad.cells.words[1] = 0x100 - row * 41;
             g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[row * 8 + (i & 7)];
-            setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]), -(g_BMagicIceblastVertexJitter[row * 8 + (i & 7)] + row * 72));
+            setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
+                      -(g_BMagicIceblastVertexJitter[row * 8 + (i & 7)] + row * 72));
             g_ScratchPad.cells.words[1] = 0x100 - (row + 1) * 41;
             g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[(row + 1) * 8 + (i & 7)];
             setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
@@ -247,7 +248,8 @@ MATCH static void BMagic_IceblastDrawSpiresInner(void) {
             g_ScratchPadVectors[3].vz   = g_ScratchPadVectors[1].vz;
             g_ScratchPad.cells.words[1] = 0x100 - row * 41;
             g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[row * 8 + (i & 7)];
-            setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]), -(g_BMagicIceblastVertexJitter[row * 8 + (i & 7)] + row * 72));
+            setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
+                      -(g_BMagicIceblastVertexJitter[row * 8 + (i & 7)] + row * 72));
             g_ScratchPad.cells.words[1] = 0x100 - (row + 1) * 41;
             g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[(row + 1) * 8 + (i & 7)];
             setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
@@ -381,7 +383,8 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
         } else {
             g_ScratchPad.cells.words[0] += SELF(PartyMember)->arg.count * 4;
         }
-        setVector(&center, FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.words[0]), -(g_BMagicIceblastVertexJitter[row * 8 + (i / 8 & 7)] + row * 72));
+        setVector(&center, FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.words[0]),
+                  -(g_BMagicIceblastVertexJitter[row * 8 + (i / 8 & 7)] + row * 72));
         if (SELF(PartyMember)->param.timer & 1) {
             center.vz -= 0x24;
         }

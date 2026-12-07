@@ -199,7 +199,8 @@ MATCH static void BMagic_EyeBeamDrawPath(void) {
     func_801AFE18();
     angle = g_BMagicEyeBeamState.angle;
     x     = g_BMagicEyeBeamState.origin.vx;
-    setVector(&g_BMagicEyeBeamSpan.current.pos, x, g_BMagicEyeBeamState.origin.vy + ((g_BMagicEyeBeamState.offset * rcos(angle)) >> 4), g_BMagicEyeBeamState.origin.vz + ((g_BMagicEyeBeamState.offset * rsin(angle)) << 4));
+    setVector(&g_BMagicEyeBeamSpan.current.pos, x, g_BMagicEyeBeamState.origin.vy + ((g_BMagicEyeBeamState.offset * rcos(angle)) >> 4),
+              g_BMagicEyeBeamState.origin.vz + ((g_BMagicEyeBeamState.offset * rsin(angle)) << 4));
     BMagic_ProjectSpan(&g_BMagicEyeBeamSpan.current);
     step = 0x1000;
     i    = 0;
@@ -221,7 +222,7 @@ MATCH static void BMagic_EyeBeamSparksClear(void) {
     u8 i;
 
     g_BMagicEyeBeamSparkCursor = g_BMagicEyeBeamState.sparks;
-    i          = 0;
+    i                          = 0;
     do {
         i++;
         g_BMagicEyeBeamSparkCursor->active = 0;
@@ -233,7 +234,7 @@ MATCH static void BMagic_EyeBeamSparksClear(void) {
 MATCH static void BMagic_EyeBeamSparksSpawn(void) {
     u8 i;
     g_BMagicEyeBeamSparkCursor = g_BMagicEyeBeamState.sparks;
-    i          = 0;
+    i                          = 0;
     do {
         if (g_BMagicEyeBeamSparkCursor->active == 0) {
             g_BMagicEyeBeamSparkCursor->active = 1;
@@ -275,7 +276,7 @@ MATCH static u8 BMagic_EyeBeamSparksDraw(void) {
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100));
     func_801AFE18();
-    drawn      = 0;
+    drawn                      = 0;
     g_BMagicEyeBeamSparkCursor = g_BMagicEyeBeamState.sparks;
     for (i = 0; i < 8; i++) {
         if (g_BMagicEyeBeamSparkCursor->active != 0) {
@@ -284,7 +285,7 @@ MATCH static u8 BMagic_EyeBeamSparksDraw(void) {
             origin[2] = g_BMagicEyeBeamState.origin.vz + ((g_BMagicEyeBeamSparkCursor->offset * rsin(g_BMagicEyeBeamSparkCursor->angle)) << 4);
             Camera_ProjectPoint(origin, &screen);
             BMagic_EyeBeamSparkDrawDisc(screen.vx, screen.vy, g_BMagicEyeBeamSparkCursor->life, GFX_COLOR_NEUTRAL, 0);
-            drawn              = 1;
+            drawn                              = 1;
             g_BMagicEyeBeamSparkCursor->angle  = g_BMagicEyeBeamSparkCursor->angle + 128;
             g_BMagicEyeBeamSparkCursor->offset = g_BMagicEyeBeamSparkCursor->offset - 96;
             g_BMagicEyeBeamSparkCursor->life   = g_BMagicEyeBeamSparkCursor->life - 1;

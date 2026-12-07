@@ -4,7 +4,8 @@
 static void     BMagic_TornadoStart(void);
 static Callback s_BMagicTornadoMoteTaskStepHandlers[];
 
-static void func_801EF118(void);
+/* func_801EF118 */
+static void BMagic_TornadoOrbitWait(void);
 static void BMagic_TornadoSlotUpdate(void);
 /* func_801EF638 */
 static void BMagic_TornadoFunnelMatrix(void);
@@ -19,7 +20,7 @@ MATCH static void BMagic_TornadoTask(void) {
     PartyMember* saved_battler;
     u8           i;
 
-    BMagic_DispatchTaskPair(BMagic_TornadoStart, func_801EF118);
+    BMagic_DispatchTaskPair(BMagic_TornadoStart, BMagic_TornadoOrbitWait);
     Battle_ProjectRange();
 
     BMAGIC_RUN_EFFECT_SLOTS(g_BMagicTornadoEffects, BMagic_TornadoSlotUpdate);
@@ -100,7 +101,8 @@ MATCH static void BMagic_TornadoStart(void) {
 }
 
 /* Moves the effect one step around a circle. */
-MATCH static void func_801EF118(void) {
+/* func_801EF118 */
+MATCH static void BMagic_TornadoOrbitWait(void) {
     u8           angle;
     s16*         cell;
     PartyMember* work;

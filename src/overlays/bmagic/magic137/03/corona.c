@@ -281,7 +281,7 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801F00F8 */
-Callback        g_BMagicEffectModeHandlers[3] = {BMagic_CoronaRayUpdate, BMagic_CoronaFlashUpdate, Effect_DispatchStep};
+Callback        g_BMagicEffectModeHandlers[3]    = {BMagic_CoronaRayUpdate, BMagic_CoronaFlashUpdate, Effect_DispatchStep};
 /* D_801F0104 */
-static Callback s_BMagicCoronaRayStepHandlers[8]                 = {BMagic_CoronaRayStart,     BMagic_ChillRayGrow,   BMagic_CoronaRayHold,           Effect_Drift,
-                                                 Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};
+static Callback s_BMagicCoronaRayStepHandlers[8] = {BMagic_CoronaRayStart,     BMagic_ChillRayGrow,   BMagic_CoronaRayHold,    Effect_Drift,
+                                                    Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};

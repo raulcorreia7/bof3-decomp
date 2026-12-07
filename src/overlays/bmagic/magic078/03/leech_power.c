@@ -345,7 +345,8 @@ MATCH void Effect_PlayCueAtTick(void) {
     SELF(PartyMember)->arg.count = count + 1;
 }
 
-MATCH void func_801F014C(void) {
+/* func_801F014C */
+MATCH void Effect_ApproachTarget(void) {
     func_800AF2B4((BattleRange*)g_BattleEffectBattler, 0x30);
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) + 0x10;
     if (Battle_IsInRangeDepth((BattleRange*)g_BattleEffectBattler, 0x1C000) != 0) {

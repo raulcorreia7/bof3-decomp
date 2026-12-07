@@ -5,12 +5,12 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern s16                 D_1F800004;
-extern StepHandlers6       g_BMagicReviveModeHandlers;
-extern Callback            g_BMagicRevivePillarStepHandlers[];
+extern s16           D_1F800004;
+extern StepHandlers6 g_BMagicReviveModeHandlers;
+extern Callback      g_BMagicRevivePillarStepHandlers[];
 /* The number of effects each type spawns. */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect        g_BMagicReviveEffects[];
+extern BattleEffect  g_BMagicReviveEffects[];
 #define BMAGIC_EFFECT_SLOTS g_BMagicReviveEffects
 #define BMAGIC_EFFECT_COUNT 64
 

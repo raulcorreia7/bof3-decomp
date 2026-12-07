@@ -348,9 +348,9 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801EEC04 */
-static const StepHandlers5 s_BMagicChillStepHandlers = {{BMagic_ChillStart, Effect_CountDownTimerCallSelector, BMagic_ChillWaitChildren, BMagic_ChillSpawnMarks, Effect_StartOnZeroTick}};
+static const StepHandlers5 s_BMagicChillStepHandlers      = {{BMagic_ChillStart, Effect_CountDownTimerCallSelector, BMagic_ChillWaitChildren, BMagic_ChillSpawnMarks, Effect_StartOnZeroTick}};
 /* D_801EEC18 */
-static const StepHandlers3 s_BMagicChillEnemyStepHandlers                = {{BMagic_ChillEnemyStart, Effect_AddActor, Effect_End}};
+static const StepHandlers3 s_BMagicChillEnemyStepHandlers = {{BMagic_ChillEnemyStart, Effect_AddActor, Effect_End}};
 
 /* D_801F04B8 */
 Callback        g_BMagicEffectModeHandlers[4]     = {BMagic_ChillRayRun, BMagic_ChillFlashRun, BMagic_ChillShardUpdate, BMagic_ChillEnemyRun};

@@ -432,7 +432,7 @@ MATCH static void BMagic_SilenceDrawTriangle(void) {
 /* D_801F0530 */
 static Callback s_BMagicSilenceOrbitStepHandlers[4] = {BMagic_SilenceOrbitStart, BMagic_SilenceOrbitSpin, BMagic_SilenceOrbitWait, BMagic_SilenceOrbitEnd};
 /* D_801F0540 */
-static Callback s_BMagicSilenceRiseStepHandlers[2]                       = {BMagic_SilenceRiseStart, BMagic_SilenceTriangleRise};
+static Callback s_BMagicSilenceRiseStepHandlers[2]  = {BMagic_SilenceRiseStart, BMagic_SilenceTriangleRise};
 
 /* D_801F0548 */
 u8 g_BMagicSilenceRadiusScales[4] = {6, 4, 3, 2};

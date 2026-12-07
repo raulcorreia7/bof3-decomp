@@ -19,6 +19,7 @@ Effect_MarkDamagedOnZeroTick = { addr = 0x801EEDA0, type = "func", source = "Whe
 BMagic_DispatchEffectMode = { addr = 0x801EEE00, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic044." }
 BMagic_EvilEyeBeamUpdate = { addr = 0x801EEE44, type = "func", source = "Runs the beam's step handler and draws the thin or wide beam by its variant in magic044 (Evil Eye)." }
 BMagic_EvilEyeBeamAim = { addr = 0x801EEEFC, type = "func", source = "Takes the facing and heading from the source and the target battler for the beam in magic044 (Evil Eye)." }
+BMagic_EvilEyeBeamSeek = { addr = 0x801EF138, type = "func", source = "Guides the Evil Eye beam toward the target, recording its trail until impact." }
 BMagic_EvilEyeBeamTrail = { addr = 0x801EF320, type = "func", source = "EvilEye effect routine: beam trail. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_EndTrail = { addr = 0x801EF478, type = "func", source = "Clears the trail, counts the timer down, and finishes the effect at zero." }
 BMagic_EvilEyeBeamDrawThin = { addr = 0x801EF4E0, type = "func", source = "EvilEye effect routine: beam draw thin. Role read from the body, with the port's routine at the same address as evidence." }

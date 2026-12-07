@@ -13,6 +13,7 @@ g_BattleEffects = { addr = 0x801EC330, source = "Battle effect work records (str
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 BMagic_TornadoTask = { addr = 0x801EEC04, type = "func", source = "Tornado effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TornadoStart = { addr = 0x801EED0C, type = "func", source = "Tornado effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_TornadoOrbitWait = { addr = 0x801EF118, type = "func", source = "Orbits the Tornado center while sub-effects run, then marks targets damaged." }
 BMagic_DispatchEffectMode = { addr = 0x801EF1E0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic059." }
 BMagic_TornadoFunnelUpdate = { addr = 0x801EF224, type = "func", source = "Dispatches Tornado funnel steps and draws its 16 spinning wind bands." }
 BMagic_TornadoFunnelStart = { addr = 0x801EF4C4, type = "func", source = "Resets Tornado funnel counters and advances step." }

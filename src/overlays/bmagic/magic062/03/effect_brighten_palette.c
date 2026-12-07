@@ -244,5 +244,5 @@ MATCH static void BMagic_CeleritySpikeBounce(void) {
 /* D_801F0C10 */
 Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_CelerityAuraUpdate, BMagic_CeleritySpikeUpdate};
 /* D_801F0C18 */
-static Callback s_BMagicCelerityAuraStepHandlers[9] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero,   Effect_CountDownAndStep, Effect_LaunchFromRing, BMagic_CeleritySpikeDrop,
-                                                       BMagic_CeleritySpikeBounce,         BMagic_SteroidsSpikeSpin,       BMagic_SteroidsSpikeOrbit};
+static Callback s_BMagicCelerityAuraStepHandlers[9] = {Effect_CountUpAndStep,    Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero,   Effect_CountDownAndStep,  Effect_LaunchFromRing,
+                                                       BMagic_CeleritySpikeDrop, BMagic_CeleritySpikeBounce,     BMagic_SteroidsSpikeSpin, BMagic_SteroidsSpikeOrbit};

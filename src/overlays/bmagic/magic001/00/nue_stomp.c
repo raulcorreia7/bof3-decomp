@@ -16,7 +16,8 @@ static void BMagic_NueStompFall(void);
 
 /* D_801EEC10 */
 static const StepHandlers11 s_BMagicNueStompChildStepHandlers = {{BMagic_NueStompChildBegin, BMagic_NueStompChildLeap, BMagic_NueStompChildRise, BMagic_NueStompChildDrop, BMagic_NueStompChildCrouch,
-                                           BMagic_NueStompChildBounce, BMagic_NueStompFall, BMagic_NueStompChildStomp, BMagic_NueStompChildLand, BMagic_NueStompChildDim, BMagic_NueStompChildFade}};
+                                                                  BMagic_NueStompChildBounce, BMagic_NueStompFall, BMagic_NueStompChildStomp, BMagic_NueStompChildLand, BMagic_NueStompChildDim,
+                                                                  BMagic_NueStompChildFade}};
 static void                 BMagic_NueStompEndWhenChildDone_801EFA14(void);
 static void                 BMagic_NueStompJumpStart(void);
 
@@ -31,7 +32,7 @@ static void                BMagic_NueStompJumpChildRise(void);
 
 /* D_801EEC48 */
 static const Callback s_BMagicNueStompJumpChildStepHandlers[7] = {BMagic_NueStompJumpChildBegin, BMagic_NueStompJumpChildRise, BMagic_NueStompJumpChildHover, BMagic_NueStompJumpChildReturn,
-                                       Effect_PrimeTintOnScriptReady, BMagic_NueStompJumpChildDim,  BMagic_NueStompJumpChildFade};
+                                                                  Effect_PrimeTintOnScriptReady, BMagic_NueStompJumpChildDim,  BMagic_NueStompJumpChildFade};
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 

@@ -47,14 +47,14 @@ MATCH static void BMagic_DeathStart(void) {
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 96; i++) {
-        slot                  = BMagic_DeathSparkAlloc();
-        row                   = slot << 5;
-        D_801EFA14[slot << 3] = SELF(PartyMember);
-        g_BMagicDeathOrbits[row + 1]   = 0;
-        g_BMagicDeathOrbits[row + 4]   = i;
-        growth                = ((i >> 1) & 0x70) + RANDOM_MASK(0xF) + 1;
-        g_BMagicDeathOrbits[row + 10]  = growth;
-        g_BMagicDeathOrbits[row + 8]   = 0x40 - growth;
+        slot                          = BMagic_DeathSparkAlloc();
+        row                           = slot << 5;
+        D_801EFA14[slot << 3]         = SELF(PartyMember);
+        g_BMagicDeathOrbits[row + 1]  = 0;
+        g_BMagicDeathOrbits[row + 4]  = i;
+        growth                        = ((i >> 1) & 0x70) + RANDOM_MASK(0xF) + 1;
+        g_BMagicDeathOrbits[row + 10] = growth;
+        g_BMagicDeathOrbits[row + 8]  = 0x40 - growth;
         SELF(PartyMember)->param.timer += 1;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
