@@ -30,15 +30,6 @@ s32 func_801F3194();
         }                                                   \
     }
 
-void Area_PillarHold(void);
-void Area_PillarRise(void);
-void Area_PillarSink(void);
-void Area_PillarStart(void);
-void Area_TickTaskTimer(void);
 void Area_DrawTimedStep(void);
-void Area_LeaningPillarHurt(void);
-void Area_LeaningPillarSink(void);
-void Area_TickTaskTimer_801F3388(void);
-void func_801F32A8(void);
 
 #endif
