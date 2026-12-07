@@ -11,6 +11,7 @@ Every miss is appended to the --tsv file with its first differing instruction. A
 """
 
 import argparse
+import collections
 import concurrent.futures as cf
 import copy
 import glob
@@ -1324,6 +1325,143 @@ def r_field_member(cur):
                 yield f"{rtype}+{off:#x} {name}.{path}", mk(cur, nb)
 
 
+_DECLS = {}
+
+
+def declared_at(addr):
+    """(type, is_array) of the header-declared `D_<addr>`, or None."""
+    if not _DECLS:
+        pat = re.compile(
+            r"^extern\s+(?:volatile\s+|const\s+)*([A-Za-z_]\w*)\s+(D_[0-9A-F]{8})(\[[^\]]*\])?\s*;",
+            re.M,
+        )
+        for h in glob.glob("include/**/*.h", recursive=True):
+            for m in pat.finditer(Path(h).read_text(errors="replace")):
+                _DECLS.setdefault(m.group(2), (m.group(1), bool(m.group(3))))
+    return _DECLS.get(f"D_{addr:08X}")
+
+
+MEM_LIT = re.compile(
+    r"\bMEM(_PTR)?\(\s*(?:const\s+|volatile\s+)*(u8|s8|u16|s16|u32|s32)\s*,\s*0x([0-9A-Fa-f]{8})[uU]?\s*\)"
+)
+
+
+@rule
+def r_mem_global(cur):
+    """MEM(T, 0xADDR) / MEM_PTR(T, 0xADDR) -> the header-declared global at that address."""
+    body = cur[1]
+    for k, f in str_fields(body):
+        s = nth(body, k)[2][f]
+        if f == "text" and re.match(r"^\s*(FAKE_|#)", s):
+            continue
+        for m in MEM_LIT.finditer(s):
+            d = declared_at(int(m.group(3), 16))
+            if not d or WIDTH.get(d[0]) != WIDTH[m.group(2)]:
+                continue
+            name = f"D_{m.group(3).upper()}"
+            if m.group(1):
+                rep = name if d[1] else f"&{name}"
+            elif d[1]:
+                continue
+            else:
+                rep = name
+            nb = clone(body)
+            nth(nb, k)[2][f] = s[: m.start()] + rep + s[m.end() :]
+            yield f"{name}", mk(cur, nb)
+
+
+FIELD_ANY = re.compile(
+    r"FIELD\(\s*(u8|s8|u16|s16|u32|s32)\s*,\s*(?:\(\s*void\s*\*\s*\)\s*)?(\w+)\s*,\s*(0x[0-9A-Fa-f]+|\d+)[uU]?\s*\)"
+)
+SCALAR_DECL = r"(?:s32|u32|u8\s*\*|u16\s*\*|s32\s*\*|void\s*\*)"
+
+
+_COMMON = []
+
+
+def record_candidates(path_text):
+    if not _COMMON:
+        cnt = collections.Counter()
+        for h in glob.glob("include/**/*.h", recursive=True):
+            cnt.update(
+                re.findall(
+                    r"\b([A-Z][a-z][A-Za-z0-9]+)\s*\*",
+                    Path(h).read_text(errors="replace"),
+                )
+            )
+        _COMMON.extend(n for n, _ in cnt.most_common(60))
+    local = collections.Counter(re.findall(r"\b([A-Z][A-Za-z0-9]+)\s*\*", path_text))
+    return [n for n, _ in local.most_common(4)] + [
+        n for n in _COMMON if n not in local
+    ][:36]
+
+
+@rule
+def r_field_retype(cur):
+    """A scalar base used only as FIELD() base: retype it to an existing record pointer."""
+    head, body, _tail = cur
+    nodes = list(walk(body))
+    fields = {}
+    uses = collections.Counter()
+    for k, (_l, _i, n, _a) in enumerate(nodes):
+        for f in ("text", "cond", "init", "step"):
+            v = n.get(f) if isinstance(n, dict) else None
+            if not v:
+                continue
+            for m in FIELD_ANY.finditer(v):
+                fields.setdefault(m.group(2), []).append((k, f, m))
+            for w in re.findall(r"\b[A-Za-z_]\w*\b", v):
+                uses[w] += 1
+    for name, sites in fields.items():
+        if uses[name] - len(sites) > 1:
+            continue
+        decl_in_head = re.search(
+            r"\b" + SCALAR_DECL + r"\s*" + re.escape(name) + r"\b", head
+        )
+        decl_idx = None
+        for k, (_l, _i, n, _a) in enumerate(nodes):
+            if n["k"] == "simple" and re.match(
+                r"^\s*" + SCALAR_DECL + r"\s*" + re.escape(name) + r"\s*;",
+                n["text"] or "",
+            ):
+                decl_idx = k
+        if not decl_in_head and decl_idx is None:
+            continue
+        offs = [(int(m.group(3), 0), WIDTH[m.group(1)]) for _k, _f, m in sites]
+        for rtype in record_candidates(
+            head + " ".join(str(n) for _l, _i, n, _a in nodes)
+        ):
+            paths = []
+            for off, w in offs:
+                rows = [
+                    r
+                    for r in members_at(rtype, off)
+                    if WIDTH.get(r[1]) == w and "[" not in r[0] and "unk_" not in r[0]
+                ]
+                if len(rows) != 1:
+                    break
+                paths.append(rows[0][0])
+            else:
+                nb = clone(body)
+                nh = head
+                if decl_in_head:
+                    nh = re.sub(
+                        r"\b" + SCALAR_DECL + r"\s*" + re.escape(name) + r"\b",
+                        f"{rtype}* {name}",
+                        head,
+                        count=1,
+                    )
+                else:
+                    nth(nb, decl_idx)[2]["text"] = f"{rtype}* {name};"
+                for (kk, f, m), path in sorted(
+                    zip(sites, paths, strict=True), key=lambda x: -x[0][2].start()
+                ):
+                    node = nth(nb, kk)[2]
+                    v = node[f]
+                    node[f] = v[: m.start()] + f"{name}->{path}" + v[m.end() :]
+                yield f"{name} as {rtype}", (nh, nb, cur[2])
+
+
 def valid(cur):
     """no goto may enter a nested block (label list must enclose the goto)."""
     body = cur[1]
@@ -1657,7 +1795,7 @@ def final_better(old, new, used):
         return False
     if ngoto(new) == 0:
         return depth(new) <= max(depth(old), 3)
-    return depth(new) <= depth(old)
+    return depth(new) <= max(depth(old), 2)
 
 
 def process(path, meas, rules, apply, dry):

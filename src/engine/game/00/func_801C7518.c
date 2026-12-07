@@ -25,17 +25,16 @@ MATCH s32 func_801C7518(s32 pos_x, s32 pos_y, s32 reach) {
     if (tile < index) {
         return 0;
     }
-    if (tile >= index + 4) {
-        goto accept;
-    }
-    if (px & HALF_MASK) {
-        goto px_case;
-    }
-    if (py & HALF_MASK) {
-        goto py_case;
-    }
-    if (tile != index) {
-        return 0;
+    if (tile < index + 4) {
+        if (px & HALF_MASK) {
+            goto px_case;
+        }
+        if (py & HALF_MASK) {
+            goto py_case;
+        }
+        if (tile != index) {
+            return 0;
+        }
     }
 accept:
     FAKE_BARRIER(); /* FAKE: keep the shared return-1 block distinct from px_case's. */
