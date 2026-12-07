@@ -11,7 +11,7 @@ static void Area_LineEffectDrawRibbon(s16 x1, s16 y1, s16 radius1, u16 angle1, s
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
 static void Area_LineEffectPushParty(s32 mode);
-static void func_801F3A7C(); /* the callers pass two pointers the body never reads */
+static void func_801F3A7C(s32* first, s32* second);
 
 /* func_801F2C48 */
 MATCH void Area_LineEffectStart(void) {
@@ -233,7 +233,7 @@ MATCH static void Area_LineEffectDrawRibbon(s16 x1, s16 y1, s16 radius1, u16 ang
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_G4));
 }
 
-MATCH static void func_801F3A7C(void) {
+MATCH static void func_801F3A7C(s32* first, s32* second) {
     /* FAKE: retail reserves 0x10 unused frame bytes. */
     FAKE_STACK_PADS(u8, 0x10);
 }

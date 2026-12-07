@@ -55,7 +55,7 @@ void Area_BlackShipDrawSlots(void);
 
 /* func_801F3ADC */
 void Area_DrawYellowLine(s32* from, s32* to, u8 intensity);
-void func_801F40F4(s32 arg0);
+void func_801F40F4(s32 spin);
 
 /* Draws the screen fade: advances the timer, takes the next fade colour when the
  * timer reaches its threshold and resets it, then covers the screen with one

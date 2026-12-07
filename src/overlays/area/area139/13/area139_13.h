@@ -25,4 +25,6 @@ extern u8       D_801F45E4[];
 /* The sprite-word fields above the floor quad's cell coordinate. */
 #define AREA_FLOOR_QUAD_PART ((0x150) << 16)
 
+void Area_Update(void);
+
 #endif
