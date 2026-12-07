@@ -388,6 +388,8 @@ MATCH static void BMagic_RagnarokDrawSpark(void) {
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_FT4));
 }
 
+Callback g_BMagicEffectModeHandlers[3] = {BMagic_RagnarokSpriteChild, func_801EF7B4, BMagic_RagnarokSparkRun};
+
 static Callback s_BMagicRagnarokSpriteChildStepHandlers[5] = {Effect_CountDownTimerStep, BMagic_RagnarokSpriteInit, BMagic_RagnarokSpriteRise, BMagic_RagnarokSpriteClimb, BMagic_RagnarokSpriteLeave};
 Callback        D_801F048C[4]                              = {BMagic_RagnarokRingInit, BMagic_RagnarokRingGrow, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
 static Callback D_801F049C[2]                              = {BMagic_RagnarokSparkInit, func_801F00D8};

@@ -17,6 +17,5 @@ segments:
       - [0x24, .rodata, bmagic_fire]
       - [0x44, c, fire_whip]
       - [0x680, c, bmagic_fire]
-      - [0x25F4, bin, fire_whip_data_2]
       - [0x261C, .data, bmagic_fire]
   - [0x2644]

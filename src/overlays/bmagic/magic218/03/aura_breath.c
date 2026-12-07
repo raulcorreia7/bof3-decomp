@@ -202,4 +202,6 @@ MATCH static bool func_801EF70C(EnemyBattler* enemy) {
     return horizontal <= record_y;
 }
 
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_AuraBreathDomeRun};
+
 static Callback D_801EF774[2] = {func_801EEEE4, BMagic_AuraBreathDomeGrowHit};

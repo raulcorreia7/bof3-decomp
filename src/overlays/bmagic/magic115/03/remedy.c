@@ -218,5 +218,7 @@ MATCH static void Effect_TickDownAndClear_801EF888(void) {
     EFFECT_TICK_DOWN_AND_CLEAR();
 }
 
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_RemedyOrbitUpdate};
+
 static Callback s_BMagicRemedyOrbitHandlers[4] = {BMagic_RemedyMoteUpdate, BMagic_RemedyOrbitStart, BMagic_RemedyOrbit, BMagic_RemedyOrbitFade};
 static Callback s_BMagicRemedyMoteHandlers[5]  = {Effect_TickDownAndClear, BMagic_RemedyMoteStart, BMagic_RemedyMoteTick, func_801EF7F4, Effect_TickDownAndClear_801EF888};
