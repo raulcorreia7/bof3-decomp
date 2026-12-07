@@ -11,7 +11,17 @@ Boss_InstallBattleHooks = { addr = 0x800C1930, type = "func", source = "Installs
 Boss_RunBattleEvent = { addr = 0x800C1968, type = "func", source = "Handles the boss battle events of boss054: ignores every event mode and returns 0." }
 Boss_ChooseBattleEnding = { addr = 0x800C1970, type = "func", source = "Chooses how the boss battle of boss054 ends (g_BattleChooseEndingHook). On victory sets script variable 0 to 50, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
 Boss_EndBattle = { addr = 0x800C19BC, type = "func", source = "Ends the boss battle of boss054 (g_BattleEndHook): does nothing." }
+Boss_RunBarrageEffect = { addr = 0x800C19C4, type = "func", source = "Dispatches the multi-hit falling barrage attack modes." }
+Boss_StartBarrageAnim = { addr = 0x800C1A54, type = "func", source = "Selects the barrage windup animation and arms the sound timer." }
+Boss_WaitBarrageSound = { addr = 0x800C1AB4, type = "func", source = "Counts down the windup timer, plays the barrage sound, and steps anim." }
+Boss_EndBarrageWindup = { addr = 0x800C1B40, type = "func", source = "Waits for the barrage windup animation to end before launching drops." }
+Boss_SpawnBarrageDrop = { addr = 0x800C1BA8, type = "func", source = "Allocates one falling projectile effect for the barrage attack." }
+Boss_WaitBarrageHit = { addr = 0x800C1C18, type = "func", source = "Waits for the projectile hit to finish or skips if the target is KO'd." }
 Effect_StartPlaying = { addr = 0x800C1CFC, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in the boss054 battle." }
+Boss_RunDropProjectile = { addr = 0x800C1D30, type = "func", source = "Dispatches the falling projectile effect mode." }
+Boss_StepDropProjectile = { addr = 0x800C1D7C, type = "func", source = "Dispatches the falling projectile step and queues its actor." }
+Boss_InitDropProjectile = { addr = 0x800C1E0C, type = "func", source = "Spawns the falling projectile high above the target with downward gravity." }
+Boss_HitDropProjectile = { addr = 0x800C2030, type = "func", source = "Marks the barrage target damaged and releases the projectile slot." }
 g_BossEnemyScript = { addr = 0x800C2078, source = "enemy script passed to Boss_StartEnemyScriptAction" }
 g_BossEnemyActions = { addr = 0x800C2084, source = "enemy actions passed to Boss_StartEnemyScriptAction" }
 g_BossModeHandlers = { addr = 0x800C2090, source = "table of Boss_RunMode" }

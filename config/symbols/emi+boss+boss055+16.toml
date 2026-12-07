@@ -5,12 +5,28 @@ g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word ev
 Boss_RunMode = { addr = 0x800C1864, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemyScript = { addr = 0x800C18A8, type = "func", source = "sets the enemy script, mode handler and action table, then starts the animation loop; same shape as the other bosses' Boss_InitEnemyScript" }
 Boss_RunStep = { addr = 0x800C1960, type = "func", source = "body runs the table the task step byte selects" }
-Boss_UpdateStep2 = { addr = 0x800C1A48, type = "func", source = "body runs the table the task step byte selects" }
-Boss_UpdateStep3 = { addr = 0x800C1B6C, type = "func", source = "body runs the table the task step byte selects" }
+Boss_StartStance = { addr = 0x800C19A4, type = "func", source = "Syncs Myria's body layers to the idle stance script." }
+Boss_EnterIdleMode = { addr = 0x800C19FC, type = "func", source = "Clears layer sync and advances Myria into idle mode." }
+Boss_RunAltStep = { addr = 0x800C1A48, type = "func", source = "body runs the table the task step byte selects" }
+Boss_StartStrikeOverlay = { addr = 0x800C1A8C, type = "func", source = "Spawns Myria's physical strike overlay and loads the sound delay." }
+Boss_TickStrikeSound = { addr = 0x800C1B08, type = "func", source = "Counts down the strike delay and plays Myria's attack sound." }
+Boss_RunStrikeStep = { addr = 0x800C1B6C, type = "func", source = "Dispatches Myria's physical strike impact steps." }
+Boss_MarkStrikeTarget = { addr = 0x800C1BB0, type = "func", source = "Marks Myria's physical strike target as damaged." }
 Boss_RaiseEffectPlaying = { addr = 0x800C1BF0, type = "func", source = "raises BATTLE_STATE_EFFECT_PLAYING and runs Battle_TriggerCritical and func_801E567C when func_801E30F8 is ready in boss055" }
-Boss_UpdateStep4 = { addr = 0x800C1C40, type = "func", source = "body runs the table the task step byte selects" }
+Boss_RunHitStep = { addr = 0x800C1C40, type = "func", source = "Dispatches Myria's damage reaction and defeat steps." }
+Boss_StartHitReact = { addr = 0x800C1C84, type = "func", source = "Spawns Myria's recoil overlay when hit by a reacting attack." }
 Boss_StartDeath = { addr = 0x800C1CFC, type = "func", source = "requests the defeat script, plays the defeat step, unhides the enemy" }
-Boss_UpdateStep5 = { addr = 0x800C1D8C, type = "func", source = "body runs the table the task step byte selects" }
+Boss_RunCastStep = { addr = 0x800C1D8C, type = "func", source = "Dispatches Myria's spell windup and cast steps." }
+Boss_StartCastAction = { addr = 0x800C1DD0, type = "func", source = "Plays Myria's voice line and spawns the Sanctuary, Holocaust, Venom, or magic overlay." }
+Boss_TickCastSound = { addr = 0x800C1FBC, type = "func", source = "Counts down the cast timer and plays Myria's spell sound." }
+Boss_WaitCastAnim = { addr = 0x800C204C, type = "func", source = "Waits for Myria's cast windup animation before entering action mode." }
+Boss_RunMagicAction = { addr = 0x800C20A4, type = "func", source = "Dispatches Myria's active spell steps and checks for completion." }
+Boss_StepMagicAnim = { addr = 0x800C2120, type = "func", source = "Advances Myria's spell animation and enters AP deduction." }
+Boss_ConsumeMagicAP = { addr = 0x800C2158, type = "func", source = "Deducts Myria's spell AP cost and flags the magic effect active." }
+Boss_WaitMagicEffect = { addr = 0x800C21E4, type = "func", source = "Steps Myria's animation while the active spell effect plays." }
+Boss_ClearPartSync = { addr = 0x800C2234, type = "func", source = "Clears Myria's part-sync flag during Holocaust recovery." }
+Boss_EndHolocaustAction = { addr = 0x800C2244, type = "func", source = "Resets Myria's turn and returns to stance mode after Holocaust." }
+Boss_CheckMagicDone = { addr = 0x800C227C, type = "func", source = "Triggers Holocaust recovery or ends Myria's turn once the effect finishes." }
 Boss_EnemyScriptMode = { addr = 0x800C22F0, type = "func", source = "handler passed to EnemyBattler_SetScript that dispatches D_800C35EC by mode; same shape as the other bosses' Boss_EnemyScriptMode" }
 Boss_DoNothing = { addr = 0x800C2328, type = "func", source = "empty body" }
 Boss_DoNothing_800C2330 = { addr = 0x800C2330, type = "func", source = "empty body" }
@@ -22,11 +38,32 @@ Boss_RunBattleEvent = { addr = 0x800C24D8, type = "func", source = "Handles the 
 Boss_ChooseBattleEnding = { addr = 0x800C24E0, type = "func", source = "Chooses how the boss battle of boss055 ends: g_BattleChooseEndingHook runs it from Battle_LoadEndOverlay once the battle result is set; the body is not decompiled." }
 Boss_EndBattle = { addr = 0x800C26B4, type = "func", source = "Ends the boss battle of boss055 (g_BattleEndHook): runs Battle_ShowActorEntry(0)." }
 Boss_UpdateEffectMode = { addr = 0x800C26D4, type = "func", source = "points g_BattleCurrentEnemy at the first enemy and dispatches D_800C35F8 by header.mode" }
+Boss_RunLowerLayer = { addr = 0x800C2728, type = "func", source = "Dispatches Myria's lower body sprite layer steps." }
+Boss_InitLowerLayer = { addr = 0x800C2780, type = "func", source = "Selects Myria's lower body sprite record and syncs its initial pose." }
+Boss_RunUpperLayer = { addr = 0x800C2888, type = "func", source = "Dispatches Myria's upper body sprite layer steps." }
+Boss_InitUpperLayer = { addr = 0x800C28E0, type = "func", source = "Selects Myria's upper body sprite record and syncs its initial pose." }
+Boss_SyncUpperLayer = { addr = 0x800C2948, type = "func", source = "Syncs Myria's upper body sprite layer to the current phase script." }
+Boss_RunCoreLayer = { addr = 0x800C29E8, type = "func", source = "Dispatches Myria's core body sprite layer steps." }
+Boss_InitCoreLayer = { addr = 0x800C2A40, type = "func", source = "Selects Myria's core body sprite record and syncs its initial pose." }
+Boss_SyncCoreLayer = { addr = 0x800C2AA8, type = "func", source = "Syncs Myria's core body sprite layer to the current phase script." }
+Boss_RunCastOverlay = { addr = 0x800C2B48, type = "func", source = "Dispatches Myria's magic and Venom cast overlay steps." }
+Boss_InitCastOverlay = { addr = 0x800C2BA0, type = "func", source = "Initializes Myria's cast overlay sprite for the active spell." }
+Boss_StepCastOverlay = { addr = 0x800C2C78, type = "func", source = "Updates Myria's cast overlay until she returns to stance mode." }
+Boss_RunStrikeOverlay = { addr = 0x800C2CD4, type = "func", source = "Dispatches Myria's physical strike overlay steps." }
+Boss_InitStrikeOverlay = { addr = 0x800C2D2C, type = "func", source = "Initializes Myria's physical strike overlay sprite." }
+Boss_StepStrikeOverlay = { addr = 0x800C2E04, type = "func", source = "Steps Myria's strike overlay and advances to strike impact when done." }
+Boss_RunReactOverlay = { addr = 0x800C2E74, type = "func", source = "Dispatches Myria's hit-react and Sanctuary overlay steps." }
+Boss_InitReactOverlay = { addr = 0x800C2ECC, type = "func", source = "Initializes Myria's hit-react or Sanctuary overlay sprite." }
+Boss_StepReactOverlay = { addr = 0x800C2FA4, type = "func", source = "Updates Myria's hit-react overlay until she returns to stance mode." }
+Boss_RunHolocaustOverlay = { addr = 0x800C2FFC, type = "func", source = "Dispatches Myria's Holocaust attack overlay steps." }
+Boss_InitHolocaustOverlay = { addr = 0x800C305C, type = "func", source = "Initializes Myria's Holocaust attack overlay sprite." }
+Boss_WaitHolocaustOverlay = { addr = 0x800C3134, type = "func", source = "Holds Myria's Holocaust overlay until recovery sync triggers." }
+Boss_EndHolocaustOverlay = { addr = 0x800C31F0, type = "func", source = "Plays Myria's Holocaust recovery animation and advances her step." }
 Area_RoundSpriteCoordinate = { addr = 0x800C3254, type = "func", source = "Rounds a 16.16 sprite cell coordinate up to the next whole unit when its fraction is nonzero and step is not negative, and returns the whole part." }
 Boss_CopyEffectTransform = { addr = 0x800C3284, type = "func", source = "copies the g_BattleEffectBattler transform, scale and flags into the task and rounds the sprite coordinates" }
 g_BossModeHandlers = { addr = 0x800C356C, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C359C, source = "table of Boss_RunStep" }
-g_BossStep2Handlers = { addr = 0x800C35A4, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
+g_BossAltStepHandlers = { addr = 0x800C35A4, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C35EC, source = "table Boss_EnemyScriptMode dispatches by its mode, step or sub-step index" }
 g_BossEffectModeHandlers = { addr = 0x800C35F8, source = "table of Boss_UpdateEffectMode: the routine its mode byte selects" }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }

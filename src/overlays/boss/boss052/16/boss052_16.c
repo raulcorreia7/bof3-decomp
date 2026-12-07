@@ -44,7 +44,8 @@ MATCH static void Boss_DoNothing_800C19C4(void) {
 }
 
 /* On the task's mode-7 step-1 event, arms the active enemy's next action: copies the enemy's work record into a fresh battle-effect slot and seeds the slot's handler bytes. */
-MATCH static void func_800C19CC(void) {
+/* func_800C19CC */
+MATCH static void Boss_SpawnCastOverlay(void) {
     PartyMember*     task;
     BattleWorkImage* slot;
     BattleWorkImage* row;
@@ -105,11 +106,12 @@ MATCH static void Boss_EndBattle(void) {
 
 /* func_800C1D54 */
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_UpdateModeEnemy2.inc.c"
+#include "overlays/boss/shared/Boss_RunPartnerMode.inc.c"
 
 #include "overlays/boss/shared/Boss_UpdateSubStep.inc.c"
 
-MATCH static void func_800C1DF8(void) {
+/* func_800C1DF8 */
+MATCH static void Boss_InitCastOverlay(void) {
     u8 type;
 
     SELF(Actor)->param.value = 0;
@@ -121,7 +123,8 @@ MATCH static void func_800C1DF8(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH static void func_800C1E7C(void) {
+/* func_800C1E7C */
+MATCH static void Boss_StepCastOverlay(void) {
     Actor* work;
     u8     delay;
 
@@ -148,4 +151,4 @@ MATCH static void Boss_ResetEffect(void) {
 }
 
 /* D_800C1F98 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C19C4, func_800C19CC};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C19C4, Boss_SpawnCastOverlay};

@@ -9,7 +9,8 @@ static void Boss_EndBattle(void);
 /* func_800C1804 */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
 
-MATCH static void func_800C1848(void) {
+/* func_800C1848 */
+MATCH static void Boss_InitEnemyScript(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
