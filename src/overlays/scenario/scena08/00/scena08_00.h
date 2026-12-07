@@ -42,7 +42,6 @@ ASSERT_SIZE(Scena08Billboard, 0x28);
 
 extern void (*D_801FE8FC[])(FallingSpark* spark);
 
-
 extern Callback D_801FE908[];
 extern Callback D_801FE910[];
 

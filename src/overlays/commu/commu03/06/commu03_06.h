@@ -66,5 +66,4 @@ void Fairy_SlideOutMusicRoom(void);
 
 /* The overlay's state byte the guarded step advances. */
 
-
 #endif

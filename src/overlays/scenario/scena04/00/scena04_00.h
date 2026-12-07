@@ -137,7 +137,6 @@ extern Callback g_ScenePositionDispatch[];
 /* The eight 16-byte path points the scene's quad draws from; Scene_BoxFillVertices stamps the box's eight corners into D_801FA240 and Scene_BoxDrawQuad draws them. */
 extern ScenePathPoint D_801FA240[];
 
-
 void Scene_ModeRun(void);
 
 s32  Scene_CheckNever(void);

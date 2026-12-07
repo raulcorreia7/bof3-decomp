@@ -83,7 +83,6 @@ extern Callback g_SceneScenario3TestCellTriggerHandlers[];
         D_8014600E += (table)[dir] * 16;                      \
     } while (0)
 
-
 void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);
 void func_801F8DE4(void);

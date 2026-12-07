@@ -136,5 +136,4 @@ extern u8             D_801F286D[];
  * it off the selection pointer the commu request walks. */
 #define COMMU_REQUEST_ANCHOR(rec) (*(u32*)((rec) + 0x73F))
 
-
 #endif
