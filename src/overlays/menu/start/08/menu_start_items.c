@@ -790,7 +790,8 @@ MATCH static void Menu_UpdateStartSortStep(s32 step_index) {
     g_MenuItemSortStepHandlers[step_index & BYTE_MASK]();
 }
 
-#include "overlays/menu/shared/Menu_SwapBytes.h"
+/* Shared code, placed here for link order. */
+#include "overlays/menu/shared/Menu_SwapBytes.inc.c"
 
 /* func_801D4A44 */
 MATCH void Menu_ItemSortPack(void) {

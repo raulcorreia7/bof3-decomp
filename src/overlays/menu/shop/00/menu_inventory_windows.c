@@ -5,11 +5,11 @@
 /* func_801DC6FC */
 #include "overlays/menu/shared/Menu_DrawInventoryWindow.inc.c"
 
-#include "overlays/menu/shared/Menu_DrawAbilityList.h"
+#include "overlays/menu/shared/Menu_DrawAbilityList.inc.c"
 
 #include "overlays/menu/shared/Menu_DrawPanelFrame.inc.c"
 
 /* func_801DD578 */
 #include "overlays/menu/shared/Menu_DrawEquipChoiceWindow.inc.c"
 
-#include "overlays/menu/shared/SAVE_DrawSlot.h"
+#include "overlays/menu/shared/SAVE_DrawSlot.inc.c"

@@ -236,7 +236,8 @@ MATCH static void Fairy_AskChooseOtherItem(void) {
     }
 }
 
-#include "overlays/commu/shared/Fairy_EndCommuScene.h"
+/* Shared code, placed here for link order. */
+#include "overlays/commu/shared/Fairy_EndCommuScene.inc.c"
 
 /* func_801D16A4 */
 MATCH static void Fairy_SetupCopyItemPanel(void) {

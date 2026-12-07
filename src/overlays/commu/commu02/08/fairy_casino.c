@@ -1,5 +1,6 @@
 #include "commu02_08.h"
-#include "overlays/commu/shared/Commu_CursorTriangle.h"
+
+#include "overlays/commu/shared/Commu_CursorTriangle.inc.c"
 #include "common/util.h"
 
 static void FairyCasino_HighLowDecline(void);
@@ -1536,7 +1537,8 @@ MATCH static void Fairy_EndWordPhraseMessage(void) {
     }
 }
 
-#include "overlays/commu/shared/Fairy_EndCommuScene.h"
+/* Shared code, placed here for link order. */
+#include "overlays/commu/shared/Fairy_EndCommuScene.inc.c"
 
 /* func_801D5AD0 */
 MATCH static s32 Fairy_RollWordIndex(s32 limit) {
@@ -2257,7 +2259,8 @@ MATCH static void Fairy_EndCommuScene_801D7E30(void) {
     COMMU_ADVANCE_STEP();
 }
 
-#include "overlays/commu/shared/Fairy_CountFairies.h"
+/* Shared code, placed here for link order. */
+#include "overlays/commu/shared/Fairy_CountFairies.inc.c"
 
 /* func_801D7EA0 */
 MATCH u8 Fairy_FindActiveJob(u8 arg) {
@@ -2276,7 +2279,8 @@ MATCH u8 Fairy_FindActiveJob(u8 arg) {
     return 0xFF;
 }
 
-#include "overlays/commu/shared/Commu_CellGrid.h"
+/* Shared code, placed here for link order. */
+#include "overlays/commu/shared/Commu_CellGrid.inc.c"
 
 /* func_801D7EF0 */
 MATCH static void Fairy_DrawFairySlotRow(s16 x, s16 y) {

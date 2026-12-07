@@ -1,6 +1,6 @@
 #include "commu00_00.h"
 
-FairyVillageRewards D_801EEC44_Data = {
+const FairyVillageRewards D_801EEC44_Data = {
     "%d",
     {
         {1, ITEM_HEALING_HERB, ITEM_CATEGORY_ITEM},
