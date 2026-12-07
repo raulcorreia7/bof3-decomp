@@ -25,7 +25,7 @@ extern u8  D_801FD288;
 
 /* The map marker the room layout steps draw. */
 
-void Actor_WalkWhileWithinLimit(void);
+void Area_ActorWalkWhileWithinLimit(void);
 void Area_AddCameraOffsetY2(void);
 void Area_AnswerPickMessageScript(void);
 void Area_AnswerPickMessageScript_801F2D2C(void);

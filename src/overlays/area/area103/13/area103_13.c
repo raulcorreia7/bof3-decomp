@@ -1032,7 +1032,7 @@ u8 g_AreaSetupChain0[32] = {241, 11, 7, 241, 11, 0, 208, 0, 32, 248, 253, 208, 0
 
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
-Callback g_AreaAreaScripts[6] = {Area_StartTaggedMemberMessage, Area_SkipScriptUnlessRyuYoung, Area_CountYoungRyuLeader, Area_ZubloShakeCameraHeight, Actor_SetGroundHeight, Area_SpawnType4DAtActor};
+Callback g_AreaAreaScripts[6] = {Area_StartTaggedMemberMessage, Area_SkipScriptUnlessRyuYoung, Area_CountYoungRyuLeader, Area_ZubloShakeCameraHeight, Area_ActorSetGroundHeight, Area_SpawnType4DAtActor};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
