@@ -18,7 +18,7 @@
 # MATCH_SRC=FILE compiles FILE with the unit's command instead of the unit's source, into a
 # private object, so several copies can be measured at once without touching the tree.
 # MATCH_LOG=FILE also copies the compiler's output there (its warnings).
-# MATCH_CAND_OUT=FILE also writes the candidate's bytes there (try_body.py counts differences).
+# MATCH_CAND_OUT=FILE also writes the candidate's bytes there.
 # Only .text is compared, with the unit's own .rodata (jump table, string) and .data (a variable
 # the unit defines) placed at their retail addresses; own .bss and gp-relative code are not
 # covered. `check-<image>` stays the acceptance gate. Method and limits: docs/toolchain.md#matchsh.

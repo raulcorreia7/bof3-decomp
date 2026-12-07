@@ -29,9 +29,10 @@ is `exe+slus_004_22`). This walkthrough needs a built checkout ([check](README.m
 
    Take the first row ([route](docs/matching.md#route)).
 
-2. **Read.** `tools/seed.py emi/etc/commu01/07@0x801D3AA0` writes the assembly, the best m2c draft,
-   the callees and callers to `work/emi+etc+commu01+07/801D3AA0/`. A `.c` may hold several
-   `INCLUDE_ASM` lines; `git grep -n 'func_<ADDR>' -- src` finds the right one.
+2. **Read.** `bin/rz emi/etc/commu01/07 'pdf @ func_801D3AA0'` or the split assembly under
+   `build/asm/emi/etc/commu01/07/` shows the function's instructions, and `tools/m2ctx.py` builds an
+   m2c context ([m2c](docs/toolchain.md#m2c)). A `.c` may hold several `INCLUDE_ASM` lines;
+   `git grep -n 'func_<ADDR>' -- src` finds the right one.
 
 3. **Draft.** Replace that `INCLUDE_ASM(func_<ADDR>);` line with a `NON_MATCHING` body
    ([markers](docs/matching.md#markers-and-unmatched-bodies)); a new header or marker needs one

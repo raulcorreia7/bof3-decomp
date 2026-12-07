@@ -3,10 +3,8 @@
 Input: `TARGET@0xADDRESS`, for example `emi/world02/area104/14@0x801F4AE4`. This page is the
 procedure; [matching](../../../../docs/matching.md) holds the markers, tactics table and labels.
 
-1. **Seed.** `tools/seed.py <TARGET>@<func>` writes `work/<image>/<ADDR>/` (ignored scratch) with
-   the assembly (`asm.s`), header context (`ctx.c`), the best m2c draft, the nearest twins and the
-   callees and callers. Read `hints.md` first: it names each detected assembly fact and the
-   [tactics](../../../../docs/matching.md#tactics-for-gcc-272) row it maps to.
+1. **Read.** Inspect the split assembly under `build/asm/<target>/` (`bin/rz <target> 'pdf @ <func>'`)
+   and generate an m2c context with `tools/m2ctx.py` ([m2c](../../../../docs/toolchain.md#m2c)).
 
 2. **Queue.** Build first (`make`), fetch, and start from current `origin/main` without moving
    workspace pins. `bin/coddog match <target> <func>` lists matched bodies close

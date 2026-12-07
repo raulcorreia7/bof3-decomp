@@ -11,11 +11,9 @@ defines) keeps its breadcrumb above its first declaration. An address-named defi
 
 The address of a name is its non-alias row in the image tables of `config/symbols/` that compile
 the file. A breadcrumb is right when its addresses are exactly those rows. A definition whose rows
-cannot be found is listed as `norow` and not failed. `config/kept/crumbs.tsv` lists the
-definitions that stay without one (`name<TAB>file<TAB>reason`); a row there that no longer
-applies fails, and so does a row that REF does not have.
+cannot be found is listed as `norow` and not failed.
 
-Usage: tools/check_crumbs.py [REF]
+Usage: tools/check_crumbs.py
        tools/check_crumbs.py --tsv PATH   write every definition, its images, addresses and state
        tools/check_crumbs.py --fix        write the missing and stale breadcrumbs
 """
@@ -26,7 +24,6 @@ import collections
 import csv
 import os
 import re
-import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -35,7 +32,6 @@ import check_linkage as cl
 import check_sources
 from bof3.source import ctext
 
-KEPT = "config/kept/crumbs.tsv"
 ADDRESS_NAME = re.compile(r"^[A-Za-z]+_[0-9A-F]{8}$")
 CRUMB_WORD = re.compile(r"\b(func|D|jtbl)_([0-9A-F]{8})\b")
 PURE = re.compile(
@@ -449,38 +445,14 @@ def fix(texts, items, rows) -> dict[str, str]:
     return out
 
 
-def kept_rows(text: str) -> dict[tuple[str, str], str]:
-    found = {}
-    for raw in text.split("\n"):
-        if raw.strip() and not raw.startswith("#"):
-            name, file, *reason = raw.split("\t")
-            found[(name, file)] = reason[0] if reason else ""
-    return found
-
-
-def judge(
-    items: list[Item],
-    kept: dict[tuple[str, str], str],
-    base: dict[tuple[str, str], str] | None,
-) -> list[str]:
+def judge(items: list[Item]) -> list[str]:
     problems = []
-    bad = {(i.stmt.name, i.stmt.file) for i in items if i.state in ("missing", "stale")}
     for i in items:
-        key = (i.stmt.name, i.stmt.file)
-        if i.state in ("missing", "stale") and key not in kept:
+        if i.state in ("missing", "stale"):
             problems.append(
                 f"{i.stmt.file}:{i.stmt.line}: {i.state} breadcrumb for {i.stmt.name} "
                 f"(row: {', '.join(f'{a:08X}' for a in sorted(i.want))}); run tools/check_crumbs.py --fix"
             )
-    for key, reason in kept.items():
-        if not reason:
-            problems.append(f"{KEPT}: {key[0]} has no reason")
-        if key not in bad:
-            problems.append(
-                f"{KEPT}: {key[0]} in {key[1]} no longer needs its row; delete it"
-            )
-        if base is not None and key not in base:
-            problems.append(f"{KEPT}: new row for {key[0]}; the list only shrinks")
     return problems
 
 
@@ -527,26 +499,7 @@ def main(argv: list[str]) -> int:
         for file, text in fix(texts, items, rows).items():
             (root / file).write_text(text, encoding="utf-8")
         return 0
-    base = None
-    if len(argv) > 1:
-        merge = subprocess.run(
-            ["git", "merge-base", argv[1], "HEAD"],
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout.strip()
-        shown = subprocess.run(
-            ["git", "show", f"{merge}:{KEPT}"],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        base = kept_rows(shown.stdout) if shown.returncode == 0 else {}
-    kept_path = root / KEPT
-    kept = (
-        kept_rows(kept_path.read_text(encoding="utf-8")) if kept_path.exists() else {}
-    )
-    problems = judge(items, kept, base)
+    problems = judge(items)
     for p in problems:
         print(f"check-crumbs: {p}")
     if problems:
