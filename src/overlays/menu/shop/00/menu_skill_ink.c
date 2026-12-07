@@ -431,10 +431,10 @@ MATCH void Menu_SkillInkSub2Step4(void) {
             item_ptr = (u8*)&g_Characters[D_801483A6] + DECOMP_OFFSETOF(Character, abilities.skill) + D_801483A7;
             slot     = g_SaveData.ability_stock[*cursor_ptr];
             if ((slot != 0) || (*item_ptr != 0)) {
-                swapped                 = *item_ptr;
-                *item_ptr               = slot;
+                swapped                               = *item_ptr;
+                *item_ptr                             = slot;
                 g_SaveData.ability_stock[*cursor_ptr] = swapped;
-                cue                     = 0x103;
+                cue                                   = 0x103;
                 goto block_32;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
@@ -610,11 +610,11 @@ MATCH void Menu_SkillInkSub3Step2(void) {
                 return;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-            slot                                          = g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.cursor];
-            swapped                                       = g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.mark];
+            slot                                                        = g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.cursor];
+            swapped                                                     = g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.mark];
             g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.mark]   = slot;
             g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.cursor] = swapped;
-            g_UIPanelTasks[4].v.skills.mark               = GAME_NONE;
+            g_UIPanelTasks[4].v.skills.mark                             = GAME_NONE;
             return;
         }
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {

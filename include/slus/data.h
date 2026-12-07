@@ -54,8 +54,8 @@ extern u32         g_LearnedAbilities[BIT_ARRAY_WORDS(BYTE_VALUE_COUNT)];
 /* One bit per enemy type byte: set once Identify has examined that type. */
 extern u32         g_IdentifiedEnemies[BIT_ARRAY_WORDS(BYTE_VALUE_COUNT)];
 /* g_SaveData.return_point.x and .y as scalars. */
-extern u8 D_8014546C[ABILITY_STOCK_SLOT_COUNT];
-extern u8 D_801454F4[][3];
+extern u8          D_8014546C[ABILITY_STOCK_SLOT_COUNT];
+extern u8          D_801454F4[][3];
 /* A unit that must re-read the cell after every store (etc/game/00) defines FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE before its first include. */
 #ifdef FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
 /* D_80145988 */

@@ -13,7 +13,7 @@
         /* FAKE: retail reserves 24 unused frame bytes. */                                                                                                                                  \
         FAKE_STACK_PADS(u8, 24);                                                                                                                                                            \
                                                                                                                                                                                             \
-        base = &g_SaveData.window_style;                                                                                                                                                              \
+        base = &g_SaveData.window_style;                                                                                                                                                    \
         UI_WindowDraw((u16)(x + 3), (u16)(y + 3), MENU_EXPERIENCE_WINDOW_WIDTH, MENU_EXPERIENCE_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, base[0]);                                             \
         index_off = index * PARTY_RECORD_STRIDE;                                                                                                                                            \
         base16    = base + CHARACTER_BLOCK_RECORDS;                                                                                                                                         \

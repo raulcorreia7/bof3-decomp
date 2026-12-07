@@ -50,7 +50,7 @@ typedef struct SaveData {
     /* 0x028 */ u32              entry_x; /* the party position in the area, 16.16 */
     /* 0x02C */ u32              entry_y;
     /* 0x030 */ u8               unk_30[0x40];
-    /* 0x070 */ u16              checksum;     /* zeroed while the payload is summed, then holds the sum */
+    /* 0x070 */ u16              checksum; /* zeroed while the payload is summed, then holds the sum */
     /* 0x072 */ u8               unk_72[6];
     /* 0x078 */ s8               message_speed;
     /* 0x079 */ u8               snd_mono;
