@@ -29,5 +29,6 @@ void Boss_DoNothing_800C1EA0(void);
 
 void Battle_EnemyRunHPChange(void);
 
-void Battle_InsertTurnFirst();
+/* battle/03 defines Battle_InsertTurnFirst(s8); passing u8 keeps the caller's unsigned byte load without sign extension. */
+void Battle_InsertTurnFirst(u8 battler);
 #endif
