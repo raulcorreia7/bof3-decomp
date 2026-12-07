@@ -125,8 +125,8 @@ MATCH static void Area_MyriaStationDoorWait(void) {
     Actor* work;
 
     if (g_AreaSceneMode == 2) {
-        SP_REF(s16, 0x38u) = 0;
-        SP_REF(s16, 0x3Au) = 0;
+        g_ScratchPad.unk_38 = 0;
+        g_ScratchPad.unk_3A = 0;
         Area_MyriaStationDoorDrawPart(0);
         Area_MyriaStationDoorDrawPart(1);
         Area_MyriaStationDoorDrawPart(2);

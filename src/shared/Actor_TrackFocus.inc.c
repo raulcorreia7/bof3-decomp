@@ -10,18 +10,18 @@ MATCH void Actor_TrackFocus(void) {
     Actor*   work;
     Actor*   item;
 
-    vertex                 = g_ScratchPadVectors;
-    screen                 = g_ScratchPad.unk_34;
-    vertex->vx             = (s16)((g_Game.members[0].pos.x.fixed >> 9) - AREA_CELL_ORIGIN);
-    SP_REF(s16, 0x16)      = (s16)((g_Game.members[0].pos.y.fixed >> 9) - AREA_CELL_ORIGIN);
-    SP_REF(s16, 0x18)      = (s16)((-COORD_INT(g_Game.members[0].pos.z)) / 2);
-    result                 = RotTransPers(vertex, (long*)screen, &depth, &flag);
-    work                   = SELF(Actor);
-    work->unk_60           = result;
-    FIELD(u16, work, 0x2E) = screen[0];
-    other                  = SP_REF(u16, 0x36);
-    work->timer            = 0;
-    item                   = SELF(Actor);
-    work->screen_y         = other;
+    vertex                     = g_ScratchPadVectors;
+    screen                     = g_ScratchPad.unk_34;
+    vertex->vx                 = (s16)((g_Game.members[0].pos.x.fixed >> 9) - AREA_CELL_ORIGIN);
+    g_ScratchPad.vectors[0].vy = (s16)((g_Game.members[0].pos.y.fixed >> 9) - AREA_CELL_ORIGIN);
+    g_ScratchPad.vectors[0].vz = (s16)((-COORD_INT(g_Game.members[0].pos.z)) / 2);
+    result                     = RotTransPers(vertex, (long*)screen, &depth, &flag);
+    work                       = SELF(Actor);
+    work->unk_60               = result;
+    FIELD(u16, work, 0x2E)     = screen[0];
+    other                      = g_ScratchPad.unk_34[1];
+    work->timer                = 0;
+    item                       = SELF(Actor);
+    work->screen_y             = other;
     item->header.mode += 1;
 }

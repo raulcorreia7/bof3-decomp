@@ -17,8 +17,8 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
             return value;
         case ACTOR_SCRIPT_WAIT_PLAY_CUE_ON_SCRIPT:
             if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
-                pc                        = Actor_ReadState();
-                SPAD(0u)->cells.halves[0] = pc;
+                pc                           = Actor_ReadState();
+                g_ScratchPad.cells.halves[0] = pc;
                 if (SELF(Actor)->script_pc != pc) {
                     cmd = base + state->cursor;
                     if (pc == cmd[3])
