@@ -613,19 +613,22 @@ MATCH static s8 Scene_EygnockRoadBegin(s32 entry_x, s32 entry_y) {
             if (((entry_y >> 0x10) - 60) >= 2U) {
                 goto block_4;
             }
-            goto block_9;
+            g_ScenarioState.step     = 5;
+            g_ScenarioState.sub_step = 0;
+            return Scene_ShowMessage(MSG_SCENA03_018);
         }
     block_4:
         if (entry_y == TO_COORD(2) + COORD_HALF) {
             if (((entry_x >> 0x10) - 31) >= 2U) {
                 goto block_7;
             }
-            goto block_9;
+            g_ScenarioState.step     = 5;
+            g_ScenarioState.sub_step = 0;
+            return Scene_ShowMessage(MSG_SCENA03_018);
         }
     block_7:
         if (entry_y == TO_COORD(76) + COORD_HALF) {
             if (((entry_x >> 0x10) - 31) < 2U) {
-            block_9:
                 g_ScenarioState.step     = 5;
                 g_ScenarioState.sub_step = 0;
                 return Scene_ShowMessage(MSG_SCENA03_018);

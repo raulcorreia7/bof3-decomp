@@ -111,12 +111,10 @@ MATCH static u8 func_801C48FC(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cell
         cells[0] &= 0xF0;
     }
     if (cells[0] != wanted_code) {
-        goto found;
+        return 1;
     }
 fail:
     return 0;
-found:
-    return 1;
 }
 
 MATCH void func_801C4C48(void) {

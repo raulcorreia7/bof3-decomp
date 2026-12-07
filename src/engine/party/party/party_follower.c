@@ -78,7 +78,9 @@ MATCH void Party_FollowerWalk(void) {
     temp5 = SELF(Actor);
     if (g_GameStateIndex == GAME_REQUEST_SCENE_CAMERA) {
         temp5->header.mode = 0xE;
-        goto block_26;
+        temp7              = SELF(Actor);
+        temp7->header.step = 0;
+        return;
     }
     if (g_Game.walk_flags & AREA_WALK_TRANSITION) {
         temp5->header.mode       = 5;
@@ -102,7 +104,9 @@ MATCH void Party_FollowerWalk(void) {
                 if (*D_80145E91 == 0xA) {
                     Script_Request(SELF(Actor)->direction);
                     SELF(Actor)->header.mode = 7;
-                    goto block_26;
+                    temp7                    = SELF(Actor);
+                    temp7->header.step       = 0;
+                    return;
                 }
                 if ((func_801BD938() & BYTE_MASK) == 0) {
                     temp2 = func_801BC760() & BYTE_MASK;
@@ -126,7 +130,9 @@ MATCH void Party_FollowerWalk(void) {
                 case_a:
                     if ((Area_GetActorFacingStepX() << 0x18) != 0) {
                         Script_Request(SELF(Actor)->direction);
-                        goto block_26;
+                        temp7              = SELF(Actor);
+                        temp7->header.step = 0;
+                        return;
                     }
                     if (!(g_Characters[g_Game.current->character_index].status & STATUS_CONFUSED)) {
                         g_Game.current->u.field.step.value = 0;
@@ -150,9 +156,8 @@ MATCH void Party_FollowerWalk(void) {
                     Actor_ClearVelocity();
                     Script_Request(SELF(Actor)->direction);
                     g_Game.current->u.field.mode.value = 0;
-                block_26:
-                    temp7              = SELF(Actor);
-                    temp7->header.step = 0;
+                    temp7                              = SELF(Actor);
+                    temp7->header.step                 = 0;
                     return;
                 case_5:
                     g_Game.current->u.field.counter.value = 3;
