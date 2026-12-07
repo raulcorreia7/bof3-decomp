@@ -48,8 +48,7 @@ MATCH void Actor_ShatterBuildShards(void) {
         args[1]   = (s16)aux[-9];
         dest += 28;
         args[2] = (s16)aux[-8];
-        /* retail passes the count as a third word, which libgte.h's two-argument prototype lacks */
-        ((void (*)(s32*, void*, s32))VectorNormalS)(args, dest_next, count);
+        VectorNormalS((VECTOR*)args, (SVECTOR*)dest_next);
         row += 1;
         aux[-2] = 0;
         aux[-1] = 0;

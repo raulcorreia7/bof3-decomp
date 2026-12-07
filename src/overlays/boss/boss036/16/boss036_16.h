@@ -9,13 +9,17 @@
 /* The scratchpad work area is a PartyMember record in this image. */
 
 extern Callback D_800C1804[];
-extern u8       D_800C2020[];
-extern u16      D_800C202C[];
+/* D_800C2020 */
+extern u8       g_BossLungeScripts[];
+/* D_800C202C */
+extern u16      g_BossLungeSoundIds[];
 
 u8 Battle_IsEnemyBlocked(void);
 
 void Boss_DoNothing(void);
-void func_800C18FC(void);
-void func_800C1B6C(void);
+/* func_800C18FC */
+void Boss_StartLungeAttack(void);
+/* func_800C1B6C */
+void Boss_SpawnCastOverlay(void);
 
 #endif

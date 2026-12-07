@@ -5,7 +5,7 @@ static void Boss_EnemyScriptMode(s32 mode);
 static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
-static void func_800C1D7C(void);
+static void Boss_StepDropProjectile(void);
 
 /* func_800C1838 */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
@@ -53,14 +53,16 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 MATCH static void Boss_EndBattle(void) {
 }
 
-MATCH static void func_800C19C4(void) {
+/* func_800C19C4 */
+MATCH static void Boss_RunBarrageEffect(void) {
     Boss054ModeHandlers handlers;
 
     handlers = D_800C1804;
     handlers.modes[SELF(PartyMember)->header.mode]();
 }
 
-MATCH void func_800C1A54(void) {
+/* func_800C1A54 */
+MATCH void Boss_StartBarrageAnim(void) {
     PartyMember* saved;
 
     saved  = SELF(PartyMember);
@@ -71,7 +73,8 @@ MATCH void func_800C1A54(void) {
     saved->header.mode++;
 }
 
-MATCH static void func_800C1AB4(void) {
+/* func_800C1AB4 */
+MATCH static void Boss_WaitBarrageSound(void) {
     PartyMember* saved_work;
     s32          timer;
 
@@ -87,7 +90,8 @@ MATCH static void func_800C1AB4(void) {
     SELF_SET(saved_work);
 }
 
-MATCH void func_800C1B40(void) {
+/* func_800C1B40 */
+MATCH void Boss_EndBarrageWindup(void) {
     PartyMember* saved;
 
     saved = SELF(PartyMember);
@@ -99,7 +103,8 @@ MATCH void func_800C1B40(void) {
     SELF_SET(saved);
 }
 
-MATCH static void func_800C1BA8(void) {
+/* func_800C1BA8 */
+MATCH static void Boss_SpawnBarrageDrop(void) {
     u32 slot;
 
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 93) & BYTE_MASK;
@@ -108,7 +113,8 @@ MATCH static void func_800C1BA8(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH static void func_800C1C18(void) {
+/* func_800C1C18 */
+MATCH static void Boss_WaitBarrageHit(void) {
     u8* selector;
     u32 slot;
     u32 step;
@@ -134,14 +140,16 @@ MATCH static void func_800C1C18(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Effect_StartPlaying.inc.c"
 
-MATCH void func_800C1D30(void) {
+/* func_800C1D30 */
+MATCH void Boss_RunDropProjectile(void) {
     Callback handlers[1];
 
-    handlers[0] = func_800C1D7C;
+    handlers[0] = Boss_StepDropProjectile;
     handlers[SELF(Actor)->header.mode]();
 }
 
-MATCH static void func_800C1D7C(void) {
+/* func_800C1D7C */
+MATCH static void Boss_StepDropProjectile(void) {
     StepHandlers3 handlers;
 
     handlers = D_800C182C;
@@ -152,7 +160,8 @@ MATCH static void func_800C1D7C(void) {
     }
 }
 
-MATCH static void func_800C1E0C(void) {
+/* func_800C1E0C */
+MATCH static void Boss_InitDropProjectile(void) {
     Area_SceneSelectRecord(467);
     if (g_Battle.target_selector < 3) {
         SELF(PartyMember)->pos.x = g_Game.members[g_Battle.target_selector].pos.x;
@@ -187,7 +196,8 @@ MATCH static void func_800C1FA8(void) {
     }
 }
 
-MATCH static void func_800C2030(void) {
+/* func_800C2030 */
+MATCH static void Boss_HitDropProjectile(void) {
     Battle_MarkDamaged(g_Battle.target_selector);
     g_BattleEffectBattler->timer--;
     Effect_Reset();

@@ -7,28 +7,48 @@
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss018+16.toml. */
 
-extern u8       D_800C2C38[];
-extern u8       D_800C2C44[];
-extern u8       D_800C2C50[];
-extern u8       D_800C2C5C[];
-extern u8       D_800C2C68[];
-extern u8       D_800C2C74[];
-extern u8       D_800C2C80[];
-extern u16      D_800C2C8C[];
-extern u16      D_800C2C94[];
-extern u16      D_800C2C9C[];
-extern u16      D_800C2CA4[];
-extern Callback D_800C2CE8[];
-extern Callback D_800C2D18[];
-extern Callback D_800C2D24[];
-extern Callback D_800C2D54[];
-extern Callback D_800C2D60[];
-extern Callback D_800C2D94[];
-extern Callback D_800C2DB8[];
+/* D_800C2C38 */
+extern u8       g_BossFirstScripts[];
+/* D_800C2C44 */
+extern u8       g_BossRematchScripts[];
+/* D_800C2C50 */
+extern u8       g_BossFinalScripts[];
+/* D_800C2C5C */
+extern u8       g_BossRightBarrierScripts[];
+/* D_800C2C68 */
+extern u8       g_BossRightDamagedScripts[];
+/* D_800C2C74 */
+extern u8       g_BossLeftBarrierScripts[];
+/* D_800C2C80 */
+extern u8       g_BossLeftDamagedScripts[];
+/* D_800C2C8C */
+extern u16      g_BossFirstSoundIds[];
+/* D_800C2C94 */
+extern u16      g_BossRematchSoundIds[];
+/* D_800C2C9C */
+extern u16      g_BossFinalSoundIds[];
+/* D_800C2CA4 */
+extern u16      g_BossBarrierSoundIds[];
+/* D_800C2CE8 */
+extern Callback g_BossRematchModeHandlers[];
+/* D_800C2D18 */
+extern Callback g_BossRematchScriptHandlers[];
+/* D_800C2D24 */
+extern Callback g_BossFinalModeHandlers[];
+/* D_800C2D54 */
+extern Callback g_BossFinalScriptHandlers[];
+/* D_800C2D60 */
+extern Callback g_BossBarrierModeHandlers[];
+/* D_800C2D94 */
+extern Callback g_BossBarrierHitHandlers[];
+/* D_800C2DB8 */
+extern Callback g_BossBarrierScriptHandlers[];
 
 /* The stamped block's corner: one map cell per pattern. */
-extern Cell2 D_800C2DC4[];
-extern u32   D_800C2DC8[];
+/* D_800C2DC4 */
+extern Cell2 g_BossBarrierTileOrigins[];
+/* D_800C2DC8 */
+extern u32   g_BossBarrierTilePatterns[];
 extern s32   D_801EB664;
 extern s32   D_801EB668;
 extern s16   D_801EB66E;
@@ -59,7 +79,7 @@ extern u16   D_801FD702;
                 g_Battle.outcome.result |= BATTLE_RESULT_DEFEAT;  \
             }                                                     \
             if (g_Battle.outcome.result != 0) {                   \
-                func_800C2AA4();                                  \
+                Boss_SyncBarrierTiles();                          \
             }                                                     \
             break;                                                \
         case BOSS_EVENT_ACTION_START:                             \
@@ -71,14 +91,15 @@ extern u16   D_801FD702;
         case BOSS_EVENT_EFFECTS_LOADED:                           \
             break;                                                \
         case BOSS_EVENT_RESTART_END:                              \
-            func_800C2AA4();                                      \
+            Boss_SyncBarrierTiles();                              \
             break;                                                \
     }                                                             \
     return 0
 
 void Boss_DoNothing(void);
 void Boss_DoNothing_800C19E0(void);
-void func_800C19B4(void);
+/* func_800C19B4 */
+void Boss_RedirectFirstTarget(void);
 void Boss_DoNothing_800C1B74(void);
 void Boss_DoNothing_800C1CC8(void);
 void Boss_DoNothing_800C1CD0(void);

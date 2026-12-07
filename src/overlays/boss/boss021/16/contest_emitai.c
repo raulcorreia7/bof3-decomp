@@ -2,7 +2,7 @@
 #include "boss021_16.h"
 
 static void Boss_EnemyScriptMode(s32 mode);
-static void Boss_EnemyScriptModeEnemy2(s32 mode);
+static void Boss_RunPartnerScript(s32 mode);
 static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
@@ -12,7 +12,7 @@ static void Boss_EndBattle(void);
 
 /* func_800C1860 */
 MATCH static void Boss_InitEnemyScript(void) {
-    Boss_StartEnemyScript(g_BossEmitaiEnemyScript, Boss_EnemyScriptMode, D_800C1CC8);
+    Boss_StartEnemyScript(g_BossEmitaiEnemyScript, Boss_EnemyScriptMode, g_BossEnemyActions);
 }
 
 /* func_800C18B8 */
@@ -56,16 +56,16 @@ MATCH static void Boss_DoNothing_800C19DC(void) {
 
 /* func_800C19E4 */
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_UpdateModeEnemy2.inc.c"
+#include "overlays/boss/shared/Boss_RunPartnerMode.inc.c"
 
 /* func_800C1A28 */
-MATCH static void Boss_InitEnemyScriptEnemy2(void) {
-    Boss_StartEnemyScript(D_800C1CBC, Boss_EnemyScriptModeEnemy2, D_800C1CD0);
+MATCH static void Boss_InitPartnerScript(void) {
+    Boss_StartEnemyScript(g_BossPartnerScripts, Boss_RunPartnerScript, g_BossPartnerSoundIds);
 }
 
 /* func_800C1A80 */
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.inc.c"
+#include "overlays/boss/shared/Boss_RunPartnerScript.inc.c"
 
 /* func_800C1AB8 */
 MATCH static void Boss_DoNothing_800C1AB8(void) {
@@ -128,12 +128,14 @@ MATCH static void Boss_EndBattle(void) {
 /* D_800C1CB0 */
 u8 g_BossEmitaiEnemyScript[12] = {0x88, 0x08, 0x88, 0x08, 0x89, 0x09, 0x88, 0x08, 0x88, 0x08, 0x00, 0x00};
 
-u8 D_800C1CBC[12] = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82, 0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
+/* D_800C1CBC */
+u8 g_BossPartnerScripts[12] = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82, 0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
 
 /* D_800C1CC8 */
 u16 g_BossEnemyActions[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 
-u16 D_800C1CD0[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
+/* D_800C1CD0 */
+u16 g_BossPartnerSoundIds[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1CD8 */
 Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
@@ -146,9 +148,8 @@ Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDama
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_EmitaiClearAction, Boss_DoNothing, Boss_DoNothing_800C19DC};
 
 /* D_800C1D2C */
-Callback g_BossModeEnemy2Handlers[12] = {Boss_InitEnemyScriptEnemy2,  Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-                                         Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-                                         Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+Callback g_BossPartnerModeHandlers[12] = {Boss_InitPartnerScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                          Battle_EnemyUpdateHit,  Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 /* D_800C1D5C */
-Callback g_BossEnemyScriptEnemy2ModeHandlers[3] = {Boss_DoNothing_800C1AB8, Boss_DoNothing_800C1AC0, Boss_DoNothing_800C1AC8};
+Callback g_BossPartnerScriptHandlers[3] = {Boss_DoNothing_800C1AB8, Boss_DoNothing_800C1AC0, Boss_DoNothing_800C1AC8};

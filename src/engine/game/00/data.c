@@ -527,13 +527,13 @@ u16 D_801C8384[28] = {0x0010, 0x0021, 0x002D, 0x0041, 0x0057, 0x0058, 0x0068, 0x
 /* Move pace handlers by ActorPace, called by the Actor_Run handlers with header.step; 7 rows. */
 /* D_801C83BC */
 ActorStepCallback g_ActorPaceStepHandlers[ACTOR_PACE_COUNT] = {
-    /* ACTOR_PACE_FREE */ (ActorStepCallback)Actor_PaceFree,
-    /* ACTOR_PACE_FREE_1 */ (ActorStepCallback)Actor_PaceFree,
-    /* ACTOR_PACE_FREE_2 */ (ActorStepCallback)Actor_PaceFree,
-    /* ACTOR_PACE_FREE_3 */ (ActorStepCallback)Actor_PaceFree,
-    /* ACTOR_PACE_PARTY_STEP */ (ActorStepCallback)Actor_PaceByPartyStep,
-    /* ACTOR_PACE_PARTY_STEP_DOUBLE */ (ActorStepCallback)Actor_PaceByPartyStepDouble,
-    /* ACTOR_PACE_PARTY_STEP_BIT1 */ (ActorStepCallback)Actor_PaceByPartyStepBit1,
+    /* ACTOR_PACE_FREE */ Actor_PaceFree,
+    /* ACTOR_PACE_FREE_1 */ Actor_PaceFree,
+    /* ACTOR_PACE_FREE_2 */ Actor_PaceFree,
+    /* ACTOR_PACE_FREE_3 */ Actor_PaceFree,
+    /* ACTOR_PACE_PARTY_STEP */ Actor_PaceByPartyStep,
+    /* ACTOR_PACE_PARTY_STEP_DOUBLE */ Actor_PaceByPartyStepDouble,
+    /* ACTOR_PACE_PARTY_STEP_BIT1 */ Actor_PaceByPartyStepBit1,
 };
 
 /* Field actor mode handlers by ActorMode, run by Actor_RunInteractions with header.mode; 11 rows. */

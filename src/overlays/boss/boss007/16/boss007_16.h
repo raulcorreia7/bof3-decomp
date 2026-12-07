@@ -5,14 +5,14 @@
 
 #include "overlays/boss/boss.h"
 
-extern u8  D_800C1D78[];
-extern u8  D_800C1D84[];
-extern u16 D_800C1D90[];
-extern u16 D_800C1D98[];
+extern u8  g_BossEnemyScript[];
+/* D_800C1D84 */
+extern u8  g_BossCompanionScripts[];
+extern u16 g_BossEnemyActions[];
+/* D_800C1D98 */
+extern u16 g_BossCompanionSoundIds[];
 /* The text buffer SYS_CopyString fills with an ability name. */
 extern s32 D_80149298;
-extern u16 g_BossEnemyActions[];
-extern u8  g_BossEnemyScript[];
 /* The battle cell base is declared by src/overlays/battle/battle.h; this overlay only clears the halfword at +0x4. */
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss007+16.toml. */

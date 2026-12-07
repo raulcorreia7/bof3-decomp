@@ -128,7 +128,7 @@ MATCH void Menu_DrawBackdrop(void) {
     Menu_DrawIconSprite(0xDA, 0x1C, 3, 2);
 }
 
-MATCH void func_801E7720(s16 tile_x, s8 tile_type) {
+MATCH void func_801E7720(s16 tile_x, u8 tile_type) {
     TILE* tile;
     s32   tpage;
 
@@ -175,6 +175,6 @@ MATCH void Menu_ClearSaveSlots(void) {
     }
 }
 
-MATCH s32 func_801E792C(u8 unused_caster_index, u8 unused_target_index, u8 unused_use_battle_record) {
+MATCH s32 func_801E792C(s32 unused_caster_index, s32 unused_target_index, s32 unused_use_battle_record) {
     return 3;
 }

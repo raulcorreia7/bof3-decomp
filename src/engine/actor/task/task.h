@@ -13,9 +13,9 @@ void        Actor_BuildTransformMatrix(MATRIX* matrix);
 /* func_8015C148 */
 s32         Actor_GetOwner(void);
 /* func_8015C750 */
-s8          Actor_StepScroll(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, s32 flags);
+s8          Actor_StepScroll(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
 /* func_8015C940 */
-s32         Actor_RiseToGround(s32 entry, s32 dir_x, s32 dir_y, s32 vz_start, s16 vz_delta);
+s8          Actor_RiseToGround(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
 /* func_8015CA48 */
 s32         Actor_FindFreeField(void);
 /* func_8015CA9C */
@@ -54,7 +54,7 @@ void Actor_SetSemiTransparent(void);
 #if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_ACTOR_TASK_H_LOCAL)
 #define OVERLAY_ACTOR_TASK_H_LOCAL
 
-s8   Actor_Run(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 landing_flags);
+s8   Actor_Run(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 landing_flags);
 /* func_8015D820 */
 void Actor_PlayCueByDistance(u16 cue_id, u16 index);
 /* func_801A06D8 */
