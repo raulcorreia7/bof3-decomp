@@ -31,7 +31,7 @@ MATCH static void func_801F2D08(void) {
 }
 
 /* func_801F2DCC */
-MATCH void Area_EffectBurstRun(void) {
+MATCH static void Area_EffectBurstRun(void) {
     if (SELF(Actor)->timer == 0) {
         Area_EffectRowsSpawn();
     }
