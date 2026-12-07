@@ -70,3 +70,4 @@ src/overlays/scenario/scenario.h	func_801F845C	empty-parens	no body in the decom
 src/overlays/scenario/scenario.h	func_801F8530	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
 src/overlays/scenario/scenario.h	func_801F9BD4	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
 src/overlays/scenario/scenario.h	func_801FC810	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/boss/boss034/16/boss034_16.h	Battle_InsertTurnFirst	empty-parens	a prototype with s8 narrows the argument at the call and the boss034/16 image no longer matches (emi/boss/boss034/16)

@@ -29,5 +29,5 @@ void Boss_DoNothing_800C1EA0(void);
 
 void Battle_EnemyRunHPChange(void);
 
-void Battle_InsertTurnFirst(s8 battler);
+void Battle_InsertTurnFirst();
 #endif
