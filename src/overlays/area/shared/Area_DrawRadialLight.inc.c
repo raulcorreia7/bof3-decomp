@@ -20,7 +20,7 @@ static inline void Area_DrawRadialLight(void* position, s32 radius, s32 colors, 
     Camera_SetMatrix(&camera);
     Camera_ProjectPoint(pos, &screen);
     size.vx = size.vy = origin;
-    func_801AFFD8(pos, &size, &scale);
+    Game_ProjectWorldPoint(pos, &size, &scale);
     scale.vx += g_FrameCount & 1;
     point.vx = screen.vx + scale.vx;
     point.vy = screen.vy;

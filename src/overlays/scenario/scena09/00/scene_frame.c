@@ -22,30 +22,30 @@ MATCH static void func_801F73F0(void) {
     }
 }
 
-MATCH static void func_801F7424(Actor* actor) {
+MATCH static void func_801F7424(SparkParticle* particle) {
     POLY_F3* poly;
     /* FAKE: retail reserves 16 more frame bytes than the two cell positions take; no statement uses them. */
     FAKE_STACK_PADS(u8, 16);
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, NULL);
     {
-        Coord cell_x = {actor->args[0]};
-        Coord cell_y = {actor->args[1]};
+        Coord cell_x = {particle->pos.vx};
+        Coord cell_y = {particle->pos.vy};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(DR_MODE));
     }
     poly = GFX_CURSOR(POLY_F3);
     SetPolyF3(poly);
     PSX_SET_SEMI_TRANSPARENT(poly);
-    Camera_ProjectPoint(&actor->args[0], POLY_XY(poly, 0));
-    poly->x1 = poly->x0 + D_801FE38C[actor->vars[1]].dx1;
-    poly->y1 = poly->y0 + D_801FE38C[actor->vars[1]].dy1;
-    poly->x2 = poly->x0 + D_801FE38C[actor->vars[1]].dx2;
-    poly->y2 = poly->y0 + D_801FE38C[actor->vars[1]].dy2;
-    setRGB0(poly, 0, actor->vars[0], actor->vars[0]);
+    Camera_ProjectPoint(&particle->pos.vx, POLY_XY(poly, 0));
+    poly->x1 = poly->x0 + D_801FE38C[particle->frame].dx1;
+    poly->y1 = poly->y0 + D_801FE38C[particle->frame].dy1;
+    poly->x2 = poly->x0 + D_801FE38C[particle->frame].dx2;
+    poly->y2 = poly->y0 + D_801FE38C[particle->frame].dy2;
+    setRGB0(poly, 0, particle->header.shade, particle->header.shade);
     {
-        Coord cell_x = {actor->args[0]};
-        Coord cell_y = {actor->args[1]};
+        Coord cell_x = {particle->pos.vx};
+        Coord cell_y = {particle->pos.vy};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, -2, sizeof(POLY_F3));
     }

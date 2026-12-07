@@ -82,24 +82,21 @@ typedef struct Scena07BurstBuffer {
     u8      shade[8][32];  /* 0x410 */
     u16     angle;         /* 0x510 */
     u8      pad_512[2];
-    s32     unk_514; /* 0x514 */
-    s32     unk_518; /* 0x518 */
-    s32     unk_51C; /* 0x51C */
+    VECTOR  light_dir; /* 0x514 */
 } Scena07BurstBuffer;
 
 ASSERT_OFFSET(Scena07BurstBuffer, points, 0x10);
 ASSERT_OFFSET(Scena07BurstBuffer, shade, 0x410);
 ASSERT_OFFSET(Scena07BurstBuffer, angle, 0x510);
-ASSERT_OFFSET(Scena07BurstBuffer, unk_514, 0x514);
-ASSERT_SIZE(Scena07BurstBuffer, 0x520);
+ASSERT_OFFSET(Scena07BurstBuffer, light_dir, 0x514);
+ASSERT_SIZE(Scena07BurstBuffer, 0x524);
 
 /* The area work memory (AREA_WORK) of this overlay: each table sits where its code puts it; the vertex and quad tables are the burst sphere. */
 typedef struct SceneSphereWork {
     FallingSpark       sparks[8];   /* 0x000 */
     Trail              panel_trail; /* 0x0E0 32 points of 0x18 bytes */
     u8                 pad_420[4];
-    Scena07BurstBuffer burst_buffer; /* 0x424 */
-    u8                 pad_944[4];
+    Scena07BurstBuffer burst_buffer;  /* 0x424 */
     Scena07Burst       burst;         /* 0x948 */
     SceneEffectRow     effects[64];   /* 0x95C */
     SVECTOR            vertices[482]; /* 0x115C pole, 15 rings of 32, pole */
@@ -137,7 +134,7 @@ static inline void Scene_TurnBurst(s32 step) {
         D_801FDFC0->angle += step;
     }
     if (--SELF(Actor)->vel.x == 0) {
-        func_80196070();
+        Actor_Clear();
     }
 }
 

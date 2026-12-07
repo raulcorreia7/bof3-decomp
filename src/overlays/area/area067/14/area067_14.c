@@ -85,23 +85,23 @@ MATCH static void Area_RipplePause(void) {
 
 /* func_801F2E98 */
 MATCH static void Area_RippleOpen(void) {
-    Actor* actor;
-    u16*   rect;
-    u16    value;
+    Actor*          actor;
+    AreaRippleQuad* quad;
+    u16             value;
 
-    actor   = SELF(Actor);
+    actor        = SELF(Actor);
     /* The quad a mode draws lives in the task's velocity words. */
-    rect    = (u16*)&actor->vel.x;
-    value   = rect[2] + 1;
-    rect[2] = value;
+    quad         = (AreaRippleQuad*)&actor->vel.x;
+    value        = quad->radius + 1;
+    quad->radius = value;
     if ((s16)value > 0x40) {
-        rect[2] = 0x40;
+        quad->radius = 0x40;
     }
-    rect[3] += 0x40;
-    Area_RippleDrawRings(rect);
+    quad->height += 0x40;
+    Area_RippleDrawRings(quad);
     if (--SELF(Actor)->timer == 0) {
         Area_ClearEffectRows();
-        rect[4]            = 0;
+        quad->angle        = 0;
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.mode++;
     }
