@@ -3,7 +3,6 @@
 
 static void     BMagic_CelerityAddStat(s32 stat);
 static Callback s_BMagicCelerityAuraStepHandlers[];
-#include "menu/clock.h"
 
 /* func_801EEF68 */
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"

@@ -1,6 +1,5 @@
 /* scena03: wyndia lower. */
 #include "scena03_00.h"
-#include "area/map.h"
 
 /* func_801FA0A4 */
 MATCH static void Scene_WyndiaLowerRun(void) {

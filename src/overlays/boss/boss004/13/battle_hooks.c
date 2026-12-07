@@ -82,7 +82,6 @@ MATCH static void Boss_DoNothing_800C1C04(void) {
 
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
-#include "common.h"
 
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);

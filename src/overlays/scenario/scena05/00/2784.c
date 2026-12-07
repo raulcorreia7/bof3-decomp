@@ -1,6 +1,5 @@
 /* scena05: one object of the overlay link; its role is not known yet. */
 #include "scena05_00.h"
-#include "area/map.h"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 

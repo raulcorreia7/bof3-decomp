@@ -1,6 +1,5 @@
 /* scena06: battle 28. */
 #include "scena06_00.h"
-#include "sys/exe.h"
 
 static void func_801FBC88(void);
 

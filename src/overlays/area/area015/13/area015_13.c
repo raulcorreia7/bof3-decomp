@@ -32,9 +32,6 @@ MATCH static void Area_EnableAllDrawFlags(void) {
 /* func_801F2D78 */
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
-#include "common/util.h"
-#include "menu/gameui.h"
-
 MATCH static void func_801F2DBC(void) {
     s32 index;
 
@@ -63,9 +60,6 @@ MATCH static void func_801F2E60(void) {
 MATCH static void Area_UpdateSubStep_801F2EE8(void) {
     SYS_DISPATCH_BYTE(D_801F40FC, SELF(Actor)->vars[1]);
 }
-
-#include "common/util.h"
-#include "menu/gameui.h"
 
 MATCH static void func_801F2F2C(void) {
     s32 index;

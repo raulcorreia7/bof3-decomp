@@ -12,7 +12,7 @@
 
 /* retail addresses */
 
-/* Both callback initialization and cursor wrap use 24 slots (EMI_LdrStreamInitSlot, EMI_LdrServiceStream). */
+/* Both callback initialization and cursor wrap use 24 slots (EMI_ArchiveLoad, EMI_UpdateStream). */
 #define EMI_CALLBACK_SLOT_COUNT 24
 
 /* The CD loader state CD_Update dispatches on; g_CDStateHandlers holds the handler of each state. */
@@ -30,7 +30,7 @@ typedef enum CDState {
 
 #define CD_STATE_COUNT  9
 
-/* The loader's step counter, a word in the bank mapped at 0x80140000 (EMI_LdrLoadVabBody, EMI_LdrLoadVabCues, EMI_LdrLoadSequence). */
+/* The loader's step counter, a word in the bank mapped at 0x80140000 (EMI_VABLoadBody, EMI_LoadSE, EMI_LoadSequence). */
 #define EMI_LOADER_STEP (*(volatile u32*)(D_80140000 + 0x646C))
 
 /* The load in flight: the disc sector it reads from, then its TOC row with `size` counting down. */

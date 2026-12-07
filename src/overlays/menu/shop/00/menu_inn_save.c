@@ -1,6 +1,5 @@
 /* The inn menu and its rest steps, and the save menu steps that follow. */
 #include "shop_00.h"
-#include "area/map.h"
 
 /* Mode table for the shop's current menu state, indexed by the shared shop-state byte g_MenuStep.sub_step. */
 

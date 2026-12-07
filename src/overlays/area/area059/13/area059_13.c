@@ -26,8 +26,6 @@ MATCH static void Area_AnswerMasterFarewell_801F2CEC(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA059_MASTER_FAREWELL);
 }
 
-#include "area/map.h"
-
 /* func_801F2D30 */
 /* Enters the Wyndia basement teleporter area. */
 /* Shared code, placed here for link order. */

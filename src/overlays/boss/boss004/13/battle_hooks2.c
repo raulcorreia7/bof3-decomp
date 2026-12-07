@@ -5,7 +5,6 @@ static void Boss_ChooseBattleEndingSet2(void);
 static void Boss_EndBattleSet2(void);
 
 #include "overlays/boss/shared/Boss_InstallBattleHooksSet2.inc.c"
-#include "common.h"
 
 MATCH static u8 Boss_RunBattleEventSet2(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);

@@ -1,6 +1,5 @@
 /* The damage rules: hit rolls, base damage, defense, scaling and poison damage. */
 #include "battle_03.h"
-#include "common/copy.h"
 
 static u32 Battle_RollBaseDamage(u8 attacker_slot, u8 target_slot, u8 skip_reduction);
 static u32 Battle_RollHitOnParty(s16 damage, u32 battler_index, u32 target_index);

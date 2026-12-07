@@ -1,5 +1,4 @@
 #include "logo/logo.h"
-#include "gfx/prim.h"
 
 static void Logo_InitDisplay(void);
 

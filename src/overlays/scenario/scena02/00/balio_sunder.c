@@ -1,6 +1,5 @@
 /* scena02: balio sunder. */
 #include "scena02_00.h"
-#include "area/map.h"
 
 /* func_801FA548 */
 MATCH static void Scene_BalioSunderPart1Run(void) {

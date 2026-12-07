@@ -1,6 +1,5 @@
 /* The game mode updates: field, area load, camp menu, menu and battle. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 MATCH void Game_UpdateCampMenu(void) {
     const Callback* callbacks;
