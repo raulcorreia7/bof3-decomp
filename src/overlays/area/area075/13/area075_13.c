@@ -585,7 +585,7 @@ MATCH static void Area_ContestPhaseReached(void) {
     u8* actor_id;
 
     SYS_ClearFlag(g_SaveData.scene_event_flags, 0x41);
-    if (g_ScenarioState.scenario_id == 10) {
+    if (g_ScenarioState.scenario_id == SCENARIO_JUNK_TOWN) {
         SYS_SetFlag(g_SaveData.scene_event_flags - 0x50, 0);
         actor_id                   = &D_801F58D1;
         g_Actors[*actor_id].unk_77 = 4;

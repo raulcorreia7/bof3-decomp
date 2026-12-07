@@ -7,14 +7,14 @@
 
 extern u8       g_BossEnemyScript[];
 /* D_800C1AC0 */
-extern u8       g_BossPartnerScripts[];
+extern u8       g_BossScyllaCharybdisScripts[];
 extern u16      g_BossEnemyActions[];
 /* D_800C1AD4 */
-extern u16      g_BossPartnerSoundIds[];
+extern u16      g_BossScyllaCharybdisSoundIds[];
 /* D_800C1B18 */
-extern Callback g_BossPartnerModeHandlers[];
+extern Callback g_BossScyllaCharybdisModeHandlers[];
 /* D_800C1B48 */
-extern Callback g_BossPartnerScriptHandlers[];
+extern Callback g_BossScyllaCharybdisScriptHandlers[];
 
 void Boss_DoNothing(void);
 void Boss_DoNothing_800C18E0(void);

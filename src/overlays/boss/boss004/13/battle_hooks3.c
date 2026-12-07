@@ -1,21 +1,24 @@
 #include "boss004_13.h"
 
-static u8   Boss_RunThirdEvent(u32 mode);
-static void Boss_ChooseThirdEnding(void);
-static void Boss_EndThirdBattle(void);
+static u8   Boss_RunMinerForemanEvent(u32 mode);
+static void Boss_ChooseMinerForemanEnding(void);
+static void Boss_EndMinerForemanBattle(void);
 
-#include "overlays/boss/shared/Boss_InstallThirdHooks.inc.c"
+/* func_800C234C */
+MATCH static void Boss_InstallMinerForemanHooks(void) {
+    BOSS_INSTALL_HOOKS(Boss_ChooseMinerForemanEnding, Boss_EndMinerForemanBattle, Boss_RunMinerForemanEvent);
+}
 
 /* func_800C2384 */
-MATCH static u8 Boss_RunThirdEvent(u32 mode) {
+MATCH static u8 Boss_RunMinerForemanEvent(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
 }
 
 /* func_800C2524 */
-MATCH static void Boss_ChooseThirdEnding(void) {
+MATCH static void Boss_ChooseMinerForemanEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         g_Game.battle_order = 7;
-        g_Battle.outcome.options |= 0x80;
+        g_Battle.outcome.options |= BATTLE_OPT_RUN_SCENE_PARTY;
         Battle_EndToArea();
         g_ScenarioState.sub_step = 0x32;
     } else {
@@ -28,7 +31,7 @@ MATCH static void Boss_ChooseThirdEnding(void) {
 }
 
 /* func_800C25A4 */
-MATCH static void Boss_EndThirdBattle(void) {
+MATCH static void Boss_EndMinerForemanBattle(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         Battle_ShowActorEntry(4);
         Battle_ShowActorEntry(5);

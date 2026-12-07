@@ -13,7 +13,7 @@ extern s16 g_ScratchPadHalves;
 extern s16 D_1F800004;
 
 /* func_801F026C */
-void      BMagic_SteroidsSpikeDraw(void);
+void      BMagic_BuffSpikeDraw(void);
 /* The modifier byte of each action record (0x14-byte stride). */
 /* The disc colours by effect type and ring: red, green and blue. */
 extern u8 g_BMagicCelerityOuterColors[][4][3];
@@ -24,10 +24,10 @@ extern u8 g_BMagicCelerityGlowColors[][3];
 void      Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);
 
 /* func_801F0910 */
-void BMagic_SteroidsSpikeDrawGlow(s32 shade);
+void BMagic_BuffSpikeDrawGlow(s32 shade);
 
-void BMagic_SteroidsSpikeOrbit(void);
-void BMagic_SteroidsSpikeSpin(void);
+void BMagic_BuffSpikeOrbit(void);
+void BMagic_BuffSpikeSpin(void);
 void Effect_CountDownAndStep(void);
 void Effect_CountUpAndStep(void);
 void Effect_LaunchFromRing(void);

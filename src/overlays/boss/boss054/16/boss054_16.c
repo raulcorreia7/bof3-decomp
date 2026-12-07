@@ -187,7 +187,8 @@ MATCH static void Boss_InitDropProjectile(void) {
 
 /* The scratchpad work area is the party member this landing moves; each use reloads the cell. */
 
-MATCH static void func_800C1FA8(void) {
+/* func_800C1FA8 */
+MATCH static void Boss_FallDropProjectile(void) {
     COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
     SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
     /* FAKE: the s16 return is read as s32; retail adds 0x180 to the raw register. */

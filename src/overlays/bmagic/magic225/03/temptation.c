@@ -182,7 +182,7 @@ MATCH static void BMagic_TemptationFlashStart(void) {
     s32 i;
 
     BMAGIC_MARK_SELECTED_SIDE(2);
-    if (g_Battle.encounter == 55) {
+    if (g_Battle.encounter == BATTLE_ENC_MYRIA) {
         SELF(PartyMember)->unk_29 = 7;
     } else {
         SELF(PartyMember)->unk_29 = 3;

@@ -1,21 +1,24 @@
 #include "boss004_13.h"
 
-static u8   Boss_RunAltEvent(u32 mode);
-static void Boss_ChooseAltEnding(void);
-static void Boss_EndAltBattle(void);
+static u8   Boss_RunEngineerForemanEvent(u32 mode);
+static void Boss_ChooseEngineerForemanEnding(void);
+static void Boss_EndEngineerForemanBattle(void);
 
-#include "overlays/boss/shared/Boss_InstallAltHooks.inc.c"
+/* func_800C1FB0 */
+MATCH static void Boss_InstallEngineerForemanHooks(void) {
+    BOSS_INSTALL_HOOKS(Boss_ChooseEngineerForemanEnding, Boss_EndEngineerForemanBattle, Boss_RunEngineerForemanEvent);
+}
 
 /* func_800C1FE8 */
-MATCH static u8 Boss_RunAltEvent(u32 mode) {
+MATCH static u8 Boss_RunEngineerForemanEvent(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
 }
 
 /* func_800C2188 */
-MATCH static void Boss_ChooseAltEnding(void) {
+MATCH static void Boss_ChooseEngineerForemanEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         g_Game.battle_order = 8;
-        g_Battle.outcome.options |= 0x80;
+        g_Battle.outcome.options |= BATTLE_OPT_RUN_SCENE_PARTY;
         Battle_EndToArea();
         g_ScenarioState.sub_step = 0x32;
     } else {
@@ -28,7 +31,7 @@ MATCH static void Boss_ChooseAltEnding(void) {
 }
 
 /* func_800C2208 */
-MATCH static void Boss_EndAltBattle(void) {
+MATCH static void Boss_EndEngineerForemanBattle(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         Battle_ShowActorEntry(2);
         Battle_ShowActorEntry(3);

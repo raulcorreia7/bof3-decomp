@@ -26,7 +26,7 @@ MATCH void Boss_StartDeath(void) {
     Battle_DefeatEnemy();
     g_BattleCurrentEnemy->turn.damage_flags.value |= BATTLER_DAMAGE_SKIP_ACTION_STEP;
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    ACTOR_SET_MODE(3);
+    ACTOR_SET_MODE(BATTLE_ENEMY_MODE_IDLE);
     SELF(PartyMember)->header.step  = 0;
     SELF(PartyMember)->sub.sub_step = 0;
 }

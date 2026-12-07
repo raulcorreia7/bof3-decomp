@@ -16,7 +16,7 @@ MATCH void Scene_RunWhelpCapture(void) {
         case 1:
             if (g_ScriptVarsReq.byte == 0xD) {
                 Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 7);
-                Game_BattleStartScripted(7);
+                Game_BattleStartScripted(BATTLE_ENC_WORKER_OPERATOR);
                 g_ScenarioState.sub_step = 2;
             }
             break;

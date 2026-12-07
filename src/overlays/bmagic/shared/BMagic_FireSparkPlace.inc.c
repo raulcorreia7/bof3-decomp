@@ -1,6 +1,6 @@
 /* Places one combustion spark at a random distance from the effect battler. */
 /* func_801EFE1C (magic053), func_801EFE74 (magic222) */
-MATCH void BMagic_CombustionSparkPlace(void) {
+MATCH void BMagic_FireSparkPlace(void) {
     s32  r;
     s32  direction;
     s16* angle = &g_ScratchPad.cells.words[1];

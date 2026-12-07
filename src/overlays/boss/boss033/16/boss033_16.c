@@ -66,7 +66,8 @@ MATCH static void Boss_PlayDiveSounds(void) {
     }
 }
 
-MATCH static void func_800C1AF8(void) {
+/* func_800C1AF8 */
+MATCH static void Boss_EndDiveAttack(void) {
     u16* flags;
 
     if ((SELF(Actor)->header.flags & ACTOR_FLAG_HIDDEN) == 0) {
@@ -81,8 +82,9 @@ MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1B58 */
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_RunAltStep.inc.c"
+MATCH static void Boss_RunRetreatStep(void) {
+    SYS_DISPATCH_TASK(g_BossRetreatStepHandlers, step, g_Self);
+}
 
 /* func_800C1B9C */
 MATCH static void Boss_StartFleeAnim(void) {
@@ -90,7 +92,8 @@ MATCH static void Boss_StartFleeAnim(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH static void func_800C1BD4(void) {
+/* func_800C1BD4 */
+MATCH static void Boss_EndFleeAnim(void) {
     u8* record;
     u8* flags;
     s32 index;
@@ -164,8 +167,9 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* func_800C1E2C */
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_RunPartnerMode.inc.c"
+MATCH static void Boss_RunDiveEffectMode(void) {
+    SYS_DISPATCH_TASK(g_BossDiveEffectModeHandlers, mode, g_Self);
+}
 
 /* func_800C1E70 */
 MATCH static void Boss_UpdateDiveEffect(void) {
@@ -222,7 +226,8 @@ MATCH static void Boss_AscendDiveEffect(void) {
 }
 
 /* Copies the battle work record into a queued slot and arms the active actor. */
-MATCH static void func_800C20CC(void) {
+/* func_800C20CC */
+MATCH static void Boss_StepDiveCharge(void) {
     u8*              type;
     u8*              work;
     BattleWorkImage* slot;
@@ -364,14 +369,14 @@ MATCH static void Boss_InitAfterimage(void) {
 #include "shared/Effect_ShakeScreen.inc.c"
 
 /* D_800C278C */
-Callback g_BossStepHandlers[3]            = {Boss_SpawnDiveEffect, Boss_PlayDiveSounds, func_800C1AF8};
+Callback g_BossStepHandlers[3]            = {Boss_SpawnDiveEffect, Boss_PlayDiveSounds, Boss_EndDiveAttack};
 /* D_800C2798 */
-Callback g_BossAltStepHandlers[2]         = {Boss_StartFleeAnim, func_800C1BD4};
+Callback g_BossRetreatStepHandlers[2]     = {Boss_StartFleeAnim, Boss_EndFleeAnim};
 /* D_800C27A0 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_TriggerRetreat, Boss_CheckRetreatHP, Boss_DoNothing_800C1D68};
 /* D_800C27AC */
-Callback g_BossPartnerModeHandlers[2]     = {Boss_UpdateDiveEffect, Boss_UpdateAfterimage};
+Callback g_BossDiveEffectModeHandlers[2]  = {Boss_UpdateDiveEffect, Boss_UpdateAfterimage};
 /* D_800C27B4 */
-Callback g_BossDiveStepHandlers[7]        = {Boss_InitDiveEffect, Boss_WaitDiveWindup, Boss_AscendDiveEffect, func_800C20CC, Boss_StartDiveReturn, Boss_ArcDiveReturn, Boss_EndDiveEffect};
+Callback g_BossDiveStepHandlers[7]        = {Boss_InitDiveEffect, Boss_WaitDiveWindup, Boss_AscendDiveEffect, Boss_StepDiveCharge, Boss_StartDiveReturn, Boss_ArcDiveReturn, Boss_EndDiveEffect};
 /* D_800C27D0 */
 Callback g_BossAfterimageStepHandlers[2]  = {Boss_InitAfterimage, Effect_ShakeScreen};

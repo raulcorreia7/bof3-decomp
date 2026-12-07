@@ -17,7 +17,7 @@ MATCH void PlChar_StartFreeFacing(void) {
 #include "overlays/plchar/shared/PlChar_LinkSlotRequests.inc.c"
 
 /* func_801CEA00 */
-MATCH void PlChar_RunPecoRouteMode(void) {
+MATCH void PlChar_UpdatePecoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharPecoRouteStepHandlers, step, g_Self);
 }
 

@@ -19,7 +19,7 @@ Effect_BrightenPalette = { addr = 0x801EEFB4, type = "func", source = "Raises th
 Effect_NextStep = { addr = 0x801EF0C4, type = "func", source = "While the effect ticker (byte 0x0B) is under 2, reloads the effect timer (byte 0x09) with 8 and advances header.mode (byte 0x01) in magic082 (Steroids, Magic Belt, Protect…)." }
 BMagic_SteroidsFade = { addr = 0x801EF10C, type = "func", source = "Steroids effect routine: fade. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartOnZeroTick = { addr = 0x801EF354, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic082 (Steroids, Magic Belt, Protect…)." }
-BMagic_SteroidsPickVariant = { addr = 0x801EF3A0, type = "func", source = "Steroids effect routine: picks the effect variant. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_StatBuffSelectAbility = { addr = 0x801EF3A0, type = "func", source = "Steroids effect routine: picks the effect variant. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SetActorMatrix = { addr = 0x801EF4BC, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic082 (Steroids, Magic Belt, Protect…)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF56C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic082." }
 BMagic_SteroidsRingUpdate = { addr = 0x801EF5B0, type = "func", source = "Runs the ring's step handler, then draws its band and disc in the actor matrix in magic082 (Steroids)." }
@@ -33,10 +33,10 @@ Effect_CountDownAndStep = { addr = 0x801EFD74, type = "func", source = "Counts t
 Effect_LaunchFromRing = { addr = 0x801EFDC0, type = "func", source = "Counts the effect down, then places it on a ring of 22 units around its battler at the angle stored in the work byte 0x0B and launches it upward (rise 0x40, gravity -4, 12-frame timer) in magic082." }
 BMagic_SteroidsSpikeDrop = { addr = 0x801EFEF4, type = "func", source = "Drops a Steroids spike along a vertical arc and queues its bounce." }
 BMagic_SteroidsSpikeBounce = { addr = 0x801EFFE8, type = "func", source = "Bounces a Steroids spike upward before transitioning to orbit." }
-BMagic_SteroidsSpikeSpin = { addr = 0x801F00DC, type = "func", source = "Steroids effect routine: spike spin. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_SteroidsSpikeOrbit = { addr = 0x801F0260, type = "func", source = "Steroids effect routine: spike orbit. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_SteroidsSpikeDraw = { addr = 0x801F03E0, type = "func", source = "Steroids effect routine: spike draw. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_SteroidsSpikeDrawGlow = { addr = 0x801F0A84, type = "func", source = "same body as emi/bmagic/magic083/03@0x801F0BA8 BMagic_SetXFixed" }
+BMagic_BuffSpikeSpin = { addr = 0x801F00DC, type = "func", source = "Steroids effect routine: spike spin. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_BuffSpikeOrbit = { addr = 0x801F0260, type = "func", source = "Steroids effect routine: spike orbit. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_BuffSpikeDraw = { addr = 0x801F03E0, type = "func", source = "Steroids effect routine: spike draw. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_BuffSpikeDrawGlow = { addr = 0x801F0A84, type = "func", source = "same body as emi/bmagic/magic083/03@0x801F0BA8 BMagic_SetXFixed" }
 g_BMagicSteroidsOuterColors = { addr = 0x801F0C9C, type = "u8", source = "Outer face RGB colors for Steroids spikes by buff type." }
 g_BMagicSteroidsInnerColors = { addr = 0x801F0CCC, type = "u8", source = "Inner face RGB colors for Steroids spikes by buff type." }
 g_BMagicSteroidsRingColors = { addr = 0x801F0CFC, type = "u8", source = "RGB shade weights for the Steroids expanding ring." }

@@ -1,5 +1,5 @@
 /* Facing clearance body shared by plp016, plp026, plp034, plp056, plp267, plp349, plp467, plp567 and plp678. */
-#define CHAR_DEFINE_CHECK_FACING_BLOCKED(NAME)                                \
+#define PLCHAR_DEFINE_CHECK_FACING_BLOCKED(NAME)                              \
     MATCH s32 NAME(void) {                                                    \
         Actor* task;                                                          \
         u8     direction;                                                     \

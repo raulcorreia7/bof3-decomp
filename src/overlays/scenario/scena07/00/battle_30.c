@@ -124,7 +124,7 @@ MATCH static void Scene_RunGisshanBattle(void) {
             if (g_ScriptVars[0] != 0x12) {
                 break;
             }
-            Game_BattleStartScripted(0x1E);
+            Game_BattleStartScripted(BATTLE_ENC_GISSHAN);
             g_ScenarioState.sub_step = 11;
             break;
         case 12:

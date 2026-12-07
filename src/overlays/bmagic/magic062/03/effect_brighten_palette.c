@@ -196,8 +196,8 @@ MATCH static void BMagic_CeleritySpikeDrop(void) {
     PartyMember* reset;
 
     Battle_ProjectRange();
-    BMagic_SteroidsSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
+    BMagic_BuffSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
+    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BuffSpikeDraw);
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->arg.count += 1;
     }
@@ -223,8 +223,8 @@ MATCH static void BMagic_CeleritySpikeBounce(void) {
     PartyMember* task;
 
     Battle_ProjectRange();
-    BMagic_SteroidsSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
+    BMagic_BuffSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
+    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BuffSpikeDraw);
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->arg.count += 1;
     }
@@ -243,5 +243,5 @@ MATCH static void BMagic_CeleritySpikeBounce(void) {
 /* D_801F0C10 */
 Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_CelerityAuraUpdate, BMagic_CeleritySpikeUpdate};
 /* D_801F0C18 */
-static Callback s_BMagicCelerityAuraStepHandlers[9] = {Effect_CountUpAndStep,    Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero,   Effect_CountDownAndStep,  Effect_LaunchFromRing,
-                                                       BMagic_CeleritySpikeDrop, BMagic_CeleritySpikeBounce,     BMagic_SteroidsSpikeSpin, BMagic_SteroidsSpikeOrbit};
+static Callback s_BMagicCelerityAuraStepHandlers[9] = {Effect_CountUpAndStep,    Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero, Effect_CountDownAndStep, Effect_LaunchFromRing,
+                                                       BMagic_CeleritySpikeDrop, BMagic_CeleritySpikeBounce,     BMagic_BuffSpikeSpin,   BMagic_BuffSpikeOrbit};

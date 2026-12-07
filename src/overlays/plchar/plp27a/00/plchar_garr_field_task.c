@@ -33,7 +33,7 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 #include "overlays/plchar/shared/PlChar_CheckFacingFollower.inc.c"
 
 /* func_801CEBFC */
-MATCH void PlChar_RunRyuAdultRouteMode(void) {
+MATCH void PlChar_UpdateRyuAdultRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharRyuAdultRouteStepHandlers, step, g_Self);
 }
 

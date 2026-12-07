@@ -264,7 +264,7 @@ static Callback s_BMagicCombustionActorStepHandlers[6] = {BMagic_CombustionActor
 static Callback s_BMagicCombustionShadowStepHandlers[4] = {BMagic_CombustionShadowPlace, BMagic_CombustionShadowGrow, Effect_CountDownAndStep, Effect_TickOnTimerZero};
 
 /* D_801F0D8C */
-static Callback s_BMagicCombustionSparkStepHandlers[3] = {BMagic_CombustionSparkPlace, BMagic_CombustionSparkFly, BMagic_CombustionSparkEnd};
+static Callback s_BMagicCombustionSparkStepHandlers[3] = {BMagic_FireSparkPlace, BMagic_CombustionSparkFly, BMagic_CombustionSparkEnd};
 
 /* D_801F0D98 */
 Callback g_BMagicCombustionWaveStepHandlers[5] = {BMagic_CombustionWavePlace, Effect_CountUpByTwoAndStep, BMagic_CombustionWaveWait, BMagic_CombustionWaveRise, BMagic_CombustionWaveEnd};

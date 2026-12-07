@@ -5,7 +5,7 @@ typedef struct BMagicRestFadeStepHandlers {
     Callback steps[4];
 } BMagicRestFadeStepHandlers;
 
-static const BMagicRestFadeStepHandlers g_BMagicRestTaskBStepHandlers;
+static const BMagicRestFadeStepHandlers g_BMagicRestTintStepHandlers;
 
 #include "overlays/bmagic/shared/BMagic_UpdateRingSteps.inc.c"
 
@@ -52,10 +52,10 @@ MATCH static void BMagic_RestDim(void) {
 #include "shared/Effect_PlayOnce.inc.c"
 
 /* func_801EF000 */
-MATCH static void BMagic_RestTaskB(void) {
+MATCH static void BMagic_RestTintTask(void) {
     BMagicRestFadeStepHandlers handlers;
 
-    handlers = g_BMagicRestTaskBStepHandlers;
+    handlers = g_BMagicRestTintStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
@@ -90,4 +90,4 @@ MATCH static void Effect_PlayOnce_801EF344(void) {
 }
 
 /* D_801EEC14 */
-static const BMagicRestFadeStepHandlers g_BMagicRestTaskBStepHandlers = {{Effect_StartPaletteFade, BMagic_RestDarken, BMagic_RestLighten, Effect_PlayOnce_801EF344}};
+static const BMagicRestFadeStepHandlers g_BMagicRestTintStepHandlers = {{Effect_StartPaletteFade, BMagic_RestDarken, BMagic_RestLighten, Effect_PlayOnce_801EF344}};

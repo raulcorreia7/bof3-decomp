@@ -813,7 +813,7 @@ void               Battle_UpdatePartyActors(void);
 u8                 Battle_IsEnemyBlocked(void);
 u8                 Battle_IsEnemyBlockedOnce(void);
 void               Battle_OpenPanel(void);
-void               Battle_GetTurnCursor(u32 battler_index);
+void               Battle_RestoreQueuedItem(u32 battler_index);
 void               Battle_QueueEvent(u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 /* func_801DEF0C */
 void               Battle_PartyModeInit(void);

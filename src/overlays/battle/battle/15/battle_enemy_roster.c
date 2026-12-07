@@ -40,7 +40,7 @@ MATCH static void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy
         enemy                    = &g_BattleEnemyBattlers[(u8)enemy_slot];
         *(BattleWorkImage*)enemy = *(BattleWorkImage*)source;
         SELF_SET(&g_BattleEnemyBattlers[(u8)enemy_slot]);
-        SELF(EnemyBattler)->header.mode = 0;
+        SELF(EnemyBattler)->header.mode = BATTLE_ENEMY_MODE_INIT;
         SELF(EnemyBattler)->header.step = SELF(EnemyBattler)->unk_03 = SELF(EnemyBattler)->unk_04 = 0;
         SELF(EnemyBattler)->unk_29                                                                = 4;
         SELF(EnemyBattler)->slot                                                                  = enemy_slot + 3;
@@ -342,7 +342,7 @@ MATCH void Battle_ClearEnemyBattlers(void) {
 
     for (i = 0; i < ENCOUNTER_ENEMY_COUNT; i++) {
         g_BattleEnemyBattlers[i].header.flags = 0;
-        g_BattleEnemyBattlers[i].header.mode  = 0;
+        g_BattleEnemyBattlers[i].header.mode  = BATTLE_ENEMY_MODE_INIT;
         g_BattleEnemyBattlers[i].header.step  = 0;
         g_BattleEnemyBattlers[i].unk_03       = 0;
         g_BattleEnemyBattlers[i].unk_04       = 0;
@@ -352,7 +352,7 @@ MATCH void Battle_ClearEnemyBattlers(void) {
 /* func_800ACFF4 */
 MATCH void Actor_Clear(void) {
     SELF(PartyMember)->header.flags = 0;
-    SELF(PartyMember)->header.mode  = 0;
+    SELF(PartyMember)->header.mode  = BATTLE_ENEMY_MODE_INIT;
     SELF(PartyMember)->header.step  = 0;
     SELF(PartyMember)->sub.sub_step = 0;
     SELF(PartyMember)->pick.vars    = 0;

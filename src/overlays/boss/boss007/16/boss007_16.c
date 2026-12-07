@@ -3,7 +3,7 @@
 #include "menu/save_data.h"
 
 static void Boss_EnemyScriptMode(s32 mode);
-static void Boss_RunPartnerScript(s32 mode);
+static void Boss_RunOperatorScript(s32 mode);
 static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
@@ -12,7 +12,7 @@ static void Boss_EndBattle(void);
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
 
 /* func_800C1864 */
-MATCH static void Boss_InitEnemyScript(void) {
+MATCH static void Boss_InitWorkerScript(void) {
     Boss_StartEnemyScript(g_BossEnemyScript, Boss_EnemyScriptMode, g_BossEnemyActions);
 }
 
@@ -34,23 +34,25 @@ MATCH static void Boss_DoNothing_800C1904(void) {
 }
 
 /* func_800C190C */
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_RunPartnerMode.inc.c"
+MATCH static void Boss_RunOperatorMode(void) {
+    SYS_DISPATCH_TASK(g_BossOperatorModeHandlers, mode, g_Self);
+}
 
 /* func_800C1950 */
-MATCH void Boss_InitCompanionScript(void) {
+MATCH void Boss_InitOperatorScript(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
-    EnemyBattler_SetScript(work, g_BossCompanionScripts, Boss_RunPartnerScript, g_BossCompanionSoundIds);
+    EnemyBattler_SetScript(work, g_BossOperatorScripts, Boss_RunOperatorScript, g_BossOperatorSoundIds);
     SELF(Actor)->direction = FACING_UP_LEFT;
-    ACTOR_SET_MODE(2);
+    ACTOR_SET_MODE(BATTLE_ENEMY_MODE_STANCE);
     Script_AnimStepLoop();
 }
 
 /* func_800C19B4 */
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_RunPartnerScript.inc.c"
+MATCH static void Boss_RunOperatorScript(s32 mode) {
+    g_BossOperatorScriptHandlers[(u8)mode]();
+}
 
 /* func_800C19EC */
 MATCH void Boss_DoNothing_800C19EC(void) {
@@ -159,24 +161,24 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 u8 g_BossEnemyScript[12] = {0x01, 0x88, 0x01, 0x87, 0x01, 0x89, 0x01, 0x83, 0x01, 0x88, 0x00, 0x00};
 
 /* D_800C1D84 */
-u8 g_BossCompanionScripts[12] = {0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x00};
+u8 g_BossOperatorScripts[12] = {0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x00};
 
 /* D_800C1D90 */
 u16 g_BossEnemyActions[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1D98 */
-u16 g_BossCompanionSoundIds[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossOperatorSoundIds[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1DA0 */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+Callback g_BossModeHandlers[12] = {Boss_InitWorkerScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                                    Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 /* D_800C1DD0 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C18FC, Boss_DoNothing_800C1904};
 
 /* D_800C1DDC */
-Callback g_BossPartnerModeHandlers[12] = {Boss_InitCompanionScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                          Battle_EnemyUpdateHit,    Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossOperatorModeHandlers[12] = {Boss_InitOperatorScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                           Battle_EnemyUpdateHit,   Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 /* D_800C1E0C */
-Callback g_BossPartnerScriptHandlers[3] = {Boss_DoNothing_800C19EC, Boss_ClearHitDamage, Boss_DoNothing_800C1A04};
+Callback g_BossOperatorScriptHandlers[3] = {Boss_DoNothing_800C19EC, Boss_ClearHitDamage, Boss_DoNothing_800C1A04};

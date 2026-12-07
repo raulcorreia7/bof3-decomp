@@ -21,6 +21,7 @@ Effect_StartPlaying = { addr = 0x800C1CFC, type = "func", source = "Raises BATTL
 Boss_RunDropProjectile = { addr = 0x800C1D30, type = "func", source = "Dispatches the falling projectile effect mode." }
 Boss_StepDropProjectile = { addr = 0x800C1D7C, type = "func", source = "Dispatches the falling projectile step and queues its actor." }
 Boss_InitDropProjectile = { addr = 0x800C1E0C, type = "func", source = "Spawns the falling projectile high above the target with downward gravity." }
+Boss_FallDropProjectile = { addr = 0x800C1FA8, type = "func", source = "Drops Shroom's falling projectile with gravity until it reaches ground height plus 0x180." }
 Boss_HitDropProjectile = { addr = 0x800C2030, type = "func", source = "Marks the barrage target damaged and releases the projectile slot." }
 g_BossEnemyScript = { addr = 0x800C2078, source = "enemy script passed to Boss_StartEnemyScriptAction" }
 g_BossEnemyActions = { addr = 0x800C2084, source = "enemy actions passed to Boss_StartEnemyScriptAction" }

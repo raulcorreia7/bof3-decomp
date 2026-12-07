@@ -46,7 +46,7 @@ MATCH static void BMagic_SteroidsFade(void) {
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.inc.c"
 
 /* func_801EF3A0 */
-MATCH s32 BMagic_SteroidsPickVariant(void) {
+MATCH s32 BMagic_StatBuffSelectAbility(void) {
     s32 result;
 
     if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) {
@@ -225,8 +225,8 @@ MATCH static void BMagic_SteroidsSpikeDrop(void) {
     PartyMember* reset;
 
     Battle_ProjectRange();
-    BMagic_SteroidsSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
+    BMagic_BuffSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
+    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BuffSpikeDraw);
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->arg.count += 1;
     }
@@ -252,8 +252,8 @@ MATCH static void BMagic_SteroidsSpikeBounce(void) {
     PartyMember* task;
 
     Battle_ProjectRange();
-    BMagic_SteroidsSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
+    BMagic_BuffSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
+    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BuffSpikeDraw);
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->arg.count += 1;
     }

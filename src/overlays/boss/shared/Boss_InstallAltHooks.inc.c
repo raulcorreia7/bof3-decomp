@@ -1,9 +1,0 @@
-/* Publishes the area entry points Boss_ChooseBattleEndingSet2. */
-/* func_800C1A88 (boss040), func_800C1A88 (boss049), func_800C1A94 (boss014), func_800C1AB0 (boss024), func_800C1C70
-   (boss035), func_800C1E0C (boss036), func_800C1E3C (boss002), func_800C1FB0 (boss004), func_800C2088 (boss008),
-   func_800C23F8 (boss018) */
-MATCH static void Boss_InstallAltHooks(void) {
-    g_Battle.choose_ending_hook = Boss_ChooseAltEnding;
-    g_Battle.end_hook           = Boss_EndAltBattle;
-    g_Battle.boss_event_hook    = Boss_RunAltEvent;
-}

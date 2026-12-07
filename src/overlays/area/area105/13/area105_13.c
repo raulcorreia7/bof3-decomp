@@ -126,7 +126,7 @@ MATCH void func_801F3180(void) {
 MATCH s32 func_801F3210(s32 x, s32 y) {
     u32 facing;
 
-    if (g_ScenarioState.scenario_id < 0xA) {
+    if (g_ScenarioState.scenario_id < SCENARIO_JUNK_TOWN) {
         if (g_GameCellType == 0) {
             facing                      = g_Game.members[0].facing;
             g_ScratchPad.cells.bytes[0] = g_Game.members[0].facing;

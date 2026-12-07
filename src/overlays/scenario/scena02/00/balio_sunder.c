@@ -75,7 +75,7 @@ MATCH static void Scene_RunMcneilHeist(void) {
             break;
         case 18:
             if (g_ScriptVars[0] == 0x1D) {
-                Game_BattleStartScripted(0xC);
+                Game_BattleStartScripted(BATTLE_ENC_AMALGAM);
                 g_ScenarioState.sub_step = 0x13;
             }
             break;
@@ -276,7 +276,7 @@ MATCH static void Scene_RunCabinAttack(void) {
                 break;
             }
             Game_BattleStartEncounter(TO_COORD(0x1E), TO_COORD(0x11), 0xD);
-            Game_BattleStartScripted(0xD);
+            Game_BattleStartScripted(BATTLE_ENC_BALIO_SUNDER_CAPTURE);
             g_ScenarioState.sub_step = 0x11;
             break;
         case 17:

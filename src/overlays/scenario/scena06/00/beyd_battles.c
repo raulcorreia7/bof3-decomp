@@ -35,7 +35,7 @@ MATCH void Scene_RunBeydSparring(void) {
             g_ScenarioState.sub_step = 2;
             break;
         case 2:
-            Game_BattleStartScripted(25);
+            Game_BattleStartScripted(BATTLE_ENC_BEYD_TRAINING_1);
             g_ScenarioState.sub_step = 3;
             break;
         case 4:
@@ -70,7 +70,7 @@ MATCH void Scene_RunBeydSparring(void) {
             if (g_ScriptVars[0] != 3) {
                 break;
             }
-            Game_BattleStartScripted(26);
+            Game_BattleStartScripted(BATTLE_ENC_BEYD_TRAINING_2);
             g_ScenarioState.sub_step = 13;
             break;
         case 13:
@@ -224,7 +224,7 @@ MATCH void Scene_RunZigDuel(void) {
             if (g_ScriptVars[0] != 0xF) {
                 break;
             }
-            Game_BattleStartScripted(27);
+            Game_BattleStartScripted(BATTLE_ENC_BEYD_ZIG_DUEL);
             g_ScenarioState.sub_step = 6;
             break;
         case 7:

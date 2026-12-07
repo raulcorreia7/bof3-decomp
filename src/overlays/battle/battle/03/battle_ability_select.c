@@ -213,7 +213,7 @@ MATCH void Battle_TurnItemName(void) {
 
     g_Battle.action_id = g_Battle.action->unk_02;
     if ((func_800A9B44() & BYTE_MASK) != 0) {
-        Battle_GetTurnCursor(g_Battle.active_battler);
+        Battle_RestoreQueuedItem(g_Battle.active_battler);
         Battle_CancelTurn(g_Battle.active_battler);
         BATTLE_ACTIVE_PARTY.header.mode = 2;
         BATTLE_ACTIVE_PARTY.header.step = 0;

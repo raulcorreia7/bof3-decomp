@@ -15,6 +15,14 @@ typedef enum BossEvent {
     BOSS_EVENT_COUNT
 } BossEvent;
 
+/* Mode argument passed to EnemyBattler.script_handler (g_Boss*ScriptHandlers[3]). */
+typedef enum BossScriptHook {
+    BOSS_SCRIPT_CHOOSE = 0, /* after target selection, before committing the command */
+    BOSS_SCRIPT_HIT    = 1, /* after applying damage or a queued hit */
+    BOSS_SCRIPT_TICK   = 2, /* every frame while the enemy battler is past init */
+    BOSS_SCRIPT_COUNT  = 3,
+} BossScriptHook;
+
 /* The hook's reply to BOSS_EVENT_TURN_END while the boss still runs its own event. */
 #define BOSS_EVENT_PENDING 0xFF
 

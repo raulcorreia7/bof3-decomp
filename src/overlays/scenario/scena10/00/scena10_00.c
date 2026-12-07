@@ -1305,7 +1305,7 @@ MATCH void Scene_RunAnglerFight(void) {
         case 6:
             if (g_ScriptVars[0] == 0x24) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
-                Game_BattleStartScripted(0x24);
+                Game_BattleStartScripted(BATTLE_ENC_ANGLER);
                 g_ScenarioState.sub_step = 7;
             }
             break;
@@ -2245,7 +2245,7 @@ MATCH void Scene_RunGaistDuel(void) {
         case 19:
             if (g_ScriptVars[0] == 0x13) {
                 func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x23);
-                Game_BattleStartScripted(0x23);
+                Game_BattleStartScripted(BATTLE_ENC_GAIST);
                 g_ScenarioState.sub_step = 20;
             }
             break;

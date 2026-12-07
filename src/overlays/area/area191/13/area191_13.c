@@ -367,7 +367,7 @@ MATCH static u16 Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s3
 
 /* func_801F3964 */
 MATCH static void Area_CampInit(void) {
-    if (g_ScenarioState.scenario_id == 0xE) {
+    if (g_ScenarioState.scenario_id == SCENARIO_DESERT_OF_DEATH) {
         if (SYS_TestFlag(g_SceneFlags, 5)) {
             return;
         }

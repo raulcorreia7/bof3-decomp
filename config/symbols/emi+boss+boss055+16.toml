@@ -7,7 +7,7 @@ Boss_InitEnemyScript = { addr = 0x800C18A8, type = "func", source = "sets the en
 Boss_RunStep = { addr = 0x800C1960, type = "func", source = "body runs the table the task step byte selects" }
 Boss_StartStance = { addr = 0x800C19A4, type = "func", source = "Syncs Myria's body layers to the idle stance script." }
 Boss_EnterIdleMode = { addr = 0x800C19FC, type = "func", source = "Clears layer sync and advances Myria into idle mode." }
-Boss_RunAltStep = { addr = 0x800C1A48, type = "func", source = "body runs the table the task step byte selects" }
+Boss_RunStrikeSubStep = { addr = 0x800C1A48, type = "func", source = "body runs the table the task step byte selects" }
 Boss_StartStrikeOverlay = { addr = 0x800C1A8C, type = "func", source = "Spawns Myria's physical strike overlay and loads the sound delay." }
 Boss_TickStrikeSound = { addr = 0x800C1B08, type = "func", source = "Counts down the strike delay and plays Myria's attack sound." }
 Boss_RunStrikeStep = { addr = 0x800C1B6C, type = "func", source = "Dispatches Myria's physical strike impact steps." }
@@ -40,6 +40,7 @@ Boss_EndBattle = { addr = 0x800C26B4, type = "func", source = "Ends the boss bat
 Boss_UpdateEffectMode = { addr = 0x800C26D4, type = "func", source = "points g_BattleCurrentEnemy at the first enemy and dispatches D_800C35F8 by header.mode" }
 Boss_RunLowerLayer = { addr = 0x800C2728, type = "func", source = "Dispatches Myria's lower body sprite layer steps." }
 Boss_InitLowerLayer = { addr = 0x800C2780, type = "func", source = "Selects Myria's lower body sprite record and syncs its initial pose." }
+Boss_SyncLowerLayer = { addr = 0x800C27E8, type = "func", source = "Syncs Myria's lower-layer overlay script and transform each frame." }
 Boss_RunUpperLayer = { addr = 0x800C2888, type = "func", source = "Dispatches Myria's upper body sprite layer steps." }
 Boss_InitUpperLayer = { addr = 0x800C28E0, type = "func", source = "Selects Myria's upper body sprite record and syncs its initial pose." }
 Boss_SyncUpperLayer = { addr = 0x800C2948, type = "func", source = "Syncs Myria's upper body sprite layer to the current phase script." }
@@ -63,7 +64,7 @@ Area_RoundSpriteCoordinate = { addr = 0x800C3254, type = "func", source = "Round
 Boss_CopyEffectTransform = { addr = 0x800C3284, type = "func", source = "copies the g_BattleEffectBattler transform, scale and flags into the task and rounds the sprite coordinates" }
 g_BossModeHandlers = { addr = 0x800C356C, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C359C, source = "table of Boss_RunStep" }
-g_BossAltStepHandlers = { addr = 0x800C35A4, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
+g_BossStrikeSubStepHandlers = { addr = 0x800C35A4, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C35EC, source = "table Boss_EnemyScriptMode dispatches by its mode, step or sub-step index" }
 g_BossEffectModeHandlers = { addr = 0x800C35F8, source = "table of Boss_UpdateEffectMode: the routine its mode byte selects" }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }

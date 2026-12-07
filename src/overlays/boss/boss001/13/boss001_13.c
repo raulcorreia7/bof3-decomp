@@ -1,8 +1,8 @@
 /* boss001: one source file; the bytes show no boundary inside this image. */
 #include "boss001_13.h"
 
-static void Boss_EnemyScriptMode_800C1AF0(s32 mode);
-static void Boss_EnemyScriptMode(s32 mode);
+static void Boss_RunGaryScript(s32 mode);
+static void Boss_RunMoguScript(s32 mode);
 static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
@@ -11,8 +11,8 @@ static void Boss_EndBattle(void);
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
 
 /* func_800C1864 */
-MATCH static void Boss_InitEnemyScript(void) {
-    Boss_StartEnemyScript(g_BossLeaderScripts, Boss_EnemyScriptMode_800C1AF0, g_BossLeaderSoundIds);
+MATCH static void Boss_InitGaryScript(void) {
+    Boss_StartEnemyScript(g_BossGaryScripts, Boss_RunGaryScript, g_BossGarySoundIds);
 }
 
 /* func_800C18BC */
@@ -20,13 +20,13 @@ MATCH static void Boss_InitEnemyScript(void) {
 #include "overlays/boss/shared/Boss_RunStep.inc.c"
 
 /* func_800C1900 */
-MATCH static void Boss_EndLeaderDefeat(void) {
+MATCH static void Boss_EndGaryDefeat(void) {
     BOSS_END_DEFEAT();
 }
 
 /* func_800C1980 */
-MATCH static void Boss_UpdateStep_800C1980(void) {
-    SYS_DISPATCH_TASK(g_BossCollapseStepHandlers, step, g_Self);
+MATCH static void Boss_RunGaryCollapse(void) {
+    SYS_DISPATCH_TASK(g_BossGaryCollapseStepHandlers, step, g_Self);
 }
 
 /* func_800C19C4 */
@@ -45,7 +45,7 @@ MATCH static void Boss_DropCharredBody(void) {
         SELF(PartyMember)->pos.y.fixed      = y;
         COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, y);
         Area_SceneSelectRecord(0x5F);
-        g_BattleCurrentEnemy->script = g_BossLeaderCharredScripts;
+        g_BattleCurrentEnemy->script = g_BossGaryCharredScripts;
         SELF(PartyMember)->unk_2A    = 0;
         Script_Select(1U);
         g_BattleResult |= 4;
@@ -62,8 +62,8 @@ MATCH static void Boss_StepScriptAnimation(void) {
 }
 
 /* func_800C1AF0 */
-MATCH static void Boss_EnemyScriptMode_800C1AF0(s32 mode) {
-    g_BossLeaderScriptHandlers[(u8)mode]();
+MATCH static void Boss_RunGaryScript(s32 mode) {
+    g_BossGaryScriptHandlers[(u8)mode]();
 }
 
 /* func_800C1B28 */
@@ -79,27 +79,28 @@ MATCH static void Boss_DoNothing_800C1B38(void) {
 }
 
 /* func_800C1B40 */
-MATCH void Boss_RunPartnerMode(void) {
-    SYS_DISPATCH_TASK(g_BossPartnerModeHandlers, mode, g_Self);
+MATCH void Boss_RunMoguMode(void) {
+    SYS_DISPATCH_TASK(g_BossMoguModeHandlers, mode, g_Self);
 }
 
 /* func_800C1B84 */
-MATCH static void Boss_InitPartnerScript(void) {
-    Boss_StartEnemyScript(g_BossPartnerScripts, Boss_EnemyScriptMode, g_BossPartnerSoundIds);
+MATCH static void Boss_InitMoguScript(void) {
+    Boss_StartEnemyScript(g_BossMoguScripts, Boss_RunMoguScript, g_BossMoguSoundIds);
 }
 
 /* func_800C1BDC */
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_RunAltStep.inc.c"
+MATCH static void Boss_RunMoguHitStep(void) {
+    SYS_DISPATCH_TASK(g_BossMoguHitStepHandlers, step, g_Self);
+}
 
 /* func_800C1C20 */
-MATCH static void Boss_EndDefeat(void) {
+MATCH static void Boss_EndMoguDefeat(void) {
     BOSS_END_DEFEAT();
 }
 
 /* func_800C1CA0 */
-MATCH static void Boss_RunPartnerCollapse(void) {
-    SYS_DISPATCH_TASK(g_BossPartnerCollapseHandlers, step, g_Self);
+MATCH static void Boss_RunMoguCollapse(void) {
+    SYS_DISPATCH_TASK(g_BossMoguCollapseStepHandlers, step, g_Self);
 }
 
 /* func_800C1CE4 */
@@ -113,7 +114,7 @@ MATCH static void Boss_StartCharTimer(void) {
 }
 
 /* func_800C1D24 */
-MATCH static void Boss_DropPartnerBody(void) {
+MATCH static void Boss_DropMoguBody(void) {
     volatile u16* counter;
     u16           timer;
     s32           y;
@@ -126,7 +127,7 @@ MATCH static void Boss_DropPartnerBody(void) {
         SELF(PartyMember)->pos.y.fixed      = y;
         COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, y);
         Area_SceneSelectRecord(0x5F);
-        g_BattleCurrentEnemy->script = g_BossPartnerCharredScripts;
+        g_BattleCurrentEnemy->script = g_BossMoguCharredScripts;
         SELF(PartyMember)->unk_2A    = 0;
         Script_Select(0U);
         SELF(PartyMember)->header.step += 1;
@@ -135,13 +136,14 @@ MATCH static void Boss_DropPartnerBody(void) {
 }
 
 /* func_800C1DE0 */
-MATCH static void Boss_LoopPartnerAnim(void) {
+MATCH static void Boss_LoopMoguAnim(void) {
     Script_AnimStepLoop();
 }
 
 /* func_800C1E00 */
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
+MATCH static void Boss_RunMoguScript(s32 mode) {
+    g_BossMoguScriptHandlers[(u8)mode]();
+}
 
 /* func_800C1E38 */
 MATCH static void Boss_DoNothing_800C1E38(void) {
@@ -236,43 +238,43 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* D_800C217C */
-u8 g_BossLeaderScripts[12] = {0x19, 0x99, 0x1A, 0x9A, 0x1B, 0x9B, 0x1A, 0x9A, 0x19, 0x99, 0x00, 0x00};
+u8 g_BossGaryScripts[12] = {0x19, 0x99, 0x1A, 0x9A, 0x1B, 0x9B, 0x1A, 0x9A, 0x19, 0x99, 0x00, 0x00};
 
 /* D_800C2188 */
-u8 g_BossLeaderCharredScripts[12] = {0x01, 0x81, 0x01, 0x81, 0x01, 0x81, 0x01, 0x81, 0x01, 0x81, 0x00, 0x00};
+u8 g_BossGaryCharredScripts[12] = {0x01, 0x81, 0x01, 0x81, 0x01, 0x81, 0x01, 0x81, 0x01, 0x81, 0x00, 0x00};
 
 /* D_800C2194 */
-u8 g_BossPartnerScripts[12] = {0x14, 0x94, 0x15, 0x95, 0x16, 0x96, 0x15, 0x95, 0x14, 0x94, 0x00, 0x00};
+u8 g_BossMoguScripts[12] = {0x14, 0x94, 0x15, 0x95, 0x16, 0x96, 0x15, 0x95, 0x14, 0x94, 0x00, 0x00};
 
 /* D_800C21A0 */
-u8 g_BossPartnerCharredScripts[12] = {0x00, 0x80, 0x00, 0x80, 0x00, 0x80, 0x00, 0x80, 0x00, 0x80, 0x00, 0x00};
+u8 g_BossMoguCharredScripts[12] = {0x00, 0x80, 0x00, 0x80, 0x00, 0x80, 0x00, 0x80, 0x00, 0x80, 0x00, 0x00};
 
 /* D_800C21AC */
-u16 g_BossLeaderSoundIds[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossGarySoundIds[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C21B4 */
-u16 g_BossPartnerSoundIds[4] = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossMoguSoundIds[4] = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C21BC */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Boss_RunStep,         Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Boss_UpdateStep_800C1980};
+Callback g_BossModeHandlers[12] = {Boss_InitGaryScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                   Boss_RunStep,        Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Boss_RunGaryCollapse};
 
 /* D_800C21EC */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_EndLeaderDefeat, Battle_EnemyRunHPChange};
+Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_EndGaryDefeat, Battle_EnemyRunHPChange};
 
 /* D_800C2204 */
-Callback g_BossCollapseStepHandlers[3] = {Boss_StartCharCollapse, Boss_DropCharredBody, Boss_StepScriptAnimation};
+Callback g_BossGaryCollapseStepHandlers[3] = {Boss_StartCharCollapse, Boss_DropCharredBody, Boss_StepScriptAnimation};
 /* D_800C2210 */
-Callback g_BossLeaderScriptHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1B30, Boss_DoNothing_800C1B38};
+Callback g_BossGaryScriptHandlers[3]       = {Boss_DoNothing, Boss_DoNothing_800C1B30, Boss_DoNothing_800C1B38};
 
 /* D_800C221C */
-Callback g_BossPartnerModeHandlers[12] = {Boss_InitPartnerScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                          Boss_RunAltStep,        Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Boss_RunPartnerCollapse};
+Callback g_BossMoguModeHandlers[12] = {Boss_InitMoguScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                       Boss_RunMoguHitStep, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Boss_RunMoguCollapse};
 
 /* D_800C224C */
-Callback g_BossAltStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_EndDefeat, Battle_EnemyRunHPChange};
+Callback g_BossMoguHitStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_EndMoguDefeat, Battle_EnemyRunHPChange};
 
 /* D_800C2264 */
-Callback g_BossPartnerCollapseHandlers[3] = {Boss_StartCharTimer, Boss_DropPartnerBody, Boss_LoopPartnerAnim};
+Callback g_BossMoguCollapseStepHandlers[3] = {Boss_StartCharTimer, Boss_DropMoguBody, Boss_LoopMoguAnim};
 /* D_800C2270 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing_800C1E38, Boss_DoNothing_800C1E40, Boss_DoNothing_800C1E48};
+Callback g_BossMoguScriptHandlers[3]       = {Boss_DoNothing_800C1E38, Boss_DoNothing_800C1E40, Boss_DoNothing_800C1E48};

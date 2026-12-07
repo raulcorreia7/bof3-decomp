@@ -21,7 +21,7 @@ void Effect_CountDownAndStep(void);
 void Effect_TickOnTimerZero(void);
 void BMagic_CombustionSparkEnd(void);
 void BMagic_CombustionSparkFly(void);
-void BMagic_CombustionSparkPlace(void);
+void BMagic_FireSparkPlace(void);
 void BMagic_CombustionWaveEnd(void);
 void BMagic_CombustionWavePlace(void);
 void BMagic_CombustionWaveRise(void);

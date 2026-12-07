@@ -13,7 +13,7 @@ void PlChar_ClearFieldMode(void);
 void PlChar_RunFacingInteract(void);
 void PlChar_UpdateGarrFieldTaskMode(void);
 void PlChar_UpdateGarrRouteMode(void);
-void PlChar_RunRyuAdultRouteMode(void);
+void PlChar_UpdateRyuAdultRouteMode(void);
 void PlChar_RunWalkInteractMode(void);
 void PlChar_WalkStep(void);
 

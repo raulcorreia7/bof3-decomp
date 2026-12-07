@@ -3,7 +3,7 @@
 #include "menu/save_data.h"
 
 static void Boss_EnemyScriptMode(s32 mode);
-static void Boss_RunPartnerScript(s32 mode);
+static void Boss_RunScyllaCharybdisScript(s32 mode);
 static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
@@ -33,18 +33,18 @@ MATCH void Boss_DoNothing_800C18E8(void) {
 }
 
 /* func_800C18F0 */
-MATCH void Boss_RunPartnerMode(void) {
-    SYS_DISPATCH_TASK(g_BossPartnerModeHandlers, mode, g_Self);
+MATCH void Boss_RunScyllaCharybdisMode(void) {
+    SYS_DISPATCH_TASK(g_BossScyllaCharybdisModeHandlers, mode, g_Self);
 }
 
 /* func_800C1934 */
-MATCH static void Boss_InitPartnerScript(void) {
-    Boss_StartEnemyScript(g_BossPartnerScripts, Boss_RunPartnerScript, g_BossPartnerSoundIds);
+MATCH static void Boss_InitScyllaCharybdisScript(void) {
+    Boss_StartEnemyScript(g_BossScyllaCharybdisScripts, Boss_RunScyllaCharybdisScript, g_BossScyllaCharybdisSoundIds);
 }
 
 /* func_800C198C */
-MATCH static void Boss_RunPartnerScript(s32 mode) {
-    g_BossPartnerScriptHandlers[(u8)mode]();
+MATCH static void Boss_RunScyllaCharybdisScript(s32 mode) {
+    g_BossScyllaCharybdisScriptHandlers[(u8)mode]();
 }
 
 /* Boss_DoNothing_800C19C4 */
@@ -90,13 +90,13 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 u8 g_BossEnemyScript[12] = {0x05, 0x85, 0x03, 0x83, 0x04, 0x84, 0x02, 0x82, 0x00, 0x80, 0x00, 0x00};
 
 /* D_800C1AC0 */
-u8 g_BossPartnerScripts[12] = {0x80, 0x00, 0x82, 0x02, 0x83, 0x03, 0x82, 0x02, 0x80, 0x00, 0x00, 0x00};
+u8 g_BossScyllaCharybdisScripts[12] = {0x80, 0x00, 0x82, 0x02, 0x83, 0x03, 0x82, 0x02, 0x80, 0x00, 0x00, 0x00};
 
 /* D_800C1ACC */
 u16 g_BossEnemyActions[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1AD4 */
-u16 g_BossPartnerSoundIds[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossScyllaCharybdisSoundIds[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1ADC */
 Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
@@ -106,8 +106,9 @@ Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,  Battle_EnemyDoNothing,
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C18E0, Boss_DoNothing_800C18E8};
 
 /* D_800C1B18 */
-Callback g_BossPartnerModeHandlers[12] = {Boss_InitPartnerScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                          Battle_EnemyUpdateHit,  Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossScyllaCharybdisModeHandlers[12] = {Boss_InitScyllaCharybdisScript, Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+                                                  Battle_EnemyModeStartAction,    Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
+                                                  Battle_EnemyUpdateAction,       Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
 
 /* D_800C1B48 */
-Callback g_BossPartnerScriptHandlers[3] = {Boss_DoNothing_800C19C4, Boss_DoNothing_800C19CC, Boss_DoNothing_800C19D4};
+Callback g_BossScyllaCharybdisScriptHandlers[3] = {Boss_DoNothing_800C19C4, Boss_DoNothing_800C19CC, Boss_DoNothing_800C19D4};

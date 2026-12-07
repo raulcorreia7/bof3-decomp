@@ -6,6 +6,7 @@ Boss_SetEnemyScript = { addr = 0x800C1858, type = "func", source = "sets boss051
 Boss_RunStep = { addr = 0x800C18BC, type = "func", source = "body runs the table the task step byte selects" }
 Boss_SpawnStrikeEffect = { addr = 0x800C1900, type = "func", source = "Allocates the boss's custom strike overlay effect." }
 Boss_DoNothing_800C1984 = { addr = 0x800C1984, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Boss_EndStrikeHit = { addr = 0x800C198C, type = "func", source = "Completes Arwan's strike hit once effect-playing is raised, triggering critical and resetting the turn." }
 Boss_EnemyScriptMode = { addr = 0x800C19C4, type = "func", source = "boss051 enemy script mode handler" }
 Boss_DoNothing = { addr = 0x800C19FC, type = "func", source = "empty body" }
 Boss_DoNothing_800C1A04 = { addr = 0x800C1A04, type = "func", source = "empty body" }

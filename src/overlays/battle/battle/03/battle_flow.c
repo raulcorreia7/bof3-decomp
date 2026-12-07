@@ -150,7 +150,7 @@ MATCH static void Battle_Reset(void) {
                 SELF_SET(&g_Game.members[slot]);
                 goto found; /* joins the shared work-pointer exit */
             }
-        } else if (!(Battle_SlotIsBlocked(slot) & BYTE_MASK) && (g_Battle.encounter != 37)) {
+        } else if (!(Battle_SlotIsBlocked(slot) & BYTE_MASK) && (g_Battle.encounter != BATTLE_ENC_ELDER)) {
             SELF_SET(g_BattleEnemies + ((slot * 36u - slot) * 8u));
         found: /* the live battler's work pointer */
             GFX_PaletteUploadRows();

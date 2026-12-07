@@ -33,6 +33,8 @@ extern Callback         D_800C35B4[];
 extern Callback         D_800C35CC[];
 /* D_800C35F8 */
 extern Callback         g_BossEffectModeHandlers[];
+/* D_800C35A4 */
+extern Callback         g_BossStrikeSubStepHandlers[];
 /* D_801EB630 */
 
 u8 Battle_IsEnemyBlocked(void);

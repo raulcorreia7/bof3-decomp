@@ -39,7 +39,7 @@ MATCH static void Scene_RunFactoryBoss(void) {
                 break;
             }
             Game_BattleStartEncounter(0xE8000, 0xE8000, 0x36);
-            Game_BattleStartScripted(0x36);
+            Game_BattleStartScripted(BATTLE_ENC_SHROOM);
             g_ScenarioState.sub_step = 4;
             break;
         case 4:

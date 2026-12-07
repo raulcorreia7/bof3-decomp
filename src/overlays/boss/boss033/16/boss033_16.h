@@ -8,6 +8,10 @@
 
 extern u8       D_800C2744[];
 extern u16      D_800C2750[];
+/* D_800C2798 */
+extern Callback g_BossRetreatStepHandlers[];
+/* D_800C27AC */
+extern Callback g_BossDiveEffectModeHandlers[];
 /* D_800C27B4 */
 extern Callback g_BossDiveStepHandlers[];
 /* D_800C27D0 */

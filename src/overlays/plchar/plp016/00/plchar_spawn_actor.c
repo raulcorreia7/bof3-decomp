@@ -1,7 +1,7 @@
 /* plp016: spawn actor. */
 #include "plp016_00.h"
 
-#include "overlays/plchar/shared/Char_RunFacingProbe.inc.c"
+#include "overlays/plchar/shared/PlChar_RunFacingCheck.inc.c"
 
 #include "overlays/plchar/shared/PlChar_SpawnActor.inc.c"
 
@@ -31,7 +31,7 @@ MATCH void PlChar_StartSpawnedActorTurn(void) {
 #include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.inc.c"
 
 /* func_801CF500 */
-MATCH void PlChar_RunPecoRouteMode(void) {
+MATCH void PlChar_UpdatePecoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharPecoRouteStepHandlers, step, g_Self);
 }
 

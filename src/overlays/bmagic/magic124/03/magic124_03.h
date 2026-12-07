@@ -7,8 +7,8 @@
 
 /* D_801F08F4 */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect g_BMagicThundrBreathEffects[];
-#define BMAGIC_EFFECT_SLOTS g_BMagicThundrBreathEffects
+extern BattleEffect g_BMagicThunderBreathEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicThunderBreathEffects
 #define BMAGIC_EFFECT_COUNT 64
 void func_800B0118(void);
 

@@ -1,5 +1,5 @@
 /* plp026: probe facing blocked. */
 #include "plp026_00.h"
 
-#include "overlays/plchar/shared/Char_CheckFacingBlocked.inc.c"
-CHAR_DEFINE_CHECK_FACING_BLOCKED(func_801D06C4);
+#include "overlays/plchar/shared/PlChar_CheckFacingBlocked.inc.c"
+PLCHAR_DEFINE_CHECK_FACING_BLOCKED(func_801D06C4);

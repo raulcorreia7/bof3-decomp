@@ -16,7 +16,7 @@ MATCH static void Boss_GarrInitEnemyScript(void) {
 
     work = g_BattleCurrentEnemy;
     EnemyBattler_SetScript(work, g_BossGarrEnemyScript, Boss_EnemyScriptMode, g_BossGarrEnemyActions);
-    ACTOR_SET_MODE(1);
+    ACTOR_SET_MODE(BATTLE_ENEMY_MODE_ENTRANCE);
     Area_SceneSelectRecord(0x153);
     SELF(Actor)->mirror = 0;
     Script_Select(0);

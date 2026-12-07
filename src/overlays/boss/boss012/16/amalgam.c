@@ -4,11 +4,11 @@
 /* D_800C1800 */
 OverlayHeader g_EmiOverlayHeader = {0x123};
 
-static void Boss_BalioSunderDeathDrawFade(s32 shade);
+static void Boss_AmalgamDeathDrawFade(s32 shade);
 
-static void Boss_BalioSunderDeathStart(s32 mode);
+static void Boss_AmalgamDeathStart(s32 mode);
 static void Boss_EnemyScriptMode(s32 mode);
-static void Boss_BalioSunderDeathDrawStrip(s32 mode);
+static void Boss_AmalgamDeathDrawStrip(s32 mode);
 static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
@@ -17,17 +17,16 @@ static void Boss_EndBattle(void);
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
 
-/* Boss_GarrInitEnemyScript */
 /* func_800C1848 */
-MATCH static void Boss_BalioSunderInitEnemyScript(void) {
+MATCH static void Boss_AmalgamInitEnemyScript(void) {
     EnemyBattler* work;
     u8*           spad;
 
     work = g_BattleCurrentEnemy;
     spad = SELF_BYTES;
-    EnemyBattler_SetScript(work, g_BossBalioSunderEnemyScript, Boss_EnemyScriptMode, g_BossBalioSunderEnemyActions);
-    GFX_PaletteStartAnimation(spad, g_BossBalioSunderPaletteAnimation);
-    ACTOR_SET_MODE(2);
+    EnemyBattler_SetScript(work, g_BossAmalgamEnemyScript, Boss_EnemyScriptMode, g_BossAmalgamEnemyActions);
+    GFX_PaletteStartAnimation(spad, g_BossAmalgamPaletteAnimation);
+    ACTOR_SET_MODE(BATTLE_ENEMY_MODE_STANCE);
     Script_AnimStepLoop();
 }
 
@@ -35,23 +34,20 @@ MATCH static void Boss_BalioSunderInitEnemyScript(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_RunStep.inc.c"
 
-/* Boss_BalioSunderUpdateDeathStep */
 /* func_800C18F8 */
-MATCH static void Boss_BalioSunderUpdateDeathStep(void) {
-    SYS_DISPATCH_TASK(g_BossBalioSunderDeathStepHandlers, sub_step, g_Self);
+MATCH static void Boss_AmalgamUpdateDeathStep(void) {
+    SYS_DISPATCH_TASK(g_BossAmalgamDeathStepHandlers, sub_step, g_Self);
 }
 
-/* Boss_AmmoniteUpdateStep */
 /* func_800C193C */
-MATCH void Boss_BalioSunderDeathWait(void) {
+MATCH void Boss_AmalgamDeathWait(void) {
     if (Script_AnimStepLoop() != 0) {
         SELF(Actor)->vars[0] = 1;
     }
 }
 
-/* Boss_BalioSunderDeathStart */
 /* func_800C1978 */
-MATCH static void Boss_BalioSunderDeathStart(s32 mode) {
+MATCH static void Boss_AmalgamDeathStart(s32 mode) {
     g_Battle.flags |= BATTLE_STATE_EFFECT_LOADING;
     Script_AnimStepOnce();
     GFX_ClearRect(832, 256, 128, 256);
@@ -62,24 +58,22 @@ MATCH static void Boss_BalioSunderDeathStart(s32 mode) {
     SELF(Actor)->screen_y = 65;
     SELF(Actor)->gravity  = 0;
     SELF(Actor)->active_flags |= 0x88;
-    Boss_BalioSunderDeathDrawStrip(LOHU(SELF(Actor)->gravity));
+    Boss_AmalgamDeathDrawStrip(LOHU(SELF(Actor)->gravity));
     SELF(Actor)->vars[0] = 2;
 }
 
-/* Boss_BalioSunderDeathWipe */
 /* func_800C1A24 */
-MATCH static void Boss_BalioSunderDeathWipe(void) {
-    Boss_BalioSunderDeathDrawStrip((u16)SELF(Actor)->gravity);
-    Boss_BalioSunderDeathDrawFade((u16)SELF(Actor)->gravity);
+MATCH static void Boss_AmalgamDeathWipe(void) {
+    Boss_AmalgamDeathDrawStrip((u16)SELF(Actor)->gravity);
+    Boss_AmalgamDeathDrawFade((u16)SELF(Actor)->gravity);
     SELF(Actor)->gravity += 2;
     if (SELF(Actor)->gravity == 0x56) {
         SELF(Actor)->vars[0] = 3;
     }
 }
 
-/* Boss_BalioSunderDeathEnd */
 /* func_800C1A90 */
-MATCH static void Boss_BalioSunderDeathEnd(void) {
+MATCH static void Boss_AmalgamDeathEnd(void) {
     EnemyBattler* work;
 
     GFX_PaletteFreeSlotOwner(g_Self);
@@ -87,7 +81,7 @@ MATCH static void Boss_BalioSunderDeathEnd(void) {
     work = g_BattleCurrentEnemy;
     work->turn.damage_flags.value |= BATTLER_DAMAGE_SKIP_ACTION_STEP;
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    ACTOR_SET_MODE(3);
+    ACTOR_SET_MODE(BATTLE_ENEMY_MODE_IDLE);
     SELF(Actor)->header.step = 0;
     SELF(Actor)->vars[0]     = 0;
 }
@@ -136,9 +130,8 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 MATCH static void Boss_EndBattle(void) {
 }
 
-/* Boss_BalioSunderDeathDrawStrip */
 /* func_800C1C08 */
-MATCH static void Boss_BalioSunderDeathDrawStrip(s32 mode) {
+MATCH static void Boss_AmalgamDeathDrawStrip(s32 mode) {
     SPRT*  sprt;
     Actor* task;
     s32    y1;
@@ -160,9 +153,8 @@ MATCH static void Boss_BalioSunderDeathDrawStrip(s32 mode) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
-/* Boss_BalioSunderDeathDrawFade */
 /* func_800C1CD8 */
-MATCH static void Boss_BalioSunderDeathDrawFade(s32 shade) {
+MATCH static void Boss_AmalgamDeathDrawFade(s32 shade) {
     POLY_FT4* poly;
     s32       bottom;
     Actor*    task;

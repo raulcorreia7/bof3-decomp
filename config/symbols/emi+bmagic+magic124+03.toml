@@ -6,29 +6,29 @@ Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", source = "Centres the 
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body.", alias = true }
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-s_BMagicThundrBreathStepHandlers = { addr = 0x801EEC04, source = "table of BMagic_ThundrBreathTask: the routine its step byte selects" }
-BMagic_ThundrBreathTask = { addr = 0x801EEC14, type = "func", source = "ThundrBreath effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_ThundrBreathStart = { addr = 0x801EEDD8, type = "func", source = "ThundrBreath effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
+s_BMagicThunderBreathStepHandlers = { addr = 0x801EEC04, source = "table of BMagic_ThunderBreathTask: the routine its step byte selects" }
+BMagic_ThunderBreathTask = { addr = 0x801EEC14, type = "func", source = "ThundrBreath effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_ThunderBreathStart = { addr = 0x801EEDD8, type = "func", source = "ThundrBreath effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_RequestTargetOnTimerZero = { addr = 0x801EEF88, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero asks the target selector for targets (Battle_ApplyDamageFlags with 0x10) and advances header.mode (byte 0x01) in magic124 (ThundrBreath)." }
-BMagic_ThundrBreathWaitBolts = { addr = 0x801EEFF0, type = "func", source = "While fewer than three bolts run counts the timer down, then advances the mode in magic124 (Thundr Breath)." }
+BMagic_ThunderBreathWaitBolts = { addr = 0x801EEFF0, type = "func", source = "While fewer than three bolts run counts the timer down, then advances the mode in magic124 (Thundr Breath)." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EF050, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic124 (ThundrBreath)." }
-BMagic_ThundrBreathDrawOrb = { addr = 0x801EF0B0, type = "func", source = "ThundrBreath effect routine: draw orb. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_ThunderBreathDrawOrb = { addr = 0x801EF0B0, type = "func", source = "ThundrBreath effect routine: draw orb. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DoNothing = { addr = 0x801EF268, type = "func", source = "empty" }
 BMagic_DispatchEffectMode = { addr = 0x801EF270, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic124." }
-BMagic_ThundrBreathThunderBoltTask = { addr = 0x801EF2B4, type = "func", source = "ThundrBreath effect routine: thunder bolt task. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_ThundrBreathThunderBoltAim = { addr = 0x801EF3FC, type = "func", source = "ThundrBreath effect routine: thunder bolt aim. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_ThundrBreathThunderBoltGrow = { addr = 0x801EF588, type = "func", source = "ThundrBreath effect routine: thunder bolt grow. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_ThundrBreathThunderBoltHold = { addr = 0x801EF5D8, type = "func", source = "Swings the timer on a sine and advances after 16 frames in magic124 (Thundr Breath)." }
-BMagic_ThundrBreathThunderBoltEnd = { addr = 0x801EF654, type = "func", source = "Swings the timer on a sine, counts down by two, then lowers the effect battler's ticker and clears the actor in magic124 (Thundr Breath)." }
-BMagic_ThundrBreathThunderBoltDraw = { addr = 0x801EF6E8, type = "func", source = "ThundrBreath effect routine: thunder bolt draw. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_ThundrBreathThunderSparkUpdate = { addr = 0x801F020C, type = "func", source = "Runs the spark's step handler and draws its fan and ring in magic124 (Thundr Breath)." }
-BMagic_ThundrBreathThunderSparkStart = { addr = 0x801F028C, type = "func", source = "ThundrBreath effect routine: thunder spark start. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_ThundrBreathThunderSparkGrow = { addr = 0x801F02FC, type = "func", source = "ThundrBreath effect routine: thunder spark grow. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_ThundrBreathSparkFade = { addr = 0x801F0368, type = "func", source = "Fades out a Thunder Breath spark and releases its slot." }
-BMagic_ThundrBreathThunderSparkDrawFan = { addr = 0x801F03E0, type = "func", source = "ThundrBreath effect routine: thunder spark draw fan. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_ThundrBreathThunderSparkDrawRing = { addr = 0x801F05B4, type = "func", source = "ThundrBreath effect routine: thunder spark draw ring. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_ThunderBreathBoltTask = { addr = 0x801EF2B4, type = "func", source = "ThundrBreath effect routine: thunder bolt task. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_ThunderBreathBoltAim = { addr = 0x801EF3FC, type = "func", source = "ThundrBreath effect routine: thunder bolt aim. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_ThunderBreathBoltGrow = { addr = 0x801EF588, type = "func", source = "ThundrBreath effect routine: thunder bolt grow. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_ThunderBreathBoltHold = { addr = 0x801EF5D8, type = "func", source = "Swings the timer on a sine and advances after 16 frames in magic124 (Thundr Breath)." }
+BMagic_ThunderBreathBoltEnd = { addr = 0x801EF654, type = "func", source = "Swings the timer on a sine, counts down by two, then lowers the effect battler's ticker and clears the actor in magic124 (Thundr Breath)." }
+BMagic_ThunderBreathBoltDraw = { addr = 0x801EF6E8, type = "func", source = "ThundrBreath effect routine: thunder bolt draw. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_ThunderBreathSparkUpdate = { addr = 0x801F020C, type = "func", source = "Runs the spark's step handler and draws its fan and ring in magic124 (Thundr Breath)." }
+BMagic_ThunderBreathSparkStart = { addr = 0x801F028C, type = "func", source = "ThundrBreath effect routine: thunder spark start. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_ThunderBreathSparkGrow = { addr = 0x801F02FC, type = "func", source = "ThundrBreath effect routine: thunder spark grow. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_ThunderBreathSparkFade = { addr = 0x801F0368, type = "func", source = "Fades out a Thunder Breath spark and releases its slot." }
+BMagic_ThunderBreathSparkDrawFan = { addr = 0x801F03E0, type = "func", source = "ThundrBreath effect routine: thunder spark draw fan. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_ThunderBreathSparkDrawRing = { addr = 0x801F05B4, type = "func", source = "ThundrBreath effect routine: thunder spark draw ring. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801F0828, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic124 (ThundrBreath)." }
 Actor_Clear = { addr = 0x801F088C, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeHandlers = { addr = 0x801F08DC, source = "Handlers of magic124 (ThundrBreath), run by header.mode (byte 0x01)." }
-s_BMagicThundrBreathThunderSparkStepHandlers = { addr = 0x801F08F4, source = "Handlers that BMagic_ThundrBreathThunderSparkUpdate runs by the step byte (header.step) in magic124" }
-g_BMagicThundrBreathEffects = { addr = 0x801F0900, type = "BattleEffect", source = "Effect slots allocated by Thunder Breath." }
+s_BMagicThunderBreathSparkStepHandlers = { addr = 0x801F08F4, source = "Handlers that BMagic_ThunderBreathSparkUpdate runs by the step byte (header.step) in magic124" }
+g_BMagicThunderBreathEffects = { addr = 0x801F0900, type = "BattleEffect", source = "Effect slots allocated by Thunder Breath." }

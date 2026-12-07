@@ -1,5 +1,5 @@
 /* Counts down the work timer at +0x0A, then probes the route cell one facing step ahead. A statement macro: each image names its function. */
-#define CHAR_RUN_FACING_PROBE()                                                                     \
+#define PLCHAR_RUN_FACING_CHECK()                                                                   \
     {                                                                                               \
         s32 x;                                                                                      \
         s32 y;                                                                                      \

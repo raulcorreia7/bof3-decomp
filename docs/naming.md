@@ -403,7 +403,7 @@ definition and its header declaration, so a search for the address name from ass
 old notes still finds it. The rename that names the address writes the line.
 
 ```c
-/* Area_DeisDissolveUpdate */
+/* func_801F2C04 */
 MATCH void UI_MessageAnswerOpen(void) {
     WORLD_ARM_ANSWER_MESSAGE_IDLE(2, 4);
 }

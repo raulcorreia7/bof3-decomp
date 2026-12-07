@@ -4,7 +4,7 @@ MATCH void PlChar_StartFacingTurn(void) {
     s32 to_back;
     s32 to_away;
 
-    if (g_ScenarioState.scenario_id == 15) {
+    if (g_ScenarioState.scenario_id == SCENARIO_MYRIA_STATION) {
         g_Game.current->u.field.mode.value = 0;
     } else {
         to_back = SELF(Actor)->direction - FACING_RIGHT;

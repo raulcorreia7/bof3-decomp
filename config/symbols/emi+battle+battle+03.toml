@@ -228,7 +228,7 @@ Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battl
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory." }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script." }
 Battle_PlayVoiceLine = { addr = 0x801DDF50, type = "func", source = "battle routine; role read from the body and its callers" }
-Battle_GetTurnCursor = { addr = 0x801DDFEC, type = "func", source = "the body returns g_Battle.turn_cursor" }
+Battle_RestoreQueuedItem = { addr = 0x801DDFEC, type = "func", source = "scans remaining turns in g_Battle.turn_order for battler_index and restores a queued consumable item via Battle_RestoreItem" }
 Battle_ScaleStat = { addr = 0x801DE0AC, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_ScaleByPercent = { addr = 0x801DE0F8, type = "func", source = "base * percent / 100 clamped to 0..9999" }
 Battle_ScaleRate = { addr = 0x801DE144, type = "func", source = "battle routine; role read from the body and its callers" }

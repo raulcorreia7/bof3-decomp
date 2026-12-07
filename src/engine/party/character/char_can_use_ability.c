@@ -51,7 +51,7 @@ MATCH u8 Char_CanUseAbility(s32 item_category, s32 character_index, s32 ability_
                 if ((u8)ability_type == ABILITY_TRUMP && g_Game.members[(u8)character_index].chr.ap != 0) {
                     return 0;
                 }
-                if ((u8)ability_type != ABILITY_ACCESSION || g_Battle.encounter != 37) {
+                if ((u8)ability_type != ABILITY_ACCESSION || g_Battle.encounter != BATTLE_ENC_ELDER) {
                     return 1;
                 }
                 return 0;

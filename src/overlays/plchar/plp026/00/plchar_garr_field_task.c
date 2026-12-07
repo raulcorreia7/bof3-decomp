@@ -1,7 +1,7 @@
 /* plp026: garr field task. */
 #include "plp026_00.h"
 
-#include "overlays/plchar/shared/Char_RunFacingProbe.inc.c"
+#include "overlays/plchar/shared/PlChar_RunFacingCheck.inc.c"
 
 #include "overlays/plchar/shared/PlChar_RunStepScriptGarr.inc.c"
 
@@ -35,7 +35,7 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 #include "overlays/plchar/shared/PlChar_CheckFacingFollower.inc.c"
 
 /* func_801CF924 */
-MATCH void PlChar_RunPecoRouteMode(void) {
+MATCH void PlChar_UpdatePecoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharPecoRouteStepHandlers, step, g_Self);
 }
 

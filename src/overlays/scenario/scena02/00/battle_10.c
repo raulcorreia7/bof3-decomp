@@ -34,7 +34,7 @@ MATCH static void Scene_RunGalleryFight(void) {
             break;
         case 3:
             if (g_ScriptVars[0] == 0x2F) {
-                Game_BattleStartScripted(0xA);
+                Game_BattleStartScripted(BATTLE_ENC_GALTEL);
                 g_ScenarioState.sub_step = 4;
             }
             break;

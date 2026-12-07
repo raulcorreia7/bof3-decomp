@@ -842,7 +842,7 @@ MATCH void Scene_EnterSaveMenu(void) {
     g_Game.members[0].pos.x.fixed = TO_COORD(15);
     g_Game.members[0].facing      = FACING_RIGHT;
     g_SaveData.snd_bgm_id         = 0x6F;
-    g_ScenarioState.scenario_id   = 15;
+    g_ScenarioState.scenario_id   = SCENARIO_MYRIA_STATION;
     D_8014865C                    = -2;
     g_Game.members[0].pos.y.fixed = TO_COORD_HALF(33);
     D_80146873                    = 0;

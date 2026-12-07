@@ -9,7 +9,7 @@ MATCH void PlChar_ClearFieldMode(void) {
 }
 
 /* func_801CE620 */
-MATCH void PlChar_RunPecoRouteMode(void) {
+MATCH void PlChar_UpdatePecoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharPecoRouteStepHandlers, step, g_Self);
 }
 

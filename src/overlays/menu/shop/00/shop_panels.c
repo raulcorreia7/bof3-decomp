@@ -854,7 +854,7 @@ MATCH static void Shop_DrawPortraitSprite(s32 sprite_x, s32 sprite_y, u8 atlas_i
     s32                 tpage;
     u16                 clut;
 
-    if (atlas_index == 4 && g_ScenarioState.scenario_id >= 8) {
+    if (atlas_index == 4 && g_ScenarioState.scenario_id >= SCENARIO_ADULT_DAUNA) {
         atlas_index = 11;
     }
     entry = &g_ShopPortraitAtlas[atlas_index & BYTE_MASK];

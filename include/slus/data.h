@@ -10,9 +10,6 @@
 #include "scenario/flags.h"
 #include "scenario/party.h"
 
-/* Set: the battle end does not stop the BGM or the sound sequences. */
-#define BATTLE_OPT_KEEP_BGM 0x40
-
 /* SLUS_004.22 data the overlays share, in address order. */
 extern u16         D_80033A08[];
 /* Main-executable RAM state shared with overlays. */

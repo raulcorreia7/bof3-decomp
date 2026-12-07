@@ -71,14 +71,14 @@ MATCH void Battle_DefeatEnemy(void) {
     GFX_PaletteFreeFadeTarget(SELF(void));
     g_BattleCurrentEnemy->turn.damage_flags.value &= ~(BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN);
     Battle_ClearSlotPending(SELF(PartyMember)->slot);
-    SELF(PartyMember)->header.mode  = 2;
+    SELF(PartyMember)->header.mode  = BATTLE_ENEMY_MODE_STANCE;
     SELF(PartyMember)->header.step  = 0;
     SELF(PartyMember)->sub.sub_step = 0;
 }
 
 /* func_801E567C */
 MATCH void Battle_ResetEnemyTurn(void) {
-    SELF(PartyMember)->header.mode = 2u;
+    SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_STANCE;
     SELF(PartyMember)->header.step = 0u;
     Battle_ClearSlotPending(SELF(PartyMember)->slot);
 

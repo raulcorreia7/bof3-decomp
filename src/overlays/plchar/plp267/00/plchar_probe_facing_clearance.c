@@ -5,7 +5,7 @@
 #include "overlays/plchar/shared/PlChar_CheckFacingClearance.inc.c"
 
 /* func_801CFCA4 */
-MATCH void PlChar_RunRyuAdultRouteMode(void) {
+MATCH void PlChar_UpdateRyuAdultRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharRyuAdultRouteStepHandlers, step, g_Self);
 }
 

@@ -214,7 +214,7 @@ MATCH void Battle_ApplyDamageFlags(u8 target_mask, u16 damage_flags) {
             do {
                 slot = i & BYTE_MASK;
                 if (!Battle_SlotIsBlocked(slot)) {
-                    ENEMY_COMBATANT(slot).header.mode = 0xB;
+                    ENEMY_COMBATANT(slot).header.mode = BATTLE_ENEMY_MODE_REACT;
                     ENEMY_COMBATANT(slot).turn.damage_flags.value |= enemy_flags;
                     Battle_SetSlotPending(slot);
                 }
@@ -234,7 +234,7 @@ MATCH void Battle_ApplyDamageFlags(u8 target_mask, u16 damage_flags) {
                 Battle_SetSlotPending(battler_slot);
             } else {
                 battler_slot                              = slot;
-                ENEMY_COMBATANT(battler_slot).header.mode = 0xB;
+                ENEMY_COMBATANT(battler_slot).header.mode = BATTLE_ENEMY_MODE_REACT;
                 ENEMY_COMBATANT(battler_slot).turn.damage_flags.value |= damage_flags;
                 Battle_SetSlotPending(battler_slot);
             }

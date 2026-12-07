@@ -11,22 +11,32 @@
 extern const u8    g_BossBeydTurnCounterFormat[];
 extern u8          g_BossBeydEnemyScript[];
 /* D_800C3180 */
-extern u8          g_BossRivalScripts[];
+extern u8          g_BossZigScripts[];
 extern u16         g_BossBeydEnemyActions[];
 /* D_800C3194 */
-extern u16         g_BossRivalSoundIds[];
+extern u16         g_BossZigSoundIds[];
 extern Callback    g_BossBeydEnemyScriptModeHandlers[];
+/* D_800C31F0 */
+extern Callback    g_BossBeydDuelModeHandlers[];
+/* D_800C3220 */
+extern Callback    g_BossBeydDuelHitStepHandlers[];
+/* D_800C3238 */
+extern Callback    g_BossBeydDuelScriptHandlers[];
+/* D_800C3244 */
+extern Callback    g_BossZigModeHandlers[];
 /* D_800C3274 */
-extern Callback    g_BossThirdStepHandlers[];
-extern Callback    g_BossBeydStepHandlers[];
+extern Callback    g_BossZigStrikeStepHandlers[];
+extern Callback    g_BossZigHitStepHandlers[];
+/* D_800C3294 */
+extern Callback    g_BossZigScriptHandlers[];
 /* D_800C32A0 */
-extern Callback    g_BossFourthModeHandlers[];
+extern Callback    g_BossTurnCounterModeHandlers[];
 /* D_800C32A8 */
 extern u8          g_BossTurnsLeftText[];
 extern u8          D_800C32B4;
 extern u8          D_800C32B8;
 extern u16         D_80145F18;
-/* The word at g_Battle.scroll_dir: its bytes are the scroll direction, g_Battle.boss_flags, D_801462EE and g_Battle.selection_latch. Boss_BeydPickEnemyScript tests the boss flag bits 3 and 5 together through it. */
+/* The word at g_Battle.scroll_dir: its bytes are the scroll direction, g_Battle.boss_flags, D_801462EE and g_Battle.selection_latch. Boss_ZigPickEnemyScript tests the boss flag bits 3 and 5 together through it. */
 extern u16         D_801462E8;
 extern u32         D_801462EC;
 extern volatile u8 D_80146322;

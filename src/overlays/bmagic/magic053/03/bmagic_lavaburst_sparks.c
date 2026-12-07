@@ -1,7 +1,7 @@
 /* magic053: code that recurs in other battle magic overlays. */
 #include "magic053_03.h"
 
-#include "overlays/bmagic/shared/BMagic_CombustionSparkPlace.inc.c"
+#include "overlays/bmagic/shared/BMagic_FireSparkPlace.inc.c"
 
 /* func_801EFF24 */
 MATCH void BMagic_LavaburstSparkExpand(void) {

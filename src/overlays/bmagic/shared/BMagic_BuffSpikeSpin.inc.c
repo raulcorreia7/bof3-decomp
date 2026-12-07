@@ -1,5 +1,5 @@
 /* func_801EFF68 (magic062), func_801F00DC (magic082) */
-MATCH void BMagic_SteroidsSpikeSpin(void) {
+MATCH void BMagic_BuffSpikeSpin(void) {
     s32 value;
     s32 value2;
     u8  value3;
@@ -10,8 +10,8 @@ MATCH void BMagic_SteroidsSpikeSpin(void) {
     } else {
         value2 = RANDOM_MASK(3) | 0x18;
     }
-    BMagic_SteroidsSpikeDrawGlow(value2);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
+    BMagic_BuffSpikeDrawGlow(value2);
+    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BuffSpikeDraw);
     if (SELF(PartyMember)->vars[0] < 4) {
         value                      = SELF(PartyMember)->vars[1] + 1;
         SELF(PartyMember)->vars[1] = value;

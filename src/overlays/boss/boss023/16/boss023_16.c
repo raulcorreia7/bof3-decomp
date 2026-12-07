@@ -26,7 +26,7 @@ MATCH static void Boss_InitEnemyScript(void) {
         g_BattleCurrentEnemy->sound_ids = D_800C1A68;
     }
     g_BattleCurrentEnemy->script_handler = Boss_EnemyScriptMode;
-    SELF(Actor)->header.mode             = 2;
+    SELF(Actor)->header.mode             = BATTLE_ENEMY_MODE_STANCE;
     Script_AnimStepLoop();
 }
 

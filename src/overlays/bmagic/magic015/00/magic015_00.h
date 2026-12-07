@@ -35,7 +35,7 @@ ASSERT_SIZE(BMagicChargeTrailStepHandlers, 0x14);
 /* D_801EEC04 */
 extern BMagicFlyingKickModeHandlers       g_BMagicChargeTaskModeHandlers;
 /* D_801EEC14 */
-extern const BMagicFlyingKickModeHandlers g_BMagicRestTaskBStepHandlers;
+extern const BMagicFlyingKickModeHandlers g_BMagicAirRaidModeHandlers;
 /* D_801EEC24 */
 extern BMagicFlyingKickModeHandlers       g_BMagicFlyingKickTaskModeHandlers;
 /* D_801EEC34 */

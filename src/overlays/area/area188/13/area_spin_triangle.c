@@ -55,7 +55,7 @@ MATCH static void Area_AnswerStartEvent_801F4670(void) {
 
 MATCH static void func_801F46CC(void) {
     MESSAGE_REQUEST_CLEAR();
-    if (g_ScenarioState.scenario_id >= 0xD) {
+    if (g_ScenarioState.scenario_id >= SCENARIO_DRAGNIER) {
         if (g_UIMessageChoice == 0) {
             g_SaveData.scene_event.mode      = SCENE_EVENT_INN;
             g_SaveData.scene_event.step      = 0;
@@ -85,7 +85,7 @@ MATCH void func_801F477C(void) {
     work->args[1] = D_801F688D[g_UIMessageChoice * 2];
     FAKE_BARRIER(); /* FAKE: retail reads the choice again for the comparison. */
 
-    if (g_ScenarioState.scenario_id < 0xD && g_UIMessageChoice == 1) {
+    if (g_ScenarioState.scenario_id < SCENARIO_DRAGNIER && g_UIMessageChoice == 1) {
         D_8014865F = 0;
         Game_SetScriptActive();
         g_ScenarioState.sub_step = 0x14;

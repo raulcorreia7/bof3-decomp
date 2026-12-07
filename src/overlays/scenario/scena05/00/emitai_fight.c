@@ -161,7 +161,7 @@ MATCH void Scene_EmitaiFightRun(void) {
                 break;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
-            Game_BattleStartScripted(0x15);
+            Game_BattleStartScripted(BATTLE_ENC_CONTEST_EMITAI);
             g_ScenarioState.sub_step = 25;
             break;
         case 25:

@@ -5,9 +5,6 @@
 
 #include "overlays/boss/boss.h"
 
-#define BOSS_ENEMY_SCRIPT    g_BossEnemyScripts
-#define BOSS_ENEMY_STEP_DATA D_800C1B3C
-
 /* D_800C1B28 */
 extern u8  g_BossEnemyScripts[];
 /* D_800C1B34 */
@@ -19,9 +16,9 @@ extern u16 D_800C1B3C[];
 /* The enemy-work mode dispatch each installer publishes at script_handler. */
 
 /* D_800C1B80 */
-extern Callback g_BossPartnerModeHandlers[];
+extern Callback g_BossSample8ModeHandlers[];
 /* D_800C1BB0 */
-extern Callback g_BossPartnerScriptHandlers[];
+extern Callback g_BossSample8ScriptHandlers[];
 
 void Boss_DoNothing(void);
 

@@ -17,7 +17,7 @@ MATCH void PlChar_StartFreeFacing(void) {
 #include "overlays/plchar/shared/PlChar_LinkSlotRequests.inc.c"
 
 /* func_801CEA00 */
-MATCH void PlChar_RunRyuAdultRouteMode(void) {
+MATCH void PlChar_UpdateRyuAdultRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharRyuAdultRouteStepHandlers, step, g_Self);
 }
 

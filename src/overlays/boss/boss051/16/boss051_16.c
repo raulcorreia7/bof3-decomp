@@ -31,7 +31,8 @@ MATCH static void Boss_SpawnStrikeEffect(void) {
 MATCH static void Boss_DoNothing_800C1984(void) {
 }
 
-MATCH static void func_800C198C(void) {
+/* func_800C198C */
+MATCH static void Boss_EndStrikeHit(void) {
     if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
         Battle_TriggerCritical();
         Battle_ResetEnemyTurn();
@@ -134,7 +135,7 @@ MATCH static void Boss_StepStrikeEffect(void) {
     }
     value3 = SELF(PartyMember)->timer;
     if (value3 == 0) {
-        g_BattleEffectBattler->header.mode = 5;
+        g_BattleEffectBattler->header.mode = BATTLE_ENEMY_MODE_STRIKE;
         g_BattleEffectBattler->header.step = 0;
         Battle_MarkDamaged(g_Battle.target_selector);
         SELF(PartyMember)->header.mode += 1;

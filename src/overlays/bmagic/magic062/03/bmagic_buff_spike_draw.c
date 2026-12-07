@@ -2,7 +2,7 @@
 #include "magic062_03.h"
 
 /* func_801F026C */
-MATCH void BMagic_SteroidsSpikeDraw(void) {
+MATCH void BMagic_BuffSpikeDraw(void) {
     POLY_G3* prim;
     u8*      first;
     s32      x;
@@ -81,7 +81,7 @@ MATCH void BMagic_SteroidsSpikeDraw(void) {
 }
 
 /* func_801F0910 */
-MATCH void BMagic_SteroidsSpikeDrawGlow(s32 shade) {
+MATCH void BMagic_BuffSpikeDrawGlow(s32 shade) {
     POLY_G3* prim;
     s32      i;
     s32      tpage;

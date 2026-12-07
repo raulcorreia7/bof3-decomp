@@ -36,7 +36,7 @@ void PlChar_RunFacingTurnSubMode(void);
 void PlChar_RunGarrFieldTask(void);
 void PlChar_UpdateGarrFieldTaskMode(void);
 void PlChar_UpdateGarrRouteMode(void);
-void PlChar_RunPecoRouteMode(void);
+void PlChar_UpdatePecoRouteMode(void);
 void PlChar_RunPersonalAction(void);
 void PlChar_RunPersonalActionMode(void);
 void PlChar_RunPersonalActionSubMode(void);

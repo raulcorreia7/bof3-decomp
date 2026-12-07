@@ -87,7 +87,7 @@ MATCH static void Scene_OgreRoadRun(void) {
             break;
         case 6:
             if (g_ScriptVars[0] == 5) {
-                Game_BattleStartScripted(0x21);
+                Game_BattleStartScripted(BATTLE_ENC_WERETIGER);
                 g_ScenarioState.sub_step = 7;
             }
             break;

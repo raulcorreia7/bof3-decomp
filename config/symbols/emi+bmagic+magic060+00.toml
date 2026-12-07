@@ -18,12 +18,12 @@ BMagic_IdentifyShowTimed = { addr = 0x801EEE00, type = "func", source = "Identif
 BMagic_IdentifyShowUntilInput = { addr = 0x801EEE84, type = "func", source = "Identify effect routine: show until input. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_IdentifyEnd = { addr = 0x801EEF04, type = "func", source = "Identify effect routine: end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_IdentifyRoll = { addr = 0x801EEF50, type = "func", source = "Identify effect routine: roll. Role read from the body, with the port's routine at the same address as evidence." }
-Effect_MarkTargetIdentified = { addr = 0x801EF0B8, type = "func", source = "Sets the bit of the targeted enemy type in g_IdentifiedEnemies in magic060 (Identify)." }
-Effect_TargetIsIdentified = { addr = 0x801EF118, type = "func", source = "Returns whether the bit of the targeted enemy type is set in g_IdentifiedEnemies in magic060 (Identify)." }
+BMagic_IdentifyMarkTarget = { addr = 0x801EF0B8, type = "func", source = "Sets the bit of the targeted enemy type in g_IdentifiedEnemies in magic060 (Identify)." }
+BMagic_IdentifyIsTargetMarked = { addr = 0x801EF118, type = "func", source = "Returns whether the bit of the targeted enemy type is set in g_IdentifiedEnemies in magic060 (Identify)." }
 BMagic_IdentifyDrawPartyName = { addr = 0x801EF174, type = "func", source = "draws the target party member name and fixed captions" }
 BMagic_IdentifyDrawEnemyStats = { addr = 0x801EF2DC, type = "func", source = "draws the enemy name, exp and zenny" }
 BMagic_IdentifyDrawDrop = { addr = 0x801EF470, type = "func", source = "Draws an enemy drop item name by category or a masked bar if hidden." }
-Effect_DrawText = { addr = 0x801EF590, type = "func", source = "draws up to 12 eight-by-twelve glyphs of a character name or number from the font page" }
+BMagic_IdentifyDrawText = { addr = 0x801EF590, type = "func", source = "draws up to 12 eight-by-twelve glyphs of a character name or number from the font page" }
 BMagic_IdentifyDrawCaption = { addr = 0x801EF76C, type = "func", source = "draws a zero-ended string of 8x8 font cells" }
 BMagic_IdentifyDrawName = { addr = 0x801EF924, type = "func", source = "draws a name string" }
 BMagic_IdentifyDrawNumber = { addr = 0x801EFB00, type = "func", source = "draws a decimal number with leading zeros skipped" }

@@ -14,7 +14,7 @@ segments:
     align: 4
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x4, .rodata, thundr_breath]
-      - [0x14, c, thundr_breath]
-      - [0x1CDC, .data, thundr_breath]
+      - [0x4, .rodata, thunder_breath]
+      - [0x14, c, thunder_breath]
+      - [0x1CDC, .data, thunder_breath]
   - [0x3B00]

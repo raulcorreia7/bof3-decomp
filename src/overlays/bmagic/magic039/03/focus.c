@@ -14,7 +14,7 @@ static const BMagicFocusMoteStepHandlers s_BMagicFocusMoteStepHandlers;
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
-static s32  BMagic_FocusPickVariant(void);
+static s32  BMagic_FocusSelectAbility(void);
 static void BMagic_FocusAuraDrawRing(void);
 static void BMagic_FocusAuraDrawDisc(void);
 
@@ -26,7 +26,7 @@ MATCH static void BMagic_FocusStart(void) {
     u16* src;
 
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->pick.variant = BMagic_FocusPickVariant();
+    SELF(PartyMember)->pick.variant = BMagic_FocusSelectAbility();
     SELF(PartyMember)->param.timer  = 0;
     SELF(PartyMember)->header.mode += 1;
     slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 59);
@@ -66,7 +66,7 @@ MATCH static void BMagic_FocusStart(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 
 /* func_801EEF3C */
-MATCH static s32 BMagic_FocusPickVariant(void) {
+MATCH static s32 BMagic_FocusSelectAbility(void) {
     switch (g_Battle.action_id) {
         case ABILITY_FOCUS:
         default:

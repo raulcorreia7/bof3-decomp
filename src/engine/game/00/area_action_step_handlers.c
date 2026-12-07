@@ -2,7 +2,7 @@
 
 /* D_80195ED4 */
 AreaActionStepHandlers g_AreaActionStepHandlers = {
-    AreaAction_RollStep, AreaAction_FindSmall, AreaAction_FindLarge, AreaAction_End, AreaAction_WaitMessage,
+    AreaAction_RollStep, AreaAction_ShowSmallZenny, AreaAction_ShowLargeZenny, AreaAction_End, AreaAction_WaitMessage,
 };
 
 static u8 s_gap_80195EE8[4] = {0};

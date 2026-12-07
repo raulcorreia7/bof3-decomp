@@ -3,7 +3,7 @@
 
 /* func_801F2C04 */
 MATCH static void Area_SetEncounterRateByScenario(void) {
-    if (g_ScenarioState.scenario_id == 8) {
+    if (g_ScenarioState.scenario_id == SCENARIO_ADULT_DAUNA) {
         g_EncounterZones[g_GameArea.area_id][0].rate = 0;
     } else {
         g_EncounterZones[g_GameArea.area_id][0].rate = 2;

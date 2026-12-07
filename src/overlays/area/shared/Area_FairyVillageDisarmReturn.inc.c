@@ -1,5 +1,5 @@
 MATCH void func_801F32D8(void) {
-    if (g_ScenarioState.scenario_id >= 8) {
+    if (g_ScenarioState.scenario_id >= SCENARIO_ADULT_DAUNA) {
         Fairy_InitVillage();
     }
     D_801455C7 = 0;

@@ -116,7 +116,7 @@ MATCH static void Scene_RunMineDragon(void) {
             if (g_ScriptVars[0] != 0x19) {
                 break;
             }
-            Game_BattleStartScripted(0x20);
+            Game_BattleStartScripted(BATTLE_ENC_DRAGON_ZOMBIE);
             g_ScenarioState.sub_step = 13;
             break;
         case 14:

@@ -132,7 +132,7 @@ MATCH void Scene_RunMyriaBattle(void) {
             if (g_SpawnedActors[g_SceneActorSlot].header.flags & 1) {
                 break;
             }
-            Game_BattleStartScripted(0x37);
+            Game_BattleStartScripted(BATTLE_ENC_MYRIA);
             g_ScenarioState.sub_step = 0xE;
             break;
         case 15:

@@ -32,7 +32,7 @@ MATCH static void Scene_RunUpperFight(void) {
             break;
         case 4:
             if (g_ScriptVars[0] == 0x43) {
-                Game_BattleStartScripted(0xB);
+                Game_BattleStartScripted(BATTLE_ENC_DOKSEN);
                 g_ScenarioState.sub_step = 5;
             }
             break;

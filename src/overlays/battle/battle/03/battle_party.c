@@ -135,7 +135,7 @@ MATCH static void Battle_PartyPickAnimScript(void) {
     u16          flags;
     u8           state;
 
-    if (g_Battle.outcome.options & 0x20) {
+    if (g_Battle.outcome.options & BATTLE_OPT_SKIP_VICTORY_POSE) {
         if ((g_Battle.phase.mode == BATTLE_MODE_RESULT) && BATTLE_IS_VICTORY()) {
             if (HAS_STATUS(*g_Game.current, STATUS_KO)) {
                 Script_Switch(SELF(PartyMember)->facing + 0x1C, MEM_PTR(u8, BATTLE_SCRIPT_TABLE), 0x1800);
@@ -773,7 +773,7 @@ MATCH void Battle_PartyKnockoutStart(void) {
     u16*         half;
     u16*         half2;
 
-    Battle_GetTurnCursor(SELF(PartyMember)->slot);
+    Battle_RestoreQueuedItem(SELF(PartyMember)->slot);
     Battle_CancelTurn(SELF(PartyMember)->slot);
     w = g_Game.current;
     if (w->u.turn.damage_flags.value & BATTLER_DAMAGE_WILLPOWER_SURVIVED) {

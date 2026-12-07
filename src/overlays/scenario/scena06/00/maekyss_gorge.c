@@ -100,7 +100,7 @@ MATCH void Scene_RunMaekyssGorge(void) {
             break;
         case 4:
             if (g_ScriptVars[0] == 5) {
-                Game_BattleStartScripted(0x17);
+                Game_BattleStartScripted(BATTLE_ENC_BULLY);
                 g_ScenarioState.sub_step = 5;
             }
             break;
@@ -159,7 +159,7 @@ MATCH void Scene_RunMaekyssGorge(void) {
             break;
         case 14:
             if (g_ScriptVars[0] == 0x3C) {
-                Game_BattleStartScripted(0x18);
+                Game_BattleStartScripted(BATTLE_ENC_STALLION);
                 g_ScenarioState.sub_step = 15;
             }
             break;

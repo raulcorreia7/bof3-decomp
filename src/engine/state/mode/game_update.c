@@ -89,7 +89,7 @@ MATCH void Game_NewGame(void) {
     g_AreaScrollStep         = 0u;
     D_80143F4B               = 0u;
     g_Battle.outcome.options = 0u;
-    g_Battle.encounter       = 0u;
+    g_Battle.encounter       = BATTLE_ENC_RANDOM;
     D_80146880               = 0u;
     D_80146881               = 0u;
     g_Game.walk_flags        = world_flags | (0x4000u | AREA_WALK_ENTRY_PENDING);

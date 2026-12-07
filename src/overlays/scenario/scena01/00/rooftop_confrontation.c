@@ -149,7 +149,7 @@ MATCH static void Scene_RooftopConfrontationRun(void) {
         case 57:
             if (g_ScriptVars[0] == 0x23) {
                 g_ScenarioState.sub_step = 58;
-                Game_BattleStartScripted(2);
+                Game_BattleStartScripted(BATTLE_ENC_NUE_MOUNT_GLAUS);
             }
             break;
         case 58:

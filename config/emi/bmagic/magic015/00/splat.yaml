@@ -9,7 +9,7 @@ segments:
     subsegments:
       - [0x0, bin, g_BMagicModule]
       - [0x4, bin, g_BMagicChargeTaskModeHandlers]
-      - [0x14, bin, g_BMagicRestTaskBStepHandlers]
+      - [0x14, bin, g_BMagicAirRaidModeHandlers]
       - [0x24, bin, g_BMagicFlyingKickTaskModeHandlers]
       - [0x34, bin, g_BMagicChargeLeadStepHandlers]
       - [0x54, bin, g_BMagicChargeTrailStepHandlers]

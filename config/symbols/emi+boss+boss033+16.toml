@@ -10,9 +10,11 @@ Boss_InitEnemyScript = { addr = 0x800C1848, type = "func", source = "body points
 Boss_RunStep = { addr = 0x800C18A0, type = "func", source = "body runs the table the task step byte selects" }
 Boss_SpawnDiveEffect = { addr = 0x800C18E4, type = "func", source = "Allocates a boss effect slot copying the active enemy for a dive attack." }
 Boss_PlayDiveSounds = { addr = 0x800C1A58, type = "func", source = "Counts down the launch delay and plays the dive sound effects." }
+Boss_EndDiveAttack = { addr = 0x800C1AF8, type = "func", source = "Completes Weretiger's dive attack once the boss reappears, raising effect-playing and resetting its turn." }
 Boss_DoNothing = { addr = 0x800C1B50, type = "func", source = "empty body" }
-Boss_RunAltStep = { addr = 0x800C1B58, type = "func", source = "body runs the table the task step byte selects" }
+Boss_RunRetreatStep = { addr = 0x800C1B58, type = "func", source = "body runs the table the task step byte selects" }
 Boss_StartFleeAnim = { addr = 0x800C1B9C, type = "func", source = "Selects the retreat animation script and advances the flee step." }
+Boss_EndFleeAnim = { addr = 0x800C1BD4, type = "func", source = "Advances Weretiger's retreat animation and awards victory EXP when the actor finishes exiting." }
 Boss_EnemyScriptMode = { addr = 0x800C1CA4, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_TriggerRetreat = { addr = 0x800C1CDC, type = "func", source = "Switches the boss action to escape when marked to retreat." }
 Boss_CheckRetreatHP = { addr = 0x800C1D14, type = "func", source = "Flags retreat when remaining HP drops to a quarter of max HP." }
@@ -21,11 +23,12 @@ Boss_InstallBattleHooks = { addr = 0x800C1D70, type = "func", source = "Installs
 Boss_RunBattleEvent = { addr = 0x800C1DA8, type = "func", source = "Handles the boss battle events of boss033: ignores every event mode and returns 0." }
 Boss_ChooseBattleEnding = { addr = 0x800C1DB0, type = "func", source = "Chooses how the boss battle of boss033 ends (g_BattleChooseEndingHook). When a result bit in mask 6 is set runs func_800AC934(0), sets D_80146875 to 8, copies D_80145EC4 and D_80145EC8 into g_AreaScrollTargetX and g_AreaScrollTargetY and runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
 Boss_EndBattle = { addr = 0x800C1E24, type = "func", source = "Ends the boss battle of boss033: the battle-end hook (g_BattleEndHook) of this set, which does nothing." }
-Boss_RunPartnerMode = { addr = 0x800C1E2C, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
+Boss_RunDiveEffectMode = { addr = 0x800C1E2C, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_UpdateDiveEffect = { addr = 0x800C1E70, type = "func", source = "Dispatches the dive attack steps and queues the diving actor." }
 Boss_InitDiveEffect = { addr = 0x800C1ED8, type = "func", source = "Sets the apex altitude and starts the dive windup animation." }
 Boss_WaitDiveWindup = { addr = 0x800C1F38, type = "func", source = "Waits for the windup animation and switches to the ascent script." }
 Boss_AscendDiveEffect = { addr = 0x800C1F88, type = "func", source = "Raises the diving actor to apex height and repositions for swoop." }
+Boss_StepDiveCharge = { addr = 0x800C20CC, type = "func", source = "Spawns Weretiger's dive afterimage trail and marks the target damaged once in range." }
 Boss_StartDiveReturn = { addr = 0x800C2310, type = "func", source = "Computes the parabolic return velocity back to the boss's slot." }
 Boss_ArcDiveReturn = { addr = 0x800C244C, type = "func", source = "Moves the diving actor along its return arc back to origin." }
 Boss_EndDiveEffect = { addr = 0x800C24DC, type = "func", source = "Restores the boss sprite and releases the dive effect slot." }
@@ -36,9 +39,9 @@ g_BossEnemyScript = { addr = 0x800C2744, source = "enemy script passed to Boss_S
 g_BossEnemyActions = { addr = 0x800C2750, source = "enemy actions passed to Boss_StartEnemyScript" }
 g_BossModeHandlers = { addr = 0x800C275C, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C278C, source = "table of Boss_RunStep" }
-g_BossAltStepHandlers = { addr = 0x800C2798, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
+g_BossRetreatStepHandlers = { addr = 0x800C2798, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C27A0, source = "table of Boss_EnemyScriptMode" }
-g_BossPartnerModeHandlers = { addr = 0x800C27AC, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossDiveEffectModeHandlers = { addr = 0x800C27AC, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
 g_BossDiveStepHandlers = { addr = 0x800C27B4, source = "Step handlers for the swooping dive attack effect." }
 g_BossAfterimageStepHandlers = { addr = 0x800C27D0, source = "Step handlers for the fading dive afterimage effect." }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }

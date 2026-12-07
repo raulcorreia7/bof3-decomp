@@ -8,23 +8,31 @@
 /* The scratchpad work area is a PartyMember record in this image. */
 
 /* D_800C25D8 */
-extern u8          g_BossCaptorScripts[];
+extern u8          g_BossBalioScripts[];
 /* D_800C25E4 */
-extern u8          g_BossSidekickScripts[];
+extern u8          g_BossSunderScripts[];
 /* D_800C25F0 */
 extern u8          g_BossNinaCaptiveScripts[];
 /* D_800C25FC */
 extern u8          g_BossNinaRevealedScripts[];
 /* D_800C2608 */
-extern u16         g_BossCaptorSoundIds[];
+extern u16         g_BossBalioSoundIds[];
 /* D_800C2610 */
-extern u16         g_BossSidekickSoundIds[];
+extern u16         g_BossSunderSoundIds[];
 /* D_800C2618 */
 extern u16         g_BossNinaSoundIds[];
 /* D_800C2650 */
-extern Callback    g_BossCaptorScriptHandlers[];
+extern Callback    g_BossBalioScriptHandlers[];
 /* D_800C265C */
-extern Callback    g_BossSidekickModeHandlers[];
+extern Callback    g_BossSunderModeHandlers[];
+/* D_800C268C */
+extern Callback    g_BossSunderScriptHandlers[];
+/* D_800C2698 */
+extern Callback    g_BossNinaModeHandlers[];
+/* D_800C26C8 */
+extern Callback    g_BossNinaFleeStepHandlers[];
+/* D_800C26D4 */
+extern Callback    g_BossNinaScriptHandlers[];
 /* D_800C26E0 */
 extern u8          g_BossNinaEscapeTurns;
 extern u8          D_80146322;
@@ -35,11 +43,11 @@ extern PartyMember D_801EB860;
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss013+16.toml. */
 
 /* func_800C18FC */
-void Boss_RunCaptorScript(s32 mode);
+void Boss_RunBalioScript(s32 mode);
 
 void Boss_DoNothing(void);
 /* func_800C1A04 */
-void Boss_KeepCaptorAlive(void);
+void Boss_KeepBalioAlive(void);
 
 void Battle_EnemyEndEscape(void);
 

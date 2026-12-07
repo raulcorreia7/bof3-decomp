@@ -17,7 +17,7 @@ void PlChar_RunFacingInteract(void);
 void PlChar_UpdateLinkSlotMode(void);
 void PlChar_UpdateMomoRouteMode(void);
 void PlChar_UpdateReiRouteMode(void);
-void PlChar_RunRyuAdultRouteMode(void);
+void PlChar_UpdateRyuAdultRouteMode(void);
 void PlChar_RunWalkInteractMode(void);
 void PlChar_WalkStep(void);
 

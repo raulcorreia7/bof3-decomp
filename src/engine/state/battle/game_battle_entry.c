@@ -31,7 +31,7 @@ MATCH void Game_BattleLoadPartySprites(void) {
     if (ready != 0) {
         SND_SetBankLayout(1);
         flags = &g_Battle.outcome.options;
-        if ((*flags & 0x1) == 0) {
+        if ((*flags & BATTLE_OPT_KEEP_CAMERA) == 0) {
             coord_a  = (volatile u16*)&COORD_INT(g_AreaScrollTargetCoordX);
             index    = g_Battle.scroll_dir;
             *coord_a = *coord_a + s_BattleScrollCellSteps[index].x;
@@ -45,7 +45,7 @@ MATCH void Game_BattleLoadPartySprites(void) {
             sum                     = *coord_b + dy;
             *coord_b                = sum;
         }
-        if ((*flags & 0x10) == 0) {
+        if ((*flags & BATTLE_OPT_SKIP_SPRITES) == 0) {
             if (g_Battle.scroll_dir & 0x2) {
                 EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_BPLU);
             } else {
@@ -101,7 +101,7 @@ MATCH void Game_BattleLoadArchive(void) {
     D_80146855 = 0;
     if (BATTLE_IS_SCRIPTED()) {
         arg = g_BossArchiveSlots[D_801CD78F[g_Battle.encounter * 4]];
-    } else if (g_ScenarioState.scenario_id < 8) {
+    } else if (g_ScenarioState.scenario_id < SCENARIO_ADULT_DAUNA) {
         arg = 6;
     } else {
         arg = 7;

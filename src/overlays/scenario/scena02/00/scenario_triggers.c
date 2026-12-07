@@ -129,7 +129,7 @@ MATCH static void Scene_RunManorAlarm(void) {
         case 21:
             if (g_ScriptVars[0] == 0x47) {
                 Game_BattleStartEncounter(TO_COORD(64), TO_COORD_HALF(39), 0xF);
-                Game_BattleStartScripted(0xF);
+                Game_BattleStartScripted(BATTLE_ENC_POOCH);
                 g_ScenarioState.sub_step = 0x18;
             }
             break;
