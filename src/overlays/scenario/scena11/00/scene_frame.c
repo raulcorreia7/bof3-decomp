@@ -72,7 +72,7 @@ MATCH void Scene_ModeEnterArea(void) {
     u8            index;
     SpawnedActor* record;
 
-    if (g_GameAreaId == AREA_ID_LEGENDARY_MARINER_HUT) {
+    if (g_GameArea.area_id == AREA_ID_LEGENDARY_MARINER_HUT) {
         sub = &g_ScriptVars[2];
         switch (*sub) {
             case 0:
@@ -140,7 +140,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_STEEL_BEACH_MAP) {
+    if (g_GameArea.area_id == AREA_ID_STEEL_BEACH_MAP) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -149,7 +149,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_PARCH) {
+    if (g_GameArea.area_id == AREA_ID_PARCH) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -158,7 +158,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_ZIG_BOAT) {
+    if (g_GameArea.area_id == AREA_ID_ZIG_BOAT) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -175,7 +175,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_BOAT_FROM_JUNK_TOWN) {
+    if (g_GameArea.area_id == AREA_ID_BOAT_FROM_JUNK_TOWN) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -188,7 +188,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_BLACK_SHIP_BOOST_COUNTER) {
+    if (g_GameArea.area_id == AREA_ID_BLACK_SHIP_BOOST_COUNTER) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -225,8 +225,8 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_WYNDIA_WORLD_MAP || g_GameAreaId == AREA_ID_MOMO_TOWER_WORLD_MAP || g_GameAreaId == AREA_ID_RHAPALA_WORLD_MAP || g_GameAreaId == AREA_ID_YRAAL_WORLD_MAP ||
-        g_GameAreaId == AREA_ID_DAUNA_WORLD_MAP) {
+    if (g_GameArea.area_id == AREA_ID_WYNDIA_WORLD_MAP || g_GameArea.area_id == AREA_ID_MOMO_TOWER_WORLD_MAP || g_GameArea.area_id == AREA_ID_RHAPALA_WORLD_MAP || g_GameArea.area_id == AREA_ID_YRAAL_WORLD_MAP ||
+        g_GameArea.area_id == AREA_ID_DAUNA_WORLD_MAP) {
         g_ScriptVars[0]          = 0;
         g_ScriptVars[1]          = 0;
         g_ScriptVars[2]          = 0;

@@ -11,7 +11,7 @@ MATCH void Actor_ValuePopupRun(void) {
 MATCH void Actor_ValuePopupStart(void) {
     u8 alt;
 
-    alt                            = g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP;
+    alt                            = g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP;
     COORD_FRAC(SELF(Actor)->pos.y) = 0;
     if (alt) {
         COORD_INT(SELF(Actor)->pos.y) = -0xA;
@@ -155,15 +155,15 @@ MATCH void func_8019F840(void) {
     FAKE_STACK_PADS(u8, 8);
 
     if (!(g_Game.walk_flags & AREA_WALK_LEADER_SWITCH_ACTIVE)) {
-        if (LOHU(g_GameAreaId) == AREA_ID_PLANT) {
+        if (LOHU(g_GameArea.area_id) == AREA_ID_PLANT) {
             func_801F2DCC();
-        } else if (LOHU(g_GameAreaId) == AREA_ID_HIDDEN_FACTORY_ENTRANCE) {
+        } else if (LOHU(g_GameArea.area_id) == AREA_ID_HIDDEN_FACTORY_ENTRANCE) {
             func_801F41D8();
-        } else if (LOHU(g_GameAreaId) == AREA_ID_HIDDEN_FACTORY_ROOMS) {
+        } else if (LOHU(g_GameArea.area_id) == AREA_ID_HIDDEN_FACTORY_ROOMS) {
             func_801F4CD0();
-        } else if (LOHU(g_GameAreaId) == AREA_ID_MYRIA_STATION_HEAL) {
+        } else if (LOHU(g_GameArea.area_id) == AREA_ID_MYRIA_STATION_HEAL) {
             func_801F3628();
-        } else if (LOHU(g_GameAreaId) == AREA_ID_MYRIA_STATION_PLANT_ROOM) {
+        } else if (LOHU(g_GameArea.area_id) == AREA_ID_MYRIA_STATION_PLANT_ROOM) {
             func_801F3868();
         }
         if ((s16)g_Game.party_size > 0) {

@@ -576,7 +576,7 @@ MATCH void Area_AfterSamplesEvent(void) {
             break;
         case 1:
             if (g_ScriptVars[3] == 0x18) {
-                if (g_GameCellType == 2) {
+                if (g_GameArea.cell_type == 2) {
                     Game_RequestAreaChange(AREA_ID_LOOP_ELEVATOR, TO_COORD(4) + COORD_HALF, TO_COORD(10), AREA_ENTRY_MAP_LOADING);
                 } else {
                     Game_RequestAreaChange(AREA_ID_LOOP_ELEVATOR, TO_COORD(4) + COORD_HALF, TO_COORD(100), AREA_ENTRY_MAP_LOADING);
@@ -611,8 +611,8 @@ MATCH void Area_AfterSamplesEvent(void) {
 
 /* func_801F4DF8 */
 MATCH s32 Area_MyriaStationArriveHook(s32 entry_x, s32 entry_y) {
-    if ((g_GameCellType == 1 && entry_y == TO_COORD(70) && FIX_INT(entry_x) >= 17 && FIX_INT(entry_x) <= 19) ||
-        (g_GameCellType == 2 && entry_y == TO_COORD(96) && FIX_INT(entry_x) >= 48 && FIX_INT(entry_x) <= 50)) {
+    if ((g_GameArea.cell_type == 1 && entry_y == TO_COORD(70) && FIX_INT(entry_x) >= 17 && FIX_INT(entry_x) <= 19) ||
+        (g_GameArea.cell_type == 2 && entry_y == TO_COORD(96) && FIX_INT(entry_x) >= 48 && FIX_INT(entry_x) <= 50)) {
         Scene_StartEvent(0x26, 0);
         return 1;
     }

@@ -5,7 +5,7 @@
 
 /* func_801F3524 */
 MATCH void Area_ClearCellEventFlag(void) {
-    if (g_GameCellType != 1) {
+    if (g_GameArea.cell_type != 1) {
         SYS_ClearFlag(g_SceneEventFlags, 116);
     }
 }
@@ -117,7 +117,7 @@ MATCH void func_801F390C(void) {
 
 /* func_801F3A28 */
 MATCH static s32 Area_TestCellEventTrigger(void) {
-    if (g_GameCellType == 1) {
+    if (g_GameArea.cell_type == 1) {
         if (!SYS_TestFlag(g_SceneEventFlags, 116)) {
             Scene_StartEvent(0x2F, 0);
             return 1;

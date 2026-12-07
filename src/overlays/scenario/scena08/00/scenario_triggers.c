@@ -767,7 +767,7 @@ MATCH void Scene_ReplacePassportWithOldPassport(void) {
 
 /* func_801FE170 */
 MATCH static s8 Scene_Scenario8TestStepTrigger(s32 x, s32 y) {
-    if ((g_GameAreaId == AREA_ID_DAUNA_MINE_ADULT) && (x == TO_COORD(51) + COORD_HALF) && ((FIX_INT(y) - 39) < 2U)) {
+    if ((g_GameArea.area_id == AREA_ID_DAUNA_MINE_ADULT) && (x == TO_COORD(51) + COORD_HALF) && ((FIX_INT(y) - 39) < 2U)) {
         if (SYS_TestFlag(g_SceneFlags, 6) == 0) {
             Game_SetScriptActive();
             g_ScenarioState.step     = 4;
@@ -782,7 +782,7 @@ MATCH static s8 Scene_Scenario8TestStepTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if ((g_GameAreaId == AREA_ID_MOUNT_LEVETT) && (x == TO_COORD(56) + COORD_HALF) && ((FIX_INT(y) - 46) < 4U)) {
+    if ((g_GameArea.area_id == AREA_ID_MOUNT_LEVETT) && (x == TO_COORD(56) + COORD_HALF) && ((FIX_INT(y) - 46) < 4U)) {
         SYS_SetFlag(g_SceneFlags, 22U);
     }
     return 0;
@@ -791,13 +791,13 @@ MATCH static s8 Scene_Scenario8TestStepTrigger(s32 x, s32 y) {
 /* Starts the scene script for the cell at x, y in the mine, the Cedar Woods house, the farm, the Ogre Road and the Mikba checkpoint; returns 1 when one starts. */
 /* func_801FE2A0 */
 MATCH static s8 Scene_Scenario8TestArriveTrigger(s32 x, s32 y) {
-    if (g_GameAreaId == AREA_ID_DAUNA_MINE_ADULT && !SYS_TestFlag(g_SceneFlags, 5) && (u32)(FIX_INT(x) - 0x1C) < 2 && (u32)(FIX_INT(y) - 0x2B) < 2) {
+    if (g_GameArea.area_id == AREA_ID_DAUNA_MINE_ADULT && !SYS_TestFlag(g_SceneFlags, 5) && (u32)(FIX_INT(x) - 0x1C) < 2 && (u32)(FIX_INT(y) - 0x2B) < 2) {
         g_ScenarioState.step     = 4;
         g_ScenarioState.sub_step = 0;
         Game_SetScriptActive();
         return 1;
     }
-    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_HOUSE_AFTER_BALIO_SUNDER && SYS_TestFlag(g_SceneFlags, 0xB) && !SYS_TestFlag(g_SceneFlags, 0xD)) {
+    if (g_GameArea.area_id == AREA_ID_CEDAR_WOODS_HOUSE_AFTER_BALIO_SUNDER && SYS_TestFlag(g_SceneFlags, 0xB) && !SYS_TestFlag(g_SceneFlags, 0xD)) {
         if (x == TO_COORD(0x2F) && y <= TO_COORD(0x1F) && g_ScenarioState.step != 8) {
             Game_SetScriptActive();
             g_ScenarioState.step     = 8;
@@ -825,13 +825,13 @@ MATCH static s8 Scene_Scenario8TestArriveTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if (g_GameAreaId == AREA_ID_FARM && !SYS_TestFlag(g_SceneFlags, 0x10) && SYS_TestFlag(g_SceneFlags, 0xF) && y <= 0x38000 && (u32)(FIX_INT(x) - 0x1C) < 2) {
+    if (g_GameArea.area_id == AREA_ID_FARM && !SYS_TestFlag(g_SceneFlags, 0x10) && SYS_TestFlag(g_SceneFlags, 0xF) && y <= 0x38000 && (u32)(FIX_INT(x) - 0x1C) < 2) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 9;
         g_ScenarioState.sub_step = 5;
         return 1;
     }
-    if (g_GameAreaId == AREA_ID_OGRE_ROAD && !SYS_TestFlag(g_SceneFlags, 8) && (u32)(FIX_INT(x) - 0x45) < 3 && (u32)(FIX_INT(y) - 0x37) < 3) {
+    if (g_GameArea.area_id == AREA_ID_OGRE_ROAD && !SYS_TestFlag(g_SceneFlags, 8) && (u32)(FIX_INT(x) - 0x45) < 3 && (u32)(FIX_INT(y) - 0x37) < 3) {
         g_ScratchPad.cells.bytes[0] = g_Game.members[0].facing;
         if (g_ScratchPad.cells.bytes[0] != 6 && g_ScratchPad.cells.bytes[0] != 7 && g_ScratchPad.cells.bytes[0] != 0) {
             g_ScenarioState.step     = 6;
@@ -840,7 +840,7 @@ MATCH static s8 Scene_Scenario8TestArriveTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if (g_GameAreaId == AREA_ID_MIKBA_CHECKPOINT && SYS_TestFlag(g_SceneFlags, 0x14) && !SYS_TestFlag(g_SceneFlags, 0x15)) {
+    if (g_GameArea.area_id == AREA_ID_MIKBA_CHECKPOINT && SYS_TestFlag(g_SceneFlags, 0x14) && !SYS_TestFlag(g_SceneFlags, 0x15)) {
         if (y >= TO_COORD(0xF) && (u32)(FIX_INT(x) - 0x20) < 6) {
             Game_SetScriptActive();
             g_ScenarioState.step     = 0xB;

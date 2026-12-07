@@ -155,7 +155,7 @@ MATCH static void Area_FactoryGateStart(void) {
 
 /* func_801F33A4 */
 MATCH static void Area_FactoryGateWait(void) {
-    if (g_GameCellType == 0) {
+    if (g_GameArea.cell_type == 0) {
         if (g_AreaSceneMode == SELF(Actor)->counter) {
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
@@ -199,7 +199,7 @@ MATCH static void Area_FactoryGateLower(void) {
 MATCH static void func_801F3590(void) {
     Actor* work;
 
-    if (g_GameCellType == 0 && g_AreaSceneMode == SELF(Actor)->counter) {
+    if (g_GameArea.cell_type == 0 && g_AreaSceneMode == SELF(Actor)->counter) {
         return;
     }
     work = SELF(Actor);

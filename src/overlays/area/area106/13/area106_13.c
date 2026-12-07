@@ -367,7 +367,7 @@ MATCH void func_801F3B4C(void) {
  * position inside that step's window starts scene 0x24 at the step. */
 /* func_801F3CD4 */
 MATCH s32 Area_TidalCavesInnerStepHook(s32 entry_x, s32 entry_y) {
-    if (g_GameCellType != 0) {
+    if (g_GameArea.cell_type != 0) {
         return 0;
     }
 

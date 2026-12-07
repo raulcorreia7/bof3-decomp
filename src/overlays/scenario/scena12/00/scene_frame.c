@@ -187,7 +187,7 @@ MATCH void Scene_SelectFrameHandler1(void) {
 MATCH void func_801F7F78(void) {
     u8 slot;
 
-    if (g_GameAreaId == AREA_ID_LEGENDARY_MARINER_HUT) {
+    if (g_GameArea.area_id == AREA_ID_LEGENDARY_MARINER_HUT) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -199,7 +199,7 @@ MATCH void func_801F7F78(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_STEEL_BEACH_MAP) {
+    if (g_GameArea.area_id == AREA_ID_STEEL_BEACH_MAP) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -213,7 +213,7 @@ MATCH void func_801F7F78(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_PARCH) {
+    if (g_GameArea.area_id == AREA_ID_PARCH) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -222,7 +222,7 @@ MATCH void func_801F7F78(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_ZIG_BOAT) {
+    if (g_GameArea.area_id == AREA_ID_ZIG_BOAT) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -239,7 +239,7 @@ MATCH void func_801F7F78(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_BOAT_FROM_JUNK_TOWN) {
+    if (g_GameArea.area_id == AREA_ID_BOAT_FROM_JUNK_TOWN) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -252,8 +252,8 @@ MATCH void func_801F7F78(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
-        if (SYS_TestFlag(g_SceneFlags, 0x24) && !SYS_TestFlag(g_SceneFlags, 0x26) && g_GameCellType == 2) {
+    if (g_GameArea.area_id == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
+        if (SYS_TestFlag(g_SceneFlags, 0x24) && !SYS_TestFlag(g_SceneFlags, 0x26) && g_GameArea.cell_type == 2) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 0x19;
             g_ScenarioState.step     = 5;
@@ -301,7 +301,7 @@ MATCH void func_801F7F78(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_BLACK_SHIP_AMMONITE) {
+    if (g_GameArea.area_id == AREA_ID_BLACK_SHIP_AMMONITE) {
         if (!SYS_TestFlag(g_SceneFlags, 0x2F) && g_Game.members[0].pos.x.fixed < 0x300000) {
             SYS_SetFlag(g_SceneFlags, 0x2F);
             Game_SetScriptActive();
@@ -310,7 +310,7 @@ MATCH void func_801F7F78(void) {
             g_ScenarioState.step     = 9;
         }
     }
-    if (g_GameAreaId == AREA_ID_BLACK_SHIP_EARLY) {
+    if (g_GameArea.area_id == AREA_ID_BLACK_SHIP_EARLY) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -326,7 +326,7 @@ MATCH void func_801F7F78(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_BLACK_SHIP_BOOST_COUNTER) {
+    if (g_GameArea.area_id == AREA_ID_BLACK_SHIP_BOOST_COUNTER) {
         switch (g_ScriptVars[2]) {
             case 0:
             case 3:
@@ -350,7 +350,7 @@ MATCH void func_801F7F78(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_BLACK_SHIP) {
+    if (g_GameArea.area_id == AREA_ID_BLACK_SHIP) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -425,8 +425,8 @@ MATCH void func_801F7F78(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_WYNDIA_WORLD_MAP || g_GameAreaId == AREA_ID_MOMO_TOWER_WORLD_MAP || g_GameAreaId == AREA_ID_RHAPALA_WORLD_MAP || g_GameAreaId == AREA_ID_YRAAL_WORLD_MAP ||
-        g_GameAreaId == AREA_ID_DAUNA_WORLD_MAP) {
+    if (g_GameArea.area_id == AREA_ID_WYNDIA_WORLD_MAP || g_GameArea.area_id == AREA_ID_MOMO_TOWER_WORLD_MAP || g_GameArea.area_id == AREA_ID_RHAPALA_WORLD_MAP || g_GameArea.area_id == AREA_ID_YRAAL_WORLD_MAP ||
+        g_GameArea.area_id == AREA_ID_DAUNA_WORLD_MAP) {
         SCRIPT_VARS_CLEAR_ALL();
         g_ScenarioState.sub_step = 0;
         g_ScenarioState.step     = 0;
@@ -934,7 +934,7 @@ MATCH void func_801F9680(void) {
             break;
         case 25:
             g_ScenarioState.sub_step = 26;
-            switch (g_GameAreaId) {
+            switch (g_GameArea.area_id) {
                 case AREA_ID_BOAT_AFTER_BLACK_SHIP:
                     Scene_SetupParty(4);
                     break;

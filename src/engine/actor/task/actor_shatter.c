@@ -290,7 +290,7 @@ MATCH void Actor_DebrisPieceStart(void) {
     Actor* work_f;
     Actor* work_g;
 
-    world_id = g_GameAreaId;
+    world_id = g_GameArea.area_id;
     index    = 8;
 loop_1:
     if (s_AreaSEIds[index] != world_id) {

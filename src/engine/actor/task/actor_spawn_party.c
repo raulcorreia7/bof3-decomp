@@ -37,7 +37,7 @@ MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
     off    = script[9] * 8;
     SELF_SET(&g_PartyActors[script[0xB]]);
     g_CurrentActor         = &g_PartyActors[script[0xB]];
-    src                    = *(u8**)((u8*)g_AreaLoads[g_GameAreaId] + 8) + off;
+    src                    = *(u8**)((u8*)g_AreaLoads[g_GameArea.area_id] + 8) + off;
     SELF(Actor)->direction = script[0] & 0xF;
 
     Actor_ResetMotion();

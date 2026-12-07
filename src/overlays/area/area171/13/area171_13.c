@@ -225,7 +225,7 @@ MATCH void func_801F3650(void) {
 
 /* func_801F3764 */
 MATCH void Area_ClearCellEventFlag(void) {
-    if (g_GameCellType != 3) {
+    if (g_GameArea.cell_type != 3) {
         SYS_ClearFlag(g_SceneEventFlags, 116);
     }
 }
@@ -304,7 +304,7 @@ MATCH void func_801F3868(void) {
 MATCH void Area_PlantHealPartyEvent(void) {
     switch (g_SceneEventState.step) {
         case 0:
-            if (g_GameCellType == 3) {
+            if (g_GameArea.cell_type == 3) {
                 UI_ModeSet(UI_MODE_WHITE_OUT);
                 g_SceneEventState.step = 1;
             } else {
@@ -361,7 +361,7 @@ MATCH u8 func_801F3CF0(s32 x, s32 y) {
     s32 cx;
     s32 cy;
 
-    if (g_GameCellType == 2) {
+    if (g_GameArea.cell_type == 2) {
         if (SYS_TestFlag(g_SceneEventFlags, 115) == 0) {
             g_ScratchPad.cells.bytes[0] = 0;
             cx                          = FIX_INT(x);
@@ -394,7 +394,7 @@ MATCH u8 func_801F3CF0(s32 x, s32 y) {
 
 /* func_801F3EBC */
 MATCH static s32 Area_TestCellEventTrigger(void) {
-    if (g_GameCellType == 3) {
+    if (g_GameArea.cell_type == 3) {
         if (!SYS_TestFlag(g_SceneEventFlags, 116)) {
             Scene_StartEvent(0x30, 0);
             return 1;

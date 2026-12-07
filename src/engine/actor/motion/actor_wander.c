@@ -279,7 +279,7 @@ MATCH void Actor_RunRoute(void* entity) {
             sub = rec + 0x74;
         } while (0); /* FAKE: the block holds the pointer setup. */
         if (mode != 0) {
-            sel = Script_Run((ScriptState*)sub, (ScriptStream)(*(s32**)((u8*)g_AreaLoads[g_GameAreaId] + 0x10))[rec[0x77]]);
+            sel = Script_Run((ScriptState*)sub, (ScriptStream)(*(s32**)((u8*)g_AreaLoads[g_GameArea.area_id] + 0x10))[rec[0x77]]);
             if (rec[0x75] != 0) {
                 Actor_StartRouteWait(sub);
             }
@@ -354,7 +354,7 @@ MATCH s32 Actor_StartMessage(ScriptState* entry_record) {
         return 0;
     }
     if (flags & 0x8000) {
-        entry = g_AreaLoads[g_GameAreaId];
+        entry = g_AreaLoads[g_GameArea.area_id];
         list  = FIELD(s32*, entry, 0x4u);
         Area_RunSetupRecords((u8*)list[flags & 0xFFF]);
         if ((u16)entry_record->message_id & 0x8000) {

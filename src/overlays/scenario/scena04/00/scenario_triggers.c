@@ -270,7 +270,7 @@ MATCH s32 Scene_CheckNever(void) {
 
 /* func_801F9DB4 */
 MATCH s8 Scene_Scenario4TestStepTrigger(s32 x, s32 y) {
-    if (g_GameAreaId == AREA_ID_MOMO_TOWER_FIRST_FLOOR) {
+    if (g_GameArea.area_id == AREA_ID_MOMO_TOWER_FIRST_FLOOR) {
         return func_801F9DF4(x, y);
     }
     return 0;

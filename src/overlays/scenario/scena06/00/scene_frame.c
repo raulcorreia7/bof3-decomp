@@ -15,7 +15,7 @@ MATCH static void func_801F72D4(void) {
 
 /* func_801F7300 */
 MATCH static void Scene_ModeEnterArea(void) {
-    if (g_GameAreaId == AREA_ID_WYNDIA_CASTLE) {
+    if (g_GameArea.area_id == AREA_ID_WYNDIA_CASTLE) {
         if (!SYS_TestFlag(g_SceneFlags, 3)) {
             g_ScriptVars[0] = 0;
             g_ScriptVars[1] = 0;
@@ -38,7 +38,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_RHAPALA_CHECKPOINT) {
+    if (g_GameArea.area_id == AREA_ID_RHAPALA_CHECKPOINT) {
         if (SYS_TestFlag(g_SceneFlags, 0xB) && !SYS_TestFlag(g_SceneFlags, 0x3C)) {
             g_AreaDrawFlags = 0;
             Game_SetScriptActive();
@@ -74,7 +74,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_CAMP_BEFORE_ANGEL_TOWER) {
+    if (g_GameArea.area_id == AREA_ID_CAMP_BEFORE_ANGEL_TOWER) {
         if (!SYS_TestFlag(g_SceneFlags, 0xB)) {
             Scene_RunScenario(0);
             SCRIPT_VARS_CLEAR_ALL();
@@ -84,14 +84,14 @@ MATCH static void Scene_ModeEnterArea(void) {
             func_801FCD38();
         }
     }
-    if (g_GameAreaId == AREA_ID_LIGHTHOUSE_OUTSIDE) {
+    if (g_GameArea.area_id == AREA_ID_LIGHTHOUSE_OUTSIDE) {
         if (SYS_TestFlag(g_SceneFlags, 0x2C) && !SYS_TestFlag(g_SceneFlags, 0x3F)) {
             SCRIPT_VARS_CLEAR_ALL();
             SYS_SetFlag(g_SceneFlags, 0x3F);
             Scene_RequestChapterAdvance();
         }
     }
-    if (g_GameAreaId == AREA_ID_RHAPALA_WORLD_MAP) {
+    if (g_GameArea.area_id == AREA_ID_RHAPALA_WORLD_MAP) {
         u8* script_phase = &g_ScriptVars[2];
 
         switch (*script_phase) {
@@ -123,7 +123,7 @@ MATCH static void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_BEYD_TRAINING) {
+    if (g_GameArea.area_id == AREA_ID_BEYD_TRAINING) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -142,7 +142,7 @@ MATCH static void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == AREA_ID_RHAPALA_DOCK) {
+    if (g_GameArea.area_id == AREA_ID_RHAPALA_DOCK) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -169,7 +169,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_ScenarioState.step     = 6;
         }
     }
-    if (g_GameAreaId == AREA_ID_WYNDIA_WORLD_MAP || g_GameAreaId == AREA_ID_MOMO_TOWER_WORLD_MAP || g_GameAreaId == AREA_ID_RHAPALA_WORLD_MAP || g_GameAreaId == AREA_ID_YRAAL_WORLD_MAP) {
+    if (g_GameArea.area_id == AREA_ID_WYNDIA_WORLD_MAP || g_GameArea.area_id == AREA_ID_MOMO_TOWER_WORLD_MAP || g_GameArea.area_id == AREA_ID_RHAPALA_WORLD_MAP || g_GameArea.area_id == AREA_ID_YRAAL_WORLD_MAP) {
         SCRIPT_VARS_CLEAR_ALL();
     }
     g_ScenarioState.mode = 2;

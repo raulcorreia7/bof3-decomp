@@ -34,7 +34,7 @@ MATCH void Scene_EnterSaveArea(void) {
 MATCH void Scene_EndingSaveSnapshot(void) {
     RECT rect;
 
-    if (g_GameAreaId == AREA_ID_END_GAME_SAVE) {
+    if (g_GameArea.area_id == AREA_ID_END_GAME_SAVE) {
         Game_SetScriptActive();
         Party_BattlersHide();
         g_AreaCameraAngle.vx = -0x2E4;
@@ -808,7 +808,7 @@ MATCH void Scene_EnterSaveMenu(void) {
         ((void (*)(void*, s32))SYS_ClearFlag)(g_Scenario2Flags + 0x68, i);
     }
     Char_RebuildPartyStats();
-    g_GameAreaId = AREA_ID_DRAGNIER_SURFACE;
+    g_GameArea.area_id = AREA_ID_DRAGNIER_SURFACE;
     Game_ClearScriptActive();
     g_Game.members[0].pos.x.fixed = TO_COORD(15);
     g_Game.members[0].facing      = FACING_RIGHT;
