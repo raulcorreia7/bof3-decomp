@@ -733,13 +733,13 @@ MATCH void Fishing_LureFly(void) {
     target_y  = work_a->cursor_10;
     if (current_y == target_y) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
-        work_b               = SELF(FishingState);
-        work_b->timer        = 0;
-        work_c               = SELF(FishingState);
-        work_b->bounce       = 0;
-        work_b->bounce_speed = 0;
-        work_b->bounce_accel = 0;
-        work_c->step_index   = 0;
+        work_b                = SELF(FishingState);
+        work_b->timer         = 0;
+        work_c                = SELF(FishingState);
+        work_b->bounce.unk_3C = 0;
+        work_b->bounce_speed  = 0;
+        work_b->bounce_accel  = 0;
+        work_c->step_index    = 0;
         if (g_AreaCameraMoving == 0) {
             work_c                = SELF(FishingState);
             g_AreaCameraSpeed     = 0;

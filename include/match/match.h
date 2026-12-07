@@ -194,6 +194,14 @@
 #define HAND_ASM_MODEL 0
 #endif
 
+/* The port installs an overlay the moment the game finishes loading its EMI archive; nothing is compiled in the matching build. */
+#if defined(BOF3_PORT)
+void Port_EmiArchiveLoaded(void);
+#define PORT_EMI_ARCHIVE_LOADED() Port_EmiArchiveLoaded()
+#else
+#define PORT_EMI_ARCHIVE_LOADED() ((void)0)
+#endif
+
 #ifdef NON_MATCHING
 #undef NON_MATCHING
 #define NON_MATCHING
