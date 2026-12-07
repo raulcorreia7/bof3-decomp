@@ -205,7 +205,12 @@
 #endif
 
 /* The menu cue bytes of func_80151C00 as scalars (slus.h holds their array form): retail addresses the scalar form differently. */
+#if defined(MATCHING)
 extern s8 D_801490BA_byte __asm__("D_801490BA");
 extern u8 D_801490BB_byte __asm__("D_801490BB");
+#else
+#define D_801490BA_byte (*(s8*)&D_801490BA)
+#define D_801490BB_byte (*(u8*)&D_801490BB)
+#endif
 
 #endif /* BASE_MATCH_H */
