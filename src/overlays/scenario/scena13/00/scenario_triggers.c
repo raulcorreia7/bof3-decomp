@@ -220,7 +220,7 @@ MATCH static void Scene_ShowCaption(s32 message, u8 frames) {
     cell                         = (u16*)g_ScratchPad.cells.bytes + 1;
     total                        = frames * 0x1E - 1;
     *cell                        = total;
-    g_UIMessageRequest           = message;
+    g_UIMessageState.request     = message;
     g_ScratchPad.cells.halves[0] = total - g_ScenarioState.timer;
     elapsed                      = total - g_ScenarioState.timer;
     limit                        = total;

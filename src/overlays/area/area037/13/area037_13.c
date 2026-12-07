@@ -219,8 +219,8 @@ MATCH static void Area_AnswerGameInvitation(void) {
         g_ScriptVars[3] = 0x64;
         Scene_SetupParty(3);
     } else {
-        g_UIMessageRequest = MSG_AREA037_GAME_DECLINED_COME_BACK;
-        g_ScriptVars[3]    = 0;
+        g_UIMessageState.request = MSG_AREA037_GAME_DECLINED_COME_BACK;
+        g_ScriptVars[3]          = 0;
     }
 }
 

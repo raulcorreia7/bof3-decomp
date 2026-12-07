@@ -37,10 +37,13 @@ ASSERT_SIZE(ScriptState, 0x0C);
 typedef struct MessageState {
     u8  state;        /* 0x00 */
     u8  step;         /* 0x01 */
-    u8  pad_02[2];    /* 0x02 */
+    u8  choice_mode;  /* 0x02 */
+    u8  choice_step;  /* 0x03 */
     u16 flags;        /* 0x04 */
     u8  count;        /* 0x06 */
-    u8  pad_07[5];    /* 0x07 */
+    u8  pad_07;       /* 0x07 */
+    u16 request;      /* 0x08 */
+    u16 choice_timer; /* 0x0A */
     u8* entry;        /* 0x0C */
     u8* cursor;       /* 0x10 */
     u8  pad_14[4];    /* 0x14 */
@@ -51,8 +54,17 @@ typedef struct MessageState {
 } MessageState;
 
 ASSERT_OFFSET(MessageState, state, 0x00);
+ASSERT_OFFSET(MessageState, step, 0x01);
+ASSERT_OFFSET(MessageState, choice_mode, 0x02);
+ASSERT_OFFSET(MessageState, choice_step, 0x03);
+ASSERT_OFFSET(MessageState, flags, 0x04);
 ASSERT_OFFSET(MessageState, count, 0x06);
+ASSERT_OFFSET(MessageState, request, 0x08);
+ASSERT_OFFSET(MessageState, choice_timer, 0x0A);
+ASSERT_OFFSET(MessageState, entry, 0x0C);
 ASSERT_OFFSET(MessageState, cursor, 0x10);
+ASSERT_OFFSET(MessageState, phase, 0x18);
+ASSERT_OFFSET(MessageState, index, 0x19);
 ASSERT_OFFSET(MessageState, scroll, 0x28);
 ASSERT_SIZE(MessageState, 0x2C);
 
@@ -146,7 +158,7 @@ ASSERT_SIZE(MessageTable, 0x2);
 
 /* The requested message id: 0xFFFF means no message. */
 #define MESSAGE_NONE                  0xFFFF
-#define MESSAGE_REQUEST_CLEAR()       (g_UIMessageRequest = MESSAGE_NONE)
+#define MESSAGE_REQUEST_CLEAR()       (g_UIMessageState.request = MESSAGE_NONE)
 
 /* The player's menu choice at 0x801490C7 (MenuState.selection_index): zero while no answer is selected, nonzero once the player picks one. */
 /* An alias byte of g_UIMessageWindow.selection_index: the area overlays read it as a plain byte, and the member access changes their code. */

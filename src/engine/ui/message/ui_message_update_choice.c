@@ -5,11 +5,11 @@
 MATCH void UI_MessageUpdateChoice(void) {
     StepHandlers2 table = {{UI_MessageNextChoice, UI_MessagePrevChoice}};
 
-    table.steps[g_UIMessageChoiceStep]();
-    if (g_UIMessageChoiceTimer != 0xFFFFu) {
-        g_UIMessageChoiceTimer -= 1;
+    table.steps[g_UIMessageState.choice_step]();
+    if (g_UIMessageState.choice_timer != 0xFFFFu) {
+        g_UIMessageState.choice_timer -= 1;
     }
-    if (g_UIMessageChoiceTimer == 0) {
-        g_UIMessageChoiceMode = 0;
+    if (g_UIMessageState.choice_timer == 0) {
+        g_UIMessageState.choice_mode = 0;
     }
 }

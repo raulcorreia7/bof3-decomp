@@ -95,7 +95,7 @@ MATCH static void Area_ParchRingDraw(s16 x, s16 y, s16 radius_x, s16 radius_y) {
 }
 
 MATCH static void func_801F35B0(void) {
-    g_UIMessageRequest = D_801F5058[g_UIMessageChoice];
+    g_UIMessageState.request = D_801F5058[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
             g_ScenarioState.sub_step = 0xA;

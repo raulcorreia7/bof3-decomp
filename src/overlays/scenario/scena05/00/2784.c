@@ -6,7 +6,7 @@
 MATCH void func_801F9384(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_UIWindowChannel & 2) {
+            if (g_UIMessageState.flags & 2) {
                 switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                     case 1:
                         g_ScenarioState.sub_step = 0xF;
@@ -19,7 +19,7 @@ MATCH void func_801F9384(void) {
             break;
 
         case 1:
-            if (g_UIWindowChannel & 2) {
+            if (g_UIMessageState.flags & 2) {
                 UI_MessageStartArea(MSG_SCENA05_032);
                 g_GameStateIndex         = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 2;
@@ -79,7 +79,7 @@ MATCH void func_801F9384(void) {
             break;
 
         case 15:
-            if (g_UIWindowChannel & 2) {
+            if (g_UIMessageState.flags & 2) {
                 UI_MessageStartArea(MSG_SCENA05_031);
                 g_GameStateIndex         = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 0x11;

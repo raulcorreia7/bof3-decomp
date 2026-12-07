@@ -211,7 +211,7 @@ MATCH void Area_SearchEnd(void) {
     if (g_GameStateIndex != GAME_REQUEST_IDLE) {
         return;
     }
-    if (g_UIMessageRequest == 3u) {
+    if (g_UIMessageState.request == 3u) {
         off = g_Game.current->status.field.slot * ACTOR_SIZE;
         if (!(FIELD(u8, D_80146893, off) & 0x1u)) {
             saved = SELF(Actor);

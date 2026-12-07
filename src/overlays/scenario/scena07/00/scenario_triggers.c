@@ -29,7 +29,7 @@ MATCH static void Scene_Mode6Run(void) {
             break;
         case 5: {
             s32 state = g_GameStateIndex;
-            if (state == 2 && g_UIMessageRequest == state) {
+            if (state == 2 && g_UIMessageState.request == state) {
                 g_ScenarioState.sub_step = 6;
             }
             break;

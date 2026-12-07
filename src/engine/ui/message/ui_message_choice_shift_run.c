@@ -6,5 +6,5 @@
 MATCH void UI_MessageChoiceShiftUpdate(void) {
     void (*table[2])(void) = {UI_MessageChoiceShiftBegin, UI_MessageChoiceShiftStep};
 
-    table[g_UIMessageChoiceStep]();
+    table[g_UIMessageState.choice_step]();
 }

@@ -8,17 +8,17 @@ const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(94);
 
 /* func_801F2C04 */
 MATCH void Area_AnswerPickMessage(void) {
-    g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
+    g_UIMessageState.request = g_AreaAnswerMessages[g_UIMessageChoice];
 }
 
 /* func_801F2C30 */
 MATCH void Area_AnswerRhapalaPickMessage(void) {
-    g_UIMessageRequest = D_801F5348[g_UIMessageChoice];
+    g_UIMessageState.request = D_801F5348[g_UIMessageChoice];
 }
 
 /* func_801F2C5C */
 MATCH void Area_AnswerSetFlag21(void) {
-    g_UIMessageRequest = D_801F5354[g_UIMessageChoice];
+    g_UIMessageState.request = D_801F5354[g_UIMessageChoice];
     if (g_UIMessageChoice != 0) {
         if (g_UIMessageChoice == 1) {
             SYS_SetFlag(g_SceneFlags, 21);
@@ -30,7 +30,7 @@ MATCH void Area_AnswerSetFlag21(void) {
 MATCH void Area_AnswerRunByFlags22And26(void) {
     u8 value;
 
-    g_UIMessageRequest = D_801F5358[g_UIMessageChoice];
+    g_UIMessageState.request = D_801F5358[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
             break;
@@ -64,7 +64,7 @@ MATCH void Area_AnswerRunByFlags22And26(void) {
 MATCH void Area_AnswerRunByFlag32(void) {
     u8 state;
 
-    g_UIMessageRequest = D_801F535C[g_UIMessageChoice];
+    g_UIMessageState.request = D_801F535C[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
         default:

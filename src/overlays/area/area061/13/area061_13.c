@@ -7,11 +7,11 @@ MATCH static void Area_AnswerMasterApprenticeOffer(void) {
 
     sel = g_UIMessageChoice;
     if (sel == 0) {
-        g_Zenny            = 0;
-        g_UIMessageRequest = MSG_AREA061_MASTER_OFFER_APPRENTICE;
+        g_Zenny                  = 0;
+        g_UIMessageState.request = MSG_AREA061_MASTER_OFFER_APPRENTICE;
     } else {
-        g_UIMessageRequest = MSG_AREA061_MASTER_ASK_QUIT;
-        g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
+        g_UIMessageState.request = MSG_AREA061_MASTER_ASK_QUIT;
+        g_MenuMasterStep         = MASTER_STEP_APPLY_MODE;
     }
 }
 

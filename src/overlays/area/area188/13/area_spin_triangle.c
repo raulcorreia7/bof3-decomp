@@ -78,9 +78,9 @@ MATCH static void func_801F46CC(void) {
 MATCH void func_801F477C(void) {
     Actor* work;
 
-    work               = g_ScriptWorkRecord;
-    g_UIMessageRequest = MESSAGE_NONE;
-    work->args[0]      = D_801F688C[g_UIMessageChoice * 2];
+    work                     = g_ScriptWorkRecord;
+    g_UIMessageState.request = MESSAGE_NONE;
+    work->args[0]            = D_801F688C[g_UIMessageChoice * 2];
     FAKE_BARRIER(); /* FAKE: retail reads the choice again for the second row. */
     work->args[1] = D_801F688D[g_UIMessageChoice * 2];
     FAKE_BARRIER(); /* FAKE: retail reads the choice again for the comparison. */

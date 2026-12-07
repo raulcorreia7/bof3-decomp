@@ -11,12 +11,12 @@ MATCH void UI_MessageWaitEndInput(void) {
         panel_state  = g_UIPanelTasks[0].state;
         /* FAKE: g_UIMessageStep is a one-byte scalar elsewhere; this unit reads it as an array element. */
         step         = g_UIMessageState.step;
-        window_flags = g_UIWindowChannel;
+        window_flags = g_UIMessageState.flags;
         panel_state += 1;
         step += 1;
         window_flags |= FRONTEND_FLAG_SELECTION;
         g_UIPanelTasks[0].state = panel_state;
         g_UIMessageState.step   = step;
-        g_UIWindowChannel       = window_flags;
+        g_UIMessageState.flags  = window_flags;
     }
 }

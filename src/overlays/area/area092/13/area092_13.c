@@ -5,7 +5,7 @@
 MATCH void Area_AnswerSetScenarioStep(void) {
     s8 choice = g_UIMessageChoice;
 
-    g_UIMessageRequest = D_801F41B0[choice];
+    g_UIMessageState.request = D_801F41B0[choice];
     switch (choice) {
         case 2:
             Game_SetScriptActive();
@@ -36,8 +36,8 @@ MATCH void Area_AnswerSetScenarioStep(void) {
 MATCH void Area_AnswerRunStep0(void) {
     s8 choice;
 
-    choice             = g_UIMessageChoice;
-    g_UIMessageRequest = D_801F41BC[choice];
+    choice                   = g_UIMessageChoice;
+    g_UIMessageState.request = D_801F41BC[choice];
     if (choice == 0) {
         Game_SetScriptActive();
         g_ScriptVars[0]          = 0;
@@ -52,8 +52,8 @@ MATCH void Area_AnswerRunStep0(void) {
 MATCH void func_801F2D54(void) {
     s8 choice;
 
-    choice             = g_UIMessageChoice;
-    g_UIMessageRequest = D_801F41C0[choice];
+    choice                   = g_UIMessageChoice;
+    g_UIMessageState.request = D_801F41C0[choice];
     if (choice == 0) {
         Game_SetScriptActive();
         g_ScenarioState.sub_step = 0x28;
@@ -70,8 +70,8 @@ MATCH void Area_AnswerRunByFlag27(void) {
     s8 choice;
     u8 event;
 
-    choice             = g_UIMessageChoice;
-    g_UIMessageRequest = D_801F41C4[choice];
+    choice                   = g_UIMessageChoice;
+    g_UIMessageState.request = D_801F41C4[choice];
     switch (choice) {
         case 0:
             Game_SetScriptActive();

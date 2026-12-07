@@ -2,7 +2,7 @@
 static inline void Area_WorldMapSelectAnswerValue(u16 reset, u8 state0, u8 state1) {
     u8 value;
 
-    g_UIMessageRequest = reset;
+    g_UIMessageState.request = reset;
     switch (g_UIMessageChoice) {
         case 0:
             value = state0;

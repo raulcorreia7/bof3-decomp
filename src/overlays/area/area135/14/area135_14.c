@@ -335,7 +335,7 @@ MATCH void Area_BlackShipPanelClose(void) {
 MATCH static void Area_BlackShipPanelMessage(void) {
     u8* message;
 
-    message = (u8*)&g_UIMessageRequest;
+    message = (u8*)&g_UIMessageState.request;
     /* FAKE: opaque base keeps one register for the state bytes across the layout call. */
     FAKE_OPAQUE(message);
     if (*(u16*)message != MESSAGE_NONE) {
@@ -482,7 +482,7 @@ MATCH static void Area_StartEvent12(void) {
 
 /* func_801F3F28 */
 MATCH static void Area_ShowPlatformActivated(void) {
-    g_UIMessageRequest          = MSG_AREA135_PLATFORM_ACTIVATED;
+    g_UIMessageState.request    = MSG_AREA135_PLATFORM_ACTIVATED;
     g_SceneEventState.selection = g_UIMessageChoice + 1;
     sprintf(g_TextVariables, D_801F2C04, g_SceneEventState.selection & BYTE_MASK);
     g_PartyActors[3].unk_77 = g_UIMessageChoice + 4;
@@ -496,7 +496,7 @@ MATCH static void Area_BlackShipAnswerChoice(void) {
         if (g_UIMessageChoice == 1) {
             answer = 1;
         } else {
-            g_UIMessageRequest = MESSAGE_NONE;
+            g_UIMessageState.request = MESSAGE_NONE;
             return;
         }
     } else {
@@ -512,7 +512,7 @@ MATCH static void Area_BlackShipAnswerChoice(void) {
         g_SpawnedActors[g_SceneActorSlot].type         = 0x66;
         g_SpawnedActors[g_SceneActorSlot].unk_06       = answer;
     }
-    g_UIMessageRequest = MESSAGE_NONE;
+    g_UIMessageState.request = MESSAGE_NONE;
 }
 
 /* func_801F409C */

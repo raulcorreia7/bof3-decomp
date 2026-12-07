@@ -5,12 +5,12 @@
 MATCH void UI_MessageStartRequest(void) {
     s32 entry;
 
-    entry                    = *(u16*)(SLUS_LOAD_ADDRESS + g_UIMessageRequest * 2);
-    g_UIMessageStateTimer[0] = 8;
-    g_UIMessageState.state   = 1;
-    g_UIMessageState.index   = 0;
-    g_UIMessageState.step    = 0;
+    entry                  = *(u16*)(SLUS_LOAD_ADDRESS + g_UIMessageState.request * 2);
+    g_UIMessageState.count = 8;
+    g_UIMessageState.state = 1;
+    g_UIMessageState.index = 0;
+    g_UIMessageState.step  = 0;
     entry += SLUS_LOAD_ADDRESS;
-    g_UIMessageScript = entry;
-    D_801490B0        = (u8*)entry;
+    g_UIMessageScript       = entry;
+    g_UIMessageState.cursor = (u8*)entry;
 }

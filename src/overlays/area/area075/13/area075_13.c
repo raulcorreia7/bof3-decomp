@@ -240,11 +240,11 @@ MATCH static void Area_AnswerForemanStartTest(void) {
 
     sel = g_UIMessageChoice;
     if (sel == 0) {
-        g_UIMessageRequest     = MSG_AREA075_FOREMAN_START_TEST;
-        g_SceneEventState.step = 0x14;
-        g_ScriptVars[0]        = 0x15;
+        g_UIMessageState.request = MSG_AREA075_FOREMAN_START_TEST;
+        g_SceneEventState.step   = 0x14;
+        g_ScriptVars[0]          = 0x15;
     } else {
-        g_UIMessageRequest = MSG_AREA075_FOREMAN_ASK_REPEAT;
+        g_UIMessageState.request = MSG_AREA075_FOREMAN_ASK_REPEAT;
     }
 }
 
@@ -259,7 +259,7 @@ MATCH static void Area_AnswerForemanReady(void) {
         D_801448EE             = 0x1E;
         g_ScriptVars[0]        = 0x14;
     } else {
-        g_UIMessageRequest = MSG_AREA075_FOREMAN_ASK_READY;
+        g_UIMessageState.request = MSG_AREA075_FOREMAN_ASK_READY;
     }
 }
 

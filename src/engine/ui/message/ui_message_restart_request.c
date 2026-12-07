@@ -4,8 +4,8 @@
 /* func_8015142C */
 MATCH void UI_MessageRestartRequest(void) {
     if (g_UIPanelTasks[0].state == 2) {
-        g_UIMessageStateTimer[0] = 0x10;
+        g_UIMessageState.count = 0x10;
         UI_MessageStartRequest();
-        g_UIWindowChannel ^= FRONTEND_FLAG_SELECTION;
+        g_UIMessageState.flags ^= FRONTEND_FLAG_SELECTION;
     }
 }

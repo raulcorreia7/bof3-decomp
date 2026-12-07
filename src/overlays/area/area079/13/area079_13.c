@@ -38,7 +38,7 @@ MATCH static void Area_AnswerPickScript(void) {
 MATCH static void func_801F2D20(void) {
     s8 choice = g_UIMessageChoice;
 
-    g_UIMessageRequest = D_801F4C70[choice];
+    g_UIMessageState.request = D_801F4C70[choice];
     switch (choice) {
         case 0:
             g_ScriptVars[3] = 11;

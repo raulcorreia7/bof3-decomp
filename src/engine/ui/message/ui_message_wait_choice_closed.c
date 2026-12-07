@@ -5,12 +5,12 @@
 /* func_801517AC */
 MATCH void UI_MessageWaitChoiceClosed(void) {
     if (g_UIPanelTasks[1].state == 4) {
-        if (g_UIMessageRequest == MESSAGE_NONE) {
+        if (g_UIMessageState.request == MESSAGE_NONE) {
             g_UIMessageState.state = 2;
-            g_UIMessageStep        = 0;
+            g_UIMessageState.step  = 0;
             g_UIMessageState.flags |= FRONTEND_FLAG_MODE_LATCH;
             return;
         }
-        g_UIMessageStep += 1;
+        g_UIMessageState.step += 1;
     }
 }
