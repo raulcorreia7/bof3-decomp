@@ -1,5 +1,5 @@
-#ifndef SYSTEM_SCRATCHPAD_H
-#define SYSTEM_SCRATCHPAD_H
+#ifndef SYS_SCRATCHPAD_H
+#define SYS_SCRATCHPAD_H
 
 /* The PlayStation scratchpad, 1 KiB. Every overlay stages its current work in the base cells and
  * leaves its task in the cell at 0x44; the loader streams through the tail. */

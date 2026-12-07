@@ -1,5 +1,5 @@
-#ifndef BASE_TYPES_H
-#define BASE_TYPES_H
+#ifndef TYPES_H
+#define TYPES_H
 
 /* A record asserts its size and each known member offset where it is declared, so a wrong layout fails the build. */
 

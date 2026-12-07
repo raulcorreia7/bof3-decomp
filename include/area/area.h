@@ -32,11 +32,9 @@
 #include "common/fixed.h"
 #include "common/geometry.h"
 #include "psx/mem.h"
-#include "sys/scratchpad.h"
 #include "psx/psyq.h"
 #include "sys/scene.h"
 #include "engine/actor/motion/motion.h"
-#include "engine/ui/message/message.h"
 
 /* The world overlays' own records. Every area program keeps its scratch in
  * the `0x800E4800` window (@source: wiki:formats/area#neighboring-buffers):

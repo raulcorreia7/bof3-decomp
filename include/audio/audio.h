@@ -1,11 +1,11 @@
 #ifndef AUDIO_AUDIO_H
 #define AUDIO_AUDIO_H
 
-#include "bank.h"
-#include "bgm.h"
-#include "se.h"
-#include "sep.h"
-#include "vab.h"
+#include "audio/bank.h"
+#include "audio/bgm.h"
+#include "audio/se.h"
+#include "audio/sep.h"
+#include "audio/vab.h"
 
 /* The sound system: the sequence formats, the SE programs and the sound engine's resident state. */
 
