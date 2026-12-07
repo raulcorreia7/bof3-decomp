@@ -10,8 +10,8 @@ Sites, one per (file, function, class); the SDK headers in include/psyq/ are the
 - empty-parens: a declaration written `f()`: unprototyped, so the caller promotes narrow arguments; write `(void)` or the
   full list. A definition written with empty parentheses is the same.
 
-A site must be a row of config/kept/prototypes.tsv (`file<TAB>function<TAB>class<TAB>reason`). A site with no row, a
-row with no reason and a row for a site that no longer exists each fail the check, so the list only shrinks. A reason
+A site must be a row of config/kept/prototypes.toml (`file`, `name`, `kind`, `reason`). A site with no entry, an
+entry with no reason and an entry for a site that no longer exists each fail the check, so the list only shrinks. A reason
 that starts with `pending` marks a family not processed yet; the check lists those by family.
 `--fix` rewrites prototypes from their definition (unnamed, name-differs, empty-parens); the build then decides per site.
 
@@ -28,8 +28,9 @@ from pathlib import Path
 
 from bof3.core.paths import ROOT
 from bof3.source import ctext, decls
+from kept_toml import entries
 
-KEPT = "config/kept/prototypes.tsv"
+KEPT = "config/kept/prototypes.toml"
 CLASSES = ("unnamed", "name-differs", "placeholder", "empty-parens")
 PLACEHOLDER = re.compile(r"^(?:arg\d+|a\d+|param_\d+)$")
 NAMED_POINTER = re.compile(r"\(\s*\*\s*\w+\s*\)")
@@ -148,18 +149,11 @@ def _same_types(d: decls.Decl, p: decls.Decl) -> bool:
 
 
 def kept_rows(text: str) -> tuple[dict[Site, str], list[str]]:
-    """Return site -> reason and the lines that name no reason."""
-    kept: dict[Site, str] = {}
-    bad: list[str] = []
-    for line in text.split("\n"):
-        if not line.strip() or line.startswith("#"):
-            continue
-        parts = line.split("\t")
-        if len(parts) < 4 or not parts[3].strip():
-            bad.append(f"{KEPT}: no reason: {line}")
-        else:
-            kept[(parts[0], parts[1], parts[2])] = parts[3].strip()
-    return kept, bad
+    """Return site -> reason and the entries that name no reason."""
+    rows, bad = entries(text, KEPT, ("file", "kind", "reason"))
+    return {
+        (r["file"], r.get("name", "-"), r["kind"]): r["reason"].strip() for r in rows
+    }, bad
 
 
 def judge(found: dict[Site, str], kept_text: str) -> tuple[list[str], list[str]]:

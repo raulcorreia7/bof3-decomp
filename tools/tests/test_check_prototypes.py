@@ -53,7 +53,25 @@ def test_placeholders_and_a_read_unused_are_sites_a_named_pointer_is_not_unnamed
 def test_a_site_needs_a_row_with_a_reason_and_a_stale_row_fails() -> None:
     found = {(HEADER, "f", "unnamed"): "line 1"}
     assert judge(found, "")[0]
-    assert judge(found, f"{HEADER}\tf\tunnamed\tno body\n")[0] == []
-    assert "stale" in judge({}, f"{HEADER}\tf\tunnamed\tno body\n")[0][0]
-    assert any("no reason" in h for h in judge(found, f"{HEADER}\tf\tunnamed\t\n")[0])
+    assert (
+        judge(
+            found,
+            f'[[kept]]\nfile = "{HEADER}"\nname = "f"\nkind = "unnamed"\nreason = "no body"\n',
+        )[0]
+        == []
+    )
+    assert (
+        "stale"
+        in judge(
+            {},
+            f'[[kept]]\nfile = "{HEADER}"\nname = "f"\nkind = "unnamed"\nreason = "no body"\n',
+        )[0][0]
+    )
+    assert any(
+        "no reason" in h
+        for h in judge(
+            found,
+            f'[[kept]]\nfile = "{HEADER}"\nname = "f"\nkind = "unnamed"\nreason = ""\n',
+        )[0]
+    )
     assert family("src/overlays/area/a1/13/x.c") == "area"
