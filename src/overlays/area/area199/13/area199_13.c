@@ -51,7 +51,7 @@ MATCH void func_801F2CE0(void) {
     Area_DrawBackdrop(SELF(Actor)->pos.y.fixed);
 }
 
-MATCH void func_801F2D7C(void) {
+MATCH static void func_801F2D7C(void) {
     Actor* work;
 
     do {
