@@ -100,8 +100,8 @@ MATCH void Battle_LoadEnemyBattler(u8 slot, u8 enemy_index) {
     g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_DEATH]            = ENCOUNTER_ENEMIES[enemy_index].resistances[RES_INDEX_DEATH];
     g_BattleEnemyBattlers[slot].stats                                        = g_BattleEnemyBattlers[slot].base;
 
-    g_BattleEnemyBattlers[slot].unk_F0                  = ENCOUNTER_ENEMIES[enemy_index].unk_84[0];
-    g_BattleEnemyBattlers[slot].unk_F1                  = ENCOUNTER_ENEMIES[enemy_index].unk_84[1];
+    g_BattleEnemyBattlers[slot].unk_F0                  = ENCOUNTER_ENEMIES[enemy_index].script_args[0];
+    g_BattleEnemyBattlers[slot].unk_F1                  = ENCOUNTER_ENEMIES[enemy_index].script_args[1];
     g_BattleEnemyBattlers[slot].type                    = enemy_index;
     g_BattleEnemyBattlers[slot].turn.counter            = 0;
     g_BattleEnemyBattlers[slot].turn.damage_flags.value = g_BattleEnemyBattlers[slot].turn.action_flags.value = 0;

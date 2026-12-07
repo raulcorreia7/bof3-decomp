@@ -642,7 +642,7 @@ MATCH void Battle_EnemyModeStartAction(void) {
 
     Battle_RequestEnemyScript(2);
     type                        = *(u8*)(((u32)g_BattleCurrentEnemy + 0xE0u));
-    SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[type].unk_84[2];
+    SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[type].script_args[2];
     SELF(PartyMember)->header.mode += 1;
     SELF(PartyMember)->header.step = 0;
 }
@@ -1076,7 +1076,7 @@ MATCH void Battle_EnemyStartCast(void) {
             SELF(PartyMember)->arg.vars = 0U;
         }
         if (!(D_801CA71C[g_Battle.action_id].mask & 0x800)) {
-            SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[((EnemyBattler*)g_BattleCurrentEnemy)->type].unk_84[3];
+            SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[((EnemyBattler*)g_BattleCurrentEnemy)->type].script_args[3];
             Battle_RequestEnemyScript(6U);
             work              = SELF(PartyMember);
             work->header.step = (work->header.step + 1);

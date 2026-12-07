@@ -70,7 +70,7 @@ MATCH static void func_800C1A8C(void) {
 
     Boss_StartEffectAction(4, 2, 2);
     type                        = g_BattleCurrentEnemy->type;
-    SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[type].unk_84[2];
+    SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[type].script_args[2];
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -146,7 +146,7 @@ MATCH static u8 func_800C1DD0(void) {
         SELF(PartyMember)->arg.vars = 0;
     }
     if (!(D_801CA71C[g_Battle.action_id].mask & 0x800)) {
-        SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[3];
+        SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].script_args[3];
         switch (g_Battle.action_id) {
             case ABILITY_SANCTUARY:
                 Boss_StartEffectAction(5, 4, 7);
