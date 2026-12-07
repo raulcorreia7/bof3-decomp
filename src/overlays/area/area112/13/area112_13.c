@@ -1,6 +1,8 @@
 /* area112: one source file; the bytes show no boundary inside this image. */
 #include "area112_13.h"
 
+static bool Area_IsMemberNearBoxes(void);
+
 static void func_801F2EA8(void);
 static void Area_DrawLightPillar(s32* pos);
 
@@ -288,7 +290,7 @@ MATCH u8 Area_RelayCellHook(u8 x, u8 y) {
 
 /* Returns whether a party member's offset position lies inside one of the four zones. */
 /* func_801F3CF0 */
-MATCH bool Area_IsMemberNearBoxes(void) {
+MATCH static bool Area_IsMemberNearBoxes(void) {
     s32 i;
     s32 j;
     s32 x;
