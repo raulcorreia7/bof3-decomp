@@ -1,5 +1,6 @@
 /* area147: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area147_13.h"
+#include "overlays/area/shared/Area_WorldMapAdvanceWhenPartyNear.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
@@ -30,8 +31,6 @@ MATCH void func_801F2C48(void) {
     AREA_ENTRY_CELL_AWAY_STEP(128, 1)
     Area_Update(0);
 }
-
-#include "overlays/area/shared/Area_WorldMapAdvanceWhenPartyNear.h"
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_ScreenSlide.inc.c"

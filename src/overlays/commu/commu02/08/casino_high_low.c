@@ -1,5 +1,4 @@
 #include "commu02_08.h"
-#include "menu/save_data.h"
 
 /* The commu02 overlay entry: the shared commu step byte selects the handler. */
 /* func_801D0C50 */

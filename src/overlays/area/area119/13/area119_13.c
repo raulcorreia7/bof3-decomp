@@ -1,6 +1,5 @@
 /* area119: one source file; the bytes show no boundary inside this image. */
 #include "area119_13.h"
-#include "menu/save_data.h"
 
 static void Area_HugeSlugDrawRays(s32 level);
 

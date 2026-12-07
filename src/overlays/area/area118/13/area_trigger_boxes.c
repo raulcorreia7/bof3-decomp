@@ -1,7 +1,5 @@
 /* area118: code that recurs in other area overlays. */
 #include "area118_13.h"
-#include "menu/save_data.h"
-
 #include "overlays/area/shared/Area_FindTriggerBox.h"
 
 MATCH static u8 func_801F4C08(u8 member) {

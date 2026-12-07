@@ -1,6 +1,5 @@
 /* area046: one source file; the bytes show no boundary inside this image. */
 #include "area046_13.h"
-#include "menu/save_data.h"
 
 MATCH void func_801F2C04(void) {
     s8* step = &g_SaveData.scene_event.step;

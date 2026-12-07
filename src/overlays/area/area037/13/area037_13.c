@@ -1,6 +1,6 @@
 /* area037: one source file; the bytes show no boundary inside this image. */
 #include "area037_13.h"
-#include "menu/save_data.h"
+#include <inline_c.h>
 
 static void func_801F2D44(void);
 
@@ -102,8 +102,6 @@ MATCH static void func_801F2D44(void) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
     PopMatrix();
 }
-
-#include <inline_c.h>
 
 /* Draws the eight glowing spokes of the ring at its fixed cell, 32 dots each, while the camera is within ten cells of it. */
 MATCH void func_801F31B0(void) {

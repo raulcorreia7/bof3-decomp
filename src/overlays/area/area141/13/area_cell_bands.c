@@ -1,6 +1,5 @@
 /* area141: a second object, set off by its own .rodata. */
 #include "area141_13.h"
-#include "menu/save_data.h"
 
 /* Runs the area 141 cell-band scene: the two messages, the timed beat and the three bands the script retires. */
 /* func_801F3D28 */

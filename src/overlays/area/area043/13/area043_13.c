@@ -1,6 +1,5 @@
 /* area043: one source file; the bytes show no boundary inside this image. */
 #include "area043_13.h"
-#include "menu/save_data.h"
 
 /* func_801F2C04 */
 MATCH static void Area_UpdateActorStep(void) {

@@ -1,6 +1,5 @@
 /* area139: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area139_13.h"
-#include "menu/save_data.h"
 
 static void Area_LineEffectDrawSegment(s32* first, s32* second);
 

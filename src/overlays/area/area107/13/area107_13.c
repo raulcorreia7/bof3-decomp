@@ -1,6 +1,5 @@
 /* area107: one source file; the bytes show no boundary inside this image. */
 #include "area107_13.h"
-#include "menu/save_data.h"
 
 /* area107's code in link order: one translation unit for the whole .text run. */
 /* func_801F2C04 */

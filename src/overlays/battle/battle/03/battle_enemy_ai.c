@@ -1,6 +1,5 @@
 /* The enemy actors: scripts, target choice and actions. */
 #include "battle_03.h"
-#include "menu/save_data.h"
 
 static void Battle_ChooseEnemyTarget(s8 enemy_index);
 static u8   Battle_PickEnemyTarget(u8 enemy_index);

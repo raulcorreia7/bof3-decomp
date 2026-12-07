@@ -1,6 +1,5 @@
 /* The load game steps: card scan, slot choice, verify and restore. */
 #include "start_08.h"
-#include "menu/save_data.h"
 
 /* func_801E4ED4 */
 MATCH void Menu_UpdateLoadGame(void) {

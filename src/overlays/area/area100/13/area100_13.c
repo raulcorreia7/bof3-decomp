@@ -1,6 +1,5 @@
 /* area100: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area100_13.h"
-#include "menu/save_data.h"
 
 static void Area_WyndiaBasementBeamDraw(Vec3S32* pos, s32 height);
 
@@ -178,7 +177,6 @@ MATCH static void Area_WyndiaBasementSetEventFlag69(void) {
 #include "overlays/area/shared/Area_SubCameraOffsetY4.inc.c"
 
 #include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"
-#include "common.h"
 
 /* func_801F369C */
 MATCH static void Area_WyndiaBasementPillarSpawn(void) {

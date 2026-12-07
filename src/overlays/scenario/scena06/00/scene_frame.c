@@ -1,6 +1,5 @@
 /* scena06: scene modes. */
 #include "scena06_00.h"
-#include "menu/save_data.h"
 
 MATCH static void func_801F72A0(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */

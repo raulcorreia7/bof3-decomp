@@ -1,6 +1,5 @@
 /* The usable abilities: healing and curing, and the ability use dispatch. */
 #include "start_08.h"
-#include "menu/save_data.h"
 
 /* func_801E7934 */
 MATCH s32 Menu_Ability_RestoreHPByInt20(s32 character_index, s32 target_index, s32 record_index) {

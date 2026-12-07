@@ -1,6 +1,5 @@
 /* scena06: scenario triggers. */
 #include "scena06_00.h"
-#include "menu/save_data.h"
 
 MATCH void func_801FCD38(void) {
     switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {

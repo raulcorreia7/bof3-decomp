@@ -3,11 +3,7 @@
 
 /* The shop overlay's local declarations. */
 
-#include "game/character.h"
-#include "scenario/party.h"
 #include "shared/etc.h"
-#include "menu/save_data.h"
-#include <string.h>
 #include <stdio.h>
 
 /* Antique IDs: GAME.EMI item table, @source: wiki:data/records#gameemi-fixed-tables. */

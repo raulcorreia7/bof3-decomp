@@ -1,5 +1,4 @@
 #include "bate_00.h"
-#include "menu/save_data.h"
 
 static void func_801D2304(s32 x, s32 y);
 

@@ -1,15 +1,10 @@
 #ifndef OVERLAY_WORLD03_AREA121_14_H
 #define OVERLAY_WORLD03_AREA121_14_H
 
-#include "area/map.h"
-
 /* The world03/area121/14 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
-#include "common/geometry.h"
-#include "sys/actor.h"
 #include "overlays/area/worlds/world03.h"
-#include <rand.h>
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey D_801F64D8[4];

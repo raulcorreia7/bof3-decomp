@@ -5,7 +5,7 @@
  * includes the file. */
 
 #include "overlays/scenario/scenario.h"
-#include "area/effects.h"
+#include <strings.h>
 
 void            func_801F3C3C(s32 value);
 extern u16      D_800E4C1E;

@@ -1,6 +1,5 @@
 /* area106: one source file; the bytes show no boundary inside this image. */
 #include "area106_13.h"
-#include "menu/save_data.h"
 
 static void func_801F2F38(s32 index, s32 height);
 static void func_801F31DC(s32 depth, s32 height);

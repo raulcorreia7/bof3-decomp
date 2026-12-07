@@ -1,6 +1,5 @@
 /* area167: code that recurs in other area overlays. */
 #include "area167_13.h"
-#include "menu/save_data.h"
 
 /* func_801F35E0 */
 MATCH static void Area_MyriaWorkersCueLiftUpdate(void) {

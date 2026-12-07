@@ -1,7 +1,5 @@
 /* scena07: battle 30. */
 #include "scena07_00.h"
-#include "menu/save_data.h"
-#include "area/map.h"
 #include "engine/game/00/game_00.h"
 
 static void func_801FC094(void);

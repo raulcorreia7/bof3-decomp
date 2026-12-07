@@ -1,13 +1,10 @@
 #ifndef OVERLAY_WORLD03_AREA136_13_H
 #define OVERLAY_WORLD03_AREA136_13_H
 
-#include "area/map.h"
-
 /* The world03/area136/13 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world03.h"
-#include "scenario/party.h"
 
 /* The per-scene y limit bytes the walk step reads, in 16.16 units. */
 /* The field step bytes the palette path tests. */

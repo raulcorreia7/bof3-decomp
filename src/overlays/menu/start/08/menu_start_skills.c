@@ -1,6 +1,5 @@
 /* The skill screen of the start menu: the order list, the pack and the sort by cost. */
 #include "start_08.h"
-#include "menu/save_data.h"
 
 /* The start menu's skill order screen, which runs in the battle selection work area at 0x80148570: Menu_ReorderSkills moves the cursor and swaps two skills, Menu_PackSkills packs the empty slots to the end. func_80166AE4 resolves the character's ability list by party slot and ability group. */
 typedef struct SkillOrder {

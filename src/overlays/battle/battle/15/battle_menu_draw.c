@@ -1,8 +1,5 @@
 /* The battle menu drawing: choice boxes, the gene list, the command list, the inventory and equip windows. */
 #include "battle_15.h"
-#include "menu/save_data.h"
-#include "menu/inventory.h"
-#include "sys/exe.h"
 
 static void Battle_DrawAPPanel(void);
 static void Battle_DrawPanelFrame(s16 x, s16 y, u8 width, u8 height);

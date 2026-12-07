@@ -1,8 +1,6 @@
 /* area036: one source file; the bytes show no boundary inside this image. */
 #include "area036_13.h"
 
-#include "area/map.h"
-
 #include "overlays/area/shared/Area_EnterWyndiaTeleporter.inc.c"
 
 #include "overlays/area/shared/Area_ActorRunAreaStep.inc.c"

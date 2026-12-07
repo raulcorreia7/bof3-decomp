@@ -1,4 +1,3 @@
-#include "common.h"
 #include "area/map.h"
 
 /* Payload data: no stack prologue and no `jr $ra` in the block. */

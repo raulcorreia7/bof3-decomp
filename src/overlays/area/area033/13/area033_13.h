@@ -5,8 +5,8 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world00.h"
-#include "sys/scene.h"
-#include "gfx/prim.h"
+#include "overlays/area/shared/WorldMapMessage.h"
+#include "overlays/area/shared/world_cloud.h"
 
 /* The scratchpad quad vertices the map arrow draws through. */
 /* The map step: 9 runs the area entry instead of the reset. */
@@ -15,8 +15,6 @@
 extern WorldMapKey D_801F4CB0[6];
 /* The tile map scan: four byte records per work row, the map offset and code. */
 extern u8          D_801F4CC8[];
-
-#include "overlays/area/shared/WorldMapMessage.h"
 
 #define WORLD_MAP_MESSAGE_ROWS 6
 extern WorldMapMessageRow D_801F4EA4[WORLD_MAP_MESSAGE_ROWS];
@@ -42,8 +40,6 @@ void Area_Update(void);
 
 /* func_801F3FF8 */
 void Area_WorldMapDrawHUD(s16 x, s16 y);
-
-#include "overlays/area/shared/world_cloud.h"
 
 void Area_SetScreenBottom(void);
 void Area_SlideScreenLeft(void);

@@ -1,6 +1,5 @@
 /* area100: a second object, set off by its own .rodata. */
 #include "area100_13.h"
-#include "menu/save_data.h"
 
 /* func_801F38D8 */
 MATCH void Area_WyndiaBasementPillarSequence(void) {

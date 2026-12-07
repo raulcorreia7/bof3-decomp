@@ -1,6 +1,5 @@
 /* area150: one source file; the bytes show no boundary inside this image. */
 #include "area150_13.h"
-#include "menu/save_data.h"
 
 /* func_801F2C38 */
 MATCH void func_801F2C38(void) {

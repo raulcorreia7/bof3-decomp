@@ -1,6 +1,5 @@
 /* The shisu base and topping steps and the panel tasks of the shisu menu. */
 #include "shisu_00.h"
-#include "menu/save_data.h"
 
 static void func_801D3320(MenuPanelTask* task);
 

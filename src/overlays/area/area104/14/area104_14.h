@@ -1,12 +1,11 @@
 #ifndef OVERLAY_WORLD02_AREA104_14_H
 #define OVERLAY_WORLD02_AREA104_14_H
 
-#include "area/map.h"
-
 /* The world02/area104/14 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world02.h"
+#include <stdio.h>
 
 /* The arrow cell of each torch gauge state. */
 extern TorchGaugeCells D_801F2C04;

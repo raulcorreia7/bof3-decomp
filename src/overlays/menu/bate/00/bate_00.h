@@ -3,10 +3,8 @@
 
 /* The etc/bate/00 overlay's local declarations. */
 
-#include "scenario/party.h"
 #include "shared/etc.h"
 #include <stdio.h>
-#include "scenario/party.h"
 
 extern u8  D_8014835F;
 extern u8  D_80148361;

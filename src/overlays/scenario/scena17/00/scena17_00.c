@@ -1,9 +1,6 @@
 /* scena17: one source file; the bytes show no boundary inside this image. */
 #define FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
 #include "scena17_00.h"
-#include "menu/save_data.h"
-#include "area/map.h"
-
 #include "shared/etc.h"
 
 static void Scene_EndingDrawTopBar(void);

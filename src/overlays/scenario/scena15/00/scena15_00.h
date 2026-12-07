@@ -4,8 +4,7 @@
 /* The scenario/scena15/00 overlay's local declarations. */
 
 #include "overlays/scenario/scenario.h"
-#include "game/state.h"
-#include "area/effects.h"
+#include <memory.h>
 
 bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx);
 /* func_801FDC6C */

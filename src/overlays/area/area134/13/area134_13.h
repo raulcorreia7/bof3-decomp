@@ -4,8 +4,8 @@
 /* The world03/area134/13 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
-#include "common/geometry.h"
 #include "overlays/area/worlds/world03.h"
+#include "sys/exe.h"
 
 /* The row count this overlay clears. */
 #define SCRATCH_COLUMN_COUNT 32

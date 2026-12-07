@@ -1,7 +1,6 @@
 /* scena01: farm. */
 #include "scena01_00.h"
-#include "area/map.h"
-#include "menu/panel.h"
+#include "shared/etc.h"
 
 /* func_801FC488 */
 MATCH static void Scene_FarmPart1Run(void) {
@@ -122,8 +121,6 @@ MATCH static void Scene_FarmPart2Run(void) {
 /* func_801FC890 */
 MATCH static void Scene_ModeIdle_801FC890(void) {
 }
-
-#include "shared/etc.h"
 
 /* Shared code, placed here for link order. */
 #include "shared/Area_DrawDimQuad.inc.c"

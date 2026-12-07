@@ -5,8 +5,6 @@
 
 #include "overlays/scenario/scenario.h"
 
-#include "area/effects.h"
-
 #define SPARK_EMITTER_COUNT 8
 
 /* The scan bars follow the sprite sparks and the emitters. */

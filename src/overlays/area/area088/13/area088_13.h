@@ -5,6 +5,7 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world02.h"
+#include "overlays/area/shared/world_cloud.h"
 
 /* D_801F58DC */
 extern Callback    g_AreaModeHandlers[9];
@@ -51,8 +52,6 @@ void Trail_Update(Trail* trail);
 void Trail_Draw(Trail* trail);
 
 extern u8 D_801F6171[];
-
-#include "overlays/area/shared/world_cloud.h"
 
 void Area_SetScreenBottom(void);
 void Area_SlideScreenLeft(void);

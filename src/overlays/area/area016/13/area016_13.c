@@ -1,6 +1,5 @@
 /* area016: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area016_13.h"
-#include "menu/save_data.h"
 
 /* Declared file-locally: this module's shared header omits the byte; sibling
  * overlays' area016_13.h declare it s8. */

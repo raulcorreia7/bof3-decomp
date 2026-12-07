@@ -3,7 +3,6 @@
 
 /* The scenario/scena03/00 overlay's local declarations. */
 #include "overlays/scenario/scenario.h"
-#include "engine/game/00/game_00.h"
 
 /* The line record Scene_RayDrawLine draws at +0x0C of the task row. */
 typedef struct Scena03Line {

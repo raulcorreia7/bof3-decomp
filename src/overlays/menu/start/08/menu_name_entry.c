@@ -1,6 +1,5 @@
 /* The name entry steps. */
 #include "start_08.h"
-#include "menu/save_data.h"
 
 /* Start-overlay state byte and the prompt/effect hooks this state runs. */
 

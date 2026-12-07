@@ -4,10 +4,7 @@
 /* The world03/area119/13 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
-#include "sys/actor.h"
-#include "area/area.h"
 #include "overlays/area/worlds/world03.h"
-#include <rand.h>
 
 extern u8  D_80144ED0[];
 /* The per-cell byte-code table the map bundle publishes. */

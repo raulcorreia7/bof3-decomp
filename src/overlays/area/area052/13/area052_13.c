@@ -400,8 +400,6 @@ MATCH u8 func_801F3E14(u8 x, u8 y) {
     return 1;
 }
 
-#include "menu/save_data.h"
-
 MATCH void func_801F3F34(void) {
     switch (g_SaveData.scene_event.step) {
         case 0:

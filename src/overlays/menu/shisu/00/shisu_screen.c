@@ -1,5 +1,4 @@
 #include "shisu_00.h"
-#include "menu/save_data.h"
 
 static void Shisu_CountIngredients(void);
 static s32  Shisu_GetToppingSize(void);

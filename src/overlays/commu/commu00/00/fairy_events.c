@@ -1,5 +1,4 @@
 #include "commu00_00.h"
-#include "menu/save_data.h"
 
 /* func_801F0BF4 */
 MATCH void Fairy_SetLabelRoomType0(u8 task_index) {

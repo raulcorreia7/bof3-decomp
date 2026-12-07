@@ -1,6 +1,5 @@
 /* area141: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area141_13.h"
-#include "menu/save_data.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2CE8 */

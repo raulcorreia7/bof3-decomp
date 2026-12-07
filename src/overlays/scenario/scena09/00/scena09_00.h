@@ -4,7 +4,6 @@
 /* The scenario/scena09/00 overlay's local declarations. */
 
 #include "overlays/scenario/scenario.h"
-#include "area/effects.h"
 
 extern u8 D_80144908[];
 extern u8 D_80145F09;

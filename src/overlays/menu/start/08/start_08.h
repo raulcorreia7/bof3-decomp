@@ -1,11 +1,7 @@
 #ifndef OVERLAY_ETC_START_08_H
 #define OVERLAY_ETC_START_08_H
 
-#include "game/character.h"
-#include "scenario/party.h"
 #include "shared/etc.h"
-#include "menu/save_data.h"
-#include <string.h>
 #include <stdio.h>
 
 typedef s32 (*MenuAbilityCallback)(s32 caster_index, s32 target_index, s32 use_battle_record);

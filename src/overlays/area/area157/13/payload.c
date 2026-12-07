@@ -1,4 +1,3 @@
-#include "common.h"
 #include "area/map.h"
 
 u8 D_801F38CC[12] = {72, 44, 31, 128, 236, 45, 31, 128, 44, 47, 31, 128};
