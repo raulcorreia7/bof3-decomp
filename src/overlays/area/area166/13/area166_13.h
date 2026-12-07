@@ -25,7 +25,6 @@ extern u8 D_801F3941[];
 
 /* The overlay's frame handler. */
 
-void func_801F2C48(void);
 void Area_ActorAdvanceWhenPartyNear(void);
 void Area_SlideScreenOffBottom(void);
 void Area_ActorAdvanceWhenPartyAway(void);

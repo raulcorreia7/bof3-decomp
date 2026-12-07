@@ -7,7 +7,6 @@
 #include "overlays/area/worlds/world04.h"
 
 /* The overlay's frame handler. */
-void func_801F2C48(void);
 void Area_ActorAdvanceWhenPartyNear(void);
 void Area_SlideScreenOffBottom(void);
 void Area_ActorAdvanceWhenPartyAway(void);

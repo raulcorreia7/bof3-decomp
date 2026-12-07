@@ -23,7 +23,6 @@ extern u8       D_801F38E0[];
 extern Callback D_801F3924[];
 extern u8       D_801F3938[];
 
-void func_801F2C48(void);
 void Area_ActorAdvanceWhenPartyNear(void);
 void Area_SlideScreenX(void);
 void Area_ActorAdvanceWhenPartyAway(void);
