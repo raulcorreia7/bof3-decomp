@@ -10,13 +10,8 @@
 
 void Battle_CancelTurn(u8 battler_index);
 
-extern u8       D_800C1990[];
-extern Callback D_800C19D4[];
-extern u8       D_800C1B1C[];
-extern Callback D_800C1B60[];
-extern Callback D_800C1B6C[];
-extern Callback D_800C1B9C[];
-extern Callback D_800C21BC[];
+extern u8 D_800C1990[];
+extern u8 g_BossEnemyScripts[];
 
 /* Point the current boss enemy at its script, mode handler and sound id table, then start task mode 2. */
 static inline void Boss_StartEnemyScript(u8* script, EnemyScriptCallback handler, u16* sound_ids) {
@@ -107,13 +102,13 @@ void func_800C1E58(s32 mode);
     } while (0)
 
 extern Callback g_BossStepHandlers[];
-extern Callback g_BossStep2Handlers[];
+extern Callback g_BossAltStepHandlers[];
 extern Callback g_BossEnemyScriptModeHandlers[];
 extern Callback g_BossModeHandlers[];
-extern Callback g_BossModeEnemy2Handlers[];
-extern Callback g_BossEnemy2StepHandlers[];
-extern Callback g_BossEnemyScriptEnemy2ModeHandlers[];
-extern Callback g_BossEnemy3ModeHandlers[];
-extern Callback g_BossEnemyScriptEnemy3ModeHandlers[];
+extern Callback g_BossPartnerModeHandlers[];
+extern Callback g_BossPartnerStepHandlers[];
+extern Callback g_BossPartnerScriptHandlers[];
+extern Callback g_BossThirdModeHandlers[];
+extern Callback g_BossThirdScriptHandlers[];
 
 #endif
