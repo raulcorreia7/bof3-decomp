@@ -42,6 +42,7 @@ extern u8       D_80144EA2;
 extern u8       D_80144F5B;
 extern u8       D_80144F5C;
 extern u8       D_80144F5F;
+extern u16      D_8014600E;
 extern u8       D_801468E4[];
 extern s16      D_801492DA;
 /* D_801FCF24 */
@@ -57,7 +58,6 @@ extern Callback D_801FCFAC[];
 
 /* D_801FD00C */
 
-extern u16      D_8014600E;
 extern s8       D_801FD004[4];
 extern s8       D_801FD008[2];
 extern u8       D_801FD030;
