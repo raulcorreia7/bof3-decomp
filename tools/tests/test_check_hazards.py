@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from check_hazards import family, judge, kept_rows, parse
+from check_hazards import family, judge, kept_rows, parse, sign_only
 
 STDERR = """\
 src/a.c: In function 'f':
@@ -51,3 +51,19 @@ def test_family_names_the_overlay_or_the_engine() -> None:
     assert family("src/overlays/plchar/plp034/00/a.c") == "plchar"
     assert family("src/engine/ui/a.c") == "engine"
     assert kept_rows("# c\n\nf\tg\tc\tr\n")[0] == {("f", "g", "c"): "r"}
+
+
+def test_a_cast_that_differs_only_in_signedness_is_no_site() -> None:
+    gcc13 = (
+        "src/a.c: In function 'f':\n"
+        "src/a.c:8:3: warning: cast between incompatible function types from 'void (*)(s8)' "
+        "{aka 'void (*)(signed char)'} to 'void (*)(u8)' {aka 'void (*)(unsigned char)'} "
+        "[-Wcast-function-type]\n"
+        "src/a.c:9:3: warning: cast between incompatible function types from 'void (*)(u16,  u16,  s32)' "
+        "{aka 'void (*)(short unsigned int,  short unsigned int,  int)'} to 'void (*)(s16,  u16,  s32)' "
+        "{aka 'void (*)(short int,  short unsigned int,  int)'} [-Wcast-function-type]\n"
+    )
+    assert parse(gcc13) == {}
+    assert not sign_only("from 'void (*)(u8)' to 'void (*)(s32)'")
+    assert not sign_only("from 'u8 (*)(void)' to 'void (*)(void)'")
+    assert sign_only("from 'void (*)(u8)' to 'void (*)(s8)'")

@@ -7,7 +7,8 @@ cast to another function type, a value no path sets. The PS1 left the value in a
 A site must be a row of config/signature-kept.tsv (`file<TAB>function<TAB>class<TAB>reason`, function `-` at file
 scope); a site with no row, a row with no reason and a row for a site that no longer warns each fail the check, so the
 list only shrinks. A reason that starts with `pending` marks a family not processed yet; the check lists those by
-family. A unit whose preprocessed text produced no warning before is skipped (a key file in ~/.cache/bof3-cc/hazards,
+family. A cast between function types that differ only in integer signedness is not a site (gcc 13 warns, gcc 16 does
+not). A unit whose preprocessed text produced no warning before is skipped (a key file in ~/.cache/bof3-cc/hazards,
 moved by BOF3_CC_CACHE_DIR, off with BOF3_CC_CACHE=0). With no 32-bit gcc the check is skipped.
 
 Usage: tools/check_hazards.py [--list] [--count] [--jobs N]
@@ -47,7 +48,27 @@ IN_FUNCTION = re.compile(r"^\S+: In function '([^']+)':$")
 TOP = re.compile(r"^\S+: At top level:$")
 FAMILY = re.compile(r"^src/(?:overlays/)?([a-z0-9]+)(?:/|$)")
 
+CAST_TYPES = re.compile(
+    r"from '([^']*)'(?: \{aka '([^']*)'\})? to '([^']*)'(?: \{aka '([^']*)'\})?"
+)
+SIGN = re.compile(r"\b(?:unsigned|signed)\b\s*|\b[su](?=(?:8|16|32|64)\b)")
+
 Site = tuple[str, str, str]
+
+
+def sign_only(message: str) -> bool:
+    """Return whether a cast-function-type message names two types that differ only in signedness.
+
+    gcc 13 warns on `void (*)(s8)` to `void (*)(u8)`, gcc 16 does not; the scan drops them so it reads the same on
+    every gcc. A signedness difference moves no register on the PS1 or on a host, and the hazard is a different width,
+    a pointer or a return value.
+    """
+    m = CAST_TYPES.search(message)
+    if not m:
+        return False
+    src = SIGN.sub("", m[2] or m[1])
+    dst = SIGN.sub("", m[4] or m[3])
+    return src == dst
 
 
 def parse(stderr: str) -> dict[Site, list[str]]:
@@ -60,6 +81,8 @@ def parse(stderr: str) -> dict[Site, list[str]]:
         elif TOP.match(line):
             function = "-"
         elif (m := WARNING.match(line)) and m[4] in CLASS:
+            if m[4] == "cast-function-type" and sign_only(m[3]):
+                continue
             site = (m[1], function, CLASS[m[4]])
             found.setdefault(site, []).append(f"{m[2]}: {m[3]}")
     return found
