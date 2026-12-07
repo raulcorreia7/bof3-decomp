@@ -114,7 +114,7 @@ MATCH void Menu_SkillOrderPickMember(void) {
     u8             message_state;
 
     Menu_DrawClutStrip(g_WindowClut);
-    window = &D_80148578;
+    window = g_StartSkillWindow;
     style  = 3;
     if (D_801ED648 == 0) {
         style         = 1;
@@ -328,7 +328,7 @@ MATCH void func_801D7E4C(void) {
     u8* flag;
     Menu_DrawClutStrip(g_WindowClut);
     state = g_UIPanelTasks[MENU_START_PANEL_ITEMS].state;
-    flag  = &D_80148624;
+    flag  = &g_StartSkillLatch[0x48];
     latch = flag - 0x48;
     *flag = 0;
     if (state == 0) {
@@ -529,11 +529,11 @@ MATCH void func_801D8680(void) {
     Menu_DrawClutStrip(g_WindowClut);
     /* FAKE: pure C reaches 92.0% after the panel, table, mask, and counter rewrites. */
     flag_value = 0xFF;
-    panel      = &D_801484CC;
+    panel      = &g_StartPanels[0].u.message.id;
     *panel     = 0x18;
     FAKE_BARRIER();
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 1;
-    task                                           = (MenuPanelTask*)&panel[0x76];
+    task                                           = &g_StartPanels[7];
     g_UIPanelTasks[18].v.vars[4]                   = flag_value;
     g_UIPanelTasks[16].v.abilities.cursor          = flag_value;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx = g_UIPanelTasks[18].pos.vx + 5;

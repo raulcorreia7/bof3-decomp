@@ -184,7 +184,7 @@ MATCH void Menu_InoculationSlideOut(void) {
 MATCH void Menu_InoculationDoneMessage(void) {
     u8* state;
 
-    state = &D_80148656;
+    state = g_InoculationState;
     Menu_DrawInoculationWindow(state[0], 152, 63, 0, D_8014865D);
     Menu_InoculationDrawPanel(0);
     Menu_DrawCursorFrame(17U, (((s8)state[0] * 0x36) + 0x3E) & 0xFFFE, 128, 52, 0U, 6);
@@ -200,7 +200,7 @@ MATCH void Menu_InoculationQuitMessage(void) {
     volatile u8* slot;
     u8           count;
 
-    slot = &D_80148656;
+    slot = g_InoculationState;
     Menu_DrawInoculationWindow(*slot, 152, 63, 0, 0xFF);
     Menu_InoculationDrawPanel(0);
     if ((Menu_InoculationDrawCursor((u8*)(slot + 5), 16) & BYTE_MASK) != 0) {
@@ -214,7 +214,7 @@ MATCH void Menu_InoculationQuitMessage(void) {
 MATCH void Menu_InoculationRefuseMessage(void) {
     u8* slot;
 
-    slot = &D_80148656;
+    slot = g_InoculationState;
     Menu_DrawInoculationWindow(*slot, 152, 63, 0, 0xFF);
     Menu_InoculationDrawPanel(0);
     Menu_DrawCursorFrame(17, (((s8)*slot * 0x36) + 0x3E) & 0xFFFE, 128, 52, 1, 6);

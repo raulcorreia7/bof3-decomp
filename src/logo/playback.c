@@ -85,7 +85,7 @@ MATCH void Logo_DecodeSlice(void) { /* func_801CECA4 */
 }
 
 /* func_801CED48 */
-MATCH s32 Logo_FadeInAudio(void) { /* func_801CED48 */
+MATCH void Logo_FadeInAudio(void) { /* func_801CED48 */
     int level;
 
     for (level = 0; level < 129; level += 2) {

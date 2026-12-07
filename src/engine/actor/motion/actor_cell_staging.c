@@ -153,7 +153,7 @@ MATCH void func_801B146C(void) {
         g_Game.current->u.field.counter.unsigned_value = 3U;
         if (!(Game_RequestRockKick(level_flag) & BYTE_MASK)) {
             work_k = SELF(Actor);
-            if (((s32 (*)(s32, s32))Area_TestStepHooks)(work_k->pos.x.fixed, work_k->pos.y.fixed) != 0) {
+            if (Area_TestStepHooks(work_k->pos.x.fixed, work_k->pos.y.fixed) != 0) {
                 Actor_RequestRoute(SELF(Actor)->direction);
                 goto block_46;
             }

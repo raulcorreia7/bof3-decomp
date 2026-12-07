@@ -6,8 +6,6 @@
 #include "overlays/boss/boss.h"
 #include "overlays/battle/battle.h"
 
-#define g_CurrentActor ((void*)g_CurrentActor)
-
 extern Callback D_800C1804[];
 extern u8       D_800C1F3C[];
 extern u16      D_800C1F48[];

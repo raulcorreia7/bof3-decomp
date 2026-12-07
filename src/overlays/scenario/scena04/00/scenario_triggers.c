@@ -2,6 +2,7 @@
 #include "scena04_00.h"
 #include "area/map.h"
 
+static s32  Scene_ShowMessage(s32 message_index);
 static void func_801F9CFC(void);
 
 /* Spawns one actor of type 0x13 at the camera angle (angle_x, angle_y, angle_z) on layer_id. */

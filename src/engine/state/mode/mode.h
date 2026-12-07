@@ -21,7 +21,7 @@ void       Game_ScenarioUpdate(void);
 /* func_801A7878 */
 void       Game_ScenarioDispatchRecord(Actor* record);
 /* func_801A7A34 */
-s8         Game_ScenarioCall(u16 handler_arg0, u16 handler_arg1);
+s32        Game_ScenarioCall(u16 handler_arg0, u16 handler_arg1);
 /* func_801A7BF0 */
 void       Game_UpdateScene(void);
 /* Game_ReadCommand */
@@ -39,7 +39,7 @@ void       Game_RewardZenny(s32 zenny);
 /* func_801BE0C0 */
 s8         Game_FindPartyMemberAt(s32 pos_x, s32 pos_y, s32 range_mode);
 /* func_8015C088; int with no value returned (see its definition) */
-extern s32 Game_SetScriptActive(void);
+extern u8* Game_SetScriptActive(void);
 
 #endif
 
@@ -125,9 +125,9 @@ bool Game_RequestPersonalAction(void);
 bool Game_RequestRockKick(s32 walk_speed);
 /* func_801B6044 */
 bool Game_RequestGarrPush(void);
-s32  Game_HasVitalItem(u8** cursor);
+u8   Game_HasVitalItem(u8** cursor);
 /* func_8015B7F0 */
-s32  Game_HasPartyFlag(u8** cursor);
+u8   Game_HasPartyFlag(u8** cursor);
 /* func_8019FAA0 */
 void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing);
 /* func_801B1E24 */

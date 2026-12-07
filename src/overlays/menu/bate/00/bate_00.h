@@ -19,7 +19,7 @@ extern u8  D_80148654;
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
-extern s8            D_80144DE4;
+extern char          D_80144DE4[5];
 extern char          g_MenuStatFormat[];
 extern char          g_MenuExperienceFormat[];
 extern char          g_MenuExperienceBlank[];
@@ -88,9 +88,12 @@ extern u8            D_801D8B20[];
 extern u8            g_MenuEquipRowIcons[];
 /* D_801D8B40 */
 extern u8            g_MenuLabelEquip[];
-extern u8            D_801D8B48[];
-extern u8            D_801D8B4C[];
+/* D_801D8B48 */
+extern u8            g_MenuLabelExp[];
+/* D_801D8B4C */
+extern u8            g_MenuLabelNext[];
 extern u8            g_MenuPortraitAtlas[];
+extern u8            g_MenuStatLabels[24];
 /* D_801D8700 */
 extern Callback      g_MenuBateStep2SubStepHandlers[MENU_BATE_STEP2_COUNT];
 extern u8            g_MenuCaptionIcon[];

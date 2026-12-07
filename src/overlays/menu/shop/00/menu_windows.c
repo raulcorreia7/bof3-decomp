@@ -89,7 +89,7 @@ MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shad
 #include "overlays/menu/shared/Menu_DrawExperienceWindow.inc.c"
 
 /* func_801D8C58 */
-MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(D_801E5844, D_801E5848, g_MenuExperienceSprites)}
+MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(g_MenuLabelExp, g_MenuLabelNext, g_MenuExperienceSprites)}
 
 /* Shared code, placed here for link order. */
 #include "overlays/menu/shared/Menu_DrawCursorFrame.inc.c"
@@ -139,16 +139,19 @@ u8 g_MenuEquipRowIcons[8] = {0x08, 0x0A, 0x09, 0x0B, 0x0C, 0x0C, 0x00, 0x00};
 
 u8 g_MenuLabelEquip[8] = "EQUIP" T_END;
 
-u8 D_801E5844[4] = "EXP" T_END;
+/* D_801E5844 */
+u8 g_MenuLabelExp[4] = "EXP" T_END;
 
-u8 D_801E5848[8] = "NEXT" T_END;
+/* D_801E5848 */
+u8 g_MenuLabelNext[8] = "NEXT" T_END;
 
 u8 g_MenuPortraitAtlas[48] = {
     0x78, 0x00, 0xB0, 0x02, 0x28, 0x30, 0xF0, 0x02, 0x50, 0x00, 0x20, 0x02, 0xA0, 0x00, 0xC0, 0x02, 0xC8, 0x00, 0xD0, 0x02, 0x28, 0x00, 0x00, 0x02,
     0x50, 0x30, 0xD0, 0x01, 0x00, 0x00, 0x10, 0x02, 0x78, 0x30, 0xE0, 0x01, 0x78, 0x00, 0xB0, 0x02, 0x00, 0x30, 0xE0, 0x02, 0xA0, 0x30, 0xF0, 0x01,
 };
 
-u8 D_801E5880[24] = "Pwr" T_END3 "Def" T_END3 "Int" T_END3 "Agl";
+/* D_801E5880 */
+u8 g_MenuStatLabels[24] = "Pwr" T_END3 "Def" T_END3 "Int" T_END3 "Agl";
 
 u32 D_801E5898 = 0;
 

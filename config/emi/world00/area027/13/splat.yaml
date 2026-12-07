@@ -13,5 +13,5 @@ segments:
       - [0x30, c, wall_trail]
       - [0xD4C, c, event_state]
       - [0xEB4, .data, wall_trail]
-      - [0xECC, bin, area027_13_payload]
+      - [0xECC, .data, wall_trail]
   - [0x2164]

@@ -13,5 +13,5 @@ segments:
       - [0x2A0, c, area_screen_slide]
       - [0x54C, c, area_screen_update]
       - [0x9E0, c, area_myria_room]
-      - [0x1E68, bin, area167_13_payload]
+      - [0x1E68, .data, area_myria_room]
   - [0x3CB8]
