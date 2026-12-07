@@ -4,7 +4,7 @@
 static void Scene_ShowCaption(s32 message, u8 frames);
 static void Scene_RestorePalette(void);
 
-static void GFX_PaletteCopyCapped(u32);
+static void GFX_PaletteCopyCapped(u32 intensity);
 
 /* func_801FA844 */
 MATCH void Scene_Mode7Run(void) {

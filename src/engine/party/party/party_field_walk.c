@@ -7,7 +7,7 @@ static s32 Party_GetWalkTypeWide(void);
 
 static s32 Party_GetWalkTypeSingle(void);
 
-static u8   func_801B9F08(u8, u8, s8);
+static u8   func_801B9F08(u8 cell0, u8 cell1, s8 cell2);
 static s32  func_801BB7B0(s32 selector);
 static bool func_801BB1B8();
 static bool func_801BB6F0(s32 command);
