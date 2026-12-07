@@ -88,7 +88,7 @@ MATCH static void Boss_EnemyScriptMode2(s32 mode) {
     D_800C2D18[(u8)mode]();
 }
 
-MATCH void func_800C1B50(void) {
+MATCH static void func_800C1B50(void) {
     if (g_Game.members[0].u.turn.command.target == 4) {
         g_Battle.target_selector = 5;
     }
@@ -100,7 +100,7 @@ MATCH void Boss_DoNothing_800C1B74(void) {
 
 /* Boss_DoNothing_800C1B7C */
 /* func_800C1B7C */
-MATCH void Boss_DoNothing_800C1B7C(void) {
+MATCH static void Boss_DoNothing_800C1B7C(void) {
 }
 
 /* func_800C1B84 */
@@ -127,7 +127,7 @@ MATCH static void Boss_EnemyScriptMode3(s32 mode) {
     D_800C2D54[(u8)mode]();
 }
 
-MATCH void func_800C1CA4(void) {
+MATCH static void func_800C1CA4(void) {
     if (g_Game.members[0].u.turn.command.target == 4) {
         g_Battle.target_selector = 5;
     }
@@ -202,7 +202,7 @@ MATCH static void func_800C1F28(void) {
 /* func_800C1FF8 */
 #include "overlays/boss/shared/Boss_RunStep.h"
 
-MATCH void func_800C203C(void) {
+MATCH static void func_800C203C(void) {
     Actor* work;
 
     work = g_Self;
@@ -210,11 +210,11 @@ MATCH void func_800C203C(void) {
 }
 
 /* func_800C2064 */
-MATCH void Boss_DoNothing_800C2064(void) {
+MATCH static void Boss_DoNothing_800C2064(void) {
 }
 
 /* func_800C206C */
-MATCH void Boss_DoNothing_800C206C(void) {
+MATCH static void Boss_DoNothing_800C206C(void) {
 }
 
 /* func_800C2074 */
@@ -223,11 +223,11 @@ MATCH static void Boss_EnemyScriptMode4(s32 mode) {
 }
 
 /* func_800C20AC */
-MATCH void Boss_ClearAction(void) {
+MATCH static void Boss_ClearAction(void) {
     g_Battle.action_type = BATTLE_ACTION_NONE;
 }
 
-MATCH void func_800C20BC(void) {
+MATCH static void func_800C20BC(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
@@ -237,7 +237,7 @@ MATCH void func_800C20BC(void) {
 }
 
 /* func_800C210C */
-MATCH void Boss_DoNothing_800C210C(void) {
+MATCH static void Boss_DoNothing_800C210C(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
