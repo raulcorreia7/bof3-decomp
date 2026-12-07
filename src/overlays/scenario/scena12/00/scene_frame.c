@@ -2,7 +2,7 @@
 #include "scena12_00.h"
 #include "area/map.h"
 
-#include "overlays/scenario/shared/Scene_DispatchEntity.h"
+#include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
 static void Scene_BoostCounterDraw(void);
 static void Scene_DrawBeamLine(s32* pos_a, s32* pos_b, u8 shade);
@@ -112,7 +112,7 @@ MATCH static void Scene_BoostCounterDraw(void) {
 #include "shared/Menu_DrawHeaderBar.inc.c"
 
 /* func_801F7BA8 */
-#include "overlays/scenario/shared/Scene_UpdateActorMode.h"
+#include "overlays/scenario/shared/Scene_UpdateActorMode.inc.c"
 
 MATCH void func_801F7BEC(void) {
     Actor* actor;

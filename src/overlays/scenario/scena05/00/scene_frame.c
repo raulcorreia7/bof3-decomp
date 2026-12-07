@@ -4,7 +4,7 @@
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
-#include "overlays/scenario/shared/Scene_DispatchEntity.h"
+#include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
 static void func_801F7660(s32 x, s32 y, s32 z, u16 angle);
 
@@ -34,7 +34,8 @@ MATCH static void Scene_ClearActor(void) {
 }
 
 /* func_801F74EC */
-#include "overlays/scenario/shared/Scene_UpdateActorMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_UpdateActorMode.inc.c"
 
 MATCH static void func_801F7530(void) {
     Actor* actor;
@@ -155,7 +156,8 @@ MATCH static void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
 }
 
 /* func_801F7A78 */
-#include "overlays/scenario/shared/Scene_RunFrame.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RunFrame.inc.c"
 
 /* func_801F7AB4 */
 MATCH void Scene_SelectFrameHandler1(void) {

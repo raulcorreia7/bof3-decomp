@@ -5,9 +5,9 @@ segments:
     start: 0x0
     vram: 0x801F6C00
     align: 4
-    section_order: [.data, .rodata, .text, .bss]
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x0, .data, overlay_header]
+      - [0x0, .rodata, overlay_header]
       - [0x4, .rodata, scene_frame]
       - [0x38, .rodata, scene_modes_fill]
       - [0x3C, .rodata, manor_courtyard]
@@ -47,13 +47,6 @@ segments:
       - [0x3948, c, balio_sunder]
       - [0x44F0, c, cedar_woods_bunyan]
       - [0x4AC4, c, scenario_triggers]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x766C
-    vram: 0x801FE26C
-    align: 4
-    subsegments:
       - [0x766C, bin, g_PartySlotSelection]
       - [0x7694, bin, g_SceneStateHandlers]
   - [0x777C]

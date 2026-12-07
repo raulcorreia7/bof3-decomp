@@ -720,7 +720,8 @@ MATCH static void Scene_SetUpRei(void) {
     Char_APRestore(CHAR_INDEX_REI, 0, 0);
 }
 
-#include "overlays/scenario/shared/Scene_DispatchActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801FE058 */
 MATCH static void Scene_Mode7Begin(void) {
@@ -880,7 +881,8 @@ MATCH static void Party_LoadAndJoinRyuGarrAdult(void) {
     Party_LoadPalettes();
 }
 
-#include "overlays/scenario/shared/Scene_SetPartyRyuAdultGarrNinaAdult.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_SetPartyRyuAdultGarrNinaAdult.inc.c"
 
 /* func_801FE800 */
 MATCH static void Party_JoinRyuNinaReiAdult(void) {

@@ -5,9 +5,9 @@ segments:
     start: 0x0
     vram: 0x801F6C00
     align: 4
-    section_order: [.data, .rodata, .text, .bss]
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x0, .data, overlay_header]
+      - [0x0, .rodata, overlay_header]
       - [0xC, .rodata, scene_frame]
       - [0x308, .rodata, scene_modes_fill]
       - [0x30C, .rodata, scenario_triggers]

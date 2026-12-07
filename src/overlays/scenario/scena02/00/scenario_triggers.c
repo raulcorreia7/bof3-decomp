@@ -954,7 +954,8 @@ MATCH static void Party_JoinRei(void) {
     Party_MemberJoin(CHAR_ID_REI);
 }
 
-#include "overlays/scenario/shared/Scene_RemoveRei.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RemoveRei.inc.c"
 
 /* Scene_RemoveReiTeepo */
 /* func_801FE1C0 */

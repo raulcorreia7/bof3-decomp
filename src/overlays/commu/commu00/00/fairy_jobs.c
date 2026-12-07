@@ -1,6 +1,6 @@
 #include "commu00_00.h"
 
-#include "overlays/commu/shared/Fairy_CountFairies.h"
+#include "overlays/commu/shared/Fairy_CountFairies.inc.c"
 
 static void Fairy_SetupJobActor(u8 source_index, u8 task_index);
 static void Fairy_SpawnWorker(u8 source_index, u8 task_index);

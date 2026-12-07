@@ -213,7 +213,7 @@ typedef struct EMIDecodeContext {
     u32 pending;    /* 0x14 saved control byte or pending run length */
     u8* limit;      /* 0x18 end of the scratchpad input window */
     u8* copy_entry; /* 0x1C copy-kernel resume entry (0x8016432C) */
-    u32 spill[8];   /* 0x20-0x3C outer caller s0-s7, reloaded by func_801642CC */
+    u32 spill[8];   /* 0x20-0x3C outer caller s0-s7, reloaded by LZ77_RestoreRegisters */
 } EMIDecodeContext;
 
 ASSERT_OFFSET(EMIDecodeContext, spill, 0x20);

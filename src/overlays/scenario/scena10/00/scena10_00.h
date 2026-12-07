@@ -8,13 +8,13 @@
 /* FAKE: the callers pass the arguments as s32, the width the real prototype (u8) lacks. */
 #define Item_Count ((s32 (*)(s32, s32, s32))Item_Count)
 
-extern u8   D_80144908[];
-extern s16  D_801492DA;
-extern u8   D_80181BD7;
+extern u8         D_80144908[];
+extern s16        D_801492DA;
+extern u8         D_80181BD7;
 /* D_801F6C04 */
-extern char g_FormatString[];
-extern char D_801F6C08[];
-extern char D_801F6C10[];
+extern const char g_FormatString[];
+extern const char D_801F6C08[];
+extern const char D_801F6C10[];
 
 /* A scene rectangle the panel draws: position and size. */
 /* D_801FE7CC */

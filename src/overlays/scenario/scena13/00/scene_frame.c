@@ -4,7 +4,7 @@
 #define FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
 #include "scena13_00.h"
 
-#include "overlays/scenario/shared/Scene_DispatchEntity.h"
+#include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
 static void func_801F70DC(void);
 static void func_801F7568(void);
@@ -71,7 +71,8 @@ MATCH static void func_801F70DC(void) {
 }
 
 /* func_801F7198 */
-#include "overlays/scenario/shared/Scene_UpdateActorMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_UpdateActorMode.inc.c"
 
 static void Scene_DrawScreenTint(void);
 static void func_801F8C1C(void);
@@ -250,7 +251,8 @@ MATCH static void Scene_ReleaseActors(void) {
 }
 
 /* func_801F7D14 */
-#include "overlays/scenario/shared/Scene_RunFrame.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RunFrame.inc.c"
 
 /* func_801F7D50 */
 MATCH void Scene_ModeStart(void) {

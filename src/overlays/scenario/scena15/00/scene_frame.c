@@ -4,7 +4,7 @@
 
 #include "shared/Area_DrawScreenTint.inc.c"
 
-#include "overlays/scenario/shared/Scene_DispatchEntity.h"
+#include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
 static void Scene_GlowFollow(void);
 
@@ -184,7 +184,8 @@ MATCH static bool Scene_DrawSparks(void) {
 }
 
 /* func_801F77F8 */
-#include "overlays/scenario/shared/Scene_UpdateActorMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_UpdateActorMode.inc.c"
 
 MATCH static void func_801F783C(void) {
     Actor*       work;
@@ -954,7 +955,8 @@ MATCH static void func_801F9A20(WorldPos* pos, s32* vx) {
 }
 
 /* func_801F9CAC */
-#include "overlays/scenario/shared/Scene_RunFrame.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RunFrame.inc.c"
 
 static void func_801FA6BC(u8 point);
 
@@ -1147,7 +1149,8 @@ MATCH static void func_801FA6BC(u8 point) {
     g_ScenarioState.sub_step = 0;
 }
 
-#include "overlays/scenario/shared/Scene_SpawnActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_SpawnActor.inc.c"
 
 MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx){SCENE_SPAWN_ACTOR(D_801FE748)}
 

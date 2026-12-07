@@ -238,7 +238,7 @@ MATCH static void Scene_ModeEnterArea(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F7A60 */
-#include "overlays/scenario/shared/Scene_ModeRun.h"
+#include "overlays/scenario/shared/Scene_ModeRun.inc.c"
 
 MATCH void func_801F7A9C(void) {
     if ((SYS_TestFlag(g_SceneFlags, 0x3F) == 0) && (g_GameAreaId == AREA_ID_MCNEIL_MANOR_COURTYARD)) {

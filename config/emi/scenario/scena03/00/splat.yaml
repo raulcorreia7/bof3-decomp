@@ -5,9 +5,9 @@ segments:
     start: 0x0
     vram: 0x801F6C00
     align: 4
-    section_order: [.data, .rodata, .text, .bss]
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x0, .data, overlay_header]
+      - [0x0, .rodata, overlay_header]
       - [0x4, .rodata, scene_frame]
       - [0xF0, .rodata, scene_modes_fill]
       - [0xF4, .rodata, wyndia_lower]
@@ -20,13 +20,6 @@ segments:
       - [0x34A4, c, wyndia_lower]
       - [0x374C, c, genmel]
       - [0x4668, c, scenario_triggers]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x6324
-    vram: 0x801FCF24
-    align: 4
-    subsegments:
       - [0x6324, bin, g_SceneEntityDispatch]
       - [0x6350, bin, g_SceneActorModeHandlers]
       - [0x63D4, .data, scene_frame_handlers]

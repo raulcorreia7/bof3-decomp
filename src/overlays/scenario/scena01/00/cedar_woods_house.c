@@ -3,7 +3,7 @@
 #include "area/map.h"
 #include "menu/panel.h"
 
-#include "shared/Area_DrawDimQuad.h"
+#include "shared/Area_DrawDimQuad.inc.c"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
@@ -302,9 +302,9 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
     }
 }
 
-#include "shared/Area_DrawDimQuad.h"
-
 /* Shared code, placed here for link order. */
+#include "shared/Area_DrawDimQuad.inc.c"
+
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FB218 */
@@ -413,9 +413,9 @@ MATCH static void Scene_CedarWoodsHousePart2Run(void) {
     }
 }
 
-#include "shared/Area_DrawDimQuad.h"
-
 /* Shared code, placed here for link order. */
+#include "shared/Area_DrawDimQuad.inc.c"
+
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FB5BC */
@@ -538,9 +538,10 @@ MATCH static void Scene_CedarWoodsHousePart3Run(void) {
 }
 
 #include "shared/etc.h"
-#include "shared/Area_DrawDimQuad.h"
 
 /* Shared code, placed here for link order. */
+#include "shared/Area_DrawDimQuad.inc.c"
+
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FBB1C */

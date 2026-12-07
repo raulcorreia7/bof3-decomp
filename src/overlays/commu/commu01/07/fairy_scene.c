@@ -1,5 +1,6 @@
 #include "commu01_07.h"
-#include "overlays/commu/shared/Commu_CursorTriangle.h"
+
+#include "overlays/commu/shared/Commu_CursorTriangle.inc.c"
 
 static s32  Fairy_GetTypeMenuTop(void);
 static void Fairy_DrawOverviewGrid(s16 x, s16 y);
@@ -585,7 +586,8 @@ MATCH static void Fairy_Commu01ConfirmRoom(void) {
     }
 }
 
-#include "overlays/commu/shared/Commu_CellGrid.h"
+/* Shared code, placed here for link order. */
+#include "overlays/commu/shared/Commu_CellGrid.inc.c"
 
 /* Draws the grid of a fairy box. */
 /* func_801D273C */

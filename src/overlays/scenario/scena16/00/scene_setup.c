@@ -706,7 +706,8 @@ MATCH static s32 func_801F83A8(void) {
     return 0;
 }
 
-#include "overlays/scenario/shared/GFX_PaletteCopyCapped.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/GFX_PaletteCopyCapped.inc.c"
 
 /* func_801F845C */
 MATCH static void Scene_RestorePalette(void) {
@@ -720,7 +721,8 @@ MATCH static void Scene_RestorePalette(void) {
     SCENA16_D_80145988 = (SCENA16_D_80145988 + 1u);
 }
 
-#include "overlays/scenario/shared/Scene_ClearParty.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_ClearParty.inc.c"
 
 /* func_801F8530 */
 MATCH static void Scene_ModeIdle_801F8530(void) {

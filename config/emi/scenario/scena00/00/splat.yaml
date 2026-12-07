@@ -1,20 +1,13 @@
 sha1: 0d16dda28b89d58ea04e1552174c21a453cc0077
 segments:
-  - name: data
+  - name: main
     type: code
     start: 0x0
     vram: 0x801F6C00
     align: 4
-    subsegments:
-      - [0x0, .data, overlay_header]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: main
-    type: code
-    start: 0x8
-    vram: 0x801F6C08
-    align: 4
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
+      - [0x0, .rodata, overlay_header]
       - [0x8, .rodata, scene_frame]
       - [0x54, .rodata, scene_modes_fill]
       - [0x58, .rodata, dauna_mine_whelp]

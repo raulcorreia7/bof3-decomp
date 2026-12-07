@@ -198,9 +198,9 @@ unit:
 
 - a function with a `section_placements` row in `target.toml` (the link keys the placement by the
   function's own unit name; folding it drops its jump table);
-- a function with a second entry point inside its asm file (`func_801642CC`, `LZ77_CopyBytes` in
+- a function with a second entry point inside its asm file (`LZ77_RestoreRegisters`, `LZ77_CopyBytes` in
   `lz77_decode`): the per-function split cuts at the inner label and shortens the image;
-- a draft whose call needs the header's old-style declaration (`func_801B6674` calls
+- a draft whose call needs the header's old-style declaration (`Game_WorldMapRequest` calls
   `func_801B6470` with arguments);
 - the functions of a second `.text` segment whose `check-matches` rows disappear in a unit
   (`Camera_SetEncounter` and its four `func_801C7...` neighbours).

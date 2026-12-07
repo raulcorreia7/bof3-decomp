@@ -1,6 +1,8 @@
 /* sce15ef2: one source file; the bytes show no boundary inside this image. */
 #include "sce15ef2_00.h"
 
+const u32 g_SceneOverlayHeader = 0X011C;
+
 static void Scene_Scenario15GlowDraw(WorldPos* pos, s16 y, s32 mode);
 static void Scene_ClearScanBars(void);
 static void Scene_ClaimScanBar(void);
@@ -69,9 +71,8 @@ MATCH void Scene_Scenario15GlowShrink(void) {
 }
 
 /* func_801D0DA4 */
-#include "overlays/scenario/shared/Scene_Scenario15ScanUpdate.h"
-
-#include "overlays/scenario/shared/Scene_EndScan.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_Scenario15Scan.inc.c"
 
 /* func_801D0E30 */
 MATCH void Scene_Scenario15ScanSpawn(void) {
@@ -156,7 +157,8 @@ MATCH void Scene_Scenario15EllipseShrink(void) {
 }
 
 /* func_801D10A4 */
-#include "overlays/scenario/shared/Scene_Scenario15RedGradientUpdate.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_Scenario15RedGradientUpdate.inc.c"
 
 /* func_801D10E8 */
 MATCH void Scene_Scenario15RedGradientStart(void) {
@@ -221,13 +223,8 @@ MATCH static void Scene_Scenario15GlowDraw(WorldPos* pos, s16 y, s32 mode) {
     } while ((i & BYTE_MASK) < 32U);
 }
 
-#include "overlays/scenario/shared/Scene_DrawScanBar.h"
-
-#include "overlays/scenario/shared/Scene_ClearScanBars.h"
-
-#include "overlays/scenario/shared/Scene_ClaimScanBar.h"
-
-#include "overlays/scenario/shared/Scene_UpdateScanBars.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_ScanBars.inc.c"
 
 /* func_801D17A0 */
 MATCH static void Scene_Scenario15EllipseDraw(s16 half_width, s16 half_height, u8 shade) {
@@ -267,4 +264,9 @@ MATCH static void Scene_Scenario15EllipseDraw(s16 half_width, s16 half_height, u
     } while (i < 0x20);
 }
 
-#include "overlays/scenario/shared/Scene_DrawRedGradient.h"
+#include "overlays/scenario/shared/Scene_DrawRedGradient.inc.c"
+
+Callback g_SceneEntityDispatch[4]                    = {Scene_Scenario15GlowStart, Scene_Scenario15GlowGrow, Scene_Scenario15GlowHold, Scene_Scenario15GlowShrink};
+Callback g_SceneScenario15ScanModeHandlers[3]        = {Scene_EndScan, Scene_Scenario15ScanSpawn, Scene_Scenario15ScanDrain};
+Callback g_SceneScenario15EllipseModeHandlers[4]     = {Scene_Scenario15EllipseStart, Scene_Scenario15EllipseGrow, Scene_Scenario15EllipseHold, Scene_Scenario15EllipseShrink};
+Callback g_SceneScenario15RedGradientModeHandlers[3] = {Scene_Scenario15RedGradientStart, Scene_Scenario15RedGradientFadeIn, Scene_Scenario15RedGradientFadeOut};

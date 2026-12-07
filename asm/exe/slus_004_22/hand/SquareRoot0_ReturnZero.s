@@ -1,13 +1,13 @@
-/* func_80178764 - handwritten original (PsyQ libgte msc01.o, the return-zero tail of SquareRoot0).
+/* SquareRoot0_ReturnZero - handwritten original (PsyQ libgte msc01.o, the return-zero tail of SquareRoot0).
  * SquareRoot0 branches here (beq at 0x801786FC) to return 0. It is no function of its
  * own, and GCC 2.7.2 writes `move $v0, $zero` for a zero return, not this
  * `addiu`. The words are the original image's (0x14 bytes, with the 3 pad nops).
  * The unit goes on with InvSquareRoot (libgte msc02.o), also in the original image: the
  * segment row spans both, 0x98 bytes in all.
  */
-.globl func_80178764
-.type func_80178764, @function
-func_80178764:
+.globl SquareRoot0_ReturnZero
+.type SquareRoot0_ReturnZero, @function
+SquareRoot0_ReturnZero:
     /* E2764 80178764 0800E003 */  jr         $ra
     /* E2768 80178768 00000224 */   addiu     $v0, $zero, 0x0
     /* E276C 8017876C 00000000 */  nop

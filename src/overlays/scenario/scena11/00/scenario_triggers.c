@@ -514,7 +514,8 @@ MATCH void func_801FA3A4(void) {
     }
 }
 
-#include "overlays/scenario/shared/Scene_DispatchActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801FA5F8 */
 MATCH static void Scene_ModeIdle_801FA5F8(void) {
@@ -703,35 +704,35 @@ MATCH s8 Scene_Scenario11TestCellTrigger(void) {
     return -1;
 }
 
-#include "overlays/scenario/shared/Scene_JoinAdultNinaMomo.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_JoinAdultNinaMomo.inc.c"
 
-#include "overlays/scenario/shared/Scene_JoinAdultNina.h"
+#include "overlays/scenario/shared/Scene_JoinAdultNina.inc.c"
 
-#include "overlays/scenario/shared/Scene_JoinMomo.h"
+#include "overlays/scenario/shared/Scene_JoinMomo.inc.c"
 
 MATCH static void Scene_JoinAdultNinaMomo_801FAC48(void) {
     SCENE_JOIN_ADULT_NINA_AND_MOMO();
 }
 
 /* func_801FAC94 */
-#include "overlays/scenario/shared/Scene_JoinMomoWithGarr.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_JoinMomoWithGarr.inc.c"
 
 MATCH static void Scene_JoinMomo_801FACD8(void) {
     SCENE_JOIN_MOMO();
 }
 
-#include "overlays/scenario/shared/Scene_JoinMomoPeco.h"
+#include "overlays/scenario/shared/Scene_JoinMomoPeco.inc.c"
 
-#include "overlays/scenario/shared/Scene_JoinPeco.h"
+#include "overlays/scenario/shared/Scene_JoinReiGarr.inc.c"
 
-#include "overlays/scenario/shared/Scene_JoinReiGarr.h"
+#include "overlays/scenario/shared/Scene_RemoveRei.inc.c"
 
-#include "overlays/scenario/shared/Scene_RemoveRei.h"
+#include "overlays/scenario/shared/Scene_RemoveGarr.inc.c"
 
-#include "overlays/scenario/shared/Scene_RemoveGarr.h"
+#include "overlays/scenario/shared/Scene_RemovePeco.inc.c"
 
-#include "overlays/scenario/shared/Scene_RemovePeco.h"
+#include "overlays/scenario/shared/Scene_RemoveMomo.inc.c"
 
-#include "overlays/scenario/shared/Scene_RemoveMomo.h"
-
-#include "overlays/scenario/shared/Scene_RemoveAdultNina.h"
+#include "overlays/scenario/shared/Scene_RemoveAdultNina.inc.c"

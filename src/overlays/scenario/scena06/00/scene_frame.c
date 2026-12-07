@@ -176,7 +176,8 @@ MATCH static void Scene_ModeEnterArea(void) {
 }
 
 /* func_801F7A00 */
-#include "overlays/scenario/shared/Scene_ModeRun.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_ModeRun.inc.c"
 
 /* func_801F7A3C */
 MATCH void Scene_ModeIdle(void) {

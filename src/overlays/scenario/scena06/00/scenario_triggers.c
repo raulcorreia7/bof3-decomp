@@ -26,7 +26,8 @@ MATCH void func_801FCD38(void) {
     }
 }
 
-#include "overlays/scenario/shared/Scene_DispatchActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801FCE10 */
 MATCH static void Scene_ModeIdle_801FCE10(void) {
@@ -494,7 +495,8 @@ MATCH static void Party_JoinPeco(void) {
     Party_MemberJoin(CHAR_ID_PECO);
 }
 
-#include "overlays/scenario/shared/Scene_JoinNina.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_JoinNina.inc.c"
 
 /* func_801FE198 */
 MATCH static void Party_LoadAndJoinGarr(void) {
@@ -536,9 +538,10 @@ MATCH static void Scene_RemoveRyuPeco(void) {
     Party_LoadPalettes();
 }
 
-#include "overlays/scenario/shared/Scene_RemoveGarr.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RemoveGarr.inc.c"
 
-#include "overlays/scenario/shared/Scene_RemovePeco.h"
+#include "overlays/scenario/shared/Scene_RemovePeco.inc.c"
 
 /* func_801FE334 */
 MATCH static void Scene_RemovePecoGarr(void) {
@@ -547,7 +550,8 @@ MATCH static void Scene_RemovePecoGarr(void) {
     Party_LoadPalettes();
 }
 
-#include "overlays/scenario/shared/Scene_RemoveMomo.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RemoveMomo.inc.c"
 
 /* func_801FE38C */
 MATCH static void Scene_RemoveMomoPeco(void) {
