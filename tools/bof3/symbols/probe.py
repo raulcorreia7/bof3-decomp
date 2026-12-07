@@ -25,7 +25,8 @@ CLANG_FLAGS = [
     "-DLANGUAGE_C",
     "-Isrc",
     "-Iinclude",
-    "-Iinclude/psyq",
+    "-isystem",
+    "include/psyq",
 ]
 
 

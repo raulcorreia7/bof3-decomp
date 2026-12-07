@@ -129,7 +129,7 @@ if have_compiler
   # The compiler wrapper is part of the compiler: a change to it rebuilds every object.
   cc_deps = [tools / 'cc.py', tools / 'psxdecomp/dmpsx.py']
 
-  cpp_includes = ['-Isrc', '-Iinclude', '-Iinclude/psyq']
+  cpp_includes = ['-Isrc', '-Iinclude', '-isystem', 'include/psyq']
   cpp_defines = ['-DMATCHING']
   cc_opt = ['-O2']
   cc_target = ['-G0', '-funsigned-char', '-msoft-float', '-gcoff']

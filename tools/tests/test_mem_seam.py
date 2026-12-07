@@ -20,7 +20,8 @@ FLAGS = [
     "-D_LANGUAGE_C",
     "-Isrc",
     "-Iinclude",
-    "-Iinclude/psyq",
+    "-isystem",
+    "include/psyq",
 ]
 TRANSLATE = "-DPSX_ADDR(a)=(test_translate(a))"
 LITERAL_CAST = re.compile(r"\(\s*[A-Za-z_][\w\s]*\*+\s*\)\s*\(?\s*0[xX]8[0-9A-Fa-f]{7}")
