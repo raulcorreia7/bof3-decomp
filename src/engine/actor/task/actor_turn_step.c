@@ -173,7 +173,7 @@ MATCH void Actor_LeaderExamineRecord(void) {
         record.type  = type;
         record.value = g_Game.current->u.field.value;
         if (type != GAME_NONE) {
-            Game_ScenarioDispatchRecord(&record);
+            Game_ScenarioDispatchRecord((Actor*)&record);
         }
         SELF(Actor)->header.step = 2;
     }

@@ -37,9 +37,9 @@ MATCH void Area_RunSetupRecords(u8* script) {
     op         = *script;
     while ((u8)op != AREA_SETUP_CONTROL_STREAM_END) {
         if (op < AREA_SETUP_CONTROL_IF) {
-            script = ((u8 * (*)(u8*, u8)) Area_RunSetupRecord)(script, op);
+            script = Area_RunSetupRecord(script);
         } else {
-            script = ((u8 * (*)(u8*, u8)) Area_RunSetupBranch)(script, op);
+            script = Area_RunSetupBranch(script);
         }
         op = *script;
     }

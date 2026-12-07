@@ -493,7 +493,7 @@ s32                func_800ABBA4(void);
 /* func_800AC964 */
 void               Battle_PlaceEnemyPanels(void);
 void               func_800AD074(u8 bit_index);
-s32                Battle_StartActionEffect(u8 battler_index, s32 work_ptr);
+s32                Battle_StartActionEffect(u8 battler_index, PartyMember* work_ptr);
 /* func_800AE1F8 */
 /* defined by the battle/battle/15 chain */
 extern s32         D_80145FB4;

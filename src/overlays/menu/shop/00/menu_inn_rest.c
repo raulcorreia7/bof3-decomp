@@ -175,7 +175,7 @@ MATCH void Shop_CampRestRestoreArea(void) {
         g_AreaScrollTargetX = g_Game.members[0].pos.x.fixed;
         g_AreaScrollTargetY = g_Game.members[0].pos.y.fixed;
         Area_InitMapRenderer();
-        Area_RunSetupStream(*g_AreaLoads[g_GameAreaId]);
+        Area_RunSetupStream(((AreaLoad*)g_AreaLoads[g_GameAreaId])->setup_stream);
     }
     (LOB(g_MenuStep.sub_step))++;
 }
