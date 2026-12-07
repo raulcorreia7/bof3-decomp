@@ -1,6 +1,8 @@
 /* The window kit of the shisu menu: character, stat, equipment, item and save windows. */
 #include "shisu_00.h"
 
+void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 shade_mode);
+
 /* Draws one party member's status window from g_Characters. */
 MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shaded, s32 unused) {
     Character* records;

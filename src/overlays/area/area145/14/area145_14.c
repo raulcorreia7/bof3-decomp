@@ -3,6 +3,8 @@
 #include "area/map.h"
 #include "menu/save_data.h"
 
+void Area_BeamBarrierDrawEnd(s16 x, s16 y, s16 radius, u16 angle);
+
 static void func_801F2F30(s32* first, s32* second);
 static void func_801F332C(s32* first, s32* second);
 static void func_801F311C(s16 x0, s16 y0, s16 x1, s16 y1);
