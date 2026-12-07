@@ -125,11 +125,18 @@ def find(texts: dict[str, str]) -> tuple[dict[Site, str], decls.Tree]:
                     mine = [n for _, n in params]
                     theirs = [n for _, n in _named(owner)]
                     if all(mine) and mine != theirs:
-                        add(d.file, name, "name-differs", f"line {d.line}: {mine} vs {theirs}")
+                        add(
+                            d.file,
+                            name,
+                            "name-differs",
+                            f"line {d.line}: {mine} vs {theirs}",
+                        )
     return found, tree
 
 
-def _owner(p: decls.Decl, defs: list[decls.Decl], views: dict[str, list[set[str]]]) -> decls.Decl | None:
+def _owner(
+    p: decls.Decl, defs: list[decls.Decl], views: dict[str, list[set[str]]]
+) -> decls.Decl | None:
     sees = set().union(*views[p.file])
     owners = [d for d in defs if decls._owns(d, p, sees)]
     shapes = {tuple(d.params) for d in owners}
@@ -175,7 +182,9 @@ def judge(found: dict[Site, str], kept_text: str) -> tuple[list[str], list[str]]
     return hits, notes
 
 
-def fix(texts: dict[str, str], classes: tuple[str, ...], skip: frozenset[str] = frozenset()) -> dict[str, str]:
+def fix(
+    texts: dict[str, str], classes: tuple[str, ...], skip: frozenset[str] = frozenset()
+) -> dict[str, str]:
     """Return the changed files: prototypes rewritten with their definition's parameter list."""
     found, tree = find(texts)
     views = tree.views()
@@ -217,13 +226,26 @@ def fix(texts: dict[str, str], classes: tuple[str, ...], skip: frozenset[str] = 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--list", action="store_true", help="print every site as a row")
-    parser.add_argument("--count", action="store_true", help="print the sites by family and class")
-    parser.add_argument("--fix", nargs="*", metavar="CLASS", help="rewrite prototypes from their definition")
-    parser.add_argument("--skip", default="", help="comma-separated functions --fix leaves as they are")
+    parser.add_argument(
+        "--count", action="store_true", help="print the sites by family and class"
+    )
+    parser.add_argument(
+        "--fix",
+        nargs="*",
+        metavar="CLASS",
+        help="rewrite prototypes from their definition",
+    )
+    parser.add_argument(
+        "--skip", default="", help="comma-separated functions --fix leaves as they are"
+    )
     args = parser.parse_args()
     texts = {n: ctext.read(ROOT, n) for n in ctext.tracked_c(ROOT)}
     if args.fix is not None:
-        changed = fix(texts, tuple(args.fix) or ("unnamed", "name-differs", "empty-parens"), frozenset(args.skip.split(",")))
+        changed = fix(
+            texts,
+            tuple(args.fix) or ("unnamed", "name-differs", "empty-parens"),
+            frozenset(args.skip.split(",")),
+        )
         for file, text in changed.items():
             Path(ROOT / file).write_text(text, encoding="utf-8")
         print(f"check-prototypes: rewrote {len(changed)} files")
@@ -239,7 +261,9 @@ def main() -> int:
             print(f"{cls}\t{fam}\t{n}")
         return 0
     path = ROOT / KEPT
-    hits, notes = judge(found, path.read_text(encoding="utf-8") if path.is_file() else "")
+    hits, notes = judge(
+        found, path.read_text(encoding="utf-8") if path.is_file() else ""
+    )
     for note in notes:
         print(f"check-prototypes: {note}")
     for hit in hits:

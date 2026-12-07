@@ -93,7 +93,9 @@ def parse(stderr: str) -> dict[Site, list[str]]:
         elif (m := WARNING.match(line)) and m[4] in CLASS:
             if m[1].startswith("include/psyq/"):
                 continue
-            if CLASS[m[4]] == "argument-type" and not m[3].startswith("passing argument"):
+            if CLASS[m[4]] == "argument-type" and not m[3].startswith(
+                "passing argument"
+            ):
                 continue
             if m[4] == "cast-function-type" and sign_only(m[3]):
                 continue
