@@ -11,6 +11,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, source = "Battle enemy battlers, one per enemy slot." }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+BMagic_ShieldStart = { addr = 0x801EED04, type = "func", source = "Clears the effect slot table, then spawns one effect on each selectable battler of the targeted side at its position." }
 Effect_StartOnZeroTick = { addr = 0x801EF080, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic083 (Shield)." }
 BMagic_ShieldVariant = { addr = 0x801EF0CC, type = "func", source = "Returns the effect variant that picks the colour rows; maps action id 0x136 to ABILITY_SHIELD." }
 BMagic_DispatchEffectMode = { addr = 0x801EF108, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic083." }
