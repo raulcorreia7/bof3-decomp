@@ -3,6 +3,7 @@
 
 #include "psx/psyq.h"
 #include "types.h"
+#include "match/match.h"
 #include "common/util.h"
 #include "common/geometry.h"
 #include "area/area.h"
@@ -20,40 +21,46 @@ extern u16         D_800C1A70;
 extern volatile u8 D_80140000[];
 /* D_80143C30 */
 extern u32         g_UIPopupRequest;
+/* A unit that must keep the read where it is written (Actor_SpawnFromDefRow) defines FAKE_DECL_GAME_AREA_ID_VOLATILE before its first include. */
+#ifdef FAKE_DECL_GAME_AREA_ID_VOLATILE
 /* D_80143F00 */
-extern u16         g_GameAreaId;
+extern volatile u16 g_GameAreaId;
+#else
+/* D_80143F00 */
+extern u16 g_GameAreaId;
+#endif
 /* The party's field position, 16.16; g_ScrollHeight is the integer half of z. */
 /* D_80143F7C */
-extern Coord3      g_PartyPos;
+extern Coord3 g_PartyPos;
 /* D_80143F7C */
-extern s32         g_PartyX; /* 0x80143F7C */
+extern s32    g_PartyX; /* 0x80143F7C */
 /* D_80143F80 */
-extern s32         g_PartyY; /* 0x80143F80 */
+extern s32    g_PartyY; /* 0x80143F80 */
 /* D_801448FC */
-extern u16         g_SaveAreaId;
+extern u16    g_SaveAreaId;
 /* D_801448FF */
-extern u8          g_SaveEntryFacing;
+extern u8     g_SaveEntryFacing;
 /* D_80144900 */
-extern u32         g_SaveEntryX;
+extern u32    g_SaveEntryX;
 /* D_80144904 */
-extern u32         g_SaveEntryY;
-extern u8          D_80144954;
+extern u32    g_SaveEntryY;
+extern u8     D_80144954;
 /* D_80144F28 */
-extern u8          g_SceneEventFlags[];
+extern u8     g_SceneEventFlags[];
 /* D_80144F59. Bits 3, 4 and 5 (1 << CharacterIndex of Teepo, Rei, Momo): the first reward of that
  * character's special master was given. The master menu sets them, the start menu arms a choice
  * panel for each and the shop enables item classes 11, 13 and 14 from them. */
-extern u8          g_PartyMenuFlags;
+extern u8     g_PartyMenuFlags;
 /* The battle order: one character id per party slot, FORMATION_SLOT_EMPTY for an empty one. */
 /* D_80144F5D */
-extern u8          g_PartyBattleOrder[PARTY_SLOT_COUNT];
+extern u8     g_PartyBattleOrder[PARTY_SLOT_COUNT];
 /* One bit per ability id: set once a party member has learned the ability, from a master or by watching an enemy. */
-extern u32         g_LearnedAbilities[BIT_ARRAY_WORDS(BYTE_VALUE_COUNT)];
+extern u32    g_LearnedAbilities[BIT_ARRAY_WORDS(BYTE_VALUE_COUNT)];
 /* One bit per enemy type byte: set once Identify has examined that type. */
-extern u32         g_IdentifiedEnemies[BIT_ARRAY_WORDS(BYTE_VALUE_COUNT)];
+extern u32    g_IdentifiedEnemies[BIT_ARRAY_WORDS(BYTE_VALUE_COUNT)];
 /* g_SaveData.return_point.x and .y as scalars. */
-extern u8          D_8014546C[ABILITY_STOCK_SLOT_COUNT];
-extern u8          D_801454F4[][3];
+extern u8     D_8014546C[ABILITY_STOCK_SLOT_COUNT];
+extern u8     D_801454F4[][3];
 /* A unit that must re-read the cell after every store (etc/game/00) defines FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE before its first include. */
 #ifdef FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
 /* D_80145988 */
@@ -143,45 +150,45 @@ extern volatile s32 g_AreaScrollTargetY;
 #else
 extern s32 g_AreaScrollTargetY; /* 0x8014930C */
 #endif
-extern Coord       g_AreaScrollTargetCoordY;
+extern Coord              g_AreaScrollTargetCoordY;
 /* D_80149310 */
-extern s32         g_AreaCameraX;
+extern s32                g_AreaCameraX;
 /* D_80149318 */
-extern s32         g_AreaCameraHeight;
+extern s32                g_AreaCameraHeight;
 /* D_8014931C */
-extern AreaMap     g_AreaMap;
+extern AreaMap            g_AreaMap;
 /* D_80149320 */
-extern s16         g_AreaTileOriginX;
+extern s16                g_AreaTileOriginX;
 /* D_80149322 */
-extern s16         g_AreaTileOriginY;
+extern s16                g_AreaTileOriginY;
 /* D_80149328 */
-extern s16         g_AreaCameraOffsetX;
+extern s16                g_AreaCameraOffsetX;
 /* D_8014932A */
-extern s16         g_AreaCameraOffsetY;
+extern s16                g_AreaCameraOffsetY;
 /* D_8014932C */
-extern s16         g_AreaCameraOffsetZ;
+extern s16                g_AreaCameraOffsetZ;
 /* D_8014932E */
-extern s16         g_AreaCameraSpeed;
+extern s16                g_AreaCameraSpeed;
 /* D_80149330 */
-extern s16         g_AreaCameraHeightDelta;
+extern s16                g_AreaCameraHeightDelta;
 /* D_80149332 */
-extern u8          g_AreaCameraMoving;
+extern u8                 g_AreaCameraMoving;
 /* D_80149333 */
-extern u8          g_AreaCameraRefreshCount;
-extern u8          D_8014933A;
+extern u8                 g_AreaCameraRefreshCount;
+extern u8                 D_8014933A;
 /* D_8014933B */
-extern u8          g_AreaSceneMode;
+extern u8                 g_AreaSceneMode;
 /* D_80149340 */
-extern u8          g_AreaHeightOffsetEnabled;
-extern void* const g_AreaLoads[200]; /* 0x8017F974 */
-extern u8          D_8014933C;
+extern u8                 g_AreaHeightOffsetEnabled;
+extern void* const        g_AreaLoads[200]; /* 0x8017F974 */
+extern u8                 D_8014933C;
 /* D_80181B10 */
-extern const u8    D_80149C78[0x18]; /* clut row per icon cell */
-extern u8          g_CharSlot[12];
+extern const u8           D_80149C78[0x18]; /* clut row per icon cell */
+extern FAKE_CONST_OMIT u8 g_CharSlot[12];
 /* D_80181B88 */
-extern const u8    g_AreaClimbRiseSteps[12];
+extern const u8           g_AreaClimbRiseSteps[12];
 /* D_80181BD4 */
-extern const u8    g_RouteSpeedScale[]; /* 0x80181BD4 */
+extern const u8           g_RouteSpeedScale[]; /* 0x80181BD4 */
 
 /* D_80143F22 */
 extern s16      g_EncounterSteps;

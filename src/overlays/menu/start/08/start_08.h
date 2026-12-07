@@ -12,8 +12,10 @@ typedef s32 (*MenuAbilityHandler)(u8 caster_index, u8 target_index, u8 use_battl
 typedef s32 (*MenuItemHandler)(u8 save_slot, u8 record_value);
 
 /* The start-menu units read the party cursor at both widths, so each function declares the one it needs. */
-#define EXTERN_PARTY_CURSOR_S8        extern s8 D_80148656
-#define EXTERN_PARTY_CURSOR_U8        extern u8 D_80148656
+FAKE_EXTERN_VIEW_DECL(u8, D_80148656, PartyCursor);
+#define EXTERN_PARTY_CURSOR_S8        FAKE_EXTERN_VIEW(s8, D_80148656, PartyCursor)
+#define EXTERN_PARTY_CURSOR_U8        FAKE_EXTERN_VIEW(u8, D_80148656, PartyCursor)
+#define D_80148656                    FAKE_VIEW_REF(D_80148656, PartyCursor)
 
 /* The save-image buffer the card writer clears and then checksums. */
 #define SAVE_IMAGE_ADDR               0x800C1A00u
@@ -211,7 +213,6 @@ extern s8              D_8014854C;
 /* D_80148570: the battle choice panel record, also the skill-order work area. */
 extern u8              g_BattleChoicePanel[];
 extern s16             D_80148576;
-extern u8              D_80148594;
 extern s16             D_80148598;
 extern s16             D_8014859A;
 extern u16             D_801485BC;

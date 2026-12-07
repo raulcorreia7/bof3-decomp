@@ -9,12 +9,6 @@ reason = "a call passes fewer arguments than the body reads; a prototype is a co
 
 [[kept]]
 file = "src/overlays/area/area135/14/area135_14.h"
-name = "UI_WindowDrawBoxOutline"
-kind = "empty-parens"
-reason = "a prototype moves bytes: area135/14 then links Area_BlackShipCameraLowerStep at another address (image check fails at link)"
-
-[[kept]]
-file = "src/overlays/area/area135/14/area135_14.h"
 name = "UI_WindowDrawPanelBox"
 kind = "empty-parens"
 reason = "a prototype moves bytes: area135/14 then links Area_BlackShipCameraLowerStep at another address (image check fails at link)"

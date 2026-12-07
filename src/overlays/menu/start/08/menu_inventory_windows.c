@@ -5,11 +5,10 @@
 /* func_801DFBF4 */
 #include "overlays/menu/shared/Menu_DrawInventoryWindow.inc.c"
 
-extern u8 D_80148656; /* local: u8 read; a sibling copy is s8 */
-
 /* Draws the ten-row ability list panel. */
 /* func_801E0354 */
 MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
+    EXTERN_PARTY_CURSOR_U8;
     u8* text;
     u8* entry;
     s32 disabled;
