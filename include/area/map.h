@@ -3,6 +3,7 @@
 
 #include "common/callback.h"
 #include "common/geometry.h"
+#include "gfx/prim.h"
 #include "types.h"
 
 typedef enum AreaId {
@@ -222,12 +223,14 @@ typedef enum AreaLoadFlags {
     AREA_LOAD_FLAG_SHOP            = 1 << 6, /* a travelling shop opens with the area */
 } AreaLoadFlags;
 
-/* An actor definition row: the setup bytes the scratchpad reads, then the actor's script. */
+/* A 3D area model definition: quad count, sort bias, range and draw flags, then its textured quads. */
 typedef struct AreaDefRow {
-    u8  setup[4];
-    u8* script;
+    u8          setup[4]; /* 0x00 */
+    PanelPiece* quads;    /* 0x04 */
 } AreaDefRow;
 
+ASSERT_OFFSET(AreaDefRow, setup, 0x00);
+ASSERT_OFFSET(AreaDefRow, quads, 0x04);
 ASSERT_SIZE(AreaDefRow, 8);
 
 /* The area program record g_AreaLoads[area] points to, in the tail of the area's EMI image; every
