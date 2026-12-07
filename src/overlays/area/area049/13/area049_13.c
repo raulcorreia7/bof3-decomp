@@ -337,7 +337,7 @@ MATCH static void Area_DimPalette(s32 scale) {
     s32  i;
 
     i    = 0;
-    dest = MEM_PTR(u16, AREA_PALETTE_WORK + 0x740u);
+    dest = &g_AreaPaletteCopy[3][160];
     do {
         color = dest[-0x2000];
         red   = ((s32)(PSX_COLOR_R(color)) * scale) / 0x80;

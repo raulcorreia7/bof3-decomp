@@ -568,7 +568,7 @@ MATCH void func_801F8A04(void) {
             }
             for (row = 0; row < 32; row++) {
                 column = 0;
-                line   = MEM_PTR(u16, AREA_PALETTE_WORK) + row * 256;
+                line   = g_AreaPaletteCopy[0] + row * 256;
                 for (; column < 256; column++) {
                     value        = line[column];
                     alpha        = value & 0x8000;

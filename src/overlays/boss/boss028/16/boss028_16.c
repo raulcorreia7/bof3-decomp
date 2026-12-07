@@ -16,7 +16,7 @@ static void Boss_EndBattle(void);
 #include "overlays/boss/shared/Boss_RunStep.inc.c"
 
 MATCH static void func_800C18E4(void) {
-    SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[2];
+    SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].script_args[2];
     Battle_RequestEnemyScript(2);
     SELF(PartyMember)->header.step++;
 }

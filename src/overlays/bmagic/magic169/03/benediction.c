@@ -32,8 +32,8 @@ MATCH static void BMagic_BenedictionStart(void) {
     func_800AFD9C();
     SELF(PartyMember)->pos.z.fixed += TO_COORD(192);
     BMAGIC_BRIGHTEN_PALETTE_ROW(dest, src, i);
-    MEM(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW)) = MEM(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW));
-    g_GfxPalettePending                                          = 1;
+    g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][0];
+    g_GfxPalettePending                             = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
     SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->param.timer = 0;

@@ -111,8 +111,6 @@ HAND_SPLIT_SOURCES = {
     ("exe/slus_004_22", "engine/cd/lz77/lz77_decode_step.c"): "LZ77_DecodeStep.s",
     ("exe/slus_004_22", "engine/slus/LZ77_CopyBytes.c"): "func_801642F4.s",
 }
-SDK_TAIL_IMAGE = "exe/slus_004_22"
-SDK_TAIL_NAME = "func_801787FC"
 
 MAP_TEXT = re.compile(
     r"^ \.text[ \t]+(0x[0-9a-f]+)[ \t]+(0x[0-9a-f]+)[ \t]+(\S+)[ \t]*\n"
@@ -647,7 +645,6 @@ def _game_units(
             target,
             {source.stem for source in sources} | _claimed_functions(sources),
             library_ids,
-            library,
         )
     )
     return units, skipped
@@ -661,60 +658,11 @@ def _linked_objects(project: Project, target_id: str) -> set[str] | None:
     return set(path.read_text(encoding="utf-8", errors="replace").split())
 
 
-def _entry_bytes(path: Path, name: str, offset: int, size: int) -> bytes | None:
-    data = path.read_bytes()
-    positions = [
-        section[4] + value + offset
-        for label, value, _, info, _, section in _elf_symbols(data, path)
-        if label == name.encode()
-        and info & 0xF == 2
-        and section[2] & 4
-        and value + offset + size <= section[5]
-    ]
-    if len(positions) != 1:
-        return None
-    start = positions[0]
-    return data[start : start + size]
-
-
-def _sdk_interior_alias(
-    project: Project, image: str, name: str, binary: Path, library: list[dict[str, Any]]
-) -> bool:
-    """Check the known split return label without adding a second SDK function."""
-    if (image, name) != (SDK_TAIL_IMAGE, SDK_TAIL_NAME):
-        return False
-    start, address, size = 0x80178778, 0x801787FC, 8
-    offset = address - start
-    sdk_path = "toolchains/psyq/3.7/libgte/msc02.o"
-    rows = [row for row in library if row["id"] == f"{image}@0x{start:08X}"]
-    if len(rows) != 1:
-        return False
-    row = rows[0]
-    member = project.root / sdk_path
-    if (
-        row.get("symbol") != "InvSquareRoot"
-        or row.get("object") != sdk_path
-        or int(str(row["size"]), 0) != offset + size
-        or not member.is_file()
-    ):
-        return False
-    owner = "src+engine+slus+func_80178764.c.o"
-    split = f"asm+{image.replace('/', '+')}+{name}.s.o"
-    return (
-        _linked_offset(project, image, owner, "InvSquareRoot", start, offset) == 0x14
-        and _linked_offset(project, image, split, name, address, size) == 0
-        and _unique_function(_function_spans(binary), name, size) == 0
-        and (tail := _entry_bytes(member, "InvSquareRoot", offset, size)) is not None
-        and tail == _entry_bytes(binary, name, 0, size)
-    )
-
-
 def _unlifted_units(
     project: Project,
     target: dict[str, Any],
     c_stems: set[str],
     library_ids: set[str],
-    library: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Return reviewed code with no C source: target-only and never complete."""
     target_id = str(target["id"])
@@ -734,10 +682,6 @@ def _unlifted_units(
             continue
         output = project.build_dir / "objdiff/target" / target_id / f"{source.stem}.o"
         project.assemble([source], output)
-        if library and _sdk_interior_alias(
-            project, target_id, source.stem, output, library
-        ):
-            continue
         units.append(
             _unit(
                 project,
