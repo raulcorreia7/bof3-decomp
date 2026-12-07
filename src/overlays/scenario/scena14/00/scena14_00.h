@@ -40,8 +40,6 @@ void Scene_CaerXhanLiftRun(void);
 void Scene_ModeIdle(void);
 void Scene_ModeIdle_801FB374(void);
 void Scene_OasisRun(void);
-void func_801F7BA0(void);
-void func_801F7FB8(void);
 void func_801F9320(void);
 void func_801F9834(void);
 void func_801FA9C8(void);
