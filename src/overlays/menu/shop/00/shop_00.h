@@ -10,9 +10,6 @@
 #include <string.h>
 #include <stdio.h>
 
-/* FAKE: the callers read the cost as s32, the width the real prototype (u8) lacks. */
-#define Char_AbilityGetCost           ((s32 (*)(u8, u8, u8))Char_AbilityGetCost)
-
 /* Antique IDs: GAME.EMI item table, @source: wiki:data/records#gameemi-fixed-tables. */
 #define SHOP_ANTIQUE_FIRST            ITEM_CLAY_VASE
 #define SHOP_ANTIQUE_COUNT            (ITEM_DRAGON_TEAR - ITEM_CLAY_VASE + 1U)
@@ -69,9 +66,6 @@ ASSERT_OFFSET(MenuListPanel, unk_0C, 0x0C);
 ASSERT_OFFSET(MenuListPanel, selected, 0x0D);
 ASSERT_OFFSET(MenuListPanel, unk_10, 0x10);
 ASSERT_OFFSET(MenuListPanel, names, 0x20);
-
-/* SAVE_AccessFile read for its s8 result. */
-typedef s8 (*SaveAccessCallback)(s32, s32, s32, s32, s32);
 
 /* The scratchpad work row behind g_Self while Shop_CampRestRestoreArea fills it from the selection table (three words per row). */
 typedef struct ShopSelection {
@@ -788,7 +782,7 @@ void Shop_SkillInkCountPanelSlideOut(void);
 /* func_801E4580 */
 void Shop_SkillInkCountPanelSlideLeft(void);
 /* Returns the save probe's signed byte result; its caller tests it against -1. */
-s8   SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset);
+s8   SAVE_AccessFile(s32 port, char* name, s32 mode, s32 size, s32 offset);
 u32  func_801EF200(void);
 s32  func_801EF27C(s32, s32, u8*);
 

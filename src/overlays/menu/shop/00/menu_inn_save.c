@@ -618,12 +618,12 @@ MATCH void Menu_SaveOverwriteSlot(void) {
     SAVE_AccessFile(0, 0, 0, 0, 0);
     if (g_SaveCardStatus == CARD_EVENT_OK) {
         TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
-        if (((SaveAccessCallback)SAVE_AccessFile)(1, g_UITextFormatBuffer, 1, 1, 0) != -1) {
+        if (SAVE_AccessFile(1, g_UITextFormatBuffer, 1, 1, 0) != -1) {
             TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
             D_801E6108 = D_80145AE5 + 0xD1;
             SAVE_BuildSlotImage();
             TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
-            if (((SaveAccessCallback)SAVE_AccessFile)(1, g_UITextFormatBuffer, 2, SAVE_FILE_SIZE, 0) != -1) {
+            if (SAVE_AccessFile(1, g_UITextFormatBuffer, 2, SAVE_FILE_SIZE, 0) != -1) {
                 Menu_SaveCopySlotRow(g_SaveSlotFirst, name - 0x7A);
                 g_SaveCardStatus = SAVE_WRITE_STATUS_SAVED;
                 g_MenuStep.state = 0xC;
@@ -794,14 +794,14 @@ MATCH void Menu_SaveCreateSlot(void) {
         strcpy(save_name, (char*)g_UITextFormatBuffer);
         TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
         strcpy(date_label, (char*)g_UITextFormatBuffer);
-        if (((SaveAccessCallback)SAVE_AccessFile)(1, date_label, 0x200, 0, 0) != -1) {
+        if (SAVE_AccessFile(1, date_label, 0x200, 0, 0) != -1) {
             D_801E6108 = g_SaveSlotFirst + 1;
             SAVE_BuildSlotImage();
             if (D_801E60FC != 0) {
                 D_801E60FC -= 1;
                 D_801E610C += 1;
             }
-            if (((SaveAccessCallback)SAVE_AccessFile)(1, date_label, 2, SAVE_FILE_SIZE, 0) != -1) {
+            if (SAVE_AccessFile(1, date_label, 2, SAVE_FILE_SIZE, 0) != -1) {
                 g_SaveCardStatus = SAVE_WRITE_STATUS_CREATED;
                 g_MenuStep.state = 0xC;
                 D_80148654       = 0x3C;

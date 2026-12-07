@@ -116,25 +116,12 @@ src/overlays/boss/boss028/16/boss028_16.c	func_800C1D90	cast-function-type	Area_
 src/overlays/boss/boss028/16/boss028_16.c	func_800C1E80	cast-function-type	Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)
 src/overlays/boss/boss028/16/boss028_16.c	func_800C1F2C	cast-function-type	Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)
 src/overlays/boss/boss054/16/boss054_16.c	func_800C1FA8	cast-function-type	Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x48: sll v0,v0,0x10 for addiu v0,v0,384)
-src/overlays/commu/commu00/00/fairy_village.c	Fairy_QueueCopyJobs	return-type	pending commu: no value is returned although the declaration says one
-src/overlays/commu/commu00/00/fairy_village.c	Fairy_ResolveExploreTrips	return-type	pending commu: no value is returned although the declaration says one
-src/overlays/menu/bate/00/bate_00.h	Menu_DrawAbilityList	cast-function-type	pending menu: caller reads the result as s32, the definition returns u8
-src/overlays/menu/shisu/00/shisu_00.h	func_801D835C	cast-function-type	pending menu: caller reads the result as s32, the definition returns u8
-src/overlays/menu/shisu/00/shisu_screen.c	func_801D2308	cast-function-type	pending menu: caller reads the result as s32, the definition returns s16
-src/overlays/menu/shop/00/menu_inn_save.c	Menu_SaveCreateSlot	cast-function-type	pending menu: caller passes the full register where the definition narrows a parameter
-src/overlays/menu/shop/00/menu_inn_save.c	Menu_SaveOverwriteSlot	cast-function-type	pending menu: caller passes the full register where the definition narrows a parameter
-src/overlays/menu/shop/00/menu_party_swap.c	Menu_PartySwapOpenInit	cast-function-type	pending menu: caller reads the result as s32, the definition returns u8
-src/overlays/menu/shop/00/shop.c	Shop_PickPricePercent	cast-function-type	pending menu: caller reads the result as u8, the definition returns bool
-src/overlays/menu/shop/00/shop_00.h	Menu_DrawAbilityList	cast-function-type	pending menu: caller reads the result as s32, the definition returns u8
-src/overlays/menu/sisyou/00/sisyou_00.h	Master_PartyListSlideIn	cast-function-type	pending menu: caller passes the full register where the definition narrows a parameter
-src/overlays/menu/sisyou/00/sisyou_00.h	func_801D0DD4	cast-function-type	pending menu: caller passes the full register where the definition narrows a parameter
-src/overlays/menu/sisyou/00/sisyou_00.h	func_801D10AC	cast-function-type	pending menu: caller passes the full register where the definition narrows a parameter
-src/overlays/menu/sisyou/00/sisyou_00.h	func_801D12FC	cast-function-type	pending menu: caller passes the full register where the definition narrows a parameter
-src/overlays/menu/start/08/menu_camp.c	Menu_CampChoiceSetupSlide	cast-function-type	pending menu: caller passes the full register where the definition narrows a parameter
-src/overlays/menu/start/08/menu_camp.c	Menu_CampChoiceSlideIn	cast-function-type	pending menu: caller passes the full register where the definition narrows a parameter
-src/overlays/menu/start/08/new_game_characters.c	-	cast-function-type	pending menu: retail call passes 3 arguments to a function that takes 0, the rest left in registers
-src/overlays/menu/start/08/start_08.h	Menu_Ability_Use	cast-function-type	pending menu: caller reads the result as s32, the definition returns u8
-src/overlays/menu/start/08/start_08.h	Menu_DrawAbilitiesPanel	cast-function-type	pending menu: caller reads the result as s32, the definition returns u8
+src/overlays/menu/shisu/00/shisu_screen.c	func_801D2308	cast-function-type	MATH_TriangleWinding returns s16 and the caller tests the whole register (> 0); a plain call adds the sign extension (sll v0,v0,0x10 where retail has blez v0)
+src/overlays/menu/shop/00/menu_party_swap.c	Menu_PartySwapOpenInit	cast-function-type	the caller copies the whole result of Party_CountOrder (u8); a plain call adds andi t1,v0,0xff where retail has move t1,v0
+src/overlays/menu/shop/00/shop.c	Shop_PickPricePercent	cast-function-type	Item_VitalHas returns bool and the caller tests the whole register; a plain call adds andi v0,v0,0xff before the beqz
+src/overlays/menu/start/08/menu_camp.c	Menu_CampChoiceSetupSlide	cast-function-type	func_801E7720 takes s8 tile_type but the caller holds a u8; a plain call loads it with lb where retail has lbu a1,0(s0)
+src/overlays/menu/start/08/menu_camp.c	Menu_CampChoiceSlideIn	cast-function-type	func_801E7720 takes s8 tile_type but the caller holds a u8; a plain call loads it with lb where retail has lbu a1,0(s0)
+src/overlays/menu/start/08/new_game_characters.c	-	cast-function-type	the ability-handler table holds members that take s32 parameters and members that take u8; the table type has u8 and the members cannot change without moving their bytes
 src/overlays/plchar/plp034/00/plchar_linked_actor.c	func_801CFC7C	cast-function-type	SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)
 src/overlays/plchar/plp034/00/plchar_run_personal_action.c	func_801CF3C0	cast-function-type	SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)
 src/overlays/plchar/plp349/00/plchar_linked_actor.c	func_801CEF54	cast-function-type	SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)

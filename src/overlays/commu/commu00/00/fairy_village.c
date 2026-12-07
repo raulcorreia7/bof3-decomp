@@ -7,8 +7,8 @@ static void Fairy_AddRooms(void);
 static void Fairy_UpdateFoodStock(s32 battle_count);
 static void Fairy_RaiseType4SubtypeLevel(void);
 static void Fairy_RunVillageUpkeep(u32 row_index);
-static s32  Fairy_ResolveExploreTrips(void);
-static s32  Fairy_QueueCopyJobs(void);
+static void Fairy_ResolveExploreTrips(void);
+static void Fairy_QueueCopyJobs(void);
 static s32  Fairy_ProgressType11Rooms(void);
 static void Fairy_LoseRandomFairy(void);
 
@@ -385,7 +385,7 @@ typedef struct FairyTripRolls {
 
 /* Queues finished exploration trips and removes fairies lost on a trip. */
 /* func_801EF784 */
-MATCH static s32 Fairy_ResolveExploreTrips(void) {
+MATCH static void Fairy_ResolveExploreTrips(void) {
     FairyTripRolls threshold;
     s32            entry;
     s32            room;
@@ -444,7 +444,7 @@ MATCH static s32 Fairy_ResolveExploreTrips(void) {
 
 /* Queues every copy job the village can afford; unk_03's high nibble is the state: 1 waiting, 2/3/4 result. */
 /* func_801EFA50 */
-MATCH static s32 Fairy_QueueCopyJobs(void) {
+MATCH static void Fairy_QueueCopyJobs(void) {
     s32 room;
     s32 room_offset;
     s32 job;
