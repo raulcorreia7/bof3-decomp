@@ -505,7 +505,7 @@ MATCH void Battle_StepGaugeScale(u8* scale, s16* max_value, s16* last_max, s16* 
     *value = *target;
 }
 
-MATCH void func_801EA530(u8* active_flag, void* arg1, void* arg2, void* arg3, s16* share, u8* budget, s16* counter, u8* clear_flag) {
+MATCH void func_801EA530(u8* active_flag, void* unused_a, void* unused_b, void* unused_c, s16* share, u8* budget, s16* counter, u8* clear_flag) {
     s16 counter_value;
     u8  budget_value;
 

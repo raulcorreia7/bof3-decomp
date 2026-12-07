@@ -25,8 +25,8 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from check_c32 import FLAGS, units
 from bof3.core.paths import ROOT
+from check_c32 import FLAGS, units
 
 KEPT = "config/signature-kept.tsv"
 WARNINGS = [
@@ -111,9 +111,7 @@ def kept_rows(text: str) -> tuple[dict[Site, str], list[str]]:
     return kept, bad
 
 
-def judge(
-    found: dict[Site, list[str]], kept_text: str
-) -> tuple[list[str], list[str]]:
+def judge(found: dict[Site, list[str]], kept_text: str) -> tuple[list[str], list[str]]:
     """Return the hits and the notes: each site needs a kept row that says why."""
     kept, hits = kept_rows(kept_text)
     notes = []
@@ -180,7 +178,9 @@ def main() -> int:
             print(f"{fam}\t{cls}\t{n}")
         return 0
     path = ROOT / KEPT
-    hits, notes = judge(found, path.read_text(encoding="utf-8") if path.is_file() else "")
+    hits, notes = judge(
+        found, path.read_text(encoding="utf-8") if path.is_file() else ""
+    )
     for note in notes:
         print(f"check-hazards: {note}")
     for hit in hits:
