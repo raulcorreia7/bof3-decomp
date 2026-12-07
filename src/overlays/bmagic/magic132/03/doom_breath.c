@@ -298,4 +298,6 @@ MATCH static void BMagic_DoomBreathOrbDrawGlow(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
 }
 
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_DoomBreathOrbUpdate};
+
 static Callback s_BMagicDoomBreathOrbStepHandlers[5] = {BMagic_DoomBreathOrbLaunch, func_801EF324, BMagic_DoomBreathOrbGrow, BMagic_DoomBreathOrbShrink, BMagic_DoomBreathOrbEnd};

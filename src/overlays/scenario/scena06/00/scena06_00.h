@@ -40,11 +40,6 @@ void Scene_MaekyssGorgePart3Run(void);
 void Scene_ModeIdle(void);
 void Scene_RhapalaCheckpointPart1Run(void);
 void Scene_RhapalaCheckpointPart2Run(void);
-void Scene_RhapalaDockPart1Run(void);
-void Scene_RhapalaDockPart2Run(void);
-void Scene_RhapalaDockPart3Run(void);
-void Scene_RhapalaDockPart4Run(void);
-void Scene_RhapalaDockPart5Run(void);
 void Scene_WyndiaCastleRun(void);
 
 #endif

@@ -9,7 +9,7 @@ MATCH static void func_801F70BC(void) {
     g_AreaCameraRefreshCount = 2;
 }
 
-MATCH s32 func_801F7104(void) {
+MATCH static s32 func_801F7104(void) {
     s32 mode;
 
     D_801481F8.x             = 0;
@@ -24,7 +24,7 @@ MATCH s32 func_801F7104(void) {
     return mode;
 }
 
-MATCH void func_801F7178(void) {
+MATCH static void func_801F7178(void) {
     u16 angle;
     s16 scroll;
 

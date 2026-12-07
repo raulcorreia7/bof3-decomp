@@ -7,19 +7,19 @@ MATCH void Battle_UpdateItemCommand(void) {
 }
 
 /* func_80098388 */
-MATCH void Battle_UpdateItemCommandMode(void) {
+MATCH static void Battle_UpdateItemCommandMode(void) {
     g_BattleItemCommandStepHandlers[g_Battle.ui_mode + 10]();
 }
 
 /* func_800983C4 */
-MATCH void Battle_AddMessageAndStep_800983C4(void) {
+MATCH static void Battle_AddMessageAndStep_800983C4(void) {
     u8* temp;
 
     BATTLE_ADD_MESSAGE_AND_STEP();
 }
 
 /* func_80098408 */
-MATCH void Battle_StartItemCommand(void) {
+MATCH static void Battle_StartItemCommand(void) {
     BattleTurn* actor_turn;
     u8*         battle_selection_state;
     u8          selection_root_state;
@@ -41,7 +41,7 @@ MATCH void Battle_StartItemCommand(void) {
  */
 /* D_8014857A stays an address symbol at the cursor steps: a g_UIPanelTasks[16] view changes the code. */
 /* func_80098450 */
-MATCH void Battle_SelectItem(void) {
+MATCH static void Battle_SelectItem(void) {
     MenuChoicePanel* panel;
     s32              trigger;
     u8               old_cursor;
@@ -168,7 +168,7 @@ MATCH void Battle_ResetItemSelection(void) {
 }
 
 /* func_800989FC */
-MATCH void Battle_RouteItemTarget(void) {
+MATCH static void Battle_RouteItemTarget(void) {
     u32 flags;
 
     flags = Item_GetFlags(g_UIPanelTasks[16].v.items.group, g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]);
@@ -196,12 +196,12 @@ MATCH void Battle_RouteItemTarget(void) {
 }
 
 /* func_80098B08 */
-MATCH void Battle_UpdateItemTargetMode(void) {
+MATCH static void Battle_UpdateItemTargetMode(void) {
     g_BattleItemTargetModeHandlers[g_Battle.ui_mode]();
 }
 
 /* func_80098B44 */
-MATCH void Battle_StartItemTarget(void) {
+MATCH static void Battle_StartItemTarget(void) {
     u32 flags;
 
     flags = Item_GetFlags(g_UIPanelTasks[16].v.items.group, g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]);
@@ -220,7 +220,7 @@ MATCH void Battle_StartItemTarget(void) {
 }
 
 /* func_80098C18 */
-MATCH void Battle_SelectItemEnemyTarget(void) {
+MATCH static void Battle_SelectItemEnemyTarget(void) {
     u16 held;
     s32 trigger;
 
@@ -262,7 +262,7 @@ MATCH void Battle_SelectItemEnemyTarget(void) {
  * secondary-panel entry consumes the 0x5000 triggers, and the D-pad scrolls the active slot with the move cue.
  */
 /* func_80098DC4 */
-MATCH void Battle_SelectItemPartyTarget(void) {
+MATCH static void Battle_SelectItemPartyTarget(void) {
     u16 held;
     s32 trigger;
 
@@ -303,7 +303,7 @@ MATCH void Battle_SelectItemPartyTarget(void) {
 }
 
 /* func_80098FD4 */
-MATCH void Battle_ConfirmItem(void) {
+MATCH static void Battle_ConfirmItem(void) {
     u8* cursor;
     u8* group;
 
@@ -333,7 +333,7 @@ MATCH void Battle_ConfirmItem(void) {
 }
 
 /* func_80099114 */
-MATCH void Battle_CancelItem(void) {
+MATCH static void Battle_CancelItem(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     Battle_ShowMessage((void*)BATTLE_ACTIVE_MESSAGE_SLOT_PTR);
     g_Battle.phase.step      = 4u;
@@ -345,12 +345,12 @@ MATCH void Battle_CancelItem(void) {
 }
 
 /* func_80099178 */
-MATCH void Battle_UpdateItemTargetSideMode(void) {
+MATCH static void Battle_UpdateItemTargetSideMode(void) {
     g_BattleItemTargetSideModeHandlers[g_Battle.ui_mode]();
 }
 
 /* func_800991B4 */
-MATCH void Battle_SetItemTargetSide(void) {
+MATCH static void Battle_SetItemTargetSide(void) {
     if (Item_GetFlags(g_UIPanelTasks[16].v.items.group, g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) & ITEM_SHOW_NAME) {
         g_BattleActorTurn->command.target = BATTLE_TARGET_ENEMY_SIDE;
     } else {
@@ -362,7 +362,7 @@ MATCH void Battle_SetItemTargetSide(void) {
 }
 
 /* func_80099248 */
-MATCH void Battle_ToggleItemTargetSide(void) {
+MATCH static void Battle_ToggleItemTargetSide(void) {
     u16 held;
 
     held = g_PadStates[0].pressed;
@@ -384,7 +384,7 @@ MATCH void Battle_ToggleItemTargetSide(void) {
 }
 
 /* func_80099328 */
-MATCH void Battle_UpdateEquipChoiceMode(void) {
+MATCH static void Battle_UpdateEquipChoiceMode(void) {
     g_BattleEquipChoiceModeHandlers[g_Battle.ui_mode]();
 }
 

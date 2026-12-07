@@ -2,6 +2,10 @@
 #include "battle_03.h"
 
 static void Battle_DispatchMode(void);
+
+static void Battle_DispatchEntrance(void);
+
+static void Battle_DispatchMode(void);
 static void Battle_DispatchEntrance(void);
 static void Battle_Reset(void);
 
@@ -34,7 +38,7 @@ MATCH static void Battle_Update(void) {
 }
 
 /* func_801D112C */
-MATCH void Battle_DispatchMode(void) {
+MATCH static void Battle_DispatchMode(void) {
     BattleModeHandlers handlers;
 
     handlers = g_BattleModeHandlers;
@@ -169,7 +173,7 @@ MATCH static void Battle_Reset(void) {
  * and dispatches the entry the sub-step byte 0x801462E2 selects.
  */
 /* func_801D17C4 */
-MATCH void Battle_DispatchEntrance(void) {
+MATCH static void Battle_DispatchEntrance(void) {
     BattleEntranceStepHandlers handlers;
 
     handlers = g_BattleEntrances;

@@ -608,28 +608,7 @@ void SAVE_DrawSlot(u8 index, s32 left, s32 top, SaveSlotRow* slot);
 void SAVE_DrawPortTabs(s16 x, s16 y, u32 tab_flags, u8 port, u8 variant);
 /* func_801DE188 */
 void Menu_UpdatePartySwap(void);
-/* func_801DE1C4 */
-void Menu_UpdatePartySwapOpen(void);
-/* func_801DE200 */
-void Menu_PartySwapOpenInit(void);
 void Menu_StartFadeIn(void);
-/* func_801DE40C */
-void Menu_PartySwapOpenWait(void);
-/* func_801DE45C */
-void Menu_PartySwapSlideIn(void);
-/* func_801DE4C8 */
-void Menu_PickPartyMember(void);
-/* func_801DE850 */
-void Menu_UpdatePartySwapReplace(void);
-/* func_801DE88C */
-void Menu_PartySwapReplaceOpen(void);
-/* func_801DE8E8 */
-void Menu_PartySwapReplaceWait(void);
-/* func_801DE944 */
-void Menu_PartySwapReplaceChoose(void);
-/* func_801DEE20 */
-void Menu_PartySwapReplaceEnd(void);
-void func_801DF00C(s32 x, s32 y);
 /* func_801DF978 */
 void Menu_UpdateSkillInk(void);
 /* func_801DF9B4 */

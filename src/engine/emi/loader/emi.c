@@ -1,5 +1,11 @@
 #include "engine/slus/slus.h"
 
+static void EMI_UpdateStream(void);
+
+static void EMI_SectorCopy(void);
+
+static DiscLba EMI_ArchiveGetSector(EMISlotId emi_id);
+
 /* Initializes the EMI/CD bootstrap state before the first active entry is installed. */
 MATCH void EMI_Init(void) {
     s32           i;
@@ -90,7 +96,7 @@ MATCH void EMI_ArchiveLoad(u32 emi_id) {
 }
 
 /* Returns one loader slot's disc start LBA from the file table. */
-MATCH DiscLba EMI_ArchiveGetSector(EMISlotId emi_id) {
+MATCH static DiscLba EMI_ArchiveGetSector(EMISlotId emi_id) {
     return g_EmiSlotLbas[emi_id];
 }
 
@@ -360,7 +366,7 @@ MATCH s32 EMI_NextEntry(u8 slot) {
 }
 
 /* Copies the next EMI transfer chunk from the CD sector buffer, wrapping into the active slot's sector when a partial sector remains. */
-MATCH void EMI_SectorCopy(void) {
+MATCH static void EMI_SectorCopy(void) {
     u32  transfer_words;
     u32  transfer_size;
     u32  transfer_address;
@@ -421,7 +427,7 @@ MATCH void EMI_Update(void) {
 }
 
 /* Once per frame while an archive streams. */
-MATCH void EMI_UpdateStream(void) {
+MATCH static void EMI_UpdateStream(void) {
     EmiRingSteps callbacks;
     volatile u8* head;
     s8*          slot;

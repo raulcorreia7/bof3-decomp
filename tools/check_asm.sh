@@ -1,5 +1,5 @@
 #!/bin/sh
-# Reject an increase in INCLUDE_ASM placeholders since this branch left main, in total or in any one
+# Reject a new `extern` line in a .c file (a declaration lives in a header; a shared `.inc.c` body counts as the header it replaced), and an increase in INCLUDE_ASM placeholders since this branch left main, in total or in any one
 # image. A per-image key is the last two directories of the source folder below src/
 # (<archive>/<slot>); the engine folders (src/engine/*) are one key, engine, and src/logo is logo.
 #
@@ -61,6 +61,15 @@ over=$({
 	}' | sort)
 if [ -n "$over" ]; then
 	printf '%s\n' "$over" >&2
+	status=1
+fi
+# A .c file gains no `extern` line; the files that still hold one are counted at the merge base.
+externs='^[[:space:]]*extern[[:space:]]'
+extern_now=$(git grep -hcE "$externs" -- 'src/*.c' ':!src/*.inc.c' | awk '{n += $1} END {print n + 0}')
+extern_before=$(git grep -hcE "$externs" "$base" -- 'src/*.c' ':!src/*.inc.c' | awk '{n += $1} END {print n + 0}')
+echo "extern lines in .c files: $extern_now now, $extern_before at $(git rev-parse --short "$base")"
+if [ "$extern_now" -gt "$extern_before" ]; then
+	echo "check-asm: $((extern_now - extern_before)) more extern lines than $ref; declare the symbol in a header" >&2
 	status=1
 fi
 exit "$status"

@@ -15,7 +15,7 @@ MATCH void Battle_RunEscapeCommand(void) {
  */
 
 /* func_8009B2B0 */
-MATCH void Battle_TryEscape(void) {
+MATCH static void Battle_TryEscape(void) {
     u8* counter_byte;
     s32 slot;
     u32 player_sum;
@@ -63,7 +63,7 @@ MATCH void Battle_TryEscape(void) {
     }
 }
 
-MATCH void func_8009B44C(void) {
+MATCH static void func_8009B44C(void) {
     D_800B44D4[g_Battle.ui_mode]();
 }
 
@@ -72,7 +72,7 @@ MATCH void func_8009B44C(void) {
  * bytes. */
 /* FAKE: retail takes the s32 view of the return value. */
 /* func_8009B488 */
-MATCH void Battle_StartEscapeScroll(void) {
+MATCH static void Battle_StartEscapeScroll(void) {
     s32          speed_offset;
     u8           value;
     s32          count;
@@ -126,7 +126,7 @@ MATCH void Battle_StartEscapeScroll(void) {
 }
 
 /* func_8009B700 */
-MATCH void Battle_ScrollEscapeOut(void) {
+MATCH static void Battle_ScrollEscapeOut(void) {
     volatile u16* scroll_a;
     volatile u16* scroll_b;
     u8            ui_mode;
@@ -147,7 +147,7 @@ MATCH void Battle_ScrollEscapeOut(void) {
 }
 
 /* func_8009B794 */
-MATCH void Battle_ScrollEscapeBack(void) {
+MATCH static void Battle_ScrollEscapeBack(void) {
     volatile u16* scroll_a;
     volatile u16* scroll_b;
     u8            counter;
@@ -172,7 +172,7 @@ MATCH void Battle_ScrollEscapeBack(void) {
  */
 /* FAKE: retail reads g_Battle.flags as volatile. */
 /* func_8009B828 */
-MATCH void Battle_FailEscape(void) {
+MATCH static void Battle_FailEscape(void) {
     u8 i;
     u8 flags;
 
@@ -200,7 +200,7 @@ MATCH void Battle_FailEscape(void) {
     }
 }
 
-MATCH void func_8009B964(void) {
+MATCH static void func_8009B964(void) {
     g_BattleEscapeScrollModeHandlers[g_Battle.ui_mode]();
 }
 

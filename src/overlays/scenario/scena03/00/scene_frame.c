@@ -3,6 +3,8 @@
 #include "area/map.h"
 #include "common/palette_fades.h"
 
+static void Scene_ArmBuildQuad(Scena03Quad* quad);
+
 static void Scene_ArmDraw(s32* vertices);
 static void Scene_ArmDrawTriangle(s32* vertices, s32 v0, s32 v1, s32 v2);
 static void Scene_RayDrawLine(Scena03Line* line);
@@ -173,7 +175,7 @@ MATCH static void Scene_BurstWait(void) {
 }
 
 /* func_801F7FFC */
-MATCH void Scene_ArmBuildQuad(Scena03Quad* quad) {
+MATCH static void Scene_ArmBuildQuad(Scena03Quad* quad) {
     MATRIX mat;
     VECTOR in;
     VECTOR out;

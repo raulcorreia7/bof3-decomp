@@ -1,5 +1,7 @@
 #include "bate_00.h"
 
+static void func_801D2304(s32 x, s32 y);
+
 static void Menu_BateSetEquipability(void);
 static void Menu_ApplyEquipment(void);
 
@@ -409,7 +411,7 @@ MATCH void Menu_BateStatsEnd(void) {
 }
 
 /* Draws the stats panel: three rows of label, counter and record. */
-MATCH void func_801D2304(s32 x, s32 y) {
+MATCH static void func_801D2304(s32 x, s32 y) {
     u16 left;
     u16 top;
     u8  i;

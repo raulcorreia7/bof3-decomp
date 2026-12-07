@@ -1,6 +1,14 @@
 /* The XA stream. */
 #include "engine/slus/slus.h"
 
+static void SND_XASetSyncResult(s32 intr, u8* result);
+
+static void SND_XAResolveStream(s32 stream_id);
+
+static bool SND_XAIsShellOpen(void);
+
+static void SND_FadeCDVolume(s32 level);
+
 /* Resets the loader request block for the given position. */
 MATCH void SND_XAStartStream(s32 key, s32 unused) {
     s16* req;
@@ -22,7 +30,7 @@ MATCH void SND_XAStartStream(s32 key, s32 unused) {
 }
 
 /* Resolves XA stream stream_id (cue table in bits 12 and up, cue index in the low 12) into its start and end sectors and sets the file and channel of the CdlFILTER the drive filters on. */
-MATCH void SND_XAResolveStream(s32 stream_id) {
+MATCH static void SND_XAResolveStream(s32 stream_id) {
     s32  scale;
     u8*  filter_channel;
     u16* entry;
@@ -76,7 +84,7 @@ MATCH void SND_XAResolveStream(s32 stream_id) {
 }
 
 /* CD sync callback: keeps the drive result bytes and flags the command complete, else failed. */
-MATCH void SND_XASetSyncResult(s32 intr, u8* result) {
+MATCH static void SND_XASetSyncResult(s32 intr, u8* result) {
     s32 i;
 
     if (intr == CdlComplete) {
@@ -261,7 +269,7 @@ MATCH void SND_XAStateWaitSync(void) {
 
 /* true when the drive status of the last command has the shell-open bit. */
 
-MATCH bool SND_XAIsShellOpen(void) {
+MATCH static bool SND_XAIsShellOpen(void) {
     if ((g_SndXACDResult[0] & CdlStatShellOpen) == 0)
         return false;
     return true;
@@ -273,7 +281,7 @@ MATCH u8 SND_XAIsIdle(void) {
 }
 
 /* Latch the CD level and write the CD attenuator. */
-MATCH void SND_SetCDVolume(u8 volume) {
+MATCH static void SND_SetCDVolume(u8 volume) {
     /* FAKE: volatile pointee keeps one materialized level address. */
     volatile u8* level = &g_SndCDVolume;
     u8           current;
@@ -297,7 +305,7 @@ MATCH void SND_SetCDVolume(u8 volume) {
 }
 
 /* The address flows through two pointer locals before the loop pointer; the allocator only keeps retail's second live copy (a2) in that shape. */
-MATCH void SND_FadeCDVolume(s32 level) {
+MATCH static void SND_FadeCDVolume(s32 level) {
     u8  target;
     u8* base;
     u8* alias;

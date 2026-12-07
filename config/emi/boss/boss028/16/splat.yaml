@@ -23,5 +23,4 @@ segments:
       - [0x94C, bin, g_BossEnemyActions]
       - [0x954, bin, g_BossModeHandlers]
       - [0x984, .data, boss028_16]
-      - [0x9A4, bin, g_BossModeEnemy2Handlers]
   - [0x9C8]
