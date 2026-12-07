@@ -50,7 +50,9 @@ def test_scan_counts_each_rule(path: str, text: str, rule: str, count: int) -> N
 
 
 def test_a_listed_count_must_match_exactly() -> None:
-    kept = kept_rows("address\tsrc/a.c\t2\twhy\n")
+    kept = kept_rows(
+        '[[kept]]\nkind = "address"\nfile = "src/a.c"\ncount = 2\nreason = "why"\n'
+    )
     assert judge({("address", "src/a.c"): 2}, kept) == []
     assert "new" in judge({("address", "src/a.c"): 3}, kept)[0]
     assert "stale row" in judge({("address", "src/a.c"): 1}, kept)[0]
@@ -61,5 +63,10 @@ def test_an_unlisted_violation_and_a_row_without_a_reason_fail() -> None:
     assert "new" in judge({("dialect", "src/b.c"): 1}, {})[0]
     assert (
         "no reason"
-        in judge({("dialect", "src/b.c"): 1}, kept_rows("dialect\tsrc/b.c\t1\t\n"))[0]
+        in judge(
+            {("dialect", "src/b.c"): 1},
+            kept_rows(
+                '[[kept]]\nkind = "dialect"\nfile = "src/b.c"\ncount = 1\nreason = ""\n'
+            ),
+        )[0]
     )
