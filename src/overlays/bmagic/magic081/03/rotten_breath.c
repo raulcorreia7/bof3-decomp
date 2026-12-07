@@ -281,9 +281,5 @@ static const StepHandlers3 D_801EEC14                       = {{BMagic_RottenBre
 static const StepHandlers4 s_BMagicRottenBreathMoteStepHandlers = {{BMagic_RottenBreathMoteStart, BMagic_RottenBreathMoteSwirl, BMagic_RottenBreathMoteFly, BMagic_RottenBreathMoteEnd}};
 
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_RottenBreathCloudUpdate, BMagic_RottenBreathAimRun};
-<<<<<<< HEAD
 
 BattleEffect D_801EFA8C[48] = {0};
-||||||| 7aac46f3f2
-=======
->>>>>>> public/main
