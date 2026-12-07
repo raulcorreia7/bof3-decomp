@@ -2,11 +2,11 @@
 #include "area021_13.h"
 
 /* func_801F2C08 */
-MATCH static void Area_DoNothing(void) {
+MATCH void Area_DoNothing(void) {
 }
 
 /* func_801F2C10 */
-MATCH static void Area_AnswerPayZenny(void) {
+MATCH void Area_AnswerPayZenny(void) {
     s8  sel;
     u16 request;
 

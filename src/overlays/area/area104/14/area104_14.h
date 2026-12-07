@@ -1,6 +1,8 @@
 #ifndef OVERLAY_WORLD02_AREA104_14_H
 #define OVERLAY_WORLD02_AREA104_14_H
 
+#include "area/map.h"
+
 /* The world02/area104/14 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
@@ -60,5 +62,10 @@ void Area_DrawRisingGroundQuad(s32 actor);
 void Area_BuildMinimap(void);
 
 extern const BGMTrack g_BGMTracks[BGM_TRACK_COUNT];
+
+void Area_SceneInitActor(void);
+void Area_TidalCavesInit(void);
+void Area_WidenActor(void);
+void func_801F31B0(void);
 
 #endif

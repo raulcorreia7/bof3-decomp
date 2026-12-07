@@ -1,6 +1,8 @@
 #ifndef OVERLAY_WORLD04_AREA166_13_H
 #define OVERLAY_WORLD04_AREA166_13_H
 
+#include "area/map.h"
+
 /* The world04/area166/13 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
@@ -20,4 +22,8 @@ extern u8 D_801F3941[];
 /* The game-overlay state bytes the cancel path resets. */
 
 /* The overlay's frame handler. */
+
+void UI_MessageClearRequest(void);
+void func_801F3674(void);
+
 #endif

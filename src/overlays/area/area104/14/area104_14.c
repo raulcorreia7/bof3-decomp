@@ -50,7 +50,7 @@ MATCH void func_801F2C14(void) {
 }
 
 /* func_801F2E8C */
-MATCH static void Area_TidalCavesInit(void) {
+MATCH void Area_TidalCavesInit(void) {
     g_SceneEventState.mode = 0x28;
     g_GameFlags |= (GAME_FLAG_MENU_LOCK | GAME_FLAG_SCRIPT_ACTIVE);
     if (!Item_VitalHas(VITAL_ITEM_SEA_CHARTS)) {
