@@ -24,7 +24,6 @@ static void          func_801F9688(void);
 static void          func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 layer);
 static void          func_801FA19C(WorldPos* pos, s32* vx);
 static void          Party_RebuildAllStats(void);
-static void func_801F81F4(u16 value);
 
 /* func_801F6F8C */
 MATCH static void Scene_BillboardEmitterInit(void) {

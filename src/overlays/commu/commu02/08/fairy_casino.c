@@ -20,7 +20,6 @@ static void Fairy_DrawStatBar(s16 x, s16 y, s32 width, u8 index);
 static void FairyCasino_DrawCursorTriangle(s32 x, s32 y);
 static void FairyCasino_DrawFramePiece(s32 x, s32 y, s32 index);
 static void Fairy_DrawHeaderMessage(void);
-static void Fairy_DrawCellSprite(s16 x, s16 y, s32 index);
 static void Fairy_DrawCursorTriangle(s32 x, s32 y, s32 bright);
 
 /* Slides the zenny and value windows one step; the count reaching 0 ends the step. */
