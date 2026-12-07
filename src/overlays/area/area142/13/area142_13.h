@@ -18,7 +18,5 @@ extern Callback g_AreaSubStepHandlers[];
 
 void Effect_ClearTimerNextStep(void);
 void func_801F2C90(void);
-void func_801F3458(void);
-void func_801F34D0(void);
 
 #endif
