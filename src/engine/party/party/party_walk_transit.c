@@ -59,9 +59,9 @@ MATCH void Party_WalkEnterBegin(void) {
         SELF(Actor)->tint.steps.delta.b = -0x80;
         SELF(Actor)->tint.bytes.flags   = 1;
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-        SELF(Actor)->vars[0] = 3;
+        SELF(Actor)->vars[0] = PARTY_WALK_TRANSIT_STEP_ENTER_FADE_WAIT;
     } else {
-        SELF(Actor)->vars[0] = 4;
+        SELF(Actor)->vars[0] = PARTY_WALK_TRANSIT_STEP_ENTER;
     }
 }
 
@@ -93,7 +93,7 @@ MATCH void Party_WalkEnter(void) {
             record[0x12B]                         = 0;
             SELF(Actor)->header.mode              = 1;
             ACTOR_CLEAR_STEP();
-            SELF(Actor)->vars[0] = 0;
+            SELF(Actor)->vars[0] = PARTY_WALK_TRANSIT_STEP_EXIT_BEGIN;
             SELF(Actor)->timer   = 0;
             SELF(Actor)->counter = 0;
             Script_Request(SELF(Actor)->direction);

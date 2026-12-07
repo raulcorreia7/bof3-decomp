@@ -45,6 +45,8 @@ MATCH static void BMagic_GloomInit(void) {
 /* func_801EEDE4 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_GloomDrawFlare(void);
+
 /* func_801EEE28 */
 MATCH static void BMagic_GloomFlareUpdate(void) {
     SYS_DISPATCH_BYTE(s_BMagicGloomFlareStepHandlers, SELF(PartyMember)->header.step);
