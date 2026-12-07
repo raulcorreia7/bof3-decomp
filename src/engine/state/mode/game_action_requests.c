@@ -124,8 +124,7 @@ MATCH bool Game_RequestInteract(void) {
         return 1;
     }
     SELF(Actor)->direction = saved;
-    if (!((Area_TestCellCodeAhead(0x50) & BYTE_MASK) || (Area_TestCellCodeAhead(0x53) & BYTE_MASK) || (Area_TestCellCodeAhead(0x55) & BYTE_MASK) ||
-          (Area_TestCellCodeAhead(0x52) & BYTE_MASK))) {
+    if (!((Area_TestCellCodeAhead(0x50) & BYTE_MASK) || (Area_TestCellCodeAhead(0x53) & BYTE_MASK) || (Area_TestCellCodeAhead(0x55) & BYTE_MASK) || (Area_TestCellCodeAhead(0x52) & BYTE_MASK))) {
         return 0;
     }
     sel  = FIELD(u8, Actor_FindExamineRecord(), 0x2u) & 0xF;
