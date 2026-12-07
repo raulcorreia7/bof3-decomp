@@ -388,11 +388,11 @@ run_target('pre-push', command: [tools / 'pre_push.sh'])
 
 # pytest is in the dev group: tools/setup.sh --dev installs it.
 if fs.exists(root / '.venv/bin/pytest')
-  # The suite compiles the hand-asm C models natively, which can pass Meson's 30 s default
-  # on a slow CI runner.
+  # The suite takes 4 s alone, but pre_push.sh runs it beside check-headers, check-plain, c32 and
+  # hazards, which saturate the four hosted cores; there it ran past 120 s three times.
   pytest = find_program(root / '.venv/bin/pytest')
-  test('tools', pytest, args: ['-q', '-m', 'not slow'], workdir: root, timeout: 120, suite: 'tools')
-  test('tools-slow', pytest, args: ['-q', '-m', 'slow'], workdir: root, timeout: 120, suite: 'tools')
+  test('tools', pytest, args: ['-q', '-m', 'not slow'], workdir: root, timeout: 600, suite: 'tools')
+  test('tools-slow', pytest, args: ['-q', '-m', 'slow'], workdir: root, timeout: 600, suite: 'tools')
 else
   # `meson test` with no test defined exits 0, so a missing pytest must fail it.
   message('Tool tests cannot run: pytest is missing. Run tools/setup.sh --dev, then meson setup --reconfigure build/meson')
