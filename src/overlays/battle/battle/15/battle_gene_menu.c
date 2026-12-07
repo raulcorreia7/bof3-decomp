@@ -386,7 +386,7 @@ MATCH static void Battle_GeneLeftListApply(void) {
     g_Battle.gene_count = 0;
     i                   = 0;
     do {
-        entry_index = (*(s16*)(u32)&g_BattleTargetCursorCol) + FIELD(s16, (&g_BattleTargetCursorCol), 0x2u);
+        entry_index = MEM(s16, (u32)&g_BattleTargetCursorCol) + FIELD(s16, (&g_BattleTargetCursorCol), 0x2u);
         entry       = (u8*)&g_BattleTargetRows[entry_index];
         value       = entry[i & BYTE_MASK];
         if (value != GAME_NONE) {

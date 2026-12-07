@@ -14,7 +14,7 @@ never edits a game file. The decomp holds no port hooks: `PORT_EMI_ARCHIVE_LOADE
 
 ## Rules
 
-`tools/check_portability.py` (run by `check-tree`) enforces them:
+`tools/check_portability.py` (the `portability` push check) enforces them:
 
 1. No `#if`, `#ifdef` or `#ifndef` on `MATCHING`, a port symbol, a compiler or an OS outside the two headers.
    `#if HAND_ASM_MODEL` around the C model of a hand-written assembly routine is the exception.

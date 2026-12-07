@@ -106,16 +106,16 @@ MATCH void Area_BundleApplyObjects(void) {
             if ((header & HALF_MASK) == 0x8001) {
                 clean_header = header & ~1u;
                 *record      = clean_header;
-                if ((*(u8*)((u32)record + 7u)) < 2) {
+                if (FIELD(u8, record, 7u) < 2) {
                     entry_index = 0;
                     if ((s32)(clean_header >> 16) > 0) {
                         do {
                             entry                 = record + entry_index;
                             value                 = entry[1];
-                            entry_row             = (*(u8*)((u32)entry + 5u));
-                            table                 = *((u16*)(&AREA_MAP_BUNDLE->grid_offset));
-                            width                 = *((u8*)(&AREA_MAP_BUNDLE->width));
-                            stride                = *((u8*)(&AREA_MAP_BUNDLE->height));
+                            entry_row             = FIELD(u8, entry, 5u);
+                            table                 = *MEM_PTR(u16, &AREA_MAP_BUNDLE->grid_offset);
+                            width                 = *MEM_PTR(u8, &AREA_MAP_BUNDLE->width);
+                            stride                = *MEM_PTR(u8, &AREA_MAP_BUNDLE->height);
                             row_product           = width * stride;
                             lookup_product        = (value & BYTE_MASK) * width;
                             table_offset          = table << 2;
@@ -129,7 +129,7 @@ MATCH void Area_BundleApplyObjects(void) {
                             destination           = table_offset + base_offset + (map_value << 2) + shifted;
                             payload               = entry[2];
                             MEM(u32, destination) = payload;
-                        } while ((entry_index += 3) < (*(u16*)((u32)record + 2u)));
+                        } while ((entry_index += 3) < FIELD(u16, record, 2u));
                     }
                 }
             }
@@ -138,7 +138,7 @@ MATCH void Area_BundleApplyObjects(void) {
                 do {
                     do {
                         do {
-                            record += (*(u16*)((u32)record + 2u)) + 1;
+                            record += FIELD(u16, record, 2u) + 1;
                         } while (0);
                     } while (0);
                 } while (0);

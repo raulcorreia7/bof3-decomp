@@ -93,7 +93,7 @@ MATCH void func_800A0378(void) {
     u8  flag;
 
     if (Battle_PickAbility(g_Battle.active_battler, g_Battle.target) == 0) {
-        mode = *((u8*)&g_Battle.target);
+        mode = *MEM_PTR(u8, &g_Battle.target);
         if (mode < 3u) {
             base = g_Game.members[mode].chr.hp;
         } else {
@@ -597,7 +597,7 @@ MATCH void Battle_CastTornado(void) {
 
     if RANDOM_MASK (1) {
         if (Battle_PickAbility(g_Battle.active_battler, g_Battle.target) == 0) {
-            mode = *((u8*)&g_Battle.target);
+            mode = *MEM_PTR(u8, &g_Battle.target);
             if (mode < 3u) {
                 base = g_Game.members[mode].chr.hp;
             } else {

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pytest
+
 from check_portability import judge, kept_rows, scan
 
 SRC = "src/a.c"

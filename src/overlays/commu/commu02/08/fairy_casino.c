@@ -1557,7 +1557,7 @@ MATCH static void Fairy_DrawWordPhrase(void) {
 
     g_UITextFormatBuffer[0] = 0x2A;
     i                       = 1;
-    src                     = (u8*)AREA_MESSAGE_TABLE + (*(u16*)((u32)AREA_MESSAGE_TABLE + (256 + g_WordPhraseFirst) * 2));
+    src                     = (u8*)AREA_MESSAGE_TABLE + FIELD(u16, AREA_MESSAGE_TABLE, (256 + g_WordPhraseFirst) * 2);
     while (*src != STRING_END) {
         g_UITextFormatBuffer[i] = *src;
         i++;
@@ -1569,7 +1569,7 @@ MATCH static void Fairy_DrawWordPhrase(void) {
         src++;
     }
     if (g_WordPhraseSecond != 0xFF) {
-        src = (u8*)AREA_MESSAGE_TABLE + (*(u16*)((u32)AREA_MESSAGE_TABLE + (256 + g_WordPhraseSecond) * 2));
+        src = (u8*)AREA_MESSAGE_TABLE + FIELD(u16, AREA_MESSAGE_TABLE, (256 + g_WordPhraseSecond) * 2);
         while (*src != STRING_END) {
             g_UITextFormatBuffer[i] = *src;
             i++;

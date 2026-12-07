@@ -122,15 +122,15 @@ MATCH static void Area_ZubloRingStart(void) {
     s32    y = work->pos.y.fixed;
     s32    z = work->pos.z.fixed;
 
-    work->timer      = 64;
-    work2            = SELF(Actor);
+    work->timer            = 64;
+    work2                  = SELF(Actor);
     /* FAKE: indexed stores across gravity and active_flags preserve the coordinate load order. */
-    ((s16*)work)[16] = 0;
-    ((s32*)work)[9]  = 0x1000000;
-    work->vel.x      = x;
-    work->vel.y      = y;
-    work->vel.z      = z;
-    work->args[1]    = z;
+    MEM_PTR(s16, work)[16] = 0;
+    MEM_PTR(s32, work)[9]  = 0x1000000;
+    work->vel.x            = x;
+    work->vel.y            = y;
+    work->vel.z            = z;
+    work->args[1]          = z;
     work2->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
 }
