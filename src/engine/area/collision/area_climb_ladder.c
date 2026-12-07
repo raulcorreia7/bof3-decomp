@@ -219,7 +219,7 @@ MATCH void Area_SearchEnd(void) {
             Area_CellSetCode(FIELD(s16, D_801468BE, off), FIELD(s16, D_801468C2, off), 0x10);
         }
     }
-    if (g_GameRequestFlags & AREA_LOAD_FLAG_NO_ACTOR_SCRIPT) {
+    if (g_GameArea.request_flags & AREA_LOAD_FLAG_NO_ACTOR_SCRIPT) {
         work              = SELF(Actor);
         work->header.mode = 0x0Cu;
     } else {
@@ -232,7 +232,7 @@ MATCH void Area_SearchEnd(void) {
 /* func_801B3BFC */
 MATCH void Area_RunLadderStep(void) {
     /* Non-volatile view is byte-required: the volatile read emits an extra andi and grows the function 64 -> 68 bytes. */
-    if (LOHU(g_GameAreaId) == AREA_ID_TIDAL_CAVES_ENTRANCE) {
+    if (LOHU(g_GameArea.area_id) == AREA_ID_TIDAL_CAVES_ENTRANCE) {
         func_801F45BC();
         return;
     }

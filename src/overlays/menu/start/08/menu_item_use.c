@@ -357,7 +357,7 @@ MATCH s32 func_801E8BA0(void) {
     } while (bit_index >= 246);
     g_SaveData.return_point.x       = g_Game.members[0].pos.x.fixed;
     g_SaveData.return_point.y       = g_Game.members[0].pos.y.fixed;
-    g_SaveData.return_point.area_id = g_GameAreaId;
+    g_SaveData.return_point.area_id = g_GameArea.area_id;
     return 0;
 }
 

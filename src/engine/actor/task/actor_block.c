@@ -24,7 +24,7 @@ MATCH void Actor_BlockStart(void) {
     Actor* counter;
 
     SELF(Actor)->direction = FACING_UP;
-    SYS_InitScratchpad((u8*)(((AreaLoad*)g_AreaLoads[g_GameAreaId])->def_rows + (SELF(Actor)->param.value * 8)));
+    SYS_InitScratchpad((u8*)(((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->def_rows + (SELF(Actor)->param.value * 8)));
     record                          = SELF(Actor);
     record->tint.steps.delta.r      = -0x80;
     other                           = SELF(Actor);
@@ -114,7 +114,7 @@ MATCH void Actor_BlockSlide(void) {
     moved             = work->pos.y.fixed + work->vel.y;
     work->pos.y.fixed = moved;
     if (work->timer == 0) {
-        if (LOHU(g_GameAreaId) == AREA_ID_ANGEL_TOWER_LOWER) {
+        if (LOHU(g_GameArea.area_id) == AREA_ID_ANGEL_TOWER_LOWER) {
             if ((work->pos.x.fixed == TO_COORD(17) + COORD_HALF) && (moved == TO_COORD(74) + COORD_HALF)) {
                 SYS_SetFlag(g_SceneEventFlags, 54);
             } else {
@@ -135,7 +135,7 @@ MATCH void Actor_BlockShatter(void) {
 
     ACTOR_COUNT_DOWN(SELF(Actor), timer_left, timer);
     if ((timer_left & BYTE_MASK) == 0) {
-        if (LOHU(g_GameAreaId) == AREA_ID_CONTAINER_YARD) {
+        if (LOHU(g_GameArea.area_id) == AREA_ID_CONTAINER_YARD) {
             SYS_SetFlag(g_SceneEventFlags, 68);
         }
         Actor_Clear();

@@ -16,7 +16,7 @@ MATCH s32 PlChar_PickUpCell(s16 x, s16 y) {
                 if (roll < 15) {
                     spawn_cue = 2;
                 }
-                if ((g_GameRequestFlags & 6) && !(RANDOM_MASK(3))) {
+                if ((g_GameArea.request_flags & 6) && !(RANDOM_MASK(3))) {
                     spawn_cue = (spawn_cue & BYTE_MASK) * CHAR_SPAWN_CUE_SCALE;
                 }
                 Game_RewardZenny(spawn_cue & BYTE_MASK);

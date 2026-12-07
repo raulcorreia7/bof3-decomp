@@ -47,7 +47,7 @@ MATCH void Actor_LeaderExamineStart(void) {
     u16    result;
 
     sel = Actor_FindExamineRecord();
-    if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+    if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         Actor_RequestRoute(SELF(Actor)->direction);
     } else {
         work = SELF(Actor);
@@ -64,7 +64,7 @@ MATCH void Actor_LeaderExamineStart(void) {
                 break;
             case 2:
                 rec.callback_index = GAME_NONE;
-                base               = g_AreaLoads[LOHU(g_GameAreaId)];
+                base               = g_AreaLoads[LOHU(g_GameArea.area_id)];
                 list               = FIELD(u32*, base, 0x4u);
                 entry              = list[FIELD(u16, sel, 0x4u) & 0xFFF];
                 g_CurrentActor     = &rec;
@@ -144,7 +144,7 @@ MATCH void Actor_LeaderExamineChest(void) {
 /* func_801B315C */
 MATCH void Actor_LeaderExamineEnd(void) {
     if (g_GameStateIndex == GAME_REQUEST_IDLE) {
-        if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+        if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
             Actor_RequestRoute(SELF(Actor)->direction);
         } else {
             Script_Request(SELF(Actor)->direction);

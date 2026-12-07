@@ -71,7 +71,7 @@ MATCH static void func_801F31F8(void) {
         g_SpawnedActors[index].unk_06       = 0;
         g_SpawnedActors[index].unk_29       = 6;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
-        if (g_GameAreaId == AREA_ID_BEFORE_MOUNT_GLAUS_BEFORE_NUE) {
+        if (g_GameArea.area_id == AREA_ID_BEFORE_MOUNT_GLAUS_BEFORE_NUE) {
             SYS_SetFlag(g_SceneEventFlags, 0x20);
         } else if (g_ScenarioState.scenario_id < 7) {
             SYS_SetFlag(g_SceneEventFlags, 0x21);
