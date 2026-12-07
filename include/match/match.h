@@ -241,4 +241,13 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define FAKE_VIEW_REF(sym, view_tag)          (*(view_tag*)&(sym))
 #endif
 
+/* Call a zero-argument function with an extra argument in matching builds to pin the
+ * argument's register before the call (e.g. func_801B6470 in menu_start.c), while
+ * non-matching builds call fn() directly without an undefined function-pointer cast. */
+#if defined(MATCHING) && MATCHING
+#define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg) (((ret (*)(arg_type))(void*)(fn))(arg))
+#else
+#define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg) ((void)(arg), (fn)())
+#endif
+
 #endif /* BASE_MATCH_H */
