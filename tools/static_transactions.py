@@ -64,7 +64,7 @@ def make(texts: dict[str, str], row: dict[str, str]) -> dict[str, str] | None:
     for header in row["prototype_location"].split(","):
         if header == "-" or not header.endswith(".h"):
             continue
-        if not header.startswith("src/"):
+        if not header.startswith(("src/", "include/")):
             return None
         body = out.get(header, texts[header]).split("\n")
         k, found = 0, False
@@ -261,7 +261,7 @@ class Run:
 
 
 def commit(image: str) -> None:
-    subprocess.run(["git", "add", "-A", "src"], check=True)
+    subprocess.run(["git", "add", "-A", "src", "include"], check=True)
     subprocess.run(
         [
             "git",
