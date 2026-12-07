@@ -1101,7 +1101,6 @@ extern u8            D_801463C8;
  * active row's slot matches it (Battle_DefeatEnemy). */
 extern u8            D_801463CD;
 extern u8            D_8014845A;
-extern u8            D_801484BC;
 extern s16           D_801485D6;
 extern u16           g_BattleTurnPriorityMultipliers[6];
 /* D_801EAF88 */

@@ -24,7 +24,7 @@ MATCH void EMI_Init(void) {
     bootstrap_address = AREA_WORK;
     empty_state       = 0xFF;
     i                 = 0x17;
-    loader_state      = &g_EmiRingBase;
+    loader_state      = &g_EmiStream.ring_base;
     /* FAKE: +0x53 derivation keeps original address formation. */
     slot_state        = (u8*)loader_state + 0x53;
 
@@ -437,7 +437,7 @@ MATCH static void EMI_UpdateStream(void) {
     s32          count;
     u16*         frame_counter;
 
-    head      = &g_EmiReadStatus;
+    head      = &g_EmiStream.read_status;
     callbacks = g_EmiRingSteps;
     if (*head != 0) {
         g_EmiStream.state = 0;

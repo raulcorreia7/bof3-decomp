@@ -580,7 +580,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 D_801EB6DA = { addr = 0x801EB6DA, size = 0x2, source = "Halfword cell written by Battle_RescaleStats and read by func_8009F010" }
 D_801EB72C_rows = { addr = 0x801EB72C, alias = true, source = "enemy battler rows read through EnemyBattler fields since #495" }
-D_801EBEF0 = { addr = 0x801EBEF0, type = "BattleStatDisplayTemplate", size = 0x18, source = "Stat display template immediately before g_BattleMessageSlot; func_800A4458 reads it and func_800A7C14 writes the dragon form stats." }
+g_BattleStatDisplayTemplate = { addr = 0x801EBEF0, type = "BattleStatDisplayTemplate", size = 0x18, source = "Stat display template immediately before g_BattleMessageSlot; Battle_ResetPartyStats reads it and the gene menu writes the dragon form stats." }
 s_BattleBattlerTemplates = { addr = 0x801EBF20, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 g_BattleTemplateStats = { addr = 0x801EC364, source = "Template stat rows of the battlers." }
