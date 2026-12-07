@@ -116,7 +116,7 @@ ASSERT_OFFSET(SceneSphereWork, screen, 0x206C);
 ASSERT_OFFSET(SceneSphereWork, quads, 0x27F4);
 ASSERT_OFFSET(SceneSphereWork, shade, 0x37F4);
 ASSERT_OFFSET(SceneSphereWork, normal, 0x39D8);
-ASSERT_SIZE(SceneSphereWork, 0x39E4);
+ASSERT_SIZE(SceneSphereWork, 0x39E8);
 
 #define SCENE_SPHERE_WORK MEM_PTR(SceneSphereWork, AREA_WORK)
 
