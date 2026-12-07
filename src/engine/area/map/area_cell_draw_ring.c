@@ -1,5 +1,4 @@
 #include "engine/slus/slus.h"
-
 #include <inline_c.h>
 
 #define SCRATCH_AT(type, off)       ((type*)((u8*)&g_ScratchPad + (off)))

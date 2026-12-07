@@ -1,7 +1,5 @@
 #include "engine/slus/slus.h"
 
-#include "slus.h"
-
 const StepHandlers8 g_UIMessageStateStepHandlers = {{
     UI_MessageRunScript,
     UI_MessageTickChoiceTimer,
@@ -33,8 +31,6 @@ const StepHandlers6 g_UIMessageScrollStateStepHandlers = {{
     func_8015102C,
 }};
 
-#include "slus.h"
-
 const StepHandlers6 g_UIMessageChoiceModeHandlers = {{
     UI_MessageChoiceIdle,
     UI_MessageUpdateChoice,
@@ -43,8 +39,6 @@ const StepHandlers6 g_UIMessageChoiceModeHandlers = {{
     (Callback)0x80151C00u,
     UI_MessageChoiceShiftUpdate,
 }};
-
-#include "slus.h"
 
 const StepHandlers16 g_UIMessageStepHandlers = {{
     UI_MessageAnswerSet0,
@@ -65,8 +59,6 @@ const StepHandlers16 g_UIMessageStepHandlers = {{
     UI_MessageAnswerSet15,
 }};
 
-#include "slus.h"
-
 const MenuPanelFuncs g_UIPanels = {{
     UI_MessageUpdatePanel,
     (Callback)0x801D2F9Cu,
@@ -78,8 +70,6 @@ const MenuPanelFuncs g_UIPanels = {{
     (Callback)0x801E27BCu,
     (Callback)0x800B2088u,
 }};
-
-#include "slus.h"
 
 /* D_80149B30 */
 const struct ModeHandlers3 g_UIMessagePanelModeHandlers  = {{

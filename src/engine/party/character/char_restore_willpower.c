@@ -1,5 +1,4 @@
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* Advances the record byte toward its limit by delta, clamping upward at the limit, and restoring the limit when delta is empty. */
 /* func_801653DC */

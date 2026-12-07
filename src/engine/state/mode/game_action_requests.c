@@ -1,6 +1,5 @@
 /* The zenny reward and the personal action requests: rock kick and push. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_801B5E58 */
 MATCH void Game_RewardZenny(s32 zenny) {

@@ -1,6 +1,5 @@
 /* The scenario dispatch. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_801C1E3C */
 MATCH void Game_ScenarioDispatch(s32 handler_index) {
