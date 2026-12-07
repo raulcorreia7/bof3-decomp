@@ -410,3 +410,5 @@ Callback g_BMagicEffectModeHandlers[1] = {BMagic_HolocaustBeamUpdate};
 
 static Callback s_BMagicHolocaustBeamStepHandlers[8] = {BMagic_HolocaustBeamAim,     Effect_CountUpTimerByTwoAndStep, BMagic_HolocaustBeamSpawnSparks, BMagic_HolocaustBeamEnd,
                                                         BMagic_HolocaustSparkUpdate, BMagic_HolocaustSparkPlace,      BMagic_HolocaustSparkRise,       BMagic_HolocaustSparkEnd};
+
+BattleEffect D_801F05D8[64] = {0};

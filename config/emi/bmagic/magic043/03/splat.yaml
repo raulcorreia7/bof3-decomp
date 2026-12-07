@@ -17,5 +17,4 @@ segments:
       - [0x4, .rodata, ward_of_light]
       - [0x18, c, ward_of_light]
       - [0x1088, .data, ward_of_light]
-      - [0x10A4, bin, D_801EFCA4]
   - [0x2EA4]

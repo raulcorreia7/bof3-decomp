@@ -17,5 +17,4 @@ segments:
       - [0x1C, .rodata, firebreath]
       - [0x28, c, firebreath]
       - [0x1334, .data, firebreath]
-      - [0x133C, bin, D_801EFF3C]
   - [0x29BC]
