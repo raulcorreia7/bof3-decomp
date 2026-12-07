@@ -1,22 +1,14 @@
 sha1: ab9a48850f328177064779c9629b025cc98a10e4
 segments:
-  - name: data
+  - name: main
     type: code
     start: 0x0
     vram: 0x801F2C00
     align: 4
-    section_order: [.data, .rodata]
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x0, .data, overlay_header]
+      - [0x0, .rodata, overlay_header]
       - [0x4, .rodata, area179_13]
-  # Placement: a source shared with the earlier segment must claim its sections first.
-  - name: main
-    type: code
-    start: 0x18
-    vram: 0x801F2C18
-    align: 4
-    section_order: [.text, .data, .rodata, .bss]
-    subsegments:
       - [0x18, c, area179_13]
       - [0x874, bin, area179_13_payload]
   - [0xBC8]
