@@ -1,6 +1,6 @@
 /* Counts the wait down and finishes the effect at zero. */
 /* func_801EF3E0 (magic096), func_801EF478 (magic130) */
-MATCH void Effect_CountDownAndEnd(void) {
+MATCH void Effect_WaitThenEnd(void) {
     PartyMember* work;
 
     work        = SELF(PartyMember);

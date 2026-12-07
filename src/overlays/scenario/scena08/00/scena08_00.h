@@ -55,9 +55,9 @@ extern s32      D_801FEA78;
 extern u8       D_801FEA7C[2];
 
 /* func_801F8D98 */
-void Trail_Update(Trail* trail);
+void Area_TrailUpdate(Trail* trail);
 
-void Trail_Draw(Trail* trail);
+void Area_TrailDraw(Trail* trail);
 /* func_801FE12C */
 void Scene_ReplacePassportWithOldPassport(void);
 

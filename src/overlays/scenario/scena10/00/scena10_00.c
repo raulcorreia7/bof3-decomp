@@ -2572,7 +2572,7 @@ MATCH static void Scene_JoinPartyRyuAdultGarrNinaAdult(void) {
 }
 
 /* func_801FE360 */
-MATCH static void Party_LoadAndJoinRyuMomoAdult(void) {
+MATCH static void Party_LoadRyuMomo(void) {
     u8 i;
 
     for (i = 0; i < g_Game.party_size; i++) {

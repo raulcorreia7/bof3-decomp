@@ -1,8 +1,16 @@
 /* magic039: one source file; the bytes show no boundary inside this image. */
 #include "magic039_03.h"
 
-static const StepHandlers6 s_BMagicFocusAuraStepHandlers;
-static const StepHandlers3 s_BMagicFocusMoteStepHandlers;
+typedef struct BMagicFocusAuraStepHandlers {
+    Callback steps[6];
+} BMagicFocusAuraStepHandlers;
+
+typedef struct BMagicFocusMoteStepHandlers {
+    Callback steps[3];
+} BMagicFocusMoteStepHandlers;
+
+static const BMagicFocusAuraStepHandlers s_BMagicFocusAuraStepHandlers;
+static const BMagicFocusMoteStepHandlers s_BMagicFocusMoteStepHandlers;
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -76,7 +84,7 @@ static void BMagic_FocusMoteDraw(void);
 
 /* func_801EEFA8 */
 MATCH static void BMagic_FocusAuraUpdate(void) {
-    StepHandlers6 handlers;
+    BMagicFocusAuraStepHandlers handlers;
 
     handlers = s_BMagicFocusAuraStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -167,7 +175,7 @@ MATCH static void BMagic_FocusAuraEnd(void) {
 
 /* func_801EF4E4 */
 MATCH static void BMagic_FocusMoteUpdate(void) {
-    StepHandlers3 handlers;
+    BMagicFocusMoteStepHandlers handlers;
 
     handlers = s_BMagicFocusMoteStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -346,6 +354,6 @@ MATCH static void BMagic_FocusAuraDrawDisc(void) {
 }
 
 /* D_801EEC10 */
-static const StepHandlers6 s_BMagicFocusAuraStepHandlers = {{func_801EF070, BMagic_FocusAuraGrow, BMagic_FocusAuraSwell, BMagic_FocusAuraBrighten, func_801EF320, BMagic_FocusAuraEnd}};
+static const BMagicFocusAuraStepHandlers s_BMagicFocusAuraStepHandlers = {{func_801EF070, BMagic_FocusAuraGrow, BMagic_FocusAuraSwell, BMagic_FocusAuraBrighten, func_801EF320, BMagic_FocusAuraEnd}};
 /* D_801EEC28 */
-static const StepHandlers3 s_BMagicFocusMoteStepHandlers = {{BMagic_FocusMoteStart, BMagic_FocusMoteGrow, Effect_CountDownTimer}};
+static const BMagicFocusMoteStepHandlers s_BMagicFocusMoteStepHandlers = {{BMagic_FocusMoteStart, BMagic_FocusMoteGrow, Effect_CountDownTimer}};

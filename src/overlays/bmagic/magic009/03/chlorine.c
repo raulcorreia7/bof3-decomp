@@ -1,8 +1,12 @@
 /* magic009: one source file; the bytes show no boundary inside this image. */
 #include "magic009_03.h"
 
-static const StepHandlers4 s_BMagicChlorineCopyStepHandlers;
-static Callback            D_801EF8A4[];
+typedef struct BMagicChlorineCopyStepHandlers {
+    Callback steps[4];
+} BMagicChlorineCopyStepHandlers;
+
+static const BMagicChlorineCopyStepHandlers s_BMagicChlorineCopyStepHandlers;
+static Callback                             D_801EF8A4[];
 
 #include "overlays/bmagic/shared/BMagic_UpdateEffectSteps.inc.c"
 
@@ -170,7 +174,7 @@ MATCH static void BMagic_ChlorineCloudDraw(void) {
 
 /* func_801EF6B0 */
 MATCH static void BMagic_ChlorineCopyTask(void) {
-    StepHandlers4 handlers;
+    BMagicChlorineCopyStepHandlers handlers;
 
     handlers = s_BMagicChlorineCopyStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -218,7 +222,7 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801EEC18 */
-static const StepHandlers4 s_BMagicChlorineCopyStepHandlers = {{Effect_SetDuration, BMagic_ChlorineCopyPlay, func_801EF814, Effect_End}};
+static const BMagicChlorineCopyStepHandlers s_BMagicChlorineCopyStepHandlers = {{Effect_SetDuration, BMagic_ChlorineCopyPlay, func_801EF814, Effect_End}};
 
 /* D_801EF89C */
 Callback g_BMagicEffectModeHandlers[2] = {func_801EF120, BMagic_ChlorineCopyTask};

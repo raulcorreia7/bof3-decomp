@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepHandlers6 D_801EEC04;
+extern BMagicSequenceModeHandlers D_801EEC04;
 
 void Effect_CountUpByTwoAndStep(void);
 void Effect_NextStepOnLastTick(void);

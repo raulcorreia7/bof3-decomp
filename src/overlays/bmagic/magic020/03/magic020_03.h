@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepHandlers6 D_801EEC04;
+extern BMagicSequenceModeHandlers D_801EEC04;
 
 /* D_801EEC3C */
 extern u8 D_801EFEC4[];

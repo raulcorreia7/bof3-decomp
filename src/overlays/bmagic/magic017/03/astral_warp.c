@@ -12,8 +12,13 @@ static void BMagic_AstralWarpImageStrike(void);
 static void Effect_End(void);
 static void func_801EF6EC(void);
 
-static const StepHandlers10 D_801EEC10 = {{BMagic_AstralWarpImageStart, BMagic_AstralWarpImageApproach, BMagic_AstralWarpImageLeap, BMagic_AstralWarpImageReturn, BMagic_AstralWarpImageStrike,
-                                           BMagic_AstralWarpImageScript, func_801EF6EC, BMagic_AstralWarpImageDim, BMagic_AstralWarpImageBrighten, Effect_End}};
+typedef struct BMagicAstralWarpImageStepHandlers {
+    Callback steps[10];
+} BMagicAstralWarpImageStepHandlers;
+
+static const BMagicAstralWarpImageStepHandlers D_801EEC10 = {{BMagic_AstralWarpImageStart, BMagic_AstralWarpImageApproach, BMagic_AstralWarpImageLeap, BMagic_AstralWarpImageReturn,
+                                                              BMagic_AstralWarpImageStrike, BMagic_AstralWarpImageScript, func_801EF6EC, BMagic_AstralWarpImageDim, BMagic_AstralWarpImageBrighten,
+                                                              Effect_End}};
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -70,7 +75,7 @@ MATCH static void BMagic_AstralWarpEnd(void) {
 
 /* func_801EF058 */
 MATCH static void BMagic_AstralWarpImageRun(void) {
-    StepHandlers10 handlers;
+    BMagicAstralWarpImageStepHandlers handlers;
 
     handlers = D_801EEC10;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

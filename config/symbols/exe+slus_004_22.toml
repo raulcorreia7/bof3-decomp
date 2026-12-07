@@ -1445,7 +1445,7 @@ g_EmiHeaderTag = { addr = 0x80183224, source = "Tag of the EMI header." }
 g_SndXAStreamSlots = { addr = 0x80183230, source = "Slot ids of the XA streams." }
 g_SndXACues = { addr = 0x8018323C, source = "Cue tables of the XA stream groups." }
 g_EmiEntryTypes = { addr = 0x80183248, source = "Handlers of the EMI entry types." }
-g_SndXAStates = { addr = 0x80183274, source = "Handlers of the XA audio states." }
+g_SndXAStateHandlers = { addr = 0x80183274, source = "Handlers of the XA audio states." }
 _spu_RXX = { addr = 0x80183AB0, source = "LIBSPU spu.o _spu_RXX, 24 bytes equal retail, the pointer to SPU_V0_VOL_L the sound code drives" }
 _spu_tsa = { addr = 0x80183AC8, alias = true, source = "PsyQ 3.7 LIBSPU data symbol kept so the split accounts for the library data the game never names." }
 _spu_transMode = { addr = 0x80183ACC, alias = true, source = "PsyQ 3.7 LIBSPU data symbol kept so the split accounts for the library data the game never names." }

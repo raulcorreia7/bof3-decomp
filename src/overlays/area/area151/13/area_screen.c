@@ -32,13 +32,8 @@ MATCH void func_801F305C(void) {
 
 #include "overlays/area/shared/Area_ActorNextStep.inc.c"
 
-/* Area_RunStepAndSubStep_801F3410 */
-/* Area_RunStepAndSubStep_801F3410 */
-/* func_801F3410 */
-MATCH void Area_RunStepAndSubStep_801F3410(void) {
-    Area_RunStep();
-    Area_UpdateSubStepByWork0();
-}
+#define AREA_HUD_RUN_SUBSTEP() Area_UpdateSubStepByWork0()
+#include "overlays/area/shared/Area_UpdateHUD.inc.c"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3438 */

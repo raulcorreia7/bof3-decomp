@@ -47,9 +47,9 @@ extern u8  D_801F6170[36];
 extern u8  D_801F6194[]; /* the "Manillo" text at +0x10 */
 
 /* func_801F2F28 */
-void Trail_Update(Trail* trail);
+void Area_TrailUpdate(Trail* trail);
 
-void Trail_Draw(Trail* trail);
+void Area_TrailDraw(Trail* trail);
 
 extern u8 D_801F6171[];
 
@@ -59,7 +59,7 @@ void Area_SlideScreenX(void);
 void Area_CountHUDBannerHold(void);
 void Area_RaiseHUDBanner(void);
 void Area_RequestRestartOnEntryChange(void);
-void Area_RunStepAndSubStep_801F4004(void);
+void Area_UpdateHUD(void);
 void Area_SlideHUDBannerLeft(void);
 void Area_StepHUDBannerDown(void);
 void Area_WidenActor(void);

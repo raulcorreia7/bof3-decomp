@@ -19,26 +19,38 @@
 /* The colour rows of each type. */
 #define EFFECT_SPARKLE_COLORS   g_BMagicSparkleColors
 
+typedef struct BMagicSparkleModeHandlers {
+    Callback steps[6];
+} BMagicSparkleModeHandlers;
+
+ASSERT_SIZE(BMagicSparkleModeHandlers, 0x18);
+
+typedef struct BMagicSparkleStepHandlers {
+    Callback steps[3];
+} BMagicSparkleStepHandlers;
+
+ASSERT_SIZE(BMagicSparkleStepHandlers, 0x0C);
+
 /* D_801EEC04 */
-extern StepHandlers6 g_BMagicSparkleModeHandlers;
+extern BMagicSparkleModeHandlers g_BMagicSparkleModeHandlers;
 /* D_801EEC1C */
-extern StepHandlers3 g_BMagicSparkleStepHandlers;
+extern BMagicSparkleStepHandlers g_BMagicSparkleStepHandlers;
 /* D_801F01B0 (magic070, magic071, magic072), D_801F01AC (magic162, magic168) */
-extern void (*g_BMagicSparkleRecordModeHandlers[])(void);
+extern Callback                  g_BMagicSparkleRecordModeHandlers[];
 /* D_801F00BC (magic070, magic071, magic072), D_801F00B8 (magic162, magic168): the launch offset of each sparkle row from the screen point of the battler. */
-extern Pos2          g_BMagicSparkleOffsets[];
+extern Pos2                      g_BMagicSparkleOffsets[];
 /* D_801F015C (magic070, magic071, magic072), D_801F0158 (magic162, magic168): the four colour rows of each type. */
-extern u8            g_BMagicSparkleColors[][4][3];
+extern u8                        g_BMagicSparkleColors[][4][3];
 /* D_801F0198 (magic070, magic071, magic072), D_801F0194 (magic162, magic168): the number of sparkles each type spawns. */
-extern u8            g_BMagicSparkleCounts[];
+extern u8                        g_BMagicSparkleCounts[];
 /* D_801F01A0 (magic070, magic071, magic072), D_801F019C (magic162, magic168): the launch delay between each group of four sparkles, per type. */
-extern u8            g_BMagicSparkleDelays[];
+extern u8                        g_BMagicSparkleDelays[];
 /* D_801F01A8 (magic070, magic071, magic072), D_801F01A4 (magic162, magic168): the shortest rise of each type. */
-extern u8            g_BMagicSparkleRises[];
+extern u8                        g_BMagicSparkleRises[];
 /* D_801F01B4 (magic070, magic071, magic072), D_801F01B0 (magic162, magic168) */
-extern BMagicEffect  g_BMagicSparkles[EFFECT_SPARKLE_COUNT];
+extern BMagicEffect              g_BMagicSparkles[EFFECT_SPARKLE_COUNT];
 /* D_801F17B4 (magic070, magic071, magic072), D_801F17B0 (magic162, magic168) */
-extern BMagicEffect* g_BMagicSparkle;
+extern BMagicEffect*             g_BMagicSparkle;
 
 /* func_801EF33C */
 void Effect_SparkleUpdateMode(void);

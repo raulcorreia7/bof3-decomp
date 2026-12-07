@@ -34,13 +34,8 @@ MATCH static void Area_RunMode(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_ActorNextStep.inc.c"
 
-/* Area_RunStepAndSubStep_801F3364 */
-/* Area_RunStepAndSubStep_801F3364 */
-/* func_801F3364 */
-MATCH static void Area_RunStepAndSubStep_801F3364(void) {
-    Area_RunStep();
-    Area_RunSubStep();
-}
+#define AREA_HUD_RUN_SUBSTEP() Area_RunSubStep()
+#include "overlays/area/shared/Area_UpdateHUD.inc.c"
 
 /* func_801F338C */
 MATCH static void Area_RunStep(void) {

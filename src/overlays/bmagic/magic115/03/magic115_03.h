@@ -7,6 +7,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepHandlers4 D_801EEC04;
+extern BMagicCastStepHandlers D_801EEC04;
 
 #endif

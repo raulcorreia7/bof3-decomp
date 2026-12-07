@@ -1,19 +1,23 @@
 /* magic043: one source file; the bytes show no boundary inside this image. */
 #include "magic043_03.h"
 
-static const StepHandlers5 s_BMagicWardOfLightStepHandlers;
-static Callback            D_801EFC8C[];
-static u16                 D_801EFC9C[];
+typedef struct BMagicWardOfLightStepHandlers {
+    Callback steps[5];
+} BMagicWardOfLightStepHandlers;
+
+static const BMagicWardOfLightStepHandlers s_BMagicWardOfLightStepHandlers;
+static Callback                            D_801EFC8C[];
+static u16                                 D_801EFC9C[];
 
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_WardOfLightMoteDraw(void);
 
 /* func_801EEC18 */
 MATCH static void BMagic_WardOfLightTask(void) {
-    StepHandlers5 handlers;
-    PartyMember*  saved_task;
-    PartyMember*  saved_battler;
-    u8            i;
+    BMagicWardOfLightStepHandlers handlers;
+    PartyMember*                  saved_task;
+    PartyMember*                  saved_battler;
+    u8                            i;
 
     handlers = s_BMagicWardOfLightStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
@@ -275,7 +279,7 @@ MATCH static void BMagic_WardOfLightMoteDraw(void) {
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* D_801EEC04 */
-static const StepHandlers5 s_BMagicWardOfLightStepHandlers = {{func_801EED30, func_801EEEF0, BMagic_WardOfLightBrighten, BMagic_WardOfLightFade, Effect_MarkDamagedOnZeroTick}};
+static const BMagicWardOfLightStepHandlers s_BMagicWardOfLightStepHandlers = {{func_801EED30, func_801EEEF0, BMagic_WardOfLightBrighten, BMagic_WardOfLightFade, Effect_MarkDamagedOnZeroTick}};
 
 /* D_801EFC88 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_WardOfLightMoteRun};

@@ -102,8 +102,8 @@ MATCH static void func_801F7050(void) {
 
 /* func_801F70F8 */
 MATCH static void Scene_TrailDropStep(void) {
-    Trail_Update(SCENA07_TRAIL);
-    Trail_Draw(SCENA07_TRAIL);
+    Area_TrailUpdate(SCENA07_TRAIL);
+    Area_TrailDraw(SCENA07_TRAIL);
     SELF(Actor)->pos.x.fixed -= TO_COORD(1);
     SELF(Actor)->pos.y.fixed += 0; /* FAKE: retail reloads and stores y with no change. */
     SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
@@ -118,8 +118,8 @@ MATCH static void Scene_TrailDropStep(void) {
 
 /* func_801F71C0 */
 MATCH void Scene_TrailWaitSound(void) {
-    Trail_Update(SCENA07_TRAIL);
-    Trail_Draw(SCENA07_TRAIL);
+    Area_TrailUpdate(SCENA07_TRAIL);
+    Area_TrailDraw(SCENA07_TRAIL);
     if (--SELF(Actor)->timer == 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
         SELF(Actor)->timer = 32;
@@ -393,7 +393,7 @@ MATCH static void Scene_TrailPrime(void) {
 
     D_800E4C1E = 0xC0;
     for (i = 0; i < 32; i++) {
-        Trail_Update(SCENA07_TRAIL);
+        Area_TrailUpdate(SCENA07_TRAIL);
     }
     if (SELF(Actor)->vars[3] != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
@@ -403,8 +403,8 @@ MATCH static void Scene_TrailPrime(void) {
 
 /* func_801F7EF8 */
 MATCH static void Scene_TrailGlideStep(void) {
-    Trail_Update(SCENA07_TRAIL);
-    Trail_Draw(SCENA07_TRAIL);
+    Area_TrailUpdate(SCENA07_TRAIL);
+    Area_TrailDraw(SCENA07_TRAIL);
     SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
     SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
     SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
@@ -415,8 +415,8 @@ MATCH static void Scene_TrailGlideStep(void) {
 }
 
 MATCH static void func_801F7FA4(void) {
-    Trail_Update(SCENA07_TRAIL);
-    Trail_Draw(SCENA07_TRAIL);
+    Area_TrailUpdate(SCENA07_TRAIL);
+    Area_TrailDraw(SCENA07_TRAIL);
     if (--SELF(Actor)->timer == 0) {
         if (SELF(Actor)->vars[3] == 0) {
             Actor_Clear();

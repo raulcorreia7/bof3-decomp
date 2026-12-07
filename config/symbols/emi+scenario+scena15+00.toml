@@ -65,7 +65,7 @@ Scene_SetFlag14AndSetupParty12AndAdvanceActor = { addr = 0x801FDEB4, type = "fun
 Scene_SetFlag12AndAdvanceActor = { addr = 0x801FDF04, type = "func", source = "script active then SetFlag12; AdvanceActor" }
 Scene_SetFlag16AndSetupParty14AndAdvanceActor = { addr = 0x801FDF4C, type = "func", source = "script active then SetFlag16; SetupParty14; AdvanceActor" }
 Scene_SetFlag15AndSetupParty13AndAdvanceActor = { addr = 0x801FDF9C, type = "func", source = "script active then SetFlag15; SetupParty13; AdvanceActor" }
-Scene_ActivateScriptAndAdvanceActor = { addr = 0x801FDFEC, type = "func", source = "script active then AdvanceActor" }
+Scene_AdvanceActorScript = { addr = 0x801FDFEC, type = "func", source = "script active then AdvanceActor" }
 Scene_Scenario15TestStepTrigger = { addr = 0x801FE024, type = "func", source = "Scenario 15's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario15TestArriveTrigger = { addr = 0x801FE18C, type = "func", source = "Scenario 15's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Party_ReplaceWithRyuReiGarr = { addr = 0x801FE3C8, type = "func", source = "Removes every member, loads the adult Ryu, Rei and Garr archives, empties the party and joins adult Ryu." }

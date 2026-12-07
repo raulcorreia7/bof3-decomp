@@ -8,10 +8,10 @@ static void BMagic_DrawRingTriangles(void);
 
 /* func_801EEC38 */
 MATCH static void BMagic_BenedictionTask(void) {
-    StepHandlers4 handlers;
-    PartyMember*  saved_task;
-    PartyMember*  saved_battler;
-    u8            i;
+    BMagicBenedictionStepHandlers handlers;
+    PartyMember*                  saved_task;
+    PartyMember*                  saved_battler;
+    u8                            i;
 
     handlers = g_BMagicBenedictionStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
@@ -115,7 +115,7 @@ MATCH static void BMagic_BenedictionDrawHalo(void) {
 
 /* func_801EF254 */
 MATCH static void BMagic_BenedictionRunStep(void) {
-    StepHandlers6 handlers;
+    BMagicBenedictionSequenceStepHandlers handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicBenedictionRunStepHandlers, header.step);
 }

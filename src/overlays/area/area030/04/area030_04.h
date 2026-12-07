@@ -461,7 +461,7 @@ extern Callback              g_FishingMenuEquipStepHandlers[];
 extern Callback              D_801E22FC[];
 /* D_801E2304 */
 extern Callback              g_FishingExitStepHandlers[];
-extern void (*g_FishingFishStepHandlers[])(void);
+extern Callback              g_FishingFishStepHandlers[];
 extern u8                    D_801E2330[][2]; /* the script and swim state of each swim heading */
 /* D_801E2340 */
 extern Callback              g_FishingCellSnapStepHandlers[];
@@ -638,7 +638,7 @@ void func_801D57B0(void);
 void func_801D5958(void);
 void func_801D5A48(void);
 /* func_801D5B48 */
-void Fishing_StepAnimationAndDraw(void);
+void Fishing_AnimateActor(void);
 void func_801D5B70(void);
 /* Fishing_RunSubStep_801D5C48 */
 /* Fishing_RunSubStep_801D5C48 */

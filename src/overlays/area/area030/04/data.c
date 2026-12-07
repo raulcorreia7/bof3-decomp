@@ -189,7 +189,7 @@ Callback g_FishingModeModeHandlers[6] = {
     Fishing_RunSubStep_801D6554, Fishing_RunSubStep_801D69E8, Fishing_RunSubStep_801D6EC4,
 };
 Callback D_801E1FD4[5] = {
-    func_801D57B0, func_801D5958, func_801D5A48, Fishing_StepAnimationAndDraw, func_801D5B70,
+    func_801D57B0, func_801D5958, func_801D5A48, Fishing_AnimateActor, func_801D5B70,
 };
 /* Step rows: a sound byte, a state byte, the handler table and two more
  * byte columns, all read with the same row index. */
@@ -352,9 +352,10 @@ Callback g_FishingExitStepHandlers[4] = {
     Fishing_FadeInScene,
     Fishing_ResumeWhenWindowIdle,
 };
-void (*g_FishingFishStepHandlers[7])(void) = {
-    (void (*)(void))Fishing_FishAppear, (void (*)(void))Fishing_FishSwim,        (void (*)(void))Fishing_FishTurn,   (void (*)(void))func_801DECDC,
-    (void (*)(void))Fishing_FishFight,  (void (*)(void))Fishing_RunCellSnapStep, (void (*)(void))Fishing_RunCueStep,
+/* D_801E2314 */
+Callback g_FishingFishStepHandlers[7] = {
+    (Callback)Fishing_FishAppear, (Callback)Fishing_FishSwim,        (Callback)Fishing_FishTurn,   (Callback)func_801DECDC,
+    (Callback)Fishing_FishFight,  (Callback)Fishing_RunCellSnapStep, (Callback)Fishing_RunCueStep,
 };
 static struct FishingPanelRows s_FishingPanelRows = {
     {{0x04, 0x00}, {0x03, 0x00}, {0x02, 0x00}, {0x01, 0x00}, {0x00, 0x00}, {0x01, 0x01}, {0x02, 0x01}, {0x03, 0x01}},

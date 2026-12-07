@@ -13,35 +13,72 @@
 #define BMAGIC_SKILL_STRIKE_FOLLOW_UP_MIND_FLAY 7
 
 /* D_800B6BF0 */
-extern u8            g_BattleStatChangeStats[];
-extern StepHandlers4 D_801EEC04;
+extern u8 g_BattleStatChangeStats[];
 
-extern const StepHandlers3 D_801EEC14;
-extern StepHandlers4       D_801EEC20;
-extern StepHandlers4       D_801EEC30;
+typedef struct BMagicSkillStrikeStepHandlers {
+    Callback steps[4];
+} BMagicSkillStrikeStepHandlers;
+
+ASSERT_SIZE(BMagicSkillStrikeStepHandlers, 0x10);
+
+typedef struct BMagicSkillStrikeModeHandlers {
+    Callback steps[3];
+} BMagicSkillStrikeModeHandlers;
+
+ASSERT_SIZE(BMagicSkillStrikeModeHandlers, 0x0C);
+
+typedef struct BMagicSkillStrikeGlowStepHandlers {
+    Callback steps[5];
+} BMagicSkillStrikeGlowStepHandlers;
+
+ASSERT_SIZE(BMagicSkillStrikeGlowStepHandlers, 0x14);
+
+typedef struct BMagicSkillStrikeSequenceStepHandlers {
+    Callback steps[6];
+} BMagicSkillStrikeSequenceStepHandlers;
+
+ASSERT_SIZE(BMagicSkillStrikeSequenceStepHandlers, 0x18);
+
+typedef struct BMagicSkillStrikeTwoBlowsStepHandlers {
+    Callback steps[7];
+} BMagicSkillStrikeTwoBlowsStepHandlers;
+
+ASSERT_SIZE(BMagicSkillStrikeTwoBlowsStepHandlers, 0x1C);
+
+typedef struct BMagicSkillStrikeThreeBlowsStepHandlers {
+    Callback steps[10];
+} BMagicSkillStrikeThreeBlowsStepHandlers;
+
+ASSERT_SIZE(BMagicSkillStrikeThreeBlowsStepHandlers, 0x28);
+
+extern BMagicSkillStrikeStepHandlers D_801EEC04;
+
+extern const BMagicSkillStrikeModeHandlers   D_801EEC14;
+extern BMagicSkillStrikeStepHandlers         D_801EEC20;
+extern BMagicSkillStrikeStepHandlers         D_801EEC30;
 /* D_801EEC40 */
-extern StepHandlers3       g_BMagicSkillStrikeThreeBlowsStepHandlers;
+extern BMagicSkillStrikeModeHandlers         g_BMagicSkillStrikeThreeBlowsStepHandlers;
 /* D_801EEC4C */
-extern StepHandlers3       g_BMagicSkillStrikeModeHandlers;
-extern StepHandlers6       D_801EEC58;
-extern StepHandlers5       D_801EEC70;
+extern BMagicSkillStrikeModeHandlers         g_BMagicSkillStrikeModeHandlers;
+extern BMagicSkillStrikeSequenceStepHandlers D_801EEC58;
+extern BMagicSkillStrikeGlowStepHandlers     D_801EEC70;
 /* D_801EEC84 */
-extern StepHandlers4       g_BMagicSkillStrikeStepHandlers;
+extern BMagicSkillStrikeStepHandlers         g_BMagicSkillStrikeStepHandlers;
 
-extern StepHandlers6  D_801EEC94;
+extern BMagicSkillStrikeSequenceStepHandlers   D_801EEC94;
 /* D_801EECAC */
-extern StepHandlers7  g_BMagicSkillStrikeTwoBlowsStepHandlers;
-extern StepHandlers10 D_801EECC8;
-extern Offset2        D_801F1C04[];
+extern BMagicSkillStrikeTwoBlowsStepHandlers   g_BMagicSkillStrikeTwoBlowsStepHandlers;
+extern BMagicSkillStrikeThreeBlowsStepHandlers D_801EECC8;
+extern Offset2                                 D_801F1C04[];
 /* func_800AED5C */
-u8                    Battle_TryStatChange(s32 stat_index, u32 battler_index);
+u8                                             Battle_TryStatChange(s32 stat_index, u32 battler_index);
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */
 /* func_800AFB48 */
-u32                   Battle_CopyCellPalette(PartyMember* record);
+u32                                            Battle_CopyCellPalette(PartyMember* record);
 /* func_800AFAB8 */
-void                  Battle_ClearCellPaletteEntry(PartyMember* record);
+void                                           Battle_ClearCellPaletteEntry(PartyMember* record);
 /* One halfword per entry of the sprite upload queue. */
-extern u16            D_80145A54[];
+extern u16                                     D_80145A54[];
 
 /* Unless the target check fails, a target still standing makes the caster play its hit script (a party caster also drops its last queued sprite upload) and the effect advances; a failed check marks the battler and jumps to ABORT_STEP. A statement macro. */
 /* BMagic_SkillStrikeTwoBlowsHit, BMagic_SkillStrikeThreeBlowsHit */

@@ -5,9 +5,9 @@ static void Battle_DrawRollingDigits(u8 palette);
 
 /* func_801E5CA4 */
 MATCH void Battle_UpdateDamageNumber(void) {
-    StepHandlers5 handlers;
-    BattleEffect* slot;
-    BattleEffect* work;
+    BattleDamageNumberStepHandlers handlers;
+    BattleEffect*                  slot;
+    BattleEffect*                  work;
 
     handlers = g_BattleDamageNumberStepHandlers;
     handlers.steps[D_801EC2E0->header.mode]();

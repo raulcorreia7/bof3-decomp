@@ -2279,7 +2279,7 @@ MATCH void func_801D5A48(void) {
  * real signature (sibling modules' area030_04.h) is u8 Script_AnimStepLoop(void). */
 
 /* func_801D5B48 */
-MATCH void Fishing_StepAnimationAndDraw(void) {
+MATCH void Fishing_AnimateActor(void) {
     Script_AnimStepLoop();
     Area_AddActor();
 }
@@ -5874,10 +5874,10 @@ MATCH void Fishing_SpawnFish(void) {
  * 0x5F. */
 /* func_801DE4AC */
 MATCH static void Fishing_UpdateFish(void) {
-    void (**table)(void);
-    s32 i;
-    s32 off;
-    s32 base;
+    Callback* table;
+    s32       i;
+    s32       off;
+    s32       base;
 
     i     = 0;
     table = g_FishingFishStepHandlers;

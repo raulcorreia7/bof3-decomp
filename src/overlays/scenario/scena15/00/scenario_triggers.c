@@ -588,7 +588,7 @@ MATCH static void Scene_SetFlag15AndSetupParty13AndAdvanceActor(void* entity) {
 }
 
 /* func_801FDFEC */
-MATCH static void Scene_ActivateScriptAndAdvanceActor(void* entity) {
+MATCH static void Scene_AdvanceActorScript(void* entity) {
     Actor* actor;
 
     actor = entity;

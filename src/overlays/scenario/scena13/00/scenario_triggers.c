@@ -477,7 +477,7 @@ MATCH static void Scene_JoinPartyRyuAdultPecoMomo(void) {
 }
 
 /* func_801FBBC4 */
-MATCH static void Party_SaveAndReplaceWithRyuReiNina(void) {
+MATCH static void Party_SwapToRyuReiNina(void) {
     u8 slot;
 
     for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {

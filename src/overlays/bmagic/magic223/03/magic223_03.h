@@ -21,7 +21,7 @@ extern BattleEffect D_801EFC60[];
 #define BMAGIC_EFFECT_SLOTS     D_801EFC60
 #define BMAGIC_EFFECT_COUNT     64
 #define BMAGIC_EFFECT_SLOT_STEP BMagic_TempestGustUpdate
-extern StepHandlers3 D_801EEC04;
+extern MagicModuleStepHandlers D_801EEC04;
 
 void Effect_ArmCounterNextStep(void);
 void Effect_CountUpAndStep(void);

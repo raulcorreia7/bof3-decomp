@@ -165,7 +165,7 @@ MATCH static void Effect_CountDownTimerStep_801EF42C(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/bmagic/shared/Effect_CountDownAndEnd.inc.c"
+#include "overlays/bmagic/shared/Effect_WaitThenEnd.inc.c"
 
 /* func_801EF4D4 */
 MATCH static void BMagic_VenomRingDrawFan(void) {
@@ -229,6 +229,6 @@ Callback g_BMagicEffectModeHandlers[2] = {BMagic_VenomSpriteUpdate, BMagic_Venom
 /* D_801EFA4C */
 static Callback s_BMagicVenomSpriteStepHandlers[4] = {BMagic_VenomSpriteStart, BMagic_VenomSpriteShadeUp, Effect_CountDownTimerStep, func_801EF1E0};
 /* D_801EFA5C */
-static Callback s_BMagicVenomRingStepHandlers[4]   = {BMagic_VenomRingStart, BMagic_VenomRingGrow, Effect_CountDownTimerStep_801EF42C, Effect_CountDownAndEnd};
+static Callback s_BMagicVenomRingStepHandlers[4]   = {BMagic_VenomRingStart, BMagic_VenomRingGrow, Effect_CountDownTimerStep_801EF42C, Effect_WaitThenEnd};
 
 u16 D_801EFA6C[6] = {100, 108, 116, 116, 108, 100};

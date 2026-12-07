@@ -4,9 +4,13 @@
 static void Effect_End(void);
 static void func_801EF0F0(void);
 
-static const StepHandlers3 D_801EEC10 = {{func_801EF0C0, func_801EF0F0, Effect_End}};
-static Callback            D_801EFAA8[];
-static Callback            D_801EFAB8[];
+typedef struct BMagicGridActorStepHandlers {
+    Callback steps[3];
+} BMagicGridActorStepHandlers;
+
+static const BMagicGridActorStepHandlers D_801EEC10 = {{func_801EF0C0, func_801EF0F0, Effect_End}};
+static Callback                          D_801EFAA8[];
+static Callback                          D_801EFAB8[];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -62,7 +66,7 @@ MATCH static void func_801EEF44(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 MATCH static void func_801EF03C(void) {
-    StepHandlers3 handlers;
+    BMagicGridActorStepHandlers handlers;
 
     handlers = D_801EEC10;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

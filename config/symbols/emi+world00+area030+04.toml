@@ -81,7 +81,7 @@ Fishing_RecordInit = { addr = 0x801D52D4, type = "func", source = "draws the hea
 Fishing_RecordShow = { addr = 0x801D54F8, type = "func", source = "draws the record window at rest" }
 Fishing_UpdateSubStepByMode = { addr = 0x801D56F4, type = "func", source = "Clears the actor or runs D_801E1FBC by the mode index." }
 Fishing_UpdateSubStep_801D576C = { addr = 0x801D576C, type = "func", source = "dispatch table indexed by the actor sub_index" }
-Fishing_StepAnimationAndDraw = { addr = 0x801D5B48, type = "func", source = "Calls Script_AnimStepLoop then Area_AddActor." }
+Fishing_AnimateActor = { addr = 0x801D5B48, type = "func", source = "Calls Script_AnimStepLoop then Area_AddActor." }
 Fishing_RunSubStep_801D5C48 = { addr = 0x801D5C48, type = "func", source = "dispatch table indexed by the actor unk_03" }
 Fishing_ScrollBanner = { addr = 0x801D5D88, type = "func", source = "Steps the 3-byte frame table and draws the three letter rows and page counter." }
 Fishing_RunSubStep_801D6000 = { addr = 0x801D6000, type = "func", source = "dispatch table indexed by the actor unk_03" }

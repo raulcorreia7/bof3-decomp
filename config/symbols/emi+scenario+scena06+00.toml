@@ -59,16 +59,16 @@ Scene_CheckNever = { addr = 0x801FD294, type = "func", source = "Returns 0; a pl
 Scene_Scenario6TestStepTrigger = { addr = 0x801FD800, type = "func", source = "Scenario 6's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario6TestCellTrigger = { addr = 0x801FDD14, type = "func", source = "Scenario 6's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
 Scene_ModeIdle_801FDE2C = { addr = 0x801FDE2C, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
-Party_LoadAndJoinRyuYoungMomo = { addr = 0x801FDFFC, type = "func", source = "Loads the young party archives, rebuilds the battlers, joins young Ryu and Momo and loads the palettes." }
-Party_LoadAndJoinMomo = { addr = 0x801FE048, type = "func", source = "Loads the young party archives, rebuilds the battlers, joins Momo and loads the palettes." }
-Party_LoadAndJoinNinaYoung = { addr = 0x801FE08C, type = "func", source = "Loads the young party archives, rebuilds the battlers, joins young Nina and loads the palettes." }
-Party_LoadAndJoinNinaYoungMomo = { addr = 0x801FE0D0, type = "func", source = "Loads the young party archives, rebuilds the battlers, joins young Nina and Momo and loads the palettes." }
+Party_LoadRyuMomo = { addr = 0x801FDFFC, type = "func", source = "Loads the young party archives, rebuilds the battlers, joins young Ryu and Momo and loads the palettes." }
+Party_LoadMomo = { addr = 0x801FE048, type = "func", source = "Loads the young party archives, rebuilds the battlers, joins Momo and loads the palettes." }
+Party_LoadNinaYoung = { addr = 0x801FE08C, type = "func", source = "Loads the young party archives, rebuilds the battlers, joins young Nina and loads the palettes." }
+Party_LoadNinaMomo = { addr = 0x801FE0D0, type = "func", source = "Loads the young party archives, rebuilds the battlers, joins young Nina and Momo and loads the palettes." }
 Party_JoinMomo = { addr = 0x801FE11C, type = "func", source = "Adds Momo to the party." }
 Party_JoinPeco = { addr = 0x801FE13C, type = "func", source = "Adds Peco to the party." }
 Scene_JoinNina = { addr = 0x801FE15C, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild and joins character 1 (CHAR_ID_NINA_YOUNG) with Party_MemberJoin, without the palette restage of Scene_JoinAdultNina." }
-Party_LoadAndJoinGarr = { addr = 0x801FE198, type = "func", source = "Loads the young party archives with Garr, rebuilds the battlers and joins Garr." }
+Party_LoadGarr = { addr = 0x801FE198, type = "func", source = "Loads the young party archives with Garr, rebuilds the battlers and joins Garr." }
 Scene_JoinNina_801FE1D4 = { addr = 0x801FE1D4, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild and joins character 1 (CHAR_ID_NINA_YOUNG) with Party_MemberJoin, without the palette restage of Scene_JoinAdultNina." }
-Party_LoadAndJoinNinaYoungGarr = { addr = 0x801FE210, type = "func", source = "Loads the young party archives with Garr, rebuilds the battlers and joins young Nina and Garr." }
+Party_LoadNinaGarr = { addr = 0x801FE210, type = "func", source = "Loads the young party archives with Garr, rebuilds the battlers and joins young Nina and Garr." }
 Scene_RemoveRyuGarr = { addr = 0x801FE254, type = "func", source = "removes RyuYoung and Garr from the party and reloads palettes (scena06)" }
 Scene_RemoveRyuMomo = { addr = 0x801FE284, type = "func", source = "removes RyuYoung and Momo from the party and reloads palettes (scena06)" }
 Scene_RemoveRyuPeco = { addr = 0x801FE2B4, type = "func", source = "removes RyuYoung and Peco from the party and reloads palettes (scena06)" }

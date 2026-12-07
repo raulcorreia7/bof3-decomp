@@ -243,7 +243,7 @@ MATCH static void Scene_ModeIdle_801F79BC(void) {
 
 /* func_801F79C4 */
 MATCH static void Scene_DrawDarkenLayer(void) {
-    Screen_DrawTintLayer(GFX_LAYER_EFFECT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
+    GFX_DrawTintLayer(GFX_LAYER_EFFECT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
 }
 
 /* func_801F7AA8 */

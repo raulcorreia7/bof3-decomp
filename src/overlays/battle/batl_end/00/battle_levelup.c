@@ -99,9 +99,9 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
 
 /* func_801EFD98 */
 MATCH static void Battle_UpdateLevelUpPanelMode(void) {
-    ModeHandlers6 handlers = {{Battle_UpdateLevelUpRowsState, Battle_DrawResultDrops, NULL, NULL, Battle_UpdateResultPanelState, func_801F097C}};
+    Callback handlers[6] = {Battle_UpdateLevelUpRowsState, Battle_DrawResultDrops, NULL, NULL, Battle_UpdateResultPanelState, func_801F097C};
 
-    handlers.modes[g_UIPanelCurrent->mode]();
+    handlers[g_UIPanelCurrent->mode]();
 }
 
 /* func_801EFE10 */

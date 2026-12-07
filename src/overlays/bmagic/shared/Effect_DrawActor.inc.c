@@ -3,7 +3,7 @@
 
 /* func_801EEC10 */
 MATCH void Effect_DrawActor(void) {
-    StepHandlers3 handlers = g_BMagicRingModeHandlers;
+    BMagicRingModeHandlers handlers = g_BMagicRingModeHandlers;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0) {

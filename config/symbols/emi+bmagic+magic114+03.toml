@@ -21,7 +21,7 @@ BMagic_FireWhipWaitCount = { addr = 0x801EEEE4, type = "func", source = "counts 
 BMagic_FireWhipLaunch = { addr = 0x801EEF44, type = "func", source = "FireWhip effect routine: launch. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FireWhipRaysHold = { addr = 0x801EEFFC, type = "func", source = "counts unk_09 down drawing rays" }
 BMagic_FireWhipCountdown = { addr = 0x801EF060, type = "func", source = "counts the timer down then next mode" }
-Effect_CountDownAndMarkDamaged = { addr = 0x801EF0BC, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic114 (Fire Whip)." }
+Effect_WaitThenDamage = { addr = 0x801EF0BC, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic114 (Fire Whip)." }
 BMagic_FireWhipDrawRing = { addr = 0x801EF128, type = "func", source = "FireWhip effect routine: draw ring. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FireWhipDrawTriangle = { addr = 0x801EF280, type = "func", source = "FireWhip effect routine: draw triangle. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FireWhipSetModelMatrix = { addr = 0x801EF6A8, type = "func", source = "builds the rotation from the timer at the source battler and sets the model matrix" }

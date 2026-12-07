@@ -871,7 +871,7 @@ MATCH static void Party_JoinGarr(void) {
 }
 
 /* func_801FE760 */
-MATCH static void Party_LoadAndJoinRyuGarrAdult(void) {
+MATCH static void Party_LoadRyuGarr(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_REI, EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
@@ -892,7 +892,7 @@ MATCH static void Party_JoinRyuNinaReiAdult(void) {
 }
 
 /* func_801FE840 */
-MATCH static void Party_LoadAndJoinRyuNinaReiAdult(void) {
+MATCH static void Party_LoadRyuNinaRei(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_NINA_ADULT, CHAR_ID_REI, EMI_FAMILY_PL);
     Party_JoinRyuNinaReiAdult();
 }

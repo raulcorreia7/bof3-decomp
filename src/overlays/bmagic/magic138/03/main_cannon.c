@@ -1,8 +1,12 @@
 /* magic138: one source file; the bytes show no boundary inside this image. */
 #include "magic138_03.h"
 
-static const StepHandlers3 s_BMagicMainCannonShellStepHandlers;
-static const StepHandlers3 s_BMagicMainCannonBlastStepHandlers;
+typedef struct BMagicMainCannonStepHandlers {
+    Callback steps[3];
+} BMagicMainCannonStepHandlers;
+
+static const BMagicMainCannonStepHandlers s_BMagicMainCannonShellStepHandlers;
+static const BMagicMainCannonStepHandlers s_BMagicMainCannonBlastStepHandlers;
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -83,7 +87,7 @@ MATCH static void BMagic_MainCannonEnd(void) {
 
 /* func_801EEFA4 */
 MATCH static void BMagic_MainCannonShellUpdate(void) {
-    StepHandlers3 handlers;
+    BMagicMainCannonStepHandlers handlers;
 
     handlers  = s_BMagicMainCannonShellStepHandlers;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
@@ -181,7 +185,7 @@ MATCH static void Effect_End(void) {
 
 /* func_801EF52C */
 MATCH static void BMagic_MainCannonBlastUpdate(void) {
-    StepHandlers3 handlers;
+    BMagicMainCannonStepHandlers handlers;
 
     handlers  = s_BMagicMainCannonBlastStepHandlers;
     g_Scripts = BATTLE_SCRIPT_TABLE;
@@ -222,9 +226,9 @@ MATCH static void func_801EF6A4(void) {
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.inc.c"
 
 /* D_801EEC10 */
-static const StepHandlers3 s_BMagicMainCannonShellStepHandlers = {{BMagic_MainCannonShellAim, BMagic_MainCannonShellFly, Effect_End}};
+static const BMagicMainCannonStepHandlers s_BMagicMainCannonShellStepHandlers = {{BMagic_MainCannonShellAim, BMagic_MainCannonShellFly, Effect_End}};
 /* D_801EEC1C */
-static const StepHandlers3 s_BMagicMainCannonBlastStepHandlers = {{BMagic_MainCannonBlastStart, func_801EF6A4, Effect_TickDownAndClear}};
+static const BMagicMainCannonStepHandlers s_BMagicMainCannonBlastStepHandlers = {{BMagic_MainCannonBlastStart, func_801EF6A4, Effect_TickDownAndClear}};
 
 /* D_801EF72C */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_MainCannonShellUpdate, BMagic_MainCannonBlastUpdate};

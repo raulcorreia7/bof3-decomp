@@ -21,7 +21,7 @@ BMagic_BlizzardShardStart = { addr = 0x801EEFB8, type = "func", source = "After 
 BMagic_BlizzardShardGrow = { addr = 0x801EF2CC, type = "func", source = "Blizzard effect routine: shard grow. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountDownTickerAndStep = { addr = 0x801EF348, type = "func", source = "Counts the effect ticker (byte 0x0B) down and advances header.step (byte 0x02) at zero in magic096 (Blizzard)." }
 Effect_CountDownTimerStep = { addr = 0x801EF394, type = "func", source = "Counts the effect timer (byte 0x09) down and advances header.step (byte 0x02) at zero in magic096 (Blizzard)." }
-Effect_CountDownAndEnd = { addr = 0x801EF3E0, type = "func", source = "Counts the effect counter (byte 0x0A) down; at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic096 (Blizzard)." }
+Effect_WaitThenEnd = { addr = 0x801EF3E0, type = "func", source = "Counts the effect counter (byte 0x0A) down; at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic096 (Blizzard)." }
 BMagic_BlizzardShardSetMatrix = { addr = 0x801EF43C, type = "func", source = "Pushes the shard's rotation and position as the GTE matrix in magic096 (Blizzard)." }
 BMagic_BlizzardShardDrawCrystal = { addr = 0x801EF4FC, type = "func", source = "Blizzard effect routine: shard draw crystal. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SetActorMatrix = { addr = 0x801EFA8C, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic096 (Blizzard)." }

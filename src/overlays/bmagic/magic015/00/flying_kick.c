@@ -3,7 +3,7 @@
 
 /* func_801EECA0 */
 MATCH void BMagic_ChargeUpdate(void) {
-    StepHandlers4 table = g_BMagicChargeTaskModeHandlers;
+    BMagicFlyingKickModeHandlers table = g_BMagicChargeTaskModeHandlers;
 
     SYS_DISPATCH_TASK(table.steps, mode, g_Self);
 }
@@ -68,7 +68,7 @@ MATCH static void BMagic_ChargeEnd(void) {
 
 /* func_801EF248 */
 MATCH void BMagic_RestTaskB(void) {
-    StepHandlers4 table = g_BMagicRestTaskBStepHandlers;
+    BMagicFlyingKickModeHandlers table = g_BMagicRestTaskBStepHandlers;
 
     SYS_DISPATCH_TASK(table.steps, mode, g_Self);
 }
@@ -120,7 +120,7 @@ MATCH static void Effect_StartPlaying_801EF610(void) {
 
 /* func_801EF644 */
 MATCH void BMagic_FlyingKickUpdate(void) {
-    StepHandlers4 table = g_BMagicFlyingKickTaskModeHandlers;
+    BMagicFlyingKickModeHandlers table = g_BMagicFlyingKickTaskModeHandlers;
 
     SYS_DISPATCH_TASK(table.steps, mode, g_Self);
 }
@@ -177,7 +177,7 @@ MATCH static void Effect_StartPlaying_801EF9B0(void) {
 
 /* func_801EFA28 */
 MATCH void BMagic_ChargeLeadUpdate(void) {
-    StepHandlers8 handlers = g_BMagicChargeLeadStepHandlers;
+    BMagicChargeLeadStepHandlers handlers = g_BMagicChargeLeadStepHandlers;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -302,7 +302,7 @@ MATCH static void Effect_End(void) {
 
 /* func_801EFF1C */
 MATCH void BMagic_ChargeTrailUpdate(void) {
-    StepHandlers5 handlers;
+    BMagicChargeTrailStepHandlers handlers;
 
     handlers = g_BMagicChargeTrailStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

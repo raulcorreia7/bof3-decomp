@@ -6,8 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The scratch shade the screen fade draws with. */
-extern s16           D_1F800004;
-extern StepHandlers6 D_801EEC04;
+extern s16                        D_1F800004;
+extern BMagicSequenceModeHandlers D_801EEC04;
 
 /* Six points. */
 extern Offset2 D_801F04A4[6];

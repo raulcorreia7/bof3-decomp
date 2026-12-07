@@ -4,6 +4,6 @@
 char g_AreaActionFindFormat[4] = "%d";
 
 /* D_80195F10 */
-StepHandlers5 g_AreaActionAltStepHandlers = {
+AreaActionStepHandlers g_AreaActionAltStepHandlers = {
     AreaAction_RollAltStep, AreaAction_FindSmall, AreaAction_FindLarge, AreaAction_End, AreaAction_WaitMessage,
 };

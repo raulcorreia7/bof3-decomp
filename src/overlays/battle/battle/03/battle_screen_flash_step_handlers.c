@@ -5,7 +5,7 @@
 
 /* 0x801D0F20 */
 /* D_801D0F20 */
-StepHandlers3 g_BattleScreenFlashStepHandlers = {
+BattleScreenEffectStepHandlers g_BattleScreenFlashStepHandlers = {
     Battle_StartScreenFlash,
     Battle_RaiseScreenFlash,
     Battle_LowerScreenFlash,
@@ -13,7 +13,7 @@ StepHandlers3 g_BattleScreenFlashStepHandlers = {
 
 /* 0x801D0F2C */
 /* D_801D0F2C */
-StepHandlers3 g_BattleScreenFadeStepHandlers = {
+BattleScreenEffectStepHandlers g_BattleScreenFadeStepHandlers = {
     Battle_StartScreenFade,
     Battle_RaiseScreenFade,
     Battle_HoldScreenFade,
@@ -21,7 +21,7 @@ StepHandlers3 g_BattleScreenFadeStepHandlers = {
 
 /* 0x801D0F38 */
 /* D_801D0F38 */
-StepHandlers3 g_BattleScreenEffectModeStepHandlers = {
+BattleScreenEffectStepHandlers g_BattleScreenEffectModeStepHandlers = {
     func_801E6B28,
     Battle_ScreenFlashWaitAnim,
     Battle_ScreenFlashCountdown,
@@ -29,13 +29,13 @@ StepHandlers3 g_BattleScreenEffectModeStepHandlers = {
 
 /* 0x801D0F44 */
 /* D_801D0F44 */
-StepHandlers5 g_BattleAilmentActorStepHandlers = {
+BattleAilmentStepHandlers g_BattleAilmentActorStepHandlers = {
     Battle_WaitAilment, Battle_StartAilmentActor, Battle_RestartAilmentActor, Battle_RunAilmentActor, Battle_WaitAilmentEffect,
 };
 
 /* 0x801D0F58 */
 /* D_801D0F58 */
-StepHandlers5 g_BattleAilmentModeStepHandlers = {
+BattleAilmentStepHandlers g_BattleAilmentModeStepHandlers = {
     Battle_GhostStart, Battle_GhostWait, Battle_GhostLoad, Battle_GhostApply, Battle_GhostGrow,
 };
 
@@ -53,7 +53,7 @@ BattlePanelModeHandlers g_BattlePanelModeHandlers = {
 
 /* 0x801D0FA0 */
 /* D_801D0FA0 */
-StepHandlers3 g_BattlePartyPanelStepHandlers = {
+BattlePanelStepHandlers g_BattlePartyPanelStepHandlers = {
     Battle_SlideInPartyPanel,
     Battle_HoldPartyPanel,
     Battle_DoNothing,
@@ -61,21 +61,21 @@ StepHandlers3 g_BattlePartyPanelStepHandlers = {
 
 /* 0x801D0FAC */
 /* D_801D0FAC */
-StepHandlers3 g_BattleMenuRowsPanelStepHandlers = {
+BattlePanelStepHandlers g_BattleMenuRowsPanelStepHandlers = {
     Battle_DrawMenuPanels,
     Battle_AnimatePanels,
     Battle_DoNothing,
 };
 
 /* 0x801D0FB8 */
-StepHandlers3 D_801D0FB8 = {
+BattlePanelStepHandlers D_801D0FB8 = {
     Battle_DoNothing,
     func_801E949C,
     Battle_DoNothing,
 };
 
 /* 0x801D0FC4 */
-StepHandlers3 D_801D0FC4 = {
+BattlePanelStepHandlers D_801D0FC4 = {
     Battle_DoNothing_801E9530,
     Battle_DrawEventPanelMessage,
     Battle_DoNothing,
@@ -92,7 +92,7 @@ Callback g_BattleEnemyPanelStepHandlers[4] = {
 
 /* 0x801D0FE0 */
 /* D_801D0FE0 */
-StepHandlers3 g_BattleMemberPanelStepHandlers = {
+BattlePanelStepHandlers g_BattleMemberPanelStepHandlers = {
     Battle_SetPanelGauges,
     Battle_ShowMemberPanel,
     Battle_MovePanel,
@@ -108,7 +108,7 @@ BattlePanelTaskStepHandlers g_BattlePanelTaskForwarders = {
 
 /* 0x801D0FF8 */
 /* D_801D0FF8 */
-StepHandlers3 g_BattleEventPanelStepHandlers = {
+BattlePanelStepHandlers g_BattleEventPanelStepHandlers = {
     Battle_SlideInEventPanel,
     Battle_DoNothing_801EA76C,
     Battle_SlideOutEventPanel,
@@ -116,7 +116,7 @@ StepHandlers3 g_BattleEventPanelStepHandlers = {
 
 /* 0x801D1004 */
 /* D_801D1004 */
-StepHandlers4 g_BattleMessagePanelStepHandlers = {
+BattleMessagePanelStepHandlers g_BattleMessagePanelStepHandlers = {
     Battle_WaitMessage,
     Battle_SlideInMessagePanel,
     Battle_HoldMessagePanel,

@@ -67,7 +67,7 @@ static inline void Effect_CountUpTimer(void) {
         work->header.step = work->header.step + 1;  \
     }
 
-void Effect_CountDownAndMarkDamaged(void);
+void Effect_WaitThenDamage(void);
 void Effect_CountDownTimerStep(void);
 
 #endif

@@ -75,9 +75,9 @@ Party_JoinNinaYoung = { addr = 0x801FD30C, type = "func", source = "Adds Nina Yo
 Party_JoinMomo = { addr = 0x801FD32C, type = "func", source = "Adds Momo to the party." }
 Party_JoinPeco = { addr = 0x801FD34C, type = "func", source = "Adds Peco to the party." }
 Party_JoinRyuYoung = { addr = 0x801FD36C, type = "func", source = "Adds Ryu Young to the party." }
-Party_LoadAndJoinMomo = { addr = 0x801FD38C, type = "func", source = "Loads the young party archives, rebuilds the battlers and joins Momo." }
-Scene_JoinNinaYoung = { addr = 0x801FD3C8, type = "func", source = "Loads the RyuYoung, NinaYoung and Momo archives, rebuilds the field battlers and joins young Nina; Party_LoadAndJoinNinaYoung only joins her." }
-Party_LoadAndJoinPeco = { addr = 0x801FD404, type = "func", source = "Loads the young party archives with Peco, rebuilds the battlers and joins Peco." }
+Party_LoadMomo = { addr = 0x801FD38C, type = "func", source = "Loads the young party archives, rebuilds the battlers and joins Momo." }
+Scene_JoinNinaYoung = { addr = 0x801FD3C8, type = "func", source = "Loads the RyuYoung, NinaYoung and Momo archives, rebuilds the field battlers and joins young Nina; Party_LoadNinaYoung only joins her." }
+Party_LoadPeco = { addr = 0x801FD404, type = "func", source = "Loads the young party archives with Peco, rebuilds the battlers and joins Peco." }
 Party_JoinGarr = { addr = 0x801FD440, type = "func", source = "Adds Garr to the party." }
 Scene_JoinNina = { addr = 0x801FD460, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild and joins character 1 (CHAR_ID_NINA_YOUNG) with Party_MemberJoin, without the palette restage of Scene_JoinAdultNina." }
 Scene_JoinNina_801FD49C = { addr = 0x801FD49C, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild and joins character 1 (CHAR_ID_NINA_YOUNG) with Party_MemberJoin, without the palette restage of Scene_JoinAdultNina." }

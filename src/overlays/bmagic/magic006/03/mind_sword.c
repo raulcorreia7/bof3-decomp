@@ -1,9 +1,21 @@
 /* magic006: one source file; the bytes show no boundary inside this image. */
 #include "magic006_03.h"
 
-static const StepHandlers6 s_BMagicMindSwordBladeStepHandlers;
-static const StepHandlers3 s_BMagicMindSwordSparkStepHandlers;
-static const StepHandlers4 s_BMagicMindSwordFlashStepHandlers;
+typedef struct BMagicMindSwordBladeStepHandlers {
+    Callback steps[6];
+} BMagicMindSwordBladeStepHandlers;
+
+typedef struct BMagicMindSwordSparkStepHandlers {
+    Callback steps[3];
+} BMagicMindSwordSparkStepHandlers;
+
+typedef struct BMagicMindSwordFlashStepHandlers {
+    Callback steps[4];
+} BMagicMindSwordFlashStepHandlers;
+
+static const BMagicMindSwordBladeStepHandlers s_BMagicMindSwordBladeStepHandlers;
+static const BMagicMindSwordSparkStepHandlers s_BMagicMindSwordSparkStepHandlers;
+static const BMagicMindSwordFlashStepHandlers s_BMagicMindSwordFlashStepHandlers;
 
 static void BMagic_MindSwordStart(void);
 static void BMagic_MindSwordSparkDraw(void);
@@ -45,7 +57,7 @@ static void BMagic_MindSwordBladeDrawLead(void);
 
 /* func_801EEE48 */
 MATCH static void BMagic_MindSwordBladeUpdate(void) {
-    StepHandlers6 handlers;
+    BMagicMindSwordBladeStepHandlers handlers;
 
     handlers = s_BMagicMindSwordBladeStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -308,7 +320,7 @@ MATCH static void BMagic_MindSwordBladeDraw(void) {
 
 /* func_801F0064 */
 MATCH static void BMagic_MindSwordSparkUpdate(void) {
-    StepHandlers3 handlers;
+    BMagicMindSwordSparkStepHandlers handlers;
 
     handlers = s_BMagicMindSwordSparkStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -388,7 +400,7 @@ MATCH static void BMagic_MindSwordSparkDraw(void) {
 
 /* func_801F04F4 */
 MATCH static void BMagic_MindSwordFlashUpdate(void) {
-    StepHandlers4 handlers;
+    BMagicMindSwordFlashStepHandlers handlers;
 
     handlers = s_BMagicMindSwordFlashStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -459,12 +471,12 @@ MATCH static void BMagic_MindSwordFlashDraw(void) {
 }
 
 /* D_801EEC04 */
-static const StepHandlers6 s_BMagicMindSwordBladeStepHandlers = {
+static const BMagicMindSwordBladeStepHandlers s_BMagicMindSwordBladeStepHandlers = {
     {BMagic_MindSwordBladeAppear, BMagic_MindSwordBladeSpin, func_801EF0B8, BMagic_MindSwordBladeFly, BMagic_MindSwordBladeBurst, Effect_TickOnTimerZero}};
 /* D_801EEC1C */
-static const StepHandlers3 s_BMagicMindSwordSparkStepHandlers = {{BMagic_MindSwordSparkStart, BMagic_MindSwordSparkGrow, Effect_CountDownTimer}};
+static const BMagicMindSwordSparkStepHandlers s_BMagicMindSwordSparkStepHandlers = {{BMagic_MindSwordSparkStart, BMagic_MindSwordSparkGrow, Effect_CountDownTimer}};
 /* D_801EEC28 */
-static const StepHandlers4 s_BMagicMindSwordFlashStepHandlers = {{func_801F05A4, BMagic_MindSwordFlashGrow, Effect_NextStepOnLastTick, Effect_TickOnTimerZero_801F0684}};
+static const BMagicMindSwordFlashStepHandlers s_BMagicMindSwordFlashStepHandlers = {{func_801F05A4, BMagic_MindSwordFlashGrow, Effect_NextStepOnLastTick, Effect_TickOnTimerZero_801F0684}};
 
 /* D_801F0A24 */
 Callback g_BMagicEffectModeHandlers[3] = {BMagic_MindSwordBladeUpdate, BMagic_MindSwordSparkUpdate, BMagic_MindSwordFlashUpdate};
