@@ -197,7 +197,7 @@ MATCH static void Area_DeisRayStart(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
 }
 
-MATCH void func_801F35B0(void) {
+MATCH static void func_801F35B0(void) {
     Actor* task;
     s32    count;
 

@@ -99,6 +99,5 @@ extern CaptureRect D_801F5F58[];
 extern u8          D_801F6520;
 
 void Area_UpdateSpawn(void);
-void func_801F35B0(void);
 
 #endif
