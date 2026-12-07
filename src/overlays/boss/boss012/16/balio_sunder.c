@@ -24,7 +24,7 @@ MATCH static void Boss_BalioSunderInitEnemyScript(void) {
     u8*           spad;
 
     work = g_BattleCurrentEnemy;
-    spad = SELF_BYTES;
+    spad = SELF(u8);
     EnemyBattler_SetScript(work, g_BossBalioSunderEnemyScript, Boss_EnemyScriptMode, g_BossBalioSunderEnemyActions);
     GFX_PaletteStartAnimation(spad, g_BossBalioSunderPaletteAnimation);
     ACTOR_SET_MODE(2);

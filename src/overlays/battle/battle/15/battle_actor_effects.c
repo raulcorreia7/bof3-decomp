@@ -115,7 +115,7 @@ MATCH static void Battle_JumpAttackAscend(void) {
 /* func_800A87D4 */
 MATCH static void Battle_JumpAttackStrike(void) {
     u8*              type;
-    u8*              work;
+    PartyMember*     work;
     BattleWorkImage* slot;
     u32              index;
 
@@ -131,12 +131,12 @@ MATCH static void Battle_JumpAttackStrike(void) {
         g_BattleEffects[index & BYTE_MASK].sub.sub_step = 0;
         g_BattleEffects[index & BYTE_MASK].pick.vars    = 0;
         g_BattleEffects[index & BYTE_MASK].header.flags = g_BattleEffects[index & BYTE_MASK].header.flags & 0xBF;
-        work                                            = SELF_BYTES;
-        g_BattleEffects[index & BYTE_MASK].target.bytes = work;
-        g_BattleEffects[index & BYTE_MASK].param.timer  = ((PartyMember*)work)->param.timer;
-        work                                            = SELF_BYTES;
-        if (((PartyMember*)work)->param.timer != 0) {
-            ((PartyMember*)work)->param.timer--;
+        work                                            = SELF(PartyMember);
+        g_BattleEffects[index & BYTE_MASK].target.party = work;
+        g_BattleEffects[index & BYTE_MASK].param.timer  = work->param.timer;
+        work                                            = SELF(PartyMember);
+        if (work->param.timer != 0) {
+            work->param.timer--;
         }
     }
     type = &g_Battle.target_selector;

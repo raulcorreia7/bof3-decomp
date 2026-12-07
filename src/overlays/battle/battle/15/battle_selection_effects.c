@@ -145,29 +145,29 @@ MATCH static void func_800AE574(void) {
 MATCH static void func_800AE640(void) {
     /* FAKE: Pin the battle work pointer to $a0; clean C left
      * the long-lived pointer in $a1 while $a0 stayed free. */
-    FAKE_REG(u8*, work, "a0");
-    u8  step;
-    u8* tail;
-    u32 counter;
-    u16 sum;
-    u8  count;
+    FAKE_REG(PartyMember*, work, "a0");
+    u8           step;
+    PartyMember* tail;
+    u32          counter;
+    u16          sum;
+    u8           count;
 
-    work = SELF_BYTES;
-    if (((PartyMember*)work)->timer < 8) {
-        ((PartyMember*)work)->timer++;
-        work = SELF_BYTES;
+    work = SELF(PartyMember);
+    if (work->timer < 8) {
+        work->timer++;
+        work = SELF(PartyMember);
     }
-    step                                 = ((PartyMember*)work)->arg.count + 1;
-    counter                              = ((PartyMember*)work)->vars[1] + 2;
-    sum                                  = ((PartyMember*)work)->screen_y.value + counter;
-    ((PartyMember*)work)->arg.count      = step;
-    ((PartyMember*)work)->vars[1]        = counter;
-    ((PartyMember*)work)->screen_y.value = sum;
+    step                 = work->arg.count + 1;
+    counter              = work->vars[1] + 2;
+    sum                  = work->screen_y.value + counter;
+    work->arg.count      = step;
+    work->vars[1]        = counter;
+    work->screen_y.value = sum;
     if (step == 12) {
-        tail                              = SELF_BYTES;
-        count                             = ((PartyMember*)tail)->header.mode;
-        ((PartyMember*)tail)->vars[1]     = -6;
-        ((PartyMember*)tail)->header.mode = count + 1;
+        tail              = SELF(PartyMember);
+        count             = tail->header.mode;
+        tail->vars[1]     = -6;
+        tail->header.mode = count + 1;
     }
 }
 
