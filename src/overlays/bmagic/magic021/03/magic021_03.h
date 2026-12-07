@@ -4,7 +4,6 @@
 /* The bmagic/magic021/03 overlay. Only this image includes the file. */
 
 #include "overlays/bmagic/bmagic.h"
-#include "battle/bmagic.h"
 
 extern s16 g_ScratchPadHalves;
 extern s16 D_1F800004;

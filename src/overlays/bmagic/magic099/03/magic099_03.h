@@ -4,8 +4,6 @@
 /* The bmagic/magic099/03 overlay. Only this image includes the file. */
 
 #include "overlays/bmagic/bmagic.h"
-#include "overlays/battle/battle/15/battle_15.h"
-#include "slus/functions.h"
 
 /* The bolt's first segment length, and the flicker of the later ones: base plus or minus a random part. */
 #define BOLT_RADIUS       0x40

@@ -4,7 +4,6 @@
 /* The boss/boss028/16 overlay. */
 
 #include "overlays/boss/boss.h"
-#include "overlays/battle/battle.h"
 
 /* The scratchpad work area is the party member the boss moves; each use reloads the cell. */
 

@@ -4,8 +4,6 @@
 /* The bmagic/magic053/03 overlay. Only this image includes the file. */
 
 #include "overlays/bmagic/bmagic.h"
-#include "sys/scene.h"
-#include "battle/bmagic.h"
 
 extern s16          D_1F800004;
 extern u16          D_1F80000A;

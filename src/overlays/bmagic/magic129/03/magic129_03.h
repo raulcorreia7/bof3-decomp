@@ -4,7 +4,6 @@
 /* The bmagic/magic129/03 overlay. Only this image includes the file. */
 
 #include "overlays/bmagic/bmagic.h"
-#include "battle/bmagic.h"
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 /* D_801F05B8 */

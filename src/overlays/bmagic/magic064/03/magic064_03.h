@@ -3,7 +3,6 @@
 
 /* The bmagic/magic064/03 overlay. Only this image includes the file. */
 
-#include "area/area.h"
 #include "overlays/bmagic/bmagic.h"
 
 /* The twelve step callbacks at D_801EEC10, copied to the stack and indexed by the work state byte. */

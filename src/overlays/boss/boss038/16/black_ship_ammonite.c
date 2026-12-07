@@ -5,8 +5,6 @@
 /* func_800C1804 */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
 
-#include "game/enemy.h"
-
 static void Boss_AmmoniteUpdateEnemyScriptMode(u8 index);
 static void Boss_EnemyScriptMode(s32 mode);
 static void Boss_AmmoniteChooseBattleEnding(void);
@@ -87,8 +85,6 @@ MATCH void Boss_AmmoniteInstallBattleHooks(void) {
 MATCH static u8 Boss_AmmoniteRunBattleEvent(u32 mode) {
     return 0;
 }
-
-#include "scenario/state.h"
 
 /* func_800C1B10 */
 MATCH static void Boss_AmmoniteChooseBattleEnding(void) {

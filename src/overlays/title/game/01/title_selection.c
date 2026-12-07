@@ -1,5 +1,4 @@
 #include "game_01.h"
-#include "menu/save_data.h"
 
 /* The handler counts down the frontend timer. At zero, it selects fade phase
  * `3`, opens the window phase, rearms 900 ticks, and advances the state.
