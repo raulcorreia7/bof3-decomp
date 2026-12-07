@@ -6,6 +6,12 @@
 static void Area_UpdateRunGauge(void);
 static void Area_SteelBeachWalkLeaderStep(void);
 static u8   Area_StartTurn(s32 direction, s32 previous);
+static void Area_InteractStep(void);
+static bool Area_TryFreeFacingStep(void);
+static bool Area_GameRequestMenuOnInput(void);
+static void Area_ActorStopMoving(void);
+static bool Area_ActorTurnByPad(void);
+static void Area_UpdatePanelRun(void);
 
 /* func_801F4B00 */
 MATCH static void Area_UpdateStepGauge(void) {

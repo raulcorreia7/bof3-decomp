@@ -15,6 +15,7 @@ static void Boss_EndBattleSet2(void);
 static u8   Boss_RunBattleEventSet3(u32 mode);
 static void Boss_ChooseBattleEndingSet3(void);
 static void Boss_EndBattleSet3(void);
+static void func_800C2AA4(void);
 
 /* func_800C184C */
 #include "overlays/boss/shared/Boss_RunMode.h"

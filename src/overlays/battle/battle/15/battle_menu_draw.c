@@ -15,6 +15,7 @@ static void func_800B2C90(MenuPanelTask* task);
 static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patch, u8 hide_changes, MenuPanelTask* task);
 void        Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
 static void Battle_DrawUseEquipBoxes(s16 x, s16 y, u8 selected);
+static void Battle_DrawSelectionFrame(s16 x, s16 y, s32 width, s16 height, u8 color, u8 mask);
 
 MATCH u8 func_800B0058(void) {
     BATTLE_BATTLER_STEP_RULE(D_800B6C74, D_800B6C68, MEM_PTR(u8, 0x800E40CFu));

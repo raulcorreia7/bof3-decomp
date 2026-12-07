@@ -14,6 +14,8 @@ static s8  Scene_MountBoumoreSecondBegin(s32 x, s32 y);
 static s32  Scene_SpawnStandInAtMember(s32 member_index);
 static void func_801FC3B4(void);
 static void func_801FC410(void);
+static s32 Scene_BeginStep6WhenFourFlagsSet(void);
+static s32 Scene_BeginStep6WhenFourFlagsSet(void);
 
 /* func_801FB268 */
 MATCH static void Scene_Mode7Run(void) {

@@ -1,6 +1,9 @@
 /* magic053: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic053_03.h"
 
+static void Effect_SetActiveActorMatrix(void);
+
+
 static const StepHandlers3 s_BMagicLavaburstStepHandlers;
 
 /* func_801EEC10 */

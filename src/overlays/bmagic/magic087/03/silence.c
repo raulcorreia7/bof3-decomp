@@ -8,6 +8,7 @@ static void BMagic_SilenceStart(void);
 static void BMagic_SilenceDrawColumn(s32 phase);
 static void func_801EFF50(void);
 static void BMagic_SilenceDrawTriangle(void);
+static void BMagic_DispatchEffectModeAt6(void);
 
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 

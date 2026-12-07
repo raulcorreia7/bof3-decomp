@@ -7,6 +7,7 @@ static s32  Area_UpdateEffectRows(void);
 static s32  Area_GetCursor(s32* x, s32* y);
 static void Area_BlockRestore(s32 x, s32 y);
 static void func_801F431C(void);
+static void Area_BlockDropColumn(s32 x, s32 y);
 
 /* func_801F2CC4 */
 #include "overlays/area/shared/Area_RunMode.inc.c"

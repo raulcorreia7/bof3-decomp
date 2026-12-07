@@ -1,10 +1,6 @@
 #include "area027_13.h"
 #include "area/map.h"
 
-/* Alignment bytes between the two state tables; no reader. */
-const u8 D_801F2C18[4] = {0, 0, 0, 0};
-
-static void      Area_WallTrailOpen(void);
 static void      Area_WallTrailSpin(void);
 static void      Area_WallTrailStart(void);
 static void      Area_WallTrailArm(void);
@@ -220,7 +216,7 @@ MATCH static void Area_WallTrailSwing(void) {
 }
 
 /* func_801F33A8 */
-MATCH static void Area_WallTrailOpen(void) {
+MATCH void Area_WallTrailOpen(void) {
     s16 point[3];
     s32 u;
     s32 v;
@@ -425,3 +421,6 @@ MATCH void Area_DropInEvent1(void) {
         } break;
     }
 }
+
+/* Alignment bytes between the two state tables; no reader. */
+const u8 D_801F2C18[4] = {0, 0, 0, 0};

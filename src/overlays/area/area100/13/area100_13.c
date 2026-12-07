@@ -1,8 +1,6 @@
 /* area100: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area100_13.h"
 
-static void Area_WyndiaBasementBeamDraw(Vec3S32* pos, s32 height);
-
 static void Area_DrawMatrixLightPillar(s32* pos);
 
 /* func_801F2C30 */
@@ -20,7 +18,7 @@ MATCH static void Area_DispatchMode_801F2C7C(void) {
 }
 
 /* func_801F2CC0 */
-MATCH static s32 Area_WyndiaBasementBeamStart(void) {
+MATCH s32 Area_WyndiaBasementBeamStart(void) {
     s32 ground_z;
 
     SELF(Actor)->pos.x.fixed = TO_COORD(10);
@@ -31,7 +29,7 @@ MATCH static s32 Area_WyndiaBasementBeamStart(void) {
 }
 
 /* func_801F2D18 */
-MATCH static void Area_DrawActorLightPillar_801F2D18(void) {
+MATCH void Area_DrawActorLightPillar_801F2D18(void) {
     s32    pos[3];
     Actor* work = SELF(Actor);
 
@@ -88,7 +86,7 @@ MATCH static void Area_WyndiaBasementBeamHold(void) {
 }
 
 /* func_801F31E8 */
-MATCH static void Area_WyndiaBasementBeamDraw(Vec3S32* pos, s32 height) {
+MATCH void Area_WyndiaBasementBeamDraw(Vec3S32* pos, s32 height) {
     DVECTOR  last_inner;
     DVECTOR  last_outer;
     DVECTOR  inner;
@@ -140,7 +138,7 @@ MATCH static void Area_WyndiaBasementBeamDraw(Vec3S32* pos, s32 height) {
 }
 
 /* func_801F34FC */
-MATCH static void Area_WyndiaBasementChangeArea(void) {
+MATCH void Area_WyndiaBasementChangeArea(void) {
     s32 base;
     u8  state;
 
@@ -179,14 +177,6 @@ MATCH static void Area_WyndiaBasementSetEventFlag69(void) {
 #include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"
 #include "common.h"
 
-/* The 4 bytes from 0x801F2C18 to 0x801F2C1C. */
-const u8 D_801F2C18[4] = {
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-};
-
 /* func_801F369C */
 MATCH static void Area_WyndiaBasementPillarSpawn(void) {
     SpawnedActor* actor;
@@ -222,7 +212,7 @@ MATCH static void Area_SpawnActorB7(void) {
 }
 
 /* func_801F37AC */
-MATCH static void Area_WyndiaBasementChoiceDestination(void) {
+MATCH void Area_WyndiaBasementChoiceDestination(void) {
     s8 choice;
 
     choice             = g_UIMessageChoice;
@@ -404,3 +394,11 @@ u8 D_801F4F3C[44] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xD8, 0x40,
                      0x00, 0x00, 0xF4, 0x4E, 0x1F, 0x80, 0x2C, 0x3C, 0x1F, 0x80, 0x04, 0x00, 0x05, 0x00, 0x06, 0x00, 0x08, 0x00, 0xFF, 0xFF, 0x00, 0x00};
 
 Callback D_801F4F68[2] = {Area_ActorSnapToGround, Area_DrawActorLightPillar};
+
+/* The 4 bytes from 0x801F2C18 to 0x801F2C1C. */
+const u8 D_801F2C18[4] = {
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+};
