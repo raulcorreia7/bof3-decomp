@@ -7,8 +7,8 @@
 /*
  * Save-image frame and its checksum.
  *
- * The record frame is the RAM image of a save file: `&g_Zenny - 0x878`, so
- * the notes' `+0x878` zenny is frame-relative. The card driver proves the frame
+ * The record frame is the RAM image of a save file: `&g_Zenny - 0x878`, which is
+ * `&g_SaveData - SAVE_CHECKSUM_FIRST`, so the notes' `+0x878` zenny is frame-relative. The card driver proves the frame
  * by writing the "SC" magic into it, and START.EMI's checksum routine
  * (0x801E5A00) closes the loop by treating `frame + 0x8E8` as the play clock,
  * which is exactly g_PlayClock at 0x80144FC0.
@@ -47,6 +47,10 @@ STATIC_ASSERT(save_frame_fish_best_catch, DECOMP_OFFSETOF(SaveData, fish_best_ca
 STATIC_ASSERT(save_frame_celerity_timer, DECOMP_OFFSETOF(SaveData, celerity_timer) + SAVE_CHECKSUM_FIRST == SAVE_CELERITY_TIMER);
 STATIC_ASSERT(save_frame_bonebreak_timer, DECOMP_OFFSETOF(SaveData, bonebreak_timer) + SAVE_CHECKSUM_FIRST == SAVE_BONEBREAK_TIMER);
 STATIC_ASSERT(save_frame_fairy_jobs, DECOMP_OFFSETOF(SaveData, fairy_jobs) + SAVE_CHECKSUM_FIRST == SAVE_FAIRY_JOB);
+STATIC_ASSERT(save_frame_menu_flags, DECOMP_OFFSETOF(SaveData, party.menu_flags) + SAVE_CHECKSUM_FIRST == 0x881);
+STATIC_ASSERT(save_frame_found_genes, DECOMP_OFFSETOF(SaveData, found_genes) + SAVE_CHECKSUM_FIRST == 0xE70);
+STATIC_ASSERT(save_frame_summary, DECOMP_OFFSETOF(SaveData, summary) + SAVE_CHECKSUM_FIRST == 0xEA0);
+STATIC_ASSERT(save_frame_summary_clock, DECOMP_OFFSETOF(SaveData, summary.play_clock) + SAVE_CHECKSUM_FIRST == 0xEAC);
 STATIC_ASSERT(save_frame_block, sizeof(SaveData) == SAVE_BLOCK_SIZE);
 
 #endif

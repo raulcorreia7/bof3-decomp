@@ -26,32 +26,38 @@
 
 /* UI_WindowDraw frame_flags: the low nibble is the frame style, bits 4-7 cut one corner each.
  * UI_WindowDrawOutline uses its own corner order (see UI_WINDOW_OUTLINE_* below). */
-#define UI_WINDOW_OPEN_TOP_LEFT      0x80
-#define UI_WINDOW_OPEN_BOTTOM_LEFT   0x20
-#define UI_WINDOW_OPEN_BOTTOM_RIGHT  0x10
-#define UI_WINDOW_OPEN_ALL           0xF0
-#define UI_WINDOW_STYLE_PLAIN        0
-#define UI_WINDOW_STYLE_DARK         1
-#define UI_WINDOW_STYLE_TRANSLUCENT  2
+#define UI_WINDOW_OPEN_TOP_LEFT             0x80
+#define UI_WINDOW_OPEN_BOTTOM_LEFT          0x20
+#define UI_WINDOW_OPEN_TOP_RIGHT            0x40
+#define UI_WINDOW_OPEN_BOTTOM_RIGHT         0x10
+#define UI_WINDOW_OPEN_ALL                  0xF0
+#define UI_WINDOW_STYLE_MASK                0x0F
+#define UI_WINDOW_STYLE_PLAIN               0
+#define UI_WINDOW_STYLE_DARK                1
+#define UI_WINDOW_STYLE_TRANSLUCENT         2
 
 /* UI_WindowDrawOutline flags: bit 0 blends the edge pieces, bits 4-7 cut the corners in this order. */
-#define UI_WINDOW_OUTLINE_OPEN_ALL   0xF0
-#define UI_WINDOW_OUTLINE_BLEND      0x01
+#define UI_WINDOW_OUTLINE_OPEN_TOP_LEFT     0x10
+#define UI_WINDOW_OUTLINE_OPEN_TOP_RIGHT    0x20
+#define UI_WINDOW_OUTLINE_OPEN_BOTTOM_LEFT  0x40
+#define UI_WINDOW_OUTLINE_OPEN_BOTTOM_RIGHT 0x80
+#define UI_WINDOW_OUTLINE_OPEN_ALL          0xF0
+#define UI_WINDOW_OUTLINE_BLEND             0x01
 
 /* UI_SpriteDraw and UI_SpriteDrawRun flags: bit 0 picks the second sprite page, bit 1 the second CLUT row. */
-#define UI_SPRITE_ALT_PAGE           0x01
-#define UI_SPRITE_ALT_CLUT           0x02
+#define UI_SPRITE_ALT_PAGE                  0x01
+#define UI_SPRITE_ALT_CLUT                  0x02
 
 /* The sprite ids UI_SpriteDraw takes: the frame pieces by the edge they sit on, and the row marks. */
-#define UI_SPRITE_FRAME_TOP_EDGE     1
-#define UI_SPRITE_FRAME_LEFT_EDGE    4
-#define UI_SPRITE_FRAME_BOTTOM_LEFT  5
-#define UI_SPRITE_FRAME_BOTTOM_EDGE  6
-#define UI_SPRITE_FRAME_RIGHT_TOP    0x20
-#define UI_SPRITE_FRAME_RIGHT_EDGE   0x21
-#define UI_SPRITE_FRAME_BOTTOM_RIGHT 0x22
-#define UI_SPRITE_MARK_LEFT          0x32
-#define UI_SPRITE_MARK_RIGHT         0x34
+#define UI_SPRITE_FRAME_TOP_EDGE            1
+#define UI_SPRITE_FRAME_LEFT_EDGE           4
+#define UI_SPRITE_FRAME_BOTTOM_LEFT         5
+#define UI_SPRITE_FRAME_BOTTOM_EDGE         6
+#define UI_SPRITE_FRAME_RIGHT_TOP           0x20
+#define UI_SPRITE_FRAME_RIGHT_EDGE          0x21
+#define UI_SPRITE_FRAME_BOTTOM_RIGHT        0x22
+#define UI_SPRITE_MARK_LEFT                 0x32
+#define UI_SPRITE_MARK_RIGHT                0x34
 
 /* Actor_PaletteFadesApply */
 /* func_8019625C */
