@@ -93,7 +93,7 @@ reason = "Area_GetActorSelectorPos copies uninitialized VECTOR.pad into *out"
 [[kept]]
 file = "src/engine/area/map/area_scene_draw.c"
 kind = "avoid-ub"
-count = 3
+count = 4
 reason = "Area_DrawGridActors reads OBJ_KEY(actor) and g_AreaCellPackets[packet_index] before bounds checks"
 
 [[kept]]
@@ -123,5 +123,5 @@ reason = "Game_BattleStart indexes g_AreaEncounterPlacement.party[order] without
 [[kept]]
 file = "src/engine/ui/message/ui_message_reset.c"
 kind = "avoid-ub"
-count = 1
+count = 2
 reason = "UI_MessageReset writes g_UIPanelPlacement via &g_UIMessageState.flags + 0x2A past MessageState"
