@@ -18,7 +18,9 @@ Actions (one per function, the first that applies):
   unused-export     extern, no use anywhere, a prototype in a header: the module's API, kept
   ok                nothing differs
 
-Usage: tools/linkage_audit.py [--tsv PATH] [--count]
+Usage: tools/linkage_audit.py [--tsv PATH] [--asm]
+
+--asm also reads build/asm (present once a disc is extracted) for callers no C file shows.
 """
 
 from __future__ import annotations
@@ -74,10 +76,22 @@ def asm_references(
     return found
 
 
-def audit(root: Path) -> list[dict[str, str]]:
-    texts = {n: cl.drop_dead(ctext.read(root, n)) for n in ctext.tracked_c(root)}
+def audit(root: Path, use_asm: bool = False) -> list[dict[str, str]]:
+    texts = {n: ctext.read(root, n) for n in ctext.tracked_c(root)}
     rows, borrowed = cl.symbol_rows(root)
     images = cl.image_of(root)
+    return classify(texts, rows, borrowed, images, root if use_asm else None)
+
+
+def classify(
+    texts: dict[str, str],
+    rows: dict[str, set[str]],
+    borrowed: dict[str, set[str]],
+    images: dict[str, str],
+    asm_root: Path | None = None,
+) -> list[dict[str, str]]:
+    """Return one row per function; texts maps path to source, images maps a unit to its image."""
+    texts = {n: cl.drop_dead(t) for n, t in texts.items()}
     tree = decls.Tree(texts)
     cl.BODIES.clear()
     for found in tree.decls.values():
@@ -117,10 +131,14 @@ def audit(root: Path) -> list[dict[str, str]]:
             table_users[n].add(image)
     c_names = {n for n, f in tree.decls.items() if any(d.kind == "def" for d in f)}
     stems = {Path(u).stem for u in units}
-    asm = asm_references(root, set(images.values()), c_names, stems)
+    asm = (
+        asm_references(asm_root, set(images.values()), c_names, stems)
+        if asm_root
+        else {}
+    )
     out = []
     for name, found in sorted(tree.decls.items()):
-        if name in tree.macros or cl.ADDRESS.fullmatch(name) and False:
+        if name in tree.macros:
             continue
         defs = [d for d in found if d.kind == "def" and not cl.is_header(d.file)]
         if not defs or any(d.file.endswith(".inc.c") for d in defs):
@@ -194,7 +212,7 @@ def audit(root: Path) -> list[dict[str, str]]:
             for u in owners
         ):
             action = "duplicate-proto"
-        elif c_elsewhere and not header_protos:
+        elif (users or macro_use) and not header_protos:
             action = "no-header-proto"
         elif any(
             p.unspecified for p in protos if p.params == () and cl.is_header(p.file)
@@ -223,7 +241,7 @@ def main() -> int:
     if args[:1] in (["-h"], ["--help"]):
         print(__doc__.strip())
         return 0
-    result = audit(repo_layout().root)
+    result = audit(repo_layout().root, "--asm" in args)
     if "--tsv" in args:
         path = Path(args[args.index("--tsv") + 1])
         path.parent.mkdir(parents=True, exist_ok=True)
