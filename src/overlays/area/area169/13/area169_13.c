@@ -6,7 +6,8 @@ MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F3A90, SELF(Actor)->header.step);
 }
 
-#include "overlays/area/shared/func_801F2C48.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/func_801F2C48.inc.c"
 
 MATCH void func_801F2C48(void) {
     Actor* work;
@@ -30,9 +31,8 @@ MATCH void func_801F2C48(void) {
 }
 
 /* func_801F2DCC */
+#include "overlays/area/shared/Actor_AdvanceWhenPartyNear.inc.c"
 
-#include "overlays/area/shared/Actor_AdvanceWhenPartyNear.h"
+#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.h"
-
-#include "overlays/area/shared/Actor_AdvanceWhenPartyAway.h"
+#include "overlays/area/shared/Actor_AdvanceWhenPartyAway.inc.c"

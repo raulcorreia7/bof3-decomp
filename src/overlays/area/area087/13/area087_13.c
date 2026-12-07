@@ -1,9 +1,9 @@
 /* area087: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area087_13.h"
 
-#include "overlays/area/shared/UI_MessageClearOnCancel.h"
+#include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
-#include "overlays/area/shared/Fishing_ShowLocation.h"
+#include "overlays/area/shared/Fishing_ShowLocation.inc.c"
 
 MATCH void func_801F2C6C(void) {
     s8*            state;
@@ -98,7 +98,8 @@ MATCH void func_801F2C6C(void) {
     }
 }
 
-#include "overlays/area/shared/Area_RunCellTypeStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunCellTypeStep.inc.c"
 
 MATCH void func_801F2F20(void) {
     AREA_RUN_CELL_TYPE_STEP(D_801F5734);
@@ -113,7 +114,8 @@ MATCH void func_801F3094(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-#include "overlays/area/shared/WorldMap_SelectKeyScript.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/WorldMap_SelectKeyScript.inc.c"
 
 static void Actor_SetScreenOrigin(void);
 static void Area_RunStep(void);
@@ -131,19 +133,18 @@ MATCH void func_801F3120(void) {
     WORLD_MAP_SELECT_KEY_SCRIPT(D_801F4DAC);
 }
 
-#include "overlays/area/shared/Area_WidenActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RestartOnEntry.inc.c"
 
-#include "overlays/area/shared/Area_RequestRestartOnEntryChange.h"
+#include "overlays/area/shared/Actor_ZoomOut.inc.c"
 
-#include "overlays/area/shared/Actor_ZoomOut.h"
-
-#include "overlays/area/shared/Actor_SetScreenOrigin.h"
+#include "overlays/area/shared/Actor_SetScreenOrigin.inc.c"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3450 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
-#include "overlays/area/shared/Actor_NextStep.h"
+#include "overlays/area/shared/Actor_NextStep.inc.c"
 
 /* Area_RunStepAndSubStep_801F34D4 */
 /* Area_RunStepAndSubStep_801F34D4 */
@@ -158,19 +159,17 @@ MATCH void Area_RunStepAndSubStep_801F34D4(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenLeft.h"
+#include "overlays/area/shared/Actor_SlideScreenLeft.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.h"
+#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
 
-#include "overlays/area/shared/Area_Update.h"
-
-#include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
+#include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F36C0 */
-#include "overlays/area/shared/Area_UpdateSubStepByWork0.h"
+#include "overlays/area/shared/Area_UpdateSubStepByWork0.inc.c"
 
-#include "overlays/area/shared/Actor_SetScreenBottom.h"
+#include "overlays/area/shared/Actor_SetScreenBottom.inc.c"
 
 /* func_801F3784 */
 MATCH void Area_RaiseHUDBanner(void) {
@@ -185,12 +184,8 @@ MATCH void Area_RaiseHUDBanner(void) {
     Area_DrawHUDBanner(92, SELF(Actor)->screen_y);
 }
 
-#include "overlays/area/shared/Area_CountHUDBannerHold.h"
+#include "overlays/area/shared/Area_CountHUDBannerHold.inc.c"
 
-#include "overlays/area/shared/Area_StepHUDBannerDown.h"
+#include "overlays/area/shared/Area_StepHUDBannerDown.inc.c"
 
-#include "overlays/area/shared/Area_DrawHUDSprite.h"
-
-#include "overlays/area/shared/Area_DrawHUD.h"
-
-#include "overlays/area/shared/Area_DrawGradientDiamond.h"
+#include "overlays/area/shared/Area_DrawHUDParts.inc.c"

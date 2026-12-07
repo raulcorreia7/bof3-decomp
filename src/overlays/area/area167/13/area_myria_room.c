@@ -237,7 +237,8 @@ MATCH static void Area_MyriaWorkersSetSceneMode2(void) {
     g_AreaSceneMode = 2;
 }
 
-#include "overlays/area/shared/Area_EndCutscene.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_EndCutscene.inc.c"
 
 MATCH static void func_801F3F58(void) {
     if (g_GameCellType == 2) {
@@ -356,7 +357,8 @@ MATCH static void Area_MyriaStationWorkersSkipByCellType(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_PlaceAtFocus.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_PlaceAtFocus.inc.c"
 
 /* func_801F446C */
 MATCH static void Area_SetSceneMode1(void) {

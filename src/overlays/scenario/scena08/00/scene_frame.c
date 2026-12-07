@@ -641,7 +641,8 @@ MATCH static void func_801F85F0(s16 x, s16 y, s16 radius) {
     } while (count < 16);
 }
 
-#include "shared/GFX_DrawProjectedDisc.h"
+/* Shared code, placed here for link order. */
+#include "shared/GFX_DrawProjectedDisc.inc.c"
 
 /* func_801F8964 */
 MATCH static void Scene_SparkDraw(FallingSpark* spark) {
@@ -731,13 +732,8 @@ MATCH static void Scene_SparkStepFly(FallingSpark* spark) {
     }
 }
 
-#include "shared/Trail_Update.h"
-
-#include "shared/Trail_Draw.h"
-
-#include "shared/MATH_AverageAngle.h"
-
-#include "shared/GFX_DrawFan.h"
+/* Shared code, placed here for link order. */
+#include "shared/Trail_Run.inc.c"
 
 /* func_801F95D4 */
 MATCH static void Scene_UpdateActorMode_801F95D4(void) {

@@ -112,7 +112,8 @@ MATCH static void Area_MainHallCellLiftUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F4B2C + 0x5C, SELF(Actor)->header.step);
 }
 
-#include "overlays/area/shared/func_801F2C48.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/func_801F2C48.inc.c"
 
 /* func_801F3424 */
 MATCH static void Area_MainHallCellLiftPlace(void) {

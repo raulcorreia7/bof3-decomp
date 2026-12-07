@@ -245,7 +245,8 @@ MATCH static void Area_HeShellsLiftUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F57BC + 0xD0, SELF(Actor)->header.step);
 }
 
-#include "overlays/area/shared/func_801F2C48.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/func_801F2C48.inc.c"
 
 /* func_801F3C2C */
 MATCH static void Area_HeShellsLiftStart(void) {
@@ -272,9 +273,8 @@ MATCH static void Area_HeShellsLiftStart(void) {
 }
 
 /* func_801F3DE8 */
+#include "overlays/area/shared/Actor_AdvanceWhenPartyNear.inc.c"
 
-#include "overlays/area/shared/Actor_AdvanceWhenPartyNear.h"
+#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.h"
-
-#include "overlays/area/shared/Actor_AdvanceOutsidePartyCell.h"
+#include "overlays/area/shared/Actor_AdvanceOutsidePartyCell.inc.c"

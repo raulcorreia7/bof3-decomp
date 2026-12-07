@@ -60,7 +60,8 @@ MATCH static void func_801F2D88(void) {
 }
 
 /* func_801F2DA4 */
-#include "overlays/area/shared/Area_RunMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 /* func_801F2DE8 */
 MATCH static void Well_Begin(void) {
@@ -455,7 +456,8 @@ MATCH void func_801F3B5C(void) {
     g_Game.current->u.field.unk_122 -= 2;
 }
 
-#include "overlays/area/shared/Area_SlideActorStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SlideActorStep.inc.c"
 
 MATCH static void func_801F3B9C(void) {
     AREA_SLIDE_ACTOR_STEP(D_801F4DCC);
@@ -472,7 +474,8 @@ MATCH static void func_801F3C70(void) {
     g_Game.current->u.field.unk_122 -= 2;
 }
 
-#include "overlays/area/shared/Area_SlideActorStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SlideActorStep.inc.c"
 
 /* func_801F3CB0 */
 /* func_801F3CB0 */

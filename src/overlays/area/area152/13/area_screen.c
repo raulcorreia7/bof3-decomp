@@ -1,7 +1,7 @@
 /* The screen slide, zoom and HUD banner routines shared by the area overlays. */
 #include "area152_13.h"
 
-#include "overlays/area/shared/WorldMap_SelectKeyScript.h"
+#include "overlays/area/shared/WorldMap_SelectKeyScript.inc.c"
 
 static void Actor_SetScreenOrigin(void);
 static void Area_RunStep(void);
@@ -19,20 +19,20 @@ MATCH void func_801F2FB0(void) {
     WORLD_MAP_SELECT_KEY_SCRIPT(D_801F4C3C);
 }
 
-#include "overlays/area/shared/Area_WidenActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RestartOnEntry.inc.c"
 
-#include "overlays/area/shared/Area_RequestRestartOnEntryChange.h"
+#include "overlays/area/shared/Actor_ZoomOut.inc.c"
 
-#include "overlays/area/shared/Actor_ZoomOut.h"
-
-#include "overlays/area/shared/Actor_SetScreenOrigin.h"
+#include "overlays/area/shared/Actor_SetScreenOrigin.inc.c"
 
 /* func_801F32E0 */
 MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F4C48 + 0x124, SELF(Actor)->header.mode);
 }
 
-#include "overlays/area/shared/Actor_NextStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_NextStep.inc.c"
 
 /* Area_RunStepAndSubStep_801F3364 */
 /* Area_RunStepAndSubStep_801F3364 */
@@ -47,20 +47,20 @@ MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F4C48 + 0x12C, SELF(Actor)->header.step);
 }
 
-#include "overlays/area/shared/Actor_SlideScreenLeft.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_SlideScreenLeft.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.h"
+#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
 
-#include "overlays/area/shared/Area_Update.h"
-
-#include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
+#include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
 /* func_801F3550 */
 MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4C48 + 0x13C, SELF(Actor)->vars[0]);
 }
 
-#include "overlays/area/shared/Actor_SetScreenBottom.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_SetScreenBottom.inc.c"
 
 /* func_801F3614 */
 MATCH void Area_RaiseHUDBanner(void) {
@@ -87,12 +87,8 @@ done:
     Area_DrawHUDBanner(92, SELF(Actor)->screen_y);
 }
 
-#include "overlays/area/shared/Area_CountHUDBannerHold.h"
+#include "overlays/area/shared/Area_CountHUDBannerHold.inc.c"
 
-#include "overlays/area/shared/Area_StepHUDBannerDown.h"
+#include "overlays/area/shared/Area_StepHUDBannerDown.inc.c"
 
-#include "overlays/area/shared/Area_DrawHUDSprite.h"
-
-#include "overlays/area/shared/Area_DrawHUD.h"
-
-#include "overlays/area/shared/Area_DrawGradientDiamond.h"
+#include "overlays/area/shared/Area_DrawHUDParts.inc.c"

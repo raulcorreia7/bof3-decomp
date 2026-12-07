@@ -132,7 +132,8 @@ MATCH void func_801F2C90(void) {
     }
 }
 
-#include "overlays/area/shared/Area_ReservePrimBytes.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ReservePrimBytes.inc.c"
 
 MATCH static void func_801F3310(void) {
     g_GameFlags |= 0x2000;

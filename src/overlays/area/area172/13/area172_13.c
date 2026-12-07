@@ -1,6 +1,9 @@
 /* area172: one source file; the bytes show no boundary inside this image. */
 #include "area172_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(172);
+
 static void Area_TeepoRedrawSprites(void);
 
 static void Area_TeepoDrawScreenTint(s32 blend_mode);
@@ -82,7 +85,8 @@ MATCH static void Area_TeepoFlashOut(void) {
     Area_TeepoDrawScreenTint(1);
 }
 
-#include "shared/Area_DrawScreenTint.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_DrawScreenTint.inc.c"
 
 /* func_801F2DF4 */
 MATCH static void Area_TeepoDrawScreenTint(s32 blend_mode) {
@@ -315,18 +319,18 @@ MATCH static void Area_TeepoBurstFall(void) {
     }
 }
 
-#include "overlays/area/shared/Area_DrawRadialLight.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_DrawRadialLight.inc.c"
 
 /* func_801F36C0 */
 MATCH static void Area_TeepoDrawRing(void* position, s32 radius, s32 colors) {
     Area_DrawRadialLight(position, radius, colors, 4);
 }
 
-#include "shared/Area_ClearWorkColumn.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_ClearWorkColumn.inc.c"
 
-#include "overlays/area/shared/Area_ClaimSpawnSlot.h"
-
-#include "overlays/area/shared/Area_UpdateSpawnSlots.h"
+#include "overlays/area/shared/Area_SpawnSlots.inc.c"
 
 /* The grey variant of the shared spawn slot fan: grey corner shades, and it joins order list 1. */
 MATCH void Area_DrawSpawnSlot(AreaSpawnSlot* slot) {
@@ -416,7 +420,8 @@ MATCH static void Area_TeepoDrawDebrisPiece(const SpinEffect* spin) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G3));
 }
 
-#include "shared/Area_InitSpin.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_InitSpin.inc.c"
 
 /* func_801F3FAC */
 MATCH static void Area_TeepoDrawDebris(void) {
@@ -607,7 +612,8 @@ MATCH static void Area_TeepoSlideStart(void) {
     SELF(Actor)->vars[1] = 1;
 }
 
-#include "overlays/area/shared/Area_FadeActorTint.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_FadeActorTint.inc.c"
 
 MATCH static void func_801F47F0(void) {
     AREA_FADE_ACTOR_TINT_BODY(2);

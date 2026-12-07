@@ -1,6 +1,9 @@
 /* area198: one source file; the bytes show no boundary inside this image. */
 #include "area198_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(198);
+
 static void Area_MyriaFightFadePalette(s32 scale);
 
 /* area198's code in link order: one translation unit for the whole .text run. */
@@ -85,11 +88,10 @@ MATCH static void Area_StartPaletteAnimation(void) {
     Script_Select(0);
 }
 
-#include "overlays/area/shared/Actor_BeginScriptFromAreaTable.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_BeginAreaScript.inc.c"
 
-#include "overlays/area/shared/Actor_BeginScriptFromAreaTableAtStart.h"
-
-#include "overlays/area/shared/Actor_FreePalette.h"
+#include "overlays/area/shared/Actor_FreePalette.inc.c"
 
 MATCH static void func_801F2FFC(void) {
     Actor* work;
@@ -206,7 +208,8 @@ MATCH static void func_801F3528(void) {
     }
 }
 
-#include "overlays/area/shared/Area_PaletteFreeOnChange.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_PaletteFreeOnChange.inc.c"
 
 static void func_801F36B4(void);
 static void func_801F3B98(void);
@@ -285,7 +288,8 @@ MATCH static void Area_StartPaletteAnimation_801F39B4(void) {
 }
 
 /* func_801F3A24 */
-#include "overlays/area/shared/Area_RunMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 MATCH static void func_801F3A68(void) {
     SELF(Actor)->pos.x.fixed = g_Actors[SELF(Actor)->option_flags].pos.x.fixed;
@@ -329,4 +333,4 @@ MATCH static void func_801F3B98(void) {
     }
 }
 
-#include "shared/Area_RoundSpriteCoordinate.h"
+#include "shared/Area_RoundSpriteCoordinate.inc.c"

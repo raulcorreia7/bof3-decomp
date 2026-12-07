@@ -3,6 +3,9 @@
 #include "game/functions.h"
 #include "area/map.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(143);
+
 static void Area_SparkEmittersSeed(void);
 static s32  Area_SparksStep();
 static void Area_DragnierSurfaceDrawRing(s32 height, s32 y, s32 flag);
@@ -10,7 +13,7 @@ static void Area_DrawLightPillar(s32* pos);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 static void Area_SparksInit(void);
 
@@ -63,7 +66,8 @@ MATCH static void Area_SparksInit(void) {
     } while ((index & HALF_MASK) < 0x100U);
 }
 
-#include "shared/Area_FindFreeSpriteRow.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_FindFreeSpriteRow.inc.c"
 
 /* func_801F2DB8 */
 MATCH static void Area_SparkDraw(SpriteSpark* spark) {
@@ -147,16 +151,17 @@ MATCH static s32 Area_SparksStep(void) {
     return active;
 }
 
-#include "shared/Area_SeedSparkEmitters.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_SeedSparkEmitters.inc.c"
 
 /* func_801F2FE0 */
 MATCH static void Area_SparkEmittersSeed(void){AREA_SEED_SPARK_EMITTERS(D_801F42E8)}
 /* func_801F30A0 */
-#include "shared/Area_StepSparkEmitters.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_StepSparkEmitters.inc.c"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F31EC */
-/* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
 MATCH void func_801F3230(void) {
@@ -424,14 +429,14 @@ MATCH static void func_801F3AF4(void) {
 #include "overlays/area/shared/UI_MessageClear.inc.c"
 
 /* func_801F3C10 */
-#include "overlays/area/shared/Area_EnterRelayPointPortal.h"
+#include "overlays/area/shared/Area_EnterRelayPointPortal.inc.c"
 
-#include "overlays/area/shared/Actor_RunAreaStep.h"
+#include "overlays/area/shared/Actor_RunAreaStep.inc.c"
 
 /* func_801F3C74 */
-#include "overlays/area/shared/UI_MessageShowPartySlot0.h"
+#include "overlays/area/shared/UI_MessageShowPartySlot0.inc.c"
 
-#include "overlays/area/shared/Area_SkipScriptIfAdultRyu.h"
+#include "overlays/area/shared/Area_SkipScriptIfAdultRyu.inc.c"
 
 /* Script condition: g_GameCellType is 1, the high halves of x and y fall in
  * 0x37..0x39 and 0x64..0x66, and g_Game.members[0].facing is 0, 6 or 7; the match clears the
@@ -502,8 +507,8 @@ MATCH static void Area_UpdateMode_801F3F04(void) {
     SYS_DISPATCH_BYTE(D_801F5308, SELF(Actor)->header.mode);
 }
 
-#include "overlays/area/shared/Actor_SnapToGround.h"
+#include "overlays/area/shared/Actor_SnapToGround.inc.c"
 
-#include "overlays/area/shared/Area_DrawActorLightPillar.h"
+#include "overlays/area/shared/Area_DrawActorLightPillar.inc.c"
 
-#include "overlays/area/shared/Area_DrawLightPillar.h"
+#include "overlays/area/shared/Area_DrawLightPillar.inc.c"

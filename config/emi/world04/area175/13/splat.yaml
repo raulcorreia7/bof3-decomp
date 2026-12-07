@@ -1,30 +1,15 @@
 sha1: cd15f44ed8ec60028121b7a48be3cafb659e13fe
 segments:
-  - name: head
+  - name: main
     type: code
     start: 0x0
     vram: 0x801F2C00
     align: 4
-    section_order: [.data, .rodata]
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x0, .data, overlay_header]
+      - [0x0, .rodata, overlay_header]
       - [0x4, .rodata, area_dolphin]
-  # Placement: a source shared with the earlier segment must claim its sections first.
-  - name: main
-    type: code
-    start: 0x18
-    vram: 0x801F2C18
-    align: 4
-    section_order: [.text, .data, .rodata, .bss]
-    subsegments:
       - [0x18, c, area175_13]
       - [0x4CC, c, area_dolphin]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x19EC
-    vram: 0x801F45EC
-    align: 4
-    subsegments:
       - [0x19EC, bin, area175_13_payload]
   - [0x2790]

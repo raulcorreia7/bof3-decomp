@@ -1,6 +1,8 @@
 /* area030: one source file; the bytes show no boundary inside this image. */
 #include "area030_05.h"
 
+const FishingShopOverlayHeader D_800F5000 = {{0x17}, "*%2d", {0x64, 0x72, 0x0D}};
+
 static void Fishing_ShopChooseItem(void);
 static void Fishing_ShopChooseQuantity(void);
 static void Fishing_ShopChooseTrade(void);

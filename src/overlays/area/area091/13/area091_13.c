@@ -1,6 +1,9 @@
 /* area091: one source file; the bytes show no boundary inside this image. */
 #include "area091_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(91);
+
 /* func_801F2C04 */
 MATCH static s32 Area_AnswerMasterFlowerJewel(void) {
     if (MENU_SELECTION_IDLE()) {

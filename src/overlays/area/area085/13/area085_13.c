@@ -1,6 +1,9 @@
 /* area085: one source file; the bytes show no boundary inside this image. */
 #include "area085_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(85);
+
 static void Area_GarrFightRedrawSprites(void);
 
 /* func_801F2C04 */
@@ -75,7 +78,8 @@ MATCH static void Area_DrawGarrFight(void) {
     Area_GarrFightRedrawSprites();
 }
 
-#include "shared/Area_DrawScreenTint.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_DrawScreenTint.inc.c"
 
 MATCH void Area_DrawScreenTint(void) {
     Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
@@ -190,7 +194,8 @@ MATCH static void Area_GarrFightBlinkStep(void) {
     SELF(Actor)->header.mode                    = 2;
 }
 
-#include "shared/Actor_FreePaletteFades.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_FreePaletteFades.inc.c"
 
 MATCH static void func_801F373C(void) {
     g_ScriptState->steps = ((s32)(SELF(Actor)->pos.x.fixed + TO_COORD(-22)) >> 0xF);
@@ -274,7 +279,8 @@ MATCH void Area_AngelTowerGarrFightStartPaletteAnimation(void) {
     Script_Select(0);
 }
 
-#include "overlays/area/shared/Actor_FreePalette.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_FreePalette.inc.c"
 
 MATCH static void func_801F3BCC(void) {
     Actor* actor;

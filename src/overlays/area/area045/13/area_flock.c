@@ -1,15 +1,11 @@
 #include "area045_13.h"
 
-#include "overlays/area/shared/Area_DrawHUDValue.h"
+#include "overlays/area/shared/Area_DrawHUDValue.inc.c"
 
 /* func_801F4178 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
-#include "overlays/area/shared/Actor_SpawnFlock.h"
-
-#include "overlays/area/shared/Actor_StartFlying.h"
-
-#include "overlays/area/shared/Actor_Fly.h"
+#include "overlays/area/shared/Actor_Flock.inc.c"
 
 /* func_801F45CC */
 MATCH static void Area_UpdateMode2(void) {
@@ -41,6 +37,6 @@ MATCH static void func_801F4610(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-#include "overlays/area/shared/Area_StepStreamSetDrawMode.h"
+#include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"
 
-#include "overlays/area/shared/WorldMap_UpdateClouds.h"
+#include "overlays/area/shared/WorldMap_UpdateClouds.inc.c"

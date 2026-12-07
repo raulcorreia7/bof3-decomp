@@ -2,7 +2,7 @@
 #include "scena02_00.h"
 #include "area/map.h"
 
-#include "shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F82F4 */
 MATCH static void Scene_ManorAreaPart1Run(void) {

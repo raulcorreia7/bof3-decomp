@@ -4,7 +4,8 @@
 #include "menu/panel.h"
 
 #include "shared/Area_DrawDimQuad.h"
-#include "shared/Actor_SeedPartySlot.h"
+
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FA844 */
 MATCH static void Scene_CedarWoodsHousePart1Run(void) {
@@ -302,7 +303,9 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
 }
 
 #include "shared/Area_DrawDimQuad.h"
-#include "shared/Actor_SeedPartySlot.h"
+
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FB218 */
 MATCH static void Scene_CedarWoodsHousePart2Run(void) {
@@ -411,7 +414,9 @@ MATCH static void Scene_CedarWoodsHousePart2Run(void) {
 }
 
 #include "shared/Area_DrawDimQuad.h"
-#include "shared/Actor_SeedPartySlot.h"
+
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FB5BC */
 MATCH static void Scene_CedarWoodsHousePart3Run(void) {
@@ -534,7 +539,9 @@ MATCH static void Scene_CedarWoodsHousePart3Run(void) {
 
 #include "shared/etc.h"
 #include "shared/Area_DrawDimQuad.h"
-#include "shared/Actor_SeedPartySlot.h"
+
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FBB1C */
 MATCH static void Scene_CedarWoodsHousePart4Run(void) {

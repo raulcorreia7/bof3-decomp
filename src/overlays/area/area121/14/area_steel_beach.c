@@ -13,7 +13,8 @@ MATCH static void Area_UpdateStepGauge(void) {
     Area_UpdateRunGauge();
 }
 
-#include "overlays/area/shared/Area_WalkByPad.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_WalkByPad.inc.c"
 
 static bool Area_TestViewInput_801F55EC(void);
 
@@ -22,7 +23,8 @@ MATCH static void Area_SteelBeachWalkLeaderByPad(s32 input) {
     AREA_WALK_BY_PAD(Area_TryFreeFacingStep, Area_TestViewInput_801F55EC, Area_InteractStep);
 }
 
-#include "overlays/area/shared/Actor_FacingToward.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_FacingToward.inc.c"
 
 /* func_801F5028 */
 MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, u8 dir) {
@@ -45,15 +47,14 @@ MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, u8 dir) {
     return 0;
 }
 
-#include "overlays/area/shared/Area_SteelBeachInteractStep.h"
+/* func_801F50F4 */
+/* func_801F5268 */
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_InteractSteps.inc.c"
 
 /* func_801F50F4 */
-#include "overlays/area/shared/Area_InteractStep.h"
-
-#include "overlays/area/shared/Area_SteelBeachProbeStep.h"
 
 /* func_801F5268 */
-#include "overlays/area/shared/Area_TryFreeFacingStep.h"
 
 MATCH static void func_801F5324(void) {
     u8     count;
@@ -70,14 +71,16 @@ MATCH static void func_801F5324(void) {
     }
 }
 
-#include "overlays/area/shared/Area_WalkStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_WalkStep.inc.c"
 
 /* func_801F5380 */
 MATCH static void Area_SteelBeachWalkLeaderStep(void) {
     AREA_WALK_STEP(Area_SteelBeachWalkLeaderByPad);
 }
 
-#include "overlays/area/shared/Game_RequestMenuOnInput.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Game_RequestMenuOnInput.inc.c"
 
 /* func_801F55EC */
 MATCH static bool Area_TestViewInput_801F55EC(void) {
@@ -92,37 +95,22 @@ MATCH static bool Area_TestViewInput_801F55EC(void) {
     return 1;
 }
 
-#include "overlays/area/shared/Actor_StopMoving.h"
-
-#include "overlays/area/shared/Actor_TurnByPad.h"
-
-#include "overlays/area/shared/Area_UpdatePanelRun.h"
-
-#include "overlays/area/shared/Area_UpdateRunGauge.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunGauge.inc.c"
 
 /* func_801F5918 */
 MATCH static void Area_UpdateMode_801F5918(void) {
     SYS_DISPATCH_BYTE(D_801F64E8 + 0x3BC, SELF(Actor)->header.mode);
 }
 
-#include "overlays/area/shared/Area_TorchGaugeDrawBar.h"
-
-#include "overlays/area/shared/Area_TorchGaugeDrawSprite.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_TorchGaugeDraw.inc.c"
 
 #include "overlays/area/shared/Area_UpdateTorchGauge.h"
 
 /* func_801F5B90 */
-#include "overlays/area/shared/Area_TorchGaugeUpdate.h"
-
-#include "overlays/area/shared/Area_FollowLeaderDraw.h"
-
-#include "overlays/area/shared/Area_SpawnSpinEffect.h"
-
-#include "overlays/area/shared/Area_EndTurn.h"
-
-#include "overlays/area/shared/Area_StartTurn.h"
-
-#include "overlays/area/shared/Area_UpdateTurn.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_TorchTurnUpdate.inc.c"
 
 MATCH static void func_801F6068(void) {
     u8 count;
@@ -139,7 +127,8 @@ MATCH static void func_801F6068(void) {
     SELF(Actor)->counter = count - 1;
 }
 
-#include "overlays/area/shared/Area_DrawRisingGroundQuad.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_DrawRisingGroundQuad.inc.c"
 
 /* func_801F60F4 */
 MATCH void Area_DrawRisingGroundQuad(void* actor) {

@@ -1,6 +1,9 @@
 /* area103: one source file; the bytes show no boundary inside this image. */
 #include "area103_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(103);
+
 static void Area_ZubloDrawRing(void);
 
 static void Area_ZubloDrawGlow(s32* pos, s16 radius, u8 center_shade, u8 rim_shade);
@@ -282,7 +285,8 @@ MATCH static void Area_ZubloRingFade(void) {
     }
 }
 
-#include "overlays/area/shared/Area_DrawRingColumn.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_DrawRingColumn.inc.c"
 
 /* func_801F38DC */
 MATCH static void Area_ZubloDrawRing(void) {

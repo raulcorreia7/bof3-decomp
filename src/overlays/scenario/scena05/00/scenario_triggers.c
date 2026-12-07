@@ -2,7 +2,7 @@
 #include "scena05_00.h"
 #include "area/map.h"
 
-#include "shared/Actor_SeedPartySlot.h"
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 static void func_801FC8A0(s32 variant);
 
@@ -85,7 +85,8 @@ MATCH void func_801FC380(void) {
     }
 }
 
-#include "shared/Actor_SeedPartySlot.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 MATCH void func_801FC6A8(void) {
     u8* state;

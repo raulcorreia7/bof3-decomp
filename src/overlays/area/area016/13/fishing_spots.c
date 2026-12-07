@@ -61,7 +61,8 @@ Callback D_801F5114[2] = {
     func_801F34A0,
 };
 
-#include "overlays/area/shared/g_AreaStepHandlers.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/g_AreaStepHandlers.inc.c"
 
 Callback g_AreaSubStepHandlers[4] = {
     Actor_SetScreenBottom,
@@ -86,9 +87,10 @@ WorldMapMarker D_801F5194[6] = {
     {0x0008, 14, 0x00},
     {0x0004, 18, 0x00},
 };
-/* clang-format on */
 
-#include "overlays/area/shared/g_AreaFlockModeHandlers.h"
+/* clang-format on */
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/g_AreaFlockModeHandlers.inc.c"
 
 /* Spawn offsets selected by the work byte at +0x08. */
 Vec2U16 g_FlockVelocity[4] = {

@@ -5,7 +5,8 @@
 
 #include "shared/etc.h"
 #include "shared/Area_DrawDimQuad.h"
-#include "shared/Actor_SeedPartySlot.h"
+
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 MATCH static void func_801FCEC0(void) {
     s32 party_size;
@@ -150,7 +151,9 @@ MATCH static void func_801FCEC0(void) {
 }
 
 #include "shared/Area_DrawDimQuad.h"
-#include "shared/Actor_SeedPartySlot.h"
+
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
 MATCH void func_801FD28C(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FE280, 6, variant + 112)}

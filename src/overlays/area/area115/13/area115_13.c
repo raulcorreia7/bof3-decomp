@@ -1,7 +1,7 @@
 /* area115: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area115_13.h"
 
-#include "overlays/area/shared/UI_MessageClearOnCancel.h"
+#include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
 MATCH void Fishing_ShowLocation(void) {
     s8*            state;
@@ -96,7 +96,8 @@ MATCH void Fishing_ShowLocation(void) {
     }
 }
 
-#include "overlays/area/shared/Area_RunCellTypeStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RunCellTypeStep.inc.c"
 
 MATCH void func_801F2EF0(void) {
     AREA_RUN_CELL_TYPE_STEP(g_AreaCellTypeStepHandlers);
@@ -114,7 +115,8 @@ MATCH void func_801F3064(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-#include "overlays/area/shared/WorldMap_SelectKeyScript.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/WorldMap_SelectKeyScript.inc.c"
 
 static void Actor_SetScreenOrigin(void);
 static void Area_RunStep(void);
@@ -131,18 +133,17 @@ MATCH static void func_801F30F0(void) {
     WORLD_MAP_SELECT_KEY_SCRIPT(D_801F4D7C);
 }
 
-#include "overlays/area/shared/Area_WidenActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RestartOnEntry.inc.c"
 
-#include "overlays/area/shared/Area_RequestRestartOnEntryChange.h"
+#include "overlays/area/shared/Area_NarrowActorOrClear.inc.c"
 
-#include "overlays/area/shared/Area_NarrowActorOrClear.h"
-
-#include "overlays/area/shared/Actor_SetScreenOrigin.h"
+#include "overlays/area/shared/Actor_SetScreenOrigin.inc.c"
 
 /* func_801F3420 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
-#include "overlays/area/shared/Actor_NextStep.h"
+#include "overlays/area/shared/Actor_NextStep.inc.c"
 
 /* Area_RunStepAndSubStep_801F34A4 */
 /* Area_RunStepAndSubStep_801F34A4 */
@@ -156,30 +157,24 @@ MATCH static void Area_RunStepAndSubStep_801F34A4(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenLeft.h"
+#include "overlays/area/shared/Actor_SlideScreenLeft.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.h"
+#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
 
-#include "overlays/area/shared/Area_Update.h"
-
-#include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
+#include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
 /* func_801F3690 */
-#include "overlays/area/shared/Area_UpdateSubStepByWork0.h"
+#include "overlays/area/shared/Area_UpdateSubStepByWork0.inc.c"
 
-#include "overlays/area/shared/Actor_SetScreenBottom.h"
+#include "overlays/area/shared/Actor_SetScreenBottom.inc.c"
 
-#include "overlays/area/shared/Area_RaiseHUDBanner.h"
+#include "overlays/area/shared/Area_RaiseHUDBanner.inc.c"
 
-#include "overlays/area/shared/Area_CountHUDBannerHold.h"
+#include "overlays/area/shared/Area_CountHUDBannerHold.inc.c"
 
-#include "overlays/area/shared/Area_StepHUDBannerDown.h"
+#include "overlays/area/shared/Area_StepHUDBannerDown.inc.c"
 
-#include "overlays/area/shared/Area_DrawHUDSprite.h"
-
-#include "overlays/area/shared/Area_DrawHUD.h"
-
-#include "overlays/area/shared/Area_DrawGradientDiamond.h"
+#include "overlays/area/shared/Area_DrawHUDParts.inc.c"
 
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */
 WorldMapKey D_801F4D7C[5] = {{0x0001, 0x04, 0x00}, {0x0015, 0x05, 0x00}, {0x002B, 0x06, 0x00}, {0x0074, 0x02, 0x00}, {0x0023, 0x07, 0x00}};
@@ -216,7 +211,8 @@ Callback g_AreaCellTypeStepHandlers[5] = {func_801F3064, func_801F30F0, Area_Wid
 
 Callback g_AreaModeHandlers[2] = {Actor_NextStep, Area_RunStepAndSubStep_801F34A4};
 
-#include "overlays/area/shared/g_AreaStepHandlers.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/g_AreaStepHandlers.inc.c"
 
 Callback g_AreaSubStepHandlers[4] = {Actor_SetScreenBottom, Area_RaiseHUDBanner, Area_CountHUDBannerHold, Area_StepHUDBannerDown};
 

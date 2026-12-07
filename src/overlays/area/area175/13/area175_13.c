@@ -22,14 +22,16 @@ MATCH void Area_FairyVillageDolphinInitSpins(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-#include "overlays/area/shared/Area_UpdateSpin.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_UpdateSpin.inc.c"
 
 /* func_801F2E0C */
 MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
-#include "overlays/area/shared/Area_DrawSpinTriangle.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_DrawSpinTriangle.inc.c"
 
 MATCH static void Area_DrawSpinTriangle(const SpinEffect* spin) {
     Area_DrawSpinTriangleOn(spin, 1);

@@ -62,7 +62,8 @@ MATCH static void Area_TidalCavesInit(void) {
     }
 }
 
-#include "shared/UI_MessageRunArea.h"
+/* Shared code, placed here for link order. */
+#include "shared/UI_MessageRunArea.inc.c"
 
 MATCH void func_801F2FB0(void) {
     s32    x;

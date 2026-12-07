@@ -1,7 +1,7 @@
 /* area130: code that recurs in other area overlays. */
 #include "area130_13.h"
 
-#include "shared/Area_InitSpin.h"
+#include "shared/Area_InitSpin.inc.c"
 
 /* func_801F31E8 */
 MATCH static void Area_UpdateMode_801F31E8(void) {

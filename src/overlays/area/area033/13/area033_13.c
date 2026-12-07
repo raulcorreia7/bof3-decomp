@@ -1,7 +1,7 @@
 /* area033: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area033_13.h"
 
-#include "overlays/area/shared/UI_MessageClearOnCancel.h"
+#include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
 MATCH static void func_801F2C38(void) {
     Area_CellSetCode(58, 28, 0);

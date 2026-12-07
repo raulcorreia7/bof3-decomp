@@ -100,10 +100,10 @@ MATCH static void Area_UpdateMode_801F3C98(void) {
     SYS_DISPATCH_BYTE(D_801F4F68, SELF(Actor)->header.mode);
 }
 
-#include "overlays/area/shared/Actor_SnapToGround.h"
+#include "overlays/area/shared/Actor_SnapToGround.inc.c"
 
 static void Area_DrawLightPillar(s32* pos);
 
-#include "overlays/area/shared/Area_DrawActorLightPillar.h"
+#include "overlays/area/shared/Area_DrawActorLightPillar.inc.c"
 
-#include "overlays/area/shared/Area_DrawLightPillar.h"
+#include "overlays/area/shared/Area_DrawLightPillar.inc.c"

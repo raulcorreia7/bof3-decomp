@@ -16,14 +16,11 @@ MATCH static void Area_UpdateMode_801F40AC(void) {
     SYS_DISPATCH_BYTE(D_801F5010, SELF(Actor)->header.mode);
 }
 
-#include "overlays/area/shared/Actor_SpawnFlock.h"
-
-#include "overlays/area/shared/Actor_StartFlying.h"
-
-#include "overlays/area/shared/Actor_Fly.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_Flock.inc.c"
 
 /* func_801F4500 */
-#include "overlays/area/shared/Area_UpdateMode2.h"
+#include "overlays/area/shared/Area_UpdateMode2.inc.c"
 
 MATCH static void func_801F4544(void) {
     u8* scratch;
@@ -50,6 +47,6 @@ MATCH static void func_801F4544(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-#include "overlays/area/shared/Area_StepStreamSetDrawMode.h"
+#include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"
 
-#include "overlays/area/shared/WorldMap_UpdateClouds.h"
+#include "overlays/area/shared/WorldMap_UpdateClouds.inc.c"

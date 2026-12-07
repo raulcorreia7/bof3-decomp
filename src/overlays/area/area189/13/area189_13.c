@@ -5,6 +5,9 @@
 #include <abs.h>
 #include "area/map.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(189);
+
 static void func_801F2DE0(void);
 static void Area_CellSetTexture(s32 texture, POLY_FT4* prim);
 static void Area_DesertMapSkyFollow(void);
@@ -556,7 +559,8 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
     }
 }
 
-#include "overlays/area/shared/Area_ReservePrimBytes.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ReservePrimBytes.inc.c"
 
 /* Bilinear height of the map cell at the 16.16 point from its four corner heights. */
 MATCH static s16 func_801F4A04(s32 x, s32 y) {
@@ -1008,7 +1012,8 @@ MATCH static bool Area_DesertMapMenuButton(void) {
     return 1;
 }
 
-#include "shared/Actor_ClearVelocity.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_ClearVelocity.inc.c"
 
 /* Turns the task by the held pad direction and stores the turn step the script
  * reads: up only arms step 1 and returns 2, right and left arm steps 2 and 3,

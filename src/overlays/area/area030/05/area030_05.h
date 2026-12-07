@@ -68,11 +68,11 @@ typedef struct FishingShopOverlayHeader {
 ASSERT_SIZE(FishingShopOverlayHeader, 0xc);
 
 /* Data, in address order. */
-extern FishingShopOverlayHeader D_800F5000;
+extern const FishingShopOverlayHeader D_800F5000;
 /* The trades of every pond, indexed by the ids of g_FishingShopStock; the area image owns them. */
-extern FishingTrade             g_FishingTrades[];
+extern FishingTrade                   g_FishingTrades[];
 /* The trade ids each pond offers, by g_GameEntryFacing, GAME_NONE after the last; the area image owns them. */
-extern u8                       g_FishingShopStock[][FISHING_SHOP_STOCK_COUNT];
+extern u8                             g_FishingShopStock[][FISHING_SHOP_STOCK_COUNT];
 
 /* func_800F7094 */
 void Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 type, s32 value, u8 selected);

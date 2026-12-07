@@ -2,9 +2,8 @@
 #include "area107_13.h"
 
 /* area107's code in link order: one translation unit for the whole .text run. */
-
 /* func_801F2C04 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 /* func_801F2C48 */
 MATCH static void Area_WaitForBattle(void) {

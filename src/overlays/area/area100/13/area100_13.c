@@ -39,10 +39,11 @@ MATCH void Area_DrawActorLightPillar_801F2D18(void) {
     Area_DrawMatrixLightPillar(pos);
 }
 
-#include "overlays/area/shared/Area_DrawMatrixLightPillar.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_DrawMatrixLightPillar.inc.c"
 
 /* func_801F3070 */
-#include "overlays/area/shared/Area_RunMode.h"
+#include "overlays/area/shared/Area_RunMode.inc.c"
 
 /* func_801F30B4 */
 MATCH static void Area_WyndiaBasementBeamPlace(void) {
@@ -160,18 +161,20 @@ MATCH void Area_WyndiaBasementChangeArea(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_RunAreaStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_RunAreaStep.inc.c"
 
 /* func_801F3608 */
 MATCH static void Area_WyndiaBasementSetEventFlag69(void) {
     SYS_SetFlag(g_SceneEventFlags, 69);
 }
 
-#include "overlays/area/shared/Area_AddCameraOffsetY4.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_AddCameraOffsetY4.inc.c"
 
-#include "overlays/area/shared/Area_SubCameraOffsetY4.h"
+#include "overlays/area/shared/Area_SubCameraOffsetY4.inc.c"
 
-#include "overlays/area/shared/Area_ResetCameraOffsetY.h"
+#include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"
 #include "common.h"
 
 /* func_801F369C */

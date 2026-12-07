@@ -343,7 +343,8 @@ MATCH static void Scene_UpdateActorMode_801F85FC(void) {
     SYS_DISPATCH_TASK(D_801FCFAC, mode, g_Self);
 }
 
-#include "shared/Actor_TrackFocus.h"
+/* Shared code, placed here for link order. */
+#include "shared/Actor_TrackFocus.inc.c"
 
 /* func_801F8710 */
 MATCH static void Scene_DiscGrow(void) {
@@ -424,7 +425,8 @@ MATCH static void Scene_RayDrawLine(Scena03Line* line) {
     } while (i < 4);
 }
 
-#include "shared/GFX_DrawShadedDisc.h"
+/* Shared code, placed here for link order. */
+#include "shared/GFX_DrawShadedDisc.inc.c"
 
 /* func_801F8DA8 */
 #include "overlays/scenario/shared/Scene_RunFrame.h"

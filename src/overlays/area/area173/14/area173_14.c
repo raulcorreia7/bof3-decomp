@@ -436,7 +436,8 @@ MATCH static void Area_MyriaStationGateWaitNear(void) {
     Area_Update();
 }
 
-#include "overlays/area/shared/Actor_SlideScreenX.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
 
 MATCH static void func_801F44B4(void) {
     Actor* work;
@@ -457,7 +458,8 @@ call:
     Area_Update();
 }
 
-#include "overlays/area/shared/Actor_SlideScreenDown16.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_SlideScreenDown16.inc.c"
 
 MATCH void Area_Update(void) {
     POLY_FT4* prim;
@@ -501,7 +503,8 @@ MATCH static void Area_SetSceneMode1(void) {
     g_AreaSceneMode = 1;
 }
 
-#include "overlays/area/shared/UI_MessageShowPartySlot0.h"
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/UI_MessageShowPartySlot0.inc.c"
 
 /* func_801F4988 */
 MATCH static void Area_MyriaStationShowPartyMessage(void) {

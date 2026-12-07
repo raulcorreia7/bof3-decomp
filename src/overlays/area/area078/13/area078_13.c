@@ -71,4 +71,4 @@ MATCH void func_801F2D78(void) {
     }
 }
 
-#include "overlays/area/shared/Actor_Spawn.h"
+#include "overlays/area/shared/Actor_Spawn.inc.c"

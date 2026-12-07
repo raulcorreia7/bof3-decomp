@@ -289,7 +289,8 @@ MATCH static void Scene_Scenario15SparksClear(void) {
     } while ((index & HALF_MASK) < 0x100U);
 }
 
-#include "shared/Area_FindFreeSpriteRow.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_FindFreeSpriteRow.inc.c"
 
 /* Draw a spark as a lit dot with a dim box behind it; the flag picks grey or red. */
 /* func_801D1758 */
@@ -373,12 +374,14 @@ MATCH static s32 Scene_Scenario15SparksStep(void) {
     return active;
 }
 
-#include "shared/Area_SeedSparkEmitters.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_SeedSparkEmitters.inc.c"
 
 /* func_801D19A0 */
 MATCH static void Scene_Scenario15SparksSeed(void){AREA_SEED_SPARK_EMITTERS(g_SceneSparkEmitterOffsets)}
 /* func_801D1A60 */
-#include "shared/Area_StepSparkEmitters.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_StepSparkEmitters.inc.c"
 
 #include "overlays/scenario/shared/Scene_DrawRedGradient.h"
 

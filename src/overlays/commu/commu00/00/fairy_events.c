@@ -266,7 +266,8 @@ MATCH static void Fairy_ResumeActiveActor(void) {
     Script_DispatchSelector(SELF(Actor)->direction);
 }
 
-#include "shared/Scene_ClearEventState.h"
+/* Shared code, placed here for link order. */
+#include "shared/Scene_ClearEventState.inc.c"
 
 /* func_801F16BC */
 MATCH void Fairy_RunCommu01Scene(void) {

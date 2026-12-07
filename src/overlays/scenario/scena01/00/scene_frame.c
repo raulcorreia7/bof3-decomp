@@ -3,7 +3,8 @@
 #include "area/map.h"
 
 #include "shared/Area_DrawDimQuad.h"
-#include "shared/Actor_SeedPartySlot.h"
+
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 static void func_801F7678(s32);
 static void func_801F7DCC(s32 red, s32 green, s32 blue);
@@ -163,13 +164,14 @@ MATCH static void func_801F7678(s32 shade_arg) {
     }
 }
 
-#include "shared/Area_DrawSparkCell.h"
+/* Shared code, placed here for link order. */
+#include "shared/Area_DrawSparkCell.inc.c"
 
-#include "shared/Area_ClearWorkColumn.h"
+#include "shared/Area_ClearWorkColumn.inc.c"
 
-#include "shared/Area_AddSpark.h"
+#include "shared/Area_AddSpark.inc.c"
 
-#include "shared/Area_StepSparks.h"
+#include "shared/Area_StepSparks.inc.c"
 
 MATCH void func_801F7D04(void) {
     s16 screen_x;
@@ -501,7 +503,9 @@ MATCH static void func_801F8050(void) {
 }
 
 #include "shared/Area_DrawDimQuad.h"
-#include "shared/Actor_SeedPartySlot.h"
+
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8AA0 */
 MATCH void Scene_ModeRun(void) {
@@ -798,7 +802,9 @@ MATCH static void func_801F8F34(void) {
 }
 
 #include "shared/Area_DrawDimQuad.h"
-#include "shared/Actor_SeedPartySlot.h"
+
+/* Shared code, placed here for link order. */
+#include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F986C */
 MATCH static void Scene_ModeIdle_801F986C(void) {
