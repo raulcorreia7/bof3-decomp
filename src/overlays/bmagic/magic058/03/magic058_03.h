@@ -24,7 +24,7 @@ extern BattleEffect                      D_801EFEF4[];
 #define BMAGIC_EFFECT_SLOTS D_801EFEF4
 #define BMAGIC_EFFECT_COUNT 36
 
-void func_801DE8C0(s32 index, s32 record_type, s32 text);
+void func_801DE8C0(s32 index, s32 record_type, u8* text);
 
 /* One claim byte per battler slot: set to -1 once the slot has drawn its effects. */
 extern s8 D_801F0FD4[];

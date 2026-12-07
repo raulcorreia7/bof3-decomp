@@ -230,7 +230,6 @@ src/overlays/area/area188/13/area_spin_triangle.c	Area_AnswerStartEvent_801F4670
 src/overlays/area/area188/13/area_spin_triangle.c	Area_SetCellCodes_801F49A4
 src/overlays/area/area188/13/area_spin_triangle.c	Area_SetCellCodes_801F49FC
 src/overlays/area/area188/13/area_spin_triangle.c	Area_SetCellCodes_801F4A54
-src/overlays/area/area189/13/area189_13.c	Actor_ClearVelocity_801F5F20
 src/overlays/area/area191/13/area191_13.c	Area_AnswerSelectMessage_801F2FEC
 src/overlays/area/area192/13/area192_13.c	Area_AnswerPickRecordPair_801F2CFC
 src/overlays/area/area192/13/area192_13.c	Area_AnswerSelectMessage_801F2D54

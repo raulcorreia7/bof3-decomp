@@ -1,4 +1,4 @@
-#include "slus.h"
+#include "engine/slus/slus.h"
 
 static u16 g_SndXACueStream0[20];
 static u16 g_SndXACueStream1[896];

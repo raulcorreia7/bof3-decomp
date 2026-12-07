@@ -325,8 +325,6 @@ MATCH static void SYS_ThreadStopAll(void) {
     } while ((thread_index += 1, next_thread < thread_end));
 }
 
-#include "common/copy.h"
-
 /* Displays the boot exception register dump and loops forever updating the double-buffered debug screen. */
 /* func_8014B3C4 */
 MATCH static void SYS_ShowException(void) {

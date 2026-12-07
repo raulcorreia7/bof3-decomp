@@ -1,4 +1,4 @@
-#include "game_00.h"
+#include "engine/game/00/game_00.h"
 
 /* D_80195F44 */
 AreaActionFadeStepHandlers g_AreaActionFadeStepHandlers = {

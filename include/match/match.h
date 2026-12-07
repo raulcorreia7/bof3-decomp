@@ -1,7 +1,40 @@
-#ifndef BASE_MATCH_H
-#define BASE_MATCH_H
+#ifndef MATCH_MATCH_H
+#define MATCH_MATCH_H
 
 #include "types.h"
+
+/*
+ * Build mode switch:
+ *   TARGET_PSX = 1  retail PS1 MIPS GCC 2.7.2 matching build (default in meson.build)
+ *   TARGET_PSX = 0  native PC/host C build (default when neither TARGET_PSX nor MATCHING is set)
+ *
+ * Legacy -DMATCHING / -DMATCHING=1 / -DMATCHING=0 flags remain supported.
+ */
+#ifndef TARGET_PSX
+#if defined(MATCHING) && MATCHING
+#define TARGET_PSX 1
+#else
+#define TARGET_PSX 0
+#endif
+#endif
+
+#ifndef MATCHING
+#define MATCHING TARGET_PSX
+#endif
+
+/* 1 where hand-written MIPS assembly links directly; 0 where the C model builds (non-PSX or draft builds). */
+#ifndef USE_ASM
+#if TARGET_PSX && !defined(NON_MATCHING)
+#define USE_ASM 1
+#else
+#define USE_ASM 0
+#endif
+#endif
+
+/* Enable retail-UB guards automatically outside the PS1 matching build. */
+#if !TARGET_PSX && !defined(AVOID_UB)
+#define AVOID_UB 1
+#endif
 
 /*
  * Fake-match helpers, `FAKE_*`. Prefer idiomatic C that naturally matches;
@@ -20,11 +53,11 @@
  *   8. FAKE_REG, FAKE_OPAQUE, FAKE_USE, FAKE_CLOBBER;
  *   9. inline ASM as the final escape hatch.
  *
- * The whole vocabulary is gated by MATCHING: live in the canonical matching
- * build, inert in a build that omits it. These are not status markers; see
+ * The whole vocabulary is gated by TARGET_PSX: live in the canonical PS1
+ * matching build, inert when TARGET_PSX=0. These are not status markers; see
  * the status markers (`MATCH`, `NON_MATCHING`) below.
  */
-#if defined(MATCHING) && MATCHING
+#if defined(TARGET_PSX) && TARGET_PSX
 /* Barrier that constrains scheduling and reloads. */
 #define FAKE_BARRIER()                __asm__ __volatile__("" : : : "memory")
 
@@ -79,14 +112,14 @@
  * They do not emit or select an opcode; use them only after the disassembly diff
  * shows the required register and placement. `reg` is a GCC MIPS register name: FAKE_CLOBBER("a1").
  */
-#if defined(__GNUC__) && defined(MATCHING) && MATCHING
+#if defined(__GNUC__) && defined(TARGET_PSX) && TARGET_PSX
 #define FAKE_CLOBBER(reg) __asm__ __volatile__("" : : : reg)
 #else
 #define FAKE_CLOBBER(reg)
 #endif
 
 /* An empty boundary: splits the schedule at this point without holding any statement. */
-#if defined(MATCHING) && MATCHING
+#if defined(TARGET_PSX) && TARGET_PSX
 #define FAKE_ORDER_FENCE() \
     do {                   \
     } while (0)
@@ -114,7 +147,7 @@
  * Unmatched code/data inclusion for C source. `ASM_DIR` is the image's one asm folder, passed as
  * `-DASM_DIR="build/asm/<target>"` (or its `hand` subfolder for authored assembly).
  */
-#if defined(MATCHING) && MATCHING && !defined(M2CTX)
+#if defined(TARGET_PSX) && TARGET_PSX && !defined(M2CTX)
 #ifndef ASM_DIR
 #error "INCLUDE_ASM needs -DASM_DIR=\"build/asm/<target>\" from the build"
 #endif
@@ -149,13 +182,12 @@
  *   MATCH         this C is the original: it compiles to the retail bytes.
  *   NON_MATCHING  a C draft under `#ifdef NON_MATCHING`; the split assembly in
  *                 the `#else` builds until the draft matches.
- *   HAND_ASM      the original was hand-written assembly; this C, under
- *                 `#if HAND_ASM_MODEL`, is its equivalent (same inputs, outputs
- *                 and effects) and the `#else` assembly stays the build path.
- *                 Every function in `asm/<target>/hand/` has one. It counts
- *                 separately from C matches and is not debt.
  *
- * Every lifted function carries exactly one status marker inline at the start
+ * Hand-written assembly functions (every function in `asm/<target>/hand/`) link
+ * their assembly under `#if USE_ASM` and place their equivalent C model in the
+ * `#else` branch as a plain C definition without a status marker.
+ *
+ * Every other lifted function carries exactly one status marker inline at the start
  * of its own definition line (`MATCH void func_...`), so tree state is
  * greppable. No definition is exempt: a PsyQ stub such as `__main` carries
  * MATCH, and only a `static inline` helper in a header goes without.
@@ -167,19 +199,6 @@
  */
 #ifndef MATCH
 #define MATCH
-#endif
-
-#ifndef HAND_ASM
-#define HAND_ASM
-#endif
-
-/* 1 where a HAND_ASM model builds: the draft build, or a builder that defines HAND_ASM_MODEL=1. */
-#ifndef HAND_ASM_MODEL
-#if defined(NON_MATCHING)
-#define HAND_ASM_MODEL 1
-#else
-#define HAND_ASM_MODEL 0
-#endif
 #endif
 
 /* Record packing: the retail compiler packs the odd-offset rows of a record; a compiler without the GNU attribute gets plain C. */
@@ -202,7 +221,7 @@
 #endif
 
 /* The menu cue bytes of func_80151C00 as scalars (slus.h holds their array form): retail addresses the scalar form differently. */
-#if defined(MATCHING) && MATCHING
+#if defined(TARGET_PSX) && TARGET_PSX
 extern s8 D_801490BA_byte __asm__("D_801490BA");
 extern u8 D_801490BB_byte __asm__("D_801490BB");
 #else
@@ -212,7 +231,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 
 /* Const qualifier omitted in matching builds so callers that drop const keep retail bytes
  * (e.g. g_CharSlot in slus/data.h), while non-matching builds see the true const definition. */
-#if defined(MATCHING) && MATCHING
+#if defined(TARGET_PSX) && TARGET_PSX
 #define FAKE_CONST_OMIT
 #else
 #define FAKE_CONST_OMIT const
@@ -220,7 +239,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 
 /* Parameter list omitted in matching builds so GCC 2.7.2 passes narrow arguments unnarrowed
  * (e.g. UI_WindowDrawBoxOutline in area135_14.h), while non-matching builds keep the full prototype. */
-#if defined(MATCHING) && MATCHING
+#if defined(TARGET_PSX) && TARGET_PSX
 #define FAKE_OMIT_PROTO(params) ()
 #else
 #define FAKE_OMIT_PROTO(params) params
@@ -229,7 +248,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 /* Block-scope view of a global whose retail callers redeclare it with conflicting signedness
  * in the same unit (e.g. D_80148656 in start_08.h): matching builds emit the block-scope
  * extern; non-matching builds shadow a typedef and cast through the single u8 declaration. */
-#if defined(MATCHING) && MATCHING
+#if defined(TARGET_PSX) && TARGET_PSX
 #define FAKE_EXTERN_VIEW_DECL(type, sym, view_tag) typedef type view_tag
 #define FAKE_EXTERN_VIEW(type, sym, view_tag)      extern type sym
 #define FAKE_VIEW_REF(sym, view_tag)               sym
@@ -244,10 +263,10 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 /* Call a zero-argument function with an extra argument in matching builds to pin the
  * argument's register before the call (e.g. func_801B6470 in menu_start.c), while
  * non-matching builds call fn() directly without an undefined function-pointer cast. */
-#if defined(MATCHING) && MATCHING
+#if defined(TARGET_PSX) && TARGET_PSX
 #define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg) (((ret (*)(arg_type))(void*)(fn))(arg))
 #else
 #define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg) ((void)(arg), (fn)())
 #endif
 
-#endif /* BASE_MATCH_H */
+#endif /* MATCH_MATCH_H */

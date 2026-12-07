@@ -71,7 +71,7 @@ MATCH static void func_800C1AE8(void) {
 
     func_801E30F8();
     BATTLE_RAISE_STATE(BATTLE_STATE_EFFECT_PLAYING);
-    func_801E567C();
+    Battle_ResetEnemyTurn();
 }
 
 /* func_800C1B24 */

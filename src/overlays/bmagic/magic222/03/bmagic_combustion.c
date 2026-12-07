@@ -102,7 +102,7 @@ MATCH void BMagic_CombustionWavePlace(void) {
     src                               = g_BattleEffectBattler;
     SELF(PartyMember)->screen_x.value = src->screen_x.value;
     SELF(PartyMember)->screen_y.value = src->screen_y.value;
-    func_800A9610(g_Battle.target_selector, 16);
+    Battle_ApplyDamageFlags(g_Battle.target_selector, 16);
     SELF(PartyMember)->param.timer = 8;
     SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->timer       = 4;

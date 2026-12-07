@@ -163,7 +163,7 @@ MATCH static void BMagic_ChillRayRun(void) {
 MATCH static void BMagic_ChillRayStart(void) {
     PartyMember* member;
 
-    func_800AFD9C();
+    Battle_CenterCamera();
     SELF(PartyMember)->vars[0] = -0x40000;
     SELF(PartyMember)->vars[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));

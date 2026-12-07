@@ -41,7 +41,7 @@ static void BMagic_ThunderClapBoltDrawFlash(void);
 /* func_801EEDB4 */
 MATCH static void BMagic_ThunderClapBoltUpdate(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
-    func_800AF764();
+    Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();
         BMagic_ThunderClapBoltDrawBand(48, 16, 0x3);
@@ -95,7 +95,7 @@ MATCH static void BMagic_ThunderClapBoltFade(void) {
     if (timer == 0) {
         selector = &g_BattleTargetSelector;
         Battle_MarkDamaged(*selector);
-        func_80196718(g_BattleSelectedActor);
+        GFX_PaletteFreeFadeTarget(g_BattleSelectedActor);
         Battle_FadePoisonedBattler(*selector);
         SELF(PartyMember)->header.step++;
     }

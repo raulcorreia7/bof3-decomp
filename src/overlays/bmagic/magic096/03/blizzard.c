@@ -20,7 +20,7 @@ MATCH static void BMagic_BlizzardStart(void) {
     u32  slot;
 
     BMagic_BlizzardTargetCenter();
-    func_800AF764();
+    Battle_ProjectRange();
     SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 8;

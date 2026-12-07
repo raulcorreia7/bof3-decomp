@@ -14,7 +14,7 @@ MATCH void Effect_FadePoisonedBattlerPalette(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
     if (--SELF(PartyMember)->arg.count == 0) {
-        func_80196718(battler);
+        GFX_PaletteFreeFadeTarget(battler);
         Battle_FadePoisonedBattler(SELF(PartyMember)->pick.vars);
         SELF(PartyMember)->header.step++;
     }

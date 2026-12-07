@@ -1,6 +1,5 @@
 /* The game clock and the camera ease to rest. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_80198CAC */
 MATCH void Game_UpdateClock(void) {

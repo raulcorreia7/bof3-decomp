@@ -135,7 +135,7 @@ MATCH static void BMagic_AccessionSoloShow(void) {
         GFX_PaletteFreeFadeTarget(g_Self);
         s_BattleBattlerTemplates[g_Battle.active_battler].unk_27 = g_Game.members[g_Battle.active_battler].unk_27;
         GFX_PaletteLoad((SELF(PartyMember)->slot << 6) + BATTLE_ACTION_BLOCK_TABLE, g_Battle.unk_D6[3]);
-        func_801DDAB4(g_Game.members[g_Battle.active_battler].chr.status);
+        Battle_StartStatusFade(g_Game.members[g_Battle.active_battler].chr.status);
         GFX_PaletteUploadRows();
         Script_Request((SELF(PartyMember)->facing + 4) & BYTE_MASK);
         g_Self = saved;
@@ -250,7 +250,7 @@ MATCH static void BMagic_AccessionMerge(void) {
     SELF(PartyMember)->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
     Party_MemberLoadSprite(D_80181B34[g_SaveData.emi_loaded_character_index][0], 0);
     GFX_PaletteLoad(GAME_PALETTE_STAGE + SELF(PartyMember)->slot * 0x40, g_Battle.unk_D6[3]);
-    func_801DDAB4(g_Game.members[g_Battle.active_battler].chr.status);
+    Battle_StartStatusFade(g_Game.members[g_Battle.active_battler].chr.status);
     GFX_PaletteUploadRows();
     Script_Request((u8)(SELF(PartyMember)->facing + 4));
     SELF_SET(task);

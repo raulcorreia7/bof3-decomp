@@ -24,7 +24,7 @@ MATCH static void Scene_FairyVillageDolphinRun(void) {
         case 3:
             if (WINDOW_EFFECT_IDLE()) {
                 g_ScriptVars[0]++;
-                func_801C16B8();
+                Char_RebuildPartyStats();
                 SND_BGMPause(g_SaveData.snd_bgm_id);
                 SND_XAStartStream(0, 1);
                 g_AreaDrawFlags          = 0;
