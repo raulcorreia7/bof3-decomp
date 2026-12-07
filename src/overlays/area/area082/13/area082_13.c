@@ -18,7 +18,7 @@ MATCH static s32 Area_AngelTowerRingUpdate(void) {
 }
 
 /* func_801F2C6C */
-MATCH void Area_AngelTowerRingStart(void) {
+MATCH static void Area_AngelTowerRingStart(void) {
     Actor* actor;
 
     actor                 = SELF(Actor);
@@ -30,7 +30,7 @@ MATCH void Area_AngelTowerRingStart(void) {
 }
 
 /* func_801F2C9C */
-MATCH s32 Area_AngelTowerRingGrow(void) {
+MATCH static s32 Area_AngelTowerRingGrow(void) {
     u16 remaining;
 
     remaining                   = SELF(Actor)->script_section - 1;
@@ -44,7 +44,7 @@ MATCH s32 Area_AngelTowerRingGrow(void) {
 }
 
 /* func_801F2CF0 */
-MATCH void Area_AngelTowerRingWait(void) {
+MATCH static void Area_AngelTowerRingWait(void) {
     u16    timer;
     Actor* actor;
 
@@ -58,7 +58,7 @@ MATCH void Area_AngelTowerRingWait(void) {
 }
 
 /* func_801F2D30 */
-MATCH void Area_AngelTowerRingRise(void) {
+MATCH static void Area_AngelTowerRingRise(void) {
     Actor* work;
     u16    timer;
 
@@ -74,7 +74,7 @@ MATCH void Area_AngelTowerRingRise(void) {
 }
 
 /* func_801F2D90 */
-MATCH void Area_AngelTowerRingShrink(void) {
+MATCH static void Area_AngelTowerRingShrink(void) {
     u16 remaining;
 
     remaining                   = SELF(Actor)->script_section - 1;
@@ -88,7 +88,7 @@ MATCH void Area_AngelTowerRingShrink(void) {
 }
 
 /* func_801F2DE4 */
-MATCH void Area_AngelTowerRingAim(void) {
+MATCH static void Area_AngelTowerRingAim(void) {
     DVECTOR from[2];
     DVECTOR to[2];
     s32     pos[3];
@@ -111,7 +111,7 @@ MATCH void Area_AngelTowerRingAim(void) {
 }
 
 /* func_801F2EC8 */
-MATCH void Area_AngelTowerRingFall(void) {
+MATCH static void Area_AngelTowerRingFall(void) {
     Actor* work = SELF(Actor);
 
     work->vel.y += 8192;
@@ -196,7 +196,7 @@ MATCH static void Area_AngelTowerSparkUpdate(void) {
 }
 
 /* func_801F336C */
-MATCH void Area_AngelTowerSparkStart(void) {
+MATCH static void Area_AngelTowerSparkStart(void) {
     Actor* actor;
 
     actor              = SELF(Actor);
@@ -207,7 +207,7 @@ MATCH void Area_AngelTowerSparkStart(void) {
 }
 
 /* func_801F3398 */
-MATCH void Area_AngelTowerSparkRise(void) {
+MATCH static void Area_AngelTowerSparkRise(void) {
     s16 t;
 
     SELF(Actor)->screen_y += 0x80;
@@ -222,7 +222,7 @@ MATCH void Area_AngelTowerSparkRise(void) {
 }
 
 /* func_801F3408 */
-MATCH void Area_AngelTowerSparkEmit(void) {
+MATCH static void Area_AngelTowerSparkEmit(void) {
     if (g_FrameCount & 1) {
         Area_AddSpark();
     }
@@ -233,7 +233,7 @@ MATCH void Area_AngelTowerSparkEmit(void) {
 }
 
 /* func_801F3470 */
-MATCH void Area_AngelTowerSparkSettle(void) {
+MATCH static void Area_AngelTowerSparkSettle(void) {
     if (Area_StepSparks() == 0) {
         SELF(Actor)->sort_key = 0x10;
         SELF(Actor)->header.mode++;
@@ -241,7 +241,7 @@ MATCH void Area_AngelTowerSparkSettle(void) {
 }
 
 /* func_801F34B8 */
-MATCH void Area_AngelTowerSparkShrink(void) {
+MATCH static void Area_AngelTowerSparkShrink(void) {
     u16 scroll;
     u16 count;
 
@@ -330,7 +330,7 @@ MATCH static void Area_AngelTowerSpinUpdate(void) {
 }
 
 /* func_801F3BA0 */
-MATCH void Area_AngelTowerSpinStart(void) {
+MATCH static void Area_AngelTowerSpinStart(void) {
     Actor* task;
     s32    vx;
     s32    vy;
@@ -367,7 +367,7 @@ MATCH void func_801F3C7C(void) {
     Area_AngelTowerSpinDrawImage();
 }
 
-MATCH void func_801F3D04(void) {
+MATCH static void func_801F3D04(void) {
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 17U) {
         SELF(Actor)->timer       = 0;
@@ -377,7 +377,7 @@ MATCH void func_801F3D04(void) {
     Area_AngelTowerSpinDrawImage();
 }
 
-MATCH void func_801F3D8C(void) {
+MATCH static void func_801F3D8C(void) {
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 17) {
         SELF(Actor)->timer = 0;
@@ -389,7 +389,7 @@ MATCH void func_801F3D8C(void) {
 
 /* Emit the effect's four sprites, then its ring from the offset table, and advance the step. */
 /* func_801F3E08 */
-MATCH void Area_AngelTowerSpinTrailsIn(void) {
+MATCH static void Area_AngelTowerSpinTrailsIn(void) {
     s32 i;
     s32 x;
     s32 y;
@@ -434,7 +434,7 @@ MATCH void Area_AngelTowerSpinTrailsIn(void) {
 
 /* Emit the effect's four ring points from the offset table and step its timer. */
 /* func_801F4008 */
-MATCH void Area_AngelTowerSpinTrailsOut(void) {
+MATCH static void Area_AngelTowerSpinTrailsOut(void) {
     s32 i;
     s32 x;
     s32 y;
@@ -468,7 +468,7 @@ MATCH void Area_AngelTowerSpinTrailsOut(void) {
 }
 
 /* func_801F4190 */
-MATCH void Area_AngelTowerSpinTurn(void) {
+MATCH static void Area_AngelTowerSpinTurn(void) {
     Actor* work;
     Actor* band;
     Actor* actor;
