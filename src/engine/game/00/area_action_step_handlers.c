@@ -1,4 +1,4 @@
-#include "game_00.h"
+#include "engine/game/00/game_00.h"
 
 /* D_80195ED4 */
 StepHandlers5 g_AreaActionStepHandlers = {

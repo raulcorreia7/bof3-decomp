@@ -1,6 +1,5 @@
 /* The master bonus of a character, the stat rebuild and the equipment preview. */
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* func_801648A0 */
 MATCH void Char_ApplyMaster(Character* character) {

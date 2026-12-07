@@ -3,43 +3,16 @@
 #define ENGINE_LOCAL_DECLS
 
 /* The main executable's local declarations. */
-#include "common/geometry.h"
 #include "game.h"
+
+#include <memory.h>
+#include <stdio.h>
 #include "sys/cd.h"
 #include "sys/exe.h"
-#include "menu/gameui.h"
 #include "sys/loader_tail.h"
 #include "sys/lz77.h"
-#include "sys/scene.h"
-#include "area/area.h"
-#include "area/fishing.h"
-#include "area/map.h"
-#include "menu/inventory.h"
-#include "menu/panel.h"
-#include "scenario/party.h"
-#include "menu/save.h"
-#include "common/facing.h"
-#include "slus/part.h"
 #include "menu/save_data.h"
-#include <stdio.h>
-#include "common/util.h"
-#include <memory.h>
-#include "engine/gfx/fade/fade.h"
-#include "engine/emi/loader/emi.h"
-#include "engine/sound/sound.h"
-#include "engine/sys/boot/boot.h"
-#include "engine/state/mode/mode.h"
 #include "engine/state/progress/progress.h"
-#include "engine/sys/math/math.h"
-#include "engine/actor/script/script.h"
-#include "engine/actor/task/task.h"
-#include "engine/party/character/character.h"
-#include "engine/ui/text/text.h"
-#include "engine/ui/message/message.h"
-#include "engine/ui/menu/menu.h"
-#include "engine/area/map/map.h"
-#include "engine/gfx/palette/palette.h"
-#include "engine/gfx/prim/prim.h"
 
 /* Constants. */
 

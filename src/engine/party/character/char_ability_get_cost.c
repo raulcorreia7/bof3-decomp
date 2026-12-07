@@ -1,5 +1,4 @@
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* Rescales the ability byte from the g_Abilities rows for the character record character_index selects (0xA4-byte g_Characters rows, or 0x140-byte D_80145F04 rows with mode): flag 0x1A in +0x12/+0x13 halves it (rounded up), flag 0x19 scales it by three rounded up to a quarter, else unchanged. */
 /* func_80166A10 */

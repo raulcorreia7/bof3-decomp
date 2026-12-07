@@ -1,6 +1,5 @@
 /* The party archive, code and family loads. */
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 static u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c);
 

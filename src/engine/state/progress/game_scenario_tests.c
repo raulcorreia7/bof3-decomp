@@ -1,6 +1,5 @@
 /* The scenario, area, cell, leader and event flag tests. */
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* Returns 1 when the first byte of the record at cursor equals g_ScenarioState. */
 /* func_8015B61C */

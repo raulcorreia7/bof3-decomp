@@ -8,35 +8,12 @@
 #define FAKE_DECL_GAME_REQUEST_FLAGS_VOLATILE
 #include "shared/etc.h"
 
-#include "shared.h"
-
-#include "game/character.h"
-#include "common/geometry.h"
-#include "audio/bgm.h"
-#include "menu/gameui.h"
-#include <string.h>
-
-#include "data.h"
 #include <stdio.h>
-#include "engine/state/battle/battle.h"
-#include "engine/state/mode/mode.h"
-#include "engine/state/scene/scene.h"
-#include "engine/state/progress/progress.h"
-#include "engine/area/collision/collision.h"
-#include "engine/area/encounter/encounter.h"
-#include "engine/worldmap/worldmap.h"
-#include "engine/area/action/action.h"
-#include "engine/actor/motion/motion.h"
-#include "engine/actor/script/script.h"
-#include "engine/actor/task/task.h"
 #include "engine/actor/ops/ops.h"
-#include "engine/party/party/party.h"
-#include "engine/party/character/character.h"
-#include "engine/ui/menu/menu.h"
-#include "engine/area/map/map.h"
-#include "engine/camera/camera.h"
-#include "engine/gfx/palette/palette.h"
-#include "engine/gfx/prim/prim.h"
+#include "engine/area/action/action.h"
+#include "engine/area/encounter/encounter.h"
+#include "engine/state/progress/progress.h"
+#include "engine/game/00/data.h"
 
 #define TILE_RUN_SIZE            0x8
 
