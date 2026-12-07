@@ -53,7 +53,7 @@ nothing and take no `FAKE:` note.
 - `HAND_ASM`: the original was hand-written assembly and this C is equivalent; same shape as a
   draft, the `INCLUDE_ASM` is the original; done, counted apart. `check_markers.py` requires it on
   every function in `asm/<target>/hand/` and nowhere else. The model sits under
-  `#if HAND_ASM_MODEL` (true under `NON_MATCHING` or `BOF3_PORT`), has the assembly's inputs,
+  `#if HAND_ASM_MODEL` (true under `NON_MATCHING` or `-DHAND_ASM_MODEL=1`), has the assembly's inputs,
   outputs and effects, and keeps a note on why C89 cannot express it.
 
 A draft builds only with `-DNON_MATCHING`; the matching build links the split assembly:
