@@ -41,7 +41,7 @@ def test_a_prototype_outside_src_or_a_missing_definition_makes_no_transaction() 
     texts = {"src/a.h": HEADER, "src/a.c": "void Other(void) {\n}\n"}
     assert make(texts, ROW) is None
     texts["src/a.c"] = "void Helper(void) {\n}\n"
-    assert make(texts, {**ROW, "prototype_location": "include/a.h"}) is None
+    assert make(texts, {**ROW, "prototype_location": "other/a.h"}) is None
 
 
 def test_a_name_used_by_another_file_or_image_blocks_the_function() -> None:
