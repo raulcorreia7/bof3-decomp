@@ -42,9 +42,9 @@ typedef struct ScratchPad {
     /* 0x000 */ ScratchPadCells cells;
     /* 0x010 */ s16*            unk_10; /* the pointer cell a scene or draw pass walks */
     /* 0x014 */ SVECTOR         vectors[4];
-    /* 0x034 */ s16             screen[2]; /* the RotTransPers result: projected x and y */
+    /* 0x034 */ s16             screen[2];   /* the RotTransPers result: projected x and y */
     /* 0x038 */ s16             emit_extent; /* the area emit pair extent */
-    /* 0x03A */ s16             emit_mode; /* the area emit pair mode */
+    /* 0x03A */ s16             emit_mode;   /* the area emit pair mode */
     /* 0x03C */ u8              unk_3C[8];
     /* 0x044 */ struct Self*    self;
     /* 0x048 */ u8              unk_48[0x3B8];

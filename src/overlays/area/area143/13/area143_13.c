@@ -317,9 +317,9 @@ MATCH static void Area_DragnierSurfaceDrawRing(s32 height, s32 y, s32 flag) {
     s32       p;
     s32       otz;
 
-    g_ScratchPad.screen[0] = -0x3A40;
-    g_ScratchPad.screen[1] = -0x2F40;
-    g_ScratchPad.emit_extent    = -0x3C0;
+    g_ScratchPad.screen[0]   = -0x3A40;
+    g_ScratchPad.screen[1]   = -0x2F40;
+    g_ScratchPad.emit_extent = -0x3C0;
 
     for (i = 0; i < 0x20; i++) {
         prim = GFX_CURSOR(POLY_FT4);

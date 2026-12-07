@@ -126,7 +126,7 @@ MATCH static void Area_MyriaStationDoorWait(void) {
 
     if (g_AreaSceneMode == 2) {
         g_ScratchPad.emit_extent = 0;
-        g_ScratchPad.emit_mode = 0;
+        g_ScratchPad.emit_mode   = 0;
         Area_MyriaStationDoorDrawPart(0);
         Area_MyriaStationDoorDrawPart(1);
         Area_MyriaStationDoorDrawPart(2);
