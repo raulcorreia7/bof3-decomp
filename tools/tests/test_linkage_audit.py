@@ -79,13 +79,17 @@ def test_a_kept_row_explains_a_hit_and_one_without_a_reason_fails() -> None:
             "prototype_location": "src/a.h",
         }
     ]
-    found, notes = audited("f\timg\tcallers pass arguments\n", rows)
+    found, notes = audited(
+        '[[kept]]\nname = "f"\nimage = "img"\nreason = "callers pass arguments"\n', rows
+    )
     assert not any(found.values()) and "callers pass arguments" in notes[0]
-    found, _ = audited("f\timg\t\n", rows)
+    found, _ = audited('[[kept]]\nname = "f"\nimage = "img"\nreason = ""\n', rows)
     assert len(found["linkage-kept"]) == 1 and len(found["implicit-proto"]) == 1
 
 
 def test_a_kept_row_that_no_longer_applies_is_stale() -> None:
-    found, _ = audited("f\timg\tbecause\n", [])
+    found, _ = audited('[[kept]]\nname = "f"\nimage = "img"\nreason = "because"\n', [])
     assert "stale row" in found["linkage-kept"][0]
-    assert kept_rows("# comment\n\nf\timg\twhy\n")[0] == {("f", "img"): "why"}
+    assert kept_rows(
+        "# comment\n\n" + '[[kept]]\nname = "f"\nimage = "img"\nreason = "why"\n'
+    )[0] == {("f", "img"): "why"}

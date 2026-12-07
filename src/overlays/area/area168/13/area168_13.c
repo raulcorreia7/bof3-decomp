@@ -5,6 +5,7 @@
 static void Area_MainHallDrawBeamSegment(s32* first, s32* second);
 static void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1);
 
+/* func_801F2C38 */
 MATCH void Fishing_ShowLocation(void) {
     SYS_DISPATCH_BYTE(D_801F4B2C + 0xC, SELF(Actor)->header.mode);
 }

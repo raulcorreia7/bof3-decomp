@@ -1,0 +1,57 @@
+# Sources that do not compile as 32-bit C, and why. tools/check_c32.py prints each reason; the list may only shrink.
+# kind is the survey class of the first compiler error.
+
+[[kept]]
+file = "src/engine/actor/task/actor_spawn_from_def_row.c"
+kind = "conflicting-qualifiers"
+reason = "g_GameAreaId is declared with a qualifier in one unit and without it in another; one object keeps one name, the port shims the view"
+
+[[kept]]
+file = "src/engine/slus/actor_owner_run_data_3.c"
+kind = "conflicting-declaration"
+reason = "g_CharSlot is defined const here but declared non-const in slus/data.h; a const declaration makes its readers discard const in sprintf calls (tried), so the view stays"
+
+[[kept]]
+file = "src/overlays/area/area135/14/area135_14.c"
+kind = "conflicting-declaration"
+reason = "UI_WindowDrawBoxOutline is declared with empty parentheses on purpose: a u8-parameter prototype narrows the retail callers' words and moves the bytes (tried)"
+
+[[kept]]
+file = "src/overlays/area/area135/14/area135_14_handlers.c"
+kind = "conflicting-declaration"
+reason = "UI_WindowDrawBoxOutline is declared with empty parentheses on purpose: a u8-parameter prototype narrows the retail callers' words and moves the bytes (tried)"
+
+[[kept]]
+file = "src/overlays/area/area135/14/area_black_ship_gate_handlers.c"
+kind = "conflicting-declaration"
+reason = "UI_WindowDrawBoxOutline is declared with empty parentheses on purpose: a u8-parameter prototype narrows the retail callers' words and moves the bytes (tried)"
+
+[[kept]]
+file = "src/overlays/area/area135/14/area_black_ship_panel_handlers.c"
+kind = "conflicting-declaration"
+reason = "UI_WindowDrawBoxOutline is declared with empty parentheses on purpose: a u8-parameter prototype narrows the retail callers' words and moves the bytes (tried)"
+
+[[kept]]
+file = "src/overlays/area/area135/14/area_black_ship_queue_handlers.c"
+kind = "conflicting-declaration"
+reason = "UI_WindowDrawBoxOutline is declared with empty parentheses on purpose: a u8-parameter prototype narrows the retail callers' words and moves the bytes (tried)"
+
+[[kept]]
+file = "src/overlays/area/area135/14/area_black_ship_walk_handlers.c"
+kind = "conflicting-declaration"
+reason = "UI_WindowDrawBoxOutline is declared with empty parentheses on purpose: a u8-parameter prototype narrows the retail callers' words and moves the bytes (tried)"
+
+[[kept]]
+file = "src/overlays/menu/start/08/menu_start.c"
+kind = "conflicting-declaration"
+reason = "D_80148656 has two declarations with different types in this unit's headers; the matching build keeps both, the port shims the view"
+
+[[kept]]
+file = "src/overlays/menu/start/08/menu_start_items.c"
+kind = "conflicting-qualifiers"
+reason = "D_80148594 is declared with a qualifier in one unit and without it in another; one object keeps one name, the port shims the view"
+
+[[kept]]
+file = "src/overlays/menu/start/08/menu_start_skills.c"
+kind = "conflicting-declaration"
+reason = "D_80148656 has two declarations with different types in this unit's headers; the matching build keeps both, the port shims the view"

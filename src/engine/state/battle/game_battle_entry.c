@@ -13,6 +13,7 @@ MATCH void Game_BattleTurnToEncounter(void) {
     (*state)++;
 }
 
+/* func_80197AA4 */
 MATCH void Game_BattleLoadPartySprites(void) {
     u8            ready;
     volatile u16* coord_a;
@@ -76,6 +77,7 @@ MATCH void Game_BattleWalkToEncounter(void) {
     }
 }
 
+/* func_80197C94 */
 MATCH void Game_BattleLoadArchive(void) {
     u16* state;
     u16  counter;

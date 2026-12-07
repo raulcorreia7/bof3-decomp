@@ -6,6 +6,7 @@
 
 static void Area_UpdateSubStepByWork0(void);
 
+/* func_801F2C38 */
 MATCH void Fishing_ShowLocation(void) {
     s8*            state;
     s16*           pos;
