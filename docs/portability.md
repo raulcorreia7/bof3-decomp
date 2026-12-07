@@ -10,7 +10,7 @@ Game source reads like 1997 C: no conditional compilation, no platform or compil
 | Compiler | `include/match/match.h` | `FAKE_*` helpers, `FAKE_NO_PROTO`, `PACKED`, `INCLUDE_ASM`, `HAND_ASM_MODEL`                                                                                                                                                                   |
 
 A port that maps PS1 memory elsewhere defines `PSX_ADDR` (for example `#define PSX_ADDR(a) ((void*)port_map(a))`) and
-never edits a game file. The decomp holds no port hooks: `PORT_EMI_ARCHIVE_LOADED()` in `match.h` is the one left, listed as to be removed.
+never edits a game file. The decomp holds no port hooks.
 
 ## Rules
 
