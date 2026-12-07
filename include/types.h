@@ -36,14 +36,22 @@ typedef signed int bool;
 #endif
 
 /* clang-format off */
+/* The SDK declares its 32-bit values as long. s32 and u32 are long wherever long is 32 bits
+ * (PS1, i686), so they are the SDK's type; elsewhere they stay 32 bits wide as int. */
+#if defined(__mips__) || (defined(__SIZEOF_LONG__) && __SIZEOF_LONG__ == 4)
+typedef signed long        s32;
+typedef unsigned long      u32;
+#else
+typedef signed int         s32;
+typedef unsigned int       u32;
+#endif
+
 typedef signed char        s8;
 typedef signed short       s16;
-typedef signed int         s32;
 typedef signed long long   s64;
 
 typedef unsigned char      u8;
 typedef unsigned short     u16;
-typedef unsigned int       u32;
 typedef unsigned long long u64;
 
 typedef float              f32;
