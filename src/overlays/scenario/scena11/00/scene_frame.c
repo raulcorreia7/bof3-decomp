@@ -225,8 +225,8 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameArea.area_id == AREA_ID_WYNDIA_WORLD_MAP || g_GameArea.area_id == AREA_ID_MOMO_TOWER_WORLD_MAP || g_GameArea.area_id == AREA_ID_RHAPALA_WORLD_MAP || g_GameArea.area_id == AREA_ID_YRAAL_WORLD_MAP ||
-        g_GameArea.area_id == AREA_ID_DAUNA_WORLD_MAP) {
+    if (g_GameArea.area_id == AREA_ID_WYNDIA_WORLD_MAP || g_GameArea.area_id == AREA_ID_MOMO_TOWER_WORLD_MAP || g_GameArea.area_id == AREA_ID_RHAPALA_WORLD_MAP ||
+        g_GameArea.area_id == AREA_ID_YRAAL_WORLD_MAP || g_GameArea.area_id == AREA_ID_DAUNA_WORLD_MAP) {
         g_ScriptVars[0]          = 0;
         g_ScriptVars[1]          = 0;
         g_ScriptVars[2]          = 0;

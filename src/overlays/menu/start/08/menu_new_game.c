@@ -13,8 +13,8 @@ MATCH void Menu_StartNewGame(void) {
     count    = *counter;
     *counter = count - 1;
     if (count == 0) {
-        D_801448EA[0] = 0;
-        g_GameArea.area_id  = 0xFFFF;
+        D_801448EA[0]      = 0;
+        g_GameArea.area_id = 0xFFFF;
         Scene_Start(SCENARIO_NEW_GAME);
         i = 0x13;
         p = (u32*)(D_801448EA + 0x636);
