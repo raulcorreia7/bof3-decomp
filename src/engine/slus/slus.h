@@ -514,7 +514,8 @@ extern u8                    g_SndXAFilterChannel;
 extern CdlATV                g_SndCDMix;
 extern u8                    g_EmiStreamMode;
 extern OverlaySlotCursor     D_80146844;
-extern u32*                  D_80146848;
+/* D_80146848 */
+extern u32*                  g_EmiHeaderEntryCount;
 /* D_8014684C */
 extern RECT                  g_EmiUploadRect;
 extern u8                    D_80146855;

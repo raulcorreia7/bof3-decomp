@@ -5,6 +5,7 @@
 2. No integer-literal-to-pointer cast and no raw RAM, scratchpad or hardware address literal outside the memory-seam macros
    (a `#define` that names an address is the one other place).
 3. No `__attribute__`, `asm`, `typeof` or statement expression outside include/match/match.h.
+4. Each `#ifdef AVOID_UB` (a retail defect with no byte-keeping fix) is counted in the same list, rule `avoid-ub`, with the defect as its reason.
 
 A violation must be counted in config/kept/portability.tsv (`rule<TAB>file<TAB>count<TAB>reason`). A count that differs from the
 file's real count fails both ways, so the list only shrinks.
@@ -41,6 +42,7 @@ RAW = re.compile(ADDRESS)
 MACROS = re.compile(
     r"\b(?:MEM_PTR|MEM|HW_REF|SP_PTR|SP_REF|SP|KERNEL_RAM|FIELD_PTR|FIELD)\("
 )
+AVOID_UB = re.compile(r"^\s*#\s*ifdef\s+AVOID_UB\b")
 PORT_HOOK = re.compile(r"\bPORT_\w+")
 COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
 
@@ -72,6 +74,9 @@ def scan(path: str, text: str) -> Counter[str]:
             and (path not in SEAMS or PORT_HOOK.search(m.group(1)))
         ):
             found["conditional"] += 1
+    for line in plain.splitlines():
+        if AVOID_UB.match(line):
+            found["avoid-ub"] += 1
     if path not in SEAMS:
         for line in plain.splitlines():
             if DIALECT.search(re.sub(r'"(?:\\.|[^"\\])*"', '""', line)) or re.search(
