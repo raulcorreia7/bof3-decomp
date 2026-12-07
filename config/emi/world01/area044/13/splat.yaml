@@ -12,5 +12,5 @@ segments:
       - [0x5C, .rodata, area_scene_event_step]
       - [0xB0, c, area044_13]
       - [0xB40, c, area_scene_event_step]
-      - [0xDBC, bin, area044_13_payload]
+      - [0xDBC, .data, area044_13]
   - [0x13D8]

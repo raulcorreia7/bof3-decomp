@@ -177,18 +177,25 @@ def classify(
             if u not in owners
             for h in closure[u]
         )
+        abroad = sorted(
+            u
+            for u in units
+            if u not in same and count[u][name] and u not in defined_in[name]
+        )
         own_images = {images.get(u) for u in defined_in[name]}
         rows_using = sorted(k for k in table_users.get(name, ()) if k not in own_images)
         by_alias = [k for k in rows_using if name in borrowed.get(k, ())]
         c_elsewhere = len(users) + macro_use + len(by_alias)
-        asm_reached = len(rows_using) - len(by_alias) + (name in asm.get(home, ()))
+        asm_reached = (
+            len(rows_using) - len(by_alias) + (name in asm.get(home, ())) + len(abroad)
+        )
         elsewhere = c_elsewhere + asm_reached
         now = "static" if "static" in marks else "extern"
         wanted = "extern" if c_elsewhere else ("static" if in_file else "extern")
         stray = [f for f in c_protos if f not in {x.file for x in defs}]
         if stray:
             action = "local-extern"
-        elif now == "extern" and not c_elsewhere and in_file:
+        elif now == "extern" and not c_elsewhere and in_file and not asm_reached:
             action = "should-be-static"
         elif now == "extern" and not c_elsewhere and header_protos:
             action = "unused-export"

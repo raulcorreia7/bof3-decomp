@@ -38,26 +38,26 @@
 #include "engine/gfx/palette/palette.h"
 #include "engine/gfx/prim/prim.h"
 
-#define TILE_RUN_SIZE          0x8
+#define TILE_RUN_SIZE            0x8
 
 /* Fixed retail addresses the units dereference. */
-#define ENCOUNTER_TABLE_BASE   0x800E4000u /* formations and enemy records (@source: wiki:formats/area) */
-#define GAME_AREA_ID_ADDR      0x80143F00  /* the u16 world id; MEM reads it non-volatile to match retail */
-#define AREA_MESSAGE_REQUEST   0xD8        /* the message UI_MessageRunArea starts */
+#define ENCOUNTER_TABLE_BASE     0x800E4000u /* formations and enemy records (@source: wiki:formats/area) */
+#define GAME_AREA_ID_ADDR        0x80143F00  /* the u16 world id; MEM reads it non-volatile to match retail */
+#define AREA_MESSAGE_REQUEST     0xD8        /* the message UI_MessageRunArea starts */
 
-#define GAME_ENTITY_COUNTER    SP_REF(s16, 0x0u)
-#define GAME_ENTITY_ENTRY_DATA SP_REF(u16, 0x2u)
-#define ENTITY_MAX             30
-#define GAME_WORK_AREA_PTR     (*(volatile Actor**)&g_CurrentActor)
+#define GAME_ENTITY_COUNTER      SP_REF(s16, 0x0u)
+#define GAME_ENTITY_ENTRY_DATA   SP_REF(u16, 0x2u)
+#define ENTITY_MAX               30
+#define GAME_WORK_AREA_PTR       (*(volatile Actor**)&g_CurrentActor)
 
 /* NOTE: retail reads the window style byte at 0x80144952 signed (`lb`) in UI_PanelUpdateTask and UI_WindowDrawFrame and unsigned (`lbu`) in func_801999F8 and UI_WindowDrawOutline, so exports.h keeps u8 and only the signed readers view it as s8. */
-#define GAME_WINDOW_STYLE      ((s8)g_WindowStyle)
+#define GAME_WINDOW_STYLE        ((s8)g_WindowStyle)
 
 /* FAKE: the game images call Area_CellGetCode as s32(s16, s16) and truncate at the call; the area images pass s32 coordinates untruncated, so one prototype cannot serve both (an s16 prototype changes 11 area images). */
-#define AREA_CELL_CODE_S16     ((s32 (*)(s16, s16))Area_CellGetCode)
-#define GAME_TILE_RUN(index)   ((TileRuns*)g_AreaLoads[(index)])
-#define g_AreaLoads            ((void**)g_AreaLoads)
-#define g_RouteSpeedScale      ((u8*)g_RouteSpeedScale)
+#define AREA_CELL_CODE_S16(x, y) Area_CellGetCode((s16)(x), (s16)(y))
+#define GAME_TILE_RUN(index)     ((TileRuns*)g_AreaLoads[(index)])
+#define g_AreaLoads              ((void**)g_AreaLoads)
+#define g_RouteSpeedScale        ((u8*)g_RouteSpeedScale)
 
 /* Kept: tested as an inline, the slot argument and the member's locals change the frame and register use; the do/while form moves bytes. */
 #define GAME_START_STREAM_AND_STAGE_PALETTE(slot) \
@@ -602,7 +602,7 @@ void    Game_FadeWhiteUpdate(void);
 /* func_801A386C */
 void    Game_FadeBlackUpdate(void);
 /* func_801A79A4 */
-s8      Area_TestStepHooks(s32 handler_x, s32 handler_y);
+s32     Area_TestStepHooks(s32 handler_x, s32 handler_y);
 s32     func_801A8714(void);
 /* func_801A8728 */
 s8      Area_RunCellHook(s32 entry_x, s32 entry_y);
@@ -679,7 +679,7 @@ void  Area_RunLadderStep(void);
 /* func_801B4150 */
 s32   Area_FindInteractTarget(void);
 /* func_801B4494 */
-u8    Area_TestCellCodeAhead(u8 wanted_code);
+s32   Area_TestCellCodeAhead(u8 wanted_code);
 bool  func_801B544C(void);
 /* func_801B5C54 */
 void* Actor_FindExamineRecord(void);

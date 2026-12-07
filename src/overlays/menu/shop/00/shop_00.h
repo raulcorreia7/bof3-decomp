@@ -20,7 +20,6 @@
 
 /* The game clock's seconds byte. */
 #define SHOP_CLOCK_SECONDS_ADDR       0x8014496E
-#define g_SceneFlags                  ((u8**)&g_SceneFlags)
 #define g_AreaLoads                   ((s32**)g_AreaLoads)
 
 /* Kept: as an inline the frame grows 4 bytes (0xBC, retail 0xB8) and the do/while form moves bytes. */
@@ -124,6 +123,7 @@ extern s16         D_8014862A;
 extern u8*         D_80148644;
 extern u8          D_80148654;
 extern u8          D_80148656;
+extern u8          g_InoculationState[6];
 extern s8          D_80148658;
 extern s8          D_80148659;
 extern s8          D_8014865A;
@@ -267,10 +267,13 @@ extern u8            g_MenuLabelAgility[];
 extern u8            g_MenuEquipRowIcons[];
 /* D_801E583C */
 extern u8            g_MenuLabelEquip[];
-extern u8            D_801E5844[];
-extern u8            D_801E5848[];
+/* D_801E5844 */
+extern u8            g_MenuLabelExp[];
+/* D_801E5848 */
+extern u8            g_MenuLabelNext[];
 extern u8            g_MenuPortraitAtlas[];
-extern u8            D_801E5880[];
+/* D_801E5880 */
+extern u8            g_MenuStatLabels[];
 extern u8            g_MenuCaptionIcon[];
 extern u8            g_MenuClockColon[];
 extern u8*           g_MenuCommandLabels[];

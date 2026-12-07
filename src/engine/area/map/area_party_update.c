@@ -45,7 +45,7 @@ MATCH void func_8015A7E8(void) {
                 continue;
             }
         }
-        if ((g_CurrentActor[0x74] & ACTOR_INTERACTION_PENDING) != 0) {
+        if ((g_CurrentActor->interaction_flags & ACTOR_INTERACTION_PENDING) != 0) {
             Game_RunAreaAction();
             continue;
         }

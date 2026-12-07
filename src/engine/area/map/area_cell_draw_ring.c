@@ -10,7 +10,7 @@
 
 /* Draws the visible window of the 0x37 by 0x1C tile ring. */
 /* func_801530D0 */
-MATCH s32 Area_CellDrawRing(void) {
+MATCH void Area_CellDrawRing(void) {
     s32       grid_row;
     s32       next_row;
     s32       next_col;

@@ -13,7 +13,7 @@ extern void Area_HeightEnableOffset(void);
 /* func_80154F28 */
 s16         Area_HeightRead(s32 x, s32 y);
 /* func_80154F78 */
-s16         Area_HeightReadStep(s32 x, s32 y, u8 mode);
+s32         Area_HeightReadStep(s32 x, s32 y, u8 mode);
 /* func_80155038 */
 void        Area_HeightSet(s32 x, s32 y, u8 value);
 /* func_80167848 */
@@ -25,7 +25,7 @@ void        Area_HeightSyncScroll(void);
 #if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_AREA_COLLISION_H_LOCAL)
 #define OVERLAY_AREA_COLLISION_H_LOCAL
 
-s8   Area_IsStepBlocked(s32 handler_x, s32 handler_y);
+s32  Area_IsStepBlocked(s32 handler_x, s32 handler_y);
 /* func_801A20F8 */
 s32  Area_CellIsBlocked(s16 cell_x, s16 cell_y);
 /* func_801B3260 */
