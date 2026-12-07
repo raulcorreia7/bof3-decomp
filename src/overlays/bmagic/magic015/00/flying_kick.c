@@ -386,7 +386,7 @@ static void BMagic_DrawShadow(void);
 MATCH static void BMagic_ChargeImageUpdate(void) {
     Callback handlers[7];
 
-    __builtin_memcpy(handlers, D_801EEC68, sizeof(handlers));
+    __builtin_memcpy(handlers, g_BMagicChargeImageStepHandlers, sizeof(handlers));
     SYS_DISPATCH_BYTE(handlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();

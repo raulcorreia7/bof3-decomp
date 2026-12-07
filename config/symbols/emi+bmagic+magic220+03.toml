@@ -7,6 +7,8 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
+Effect_RunSlots = { addr = 0x801EEC10, type = "func", source = "Dispatches the overlay mode handler, then updates every active effect slot." }
 BMagic_GeoBreathStart = { addr = 0x801EED18, type = "func", source = "Mode entry of magic220 (Geo Breath): clears the effects, moves the task to the scroll target and spawns the record effect." }
 Effect_RequestTargetOnTimerZero = { addr = 0x801EEEB0, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero asks the target selector for targets (Battle_ApplyDamageFlags with 0x10) and advances header.mode (byte 0x01) in magic220 (Geo Breath)." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEF18, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic220 (Geo Breath)." }
@@ -35,3 +37,5 @@ Actor_Clear = { addr = 0x801F068C, type = "func", source = "Clears the effect wo
 g_BMagicEffectModeHandlers = { addr = 0x801F06DC, source = "Handlers of magic220 (Geo Breath), run by header.mode (byte 0x01)." }
 s_BMagicGeoBreathChildStepHandlers = { addr = 0x801F06E0, source = "table BMagic_GeoBreathChildUpdate dispatches by its mode, step or sub-step index" }
 s_BMagicGeoBreathRecordModeHandlers = { addr = 0x801F0700, source = "Handlers that BMagic_GeoBreathRecordTask runs by the mode byte (header.mode) in magic220." }
+s_BMagicGeoBreathSpiralStepHandlers = { addr = 0x801F0704, source = "Step handlers for the Geo Breath spiral." }
+g_BMagicGeoBreathEffects = { addr = 0x801F0710, type = "BattleEffect", source = "Effect slots allocated by Geo Breath." }

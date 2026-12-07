@@ -7,8 +7,9 @@
 
 extern s16      D_1F800016;
 extern s16      D_1F800018;
-extern Callback D_801EEC04[];
-extern s32      D_801F11F4[][2];
+/* D_801EEC04 */
+extern Callback g_BMagicFireWhipModeHandlers[];
+extern s32      g_BMagicFireWhipDirs[][2];
 
 /* func_800AF0F8 */
 void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);

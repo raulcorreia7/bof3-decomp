@@ -1,9 +1,9 @@
 /* magic125: one source file; the bytes show no boundary inside this image. */
 #include "magic125_03.h"
 
-static Callback D_801F05EC[];
+static Callback s_BMagicDivineBreathBeamStepHandlers[];
 
-static void BMagic_DispatchEffectModeAt8(void);
+static void BMagic_DivineBreathSlotUpdate(void);
 static void BMagic_DivineBreathBeamDrawWall(void);
 static void BMagic_DivineBreathMoteDrawStar(void);
 static void BMagic_DivineBreathMoteDrawRing(void);
@@ -18,7 +18,7 @@ MATCH static void BMagic_DivineBreathTask(void) {
 
     BMagic_DispatchTaskPair(BMagic_DivineBreathStart, Effect_MarkDamagedOnZeroTick);
 
-    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectModeAt8);
+    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DivineBreathSlotUpdate);
 }
 
 /* func_801EED04 */
@@ -190,7 +190,7 @@ MATCH static void BMagic_DivineBreathBeamDrawWall(void) {
 /* BMagic_DivineBreathBeamWallRun */
 /* func_801EF808 */
 MATCH static void BMagic_DivineBreathBeamWallRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW(D_801F05EC, BMagic_DivineBreathBeamDrawWall);
+    BMAGIC_DISPATCH_AND_DRAW(s_BMagicDivineBreathBeamStepHandlers, BMagic_DivineBreathBeamDrawWall);
 }
 
 /* func_801EF890 */
@@ -242,7 +242,8 @@ MATCH static void BMagic_DivineBreathBurstShrink(void) {
     }
 }
 
-MATCH static void func_801EFAB0(void) {
+/* func_801EFAB0 */
+MATCH static void BMagic_DivineBreathBurstFade(void) {
     s32 level;
     u8  counter;
 
@@ -261,7 +262,7 @@ MATCH static void func_801EFAB0(void) {
 }
 
 /* func_801EFB48 */
-MATCH static void BMagic_DispatchEffectModeAt8(void) {
+MATCH static void BMagic_DivineBreathSlotUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 8), mode, g_Self);
 }
 
@@ -396,8 +397,10 @@ MATCH static void BMagic_DivineBreathMoteDrawRing(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801F05D8 */
-Callback        g_BMagicEffectModeHandlers[5] = {BMagic_DivineBreathBeamUpdate, BMagic_DivineBreathBeamWallRun, BMagic_DivineBreathBeamPlace, Effect_Rise, Effect_RiseUntilTimerZero};
-static Callback D_801F05EC[6]                 = {BMagic_DivineBreathBurstWait,  BMagic_DivineBreathBurstShrink, func_801EFAB0,
-                                                 BMagic_DivineBreathMoteUpdate, BMagic_DivineBreathMoteLaunch,  BMagic_DivineBreathMoteOrbit};
+Callback        g_BMagicEffectModeHandlers[5]           = {BMagic_DivineBreathBeamUpdate, BMagic_DivineBreathBeamWallRun, BMagic_DivineBreathBeamPlace, Effect_Rise, Effect_RiseUntilTimerZero};
+/* D_801F05EC */
+static Callback s_BMagicDivineBreathBeamStepHandlers[6] = {BMagic_DivineBreathBurstWait,  BMagic_DivineBreathBurstShrink, BMagic_DivineBreathBurstFade,
+                                                           BMagic_DivineBreathMoteUpdate, BMagic_DivineBreathMoteLaunch,  BMagic_DivineBreathMoteOrbit};
 
-BattleEffect D_801F0604[64] = {0};
+/* D_801F0604 */
+BattleEffect g_BMagicDivineBreathEffects[64] = {0};

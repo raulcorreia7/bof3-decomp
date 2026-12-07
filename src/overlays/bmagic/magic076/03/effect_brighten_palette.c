@@ -1,7 +1,7 @@
 /* magic076: code that recurs in other battle magic overlays. */
 #include "magic076_03.h"
 
-static u8 D_801F049C[];
+static u8 s_BMagicReviveSparkCounts[];
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
@@ -51,7 +51,7 @@ static void BMagic_DrawRingTriangles(void);
 
 /* func_801EF374 */
 MATCH static void BMagic_RevivePillarUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F048C, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicRevivePillarStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         BMagic_RevivePillarDraw();
@@ -87,7 +87,7 @@ MATCH static void BMagic_RevivePillarSpawnSparks(void) {
     tick                         = SELF(PartyMember)->arg.count + 1;
     SELF(PartyMember)->arg.count = tick;
     if (tick == 16) {
-        for (i = 0; i < D_801F049C[SELF(PartyMember)->pick.variant]; i++) {
+        for (i = 0; i < s_BMagicReviveSparkCounts[SELF(PartyMember)->pick.variant]; i++) {
             slot = BMagic_AllocEffect();
             if (slot != GAME_NONE) {
                 battler                                = g_BattleEffectBattler;
@@ -143,14 +143,15 @@ MATCH static void BMagic_RevivePillarDraw(void) {
 }
 
 /* func_801EF8A8 */
-MATCH void BMagic_DispatchEffectModeAt6(void) {
+MATCH void BMagic_ReviveSlotUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), mode, g_Self);
 }
 
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_DrawRings.inc.c"
 
-MATCH static void func_801EFA60(void) {
+/* func_801EFA60 */
+MATCH static void BMagic_ReviveSparkLaunch(void) {
     s16* angle;
     s32  speed;
     u8   count;
@@ -191,8 +192,11 @@ MATCH static void func_801EFA60(void) {
 /* D_801F0488 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_RevivePillarUpdate};
 
-Callback D_801F048C[4] = {BMagic_RevivePillarPlace, BMagic_RevivePillarSpawnSparks, Effect_CountDownAndStep, Effect_TickOnTimerZero};
+/* D_801F048C */
+Callback g_BMagicRevivePillarStepHandlers[4] = {BMagic_RevivePillarPlace, BMagic_RevivePillarSpawnSparks, Effect_CountDownAndStep, Effect_TickOnTimerZero};
 
-static u8 D_801F049C[8] = {0x10, 0x18, 0x00, 0x00, 0xEC, 0xF8, 0x1E, 0x80};
+/* D_801F049C */
+static u8 s_BMagicReviveSparkCounts[8] = {0x10, 0x18, 0x00, 0x00, 0xEC, 0xF8, 0x1E, 0x80};
 
-BattleEffect D_801F04A4[64] = {0};
+/* D_801F04A4 */
+BattleEffect g_BMagicReviveEffects[64] = {0};

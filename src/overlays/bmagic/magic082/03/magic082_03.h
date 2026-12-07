@@ -5,7 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern BMagicSequenceModeHandlers D_801EEC04;
+/* D_801EEC04 */
+extern BMagicSequenceModeHandlers g_BMagicOverlayModeHandlers;
 
 extern s16 g_ScratchPadHalves;
 extern s16 D_1F800004;
@@ -26,14 +27,14 @@ extern u8 g_BattleStatChangeStats[];
 u8        Battle_TryStatChange(s32 stat_index, u32 battler_index);
 
 /* The colours of the four triangles of the upper and the lower fan, per colour row. */
-extern u8 D_801F0C9C[][4][3];
-extern u8 D_801F0CCC[][4][3];
+extern u8 g_BMagicSteroidsOuterColors[][4][3];
+extern u8 g_BMagicSteroidsInnerColors[][4][3];
 
 /* The red, green and blue of each colour row, indexed by the effect byte 0x04. */
-extern u8 D_801F0CFC[][3];
+extern u8 g_BMagicSteroidsRingColors[][3];
 
 /* The ring colours, laid out as D_801F0CFC. */
-extern u8 D_801F0D08[][3];
+extern u8 g_BMagicSteroidsGlowColors[][3];
 
 /* battle/battle/15: links count packets of size bytes from base into the map cell at the position, ordered by values[]. */
 /* func_800AF0F8 */

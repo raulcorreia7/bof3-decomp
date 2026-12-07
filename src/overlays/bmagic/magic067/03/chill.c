@@ -8,10 +8,10 @@ typedef struct BMagicChillEnemyStepHandlers {
     Callback steps[3];
 } BMagicChillEnemyStepHandlers;
 
-static const BMagicChillStepHandlers      s_BMagicChillStepHandlers;
-static const BMagicChillEnemyStepHandlers D_801EEC18;
-static Callback                           s_BMagicChillRayStepHandlers[];
-static Callback                           s_BMagicChillFlashStepHandlers[];
+static const BMagicChillStepHandlers s_BMagicChillStepHandlers;
+static const BMagicChillEnemyStepHandlers s_BMagicChillEnemyStepHandlers;
+static Callback            s_BMagicChillRayStepHandlers[];
+static Callback            s_BMagicChillFlashStepHandlers[];
 
 /* func_801EEC24 */
 MATCH static void BMagic_ChillTask(void) {
@@ -196,7 +196,8 @@ MATCH static void BMagic_ChillRayGrow(void) {
     }
 }
 
-MATCH static void func_801EF4F4(void) {
+/* func_801EF4F4 */
+MATCH static void BMagic_ChillRayHold(void) {
     s32 count;
     u8  count_next;
 
@@ -321,7 +322,7 @@ MATCH static void BMagic_ChillFlashDraw(void) {
 }
 
 /* func_801F02A0 */
-MATCH static void BMagic_DispatchEffectStepAt12(void) {
+MATCH static void BMagic_ChillShardUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 12, step, g_Self);
 }
 
@@ -334,7 +335,7 @@ MATCH static void BMagic_DispatchEffectStepAt12(void) {
 MATCH static void BMagic_ChillEnemyRun(void) {
     BMagicChillEnemyStepHandlers handlers;
 
-    handlers = D_801EEC18;
+    handlers = s_BMagicChillEnemyStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 
@@ -355,12 +356,13 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801EEC04 */
-static const BMagicChillStepHandlers s_BMagicChillStepHandlers = {{BMagic_ChillStart, Effect_CountDownTimerCallSelector, BMagic_ChillWaitChildren, BMagic_ChillSpawnMarks, Effect_StartOnZeroTick}};
-static const BMagicChillEnemyStepHandlers D_801EEC18           = {{BMagic_ChillEnemyStart, Effect_AddActor, Effect_End}};
+static const BMagicChillStepHandlers s_BMagicChillStepHandlers      = {{BMagic_ChillStart, Effect_CountDownTimerCallSelector, BMagic_ChillWaitChildren, BMagic_ChillSpawnMarks, Effect_StartOnZeroTick}};
+/* D_801EEC18 */
+static const BMagicChillEnemyStepHandlers s_BMagicChillEnemyStepHandlers = {{BMagic_ChillEnemyStart, Effect_AddActor, Effect_End}};
 
 /* D_801F04B8 */
-Callback        g_BMagicEffectModeHandlers[4]     = {BMagic_ChillRayRun, BMagic_ChillFlashRun, BMagic_DispatchEffectStepAt12, BMagic_ChillEnemyRun};
+Callback        g_BMagicEffectModeHandlers[4]     = {BMagic_ChillRayRun, BMagic_ChillFlashRun, BMagic_ChillShardUpdate, BMagic_ChillEnemyRun};
 /* D_801F04C8 */
-static Callback s_BMagicChillRayStepHandlers[4]   = {BMagic_ChillRayStart, BMagic_ChillRayGrow, func_801EF4F4, Effect_Drift};
+static Callback s_BMagicChillRayStepHandlers[4]   = {BMagic_ChillRayStart, BMagic_ChillRayGrow, BMagic_ChillRayHold, Effect_Drift};
 /* D_801F04D8 */
 static Callback s_BMagicChillFlashStepHandlers[6] = {Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero, Effect_QueueEntry, Effect_TickOnZeroTick};

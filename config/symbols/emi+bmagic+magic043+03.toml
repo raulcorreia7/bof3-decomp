@@ -10,6 +10,8 @@ g_BattleEffects = { addr = 0x801EC330, alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 s_BMagicWardOfLightStepHandlers = { addr = 0x801EEC04, source = "table of BMagic_WardOfLightTask: the routine its step byte selects" }
 BMagic_WardOfLightTask = { addr = 0x801EEC18, type = "func", source = "WardOfLight effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WardOfLightStart = { addr = 0x801EED30, type = "func", source = "Clears effect slots, spawns eight light motes, and queues Ward of Light sound." }
+BMagic_WardOfLightArmFade = { addr = 0x801EEEF0, type = "func", source = "Waits the initial delay then allocates a palette fade on the target battler." }
 BMagic_WardOfLightBrighten = { addr = 0x801EEF98, type = "func", source = "WardOfLight effect routine: brighten. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WardOfLightFade = { addr = 0x801EF0B4, type = "func", source = "WardOfLight effect routine: fade. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EF300, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic043 (WardOfLight, Resist)." }
@@ -18,8 +20,11 @@ BMagic_WardOfLightMoteRun = { addr = 0x801EF3A4, type = "func", source = "WardOf
 BMagic_WardOfLightMoteLaunch = { addr = 0x801EF42C, type = "func", source = "WardOfLight effect routine: mote launch. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WardOfLightMoteGrow = { addr = 0x801EF55C, type = "func", source = "WardOfLight effect routine: mote open. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WardOfLightMoteFly = { addr = 0x801EF5E0, type = "func", source = "WardOfLight effect routine: mote fly. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WardOfLightMoteFade = { addr = 0x801EF64C, type = "func", source = "Drifts a Ward of Light mote outward while fading its timer to zero." }
 BMagic_WardOfLightMotePushMatrix = { addr = 0x801EF72C, type = "func", source = "WardOfLight effect routine: mote push matrix. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WardOfLightMoteDraw = { addr = 0x801EF7F8, type = "func", source = "WardOfLight effect routine: mote draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801EFC24, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic043 (WardOfLight, Resist)." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFC88, source = "Handlers of magic043 (WardOfLight, Resist), run by header.mode (byte 0x01)." }
-D_801EFC8C = { addr = 0x801EFC8C, source = "Step handlers of the magic043 effect, run by header.step (byte 0x02) from func_801EF3A4." }
+s_BMagicWardOfLightMoteStepHandlers = { addr = 0x801EFC8C, source = "Step handlers of the magic043 effect, run by header.step (byte 0x02) from func_801EF3A4." }
+s_BMagicWardOfLightAngles = { addr = 0x801EFC9C, type = "u16", source = "Facing-indexed yaw angles for Ward of Light motes." }
+g_BMagicWardOfLightEffects = { addr = 0x801EFCA4, type = "BattleEffect", source = "Effect slots allocated by Ward of Light." }

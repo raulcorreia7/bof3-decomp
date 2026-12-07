@@ -22,6 +22,7 @@ Effect_MarkTargetIdentified = { addr = 0x801EF0B8, type = "func", source = "Sets
 Effect_TargetIsIdentified = { addr = 0x801EF118, type = "func", source = "Returns whether the bit of the targeted enemy type is set in g_IdentifiedEnemies in magic060 (Identify)." }
 BMagic_IdentifyDrawPartyName = { addr = 0x801EF174, type = "func", source = "draws the target party member name and fixed captions" }
 BMagic_IdentifyDrawEnemyStats = { addr = 0x801EF2DC, type = "func", source = "draws the enemy name, exp and zenny" }
+BMagic_IdentifyDrawDrop = { addr = 0x801EF470, type = "func", source = "Draws an enemy drop item name by category or a masked bar if hidden." }
 Effect_DrawText = { addr = 0x801EF590, type = "func", source = "draws up to 12 eight-by-twelve glyphs of a character name or number from the font page" }
 BMagic_IdentifyDrawCaption = { addr = 0x801EF76C, type = "func", source = "draws a zero-ended string of 8x8 font cells" }
 BMagic_IdentifyDrawName = { addr = 0x801EF924, type = "func", source = "draws a name string" }
@@ -40,10 +41,17 @@ BMagic_IdentifySquareSpin = { addr = 0x801F031C, type = "func", source = "Counts
 BMagic_IdentifySquareHold = { addr = 0x801F037C, type = "func", source = "Waits for the effect battler's ticker to reach 0x83 in magic060 (Identify)." }
 BMagic_IdentifyEffectEnd = { addr = 0x801F03BC, type = "func", source = "Counts the counter down by two; at zero lowers the active battler's ticker and clears the effect in magic060 (Identify)." }
 BMagic_IdentifySquareDraw = { addr = 0x801F0428, type = "func", source = "Draws the turning grey square at the screen centre in magic060 (Identify)." }
-BMagic_DispatchEffectStepAt11 = { addr = 0x801F07E8, type = "func", source = "dispatches g_BMagicEffectModeHandlers+11 by header.step" }
+BMagic_IdentifyFadeUpdate = { addr = 0x801F07E8, type = "func", source = "dispatches g_BMagicEffectModeHandlers+11 by header.step" }
 BMagic_IdentifyFadeStart = { addr = 0x801F082C, type = "func", source = "Allocates a palette fade on the active battler and moves to the next step in magic060 (Identify)." }
 BMagic_IdentifyFadeUp = { addr = 0x801F08B8, type = "func", source = "Raises the palette fade offset on odd frames until it reaches 8 in magic060 (Identify)." }
 BMagic_IdentifyFadeDown = { addr = 0x801F09E0, type = "func", source = "Lowers the palette fade offset to zero, then ends the effect in magic060 (Identify)." }
+g_BMagicIdentifyWeakText = { addr = 0x801F0B64, type = "u8", source = "WEAK caption text drawn by Identify." }
+g_BMagicIdentifyExpText = { addr = 0x801F0B6C, type = "u8", source = "EXP label text drawn by Identify." }
+g_BMagicIdentifyZennyText = { addr = 0x801F0B70, type = "u8", source = "Zenny unit glyph drawn by Identify." }
+g_BMagicIdentifyItemText = { addr = 0x801F0B74, type = "u8", source = "ITEM caption text drawn by Identify." }
+g_BMagicIdentifyPointText = { addr = 0x801F0B7C, type = "u8", source = "POINT and GET caption text drawn by Identify." }
+g_BMagicIdentifyMaskGlyph = { addr = 0x801F0B88, type = "u8", source = "Single mask glyph drawn for hidden Identify stats." }
+g_BMagicIdentifyMaskBar = { addr = 0x801F0B8C, type = "u8", source = "Twelve-glyph mask bar drawn for hidden Identify names." }
 g_BMagicIdentifyResistanceCells = { addr = 0x801F0B98, source = "The texture origin (u, v) of the glyph of each of the six resistance elements that BMagic_IdentifyDrawResistances draws." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0BB0, source = "Handlers of magic060 (Identify), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
 s_BMagicIdentifyDimStepHandlers = { addr = 0x801F0BBC, source = "Handlers that BMagic_IdentifyDimUpdate runs by the step byte (header.step) in magic060." }

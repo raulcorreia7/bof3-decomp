@@ -5,7 +5,7 @@
 #include "overlays/bmagic/shared/BMagic_DrawDiscs.inc.c"
 
 /* func_801EFD50 */
-MATCH void BMagic_DispatchEffectModeAt6(void) {
+MATCH void BMagic_LavaburstSlotUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), mode, g_Self);
 }
 
@@ -13,10 +13,11 @@ MATCH void BMagic_DispatchEffectModeAt6(void) {
 /* BMagic_LavaburstRecordRun */
 /* func_801EFD94 */
 MATCH static void BMagic_LavaburstRecordRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW(D_801F056C, BMagic_LavaburstRecordDraw);
+    BMAGIC_DISPATCH_AND_DRAW(g_BMagicLavaburstSparkStepHandlers, BMagic_LavaburstRecordDraw);
 }
 
-u8 D_801F0548[8] = {0x10, 0x50, 0x30, 0x00, 0x40, 0x70, 0x20, 0x60};
+/* D_801F0548 */
+u8 g_BMagicLavaburstSlotDelays[8] = {0x10, 0x50, 0x30, 0x00, 0x40, 0x70, 0x20, 0x60};
 
 /* D_801F0550 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_LavaburstChildUpdate};

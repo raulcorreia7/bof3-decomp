@@ -5,10 +5,11 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern BMagicSequenceModeHandlers D_801EEC04;
+/* D_801EEC04 */
+extern BMagicSequenceModeHandlers g_BMagicOverlayModeHandlers;
 
 /* D_801EEC3C */
-extern u8 D_801EFEC4[];
+extern u8 g_BMagicDisembowelSlashSheets[];
 
 /* func_800AFB48 */
 u32 Battle_CopyCellPalette(PartyMember* battler);

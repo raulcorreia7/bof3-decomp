@@ -9,7 +9,9 @@ Effect_MarkDamagedOnZeroTick = { addr = 0x801EEE90, type = "func", source = "Whe
 BMagic_DispatchEffectMode = { addr = 0x801EEEF0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic166." }
 BMagic_MonopolizeStarRun = { addr = 0x801EEF34, type = "func", source = "Runs the star's step handler and draws it in its own matrix in magic166 (Monopolize)." }
 BMagic_MonopolizeStarPlace = { addr = 0x801EEFBC, type = "func", source = "At the ticker's zero places the star on the battler offset by its angle byte and starts its fall in magic166 (Monopolize)." }
+BMagic_MonopolizeStarDrift = { addr = 0x801EF138, type = "func", source = "Drifts a Monopolize star outward along an arc until its timer expires." }
 BMagic_MonopolizeStarSetMatrix = { addr = 0x801EF284, type = "func", source = "Sets up the star's GTE matrix in magic166 (Monopolize)." }
 BMagic_MonopolizeStarDraw = { addr = 0x801EF380, type = "func", source = "Draws the star as five flat quads round the effect in magic166 (Monopolize)." }
 BMagic_AllocEffect = { addr = 0x801EF69C, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic166 (Monopolize)." }
 g_BMagicEffectModeHandlers = { addr = 0x801EF718, source = "Handlers of magic166 (Monopolize), run by header.mode (byte 0x01)." }
+s_BMagicMonopolizeStarStepHandlers = { addr = 0x801EF71C, source = "Step handlers for Monopolize stars." }

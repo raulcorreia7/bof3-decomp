@@ -51,25 +51,34 @@ typedef struct BMagicSkillStrikeThreeBlowsStepHandlers {
 
 ASSERT_SIZE(BMagicSkillStrikeThreeBlowsStepHandlers, 0x28);
 
-extern BMagicSkillStrikeStepHandlers D_801EEC04;
+/* D_801EEC04 */
+extern BMagicSkillStrikeStepHandlers g_BMagicSkillStrikeGrowModeHandlers;
 
-extern const BMagicSkillStrikeModeHandlers   D_801EEC14;
-extern BMagicSkillStrikeStepHandlers         D_801EEC20;
-extern BMagicSkillStrikeStepHandlers         D_801EEC30;
+/* D_801EEC14 */
+extern const BMagicSkillStrikeModeHandlers g_BMagicSkillStrikeGlowModeHandlers;
+/* D_801EEC20 */
+extern BMagicSkillStrikeStepHandlers       g_BMagicSkillStrikeDashModeHandlers;
+/* D_801EEC30 */
+extern BMagicSkillStrikeStepHandlers       g_BMagicSkillStrikeSurgeModeHandlers;
 /* D_801EEC40 */
 extern BMagicSkillStrikeModeHandlers         g_BMagicSkillStrikeThreeBlowsStepHandlers;
 /* D_801EEC4C */
-extern BMagicSkillStrikeModeHandlers         g_BMagicSkillStrikeModeHandlers;
-extern BMagicSkillStrikeSequenceStepHandlers D_801EEC58;
-extern BMagicSkillStrikeGlowStepHandlers     D_801EEC70;
+extern BMagicSkillStrikeModeHandlers       g_BMagicSkillStrikeModeHandlers;
+/* D_801EEC58 */
+extern BMagicSkillStrikeSequenceStepHandlers       g_BMagicSkillStrikeGrowStepHandlers;
+/* D_801EEC70 */
+extern BMagicSkillStrikeGlowStepHandlers       g_BMagicSkillStrikeGlowStepHandlers;
 /* D_801EEC84 */
 extern BMagicSkillStrikeStepHandlers         g_BMagicSkillStrikeStepHandlers;
 
-extern BMagicSkillStrikeSequenceStepHandlers   D_801EEC94;
+/* D_801EEC94 */
+extern BMagicSkillStrikeSequenceStepHandlers  g_BMagicSkillStrikeDashStepHandlers;
 /* D_801EECAC */
-extern BMagicSkillStrikeTwoBlowsStepHandlers   g_BMagicSkillStrikeTwoBlowsStepHandlers;
-extern BMagicSkillStrikeThreeBlowsStepHandlers D_801EECC8;
-extern Offset2                                 D_801F1C04[];
+extern BMagicSkillStrikeTwoBlowsStepHandlers  g_BMagicSkillStrikeTwoBlowsStepHandlers;
+/* D_801EECC8 */
+extern BMagicSkillStrikeThreeBlowsStepHandlers g_BMagicSkillStrikeComboStepHandlers;
+/* D_801F1C04 */
+extern Offset2        g_BMagicSkillStrikeDashOffsets[];
 /* func_800AED5C */
 u8                                             Battle_TryStatChange(s32 stat_index, u32 battler_index);
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */

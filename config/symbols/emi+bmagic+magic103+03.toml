@@ -28,7 +28,7 @@ BMagic_SimoonDrawGlow = { addr = 0x801EFE20, type = "func", source = "Draws the 
 BMagic_SimoonShadowUpdate = { addr = 0x801F02BC, type = "func", source = "Runs the shadow's step and draws the shadow disc." }
 BMagic_SimoonShadowPlace = { addr = 0x801F0344, type = "func", source = "Moves the shadow onto the selected battler, clears its counters and steps." }
 BMagic_SimoonShadowGrow = { addr = 0x801F03A4, type = "func", source = "Raises the shadow's timer by 2 per frame for 8 frames, then steps." }
-Effect_CountUpAndStepAt30 = { addr = 0x801F0410, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 30 in magic103 (Simoon)." }
+Effect_HoldShadowStep = { addr = 0x801F0410, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 30 in magic103 (Simoon)." }
 Effect_CountDownTimerCapped = { addr = 0x801F0460, type = "func", source = "Raises the effect timer (byte 0x09) up to 0x2E, counts the effect counter (byte 0x0A) down and at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic103 (Simoon)." }
 BMagic_SimoonDrawShadow = { addr = 0x801F04E0, type = "func", source = "Draws the shadow as a disc of sixteen subtractive triangles whose radius follows the counter and centre colour the timer." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0794, source = "Handlers of magic103 (Simoon), run by header.mode (byte 0x01)." }

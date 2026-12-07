@@ -5,7 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern const BMagicBreathStepHandlers D_801EEC10;
+/* D_801EEC10 */
+extern const BMagicBreathStepHandlers g_BMagicEffectStepHandlers;
 
 void Effect_ArmCounterNextStep(void);
 void Effect_CountDownAndStep(void);

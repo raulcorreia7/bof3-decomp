@@ -28,6 +28,6 @@ void BMagic_SimoonGlowRise(void);
 void BMagic_SimoonShadowGrow(void);
 void BMagic_SimoonShadowPlace(void);
 void Effect_CountDownTimerCapped(void);
-void Effect_CountUpAndStepAt30(void);
+void Effect_HoldShadowStep(void);
 
 #endif

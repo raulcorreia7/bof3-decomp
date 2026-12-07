@@ -1,7 +1,7 @@
 /* magic166: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic166_03.h"
 
-static Callback D_801EF71C[];
+static Callback s_BMagicMonopolizeStarStepHandlers[];
 
 /* func_801EED04 */
 static void BMagic_SpawnHiddenEffects(void);
@@ -30,7 +30,7 @@ MATCH static void BMagic_MonopolizeTask(void) {
 
 /* func_801EEF34 */
 MATCH static void BMagic_MonopolizeStarRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EF71C, BMagic_MonopolizeStarSetMatrix, BMagic_MonopolizeStarDraw);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicMonopolizeStarStepHandlers, BMagic_MonopolizeStarSetMatrix, BMagic_MonopolizeStarDraw);
 }
 
 /* At the ticker's zero, places the effect on the battler offset by the angle byte 0x0B and starts its fall from a random tint row. */
@@ -63,7 +63,8 @@ MATCH static void BMagic_MonopolizeStarPlace(void) {
     }
 }
 
-MATCH static void func_801EF138(void) {
+/* func_801EF138 */
+MATCH static void BMagic_MonopolizeStarDrift(void) {
     s16* angle_cell;
     u8   phase;
     u8   count;
@@ -140,4 +141,5 @@ MATCH static void BMagic_MonopolizeStarDraw(void) {
 
 /* func_801EF69C */
 
-static Callback D_801EF71C[2] = {BMagic_MonopolizeStarPlace, func_801EF138};
+/* D_801EF71C */
+static Callback s_BMagicMonopolizeStarStepHandlers[2] = {BMagic_MonopolizeStarPlace, BMagic_MonopolizeStarDrift};

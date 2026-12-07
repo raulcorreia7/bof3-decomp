@@ -21,6 +21,7 @@ BMagic_LeechPowerRamp = { addr = 0x801EF278, type = "func", source = "Raises the
 BMagic_LeechPowerShellEnd = { addr = 0x801EF2CC, type = "func", source = "LeechPower effect routine: shell end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LeechPowerShellDraw = { addr = 0x801EF318, type = "func", source = "LeechPower effect routine: shell draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LeechPowerProjectLine = { addr = 0x801EFE14, type = "func", source = "Projects four vertices into one semi-transparent LINE_F4 in magic078 (Leech Power)." }
+BMagic_LeechPowerMatrix = { addr = 0x801EFEB8, type = "func", source = "Sets the GTE model matrix for Leech Power orbs with optional roll." }
 BMagic_LeechPowerOrbTask = { addr = 0x801EFF84, type = "func", source = "LeechPower effect routine: orb task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LeechPowerWaitOwner = { addr = 0x801F00A0, type = "func", source = "Waits for the owner effect's ticker to be 1, then advances in magic078 (Leech Power)." }
 Effect_ApproachTarget = { addr = 0x801F014C, type = "func", source = "Moves toward the battle effect target and raises z, advancing the step when arrival is reached." }
@@ -29,3 +30,6 @@ BMagic_LeechPowerOrbEnd = { addr = 0x801F02B4, type = "func", source = "LeechPow
 BMagic_LeechPowerOrbDrawRings = { addr = 0x801F02FC, type = "func", source = "LeechPower effect routine: orb draw rings. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SetActorMatrix = { addr = 0x801F07C8, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic078 (Leech Power)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0878, source = "Handlers of magic078 (Leech Power), run by header.mode (byte 0x01)." }
+g_BMagicLeechPowerRingAngles = { addr = 0x801F089C, type = "s32", source = "Azimuth angles around the Leech Power energy sphere." }
+g_BMagicLeechPowerBandAngles = { addr = 0x801F08B8, type = "s32", source = "Elevation angles for the Leech Power energy sphere rings." }
+g_BMagicLeechPowerOrbStepHandlers = { addr = 0x801F08C4, type = "Callback", source = "Step handlers for Leech Power energy orbs." }

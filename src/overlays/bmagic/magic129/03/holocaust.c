@@ -8,7 +8,7 @@ typedef struct BMagicHolocaustStepHandlers {
 static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers;
 static Callback                          s_BMagicHolocaustBeamStepHandlers[];
 
-static void BMagic_DispatchEffectModeAt5(void);
+static void BMagic_HolocaustSlotUpdate(void);
 static void BMagic_HolocaustSparkDraw(void);
 
 /* func_801EEC10 */
@@ -20,7 +20,7 @@ MATCH static void BMagic_HolocaustTask(void) {
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801F05D8, BMagic_DispatchEffectModeAt5);
+    BMAGIC_RUN_EFFECT_SLOTS(g_BMagicHolocaustEffects, BMagic_HolocaustSlotUpdate);
 }
 
 /* func_801EED18 */
@@ -296,7 +296,7 @@ MATCH static void BMagic_HolocaustBeamDraw(void) {
 }
 
 /* func_801EFF40 */
-MATCH static void BMagic_DispatchEffectModeAt5(void) {
+MATCH static void BMagic_HolocaustSlotUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), mode, g_Self);
 }
 
@@ -418,4 +418,5 @@ Callback g_BMagicEffectModeHandlers[1] = {BMagic_HolocaustBeamUpdate};
 static Callback s_BMagicHolocaustBeamStepHandlers[8] = {BMagic_HolocaustBeamAim,     Effect_CountUpTimerByTwoAndStep, BMagic_HolocaustBeamSpawnSparks, BMagic_HolocaustBeamEnd,
                                                         BMagic_HolocaustSparkUpdate, BMagic_HolocaustSparkPlace,      BMagic_HolocaustSparkRise,       BMagic_HolocaustSparkEnd};
 
-BattleEffect D_801F05D8[64] = {0};
+/* D_801F05D8 */
+BattleEffect g_BMagicHolocaustEffects[64] = {0};

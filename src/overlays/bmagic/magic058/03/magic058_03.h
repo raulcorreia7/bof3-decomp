@@ -17,8 +17,10 @@ ASSERT_SIZE(BMagicSanctuaryStepHandlers, 0x0C);
 
 /* D_801EEC04 */
 extern BMagicSanctuaryStepHandlers       g_BMagicSanctuaryStepHandlers;
-extern const BMagicSanctuaryStepHandlers D_801EEC10;
-extern const BMagicSanctuaryStepHandlers D_801EEC1C;
+/* D_801EEC10 */
+extern const BMagicSanctuaryStepHandlers g_BMagicSanctuaryWaveStepHandlers;
+/* D_801EEC1C */
+extern const BMagicSanctuaryStepHandlers g_BMagicSanctuaryRippleStepHandlers;
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect                      D_801EFEF4[];
 #define BMAGIC_EFFECT_SLOTS D_801EFEF4
@@ -27,6 +29,7 @@ extern BattleEffect                      D_801EFEF4[];
 void func_801DE8C0(s32 index, s32 record_type, u8* text);
 
 /* One claim byte per battler slot: set to -1 once the slot has drawn its effects. */
-extern s8 D_801F0FD4[];
+/* D_801F0FD4 */
+extern s8 g_BMagicSanctuaryHitFlags[];
 
 #endif

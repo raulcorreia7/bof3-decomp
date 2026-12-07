@@ -30,6 +30,7 @@ ASSERT_SIZE(BMagicBonebreakSequenceStepHandlers, 0x18);
 /* D_801EEC04 */
 extern BMagicBonebreakStepHandlers g_BMagicBonebreakStepHandlers;
 
-extern const BMagicBonebreakSequenceStepHandlers D_801EEC10;
+/* D_801EEC10 */
+extern const BMagicBonebreakSequenceStepHandlers g_BMagicBonebreakHitStepHandlers;
 
 #endif

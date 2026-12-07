@@ -3,6 +3,6 @@
 MATCH void Effect_DispatchStep(void) {
     BMagicBreathStepHandlers handlers;
 
-    handlers = D_801EEC10;
+    handlers = g_BMagicEffectStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }

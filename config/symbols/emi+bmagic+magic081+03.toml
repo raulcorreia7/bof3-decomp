@@ -12,6 +12,7 @@ D_801EC2E0 = { addr = 0x801EC2E0, source = "Pointer to the battle effect the mag
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 s_BMagicRottenBreathStepHandlers = { addr = 0x801EEC04, source = "table of BMagic_UpdateRottenBreath: the routine its step byte selects" }
+s_BMagicRottenBreathCloudStepHandlers = { addr = 0x801EEC14, source = "Step handlers for the Rotten Breath poison cloud." }
 s_BMagicRottenBreathMoteStepHandlers = { addr = 0x801EEC20, source = "table of BMagic_RottenBreathMoteUpdate: the routine its step byte selects" }
 BMagic_UpdateRottenBreath = { addr = 0x801EEC30, type = "func", source = "Per-frame update of the magic081 effect (RottenBreath): runs the handler that header.mode (byte 0x01) selects, then runs func_801EF330 for each active slot of the effect table." }
 BMagic_RottenBreathStart = { addr = 0x801EED44, type = "func", source = "RottenBreath effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
@@ -32,4 +33,4 @@ BMagic_RottenBreathMoteEnd = { addr = 0x801EF614, type = "func", source = "Rotte
 BMagic_RottenBreathMoteDraw = { addr = 0x801EF6A0, type = "func", source = "RottenBreath effect routine: mote draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801EFA20, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all effect slots are in use in magic081 (RottenBreath)." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFA84, source = "Handlers of magic081 (RottenBreath), run by header.mode (byte 0x01)." }
-D_801EFA8C = { addr = 0x801EFA8C, source = "Effect slot table of the magic081 effect, scanned by BMagic_AllocEffect." }
+g_BMagicRottenBreathEffects = { addr = 0x801EFA8C, source = "Effect slot table of the magic081 effect, scanned by BMagic_AllocEffect." }

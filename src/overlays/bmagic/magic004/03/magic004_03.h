@@ -5,13 +5,15 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern BMagicEffectStepHandlers D_801EEC04;
+/* D_801EEC04 */
+extern BMagicEffectStepHandlers g_BMagicOverlayModeHandlers;
 
 /* D_801EEC18 */
 extern u8  D_801EFE10[];
-extern u8  D_801EFE11[];
-extern u8  D_801EFE12[];
-extern u8  D_801EFE34[];
+/* D_801EFE11 */
+extern u8  g_BMagicThundrStrikeTintG[];
+/* D_801EFE12 */
+extern u8  g_BMagicThundrStrikeTintB[];
 /* D_801EFE34 */
 extern u8  g_BMagicThundrStrikePlaceAtActorStepHandlers[];
 /* D_801EFE40 */

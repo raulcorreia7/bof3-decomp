@@ -8,6 +8,7 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
 BMagic_UpdateBattlerMode = { addr = 0x801EEC20, type = "func", source = "Runs the handler that the battler's mode byte selects from the module head's seven-handler table." }
 BMagic_MolassesStart = { addr = 0x801EECA4, type = "func", source = "Molasses effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MolassesTintOn = { addr = 0x801EEEF4, type = "func", source = "Molasses effect routine: tint on. Role read from the body, with the port's routine at the same address as evidence." }
@@ -26,7 +27,7 @@ Effect_TickOnTimerZero = { addr = 0x801EF630, type = "func", source = "Counts th
 BMagic_MolassesDrawFan = { addr = 0x801EF68C, type = "func", source = "Molasses effect routine: draw fan. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_MolassesWaveUpdate = { addr = 0x801EF900, type = "func", source = "Runs the wave's step handler, then draws the wave in the actor matrix in magic088 (Molasses)." }
 Effect_CountDownTimerStep = { addr = 0x801EF990, type = "func", source = "Counts the effect timer (byte 0x09) down and advances header.step (byte 0x02) at zero in magic088 (Molasses, Tarbaby, Slow…)." }
-Effect_CountUpAndStepAt32 = { addr = 0x801EF9DC, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 32 in magic088 (Molasses, Tarbaby, Slow…)." }
+Effect_HoldWaveStep = { addr = 0x801EF9DC, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 32 in magic088 (Molasses, Tarbaby, Slow…)." }
 BMagic_MolassesWaveWait = { addr = 0x801EFA2C, type = "func", source = "Counts the timer down, then lowers the effect battler's ticker and advances in magic088 (Molasses)." }
 BMagic_MolassesWaveEnd = { addr = 0x801EFA94, type = "func", source = "Counts the counter down by two and clears the effect at zero in magic088 (Molasses)." }
 BMagic_MolassesWaveShift = { addr = 0x801EFAE8, type = "func", source = "Moves the six wave offsets one unit each frame, odd ones down and even ones up, in magic088 (Molasses)." }
@@ -34,4 +35,5 @@ BMagic_MolassesDrawWave = { addr = 0x801EFB34, type = "func", source = "Molasses
 g_BMagicMolassesWaveBandColors = { addr = 0x801EFFE0, source = "red, green and blue of each wave band, per variant, scaled by the effect count in BMagic_MolassesDrawWave" }
 g_BMagicEffectModeHandlers = { addr = 0x801F0028, source = "Handlers of magic088 (Molasses, Tarbaby, Slow…), run by header.mode (byte 0x01)." }
 g_BMagicMolassesFanStepHandlers = { addr = 0x801F0030, source = "Handlers that BMagic_MolassesFanUpdate runs by the step byte (header.step) in magic088." }
+g_BMagicMolassesBandPhases = { addr = 0x801F003C, type = "s32", source = "Animated wave phase offsets for the Molasses bands." }
 g_BMagicMolassesWaveStepHandlers = { addr = 0x801F005C, source = "Handlers that BMagic_MolassesWaveUpdate runs by the step byte (header.step) in magic088." }

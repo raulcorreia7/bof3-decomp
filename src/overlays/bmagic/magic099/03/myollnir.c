@@ -120,7 +120,8 @@ MATCH static void BMagic_MyollnirGrowHold(void) {
 
 static void BMagic_MyollnirDrawFlash(void);
 
-MATCH static void func_801EF44C(void) {
+/* func_801EF44C */
+MATCH static void BMagic_MyollnirBoltEnd(void) {
     PartyMember* work;
     PartyMember* active;
     u8           count;
@@ -192,7 +193,8 @@ MATCH static void BMagic_MyollnirOrbCircle(void) {
     BMagic_OrbitProjectionStep(0x28);
 }
 
-MATCH static void func_801EF7D8(void) {
+/* func_801EF7D8 */
+MATCH static void BMagic_MyollnirOrbEnd(void) {
     PartyMember* member;
     s32          counter;
     s32          angle;
@@ -397,7 +399,8 @@ MATCH static void BMagic_MyollnirRingCircle(void) {
     BMagic_OrbitProjectionStep(0x10);
 }
 
-MATCH static void func_801F0314(void) {
+/* func_801F0314 */
+MATCH static void BMagic_MyollnirRingEnd(void) {
     PartyMember* work;
     PartyMember* scratch;
     s32          counter;
@@ -469,8 +472,8 @@ MATCH static void BMagic_MyollnirDrawFlash(void) {
 Callback g_BMagicEffectModeHandlers[3] = {BMagic_MyollnirBoltUpdate, BMagic_MyollnirOrbUpdate, BMagic_MyollnirRingUpdate};
 
 /* D_801F09A0 */
-static Callback s_BMagicMyollnirBoltStepHandlers[4] = {BMagic_MyollnirBoltStart, BMagic_MyollnirGrowHold, Effect_Wait, func_801EF44C};
+static Callback s_BMagicMyollnirBoltStepHandlers[4] = {BMagic_MyollnirBoltStart, BMagic_MyollnirGrowHold, Effect_Wait, BMagic_MyollnirBoltEnd};
 /* D_801F09B0 */
-static Callback s_BMagicMyollnirOrbStepHandlers[4]  = {BMagic_MyollnirOrbStart, BMagic_MyollnirOrbWait, BMagic_MyollnirOrbCircle, func_801EF7D8};
+static Callback s_BMagicMyollnirOrbStepHandlers[4]  = {BMagic_MyollnirOrbStart, BMagic_MyollnirOrbWait, BMagic_MyollnirOrbCircle, BMagic_MyollnirOrbEnd};
 /* D_801F09C0 */
-static Callback s_BMagicMyollnirRingStepHandlers[4] = {BMagic_MyollnirRingStart, BMagic_MyollnirRingGrow, BMagic_MyollnirRingCircle, func_801F0314};
+static Callback s_BMagicMyollnirRingStepHandlers[4] = {BMagic_MyollnirRingStart, BMagic_MyollnirRingGrow, BMagic_MyollnirRingCircle, BMagic_MyollnirRingEnd};

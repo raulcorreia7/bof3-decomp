@@ -10,9 +10,11 @@ BMagic_SleepTask = { addr = 0x801EEC04, type = "func", source = "Sleep effect ro
 BMagic_SleepStart = { addr = 0x801EEC5C, type = "func", source = "Sleep effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_PlayOnIdleTick = { addr = 0x801EED40, type = "func", source = "When the effect ticker (byte 0x0B) is 0xFF marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic107 (Sleep)." }
 BMagic_SleepChild = { addr = 0x801EEDA0, type = "func", source = "Sleep effect routine: child. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_SleepChildStart = { addr = 0x801EEE50, type = "func", source = "Clears Sleep child wave timers and advances to growth mode." }
 BMagic_SleepChildGrow = { addr = 0x801EEEA0, type = "func", source = "Sleep effect routine: child grow. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_AdvanceOnTick = { addr = 0x801EEF0C, type = "func", source = "Raises the effect timer (byte 0x09) by 1 and advances header.mode (byte 0x01) when it reaches 0xC0 in magic107 (Sleep)." }
 BMagic_SleepChildFade = { addr = 0x801EEF5C, type = "func", source = "Sleep effect routine: child fade. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_SleepWaveMatrix = { addr = 0x801EEFD4, type = "func", source = "Sets the oscillating GTE model matrix for the Sleep wave." }
 BMagic_SleepDrawStem = { addr = 0x801EF0E4, type = "func", source = "Sleep effect routine: draw stem. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SleepDrawFan = { addr = 0x801EF290, type = "func", source = "Sleep effect routine: draw fan. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SleepDrawDome = { addr = 0x801EF544, type = "func", source = "Sleep effect routine: draw dome. Role read from the body, with the port's routine at the same address as evidence." }

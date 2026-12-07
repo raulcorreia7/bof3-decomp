@@ -156,7 +156,7 @@ MATCH void BMagic_MeteorStrikeFall(void) {
             BMAGIC_EFFECT_SLOTS[slot].param.timer      = index & 7;
             BMAGIC_EFFECT_SLOTS[slot].arg.count        = (index >> 3) * 3 + 1;
             BMAGIC_EFFECT_SLOTS[slot].tint.bytes.rgb.r = shade;
-            BMAGIC_EFFECT_SLOTS[slot].timer            = D_801F0C5C[index >> 3];
+            BMAGIC_EFFECT_SLOTS[slot].timer            = g_BMagicMeteorWaveTimers[index >> 3];
             g_BattleEffectBattler->param.timer += 1;
         }
         i++;

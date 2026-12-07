@@ -6,8 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801EFCA4[];
-#define BMAGIC_EFFECT_SLOTS D_801EFCA4
+extern BattleEffect g_BMagicWardOfLightEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicWardOfLightEffects
 #define BMAGIC_EFFECT_COUNT 64
 /* func_800AED5C */
 u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);

@@ -2,21 +2,24 @@
 #include "magic111_03.h"
 
 static void Effect_End(void);
-static void func_801EF0F0(void);
+/* func_801EF0F0 */
+static void BMagic_PrismActorWait(void);
 
 typedef struct BMagicGridActorStepHandlers {
     Callback steps[3];
 } BMagicGridActorStepHandlers;
 
-static const BMagicGridActorStepHandlers D_801EEC10 = {{func_801EF0C0, func_801EF0F0, Effect_End}};
-static Callback                          D_801EFAA8[];
-static Callback                          D_801EFAB8[];
+/* D_801EEC10 */
+static const BMagicGridActorStepHandlers s_BMagicPrismActorStepHandlers = {{BMagic_PrismActorShow, BMagic_PrismActorWait, Effect_End}};
+static Callback            s_BMagicPrismWaveStepHandlers[];
+static Callback            s_BMagicPrismFlashStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
 
-MATCH static void func_801EEC7C(void) {
+/* func_801EEC7C */
+MATCH static void BMagic_PrismStart(void) {
     PartyMember* work;
     u32          index;
     PartyMember* owner;
@@ -50,7 +53,8 @@ MATCH static void func_801EEC7C(void) {
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
 }
 
-MATCH static void func_801EEF44(void) {
+/* func_801EEF44 */
+MATCH static void BMagic_PrismEnd(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         Battle_SelectActiveBattlerScript(4, 0);
         g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
@@ -65,17 +69,19 @@ MATCH static void func_801EEF44(void) {
 /* func_801EEFF8 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
-MATCH static void func_801EF03C(void) {
+/* func_801EF03C */
+MATCH static void BMagic_PrismActorUpdate(void) {
     BMagicGridActorStepHandlers handlers;
 
-    handlers = D_801EEC10;
+    handlers = s_BMagicPrismActorStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
     }
 }
 
-MATCH void func_801EF0C0(void) {
+/* func_801EF0C0 */
+MATCH void BMagic_PrismActorShow(void) {
     PartyMember* work;
 
     work              = SELF(PartyMember);
@@ -84,7 +90,8 @@ MATCH void func_801EF0C0(void) {
     work->header.step = (work->header.step + 1);
 }
 
-MATCH static void func_801EF0F0(void) {
+/* func_801EF0F0 */
+MATCH static void BMagic_PrismActorWait(void) {
     u8           step;
     PartyMember* work;
 
@@ -101,16 +108,18 @@ MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
-MATCH void func_801EF158(void) {
-    SYS_DISPATCH_BYTE(D_801EFAA8, SELF(PartyMember)->header.step);
+/* func_801EF158 */
+MATCH void BMagic_PrismWaveUpdate(void) {
+    SYS_DISPATCH_BYTE(s_BMagicPrismWaveStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         SELF(PartyMember)->vars[0]++;
         SELF(PartyMember)->vars[1]++;
-        func_801EF330();
+        BMagic_PrismDrawWave();
     }
 }
 
-MATCH static void func_801EF1D4(void) {
+/* func_801EF1D4 */
+MATCH static void BMagic_PrismWaveStart(void) {
     s32 start;
 
     start                        = RANDOM_MASK(0x3F);
@@ -128,10 +137,12 @@ MATCH static void func_801EF1D4(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.inc.c"
 
-static void func_801EF970(void);
+/* func_801EF970 */
+static void BMagic_PrismDrawFlash(void);
 
 /* Draws a full-screen semi-transparent glow quad. */
-MATCH void func_801EF330(void) {
+/* func_801EF330 */
+MATCH void BMagic_PrismDrawWave(void) {
     POLY_G4* prim;
     s32      tpage;
     u8       r;
@@ -173,14 +184,16 @@ MATCH void func_801EF330(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-MATCH static void func_801EF7F8(void) {
-    SYS_DISPATCH_BYTE(D_801EFAB8, SELF(PartyMember)->header.step);
+/* func_801EF7F8 */
+MATCH static void BMagic_PrismFlashUpdate(void) {
+    SYS_DISPATCH_BYTE(s_BMagicPrismFlashStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        func_801EF970();
+        BMagic_PrismDrawFlash();
     }
 }
 
-MATCH static void func_801EF870(void) {
+/* func_801EF870 */
+MATCH static void BMagic_PrismFlashWait(void) {
     if (g_BattleEffectBattler->param.timer < 3U) {
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->header.step += 1;
@@ -200,7 +213,8 @@ MATCH static void Effect_TickOnTimerZero_801EF914(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_DrawFullScreenQuad.inc.c"
 
-MATCH static void func_801EF970(void) {
+/* func_801EF970 */
+MATCH static void BMagic_PrismDrawFlash(void) {
     POLY_F4* prim;
     s32      shade;
     s32      tpage;
@@ -209,7 +223,9 @@ MATCH static void func_801EF970(void) {
 }
 
 /* D_801EFA9C */
-Callback g_BMagicEffectModeHandlers[3] = {func_801EF03C, func_801EF158, func_801EF7F8};
+Callback g_BMagicEffectModeHandlers[3] = {BMagic_PrismActorUpdate, BMagic_PrismWaveUpdate, BMagic_PrismFlashUpdate};
 
-static Callback D_801EFAA8[4] = {func_801EF1D4, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};
-static Callback D_801EFAB8[3] = {func_801EF870, Effect_CountUpByTwoAndStep, Effect_TickOnTimerZero_801EF914};
+/* D_801EFAA8 */
+static Callback s_BMagicPrismWaveStepHandlers[4]  = {BMagic_PrismWaveStart, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};
+/* D_801EFAB8 */
+static Callback s_BMagicPrismFlashStepHandlers[3] = {BMagic_PrismFlashWait, Effect_CountUpByTwoAndStep, Effect_TickOnTimerZero_801EF914};

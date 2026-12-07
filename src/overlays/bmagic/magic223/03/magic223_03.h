@@ -15,13 +15,14 @@ extern Callback g_BMagicTempestGustModeHandlers[];
 extern Callback g_BMagicTempestGustStepHandlers[];
 
 /* The four facing angle offsets the wind sway adds to the phase. */
-extern s32          D_801EFC50[];
+extern s32          g_BMagicTempestFacingAngles[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801EFC60[];
-#define BMAGIC_EFFECT_SLOTS     D_801EFC60
+extern BattleEffect g_BMagicTempestEffects[];
+#define BMAGIC_EFFECT_SLOTS     g_BMagicTempestEffects
 #define BMAGIC_EFFECT_COUNT     64
 #define BMAGIC_EFFECT_SLOT_STEP BMagic_TempestGustUpdate
-extern MagicModuleStepHandlers D_801EEC04;
+/* D_801EEC04 */
+extern MagicModuleStepHandlers g_BMagicOverlayModeHandlers;
 
 void Effect_ArmCounterNextStep(void);
 void Effect_CountUpAndStep(void);

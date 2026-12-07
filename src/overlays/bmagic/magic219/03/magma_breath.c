@@ -6,8 +6,8 @@ typedef struct BMagicMagmaBreathStepHandlers {
 } BMagicMagmaBreathStepHandlers;
 
 static const BMagicMagmaBreathStepHandlers s_BMagicMagmaBreathStepHandlers;
-static u8                                  D_801EF9E8[];
-static Callback                            s_BMagicMagmaBreathRecordStepHandlers[];
+static u8                  s_BMagicMagmaBreathDelays[];
+static Callback            s_BMagicMagmaBreathRecordStepHandlers[];
 
 static void BMagic_DispatchEffectMode(void);
 static void Effect_SetActiveActorMatrix(void);
@@ -25,7 +25,8 @@ MATCH static void BMagic_MagmaBreathTask(void) {
 }
 
 /* Clears the effect slots, centers the camera and reloads palette rows 2 and 26 of the work copy with the STP bit set. */
-MATCH static void func_801EED28(void) {
+/* func_801EED28 */
+MATCH static void BMagic_MagmaBreathStart(void) {
     u16* dest;
     u16* src;
     u16* row_dest;
@@ -63,7 +64,7 @@ MATCH static void BMagic_MagmaBreathSpawn(void) {
             D_801EFA14[slot].header.mode  = 0;
             D_801EFA14[slot].param.timer  = i;
             D_801EFA14[slot].target.party = (PartyMember*)task;
-            D_801EFA14[slot].arg.count    = D_801EF9E8[i] + (RANDOM_MASK(0x1)) + 1;
+            D_801EFA14[slot].arg.count    = s_BMagicMagmaBreathDelays[i] + (RANDOM_MASK(0x1)) + 1;
             SELF(PartyMember)->param.timer++;
         }
     }
@@ -71,7 +72,8 @@ MATCH static void BMagic_MagmaBreathSpawn(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-MATCH static void func_801EEF54(void) {
+/* func_801EEF54 */
+MATCH static void BMagic_MagmaBreathImpact(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -203,7 +205,8 @@ MATCH static void BMagic_MagmaBreathRecordLand(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EF5DC(void) {
+/* func_801EF5DC */
+MATCH static void BMagic_MagmaBreathFlareFade(void) {
     u8 timer_next;
     u8 count;
 
@@ -258,12 +261,13 @@ MATCH static void BMagic_MagmaBreathRecordDrawGlow(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801EEC04 */
-static const BMagicMagmaBreathStepHandlers s_BMagicMagmaBreathStepHandlers = {{func_801EED28, BMagic_MagmaBreathSpawn, func_801EEF54, Effect_MarkDamagedOnZeroTick}};
+static const BMagicMagmaBreathStepHandlers s_BMagicMagmaBreathStepHandlers = {{BMagic_MagmaBreathStart, BMagic_MagmaBreathSpawn, BMagic_MagmaBreathImpact, Effect_MarkDamagedOnZeroTick}};
 
-static u8 D_801EF9E8[24] = {0x00, 0x08, 0x04, 0x00, 0x08, 0x04, 0x08, 0x04, 0x10, 0x0C, 0x10, 0x10, 0x0C, 0x0C, 0x10, 0x0C, 0x14, 0x18, 0x14, 0x18, 0x14, 0x18, 0x14, 0x18};
+/* D_801EF9E8 */
+static u8 s_BMagicMagmaBreathDelays[24] = {0x00, 0x08, 0x04, 0x00, 0x08, 0x04, 0x08, 0x04, 0x10, 0x0C, 0x10, 0x10, 0x0C, 0x0C, 0x10, 0x0C, 0x14, 0x18, 0x14, 0x18, 0x14, 0x18, 0x14, 0x18};
 
 /* D_801EFA00 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_MagmaBreathRecordRun};
 
 /* D_801EFA04 */
-static Callback s_BMagicMagmaBreathRecordStepHandlers[4] = {BMagic_MagmaBreathRecordLaunch, BMagic_MagmaBreathRecordFly, BMagic_MagmaBreathRecordLand, func_801EF5DC};
+static Callback s_BMagicMagmaBreathRecordStepHandlers[4] = {BMagic_MagmaBreathRecordLaunch, BMagic_MagmaBreathRecordFly, BMagic_MagmaBreathRecordLand, BMagic_MagmaBreathFlareFade};

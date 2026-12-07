@@ -10,7 +10,8 @@ static void Effect_DrawText(u8* text, s32 x, s32 y);
 static void BMagic_IdentifyDrawCaption(u8* text, s32 x, s32 y);
 static void BMagic_IdentifyDrawName(u8* text, s32 x, s32 y);
 static void BMagic_IdentifyDrawNumber(s32 value, s32 x, s32 y);
-static void func_801EF470(u8 item_id, u8 category, s32 y);
+/* func_801EF470 */
+static void BMagic_IdentifyDrawDrop(u8 item_id, u8 category, s32 y);
 
 /* func_801EEC34 */
 MATCH static void BMagic_IdentifyTask(void) {
@@ -161,16 +162,16 @@ MATCH static void BMagic_IdentifyDrawPartyName(void) {
     g_Game.members[g_Battle.target_selector].chr.character_id = CHAR_ID_RYU_YOUNG;
     Effect_DrawText(g_Game.members[g_Battle.target_selector].chr.name, 112, 48);
     g_Game.members[g_Battle.target_selector].chr.character_id = id;
-    BMagic_IdentifyDrawCaption(D_801F0B64, 90, 68);
-    BMagic_IdentifyDrawCaption(D_801F0B7C, 128, 68);
-    Effect_DrawText(D_801F0B8C, 112, 80);
-    Effect_DrawText(D_801F0B88, 156, 100);
-    Effect_DrawText(D_801F0B6C, 176, 100);
-    Effect_DrawText(D_801F0B88, 156, 120);
-    Effect_DrawText(D_801F0B70, 176, 120);
-    BMagic_IdentifyDrawCaption(D_801F0B74, 90, 138);
-    Effect_DrawText(D_801F0B8C, 112, 152);
-    Effect_DrawText(D_801F0B8C, 112, 172);
+    BMagic_IdentifyDrawCaption(g_BMagicIdentifyWeakText, 90, 68);
+    BMagic_IdentifyDrawCaption(g_BMagicIdentifyPointText, 128, 68);
+    Effect_DrawText(g_BMagicIdentifyMaskBar, 112, 80);
+    Effect_DrawText(g_BMagicIdentifyMaskGlyph, 156, 100);
+    Effect_DrawText(g_BMagicIdentifyExpText, 176, 100);
+    Effect_DrawText(g_BMagicIdentifyMaskGlyph, 156, 120);
+    Effect_DrawText(g_BMagicIdentifyZennyText, 176, 120);
+    BMagic_IdentifyDrawCaption(g_BMagicIdentifyItemText, 90, 138);
+    Effect_DrawText(g_BMagicIdentifyMaskBar, 112, 152);
+    Effect_DrawText(g_BMagicIdentifyMaskBar, 112, 172);
 }
 
 /* func_801EF2DC */
@@ -181,21 +182,22 @@ MATCH static void BMagic_IdentifyDrawEnemyStats(void) {
     if (g_BattleEnemyBattlers[slot].unk_7F != 0) {
         BMagic_IdentifyDrawName(g_BattleEnemyBattlers[slot].name, 112, 48);
         BMagic_IdentifyDrawNumber(g_BattleEnemyBattlers[slot].exp, 112, 100);
-        Effect_DrawText(D_801F0B6C, 176, 100);
+        Effect_DrawText(g_BMagicIdentifyExpText, 176, 100);
         BMagic_IdentifyDrawNumber(g_BattleEnemyBattlers[slot].zenny, 112, 120);
     } else {
         BMagic_IdentifyDrawName(g_BattleEnemyBattlers[slot].name, 112, 48);
-        Effect_DrawText(D_801F0B88, 156, 100);
-        Effect_DrawText(D_801F0B6C, 176, 100);
-        Effect_DrawText(D_801F0B88, 156, 120);
+        Effect_DrawText(g_BMagicIdentifyMaskGlyph, 156, 100);
+        Effect_DrawText(g_BMagicIdentifyExpText, 176, 100);
+        Effect_DrawText(g_BMagicIdentifyMaskGlyph, 156, 120);
     }
-    Effect_DrawText(D_801F0B70, 176, 120);
-    BMagic_IdentifyDrawCaption(D_801F0B74, 90, 138);
-    func_801EF470(g_BattleEnemyBattlers[slot].drops[0].item & BYTE_MASK, g_BattleEnemyBattlers[slot].drops[0].item >> 8, 152);
-    func_801EF470(g_BattleEnemyBattlers[slot].drops[1].item & BYTE_MASK, g_BattleEnemyBattlers[slot].drops[1].item >> 8, 172);
+    Effect_DrawText(g_BMagicIdentifyZennyText, 176, 120);
+    BMagic_IdentifyDrawCaption(g_BMagicIdentifyItemText, 90, 138);
+    BMagic_IdentifyDrawDrop(g_BattleEnemyBattlers[slot].drops[0].item & BYTE_MASK, g_BattleEnemyBattlers[slot].drops[0].item >> 8, 152);
+    BMagic_IdentifyDrawDrop(g_BattleEnemyBattlers[slot].drops[1].item & BYTE_MASK, g_BattleEnemyBattlers[slot].drops[1].item >> 8, 172);
 }
 
-MATCH static void func_801EF470(u8 item_id, u8 category, s32 y) {
+/* func_801EF470 */
+MATCH static void BMagic_IdentifyDrawDrop(u8 item_id, u8 category, s32 y) {
     /* FAKE: the record pointer must stay in s0 through the switch; an unpinned local scales the table index in v1, and the best pure-C body differs in 11 instructions at the same 0x120-byte size. */
     FAKE_REG(u8*, record, "s0");
 
@@ -217,7 +219,7 @@ MATCH static void func_801EF470(u8 item_id, u8 category, s32 y) {
         }
         UI_TextDraw(112, (s16)y, UI_TEXT_NORMAL, Game_ReadCommand(record) & BYTE_MASK, record);
     } else {
-        Effect_DrawText(D_801F0B8C, 112, (s16)y);
+        Effect_DrawText(g_BMagicIdentifyMaskBar, 112, (s16)y);
     }
 }
 

@@ -115,7 +115,8 @@ MATCH void BMagic_JoltBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask)
 }
 
 /* Draws the bands of BMagic_JoltBoltDrawBand from half the radius, each band band_height high. */
-MATCH static void func_801EFE04(s16 band_height, s16 radius, u16 jitter_mask) {
+/* func_801EFE04 */
+MATCH static void BMagic_JoltDrawArc(s16 band_height, s16 radius, u16 jitter_mask) {
     POLY_G4* prim;
     long     p;
     long     flag;

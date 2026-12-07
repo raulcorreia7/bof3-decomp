@@ -4,5 +4,5 @@
 MATCH void Effect_DispatchMode(void) {
     BMagicSequenceModeHandlers handlers;
 
-    BMAGIC_DISPATCH_STEP_HANDLERS(D_801EEC04, header.mode);
+    BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicOverlayModeHandlers, header.mode);
 }

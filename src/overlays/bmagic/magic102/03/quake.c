@@ -4,7 +4,8 @@
 
 #include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 
-static s32 func_801F0ADC(s32 x, s32 y);
+/* func_801F0ADC */
+static s32 BMagic_QuakeSampleWave(s32 x, s32 y);
 
 /* The effect's start: the caster's facing picks the target cell. */
 /* func_801EEC80 */
@@ -31,8 +32,8 @@ MATCH static void BMagic_QuakeStart(void) {
         }
     }
     offset                         = D_801F0CBC * 2;
-    D_801F0CC4                     = COORD_INT(g_AreaScrollTargetCoordX) + D_801F0C94[offset];
-    D_801F0CC8                     = COORD_INT(g_AreaScrollTargetCoordY) + D_801F0C94[offset + 1];
+    D_801F0CC4                     = COORD_INT(g_AreaScrollTargetCoordX) + g_BMagicQuakeOriginOffsets[offset];
+    D_801F0CC8                     = COORD_INT(g_AreaScrollTargetCoordY) + g_BMagicQuakeOriginOffsets[offset + 1];
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0;
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
@@ -255,7 +256,8 @@ MATCH static void BMagic_QuakeEnd(void) {
 }
 
 /* Draws the textured quads of the five-record parts at parts like the resident Area_DrawPartQuads. */
-MATCH static void func_801EFEFC(ScenePart* parts, s32 shift_x, s32 shift_y) {
+/* func_801EFEFC */
+MATCH static void BMagic_QuakeDrawTile(ScenePart* parts, s32 shift_x, s32 shift_y) {
     SVECTOR    verts[4];
     ScenePart* p;
     POLY_FT4*  prim;
@@ -269,9 +271,9 @@ MATCH static void func_801EFEFC(ScenePart* parts, s32 shift_x, s32 shift_y) {
     }
     shift_x = (shift_x - 0x80) << 7;
     shift_y = (shift_y - 0x80) << 7;
-    func_801F0ADC(shift_x - 0x80, shift_y);
+    BMagic_QuakeSampleWave(shift_x - 0x80, shift_y);
     for (n = 1; n != parts->head.count; n += 5) {
-        setVector(&verts[0], shift_x + parts[n].vertex.x * 2, shift_y + parts[n].vertex.y * 2, func_801F0ADC(verts[0].vx, verts[0].vy) + parts[n].raw);
+        setVector(&verts[0], shift_x + parts[n].vertex.x * 2, shift_y + parts[n].vertex.y * 2, BMagic_QuakeSampleWave(verts[0].vx, verts[0].vy) + parts[n].raw);
         gte_ldv0(&verts[0]);
         gte_rtps();
         p    = &parts[n];
@@ -283,7 +285,7 @@ MATCH static void func_801EFEFC(ScenePart* parts, s32 shift_x, s32 shift_y) {
             for (i = 1; i < 4; i++) {
                 verts[i].vx = shift_x + p[i].vertex.x * 2;
                 verts[i].vy = shift_y + p[i].vertex.y * 2;
-                verts[i].vz = func_801F0ADC(verts[i].vx, verts[i].vy) + p[i].raw;
+                verts[i].vz = BMagic_QuakeSampleWave(verts[i].vx, verts[i].vy) + p[i].raw;
             }
             gte_ldv3c(&verts[1]);
             Area_ApplyTileToQuad(parts[n + 4].raw, prim, 1);
@@ -325,7 +327,7 @@ MATCH static void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shif
     }
     shift_x = (shift_x - 0x80) << 7;
     shift_y = (shift_y - 0x80) << 7;
-    func_801F0ADC(shift_x - 0x80, shift_y);
+    BMagic_QuakeSampleWave(shift_x - 0x80, shift_y);
     n = 1;
     if (parts->head.count != 1) {
         rec = &parts[1];
@@ -338,7 +340,7 @@ MATCH static void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shif
             for (i = 0; i < 4; i++, rec++, n++) {
                 verts[i].vx = shift_x + parts[n].vertex.x * 2;
                 verts[i].vy = shift_y + parts[n].vertex.y * 2;
-                verts[i].vz = func_801F0ADC(verts[i].vx, verts[i].vy) + parts[n].raw;
+                verts[i].vz = BMagic_QuakeSampleWave(verts[i].vx, verts[i].vy) + parts[n].raw;
             }
             RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, (long*)&prim->x0, &p, &flag);
             SetSemiTrans(prim, (rec[0].raw >> 31));
@@ -381,7 +383,7 @@ MATCH static void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, 
     if ((Area_TestCondition(part_list[0].head.id) << 24) == 0) {
         return;
     }
-    setVector(&pos, ((x - 0x80) << 0x7) + part_list[1].vertex.x * 2, ((y - 0x80) << 7) + part_list[1].vertex.y * 2, func_801F0ADC(pos.vx, pos.vy) + part_list[1].raw);
+    setVector(&pos, ((x - 0x80) << 0x7) + part_list[1].vertex.x * 2, ((y - 0x80) << 7) + part_list[1].vertex.y * 2, BMagic_QuakeSampleWave(pos.vx, pos.vy) + part_list[1].raw);
     setVector(&rot, (part_list[2].raw >> 0x14 & 0x3FF) * (scale = (g_FrameCount & 0xFFF) * 4), (part_list[2].raw >> 0xA & 0x3FF) * scale, (part_list[2].raw & 0x3FF) * scale);
     for (part_word_offset = 3; part_word_offset != (part_list[0].head.count); part_word_offset += 6) {
         PushMatrix();
@@ -481,7 +483,8 @@ MATCH static void Area_SceneDrawGroundSprite(u8* record, s32 origin_x, s32 origi
 }
 
 /* The ground height under world point (x, y), read from the D_801F0DCC height grid. */
-MATCH static s32 func_801F0ADC(s32 x, s32 y) {
+/* func_801F0ADC */
+MATCH static s32 BMagic_QuakeSampleWave(s32 x, s32 y) {
     s32 col;
     s32 row;
     /* FAKE: retail reserves 8 unused frame bytes. */

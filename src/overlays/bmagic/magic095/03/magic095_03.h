@@ -5,7 +5,11 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern Callback D_801EEC04[];
-extern s8       D_801F065C[];
+/* D_801EEC04 */
+extern Callback g_BMagicIceblastModeHandlers[];
+extern s8       g_BMagicIceblastVertexJitter[];
+
+/* func_801F0018 */
+void BMagic_IceblastShardUpdate(void);
 
 #endif

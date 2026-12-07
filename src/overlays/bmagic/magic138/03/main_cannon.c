@@ -10,7 +10,8 @@ static const BMagicMainCannonStepHandlers s_BMagicMainCannonBlastStepHandlers;
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
-MATCH static void func_801EEC88(void) {
+/* func_801EEC88 */
+MATCH static void BMagic_MainCannonStart(void) {
     PartyMember* work;
     PartyMember* saved_work;
     u16*         src;
@@ -214,7 +215,8 @@ MATCH static void BMagic_MainCannonBlastStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EF6A4(void) {
+/* func_801EF6A4 */
+MATCH static void BMagic_MainCannonBlastPlay(void) {
     if (Script_AnimStepLoop() != 0u) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     } else {
@@ -228,7 +230,7 @@ MATCH static void func_801EF6A4(void) {
 /* D_801EEC10 */
 static const BMagicMainCannonStepHandlers s_BMagicMainCannonShellStepHandlers = {{BMagic_MainCannonShellAim, BMagic_MainCannonShellFly, Effect_End}};
 /* D_801EEC1C */
-static const BMagicMainCannonStepHandlers s_BMagicMainCannonBlastStepHandlers = {{BMagic_MainCannonBlastStart, func_801EF6A4, Effect_TickDownAndClear}};
+static const BMagicMainCannonStepHandlers s_BMagicMainCannonBlastStepHandlers = {{BMagic_MainCannonBlastStart, BMagic_MainCannonBlastPlay, Effect_TickDownAndClear}};
 
 /* D_801EF72C */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_MainCannonShellUpdate, BMagic_MainCannonBlastUpdate};

@@ -2,7 +2,7 @@
 #include "magic213_03.h"
 
 static Callback g_BMagicNotingTargetStepHandlers[];
-static Callback D_801EF8B4[];
+static Callback s_BMagicNotingSparkleStepHandlers[];
 
 static void BMagic_NotingStart(void);
 static void BMagic_NotingSparkleUpdate(void);
@@ -133,13 +133,13 @@ MATCH static void BMagic_NotingTargetFadeDown(void) {
 
 /* func_801EF4E0 */
 MATCH static void BMagic_NotingSparkleUpdate(void) {
-    SYS_DISPATCH_TASK(D_801EF8B4, mode, g_Self);
+    SYS_DISPATCH_TASK(s_BMagicNotingSparkleStepHandlers, mode, g_Self);
 }
 
 /* func_801EF524 */
 MATCH static void BMagic_NotingSparkleDraw(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(D_801EF8B4 + 1, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicNotingSparkleStepHandlers + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
     }
@@ -201,7 +201,9 @@ MATCH static void BMagic_NotingSparkleEnd(void) {
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_NotingTargetUpdate};
 
 /* D_801EF8A4 */
-static Callback g_BMagicNotingTargetStepHandlers[4] = {BMagic_NotingTargetStart, BMagic_NotingTargetFadeUp, BMagic_NotingTargetFadeDown, Effect_TickOnZeroTick};
-static Callback D_801EF8B4[3]                       = {BMagic_NotingSparkleDraw, BMagic_NotingSparklePlace, BMagic_NotingSparkleEnd};
+static Callback g_BMagicNotingTargetStepHandlers[4]  = {BMagic_NotingTargetStart, BMagic_NotingTargetFadeUp, BMagic_NotingTargetFadeDown, Effect_TickOnZeroTick};
+/* D_801EF8B4 */
+static Callback s_BMagicNotingSparkleStepHandlers[3] = {BMagic_NotingSparkleDraw, BMagic_NotingSparklePlace, BMagic_NotingSparkleEnd};
 
-BattleEffect D_801EF8C0[64] = {0};
+/* D_801EF8C0 */
+BattleEffect g_BMagicNotingEffects[64] = {0};

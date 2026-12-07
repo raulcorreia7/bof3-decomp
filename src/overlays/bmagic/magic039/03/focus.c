@@ -96,7 +96,8 @@ MATCH static void BMagic_FocusAuraUpdate(void) {
     }
 }
 
-MATCH static void func_801EF070(void) {
+/* func_801EF070 */
+MATCH static void BMagic_FocusAuraStart(void) {
     PartyMember* src;
 
     src                            = (PartyMember*)g_BattleEffectBattler;
@@ -148,7 +149,8 @@ MATCH static void BMagic_FocusAuraBrighten(void) {
 }
 
 /* Counts the effect counter up and fades the palette row the effect claimed down to zero, then steps. */
-MATCH static void func_801EF320(void) {
+/* func_801EF320 */
+MATCH static void BMagic_FocusAuraFade(void) {
     SELF(PartyMember)->arg.count += 1;
     g_PaletteFades[SELF(PartyMember)->param.timer].offset.r -= 2;
     g_PaletteFades[SELF(PartyMember)->param.timer].offset.g -= 2;
@@ -354,6 +356,6 @@ MATCH static void BMagic_FocusAuraDrawDisc(void) {
 }
 
 /* D_801EEC10 */
-static const BMagicFocusAuraStepHandlers s_BMagicFocusAuraStepHandlers = {{func_801EF070, BMagic_FocusAuraGrow, BMagic_FocusAuraSwell, BMagic_FocusAuraBrighten, func_801EF320, BMagic_FocusAuraEnd}};
+static const BMagicFocusAuraStepHandlers s_BMagicFocusAuraStepHandlers = {{BMagic_FocusAuraStart, BMagic_FocusAuraGrow, BMagic_FocusAuraSwell, BMagic_FocusAuraBrighten, BMagic_FocusAuraFade, BMagic_FocusAuraEnd}};
 /* D_801EEC28 */
 static const BMagicFocusMoteStepHandlers s_BMagicFocusMoteStepHandlers = {{BMagic_FocusMoteStart, BMagic_FocusMoteGrow, Effect_CountDownTimer}};

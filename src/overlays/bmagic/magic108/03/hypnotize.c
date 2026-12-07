@@ -3,19 +3,23 @@
 
 static Callback s_BMagicHypnotizeChildModeHandlers[];
 
-static void func_801EEC5C(void);
-static void func_801EF5C0(void);
+/* func_801EEC5C */
+static void BMagic_HypnotizeStart(void);
+/* func_801EF5C0 */
+static void BMagic_HypnotizeForwardMatrix(void);
 static void BMagic_HypnotizeDrawQuads(void);
-static void func_801EF180(void);
+/* func_801EF180 */
+static void BMagic_HypnotizeReverseMatrix(void);
 static void BMagic_HypnotizeDrawRays(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_HypnotizeTask(void) {
-    Callback handlers[2] = {func_801EEC5C, func_801EED1C};
+    Callback handlers[2] = {BMagic_HypnotizeStart, func_801EED1C};
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 
-MATCH static void func_801EEC5C(void) {
+/* func_801EEC5C */
+MATCH static void BMagic_HypnotizeStart(void) {
     PartyMember* src;
     u32          slot;
 
@@ -37,10 +41,10 @@ MATCH static void func_801EEC5C(void) {
 MATCH static void BMagic_HypnotizeChild(void) {
     SYS_DISPATCH_BYTE(s_BMagicHypnotizeChildModeHandlers, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0) {
-        func_801EF5C0();
+        BMagic_HypnotizeForwardMatrix();
         BMagic_HypnotizeDrawQuads();
         PopMatrix();
-        func_801EF180();
+        BMagic_HypnotizeReverseMatrix();
         BMagic_HypnotizeDrawRays();
         PopMatrix();
     }
@@ -130,7 +134,8 @@ MATCH static void BMagic_HypnotizeChildEnd(void) {
     }
 }
 
-MATCH static void func_801EF180(void) {
+/* func_801EF180 */
+MATCH static void BMagic_HypnotizeReverseMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -219,7 +224,8 @@ MATCH static void BMagic_HypnotizeDrawRays(void) {
     }
 }
 
-MATCH static void func_801EF5C0(void) {
+/* func_801EF5C0 */
+MATCH static void BMagic_HypnotizeForwardMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;

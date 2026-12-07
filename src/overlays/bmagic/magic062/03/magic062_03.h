@@ -6,7 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 #include "overlays/battle/battle/15/battle_15.h"
 
-extern BMagicSequenceModeHandlers D_801EEC04;
+/* D_801EEC04 */
+extern BMagicSequenceModeHandlers g_BMagicOverlayModeHandlers;
 
 extern s16 g_ScratchPadHalves;
 extern s16 D_1F800004;
@@ -15,10 +16,10 @@ extern s16 D_1F800004;
 void      BMagic_SteroidsSpikeDraw(void);
 /* The modifier byte of each action record (0x14-byte stride). */
 /* The disc colours by effect type and ring: red, green and blue. */
-extern u8 D_801F0BA4[][4][3];
-extern u8 D_801F0BD4[][4][3];
+extern u8 g_BMagicCelerityOuterColors[][4][3];
+extern u8 g_BMagicCelerityInnerColors[][4][3];
 /* The ring shade triple of each effect type. */
-extern u8 D_801F0C04[][3];
+extern u8 g_BMagicCelerityGlowColors[][3];
 /* func_800AF0F8 */
 void      Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);
 

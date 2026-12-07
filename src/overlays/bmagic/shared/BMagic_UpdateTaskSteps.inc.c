@@ -4,6 +4,6 @@
 MATCH static void BMagic_UpdateTaskSteps(void) {
     BMagicEffectStepHandlers handlers;
 
-    handlers = D_801EEC04;
+    handlers = g_BMagicOverlayModeHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }

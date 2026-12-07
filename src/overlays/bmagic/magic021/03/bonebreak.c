@@ -1,7 +1,7 @@
 /* magic021: one source file; the bytes show no boundary inside this image. */
 #include "magic021_03.h"
 
-static void BMagic_DispatchEffectModeAt1(void);
+static void BMagic_DispatchSlotMode(void);
 static void Effect_DrawScreenFade(void);
 
 /* func_801EEC28 */
@@ -13,7 +13,7 @@ MATCH static void BMagic_BonebreakTask(void) {
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801EFE14, BMagic_DispatchEffectModeAt1);
+    BMAGIC_RUN_EFFECT_SLOTS(D_801EFE14, BMagic_DispatchSlotMode);
 }
 
 /* func_801EED30 */
@@ -67,7 +67,7 @@ MATCH static void BMagic_BonebreakStart(void) {
 MATCH static void BMagic_BonebreakUpdateStep(void) {
     BMagicBonebreakSequenceStepHandlers handlers;
 
-    handlers = D_801EEC10;
+    handlers = g_BMagicBonebreakHitStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();

@@ -58,4 +58,4 @@ g_BMagicSuperComboButtonCluts = { addr = 0x801F0AD4, source = "The clut column o
 g_BMagicSuperComboModeHandlers = { addr = 0x801F0AD8, source = "The mode routines of the combo, run by header.mode." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0B00, source = "Handlers of magic003 (Super Combo), run by header.mode (byte 0x01)." }
 g_BMagicSuperComboBoxes = { addr = 0x801F0B10, source = "The box each label is drawn in." }
-D_801F0B38 = { addr = 0x801F0B38, source = "Effect slot table of the magic003 effect, scanned by BMagic_AllocEffect and cleared by a loop over its 0x78-byte records." }
+g_BMagicSuperComboEffects = { addr = 0x801F0B38, source = "Effect slot table of the magic003 effect, scanned by BMagic_AllocEffect and cleared by a loop over its 0x78-byte records." }

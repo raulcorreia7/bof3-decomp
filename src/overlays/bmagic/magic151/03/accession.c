@@ -353,7 +353,7 @@ MATCH static void BMagic_AccessionSequenceWait(void) {
 
 /* Steps the sequence once the effect battler's mode is 2. */
 /* func_801EFD80 */
-MATCH static void func_801EFD80(void) {
+MATCH static void BMagic_AccessionWaitPhase(void) {
     PartyMember* active;
     PartyMember* work;
 
@@ -736,4 +736,4 @@ static const BMagicAccessionCastStepHandlers s_BMagicAccessionMergeStepHandlers 
 
 /* D_801EEC38 */
 static const BMagicAccessionSequenceStepHandlers s_BMagicAccessionSequenceStepHandlers = {
-    {BMagic_AccessionSequenceSpawnBand, BMagic_AccessionSequenceSpawnGlow, BMagic_AccessionSequenceSpawnDome, BMagic_AccessionSequenceWait, func_801EFD80, BMagic_AccessionSequenceEnd}};
+    {BMagic_AccessionSequenceSpawnBand, BMagic_AccessionSequenceSpawnGlow, BMagic_AccessionSequenceSpawnDome, BMagic_AccessionSequenceWait, BMagic_AccessionWaitPhase, BMagic_AccessionSequenceEnd}};

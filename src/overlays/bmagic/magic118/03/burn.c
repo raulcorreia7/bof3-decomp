@@ -112,7 +112,8 @@ MATCH static void BMagic_BurnFlameStart(void) {
     }
 }
 
-MATCH static void func_801EF0A4(void) {
+/* func_801EF0A4 */
+MATCH static void BMagic_BurnFlameRise(void) {
     PartyMember* member;
     s32          sum;
 
@@ -126,7 +127,8 @@ MATCH static void func_801EF0A4(void) {
     }
 }
 
-MATCH void func_801EF108(void) {
+/* func_801EF108 */
+MATCH void BMagic_BurnFlameFade(void) {
     PartyMember* member;
     u8           timer;
 
@@ -280,4 +282,4 @@ static const BMagicBurnStepHandlers s_BMagicBurnStepHandlers = {
     {BMagic_SpawnBurnFlames, BMagic_ApplyBurnDamage, Effect_NextStepOnWorkLastTick, Effect_CountDownTimerNextStep, Effect_MarkDamagedOnZeroTick}};
 
 /* D_801EFCD4 */
-static Callback s_BMagicUpdateBurnSpritesModeHandlers[3] = {BMagic_BurnFlameStart, func_801EF0A4, func_801EF108};
+static Callback s_BMagicUpdateBurnSpritesModeHandlers[3] = {BMagic_BurnFlameStart, BMagic_BurnFlameRise, BMagic_BurnFlameFade};

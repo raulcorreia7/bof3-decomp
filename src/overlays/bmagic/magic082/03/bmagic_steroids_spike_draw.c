@@ -22,9 +22,9 @@ MATCH void BMagic_SteroidsSpikeDraw(void) {
         g_ScratchPad.cells.halves[1] = 0x50;
         g_ScratchPad.cells.halves[0] = 0x30;
         g_ScratchPad.cells.halves[7] = (i - SELF(PartyMember)->arg.count) / 8;
-        g_ScratchPad.cells.halves[4] = D_801F0C9C[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][0];
-        g_ScratchPad.cells.halves[5] = D_801F0C9C[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][1];
-        g_ScratchPad.cells.halves[6] = D_801F0C9C[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][2];
+        g_ScratchPad.cells.halves[4] = g_BMagicSteroidsOuterColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][0];
+        g_ScratchPad.cells.halves[5] = g_BMagicSteroidsOuterColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][1];
+        g_ScratchPad.cells.halves[6] = g_BMagicSteroidsOuterColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][2];
         g_ScratchPadVectors[0].vx    = 0;
         g_ScratchPadVectors[0].vy    = 0;
         g_ScratchPadVectors[0].vz    = g_ScratchPad.cells.halves[1];
@@ -52,9 +52,9 @@ MATCH void BMagic_SteroidsSpikeDraw(void) {
     base = g_GfxPrimCursor;
     for (i = SELF(PartyMember)->arg.count; i < SELF(PartyMember)->arg.count + 32; i += 8) {
         g_ScratchPad.cells.halves[7] = (i - SELF(PartyMember)->arg.count) / 8;
-        g_ScratchPad.cells.halves[4] = D_801F0CCC[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][0];
-        g_ScratchPad.cells.halves[5] = D_801F0CCC[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][1];
-        g_ScratchPad.cells.halves[6] = D_801F0CCC[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][2];
+        g_ScratchPad.cells.halves[4] = g_BMagicSteroidsInnerColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][0];
+        g_ScratchPad.cells.halves[5] = g_BMagicSteroidsInnerColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][1];
+        g_ScratchPad.cells.halves[6] = g_BMagicSteroidsInnerColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][2];
         g_ScratchPadVectors[0].vx    = 0;
         g_ScratchPadVectors[0].vy    = 0;
         g_ScratchPadVectors[0].vz    = -g_ScratchPad.cells.halves[1];

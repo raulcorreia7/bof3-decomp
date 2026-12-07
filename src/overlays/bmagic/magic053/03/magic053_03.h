@@ -7,13 +7,14 @@
 
 extern s16          D_1F800004;
 extern u16          D_1F80000A;
-extern Callback     D_801F056C[];
+extern Callback     g_BMagicLavaburstSparkStepHandlers[];
+extern u8           g_BMagicLavaburstSlotDelays[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801F0578[];
 #define BMAGIC_EFFECT_SLOTS D_801F0578
 #define BMAGIC_EFFECT_COUNT 32
 /* func_801EFD50 */
-void BMagic_DispatchEffectModeAt6(void);
+void BMagic_LavaburstSlotUpdate(void);
 /* func_801F01C0 */
 void BMagic_LavaburstRecordDraw(void);
 
@@ -27,7 +28,10 @@ void BMagic_LavaburstChildQuake(void);
 void BMagic_LavaburstChildRise(void);
 void BMagic_LavaburstChildSettle(void);
 void BMagic_CombustionSparkPlace(void);
-void func_801EFF24(void);
+/* func_801EFF24 */
+void BMagic_LavaburstSparkExpand(void);
+/* func_801F0018 */
+void BMagic_LavaburstSparkFade(void);
 
 void BMagic_LavaburstChildUpdate(void);
 

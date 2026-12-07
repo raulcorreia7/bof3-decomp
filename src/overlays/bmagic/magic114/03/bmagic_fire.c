@@ -1,7 +1,7 @@
 /* magic114: a second object, set off by its own .rodata. */
 #include "magic114_03.h"
 
-static Callback D_801F1230[];
+static Callback s_BMagicFireWhipBeamStepHandlers[];
 
 /* One segment of the fan. */
 /* func_801EF280 */
@@ -116,7 +116,7 @@ static void BMagic_FireWhipDrawBeamBehind(s32 semi);
 static void BMagic_FireWhipDrawBeamOver(void);
 
 /* func_801EF7B8 */
-MATCH static void BMagic_DispatchEffectStepAt3(void) {
+MATCH static void BMagic_FireWhipSparkUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 3), step, g_Self);
 }
 
@@ -126,8 +126,8 @@ MATCH static void BMagic_FireWhipTrailStart(void) {
 
     Battle_CenterCamera();
     SELF(PartyMember)->vars[2] = COORD_INT(SELF(PartyMember)->pos.z);
-    SELF(PartyMember)->vars[0] = D_801F11F4[2][0] * 32;
-    SELF(PartyMember)->vars[1] = D_801F11F4[2][1] * 32;
+    SELF(PartyMember)->vars[0] = g_BMagicFireWhipDirs[2][0] * 32;
+    SELF(PartyMember)->vars[1] = g_BMagicFireWhipDirs[2][1] * 32;
     Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
@@ -218,7 +218,7 @@ MATCH static void BMagic_FireWhipDrawTrail(void) {
 
 /* func_801EFDD8 */
 MATCH static void BMagic_FireWhipBeamTask(void) {
-    SYS_DISPATCH_BYTE(D_801F1230, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicFireWhipBeamStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_FireWhipDrawBeamGlow();
         BMagic_FireWhipDrawBeamBehind(SELF(PartyMember)->param.timer);
@@ -226,7 +226,8 @@ MATCH static void BMagic_FireWhipBeamTask(void) {
     }
 }
 
-MATCH static void func_801EFE70(void) {
+/* func_801EFE70 */
+MATCH static void BMagic_FireWhipBeamLaunch(void) {
     PartyMember* timer_task;
     PartyMember* position_task;
     PartyMember* clear_task;
@@ -520,7 +521,7 @@ MATCH static void BMagic_FireWhipDrawBeamGlow(void) {
 /* func_801F0D08 */
 MATCH static void BMagic_FireWhipUpdateScript(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(D_801F1230 + 3, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(s_BMagicFireWhipBeamStepHandlers + 3, SELF(PartyMember)->header.step);
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
@@ -632,8 +633,10 @@ MATCH void BMagic_FireWhipDrawRays(void) {
     }
 }
 
-s32 D_801F11F4[5][2] = {{-1536, 0}, {0, 1536}, {1536, 0}, {0, -1536}, {-1536, 0}};
+/* D_801F11F4 */
+s32 g_BMagicFireWhipDirs[5][2] = {{-1536, 0}, {0, 1536}, {1536, 0}, {0, -1536}, {-1536, 0}};
 
 /* D_801F121C */
-Callback        g_BMagicEffectModeHandlers[5] = {BMagic_DispatchEffectStepAt3, BMagic_FireWhipBeamTask, BMagic_FireWhipUpdateScript, BMagic_FireWhipTrailStart, BMagic_FireWhipTrailSpawn};
-static Callback D_801F1230[5]                 = {func_801EFE70, BMagic_ApplyDamageFlags, BMagic_FireWhipBeamFade, BMagic_FireWhipInitActor, BMagic_FireWhipAnimStep};
+Callback        g_BMagicEffectModeHandlers[5]       = {BMagic_FireWhipSparkUpdate, BMagic_FireWhipBeamTask, BMagic_FireWhipUpdateScript, BMagic_FireWhipTrailStart, BMagic_FireWhipTrailSpawn};
+/* D_801F1230 */
+static Callback s_BMagicFireWhipBeamStepHandlers[5] = {BMagic_FireWhipBeamLaunch, BMagic_ApplyDamageFlags, BMagic_FireWhipBeamFade, BMagic_FireWhipInitActor, BMagic_FireWhipAnimStep};

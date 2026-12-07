@@ -13,6 +13,7 @@ BMagic_DispatchMode = { addr = 0x801EEC24, type = "func", source = "Runs the han
 BMagic_TimedBlowStart = { addr = 0x801EEC84, type = "func", source = "TimedBlow effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TimedBlowWait = { addr = 0x801EEE9C, type = "func", source = "TimedBlow effect routine: wait. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartPlaying = { addr = 0x801EEF08, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic161 (Timed Blow)." }
+BMagic_TimedBlowModeRun = { addr = 0x801EEF3C, type = "func", source = "Dispatches the Timed Blow mode handler." }
 BMagic_TimedBlowCopyUpdate = { addr = 0x801EEF80, type = "func", source = "TimedBlow effect routine: copy run. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SetDuration = { addr = 0x801EF024, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic161 (Timed Blow)." }
 BMagic_TimedBlowCopyStrike = { addr = 0x801EF06C, type = "func", source = "TimedBlow effect routine: copy strike. Role read from the body, with the port's routine at the same address as evidence." }

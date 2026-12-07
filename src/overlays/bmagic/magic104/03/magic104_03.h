@@ -5,10 +5,12 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern BMagicCastStepHandlers D_801EEC04;
+/* D_801EEC04 */
+extern BMagicCastStepHandlers g_BMagicOverlayModeHandlers;
 
 /* The x and y offset of each of the eight spawned effects. */
-extern Offset2 D_801F08A8[];
+/* D_801F08A8 */
+extern Offset2 g_BMagicSiroccoTargetOffsets[];
 /* D_801F08F0 */
 /* The step handlers the draw step dispatches. */
 
