@@ -18,6 +18,8 @@ row starts. The rows equal the symbols of the linked image (tools/tests/test_emi
 from __future__ import annotations
 
 import argparse
+import bisect
+import functools
 import re
 import sys
 from pathlib import Path
@@ -70,25 +72,26 @@ def layout_rows(document: dict) -> list[tuple[int, str, str]]:
     return out
 
 
-def defined(path: Path, root: Path, seen: set[Path]) -> list[tuple[str, int | None]]:
+@functools.cache
+def defined(path: Path, root: Path) -> tuple[tuple[str, int | None], ...]:
     """Return ``(name, breadcrumb address)`` of each function a source and its local includes define."""
-    if path in seen or not path.is_file():
-        return []
-    seen.add(path)
+    if not path.is_file():
+        return ()
     text = path.read_text(errors="replace")
     found: list[tuple[str, int | None]] = []
     for pattern in (INCLUDE_ASM, MACRO_DEFINITION):
         found += [(m[1], None) for m in pattern.finditer(text)]
     for m in DEFINITION.finditer(text):
-        above = text[: m.start()].rstrip("\n").rsplit("\n", 1)[-1].strip()
+        end = m.start() - 1
+        above = text[text.rfind("\n", 0, end) + 1 : end].strip()
         crumb = BREADCRUMB.match(above)
         found.append((m[1], int(crumb[1], 16) if crumb else None))
     for name in INCLUDE.findall(text):
         for folder in (path.parent, root / "src", root / "include"):
             if (folder / name).is_file():
-                found += defined((folder / name).resolve(), root, seen)
+                found += defined((folder / name).resolve(), root)
                 break
-    return found
+    return tuple(found)
 
 
 def describe(root: Path, target: str, manifest, tables: dict) -> str:
@@ -99,11 +102,11 @@ def describe(root: Path, target: str, manifest, tables: dict) -> str:
     own = tables.get(target, ())
     by_name = {e.name: e.addr for e in own}
     starts: dict[int, str] = {}
-    hand = [
+    hand = tuple(
         (label, None)
         for path in sorted((root / "asm" / target / "hand").glob("*.s"))
         for label in FUNCTION_TYPE.findall(path.read_text(errors="replace"))
-    ]
+    )
     for i, (address, kind, name) in enumerate(rows):
         if kind not in CODE_TYPES:
             continue
@@ -112,7 +115,7 @@ def describe(root: Path, target: str, manifest, tables: dict) -> str:
             starts[address] = name
             continue
         source = root / f"{source_stem(src_dir, name)}.c"
-        for label, crumb in defined(source.resolve(), root, set()) + hand:
+        for label, crumb in defined(source.resolve(), root) + hand:
             spelled = FUNC_NAME.match(label)
             at = by_name.get(label, int(spelled[1], 16) if spelled else crumb)
             if at is not None and address <= at < end:
@@ -122,7 +125,7 @@ def describe(root: Path, target: str, manifest, tables: dict) -> str:
         f'IMAGE("{target}", "{manifest.disc_id}", 0x{rows[0][0]:08X}, 0x{rows[-1][0]:08X})'
     ]
     for at in sorted(starts):
-        after = next(b for b in bounds if b > at)
+        after = bounds[bisect.bisect_right(bounds, at)]
         lines.append(f"FUNC(0x{at:08X}, 0x{after - at:X}, {starts[at]})")
     lines += [
         f"DATA(0x{e.addr:08X}, {e.name})"
