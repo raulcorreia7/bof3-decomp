@@ -66,6 +66,7 @@ MATCH void Game_ShopLoadOverlay(void) {
     *substate += 1;
 }
 
+/* func_801983D8 */
 MATCH void Game_ShopReturn(void) {
     g_EmiStreamFlags = 0x20;
     EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
@@ -163,6 +164,7 @@ MATCH void Game_AbilityMenuUpdate(void) {
     handlers[state]();
 }
 
+/* func_80198780 */
 MATCH void Game_AbilityMenuLoad(void) {
     u16* ent;
     u16  ev;
@@ -170,6 +172,7 @@ MATCH void Game_AbilityMenuLoad(void) {
     GAME_START_STREAM_AND_STAGE_PALETTE(EMI_SLOT_BATE);
 }
 
+/* func_8019883C */
 MATCH void Game_AbilityMenuReturn(void) {
     Game_RunMapLoadHandshake();
 }
@@ -183,6 +186,7 @@ MATCH void Game_ShisuUpdate(void) {
     handlers[state]();
 }
 
+/* func_80198940 */
 MATCH void Game_ShisuLoad(void) {
     u16* ent;
     u16  ev;
@@ -190,6 +194,7 @@ MATCH void Game_ShisuLoad(void) {
     GAME_START_STREAM_AND_STAGE_PALETTE(EMI_SLOT_SHISU);
 }
 
+/* func_801989FC */
 MATCH void Game_ShisuReturn(void) {
     Game_RunMapLoadHandshake();
 }
