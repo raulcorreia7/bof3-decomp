@@ -415,7 +415,7 @@ def clone(x):
 
 RULES = []
 HELPER_RULES = {"fake_drop", "reg_plain", "helper_combo"}
-GOTO_RULES = {"goto_jump", "goto_skip", "goto_loop"}
+GOTO_RULES = {"goto_jump", "goto_skip", "goto_loop", "goto_tail"}
 
 
 def rule(f):
@@ -1023,6 +1023,148 @@ def r_helper_combo(cur):
         for x in range(len(hs)):
             for y in range(x + 1, len(hs)):
                 yield f"keep {hs[x]},{hs[y]}", mk(cur, build({hs[x], hs[y]}))
+
+
+# ---------------------------------------------------------------- goto to a short return tail
+def _drop_dead_decl(nb, name):
+    for lst, _i, n, a in list(walk(nb)):
+        if n["k"] == "simple" and not a:
+            d = DECL.match(n["text"].strip())
+            if (
+                d
+                and d.group(1) == name
+                and uses(nb, name, n) == 0
+                and "," not in n["text"]
+            ):
+                lst.remove(n)
+                return
+
+
+def _subst(expr, name, value):
+    if not re.match(r"^[\w.\->\[\]]+(\(.*\))?$", value.strip(), re.S):
+        value = "(" + value.strip() + ")"
+    return re.sub(r"\b" + re.escape(name) + r"\b", lambda _m: value.strip(), expr)
+
+
+@rule
+def r_goto_tail(cur):
+    body = cur[1]
+    gs = all_gotos(body)
+    for lbl, (LL, li, _anc) in label_pos(body).items():
+        T = []
+        j = li + 1
+        while j < len(LL) and LL[j]["k"] == "simple" and len(T) < 4:
+            T.append(LL[j])
+            j += 1
+        if not T or not re.match(r"^return\b", T[-1]["text"].strip()):
+            continue
+        if any(
+            re.match(r"^(goto|break|continue)\b", t["text"].strip()) for t in T[:-1]
+        ):
+            continue
+        ks = [k for k, g in gs if g == lbl]
+        if not ks:
+            continue
+        nb = clone(body)
+        for k in reversed(ks):
+            lst, i, n, _a = nth(nb, k)
+            copies = [clone(t) for t in T]
+            copies[0]["pre"] = n["pre"] + copies[0]["pre"]
+            lst[i : i + 1] = copies
+        yield f"{lbl} copy x{len(ks)}", mk(cur, cleanup(nb))
+        rm = re.match(r"^return\s+(.*);$", T[-1]["text"].strip(), re.S)
+        if len(T) == 1 and rm:
+            nb = clone(body)
+            did, names = 0, set()
+            for k in reversed(ks):
+                lst, i, n, _a = nth(nb, k)
+                if i == 0 or lst[i - 1]["k"] != "simple":
+                    continue
+                am = re.match(
+                    r"^(\w+)\s*=(?!=)\s*(.+);$", lst[i - 1]["text"].strip(), re.S
+                )
+                if (
+                    am
+                    and len(re.findall(r"\b" + am.group(1) + r"\b", rm.group(1))) == 1
+                ):
+                    expr = _subst(rm.group(1), am.group(1), am.group(2))
+                    keep = dict(lst[i - 1], text="return " + expr + ";")
+                    lst[i - 1 : i + 1] = [keep]
+                    names.add(am.group(1))
+                    did += 1
+            if did:
+                for nm in names:
+                    _drop_dead_decl(nb, nm)
+                yield f"{lbl} fold x{did}", mk(cur, cleanup(nb))
+
+
+# ---------------------------------------------------------------- `(x << 24) >> 24` -> `(s8)x`
+SHIFT = re.compile(r"\)\s*>>\s*(0x18|24|0x10|16)\b")
+
+
+@rule
+def r_shift_cast(cur):
+    body = cur[1]
+    for k, f in str_fields(body):
+        s = nth(body, k)[2][f]
+        for m in SHIFT.finditer(s):
+            depth_, j = 0, m.start()
+            while j >= 0:
+                depth_ += (s[j] == ")") - (s[j] == "(")
+                if depth_ == 0:
+                    break
+                j -= 1
+            if j < 0:
+                continue
+            inner = s[j + 1 : m.start()]
+            width = m.group(1)
+            sm = re.match(r"^(.*?)\s*<<\s*" + re.escape(width) + r"$", inner, re.S)
+            if not sm:
+                continue
+            typ = "s8" if width in ("0x18", "24") else "s16"
+            e = sm.group(1).strip()
+            if not re.match(r"^[\w.\->\[\]]+(\(.*\))?$", e, re.S):
+                e = "(" + e + ")"
+            nb = clone(body)
+            nth(nb, k)[2][f] = s[:j] + f"({typ}){e}" + s[m.end() :]
+            yield f"{typ} @{k}", mk(cur, nb)
+
+
+# ---------------------------------------------------------------- locals nothing reads, and a cast the return type repeats
+@rule
+def r_dead_local(cur):
+    body = cur[1]
+    for k, (_l, _i, n, a) in enumerate(walk(body)):
+        if n["k"] != "simple" or a:
+            continue
+        d = DECL.match(n["text"].strip())
+        if (
+            d
+            and not re.match(r"^(return|goto|break|continue|else)\b", n["text"].strip())
+            and not HELPER_STMT.match(n["text"].strip())
+            and uses(body, d.group(1), n) == 0
+            and "," not in n["text"]
+        ):
+            nb = clone(body)
+            lst, i, _n, _a = nth(nb, k)
+            del lst[i]
+            yield f"{d.group(1)} @{k}", mk(cur, nb)
+
+
+RET_CAST = re.compile(r"^return\s*\(\s*(?:u8|s8|u16|s16|u32|s32)\s*\)\s*(.+);$", re.S)
+
+
+@rule
+def r_ret_cast(cur):
+    body = cur[1]
+    for k, (_l, _i, n, _a) in enumerate(walk(body)):
+        if n["k"] != "simple":
+            continue
+        m = RET_CAST.match(n["text"].strip())
+        if m:
+            nb = clone(body)
+            nth(nb, k)[2]["text"] = "return " + m.group(1) + ";"
+            yield f"@{k}", mk(cur, nb)
 
 
 def valid(cur):

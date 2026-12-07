@@ -199,3 +199,47 @@ def test_every_helper_is_dropped_together_then_forms_stand_in() -> None:
     assert "s32 x;" in plain
     assert bf.nhelpers(cur[1]) == 2
     assert all(bf.nhelpers(t[1]) < 2 for _, t in cands)
+
+
+TAIL = """\
+MATCH s8 Hook(s32 a) {
+    s32 shifted;
+
+    switch (a) {
+        case 1:
+            shifted = F(a) << 0x18;
+            goto out;
+        case 2:
+            shifted = G(a) << 0x18;
+            goto out;
+        out:
+            return shifted >> 0x18;
+        default:
+            return 0;
+    }
+}"""
+
+
+def test_gotos_to_a_return_tail_fold_into_returns_and_the_shift_pair_becomes_a_cast() -> (
+    None
+):
+    cands, cur = first("goto_tail", TAIL)
+    sites = [s for s, _ in cands]
+    assert "out copy x2" in sites
+    assert "out fold x2" in sites
+    tree = dict(cands)["out fold x2"]
+    text = bf.render_function(*tree)
+    assert "goto" not in text
+    assert "return (F(a) << 0x18) >> 0x18;" in text
+    assert text.count("shifted") == 1
+    casts, _ = first("shift_cast", text)
+    assert "return (s8)F(a);" in bf.render_function(*casts[0][1])
+
+
+def test_an_unread_local_and_a_return_cast_go() -> None:
+    src = "MATCH s8 F(void) {\n    s32 unused;\n    s32 used;\n\n    used = G();\n    Use(used);\n    return (s8)H();\n}"
+    cands, _ = first("dead_local", src)
+    assert [s.split()[0] for s, _ in cands] == ["unused"]
+    assert "unused" not in bf.render_function(*cands[0][1])
+    cands, _ = first("ret_cast", src)
+    assert "return H();" in bf.render_function(*cands[0][1])
