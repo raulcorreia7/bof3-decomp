@@ -124,7 +124,7 @@ MATCH static void BMagic_DispatchEffectStepAt3(void) {
 MATCH static void BMagic_FireWhipTrailStart(void) {
     PartyMember* work;
 
-    func_800AFD9C();
+    Battle_CenterCamera();
     SELF(PartyMember)->vars[2] = COORD_INT(SELF(PartyMember)->pos.z);
     SELF(PartyMember)->vars[0] = D_801F11F4[2][0] * 32;
     SELF(PartyMember)->vars[1] = D_801F11F4[2][1] * 32;

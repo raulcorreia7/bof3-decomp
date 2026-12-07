@@ -98,7 +98,7 @@ MATCH static void BMagic_NueStompChildRun(void) {
 
 /* func_801EF0E8 */
 MATCH static void BMagic_NueStompChildBegin(void) {
-    func_801E257C(g_Battle.active_battler, 10U);
+    Battle_RequestScriptForEnemy(g_Battle.active_battler, 10U);
     SELF(PartyMember)->unk_27    = g_BattleEffectBattler->unk_27;
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->timer     = 0;
@@ -109,7 +109,7 @@ MATCH static void BMagic_NueStompChildBegin(void) {
 MATCH static void BMagic_NueStompChildLeap(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_PlayActiveBattlerSE(2, 0);
-        func_801E257C(g_Battle.active_battler, 11U);
+        Battle_RequestScriptForEnemy(g_Battle.active_battler, 11U);
         SELF(PartyMember)->vars[2] = 0x100;
         SELF(PartyMember)->vars[5] = -8;
         SELF(PartyMember)->header.step += 1;
@@ -141,7 +141,7 @@ MATCH static void BMagic_NueStompChildDrop(void) {
     COORD_INT(member->pos.z) += member->vars[2];
     if (timer == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 3));
-        func_801E257C(g_Battle.active_battler, 12);
+        Battle_RequestScriptForEnemy(g_Battle.active_battler, 12);
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
         SELF(PartyMember)->arg.count = 3;
         SELF(PartyMember)->header.step++;
@@ -151,7 +151,7 @@ MATCH static void BMagic_NueStompChildDrop(void) {
 /* func_801EF324 */
 MATCH static void BMagic_NueStompChildCrouch(void) {
     if (Script_AnimStepOnce() != 0u) {
-        func_801E257C(g_Battle.active_battler, 10);
+        Battle_RequestScriptForEnemy(g_Battle.active_battler, 10);
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }
@@ -164,7 +164,7 @@ MATCH static void BMagic_NueStompChildBounce(void) {
     Script_AnimStepOnce();
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_PlayActiveBattlerSE(2, 0);
-        func_801E257C(g_Battle.active_battler, 11);
+        Battle_RequestScriptForEnemy(g_Battle.active_battler, 11);
         member          = SELF(PartyMember);
         member->vars[2] = 0x140;
         member->timer   = 9;
@@ -193,7 +193,7 @@ MATCH static void BMagic_NueStompChildStomp(void) {
     Script_AnimStepOnce();
     if (Script_AnimStepOnce() & BYTE_MASK) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 3));
-        func_801E257C(g_Battle.active_battler, 12);
+        Battle_RequestScriptForEnemy(g_Battle.active_battler, 12);
         timer                        = SELF(PartyMember)->arg.count - 1;
         SELF(PartyMember)->arg.count = timer;
         if (timer != 0) {

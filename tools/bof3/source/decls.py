@@ -16,7 +16,7 @@ _KEYWORDS = frozenset(
 _TYPES = frozenset("void s8 s16 s32 u8 u16 u32 int char short long unsigned".split())
 _QUALIFIERS = frozenset(("struct", "union", "enum", "unsigned", "signed", "const"))
 _MARKERS = re.compile(
-    r"\b(static|extern|inline|INLINE|STATIC|MATCH|NON_MATCHING|HAND_ASM|FAKE_MATCH|MATCH_FAKE)\b"
+    r"\b(static|extern|inline|INLINE|STATIC|MATCH|NON_MATCHING|FAKE_MATCH|MATCH_FAKE)\b"
 )
 _HEAD = re.compile(
     r"\s*((?:[\w\s\*]+?)[\s\*])(\w+)\s*"

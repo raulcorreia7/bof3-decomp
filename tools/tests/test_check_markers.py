@@ -43,23 +43,28 @@ def test_a_draft_needs_its_ifdef_and_a_match_may_not_sit_in_it() -> None:
     ]
 
 
-DRAFT = (
-    "#if HAND_ASM_MODEL\nHAND_ASM void f(void) {\n}\n#else\nINCLUDE_ASM(f);\n#endif\n"
-)
+HAND = "#if USE_ASM\nINCLUDE_ASM(f);\n#else\nvoid f(void) {\n}\n#endif\n"
 
 
-def test_every_hand_file_needs_hand_asm_and_nothing_else_may_have_it() -> None:
+def test_every_hand_file_needs_a_use_asm_model_and_nothing_else_may_have_one() -> None:
     hand = ["asm/exe/x/hand/f.s"]
-    assert check_hand_units(hand, {"a.c": DRAFT}) == []
+    assert problems(HAND) == []
+    assert check_hand_units(hand, {"a.c": HAND}) == []
     assert [
         v.problem for v in check_hand_units(hand, {"a.c": "INCLUDE_ASM(f);\n"})
-    ] == ["hand-written assembly without HAND_ASM"]
-    assert problems(DRAFT.replace("#if HAND_ASM_MODEL", "#ifdef NON_MATCHING")) == [
-        "HAND_ASM outside `#if HAND_ASM_MODEL`"
+    ] == ["hand-written assembly without `#if USE_ASM` C model"]
+    assert problems(
+        "#if USE_ASM\nMATCH void f(void) {\n}\n#else\nINCLUDE_ASM(f);\n#endif\n"
+    ) == ["MATCH inside `#if USE_ASM`"]
+    assert problems(HAND.replace("void f", "MATCH void f")) == [
+        "MATCH inside `#if USE_ASM`"
     ]
-    other = DRAFT.replace("f(", "g(")
-    assert [v.problem for v in check_hand_units(hand, {"a.c": DRAFT + other})] == [
-        "HAND_ASM on a function with no asm/*/hand/ file"
+    assert problems(
+        "#if USE_ASM\nvoid f(void) {\n}\n#else\nINCLUDE_ASM(f);\n#endif\n"
+    ) == ["no marker; a definition needs exactly one"]
+    other = HAND.replace("f(", "g(")
+    assert [v.problem for v in check_hand_units(hand, {"a.c": HAND + other})] == [
+        "C model in `#else` of `#if USE_ASM` with no asm/*/hand/ file"
     ]
 
 
@@ -67,10 +72,10 @@ def test_a_hand_file_answers_to_the_symbol_it_exports(tmp_path) -> None:
     hand = tmp_path / "asm/exe/x/hand/func_80001000.s"
     hand.parent.mkdir(parents=True)
     hand.write_text(".globl f\nf:\n")
-    assert check_hand_units([str(hand)], {"a.c": DRAFT}) == []
+    assert check_hand_units([str(hand)], {"a.c": HAND}) == []
     assert [
         v.problem for v in check_hand_units([str(hand)], {"a.c": "INCLUDE_ASM(f);\n"})
-    ] == ["hand-written assembly without HAND_ASM"]
+    ] == ["hand-written assembly without `#if USE_ASM` C model"]
 
 
 def test_attempt_notes_are_rejected() -> None:
@@ -90,9 +95,7 @@ def _land(monkeypatch, tmp_path, capsys, other: str = "") -> int:
     src = tmp_path / "src/a.c"
     src.parent.mkdir(parents=True)
     src.write_text(
-        DRAFT.replace("#if HAND_ASM_MODEL", "#ifdef NON_MATCHING").replace(
-            "HAND_ASM", "NON_MATCHING"
-        )
+        "#ifdef NON_MATCHING\nNON_MATCHING void f(void) {\n}\n#else\nINCLUDE_ASM(f);\n#endif\n"
     )
     sources = ["src/a.c"]
     if other:
