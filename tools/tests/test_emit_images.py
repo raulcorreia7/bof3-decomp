@@ -19,6 +19,8 @@ IMAGE = re.compile(
     r'^IMAGE\("([^"]+)", "([^"]*)", 0x([0-9A-F]+), 0x([0-9A-F]+)\)$', re.MULTILINE
 )
 
+pytestmark = pytest.mark.slow
+
 
 def elf_symbols(path: Path) -> tuple[int, dict[int, tuple[str, int]], dict[str, int]]:
     """Return the lowest section address, the code symbols by address and every symbol's value."""
