@@ -13,6 +13,8 @@ u8          Battle_ReturnTrue_80097EB8(void);
 u8          Battle_ReturnTrue(void);
 /* func_800A4458 */
 void        Battle_ResetPartyStats(void);
+/* func_800A581C */
+void        Battle_StartAbilityPose(void);
 /* func_800A9304 */
 u8          Battle_CheckInfluenceTarget(u8 slot);
 /* func_800A9610 */
