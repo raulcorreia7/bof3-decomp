@@ -7,13 +7,12 @@ MATCH void PlChar_UpdateRyuRouteMode(void) {
     g_PlCharRyuRouteModeStepHandlers[SELF(Actor)->header.step]();
 }
 
-#include "overlays/plchar/shared/PlChar_StartTurnRyu.h"
-
-#include "overlays/plchar/shared/PlChar_RunStepScriptRyu.h"
+/* Shared code, placed here for link order. */
+#include "overlays/plchar/shared/PlChar_RyuTurnScript.inc.c"
 
 /* func_801CE72C */
 MATCH void PlChar_RunWalkInteractMode(void) {
     SYS_DISPATCH_TASK(g_PlCharWalkInteractStepHandlers, step, g_Self);
 }
 
-#include "overlays/plchar/shared/PlChar_StartFacingInteract.h"
+#include "overlays/plchar/shared/PlChar_StartFacingInteract.inc.c"

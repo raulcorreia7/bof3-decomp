@@ -1,15 +1,13 @@
 /* plp247: plchar spawn actor. */
 #include "plp247_00.h"
 
-#include "overlays/plchar/shared/PlChar_SpawnActor.h"
-
-#include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
+#include "overlays/plchar/shared/PlChar_SpawnActor.inc.c"
 
 /* func_801CFA74 */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
+/* func_801CFAB8 */
+#include "overlays/plchar/shared/PlChar_UpdateCharacterModes.inc.c"
 
 /* func_801CFAB8 */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
 
 Callback g_PlCharGarrRouteStepHandlers[3] = {PlChar_StartTurnGarr, PlChar_RunStepScriptGarr, Actor_EndRoute};
 

@@ -2,20 +2,19 @@
 #include "plp016_00.h"
 #include "engine/game/00/game_00.h"
 
-#include "overlays/plchar/shared/Char_RunFacingProbe.h"
+#include "overlays/plchar/shared/Char_RunFacingProbe.inc.c"
 
-#include "overlays/plchar/shared/PlChar_SpawnActor.h"
-
-#include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
+#include "overlays/plchar/shared/PlChar_SpawnActor.inc.c"
 
 /* func_801CF12C */
 MATCH void PlChar_UpdateNinaRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharNinaRouteStepHandlers, step, g_Self);
 }
 
-#include "overlays/plchar/shared/PlChar_StartTurn.h"
+/* Shared code, placed here for link order. */
+#include "overlays/plchar/shared/PlChar_StartTurn.inc.c"
 
-#include "overlays/plchar/shared/PlChar_RunStepScript.h"
+#include "overlays/plchar/shared/PlChar_RunStepScript.inc.c"
 
 /* func_801CF338 */
 MATCH void PlChar_RunSpawnedActorTurnMode(void) {
@@ -29,11 +28,12 @@ MATCH void PlChar_StartSpawnedActorTurn(void) {
     PlChar_ClaimSpawnedSlotStep();
 }
 
-#include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"
+/* Shared code, placed here for link order. */
+#include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.inc.c"
 
 /* func_801CF500 */
 MATCH void PlChar_RunPecoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharPecoRouteStepHandlers, step, g_Self);
 }
 
-#include "overlays/plchar/shared/PlChar_StartTurnPeco.h"
+#include "overlays/plchar/shared/PlChar_StartTurnPeco.inc.c"

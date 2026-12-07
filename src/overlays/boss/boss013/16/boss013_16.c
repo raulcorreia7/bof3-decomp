@@ -11,7 +11,7 @@ static void func_800C243C(void);
 static u8   func_800C2138(u32 mode);
 
 /* func_800C181C */
-#include "overlays/boss/shared/Boss_RunMode.h"
+#include "overlays/boss/shared/Boss_RunMode.inc.c"
 
 MATCH void func_800C1860(void) {
     g_BattleCurrentEnemy->script         = D_800C25D8;
@@ -92,7 +92,8 @@ MATCH static void func_800C1A78(void) {
 }
 
 /* func_800C1B14 */
-#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
 MATCH void func_800C1B4C(void) {
     u8           flags;
@@ -146,7 +147,8 @@ MATCH void Boss_DoNothing_800C1CBC(void) {
 }
 
 /* func_800C1CC4 */
-#include "overlays/boss/shared/Boss_UpdateModeEnemy2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_UpdateModeEnemy2.inc.c"
 
 MATCH static void func_800C1D08(void) {
     EnemyBattler* work;
@@ -160,7 +162,8 @@ MATCH static void func_800C1D08(void) {
 }
 
 /* func_800C1D58 */
-#include "overlays/boss/shared/Boss_UpdateStepEnemy2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_UpdateStepEnemy2.inc.c"
 
 MATCH static void func_800C1D9C(void) {
     Area_SceneSelectRecord(0xF9);
@@ -183,7 +186,8 @@ MATCH static void func_800C1DF4(void) {
 }
 
 /* func_800C1E58 */
-#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.inc.c"
 
 MATCH void func_800C1E90(void) {
     u8* flags;
@@ -221,7 +225,8 @@ MATCH void func_800C1F24(void) {
 MATCH void Boss_DoNothing_800C2004(void) {
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
@@ -238,7 +243,8 @@ MATCH static void Boss_ChooseBattleEnding(void) {
     }
 }
 
-#include "overlays/boss/shared/Boss_EndBattle.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_EndBattle.inc.c"
 
 MATCH static void func_800C20D8(void) {
     g_Battle.choose_ending_hook = func_800C2348;

@@ -2,7 +2,7 @@
 #include "plp678_00.h"
 #include "engine/game/00/game_00.h"
 
-#include "overlays/plchar/shared/PlChar_RunStepScriptNinaAdult.h"
+#include "overlays/plchar/shared/PlChar_RunStepScriptNinaAdult.inc.c"
 
 /* func_801D0314 */
 MATCH void PlChar_RunSpawnedActorTurnMode(void) {
@@ -10,15 +10,16 @@ MATCH void PlChar_RunSpawnedActorTurnMode(void) {
 }
 
 /* func_801D0358 */
-#include "overlays/plchar/shared/PlChar_StartSpawnedActorTurn.h"
+/* Shared code, placed here for link order. */
+#include "overlays/plchar/shared/PlChar_StartSpawnedActorTurn.inc.c"
 
-#include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"
+#include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.inc.c"
 
 /* func_801D04DC */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
+/* func_801D0520 */
+#include "overlays/plchar/shared/PlChar_UpdateCharacterModes.inc.c"
 
 /* func_801D0520 */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
 
 Callback g_PlCharPecoRouteStepHandlers[3]         = {PlChar_StartTurn, PlChar_RunStepScript, PlChar_RunAnimation};
 Callback g_PlCharPersonalActionStepHandlers[2]    = {PlChar_RunPersonalActionSubMode, PlChar_RunFacingTurnSubMode};

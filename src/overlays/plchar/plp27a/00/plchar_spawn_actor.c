@@ -1,12 +1,11 @@
 /* plp27a: spawn actor. */
 #include "plp27a_00.h"
 
-#include "overlays/plchar/shared/PlChar_RunGarrFieldTask.h"
-#include "overlays/plchar/shared/Char_RunFacingProbe.h"
+#include "overlays/plchar/shared/PlChar_RunGarrFieldTask.inc.c"
 
-#include "overlays/plchar/shared/PlChar_SpawnActor.h"
+#include "overlays/plchar/shared/Char_RunFacingProbe.inc.c"
 
-#include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
+#include "overlays/plchar/shared/PlChar_SpawnActor.inc.c"
 
 /* func_801CF858 */
 MATCH void PlChar_ClearFieldMode(void) {
@@ -18,10 +17,11 @@ MATCH void func_801CF868(void) {
 }
 
 /* func_801CF878 */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
+/* func_801CF8BC */
+/* Shared code, placed here for link order. */
+#include "overlays/plchar/shared/PlChar_UpdateCharacterModes.inc.c"
 
 /* func_801CF8BC */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
 
 Callback g_PlCharGarrRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptGarr, Actor_EndRoute};
 

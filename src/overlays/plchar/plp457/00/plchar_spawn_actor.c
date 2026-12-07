@@ -1,15 +1,13 @@
 /* plp457: plchar spawn actor. */
 #include "plp457_00.h"
 
-#include "overlays/plchar/shared/PlChar_SpawnActor.h"
-
-#include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
+#include "overlays/plchar/shared/PlChar_SpawnActor.inc.c"
 
 /* func_801CF878 */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
+/* func_801CF8BC */
+#include "overlays/plchar/shared/PlChar_UpdateCharacterModes.inc.c"
 
 /* func_801CF8BC */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
 
 Callback g_PlCharReiRouteStepHandlers[6] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute, PlChar_StartTurnMomo, PlChar_RunStepScriptMomo, Actor_EndRoute};
 

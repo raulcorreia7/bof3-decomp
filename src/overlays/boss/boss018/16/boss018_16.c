@@ -17,7 +17,7 @@ static void Boss_ChooseBattleEndingSet3(void);
 static void Boss_EndBattleSet3(void);
 
 /* func_800C184C */
-#include "overlays/boss/shared/Boss_RunMode.h"
+#include "overlays/boss/shared/Boss_RunMode.inc.c"
 
 MATCH static void func_800C1890(void) {
     EnemyBattler* work;
@@ -36,10 +36,11 @@ MATCH static void func_800C1890(void) {
 }
 
 /* func_800C1940 */
-#include "overlays/boss/shared/Boss_EndEntrance.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_EndEntrance.inc.c"
 
 /* func_800C197C */
-#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
+#include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
 MATCH void func_800C19B4(void) {
     if (g_Game.members[0].u.turn.command.target == 4) {
@@ -200,7 +201,8 @@ MATCH static void func_800C1F28(void) {
 }
 
 /* func_800C1FF8 */
-#include "overlays/boss/shared/Boss_RunStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_RunStep.inc.c"
 
 MATCH void func_800C203C(void) {
     Actor* work;
@@ -240,7 +242,8 @@ MATCH void func_800C20BC(void) {
 MATCH void Boss_DoNothing_800C210C(void) {
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
@@ -304,7 +307,8 @@ MATCH static void Boss_EndBattle(void) {
     Battle_ShowActorEntry(4);
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooksSet2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InstallBattleHooksSet2.inc.c"
 
 MATCH static u8 Boss_RunBattleEventSet2(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
@@ -368,7 +372,8 @@ MATCH static void Boss_EndBattleSet2(void) {
     Battle_ShowActorEntry(4);
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooksSet3.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InstallBattleHooksSet3.inc.c"
 
 MATCH static u8 Boss_RunBattleEventSet3(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);

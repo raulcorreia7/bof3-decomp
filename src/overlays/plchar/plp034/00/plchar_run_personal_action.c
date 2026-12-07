@@ -2,9 +2,9 @@
 #include "plp034_00.h"
 #include "engine/game/00/game_00.h"
 
-#include "overlays/plchar/shared/Char_RunFacingProbe.h"
+#include "overlays/plchar/shared/Char_RunFacingProbe.inc.c"
 
-#include "overlays/plchar/shared/PlChar_RunStepScriptTeepo.h"
+#include "overlays/plchar/shared/PlChar_RunStepScriptTeepo.inc.c"
 
 /* func_801CF338 */
 MATCH void PlChar_RunPersonalActionMode(void) {
@@ -38,4 +38,4 @@ MATCH void func_801CF3C0(void) {
     SELF(Actor)->vars[0]     = 1;
 }
 
-#include "overlays/plchar/shared/PlChar_RunPersonalAction.h"
+#include "overlays/plchar/shared/PlChar_RunPersonalAction.inc.c"

@@ -12,7 +12,7 @@ static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
 /* func_800C181C */
-#include "overlays/boss/shared/Boss_RunMode.h"
+#include "overlays/boss/shared/Boss_RunMode.inc.c"
 
 /* func_800C1860 */
 MATCH static void Boss_InitEnemyScript(void) {
@@ -20,7 +20,8 @@ MATCH static void Boss_InitEnemyScript(void) {
 }
 
 /* func_800C18B8 */
-#include "overlays/boss/shared/Boss_RunStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_RunStep.inc.c"
 
 MATCH void func_800C18FC(void) {
     SYS_DISPATCH_TASK(D_800C2714, sub_step, g_Self);
@@ -120,7 +121,8 @@ MATCH void Boss_StepScriptAnimation(void) {
 }
 
 /* func_800C1D60 */
-#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
 /* func_800C1D98 */
 MATCH static void Boss_DoNothing_800C1D98(void) {
@@ -135,7 +137,8 @@ MATCH static void Boss_DoNothing_800C1DA8(void) {
 }
 
 /* func_800C1DB0 */
-#include "overlays/boss/shared/Boss_UpdateModeEnemy2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_UpdateModeEnemy2.inc.c"
 
 /* func_800C1DF4 */
 MATCH static void Boss_InitEnemyActionEnemy2(void) {
@@ -143,7 +146,8 @@ MATCH static void Boss_InitEnemyActionEnemy2(void) {
 }
 
 /* func_800C1E58 */
-#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.inc.c"
 
 /* func_800C1E90 */
 MATCH static void Boss_DoNothing_800C1E90(void) {
@@ -229,13 +233,15 @@ MATCH static void func_800C22D0(void) {
     SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[0].unk_5A;
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-#include "overlays/boss/shared/Boss_ChooseBattleEnding.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_ChooseBattleEnding.inc.c"
 
 MATCH static void Boss_EndBattle(void) {
 }

@@ -1,7 +1,7 @@
 /* plp457: run step script. */
 #include "plp457_00.h"
 
-#include "overlays/plchar/shared/PlChar_RunStepScript.h"
+#include "overlays/plchar/shared/PlChar_RunStepScript.inc.c"
 
 /* func_801CE610 */
 MATCH void PlChar_ClearFieldMode(void) {
@@ -13,4 +13,4 @@ MATCH void PlChar_UpdateMomoRouteMode(void) {
     SYS_DISPATCH_TASK(D_801CF90C, step, g_Self);
 }
 
-#include "overlays/plchar/shared/PlChar_StartTurnMomo.h"
+#include "overlays/plchar/shared/PlChar_StartTurnMomo.inc.c"

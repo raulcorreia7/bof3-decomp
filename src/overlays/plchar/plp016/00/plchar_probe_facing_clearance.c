@@ -3,13 +3,13 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801D0444 */
-#include "overlays/plchar/shared/PlChar_CheckFacingClearance.h"
+#include "overlays/plchar/shared/PlChar_CheckFacingClearance.inc.c"
 
 /* func_801D05A8 */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
+/* func_801D05EC */
+#include "overlays/plchar/shared/PlChar_UpdateCharacterModes.inc.c"
 
 /* func_801D05EC */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
 
 Callback g_PlCharRyuRouteModeStepHandlers[3] = {PlChar_StartTurnRyu, PlChar_RunStepScriptRyu, Actor_EndRoute};
 

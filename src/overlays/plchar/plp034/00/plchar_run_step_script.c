@@ -2,9 +2,9 @@
 #include "plp034_00.h"
 #include "engine/game/00/game_00.h"
 
-#include "overlays/plchar/shared/Char_RunFacingProbe.h"
+#include "overlays/plchar/shared/Char_RunFacingProbe.inc.c"
 
-#include "overlays/plchar/shared/PlChar_RunStepScript.h"
+#include "overlays/plchar/shared/PlChar_RunStepScript.inc.c"
 
 /* func_801D025C */
 MATCH void PlChar_ClearFieldMode(void) {
@@ -12,10 +12,11 @@ MATCH void PlChar_ClearFieldMode(void) {
 }
 
 /* func_801D026C */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterRouteMode.h"
+/* func_801D02B0 */
+/* Shared code, placed here for link order. */
+#include "overlays/plchar/shared/PlChar_UpdateCharacterModes.inc.c"
 
 /* func_801D02B0 */
-#include "overlays/plchar/shared/PlChar_UpdateCharacterMode.h"
 
 Callback g_PlCharRyuRouteModeStepHandlers[3] = {PlChar_StartTurnRyu, PlChar_RunStepScriptRyu, Actor_EndRoute};
 

@@ -1,11 +1,11 @@
 /* plp015: advance script. */
 #include "plp015_00.h"
 
-#include "overlays/plchar/shared/Char_RunFacingProbe.h"
+#include "overlays/plchar/shared/Char_RunFacingProbe.inc.c"
 
 /* func_801CEA94 */
 MATCH void PlChar_RunFacingInteract(void) {
     CHAR_RUN_FACING_PROBE()
 }
 
-#include "overlays/plchar/shared/PlChar_AdvanceScript.h"
+#include "overlays/plchar/shared/PlChar_AdvanceScript.inc.c"

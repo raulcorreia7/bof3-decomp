@@ -2,7 +2,7 @@
 #include "boss038_16.h"
 
 /* func_800C1804 */
-#include "overlays/boss/shared/Boss_RunMode.h"
+#include "overlays/boss/shared/Boss_RunMode.inc.c"
 
 #include "game/enemy.h"
 
@@ -51,10 +51,11 @@ MATCH void Boss_AmmoniteUpdateStep(void) {
     SYS_DISPATCH_TASK(g_BossAmmoniteModeHandlers, mode, g_Self);
 }
 
-#include "overlays/boss/shared/Boss_SetEnemyScript.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_SetEnemyScript.inc.c"
 
 /* func_800C19E4 */
-#include "overlays/boss/shared/Boss_EnemyScriptMode.h"
+#include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
 /* func_800C1A1C */
 MATCH static void Boss_DoNothing_800C1A1C(void) {
@@ -104,13 +105,15 @@ MATCH static void Boss_AmmoniteChooseBattleEnding(void) {
 MATCH static void Boss_DoNothing_800C1B74(void) {
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-#include "overlays/boss/shared/Boss_ChooseBattleEnding.h"
+/* Shared code, placed here for link order. */
+#include "overlays/boss/shared/Boss_ChooseBattleEnding.inc.c"
 
 MATCH static void Boss_EndBattle(void) {
 }
