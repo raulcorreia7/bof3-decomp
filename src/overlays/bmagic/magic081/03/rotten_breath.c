@@ -277,3 +277,5 @@ static const StepHandlers4 s_BMagicRottenBreathStepHandlers = {{BMagic_RottenBre
 static const StepHandlers3 D_801EEC14                       = {{BMagic_RottenBreathCloudStart, BMagic_RottenBreathCloudSpawnMotes, Effect_TickOnZeroTick}};
 
 static const StepHandlers4 s_BMagicRottenBreathMoteStepHandlers = {{BMagic_RottenBreathMoteStart, BMagic_RottenBreathMoteSwirl, BMagic_RottenBreathMoteFly, BMagic_RottenBreathMoteEnd}};
+
+Callback g_BMagicEffectModeHandlers[2] = {BMagic_RottenBreathCloudUpdate, BMagic_RottenBreathAimRun};

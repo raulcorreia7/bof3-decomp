@@ -218,3 +218,5 @@ MATCH static void BMagic_BurstDrawGlow(void) {
 }
 
 static const StepHandlers5 s_BMagicBurstFlareStepHandlers = {{BMagic_BurstFlareStart, BMagic_BurstFlareOpen, BMagic_BurstFlareLengthen, BMagic_BurstFlareGrow, BMagic_BurstFlareEnd}};
+
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_BurstFlareUpdate};

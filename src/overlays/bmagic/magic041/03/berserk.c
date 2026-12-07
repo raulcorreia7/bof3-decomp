@@ -257,3 +257,5 @@ MATCH static void BMagic_BerserkGlowDraw(void) {
 
 static const StepHandlers3 s_BMagicBerserkRingStepHandlers = {{func_801EF27C, BMagic_BerserkRingGrow, func_801EF358}};
 static const StepHandlers4 s_BMagicBerserkGlowStepHandlers = {{func_801EF484, Effect_CountUpByTwoAndStep, Effect_NextStepOnLastTick, Effect_TickOnTimerZero}};
+
+Callback g_BMagicEffectModeHandlers[2] = {BMagic_BerserkRingUpdate, BMagic_BerserkGlowUpdate};

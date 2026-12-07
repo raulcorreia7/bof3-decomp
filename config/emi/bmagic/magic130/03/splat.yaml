@@ -17,4 +17,5 @@ segments:
       - [0x10, c, venom]
       - [0xE44, bin, g_BMagicEffectModeHandlers]
       - [0xE4C, .data, venom]
+      - [0xE6C, bin, D_801EFA6C]
   - [0xE78]

@@ -16,4 +16,5 @@ segments:
     subsegments:
       - [0x14, .rodata, pilfer]
       - [0x24, c, pilfer]
+      - [0x908, .data, pilfer]
   - [0x914]

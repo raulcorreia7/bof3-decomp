@@ -478,5 +478,3 @@ static Callback s_BMagicInfluenceRightRingStepHandlers[5] = {BMagic_InfluenceRig
                                                              BMagic_InfluenceRightRingEnd};
 static Callback s_BMagicInfluenceLeftRingStepHandlers[2]  = {BMagic_InfluenceLeftRingStart, BMagic_InfluenceLeftRingApproach};
 static Callback s_BMagicInfluenceMarkStepHandlers[5]      = {BMagic_InfluenceMarkStart, BMagic_InfluenceMarkFadeIn, BMagic_InfluenceMarkFadeOut, BMagic_InfluenceMarkGrow, Effect_TickDownAndClear};
-
-u8 g_BMagicInfluenceFanPhases[4] = {8, 32, 56, 8};

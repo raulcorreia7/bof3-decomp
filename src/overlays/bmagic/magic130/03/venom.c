@@ -221,5 +221,3 @@ MATCH static void BMagic_VenomRingDrawBand(void) {
 
 static Callback s_BMagicVenomSpriteStepHandlers[4] = {BMagic_VenomSpriteStart, BMagic_VenomSpriteShadeUp, Effect_CountDownTimerStep, func_801EF1E0};
 static Callback s_BMagicVenomRingStepHandlers[4]   = {BMagic_VenomRingStart, BMagic_VenomRingGrow, Effect_CountDownTimerStep_801EF42C, Effect_CountDownAndEnd};
-
-u16 D_801EFA6C[6] = {100, 108, 116, 116, 108, 100};

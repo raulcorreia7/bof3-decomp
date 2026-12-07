@@ -17,4 +17,5 @@ segments:
       - [0x4, c, magic_ball]
       - [0x1F74, bin, g_BMagicEffectModeHandlers]
       - [0x1F7C, .data, magic_ball]
+      - [0x1F9C, bin, g_BMagicMagicBallTrailTints]
   - [0x1FAC]

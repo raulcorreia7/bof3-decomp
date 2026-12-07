@@ -16,5 +16,5 @@ segments:
     subsegments:
       - [0x10, .rodata, timed_blow]
       - [0x24, c, timed_blow]
-      - [0x7E8, bin, g_BMagicEffectModeHandlers]
+      - [0x7E8, .data, timed_blow]
   - [0x7EC]

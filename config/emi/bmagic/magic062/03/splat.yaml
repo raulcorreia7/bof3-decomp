@@ -19,6 +19,6 @@ segments:
       - [0x1368, c, bmagic_steroids_spike_spin]
       - [0x14EC, c, bmagic_steroids_spike_orbit]
       - [0x166C, c, bmagic_steroids_spike_draw]
-      - [0x1FA4, bin, celerity_data]
+      - [0x1FA4, .data, bmagic_steroids_spike_draw]
       - [0x2010, .data, effect_brighten_palette]
   - [0x203C]

@@ -16,7 +16,7 @@ segments:
     subsegments:
       - [0x4, .rodata, burst]
       - [0x18, c, burst]
-      - [0xF70, bin, g_BMagicEffectModeHandlers]
+      - [0xF70, .data, burst]
       - [0xF74, bin, g_BMagicBurstCharacterOffsets]
       - [0xFCC, bin, g_BMagicBurstFormOffsets]
       - [0x1024, bin, g_BMagicBurstFormTypes]

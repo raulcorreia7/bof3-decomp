@@ -147,3 +147,5 @@ MATCH static void BMagic_TimedBlowDrawFlash(void) {
 }
 
 static const StepHandlers5 s_BMagicTimedBlowCopyStepHandlers = {{Effect_SetDuration, BMagic_TimedBlowCopyStrike, BMagic_TimedBlowCopyFlash, Effect_LowerTickerStepOnReady, Effect_End}};
+
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_TimedBlowCopyUpdate};
