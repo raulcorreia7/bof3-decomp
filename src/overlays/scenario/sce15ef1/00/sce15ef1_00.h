@@ -30,14 +30,14 @@ extern AreaSpawnSlot D_801D39A8[EFFECT_SLOT_COUNT];
 #define SCENE_CAPTURE_PIXELS 96 * 120
 #define SCENE_DOT_TRAIL      AREA_CAPTURE_PARTICLES(TrailDot, SCENE_CAPTURE_PIXELS)
 
-extern RECT      D_801D393C[];
-extern u16       D_801D40A8;
-extern u8        D_801D40AC;
-extern u16*      D_801D40B0;
-extern TrailDot* D_801D40B4;
+extern RECT D_801D393C[];
 
 /* D_801D3B28 */
 extern SpinEffect g_WorldSpins[];
+extern u16        D_801D40A8;
+extern u8         D_801D40AC;
+extern u16*       D_801D40B0;
+extern TrailDot*  D_801D40B4;
 
 /* func_801D147C */
 void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags);

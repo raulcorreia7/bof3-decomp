@@ -355,15 +355,15 @@ extern Callback        g_BattleEscapeCommandStepHandlers[3];
 extern Callback        D_800B44D4[4];
 /* D_800B44E4 */
 extern Callback        g_BattleEscapeScrollModeHandlers[3];
+/* D_800B44F0 */
+extern u8              g_BattleEscapeThresholds[];
+/* D_800B44F8 */
+extern u8              g_BattleAbilityEffectIds[];
 /* D_800B46E4 */
 /* D_800B470C */
 extern u8*             g_BattleCategoryEffectIds[4];
 /* D_800B471C */
 extern Callback        g_BattleItemEffects[130];
-/* D_800B44F0 */
-extern u8              g_BattleEscapeThresholds[];
-/* D_800B44F8 */
-extern u8              g_BattleAbilityEffectIds[];
 extern s8              D_800B4924[];
 extern u16             D_800B492C[16];
 /* Overlay data and routines the sources use; names are the retail addresses. */
