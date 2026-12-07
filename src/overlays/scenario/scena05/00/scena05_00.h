@@ -41,31 +41,30 @@ extern s8 (*g_SceneDumpCellHandlers[])(void);
     g_ScenarioState.sub_step = 0;  \
     g_ScenarioState.step     = 13;
 
-/* func_801FC808 */
-void Scene_DetectArenaPartner(void);
-
-void Scene_ContestFirstFightRun(void);
-void Scene_EmitaiFightRun(void);
-void Scene_RunGarrMatch(void);
-void Scene_ShowGarrPrompt(void);
-void Scene_ModeEnterArea(void);
-void Scene_ModeIdle(void);
-void Scene_ModeIdle_801F8554(void);
-void Scene_ModeIdle_801F855C(void);
-void Scene_ModeIdle_801F989C(void);
-void Scene_ModeRun(void);
 void Scene_InitContestChapter(void);
+void Scene_ModeEnterArea(void);
+void Scene_ModeRun(void);
+void Scene_ModeIdle(void);
 /* func_801F8430 */
 void Scene_RunCafeVisit(void);
+void Scene_ModeIdle_801F8554(void);
+void Scene_ModeIdle_801F855C(void);
 /* func_801F9384 */
 void Scene_SwapArenaPartner(void);
 /* func_801F96E0 */
 void Scene_PromptArenaEntry(void);
+void Scene_ModeIdle_801F989C(void);
+void Scene_ContestFirstFightRun(void);
+void Scene_EmitaiFightRun(void);
+void Scene_RunGarrMatch(void);
+void Scene_ShowGarrPrompt(void);
 /* func_801FC380 */
 void Scene_RunContestEnding(void);
 /* func_801FC6A8 */
 void Scene_RunArenaPan(void);
 /* func_801FC778 */
 void Scene_ShowArenaClosed(void);
+/* func_801FC808 */
+void Scene_DetectArenaPartner(void);
 
 #endif

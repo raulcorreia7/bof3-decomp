@@ -167,22 +167,20 @@ extern Callback g_ScenePositionDispatch[];
 /* The eight 16-byte path points the scene's quad draws from; Scene_BoxFillVertices stamps the box's eight corners into D_801FA240 and Scene_BoxDrawQuad draws them. */
 extern ScenePathPoint g_SceneLaserCorners[];
 
-void Scene_ModeRun(void);
-
-s32  Scene_CheckNever(void);
-void Scene_DispatchActor(Actor* entity);
-s32  Scene_DispatchByPosition(s32 x, s32 y);
-void Scene_RunFrame(void);
-s8   Scene_CheckTowerStep(s32 x, s32 y);
+/* func_801F6DD4 */
+void Scene_ExpandLaserBox(void);
 /* func_801F7AC8 */
 void Scene_InitRocketSmoke(void);
 /* func_801F7BC0 */
 void Scene_BurstRocketSmoke(void);
+void Scene_RunFrame(void);
+void Scene_ModeRun(void);
+void Scene_ModeIdle(void);
 void Scene_RunTowerVisit(void);
 void Scene_RunRocketLaunch(void);
-void Scene_ModeIdle(void);
-
-/* func_801F6DD4 */
-void Scene_ExpandLaserBox(void);
+void Scene_DispatchActor(Actor* entity);
+s32  Scene_CheckNever(void);
+s8   Scene_CheckTowerStep(s32 x, s32 y);
+s32  Scene_DispatchByPosition(s32 x, s32 y);
 
 #endif

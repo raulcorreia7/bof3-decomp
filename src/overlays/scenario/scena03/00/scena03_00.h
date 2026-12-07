@@ -65,12 +65,11 @@ extern Callback g_SceneRayHandlers[];
 /* D_801FCFAC */
 extern Callback g_SceneDiscHandlers[];
 
-/* D_801FD00C */
-
 /* D_801FD004 */
 extern s8       g_SceneSlowTremorSteps[4];
 /* D_801FD008 */
 extern s8       g_SceneFastTremorSteps[2];
+/* D_801FD00C */
 /* D_801FD030 */
 extern u8       g_SceneWyndiaCellTriggers;
 /* D_801FD038 */
