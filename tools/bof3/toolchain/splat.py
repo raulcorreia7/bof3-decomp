@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import contextlib
+import functools
 import hashlib
+import importlib.metadata
 import os
 import re
 import shutil
@@ -345,9 +347,26 @@ def splat_inputs(root: Path, target: str) -> list[Path]:
     return [path for path in paths if path.is_file()]
 
 
+#: The distributions that write the split output; an upgrade changes it without touching the repository.
+SPLIT_PACKAGES = ("splat64", "spimdisasm", "rabbitizer")
+
+
+@functools.cache
+def split_tool_versions() -> str:
+    """Return the installed version of each package that writes the split output."""
+    versions = []
+    for name in SPLIT_PACKAGES:
+        try:
+            versions.append(f"{name}=={importlib.metadata.version(name)}")
+        except importlib.metadata.PackageNotFoundError:
+            versions.append(f"{name} missing")
+    return "\n".join(versions)
+
+
 def splat_input_digest(root: Path, target: str) -> str:
-    """Digest over the paths and bytes Splat reads for one target and this post-processor."""
+    """Digest over the paths and bytes Splat reads for one target, its tool versions and this post-processor."""
     digest = hashlib.sha1(Path(__file__).read_bytes())
+    digest.update(split_tool_versions().encode())
     layout = root / CONFIG / target / "splat.yaml"
     try:
         _text, document = read_splat(layout)
