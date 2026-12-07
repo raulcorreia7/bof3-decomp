@@ -274,7 +274,7 @@ MATCH static void Battle_GeneLeftListPick(void) {
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
     }
-    cursor_words = (u16*)&g_BattleTargetCursorCol;
+    cursor_words = (u16*)&g_UIPanelTasks[18].u.battle;
     /* FAKE: hides the constant base from cse so the row word stays 2(a2). */
     FAKE_OPAQUE(cursor_words);
     cursor_col   = cursor_words[0];
@@ -697,7 +697,7 @@ MATCH static void Battle_GeneRightListPick(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
     }
 
-    cursor = (BattleMenuCursor*)&D_801485EC;
+    cursor = (BattleMenuCursor*)&g_UIPanelTasks[19].u.battle;
     /* FAKE: hides the constant base from cse; with the pin it keeps 2(a2) (pure-C best 72.73%). */
     FAKE_OPAQUE(cursor);
     cursor_index = cursor->index;
@@ -912,7 +912,7 @@ MATCH static void func_800A60DC(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
     }
 
-    cursor_words = (u16*)&D_801485EC;
+    cursor_words = (u16*)&g_UIPanelTasks[19].u.battle;
     /* FAKE: hides the constant base from cse so the row word stays 2(a2), pure-C best 76.28%. */
     FAKE_OPAQUE(cursor_words);
     cursor_col   = cursor_words[0];
@@ -1050,7 +1050,7 @@ MATCH static void Battle_GeneEditLeftListPick(void) {
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
     }
-    cursor_words = (u16*)&g_BattleTargetCursorCol;
+    cursor_words = (u16*)&g_UIPanelTasks[18].u.battle;
     /* FAKE: hides the constant base from cse so the row word stays 2(a2). */
     FAKE_OPAQUE(cursor_words);
     cursor_col   = cursor_words[0];
@@ -1316,58 +1316,58 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
 
     percent = D_800B4E78[D_800B6F58][0] + Battle_GetAffinityBonus(D_800B6F60[5]);
     if (percent > 0) {
-        D_801EBEF0.max_hp = func_801DE0F8(character->base.max_hp, percent * 10);
+        g_BattleStatDisplayTemplate.max_hp = func_801DE0F8(character->base.max_hp, percent * 10);
     } else {
-        D_801EBEF0.max_hp = 1;
+        g_BattleStatDisplayTemplate.max_hp = 1;
     }
-    stat              = D_801EBEF0.max_hp - ((D_801EBEF0.max_hp * character->fatigue + 5) / 10);
+    stat              = g_BattleStatDisplayTemplate.max_hp - ((g_BattleStatDisplayTemplate.max_hp * character->fatigue + 5) / 10);
     chr->base.max_hp  = stat;
     chr->stats.max_hp = stat;
     chr->hp           = stat;
 
-    D_801EBEF0.power = chr->base.power;
-    percent          = D_800B4E78[D_800B6F58][1] + Battle_GetAffinityBonus(D_800B6F60[6]);
+    g_BattleStatDisplayTemplate.power = chr->base.power;
+    percent                           = D_800B4E78[D_800B6F58][1] + Battle_GetAffinityBonus(D_800B6F60[6]);
     if (percent > 0) {
         stat = Battle_ScaleStat(chr->base.power, percent * 10);
     } else {
         stat = 0;
     }
-    D_801EBEF0.power = stat - D_801EBEF0.power;
-    chr->base.power  = stat;
-    chr->stats.power = stat;
+    g_BattleStatDisplayTemplate.power = stat - g_BattleStatDisplayTemplate.power;
+    chr->base.power                   = stat;
+    chr->stats.power                  = stat;
 
-    D_801EBEF0.defense = chr->base.defense;
-    percent            = D_800B4E78[D_800B6F58][2] + Battle_GetAffinityBonus(D_800B6F60[7]);
+    g_BattleStatDisplayTemplate.defense = chr->base.defense;
+    percent                             = D_800B4E78[D_800B6F58][2] + Battle_GetAffinityBonus(D_800B6F60[7]);
     if (percent > 0) {
         stat = Battle_ScaleStat(chr->base.defense, percent * 10);
     } else {
         stat = 0;
     }
-    D_801EBEF0.defense = stat - D_801EBEF0.defense;
-    chr->base.defense  = stat;
-    chr->stats.defense = stat;
+    g_BattleStatDisplayTemplate.defense = stat - g_BattleStatDisplayTemplate.defense;
+    chr->base.defense                   = stat;
+    chr->stats.defense                  = stat;
 
-    D_801EBEF0.agility = chr->base.agility;
-    percent            = D_800B4E78[D_800B6F58][3] + Battle_GetAffinityBonus(D_800B6F60[8]);
+    g_BattleStatDisplayTemplate.agility = chr->base.agility;
+    percent                             = D_800B4E78[D_800B6F58][3] + Battle_GetAffinityBonus(D_800B6F60[8]);
     if (percent > 0) {
         stat = Battle_ScaleStat(chr->base.agility, percent * 10);
     } else {
         stat = 0;
     }
-    D_801EBEF0.agility = stat - D_801EBEF0.agility;
-    chr->base.agility  = stat;
-    chr->stats.agility = stat;
+    g_BattleStatDisplayTemplate.agility = stat - g_BattleStatDisplayTemplate.agility;
+    chr->base.agility                   = stat;
+    chr->stats.agility                  = stat;
 
-    D_801EBEF0.intelligence = chr->base.intelligence;
-    percent                 = D_800B4E78[D_800B6F58][4] + Battle_GetAffinityBonus(D_800B6F60[9]);
+    g_BattleStatDisplayTemplate.intelligence = chr->base.intelligence;
+    percent                                  = D_800B4E78[D_800B6F58][4] + Battle_GetAffinityBonus(D_800B6F60[9]);
     if (percent > 0) {
         stat = Battle_ScaleStat(chr->base.intelligence, percent * 10);
     } else {
         stat = 0;
     }
-    D_801EBEF0.intelligence = stat - D_801EBEF0.intelligence;
-    chr->base.intelligence  = stat;
-    chr->stats.intelligence = stat;
+    g_BattleStatDisplayTemplate.intelligence = stat - g_BattleStatDisplayTemplate.intelligence;
+    chr->base.intelligence                   = stat;
+    chr->stats.intelligence                  = stat;
 
     j          = 0;
     D_800B6F5C = 0;
@@ -1623,37 +1623,37 @@ MATCH static void Battle_ApplyFormStats(u8 slot) {
     battler   = &g_Game.members[g_Battle.active_battler].chr;
     character = &g_Characters[g_Game.members[g_Battle.active_battler].character_index];
 
-    D_801EBEF0.max_hp     = func_801DE0F8(character->base.max_hp, g_DragonFormStats[slot].multipliers[0] * 10);
-    max_hp                = D_801EBEF0.max_hp - ((D_801EBEF0.max_hp * character->fatigue + 5) / 10);
-    battler->base.max_hp  = max_hp;
-    battler->stats.max_hp = max_hp;
-    battler->hp           = max_hp;
+    g_BattleStatDisplayTemplate.max_hp = func_801DE0F8(character->base.max_hp, g_DragonFormStats[slot].multipliers[0] * 10);
+    max_hp                             = g_BattleStatDisplayTemplate.max_hp - ((g_BattleStatDisplayTemplate.max_hp * character->fatigue + 5) / 10);
+    battler->base.max_hp               = max_hp;
+    battler->stats.max_hp              = max_hp;
+    battler->hp                        = max_hp;
 
-    D_801EBEF0.power     = battler->base.power;
+    g_BattleStatDisplayTemplate.power = battler->base.power;
     battler->stats.power = battler->base.power = Battle_ScaleStat(battler->base.power, g_DragonFormStats[slot].multipliers[1] * 10);
-    D_801EBEF0.power                           = battler->stats.power - D_801EBEF0.power;
+    g_BattleStatDisplayTemplate.power          = battler->stats.power - g_BattleStatDisplayTemplate.power;
 
-    D_801EBEF0.defense     = battler->base.defense;
+    g_BattleStatDisplayTemplate.defense = battler->base.defense;
     battler->stats.defense = battler->base.defense = Battle_ScaleStat(battler->base.defense, g_DragonFormStats[slot].multipliers[2] * 10);
-    D_801EBEF0.defense                             = battler->stats.defense - D_801EBEF0.defense;
+    g_BattleStatDisplayTemplate.defense            = battler->stats.defense - g_BattleStatDisplayTemplate.defense;
 
-    D_801EBEF0.agility     = battler->base.agility;
+    g_BattleStatDisplayTemplate.agility = battler->base.agility;
     battler->stats.agility = battler->base.agility = Battle_ScaleStat(battler->base.agility, g_DragonFormStats[slot].multipliers[3] * 10);
-    D_801EBEF0.agility                             = battler->stats.agility - D_801EBEF0.agility;
+    g_BattleStatDisplayTemplate.agility            = battler->stats.agility - g_BattleStatDisplayTemplate.agility;
 
-    D_801EBEF0.intelligence     = battler->base.intelligence;
+    g_BattleStatDisplayTemplate.intelligence = battler->base.intelligence;
     battler->stats.intelligence = battler->base.intelligence = Battle_ScaleStat(battler->base.intelligence, g_DragonFormStats[slot].multipliers[4] * 10);
-    D_801EBEF0.intelligence                                  = battler->stats.intelligence - D_801EBEF0.intelligence;
+    g_BattleStatDisplayTemplate.intelligence                 = battler->stats.intelligence - g_BattleStatDisplayTemplate.intelligence;
 
-    D_801EBEF0.resistances[0] = battler->stats.resistances[0] = battler->base.resistances[0] = g_DragonFormStats[slot].resistances[0];
-    D_801EBEF0.resistances[1] = battler->stats.resistances[1] = battler->base.resistances[1] = g_DragonFormStats[slot].resistances[1];
-    D_801EBEF0.resistances[2] = battler->stats.resistances[2] = battler->base.resistances[2] = g_DragonFormStats[slot].resistances[2];
-    D_801EBEF0.resistances[3] = battler->stats.resistances[3] = battler->base.resistances[3] = g_DragonFormStats[slot].resistances[3];
-    D_801EBEF0.resistances[4] = battler->stats.resistances[4] = battler->base.resistances[4] = g_DragonFormStats[slot].resistances[4];
-    D_801EBEF0.resistances[5] = battler->stats.resistances[5] = battler->base.resistances[5] = g_DragonFormStats[slot].resistances[5];
-    D_801EBEF0.resistances[6] = battler->stats.resistances[6] = battler->base.resistances[6] = g_DragonFormStats[slot].resistances[6];
-    D_801EBEF0.resistances[7] = battler->stats.resistances[7] = battler->base.resistances[7] = g_DragonFormStats[slot].resistances[7];
-    D_801EBEF0.resistances[8] = battler->stats.resistances[8] = battler->base.resistances[8] = g_DragonFormStats[slot].resistances[8];
+    g_BattleStatDisplayTemplate.resistances[0] = battler->stats.resistances[0] = battler->base.resistances[0] = g_DragonFormStats[slot].resistances[0];
+    g_BattleStatDisplayTemplate.resistances[1] = battler->stats.resistances[1] = battler->base.resistances[1] = g_DragonFormStats[slot].resistances[1];
+    g_BattleStatDisplayTemplate.resistances[2] = battler->stats.resistances[2] = battler->base.resistances[2] = g_DragonFormStats[slot].resistances[2];
+    g_BattleStatDisplayTemplate.resistances[3] = battler->stats.resistances[3] = battler->base.resistances[3] = g_DragonFormStats[slot].resistances[3];
+    g_BattleStatDisplayTemplate.resistances[4] = battler->stats.resistances[4] = battler->base.resistances[4] = g_DragonFormStats[slot].resistances[4];
+    g_BattleStatDisplayTemplate.resistances[5] = battler->stats.resistances[5] = battler->base.resistances[5] = g_DragonFormStats[slot].resistances[5];
+    g_BattleStatDisplayTemplate.resistances[6] = battler->stats.resistances[6] = battler->base.resistances[6] = g_DragonFormStats[slot].resistances[6];
+    g_BattleStatDisplayTemplate.resistances[7] = battler->stats.resistances[7] = battler->base.resistances[7] = g_DragonFormStats[slot].resistances[7];
+    g_BattleStatDisplayTemplate.resistances[8] = battler->stats.resistances[8] = battler->base.resistances[8] = g_DragonFormStats[slot].resistances[8];
 
     for (index = 0, ability = 0; index < 8; index++, ability++) {
         if (ability == CHARACTER_ABILITY_COUNT - 1) {

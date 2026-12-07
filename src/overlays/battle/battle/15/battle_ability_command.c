@@ -48,39 +48,29 @@ typedef struct BattleSelectionGroup {
     u8 cursor;
 } BattleSelectionGroup;
 
-/* Primary battle-selection scratch block; cursor geometry lives at 0x8014857C.
- * The block is addressed from its phase byte at 0x80148573. */
-typedef struct BattleSelectionScratch {
-    u8  pad_00[0xC];
-    u8  cursor_index;
-    u8  pad_0D[3];
-    s16 scroll_base;
-    s16 scroll_delta;
-} BattleSelectionScratch;
-
 /* func_8009704C */
 MATCH static void Battle_ChooseAbility(void) {
-    u8*                     phase;
-    BattleSelectionScratch* sel;
-    BattleSelectionGroup*   group;
-    u8*                     message;
-    u8*                     entry;
-    s32                     trigger;
-    s32                     ring_index;
-    u8*                     handle;
-    u8                      type;
-    s32                     cursor;
-    u16                     pressed;
+    u8*                   phase;
+    BattleAbilityPanel*   sel;
+    BattleSelectionGroup* group;
+    u8*                   message;
+    u8*                   entry;
+    s32                   trigger;
+    s32                   ring_index;
+    u8*                   handle;
+    u8                    type;
+    s32                   cursor;
+    u16                   pressed;
 
-    phase = (u8*)&g_BattleChoicePhase;
+    phase = &g_BattleChoicePanel.abilities.state;
     if (*phase != 0) {
         return;
     }
     pressed    = g_PadStates[0].pressed;
-    sel        = (BattleSelectionScratch*)((u8*)&g_BattleChoicePhase - 3);
+    sel        = (BattleAbilityPanel*)(phase - DECOMP_OFFSETOF(BattleAbilityPanel, state));
     D_801485DC = 1u;
     D_801485E0 = g_UIPanelTasks[16].pos.vx + 7u;
-    D_801485E2 = g_UIPanelTasks[16].pos.vy + ((g_UIPanelTasks[16].v.abilities.cursor - sel->scroll_base) * 13 + 0x1A);
+    D_801485E2 = g_UIPanelTasks[16].pos.vy + ((g_UIPanelTasks[16].v.abilities.cursor - sel->first_row) * 13 + 0x1A);
     /* FAKE: keep the button mask in the call's delay slot, after the position stores. */
     FAKE_OPAQUE(pressed);
     trigger = INPUT_REPEATED(pressed, INPUT_DIRECTIONAL | PADL1 | PADR1);
@@ -99,53 +89,53 @@ MATCH static void Battle_ChooseAbility(void) {
             }
         }
     }
-    cursor = sel->cursor_index;
+    cursor = sel->cursor;
     if ((trigger & PADLup) != 0) {
         if (cursor != 0) {
-            sel->cursor_index = cursor - 1;
+            sel->cursor = cursor - 1;
         }
-        if ((s32)sel->cursor_index < sel->scroll_base) {
-            sel->scroll_delta = 0xF0;
+        if ((s32)sel->cursor < sel->first_row) {
+            sel->scroll = 0xF0;
         }
     } else if ((trigger & PADLdown) != 0) {
         if (cursor < 9u) {
-            sel->cursor_index = cursor + 1;
+            sel->cursor = cursor + 1;
         }
-        if ((s32)sel->cursor_index >= sel->scroll_base + 7) {
-            sel->scroll_delta = 0x10;
+        if ((s32)sel->cursor >= sel->first_row + 7) {
+            sel->scroll = 0x10;
         }
     } else if ((trigger & 4) != 0) {
-        s16 base = sel->scroll_base;
+        s16 base = sel->first_row;
 
         if (base == 0) {
-            sel->cursor_index = 0;
+            sel->cursor = 0;
         } else if (base < 7) {
-            sel->cursor_index = cursor - base;
-            sel->scroll_base  = 0;
+            sel->cursor    = cursor - base;
+            sel->first_row = 0;
         } else {
-            sel->cursor_index = cursor - 7;
-            sel->scroll_base  = (u16)sel->scroll_base - 7;
+            sel->cursor    = cursor - 7;
+            sel->first_row = (u16)sel->first_row - 7;
         }
     } else if ((trigger & 8) != 0) {
-        s16 base = sel->scroll_base;
+        s16 base = sel->first_row;
 
         if (base == 3) {
-            sel->cursor_index = 9;
+            sel->cursor = 9;
         } else if (base >= -3) {
-            sel->cursor_index = cursor - (base - 3);
-            sel->scroll_base  = 3;
+            sel->cursor    = cursor - (base - 3);
+            sel->first_row = 3;
         } else {
-            sel->cursor_index = cursor + 7;
-            sel->scroll_base  = (u16)sel->scroll_base + 7;
+            sel->cursor    = cursor + 7;
+            sel->first_row = (u16)sel->first_row + 7;
         }
     }
-    if (cursor != sel->cursor_index) {
+    if (cursor != sel->cursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
     message = (u8*)&D_80148656;
     /* FAKE: materialize the message address before the group address. */
     FAKE_ORDER_FENCE();
-    group = (BattleSelectionGroup*)&D_8014857B;
+    group = (BattleSelectionGroup*)&g_BattleChoicePanel.abilities.ability_type;
     /* FAKE: keep the group pointer across Party_GetAbilities so the cursor load uses it. */
     FAKE_OPAQUE(group);
     entry                             = Party_GetAbilities(message[0], group->index, 1);

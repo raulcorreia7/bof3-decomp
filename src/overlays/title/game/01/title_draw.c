@@ -214,7 +214,7 @@ MATCH void Title_UpdateBannerFade(void) { /* func_801D18F8 */
 
     /* Anchor the banner state on the fade-phase byte: the original derives the
      * scroll base (-15) and alpha cell (-13) from &g_UITitleFadePhase. */
-    phase_addr = &g_UITitleFadePhase;
+    phase_addr = &g_SysThreads[1].tail.title_screen.popup.bytes.fade_phase;
     if (*phase_addr == 0) {
         return;
     }

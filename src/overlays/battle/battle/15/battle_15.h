@@ -589,7 +589,8 @@ extern u8                        D_801C90ED[];
 extern u8                        D_801CAF13;
 extern u8                        D_801CD78E[];
 extern u32                       D_801EB082;
-extern BattleStatDisplayTemplate D_801EBEF0;
+/* D_801EBEF0 */
+extern BattleStatDisplayTemplate g_BattleStatDisplayTemplate;
 /* Battler base halfwords, one u16 per 0x118-byte enemy record. */
 extern u8                        D_801EBEFA; /* Nine-slot affinity mirror in the high battle block. */
 extern u8                        D_801EBEFB;

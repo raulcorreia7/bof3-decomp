@@ -221,7 +221,10 @@ extern s16             D_80148598;
 extern s16             D_8014859A;
 extern u16             D_801485BC;
 extern u16             D_801485BE;
+extern MenuPanelTask   g_StartCursorPanel; /* slot 21 of g_UIPanelTasks, the pointing-hand cursor */
+extern MenuPanelTask   g_StartEquipPanel;  /* slot 15 of g_UIPanelTasks, the equipment panel */
 extern MenuPanelTask   g_CursorFramePanel; /* slot 19 of g_UIPanelTasks, the cursor frame */
+extern MenuPanelTask   D_801484BC;         /* slot 11 of g_UIPanelTasks, the description bar, stepped on through one pointer */
 extern u8              D_801485E7;
 extern s16             D_80148628; /* the computed bar length; func_801D8188 stores it with sh */
 extern u16             D_8014862A; /* the second bar length; func_801D8188 stores it with sh */
@@ -237,7 +240,7 @@ extern s8              D_80148662;
 extern u8              D_80148663;
 extern s8              D_80148664;
 extern u8              D_80148665;
-extern s8              D_80148668;
+extern s8              D_80148668[BATTLE_PARTY_CHARACTERS_COUNT];
 extern s8              D_80148669;
 extern s8              D_8014866A;
 extern u8              D_80148694;
