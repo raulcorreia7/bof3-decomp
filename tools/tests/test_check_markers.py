@@ -89,12 +89,18 @@ def test_attempt_notes_are_rejected() -> None:
 def _land(monkeypatch, tmp_path, capsys, other: str = "") -> int:
     src = tmp_path / "src/a.c"
     src.parent.mkdir(parents=True)
-    src.write_text(DRAFT.replace("#if HAND_ASM_MODEL", "#ifdef NON_MATCHING").replace("HAND_ASM", "NON_MATCHING"))
+    src.write_text(
+        DRAFT.replace("#if HAND_ASM_MODEL", "#ifdef NON_MATCHING").replace(
+            "HAND_ASM", "NON_MATCHING"
+        )
+    )
     sources = ["src/a.c"]
     if other:
         (tmp_path / "src/b.c").write_text(other)
         sources.append("src/b.c")
-    added = [("src/a.c", 1, "#ifdef NON_MATCHING")] if not other.startswith("MATCH") else []
+    added = (
+        [("src/a.c", 1, "#ifdef NON_MATCHING")] if not other.startswith("MATCH") else []
+    )
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(check_markers, "added_lines", lambda ref: added)
     monkeypatch.setattr(check_markers, "tracked_sources", lambda: sources)
