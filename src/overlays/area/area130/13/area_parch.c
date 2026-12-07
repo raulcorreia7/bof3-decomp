@@ -8,7 +8,7 @@ static void Area_ParchRingDraw(s16 x, s16 y, s16 radius_x, s16 radius_y);
 
 /* func_801F31E8 */
 MATCH static void Area_UpdateMode_801F31E8(void) {
-    SYS_DISPATCH_BYTE(D_801F3ED8 + 0xC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(D_801F3EE4, SELF(Actor)->header.mode);
 }
 
 /* func_801F322C */
@@ -112,12 +112,12 @@ MATCH static void func_801F35B0(void) {
 
 /* func_801F363C */
 MATCH static void Area_ParchSpawnType4AtMember0(void) {
-    Area_ClaimPartyActor(0, (D_801F3ED8 + 0x1Cu), 4);
+    Area_ClaimPartyActor(0, D_801F3EF4, 4);
 }
 
 /* func_801F36BC */
 MATCH static void Area_ParchSpawnType3AtMember0(void) {
-    Area_ClaimPartyActor(0, (D_801F3ED8 + 0x28u), 3);
+    Area_ClaimPartyActor(0, (D_801F3EF4 + 0xCu), 3);
 }
 
 /* func_801F373C */
@@ -143,7 +143,7 @@ MATCH static void Area_PlayBGM(void) {
 
 /* func_801F37F0 */
 MATCH static void Area_ParchSpawnType3AtMember1(void) {
-    Area_ClaimPartyActor(1, (D_801F3ED8 + 0x28u), 3);
+    Area_ClaimPartyActor(1, (D_801F3EF4 + 0xCu), 3);
 }
 
 /* func_801F3870 */
@@ -159,7 +159,7 @@ MATCH static void Area_ParchSpawnType3AtMember2(void) {
     index     = D_80144F5C;
     y         = D_80146140;
     x         = D_8014613E;
-    selection = D_801F3ED8[0x28u + index];
+    selection = D_801F3EF4[0xCu + index];
     result    = Actor_ClaimSlot(3, 0, selection, x, y);
     if ((u8)result != GAME_NONE) {
         work              = SELF(Actor);
@@ -196,7 +196,7 @@ MATCH static void Area_ParchSpawnType1AtMember1(void) {
     index     = D_80144F5B;
     y         = D_80146000;
     x         = D_80145FFE;
-    selection = D_801F3ED8[0x28u + index];
+    selection = D_801F3EF4[0xCu + index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
         work              = SELF(Actor);
@@ -217,7 +217,7 @@ MATCH static void Area_ParchSpawnType1AtMember2(void) {
     index     = D_80144F5C;
     y         = D_80146140;
     x         = D_8014613E;
-    selection = D_801F3ED8[0x28u + index];
+    selection = D_801F3EF4[0xCu + index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
         work              = SELF(Actor);
@@ -238,7 +238,7 @@ MATCH static void Area_ParchSpawnType4AtMember1(void) {
     index     = D_80144F5B;
     y         = D_80146000;
     x         = D_80145FFE;
-    selection = D_801F3ED8[0x34u + index];
+    selection = D_801F3EF4[0x18u + index];
     result    = Actor_ClaimSlot(4, 0, selection, x, y);
     if ((u8)result != 0xFF) {
         work              = SELF(Actor);
@@ -259,7 +259,7 @@ MATCH static void Area_ParchSpawnType4AtMember2(void) {
     index     = D_80144F5C;
     y         = D_80146140;
     x         = D_8014613E;
-    selection = D_801F3ED8[0x34u + index];
+    selection = D_801F3EF4[0x18u + index];
     result    = Actor_ClaimSlot(4, 0, selection, x, y);
     if ((u8)result != 0xFF) {
         work              = SELF(Actor);
@@ -280,7 +280,7 @@ MATCH static void Area_ParchSpawnType5AtMember1(void) {
     index     = D_80144F5B;
     y         = D_80146000;
     x         = D_80145FFE;
-    selection = D_801F3ED8[0x34u + index];
+    selection = D_801F3EF4[0x18u + index];
     result    = Actor_ClaimSlot(5, 0, selection, x, y);
     if ((u8)result != 0xFF) {
         work              = SELF(Actor);
@@ -301,7 +301,7 @@ MATCH static void Area_ParchSpawnType5AtMember2(void) {
     index     = D_80144F5C;
     y         = D_80146140;
     x         = D_8014613E;
-    selection = D_801F3ED8[0x34u + index];
+    selection = D_801F3EF4[0x18u + index];
     result    = Actor_ClaimSlot(5, 0, selection, x, y);
     if ((u8)result != 0xFF) {
         work              = SELF(Actor);
@@ -379,11 +379,11 @@ MATCH void Area_ParchGiveItemEvent(void) {
     }
 }
 
-u8 D_801F3ED8[12] = {96, 44, 31, 128, 220, 44, 31, 128, 16, 46, 31, 128};
+Callback D_801F3ED8[3] = {func_801F2C60, Area_UpdateSpin, Area_ClearActor};
 
-u8 D_801F3EE4[12] = {44, 50, 31, 128, 132, 50, 31, 128, 60, 51, 31, 128};
+Callback D_801F3EE4[4] = {Area_ParchRingStart, Area_ParchRingGrow, func_801F333C, Area_ParchRingEnd};
 
-u8 D_801F3EF0[40] = {204, 51, 31, 128, 0, 0, 40, 0, 44, 38, 18, 32, 32, 0, 0, 0, 0, 0, 44, 0, 40, 38, 18, 38, 38, 0, 0, 0, 0, 0, 44, 0, 40, 38, 18, 32, 34, 0, 0, 0};
+u8 D_801F3EF4[36] = {0, 0, 40, 0, 44, 38, 18, 32, 32, 0, 0, 0, 0, 0, 44, 0, 40, 38, 18, 38, 38, 0, 0, 0, 0, 0, 44, 0, 40, 38, 18, 32, 34, 0, 0, 0};
 
 u8 g_AreaExits[108] = {14, 32, 130, 0, 0,   11, 0, 141, 0, 2, 1, 0, 10, 142, 130, 0, 128, 14, 0,   33, 0, 3, 5, 0, 17, 12, 130, 0, 0, 41, 0,   89, 0, 2, 1, 0,
                        40, 90, 130, 0, 128, 17, 0, 13,  0, 3, 5, 0, 12, 20,  130, 0, 0,   12, 0,   84, 1, 2, 7, 0, 13, 83, 130, 0, 0, 13, 128, 20, 1, 3, 3, 0,

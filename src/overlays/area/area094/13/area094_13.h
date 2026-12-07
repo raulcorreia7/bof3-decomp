@@ -13,6 +13,7 @@ extern u16 D_801F5348[];
 extern u16 D_801F5354[];
 extern u16 D_801F5358[];
 extern u16 D_801F535C[];
+extern u8  D_801F5364[];
 extern u8  D_801F536C[];
 
 void Area_AnswerPickMessage(void);

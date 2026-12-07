@@ -19,7 +19,7 @@ ASSERT_SIZE(Area140InputSnapshot, 0x02);
 /* The request selector and the bytes the cancel path sets. */
 
 /* The state handler tables the dispatchers index. */
-extern u8       D_801F47C4[];
+extern Callback D_801F47C4[];
 /* D_801F47DC */
 extern Callback g_AreaBlockRoomLiftStepHandlers[];
 

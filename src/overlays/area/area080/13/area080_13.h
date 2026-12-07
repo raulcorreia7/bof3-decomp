@@ -43,7 +43,8 @@ ASSERT_SIZE(AreaSparkSlot, 0x60);
 #define g_AreaSparks          ((AreaSparkSlot*)(AREA_WORK + sizeof(AreaRing)))
 
 extern WorldPos       D_80146954;
-extern u8             D_801F3DAC[];
+extern Callback       D_801F3DAC[];
+extern CVECTOR        D_801F3DC4[];
 /* D_801F4494 */
 extern u16            g_AreaAnswerScriptMessages[];
 extern u16            D_801F4498[];

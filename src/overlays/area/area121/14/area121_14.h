@@ -15,6 +15,7 @@
 extern WorldMapKey D_801F64D8[4];
 extern u8          D_801F64E8[];
 extern u8          D_801F64E9[]; /* the y byte of each D_801F64E8 row */
+extern Callback    D_801F67B4[];
 /* The area ids the message step looks the current area up in. */
 extern u16         D_801F67BC[4];
 extern Callback    D_801F67C4[];
@@ -46,11 +47,19 @@ void Area_Update(void);
 /* func_801F60F4 */
 void Area_DrawRisingGroundQuad(void* actor);
 
-extern u8 D_801F68B8[];
+extern Callback D_801F68A4[];
+extern u8       D_801F68B8[];
 
+void Area_EndTurn(void);
+void Area_SceneInitActor(void);
+void Area_SpawnSpinEffect(void);
+void Area_SteelBeachCameraApproach(void);
 void Area_SteelBeachSpawnEffectBA(void);
 void Area_SteelBeachUpdateCamera(void);
+void Area_UpdateTurn(void);
 void UI_MessageClearOnCancel(void);
+void func_801F2C80(void);
 void func_801F2D30(void);
+void func_801F6068(void);
 
 #endif

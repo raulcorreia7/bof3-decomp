@@ -12,10 +12,8 @@
 #define ACTOR_SCREEN_X_THRESHOLD 0xC0
 
 /* The map bundle's height and grid offset, and the cell table after it. */
-extern u8   D_80104001;
-extern u16  D_80104002;
-/* func_801F3994 */
-extern void Area_HeShellsSetMap(void);
+extern u8  D_80104001;
+extern u16 D_80104002;
 
 /* The scratchpad cell holding this mode's work pointer. */
 
@@ -27,17 +25,32 @@ extern void Area_HeShellsSetMap(void);
 
 /* The party position in 16.16 fixed point. */
 /* The payload includes the per-state handler tables. */
-extern u8 D_801F57BC[];
+extern Callback D_801F57BC[];
 
 /* The per-cell tile bytes and the cell primitives. */
-extern u8  D_801F57CC[2][7][9];
-extern u8  D_801F584C[7][9];
+extern u8       D_801F57CC[2][7][9];
+extern u8       D_801F584C[7][9];
+extern Callback D_801F588C[];
+extern u8       D_801F58A0[];
 /* The row scale bytes the floor quad multiplies by. */
-extern u8  D_801F58B8[];
-extern u32 D_801F58C8[];
-extern s8  D_801F58D0[3][7][9];
-extern u8  D_801F5990[];
+extern u8       D_801F58B8[];
+extern Callback D_801F58BC[];
+extern u32      D_801F58C8[];
+extern s8       D_801F58D0[3][7][9];
+extern u8       D_801F5990[];
 
 extern u8 D_801F64B8[];
+
+void Area_HeShellsDialStart(void);
+void Area_HeShellsDialInput(void);
+void func_801F2F48(void);
+void Area_ClearActor(void);
+/* func_801F3994 */
+void Area_HeShellsSetMap(void);
+void Area_HeShellsLiftStart(void);
+void Area_ActorAdvanceWhenPartyNear(void);
+void Area_SlideScreenX(void);
+void Area_ActorAdvanceOutsidePartyCell(void);
+void Area_SlideScreenDown16(void);
 
 #endif

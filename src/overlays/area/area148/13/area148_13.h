@@ -19,9 +19,10 @@ void Area_Update(s32 arg);
 
 /* The facing routes the projection reads, one Offset2 per spawn index. */
 /* D_80181AC0 */
-extern Offset2 g_FacingOffsets[];
+extern Offset2  g_FacingOffsets[];
 /* The state handler tables the dispatchers index. */
-extern u8      D_801F4FC4[];
+extern Callback D_801F4FC4[];
+extern u8       D_801F4FD8[];
 
 /* The part words Area_Update passes to Area_ApplyTileToQuad, one per unk_32 row;
  * the two low bytes of the first word scale the two floor-part quads it draws. */
@@ -53,4 +54,10 @@ extern s8                  g_PartyTrailOffset[32][2];
 
 /* The setup step the selector enters. */
 /* Area_LiftBeamDraw */
+void func_801F2CA0(void);
+void Area_WorldMapAdvanceAreaWhenPartyNear(void);
+void Area_SlideScreenToEdge(void);
+void Area_ActorAdvanceOutsidePartyCell(void);
+void Area_AdvanceCountdown(void);
+
 #endif

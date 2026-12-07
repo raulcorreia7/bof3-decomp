@@ -13,11 +13,14 @@
 
 /* The game mode the trigger records of this payload match. */
 /* The payload includes per-state handler tables. */
-extern u8 D_801F4A68[];
+extern u8       D_801F4A68[];
+extern Callback D_801F4A88[];
+extern Callback D_801F4AA0[];
+extern Callback D_801F4AB0[];
 /* The effect's restart y and bottom y for each side. */
-extern u8 D_801F4AC4[][2];
+extern u8       D_801F4AC4[][2];
 /* Trigger records at the tail of the payload: two match bytes, a mode nibble and a flag bit. */
-extern u8 D_801F68B4[];
+extern u8       D_801F68B4[];
 
 #define AREA167_ENTRY_TABLE(type, offset, index) AREA_PAYLOAD_FIELD(D_801F4A68, type, offset, index)
 
@@ -33,5 +36,11 @@ extern u8 D_801F68B4[];
         g_SaveData.scene_event.mode = 0x20; \
         g_SaveData.scene_event.step = 0xA;  \
     }
+
+void Area_MyriaWorkersLiftStart(void);
+void Area_ActorAdvanceWhenPartyNear(void);
+void Area_SlideScreenX(void);
+void Area_ActorAdvanceWhenPartyAway(void);
+void Area_SlideScreenDown16(void);
 
 #endif

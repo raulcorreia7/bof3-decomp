@@ -6,7 +6,7 @@
 
 /* func_801F2C3C */
 MATCH void Area_SteelBeachUpdateCamera(void) {
-    SYS_DISPATCH_BYTE(D_801F64E8 + 0x2CC, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE(D_801F67B4, SELF(Actor)->vars[1]);
 }
 
 MATCH void func_801F2C80(void) {
@@ -16,7 +16,7 @@ MATCH void func_801F2C80(void) {
 }
 
 /* func_801F2CBC */
-MATCH static void Area_SteelBeachCameraApproach(void) {
+MATCH void Area_SteelBeachCameraApproach(void) {
     if (g_AreaCameraOffsetZ < 0x5DC) {
         g_AreaCameraOffsetZ += 0x40;
         g_ScriptState->cursor -= 2;

@@ -6,14 +6,14 @@
 
 #include "overlays/area/worlds/world01.h"
 
-extern u8 D_801F2C04[];
+extern u8       D_801F2C04[];
 /* One-byte views of the colour triplets in the payload table: the retail code names the second and
  * third channel by its own address. */
-extern u8 D_801F52C5[];
-extern u8 D_801F52C6[];
+extern u8       D_801F52C5[];
+extern u8       D_801F52C6[];
 /* D_801F52D0 */
-extern u8 g_AreaModeHandlers[];
-extern u8 D_801F52E0[];
+extern Callback g_AreaModeHandlers[];
+extern u8       D_801F52E0[];
 
 /* The cell each of the payload's eighteen quads is drawn at. */
 extern AreaQuadCell D_801F52F4[];
@@ -32,12 +32,12 @@ extern u8 D_801F532C[];
 void Area_LightColumnCopyFrame(s32 column);
 
 /* One bit per spawn-gate flag byte. */
-extern u8 D_80144FC4[];
-extern u8 D_801F5334[];
-extern u8 D_801F534C[];
-extern u8 D_801F5350[];
-extern u8 D_801F5354[];
-extern u8 D_801F5358[];
+extern u8       D_80144FC4[];
+extern Callback D_801F5334[];
+extern u8       D_801F534C[];
+extern u8       D_801F5350[];
+extern u8       D_801F5354[];
+extern u8       D_801F5358[];
 
 /* The spawn records the event queues, 13 bytes each, one per phase. */
 extern u8 D_801F56D0[];

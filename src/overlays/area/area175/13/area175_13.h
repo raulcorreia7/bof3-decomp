@@ -22,14 +22,20 @@
 /* The game-overlay state bytes the request writes. */
 /* The selection bytes the request saves. */
 /* The payload includes the overlay's per-state handler tables. */
-extern u8  D_801F45EC[];
+extern Callback D_801F45EC[];
+extern Callback D_801F45F8[];
+extern Callback D_801F460C[];
 /* The per-frame movement step table. */
-extern s8  D_801F5360[];
+extern s8       D_801F5360[];
+extern Callback D_801F5370[];
 /* The per-count movement step table. */
-extern s8  D_801F5378[];
-extern s16 D_801F5388[];
+extern s8       D_801F5378[];
+extern s16      D_801F5388[];
 
 /* Fairy_InitVillage in the commu overlay at the same address. */
 void func_801EECA4(void);
+void Area_FairyVillageDolphinInitSpins(void);
+void Area_UpdateSpin(void);
+void Area_ClearActor(void);
 
 #endif

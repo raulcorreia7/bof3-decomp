@@ -15,14 +15,14 @@ MATCH static void Area_HeShellsDialUpdate(void) {
 }
 
 /* func_801F2D3C */
-MATCH static void Area_HeShellsDialStart(void) {
+MATCH void Area_HeShellsDialStart(void) {
     SELF(Actor)->header.mode++;
     SELF(Actor)->screen_x = 5;
     SELF(Actor)->unk_4C   = (s32)&D_801F5990[SELF(Actor)->vars[3]];
 }
 
 /* func_801F2D80 */
-MATCH static void Area_HeShellsDialInput(void) {
+MATCH void Area_HeShellsDialInput(void) {
     Actor* actor;
     u8     old;
 
@@ -58,13 +58,13 @@ MATCH static void Area_HeShellsDialInput(void) {
     func_801F31DC(LOH(SELF(Actor)->screen_x), SELF(Actor)->screen_y);
 }
 
-MATCH static void func_801F2F48(void) {
+MATCH void func_801F2F48(void) {
     Area_HeShellsSetMap();
     SELF(Actor)->header.mode++;
 }
 
 /* func_801F2F80 */
-MATCH static void Area_ClearActor(void) {
+MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -244,14 +244,14 @@ MATCH void Area_HeShellsSetMap(void) {
 
 /* func_801F3BE8 */
 MATCH static void Area_HeShellsLiftUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F57BC + 0xD0, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(D_801F588C, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/func_801F2C48.inc.c"
 
 /* func_801F3C2C */
-MATCH static void Area_HeShellsLiftStart(void) {
+MATCH void Area_HeShellsLiftStart(void) {
     Actor* work;
     Actor* cell;
     Actor* actor;
@@ -264,10 +264,10 @@ MATCH static void Area_HeShellsLiftStart(void) {
     pair                          = entry * 2;
     work->direction               = COORD_INT(work->pos.y) == 0;
     cell                          = SELF(Actor);
-    COORD_INT(cell->pos.x)        = AREA_PAYLOAD_FIELD(D_801F57BC, u8, 0xF0, pair);
-    COORD_INT(cell->pos.y)        = AREA_PAYLOAD_FIELD(D_801F57BC, u8, 0xF1, pair);
+    COORD_INT(cell->pos.x)        = AREA_PAYLOAD_FIELD(D_801F58A0, u8, 0xC, pair);
+    COORD_INT(cell->pos.y)        = AREA_PAYLOAD_FIELD(D_801F58A0, u8, 0xD, pair);
     height                        = Area_HeightSample(cell->pos.x.fixed, cell->pos.y.fixed);
-    COORD_INT(SELF(Actor)->pos.z) = -height / 2 - AREA_PAYLOAD_FIELD(D_801F57BC, u16, 0xE4, pair);
+    COORD_INT(SELF(Actor)->pos.z) = -height / 2 - AREA_PAYLOAD_FIELD(D_801F58A0, u16, 0, pair);
     SELF(Actor)->screen_y         = 0;
     SELF(Actor)->header.step += 1;
     AREA_ENTRY_CELL_AWAY_STEP(192, 1)

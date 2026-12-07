@@ -189,7 +189,7 @@ MATCH static void Area_UpdateMode_801F53D4(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_TorchTurnUpdate.inc.c"
 
-MATCH static void func_801F5B24(void) {
+MATCH void func_801F5B24(void) {
     Actor* work;
     u8     count;
 

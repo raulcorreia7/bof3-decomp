@@ -438,7 +438,7 @@ MATCH void func_801F40C0(void) {
                 ((Area140InputSnapshot*)&g_ScratchPad)->buttons = input;
                 button_index                                    = input >> 12;
                 *held                                           = low_buttons;
-                low_buttons |= D_801F47C4[0x2B0 + button_index] << 12;
+                low_buttons |= D_801F4A6C[8 + button_index] << 12;
                 *held = low_buttons;
             }
             break;
@@ -584,15 +584,21 @@ MATCH static void Area_BlockRoomCountdownEnd(void) {
     Actor_Clear();
 }
 
-u8 D_801F47C4[12] = {120, 44, 31, 128, 128, 45, 31, 128, 100, 46, 31, 128};
+Callback D_801F47C4[6] = {Area_BlockRoomGateStart, Area_BlockRoomGateWaitNear, func_801F2E64, func_801F2EC0, Area_BlockRoomGateClose, Area_BlockRoomGateWaitFlag};
 
-u8 D_801F47D0[12] = {192, 46, 31, 128, 124, 47, 31, 128, 236, 47, 31, 128};
+/* D_801F47DC */
+Callback g_AreaBlockRoomLiftStepHandlers[6] = {Area_BlockRoomLiftStart, Area_BlockRoomLiftWaitFlag, Area_BlockRoomLiftRaise, func_801F35B0, Area_BlockRoomLiftWaitFlagBack, Area_BlockRoomLiftLower};
 
-u8 D_801F47DC[12] = {32, 51, 31, 128, 252, 51, 31, 128, 244, 52, 31, 128};
+AreaStart D_801F47F4[3] = {{72, 29, 1, 95}, {78, 29, 1, 94}, {88, 10, 0, 98}};
 
-u8 D_801F47E8[116] = {176, 53, 31, 128, 196, 55, 31, 128, 196, 56, 31, 128, 72, 29, 1, 95, 78, 29, 1, 94, 88, 10, 0, 98, 0, 0,  0, 1, 0, 0,  0, 1, 0,   1, 1,   0,  1,   1, 0,
-                      1,   0,  0,  1,   1,   1,  1,  0,   1,   0,  1,  0,   1,  1,  0, 0,  1,  1,  1, 1,  1,  0,  0, 0,  8, 1,  0, 0, 9, 0,  1, 0, 24,  0, 1,   2,  40,  1, 1,
-                      0,   25, 1,  1,   2,   41, 0,  0,   0,   6,  1,  0,   0,  7,  1, 0,  1,  39, 0, 1,  0,  22, 1, 1,  0, 23, 1, 1, 1, 38, 0, 1, 128, 0, 128, 96, 112, 0};
+s8 D_801F4800[3][4][3] = {{{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {1, 1, 0}}, {{1, 1, 0}, {1, 0, 0}, {1, 1, 1}, {1, 0, 1}}, {{0, 1, 0}, {1, 1, 0}, {0, 1, 1}, {1, 1, 1}}};
+
+u8 D_801F4824[2][6][4] = {{{0, 0, 0, 8}, {1, 0, 0, 9}, {0, 1, 0, 24}, {0, 1, 2, 40}, {1, 1, 0, 25}, {1, 1, 2, 41}},
+                          {{0, 0, 0, 6}, {1, 0, 0, 7}, {1, 0, 1, 39}, {0, 1, 0, 22}, {1, 1, 0, 23}, {1, 1, 1, 38}}};
+
+u16 D_801F4854[2] = {256, 128};
+
+u8 D_801F4858[4] = {128, 96, 112, 0};
 
 u8 g_AreaExits[156] = {13, 70, 139, 0, 0,  89, 128, 11, 1,  2,  3,   0,  93, 39, 139, 0,  128, 63, 0,   65, 0,  2,  5,   0,  39, 6,  140, 0,  0,  64, 128, 5,  1,  2,  3,   0,  63, 5,  140, 0,
                        0,  38, 128, 6, 1,  2,  23,  0,  67, 35, 140, 0,  0,  49, 128, 74, 1,   2,  23,  0,  50, 74, 140, 0,  0,  68, 128, 35, 1,  2,  3,   0,  82, 21, 140, 0,  0,  67, 128, 63,

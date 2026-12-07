@@ -106,7 +106,7 @@ MATCH static bool Area_TestViewInput_801F55EC(void) {
 
 /* func_801F5918 */
 MATCH static void Area_UpdateMode_801F5918(void) {
-    SYS_DISPATCH_BYTE(D_801F64E8 + 0x3BC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(D_801F68A4, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */
@@ -118,7 +118,7 @@ MATCH static void Area_UpdateMode_801F5918(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_TorchTurnUpdate.inc.c"
 
-MATCH static void func_801F6068(void) {
+MATCH void func_801F6068(void) {
     u8 count;
 
     count = SELF(Actor)->counter;

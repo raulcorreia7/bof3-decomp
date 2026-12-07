@@ -6,7 +6,7 @@
 
 /* func_801F31E4 */
 MATCH static void Area_DolphinFadeUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F45EC + 0xC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(D_801F45F8, SELF(Actor)->header.mode);
 }
 
 /* func_801F3228 */
@@ -74,7 +74,7 @@ MATCH void Area_DrawScreenTint(void) {
 
 /* func_801F352C */
 MATCH static void Area_UpdateMode_801F352C(void) {
-    SYS_DISPATCH_BYTE(D_801F45EC + 0x20, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(D_801F460C, SELF(Actor)->header.mode);
 }
 
 /* func_801F3570 */
@@ -210,7 +210,7 @@ MATCH void func_801F40AC(void) {
 
 /* func_801F4204 */
 MATCH static void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F45EC + 0xD84, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE(D_801F5370, SELF(Actor)->vars[1]);
 }
 
 MATCH static void func_801F4248(void) {
@@ -312,13 +312,11 @@ MATCH static void func_801F4594(Actor* actor) {
     g_ScriptVars[0] = 0;
 }
 
-u8 D_801F45EC[12] = {92, 44, 31, 128, 216, 44, 31, 128, 12, 46, 31, 128};
+Callback D_801F45EC[3] = {Area_FairyVillageDolphinInitSpins, Area_UpdateSpin, Area_ClearActor};
 
-u8 D_801F45F8[12] = {40, 50, 31, 128, 100, 50, 31, 128, 36, 51, 31, 128};
+Callback D_801F45F8[5] = {Area_DolphinFadeStart, Area_DolphinFadeIn, Area_DolphinFadeWaitMessage, Area_FadeOutScreenTint, Area_ClearActor_801F3418};
 
-u8 D_801F4604[12] = {116, 51, 31, 128, 24, 52, 31, 128, 112, 53, 31, 128};
-
-u8 D_801F4610[12] = {180, 53, 31, 128, 68, 54, 31, 128, 188, 54, 31, 128};
+Callback D_801F460C[4] = {Area_DolphinDiscStart, Area_DolphinDiscGrow, Area_DolphinDiscShrink, Area_ClearActor_801F36BC};
 
 u8 g_AreaExits[36] = {52, 10, 175, 0, 128, 45, 0, 96, 0, 2, 1, 0, 45, 97, 175, 0, 128, 52, 0, 11, 0, 2, 5, 0, 63, 25, 87, 0, 0, 38, 0, 38, 0, 2, 4, 0};
 
@@ -545,7 +543,9 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[29],
                        Area_FairyVillageDisarmReturn};
 
-s8 D_801F5360[24] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, 72, 66, 31, -128, 108, 66, 31, -128};
+s8 D_801F5360[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
+
+Callback D_801F5370[2] = {func_801F4248, func_801F426C};
 
 s8 D_801F5378[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 

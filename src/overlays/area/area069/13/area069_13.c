@@ -16,7 +16,7 @@ MATCH void func_801F2C48(void) {
 #include "overlays/area/shared/Area_SlideActorStep.inc.c"
 
 MATCH void func_801F2C88(void) {
-    AREA_SLIDE_ACTOR_STEP(D_801F3DF0);
+    AREA_SLIDE_ACTOR_STEP(D_801F3DF8);
 }
 
 u8 g_AreaExits[72] = {31, 2,  45, 0, 0, 42, 0, 30, 0, 2, 4, 0, 1,  27, 45, 0, 0, 40, 0,   31, 1, 2, 4, 0, 31, 77, 45, 0, 0, 42, 0,   34, 0, 2, 4, 0,
@@ -197,4 +197,6 @@ AreaLoad g_AreaLoad = {
     g_AreaSetupStream, NULL, g_AreaDefRows, g_AreaRoutePoints, g_AreaScripts, g_AreaScripts14, &g_AreaScripts14[7], NULL, g_AreaExits, NULL, NULL, g_AreaUnk2C, 5, 1, 0, 0, NULL, NULL,
     g_AreaAreaScripts, NULL};
 
-u8 D_801F3DF0[24] = {72, 44, 31, 128, 136, 44, 31, 128, 255, 0, 1, 0, 255, 0, 1, 0, 255, 0, 1, 0, 255, 0, 1, 0};
+Callback D_801F3DF0[2] = {func_801F2C48, func_801F2C88};
+
+s8 D_801F3DF8[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

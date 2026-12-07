@@ -314,4 +314,5 @@ AreaLoad g_AreaLoad = {
     g_AreaSetupStream, g_AreaSetupLists, g_AreaSteps, NULL, g_AreaScripts, g_AreaScripts14, &g_AreaScripts14[1], NULL, g_AreaExits, NULL, NULL, g_AreaUnk2C, 34, 13, 0, 0, g_AreaSteps, NULL,
     &g_AreaSteps[15],  Area_DoNothing};
 
-u8 D_801F3898[12] = {200, 50, 31, 128, 84, 51, 31, 128, 64, 52, 31, 128};
+/* D_801F3898 */
+Callback g_AreaSubStepHandlers[3] = {func_801F32C8, func_801F3354, func_801F3440};

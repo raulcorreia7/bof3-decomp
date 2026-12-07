@@ -19,7 +19,9 @@
 /* The current map row in the field-loader table. */
 /* The party position in 16.16 fixed point. */
 /* The payload's first words: the per-state handler pointers. */
-extern u8          D_801F4FAC[];
+extern Callback    D_801F4FAC[];
+extern Callback    D_801F4FBC[];
+extern u8          D_801F4FD0[];
 /* The screen spread of the quad's far edge, a signed byte a sprite row, in the payload. */
 extern volatile u8 D_801F4FE4[];
 /* The palette callbacks this overlay animates. */
@@ -77,5 +79,15 @@ ASSERT_OFFSET(AreaShot, angle, 0x06);
 ASSERT_OFFSET(AreaShot, pos, 0x0C);
 ASSERT_OFFSET(AreaShot, velocity, 0x1C);
 ASSERT_SIZE(AreaShot, 0x2C);
+
+void Area_MyriaRoomParticlesStop(void);
+void Area_MyriaRoomParticlesEmit(void);
+void Area_MyriaRoomParticlesEmitOn(void);
+void Area_MyriaRoomShotsRun(void);
+void Area_MyriaRoomCellLiftPlace(void);
+void Area_ActorAdvanceWhenPartyNear(void);
+void Area_SlideScreenX(void);
+void Area_ActorAdvanceWhenPartyAway(void);
+void Area_SlideScreenDown16(void);
 
 #endif

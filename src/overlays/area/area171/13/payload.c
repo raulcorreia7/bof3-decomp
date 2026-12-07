@@ -2,9 +2,9 @@
 #include "area/map.h"
 #include "area171_13.h"
 
-u8 D_801F3F5C[12] = {160, 44, 31, 128, 28, 46, 31, 128, 0, 47, 31, 128};
+Callback D_801F3F5C[5] = {Area_StartEntryCell, Area_PlantDoorWait, Area_PlantDoorOpen, func_801F2F5C, Area_PlantDoorClose};
 
-u8 D_801F3F68[28] = {92, 47, 31, 128, 0, 48, 31, 128, 0, 251, 128, 255, 128, 255, 0, 0, 1, 1, 3, 0, 1, 11, 1, 33, 24, 37, 0, 0};
+u8 D_801F3F70[20] = {0, 251, 128, 255, 128, 255, 0, 0, 1, 1, 3, 0, 1, 11, 1, 33, 24, 37, 0, 0};
 
 u8 D_801F3F84[8] = {1, 255, 0, 0, 0, 1, 2, 1};
 

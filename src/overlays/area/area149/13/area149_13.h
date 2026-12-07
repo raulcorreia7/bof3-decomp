@@ -15,7 +15,7 @@ extern u16      D_80147A8E;
 extern u16      D_801448EE_U16;
 /* The state handler tables the dispatchers index. */
 /* D_801F37D0 */
-extern u8       g_AreaModeHandlers[];
+extern Callback g_AreaModeHandlers[];
 /* D_801F4580 */
 extern Callback g_AreaSubStepHandlers[];
 
