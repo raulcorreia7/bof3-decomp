@@ -18,7 +18,7 @@ MATCH void UI_MessageDrawPresetRows(void) {
     s32            table_offset;
     s32            i;
 
-    state  = (u8*)&D_801490B0;
+    state  = (u8*)&g_UIMessageState.cursor;
     cursor = *(u8**)state;
     i      = 0;
     if (g_UIMessageWindow.last_row >= 0) {

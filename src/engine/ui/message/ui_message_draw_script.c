@@ -28,7 +28,7 @@ MATCH void UI_MessageDrawScript(void) {
     saved                    = NULL;
     count                    = 0;
     drawn                    = 0;
-    base                     = (u8*)&g_UIMessageScript;
+    base                     = (u8*)&g_UIMessageState.entry;
     p                        = *(u8**)base;
     g_UIMessageWindow.text.x = g_UIMessageWindow.origin.x;
     g_UIMessageWindow.text.y = g_UIMessageWindow.origin.y;

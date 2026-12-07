@@ -534,21 +534,21 @@ MATCH void func_801D3D00(void) {
 
 /* func_801D40D8 */
 MATCH void Menu_ItemsConfirmDiscard(void) {
-    s32  sel;
-    u16  pressed;
-    u8*  step;
-    u8*  slot;
-    u8** records;
-    u16* pad;
+    s32            sel;
+    u16            pressed;
+    u8*            step;
+    MenuPanelTask* slot;
+    u8**           records;
+    u16*           pad;
     /* FAKE: retail keeps the toggle in s1; the best pure form (no pins) scores 16 rows. */
     FAKE_REG(s8*, toggle, "s1");
 
     Menu_DrawClutStrip(g_WindowClut);
-    slot = &D_80148624;
+    slot = &g_StartCursorPanel;
     UI_MessageSetVariable(0, 0xC, Item_GetRecord(D_8014850E, g_ItemCategoryIds[D_8014850E][D_80148510]));
     D_801484CC                                     = 0x1A;
     toggle                                         = (s8*)&D_8014865B;
-    *slot                                          = 1;
+    slot->active                                   = 1;
     sel                                            = 1 - *toggle;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx = D_801484C0 + (sel << 5) + 0xDE;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy = D_801484C2 + 5;
@@ -558,7 +558,7 @@ MATCH void Menu_ItemsConfirmDiscard(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
         *toggle ^= 1;
     }
-    slot -= 0x120;
+    slot -= 8;
     pressed = *pad;
     if (pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         if (*toggle != 0) {
@@ -570,7 +570,7 @@ MATCH void Menu_ItemsConfirmDiscard(void) {
         }
         step = &D_80148651;
         *step -= 3;
-        slot[0xD] = 0xFF;
+        slot->flags = 0xFF;
         return;
     }
     if (pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
@@ -730,21 +730,21 @@ MATCH void Menu_ItemsWaitUse(void) {
 }
 
 MATCH static void Menu_ItemsOpenPanels(void) {
-    u8* ptr = &D_801484BC;
-    u8  value;
+    MenuPanelTask* ptr = &D_801484BC;
+    u8             value;
 
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].panel        = 6;
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].mode         = MENU_START_MODE_MESSAGE;
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].state        = 2;
-    *ptr                                                      = 1;
+    ptr->active                                               = 1;
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].pos.vx       = 20;
     D_801484C2                                                = -0x14;
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0;
-    ptr += 0x24;
+    ptr++;
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].panel          = 6;
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].mode           = MENU_START_MODE_COMMANDS;
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].state          = 2;
-    *ptr                                                     = 1;
+    ptr->active                                              = 1;
     D_801484E6                                               = -0x14;
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vx         = 64;
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.row = 0;
@@ -757,9 +757,9 @@ MATCH static void Menu_ItemsOpenPanels(void) {
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].panel                  = 6;
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].mode                   = MENU_START_MODE_INVENTORY;
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].state                  = 2;
-        ptr += 0x24;
-        *ptr = 1;
-        ptr += 0xD8;
+        ptr++;
+        ptr->active = 1;
+        ptr += 6;
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor = byte;
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].flags          = byte;
     }
@@ -774,7 +774,7 @@ MATCH static void Menu_ItemsOpenPanels(void) {
     g_UIPanelTasks[MENU_START_PANEL_ITEMS].u.list.scroll        = 0;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].panel         = 6;
     g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.first        = value;
-    *ptr                                                        = 0;
+    ptr->active                                                 = 0;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.size  = 1;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 1;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].panel               = 6;
@@ -782,7 +782,7 @@ MATCH static void Menu_ItemsOpenPanels(void) {
     D_80148627                                                  = 0;
     /* FAKE: keep the updated record pointer for the final store. */
     FAKE_OPAQUE(ptr);
-    ptr[0x48] = 0;
+    ptr[2].active = 0;
 }
 
 /* func_801D49F8 */
