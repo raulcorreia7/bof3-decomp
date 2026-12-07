@@ -1,6 +1,5 @@
 /* scena05: one object of the overlay link; its role is not known yet. */
 #include "scena05_00.h"
-#include "area/map.h"
 
 MATCH void func_801F96E0(void) {
     switch (g_ScenarioState.sub_step) {

@@ -27,27 +27,8 @@ and run the disc-free checks ([without a disc](docs/toolchain.md#without-a-disc)
 ## Commands
 
 `make help` lists them. Each wraps a Meson target or a script; Meson stays the build graph
-(`meson compile -C build/meson <name>` does the same without make).
-
-| Command              | Does                                                                                       |
-| -------------------- | ------------------------------------------------------------------------------------------ |
-| `make help`          | List the targets (default).                                                                |
-| `make setup`         | Install the toolchain, extract the disc, configure Meson (`SETUP_ARGS`, default `--dev`).  |
-| `make doctor`        | List the host tools setup needs and which are missing.                                     |
-| `make build`         | Build every image.                                                                         |
-| `make check`         | Build every image and compare each with its retail SHA-1.                                  |
-| `make check-<image>` | Check one image or one Meson check, for example `check-exe+slus_004_22`.                   |
-| `make archives`      | Repack every EMI archive with the built images in place.                                   |
-| `make disc`          | Rebuild the disc in `build/disc-rebuild` and compare every file and both tracks.           |
-| `make verify-disc`   | Check your disc dump and its extracted files against the manifest.                         |
-| `make report`        | Write `build/report.json`, the status site input (needs `objdiff-cli`).                    |
-| `make match`         | Compare one function with retail: `make match FUNC=exe/slus_004_22@0x8015C9CC`.            |
-| `make test`          | Run the tool tests (pytest, from `setup --dev`).                                           |
-| `make format`        | Format C, Python, TOML and Markdown; `CHECK=1` only verifies.                              |
-| `make gate`          | The full gate: every check a push needs (commit first).                                    |
-| `make pre-push`      | Same as `gate`.                                                                            |
-| `make clean`         | Remove built objects, images, the report and scratch; keep the disc, venv and Meson setup. |
-| `make distclean`     | Also remove the Meson folder and `.venv`; keep the disc and toolchains.                    |
+(`meson compile -C build/meson <name>` does the same without make). `make check-<image>` checks one
+image, for example `check-exe+slus_004_22`; `make match FUNC=exe/slus_004_22@0x8015C9CC` compares one function.
 
 From a disc to a matching disc: `make setup`, `make check` (428 images match), `make archives`,
 `make disc` (all 887 files and both tracks match). `make archives` and `make disc` need the `bof3`

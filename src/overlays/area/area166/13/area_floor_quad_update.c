@@ -63,7 +63,7 @@ MATCH static void func_801F35B8(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/UI_MessageClearRequest.inc.c"
 
-MATCH static void func_801F3674(void) {
+MATCH void func_801F3674(void) {
     Actor* record;
 
     MESSAGE_REQUEST_CLEAR();

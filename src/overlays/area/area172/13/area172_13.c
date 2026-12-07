@@ -10,7 +10,7 @@ static void Area_TeepoDrawScreenTint(s32 blend_mode);
 static void Area_TeepoDrawRing(void* position, s32 radius, s32 colors);
 static void Area_TeepoDrawDebris(void);
 static void Area_TeepoDrawFlash(s16 level);
-static void Area_TeepoDrawBurst(s16 x, s16 y, s16 radius, s16 color0, s16 color1);
+static void Area_TeepoDrawBurst(s16 centre_x, s16 centre_y, s16 radius, s16 centre_shade, s16 arc_shade);
 static void func_801F47F0(void);
 static void Area_TeepoFightDrawPanel(s16 x, s16 y);
 static void Area_TeepoDrawShade(s32 x, s32 y);

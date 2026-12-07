@@ -11,5 +11,5 @@ segments:
       - [0x4, .rodata, area_dolphin]
       - [0x18, c, area175_13]
       - [0x4CC, c, area_dolphin]
-      - [0x19EC, bin, area175_13_payload]
+      - [0x19EC, .data, area_dolphin]
   - [0x2790]

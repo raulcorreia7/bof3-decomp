@@ -1,6 +1,5 @@
 /* scena05: scene modes. */
 #include "scena05_00.h"
-#include "area/map.h"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 

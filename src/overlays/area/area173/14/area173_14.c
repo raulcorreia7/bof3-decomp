@@ -501,7 +501,7 @@ MATCH void Area_Update(void) {
 }
 
 /* func_801F48B0 */
-MATCH static void Area_SetSceneMode1(void) {
+MATCH void Area_SetSceneMode1(void) {
     g_AreaSceneMode = 1;
 }
 
@@ -509,14 +509,14 @@ MATCH static void Area_SetSceneMode1(void) {
 #include "overlays/area/shared/UI_MessageShowPartySlot0.inc.c"
 
 /* func_801F4988 */
-MATCH static void Area_MyriaStationShowPartyMessage(void) {
+MATCH void Area_MyriaStationShowPartyMessage(void) {
     u8 i;
     u8 j;
 
     WORLD_SHOW_PARTY_MESSAGE(1, i, j);
 }
 
-MATCH static void func_801F4A4C(void) {
+MATCH void func_801F4A4C(void) {
     Actor*       work;
     PartyMember* current;
 
@@ -533,13 +533,13 @@ MATCH static void func_801F4A4C(void) {
 }
 
 /* func_801F4A9C */
-MATCH static void Area_SkipIfGarr(void) {
+MATCH void Area_SkipIfGarr(void) {
     if (g_Game.current->chr.character_id == CHAR_ID_GARR) {
         g_ScriptState->cursor += 1;
     }
 }
 
-MATCH static void func_801F4ADC(void) {
+MATCH void func_801F4ADC(void) {
     s32 actor_index;
 
     actor_index = Actor_FindFreeSpawned() & BYTE_MASK;
@@ -553,7 +553,7 @@ MATCH static void func_801F4ADC(void) {
     }
 }
 
-MATCH static void func_801F4BB0(void) {
+MATCH void func_801F4BB0(void) {
     s32 actor_index;
 
     actor_index = Actor_FindFreeSpawned() & BYTE_MASK;
@@ -620,7 +620,7 @@ MATCH s32 Area_MyriaStationArriveHook(s32 entry_x, s32 entry_y) {
 }
 
 /* func_801F4E90 */
-MATCH static void Area_MyriaStationInit(void) {
+MATCH void Area_MyriaStationInit(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 88) != 0) {
         g_SceneEventState.mode = 0x26;
         g_SceneEventState.step = 0xA;

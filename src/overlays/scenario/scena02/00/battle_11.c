@@ -1,6 +1,5 @@
 /* scena02: battle 11. */
 #include "scena02_00.h"
-#include "area/map.h"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 

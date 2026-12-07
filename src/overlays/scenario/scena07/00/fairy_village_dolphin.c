@@ -1,6 +1,5 @@
 /* scena07: fairy village dolphin. */
 #include "scena07_00.h"
-#include "area/map.h"
 
 /* func_801FB6DC */
 MATCH static void Scene_FairyVillageDolphinRun(void) {

@@ -389,3 +389,9 @@ def test_a_rename_keeps_its_address_comment_and_row(
     assert check_names.main(["--diff", "HEAD~1"]) == (1 if message else 0)
     if message:
         assert message in capsys.readouterr().err
+
+
+def test_the_push_gate_runs_the_whole_tree_ratchet() -> None:
+    gate = (Path(__file__).parents[1] / "gate.txt").read_text().splitlines()
+    row = next(line for line in gate if line.startswith("names|"))
+    assert row.endswith("&& python3 tools/check_names.py")

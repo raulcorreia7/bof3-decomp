@@ -6,7 +6,7 @@ static void Fairy_JoinVillage(void);
 static void Fairy_AddRooms(void);
 static void Fairy_UpdateFoodStock(s32 battle_count);
 static void Fairy_RaiseType4SubtypeLevel(void);
-static void Fairy_RunVillageUpkeep(u32 row_index);
+static void Fairy_RunVillageUpkeep(u32 row);
 static void Fairy_ResolveExploreTrips(void);
 static void Fairy_QueueCopyJobs(void);
 static s32  Fairy_ProgressType11Rooms(void);

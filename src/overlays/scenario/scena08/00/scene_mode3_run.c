@@ -1,9 +1,4 @@
 #include "scena08_00.h"
-#include "area/map.h"
-#include "audio/audio.h"
-#include "menu/gameui.h"
-#include "menu/message_ids.h"
-#include "psx/mem.h"
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801FB270 */

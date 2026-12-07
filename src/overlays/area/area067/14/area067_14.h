@@ -1,6 +1,8 @@
 #ifndef OVERLAY_WORLD01_AREA067_14_H
 #define OVERLAY_WORLD01_AREA067_14_H
 
+#include "area/map.h"
+
 /* The world01/area067/14 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
@@ -37,5 +39,27 @@ ASSERT_SIZE(AreaRippleQuad, 0x0A);
 
 /* func_801F3A9C */
 s16* Area_FindFreeEffectRow(void);
+
+void Area_Actor0StepLeft(void);
+void Area_Actor0StepRight(void);
+void Area_Actor1StepLeft(void);
+void Area_Actor1StepRight(void);
+void Area_AnswerPickMessageScript(void);
+void Area_AnswerPickMessageScript_801F3E7C(void);
+void Area_ClaimPartySlot0Type1(void);
+void Area_ClaimPartySlot0Type3(void);
+void Area_ClaimPartySlot0Type4(void);
+void Area_ClaimPartySlot1Type1(void);
+void Area_ClaimPartySlot1Type3(void);
+void Area_ClaimPartySlot2Type1(void);
+void Area_ClaimPartySlot2Type3(void);
+void Area_SpawnType2DAtFocus(void);
+void Area_StopSequence(void);
+void UI_MessageAnswerSet(void);
+void func_801F3EC4(void);
+void func_801F400C(void);
+void func_801F4098(void);
+void func_801F451C(void);
+void func_801F45BC(void);
 
 #endif

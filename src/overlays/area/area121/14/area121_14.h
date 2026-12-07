@@ -1,6 +1,8 @@
 #ifndef OVERLAY_WORLD03_AREA121_14_H
 #define OVERLAY_WORLD03_AREA121_14_H
 
+#include "area/map.h"
+
 /* The world03/area121/14 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
@@ -45,5 +47,10 @@ void Area_Update(void);
 void Area_DrawRisingGroundQuad(void* actor);
 
 extern u8 D_801F68B8[];
+
+void Area_SteelBeachSpawnEffectBA(void);
+void Area_SteelBeachUpdateCamera(void);
+void UI_MessageClearOnCancel(void);
+void func_801F2D30(void);
 
 #endif

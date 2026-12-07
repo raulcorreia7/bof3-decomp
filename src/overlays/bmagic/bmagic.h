@@ -466,13 +466,13 @@ void func_801EED38();
 void func_801EF174();
 void func_801EF250();
 void func_801F07A8(void);
-void Effect_SetActorMatrixRolled();
+void Effect_SetActorMatrixRolled(void);
 void func_801EF724();
 void func_801EF72C();
 void func_801EF87C();
-void Effect_SetActorMatrixQuarterRoll();
-void BMagic_DrawDarkRing();
-u32  BMagic_AllocEffect();
+void Effect_SetActorMatrixQuarterRoll(void);
+void BMagic_DrawDarkRing(void);
+u32  BMagic_AllocEffect(void);
 void func_801F0454();
 
 #endif

@@ -1,6 +1,5 @@
 /* magic226: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic226_03.h"
-#include "sys/scene.h"
 
 #include "overlays/bmagic/shared/Effect_RunSlots.inc.c"
 

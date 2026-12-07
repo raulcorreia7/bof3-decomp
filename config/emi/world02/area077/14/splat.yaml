@@ -9,5 +9,5 @@ segments:
     subsegments:
       - [0x0, .rodata, area077_14]
       - [0x4, c, area077_14]
-      - [0x3650, bin, area077_14_payload]
+      - [0x3650, .data, area077_14]
   - [0x3F78]

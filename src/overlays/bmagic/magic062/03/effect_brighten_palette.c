@@ -1,9 +1,8 @@
 /* magic062: code that recurs in other battle magic overlays. */
 #include "magic062_03.h"
 
-static void     BMagic_CelerityAddStat(s32 stat_index);
+static void     BMagic_CelerityAddStat(s32 stat);
 static Callback s_BMagicCelerityAuraStepHandlers[];
-#include "menu/clock.h"
 
 /* func_801EEF68 */
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
@@ -82,7 +81,7 @@ MATCH static void BMagic_CelerityAddStat(s32 stat) {
 /* func_801EF4C4 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
-static void BMagic_CelerityAuraDrawSpokes();
+static void BMagic_CelerityAuraDrawSpokes(void);
 static void BMagic_CelerityAuraDrawRing(void);
 
 /* func_801EF508 */

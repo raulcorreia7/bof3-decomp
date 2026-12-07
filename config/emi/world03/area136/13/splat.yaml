@@ -18,5 +18,5 @@ segments:
     align: 1
     subalign: 1
     subsegments:
-      - [0x824, bin, area136_13_payload]
+      - [0x824, .data, payload]
   - [0x1802]

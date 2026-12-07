@@ -7,7 +7,7 @@ static void Scene_RestorePalette(void);
 static void func_801F6F30(void);
 static void func_801F6EB0(void);
 static void func_801F6E30(void);
-static void GFX_PaletteCopyCapped(u32);
+static void GFX_PaletteCopyCapped(u32 intensity);
 
 #define SCN_MODE_HANDLER_FIRST  5
 #define SCN_STATE_HANDLER_FIRST 8

@@ -1,6 +1,5 @@
 /* scena11: ingredient hunt. */
 #include "scena11_00.h"
-#include "area/map.h"
 
 static void func_801F82D8(s32 slot);
 

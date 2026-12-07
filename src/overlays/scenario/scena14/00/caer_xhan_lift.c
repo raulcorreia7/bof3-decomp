@@ -1,6 +1,5 @@
 /* scena14: caer xhan lift. */
 #include "scena14_00.h"
-#include "area/map.h"
 
 static void func_801F924C(void);
 

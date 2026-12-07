@@ -3,7 +3,7 @@
 /* Clear the area request slot and, when the selection byte is clear, reset the game-overlay state bytes. Each overlay's image header names its reset selection in AREA_RESET_SELECTION. */
 /* func_801F2C48 (area001), func_801F2C48 (area023), func_801F3034 (area040), func_801F3634 (area166), func_801F3B08
    (area041), func_801F3B8C (area143), func_801F3FB0 (area117), func_801F4320 (area108), func_801F4808 (area168) */
-MATCH static void UI_MessageClearRequest(void) {
+MATCH void UI_MessageClearRequest(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         g_SceneEventState.mode      = SCENE_EVENT_INN;

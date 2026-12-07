@@ -1,6 +1,5 @@
 /* The UI mode set, wait and local dispatch. */
 #include "engine/slus/slus.h"
-#include "common/copy.h"
 
 /* Stores one frontend-local mode and installs the matching callback. */
 MATCH void UI_ModeSet(u16 local_mode) {

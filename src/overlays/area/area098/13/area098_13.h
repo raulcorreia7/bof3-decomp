@@ -71,7 +71,7 @@ extern u16 D_801F651C;
 /* func_801F4D44 */
 void      Area_DeisClearMotes(void);
 /* func_801F5050 */
-void      Area_DeisDrawWall(u8 level);
+void      Area_DeisDrawWall(u8 shade);
 extern u8 D_8014554C[];
 
 void        GFX_DrawColorFan(s32* pos, s16 origin, s32 flags);

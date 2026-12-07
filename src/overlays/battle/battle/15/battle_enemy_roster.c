@@ -3,7 +3,7 @@
 
 static PartyMember* Battle_FindActorEntry(u8 entry_id);
 
-static void Battle_AddEnemy(s32 entry_index, s32 enemy_index, s32 entry_value);
+static void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy_id);
 
 MATCH void Battle_LoadEncounterEnemies(void) {
     u8* entries;

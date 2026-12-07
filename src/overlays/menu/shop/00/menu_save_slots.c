@@ -1,6 +1,5 @@
 /* The save slots: the slot list, the slot image and the slot format. */
 #include "shop_00.h"
-#include "area/map.h"
 
 MATCH static s32 func_801D66F8(u8* cursor_byte, s32 palette_index) {
     u8* counter;

@@ -4,7 +4,7 @@
 #include "overlays/area/shared/Area_PlantPulseDraw.inc.c"
 
 /* func_801F3524 */
-MATCH static void Area_ClearCellEventFlag(void) {
+MATCH void Area_ClearCellEventFlag(void) {
     if (g_GameCellType != 1) {
         SYS_ClearFlag(g_SceneEventFlags, 116);
     }

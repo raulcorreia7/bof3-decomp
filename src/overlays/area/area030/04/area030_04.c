@@ -1314,7 +1314,6 @@ MATCH void Fishing_PromptSlideIn(void) {
     Fishing_DrawWindowFrame(MENU_HEADER_X, SELF(FishingState)->origin_y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
 }
 
-/* TODO */
 /* func_801D36F8 */
 MATCH void Fishing_PromptSpawnIcon(void) {
     FishingState* record;

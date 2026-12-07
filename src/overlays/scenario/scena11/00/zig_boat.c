@@ -1,6 +1,5 @@
 /* scena11: zig boat. */
 #include "scena11_00.h"
-#include "area/map.h"
 
 /* func_801F778C */
 MATCH void Scene_ZigBoatPart1Run(void) {

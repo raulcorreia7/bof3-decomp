@@ -210,7 +210,7 @@ MATCH static void Scene_Scenario15OrbDrawShard(const SpinEffect* spin) {
 /* Shared code, placed here for link order. */
 #include "shared/Area_InitSpin.inc.c"
 
-static void Scene_Scenario15RingDrawRing(s32* pos, s32 vx, s32 vy);
+static void Scene_Scenario15RingDrawRing(s32* point, s32 orange_radius, s32 black_radius);
 
 /* func_801D2088 */
 MATCH void Scene_Scenario15OrbDrawShards(void) {
