@@ -125,8 +125,8 @@ MATCH static void Area_MyriaStationDoorWait(void) {
     Actor* work;
 
     if (g_AreaSceneMode == 2) {
-        SP_REF(s16, 0x38u) = 0;
-        SP_REF(s16, 0x3Au) = 0;
+        g_ScratchPad.emit_extent = 0;
+        g_ScratchPad.emit_mode   = 0;
         Area_MyriaStationDoorDrawPart(0);
         Area_MyriaStationDoorDrawPart(1);
         Area_MyriaStationDoorDrawPart(2);
@@ -376,8 +376,8 @@ MATCH static void Area_MyriaStationPanelDraw(s32 half, s32 value) {
     long      flag;
 
     factor                 = g_AreaMyriaStationPanelShifts[half];
-    g_ScratchPad.unk_34[0] = (((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) - 0x40) + half * 0xC0 - SELF(Actor)->screen_y * factor;
-    g_ScratchPad.unk_34[1] = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) - 0x40;
+    g_ScratchPad.screen[0] = (((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) - 0x40) + half * 0xC0 - SELF(Actor)->screen_y * factor;
+    g_ScratchPad.screen[1] = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) - 0x40;
 
     i = 0;
     do {
@@ -388,8 +388,8 @@ MATCH static void Area_MyriaStationPanelDraw(s32 half, s32 value) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         for (j = 0; j < 4; j++) {
-            g_ScratchPadVectors[j].vx = g_ScratchPad.unk_34[0] + D_801F5310[i][j].x;
-            g_ScratchPadVectors[j].vy = g_ScratchPad.unk_34[1] + D_801F5310[i][j].y;
+            g_ScratchPadVectors[j].vx = g_ScratchPad.screen[0] + D_801F5310[i][j].x;
+            g_ScratchPadVectors[j].vy = g_ScratchPad.screen[1] + D_801F5310[i][j].y;
             g_ScratchPadVectors[j].vz = D_801F5310[i][j].z;
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,

@@ -50,15 +50,15 @@ MATCH static void BMagic_ChlorineStart(void) {
     g_BattleEffects[index & BYTE_MASK].target.party = work;
     SELF(PartyMember)->param.timer += 1;
     i    = 1;
-    src  = MEM_PTR(u16, AREA_PALETTE_ARENA + 0x3402u);
-    dest = MEM_PTR(u16, AREA_PALETTE_WORK + 0x3402u);
+    src  = &g_AreaPaletteArena[26][1];
+    dest = &g_AreaPaletteCopy[26][1];
     for (; i < 16; i++) {
         dest[0x20] = src[0x20] | PSX_COLOR_STP_BIT;
         src++;
         dest++;
     }
-    *MEM_PTR(u16, AREA_PALETTE_WORK + 0x3440u) = 0;
-    g_GfxPalettePending                        = 1;
+    *&g_AreaPaletteCopy[26][32] = 0;
+    g_GfxPalettePending         = 1;
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
 }
 

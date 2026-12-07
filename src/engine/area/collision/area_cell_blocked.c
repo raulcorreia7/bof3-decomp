@@ -32,7 +32,7 @@ MATCH s32 Area_IsStepTooHighAt(s32 x, s32 y) {
     s32 step_height;
 
     step_height = Area_HeightGet(x, y, SELF(Actor)->direction & 0x7);
-    if (SP_REF(u8, 0x0u) != 0 && (step_height << 16) > 0x400000) {
+    if (g_ScratchPad.cells.bytes[0] != 0 && (step_height << 16) > 0x400000) {
         return 1;
     }
     return 0;

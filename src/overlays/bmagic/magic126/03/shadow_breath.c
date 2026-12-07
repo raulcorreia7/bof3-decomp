@@ -65,7 +65,7 @@ MATCH static void BMagic_ShadowBreathInit(void) {
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x02));
     for (i = 0; i < AREA_PALETTE_COLORS; i++) {
-        MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW))[i] = MEM_PTR(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW))[i] | PSX_COLOR_STP_BIT;
+        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][i] | PSX_COLOR_STP_BIT;
     }
     g_GfxPalettePending = 1;
 }

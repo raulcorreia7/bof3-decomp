@@ -194,21 +194,21 @@ MATCH static s32 func_801C4040(s32 pos_x, s32 pos_y, s16 probe_range) {
     if ((pos_x & HALF_MASK) != 0) {
         if ((s16)Area_HeightReadStep(pos_x, pos_y, FACING_RIGHT) >= 0x41) {
             /* Retail reloads the scratch flag per test; clean C may hoist. */
-            if (SP_REF(u8, 0x0u) != 0) {
+            if (g_ScratchPad.cells.bytes[0] != 0) {
                 return 1;
             }
         }
     }
     if ((pos_y & HALF_MASK) != 0) {
         if ((s16)Area_HeightReadStep(pos_x, pos_y, FACING_DOWN) >= 0x41) {
-            if (SP_REF(u8, 0x0u) != 0) {
+            if (g_ScratchPad.cells.bytes[0] != 0) {
                 return 1;
             }
         }
     }
     if (((pos_x & HALF_MASK) != 0) && ((pos_y & HALF_MASK) != 0)) {
         if ((s16)Area_HeightReadStep(pos_x, pos_y, 4) >= 0x41) {
-            if (SP_REF(u8, 0x0u) != 0) {
+            if (g_ScratchPad.cells.bytes[0] != 0) {
                 return 1;
             }
         }

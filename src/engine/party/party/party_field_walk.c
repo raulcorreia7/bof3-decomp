@@ -113,10 +113,10 @@ MATCH s32 Party_GetWalkType(void) {
 }
 
 #define STEP_TILE_X(n) ((((s16)SELF(Actor)->pos.x.part.integer + (n)) << 0x10) >> 1)
-#define PAD_FLAG       SP_REF(u8, 0x0)
-#define PAD_A          SP_REF(u8, 0x8)
-#define PAD_B          SP_REF(u8, 0x9)
-#define PAD_C          SP_REF(u8, 0xA)
+#define PAD_FLAG       g_ScratchPad.cells.bytes[0]
+#define PAD_A          g_ScratchPad.cells.bytes[8]
+#define PAD_B          g_ScratchPad.cells.bytes[9]
+#define PAD_C          g_ScratchPad.cells.bytes[10]
 #define WDIR           SELF(Actor)->direction
 
 /* func_801B95E0 */
@@ -830,16 +830,16 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
 MATCH static bool func_801BB1B8(void) {
     u8 mode;
 
-    mode = SP_REF(u8, 0x8);
+    mode = g_ScratchPad.cells.bytes[8];
     if (mode == 0x10 || mode == 0x20) {
-        if ((SP_REF(u8, 0x9) == 0x10 || SP_REF(u8, 0x9) == 0x20) && (SP_REF(u8, 0xA) == 0x10 || SP_REF(u8, 0xA) == 0x20)) {
+        if ((g_ScratchPad.cells.bytes[9] == 0x10 || g_ScratchPad.cells.bytes[9] == 0x20) && (g_ScratchPad.cells.bytes[10] == 0x10 || g_ScratchPad.cells.bytes[10] == 0x20)) {
             return 1;
         }
-        if (SP_REF(u8, 0x9) == 0x10 || SP_REF(u8, 0x9) == 0x20) {
+        if (g_ScratchPad.cells.bytes[9] == 0x10 || g_ScratchPad.cells.bytes[9] == 0x20) {
             Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
             return 0;
         }
-        if (SP_REF(u8, 0xA) == 0x10 || SP_REF(u8, 0xA) == 0x20) {
+        if (g_ScratchPad.cells.bytes[10] == 0x10 || g_ScratchPad.cells.bytes[10] == 0x20) {
             Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
             return 0;
         }
@@ -872,7 +872,7 @@ MATCH s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
     COORD_INT(to_y) = 0;
     to_y.fixed |= TO_COORD((u32)y1);
     mask  = -COORD_ONE;
-    actor = (Actor*)SPAD(0u)->self;
+    actor = (Actor*)g_ScratchPad.self;
     to_x.fixed &= mask;
     to_y.fixed &= mask;
 
@@ -991,7 +991,7 @@ MATCH static s32 Party_IsStepTooHighRead(s32 x, s32 y) {
     s32 step_height;
 
     step_height = Area_HeightReadStep(x, y, SELF(Actor)->direction);
-    if (SP_REF(u8, 0x0u) != 0 && (step_height << 0x10) > 0x400000) {
+    if (g_ScratchPad.cells.bytes[0] != 0 && (step_height << 0x10) > 0x400000) {
         return 1;
     }
     return 0;

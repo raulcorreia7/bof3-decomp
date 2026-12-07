@@ -112,10 +112,10 @@ MATCH static void Battle_RunDefeatFade(void) {
             u32 gray;
             u16 value;
 
-            color                                                               = MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW))[i];
-            gray                                                                = (PSX_COLOR_R(color) + PSX_COLOR_G(color) + PSX_COLOR_B(color)) / 3U;
-            value                                                               = gray | ((color & PSX_COLOR_STP_BIT) | (gray << 10) | (gray << 5));
-            MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW))[i] = value;
+            color                                           = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i];
+            gray                                            = (PSX_COLOR_R(color) + PSX_COLOR_G(color) + PSX_COLOR_B(color)) / 3U;
+            value                                           = gray | ((color & PSX_COLOR_STP_BIT) | (gray << 10) | (gray << 5));
+            g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] = value;
         }
         for (i = 0; i < AREA_PALETTE_COLORS; i++) {
             u16 color;

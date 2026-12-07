@@ -110,35 +110,35 @@ ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
     Effect_Reset()
 
 /* The sway step of the effect work record WORK points to: phase_0C advances and its low six bits set the wave (also stored in the scratchpad halfword at 0x1F800006), which moves unk_20 around unk_08 by 0x18 * sin. */
-#define BMAGIC_SWAY_EFFECT_WORK(WORK, CLEAR)                                              \
-    phase            = (WORK)->phase_0C + 1;                                              \
-    (WORK)->phase_0C = phase;                                                             \
-    phase            = phase & BMAGIC_PHASE_MASK;                                         \
-    SP_REF(s16, 6)   = BMAGIC_PHASE_ANGLE(phase);                                         \
-    (WORK)->unk_20   = (WORK)->unk_08 + FIXED_MUL(rsin(BMAGIC_PHASE_ANGLE(phase)), 0x18); \
-    (WORK)->unk_22   = (WORK)->unk_22 + (WORK)->unk_0A;                                   \
-    if ((g_FrameCount & 3) == 0) {                                                        \
-        (WORK)->unk_06 = (WORK)->unk_06 - 1;                                              \
-    }                                                                                     \
-    timer            = (WORK)->timer_05 - 1;                                              \
-    (WORK)->timer_05 = timer;                                                             \
-    if (timer == 0) {                                                                     \
-        g_BattleEffectBattler->param.timer -= 1;                                          \
-        CLEAR();                                                                          \
+#define BMAGIC_SWAY_EFFECT_WORK(WORK, CLEAR)                                                          \
+    phase                        = (WORK)->phase_0C + 1;                                              \
+    (WORK)->phase_0C             = phase;                                                             \
+    phase                        = phase & BMAGIC_PHASE_MASK;                                         \
+    g_ScratchPad.cells.halves[3] = BMAGIC_PHASE_ANGLE(phase);                                         \
+    (WORK)->unk_20               = (WORK)->unk_08 + FIXED_MUL(rsin(BMAGIC_PHASE_ANGLE(phase)), 0x18); \
+    (WORK)->unk_22               = (WORK)->unk_22 + (WORK)->unk_0A;                                   \
+    if ((g_FrameCount & 3) == 0) {                                                                    \
+        (WORK)->unk_06 = (WORK)->unk_06 - 1;                                                          \
+    }                                                                                                 \
+    timer            = (WORK)->timer_05 - 1;                                                          \
+    (WORK)->timer_05 = timer;                                                                         \
+    if (timer == 0) {                                                                                 \
+        g_BattleEffectBattler->param.timer -= 1;                                                      \
+        CLEAR();                                                                                      \
     }
 
 /* The sway-advance step of the effect work record WORK points to: phase_0C advances and its low six bits set the wave (also stored in the scratchpad halfword at 0x1F800006), which moves unk_20 around unk_08 by 0x18 * sin. */
-#define BMAGIC_SWAY_ADVANCE_WORK(WORK)                                                             \
-    phase            = (WORK)->phase_0C + 1;                                                       \
-    (WORK)->phase_0C = phase;                                                                      \
-    wave             = phase & BMAGIC_PHASE_MASK;                                                  \
-    SP_REF(s16, 6)   = (s16)BMAGIC_PHASE_ANGLE(wave);                                              \
-    (WORK)->unk_20   = (WORK)->unk_08 + FIXED_MUL((s32)rsin((s16)BMAGIC_PHASE_ANGLE(wave)), 0x18); \
-    tick             = (WORK)->unk_06 + 1;                                                         \
-    (WORK)->unk_22   = (WORK)->unk_22 + (WORK)->unk_0A;                                            \
-    (WORK)->unk_06   = tick;                                                                       \
-    if ((tick & BYTE_MASK) == (WORK)->unk_07) {                                                    \
-        (WORK)->header.step += 1;                                                                  \
+#define BMAGIC_SWAY_ADVANCE_WORK(WORK)                                                                         \
+    phase                        = (WORK)->phase_0C + 1;                                                       \
+    (WORK)->phase_0C             = phase;                                                                      \
+    wave                         = phase & BMAGIC_PHASE_MASK;                                                  \
+    g_ScratchPad.cells.halves[3] = (s16)BMAGIC_PHASE_ANGLE(wave);                                              \
+    (WORK)->unk_20               = (WORK)->unk_08 + FIXED_MUL((s32)rsin((s16)BMAGIC_PHASE_ANGLE(wave)), 0x18); \
+    tick                         = (WORK)->unk_06 + 1;                                                         \
+    (WORK)->unk_22               = (WORK)->unk_22 + (WORK)->unk_0A;                                            \
+    (WORK)->unk_06               = tick;                                                                       \
+    if ((tick & BYTE_MASK) == (WORK)->unk_07) {                                                                \
+        (WORK)->header.step += 1;                                                                              \
     }
 
 /* One remembered position of an effect's trail. */

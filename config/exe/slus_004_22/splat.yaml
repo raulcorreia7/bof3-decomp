@@ -427,7 +427,6 @@ segments:
       - {start: 0xE26E0, type: bin, name: pad_e26e0, linker_section_order: .text}
       - [0xE26E8, asm, SquareRoot0]
       - [0xE2764, c, SquareRoot0_ReturnZero]
-      - [0xE27FC, asm, func_801787FC]
       - [0xE2804, asm, VectorNormalS]
       - [0xE2844, asm, VectorNormalSS]
       - [0xE2874, asm, func_80178874]

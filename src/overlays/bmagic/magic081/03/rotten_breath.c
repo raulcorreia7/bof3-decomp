@@ -42,7 +42,7 @@ MATCH static void BMagic_RottenBreathStart(void) {
     COORD_INT(work->pos.z) = pose;
 
     for (index = 0; index < 16; index++) {
-        MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW))[index] = MEM_PTR(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW))[index] | PSX_COLOR_STP_BIT;
+        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][index] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][index] | PSX_COLOR_STP_BIT;
     }
 
     effect                                          = D_801EC2E0;

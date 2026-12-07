@@ -2,8 +2,8 @@
  * SquareRoot0 branches here (beq at 0x801786FC) to return 0. It is no function of its
  * own, and GCC 2.7.2 writes `move $v0, $zero` for a zero return, not this
  * `addiu`. The words are the original image's (0x14 bytes, with the 3 pad nops).
- * The unit goes on with InvSquareRoot (libgte msc02.o), also in the original image: the
- * segment row spans both, 0x98 bytes in all.
+ * The unit goes on with InvSquareRoot (libgte msc02.o), also in the original image, with
+ * its return -1 tail (the branch target of both exits): 0xA0 bytes in all.
  */
 .globl SquareRoot0_ReturnZero
 .type SquareRoot0_ReturnZero, @function
@@ -22,9 +22,9 @@ InvSquareRoot:
     /* E2780 80178780 00000000 */  nop
     /* E2784 80178784 00F80248 */  mfc2       $v0, $31
     /* E2788 80178788 20000124 */  addiu      $at, $zero, 0x20
-    /* E278C 8017878C 1B004110 */  .word      0x1041001B /* beq        $v0, $at, 0x801787FC: out of range for gas */
+    /* E278C 8017878C 1B004110 */  beq        $v0, $at, .L801787FC
     /* E2790 80178790 00000000 */   nop
-    /* E2794 80178794 19004010 */  .word      0x10400019 /* beqz       $v0, 0x801787FC: out of range for gas */
+    /* E2794 80178794 19004010 */  beqz       $v0, .L801787FC
     /* E2798 80178798 00000000 */   nop
     /* E279C 8017879C 01004830 */  andi       $t0, $v0, 0x1
     /* E27A0 801787A0 FEFF0A24 */  addiu      $t2, $zero, -0x2
@@ -52,3 +52,6 @@ InvSquareRoot:
     /* E27F0 801787F0 01000224 */  addiu      $v0, $zero, 0x1
     /* E27F4 801787F4 0800E003 */  jr         $ra
     /* E27F8 801787F8 00000000 */   nop
+  .L801787FC:
+    /* E27FC 801787FC 0800E003 */  jr         $ra
+    /* E2800 80178800 FFFF0224 */   addiu     $v0, $zero, -0x1

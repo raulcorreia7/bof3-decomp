@@ -128,7 +128,7 @@ MATCH void func_801C4C48(void) {
     x    = work->pos.x.fixed + (work->vel.x * step);
     y    = work->pos.y.fixed + (work->vel.y * step);
     Area_HeightReadStep(x, y, work->direction);
-    if ((SP_REF(u8, 0x0u) == 0) && ((Area_HeightRead(x, y) - COORD_INT(SELF(Actor)->pos.z)) >= 0x80)) {
+    if ((g_ScratchPad.cells.bytes[0] == 0) && ((Area_HeightRead(x, y) - COORD_INT(SELF(Actor)->pos.z)) >= 0x80)) {
         g_Game.current->u.field.counter.unsigned_value = (u8)(g_Game.current->u.field.counter.unsigned_value - 1);
         Area_RunWalk();
     }

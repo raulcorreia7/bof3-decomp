@@ -891,7 +891,7 @@ MATCH static void func_801F8AB8(void) {
     s8           shade;
     s32          point[3];
 
-    screen = (DVECTOR*)g_ScratchPad.unk_34;
+    screen = (DVECTOR*)g_ScratchPad.screen;
     work   = SELF(SceneEffect);
     COORD_INT(work->pos.z) += 0x20;
     point[0] = work->pos.x;
@@ -1226,8 +1226,8 @@ MATCH static void func_801F9868(void) {
                     u16* pal2;
 
                     i    = 0;
-                    pal1 = MEM_PTR(u16, AREA_PALETTE_ARENA_33E00);
-                    pal2 = MEM_PTR(u16, AREA_PALETTE_WORK + 0x600u);
+                    pal1 = g_AreaPaletteArena[3];
+                    pal2 = g_AreaPaletteCopy[3];
                     for (; i < 16; i++) {
                         pal1[i + 0x40] = pal1[i + 0x50];
                         pal2[i + 0x40] = pal2[i + 0x50];

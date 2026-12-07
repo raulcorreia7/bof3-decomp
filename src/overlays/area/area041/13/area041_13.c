@@ -221,7 +221,7 @@ MATCH void Area_ToppleCrash(void) {
     }
 
     quad = g_ScratchPadVectors;
-    sxy  = (u16*)g_ScratchPad.unk_34;
+    sxy  = (u16*)g_ScratchPad.screen;
     for (i = 0; i < 0xE; i += 2) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
@@ -230,9 +230,9 @@ MATCH void Area_ToppleCrash(void) {
                   SELF(Actor)->pos.y.fixed + D_801F4344[i + 1] * 0x80 + (s8)D_801F4354[i + 1] * SELF(Actor)->timer * 8, COORD_INT(SELF(Actor)->pos.z));
         RotTransPers(quad, (long*)sxy, &p, &flag);
         prim->x0 = prim->x2 = sxy[0] - SELF(Actor)->timer;
-        prim->y0 = prim->y1 = SPAD(0)->unk_34[1] - SELF(Actor)->timer;
+        prim->y0 = prim->y1 = SPAD(0)->screen[1] - SELF(Actor)->timer;
         prim->x1 = prim->x3 = sxy[0] + SELF(Actor)->timer;
-        prim->y2 = prim->y3 = SPAD(0)->unk_34[1] + SELF(Actor)->timer;
+        prim->y2 = prim->y3 = SPAD(0)->screen[1] + SELF(Actor)->timer;
         Area_ApplyTileToQuad(((0xD - SELF(Actor)->timer) << 19) + ((0xBA00u << 16) | 0x9124u), prim, 1);
         Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9, (SELF(Actor)->pos.y.fixed + AREA_CELL_ORIGIN) << 9, 6, sizeof(POLY_FT4));
     }
