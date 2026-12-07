@@ -19,5 +19,4 @@ segments:
       - [0x1E10, bin, evil_eye_data_3]
       - [0x1E14, bin, g_BMagicEffectModeHandlers]
       - [0x1E1C, .data, evil_eye]
-      - [0x1E38, bin, BMagic_Trail]
   - [0x1F38]

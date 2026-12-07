@@ -21,7 +21,5 @@ segments:
       - [0x60, c, battle_victory]
       - [0xD28, c, battle_levelup]
       - [0x2098, .data, battle_victory]
-      - [0x20D0, bin, g_BattleZennyUnitText]
-      - [0x20D4, bin, g_BattleItemIconTextures]
   - [0x20E0, bin, D_801F0CE0]
   - [0x20E1]

@@ -238,3 +238,5 @@ MATCH static void BMagic_DrawShrinkingRing(void) {
 }
 
 static const StepHandlers4 D_801EEC10 = {{BMagic_EnlightenRaysPlace, Effect_CountUpTimersAndStep, Effect_CountUpAndStepAt32, Effect_CountDownTimer}};
+
+Callback g_BMagicEffectModeHandlers[2] = {BMagic_EnlightenRaysUpdate, BMagic_EnlightenRingUpdate};

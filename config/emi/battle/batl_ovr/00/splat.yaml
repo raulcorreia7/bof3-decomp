@@ -18,5 +18,4 @@ segments:
     subsegments:
       - [0xC, c, battle_game_over]
       - [0x9F8, .data, battle_game_over]
-      - [0xA0C, bin, g_BattleGameOverPartyPositions]
   - [0xA54]
