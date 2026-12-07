@@ -3,6 +3,11 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
+static void BMagic_WarShoutStart(void);
+static void BMagic_WarShoutRally(void);
+
+MagicModule g_BMagicModule = {0x152, {{BMagic_WarShoutStart, BMagic_WarShoutRally, Effect_StartOnZeroTick}}};
+
 /* func_801EEC70 */
 MATCH static void BMagic_WarShoutStart(void) {
     u16          i;

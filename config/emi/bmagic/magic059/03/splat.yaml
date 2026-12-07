@@ -15,8 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, tornado]
-      - [0x1A5C, bin, tornado_data]
-      - [0x1A6C, bin, g_BMagicEffectModeHandlers]
       - [0x1A84, .data, tornado]
-      - [0x1A94, bin, D_801F0694]
   - [0x25D4]
