@@ -113,7 +113,7 @@ def named_elsewhere(
     row: dict[str, str],
     words: dict[str, set[str]],
     toml: dict[str, str],
-    defines: dict[str, set[str]] | None = None,
+    defines: dict[str, set[str]] | None = None,  # file -> names its units define
     closure: set[str] = frozenset(),
 ) -> str | None:
     """Return a file that uses the function besides its own file and prototype headers.
@@ -166,11 +166,23 @@ class Run:
         self.units = sorted(
             n for n in self.orig if n.endswith(".c") and not n.endswith(".inc.c")
         )
+        self.defined_by_header: dict[str, set[str]] | None = None
         self.tree = decls.Tree(
             {n: cl.drop_dead(ctext.read(root, n)) for n in ctext.tracked_c(root)}
         )
         self.closures: dict[str, set[str]] = {}
         self.changed: set[str] = set()
+
+    def header_defines(self) -> dict[str, set[str]]:
+        """Map each header to the names the units that include it define."""
+        if self.defined_by_header is None:
+            found: dict[str, set[str]] = defaultdict(set)
+            for u in self.units:
+                names = set().union(*(self.defines.get(f, set()) for f in self.closure(u)))
+                for f in self.closure(u):
+                    found[f] |= names
+            self.defined_by_header = found
+        return self.defined_by_header
 
     def closure(self, unit: str) -> set[str]:
         if unit not in self.closures:
@@ -282,7 +294,7 @@ def main() -> int:
             "image": r["image"],
             "row": r,
         }
-        why = named_elsewhere(r, run.words, run.toml, run.defines, run.closure(r["file"]))
+        why = named_elsewhere(r, run.words, run.toml, run.header_defines(), run.closure(r["file"]))
         if why:
             t["status"] = f"kept: named in {why}"
             log.append(t)
