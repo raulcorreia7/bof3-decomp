@@ -132,9 +132,9 @@ MATCH static void BMagic_SteroidsRingDrawDisc(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count * 5;
-    g_ScratchPad.cells.halves[4] = D_801F0CFC[SELF(PartyMember)->pick.variant][0] * SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[5] = D_801F0CFC[SELF(PartyMember)->pick.variant][1] * SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[6] = D_801F0CFC[SELF(PartyMember)->pick.variant][2] * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[4] = g_BMagicSteroidsRingColors[SELF(PartyMember)->pick.variant][0] * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[5] = g_BMagicSteroidsRingColors[SELF(PartyMember)->pick.variant][1] * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[6] = g_BMagicSteroidsRingColors[SELF(PartyMember)->pick.variant][2] * SELF(PartyMember)->arg.count;
     shade                        = &g_ScratchPad.cells.halves[3];
     g_ScratchPadVectors[2].vx    = (u32)rsin(0) >> 5;
     g_ScratchPadVectors[2].vy    = (u32)rcos(0) >> 5;
@@ -172,9 +172,9 @@ MATCH static void BMagic_SteroidsRingDrawBand(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
-    g_ScratchPad.cells.halves[4] = D_801F0D08[SELF(PartyMember)->pick.variant][0] * SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[5] = D_801F0D08[SELF(PartyMember)->pick.variant][1] * SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[6] = D_801F0D08[SELF(PartyMember)->pick.variant][2] * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[4] = g_BMagicSteroidsGlowColors[SELF(PartyMember)->pick.variant][0] * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[5] = g_BMagicSteroidsGlowColors[SELF(PartyMember)->pick.variant][1] * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[6] = g_BMagicSteroidsGlowColors[SELF(PartyMember)->pick.variant][2] * SELF(PartyMember)->arg.count;
     g_ScratchPadVectors[1].vx    = (u32)rsin(0) >> 5;
     g_ScratchPadVectors[1].vy    = (u32)rcos(0) >> 5;
     g_ScratchPadVectors[3].vx    = (u32)rsin(0) >> 4;
@@ -208,7 +208,7 @@ MATCH static void BMagic_SteroidsRingDrawBand(void) {
 }
 
 /* func_801EFD30 */
-MATCH static void BMagic_DispatchEffectStepAt5(void) {
+MATCH static void BMagic_SteroidsSpikeUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), step, g_Self);
 }
 
@@ -217,7 +217,8 @@ MATCH static void BMagic_DispatchEffectStepAt5(void) {
 
 #include "overlays/bmagic/shared/Effect_LaunchFromRing.inc.c"
 
-MATCH static void func_801EFEF4(void) {
+/* func_801EFEF4 */
+MATCH static void BMagic_SteroidsSpikeDrop(void) {
     s32          timer;
     s32          vel;
     PartyMember* task;
@@ -244,7 +245,8 @@ MATCH static void func_801EFEF4(void) {
     }
 }
 
-MATCH static void func_801EFFE8(void) {
+/* func_801EFFE8 */
+MATCH static void BMagic_SteroidsSpikeBounce(void) {
     s32          timer;
     s32          vel;
     PartyMember* task;
@@ -268,6 +270,6 @@ MATCH static void func_801EFFE8(void) {
 }
 
 /* D_801F0D14 */
-Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_SteroidsRingUpdate, BMagic_DispatchEffectStepAt5};
+Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_SteroidsRingUpdate, BMagic_SteroidsSpikeUpdate};
 /* D_801F0D1C */
 static Callback s_BMagicSteroidsRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};

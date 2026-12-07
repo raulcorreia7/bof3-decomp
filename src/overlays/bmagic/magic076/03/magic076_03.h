@@ -5,19 +5,26 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern s16                 D_1F800004;
-extern StepHandlers6       D_801EEC04;
-extern const StepHandlers3 D_801EEC1C;
+extern s16 D_1F800004;
+
+typedef struct BMagicReviveStepHandlers {
+    Callback steps[6];
+} BMagicReviveStepHandlers;
+
+ASSERT_SIZE(BMagicReviveStepHandlers, 0x18);
+
+extern BMagicReviveStepHandlers g_BMagicReviveModeHandlers;
+extern Callback                 g_BMagicRevivePillarStepHandlers[];
 /* The number of effects each type spawns. */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect        D_801F04A4[];
-#define BMAGIC_EFFECT_SLOTS D_801F04A4
+extern BattleEffect             g_BMagicReviveEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicReviveEffects
 #define BMAGIC_EFFECT_COUNT 64
 
 /* func_801EF2E8 */
 u8   BMagic_ActionIsNotRaiseDead(void);
 /* func_801EF8A8 */
-void BMagic_DispatchEffectModeAt6(void);
+void BMagic_ReviveSlotUpdate(void);
 
 void BMagic_ReviveStart(void);
 void Effect_BrightenPalette(void);

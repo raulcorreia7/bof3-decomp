@@ -1,6 +1,5 @@
 /* plp016: plchar run step script peco. */
 #include "plp016_00.h"
-#include "engine/game/00/game_00.h"
 
 #include "overlays/plchar/shared/PlChar_RunStepScriptPeco.inc.c"
 

@@ -62,7 +62,8 @@ MATCH static void BMagic_RingBandEnd(void) {
 
 /* Ring band mode that no mode reaches. */
 /* func_801EF1B8 (magic055), func_801EF1B8 (magic091) */
-MATCH static void func_801EF1B8(void) {
+/* func_801EF1B8 */
+MATCH static void BMagic_RingBandFade(void) {
     u8 timer;
 
     SELF(PartyMember)->arg.count -= 1;

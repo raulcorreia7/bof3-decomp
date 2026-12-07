@@ -2,8 +2,8 @@
 /* func_801EEC28 (magic004), func_801EEC28 (magic009) */
 /* func_801EEC28 */
 MATCH static void BMagic_UpdateEffectSteps(void) {
-    StepHandlers5 handlers;
+    BMagicEffectStepHandlers handlers;
 
-    handlers = D_801EEC04;
+    handlers = g_BMagicOverlayModeHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }

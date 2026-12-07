@@ -2,7 +2,7 @@
 #include "scena09_00.h"
 
 /* func_801F8504 */
-MATCH static void Scene_YggdrasilMasterPart1Run(void) {
+MATCH static void Scene_RunPlantArrival(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_AreaWalkFlags & 7) {
@@ -75,7 +75,7 @@ MATCH static void Scene_YggdrasilMasterPart1Run(void) {
 }
 
 /* func_801F8770 */
-MATCH static void Scene_YggdrasilMasterPart2Run(void) {
+MATCH static void Scene_RunYggdrasilMeet(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (!WINDOW_EFFECT_BUSY()) {
@@ -190,7 +190,7 @@ MATCH static void Scene_YggdrasilMasterPart2Run(void) {
 }
 
 /* func_801F8D30 */
-MATCH static void Scene_YggdrasilMasterPart3Run(void) {
+MATCH static void Scene_RunPlantSwitches(void) {
     u8 slot;
     u8 counter;
 
@@ -347,7 +347,7 @@ MATCH static void Scene_YggdrasilMasterPart3Run(void) {
 }
 
 /* func_801F9354 */
-MATCH static void Scene_YggdrasilMasterPart4Run(void) {
+MATCH static void Scene_RunPlantTalk(void) {
     u8* step = &g_ScenarioState.sub_step;
     u8* vars;
 

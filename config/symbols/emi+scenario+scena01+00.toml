@@ -18,59 +18,82 @@ jtbl_801F70B4 = { addr = 0x801F70B4, type = "Callback", source = "The switch tab
 jtbl_801F70DC = { addr = 0x801F70DC, type = "Callback", source = "The switch table of func_801FC6B4: the jump targets of its jr dispatch." }
 jtbl_801F70F4 = { addr = 0x801F70F4, type = "Callback", source = "The switch table of func_801FC898: the jump targets of its jr dispatch." }
 jtbl_801F715C = { addr = 0x801F715C, type = "Callback", source = "The switch table of func_801FCEC0: the jump targets of its jr dispatch." }
+Scene_DrawForestShadow = { addr = 0x801F71C0, type = "func", source = "draws the full-screen darkening quad in Cedar Woods" }
+Scene_DrawSkyShade = { addr = 0x801F729C, type = "func", source = "draws the subtractive top-half sky shading gradient" }
 Scene_UpdateActorMode = { addr = 0x801F73B8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_InitDragonBeam = { addr = 0x801F73FC, type = "func", source = "places the dragon awakening light pillar and clears its sparks" }
+Scene_BrightenDragonBeam = { addr = 0x801F7480, type = "func", source = "ramps the dragon light pillar intensity up while spawning sparks" }
+Scene_HoldDragonBeam = { addr = 0x801F752C, type = "func", source = "holds the dragon light pillar at full intensity while spawning sparks" }
+Scene_FadeDragonBeam = { addr = 0x801F75C8, type = "func", source = "fades the dragon light pillar intensity down while stepping sparks" }
+Scene_ClearDragonBeam = { addr = 0x801F7644, type = "func", source = "frees the dragon light pillar actor once all sparks finish falling" }
+Scene_DrawDragonBeam = { addr = 0x801F7678, type = "func", source = "draws the sixteen-segment additive cylinder of dragon light" }
 Area_DrawSparkCell = { addr = 0x801F7A24, type = "func", source = "Draws one spark as a shaded 1x1 cell at its screen position and adds it to the area cell list at its world position." }
 Area_ClearWorkColumn = { addr = 0x801F7AB8, type = "func", source = "Clears one byte of each row in the actor window." }
 Area_AddSpark = { addr = 0x801F7AE4, type = "func", source = "Adds one falling spark to the first free row of the 128-spark work table: marks it active, sets its fall speed and places it around the work position at a random angle and radius." }
 Area_StepSparks = { addr = 0x801F7C54, type = "func", source = "Steps every live spark: drops it by its fall speed, draws it and frees it below the work floor; one body shared by scena01 and area082." }
+Scene_UpdateGlausSunset = { addr = 0x801F7D04, type = "func", source = "updates the Mt. Glaus sky color transition toward crimson sunset" }
+Scene_DrawSunsetSky = { addr = 0x801F7DCC, type = "func", source = "draws the full-screen Mt. Glaus sky backdrop gradient" }
+Scene_DrawSunsetGlow = { addr = 0x801F7EDC, type = "func", source = "draws the additive crimson screen wash during the Mt. Glaus sunset" }
 Scene_RunFrame = { addr = 0x801F7FC4, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_EnterCedarWoods = { addr = 0x801F8000, type = "func", source = "requests the area change to Cedar Woods before Nue and resets scene script state in scena01" }
+Scene_EnterCedarRegion = { addr = 0x801F8050, type = "func", source = "configures area entry cutscenes across Cedar Woods, Mt. Glaus, Nue Cave, and McNeil" }
 Scene_ModeRun = { addr = 0x801F8AA0, type = "func", source = "dispatches the state_04 table" }
 Scene_ModeIdle = { addr = 0x801F8ADC, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
+Scene_RunWoodsArrival = { addr = 0x801F8AE4, type = "func", source = "runs the Cedar Woods intro where Rei finds Ryu and carries him home" }
+Scene_RunWakingCabin = { addr = 0x801F8C0C, type = "func", source = "runs Ryu waking up in Cedar Woods House and the dragon light pillar flash" }
+Scene_RunYraallAmbush = { addr = 0x801F8F34, type = "func", source = "runs the Yraall Road tutorial zoom and Rei's robbery cutscene" }
 Scene_ModeIdle_801F986C = { addr = 0x801F986C, type = "func", source = "scene mode 4 of the state_04 table, in the scene_modes unit" }
 Scene_BunyanPlateRun = { addr = 0x801F9874, type = "func", source = "scene mode 5 of the state_04 table, in the bunyan_plate unit" }
-Scene_BunyanBeforeNuePart1Run = { addr = 0x801F9AA0, type = "func", source = "scene mode 6 of the state_04 table, in the bunyan_before_nue unit" }
+Scene_RunBunyanRaid = { addr = 0x801F9AA0, type = "func", source = "runs the food theft and hiding sequence at Bunyan's house before Nue" }
 Scene_ModeIdle_801FA244 = { addr = 0x801FA244, type = "func", source = "scene mode 7 of the state_04 table, in the bunyan_before_nue unit" }
 Scene_RooftopConfrontationRun = { addr = 0x801FA24C, type = "func", source = "scene mode 8 of the state_04 table, in the rooftop_confrontation unit" }
-Scene_CedarWoodsHousePart1Run = { addr = 0x801FA844, type = "func", source = "scene mode 9 of the state_04 table, in the cedar_woods_house unit" }
-Scene_CedarWoodsHousePart2Run = { addr = 0x801FB218, type = "func", source = "scene mode 10 of the state_04 table, in the cedar_woods_house unit" }
-Scene_CedarWoodsHousePart3Run = { addr = 0x801FB5BC, type = "func", source = "scene mode 11 of the state_04 table, in the cedar_woods_house unit" }
-Scene_CedarWoodsHousePart4Run = { addr = 0x801FBB1C, type = "func", source = "scene mode 12 of the state_04 table, in the cedar_woods_house unit" }
+Scene_RunNueHunt = { addr = 0x801FA844, type = "func", source = "runs the Nue Cave tracking sequence and scripted Nue boss encounter" }
+Scene_RunNueExit = { addr = 0x801FB218, type = "func", source = "runs the exit from Nue Cave back to Mt. Glaus and Cedar Woods House" }
+Scene_RunMcneilArrival = { addr = 0x801FB5BC, type = "func", source = "runs the McNeil Village arrival pan, boundary prompt, and farm departure" }
+Scene_RunCabinMorning = { addr = 0x801FBB1C, type = "func", source = "runs the morning wake-up cutscene at Cedar Woods House after Nue" }
 Scene_McneilRun = { addr = 0x801FBF30, type = "func", source = "scene mode 13 of the state_04 table, in the mcneil unit" }
-Scene_FarmPart1Run = { addr = 0x801FC488, type = "func", source = "scene mode 14 of the state_04 table, in the farm unit" }
-Scene_FarmPart2Run = { addr = 0x801FC6B4, type = "func", source = "scene mode 15 of the state_04 table, in the farm unit" }
+Scene_RunManorDeparture = { addr = 0x801FC488, type = "func", source = "runs the farm departure cutscene to McNeil Manor and advances the chapter" }
+Scene_RunFarmRest = { addr = 0x801FC6B4, type = "func", source = "runs the rest fade, party heal, and wake-up message at the farm" }
 Scene_ModeIdle_801FC890 = { addr = 0x801FC890, type = "func", source = "scene mode 16 of the state_04 table, in the farm unit" }
-Scene_FarmPart4Run = { addr = 0x801FC898, type = "func", source = "scene mode 17 of the state_04 table, in the farm unit" }
-Scene_FarmPart5Run = { addr = 0x801FCC24, type = "func", source = "scene mode 18 of the state_04 table, in the farm unit" }
+Scene_RunHouseRest = { addr = 0x801FC898, type = "func", source = "runs the post-Nue Cedar Woods House rest and shop sequence" }
+Scene_RunCubsScene = { addr = 0x801FCC24, type = "func", source = "runs the Nue Cave cubs discovery cutscene" }
 Scene_ModeIdle_801FCCF4 = { addr = 0x801FCCF4, type = "func", source = "scene mode 19 of the state_04 table, in the farm unit" }
-Scene_FarmPart7Run = { addr = 0x801FCCFC, type = "func", source = "scene mode 20 of the state_04 table, in the farm unit" }
-Scene_FarmPart8Run = { addr = 0x801FCD9C, type = "func", source = "scene mode 21 of the state_04 table, in the farm unit" }
-Scene_FarmPart9Run = { addr = 0x801FCE30, type = "func", source = "scene mode 22 of the state_04 table, in the farm unit" }
-Scene_Scenario1DispatchActor = { addr = 0x801FD444, type = "func", source = "Scenario 1's hook that runs the handler of the touched event object; the port's routine at the same address is the scenario's ObjectHook slot." }
+Scene_ShowHouseWarning = { addr = 0x801FCCFC, type = "func", source = "shows the Cedar Woods House boundary warning message" }
+Scene_ShowBunyanWarning = { addr = 0x801FCD9C, type = "func", source = "shows the Bunyan house warning message and enters the Bunyan raid state" }
+Scene_ShowWoodsWarning = { addr = 0x801FCE30, type = "func", source = "shows the Cedar Woods boundary warning message" }
+Scene_RunCabinRest = { addr = 0x801FCEC0, type = "func", source = "runs the pre-Nue Cedar Woods House rest, save, and shop sequence" }
+Scene_SeedLeadActor = { addr = 0x801FD28C, type = "func", source = "allocates and seeds a cutscene field actor for the party leader" }
+Scene_DispatchWoodsActor = { addr = 0x801FD444, type = "func", source = "dispatches an interacted Cedar Woods scenario actor by its callback index" }
 Scene_ModeIdle_801FD484 = { addr = 0x801FD484, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
-Scene_FarmPart5Begin = { addr = 0x801FD48C, type = "func", source = "trigger that sets the scene mode to 18 at step 0" }
-Scene_Mode23Begin = { addr = 0x801FD4F0, type = "func", source = "trigger that sets the scene mode to 23 at step 0" }
-Scene_Mode23BeginAtStep5 = { addr = 0x801FD534, type = "func", source = "trigger that sets the scene mode to 23 at step 5" }
-Scene_Mode23BeginAtStep2 = { addr = 0x801FD57C, type = "func", source = "trigger that sets the scene mode to 23 at step 2" }
-Scene_FarmPart4BeginAtStep2 = { addr = 0x801FD5C4, type = "func", source = "trigger that sets the scene mode to 17 at step 2" }
-Scene_McneilTalkAtStep10 = { addr = 0x801FD60C, type = "func", source = "trigger that sets the scene mode to 13 at step 10" }
-Scene_McneilTalkAtStep13 = { addr = 0x801FD6CC, type = "func", source = "trigger that sets the scene mode to 13 at step 13" }
-Scene_SetScriptVar0To100 = { addr = 0x801FD8F8, type = "func", source = "sets script var 0 to 100" }
-Scene_SetScriptVar0To102 = { addr = 0x801FD90C, type = "func", source = "sets script var 0 to 102" }
-Scene_SetScriptVar0To103 = { addr = 0x801FD920, type = "func", source = "sets script var 0 to 103" }
-Scene_SetScriptVar0To104 = { addr = 0x801FD934, type = "func", source = "sets script var 0 to 104" }
-Scene_CedarWoodsHousePart1BeginAtStep40 = { addr = 0x801FD948, type = "func", source = "trigger that sets the scene mode to 9 at step 40" }
-Scene_FarmPart4Begin = { addr = 0x801FD9A0, type = "func", source = "trigger that sets the scene mode to 17 at step 0" }
-Scene_FarmPart4BeginAtStep5 = { addr = 0x801FD9E4, type = "func", source = "trigger that sets the scene mode to 17 at step 5" }
-Scene_CedarWoodsHousePart3BeginAtStep15 = { addr = 0x801FDA2C, type = "func", source = "trigger that sets the scene mode to 11 at step 15" }
+Scene_BeginCubsScene = { addr = 0x801FD48C, type = "func", source = "starts the Nue Cave cubs discovery cutscene once" }
+Scene_BeginCabinRest = { addr = 0x801FD4F0, type = "func", source = "starts the pre-Nue Cedar Woods House rest prompt" }
+Scene_BeginNightRest = { addr = 0x801FD534, type = "func", source = "starts the pre-Nue Cedar Woods House evening rest sequence" }
+Scene_BeginCabinShop = { addr = 0x801FD57C, type = "func", source = "starts the pre-Nue Cedar Woods House shop prompt" }
+Scene_BeginHouseShop = { addr = 0x801FD5C4, type = "func", source = "starts the post-Nue Cedar Woods House shop prompt" }
+Scene_StartMcneilTalk = { addr = 0x801FD60C, type = "func", source = "faces a McNeil actor toward the player and begins the villager talk" }
+Scene_PromptMcneilTalk = { addr = 0x801FD6CC, type = "func", source = "faces a McNeil actor toward the player and opens the McNeil prompt" }
+Scene_StartGuardTalk = { addr = 0x801FD788, type = "func", source = "faces a McNeil actor toward the player and starts the guard dialogue" }
+Scene_ResumeGuardTalk = { addr = 0x801FD84C, type = "func", source = "faces a McNeil actor toward the player and resumes the guard dialogue" }
+Scene_SelectConfirmChoice = { addr = 0x801FD8F8, type = "func", source = "sets the script choice variable to the confirm code" }
+Scene_SelectSecondChoice = { addr = 0x801FD90C, type = "func", source = "sets the script choice variable to the second option code" }
+Scene_SelectThirdChoice = { addr = 0x801FD920, type = "func", source = "sets the script choice variable to the third option code" }
+Scene_SelectFourthChoice = { addr = 0x801FD934, type = "func", source = "sets the script choice variable to the fourth option code" }
+Scene_EnterInnerCave = { addr = 0x801FD948, type = "func", source = "warps the party into the inner Nue Cave chamber" }
+Scene_BeginHouseRest = { addr = 0x801FD9A0, type = "func", source = "starts the post-Nue Cedar Woods House rest sequence" }
+Scene_BeginShopRest = { addr = 0x801FD9E4, type = "func", source = "starts the post-Nue Cedar Woods House rest-and-shop sequence" }
+Scene_DepartToFarm = { addr = 0x801FDA2C, type = "func", source = "begins the transition from McNeil Village to the farm" }
 Scene_CheckNever = { addr = 0x801FDA64, type = "func", source = "Returns 0; a placeholder verdict in the scene tables." }
 Scene_StartPositionEvent = { addr = 0x801FDA6C, type = "func", size = 0x5D0, source = "checks the player's position for scene triggers and starts the matching scene script" }
-Scene_Scenario1TestCellTrigger = { addr = 0x801FE03C, type = "func", source = "Scenario 1's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
+Scene_CheckWoodsCell = { addr = 0x801FE03C, type = "func", source = "checks whether the party stepped on a Cedar Woods cell trigger" }
 Scene_BunyanPlateBegin = { addr = 0x801FE0A4, type = "func", source = "trigger that sets the scene mode to 5 at step 0" }
 Scene_InitOpeningParty = { addr = 0x801FE10C, type = "func", source = "loads Ryu pajamas, Teepo, and Rei archives and joins Ryu pajamas as the opening party in scena01" }
 Scene_SetPartyRyuTeepoRei = { addr = 0x801FE1B0, type = "func", source = "sets young Ryu's character id, streams party archives and joins Ryu, Teepo and Rei for the scene setup" }
 Party_JoinRei = { addr = 0x801FE224, type = "func", source = "Adds Rei to the party." }
 Scene_RemoveRei = { addr = 0x801FE244, type = "func", source = "Removes character 4 (CHAR_ID_REI) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 g_SceneModeTasks = { addr = 0x801FE26C, source = "Start of the scena01 data blob: the task table the mode handler dispatches through; selection and handler tables follow." }
+g_ScenePartySeedIds = { addr = 0x801FE280, source = "actor id list used to seed lead party cutscene actors in scena01" }
 g_SceneFrameHandlers = { addr = 0x801FE29C, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FE2A8, source = "table of Scene_ModeRun" }
+g_SceneWoodsActorHandlers = { addr = 0x801FE308, source = "actor callback table for interacted Cedar Woods scenario actors" }
+g_SceneWoodsCellTriggers = { addr = 0x801FE350, source = "cell coordinate trigger list for Cedar Woods scenario events" }
+g_SceneWoodsCellHandlers = { addr = 0x801FE35C, source = "callback table for Cedar Woods cell coordinate triggers" }

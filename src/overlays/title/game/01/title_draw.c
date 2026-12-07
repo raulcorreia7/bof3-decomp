@@ -1,5 +1,4 @@
 #include "game_01.h"
-#include "menu/save_data.h"
 
 static u8*  Title_BuildGlyphPrim(s32 x, s32 y, s32 glyph, s32 palette, u8 flags);
 static void Title_SetPrimAlpha(u8* prim, u8 alpha);

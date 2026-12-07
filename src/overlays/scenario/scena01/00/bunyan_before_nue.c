@@ -8,7 +8,7 @@
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801F9AA0 */
-MATCH static void Scene_BunyanBeforeNuePart1Run(void) {
+MATCH static void Scene_RunBunyanRaid(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {

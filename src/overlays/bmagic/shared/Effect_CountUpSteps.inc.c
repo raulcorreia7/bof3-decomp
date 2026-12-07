@@ -18,7 +18,7 @@ MATCH static void Effect_CountUpTimerCallSelector(void) {
 
 /* Counts the timer up and advances the step at 120. */
 /* func_801EF374 (magic120), func_801EF24C (magic122) */
-MATCH static void Effect_CountUpAndStepAt120(void) {
+MATCH static void Effect_HoldBreathStream(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count + 1;
@@ -30,7 +30,7 @@ MATCH static void Effect_CountUpAndStepAt120(void) {
 
 /* Raises the effect ticker, lowers the work byte at +0x04 and counts the counter at +0x09; at 136 it sets the active battler's ticker to 0xFF and clears the effect. */
 /* func_801EF3C4 (magic120), func_801EF29C (magic122) */
-MATCH static void Effect_CountUpAndEndAt136(void) {
+MATCH static void Effect_FadeBreathStream(void) {
     u8 counter;
 
     SELF(PartyMember)->param.timer += 1;

@@ -16,10 +16,16 @@
 #define BMAGIC_RING_BAND_RADIUS       0x40
 #define BMAGIC_RING_BAND_SHRINK_LIMIT 0x10
 
+typedef struct BMagicRingModeHandlers {
+    Callback steps[3];
+} BMagicRingModeHandlers;
+
+ASSERT_SIZE(BMagicRingModeHandlers, 0x0C);
+
 /* D_801EEC04 */
-extern StepHandlers3 g_BMagicRingModeHandlers;
+extern BMagicRingModeHandlers g_BMagicRingModeHandlers;
 /* D_801EFC64 */
-extern Callback      g_BMagicRingBandModeHandlers[];
+extern Callback               g_BMagicRingBandModeHandlers[];
 
 /* func_801EF7B0 */
 void BMagic_RingDrawDisc(void);

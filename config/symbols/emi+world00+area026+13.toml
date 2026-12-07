@@ -5,18 +5,25 @@ Area_StartSpinEffect = { addr = 0x801F2C48, type = "func", source = "Starts the 
 Area_TurnSpinEffect = { addr = 0x801F2C94, type = "func", source = "Turns the spin effect by 0x1199 a frame until the timer ends, then plays area SE 13 and advances the mode; the port's effect type 33 grow." }
 Area_ClearActor = { addr = 0x801F2D1C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_ClearActor_801F2D3C = { addr = 0x801F2D3C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_DrawSpinRing = { addr = 0x801F2D5C, type = "func", source = "Draws all four segments of the spin ring around the actor." }
 Area_ZubloRingDrawSegment = { addr = 0x801F2E04, type = "func", source = "same body as emi/world03/area134/13@0x801F4F0C Area_ZubloRingDrawSegment" }
 Area_AnswerPickMessageScript = { addr = 0x801F300C, type = "func", source = "choice selects the message and script variable" }
 UI_MessageAnswerSelectValue = { addr = 0x801F305C, type = "func", source = "Selects the answer through Area_WorldMapSelectAnswerValue with answer mask 0xFFFF and this image's pair of reply messages." }
-Area_SetFlag41ClearFlag40 = { addr = 0x801F309C, type = "func", source = "sets Flag 41; clears Flag 40" }
-Area_ClearFlag41 = { addr = 0x801F30D4, type = "func", source = "clears Flag 41" }
-Area_SetFlag40 = { addr = 0x801F30FC, type = "func", source = "sets Flag 40" }
-Area_ClearFlag40 = { addr = 0x801F3124, type = "func", source = "clears Flag 40" }
-Area_SetFlag43 = { addr = 0x801F314C, type = "func", source = "sets Flag 43" }
-Area_ClearFlag43 = { addr = 0x801F3174, type = "func", source = "clears Flag 43" }
-Area_SetFlag44 = { addr = 0x801F319C, type = "func", source = "sets Flag 44" }
-Area_ClearFlag44 = { addr = 0x801F31C4, type = "func", source = "clears Flag 44" }
+Area_SwitchGuardWatchY = { addr = 0x801F309C, type = "func", source = "Switches the outer manor guard watch to the Y-axis sight line." }
+Area_DisableGuardWatchY = { addr = 0x801F30D4, type = "func", source = "Disables the outer manor guard's Y-axis sight check." }
+Area_EnableGuardWatchX = { addr = 0x801F30FC, type = "func", source = "Enables the outer manor guard's X-axis sight check." }
+Area_DisableGuardWatchX = { addr = 0x801F3124, type = "func", source = "Disables the outer manor guard's X-axis sight check." }
+Area_EnablePatrolWatchX = { addr = 0x801F314C, type = "func", source = "Enables the inner manor patrol guard's X-axis sight check." }
+Area_DisablePatrolWatchX = { addr = 0x801F3174, type = "func", source = "Disables the inner manor patrol guard's X-axis sight check." }
+Area_EnablePatrolWatchY = { addr = 0x801F319C, type = "func", source = "Enables the inner manor patrol guard's Y-axis sight check." }
+Area_DisablePatrolWatchY = { addr = 0x801F31C4, type = "func", source = "Disables the inner manor patrol guard's Y-axis sight check." }
 Area_SubCameraOffsetY20 = { addr = 0x801F3230, type = "func", source = "Subtracts 0x14 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_AddCameraOffsetY20 = { addr = 0x801F3258, type = "func", source = "Adds 0x14 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
-Area_SetFlag46 = { addr = 0x801F3338, type = "func", source = "sets Flag 46" }
+Area_ResetCameraBGM = { addr = 0x801F3280, type = "func", source = "Resets the camera Y offset and stops the current BGM sequence." }
+Area_SpawnEmotionIcon = { addr = 0x801F32B8, type = "func", source = "Spawns an emotion icon sprite above the party leader." }
+Area_DisableGateWatch = { addr = 0x801F3338, type = "func", source = "Marks the manor gate guard bypassed so his watch check stops." }
+Area_SpawnSpinEffect = { addr = 0x801F3360, type = "func", source = "Spawns the courtyard spin ring effect at the altar position." }
+s_AreaRingSignsX = { addr = 0x801F33FC, source = "X quadrant signs for the four spin ring segments." }
+s_AreaRingSignsY = { addr = 0x801F340C, source = "Y quadrant signs for the four spin ring segments." }
 g_AreaAnswerScriptMessages = { addr = 0x801F4CDC, source = "message id chosen by state in Area_AnswerPickMessageScript" }
+s_AreaEmotionHeights = { addr = 0x801F4CE0, source = "Vertical screen offsets for emotion icons indexed by party leader." }

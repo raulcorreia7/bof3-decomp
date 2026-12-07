@@ -8,7 +8,7 @@ Area_ActorZoomOut = { addr = 0x801F3294, type = "func", source = "Centres the ac
 Area_SetScreenOrigin = { addr = 0x801F3334, type = "func", source = "Sets the actor screen_x to 0xA0 and screen_y to 0x50." }
 Area_RunMode = { addr = 0x801F3350, type = "func", source = "body runs the table the task mode or step selects" }
 Area_ActorNextStep = { addr = 0x801F3394, type = "func", source = "Zeroes the work bytes 0x09 and 0x0B and adds 1 to header.mode (byte 0x01)." }
-Area_RunStepAndSubStep_801F33D4 = { addr = 0x801F33D4, type = "func", source = "runs the step and the sub-step tables in turn" }
+Area_UpdateHUD = { addr = 0x801F33D4, type = "func", source = "runs the step and the sub-step tables in turn" }
 Area_RunStep = { addr = 0x801F33FC, type = "func", source = "body runs the table the task mode or step selects" }
 Area_SlideScreenLeft = { addr = 0x801F3440, type = "func", source = "Sets the actor screen_x to -0x30 and adds 1 to header.step (byte 0x02), when D_801454F2 is not 2 and no script is active." }
 Area_SlideScreenX = { addr = 0x801F3490, type = "func", source = "Adds ACTOR_SCREEN_X_STEP to the screen origin of the work record and, once it reaches ACTOR_SCREEN_X_THRESHOLD, adds 1 to the step (byte 0x02); runs Area_Update." }

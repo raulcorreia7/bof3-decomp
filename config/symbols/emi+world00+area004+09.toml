@@ -1,2 +1,3 @@
 ["emi/world00/area004/09"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_AnswerMineIntro = { addr = 0x801F2C04, type = "func", source = "Maps the player's answer to the mine intro event selection and flags the choice." }

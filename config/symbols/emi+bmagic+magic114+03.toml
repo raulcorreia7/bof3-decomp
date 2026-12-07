@@ -13,6 +13,7 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicFireWhipModeHandlers = { addr = 0x801EEC04, source = "Top-level mode handlers for Fire Whip." }
 jtbl_801EEC24 = { addr = 0x801EEC24, type = "Callback", source = "The switch table of func_801EF280: the jump targets of its jr dispatch." }
 BMagic_FireWhipTask = { addr = 0x801EEC44, type = "func", source = "FireWhip effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FireWhipStart = { addr = 0x801EEDA0, type = "func", source = "Start of magic114 (Fire Whip): copies the battler's palette rows and starts the whip effects." }
@@ -21,16 +22,17 @@ BMagic_FireWhipWaitCount = { addr = 0x801EEEE4, type = "func", source = "counts 
 BMagic_FireWhipLaunch = { addr = 0x801EEF44, type = "func", source = "FireWhip effect routine: launch. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FireWhipRaysHold = { addr = 0x801EEFFC, type = "func", source = "counts unk_09 down drawing rays" }
 BMagic_FireWhipCountdown = { addr = 0x801EF060, type = "func", source = "counts the timer down then next mode" }
-Effect_CountDownAndMarkDamaged = { addr = 0x801EF0BC, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic114 (Fire Whip)." }
+Effect_WaitThenDamage = { addr = 0x801EF0BC, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic114 (Fire Whip)." }
 BMagic_FireWhipDrawRing = { addr = 0x801EF128, type = "func", source = "FireWhip effect routine: draw ring. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FireWhipDrawTriangle = { addr = 0x801EF280, type = "func", source = "FireWhip effect routine: draw triangle. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FireWhipSetModelMatrix = { addr = 0x801EF6A8, type = "func", source = "builds the rotation from the timer at the source battler and sets the model matrix" }
 BMagic_DispatchEffectMode = { addr = 0x801EF774, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic114." }
-BMagic_DispatchEffectStepAt3 = { addr = 0x801EF7B8, type = "func", source = "dispatches g_BMagicEffectModeHandlers+3 by header.step" }
+BMagic_FireWhipSparkUpdate = { addr = 0x801EF7B8, type = "func", source = "dispatches g_BMagicEffectModeHandlers+3 by header.step" }
 BMagic_FireWhipTrailStart = { addr = 0x801EF7FC, type = "func", source = "Places the trail at the battler plus a rotated offset from the offset table in magic114 (Fire Whip)." }
 BMagic_FireWhipTrailSpawn = { addr = 0x801EF8C0, type = "func", source = "FireWhip effect routine: trail spawn. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FireWhipDrawTrail = { addr = 0x801EFA80, type = "func", source = "FireWhip effect routine: draw trail. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FireWhipBeamTask = { addr = 0x801EFDD8, type = "func", source = "steps the beam routines and draws glow and beams" }
+BMagic_FireWhipBeamLaunch = { addr = 0x801EFE70, type = "func", source = "Waits start delay, plays whip flame sound, and anchors beam to target." }
 BMagic_ApplyDamageFlags = { addr = 0x801EFF1C, type = "func", source = "wraps Battle_ApplyDamageFlags" }
 BMagic_FireWhipBeamFade = { addr = 0x801EFFB0, type = "func", source = "FireWhip effect routine: beam fade. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FireWhipDrawBeamOver = { addr = 0x801F0004, type = "func", source = "beam quads on the over-battlers layer" }
@@ -41,5 +43,6 @@ BMagic_FireWhipInitActor = { addr = 0x801F0D6C, type = "func", source = "Fills t
 BMagic_FireWhipAnimStep = { addr = 0x801F0E4C, type = "func", source = "steps the script animation, resets the effect at its end" }
 BMagic_FireWhipSetRaysMatrix = { addr = 0x801F0E90, type = "func", source = "Pushes the rays' rotation and position as the GTE matrix in magic114 (Fire Whip)." }
 BMagic_FireWhipDrawRays = { addr = 0x801F0FBC, type = "func", source = "FireWhip effect routine: draw rays. Role read from the body, with the port's routine at the same address as evidence." }
+g_BMagicFireWhipDirs = { addr = 0x801F11F4, type = "s32", source = "Cardinal direction vectors for Fire Whip sweep segments." }
 g_BMagicEffectModeHandlers = { addr = 0x801F121C, source = "Handlers of magic114 (Fire Whip), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
-D_801F1230 = { addr = 0x801F1230, source = "Step handlers of the bmagic/magic114/03 effect, run by header.step from func_801EFDD8." }
+s_BMagicFireWhipBeamStepHandlers = { addr = 0x801F1230, source = "Step handlers of the bmagic/magic114/03 effect, run by header.step from func_801EFDD8." }

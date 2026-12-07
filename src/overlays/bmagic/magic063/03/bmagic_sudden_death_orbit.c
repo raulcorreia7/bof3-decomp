@@ -86,7 +86,7 @@ MATCH static void BMagic_SuddenDeathOrbitFade(void) {
     g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos((s16)g_BMagicOrbit->angle) << 5);
     if (--g_BMagicOrbit->unk_09 == 0) {
         g_BattleEffectBattler->param.timer--;
-        func_801F03B0();
+        BMagic_SuddenDeathOrbitClear();
     }
 }
 
@@ -95,15 +95,16 @@ MATCH u32 BMagic_SuddenDeathMoteAlloc(void) {
     u8 index;
 
     for (index = 0u; index < 96; index++) {
-        if ((D_801F0454[index << 5] & 0x1) == 0) {
-            D_801F0454[index << 5] |= 1;
+        if ((g_BMagicSuddenDeathOrbits[index << 5] & 0x1) == 0) {
+            g_BMagicSuddenDeathOrbits[index << 5] |= 1;
             return index;
         }
     }
     return 0xFFu;
 }
 
-MATCH void func_801F03B0(void) {
+/* func_801F03B0 */
+MATCH void BMagic_SuddenDeathOrbitClear(void) {
     g_BMagicOrbit->header.flags = 0;
     g_BMagicOrbit->header.mode  = 0;
     g_BMagicOrbit->header.step  = 0;
@@ -115,4 +116,5 @@ MATCH void func_801F03B0(void) {
 static Callback s_BMagicSuddenDeathOrbitStepHandlers[5] = {BMagic_SuddenDeathOrbitStart, BMagic_SuddenDeathOrbitBrighten, BMagic_SuddenDeathOrbitCircle, BMagic_SuddenDeathOrbitSpin,
                                                            BMagic_SuddenDeathOrbitFade};
 
-u8 D_801F0454[4] = {0x00, 0x00, 0x00, 0x00};
+/* D_801F0454 */
+u8 g_BMagicSuddenDeathOrbits[4] = {0x00, 0x00, 0x00, 0x00};

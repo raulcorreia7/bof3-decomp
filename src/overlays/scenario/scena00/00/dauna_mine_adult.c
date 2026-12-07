@@ -2,7 +2,7 @@
 #include "scena00_00.h"
 
 /* func_801FB204 */
-MATCH void Scene_DaunaMineAdultPart1Run(void) {
+MATCH void Scene_RunWhelpCapture(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
@@ -107,7 +107,7 @@ MATCH void Scene_DaunaMineAdultPart1Run(void) {
 }
 
 /* func_801FB620 */
-MATCH void Scene_DaunaMineAdultPart2Run(void) {
+MATCH void Scene_BeginMineBreakout(void) {
     volatile u8* state;
 
     state = &g_ScenarioState.sub_step;
@@ -120,7 +120,7 @@ MATCH void Scene_DaunaMineAdultPart2Run(void) {
 }
 
 /* func_801FB67C */
-MATCH void Scene_DaunaMineAdultPart3Run(void) {
+MATCH void Scene_EnterCageDock(void) {
     u8* state;
 
     state = &g_ScenarioState.sub_step;
@@ -148,7 +148,7 @@ MATCH void Scene_DaunaMineAdultPart3Run(void) {
 /* Scene angle interpolation. */
 
 /* func_801FB744 */
-MATCH void Scene_DaunaMineAdultPart4Run(void) {
+MATCH void Scene_RattleTrainCage(void) {
     u8* state;
 
     state = &g_ScenarioState.sub_step;

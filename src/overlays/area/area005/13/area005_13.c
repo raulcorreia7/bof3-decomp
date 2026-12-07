@@ -11,8 +11,8 @@
 /* func_801F2C84 */
 
 /* func_801F2CB0 */
-MATCH static void func_801F2CB0(void) {
-    g_UIMessageState.request = D_801F3ADC[g_UIMessageChoice];
+MATCH static void Area_AnswerPickReply(void) {
+    g_UIMessageState.request = g_AreaAnswerReplies[g_UIMessageChoice];
 }
 
 u8 g_AreaExits[192] = {11,  14,  5,   0,  0,   77, 128, 7,   1,   1, 3,  0,  13,  14,  5,  0,  0,  87,  128, 7, 1,  1,  7,  0,  16,  14, 5, 0,   0,  88, 128, 36, 0,   1,   7,  0,  11,  31, 5,
@@ -182,7 +182,7 @@ u8 g_AreaCameraScript1[4] = {239, 0, 0, 0};
 
 u8* g_AreaCameraScripts[2] = {g_AreaCameraScript0, g_AreaCameraScript1};
 
-Callback g_AreaSteps[4] = {Area_AnswerSelectValue, Area_AnswerSelectValue_801F2C44, Area_AnswerPickMessage, func_801F2CB0};
+Callback g_AreaSteps[4] = {Area_AnswerSelectValue, Area_AnswerSelectValue_801F2C44, Area_AnswerPickMessage, Area_AnswerPickReply};
 
 u8 g_AreaSetupChain0[12] = {208, 0, 0, 17, 208, 8, 128, 15, 255, 0, 0, 0};
 
@@ -230,4 +230,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        NULL};
 
-u8 D_801F3AD4[16] = {59, 0, 60, 0, 61, 0, 62, 0, 68, 0, 69, 0, 70, 0, 71, 0};
+/* D_801F3AD4 */
+u16 g_AreaAnswerMessages[4] = {59, 60, 61, 62};
+/* D_801F3ADC */
+u16 g_AreaAnswerReplies[4]  = {68, 69, 70, 71};

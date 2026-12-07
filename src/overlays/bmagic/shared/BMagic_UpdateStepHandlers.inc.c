@@ -3,8 +3,8 @@
    (magic115), func_801EEC14 (magic116) */
 /* func_801EEC14 */
 MATCH static void BMagic_UpdateStepHandlers(void) {
-    StepHandlers4 handlers;
+    BMagicCastStepHandlers handlers;
 
-    handlers = D_801EEC04;
+    handlers = g_BMagicOverlayModeHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }

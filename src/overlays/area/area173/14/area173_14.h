@@ -43,27 +43,33 @@ ASSERT_SIZE(AreaPart, 0x14);
 /* The projected quad's origin: x then y. */
 extern s16 D_1F800034[6];
 
+/* The payload's first words: the per-state handler pointers. */
+extern Callback D_801F4ED4[];
+extern u8       D_801F4EEC[];
+extern Callback D_801F4EF4[];
+
 /* The part rows: the cell pair, four vertex cells and the part word, 20 bytes each. */
 extern AreaPart D_801F4F14[];
 
 /* Each sweep frame's first and last cell row. */
-extern u8 D_801F52E8[][2];
-extern u8 D_801F52E9[][2];
+extern u8       D_801F52E8[][2];
+extern u8       D_801F52E9[][2];
+extern Callback D_801F52F0[];
 
 /* The two boards Area_MyriaStationPanelDraw draws: the scroll factor of each mode, the
  * four corner vertex offsets of each of the three runs, and the texture word
  * of each part. */
+extern Cell2    D_801F5304[]; /* the cell a state lands on, in tile units */
+extern u8       D_801F5308[];
 /* D_801F530C */
-extern u8      g_AreaMyriaStationPanelShifts[];
-extern Vec3S16 D_801F5310[3][4];
-extern u32     D_801F5358[][2][3];
+extern u8       g_AreaMyriaStationPanelShifts[];
+extern Vec3S16  D_801F5310[3][4];
+extern u32      D_801F5358[][2][3];
+extern Callback D_801F5388[];
+extern u8       D_801F539C[];
 /* The cell pair a part draw stages, then the drawer's own x and z offsets, as unsigned halfwords. */
-extern u16     D_1F800034_U16[4];
+extern u16      D_1F800034_U16[4];
 
-/* The payload's first words: the per-state handler pointers. */
-extern u8                  D_801F4ED4[];
-extern Cell2               D_801F5304[]; /* the cell a state lands on, in tile units */
-extern u8                  D_801F5308[];
 /* D_801F5914 */
 extern PartyMemberMessages g_PartyMemberMessages[2];
 
@@ -74,7 +80,7 @@ extern PartyMemberMessages g_PartyMemberMessages[2];
     SELF(Actor)->timer++;                                                                 \
     if (SELF(Actor)->timer % 6 == 0) {                                                    \
         SELF(Actor)->timer = (SELF(Actor)->timer < 24) ? SELF(Actor)->timer : 0;          \
-        Area_MyriaStationCopyRect(D_801F4ED4[(offset) + SELF(Actor)->timer / 6], dest_y); \
+        Area_MyriaStationCopyRect(D_801F4EEC[(offset) + SELF(Actor)->timer / 6], dest_y); \
     }
 
 /* Sweeps the three Area_MyriaStationDoorDrawPart frames by the step timer and moves to the next step after limit ticks. */
@@ -97,6 +103,30 @@ extern PartyMemberMessages g_PartyMemberMessages[2];
         SELF(Actor)->header.step += 1;   \
     }
 
+void Area_MyriaStationTilesStart(void);
+void Area_MyriaStationTilesWait(void);
+void Area_MyriaStationTilesStep(void);
+void Area_MyriaStationTilesSet(void);
+void func_801F2EF0(void);
+void func_801F2FA8(void);
+void Area_MyriaStationDoorStart(void);
+void Area_MyriaStationDoorWait(void);
+void Area_MyriaStationDoorSlideOut(void);
+void Area_MyriaStationDoorHold(void);
+void Area_MyriaStationDoorSlideWide(void);
+void Area_MyriaStationDoorLift(void);
+void Area_MyriaStationDoorReopen(void);
+void Area_MyriaStationDoorClose(void);
+void Area_MyriaStationPanelPlace(void);
+void Area_MyriaStationPanelWaitNear(void);
+void Area_MyriaStationPanelOpen(void);
+void func_801F3E4C(void);
+void Area_MyriaStationPanelClose(void);
+void func_801F4298(void);
+void Area_MyriaStationGateWaitNear(void);
+void Area_SlideScreenX(void);
+void func_801F44B4(void);
+void Area_SlideScreenDown16(void);
 void Area_MyriaStationInit(void);
 void Area_MyriaStationShowPartyMessage(void);
 void Area_SetSceneMode1(void);

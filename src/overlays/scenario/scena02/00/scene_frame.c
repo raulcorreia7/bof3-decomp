@@ -3,14 +3,16 @@
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
-MATCH static void func_801F71A4(void) {
+/* func_801F71A4 */
+MATCH static void Scene_RunManorFrame(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
 
-    SYS_DISPATCH_INDEX(D_801FE288, index);
+    SYS_DISPATCH_INDEX(g_SceneManorFrameHandlers, index);
 }
 
-MATCH static void func_801F71D8(void) {
+/* func_801F71D8 */
+MATCH static void Scene_InitManorChapter(void) {
     *g_Scenario2Flags = 0;
     g_ScriptVarsWord  = 0;
     D_80146872        = 1;
@@ -36,8 +38,8 @@ MATCH static void Scene_ModeEnterArea(void) {
         if (SYS_TestFlag(g_SceneFlags, 0x1D)) {
             if (!SYS_TestFlag(g_SceneFlags, 0x1F)) {
                 Game_ScenarioDispatch(1);
-                func_801FD6FC(3);
-                func_801FD6FC(4);
+                Scene_ReturnMemberSkills(3);
+                Scene_ReturnMemberSkills(4);
                 SCRIPT_VARS_CLEAR_ALL();
                 g_ScenarioState.step     = 0x15;
                 g_ScenarioState.sub_step = 0;
@@ -239,7 +241,8 @@ MATCH static void Scene_ModeEnterArea(void) {
 /* func_801F7A60 */
 #include "overlays/scenario/shared/Scene_ModeRun.inc.c"
 
-MATCH void func_801F7A9C(void) {
+/* func_801F7A9C */
+MATCH void Scene_CheckCourtyardGuards(void) {
     if ((SYS_TestFlag(g_SceneFlags, 0x3F) == 0) && (g_GameArea.area_id == AREA_ID_MCNEIL_MANOR_COURTYARD)) {
         if (SYS_TestFlag(g_SceneFlags, 0x28) != 0) {
             Scene_TestPartyBehindX(0);
@@ -249,14 +252,14 @@ MATCH void func_801F7A9C(void) {
         }
         if ((SYS_TestFlag(g_SceneFlags, 7) == 0) || (SYS_TestFlag(g_SceneFlags, 0x34) != 0)) {
             if (SYS_TestFlag(g_SceneFlags, 0x2B) != 0) {
-                func_801FC0F4(5);
+                Scene_CheckGuardSouth(5);
             }
             if (SYS_TestFlag(g_SceneFlags, 0x2C) != 0) {
-                func_801FC1A4(5);
+                Scene_CheckGuardNorth(5);
             }
         }
         Scene_TestPartyNearY_801FC25C(1);
-        func_801FC308(2);
+        Scene_CheckGuardAhead(2);
         Scene_TestPartyBandY(3);
         Scene_TestPartyBandY_801FC5D0(4);
         if ((SYS_TestFlag(g_SceneFlags, 7) == 0) || (SYS_TestFlag(g_SceneFlags, 0x34) != 0)) {
@@ -266,10 +269,10 @@ MATCH void func_801F7A9C(void) {
         }
         if (SYS_TestFlag(g_SceneFlags, 0x2E) == 0) {
             Scene_TestPartyNearX_801FC734(9);
-            func_801FC7E4();
+            Scene_CheckAlarmTrigger();
             return;
         }
-        func_801FC9CC();
+        Scene_CheckAlarmRepeat();
     }
 }
 

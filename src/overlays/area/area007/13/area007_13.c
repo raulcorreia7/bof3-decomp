@@ -1,28 +1,28 @@
 /* area007: one source file; the bytes show no boundary inside this image. */
 #include "area007_13.h"
 
-/* Area_SelectionFromMessageChoice */
 /* func_801F2C04 */
-MATCH static void Area_StartScrollRoute0(void) {
+MATCH static void Area_PanSouthSlow(void) {
     Area_ScrollStartRoute(0);
 }
 
 /* func_801F2C24 */
-MATCH static void Area_StartScrollRoute1(void) {
+MATCH static void Area_PanNorthSlow(void) {
     Area_ScrollStartRoute(1);
 }
 
 /* func_801F2C44 */
-MATCH static void Area_StartScrollRoute2(void) {
+MATCH static void Area_PanSouthFast(void) {
     Area_ScrollStartRoute(2);
 }
 
 /* func_801F2C64 */
-MATCH static void Area_StartScrollRoute3(void) {
+MATCH static void Area_PanNorthFast(void) {
     Area_ScrollStartRoute(3);
 }
 
-MATCH static void func_801F2C84(void) {
+/* func_801F2C84 */
+MATCH static void Area_LockVillageExits(void) {
     Area_CellSetCode(18, 5, 0);
     Area_CellSetCode(18, 6, 0);
     Area_CellSetCode(18, 12, 0);
@@ -155,8 +155,8 @@ u8 g_AreaCameraScript3[12] = {13, 12, 0, 20, 0, 131, 160, 6, 239, 0, 0, 0};
 
 u8* g_AreaCameraScripts[4] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2, g_AreaCameraScript3};
 
-Callback g_AreaAreaScripts[9] = {Area_StartScrollRoute0, Area_StartScrollRoute1,  Area_StartScrollRoute2,  Area_StartScrollRoute3, func_801F2C84,
-                                 Area_StopSequence,      Area_SubCameraOffsetY10, Area_AddCameraOffsetY10, Area_ResetCameraOffsetY};
+Callback g_AreaAreaScripts[9] = {Area_PanSouthSlow, Area_PanNorthSlow,       Area_PanSouthFast,       Area_PanNorthFast,      Area_LockVillageExits,
+                                 Area_StopSequence, Area_SubCameraOffsetY10, Area_AddCameraOffsetY10, Area_ResetCameraOffsetY};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

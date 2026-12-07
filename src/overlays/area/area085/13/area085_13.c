@@ -85,7 +85,7 @@ MATCH static void Area_DrawGarrFight(void) {
 
 /* func_801F2ED8 */
 MATCH void Area_DrawScreenTint(void) {
-    Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
+    GFX_DrawTintLayer(GFX_LAYER_SCENE_BACK, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
 }
 
 /* func_801F2FCC */
@@ -354,12 +354,17 @@ MATCH static void Area_AngelTowerGarrFightFadePalette(s32 delta) {
     g_GfxPalettePending = 1;
 }
 
-u8 D_801F3D2C[12] = {72, 44, 31, 128, 180, 44, 31, 128, 112, 45, 31, 128};
+/* D_801F3D2C */
+Callback g_AreaGarrFightFlashModeHandlers[5] = {Area_AngelTowerGarrFightFadeStart, Area_GarrFightFlashFadeIn, Area_AngelTowerGarrFightFadeStep, Area_GarrFightFlashCount, Area_DrawGarrFight};
 
-u8 D_801F3D38[12] = {44, 46, 31, 128, 176, 46, 31, 128, 224, 48, 31, 128};
+/* D_801F3D40 */
+Callback g_AreaGarrFightBlinkModeHandlers[3] = {Area_GarrFightBlinkStart, Area_GarrFightBlinkStep, Actor_FreePaletteFades};
 
-u8 D_801F3D44[64] = {160, 53, 31, 128, 180, 54, 31,  128, 2,   1, 170, 0, 3, 3, 1, 37, 0, 65, 4,  2, 0, 104, 255, 255, 9,   1, 1,  130, 0, 3, 3,   1,
-                     37,  0,  65, 6,   2,   0,  104, 255, 255, 0, 0,   0, 2, 0, 0, 5,  0, 0,  99, 0, 6, 100, 1,   0,   101, 2, 10, 0,   0, 0, 120, 101};
+u8 D_801F3D4C[0x24] = {2, 1, 170, 0, 3, 3, 1, 37, 0, 65, 4, 2, 0, 104, 255, 255, 9, 1, 1, 130, 0, 3, 3, 1, 37, 0, 65, 6, 2, 0, 104, 255, 255, 0, 0, 0};
+
+Area085ScriptPick D_801F3D70[5] = {{2, 0, 0}, {5, 0, 0}, {99, 0, 6}, {100, 1, 0}, {101, 2, 10}};
+
+u8 D_801F3D80[4] = {0, 0, 120, 101};
 
 u8 g_AreaExits[12] = {37, 28, 83, 0, 128, 56, 0, 51, 0, 2, 1, 0};
 

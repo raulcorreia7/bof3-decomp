@@ -91,8 +91,8 @@ MATCH void AreaAction_None(void) {
 
 /* func_801AD46C */
 MATCH void AreaAction_UpdateAltSteps(void) {
-    Actor*        actor;
-    StepHandlers5 table;
+    Actor*                 actor;
+    AreaActionStepHandlers table;
 
     actor = SELF(Actor);
     table = g_AreaActionAltStepHandlers;

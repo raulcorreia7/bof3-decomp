@@ -2,8 +2,8 @@
 /* func_801EEC24 (magic065), func_801EEC24 (magic117), func_801EEC24 (magic154) */
 /* func_801EEC24 */
 MATCH static void BMagic_UpdateRingSteps(void) {
-    StepHandlers4 table;
+    BMagicRingStepHandlers table;
 
-    table = D_801EEC04;
+    table = g_BMagicOverlayModeHandlers;
     SYS_DISPATCH_TASK(table.steps, mode, g_Self);
 }

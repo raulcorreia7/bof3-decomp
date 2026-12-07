@@ -121,7 +121,8 @@ MATCH static void BMagic_PollenMoteStart(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_CountUpTimerByTwoAndStep.inc.c"
 
-MATCH static void func_801EF138(void) {
+/* func_801EF138 */
+MATCH static void BMagic_PollenMoteFade(void) {
     PartyMember* work;
     u8           count;
 
@@ -243,4 +244,4 @@ MATCH static void BMagic_PollenMoteDrawSparks(void) {
 }
 
 /* D_801EFAF0 */
-static Callback s_BMagicPollenMoteStepHandlers[3] = {BMagic_PollenMoteStart, Effect_CountUpTimerByTwoAndStep, func_801EF138};
+static Callback s_BMagicPollenMoteStepHandlers[3] = {BMagic_PollenMoteStart, Effect_CountUpTimerByTwoAndStep, BMagic_PollenMoteFade};

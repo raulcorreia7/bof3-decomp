@@ -6,11 +6,24 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The queued effect rows (stride 0x78) this target spawns into. */
-extern BattleEffect  D_801EC330[];
+extern BattleEffect D_801EC330[];
+
+typedef struct BMagicHowlingStepHandlers {
+    Callback steps[4];
+} BMagicHowlingStepHandlers;
+
+ASSERT_SIZE(BMagicHowlingStepHandlers, 0x10);
+
+typedef struct BMagicHowlingChildStepHandlers {
+    Callback steps[6];
+} BMagicHowlingChildStepHandlers;
+
+ASSERT_SIZE(BMagicHowlingChildStepHandlers, 0x18);
+
 /* D_801EEC04 */
-extern StepHandlers4 g_BMagicHowlingStepHandlers;
+extern BMagicHowlingStepHandlers      g_BMagicHowlingStepHandlers;
 /* D_801EEC14 */
-extern StepHandlers6 g_BMagicHowlingChildStepHandlers;
+extern BMagicHowlingChildStepHandlers g_BMagicHowlingChildStepHandlers;
 
 void func_800A9610(u8 target_mask, u16 damage_flags);
 u8   func_801DB524(u32 slot);

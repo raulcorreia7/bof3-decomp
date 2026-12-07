@@ -20,7 +20,7 @@ MATCH void Battle_UpdatePanel(void) {
 
 /* func_801E90FC */
 MATCH void Battle_UpdatePartyPanel(void) {
-    StepHandlers3 handlers;
+    BattlePanelStepHandlers handlers;
 
     handlers = g_BattlePartyPanelStepHandlers;
     handlers.steps[BATTLE_PANEL_TASK->state]();
@@ -51,7 +51,7 @@ MATCH void Battle_HoldPartyPanel(void) {
 
 /* func_801E91FC */
 MATCH void Battle_UpdateMenuRowsPanel(void) {
-    StepHandlers3 handlers;
+    BattlePanelStepHandlers handlers;
 
     handlers = g_BattleMenuRowsPanelStepHandlers;
     handlers.steps[BATTLE_PANEL_TASK->state]();
@@ -124,7 +124,7 @@ MATCH void Battle_AnimatePanels(void) {
 }
 
 MATCH void func_801E943C(void) {
-    StepHandlers3 handlers;
+    BattlePanelStepHandlers handlers;
 
     handlers = D_801D0FB8;
     handlers.steps[BATTLE_PANEL_TASK->state]();
@@ -137,7 +137,7 @@ MATCH void func_801E949C(void) {
 }
 
 MATCH void func_801E94D0(void) {
-    StepHandlers3 handlers;
+    BattlePanelStepHandlers handlers;
 
     handlers = D_801D0FC4;
     handlers.steps[BATTLE_PANEL_TASK->state]();
@@ -281,11 +281,11 @@ MATCH void Battle_PlaceEnemyPanel(void) {
  */
 /* func_801E9B18 */
 MATCH void Battle_UpdateMemberPanel(void) {
-    StepHandlers3 handlers;
-    u16           flags;
-    u32           offset;
-    u32           slot;
-    u8*           cell;
+    BattlePanelStepHandlers handlers;
+    u16                     flags;
+    u32                     offset;
+    u32                     slot;
+    u8*                     cell;
 
     handlers = g_BattleMemberPanelStepHandlers;
     handlers.steps[BATTLE_PANEL_TASK->state]();
@@ -543,8 +543,8 @@ MATCH void func_801EA59C(u8* counter, s16* budget_max, void* unused_a, void* unu
 
 /* func_801EA650 */
 MATCH void Battle_UpdateEventPanel(void) {
-    StepHandlers3 handlers;
-    u8            index;
+    BattlePanelStepHandlers handlers;
+    u8                      index;
 
     handlers = g_BattleEventPanelStepHandlers;
     handlers.steps[g_UIPanelCurrent->state]();
@@ -586,7 +586,7 @@ MATCH void Battle_SlideOutEventPanel(void) {
 
 /* func_801EA7DC */
 MATCH void Battle_UpdateMessagePanel(void) {
-    StepHandlers4 table = g_BattleMessagePanelStepHandlers;
+    BattleMessagePanelStepHandlers table = g_BattleMessagePanelStepHandlers;
 
     table.steps[g_UIPanelCurrent->state]();
 }

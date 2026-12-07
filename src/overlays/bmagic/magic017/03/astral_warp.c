@@ -10,10 +10,17 @@ static void BMagic_AstralWarpImageScript(void);
 static void BMagic_AstralWarpImageStart(void);
 static void BMagic_AstralWarpImageStrike(void);
 static void Effect_End(void);
-static void func_801EF6EC(void);
+/* func_801EF6EC */
+static void BMagic_AstralWarpFade(void);
 
-static const StepHandlers10 D_801EEC10 = {{BMagic_AstralWarpImageStart, BMagic_AstralWarpImageApproach, BMagic_AstralWarpImageLeap, BMagic_AstralWarpImageReturn, BMagic_AstralWarpImageStrike,
-                                           BMagic_AstralWarpImageScript, func_801EF6EC, BMagic_AstralWarpImageDim, BMagic_AstralWarpImageBrighten, Effect_End}};
+typedef struct BMagicAstralWarpImageStepHandlers {
+    Callback steps[10];
+} BMagicAstralWarpImageStepHandlers;
+
+/* D_801EEC10 */
+static const BMagicAstralWarpImageStepHandlers s_BMagicAstralWarpImageStepHandlers = {{BMagic_AstralWarpImageStart, BMagic_AstralWarpImageApproach, BMagic_AstralWarpImageLeap,
+                                                                                       BMagic_AstralWarpImageReturn, BMagic_AstralWarpImageStrike, BMagic_AstralWarpImageScript, BMagic_AstralWarpFade,
+                                                                                       BMagic_AstralWarpImageDim, BMagic_AstralWarpImageBrighten, Effect_End}};
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -70,9 +77,9 @@ MATCH static void BMagic_AstralWarpEnd(void) {
 
 /* func_801EF058 */
 MATCH static void BMagic_AstralWarpImageRun(void) {
-    StepHandlers10 handlers;
+    BMagicAstralWarpImageStepHandlers handlers;
 
-    handlers = D_801EEC10;
+    handlers = s_BMagicAstralWarpImageStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
@@ -213,7 +220,8 @@ MATCH static void BMagic_AstralWarpImageScript(void) {
     }
 }
 
-MATCH static void func_801EF6EC(void) {
+/* func_801EF6EC */
+MATCH static void BMagic_AstralWarpFade(void) {
     s8 tone;
     u8 timer;
 

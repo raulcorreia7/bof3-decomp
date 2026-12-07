@@ -4,7 +4,8 @@
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
-MATCH void func_801F9384(void) {
+/* func_801F9384 */
+MATCH void Scene_SwapArenaPartner(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_UIMessageState.flags & 2) {

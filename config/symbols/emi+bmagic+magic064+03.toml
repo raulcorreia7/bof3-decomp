@@ -6,8 +6,10 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+s_BMagicWeretigerStepHandlers = { addr = 0x801EEC10, source = "Main twelve-step handler sequence for Weretiger transformation." }
 s_BMagicWeretigerChildStepHandlers = { addr = 0x801EEC40, source = "table of BMagic_WeretigerChildTask: the routine its step byte selects" }
 s_BMagicWeretigerCopyStepHandlers = { addr = 0x801EEC50, type = "Magic064SecondStepHandlers", size = 0xC, source = "table of BMagic_WeretigerCopyUpdate: the routine its step byte selects" }
+s_BMagicWeretigerBurstStepHandlers = { addr = 0x801EEC5C, source = "Step handlers for the Weretiger radial burst." }
 s_BMagicWeretigerImageStepHandlers = { addr = 0x801EEC70, source = "table of BMagic_WeretigerImageUpdate: the routine its step byte selects" }
 BMagic_DispatchMode = { addr = 0x801EEC7C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic064 (Weretiger)." }
 BMagic_WeretigerNextMode = { addr = 0x801EECDC, type = "func", source = "mode += 1" }
@@ -55,4 +57,8 @@ BMagic_WeretigerDimUp = { addr = 0x801F0E90, type = "func", source = "Counts the
 BMagic_WeretigerDrawSprite = { addr = 0x801F0EEC, type = "func", source = "Weretiger effect routine: draw sprite. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerRebuildMap = { addr = 0x801F103C, type = "func", source = "Rebuilds the field map view around the scroll target: clears the cell links, places the camera, streams the cell rows in magic064 (Weretiger)." }
 BMagic_ProjectCell = { addr = 0x801F12B8, type = "func", source = "Projects the map cell a projected point lands on." }
+g_BMagicWeretigerCenterOffsets = { addr = 0x801F138C, type = "s8", source = "Facing-indexed screen offsets for the Weretiger burst origin." }
 g_BMagicEffectModeHandlers = { addr = 0x801F1394, source = "Handlers of magic064 (Weretiger), run by header.step (byte 0x02)." }
+g_BMagicWeretigerSpriteUVs = { addr = 0x801F13A4, type = "Vec2U16", source = "Texture UV origins for the four Weretiger transformation frames." }
+g_BMagicWeretigerRings = { addr = 0x801F13B4, type = "Magic064Ring", source = "Expanding line-streak ring pool for Weretiger." }
+g_BMagicWeretigerActiveRing = { addr = 0x801F28B4, source = "Pointer to the currently updating Weretiger streak ring." }

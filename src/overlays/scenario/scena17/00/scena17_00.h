@@ -13,9 +13,9 @@ extern Callback g_SceneEndingStartHandlers[];
 /* D_801F9748 */
 extern Callback g_SceneEndingStageHandlers[];
 /* D_801F9758 */
-extern Callback g_SceneEndingPartOneStepHandlers[];
+extern Callback g_EndingFlyoverSteps[];
 /* D_801F9798 */
-extern Callback g_SceneEndingPartTwoStepHandlers[];
+extern Callback g_EndingCreditsSteps[];
 
 /* D_801F97D8 */
 /* D_801F9DBC */
@@ -29,21 +29,32 @@ extern u8* g_EndingRollText[];
 extern u16 g_EndingRollLine;
 /* D_801F9DD4 */
 extern u8  g_EndingRollScroll;
-extern u8  D_801F9DD8;
+/* D_801F9DD8 */
+extern u8  g_EndingInputPressed;
 
 void Scene_EndingOpenSaveMenu(void);
 void Scene_EndingStartFrontend(void);
 void Scene_EndingStopBGM(void);
-void func_801F81F8(void);
-void func_801F8274(void);
-void func_801F82C0(void);
-void func_801F833C(void);
-void func_801F83A8(void);
-void func_801F8404(void);
-void func_801F8480(void);
-void func_801F84F4(void);
-void func_801F8594(void);
-void func_801F8664(void);
+/* func_801F81F8 */
+void Scene_EpilogueBegin(void);
+/* func_801F8274 */
+void Scene_EpilogueWaitFade(void);
+/* func_801F82C0 */
+void Scene_EpilogueOpenIris(void);
+/* func_801F833C */
+void Scene_EpilogueHoldSprout(void);
+/* func_801F83A8 */
+void Scene_EpilogueWaitSprout(void);
+/* func_801F8404 */
+void Scene_EpilogueExpandIris(void);
+/* func_801F8480 */
+void Scene_EpilogueFadeIris(void);
+/* func_801F84F4 */
+void Scene_EpilogueFadeEmblem(void);
+/* func_801F8594 */
+void Scene_EpilogueHoldEmblem(void);
+/* func_801F8664 */
+void Scene_EpilogueWaitExit(void);
 void Scene_EnterSaveMenu(void);
 void Scene_ExitToTitle(void);
 void Scene_ModeIdle_801F9720(void);
@@ -51,8 +62,10 @@ void Scene_SetPartyRyuYoungTeepoRei(void);
 void Scene_UpdateSaveMenu(void);
 
 void Scene_EndingRollRun(void);
-void Scene_EndingRunPartOne(void);
-void Scene_EndingRunPartTwo(void);
+/* func_801F78E0 */
+void Scene_EndingRunFlyover(void);
+/* func_801F8088 */
+void Scene_EndingRunCredits(void);
 void Scene_EndingRunStage(void);
 void Scene_EndingSaveSnapshot(void);
 void Scene_EndingWaitThenPlayBGM(void);
@@ -61,20 +74,35 @@ void Scene_ModeIdle_801F78D8(void);
 void Scene_ModeRun(void);
 void Scene_StartEndingXA(void);
 void Scene_WaitEndingXA(void);
-void func_801F7924(void);
-void func_801F79AC(void);
-void func_801F7A84(void);
-void func_801F7B20(void);
-void func_801F7B88(void);
-void func_801F7BC0(void);
-void func_801F7C14(void);
-void func_801F7C6C(void);
-void func_801F7D08(void);
-void func_801F7DF4(void);
-void func_801F7E9C(void);
-void func_801F7F04(void);
-void func_801F7F3C(void);
-void func_801F7F94(void);
-void func_801F7FF0(void);
+/* func_801F7924 */
+void Scene_EndingBeginFlyover(void);
+/* func_801F79AC */
+void Scene_EndingWaitBGM(void);
+/* func_801F7A84 */
+void Scene_EndingStartPan(void);
+/* func_801F7B20 */
+void Scene_EndingFadeSnapshot(void);
+/* func_801F7B88 */
+void Scene_EndingPanApproach(void);
+/* func_801F7BC0 */
+void Scene_EndingTiltCamera(void);
+/* func_801F7C14 */
+void Scene_EndingPanDunes(void);
+/* func_801F7C6C */
+void Scene_EndingDropCamera(void);
+/* func_801F7D08 */
+void Scene_EndingRiseCamera(void);
+/* func_801F7DF4 */
+void Scene_EndingZoomDesert(void);
+/* func_801F7E9C */
+void Scene_EndingClimbOverlook(void);
+/* func_801F7F04 */
+void Scene_EndingWaitWalk(void);
+/* func_801F7F3C */
+void Scene_EndingRiseSky(void);
+/* func_801F7F94 */
+void Scene_EndingFadeSky(void);
+/* func_801F7FF0 */
+void Scene_EndingEndFlyover(void);
 
 #endif

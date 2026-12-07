@@ -1,9 +1,13 @@
 /* magic056: one source file; the bytes show no boundary inside this image. */
 #include "magic056_03.h"
 
-static const StepHandlers9 s_BMagicSacrificeCloneStepHandlers;
-static Callback            s_BMagicSacrificeDomeStepHandlers[];
-static Callback            s_BMagicSacrificeShadowStepHandlers[];
+typedef struct BMagicSacrificeCloneStepHandlers {
+    Callback steps[9];
+} BMagicSacrificeCloneStepHandlers;
+
+static const BMagicSacrificeCloneStepHandlers s_BMagicSacrificeCloneStepHandlers;
+static Callback                               s_BMagicSacrificeDomeStepHandlers[];
+static Callback                               s_BMagicSacrificeShadowStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -263,7 +267,7 @@ MATCH static void BMagic_SacrificeDrawShadow(void) {
 
 /* func_801EFF28 */
 MATCH static void BMagic_SacrificeCloneUpdate(void) {
-    StepHandlers9 handlers;
+    BMagicSacrificeCloneStepHandlers handlers;
 
     handlers = s_BMagicSacrificeCloneStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -416,8 +420,9 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801EEC10 */
-static const StepHandlers9 s_BMagicSacrificeCloneStepHandlers = {{BMagic_SacrificeCloneStart, Effect_PrimeTintOnScriptReady, BMagic_SacrificeCloneHide, BMagic_SacrificeCloneShow,
-                                                                  BMagic_SacrificeCloneCast, BMagic_SacrificeCloneHold, BMagic_SacrificeCloneVanish, BMagic_SacrificeCloneReturn, Effect_End}};
+static const BMagicSacrificeCloneStepHandlers s_BMagicSacrificeCloneStepHandlers = {{BMagic_SacrificeCloneStart, Effect_PrimeTintOnScriptReady, BMagic_SacrificeCloneHide, BMagic_SacrificeCloneShow,
+                                                                                     BMagic_SacrificeCloneCast, BMagic_SacrificeCloneHold, BMagic_SacrificeCloneVanish, BMagic_SacrificeCloneReturn,
+                                                                                     Effect_End}};
 
 /* D_801F0744 */
 Callback g_BMagicEffectModeHandlers[4] = {BMagic_SacrificeDomeUpdate, BMagic_SacrificeDomeUpdate, BMagic_SacrificeShadowUpdate, BMagic_SacrificeCloneUpdate};
@@ -426,4 +431,4 @@ Callback g_BMagicEffectModeHandlers[4] = {BMagic_SacrificeDomeUpdate, BMagic_Sac
 static Callback s_BMagicSacrificeDomeStepHandlers[3] = {Effect_CopyBattlerCoords, BMagic_SacrificeDomeExpand, BMagic_SacrificeDomeEnd};
 
 /* D_801F0760 */
-static Callback s_BMagicSacrificeShadowStepHandlers[4] = {Effect_CopyBattlerCoords_801EFAD8, BMagic_SacrificeShadowGrow, Effect_CountUpAndStepAt30, Effect_CountDownTimerCapped};
+static Callback s_BMagicSacrificeShadowStepHandlers[4] = {Effect_CopyBattlerCoords_801EFAD8, BMagic_SacrificeShadowGrow, Effect_HoldShadowStep, Effect_CountDownTimerCapped};

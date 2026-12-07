@@ -9,6 +9,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 BMagic_HypnotizeTask = { addr = 0x801EEC04, type = "func", source = "Hypnotize effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_HypnotizeStart = { addr = 0x801EEC5C, type = "func", source = "Spawns the Hypnotize spiral effect at the selected target." }
 Effect_PlayOnIdleTick = { addr = 0x801EED1C, type = "func", source = "When the effect ticker (byte 0x0B) is 0xFF marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic108 (Hypnotize, Confuse)." }
 BMagic_HypnotizeChild = { addr = 0x801EED7C, type = "func", source = "Hypnotize effect routine: child. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_HypnotizeChildInit = { addr = 0x801EEE0C, type = "func", source = "Hypnotize effect routine: child init. Role read from the body, with the port's routine at the same address as evidence." }
@@ -17,6 +18,8 @@ BMagic_HypnotizeChildChime = { addr = 0x801EF020, type = "func", source = "Hypno
 Effect_AdvanceOnTick = { addr = 0x801EF090, type = "func", source = "Raises the effect timer (byte 0x09) by 8 and advances header.mode (byte 0x01) when it reaches 0x80 in magic108 (Hypnotize, Confuse)." }
 BMagic_HypnotizeChildHold = { addr = 0x801EF0E0, type = "func", source = "Hypnotize effect routine: child hold. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_HypnotizeChildEnd = { addr = 0x801EF130, type = "func", source = "Hypnotize effect routine: child end. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_HypnotizeReverseMatrix = { addr = 0x801EF180, type = "func", source = "Sets the counter-rotating GTE model matrix for the outer Hypnotize ring." }
 BMagic_HypnotizeDrawRays = { addr = 0x801EF2D4, type = "func", source = "Hypnotize effect routine: draw rays. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_HypnotizeForwardMatrix = { addr = 0x801EF5C0, type = "func", source = "Sets the forward-rotating GTE model matrix for the inner Hypnotize ring." }
 BMagic_HypnotizeDrawQuads = { addr = 0x801EF6C0, type = "func", source = "Hypnotize effect routine: draw quads. Role read from the body, with the port's routine at the same address as evidence." }
 s_BMagicHypnotizeChildModeHandlers = { addr = 0x801EFC9C, source = "table BMagic_HypnotizeChild dispatches by its mode, step or sub-step index" }

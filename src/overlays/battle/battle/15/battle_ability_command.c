@@ -15,10 +15,10 @@ MATCH static void Battle_UpdateAbilityCommandMode(void) {
 }
 
 /* func_80096F78 */
-MATCH static void Battle_AddMessageAndStep(void) {
+MATCH static void Battle_ShowAbilityMessage(void) {
     u8* temp;
 
-    BATTLE_ADD_MESSAGE_AND_STEP();
+    BATTLE_SHOW_COMMAND_MESSAGE();
 }
 
 /* func_80096FBC */
@@ -496,6 +496,6 @@ MATCH void Battle_OpenChoicePanel(void) {
 /* D_800B43D4 */
 Callback g_BattleAbilityCommandStepHandlers[17] = {
     Battle_UpdateAbilityCommandMode, Battle_ChooseAbility,       Battle_ResetAbilitySelection, Battle_RouteAbilityTarget,   Battle_UpdateAbilityCommandSubstate,
-    Battle_UpdateExamineCommandMode, Battle_AddMessageAndStep,   Battle_SetCommandType,        Battle_SetCommandId,         Battle_SelectAbilityEnemyTarget,
+    Battle_UpdateExamineCommandMode, Battle_ShowAbilityMessage,  Battle_SetCommandType,        Battle_SetCommandId,         Battle_SelectAbilityEnemyTarget,
     Battle_SelectAbilityPartyTarget, Battle_ResetSelectionLatch, Battle_SetPhaseStep,          Battle_SetAbilityTargetSide, Battle_ToggleAbilityTargetSide,
     Battle_ResetSelectionLatch,      Battle_SetPhaseStep};

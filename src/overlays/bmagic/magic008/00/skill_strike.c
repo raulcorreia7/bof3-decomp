@@ -3,9 +3,9 @@
 
 /* func_801EECF0 */
 MATCH static void BMagic_SkillStrikeGrowUpdate(void) {
-    StepHandlers4 handlers;
+    BMagicSkillStrikeStepHandlers handlers;
 
-    handlers = D_801EEC04;
+    handlers = g_BMagicSkillStrikeGrowModeHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
@@ -34,7 +34,7 @@ MATCH static void BMagic_SkillStrikeGrowInit(void) {
 }
 
 /* func_801EEF6C */
-MATCH void func_801EEF6C(void) {
+MATCH void BMagic_SkillStrikeRecover(void) {
     if (SELF(PartyMember)->param.timer == 0xFF) {
         Battle_SelectActiveBattlerScript(4, 0);
         g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
@@ -49,9 +49,9 @@ MATCH void func_801EEF6C(void) {
 
 /* func_801EF058 */
 MATCH static void BMagic_SkillStrikeGlowUpdate(void) {
-    StepHandlers3 handlers;
+    BMagicSkillStrikeModeHandlers handlers;
 
-    handlers = D_801EEC14;
+    handlers = g_BMagicSkillStrikeGlowModeHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
@@ -97,9 +97,9 @@ MATCH static void BMagic_SkillStrikeGlowEnd(void) {
 
 /* func_801EF384 */
 MATCH static void BMagic_SkillStrikeDashUpdate(void) {
-    StepHandlers4 handlers;
+    BMagicSkillStrikeStepHandlers handlers;
 
-    handlers = D_801EEC20;
+    handlers = g_BMagicSkillStrikeDashModeHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
@@ -153,9 +153,9 @@ MATCH static void Effect_StartPlaying_801EF728(void) {
 /* BMagic_SkillStrikeGrowUpdate_801EF75C */
 /* func_801EF75C */
 MATCH static void BMagic_SkillStrikeGrowUpdate_801EF75C(void) {
-    StepHandlers4 handlers;
+    BMagicSkillStrikeStepHandlers handlers;
 
-    handlers = D_801EEC30;
+    handlers = g_BMagicSkillStrikeSurgeModeHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
@@ -196,7 +196,7 @@ MATCH static void Effect_StartPlaying_801EFA40(void) {
 
 /* func_801EFA74 */
 MATCH static void BMagic_SkillStrikeThreeBlowsUpdate(void) {
-    StepHandlers3 handlers;
+    BMagicSkillStrikeModeHandlers handlers;
 
     handlers = g_BMagicSkillStrikeThreeBlowsStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
@@ -242,7 +242,7 @@ MATCH static void Effect_StartPlaying_801EFCFC(void) {
 
 /* func_801EFD30 */
 MATCH static void BMagic_SkillStrikeUpdate(void) {
-    StepHandlers3 handlers;
+    BMagicSkillStrikeModeHandlers handlers;
 
     handlers = g_BMagicSkillStrikeModeHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
@@ -336,9 +336,9 @@ MATCH static u32 BMagic_SkillStrikeFollowUp(void) {
 
 /* func_801F0294 */
 MATCH static void BMagic_SkillStrikeGrowRun(void) {
-    StepHandlers6 handlers;
+    BMagicSkillStrikeSequenceStepHandlers handlers;
 
-    handlers = D_801EEC58;
+    handlers = g_BMagicSkillStrikeGrowStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
@@ -415,9 +415,9 @@ MATCH static void Effect_End(void) {
 
 /* func_801F0568 */
 MATCH static void BMagic_SkillStrikeGlowRun(void) {
-    StepHandlers5 handlers;
+    BMagicSkillStrikeGlowStepHandlers handlers;
 
-    handlers = D_801EEC70;
+    handlers = g_BMagicSkillStrikeGlowStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
@@ -507,7 +507,7 @@ MATCH static void BMagic_SkillStrikeGlowDim(void) {
 
 /* func_801F0964 */
 MATCH static void BMagic_SkillStrikeEffectUpdate(void) {
-    StepHandlers4 handlers;
+    BMagicSkillStrikeStepHandlers handlers;
 
     handlers = g_BMagicSkillStrikeStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
@@ -565,9 +565,9 @@ MATCH static void BMagic_SkillStrikeEffectEnd(void) {
 
 /* func_801F0DA8 */
 MATCH static void BMagic_SkillStrikeDashRun(void) {
-    StepHandlers6 handlers;
+    BMagicSkillStrikeSequenceStepHandlers handlers;
 
-    handlers = D_801EEC94;
+    handlers = g_BMagicSkillStrikeDashStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
@@ -590,8 +590,8 @@ MATCH static void BMagic_SkillStrikeDashStart(void) {
     SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed      = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->vars[0]          = D_801F1C04[SELF(PartyMember)->param.timer].x;
-    SELF(PartyMember)->vars[1]          = D_801F1C04[SELF(PartyMember)->param.timer].y;
+    SELF(PartyMember)->vars[0]          = g_BMagicSkillStrikeDashOffsets[SELF(PartyMember)->param.timer].x;
+    SELF(PartyMember)->vars[1]          = g_BMagicSkillStrikeDashOffsets[SELF(PartyMember)->param.timer].y;
     Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->arg.vars = func_800AFF98();
     SELF(PartyMember)->header.step += 1;
@@ -664,7 +664,7 @@ MATCH static void Effect_End_801F1274(void) {
 
 /* func_801F1294 */
 MATCH static void BMagic_SkillStrikeTwoBlowsUpdate(void) {
-    StepHandlers7 handlers;
+    BMagicSkillStrikeTwoBlowsStepHandlers handlers;
 
     handlers = g_BMagicSkillStrikeTwoBlowsStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -709,9 +709,9 @@ MATCH static void Effect_End_801F16E8(void) {
 
 /* func_801F1708 */
 MATCH static void BMagic_SkillStrikeThreeBlowsRun(void) {
-    StepHandlers10 handlers;
+    BMagicSkillStrikeThreeBlowsStepHandlers handlers;
 
-    handlers = D_801EECC8;
+    handlers = g_BMagicSkillStrikeComboStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();

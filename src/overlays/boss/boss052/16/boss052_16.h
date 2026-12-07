@@ -4,7 +4,6 @@
 /* The boss/boss052/16 overlay. */
 
 #include "overlays/boss/boss.h"
-#include "overlays/battle/battle.h"
 
 extern Callback D_800C1804[];
 extern u8       D_800C1F3C[];

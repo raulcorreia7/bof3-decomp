@@ -116,39 +116,34 @@ typedef union CampMenuStepCounter {
 ASSERT_OFFSET(CampMenuStepCounter, rows, 0);
 ASSERT_SIZE(CampMenuStepCounter, 2);
 
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s8  unk_08;
-    s8  unk_09;
-} PACKED Record10;
+/* Packed copy wrappers for the six config-menu row label strings (Msg Speed, Window Clr, Background, Sound, Autorun, Controller). */
+typedef struct MenuConfigMediumLabel {
+    s32 words[2]; /* 0x00 */
+    s8  tail[2];  /* 0x08 */
+} PACKED MenuConfigMediumLabel;
 
-ASSERT_SIZE(Record10, 0x0A);
+ASSERT_SIZE(MenuConfigMediumLabel, 0x0A);
 
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s8  unk_08;
-    s8  unk_09;
-    s8  unk_0A;
-} PACKED Record11;
+typedef struct MenuConfigLongLabel {
+    s32 words[2]; /* 0x00 */
+    s8  tail[3];  /* 0x08 */
+} PACKED MenuConfigLongLabel;
 
-ASSERT_SIZE(Record11, 0x0B);
+ASSERT_SIZE(MenuConfigLongLabel, 0x0B);
 
-typedef struct {
-    s32 unk_00;
-    s8  unk_04;
-    s8  unk_05;
-} PACKED Record6;
+typedef struct MenuConfigShortLabel {
+    s32 word;    /* 0x00 */
+    s8  tail[2]; /* 0x04 */
+} PACKED MenuConfigShortLabel;
 
-ASSERT_SIZE(Record6, 0x06);
+ASSERT_SIZE(MenuConfigShortLabel, 0x06);
 
-extern Record10 D_801D0DE0;
-extern Record11 D_801D0DEC;
-extern Record11 D_801D0DF8;
-extern Record6  D_801D0E04;
-extern Cpy8u    D_801D0E0C;
-extern Record11 D_801D0E14;
+extern MenuConfigMediumLabel D_801D0DE0;
+extern MenuConfigLongLabel   D_801D0DEC;
+extern MenuConfigLongLabel   D_801D0DF8;
+extern MenuConfigShortLabel  D_801D0E04;
+extern Cpy8u                 D_801D0E0C;
+extern MenuConfigLongLabel   D_801D0E14;
 
 typedef struct Start08Rotation {
     u16 unk_00;

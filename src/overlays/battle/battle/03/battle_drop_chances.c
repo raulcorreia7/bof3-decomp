@@ -171,7 +171,7 @@ BattleBossEffectStepHandlers g_BattleBossEffectStepHandlers = {
 
 /* 0x801D0EF4 */
 /* D_801D0EF4 */
-StepHandlers5 g_BattleDamageNumberStepHandlers = {
+BattleDamageNumberStepHandlers g_BattleDamageNumberStepHandlers = {
     Battle_StartDamageNumber, Battle_HoldDamageNumber, Battle_RiseDamageNumber, Battle_BounceDamageNumber, Battle_EndDamageNumber,
 };
 

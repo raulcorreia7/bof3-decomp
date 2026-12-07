@@ -6,7 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* Battle flag and the request hand-off these overlays toggle. */
-extern StepHandlers4 D_801EEC04;
+/* D_801EEC04 */
+extern BMagicRingStepHandlers g_BMagicOverlayModeHandlers;
 
 void Effect_StartPaletteFade(void);
 

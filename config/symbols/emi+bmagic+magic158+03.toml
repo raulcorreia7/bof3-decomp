@@ -3,12 +3,16 @@ Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the sele
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body.", alias = true }
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+Effect_RunSlotsWithSetup = { addr = 0x801EEC04, type = "func", source = "Runs the setup or start handler by header.mode, then updates every active effect slot." }
 BMagic_SpawnHiddenEffects = { addr = 0x801EED04, type = "func", source = "Clears the effect slot table, copies the selected battler's pose into the effect and spawns the hidden child effects." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEE90, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic158 (Charm)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEEF0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic158." }
 BMagic_CharmMoteRun = { addr = 0x801EEF34, type = "func", source = "dispatches the step table then draws with BMagic_CharmMoteDraw" }
+BMagic_CharmMoteStart = { addr = 0x801EEFBC, type = "func", source = "Places a tinted Charm mote on a ring above the target after its stagger delay." }
 BMagic_CharmMoteToOwner = { addr = 0x801EF140, type = "func", source = "Charm effect routine: mote to owner. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_CharmMoteDrift = { addr = 0x801EF1C8, type = "func", source = "Drifts a Charm mote outward along an arc until its timer expires." }
 BMagic_MonopolizeStarSetMatrix = { addr = 0x801EF2F0, type = "func", source = "Same body as its twin in another image, named there." }
 BMagic_CharmMoteDraw = { addr = 0x801EF3EC, type = "func", source = "Charm effect routine: mote draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801EF708, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic158 (Charm)." }
 g_BMagicEffectModeHandlers = { addr = 0x801EF784, source = "Handlers of magic158 (Charm), run by header.mode (byte 0x01)." }
+s_BMagicCharmMoteStepHandlers = { addr = 0x801EF788, source = "Step handlers for Charm heart motes." }

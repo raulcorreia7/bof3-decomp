@@ -17,9 +17,11 @@ Effect_MarkDamagedOnZeroTick = { addr = 0x801EEEDC, type = "func", source = "Whe
 BMagic_FocusPickVariant = { addr = 0x801EEF3C, type = "func", source = "Focus effect routine: picks the effect variant. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EEF64, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic039." }
 BMagic_FocusAuraUpdate = { addr = 0x801EEFA8, type = "func", source = "Focus effect routine: aura run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_FocusAuraStart = { addr = 0x801EF070, type = "func", source = "Places the Focus aura at the active battler and resets its timers." }
 BMagic_FocusAuraGrow = { addr = 0x801EF0D4, type = "func", source = "Focus effect routine: aura grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FocusAuraSwell = { addr = 0x801EF134, type = "func", source = "Focus effect routine: aura swell. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FocusAuraBrighten = { addr = 0x801EF1F4, type = "func", source = "Focus effect routine: aura brighten. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_FocusAuraFade = { addr = 0x801EF320, type = "func", source = "Fades the Focus palette tint back down to zero." }
 BMagic_FocusAuraEnd = { addr = 0x801EF44C, type = "func", source = "Focus effect routine: aura end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FocusMoteUpdate = { addr = 0x801EF4E4, type = "func", source = "Focus effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FocusMoteStart = { addr = 0x801EF584, type = "func", source = "Focus effect routine: mote start. Role read from the body, with the port's routine at the same address as evidence." }

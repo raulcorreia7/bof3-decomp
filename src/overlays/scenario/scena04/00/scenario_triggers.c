@@ -3,7 +3,7 @@
 #include "menu/save_data.h"
 
 static s32  Scene_ShowMessage(s32 message_index);
-static void func_801F9CFC(void);
+static void Scene_ShakeRocketCamera(void);
 
 /* Spawns one actor of type 0x13 at the camera angle (angle_x, angle_y, angle_z) on layer_id. */
 #define SCENE_SPAWN_AT(angle_x, angle_y, angle_z, layer_id)                       \
@@ -19,7 +19,7 @@ static void func_801F9CFC(void);
 
 /* The scena04 opening: the map flyover, the camera actors and the area change that follows it. */
 /* func_801F8F98 */
-MATCH void Scene_Mode2Run(void) {
+MATCH void Scene_RunRocketLaunch(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_ScenarioState.timer != 0) {
@@ -219,7 +219,7 @@ MATCH void Scene_Mode2Run(void) {
             break;
         case 21:
             if (--g_ScenarioState.timer >= 0x13) {
-                func_801F9CFC();
+                Scene_ShakeRocketCamera();
             }
             if (g_ScenarioState.timer != 0) {
                 break;
@@ -242,12 +242,13 @@ MATCH void Scene_Mode2Run(void) {
             break;
     }
     if (g_ScenarioState.sub_step >= 2 && g_ScenarioState.sub_step <= 12) {
-        func_801F9CFC();
+        Scene_ShakeRocketCamera();
     }
 }
 
-MATCH static void func_801F9CFC(void) {
-    s32 offset = D_801FA220[(g_FrameCount >> 1) & 0x3];
+/* func_801F9CFC */
+MATCH static void Scene_ShakeRocketCamera(void) {
+    s32 offset = g_SceneRocketTremors[(g_FrameCount >> 1) & 0x3];
 
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraHeight += offset * 4;
@@ -256,9 +257,10 @@ MATCH static void func_801F9CFC(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
-static s8 func_801F9DF4(s32 x, s32 y);
+static s8 Scene_CheckTowerFloor(s32 x, s32 y);
 
-MATCH static s32 func_801F9D88(void* entity, void* flags) {
+/* func_801F9D88 */
+MATCH static s32 Scene_MarkTowerIntro(void* entity, void* flags) {
     SYS_SetFlag(flags, 0);
     return 0;
 }
@@ -269,15 +271,16 @@ MATCH s32 Scene_CheckNever(void) {
 }
 
 /* func_801F9DB4 */
-MATCH s8 Scene_Scenario4TestStepTrigger(s32 x, s32 y) {
+MATCH s8 Scene_CheckTowerStep(s32 x, s32 y) {
     if (g_GameArea.area_id == AREA_ID_MOMO_TOWER_FIRST_FLOOR) {
-        return func_801F9DF4(x, y);
+        return Scene_CheckTowerFloor(x, y);
     }
     return 0;
 }
 
 /* Momo Tower first floor: start the scripted event for the cell the party steps on, from its facing and the scene flags. */
-MATCH static s8 func_801F9DF4(s32 x, s32 y) {
+/* func_801F9DF4 */
+MATCH static s8 Scene_CheckTowerFloor(s32 x, s32 y) {
     if (SYS_TestFlag(g_SceneFlags, 2) == 0) {
         if ((FIX_INT(x) - 0x57) < 4U && (FIX_INT(y) - 0x13) < 3U) {
             g_ScratchPad.cells.bytes[0] = g_Game.members[0].facing;
@@ -323,7 +326,7 @@ MATCH static s8 func_801F9DF4(s32 x, s32 y) {
 #include "overlays/scenario/shared/Scene_DispatchByPosition.inc.c"
 
 /* func_801FA074 */
-MATCH static void Scene_Mode2Begin(void) {
+MATCH static void Scene_BeginRocketLaunch(void) {
     Game_SetScriptActive();
     g_ScenarioState.timer    = 0xA;
     g_ScenarioState.step     = 2;

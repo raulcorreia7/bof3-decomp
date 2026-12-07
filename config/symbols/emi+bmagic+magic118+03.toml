@@ -15,6 +15,8 @@ Effect_CountDownTimerNextStep = { addr = 0x801EEEC0, type = "func", source = "Co
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEF0C, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic118 (Burn)." }
 BMagic_UpdateBurnSprites = { addr = 0x801EEF6C, type = "func", source = "updates the Burn sprite phase: runs the handler D_801EFCD4 selects by mode, then draws the textured flame sprites while the effect is active" }
 BMagic_BurnFlameStart = { addr = 0x801EEFF4, type = "func", source = "Burn effect routine: flame start. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_BurnFlameRise = { addr = 0x801EF0A4, type = "func", source = "Accelerates a Burn flame particle upward until its rise counter reaches 16." }
+BMagic_BurnFlameFade = { addr = 0x801EF108, type = "func", source = "Continues rising a Burn flame particle while fading down to reset." }
 BMagic_DrawBurnSprites = { addr = 0x801EF194, type = "func", source = "draws the textured flame sprites (POLY_GT4 with the texture page and CLUT of the effect) into the ordering table cells" }
 Effect_SetActorMatrix = { addr = 0x801EF60C, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic118 (Burn)." }
 BMagic_DrawBurnFlameQuads = { addr = 0x801EF6BC, type = "func", source = "draws the Burn flame quads (POLY_G4, semi-transparent) with sine and cosine offsets" }

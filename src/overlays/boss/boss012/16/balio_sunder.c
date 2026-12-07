@@ -136,8 +136,6 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 MATCH static void Boss_EndBattle(void) {
 }
 
-#include "overlays/battle/battle.h"
-
 /* Boss_BalioSunderDeathDrawStrip */
 /* func_800C1C08 */
 MATCH static void Boss_BalioSunderDeathDrawStrip(s32 mode) {

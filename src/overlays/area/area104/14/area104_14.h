@@ -15,17 +15,17 @@ extern WorldMapKey     D_801F6980[1];
 extern u8              D_801F6984[];
 extern Callback        D_801F6A64[];
 /* D_801F6A78 */
-extern u8              g_AreaModeHandlers[];
+extern Callback        g_AreaModeHandlers[];
 /* D_801F6A90 */
-extern u8              g_AreaSubStepHandlers[];
+extern Callback        g_AreaSubStepHandlers[];
 
 /* The map arrow sprite's width, height, u and v per sprite id. */
 extern u8 D_801F6AA0[];
 #define AREA_HUD_SPRITE_CELLS D_801F6AA0
 /* The word the torch flame's palette swap writes each eighth frame. */
-extern u16 D_800396C6;
-extern u8  D_801F6B10[];
-extern u8  D_801F6B18[];
+extern u16      D_800396C6;
+extern u8       D_801F6B10[];
+extern Callback D_801F6B18[];
 
 /* The three x then three y corners of each of the four triangles the torch flame draws. */
 extern u16 D_801F6B2C[][6];
@@ -62,9 +62,13 @@ void Area_BuildMinimap(void);
 
 extern const BGMTrack g_BGMTracks[BGM_TRACK_COUNT];
 
+void Area_EndTurn(void);
 void Area_SceneInitActor(void);
+void Area_SpawnSpinEffect(void);
 void Area_TidalCavesInit(void);
+void Area_UpdateTurn(void);
 void Area_WidenActor(void);
 void func_801F31B0(void);
+void func_801F5B24(void);
 
 #endif

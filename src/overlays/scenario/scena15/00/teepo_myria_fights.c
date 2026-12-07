@@ -1,7 +1,8 @@
 /* scena15: teepo myria fights. */
 #include "scena15_00.h"
 
-static void func_801FCA3C(u32 mode);
+/* func_801FCA3C */
+static void Scene_FadeToGrayscale(u32 mode);
 
 /* func_801FC1D8 */
 MATCH void Scene_TeepoMyriaFightsRun(void) {
@@ -25,13 +26,13 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             if (g_ScriptVars[0] != 1) {
                 break;
             }
-            D_801FE748 = Actor_FindFreeSpawned();
-            if (D_801FE748 == GAME_NONE) {
+            g_SceneActorSlot = Actor_FindFreeSpawned();
+            if (g_SceneActorSlot == GAME_NONE) {
                 break;
             }
-            g_SpawnedActors[D_801FE748].header.flags = ACTOR_FLAG_IN_USE;
-            g_SpawnedActors[D_801FE748].type         = 0xA4;
-            g_ScenarioState.sub_step                 = 7;
+            g_SpawnedActors[g_SceneActorSlot].header.flags = ACTOR_FLAG_IN_USE;
+            g_SpawnedActors[g_SceneActorSlot].type         = 0xA4;
+            g_ScenarioState.sub_step                       = 7;
             break;
         case 8:
             g_ScenarioState.sub_step = 9;
@@ -105,11 +106,11 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
                 break;
             }
             if (g_ScenarioState.timer < 0x20) {
-                func_801FCA3C(0);
+                Scene_FadeToGrayscale(0);
                 g_ScenarioState.timer++;
                 break;
             }
-            func_801FCA3C(1);
+            Scene_FadeToGrayscale(1);
             SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 8);
             g_ScenarioState.timer    = 0;
             g_ScenarioState.sub_step = 0x12;
@@ -147,10 +148,10 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             if (--g_ScenarioState.timer != 0) {
                 break;
             }
-            D_801FE748 = Actor_FindFreeSpawned();
-            if (D_801FE748 != GAME_NONE) {
-                g_SpawnedActors[D_801FE748].header.flags = ACTOR_FLAG_IN_USE;
-                g_SpawnedActors[D_801FE748].type         = 0xA5;
+            g_SceneActorSlot = Actor_FindFreeSpawned();
+            if (g_SceneActorSlot != GAME_NONE) {
+                g_SpawnedActors[g_SceneActorSlot].header.flags = ACTOR_FLAG_IN_USE;
+                g_SpawnedActors[g_SceneActorSlot].type         = 0xA5;
             }
             g_ScenarioState.sub_step = 0x17;
             break;
@@ -227,14 +228,15 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             g_GameEntryMode          = GAME_NONE;
             g_GameRequestType        = GAME_NONE;
             g_GamePrevSelection      = GAME_NONE;
-            D_801FE750               = 0;
+            g_SceneShakeActive       = 0;
             g_ScenarioState.step     = 6;
             g_ScenarioState.sub_step = 0;
             break;
     }
 }
 
-MATCH static void func_801FCA3C(u32 mode) {
+/* func_801FCA3C */
+MATCH static void Scene_FadeToGrayscale(u32 mode) {
     u8   row;
     u16  col;
     u16* row_base;

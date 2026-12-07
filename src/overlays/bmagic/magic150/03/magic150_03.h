@@ -7,7 +7,8 @@
 
 extern BattleEffect* D_801EC2E0;
 
-extern Callback D_801EEC04[];
+/* D_801EEC04 */
+extern Callback g_BMagicOverlayModeHandlers[];
 
 /* One sparkle the eye beam draws. */
 typedef struct Magic150Spark {
@@ -39,9 +40,11 @@ ASSERT_OFFSET(Magic150Beam, offset, 0x12);
 ASSERT_OFFSET(Magic150Beam, angle, 0x14);
 ASSERT_OFFSET(Magic150Beam, sparks, 0x18);
 ASSERT_SIZE(Magic150Beam, 0x58);
-extern Magic150Beam   D_801EFA9C;
+/* D_801EFA9C */
+extern Magic150Beam   g_BMagicEyeBeamState;
 /* The cursor over the spark table. */
-extern Magic150Spark* D_801EFAF4;
+/* D_801EFAF4 */
+extern Magic150Spark* g_BMagicEyeBeamSparkCursor;
 
 /* A world point and the screen cells its left, centre and right projections land in. */
 typedef struct ProjectedSpan {
@@ -60,7 +63,8 @@ typedef struct Magic150SpanPair {
 ASSERT_OFFSET(Magic150SpanPair, current, 0x1C);
 ASSERT_SIZE(Magic150SpanPair, 0x38);
 /* The beam segment the beam draw walks along its path. */
-extern Magic150SpanPair D_801EFAF8;
+/* D_801EFAF8 */
+extern Magic150SpanPair g_BMagicEyeBeamSpan;
 
 void func_801AFE18(void);
 

@@ -5,7 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepHandlers4 D_801EEC04;
+/* D_801EEC04 */
+extern BMagicRingStepHandlers g_BMagicOverlayModeHandlers;
 
 void Effect_SetDuration(void);
 

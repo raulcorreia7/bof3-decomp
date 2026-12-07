@@ -12,4 +12,7 @@ extern BattleEffect D_801EFD74[];
 
 extern u8 D_801EFD6C[];
 
+/* func_801EF108 */
+void BMagic_FrostBreathSlotUpdate(void);
+
 #endif

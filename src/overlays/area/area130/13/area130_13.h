@@ -13,16 +13,22 @@
 #define AREA_SPIN_SCALE_BASE 8
 #define AREA_SPIN_FADE       0
 
-extern u8  D_80144F5B;
-extern u8  D_80144F5C;
-extern u8  D_80145FD0;
-extern s16 D_80145FFE;
-extern s16 D_80146000;
-extern u8  D_80146110;
-extern s16 D_8014613E;
-extern s16 D_80146140;
-extern u16 D_801469EA;
-extern u8  D_801F3ED8[];
-extern u16 D_801F5058[];
+extern u8       D_80144F5B;
+extern u8       D_80144F5C;
+extern u8       D_80145FD0;
+extern s16      D_80145FFE;
+extern s16      D_80146000;
+extern u8       D_80146110;
+extern s16      D_8014613E;
+extern s16      D_80146140;
+extern u16      D_801469EA;
+extern Callback D_801F3ED8[];
+extern Callback D_801F3EE4[];
+extern u8       D_801F3EF4[];
+extern u16      D_801F5058[];
+
+void func_801F2C60(void);
+void Area_UpdateSpin(void);
+void Area_ClearActor(void);
 
 #endif

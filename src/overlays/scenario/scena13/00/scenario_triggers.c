@@ -8,7 +8,7 @@ static void Scene_RestorePalette(void);
 static void GFX_PaletteCopyCapped(u32 intensity);
 
 /* func_801FA844 */
-MATCH void Scene_Mode7Run(void) {
+MATCH void Scene_RunElderFight(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
@@ -47,15 +47,15 @@ MATCH void Scene_Mode7Run(void) {
             g_AreaCameraAngle.vx = -0x386;
             g_AreaCameraAngle.vz = 0x3B8;
             g_AreaCameraOffsetZ  = -0xDFC;
-            D_801FBFEC           = Actor_FindFreeSpawned();
-            if (D_801FBFEC != GAME_NONE) {
-                g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
-                g_SpawnedActors[D_801FBFEC].type           = 0x31;
-                g_SpawnedActors[D_801FBFEC].camera_angle.x = -0x2EC;
-                g_SpawnedActors[D_801FBFEC].camera_angle.y = g_AreaCameraAngle.vy;
-                g_SpawnedActors[D_801FBFEC].camera_angle.z = g_AreaCameraAngle.vz;
-                g_SpawnedActors[D_801FBFEC].vx             = 0;
-                g_SpawnedActors[D_801FBFEC].layer          = 0x3C;
+            g_SceneActorSlot     = Actor_FindFreeSpawned();
+            if (g_SceneActorSlot != GAME_NONE) {
+                g_SpawnedActors[g_SceneActorSlot].header.flags   = ACTOR_FLAG_IN_USE;
+                g_SpawnedActors[g_SceneActorSlot].type           = 0x31;
+                g_SpawnedActors[g_SceneActorSlot].camera_angle.x = -0x2EC;
+                g_SpawnedActors[g_SceneActorSlot].camera_angle.y = g_AreaCameraAngle.vy;
+                g_SpawnedActors[g_SceneActorSlot].camera_angle.z = g_AreaCameraAngle.vz;
+                g_SpawnedActors[g_SceneActorSlot].vx             = 0;
+                g_SpawnedActors[g_SceneActorSlot].layer          = 0x3C;
             }
             g_ScenarioState.timer    = 0x96;
             g_ScenarioState.sub_step = 4;
@@ -191,10 +191,10 @@ MATCH void Scene_Mode7Run(void) {
         case 28:
             g_ScriptVars[0]++;
             Scene_SetupParty(7);
-            D_801FBFEC = Actor_FindFreeSpawned();
-            if (D_801FBFEC != GAME_NONE) {
-                g_SpawnedActors[D_801FBFEC].header.flags = ACTOR_FLAG_IN_USE;
-                g_SpawnedActors[D_801FBFEC].type         = 0x86;
+            g_SceneActorSlot = Actor_FindFreeSpawned();
+            if (g_SceneActorSlot != GAME_NONE) {
+                g_SpawnedActors[g_SceneActorSlot].header.flags = ACTOR_FLAG_IN_USE;
+                g_SpawnedActors[g_SceneActorSlot].type         = 0x86;
             }
             g_ScenarioState.sub_step = 0x1D;
             break;
@@ -257,7 +257,7 @@ MATCH static void Scene_RestorePalette(void) {
 }
 
 /* func_801FB1B4 */
-MATCH void Scene_Mode8Run(void) {
+MATCH void Scene_RunDragnierExit(void) {
     u8* progress;
 
     switch (g_ScenarioState.sub_step) {
@@ -318,25 +318,27 @@ MATCH void Scene_Mode8Run(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
-MATCH static void func_801FB390(Actor* entity) {
+/* func_801FB390 */
+MATCH static void Scene_AdvanceActor(Actor* entity) {
     entity->unk_7E = (entity->unk_7E + 1);
 }
 
 /* func_801FB3A4 */
-MATCH static void Scene_Mode3BeginAtStep5(void) {
+MATCH static void Scene_BeginColonyTalk(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 3;
     g_ScenarioState.sub_step = 5;
 }
 
 /* func_801FB3DC */
-MATCH static void Scene_Mode6BeginAtStep25(void) {
+MATCH static void Scene_BeginDragnierReunion(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 6;
     g_ScenarioState.sub_step = 0x19;
 }
 
-MATCH static void func_801FB414(void) {
+/* func_801FB414 */
+MATCH static void Scene_BeginElderEvent(void) {
     SYS_SetFlag(g_SceneFlags, 28);
     Scene_StartEvent(44, 0);
     g_SaveData.scene_event.selection = 17;
@@ -477,7 +479,7 @@ MATCH static void Scene_JoinPartyRyuAdultPecoMomo(void) {
 }
 
 /* func_801FBBC4 */
-MATCH static void Party_SaveAndReplaceWithRyuReiNina(void) {
+MATCH static void Party_SwapToRyuReiNina(void) {
     u8 slot;
 
     for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {

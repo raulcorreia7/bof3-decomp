@@ -1,12 +1,8 @@
 #ifndef BMAGIC_FAMILY_H
 #define BMAGIC_FAMILY_H
 
-#include "common/geometry.h"
-#include "sys/scratchpad.h"
 #include "game.h"
-#include "gfx/prim.h"
 #include "overlays/battle/battle.h"
-#include "sys/task.h"
 #include <memory.h>
 
 #define BMAGIC_PHASE_ANGLE(phase)    ((phase) << 6)
@@ -286,9 +282,45 @@ static inline void BMagic_AdvanceEffectStep(u8 limit) {
         }                                                  \
     } while (0)
 
+typedef struct BMagicDrawRingsStepHandlers {
+    Callback steps[3];
+} BMagicDrawRingsStepHandlers;
+
+ASSERT_SIZE(BMagicDrawRingsStepHandlers, 0x0C);
+
+typedef struct BMagicBreathStepHandlers {
+    Callback steps[3];
+} BMagicBreathStepHandlers;
+
+ASSERT_SIZE(BMagicBreathStepHandlers, 0x0C);
+
+typedef struct BMagicRingStepHandlers {
+    Callback steps[4];
+} BMagicRingStepHandlers;
+
+ASSERT_SIZE(BMagicRingStepHandlers, 0x10);
+
+typedef struct BMagicCastStepHandlers {
+    Callback steps[4];
+} BMagicCastStepHandlers;
+
+ASSERT_SIZE(BMagicCastStepHandlers, 0x10);
+
+typedef struct BMagicEffectStepHandlers {
+    Callback steps[5];
+} BMagicEffectStepHandlers;
+
+ASSERT_SIZE(BMagicEffectStepHandlers, 0x14);
+
+typedef struct BMagicSequenceModeHandlers {
+    Callback steps[6];
+} BMagicSequenceModeHandlers;
+
+ASSERT_SIZE(BMagicSequenceModeHandlers, 0x18);
+
 /* The step handlers Effect_DrawRings runs, indexed by header.step (byte 0x02). */
 /* D_801EEC1C (magic076), D_801EEC2C (magic169) */
-extern StepHandlers3 BMagic_EffectStepHandlers;
+extern BMagicDrawRingsStepHandlers BMagic_EffectStepHandlers;
 
 /* The effect work record D_801F17B4 points to: func_801F006C clears bytes 0-4, func_801EF33C dispatches on mode. magic070-072 keep a pool of them, one record per sparkle; magic131 keeps a pool of 48. */
 typedef struct BMagicEffect {
@@ -414,10 +446,8 @@ extern u16 D_80036C00[256];
 /* The four scratch vectors the effect draws project their corners from; the flat name keeps the retail bytes, the scratchpad view does not. */
 
 /* Pointers to character-indexed archive ids, one pair per g_Battle.dragon_form. */
-extern u16*     g_BattleDragonArchives[26][2];
-extern Callback D_801F048C[];
-extern u8       D_801F0548[];
-extern Callback D_801F08C4[];
+extern u16* g_BattleDragonArchives[26][2];
+extern u8   D_801F0548[];
 
 /* Per-image effect entry points whose name is a different symbol in another overlay; battle/battle/03 keeps its own view. */
 void func_800AFC54(void);

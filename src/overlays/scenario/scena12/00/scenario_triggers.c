@@ -3,7 +3,8 @@
 #include "menu/save_data.h"
 
 /* Word 1 of the overlay's secondary-state handler run: the step sequence of primary state 7. */
-MATCH void func_801FA7DC(void) {
+/* func_801FA7DC */
+MATCH void Scene_RunShipDeck(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScenarioState.sub_step = 1;
@@ -200,7 +201,8 @@ MATCH void func_801FA7DC(void) {
 }
 
 /* Scene 12 area entry: picks the join message by cell and character, and sets the party flag. */
-MATCH void func_801FAE04(void) {
+/* func_801FAE04 */
+MATCH void Scene_RunShipCabins(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -488,7 +490,8 @@ MATCH void func_801FAE04(void) {
 }
 
 /* The party's walk to the Wyndia balcony, the bridge scene and the world-map return. */
-MATCH void func_801FB864(void) {
+/* func_801FB864 */
+MATCH void Scene_RunAmmonite(void) {
     u8 slot;
     u8 i;
 
@@ -775,7 +778,7 @@ MATCH static void Scene_ModeIdle_801FC5DC(void) {
 }
 
 /* func_801FC5E4 */
-MATCH static void Scene_Mode1Begin(void) {
+MATCH static void Scene_BeginShipEvent(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -793,7 +796,7 @@ MATCH static void Scene_ModeIdle_801FC638(void) {
 }
 
 /* func_801FC640 */
-MATCH static void Scene_Mode4BeginAtStep20(void) {
+MATCH static void Scene_BeginShipBoarding(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0x14;
     g_ScriptVars[1]          = 0;
@@ -803,7 +806,7 @@ MATCH static void Scene_Mode4BeginAtStep20(void) {
 }
 
 /* func_801FC690 */
-MATCH static void Scene_Mode5BeginAtStep20(void) {
+MATCH static void Scene_CheckBoostCount(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0x14;
     g_ScriptVars[1]          = 0;
@@ -813,7 +816,7 @@ MATCH static void Scene_Mode5BeginAtStep20(void) {
 }
 
 /* func_801FC6E0 */
-MATCH static void Scene_Mode5BeginAtStep2(void) {
+MATCH static void Scene_ShowBoostCounter(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 2;
     g_ScriptVars[0]          = 0;
@@ -824,7 +827,7 @@ MATCH static void Scene_Mode5BeginAtStep2(void) {
 }
 
 /* func_801FC738 */
-MATCH static void Scene_Mode8Begin(void) {
+MATCH static void Scene_BeginCabinRest(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -834,7 +837,7 @@ MATCH static void Scene_Mode8Begin(void) {
 }
 
 /* func_801FC784 */
-MATCH static void Scene_Mode8BeginAtStep30(void) {
+MATCH static void Scene_BeginCabinTalk(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0x1e;
     g_ScriptVars[1]          = 0;
@@ -844,7 +847,7 @@ MATCH static void Scene_Mode8BeginAtStep30(void) {
 }
 
 /* func_801FC7D4 */
-MATCH static void Scene_Mode1BeginAtStep10(void) {
+MATCH static void Scene_BeginShipTalk(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0xA;
     g_ScenarioState.step     = 1;
@@ -939,10 +942,11 @@ MATCH s8 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
 
 /* func_801FCC54 */
 MATCH s8 Scene_Scenario12TestCellTrigger(s32 x, s32 y) {
-    SCENE_PROBE_POSITION(D_801FD228, 4, D_801FD23C);
+    SCENE_PROBE_POSITION(g_SceneTriggerCells, 4, g_SceneTriggerHandlers);
 }
 
-MATCH static s32 func_801FCCBC(void) {
+/* func_801FCCBC */
+MATCH static s32 Scene_CheckBoostConsole(void) {
     Game_SetScriptActive();
     g_ScriptVars[0] = 0;
     g_ScriptVars[1] = 0;
@@ -958,12 +962,14 @@ MATCH static s32 func_801FCCBC(void) {
     return 1;
 }
 
-MATCH static s32 func_801FCD38(void) {
+/* func_801FCD38 */
+MATCH static s32 Scene_PlayBuzzSE(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
     return -1;
 }
 
-MATCH static s32 func_801FCD58(void) {
+/* func_801FCD58 */
+MATCH static s32 Scene_ToggleShipSwitch(void) {
     if (SYS_TestFlag(g_SceneFlags, 42) == 0) {
         Game_SetScriptActive();
         g_ScriptVars[0]          = 0;

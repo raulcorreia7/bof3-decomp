@@ -8,6 +8,7 @@ g_BattleEnemies = { addr = 0x801EB2E8, alias = true, source = "The enemy battler
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicIceblastModeHandlers = { addr = 0x801EEC04, type = "Callback", source = "Top-level mode handlers for Iceblast." }
 BMagic_IceblastTask = { addr = 0x801EEC18, type = "func", source = "Iceblast effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_IceblastStart = { addr = 0x801EEC9C, type = "func", source = "Iceblast effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_IceblastChill = { addr = 0x801EEE60, type = "func", source = "Iceblast effect routine: chill. Role read from the body, with the port's routine at the same address as evidence." }
@@ -18,5 +19,9 @@ Effect_SetActorMatrix = { addr = 0x801EF14C, type = "func", source = "Sets the a
 BMagic_IceblastDrawSpires = { addr = 0x801EF1FC, type = "func", source = "Iceblast effect routine: draw spires. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_IceblastDrawSpiresInner = { addr = 0x801EF804, type = "func", source = "Iceblast effect routine: draw spires inner. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_IceblastDrawDisc = { addr = 0x801EFDDC, type = "func", source = "Iceblast effect routine: draw disc. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_IceblastShardUpdate = { addr = 0x801F0018, type = "func", source = "Sets the actor matrix and dispatches an Iceblast ice shard's mode." }
+BMagic_IceblastShardWait = { addr = 0x801F0070, type = "func", source = "Waits for Iceblast shatter mode then counts down shard launch delay." }
 BMagic_IceblastIceShardRun = { addr = 0x801F00D8, type = "func", source = "Iceblast effect routine: ice shard run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_IceblastIceShardDraw = { addr = 0x801F012C, type = "func", source = "Iceblast effect routine: ice shard draw. Role read from the body, with the port's routine at the same address as evidence." }
+s_BMagicIceblastShardModeHandlers = { addr = 0x801F0654, source = "Mode handlers for Iceblast flying ice shards." }
+g_BMagicIceblastVertexJitter = { addr = 0x801F065C, type = "s8", source = "Random radial jitter offsets for Iceblast crystal vertices." }

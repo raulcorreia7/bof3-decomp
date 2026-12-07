@@ -5,10 +5,9 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/boss/boss.h"
+#include "overlays/battle/battle.h"
 
 /* The scratchpad work area is a PartyMember record in this image. */
-
-#include "overlays/battle/battle.h"
 
 /* The ten script ids a phase starts, picked by g_Battle.work. */
 typedef union Boss055ScriptIds {

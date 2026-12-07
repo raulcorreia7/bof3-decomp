@@ -9,8 +9,8 @@ extern BattleEffect* D_801EC2E0;
 
 /* D_801EEC20 */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801EFA8C[];
-#define BMAGIC_EFFECT_SLOTS D_801EFA8C
+extern BattleEffect g_BMagicRottenBreathEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicRottenBreathEffects
 #define BMAGIC_EFFECT_COUNT BATTLE_EFFECT_COUNT
 
 /* Retail orders the target load after the palette store; the plain member form lets the compiler move it up, so the address goes through its own type. */

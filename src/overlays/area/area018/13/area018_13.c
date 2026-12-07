@@ -17,7 +17,7 @@ MATCH static void Area_SkipScriptUnlessGarr(void) {
     }
 }
 
-#include "overlays/area/shared/Area_ClearCellCodesColumns31And32.inc.c"
+#include "overlays/area/shared/Area_UnblockYraalRoad.inc.c"
 
 u8 g_AreaExits[36] = {1, 27, 16, 0, 0, 56, 0, 30, 1, 2, 4, 0, 31, 2, 45, 0, 0, 40, 0, 61, 0, 2, 4, 0, 31, 77, 16, 0, 0, 59, 0, 32, 0, 2, 4, 0};
 
@@ -67,7 +67,7 @@ u8 g_AreaSetupChain2[24] = {241, 2, 15, 208, 0, 0, 27, 253, 240, 11, 8, 208, 0, 
 
 u8* g_AreaSetupLists[3] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2};
 
-Callback g_AreaAreaScripts[2] = {Area_SkipScriptUnlessGarr, Area_ClearCellCodesColumns31And32};
+Callback g_AreaAreaScripts[2] = {Area_SkipScriptUnlessGarr, Area_UnblockYraalRoad};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

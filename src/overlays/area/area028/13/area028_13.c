@@ -4,17 +4,20 @@
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(28);
 
+static void Area_RingStart(void);
+static void Area_RingUpdate(void);
 static void Area_ClearActor(void);
 static void Area_ClearRingSlots(void);
-static void func_801F318C(s16 radius);
+static void Area_RingUpdateDots(void);
+static void Area_RingDrawFan(s16 radius);
 static void Area_DoNothing(void);
 static void Area_DoNothing_801F341C(void);
-static void func_801F3424(void);
+static void Area_SpawnRingEffect(void);
 
 /* Dispatch handlers, indexed by work byte +0x01. */
 static Callback s_PositionRingModeHandlers[3] = {
-    func_801F2C48,
-    func_801F2C80,
+    Area_RingStart,
+    Area_RingUpdate,
     Area_ClearActor,
 };
 
@@ -23,7 +26,8 @@ static Callback s_PositionRingModeHandlers[3] = {
 static u8  g_AreaExits[60]        = {0x39, 0x07, 0x1B, 0x00, 0x00, 0x5A, 0x80, 0x4A, 0x01, 0x02, 0x03, 0x00, 0x42, 0x2A, 0x1C, 0x00, 0x00, 0x49, 0x80, 0x56,
                                      0x01, 0x02, 0x03, 0x00, 0x48, 0x56, 0x1C, 0x00, 0x00, 0x41, 0x80, 0x2A, 0x01, 0x02, 0x07, 0x00, 0x21, 0x2A, 0x1C, 0x00,
                                      0x00, 0x27, 0x80, 0x56, 0x01, 0x02, 0x03, 0x00, 0x26, 0x56, 0x1C, 0x00, 0x00, 0x20, 0x80, 0x2A, 0x01, 0x02, 0x07, 0x00};
-static u8  D_801F34F0[120]        = {0x03, 0x57, 0x87, 0x02, 0x17, 0x26, 0x00, 0x00, 0x03, 0x5A, 0x87, 0x02, 0x18, 0x05, 0x01, 0x00, 0x03, 0x5C, 0x87, 0x02, 0x19, 0x03, 0xFF, 0x00,
+/* D_801F34F0 */
+static u8  g_AreaUnk2C[120]       = {0x03, 0x57, 0x87, 0x02, 0x17, 0x26, 0x00, 0x00, 0x03, 0x5A, 0x87, 0x02, 0x18, 0x05, 0x01, 0x00, 0x03, 0x5C, 0x87, 0x02, 0x19, 0x03, 0xFF, 0x00,
                                      0x03, 0x5F, 0x87, 0x02, 0x1A, 0x19, 0xFF, 0x00, 0x06, 0x57, 0x01, 0x02, 0x1B, 0x1B, 0x00, 0x00, 0x0B, 0x56, 0x87, 0x02, 0x01, 0x80, 0x00, 0x00,
                                      0x0B, 0x60, 0x87, 0x02, 0x01, 0x80, 0x00, 0x00, 0x49, 0x5B, 0x87, 0x02, 0x1C, 0x04, 0x00, 0x00, 0x49, 0x5D, 0x87, 0x01, 0x01, 0x80, 0x00, 0x00,
                                      0x12, 0x56, 0x01, 0x03, 0x04, 0x80, 0x00, 0x00, 0x2A, 0x56, 0x01, 0x03, 0x04, 0x80, 0x00, 0x00, 0x1B, 0x55, 0x01, 0x02, 0x60, 0x80, 0x01, 0x00,
@@ -175,22 +179,42 @@ static u8  g_AreaSetupChain0[12]   = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 
 /* D_801F3DAC */
 static u8* g_AreaSetupLists[1]     = {g_AreaSetupChain0};
 /* D_801F3DB0 */
-static Callback g_AreaAreaScripts[3] = {Area_DoNothing, Area_DoNothing_801F341C, func_801F3424};
-static u8*      D_801F3DBC[12]       = {
-    g_AreaSetupStream, (u8*)g_AreaSetupLists, (u8*)D_801F3DBC, NULL, (u8*)g_AreaScripts, (u8*)g_AreaScripts14, (u8*)g_AreaActorIndices, (u8*)g_AreaCameraScripts, g_AreaExits, NULL, NULL, D_801F34F0};
-static u8  D_801F3DEC[12] = {0x04, 0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-static u8* D_801F3DF8[1]  = {(u8*)g_AreaAreaScripts};
-static u8  D_801F3DFC[4]  = {0x00, 0x00, 0x00, 0x00};
+static Callback g_AreaAreaScripts[3] = {Area_DoNothing, Area_DoNothing_801F341C, Area_SpawnRingEffect};
+/* D_801F3DBC */
+static AreaLoad g_AreaLoad           = {
+    g_AreaSetupStream,
+    g_AreaSetupLists,
+    &g_AreaLoad,
+    NULL,
+    g_AreaScripts,
+    g_AreaScripts14,
+    g_AreaActorIndices,
+    g_AreaCameraScripts,
+    g_AreaExits,
+    NULL,
+    NULL,
+    g_AreaUnk2C,
+    4,
+    0x0E,
+    0,
+    0,
+    NULL,
+    NULL,
+    g_AreaAreaScripts,
+    NULL,
+};
 
 /* Current work slot; the payload starts null. */
-static AreaSlotWork* D_801F3E00 = 0;
+/* D_801F3E00 */
+static AreaSlotWork* s_AreaRingSlot = 0;
 
 /* func_801F2C04 */
 MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(s_PositionRingModeHandlers, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH static void Area_RingStart(void) {
     Actor* work;
 
     Area_ClearRingSlots();
@@ -201,15 +225,16 @@ MATCH void func_801F2C48(void) {
     work->screen_x = 0;
 }
 
-MATCH void func_801F2C80(void) {
+/* func_801F2C80 */
+MATCH static void Area_RingUpdate(void) {
     u16 next;
 
     if (g_ScriptVars[0] == 0x19) {
         SELF(Actor)->header.mode += 1u;
         return;
     }
-    func_801F318C(SELF(Actor)->screen_x);
-    func_801F3060();
+    Area_RingDrawFan(SELF(Actor)->screen_x);
+    Area_RingUpdateDots();
     next                  = (SELF(Actor)->screen_x + 0x40u);
     SELF(Actor)->screen_x = next;
     if ((s16)next >= 0x400) {
@@ -226,7 +251,8 @@ MATCH static void Area_ClearActor(void) {
 #define WORLD_RING_BASE                    0x800E0000u
 #define WORLD_RING_HALFWORD(index, offset) (*(u16*)((((u32)(index) << 2) + WORLD_RING_BASE) + (offset)))
 
-MATCH static void func_801F2D3C(void) {
+/* func_801F2D3C */
+MATCH static void Area_RingDrawDot(void) {
     u8            i;
     u8            next;
     AreaSlotWork* work;
@@ -241,7 +267,7 @@ MATCH static void func_801F2D3C(void) {
     s32           ratio_x;
     u16           x_base;
 
-    work           = D_801F3E00;
+    work           = s_AreaRingSlot;
     ratio_x        = (work->offset.vx << 7) / work->scale;
     x_base         = (u16)D_800E4A00.vx;
     i              = 0;
@@ -266,8 +292,8 @@ MATCH static void func_801F2D3C(void) {
     prim = GFX_CURSOR(TILE_1);
     SetTile1(prim);
     SetSemiTrans(prim, 0);
-    setXY0(prim, D_801F3E00->screen.x, D_801F3E00->screen.y);
-    shade    = -0x40 - (D_801F3E00->scale - 0x80) * 0xC0 / 512;
+    setXY0(prim, s_AreaRingSlot->screen.x, s_AreaRingSlot->screen.y);
+    shade    = -0x40 - (s_AreaRingSlot->scale - 0x80) * 0xC0 / 512;
     prim->b0 = (prim->g0 = (prim->r0 = shade));
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(TILE_1));
 }
@@ -279,11 +305,11 @@ MATCH static void func_801F2D3C(void) {
 MATCH static void Area_ClearRingSlots(void) {
     u8 i;
 
-    D_801F3E00 = AREA_WORK_AS(AreaSlotWork);
-    i          = 0u;
+    s_AreaRingSlot = AREA_WORK_AS(AreaSlotWork);
+    i              = 0u;
     do {
-        D_801F3E00->unk_00[0] = 0u;
-        D_801F3E00            = (AreaSlotWork*)((u8*)D_801F3E00 + WORLD_WORK_SLOT_STRIDE);
+        s_AreaRingSlot->unk_00[0] = 0u;
+        s_AreaRingSlot            = (AreaSlotWork*)((u8*)s_AreaRingSlot + WORLD_WORK_SLOT_STRIDE);
         i += 1u;
     } while (i < WORLD_WORK_SLOT_COUNT);
 }
@@ -303,21 +329,22 @@ MATCH static void Area_InitRingSlot(void* slot) {
 MATCH static AreaSlotWork* Area_FindFreeRingSlot(void) {
     u8 i;
 
-    D_801F3E00 = AREA_WORK_AS(AreaSlotWork);
-    i          = 0u;
+    s_AreaRingSlot = AREA_WORK_AS(AreaSlotWork);
+    i              = 0u;
     do {
-        if (D_801F3E00->unk_00[0] != 0u) {
-            D_801F3E00++;
+        if (s_AreaRingSlot->unk_00[0] != 0u) {
+            s_AreaRingSlot++;
             i += 1u;
         } else {
-            return D_801F3E00;
+            return s_AreaRingSlot;
         }
     } while (i < WORLD_WORK_SLOT_COUNT);
 
     return 0;
 }
 
-MATCH void func_801F3060(void) {
+/* func_801F3060 */
+MATCH static void Area_RingUpdateDots(void) {
     u8  scratch[32];
     u8  i;
     s16 scale;
@@ -325,34 +352,35 @@ MATCH void func_801F3060(void) {
     Camera_SetMatrix(scratch);
     GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
 
-    D_801F3E00 = AREA_WORK_AS(AreaSlotWork);
-    i          = 0u;
+    s_AreaRingSlot = AREA_WORK_AS(AreaSlotWork);
+    i              = 0u;
     do {
-        if (D_801F3E00->unk_00[0] != 0u) {
-            scale             = (D_801F3E00->scale - 0x20);
-            D_801F3E00->scale = scale;
+        if (s_AreaRingSlot->unk_00[0] != 0u) {
+            scale                 = (s_AreaRingSlot->scale - 0x20);
+            s_AreaRingSlot->scale = scale;
             if (scale < 0x80) {
-                D_801F3E00->unk_00[0] = 0u;
+                s_AreaRingSlot->unk_00[0] = 0u;
             }
-            func_801F2D3C();
+            Area_RingDrawDot();
         }
 
-        D_801F3E00++;
+        s_AreaRingSlot++;
         i += 1u;
     } while (i < WORLD_WORK_SLOT_COUNT);
 
-    D_801F3E00 = Area_FindFreeRingSlot();
-    if (D_801F3E00 != 0) {
-        Area_InitRingSlot((void*)D_801F3E00);
+    s_AreaRingSlot = Area_FindFreeRingSlot();
+    if (s_AreaRingSlot != 0) {
+        Area_InitRingSlot((void*)s_AreaRingSlot);
     }
 
-    D_801F3E00 = Area_FindFreeRingSlot();
-    if (D_801F3E00 != 0) {
-        Area_InitRingSlot((void*)D_801F3E00);
+    s_AreaRingSlot = Area_FindFreeRingSlot();
+    if (s_AreaRingSlot != 0) {
+        Area_InitRingSlot((void*)s_AreaRingSlot);
     }
 }
 
-MATCH static void func_801F318C(s16 radius) {
+/* func_801F318C */
+MATCH static void Area_RingDrawFan(s16 radius) {
     DVECTOR  center;
     DVECTOR  point;
     s32      pos[4];
@@ -411,7 +439,8 @@ MATCH static void Area_DoNothing_801F341C(void) {
 /* Original sets no mode argument (etc/game/00 revision ignores it); declared
  * arg-less to match. Table is the etc/game/00 SpawnedActor table. */
 
-MATCH static void func_801F3424(void) {
+/* func_801F3424 */
+MATCH static void Area_SpawnRingEffect(void) {
     s32           actor_slot;
     SpawnedActor* slot;
 

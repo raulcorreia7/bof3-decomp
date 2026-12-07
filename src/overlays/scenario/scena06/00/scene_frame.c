@@ -1,15 +1,17 @@
 /* scena06: scene modes. */
 #include "scena06_00.h"
 
-MATCH static void func_801F72A0(void) {
+/* func_801F72A0 */
+MATCH static void Scene_RunRhapalaFrame(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
 
-    SYS_DISPATCH_INDEX(D_801FE3D8, index);
+    SYS_DISPATCH_INDEX(g_SceneRhapalaModes, index);
 }
 
-MATCH static void func_801F72D4(void) {
-    func_801FD29C();
+/* func_801F72D4 */
+MATCH static void Scene_InitRhapalaChapter(void) {
+    Scene_InitBeydStats();
     D_80146872 = 1;
 }
 
@@ -81,7 +83,7 @@ MATCH static void Scene_ModeEnterArea(void) {
         }
         if (SYS_TestFlag(g_SceneFlags, 0xE) && !SYS_TestFlag(g_SceneFlags, 0x11)) {
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            func_801FCD38();
+            Scene_SyncRhapalaParty();
         }
     }
     if (g_GameArea.area_id == AREA_ID_LIGHTHOUSE_OUTSIDE) {
@@ -157,14 +159,14 @@ MATCH static void Scene_ModeEnterArea(void) {
                     g_ScriptVars[3]          = 0;
                     g_AreaCameraRefreshCount = 2;
                     g_AreaDrawFlags          = 0;
-                    func_801FCD38();
+                    Scene_SyncRhapalaParty();
                 }
                 break;
         }
         if (SYS_TestFlag(g_SceneFlags, 0x11) && !SYS_TestFlag(g_SceneFlags, 0x3B)) {
             SYS_SetFlag(g_SceneFlags, 0x3B);
             g_AreaDrawFlags = 0;
-            func_801FCD38();
+            Scene_SyncRhapalaParty();
             g_ScenarioState.sub_step = 0x1E;
             g_ScenarioState.step     = 6;
         }

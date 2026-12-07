@@ -7,9 +7,6 @@
 
 /* The scratchpad work area is a PartyMember record in this image. */
 
-#include "game/enemy.h"
-#include "overlays/battle/battle.h"
-
 extern Callback D_800C1804[];
 /* D_800C1DB0 */
 extern u8       g_BossEnemyScript[];

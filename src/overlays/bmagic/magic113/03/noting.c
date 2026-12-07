@@ -4,17 +4,21 @@
 static void BMagic_NotingDrawShadow(void);
 static void BMagic_NotingDrawRing(void);
 
-static const StepHandlers8 s_BMagicNotingStepHandlers;
-static s32                 s_BMagicNotingRingRadii[];
-static Callback            s_BMagicNotingRingStepHandlers[];
-static s8                  s_BMagicNotingStarCorners[];
-static Callback            s_BMagicNotingStarStepHandlers[];
-static Callback            s_BMagicNotingWallStepHandlers[];
-static Callback            s_BMagicNotingActorStepHandlers[];
+typedef struct BMagicNotingStepHandlers {
+    Callback steps[8];
+} BMagicNotingStepHandlers;
+
+static const BMagicNotingStepHandlers s_BMagicNotingStepHandlers;
+static s32                            s_BMagicNotingRingRadii[];
+static Callback                       s_BMagicNotingRingStepHandlers[];
+static s8                             s_BMagicNotingStarCorners[];
+static Callback                       s_BMagicNotingStarStepHandlers[];
+static Callback                       s_BMagicNotingWallStepHandlers[];
+static Callback                       s_BMagicNotingActorStepHandlers[];
 
 /* func_801EEC24 */
 MATCH static void BMagic_NotingUpdate(void) {
-    StepHandlers8 handlers;
+    BMagicNotingStepHandlers handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(s_BMagicNotingStepHandlers, header.mode);
     BMAGIC_DRAW_IF_ALIVE(BMagic_NotingDrawShadow);
@@ -160,7 +164,7 @@ MATCH static void BMagic_NotingWait(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.inc.c"
+#include "overlays/bmagic/shared/Effect_WaitThenDamage.inc.c"
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
@@ -524,8 +528,8 @@ MATCH static void BMagic_NotingActorPlay(void) {
 }
 
 /* D_801EEC04 */
-static const StepHandlers8 s_BMagicNotingStepHandlers = {
-    {BMagic_NotingInit, BMagic_NotingSpawnRings, BMagic_NotingSpawnStar, BMagic_NotingSpawnWall, BMagic_NotingSpawnActors, BMagic_NotingRelease, BMagic_NotingWait, Effect_CountDownAndMarkDamaged}};
+static const BMagicNotingStepHandlers s_BMagicNotingStepHandlers = {
+    {BMagic_NotingInit, BMagic_NotingSpawnRings, BMagic_NotingSpawnStar, BMagic_NotingSpawnWall, BMagic_NotingSpawnActors, BMagic_NotingRelease, BMagic_NotingWait, Effect_WaitThenDamage}};
 
 /* D_801F0B94 */
 Callback g_BMagicEffectModeHandlers[4] = {BMagic_NotingRingUpdate, BMagic_NotingStarUpdate, BMagic_NotingWallUpdate, BMagic_NotingActorUpdate};

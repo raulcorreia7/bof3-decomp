@@ -27,8 +27,9 @@ MATCH static void BMagic_SuddenDeathBurstClose(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_StepOrbit.inc.c"
 
-MATCH static void func_801EF880(void) {
-    BMAGIC_ORBIT_BATTLER_AND_CLEAR(func_801F03B0);
+/* func_801EF880 */
+MATCH static void BMagic_SuddenDeathBurstEnd(void) {
+    BMAGIC_ORBIT_BATTLER_AND_CLEAR(BMagic_SuddenDeathOrbitClear);
 }
 
 /* func_801EF994 */
@@ -55,11 +56,11 @@ MATCH void BMagic_SuddenDeathMoteDraw(void) {
     g_ScratchPadVectors[0].vy    = 0;
     vec[0].vx                    = 0;
     for (i = 0; i < 4; i++) {
-        g_ScratchPad.cells.halves[0] = D_801F041C[i];
-        g_ScratchPad.cells.halves[1] = D_801F0424[i];
-        g_ScratchPad.cells.halves[2] = D_801F042C[i];
-        g_ScratchPad.cells.halves[3] = D_801F0434[i];
-        g_ScratchPad.cells.halves[4] = ((g_BMagicOrbit->unk_0B + D_801F043C[i]) & 0xF) << 8;
+        g_ScratchPad.cells.halves[0] = g_BMagicSuddenDeathWedgeInner[i];
+        g_ScratchPad.cells.halves[1] = g_BMagicSuddenDeathWedgeOuter[i];
+        g_ScratchPad.cells.halves[2] = g_BMagicSuddenDeathWedgeStartAngles[i];
+        g_ScratchPad.cells.halves[3] = g_BMagicSuddenDeathWedgeEndAngles[i];
+        g_ScratchPad.cells.halves[4] = ((g_BMagicOrbit->unk_0B + g_BMagicSuddenDeathWedgePhases[i]) & 0xF) << 8;
         prim                         = GFX_BeginPolyG3(1);
         g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
@@ -73,14 +74,20 @@ MATCH void BMagic_SuddenDeathMoteDraw(void) {
     }
 }
 
-Callback D_801F040C[4] = {Effect_StartOrbit, BMagic_SuddenDeathBurstClose, Effect_StepOrbit, func_801EF880};
+/* D_801F040C */
+Callback g_BMagicSuddenDeathBurstStepHandlers[4] = {Effect_StartOrbit, BMagic_SuddenDeathBurstClose, Effect_StepOrbit, BMagic_SuddenDeathBurstEnd};
 
-s16 D_801F041C[4] = {96, 48, 96, 48};
+/* D_801F041C */
+s16 g_BMagicSuddenDeathWedgeInner[4] = {96, 48, 96, 48};
 
-s16 D_801F0424[4] = {48, 128, 48, 128};
+/* D_801F0424 */
+s16 g_BMagicSuddenDeathWedgeOuter[4] = {48, 128, 48, 128};
 
-s16 D_801F042C[4] = {256, 1280, 3840, 2816};
+/* D_801F042C */
+s16 g_BMagicSuddenDeathWedgeStartAngles[4] = {256, 1280, 3840, 2816};
 
-s16 D_801F0434[4] = {1024, 1792, 3072, 2304};
+/* D_801F0434 */
+s16 g_BMagicSuddenDeathWedgeEndAngles[4] = {1024, 1792, 3072, 2304};
 
-u8 D_801F043C[4] = {0, 255, 0, 255};
+/* D_801F043C */
+u8 g_BMagicSuddenDeathWedgePhases[4] = {0, 255, 0, 255};

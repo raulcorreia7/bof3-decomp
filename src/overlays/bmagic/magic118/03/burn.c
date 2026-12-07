@@ -1,8 +1,12 @@
 /* magic118: one source file; the bytes show no boundary inside this image. */
 #include "magic118_03.h"
 
-static const StepHandlers5 s_BMagicBurnStepHandlers;
-static Callback            s_BMagicUpdateBurnSpritesModeHandlers[];
+typedef struct BMagicBurnStepHandlers {
+    Callback steps[5];
+} BMagicBurnStepHandlers;
+
+static const BMagicBurnStepHandlers s_BMagicBurnStepHandlers;
+static Callback                     s_BMagicUpdateBurnSpritesModeHandlers[];
 
 static void BMagic_DrawBurnFlameQuads(void);
 static void BMagic_DrawBurnFlameTris(void);
@@ -10,7 +14,7 @@ static void BMagic_DrawBurnSprites(void);
 
 /* func_801EEC18 */
 MATCH static void BMagic_UpdateBurn(void) {
-    StepHandlers5 handlers;
+    BMagicBurnStepHandlers handlers;
 
     handlers = s_BMagicBurnStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
@@ -108,7 +112,8 @@ MATCH static void BMagic_BurnFlameStart(void) {
     }
 }
 
-MATCH static void func_801EF0A4(void) {
+/* func_801EF0A4 */
+MATCH static void BMagic_BurnFlameRise(void) {
     PartyMember* member;
     s32          sum;
 
@@ -122,7 +127,8 @@ MATCH static void func_801EF0A4(void) {
     }
 }
 
-MATCH void func_801EF108(void) {
+/* func_801EF108 */
+MATCH void BMagic_BurnFlameFade(void) {
     PartyMember* member;
     u8           timer;
 
@@ -272,7 +278,8 @@ MATCH static void BMagic_DrawBurnFlameTris(void) {
 }
 
 /* D_801EEC04 */
-static const StepHandlers5 s_BMagicBurnStepHandlers = {{BMagic_SpawnBurnFlames, BMagic_ApplyBurnDamage, Effect_NextStepOnWorkLastTick, Effect_CountDownTimerNextStep, Effect_MarkDamagedOnZeroTick}};
+static const BMagicBurnStepHandlers s_BMagicBurnStepHandlers = {
+    {BMagic_SpawnBurnFlames, BMagic_ApplyBurnDamage, Effect_NextStepOnWorkLastTick, Effect_CountDownTimerNextStep, Effect_MarkDamagedOnZeroTick}};
 
 /* D_801EFCD4 */
-static Callback s_BMagicUpdateBurnSpritesModeHandlers[3] = {BMagic_BurnFlameStart, func_801EF0A4, func_801EF108};
+static Callback s_BMagicUpdateBurnSpritesModeHandlers[3] = {BMagic_BurnFlameStart, BMagic_BurnFlameRise, BMagic_BurnFlameFade};

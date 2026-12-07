@@ -53,33 +53,39 @@ ASSERT_SIZE(AreaLighthouseTrailWork, 0x1284);
 
 #define AREA_LIGHTHOUSE_TRAIL AREA_WORK_AS(AreaLighthouseTrailWork)
 
-extern u8  D_801F6250[];
-extern u8  D_801F6278[];
-extern u8  D_801F627D[];
-extern u8  D_801F6298[];
-extern u8  D_801F62A0[];
+extern Callback D_801F6250[];
+extern Callback D_801F6260[];
+extern Callback D_801F6268[];
+extern Callback D_801F6270[];
+extern u8       D_801F6278[];
+extern u8       D_801F627D[];
+extern Callback D_801F6284[];
+extern u8       D_801F6298[];
+extern u8       D_801F62A0[];
+extern Callback D_801F62A8[];
+extern Callback D_801F62BC[];
 /* The two sprite tables the step draws index by the timer's low two bits. */
-extern s32 D_801F62CC[];
-extern s32 D_801F62DC[];
-extern u8  D_801F62EC[];
+extern s32      D_801F62CC[];
+extern s32      D_801F62DC[];
+extern u8       D_801F62EC[];
 /* The two 4-byte trigger records, one byte view per field so each read keeps its
  * own address pair: the cell x and y, the scene mode byte and the flag id to toggle. */
-extern u8  D_801F6B14[];
-extern u8  D_801F6B15[];
-extern u8  D_801F6B16[];
-extern u8  D_801F6B17[];
-extern u8  D_801F6B28[];
-extern u8  D_801F6B30[];
-extern u8  D_801F6B38[];
-extern u8  D_801F6B40[];
-extern u8  D_801F6B48[];
-extern u8  D_801F6B50[];
-extern u8  D_801F6B58[];
+extern u8       D_801F6B14[];
+extern u8       D_801F6B15[];
+extern u8       D_801F6B16[];
+extern u8       D_801F6B17[];
+extern u8       D_801F6B28[];
+extern u8       D_801F6B30[];
+extern u8       D_801F6B38[];
+extern u8       D_801F6B40[];
+extern u8       D_801F6B48[];
+extern u8       D_801F6B50[];
+extern u8       D_801F6B58[];
 /* The twelve signed offset pairs the script row's entry byte selects. */
-extern s8  D_801F6B60[][2];
-extern u8  D_801F6B6C;
-extern u8  D_801F6B70;
-extern u8  D_801F6B74;
+extern s8       D_801F6B60[][2];
+extern u8       D_801F6B6C;
+extern u8       D_801F6B70;
+extern u8       D_801F6B74;
 
 /* The spin-step draw reads six arguments from its two callers; the shared area.h cannot carry it
  * because three other images give Area_LighthouseTraceShift no arguments. */

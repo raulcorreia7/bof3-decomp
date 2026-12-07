@@ -6,7 +6,7 @@ static void Battle_StartPoseActor(void);
 
 /* func_801E63C0 */
 MATCH void Battle_UpdateScreenFlash(void) {
-    StepHandlers3 handlers;
+    BattleScreenEffectStepHandlers handlers;
 
     handlers = g_BattleScreenFlashStepHandlers;
     handlers.steps[((u8*)(D_801EC2E0))[1]]();
@@ -127,7 +127,7 @@ MATCH static void Battle_PlayPoseActor(void) {
 
 /* func_801E6930 */
 MATCH void Battle_UpdateScreenFade(void) {
-    StepHandlers3 handlers;
+    BattleScreenEffectStepHandlers handlers;
 
     handlers = g_BattleScreenFadeStepHandlers;
     handlers.steps[((u8*)(D_801EC2E0))[1]]();
@@ -177,7 +177,7 @@ MATCH void Battle_HoldScreenFade(void) {
 
 /* func_801E6AA0 */
 MATCH void Battle_DispatchScreenEffectMode(void) {
-    StepHandlers3 handlers;
+    BattleScreenEffectStepHandlers handlers;
 
     handlers = g_BattleScreenEffectModeStepHandlers;
     handlers.steps[SELF(PartyMember)->header.mode]();

@@ -9,6 +9,8 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
+Effect_RunSlots = { addr = 0x801EEC10, type = "func", source = "Dispatches the overlay mode handler, then updates every active effect slot." }
 BMagic_MeteorStrikeInit = { addr = 0x801EED18, type = "func", source = "Centres the camera, faces the effect by the side the target selector picks, starts the meteor effect, sets STP on the palette rows the effect uses and plays the first sound." }
 Effect_RequestTargetOnTimerZero = { addr = 0x801EEF3C, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero asks the target selector for targets (Battle_ApplyDamageFlags with 0x10) and advances header.mode (byte 0x01) in magic226 (MeteorStrike)." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEFA4, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic226 (MeteorStrike)." }
@@ -39,8 +41,9 @@ Actor_Clear = { addr = 0x801F0BF0, type = "func", source = "Clears the effect wo
 g_BMagicEffectModeHandlers = { addr = 0x801F0C40, source = "Handlers of magic226 (MeteorStrike), run by header.mode (byte 0x01)." }
 g_BMagicMeteorStrikeStepHandlers = { addr = 0x801F0C44, source = "The steps of the meteor effect: start, fall, swing the camera, start the tint, end." }
 g_BMagicMeteorStrikeFragmentTints = { addr = 0x801F0C58, source = "The tint byte each group of eight fragments starts with." }
+g_BMagicMeteorWaveTimers = { addr = 0x801F0C5C, type = "u8", source = "Duration timers for each Meteor Strike meteor wave." }
 s_BMagicMeteorStrikeSlotModeHandlers = { addr = 0x801F0C60, source = "The handlers of the slot table, run by header.mode: fragment and ring." }
 s_BMagicMeteorStrikeFragmentRiseSpeeds = { addr = 0x801F0C68, source = "The four rise speeds (z velocity) a fragment's arc picks by its ticker." }
 s_BMagicMeteorStrikeFragmentStepHandlers = { addr = 0x801F0C78, source = "The steps of a fragment: launch, rise, fall." }
 s_BMagicMeteorStrikeRingStepHandlers = { addr = 0x801F0C84, source = "The steps of the ring: place, rise, fade." }
-D_801F0C90 = { addr = 0x801F0C90, source = "Effect slot table of the magic226 effect, scanned by BMagic_AllocEffect." }
+g_BMagicMeteorEffects = { addr = 0x801F0C90, source = "Effect slot table of the magic226 effect, scanned by BMagic_AllocEffect." }

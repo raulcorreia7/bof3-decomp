@@ -1,7 +1,11 @@
 /* magic052: one source file; the bytes show no boundary inside this image. */
 #include "magic052_03.h"
 
-static const StepHandlers3 s_BMagicOvumChildStepHandlers;
+typedef struct BMagicOvumChildStepHandlers {
+    Callback steps[3];
+} BMagicOvumChildStepHandlers;
+
+static const BMagicOvumChildStepHandlers s_BMagicOvumChildStepHandlers;
 
 static void BMagic_OvumChildUpdate(void);
 static void BMagic_OvumChildUpdate(void);
@@ -57,7 +61,8 @@ MATCH static void BMagic_OvumEnd(void) {
     }
 }
 
-MATCH void func_801EEE94(void) {
+/* func_801EEE94 */
+MATCH void BMagic_OvumSlotUpdate(void) {
     Callback handlers[2];
 
     handlers[0] = BMagic_OvumChildUpdate;
@@ -66,7 +71,7 @@ MATCH void func_801EEE94(void) {
 
 /* func_801EEEE0 */
 MATCH static void BMagic_OvumChildUpdate(void) {
-    StepHandlers3 handlers = s_BMagicOvumChildStepHandlers;
+    BMagicOvumChildStepHandlers handlers = s_BMagicOvumChildStepHandlers;
 
     g_Scripts = BATTLE_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -106,7 +111,8 @@ MATCH static void BMagic_OvumChildStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EF070(void) {
+/* func_801EF070 */
+MATCH static void BMagic_OvumChildPlay(void) {
     PartyMember* work;
 
     if (Script_AnimStepLoop() != 0u) {
@@ -123,4 +129,4 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801EEC10 */
-static const StepHandlers3 s_BMagicOvumChildStepHandlers = {{BMagic_OvumChildStart, func_801EF070, Effect_End}};
+static const BMagicOvumChildStepHandlers s_BMagicOvumChildStepHandlers = {{BMagic_OvumChildStart, BMagic_OvumChildPlay, Effect_End}};

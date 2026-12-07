@@ -4,7 +4,7 @@
 static void Scene_PulseVoiceVolume(u16 phase);
 
 /* func_801F9570 */
-MATCH void Scene_Mode4Run(void) {
+MATCH void Scene_RunFreighterArrival(void) {
     u8* state;
 
     switch (g_ScenarioState.sub_step) {
@@ -20,12 +20,12 @@ MATCH void Scene_Mode4Run(void) {
             break;
         case 10:
             if (g_ScriptVars[0] == 0x10) {
-                D_801FBFEC = Actor_SpawnAt(4, 5, D_80181B28[g_Game.members[0].chr.character_id], g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, g_Game.members[0].pos.z.fixed);
+                g_SceneActorSlot = Actor_SpawnAt(4, 5, D_80181B28[g_Game.members[0].chr.character_id], g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, g_Game.members[0].pos.z.fixed);
                 g_ScenarioState.sub_step = 11;
             }
             break;
         case 11:
-            if (!(g_SpawnedActors[D_801FBFEC].header.flags & 1)) {
+            if (!(g_SpawnedActors[g_SceneActorSlot].header.flags & 1)) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(g_SceneFlags, 0xD);
                 g_ScenarioState.step     = 0;
@@ -125,7 +125,7 @@ MATCH void Scene_Mode4Run(void) {
 }
 
 /* func_801F9A44 */
-MATCH void Scene_Mode5Run(void) {
+MATCH void Scene_RunRadioTuning(void) {
     u8   index;
     u32  angle;
     u32* angle_cell;

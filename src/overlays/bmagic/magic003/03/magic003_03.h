@@ -47,8 +47,9 @@ extern u8                       D_801F0B04[];
 extern RectU16 g_BMagicSuperComboBoxes[];
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801F0B38[];
-#define BMAGIC_EFFECT_SLOTS D_801F0B38
+/* D_801F0B38 */
+extern BattleEffect g_BMagicSuperComboEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicSuperComboEffects
 #define BMAGIC_EFFECT_COUNT 32
 
 void BMagic_SuperComboEnd(void);

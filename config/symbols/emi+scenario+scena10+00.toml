@@ -2,6 +2,8 @@
 UI_WindowDrawPanelBox = { addr = 0x80159B9C, type = "func", source = "Draws a window panel box at x, y of w by h tiles: a dark translucent tile, the window texture in the current style over it, a grey outline and a darker line outside each edge. The resident image owns the body." }
 g_SceneOverlayHeader = { addr = 0x801F6C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
 g_FormatString = { addr = 0x801F6C04, source = "Start of the scena10 string data: the %s format used to print an item name; the %02d and %2d formats follow." }
+g_SceneCountFormat = { addr = 0x801F6C08, source = "Two-digit decimal format string for item counts in the parts window." }
+g_ScenePartCountFormat = { addr = 0x801F6C10, source = "Prefix and two-digit format string for ship part counts on the parts board." }
 jtbl_801F6C18 = { addr = 0x801F6C18, type = "Callback", source = "The switch table of func_801F86D8: the jump targets of its jr dispatch." }
 jtbl_801F6C50 = { addr = 0x801F6C50, type = "Callback", source = "The switch table of func_801F8C00: the jump targets of its jr dispatch." }
 jtbl_801F6CB8 = { addr = 0x801F6CB8, type = "Callback", source = "The switch table of func_801F95B8: the jump targets of its jr dispatch." }
@@ -25,45 +27,52 @@ Scene_PartsBoardShow = { addr = 0x801F7758, type = "func", source = "draws the b
 Scene_PartsBoardDrawFrame = { addr = 0x801F781C, type = "func", source = "tiles FT4 glyphs over the board" }
 Scene_PartsBoardDrawCorner = { addr = 0x801F79E8, type = "func", source = "16x16 FT4 corner piece" }
 Scene_PartsBoardDrawCounts = { addr = 0x801F7AD4, type = "func", source = "counts of items 0x4E..0x55 in the board window" }
+Scene_PartsBoardDrawLegend = { addr = 0x801F7C34, type = "func", source = "Draws the button legend quad inside the ship parts selection window." }
 Scene_PartsBoardDrawWindow = { addr = 0x801F7DDC, type = "func", source = "draws the list window with text and cursor" }
 Scene_RunFrame = { addr = 0x801F7F50, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
-Scene_SelectFrameHandler1 = { addr = 0x801F7F8C, type = "func", source = "Sets the scene frame handler index D_80146872 to 1." }
+Scene_ModeStart = { addr = 0x801F7F8C, type = "func", source = "Advances the scenario frame mode from startup to area entry." }
 Scene_ModeEnterArea = { addr = 0x801F7FA0, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
-Scene_ModeEnterAreaSetup = { addr = 0x801F8550, type = "func", source = "sets the party, scroll target and camera of the entered area" }
+Scene_SetupGarrFlashback = { addr = 0x801F8550, type = "func", source = "Sets up the party, camera pan, and BGM for Garr's Angel Tower flashback." }
 Scene_ModeRun = { addr = 0x801F8694, type = "func", source = "dispatches the state_04 table" }
-Scene_ModeIdle = { addr = 0x801F86D0, type = "func", source = "scene mode 0 of the state_04 table, in the scena10_00 unit" }
-Scene_Mode1Run = { addr = 0x801F86D8, type = "func", source = "runs entry 1 of the scene mode table" }
-Scene_Mode2Run = { addr = 0x801F8C00, type = "func", source = "runs entry 2 of the scene mode table" }
-Scene_Mode3Run = { addr = 0x801F95B8, type = "func", source = "runs entry 3 of the scene mode table" }
-Scene_SpawnFromRecord = { addr = 0x801F9FC4, type = "func", source = "spawns the field actor of the record when a slot is free" }
-Scene_Mode4Run = { addr = 0x801FA010, type = "func", source = "runs entry 4 of the scene mode table" }
+Scene_ModeIdle = { addr = 0x801F86D0, type = "func", source = "Idle scenario step handler." }
+Scene_RunGarrFlashback = { addr = 0x801F86D8, type = "func", source = "Runs Garr's monochrome Angel Tower flashback with Deis." }
+Scene_RunDeisMeeting = { addr = 0x801F8C00, type = "func", source = "Runs the Deis chamber awakening and conversation cutscene." }
+Scene_RunGuildDock = { addr = 0x801F95B8, type = "func", source = "Runs the Machine Guild dock arrival, Memo handoff, and ship parts briefing." }
+Scene_SpawnDockActor = { addr = 0x801F9FC4, type = "func", source = "Spawns the Machine Guild dock NPC when a field actor slot is free." }
+Scene_RunShipParts = { addr = 0x801FA010, type = "func", source = "Runs the ship parts turn-in board and Steel Beach departure." }
 Scene_FirstPartCount = { addr = 0x801FA5EC, type = "func", source = "first nonzero count of items 0x4E..0x55" }
 Scene_HasEnoughParts = { addr = 0x801FA644, type = "func", source = "every part count reaches its minimum" }
-Scene_Mode5Run = { addr = 0x801FA6BC, type = "func", source = "runs entry 5 of the scene mode table" }
-Scene_Mode6Run = { addr = 0x801FA98C, type = "func", source = "runs entry 6 of the scene mode table" }
+Scene_RunAnglerFight = { addr = 0x801FA6BC, type = "func", source = "Runs the Steel Beach Angler encounter sequence." }
+Scene_RunSeaVoyage = { addr = 0x801FA98C, type = "func", source = "Runs the Black Ship sea voyage, barrier cutscene, and return to Rhapala Dock." }
 Scene_ShakeCameraY = { addr = 0x801FC220, type = "func", source = "shifts the camera y by the shake steps while shaking" }
-Scene_Mode7Run = { addr = 0x801FC280, type = "func", source = "runs entry 7 of the scene mode table" }
-Scene_Mode10Run = { addr = 0x801FC830, type = "func", source = "runs entry 10 of the scene mode table" }
-Scene_Mode11Run = { addr = 0x801FC8A0, type = "func", source = "runs entry 11 of the scene mode table" }
-Scene_Mode12Run = { addr = 0x801FC900, type = "func", source = "runs entry 12 of the scene mode table" }
-Scene_Mode5MemberMessage = { addr = 0x801FD278, type = "func", source = "message of the first listed member present" }
-Scene_Mode2MemberMessage = { addr = 0x801FD31C, type = "func", source = "message of the first listed member present" }
-Scene_Mode3MemberMessage = { addr = 0x801FD3C0, type = "func", source = "message of the first listed member present" }
+Scene_RunZigVoyage = { addr = 0x801FC280, type = "func", source = "Runs the Zig boat launch from Steel Beach and chapter advance." }
+Scene_RunCaveTrigger = { addr = 0x801FC830, type = "func", source = "Sets up the Tidal Caves follow-up party script after its message." }
+Scene_RunTowerEntry = { addr = 0x801FC8A0, type = "func", source = "Runs the Angel Tower exterior entry setup when Garr is in the party." }
+Scene_RunTidalCaves = { addr = 0x801FC900, type = "func", source = "Runs the Tidal Caves exterior camera shake and receding tide cutscene." }
+Scene_RunGaistDuel = { addr = 0x801FCD80, type = "func", source = "Runs the Cliff Gaist confrontation, scripted duel, and aftermath." }
+Scene_GetAnglerMessage = { addr = 0x801FD278, type = "func", source = "Selects the Steel Beach Angler dialogue for the first matching party member." }
+Scene_GetDeisMessage = { addr = 0x801FD31C, type = "func", source = "Selects the Deis chamber dialogue for the first matching party member." }
+Scene_GetDockMessage = { addr = 0x801FD3C0, type = "func", source = "Selects the Machine Guild dock dialogue for the first matching party member." }
 Scene_DispatchActor = { addr = 0x801FD464, type = "func", source = "dispatches a scenario actor to its callback handler" }
-Scene_SetupParty1 = { addr = 0x801FD4A4, type = "func", source = "sets the script active and setup party 1" }
-Scene_SetupParty4 = { addr = 0x801FD4CC, type = "func", source = "sets the script active and setup party 4" }
-Scene_Mode2Begin = { addr = 0x801FD4F4, type = "func", source = "trigger that sets the scene mode to 2 at step 0" }
-Scene_Mode3BeginAtStep10 = { addr = 0x801FD528, type = "func", source = "trigger that sets the scene mode to 3 at step 10" }
+Scene_SetupDockParty = { addr = 0x801FD4A4, type = "func", source = "Locks script input and sets up the dock arrival party script." }
+Scene_SetupPartsParty = { addr = 0x801FD4CC, type = "func", source = "Locks script input and sets up the ship parts party script." }
+Scene_BeginDeisMeeting = { addr = 0x801FD4F4, type = "func", source = "Starts the Deis chamber meeting cutscene." }
+Scene_BeginDockBriefing = { addr = 0x801FD528, type = "func", source = "Starts the Machine Guild dock ship parts briefing." }
+Scene_UnlockPartsHunt = { addr = 0x801FD568, type = "func", source = "Starts the dock actor script and sets the flag unlocking the ship parts hunt." }
 Scene_PickUpItem = { addr = 0x801FD5C0, type = "func", source = "picks up the item hidden at the actor's cell" }
 Scene_SelectPickupScript = { addr = 0x801FD734, type = "func", source = "selects the script by the pickup trigger flag" }
 Scene_SpawnPartsWindows = { addr = 0x801FD814, type = "func", source = "spawns the type 0x5D windows actor" }
-Scene_SetupParty10 = { addr = 0x801FD95C, type = "func", source = "setup party 10 then the pose" }
-Scene_SetFlag25 = { addr = 0x801FDA74, type = "func", source = "sets Flag 25" }
-Scene_Mode10BeginAtStep1 = { addr = 0x801FDA9C, type = "func", source = "trigger that sets the scene mode to 10 at step 1" }
+Scene_BeginShipLaunch = { addr = 0x801FD95C, type = "func", source = "Starts the ship launch actor script and sets the voyage launch flag." }
+Scene_BeginShipReturn = { addr = 0x801FD9B4, type = "func", source = "Starts the ship return actor script and sets the voyage launch flag." }
+Scene_AdvanceVoyageStep = { addr = 0x801FDA0C, type = "func", source = "Sets the Steel Beach voyage flag and advances the sea voyage sub-step." }
+Scene_MarkVoyageFlag = { addr = 0x801FDA74, type = "func", source = "Sets the sea voyage progress flag." }
+Scene_BeginCaveTrigger = { addr = 0x801FDA9C, type = "func", source = "Starts the Tidal Caves trigger follow-up." }
+Scene_BeginGaistTalk = { addr = 0x801FDAD4, type = "func", source = "Clears the trigger actor and starts the Cliff Gaist dialogue step." }
 Scene_Scenario10TestStepTrigger = { addr = 0x801FDB14, type = "func", source = "Scenario 10's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario10TestArriveTrigger = { addr = 0x801FE00C, type = "func", source = "Scenario 10's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
+Scene_HasGarr = { addr = 0x801FE2B0, type = "func", source = "Reports whether Garr is currently in the active party." }
 Scene_JoinPartyRyuAdultGarrNinaAdult = { addr = 0x801FE314, type = "func", source = "Streams the EMI family for adult Ryu, Garr and adult Nina, empties g_Game.party_size and joins the three in that order with Party_MemberJoin, without the palette restage of Scene_SetPartyRyuAdultGarrNinaAdult." }
-Party_LoadAndJoinRyuMomoAdult = { addr = 0x801FE360, type = "func", source = "Removes the whole party, loads the adult Ryu, Momo and Nina archives, empties the party and joins adult Ryu and Momo." }
+Party_LoadRyuMomo = { addr = 0x801FE360, type = "func", source = "Removes the whole party, loads the adult Ryu, Momo and Nina archives, empties the party and joins adult Ryu and Momo." }
 Party_JoinNinaAdult = { addr = 0x801FE3F8, type = "func", source = "Adds Nina Adult to the party." }
 Party_JoinMomo = { addr = 0x801FE418, type = "func", source = "Adds Momo to the party." }
 Party_RestoreSavedMembers = { addr = 0x801FE438, type = "func", source = "Loads the archives of the saved party and joins each saved member but adult Ryu." }
@@ -73,8 +82,23 @@ Scene_RemoveMomo = { addr = 0x801FE614, type = "func", source = "Removes charact
 Party_KeepOnlyRyuAdult = { addr = 0x801FE63C, type = "func", source = "Removes every member of the party but adult Ryu and loads the palettes." }
 Scene_StashPartyExceptRyuAdult = { addr = 0x801FE6F4, type = "func", source = "Copies the character ids of the party into D_80144908, removes every listed member except adult Ryu (7) and runs Party_LoadPalettes." }
 g_ItemWindowBoxes = { addr = 0x801FE7CC, source = "The window rectangles of the scena10 item scene: outlines, name rows and panels, read by the draw and grow handlers." }
+g_ScenePartSpriteOffset = { addr = 0x801FE804, source = "Screen x and y offset of the ship part preview sprite inside its panel." }
+g_ScenePartCursorPos = { addr = 0x801FE808, source = "Base screen x and y coordinates for the ship parts selection cursor." }
 g_SceneEntityDispatch = { addr = 0x801FE80C, source = "scenario entity dispatch table" }
 g_SceneActorModeHandlers = { addr = 0x801FE820, source = "table of Scene_UpdateActorMode" }
+g_ScenePartGlyphPos = { addr = 0x801FE848, source = "Board-relative positions of the installed ship part indicator glyphs." }
+g_ScenePartsTitle = { addr = 0x801FE874, source = "Title text drawn in the ship parts selection window." }
+g_ScenePartPickups = { addr = 0x801FE894, source = "Cell coordinates, flags, and scripts for the 16 hidden ship part pickups." }
 g_SceneFrameHandlers = { addr = 0x801FE8F4, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FE900, source = "table of Scene_ModeRun" }
+g_SceneDockNpcSpawn = { addr = 0x801FE938, source = "Spawn bytes and lookup payload for the Machine Guild dock NPC." }
+g_SceneShakeOffsets = { addr = 0x801FE94C, source = "Vertical camera shake offsets indexed by the frame counter." }
+g_SceneAnglerCharIds = { addr = 0x801FE950, source = "Party character priority order for the Steel Beach Angler dialogue." }
+g_SceneAnglerMessages = { addr = 0x801FE954, source = "Area message ids paired with each party member for the Angler encounter." }
+g_SceneDeisCharIds = { addr = 0x801FE95C, source = "Party character priority order for the Deis chamber dialogue." }
+g_SceneDeisMessages = { addr = 0x801FE964, source = "Area message ids paired with each party member for the Deis chamber." }
+g_SceneDockCharIds = { addr = 0x801FE970, source = "Party character priority order for the Machine Guild dock dialogue." }
+g_SceneDockMessages = { addr = 0x801FE974, source = "Area message ids paired with each party member at the Machine Guild dock." }
 g_SceneActorDispatch = { addr = 0x801FE97C, source = "scenario actor dispatch table" }
+g_SceneCameraActorSlot = { addr = 0x801FE9D8, source = "Active spawned actor slot for Scenario 10 camera and UI sequences." }
+g_SceneCameraShaking = { addr = 0x801FE9DC, source = "Flag enabling vertical camera shake during boat and cave cutscenes." }

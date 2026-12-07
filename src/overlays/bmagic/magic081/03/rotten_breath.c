@@ -3,16 +3,24 @@
 
 static void BMagic_RottenBreathMoteUpdate(void);
 
-static const StepHandlers4 s_BMagicRottenBreathStepHandlers;
-static const StepHandlers3 D_801EEC14;
-static const StepHandlers4 s_BMagicRottenBreathMoteStepHandlers;
+typedef struct BMagicRottenBreathStepHandlers {
+    Callback steps[4];
+} BMagicRottenBreathStepHandlers;
+
+typedef struct BMagicRottenBreathCloudStepHandlers {
+    Callback steps[3];
+} BMagicRottenBreathCloudStepHandlers;
+
+static const BMagicRottenBreathStepHandlers      s_BMagicRottenBreathStepHandlers;
+static const BMagicRottenBreathCloudStepHandlers s_BMagicRottenBreathCloudStepHandlers;
+static const BMagicRottenBreathStepHandlers      s_BMagicRottenBreathMoteStepHandlers;
 
 /* func_801EEC30 */
 MATCH static void BMagic_UpdateRottenBreath(void) {
-    StepHandlers4 handlers = s_BMagicRottenBreathStepHandlers;
-    PartyMember*  saved_task;
-    PartyMember*  saved_battler;
-    u8            i;
+    BMagicRottenBreathStepHandlers handlers = s_BMagicRottenBreathStepHandlers;
+    PartyMember*                   saved_task;
+    PartyMember*                   saved_battler;
+    u8                             i;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
@@ -106,9 +114,9 @@ MATCH static void BMagic_RottenBreathEnd(void) {
 
 /* func_801EF058 */
 MATCH static void BMagic_RottenBreathCloudUpdate(void) {
-    StepHandlers3 handlers;
+    BMagicRottenBreathCloudStepHandlers handlers;
 
-    handlers = D_801EEC14;
+    handlers = s_BMagicRottenBreathCloudStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 
@@ -173,7 +181,7 @@ MATCH static void BMagic_RottenBreathAimRun(void) {
 
 /* func_801EF330 */
 MATCH static void BMagic_RottenBreathMoteUpdate(void) {
-    StepHandlers4 handlers;
+    BMagicRottenBreathStepHandlers handlers;
 
     handlers = s_BMagicRottenBreathMoteStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
@@ -277,13 +285,16 @@ MATCH static void BMagic_RottenBreathMoteDraw(void) {
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* D_801EEC04 */
-static const StepHandlers4 s_BMagicRottenBreathStepHandlers = {{BMagic_RottenBreathStart, BMagic_RottenBreathWaitScript, BMagic_RottenBreathCloudSpawn, BMagic_RottenBreathEnd}};
-static const StepHandlers3 D_801EEC14                       = {{BMagic_RottenBreathCloudStart, BMagic_RottenBreathCloudSpawnMotes, Effect_TickOnZeroTick}};
+static const BMagicRottenBreathStepHandlers      s_BMagicRottenBreathStepHandlers = {{BMagic_RottenBreathStart, BMagic_RottenBreathWaitScript, BMagic_RottenBreathCloudSpawn, BMagic_RottenBreathEnd}};
+/* D_801EEC14 */
+static const BMagicRottenBreathCloudStepHandlers s_BMagicRottenBreathCloudStepHandlers = {{BMagic_RottenBreathCloudStart, BMagic_RottenBreathCloudSpawnMotes, Effect_TickOnZeroTick}};
 
 /* D_801EEC20 */
-static const StepHandlers4 s_BMagicRottenBreathMoteStepHandlers = {{BMagic_RottenBreathMoteStart, BMagic_RottenBreathMoteSwirl, BMagic_RottenBreathMoteFly, BMagic_RottenBreathMoteEnd}};
+static const BMagicRottenBreathStepHandlers s_BMagicRottenBreathMoteStepHandlers = {
+    {BMagic_RottenBreathMoteStart, BMagic_RottenBreathMoteSwirl, BMagic_RottenBreathMoteFly, BMagic_RottenBreathMoteEnd}};
 
 /* D_801EFA84 */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_RottenBreathCloudUpdate, BMagic_RottenBreathAimRun};
 
-BattleEffect D_801EFA8C[48] = {0};
+/* D_801EFA8C */
+BattleEffect g_BMagicRottenBreathEffects[48] = {0};

@@ -12,7 +12,8 @@ Callback g_BMagicEffectModeHandlers[2] = {BMagic_MolassesFanUpdate, BMagic_Molas
 /* D_801F0030 */
 Callback g_BMagicMolassesFanStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
 
-s32 D_801F003C[8] = {0, 0, 8, 8, 16, 16, 0, 0};
+/* D_801F003C */
+s32 g_BMagicMolassesBandPhases[8] = {0, 0, 8, 8, 16, 16, 0, 0};
 
 /* D_801F005C */
-Callback g_BMagicMolassesWaveStepHandlers[4] = {Effect_CountDownTimerStep, Effect_CountUpAndStepAt32, BMagic_MolassesWaveWait, BMagic_MolassesWaveEnd};
+Callback g_BMagicMolassesWaveStepHandlers[4] = {Effect_CountDownTimerStep, Effect_HoldWaveStep, BMagic_MolassesWaveWait, BMagic_MolassesWaveEnd};

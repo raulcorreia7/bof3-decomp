@@ -1,5 +1,6 @@
 ["emi/scenario/scena12/00"]
 g_SceneOverlayHeader = { addr = 0x801F6C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
+g_SceneCounterFormat = { addr = 0x801F6C04, source = "Three-digit decimal format string for the Black Ship boost counter." }
 jtbl_801F6C0C = { addr = 0x801F6C0C, type = "Callback", source = "The switch table of func_801F7F78: the jump targets of its jr dispatch." }
 jtbl_801F6C3C = { addr = 0x801F6C3C, type = "Callback", source = "The switch table of func_801F7F78: the jump targets of its jr dispatch." }
 jtbl_801F6C6C = { addr = 0x801F6C6C, type = "Callback", source = "The switch table of func_801F7F78: the jump targets of its jr dispatch." }
@@ -20,6 +21,7 @@ jtbl_801F70B4 = { addr = 0x801F70B4, type = "Callback", source = "The switch tab
 Scene_DispatchEntity = { addr = 0x801F7174, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F717C = { addr = 0x801F717C, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_RunActorStep = { addr = 0x801F71B8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_BoostCounterInit = { addr = 0x801F71FC, type = "func", source = "Randomly picks the boost counter tick rate and advances the counter actor." }
 Scene_StepCounter = { addr = 0x801F7240, type = "func", source = "runs the scenario step counter macro" }
 Scene_StartScript = { addr = 0x801F7348, type = "func", source = "starts the scenario script macro" }
 Scene_RunActorStep_801F73CC = { addr = 0x801F73CC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
@@ -29,13 +31,24 @@ Scene_BoostCounterRun = { addr = 0x801F759C, type = "func", source = "draws the 
 Scene_BoostCounterDraw = { addr = 0x801F75EC, type = "func", source = "draws the header bar and the boost counter number" }
 Menu_DrawHeaderBar = { addr = 0x801F765C, type = "func", source = "Draws the header bar window from x, y, width and height with window_style (the callers pass the master menu frame rect and D_80144952)." }
 Scene_UpdateActorMode = { addr = 0x801F7BA8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_BeamStart = { addr = 0x801F7BEC, type = "func", source = "Initializes the Black Ship beam effect timer, plays its start SE, and advances mode." }
+Scene_BeamUpdate = { addr = 0x801F7C24, type = "func", source = "Draws the orbiting Black Ship beam line until frame 330 and plays its end SE." }
 Scene_ClearActor = { addr = 0x801F7E14, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_DrawBeamLine = { addr = 0x801F7E34, type = "func", source = "draws one additive line between two projected points at a shade" }
 Scene_RunFrame = { addr = 0x801F7F28, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
-Scene_SelectFrameHandler1 = { addr = 0x801F7F64, type = "func", source = "Sets the scene frame handler index D_80146872 to 1." }
+Scene_ModeStart = { addr = 0x801F7F64, type = "func", source = "Advances the scenario frame mode from startup to area entry." }
+Scene_ModeEnterArea = { addr = 0x801F7F78, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F886C, type = "func", source = "dispatches the state_04 table" }
-Scene_ModeIdle = { addr = 0x801F88A8, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
-Scene_ModeIdle_801F89FC = { addr = 0x801F89FC, type = "func", source = "scene mode 3 of the state_04 table, in the scene_modes unit" }
+Scene_ModeIdle = { addr = 0x801F88A8, type = "func", source = "Idle scenario step handler." }
+Scene_RunShipTalk = { addr = 0x801F88B0, type = "func", source = "Runs the Black Ship post-dialogue script handoff." }
+Scene_RunBeachPrompt = { addr = 0x801F894C, type = "func", source = "Displays the Steel Beach departure warning messages." }
+Scene_ModeIdle_801F89FC = { addr = 0x801F89FC, type = "func", source = "Idle scenario step handler." }
+Scene_RunShipBoarding = { addr = 0x801F8A04, type = "func", source = "Runs the Black Ship boarding sequence, Mariner flashback, and party selection." }
+Scene_RunBoostGame = { addr = 0x801F9680, type = "func", source = "Runs the Black Ship boost counter minigame and launch preparation." }
+Scene_RunShipLaunch = { addr = 0x801F9F0C, type = "func", source = "Runs the Black Ship sea launch and interior deck tour cutscene." }
+Scene_RunShipDeck = { addr = 0x801FA7DC, type = "func", source = "Runs the Black Ship switch unlock, deck cutscene, and party swap." }
+Scene_RunShipCabins = { addr = 0x801FAE04, type = "func", source = "Runs the Black Ship cabin rest prompt, party swap sync, and room dialogue." }
+Scene_RunAmmonite = { addr = 0x801FB864, type = "func", source = "Runs the Ammonite chase, scripted battle, and arrival at Kombinat." }
 Scene_DispatchActor = { addr = 0x801FC574, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_ModeIdle_801FC5B4 = { addr = 0x801FC5B4, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_ModeIdle_801FC5BC = { addr = 0x801FC5BC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
@@ -43,18 +56,21 @@ Scene_ModeIdle_801FC5C4 = { addr = 0x801FC5C4, type = "func", source = "An empty
 Scene_ModeIdle_801FC5CC = { addr = 0x801FC5CC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_ModeIdle_801FC5D4 = { addr = 0x801FC5D4, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_ModeIdle_801FC5DC = { addr = 0x801FC5DC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
-Scene_Mode1Begin = { addr = 0x801FC5E4, type = "func", source = "trigger that sets the scene mode to 1 at step 0" }
+Scene_BeginShipEvent = { addr = 0x801FC5E4, type = "func", source = "Locks script input and starts the Black Ship dialogue step." }
 Scene_ModeIdle_801FC630 = { addr = 0x801FC630, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_ModeIdle_801FC638 = { addr = 0x801FC638, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
-Scene_Mode4BeginAtStep20 = { addr = 0x801FC640, type = "func", source = "trigger that sets the scene mode to 4 at step 20" }
-Scene_Mode5BeginAtStep20 = { addr = 0x801FC690, type = "func", source = "trigger that sets the scene mode to 5 at step 20" }
-Scene_Mode5BeginAtStep2 = { addr = 0x801FC6E0, type = "func", source = "trigger that sets the scene mode to 5 at step 2" }
-Scene_Mode8Begin = { addr = 0x801FC738, type = "func", source = "trigger that sets the scene mode to 8 at step 0" }
-Scene_Mode8BeginAtStep30 = { addr = 0x801FC784, type = "func", source = "trigger that sets the scene mode to 8 at step 30" }
-Scene_Mode1BeginAtStep10 = { addr = 0x801FC7D4, type = "func", source = "trigger that sets the scene mode to 1 at step 10" }
+Scene_BeginShipBoarding = { addr = 0x801FC640, type = "func", source = "Starts the Black Ship boarding and Mariner flashback sequence." }
+Scene_CheckBoostCount = { addr = 0x801FC690, type = "func", source = "Evaluates the player's Black Ship boost counter result." }
+Scene_ShowBoostCounter = { addr = 0x801FC6E0, type = "func", source = "Spawns the Black Ship boost counter HUD display." }
+Scene_BeginCabinRest = { addr = 0x801FC738, type = "func", source = "Starts the Black Ship cabin rest prompt." }
+Scene_BeginCabinTalk = { addr = 0x801FC784, type = "func", source = "Starts the Black Ship cabin conversation sequence." }
+Scene_BeginShipTalk = { addr = 0x801FC7D4, type = "func", source = "Starts the Black Ship post-dialogue script handoff." }
 Scene_Scenario12TestArriveTrigger = { addr = 0x801FC80C, type = "func", source = "Scenario 12's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_Scenario12TestStepTrigger = { addr = 0x801FC890, type = "func", source = "Scenario 12's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario12TestCellTrigger = { addr = 0x801FCC54, type = "func", source = "Scenario 12's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
+Scene_CheckBoostConsole = { addr = 0x801FCCBC, type = "func", source = "Checks whether Momo leads the party to operate the Black Ship boost console." }
+Scene_PlayBuzzSE = { addr = 0x801FCD38, type = "func", source = "Plays the area buzz SE for a non-interactive Black Ship panel." }
+Scene_ToggleShipSwitch = { addr = 0x801FCD58, type = "func", source = "Flips the Black Ship switch when not yet triggered and starts the unlock cutscene." }
 Scene_JoinAdultNinaMomo = { addr = 0x801FCDE0, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild, joins character 8 (CHAR_ID_NINA_ADULT) then character 5 (CHAR_ID_MOMO) with Party_MemberJoin and restages every party palette through Party_LoadPalettes." }
 Scene_JoinAdultNina = { addr = 0x801FCE2C, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild, joins character 8 (CHAR_ID_NINA_ADULT) with Party_MemberJoin and restages every party palette through Party_LoadPalettes." }
 Scene_JoinMomo = { addr = 0x801FCE70, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild, joins character 5 (CHAR_ID_MOMO) with Party_MemberJoin and restages every party palette through Party_LoadPalettes." }
@@ -72,7 +88,11 @@ Scene_RemoveMomo = { addr = 0x801FD128, type = "func", source = "Removes charact
 Scene_RemoveAdultNina = { addr = 0x801FD150, type = "func", source = "Removes character 8 (CHAR_ID_NINA_ADULT) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 g_SceneEntityDispatch = { addr = 0x801FD178, source = "scenario entity dispatch table" }
 g_SceneActorStepHandlers = { addr = 0x801FD184, source = "table Scene_RunActorStep dispatches by its mode, step or sub-step index" }
+g_SceneCounterStepHandlers = { addr = 0x801FD190, source = "Secondary boost counter step handler table." }
 g_SceneActorModeHandlers = { addr = 0x801FD198, source = "table of Scene_UpdateActorMode" }
 g_SceneFrameHandlers = { addr = 0x801FD1B8, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FD1C4, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FD1EC, source = "scenario actor dispatch table" }
+g_SceneTriggerCells = { addr = 0x801FD228, source = "Area cell trigger coordinates checked by Scenario 12." }
+g_SceneTriggerHandlers = { addr = 0x801FD23C, source = "Cell trigger callbacks matched to the Scenario 12 cell table." }
+g_SceneBoostCounter = { addr = 0x801FD288, source = "Black Ship boost counter state holding tick rate, sub-frames, and count." }

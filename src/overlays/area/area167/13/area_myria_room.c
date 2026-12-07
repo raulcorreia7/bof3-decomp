@@ -3,7 +3,7 @@
 
 /* func_801F35E0 */
 MATCH static void Area_MyriaWorkersCueLiftUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4A68 + 0x38, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(D_801F4AA0, SELF(Actor)->header.step);
 }
 
 /* func_801F3624 */
@@ -48,7 +48,7 @@ MATCH static void Area_MyriaWorkersCueLiftWaitCue(void) {
 
 /* func_801F3764 */
 MATCH static void Area_MyriaWorkersCueFlagUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4A68 + 0x48, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(D_801F4AB0, SELF(Actor)->header.step);
 }
 
 /* func_801F37A8 */
@@ -536,16 +536,17 @@ MATCH static void Area_MyriaWorkersInit(void) {
     }
 }
 
-u8 D_801F4A68[44] = {0,  254, 192, 253, 64, 254, 192, 255, 12, 1,  80,  20, 8,  1,   80,  20, 48, 1,   80,  1,  50, 1,
-                     80, 1,   8,   37,  26, 84,  10,  105, 35, 90, 204, 44, 31, 128, 160, 46, 31, 128, 224, 47, 31, 128};
+u8 D_801F4A68[32] = {0, 254, 192, 253, 64, 254, 192, 255, 12, 1, 80, 20, 8, 1, 80, 20, 48, 1, 80, 1, 50, 1, 80, 1, 8, 37, 26, 84, 10, 105, 35, 90};
 
-u8 D_801F4A94[16] = {60, 48, 31, 128, 76, 49, 31, 128, 1, 255, 0, 0, 36, 54, 31, 128};
+Callback D_801F4A88[5] = {Area_MyriaWorkersLiftStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX, Area_ActorAdvanceWhenPartyAway, Area_SlideScreenDown16};
 
-u8 D_801F4AA4[12] = {252, 54, 31, 128, 224, 47, 31, 128, 188, 49, 31, 128};
+u8 D_801F4A9C[4] = {1, 255, 0, 0};
 
-u8 D_801F4AB0[12] = {204, 44, 31, 128, 168, 55, 31, 128, 224, 47, 31, 128};
+Callback D_801F4AA0[4] = {Area_MyriaWorkersCueLiftStart, Area_MyriaWorkersCueLiftWaitCue, Area_SlideScreenX, Area_Update};
 
-u8 D_801F4ABC[12] = {240, 56, 31, 128, 76, 49, 31, 128, 0, 115, 50, 170};
+Callback D_801F4AB0[5] = {Area_MyriaWorkersLiftStart, Area_MyriaWorkersCueFlagWaitCue, Area_SlideScreenX, func_801F38F0, Area_SlideScreenDown16};
+
+u8 D_801F4AC4[2][2] = {{0, 115}, {50, 170}};
 
 u8 g_AreaExits[120] = {35, 90, 167, 0,  0, 46, 128, 27, 1,  2,  7,   0,  47,  27, 167, 0,  0, 36, 128, 90, 1,  2,  3,   0,  24,  77, 167, 0,  0,  25,  128, 4, 1,  3,  3,   0,  24, 4, 167, 0,
                        0,  23, 0,   78, 1, 2,  7,   0,  26, 13, 167, 0,  128, 35, 0,   50, 0, 2,  1,   0,  35, 51, 167, 0,  128, 26, 0,   14, 0,  2,   5,   0, 11, 88, 167, 0,  0,  9, 128, 22,

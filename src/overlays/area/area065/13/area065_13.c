@@ -148,11 +148,8 @@ MATCH static void func_801F3124(void) {
 static void Area_RunStep(void);    /* extern */
 static void Area_RunSubStep(void); /* extern */
 
-/* func_801F34D8 */
-MATCH static void Area_RunStepAndSubStep(void) {
-    Area_RunStep();
-    Area_RunSubStep();
-}
+#define AREA_HUD_RUN_SUBSTEP() Area_RunSubStep()
+#include "overlays/area/shared/Area_UpdateHUD.inc.c"
 
 /* func_801F3500 */
 MATCH void Area_RunStep(void) {
@@ -311,7 +308,7 @@ u8 D_801F5268[12] = {
 Callback g_AreaCellTypeStepHandlers[5] = {func_801F3098, func_801F3124, Area_WidenActor, Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
 
 /* D_801F5288 */
-Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_RunStepAndSubStep};
+Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_UpdateHUD};
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/g_AreaStepHandlers.inc.c"

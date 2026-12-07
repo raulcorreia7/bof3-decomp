@@ -1,6 +1,5 @@
 /* plp016: probe facing clearance. */
 #include "plp016_00.h"
-#include "engine/game/00/game_00.h"
 
 /* func_801D0444 */
 #include "overlays/plchar/shared/PlChar_CheckFacingClearance.inc.c"

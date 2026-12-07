@@ -2,7 +2,8 @@
 #include "scena14_00.h"
 #include "menu/save_data.h"
 
-static void func_801F924C(void);
+/* func_801F924C */
+static void Scene_WrapLiftScroll(void);
 
 /* func_801F8CE4 */
 MATCH void Scene_CaerXhanLiftRun(void) {
@@ -68,12 +69,12 @@ MATCH void Scene_CaerXhanLiftRun(void) {
             if (g_SysThreads[2].state) {
                 break;
             }
-            D_801FC4C0 = Actor_FindFreeSpawned();
-            if (D_801FC4C0 != GAME_NONE) {
-                g_SpawnedActors[D_801FC4C0].header.flags = ACTOR_FLAG_IN_USE;
-                g_SpawnedActors[D_801FC4C0].type         = 0x8D;
+            g_SceneActorSlot = Actor_FindFreeSpawned();
+            if (g_SceneActorSlot != GAME_NONE) {
+                g_SpawnedActors[g_SceneActorSlot].header.flags = ACTOR_FLAG_IN_USE;
+                g_SpawnedActors[g_SceneActorSlot].type         = 0x8D;
             }
-            func_801F924C();
+            Scene_WrapLiftScroll();
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.sub_step = 0x10;
@@ -82,13 +83,13 @@ MATCH void Scene_CaerXhanLiftRun(void) {
             if (g_SysThreads[2].state) {
                 break;
             }
-            func_801F924C();
+            Scene_WrapLiftScroll();
             MESSAGE_START_WAIT(MSG_SCENA14_001);
-            g_SpawnedActors[D_801FC4C0].header.mode = 2;
-            g_ScenarioState.sub_step                = 0x11;
+            g_SpawnedActors[g_SceneActorSlot].header.mode = 2;
+            g_ScenarioState.sub_step                      = 0x11;
             break;
         case 17:
-            func_801F924C();
+            Scene_WrapLiftScroll();
             break;
         case 18:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -98,7 +99,7 @@ MATCH void Scene_CaerXhanLiftRun(void) {
                     g_AreaCameraSpeed /= 2;
                 }
             }
-            func_801F924C();
+            Scene_WrapLiftScroll();
             break;
         case 19:
             g_ScenarioState.timer--;
@@ -106,7 +107,7 @@ MATCH void Scene_CaerXhanLiftRun(void) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.sub_step = 0x14;
             }
-            func_801F924C();
+            Scene_WrapLiftScroll();
             break;
         case 20:
             if (g_SysThreads[2].state) {
@@ -155,7 +156,8 @@ MATCH void Scene_CaerXhanLiftRun(void) {
     }
 }
 
-MATCH static void func_801F924C(void) {
+/* func_801F924C */
+MATCH static void Scene_WrapLiftScroll(void) {
     s32* scroll;
     s32* party;
     s32* focus;

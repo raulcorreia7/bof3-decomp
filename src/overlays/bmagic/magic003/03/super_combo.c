@@ -1,19 +1,28 @@
 /* magic003: one source file; the bytes show no boundary inside this image. */
 #include "magic003_03.h"
 
-static void                BMagic_SuperComboStrikeUpdate(void);
-static void                BMagic_SuperComboAfterimageUpdate(void);
-static void                BMagic_SuperComboHitImageStart(void);
-static void                BMagic_SuperComboHitImagePlay(void);
-static void                BMagic_SuperComboStrikeSpawn(void);
-static void                BMagic_SuperComboAfterimageSpawn(void);
-static void                BMagic_SuperComboHitImageSpawn(void);
-static void                BMagic_SuperComboDrawLabel(s32 label_index);
-static void                BMagic_SuperComboDrawButton(s32 button);
-static void                BMagic_SuperComboDrawHitCount(s32 hits);
-static void                BMagic_SuperComboDrawBox(s32 box_index);
-static const StepHandlers5 s_BMagicSuperComboStrikeStepHandlers;
-static const StepHandlers4 s_BMagicSuperComboAfterimageStepHandlers;
+static void BMagic_SuperComboStrikeUpdate(void);
+static void BMagic_SuperComboAfterimageUpdate(void);
+static void BMagic_SuperComboHitImageStart(void);
+static void BMagic_SuperComboHitImagePlay(void);
+static void BMagic_SuperComboStrikeSpawn(void);
+static void BMagic_SuperComboAfterimageSpawn(void);
+static void BMagic_SuperComboHitImageSpawn(void);
+static void BMagic_SuperComboDrawLabel(s32 label_index);
+static void BMagic_SuperComboDrawButton(s32 button);
+static void BMagic_SuperComboDrawHitCount(s32 hits);
+static void BMagic_SuperComboDrawBox(s32 box_index);
+
+typedef struct BMagicSuperComboStrikeStepHandlers {
+    Callback steps[5];
+} BMagicSuperComboStrikeStepHandlers;
+
+typedef struct BMagicSuperComboAfterimageStepHandlers {
+    Callback steps[4];
+} BMagicSuperComboAfterimageStepHandlers;
+
+static const BMagicSuperComboStrikeStepHandlers     s_BMagicSuperComboStrikeStepHandlers;
+static const BMagicSuperComboAfterimageStepHandlers s_BMagicSuperComboAfterimageStepHandlers;
 
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_SuperComboDrawLabel(s32 label_index);
@@ -194,7 +203,7 @@ MATCH static void BMagic_SuperComboUpdateEffect(void) {
 
 /* func_801EF324 */
 MATCH static void BMagic_SuperComboStrikeUpdate(void) {
-    StepHandlers5 handlers;
+    BMagicSuperComboStrikeStepHandlers handlers;
 
     handlers = s_BMagicSuperComboStrikeStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -305,7 +314,7 @@ MATCH static void BMagic_SuperComboStrikeEnd(void) {
 
 /* func_801EF708 */
 MATCH static void BMagic_SuperComboAfterimageUpdate(void) {
-    StepHandlers4 handlers;
+    BMagicSuperComboAfterimageStepHandlers handlers;
 
     handlers = s_BMagicSuperComboAfterimageStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -630,11 +639,11 @@ MATCH static void BMagic_SuperComboDrawBox(s32 box_index) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801EEC04 */
-static const StepHandlers5 s_BMagicSuperComboStrikeStepHandlers = {
+static const BMagicSuperComboStrikeStepHandlers s_BMagicSuperComboStrikeStepHandlers = {
     {BMagic_SuperComboStrikeStart, BMagic_SuperComboStrikeJump, BMagic_SuperComboStrikeHit, BMagic_SuperComboStrikeReturn, BMagic_SuperComboStrikeEnd}};
 
 /* D_801EEC18 */
-static const StepHandlers4 s_BMagicSuperComboAfterimageStepHandlers = {
+static const BMagicSuperComboAfterimageStepHandlers s_BMagicSuperComboAfterimageStepHandlers = {
     {BMagic_SuperComboAfterimageStart, BMagic_SuperComboAfterimageJump, BMagic_SuperComboAfterimageTurn, BMagic_SuperComboAfterimageEnd}};
 
 /* D_801F0A78 */

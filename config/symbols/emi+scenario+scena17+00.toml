@@ -6,13 +6,38 @@ Scene_EnterSaveArea = { addr = 0x801F7750, type = "func", source = "resets the p
 Scene_EndingSaveSnapshot = { addr = 0x801F77B4, type = "func", source = "Draws the end-game save area and copies the frame to VRAM x 0x2C0." }
 Scene_EndingRunStage = { addr = 0x801F789C, type = "func", source = "Dispatches D_801F9748 by the stage byte D_80146873." }
 Scene_ModeIdle_801F78D8 = { addr = 0x801F78D8, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
-Scene_EndingRunPartOne = { addr = 0x801F78E0, type = "func", source = "Dispatches D_801F9758 by the scenario state and draws the top bar." }
+Scene_EndingRunFlyover = { addr = 0x801F78E0, type = "func", source = "Dispatches g_EndingFlyoverSteps by the scenario state and draws the letterbox bars." }
+Scene_EndingBeginFlyover = { addr = 0x801F7924, type = "func", source = "Flyover step 0: initializes desert scroll target, requests ending BGM 0x96, fades in, and draws the frozen snapshot." }
+Scene_EndingWaitBGM = { addr = 0x801F79AC, type = "func", source = "Flyover step 1: waits for fade-in and EMI ready, then seeds the 90-frame pre-BGM timer." }
 Scene_EndingWaitThenPlayBGM = { addr = 0x801F7A08, type = "func", source = "Counts the step timer down and starts BGM 0x96 at zero." }
-Scene_EndingRunPartTwo = { addr = 0x801F8088, type = "func", source = "Dispatches D_801F9798 by the scenario state and draws the top bar." }
+Scene_EndingStartPan = { addr = 0x801F7A84, type = "func", source = "Flyover step 3: waits 30 frames, starts the desert camera pan, enables area draw, and seeds the snapshot dissolve timer." }
+Scene_EndingFadeSnapshot = { addr = 0x801F7B20, type = "func", source = "Flyover step 4: dissolves the frozen ending snapshot from alpha 128 to 0." }
+Scene_EndingPanApproach = { addr = 0x801F7B88, type = "func", source = "Flyover step 5: waits for camera pan to settle, then scrolls to X=140." }
+Scene_EndingTiltCamera = { addr = 0x801F7BC0, type = "func", source = "Flyover step 6: pitches the camera down while panning, then scrolls to X=84 and signals script var 3." }
+Scene_EndingPanDunes = { addr = 0x801F7C14, type = "func", source = "Flyover step 7: waits for camera settle and script var 3, slows camera speed, and scrolls across the dunes to X=60." }
+Scene_EndingDropCamera = { addr = 0x801F7C6C, type = "func", source = "Flyover step 8: lowers camera height while panning, then scrolls to X=46." }
+Scene_EndingRiseCamera = { addr = 0x801F7D08, type = "func", source = "Flyover step 9: raises camera height while panning, then scrolls to X=38 and sets area scene mode 1." }
+Scene_EndingZoomDesert = { addr = 0x801F7DF4, type = "func", source = "Flyover step 10: pitches and zooms the camera while panning, then scrolls to X=25." }
+Scene_EndingClimbOverlook = { addr = 0x801F7E9C, type = "func", source = "Flyover step 11: climbs camera height to 0x540 while panning, then enters area scene mode 2." }
+Scene_EndingWaitWalk = { addr = 0x801F7F04, type = "func", source = "Flyover step 12: waits for the party walk script (var 3 == 0x64), then enters area scene mode 3." }
+Scene_EndingRiseSky = { addr = 0x801F7F3C, type = "func", source = "Flyover step 13: ascends camera height skyward to 3265, then seeds the 15-frame sky hold timer." }
+Scene_EndingFadeSky = { addr = 0x801F7F94, type = "func", source = "Flyover step 14: holds on the sky for 15 frames, then starts the long fade-out." }
+Scene_EndingEndFlyover = { addr = 0x801F7FF0, type = "func", source = "Flyover step 15: stops flyover BGM after fade-out and advances stage to the credits roll." }
+Scene_EndingRunCredits = { addr = 0x801F8088, type = "func", source = "Dispatches g_EndingCreditsSteps by the scenario state and draws the letterbox bars." }
 Scene_StartEndingXA = { addr = 0x801F80CC, type = "func", source = "starts XA stream 8, resets the stream counters and advances the scene step" }
 Scene_WaitEndingXA = { addr = 0x801F8110, type = "func", source = "waits for the ending XA stream and scene ready state, then starts the long fade out and advances the scene step" }
 Scene_EndingRollRun = { addr = 0x801F8170, type = "func", source = "advances the stage when the thread is idle, else calls Scene_UpdateEndingRoll" }
 Scene_ModeRun = { addr = 0x801F81BC, type = "func", source = "dispatches the state_04 table" }
+Scene_EpilogueBegin = { addr = 0x801F81F8, type = "func", source = "Epilogue step 0: centers camera on the desert sprout, fades in, enables area draw, and plays epilogue BGM 0xA0." }
+Scene_EpilogueWaitFade = { addr = 0x801F8274, type = "func", source = "Epilogue step 1: draws the closed iris vignette while waiting for fade-in to finish." }
+Scene_EpilogueOpenIris = { addr = 0x801F82C0, type = "func", source = "Epilogue step 2: opens the iris vignette radius from 0 to 500 over 50 frames." }
+Scene_EpilogueHoldSprout = { addr = 0x801F833C, type = "func", source = "Epilogue step 3: holds the iris at radius 500 for 150 frames, then triggers the sprout script." }
+Scene_EpilogueWaitSprout = { addr = 0x801F83A8, type = "func", source = "Epilogue step 4: holds the iris at radius 500 for 70 frames while the sprout animates." }
+Scene_EpilogueExpandIris = { addr = 0x801F8404, type = "func", source = "Epilogue step 5: expands the iris vignette radius from 500 to 1200." }
+Scene_EpilogueFadeIris = { addr = 0x801F8480, type = "func", source = "Epilogue step 6: lightens the iris vignette shade from 0xFF down to 0x80." }
+Scene_EpilogueFadeEmblem = { addr = 0x801F84F4, type = "func", source = "Epilogue step 7: fades in the ending kanji emblem and loads EMI_SLOT_ENDKANJI." }
+Scene_EpilogueHoldEmblem = { addr = 0x801F8594, type = "func", source = "Epilogue step 8: holds the epilogue scene and records button presses in g_EndingInputPressed." }
+Scene_EpilogueWaitExit = { addr = 0x801F8664, type = "func", source = "Epilogue step 9: waits for button press, fades out epilogue BGM, and starts the long fade-out." }
 Scene_EndingStopBGM = { addr = 0x801F8710, type = "func", source = "Stops the current BGM sequence once the system thread is idle." }
 Scene_EndingStartFrontend = { addr = 0x801F87D0, type = "func", source = "when no message is pending, advances the state or replaces the thread with SYS_StartFrontend" }
 Scene_EndingOpenSaveMenu = { addr = 0x801F8844, type = "func", source = "clears the stage and state and replaces the thread with Scene_RunSaveMenu" }
@@ -20,7 +45,11 @@ Scene_DispatchActor = { addr = 0x801F887C, type = "func", source = "dispatches a
 Scene_CheckNever = { addr = 0x801F88BC, type = "func", source = "Returns 0; a placeholder verdict in the scene tables." }
 Scene_Scenario17TestArriveTrigger = { addr = 0x801F88C4, type = "func", source = "member of g_ScenarioNNHandlers (step_test or cell_test), returns 0" }
 Scene_EndingDrawSnapshot = { addr = 0x801F88CC, type = "func", source = "Draws the saved frame at VRAM x 704 as 256 and 64 wide sprites tinted by color." }
+Scene_EndingDrawIris = { addr = 0x801F8B10, type = "func", source = "Projects and draws the 32-segment radial subtractive iris vignette around the scroll target." }
 Scene_EndingDrawTopBar = { addr = 0x801F8EF0, type = "func", source = "draws one black TILE primitive 320 wide and 30 high at the screen origin" }
+Scene_EndingDrawEmblem = { addr = 0x801F8FAC, type = "func", source = "Draws the 64x32 additive ending kanji emblem sprite at (x, y)." }
+Scene_CreditsDrawGlyph = { addr = 0x801F90BC, type = "func", source = "Draws one 16x16 staff credits font glyph sprite at (x, y) with the selected CLUT." }
+Scene_CreditsDrawLogo = { addr = 0x801F9160, type = "func", source = "Draws the 88x18 logo sprite triggered by '@' in the staff credits roll." }
 Scene_DrawEndingRollLine = { addr = 0x801F91F0, type = "func", source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: draws one text line from glyph codes" }
 Scene_UpdateEndingRoll = { addr = 0x801F938C, type = "func", source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: draws 16 lines, scrolls one pixel, true at the end" }
 Scene_RunSaveMenu = { addr = 0x801F9490, type = "func", source = "replaces the callback with a loop that resets menu panel tasks and dispatches the save menu step table" }
@@ -33,8 +62,8 @@ Scene_ModeIdle_801F9720 = { addr = 0x801F9720, type = "func", source = "An empty
 g_Scenario17Handlers = { addr = 0x801F9728, source = "The ScenarioHandlers record of scenario 17: g_ScenarioHandlers[17] points at it." }
 g_SceneEndingStartHandlers = { addr = 0x801F973C, source = "Indexed by the start dispatcher." }
 g_SceneEndingStageHandlers = { addr = 0x801F9748, source = "Indexed by D_80146873." }
-g_SceneEndingPartOneStepHandlers = { addr = 0x801F9758, source = "Indexed by the scenario state byte." }
-g_SceneEndingPartTwoStepHandlers = { addr = 0x801F9798, source = "Indexed by the scenario state byte." }
+g_EndingFlyoverSteps = { addr = 0x801F9758, source = "Step table for the ending desert flyover sequence." }
+g_EndingCreditsSteps = { addr = 0x801F9798, source = "Step table for the ending staff credits roll sequence." }
 g_SceneStateHandlers = { addr = 0x801F97A4, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801F97D8, source = "scenario actor dispatch table" }
 g_EndingGlyphWidth = { addr = 0x801F97DC, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: advance width per glyph" }
@@ -42,3 +71,4 @@ g_EndingRollText = { addr = 0x801F981C, source = "ending roll lines set up by Sc
 g_SceneSaveMenuStepHandlers = { addr = 0x801F9DBC, source = "table Scene_RunSaveMenu dispatches by its mode, step or sub-step index" }
 g_EndingRollLine = { addr = 0x801F9DD0, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: first visible line" }
 g_EndingRollScroll = { addr = 0x801F9DD4, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: pixel offset within the line" }
+g_EndingInputPressed = { addr = 0x801F9DD8, source = "Set when the player presses confirm during the epilogue emblem hold." }

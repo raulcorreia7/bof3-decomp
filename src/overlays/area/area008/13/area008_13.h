@@ -10,16 +10,21 @@
 
 extern volatile u8 D_801460E8;
 extern u16         D_80146876[];
-extern char        D_801F2C14[3];
-extern u8          D_801F4674[12];
-extern u8          D_801F4680[8];
-extern Callback    D_801F46B0[15];
+/* D_801F2C14 */
+extern char        g_AreaScoreFormat[3];
+/* D_801F4674 */
+extern u8          g_AreaCueDelays[12];
+/* D_801F4680 */
+extern u8          g_AreaCooldownDelays[8];
+/* D_801F46B0 */
+extern Callback    g_AreaTargetModeHandlers[15];
 /* D_801F46EC */
 extern Callback    g_AreaMode2ModeHandlers[3];
 extern u8          D_801F46F8[3320];
 /* D_801F53F0 */
 extern u16         g_AreaAnswerScriptMessages[2];
-extern volatile u8 D_801F53F4;
+/* D_801F53F4 */
+extern volatile u8 g_AreaTrialDelay;
 extern u8          D_801F53F5;
 extern u8          D_801F53F6;
 extern u8          D_801F53F7;

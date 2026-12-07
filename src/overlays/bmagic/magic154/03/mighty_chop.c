@@ -1,7 +1,11 @@
 /* magic154: one source file; the bytes show no boundary inside this image. */
 #include "magic154_03.h"
 
-static const StepHandlers4 s_BMagicMightyChopCopyStepHandlers;
+typedef struct BMagicMightyChopCopyStepHandlers {
+    Callback steps[4];
+} BMagicMightyChopCopyStepHandlers;
+
+static const BMagicMightyChopCopyStepHandlers s_BMagicMightyChopCopyStepHandlers;
 
 #include "overlays/bmagic/shared/BMagic_UpdateRingSteps.inc.c"
 
@@ -156,7 +160,8 @@ MATCH static void BMagic_MightyChopBladeShrink(void) {
     }
 }
 
-MATCH static void func_801EF454(void) {
+/* func_801EF454 */
+MATCH static void BMagic_MightyChopBladeFade(void) {
     SELF(PartyMember)->scale.y -= 0x1000;
     if ((s8)SELF(PartyMember)->tint.bytes.rgb.b == -0x80) {
         g_BattleEffectBattler->param.timer -= 1;
@@ -166,7 +171,7 @@ MATCH static void func_801EF454(void) {
 
 /* func_801EF4B4 */
 MATCH static void BMagic_MightyChopCopyUpdate(void) {
-    StepHandlers4 handlers = s_BMagicMightyChopCopyStepHandlers;
+    BMagicMightyChopCopyStepHandlers handlers = s_BMagicMightyChopCopyStepHandlers;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
@@ -210,8 +215,8 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801EEC14 */
-static const StepHandlers4 s_BMagicMightyChopCopyStepHandlers = {{Effect_SetDuration, BMagic_MightyChopCopyPlay, Effect_LowerTickerStepOnReady, Effect_End}};
+static const BMagicMightyChopCopyStepHandlers s_BMagicMightyChopCopyStepHandlers = {{Effect_SetDuration, BMagic_MightyChopCopyPlay, Effect_LowerTickerStepOnReady, Effect_End}};
 
 /* D_801EF6CC */
 Callback g_BMagicEffectModeHandlers[6] = {BMagic_MightyChopBladeUpdate, BMagic_MightyChopCopyUpdate,  BMagic_MightyChopBladeStart,
-                                          BMagic_MightyChopBladeGrow,   BMagic_MightyChopBladeShrink, func_801EF454};
+                                          BMagic_MightyChopBladeGrow,   BMagic_MightyChopBladeShrink, BMagic_MightyChopBladeFade};

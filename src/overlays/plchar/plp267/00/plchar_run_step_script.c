@@ -1,6 +1,5 @@
 /* plp267: plchar run step script. */
 #include "plp267_00.h"
-#include "engine/game/00/game_00.h"
 
 #include "overlays/plchar/shared/PlChar_RunStepScript.inc.c"
 

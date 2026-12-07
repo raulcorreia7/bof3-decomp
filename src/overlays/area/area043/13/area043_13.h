@@ -10,6 +10,6 @@
 /* func_80196718 */
 
 /* D_801F37F8 */
-extern u8 g_AreaActorStepHandlers[];
+extern Callback g_AreaActorStepHandlers[];
 
 #endif

@@ -1,7 +1,7 @@
 #include "area088_13.h"
 
 Callback D_801F61A0[5]            = {func_801F3BC4, func_801F3C50, Area_WidenActor, Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
-Callback D_801F61B4[2]            = {Area_ActorNextStep, Area_RunStepAndSubStep_801F4004};
+Callback D_801F61B4[2]            = {Area_ActorNextStep, Area_UpdateHUD};
 /* D_801F61BC */
 Callback g_AreaStepHandlers[4]    = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
 /* D_801F61CC */

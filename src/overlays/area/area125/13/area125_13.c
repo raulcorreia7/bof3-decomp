@@ -13,7 +13,7 @@ static void Area_DesertBattlefieldQuadSpritesSpawnRandom(u8 count);
 
 /* func_801F2C04 */
 MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F364C + 0x20, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(D_801F36CC, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */

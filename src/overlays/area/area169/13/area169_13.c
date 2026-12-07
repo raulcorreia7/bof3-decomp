@@ -21,9 +21,9 @@ MATCH void func_801F2C48(void) {
     pair                   = entry * 2;
     work->direction        = COORD_INT(work->pos.y) == 0;
     cell                   = SELF(Actor);
-    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(D_801F3A90, u8, 0x18, pair);
-    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(D_801F3A90, u8, 0x19, pair);
-    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(D_801F3A90, u16, 0x14, pair);
+    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(D_801F3AA4, u8, 4, pair);
+    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(D_801F3AA4, u8, 5, pair);
+    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(D_801F3AA4, u16, 0, pair);
     cell->screen_y         = 0;
     cell->header.step += 1;
     AREA_ENTRY_CELL_AWAY_STEP(192, 1)

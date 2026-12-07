@@ -2,10 +2,10 @@
 #include "scena07_00.h"
 #include "engine/game/00/game_00.h"
 
-static void func_801FC094(void);
+static void Scene_SpawnVolcanoRocks(void);
 
 /* func_801FB914 */
-MATCH static void Scene_Battle30Part1Run(void) {
+MATCH static void Scene_RunGisshanBattle(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
@@ -107,7 +107,7 @@ MATCH static void Scene_Battle30Part1Run(void) {
                     g_ScenarioState.sub_step                                    = 9;
                 }
             }
-            func_801FC094();
+            Scene_SpawnVolcanoRocks();
             g_ScenarioState.timer++;
             break;
         case 9:
@@ -117,7 +117,7 @@ MATCH static void Scene_Battle30Part1Run(void) {
                 g_ScenarioState.sub_step = 10;
                 break;
             }
-            func_801FC094();
+            Scene_SpawnVolcanoRocks();
             g_ScenarioState.timer++;
             break;
         case 10:
@@ -137,12 +137,13 @@ MATCH static void Scene_Battle30Part1Run(void) {
     }
 }
 
-MATCH static void func_801FC094(void) {
+/* func_801FC094 */
+MATCH static void Scene_SpawnVolcanoRocks(void) {
     u8 i;
     u8 slot_index;
 
-    for (i = 0; i < ARRAY_COUNT(D_801FDE40); i++) {
-        if (D_801FDE40[i].timer != g_ScenarioState.timer) {
+    for (i = 0; i < ARRAY_COUNT(g_SceneVolcanoSpawns); i++) {
+        if (g_SceneVolcanoSpawns[i].timer != g_ScenarioState.timer) {
             continue;
         }
         slot_index = Actor_FindFreeSpawned();
@@ -152,14 +153,14 @@ MATCH static void func_801FC094(void) {
         g_SpawnedActors[slot_index].header.flags     = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot_index].type             = 0x18;
         g_SpawnedActors[slot_index].link             = 0x18;
-        COORD_INT(g_SpawnedActors[slot_index].pos.x) = D_801FDE40[i].x;
-        COORD_INT(g_SpawnedActors[slot_index].pos.y) = D_801FDE40[i].y;
+        COORD_INT(g_SpawnedActors[slot_index].pos.x) = g_SceneVolcanoSpawns[i].x;
+        COORD_INT(g_SpawnedActors[slot_index].pos.y) = g_SceneVolcanoSpawns[i].y;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2) + i % 3);
     }
 }
 
 /* func_801FC1C4 */
-MATCH static void Scene_Battle30Part2Run(void) {
+MATCH static void Scene_RunUrkanCamp(void) {
     u8* step;
 
     step = &g_ScenarioState.sub_step;

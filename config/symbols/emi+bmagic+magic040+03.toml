@@ -7,7 +7,7 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-D_801EEC10 = { addr = 0x801EEC10, type = "Magic040StepHandlers", source = "Step handlers of magic040 (War Shout's sibling in this image), run by header.step (byte 0x02) from func_801EEF8C; the eight Callback slots are copied to a local table first." }
+s_BMagicEnlightenRayStepHandlers = { addr = 0x801EEC10, type = "Magic040StepHandlers", source = "Step handlers of magic040 (War Shout's sibling in this image), run by header.step (byte 0x02) from func_801EEF8C; the eight Callback slots are copied to a local table first." }
 BMagic_DispatchMode = { addr = 0x801EEC20, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic040 (Enlighten)." }
 BMagic_EnlightenStart = { addr = 0x801EEC80, type = "func", source = "Enlighten effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_EnlightenApply = { addr = 0x801EEDFC, type = "func", source = "Enlighten effect routine: apply. Role read from the body, with the port's routine at the same address as evidence." }
@@ -16,7 +16,7 @@ BMagic_DispatchEffectMode = { addr = 0x801EEF48, type = "func", source = "Runs t
 BMagic_EnlightenRaysUpdate = { addr = 0x801EEF8C, type = "func", source = "Runs the rays' step handler, then draws their disc and lines in magic040 (Enlighten)." }
 BMagic_EnlightenRaysPlace = { addr = 0x801EF074, type = "func", source = "Takes the active battler's facing and position and anchors the rays to the actor in magic040 (Enlighten)." }
 Effect_CountUpTimersAndStep = { addr = 0x801EF114, type = "func", source = "Counts the effect timer (byte 0x09) and counter (byte 0x0A) up and advances header.step (byte 0x02) when the counter reaches 16 in magic040 (Enlighten)." }
-Effect_CountUpAndStepAt32 = { addr = 0x801EF180, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 32 in magic040 (Enlighten)." }
+Effect_HoldWaveStep = { addr = 0x801EF180, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 32 in magic040 (Enlighten)." }
 Effect_CountDownTimer = { addr = 0x801EF1D0, type = "func", source = "Raises the effect timer (byte 0x09) by 1, counts the effect counter (byte 0x0A) down and at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic040 (Enlighten)." }
 BMagic_EnlightenRingUpdate = { addr = 0x801EF248, type = "func", source = "Runs the ring's step handler and draws the shrinking ring in magic040 (Enlighten)." }
 BMagic_EnlightenRingStart = { addr = 0x801EF2D8, type = "func", source = "Enlighten effect routine: ring start. Role read from the body, with the port's routine at the same address as evidence." }

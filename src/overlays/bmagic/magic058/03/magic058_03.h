@@ -9,18 +9,27 @@ extern u8  D_801EC2E4;
 /* The scratchpad base read as a halfword: the radius the range test uses. */
 extern s16 g_ScratchPadHalves;
 
+typedef struct BMagicSanctuaryStepHandlers {
+    Callback steps[3];
+} BMagicSanctuaryStepHandlers;
+
+ASSERT_SIZE(BMagicSanctuaryStepHandlers, 0x0C);
+
 /* D_801EEC04 */
-extern StepHandlers3       g_BMagicSanctuaryStepHandlers;
-extern const StepHandlers3 D_801EEC10;
-extern const StepHandlers3 D_801EEC1C;
+extern BMagicSanctuaryStepHandlers       g_BMagicSanctuaryStepHandlers;
+/* D_801EEC10 */
+extern const BMagicSanctuaryStepHandlers g_BMagicSanctuaryWaveStepHandlers;
+/* D_801EEC1C */
+extern const BMagicSanctuaryStepHandlers g_BMagicSanctuaryRippleStepHandlers;
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect        D_801EFEF4[];
+extern BattleEffect                      D_801EFEF4[];
 #define BMAGIC_EFFECT_SLOTS D_801EFEF4
 #define BMAGIC_EFFECT_COUNT 36
 
 void func_801DE8C0(s32 index, s32 record_type, u8* text);
 
 /* One claim byte per battler slot: set to -1 once the slot has drawn its effects. */
-extern s8 D_801F0FD4[];
+/* D_801F0FD4 */
+extern s8 g_BMagicSanctuaryHitFlags[];
 
 #endif

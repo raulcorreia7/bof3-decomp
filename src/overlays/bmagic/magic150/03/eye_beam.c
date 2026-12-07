@@ -11,10 +11,10 @@ static void BMagic_EyeBeamDraw(void);
 
 /* func_801EECA4 */
 MATCH static void BMagic_EyeBeamStart(void) {
-    setVector(&D_801EFA9C.origin, D_801EC2E0->target.party->pos.x.fixed + 0x14000, D_801EC2E0->target.party->pos.y.fixed, D_801EC2E0->target.party->pos.z.fixed + (0x2C0 << 16));
-    D_801EFA9C.radius = 0;
-    D_801EFA9C.offset = 0;
-    D_801EFA9C.angle  = 0;
+    setVector(&g_BMagicEyeBeamState.origin, D_801EC2E0->target.party->pos.x.fixed + 0x14000, D_801EC2E0->target.party->pos.y.fixed, D_801EC2E0->target.party->pos.z.fixed + (0x2C0 << 16));
+    g_BMagicEyeBeamState.radius = 0;
+    g_BMagicEyeBeamState.offset = 0;
+    g_BMagicEyeBeamState.angle  = 0;
     BMagic_EyeBeamSparksClear();
     SELF(PartyMember)->arg.count = 0x3C;
     SELF(PartyMember)->header.mode += 1;
@@ -47,9 +47,9 @@ MATCH static void BMagic_EyeBeamWiden(void) {
     s16* radius;
     u8   timer;
 
-    radius = &D_801EFA9C.radius;
+    radius = &g_BMagicEyeBeamState.radius;
     *radius += 0x40;
-    D_801EFA9C.offset += 96;
+    g_BMagicEyeBeamState.offset += 96;
     BMagic_EyeBeamDraw();
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
@@ -64,8 +64,8 @@ MATCH static void BMagic_EyeBeamWiden(void) {
 MATCH static void BMagic_EyeBeamFire(void) {
     u8 count;
 
-    D_801EFA9C.radius = ((g_FrameCount & 0x1) * 16) + 256;
-    D_801EFA9C.angle -= ANGLE_45;
+    g_BMagicEyeBeamState.radius = ((g_FrameCount & 0x1) * 16) + 256;
+    g_BMagicEyeBeamState.angle -= ANGLE_45;
     BMagic_EyeBeamDraw();
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
@@ -82,9 +82,9 @@ MATCH static void BMagic_EyeBeamShrink(void) {
     s16* radius;
     u8   timer;
 
-    radius = &D_801EFA9C.radius;
+    radius = &g_BMagicEyeBeamState.radius;
     *radius -= 0x40;
-    D_801EFA9C.offset -= 96;
+    g_BMagicEyeBeamState.offset -= 96;
     BMagic_EyeBeamDraw();
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
@@ -111,23 +111,23 @@ MATCH static void BMagic_EyeBeamDrawRing(void) {
         prim = GFX_CURSOR(POLY_F4);
         SetPolyF4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        pos[0] = D_801EFA9C.origin.vx;
-        pos[1] = D_801EFA9C.origin.vy + ((D_801EFA9C.radius * rcos(angle)) >> 4);
-        pos[2] = D_801EFA9C.origin.vz + ((D_801EFA9C.radius * rsin(angle)) << 4);
+        pos[0] = g_BMagicEyeBeamState.origin.vx;
+        pos[1] = g_BMagicEyeBeamState.origin.vy + ((g_BMagicEyeBeamState.radius * rcos(angle)) >> 4);
+        pos[2] = g_BMagicEyeBeamState.origin.vz + ((g_BMagicEyeBeamState.radius * rsin(angle)) << 4);
         Camera_ProjectPoint(pos, &screen);
         setXY0(prim, screen.vx, screen.vy);
-        pos[0] = D_801EFA9C.origin.vx + TO_COORD(16);
+        pos[0] = g_BMagicEyeBeamState.origin.vx + TO_COORD(16);
         Camera_ProjectPoint(pos, &screen);
         prim->x1 = screen.vx;
         prim->y1 = screen.vy;
         angle += 0x100;
-        pos[0] = D_801EFA9C.origin.vx;
-        pos[1] = D_801EFA9C.origin.vy + ((D_801EFA9C.radius * rcos(angle)) >> 4);
-        pos[2] = D_801EFA9C.origin.vz + ((D_801EFA9C.radius * rsin(angle)) << 4);
+        pos[0] = g_BMagicEyeBeamState.origin.vx;
+        pos[1] = g_BMagicEyeBeamState.origin.vy + ((g_BMagicEyeBeamState.radius * rcos(angle)) >> 4);
+        pos[2] = g_BMagicEyeBeamState.origin.vz + ((g_BMagicEyeBeamState.radius * rsin(angle)) << 4);
         Camera_ProjectPoint(pos, &screen);
         prim->x2 = screen.vx;
         prim->y2 = screen.vy;
-        pos[0]   = D_801EFA9C.origin.vx + TO_COORD(16);
+        pos[0]   = g_BMagicEyeBeamState.origin.vx + TO_COORD(16);
         Camera_ProjectPoint(pos, &screen);
         prim->x3 = screen.vx;
         prim->y3 = screen.vy;
@@ -197,22 +197,23 @@ MATCH static void BMagic_EyeBeamDrawPath(void) {
     u16 i;
 
     func_801AFE18();
-    angle = D_801EFA9C.angle;
-    x     = D_801EFA9C.origin.vx;
-    setVector(&D_801EFAF8.current.pos, x, D_801EFA9C.origin.vy + ((D_801EFA9C.offset * rcos(angle)) >> 4), D_801EFA9C.origin.vz + ((D_801EFA9C.offset * rsin(angle)) << 4));
-    BMagic_ProjectSpan(&D_801EFAF8.current);
+    angle = g_BMagicEyeBeamState.angle;
+    x     = g_BMagicEyeBeamState.origin.vx;
+    setVector(&g_BMagicEyeBeamSpan.current.pos, x, g_BMagicEyeBeamState.origin.vy + ((g_BMagicEyeBeamState.offset * rcos(angle)) >> 4),
+              g_BMagicEyeBeamState.origin.vz + ((g_BMagicEyeBeamState.offset * rsin(angle)) << 4));
+    BMagic_ProjectSpan(&g_BMagicEyeBeamSpan.current);
     step = 0x1000;
     i    = 0;
     do {
-        D_801EFAF8.previous = D_801EFAF8.current;
+        g_BMagicEyeBeamSpan.previous = g_BMagicEyeBeamSpan.current;
         angle += 0x80;
         x += step;
-        setVector(&D_801EFAF8.current.pos, x + RANDOM_MASK(0xFFF) * 16 - 0x8000, D_801EFA9C.origin.vy + ((D_801EFA9C.offset * rcos(angle)) >> 4),
-                  D_801EFA9C.origin.vz + ((D_801EFA9C.offset * rsin(angle)) << 4));
+        setVector(&g_BMagicEyeBeamSpan.current.pos, x + RANDOM_MASK(0xFFF) * 16 - 0x8000, g_BMagicEyeBeamState.origin.vy + ((g_BMagicEyeBeamState.offset * rcos(angle)) >> 4),
+                  g_BMagicEyeBeamState.origin.vz + ((g_BMagicEyeBeamState.offset * rsin(angle)) << 4));
         step += 0x40;
         i++;
-        BMagic_ProjectSpan(&D_801EFAF8.current);
-        BMagic_EyeBeamDrawSpiralSegment(&D_801EFAF8);
+        BMagic_ProjectSpan(&g_BMagicEyeBeamSpan.current);
+        BMagic_EyeBeamDrawSpiralSegment(&g_BMagicEyeBeamSpan);
     } while (i < 0x80);
 }
 
@@ -220,29 +221,29 @@ MATCH static void BMagic_EyeBeamDrawPath(void) {
 MATCH static void BMagic_EyeBeamSparksClear(void) {
     u8 i;
 
-    D_801EFAF4 = D_801EFA9C.sparks;
-    i          = 0;
+    g_BMagicEyeBeamSparkCursor = g_BMagicEyeBeamState.sparks;
+    i                          = 0;
     do {
         i++;
-        D_801EFAF4->active = 0;
-        D_801EFAF4 += 1;
+        g_BMagicEyeBeamSparkCursor->active = 0;
+        g_BMagicEyeBeamSparkCursor += 1;
     } while (i < 8);
 }
 
 /* func_801EF6F8 */
 MATCH static void BMagic_EyeBeamSparksSpawn(void) {
     u8 i;
-    D_801EFAF4 = D_801EFA9C.sparks;
-    i          = 0;
+    g_BMagicEyeBeamSparkCursor = g_BMagicEyeBeamState.sparks;
+    i                          = 0;
     do {
-        if (D_801EFAF4->active == 0) {
-            D_801EFAF4->active = 1;
-            D_801EFAF4->offset = 0x300;
-            D_801EFAF4->angle  = (RANDOM_MASK(BYTE_MASK)) << 4;
-            D_801EFAF4->life   = 8;
+        if (g_BMagicEyeBeamSparkCursor->active == 0) {
+            g_BMagicEyeBeamSparkCursor->active = 1;
+            g_BMagicEyeBeamSparkCursor->offset = 0x300;
+            g_BMagicEyeBeamSparkCursor->angle  = (RANDOM_MASK(BYTE_MASK)) << 4;
+            g_BMagicEyeBeamSparkCursor->life   = 8;
             break;
         }
-        D_801EFAF4 += 1;
+        g_BMagicEyeBeamSparkCursor += 1;
         i++;
     } while (i < 8);
 }
@@ -275,24 +276,24 @@ MATCH static u8 BMagic_EyeBeamSparksDraw(void) {
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100));
     func_801AFE18();
-    drawn      = 0;
-    D_801EFAF4 = D_801EFA9C.sparks;
+    drawn                      = 0;
+    g_BMagicEyeBeamSparkCursor = g_BMagicEyeBeamState.sparks;
     for (i = 0; i < 8; i++) {
-        if (D_801EFAF4->active != 0) {
-            origin[0] = D_801EFA9C.origin.vx;
-            origin[1] = D_801EFA9C.origin.vy + ((D_801EFAF4->offset * rcos(D_801EFAF4->angle)) >> 4);
-            origin[2] = D_801EFA9C.origin.vz + ((D_801EFAF4->offset * rsin(D_801EFAF4->angle)) << 4);
+        if (g_BMagicEyeBeamSparkCursor->active != 0) {
+            origin[0] = g_BMagicEyeBeamState.origin.vx;
+            origin[1] = g_BMagicEyeBeamState.origin.vy + ((g_BMagicEyeBeamSparkCursor->offset * rcos(g_BMagicEyeBeamSparkCursor->angle)) >> 4);
+            origin[2] = g_BMagicEyeBeamState.origin.vz + ((g_BMagicEyeBeamSparkCursor->offset * rsin(g_BMagicEyeBeamSparkCursor->angle)) << 4);
             Camera_ProjectPoint(origin, &screen);
-            BMagic_EyeBeamSparkDrawDisc(screen.vx, screen.vy, D_801EFAF4->life, GFX_COLOR_NEUTRAL, 0);
-            drawn              = 1;
-            D_801EFAF4->angle  = D_801EFAF4->angle + 128;
-            D_801EFAF4->offset = D_801EFAF4->offset - 96;
-            D_801EFAF4->life   = D_801EFAF4->life - 1;
-            if (D_801EFAF4->offset == 0) {
-                D_801EFAF4->active = 0;
+            BMagic_EyeBeamSparkDrawDisc(screen.vx, screen.vy, g_BMagicEyeBeamSparkCursor->life, GFX_COLOR_NEUTRAL, 0);
+            drawn                              = 1;
+            g_BMagicEyeBeamSparkCursor->angle  = g_BMagicEyeBeamSparkCursor->angle + 128;
+            g_BMagicEyeBeamSparkCursor->offset = g_BMagicEyeBeamSparkCursor->offset - 96;
+            g_BMagicEyeBeamSparkCursor->life   = g_BMagicEyeBeamSparkCursor->life - 1;
+            if (g_BMagicEyeBeamSparkCursor->offset == 0) {
+                g_BMagicEyeBeamSparkCursor->active = 0;
             }
         }
-        D_801EFAF4 += 1;
+        g_BMagicEyeBeamSparkCursor += 1;
     }
     return drawn;
 }

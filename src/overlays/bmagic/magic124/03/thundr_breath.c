@@ -1,8 +1,12 @@
 /* magic124: one source file; the bytes show no boundary inside this image. */
 #include "magic124_03.h"
 
-static const StepHandlers4 s_BMagicThundrBreathStepHandlers;
-static Callback            s_BMagicThundrBreathThunderSparkStepHandlers[];
+typedef struct BMagicThundrBreathStepHandlers {
+    Callback steps[4];
+} BMagicThundrBreathStepHandlers;
+
+static const BMagicThundrBreathStepHandlers s_BMagicThundrBreathStepHandlers;
+static Callback                             s_BMagicThundrBreathThunderSparkStepHandlers[];
 
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_ThundrBreathDrawOrb(void);
@@ -12,11 +16,11 @@ static void BMagic_ThundrBreathThunderSparkDrawRing(void);
 
 /* func_801EEC14 */
 MATCH static void BMagic_ThundrBreathTask(void) {
-    StepHandlers4 handlers;
-    PartyMember*  saved_task;
-    PartyMember*  saved_battler;
-    s32           tpage;
-    u8            i;
+    BMagicThundrBreathStepHandlers handlers;
+    PartyMember*                   saved_task;
+    PartyMember*                   saved_battler;
+    s32                            tpage;
+    u8                             i;
 
     handlers = s_BMagicThundrBreathStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
@@ -357,7 +361,8 @@ MATCH static void BMagic_ThundrBreathThunderSparkGrow(void) {
     }
 }
 
-MATCH static void func_801F0368(void) {
+/* func_801F0368 */
+MATCH static void BMagic_ThundrBreathSparkFade(void) {
     PartyMember* work;
     u8           count;
 
@@ -444,12 +449,14 @@ MATCH static void BMagic_ThundrBreathThunderSparkDrawRing(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801EEC04 */
-static const StepHandlers4 s_BMagicThundrBreathStepHandlers = {{BMagic_ThundrBreathStart, Effect_RequestTargetOnTimerZero, BMagic_ThundrBreathWaitBolts, Effect_MarkDamagedOnZeroTick}};
+static const BMagicThundrBreathStepHandlers s_BMagicThundrBreathStepHandlers = {
+    {BMagic_ThundrBreathStart, Effect_RequestTargetOnTimerZero, BMagic_ThundrBreathWaitBolts, Effect_MarkDamagedOnZeroTick}};
 
 /* D_801F08DC */
 Callback        g_BMagicEffectModeHandlers[6]                   = {BMagic_ThundrBreathThunderBoltTask, BMagic_ThundrBreathThunderSparkUpdate, BMagic_ThundrBreathThunderBoltAim,
                                                                    BMagic_ThundrBreathThunderBoltGrow, BMagic_ThundrBreathThunderBoltHold,    BMagic_ThundrBreathThunderBoltEnd};
 /* D_801F08F4 */
-static Callback s_BMagicThundrBreathThunderSparkStepHandlers[3] = {BMagic_ThundrBreathThunderSparkStart, BMagic_ThundrBreathThunderSparkGrow, func_801F0368};
+static Callback s_BMagicThundrBreathThunderSparkStepHandlers[3] = {BMagic_ThundrBreathThunderSparkStart, BMagic_ThundrBreathThunderSparkGrow, BMagic_ThundrBreathSparkFade};
 
-BattleEffect D_801F0900[64] = {0};
+/* D_801F0900 */
+BattleEffect g_BMagicThundrBreathEffects[64] = {0};

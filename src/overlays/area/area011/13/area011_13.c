@@ -9,7 +9,8 @@ MATCH static void Area_StepCameraDistance(void) {
     g_AreaCameraRefreshCount = 2;
 }
 
-MATCH void func_801F2C44(void) {
+/* func_801F2C44 */
+MATCH static void Area_SpawnEmotionIcon(void) {
     u8  index;
     s16 y;
     s16 x;
@@ -20,14 +21,15 @@ MATCH void func_801F2C44(void) {
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][2];
     y         = g_Game.members[0].screen_y.signed_value;
     x         = g_Game.members[0].screen_x.signed_value;
-    selection = D_801F2D78[index];
+    selection = g_AreaEmotionHeights[index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != GAME_NONE) {
         SELF(Actor)->param.value = result;
     }
 }
 
-MATCH void func_801F2CC4(void) {
+/* func_801F2CC4 */
+MATCH static void Area_DimHouseLights(void) {
     u32* p;
 
     if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 19) == 0) {
@@ -52,7 +54,8 @@ MATCH void func_801F2CC4(void) {
     }
 }
 
-u8 D_801F2D78[8] = {28, 28, 48, 28, 48, 0, 0, 0};
+/* D_801F2D78 */
+u8 g_AreaEmotionHeights[8] = {28, 28, 48, 28, 48, 0, 0, 0};
 
 u8 g_AreaExits[24] = {9, 48, 6, 0, 128, 20, 0, 4, 0, 3, 5, 0, 59, 32, 3, 0, 0, 2, 128, 48, 1, 3, 3, 0};
 
@@ -128,8 +131,25 @@ u8 g_AreaCameraScript3[28] = {244, 9, 160, 0, 227, 42, 162, 161, 2, 95, 95, 227,
 
 u8* g_AreaCameraScripts[4] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2, g_AreaCameraScript3};
 
-Callback g_AreaAreaScripts[2] = {Area_StepCameraDistance, func_801F2C44};
+Callback g_AreaAreaScripts[2] = {Area_StepCameraDistance, Area_SpawnEmotionIcon};
 
-AreaLoad g_AreaLoad = {
-    g_AreaSetupStream, NULL,         g_AreaAreaScripts, NULL, g_AreaScripts, g_AreaScripts14, &g_AreaScripts14[6], g_AreaCameraScripts, g_AreaExits, NULL, NULL, g_AreaUnk2C, 1, 4, 0, 0, NULL, NULL,
-    g_AreaAreaScripts, func_801F2CC4};
+AreaLoad g_AreaLoad = {g_AreaSetupStream,
+                       NULL,
+                       g_AreaAreaScripts,
+                       NULL,
+                       g_AreaScripts,
+                       g_AreaScripts14,
+                       &g_AreaScripts14[6],
+                       g_AreaCameraScripts,
+                       g_AreaExits,
+                       NULL,
+                       NULL,
+                       g_AreaUnk2C,
+                       1,
+                       4,
+                       0,
+                       0,
+                       NULL,
+                       NULL,
+                       g_AreaAreaScripts,
+                       Area_DimHouseLights};
