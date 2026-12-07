@@ -9,14 +9,14 @@ MATCH static void Area_UpdateMode_801F2C18(void) {
 }
 
 /* func_801F2C5C */
-MATCH void Area_TrialStart(void) {
+MATCH static void Area_TrialStart(void) {
     SELF(Actor)->timer       = 0;
     D_801F53F4               = 0;
     SELF(Actor)->header.mode = 1;
 }
 
 /* func_801F2C88 */
-MATCH void Area_TrialBegin(void) {
+MATCH static void Area_TrialBegin(void) {
     volatile Actor* previous;
 
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
@@ -35,7 +35,7 @@ MATCH void Area_TrialBegin(void) {
 }
 
 /* func_801F2D24 */
-MATCH void Area_TrialWaitPose4(void) {
+MATCH static void Area_TrialWaitPose4(void) {
     volatile Actor* previous;
 
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
@@ -59,7 +59,7 @@ MATCH void Area_TrialWaitPose4(void) {
 }
 
 /* func_801F2E1C */
-MATCH void Area_TrialCountdown(void) {
+MATCH static void Area_TrialCountdown(void) {
     volatile Actor* previous;
     u8              temp;
 
@@ -88,12 +88,12 @@ MATCH void Area_TrialCountdown(void) {
 }
 
 /* func_801F2F24 */
-MATCH void Area_DrawSelectMode(void) {
+MATCH static void Area_DrawSelectMode(void) {
     Area_FieldSelectDrawMode();
 }
 
 /* func_801F2F78 */
-MATCH void Area_TrialCooldown(void) {
+MATCH static void Area_TrialCooldown(void) {
     u8   temp;
     u16* halfword;
 
@@ -116,7 +116,7 @@ MATCH void Area_TrialCooldown(void) {
 }
 
 /* func_801F3010 */
-MATCH void Area_TrialHit(void) {
+MATCH static void Area_TrialHit(void) {
     volatile Actor* previous;
 
     SELF(Actor)->timer = 0;
@@ -135,7 +135,7 @@ MATCH void Area_TrialHit(void) {
 }
 
 /* func_801F30B8 */
-MATCH void Area_TrialWaitPose8(void) {
+MATCH static void Area_TrialWaitPose8(void) {
     volatile Actor* previous;
 
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
@@ -154,12 +154,12 @@ MATCH void Area_TrialWaitPose8(void) {
 }
 
 /* func_801F317C */
-MATCH void Area_DrawSelectMode_801F317C(void) {
+MATCH static void Area_DrawSelectMode_801F317C(void) {
     Area_FieldSelectDrawMode();
 }
 
 /* func_801F31D0 */
-MATCH void Area_TrialEnd(void) {
+MATCH static void Area_TrialEnd(void) {
     volatile Actor* previous;
     u8*             table;
 
@@ -179,13 +179,13 @@ MATCH static void Area_RunMode(void) {
 }
 
 /* func_801F3288 */
-MATCH void Area_TargetStart(void) {
+MATCH static void Area_TargetStart(void) {
     SELF(Actor)->timer       = 0;
     SELF(Actor)->header.mode = 1;
 }
 
 /* func_801F32AC */
-MATCH void Area_TargetArm(void) {
+MATCH static void Area_TargetArm(void) {
     Actor* e;
     u8     index;
 
@@ -202,7 +202,7 @@ MATCH void Area_TargetArm(void) {
 }
 
 /* func_801F3344 */
-MATCH void Area_TargetCue(void) {
+MATCH static void Area_TargetCue(void) {
     Actor* s;
     Actor* e;
     u8     index;
@@ -224,7 +224,7 @@ MATCH void Area_TargetCue(void) {
 }
 
 /* func_801F33F0 */
-MATCH void Area_TargetStrike(void) {
+MATCH static void Area_TargetStrike(void) {
     Actor* s;
     Actor* e;
     u8*    flag;
@@ -256,7 +256,7 @@ MATCH void Area_TargetStrike(void) {
 }
 
 /* func_801F34FC */
-MATCH void Area_TargetWaitPose2(void) {
+MATCH static void Area_TargetWaitPose2(void) {
     Actor* s;
     Actor* e;
     u8     index;
@@ -274,7 +274,7 @@ MATCH void Area_TargetWaitPose2(void) {
 }
 
 /* func_801F357C */
-MATCH void Area_TargetRearm(void) {
+MATCH static void Area_TargetRearm(void) {
     Area_FieldActivateActor();
 }
 
@@ -283,7 +283,7 @@ MATCH void Area_DoNothing(void) {
 }
 
 /* func_801F365C */
-MATCH void Area_TargetWaitPose8(void) {
+MATCH static void Area_TargetWaitPose8(void) {
     Actor* s;
     Actor* e;
     u8     index;
@@ -305,11 +305,11 @@ MATCH void func_801F36DC(void) {
 }
 
 /* func_801F37B4 */
-MATCH void Area_DoNothing_801F37B4(void) {
+MATCH static void Area_DoNothing_801F37B4(void) {
 }
 
 /* func_801F37BC */
-MATCH void Area_TargetRecoil(void) {
+MATCH static void Area_TargetRecoil(void) {
     Actor* s;
     Actor* e;
     u8     index;
@@ -349,11 +349,11 @@ MATCH void func_801F38DC(void) {
 }
 
 /* func_801F39B4 */
-MATCH void Area_DoNothing_801F39B4(void) {
+MATCH static void Area_DoNothing_801F39B4(void) {
 }
 
 /* func_801F39BC */
-MATCH void Area_TargetEnd(void) {
+MATCH static void Area_TargetEnd(void) {
     Actor* s;
     Actor* e;
     s32    index;
@@ -377,14 +377,14 @@ MATCH void Area_TargetEnd(void) {
  * advances it at 30 frames per second, and Area_TimerDrawTime draws
  * seconds/hundredths. The work row's tint bytes hold it (0x5D and 0x5E). */
 /* func_801F3AA8 */
-MATCH void Area_TimerStart(void) {
+MATCH static void Area_TimerStart(void) {
     SELF(Actor)->tint.steps.delta.r = 0;
     SELF(Actor)->tint.steps.delta.g = 30;
     SELF(Actor)->header.mode        = SELF(Actor)->header.mode + 1;
 }
 
 /* func_801F3AE8 */
-MATCH void Area_TimerTick(void) {
+MATCH static void Area_TimerTick(void) {
     Area_TimerDrawTime();
     Area_TimerDrawCount();
 
