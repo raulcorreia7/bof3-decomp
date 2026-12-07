@@ -48,8 +48,8 @@ found:
     SELF(Actor)->rotation         = D_80181B1C[key];
     work                          = SELF(Actor);
     work->draw_layer              = g_AreaDrawMode;
-    value                         = FIELD(s32, work, 0x70u) & ~0xFF;
-    FIELD(s32, work, 0x70u)       = value;
+    value                         = work->voice_flags.raw & ~0xFF;
+    work->voice_flags.raw         = value;
     next_5d                       = SELF(Actor);
     FIELD(s32, work, 0x70u)       = value | (work->rotation != 0);
     next_5d->tint.bytes.rgb.r     = 0;

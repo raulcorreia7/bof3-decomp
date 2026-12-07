@@ -266,3 +266,15 @@ def test_the_first_difference_is_one_short_line() -> None:
         bf.first_difference(out)
         == "+0x14 #6/56 retail 0806b272 j 0x801ac9c8 | cand 1440000a bnez v0,0x801ac930"
     )
+
+
+def test_a_field_access_through_a_record_pointer_becomes_its_member(
+    monkeypatch,
+) -> None:
+    monkeypatch.setattr(
+        bf, "members_at", lambda rtype, off: [("timer", "u8")] if off == 0x75 else []
+    )
+    monkeypatch.setattr(bf, "global_types", lambda: {})
+    src = "MATCH void F(Actor* rec) {\n    rec->x = FIELD(u8, rec, 0x75u);\n}"
+    cands, _ = first("field_member", src)
+    assert "rec->x = rec->timer;" in bf.render_function(*cands[0][1])

@@ -1291,6 +1291,39 @@ def r_cast_member(cur):
                 yield f"{rtype}+{off:#x} {name}.{path}", mk(cur, nb)
 
 
+FIELD_CALL = re.compile(
+    r"FIELD\(\s*(u8|s8|u16|s16|u32|s32)\s*,\s*(?:\(\s*void\s*\*\s*\)\s*)?(\w+)\s*,\s*(0x[0-9A-Fa-f]+|\d+)[uU]?\s*\)"
+)
+
+
+@rule
+def r_field_member(cur):
+    """FIELD(T, base, off) -> base->member when the pointer's own record type has a member there."""
+    head, body, _tail = cur
+    for k, f in str_fields(body):
+        s = nth(body, k)[2][f]
+        if f == "text" and re.match(r"^\s*(FAKE_|#)", s):
+            continue
+        for m in FIELD_CALL.finditer(s):
+            t, name, off = m.group(1), m.group(2), int(m.group(3), 0)
+            ty = local_type(head, body, name) or global_types().get(name)
+            if not ty:
+                continue
+            rtype, is_ptr = ty
+            for path, ctype in members_at(rtype, off):
+                if WIDTH.get(ctype, -1) != WIDTH[t] or "[" in path or "unk_" in path:
+                    continue
+                nb = clone(body)
+                nth(nb, k)[2][f] = (
+                    s[: m.start()]
+                    + name
+                    + ("->" if is_ptr else ".")
+                    + path
+                    + s[m.end() :]
+                )
+                yield f"{rtype}+{off:#x} {name}.{path}", mk(cur, nb)
+
+
 def valid(cur):
     """no goto may enter a nested block (label list must enclose the goto)."""
     body = cur[1]
