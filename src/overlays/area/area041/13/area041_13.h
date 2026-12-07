@@ -45,7 +45,7 @@ void Area_SlideStart(void);
 void Area_SlideWait(void);
 void Area_ToppleCrash(void);
 void Area_ToppleDrawFallen(void);
-void  Area_ToppleFall(void);
+void Area_ToppleFall(void);
 void Area_ToppleShake(void);
 void Area_ToppleStart(void);
 void Area_ToppleWait(void);
@@ -53,6 +53,6 @@ void Area_ToppleWaitPush(void);
 void Area_TintDown(void);
 void Area_TintRise(void);
 void Area_TintStart(void);
-void  func_801F3F68(void);
+void func_801F3F68(void);
 
 #endif
