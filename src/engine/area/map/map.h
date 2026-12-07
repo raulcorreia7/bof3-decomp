@@ -5,6 +5,8 @@
 #include "psx/psyq.h"
 #include "slus/part.h"
 #include "menu/gameui.h"
+#include "area/area.h"
+#include "sys/actor.h"
 
 /* One status sprite cell: the size index selects a width and height row from g_SpriteSizes. */
 typedef struct SpriteCell {
@@ -136,12 +138,6 @@ extern s32  Area_RoundSpriteCoordinate(s32 pair, s32 step);
 void        Area_SceneStepTimer(void);
 void        Area_SceneReset(void);
 
-#endif
-
-/* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
-#if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_AREA_MAP_H_LOCAL)
-#define OVERLAY_AREA_MAP_H_LOCAL
-
 /* func_80198BC4 */
 void        Area_WaitWindowEffect(u32 wait_steps);
 void        Area_RunFrame(void);
@@ -195,7 +191,6 @@ extern void Area_CellResetPacketLists(void);
 extern void Area_CellSortPackets(void);
 extern void Area_CellGet(s32 px, s32 py, AreaCell* out);
 extern s32  Area_CellUpload(s32 column, s32 row, POLY_FT4* context, s32 slot);
-extern u16  Area_CellAllocPrimSlot(void);
 extern void Area_CellReleasePrims(AreaCell* entry);
 extern void Area_CellFreePrimSlot(u16 prim_slot);
 void        Area_DrawPartQuads(ScenePart* parts, s32 shift_x, s32 shift_y);
@@ -238,5 +233,13 @@ void Area_AssignDrawLayers(void);
 void func_8015A7E8(void);
 
 void func_80167910(void);
+
+#endif
+
+/* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
+#if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_AREA_MAP_H_LOCAL)
+#define OVERLAY_AREA_MAP_H_LOCAL
+
+extern u16 Area_CellAllocPrimSlot(void);
 
 #endif

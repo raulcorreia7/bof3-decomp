@@ -64,22 +64,23 @@ void UI_ListDrawItemRow(s16 record_x, s32 record_y, u8 text_shade, u8 category, 
 void UI_ListDrawScrollbar(u8* marks, u8 thumb_top, s16 x, s16 y, u8 thumb_size, u8 total, u8 track_size);
 void UI_WindowDrawBoxOutline(s32 x, s32 y, u8 width, u8 height);
 
-#endif
-/* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
-
-#if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_UI_TEXT_H_LOCAL)
-
-#define OVERLAY_UI_TEXT_H_LOCAL
 /* func_801519F8 */
-void        UI_MessageNextChoice(void);
+void       UI_MessageNextChoice(void);
 /* func_80151A48 */
-void        UI_MessagePrevChoice(void);
-void        UI_TextDrawGlyph(s32 color, u8* text);
+void       UI_MessagePrevChoice(void);
+void       UI_TextDrawGlyph(s32 color, u8* text);
+/* func_8015A2B0 */
+void       UI_WindowDrawLine(s16 start_x, s16 start_y, s16 end_x, s16 end_y, u8 gray);
+extern u8* UI_TextDrawAt(s32 x, s32 y, u8* text);
+void       UI_ModeDispatchLocal(void);
+
+#endif
+
+/* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
+#if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_UI_TEXT_H_LOCAL)
+#define OVERLAY_UI_TEXT_H_LOCAL
+
 /* func_80159B9C */
 extern void UI_WindowDrawPanelBox(s16 x, s16 y, u8 w, u8 h);
-/* func_8015A2B0 */
-void        UI_WindowDrawLine(s16 start_x, s16 start_y, s16 end_x, s16 end_y, u8 gray);
-extern u8*  UI_TextDrawAt(s32 x, s32 y, u8* text);
-void        UI_ModeDispatchLocal(void);
 
 #endif

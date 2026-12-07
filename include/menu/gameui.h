@@ -3,9 +3,6 @@
 
 #include "types.h"
 #include "menu/message_ids.h"
-#include "game/character.h"
-#include "engine/input/pad/pad.h"
-#include "sys/sched.h"
 
 /* The state of an actor script run: the record at Actor +0x74 and in the party field step. */
 typedef struct ScriptState {

@@ -2,6 +2,8 @@
 #define OVERLAY_ACTOR_OPS_H
 
 #include "types.h"
+#include "game/script.h"
+#include "menu/gameui.h"
 
 /* Opcodes 0x00 to 0x0F of the actor script: flow control. */
 typedef enum ActorScriptFlow {
@@ -163,12 +165,6 @@ typedef enum ActorScriptMotion {
 /* The operand at offset N after the opcode of the script at STATE->cursor in the stream BASE; a 16-bit operand is big-endian. */
 #define SCRIPT_ARG8(base, state, n)  ((base + (state)->cursor)[n])
 #define SCRIPT_ARG16(base, state, n) (SCRIPT_ARG8(base, state, n) << 8 | SCRIPT_ARG8(base, state, (n) + 1))
-
-#endif
-
-/* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
-#if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_ACTOR_OPS_H_LOCAL)
-#define OVERLAY_ACTOR_OPS_H_LOCAL
 
 /* func_801A8F94 */
 u8   Script_OpsUpdateFlow(ScriptState* state, ScriptStream base, s32 seed);

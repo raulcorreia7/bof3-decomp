@@ -1,5 +1,5 @@
-#ifndef GRAPHICS_VRAM_H
-#define GRAPHICS_VRAM_H
+#ifndef GFX_VRAM_H
+#define GFX_VRAM_H
 
 #include "types.h"
 

@@ -1,8 +1,7 @@
-#ifndef SYSTEM_EXE_H
-#define SYSTEM_EXE_H
+#ifndef SYS_EXE_H
+#define SYS_EXE_H
 
 #include "types.h"
-#include "engine/actor/task/task.h"
 
 /* D_80144F5A */
 extern u8 g_PartyFieldOrder[];

@@ -1,5 +1,5 @@
-#ifndef GAME_SPELL_H
-#define GAME_SPELL_H
+#ifndef GAME_ABILITY_H
+#define GAME_ABILITY_H
 
 /* The 228 ability records from `GAME.EMI`: name, flags, targeting byte, stat
  * effects and the fields the battle code reads. battle/battle/03 and battle/battle/15 read

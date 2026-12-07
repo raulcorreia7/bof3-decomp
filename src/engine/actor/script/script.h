@@ -2,6 +2,8 @@
 #define OVERLAY_ACTOR_SCRIPT_H
 
 #include "types.h"
+#include "game/script.h"
+#include "menu/gameui.h"
 
 /* The high nibble of an actor script opcode selects its handler group. */
 typedef enum ActorScriptGroup {
@@ -50,24 +52,17 @@ void        Script_Seek(u16 position);
 u8          Script_AnimStepLoop(void);
 /* func_8014DAEC */
 u8          Script_AnimStepOnce(void);
-/* func_8015B4F4 */
-s8          Script_FindSlot(s32 code);
-/* func_8015BAC4 */
-extern void Script_DispatchSelector(u8 selector);
-
-#endif
-
-/* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
-#if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_ACTOR_SCRIPT_H_LOCAL)
-#define OVERLAY_ACTOR_SCRIPT_H_LOCAL
 /* func_8014DB98 */
 extern void Script_AnimStageStep(void);
-
+/* func_8015B4F4 */
+s8          Script_FindSlot(s32 code);
 /* func_8015B870 */
-s32 Script_ReadValue(u32 type);
+s32         Script_ReadValue(u32 type);
+/* func_8015BAC4 */
+extern void Script_DispatchSelector(u8 selector);
 /* func_801A8D38 */
-u8  Script_Run(ScriptState* sub, ScriptStream target);
+u8          Script_Run(ScriptState* sub, ScriptStream target);
 /* func_801AC8F0 */
-u16 Script_FindLabel(ScriptState* state, u8 wanted_id, ScriptStream base);
+u16         Script_FindLabel(ScriptState* state, u8 wanted_id, ScriptStream base);
 
 #endif

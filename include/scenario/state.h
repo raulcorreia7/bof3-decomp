@@ -1,7 +1,6 @@
 #ifndef SCENARIO_STATE_H
 #define SCENARIO_STATE_H
 
-#include "battle/records.h"
 #include "types.h"
 
 /* Copied whole from the save image 0x801448D8 by etc/start/08 SAVE_RunLoadRestore.
