@@ -279,7 +279,6 @@ extern s32                 D_80143F5C;
 extern s32                 D_80143F84;
 extern s16                 g_ScrollHeight; /* the exe declares it as an array; the scalar keeps these bytes */
 extern u8                  D_80143FBC;
-extern u8                  D_80143FBD;
 extern u8                  D_80143FBF;
 extern u8                  D_80143FC1;
 extern u8                  D_80143FC3;

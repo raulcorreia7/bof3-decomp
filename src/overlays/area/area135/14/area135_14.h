@@ -9,7 +9,6 @@
 #include "scenario/party.h"
 
 /* The fixed work record the dispatch compares the work pointer against. */
-extern Actor D_80143F48;
 /* The area flag byte the request step sets. */
 extern u8    D_80143FBC;
 /* The four party work rows, and the shadow record each party row owns: 0x10

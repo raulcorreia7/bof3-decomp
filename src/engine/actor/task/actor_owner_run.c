@@ -6,7 +6,7 @@ MATCH s32 Actor_GetOwner(void) {
     void* work;
 
     work = SELF(void);
-    if (work == D_80143F48) {
+    if (work == &g_ScrollActor) {
         return 2;
     }
     if ((work == g_Game.members) || (work == &g_Game.members[1]) || (work == &g_Game.members[2])) {
