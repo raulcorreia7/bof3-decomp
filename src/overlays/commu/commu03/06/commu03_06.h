@@ -66,7 +66,5 @@ void Fairy_SlideOutMusicRoom(void);
 
 /* The overlay's state byte the guarded step advances. */
 
-/* func_801D1250 */
-void Fairy_DrawMusicRoom(s16 x, s16 y);
 
 #endif
