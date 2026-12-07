@@ -7,7 +7,7 @@
 #                                              (retail | candidate, "!" marks a differing line)
 #   tools/match.sh --report <target>@<address>   the verdict plus one report: frame and instruction
 #                                              counts, first divergence, differences by kind, the
-#                                              register map, helpers in the body, last attempts
+#                                              register map, helpers in the body
 #
 # <function> is a symbol name, an address (8015C9CC, 0x8015C9CC) or func_<ADDR>.
 #

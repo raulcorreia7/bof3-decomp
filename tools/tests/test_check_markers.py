@@ -1,15 +1,7 @@
 from __future__ import annotations
 
-from pathlib import Path
-
-from fixture import put_symbols
-
 import check_markers
-from check_markers import (
-    attempt_problems,
-    check_hand_units,
-    check_text,
-)
+from check_markers import check_hand_units, check_text
 
 
 def problems(text: str) -> list[str]:
@@ -83,90 +75,46 @@ def test_a_hand_file_answers_to_the_symbol_it_exports(tmp_path) -> None:
 
 def test_attempt_notes_are_rejected() -> None:
     assert problems("/* blocker */\nINCLUDE_ASM(f);\n") == [
-        "comment above INCLUDE_ASM; record attempts in config/attempts.jsonl"
+        "comment above INCLUDE_ASM; drop it"
     ]
     assert problems("/* First difference: register. */\nMATCH void f(void) {}\n") == [
-        "attempt note belongs in config/attempts.jsonl"
+        "attempt note in a comment; a function is matched"
     ]
     assert problems("/* nonmatching unmeasured: draft. */\n") == [
-        "attempt note belongs in config/attempts.jsonl"
+        "attempt note in a comment; a function is matched"
     ]
     assert problems('MATCH void f(void) { char *s = "First difference:"; }\n') == []
 
 
-def _tree(tmp_path, attempts: str):
-    (tmp_path / "config/emi/bmagic/magic058/03").mkdir(parents=True)
-    (tmp_path / "config/emi/bmagic/magic058/03/splat.yaml").write_text("")
-    put_symbols(
-        tmp_path,
-        '["emi/bmagic/magic058/03"]\nNamed = { addr = 0x801EFDD4, type = "func" }\n',
-    )
-    (tmp_path / "config/attempts.jsonl").write_text(attempts)
-    return tmp_path
-
-
-def _land(monkeypatch, tmp_path, attempts: str, capsys, other: str = "") -> int:
-    root = _tree(tmp_path, attempts)
-    src = root / "src/overlays/bmagic/magic058/03/a.c"
+def _land(monkeypatch, tmp_path, capsys, other: str = "") -> int:
+    src = tmp_path / "src/a.c"
     src.parent.mkdir(parents=True)
-    src.write_text(
-        DRAFT.replace("#if HAND_ASM_MODEL", "#ifdef NON_MATCHING")
-        .replace("HAND_ASM", "NON_MATCHING")
-        .replace("f(", "func_801EFDD4(")
-    )
-    sources = [str(src.relative_to(root))]
+    src.write_text(DRAFT.replace("#if HAND_ASM_MODEL", "#ifdef NON_MATCHING").replace("HAND_ASM", "NON_MATCHING"))
+    sources = ["src/a.c"]
     if other:
-        (root / "src/b.c").write_text(other)
+        (tmp_path / "src/b.c").write_text(other)
         sources.append("src/b.c")
-    added = [(sources[0], 1, "#ifdef NON_MATCHING")]
-    monkeypatch.chdir(root)
-    monkeypatch.setattr(check_markers, "ROOT", root)
+    added = [("src/a.c", 1, "#ifdef NON_MATCHING")] if not other.startswith("MATCH") else []
+    monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(check_markers, "added_lines", lambda ref: added)
     monkeypatch.setattr(check_markers, "tracked_sources", lambda: sources)
     monkeypatch.setattr(check_markers, "tracked_hand_files", lambda: [])
     return check_markers.main(["--diff", "REF"])
 
 
-ATTEMPT = (
-    '{"function": "emi/bmagic/magic058/03@0x801EFDD4", "tried": "t", '
-    '"first_diff": "d", "score": null}\n'
-)
+def test_the_diff_gate_fails_a_new_draft(monkeypatch, tmp_path, capsys) -> None:
+    assert _land(monkeypatch, tmp_path, capsys) == 1
+    assert "a draft cannot land" in capsys.readouterr().err
 
 
 def test_the_diff_gate_fails_an_unmarked_definition_in_any_file(
     monkeypatch, tmp_path, capsys
 ) -> None:
-    assert _land(monkeypatch, tmp_path, ATTEMPT, capsys, "void g(void) {\n}\n") == 1
+    assert _land(monkeypatch, tmp_path, capsys, "void g(void) {\n}\n") == 1
     assert "src/b.c:1: g: no marker" in capsys.readouterr().err
 
 
-def test_the_diff_gate_passes_a_marked_definition_in_any_file(
+def test_the_diff_gate_passes_a_marked_definition_without_a_draft(
     monkeypatch, tmp_path, capsys
 ) -> None:
-    assert (
-        _land(monkeypatch, tmp_path, ATTEMPT, capsys, "MATCH void g(void) {\n}\n") == 0
-    )
-
-
-def _attempt_rows(tmp_path, *rows: str) -> Path:
-    (tmp_path / "config").mkdir()
-    (tmp_path / "config/attempts.jsonl").write_text(
-        "".join(row + "\n" for row in rows), encoding="utf-8"
-    )
-    return tmp_path
-
-
-def test_an_attempt_row_with_other_keys_or_order_names_its_line(tmp_path) -> None:
-    root = _attempt_rows(
-        tmp_path,
-        '{"function":"a@0x1","tried":"t","first_diff":"d","score":null}',
-        '{"function":"b@0x2","tried":"t","result":"MATCH"}',
-        '{"function":"c@0x3","tried":"t","score":null,"first_diff":""}',
-    )
-    path = root / "config/attempts.jsonl"
-    assert attempt_problems(root) == [
-        f"{path}:2: keys ['function', 'tried', 'result'] instead of "
-        "['function', 'tried', 'first_diff', 'score']",
-        f"{path}:3: keys ['function', 'tried', 'score', 'first_diff'] instead of "
-        "['function', 'tried', 'first_diff', 'score']",
-    ]
+    assert _land(monkeypatch, tmp_path, capsys, "MATCH void g(void) {\n}\n") == 0

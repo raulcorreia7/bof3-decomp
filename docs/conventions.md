@@ -469,7 +469,7 @@ decomp-specific cases stay:
 - a `FAKE:` note on a fake helper;
 - `@bug`;
 - legal text and tool directives (`clang-format off`, the `M2CTX` guard);
-- failed attempts in `config/attempts.jsonl`, never in source.
+- failed attempts, never in source.
 
 - above a type or table → what it is in the game, units or ranges, when the name cannot say them
 - above a shared-header function → what it does in game terms, one line, when the name does not say it
