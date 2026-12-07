@@ -28,7 +28,7 @@ MATCH u8 Game_IsAreaEqual(u8** cursor) {
     return result;
 }
 
-/* Reports bit **cursor of the g_SceneFlagRows flag row selected by D_8014820C. */
+/* Reports bit **cursor of the g_SaveData.scene_flag_rows flag row selected by D_8014820C. */
 /* func_8015B66C */
 MATCH u8 Game_TestSceneFlag(u8** cursor) {
     return SYS_TestFlag(g_SaveData.scene_flag_rows[D_8014820C], **cursor) & BYTE_MASK;

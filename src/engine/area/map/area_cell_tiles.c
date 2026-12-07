@@ -456,7 +456,7 @@ MATCH void Area_SceneAddPrim(s32 scene) {
     }
 }
 
-/* Resolves a palette-tint request word (bits 8-15 the class, bit 0 the polarity): classes FA/FF compare the low byte with a reference byte, FC00 folds in the entry-0 UI state, FB00 tests g_AreaCameraAngle.vz against a 0x801-frame window at 0x200, and the low classes test a bit of the g_SceneFlagRows row the class byte names. */
+/* Resolves a palette-tint request word (bits 8-15 the class, bit 0 the polarity): classes FA/FF compare the low byte with a reference byte, FC00 folds in the entry-0 UI state, FB00 tests g_AreaCameraAngle.vz against a 0x801-frame window at 0x200, and the low classes test a bit of the g_SaveData.scene_flag_rows row the class byte names. */
 /* func_80155E7C */
 MATCH s8 Area_TestCondition(s32 request) {
     s16 tag     = request;

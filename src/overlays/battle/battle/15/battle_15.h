@@ -101,14 +101,14 @@ ASSERT_SIZE(BattleChoicePanel, 0x24);
         return result;                                                                                    \
     } while (0)
 
-/* The party formation g_PartyFormation: Battle_ApplyFormationStats applies its stat changes. */
+/* The party formation g_SaveData.party.formation: Battle_ApplyFormationStats applies its stat changes. */
 typedef enum PartyFormation {
     PARTY_FORMATION_NORMAL  = 0x00,
     PARTY_FORMATION_ATTACK  = 0x01,
     PARTY_FORMATION_DEFENSE = 0x02,
     PARTY_FORMATION_CHAIN   = 0x03,
     PARTY_FORMATION_MAGIC   = 0x04,
-    PARTY_FORMATION_REFUGE  = 0x05, /* battle/battle/03 Battle_ApplyTurnDamage tests g_PartyFormation == 5 */
+    PARTY_FORMATION_REFUGE  = 0x05, /* battle/battle/03 Battle_ApplyTurnDamage tests g_SaveData.party.formation == 5 */
 } PartyFormation;
 
 /* The selection byte g_Battle.selection: bit 7 marks an active selection, the low
