@@ -4,7 +4,7 @@
 /* The boss/boss025/13 overlay. */
 
 #include "overlays/boss/boss.h"
-#include "menu/panel.h"
+#include <stdio.h>
 
 /* The scratchpad work area is a PartyMember record in this image. */
 

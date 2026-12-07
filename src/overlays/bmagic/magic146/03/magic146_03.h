@@ -4,7 +4,6 @@
 /* The bmagic/magic146/03 overlay. Only this image includes the file. */
 
 #include "overlays/bmagic/bmagic.h"
-#include "battle/bmagic.h"
 
 /* D_801EF9B8 */
 extern Callback     g_BMagicNotingTargetStepHandlers[];

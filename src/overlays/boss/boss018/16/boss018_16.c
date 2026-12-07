@@ -445,8 +445,6 @@ MATCH static void Boss_EndBattleSet3(void) {
     Battle_ShowActorEntry(4);
 }
 
-#include "area/area.h"
-
 MATCH static void func_800C29AC(s32 base, s32 pattern) {
     s32 row;
     s32 col;

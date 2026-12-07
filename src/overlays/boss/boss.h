@@ -2,11 +2,8 @@
 #define BOSS_FAMILY_H
 
 #include "game.h"
-#include "sys/actor.h"
-#include "sys/exe.h"
 #include "battle/functions.h"
 #include <memory.h>
-#include <stdio.h>
 
 void Battle_CancelTurn(u8 battler_index);
 

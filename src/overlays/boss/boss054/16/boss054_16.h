@@ -5,8 +5,6 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/boss/boss.h"
-#include "overlays/battle/battle.h"
-#include "battle/records.h"
 
 typedef struct Boss054ModeHandlers {
     Callback modes[10];

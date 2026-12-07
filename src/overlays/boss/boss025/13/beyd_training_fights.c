@@ -584,7 +584,6 @@ MATCH static void Boss_EndBattle(void) {
 /* func_800C2FF4 */
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_UpdateModeEnemy4.inc.c"
-#include "common.h"
 
 /* func_800C3038 */
 MATCH static void Boss_BeydWaitPanel(void) {

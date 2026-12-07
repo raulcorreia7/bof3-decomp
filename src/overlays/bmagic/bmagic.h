@@ -1,12 +1,8 @@
 #ifndef BMAGIC_FAMILY_H
 #define BMAGIC_FAMILY_H
 
-#include "common/geometry.h"
-#include "sys/scratchpad.h"
 #include "game.h"
-#include "gfx/prim.h"
 #include "overlays/battle/battle.h"
-#include "sys/task.h"
 #include <memory.h>
 
 #define BMAGIC_PHASE_ANGLE(phase)    ((phase) << 6)

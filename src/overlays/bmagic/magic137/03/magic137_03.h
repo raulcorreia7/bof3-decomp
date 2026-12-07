@@ -4,7 +4,6 @@
 /* The bmagic/magic137/03 overlay. Only this image includes the file. */
 
 #include "overlays/bmagic/bmagic.h"
-#include "sys/exe.h"
 
 extern const StepHandlers3 D_801EEC10;
 

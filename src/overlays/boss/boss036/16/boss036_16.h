@@ -4,7 +4,6 @@
 /* The boss/boss036/16 overlay. */
 
 #include "overlays/boss/boss.h"
-#include "overlays/battle/battle.h"
 
 /* The scratchpad work area is a PartyMember record in this image. */
 

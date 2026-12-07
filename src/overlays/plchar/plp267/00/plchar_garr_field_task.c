@@ -1,6 +1,5 @@
 /* plp267: garr field task. */
 #include "plp267_00.h"
-#include "engine/game/00/game_00.h"
 
 #include "overlays/plchar/shared/PlChar_RunStepScriptGarr.inc.c"
 

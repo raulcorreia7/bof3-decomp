@@ -6,7 +6,6 @@ static const Callback s_BMagicKaiserBreathModeHandlers[];
 static Callback       s_BMagicKaiserBreathDragonStepHandlers[];
 static Callback       s_BMagicKaiserBreathFlashStepHandlers[];
 static Callback       s_BMagicKaiserBreathRingsStepHandlers[];
-#include "sys/scratchpad.h"
 
 static void BMagic_KaiserBreathUpdateParticle(void);
 static u8   BMagic_KaiserBreathAllocParticle(void);

@@ -6,7 +6,6 @@
 /* The scratchpad base here is the 32-bit depth word. */
 
 #include "overlays/bmagic/bmagic.h"
-#include "slus/functions.h"
 
 /* The bolt's first segment length, and the flicker of the later ones: base plus or minus a random part. */
 #define BOLT_RADIUS       0x80
