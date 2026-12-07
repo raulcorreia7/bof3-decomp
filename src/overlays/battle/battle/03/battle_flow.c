@@ -157,7 +157,7 @@ MATCH static void Battle_Reset(void) {
         }
     }
     if (BATTLE_IS_RANDOM()) {
-        EMI_ArchiveLoad(g_GameAreaId + EMI_SLOT_ENEMY);
+        EMI_ArchiveLoad(g_GameArea.area_id + EMI_SLOT_ENEMY);
         slot = 0;
     }
     for (slot = 0; slot < 0x10; slot++) {

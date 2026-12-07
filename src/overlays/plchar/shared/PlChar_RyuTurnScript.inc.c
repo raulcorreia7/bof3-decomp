@@ -4,7 +4,7 @@ MATCH void PlChar_StartTurnRyu(void) {
     s32 direction;
 
     if (SYS_TestFlag(g_SceneFlagRows[1], 0x16)) {
-        if (Party_CountOrder(PARTY_ORDER_FIELD) == 1 && !(g_GameRequestFlags & AREA_LOAD_FLAG_SHOP)) {
+        if (Party_CountOrder(PARTY_ORDER_FIELD) == 1 && !(g_GameArea.request_flags & AREA_LOAD_FLAG_SHOP)) {
             SELF(Actor)->vars[1] = 0x50;
         } else {
             SELF(Actor)->vars[1] = 0x40;

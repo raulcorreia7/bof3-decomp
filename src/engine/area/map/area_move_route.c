@@ -158,7 +158,7 @@ MATCH void Area_GetRoutePointOffset(s32* out, u8 selector) {
     TransMatrix(&matrix, &trans);
     SetRotMatrix(&matrix);
     SetTransMatrix(&matrix);
-    world = g_GameAreaId;
+    world = g_GameArea.area_id;
     setVector(&rot, *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6), *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 2),
               *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 4));
     RotTrans(&rot, &trans, &flags);

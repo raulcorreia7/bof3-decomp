@@ -8,7 +8,7 @@ MATCH s32 Script_ReadValue(u32 type) {
         case SCRIPT_TEST_SCENE_RECORD_AT_MOST:
             return g_SceneRecord.sbyte;
         case SCRIPT_TEST_AREA_ID:
-            return g_GameAreaId;
+            return g_GameArea.area_id;
         case SCRIPT_TEST_SCENE_FLAG:
             return *g_SceneFlags;
         case SCRIPT_TEST_VAR_0:
@@ -23,7 +23,7 @@ MATCH s32 Script_ReadValue(u32 type) {
             /* FAKE: retail reads g_ScenarioState.step as RecordKey. */
             return (*(RecordKey*)&g_ScenarioState.step).sbyte;
         case SCRIPT_TEST_CELL_TYPE:
-            return g_GameCellType;
+            return g_GameArea.cell_type;
         case SCRIPT_TEST_SCENARIO_FLAG:
             return g_ScenarioState.flags_01 & 0x1;
         case SCRIPT_TEST_SCRIPT_PC:

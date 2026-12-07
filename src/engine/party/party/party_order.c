@@ -27,7 +27,7 @@ MATCH void func_801BDBC4(void) {
     u8  found;
 
     found = 0;
-    if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+    if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         i = 0;
         if (i < g_Game.party_size) {
             count  = g_Game.party_size;

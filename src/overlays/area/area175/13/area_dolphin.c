@@ -258,7 +258,7 @@ MATCH static void func_801F439C(void) {
     u8* table;
     u8* row;
 
-    bank  = g_AreaLoads[g_GameAreaId];
+    bank  = g_AreaLoads[g_GameArea.area_id];
     table = FIELD(u8*, bank, 0x10);
     row   = FIELD(u8*, table, g_ScriptState->script_index * 4);
     row += g_ScriptState->cursor;
@@ -282,7 +282,7 @@ MATCH static void Area_FairyVillageDisarmReturn(void) {
         func_801EECA4();
     }
     D_801455C7 = 0;
-    if (g_GameCellType != 0) {
+    if (g_GameArea.cell_type != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
     }
 }

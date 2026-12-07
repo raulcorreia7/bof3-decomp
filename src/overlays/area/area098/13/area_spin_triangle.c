@@ -95,7 +95,7 @@ MATCH void Area_ChangeAreaEvent(void) {
     if (*flag == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         g_SaveData.return_point.x       = g_Game.members[0].pos.x.fixed;
         g_SaveData.return_point.y       = g_Game.members[0].pos.y.fixed;
-        g_SaveData.return_point.area_id = g_GameAreaId;
+        g_SaveData.return_point.area_id = g_GameArea.area_id;
         Game_RequestAreaChange(AREA_ID_DEIS_ROOM, TO_COORD(56), TO_COORD(44), FACING_UP);
         Game_ClearScriptActive();
         g_SceneEventState.mode = SCENE_EVENT_NONE;

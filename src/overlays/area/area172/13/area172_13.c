@@ -726,7 +726,7 @@ MATCH void Area_TeepoFightEvent(void) {
  * queues g_SceneEventState.mode = 0x23. */
 /* func_801F4CC4 */
 MATCH s32 Area_TeepoStepHook(s32 x, s32 y) {
-    if (g_GameCellType == 0) {
+    if (g_GameArea.cell_type == 0) {
         if (x == TO_COORD(36) + COORD_HALF && (FIX_INT(y) - 53) < 3U && ((g_Game.members[0].facing - 6) < 2U || g_Game.members[0].facing == FACING_UP_LEFT)) {
             Scene_StartEvent(0x23, 0);
             return 1;

@@ -403,7 +403,7 @@ MATCH static void Scene_GenmelPart2Run(void) {
         case 28:
             if (g_ScriptVars[0] == 0xD) {
                 Game_ClearScriptActive();
-                g_GameCellType = 3;
+                g_GameArea.cell_type = 3;
                 SYS_SetFlag(g_SceneFlags, 0x1C);
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;

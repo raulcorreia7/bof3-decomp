@@ -162,7 +162,7 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
                             SELF(Actor)->direction = (WDIR + 1) & 7;
                         }
                     }
-                    if (!(g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP)) {
+                    if (!(g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP)) {
                         if ((PAD_B & 0xF0) == 0xA0 && (WDIR == 1 || WDIR == 5)) {
                             return func_801BB7B0(9) & BYTE_MASK;
                         }
@@ -943,7 +943,7 @@ MATCH s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
             return code1 & 0xFF;
         case 0xA0:
             if ((code2 & 0xFF) == 0xC0) {
-                if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+                if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
                     if ((code1 & 0xFF) == key || (code1 & 0xFF) == 0xAE)
                         return 0;
                 }

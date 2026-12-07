@@ -396,7 +396,7 @@ MATCH void Area_CellDrawLayer(s32 layer) {
     row  = (row >= AREA_CELL_GRID_ROWS) ? (row - AREA_CELL_GRID_ROWS) : row;
 
     col_offset = D_80149341;
-    if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+    if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         col_offset = (col_offset < 2) ? 0 : col_offset - 2;
     }
 
@@ -461,7 +461,7 @@ MATCH s8 Area_TestCondition(s32 request) {
         return ((request & BYTE_MASK) ^ g_AreaSceneMode) == 0;
     }
     if ((tag & 0xFF00) == 0xFD00) {
-        return ((request & BYTE_MASK) ^ g_GameCellType) != 0;
+        return ((request & BYTE_MASK) ^ g_GameArea.cell_type) != 0;
     }
     if ((tag & 0xFF00) == 0xFC00) {
         return (tag & 0x1) ^ ((g_SysThreads[0].tail.game_entry.request == GAME_REQUEST_CAMERA_LOOK) | (g_SysThreads[0].tail.game_entry.state == GAME_MODE_SHOP));

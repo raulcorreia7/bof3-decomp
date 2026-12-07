@@ -242,13 +242,13 @@ MATCH static s32 Scene_CheckNever(void) {
 
 /* func_801FCD68 */
 MATCH static s8 Scene_Scenario5TestStepTrigger(s32 x, s32 y) {
-    if (g_GameAreaId == AREA_ID_PLANT) {
+    if (g_GameArea.area_id == AREA_ID_PLANT) {
         if (SYS_TestFlag(g_SceneFlags, 9) && SYS_TestFlag(g_SceneFlags, 11) == 0 && (x == TO_COORD(77) || x == TO_COORD_HALF(77)) && (u32)(y - TO_COORD(33)) <= TO_COORD_HALF(4)) {
             SCENE_ENTER_STATE(7);
             return 1;
         }
     }
-    if (g_GameAreaId == AREA_ID_DUMP) {
+    if (g_GameArea.area_id == AREA_ID_DUMP) {
         if (SYS_TestFlag(g_SceneFlags, 5) == 0) {
             if ((u32)(x - TO_COORD(147)) <= TO_COORD_HALF(1) && (y == TO_COORD(6) || y == TO_COORD_HALF(6))) {
                 SCENE_ENTER_STATE(4);
@@ -262,17 +262,17 @@ MATCH static s8 Scene_Scenario5TestStepTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if (g_GameAreaId == AREA_ID_MAEKYSS_GORGE && (y == TO_COORD(52) || y == TO_COORD_HALF(52)) && (u32)(x - TO_COORD(29)) <= TO_COORD_HALF(1)) {
+    if (g_GameArea.area_id == AREA_ID_MAEKYSS_GORGE && (y == TO_COORD(52) || y == TO_COORD_HALF(52)) && (u32)(x - TO_COORD(29)) <= TO_COORD_HALF(1)) {
         SCENE_ENTER_STATE(11);
         return 1;
     }
-    if (g_GameAreaId == AREA_ID_CAFE) {
+    if (g_GameArea.area_id == AREA_ID_CAFE) {
         if (SYS_TestFlag(g_SceneFlags, 0) == 0 && (y == TO_COORD(36) || y == TO_COORD_HALF(36)) && (u32)(x - TO_COORD(25)) <= TO_COORD_HALF(6)) {
             SCENE_ENTER_STATE(1);
             return 1;
         }
     }
-    if (g_GameAreaId == AREA_ID_CONTEST_OUTER && SYS_TestFlag(g_SceneFlags, 61)) {
+    if (g_GameArea.area_id == AREA_ID_CONTEST_OUTER && SYS_TestFlag(g_SceneFlags, 61)) {
         if (SYS_TestFlag(g_SceneFlags, 50) == 0) {
             if (x == TO_COORD_HALF(40) || x == TO_COORD(41)) {
                 if ((u32)(y - TO_COORD(126)) <= TO_COORD_HALF(3)) {

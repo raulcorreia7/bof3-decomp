@@ -11,7 +11,7 @@ MATCH u8 WorldMap_FindRegion(void) {
     do {
         count = 0;
     } while (0);
-    current = g_GameAreaId;
+    current = g_GameArea.area_id;
     offset  = 0;
 loop:
     if (current != D_801C7F74[offset]) {
@@ -46,7 +46,7 @@ MATCH void WorldMap_StepScript(void) {
 }
 
 MATCH void func_8019A330(void) {
-    if (LOHU(g_GameAreaId) == AREA_ID_TIDAL_CAVES_ENTRANCE) {
+    if (LOHU(g_GameArea.area_id) == AREA_ID_TIDAL_CAVES_ENTRANCE) {
         func_801F53D4();
         return;
     }

@@ -257,7 +257,7 @@ MATCH static void Area_LiftRideInit(void) {
     s32 y;
     s32 x;
 
-    if (g_GameLastAreaId == AREA_ID_CAER_XHAN_LIFT_AREA) {
+    if (g_GameArea.last_area_id == AREA_ID_CAER_XHAN_LIFT_AREA) {
         D_80147A8E += 22;
         y = g_AreaFocus.y.fixed;
         /* FAKE: keeps the focus x load after the integer-half store; pure C differs in 11 rows. */
@@ -273,7 +273,7 @@ MATCH static void Area_LiftRideInit(void) {
             D_801448EE       = 0x5A;
         }
     }
-    if (g_GameLastAreaId == AREA_ID_MYRIA_STATION_WORKERS) {
+    if (g_GameArea.last_area_id == AREA_ID_MYRIA_STATION_WORKERS) {
         g_PartyActors[0].unk_77 = 2;
         g_AreaSceneMode         = 2;
         g_SceneEventMode        = 0x21;

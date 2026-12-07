@@ -354,7 +354,7 @@ MATCH void Scene_TestPartyBehindX(u8 actor_id) {
 }
 
 MATCH void func_801FC0F4(u8 actor_id) {
-    if (g_GameCellType == 0) {
+    if (g_GameArea.cell_type == 0) {
         if (g_Actors[actor_id].pos.x.fixed + TO_COORD(1) + COORD_HALF >= g_Game.members[0].pos.x.fixed && g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - TO_COORD(1) - COORD_HALF &&
             g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed + TO_COORD(1) && g_Actors[actor_id].pos.y.fixed + TO_COORD(4) >= g_Game.members[0].pos.y.fixed) {
             Scene_ManorAreaPart2Begin();
@@ -363,7 +363,7 @@ MATCH void func_801FC0F4(u8 actor_id) {
 }
 
 MATCH void func_801FC1A4(u8 actor_id) {
-    if (g_GameCellType == 0) {
+    if (g_GameArea.cell_type == 0) {
         if (g_Actors[actor_id].pos.y.fixed + TO_COORD(1) >= g_Game.members[0].pos.y.fixed && g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - TO_COORD(4) &&
             g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - TO_COORD(1) - COORD_HALF && g_Actors[actor_id].pos.x.fixed + TO_COORD(1) + COORD_HALF >= g_Game.members[0].pos.x.fixed) {
             Scene_ManorAreaPart2Begin();
@@ -377,7 +377,7 @@ MATCH void Scene_TestPartyNearY_801FC25C(u8 actor_id) {
 }
 
 MATCH void func_801FC308(u8 actor_id) {
-    if (g_GameCellType == 0) {
+    if (g_GameArea.cell_type == 0) {
         if (g_Game.members[0].pos.y.fixed <= g_Actors[actor_id].pos.y.fixed && g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - TO_COORD(5) &&
             g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - TO_COORD(1) && g_Actors[actor_id].pos.x.fixed + TO_COORD(1) >= g_Game.members[0].pos.x.fixed) {
             Scene_ManorAreaPart2Begin();
@@ -747,7 +747,7 @@ MATCH void func_801FD6FC(u8 character) {
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
 /* func_801FD780 */
 MATCH static s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
-    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_BUNYAN && SYS_TestFlag(g_SceneFlags, 0x1F) && !SYS_TestFlag(g_SceneFlags, 0x20) && (u32)(x - TO_COORD_HALF(85)) <= TO_COORD(1) &&
+    if (g_GameArea.area_id == AREA_ID_CEDAR_WOODS_BUNYAN && SYS_TestFlag(g_SceneFlags, 0x1F) && !SYS_TestFlag(g_SceneFlags, 0x20) && (u32)(x - TO_COORD_HALF(85)) <= TO_COORD(1) &&
         (u32)(y - TO_COORD(28)) <= TO_COORD_HALF(1)) {
         Game_SetScriptActive();
         g_ScenarioState.sub_step = 5;
@@ -760,7 +760,7 @@ MATCH static s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
         Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN, TO_COORD(51), TO_COORD(20), AREA_ENTRY_MAP_LOADING | FACING_UP);
         return 1;
     }
-    if (g_GameAreaId == AREA_ID_MCNEIL_MANOR_AREA) {
+    if (g_GameArea.area_id == AREA_ID_MCNEIL_MANOR_AREA) {
         if (!SYS_TestFlag(g_SceneFlags, 0x19) && y > TO_COORD(81) && (u32)(x - TO_COORD(54)) <= TO_COORD_HALF(1)) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 0;
@@ -768,7 +768,7 @@ MATCH static s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if (g_GameAreaId == AREA_ID_MCNEIL_MANOR_COURTYARD) {
+    if (g_GameArea.area_id == AREA_ID_MCNEIL_MANOR_COURTYARD) {
         if (SYS_TestFlag(g_SceneFlags, 0x32)) {
             if (!SYS_TestFlag(g_SceneFlags, 7)) {
                 if (y == TO_COORD(8) && (u32)(x - TO_COORD(52)) <= TO_COORD_HALF(1)) {
@@ -785,7 +785,7 @@ MATCH static s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
                 g_GamePrevSelection = 0x1F;
             }
         }
-        if (g_GameCellType == 1 && SYS_TestFlag(g_SceneFlags, 0x34) && !SYS_TestFlag(g_SceneFlags, 0x35) && x >= TO_COORD(5)) {
+        if (g_GameArea.cell_type == 1 && SYS_TestFlag(g_SceneFlags, 0x34) && !SYS_TestFlag(g_SceneFlags, 0x35) && x >= TO_COORD(5)) {
             if (x <= TO_COORD(9) && y > TO_COORD(15)) {
                 Game_SetScriptActive();
                 g_ScenarioState.sub_step = 6;
@@ -891,7 +891,7 @@ MATCH static s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_MCNEIL_MANOR) {
+    if (g_GameArea.area_id == AREA_ID_MCNEIL_MANOR) {
         if ((x == TO_COORD_HALF(39) || x == TO_COORD_HALF(40)) && (u32)(y - TO_COORD(37)) <= TO_COORD_HALF(2)) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 0;
@@ -938,7 +938,7 @@ MATCH static s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if (g_GameAreaId == AREA_ID_MCNEIL_MANOR_ROOF) {
+    if (g_GameArea.area_id == AREA_ID_MCNEIL_MANOR_ROOF) {
         if (!SYS_TestFlag(g_SceneFlags, 0x19) && (x == TO_COORD(35) || x == TO_COORD_HALF(35)) && (u32)(y - TO_COORD(95)) <= TO_COORD(1)) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 0;
