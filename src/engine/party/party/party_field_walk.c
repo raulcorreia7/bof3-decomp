@@ -1,6 +1,12 @@
 /* The party field walk by pad steps and the floor damage run and blink. */
 #include "engine/game/00/game_00.h"
 
+static s32 Party_IsStepTooHighRead(s32 x, s32 y);
+
+static s32 Party_GetWalkTypeWide(void);
+
+static s32 Party_GetWalkTypeSingle(void);
+
 static u8   func_801B9F08(u8, u8, s8);
 static s32  func_801BB7B0(s32 selector);
 static bool func_801BB1B8();
@@ -114,7 +120,7 @@ MATCH s32 Party_GetWalkType(void) {
 #define WDIR           SELF(Actor)->direction
 
 /* func_801B95E0 */
-MATCH s32 Party_GetWalkTypeSingle(void) {
+MATCH static s32 Party_GetWalkTypeSingle(void) {
     s16 x;
     s16 y;
     s16 y_arg;
@@ -548,7 +554,7 @@ done:
 }
 
 /* func_801BA678 */
-MATCH s32 Party_GetWalkTypeWide(void) {
+MATCH static s32 Party_GetWalkTypeWide(void) {
     s32 cell_x;
     s32 cell_y;
     s32 near_x;
@@ -981,7 +987,7 @@ MATCH static bool func_801BB6F0(s32 command) {
 }
 
 /* func_801BB760 */
-MATCH s32 Party_IsStepTooHighRead(s32 x, s32 y) {
+MATCH static s32 Party_IsStepTooHighRead(s32 x, s32 y) {
     s32 step_height;
 
     step_height = ((s32 (*)(s32, s32, u8))Area_HeightReadStep)(x, y, SELF(Actor)->direction);

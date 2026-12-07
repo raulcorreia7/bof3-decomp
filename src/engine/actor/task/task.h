@@ -75,8 +75,6 @@ void Actor_TossLaunch(void);
 void Actor_TossFall(void);
 /* func_8019B0EC */
 void Actor_ClearSelf(void);
-/* func_8019F5B8 */
-void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette);
 /* func_801A4914 */
 void Actor_StartFacingScript(void);
 /* func_801A4B80 */
@@ -114,20 +112,8 @@ void Actor_RockSettle(void);
 void Actor_RockEnd(void);
 /* func_8019BEFC */
 void Actor_RockRest(void);
-/* func_8019BF78 */
-void Actor_RockClaimCell(void);
-/* func_8019BFD4 */
-void Actor_RockReleaseCamera(void);
-/* func_8019C028 */
-bool Actor_RockHit(void);
-/* func_8019C124 */
-void Actor_RockSetTarget(s32 step_byte);
-/* func_8019C1E4 */
-s32  Actor_RockIsBlockedAhead(void);
 /* func_8019C244 */
 s32  Actor_RockIsBlockedAtEdge(void);
-/* func_8019C344 */
-s32  Actor_RockIsPointBlocked(s32 x, s32 y);
 /* func_8019C4F0 */
 s32  Actor_RockIsCellBlocked();
 
@@ -181,24 +167,12 @@ void Actor_BlockWait(void);
 void Actor_BlockSlide(void);
 /* func_8019CFCC */
 void Actor_BlockShatter(void);
-/* func_8019D054 */
-bool Actor_BlockIsPathBlocked(s32 point_x, s32 point_y);
-/* func_8019D20C */
-s32  Actor_BlockIsCellSolid(s16 map_x, s16 map_y);
-/* func_8019D270 */
-void Actor_BlockClaimCells(void);
-/* func_8019D4BC */
-void Actor_BlockReleaseCells(void);
 /* func_8019D648 */
 void Actor_ShatterBuildShards(void);
 /* func_8019D800 */
 void Actor_ShatterSpinShards(void);
-/* func_8019D8C0 */
-void Actor_ShatterWriteShard(ShatterShard* quad, s16* out);
 /* func_8019D9C0 */
 void Actor_ShatterStartDust(void);
-/* func_8019DAA0 */
-s32  Actor_ShatterDrawPuff(s32* puff, s16 quad_size, u8 brightness);
 /* func_8019DC6C */
 void Actor_ShatterRunDust(void);
 /* func_8019EAF4 */
