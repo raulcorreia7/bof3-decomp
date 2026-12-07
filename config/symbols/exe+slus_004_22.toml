@@ -280,6 +280,7 @@ g_SndXAFilterFile = { addr = 0x80146834, type = "u8", source = "The `file` byte 
 g_SndXAFilterChannel = { addr = 0x80146835, type = "u8", source = "The `chan` byte of the CdlFILTER SND_XAResolveStream builds: the channel of the stream within its file." }
 g_SndCDMix = { addr = 0x8014683C, type = "CdlATV", size = 4, source = "Api:CdMix SND_SetCDVolume fills the four attenuator bytes." }
 g_EmiStreamMode = { addr = 0x80146840, source = "EMI_Update runs EMI_UpdateStream for 1 and SND_XAUpdate for 2" }
+g_EmiHeaderEntryCount = { addr = 0x80146848, source = "EMI_ReadToc points it at the active archive header's entry count; EMI_NextEntry reads it, and retail calls it before the first header is read" }
 g_EmiUploadRect = { addr = 0x8014684C, type = "RECT", size = 0x8, source = "The LoadImage rectangle EMI_SectorUploadImage builds for the current stream slot: the entry's texture page offsets x and y, then 32 by 32." }
 g_EmiStreamFlags = { addr = 0x80146854, source = "Flags of the EMI stream." }
 g_ScriptVars = { addr = 0x80146864, type = "u8", size = 0x4, source = "Script variables." }

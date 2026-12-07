@@ -28,6 +28,13 @@ never edits a game file. The decomp holds no port hooks.
 4. A new seam macro needs a line naming the compiler or platform cause, a site that needs it, and both definitions.
    Prefer standard C at the site when the bytes hold.
 
+## AVOID_UB
+
+The one conditional game code may hold: `#ifdef AVOID_UB` at the site of a retail defect that has no byte-keeping fix, with the
+original lines as the `#else` branch and one comment line stating the defect. The matching build never defines it; a native build
+defines it. It is named after the defect, never after a port. Each site is a row `avoid-ub<TAB>file<TAB>count<TAB>defect` in
+`config/kept/portability.tsv`, so the class cannot grow without a recorded defect. Every unit also compiles as plain C with `-DAVOID_UB`.
+
 `config/kept/portability.tsv` lists each remaining violation as `rule<TAB>file<TAB>count<TAB>reason`. A count that differs
 from the file's real count fails, so the list only shrinks. `tools/tests/test_mem_seam.py` compiles with a translating
 `PSX_ADDR` and checks that no literal-to-pointer cast is left outside the hook.

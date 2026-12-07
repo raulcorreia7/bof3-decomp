@@ -33,6 +33,7 @@ FLAGS = [
     "-w",
     "-funsigned-char",
     "-DBOF3_PORT",
+    "-DAVOID_UB",
     "-DLANGUAGE_C",
     "-D_LANGUAGE_C",
     "-Isrc",
