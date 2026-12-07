@@ -2034,7 +2034,7 @@ u8 s_BattleStartOffsets[12][2] = {
 /* D_801CD478 */
 u8 s_BattleScrollFacings[4] = {0x03, 0x05, 0x07, 0x01};
 
-s32 D_801CD47C[8] = {0, -32768, (s32)0x00008000u, 0, 0, (s32)0x00008000u, -32768, 0};
+Vec2S32 D_801CD47C[4] = {{0, -32768}, {(s32)0x00008000u, 0}, {0, (s32)0x00008000u}, {-32768, 0}};
 
 Callback D_801CD49C[4] = {func_801C0AB4, func_801C0CDC, func_801C0D34, func_801C0D54};
 

@@ -148,7 +148,7 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 
 /* func_800C1DB0 */
 MATCH static void Boss_ChooseBattleEnding(void) {
-    if (FIELD(u32, &g_Battle.outcome.result, 0x0) & 0x6) {
+    if (LOWU(g_Battle.outcome.result) & 0x6) {
         Battle_ClearActorEntry(0U);
         g_ScenarioState.sub_step = 8;
         g_AreaScrollTargetX      = g_Game.members[0].pos.x.fixed;

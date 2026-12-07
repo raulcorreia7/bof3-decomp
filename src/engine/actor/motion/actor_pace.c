@@ -74,16 +74,16 @@ MATCH u8 Actor_PaceByPartyStepBit1(Actor* value_a, u8 value_b, s32 flag_bits) {
     flag_bits &= 1;
     if (flag_bits != 0) {
         if ((g_ScenarioState.unk_08 & 0x2) != (g_EncounterSteps & 0x2)) {
-            count = FIELD(u8, value_a, 0x7Bu);
+            count = value_a->move_timer;
             if (count < 0xFAu) {
-                FIELD(u8, value_a, 0x7Bu) = (count + 1u);
+                value_a->move_timer = (count + 1u);
             }
             return 1;
         }
     }
     flags = saved & 0x2;
     if (flags != 0) {
-        if (FIELD(u8, value_a, 0x7Bu) != 0u) {
+        if (value_a->move_timer != 0u) {
             work      = SELF(u8);
             work[9]   = (0x20 / (value_b & BYTE_MASK));
             work      = SELF(u8);

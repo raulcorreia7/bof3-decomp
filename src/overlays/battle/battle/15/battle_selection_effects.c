@@ -132,11 +132,11 @@ MATCH static void func_800AE574(void) {
     base             = third->screen_y.value;
     third->arg.count = 0;
     height -= 24;
-    FIELD(u16, third, 0x2E) = height;
-    flag                    = SELF(PartyMember);
+    LOHU(third->screen_x.value) = height;
+    flag                        = SELF(PartyMember);
     base -= next;
-    FIELD(u16, third, 0x30) = base;
-    flag->timer             = 1;
+    LOHU(third->screen_y.value) = base;
+    flag->timer                 = 1;
 
     last              = SELF(PartyMember);
     last->header.mode = (last->header.mode + 1);

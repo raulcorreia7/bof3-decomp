@@ -443,7 +443,7 @@ MATCH static void Area_ZubloSceneWaitBattle(void) {
 
     /* g_GameEntryState and the entry substate, read as one word. */
     state = (u32*)&g_GameEntryState;
-    if (*state == 0x50005 && (*FIELD_PTR(u16, D_801EB6B2, 0) & 0x4000) != 0) {
+    if (*state == 0x50005 && (LOHU(*D_801EB6B2) & 0x4000) != 0) {
         SELF(Actor)->header.step++;
     }
     if (SELF(Actor)->timer == 15) {

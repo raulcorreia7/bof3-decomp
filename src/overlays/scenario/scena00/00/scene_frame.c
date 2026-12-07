@@ -792,7 +792,7 @@ MATCH static void func_801F878C(void) {
     SceneEffect* late;
 
     work                          = SELF(SceneEffect);
-    FIELD(s16, work, 0x2Eu)       = (g_PartyActors[0].screen_x + D_801FC9E8);
+    LOH(work->origin.x)           = (g_PartyActors[0].screen_x + D_801FC9E8);
     work->origin.y                = (g_PartyActors[0].screen_y + D_801FC9E9);
     work->counter_09              = 0;
     SELF(SceneEffect)->channel_06 = 0x20;
@@ -870,7 +870,7 @@ MATCH static void func_801F89F0(void) {
     setup_work->angle.x     = g_PartyActors[0].angle.x;
     setup_work->angle.y     = g_PartyActors[0].angle.y;
     setup_work->angle.z     = g_PartyActors[0].angle.z;
-    Area_GetRoutePointOffset(deltas, FIELD(u8, setup_work, 0x1Cu));
+    Area_GetRoutePointOffset(deltas, LOBU(setup_work->channel_1C));
     update_work                   = SELF(SceneEffect);
     update_work->pos.x            = (update_work->pos.x + deltas[0]);
     update_work->pos.y            = (update_work->pos.y + deltas[1]);

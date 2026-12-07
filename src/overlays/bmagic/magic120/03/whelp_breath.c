@@ -518,7 +518,7 @@ MATCH static void BMagic_WhelpBreathDrawShade(void) {
         work->facing                        = g_BattleEnemyBattlers[i].unk_08;
         SELF(PartyMember)->pos.x.fixed      = g_BattleEnemyBattlers[i].pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed      = g_BattleEnemyBattlers[i].pos.y.fixed;
-        COORD_INT(SELF(PartyMember)->pos.z) = FIELD(u16, D_801EB66E, i * BATTLE_ENEMY_STRIDE);
+        COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(g_BattleEnemyBattlers[i].pos.z);
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_WhelpBreathDrawShadeWedge);
     }
 }

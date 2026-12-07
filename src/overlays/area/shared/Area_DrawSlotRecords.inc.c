@@ -3,17 +3,17 @@
 #define AREA_DRAW_SLOT_RECORDS(DRAW_SLOT)                                                \
     MATRIX matrix;                                                                       \
     s32    spin;                                                                         \
-    s32    angle;                                                                        \
+    u16*   angle;                                                                        \
     s32    i;                                                                            \
     GFX_AddDitheredDrawMode(2, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100)); \
     Camera_SetMatrix(&matrix);                                                           \
     spin  = (s32)AREA_BURST_WORK->spins;                                                 \
     i     = 0;                                                                           \
-    angle = (s32) & AREA_BURST_WORK->spins[0].spin_angle;                                \
+    angle = &AREA_BURST_WORK->spins[0].spin_angle;                                       \
     do {                                                                                 \
         DRAW_SLOT(spin);                                                                 \
         spin += 0x2C;                                                                    \
-        FIELD(u16, angle, 0) += 0x10;                                                    \
+        *angle += 0x10;                                                                  \
         i += 1;                                                                          \
-        angle += 0x2C;                                                                   \
+        angle += sizeof(SpinEffect) / sizeof(u16);                                       \
     } while ((i & BYTE_MASK) < 0x10U);

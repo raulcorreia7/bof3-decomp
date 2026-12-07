@@ -240,22 +240,29 @@ MATCH static void Actor_BlockClaimCells(void) {
     }
 }
 
+typedef struct BlockSavedCells {
+    u8 pad_00[0x14];
+    u8 cells[4];
+} BlockSavedCells;
+
+ASSERT_SIZE(BlockSavedCells, 0x18);
+
 /* func_8019D4BC */
 /* Writes back the saved cell codes under the block. */
 /* func_8019D4BC */
 MATCH static void Actor_BlockReleaseCells(void) {
     Area_HeightSet(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0);
-    Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), FIELD(u8, g_Self, 0x14u));
+    Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(BlockSavedCells)->cells[0]);
     if (COORD_FRAC(SELF(Actor)->pos.x) != 0) {
         Area_HeightSet((s16)(COORD_INT(SELF(Actor)->pos.x) + 1), COORD_INT(SELF(Actor)->pos.y), 0);
-        Area_CellSetCode((s16)(COORD_INT(SELF(Actor)->pos.x) + 1), COORD_INT(SELF(Actor)->pos.y), FIELD(u8, g_Self, 0x15u));
+        Area_CellSetCode((s16)(COORD_INT(SELF(Actor)->pos.x) + 1), COORD_INT(SELF(Actor)->pos.y), SELF(BlockSavedCells)->cells[1]);
     }
     if (COORD_FRAC(SELF(Actor)->pos.y) != 0) {
         Area_HeightSet(COORD_INT(SELF(Actor)->pos.x), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), 0);
-        Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), FIELD(u8, g_Self, 0x16u));
+        Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), SELF(BlockSavedCells)->cells[2]);
     }
     if ((COORD_FRAC(SELF(Actor)->pos.x) != 0) && (COORD_FRAC(SELF(Actor)->pos.y) != 0)) {
         Area_HeightSet((s16)(COORD_INT(SELF(Actor)->pos.x) + 1), (s16)(COORD_INT(SELF(Actor)->pos.y) + 1), 0);
-        Area_CellSetCode((s16)(COORD_INT(SELF(Actor)->pos.x) + 1), (s16)(COORD_INT(SELF(Actor)->pos.y) + 1), FIELD(u8, g_Self, 0x17u));
+        Area_CellSetCode((s16)(COORD_INT(SELF(Actor)->pos.x) + 1), (s16)(COORD_INT(SELF(Actor)->pos.y) + 1), SELF(BlockSavedCells)->cells[3]);
     }
 }

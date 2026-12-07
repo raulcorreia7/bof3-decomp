@@ -123,7 +123,7 @@ loop_top:
     work  = SELF(Actor);
     route = count;
     route = (work->direction + route) & 0x7;
-    word  = FIELD(u32, work, 0x70u);
+    word  = work->voice_flags.raw;
     pos_x = work->pos.x.fixed + g_FacingStepOffsets[route].x * (steps = (word & BYTE_MASK) + 1);
     pos_y = work->pos.y.fixed + g_FacingStepOffsets[route].y * steps;
     if ((Game_TestPlacement(pos_x, pos_y, (u8)word, COORD_INT(SELF(Actor)->pos.z)) & BYTE_MASK) != 0u ||

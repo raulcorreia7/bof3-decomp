@@ -333,7 +333,6 @@ MATCH void Game_BattleScrollToLeader(void) {
     s32* py;
     s32  x;
     s32  y;
-    u8   key;
 
     index = 0;
     limit = g_Game.party_size;
@@ -354,11 +353,11 @@ MATCH void Game_BattleScrollToLeader(void) {
     index = 0;
     limit = g_Game.party_size;
     if (limit > 0) {
-        key  = g_PartyFieldOrder[0];
-        src  = limit;
-        dest = 0;
+        u8 key = g_PartyFieldOrder[0];
+        src    = limit;
+        dest   = 0;
     loop:
-        if (key != FIELD(u8, &g_Game.members[0].chr.character_id, dest)) {
+        if (key != (&g_Game.members[0].chr.character_id)[dest]) {
             index++;
             dest += BATTLE_PARTY_STRIDE;
             if (index < src) {
@@ -717,40 +716,23 @@ MATCH static void Game_PlaceParty(s32 x, s32 y, u8 type) {
     s32* x_ptr;
     s32  out_y;
 
-    count = 0;
-    if (count < g_Game.party_size) {
-        tab   = (type * 4) & 0x3F8;
-        y_ptr = &D_80145EC8;
-        x_ptr = y_ptr - 1;
-        index = 0;
-    loop:
-        {
-            if ((&g_Game.members[0].speed)[index] == 0) {
-                *x_ptr = x;
-                *y_ptr = y;
-            } else if ((g_Game.walk_flags & 0x4000) == 0) {
-                *x_ptr = x + FIELD(s32, &D_801CD47C, tab);
-                out_y  = y + FIELD(s32, &D_801CD480, tab);
-                *y_ptr = out_y;
-            } else {
-                *x_ptr = x - FIELD(s32, &D_801CD47C, tab);
-                out_y  = y - FIELD(s32, &D_801CD480, tab);
-                *y_ptr = out_y;
-            }
-            (&g_Game.members[0].facing)[index]                     = type;
-            FIELD(s16, &COORD_INT(g_Game.members[0].pos.z), index) = Area_HeightRead(*x_ptr, *y_ptr);
-            if (count != 0) {
-                ((u8*)&g_Game.members[0])[index] |= 0x40;
-            } else {
-                g_Game.members[count].header.flags &= ~ACTOR_FLAG_HIDDEN;
-            }
-            y_ptr += 0x50;
-            x_ptr += 0x50;
-            index += BATTLE_PARTY_STRIDE;
-            count++;
+    for (count = 0; count < (s32)g_PartySize; count++) {
+        if (g_Game.members[count].speed == 0) {
+            g_Game.members[count].pos.x.fixed = x;
+            g_Game.members[count].pos.y.fixed = y;
+        } else if ((g_Game.walk_flags & 0x4000) == 0) {
+            g_Game.members[count].pos.x.fixed = x + D_801CD47C[type >> 1].x;
+            g_Game.members[count].pos.y.fixed = y + D_801CD47C[type >> 1].y;
+        } else {
+            g_Game.members[count].pos.x.fixed = x - D_801CD47C[type >> 1].x;
+            g_Game.members[count].pos.y.fixed = y - D_801CD47C[type >> 1].y;
         }
-        if (count < g_Game.party_size) {
-            goto loop;
+        g_Game.members[count].facing           = type;
+        COORD_INT(g_Game.members[count].pos.z) = Area_HeightRead(g_Game.members[count].pos.x.fixed, g_Game.members[count].pos.y.fixed);
+        if (count != 0) {
+            g_Game.members[count].header.flags |= 0x40;
+        } else {
+            g_Game.members[count].header.flags &= ~ACTOR_FLAG_HIDDEN;
         }
     }
 }
@@ -767,13 +749,13 @@ MATCH static void func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index) {
     count = g_Game.party_size;
     if (count >= 2U) {
         x_ptr                         = &D_80145EC4;
-        x                             = anchor_x + FIELD(s32, &D_801CD47C, (anchor_index * 4) & 0x3F8) * 2;
+        x                             = anchor_x + D_801CD47C[(anchor_index & BYTE_MASK) >> 1].x * 2;
         *x_ptr                        = x;
-        y                             = anchor_y + FIELD(s32, &D_801CD480, (anchor_index * 4) & 0x3F8) * 2;
+        y                             = anchor_y + D_801CD47C[(anchor_index & BYTE_MASK) >> 1].y * 2;
         g_Game.members[0].pos.y.fixed = y;
         if (g_Game.members[0].speed != 0) {
-            *x_ptr                        = x + FIELD(s32, &D_801CD47C, (anchor_index * 4) & 0x3F8);
-            g_Game.members[0].pos.y.fixed = y + FIELD(s32, &D_801CD480, (anchor_index * 4) & 0x3F8);
+            *x_ptr                        = x + D_801CD47C[(anchor_index & BYTE_MASK) >> 1].x;
+            g_Game.members[0].pos.y.fixed = y + D_801CD47C[(anchor_index & BYTE_MASK) >> 1].y;
         }
         g_Game.members[0].facing = anchor_index;
         for (i = 1, off = BATTLE_PARTY_STRIDE; i < count; i++, off += BATTLE_PARTY_STRIDE) {
@@ -781,8 +763,8 @@ MATCH static void func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index) {
             y = off;
             if ((&g_Game.members[0].speed)[y] != 0) {
                 p = &g_Game.members[0].pos.x.fixed;
-                *p += FIELD(s32, &D_801CD47C, (anchor_index * 4) & 0x3F8);
-                D_80145EC8 += FIELD(s32, &D_801CD480, (anchor_index * 4) & 0x3F8);
+                *p += D_801CD47C[(anchor_index & BYTE_MASK) >> 1].x;
+                D_80145EC8 += D_801CD47C[(anchor_index & BYTE_MASK) >> 1].y;
                 break;
             }
         }

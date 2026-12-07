@@ -13,7 +13,7 @@ static void Area_DesertBattlefieldQuadSpritesSpawnRandom(u8 count);
 
 /* func_801F2C04 */
 MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F364C + 0x80, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(D_801F364C + 0x20, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */
@@ -163,14 +163,14 @@ MATCH static void Area_DesertBattlefieldQuadSpriteSpawn(s32 slot) {
         sprite->unk_00[1] = 0;
         sprite->unk_00[2] = 0;
         sprite->half_size = 0x80;
-        x                 = FIELD(s16, D_801F364C, index * 4) << 8;
+        x                 = D_801F364C[index].vx << 8;
         sprite->origin.x  = x;
-        y                 = FIELD(s16, D_801F364E, index * 4) << 8;
+        y                 = D_801F364C[index].vy << 8;
         sprite->unk_10    = 0;
         sprite->origin.y  = y;
-        z                 = FIELD(s16, D_801F368C, index * 4) << 5;
+        z                 = D_801F368C[index].vx << 5;
         sprite->unk_18    = z;
-        w                 = FIELD(s16, D_801F368E, index * 4) << 5;
+        w                 = D_801F368C[index].vy << 5;
         sprite->unk_20    = 0;
         sprite->unk_1C    = w;
     }

@@ -23,12 +23,12 @@ static void          func_801FA38C(void);
 
 /* func_801F6E54 */
 MATCH static void Scene_SparkEmitterInit(void) {
-    void* work;
+    Actor* work;
 
     Scene_RunActorEvent();
-    work                   = SELF(void);
-    FIELD(s32, work, 0xCu) = 0x40;
-    FIELD(u8, work, 0x2u)  = (FIELD(u8, work, 0x2u) + 1);
+    work              = SELF(Actor);
+    work->vel.x       = 0x40;
+    work->header.step = work->header.step + 1;
 }
 
 /* func_801F6E90 */
@@ -59,11 +59,11 @@ MATCH void func_801F6F48(void) {
 }
 
 MATCH static void func_801F6F8C(void) {
-    void* work;
+    Actor* work;
 
-    work                    = SELF(void);
-    FIELD(s32, work, 0x10u) = -8;
-    FIELD(u8, work, 0x2u)   = (FIELD(u8, work, 0x2u) + 1);
+    work              = SELF(Actor);
+    work->vel.y       = -8;
+    work->header.step = work->header.step + 1;
 }
 
 MATCH static void func_801F6FB0(void) {

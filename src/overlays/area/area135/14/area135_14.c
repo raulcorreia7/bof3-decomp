@@ -533,26 +533,22 @@ MATCH static void Area_BlackShipResetSelection(void) {
 /* func_801F4128 */
 MATCH static void Area_BlackShipRiseInZone(void) {
     Actor* work;
-    u16*   span;
 
     if (g_GameCellType == 4) {
         work                   = SELF(Actor);
-        span                   = (u16*)g_ScriptState;
         COORD_INT(work->pos.z) = (COORD_INT(work->pos.z) + work->vel.z);
-        FIELD(u16, span, 0xA)  = (FIELD(u16, span, 0xA) - 2);
+        g_ScriptState->cursor  = (g_ScriptState->cursor - 2);
     }
 }
 
 /* func_801F4178 */
 MATCH static void Area_BlackShipRiseOutsideZone(void) {
     Actor* work;
-    u16*   span;
 
     if (g_GameCellType != 4) {
         work                   = SELF(Actor);
-        span                   = (u16*)g_ScriptState;
         COORD_INT(work->pos.z) = (COORD_INT(work->pos.z) + work->vel.z);
-        FIELD(u16, span, 0xA)  = (FIELD(u16, span, 0xA) - 2);
+        g_ScriptState->cursor  = (g_ScriptState->cursor - 2);
     }
 }
 

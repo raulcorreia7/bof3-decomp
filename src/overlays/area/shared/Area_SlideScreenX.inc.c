@@ -1,3 +1,9 @@
+#if AREA_ORIGIN_OFFSET == 0x2E
+#define AREA_SLIDE_ORIGIN(actor) ((actor)->screen_x)
+#else
+#define AREA_SLIDE_ORIGIN(actor) ((actor)->screen_y)
+#endif
+
 /* Advance the area origin one step and advance the work state once it passes image threshold. Each overlay's image header names its origin offset, step and threshold. */
 /* func_801F2EF8 (area160), func_801F2EF8 (area163), func_801F2EF8 (area164), func_801F2EF8 (area165), func_801F2F0C
    (area169), func_801F2F2C (area157), func_801F2FE0 (area167), func_801F3420 (area152), func_801F3490 (area033),
@@ -5,14 +11,16 @@
    (area121), func_801F3590 (area087), func_801F3594 (area065), func_801F3620 (area104), func_801F3738 (area168),
    func_801F377C (area174), func_801F3F28 (area170), func_801F40C0 (area088), func_801F4458 (area173) */
 MATCH void Area_SlideScreenX(void) {
-    u8* work;
-    u16 origin;
+    Actor* work;
+    u16    origin;
 
-    work                                 = SELF_BYTES;
-    origin                               = FIELD(u16, work, AREA_ORIGIN_OFFSET) + ACTOR_SCREEN_X_STEP;
-    FIELD(u16, work, AREA_ORIGIN_OFFSET) = origin;
+    work                    = SELF(Actor);
+    origin                  = AREA_SLIDE_ORIGIN(work) + ACTOR_SCREEN_X_STEP;
+    AREA_SLIDE_ORIGIN(work) = origin;
     if ((s16)origin >= ACTOR_SCREEN_X_THRESHOLD) {
-        work[0x02]++;
+        work->header.step++;
     }
     Area_Update();
 }
+
+#undef AREA_SLIDE_ORIGIN

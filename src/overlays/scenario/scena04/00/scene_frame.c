@@ -614,10 +614,13 @@ MATCH static void Scene_MomoTowerHandOver(void) {
                 if (index != 0xFF) {
                     D_80143FC8[*slot * 0x74u]             = 1;
                     D_80143FCD[*slot * 0x74u]             = 0x13;
-                    FIELD(s32, D_8014402C, *slot * 0x74u) = -0xC6;
-                    FIELD(s32, D_80144030, *slot * 0x74u) = D_801492DA;
-                    FIELD(s32, D_80144034, *slot * 0x74u) = D_801492DC;
-                    D_80143FD1[*slot * 0x74u]             = 0x40;
+                    g_SpawnedActors[*slot].camera_angle.x = -0xC6;
+                    FAKE_BARRIER();
+                    g_SpawnedActors[*slot].camera_angle.y = D_801492DA;
+                    FAKE_BARRIER();
+                    g_SpawnedActors[*slot].camera_angle.z = D_801492DC;
+                    FAKE_BARRIER();
+                    D_80143FD1[*slot * 0x74u] = 0x40;
                 }
                 index = Actor_FindFreeSpawned();
                 *slot = index;

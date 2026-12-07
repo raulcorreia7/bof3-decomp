@@ -254,13 +254,13 @@ MATCH static void func_801F431C(void) {
 }
 
 MATCH static void func_801F439C(void) {
-    u8* bank;
-    u8* table;
-    u8* row;
+    AreaLoad* bank;
+    u8**      table;
+    u8*       row;
 
     bank  = g_AreaLoads[g_GameArea.area_id];
-    table = FIELD(u8*, bank, 0x10);
-    row   = FIELD(u8*, table, g_ScriptState->script_index * 4);
+    table = bank->scripts;
+    row   = table[g_ScriptState->script_index];
     row += g_ScriptState->cursor;
     MESSAGE_START_WAIT(D_801F5388[row[2]]);
     g_ScriptState->flags &= ~0x10;

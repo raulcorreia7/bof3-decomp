@@ -2,7 +2,7 @@
 #include "battle_03.h"
 
 /* Rotate one signed work pair according to the mode byte. */
-static inline void Battle_RotateWorkPair(PartyMember* work, s32 offset_a, s32 offset_b) {
+static inline void Battle_RotateWorkPair(PartyMember* work, s32 index_a, s32 index_b) {
     s32 new_a;
     s32 new_b;
     s32 mode;
@@ -23,18 +23,18 @@ static inline void Battle_RotateWorkPair(PartyMember* work, s32 offset_a, s32 of
     return;
 
 mode_1:
-    new_a = -FIELD(s32, work, offset_b);
-    new_b = FIELD(s32, work, offset_a);
+    new_a = -work->vars[index_b];
+    new_b = work->vars[index_a];
     goto done; /* shared store of the new pair */
 
 mode_2:
-    new_a = -FIELD(s32, work, offset_a);
-    new_b = -FIELD(s32, work, offset_b);
+    new_a = -work->vars[index_a];
+    new_b = -work->vars[index_b];
     goto done; /* shared store of the new pair */
 
 done:
-    FIELD(s32, work, offset_a) = new_a;
-    FIELD(s32, work, offset_b) = new_b;
+    work->vars[index_a] = new_a;
+    work->vars[index_b] = new_b;
     return;
 
 mode_3:
@@ -42,11 +42,11 @@ mode_3:
         s32 old_a;
         s32 old_b;
 
-        old_a                      = FIELD(s32, work, offset_a);
-        old_b                      = FIELD(s32, work, offset_b);
-        mode                       = old_a;
-        FIELD(s32, work, offset_a) = old_b;
-        FIELD(s32, work, offset_b) = -mode;
+        old_a               = work->vars[index_a];
+        old_b               = work->vars[index_b];
+        mode                = old_a;
+        work->vars[index_a] = old_b;
+        work->vars[index_b] = -mode;
     }
 }
 
@@ -108,11 +108,11 @@ MATCH void Battle_QueueAttackCommands(void) {
 
 /* func_801DD350 */
 MATCH void Effect_RotatePosition(PartyMember* work) {
-    Battle_RotateWorkPair(work, 0x0C, 0x10);
+    Battle_RotateWorkPair(work, 0, 1);
 }
 
 MATCH void func_801DD3CC(PartyMember* work) {
-    Battle_RotateWorkPair(work, 0x18, 0x1C);
+    Battle_RotateWorkPair(work, 3, 4);
 }
 
 /* The battle-local work pointer cell lives in normal RAM, not scratchpad;

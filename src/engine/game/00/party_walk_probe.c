@@ -30,7 +30,7 @@ MATCH s32 func_801BC4D0(void) {
             return 1;
         case 3: {
             Coord step_x = {g_ScratchPad.cells.words[2]};
-            Coord step_y = {FIELD(s32, (&g_ScratchPad.cells.halves[4]), 0x4u)};
+            Coord step_y = {g_ScratchPad.cells.words[3]};
 
             result = Area_HeightReadStep(step_x.fixed, step_y.fixed, SELF(Actor)->direction);
             if (g_ScratchPad.cells.bytes[0] != 0) {
@@ -40,7 +40,7 @@ MATCH s32 func_801BC4D0(void) {
                 }
                 {
                     Coord sample_x = {g_ScratchPad.cells.words[2]};
-                    Coord sample_y = {FIELD(s32, (&g_ScratchPad.cells.halves[4]), 0x4u)};
+                    Coord sample_y = {g_ScratchPad.cells.words[3]};
 
                     Area_HeightRead(sample_x.fixed, sample_y.fixed);
                 }

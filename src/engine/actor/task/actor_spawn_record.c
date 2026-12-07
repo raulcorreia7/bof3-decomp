@@ -477,15 +477,21 @@ MATCH void Actor_SpawnPartyFromRecord(u8* script) {
         COORD_INT(record->pos.z) = (u16)dist;
         record->header.mode      = script[8];
 
-        SELF(Actor)->header.step                       = script[0xA];
-        SELF(Actor)->direction                         = script[0] & 0xF;
-        SELF(Actor)->vars[3]                           = script[0] >> 4;
-        FIELD(u16, &D_80146914, *counter * ACTOR_SIZE) = script[2];
-        FIELD(s16, &D_80146916, *counter * ACTOR_SIZE) = script[3];
-        FIELD(u16, D_80146904, *counter * ACTOR_SIZE)  = (u16)(script[0xD] | (script[0xC] << 8));
-        FIELD(u8, &D_801468FF, *counter * ACTOR_SIZE)  = script[0xE];
-        FIELD(u8, D_80146900, *counter * ACTOR_SIZE)   = script[9];
-        FIELD(u8, D_8014691C, *counter * ACTOR_SIZE)   = 0x7F;
+        SELF(Actor)->header.step                 = script[0xA];
+        SELF(Actor)->direction                   = script[0] & 0xF;
+        SELF(Actor)->vars[3]                     = script[0] >> 4;
+        g_Actors[*counter].ext.bounds.half_width = script[2];
+        /* FAKE: forces the counter re-read after the halfword member store. */
+        FAKE_BARRIER();
+        g_Actors[*counter].ext.bounds.half_height = script[3];
+        /* FAKE: forces the counter re-read after the halfword member store. */
+        FAKE_BARRIER();
+        g_Actors[*counter].unk_7C = (u16)(script[0xD] | (script[0xC] << 8));
+        /* FAKE: forces the counter re-read after the halfword member store. */
+        FAKE_BARRIER();
+        g_Actors[*counter].unk_77       = script[0xE];
+        g_Actors[*counter].unk_78       = script[9];
+        g_Actors[*counter].action_index = 0x7F;
         Actor_SetOptionFlags((u8*)script + 0xB);
         SELF(Actor)->tint.bytes.rgb.r = 0;
         SELF(Actor)->tint.bytes.rgb.b = 0;

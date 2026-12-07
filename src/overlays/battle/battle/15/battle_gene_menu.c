@@ -813,7 +813,7 @@ MATCH static void Battle_GeneRightListApply(void) {
     g_Battle.gene_count = 0;
     i                   = 0;
     do {
-        entry_index = LOH(g_UIPanelTasks[19].u.battle.cursor) + FIELD(s16, (&g_UIPanelTasks[19].u.battle.cursor), 0x2u);
+        entry_index = LOH(g_UIPanelTasks[19].u.battle.cursor) + g_UIPanelTasks[19].u.battle.row_base;
         entry       = (u8*)&D_80145518[entry_index];
         value       = entry[i & BYTE_MASK];
         if (value != GAME_NONE) {
@@ -1165,10 +1165,10 @@ MATCH void Battle_EnterDragonForm(void) {
         g_BattleTargetRows[i].gate_03 = g_BattleTargetRows[i - 1].gate_03;
     }
     for (i = 0; i < g_Battle.gene_count; i++) {
-        FIELD(u8, &g_BattleTargetRows, i) = g_Battle.genes[i];
+        (&g_BattleTargetRows[0].slot_00)[i] = g_Battle.genes[i];
     }
     for (; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
-        FIELD(u8, &g_BattleTargetRows, i) = 0xFF;
+        (&g_BattleTargetRows[0].slot_00)[i] = 0xFF;
     }
     g_BattleTargetRows[0].gate_03 = (D_800B6F5C << 5) + (D_800B6F58 & 0x1F);
     g_Battle.dragon_form          = D_800B6F58;
@@ -1522,19 +1522,19 @@ MATCH static void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 
  * enabled by the gene flags, then terminates with 0xD9 and clears the rest. */
 /* func_800A78B8 */
 MATCH static void Battle_BuildGeneActionList(void) {
-    u8* dest;
-    u8  count;
-    u8  i;
-    u8  value;
+    Character* dest;
+    u8         count;
+    u8         i;
+    u8         value;
 
-    dest  = &g_Game.members[0].chr.name[g_Battle.active_battler * BATTLE_PARTY_STRIDE];
+    dest  = &g_Game.members[g_Battle.active_battler].chr;
     count = 0;
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         value = D_800B4EA4[D_800B6F58][i];
         if (value == 0) {
             break;
         }
-        FIELD(u8, dest + count, 0x70u) = value;
+        dest->abilities.attack[count] = value;
         count++;
     }
     if (D_800B6F60[0] > 0) {
@@ -1579,9 +1579,9 @@ MATCH static void Battle_BuildGeneActionList(void) {
     if (D_800B6F69 > 0) {
         count = Battle_AppendComboIds(0xD, count);
     }
-    FIELD(u8, dest + count, 0x70u) = 0xD9;
+    dest->abilities.attack[count] = 0xD9;
     for (count++; count < 10; count++) {
-        FIELD(u8, dest + count, 0x70u) = 0;
+        dest->abilities.attack[count] = 0;
     }
 }
 

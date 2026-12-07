@@ -318,17 +318,25 @@ MATCH static void Area_DropDraw(s16* row) {
     Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(POLY_F4));
 }
 
+typedef struct AreaDropRow {
+    s16 values[6];
+    s16 active;
+} AreaDropRow;
+
+ASSERT_OFFSET(AreaDropRow, active, 0x0C);
+ASSERT_SIZE(AreaDropRow, 0x0E);
+
 /* func_801F39AC */
 MATCH static void Area_ClearEffectRows(void) {
-    s32 index;
-    u8* cell;
+    s32          index;
+    AreaDropRow* cell;
 
-    cell  = (u8*)AREA_WORK;
+    cell  = AREA_WORK_AS(AreaDropRow);
     index = 0;
     do {
-        FIELD(s16, cell, 0xCu) = 0;
+        cell->active = 0;
         index += 1;
-        cell += 0xE;
+        cell += 1;
     } while ((index & BYTE_MASK) < 0x80U);
 }
 

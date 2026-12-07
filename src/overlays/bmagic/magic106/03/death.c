@@ -16,7 +16,7 @@ MATCH static void BMagic_DeathTask(void) {
     do {
         if (D_801EF9F8[(u8)count << 5] & 0x1) {
             saved                 = g_BattleEffectBattler;
-            swap                  = FIELD(PartyMember*, D_801EFA14, (u8)count << 5);
+            swap                  = D_801EFA14[(u8)count].owner;
             g_BMagicOrbit         = D_801EF9F8 + ((u8)count << 5);
             g_BattleEffectBattler = swap;
             BMagic_DeathUpdateMode();
@@ -47,14 +47,14 @@ MATCH static void BMagic_DeathStart(void) {
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 96; i++) {
-        slot                  = BMagic_DeathSparkAlloc();
-        row                   = slot << 5;
-        D_801EFA14[slot << 3] = SELF(PartyMember);
-        D_801EF9F8[row + 1]   = 0;
-        D_801EF9F8[row + 4]   = i;
-        growth                = ((i >> 1) & 0x70) + RANDOM_MASK(0xF) + 1;
-        D_801EF9F8[row + 10]  = growth;
-        D_801EF9F8[row + 8]   = 0x40 - growth;
+        slot                   = BMagic_DeathSparkAlloc();
+        row                    = slot << 5;
+        D_801EFA14[slot].owner = SELF(PartyMember);
+        D_801EF9F8[row + 1]    = 0;
+        D_801EF9F8[row + 4]    = i;
+        growth                 = ((i >> 1) & 0x70) + RANDOM_MASK(0xF) + 1;
+        D_801EF9F8[row + 10]   = growth;
+        D_801EF9F8[row + 8]    = 0x40 - growth;
         SELF(PartyMember)->param.timer += 1;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
