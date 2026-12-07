@@ -48,7 +48,7 @@ MATCH static void Battle_SelectExamineEnemyTarget(void) {
 }
 
 /* func_80098254 */
-MATCH void Battle_ConfirmExamine(void) {
+MATCH static void Battle_ConfirmExamine(void) {
     u8 counter;
 
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));

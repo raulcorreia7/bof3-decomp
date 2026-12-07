@@ -54,16 +54,16 @@ MATCH static void Boss_InitEnemyActionEnemy2(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.inc.c"
 
-MATCH void func_800C1A30(void) {
+MATCH static void func_800C1A30(void) {
     g_Battle.target_selector = 3;
 }
 
 /* func_800C1A44 */
-MATCH void Boss_DoNothing_800C1A44(void) {
+MATCH static void Boss_DoNothing_800C1A44(void) {
 }
 
 /* func_800C1A4C */
-MATCH void Boss_DoNothing_800C1A4C(void) {
+MATCH static void Boss_DoNothing_800C1A4C(void) {
 }
 
 /* func_800C1A54 */
@@ -82,15 +82,15 @@ MATCH static void Boss_EnemyScriptModeEnemy3(s32 mode) {
 }
 
 /* func_800C1B34 */
-MATCH void Boss_DoNothing_800C1B34(void) {
+MATCH static void Boss_DoNothing_800C1B34(void) {
 }
 
 /* func_800C1B3C */
-MATCH void Boss_DoNothing_800C1B3C(void) {
+MATCH static void Boss_DoNothing_800C1B3C(void) {
 }
 
 /* func_800C1B44 */
-MATCH void Boss_DoNothing_800C1B44(void) {
+MATCH static void Boss_DoNothing_800C1B44(void) {
 }
 
 /* Shared code, placed here for link order. */

@@ -78,9 +78,6 @@ static inline void Area_StepSceneFrame(void) {
     Area_ZubloSceneScrollTexture();
 }
 
-/* func_801F349C */
-void Area_ZubloInitSpirals(void);
-
 /* Area_ColumnDraw */
 /* Area_ColumnDraw */
 /* Area_ColumnDrawRing */

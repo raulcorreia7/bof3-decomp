@@ -9,6 +9,8 @@ static void BMagic_InfernoFlameSparkDraw(void);
 static void BMagic_InfernoTargetCenter(void);
 static void BMagic_InfernoFlameColumnDrawDisc(void);
 static void BMagic_InfernoFlameColumnDrawBand(void);
+static void BMagic_DispatchEffectModeAt4(void);
+static void BMagic_DispatchEffectModeAt4(void);
 
 /* func_801EED04 */
 MATCH static void BMagic_InfernoStart(void) {

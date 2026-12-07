@@ -29,7 +29,7 @@ MATCH void Boss_DoNothing_800C18FC(void) {
 }
 
 /* func_800C1904 */
-MATCH void Boss_DoNothing_800C1904(void) {
+MATCH static void Boss_DoNothing_800C1904(void) {
 }
 
 /* func_800C190C */
@@ -54,7 +54,7 @@ MATCH void func_800C1950(void) {
 MATCH void Boss_DoNothing_800C19EC(void) {
 }
 
-MATCH void func_800C19F4(void) {
+MATCH static void func_800C19F4(void) {
     FIELD(u16, D_80146390, 0x4) = 0;
 }
 

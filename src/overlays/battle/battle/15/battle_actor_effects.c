@@ -85,7 +85,7 @@ MATCH static void Battle_JumpAttackWaitTakeOff(void) {
 }
 
 /* func_800A8678 */
-MATCH void Battle_JumpAttackAscend(void) {
+MATCH static void Battle_JumpAttackAscend(void) {
     PartyMember* member;
     u32          offset;
     u32          value;

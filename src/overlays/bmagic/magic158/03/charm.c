@@ -7,6 +7,7 @@ static Callback D_801EF788[];
 /* func_801EED04 */
 static void BMagic_SpawnHiddenEffects(void);
 static void BMagic_CharmMoteDraw(void);
+static void BMagic_DispatchEffectMode(void);
 
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 

@@ -34,7 +34,7 @@ MATCH void func_800C18FC(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_800C1980(void) {
+MATCH static void func_800C1980(void) {
     PartyMember* member;
 
     if (--SELF(PartyMember)->arg.count == 0) {
@@ -56,7 +56,7 @@ MATCH void func_800C1980(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_UpdateStep2.inc.c"
 
-MATCH void func_800C1A98(void) {
+MATCH static void func_800C1A98(void) {
     Actor* work = SELF(Actor);
 
     work->pos.x.fixed -= work->vel.x;
@@ -66,7 +66,7 @@ MATCH void func_800C1A98(void) {
     func_801E30F8();
 }
 
-MATCH void func_800C1AE8(void) {
+MATCH static void func_800C1AE8(void) {
     u16* flags;
 
     func_801E30F8();
@@ -83,7 +83,7 @@ MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C1B64 */
-MATCH void Boss_DoNothing_800C1B64(void) {
+MATCH static void Boss_DoNothing_800C1B64(void) {
 }
 
 MATCH void func_800C1B6C(void) {

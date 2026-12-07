@@ -1,6 +1,8 @@
 /* area139: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area139_13.h"
 
+static void Area_LineEffectDrawSegment(s32* first, s32* second);
+
 static void Area_LineEffectDrawRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
@@ -155,7 +157,7 @@ MATCH static void Area_LineEffectPushParty(s32 mode) {
 }
 
 /* func_801F3288 */
-MATCH void Area_LineEffectDrawSegment(s32* first, s32* second) {
+MATCH static void Area_LineEffectDrawSegment(s32* first, s32* second) {
     LINE_F2* line;
     u16      size[2];
     u16      scale[2];

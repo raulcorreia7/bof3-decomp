@@ -5,6 +5,7 @@ static Callback g_BMagicNotingTargetStepHandlers[];
 static Callback D_801EF8B4[];
 
 static void BMagic_NotingStart(void);
+static void BMagic_NotingSparkleUpdate(void);
 
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 

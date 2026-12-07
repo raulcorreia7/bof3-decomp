@@ -19,7 +19,6 @@ void PlChar_UpdateGarrRouteMode(void);
 void PlChar_RunRyuAdultRouteMode(void);
 void PlChar_RunWalkInteractMode(void);
 void PlChar_WalkStep(void);
-void func_801CF868(void);
 
 void PlChar_RunGarrFieldTask(void);
 void PlChar_TickPauseTimer(void);

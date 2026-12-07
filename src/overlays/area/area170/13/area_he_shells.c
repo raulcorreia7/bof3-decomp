@@ -1,6 +1,8 @@
 /* area170: code that recurs in other area overlays. */
 #include "area170_13.h"
 
+static void Area_HeShellsDrawGate(s32 sample_height);
+
 /* func_801F44F8 */
 MATCH static void Area_HeShellsGateUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F57BC + 0x100, SELF(Actor)->header.step);
@@ -38,7 +40,7 @@ MATCH static void Area_HeShellsGateRise(void) {
 }
 
 /* func_801F4640 */
-MATCH void Area_HeShellsDrawGate(s32 sample_height) {
+MATCH static void Area_HeShellsDrawGate(s32 sample_height) {
     POLY_FT4* prim;
     long      depth;
     long      flag;

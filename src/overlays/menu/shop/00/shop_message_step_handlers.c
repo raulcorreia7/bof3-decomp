@@ -120,7 +120,7 @@ u32 D_801E5EFC[4] = {
 static struct {
     u8 count;
     u8 indices[7];
-} __attribute__((packed)) sShopLabelData = {
+} PACKED sShopLabelData = {
     3,
     { 1, 2, 3, 0, 0, 0, 0 },
 };
@@ -295,7 +295,7 @@ static struct {
     u8 unk_51[7];
     u8 D_801E6094;
     u8 pad_59[3];
-} __attribute__((packed)) sShopState = { 0 };
+} PACKED sShopState = { 0 };
 
 SaveSlotRow g_SaveSlots[3] = { 0 };
 
@@ -318,4 +318,4 @@ static struct {
     u8 D_801E6110;
     u8 pad_25[3];
     u32 D_801E6114[12];
-} __attribute__((packed)) sShopTail = { 0 };
+} PACKED sShopTail = { 0 };

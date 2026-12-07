@@ -199,13 +199,25 @@
 #define PORT_EMI_ARCHIVE_LOADED() ((void)0)
 #endif
 
+/* Record packing: the retail compiler packs the odd-offset rows of a record; a compiler without the GNU attribute gets plain C. */
+#ifdef __GNUC__
+#define PACKED __attribute__((packed))
+#else
+#define PACKED
+#endif
+
 #ifdef NON_MATCHING
 #undef NON_MATCHING
 #define NON_MATCHING
 #endif
 
 /* The menu cue bytes of func_80151C00 as scalars (slus.h holds their array form): retail addresses the scalar form differently. */
+#if defined(MATCHING)
 extern s8 D_801490BA_byte __asm__("D_801490BA");
 extern u8 D_801490BB_byte __asm__("D_801490BB");
+#else
+#define D_801490BA_byte (*(s8*)&D_801490BA)
+#define D_801490BB_byte (*(u8*)&D_801490BB)
+#endif
 
 #endif /* BASE_MATCH_H */

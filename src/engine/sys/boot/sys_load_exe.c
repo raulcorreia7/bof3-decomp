@@ -3,7 +3,7 @@
 #include "common/copy.h"
 
 /* Starts one disc read sized from a byte count and waits until the read finishes or returns a terminal status. */
-MATCH s32 SYS_ReadCD(s32 size, void* buffer, s32 sectors) {
+MATCH static s32 SYS_ReadCD(s32 size, void* buffer, s32 sectors) {
     s32 sector_count;
     s32 status;
 

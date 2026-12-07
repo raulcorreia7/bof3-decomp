@@ -495,8 +495,8 @@ MATCH u32 Battle_CopyCellPalette(PaletteOwner* record) {
         base = quotient + 0x10;
     }
     for (i = 0; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
-        clut                        = (u32)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
-        *(u16*)(0x80037C00 + i * 2) = *(u16*)(clut + ((product & BYTE_MASK) + i) * 2);
+        clut                         = (u32)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
+        MEM(u16, 0x80037C00 + i * 2) = *(u16*)(clut + ((product & BYTE_MASK) + i) * 2);
     }
     g_GfxPalettePending = 1;
     return (s_BattleCellRowDivisor[record->palette_type] * 2) & 0xFE;
