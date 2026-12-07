@@ -9,6 +9,7 @@ consumer defines before it includes the file:
     IMAGE(id, disc_id, load, end)          the target id, the disc entry (``BIN/ETC/SHOP.EMI#0``)
     FUNC(address, size, name)              one per function of the image, in address order
     DATA(address, name)                    one per data row of the image's symbol table
+    IMPORT(address, name)                  one per name another image owns that this one links against
 
 A function starts at a ``func_<ADDR>`` name its source spells, at a ``func`` row of
 ``config/symbols``, or at an ``asm`` row of the layout; it ends where the next function or layout
@@ -25,10 +26,11 @@ import sys
 from pathlib import Path
 
 from bof3.core.io import repo_layout, write_atomic
-from bof3.link.symbols import load
+from bof3.link.symbols import imported_map, load
 from bof3.resolve.layout import read_splat, source_stem
 from bof3.resolve.registry import load_target_manifests
 
+IMPORTED = re.compile(r"^(\w+) = 0x([0-9A-F]+);", re.MULTILINE)
 FUNC_NAME = re.compile(r"^func_([0-9A-F]{8})$")
 BREADCRUMB = re.compile(r"^/\* func_([0-9A-F]{8}) \*/$")
 DEFINITION = re.compile(
@@ -131,6 +133,17 @@ def describe(root: Path, target: str, manifest, tables: dict) -> str:
         f"DATA(0x{e.addr:08X}, {e.name})"
         for e in sorted(own, key=lambda e: (e.addr, e.name))
         if e.type != "func"
+    ]
+    imported = {
+        m[1]: int(m[2], 16) for m in IMPORTED.finditer(imported_map(root, target))
+    } | {
+        e.name: e.addr
+        for e in own
+        if e.type == "func" and (e.alias or e.name not in starts.values())
+    }
+    lines += [
+        f"IMPORT(0x{a:08X}, {n})"
+        for n, a in sorted(imported.items(), key=lambda kv: (kv[1], kv[0]))
     ]
     return "\n".join(lines) + "\n"
 
