@@ -68,6 +68,20 @@ MATCH static void SND_XAResolveStream(s32 stream_id) {
             entry += 1;
         } while (index < limit);
     }
+#ifdef AVOID_UB
+    /* Retail addresses g_SndXAStartSector (-0x28), g_SndXACurrentSector (-0x20) and g_SndXAFilterChannel (+1) through &g_SndXAFilterFile. */
+    g_SndXAFilterFile  = 1;
+    base               = g_EmiSlotLbas[g_SndXAStreamSlots[stream_id >> 12]];
+    g_SndXAEndSector   = base;
+    g_SndXAStartSector = base;
+    extra              = g_SndXAFilterChannel;
+    bound              = base + (((*entry & 0x7FFF) * scale) + extra);
+    g_SndXAStartSector = bound;
+    second_offset      = (((entry[1] & 0x7FFF) * scale) + extra);
+    base -= 0x96;
+    g_SndXACurrentSector = bound;
+    g_SndXAEndSector     = base + second_offset;
+#else
     filter_file  = &g_SndXAFilterFile;
     *filter_file = 1;
     /* FAKE: force the filter_file base back into a2. */
@@ -83,6 +97,7 @@ MATCH static void SND_XAResolveStream(s32 stream_id) {
     base -= 0x96;
     *(s32*)(filter_file - 0x20) = bound;
     g_SndXAEndSector            = base + second_offset;
+#endif
 }
 
 /* CD sync callback: keeps the drive result bytes and flags the command complete, else failed. */

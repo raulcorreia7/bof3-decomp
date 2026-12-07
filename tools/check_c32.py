@@ -2,9 +2,7 @@
 """`check-c32`: every C source compiles as plain 32-bit C with the host gcc, no disc needed.
 
 The check parses each unit with `gcc -m32 -std=gnu89 -fsyntax-only` against the retail SDK headers
-in include/psyq (the form a port builds the game in). A unit that fails must be a row of
-config/kept/c32.toml (`file`, `kind`, `reason`); an entry with no reason, an entry for a unit that
-compiles or no longer exists, and a failing unit with no entry each fail the check. A source whose
+in include/psyq (the form a port builds the game in). No exceptions are allowed. A source whose
 preprocessed text compiled before is skipped (a key file in ~/.cache/bof3-cc/c32, moved by
 BOF3_CC_CACHE_DIR, switched off by BOF3_CC_CACHE=0). With no 32-bit gcc the check is skipped.
 
@@ -25,24 +23,9 @@ from pathlib import Path
 
 from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
-from kept_toml import entries
+from pre_hash import C32_FLAGS as FLAGS
 from pre_hash import c32_compiler_id, load_pre_hashes
 
-KEPT = "config/kept/c32.toml"
-FLAGS = [
-    "gcc",
-    "-m32",
-    "-std=gnu89",
-    "-w",
-    "-funsigned-char",
-    "-DTARGET_PSX=0",
-    "-DLANGUAGE_C",
-    "-D_LANGUAGE_C",
-    "-Isrc",
-    "-Iinclude",
-    "-isystem",
-    "include/psyq",
-]
 CLASSES = (
     ("static-after-extern", r"static declaration of .* follows non-static"),
     ("cast-as-lvalue", r"lvalue required|using rvalue as lvalue"),
@@ -111,27 +94,12 @@ def compile_unit(
     return result
 
 
-def kept_rows(text: str) -> tuple[dict[str, tuple[str, str]], list[str]]:
-    """Return unit -> (class, reason) and the entries that name no reason."""
-    rows, bad = entries(text, KEPT, ("file", "kind", "reason"))
-    return {r["file"]: (r["kind"], r["reason"].strip()) for r in rows}, bad
-
-
-def judge(
-    failing: dict[str, tuple[str, str]], kept_text: str, all_units: set[str]
-) -> tuple[list[str], list[str]]:
-    """Return the hits and the notes: each failing unit needs a kept row that says why."""
-    kept, hits = kept_rows(kept_text)
-    notes = []
-    for unit, (cls, first) in sorted(failing.items()):
-        if unit in kept:
-            notes.append(f"{unit}: {kept[unit][0]} kept: {kept[unit][1]}")
-        else:
-            hits.append(f"{unit}: does not compile as 32-bit C ({cls}: {first})")
-    for unit in sorted(set(kept) - set(failing)):
-        why = "compiles now" if unit in all_units else "is not a source"
-        hits.append(f"{KEPT}: stale row: {unit} {why}")
-    return hits, notes
+def judge(failing: dict[str, tuple[str, str]]) -> list[str]:
+    """Return one hit per failing unit; no exceptions are allowed."""
+    return [
+        f"{unit}: does not compile as 32-bit C ({cls}: {first})"
+        for unit, (cls, first) in sorted(failing.items())
+    ]
 
 
 def main() -> int:
@@ -176,17 +144,10 @@ def main() -> int:
         for unit, (cls, first) in failing.items():
             print(f"{unit}\t{cls}\t{first}")
         return 0
-    path = ROOT / KEPT
-    hits, notes = judge(
-        failing, path.read_text(encoding="utf-8") if path.is_file() else "", set(every)
-    )
-    for note in notes:
-        print(f"check-c32: {note}")
+    hits = judge(failing)
     for hit in hits:
         print(f"check-c32: {hit}", file=sys.stderr)
-    print(
-        f"check-c32: {len(every) - len(failing)} of {len(every)} units compile; {len(failing)} kept"
-    )
+    print(f"check-c32: {len(every) - len(failing)} of {len(every)} units compile")
     return 1 if hits else 0
 
 

@@ -1,2 +1,0 @@
-# Sources that do not compile as 32-bit C, and why. tools/check_c32.py prints each reason; the list may only shrink.
-# kind is the survey class of the first compiler error.

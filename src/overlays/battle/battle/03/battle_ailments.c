@@ -223,7 +223,7 @@ MATCH void Battle_GhostStart(void) {
     u8* work;
 
     g_BattleEffectBattler->unk_48 = 2;
-    work                          = *(void**)(SP(0x44u)) + 1;
+    work                          = *(u8**)(SP(0x44u)) + 1;
     *work                         = (*work + 1);
 }
 

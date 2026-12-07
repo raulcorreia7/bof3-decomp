@@ -51,6 +51,37 @@ MATCH s8 Area_FindOverlappingActor(void) {
 
     i    = 0;
     self = SELF(Actor);
+#ifdef AVOID_UB
+    /* Retail walks g_Actors[30] straight into the adjacent g_PartyActors[4] array. */
+    for (; i < ACTOR_COUNT + PARTY_ACTOR_COUNT; i++) {
+        Actor* candidate = (i < ACTOR_COUNT) ? &g_Actors[i] : &g_PartyActors[i - ACTOR_COUNT];
+        if (!ACTOR_IN_USE(*candidate)) {
+            continue;
+        }
+        if (!(candidate->active_flags & ACTOR_ACTIVE_READY)) {
+            continue;
+        }
+        if (candidate->vars[3] != 0xA) {
+            continue;
+        }
+        if (candidate == self) {
+            continue;
+        }
+        if (candidate->range_54.table[3] & 0x10) {
+            continue;
+        }
+        range = (s32)((u32)(s32)(s8)candidate->range_54.table[2] << 15);
+        if (range < abs(self->pos.x.fixed - candidate->pos.x.fixed)) {
+            continue;
+        }
+        if (range < abs(self->pos.y.fixed - candidate->pos.y.fixed)) {
+            continue;
+        }
+        if (abs(COORD_INT(self->pos.z) - COORD_INT(candidate->pos.z)) < 769) {
+            return i;
+        }
+    }
+#else
     for (; i < 34; i++) {
         if (!ACTOR_IN_USE(g_Actors[i])) {
             continue;
@@ -78,5 +109,6 @@ MATCH s8 Area_FindOverlappingActor(void) {
             return i;
         }
     }
+#endif
     return -1;
 }

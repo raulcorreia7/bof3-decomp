@@ -29,9 +29,18 @@ import re
 import sys
 from pathlib import Path
 
-import check_sources
+import linkage_audit
 from bof3.core.io import repo_layout
 from bof3.source import ctext, decls
+from linkage_audit import (
+    BODIES,
+    IDENT,
+    drop_dead,
+    image_of,
+    is_header,
+    marks,
+    symbol_rows,
+)
 
 RULES = (
     "static-vs-header",
@@ -49,73 +58,7 @@ AUDITED = (
     "implicit-proto",
 )
 ADDRESS = re.compile(r"(?:func|D|jtbl|jpt)_[0-9A-F]{8}")
-IDENT = re.compile(r"[A-Za-z_]\w*")
-ROW = re.compile(r"^(\w+)\s*=\s*\{([^\n]*)", re.M)
 INCLUDE_ASM = re.compile(r"\bINCLUDE_ASM\s*\(\s*(\w+)\s*\)")
-
-
-def drop_dead(text: str) -> str:
-    """Blank every `#if 0` block, keeping the line numbers."""
-    out, depth, dead = [], 0, 0
-    for line in text.split("\n"):
-        word = re.match(r"\s*#\s*(if|ifdef|ifndef|else|endif)\b\s*(\S*)", line)
-        if word:
-            if word[1] == "else":
-                if dead == depth:
-                    dead = 0
-                out.append("")
-                continue
-            if word[1] == "endif":
-                depth -= 1
-                if dead and depth < dead:
-                    dead = 0
-                    out.append("")
-                    continue
-            else:
-                depth += 1
-                if not dead and word[1] == "if" and word[2] == "0":
-                    dead = depth
-        out.append("" if dead else line)
-    return "\n".join(out)
-
-
-BODIES: set[str] = set()
-
-
-def is_header(path: str) -> bool:
-    return path.endswith(".h") and path not in BODIES
-
-
-def marks(texts: dict[str, str], d: decls.Decl) -> set[str]:
-    """Return the storage words written on the declaration's line (or the line above it)."""
-    lines = texts[d.file].split("\n")
-    text = lines[d.line - 1]
-    if re.match(r"\s*\w+\s*\(", text) and d.line > 1:
-        text = lines[d.line - 2] + " " + text
-    head = text.split("(")[0]
-    return set(re.findall(r"\b(static|extern|inline|INLINE)\b", head))
-
-
-def image_of(root: Path) -> dict[str, str]:
-    """Return unit path -> image id (`emi/etc/game/00`), from the Splat layouts."""
-    found = {}
-    for folder, (layout, names) in check_sources.images(root).items():
-        image_id = layout.removeprefix("config/").removesuffix("/splat.yaml")
-        for stem in names:
-            found[f"src/{folder}/{stem}.c"] = image_id
-    return found
-
-
-def symbol_rows(root: Path) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
-    """Return image -> names its symbol table lists, and image -> the names it borrows from a sibling."""
-    rows: dict[str, set[str]] = {}
-    borrowed: dict[str, set[str]] = {}
-    for table in sorted((root / "config/symbols").glob("*.toml")):
-        key = table.stem.replace("+", "/")
-        found = ROW.findall(table.read_text(encoding="utf-8"))
-        rows[key] = {n for n, _ in found}
-        borrowed[key] = {n for n, rest in found if "alias = true" in rest}
-    return rows, borrowed
 
 
 def find(root: Path) -> dict[str, list[str]]:
@@ -330,8 +273,6 @@ def main() -> int:
     images = image_of(root)
     tree = decls.Tree(texts)
     found = analyze(texts, rows, borrowed, images, tree=tree)
-    import linkage_audit
-
     found.update(
         audited(linkage_audit.classify(texts, rows, borrowed, images, tree=tree))
     )

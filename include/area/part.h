@@ -1,5 +1,5 @@
-#ifndef SLUS_PART_H
-#define SLUS_PART_H
+#ifndef AREA_PART_H
+#define AREA_PART_H
 
 #include "types.h"
 

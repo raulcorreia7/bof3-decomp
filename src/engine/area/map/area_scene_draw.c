@@ -176,9 +176,22 @@ MATCH void Area_DrawGridActors(void) {
             }
         }
         layer = scene;
-        while ((((OBJ_KEY(actor) >> 8) == layer) && (actor < g_AreaGridActorCount)) || (((g_AreaCellPackets[packet_index] >> 0x18) == layer) && (packet_index < g_AreaCellPacketCount))) {
+#ifdef AVOID_UB
+        /* Retail reads OBJ_KEY(actor) and g_AreaCellPackets[packet_index] before checking their counts. */
+        while (((actor < g_AreaGridActorCount) && ((OBJ_KEY(actor) >> 8) == layer)) || ((packet_index < g_AreaCellPacketCount) && ((g_AreaCellPackets[packet_index] >> 0x18) == layer)))
+#else
+        while ((((OBJ_KEY(actor) >> 8) == layer) && (actor < g_AreaGridActorCount)) || (((g_AreaCellPackets[packet_index] >> 0x18) == layer) && (packet_index < g_AreaCellPacketCount)))
+#endif
+        {
+#ifdef AVOID_UB
+            /* Retail reads g_AreaCellPackets[packet_index] and OBJ_KEY(actor) unconditionally even at their counts. */
+            if ((packet_index < g_AreaCellPacketCount) &&
+                ((actor == g_AreaGridActorCount) || (((g_AreaCellPackets[packet_index] >> 0x18) == layer) && (OBJ_KEY(actor) >= (g_AreaCellPackets[packet_index] >> 0x10)))))
+#else
             word = g_AreaCellPackets[packet_index];
-            if ((((word >> 0x18) == layer) && (packet_index < g_AreaCellPacketCount) && (OBJ_KEY(actor) >= (word >> 0x10))) || (actor == g_AreaGridActorCount)) {
+            if ((((word >> 0x18) == layer) && (packet_index < g_AreaCellPacketCount) && (OBJ_KEY(actor) >= (word >> 0x10))) || (actor == g_AreaGridActorCount))
+#endif
+            {
                 if (g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) {
                     cell = packet_index;
                     CatPrim(g_GfxOTHeads[g_AreaDrawMode], &g_AreaCellPrims[g_AreaCellPackets[cell] & 0xFFF][g_GfxBufferIndex]);
@@ -186,12 +199,21 @@ MATCH void Area_DrawGridActors(void) {
                 }
                 packet_index += 1;
             }
+#ifdef AVOID_UB
+            /* Retail reads OBJ_KEY(actor) and g_AreaCellPackets[packet] before checking their counts. */
+            packet    = packet_index;
+            rows      = 0;
+            actor_key = (actor < g_AreaGridActorCount) ? OBJ_KEY(actor) : 0;
+            while ((actor < g_AreaGridActorCount) && ((packet == g_AreaCellPacketCount) || (OBJ_KEY(actor) < (u16)(g_AreaCellPackets[packet] >> 16))))
+#else
             actor_key   = OBJ_KEY(actor);
             packet      = packet_index;
             packet_slot = &g_AreaCellPackets[packet];
             rows        = 0;
             before      = actor_key < *(u16*)((u8*)packet_slot + 2);
-            while (before || (packet == g_AreaCellPacketCount)) {
+            while (before || (packet == g_AreaCellPacketCount))
+#endif
+            {
                 obj = OBJ(actor);
                 key = *(u16*)(obj + 0x32);
                 if ((u8)(key >> 8) != layer) {
@@ -218,8 +240,12 @@ MATCH void Area_DrawGridActors(void) {
                     D_80147D0C[panel].depth     = *(s32*)(obj + 0x60) | WORD_SIGN_BIT;
                 }
                 actor += 1;
+#ifdef AVOID_UB
+                /* Retail reads OBJ_KEY(actor) and g_AreaCellPackets[packet] unconditionally after stepping actor. */
+#else
                 FAKE_USE(actor); /* FAKE: raises actor over the row-sort bound so actor keeps s4; 17 rows without it. */
                 before = *(u16*)((u8*)packet_slot + 2) > OBJ_KEY(actor);
+#endif
             }
             for (row = 0; row < (rows - 1); row++) {
                 for (other = rows - 1; other >= (row + 1); other--) {

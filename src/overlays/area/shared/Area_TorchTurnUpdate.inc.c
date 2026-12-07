@@ -23,7 +23,7 @@ MATCH void Area_SpawnSpinEffect(void) {
     u8  slot;
 
     SELF(Actor)->direction = g_Game.members[0].facing;
-    SYS_InitScratchpad(((AreaLoad*)g_AreaLoads[g_GameAreaId])->def_rows + 8);
+    SYS_InitScratchpad((u8*)((AreaLoad*)g_AreaLoads[g_GameAreaId])->def_rows + 8);
     SELF(Actor)->tint.steps.delta.r = -0x80;
     SELF(Actor)->tint.steps.delta.g = -0x80;
     SELF(Actor)->tint.steps.delta.b = -0x80;

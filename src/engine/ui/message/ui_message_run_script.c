@@ -34,7 +34,7 @@ MATCH void UI_MessageRunScript(void) {
     u16  timer_flags;
 
     loop = 1;
-    chan = (u8*)&g_UIMessageState.flags;
+    chan = (u8*)&g_UIMessageState + 4;
     s5   = (u8**)(chan + 0xC);
     s4   = chan + 2;
     s2   = chan + 0x20;
