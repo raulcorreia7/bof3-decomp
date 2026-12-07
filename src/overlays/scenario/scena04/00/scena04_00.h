@@ -62,6 +62,7 @@ typedef struct SceneParticlePathWork {
 } SceneParticlePathWork;
 
 ASSERT_OFFSET(SceneParticlePathWork, path, 0x1400);
+ASSERT_SIZE(SceneParticlePathWork, 0x1490);
 
 #define SCENE_PARTICLE_PATH_WORK AREA_WORK_AS(SceneParticlePathWork)
 extern s8 D_80144EA8;

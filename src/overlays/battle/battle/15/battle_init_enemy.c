@@ -30,9 +30,9 @@ MATCH void Battle_InitEnemy(u8 enemy_slot, u16 enemy_index, s32 x, s32 y) {
     SELF(EnemyBattler)->slot             = enemy_slot + 3;
     SELF(EnemyBattler)->unk_24           = 0;
     motion                               = SELF(EnemyBattler);
-    motion->unk_5F                       = 0;
-    motion->unk_5E                       = 0;
-    motion->unk_5D                       = 0;
+    motion->tint.bytes.rgb.b             = 0;
+    motion->tint.bytes.rgb.g             = 0;
+    motion->tint.bytes.rgb.r             = 0;
     motion->unk_14                       = 0;
     motion->unk_10                       = 0;
     motion->unk_0C                       = 0;
@@ -42,7 +42,7 @@ MATCH void Battle_InitEnemy(u8 enemy_slot, u16 enemy_index, s32 x, s32 y) {
     motion->depth                        = 0;
     motion->screen_y                     = 0;
     motion->screen_x                     = 0;
-    SELF(EnemyBattler)->unk_5C           = 0;
+    SELF(EnemyBattler)->tint.bytes.flags = 0;
     SELF(EnemyBattler)->unk_06           = 0;
     SELF(EnemyBattler)->unk_07           = 0;
     SELF(EnemyBattler)->unk_08           = g_Battle.scroll_dir ^ 2;

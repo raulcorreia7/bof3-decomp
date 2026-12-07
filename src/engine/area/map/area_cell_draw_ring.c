@@ -84,7 +84,7 @@ MATCH void Area_CellDrawRing(void) {
     if (g_AreaSceneMode == 0x23) {
         SCRATCH(s32, 0xC) = 0;
     }
-    map_width_ptr     = MEM_PTR(u8, MAP_BUNDLE_BASE);
+    map_width_ptr     = &AREA_MAP_BUNDLE->width;
     grid_row          = g_AreaGridRowCursor;
     D_80149341        = SCRATCH(s32, 0xC);
     min_corner_height = SCRATCH_AT(u8, 0);

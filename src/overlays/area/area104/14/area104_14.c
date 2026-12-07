@@ -1,5 +1,7 @@
 /* area104: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area104_14.h"
+
+#define AREA_CELL_CORNERS ((u8*)(AREA_MAP_BUNDLE + 1))
 #include "menu/save_data.h"
 
 /* The sine wave that ripples through the map's cell heights around the target cell. */
@@ -37,10 +39,10 @@ MATCH void func_801F2C14(void) {
                 continue;
             }
             /* The cell's four corner heights. */
-            MEM_PTR(u8, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE)[((cell_y + offset_y) * *map_width << 2) + ((cell_x + offset_x) << 2)] += delta_0;
-            MEM_PTR(u8, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE + 1)[((cell_y + offset_y) * *map_width << 2) + ((cell_x + offset_x) << 2)] += delta_0;
-            MEM_PTR(u8, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE + 2)[((cell_y + offset_y) * *map_width << 2) + ((cell_x + offset_x) << 2)] += delta_1;
-            MEM_PTR(u8, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE + 3)[((cell_y + offset_y) * *map_width << 2) + ((cell_x + offset_x) << 2)] += delta_1;
+            AREA_CELL_CORNERS[((cell_y + offset_y) * *map_width << 2) + ((cell_x + offset_x) << 2)] += delta_0;
+            (AREA_CELL_CORNERS + 1)[((cell_y + offset_y) * *map_width << 2) + ((cell_x + offset_x) << 2)] += delta_0;
+            (AREA_CELL_CORNERS + 2)[((cell_y + offset_y) * *map_width << 2) + ((cell_x + offset_x) << 2)] += delta_1;
+            (AREA_CELL_CORNERS + 3)[((cell_y + offset_y) * *map_width << 2) + ((cell_x + offset_x) << 2)] += delta_1;
         }
         angle_1 += 0x180;
         angle_0 += 0x180;

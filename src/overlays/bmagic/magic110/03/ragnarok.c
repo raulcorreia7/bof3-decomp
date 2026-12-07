@@ -189,14 +189,14 @@ MATCH static void BMagic_RagnarokSpriteInit(void) {
         task->scale.x = 0x30000;
         task->scale.y = 0xC000;
     }
-    SELF(PartyMember)->unk_5D       = 0;
-    SELF(PartyMember)->unk_5E       = 0;
-    SELF(PartyMember)->unk_5F       = 0;
-    SELF(PartyMember)->unk_5C       = 0;
-    SELF(PartyMember)->unk_2A       = 0;
-    SELF(PartyMember)->unk_29       = 2;
-    SELF(PartyMember)->unk_2C.value = 0;
-    SELF(PartyMember)->unk_2B       = 1;
+    SELF(PartyMember)->tint.bytes.rgb.r = 0;
+    SELF(PartyMember)->tint.bytes.rgb.g = 0;
+    SELF(PartyMember)->tint.bytes.rgb.b = 0;
+    SELF(PartyMember)->tint.bytes.flags = 0;
+    SELF(PartyMember)->unk_2A           = 0;
+    SELF(PartyMember)->unk_29           = 2;
+    SELF(PartyMember)->unk_2C.value     = 0;
+    SELF(PartyMember)->unk_2B           = 1;
     Script_Select(0);
     SELF(PartyMember)->header.step += 1;
 }

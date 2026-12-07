@@ -195,7 +195,7 @@ MATCH void func_801D8450(u32 panel_index) {
     x     = *(s16*)((u8*)D_801EAEE8 + index * 8);
     y     = D_801EAEE8[index].unk_02;
     /* FAKE: retail reads g_WindowStyle as s8. */
-    color = *(u16*)(MEM_PTR(u8, 0x80033A08u) + (((LOB(g_SaveData.window_style)) << 6) | 0x20));
+    color = BATTLE_WINDOW_COLORS[(LOB(g_SaveData.window_style) << 5) | 0x10];
     r     = PSX_COLOR_R(color) << 3;
     g     = PSX_COLOR_G(color) << 3;
     b     = PSX_COLOR_B(color) << 3;
@@ -266,7 +266,7 @@ MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
     new_var = (s16)(y + 2);
     index   = slot - 3;
     /* FAKE: retail reads g_WindowStyle as s8. */
-    color   = *(u16*)(MEM_PTR(u8, 0x80033A08u) + (((LOB(g_SaveData.window_style)) << 6) | 0x20));
+    color   = BATTLE_WINDOW_COLORS[(LOB(g_SaveData.window_style) << 5) | 0x10];
     r       = PSX_COLOR_R(color) << 3;
     g       = PSX_COLOR_G(color) << 3;
     b       = PSX_COLOR_B(color) << 3;

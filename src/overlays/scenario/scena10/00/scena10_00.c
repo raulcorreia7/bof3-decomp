@@ -539,9 +539,9 @@ MATCH void Scene_Mode1Run(void) {
             row = 0;
             do {
                 col      = 0;
-                row_base = AREA_PALETTE_WORK + (row & BYTE_MASK) * AREA_PALETTE_ROW;
+                row_base = (u32)g_AreaPaletteCopy[row & BYTE_MASK];
                 do {
-                    cell    = MEM_PTR(u16, (col & HALF_MASK) * 2 + row_base);
+                    cell    = (u16*)((col & HALF_MASK) * 2 + row_base);
                     color   = *cell;
                     red     = PSX_COLOR_R(color);
                     rgb     = color & HALF_MASK;
@@ -592,8 +592,8 @@ MATCH void Scene_Mode1Run(void) {
                 actor               = &g_SpawnedActors[g_ScratchPad.cells.bytes[0]];
                 actor->header.flags = ACTOR_FLAG_IN_USE;
                 actor->type         = 0x20;
-                actor->pos.x.fixed  = MEM_PTR(Coord3, D_801468BC)->x.fixed;
-                actor->pos.y.fixed  = MEM_PTR(Coord3, D_801468BC)->y.fixed;
+                actor->pos.x.fixed  = g_Actors[0].pos.x.fixed;
+                actor->pos.y.fixed  = g_Actors[0].pos.y.fixed;
                 actor->pos.z.fixed  = TO_COORD(Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed)) + 0x800000;
             }
             g_ScenarioState.sub_step = 12;

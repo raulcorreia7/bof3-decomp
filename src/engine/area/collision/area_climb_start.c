@@ -56,9 +56,9 @@ MATCH s32 Area_ClimbMountApproach(void) {
         Actor_Move();
         actor_b = SELF(Actor);
         if (actor_b->timer == actor_b->counter) {
-            slot                                            = actor_b->vars[2];
-            g_GfxPalettePending                             = 1;
-            *(u16*)(MEM_PTR(u8, 0x8003963Eu) + (slot << 6)) = 0;
+            slot                                        = actor_b->vars[2];
+            g_GfxPalettePending                         = 1;
+            GAME_PALETTE_MIRROR_U16[(slot << 5) + 0x1F] = 0;
         }
     } else {
         ended = 1;
@@ -158,11 +158,11 @@ MATCH void Area_ClimbDismountBegin(void) {
     u32    facing;
     s32    animation;
 
-    actor                                           = SELF(Actor);
-    slot                                            = actor->vars[2];
-    g_GfxPalettePending                             = 1;
-    *(u16*)(MEM_PTR(u8, 0x8003963Eu) + (slot << 6)) = 0;
-    facing                                          = actor->direction;
+    actor                                       = SELF(Actor);
+    slot                                        = actor->vars[2];
+    g_GfxPalettePending                         = 1;
+    GAME_PALETTE_MIRROR_U16[(slot << 5) + 0x1F] = 0;
+    facing                                      = actor->direction;
     /* FAKE: barrier keeps saved ra from sinking below actor load. */
     FAKE_ORDER_FENCE();
     animation = 52;

@@ -578,7 +578,7 @@ Callback g_AreaModeHandlers[] = {
     Area_DoNothing_801F3530,
     Well_BeginRaise,
     Well_RaiseReady,
-    (Callback)Well_RaiseCount,
+    Well_RaiseCount,
     Well_RaiseRepeat,
     Area_DoNothing_801F375C,
     Well_TestRaiseCount,

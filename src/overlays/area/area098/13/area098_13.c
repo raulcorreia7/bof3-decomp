@@ -32,7 +32,7 @@ MATCH void func_801F2C48(void) {
         actor->header.flags = ACTOR_FLAG_IN_USE;
         actor->header.mode  = 2;
         actor->header.step  = 0;
-        actor->vars[2]      = ACTOR_TYPE_FACING_PROBE;
+        actor->vars[2]      = ACTOR_TYPE_FACING_CHECK;
         actor->pos.x.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.x.fixed;
         actor->pos.y.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.y.fixed;
         actor->pos.z.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.z.fixed;

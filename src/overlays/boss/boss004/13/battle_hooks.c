@@ -14,7 +14,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 }
 
 /* func_800C18FC */
-MATCH void func_800C18FC(void) {
+MATCH void Boss_RunHitStep(void) {
     SYS_DISPATCH_TASK(D_800C2770, step, g_Self);
 }
 
@@ -27,13 +27,15 @@ MATCH static void Boss_EndDefeat(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_RunStep.inc.c"
 
-MATCH static void func_800C1A04(void) {
+/* func_800C1A04 */
+MATCH static void Boss_StartCollapseTimer(void) {
     Battle_RequestEnemyScript(4);
     SELF(PartyMember)->arg.count = 60;
     SELF(PartyMember)->header.step++;
 }
 
-MATCH static void func_800C1A4C(void) {
+/* func_800C1A4C */
+MATCH static void Boss_DropCharredBody(void) {
     u8* result;
     u8  timer;
 
@@ -133,7 +135,7 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* D_800C2788 */
-Callback g_BossStepHandlers[3]            = {func_800C1A04, func_800C1A4C, Boss_StepScriptAnimation};
+Callback g_BossStepHandlers[3]            = {Boss_StartCollapseTimer, Boss_DropCharredBody, Boss_StepScriptAnimation};
 /* D_800C2794 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1BFC, Boss_DoNothing_800C1C04};
 

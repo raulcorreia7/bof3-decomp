@@ -6,11 +6,13 @@ static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
-MATCH void func_800C1804(void) {
+/* func_800C1804 */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK((Callback*)&D_800C1A70, mode, g_Self);
 }
 
-MATCH static void func_800C1848(void) {
+/* func_800C1848 */
+MATCH static void Boss_InitEnemyScript(void) {
     if (SELF(Actor)->vars[2] == 3) {
         g_BattleCurrentEnemy->script = D_800C1A4C;
     } else {

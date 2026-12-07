@@ -137,9 +137,9 @@ MATCH void Battle_DrawFrameBevel(s16 x, s16 y, s32 bevel_index, s32 shade) {
     shade &= BYTE_MASK;
     selector = &g_SaveData.window_style;
     /* A halfword read: the palette entry's low five bits are one channel. */
-    setRGB0(prim, PSX_COLOR_R(*(volatile u16*)(MEM_PTR(u8, 0x80033A08u) + (((*selector * 2) + shade) << 5))) << 3,
-            PSX_COLOR_G(*(volatile u16*)(MEM_PTR(u8, 0x80033A08u) + (((*selector * 2) + shade) << 5))) << 3,
-            PSX_COLOR_B(*(volatile u16*)(MEM_PTR(u8, 0x80033A08u) + (((*selector * 2) + shade) << 5))) << 3);
+    setRGB0(prim, PSX_COLOR_R(*(volatile u16*)(BATTLE_GLOBAL_BYTES_3A08 + (((*selector * 2) + shade) << 5))) << 3,
+            PSX_COLOR_G(*(volatile u16*)(BATTLE_GLOBAL_BYTES_3A08 + (((*selector * 2) + shade) << 5))) << 3,
+            PSX_COLOR_B(*(volatile u16*)(BATTLE_GLOBAL_BYTES_3A08 + (((*selector * 2) + shade) << 5))) << 3);
     SetSemiTrans(prim, shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_F4));
 }
@@ -154,9 +154,9 @@ MATCH void Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 shade) {
     setXY0(tile, x, y);
     setWH(tile, D_801EAE50[template_index * 2], D_801EAE52[template_index * 2]);
     selector = &g_SaveData.window_style;
-    setRGB0(tile, PSX_COLOR_R(*(volatile u16*)(MEM_PTR(u8, 0x80033A08u) + ((*selector * 2 + shade) << 5))) << 3,
-            PSX_COLOR_G(*(volatile u16*)(MEM_PTR(u8, 0x80033A08u) + ((*selector * 2 + shade) << 5))) << 3,
-            PSX_COLOR_B(*(volatile u16*)(MEM_PTR(u8, 0x80033A08u) + ((*selector * 2 + shade) << 5))) << 3);
+    setRGB0(tile, PSX_COLOR_R(*(volatile u16*)(BATTLE_GLOBAL_BYTES_3A08 + ((*selector * 2 + shade) << 5))) << 3,
+            PSX_COLOR_G(*(volatile u16*)(BATTLE_GLOBAL_BYTES_3A08 + ((*selector * 2 + shade) << 5))) << 3,
+            PSX_COLOR_B(*(volatile u16*)(BATTLE_GLOBAL_BYTES_3A08 + ((*selector * 2 + shade) << 5))) << 3);
     SetSemiTrans(tile, shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }

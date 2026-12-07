@@ -27,14 +27,14 @@
 #include "sys/task.h"
 
 /* The record's size, its stride in the table and the table's row count. */
-#define ACTOR_SIZE           0x98
-#define ACTOR_COUNT          30
+#define ACTOR_SIZE            0x98
+#define ACTOR_COUNT           30
 
 /* Ask whether a work row is live: the update walks only rows with the in-use bit set. */
-#define ACTOR_IN_USE(actor)  (((actor).header.flags & ACTOR_FLAG_IN_USE) != 0)
+#define ACTOR_IN_USE(actor)   (((actor).header.flags & ACTOR_FLAG_IN_USE) != 0)
 
 /* Set the scratchpad actor's mode: the byte SYS_DISPATCH_TASK dispatches on. */
-#define ACTOR_SET_MODE(mode) (SELF_BYTES[1] = (mode))
+#define ACTOR_SET_MODE(value) (SELF(TaskHeader)->mode = (value))
 
 /* Run the scratchpad actor's handler for its mode, the first or the second of two. A statement macro: the
  * inline form does not match. Use it as the first statement of a function body. */
@@ -142,30 +142,6 @@ typedef union ActorRange {
 } ActorRange;
 
 ASSERT_SIZE(ActorRange, 0x04);
-
-/* The word at +0x5C: a flags byte then three tint bytes. The scene code reads
- * it whole to compare a packed tint, as unsigned bytes, and as the signed steps
- * the fade adds toward 0xC0 (emi/world00/area032/13 marker_work.c). */
-typedef union ActorTint {
-    s32 raw;
-
-    struct {
-        u8    flags;
-        RGBU8 rgb; /* 0x5D */
-    } bytes;
-
-    struct {
-        s8    flags;
-        RGBS8 delta; /* 0x5D */
-    } steps;
-
-    struct {
-        u16 unk_5C;
-        u16 unk_5E;
-    } halves;
-} ActorTint;
-
-ASSERT_SIZE(ActorTint, 0x04);
 
 /* The word at +0x70: the scene flag-table byte alone, or the whole word. The word
  * packs voice numbers above the byte (SND_SEQueueSelection ORs them in,

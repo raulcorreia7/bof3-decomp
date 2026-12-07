@@ -442,7 +442,7 @@ MATCH static void func_801F3AB0(void) {
         dest_off  = 0;
         do {
             /* kept: D_80145F04 is g_Game.members[0].chr; the member form and the offset-first sum change the bytes. */
-            *MEM_PTR(Character, dest_off + (u32)dest_base) = src_base[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][count]]];
+            *(Character*)(dest_off + (u32)dest_base) = src_base[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][count]]];
             dest_off += BATTLE_PARTY_STRIDE;
             count += 1;
         } while (count < g_PartySize); /* kept: g_Game.party_size here adds a load. */
