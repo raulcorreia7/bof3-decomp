@@ -135,7 +135,7 @@ differ. Rows pair by position, so one inserted instruction marks every row after
 
 `--report` prints the verdict, then one report from `bof3.report`: stack frame and instruction counts, the first
 divergence, differences by kind (opcode, register, immediate, branch target, missing or extra, swapped
-neighbours), the retail-to-candidate register map, the `FAKE_*` helpers in the body and the last attempts rows.
+neighbours), the retail-to-candidate register map, the `FAKE_*` helpers in the body.
 
 It compares `.text` only. A function that reads its unit's own `.rodata` (jump table, string,
 constant) or `.data` (a variable the unit defines, `static` or not) is measured: the partial link
@@ -160,7 +160,7 @@ Until Meson is configured again, a new `hand/` file does not enter the build gra
 
 Meson regenerates the graph by itself when you edit a config file that decides it (`splat.yaml`,
 `target.toml`, `link.toml`, `symbols/*.toml`), a Python module that `tools/split.py` imports, or a
-source whose match marker decides a placed section. The rest of `config/` (attempts, address names, the disc manifest, the SDK unit list) does not.
+source whose match marker decides a placed section. The rest of `config/` (address names, the disc manifest, the SDK unit list) does not.
 
 ### decomp.me
 
@@ -185,11 +185,7 @@ how each is made. `meson.build` turns that into one Ninja edge per object, link 
 
 A tracked data file with one record per row is JSON Lines (`.jsonl`): one JSON object per line,
 UTF-8, no trailing spaces, a fixed key order, and the row order the file keeps. Free text needs no
-quoting. `config/attempts.jsonl` holds the failed attempts and `config/sdk/library-units.jsonl` the
-SDK units. An attempts row carries exactly `function`, `tried`, `first_diff`, `score`, in that
-order: `tools/worklist.py` reads those keys directly, and `tools/check_markers.py` fails on another
-key set or another order. The file is append-only: `tools/attempts.py add` appends a row and
-nothing edits a row. The build graph that `tools/split.py` prints for `meson.build` stays
+quoting. `config/sdk/library-units.jsonl` holds the SDK units. The build graph that `tools/split.py` prints for `meson.build` stays
 tab-separated, because Meson has no JSON parser.
 
 ## Compiler chain
@@ -455,9 +451,6 @@ imported function with:
 ```sh
 .venv/bin/python third_party/decomp-permuter/permuter.py work/permute/nonmatchings/<func> -j 8
 ```
-
-`tools/near_miss.sh <target>@0x<ADDR> <source.c> [SECONDS]` runs the opcode diff, imports, searches for
-SECONDS (default 300) and appends the best score to `config/attempts/<branch>.jsonl`.
 
 The permuter directory is scratch and never enters `src/`. When to use it:
 [matching](matching.md#permuter).

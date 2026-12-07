@@ -7,9 +7,7 @@ point to.
 
 ## Route
 
-`tools/worklist.py --order strategy --image <glob>` lists an image's open functions by payoff:
-promote, twins, near misses, medium shapes, undrafted, hard. Every open function has a draft: start
-from it with `tools/seed.py`, `tools/match.sh`, [diagnose](#diagnose) and [permuter](#permuter).
+Every function is matched. To redo one, start from its asm with `tools/seed.py`, `tools/match.sh`, [diagnose](#diagnose) and [permuter](#permuter).
 After three structurally different tries (another instruction count, call sequence or branch
 sequence) keep the closest draft under `NON_MATCHING` and record the attempt.
 
@@ -70,11 +68,7 @@ INCLUDE_ASM(func_<ADDR>);
 #endif
 ```
 
-Every unmatched function keeps its closest draft; a later pass replaces it only with a closer one.
-Attempts go to `tools/attempts.py add --function <target>@0x<ADDR> --tried ... --first-diff ...
---score ...` (append-only `config/attempts.jsonl` and `config/attempts/`), never into source; the
-row states the form reached and the first differing instruction, and `check-markers` refuses a new
-draft without one.
+`check-markers` refuses a new draft: every function is matched.
 
 The build passes the image's asm folder as `-DASM_DIR="build/asm/<target>"` (`asm/<target>/hand`
 for authored assembly), so `INCLUDE_ASM` takes only the unit name. A match removes one
@@ -600,6 +594,11 @@ What already failed or helped; read the lever before a long try.
 - a counted tile loop hoists a scratchpad address retail rebuilds per tile → walk the tile pointer with a label and a signed end comparison
 - a difference that looks like another GCC build, flag or ASPSX version → none: 25 GCC builds, 46 flags, 14 maspsx settings and 182 pairs brought no open draft within 3; a flag that frees one helper breaks its image ([chain](toolchain.md#compiler-chain))
 - fixed-point arguments shifted in place after moving to saved registers, no local coordinate slots → `Coord` by value, integer half updated in place; separate union locals reserve extra frame bytes
+- a `volatile` sub-word load keeps the `andi 0xff` mask whatever the destination type, and a `volatile` pointer local is spilled: the frame grows 8 bytes
+- two arms that share a tail in retail but differ in the draft → GCC's `jump2` shares only identical tails, so make the arm tails differ enough that it cannot merge them; it never cross-jumps into another case body
+- a copy of a value the allocator folds into another (`type` into `facing`) → GCC copy-propagates, so keep the copy only through a use it cannot fold
+- `-fno-strength-reduce` exists in this GCC and keeps indexed `(&D_x)[i]` accesses; `-fno-rerun-loop-opt` does not exist; the build has no per-unit flags, so a flag is a profile change, not a fix
+- a register pin (`FAKE_REG`) on a value the allocator never ranks does nothing: GCC 2.7.2 ignores the constraint
 
 ## Residuals
 

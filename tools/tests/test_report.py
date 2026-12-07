@@ -67,7 +67,6 @@ def test_the_report_is_deterministic_and_names_the_first_divergence() -> None:
         rows("addiu $sp,$sp,-16", "addu $v0,$a0,$a1"),
         rows("addiu $sp,$sp,-24", "addu $v1,$a0,$a1"),
         [],
-        [],
     )
     text = report.render(*args)
     assert text == report.render(*args)

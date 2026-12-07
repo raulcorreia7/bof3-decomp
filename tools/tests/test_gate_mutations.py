@@ -18,7 +18,6 @@ BASE = {
     EXE: "MATCH void Old_Name(void) {\n}\n",
     "config/emi/test/arc/00/splat.yaml": SPLAT,
     "config/symbols/exe+slus_004_22.toml": '["exe/slus_004_22"]\nOld_Name = { addr = 0x80010000 }\n',
-    "config/attempts.jsonl": "",
 }
 TREE = ["sh", "check_tree.sh"]
 NAMES = ["python3", "check_names.py", "--diff"]
@@ -32,7 +31,7 @@ MUTATIONS = {
     "FIELD offset": (SRC, "u8 v = FIELD(u8, b, 0x4u);\n", NAMES, "FIELD()"),
     "SP_REF offset": (SRC, "u8 v = SP_REF(u8, 0x4u);\n", NAMES, "SP_REF()"),
     "MATCH to asm": (EXE, 'INCLUDE_ASM("x", Old_Name);\n', MATCHES, "Old_Name"),
-    "draft without attempt": (SRC, DRAFT, MARKERS, "attempts.jsonl"),
+    "new draft": (SRC, DRAFT, MARKERS, "a draft cannot land"),
 }
 
 

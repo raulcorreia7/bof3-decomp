@@ -7,11 +7,8 @@ draft, which must sit under ``#ifdef NON_MATCHING`` with its ``INCLUDE_ASM`` in 
 ``HAND_ASM`` marks the C equivalent of a function the original programmer wrote in assembly. It
 sits under ``#if HAND_ASM_MODEL`` (the model builds under ``NON_MATCHING`` or ``BOF3_PORT``), is
 required for every function in ``asm/*/hand/`` and is allowed nowhere else.
-``--diff REF`` runs the same whole-tree marker scan and lets a new draft land only when ``config/attempts.jsonl`` holds an object for its function
-(``<image>@0x<ADDR>``), so every unmatched function keeps its closest draft with its record.
-Every row of that file is one JSON object per line with exactly ``function``, ``tried``,
-``first_diff``, ``score``, in that order, which are the keys ``tools/worklist.py`` reads; a row
-with other keys or another order fails here. The file is append-only: ``tools/attempts.py add``.
+``--diff REF`` runs the same whole-tree marker scan and fails a new ``#ifdef NON_MATCHING`` draft:
+every function is matched, so none may land.
 Status markers never take a ``FAKE:`` note.
 The one exception is a ``static inline`` helper in a header, which is not a lifted function. PsyQ
 stubs such as ``__main`` carry ``MATCH`` like any other definition.
@@ -31,13 +28,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from bof3.adapters.attempts import PATH as ROW_PATH
-from bof3.adapters.attempts import files, read_lines, read_text
-from bof3.adapters.config import read_symbols
 from bof3.adapters.git import ls_files
-from bof3.attempts import function_of, validate
-from bof3.core.paths import ROOT
-from bof3.resolve.ids import asm_dir
 from check_names import added_lines
 
 MARKERS = ("MATCH", "NON_MATCHING", "HAND_ASM")
@@ -121,9 +112,9 @@ def _head_violation(
 def _comment_problem(comment: str, after: str) -> str | None:
     """Why a comment does not belong in the source, or None."""
     if re.match(r"[ \t]*\n[ \t]*INCLUDE_ASM\s*\(", after):
-        return "comment above INCLUDE_ASM; record attempts in config/attempts.jsonl"
+        return "comment above INCLUDE_ASM; drop it"
     if ATTEMPT_COMMENT.search(comment):
-        return "attempt note belongs in config/attempts.jsonl"
+        return "attempt note in a comment; a function is matched"
     return None
 
 
@@ -283,48 +274,6 @@ def tracked_hand_files() -> list[str]:
     return ls_files("asm/**/hand/*.s")
 
 
-def draft_ref(path: str, text: str, root: Path | None = None) -> str | None:
-    """The attempts key ``<image>@0x<ADDR>`` of the draft that `text` starts, or None."""
-    root = root or ROOT
-    found = re.search(r"NON_MATCHING\s[^;{}()]*?\b(\w+)\s*\(", text)
-    folder = asm_dir(root / path, root)
-    if not found or not folder:
-        return None
-    name, image = found.group(1), folder.removeprefix("build/").removeprefix("asm/")
-    if m := re.fullmatch(r"func_([0-9A-Fa-f]{8})", name):
-        return f"{image}@0x{m.group(1).upper()}"
-    symbols = read_symbols(root)
-    addr = symbols.get(image, {}).get(name, {}).get("addr")
-    return f"{image}@0x{addr:08X}" if addr is not None else None
-
-
-def attempted(root: Path | None = None) -> set[str]:
-    return {function_of(row) for row in read_lines((root or ROOT) / ROW_PATH)}
-
-
-def attempt_problems(root: Path | None = None) -> list[str]:
-    """Each attempts row outside the schema or the order, as `path:line: problem`."""
-    return [
-        problem
-        for path in files((root or ROOT) / ROW_PATH)
-        if path.exists()
-        for problem in validate(read_text(path), str(path))
-    ]
-
-
-def report_attempts(problems: list[str]) -> bool:
-    """Print each malformed attempts row and the count; True when there is one."""
-    for problem in problems:
-        print(problem, file=sys.stderr)
-    if problems:
-        print(
-            f"check-markers: {len(problems)} row(s) of config/attempts.jsonl "
-            "outside the schema",
-            file=sys.stderr,
-        )
-    return bool(problems)
-
-
 def marker_problems(paths: list[str], whole_tree: bool) -> list[Violation]:
     """Print and return every definition in `paths` without exactly one marker."""
     sources = {p: Path(p).read_text(encoding="utf-8", errors="ignore") for p in paths}
@@ -351,21 +300,11 @@ def main(argv: list[str]) -> int:
         if len(argv) != 2:
             print("usage: python3 tools/check_markers.py --diff REF", file=sys.stderr)
             return 2
-        if report_attempts(attempt_problems()):
-            return 1
-        bad, known = 0, attempted()
-        if marker_problems(tracked_sources(), whole_tree=True):
-            bad = 1
+        bad = 1 if marker_problems(tracked_sources(), whole_tree=True) else 0
         for path, line, text in added_lines(argv[1]):
             if re.match(r"\s*#\s*if(?:def)?\s+NON_MATCHING\b", text):
-                rest = "\n".join(Path(path).read_text().splitlines()[line:])
-                ref = draft_ref(path, rest)
-                if ref in known:
-                    continue
                 print(
-                    f"{path}:{line}: a draft needs its attempts object: add one with "
-                    f'"function": "{ref or "<image>@0x<ADDR>"}" to config/attempts.jsonl '
-                    "(the form reached and the first differing instruction)",
+                    f"{path}:{line}: a draft cannot land: every function is matched",
                     file=sys.stderr,
                 )
                 bad = 1
@@ -376,14 +315,13 @@ def main(argv: list[str]) -> int:
             )
             return 1
         print(
-            f"check-markers: every definition carries one marker; every draft landed "
-            f"against {argv[1]} has attempts"
+            f"check-markers: every definition carries one marker; no draft landed "
+            f"against {argv[1]}"
         )
         return 0
     paths = argv or tracked_sources()
     problems = marker_problems(paths, whole_tree=not argv)
-    malformed_rows = report_attempts(attempt_problems())
-    if problems or malformed_rows:
+    if problems:
         return 1
     print(f"check-markers: {len(paths)} files, every definition carries one marker")
     return 0
