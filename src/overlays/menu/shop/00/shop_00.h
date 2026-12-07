@@ -58,15 +58,6 @@
         }                                            \
     } while (0)
 
-ASSERT_OFFSET(MenuListPanel, pos, 0x04);
-ASSERT_OFFSET(MenuListPanel, type, 0x08);
-ASSERT_OFFSET(MenuListPanel, flags, 0x09);
-ASSERT_OFFSET(MenuListPanel, source, 0x0A);
-ASSERT_OFFSET(MenuListPanel, unk_0C, 0x0C);
-ASSERT_OFFSET(MenuListPanel, selected, 0x0D);
-ASSERT_OFFSET(MenuListPanel, unk_10, 0x10);
-ASSERT_OFFSET(MenuListPanel, names, 0x20);
-
 /* The scratchpad work row behind g_Self while Shop_CampRestRestoreArea fills it from the selection table (three words per row). */
 typedef struct ShopSelection {
     u8  pad_00[0x34];

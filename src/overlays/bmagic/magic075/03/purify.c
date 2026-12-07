@@ -97,10 +97,10 @@ MATCH static void BMagic_PurifyMotePlace(void) {
         SELF(PartyMember)->unk_26             = 0;
         SELF(PartyMember)->unk_27             = 0xA0;
         SELF(PartyMember)->unk_28             = 0;
-        SELF(PartyMember)->unk_5D             = 0;
-        SELF(PartyMember)->unk_5E             = 0;
-        SELF(PartyMember)->unk_5F             = 0;
-        SELF(PartyMember)->unk_5C             = 0;
+        SELF(PartyMember)->tint.bytes.rgb.r   = 0;
+        SELF(PartyMember)->tint.bytes.rgb.g   = 0;
+        SELF(PartyMember)->tint.bytes.rgb.b   = 0;
+        SELF(PartyMember)->tint.bytes.flags   = 0;
         SELF(PartyMember)->unk_2A             = 0;
         SELF(PartyMember)->unk_29             = 4;
         SELF(PartyMember)->unk_24             = 4;

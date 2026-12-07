@@ -95,14 +95,14 @@ MATCH static void BMagic_HolocaustBeamAim(void) {
         SELF(PartyMember)->pos.x.fixed -= TO_COORD(1);
         SELF(PartyMember)->pos.z.fixed += TO_COORD(0x360);
         Battle_ProjectRange();
-        D_1F800008[0]                = SELF(PartyMember)->screen_x.value;
-        D_1F800008[1]                = SELF(PartyMember)->screen_y.value;
-        SELF(PartyMember)->vars[0]   = (D_1F800008[2] - D_1F800008[0]) / 16;
-        SELF(PartyMember)->vars[1]   = (D_1F800008[3] - D_1F800008[1]) / 16;
-        SELF(PartyMember)->vars[2]   = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]) & ANGLE_MASK;
-        SELF(PartyMember)->unk_5D    = 0x10;
-        SELF(PartyMember)->arg.count = 0x96;
-        SELF(PartyMember)->timer     = 0;
+        D_1F800008[0]                       = SELF(PartyMember)->screen_x.value;
+        D_1F800008[1]                       = SELF(PartyMember)->screen_y.value;
+        SELF(PartyMember)->vars[0]          = (D_1F800008[2] - D_1F800008[0]) / 16;
+        SELF(PartyMember)->vars[1]          = (D_1F800008[3] - D_1F800008[1]) / 16;
+        SELF(PartyMember)->vars[2]          = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]) & ANGLE_MASK;
+        SELF(PartyMember)->tint.bytes.rgb.r = 0x10;
+        SELF(PartyMember)->arg.count        = 0x96;
+        SELF(PartyMember)->timer            = 0;
         SELF(PartyMember)->header.step += 1;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
@@ -138,9 +138,9 @@ MATCH static void BMagic_HolocaustBeamEnd(void) {
     PartyMember* work;
     s8           timer;
 
-    work         = SELF(PartyMember);
-    timer        = work->unk_5D - 1;
-    work->unk_5D = timer;
+    work                   = SELF(PartyMember);
+    timer                  = work->tint.bytes.rgb.r - 1;
+    work->tint.bytes.rgb.r = timer;
     if (timer == 0) {
         work              = g_BattleEffectBattler;
         work->param.timer = work->param.timer - 1;
@@ -164,7 +164,7 @@ MATCH static void BMagic_HolocaustBeamDraw(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
-    power                        = (s8)SELF(PartyMember)->unk_5D;
+    power                        = (s8)SELF(PartyMember)->tint.bytes.rgb.r;
     g_ScratchPad.cells.halves[1] = 8;
     grey                         = power * 15;
     g_ScratchPad.cells.halves[3] = (SELF(PartyMember)->vars[2] + ANGLE_180) & ANGLE_MASK;
@@ -322,18 +322,18 @@ MATCH static void BMagic_HolocaustSparkPlace(void) {
     value3                       = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = value3;
     if (!(value3 & BYTE_MASK)) {
-        SELF(PartyMember)->vars[2]     = 0x40000;
-        SELF(PartyMember)->vars[5]     = 0x20000;
-        value2                         = RANDOM_MASK(0xF) + 0x1C;
-        value                          = (SELF(PartyMember)->param.timer & 0x1F) << 7;
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(value) * value2);
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos(value) * value2);
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-        SELF(PartyMember)->unk_5D      = RANDOM_MASK(7) + 5;
-        SELF(PartyMember)->unk_5E      = RANDOM_MASK(7) + 5;
-        SELF(PartyMember)->unk_5F      = RANDOM_MASK(7) + 5;
-        SELF(PartyMember)->arg.count   = 0x10;
-        SELF(PartyMember)->timer       = 16;
+        SELF(PartyMember)->vars[2]          = 0x40000;
+        SELF(PartyMember)->vars[5]          = 0x20000;
+        value2                              = RANDOM_MASK(0xF) + 0x1C;
+        value                               = (SELF(PartyMember)->param.timer & 0x1F) << 7;
+        SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + (rsin(value) * value2);
+        SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + (rcos(value) * value2);
+        SELF(PartyMember)->pos.z.fixed      = g_BattleEffectBattler->pos.z.fixed;
+        SELF(PartyMember)->tint.bytes.rgb.r = RANDOM_MASK(7) + 5;
+        SELF(PartyMember)->tint.bytes.rgb.g = RANDOM_MASK(7) + 5;
+        SELF(PartyMember)->tint.bytes.rgb.b = RANDOM_MASK(7) + 5;
+        SELF(PartyMember)->arg.count        = 0x10;
+        SELF(PartyMember)->timer            = 16;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -377,9 +377,9 @@ MATCH static void BMagic_HolocaustSparkDraw(void) {
 
     g_ScratchPadVectors[0].vx = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(0), 32);
     g_ScratchPadVectors[0].vy = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(0), 32);
-    r                         = (s8)SELF(PartyMember)->unk_5D * SELF(PartyMember)->timer;
-    g                         = (s8)SELF(PartyMember)->unk_5E * SELF(PartyMember)->timer;
-    b                         = (s8)SELF(PartyMember)->unk_5F * SELF(PartyMember)->timer;
+    r                         = (s8)SELF(PartyMember)->tint.bytes.rgb.r * SELF(PartyMember)->timer;
+    g                         = (s8)SELF(PartyMember)->tint.bytes.rgb.g * SELF(PartyMember)->timer;
+    b                         = (s8)SELF(PartyMember)->tint.bytes.rgb.b * SELF(PartyMember)->timer;
     i                         = 1;
     edge                      = &g_ScratchPadVectors[0];
     radius                    = 32;

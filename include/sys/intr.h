@@ -24,6 +24,12 @@ typedef struct IntrDispatch {
     s32 (*unk_14)();
 } IntrDispatch;
 
+ASSERT_OFFSET(IntrDispatch, unk_00, 0x00);
+ASSERT_OFFSET(IntrDispatch, unk_04, 0x04);
+ASSERT_OFFSET(IntrDispatch, unk_08, 0x08);
+ASSERT_OFFSET(IntrDispatch, unk_0C, 0x0C);
+ASSERT_OFFSET(IntrDispatch, unk_10, 0x10);
+ASSERT_OFFSET(IntrDispatch, unk_14, 0x14);
 ASSERT_SIZE(IntrDispatch, 0x18);
 
 #endif

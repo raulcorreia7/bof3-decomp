@@ -143,30 +143,6 @@ typedef union ActorRange {
 
 ASSERT_SIZE(ActorRange, 0x04);
 
-/* The word at +0x5C: a flags byte then three tint bytes. The scene code reads
- * it whole to compare a packed tint, as unsigned bytes, and as the signed steps
- * the fade adds toward 0xC0 (emi/world00/area032/13 marker_work.c). */
-typedef union ActorTint {
-    s32 raw;
-
-    struct {
-        u8    flags;
-        RGBU8 rgb; /* 0x5D */
-    } bytes;
-
-    struct {
-        s8    flags;
-        RGBS8 delta; /* 0x5D */
-    } steps;
-
-    struct {
-        u16 unk_5C;
-        u16 unk_5E;
-    } halves;
-} ActorTint;
-
-ASSERT_SIZE(ActorTint, 0x04);
-
 /* The word at +0x70: the scene flag-table byte alone, or the whole word. The word
  * packs voice numbers above the byte (SND_SEQueueSelection ORs them in,
  * Area_SceneSelectRecord masks and loads it); area code clears it or passes it

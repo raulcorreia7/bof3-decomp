@@ -504,10 +504,10 @@ MATCH static void Scene_TintPartyExceptRyu(void) {
     shade = -((s8)actor->tint.bytes.rgb.r / 2); /* kept: retail sign-extends the u8 load (lbu, sll, sra); steps emits lb. */
     for (i = 0; i < g_PartySize; i++) {
         if (g_Game.members[i].chr.character_id != CHAR_ID_RYU_ADULT) {
-            member                   = &g_Game.members[i];
-            member->unk_5F           = shade;
-            member->unk_5E           = shade;
-            g_Game.members[i].unk_5D = shade;
+            member                             = &g_Game.members[i];
+            member->tint.bytes.rgb.b           = shade;
+            member->tint.bytes.rgb.g           = shade;
+            g_Game.members[i].tint.bytes.rgb.r = shade;
         }
     }
     SELF_SET(actor);

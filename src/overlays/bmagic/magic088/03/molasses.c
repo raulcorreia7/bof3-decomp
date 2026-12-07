@@ -60,7 +60,7 @@ MATCH static void BMagic_MolassesTintOn(void) {
     frames_left                  = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = frames_left;
     if (!(frames_left & BYTE_MASK)) {
-        battler->unk_5C = 1;
+        battler->tint.bytes.flags = 1;
         GFX_PaletteFreeFadeTarget(battler);
         SELF(PartyMember)->timer     = GFX_PaletteAllocFade(battler, 0, 0, 0, 1);
         SELF(PartyMember)->arg.count = 8;
@@ -94,7 +94,7 @@ MATCH static void BMagic_MolassesLighten(void) {
     if (g_PaletteFades[SELF(PartyMember)->timer].offset.r != 0) {
         return;
     }
-    actor->unk_5C = 0;
+    actor->tint.bytes.flags = 0;
     func_80196718(actor);
     Battle_FadePoisonedBattler(g_Battle.target_selector);
     SELF(PartyMember)->header.mode += 1;

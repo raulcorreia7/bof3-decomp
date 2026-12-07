@@ -314,13 +314,13 @@ MATCH static void BMagic_KaiserBreathDragonStart(void) {
     actor->scale.x            = 0x10000;
     actor->scale.y            = 0x10000;
     SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    SELF(PartyMember)->unk_5C       = 0;
-    SELF(PartyMember)->unk_5D       = 0;
-    SELF(PartyMember)->unk_5E       = 0;
-    SELF(PartyMember)->unk_5F       = 0;
-    SELF(PartyMember)->unk_29       = 2;
-    SELF(PartyMember)->unk_2C.value = 0;
-    SELF(PartyMember)->unk_2B       = 0;
+    SELF(PartyMember)->tint.bytes.flags = 0;
+    SELF(PartyMember)->tint.bytes.rgb.r = 0;
+    SELF(PartyMember)->tint.bytes.rgb.g = 0;
+    SELF(PartyMember)->tint.bytes.rgb.b = 0;
+    SELF(PartyMember)->unk_29           = 2;
+    SELF(PartyMember)->unk_2C.value     = 0;
+    SELF(PartyMember)->unk_2B           = 0;
     Script_Select(0);
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x01));
     SELF(PartyMember)->arg.count = 0x10;
@@ -553,7 +553,7 @@ MATCH static void BMagic_KaiserBreathRingsStart(void) {
     work->pos.x.fixed              = x;
     work->pos.y.fixed              = g_AreaScrollTargetCoordY.fixed;
     z                              = active->pos.z.fixed;
-    work->unk_5D                   = 16;
+    work->tint.bytes.rgb.r         = 16;
     work->pos.z.fixed              = z;
     SELF(PartyMember)->arg.count   = 32;
     SELF(PartyMember)->timer       = 8;
@@ -573,9 +573,9 @@ MATCH static void BMagic_KaiserBreathRingsEnd(void) {
 
     work = SELF(PartyMember);
     work->arg.count += 2;
-    work         = SELF(PartyMember);
-    count        = work->unk_5D - 4;
-    work->unk_5D = count;
+    work                   = SELF(PartyMember);
+    count                  = work->tint.bytes.rgb.r - 4;
+    work->tint.bytes.rgb.r = count;
     if (count == 0) {
         active = g_BattleEffectBattler;
         active->param.timer--;
@@ -600,9 +600,9 @@ MATCH static void BMagic_KaiserBreathDrawRings(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_EFFECT, tpage);
 
-    g_ScratchPad.cells.halves[4] = (s8)SELF(PartyMember)->unk_5D * 8;
-    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->unk_5D * 8;
-    g_ScratchPad.cells.halves[6] = (s8)SELF(PartyMember)->unk_5D * 8;
+    g_ScratchPad.cells.halves[4] = (s8)SELF(PartyMember)->tint.bytes.rgb.r * 8;
+    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.bytes.rgb.r * 8;
+    g_ScratchPad.cells.halves[6] = (s8)SELF(PartyMember)->tint.bytes.rgb.r * 8;
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->timer * 16;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count * 16;
     g_ScratchPadVectors[1].vz    = -FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);

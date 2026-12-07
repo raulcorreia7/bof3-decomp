@@ -154,6 +154,7 @@ typedef struct ShatterWork {
 
 ASSERT_OFFSET(ShatterWork, dust, 0x540);
 ASSERT_OFFSET(ShatterWork, puffs, 0x544);
+ASSERT_SIZE(ShatterWork, 0x644);
 
 #define SHATTER_WORK AREA_WORK_AS(ShatterWork)
 

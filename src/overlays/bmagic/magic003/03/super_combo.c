@@ -336,10 +336,10 @@ MATCH static void BMagic_SuperComboAfterimageStart(void) {
         SELF(PartyMember)->scale.y = z;
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->header.flags |= 0x20;
-        SELF(PartyMember)->unk_5C = 3;
-        SELF(PartyMember)->unk_5D = -(SELF(PartyMember)->param.timer << 4);
-        SELF(PartyMember)->unk_5F = -(SELF(PartyMember)->param.timer << 4);
-        SELF(PartyMember)->unk_5E = -(SELF(PartyMember)->param.timer << 4);
+        SELF(PartyMember)->tint.bytes.flags = 3;
+        SELF(PartyMember)->tint.bytes.rgb.r = -(SELF(PartyMember)->param.timer << 4);
+        SELF(PartyMember)->tint.bytes.rgb.b = -(SELF(PartyMember)->param.timer << 4);
+        SELF(PartyMember)->tint.bytes.rgb.g = -(SELF(PartyMember)->param.timer << 4);
         GFX_PaletteAllocFade(g_Self, g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.timer].r, g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.timer].g,
                              g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.timer].b, 1);
         SELF(PartyMember)->header.step += 1;

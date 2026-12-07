@@ -3,10 +3,10 @@
 MATCH void Effect_PrimeTintOnScriptReady(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(PartyMember)->unk_5C = 1;
-        SELF(PartyMember)->unk_5D = 0;
-        SELF(PartyMember)->unk_5E = 0;
-        SELF(PartyMember)->unk_5F = 0;
+        SELF(PartyMember)->tint.bytes.flags = 1;
+        SELF(PartyMember)->tint.bytes.rgb.r = 0;
+        SELF(PartyMember)->tint.bytes.rgb.g = 0;
+        SELF(PartyMember)->tint.bytes.rgb.b = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }

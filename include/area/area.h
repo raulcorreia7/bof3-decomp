@@ -410,6 +410,10 @@ typedef struct AreaWorkPointers {
     u32 code_base;     /* 0x0C -> 0x800F5000 */
 } AreaWorkPointers;
 
+ASSERT_OFFSET(AreaWorkPointers, scripts, 0x00);
+ASSERT_OFFSET(AreaWorkPointers, scene_records, 0x04);
+ASSERT_OFFSET(AreaWorkPointers, work, 0x08);
+ASSERT_OFFSET(AreaWorkPointers, code_base, 0x0C);
 ASSERT_SIZE(AreaWorkPointers, AREA_WORK_POINTERS_SIZE);
 
 #define AREA_SPAWN_SLOT_COUNT 8

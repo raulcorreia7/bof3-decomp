@@ -77,6 +77,7 @@ typedef struct BattleAction {
     u16 unk_02;
     u8  pad_04[4];
     u8  unk_08; /* +0x08 step byte: Battle_DrainHP sets 1, Battle_DrainAP sets 2 */
+    u8  pad_09;
 } BattleAction;
 
 ASSERT_OFFSET(BattleAction, type, 0x01);
@@ -213,10 +214,7 @@ typedef struct BattleEffect {
     u8                  pad_50[8];
     u16                 unk_58;
     u8                  pad_5A[2];
-    u8                  unk_5C; /* +0x5C Battle_StartBattlerGhosts clears it with the byte row below */
-    u8                  unk_5D;
-    u8                  unk_5E;
-    u8                  unk_5F;
+    ActorTint           tint;         /* +0x5C Battle_StartBattlerGhosts clears it */
     BattleTargetIndex   target_index; /* +0x60 the target index: a word, a low halfword */
     u8                  pad_64[0x10];
     BattleEffectTarget  target; /* +0x74 the battler the effect acts on */
@@ -268,7 +266,7 @@ ASSERT_OFFSET(BattleEffect, palette, 0x27);
 ASSERT_OFFSET(BattleEffect, action_step, 0x29);
 ASSERT_OFFSET(BattleEffect, cell_index, 0x4B);
 ASSERT_OFFSET(BattleEffect, linked, 0x4C);
-ASSERT_OFFSET(BattleEffect, unk_5C, 0x5C);
+ASSERT_OFFSET(BattleEffect, tint, 0x5C);
 ASSERT_OFFSET(BattleEffect, target_index, 0x60);
 ASSERT_OFFSET(BattleEffect, target, 0x74);
 
@@ -380,10 +378,7 @@ typedef struct EnemyBattler {
     u8                  pad_4C[0xC];
     u16                 unk_58; /* +0x58 the halfword the boss end-of-battle setup copies to the spad record */
     u16                 unk_5A; /* +0x5A the halfword the boss end-of-battle setup copies to the spad record */
-    u8                  unk_5C; /* +0x5C cleared when the slot is armed */
-    u8                  unk_5D; /* +0x5D cleared when the slot is armed */
-    u8                  unk_5E; /* +0x5E cleared when the slot is armed */
-    u8                  unk_5F; /* +0x5F cleared when the slot is armed */
+    ActorTint           tint;   /* +0x5C cleared when the slot is armed */
     u8                  pad_60[0x14];
     u8                  name[8]; /* +0x74 the 8-character enemy name, drawn as text by Battle_DrawEnemyNamePanel */
     EnemyIdCode         enemy_id;
@@ -437,8 +432,7 @@ ASSERT_OFFSET(EnemyBattler, unk_48, 0x48);
 ASSERT_OFFSET(EnemyBattler, unk_4B, 0x4B);
 ASSERT_OFFSET(EnemyBattler, unk_58, 0x58);
 ASSERT_OFFSET(EnemyBattler, unk_5A, 0x5A);
-ASSERT_OFFSET(EnemyBattler, unk_5C, 0x5C);
-ASSERT_OFFSET(EnemyBattler, unk_5F, 0x5F);
+ASSERT_OFFSET(EnemyBattler, tint, 0x5C);
 ASSERT_OFFSET(EnemyBattler, enemy_id, 0x7C);
 ASSERT_OFFSET(EnemyBattler, choice_ai, 0x7E);
 ASSERT_OFFSET(EnemyBattler, status, 0x82);
@@ -568,10 +562,7 @@ typedef struct PartyMember {
     s32                 unk_54;
     u16                 unk_58;
     u16                 unk_5A;
-    u8                  unk_5C;
-    u8                  unk_5D;
-    u8                  unk_5E;
-    u8                  unk_5F;
+    ActorTint           tint;   /* +0x5C */
     s32                 unk_60; /* +0x60 the cell Area_AddGridActor stores the rotation in; bmagic effects read its low halfword */
     s32                 unk_64; /* +0x64 the offset magic109 sweeps between -0x7F and 0x80 in steps of 8 */
     u8                  pad_68[8];
@@ -618,6 +609,7 @@ ASSERT_OFFSET(PartyMember, unk_29, 0x29);
 ASSERT_OFFSET(PartyMember, unk_2C, 0x2C);
 ASSERT_OFFSET(PartyMember, depth, 0x32);
 ASSERT_OFFSET(PartyMember, pos, 0x34);
+ASSERT_OFFSET(PartyMember, tint, 0x5C);
 ASSERT_OFFSET(PartyMember, unk_60, 0x60);
 ASSERT_OFFSET(PartyMember, speed, 0x70);
 ASSERT_OFFSET(PartyMember, chr, 0x74);

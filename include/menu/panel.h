@@ -161,50 +161,70 @@ typedef struct MenuListPanel {
     u8*            names; /* 0x20 the name table: a row count, then 2-byte rows */
 } MenuListPanel;
 
+ASSERT_OFFSET(MenuListPanel, pos, 0x04);
+ASSERT_OFFSET(MenuListPanel, type, 0x08);
+ASSERT_OFFSET(MenuListPanel, flags, 0x09);
+ASSERT_OFFSET(MenuListPanel, source, 0x0A);
+ASSERT_OFFSET(MenuListPanel, unk_0C, 0x0C);
+ASSERT_OFFSET(MenuListPanel, selected, 0x0D);
+ASSERT_OFFSET(MenuListPanel, unk_10, 0x10);
+ASSERT_OFFSET(MenuListPanel, names, 0x20);
 ASSERT_SIZE(MenuListPanel, 0x24);
 
 /* Views of MenuPanelTask cells 0x10..0x1F. */
 typedef struct MenuPanelGrow {
-    u16 w;            /* 0x10 current width, 12.4 fixed point */
-    u16 h;            /* 0x12 current height, 12.4 fixed point */
-    u16 width_delta;  /* 0x14 width added per frame */
-    u16 height_delta; /* 0x16 height added per frame */
-    u16 target_x;     /* 0x18 the x the panel settles at */
-    u16 target_y;     /* 0x1A the y the panel settles at */
+    u16 w;            /* 0x00 current width, 12.4 fixed point */
+    u16 h;            /* 0x02 current height, 12.4 fixed point */
+    u16 width_delta;  /* 0x04 width added per frame */
+    u16 height_delta; /* 0x06 height added per frame */
+    u16 target_x;     /* 0x08 the x the panel settles at */
+    u16 target_y;     /* 0x0A the y the panel settles at */
 } MenuPanelGrow;
 
+ASSERT_OFFSET(MenuPanelGrow, w, 0x00);
+ASSERT_OFFSET(MenuPanelGrow, h, 0x02);
+ASSERT_OFFSET(MenuPanelGrow, width_delta, 0x04);
+ASSERT_OFFSET(MenuPanelGrow, height_delta, 0x06);
+ASSERT_OFFSET(MenuPanelGrow, target_x, 0x08);
+ASSERT_OFFSET(MenuPanelGrow, target_y, 0x0A);
 ASSERT_SIZE(MenuPanelGrow, 0xc);
 
 typedef struct MenuPanelMessage {
-    s16 id; /* 0x10 the message the bar draws, 0 for none; the bars read it signed */
-    u16 w;  /* 0x12 the bar's width */
+    s16 id; /* 0x00 the message the bar draws, 0 for none; the bars read it signed */
+    u16 w;  /* 0x02 the bar's width */
 } MenuPanelMessage;
 
 ASSERT_SIZE(MenuPanelMessage, 0x4);
 
 typedef struct MenuPanelList {
-    u16 tabs;   /* 0x10 the tab marks; the high nibble counts the frame down */
-    u16 scroll; /* 0x12 the scroll position, row in the high nibbles */
+    u16 tabs;   /* 0x00 the tab marks; the high nibble counts the frame down */
+    u16 scroll; /* 0x02 the scroll position, row in the high nibbles */
 } MenuPanelList;
 
 ASSERT_SIZE(MenuPanelList, 0x4);
 
 typedef struct MenuPanelIcons {
-    u16 grow; /* 0x10 pixels the selected icon is grown by, up to 3 */
+    u16 grow; /* 0x00 pixels the selected icon is grown by, up to 3 */
 } MenuPanelIcons;
 
 ASSERT_SIZE(MenuPanelIcons, 0x2);
 
 typedef struct MenuPanelBattle {
-    u16 cursor;   /* 0x10 */
-    s16 row_base; /* 0x12 the list's first row */
-    u16 hp;       /* 0x14 */
-    u16 ap;       /* 0x16 */
-    u16 pad_18[2];
-    u16 max_hp; /* 0x1C */
-    u16 max_ap; /* 0x1E */
+    u16 cursor;    /* 0x00 */
+    s16 row_base;  /* 0x02 the list's first row */
+    u16 hp;        /* 0x04 */
+    u16 ap;        /* 0x06 */
+    u16 pad_08[2]; /* 0x08 */
+    u16 max_hp;    /* 0x0C */
+    u16 max_ap;    /* 0x0E */
 } MenuPanelBattle;
 
+ASSERT_OFFSET(MenuPanelBattle, cursor, 0x00);
+ASSERT_OFFSET(MenuPanelBattle, row_base, 0x02);
+ASSERT_OFFSET(MenuPanelBattle, hp, 0x04);
+ASSERT_OFFSET(MenuPanelBattle, ap, 0x06);
+ASSERT_OFFSET(MenuPanelBattle, max_hp, 0x0C);
+ASSERT_OFFSET(MenuPanelBattle, max_ap, 0x0E);
 ASSERT_SIZE(MenuPanelBattle, 0x10);
 
 /* Cells read by address where the bytes change from use to use. */
@@ -219,6 +239,14 @@ typedef struct MenuPanelRaw {
     u16 unk_1E;
 } MenuPanelRaw;
 
+ASSERT_OFFSET(MenuPanelRaw, unk_10, 0x00);
+ASSERT_OFFSET(MenuPanelRaw, unk_12, 0x02);
+ASSERT_OFFSET(MenuPanelRaw, unk_14, 0x04);
+ASSERT_OFFSET(MenuPanelRaw, unk_16, 0x06);
+ASSERT_OFFSET(MenuPanelRaw, unk_18, 0x08);
+ASSERT_OFFSET(MenuPanelRaw, unk_1A, 0x0A);
+ASSERT_OFFSET(MenuPanelRaw, unk_1C, 0x0C);
+ASSERT_OFFSET(MenuPanelRaw, unk_1E, 0x0E);
 ASSERT_SIZE(MenuPanelRaw, 0x10);
 
 /* Where a message panel opens: x and y in screen units, 16 per panel position step. Bank 0 is for the wide panels
@@ -244,6 +272,11 @@ typedef struct MenuPanelItems {
     u8 cursor; /* the cursor's row */
 } MenuPanelItems;
 
+ASSERT_OFFSET(MenuPanelItems, type, 0x00);
+ASSERT_OFFSET(MenuPanelItems, dimmed, 0x01);
+ASSERT_OFFSET(MenuPanelItems, group, 0x02);
+ASSERT_OFFSET(MenuPanelItems, first, 0x03);
+ASSERT_OFFSET(MenuPanelItems, cursor, 0x04);
 ASSERT_SIZE(MenuPanelItems, 0x5);
 
 /* The ability list: Party_GetAbilities(member, ability_type, ...)[cursor]. */
@@ -255,6 +288,11 @@ typedef struct MenuPanelAbilities {
     u8 cursor;       /* the cursor's row */
 } MenuPanelAbilities;
 
+ASSERT_OFFSET(MenuPanelAbilities, type, 0x00);
+ASSERT_OFFSET(MenuPanelAbilities, tabs, 0x01);
+ASSERT_OFFSET(MenuPanelAbilities, member, 0x02);
+ASSERT_OFFSET(MenuPanelAbilities, ability_type, 0x03);
+ASSERT_OFFSET(MenuPanelAbilities, cursor, 0x04);
 ASSERT_SIZE(MenuPanelAbilities, 0x5);
 
 /* The equipment choice window: Menu_DrawEquipChoiceWindow. */
@@ -266,6 +304,11 @@ typedef struct MenuPanelEquip {
     u8 member;   /* the party order index */
 } MenuPanelEquip;
 
+ASSERT_OFFSET(MenuPanelEquip, category, 0x00);
+ASSERT_OFFSET(MenuPanelEquip, slot, 0x01);
+ASSERT_OFFSET(MenuPanelEquip, first, 0x02);
+ASSERT_OFFSET(MenuPanelEquip, cursor, 0x03);
+ASSERT_OFFSET(MenuPanelEquip, member, 0x04);
 ASSERT_SIZE(MenuPanelEquip, 0x5);
 
 /* A scrolling row list. */
@@ -277,6 +320,11 @@ typedef struct MenuPanelRowList {
     u8 mark;   /* the row drawn raised beside the cursor */
 } MenuPanelRowList;
 
+ASSERT_OFFSET(MenuPanelRowList, scroll, 0x00);
+ASSERT_OFFSET(MenuPanelRowList, shaded, 0x01);
+ASSERT_OFFSET(MenuPanelRowList, first, 0x02);
+ASSERT_OFFSET(MenuPanelRowList, cursor, 0x03);
+ASSERT_OFFSET(MenuPanelRowList, mark, 0x04);
 ASSERT_SIZE(MenuPanelRowList, 0x5);
 
 /* The battle panels: the frame size, the battler and the bars. The AP panel keeps the frame size only. */
@@ -288,6 +336,11 @@ typedef struct MenuPanelGauge {
     u8 ap_bar; /* the AP bar length in pixels, at most 0x37 */
 } MenuPanelGauge;
 
+ASSERT_OFFSET(MenuPanelGauge, w, 0x00);
+ASSERT_OFFSET(MenuPanelGauge, h, 0x01);
+ASSERT_OFFSET(MenuPanelGauge, slot, 0x02);
+ASSERT_OFFSET(MenuPanelGauge, hp_bar, 0x03);
+ASSERT_OFFSET(MenuPanelGauge, ap_bar, 0x04);
 ASSERT_SIZE(MenuPanelGauge, 0x5);
 
 /* The cursor and the pick of a choice: the battle use or equip choice, the equipment slot list and the equipment compare window. */
@@ -298,6 +351,9 @@ typedef struct MenuPanelSelection {
     u8 member;   /* the party order index */
 } MenuPanelSelection;
 
+ASSERT_OFFSET(MenuPanelSelection, cursor, 0x02);
+ASSERT_OFFSET(MenuPanelSelection, selected, 0x03);
+ASSERT_OFFSET(MenuPanelSelection, member, 0x04);
 ASSERT_SIZE(MenuPanelSelection, 0x5);
 
 /* The skill list of a party member: the shop's skill ink windows. */
@@ -308,6 +364,9 @@ typedef struct MenuPanelSkills {
     u8 mark;   /* the skill row picked, 0xFF until then */
 } MenuPanelSkills;
 
+ASSERT_OFFSET(MenuPanelSkills, member, 0x02);
+ASSERT_OFFSET(MenuPanelSkills, cursor, 0x03);
+ASSERT_OFFSET(MenuPanelSkills, mark, 0x04);
 ASSERT_SIZE(MenuPanelSkills, 0x5);
 
 /* The battle result windows: Battle_DrawResultWindow's height. */
@@ -318,6 +377,9 @@ typedef struct MenuPanelResult {
     u8 level;  /* the level gained */
 } MenuPanelResult;
 
+ASSERT_OFFSET(MenuPanelResult, height, 0x01);
+ASSERT_OFFSET(MenuPanelResult, column, 0x02);
+ASSERT_OFFSET(MenuPanelResult, level, 0x03);
 ASSERT_SIZE(MenuPanelResult, 0x4);
 
 /* The per-member panels: g_PartyFieldOrder[row * 3 + order] is the member (the status panels keep row 0). */
@@ -328,6 +390,9 @@ typedef struct MenuPanelMember {
     u8 shaded; /* Menu_DrawCharacterWindow's shaded argument */
 } MenuPanelMember;
 
+ASSERT_OFFSET(MenuPanelMember, order, 0x02);
+ASSERT_OFFSET(MenuPanelMember, row, 0x03);
+ASSERT_OFFSET(MenuPanelMember, shaded, 0x04);
 ASSERT_SIZE(MenuPanelMember, 0x5);
 
 /* The command row: Menu_DrawCommandRow(x, y, row, selected, ...). */
@@ -347,6 +412,9 @@ typedef struct MenuPanelPick {
     u8 disabled; /* the camp icon row: non-zero draws its last icon dim and keeps it from being picked */
 } MenuPanelPick;
 
+ASSERT_OFFSET(MenuPanelPick, cursor, 0x02);
+ASSERT_OFFSET(MenuPanelPick, prev, 0x03);
+ASSERT_OFFSET(MenuPanelPick, disabled, 0x04);
 ASSERT_SIZE(MenuPanelPick, 0x5);
 
 /* The shop's sale panel: the item on offer and how many are sold. */
@@ -357,6 +425,9 @@ typedef struct MenuPanelSale {
     u8 count;    /* how many; the total price is the price times this */
 } MenuPanelSale;
 
+ASSERT_OFFSET(MenuPanelSale, category, 0x02);
+ASSERT_OFFSET(MenuPanelSale, item_id, 0x03);
+ASSERT_OFFSET(MenuPanelSale, count, 0x04);
 ASSERT_SIZE(MenuPanelSale, 0x5);
 
 /* The frame drawn around the cursor of the start menu. */
@@ -376,6 +447,9 @@ typedef struct MenuPanelEquipStat {
     u8 item_id;   /* the item whose change the window shows */
 } MenuPanelEquipStat;
 
+ASSERT_OFFSET(MenuPanelEquipStat, order, 0x02);
+ASSERT_OFFSET(MenuPanelEquipStat, item_type, 0x03);
+ASSERT_OFFSET(MenuPanelEquipStat, item_id, 0x04);
 ASSERT_SIZE(MenuPanelEquipStat, 0x5);
 
 /* The shop's stock list: Shop_DrawItems reads the task as a MenuListPanel. */
@@ -387,6 +461,11 @@ typedef struct MenuPanelStock {
     u8 cursor;        /* the stock row the cursor is on, g_ShopStockIndex */
 } MenuPanelStock;
 
+ASSERT_OFFSET(MenuPanelStock, type, 0x00);
+ASSERT_OFFSET(MenuPanelStock, flags, 0x01);
+ASSERT_OFFSET(MenuPanelStock, dimmed, 0x02);
+ASSERT_OFFSET(MenuPanelStock, price_percent, 0x03);
+ASSERT_OFFSET(MenuPanelStock, cursor, 0x04);
 ASSERT_SIZE(MenuPanelStock, 0x5);
 
 /* The shop's price panel: Shop_PanelMode8 draws the item at `index` of the item table, its price at `percent`, times `count`. */
@@ -397,6 +476,9 @@ typedef struct MenuPanelBuy {
     u8 count;   /* how many; the total is the price times this */
 } MenuPanelBuy;
 
+ASSERT_OFFSET(MenuPanelBuy, percent, 0x02);
+ASSERT_OFFSET(MenuPanelBuy, index, 0x03);
+ASSERT_OFFSET(MenuPanelBuy, count, 0x04);
 ASSERT_SIZE(MenuPanelBuy, 0x5);
 
 /* The formation preview: Menu_DrawFormationPreview(x, y, index, blink, angle). */
@@ -407,6 +489,8 @@ typedef struct MenuPanelFormation {
     u8 blink; /* non-zero blinks the cursor frame over it */
 } MenuPanelFormation;
 
+ASSERT_OFFSET(MenuPanelFormation, index, 0x02);
+ASSERT_OFFSET(MenuPanelFormation, blink, 0x04);
 ASSERT_SIZE(MenuPanelFormation, 0x5);
 
 /* The sort choice window: one row of D_801ED560 lists the sorts. */
@@ -417,6 +501,9 @@ typedef struct MenuPanelSort {
     u8 cursor; /* the highlighted sort */
 } MenuPanelSort;
 
+ASSERT_OFFSET(MenuPanelSort, list, 0x02);
+ASSERT_OFFSET(MenuPanelSort, mark, 0x03);
+ASSERT_OFFSET(MenuPanelSort, cursor, 0x04);
 ASSERT_SIZE(MenuPanelSort, 0x5);
 
 /* The cells 0x08..0x0C mean different things to each panel type; each user reads the view of its type. */
