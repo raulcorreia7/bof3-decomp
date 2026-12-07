@@ -10,6 +10,7 @@ static void Area_ContestRingDraw(AreaRing* ring);
 static void Area_ContestSparksStep(void);
 static void Area_ContestSparkEmit(void);
 static void Area_ContestRingDrawCone(AreaRing* ring);
+static void* Area_FindFreeSpark(void);
 
 /* area080's code in link order: one translation unit for the whole .text run. */
 

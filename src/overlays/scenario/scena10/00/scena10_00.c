@@ -9,6 +9,8 @@ static u8   Scene_FirstPartCount(void);
 static s32  Scene_HasEnoughParts(void);
 static u16  Scene_Mode5MemberMessage(void);
 static u8   func_801FE2B0(void);
+static u16 Scene_Mode2MemberMessage(void);
+static u16 Scene_Mode3MemberMessage(void);
 
 MATCH void Scene_PartsWindowsStart(void) {
     Actor* work;

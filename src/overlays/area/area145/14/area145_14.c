@@ -11,6 +11,8 @@ static void Area_DrawMatrixLightPillar(s32* pos);
 static u8   Area_ColonySpawnTrail(s32 x1, s32 y1, s32 x2, s32 y2);
 static u8   func_801F4DA4(u32 frame);
 static u8   func_801F4EDC(s32 t, u32 stage);
+static u8 func_801F4CF0(u16 frame);
+static u8 func_801F504C(s32 t, u32 stage);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C90 */
