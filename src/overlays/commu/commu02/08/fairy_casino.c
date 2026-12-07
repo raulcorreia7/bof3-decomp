@@ -3,6 +3,8 @@
 #include "overlays/commu/shared/Commu_CursorTriangle.inc.c"
 #include "common/util.h"
 
+s32 Fairy_CountFairies(void);
+
 static void FairyCasino_HighLowDecline(void);
 static void FairyCasino_ShuffleCards(void);
 static void FairyCasino_DrawCard(s32 x, s32 y, s32 icon);

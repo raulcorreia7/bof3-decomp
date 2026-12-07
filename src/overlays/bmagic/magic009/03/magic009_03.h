@@ -5,6 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
+u8 func_800B0058(void);
+
 /* The timer reloads from the second table. */
 #define EFFECT_TIMER_RELOAD func_800B0058
 

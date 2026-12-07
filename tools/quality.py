@@ -39,7 +39,7 @@ between them nets to zero. ``addr`` and ``names`` compare functions, not totals,
 files: ``names`` fails when a function present before and after (same name) holds more
 placeholder tokens; ``addr`` fails when a body that was named before is now named ``func_<ADDR>``; an address-named
 function that was already in a touched file under that name only moved.
-A new ``MATCH`` body is exempt from both, since its first name and globals are the lane's start.
+A new ``MATCH`` body is exempt from both, since its first name and globals are the change's start.
 ``notes`` and ``twins`` are trended, not gated (``--gate`` changes the set). A file the change did
 not touch never counts, so old debt never blocks. ``BASE`` is compared at its merge-base with
 ``--to``, so work that landed on ``BASE`` since the branch point never counts as a regression.
