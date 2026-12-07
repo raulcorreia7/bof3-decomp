@@ -117,7 +117,7 @@ MATCH static void Area_AnswerStartPuzzle(void) {
     u16* request;
     s8*  mode;
 
-    request  = &g_UIMessageRequest;
+    request  = &g_UIMessageState.request;
     *request = MESSAGE_NONE;
     if (MENU_SELECTION_IDLE()) {
         if (g_Game.members[0].chr.character_id != CHAR_ID_GARR) {

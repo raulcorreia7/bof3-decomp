@@ -181,7 +181,7 @@ MATCH static void Area_RelayChangeArea(void) {
 
 /* func_801F3730 */
 MATCH static void Area_RelayChoiceDestination(void) {
-    g_UIMessageRequest = g_UIMessageChoice + 3;
+    g_UIMessageState.request = g_UIMessageChoice + 3;
     SYS_SetFlag(g_SceneEventFlags, 0x33);
     switch (g_UIMessageChoice) {
         case 0:
@@ -202,11 +202,11 @@ MATCH static void Area_RelayChoiceDestination(void) {
             SYS_SetFlag(g_SceneEventFlags, 0x35);
             break;
         case 4:
-            g_UIMessageRequest = MESSAGE_NONE;
+            g_UIMessageState.request = MESSAGE_NONE;
             break;
     }
     if (SYS_TestFlag(D_80144EF0, 0x10) == 0) {
-        g_UIMessageRequest = MSG_AREA112_WARP_LOCK_FAILED;
+        g_UIMessageState.request = MSG_AREA112_WARP_LOCK_FAILED;
         /* FAKE: retail reaches g_SceneEventFlags as D_80144EF0 + 0x38, so the offset stays. */
         SYS_ClearFlag(D_80144EF0 + 0x38, 0x33);
     }

@@ -12,11 +12,11 @@ MATCH void UI_MessageDispatchAnswerStep(void) {
     }
 
     g_UIPanelTasks[1].state = 3;
-    if (g_UIMessageRequest != MESSAGE_NONE) {
+    if (g_UIMessageState.request != MESSAGE_NONE) {
         g_UIPanelTasks[0].state = 1;
-        g_UIMessageStep         = g_UIMessageStep + 1;
+        g_UIMessageState.step   = g_UIMessageState.step + 1;
     } else {
-        g_UIMessageStep = 7;
+        g_UIMessageState.step = 7;
     }
-    D_801490B8[0] = 0;
+    g_UIMessageState.phase = 0;
 }

@@ -139,7 +139,7 @@ MATCH static void Scene_McneilRun(void) {
 
             step = &g_ScriptVars[3];
             if (*step == 0x14) {
-                if ((g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) != 0u) {
+                if ((g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM) != 0u) {
                     g_ScriptVars[1] = 0;
                     g_ScriptVars[2] = 0;
                     *step           = 0;
@@ -149,7 +149,7 @@ MATCH static void Scene_McneilRun(void) {
                 }
             }
             if (g_ScriptVars[3] == 0x19) {
-                if ((g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) != 0u) {
+                if ((g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM) != 0u) {
                     SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
                     Game_ClearScriptActive();
                     SCENARIO_RETURN_TO_START();
@@ -180,7 +180,7 @@ MATCH static void Scene_McneilRun(void) {
 
             step = &g_ScriptVars[3];
             if (*step == 0x14) {
-                if ((g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) != 0u) {
+                if ((g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM) != 0u) {
                     g_ScriptVars[0] = 0;
                     g_ScriptVars[1] = 0;
                     g_ScriptVars[2] = 0;
@@ -191,7 +191,7 @@ MATCH static void Scene_McneilRun(void) {
                 }
             }
             if (g_ScriptVars[3] == 0x19) {
-                if ((g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) != 0u) {
+                if ((g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM) != 0u) {
                     g_ScriptVars[0] = 0;
                     g_ScriptVars[1] = 0;
                     g_ScriptVars[2] = 0;

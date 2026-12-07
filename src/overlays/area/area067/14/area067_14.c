@@ -173,7 +173,7 @@ MATCH static void Area_RippleLift(void) {
 
 /* func_801F318C */
 MATCH static void Area_RippleEnd(void) {
-    u16* channel = (u16*)&g_UIWindowChannel;
+    u16* channel = (u16*)&g_UIMessageState.flags;
     u16  bits    = *channel;
 
     g_ScriptVars[0] = 0x32;
@@ -444,8 +444,8 @@ MATCH static void Area_DropLaunch(s16* row) {
 MATCH void Area_AnswerPickMessageScript(void) {
     s8 sel;
 
-    sel                = g_UIMessageChoice;
-    g_UIMessageRequest = D_801F5384[sel];
+    sel                      = g_UIMessageChoice;
+    g_UIMessageState.request = D_801F5384[sel];
     if (sel >= 0) {
         if (sel >= 5) {
             if (sel == 5) {
@@ -457,15 +457,15 @@ MATCH void Area_AnswerPickMessageScript(void) {
 
 /* func_801F3E50 */
 MATCH void UI_MessageAnswerSet(void) {
-    g_UIMessageRequest = D_801F5390[g_UIMessageChoice];
+    g_UIMessageState.request = D_801F5390[g_UIMessageChoice];
 }
 
 /* func_801F3E7C */
 MATCH void Area_AnswerPickMessageScript_801F3E7C(void) {
     s8 sel;
 
-    sel                = g_UIMessageChoice;
-    g_UIMessageRequest = D_801F539C[sel];
+    sel                      = g_UIMessageChoice;
+    g_UIMessageState.request = D_801F539C[sel];
     if (sel < 2) {
         if (sel >= 0) {
             g_ScriptVars[0] = 5;

@@ -75,7 +75,7 @@ MATCH void Menu_CampChoiceScanCards(void) {
 
     Menu_DrawBackdrop();
     UI_TextDraw(70, 190, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0xA8));
-    flag_word = (u16*)&g_UIWindowChannel;
+    flag_word = (u16*)&g_UIMessageState.flags;
     *flag_word |= 2;
     packed = Menu_ScanSaveCards();
 
@@ -144,7 +144,7 @@ MATCH void Menu_CampChoiceSlideIn(void) {
 MATCH void Menu_CampChoicePick(void) {
     Menu_DrawBackdrop();
     func_801E6D88(0);
-    if (g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) {
+    if (g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM) {
         if ((D_801ED86C != 0) && (g_PadStates[0].pressed & (PADLup | PADLdown))) {
             D_801ED7EC ^= 1;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));

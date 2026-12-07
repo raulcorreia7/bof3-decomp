@@ -380,7 +380,7 @@ MATCH static void* Area_FindFreeSpark(void) {
 
 /* func_801F3BF4 */
 MATCH static void Area_AnswerPickMessageScript(void) {
-    g_UIMessageRequest = g_AreaAnswerScriptMessages[g_UIMessageChoice];
+    g_UIMessageState.request = g_AreaAnswerScriptMessages[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
             g_ScriptVars[0] = 1;
@@ -393,7 +393,7 @@ MATCH static void Area_AnswerPickMessageScript(void) {
 
 /* func_801F3C44 */
 MATCH static void Area_AnswerPickMessageScript_801F3C44(void) {
-    g_UIMessageRequest = D_801F4498[g_UIMessageChoice];
+    g_UIMessageState.request = D_801F4498[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
             g_ScriptVars[0] = 1;
@@ -406,7 +406,7 @@ MATCH static void Area_AnswerPickMessageScript_801F3C44(void) {
 
 /* func_801F3C94 */
 MATCH static void Area_AnswerPickMessageScript_801F3C94(void) {
-    g_UIMessageRequest = D_801F449C[g_UIMessageChoice];
+    g_UIMessageState.request = D_801F449C[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
             g_ScriptVars[0] = 1;

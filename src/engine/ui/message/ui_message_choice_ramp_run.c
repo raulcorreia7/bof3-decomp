@@ -6,8 +6,8 @@
 MATCH void UI_MessageChoiceRampUpdate(void) {
     StepHandlers2 table = {{UI_MessageChoiceRampBegin, UI_MessageChoiceRampStep}};
 
-    table.steps[g_UIMessageChoiceStep]();
-    if (g_UIMessageChoiceTimer != 0xFFFFu) {
-        g_UIMessageChoiceTimer -= 1;
+    table.steps[g_UIMessageState.choice_step]();
+    if (g_UIMessageState.choice_timer != 0xFFFFu) {
+        g_UIMessageState.choice_timer -= 1;
     }
 }

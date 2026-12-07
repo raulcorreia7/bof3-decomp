@@ -9,15 +9,15 @@ MATCH static s32 Area_AnswerMasterApprentice(void) {
     sel = g_UIMessageChoice;
     if (sel == 0) {
         if (D_80144F94 & 0x20) {
-            g_UIMessageRequest = MSG_AREA074_MASTER_ACCEPT_APPRENTICE;
+            g_UIMessageState.request = MSG_AREA074_MASTER_ACCEPT_APPRENTICE;
             return;
         }
         request = MSG_AREA074_MASTER_REFUSE_APPRENTICE;
     } else {
         request = MSG_AREA074_MASTER_FAREWELL;
     }
-    g_UIMessageRequest = request;
-    g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
+    g_UIMessageState.request = request;
+    g_MenuMasterStep         = MASTER_STEP_APPLY_MODE;
 }
 
 /* Area_AnswerMasterSubStep3 */

@@ -284,7 +284,7 @@ MATCH void Fairy_AskHelpTopic(void) {
 
     state = &g_GameStateIndex;
     if (*state != GAME_REQUEST_MESSAGE) {
-        if (g_UIMessageRequest == 0xF9) {
+        if (g_UIMessageState.request == 0xF9) {
             variant = &g_SceneEventState.step;
             *variant += 1;
         } else {

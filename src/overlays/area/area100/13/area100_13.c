@@ -217,8 +217,8 @@ MATCH static void Area_SpawnActorB7(void) {
 MATCH static void Area_WyndiaBasementChoiceDestination(void) {
     s8 choice;
 
-    choice             = g_UIMessageChoice;
-    g_UIMessageRequest = D_801F4F5C[choice];
+    choice                   = g_UIMessageChoice;
+    g_UIMessageState.request = D_801F4F5C[choice];
     switch (choice) {
         case 0:
         default:
@@ -242,7 +242,7 @@ MATCH static void Area_WyndiaBasementChoiceDestination(void) {
                 SYS_SetFlag(g_SceneEventFlags, 0x94);
                 SYS_SetFlag(g_SceneEventFlags, 0x33);
             } else {
-                g_UIMessageRequest = MSG_AREA100_PORTAL_CODE_FAILED;
+                g_UIMessageState.request = MSG_AREA100_PORTAL_CODE_FAILED;
                 SYS_ClearFlag(g_SceneEventFlags, 0x33);
             }
             break;

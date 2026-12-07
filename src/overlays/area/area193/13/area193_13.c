@@ -6,7 +6,7 @@
 #include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.inc.c"
 
 MATCH void func_801F2C9C(void) {
-    g_UIMessageRequest = D_801F3A08[g_UIMessageChoice];
+    g_UIMessageState.request = D_801F3A08[g_UIMessageChoice];
     if (g_UIMessageChoice == 1) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 1;
@@ -16,7 +16,7 @@ MATCH void func_801F2C9C(void) {
 
 /* func_801F2CFC */
 MATCH static void Area_RefillWaterJugs(void) {
-    g_UIMessageRequest = D_801F3A10[g_UIMessageChoice];
+    g_UIMessageState.request = D_801F3A10[g_UIMessageChoice];
     if (g_UIMessageChoice == 1) {
         Item_Add(ITEM_CATEGORY_ITEM, ITEM_WATER_JUG, 16 - (u16)Item_Count(ITEM_CATEGORY_ITEM, ITEM_WATER_JUG, 0), 0);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -48,9 +48,9 @@ MATCH static void func_801F2DC8(void) {
 
     s32 selection;
 
-    selection          = g_UIMessageChoice;
-    table              = *(struct MessageSelections*)D_801F2C04;
-    g_UIMessageRequest = table.pair[selection].first;
+    selection                = g_UIMessageChoice;
+    table                    = *(struct MessageSelections*)D_801F2C04;
+    g_UIMessageState.request = table.pair[selection].first;
     /* FAKE: Retail stores the first field before it loads the second. */
     FAKE_ORDER_FENCE();
     g_SceneEventState.step = table.pair[selection].second;

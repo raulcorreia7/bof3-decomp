@@ -283,7 +283,7 @@ MATCH static POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 textur
 
 /* func_801F35E0 */
 MATCH static void Area_AnswerSetMode1(void) {
-    g_UIMessageRequest = RESET_SENTINEL;
+    g_UIMessageState.request = RESET_SENTINEL;
     if ((g_UIMessageChoice & 0x1) == 0) {
         g_SceneEventState.mode = 1;
         g_SceneEventState.step = 0;
@@ -292,7 +292,7 @@ MATCH static void Area_AnswerSetMode1(void) {
 
 /* func_801F3618 */
 MATCH static void Area_AnswerSetMode2(void) {
-    g_UIMessageRequest = RESET_SENTINEL;
+    g_UIMessageState.request = RESET_SENTINEL;
     if ((g_UIMessageChoice & 0x1) == 0) {
         g_SceneEventState.mode = 2;
         g_SceneEventState.step = 0;
@@ -303,7 +303,7 @@ MATCH static void Area_AnswerSetMode2(void) {
 MATCH static void Area_AnswerPickScript(void) {
     u8 script_id;
 
-    g_UIMessageRequest = RESET_SENTINEL;
+    g_UIMessageState.request = RESET_SENTINEL;
     switch (g_UIMessageChoice) {
         case 0:
             script_id = 5;
@@ -321,7 +321,7 @@ MATCH static void Area_AnswerPickScript(void) {
 MATCH static void Area_AnswerPickScript_801F3690(void) {
     u8 script_id;
 
-    g_UIMessageRequest = RESET_SENTINEL;
+    g_UIMessageState.request = RESET_SENTINEL;
     switch (g_UIMessageChoice) {
         case 0:
             script_id = 0x5B;
@@ -339,7 +339,7 @@ MATCH static void Area_AnswerPickScript_801F3690(void) {
 MATCH static void Area_AnswerPickScript_801F36D0(void) {
     u8 script_id;
 
-    g_UIMessageRequest = RESET_SENTINEL;
+    g_UIMessageState.request = RESET_SENTINEL;
     switch (g_UIMessageChoice) {
         case 0:
             script_id = 92;

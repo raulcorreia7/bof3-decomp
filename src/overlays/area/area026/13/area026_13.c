@@ -99,8 +99,8 @@ MATCH static void func_801F2D5C(s32* center, s32 radius) {
 MATCH void Area_AnswerPickMessageScript(void) {
     s8 state;
 
-    state              = g_UIMessageChoice;
-    g_UIMessageRequest = g_AreaAnswerScriptMessages[state];
+    state                    = g_UIMessageChoice;
+    g_UIMessageState.request = g_AreaAnswerScriptMessages[state];
     switch (state) {
         case 0:
             g_ScriptVars[0] = 0xBE;

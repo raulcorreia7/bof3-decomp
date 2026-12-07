@@ -6,5 +6,5 @@ MATCH void UI_MessageDispatchChoiceMode(void) {
     StepHandlers6 handlers;
 
     handlers = g_UIMessageChoiceModeHandlers;
-    handlers.steps[g_UIMessageChoiceMode]();
+    handlers.steps[g_UIMessageState.choice_mode]();
 }

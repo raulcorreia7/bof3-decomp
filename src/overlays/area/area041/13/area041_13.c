@@ -357,8 +357,8 @@ MATCH static void Area_AnswerSetupParty_801F3AA0(void) {
 MATCH static void func_801F3B48(void) {
     s32 choice;
 
-    choice             = g_UIMessageChoice;
-    g_UIMessageRequest = D_801F5678[choice];
+    choice                   = g_UIMessageChoice;
+    g_UIMessageState.request = D_801F5678[choice];
     if (choice == 0) {
         if (SYS_TestFlag(g_SceneFlags, 6) == 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -381,15 +381,15 @@ MATCH static void Area_AnswerTradeItems(void) {
             Item_Remove(ITEM_CATEGORY_ITEM, ITEM_MARTIAN_SQUID, 1, 0);
             Item_Remove(ITEM_CATEGORY_ITEM, ITEM_BEEF_JERKY, 1, 0);
             Item_Remove(ITEM_CATEGORY_ITEM, ITEM_SWALLOW_EYE, 1, 0);
-            g_UIMessageRequest = MSG_AREA041_MASTER_ACCEPT_APPRENTICE;
+            g_UIMessageState.request = MSG_AREA041_MASTER_ACCEPT_APPRENTICE;
             return;
         }
         value = 0x63;
     } else {
         value = 0x64;
     }
-    g_UIMessageRequest = value;
-    g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
+    g_UIMessageState.request = value;
+    g_MenuMasterStep         = MASTER_STEP_APPLY_MODE;
 }
 
 /* Area_RingSlotsStart */

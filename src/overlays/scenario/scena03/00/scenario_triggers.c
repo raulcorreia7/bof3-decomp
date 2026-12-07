@@ -169,7 +169,7 @@ MATCH static void Scene_Mode8Run(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 break;
             }
-            if (g_UIMessageRequest != 1) {
+            if (g_UIMessageState.request != 1) {
                 break;
             }
             g_ScenarioState.sub_step = 1;
