@@ -24,6 +24,7 @@ static void Menu_SwapBytes_801D933C(u8* first, u8* second);
 static void Menu_SkillsClosePanels(void);
 static void Menu_SkillsListOpenPanel(void);
 
+/* func_801D72B0 */
 MATCH void Menu_SkillsOpenWait(void) {
     u8* timer;
     u8  count;
@@ -32,6 +33,7 @@ MATCH void Menu_SkillsOpenWait(void) {
 }
 
 /* Runs the command-row cursor of the start menu. */
+/* func_801D7314 */
 MATCH void Menu_SkillsChooseCommand(void) {
     s32 buttons;
     u8  old;
@@ -436,6 +438,7 @@ MATCH void func_801D8188(void) {
     }
 }
 
+/* func_801D8354 */
 MATCH void Menu_UpdateSkillsSubStep(void) {
     SYS_DISPATCH_BYTE(g_MenuSkillsSubStepHandlers, g_MenuStep.state);
 }
@@ -905,6 +908,7 @@ MATCH static void func_801D9304(s32 step_index) {
     g_MenuSkillsSortHandlers[step_index & BYTE_MASK]();
 }
 
+/* func_801D933C */
 MATCH static void Menu_SwapBytes_801D933C(u8* first, u8* second) {
     Menu_SwapEntries(first, second);
 }
@@ -1006,6 +1010,7 @@ MATCH void Menu_SortSkillsAscending(void) {
     }
 }
 
+/* func_801D9664 */
 MATCH static void Menu_SkillsListOpenPanel(void) {
     g_UIPanelTasks[17].panel         = 6;
     g_UIPanelTasks[17].mode          = 0x14;
@@ -1022,6 +1027,7 @@ MATCH static void Menu_SkillsListOpenPanel(void) {
 /* gcc 2.7.2 needs the declaration form to emit the direct symbol store this function matched with. */
 extern volatile u8 D_80148594; /* local: volatile access; the shared copy is plain */
 
+/* func_801D96D4 */
 MATCH static void Menu_SkillsClosePanels(void) {
     D_80148504.active         = 0;
     g_UIPanelTasks[14].active = 0;

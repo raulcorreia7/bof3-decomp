@@ -311,11 +311,17 @@ MATCH static void Battle_GrantQueuedItems(void) {
     }
 }
 
+/* D_801F0C98 */
 Callback g_BattleVictoryStepHandlers[3]        = {Battle_DispatchVictoryExp, Battle_DispatchVictoryLevelUp, Battle_DispatchVictoryRewards};
+/* D_801F0CA4 */
 Callback g_BattleVictoryExpModeHandlers[5]     = {Battle_VictoryExpSplit, Battle_VictoryExpPanel, Battle_AdvanceUIModeOnPress, Battle_VictoryExpGive, Battle_WaitVictoryLoad};
+/* D_801F0CB8 */
 Callback g_BattleVictoryLevelUpModeHandlers[2] = {Battle_NextLevelUpMember, Battle_OpenLevelUpPanel};
+/* D_801F0CC0 */
 Callback g_BattleVictoryRewardsModeHandlers[4] = {Battle_EndVictoryScreen, Battle_VictoryRewardsWait, Battle_PayRewardZenny, Battle_GrantQueuedItems};
 
+/* D_801F0CD0 */
 char g_BattleZennyUnitText[4] = "`";
 
+/* D_801F0CD4 */
 u8 g_BattleItemIconTextures[12] = {6, 8, 10, 9, 11, 12, 6, 6, 6, 6, 20, 21};

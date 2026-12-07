@@ -265,6 +265,7 @@ MATCH void Fairy_AnswerKnowsWhatToDo(void) {
 }
 
 /* Stores the message id the menu choice g_UIMessageChoice selects in g_UIMessageRequest. */
+/* func_801F31FC (area176, area177, area178, area179, area180, area181, area182, area183, area184, area185), func_801F3E50 (area175) */
 MATCH void UI_MessageAnswerSet(void) {
     switch (g_UIMessageChoice) {
         case 0:

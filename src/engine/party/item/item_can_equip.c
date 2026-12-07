@@ -1,5 +1,6 @@
 #include "engine/slus/slus.h"
 
+/* func_80166904 */
 MATCH bool Item_CanEquip(s32 bit, s32 role, ItemCategory category, s32 item_id) {
     s32 equip_slot;
 

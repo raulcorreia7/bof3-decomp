@@ -450,9 +450,13 @@ MATCH static void BMagic_MagicBallDrawTrail(void) {
     }
 }
 
+/* D_801F0B74 */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_MagicBallCoreUpdate, BMagic_MagicBallTrailUpdate};
 
+/* D_801F0B7C */
 static Callback s_BMagicMagicBallCoreStepHandlers[5]  = {BMagic_MagicBallCorePlace, BMagic_MagicBallCoreFly, BMagic_MagicBallCoreBurst, BMagic_MagicBallCoreFade, Effect_TickOnTimerZero};
+/* D_801F0B90 */
 static Callback s_BMagicMagicBallTrailStepHandlers[3] = {BMagic_MagicBallTrailPlace, BMagic_MagicBallTrailFly, Effect_TickOnTimerNegative};
 
+/* D_801F0B9C */
 BMagicTint g_BMagicMagicBallTrailTints[8] = {{5, 8}, {5, 7}, {4, 6}, {4, 5}, {3, 4}, {3, 3}, {2, 2}, {1, 1}};

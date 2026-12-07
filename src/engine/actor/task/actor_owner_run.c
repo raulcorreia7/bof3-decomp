@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Classifies the active scratchpad work area. */
+/* func_8015C148 */
 MATCH s32 Actor_GetOwner(void) {
     void* work;
 
@@ -53,6 +54,7 @@ static ActorMovementCallback const s_dispatch[] = {
 };
 
 /* Forwards the caller's seven arguments to the handler the work area's dispatch byte at +0x04 selects and returns the handler's byte result. */
+/* func_8015C264 */
 MATCH s8 Actor_Run(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 landing_flags) {
     return ((ActorMovementCallback*)(void*)&g_ActorMovementHandlers)[SELF(Actor)->vars[1]](entry, dir_x, dir_y, vz_start, vz_delta, landing_script, landing_flags);
 }

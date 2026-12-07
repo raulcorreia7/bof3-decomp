@@ -110,6 +110,7 @@ MATCH static void Area_MainHallPanelClose(void) {
     func_801F4158_area168(1, 2);
 }
 
+/* func_801F4158 */
 MATCH static void func_801F4158_area168(s32 index, s32 row) {
     POLY_FT4* prim;
     long      depth;

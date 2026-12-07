@@ -1,6 +1,7 @@
 /* The identity matrix and the triangle winding. */
 #include "engine/game/00/game_00.h"
 
+/* func_801AFF64 */
 MATCH void MATH_SetIdentity(MATRIX* matrix) {
     matrix->m[0][0] = ONE;
     matrix->m[0][1] = 0;

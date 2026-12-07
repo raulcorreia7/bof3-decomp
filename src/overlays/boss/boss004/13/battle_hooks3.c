@@ -6,10 +6,12 @@ static void Boss_EndBattleSet3(void);
 
 #include "overlays/boss/shared/Boss_InstallBattleHooksSet3.inc.c"
 
+/* func_800C2384 */
 MATCH static u8 Boss_RunBattleEventSet3(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
 }
 
+/* func_800C2524 */
 MATCH static void Boss_ChooseBattleEndingSet3(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         g_Game.battle_order = 7;
@@ -25,6 +27,7 @@ MATCH static void Boss_ChooseBattleEndingSet3(void) {
     }
 }
 
+/* func_800C25A4 */
 MATCH static void Boss_EndBattleSet3(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         Battle_ShowActorEntry(4);
@@ -54,4 +57,5 @@ MATCH static void Boss_EndBattleSet3(void) {
     SELF(PartyMember)->pos.z.fixed = g_BattleEnemyBattlers[1].pos.z.fixed;
 }
 
+/* D_800C2720 */
 u8 g_BossEnemyScript[12] = {0, 129, 2, 131, 4, 133, 2, 131, 0, 129, 0, 0};

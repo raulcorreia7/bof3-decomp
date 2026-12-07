@@ -2,6 +2,7 @@
 
 /* The flag word is reached through the non-volatile MessageState view; the volatile g_UIWindowChannel spelling changes the load/store sequence. */
 /* Once the choice panel is closed, ends the message when no request is pending, else steps on. */
+/* func_801517AC */
 MATCH void UI_MessageWaitChoiceClosed(void) {
     if (g_UIPanelTasks[1].state == 4) {
         if (g_UIMessageState.request == MESSAGE_NONE) {

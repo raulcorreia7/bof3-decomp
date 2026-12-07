@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Counts g_UIMessageStateTimer down, then moves the message panel and the step on and sets FRONTEND_FLAG_SELECTION. */
+/* func_80151894 */
 MATCH void UI_MessageTickBoxEnd(void) {
     u8  ticks;
     u8  panel_state;

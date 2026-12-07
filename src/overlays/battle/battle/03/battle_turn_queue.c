@@ -122,6 +122,7 @@ MATCH void func_801DD3CC(PartyMember* work) {
 /* reports whether the current local work is eligible for the queued
  * branch, optionally applying the reprisal-pending gate and one random threshold.
  */
+/* func_801DD448 */
 MATCH u8 Battle_CanPartyReprisal(void) {
     PartyMember*  work;
     volatile u16* gate;

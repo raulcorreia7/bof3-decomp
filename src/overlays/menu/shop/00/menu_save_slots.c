@@ -13,6 +13,7 @@ MATCH static s32 func_801D66F8(u8* cursor_byte, s32 palette_index) {
 
 static void SAVE_FormatSlot(void);
 
+/* func_801D68D0 */
 MATCH void Shop_RestoreParty(s32 reset_slots) {
     s32        index;
     s32        id;
@@ -56,6 +57,7 @@ typedef struct SaveInputMasks {
 #define SAVE_IMAGE_ADDR  (BMAGIC_SCRIPT_TABLE - SAVE_IMAGE_SIZE)
 
 /* Fills the save summary and the saved party position, then copies the save data into the save image and sums it. */
+/* func_801D69E0 */
 MATCH void SAVE_BuildSlotImage(void) {
     u16              i;
     s32              mode;
@@ -119,10 +121,12 @@ MATCH void SAVE_BuildSlotImage(void) {
     Menu_SaveCopySlotRow(g_SaveSlotFirst, (u8*)&g_SaveData);
 }
 
+/* func_801D6CE4 */
 MATCH void Menu_SaveCopySlotRow(u8 slot_index, u8* source_record) {
     g_SaveSlots[slot_index] = *(SaveSlotRow*)(source_record + 0xCA0);
 }
 
+/* func_801D6D6C */
 MATCH void Menu_InnDrawChoiceWindow(s32 strip_x, s32 strip_y) {
     u16 x;
     u16 y;
@@ -139,6 +143,7 @@ MATCH void Menu_InnDrawChoiceWindow(s32 strip_x, s32 strip_y) {
     UI_CursorDraw((x + 0x1C) & HALF_MASK, (y + 0xD + D_801E60F0 * 0x14) & HALF_MASK, 0);
 }
 
+/* func_801D6E94 */
 MATCH void Shop_ClearScreenTile(void) {
     Menu_ClearScreenTile();
 }

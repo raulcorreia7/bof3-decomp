@@ -202,6 +202,8 @@ MATCH static void BMagic_DreamBreathTargetMeanZ(void) {
     COORD_INT(SELF(PartyMember)->pos.z) = g_ScratchPad.cells.words[0] / g_ScratchPad.cells.words[1];
 }
 
+/* D_801EF818 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_DreamBreathMoteUpdate};
 
+/* D_801EF81C */
 static Callback s_BMagicDreamBreathMoteStepHandlers[3] = {func_801EEF3C, func_801EF05C, func_801EF158};

@@ -3,6 +3,7 @@
 
 /* Copies the matching eight-byte selection record into the active scratch work record, including its paired palette bytes; returns true when the table has no matching id. */
 /* FAKE: retail accesses the word at +0x70 whole; the member is the byte the entity rows use. */
+/* func_8014DD3C */
 MATCH bool Area_SceneSelectRecord(s32 wanted_id) {
     s32 i;
     u16 id;
@@ -42,6 +43,7 @@ MATCH bool Area_SceneSelectRecord(s32 wanted_id) {
     return true;
 }
 
+/* func_8014DE78 */
 MATCH s8 Area_FindOverlappingActor(void) {
     Actor* self;
     s32    range;

@@ -159,6 +159,7 @@ MATCH static void BMagic_VenomRingGrow(void) {
     BMAGIC_STEP_TIMER(timer, 1, 16);
 }
 
+/* func_801EF42C */
 MATCH static void Effect_CountDownTimerStep_801EF42C(void) {
     BMAGIC_COUNT_DOWN_TIMER_STEP();
 }
@@ -222,9 +223,12 @@ MATCH static void BMagic_VenomRingDrawBand(void) {
     }
 }
 
+/* D_801EFA44 */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_VenomSpriteUpdate, BMagic_VenomRingUpdate};
 
+/* D_801EFA4C */
 static Callback s_BMagicVenomSpriteStepHandlers[4] = {BMagic_VenomSpriteStart, BMagic_VenomSpriteShadeUp, Effect_CountDownTimerStep, func_801EF1E0};
+/* D_801EFA5C */
 static Callback s_BMagicVenomRingStepHandlers[4]   = {BMagic_VenomRingStart, BMagic_VenomRingGrow, Effect_CountDownTimerStep_801EF42C, Effect_CountDownAndEnd};
 
 u16 D_801EFA6C[6] = {100, 108, 116, 116, 108, 100};

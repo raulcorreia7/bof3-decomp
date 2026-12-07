@@ -25,6 +25,7 @@ static const u8 s_gap_801F48BC[68] = {
 };
 
 /* Handlers selected by work byte +0x04. */
+/* D_801F4900 */
 static const Callback g_AreaSubStepHandlers[2] = {
     func_801F3728,
     func_801F378C,

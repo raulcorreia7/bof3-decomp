@@ -47,6 +47,7 @@ MATCH static void Boss_DoNothing_800C197C(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C19BC */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
@@ -56,4 +57,5 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 
 #include "overlays/boss/shared/Boss_EndBattleSet2.inc.c"
 
+/* D_800C1AA0 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1974, Boss_DoNothing_800C197C};

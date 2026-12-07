@@ -1,4 +1,5 @@
 /* Starts message AREA_MESSAGE_REQUEST and waits for the message screen to close. */
+/* func_801A82F8 (game/00), func_801F2F0C (area104) */
 MATCH void UI_MessageRunArea(void) {
     s8* state;
 

@@ -1,4 +1,5 @@
 /* Counts the character's spawn down and releases its actor slot; every change must verify every plchar image that includes it. */
+/* func_801CEFD0 (plp678), func_801CF1EC (plp467), func_801CF5CC (plp567), func_801CF7C8 (plp267), func_801D00CC (plp016), func_801D02F4 (plp056), func_801D04F0 (plp026) */
 MATCH void PlChar_ReleaseSpawnedActor(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Script_Request(SELF(Actor)->direction);

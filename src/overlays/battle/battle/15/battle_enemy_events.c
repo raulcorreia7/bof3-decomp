@@ -108,6 +108,7 @@ MATCH void Battle_TriggerEnemyEvents(void) {
     }
 
 /* Fires or clears the event packets of each enemy slot by their conditions. */
+/* func_8009BFC4 */
 MATCH void Battle_RunEnemyEvents(void) {
     BattleEventPacket* packet;
     EnemyBattler*      enemy;

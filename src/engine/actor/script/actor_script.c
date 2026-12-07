@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Selects the stream record `record_index` through Actor_SelectSprite, copies `size` bytes from the work-area cursor to the staging buffer advanced by size * the work-area byte at +0x05, then leaves the cursor at the copy end. */
+/* func_8014D54C */
 MATCH void Script_CopyRecord(u32 record_index, u8* staging, u32 size) {
     /* FAKE: unused frame, 8 bytes. */
     FAKE_STACK_PADS(u8, 8);
@@ -25,6 +26,7 @@ MATCH void Script_CopyRecord(u32 record_index, u8* staging, u32 size) {
 }
 
 /* Copies the `value`-selected area-script record into `dest` through Script_CopyRecord and re-arms the staged entry: the staged position at 0x58 is reused two entries back when the staged index (0x4B) already equals `value`, otherwise `value` becomes the index and the position restarts at zero. */
+/* func_8014D5F0 */
 MATCH void Script_Switch(u8 value, u8* dest, s32 size) {
     s32 current;
 
@@ -39,6 +41,7 @@ MATCH void Script_Switch(u8 value, u8* dest, s32 size) {
 }
 
 /* Stages the selected area-script record: Script_CopyRecord copies it to staging, the scratchpad work byte at 0x4B takes the staged index, then Script_Seek re-arms the staged position from the staged index. */
+/* func_8014D664 */
 MATCH void Script_Stage(s32 script_index, s32 position, u8* staging, s32 size) {
     Script_CopyRecord((u8)script_index, staging, (u16)size);
     SELF(Actor)->script_record = script_index;
@@ -46,11 +49,13 @@ MATCH void Script_Stage(s32 script_index, s32 position, u8* staging, s32 size) {
 }
 
 /* Forwards the script_index byte to Script_Begin with a zero extra operand. */
+/* func_8014D6B8 */
 MATCH void Script_Select(u8 script_index) {
     Script_Begin(script_index, 0);
 }
 
 /* Selects the stream entry for `selector`: a selector with bit 7 set picks the entry from the current hint's mode row, otherwise it is kept as the entry index. */
+/* func_8014D6DC */
 MATCH void Script_Begin(s32 script_index, s32 position) {
     u8(*modes)[3];
     u8* table;
@@ -96,6 +101,7 @@ MATCH void Script_Begin(s32 script_index, s32 position) {
 }
 
 /* Reports 1 when the staged area-script record index (work+0x4B) already equals script_index; otherwise requests the record switch through Script_Select and reports 0. */
+/* func_8014D8D4 */
 MATCH u32 Script_Request(u8 script_index) {
     if (SELF(Actor)->script_record == script_index) {
         return 1;
@@ -105,6 +111,7 @@ MATCH u32 Script_Request(u8 script_index) {
 }
 
 /* Copies entry byte 1 to work offset 0x49, advances the entry base by 2, then derives the paired-table pointer and processes the next entry. */
+/* func_8014D910 */
 MATCH void Script_Seek(u16 position) {
     Actor* current_work;
     Actor* first_work;

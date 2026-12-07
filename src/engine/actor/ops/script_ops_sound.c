@@ -2,6 +2,7 @@
 
 /* func_801A96E4 */
 /* Runs one sound opcode. */
+/* func_801A96E4 */
 MATCH void Script_OpsRunSound(ScriptState* state, ScriptStream base) {
     switch (*(base + state->cursor)) {
         case ACTOR_SCRIPT_SOUND_PLAY_SE:

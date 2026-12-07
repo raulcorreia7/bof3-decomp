@@ -4,6 +4,7 @@
 
 static u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c);
 
+/* func_80166E88 */
 MATCH void EMI_PartyLoadArchives(u8 member_a, u8 member_b, u8 member_c, u8 family) {
     if (family == 0) {
         EMI_PartyLoadCode(member_a, member_b, member_c);
@@ -18,6 +19,7 @@ MATCH void EMI_PartyLoadArchives(u8 member_a, u8 member_b, u8 member_c, u8 famil
 }
 
 /* Loads the PLPxxx character program for the three members when its archive index differs from the one in the low seven bits of g_EmiLoadedCharacterIndex. */
+/* func_80166F3C */
 MATCH void EMI_PartyLoadCode(u8 member_a, u8 member_b, u8 member_c) {
     u8 slot;
 
@@ -28,6 +30,7 @@ MATCH void EMI_PartyLoadCode(u8 member_a, u8 member_b, u8 member_c) {
 }
 
 /* Loads the party's character data for the three members. */
+/* func_80166F84 */
 MATCH void EMI_PartyLoad(u8 member_a, u8 member_b, u8 member_c, u8 family) {
     u8  slot;
     s32 hint;
@@ -47,6 +50,7 @@ rearm:
     EMI_ArchiveLoadFamily(slot, family);
 }
 
+/* func_80166FF8 */
 MATCH static u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c) {
     s32       i;
     s32       j;
@@ -140,6 +144,7 @@ done:
 }
 
 /* Maps a BOF3 content family plus index into the slot id used by the EXE loader path. */
+/* func_8016728C */
 MATCH void EMI_ArchiveLoadFamily(u8 index, u8 family) {
     /* FAKE: retail holds the switch index in a0. */
     FAKE_REG(u8, archive_index, "a0");

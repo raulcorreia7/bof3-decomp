@@ -1,5 +1,5 @@
 /* Each image binds the entry, index and 4-byte cell tables in its table in config/symbols/<image>.toml and the image header declares them. */
-/* func_801DBD24 (shop), func_801DF21C (start), func_801D7224 (shisu) */
+/* func_801D627C (bate), func_801D7224 (shisu), func_801DBD24 (shop), func_801DF21C (start/08) */
 MATCH void Menu_DrawClutStrip(u8 clut_index) {
     u16     cluts[4];
     u16*    clut;

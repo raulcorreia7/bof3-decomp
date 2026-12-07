@@ -22,6 +22,7 @@ static inline void Game_RunMapLoadHandshake(void) {
     Area_RunFrame();
 }
 
+/* func_80198234 */
 MATCH void Game_ShopUpdate(void) {
     Callback* handlers;
     u16       state;
@@ -31,6 +32,7 @@ MATCH void Game_ShopUpdate(void) {
     handlers[state]();
 }
 
+/* func_80198270 */
 MATCH void Game_ShopLoadOverlay(void) {
     Actor* work;
     u16*   substate;
@@ -88,6 +90,7 @@ MATCH void Game_ShopReturn(void) {
     Area_RunFrame();
 }
 
+/* func_801984AC */
 MATCH void Game_FishingUpdate(void) {
     Callback* handlers;
     u16       state;
@@ -155,6 +158,7 @@ MATCH void Game_FishingReturn(void) {
     g_GameEntrySubstate = 0;
 }
 
+/* func_80198744 */
 MATCH void Game_AbilityMenuUpdate(void) {
     Callback* handlers;
     u16       state;
@@ -177,6 +181,7 @@ MATCH void Game_AbilityMenuReturn(void) {
     Game_RunMapLoadHandshake();
 }
 
+/* func_80198904 */
 MATCH void Game_ShisuUpdate(void) {
     Callback* handlers;
     u16       state;

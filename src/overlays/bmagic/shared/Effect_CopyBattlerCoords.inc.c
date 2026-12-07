@@ -14,6 +14,7 @@
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;  \
     } while (0)
 
+/* func_801EEFAC (magic126), func_801EF27C (magic056) */
 MATCH void Effect_CopyBattlerCoords(void) {
     BMAGIC_COPY_BATTLER_COORDS();
 }

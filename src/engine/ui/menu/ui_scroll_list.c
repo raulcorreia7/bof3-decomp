@@ -2,6 +2,7 @@
 
 /* func_801AFD10 */
 /* Steps a list window's scroll state and returns the first row to draw. */
+/* func_801AFD10 */
 MATCH s32 UI_ScrollList(u8* first_row, u8* scroll_y, u8* extra_rows, u8* scroll) {
     u8 state;
     u8 hi;

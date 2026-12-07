@@ -212,6 +212,7 @@ MATCH void Menu_CampIconsPanelSlideDown(void) {
 }
 
 /* Menu_TitlePanel */
+/* func_801E9554 */
 MATCH void Menu_TitlePanel(void) {
     u8* resource;
     s32 panel_x;
@@ -373,6 +374,7 @@ MATCH void Menu_ExperienceNextPanelSlideRight(void) {
     MENU_STEP_PANEL_RIGHT();
 }
 
+/* func_801E9BEC */
 MATCH void Menu_MessagePanel(void) {
     g_MenuStartMessageStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
@@ -470,6 +472,7 @@ MATCH void Menu_InventoryPanelSlideOutRight(void) {
 /* Shared code, placed here for link order. */
 #include "shared/UI_PanelSlideLeft.inc.c"
 
+/* func_801EA070 */
 MATCH void UI_PanelSlideLeft(void) {
     MENU_SLIDE_PANEL_LEFT();
 }
@@ -496,6 +499,7 @@ MATCH void Menu_AdvancePanelY(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 38);
 }
 
+/* func_801EA198 */
 MATCH void UI_CursorDrawPanel(void) {
     UI_CursorDraw(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, 0);
 }
@@ -626,6 +630,7 @@ MATCH void Menu_EquipChoicePanelSlideOutRight(void) {
 /* Shared code, placed here for link order. */
 #include "shared/UI_PanelSlideLeft.inc.c"
 
+/* func_801EA900 */
 MATCH static void UI_PanelSlideLeft_801EA900(void) {
     MENU_SLIDE_PANEL_LEFT();
 }

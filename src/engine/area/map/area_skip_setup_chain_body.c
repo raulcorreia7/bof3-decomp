@@ -2,6 +2,7 @@
 
 /* func_801A46E8 */
 /* Steps over the records of one if-chain branch up to its end code, or stops at the next else-if. */
+/* func_801A46E8 */
 MATCH u8* Area_SkipSetupChainBody(u8* cursor) {
     u8 keep_going;
     u8 opcode;

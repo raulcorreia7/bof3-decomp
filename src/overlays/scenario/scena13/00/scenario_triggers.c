@@ -466,6 +466,7 @@ MATCH s8 Scene_Scenario13TestArriveTrigger(s32 x, s32 y) {
     return 0;
 }
 
+/* func_801FBB78 */
 MATCH static void Scene_JoinPartyRyuAdultPecoMomo(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_PECO, EMI_FAMILY_PL);
     g_Game.party_size = 0;
@@ -516,6 +517,7 @@ MATCH static void Party_RestoreSavedParty(void) {
     }
 }
 
+/* func_801FBD84 */
 MATCH static void Scene_SetPartyRyuAdultMomoNinaAdult(void) {
     SCENE_SET_PARTY(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_NINA_ADULT);
 }

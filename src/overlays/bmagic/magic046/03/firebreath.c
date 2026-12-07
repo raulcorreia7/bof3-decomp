@@ -319,6 +319,7 @@ MATCH static void BMagic_FirebreathBreathMoteDrawFlare(void) {
 
 static const StepHandlers3 D_801EEC1C = {{BMagic_FirebreathBreathMoteStart, BMagic_FirebreathBreathMoteFlow, BMagic_FirebreathBreathMoteFade}};
 
+/* D_801EFF34 */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_FirebreathBreathUpdate, Effect_DispatchStep};
 
 BattleEffect D_801EFF3C[48] = {0};

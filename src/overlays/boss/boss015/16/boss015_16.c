@@ -33,10 +33,12 @@ MATCH static void Boss_DoNothing_800C18E8(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C1928 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
+/* func_800C1930 */
 MATCH static void Boss_ChooseBattleEnding(void) {
     if BATTLE_IS_VICTORY () {
         g_ScriptVars[0] = 0x4B;
@@ -46,8 +48,10 @@ MATCH static void Boss_ChooseBattleEnding(void) {
     }
 }
 
+/* func_800C197C */
 MATCH static void Boss_EndBattle(void) {
     func_800AC934(1);
 }
 
+/* D_800C19E0 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C18E0, Boss_DoNothing_800C18E8};

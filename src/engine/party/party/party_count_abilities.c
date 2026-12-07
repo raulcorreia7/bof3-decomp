@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Selects one ability panel by type (or the shared default table), then counts its nonzero entries. */
+/* func_801664A0 */
 MATCH u8 Party_CountAbilities(u8 character_index, u8 ability_type, u8 mode) {
     Character* record;
     u8*        table;

@@ -5,6 +5,7 @@
 /* The height of corner `n` (0-3) of one map cell word: a byte each, read from the whole word. */
 #define AREA_CELL_CORNER(cell, n) ((cell) >> ((n) * 8))
 
+/* func_8015477C */
 MATCH s16 Area_HeightSample(s32 x, s32 y) {
     s8   corner[4];
     s32  lower;
@@ -97,6 +98,7 @@ MATCH s16 Area_HeightSample(s32 x, s32 y) {
 
 /* The height step at the 16.16 point (x, y) for one facing: 0 off the grid, the corner rise on a
  * half-cell edge, else the slope between the corners `mode` picks; byte 0 of the scratchpad says if it is one. */
+/* func_80154ABC */
 MATCH s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
     s8   corner[4];
     s8   first;
@@ -219,6 +221,7 @@ MATCH s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
 }
 
 /* Latches the active mode's sub-state flag into g_AreaHeightOffsetEnabled. */
+/* func_80154ED0 */
 MATCH void Area_HeightEnableOffset(void) {
     s32 flag;
 
@@ -233,6 +236,7 @@ MATCH void Area_HeightEnableOffset(void) {
 }
 
 /* Samples the ground height at the point with the mode's height offset latched, then clears the latch. */
+/* func_80154F28 */
 MATCH s16 Area_HeightRead(s32 x, s32 y) {
     s16 dist;
 
@@ -243,6 +247,7 @@ MATCH s16 Area_HeightRead(s32 x, s32 y) {
 }
 
 /* Reads the mode's map value for the point through Area_HeightGet and clears the mode's sub-state flag before returning it. */
+/* func_80154F78 */
 MATCH s32 Area_HeightReadStep(s32 x, s32 y, u8 mode) {
     s16 dist;
 

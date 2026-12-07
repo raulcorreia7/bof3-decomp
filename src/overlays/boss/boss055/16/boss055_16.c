@@ -306,10 +306,12 @@ MATCH static void Boss_SpawnEnemyEffect(u8 mode, u8 index) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C24D8 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
+/* func_800C24E0 */
 MATCH static void Boss_ChooseBattleEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
         BOSS_SEND_PARTY_TO_ENDING_POSE(0)
@@ -323,6 +325,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
     Battle_EndDefeat();
 }
 
+/* func_800C26B4 */
 MATCH static void Boss_EndBattle(void) {
     Battle_ShowActorEntry(0);
 }

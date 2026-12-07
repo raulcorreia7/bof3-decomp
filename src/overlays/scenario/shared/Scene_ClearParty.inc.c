@@ -1,4 +1,5 @@
 /* Clear the party state's party order, battle order and party count, set the menu flags' low three bits, then run the effect callback. */
+/* func_801F84AC (scena16), func_801FC8FC (scena00) */
 MATCH static void Scene_ClearParty(void) {
     u8 flags;
 

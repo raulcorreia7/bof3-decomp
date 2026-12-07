@@ -141,12 +141,17 @@ MATCH static void BMagic_FireblastDrawGlow(void) {
 
 /* func_801F0758 */
 
+/* D_801F07C0 */
 Callback g_BMagicFireblastTargetStepHandlers[4] = {BMagic_FireblastTargetSpawn, BMagic_FireblastTargetHit, Effect_StepOnOwnTickFlag, BMagic_FireblastTargetEnd};
 
+/* D_801F07D0 */
 static Callback s_BMagicFireblastSlotModeHandlers[2] = {BMagic_FireblastFlameUpdate, BMagic_FireblastGlowUpdate};
 
+/* D_801F07D8 */
 static Callback s_BMagicFireblastFlameStepHandlers[4] = {Effect_StartAtTarget, BMagic_FireblastFlameGrow, Effect_CountUpAndMarkBattler, Effect_CountDownByTwoEndAtOne};
 
+/* D_801F07E8 */
 static Callback s_BMagicFireblastGlowStepHandlers[4] = {Effect_AppearAtTarget, BMagic_FireblastGlowGrow, Effect_StepOnTickFlag, Effect_TickCounter};
 
+/* D_801F07F8 */
 BattleEffect g_BMagicFireblastEffects[48] = {0};

@@ -18,6 +18,7 @@ MATCH void Area_Update(void) {
  */
 /* func_801F360C (area115), func_801F3620 (area121), func_801F416C * (area088), func_801F363C (area087),
    func_801F3578 (area151), func_801F36CC (area104) */
+/* func_801F34CC (area152), func_801F353C (area033), func_801F3578 (area151), func_801F3608 (area016, area045), func_801F360C (area115), func_801F3620 (area121), func_801F363C (area087), func_801F3640 (area065), func_801F36CC (area104), func_801F416C (area088) */
 MATCH void Area_SlideHUDBannerLeft(void) {
     Actor* work;
     s16    origin_x;

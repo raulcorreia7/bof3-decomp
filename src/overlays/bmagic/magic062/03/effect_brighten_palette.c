@@ -238,6 +238,8 @@ MATCH static void func_801EFE74(void) {
     }
 }
 
+/* D_801F0C10 */
 Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_CelerityAuraUpdate, BMagic_DispatchEffectStepAt5};
+/* D_801F0C18 */
 static Callback s_BMagicCelerityAuraStepHandlers[9] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero,   Effect_CountDownAndStep, Effect_LaunchFromRing, func_801EFD80,
                                                        func_801EFE74,         BMagic_SteroidsSpikeSpin,       BMagic_SteroidsSpikeOrbit};

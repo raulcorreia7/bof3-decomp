@@ -217,8 +217,10 @@ MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
+/* D_801EEC18 */
 static const StepHandlers4 s_BMagicChlorineCopyStepHandlers = {{Effect_SetDuration, BMagic_ChlorineCopyPlay, func_801EF814, Effect_End}};
 
+/* D_801EF89C */
 Callback g_BMagicEffectModeHandlers[2] = {func_801EF120, BMagic_ChlorineCopyTask};
 
 static Callback D_801EF8A4[3] = {BMagic_ChlorineCloudStart, Effect_CountUpTimersByTwoNextStep, Effect_CountDownTimer};

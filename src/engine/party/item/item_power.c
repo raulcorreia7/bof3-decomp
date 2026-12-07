@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Returns the power of the weapon or armor row `item` selects. */
+/* func_80166034 */
 MATCH u8 Item_GetPower(u8 category, u8 item) {
     switch (category) {
         case ITEM_CATEGORY_ITEM:

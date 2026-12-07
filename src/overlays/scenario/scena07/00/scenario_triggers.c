@@ -651,6 +651,7 @@ MATCH static void Scene_Mode6BeginAtStep10(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungNinaYoungMomo.inc.c"
 
+/* func_801FDB80 */
 MATCH static void Scene_SetPartyRyuYoungNinaYoungGarr(void) {
     SCENE_SET_PARTY_NO_RESTAGE(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR);
 }

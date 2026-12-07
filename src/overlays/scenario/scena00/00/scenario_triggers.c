@@ -322,6 +322,7 @@ MATCH static void func_801FC3A0(void) {
 }
 
 /* The scenario entity-handler table, indexed by byte 0x7A of the entity record. */
+/* D_801FCA84 */
 static SceneActorCallback s_SceneActorDispatch[] = {(SceneActorCallback)Scene_ModeIdle_801FC810, (SceneActorCallback)Scene_ClearParty};
 
 /* func_801FC7D0. Not Scene_DispatchActor.h: that body reads the global g_SceneActorDispatch, and this table is file-local. */
@@ -339,6 +340,7 @@ MATCH static void Scene_ModeIdle_801FC810(void) {
 }
 
 /* Step trigger: entry_08 of the scenario, called by Area_IsStepBlocked with its handler_x (x >> 16 is compared with the column). */
+/* func_801FC818 */
 MATCH s32 Scene_TestStepTrigger(s32 x) { /* func_801FC818 */
     if ((g_GameArea.area_id == AREA_ID_DAUNA_MINE_WORKER) && (FIX_INT(x) == 43) && (SYS_TestFlag(g_SceneFlags, 6) != 0)) {
         g_ScenarioState.step     = 7;

@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Initializes the record header bytes and resolves the halfword at SLUS_LOAD_ADDRESS indexed by g_UIMessageRequest into the two record pointers. */
+/* func_801514D0 */
 MATCH void UI_MessageStartRequest(void) {
     s32 entry;
 

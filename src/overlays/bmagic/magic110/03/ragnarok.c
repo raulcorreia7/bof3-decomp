@@ -355,6 +355,7 @@ MATCH static void func_801F00D8(void) {
     }
 }
 
+/* func_801F0138 */
 MATCH static void Effect_SetActorMatrix_801F0138(void) {
     SVECTOR pos;
     SVECTOR rot;
@@ -388,8 +389,10 @@ MATCH static void BMagic_RagnarokDrawSpark(void) {
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_FT4));
 }
 
+/* D_801F046C */
 Callback g_BMagicEffectModeHandlers[3] = {BMagic_RagnarokSpriteChild, func_801EF7B4, BMagic_RagnarokSparkRun};
 
+/* D_801F0478 */
 static Callback s_BMagicRagnarokSpriteChildStepHandlers[5] = {Effect_CountDownTimerStep, BMagic_RagnarokSpriteInit, BMagic_RagnarokSpriteRise, BMagic_RagnarokSpriteClimb, BMagic_RagnarokSpriteLeave};
 Callback        D_801F048C[4]                              = {BMagic_RagnarokRingInit, BMagic_RagnarokRingGrow, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
 static Callback D_801F049C[2]                              = {BMagic_RagnarokSparkInit, func_801F00D8};

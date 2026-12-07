@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Clears one rectangular display region. */
+/* func_8014E564 */
 MATCH void GFX_ClearRect(s16 x, s16 y, s16 width, s16 height) {
     RECT rect;
 
@@ -10,6 +11,7 @@ MATCH void GFX_ClearRect(s16 x, s16 y, s16 width, s16 height) {
 }
 
 /* Appends the current prim to one OT head and advances the shared prim cursor when the requested byte count still fits in the active buffer. */
+/* func_8014E5A0 */
 MATCH void GFX_AddPrim(u32 ot_index, u32 prim_size) {
     u8* prim;
     u8  size;

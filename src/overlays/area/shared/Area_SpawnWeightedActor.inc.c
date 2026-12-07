@@ -8,6 +8,7 @@ extern u16           D_80145FB8;
 extern AreaSpawnCell g_AreaSpawnPositions[];
 extern u8            g_AreaSpawnWeights[];
 
+/* func_801F2C04 (area020, area029, area063, area064, area072, area073, area110, area124), func_801F3504 (area125) */
 MATCH static void Area_SpawnWeightedActor(void) {
     u8  roll;
     s32 count;

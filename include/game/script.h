@@ -44,6 +44,7 @@ typedef s32 (*ScriptVarOpCallback)(u8* operand);
 typedef u8* ScriptStream;
 
 /* The script variable bytes at 0x80146864. */
+/* D_80146864 */
 extern u8  g_ScriptVars[4];
 /* The same four bytes as one word. */
 extern u32 g_ScriptVarsWord;

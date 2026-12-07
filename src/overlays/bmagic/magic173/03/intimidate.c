@@ -433,7 +433,10 @@ MATCH static void BMagic_IntimidateDrawImpactBurst(void) {
     }
 }
 
+/* D_801F0990 */
 static Callback s_BMagicIntimidateStreakStepHandlers[4] = {BMagic_IntimidateStreakPlace, BMagic_IntimidateStreakFly, BMagic_IntimidateStreakSlide, Effect_EndTrail};
+/* D_801F09A0 */
 static Callback s_BMagicIntimidateImpactStepHandlers[4] = {BMagic_IntimidateImpactPlace, BMagic_IntimidateImpactRise, BMagic_IntimidateImpactPlay, Effect_TickOnTimerZero};
 
+/* D_801F09B0 */
 BMagicTrailPoint BMagic_Trail[2][32] = {0};

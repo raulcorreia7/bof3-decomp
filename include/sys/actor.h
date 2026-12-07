@@ -320,6 +320,7 @@ ASSERT_SIZE(ActorTurnRamp, 0x10);
 
 /* D_80146884 */
 extern Actor* g_CurrentActor; /* 0x80146884 */
+/* D_80146888 */
 extern Actor  g_Actors[ACTOR_COUNT];
 
 /* D_80143F48: the actor the area scroll script runs on (Actor_ScrollScriptStep). */
@@ -327,6 +328,7 @@ extern Actor g_ScrollActor;
 
 /* The four party rows that follow the actor table; scripts and overlays index them by party slot. */
 #define PARTY_ACTOR_COUNT 4
+/* D_80147A58 */
 extern Actor g_PartyActors[PARTY_ACTOR_COUNT];
 
 /* D_80147CB8 */

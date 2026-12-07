@@ -63,6 +63,7 @@ MATCH static void BMagic_DragonBreathStart(void) {
 /* func_801EEE68 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+/* func_801EEEAC */
 MATCH static void BMagic_UpdateDragonBreath(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), step, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -183,6 +184,7 @@ MATCH static void BMagic_DragonBreathBeamEnd(void) {
 }
 
 /* Lays the dragon breath on the caster's screen point. */
+/* func_801EF414 */
 MATCH static void BMagic_DrawDragonBreath(void) {
     POLY_G4* prim;
     s32      tpage;
@@ -345,5 +347,6 @@ MATCH static void func_801F06E8(u8 count) {
     MAGIC121_DRAW_BOLT(count, -0x400);
 }
 
+/* D_801F0C38 */
 Callback g_BMagicEffectModeHandlers[8] = {BMagic_UpdateDragonBreath,     BMagic_DragonBreathBeamAim,  BMagic_DragonBreathBeamWiden, BMagic_DragonBreathBeamHit,
                                           Effect_CountUpWorkByteAndStep, BMagic_DragonBreathBeamHold, BMagic_DragonBreathBeamWait,  BMagic_DragonBreathBeamEnd};

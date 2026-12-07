@@ -381,5 +381,7 @@ MATCH static void BMagic_TsunamiRingSetMatrix(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
+/* D_801F0064 */
 Callback        g_BMagicEffectModeHandlers[2]      = {BMagic_TsunamiWaveUpdate, BMagic_DispatchEffectStepAt7};
+/* D_801F006C */
 static Callback s_BMagicTsunamiWaveStepHandlers[5] = {BMagic_TsunamiWaveStart, BMagic_TsunamiWaveRise, BMagic_TsunamiWaveGrow, BMagic_TsunamiWaveShrink, BMagic_TsunamiWaveEnd};

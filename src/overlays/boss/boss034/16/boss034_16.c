@@ -236,6 +236,7 @@ MATCH static void func_800C22D0(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C2378 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
@@ -243,6 +244,7 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_ChooseBattleEnding.inc.c"
 
+/* func_800C23CC */
 MATCH static void Boss_EndBattle(void) {
 }
 
@@ -303,16 +305,21 @@ u8 D_800C26B8[12] = {0x00, 0x00, 0x01, 0x01, 0x02, 0x02, 0x01, 0x01, 0x03, 0x03,
 
 u16 D_800C26C4[4] = {0x0600, 0x0600, 0xFFFF, 0xFFFF};
 
+/* D_800C26CC */
 Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                                    Boss_RunStep,         Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
+/* D_800C26FC */
 Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, func_800C18FC, Battle_EnemyRunHPChange};
 
 Callback D_800C2714[7]                    = {func_800C1940, func_800C199C, func_800C1A78, func_800C1B40, func_800C1C44, func_800C1CBC, Boss_StepScriptAnimation};
+/* D_800C2730 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing_800C1D98, Boss_DoNothing, Boss_DoNothing_800C1DA8};
 
+/* D_800C273C */
 Callback g_BossModeEnemy2Handlers[12] = {Boss_InitEnemyActionEnemy2,  Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
                                          Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
                                          Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
 
+/* D_800C276C */
 Callback g_BossEnemyScriptEnemy2ModeHandlers[3] = {Boss_DoNothing_800C1E90, Boss_DoNothing_800C1E98, Boss_DoNothing_800C1EA0};

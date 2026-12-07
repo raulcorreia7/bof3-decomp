@@ -1,5 +1,6 @@
 /* Returns the first party member whose offset position lies within its reach of (x, y), or -1. */
 /* Area_FindMemberAt (area086, area112) */
+/* func_801F34F8 (area086), func_801F3BE4 (area112) */
 MATCH static s8 Area_FindMemberAt(s32 x, s32 y) {
     s32 i;
     s32 sx;

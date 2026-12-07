@@ -623,4 +623,5 @@ MATCH static void Area_RelayPlatformInit(void) {
     }
 }
 
+/* D_801F4890 */
 Callback g_AreaModeHandlers[3] = {Area_RingGrowStart, Area_RingGrowRun, Area_ClearActor};

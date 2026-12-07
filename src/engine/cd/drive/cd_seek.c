@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Seeks the CD reader and flags completion. */
+/* func_80162E18 */
 MATCH void CD_Seek(void) {
     u16* counter;
 

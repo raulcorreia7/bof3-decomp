@@ -135,6 +135,8 @@ MATCH u8 func_801B0E44(void) {
     }
 }
 
+/* D_80195F90 */
 char g_UIListCountFormat[8]     = "*%2d";
 /* The format that prints an ability row's cost. */
+/* D_80195F98 */
 char g_UIListAbilityRowFormat[] = "%2d";

@@ -4,6 +4,7 @@
 void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 shade_mode);
 
 /* Draws one party member's status window from g_Characters. */
+/* func_801D376C */
 MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shaded, s32 unused) {
     Character* records;
     Character* stats;
@@ -147,6 +148,7 @@ MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 co
 
 #include "overlays/menu/shared/Menu_DrawEquipStatWindow.inc.c"
 
+/* D_801D0D40 */
 const char g_MenuInventoryCountFormat[] = "%3d/%3d";
 const u8   D_801D0D48[4]                = {0, 0, 0, 0};
 

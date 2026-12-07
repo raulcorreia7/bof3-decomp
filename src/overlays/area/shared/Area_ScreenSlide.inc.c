@@ -8,7 +8,7 @@ MATCH void Area_WorldMapAdvanceAreaWhenPartyNear(void) {
 
 /* Slides the actor screen origin by 0x10 and advances the step at 0x80. */
 /* func_801F2F34 (area147) */
-/* func_801F2FA4 (area148) */
+/* func_801F2F34 (area147), func_801F2FA4 (area148) */
 MATCH void Area_SlideScreenToEdge(void) {
     Actor* work;
     u16    screen_y;

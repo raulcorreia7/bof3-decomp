@@ -67,6 +67,7 @@ MATCH static void Effect_SparkleDrawWedges(u16 angle, u16 radius) {
 
 /* Draws the disc of the current sparkle as eight POLY_G3 wedges around its screen point. */
 /* Effect_SparkleDrawDisc (magic070, magic071, magic072, magic073, magic074, magic162, magic168) */
+/* func_801EFCD8 (magic162, magic168), func_801EFCDC (magic070, magic071, magic072), func_801F00B0 (magic074), func_801F00C4 (magic073) */
 MATCH static void Effect_SparkleDrawDisc(void) {
     POLY_G3* prim;
     s32      i;

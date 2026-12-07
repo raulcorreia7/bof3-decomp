@@ -5,6 +5,7 @@
     Party_BattlersBuild(PARTY_ORDER_FIELD);                                         \
     Party_MemberJoin(CHAR_ID_NINA_YOUNG)
 
+/* func_801FD460 (scena05), func_801FE15C (scena06) */
 MATCH void Scene_JoinNina(void) {
     SCENE_JOIN_NINA();
 }

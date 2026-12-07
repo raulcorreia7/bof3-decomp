@@ -5,6 +5,7 @@
 
 /* Draws the area148 floor quad once per part row, then the extra quad the work
  * record's unk_32 row selects, and queues each part's cell primitive. */
+/* func_801F31AC */
 MATCH void Area_Update(s32 arg) {
     POLY_FT4* prim;
     long      depth;

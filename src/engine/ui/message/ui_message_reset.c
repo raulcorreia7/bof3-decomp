@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Resets the front-end selection state: clears the area request handshake, keeps only the pending bit of the flags word, consumes one byte from a type-12 resource stream, then requests menu 0 mode 0 and arms the front-end entry. */
+/* func_80150304 */
 MATCH void UI_MessageReset(void) {
     u8* base;
     u8* cursor;

@@ -1,8 +1,10 @@
 /* scena10: one source file; the bytes show no boundary inside this image. */
 #include "scena10_00.h"
 
+/* D_801F6C00 */
 const u32 g_SceneOverlayHeader = 0X010F;
 
+/* D_801F6C04 */
 const char g_FormatString[4] = "%s";
 
 const char D_801F6C08[8] = "%02d";
@@ -20,6 +22,7 @@ static u8   func_801FE2B0(void);
 static u16  Scene_Mode2MemberMessage(void);
 static u16  Scene_Mode3MemberMessage(void);
 
+/* func_801F6FAC */
 MATCH void Scene_PartsWindowsStart(void) {
     Actor* work;
 
@@ -37,6 +40,7 @@ MATCH void Scene_PartsWindowsStart(void) {
 }
 
 /* Grows the three window outlines with the actor timer; mode 2 once all six sides are full. */
+/* func_801F7068 */
 MATCH void Scene_PartsWindowsGrow(void) {
     u8  i;
     u8  count;
@@ -71,6 +75,7 @@ MATCH void Scene_PartsWindowsGrow(void) {
     }
 }
 
+/* func_801F719C */
 MATCH void Scene_PartsWindowsShow(void) {
     u8 i;
 
@@ -101,6 +106,7 @@ MATCH void Scene_PartsWindowsShow(void) {
     }
 }
 
+/* func_801F73EC */
 MATCH void Scene_PartsWindowsShrink(void) {
     s32 width;
     s32 height;
@@ -145,6 +151,7 @@ static void Scene_ModeEnterAreaSetup(void);
 static void Scene_SpawnFromRecord(void);
 static void Scene_ShakeCameraY(void);
 
+/* func_801F755C */
 MATCH void Scene_PartsBoardStart(void) {
     SELF(Actor)->vars[3] = 0x4E;
     Scene_PartsWindowsStart();
@@ -152,6 +159,7 @@ MATCH void Scene_PartsBoardStart(void) {
 }
 
 /* Item panel step: move the cursor, switch panel, or move one of the selected item into the stock at D_80144908. */
+/* func_801F7590 */
 MATCH void Scene_PartsBoardSelect(void) {
     Scene_PartsBoardDrawWindow();
     if (g_PadStates[0].pressed & (PADLup | PADLdown)) {
@@ -185,6 +193,7 @@ MATCH void Scene_PartsBoardSelect(void) {
     }
 }
 
+/* func_801F7758 */
 MATCH void Scene_PartsBoardShow(void) {
     RectU16* rect;
 
@@ -200,6 +209,7 @@ MATCH void Scene_PartsBoardShow(void) {
 }
 
 /* Draw the item panel background at (x, y) and, on each of the eight rows, the glyph for each owned item up to three. */
+/* func_801F781C */
 MATCH static void Scene_PartsBoardDrawFrame(u16 x, u16 y, u16 width, u16 height) {
     POLY_FT4* prim;
     u8        i;
@@ -231,6 +241,7 @@ MATCH static void Scene_PartsBoardDrawFrame(u16 x, u16 y, u16 width, u16 height)
     } while (i < 8);
 }
 
+/* func_801F79E8 */
 MATCH static void Scene_PartsBoardDrawCorner(u16 x, u16 y) {
     POLY_FT4* prim;
 
@@ -244,6 +255,7 @@ MATCH static void Scene_PartsBoardDrawCorner(u16 x, u16 y) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
+/* func_801F7AD4 */
 MATCH static void Scene_PartsBoardDrawCounts(void) {
     RectU16* rect;
     u8*      record;
@@ -289,6 +301,7 @@ MATCH static void func_801F7C34(void) {
 }
 
 /* Draw the "Choose parts" window with its item list and cursor, then place and step the cursor actor. */
+/* func_801F7DDC */
 MATCH static void Scene_PartsBoardDrawWindow(void) {
     UI_WindowDraw(g_ItemWindowBoxes[3].box.x, g_ItemWindowBoxes[3].box.y, g_ItemWindowBoxes[3].box.w, g_ItemWindowBoxes[3].box.h, UI_WINDOW_STYLE_TRANSLUCENT, g_WindowStyle);
     sprintf(g_UITextFormatBuffer, g_FormatString, D_801FE874);
@@ -416,6 +429,7 @@ MATCH void Scene_ModeEnterArea(void) {
     D_80146872 = 2;
 }
 
+/* func_801F8550 */
 MATCH static void Scene_ModeEnterAreaSetup(void) {
     Game_SetScriptActive();
     Scene_SetupParty(0);
@@ -447,6 +461,7 @@ MATCH void Scene_ModeIdle(void) {
 }
 
 /* Runs one step of a scena10 scene script, picked by g_ScenarioState.step: spawns its actors, greys the palette and moves the camera. */
+/* func_801F86D8 */
 MATCH void Scene_Mode1Run(void) {
     u32           row;
     u32           col;
@@ -595,6 +610,7 @@ MATCH void Scene_Mode1Run(void) {
 }
 
 /* Step script: the cutscene actors, timers and music cues that end with scene flag 8. */
+/* func_801F8C00 */
 MATCH void Scene_Mode2Run(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
@@ -867,6 +883,7 @@ MATCH void Scene_Mode2Run(void) {
 }
 
 /* Step script: camera-actor cuts, the scene messages and the stream that end with scene flags 0xA and 0xB. */
+/* func_801F95B8 */
 MATCH void Scene_Mode3Run(void) {
     s16 message;
 
@@ -1047,6 +1064,7 @@ MATCH void Scene_Mode3Run(void) {
     }
 }
 
+/* func_801F9FC4 */
 MATCH static void Scene_SpawnFromRecord(void) {
     g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
     if (g_ScratchPad.cells.halves[0] != 255) {
@@ -1055,6 +1073,7 @@ MATCH static void Scene_SpawnFromRecord(void) {
 }
 
 /* The scene's opening message handshake, its spawned actors and the map transition. */
+/* func_801FA010 */
 MATCH void Scene_Mode4Run(void) {
     u8 i;
     u8 message_index;
@@ -1212,6 +1231,7 @@ step_zero:
     g_ScenarioState.sub_step = 0;
 }
 
+/* func_801FA5EC */
 MATCH static u8 Scene_FirstPartCount(void) {
     u8 i;
     u8 count;
@@ -1225,6 +1245,7 @@ MATCH static u8 Scene_FirstPartCount(void) {
     return 0;
 }
 
+/* func_801FA644 */
 MATCH static s32 Scene_HasEnoughParts(void) {
     if (((D_80144908[0] >= 2) && (D_80144908[2] >= 3) && (D_80144908[3] >= 2) && (D_80144908[5] != 0)) && (D_80144908[7] >= 2)) {
         return 1;
@@ -1232,6 +1253,7 @@ MATCH static s32 Scene_HasEnoughParts(void) {
     return 0;
 }
 
+/* func_801FA6BC */
 MATCH void Scene_Mode5Run(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
@@ -1305,6 +1327,7 @@ MATCH void Scene_Mode5Run(void) {
 }
 
 /* Scene 10's step script: one case per g_ScenarioState.step. */
+/* func_801FA98C */
 MATCH void Scene_Mode6Run(void) {
     u8 slot;
 
@@ -1892,6 +1915,7 @@ MATCH void Scene_Mode6Run(void) {
     Scene_ShakeCameraY();
 }
 
+/* func_801FC220 */
 MATCH static void Scene_ShakeCameraY(void) {
     if (D_801FE9DC != 0) {
         s8 step                  = D_801FE94C[g_FrameCount & 0x3];
@@ -1900,6 +1924,7 @@ MATCH static void Scene_ShakeCameraY(void) {
     }
 }
 
+/* func_801FC280 */
 MATCH void Scene_Mode7Run(void) {
     u8 i;
 
@@ -2038,6 +2063,7 @@ MATCH void Scene_Mode7Run(void) {
     }
 }
 
+/* func_801FC830 */
 MATCH void Scene_Mode10Run(void) {
     if (g_ScenarioState.sub_step == 1) {
         if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -2049,6 +2075,7 @@ MATCH void Scene_Mode10Run(void) {
     }
 }
 
+/* func_801FC8A0 */
 MATCH void Scene_Mode11Run(void) {
     if (g_ScenarioState.sub_step == 0x23) {
         Game_ClearScriptActive();
@@ -2059,6 +2086,7 @@ MATCH void Scene_Mode11Run(void) {
     }
 }
 
+/* func_801FC900 */
 MATCH void Scene_Mode12Run(void) {
     u16* timer;
 
@@ -2256,14 +2284,17 @@ MATCH void func_801FCD80(void) {
     }
 }
 
+/* func_801FD278 */
 MATCH static u16 Scene_Mode5MemberMessage(void) {
     SCENA10_PARTY_LOOKUP(4, D_801FE950, D_801FE954, 0);
 }
 
+/* func_801FD31C */
 MATCH static u16 Scene_Mode2MemberMessage(void) {
     SCENA10_PARTY_LOOKUP(5, D_801FE95C, D_801FE964, 0);
 }
 
+/* func_801FD3C0 */
 MATCH static u16 Scene_Mode3MemberMessage(void) {
     SCENA10_PARTY_LOOKUP(3, D_801FE970, D_801FE974, 0xFFFF);
 }
@@ -2271,11 +2302,13 @@ MATCH static u16 Scene_Mode3MemberMessage(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
+/* func_801FD4A4 */
 MATCH static void Scene_SetupParty1(void) {
     Game_SetScriptActive();
     Scene_SetupParty(1);
 }
 
+/* func_801FD4CC */
 MATCH static void Scene_SetupParty4(void) {
     Game_SetScriptActive();
     Scene_SetupParty(4);
@@ -2301,6 +2334,7 @@ MATCH static void func_801FD568(Actor* actor) {
 }
 
 /* Pick up the item hidden at the actor's cell: add it to the inventory, mark its trigger and show the message. */
+/* func_801FD5C0 */
 MATCH static void Scene_PickUpItem(Actor* actor) {
     u8 i;
 
@@ -2327,6 +2361,7 @@ MATCH static void Scene_PickUpItem(Actor* actor) {
     } while (i < ARRAY_COUNT(D_801FE894));
 }
 
+/* func_801FD734 */
 MATCH static void Scene_SelectPickupScript(void) {
     u8 i;
 
@@ -2345,6 +2380,7 @@ MATCH static void Scene_SelectPickupScript(void) {
     } while (i < ARRAY_COUNT(D_801FE894));
 }
 
+/* func_801FD814 */
 MATCH static void Scene_SpawnPartsWindows(void) {
     u8 saved_slot;
 
@@ -2361,6 +2397,7 @@ MATCH static void Scene_SpawnPartsWindows(void) {
     }
 }
 
+/* func_801FD95C */
 MATCH static void Scene_SetupParty10(Actor* actor) {
     SCENA10_ACTOR_START(0xA, 0x1E, 0x13);
 }
@@ -2527,6 +2564,7 @@ MATCH static u8 func_801FE2B0(void) {
     return 0;
 }
 
+/* func_801FE314 */
 MATCH static void Scene_JoinPartyRyuAdultGarrNinaAdult(void) {
     SCENE_SET_PARTY_NO_RESTAGE(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_NINA_ADULT);
 }

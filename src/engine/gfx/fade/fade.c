@@ -327,6 +327,7 @@ loop:
 }
 
 /* Fades the full-screen tint in a loop, then exits the callback thread. */
+/* func_8014F514 */
 MATCH static void GFX_FadeRunBlack(s32 delta, s32 semi_trans, s32 order) {
     s16 delta16;
     s16 level;
@@ -360,6 +361,7 @@ MATCH static void GFX_FadeRunBlack(s32 delta, s32 semi_trans, s32 order) {
 }
 
 /* Fades the full-screen tint in a loop, then exits the callback thread. */
+/* func_8014F5F0 */
 MATCH static void GFX_FadeRunWhite(s32 delta, s32 semi_trans, s32 order) {
     s32 step;
     s16 delta16;
@@ -401,6 +403,7 @@ MATCH static void GFX_FadeRunWhite(s32 delta, s32 semi_trans, s32 order) {
 }
 
 /* Draws a draw-mode primitive for blend_mode and a full-screen tint tile shaded by level >> 7. */
+/* func_8014F704 */
 MATCH static s32 GFX_FadeUpdateScreen(u16* level, s32 delta, char semi_trans, u32 order, u8 blend_mode) {
     TILE* sprite;
     u16   tpage;

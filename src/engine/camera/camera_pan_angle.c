@@ -9,6 +9,7 @@ MATCH void Camera_PanAngleUpdate(void) {
 
 /* func_8019A904 */
 /* Sets the per-frame step from the camera angle to the actor's angle over its timer frames, then starts the step mode. */
+/* func_8019A904 */
 MATCH void Camera_PanAngleStart(void) {
     Actor* work;
     s32    start_x;
@@ -32,6 +33,7 @@ MATCH void Camera_PanAngleStart(void) {
 
 /* func_8019AA44 */
 /* Adds the step to the camera angle for each of the timer frames, then moves to the end mode. */
+/* func_8019AA44 */
 MATCH void Camera_PanAngleStep(void) {
     Actor*  work;
     Angle3* angle;
@@ -51,6 +53,7 @@ MATCH void Camera_PanAngleStep(void) {
 
 /* func_8019AAFC */
 /* Sets the camera angle to the actor's angle, clears the camera-moving flag and frees the actor. */
+/* func_8019AAFC */
 MATCH void Camera_PanAngleEnd(void) {
     Actor* work;
     u8*    flags;

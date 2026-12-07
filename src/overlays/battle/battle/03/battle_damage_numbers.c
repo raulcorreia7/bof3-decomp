@@ -192,6 +192,7 @@ typedef struct {
     s16 y;
 } BattleDigitRoll;
 
+/* func_801E62BC */
 MATCH static void Battle_DrawRollingDigits(u8 palette) {
     BattleDigitRoll* view;
     BattleDigitRoll* loop_view;

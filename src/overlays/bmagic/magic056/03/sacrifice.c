@@ -207,6 +207,7 @@ MATCH static void BMagic_SacrificeShadowUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(s_BMagicSacrificeShadowStepHandlers, BMagic_SacrificeDrawShadow);
 }
 
+/* func_801EFAD8 */
 MATCH static void Effect_CopyBattlerCoords_801EFAD8(void) {
     BMAGIC_COPY_BATTLER_COORDS();
 }
@@ -414,11 +415,15 @@ MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
+/* D_801EEC10 */
 static const StepHandlers9 s_BMagicSacrificeCloneStepHandlers = {{BMagic_SacrificeCloneStart, Effect_PrimeTintOnScriptReady, BMagic_SacrificeCloneHide, BMagic_SacrificeCloneShow,
                                                                   BMagic_SacrificeCloneCast, BMagic_SacrificeCloneHold, BMagic_SacrificeCloneVanish, BMagic_SacrificeCloneReturn, Effect_End}};
 
+/* D_801F0744 */
 Callback g_BMagicEffectModeHandlers[4] = {BMagic_SacrificeDomeUpdate, BMagic_SacrificeDomeUpdate, BMagic_SacrificeShadowUpdate, BMagic_SacrificeCloneUpdate};
 
+/* D_801F0754 */
 static Callback s_BMagicSacrificeDomeStepHandlers[3] = {Effect_CopyBattlerCoords, BMagic_SacrificeDomeExpand, BMagic_SacrificeDomeEnd};
 
+/* D_801F0760 */
 static Callback s_BMagicSacrificeShadowStepHandlers[4] = {Effect_CopyBattlerCoords_801EFAD8, BMagic_SacrificeShadowGrow, Effect_CountUpAndStepAt30, Effect_CountDownTimerCapped};

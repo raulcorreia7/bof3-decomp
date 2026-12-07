@@ -143,11 +143,13 @@ MATCH static void Area_AnswerFollowMe(void) {
 }
 
 /* Area_RingSlotsStart */
+/* func_801F34A8 */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* Area_StepSceneModes */
+/* func_801F34D8 */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }

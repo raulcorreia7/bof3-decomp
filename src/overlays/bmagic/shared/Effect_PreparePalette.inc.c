@@ -3,6 +3,7 @@ enum {
 };
 
 /* Prepares the selected battler palette. */
+/* func_801EEE88 (magic167), func_801EEF5C (magic076) */
 MATCH void Effect_PreparePalette(void) {
     PartyMember** selected;
 

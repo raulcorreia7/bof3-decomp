@@ -3,6 +3,7 @@
 
 /* func_801B8234 */
 /* Runs the walk transit sub-step the actor's unk_03 selects. */
+/* func_801B8234 */
 MATCH void Party_WalkTransitUpdate(void) {
     g_Game.current->u.field.mode.unsigned_value = 2;
     g_PartyWalkTransitStepHandlers[SELF(Actor)->vars[0]]();
@@ -10,6 +11,7 @@ MATCH void Party_WalkTransitUpdate(void) {
 
 /* func_801B828C */
 /* Marks the area entry active and starts the walk animation. */
+/* func_801B828C */
 MATCH void Party_WalkExitBegin(void) {
     g_AreaWalkFlags |= AREA_WALK_ENTRY_ACTIVE;
     Script_Request((SELF(Actor)->direction + 8));
@@ -20,6 +22,7 @@ MATCH void Party_WalkExitBegin(void) {
 
 /* func_801B830C */
 /* Walks the actor out and requests the area change on the third step. */
+/* func_801B830C */
 MATCH void Party_WalkExit(void) {
     u8 step;
 
@@ -38,6 +41,7 @@ MATCH void Party_WalkExit(void) {
 
 /* func_801B8394 */
 /* Places the actor a few steps back from its spot and starts the walk in. */
+/* func_801B8394 */
 MATCH void Party_WalkEnterBegin(void) {
     if (SELF(Actor)->voice_flags.scene_flag != 0) {
         SELF(Actor)->pos.x.fixed -= g_FacingOffsets[SELF(Actor)->direction].x * 0x60;
@@ -67,6 +71,7 @@ MATCH void Party_WalkEnterBegin(void) {
 
 /* func_801B8578 */
 /* Waits for the fade-in to end, then advances the sub-step. */
+/* func_801B8578 */
 MATCH void Party_WalkEnterFadeWait(void) {
     if (Area_StepFadeIn(8) & BYTE_MASK) {
         SELF(Actor)->vars[0] = (SELF(Actor)->vars[0] + 1);
@@ -75,6 +80,7 @@ MATCH void Party_WalkEnterFadeWait(void) {
 
 /* func_801B85C0 */
 /* Walks the actor in to its spot, then returns it to mode 1. */
+/* func_801B85C0 */
 MATCH void Party_WalkEnter(void) {
     u8  delay;
     u8* record;

@@ -212,6 +212,7 @@ MATCH void func_801F7960(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_SpawnActor.inc.c"
 
+/* func_801F7A18 */
 MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx){SCENE_SPAWN_ACTOR(D_801FC4C0)}
 
 /* func_801F7B5C */
@@ -591,6 +592,7 @@ MATCH static void Scene_Mode2Begin(void) {
 
 Callback D_801FC418[3] = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};
 
+/* D_801FC424 */
 Callback g_SceneStateHandlers[10] = {Scene_ModeIdle, func_801F7BA0, func_801F7FB8, Scene_OasisRun, Scene_CaerXhanLiftRun,
                                      func_801F9320,  func_801F9834, func_801FA9C8, Scene_ModeIdle, Scene_ModeIdle_801FB374};
 

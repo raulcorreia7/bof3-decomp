@@ -189,8 +189,10 @@ MATCH static void BMagic_SetTextItemName(u8 item_id, u8 category) {
     }
 }
 
+/* D_801EEC14 */
 static const StepHandlers4 s_BMagicPilferCloneStepHandlers = {{Effect_SetDuration, BMagic_PilferCloneRun, BMagic_PilferCloneMarkDamaged, Effect_End}};
 
 s8 D_801EF508[8] = {0, 1, 3, 6, 12, 16, 32, 32};
 
+/* D_801EF510 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_PilferCloneTask};

@@ -61,6 +61,7 @@ MATCH void Boss_DoNothing_800C19EC(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C1A2C */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
@@ -68,16 +69,19 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_ChooseBattleEnding.inc.c"
 
+/* func_800C1A80 */
 MATCH static void Boss_EndBattle(void) {
 }
 
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooksSet2.inc.c"
 
+/* func_800C1AC0 */
 MATCH static u8 Boss_RunBattleEventSet2(u32 mode) {
     return 0;
 }
 
+/* func_800C1AC8 */
 MATCH static void Boss_ChooseBattleEndingSet2(void) {
     if BATTLE_IS_VICTORY () {
         g_ScenarioState.sub_step = 10;
@@ -87,6 +91,7 @@ MATCH static void Boss_ChooseBattleEndingSet2(void) {
     }
 }
 
+/* func_800C1B14 */
 MATCH static void Boss_EndBattleSet2(void) {
 }
 
@@ -94,6 +99,7 @@ u8 D_800C1B1C[12] = {0x00, 0x00, 0x02, 0x02, 0x04, 0x04, 0x06, 0x06, 0x00, 0x00,
 
 u16 D_800C1B28[4] = {0x0600, 0xFFFF, 0x0601, 0xFFFF};
 
+/* D_800C1B30 */
 Callback g_BossModeHandlers[12] = {Boss_InitEnemy2,       Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                                    Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 

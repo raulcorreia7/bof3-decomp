@@ -433,4 +433,5 @@ MATCH static void func_801F841C(void) {
     }
 }
 
+/* D_801FE3E0 */
 Callback g_SceneFrameHandlers[3] = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};

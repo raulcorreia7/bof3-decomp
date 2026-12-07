@@ -7,6 +7,7 @@
 
 /* Draws the area139 floor quad: the cell primitive, the four corner vectors the GTE projects and
  * the tile words, then the next frame's cell primitive. */
+/* func_801F3F84 */
 MATCH void Area_Update(void) {
     POLY_FT4* prim;
     long      depth;

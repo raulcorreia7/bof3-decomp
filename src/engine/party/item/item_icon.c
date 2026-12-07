@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* An armor row's type (shield, helmet, body) is its icon index. */
+/* func_80165E04 */
 MATCH s32 Item_GetIcon(ItemCategory category, s32 item_id) {
     s32 category_byte;
 

@@ -388,9 +388,13 @@ MATCH static void Battle_UpdateEquipChoiceMode(void) {
     g_BattleEquipChoiceModeHandlers[g_Battle.ui_mode]();
 }
 
+/* D_800B4428 */
 Callback g_BattleItemCommandStepHandlers[12] = {
     Battle_UpdateItemCommandMode, Battle_SelectItem,     Battle_ResetItemSelection,  Battle_RouteItemTarget,        Battle_UpdateItemTargetMode,       Battle_UpdateItemTargetSideMode,
     Battle_UpdateEquipChoiceMode, Battle_RouteEquipItem, Battle_UpdateEquipItemMode, Battle_UpdateEquipCommandMode, Battle_AddMessageAndStep_800983C4, Battle_StartItemCommand};
+/* D_800B4458 */
 Callback g_BattleItemTargetModeHandlers[5]     = {Battle_StartItemTarget, Battle_SelectItemEnemyTarget, Battle_SelectItemPartyTarget, Battle_ConfirmItem, Battle_CancelItem};
+/* D_800B446C */
 Callback g_BattleItemTargetSideModeHandlers[4] = {Battle_SetItemTargetSide, Battle_ToggleItemTargetSide, Battle_ConfirmItem, Battle_CancelItem};
+/* D_800B447C */
 Callback g_BattleEquipChoiceModeHandlers[4]    = {Battle_ChooseEquipAction, Battle_SelectEquipSlot, Battle_SelectEquipChoice, Battle_SelectEquipItem};

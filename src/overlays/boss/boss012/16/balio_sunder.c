@@ -1,6 +1,7 @@
 /* boss012: one source file; the bytes show no boundary inside this image. */
 #include "boss012_16.h"
 
+/* D_800C1800 */
 OverlayHeader g_EmiOverlayHeader = {0x123};
 
 static void Boss_BalioSunderDeathDrawFade(s32 shade);
@@ -17,6 +18,7 @@ static void Boss_EndBattle(void);
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
 
 /* Boss_GarrInitEnemyScript */
+/* func_800C1848 */
 MATCH static void Boss_BalioSunderInitEnemyScript(void) {
     EnemyBattler* work;
     u8*           spad;
@@ -34,11 +36,13 @@ MATCH static void Boss_BalioSunderInitEnemyScript(void) {
 #include "overlays/boss/shared/Boss_RunStep.inc.c"
 
 /* Boss_BalioSunderUpdateDeathStep */
+/* func_800C18F8 */
 MATCH static void Boss_BalioSunderUpdateDeathStep(void) {
     SYS_DISPATCH_TASK(g_BossBalioSunderDeathStepHandlers, sub_step, g_Self);
 }
 
 /* Boss_AmmoniteUpdateStep */
+/* func_800C193C */
 MATCH void Boss_BalioSunderDeathWait(void) {
     if (Script_AnimStepLoop() != 0) {
         SELF(Actor)->vars[0] = 1;
@@ -46,6 +50,7 @@ MATCH void Boss_BalioSunderDeathWait(void) {
 }
 
 /* Boss_BalioSunderDeathStart */
+/* func_800C1978 */
 MATCH static void Boss_BalioSunderDeathStart(s32 mode) {
     g_Battle.flags |= BATTLE_STATE_EFFECT_LOADING;
     Script_AnimStepOnce();
@@ -62,6 +67,7 @@ MATCH static void Boss_BalioSunderDeathStart(s32 mode) {
 }
 
 /* Boss_BalioSunderDeathWipe */
+/* func_800C1A24 */
 MATCH static void Boss_BalioSunderDeathWipe(void) {
     Boss_BalioSunderDeathDrawStrip((u16)SELF(Actor)->gravity);
     Boss_BalioSunderDeathDrawFade((u16)SELF(Actor)->gravity);
@@ -72,6 +78,7 @@ MATCH static void Boss_BalioSunderDeathWipe(void) {
 }
 
 /* Boss_BalioSunderDeathEnd */
+/* func_800C1A90 */
 MATCH static void Boss_BalioSunderDeathEnd(void) {
     EnemyBattler* work;
 
@@ -104,10 +111,12 @@ MATCH static void Boss_DoNothing_800C1B60(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C1BA0 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
+/* func_800C1BA8 */
 MATCH static void Boss_ChooseBattleEnding(void) {
     u8* status;
     u8  bits;
@@ -123,12 +132,14 @@ MATCH static void Boss_ChooseBattleEnding(void) {
     }
 }
 
+/* func_800C1C00 */
 MATCH static void Boss_EndBattle(void) {
 }
 
 #include "overlays/battle/battle.h"
 
 /* Boss_BalioSunderDeathDrawStrip */
+/* func_800C1C08 */
 MATCH static void Boss_BalioSunderDeathDrawStrip(s32 mode) {
     SPRT*  sprt;
     Actor* task;
@@ -152,6 +163,7 @@ MATCH static void Boss_BalioSunderDeathDrawStrip(s32 mode) {
 }
 
 /* Boss_BalioSunderDeathDrawFade */
+/* func_800C1CD8 */
 MATCH static void Boss_BalioSunderDeathDrawFade(s32 shade) {
     POLY_FT4* poly;
     s32       bottom;

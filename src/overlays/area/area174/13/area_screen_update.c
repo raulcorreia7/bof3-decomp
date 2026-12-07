@@ -6,6 +6,7 @@
 /* Draws the area174 floor quad twice, once per sprite row: each pass spreads the
  * corners by the row's screen scale, squashes them to the ground, and queues the
  * draw mode, its cell primitive and the quad. */
+/* func_801F3958 */
 MATCH void Area_Update(void) {
     POLY_FT4*    prim;
     long         depth;

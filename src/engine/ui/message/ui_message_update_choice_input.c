@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Otherwise repeat-decoded input moves the choice cursor, wrapping at zero through D_801490C6. */
+/* func_80151210 */
 MATCH void UI_MessageUpdateChoiceInput(void) {
     s32 action;
 

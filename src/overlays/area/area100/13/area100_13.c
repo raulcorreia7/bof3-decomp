@@ -253,6 +253,7 @@ MATCH static void Area_WyndiaBasementChoiceDestination(void) {
 
 Callback D_801F407C[2] = {Area_WyndiaBasementBeamStart, Area_DrawActorLightPillar_801F2D18};
 
+/* D_801F4084 */
 Callback g_AreaModeHandlers[3] = {Area_WyndiaBasementBeamPlace, Area_WyndiaBasementBeamRise, Area_WyndiaBasementBeamHold};
 
 u8 D_801F4090[720] = {

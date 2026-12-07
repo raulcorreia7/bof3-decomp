@@ -47,6 +47,7 @@ MATCH static void func_801F6FD0(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Area_DrawScreenTint.inc.c"
 
+/* func_801F6FF8 */
 MATCH void Area_DrawScreenTint(void) {
     Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
@@ -721,8 +722,10 @@ MATCH void Scene_Mode3Run(void) {
     }
 }
 
+/* D_801FBEF0 */
 Callback g_SceneEntityDispatch[3] = {func_801F6EE8, func_801F6F24, func_801F6FD0};
 
+/* D_801FBEFC */
 Callback g_SceneActorModeHandlers[5] = {func_801F71DC, func_801F7248, func_801F72A0, func_801F735C, func_801F7444};
 Callback D_801FBF10[4]               = {func_801F763C, func_801F7958, func_801F7A1C, Scene_ReleaseActors};
 
@@ -732,8 +735,10 @@ Callback g_Scenario13Handlers[4] = {Scene_RunFrame, Scene_DispatchActor, Scene_S
 
 u8 D_801FBF44[4] = {0x00, 0x00, 0x00, 0x00};
 
+/* D_801FBF48 */
 Callback g_SceneFrameHandlers[3] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
 
+/* D_801FBF54 */
 Callback g_SceneStateHandlers[9] = {Scene_ModeIdle, Scene_Mode1Run, Scene_Mode2Run, Scene_Mode3Run, Scene_Mode4Run, Scene_Mode5Run, Scene_DragnierSurfaceRun, Scene_Mode7Run, Scene_Mode8Run};
 
 u8 D_801FBF78[64] = {0x65, 0x04, 0x01, 0x01, 0x00, 0x12, 0x00, 0x14, 0x04, 0x02, 0x00, 0x80, 0xFF, 0xFF, 0x03, 0x01, 0x65, 0x04, 0x01, 0x01, 0x00, 0x12,

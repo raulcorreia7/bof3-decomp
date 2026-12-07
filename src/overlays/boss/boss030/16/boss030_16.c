@@ -61,10 +61,12 @@ MATCH static void Boss_DoNothing_800C19D4(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C1A14 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
+/* func_800C1A1C */
 MATCH static void Boss_ChooseBattleEnding(void) {
     u8* visit_count;
 
@@ -82,17 +84,21 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_EndBattleSet2.inc.c"
 
+/* D_800C1AB4 */
 u8 g_BossEnemyScript[12] = {0x05, 0x85, 0x03, 0x83, 0x04, 0x84, 0x02, 0x82, 0x00, 0x80, 0x00, 0x00};
 
 u8 D_800C1AC0[12] = {0x80, 0x00, 0x82, 0x02, 0x83, 0x03, 0x82, 0x02, 0x80, 0x00, 0x00, 0x00};
 
+/* D_800C1ACC */
 u16 g_BossEnemyActions[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 
 u16 D_800C1AD4[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
+/* D_800C1ADC */
 Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                                    Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
+/* D_800C1B0C */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C18E0, Boss_DoNothing_800C18E8};
 
 Callback D_800C1B18[12] = {func_800C1934,         Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,

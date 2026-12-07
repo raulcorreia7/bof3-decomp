@@ -1,5 +1,6 @@
 /* Draws one scan bar as two semi-transparent gradient quads across the screen above and below its line. */
 /* Scene_DrawScanBar (sce15ef2, sce15ef3) */
+/* func_801D1414 (sce15ef2), func_801D2424 (sce15ef3) */
 MATCH static void Scene_DrawScanBar(ScanBar* bar) {
     POLY_G4* poly;
     u8       parity;
@@ -64,6 +65,7 @@ MATCH static void Scene_ClaimScanBar(void) {
 
 /* Steps each scan bar through its claim, rise and fall states, and returns whether one is live. */
 /* Scene_UpdateScanBars (sce15ef2, sce15ef3) */
+/* func_801D1624 (sce15ef2), func_801D2634 (sce15ef3) */
 MATCH static u8 Scene_UpdateScanBars(s32 y) {
     MATRIX   matrix;
     ScanBar* bar;

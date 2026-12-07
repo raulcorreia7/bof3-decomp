@@ -9,10 +9,12 @@ const MATRIX D_8018214C = {
     {0, 0, 0},
 };
 
+/* D_8018216C */
 const u8 s_ScriptCopyBlock[16] = {
     0x00, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x50, 0x50, 0x50, 0x50, 0x64, 0x64, 0xA0, 0x64,
 };
 
+/* D_8018217C */
 const ScriptOpCallback g_AreaScriptTests[17] = {
     (ScriptOpCallback)Game_IsScenarioEqual,
     (ScriptOpCallback)Game_IsAreaEqual,
@@ -34,6 +36,7 @@ const ScriptOpCallback g_AreaScriptTests[17] = {
 };
 
 /* The script variable ops by opcode & 3; the table g_AreaScriptTests ends where it begins. */
+/* D_801821C0 */
 const ScriptVarOpCallback g_ScriptFlowOperandHandlers[4] = {
     Game_ScriptVarSet,
     Game_ScriptVarIsEqual,

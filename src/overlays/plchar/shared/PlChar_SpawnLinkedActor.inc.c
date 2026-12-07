@@ -1,4 +1,5 @@
 /* Spawns and links a field actor; verify changes in plp016, plp026, plp034, plp056, plp267, plp349, plp467, plp567 and plp678. */
+/* func_801CEE24 (plp349), func_801CEE34 (plp678), func_801CF050 (plp467), func_801CF430 (plp567), func_801CF62C (plp267), func_801CFB4C (plp034), func_801CFF30 (plp016), func_801D0158 (plp056), func_801D0354 (plp026) */
 MATCH static void PlChar_SpawnLinkedActor(u8 type, s32 x, s32 y, s32 cell_code) {
     u8 slot;
 

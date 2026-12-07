@@ -11,6 +11,7 @@ static void Menu_BateDrawTick(s16 x, s16 y);
 s32         Char_GetExpForLevel(s32 character, s32 level);
 static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
+/* func_801D1244 */
 MATCH void Menu_BateEquipChooseItem(void) {
     s32 cursor_x;
     s32 row;
@@ -104,6 +105,7 @@ MATCH void Menu_RunBateStep2Sub2(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep2Sub2StepHandlers, D_80148652);
 }
 
+/* func_801D1578 */
 MATCH static void Menu_BateFadeOutCountdown(void) {
     u8* timer = &D_80148654;
     u8  count;
@@ -117,6 +119,7 @@ MATCH static void Menu_BateFadeOutCountdown(void) {
     }
 }
 
+/* func_801D15E4 */
 MATCH static void Menu_BateFadeOutEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
         D_80148654 = 0;
@@ -130,6 +133,7 @@ MATCH static void Menu_BateFadeOutEnd(void) {
 }
 
 /* Draws the equip menu's four stat rows, the six slot icons and the two equipped item names. */
+/* func_801D165C */
 MATCH static void Menu_BateDrawEquipPreview(s32 panel_x, s32 panel_y, u8 category, u8 item_id) {
     Character* character;
     u8*        name;
@@ -194,6 +198,7 @@ MATCH static void Menu_BateDrawEquipPreview(s32 panel_x, s32 panel_y, u8 categor
 }
 
 /* Totals the equipment menu's current and trial stat rows and marks each stat up (2), down (1) or equal (0). */
+/* func_801D1AB8 */
 MATCH static void Menu_BateCalcPreviewStats(u16* base, u16* current, u16* trial, u8* change, u8* equipped, u8 swap, u8 slot) {
     Weapon* weapon;
     Armor*  armor;
@@ -325,6 +330,7 @@ MATCH static void Menu_ApplyEquipment(void) {
     Char_RebuildStats(&g_Characters[MENU_BATE_CHARACTER_RECORD]);
 }
 
+/* func_801D1FA0 */
 MATCH static void Menu_BateSetEquipability(void) {
     u8 slot;
 
@@ -363,6 +369,7 @@ MATCH static void Menu_StartFadeIn_801D20E8(void) {
     *count += 1;
 }
 
+/* func_801D211C */
 MATCH static void Menu_BateStatsOpen(void) {
     Menu_DrawClutStrip(g_WindowClut);
     func_801D2304(0x37, 0x37);
@@ -375,6 +382,7 @@ MATCH static void Menu_BateStatsOpen(void) {
 }
 
 /* Counts each shown stat gain up to its target in turn; a press jumps to the target, the last press leaves. */
+/* func_801D2190 */
 MATCH void Menu_BateStatsCount(void) {
     s8*  stat;
     s32* shown;
@@ -398,6 +406,7 @@ MATCH void Menu_BateStatsCount(void) {
     }
 }
 
+/* func_801D2298 */
 MATCH void Menu_BateStatsEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
         D_80148654 = 0;
@@ -447,6 +456,7 @@ MATCH static void func_801D2304(s32 x, s32 y) {
     UI_TextDraw((s16)(left + BATE_RESULTS_UNIT_X), (s16)(top + BATE_RESULTS_NUMBER_Y + 2 * BATE_RESULTS_ROW_HEIGHT), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_SYSTEM_POINTS));
 }
 
+/* func_801D259C */
 MATCH static void Menu_BateStatsInit(void) {
     Character* character;
     u8         i;
@@ -477,6 +487,7 @@ MATCH static void Menu_BateStatsInit(void) {
     Char_AddStat(&character->stats.power, (s16)D_801D8EE8[5]);
 }
 
+/* func_801D26E0 */
 MATCH static void Menu_BateDrawTick(s16 x, s16 y) {
     LINE_F2* line;
 
@@ -499,6 +510,7 @@ MATCH static void Menu_BateDrawTick(s16 x, s16 y) {
 }
 
 /* Draws one party member's status window from g_Characters. */
+/* func_801D27C4 */
 MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shaded, s32 unused) {
     Character* records;
     Character* stats;
@@ -615,6 +627,7 @@ MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 co
 
 #include "overlays/menu/shared/Menu_DrawEquipStatWindow.inc.c"
 
+/* D_801D0D5C */
 const char g_MenuInventoryCountFormat[] = "%3d/%3d";
 const u8   D_801D0D64[4]                = {0, 0, 0, 0};
 
@@ -646,12 +659,17 @@ char        g_BateUnequipped[]          = "---";
 char        g_BateTrainingTallyFormat[] = "%7d";
 /* D_801D0C1C */
 char        g_BateTrainingGainFormat[]  = "%4d";
+/* D_801D0C20 */
 char        g_MenuStatFormat[]          = "%3d";
 static char s_gap_801D0C24[]            = "%3d/   ";
 static char s_gap_801D0C2C[]            = "   /%3d";
+/* D_801D0C34 */
 char        g_MenuExperienceFormat[]    = "%8d";
+/* D_801D0C38 */
 char        g_MenuExperienceBlank[12]   = "--------";
+/* D_801D0C44 */
 char        g_MenuZennyFormat[]         = "%7d";
+/* D_801D0C48 */
 char        g_MenuNextExpBlank[]        = "-------";
 
 #include "overlays/menu/shared/Menu_FormationData.inc.c"

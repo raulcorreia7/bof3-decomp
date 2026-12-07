@@ -3,6 +3,7 @@
 
 /* func_801A2C94 */
 /* Picks the free facing farthest from the leader while the leader is inside the actor's box, else a random one. */
+/* func_801A2C94 */
 MATCH s32 Actor_PickFleeFacing(Actor* actor) {
     s32    dx;
     s32    dy;
@@ -46,6 +47,7 @@ MATCH s32 Actor_PickFleeFacing(Actor* actor) {
 
 /* func_801A2DB4 */
 /* Picks the free facing nearest to the leader while the leader is inside the actor's box, else a random one. */
+/* func_801A2DB4 */
 MATCH u8 Actor_PickChaseFacing(Actor* entity) {
     s32    dx;
     s32    dy;
@@ -87,6 +89,7 @@ MATCH u8 Actor_PickChaseFacing(Actor* entity) {
 
 /* func_801A2ED4 */
 /* Returns the free facing of the odd or even four that is nearest to, or with the flag farthest from, the leader. */
+/* func_801A2ED4 */
 MATCH s32 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
     u32        target_x;
     u32        target_y;
@@ -204,6 +207,7 @@ MATCH void func_801A3080(Actor* actor, u8 facing) {
 
 /* func_801A3410 */
 /* Mode 7: copies the position of another actor plus an offset row, then runs the route. */
+/* func_801A3410 */
 MATCH void Actor_RunAttach(void* work_index) {
     Actor* actor;
     Actor* tail;

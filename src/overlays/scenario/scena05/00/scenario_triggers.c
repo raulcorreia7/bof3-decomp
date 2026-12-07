@@ -364,6 +364,7 @@ MATCH static void Party_JoinGarr(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_JoinNina.inc.c"
 
+/* func_801FD49C */
 MATCH static void Scene_JoinNina_801FD49C(void) {
     SCENE_JOIN_NINA();
 }

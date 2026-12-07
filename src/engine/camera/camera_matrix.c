@@ -1,6 +1,7 @@
 /* The camera matrix and the point projection. */
 #include "engine/game/00/game_00.h"
 
+/* func_801AFE18 */
 MATCH void* Camera_SetMatrix(void* out_matrix) {
     SVECTOR scale;
     VECTOR  projected;
@@ -21,6 +22,7 @@ MATCH void* Camera_SetMatrix(void* out_matrix) {
     return out_matrix;
 }
 
+/* func_801AFF04 */
 MATCH void Camera_ProjectPoint(s32* pos, DVECTOR* screen_xy) {
     SVECTOR vec;
     long    p;

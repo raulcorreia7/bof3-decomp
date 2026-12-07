@@ -10,6 +10,7 @@ MATCH void Effect_NextStep(void) {
     BMagic_AdvanceEffectStep(1);
 }
 
+/* func_801EF160 */
 MATCH void Effect_DarkenPalette(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
@@ -187,6 +188,7 @@ MATCH static void func_801EFA60(void) {
 
 /* func_801EFD60 */
 
+/* D_801F0488 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_RevivePillarUpdate};
 
 Callback D_801F048C[4] = {BMagic_RevivePillarPlace, BMagic_RevivePillarSpawnSparks, Effect_CountDownAndStep, Effect_TickOnTimerZero};

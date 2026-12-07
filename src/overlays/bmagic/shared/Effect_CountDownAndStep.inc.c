@@ -13,6 +13,7 @@
         }                                                                        \
     } while (0)
 
+/* func_801EF0E0 (magic078), func_801EF288 (magic111), func_801EF5F0 (magic076), func_801EF724 (magic222), func_801EFC00 (magic062), func_801EFD50 (magic137), func_801EFD74 (magic082), func_801F001C (magic067), func_801F0264 (magic131) */
 MATCH void Effect_CountDownAndStep(void) {
     BMAGIC_COUNT_DOWN_AND_STEP();
 }

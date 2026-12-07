@@ -1,6 +1,7 @@
 /* The palette fade slots: allocation, release and the cell marking. */
 #include "engine/game/00/game_00.h"
 
+/* func_8019651C */
 MATCH s32 GFX_PaletteAllocFade(void* owner, s32 red, s32 green, s32 blue, s32 fade_flags) {
     s32 slot;
     s32 fade_index;
@@ -34,6 +35,7 @@ MATCH s32 GFX_PaletteAllocFade(void* owner, s32 red, s32 green, s32 blue, s32 fa
     return 0xFF;
 }
 
+/* func_80196670 */
 MATCH void GFX_PaletteFreeFade(u8 index) {
     PaletteOwner* target;
     u8            saved;
@@ -51,6 +53,7 @@ MATCH void GFX_PaletteFreeFade(u8 index) {
     GFX_PaletteMarkCells(g_PaletteFades[index].table_index, index, 0u);
 }
 
+/* func_80196718 */
 MATCH void GFX_PaletteFreeFadeTarget(void* owner) {
     s32 index;
 
@@ -63,6 +66,7 @@ MATCH void GFX_PaletteFreeFadeTarget(void* owner) {
     } while (index < PALETTE_FADE_COUNT);
 }
 
+/* func_80196784 */
 MATCH u8 GFX_PaletteMarkCells(u8 mode, u8 value, u8 search) {
     u8 result;
     u8 row;

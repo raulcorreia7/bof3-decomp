@@ -2,6 +2,7 @@
 
 /* func_80151DCC */
 /* Advances the second cue word by the counter and the carry byte by its high byte; once the byte is non-negative it clears it and the choice mode. */
+/* func_80151DCC */
 MATCH void UI_MessageChoiceShiftStep(void) {
     u8* bb;
     s16 delta;

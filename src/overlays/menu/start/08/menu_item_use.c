@@ -302,6 +302,7 @@ MATCH s32 Menu_Item_RestoreHP240Party(s32 slot_count, u8 record_index) {
     return (changed & BYTE_MASK) == 0 ? 3 : 0;
 }
 
+/* func_801E8A70 */
 MATCH s32 Item_CurePoisonParty(s32 slot_count, u8 record_index) {
     u8  i;
     s32 changed;

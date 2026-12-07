@@ -34,10 +34,12 @@ MATCH static void Boss_DoNothing_800C1900(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C1940 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
+/* func_800C1948 */
 MATCH static void Boss_ChooseBattleEnding(void) {
     if BATTLE_IS_VICTORY () {
         g_ScenarioState.sub_step = 0x10;
@@ -48,6 +50,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
     }
 }
 
+/* func_800C19A0 */
 MATCH static void Boss_EndBattle(void) {
 }
 
@@ -83,4 +86,5 @@ MATCH static void func_800C1A84(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Effect_PlayOnce.inc.c"
 
+/* D_800C1B7C */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing_800C18F0, Boss_DoNothing, Boss_DoNothing_800C1900};

@@ -1039,6 +1039,7 @@ MATCH static s32 Area_DesertMapReadDirection(void) {
     return 1;
 }
 
+/* func_801F6024 */
 MATCH static void Char_AddFatigue(void) {
     Character* chr;
     s32        i;

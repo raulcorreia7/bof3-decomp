@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Copies at most (limit & 0xFF) bytes from src to dest, stopping at a NUL byte, and NUL-terminates the destination. */
+/* func_801501E4 */
 MATCH void SYS_CopyString(u8* dest, u8* src, s32 limit) {
     u32 count;
     u32 index;

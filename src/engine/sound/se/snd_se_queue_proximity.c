@@ -24,6 +24,7 @@
     }
 
 /* Raises the proximity marked_id selected by the active work area's distance from the target point. */
+/* func_8015DC08 */
 MATCH void SND_SEQueueProximity(s32 se_id) {
     Actor* work;
     /* FAKE: the axis value stays in a0 across both range tests. */

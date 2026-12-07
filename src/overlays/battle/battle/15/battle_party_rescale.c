@@ -207,6 +207,7 @@ MATCH s32 Battle_PickLearner(void) {
     return 1;
 }
 
+/* func_800AA5F4 */
 MATCH static bool Battle_RollLearn(s32 slot) {
     slot &= BYTE_MASK;
     if (Battle_SlotIsBlocked(slot) & BYTE_MASK) {
@@ -272,6 +273,7 @@ MATCH static u32 Battle_HasLearnedAbility(u32 bit_index) {
     return ((word & bit) != 0);
 }
 
+/* func_800AA8A4 */
 MATCH static bool Battle_SkillListFull(s32 battler_index) {
     s32 index;
     u8* row;

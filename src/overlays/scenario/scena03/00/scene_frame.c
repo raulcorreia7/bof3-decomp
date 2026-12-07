@@ -9,6 +9,7 @@ static void Scene_ArmDraw(s32* vertices);
 static void Scene_ArmDrawTriangle(s32* vertices, s32 v0, s32 v1, s32 v2);
 static void Scene_RayDrawLine(Scena03Line* line);
 
+/* func_801F7A14 */
 MATCH static void Scene_FreePaletteFades(void) {
     ACTOR_FREE_PALETTE_FADES();
 }

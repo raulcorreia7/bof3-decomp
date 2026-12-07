@@ -54,6 +54,7 @@ MATCH s32 Fairy_CountJoinedMembers(void) {
     return (u8)count;
 }
 
+/* func_801D92F4 */
 MATCH u8 Party_FindJoinedCharacter(u8 arg) {
     s32 active_count;
     s32 i;
@@ -226,6 +227,7 @@ MATCH void Fairy_DrawStatLegend(s32 unused, s32 x, s32 y) {
     func_801AF390((s16)left, (s16)top, g_MenuPortraitAtlas + 0xC8, 0);
 }
 
+/* func_801D9AC8 */
 MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
     UI_DrawPanelIcon(x, y, u, v, clut, color);
 }

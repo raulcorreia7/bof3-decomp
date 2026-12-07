@@ -273,4 +273,5 @@ MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
+/* D_801EF990 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_AstralWarpImageRun};

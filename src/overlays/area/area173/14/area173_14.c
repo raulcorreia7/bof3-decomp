@@ -463,6 +463,7 @@ call:
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_SlideScreenDown16.inc.c"
 
+/* func_801F45E0 */
 MATCH void Area_Update(void) {
     POLY_FT4* prim;
     long      depth;

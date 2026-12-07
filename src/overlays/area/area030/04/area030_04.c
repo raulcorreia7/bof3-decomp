@@ -1025,6 +1025,7 @@ MATCH void Fishing_ReelGaugeInit(void) {
 /* func_801D2DC4 */
 /* Reel gauge: moves the cursor toward the hooked fish's limit, then draws the gauge line, the
  * cursor row and the fish arrow. */
+/* func_801D2DC4 */
 MATCH void Fishing_ReelGaugeUpdate(void) {
     LINE_F2*      prim;
     FishingState* work;
@@ -5920,6 +5921,7 @@ MATCH static void Fishing_UpdateFish(void) {
 
 /* Picks the spawn row, randomises the work record's facing and position from its cue row and the
  * play clock, then bumps the step counter. */
+/* func_801DE5EC */
 MATCH void Fishing_FishAppear(void) {
     s16 limit;
     s32 coord;
@@ -7157,6 +7159,7 @@ MATCH static void Fishing_DrawRank(s16 x, s16 y) {
 
 /* Draws the AREA030 icon cell at the given position and queues the
  * sprite selected by the palette index, unless the index is the null value. */
+/* func_801E162C */
 MATCH static void Fishing_DrawIconRow(s16 cell_x, s16 cell_y, u16 icon_index) {
     Fishing_SetDrawMode(3, GFX_LAYER_UI);
     Fishing_DrawSprite(12, GFX_LAYER_UI, cell_x, cell_y);

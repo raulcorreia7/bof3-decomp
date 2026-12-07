@@ -3,12 +3,14 @@
 
 /* func_801B73B0 */
 /* Runs the jump sub-step the actor's unk_03 selects. */
+/* func_801B73B0 */
 MATCH void Party_JumpUpdate(void) {
     g_PartyJumpStepHandlers[SELF(Actor)->vars[0]]();
 }
 
 /* func_801B73F4 */
 /* Starts the jump animation for the actor's facing. */
+/* func_801B73F4 */
 MATCH void Party_JumpStart(void) {
     u32 route;
 
@@ -24,6 +26,7 @@ MATCH void Party_JumpStart(void) {
 
 /* func_801B744C */
 /* Sets the jump velocity and gravity and plays the jump sound. */
+/* func_801B744C */
 MATCH void Party_JumpLaunch(void) {
     u8 rate;
 
@@ -55,6 +58,7 @@ MATCH void Party_JumpLaunch(void) {
 
 /* func_801B7658 */
 /* Carries the actor through the air for its remaining travel frames. */
+/* func_801B7658 */
 MATCH void Party_JumpTravel(void) {
     u8 count;
 
@@ -76,6 +80,7 @@ MATCH void Party_JumpTravel(void) {
 
 /* func_801B76F4 */
 /* Lets the actor fall until it reaches the ground, then starts the landing animation. */
+/* func_801B76F4 */
 MATCH void Party_JumpFall(void) {
     s16 dist;
 
@@ -103,6 +108,7 @@ MATCH void Party_JumpFall(void) {
 
 /* func_801B781C */
 /* Waits for the landing animation to end, then returns the actor to mode 1. */
+/* func_801B781C */
 MATCH void Party_JumpLand(void) {
     if ((Script_AnimStepOnce() & BYTE_MASK) != 0 && (Party_StartCellWalk() & BYTE_MASK) == 0) {
         Script_Request(SELF(Actor)->direction);

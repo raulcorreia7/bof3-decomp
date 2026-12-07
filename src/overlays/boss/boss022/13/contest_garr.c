@@ -27,6 +27,7 @@ MATCH static void Boss_GarrInitEnemyScript(void) {
 /* func_800C18F4 */
 #include "overlays/boss/shared/Boss_RunStep.inc.c"
 
+/* func_800C1938 */
 MATCH static void Boss_EndDefeat(void) {
     BOSS_END_DEFEAT();
 }
@@ -50,10 +51,12 @@ MATCH static void Boss_DoNothing_800C1A00(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C1A40 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
+/* func_800C1A48 */
 MATCH static void Boss_ChooseBattleEnding(void) {
     g_ScriptVars[0]    = 0xC;
     g_BattlePartyOrder = 3;
@@ -64,6 +67,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
     Battle_EndToArea();
 }
 
+/* func_800C1ABC */
 MATCH static void Boss_EndBattle(void) {
     Battle_ShowActorEntry(0);
     SELF_SET(func_800AC754(0));
@@ -73,4 +77,5 @@ MATCH static void Boss_EndBattle(void) {
     Script_Select(6);
 }
 
+/* D_800C1B74 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C19F8, Boss_DoNothing_800C1A00};

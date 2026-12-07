@@ -261,6 +261,7 @@ extern u8  g_GameStateIndex;
  * that reads it as volatile (etc/game/00) defines FAKE_DECL_GAME_REQUEST_FLAGS_VOLATILE
  * before its first include. */
 #ifdef FAKE_DECL_GAME_REQUEST_FLAGS_VOLATILE
+/* D_80143F02 */
 extern volatile u8 g_GameRequestFlags;
 #else
 extern u8 g_GameRequestFlags;
@@ -335,7 +336,9 @@ extern u8           D_801483CD;
 #define SND_VOICE_COUNT 24
 #define SND_SLOT_COUNT  7
 
+/* D_80148FB0 */
 extern s8           g_SndVABIds[SND_SLOT_COUNT];
+/* D_80148FC8 */
 extern s8           g_SndVoiceVolume[SND_VOICE_COUNT];
 extern u8           D_80148FE0[SND_VOICE_COUNT];
 /* D_80148FF8 */

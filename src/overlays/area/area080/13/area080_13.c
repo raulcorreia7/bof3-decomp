@@ -221,6 +221,7 @@ MATCH static void Area_ContestRingDrawCone(AreaRing* ring) {
     }
 }
 
+/* func_801F352C */
 MATCH static void Area_DrawSpark(AreaSparkSlot* spark) {
     CVECTOR  color;
     CVECTOR  delta;

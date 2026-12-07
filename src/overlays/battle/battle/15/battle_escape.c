@@ -272,9 +272,12 @@ MATCH static u8 Battle_CalcEscapeChance(s32 diff) {
     return result;
 }
 
+/* D_800B44C0 */
 BattleScrollDelta g_BattleScrollDeltas[4]              = {{-4, 0}, {0, -4}, {4, 0}, {0, 4}};
+/* D_800B44C8 */
 Callback          g_BattleEscapeCommandStepHandlers[3] = {Battle_TryEscape, func_8009B44C, func_8009B964};
 Callback          D_800B44D4[4]                        = {Battle_StartEscapeScroll, Battle_ScrollEscapeOut, Battle_ScrollEscapeBack, Battle_FailEscape};
+/* D_800B44E4 */
 Callback          g_BattleEscapeScrollModeHandlers[3]  = {Battle_StartEscapeScroll, Battle_SucceedEscape, Battle_EndEscape};
 static u8         s_gap_800B44F0[240]                  = {
     0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x00, 0x00, 0x00, 0x01, 0x26, 0x67, 0x02, 0x27, 0x28, 0x1F, 0x1E, 0x12, 0x00, 0x1F, 0x1F, 0x20, 0x29, 0x23, 0x21, 0x22, 0x1F, 0x2A, 0x6A, 0x3E,

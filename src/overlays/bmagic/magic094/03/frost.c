@@ -258,4 +258,5 @@ MATCH static void func_801EF710(void) {
     } while (i < 32);
 }
 
+/* D_801EF988 */
 static Callback s_BMagicFrostRingTaskModeHandlers[4] = {BMagic_FrostRingHit, BMagic_FrostRingGrow, BMagic_FrostRingSpin, BMagic_FrostRingFade};

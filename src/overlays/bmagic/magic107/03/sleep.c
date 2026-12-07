@@ -377,4 +377,5 @@ MATCH static void BMagic_SleepDrawShadowFan(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
+/* D_801F048C */
 static Callback s_BMagicSleepChildModeHandlers[4] = {func_801EEE50, BMagic_SleepChildGrow, Effect_AdvanceOnTick, BMagic_SleepChildFade};

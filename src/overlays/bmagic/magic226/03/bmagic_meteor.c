@@ -241,18 +241,25 @@ MATCH static void BMagic_MeteorStrikeDrawRing(void) {
 /* func_801F0BF0 */
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
+/* D_801F0C40 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_MeteorStrikeUpdate};
 
+/* D_801F0C44 */
 Callback g_BMagicMeteorStrikeStepHandlers[5] = {BMagic_MeteorStrikeStart, BMagic_MeteorStrikeFall, Effect_SwingCameraAngle, Effect_StartTint, BMagic_MeteorStrikeEnd};
 
+/* D_801F0C58 */
 u8 g_BMagicMeteorStrikeFragmentTints[4] = {0x60, 0x40, 0x20, 0x10};
 
 u8 D_801F0C5C[4] = {0x20, 0x24, 0x28, 0x2C};
 
+/* D_801F0C60 */
 static Callback s_BMagicMeteorStrikeSlotModeHandlers[2] = {BMagic_MeteorStrikeFragmentUpdate, BMagic_MeteorStrikeRingUpdate};
 
+/* D_801F0C68 */
 static s32 s_BMagicMeteorStrikeFragmentRiseSpeeds[4] = {3145728, 4194304, 2097152, 5242880};
 
+/* D_801F0C78 */
 static Callback s_BMagicMeteorStrikeFragmentStepHandlers[3] = {BMagic_MeteorStrikeFragmentLaunch, BMagic_MeteorStrikeFragmentRise, BMagic_MeteorStrikeFragmentFall};
 
+/* D_801F0C84 */
 static Callback s_BMagicMeteorStrikeRingStepHandlers[3] = {BMagic_MeteorStrikeRingPlace, BMagic_MeteorStrikeRingRise, BMagic_MeteorStrikeRingFade};

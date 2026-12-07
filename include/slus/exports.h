@@ -115,6 +115,7 @@ extern s32       g_SysDrawTime;
 extern u16       g_GameEntryAreaId;
 /* D_80143F1C */
 extern u8        g_GameEntryFacing;
+/* D_80143F1D */
 extern u8        g_GameRequestType;
 /* 0x80144xxx: party and menu state. */
 extern u16       D_80143F20;
@@ -125,12 +126,18 @@ extern u8          D_80143F50;
 extern u8          D_80143FC0;
 extern u8          D_801448D8;
 extern s8          D_801448E9;
+/* D_801448EB */
 extern s8          g_SceneEventMode;
+/* D_801448EC */
 extern s8          g_SceneEventStep;
+/* D_801448ED */
 extern u8          g_SceneEventSelection;
-extern volatile u8 g_SndMono;
-extern u8          g_WindowStyle;
+/* D_801448F8 */
 extern u8          g_SavedScriptVars[4];
+/* D_80144951 */
+extern volatile u8 g_SndMono;
+/* D_80144952 */
+extern u8          g_WindowStyle;
 extern u8          D_80144955;
 /* D_80144E98 */
 extern u8          g_Scenario2Flags[];
@@ -208,6 +215,7 @@ extern volatile u16   D_801485E2;
 extern volatile u8    D_8014862E;
 /* D_8014864C */
 extern u8             g_UIPanelMode;
+/* D_80148650 */
 extern MenuStep       g_MenuStep;
 /* FAKE: retail reads the three bytes as separate symbols; where the shared base
  * of g_MenuStep changes the code, the shop and start overlays keep these. */

@@ -26,11 +26,13 @@ MATCH s32 func_801F2C04(void) {
 }
 
 /* Area_AnswerMasterSubStep3 */
+/* func_801F2C6C */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* Area_AnswerMasterSubStep5 */
+/* func_801F2C9C */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }

@@ -99,6 +99,7 @@ MATCH void Battle_BuildTurnOrder(void) {
  * battlers, then marks the battlers that pass each threshold pair with the
  * shared `0x8000` state bit.
  */
+/* func_801DB058 */
 MATCH u8 Battle_FlagPreemptiveTurns(void) {
     u16 local_hits;
     u16 total;
@@ -177,6 +178,7 @@ MATCH u8 Battle_FlagPreemptiveTurns(void) {
     return local_hits;
 }
 
+/* func_801DB2F8 */
 MATCH static u8 Battle_IsBattlerAble(u32 battler_index) {
     u32 index;
     u32 subindex;
@@ -238,6 +240,7 @@ MATCH static u8 Battle_IsEnemyAgilityHigh(u32 battler_index, u32 average_thresho
     return 0;
 }
 
+/* func_801DB434 */
 MATCH static u32 Battle_FindLevelThreshold(u8 compare_value, u32 side) {
     const volatile u8* base;
     const volatile u8* thresholds;
@@ -388,6 +391,7 @@ MATCH u8 Battle_TargetPrev(u8 slot) {
  * against that group's flag byte, gate halfword and stage word, and accepts only when the selection byte is neither
  * the slot's own group nor 3.
  */
+/* func_801DB844 */
 MATCH u8 Battle_CanBattlerCommand(u32 battler_index) {
     u8  index;
     u32 offset;

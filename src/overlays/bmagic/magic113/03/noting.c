@@ -523,19 +523,27 @@ MATCH static void BMagic_NotingActorPlay(void) {
     }
 }
 
+/* D_801EEC04 */
 static const StepHandlers8 s_BMagicNotingStepHandlers = {
     {BMagic_NotingInit, BMagic_NotingSpawnRings, BMagic_NotingSpawnStar, BMagic_NotingSpawnWall, BMagic_NotingSpawnActors, BMagic_NotingRelease, BMagic_NotingWait, Effect_CountDownAndMarkDamaged}};
 
+/* D_801F0B94 */
 Callback g_BMagicEffectModeHandlers[4] = {BMagic_NotingRingUpdate, BMagic_NotingStarUpdate, BMagic_NotingWallUpdate, BMagic_NotingActorUpdate};
 
+/* D_801F0BA4 */
 static s32 s_BMagicNotingRingRadii[2] = {288, 304};
 
+/* D_801F0BAC */
 static Callback s_BMagicNotingRingStepHandlers[3] = {BMagic_NotingRingGrow, BMagic_NotingRingHold, BMagic_NotingRingFade};
 
+/* D_801F0BB8 */
 static s8 s_BMagicNotingStarCorners[8] = {12, 3, 9, 0, 6, 12, 0, 0};
 
+/* D_801F0BC0 */
 static Callback s_BMagicNotingStarStepHandlers[3] = {BMagic_NotingStarGrow, BMagic_NotingStarHold, BMagic_NotingStarFade};
 
+/* D_801F0BCC */
 static Callback s_BMagicNotingWallStepHandlers[3] = {BMagic_NotingWallRise, BMagic_NotingWallHold, BMagic_NotingWallFade};
 
+/* D_801F0BD8 */
 static Callback s_BMagicNotingActorStepHandlers[3] = {Effect_CountDownTimerStep, BMagic_NotingActorPlace, BMagic_NotingActorPlay};

@@ -1,6 +1,7 @@
 /* The scene camera: update, run, orbit and end. */
 #include "engine/game/00/game_00.h"
 
+/* func_80198AC4 */
 MATCH void Game_SceneCameraUpdate(void) {
     Callback* entry;
     Callback  handler;

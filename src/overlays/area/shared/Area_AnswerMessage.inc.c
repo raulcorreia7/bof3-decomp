@@ -1,4 +1,5 @@
 /* Shared by 2 units; verify every image after a change. */
+/* func_801F2C80 (area192), func_801F2F18 (area191) */
 MATCH static void Area_AnswerSelectMessage(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0x68);
 }

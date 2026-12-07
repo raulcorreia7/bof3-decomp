@@ -1,4 +1,5 @@
 /* Raises the effect and clears the actor when the counter ends; verify every image after a change. */
+/* func_801EF148 (magic125), func_801F1D60 (magic151) */
 MATCH void Effect_RiseUntilTimerZero(void) {
     PartyMember* member = SELF(PartyMember);
     u8           timer;

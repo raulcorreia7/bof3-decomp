@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* On a pad press or an advance or latch request, moves the message panel and the step on and sets FRONTEND_FLAG_SELECTION. */
+/* func_80150E98 */
 MATCH void UI_MessageWaitEndInput(void) {
     u8  panel_state;
     u8  step;

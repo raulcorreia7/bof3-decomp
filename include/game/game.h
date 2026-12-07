@@ -84,6 +84,7 @@ typedef struct GraphicsPaletteAnimation {
 
 ASSERT_SIZE(GraphicsPaletteAnimation, 0x10);
 
+/* D_80145BD4 */
 extern PaletteFade              g_PaletteFades[PALETTE_FADE_COUNT];
 /* The palette animation slots. */
 /* D_80145D94 */
@@ -127,6 +128,7 @@ ASSERT_SIZE(GameAreaState, 0x20);
 /* D_80143F00 */
 extern GameAreaState g_GameArea;
 /* g_GameCellType: the members of g_GameArea that the area and scenario overlays read on their own */
+/* D_80143F03 */
 extern u8            g_GameCellType;
 /* D_80143F04 */
 extern u16           g_GameLastAreaId;

@@ -333,6 +333,7 @@ MATCH void Menu_InnRestEnd(void) {
 
 /* Mode table for the shop's active mode, indexed by the shared shop-state byte g_MenuStep.state. */
 
+/* func_801D46A4 */
 MATCH void SAVE_DispatchState(void) {
     SYS_DISPATCH_BYTE(g_SaveStepHandlers, g_MenuStep.state);
 }

@@ -393,11 +393,13 @@ MATCH static void Area_AnswerTradeItems(void) {
 }
 
 /* Area_RingSlotsStart */
+/* func_801F3CD4 */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* Area_StepSceneModes */
+/* func_801F3D04 */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }

@@ -5,6 +5,7 @@ static u8* Area_SkipSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left);
 
 static u8* Area_RunSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left);
 
+/* func_801A3E50 */
 MATCH void Area_RunSetupStream(u8* cursor) {
     s16 index;
     s16 slot;
@@ -28,6 +29,7 @@ MATCH void Area_RunSetupStream(u8* cursor) {
 
 /* func_801A3F3C */
 /* Runs the setup stream records until the end byte. */
+/* func_801A3F3C */
 MATCH void Area_RunSetupRecords(u8* script) {
     u16 op;
 
@@ -45,6 +47,7 @@ MATCH void Area_RunSetupRecords(u8* script) {
 
 /* func_801A3FC0 */
 /* Runs a 0xF0 block when the area test holds. */
+/* func_801A3FC0 */
 MATCH u8* Area_RunSetupIf(u8* cursor) {
     u8 flag;
     u8 count;
@@ -92,6 +95,7 @@ MATCH u8* Area_RunSetupIf(u8* cursor) {
 
 /* func_801A4158 */
 /* Runs a 0xF1 block when the area test fails. */
+/* func_801A4158 */
 MATCH u8* Area_RunSetupIfNot(u8* cursor) {
     u8 flag;
     u8 count;
@@ -139,6 +143,7 @@ MATCH u8* Area_RunSetupIfNot(u8* cursor) {
 
 /* func_801A42F0 */
 /* Runs the next record or control code of an if block: its end code counts down, its else code sets the flag. */
+/* func_801A42F0 */
 MATCH static u8* Area_RunSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left) {
     u8 opcode;
 
@@ -162,6 +167,7 @@ MATCH static u8* Area_RunSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left) 
 
 /* func_801A4374 */
 /* Steps over the next record or control code of an if block: its end code counts down, its else code sets the flag. */
+/* func_801A4374 */
 MATCH static u8* Area_SkipSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left) {
     u8 opcode;
 

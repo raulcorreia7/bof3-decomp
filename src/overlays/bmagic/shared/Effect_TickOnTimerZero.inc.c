@@ -14,6 +14,7 @@
         Effect_Reset();                                          \
     }
 
+/* func_801EF0BC (magic126), func_801EF18C (magic223), func_801EF2D4 (magic111), func_801EF41C (magic006), func_801EF454 (magic167), func_801EF4BC (magic172), func_801EF564 (magic041), func_801EF61C (magic062), func_801EF630 (magic088), func_801EF63C (magic076), func_801EF6C4 (magic082), func_801EF770 (magic222), func_801EF93C (magic110), func_801EFD9C (magic137), func_801F0068 (magic067), func_801F00D0 (magic060), func_801F02B0 (magic131), func_801F0700 (magic173) */
 MATCH void Effect_TickOnTimerZero(void) {
     PartyMember* work;
 

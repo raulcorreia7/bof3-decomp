@@ -24,6 +24,7 @@ MATCH void UI_WindowDrawLine(s16 start_x, s16 start_y, s16 end_x, s16 end_y, u8 
 }
 
 /* Draws the text described by a control stream and returns the byte after its terminator. */
+/* func_8015A344 */
 MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
     u8* saved;
     u8  flags;

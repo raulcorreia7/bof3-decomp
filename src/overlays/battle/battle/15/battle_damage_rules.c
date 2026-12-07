@@ -198,6 +198,7 @@ MATCH static s16 Battle_GetElementDamage(u8 battler_index, u16 element_mask) {
 /* Player flag rows (stride 0x140) and enemy flag rows (stride 0x118) hold the
  * byte read here at record offset 0. */
 
+/* func_800A3060 */
 MATCH static s16 Battle_GetRuleResistance(u8 battler_index, u16 rule_mask) {
     u8  index;
     s32 value;
@@ -502,6 +503,7 @@ MATCH u8 Battle_RollElementHit(u8 battler_index, u8 selection_type, u16 input_ma
 
 s16 Battle_GetRuleResistance(u8 battler_index, u16 rule_mask);
 
+/* func_800A3C9C */
 MATCH u8 Battle_RollKyrieHit(u8 battler_index, u8 selection_type) {
     return Battle_RollHitForSelection(selection_type, Battle_GetRuleResistance);
 }
@@ -576,6 +578,7 @@ MATCH u8 Battle_ApplyStatChange(u8 stat_index) {
     return 0;
 }
 
+/* func_800A40D0 */
 MATCH u8 Battle_AddAbilityStat(u8 stat_index) {
     u16 index;
 
@@ -589,6 +592,7 @@ MATCH u8 Battle_AddAbilityStat(u8 stat_index) {
     return false;
 }
 
+/* func_800A4160 */
 MATCH static s32 Battle_AddStatDirect(s32 stat_index, s32 delta) {
     u8 type;
 
@@ -739,4 +743,5 @@ s16 g_BattleElementDamageRates[8] = {0x012C, 0x00C8, 0x0064, 0x004B, 0x0032, 0x0
 s16 g_BattleHolyHitRates[8]       = {0xFFFF, 0x00C8, 0x0064, 0x0032, 0x0019, 0x0000, 0x0000, 0x0000};
 /* D_800B497C */
 s16 g_BattleHealRates[8]          = {0xFED4, 0xFF38, 0xFF9C, 0x0000, 0x0032, 0x0064, 0x00C8, 0x0190};
+/* D_800B498C */
 s16 g_BattleDamageVariance[8]     = {0x0055, 0x005A, 0x005F, 0x0064, 0x0069, 0x006E, 0x0073, 0x0078};

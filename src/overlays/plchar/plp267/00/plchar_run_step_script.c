@@ -4,6 +4,7 @@
 
 #include "overlays/plchar/shared/PlChar_RunStepScript.inc.c"
 
+/* func_801CEE08 */
 MATCH void PlChar_RunAnimation(void) {
     Script_AnimStepLoop();
 }
@@ -18,6 +19,7 @@ MATCH void PlChar_RunPersonalActionSubMode(void) {
     SYS_DISPATCH_TASK(g_PlCharPersonalActionSubStepHandlers, sub_step, g_Self);
 }
 
+/* func_801CEEB0 */
 MATCH void PlChar_FaceFreeDirection(void) {
     CHAR_FACE_FREE_DIRECTION(func_801CF99C, PlChar_CheckFacingClearance);
 }

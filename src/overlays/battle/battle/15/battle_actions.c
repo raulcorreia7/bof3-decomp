@@ -255,6 +255,7 @@ MATCH static bool func_800AB4BC(s32 type_index) {
  * list through Battle_PickRandomPartySlot, otherwise it rolls 3..10 through Battle_TargetNext,
  * then stores the chosen id at g_Battle.target_selector.
  */
+/* func_800AB4F8 */
 MATCH static void Battle_PickEnemyTarget(s32 excluded_id) {
     u8 result;
 
@@ -373,6 +374,7 @@ MATCH void Battle_StartHitEffect(void) {
     }
 }
 
+/* func_800ABBA4 */
 MATCH void Battle_InitEncounter(void) {
     if (BATTLE_IS_SCRIPTED()) {
         Battle_LoadScriptedEncounter();

@@ -137,6 +137,7 @@ MATCH void func_801D0F2C(u8 start) {
 #define START_PARTY ((SaveData*)((u8*)g_Characters - DECOMP_OFFSETOF(SaveData, characters)))
 #define RECORDS     (g_Characters)
 
+/* func_801D15C0 */
 MATCH void Party_InitDefaults(void) {
     u8 index;
     u8 willpower;
@@ -151,6 +152,7 @@ MATCH void Party_InitDefaults(void) {
     RECORDS[D_80181B1A] = g_NewGameCharacters[CHAR_INDEX_WHELP];
 }
 
+/* func_801D1740 */
 MATCH void Menu_DispatchStep(void) {
     SYS_DISPATCH_BYTE(g_MenuStartStepHandlers, g_MenuStep.step);
 }

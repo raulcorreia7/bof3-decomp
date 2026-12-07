@@ -176,6 +176,7 @@ MATCH static void BMagic_SimoonDrawDome(void) {
 
 /* func_801EF7CC */
 /* Retail writes both radii to params[0], so the inner edge uses whatever params[1] holds. */
+/* func_801EF7CC */
 MATCH static void BMagic_SimoonDrawRing(void) {
     POLY_G4* prim;
     long     depth;
@@ -393,6 +394,8 @@ MATCH static void BMagic_SimoonDrawShadow(void) {
     }
 }
 
+/* D_801F0794 */
 Callback g_BMagicEffectModeHandlers[3] = {BMagic_SimoonDomeUpdate, BMagic_SimoonGlowUpdate, BMagic_SimoonShadowUpdate};
 
+/* D_801F07A0 */
 static Callback s_BMagicSimoonDomeStepHandlers[3] = {BMagic_SimoonDomePlace, BMagic_SimoonDomeGrow, BMagic_SimoonDomeEnd};

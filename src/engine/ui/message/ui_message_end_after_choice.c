@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Once the choice panel is closed, closes the message panel, sets the end state at its confirm step and sets FRONTEND_FLAG_MODE_LATCH. */
+/* func_80151480 */
 MATCH void UI_MessageEndAfterChoice(void) {
     volatile u16* window_flags;
 

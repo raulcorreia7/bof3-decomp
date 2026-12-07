@@ -3,12 +3,14 @@
 
 /* func_801BD7F8 */
 /* Runs the follower's ladder step that header.step selects. */
+/* func_801BD7F8 */
 MATCH void Area_ClimbFollower(void) {
     g_AreaClimbFollowerStepHandlers[SELF(Actor)->header.step]();
 }
 
 /* func_801BD83C */
 /* Compares the height of the member being followed with the actor's own and climbs up, climbs down or jumps off. */
+/* func_801BD83C */
 MATCH void Area_ClimbFollowerLadder(void) {
     s32 alt;
     s32 diff;

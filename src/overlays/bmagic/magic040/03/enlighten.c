@@ -208,6 +208,7 @@ MATCH static void BMagic_EnlightenRaysDrawDisc(void) {
     EFFECT_DRAW_GLOW_FAN(SELF(PartyMember)->timer, 0x80);
 }
 
+/* func_801EFA3C */
 MATCH static void BMagic_DrawShrinkingRing(void) {
     LINE_F2* line;
     s32      tpage;
@@ -239,4 +240,5 @@ MATCH static void BMagic_DrawShrinkingRing(void) {
 
 static const StepHandlers4 D_801EEC10 = {{BMagic_EnlightenRaysPlace, Effect_CountUpTimersAndStep, Effect_CountUpAndStepAt32, Effect_CountDownTimer}};
 
+/* D_801EFC6C */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_EnlightenRaysUpdate, BMagic_EnlightenRingUpdate};

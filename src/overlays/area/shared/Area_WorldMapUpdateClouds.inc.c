@@ -1,4 +1,5 @@
 /* The world map cloud layer: drifts it down the map and draws it over the cells around its position, with the image's g_WorldMapCloudTexture. */
+/* func_801F4628 (area152), func_801F469C (area033), func_801F46D4 (area151), func_801F4768 (area045, area115), func_801F4798 (area087), func_801F47A0 (area065), func_801F52C8 (area088) */
 MATCH static void Area_WorldMapUpdateClouds(void) {
     POLY_FT4* prim;
     POLY_FT4* cell;

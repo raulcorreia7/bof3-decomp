@@ -5,23 +5,28 @@
 /* Small lookup tables read by the sprite, menu and step-table code (func_8014CF9C, Area_AddGridActor, SYS_StartFrontend, UI_TextDrawString, UI_TextDrawGlyph, UI_MessageAnswerSet1..UI_MessageAnswerSet15). */
 
 /* Sprite cell sizes (width, height) in pixels: width 8 * ((i & 3) + 1), height 8 * ((i >> 2) + 1). */
+/* D_8017F53C */
 const u8 g_SpriteSizes[16][2] = {
     {8, 8}, {16, 8}, {24, 8}, {32, 8}, {8, 16}, {16, 16}, {24, 16}, {32, 16}, {8, 24}, {16, 24}, {24, 24}, {32, 24}, {8, 32}, {16, 32}, {24, 32}, {32, 32},
 };
 
 /* Stride 3: Area_AddGridActor takes the row at [SELF(Actor)->rotation * 3]. needs: type, the three members. */
+/* D_8017F55C */
 const s8 g_SpriteCellRotations[16] = {
     0, 0, 0, 0, 1, 1, 1, 2, 3, 2, 2, 3, 0, 0, 1, 0,
 };
 
+/* D_8017F56C */
 const u16 s_DefaultInputMasks[10] = {
     0x0043, 0x0020, 0x0080, 0x0008, 0x0004, 0x0100, 0x0010, 0x0043, 0x0010, 0x0000,
 };
 
+/* D_8017F580 */
 const u8 g_NumberRowShades[32] = {
     0x00, 0x00, 0x00, 0x02, 0x00, 0x04, 0x00, 0x06, 0x00, 0x08, 0x00, 0x0A, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x00, 0x02, 0x02, 0x04, 0x04, 0x06, 0x06, 0x08, 0x08, 0x0A, 0x0A, 0x0C, 0x0C, 0x00, 0x00,
 };
 
+/* D_8017F5A0 */
 const u8 g_TextRowShades[20] = {
     0x00, 0x00, 0x00, 0x02, 0x00, 0x04, 0x00, 0x06, 0x00, 0x08, 0x00, 0x00, 0x02, 0x02, 0x04, 0x04, 0x06, 0x06, 0x08, 0x08,
 };
@@ -33,10 +38,12 @@ const Rec_8017F5B4 D_8017F5B8[26] = {
     {3, 250, 30}, {3, 247, 30}, {3, 253, 60}, {3, 250, 60}, {3, 247, 60}, {3, 253, -1}, {3, 250, -1}, {3, 247, -1}, {4, 255, 3}, {4, 255, -1}, {5, 6, -256}, {5, 6, -384}, {5, 6, -512},
 };
 
+/* D_8017F620 */
 const u8 g_TextRowOffsets[8] = {
     0x00, 0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x0C,
 };
 
+/* D_8017F628 */
 const u16 g_AnswerMessages[32] = {
     0xFFFF, 0xFFFF, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001,
     0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001,
@@ -46,6 +53,7 @@ const u16 g_AnswerMessages[32] = {
 
 /* Callback table read by Area_CellDrawLayer. */
 
+/* D_8017F668 */
 const CellDrawCallback g_AreaCellDrawHandlers[77] = {
     (CellDrawCallback)Area_DrawPartQuads,
     func_8015642C,
@@ -126,6 +134,7 @@ const CellDrawCallback g_AreaCellDrawHandlers[77] = {
     Area_CellDrawSides,
 };
 
+/* D_8017F79C */
 const u8 g_SpriteCellPartCounts[12] = {
     0x03, 0x02, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x00, 0x00, 0x00,
 };
@@ -144,26 +153,32 @@ const u16 D_8017F880[10] = {
     0x0200, 0x0200, 0x0100, 0x0080, 0x0280, 0x0100, 0x0200, 0x0200, 0x0100, 0x0000,
 };
 
+/* D_8017F894 */
 const u8 g_SpriteCellTopV[20] = {
     0x00, 0x3F, 0x00, 0x3F, 0x00, 0x1F, 0x20, 0x3F, 0x50, 0x8F, 0x20, 0x3F, 0x50, 0x8F, 0x00, 0x3F, 0x00, 0x1F, 0x00, 0x00,
 };
 
+/* D_8017F8A8 */
 const u8 g_SpriteCellBottomV[20] = {
     0x1F, 0x20, 0x1F, 0x20, 0x0F, 0x10, 0x2F, 0x30, 0x6F, 0x70, 0x2F, 0x30, 0x6F, 0x70, 0x1F, 0x20, 0x0F, 0x10, 0x00, 0x00,
 };
 
+/* D_8017F8BC */
 const u8 g_SpriteCellLeftU[12] = {
     0x00, 0x00, 0x40, 0x50, 0x00, 0x40, 0x50, 0x00, 0x40, 0x00, 0x00, 0x00,
 };
 
+/* D_8017F8C8 */
 const u8 g_SpriteCellRightU[12] = {
     0x3F, 0x3F, 0x5F, 0x5F, 0x4F, 0x5F, 0x8F, 0x3F, 0x5F, 0x00, 0x00, 0x00,
 };
 
+/* D_8017F8D4 */
 const u8 g_SpriteCellCluts[12] = {
     0x00, 0x00, 0x00, 0x00, 0xE0, 0x00, 0xB0, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
+/* D_8017F8E0 */
 const u32 g_AreaCellSideParts[4] = {
     0xB1800007,
     0xB1810007,
@@ -171,6 +186,7 @@ const u32 g_AreaCellSideParts[4] = {
     0xBD810006,
 };
 
+/* D_8017F8F0 */
 const BundleOpcodeCallback g_BundleOpcodes[7] = {
     (BundleOpcodeCallback)Area_ReadTintRecord,
     func_801583BC,
@@ -181,6 +197,7 @@ const BundleOpcodeCallback g_BundleOpcodes[7] = {
     func_80158940,
 };
 
+/* D_8017F90C */
 const Vec2U8 g_UIPanelOrigins[UI_PANEL_ORIGIN_BANKS][UI_PANEL_ORIGIN_COUNT] = {
     {{0x3C, 0xAA}, {0x3C, 0x5D}, {0x3C, 0x18}, {0x10, 0x18}, {0x68, 0x18}, {0x10, 0xAA}, {0x68, 0xAA}, {0x00, 0x00}},
     {{0x64, 0xAA}, {0x64, 0x5D}, {0x64, 0x18}, {0x10, 0x18}, {0xB8, 0x18}, {0x10, 0xAA}, {0xB8, 0xAA}, {0x00, 0x00}},
@@ -210,6 +227,7 @@ const u16 D_8017F972 = 0;
 #include "slus.h"
 
 /* Table of 200 pointers into overlay memory (0x801F....), indexed by g_GameAreaId in the emi/etc/game/00 and emi/scenario/scena00/00 consumers. */
+/* D_8017F974 */
 void* const g_AreaLoads[200] = {
     (void*)&D_801F3FF8, (void*)&D_801F41D0, (void*)&D_801F3A84, (void*)&D_801F3340, (void*)&D_801F3988, (void*)&D_801F3A90, (void*)&D_801F3210, (void*)&D_801F35B0, (void*)&D_801F53AC,
     (void*)&D_801F3608, (void*)&D_801F35E8, (void*)&D_801F30B0, (void*)&D_801F2F78, (void*)&D_801F4300, (void*)&D_801F367C, (void*)&D_801F40AC, (void*)&D_801F4F80, (void*)&D_801F2E54,
@@ -239,6 +257,7 @@ void* const g_AreaLoads[200] = {
 #include "slus.h"
 
 /* Per-map rectangle lists. */
+/* D_8017FC94 */
 const EncounterZone g_AreaEncounterZones[MAP_ZONE_COUNT] = {
     /* list 0 */
     {2, 2, 39, 38, 2, 0, 1, 1},
@@ -1109,6 +1128,7 @@ const EncounterZone g_AreaEncounterZones[MAP_ZONE_COUNT] = {
 };
 
 /* Per-index start of a record list in g_AreaEncounterZones (MAP_ZONE_LIST_COUNT entries), indexed in the emi/etc/game/00 consumers. */
+/* D_80181164 */
 const EncounterZone* const g_EncounterZones[MAP_ZONE_LIST_COUNT] = {
     &g_AreaEncounterZones[0],   &g_AreaEncounterZones[8],   &g_AreaEncounterZones[12],  &g_AreaEncounterZones[13],  &g_AreaEncounterZones[16],  &g_AreaEncounterZones[19],  &g_AreaEncounterZones[24],
     &g_AreaEncounterZones[25],  &g_AreaEncounterZones[33],  &g_AreaEncounterZones[36],  &g_AreaEncounterZones[37],  &g_AreaEncounterZones[44],  &g_AreaEncounterZones[49],  &g_AreaEncounterZones[54],
@@ -1143,6 +1163,7 @@ const EncounterZone* const g_EncounterZones[MAP_ZONE_LIST_COUNT] = {
 
 /* Two flag bytes per scene id (SCENE_FLAG_COUNT ids); Area_SceneSelectRecord copies the pair selected by the matched scene id into the scratchpad work record. */
 
+/* D_80181484 */
 const SceneFlagPair g_SceneFlagPairs[SCENE_FLAG_COUNT] = {
     {1, 1}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 3}, {0, 0}, {0, 0}, {1, 1}, {0, 1}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0},
     {0, 0}, {1, 1}, {1, 1}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {1, 1}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {3, 3},

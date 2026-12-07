@@ -1,6 +1,7 @@
 /* The scene object dispatch and the handlers beside it. */
 #include "engine/game/00/game_00.h"
 
+/* func_801A86D4 */
 MATCH void Scene_DispatchObject(Actor* record) {
     g_SceneObjects[record->callback_index](record, &g_SceneEventFlags);
 }

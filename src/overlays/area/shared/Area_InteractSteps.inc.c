@@ -28,6 +28,7 @@
     SELF(Actor)->header.step           = 1;
 
 /* Shared by 2 units; verify every image after a change. */
+/* func_801F4BB0 (area104), func_801F50F4 (area121) */
 MATCH static void Area_InteractStep(void) {
     AREA_STEEL_BEACH_INTERACT_STEP(Area_TurnToFreeFacing);
 }
@@ -47,6 +48,7 @@ MATCH static void Area_InteractStep(void) {
     return 1;
 
 /* Shared by 2 units; verify every image after a change. */
+/* func_801F4D24 (area104), func_801F5268 (area121) */
 MATCH static bool Area_TryFreeFacingStep(void) {
     AREA_STEEL_BEACH_PROBE_STEP(Area_TurnToFreeFacing);
 }

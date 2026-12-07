@@ -5,6 +5,7 @@
 
 /* Draws the area167 floor quad twice, once per sprite row: the four corner vectors the GTE
  * projects, the row's screen scale, and the cell primitive before and after each quad. */
+/* func_801F31BC */
 MATCH void Area_Update(void) {
     POLY_FT4* prim;
     long      depth;

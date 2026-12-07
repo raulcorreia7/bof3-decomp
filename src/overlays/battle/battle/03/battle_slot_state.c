@@ -73,12 +73,14 @@ MATCH s16 Battle_ScaleRate(s32 base, s32 percent) {
     return scaled;
 }
 
+/* func_801DE190 */
 MATCH void Battle_SetSlotPending(u32 slot) {
     u16* pending_bits = &D_801463C2;
 
     *pending_bits |= BIT(slot);
 }
 
+/* func_801DE1B0 */
 MATCH void Battle_ClearSlotPending(u32 slot) {
     u16* pending_bits = &D_801463C2;
 
