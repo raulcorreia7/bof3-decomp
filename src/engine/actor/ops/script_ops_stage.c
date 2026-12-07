@@ -76,7 +76,7 @@ MATCH u8 Script_OpsRunStage(ScriptState* state, ScriptStream table, u8 value) {
         }
         case ACTOR_SCRIPT_STAGE_SET_RECORD_INDEX:
             if (Actor_GetOwner() == 1) {
-                entry                      = g_AreaLoads[g_GameAreaId];
+                entry                      = g_AreaLoads[g_GameArea.area_id];
                 byte                       = SCRIPT_ARG8(table, state, 1);
                 list                       = entry->actor_indices;
                 g_GameState->u.field.index = list[byte];

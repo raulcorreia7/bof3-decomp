@@ -318,3 +318,12 @@ def test_a_match_marker_scored_under_100_is_a_disagreement(tmp_path: Path) -> No
     assert "below 100%: g" in found
     unit["functions"][1]["fuzzy_match_percent"] = 100.0
     assert objdiff_config.disagreements(tmp_path, {"units": [unit]}) == []
+
+
+def test_a_game_unit_without_a_source_is_not_compared(tmp_path: Path) -> None:
+    """Reviewed asm with no C source has no markers and no source_path."""
+    unit = {
+        "name": "img/func_801787FC",
+        "metadata": {"progress_categories": ["game"], "complete": False},
+    }
+    assert objdiff_config.disagreements(tmp_path, {"units": [unit]}) == []

@@ -210,7 +210,7 @@ typedef struct FishingState {
 ASSERT_OFFSET(FishingState, y_38, 0x38);
 ASSERT_OFFSET(FishingState, tint, 0x5D);
 ASSERT_SIZE(FishingState, 0x70);
-STATIC_ASSERT(FishingState_slot_3A, DECOMP_OFFSETOF(FishingState, y_38.slot.slot) == 0x3A);
+DECOMP_STATIC_ASSERT(FishingState_slot_3A, DECOMP_OFFSETOF(FishingState, y_38.slot.slot) == 0x3A);
 
 /* The 0x24-byte fishing scene cue rows at g_FishingSpecies, indexed by the work's
  * cue_index and selected by the g_FishingPromptSets queue table. scene_id is

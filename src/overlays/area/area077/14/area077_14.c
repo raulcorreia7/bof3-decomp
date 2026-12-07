@@ -1108,7 +1108,7 @@ MATCH static void func_801F60C4(void) {
     s32          distance;
 
     state = g_ScriptState;
-    load  = g_AreaLoads[g_GameAreaId];
+    load  = g_AreaLoads[g_GameArea.area_id];
     table = load->scripts;
     base  = *(u8**)(table + state->script_index * 4);
     entry = base + state->cursor;

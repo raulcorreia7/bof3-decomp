@@ -192,7 +192,7 @@ MATCH void func_801C329C(void) {
     scratch_ptr = scratch;
     found       = 0;
     total       = Party_CountOrder(PARTY_ORDER_FIELD);
-    if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+    if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         index = 0;
         if ((s16)total > 0) {
             do {
@@ -214,7 +214,7 @@ MATCH void func_801C329C(void) {
         if (g_Game.current->u.field.flags == 0) {
             g_Game.current->u.field.flags = 0x0A;
             Party_FlashDamage(PARTY_DAMAGE_COLOR_PURPLE);
-            if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+            if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
                 index = 0;
                 if ((s16)total > 0) {
                     do {

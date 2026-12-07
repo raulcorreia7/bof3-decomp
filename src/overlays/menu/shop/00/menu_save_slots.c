@@ -78,7 +78,7 @@ MATCH void SAVE_BuildSlotImage(void) {
     g_SaveData.script_vars[3] = g_ScriptVars[3];
     g_SaveData.entry_x        = (u32)g_Game.members[0].pos.x.fixed;
     g_SaveData.entry_y        = (u32)g_Game.members[0].pos.y.fixed;
-    g_SaveData.area_id        = g_GameAreaId;
+    g_SaveData.area_id        = g_GameArea.area_id;
     g_SaveData.entry_facing   = g_Game.members[0].facing;
     for (i = 0; i < ARRAY_COUNT(SAVE_INPUT_MASKS.mask); i++) {
         SAVE_INPUT_MASKS.mask[i] = g_InputMasks[i];

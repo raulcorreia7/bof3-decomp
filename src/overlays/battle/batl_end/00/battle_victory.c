@@ -243,7 +243,7 @@ MATCH static void Battle_EndVictoryScreen(void) {
         }
     }
     g_EmiStreamFlags |= 0x20;
-    EMI_ArchiveLoad(g_GameAreaId + EMI_SLOT_AREA);
+    EMI_ArchiveLoad(g_GameArea.area_id + EMI_SLOT_AREA);
     {
         /* Base held once for the read-modify-write, as in retail. */
         u8* counter = (u8*)&g_Battle.ui_mode;

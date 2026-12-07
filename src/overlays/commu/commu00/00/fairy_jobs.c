@@ -115,7 +115,7 @@ MATCH void Fairy_StartJobs(void) {
             Fairy_SpawnWorker(record, task);
             task++;
         } else if (type == FAIRY_JOB_CLEAR) {
-            if (g_GameAreaId >= AREA_ID_FAIRY_VILLAGE_182) {
+            if (g_GameArea.area_id >= AREA_ID_FAIRY_VILLAGE_182) {
                 label = 0xCD;
             } else {
                 variant = RANDOM_MASK(0x7);
@@ -129,7 +129,7 @@ MATCH void Fairy_StartJobs(void) {
             Fairy_SetupJobActor(record, task);
             task++;
         } else if (type == FAIRY_JOB_BUILD) {
-            scene = g_GameAreaId;
+            scene = g_GameArea.area_id;
             if (scene == AREA_ID_FAIRY_VILLAGE_DOLPHIN || scene == AREA_ID_FAIRY_VILLAGE_178 || scene == AREA_ID_FAIRY_VILLAGE_181 || scene == AREA_ID_FAIRY_VILLAGE_185) {
                 label = 0xCE;
             } else {

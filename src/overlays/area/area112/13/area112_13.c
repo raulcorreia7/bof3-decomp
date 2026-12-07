@@ -235,7 +235,7 @@ MATCH static void Area_RelayChoiceClearFlags(void) {
 
 /* func_801F3944 */
 MATCH s32 Area_RelayStepTrigger(s32 entry_x, s32 entry_y) {
-    if ((g_GameCellType == 3) && (SYS_TestFlag(g_SceneEventFlags, 51) != 0) && (SYS_TestFlag(g_SceneEventFlags - 0x38, 16) != 0) && (((entry_x >> 0x10) - 11) < 3U)) {
+    if ((g_GameArea.cell_type == 3) && (SYS_TestFlag(g_SceneEventFlags, 51) != 0) && (SYS_TestFlag(g_SceneEventFlags - 0x38, 16) != 0) && (((entry_x >> 0x10) - 11) < 3U)) {
         if ((((entry_y >> 0x10) - 87) < 3U) && ((g_Game.members[0].facing == FACING_UP_LEFT) || ((g_Game.members[0].facing - 6) < 2U))) {
             *g_ScriptVars = 0;
             Scene_SetupParty(0U);

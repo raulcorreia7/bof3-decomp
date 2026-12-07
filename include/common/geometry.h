@@ -2,7 +2,7 @@
 #define COMMON_GEOMETRY_H
 
 #include "common/fixed.h"
-#include "psyq/libgte.h"
+#include <libgte.h>
 #include "types.h"
 
 /* Generic value types are Vec<n><U|S><bits>: n members x, y (and z) of that sign and width, packed.

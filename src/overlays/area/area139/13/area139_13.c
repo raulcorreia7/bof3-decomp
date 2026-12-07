@@ -17,10 +17,10 @@ MATCH void Area_LineEffectStart(void) {
     Actor* work;
     u8     step;
 
-    if (g_GameCellType == 2 && !SYS_TestFlag(g_SceneEventFlags, 92)) {
+    if (g_GameArea.cell_type == 2 && !SYS_TestFlag(g_SceneEventFlags, 92)) {
         work = SELF(Actor);
         step = 1;
-    } else if (g_GameCellType == 3 && SYS_TestFlag(g_SceneEventFlags, 93)) {
+    } else if (g_GameArea.cell_type == 3 && SYS_TestFlag(g_SceneEventFlags, 93)) {
         work = SELF(Actor);
         step = 2;
     } else {
@@ -102,11 +102,11 @@ MATCH static void Area_LineEffectAlongX(void) {
 
 /* func_801F2FF0 */
 MATCH void Area_LineEffectWatch(void) {
-    if (g_GameCellType == 2 && !SYS_TestFlag(g_SceneEventFlags, 92)) {
+    if (g_GameArea.cell_type == 2 && !SYS_TestFlag(g_SceneEventFlags, 92)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x06));
         SELF(Actor)->header.mode = 0;
     }
-    if (g_GameCellType == 3 && SYS_TestFlag(g_SceneEventFlags, 93)) {
+    if (g_GameArea.cell_type == 3 && SYS_TestFlag(g_SceneEventFlags, 93)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x06));
         SELF(Actor)->header.mode = 0;
     }

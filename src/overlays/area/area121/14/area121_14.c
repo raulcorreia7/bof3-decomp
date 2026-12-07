@@ -64,7 +64,7 @@ MATCH void func_801F2E1C(void) {
     switch (*step) {
         case 0:
             Game_SetScriptActive();
-            seed = g_GameEntryAreaId;
+            seed = g_GameArea.request_area_id;
             for (i = 0; i < 4; i++) {
                 if (seed == D_801F67BC[i]) {
                     break;

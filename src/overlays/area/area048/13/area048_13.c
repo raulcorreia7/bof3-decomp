@@ -587,7 +587,7 @@ MATCH static s32 Area_TestArriveTrigger(s32 x, s32 y) {
 
 /* func_801F4D2C */
 MATCH static void Area_PlayCellTypeSound(void) {
-    if (g_GameCellType == 5) {
+    if (g_GameArea.cell_type == 5) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
     }
 }

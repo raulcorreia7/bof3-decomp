@@ -124,7 +124,7 @@ MATCH void func_801FB924(void) {
             s16  magnitude;
             s32* counter;
 
-            D_1F800010                = (s16*)(((AreaLoad*)g_AreaLoads[g_GameAreaId])->route_points + 0x12);
+            D_1F800010                = (s16*)(((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->route_points + 0x12);
             D_1F800010[0]             = RANDOM_MASK(0x7) - 3;
             D_1F800010[magnitude = 1] = RANDOM_MASK(0x7) - 3;
             camera                    = D_1F800010;
@@ -178,7 +178,7 @@ MATCH static void func_801FBE88(void) {
     u16* pad;
 
     pad           = &g_PadStates[0].pressed;
-    D_1F800010    = (s16*)(((AreaLoad*)g_AreaLoads[g_GameAreaId])->route_points + 0x12);
+    D_1F800010    = (s16*)(((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->route_points + 0x12);
     D_1F800010[0] = 0;
     if ((*pad & PADLright) != 0u) {
         D_1F800010[0] += 2;
@@ -342,12 +342,12 @@ MATCH static void Scene_ModeIdle_801FC810(void) {
 /* Step trigger: entry_08 of the scenario, called by Area_IsStepBlocked with its handler_x (x >> 16 is compared with the column). */
 /* func_801FC818 */
 MATCH s32 Scene_TestStepTrigger(s32 x) { /* func_801FC818 */
-    if ((g_GameAreaId == AREA_ID_DAUNA_MINE_WORKER) && (FIX_INT(x) == 43) && (SYS_TestFlag(g_SceneFlags, 6) != 0)) {
+    if ((g_GameArea.area_id == AREA_ID_DAUNA_MINE_WORKER) && (FIX_INT(x) == 43) && (SYS_TestFlag(g_SceneFlags, 6) != 0)) {
         g_ScenarioState.step     = 7;
         g_ScenarioState.sub_step = 0;
     }
-    if (g_GameAreaId == AREA_ID_DAUNA_MINE_WHELP) {
-        if (g_GameCellType == 0) {
+    if (g_GameArea.area_id == AREA_ID_DAUNA_MINE_WHELP) {
+        if (g_GameArea.cell_type == 0) {
             if (FIX_INT(x) == 20) {
                 if (SYS_TestFlag(g_SceneFlags, 7) != 0) {
                     return 0;

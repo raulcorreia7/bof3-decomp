@@ -15,7 +15,7 @@ MATCH static u8* Area_EncounterFindZone(s32 bounds_x, s32 bounds_y) {
     u8* entry;
     u8* cursor;
 
-    entry  = g_EncounterZones[g_GameAreaId];
+    entry  = g_EncounterZones[g_GameArea.area_id];
     x      = bounds_x & BYTE_MASK;
     y      = bounds_y & BYTE_MASK;
     cursor = entry + 3;
@@ -142,7 +142,7 @@ MATCH s32 Area_EncounterCanStart(void) {
     if (g_Game.members[0].status.field.flags.unsigned_value & AREA_LOAD_FLAG_WORLD_MAP) {
         return 0;
     }
-    if (!(g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) && g_SysDrawTime >= 0xF1) {
+    if (!(g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) && g_SysDrawTime >= 0xF1) {
         return 0;
     }
     for (i = 0; i < g_Game.party_size; i++) {
@@ -150,7 +150,7 @@ MATCH s32 Area_EncounterCanStart(void) {
             return 0;
         }
     }
-    if (!(g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP)) {
+    if (!(g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP)) {
         work = SELF(Actor);
         ok   = Area_EncounterBuild(4, 0);
         SELF_SET(work);
@@ -601,7 +601,7 @@ MATCH bool func_801B544C(void) {
     if (g_Characters[index].status & STATUS_CONFUSED) {
         return false;
     }
-    if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+    if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         return false;
     }
     g_Game.current->u.field.step.unsigned_value++;

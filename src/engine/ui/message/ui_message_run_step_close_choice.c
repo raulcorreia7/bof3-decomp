@@ -9,7 +9,7 @@ MATCH void UI_MessageUpdateStepCloseChoice(void) {
 
     step_id = g_UIMessageWindow.step_id;
     if (step_id < 128) {
-        handlers = ((AreaLoad*)g_AreaLoads[g_GameAreaId])->steps;
+        handlers = ((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->steps;
         handlers[step_id]();
     } else {
         UI_MessageDispatchStep();

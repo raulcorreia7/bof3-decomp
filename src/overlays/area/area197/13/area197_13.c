@@ -447,7 +447,7 @@ MATCH void Area_ChimeraEvent(void) {
 
 /* func_801F41F4 */
 MATCH s32 Area_MyriaChimeraStepHook(s32 entry_x, s32 entry_y) {
-    if (g_GameCellType == 4) {
+    if (g_GameArea.cell_type == 4) {
         if ((((entry_y == TO_COORD(112) + COORD_HALF) || (entry_y == TO_COORD(115) + COORD_HALF)) && (((entry_x >> 0x10) - 3) < 3U)) ||
             ((entry_x == TO_COORD(2) + COORD_HALF) && (((entry_y >> 0x10) - 113) < 3U)) || ((entry_x == TO_COORD(5) + COORD_HALF) && (((entry_y >> 0x10) - 113) < 3U))) {
             if (Item_VitalHas(VITAL_ITEM_CARD_KEY_B) != 0) {

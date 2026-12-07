@@ -13,7 +13,7 @@ MATCH void Camera_Update(void) {
     s32     refilled;
 
     refilled = 0;
-    if (g_GameAreaId == AREA_ID_DESERT_OF_DEATH_MAP) {
+    if (g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) {
         func_801F2C04();
         return;
     }

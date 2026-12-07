@@ -74,7 +74,7 @@ MATCH void Area_CellDrawRing(void) {
         distance_inset = base_inset - (s16)distance_steps;
     }
     SCRATCH(s32, 0xC) = distance_inset;
-    if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+    if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         world_map_inset = 0;
         if (distance_inset >= 2) {
             world_map_inset = distance_inset - 2;

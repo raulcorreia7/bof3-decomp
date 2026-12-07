@@ -42,7 +42,7 @@ MATCH void Area_RequestRestartOnEntryChange(void) {
             if (step != 1) {
                 goto tail; /* skips the arming stores: run the step only */
             }
-            if (work->args[0] == g_GameEntryAreaId) {
+            if (work->args[0] == g_GameArea.request_area_id) {
                 goto tail; /* skips the arming stores: run the step only */
             }
         }

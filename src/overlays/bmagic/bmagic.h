@@ -476,4 +476,6 @@ void BMagic_DrawDarkRing(void);
 u32  BMagic_AllocEffect(void);
 void func_801F0454();
 
+void Effect_SparkleClear(void);
+
 #endif

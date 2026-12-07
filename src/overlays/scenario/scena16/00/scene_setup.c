@@ -68,7 +68,7 @@ MATCH static void Scene_ModeStart(void) {
 MATCH static void func_801F6D90(void) {
     u16 area_id;
 
-    area_id = g_GameAreaId;
+    area_id = g_GameArea.area_id;
 
     switch (area_id) {
         case AREA_ID_DAUNA_MINE_WORKER:
@@ -117,7 +117,7 @@ MATCH static void func_801F6EB0(void) {
         g_ScenarioState.step = 2;
     }
 
-    if (g_GameCellType == 2u) {
+    if (g_GameArea.cell_type == 2u) {
         g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
         Party_BattlersHide();
     }
@@ -313,7 +313,7 @@ MATCH static void func_801F7230(void) {
             u8* next;
             u8  step;
 
-            if (g_GameCellType == 2u) {
+            if (g_GameArea.cell_type == 2u) {
                 next            = &g_ScenarioState.sub_step;
                 step            = *next;
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
