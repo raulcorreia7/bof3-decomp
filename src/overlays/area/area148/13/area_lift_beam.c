@@ -1,5 +1,6 @@
 /* area148: code that recurs in other area overlays. */
 #include "area148_13.h"
+#include "menu/save_data.h"
 
 static void Area_LiftBeamDraw(s32 mode, s32 value);
 
@@ -147,7 +148,7 @@ MATCH void func_801F3C24(void) {
             break;
         case 1:
             if (g_ScriptVars[3] == 24) {
-                event_mode       = &g_SceneEventMode;
+                event_mode       = &g_SaveData.scene_event.mode;
                 *event_mode      = SCENE_EVENT_NONE;
                 g_SceneEventStep = 0;
                 SYS_SetFlag(event_mode + 0x63D, 70);
@@ -156,7 +157,7 @@ MATCH void func_801F3C24(void) {
             break;
         case 10:
             slot       = Actor_FindFreeSpawned();
-            selection  = &g_SceneEventSelection;
+            selection  = &g_SaveData.scene_event.selection;
             *selection = slot;
             if (slot != GAME_NONE) {
                 g_SpawnedActors[*selection].header.flags   = ACTOR_FLAG_IN_USE;
@@ -185,7 +186,7 @@ MATCH void func_801F3C24(void) {
             }
             break;
         case 13:
-            timer_ptr = &D_801448EE;
+            timer_ptr = &g_SaveData.scene_event_timer;
             timer     = *timer_ptr;
             timer--;
             *timer_ptr = timer;
@@ -224,7 +225,7 @@ MATCH void func_801F3C24(void) {
             g_SceneEventStep = 21;
             break;
         case 21:
-            timer_ptr = &D_801448EE;
+            timer_ptr = &g_SaveData.scene_event_timer;
             timer     = *timer_ptr;
             timer--;
             *timer_ptr = timer;

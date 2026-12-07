@@ -1,5 +1,6 @@
 /* scena00: scene modes. */
 #include "scena00_00.h"
+#include "menu/save_data.h"
 #include "area/map.h"
 
 static void Scene_TraceGreyLineDraw(void);
@@ -1037,7 +1038,7 @@ MATCH static void Scene_ModeStart(void) {
     Game_RequestAreaChange(AREA_ID_DAUNA_MINE_WHELP, TO_COORD(99), TO_COORD(12), FACING_RIGHT);
     /* FAKE: place loop init early. */
     i                        = 0;
-    state                    = &g_SaveAreaId;
+    state                    = &g_SaveData.area_id;
     table                    = (u8(*)[4])((u8*)state + 0xC04);
     *state                   = 0x18;
     g_SaveEntryX             = TO_COORD(99);

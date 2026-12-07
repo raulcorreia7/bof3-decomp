@@ -1,5 +1,6 @@
 /* area075: one source file; the bytes show no boundary inside this image. */
 #include "area075_13.h"
+#include "menu/save_data.h"
 
 static void func_801F2E64(s32 phase, s32 semi_trans);
 static void Area_ContestReset(void);
@@ -379,7 +380,7 @@ MATCH void Area_PressesEvent(void) {
             }
             break;
         case 15: {
-            u16* timer = &D_801448EE;
+            u16* timer = &g_SaveData.scene_event_timer;
 
             if (TIMER_EXPIRED(*timer)) {
                 g_SceneEventStep = 4;

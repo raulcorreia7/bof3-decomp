@@ -1,4 +1,5 @@
 #include "commu00_00.h"
+#include "menu/save_data.h"
 
 /* func_801F0BF4 */
 MATCH void Fairy_SetLabelRoomType0(u8 task_index) {
@@ -624,7 +625,7 @@ MATCH static void Fairy_RunFarewellStream(void) {
             /* FAKE: the original spells this increment off the neighboring mode
              * byte, so the switch's cached g_SceneEventState.step address is not reused; both
              * expressions resolve to 0x801448EC. */
-            ((s8*)&g_SceneEventMode)[1] += 1;
+            ((s8*)&g_SaveData.scene_event.mode)[1] += 1;
             break;
         case 1:
             if ((SND_XAIsIdle() & BYTE_MASK) != 0) {

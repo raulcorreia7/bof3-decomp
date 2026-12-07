@@ -1,5 +1,6 @@
 /* The zenny spend and add. */
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 /* Subtracts amount from the g_Zenny counter when it is large enough, reporting success. unused is unused; every caller passes 0. */
 /* func_8016663C */
@@ -8,7 +9,7 @@ MATCH bool Party_SpendZenny(u32 amount, s32 unused) {
     s32  remaining;
     u32* zenny;
 
-    zenny = &g_Zenny;
+    zenny = &g_SaveData.zenny;
 
     held = zenny[0];
     if (held >= amount) {
@@ -25,7 +26,7 @@ MATCH s32 Party_AddZenny(s32 amount, s32 skip_earned) {
     u32  sum;
     u32* zenny;
 
-    zenny = &g_Zenny;
+    zenny = &g_SaveData.zenny;
 
     sum      = zenny[0] + amount;
     zenny[0] = sum;

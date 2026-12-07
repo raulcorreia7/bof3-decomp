@@ -1,5 +1,6 @@
 /* area167: code that recurs in other area overlays. */
 #include "area167_13.h"
+#include "menu/save_data.h"
 
 /* func_801F35E0 */
 MATCH static void Area_MyriaWorkersCueLiftUpdate(void) {
@@ -476,7 +477,7 @@ MATCH void func_801F4494(void) {
             }
             break;
         case 32:
-            countdown = &D_801448EE;
+            countdown = &g_SaveData.scene_event_timer;
             if (--*countdown == 0) {
                 Game_ClearScriptActive();
                 /* FAKE: retail reaches g_SceneEventFlags as the countdown halfword plus 0x31D. */

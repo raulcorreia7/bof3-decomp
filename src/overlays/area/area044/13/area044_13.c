@@ -260,7 +260,7 @@ MATCH void func_801F34A0(void) {
                     g_SceneEventStep = 11;
                 }
             }
-            step = &g_SceneEventStep;
+            step = &g_SaveData.scene_event.step;
             if (*step != 11) {
                 if (*step == 1) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));

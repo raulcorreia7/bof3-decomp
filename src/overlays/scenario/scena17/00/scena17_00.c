@@ -1,6 +1,7 @@
 /* scena17: one source file; the bytes show no boundary inside this image. */
 #define FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
 #include "scena17_00.h"
+#include "menu/save_data.h"
 #include "area/map.h"
 
 #include "shared/etc.h"
@@ -275,7 +276,7 @@ MATCH void func_801F7FF0(void) {
     u32 row;
 
     if (WINDOW_EFFECT_IDLE()) {
-        bgm = &g_SndBGMId;
+        bgm = &g_SaveData.snd_bgm_id;
         row = *bgm * 4;
         SND_SeqStop(g_SelectionSepSlots[row], g_SelectionSequences[row]);
         stage                = &D_80146873;
@@ -496,7 +497,7 @@ MATCH void Scene_EndingStopBGM(void) {
     u8* bgm;
 
     if (WINDOW_EFFECT_IDLE()) {
-        bgm = &g_SndBGMId;
+        bgm = &g_SaveData.snd_bgm_id;
         SND_SeqStop(g_BGMTracks[*bgm].sep_slot, g_BGMTracks[*bgm].sequence);
         *bgm = GAME_NONE;
         SND_SetBankLayout(0);

@@ -1,5 +1,6 @@
 /* scena07: scene modes. */
 #include "scena07_00.h"
+#include "menu/save_data.h"
 
 static void Scene_RunActorEvent(void);
 
@@ -1080,7 +1081,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_AreaScrollTargetY = 0x98000;
             Area_InitMapRenderer();
             func_801BE1B0(0);
-            bgm = &g_SndBGMId;
+            bgm = &g_SaveData.snd_bgm_id;
             SND_StartDecrescendo(g_BGMTracks[*bgm].sep_slot, g_BGMTracks[*bgm].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
             *bgm = 1;
         }

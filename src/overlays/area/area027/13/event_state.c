@@ -1,4 +1,5 @@
 #include "area027_13.h"
+#include "menu/save_data.h"
 
 /* func_801F394C */
 MATCH void Area_DropInEvent2(void) {
@@ -21,7 +22,7 @@ MATCH void Area_DropInEvent2(void) {
             }
             break;
         case 3: {
-            u16* timer = &D_801448EE;
+            u16* timer = &g_SaveData.scene_event_timer;
             u8*  flag;
 
             if (TIMER_EXPIRED(*timer)) {
