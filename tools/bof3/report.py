@@ -123,7 +123,6 @@ def render(
     retail: list[Row],
     candidate: list[Row],
     used: list[str],
-    tried: list[str],
 ) -> str:
     """The report: facts first, then what the history says."""
     found = diff(retail, candidate)
@@ -153,8 +152,6 @@ def render(
         )
         out.append(f"register map (retail->candidate): {pairs}")
     out.append("helpers: " + (", ".join(used) or "none"))
-    out.append("attempts:" + ("" if tried else " none"))
-    out.extend(f"  {note[:160]}" for note in tried)
     out.append("rules: .agents/skills/decomp/references/match.md")
     return "\n".join(out)
 
@@ -163,13 +160,7 @@ def main(argv: list[str]) -> int:
     """``python -m bof3.report STATUS RETAIL.txt CANDIDATE.txt SOURCE FUNCTION TARGET@ADDR``."""
     from pathlib import Path
 
-    from bof3.adapters.attempts import PATH, read_lines
-    from bof3.attempts import function_of, parse
-
-    status, rfile, cfile, source, function, ref = argv
-    tried = [parse(x).note for x in read_lines(Path(PATH)) if function_of(x) == ref][
-        -3:
-    ]
+    status, rfile, cfile, source, function, _ = argv
     text = Path(source).read_text(encoding="utf-8", errors="replace")
     print(
         render(
@@ -177,7 +168,6 @@ def main(argv: list[str]) -> int:
             parse_file(rfile),
             parse_file(cfile),
             helpers(text, function),
-            tried,
         )
     )
     return 0
