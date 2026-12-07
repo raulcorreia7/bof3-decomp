@@ -160,7 +160,7 @@ that checkout while the worktree exists.
 
 ## Build plumbing
 
-Meson, setup and the pre-push checks call every other script in `tools/`; a contributor runs none of them. The compiler wrapper `cc.py` keeps its object cache in `~/.cache/bof3-cc` (`--prune`, `--stats`). `bin/internal/` holds `find-tool` and the binutils wrappers the build uses.
+Meson, setup and the pre-push checks call every other script in `tools/`; a contributor runs none of them. The compiler wrapper `cc.py` keeps its object cache in `~/.cache/bof3-cc` (`--prune`, `--stats`). `bin/internal/` holds `find-tool` and the binutils wrappers the build uses. `maspsx_patch.sh` is a transitional stub that applies nothing (the fix is in the pinned maspsx); remove it after 12-14.
 
 ## Layout
 
