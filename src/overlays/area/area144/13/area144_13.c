@@ -1,6 +1,9 @@
 /* area144: one source file; the bytes show no boundary inside this image. */
 #include "area144_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(144);
+
 static void Area_DragnierMidpoint(u8 from, u8 to, u8 dest);
 
 static void func_801F2E18(void);
