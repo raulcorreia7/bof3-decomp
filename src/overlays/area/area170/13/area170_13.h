@@ -38,8 +38,6 @@ extern u8  D_801F5990[];
 
 extern u8 D_801F64B8[];
 
-/* func_801F4640 */
-void Area_HeShellsDrawGate(s32 sample_height);
 
 /* The row scale bytes the floor quad multiplies by. */
 extern u8 D_801F58B8[];
