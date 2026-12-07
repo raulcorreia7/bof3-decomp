@@ -161,7 +161,7 @@ MATCH static void Area_BlackShipLaunchFly(void) {
     }
     Area_UpdateSpawnSlots();
     AREA_SPAWN_TICK();
-    Area_DrawYellowLine(&SELF(Actor)->args[0], &SELF(Actor)->pos.x, 0x40);
+    Area_DrawYellowLine(&SELF(Actor)->args[0], &SELF(Actor)->pos.x.fixed, 0x40);
     task = SELF(Actor);
     task->vel.x -= 0x800;
     task->vel.y -= 0x200;
@@ -187,7 +187,7 @@ MATCH static void Area_BlackShipLaunchFlyWait(void) {
     }
     Area_UpdateSpawnSlots();
     Area_BlackShipDrawSlots();
-    Area_DrawYellowLine(&SELF(Actor)->args[0], &SELF(Actor)->pos.x, 0x40);
+    Area_DrawYellowLine(&SELF(Actor)->args[0], &SELF(Actor)->pos.x.fixed, 0x40);
     if (*g_ScriptVars == 3) {
         if (SELF(Actor)->timer == 16) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x16));

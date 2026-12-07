@@ -353,7 +353,7 @@ MATCH static void Area_DeisBurstFly(void) {
     }
     Area_UpdateSpawnSlots();
     Area_DeisBurstDrawShards();
-    Area_DrawYellowLine(&SELF(Actor)->args[0], &SELF(Actor)->pos.x, 0x40);
+    Area_DrawYellowLine(&SELF(Actor)->args[0], &SELF(Actor)->pos.x.fixed, 0x40);
     task = SELF(Actor);
     task->vel.x -= 0x800;
     task->vel.y -= 0x200;
@@ -378,7 +378,7 @@ MATCH static void Area_DeisBurstFlyWait(void) {
     }
     Area_UpdateSpawnSlots();
     Area_DeisBurstDrawShards();
-    Area_DrawYellowLine(&SELF(Actor)->args[0], &SELF(Actor)->pos.x, 0x40);
+    Area_DrawYellowLine(&SELF(Actor)->args[0], &SELF(Actor)->pos.x.fixed, 0x40);
     if (*g_ScriptVars == 0x18) {
         SELF(Actor)->vars[0] = 0x80;
         SELF(Actor)->timer   = 8;
@@ -394,7 +394,7 @@ MATCH static void Area_DeisBurstFade(void) {
     SELF(Actor)->screen_x -= 0x10;
     SELF(Actor)->vars[0] -= 8;
     Area_UpdateSpawnSlots();
-    Area_DrawYellowLine(&SELF(Actor)->args[0], &SELF(Actor)->pos.x, SELF(Actor)->vars[0]);
+    Area_DrawYellowLine(&SELF(Actor)->args[0], &SELF(Actor)->pos.x.fixed, SELF(Actor)->vars[0]);
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
         Actor_Clear();
