@@ -7,16 +7,7 @@
 #define GFX_VRAM_WIDTH            1024
 #define GFX_VRAM_HEIGHT           512
 
-/* Palette row sizes and chunk geometry used by the area and graphics loaders
- * and the menu palette writers (@source: wiki:formats/graphics). */
-#define PAL_ROW_4BPP              0x20
-#define PAL_ROW_8BPP              0x200
 
-#define GRAPHICS_CHUNK_VRAM_WORDS 32
-#define GRAPHICS_CHUNK_W_4BPP     128
-#define GRAPHICS_CHUNK_W_8BPP     64
-#define GRAPHICS_CHUNK_W_16BPP    32
-#define GRAPHICS_CHUNK_H          32
 
 /* The stage palette: 32 CLUT rows of 256 words at VRAM (0, 480), uploaded by GFX_PaletteUpload
  * (@source: wiki:systems/rendering). Text CLUT words are 0x7800 | column, the first row. */

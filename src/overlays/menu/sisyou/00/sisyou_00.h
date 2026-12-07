@@ -46,7 +46,6 @@ enum MasterMessage {
 #define SISYOU_SUB4_HANDLER_COUNT       9
 #define SISYOU_SUB5_HANDLER_COUNT       3
 #define MASTER_ACTOR_MODE_COUNT         20
-#define MASTER_MENU_STATE_COUNT         4
 
 /* The party screen layout, in pixels. */
 #define MASTER_MENU_ROW_X               17

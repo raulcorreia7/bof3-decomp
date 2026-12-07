@@ -18,7 +18,6 @@
  * and compare the low halfword against the stored value.
  */
 
-#define SAVE_FRAME           0x801446D8u
 
 #define SAVE_CHECKSUM_FIRST  0x200u
 #define SAVE_CHECKSUM_LENGTH SAVE_BLOCK_SIZE
@@ -30,18 +29,12 @@
 /* Frame-relative fields from @source: wiki:data/records#save-layout. */
 #define SAVE_ZENNY           0x878
 #define SAVE_FORMATION       0x880
-#define SAVE_FORMATION_FLAGS 0x881
 #define SAVE_FIELD_ORDER     0x882
 #define SAVE_BATTLE_ORDER    0x885
 #define SAVE_CLOCK           0x8E8
 #define SAVE_FISHING_RECORD  0x90C
-#define SAVE_DRAGON_GENES    0xE70
 #define SAVE_CELERITY_TIMER  0xE7C
 #define SAVE_BONEBREAK_TIMER 0xE80
-#define SAVE_NAME            0xEA0
-#define SAVE_PORTRAITS       0xEA5
-#define SAVE_LEVEL           0xEA8
-#define SAVE_TIMER           0xEAC
 #define SAVE_FAIRY_JOB       0xEF0
 
 /* The frame offsets agree with SaveData, which the frame holds from SAVE_CHECKSUM_FIRST on. */

@@ -45,10 +45,6 @@
 
 #define AREA_MAP_BUNDLE_SIZE             0x30
 
-/* The opcode mask of each record list's first byte: the +0x20 list keeps six
- * bits, the +0x22 list seven (Area_BundleRunOpcodes/Area_BundleRunRecords). */
-#define WORLD_BUNDLE_OPCODE_MASK         0x3F
-#define WORLD_BUNDLE_RECORD_OPCODE_MASK  0x7F
 
 /* A scenario script owns the field while the active bit is set. */
 #define GAME_SCRIPT_ACTIVE()             (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE)
@@ -76,9 +72,6 @@
 #define AREA_PALETTE_ARENA_33A00         0x80033A00u /* +0x200, 512 B; panel colors at +8 */
 #define AREA_PALETTE_ARENA_33C00         0x80033C00u /* +0x400, 512 B, BMAGIC/BATTLE */
 #define AREA_PALETTE_ARENA_33E00         0x80033E00u /* +0x600, 1024-6144 B, 200 archives */
-#define AREA_PALETTE_ARENA_35800                         \
-    0x80035800u /* +0x2000, 1024-3584 B, no literal    \
-                                        * reader: reached through the base */
 /* The working copy of the palette banks (g_GraphicsPaletteDest): palette animations and fades write it, and the pending
  * flag g_GfxPalettePending asks the next frame to upload it. */
 #define AREA_PALETTE_WORK                0x80037800u
@@ -120,11 +113,6 @@ ASSERT_SIZE(PaletteBank, AREA_PALETTE_ROWS* AREA_PALETTE_ROW);
 #define AREA_CELL_GRID_COLS        28          /* columns of the cell grids */
 #define MAP_BUNDLE_BASE            0x80104000u /* the map bundle */
 
-/* The payload-head id convention: an area program is 52 + area, an auxiliary
- * module is 0xFC-0x104. The loader's identity check is implicit otherwise. */
-#define AREA_PROGRAM_ID_BASE       52u
-#define AREA_AUX_ID_FIRST          0xFCu
-#define AREA_AUX_ID_LAST           0x104u
 
 /* The area program's work memory (AreaWorkPointers.work). */
 #define AREA_WORK                  0x800E4800u
@@ -132,7 +120,6 @@ ASSERT_SIZE(PaletteBank, AREA_PALETTE_ROWS* AREA_PALETTE_ROW);
 /* The work memory read as one layout: each task names the table it lays there for its effect. */
 #define AREA_WORK_AS(Type)         MEM_PTR(Type, AREA_WORK)
 
-#define WORLD_VERTEX_POINT_SIZE    0x06
 
 #define WORLD_VERTEX_RECORD_SIZE   0x28
 
@@ -141,13 +128,11 @@ ASSERT_SIZE(PaletteBank, AREA_PALETTE_ROWS* AREA_PALETTE_ROW);
  * one through `@0x801F2E3C` and `@0x801F304C`. */
 #define WORLD_TRAIL_SIZE           0x98
 #define WORLD_TRAIL_MAX            32
-#define WORLD_TRAIL_COUNT          3
 
 #define WORLD_SLOT_WORK_SIZE       0x10
 #define WORLD_WORK_SLOT_COUNT      32u
 #define WORLD_WORK_SLOT_STRIDE     0x10u
 
-#define WORLD_RING_ENTRY_COUNT     32
 
 /* One area slot's message record: WORLD_ShowAreaSlotMessage shows messages[i]
  * through func_80150224 for the first tag that equals byte 0 of a battle

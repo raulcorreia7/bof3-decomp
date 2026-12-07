@@ -8,8 +8,6 @@
 /* The SE id multiplier of this image's rare spawn cue. */
 #define CHAR_SPAWN_CUE_SCALE    20
 
-/* The tail callback table's entry count in this image. */
-#define PLCHAR_STEP_TABLE_COUNT 21
 
 void PlChar_ClaimLinkSlot(void);
 void PlChar_PollScriptRequest(void);

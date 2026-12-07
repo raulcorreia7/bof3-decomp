@@ -7,13 +7,9 @@
 /* Gene slots in the per-gene tables; EMPTY is outside the id range. */
 #define GENE_ID_COUNT           18
 
-/* Affinity columns per gene row. */
-#define AFFINITY_COUNT          14
 
 /* Runtime dragon state: the selected id, the companion byte copied from D_800B4D4C, and the signed affinity accumulator over GENE_AFFINITY_* columns. */
-#define BATTLE_DRAGON_ID        0x800B6F58u
 #define BATTLE_DRAGON_COMPANION 0x800B6F5Cu
-#define BATTLE_GENE_AFFINITY    0x800B6F60u
 
 #define GENE_OBJECT_SIZE        0x01
 
