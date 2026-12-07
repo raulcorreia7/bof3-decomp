@@ -109,7 +109,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
             }
         }
     } else if (entry_facing & 0x80u) {
-        g_Game.unk_3CE[2] = 0u;
+        g_Game.gather.active = 0u;
         Scene_SetupParty((u32)(entry_facing & 0x7Fu));
         g_AreaWalkFlags &= ~AREA_WALK_ACCEPT_LOCK;
         Party_RunFrame();
