@@ -24,7 +24,7 @@ MATCH static s32 Area_AnswerPickScript(void) {
 
 /* func_801F2C4C */
 MATCH static void UI_MessageAnswerSelectValue(void) {
-    WorldMap_SelectAnswerValue(0xFFFFu, 20, 25);
+    Area_WorldMapSelectAnswerValue(0xFFFFu, 20, 25);
 }
 
 MATCH void func_801F2C8C(void) {

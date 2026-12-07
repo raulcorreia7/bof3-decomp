@@ -3,17 +3,17 @@
 
 /* func_801F2C04 */
 MATCH static s32 Area_AnswerSelectValue(void) {
-    WorldMap_SelectAnswerValue(0xFFFFu, 30, 50);
+    Area_WorldMapSelectAnswerValue(0xFFFFu, 30, 50);
 }
 
 /* func_801F2C44 */
 MATCH static void Area_AnswerSelectValue_801F2C44(void) {
-    WorldMap_SelectAnswerValue(0xFFFFu, 60, 70);
+    Area_WorldMapSelectAnswerValue(0xFFFFu, 60, 70);
 }
 
 /* func_801F2C84 */
 MATCH static void Area_AnswerSelectValue_801F2C84(void) {
-    WorldMap_SelectAnswerValue(0xFFFFu, 11, 20);
+    Area_WorldMapSelectAnswerValue(0xFFFFu, 11, 20);
 }
 
 /* func_801F2CC4 */

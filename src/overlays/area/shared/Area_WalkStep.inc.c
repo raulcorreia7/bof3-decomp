@@ -23,7 +23,7 @@
     if ((value3 == 2) || (value3 == 6)) {                                                                                     \
         g_EncounterSteps = value2 + 2;                                                                                        \
     }                                                                                                                         \
-    Actor_StopMoving();                                                                                                       \
+    Area_ActorStopMoving();                                                                                                   \
     if (Area_TestStepHooks(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) == 0) {                                        \
         func_801C329C();                                                                                                      \
         if (!(g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING)) {                      \

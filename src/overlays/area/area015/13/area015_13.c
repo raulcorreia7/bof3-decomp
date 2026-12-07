@@ -14,7 +14,7 @@ MATCH static void Area_SetEncounterRatesByFlag(void) {
 
 /* func_801F2CB8 */
 MATCH static void UI_MessageAnswerSelectValue(void) {
-    WorldMap_SelectAnswerValue(0xFFFFu, 100, 101);
+    Area_WorldMapSelectAnswerValue(0xFFFFu, 100, 101);
 }
 
 /* func_801F2CF8 */

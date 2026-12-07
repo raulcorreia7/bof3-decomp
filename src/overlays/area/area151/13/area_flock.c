@@ -45,4 +45,4 @@ MATCH static void func_801F457C(void) {
 
 #include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"
 
-#include "overlays/area/shared/WorldMap_UpdateClouds.inc.c"
+#include "overlays/area/shared/Area_WorldMapUpdateClouds.inc.c"

@@ -3,4 +3,4 @@
 
 /* Each access reloads the work cell: the stores go through its pointer, which
  * the compiler must assume may alias the cell. */
-#include "overlays/area/shared/WorldMap_StartScene.inc.c"
+#include "overlays/area/shared/Area_WorldMapStartScene.inc.c"

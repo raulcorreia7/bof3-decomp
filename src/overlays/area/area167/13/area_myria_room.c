@@ -358,7 +358,7 @@ MATCH static void Area_MyriaStationWorkersSkipByCellType(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_PlaceAtFocus.inc.c"
+#include "overlays/area/shared/Area_ActorPlaceAtFocus.inc.c"
 
 /* func_801F446C */
 MATCH static void Area_SetSceneMode1(void) {

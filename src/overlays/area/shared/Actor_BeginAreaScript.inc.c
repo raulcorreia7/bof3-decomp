@@ -3,7 +3,7 @@
  * and stores the row argument.
  */
 /* func_801F4100, func_801F2E5C */
-MATCH static void Actor_BeginScriptFromAreaTable(void) {
+MATCH static void Area_ActorBeginScript(void) {
     u8* bank;
     u8* table;
     u8* row;
@@ -25,7 +25,7 @@ MATCH static void Actor_BeginScriptFromAreaTable(void) {
  * otherwise rewinds the cursor to repeat the command.
  */
 /* func_801F41A8, func_801F2F04 */
-MATCH static void Actor_BeginScriptFromAreaTableAtStart(void) {
+MATCH static void Area_ActorBeginScriptAtStart(void) {
     u8* bank;
     u8* table;
     u8* row;

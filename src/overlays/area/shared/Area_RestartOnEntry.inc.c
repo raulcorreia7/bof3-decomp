@@ -9,7 +9,7 @@ MATCH void Area_WidenActor(void) {
     Actor* reload;
     u8     timer;
 
-    Actor_SetScreenOrigin();
+    Area_SetScreenOrigin();
 
     work        = SELF(Actor);
     timer       = work->timer;
@@ -36,7 +36,7 @@ MATCH void Area_RequestRestartOnEntryChange(void) {
     Actor* work;
     u8     step;
 
-    Actor_SetScreenOrigin();
+    Area_SetScreenOrigin();
     if (g_GameEntryState != GAME_MODE_AREA_LOAD) {
         work = SELF(Actor);
         step = work->param.value;

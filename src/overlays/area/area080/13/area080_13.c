@@ -422,4 +422,4 @@ MATCH static void Area_AnswerPickMessageScript_801F3C94(void) {
 
 #include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"
 
-#include "overlays/area/shared/Actor_Spawn.inc.c"
+#include "overlays/area/shared/Area_ActorSpawn.inc.c"

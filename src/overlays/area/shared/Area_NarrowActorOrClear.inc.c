@@ -7,7 +7,7 @@ MATCH void Area_NarrowActorOrClear(void) {
     Actor* work;
     Actor* check;
 
-    Actor_SetScreenOrigin();
+    Area_SetScreenOrigin();
 
     work = SELF(Actor);
     work->timer -= 1;

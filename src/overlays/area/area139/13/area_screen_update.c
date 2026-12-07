@@ -1,7 +1,7 @@
 /* The screen slide and area update shared by the area overlays. */
 #include "area139_13.h"
 
-#include "overlays/area/shared/Actor_SlideScreenUp.inc.c"
+#include "overlays/area/shared/Area_SlideScreenUp.inc.c"
 
 #include "overlays/area/shared/Area_FloorQuad.inc.c"
 

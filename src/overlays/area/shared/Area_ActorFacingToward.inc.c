@@ -1,6 +1,6 @@
 /* Returns the eight-way facing code (a g_FacingStepOffsets row) that points from the actor row toward the position (x, y): the signs of dx and dy against the row's x and y pick 0 to 7, and equal positions give 1. */
 /* func_801F4A34 (area104/14), func_801F4F78 (area121/14) */
-MATCH static s32 Actor_FacingToward(s32 x, s32 y, u8 row) {
+MATCH static s32 Area_ActorFacingToward(s32 x, s32 y, u8 row) {
     s32 dx = x - g_Actors[row].pos.x.fixed;
     s32 dy = y - g_Actors[row].pos.y.fixed;
 

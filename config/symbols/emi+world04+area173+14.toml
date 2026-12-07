@@ -29,8 +29,8 @@ Area_MyriaStationPanelClose = { addr = 0x801F3F08, type = "func", source = "Lowe
 Area_MyriaStationPanelDraw = { addr = 0x801F3FBC, type = "func", source = "Draws the panel's two sides as textured quads; port routine as evidence" }
 Area_MyriaStationGateUpdate = { addr = 0x801F4254, type = "func", source = "Dispatches the gate effect's steps; port routine as evidence" }
 Area_MyriaStationGateWaitNear = { addr = 0x801F4374, type = "func", source = "Waits for the leader near the gate and plays a sound; port routine as evidence" }
-Actor_SlideScreenX = { addr = 0x801F4458, type = "func", source = "Adds ACTOR_SCREEN_X_STEP to the screen origin of the work record and, once it reaches ACTOR_SCREEN_X_THRESHOLD, adds 1 to the step (byte 0x02); runs Area_Update." }
-Actor_SlideScreenDown16 = { addr = 0x801F4570, type = "func", source = "Subtracts 0x10 from the actor screen_y; at 0 or below sets header.step (byte 0x02) to 1 and plays SE EMI_SE_ID(2, 1) when g_GameStateIndex is GAME_REQUEST_IDLE; then runs Area_Update." }
+Area_SlideScreenX = { addr = 0x801F4458, type = "func", source = "Adds ACTOR_SCREEN_X_STEP to the screen origin of the work record and, once it reaches ACTOR_SCREEN_X_THRESHOLD, adds 1 to the step (byte 0x02); runs Area_Update." }
+Area_SlideScreenDown16 = { addr = 0x801F4570, type = "func", source = "Subtracts 0x10 from the actor screen_y; at 0 or below sets header.step (byte 0x02) to 1 and plays SE EMI_SE_ID(2, 1) when g_GameStateIndex is GAME_REQUEST_IDLE; then runs Area_Update." }
 Area_Update = { addr = 0x801F45E0, type = "func", source = "Sets header.step (byte 0x02) to 3 when D_801454F2 is 2, then draws the area HUD at the actor screen_x with Area_DrawHUD." }
 Area_SetSceneMode1 = { addr = 0x801F48B0, type = "func", source = "Sets g_AreaSceneMode to 1." }
 UI_MessageShowParty = { addr = 0x801F48C4, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameStateIndex to GAME_REQUEST_MESSAGE." }

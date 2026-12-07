@@ -17,7 +17,7 @@ void Area_WyndiaBasementBeamDraw(Vec3S32* pos, s32 height);
 
 void Area_DrawActorLightPillar_801F2D18(void);
 s32  Area_WyndiaBasementBeamStart(void);
-void Actor_SnapToGround(void);
+void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);
 
 extern u8  D_801F4090[];

@@ -1,4 +1,4 @@
 ["emi/world00/area000/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_AnswerPickScript = { addr = 0x801F2C04, type = "func", source = "choice selects the script variable value" }
-UI_MessageAnswerSelectValue = { addr = 0x801F2C4C, type = "func", source = "Selects the answer through WorldMap_SelectAnswerValue with answer mask 0xFFFF and this image's pair of reply messages." }
+UI_MessageAnswerSelectValue = { addr = 0x801F2C4C, type = "func", source = "Selects the answer through Area_WorldMapSelectAnswerValue with answer mask 0xFFFF and this image's pair of reply messages." }

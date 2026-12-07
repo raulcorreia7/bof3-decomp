@@ -78,7 +78,7 @@ bool       Area_IsMemberNearBoxes(void);
 
 void func_801F2DA0(void);
 void func_801F2E14(void);
-void Actor_SnapToGround(void);
+void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);
 
 extern u8*      D_801F485C[];

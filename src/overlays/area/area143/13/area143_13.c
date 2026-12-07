@@ -431,7 +431,7 @@ MATCH static void func_801F3AF4(void) {
 /* func_801F3C10 */
 #include "overlays/area/shared/Area_EnterRelayPointPortal.inc.c"
 
-#include "overlays/area/shared/Actor_RunAreaStep.inc.c"
+#include "overlays/area/shared/Area_ActorRunAreaStep.inc.c"
 
 /* func_801F3C74 */
 #include "overlays/area/shared/UI_MessageShowPartySlot0.inc.c"
@@ -507,7 +507,7 @@ MATCH static void Area_UpdateMode_801F3F04(void) {
     SYS_DISPATCH_BYTE(D_801F5308, SELF(Actor)->header.mode);
 }
 
-#include "overlays/area/shared/Actor_SnapToGround.inc.c"
+#include "overlays/area/shared/Area_ActorSnapToGround.inc.c"
 
 #include "overlays/area/shared/Area_DrawActorLightPillar.inc.c"
 
