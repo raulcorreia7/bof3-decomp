@@ -48,20 +48,20 @@ MATCH void Area_WalkTurnFromHighStep(s16 probe_x, s16 probe_y) {
 /* Probes the five neighbouring cells of the actor's tile and stores each result byte in scratchpad cells 1 to 5. */
 /* func_801BBBC8 */
 MATCH void Area_CheckWalkCells(s16 from_x, s16 from_y) {
-    SP_REF(u8, 0x1u) = func_801BB2B8(from_x, from_y, COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
-    SP_REF(u8, 0x2u) = func_801BB2B8(COORD_INT(SELF(Actor)->pos.x), from_y, COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
-    SP_REF(u8, 0x3u) = func_801BB2B8(from_x, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
-    SP_REF(u8, 0x4u) = func_801BB2B8((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), from_y, (s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), COORD_INT(SELF(Actor)->pos.y));
-    SP_REF(u8, 0x5u) = func_801BB2B8(from_x, (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), COORD_INT(SELF(Actor)->pos.x), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
+    g_ScratchPad.cells.bytes[1] = func_801BB2B8(from_x, from_y, COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
+    g_ScratchPad.cells.bytes[2] = func_801BB2B8(COORD_INT(SELF(Actor)->pos.x), from_y, COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
+    g_ScratchPad.cells.bytes[3] = func_801BB2B8(from_x, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
+    g_ScratchPad.cells.bytes[4] = func_801BB2B8((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), from_y, (s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), COORD_INT(SELF(Actor)->pos.y));
+    g_ScratchPad.cells.bytes[5] = func_801BB2B8(from_x, (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), COORD_INT(SELF(Actor)->pos.x), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
 }
 
 /* func_801BBCCC */
 MATCH void Area_FillWideWalkCells(s16 from_x, s16 from_y, s16 to_x, s16 to_y) {
-    SP_REF(u8, 0x1u) = func_801BB2B8(from_x, from_y, to_x, to_y);
-    SP_REF(u8, 0x2u) = func_801BB2B8(from_x, FIELD(s16, g_Self, 0x3Au), to_x, COORD_INT(SELF(Actor)->pos.y));
-    SP_REF(u8, 0x3u) = func_801BB2B8(from_x, (s16)(FIELD(u16, g_Self, 0x3Au) + 1), to_x, (s16)(FIELD(u16, g_Self, 0x3Au) + 1));
-    SP_REF(u8, 0x4u) = func_801BB2B8(FIELD(s16, g_Self, 0x36u), from_y, COORD_INT(SELF(Actor)->pos.x), to_y);
-    SP_REF(u8, 0x5u) = func_801BB2B8((s16)(FIELD(u16, g_Self, 0x36u) + 1), from_y, (s16)(FIELD(u16, g_Self, 0x36u) + 1), to_y);
-    SP_REF(u8, 0x6u) = func_801BB2B8(from_x, (s16)(FIELD(u16, g_Self, 0x3Au) - 1), to_x, (s16)(FIELD(u16, g_Self, 0x3Au) - 1));
-    SP_REF(u8, 0x7u) = func_801BB2B8((s16)(FIELD(u16, g_Self, 0x36u) - 1), from_y, (s16)(FIELD(u16, g_Self, 0x36u) - 1), to_y);
+    g_ScratchPad.cells.bytes[1] = func_801BB2B8(from_x, from_y, to_x, to_y);
+    g_ScratchPad.cells.bytes[2] = func_801BB2B8(from_x, FIELD(s16, g_Self, 0x3Au), to_x, COORD_INT(SELF(Actor)->pos.y));
+    g_ScratchPad.cells.bytes[3] = func_801BB2B8(from_x, (s16)(FIELD(u16, g_Self, 0x3Au) + 1), to_x, (s16)(FIELD(u16, g_Self, 0x3Au) + 1));
+    g_ScratchPad.cells.bytes[4] = func_801BB2B8(FIELD(s16, g_Self, 0x36u), from_y, COORD_INT(SELF(Actor)->pos.x), to_y);
+    g_ScratchPad.cells.bytes[5] = func_801BB2B8((s16)(FIELD(u16, g_Self, 0x36u) + 1), from_y, (s16)(FIELD(u16, g_Self, 0x36u) + 1), to_y);
+    g_ScratchPad.cells.bytes[6] = func_801BB2B8(from_x, (s16)(FIELD(u16, g_Self, 0x3Au) - 1), to_x, (s16)(FIELD(u16, g_Self, 0x3Au) - 1));
+    g_ScratchPad.cells.bytes[7] = func_801BB2B8((s16)(FIELD(u16, g_Self, 0x36u) - 1), from_y, (s16)(FIELD(u16, g_Self, 0x36u) - 1), to_y);
 }

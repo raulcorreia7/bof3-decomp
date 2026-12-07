@@ -5644,7 +5644,7 @@ MATCH void Fishing_BannerRequest(s8 request) {
     g_SpawnedActors[3].unk_06 = saved;
 }
 
-#define WORLD00_FISHING_DRAW_ENABLE SP_REF(u8, 0u)
+#define WORLD00_FISHING_DRAW_ENABLE g_ScratchPad.cells.bytes[0]
 
 /* Holds the AREA030 fade flag: a pad-1 input bit forces the flag on
  * and refills the fade counter, otherwise a pad-2 bit drains the counter and

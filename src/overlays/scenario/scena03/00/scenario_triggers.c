@@ -418,9 +418,9 @@ MATCH static s32 Scene_SpawnStandInAtMember(s32 member_index) {
         return 0;
     }
 
-    actor          = &g_Actors[actor_index];
-    SPAD(0u)->self = actor;
-    g_CurrentActor = actor;
+    actor             = &g_Actors[actor_index];
+    g_ScratchPad.self = actor;
+    g_CurrentActor    = actor;
     Actor_ResetMotion();
     Area_SceneSelectRecord(0x67);
     SELF(Actor)->header.flags = ACTOR_FLAG_IN_USE;

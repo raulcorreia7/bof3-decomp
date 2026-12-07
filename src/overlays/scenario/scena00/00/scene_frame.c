@@ -891,7 +891,7 @@ MATCH static void func_801F8AB8(void) {
     s8           shade;
     s32          point[3];
 
-    screen = (DVECTOR*)g_ScratchPad.unk_34;
+    screen = (DVECTOR*)g_ScratchPad.screen;
     work   = SELF(SceneEffect);
     COORD_INT(work->pos.z) += 0x20;
     point[0] = work->pos.x;
