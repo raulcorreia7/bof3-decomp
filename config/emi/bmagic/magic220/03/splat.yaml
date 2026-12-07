@@ -16,5 +16,4 @@ segments:
     subsegments:
       - [0x10, c, geo_breath]
       - [0x1ADC, .data, geo_breath]
-      - [0x1B10, bin, D_801F0710]
   - [0x3910]

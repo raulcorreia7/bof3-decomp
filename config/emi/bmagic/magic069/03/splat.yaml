@@ -17,5 +17,4 @@ segments:
       - [0x4, c, influence]
       - [0x18F8, bin, g_BMagicEffectModeHandlers]
       - [0x1904, .data, influence]
-      - [0x1934, bin, g_BMagicInfluenceFanPhases]
   - [0x1938]
