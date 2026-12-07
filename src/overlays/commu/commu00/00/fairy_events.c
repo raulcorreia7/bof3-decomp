@@ -294,6 +294,7 @@ MATCH void Fairy_AskHelpTopic(void) {
     }
 }
 
+/* func_801F1770 */
 MATCH void Fairy_LoadCommu01(void) {
     s8* state;
 
@@ -322,6 +323,7 @@ MATCH void Fairy_EndEventLoad(void) {
 
 /* FAKE: the load uses the g_SceneEventState.step symbol and the store its literal address
  * so each access materializes its own base (retail's two symbolic accesses). */
+/* func_801F1824 */
 MATCH void Fairy_ReloadPartySprites(void) {
     u8 variant;
 
@@ -486,6 +488,7 @@ MATCH void Fairy_RunCommu02Scene(void) {
     SYS_DISPATCH_BYTE(g_FairyCommu02StepHandlers, g_SceneEventState.step);
 }
 
+/* func_801F1EB0 */
 MATCH void Fairy_LoadCommu02(void) {
     g_AreaWalkFlags |= AREA_WALK_BUSY_ALL;
     if (g_SceneEventState.selection == 3) {
@@ -515,6 +518,7 @@ MATCH void Fairy_RunCommu03Scene(void) {
     SYS_DISPATCH_BYTE(g_FairyCommu03StepHandlers, g_SceneEventState.step);
 }
 
+/* func_801F1FD8 */
 MATCH void Fairy_LoadCommu03(void) {
     g_AreaWalkFlags |= AREA_WALK_BUSY_ALL;
     EMI_ArchiveLoad(EMI_SLOT_COMMU03);
@@ -575,6 +579,7 @@ MATCH void Fairy_GrantCopyResult(void) {
     MESSAGE_START_WAIT((s16)message_id);
 }
 
+/* func_801F222C */
 MATCH void Fairy_LoadCommu04(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         g_AreaWalkFlags |= AREA_WALK_BUSY_ALL;
@@ -588,6 +593,7 @@ MATCH void Fairy_RunCommu05Scene(void) {
     SYS_DISPATCH_BYTE(g_FairyCommu05StepHandlers, g_SceneEventState.step);
 }
 
+/* func_801F22C8 */
 MATCH void Fairy_LoadCommu05(void) {
     if (D_80145E44 == 0 && g_FairyVillagePendingQueueCount == 0 && g_FairyVillageUpdateCount == 0) {
         g_SceneEventState.mode = SCENE_EVENT_MESSAGE;

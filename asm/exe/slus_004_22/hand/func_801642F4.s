@@ -128,6 +128,7 @@ LZ77_CopyBytes:
     /* CE4C8 801644C8 00000000 */   nop
 
 
+.type func_801644CC, @function
 func_801644CC:
     /* CE4CC 801644CC 8D010100 */  break      1, 6
     /* CE4D0 801644D0 0800E003 */  jr         $ra
