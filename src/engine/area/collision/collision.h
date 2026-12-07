@@ -21,7 +21,7 @@ void        Area_HeightSyncScroll(void);
 
 s32  Area_IsStepBlocked(s32 handler_x, s32 handler_y);
 /* func_801A20F8 */
-s32  Area_CellIsBlocked(s16 cell_x, s16 cell_y);
+u8   Area_CellIsBlocked(u16 cell_x, u16 cell_y);
 /* func_801B3260 */
 void Area_Climb(void);
 /* func_801B32D0 */

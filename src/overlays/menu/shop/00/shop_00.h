@@ -148,9 +148,9 @@ extern char        g_SaveSlotLevelFormat[];
 extern char        g_SaveSlotTimeFormat[];
 extern char        g_SaveSlotTimeColon[];
 /* D_801D0E58 */
-extern char        g_SaveCardPortLabelFirst[];
+extern u8          g_SaveCardPortLabelFirst[];
 /* D_801D0E5C */
-extern char        g_SaveCardPortLabelSecond[];
+extern u8          g_SaveCardPortLabelSecond[];
 extern char        D_801D0E60[];
 extern char        D_801D0E64[];
 extern char        D_801D0E68[];

@@ -1130,7 +1130,7 @@ void Game_SetEntryFromWorldMapPoint(void);
 void Area_FillWideWalkCells(s16 from_x, s16 from_y, s16 to_x, s16 to_y);
 
 /* The blocked-cell probe, called through the retail caller's signature. */
-#define AREA_CELL_BLOCKED(x, y) ((u8 (*)(s32, s32))Area_CellIsBlocked)((x), (y))
+#define AREA_CELL_BLOCKED(x, y) Area_CellIsBlocked((x), (y))
 
 /* D_801F6D58 */
 extern u8 g_Scenario18Handlers; /* 0x801F6D58 */

@@ -95,9 +95,6 @@ MATCH void Menu_CampChoiceScanCards(void) {
     g_MenuCampStep = next_state;
 }
 
-/* sig-kept: the retail caller passes the tile and type as words. */
-#define func_801E7720 ((void (*)(s32, u8))func_801E7720)
-
 /* func_801E4288 */
 MATCH void Menu_CampChoiceSetupSlide(void) {
     u8* state;
@@ -112,9 +109,6 @@ MATCH void Menu_CampChoiceSetupSlide(void) {
     func_801E6D88(1);
     g_MenuCampStep += 1;
 }
-
-/* sig-kept: the retail caller passes the tile and type as words. */
-#define func_801E7720 ((void (*)(s32, u8))func_801E7720)
 
 /* func_801E4318 */
 MATCH void Menu_CampChoiceSlideIn(void) {

@@ -918,7 +918,7 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
 
     UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 153, 130, UI_WINDOW_STYLE_PLAIN, (s32)g_SaveData.window_style);
     index     = 0;
-    selection = UI_ScrollList(&task->u.battle.cursor, &scroll_y, &count, &task->u.battle.row_base);
+    selection = UI_ScrollList((u8*)&task->u.battle.cursor, &scroll_y, &count, (u8*)&task->u.battle.row_base);
     types     = Party_GetAbilities((u32)task->v.abilities.member, (u32)task->v.abilities.ability_type, 1U) + (u8)selection;
     line_y    = task->pos.vy + (s8)scroll_y;
     if ((count + 7) != 0) {
@@ -935,11 +935,11 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
                 icon_x       = (s16)task->u.battle.cursor + index;
                 if ((icon_x == task->flags) || (icon_x == task->v.abilities.cursor)) {
                     if (icon != 7) {
-                        UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(line_y + 0x1A), UI_TEXT_DIM, ability_id & BYTE_MASK, ability_obj, ability_type & BYTE_MASK, 1);
+                        UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(line_y + 0x1A), UI_TEXT_DIM, ability_id & BYTE_MASK, (u8*)ability_obj, ability_type & BYTE_MASK, 1);
                     }
-                    UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(line_y + 0x18), icon, ability_id & BYTE_MASK, ability_obj, ability_type & BYTE_MASK, has_icon);
+                    UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(line_y + 0x18), icon, ability_id & BYTE_MASK, (u8*)ability_obj, ability_type & BYTE_MASK, has_icon);
                 } else {
-                    UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(line_y + 0x1A), icon, ability_id & BYTE_MASK, ability_obj, ability_type & BYTE_MASK, has_icon);
+                    UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(line_y + 0x1A), icon, ability_id & BYTE_MASK, (u8*)ability_obj, ability_type & BYTE_MASK, has_icon);
                 }
             }
             index += 1;
