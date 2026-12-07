@@ -17,5 +17,4 @@ segments:
       - [0x18, c, iceblast]
       - [0x1A2C, bin, D_801F062C]
       - [0x1A54, .data, iceblast]
-      - [0x1A5C, bin, D_801F065C]
   - [0x1A98]

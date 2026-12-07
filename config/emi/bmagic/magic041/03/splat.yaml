@@ -16,5 +16,5 @@ segments:
     subsegments:
       - [0x1C, .rodata, berserk]
       - [0x38, c, berserk]
-      - [0x118C, bin, g_BMagicEffectModeHandlers]
+      - [0x118C, .data, berserk]
   - [0x1194]

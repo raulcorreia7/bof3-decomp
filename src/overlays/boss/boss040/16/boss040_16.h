@@ -11,7 +11,6 @@ void Boss_DoNothing(void);
 void Boss_DoNothing_800C18EC(void);
 void Boss_DoNothing_800C18F4(void);
 void Boss_DoNothing_800C19DC(void);
-void Boss_DoNothing_800C19E4(void);
 void Boss_DoNothing_800C19EC(void);
 
 #endif

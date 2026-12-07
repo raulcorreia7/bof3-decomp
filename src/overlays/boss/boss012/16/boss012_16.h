@@ -13,6 +13,5 @@ extern Callback g_BossBalioSunderDeathStepHandlers[];
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss012+16.toml. */
 
 /* Boss_BalioSunderDeathDrawFade */
-void Boss_BalioSunderDeathDrawFade(s32 shade);
 
 #endif

@@ -24,7 +24,7 @@ segments:
       - [0x60, c, battle_hooks]
       - [0x7B0, c, battle_hooks2]
       - [0xB4C, c, battle_hooks3]
-      - [0xF20, bin, g_BossEnemyScript]
+      - [0xF20, .data, battle_hooks3]
       - [0xF2C, bin, D_800C272C]
       - [0xF38, bin, g_BossEnemyActions]
       - [0xF40, bin, g_BossModeHandlers]

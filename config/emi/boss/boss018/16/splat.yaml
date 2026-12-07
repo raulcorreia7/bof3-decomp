@@ -21,6 +21,4 @@ segments:
       - [0x4, .rodata, boss018_16]
       - [0x4C, c, boss018_16]
       - [0x1438, .data, boss018_16]
-      - [0x15C4, bin, D_800C2DC4]
-      - [0x15C8, bin, D_800C2DC8]
   - [0x15D4]

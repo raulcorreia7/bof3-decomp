@@ -16,5 +16,5 @@ segments:
     subsegments:
       - [0x10, .rodata, astral_warp]
       - [0x38, c, astral_warp]
-      - [0xD90, bin, g_BMagicEffectModeHandlers]
+      - [0xD90, .data, astral_warp]
   - [0xD94]

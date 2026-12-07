@@ -74,3 +74,13 @@ MATCH void BMagic_SuddenDeathMoteDraw(void) {
 }
 
 Callback D_801F040C[4] = {Effect_StartOrbit, BMagic_SuddenDeathBurstClose, Effect_StepOrbit, func_801EF880};
+
+s16 D_801F041C[4] = {96, 48, 96, 48};
+
+s16 D_801F0424[4] = {48, 128, 48, 128};
+
+s16 D_801F042C[4] = {256, 1280, 3840, 2816};
+
+s16 D_801F0434[4] = {1024, 1792, 3072, 2304};
+
+u8 D_801F043C[4] = {0, 255, 0, 255};

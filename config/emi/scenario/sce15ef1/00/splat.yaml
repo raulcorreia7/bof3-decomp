@@ -19,6 +19,5 @@ segments:
     subsegments:
       - [0x2D18, bin, g_SceneEntityDispatch]
       - [0x2D54, .data, scenario15_dissolve_modes]
-      - [0x2DA8, bin, D_801D39A8]
       - [0x2F28, bin, g_WorldSpins]
   - [0x34B8]
