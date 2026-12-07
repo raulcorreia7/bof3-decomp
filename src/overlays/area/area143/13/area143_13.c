@@ -3,6 +3,9 @@
 #include "game/functions.h"
 #include "area/map.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(143);
+
 static void Area_SparkEmittersSeed(void);
 static s32  Area_SparksStep();
 static void Area_DragnierSurfaceDrawRing(s32 height, s32 y, s32 flag);
