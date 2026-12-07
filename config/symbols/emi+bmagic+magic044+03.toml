@@ -23,6 +23,7 @@ Effect_EndTrail = { addr = 0x801EF478, type = "func", source = "Clears the trail
 BMagic_EvilEyeBeamDrawThin = { addr = 0x801EF4E0, type = "func", source = "EvilEye effect routine: beam draw thin. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_EvilEyeBeamDrawWide = { addr = 0x801EFA4C, type = "func", source = "EvilEye effect routine: beam draw wide. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_RecordTrail = { addr = 0x801F02A0, type = "func", source = "Records the current battle magic trail position." }
+Effect_ClearTrail = { addr = 0x801F0390, type = "func", source = "Clears the current battle magic trail slot." }
 BMagic_EvilEyeSparkUpdate = { addr = 0x801F0478, type = "func", source = "Runs the spark's step handler and draws it once it has a flag and a step in magic044 (Evil Eye)." }
 BMagic_EvilEyeSparkStart = { addr = 0x801F04F0, type = "func", source = "EvilEye effect routine: spark start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_EvilEyeSparkGrow = { addr = 0x801F05AC, type = "func", source = "EvilEye effect routine: spark grow. Role read from the body, with the port's routine at the same address as evidence." }

@@ -17,6 +17,7 @@ BMagic_DispatchEffectMode = { addr = 0x801EEF84, type = "func", source = "Runs t
 BMagic_JoltBoltUpdate = { addr = 0x801EEFC8, type = "func", source = "Jolt effect routine: bolt run. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountDownAndPickRandom = { addr = 0x801EF114, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero picks a random ticker (byte 0x0B) below 16, clears the timer and counter (byte 0x0A) and advances header.step (byte 0x02) in magic097 (Jolt)." }
 BMagic_JoltBoltRise = { addr = 0x801EF1A4, type = "func", source = "Jolt effect routine: bolt rise. Role read from the body, with the port's routine at the same address as evidence." }
+Effect_ReleaseTarget = { addr = 0x801EF324, type = "func", source = "Releases the battle effect target by freeing its palette fade and notifying the engine when the timer expires, then advances the step." }
 Effect_CountDownByTwoAndEnd = { addr = 0x801EF488, type = "func", source = "Raises the effect ticker (byte 0x0B) and counts the effect counter (byte 0x0A) down by two; at zero lowers the active battler's ticker and clears the effect in magic097 (Jolt)." }
 Effect_SetActorMatrixRolled = { addr = 0x801EF510, type = "func", source = "Sets the actor's GTE matrix like Effect_SetActorMatrix, rolled by 512 (an eighth of a turn) in magic097 (Jolt)." }
 BMagic_JoltBoltDrawBand = { addr = 0x801EF5C4, type = "func", source = "Jolt effect routine: bolt draw band. Role read from the body, with the port's routine at the same address as evidence." }
