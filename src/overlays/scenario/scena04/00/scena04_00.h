@@ -161,4 +161,6 @@ void Scene_Mode1Run(void);
 void Scene_Mode2Run(void);
 void Scene_ModeIdle(void);
 
+void func_801F6DD4(void);
+
 #endif

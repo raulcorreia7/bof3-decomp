@@ -141,9 +141,7 @@ extern Pos2                g_CameraEncounterOffsets[5];
 extern PartySlot           D_801CD944[3];
 
 /* func_801A17A0 */
-s32 Actor_StartMessage(ScriptState* entry_record);
 u16 func_801ACE9C(s32 index);
 /* func_801A79A4 */
-s8  Area_TestStepHooks(s32 handler_x, s32 handler_y);
 
 #endif

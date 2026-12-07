@@ -40,4 +40,7 @@ void Effect_FadePoisonedBattlerPalette(void);
 void Effect_NextStepUnderTickLimit(void);
 void Effect_ReplaceSlotPaletteFade(void);
 
+/* func_801F0454 */
+void BMagic_VitalizeEffectClear(void);
+
 #endif

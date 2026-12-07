@@ -214,13 +214,13 @@ void Shisu_TurnToppingRight(void);
 void Shisu_TurnToppingStep(void);
 void Shisu_UpdateCommandPanel(void);
 void UI_CursorDrawPanel(void);
-void UI_PanelSlideInTaskTop_801D3124(void);
-void UI_PanelSlideOutTask_801D30E4(void);
-void UI_PanelSlideOutTask_801D31CC(void);
+void Shisu_Task1PanelSlideIn(void);
+void Shisu_Task1PanelSlideOut(void);
+void Shisu_Task2PanelSlideOut(void);
 void func_801D1910(void);
 void func_801D1A20(void);
 
-void UI_PanelSetPosX_801D32E0(void);
+void Shisu_Task3PanelSetPosX(void);
 void func_801D32A0(void);
 
 void func_8015B2AC(s16* out, s32* in);
