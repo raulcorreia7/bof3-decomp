@@ -111,7 +111,7 @@ MATCH static void func_801EF118(void) {
     SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->vars[3] + (rsin((s16)(angle << 4)) << 6);
     SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->vars[4] + (rcos(*cell) << 6);
     if (SELF(PartyMember)->param.timer == 0) {
-        func_800A9820(g_Battle.target_selector);
+        Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();
     }

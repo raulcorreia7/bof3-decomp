@@ -176,7 +176,7 @@ MATCH static void BMagic_ShieldBattlerRestore(void) {
     if (--SELF(PartyMember)->arg.count == 0) {
         GFX_PaletteFreeFadeTarget(battler);
         Battle_FadePoisonedBattler(slot);
-        func_800AEEC8(SELF(PartyMember)->pick.variant, SELF(PartyMember)->sub.battler);
+        Battle_QueueModeEffect(SELF(PartyMember)->pick.variant, SELF(PartyMember)->sub.battler);
         SELF(PartyMember)->param.timer++;
         SELF(PartyMember)->header.step++;
     }

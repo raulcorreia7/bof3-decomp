@@ -14,7 +14,8 @@ static void Boss_EndBattle(void);
 /* func_800C18BC */
 #include "overlays/boss/shared/Boss_RunStep.inc.c"
 
-MATCH static void func_800C1900(void) {
+/* func_800C1900 */
+MATCH static void Boss_SpawnStrikeEffect(void) {
     u8           slot;
     PartyMember* work;
 
@@ -33,7 +34,7 @@ MATCH static void Boss_DoNothing_800C1984(void) {
 MATCH static void func_800C198C(void) {
     if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
         Battle_TriggerCritical();
-        func_801E567C();
+        Battle_ResetEnemyTurn();
     }
 }
 
@@ -76,14 +77,16 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 MATCH static void Boss_EndBattle(void) {
 }
 
-MATCH void func_800C1AA8(void) {
+/* func_800C1AA8 */
+MATCH void Boss_RunStrikeEffect(void) {
     Callback steps[4];
 
     memcpy(steps, D_800C1804, sizeof(steps));
     steps[SELF(PartyMember)->header.mode]();
 }
 
-MATCH static void func_800C1B14(void) {
+/* func_800C1B14 */
+MATCH static void Boss_InitStrikeEffect(void) {
     PartyMember* saved;
     PartyMember* battler;
     PartyMember* work;
@@ -108,7 +111,8 @@ MATCH static void func_800C1B14(void) {
     SELF_SET(saved);
 }
 
-MATCH static void func_800C1BF0(void) {
+/* func_800C1BF0 */
+MATCH static void Boss_StepStrikeEffect(void) {
     PartyMember* battler;
     s32          value;
     u8           value2;
@@ -139,7 +143,8 @@ MATCH static void func_800C1BF0(void) {
     SELF(PartyMember)->timer = value3 - 1;
 }
 
-MATCH static void func_800C1CE4(void) {
+/* func_800C1CE4 */
+MATCH static void Boss_EndStrikeEffect(void) {
     PartyMember* saved;
 
     saved  = SELF(PartyMember);
@@ -157,6 +162,6 @@ MATCH static void func_800C1CE4(void) {
 #include "shared/Effect_StartPlaying.inc.c"
 
 /* D_800C1DF4 */
-Callback g_BossStepHandlers[2]            = {func_800C1900, Boss_DoNothing_800C1984};
+Callback g_BossStepHandlers[2]            = {Boss_SpawnStrikeEffect, Boss_DoNothing_800C1984};
 /* D_800C1DFC */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1A04, Boss_DoNothing_800C1A0C};

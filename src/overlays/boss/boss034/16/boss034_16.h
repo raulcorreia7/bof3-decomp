@@ -14,16 +14,21 @@ typedef enum Boss034Flags {
     BOSS034_FLAG_WERETIGER_GRANTED   = 1 << 1,
 } Boss034Flags;
 
-extern u8       D_800C26B8[];
-extern u16      D_800C26C4[];
-extern Callback D_800C2714[];
+/* D_800C26B8 */
+extern u8       g_BossMikbaScripts[];
+/* D_800C26C4 */
+extern u16      g_BossMikbaSoundIds[];
+/* D_800C2714 */
+extern Callback g_BossSpinDefeatHandlers[];
 extern u8       D_800C2778;
 extern u8       D_80181B14;
 
 void Boss_DoNothing(void);
 void Boss_StepScriptAnimation(void);
-void func_800C1A78(void);
-void func_800C1B40(void);
+/* func_800C1A78 */
+void Boss_StartSpinEffect(void);
+/* func_800C1B40 */
+void Boss_StepSpinEffect(void);
 void Boss_DoNothing_800C1E98(void);
 void Boss_DoNothing_800C1EA0(void);
 

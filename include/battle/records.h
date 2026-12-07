@@ -23,6 +23,7 @@
 #include "game/character.h"
 #include "game/enemy.h"
 #include "game/records.h"
+#include "game/state.h"
 #include "types.h"
 #include "sys/task.h"
 
@@ -44,24 +45,6 @@
 /* The active battler's row. Each battle overlay declares the active-battler
  * byte itself, so the macro expands where it is used. */
 #define BATTLE_ACTIVE_PARTY         (g_Game.members[g_Battle.active_battler])
-
-/* The action a battler has queued: whom it targets, what type it is (examine 0, attack 1, defend 2, ability 4, item 5) and the ability or item id. */
-typedef enum BattleCommandType {
-    BATTLE_COMMAND_EXAMINE = 0,
-    BATTLE_COMMAND_ATTACK  = 1,
-    BATTLE_COMMAND_DEFEND  = 2,
-    BATTLE_COMMAND_ESCAPE  = 3,
-    BATTLE_COMMAND_ABILITY = 4,
-    BATTLE_COMMAND_ITEM    = 5,
-} BattleCommandType;
-
-typedef struct BattleCommandSlot {
-    u8  target;
-    u8  type;
-    u16 id;
-} BattleCommandSlot;
-
-ASSERT_SIZE(BattleCommandSlot, 0x04);
 
 /* The 0x74 bytes of a battler's work record that a queued effect slot copies; GCC expands the copy into its 16-byte block-move loop. */
 typedef struct BattleWorkImage {
@@ -128,31 +111,6 @@ typedef union BattleTargetIndex {
 } BattleTargetIndex;
 
 ASSERT_SIZE(BattleTargetIndex, 0x4);
-
-/* The byte at +0x03 of a battle task (a party member or an effect slot): the sub-step it counts through, or the battler it acts on. */
-typedef union BattleTaskSub {
-    u8 sub_step;
-    u8 battler;
-    u8 vars; /* neither: the routine's own use */
-} BattleTaskSub;
-
-ASSERT_SIZE(BattleTaskSub, 1);
-
-/* The byte at +0x04 of a battle task: the variant a spawner picked (an index into the effect's draw tables), or the battler it acts on. */
-typedef union BattleTaskPick {
-    u8 variant;
-    u8 battler;
-    u8 vars; /* neither: the routine's own use */
-} BattleTaskPick;
-
-ASSERT_SIZE(BattleTaskPick, 1);
-
-typedef union BattlerParam {
-    u8 vars;  /* the byte of a task that is not an effect counter; each routine uses it for its own purpose */
-    u8 timer; /* an effect's counter: the effect routines count it up or down and test it against a limit, zero or a flag bit */
-} BattlerParam;
-
-ASSERT_SIZE(BattlerParam, 1);
 
 /* What a queued effect acts on: a party or enemy battler, another effect, or a payload address. */
 typedef union BattleEffectTarget {
@@ -275,45 +233,6 @@ ASSERT_OFFSET(BattleEffect, target, 0x74);
 /* Stats of the two battlers a damage calculation reads. */
 /* D_801EC2E8 */
 extern Stats g_BattleCalcStats[2];
-
-/* A flag word of a battle work record. The overlays test and set bits through
- * `value`; the ones that race the other overlay's tasks read `volatile_value`. */
-typedef union BattlerFlags {
-    u32          value;
-    volatile u32 volatile_value;
-} BattlerFlags;
-
-ASSERT_SIZE(BattlerFlags, 0x4);
-
-/* One battler's turn: the command it queued, the HP and AP the hit deals, the target state bits and counter, and the damage and action flag words. */
-typedef struct BattleTurn {
-    BattleCommandSlot command;
-    s16               hp_change; /* signed HP delta shown on the hit; negative heals */
-    s16               ap_change; /* signed AP delta, as hp_change */
-    u8                target_flags;
-    u8                counter;
-    u8                choice; /* the menu choice stored with the command */
-    u8                unk_0B;
-    BattlerFlags      damage_flags; /* BattlerDamageFlags */
-    BattlerFlags      action_flags; /* BattlerActionFlags */
-} BattleTurn;
-
-ASSERT_OFFSET(BattleTurn, hp_change, 0x04);
-ASSERT_OFFSET(BattleTurn, target_flags, 0x08);
-ASSERT_OFFSET(BattleTurn, damage_flags, 0x0C);
-ASSERT_OFFSET(BattleTurn, action_flags, 0x10);
-ASSERT_SIZE(BattleTurn, 0x14);
-
-/* A screen coordinate cell: battle/battle/03 and the field overlays read it
- * unsigned, battle/battle/15 reads it signed because the panels slide to
- * negative screen positions (Actor names +0x2E/+0x30 screen_x and
- * screen_y). */
-typedef union ScreenCoord {
-    u16 value;
-    s16 signed_value;
-} ScreenCoord;
-
-ASSERT_SIZE(ScreenCoord, 0x2);
 
 /* The cell at +0x0A of a battle panel task. battle/battle/03 reads it as the
  * selected battler slot (the row index is slot - 3) and battle/battle/15 reads it
@@ -471,160 +390,8 @@ typedef struct BattleOwner {
 
 ASSERT_SIZE(BattleOwner, 0x24);
 
-typedef enum PartyMemberFlags {
-    PARTY_MEMBER_FLAG_OCCUPIED     = 1 << 0,
-    PARTY_MEMBER_FLAG_HANDLER_BUSY = 1 << 6,
-} PartyMemberFlags;
-
-/* A one-byte counter that field code reads signed or unsigned. */
-typedef union PanelCounter {
-    s8 value;
-    u8 unsigned_value;
-} PanelCounter;
-
-ASSERT_SIZE(PanelCounter, 0x1);
-
-/* The field's view of the 0x14 bytes where a battle row keeps its queued turn. */
-typedef struct FieldMode {
-    u8           flags;     /* 0x00 bit 0x80 restores the saved word */
-    u8           countdown; /* 0x01 frame countdown, reloaded with 0x28 or 0x0A */
-    u8           pad_02[2];
-    PanelCounter counter; /* 0x04 panel step counter */
-    u8           pad_05;
-    u8           type;    /* 0x06 record type */
-    u8           wait;    /* 0x07 shared wait countdown */
-    u16          value;   /* 0x08 copied into the record's 0x7C */
-    u16          unk_122; /* 0x0A lowered by 2 per step; @source: write:func_801F3B9C@0x801F3B9C */
-    u32          index;   /* 0x0C slot index passed to the selector */
-    u8           pad_10[2];
-    PanelCounter step; /* 0x12 */
-    PanelCounter mode; /* 0x13 panel mode */
-} FieldMode;
-
-ASSERT_OFFSET(FieldMode, counter, 0x04);
-ASSERT_OFFSET(FieldMode, value, 0x08);
-ASSERT_OFFSET(FieldMode, index, 0x0C);
-ASSERT_OFFSET(FieldMode, mode, 0x13);
-ASSERT_SIZE(FieldMode, 0x14);
-
-/* The field's view of the eight cells after the turn: the flags that gate the entry check and the entity slot. */
-typedef struct FieldEntry {
-    PanelCounter flags; /* 0x00 bit 0x01/0x08 gate the entry check */
-    u8           slot;  /* 0x01 entity slot index */
-    u8           pad_02[6];
-} FieldEntry;
-
-ASSERT_SIZE(FieldEntry, 0x08);
-
-/* The byte at +0x07: the palette fade slot the task allocated, or the routine's own use. */
-typedef union PartyMemberFade {
-    u8 slot;
-    u8 vars; /* neither: the routine's own use */
-} PartyMemberFade;
-
-ASSERT_SIZE(PartyMemberFade, 1);
-
-/* The byte at +0x09: the effect's count, counted up or down and scaled into colors; a few routines keep a row, a sprite or a tint in it. */
-typedef union PartyMemberArg {
-    u8 count;
-    u8 vars;
-} PartyMemberArg;
-
-ASSERT_SIZE(PartyMemberArg, 1);
-
-/* One party member's live work record: the task header, a copy of the member's Character and the state the field and the battle keep in it. */
-typedef struct PartyMember {
-    TaskHeader          header; /* 0x00 */
-    BattleTaskSub       sub;    /* +0x03 */
-    BattleTaskPick      pick;   /* +0x04 */
-    u8                  slot;   /* +0x05 battler slot; func_801DC044 passes it to Battle_CureStatus */
-    u8                  pad_06;
-    PartyMemberFade     fade;   /* +0x07 */
-    u8                  facing; /* +0x08 the direction the battler faces */
-    PartyMemberArg      arg;    /* +0x09 */
-    u8                  timer;  /* +0x0A frame counter */
-    BattlerParam        param;
-    s32                 vars[6]; /* +0x0C the cells of the routine that owns the task; each routine uses them for its own purpose */
-    u8                  unk_24;
-    u8                  unk_25;
-    u8                  unk_26;
-    u8                  unk_27;
-    u8                  unk_28;
-    s8                  unk_29;   /* +0x29 the byte both overlays read */
-    s8                  unk_2A;   /* +0x2A the byte both overlays read */
-    s8                  unk_2B;   /* +0x2B the byte both overlays read */
-    ScreenCoord         unk_2C;   /* +0x2C the halfword both overlays read */
-    ScreenCoord         screen_x; /* +0x2E the field overlays read it signed */
-    ScreenCoord         screen_y; /* +0x30 the field overlays read it signed */
-    u16                 depth;    /* +0x32 depth halfword; func_800AB910 calls it off_z */
-    WorldPos            pos;
-    SpriteScale         scale;  /* +0x40 16.16, 0x10000 at setup */
-    u8                  unk_48; /* +0x48 battle/battle/03's cell; battle/battle/15 leaves it padded */
-    u8                  unk_49;
-    u8                  unk_4A;
-    u8                  unk_4B;
-    struct PartyMember* unk_4C; /* +0x4C a linked battle task; magic078 hands its phase to it through param */
-    s32                 unk_50;
-    s32                 unk_54;
-    u16                 unk_58;
-    u16                 unk_5A;
-    u8                  unk_5C;
-    u8                  unk_5D;
-    u8                  unk_5E;
-    u8                  unk_5F;
-    s32                 unk_60; /* +0x60 the cell Area_AddGridActor stores the rotation in; bmagic effects read its low halfword */
-    s32                 unk_64; /* +0x64 the offset magic109 sweeps between -0x7F and 0x80 in steps of 8 */
-    u8                  pad_68[8];
-    u8                  speed;
-    u8                  pad_71[3];
-    /* +0x74..+0x117 is a Character copy: func_801DD08C copies a 0xA4-byte character record to this offset. */
-    Character           chr;
-
-    /* +0x118 battle keeps the action the player has queued and its outcome; the field reuses the bytes as counters */
-    union {
-        BattleTurn turn;
-        FieldMode  field;
-    } u;
-
-    /* +0x12C battle clears all eight cells when the battler falls; the field names two of them */
-    union {
-        u8         unk_12C[8];
-        FieldEntry field;
-    } status;
-
-    u16 unk_134;
-    u8  charge_counter;
-    u8  status_counter;
-    u8  focus_counter; /* +0x138 the Focus counter, 0..2; Battle_CalcDamage spends it as a power bonus */
-    u8  unk_139;
-    u8  unk_13A[2];
-    u8  character_index; /* +0x13C the Character slot this battler was built from */
-    u8  palette_fade;    /* the palette fade index; @source: write:func_801AAB00@0x801AAB00 */
-    u8  pad_13E[2];
-} PartyMember;
-
-ASSERT_OFFSET(PartyMember, slot, 0x05);
-ASSERT_OFFSET(PartyMember, u, 0x118);
-ASSERT_SIZE(PartyMember, 0x140);
-/* The four bytes at +0x08 as one word; the bmagic tests mask it. */
-#define PARTY_MEMBER_WORD_08(battler) (*(u32*)&(battler)->facing)
-
-ASSERT_OFFSET(PartyMember, facing, 0x08);
-ASSERT_OFFSET(PartyMember, arg, 0x09);
-ASSERT_OFFSET(PartyMember, timer, 0x0A);
-ASSERT_OFFSET(PartyMember, param, 0x0B);
-ASSERT_OFFSET(PartyMember, vars, 0x0C);
-ASSERT_OFFSET(PartyMember, unk_29, 0x29);
-ASSERT_OFFSET(PartyMember, unk_2C, 0x2C);
-ASSERT_OFFSET(PartyMember, depth, 0x32);
-ASSERT_OFFSET(PartyMember, pos, 0x34);
-ASSERT_OFFSET(PartyMember, unk_60, 0x60);
-ASSERT_OFFSET(PartyMember, speed, 0x70);
-ASSERT_OFFSET(PartyMember, chr, 0x74);
-ASSERT_OFFSET(PartyMember, status, 0x12C);
-ASSERT_OFFSET(PartyMember, focus_counter, 0x138);
-ASSERT_OFFSET(PartyMember, unk_13A, 0x13A);
-ASSERT_OFFSET(PartyMember, character_index, 0x13C);
+/* The mode byte of each 0x24-byte owner record; the type byte sits at +0x07. */
+extern BattleOwner D_8014833A[];
 
 /* The damage/status word: `damage_flags` of the enemy row, `damage_flags` of the
  * player row. Bit 6 marks a marked damage target; bit 7 runs the popup digits
@@ -690,51 +457,6 @@ typedef enum BattleHitFlags {
     BATTLE_HIT_HP_LANDED = 1 << 4,
     BATTLE_HIT_AP_LANDED = 1 << 5,
 } BattleHitFlags;
-
-/* The game's party state at 0x80145E90: the three party members, the one the running mode points at, the party
- * size and order, and the game and walk flags. */
-typedef struct GameState {
-    /* 0x000 */ PartyMember  members[3];
-    /* 0x3C0 */ PartyMember* current; /* field and battle code point it at one of members */
-    /* 0x3C4 */ u8           party_size;
-    /* 0x3C5 */ u8           battle_order; /* party order command list applied when play resumes */
-    /* 0x3C6 */ u8           unk_3C6[2];
-    /* 0x3C8 */ u16          flags;
-    /* 0x3CA */ u16          walk_flags;
-    /* 0x3CC */ u16          input; /* field pad state: g_PadStates[0].held, directions swapped while the lead is confused */
-    /* 0x3CE */ u8           unk_3CE[0x19];
-    /* 0x3E7 */ u8           unk_3E7; /* bit 0: the base point stands inside a flagged rectangle */
-    /* 0x3E8 */ u8           unk_3E8[0x28];
-    /* 0x410 */ Coord        base_x; /* the base point func_80158940 tests after the three members */
-    /* 0x414 */ Coord        base_y;
-    /* 0x418 */ u8           unk_418[4];
-} GameState;
-
-ASSERT_OFFSET(GameState, current, 0x3C0);
-ASSERT_OFFSET(GameState, party_size, 0x3C4);
-ASSERT_OFFSET(GameState, battle_order, 0x3C5);
-ASSERT_OFFSET(GameState, unk_3C6, 0x3C6);
-ASSERT_OFFSET(GameState, flags, 0x3C8);
-ASSERT_OFFSET(GameState, walk_flags, 0x3CA);
-ASSERT_OFFSET(GameState, input, 0x3CC);
-ASSERT_OFFSET(GameState, unk_3CE, 0x3CE);
-ASSERT_OFFSET(GameState, unk_3E7, 0x3E7);
-ASSERT_OFFSET(GameState, base_x, 0x410);
-ASSERT_SIZE(GameState, 0x41C);
-
-/* D_80145E90 */
-extern GameState g_Game;
-
-/* FAKE: the members of g_Game as globals of their own. A function that touches one of them beside other globals
- * matches only when the compiler sees a separate symbol for it, and some sites read it through another width. */
-extern PartyMember* g_GameState;
-extern PartyMember  g_BattlePartyBattlers[3];
-extern u8           g_PartySize;
-extern u16          g_GameFlags;
-extern u8           D_80145E98;
-extern u16          g_AreaWalkFlags;
-/* The mode byte of each 0x24-byte owner record; the type byte sits at +0x07. */
-extern BattleOwner  D_8014833A[];
 
 typedef struct BattleRange {
     u8  unk_00[0x08];
@@ -1004,7 +726,7 @@ typedef struct BattleState {
     /* 0xF0 */ u32               round;
     /* 0xF4 */ u8                unk_F4[4];
     /* 0xF8 */ u16               pending_status;
-    /* 0xFA */ u8                unk_FA[6];
+    /* 0xFA */ s16               unk_FA; /* aliases D_801463DA; EncounterEnemy D_801463DC[8] starts at +0xFC */
 } BattleState;
 
 ASSERT_OFFSET(BattleState, phase, 0x00);
@@ -1034,7 +756,8 @@ ASSERT_OFFSET(BattleState, gene_count, 0xE7);
 ASSERT_OFFSET(BattleState, dragon_form, 0xE9);
 ASSERT_OFFSET(BattleState, action_lock, 0xEE);
 ASSERT_OFFSET(BattleState, pending_status, 0xF8);
-ASSERT_SIZE(BattleState, 0x100);
+ASSERT_OFFSET(BattleState, unk_FA, 0xFA);
+ASSERT_SIZE(BattleState, 0xFC);
 
 /* D_801462E0 */
 extern BattleState g_Battle;
@@ -1046,13 +769,15 @@ extern BattleOutcome g_BattleOutcome;
 /* FAKE: g_Battle.outcome.result as a plain byte; the functions that set a bit in it (boss endings, func_801E51DC) match only with this base. */
 extern u8 g_BattleResult;
 
-/* The type of command the active battler runs; 2 and 3 are enemy AI states with no name yet. */
-enum {
+/* The action the active battler runs (g_Battle.action_type); mirrors BattleCommandType. */
+typedef enum BattleActionType {
     BATTLE_ACTION_NONE    = 0,
     BATTLE_ACTION_ATTACK  = 1, /* a plain attack: Battle_ApplyDamage */
+    BATTLE_ACTION_DEFEND  = 2, /* enemy defend (ENEMY_EVENT_DEFEND) */
+    BATTLE_ACTION_ESCAPE  = 3, /* enemy escape (ENEMY_EVENT_ESCAPE) */
     BATTLE_ACTION_ABILITY = 4, /* g_Battle.action_id indexes the ability table D_801CA71C */
     BATTLE_ACTION_ITEM    = 5, /* g_Battle.action_id is category << 8 | item id */
-};
+} BattleActionType;
 
 extern u16           D_80146386;
 extern u16           D_8014638A;

@@ -143,7 +143,7 @@ MATCH static void BMagic_IntimidateStreakFly(void) {
     Battle_StepRangeToward(pos, 0xC0);
     SELF(PartyMember)->vars[1] = SELF(PartyMember)->vars[0];
     SELF(PartyMember)->vars[0] = ratan2(target->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, target->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
-    if (func_800AF66C((BattleRange*)target, 0x8000) != 0) {
+    if (Battle_IsInRange((BattleRange*)target, 0x8000) != 0) {
         SELF(PartyMember)->pos.x.fixed = target->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = target->pos.y.fixed;
         SELF(PartyMember)->header.step++;

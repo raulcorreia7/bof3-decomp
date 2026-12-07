@@ -2,11 +2,11 @@
 #include "boss034_16.h"
 
 static void Boss_EnemyScriptMode(s32 mode);
-static void func_800C23D4(s32 angle);
-static void Boss_EnemyScriptModeEnemy2(s32 mode);
-static void func_800C20A8(void);
-static void func_800C22D0(void);
-static u8   func_800C1F30(u32 mode);
+static void Boss_DrawSpinningSprite(s32 angle);
+static void Boss_RunPartnerScript(s32 mode);
+static void Boss_ChooseMikbaEnding(void);
+static void Boss_EndMikbaBattle(void);
+static u8   Boss_RunMikbaEvent(u32 mode);
 static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
@@ -16,18 +16,20 @@ static void Boss_EndBattle(void);
 
 /* func_800C1860 */
 MATCH static void Boss_InitEnemyScript(void) {
-    Boss_StartEnemyScript(D_800C26B8, Boss_EnemyScriptMode, D_800C26C4);
+    Boss_StartEnemyScript(g_BossMikbaScripts, Boss_EnemyScriptMode, g_BossMikbaSoundIds);
 }
 
 /* func_800C18B8 */
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_RunStep.inc.c"
 
-MATCH void func_800C18FC(void) {
-    SYS_DISPATCH_TASK(D_800C2714, sub_step, g_Self);
+/* func_800C18FC */
+MATCH void Boss_RunDefeatSubStep(void) {
+    SYS_DISPATCH_TASK(g_BossSpinDefeatHandlers, sub_step, g_Self);
 }
 
-MATCH static void func_800C1940(void) {
+/* func_800C1940 */
+MATCH static void Boss_WaitDefeatAnim(void) {
     if (Script_AnimStepLoop() != 0) {
         SELF(PartyMember)->arg.count    = 64;
         SELF(PartyMember)->timer        = 32;
@@ -46,7 +48,7 @@ MATCH static void func_800C199C(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 1));
             *flags |= 4;
         }
-        func_801D9DBC(0, 0, 11, 65535, 1);
+        Battle_DrawTile(0, 0, 11, 65535, 1);
         SELF(PartyMember)->timer = SELF(PartyMember)->timer >> 1;
     } else {
         SELF(PartyMember)->arg.count = timer - 1;
@@ -56,7 +58,8 @@ MATCH static void func_800C199C(void) {
     }
 }
 
-MATCH void func_800C1A78(void) {
+/* func_800C1A78 */
+MATCH void Boss_StartSpinEffect(void) {
     Script_AnimStepOnce();
     GFX_ClearRect(832, 256, 192, 256);
     SELF(PartyMember)->vars[3]               = SELF(PartyMember)->screen_x.signed_value;
@@ -69,11 +72,12 @@ MATCH void func_800C1A78(void) {
     SELF(PartyMember)->timer                 = 1;
     SELF(PartyMember)->unk_24 |= 0x88;
     SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 2));
-    func_800C23D4(SELF(PartyMember)->arg.count);
+    Boss_DrawSpinningSprite(SELF(PartyMember)->arg.count);
     SELF(PartyMember)->sub.sub_step++;
 }
 
-MATCH void func_800C1B40(void) {
+/* func_800C1B40 */
+MATCH void Boss_StepSpinEffect(void) {
     SELF(PartyMember)->vars[5] += SELF(PartyMember)->timer;
     if (SELF(PartyMember)->vars[0] > 40) {
         SELF(PartyMember)->vars[0]--;
@@ -84,7 +88,7 @@ MATCH void func_800C1B40(void) {
     if (SELF(PartyMember)->vars[1] > 40) {
         SELF(PartyMember)->vars[1] -= 1;
     }
-    func_800C23D4((u16)SELF(PartyMember)->vars[5]);
+    Boss_DrawSpinningSprite((u16)SELF(PartyMember)->vars[5]);
     if (g_FrameCount & 7) {
         SELF(PartyMember)->timer++;
     }
@@ -93,7 +97,8 @@ MATCH void func_800C1B40(void) {
     }
 }
 
-MATCH static void func_800C1C44(void) {
+/* func_800C1C44 */
+MATCH static void Boss_StartHumanForm(void) {
     Area_SceneSelectRecord(0x1C1);
     SELF(PartyMember)->unk_2A = 1;
     Script_Select(8U);
@@ -103,7 +108,8 @@ MATCH static void func_800C1C44(void) {
     SELF(PartyMember)->sub.sub_step += 1;
 }
 
-MATCH static void func_800C1CBC(void) {
+/* func_800C1CBC */
+MATCH static void Boss_EndMikbaDefeat(void) {
     Script_AnimStepLoop();
     if (EMI_IsReady() != 0) {
         Battle_DefeatEnemy();
@@ -138,16 +144,16 @@ MATCH static void Boss_DoNothing_800C1DA8(void) {
 
 /* func_800C1DB0 */
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_UpdateModeEnemy2.inc.c"
+#include "overlays/boss/shared/Boss_RunPartnerMode.inc.c"
 
 /* func_800C1DF4 */
-MATCH static void Boss_InitEnemyActionEnemy2(void) {
-    Boss_StartEnemyScriptAction(D_800C26B8, Boss_EnemyScriptModeEnemy2, D_800C26C4);
+MATCH static void Boss_InitPartnerAction(void) {
+    Boss_StartEnemyScriptAction(g_BossMikbaScripts, Boss_RunPartnerScript, g_BossMikbaSoundIds);
 }
 
 /* func_800C1E58 */
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.inc.c"
+#include "overlays/boss/shared/Boss_RunPartnerScript.inc.c"
 
 /* func_800C1E90 */
 MATCH static void Boss_DoNothing_800C1E90(void) {
@@ -161,7 +167,8 @@ MATCH void Boss_DoNothing_800C1E98(void) {
 MATCH void Boss_DoNothing_800C1EA0(void) {
 }
 
-MATCH static void func_800C1EA8(void) {
+/* func_800C1EA8 */
+MATCH static void Boss_InstallMikbaHooks(void) {
     u8 i;
 
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
@@ -169,12 +176,13 @@ MATCH static void func_800C1EA8(void) {
             D_800C2778 = i;
         }
     }
-    g_Battle.choose_ending_hook = func_800C20A8;
-    g_Battle.end_hook           = func_800C22D0;
-    g_Battle.boss_event_hook    = func_800C1F30;
+    g_Battle.choose_ending_hook = Boss_ChooseMikbaEnding;
+    g_Battle.end_hook           = Boss_EndMikbaBattle;
+    g_Battle.boss_event_hook    = Boss_RunMikbaEvent;
 }
 
-MATCH static u8 func_800C1F30(u32 mode) {
+/* func_800C1F30 */
+MATCH static u8 Boss_RunMikbaEvent(u32 mode) {
     switch (mode & BYTE_MASK) {
         case BOSS_EVENT_RESTART_BEGIN:
         case BOSS_EVENT_TURN_END:
@@ -203,7 +211,8 @@ MATCH static u8 func_800C1F30(u32 mode) {
     return 0;
 }
 
-MATCH static void func_800C20A8(void) {
+/* func_800C20A8 */
+MATCH static void Boss_ChooseMikbaEnding(void) {
     s8* ending;
 
     if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
@@ -223,7 +232,8 @@ MATCH static void func_800C20A8(void) {
     Battle_EndDefeat();
 }
 
-MATCH static void func_800C22D0(void) {
+/* func_800C22D0 */
+MATCH static void Boss_EndMikbaBattle(void) {
     Battle_ShowActorEntry(0);
     SELF_SET(func_800AC754(0));
     Area_SceneSelectRecord(0x1C1);
@@ -248,7 +258,8 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 MATCH static void Boss_EndBattle(void) {
 }
 
-MATCH static void func_800C23D4(s32 angle) {
+/* func_800C23D4 */
+MATCH static void Boss_DrawSpinningSprite(s32 angle) {
     SVECTOR   vec;
     VECTOR    out;
     MATRIX    matrix;
@@ -301,25 +312,27 @@ MATCH static void func_800C23D4(s32 angle) {
     PopMatrix();
 }
 
-u8 D_800C26B8[12] = {0x00, 0x00, 0x01, 0x01, 0x02, 0x02, 0x01, 0x01, 0x03, 0x03, 0x00, 0x00};
+/* D_800C26B8 */
+u8 g_BossMikbaScripts[12] = {0x00, 0x00, 0x01, 0x01, 0x02, 0x02, 0x01, 0x01, 0x03, 0x03, 0x00, 0x00};
 
-u16 D_800C26C4[4] = {0x0600, 0x0600, 0xFFFF, 0xFFFF};
+/* D_800C26C4 */
+u16 g_BossMikbaSoundIds[4] = {0x0600, 0x0600, 0xFFFF, 0xFFFF};
 
 /* D_800C26CC */
 Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                                    Boss_RunStep,         Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 /* D_800C26FC */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, func_800C18FC, Battle_EnemyRunHPChange};
+Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_RunDefeatSubStep, Battle_EnemyRunHPChange};
 
-Callback D_800C2714[7]                    = {func_800C1940, func_800C199C, func_800C1A78, func_800C1B40, func_800C1C44, func_800C1CBC, Boss_StepScriptAnimation};
+/* D_800C2714 */
+Callback g_BossSpinDefeatHandlers[7]      = {Boss_WaitDefeatAnim, func_800C199C, Boss_StartSpinEffect, Boss_StepSpinEffect, Boss_StartHumanForm, Boss_EndMikbaDefeat, Boss_StepScriptAnimation};
 /* D_800C2730 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing_800C1D98, Boss_DoNothing, Boss_DoNothing_800C1DA8};
 
 /* D_800C273C */
-Callback g_BossModeEnemy2Handlers[12] = {Boss_InitEnemyActionEnemy2,  Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-                                         Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-                                         Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+Callback g_BossPartnerModeHandlers[12] = {Boss_InitPartnerAction, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                          Battle_EnemyUpdateHit,  Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 /* D_800C276C */
-Callback g_BossEnemyScriptEnemy2ModeHandlers[3] = {Boss_DoNothing_800C1E90, Boss_DoNothing_800C1E98, Boss_DoNothing_800C1EA0};
+Callback g_BossPartnerScriptHandlers[3] = {Boss_DoNothing_800C1E90, Boss_DoNothing_800C1E98, Boss_DoNothing_800C1EA0};
