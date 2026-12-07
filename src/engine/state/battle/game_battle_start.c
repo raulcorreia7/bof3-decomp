@@ -774,7 +774,7 @@ MATCH static void func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index) {
             /* FAKE: allocation-steering copy into dead y. */
             y = off;
             if ((&g_Game.members[0].speed)[y] != 0) {
-                p = &D_80145EC4;
+                p = &g_Game.members[0].pos.x.fixed;
                 *p += FIELD(s32, &D_801CD47C, (anchor_index * 4) & 0x3F8);
                 D_80145EC8 += FIELD(s32, &D_801CD480, (anchor_index * 4) & 0x3F8);
                 break;

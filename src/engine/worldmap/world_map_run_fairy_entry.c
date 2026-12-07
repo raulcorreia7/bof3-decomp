@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* FAKE: the step increment stays on the mode symbol; both spellings name the same byte. */
 /* func_801A852C */
@@ -13,7 +14,7 @@ MATCH void WorldMap_RunFairyEntry(void) {
         case 0:
             Game_SetScriptActive();
             MESSAGE_START_WAIT((Item_Count(ITEM_CATEGORY_ITEM, ITEM_FAERIE_TIARA, 0) & HALF_MASK) ? 0x21 : 0x20);
-            (&g_SceneEventMode)[1] += 1;
+            (&g_SaveData.scene_event.mode)[1] += 1;
             break;
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {

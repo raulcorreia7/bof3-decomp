@@ -1,5 +1,6 @@
 /* The scenario dispatch. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* func_801C1E3C */
 MATCH void Game_ScenarioDispatch(s32 handler_index) {
@@ -95,7 +96,7 @@ MATCH void func_801C2018(void) {
     }
     if (g_ScenarioState.scenario_id >= 8) {
         bit_index     = 246;
-        gate_byte_ptr = &D_801455C3;
+        gate_byte_ptr = &g_SaveData.fairy_job_progress;
         if (*gate_byte_ptr != 0) {
             record_type_10 = 0xA;
             record_type_11 = 0xB;
@@ -137,11 +138,11 @@ MATCH void func_801C2018(void) {
                     goto loop_7;
                 }
             }
-            status_byte_ptr = &D_801455C4;
+            status_byte_ptr = &g_SaveData.fairy_culture;
             if (*status_byte_ptr < 7U) {
                 func_801C1E88(1, (s32*)(status_byte_ptr - 0xC));
             }
-            if (*(u8*)(&D_801455C3) < 0xAU) {
+            if (*(u8*)(&g_SaveData.fairy_job_progress) < 0xAU) {
                 func_801C1E88(0, (s32*)(status_byte_ptr - 8));
             }
             func_801C1F4C(5);

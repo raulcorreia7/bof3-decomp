@@ -1,5 +1,6 @@
 /* area100: a second object, set off by its own .rodata. */
 #include "area100_13.h"
+#include "menu/save_data.h"
 
 /* func_801F38D8 */
 MATCH void Area_WyndiaBasementPillarSequence(void) {
@@ -26,7 +27,7 @@ MATCH void Area_WyndiaBasementPillarSequence(void) {
             }
             break;
         case 2: {
-            u16* timer = &D_801448EE;
+            u16* timer = &g_SaveData.scene_event_timer;
 
             if (TIMER_EXPIRED(*timer)) {
                 g_SceneEventState.step = 3;

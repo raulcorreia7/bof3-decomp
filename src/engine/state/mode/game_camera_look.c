@@ -1,5 +1,6 @@
 /* The scroll to the party, the return from battle and the camera look. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 static void Game_CameraLookEnd(void);
 
@@ -36,7 +37,7 @@ MATCH void Game_ReturnFromBattle(void) {
             for (i = 0; i < 1376; i++) {
                 D_80148A50[i] = D_8018E268[i];
             }
-            sel = &g_SndBGMId;
+            sel = &g_SaveData.snd_bgm_id;
             SsSepReplay(g_SelectionEffectVoices[g_BGMTracks[*sel].sep_slot], g_BGMTracks[*sel].sequence);
             SND_SeqSetVolume((u16)(s8)(u8)g_SelectionEffectVoices[g_BGMTracks[*sel].sep_slot], g_BGMTracks[*sel].sequence, 0, 0);
             SND_SeqFadeIn((u16)(s8)(u8)g_SelectionEffectVoices[g_BGMTracks[*sel].sep_slot], g_BGMTracks[*sel].sequence, 0x64, 8);

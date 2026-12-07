@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* FAKE: the step dispatch and its two pointer increments keep the symbol spelling; the record member moved them. */
 MATCH void UI_PanelOpenMaster(void) {
@@ -7,7 +8,7 @@ MATCH void UI_PanelOpenMaster(void) {
             g_AreaWalkFlags |= AREA_WALK_BUSY_ALL;
             EMI_ArchiveLoad(EMI_SLOT_SISYOU);
             {
-                s8* state = &g_SceneEventStep;
+                s8* state = &g_SaveData.scene_event.step;
                 *state    = *state + 1;
             }
             return;
@@ -16,7 +17,7 @@ MATCH void UI_PanelOpenMaster(void) {
                 GFX_PaletteCopy(2U);
                 func_801D0C18();
                 {
-                    s8* state = &g_SceneEventStep;
+                    s8* state = &g_SaveData.scene_event.step;
                     *state    = *state + 1;
                 }
             }

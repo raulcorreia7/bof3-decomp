@@ -1,5 +1,6 @@
 /* The inn menu and its rest steps, and the save menu steps that follow. */
 #include "shop_00.h"
+#include "menu/save_data.h"
 
 /* Mode table for the shop's current menu state, indexed by the shared shop-state byte g_MenuStep.sub_step. */
 
@@ -136,7 +137,7 @@ MATCH void Menu_InnMenuChooseStay(void) {
         D_801E60F4 = 0;
         if (mode == 0) {
             rate = &D_80148699;
-            gold = &g_Zenny;
+            gold = &g_SaveData.zenny;
             if (*gold >= *rate * 10) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
                 *gold -= *rate * 10;
