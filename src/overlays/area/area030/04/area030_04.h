@@ -922,4 +922,13 @@ static inline void Fishing_DrawCue(u8 accessory_cue) {
 /* Each accessory row is one icon cell tall. */
 #define FISHING_ACCESSORY_ROW_HEIGHT  13
 
+/* func_801E0BD0 */
+void Fishing_RunFrame(void);
+
+/* func_801E0C40 */
+void Fishing_RunSceneFrame(void);
+
+/* func_801E0C20 */
+void Fishing_RunShopStep(void);
+
 #endif

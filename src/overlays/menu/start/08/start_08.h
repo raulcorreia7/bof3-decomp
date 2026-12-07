@@ -1107,4 +1107,13 @@ s32  func_801E7EBC(u8 character_index, u8 record_index);
 s32  func_801E8BA0(void);
 
 void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values);
+/* func_801E7608 */
+void Menu_DrawBackdrop(void);
+
+/* func_801D2C7C */
+void Menu_StartCardsHighlight(void);
+
+/* func_801D7240 */
+void Menu_StartCursorReset(void);
+
 #endif

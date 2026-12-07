@@ -47,8 +47,6 @@ MATCH void Menu_UpdateCampChoice(void) {
     SYS_DISPATCH_BYTE(g_MenuCampChoiceStepHandlers, g_MenuCampStep);
 }
 
-void Menu_DrawBackdrop(void);
-
 /* func_801E4060 */
 MATCH void Menu_CampChoiceBegin(void) {
     Menu_DrawBackdrop();

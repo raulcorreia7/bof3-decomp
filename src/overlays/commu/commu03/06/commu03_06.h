@@ -39,4 +39,34 @@ extern u8       D_801D1948;
 /* func_801D1250 */
 void Fairy_DrawMusicRoom(s16 x, s16 y);
 
+/* func_801D0CBC */
+void Fairy_InitMusicRoom(void);
+
+/* func_801D1000 */
+void Fairy_PlayMusicTrack(void);
+
+/* func_801D1124 */
+void Fairy_PlayRestoredBGM(void);
+
+/* func_801D1094 */
+void Fairy_RestoreMusicRoomBGM(void);
+
+/* func_801D1058 */
+void Fairy_RunMusicRoomClose(void);
+
+/* func_801D0C80 */
+void Fairy_RunMusicRoomOpen(void);
+
+/* func_801D0DEC */
+void Fairy_RunMusicRoomSelect(void);
+
+/* func_801D0E28 */
+void Fairy_SelectMusicTrack(void);
+
+/* func_801D0D60 */
+void Fairy_SlideInMusicRoom(void);
+
+/* func_801D1184 */
+void Fairy_SlideOutMusicRoom(void);
+
 #endif
