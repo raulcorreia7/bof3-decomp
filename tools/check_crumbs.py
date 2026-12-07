@@ -11,7 +11,7 @@ defines) keeps its breadcrumb above its first declaration. An address-named defi
 
 The address of a name is its non-alias row in the image tables of `config/symbols/` that compile
 the file. A breadcrumb is right when its addresses are exactly those rows. A definition whose rows
-cannot be found is listed as `norow` and not failed. `config/crumbs-kept.tsv` lists the
+cannot be found is listed as `norow` and not failed. `config/kept/crumbs.tsv` lists the
 definitions that stay without one (`name<TAB>file<TAB>reason`); a row there that no longer
 applies fails, and so does a row that REF does not have.
 
@@ -35,7 +35,7 @@ import check_linkage as cl
 import check_sources
 from bof3.source import ctext
 
-KEPT = "config/crumbs-kept.tsv"
+KEPT = "config/kept/crumbs.tsv"
 ADDRESS_NAME = re.compile(r"^[A-Za-z]+_[0-9A-F]{8}$")
 CRUMB_WORD = re.compile(r"\b(func|D|jtbl)_([0-9A-F]{8})\b")
 PURE = re.compile(

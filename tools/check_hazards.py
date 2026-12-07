@@ -5,7 +5,7 @@ Every C source is compiled with the host gcc as `check_c32.py` does, at -O2 with
 and -Wuninitialized, plus -Wincompatible-pointer-types and -Wint-conversion on an argument and
 -Wimplicit-function-declaration (the SDK headers are skipped). A warning is a site: a function that returns no value its callers read as one, a call through a
 cast to another function type, a value no path sets. The PS1 left the value in a register; a modern compiler does not.
-A site must be a row of config/signature-kept.tsv (`file<TAB>function<TAB>class<TAB>reason`, function `-` at file
+A site must be a row of config/kept/signature.tsv (`file<TAB>function<TAB>class<TAB>reason`, function `-` at file
 scope); a site with no row, a row with no reason and a row for a site that no longer warns each fail the check, so the
 list only shrinks. A reason that starts with `pending` marks a family not processed yet; the check lists those by
 family. A cast between function types that differ only in integer signedness is not a site (gcc 13 warns, gcc 16 does
@@ -30,7 +30,7 @@ from pathlib import Path
 from bof3.core.paths import ROOT
 from check_c32 import FLAGS, units
 
-KEPT = "config/signature-kept.tsv"
+KEPT = "config/kept/signature.tsv"
 WARNINGS = [
     "-O2",
     "-Wreturn-type",
