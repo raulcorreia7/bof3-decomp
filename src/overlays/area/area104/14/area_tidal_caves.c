@@ -1,5 +1,6 @@
 /* area104: code that recurs in other area overlays. */
 #include "area104_14.h"
+#include "menu/save_data.h"
 #include "area/map.h"
 
 #include "overlays/area/shared/world_cloud.h"
@@ -221,7 +222,7 @@ MATCH void func_801F5E4C(void) {
     s8  actor_index;
     s32 message;
 
-    state = &g_SceneEventStep;
+    state = &g_SaveData.scene_event.step;
     switch (*state) {
         case 0:
             request = &g_GameStateIndex;
@@ -249,7 +250,7 @@ MATCH void func_801F5E4C(void) {
                     message = 3;
                 }
                 MESSAGE_START_WAIT(message);
-                step = &g_SceneEventStep;
+                step = &g_SaveData.scene_event.step;
                 (*step)++;
             }
             break;

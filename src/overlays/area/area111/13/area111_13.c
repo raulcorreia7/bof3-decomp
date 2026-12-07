@@ -1,5 +1,6 @@
 /* area111: one source file; the bytes show no boundary inside this image. */
 #include "area111_13.h"
+#include "menu/save_data.h"
 
 static void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2);
 
@@ -430,7 +431,7 @@ MATCH void func_801F3EE8(void) {
             g_SceneEventState.step = 10;
             break;
         case 9: {
-            u16* timer = &D_801448EE;
+            u16* timer = &g_SaveData.scene_event_timer;
 
             if (TIMER_EXPIRED(*timer)) {
                 g_SceneEventState.mode      = SCENE_EVENT_NONE;
@@ -445,7 +446,7 @@ MATCH void func_801F3EE8(void) {
             g_SceneEventState.step = 0x15;
             break;
         case 20: {
-            u16* timer = &D_801448EE;
+            u16* timer = &g_SaveData.scene_event_timer;
 
             if (TIMER_EXPIRED(*timer)) {
                 g_AreaScrollTargetX     = 0x118000;
@@ -469,7 +470,7 @@ MATCH void func_801F3EE8(void) {
             }
             break;
         case 22: {
-            u16* timer = &D_801448EE;
+            u16* timer = &g_SaveData.scene_event_timer;
 
             if (TIMER_EXPIRED(*timer)) {
                 g_AreaCameraHeightDelta = 0;

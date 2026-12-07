@@ -1,5 +1,6 @@
 /* The inoculation menu: member and type choice, confirm and the messages. */
 #include "shop_00.h"
+#include "menu/save_data.h"
 
 static void Menu_InoculationDrawPanel(s32 panel_x);
 static void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u8 cursor);
@@ -150,7 +151,7 @@ MATCH void Menu_InoculationConfirm(void) {
         if (D_8014865B != 0) {
             u8 turns;
 
-            turns_left = &g_Zenny;
+            turns_left = &g_SaveData.zenny;
             turns      = g_Characters[g_Game.members[(s8)state[0]].character_index].level;
             D_8014865B = 0xC;
             D_80148654 = 0x3C;

@@ -1,5 +1,6 @@
 /* area170: code that recurs in other area overlays. */
 #include "area170_13.h"
+#include "menu/save_data.h"
 
 static void Area_HeShellsDrawGate(s32 sample_height);
 
@@ -273,14 +274,14 @@ MATCH void func_801F4B58(void) {
             }
             break;
         case 43:
-            countdown = &D_801448EE;
+            countdown = &g_SaveData.scene_event_timer;
             if (--*countdown == 0) {
                 *countdown             = 0x1E;
                 g_SceneEventState.step = 0x2C;
             }
             break;
         case 44:
-            countdown = &D_801448EE;
+            countdown = &g_SaveData.scene_event_timer;
             if (--*countdown == 0) {
                 g_AreaCameraSpeed           = g_RouteSpeedScale[3] << 3;
                 g_AreaScrollTargetX         = g_Game.members[0].pos.x.fixed;

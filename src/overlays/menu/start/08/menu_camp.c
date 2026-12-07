@@ -1,5 +1,6 @@
 /* The camp steps: set up, choose a command, update. */
 #include "start_08.h"
+#include "menu/save_data.h"
 
 /* func_801E3E88 */
 MATCH void Menu_UpdateCampStep(void) {
@@ -12,7 +13,7 @@ MATCH void Menu_CampInit(void) {
     Actor* work;
     Actor* tail;
 
-    hint              = &g_EmiLoadedCharacterIndex;
+    hint              = &g_SaveData.emi_loaded_character_index;
     g_Game.flags      = 0;
     g_Game.walk_flags = 0;
     *hint             = 0;

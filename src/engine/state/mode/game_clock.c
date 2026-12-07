@@ -1,5 +1,6 @@
 /* The game clock and the camera ease to rest. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* func_80198CAC */
 MATCH void Game_UpdateClock(void) {
@@ -10,7 +11,7 @@ MATCH void Game_UpdateClock(void) {
     u8         hours;
 
     if (g_GameStateIndex != GAME_REQUEST_SCENE_CAMERA) {
-        clock = &g_PlayClock;
+        clock = &g_SaveData.play_clock;
         if ((*(volatile u32*)clock & 0xFFFFFFu) != GAME_CLOCK_STOPPED) {
             if (++clock->thirtieths >= GAME_CLOCK_THIRTIETHS_PER_SECOND) {
                 clock->thirtieths = 0;
@@ -29,7 +30,7 @@ MATCH void Game_UpdateClock(void) {
                 }
             }
         }
-        timer1 = &g_GameCelerityTimer;
+        timer1 = &g_SaveData.celerity_timer;
         if (*(volatile u32*)timer1 != 0u) {
             next               = timer1->thirtieths - 1;
             timer1->thirtieths = next;
@@ -54,7 +55,7 @@ MATCH void Game_UpdateClock(void) {
                 }
             }
         }
-        timer2 = &g_GameBonebreakTimer;
+        timer2 = &g_SaveData.bonebreak_timer;
         if (*(volatile u32*)timer2 != 0u) {
             next               = timer2->thirtieths - 1;
             timer2->thirtieths = next;

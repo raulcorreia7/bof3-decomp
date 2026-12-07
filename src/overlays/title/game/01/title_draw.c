@@ -1,4 +1,5 @@
 #include "game_01.h"
+#include "menu/save_data.h"
 
 static u8*  Title_BuildGlyphPrim(s32 x, s32 y, s32 glyph, s32 palette, u8 flags);
 static void Title_SetPrimAlpha(u8* prim, u8 alpha);
@@ -50,7 +51,7 @@ MATCH void Title_StartSelectionEffect(void) { /* func_801D1134 */
  */
 /* func_801D1184 */
 MATCH void Title_StopSelectionEffect(void) { /* func_801D1184 */
-    u8* selection_ptr = &g_SndBGMId;
+    u8* selection_ptr = &g_SaveData.snd_bgm_id;
     u8  selection     = *selection_ptr;
 
     if (selection != 0xFFu) {

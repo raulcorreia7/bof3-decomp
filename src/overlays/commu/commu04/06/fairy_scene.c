@@ -1,4 +1,5 @@
 #include "commu04_06.h"
+#include "menu/save_data.h"
 
 static void Fairy_SetupCopyItemPanel(void);
 
@@ -131,7 +132,7 @@ MATCH static void Fairy_PickCopyItem(void) {
                 return;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 5));
-            selection                            = &g_SceneEventSelection;
+            selection                            = &g_SaveData.scene_event.selection;
             g_FairyJobs[*selection].record_state = item_entry;
             g_FairyJobs[*selection].unk_03       = g_Commu04ItemPanel.group;
             g_UIPanelTasks[0].state              = 1;

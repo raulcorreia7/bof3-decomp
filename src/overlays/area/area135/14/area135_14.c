@@ -1,5 +1,6 @@
 /* area135: one source file; the bytes show no boundary inside this image. */
 #include "area135_14.h"
+#include "menu/save_data.h"
 
 static void Area_BlackShipSetCameraTarget(s32 value);
 static void Area_BlackShipOpenMessage(s32 message);
@@ -988,7 +989,7 @@ MATCH void func_801F529C(void) {
             }
             break;
         case 6:
-            timer     = &D_801448EE;
+            timer     = &g_SaveData.scene_event_timer;
             countdown = *timer;
             if (countdown == 0) {
                 Game_ClearScriptActive();

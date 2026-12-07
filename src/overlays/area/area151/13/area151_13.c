@@ -1,5 +1,6 @@
 /* area151: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area151_13.h"
+#include "menu/save_data.h"
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
@@ -14,7 +15,7 @@ MATCH static void func_801F2C38(void) {
     u32 id;
     u8  blank;
 
-    state = &g_SceneEventStep;
+    state = &g_SaveData.scene_event.step;
     switch (*state) {
         case 0:
             Game_SetScriptActive();

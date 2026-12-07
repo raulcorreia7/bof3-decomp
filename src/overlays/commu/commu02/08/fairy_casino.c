@@ -1,4 +1,5 @@
 #include "commu02_08.h"
+#include "menu/save_data.h"
 
 #include "overlays/commu/shared/Commu_CursorTriangle.inc.c"
 #include "common/util.h"
@@ -836,7 +837,7 @@ MATCH static void FairyCasino_NumbersPickAnswer(void) {
 
     i             = 0;
     p             = g_Commu02Scratch.bytes;
-    zp            = &g_Zenny;
+    zp            = &g_SaveData.zenny;
     zenny         = *zp;
     g_CasinoStake = 500;
     *zp           = zenny - 500;
