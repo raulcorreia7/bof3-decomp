@@ -192,3 +192,5 @@ Callback g_BMagicEffectModeHandlers[1] = {BMagic_RevivePillarUpdate};
 Callback D_801F048C[4] = {BMagic_RevivePillarPlace, BMagic_RevivePillarSpawnSparks, Effect_CountDownAndStep, Effect_TickOnTimerZero};
 
 static u8 D_801F049C[8] = {0x10, 0x18, 0x00, 0x00, 0xEC, 0xF8, 0x1E, 0x80};
+
+BattleEffect D_801F04A4[64] = {0};

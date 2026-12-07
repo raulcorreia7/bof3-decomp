@@ -375,3 +375,5 @@ static Callback s_BMagicGeoBreathChildStepHandlers[8] = {BMagic_GeoBreathChildSt
 static Callback s_BMagicGeoBreathRecordModeHandlers[1] = {BMagic_GeoBreathRecordRun};
 
 static Callback D_801F0704[3] = {BMagic_GeoBreathRecordStart, BMagic_GeoBreathRecordSpiralFast, BMagic_GeoBreathRecordSpiralSlow};
+
+BattleEffect D_801F0710[64] = {0};

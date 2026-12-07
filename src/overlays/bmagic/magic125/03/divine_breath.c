@@ -398,3 +398,5 @@ MATCH static void BMagic_DivineBreathMoteDrawRing(void) {
 Callback        g_BMagicEffectModeHandlers[5] = {BMagic_DivineBreathBeamUpdate, BMagic_DivineBreathBeamWallRun, BMagic_DivineBreathBeamPlace, Effect_Rise, Effect_RiseUntilTimerZero};
 static Callback D_801F05EC[6]                 = {BMagic_DivineBreathBurstWait,  BMagic_DivineBreathBurstShrink, func_801EFAB0,
                                                  BMagic_DivineBreathMoteUpdate, BMagic_DivineBreathMoteLaunch,  BMagic_DivineBreathMoteOrbit};
+
+BattleEffect D_801F0604[64] = {0};
