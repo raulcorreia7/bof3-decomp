@@ -2,7 +2,7 @@
 #include "engine/slus/slus.h"
 #include "menu/save_data.h"
 
-/* Subtracts amount from the g_Zenny counter when it is large enough, reporting success. unused is unused; every caller passes 0. */
+/* Subtracts amount from the g_SaveData.zenny counter when it is large enough, reporting success. unused is unused; every caller passes 0. */
 /* func_8016663C */
 MATCH bool Party_SpendZenny(u32 amount, s32 unused) {
     u32  held;
@@ -20,7 +20,7 @@ MATCH bool Party_SpendZenny(u32 amount, s32 unused) {
     return 0;
 }
 
-/* Adds amount to the g_Zenny accumulator (and to D_80145030 when skip_earned is zero), clamping the accumulator at 0x98967F. */
+/* Adds amount to the g_SaveData.zenny accumulator (and to D_80145030 when skip_earned is zero), clamping the accumulator at 0x98967F. */
 /* func_8016666C */
 MATCH s32 Party_AddZenny(s32 amount, s32 skip_earned) {
     u32  sum;

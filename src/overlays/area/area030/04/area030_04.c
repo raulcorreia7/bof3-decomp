@@ -1879,7 +1879,7 @@ MATCH void Fishing_CatchPageShow(void) {
 }
 
 /* Advances the area panel's slide step (unk_09) and draws the fish
- * page for fish unk_3E: its g_FishingBestCatch record byte, or id 0xFF and 0 while
+ * page for fish unk_3E: its g_SaveData.fish_best_catch record byte, or id 0xFF and 0 while
  * that byte is 0, with the title sliding left in mode 0 (unk_08) and right
  * otherwise; at step 4 it makes unk_3C the current fish and advances unk_01. */
 /* func_801D4C84 */

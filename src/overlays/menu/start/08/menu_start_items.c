@@ -940,7 +940,7 @@ MATCH void Menu_ItemSortWeaponsByPower(void) {
     }
 }
 
-/* Armor id list; the quantity list g_InventoryCounts[2] (0x8014534C) sits 0x200 bytes on, and retail reaches it from this single base, so it stays an offset. */
+/* Armor id list; the quantity list g_SaveData.inventory_counts[2] (0x8014534C) sits 0x200 bytes on, and retail reaches it from this single base, so it stays an offset. */
 
 /* func_801D4EA4 */
 MATCH void Menu_ItemSortArmorsByPower(void) {

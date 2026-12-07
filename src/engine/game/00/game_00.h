@@ -158,7 +158,7 @@ typedef struct {
     u16 area_id;  /* 0x00 */
     u16 x;        /* 0x02 */
     u16 y;        /* 0x04 */
-    u8  flag_row; /* 0x06: the row of g_SceneFlagRows */
+    u8  flag_row; /* 0x06: the row of g_SaveData.scene_flag_rows */
     u8  flag_bit; /* 0x07 */
     u8  facing;   /* 0x08 */
     u8  pad_09;

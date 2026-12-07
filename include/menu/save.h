@@ -7,7 +7,7 @@
 /*
  * Save-image frame and its checksum.
  *
- * The record frame is the RAM image of a save file: `&g_Zenny - 0x878`, which is
+ * The record frame is the RAM image of a save file: `&g_SaveData.zenny - SAVE_ZENNY`, which is
  * `&g_SaveData - SAVE_CHECKSUM_FIRST`, so the notes' `+0x878` zenny is frame-relative. The card driver proves the frame
  * by writing the "SC" magic into it, and START.EMI's checksum routine
  * (0x801E5A00) closes the loop by treating `frame + 0x8E8` as the play clock,
