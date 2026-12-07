@@ -5,7 +5,6 @@
 
 static void Area_UpdateSubStepByWork0(void);
 
-
 MATCH void Fishing_ShowLocation(void) {
     s8*            state;
     s16*           pos;

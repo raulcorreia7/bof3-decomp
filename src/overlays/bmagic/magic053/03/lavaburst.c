@@ -3,7 +3,6 @@
 
 static void Effect_SetActiveActorMatrix(void);
 
-
 static const StepHandlers3 s_BMagicLavaburstStepHandlers;
 
 /* func_801EEC10 */
