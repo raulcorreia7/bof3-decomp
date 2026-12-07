@@ -6,12 +6,12 @@ MATCH void Scene_RunInn(void) {
     u16 id;
 
     switch (g_SaveData.scene_event.step) {
-        case 0:
+        case SCENE_INN_REST_FADE_OUT:
             Game_SetScriptActive();
             UI_ModeSet(UI_MODE_FADE_OUT);
-            g_SaveData.scene_event.step = 1;
+            g_SaveData.scene_event.step = SCENE_INN_REST_SLEEP;
             break;
-        case 1:
+        case SCENE_INN_REST_SLEEP:
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
@@ -19,66 +19,66 @@ MATCH void Scene_RunInn(void) {
             Char_RebuildPartyStats();
             SND_BGMPause(g_SaveData.snd_bgm_id);
             SND_XAStartStream(0, 1);
-            g_SaveData.scene_event.step = 2;
+            g_SaveData.scene_event.step = SCENE_INN_REST_WAKE;
             break;
-        case 2:
+        case SCENE_INN_REST_WAKE:
             if ((SND_XAIsIdle() & BYTE_MASK) == 0) {
                 break;
             }
             SND_BGMResume(g_SaveData.snd_bgm_id);
             UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaDrawFlags             = AREA_DRAW_ALL_FLAGS;
-            g_SaveData.scene_event.step = 3;
+            g_SaveData.scene_event.step = SCENE_INN_REST_FADE_IN;
             break;
-        case 3:
+        case SCENE_INN_REST_FADE_IN:
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            g_SaveData.scene_event.step = 10;
+            g_SaveData.scene_event.step = SCENE_INN_SHOW_MESSAGE;
             break;
-        case 5:
+        case SCENE_INN_SAVE_WAIT_MESSAGE:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Game_SetScriptActive();
-            g_SaveData.scene_event.step = 6;
+            g_SaveData.scene_event.step = SCENE_INN_SAVE_OPEN;
             break;
-        case 6:
+        case SCENE_INN_SAVE_OPEN:
             D_8014865C                  = -2;
             D_80148698                  = 1;
             g_GameEntryState            = GAME_MODE_SHOP;
             g_MenuStep.step             = 0;
             D_80148699                  = 0;
-            g_SaveData.scene_event.step = 7;
+            g_SaveData.scene_event.step = SCENE_INN_SAVE_WAIT_CLOSE;
             break;
-        case 7:
+        case SCENE_INN_SAVE_WAIT_CLOSE:
             if (g_GameEntryState != GAME_MODE_FIELD) {
                 break;
             }
-            g_SaveData.scene_event.step = 10;
+            g_SaveData.scene_event.step = SCENE_INN_SHOW_MESSAGE;
             break;
-        case 10:
+        case SCENE_INN_SHOW_MESSAGE:
             id = g_SaveData.scene_event.selection;
             if ((u8)id != GAME_NONE) {
                 MESSAGE_START_WAIT(id);
             }
-            g_SaveData.scene_event.step = 11;
+            g_SaveData.scene_event.step = SCENE_INN_DONE;
             break;
-        case 11:
+        case SCENE_INN_DONE:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Game_ClearScriptActive();
             g_SaveData.scene_event.mode      = SCENE_EVENT_NONE;
-            g_SaveData.scene_event.step      = 0;
+            g_SaveData.scene_event.step      = SCENE_INN_REST_FADE_OUT;
             g_SaveData.scene_event.selection = 0;
             break;
-        case 20:
+        case SCENE_INN_REST_SAVE_FADE_OUT:
             Game_SetScriptActive();
             UI_ModeSet(UI_MODE_FADE_OUT);
-            g_SaveData.scene_event.step = 21;
+            g_SaveData.scene_event.step = SCENE_INN_REST_SAVE_SLEEP;
             break;
-        case 21:
+        case SCENE_INN_REST_SAVE_SLEEP:
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
@@ -86,18 +86,18 @@ MATCH void Scene_RunInn(void) {
             Char_RebuildPartyStats();
             SND_BGMPause(g_SaveData.snd_bgm_id);
             SND_XAStartStream(0, 1);
-            g_SaveData.scene_event.step = 22;
+            g_SaveData.scene_event.step = SCENE_INN_REST_SAVE_WAKE;
             break;
-        case 22:
+        case SCENE_INN_REST_SAVE_WAKE:
             if ((SND_XAIsIdle() & BYTE_MASK) == 0) {
                 break;
             }
             SND_BGMResume(g_SaveData.snd_bgm_id);
             UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaDrawFlags             = AREA_DRAW_ALL_FLAGS;
-            g_SaveData.scene_event.step = 23;
+            g_SaveData.scene_event.step = SCENE_INN_REST_SAVE_FADE_IN;
             break;
-        case 23:
+        case SCENE_INN_REST_SAVE_FADE_IN:
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
@@ -106,7 +106,7 @@ MATCH void Scene_RunInn(void) {
             g_GameEntryState            = GAME_MODE_SHOP;
             g_MenuStep.step             = 0;
             D_80148699                  = 0;
-            g_SaveData.scene_event.step = 6;
+            g_SaveData.scene_event.step = SCENE_INN_SAVE_OPEN;
             break;
     }
 }
