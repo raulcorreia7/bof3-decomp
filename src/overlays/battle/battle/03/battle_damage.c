@@ -63,7 +63,7 @@ MATCH u32 Battle_ApplyDamage(u8 attacker_slot, u8 target_slot) {
             ENEMY_COMBATANT(target_slot).turn.target_flags |= BATTLE_HIT_HP_MAX;
         }
     }
-    if (attacker_slot < 3 && g_Game.members[attacker_slot].unk_13A[2] == 5 && damage != 0) {
+    if (attacker_slot < 3 && g_Game.members[attacker_slot].character_index == 5 && damage != 0) {
         if (g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_SLEEP_SHELLS && !func_800A3DF8(attacker_slot, target_slot)) {
             Battle_AddStatus(target_slot, STATUS_SLEEPING);
         }

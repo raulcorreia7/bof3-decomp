@@ -777,17 +777,17 @@ MATCH void Battle_PartyKnockoutStart(void) {
         }
         SELF(PartyMember)->sub.sub_step = 4;
     } else if (w->chr.equip.accessories[0] == ACCESSORY_SOUL_GEM) {
-        g_Characters[w->unk_13A[2]].equip.accessories[0] = ACCESSORY_NOTHING;
-        SELF(PartyMember)->arg.count                     = 30;
-        SELF(PartyMember)->sub.sub_step                  = 3;
+        g_Characters[w->character_index].equip.accessories[0] = ACCESSORY_NOTHING;
+        SELF(PartyMember)->arg.count                          = 30;
+        SELF(PartyMember)->sub.sub_step                       = 3;
     } else if (w->chr.equip.accessories[1] == ACCESSORY_SOUL_GEM) {
-        g_Characters[w->unk_13A[2]].equip.accessories[1] = ACCESSORY_NOTHING;
-        SELF(PartyMember)->arg.count                     = 30;
-        SELF(PartyMember)->sub.sub_step                  = 6;
+        g_Characters[w->character_index].equip.accessories[1] = ACCESSORY_NOTHING;
+        SELF(PartyMember)->arg.count                          = 30;
+        SELF(PartyMember)->sub.sub_step                       = 6;
     } else if (w->chr.equip.armor == ARMOR_MANLY_CLOTHES) {
-        g_Characters[w->unk_13A[2]].equip.armor = ARMOR_NOTHING;
-        SELF(PartyMember)->arg.count            = 30;
-        SELF(PartyMember)->sub.sub_step         = 5;
+        g_Characters[w->character_index].equip.armor = ARMOR_NOTHING;
+        SELF(PartyMember)->arg.count                 = 30;
+        SELF(PartyMember)->sub.sub_step              = 5;
     } else {
         g_Battle.living_party_count -= 1;
         for (i = 0; (u8)i < 8; i++) {
@@ -835,7 +835,7 @@ MATCH void Battle_RebuildPartyStats(void) {
     u8* src;
     u8* dest;
 
-    field_index = g_Game.current->unk_13A[2];
+    field_index = g_Game.current->character_index;
     Char_RebuildStats(&g_Characters[field_index]);
 
     count = &g_BattlePartyCount;
