@@ -194,9 +194,18 @@
 #define HAND_ASM_MODEL 0
 #endif
 
+/* The port installs an overlay the moment the game finishes loading its EMI archive; it predefines the hook, and the matching build compiles nothing. */
+#ifndef PORT_EMI_ARCHIVE_LOADED
+#define PORT_EMI_ARCHIVE_LOADED() ((void)0)
+#endif
+
 #ifdef NON_MATCHING
 #undef NON_MATCHING
 #define NON_MATCHING
 #endif
+
+/* The menu cue bytes of func_80151C00 as scalars (slus.h holds their array form): retail addresses the scalar form differently. */
+extern s8 D_801490BA_byte __asm__("D_801490BA");
+extern u8 D_801490BB_byte __asm__("D_801490BB");
 
 #endif /* BASE_MATCH_H */

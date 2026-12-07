@@ -14,20 +14,8 @@ extern u16 D_800C1FB4[];
 
 /* func_800AC7D0 */
 s32 Battle_FindActorByEntry(u8 entry_id);
-/* The word view of Actor_Run: the retail caller tests the result unextended, where the engine's s8 return adds an sll/sra. */
-s32 Actor_RunWord(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 landing_flags) __asm__("Actor_Run");
 
-void Boss_DoNothing_800C1AA0(void);
-void func_800C18E4(void);
-void func_800C191C(void);
-void func_800C1A00(void);
-void func_800C1A4C(void);
 void Boss_DoNothing(void);
-void Boss_DoNothing_800C1C48(void);
-void Boss_DoNothing_800C1C50(void);
-void Boss_DoNothing_800C1D38(void);
-void Boss_DoNothing_800C1D40(void);
-void Boss_DoNothing_800C1D48(void);
 
 void Battle_EnemyRunHPChange(void);
 

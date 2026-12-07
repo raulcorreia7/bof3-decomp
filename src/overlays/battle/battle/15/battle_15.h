@@ -1161,7 +1161,7 @@ void        UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, 
 /* func_801DB5CC */
 u8          Battle_TargetNext(s32 start_slot);
 /* func_801DB6F4 */
-s32         Battle_WrapTargetIndex(s32 low_bound, s32 high_bound, s32 current);
+s32         Battle_WrapTargetIndex(s32 max_index, s32 min_index, s32 index);
 /* func_801DD978 */
 void        func_801DD978(void);
 /* The panel scale helper lives in battle/battle/03 (src/overlays/battle/battle/03/
@@ -1373,5 +1373,10 @@ void Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group, u8 t
     temp = UI_MessageGetText(0x4000); \
     Battle_AddMessage(2, 0xFF, temp); \
     g_Battle.ui_mode += 1;
+
+void Battle_RunEnemyEvents(void);
+
+/* func_800AE108 */
+void Battle_StartActionEffect(s32 battler_index, s32 work_ptr);
 
 #endif

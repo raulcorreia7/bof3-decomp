@@ -21,16 +21,9 @@ extern u8       D_800C2778;
 extern u8       D_80181B14;
 
 void Boss_DoNothing(void);
-void Boss_DoNothing_800C1D98(void);
-void Boss_DoNothing_800C1DA8(void);
 void Boss_StepScriptAnimation(void);
-void func_800C1940(void);
-void func_800C199C(void);
 void func_800C1A78(void);
 void func_800C1B40(void);
-void func_800C1C44(void);
-void func_800C1CBC(void);
-void Boss_DoNothing_800C1E90(void);
 void Boss_DoNothing_800C1E98(void);
 void Boss_DoNothing_800C1EA0(void);
 

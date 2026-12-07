@@ -174,4 +174,79 @@ s32  Party_StartFloorDamage(s32 wanted_code, s32 damage_index, s32 find_facing);
 void Party_RunFrame(void);
 s32  Party_MemberAdd(u8 character_id);
 
+/* step values of g_PartyCellWalkStepHandlers: one per handler. */
+typedef enum PartyCellWalkStep {
+    PARTY_CELL_WALK_STEP_START = 0,
+    PARTY_CELL_WALK_STEP_MOVE  = 1,
+} PartyCellWalkStep;
+
+/* step values of g_PartyFadeInStepHandlers: one per handler. */
+typedef enum PartyFadeInStep {
+    PARTY_FADE_IN_STEP_START = 0,
+    PARTY_FADE_IN_STEP_WAIT  = 1,
+} PartyFadeInStep;
+
+/* step values of g_PartyFallThroughStepHandlers: one per handler. */
+typedef enum PartyFallThroughStep {
+    PARTY_FALL_THROUGH_STEP_START = 0,
+    PARTY_FALL_THROUGH_STEP_SPIN  = 1,
+} PartyFallThroughStep;
+
+/* step values of g_PartyFloorDamageStepHandlers: one per handler. */
+typedef enum PartyFloorDamageStep {
+    PARTY_FLOOR_DAMAGE_STEP_START = 0,
+    PARTY_FLOOR_DAMAGE_STEP_BLINK = 1,
+} PartyFloorDamageStep;
+
+/* step values of g_PartyFollowerStepHandlers: one per handler. */
+typedef enum PartyFollowerStep {
+    PARTY_FOLLOWER_STEP_WALK             = 0,
+    PARTY_FOLLOWER_STEP_IDLE_ACTOR_TIMER = 1,
+} PartyFollowerStep;
+
+/* step values of g_PartyLadderDownStepHandlers: one per handler. */
+typedef enum PartyLadderDownStep {
+    PARTY_LADDER_DOWN_STEP_APPROACH_BEGIN = 0,
+    PARTY_LADDER_DOWN_STEP_APPROACH       = 1,
+    PARTY_LADDER_DOWN_STEP_TURN           = 2,
+    PARTY_LADDER_DOWN_STEP_TURN_WAIT      = 3,
+    PARTY_LADDER_DOWN_STEP_LOWER          = 4,
+    PARTY_LADDER_DOWN_STEP_LEAVE          = 5,
+    PARTY_LADDER_DOWN_STEP_ENTER          = 6,
+    PARTY_LADDER_DOWN_STEP_WAIT_FADE_IN   = 7,
+    PARTY_LADDER_DOWN_STEP_DESCEND        = 8,
+    PARTY_LADDER_DOWN_STEP_DISMOUNT       = 9,
+} PartyLadderDownStep;
+
+/* step values of g_PartyLadderUpStepHandlers: one per handler. */
+typedef enum PartyLadderUpStep {
+    PARTY_LADDER_UP_STEP_GRAB         = 0,
+    PARTY_LADDER_UP_STEP_LEAVE        = 1,
+    PARTY_LADDER_UP_STEP_ENTER        = 2,
+    PARTY_LADDER_UP_STEP_WAIT_FADE_IN = 3,
+    PARTY_LADDER_UP_STEP_CLIMB        = 4,
+    PARTY_LADDER_UP_STEP_DISMOUNT     = 5,
+    PARTY_LADDER_UP_STEP_EXIT_BEGIN   = 6,
+    PARTY_LADDER_UP_STEP_EXIT         = 7,
+} PartyLadderUpStep;
+
+/* step values of g_PartyScriptWalkStepHandlers: one per handler. */
+typedef enum PartyScriptWalkStep {
+    PARTY_SCRIPT_WALK_STEP_ALIGN        = 0,
+    PARTY_SCRIPT_WALK_STEP_READ         = 1,
+    PARTY_SCRIPT_WALK_STEP_MOVE         = 2,
+    PARTY_SCRIPT_WALK_STEP_WAIT_MESSAGE = 3,
+    PARTY_SCRIPT_WALK_STEP_FADE_OUT     = 4,
+    PARTY_SCRIPT_WALK_STEP_FADE_IN      = 5,
+} PartyScriptWalkStep;
+
+/* step values of g_PartyWalkTransitStepHandlers: one per handler. */
+typedef enum PartyWalkTransitStep {
+    PARTY_WALK_TRANSIT_STEP_EXIT_BEGIN      = 0,
+    PARTY_WALK_TRANSIT_STEP_EXIT            = 1,
+    PARTY_WALK_TRANSIT_STEP_ENTER_BEGIN     = 2,
+    PARTY_WALK_TRANSIT_STEP_ENTER_FADE_WAIT = 3,
+    PARTY_WALK_TRANSIT_STEP_ENTER           = 4,
+} PartyWalkTransitStep;
+
 #endif

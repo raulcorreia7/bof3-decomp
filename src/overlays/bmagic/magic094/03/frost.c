@@ -1,6 +1,10 @@
 /* magic094: one source file; the bytes show no boundary inside this image. */
 #include "magic094_03.h"
 
+static void BMagic_FrostRingSetMatrix(void);
+static void BMagic_FrostRingDraw(void);
+static void func_801EF710(void);
+
 static Callback s_BMagicFrostRingTaskModeHandlers[];
 
 static void BMagic_FrostWait(void);

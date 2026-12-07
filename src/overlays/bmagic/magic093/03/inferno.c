@@ -6,6 +6,10 @@ static void BMagic_InfernoFlameSparkDraw(void);
 
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 
+static void BMagic_InfernoTargetCenter(void);
+static void BMagic_InfernoFlameColumnDrawDisc(void);
+static void BMagic_InfernoFlameColumnDrawBand(void);
+
 /* func_801EED04 */
 MATCH static void BMagic_InfernoStart(void) {
     PartyMember* owner;

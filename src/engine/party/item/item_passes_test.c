@@ -23,27 +23,26 @@ MATCH bool Item_PassesTest(u8 test, u8 character_id, u8 category, u8 item_id) {
             }
             if ((Area_CellGetCode(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)) & BYTE_MASK) == 0xAE) {
                 /* probe matched: the predicate holds */
-                goto ret1;
+                break;
             }
             return false;
         case ITEM_TEST_SELECTABLE:
             if (Item_GetFlags(category, item_id) & ITEM_TARGET_SELECTABLE) {
-                goto ret1;
+                break;
             }
             return false;
         case ITEM_TEST_SELLABLE:
             if ((Item_GetFlags(category, item_id) & ITEM_UNSELLABLE) == 0) {
-                goto ret1;
+                break;
             }
             return false;
         case ITEM_TEST_EQUIPPABLE:
             if (((Item_GetEquipability(category, item_id) & BYTE_MASK) >> character_id) & 0x1) {
-                goto ret1;
+                break;
             }
             return false;
         default:
             return true;
     }
-ret1:
     return true;
 }

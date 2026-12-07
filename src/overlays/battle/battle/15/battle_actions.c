@@ -153,30 +153,26 @@ after_retarget:
             battler = target;
             /* FAKE: keep the target in the saved battler register before passing it. */
             FAKE_OPAQUE(battler);
-            if (Battle_SlotIsBlocked(battler) == 0) {
-                goto select_battler;
-            }
-            goto reject_target;
-        case BATTLE_COMMAND_ABILITY:
-            if (Battle_SlotIsBlocked(target) == 0) {
-                break;
-            }
-            if ((u8)func_800AB470((u8)battler) != 0) {
-                break;
-            }
-            if (turn->command.target >= BATTLE_PARTY_CHARACTERS_COUNT) {
-                goto select_enemy;
-            }
-            if (g_Abilities[turn->command.id].targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) {
+            if (Battle_SlotIsBlocked(battler) != 0) {
                 goto reject_target;
+                case BATTLE_COMMAND_ABILITY:
+                    if (Battle_SlotIsBlocked(target) == 0) {
+                        break;
+                    }
+                    if ((u8)func_800AB470((u8)battler) != 0) {
+                        break;
+                    }
+                    if (turn->command.target >= BATTLE_PARTY_CHARACTERS_COUNT) {
+                        goto select_enemy;
+                    }
+                    if (g_Abilities[turn->command.id].targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) {
+                        goto reject_target;
+                    }
+                    if (g_Battle.living_party_count != 1) {
+                        g_Battle.target_selector = Battle_PickRandomPartySlot((u8)battler);
+                        return;
+                    }
             }
-            if (g_Battle.living_party_count == 1) {
-                goto select_battler;
-            }
-            g_Battle.target_selector = Battle_PickRandomPartySlot((u8)battler);
-            return;
-
-        select_battler:
             g_Battle.target_selector = battler;
             return;
 

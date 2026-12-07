@@ -6,6 +6,10 @@ static const StepHandlers3 s_BMagicFocusMoteStepHandlers;
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
+static s32  BMagic_FocusPickVariant(void);
+static void BMagic_FocusAuraDrawRing(void);
+static void BMagic_FocusAuraDrawDisc(void);
+
 /* func_801EEC94 */
 MATCH static void BMagic_FocusStart(void) {
     u8   i;

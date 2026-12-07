@@ -80,13 +80,13 @@ MATCH void Actor_BlockWait(void) {
                 Actor_ShatterStartDust();
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 14));
                 SELF(Actor)->header.mode = ACTOR_BLOCK_MODE_SHATTER;
-                goto block_9;
+            } else {
+                Actor_BlockSlide();
+                SELF(Actor)->header.mode += 1;
+                return;
             }
-            Actor_BlockSlide();
-            SELF(Actor)->header.mode += 1;
-            return;
+        } else {
         }
-        goto block_9;
     }
 block_9:
     if (g_GameStateIndex != GAME_REQUEST_BATTLE) {

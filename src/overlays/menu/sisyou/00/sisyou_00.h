@@ -166,4 +166,10 @@ void Master_UpdateLesson(void);
 void Menu_ApplyMasterMode(void);
 void Menu_DrawSelectionBox(s32 x, s32 y, s32 width, s32 height, u8 color, u8 mask);
 
+/* step values of g_MasterGreetingStepHandlers: one per handler. */
+typedef enum MasterGreetingStep {
+    MASTER_GREETING_STEP_START = 0,
+    MASTER_GREETING_STEP_END   = 1,
+} MasterGreetingStep;
+
 #endif

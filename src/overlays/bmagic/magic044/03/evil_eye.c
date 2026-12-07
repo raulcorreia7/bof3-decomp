@@ -52,6 +52,9 @@ MATCH static void BMagic_EvilEyeStart(void) {
 /* func_801EEE00 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_EvilEyeBeamDrawThin(void);
+static void BMagic_EvilEyeBeamDrawWide(void);
+
 /* func_801EEE44 */
 MATCH static void BMagic_EvilEyeBeamUpdate(void) {
     SYS_DISPATCH_BYTE(s_BMagicEvilEyeBeamStepHandlers, SELF(PartyMember)->header.step);

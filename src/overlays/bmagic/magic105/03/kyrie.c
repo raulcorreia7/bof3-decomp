@@ -8,7 +8,7 @@ static void BMagic_DispatchEffectModeAt11(void);
 static void BMagic_KyrieMoteDraw(void);
 static void BMagic_KyrieDrawOrb(void);
 
-void BMagic_KyrieStart(void);
+static void BMagic_KyrieStart(void);
 
 /* func_801EEC14 */
 MATCH static void BMagic_KyrieTask(void) {

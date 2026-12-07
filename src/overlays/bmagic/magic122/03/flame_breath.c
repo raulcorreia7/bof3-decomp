@@ -3,8 +3,8 @@
 
 static Callback s_BMagicFlameBreathBeamStepHandlers[];
 
-void BMagic_FlameBreathBeamDrawTextured(void);
-void BMagic_FlameBreathStart(void);
+static void BMagic_FlameBreathBeamDrawTextured(void);
+static void BMagic_FlameBreathStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_FlameBreathTask(void) {
@@ -71,6 +71,8 @@ MATCH static void BMagic_FlameBreathStart(void) {
 
 /* func_801EEE5C */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
+
+static void BMagic_FlameBreathBeamDrawGlow(void);
 
 /* func_801EEEA0 */
 MATCH static void BMagic_FlameBreathBeamUpdate(void) {

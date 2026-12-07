@@ -280,6 +280,8 @@ MATCH static void BMagic_ForetellDrawTiles(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_ForetellOrbDraw(void);
+
 /* func_801EF780 */
 MATCH static void BMagic_DispatchEffectStepAt1(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, step, g_Self);

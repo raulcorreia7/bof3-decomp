@@ -1,7 +1,7 @@
 /* magic143: one source file; the bytes show no boundary inside this image. */
 #include "magic143_03.h"
 
-void BMagic_ThunderClapStart(void);
+static void BMagic_ThunderClapStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_ThunderClapTask(void) {

@@ -75,6 +75,8 @@ MATCH static void BMagic_CoronaEnd(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_CoronaRayDraw(void);
+
 static void Effect_SetFacingMatrix(void);
 static void BMagic_CoronaFlashDraw(void);
 

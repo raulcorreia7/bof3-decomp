@@ -86,6 +86,8 @@ MATCH static void BMagic_BerserkFade(void) {
 /* func_801EF190 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_BerserkGlowDraw(void);
+
 static void BMagic_BerserkRingDraw(void);
 
 /* func_801EF1D4 */

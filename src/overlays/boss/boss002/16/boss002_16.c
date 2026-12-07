@@ -25,12 +25,12 @@ MATCH static void Boss_InitEnemyScript(void) {
 /* func_800C18A0 */
 #include "overlays/boss/shared/Boss_RunStep.h"
 
-MATCH void func_800C18E4(void) {
+MATCH static void func_800C18E4(void) {
     Script_Select(6);
     SELF(Actor)->header.step++;
 }
 
-MATCH void func_800C191C(void) {
+MATCH static void func_800C191C(void) {
     u8* record;
     u8* flags;
     s32 index;
@@ -38,7 +38,7 @@ MATCH void func_800C191C(void) {
     Script_AnimStepOnce();
     index  = (u8)Battle_FindActorByEntry(0);
     record = &g_Actors[index].interaction_flags;
-    if (!Actor_RunWord(record, 0, -0xE, 0x40, -0x400, 0xFF, 0)) {
+    if (!Actor_Run(record, 0, -0xE, 0x40, -0x400, 0xFF, 0)) {
         Battle_ClearSlotPending(SELF(Actor)->vars[2]);
         flags = &g_Battle.outcome.result;
         *flags |= BATTLE_RESULT_VICTORY;
@@ -49,7 +49,7 @@ MATCH void func_800C191C(void) {
 /* func_800C19C8 */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
-MATCH void func_800C1A00(void) {
+MATCH static void func_800C1A00(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
@@ -60,7 +60,7 @@ MATCH void func_800C1A00(void) {
     }
 }
 
-MATCH void func_800C1A4C(void) {
+MATCH static void func_800C1A4C(void) {
     EnemyBattler* work;
     u8*           flags;
     u32           limit;
@@ -77,7 +77,7 @@ MATCH void func_800C1A4C(void) {
 }
 
 /* func_800C1AA0 */
-MATCH void Boss_DoNothing_800C1AA0(void) {
+MATCH static void Boss_DoNothing_800C1AA0(void) {
 }
 
 /* func_800C1AA8 */
@@ -103,11 +103,11 @@ MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C1C48 */
-MATCH void Boss_DoNothing_800C1C48(void) {
+MATCH static void Boss_DoNothing_800C1C48(void) {
 }
 
 /* func_800C1C50 */
-MATCH void Boss_DoNothing_800C1C50(void) {
+MATCH static void Boss_DoNothing_800C1C50(void) {
 }
 
 /* func_800C1C58 */
@@ -122,15 +122,15 @@ MATCH static void Boss_InitEnemyActionEnemy3(void) {
 #include "overlays/boss/shared/Boss_EnemyScriptModeEnemy3.h"
 
 /* func_800C1D38 */
-MATCH void Boss_DoNothing_800C1D38(void) {
+MATCH static void Boss_DoNothing_800C1D38(void) {
 }
 
 /* func_800C1D40 */
-MATCH void Boss_DoNothing_800C1D40(void) {
+MATCH static void Boss_DoNothing_800C1D40(void) {
 }
 
 /* func_800C1D48 */
-MATCH void Boss_DoNothing_800C1D48(void) {
+MATCH static void Boss_DoNothing_800C1D48(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

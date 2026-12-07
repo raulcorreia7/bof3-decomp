@@ -3,7 +3,7 @@
 
 static Callback s_BMagicSleepChildModeHandlers[];
 
-void BMagic_SleepStart(void);
+static void BMagic_SleepStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_SleepTask(void) {

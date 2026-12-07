@@ -17,6 +17,7 @@
 #
 # MATCH_SRC=FILE compiles FILE with the unit's command instead of the unit's source, into a
 # private object, so several copies can be measured at once without touching the tree.
+# MATCH_LOG=FILE also copies the compiler's output there (its warnings).
 # MATCH_CAND_OUT=FILE also writes the candidate's bytes there (try_body.py counts differences).
 # Only .text is compared, with the unit's own .rodata (jump table, string) and .data (a variable
 # the unit defines) placed at their retail addresses; own .bss and gp-relative code are not
@@ -154,6 +155,7 @@ if [ -n "${MATCH_SRC:-}" ] || [ -n "$only" ]; then
 	cmd=$(ninja -C "$B" -t commands "$cand" | tail -n 1 | sed 's/ -MMD -MP -MF [^ ]*//')
 	cmd="${cmd% -c *} -I$(realpath "$srcdir") -c $only -o $co"
 	(cd "$B" && BOF3_CC_CACHE=0 sh -c "$cmd") >"$log" 2>&1 || :
+	[ -z "${MATCH_LOG:-}" ] || cp "$log" "$MATCH_LOG"
 elif ! ninja -C "$B" "$cand" >"$log" 2>&1; then
 	sed -n '1,40p' "$log" >&2
 	die "ninja could not build $cand. Fix the compile error above; a new file or header needs: meson setup --reconfigure $B"

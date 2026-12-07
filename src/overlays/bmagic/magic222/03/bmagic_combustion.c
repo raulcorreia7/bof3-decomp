@@ -3,6 +3,8 @@
 
 #include "overlays/bmagic/shared/BMagic_CombustionSparkPlace.inc.c"
 
+static void BMagic_CombustionDrawWave(void);
+
 /* func_801EFF7C */
 MATCH void BMagic_CombustionSparkFly(void) {
     PartyMember* task;

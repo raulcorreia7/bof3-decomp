@@ -139,4 +139,35 @@ void Game_LeaderSwitchSpinDarken(void);
 /* func_801B26E0 */
 void Game_LeaderSwitchSpinRestore(void);
 
+/* step values of g_GameBattleGatherStepHandlers: one per handler. */
+typedef enum GameBattleGatherStep {
+    GAME_BATTLE_GATHER_STEP_START = 0,
+    GAME_BATTLE_GATHER_STEP_WAIT  = 1,
+} GameBattleGatherStep;
+
+/* step values of g_GameFadeBlackStepHandlers: one per handler. */
+typedef enum GameFadeBlackStep {
+    GAME_FADE_BLACK_STEP_START  = 0,
+    GAME_FADE_BLACK_STEP_UPDATE = 1,
+} GameFadeBlackStep;
+
+/* step values of g_GameFadeWhiteStepHandlers: one per handler. */
+typedef enum GameFadeWhiteStep {
+    GAME_FADE_WHITE_STEP_START  = 0,
+    GAME_FADE_WHITE_STEP_UPDATE = 1,
+} GameFadeWhiteStep;
+
+/* step values of g_GameMenuRunStepHandlers: one per handler. */
+typedef enum GameMenuRunStep {
+    GAME_MENU_RUN_STEP_REQUEST    = 0,
+    GAME_MENU_RUN_STEP_WAIT_CLOSE = 1,
+} GameMenuRunStep;
+
+/* step values of g_GameSceneCameraStepHandlers: one per handler. */
+typedef enum GameSceneCameraStep {
+    GAME_SCENE_CAMERA_STEP_RUN   = 0,
+    GAME_SCENE_CAMERA_STEP_ORBIT = 1,
+    GAME_SCENE_CAMERA_STEP_END   = 2,
+} GameSceneCameraStep;
+
 #endif

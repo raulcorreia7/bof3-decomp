@@ -1,7 +1,5 @@
 #include "game_01.h"
 
-static void Title_Begin(void);
-
 /* The eight frontend state handlers are indexed by the state byte in
  * Title_Update. The table ends where the glyph geometry records begin. */
 static Callback s_TitleStepHandlers[8] = {
@@ -28,7 +26,7 @@ MATCH static void Title_Update(void) { /* func_801D0C04 */
 /* Selects layout bank 2, requests DEMO.EMI, waits for the loader, seeds cue
  * 0x8D, then arms the local fade/window state. */
 /* func_801D0C90 */
-MATCH static void Title_Begin(void) { /* func_801D0C90 */
+MATCH void Title_Begin(void) { /* func_801D0C90 */
     u16 state;
 
     SND_SetBankLayout(2u);

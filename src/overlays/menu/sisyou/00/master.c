@@ -83,7 +83,7 @@ MATCH static void Master_GreetingEnd(void) {
     }
     SYS_SetFlag(D_8014554F, g_SceneEventState.selection);
     g_MenuMasterStep    = MASTER_STEP_ENROLL;
-    g_MenuMasterSubStep = 0;
+    g_MenuMasterSubStep = MASTER_GREETING_STEP_START;
 }
 
 /* Sub-handler table of sisyou step 2 (g_MasterMenuStepHandlers[2] is Master_UpdateOffer); the sub-step byte g_MenuMasterSubStep selects the entry. */

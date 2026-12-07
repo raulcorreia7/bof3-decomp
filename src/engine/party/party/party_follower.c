@@ -82,7 +82,7 @@ MATCH void Party_FollowerWalk(void) {
     }
     if (g_Game.walk_flags & AREA_WALK_TRANSITION) {
         temp5->header.mode       = 5;
-        SELF(Actor)->header.step = 0;
+        SELF(Actor)->header.step = PARTY_FOLLOWER_STEP_WALK;
         temp9                    = SELF(Actor);
         temp9->param.value       = 0;
         return;

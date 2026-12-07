@@ -55,4 +55,7 @@ void Title_DrawChoicePrompt(void);
 void Title_UpdateBannerFade(void);
 void Title_UpdateWindowFade(void);
 
+/* func_801D0C90 */
+void Title_Begin(void);
+
 #endif

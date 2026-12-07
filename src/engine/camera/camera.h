@@ -49,4 +49,11 @@ void Camera_SetEncounter(s32 mode);
 s32 Camera_TurnX(s16 target_degrees, s8 step_degrees);
 s32 Camera_TurnZ(s16 target_degrees, s8 step_degrees);
 
+/* mode values of g_CameraAnglePanModeHandlers: one per handler. */
+typedef enum CameraAnglePanMode {
+    CAMERA_ANGLE_PAN_MODE_START = 0,
+    CAMERA_ANGLE_PAN_MODE_STEP  = 1,
+    CAMERA_ANGLE_PAN_MODE_END   = 2,
+} CameraAnglePanMode;
+
 #endif

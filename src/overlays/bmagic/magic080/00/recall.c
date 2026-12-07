@@ -4,8 +4,8 @@
 static void BMagic_RecallDrawGlyphs(void);
 static void func_801EED94(void);
 
-void BMagic_RecallRun(void);
-void BMagic_RecallStart(void);
+static void BMagic_RecallRun(void);
+static void BMagic_RecallStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_RecallTask(void) {

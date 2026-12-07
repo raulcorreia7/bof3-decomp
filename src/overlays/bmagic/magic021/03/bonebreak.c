@@ -140,6 +140,9 @@ MATCH static void Effect_End(void) {
 /* func_801EF534 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectModeAt1.inc.c"
 
+static void BMagic_BonebreakMoteDrawFan(void);
+static void BMagic_BonebreakMoteDrawRing(void);
+
 /* func_801EF578 */
 MATCH static void BMagic_BonebreakMoteUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicBonebreakMoteHandlers, SELF(PartyMember)->header.step);

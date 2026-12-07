@@ -66,6 +66,8 @@ MATCH static void BMagic_TsunamiRings(void) {
 /* func_801EEEBC */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
+static void BMagic_TsunamiWaveDraw(void);
+
 /* func_801EEF00 */
 MATCH static void BMagic_TsunamiWaveUpdate(void) {
     SYS_DISPATCH_BYTE(s_BMagicTsunamiWaveStepHandlers, SELF(PartyMember)->header.step);

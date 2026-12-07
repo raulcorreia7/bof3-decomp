@@ -114,6 +114,9 @@ MATCH static void BMagic_VenomSpriteShadeUp(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_CountDownTimerStep.inc.c"
 
+static void BMagic_VenomRingDrawFan(void);
+static void BMagic_VenomRingDrawBand(void);
+
 MATCH void func_801EF1E0(void) {
     SELF(PartyMember)->unk_5D -= 8;
     SELF(PartyMember)->unk_5E -= 8;

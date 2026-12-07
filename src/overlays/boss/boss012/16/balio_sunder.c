@@ -3,6 +3,8 @@
 
 OverlayHeader g_EmiOverlayHeader = {0x123};
 
+static void Boss_BalioSunderDeathDrawFade(s32 shade);
+
 static void Boss_BalioSunderDeathStart(s32 mode);
 static void Boss_EnemyScriptMode(s32 mode);
 static void Boss_BalioSunderDeathDrawStrip(s32 mode);
@@ -146,7 +148,7 @@ MATCH static void Boss_BalioSunderDeathDrawStrip(s32 mode) {
 }
 
 /* Boss_BalioSunderDeathDrawFade */
-MATCH void Boss_BalioSunderDeathDrawFade(s32 shade) {
+MATCH static void Boss_BalioSunderDeathDrawFade(s32 shade) {
     POLY_FT4* poly;
     s32       bottom;
     Actor*    task;

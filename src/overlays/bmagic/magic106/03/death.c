@@ -1,7 +1,9 @@
 /* magic106: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic106_03.h"
 
-void BMagic_DeathStart(void);
+static void BMagic_DeathUpdateMode(void);
+
+static void BMagic_DeathStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_DeathTask(void) {

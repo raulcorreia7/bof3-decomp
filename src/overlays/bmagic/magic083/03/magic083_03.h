@@ -37,4 +37,7 @@ extern RGBU8 g_BMagicShieldDiscTints[];
 /* D_801F0EE0 */
 extern RGBU8 g_BMagicShieldRingTints[];
 
+/* func_801EFE54 */
+void BMagic_ShieldGemDispatch(void);
+
 #endif

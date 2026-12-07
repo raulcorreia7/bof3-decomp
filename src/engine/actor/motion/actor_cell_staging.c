@@ -159,7 +159,7 @@ MATCH void func_801B146C(void) {
             }
             func_801C329C();
             if (!GAME_SCRIPT_ACTIVE() && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) && (g_Game.input & (g_InputMasks[FIELD_INPUT_INTERACT] | INPUT_DIRECTIONAL))) {
-                func_801B0568();
+                Party_LeaderWalk();
                 return;
             }
             Actor_RequestRoute(SELF(Actor)->direction);

@@ -629,7 +629,7 @@ void Menu_PartySwapReplaceWait(void);
 void Menu_PartySwapReplaceChoose(void);
 /* func_801DEE20 */
 void Menu_PartySwapReplaceEnd(void);
-void func_801DF00C(s32 panel_x, s32 panel_y);
+void func_801DF00C(s32 x, s32 y);
 /* func_801DF978 */
 void Menu_UpdateSkillInk(void);
 /* func_801DF9B4 */
@@ -706,7 +706,7 @@ void UI_PanelSlideInTaskTop_801E2988(void);
 /* func_801E29C8 */
 void Menu_CommandsPanel(void);
 /* func_801E2A30 */
-void UI_PanelSlideOutTask_801E2A30(void);
+void Shop_CommandsPanelSlideOut(void);
 /* func_801E2A70 */
 void Menu_AdvancePanelY(void);
 /* func_801E2AB0 */
@@ -714,15 +714,15 @@ void Menu_ZennyPanel(void);
 /* func_801E2B14 */
 void Shop_ZennyPanelSlideOut(void);
 /* func_801E2B54 */
-void Menu_AdvancePanelY_801E2B54(void);
+void Shop_ZennyPanelAdvanceY(void);
 /* func_801E2BC4 */
 void Menu_CursorFramePanel(void);
 /* func_801E2C18 */
 void Menu_EquipStatPanel(void);
 /* func_801E2C9C */
-void Menu_RetreatPanelX_801E2C9C(void);
+void Shop_EquipStatPanelRetreatX(void);
 /* func_801E2CDC */
-void UI_PanelSlideRight_801E2CDC(void);
+void Shop_EquipStatPanelSlideRight(void);
 /* func_801E2D1C */
 void Shop_EquipStatPanelSlideUp(void);
 /* func_801E2D5C */
@@ -732,51 +732,51 @@ void Menu_EquipmentPanel(void);
 /* func_801E2E30 */
 void Menu_RetreatPanelX(void);
 /* func_801E2E70 */
-void UI_PanelSlideRight_801E2E70(void);
+void Shop_EquipmentPanelSlideRight(void);
 /* func_801E2EB0 */
 void Menu_ItemsPanel(void);
 /* func_801E31C4 */
-void UI_PanelSlideOutOption_801E31C4(void);
+void Shop_ItemsPanelSlideOut(void);
 /* func_801E3204 */
-void UI_PanelSlideLeft_801E3204(void);
+void Shop_ItemsPanelSlideLeft(void);
 /* func_801E3244 */
-void UI_PanelSlideLeft_801E3244(void);
+void Shop_ItemsPanelSlideLeft2(void);
 /* func_801E36F8 */
 void Shop_PanelMode8(void);
 /* func_801E3720 */
 void Menu_InventoryPanel(void);
 /* func_801E3774 */
-void UI_PanelSlideOutOption_801E3774(void);
+void Shop_InventoryPanelSlideOut(void);
 /* func_801E37B4 */
-void UI_PanelSlideLeft_801E37B4(void);
+void Shop_InventoryPanelSlideLeft(void);
 /* func_801E3B7C */
 void Shop_PanelMode10(void);
 /* func_801E3BA4 */
 void Shop_AbilityStockPanel(void);
 /* func_801E3BF8 */
-void UI_PanelSlideOutOption_801E3BF8(void);
+void Shop_AbilityStockPanelSlideOut(void);
 /* func_801E3C38 */
-void UI_PanelSlideLeft_801E3C38(void);
+void Shop_AbilityStockPanelSlideLeft(void);
 /* func_801E3C78 */
-void UI_PanelSlideRight_801E3C78(void);
+void Shop_AbilityStockPanelSlideRight(void);
 /* func_801E3CB8 */
 void UI_PanelSlideLeft(void);
 /* func_801E3CF8 */
 void Shop_SkillListPanel(void);
 /* func_801E3D4C */
-void UI_PanelSlideOutOption_801E3D4C(void);
+void Shop_SkillListPanelSlideOut(void);
 /* func_801E3D8C */
-void UI_PanelSlideLeft_801E3D8C(void);
+void Shop_SkillListPanelSlideLeft(void);
 /* func_801E3DCC */
-void UI_PanelSlideLeft_801E3DCC(void);
+void Shop_SkillListPanelSlideEdge(void);
 /* func_801E3E0C */
-void UI_PanelSlideRight_801E3E0C(void);
+void Shop_SkillListPanelSlideRight(void);
 /* func_801E3E4C */
 void Menu_CharacterPanel(void);
 /* func_801E3EB4 */
-void Menu_RetreatPanelX_801E3EB4(void);
+void Shop_CharacterPanelRetreatX(void);
 /* func_801E3EF4 */
-void UI_PanelSlideRight_801E3EF4(void);
+void Shop_CharacterPanelSlideRight(void);
 /* func_801E3F34 */
 void Shop_PanelMode14(void);
 /* func_801E4224 */
@@ -784,27 +784,27 @@ void Shop_PanelMode15(void);
 /* func_801E4278 */
 void Shop_Panel15Step1(void);
 /* func_801E42B8 */
-void UI_PanelSlideRight_801E42B8(void);
+void Shop_Panel15SlideRight(void);
 /* func_801E42F8 */
-void UI_PanelSlideLeft_801E42F8(void);
+void Shop_Panel15SlideLeft(void);
 /* func_801E4338 */
 void Shop_CuePanel(void);
 /* func_801E438C */
-void UI_PanelSlideOutOption_801E438C(void);
+void Shop_CuePanelSlideOut(void);
 /* func_801E43CC */
-void UI_PanelSlideLeft_801E43CC(void);
+void Shop_CuePanelSlideLeft(void);
 /* func_801E440C */
 void Shop_PanelMode17(void);
 /* func_801E4460 */
-void UI_PanelSlideDown_801E4460(void);
+void Shop_Panel17SlideDown(void);
 /* func_801E44A0 */
 void Shop_Panel17Step2(void);
 /* func_801E44E0 */
 void Shop_SkillInkCountPanel(void);
 /* func_801E4540 */
-void UI_PanelSlideOutOption_801E4540(void);
+void Shop_SkillInkCountPanelSlideOut(void);
 /* func_801E4580 */
-void UI_PanelSlideLeft_801E4580(void);
+void Shop_SkillInkCountPanelSlideLeft(void);
 /* Returns the save probe's signed byte result; its caller tests it against -1. */
 s8   SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset);
 u32  func_801EF200(void);

@@ -54,7 +54,7 @@ void Actor_RunRouteWait(void* record);
 /* func_801A275C */
 void Actor_StartRouteWait(void* unused);
 /* func_801A2788 */
-void Actor_RunMode(s32 step_index);
+void Actor_RunMode(s32 mode_index);
 /* func_801A2A04 */
 u8   Actor_FindFreeFacing(Actor* entity);
 /* func_801A2C94 */

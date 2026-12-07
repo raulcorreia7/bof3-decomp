@@ -1,6 +1,8 @@
 /* magic081: one source file; the bytes show no boundary inside this image. */
 #include "magic081_03.h"
 
+static void BMagic_RottenBreathMoteUpdate(void);
+
 static const StepHandlers4 s_BMagicRottenBreathStepHandlers;
 static const StepHandlers3 D_801EEC14;
 static const StepHandlers4 s_BMagicRottenBreathMoteStepHandlers;

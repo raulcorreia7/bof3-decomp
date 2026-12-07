@@ -21,7 +21,7 @@ void Scene_DispatchObject(Actor* record);
 s32  Scene_SetupParty(u32 scene);
 /* Scene_RunScenario */
 /* func_801C1DF0 */
-void Scene_RunScenario(s32 step_index);
+void Scene_RunScenario(s32 handler_index);
 
 #endif
 
@@ -38,5 +38,11 @@ void Scene_RunMineEntry(void);
 void Scene_RunInn(void);
 /* func_801A83DC */
 void Scene_RunGeneFound(void);
+
+/* step values of g_SceneStepHandlers: one per handler. */
+typedef enum SceneStep {
+    SCENE_STEP_RESET_EVENT_STATE = 0,
+    SCENE_STEP_UPDATE_EVENT      = 1,
+} SceneStep;
 
 #endif

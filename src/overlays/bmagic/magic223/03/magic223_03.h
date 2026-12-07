@@ -33,4 +33,7 @@ void BMagic_TempestGustSweep(void);
 
 void BMagic_TempestGustStep(void);
 
+/* func_801EF3C0 */
+void BMagic_TempestGustUpdate(void);
+
 #endif

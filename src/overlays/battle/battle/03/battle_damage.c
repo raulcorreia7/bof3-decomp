@@ -211,7 +211,7 @@ MATCH static u32 Battle_RollHitOnParty(s16 damage, u32 battler_index, u32 target
     s32 threshold;
     u32 index;
     /* FAKE: enemy-index temp in v0; clean C leaves the v0/v1 tie-break
-     * swapped (retail scales in v1, keeps the index in v0). */
+    * swapped (retail scales in v1, keeps the index in v0). */
     FAKE_REG(u32, enemy_index, "v0");
 
     index = target_index;
@@ -243,11 +243,10 @@ enemy:
 
 after_enemy:
     threshold = g_BattleCalcStats[0].evasion;
-    if (threshold >= RANDOM_PERCENT()) {
+    if (threshold < RANDOM_PERCENT()) {
         /* threshold passed: clear the status instead */
-        goto clear;
+        return (s32)damage;
     }
-    return (s32)damage;
 
 clear:
     g_Game.members[index & BYTE_MASK].u.turn.target_flags &= ~BATTLE_HIT_HP_LANDED;
