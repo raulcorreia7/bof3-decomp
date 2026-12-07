@@ -110,7 +110,7 @@ MATCH static void Area_FactoryGateUpdate(void) {
 static void Area_FactoryDrawGate(s32 sample_height);
 static void Area_FactoryWallShine(void);
 static void Area_FactoryWallWaitSet(void);
-static void Area_FactoryDrawWall(s32, s32);
+static void Area_FactoryDrawWall(s32 tile, s32 height);
 static void Area_FactoryDrawWallLine(void);
 
 /* Places the gate at its entry cell and height, marks its two cells closed (0x52) or, once its scene flag is set, open (0xA1), and starts the away step when the party stands in it. */

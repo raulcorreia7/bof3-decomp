@@ -21,6 +21,7 @@ names|none|par||python3 tools/check_names.py --diff $ref
 linkage|none|par||python3 tools/check_linkage.py
 c32|compiler|par|check-c32|python3 tools/check_c32.py
 hazards|compiler|par|check-hazards|python3 tools/check_hazards.py
+prototypes|none|par||python3 tools/check_prototypes.py
 portability|none|par||python3 tools/check_portability.py
 crumbs|none|par||python3 tools/check_crumbs.py $ref
 addrs|none|par||python3 tools/check_addrs.py $ref HEAD

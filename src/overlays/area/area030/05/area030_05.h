@@ -75,7 +75,7 @@ extern FishingTrade                   g_FishingTrades[];
 extern u8                             g_FishingShopStock[][FISHING_SHOP_STOCK_COUNT];
 
 /* func_800F7094 */
-void Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 type, s32 value, u8 selected);
+void Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 item_id, s32 category, u8 selected);
 /* func_801D799C */
 void Fishing_DrawWindowFill(s16 x, s16 y, u8 height, u8 style);
 /* func_801D9534 */

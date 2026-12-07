@@ -1,7 +1,7 @@
 /* area105: one source file; the bytes show no boundary inside this image. */
 #include "area105_13.h"
 
-static void func_801F2D9C(s32);
+static void func_801F2D9C(s32 phase);
 
 /* func_801F2C04 */
 #include "overlays/area/shared/Area_RunStep.inc.c"

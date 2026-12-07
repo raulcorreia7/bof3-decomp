@@ -480,7 +480,7 @@ void func_801F2C3C(void);
 /* The area functions the resident tables and the area images call. */
 void func_801F32C0(void);
 void func_801F341C(void);
-void func_801F34A0();
+void func_801F34A0(void);
 void func_801F36D4(void);
 void func_801F38C0(void);
 void func_801F3A8C(void);
