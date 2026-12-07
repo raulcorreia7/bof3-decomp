@@ -41,8 +41,7 @@ from bof3.toolchain.splat import splat_output_current, split_target
 WORKERS = 8
 
 #: The files under ``config/`` that decide the graph: a target's layout and manifest, and the two
-#: tables its link script resolves names against. The rest of ``config/`` is bookkeeping (attempts,
-#: address names), the disc manifest or the SDK unit list, and none of it decides a row.
+#: tables its link script resolves names against. The rest of ``config/`` is bookkeeping (address names), the disc manifest or the SDK unit list, and none of it decides a row.
 GRAPH_CONFIG = frozenset({"splat.yaml", "target.toml", "link.toml", "symbols.toml"})
 
 

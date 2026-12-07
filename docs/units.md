@@ -231,8 +231,7 @@ A group of globals is declared as one record only when the code shows one object
 register, a stride, a block copy or a passed address) and the retail addressing survives: GCC 2.7.2
 shares one `lui` across the members of a record, where separate symbols get one each, so a regroup
 can change matched bytes. Where it does, the group stays loose: the EMI ring and stream loader names,
-the XA block, the `g_UITitle*` words and the message-state words
-(`config/attempts.jsonl`, `exe/slus_004_22@0x80151D8C`).
+the XA block, the `g_UITitle*` words and the message-state words.
 
 ## Splitting a unit
 

@@ -19,7 +19,6 @@ from bof3.status import claims
 from bof3.symbols import parse
 from bof3.symbols.context import (
     DEFAULT_SCOPE,
-    HISTORY,
     RESIDENT,
     Context,
     grep_files,
@@ -233,8 +232,6 @@ def check_rename(
         if not name.startswith(("src/", "include/", "config/")) or not path.is_file():
             continue
         if path in keep:
-            continue
-        if name.startswith(HISTORY):
             continue
         data = edits[path].encode("utf-8") if path in edits else path.read_bytes()
         if address:
