@@ -73,3 +73,68 @@ static void Area_DrawLightPillar(s32* pos);
 #include "overlays/area/shared/Area_DrawActorLightPillar.inc.c"
 
 #include "overlays/area/shared/Area_DrawLightPillar.inc.c"
+
+u8 g_AreaExits[60] = {21,  27, 116, 0, 0, 75, 128, 6,  1,   2, 7, 0,  76,  6, 116, 0, 0, 22, 128, 27, 1,   2, 3, 0,  72, 3,  116, 0, 0, 67,
+                      128, 47, 1,   2, 3, 0,  66,  47, 116, 0, 0, 71, 128, 3, 1,   2, 7, 0,  15,  47, 115, 0, 0, 39, 0,  27, 0,   4, 4, 0};
+
+u8 g_AreaUnk2C[8] = {66, 10, 135, 2, 1, 128, 0, 0};
+
+u8 g_AreaSetupStream[76] = {16, 2,  101, 0,  3, 3, 1, 74, 0, 10, 6,  0, 0,  72, 0, 21, 16, 0,  247, 0, 3, 3, 0, 66, 0,   6, 6,   0,  0,  72,  0,   19, 21, 0, 156, 0, 3,   3,
+                            0,  69, 0,   11, 3, 2, 1, 64, 0, 20, 16, 1, 35, 0,  3, 3,  0,  66, 1,   4, 6, 0, 0, 72, 192, 0, 240, 12, 64, 224, 184, 0,  71, 0, 52,  0, 254, 255};
+
+u8* g_AreaScripts[1] = {g_AreaScripts};
+
+u8 g_AreaScript14_0[4] = {195, 0, 1, 2};
+
+u8 g_AreaScript14_1[4] = {195, 3, 4, 5};
+
+u8 g_AreaScript14_2[56] = {130, 40, 13,  71, 128, 52, 0, 131, 95, 95, 95, 192, 0, 0,   0, 1,   193, 2,   2, 2, 2, 252, 15,  196, 2,   0, 32, 0,
+                           0,   2,  250, 4,  195, 2,  0, 0,   0,  32, 2,  250, 4, 178, 0, 178, 1,   244, 6, 0, 8, 235, 222, 0,   239, 0, 0,  0};
+
+u8 g_AreaScript14_3[48] = {130, 40, 13, 70, 128, 51, 0, 131, 95, 95,  95, 87, 192, 0, 0,  0, 1,   193, 2,   2, 2, 2, 252, 15,
+                           196, 2,  0,  32, 0,   0,  2, 250, 4,  195, 2,  0,  0,   0, 32, 2, 250, 4,   244, 6, 0, 8, 235, 239};
+
+u8 g_AreaScript14_4[48] = {130, 40, 13, 70, 128, 53, 0, 131, 95, 95,  95, 95, 192, 0, 0,  0, 1,   193, 2,   2, 2, 2, 252, 15,
+                           196, 2,  0,  32, 0,   0,  2, 250, 4,  195, 2,  0,  0,   0, 32, 2, 250, 4,   244, 6, 0, 8, 235, 239};
+
+u8 g_AreaScript14_5[56] = {13, 71, 128, 52, 0,   244, 6,   0, 0, 40, 192, 0, 0, 0,   1, 193, 32,  32,  32,  178, 0,   244, 2,   0, 8,   196, 2, 0,
+                           0,  0,  32,  2,  250, 4,   195, 2, 0, 32, 0,   0, 2, 250, 4, 193, 254, 254, 254, 2,   252, 15,  222, 1, 239, 0,   0, 0};
+
+u8 g_AreaScript14_6[52] = {13, 70, 128, 51, 0, 244, 6, 0,   0, 40, 192, 0, 0, 0, 1,   193, 32,  32,  32,  84,  244, 2,   0,  8,   196, 2,
+                           0,  0,  0,   32, 2, 250, 4, 195, 2, 0,  32,  0, 0, 2, 250, 4,   193, 254, 254, 254, 2,   252, 15, 222, 1,   239};
+
+u8 g_AreaScript14_7[52] = {13, 70, 128, 53, 0, 244, 6, 0,   0, 40, 192, 0, 0, 0, 1,   193, 32,  32,  32,  88,  244, 2,   0,  8,   196, 2,
+                           0,  0,  0,   32, 2, 250, 4, 195, 2, 0,  32,  0, 0, 2, 250, 4,   193, 254, 254, 254, 2,   252, 15, 222, 1,   239};
+
+u8* g_AreaScripts14[8] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2, g_AreaScript14_3, g_AreaScript14_4, g_AreaScript14_5, g_AreaScript14_6, g_AreaScript14_7};
+
+Callback g_AreaAreaScripts[2] = {Area_EnterWyndiaTeleporter, Area_ActorRunAreaStep};
+
+u8 g_AreaSetupChain0[12] = {208, 0, 255, 255, 208, 8, 128, 26, 255, 0, 0, 0};
+
+u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
+
+Callback g_AreaSteps[5] = {func_801F2C04, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5, Area_AnswerDeclineLater, Area_AnswerDeclineLater_801F2D10};
+
+AreaLoad g_AreaLoad = {g_AreaSetupStream,
+                       g_AreaSetupLists,
+                       g_AreaAreaScripts,
+                       NULL,
+                       g_AreaScripts,
+                       g_AreaScripts14,
+                       &g_AreaScripts14[2],
+                       NULL,
+                       g_AreaExits,
+                       NULL,
+                       NULL,
+                       g_AreaUnk2C,
+                       4,
+                       0,
+                       0,
+                       0,
+                       g_AreaSteps,
+                       NULL,
+                       g_AreaAreaScripts,
+                       NULL};
+
+u8 D_801F34E8[8] = {228, 46, 31, 128, 48, 47, 31, 128};
