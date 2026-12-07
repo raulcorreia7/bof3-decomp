@@ -105,6 +105,8 @@
  *   FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE slus/data.h      the pending palette flag read as volatile
  *   FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE       slus/data.h      the scroll target read as volatile
  *   FAKE_DECL_GAME_REQUEST_FLAGS_VOLATILE       menu/gameui.h    the request flags read as volatile
+ *   FAKE_DECL_D_80148654_VOLATILE               start_08.h       D_80148654 polled as volatile
+ *   FAKE_DECL_D_80148665_VOLATILE               start_08.h       D_80148665 polled as volatile
  */
 
 /*

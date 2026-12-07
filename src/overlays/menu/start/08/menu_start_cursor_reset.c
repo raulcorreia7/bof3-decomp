@@ -1,11 +1,8 @@
-#include "shared/etc.h"
-#include "menu/save_data.h"
+#define FAKE_DECL_D_80148654_VOLATILE
+#define FAKE_DECL_D_80148665_VOLATILE
+#include "start_08.h"
 
-/* start_08.h cannot be included here: it declares D_80148654 and D_80148665 as plain bytes; this unit polls both as volatile. */
-extern volatile u8 D_80148654;
-extern u8          D_80148656;
-extern volatile u8 D_80148665;
-extern u8          D_801ED648;
+EXTERN_PARTY_CURSOR_U8;
 
 /* func_801D7240 */
 MATCH void Menu_StartCursorReset(void) {
