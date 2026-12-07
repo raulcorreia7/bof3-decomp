@@ -35,17 +35,31 @@ fi
 # still get $ref; typeloss.py does not, so it gets $base.
 base=$(git merge-base "$ref" HEAD 2>/dev/null) || base=$ref
 
+jobs=${HEAVY_JOBS:-$(nproc 2>/dev/null || echo 4)}
+[ "$jobs" -ge 1 ] 2>/dev/null || jobs=1
+export HEAVY_JOBS="$jobs"
+
 status=0
 # tools/gate.txt lists the checks. A chain check runs after the one before it; a par check runs
-# beside the rest. Each writes its exit code beside its log.
-export ref base bld
-rm -f "$logs"/*.rc
+# in a worker pool bounded to $jobs so checks never oversubscribe the machine.
+export ref base bld logs
+rm -f "$logs"/*.rc "$logs/pre-hashes.json"
 have_check=false
 ninja -C "$bld" -t targets all 2>/dev/null | grep -q '^check:' && have_check=true
 have_compiler=false
 [ -x toolchains/gcc-2.7.2-psx/gcc ] && have_compiler=true
+
+# Preprocess once per compiler and share the hashes across check-plain, symbol-rows, c32 and hazards.
+if $have_compiler && [ -f "$bld/plain-flags.txt" ] && [ "${BOF3_CC_CACHE:-}" != 0 ]; then
+	if python3 tools/pre_hash.py --plain-flags "$bld/plain-flags.txt" --jobs "$jobs" --output "$logs/pre-hashes.json" >"$logs/pre-hash.log" 2>&1; then
+		export BOF3_PRE_HASHES="$logs/pre-hashes.json"
+	fi
+fi
+
 names=""
 chain=""
+par_file=$(mktemp)
+trap 'rm -f "$par_file"' EXIT
 while IFS='|' read -r name needs run _ cmd; do
 	case $name in '' | '#'*) continue ;; esac
 	case $needs in
@@ -57,16 +71,25 @@ while IFS='|' read -r name needs run _ cmd; do
 		chain="$chain$name|$cmd
 "
 	else
-		(sh -c "$cmd" </dev/null >"$logs/$name.log" 2>&1; echo $? >"$logs/$name.rc") &
+		printf '%s|%s\n' "$name" "$cmd" >>"$par_file"
 	fi
 done <tools/gate.txt
-(
-	printf '%s' "$chain" | while IFS='|' read -r name cmd; do
+
+# Run chain checks (Ninja/Meson) first, then par checks bounded to $jobs workers.
+printf '%s' "$chain" | while IFS='|' read -r name cmd; do
+	[ -n "$name" ] || continue
+	sh -c "$cmd" </dev/null >"$logs/$name.log" 2>&1
+	echo $? >"$logs/$name.rc"
+done
+
+if [ -s "$par_file" ]; then
+	xargs -P "$jobs" -d '\n' -I{} sh -c '
+		name=${1%%|*}
+		cmd=${1#*|}
 		sh -c "$cmd" </dev/null >"$logs/$name.log" 2>&1
 		echo $? >"$logs/$name.rc"
-	done
-) &
-wait
+	' _ {} <"$par_file"
+fi
 
 for name in $names; do
 	if [ "$(cat "$logs/$name.rc" 2>/dev/null)" = 0 ]; then
