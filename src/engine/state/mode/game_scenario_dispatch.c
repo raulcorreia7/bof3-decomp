@@ -154,7 +154,7 @@ MATCH void func_801C2018(void) {
 }
 
 /* func_801C22D8 */
-MATCH void Party_FaceSceneCamera(void) {
+MATCH void Game_PartyFaceSceneCamera(void) {
     s32    dx;
     s32    dy;
     Actor* work;

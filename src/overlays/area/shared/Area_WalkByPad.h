@@ -30,7 +30,7 @@
         if (g_Game.input != 0 && !(g_Characters[g_Game.current->character_index].status & STATUS_CONFUSED)) {                                             \
             g_Game.current->u.field.step.value = 0;                                                                                                       \
         }                                                                                                                                                 \
-        if (Game_WorldMapRequest() & BYTE_MASK) {                                                                                                                \
+        if (func_801B6674() & BYTE_MASK) {                                                                                                                \
             return;                                                                                                                                       \
         }                                                                                                                                                 \
         if (Game_RequestMenuOnInput() & BYTE_MASK) {                                                                                                      \

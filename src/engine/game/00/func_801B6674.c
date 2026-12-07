@@ -1,8 +1,7 @@
 #include "game_00.h"
 #include "menu/save_data.h"
 
-/* func_801B6674 */
-MATCH bool Game_WorldMapRequest(void) {
+MATCH bool func_801B6674(void) {
     s32 cell;
     u8  flags;
     u16 pressed;

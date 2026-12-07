@@ -698,8 +698,7 @@ bool  Game_RequestInteract(void);
 void  Game_SetBattlefieldEntry(void);
 /* No prototype: the retail callers pass leftover register values the callee ignores. */
 bool  func_801B6470();
-/* func_801B6674 */
-bool  Game_WorldMapRequest(void);
+bool  func_801B6674(void);
 /* func_801B9598 */
 s32   Party_GetWalkType(void);
 /* func_801B95E0 */
@@ -726,7 +725,7 @@ void  Area_WaitLeaderSwitch(void);
 /* func_801BD35C */
 void  Area_WaitMenu(void);
 /* func_801BD38C */
-void  Party_DoNothing(void);
+void  Area_FollowerDoNothing(void);
 void  func_801BD394(void);
 void  func_801BD5A4(void);
 bool  func_801BD938(void);
@@ -749,7 +748,7 @@ void  func_801C0D54(void);
 void  func_801C1840(void);
 void  func_801C2018(void);
 /* func_801C22D8 */
-void  Party_FaceSceneCamera(void);
+void  Game_PartyFaceSceneCamera(void);
 /* func_801C27E0 */
 bool  Area_StepFadeIn(s8 tuning_delta);
 /* func_801C2894 */
