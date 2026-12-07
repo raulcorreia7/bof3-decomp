@@ -4,16 +4,16 @@
 /* func_801A271C */
 /* Mode 5: counts down the wait the route script set, then returns to the saved mode. */
 /* func_801A271C */
-MATCH void Actor_RunRouteWait(void* record) {
+MATCH void Actor_RunRouteWait(Actor* record) {
     u8 timer;
 
-    timer = FIELD(u8, record, 0x75u);
+    timer = record->timer_75;
     if (timer == 0) {
         SELF(Actor)->header.mode = SELF(Actor)->vars[0];
         return;
     }
-    FIELD(u8, record, 0x75u) = timer - 1;
-    FIELD(u8, record, 0x74u) |= 0x10;
+    record->timer_75 = timer - 1;
+    record->interaction_flags |= ACTOR_INTERACTION_SCRIPT_REQUEST;
 }
 
 /* func_801A275C */

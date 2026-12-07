@@ -15,17 +15,19 @@ MATCH static void BMagic_SleepTask(void) {
 MATCH static void BMagic_SleepStart(void) {
     PartyMember* work;
     s32          scroll_x;
-    u32          offset;
+    u32          slot;
 
     Battle_CenterCamera();
-    offset                                  = (Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 25) & BYTE_MASK) * BATTLE_EFFECT_STRIDE;
-    FIELD(PartyMember*, D_801EC3A4, offset) = SELF(PartyMember);
-    FIELD(u8, D_801EC338, offset)           = g_BattleActiveActor->facing;
-    scroll_x                                = g_AreaScrollTargetX;
-    work                                    = SELF(PartyMember);
-    FIELD(s32, D_801EC364, offset)          = scroll_x;
-    FIELD(s32, D_801EC368, offset)          = g_AreaScrollTargetY;
-    FIELD(s32, D_801EC36C, offset)          = work->pos.z.fixed + 0x04000000;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 25) & BYTE_MASK;
+    g_BattleEffects[slot].target.party = SELF(PartyMember);
+    FAKE_BARRIER();
+    g_BattleEffects[slot].facing      = g_BattleActiveActor->facing;
+    scroll_x                          = g_AreaScrollTargetX;
+    work                              = SELF(PartyMember);
+    g_BattleEffects[slot].pos.x.fixed = scroll_x;
+    FAKE_BARRIER();
+    g_BattleEffects[slot].pos.y.fixed = g_AreaScrollTargetY;
+    g_BattleEffects[slot].pos.z.fixed = work->pos.z.fixed + 0x04000000;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;

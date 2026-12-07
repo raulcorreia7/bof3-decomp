@@ -250,9 +250,9 @@ static inline void Area_RunBundleObjects(void) {
     u8* record;
 
     record = MEM_PTR(u8, MAP_BUNDLE_BASE + g_AreaMapBundle.object_list_28 * 4);
-    while (FIELD(u32, record, 0) != 0) {
+    while (LOWU(((AreaMapObjectHeader*)record)->tag) != 0) {
         func_801576FC(record);
-        record += FIELD(u16, record, 2) * 4 + 4;
+        record += ((AreaMapObjectHeader*)record)->body_size * 4 + 4;
     }
 }
 

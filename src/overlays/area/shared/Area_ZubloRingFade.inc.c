@@ -6,6 +6,6 @@
     } else {                                                                                                            \
         /* FAKE: gravity is s32 but asm accesses offset 0x20 as u16; active_flags is u8 but asm accesses 0x24 as s32 */ \
         LOHU(SELF(Actor)->gravity) -= 0x200;                                                                            \
-        FIELD(s32, g_Self, 0x24) -= 0x100000;                                                                           \
+        LOW(SELF(Actor)->active_flags) -= 0x100000;                                                                     \
         draw_ring();                                                                                                    \
     }

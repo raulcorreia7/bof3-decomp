@@ -23,21 +23,21 @@ MATCH static void Area_PickRandomMode(void) {
 
 /* func_801F2C88 */
 MATCH static void Area_HugeSlugShakeNudgeY(void) {
-    u8* actor;
-    u8* work;
-    s32 i;
+    Actor* actor;
+    Actor* work;
+    s32    i;
 
     i      = 0;
-    work   = SELF(u8);
+    work   = SELF(Actor);
     g_Self = D_80146920;
-    actor  = D_80146920;
+    actor  = (Actor*)D_80146920;
     do {
-        FIELD(s32, actor, 0x38u) += 0x400;
+        actor->pos.y.fixed += 0x400;
         i++;
     } while ((u8)i < 4);
-    work[1] = 2;
-    g_Self  = work;
-    work[9] = 4;
+    work->header.mode = 2;
+    g_Self            = (struct Self*)work;
+    work->timer       = 4;
 }
 
 /* func_801F2CE0 */
@@ -55,40 +55,40 @@ MATCH static void Area_HugeSlugShakeHoldY(void) {
 
 /* func_801F2D18 */
 MATCH static void Area_HugeSlugShakeBackY(void) {
-    u8* actor;
-    u8* work;
-    s32 i;
+    Actor* actor;
+    Actor* work;
+    s32    i;
 
     i      = 0;
-    work   = SELF(u8);
+    work   = SELF(Actor);
     g_Self = D_80146920;
-    actor  = D_80146920;
+    actor  = (Actor*)D_80146920;
     do {
-        FIELD(s32, actor, 0x38u) -= 0x400;
+        actor->pos.y.fixed -= 0x400;
         i++;
     } while ((u8)i < 4);
-    work[1] = 7;
-    g_Self  = work;
-    work[9] = 0;
+    work->header.mode = 7;
+    g_Self            = (struct Self*)work;
+    work->timer       = 0;
 }
 
 /* func_801F2D6C */
 MATCH static void Area_HugeSlugShakeNudgeX(void) {
-    u8* actor;
-    u8* work;
-    s32 i;
+    Actor* actor;
+    Actor* work;
+    s32    i;
 
     i      = 0;
-    work   = SELF(u8);
+    work   = SELF(Actor);
     g_Self = D_80146920;
-    actor  = D_80146920;
+    actor  = (Actor*)D_80146920;
     do {
-        FIELD(s32, actor, 0x34u) += 0x400;
+        actor->pos.x.fixed += 0x400;
         i++;
     } while ((u8)i < 4);
-    work[1] = 5;
-    g_Self  = work;
-    work[9] = 4;
+    work->header.mode = 5;
+    g_Self            = (struct Self*)work;
+    work->timer       = 4;
 }
 
 /* func_801F2DC4 */
@@ -106,21 +106,21 @@ MATCH static void Area_HugeSlugShakeHoldX(void) {
 
 /* func_801F2DFC */
 MATCH static void Area_HugeSlugShakeBackX(void) {
-    u8* actor;
-    u8* work;
-    s32 i;
+    Actor* actor;
+    Actor* work;
+    s32    i;
 
     i      = 0;
-    work   = SELF(u8);
+    work   = SELF(Actor);
     g_Self = D_80146920;
-    actor  = D_80146920;
+    actor  = (Actor*)D_80146920;
     do {
-        FIELD(s32, actor, 0x34u) -= 0x400;
+        actor->pos.x.fixed -= 0x400;
         i++;
     } while ((u8)i < 4);
-    work[1] = 7;
-    g_Self  = work;
-    work[9] = 0;
+    work->header.mode = 7;
+    g_Self            = (struct Self*)work;
+    work->timer       = 0;
 }
 
 /* func_801F2E50 */

@@ -21,8 +21,16 @@ void Effect_SetOrbitModelMatrix(void);
 /* func_801EF5F4 */
 void BMagic_DeathDrawSpark(void);
 
-u32                 BMagic_DeathSparkAlloc(void);
-/* The battler column of the D_801EF9F8 rows, eight words to a row. */
-extern PartyMember* D_801EFA14[];
+u32 BMagic_DeathSparkAlloc(void);
+
+typedef struct DeathSparkOwnerRow {
+    PartyMember* owner;
+    u8           pad_04[0x1C];
+} DeathSparkOwnerRow;
+
+ASSERT_SIZE(DeathSparkOwnerRow, 0x20);
+
+/* The battler column of the D_801EF9F8 rows, stride 0x20. */
+extern DeathSparkOwnerRow D_801EFA14[];
 
 #endif

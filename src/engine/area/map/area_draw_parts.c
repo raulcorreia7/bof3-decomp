@@ -183,23 +183,68 @@ MATCH void func_801576FC(u8* record) {
     } while (i < count);
 }
 
+typedef struct AreaSceneSpriteRecord {
+    s16 condition; /* 0x00 */
+    u8  pad_02[2];
+
+    union {
+        s32 raw;
+
+        struct {
+            s16 z;
+            s8  dy;
+            s8  dx;
+        } parts;
+    } origin; /* 0x04 */
+
+    u8 period;        /* 0x08 */
+    u8 frame_count;   /* 0x09 */
+    u8 thresholds[2]; /* 0x0A */
+} AreaSceneSpriteRecord;
+
+ASSERT_OFFSET(AreaSceneSpriteRecord, origin, 0x04);
+ASSERT_OFFSET(AreaSceneSpriteRecord, period, 0x08);
+ASSERT_SIZE(AreaSceneSpriteRecord, 0x0C);
+
+typedef struct AreaSceneSpriteFrame {
+    u8 pad_00[8];
+
+    union {
+        u32 raw;
+
+        struct {
+            s8 x_offset;
+            s8 width;
+            s8 y_offset;
+            s8 height;
+        } parts;
+    } box; /* 0x08 */
+
+    u32 tile; /* 0x0C */
+} AreaSceneSpriteFrame;
+
+ASSERT_OFFSET(AreaSceneSpriteFrame, box, 0x08);
+ASSERT_OFFSET(AreaSceneSpriteFrame, tile, 0x0C);
+ASSERT_SIZE(AreaSceneSpriteFrame, 0x10);
+
 /* Draws one sprite of a scene record as an FT4 primitive: projects the record origin, skips it when it falls outside the screen margin, picks an animation frame from g_FrameCount modulo the frame count and sizes the quad from the frame's byte offsets, scaled by the projected depth. */
 /* func_801579A8 */
 MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
-    POLY_FT4* prim;
-    u8*       frame;
-    s32       z;
-    s32       i;
-    s32       n;
-    s32       x;
-    s32       y;
-    long      depth;
-    long      flag;
+    POLY_FT4*             prim;
+    AreaSceneSpriteFrame* frame;
+    s32                   z;
+    s32                   i;
+    s32                   n;
+    s32                   x;
+    s32                   y;
+    long                  depth;
+    long                  flag;
 
-    if ((Area_TestCondition(FIELD(s16, record, 0x0)) << 24) == 0) {
+    if ((Area_TestCondition(((AreaSceneSpriteRecord*)record)->condition) << 24) == 0) {
         return;
     }
-    setVector(g_ScratchPadVectors, ((origin_x - 0x80) << 0x7) + FIELD(s8, record, 7) * 2, ((origin_y - 0x80) << 7) + FIELD(s8, record, 0x6) * 2, FIELD(s32, record, 0x4));
+    setVector(g_ScratchPadVectors, ((origin_x - 0x80) << 0x7) + ((AreaSceneSpriteRecord*)record)->origin.parts.dx * 2, ((origin_y - 0x80) << 7) + ((AreaSceneSpriteRecord*)record)->origin.parts.dy * 2,
+              ((AreaSceneSpriteRecord*)record)->origin.raw);
     /* FAKE: retail reads D_1F800034 as u16[]. */
     z = RotTransPers(g_ScratchPadVectors, (long*)((u16*)g_ScratchPad.screen), &depth, &flag);
     if (((u32)(((u16*)g_ScratchPad.screen)[0] + 0x3C) & HALF_MASK) >= 0x1B9) {
@@ -225,19 +270,19 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     /* FAKE: integer address arithmetic keeps the retail add order and reuses the index register. */
-    frame    = (u8*)((i << 3) + ((n << 2) + (s32)record));
+    frame    = (AreaSceneSpriteFrame*)((i << 3) + ((n << 2) + (s32)record));
     /* FAKE: retail reads D_1F800034 as u16[]. */
-    x        = ((u16*)g_ScratchPad.screen)[0] - FIELD(s8, frame, 0x8) * 1125 / z;
+    x        = ((u16*)g_ScratchPad.screen)[0] - frame->box.parts.x_offset * 1125 / z;
     prim->x0 = prim->x2 = x;
-    x += (s8)(FIELD(u32, frame, 0x8) >> 8) * 1125 / z;
+    x += (s8)(frame->box.raw >> 8) * 1125 / z;
     prim->x1 = prim->x3 = x;
     /* FAKE: retail reads D_1F800034 as u16[]. */
-    y                   = ((u16*)g_ScratchPad.screen)[1] - FIELD(s8, frame, 0xA) * 1125 / z;
+    y                   = ((u16*)g_ScratchPad.screen)[1] - frame->box.parts.y_offset * 1125 / z;
     prim->y0 = prim->y1 = y;
-    y += FIELD(s8, frame, 0xB) * 1125 / z;
+    y += frame->box.parts.height * 1125 / z;
     prim->y2 = prim->y3 = y;
-    Area_ApplyTileToQuad(FIELD(u32, frame, 0xC), prim, 1);
-    GFX_AddPrim((FIELD(u32, frame, 0xC) & 0x40000000) ? GFX_LAYER_FIELD_SCENE : g_AreaDrawMode, sizeof(POLY_FT4));
+    Area_ApplyTileToQuad(frame->tile, prim, 1);
+    GFX_AddPrim((frame->tile & 0x40000000) ? GFX_LAYER_FIELD_SCENE : g_AreaDrawMode, sizeof(POLY_FT4));
 }
 
 /* The signed height of corner 0 to 3 of a map cell word: one byte each, corner 0 lowest. */

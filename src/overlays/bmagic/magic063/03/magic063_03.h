@@ -9,8 +9,8 @@ extern StepHandlers5 D_801EEC04;
 extern Callback      D_801F040C[];
 
 /* D_801F0440 */
-extern u8 D_801F0454[];
-extern u8 D_801F0470[];
+extern u8           D_801F0454[];
+extern PartyMember* D_801F0470[];
 
 /* The task that claimed the claim-table row at `offset`. */
 static inline PartyMember* BMagic_ClaimTask(u32 offset) {

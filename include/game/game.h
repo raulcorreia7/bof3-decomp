@@ -422,7 +422,7 @@ extern Callback  g_AreaClimbFollowerStepHandlers[4];
 extern u8        s_BattleStartOffsets[12][2];
 /* D_801CD478 */
 extern u8        s_BattleScrollFacings[4];
-extern s32       D_801CD47C[8];
+extern Vec2S32   D_801CD47C[4];
 extern s32       D_801CD480;
 extern Callback  D_801CD49C[4];
 extern Callback* D_801CD4C0[20];

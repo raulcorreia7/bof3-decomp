@@ -129,7 +129,7 @@ MATCH void Actor_AnimOncePlay(void) {
     }
     work = SELF(Actor);
     flag = work->option_flags;
-    if ((flag != 0) && (flag == FIELD(u8, work, 0x58u))) {
+    if ((flag != 0) && (flag == LOBU(work->script_pc))) {
         work->header.mode = 2;
     }
     Area_AddGridActor();

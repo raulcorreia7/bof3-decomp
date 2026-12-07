@@ -69,20 +69,18 @@ MATCH void Battle_RescaleStats(u8 slot) {
 /* func_800A9FC4 */
 MATCH static void Battle_RescalePanel(Character* rec, s32 slot) {
     s32 party_slot;
-    s32 member_offset;
     s32 member_slot;
 
-    party_slot    = slot & BYTE_MASK;
-    member_offset = party_slot * BATTLE_PARTY_STRIDE;
+    party_slot = slot & BYTE_MASK;
 
-    rec->stats.power           = Battle_ScaleStat(rec->base.power, (FIELD(s8, &g_Game.members[0].status.field.flags.value, member_offset) * 2) + 0x64);
-    rec->stats.defense         = Battle_ScaleStat(rec->base.defense, (FIELD(s8, &D_80145FBD, member_offset) * 2) + 0x64);
-    rec->stats.agility         = Battle_ScaleStat(rec->base.agility, (FIELD(s8, &D_80145FBE, member_offset) * 2) + 0x64);
-    rec->stats.intelligence    = Battle_ScaleStat(rec->base.intelligence, (FIELD(s8, &D_80145FBF, member_offset) * 2) + 0x64);
-    rec->stats.reprisal_chance = Battle_ScaleRate(rec->base.reprisal_chance, (FIELD(s8, &D_80145FC0, member_offset) * 2) + 0x64);
-    rec->stats.critical_chance = Battle_ScaleRate(rec->base.critical_chance, (FIELD(s8, &D_80145FC1, member_offset) * 2) + 0x64);
-    rec->stats.evasion         = Battle_ScaleRate(rec->base.evasion, (FIELD(s8, &D_80145FC2, member_offset) * 2) + 0x64);
-    rec->stats.accuracy        = Battle_ScaleRate(rec->base.accuracy, (FIELD(s8, &D_80145FC3, member_offset) * 2) + 0x64);
+    rec->stats.power           = Battle_ScaleStat(rec->base.power, ((s8)g_Game.members[party_slot].status.unk_12C[0] * 2) + 0x64);
+    rec->stats.defense         = Battle_ScaleStat(rec->base.defense, ((s8)g_Game.members[party_slot].status.unk_12C[1] * 2) + 0x64);
+    rec->stats.agility         = Battle_ScaleStat(rec->base.agility, ((s8)g_Game.members[party_slot].status.unk_12C[2] * 2) + 0x64);
+    rec->stats.intelligence    = Battle_ScaleStat(rec->base.intelligence, ((s8)g_Game.members[party_slot].status.unk_12C[3] * 2) + 0x64);
+    rec->stats.reprisal_chance = Battle_ScaleRate(rec->base.reprisal_chance, ((s8)g_Game.members[party_slot].status.unk_12C[4] * 2) + 0x64);
+    rec->stats.critical_chance = Battle_ScaleRate(rec->base.critical_chance, ((s8)g_Game.members[party_slot].status.unk_12C[5] * 2) + 0x64);
+    rec->stats.evasion         = Battle_ScaleRate(rec->base.evasion, ((s8)g_Game.members[party_slot].status.unk_12C[6] * 2) + 0x64);
+    rec->stats.accuracy        = Battle_ScaleRate(rec->base.accuracy, ((s8)g_Game.members[party_slot].status.unk_12C[7] * 2) + 0x64);
 
     rec->stats.resistances[0] = rec->base.resistances[0];
     rec->stats.resistances[1] = rec->base.resistances[1];

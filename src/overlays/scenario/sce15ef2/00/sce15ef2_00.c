@@ -20,14 +20,14 @@ MATCH static void Scene_Scenario15GlowUpdate(void) {
 
 /* func_801D0C70 */
 MATCH void Scene_Scenario15GlowStart(void) {
-    u8* work;
-    u8* step;
+    Actor* work;
+    Actor* step;
 
-    work                  = SELF(u8);
-    work[9]               = 0x10;
-    step                  = SELF(u8);
-    FIELD(s32, work, 0xC) = 0;
-    step[1]++;
+    work        = SELF(Actor);
+    work->timer = 0x10;
+    step        = SELF(Actor);
+    work->vel.x = 0;
+    step->header.mode++;
 }
 
 /* func_801D0CA0 */

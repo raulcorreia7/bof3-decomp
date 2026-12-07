@@ -125,7 +125,7 @@ MATCH s32 Area_EncounterCanStart(void) {
     if (g_Game.flags & 0x20) {
         D_80145FB8 = 0;
     }
-    if (FIELD(u8, Area_EncounterFindZone(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)), 0x4u) == 0) {
+    if (((EncounterZone*)Area_EncounterFindZone(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)))->rate == 0) {
         D_80145FB8 = 0;
     }
     if (D_80145FB8 == 0) {

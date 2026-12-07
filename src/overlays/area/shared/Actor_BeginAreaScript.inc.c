@@ -4,15 +4,15 @@
  */
 /* func_801F4100, func_801F2E5C */
 MATCH static void Area_ActorBeginScript(void) {
-    u8* bank;
-    u8* table;
-    u8* row;
-    u8  step;
-    u8  arg;
+    AreaLoad* bank;
+    u8**      table;
+    u8*       row;
+    u8        step;
+    u8        arg;
 
     bank  = g_AreaLoads[g_GameAreaId];
-    table = FIELD(u8*, bank, 0x10);
-    row   = FIELD(u8*, table, g_ScriptState->script_index * 4);
+    table = bank->scripts;
+    row   = table[g_ScriptState->script_index];
     row += g_ScriptState->cursor;
     step = row[2];
     arg  = row[3];
@@ -26,18 +26,18 @@ MATCH static void Area_ActorBeginScript(void) {
  */
 /* func_801F41A8, func_801F2F04 */
 MATCH static void Area_ActorBeginScriptAtStart(void) {
-    u8* bank;
-    u8* table;
-    u8* row;
-    u16 pc;
-    u8  step;
-    u8  arg;
+    AreaLoad* bank;
+    u8**      table;
+    u8*       row;
+    u16       pc;
+    u8        step;
+    u8        arg;
 
     pc = SELF(Actor)->script_pc;
     if (pc == 2) {
         bank  = g_AreaLoads[g_GameAreaId];
-        table = FIELD(u8*, bank, 0x10);
-        row   = FIELD(u8*, table, g_ScriptState->script_index * 4);
+        table = bank->scripts;
+        row   = table[g_ScriptState->script_index];
         row += g_ScriptState->cursor;
         step = row[2];
         arg  = row[3];

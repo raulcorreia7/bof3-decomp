@@ -27,8 +27,8 @@ MATCH s8 Actor_StepScroll(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_de
             SELF(Actor)->param.value = SELF(Actor)->param.value - 1;
         } else {
             if (limit >= COORD_INT(SELF(Actor)->pos.z)) {
-                /* FAKE: byte-view stores keep the g_AreaScrollTargetY load after the 0x34 store. */
-                FIELD(s32, g_Self, 0x34)      = g_AreaScrollTargetX;
+                /* FAKE: plain word view keeps the g_AreaScrollTargetY load after the x store. */
+                LOW(SELF(Actor)->pos.x.fixed) = g_AreaScrollTargetX;
                 COORD_INT(SELF(Actor)->pos.z) = limit;
                 SELF(Actor)->pos.y.fixed      = g_AreaScrollTargetY;
                 Area_ScrollAdvance(limit);

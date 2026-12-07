@@ -842,7 +842,7 @@ MATCH void Battle_EnemyDamageEnd(void) {
                 }
             }
             action_type = g_Battle.action_type;
-            if ((action_type == BATTLE_ACTION_ABILITY) && ((FIELD(u16, &D_801CA71C, g_Battle.action_id * 0x14) & 0x800) != 0) && ((Battle_CanEnemyReprisal() & BYTE_MASK) != 0) &&
+            if ((action_type == BATTLE_ACTION_ABILITY) && ((LOHU(g_Abilities[g_Battle.action_id].element) & 0x800) != 0) && ((Battle_CanEnemyReprisal() & BYTE_MASK) != 0) &&
                 ((g_Abilities[g_Battle.action_id].targeting_flags & ABILITY_TARGET_FLAG_ALL) == 0)) {
                 g_Battle.flags |= BATTLE_STATE_REPRISAL_PENDING;
             }

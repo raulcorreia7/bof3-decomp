@@ -27,5 +27,20 @@ Callback g_ShopCampRestSubStepHandlers[SHOP_STEP10_COUNT] = {
     Shop_CampRestPauseMusic, Shop_CampRestRestoreArea, Shop_CampRestPlayJingle, Shop_CampRestWaitJingle, Shop_CampRestWaitFade, Shop_CampRestDone, Shop_CampRestWaitMessage,
 };
 
-s32 D_801E537C[1] = {0x003D0000};
-s32 D_801E5380[1] = {0x000E0000};
+ShopCampSpawnPos D_801E537C[3][3] = {
+    {
+        {0x003D0000, 0x000E0000, 0x01000000, 0},
+        {0x003E0000, 0x000C0000, 0x01000000, 0},
+        {0x003C0000, 0x000C0000, 0x01000000, 0},
+    },
+    {
+        {0x00328000, 0x002C0000, 0x01800000, 0},
+        {0x00348000, 0x002B0000, 0x01800000, 0},
+        {0x00348000, 0x002D0000, 0x01800000, 0},
+    },
+    {
+        {0x00480000, 0x000E0000, 0x01000000, 0},
+        {0x00490000, 0x000C0000, 0x01000000, 0},
+        {0x00470000, 0x000C0000, 0x01000000, 0},
+    },
+};

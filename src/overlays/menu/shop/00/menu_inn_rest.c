@@ -117,13 +117,8 @@ MATCH void Shop_CampRestPauseMusic(void) {
     }
 }
 
-/* UI-owner row field behind the scratchpad row pointer. */
-#define SPAD_ROW(type, offset) FIELD(type, g_Self, offset)
-
 /* func_801D62DC */
 MATCH void Shop_CampRestRestoreArea(void) {
-    s32 offset;
-    s32 base;
     u8  selection;
     u8  i;
     u8  track;
@@ -156,19 +151,17 @@ MATCH void Shop_CampRestRestoreArea(void) {
         Party_BattlersBuild(PARTY_ORDER_FIELD);
         i = 0;
         if (g_Game.party_size != 0) {
-            base = selection * 0x30;
             do {
                 SELF_SET(((u8*)g_Game.members + i * BATTLE_PARTY_STRIDE));
                 Party_MemberLoadSprite(g_Game.members[i].chr.character_id, i);
                 Script_Select(SELF(Actor)->direction);
-                offset                      = i * 0x10 + base;
-                SELF(ShopSelection)->unk_34 = FIELD(s32, &D_801E537C, offset);
-                SELF(ShopSelection)->unk_38 = FIELD(s32, &D_801E5380, offset);
-                SELF(ShopSelection)->unk_3C = FIELD(s32, &D_801E5384, offset);
-                SPAD_ROW(u8, 0x1u)          = 0;
-                SPAD_ROW(u8, 0x2u)          = 0;
-                SPAD_ROW(u8, 0x3u)          = 0;
-                SPAD_ROW(u8, 0x4u)          = 0;
+                SELF(ShopSelection)->unk_34 = D_801E537C[selection][i].x;
+                SELF(ShopSelection)->unk_38 = D_801E537C[selection][i].y;
+                SELF(ShopSelection)->unk_3C = D_801E537C[selection][i].z;
+                SELF(Actor)->header.mode    = 0;
+                SELF(Actor)->header.step    = 0;
+                SELF(Actor)->vars[0]        = 0;
+                SELF(Actor)->vars[1]        = 0;
                 i++;
             } while (i < g_PartySize);
         }

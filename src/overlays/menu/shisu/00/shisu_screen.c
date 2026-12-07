@@ -484,10 +484,10 @@ MATCH static void Shisu_OpenPanels(void) {
 
 /* func_801D1E34 */
 MATCH static void Shisu_ClosePanels(void) {
-    FIELD(u8, g_UIPanelTasks, 0x0) = 0;
-    g_UIPanelTasks[1].state        = 1;
-    g_UIPanelTasks[2].state        = 1;
-    g_UIPanelTasks[3].state        = 1;
+    g_UIPanelTasks[0].active = 0;
+    g_UIPanelTasks[1].state  = 1;
+    g_UIPanelTasks[2].state  = 1;
+    g_UIPanelTasks[3].state  = 1;
 }
 
 /* func_801D1E60 */

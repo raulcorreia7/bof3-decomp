@@ -106,7 +106,7 @@ MATCH void Battle_DrawPanels(s16 x, s16 y) {
             shade = 0x80;
             /* Panels 2 and 3 use shade 0x40 instead of 0x80 while the battle
              * message slot's word at +0x128 has 0x2 set. */
-            if ((panel_index == 0x2 || panel_index == 3) && (FIELD(s32, g_BattleMessageSlot, 0x128u) & 2)) {
+            if ((panel_index == 0x2 || panel_index == 3) && (((PartyMember*)g_BattleMessageSlot)->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
                 shade = 0x40;
             }
             panel_width = g_Battle.panel_widths[panel_index];
@@ -116,7 +116,7 @@ MATCH void Battle_DrawPanels(s16 x, s16 y) {
     }
     if (g_Battle.panel_slot < BATTLE_PANEL_SLOT_COUNT) {
         shade = 0x80;
-        if ((g_Battle.panel_slot == 0x2 || g_Battle.panel_slot == 3) && (FIELD(s32, g_BattleMessageSlot, 0x128u) & 2)) {
+        if ((g_Battle.panel_slot == 0x2 || g_Battle.panel_slot == 3) && (((PartyMember*)g_BattleMessageSlot)->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
             shade = 0x40;
         }
     }
@@ -277,7 +277,7 @@ MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
     panel_x = x;
     panel_y = y;
     if (g_BattleEnemyBattlers[index].unk_7F == 1) {
-        Battle_DrawGaugeBar((s16)(x + 6), (s16)(y + 0xA), (u16)FIELD(u8, (u8*)g_UIPanelCurrent, 0xBu), (u16)g_UIPanelCurrent->flags, 1);
+        Battle_DrawGaugeBar((s16)(x + 6), (s16)(y + 0xA), (u16)g_UIPanelCurrent->v.gauge.hp_bar, (u16)g_UIPanelCurrent->flags, 1);
     } else {
         Battle_DrawSmallNumber((s16)(x + 0x24), (s16)(y + 0xC), 0, 0xFFFF);
     }

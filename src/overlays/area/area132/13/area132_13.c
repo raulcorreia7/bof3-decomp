@@ -83,19 +83,19 @@ MATCH static void Area_UpdateStep_801F2F54(void) {
 }
 
 MATCH static void func_801F2F98(void) {
-    u8  i;
-    u8* effect;
+    u8             i;
+    AreaSpawnSlot* effect;
 
     i = 0;
     if (SELF(Actor)->param.value != 0) {
         Area_ClearEffectRows();
     }
     do {
-        effect = Area_FindFreeEffectRow();
+        effect = (AreaSpawnSlot*)Area_FindFreeEffectRow();
         if (effect != NULL) {
-            func_801F37A4(effect);
-            FIELD(u16, effect, 0x14u) = 0x80;
-            FIELD(u8, effect, 0x17u)  = i;
+            func_801F37A4((u8*)effect);
+            effect->radius    = 0x80;
+            effect->rim_shade = i;
         }
         i++;
     } while (i < 0x10);
@@ -210,18 +210,18 @@ MATCH void func_801F3560(AreaSpawnSlot* slot) {
 }
 
 MATCH static void func_801F37A4(u8* effect) {
-    Actor* work = SELF(Actor);
+    Actor*         work = SELF(Actor);
+    AreaSpawnSlot* slot = (AreaSpawnSlot*)effect;
 
-    /* FAKE: the effect record has no proven type yet. */
-    FIELD(s32, effect, 0x04) = work->pos.x.fixed;
-    FIELD(s32, effect, 0x08) = work->pos.y.fixed;
-    FIELD(s32, effect, 0x0C) = work->pos.z.fixed;
-    effect[0]                = 1;
-    FIELD(u16, effect, 0x14) = 128;
-    effect[3]                = 64;
-    effect[0x16]             = 7;
-    effect[1]                = 0;
-    effect[2]                = 32;
+    slot->pos.x.fixed = work->pos.x.fixed;
+    slot->pos.y.fixed = work->pos.y.fixed;
+    slot->pos.z.fixed = work->pos.z.fixed;
+    slot->active      = 1;
+    slot->radius      = 128;
+    slot->unk_03      = 64;
+    slot->core_shade  = 7;
+    slot->unk_01      = 0;
+    slot->life        = 32;
 }
 
 /* func_801F3800 */

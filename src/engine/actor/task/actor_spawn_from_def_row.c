@@ -26,7 +26,7 @@ MATCH void Actor_SpawnFromDefRow(u8* script) {
     GAME_WORK_AREA_PTR = &g_Actors[slot];
     actors             = g_Actors;
 
-    tile                   = FIELD(s32, g_AreaLoads[tile], 0x8u) + offset;
+    tile                   = (s32)((AreaLoad*)g_AreaLoads[tile])->def_rows + offset;
     SELF(Actor)->direction = script[0] & 0xF;
     Actor_ResetMotion();
     SYS_InitScratchpad((u8*)tile);
@@ -51,15 +51,19 @@ MATCH void Actor_SpawnFromDefRow(u8* script) {
     SELF(Actor)->gravity          = 0;
     SELF(Actor)->args[1]          = 0;
     SELF(Actor)->args[0]          = 0;
-    SELF(Actor)->voice_flags.raw  = FIELD(u8, SELF(Actor)->range_54.table, 0x2u);
+    SELF(Actor)->voice_flags.raw  = (u8)SELF(Actor)->range_54.table[2];
 
-    actors[*counter].unk_88                             = 0;
-    actors[*counter].walk_dest_y                        = 0;
-    FIELD(s32, g_ActorWalkDestX, *counter * ACTOR_SIZE) = 0;
-    FIELD(u8, &D_801468FF, *counter * ACTOR_SIZE)       = script[0xA];
-    FIELD(u8, D_80146900, *counter * ACTOR_SIZE)        = script[6];
-    FIELD(u16, D_80146904, *counter * ACTOR_SIZE)       = script[0xD] | (script[0xC] << 8);
-    FIELD(u8, D_8014691C, *counter * ACTOR_SIZE)        = 0x7F;
+    actors[*counter].unk_88        = 0;
+    actors[*counter].walk_dest_y   = 0;
+    g_Actors[*counter].walk_dest_x = 0;
+    /* FAKE: forces the counter re-read after the word member store. */
+    FAKE_BARRIER();
+    g_Actors[*counter].unk_77 = script[0xA];
+    g_Actors[*counter].unk_78 = script[6];
+    g_Actors[*counter].unk_7C = script[0xD] | (script[0xC] << 8);
+    /* FAKE: forces the counter re-read after the halfword member store. */
+    FAKE_BARRIER();
+    g_Actors[*counter].action_index = 0x7F;
 
     Actor_SetOptionFlags(script + 8);
 

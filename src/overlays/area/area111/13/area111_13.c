@@ -263,10 +263,10 @@ MATCH static void Area_RelayPlatformAttachAtLeader(void) {
 
 /* func_801F3768 */
 MATCH static void Area_RelayPlatformSetMemberBit(void) {
-    void* state;
+    Actor* state;
 
-    state           = g_Self;
-    g_ScriptVars[3] = 0x10 << FIELD(u32, state, 0x18u);
+    state           = SELF(Actor);
+    g_ScriptVars[3] = 0x10 << (u32)state->args[0];
 }
 
 /* func_801F3790 */

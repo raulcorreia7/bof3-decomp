@@ -210,7 +210,7 @@ MATCH void Party_AttachRun(void) {
         work              = SELF(Actor);
         work->pos.x.fixed = g_PartyActors[work->args[0]].pos.x.fixed;
         work->pos.y.fixed = g_PartyActors[work->args[0]].pos.y.fixed;
-        work->pos.z.fixed = FIELD(s32, &g_PartyActors[0].pos.z.fixed, work->args[0] * ACTOR_SIZE);
+        work->pos.z.fixed = g_PartyActors[work->args[0]].pos.z.fixed;
         work->angle.x     = g_PartyActors[work->args[0]].angle.x;
         work->angle.y     = g_PartyActors[work->args[0]].angle.y;
         work->angle.z     = g_PartyActors[work->args[0]].angle.z;

@@ -426,23 +426,58 @@ MATCH static void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, 
     }
 }
 
+typedef struct GroundSpriteRecord {
+    s16 condition; /* 0x00 */
+    u8  pad_02[4];
+    s8  dy;            /* 0x06 */
+    s8  dx;            /* 0x07 */
+    u8  period;        /* 0x08 */
+    u8  frame_count;   /* 0x09 */
+    u8  thresholds[2]; /* 0x0A */
+} GroundSpriteRecord;
+
+ASSERT_OFFSET(GroundSpriteRecord, dy, 0x06);
+ASSERT_OFFSET(GroundSpriteRecord, dx, 0x07);
+ASSERT_SIZE(GroundSpriteRecord, 0x0C);
+
+typedef struct GroundSpriteFrame {
+    u8 pad_00[8];
+
+    union {
+        u32 raw;
+
+        struct {
+            s8 x_offset;
+            s8 width;
+            s8 y_offset;
+            s8 height;
+        } parts;
+    } box; /* 0x08 */
+
+    u32 tile; /* 0x0C */
+} GroundSpriteFrame;
+
+ASSERT_OFFSET(GroundSpriteFrame, box, 0x08);
+ASSERT_OFFSET(GroundSpriteFrame, tile, 0x0C);
+ASSERT_SIZE(GroundSpriteFrame, 0x10);
+
 /* Draws one sprite of a scene record as an FT4 primitive, like the resident Area_SceneDrawSprite, but the sprite stands on the ground. */
 /* func_801F0778 */
 MATCH static void Area_SceneDrawGroundSprite(u8* record, s32 origin_x, s32 origin_y) {
-    POLY_FT4* prim;
-    u8*       frame;
-    s32       z;
-    s32       i;
-    s32       n;
-    s32       x;
-    s32       y;
-    long      depth;
-    long      flag;
+    POLY_FT4*          prim;
+    GroundSpriteFrame* frame;
+    s32                z;
+    s32                i;
+    s32                n;
+    s32                x;
+    s32                y;
+    long               depth;
+    long               flag;
 
-    if ((Area_TestCondition(FIELD(s16, record, 0x0)) << 24) == 0) {
+    if ((Area_TestCondition(((GroundSpriteRecord*)record)->condition) << 24) == 0) {
         return;
     }
-    setVector(g_ScratchPadVectors, ((origin_x - 0x80) << 0x7) + FIELD(s8, record, 7) * 2, ((origin_y - 0x80) << 7) + FIELD(s8, record, 0x6) * 2,
+    setVector(g_ScratchPadVectors, ((origin_x - 0x80) << 0x7) + ((GroundSpriteRecord*)record)->dx * 2, ((origin_y - 0x80) << 7) + ((GroundSpriteRecord*)record)->dy * 2,
               -Area_HeightSample((g_ScratchPadVectors->vx + AREA_CELL_ORIGIN) << 9, (g_ScratchPadVectors->vy + AREA_CELL_ORIGIN) << 9) / 2);
     z = RotTransPers(g_ScratchPadVectors, (long*)D_1F800034_U16, &depth, &flag);
     if (((u32)(D_1F800034_U16[0] + 0x3C) & HALF_MASK) >= 0x1B9) {
@@ -467,16 +502,16 @@ MATCH static void Area_SceneDrawGroundSprite(u8* record, s32 origin_x, s32 origi
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     /* FAKE: integer address arithmetic keeps the retail add order and reuses the index register. */
-    frame    = (u8*)((i << 3) + ((n << 2) + (s32)record));
-    x        = D_1F800034_U16[0] - FIELD(s8, frame, 0x8) * 1125 / z;
+    frame    = (GroundSpriteFrame*)((i << 3) + ((n << 2) + (s32)record));
+    x        = D_1F800034_U16[0] - frame->box.parts.x_offset * 1125 / z;
     prim->x0 = prim->x2 = x;
-    x += (s8)(FIELD(u32, frame, 0x8) >> 8) * 1125 / z;
+    x += (s8)(frame->box.raw >> 8) * 1125 / z;
     prim->x1 = prim->x3 = x;
-    y                   = D_1F800034_U16[1] - FIELD(s8, frame, 0xA) * 1125 / z;
+    y                   = D_1F800034_U16[1] - frame->box.parts.y_offset * 1125 / z;
     prim->y0 = prim->y1 = y;
-    y += FIELD(s8, frame, 0xB) * 1125 / z;
+    y += frame->box.parts.height * 1125 / z;
     prim->y2 = prim->y3 = y;
-    Area_ApplyTileToQuad(FIELD(u32, frame, 0xC), prim, 1);
+    Area_ApplyTileToQuad(frame->tile, prim, 1);
     GFX_AddPrim(g_AreaDrawMode, sizeof(POLY_FT4));
 }
 

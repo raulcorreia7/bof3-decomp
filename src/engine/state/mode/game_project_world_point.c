@@ -2,15 +2,16 @@
 
 /* func_801AFFD8 */
 MATCH void Game_ProjectWorldPoint(const void* world_position, void* screen_xy, void* projection) {
-    VECTOR  projected;
-    SVECTOR rot;
-    long    flag;
-    s16*    in;
-    s16*    out;
+    const WorldPos* pos = (const WorldPos*)world_position;
+    VECTOR          projected;
+    SVECTOR         rot;
+    long            flag;
+    s16*            in;
+    s16*            out;
 
     in  = (s16*)screen_xy;
     out = (s16*)projection;
-    setVector(&rot, ((FIELD(s32, world_position, 0x0u) >> 9) - 0x4000), ((FIELD(s32, world_position, 0x4u) >> 9) - 0x4000), (-FIELD(s16, world_position, 0xAu) / 2));
+    setVector(&rot, ((LOW(pos->x.fixed) >> 9) - 0x4000), ((LOW(pos->y.fixed) >> 9) - 0x4000), (-LOH(COORD_INT(pos->z)) / 2));
     RotTrans(&rot, &projected, &flag);
     out[0] = ((in[0] * 1000) / projected.vz);
     out[1] = ((in[1] * 1000) / projected.vz);

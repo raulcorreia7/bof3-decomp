@@ -32,9 +32,9 @@ s32  Actor_PaceByPartyStep(Actor* value_a, s32 value_b, u8 flag_bits);
 /* func_801A239C */
 s32  Actor_PaceByPartyStepDouble(Actor* value_a, s32 value_b, u8 flag_bits);
 /* func_801A246C */
-s32  Actor_PaceByPartyStepBit1(s32 value_a, s32 value_b, s32 flag_bits);
+s32  Actor_PaceByPartyStepBit1(Actor* value_a, s32 value_b, s32 flag_bits);
 /* func_801A271C */
-void Actor_RunRouteWait(void* record);
+void Actor_RunRouteWait(Actor* record);
 /* func_801A275C */
 void Actor_StartRouteWait(void* unused);
 /* func_801A2788 */

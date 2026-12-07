@@ -127,7 +127,7 @@ MATCH bool Game_RequestInteract(void) {
     if (!((Area_TestCellCodeAhead(0x50) & BYTE_MASK) || (Area_TestCellCodeAhead(0x53) & BYTE_MASK) || (Area_TestCellCodeAhead(0x55) & BYTE_MASK) || (Area_TestCellCodeAhead(0x52) & BYTE_MASK))) {
         return 0;
     }
-    sel  = FIELD(u8, Actor_FindExamineRecord(), 0x2u) & 0xF;
+    sel  = ((TileRun*)Actor_FindExamineRecord())->flags & 0xF;
     work = SELF(Actor);
     if ((work->direction == sel) || (sel == 8)) {
         work->header.mode = 7;

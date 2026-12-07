@@ -56,7 +56,7 @@ MATCH void Boss_DoNothing_800C19EC(void) {
 }
 
 MATCH static void func_800C19F4(void) {
-    FIELD(u16, D_80146390, 0x4) = 0;
+    ((BattleTurn*)D_80146390)->hp_change = 0;
 }
 
 /* func_800C1A04 */

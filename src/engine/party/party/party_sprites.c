@@ -52,7 +52,7 @@ found:
     value                         = work->voice_flags.raw & ~0xFF;
     work->voice_flags.raw         = value;
     next_5d                       = SELF(Actor);
-    FIELD(s32, work, 0x70u)       = value | (work->rotation != 0);
+    LOW(work->voice_flags.raw)    = value | (work->rotation != 0);
     next_5d->tint.bytes.rgb.r     = 0;
     SELF(Actor)->tint.bytes.rgb.g = 0;
     SELF(Actor)->tint.bytes.rgb.b = 0;
