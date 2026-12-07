@@ -21,7 +21,7 @@ Keep the disc, the extracted data and the toolchain objects local: Git ignores t
 A function is `TARGET@0xADDRESS`; `<image>` is the target with `/` written as `+` (`exe/slus_004_22`
 is `exe+slus_004_22`). This walkthrough needs a built checkout ([check](README.md#commands)).
 
-1. **Find one.** `tools/worklist.py -n 10` lists the open functions, shortest first. A real row:
+1. **Find one.** Every function is matched; the steps below show how a function is matched and reviewed. A real row:
 
    ```text
    emi/etc/commu01/07@0x801D3AA0                   27  m2c draft
@@ -41,9 +41,8 @@ is `exe+slus_004_22`). This walkthrough needs a built checkout ([check](README.m
    instruction; exit 0, 1 or 2 is equal, different or nothing compared
    ([match.sh](docs/toolchain.md#matchsh)).
 
-5. **Three tries, then record.** A try is a structurally different draft; after three, delete the
-   draft and record it with `tools/attempts.py add --function emi/etc/commu01/07@0x801D3AA0 --tried ...
-   --first-diff ...` ([match](.agents/skills/decomp/references/match.md)).
+5. **Three tries, then record.** A try is a structurally different draft; after three, start
+   over from another reading ([match](.agents/skills/decomp/references/match.md)).
 
 6. **Accept.** Replace the draft with a `MATCH` definition and run
    `make check-emi+etc+commu01+07`. `: OK` is the acceptance

@@ -10,20 +10,15 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 - Check the disc, extracted files, images: `tools/disc.py verify` ([toolchain: disc](../docs/toolchain.md#disc-manifest))
 - Build and check every image: `meson compile -C build/meson check` ([toolchain: commands](../docs/toolchain.md#commands))
 - Check one image: `meson compile -C build/meson check-<image>`
-- List the open functions, shortest first: `tools/worklist.py -n 10 [--image <glob>]`
-- List the open functions in match order: `tools/worklist.py --image <glob> [--except <name>] --order strategy [--measure]`
-- Write rows for another program: `<tool> --jsonl` (worklist, quality `--queue`, symbol refs)
+- Write rows for another program: `<tool> --jsonl` (quality `--queue`, symbol refs)
 - List every image's C sources with no disc: `tools/emit_units.py [--output FILE]`; configure writes `build/meson/units.tsv`
 - Run every check before a push: `meson compile -C build/meson pre-push` ([pre-push](#pre-push))
 - Compare one function with retail: `tools/match.sh <target>@0x<ADDR>` ([match.sh](../docs/toolchain.md#matchsh))
 - Permute a near match: `tools/permuter_import.py src/<path>/<Name>.c` ([permuter](../docs/toolchain.md#permuter))
-- Run the near-miss loop: `tools/near_miss.sh <target>@0x<ADDR> src/<path>/<Name>.c [SECONDS]` ([permuter](../docs/toolchain.md#permuter))
 - Compare one function by opcode, registers ignored: `tools/opcode_diff.py <target>@0x<ADDR> [context]` ([match tools](#match-tools))
 - Show GCC's register-allocation dumps: `tools/rtl_dump.sh <file.c> [letters] [func]`
 - Rank the values that live across a call: `tools/alloc_priority.py <file.c> <func>`
 - Rewrite bodies by rule and keep what still matches: `tools/bodyfit.py [--apply] [--rules goto_skip,...] <file-or-dir>...` ([bodyfit](#match-tools))
-- Print assembly, attempts and C file: `tools/match_context.sh <target>@0x<ADDR>`
-- Append an attempts row: `tools/attempts.py add --function <target>@0x<ADDR> --tried TEXT`
 - Try one C body for an assembly function: `tools/try_body.py <target>@<func> body.c` ([try body](#try-body))
 - Draft one function with m2c, write its seed bundle: `tools/seed.py <target>@<func>` ([seed](#seed))
 - Find twins in one image: `bin/coddog match <target> <func> -t 0.95` ([coddog](../docs/toolchain.md#coddog))
@@ -82,8 +77,6 @@ Helpers for one function against the retail bytes; each prints its usage with `-
   Misses go to `--tsv` with the first differing instruction. At most 6 workers compile at once.
   `--stats` counts candidate sites without compiling. Write a body variant by hand and test it with
   `MATCH_SRC=FILE tools/match.sh <target>@0x<ADDR>`; `MATCH_LOG=FILE` also keeps the compiler's warnings.
-- `match_context.sh` prints the assembly, the last three rows of `config/attempts.jsonl` and the C
-  file that holds the function's `INCLUDE_ASM`.
 
 ```sh
 tools/opcode_diff.py exe/slus_004_22@0x801530D0 2
@@ -135,7 +128,7 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 | `shell`         | a script of `tools/` or `bin/` has a syntax error, or a `tools/` script a ShellCheck warning | none |
 | `test`          | a tool test fails                                                                       | none       |
 | `typeloss`      | a rename, move or retype weakens a type                                                 | none       |
-| `markers`       | a definition in `src/` lacks exactly one status marker, a change adds a `NON_MATCHING` draft with no `config/attempts.jsonl` object, or an `attempts.jsonl` row carries other keys or another key order | none |
+| `markers`       | a definition in `src/` lacks exactly one status marker, or a change adds a `NON_MATCHING` draft | none |
 | `drafts`        | a `.c` file the change touches holds a `NON_MATCHING` draft that does not compile with `-DNON_MATCHING` | compiler   |
 | `names`         | a new name carries an 8-digit address, a listed legacy one is gone, an added line (not one the change also removes, as when files fold into one unit) names a parameter `argN`, a changed image keeps an address-named layout row for a named symbol, or a renamed `func_<ADDR>` loses its `/* func_<ADDR> */` comment or its symbol row | none |
 | `linkage`       | a function is `static` where a header, another unit or another image's table needs it extern; a header prototype has no body, symbol row or INCLUDE_ASM; a call has no header prototype; two headers differ on a signature; a header holds a non-inline body; a function has a prototype inside a .c, two header prototypes in one unit, no header prototype for a user in another file, an empty-parentheses prototype, or is `static` while another file uses it (a row of `config/kept/linkage.tsv` with a reason excuses one) | none       |
