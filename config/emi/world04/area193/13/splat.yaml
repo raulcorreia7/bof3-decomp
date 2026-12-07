@@ -16,5 +16,5 @@ segments:
     subsegments:
       - [0x14, .rodata, area193_13]
       - [0x70, c, area193_13]
-      - [0x620, bin, area193_13_payload]
+      - [0x620, .data, area193_13]
   - [0xE24]

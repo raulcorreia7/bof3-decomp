@@ -12,5 +12,5 @@ segments:
       - [0xF8, c, area170_13]
       - [0x1480, c, area_screen_update]
       - [0x18F8, c, area_he_shells]
-      - [0x2BBC, bin, area170_13_payload]
+      - [0x2BBC, .data, area_he_shells]
   - [0x38C8]
