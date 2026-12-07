@@ -221,11 +221,11 @@ extern s16             D_80148598;
 extern s16             D_8014859A;
 extern u16             D_801485BC;
 extern u16             D_801485BE;
-extern MenuPanelTask   g_StartCursorPanel; /* slot 21 of g_UIPanelTasks, the pointing-hand cursor */
-extern MenuPanelTask   g_StartEquipPanel;  /* slot 15 of g_UIPanelTasks, the equipment panel */
-extern MenuPanelTask   g_CursorFramePanel; /* slot 19 of g_UIPanelTasks, the cursor frame */
-extern MenuPanelTask   D_801484BC;         /* slot 11 of g_UIPanelTasks, the description bar, stepped on through one pointer */
 extern u8              D_801485E7;
+/* Slots 11 to 21 of g_UIPanelTasks under a symbol of their own: the start menu steps through them from one pointer; a g_UIPanelTasks view would share the base of the slot stores. */
+extern MenuPanelTask   g_StartPanels[11];
+extern u8              g_StartSkillWindow[0x65];
+extern u8              g_StartSkillLatch[0x49];
 extern s16             D_80148628; /* the computed bar length; func_801D8188 stores it with sh */
 extern u16             D_8014862A; /* the second bar length; func_801D8188 stores it with sh */
 extern u8              D_80148653;
@@ -365,7 +365,10 @@ extern SpriteRunPart      g_MenuExperienceSprites[30];
 extern u8                 g_MenuLabelAgility[4];
 extern u8                 g_MenuEquipRowIcons[8]; /* equipment-row sprites. @source: read:Menu_DrawEquipmentPanel */
 extern u8                 g_MenuLabelEquip[8];    /* the equipment panel caption. @source: read:Menu_DrawEquipmentPanel */
-extern u8                 g_MenuPortraitAtlas[96];
+extern u8                 g_MenuPortraitAtlas[48];
+extern u8                 g_MenuStatLabels[24];
+extern u8                 g_MenuLabelExp[4];
+extern u8                 g_MenuLabelNext[8];
 extern u8                 g_MenuCaptionIcon[4];
 extern u8*                g_MenuAbilityListNames[];
 /* D_801ECCF8 */

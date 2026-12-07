@@ -88,9 +88,12 @@ extern u8            D_801D8B20[];
 extern u8            g_MenuEquipRowIcons[];
 /* D_801D8B40 */
 extern u8            g_MenuLabelEquip[];
-extern u8            D_801D8B48[];
-extern u8            D_801D8B4C[];
+/* D_801D8B48 */
+extern u8            g_MenuLabelExp[];
+/* D_801D8B4C */
+extern u8            g_MenuLabelNext[];
 extern u8            g_MenuPortraitAtlas[];
+extern u8            g_MenuStatLabels[24];
 /* D_801D8700 */
 extern Callback      g_MenuBateStep2SubStepHandlers[MENU_BATE_STEP2_COUNT];
 extern u8            g_MenuCaptionIcon[];

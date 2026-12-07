@@ -29,10 +29,10 @@ MATCH static void Menu_DrawItemRow(s32 x0, s32 y0, s32 item, s32 selection) {
     UI_TextDrawGlyphString((s16)(x0 + 111), stat_y, (u32)palette, g_UITextFormatBuffer);
     TEXT_Format(g_UITextFormatBuffer, g_MenuStatFormat, stats->agility);
     UI_TextDrawGlyphString((s16)(x0 + 111), (s16)(y0 + 18), (u32)palette, g_UITextFormatBuffer);
-    UI_TextDraw((s16)(x0 + 5), (s16)(y0 + 3), (s32)palette, 4U, &g_MenuPortraitAtlas[0x30]);
-    UI_TextDraw((s16)(x0 + 5), (s16)(y0 + 16), (s32)palette, 4U, &g_MenuPortraitAtlas[0x36]);
-    UI_TextDraw((s16)(x0 + 75), (s16)(y0 + 3), (s32)palette, 4U, &g_MenuPortraitAtlas[0x3C]);
-    UI_TextDraw((s16)(x0 + 75), (s16)(y0 + 16), (s32)palette, 4U, &g_MenuPortraitAtlas[0x42]);
+    UI_TextDraw((s16)(x0 + 5), (s16)(y0 + 3), (s32)palette, 4U, g_MenuStatLabels);
+    UI_TextDraw((s16)(x0 + 5), (s16)(y0 + 16), (s32)palette, 4U, &g_MenuStatLabels[6]);
+    UI_TextDraw((s16)(x0 + 75), (s16)(y0 + 3), (s32)palette, 4U, &g_MenuStatLabels[12]);
+    UI_TextDraw((s16)(x0 + 75), (s16)(y0 + 16), (s32)palette, 4U, &g_MenuStatLabels[18]);
     UI_WindowDrawOutline((s16)(x0 + 0x33), (s16)(y0 + 0x2E), 0x56, 0x14, UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
     icon_x = (x0 + 0x36) & HALF_MASK;
     Menu_DrawIcon(icon_x, (y0 + 0x30) & HALF_MASK, 4U, mode);
