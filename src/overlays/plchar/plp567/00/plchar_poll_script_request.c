@@ -1,6 +1,5 @@
 /* plp567: poll script request. */
 #include "plp567_00.h"
-#include "engine/game/00/game_00.h"
 
 #include "overlays/plchar/shared/PlChar_RunStepScriptMomo.inc.c"
 

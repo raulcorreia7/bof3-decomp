@@ -1,8 +1,6 @@
 /* area049: one source file; the bytes show no boundary inside this image. */
 #include "area049_13.h"
 
-#include "shared/AreaSprite.h"
-
 static void Area_GlowDraw(s32 brightness, s32 unused);
 
 static void Area_ShardInit(void* shard);

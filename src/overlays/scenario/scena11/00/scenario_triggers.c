@@ -1,6 +1,5 @@
 /* scena11: scenario triggers. */
 #include "scena11_00.h"
-#include "area/map.h"
 
 MATCH void func_801F9184(void) {
     switch (g_ScenarioState.sub_step) {

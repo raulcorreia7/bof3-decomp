@@ -1,6 +1,5 @@
 /* plp056: poll script request. */
 #include "plp056_00.h"
-#include "engine/game/00/game_00.h"
 
 #include "overlays/plchar/shared/Char_RunFacingProbe.inc.c"
 

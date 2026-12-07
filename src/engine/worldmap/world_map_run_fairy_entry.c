@@ -1,5 +1,4 @@
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* FAKE: the step increment stays on the mode symbol; both spellings name the same byte. */
 /* func_801A852C */

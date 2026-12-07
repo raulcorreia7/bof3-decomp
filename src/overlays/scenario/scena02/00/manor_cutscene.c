@@ -1,6 +1,5 @@
 /* scena02: manor cutscene. */
 #include "scena02_00.h"
-#include "area/map.h"
 
 /* func_801F9EA4 */
 MATCH static void Scene_ManorCutsceneRun(void) {

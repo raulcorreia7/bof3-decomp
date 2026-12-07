@@ -1,8 +1,5 @@
 /* scena07: scenario triggers. */
 #include "scena07_00.h"
-#include "area/map.h"
-#include "engine/area/collision/collision.h"
-#include "engine/sound/sound.h"
 
 static void func_801FD000(void);
 static void func_801FCFB4(void);

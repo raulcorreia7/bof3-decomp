@@ -1,6 +1,5 @@
 /* The effects of the usable items: healing, curing, reviving and stat boosts. */
 #include "start_08.h"
-#include "menu/save_data.h"
 
 static inline Character* Menu_PickPartyRecord(s32 character_index, s32 record_index) {
     if ((record_index & BYTE_MASK) == 0) {

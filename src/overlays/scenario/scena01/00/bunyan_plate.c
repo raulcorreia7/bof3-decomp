@@ -1,6 +1,5 @@
 /* scena01: bunyan plate. */
 #include "scena01_00.h"
-#include "area/map.h"
 
 #include "shared/Area_DrawDimQuad.inc.c"
 

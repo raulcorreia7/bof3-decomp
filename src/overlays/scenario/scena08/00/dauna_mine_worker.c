@@ -1,6 +1,5 @@
 /* scena08: dauna mine worker. */
 #include "scena08_00.h"
-#include "area/map.h"
 
 /* func_801FB8A0 */
 MATCH static void Scene_DaunaMineWorkerPart1Run(void) {

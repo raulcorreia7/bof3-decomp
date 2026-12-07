@@ -1,6 +1,5 @@
 /* scena00: scenario triggers. */
 #include "scena00_00.h"
-#include "area/map.h"
 
 static void func_801FBE88(void);
 static void Scene_ClearParty(void);

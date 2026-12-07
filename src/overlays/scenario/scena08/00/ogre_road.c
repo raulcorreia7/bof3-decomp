@@ -1,6 +1,5 @@
 /* scena08: one object of the overlay link; its role is not known yet. */
 #include "scena08_00.h"
-#include "area/map.h"
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801FBCA4 */

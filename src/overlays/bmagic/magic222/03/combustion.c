@@ -4,7 +4,6 @@
 static Callback s_BMagicCombustionActorStepHandlers[];
 static Callback s_BMagicCombustionShadowStepHandlers[];
 static Callback s_BMagicCombustionSparkStepHandlers[];
-#include "sys/scene.h"
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 

@@ -1,6 +1,5 @@
 /* scena00: dauna mine whelp. */
 #include "scena00_00.h"
-#include "area/map.h"
 
 /* func_801FA7D8 */
 MATCH void Scene_DaunaMineWhelpPart1Run(void) {

@@ -1,6 +1,5 @@
 /* scena02: manor courtyard. */
 #include "scena02_00.h"
-#include "area/map.h"
 
 /* func_801F7C38 */
 MATCH static void Scene_ManorCourtyardPart1Run(void) {

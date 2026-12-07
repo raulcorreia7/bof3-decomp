@@ -1,6 +1,5 @@
 /* The skill ink steps and their sub steps. */
 #include "shop_00.h"
-#include "area/map.h"
 
 static void func_801E0F78(void);
 

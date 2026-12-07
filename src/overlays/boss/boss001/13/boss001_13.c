@@ -197,8 +197,6 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-#include "scenario/state.h"
-
 /* func_800C1FF8 */
 MATCH static void Boss_ChooseBattleEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {

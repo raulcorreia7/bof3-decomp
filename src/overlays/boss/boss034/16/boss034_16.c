@@ -248,8 +248,6 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 MATCH static void Boss_EndBattle(void) {
 }
 
-#include "gfx/prim.h"
-
 MATCH static void func_800C23D4(s32 angle) {
     SVECTOR   vec;
     VECTOR    out;
