@@ -195,6 +195,19 @@ typedef enum BattleEventEffect {
     BATTLE_EVENT_EFFECT_BATTLE_FLAG = 7, /* g_Battle.unk_F4[3] = selector; event type 39 tests it for 1 */
 } BattleEventEffect;
 
+/* Bit positions (MSB first) of BattleEventPacket.selector for BATTLE_EVENT_EFFECT_RESISTANCES;
+ * maps the 8 elemental resistances, skipping RES_INDEX_STATUS. */
+typedef enum BattleEventElement {
+    BATTLE_EVENT_ELEMENT_FIRE     = 0,
+    BATTLE_EVENT_ELEMENT_FROST    = 1,
+    BATTLE_EVENT_ELEMENT_ELECTRIC = 2,
+    BATTLE_EVENT_ELEMENT_EARTH    = 3,
+    BATTLE_EVENT_ELEMENT_WIND     = 4,
+    BATTLE_EVENT_ELEMENT_HOLY     = 5,
+    BATTLE_EVENT_ELEMENT_PSIONIC  = 6,
+    BATTLE_EVENT_ELEMENT_DEATH    = 7,
+} BattleEventElement;
+
 /* One battle event packet (0x10 bytes) of the event table at 0x800E407C: the
  * table holds four packets per enemy type record, at the type record's +0x34.
  *
@@ -934,7 +947,7 @@ void        Battle_AddMessage(u32 index, u32 record_type, u8* text);
 /* func_801DEA64 */
 void        Battle_ShowMessage(void* message_slot);
 s32         func_801DEE4C(void);
-#if defined(MATCHING)
+#if TARGET_PSX
 /* A second name for Script_Select that also passes the payload the retail call leaves in $a1. */
 void Actor_SelectScript_keep_a1(u32 selector, u32 payload);
 #else

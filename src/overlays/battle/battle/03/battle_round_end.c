@@ -410,7 +410,7 @@ MATCH void Battle_RoundEndAdvance(void) {
 /* func_801D5024 */
 MATCH void Battle_RoundEndStatuses(void) {
     switch (g_Battle.phase.sub_step) {
-        case 0: {
+        case BATTLE_ROUND_END_CHARGE_EXPIRE: {
             u8* counter = &g_Battle.phase.sub_step;
 
             *counter += 1;
@@ -420,7 +420,7 @@ MATCH void Battle_RoundEndStatuses(void) {
             *counter += 1;
         }
         /* fall through */
-        case 2: {
+        case BATTLE_ROUND_END_OVUM_HATCH: {
             u8* counter = &g_Battle.phase.sub_step;
 
             *counter += 1;
@@ -429,7 +429,7 @@ MATCH void Battle_RoundEndStatuses(void) {
             }
         }
         /* fall through */
-        case 3: {
+        case BATTLE_ROUND_END_PARTY_WAKE: {
             u8* counter = &g_Battle.phase.sub_step;
 
             *counter += 1;
@@ -438,7 +438,7 @@ MATCH void Battle_RoundEndStatuses(void) {
             }
         }
         /* fall through */
-        case 4: {
+        case BATTLE_ROUND_END_ENEMY_WAKE: {
             u8* counter = &g_Battle.phase.sub_step;
 
             *counter += 1;
@@ -447,7 +447,7 @@ MATCH void Battle_RoundEndStatuses(void) {
             }
         }
         /* fall through */
-        case 5: {
+        case BATTLE_ROUND_END_PARTY_CLARITY: {
             u8* counter = &g_Battle.phase.sub_step;
 
             *counter += 1;
@@ -456,7 +456,7 @@ MATCH void Battle_RoundEndStatuses(void) {
             }
         }
         /* fall through */
-        case 6: {
+        case BATTLE_ROUND_END_ENEMY_CLARITY: {
             u8* counter = &g_Battle.phase.sub_step;
 
             *counter += 1;
@@ -465,7 +465,7 @@ MATCH void Battle_RoundEndStatuses(void) {
             }
         }
         /* fall through */
-        case 7: {
+        case BATTLE_ROUND_END_POISON: {
             u8* counter = &g_Battle.phase.sub_step;
 
             *counter += 1;
@@ -475,7 +475,7 @@ MATCH void Battle_RoundEndStatuses(void) {
             *counter += 1;
         }
         /* fall through */
-        case 9: {
+        case BATTLE_ROUND_END_REGEN: {
             u8* counter = &g_Battle.phase.sub_step;
 
             *counter += 1;
@@ -485,7 +485,7 @@ MATCH void Battle_RoundEndStatuses(void) {
             *counter += 1;
         }
         /* fall through */
-        case 11: {
+        case BATTLE_ROUND_END_DRAGON_AP: {
             u8* counter = &g_Battle.phase.sub_step;
 
             *counter += 1;
@@ -493,12 +493,12 @@ MATCH void Battle_RoundEndStatuses(void) {
                 return;
             }
             *counter += 1;
-            goto advance; /* shared tail with case 13 */
+            goto advance; /* shared tail with BATTLE_ROUND_END_DONE */
         }
-        case 1:
-        case 8:
-        case 10:
-        case 12: {
+        case BATTLE_ROUND_END_WAIT_CHARGE:
+        case BATTLE_ROUND_END_WAIT_POISON:
+        case BATTLE_ROUND_END_WAIT_REGEN:
+        case BATTLE_ROUND_END_WAIT_DRAGON_AP: {
             u8  counter;
             u16 battle_flags;
 
@@ -512,7 +512,7 @@ MATCH void Battle_RoundEndStatuses(void) {
             }
             return;
         }
-        case 13:
+        case BATTLE_ROUND_END_DONE:
         advance:
             g_BattleSubStep = 0;
             {

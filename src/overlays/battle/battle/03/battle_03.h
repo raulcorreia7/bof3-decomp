@@ -92,6 +92,24 @@ typedef struct DropChances {
 
 ASSERT_SIZE(DropChances, 0x8);
 
+/* Sub-steps of Battle_RoundEndStatuses (g_Battle.phase.sub_step). */
+typedef enum BattleRoundEndStep {
+    BATTLE_ROUND_END_CHARGE_EXPIRE  = 0,  /* Battle_EndRound: resolve expired 3-turn charge/countdown */
+    BATTLE_ROUND_END_WAIT_CHARGE    = 1,  /* wait for charge-expire panel/animation */
+    BATTLE_ROUND_END_OVUM_HATCH     = 2,  /* hatch 5-turn Ovum (full HP/AP/willpower restore) */
+    BATTLE_ROUND_END_PARTY_WAKE     = 3,  /* Battle_RecoverPartySleep */
+    BATTLE_ROUND_END_ENEMY_WAKE     = 4,  /* Battle_RecoverEnemySleep */
+    BATTLE_ROUND_END_PARTY_CLARITY  = 5,  /* Battle_RecoverPartyConfusion */
+    BATTLE_ROUND_END_ENEMY_CLARITY  = 6,  /* Battle_RecoverEnemyConfusion */
+    BATTLE_ROUND_END_POISON         = 7,  /* Battle_ApplyPartyPoison (party and enemies) */
+    BATTLE_ROUND_END_WAIT_POISON    = 8,  /* wait for poison damage panel/animation */
+    BATTLE_ROUND_END_REGEN          = 9,  /* Battle_ApplyTurnDamage (equipment/status HP regen and drain) */
+    BATTLE_ROUND_END_WAIT_REGEN     = 10, /* wait for turn HP regen/drain animation */
+    BATTLE_ROUND_END_DRAGON_AP      = 11, /* Battle_StepBattlers (dragon form AP upkeep / revert) */
+    BATTLE_ROUND_END_WAIT_DRAGON_AP = 12, /* wait for dragon AP upkeep animation */
+    BATTLE_ROUND_END_DONE           = 13, /* reset sub_step and advance battle phase step */
+} BattleRoundEndStep;
+
 /* The two bevels of each window frame Battle_DrawFrameBevel draws, top then bottom. The frame's window tile is two
  * pixels wider than its bevel (D_801EAE50). */
 typedef enum BattleBevel {
@@ -674,8 +692,6 @@ void               Battle_DrawFadeTile(s16 x, s16 y, u8 size_index);
 void               Battle_DrawFrameBevel(s16 x, s16 y, s32 bevel_index, s32 shade);
 void               Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 shade);
 void               func_801EA59C(u8* counter, s16* budget_max, void* unused_a, void* unused_b, s16* share, u8* budget, s16* step, u8* clear_flag);
-/* func_801D9DBC */
-void               Battle_DrawTile(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans);
 /* func_801D9E9C */
 void               Battle_DrawGaugeBar(s32 x, s32 y, s32 width, s32 cap_width, u8 variant);
 /* func_801DA078 */

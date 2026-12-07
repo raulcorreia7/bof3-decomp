@@ -223,47 +223,47 @@ MATCH static void Fairy_SpawnWorker(u8 source_index, u8 task_index) {
     Area_SceneSelectRecord(D_801F24FC[SELF(Actor)->vars[2] % 6]);
     Script_DispatchSelector(SELF(Actor)->direction);
     switch (g_FairyRooms[variant_index * 8]) {
-        case 0:
+        case FAIRY_ROOM_EMPTY:
             Fairy_SetLabelRoomType0(task_index);
             break;
 
-        case 4:
+        case FAIRY_ROOM_SCHOLAR:
             Fairy_SetLabelRoomType4(task_index, record_index);
             break;
 
-        case 5:
+        case FAIRY_ROOM_MERCHANT:
             Fairy_SetLabelRoomType5(task_index, record_index);
             break;
 
-        case 6:
+        case FAIRY_ROOM_INN:
             Fairy_SetLabelRoomType6(task_index, record_index);
             break;
 
-        case 7:
+        case FAIRY_ROOM_GIFT:
             Fairy_SetLabelRoomType7(task_index);
             break;
 
-        case 8:
+        case FAIRY_ROOM_FORTUNE:
             Fairy_SetLabelRoomType8(source_index, task_index, record_index);
             break;
 
-        case 9:
+        case FAIRY_ROOM_EXPLORER:
             Fairy_SetLabelRoomType9(source_index, task_index, record_index);
             break;
 
-        case 10:
+        case FAIRY_ROOM_ANTIQUES:
             Fairy_SetLabelRoomType10(task_index, record_index);
             break;
 
-        case 11:
+        case FAIRY_ROOM_MUSIC:
             Fairy_SetLabelRoomType11(task_index, record_index);
             break;
 
-        case 12:
+        case FAIRY_ROOM_CASINO:
             Fairy_SetLabelRoomType12(task_index, record_index);
             break;
 
-        case 13:
+        case FAIRY_ROOM_COPY:
             Fairy_SetLabelRoomType13(task_index);
             break;
     }
