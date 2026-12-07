@@ -58,7 +58,7 @@ MATCH void func_801EEEE4(void) {
     PartyMember* dest;
 
     if (--SELF(PartyMember)->arg.count == 0) {
-        src                          = BATTLE_ACTIVE_WORK;
+        src                          = g_BattleEffectBattler;
         dest                         = SELF(PartyMember);
         dest->pos.x.fixed            = src->pos.x.fixed;
         dest->pos.y.fixed            = src->pos.y.fixed;

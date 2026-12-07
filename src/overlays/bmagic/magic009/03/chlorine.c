@@ -79,7 +79,7 @@ MATCH static void BMagic_ChlorineRelease(void) {
             i++;
         } while (i < 3);
         Battle_SelectActiveBattlerScript(4, 0);
-        BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
+        g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
         SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.mode += 1;

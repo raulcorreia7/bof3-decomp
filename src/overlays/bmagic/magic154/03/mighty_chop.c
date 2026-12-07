@@ -71,7 +71,7 @@ MATCH static void BMagic_MightyChopThrow(void) {
 MATCH static void BMagic_MightyChopEnd(void) {
     if (SELF(PartyMember)->arg.count == 0) {
         Battle_SelectActiveBattlerScript(4, 0);
-        BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
+        g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10U);
         SELF(PartyMember)->header.mode += 1;
     }
@@ -199,7 +199,7 @@ MATCH static void BMagic_MightyChopCopyPlay(void) {
 /* func_801EF648 */
 MATCH static void Effect_LowerTickerStepOnReady(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
-        BATTLE_ACTIVE_WORK->arg.count--;
+        g_BattleEffectBattler->arg.count--;
         SELF(PartyMember)->header.step++;
     }
 }

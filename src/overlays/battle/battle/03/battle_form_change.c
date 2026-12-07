@@ -275,15 +275,15 @@ MATCH static void Battle_StartFormRestore(void) {
 MATCH static void Battle_EndFormRestore(void) {
     u32 scale;
 
-    BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    scale = BATTLE_ACTIVE_WORK->scale.x;
+    g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
+    scale = g_BattleEffectBattler->scale.x;
     if (scale != COORD_ONE) {
-        BATTLE_ACTIVE_WORK->scale.x = scale + 0x2000;
+        g_BattleEffectBattler->scale.x = scale + 0x2000;
         return;
     }
-    BATTLE_ACTIVE_WORK->unk_48 = 0;
-    g_Game.members[BATTLE_ACTIVE_WORK->slot].u.turn.damage_flags.value &= ~BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
-    g_Game.members[BATTLE_ACTIVE_WORK->slot].u.turn.action_flags.value &=
+    g_BattleEffectBattler->unk_48 = 0;
+    g_Game.members[g_BattleEffectBattler->slot].u.turn.damage_flags.value &= ~BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
+    g_Game.members[g_BattleEffectBattler->slot].u.turn.action_flags.value &=
         ~(BATTLER_ACTION_DRAGON_FORM | BATTLER_ACTION_ABILITY_ALT_POSE | BATTLER_ACTION_DRAGON_FORM_BERSERK | BATTLER_ACTION_DRAGON_FORM_CONTROLLED);
     Effect_Reset();
 }

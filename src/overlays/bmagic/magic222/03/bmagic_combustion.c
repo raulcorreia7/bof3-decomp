@@ -149,7 +149,7 @@ MATCH void BMagic_CombustionWaveEnd(void) {
     count           = work->arg.count - 1;
     work->arg.count = count;
     if (count == 0) {
-        active = BATTLE_ACTIVE_WORK;
+        active = g_BattleEffectBattler;
         active->param.timer--;
         Effect_Reset();
     }

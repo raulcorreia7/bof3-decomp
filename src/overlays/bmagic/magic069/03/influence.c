@@ -181,7 +181,7 @@ MATCH static void BMagic_InfluenceRightRingEnd(void) {
     next        = work->timer - 2;
     work->timer = next;
     if (next == 8) {
-        BATTLE_ACTIVE_WORK->param.timer--;
+        g_BattleEffectBattler->param.timer--;
         Effect_Reset();
     }
 }
@@ -225,7 +225,7 @@ MATCH static void BMagic_InfluenceLeftRingApproach(void) {
     SELF(PartyMember)->vars[0] = count;
     SELF(PartyMember)->screen_x.value += count;
     if (SELF(PartyMember)->vars[0] == 0) {
-        BATTLE_ACTIVE_WORK->param.timer -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }

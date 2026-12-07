@@ -131,8 +131,8 @@ MATCH static void BMagic_LeechPowerSignal(void) {
     count                    = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = count;
     if (count == 0) {
-        BATTLE_ACTIVE_WORK->param.timer = 1;
-        SELF(PartyMember)->header.step  = SELF(PartyMember)->header.step + 1;
+        g_BattleEffectBattler->param.timer = 1;
+        SELF(PartyMember)->header.step     = SELF(PartyMember)->header.step + 1;
     }
 }
 

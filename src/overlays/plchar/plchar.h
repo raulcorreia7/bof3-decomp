@@ -12,9 +12,6 @@
 #define CHARACTER_FACING_BACK FACING_RIGHT
 #endif
 
-/* The type-0 loader copies the character program to 0x801CE400 and compares its first word, 33 + the name-order ordinal (0x21-0x33), with the archive TOC cache; code follows at +0x04. */
-#define PLCHAR_PROGRAM_FIRST                                     33
-
 /* Runs one route step's script: when the facing index has reached the direction byte, it selects the script id for the turn (0x40 at the back facing, 0x41 at the away facing) and advances the task state. */
 #define CHAR_RUN_STEP_SCRIPT(FACING_SCRIPT_40, FACING_SCRIPT_41) CHAR_RUN_STEP_CASES(FACING_SCRIPT_40, 0x40, FACING_SCRIPT_41, 0x41)
 

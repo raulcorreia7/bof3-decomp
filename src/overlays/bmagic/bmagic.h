@@ -156,7 +156,7 @@ typedef Pos2 BMagicTrailPoint;
     }
 
 /* Decrement the active effect ticker. */
-#define BMAGIC_TICK_EFFECT_WORK() (BATTLE_ACTIVE_WORK->param.timer--)
+#define BMAGIC_TICK_EFFECT_WORK() (g_BattleEffectBattler->param.timer--)
 
 /* Kept: as an inline taking the table by value the frame is 56 bytes where retail has 48 (func_801EEC1C in magic086). */
 #define BMAGIC_DISPATCH_STEP_HANDLERS(table, field) \
@@ -240,7 +240,7 @@ static inline void BMagic_CountDownEffectTimer(u8 step) {
     count       = work->timer - 1;
     work->timer = count;
     if (count == 0) {
-        active = BATTLE_ACTIVE_WORK;
+        active = g_BattleEffectBattler;
         active->param.timer--;
         Effect_Reset();
     }

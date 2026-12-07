@@ -284,7 +284,7 @@ MATCH static void BMagic_SilenceOrbitSpin(void) {
     }
     if (SELF(PartyMember)->vars[0] == 0) {
         if (SELF(PartyMember)->pick.variant != 0) {
-            BATTLE_ACTIVE_WORK->param.timer -= 1;
+            g_BattleEffectBattler->param.timer -= 1;
             SELF(PartyMember)->header.flags = 0;
             SELF(PartyMember)->header.mode  = 0;
             SELF(PartyMember)->header.step  = 0;
@@ -301,7 +301,7 @@ MATCH static void BMagic_SilenceOrbitWait(void) {
     PartyMember* active;
     PartyMember* work;
 
-    active = BATTLE_ACTIVE_WORK;
+    active = g_BattleEffectBattler;
     if (active->param.timer == 130) {
         work              = SELF(PartyMember);
         work->header.step = work->header.step + 1;
@@ -315,7 +315,7 @@ MATCH static void BMagic_SilenceOrbitEnd(void) {
     timer                    = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer;
     if (!(timer & BYTE_MASK)) {
-        BATTLE_ACTIVE_WORK->param.timer -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;
@@ -333,9 +333,9 @@ MATCH static void BMagic_SilenceTriangleRun(void) {
 
 /* func_801EFE04 */
 MATCH static void BMagic_SilenceRiseStart(void) {
-    SELF(PartyMember)->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = BATTLE_ACTIVE_WORK->pos.z.fixed;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     if (SELF(PartyMember)->header.mode == 2) {
         SELF(PartyMember)->param.timer = 0;
     } else {

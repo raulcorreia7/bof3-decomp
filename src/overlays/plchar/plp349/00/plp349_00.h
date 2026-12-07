@@ -9,9 +9,6 @@
 #define CHAR_CELL_PROBE              PlChar_SpawnLinkedFromCell
 #define CHAR_PERSONAL_ACTION_HAS_CUE 0
 
-/* The tail callback table's entry count in this image. */
-#define PLCHAR_STEP_TABLE_COUNT      22
-
 /* D_801CF5EC */
 extern Callback g_PlCharTeepoRouteStepHandlers[];
 

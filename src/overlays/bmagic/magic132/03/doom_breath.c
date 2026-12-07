@@ -162,7 +162,7 @@ MATCH static void BMagic_DoomBreathOrbEnd(void) {
     SELF(PartyMember)->vars[4] -= 1;
     SELF(PartyMember)->vars[5] -= 2;
     if (SELF(PartyMember)->vars[4] == 0) {
-        BATTLE_ACTIVE_WORK->param.timer = 0xFF;
+        g_BattleEffectBattler->param.timer = 0xFF;
         Effect_Reset();
     }
 }

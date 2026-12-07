@@ -26,7 +26,7 @@ SEAMS = {"include/match/match.h", "include/psx/mem.h"}
 MEMORY_SEAM = ("include/psx/",)
 CONDITIONAL = re.compile(r"^\s*#\s*(?:if|ifdef|ifndef|elif)\b(.*)")
 PLATFORM = re.compile(
-    r"\b(?:MATCHING|NON_MATCHING|BOF3_PORT|BOF3_ASM_MATCH|M2CTX|PERMUTER|PORT_\w+|__GNUC__|__clang__|_MSC_VER|__STDC__|"
+    r"\b(?:MATCHING|NON_MATCHING|BOF3_PORT|M2CTX|PORT_\w+|__GNUC__|__clang__|_MSC_VER|__STDC__|"
     r"__STDC_VERSION__|__cplusplus|__linux__|_WIN32|__APPLE__|__mips__|__psx__|__x86_64__|__i386__)\b"
 )
 DIALECT = re.compile(

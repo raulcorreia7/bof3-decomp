@@ -45,7 +45,6 @@
 #define GAME_AREA_ID_ADDR        0x80143F00  /* the u16 world id; MEM reads it non-volatile to match retail */
 #define AREA_MESSAGE_REQUEST     0xD8        /* the message UI_MessageRunArea starts */
 
-#define SCRATCH_WORK             SP_REF(volatile Actor*, 0x44u)
 #define GAME_ENTITY_COUNTER      SP_REF(s16, 0x0u)
 #define GAME_ENTITY_ENTRY_DATA   SP_REF(u16, 0x2u)
 #define ENTITY_MAX               30

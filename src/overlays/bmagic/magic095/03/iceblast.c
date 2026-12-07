@@ -335,7 +335,7 @@ MATCH void func_801F0018(void) {
 MATCH static void func_801F0070(void) {
     u8 counter;
 
-    if (BATTLE_ACTIVE_WORK->header.mode == 3) {
+    if (g_BattleEffectBattler->header.mode == 3) {
         counter                      = SELF(PartyMember)->arg.count - 1;
         SELF(PartyMember)->arg.count = counter;
         if (!(counter & BYTE_MASK)) {

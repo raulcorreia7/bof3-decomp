@@ -101,10 +101,10 @@ MATCH static void BMagic_EnlightenRaysUpdate(void) {
 
 /* func_801EF074 */
 MATCH static void BMagic_EnlightenRaysPlace(void) {
-    SELF(PartyMember)->facing      = BATTLE_ACTIVE_WORK->facing;
-    SELF(PartyMember)->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = BATTLE_ACTIVE_WORK->pos.z.fixed;
+    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     BMagic_EnlightenAnchorToActor(g_Self);
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->timer     = 0;
@@ -154,7 +154,7 @@ MATCH static void BMagic_EnlightenRingShrink(void) {
     SELF(PartyMember)->arg.count += SELF(PartyMember)->param.timer;
     SELF(PartyMember)->timer -= 12;
     if (SELF(PartyMember)->param.timer == 0) {
-        BATTLE_ACTIVE_WORK->param.timer -= 1;
+        g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }
 }

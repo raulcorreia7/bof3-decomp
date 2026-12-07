@@ -84,7 +84,7 @@ MATCH static void BMagic_SleepChildFade(void) {
     SELF(PartyMember)->arg.count = SELF(PartyMember)->arg.count + 1;
     SELF(PartyMember)->timer     = SELF(PartyMember)->timer - 1;
     if (SELF(PartyMember)->timer == 0) {
-        active              = BATTLE_ACTIVE_WORK;
+        active              = g_BattleEffectBattler;
         active->param.timer = 255;
         Effect_Reset();
     }

@@ -468,7 +468,7 @@ decomp-specific cases stay:
 
 - a `FAKE:` note on a fake helper;
 - `@bug`;
-- legal text and tool directives (`clang-format off`, the `M2CTX` and `PERMUTER` guards);
+- legal text and tool directives (`clang-format off`, the `M2CTX` guard);
 - failed attempts in `config/attempts.jsonl`, never in source.
 
 - above a type or table → what it is in the game, units or ranges, when the name cannot say them

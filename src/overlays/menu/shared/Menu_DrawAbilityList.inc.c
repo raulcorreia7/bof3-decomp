@@ -24,7 +24,6 @@
 
 /* The flags argument of UI_SpriteDraw and UI_SpriteDrawRun, and the dim-icon flag of UI_ListDrawAbilityRow. */
 #define MENU_ABILITY_LIST_SPRITE_FLAGS  1
-#define MENU_ABILITY_LIST_ICON_ENABLED  0
 #define MENU_ABILITY_LIST_ICON_DIMMED   1
 
 MATCH static void Menu_DrawAbilityList(MenuListPanel* panel) {
