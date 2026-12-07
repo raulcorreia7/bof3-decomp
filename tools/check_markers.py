@@ -5,7 +5,7 @@ The rule is in include/match/match.h: every lifted function starts its definitio
 marker. ``MATCH`` marks a body that compiles in the default build. ``NON_MATCHING`` marks a
 draft, which must sit under ``#ifdef NON_MATCHING`` with its ``INCLUDE_ASM`` in the ``#else``.
 ``HAND_ASM`` marks the C equivalent of a function the original programmer wrote in assembly. It
-sits under ``#if HAND_ASM_MODEL`` (the model builds under ``NON_MATCHING`` or ``BOF3_PORT``), is
+sits under ``#if HAND_ASM_MODEL`` (the model builds under ``NON_MATCHING`` or ``-DHAND_ASM_MODEL=1``), is
 required for every function in ``asm/*/hand/`` and is allowed nowhere else.
 ``--diff REF`` runs the same whole-tree marker scan and fails a new ``#ifdef NON_MATCHING`` draft:
 every function is matched, so none may land.

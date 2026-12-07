@@ -169,7 +169,7 @@ def harness(tmp_path_factory: pytest.TempPathFactory) -> Path:
         "-std=gnu89",
         "-w",
         "-funsigned-char",
-        "-DBOF3_PORT",
+        "-DHAND_ASM_MODEL=1",
         "-DLANGUAGE_C",
         "-D_LANGUAGE_C",
         "-O1",
