@@ -614,7 +614,7 @@ extern void Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
 extern void Menu_DrawCardPanel(s32 x, s32 y, u8 flags, u8 row, u8 active);
 /* func_801E16BC */
 void        Menu_ConfigOpen(void);
-void        SAVE_DrawSlot(u8 index, s32 x, s32 y, SaveSlotRow* slot);
+void        SAVE_DrawSlot(u8 index, s32 left, s32 top, SaveSlotRow* slot);
 /* func_801E18D0 */
 void        Menu_ConfigChooseHeader(void);
 /* func_801E1C20 */
@@ -1107,13 +1107,14 @@ s32  func_801E7EBC(u8 character_index, u8 record_index);
 s32  func_801E8BA0(void);
 
 void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values);
-/* func_801E7608 */
-void Menu_DrawBackdrop(void);
 
-/* func_801D2C7C */
-void Menu_StartCardsHighlight(void);
-
-/* func_801D7240 */
-void Menu_StartCursorReset(void);
+/* step values of g_MenuCampStepHandlers: one per handler. */
+typedef enum MenuCampStep {
+    MENU_CAMP_STEP_INIT             = 0,
+    MENU_CAMP_STEP_UPDATE_CHOICE    = 1,
+    MENU_CAMP_STEP_UPDATE           = 2,
+    MENU_CAMP_STEP_UPDATE_LOAD_GAME = 3,
+    MENU_CAMP_STEP_EXIT             = 4,
+} MenuCampStep;
 
 #endif

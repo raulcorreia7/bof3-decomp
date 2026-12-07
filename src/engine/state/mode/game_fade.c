@@ -10,7 +10,7 @@ MATCH void Game_FadeDispatchWhite(void) {
 MATCH void Game_FadeStartWhite(void) {
     g_CurrentActor->fade_slot = GFX_PaletteAllocFade(SELF(u8), COLOR_CHANNEL_MAX, COLOR_CHANNEL_MAX, COLOR_CHANNEL_MAX, 1);
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    SELF(Actor)->vars[1] = 1;
+    SELF(Actor)->vars[1] = GAME_FADE_WHITE_STEP_UPDATE;
 }
 
 /* func_801A3648 */
@@ -34,7 +34,7 @@ MATCH void Game_FadeWhiteUpdate(void) {
         GFX_PaletteFreeFade(index);
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_FADE_WHITE;
         SELF(Actor)->header.mode = SELF(Actor)->vars[0];
-        SELF(Actor)->vars[1]     = 0;
+        SELF(Actor)->vars[1]     = GAME_FADE_WHITE_STEP_START;
     }
 }
 
@@ -46,7 +46,7 @@ MATCH void Game_FadeDispatchBlack(void) {
 /* func_801A3818 */
 MATCH void Game_FadeStartBlack(void) {
     g_CurrentActor->fade_slot = GFX_PaletteAllocFade(SELF(u8), 0, 0, 0, 1);
-    SELF(Actor)->vars[1]      = 1;
+    SELF(Actor)->vars[1]      = GAME_FADE_BLACK_STEP_UPDATE;
 }
 
 /* func_801A386C */
@@ -67,7 +67,7 @@ MATCH void Game_FadeBlackUpdate(void) {
         GFX_PaletteFreeFade(index);
         GAME_WORK_AREA_PTR->interaction_flags = GAME_WORK_AREA_PTR->interaction_flags & ~ACTOR_INTERACTION_FADE_BLACK;
         SELF(Actor)->header.mode              = SELF(Actor)->vars[0];
-        SELF(Actor)->vars[1]                  = 0;
+        SELF(Actor)->vars[1]                  = GAME_FADE_BLACK_STEP_START;
     }
 }
 
