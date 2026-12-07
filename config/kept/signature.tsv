@@ -186,7 +186,6 @@ src/overlays/area/area170/13/area170_13.c	Area_HeShellsSetMap	implicit-declarati
 src/overlays/area/area174/13/Actor_RunScriptRowStep.h	Area_MyriaRoomTurnRightStep	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/area/area189/13/area189_13.c	Area_DesertMapLeaderStart	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/area/area189/13/area189_13.c	Area_DesertMapStepArrive	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/area/area199/13/area199_13.c	Area_DrawRisingGlow	implicit-declaration	kept: a prototype of Area_EndSaveDiscDraw (u8 shade) narrows the argument; the image bytes differ (first differing instruction not measured)
 src/overlays/area/shared/Area_DrawRadialLight.inc.c	Area_DrawRadialLight	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/area/shared/Area_FloorTiles.inc.c	Area_FloorTilesDraw	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/shared/Area_WalkByPad.inc.c	Area_SteelBeachWalkLeaderByPad	implicit-declaration	kept: the callee is named by its address (func_801B0DFC, func_801BDF08) while its definition carries another name; not a prototype job
@@ -196,7 +195,6 @@ src/overlays/battle/battle/03/battle_ability_select.c	Battle_TurnAbilityStart	ar
 src/overlays/battle/battle/03/battle_ability_select.c	Battle_TurnItemStart	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/battle/battle/15/battle_damage_rules.c	Battle_PickAbility	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/battle/battle/15/battle_damage_rules.c	Battle_RollKyrieHit	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/battle/battle/15/battle_menu_draw.c	Battle_DrawGeneList	implicit-declaration	kept: a prototype of Battle_DrawSelectionFrame (s16/u8 parameters) narrows the arguments; the image grows and no longer links
 src/overlays/battle/battle/15/battle_menu_draw.c	func_800B2C90	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/bmagic/bmagic.h	BMagic_FrostWait	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/bmagic/bmagic.h	BMagic_IceblastEnd	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
@@ -277,7 +275,6 @@ src/overlays/boss/boss055/16/boss055_16.c	func_800C27E8	implicit-declaration	the
 src/overlays/boss/shared/Boss_EndBattleSet2.inc.c	Boss_EndBattle	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/boss/shared/Boss_RaiseEffectPlaying.inc.c	Boss_RaiseEffectPlaying	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/commu/commu01/07/fairy_scene.c	Fairy_DrawChannelBox	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/commu/commu02/08/fairy_casino.c	Fairy_DrawFairySlotRow	implicit-declaration	kept: a prototype of Fairy_DrawCellSprite (s16 parameters) narrows the arguments; the image bytes differ (first differing instruction not measured)
 src/overlays/commu/commu02/08/fairy_casino.c	Fairy_NameFairyEntryEdit	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/menu/bate/00/equip_windows.c	Menu_DrawCharacterWindow	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/menu/shared/Menu_DrawExperienceWindow.inc.c	Menu_DrawExpWindow	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
