@@ -212,7 +212,7 @@ MATCH void Menu_UpdateFormation(void) {
         MenuPanelTask* closed;
 
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        closed         = &g_CursorFramePanel;
+        closed         = &g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME];
         closed->active = 0;
         D_80148600     = 0;
         if (g_FormationPickColumn != 0x7F) {
@@ -352,7 +352,7 @@ MATCH void Menu_UpdatePartyChange(void) {
 
     clut = &g_SaveData.window_clut;
     Menu_DrawClutStrip(*clut);
-    frame                                                       = &g_CursorFramePanel;
+    frame                                                       = &g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME];
     frame->active                                               = 0;
     frame[1].active                                             = 0;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].pos.vx        = D_801EC548[D_80148659][D_80148658[0]].x;
@@ -441,7 +441,7 @@ MATCH void Menu_UpdatePartyChange(void) {
             return;
         }
         D_80148654                = 5;
-        g_CursorFramePanel.active = 0;
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].active = 0;
         g_UIPanelTasks[20].active = 0;
         g_UIPanelTasks[12].state  = 1;
         D_80148652 += 1;

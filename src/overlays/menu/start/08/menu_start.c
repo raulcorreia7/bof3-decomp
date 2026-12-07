@@ -167,10 +167,10 @@ MATCH void Menu_StartInit(void) {
     D_80148664 = 0;
     D_8014866A = 0;
     D_80148669 = 0;
-    D_80148668 = 0;
+    D_80148668[0] = 0;
     D_80148665 = 0;
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
-        ((s8*)&D_80148668)[i] = 0;
+        D_80148668[i] = 0;
     }
     for (i = 0; i < g_Game.party_size; i++) {
         Char_RebuildStats(&g_Characters[g_CharSlot[g_PartyFieldOrder[i]]]);
@@ -676,7 +676,7 @@ MATCH static void Menu_StartOpenStatsPanels(void) {
 MATCH static void Menu_StartOpenEquipmentPanel(void) {
     EXTERN_PARTY_CURSOR_S8;
     u8  i;
-    s8* panel;
+    MenuPanelTask* panel;
 
     for (i = 0; i < (Party_CountOrder(PARTY_ORDER_FIELD)); i++) {
         if (i == D_80148656) {
@@ -687,19 +687,19 @@ MATCH static void Menu_StartOpenEquipmentPanel(void) {
             g_UIPanelTasks[i + MENU_PANEL_CARD_FIRST].state = 5;
         }
     }
-    panel                    = &D_8014854C;
+    panel                    = &g_StartEquipPanel;
     g_UIPanelTasks[15].panel = 6;
     g_UIPanelTasks[15].mode  = MENU_START_MODE_EQUIPMENT;
     g_UIPanelTasks[15].state = 2;
-    *panel                   = 1;
-    panel += 0x24;
+    panel->active            = 1;
+    panel++;
     g_UIPanelTasks[15].pos.vx         = BATTLE_PARTY_STRIDE;
     g_UIPanelTasks[15].pos.vy         = 116;
     g_UIPanelTasks[16].mode           = 7;
     g_UIPanelTasks[16].panel          = 6;
     g_BattleChoicePhase               = 2;
     g_UIPanelTasks[15].v.member.order = D_80148656;
-    *panel                            = 1;
+    panel->active                     = 1;
     /* D_80148574 stays an address symbol: a g_UIPanelTasks[16] view changes the code. */
     D_80148574                        = -100;
     g_UIPanelTasks[16].pos.vy         = 120;
@@ -707,8 +707,8 @@ MATCH static void Menu_StartOpenEquipmentPanel(void) {
     g_UIPanelTasks[16].v.member.order = D_80148656;
     g_UIPanelTasks[17].panel          = 6;
     D_80148597                        = 2;
-    panel += 0x24;
-    *panel                            = 1;
+    panel++;
+    panel->active                     = 1;
     D_80148598                        = -100;
     g_UIPanelTasks[17].pos.vy         = 168;
     g_UIPanelTasks[17].v.member.order = D_80148656;

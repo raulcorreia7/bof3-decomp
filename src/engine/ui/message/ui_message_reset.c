@@ -7,7 +7,7 @@ MATCH void UI_MessageReset(void) {
     u8  value;
     u8* stream;
 
-    base = (u8*)&g_UIWindowChannel;
+    base = (u8*)&g_UIMessageState.flags;
     /* FAKE: opaque base keeps one register for the -4..0x2A record accesses (match.h operand fake-match helper). */
     FAKE_OPAQUE(base);
     base[-4]               = 0;

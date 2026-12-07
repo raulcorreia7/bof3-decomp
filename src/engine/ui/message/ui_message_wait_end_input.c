@@ -6,7 +6,7 @@ MATCH void UI_MessageWaitEndInput(void) {
     u8  step;
     u16 window_flags;
 
-    if ((g_PadStates[0].pressed != 0) || ((*(s32*)&g_UIWindowChannel & (FRONTEND_FLAG_ADVANCE_REQUEST | FRONTEND_FLAG_MODE_LATCH)) != 0)) {
+    if ((g_PadStates[0].pressed != 0) || ((*(s32*)&g_UIMessageState.flags & (FRONTEND_FLAG_ADVANCE_REQUEST | FRONTEND_FLAG_MODE_LATCH)) != 0)) {
         panel_state  = g_UIPanelTasks[0].state;
         /* FAKE: g_UIMessageStep is a one-byte scalar elsewhere; this unit reads it as an array element. */
         step         = MEM(u8, (u32)&g_UIMessageState.step);

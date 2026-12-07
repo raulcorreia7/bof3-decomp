@@ -274,7 +274,7 @@ MATCH static void Battle_GeneLeftListPick(void) {
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
     }
-    cursor_words = (u16*)&g_BattleTargetCursorCol;
+    cursor_words = (u16*)&g_UIPanelTasks[18].u.battle;
     /* FAKE: hides the constant base from cse so the row word stays 2(a2). */
     FAKE_OPAQUE(cursor_words);
     cursor_col   = cursor_words[0];
@@ -697,7 +697,7 @@ MATCH static void Battle_GeneRightListPick(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
     }
 
-    cursor = (BattleMenuCursor*)&D_801485EC;
+    cursor = (BattleMenuCursor*)&g_UIPanelTasks[19].u.battle;
     /* FAKE: hides the constant base from cse; with the pin it keeps 2(a2) (pure-C best 72.73%). */
     FAKE_OPAQUE(cursor);
     cursor_index = cursor->index;
@@ -912,7 +912,7 @@ MATCH static void func_800A60DC(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
     }
 
-    cursor_words = (u16*)&D_801485EC;
+    cursor_words = (u16*)&g_UIPanelTasks[19].u.battle;
     /* FAKE: hides the constant base from cse so the row word stays 2(a2), pure-C best 76.28%. */
     FAKE_OPAQUE(cursor_words);
     cursor_col   = cursor_words[0];
@@ -1050,7 +1050,7 @@ MATCH static void Battle_GeneEditLeftListPick(void) {
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
     }
-    cursor_words = (u16*)&g_BattleTargetCursorCol;
+    cursor_words = (u16*)&g_UIPanelTasks[18].u.battle;
     /* FAKE: hides the constant base from cse so the row word stays 2(a2). */
     FAKE_OPAQUE(cursor_words);
     cursor_col   = cursor_words[0];
