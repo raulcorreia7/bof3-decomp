@@ -184,6 +184,7 @@ MATCH void Battle_RunResultReload(void) {
     g_BattleResultReloadSubStepHandlers[g_Battle.phase.sub_step]();
 }
 
+/* func_801D6F28 */
 MATCH void Battle_ReloadPartySprites(void) {
     u8 i;
 
@@ -226,6 +227,7 @@ MATCH void Battle_ReloadPartySprites(void) {
     }
 }
 
+/* func_801D7108 */
 MATCH void Battle_ReloadAreaAudio(void) {
     if (EMI_IsReady() != 0) {
         volatile u8* state = &g_Battle.phase.sub_step;
@@ -249,6 +251,7 @@ MATCH void Battle_RunResultWriteBack(void) {
     g_BattleResultWriteBackSubStepHandlers[g_Battle.phase.sub_step]();
 }
 
+/* func_801D71E0 */
 MATCH void Battle_ReloadFieldText(void) {
     /* FAKE: volatile-drop cast lets the scheduler hoist the
      * epilogue load above the store. */
@@ -262,6 +265,7 @@ MATCH void Battle_ReloadFieldText(void) {
     *state = *state + 1;
 }
 
+/* func_801D7234 */
 MATCH void Battle_ReloadMusicBank(void) {
     u32          action;
     u8           unk_02;

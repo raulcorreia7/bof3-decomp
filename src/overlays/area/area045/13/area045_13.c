@@ -2,6 +2,7 @@
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
+/* func_801F2C38 */
 MATCH void Fishing_ShowLocation(void) {
     s8*            state;
     s16*           pos;
