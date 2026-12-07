@@ -1,6 +1,8 @@
 /* area173: one source file; the bytes show no boundary inside this image. */
 #include "area173_14.h"
 
+static void Area_MyriaStationSetTileCodes(s32 index, s32 flag);
+
 static void Area_MyriaStationCopyRect(s32 source_y, s32 dest_y);
 static void Area_MyriaStationDoorDrawPart(s32 frame);
 static void Area_MyriaStationPanelDraw(s32 half, s32 value);
@@ -66,7 +68,7 @@ MATCH void func_801F2EF0(void){AREA_CYCLE_FRAME(0x18, 0xC0)}
 MATCH static void func_801F2FA8(void){AREA_CYCLE_FRAME(0x1C, 0)}
 
 /* func_801F3060 */
-MATCH void Area_MyriaStationSetTileCodes(s32 index, s32 flag) {
+MATCH static void Area_MyriaStationSetTileCodes(s32 index, s32 flag) {
     u8   first_codes[2][3];
     u8   codes[2][3];
     u32* entry;

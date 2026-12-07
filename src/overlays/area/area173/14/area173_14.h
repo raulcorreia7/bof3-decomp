@@ -69,8 +69,6 @@ extern PartyMemberMessages g_PartyMemberMessages[2];
 
 /* The mode byte the request handler writes. */
 
-/* func_801F3060 */
-void Area_MyriaStationSetTileCodes(s32 index, s32 flag);
 
 /* Steps the cycling frame timer and copies the frame row at table offset to dest_y every sixth tick. */
 #define AREA_CYCLE_FRAME(offset, dest_y)                                                  \
