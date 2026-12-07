@@ -1,5 +1,6 @@
 /* The shop screen steps: buying, selling, price percent and equipping a bought item. */
 #include "shop_00.h"
+#include "menu/save_data.h"
 
 static void func_801D3710(void);
 static void Shop_PickPricePercent(u16* result_code);
@@ -408,7 +409,7 @@ MATCH void Shop_BuyConfirm(void) {
             u32* zenny;
 
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-            zenny = &g_Zenny;
+            zenny = &g_SaveData.zenny;
             *zenny -= g_ShopItemPrice * g_ShopItemCount;
             Item_Add(g_ShopItemCategory, g_ShopItemId, g_ShopItemCount, 0);
             stock = Item_GetIcon(g_ShopItemCategory, g_ShopItemId);
@@ -854,7 +855,7 @@ MATCH void Shop_SellConfirm(void) {
     if (*pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
         if (*toggle != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-            wallet  = &g_Zenny;
+            wallet  = &g_SaveData.zenny;
             price   = *wallet + g_ShopItemCount * g_ShopItemPrice;
             *wallet = price;
             if (price > 9999999) {

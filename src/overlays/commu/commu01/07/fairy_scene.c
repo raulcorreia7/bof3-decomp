@@ -1,4 +1,5 @@
 #include "commu01_07.h"
+#include "menu/save_data.h"
 
 #include "overlays/commu/shared/Commu_CursorTriangle.inc.c"
 
@@ -524,7 +525,7 @@ MATCH static void Fairy_Commu01ConfirmRoom(void) {
                 stale = 1;
             }
             if (stale) {
-                rec = &g_SceneEventSelection;
+                rec = &g_SaveData.scene_event.selection;
                 for (i = 0; i < FAIRY_JOB_COUNT; i++) {
                     if (g_FairyJobs[i].type == *rec) {
                         anchor                         = COMMU_REQUEST_ANCHOR(rec);
@@ -533,13 +534,13 @@ MATCH static void Fairy_Commu01ConfirmRoom(void) {
                         g_FairyJobs[i].progress_anchor = anchor;
                     }
                 }
-                sel                      = &g_SceneEventSelection;
+                sel                      = &g_SaveData.scene_event.selection;
                 index                    = *sel - 1;
                 D_801457AB[index][0]     = 0;
                 index                    = *sel - 1;
                 (&D_801457AC)[index * 2] = g_BattleCount;
             }
-            cursor                      = &g_SceneEventSelection;
+            cursor                      = &g_SaveData.scene_event.selection;
             /* The room-type byte leads the row the grid-line column starts. */
             D_801457A9[*cursor - 1][-1] = D_801D4E28 + 4;
             D_801457A9[*cursor - 1][0]  = D_801D4E2C;
@@ -563,7 +564,7 @@ MATCH static void Fairy_Commu01ConfirmRoom(void) {
         }
     }
     Fairy_DrawOverview();
-    row = &g_SceneEventSelection;
+    row = &g_SaveData.scene_event.selection;
     Fairy_DrawCellFrame(*row, 1);
     Fairy_GetJobPos(&x, &y, *row, 0);
     Fairy_DrawCursor(x, y, 1);
@@ -1086,7 +1087,7 @@ MATCH static void Fairy_DrawTypeMenu(s16 x, s16 y, u8 mode) {
     s32 span;
     u8* count;
 
-    count  = &D_801455C3;
+    count  = &g_SaveData.fairy_job_progress;
     height = *count << 4;
     span   = height;
     if (mode == 0) {

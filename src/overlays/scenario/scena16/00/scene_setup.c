@@ -1,5 +1,6 @@
 /* scena16: one source file; the bytes show no boundary inside this image. */
 #include "scena16_00.h"
+#include "menu/save_data.h"
 #include "area/map.h"
 
 static void Scene_RestorePalette(void);
@@ -180,7 +181,7 @@ MATCH static void func_801F7188(void) {
         Scene_RestorePalette();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 19));
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 20));
-        sel_ptr   = &g_SndBGMId;
+        sel_ptr   = &g_SaveData.snd_bgm_id;
         selection = *sel_ptr;
 
         if (selection != 0xFFu) {

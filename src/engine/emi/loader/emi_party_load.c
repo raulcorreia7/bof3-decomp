@@ -1,5 +1,6 @@
 /* The party archive, code and family loads. */
 #include "engine/slus/slus.h"
+#include "menu/save_data.h"
 
 static u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c);
 
@@ -66,7 +67,7 @@ MATCH static u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c) {
     u8*       current;
     const u8* archive;
 
-    loaded                      = &g_EmiLoadedCharacterIndex;
+    loaded                      = &g_SaveData.emi_loaded_character_index;
     party                       = g_ScratchPad.cells.bytes;
     *party                      = member_a;
     g_ScratchPad.cells.bytes[1] = member_b;
@@ -75,7 +76,7 @@ MATCH static u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c) {
         for (i = 0; i < 3; i++, party++) {
             member = *party;
             if (member != GAME_NONE) {
-                current = &g_EmiLoadedCharacterIndex;
+                current = &g_SaveData.emi_loaded_character_index;
                 archive = D_80181B34[*current & EMI_LOADED_INDEX_MASK];
                 for (j = 0; j < 3; j++, archive++) {
                     if (member == *archive) {
@@ -152,7 +153,7 @@ MATCH void EMI_ArchiveLoadFamily(u8 index, u8 family) {
 
     archive_index = index;
     if (family != 3u) {
-        hint = &g_EmiLoadedCharacterIndex;
+        hint = &g_SaveData.emi_loaded_character_index;
         if (family == 0u) {
             *hint = index | EMI_LOADED_PL;
         } else {

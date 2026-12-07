@@ -1,5 +1,6 @@
 /* The game mode updates: field, area load, camp menu, menu and battle. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 /* func_80196F78 */
 MATCH void Game_UpdateCampMenu(void) {
@@ -183,7 +184,7 @@ MATCH void Game_UpdateField(void) {
             D_80145E9B              = 0;
             D_80145FDB              = 0;
             D_8014611B              = 0;
-            counter                 = &g_BattleCount;
+            counter                 = &g_SaveData.battle_count;
             g_GameEntryState        = GAME_MODE_BATTLE;
             g_GameEntrySubstate     = 0;
             (*counter)++;

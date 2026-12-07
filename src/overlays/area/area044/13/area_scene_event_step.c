@@ -61,7 +61,7 @@ MATCH void func_801F3740(void) {
             SND_SEPlay((g_SceneEventStep == 1) ? EMI_SE_ID(SND_BANK_AREA, 0x0E) : EMI_SE_ID(SND_BANK_AREA, 1));
             g_SceneEventStep = 11;
         tail:
-            step = &g_SceneEventStep;
+            step = &g_SaveData.scene_event.step;
             if (*step != 11) {
                 if (*step == 1) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));

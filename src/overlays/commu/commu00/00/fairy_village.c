@@ -1,4 +1,5 @@
 #include "commu00_00.h"
+#include "menu/save_data.h"
 
 static void Fairy_RaiseType4BaseLevel(void);
 
@@ -236,7 +237,7 @@ MATCH static void Fairy_RaiseType4SubtypeLevel(void) {
             }
         }
         if ((count & BYTE_MASK) != 0) {
-            level = &D_801455C4;
+            level = &g_SaveData.fairy_culture;
             wait  = (D_801F2514[*level] - total);
             if (wait <= 0) {
                 wait = 1;
@@ -322,7 +323,7 @@ MATCH void Fairy_ProgressType5Rooms(void) {
     s16  limit;
 
     group_number      = 1;
-    battle_count_ptr  = &g_BattleCount;
+    battle_count_ptr  = &g_SaveData.battle_count;
     timer_ptr         = battle_count_ptr + 0x780 / sizeof(u32);
     group_byte_offset = 0;
     do {
@@ -568,7 +569,7 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
     u32  queue_entry_offset;
 
     group_number      = 1;
-    battle_count_ptr  = &g_BattleCount;
+    battle_count_ptr  = &g_SaveData.battle_count;
     /* The first room's progress anchor, save offset 0xED4; a g_SaveData member changes the code size. */
     timer_ptr         = battle_count_ptr + 0x780 / sizeof(u32);
     group_byte_offset = 0;
@@ -647,7 +648,7 @@ MATCH static void Fairy_JoinVillage(void) {
         index -= FAIRY_VILLAGE_COUNT;
     }
     one       = 1;
-    count_ptr = &g_BattleCount;
+    count_ptr = &g_SaveData.battle_count;
     /* The job names sit at save offset 0xF10; a g_SaveData member changes the code size. */
     dest      = (u8*)count_ptr + 0x7BC;
     src       = g_Fairies[0];

@@ -1,5 +1,6 @@
 /* The inn steps after the save: the wait for the message and the answer, closing the inn and the camp rest. */
 #include "shop_00.h"
+#include "menu/save_data.h"
 #include "area/map.h"
 
 /* func_801D5E88 */
@@ -140,7 +141,7 @@ MATCH void Shop_CampRestRestoreArea(void) {
             }
         }
     } else {
-        selection_ptr  = &g_SndBGMId;
+        selection_ptr  = &g_SaveData.snd_bgm_id;
         *selection_ptr = 0xFF;
         selection      = 0;
         if (g_GameAreaId == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
