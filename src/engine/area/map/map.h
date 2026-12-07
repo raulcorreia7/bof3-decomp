@@ -83,7 +83,7 @@ s32         Area_CellSetPalette(s32 x, s32 y);
 u8          Area_CellClearPalette(s32 x, s32 y);
 void        Area_CellClear(s32 x, s32 y);
 /* func_80155560 */
-extern s32  Area_ApplyTileToQuad(u32 part_word, POLY_FT4* prim, s32 mode);
+extern void  Area_ApplyTileToQuad(u32 part_word, POLY_FT4* prim, s32 mode);
 /* func_801558F0 */
 s32         Area_CellGetId(s32 x, s32 y);
 /* func_801559AC */
@@ -150,9 +150,9 @@ void        Area_SetXFixed(Actor* entity);
 /* func_801A3F3C */
 void        Area_RunSetupRecords(u8* script);
 /* func_801A3FC0 */
-void        Area_RunSetupIf(u8* cursor);
+u8*         Area_RunSetupIf(u8* cursor);
 /* func_801A4158 */
-void        Area_RunSetupIfNot(u8* cursor);
+u8*         Area_RunSetupIfNot(u8* cursor);
 /* func_801A4400 */
 u8*         Area_RunSetupBranch(u8* script);
 /* func_801A44A4 */
@@ -187,7 +187,7 @@ void        Area_CellLoadColumnNext(void);
 /* func_80152E94 */
 /* func_80152FB0 */
 /* func_801530D0 */
-extern s32  Area_CellDrawRing(void);
+extern void  Area_CellDrawRing(void);
 /* func_80153CC4 */
 extern void Area_CellResetPacketLists(void);
 /* func_80153D34 */

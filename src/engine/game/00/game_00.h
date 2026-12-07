@@ -55,7 +55,7 @@
 #define GAME_WINDOW_STYLE      ((s8)g_WindowStyle)
 
 /* FAKE: the game images call Area_CellGetCode as s32(s16, s16) and truncate at the call; the area images pass s32 coordinates untruncated, so one prototype cannot serve both (an s16 prototype changes 11 area images). */
-#define AREA_CELL_CODE_S16     ((s32 (*)(s16, s16))Area_CellGetCode)
+#define AREA_CELL_CODE_S16(x, y) Area_CellGetCode((s16)(x), (s16)(y))
 #define GAME_TILE_RUN(index)   ((TileRuns*)g_AreaLoads[(index)])
 #define g_AreaLoads            ((void**)g_AreaLoads)
 #define g_RouteSpeedScale      ((u8*)g_RouteSpeedScale)
@@ -604,7 +604,7 @@ void    Game_FadeWhiteUpdate(void);
 /* func_801A386C */
 void    Game_FadeBlackUpdate(void);
 /* func_801A79A4 */
-s8      Area_TestStepHooks(s32 handler_x, s32 handler_y);
+s32      Area_TestStepHooks(s32 handler_x, s32 handler_y);
 s32     func_801A8714(void);
 /* func_801A8728 */
 s8      Area_RunCellHook(s32 entry_x, s32 entry_y);
@@ -681,7 +681,7 @@ void  Area_RunLadderStep(void);
 /* func_801B4150 */
 s32   Area_FindInteractTarget(void);
 /* func_801B4494 */
-u8    Area_TestCellCodeAhead(u8 wanted_code);
+s32    Area_TestCellCodeAhead(u8 wanted_code);
 bool  func_801B544C(void);
 /* func_801B5C54 */
 void* Actor_FindExamineRecord(void);

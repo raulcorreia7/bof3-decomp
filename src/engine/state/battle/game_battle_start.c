@@ -2,7 +2,7 @@
 #include "engine/game/00/game_00.h"
 
 static void Game_PlaceParty(s32 x, s32 y, u8 type);
-static s32  func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index);
+static void  func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index);
 static s32  func_801C0F9C(u8 source_row);
 static s32  func_801C0E48(void);
 
@@ -749,7 +749,7 @@ MATCH static void Game_PlaceParty(s32 x, s32 y, u8 type) {
     }
 }
 
-MATCH static s32 func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index) {
+MATCH static void func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index) {
     u8   count;
     s32  x;
     s32  y;
