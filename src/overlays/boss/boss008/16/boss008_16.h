@@ -36,23 +36,7 @@ extern RGBU8 D_800C2640[];
 void         func_801D9DBC(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans);
 
 void Boss_DoNothing(void);
-void Boss_DoNothing_800C1CC8(void);
-void Boss_DoNothing_800C1CD0(void);
 void Boss_StepScriptAnimation(void);
-void func_800C1928(void);
-void func_800C196C(void);
-void func_800C19C0(void);
-void func_800C1AB4(void);
-void func_800C1B48(void);
-void Boss_DoNothing_800C1DAC(void);
-void Boss_DoNothing_800C1DB4(void);
-void Boss_DoNothing_800C1DBC(void);
-void Boss_DoNothing_800C1E98(void);
-void Boss_DoNothing_800C1EA0(void);
-void Boss_DoNothing_800C1EA8(void);
-void Boss_DoNothing_800C1F84(void);
-void Boss_DoNothing_800C1F8C(void);
-void Boss_DoNothing_800C1F94(void);
 
 void Battle_EnemyRunHPChange(void);
 

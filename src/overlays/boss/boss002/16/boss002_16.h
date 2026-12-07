@@ -15,17 +15,7 @@ extern u16 D_800C1FB4[];
 /* func_800AC7D0 */
 s32 Battle_FindActorByEntry(u8 entry_id);
 
-void Boss_DoNothing_800C1AA0(void);
-void func_800C18E4(void);
-void func_800C191C(void);
-void func_800C1A00(void);
-void func_800C1A4C(void);
 void Boss_DoNothing(void);
-void Boss_DoNothing_800C1C48(void);
-void Boss_DoNothing_800C1C50(void);
-void Boss_DoNothing_800C1D38(void);
-void Boss_DoNothing_800C1D40(void);
-void Boss_DoNothing_800C1D48(void);
 
 void Battle_EnemyRunHPChange(void);
 
