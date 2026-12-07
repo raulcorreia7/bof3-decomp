@@ -63,10 +63,9 @@ procedure; [matching](../../../../docs/matching.md) holds the markers, tactics t
    - `tools/opcode_diff.py <target>@0x<ADDR>` first for a large function: fix the structural
      hunks top-down before reading any register.
    - `tools/match_context.sh <target>@0x<ADDR>` prints the assembly, recorded attempts and C file.
-   - Choose one hypothesis and write its alternatives as complete bodies:
-     `tools/try_variants.py --group-code <target>@<ADDR> <file.c> variants.py -j 4 --output work/winner.c`
-     counts identical `.text` once; `--combine` compiles one complete body per hypothesis together
-     when the diff points to interacting edits at separate sites, even if each alone scores worse.
+   - Choose one hypothesis and write its alternatives as complete bodies; measure each with
+     `MATCH_SRC=variant.c tools/match.sh <target>@0x<ADDR>` (the first differing instruction decides),
+     and let `tools/bodyfit.py` sweep a rule over every site when the form is mechanical.
      Keep a clean candidate first in input order. For an aid-dependent match,
      [test each aid independently](../../../../docs/matching.md#replacing-a-pin-or-other-matching-aid)
      before promoting.

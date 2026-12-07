@@ -188,12 +188,12 @@ MATCH void Menu_UpdateShisuTask1(void) {
 }
 
 /* func_801D30E4 */
-MATCH void UI_PanelSlideOutTask_801D30E4(void) {
+MATCH void Shisu_Task1PanelSlideOut(void) {
     Menu_SlidePanelUp();
 }
 
 /* func_801D3124 */
-MATCH void UI_PanelSlideInTaskTop_801D3124(void) {
+MATCH void Shisu_Task1PanelSlideIn(void) {
     u16 next_pos;
 
     next_pos                 = g_UIPanelCurrent->pos.vy + 0x10;
@@ -211,7 +211,7 @@ MATCH void Shisu_UpdateCommandPanel(void) {
 }
 
 /* func_801D31CC */
-MATCH void UI_PanelSlideOutTask_801D31CC(void) {
+MATCH void Shisu_Task2PanelSlideOut(void) {
     Menu_SlidePanelUp();
 }
 
@@ -245,7 +245,7 @@ MATCH void func_801D32A0(void) {
 }
 
 /* func_801D32E0 */
-MATCH void UI_PanelSetPosX_801D32E0(void) {
+MATCH void Shisu_Task3PanelSetPosX(void) {
     u16 next_pos;
 
     next_pos                 = g_UIPanelCurrent->pos.vx + 0x20;

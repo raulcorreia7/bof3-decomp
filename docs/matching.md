@@ -214,7 +214,7 @@ permuter late; pin a register only with a FAKE note and byte proof.
    stores or rejection paths one source block, then try retail's block order. A memory scheduling
    mismatch: test typed member access and the real load/store dependency before a barrier; `-dS`
    shows what the scheduler saw.
-4. Run the alternatives through `try_variants.py -j N --output PATH`, shortest clean form first. If
+4. Measure the alternatives with `MATCH_SRC=FILE tools/match.sh`, shortest clean form first. If
    a candidate matches with aids, remove one aid at a time and compile again, recording the first
    instruction that changes. Land the smallest exact form and run `check-<image>`.
 
