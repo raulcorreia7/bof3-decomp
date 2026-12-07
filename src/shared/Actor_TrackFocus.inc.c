@@ -11,7 +11,7 @@ MATCH void Actor_TrackFocus(void) {
     Actor*   item;
 
     vertex                     = g_ScratchPadVectors;
-    screen                     = g_ScratchPad.unk_34;
+    screen                     = g_ScratchPad.screen;
     vertex->vx                 = (s16)((g_Game.members[0].pos.x.fixed >> 9) - AREA_CELL_ORIGIN);
     g_ScratchPad.vectors[0].vy = (s16)((g_Game.members[0].pos.y.fixed >> 9) - AREA_CELL_ORIGIN);
     g_ScratchPad.vectors[0].vz = (s16)((-COORD_INT(g_Game.members[0].pos.z)) / 2);
@@ -19,7 +19,7 @@ MATCH void Actor_TrackFocus(void) {
     work                       = SELF(Actor);
     work->unk_60               = result;
     FIELD(u16, work, 0x2E)     = screen[0];
-    other                      = g_ScratchPad.unk_34[1];
+    other                      = g_ScratchPad.screen[1];
     work->timer                = 0;
     item                       = SELF(Actor);
     work->screen_y             = other;

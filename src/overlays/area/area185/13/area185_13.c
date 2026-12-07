@@ -20,8 +20,8 @@ MATCH void func_801F3474(void) {
     s32     p;
     s32     flag;
 
-    g_ScratchPad.unk_34[0] = -0x3100;
-    g_ScratchPad.unk_34[1] = -0x3A00;
+    g_ScratchPad.screen[0] = -0x3100;
+    g_ScratchPad.screen[1] = -0x3A00;
 
     mode = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, mode, NULL);
@@ -36,8 +36,8 @@ MATCH void func_801F3474(void) {
             setRGB0(tile, value / 4, value / 4, value);
 
             angle                     = 256 + j * ANGLE_45;
-            g_ScratchPadVectors[0].vx = g_ScratchPad.unk_34[0] + (((rsin(angle) * ((i << 4) + (g_FrameCount & 0xF)) * 5)) >> 16);
-            g_ScratchPadVectors[0].vy = g_ScratchPad.unk_34[1] + (((rcos(angle) * ((i << 4) + (g_FrameCount & 0xF)) * 5)) >> 16);
+            g_ScratchPadVectors[0].vx = g_ScratchPad.screen[0] + (((rsin(angle) * ((i << 4) + (g_FrameCount & 0xF)) * 5)) >> 16);
+            g_ScratchPadVectors[0].vy = g_ScratchPad.screen[1] + (((rcos(angle) * ((i << 4) + (g_FrameCount & 0xF)) * 5)) >> 16);
             g_ScratchPadVectors[0].vz = -0x340 - (rsin(((i << 4) + (g_FrameCount & 0xF)) * 5) >> 5);
             RotTransPers(g_ScratchPadVectors, (long*)&tile->x0, (long*)&p, (long*)&flag);
 

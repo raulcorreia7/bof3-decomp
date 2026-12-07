@@ -42,9 +42,9 @@ typedef struct ScratchPad {
     /* 0x000 */ ScratchPadCells cells;
     /* 0x010 */ s16*            unk_10; /* the pointer cell a scene or draw pass walks */
     /* 0x014 */ SVECTOR         vectors[4];
-    /* 0x034 */ s16             unk_34[2];
-    /* 0x038 */ s16             unk_38; /* the area emit pair extent */
-    /* 0x03A */ s16             unk_3A; /* the area emit pair mode */
+    /* 0x034 */ s16             screen[2]; /* the RotTransPers result: projected x and y */
+    /* 0x038 */ s16             emit_extent; /* the area emit pair extent */
+    /* 0x03A */ s16             emit_mode; /* the area emit pair mode */
     /* 0x03C */ u8              unk_3C[8];
     /* 0x044 */ struct Self*    self;
     /* 0x048 */ u8              unk_48[0x3B8];
@@ -53,9 +53,9 @@ typedef struct ScratchPad {
 ASSERT_OFFSET(ScratchPad, cells, 0x000);
 ASSERT_OFFSET(ScratchPad, unk_10, 0x010);
 ASSERT_OFFSET(ScratchPad, vectors, 0x014);
-ASSERT_OFFSET(ScratchPad, unk_34, 0x034);
-ASSERT_OFFSET(ScratchPad, unk_38, 0x038);
-ASSERT_OFFSET(ScratchPad, unk_3A, 0x03A);
+ASSERT_OFFSET(ScratchPad, screen, 0x034);
+ASSERT_OFFSET(ScratchPad, emit_extent, 0x038);
+ASSERT_OFFSET(ScratchPad, emit_mode, 0x03A);
 ASSERT_OFFSET(ScratchPad, unk_3C, 0x03C);
 ASSERT_OFFSET(ScratchPad, self, 0x044);
 ASSERT_OFFSET(ScratchPad, unk_48, 0x048);
@@ -83,7 +83,7 @@ extern s16     g_ScratchPadVectorHalves[];
 extern s16 D_1F800016;
 extern s16 D_1F800018;
 extern s16 D_1F800034[2];
-/* ScratchPad.unk_38/unk_3A: the area emit pair extent and its mode. */
+/* ScratchPad.emit_extent/emit_mode: the area emit pair extent and its mode. */
 extern s16 D_1F800038;
 extern s16 D_1F80003A;
 
