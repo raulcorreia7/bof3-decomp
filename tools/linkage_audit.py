@@ -89,10 +89,12 @@ def classify(
     borrowed: dict[str, set[str]],
     images: dict[str, str],
     asm_root: Path | None = None,
+    tree: decls.Tree | None = None,
 ) -> list[dict[str, str]]:
     """Return one row per function; texts maps path to source, images maps a unit to its image."""
-    texts = {n: cl.drop_dead(t) for n, t in texts.items()}
-    tree = decls.Tree(texts)
+    if tree is None:
+        texts = {n: cl.drop_dead(t) for n, t in texts.items()}
+        tree = decls.Tree(texts)
     cl.BODIES.clear()
     for found in tree.decls.values():
         for d in found:
@@ -104,6 +106,10 @@ def classify(
                 cl.BODIES.add(d.file)
     units = sorted(n for n in texts if n.endswith(".c") and not n.endswith(".inc.c"))
     closure = {u: tree.closure(u) for u in units}
+    units_including: dict[str, list[str]] = collections.defaultdict(list)
+    for u in units:
+        for f in closure[u]:
+            units_including[f].append(u)
     body = {u: sorted(f for f in closure[u] if not cl.is_header(f)) for u in units}
     count = {}
     for u in units:
@@ -122,9 +128,7 @@ def classify(
     for name, found in tree.decls.items():
         for d in found:
             if d.kind == "def":
-                for u in units:
-                    if d.file in closure[u]:
-                        defined_in[name].add(u)
+                defined_in[name].update(units_including.get(d.file, ()))
     table_users = collections.defaultdict(set)
     for image, names in rows.items():
         for n in names:
