@@ -614,7 +614,7 @@ extern void Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
 extern void Menu_DrawCardPanel(s32 x, s32 y, u8 flags, u8 row, u8 active);
 /* func_801E16BC */
 void        Menu_ConfigOpen(void);
-void        SAVE_DrawSlot(u8 index, s32 x, s32 y, SaveSlotRow* slot);
+void        SAVE_DrawSlot(u8 index, s32 left, s32 top, SaveSlotRow* slot);
 /* func_801E18D0 */
 void        Menu_ConfigChooseHeader(void);
 /* func_801E1C20 */

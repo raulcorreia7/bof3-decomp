@@ -5,7 +5,7 @@
 /* func_80158C80 */
 void UI_PanelUpdateTasks(void);
 /* func_80158DB8 */
-u8   UI_PanelOpenTask(u8 panel_index, u8 step_index);
+u8   UI_PanelOpenTask(u8 panel_index, u8 panel);
 /* func_80158E20 */
 void UI_PanelClear(void);
 /* func_80158E50 */

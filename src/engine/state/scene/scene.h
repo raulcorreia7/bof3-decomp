@@ -21,7 +21,7 @@ void Scene_DispatchObject(Actor* record);
 s32  Scene_SetupParty(u32 scene);
 /* Scene_RunScenario */
 /* func_801C1DF0 */
-void Scene_RunScenario(s32 step_index);
+void Scene_RunScenario(s32 handler_index);
 
 #endif
 
