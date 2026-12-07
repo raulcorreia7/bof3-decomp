@@ -9,7 +9,6 @@ address	src/overlays/area/area077/14/area077_14.c	1	palette arena base held in a
 address	src/overlays/area/area085/13/area085_13.c	1	loop bound compared as an integer
 address	src/overlays/area/shared/Area_DrawHUDBanner.inc.c	1	message table base added to an offset: integer arithmetic, bytes move if routed
 address	src/overlays/area/shared/Area_DrawHUDValue.inc.c	1	message table base added to an offset: integer arithmetic, bytes move if routed
-conditional	include/types.h	1	bool vs the C23 keyword: a port-dialect matter, kept in the types header
 conditional	src/engine/party/party/party_field_walk.c	1	draft-only stores the retail pack does not have; no standard-C form keeps the bytes
 conditional	src/overlays/battle/battle/15/battle_15.h	1	second name for Script_Select that keeps the $a1 write; matching-only
 conditional	src/overlays/battle/battle/15/battle_range.c	1	asm alias for the same $a1-keeping name; matching-only

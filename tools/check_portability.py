@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""`check-portability`: the two portability seams hold (docs/portability.md).
+"""`check-portability`: the three portability seams hold (docs/portability.md).
 
-1. No `#if` on MATCHING, a port symbol, a compiler or an OS outside the two seam headers (`#if HAND_ASM_MODEL` is the exception).
+1. No `#if` on MATCHING, a port symbol, a compiler or an OS outside the three seam headers (`#if HAND_ASM_MODEL` is the exception).
 2. No integer-literal-to-pointer cast and no raw RAM, scratchpad or hardware address literal outside the memory-seam macros
    (a `#define` that names an address is the one other place).
 3. No `__attribute__`, `asm`, `typeof` or statement expression outside include/match/match.h.
@@ -22,7 +22,7 @@ from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
 
 KEPT = "config/kept/portability.tsv"
-SEAMS = {"include/match/match.h", "include/psx/mem.h"}
+SEAMS = {"include/match/match.h", "include/psx/mem.h", "include/types.h"}
 MEMORY_SEAM = ("include/psx/",)
 CONDITIONAL = re.compile(r"^\s*#\s*(?:if|ifdef|ifndef|elif)\b(.*)")
 PLATFORM = re.compile(
