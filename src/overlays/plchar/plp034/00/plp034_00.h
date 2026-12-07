@@ -34,6 +34,7 @@ void PlChar_StartFacingScript(void);
 void PlChar_UpdateLinkedFacing(void);
 void func_801CF3C0(void);
 void func_801CFC7C(void);
+s32  func_801CFEAC(void);
 void PlChar_ClearFieldMode(void);
 void PlChar_RunPersonalActionMode(void);
 void PlChar_UpdateReiRouteMode(void);

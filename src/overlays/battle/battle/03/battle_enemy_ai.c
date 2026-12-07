@@ -117,7 +117,7 @@ MATCH void Battle_RequestScriptAsEnemyActor(u32 enemy_index, u32 script_index) {
 }
 
 /* func_801E257C */
-MATCH static void Battle_RequestScriptForEnemy(u32 enemy_index, u32 script_index) {
+MATCH void Battle_RequestScriptForEnemy(u32 enemy_index, u32 script_index) {
     volatile EnemyBattler* saved;
 
     saved                = g_BattleCurrentEnemy;

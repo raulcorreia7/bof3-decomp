@@ -192,7 +192,9 @@ def test_icon_hand_source_can_have_an_address_filename(tmp_path: Path) -> None:
     relative = Path("engine/ui/text/ui_icon_draw_cell.c")
     source = p.root / "src" / relative
     source.parent.mkdir(parents=True)
-    source.write_text("/* Port model */\nHAND_ASM void UI_IconDrawCell(void) {}\n")
+    source.write_text(
+        "#if USE_ASM\nINCLUDE_ASM(UI_IconDrawCell);\n#else\nvoid UI_IconDrawCell(void) {}\n#endif\n"
+    )
     hand = p.root / "asm" / image / "hand/func_801644D8.s"
     hand.parent.mkdir(parents=True)
     hand.write_text(".globl UI_IconDrawCell\nUI_IconDrawCell:\n")
@@ -228,7 +230,9 @@ def test_hand_lz77_model_uses_retail_split(
     split.parent.mkdir(parents=True)
     split.touch()
 
-    source.write_text(f"/* Port model */\nHAND_ASM void {model}(void) {{}}\n")
+    source.write_text(
+        f"#if USE_ASM\nINCLUDE_ASM({model});\n#else\nvoid {model}(void) {{}}\n#endif\n"
+    )
     assert p.source_asm(image, source) == ([split], "game")
     hand.touch()
     assert p.source_asm(image, source) == ([split], "hand-asm")

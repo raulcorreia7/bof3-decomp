@@ -10,11 +10,14 @@ SRC = "src/a.c"
 @pytest.mark.parametrize(
     ("path", "text", "rule", "count"),
     [
+        (SRC, "#if TARGET_PSX\nint x;\n#endif\n", "conditional", 1),
+        (SRC, "#if !TARGET_PSX\nint x;\n#endif\n", "conditional", 1),
         (SRC, "#ifdef MATCHING\nint x;\n#endif\n", "conditional", 1),
         (SRC, "#if defined(BOF3_PORT) || FOO\n#endif\n", "conditional", 1),
-        (SRC, "#if HAND_ASM_MODEL\n#endif\n", "conditional", 0),
+        (SRC, "#if USE_ASM\n#endif\n", "conditional", 0),
         (SRC, "#ifndef FAKE_DECL_X\n#endif\n", "conditional", 0),
         (SRC, "/* #ifdef MATCHING */\n", "conditional", 0),
+        ("include/match/match.h", "#if TARGET_PSX\n#endif\n", "conditional", 0),
         ("include/match/match.h", "#ifdef MATCHING\n#endif\n", "conditional", 0),
         ("include/match/match.h", "#ifndef PORT_X_HOOK\n#endif\n", "conditional", 1),
         (SRC, "u8 x __attribute__((aligned(4)));\n", "dialect", 1),

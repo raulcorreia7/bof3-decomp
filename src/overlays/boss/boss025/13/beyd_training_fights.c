@@ -230,7 +230,7 @@ MATCH static void Boss_BeydApplyHit(void) {
             Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 2);
         }
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
-        func_801E567C();
+        Battle_ResetEnemyTurn();
     }
 }
 
