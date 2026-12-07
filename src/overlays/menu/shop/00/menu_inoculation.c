@@ -223,7 +223,8 @@ MATCH void Menu_InoculationRefuseMessage(void) {
     }
 }
 
-#include "overlays/menu/shared/Menu_SwapBytes.h"
+/* Shared code, placed here for link order. */
+#include "overlays/menu/shared/Menu_SwapBytes.inc.c"
 
 /* The per-slot shop byte arrays (stride 0x140), the item records addressed by byte offset (stride 0xA4), the shop caption buffer and the panel helpers are declared by shop_00.h; func_8014F800 is declared by gfx/prim.h. */
 /* func_801D7E1C */

@@ -8,11 +8,8 @@
 #include <string.h>
 #include <stdio.h>
 
-/* FAKE: the callers pass and read the cost as s32, the width the real prototype (u8) lacks. */
 typedef s32 (*MenuAbilityHandler)(u8 caster_index, u8 target_index, u8 use_battle_record);
 typedef s32 (*MenuItemHandler)(u8 save_slot, u8 record_value);
-
-#define Char_AbilityGetCost           ((s32 (*)(s32, s32, s32))Char_AbilityGetCost)
 
 /* The start-menu units read the party cursor at both widths, so each function declares the one it needs. */
 #define EXTERN_PARTY_CURSOR_S8        extern s8 D_80148656
@@ -1112,7 +1109,7 @@ void func_801DA8E0(void);
 void func_801DB5E8(void);
 void func_801DB65C(void);
 void func_801DB67C(void);
-s32  func_801E792C(void);
+s32  func_801E792C(u8 unused_caster_index, u8 unused_target_index, u8 unused_use_battle_record);
 s32  func_801E7C70(void);
 s32  func_801E7EB4(void);
 s32  func_801E7EBC(u8 character_index, u8 record_index);

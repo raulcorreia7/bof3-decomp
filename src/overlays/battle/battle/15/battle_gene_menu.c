@@ -11,7 +11,7 @@ static u8   Battle_PickFusionFormation(void);
 static bool Battle_CheckGeneSlotFree(u8 selection_id, u8 column_index);
 static u8   Battle_PickFormation(void);
 static s32  Battle_AppendComboIds(u8 combination, u8 count);
-static bool Battle_HasGene(u8 selection_id);
+static u8   Battle_HasGene(u8 selection_id);
 
 /* func_800A4688 */
 MATCH void Battle_UpdateGeneStep(void) {
@@ -1671,9 +1671,6 @@ MATCH static void Battle_ApplyFormStats(u8 slot) {
     }
 }
 
-/* sig-kept: the retail caller tests the result as a byte. */
-#define Battle_HasGene ((u8 (*)(u8))Battle_HasGene)
-
 /* picks the battle formation: collects the flag byte of each live,
  * non-active party slot, then accepts one of the six directional pairs,
  * retrying once with the pair swapped.
@@ -1755,10 +1752,8 @@ MATCH static u8 Battle_PickFormation(void) {
     }
 }
 
-#undef Battle_HasGene
-
 /* func_800A82A0 */
-MATCH static bool Battle_HasGene(u8 selection_id) {
+MATCH static u8 Battle_HasGene(u8 selection_id) {
     u8 count;
     u8 index;
 

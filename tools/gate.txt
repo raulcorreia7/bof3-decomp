@@ -20,6 +20,7 @@ drafts|compiler|par||python3 tools/check_drafts.py $ref
 names|none|par||python3 tools/check_names.py --diff $ref
 linkage|none|par||python3 tools/check_linkage.py
 c32|compiler|par|check-c32|python3 tools/check_c32.py
+hazards|compiler|par|check-hazards|python3 tools/check_hazards.py
 portability|none|par||python3 tools/check_portability.py
 addrs|none|par||python3 tools/check_addrs.py $ref HEAD
 kept|none|par||python3 tools/check_kept.py $ref HEAD

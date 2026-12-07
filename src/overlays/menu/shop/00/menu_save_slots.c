@@ -9,7 +9,8 @@ MATCH static s32 func_801D66F8(u8* cursor_byte, s32 palette_index) {
     ETC_DRAW_CURSOR(0x16, 0x85, 0xA);
 }
 
-#include "overlays/menu/shared/SAVE_DrawSlots.h"
+/* Shared code, placed here for link order. */
+#include "overlays/menu/shared/SAVE_DrawSlots.inc.c"
 
 static void SAVE_FormatSlot(void);
 
@@ -44,28 +45,12 @@ MATCH void Shop_RestoreParty(s32 reset_slots) {
     }
 }
 
-/* Save fields written over the unused bytes at SaveData+0xCA0. */
-typedef struct SaveSlotSummary {
-    u8        name[CHARACTER_NAME_LENGTH];
-    u8        party_order[PARTY_SLOT_COUNT];
-    u8        level;
-    u8        window_style;
-    u8        window_clut;
-    u8        pad_0B;
-    GameClock play_clock;
-    u32       exp;
-    u8        event_flag;
-    u8        pad_15[3];
-} SaveSlotSummary;
-
-ASSERT_SIZE(SaveSlotSummary, 0x18);
-
 /* The pad masks the save keeps at SaveData+0xCBC. */
 typedef struct SaveInputMasks {
     u16 mask[9];
 } SaveInputMasks;
 
-#define SAVE_INPUT_MASKS (*(SaveInputMasks*)&g_SaveData.unk_C84[0x38])
+#define SAVE_INPUT_MASKS (*(SaveInputMasks*)&g_SaveData.unk_CBC[0])
 
 /* The resident save image: the bytes that end where the battle-magic script table starts. */
 #define SAVE_IMAGE_SIZE  0x1E00
@@ -98,7 +83,7 @@ MATCH void SAVE_BuildSlotImage(void) {
         SAVE_INPUT_MASKS.mask[i] = g_InputMasks[i];
     }
     work    = &g_SaveData;
-    summary = (SaveSlotSummary*)&work->unk_C84[0x1C];
+    summary = &work->summary;
     leader  = &work->characters[0];
     strncpy((s8*)summary->name, (s8*)leader->name, CHARACTER_NAME_LENGTH);
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {

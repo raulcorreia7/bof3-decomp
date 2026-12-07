@@ -1,0 +1,72 @@
+from __future__ import annotations
+
+from check_hazards import family, judge, kept_rows, parse, sign_only
+
+STDERR = """\
+src/a.c: In function 'f':
+src/a.c:5:3: warning: control reaches end of non-void function [-Wreturn-type]
+src/a.c:9:3: warning: cast between incompatible function types from 'void (*)(u8)' to 'void (*)(s32)' [-Wcast-function-type]
+src/a.c: At top level:
+src/a.c:20:1: warning: cast between incompatible function types from 'u8 (*)(void)' to 's32 (*)(void)' [-Wcast-function-type]
+src/a.c: In function 'g':
+src/a.c:30:3: warning: 'x' may be used uninitialized [-Wmaybe-uninitialized]
+src/a.c:31:3: warning: unused variable [-Wunused-variable]
+"""
+SITE = ("src/a.c", "f", "return-type")
+
+
+def test_a_warning_becomes_a_site_of_its_function_and_class() -> None:
+    found = parse(STDERR)
+    assert set(found) == {
+        SITE,
+        ("src/a.c", "f", "cast-function-type"),
+        ("src/a.c", "-", "cast-function-type"),
+        ("src/a.c", "g", "uninitialized"),
+    }
+
+
+def test_a_site_needs_a_row_with_a_reason() -> None:
+    found = {SITE: ["5: control reaches end"]}
+    hits, _ = judge(found, "")
+    assert len(hits) == 1 and "return-type" in hits[0]
+    hits, notes = judge(found, "src/a.c\tf\treturn-type\tcallers read v0\n")
+    assert not hits and notes == ["kept other: 1 sites"]
+    hits, _ = judge(found, "src/a.c\tf\treturn-type\t\n")
+    assert any("no reason" in h for h in hits)
+
+
+def test_a_row_for_a_site_that_no_longer_warns_is_stale() -> None:
+    hits, _ = judge({}, "src/a.c\tf\treturn-type\twhy\n")
+    assert "stale row" in hits[0]
+
+
+def test_pending_rows_are_listed_by_family() -> None:
+    found = {("src/overlays/area/area001/a.c", "f", "return-type"): ["1: x"]}
+    row = "src/overlays/area/area001/a.c\tf\treturn-type\tpending area: x\n"
+    hits, notes = judge(found, row)
+    assert not hits and notes == ["pending area: 1 sites"]
+
+
+def test_family_names_the_overlay_or_the_engine() -> None:
+    assert family("src/overlays/plchar/plp034/00/a.c") == "plchar"
+    assert family("src/engine/ui/a.c") == "engine"
+    assert kept_rows("# c\n\nf\tg\tc\tr\n")[0] == {("f", "g", "c"): "r"}
+
+
+def test_a_cast_that_differs_only_in_signedness_is_no_site() -> None:
+    gcc13 = (
+        "src/a.c: In function 'f':\n"
+        "src/a.c:8:3: warning: cast between incompatible function types from 'void (*)(s8)' "
+        "{aka 'void (*)(signed char)'} to 'void (*)(u8)' {aka 'void (*)(unsigned char)'} "
+        "[-Wcast-function-type]\n"
+        "src/a.c:9:3: warning: cast between incompatible function types from 'void (*)(u16,  u16,  s32)' "
+        "{aka 'void (*)(short unsigned int,  short unsigned int,  int)'} to 'void (*)(s16,  u16,  s32)' "
+        "{aka 'void (*)(short int,  short unsigned int,  int)'} [-Wcast-function-type]\n"
+    )
+    assert parse(gcc13) == {}
+    assert not sign_only("from 'void (*)(u8)' to 'void (*)(s32)'")
+    assert not sign_only("from 'u8 (*)(void)' to 'void (*)(void)'")
+    assert sign_only("from 'void (*)(u8)' to 'void (*)(s8)'")
+    assert not sign_only("from 's16 (*)(void)' to 'u16 (*)(void)'")
+    assert not sign_only("from 'short int (*)(void)' to 'short unsigned int (*)(void)'")
+    assert sign_only("from 's16 (*)(u8)' to 's16 (*)(s8)'")

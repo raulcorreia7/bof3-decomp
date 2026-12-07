@@ -584,7 +584,7 @@ MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s
 /* Shared code, placed here for link order. */
 #include "overlays/menu/shared/Menu_DrawStatPanels.inc.c"
 
-#include "overlays/menu/shared/Menu_DrawExperienceWindow.h"
+#include "overlays/menu/shared/Menu_DrawExperienceWindow.inc.c"
 
 /* func_801D31B0 */
 MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(g_MenuLabelExp, g_MenuLabelNext, D_801D8984)}
@@ -624,9 +624,8 @@ const u8   D_801D0D64[4]                = {0, 0, 0, 0};
 #include "overlays/menu/shared/Menu_DrawInventoryWindow.inc.c"
 
 /* func_801D73B4 */
-#include "overlays/menu/shared/Menu_DrawAbilityList.h"
+#include "overlays/menu/shared/Menu_DrawAbilityList.inc.c"
 
-/* Shared code, placed here for link order. */
 #include "overlays/menu/shared/Menu_DrawPanelFrame.inc.c"
 
 /* func_801D7AD0 */

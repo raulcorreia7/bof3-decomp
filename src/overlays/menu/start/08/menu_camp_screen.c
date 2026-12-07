@@ -175,6 +175,6 @@ MATCH void Menu_ClearSaveSlots(void) {
     }
 }
 
-MATCH s32 func_801E792C(void) {
+MATCH s32 func_801E792C(u8 unused_caster_index, u8 unused_target_index, u8 unused_use_battle_record) {
     return 3;
 }

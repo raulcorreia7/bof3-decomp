@@ -126,10 +126,6 @@ void func_801D10AC(u32 message_id);
 void Menu_DrawMasterPartyRow(u16 x, u16 y, u8 entry, u8 icon);
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index);
-#ifndef MENU_STAT_PANEL_DEFINITION
-/* sig-kept: the retail callers pass the panel position as words; the definition narrows it to s16. */
-#define Menu_DrawStatPanel ((void (*)(s32, s32, u8))Menu_DrawStatPanel)
-#endif
 /* func_801D26C4 */
 /* func_801D2738 */
 /* func_801D282C */

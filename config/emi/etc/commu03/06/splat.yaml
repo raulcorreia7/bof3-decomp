@@ -5,17 +5,9 @@ segments:
     start: 0x0
     vram: 0x801D0C00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x0, .data, overlay_header]
-      - [0x4, .data, fairy_scene]
+      - [0x0, .rodata, fairy_scene]
       - [0x44, c, fairy_scene]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0xCC8
-    vram: 0x801D18C8
-    align: 4
-    subsegments:
-      - [0xCC8, .data, commu03_step_handlers]
+      - [0xCC8, .data, fairy_scene]
   - [0xD4C]

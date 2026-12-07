@@ -467,6 +467,7 @@ MATCH void Menu_InventoryPanelSlideOutRight(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
+/* Shared code, placed here for link order. */
 #include "shared/UI_PanelSlideLeft.inc.c"
 
 MATCH void UI_PanelSlideLeft(void) {
@@ -622,6 +623,7 @@ MATCH void Menu_EquipChoicePanelSlideOutRight(void) {
     Menu_SlidePanelIn();
 }
 
+/* Shared code, placed here for link order. */
 #include "shared/UI_PanelSlideLeft.inc.c"
 
 MATCH static void UI_PanelSlideLeft_801EA900(void) {

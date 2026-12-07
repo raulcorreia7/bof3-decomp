@@ -1,0 +1,154 @@
+# file<TAB>function<TAB>class<TAB>reason: a function whose declared signature differs from how it is called, and why the truthful form is not used. Function - is file scope. A reason that starts with pending marks a family not processed yet. tools/check_hazards.py gates the list; it may only shrink.
+# Declarations the gcc scan cannot see (no warning, so a row would be stale): src/overlays/menu/shop/00/shop_00.h	SAVE_AccessFile	declared wider than the definition in another image	shop declares port as s32, start/09 defines it as u8; the direct call only keeps bytes with the caller's word-wide argument
+src/engine/actor/script/actor_script.c	Script_Begin	cast-function-type	left by the engine and scenario pass: retail call passes 3 arguments to a function that takes 2, the rest left in registers
+src/engine/actor/task/actor_owner_run.c	-	cast-function-type	left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter
+src/engine/actor/task/actor_shatter.c	Actor_ShatterBuildShards	cast-function-type	left by the engine and scenario pass: retail call passes 3 arguments to a function that takes 2, the rest left in registers
+src/engine/actor/task/actor_turn_random.c	Actor_TurnRandom	cast-function-type	left by the engine and scenario pass: retail call passes 1 arguments to a function that takes 0, the rest left in registers
+src/engine/area/map/area_is_step_too_high.c	Area_IsStepTooHigh	cast-function-type	left by the engine and scenario pass: retail call passes 4 arguments to a function that takes 3, the rest left in registers
+src/engine/area/map/area_setup_script.c	Area_RunSetupRecords	cast-function-type	left by the engine and scenario pass: retail call passes 2 arguments to a function that takes 1, the rest left in registers
+src/engine/emi/loader/emi.c	EMI_ArchiveLoad	cast-function-type	left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter
+src/engine/game/00/data.c	-	cast-function-type	left by the engine and scenario pass: caller reads the result as u8, the definition returns s32
+src/engine/game/00/game_00.h	func_801A1C5C	cast-function-type	left by the engine and scenario pass: caller reads the result as u8, the definition returns s32
+src/engine/game/00/game_00.h	func_801A1ED8	cast-function-type	left by the engine and scenario pass: caller reads the result as u8, the definition returns s32
+src/engine/party/party/party_sprites.c	Party_BattlersBuild	cast-function-type	left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter
+src/engine/slus/actor_owner_run_data_2.c	-	cast-function-type	left by the engine and scenario pass: retail call passes 3 arguments to a function that takes 1, the rest left in registers
+src/engine/sound/xa/xa.c	SND_XAStartStream	cast-function-type	left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter
+src/engine/state/mode/game_scenario_dispatch.c	func_801C2018	cast-function-type	left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter
+src/engine/ui/message/ui_message_rows.c	UI_MessageDrawPresetCursor	cast-function-type	left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter
+src/engine/worldmap/worldmap.c	Actor_ScreenSpriteStart	cast-function-type	left by the engine and scenario pass: retail call passes 2 arguments to a function that takes 1, the rest left in registers
+src/overlays/area/area007/13/area007_13.c	Area_StartScrollRoute0	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area007/13/area007_13.c	Area_StartScrollRoute3	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area011/13/area011_13.c	Area_StepCameraDistance	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area012/13/area012_13.c	Area_WaitForSceneFlag	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area014/13/area014_13.c	Area_StartScrollRoute0	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area016/13/area_flock.c	func_801F40C4	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
+src/overlays/area/area018/13/area018_13.c	Area_SetEncounterRateByScenario	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area019/13/area019_13.c	Area_PushCameraOut	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area022/13/area022_13.c	Area_AnswerSelectValue	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area024/14/area024_14.c	Area_DebrisDrawModel	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area026/13/area026_13.c	Area_UpdateSpinEffect	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area030/04/area030_04.c	Fishing_DrawWindowFrame	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area032/13/area032_13.c	Area_UpdateMarker	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area033/13/area_flock.c	Area_WorldMapDrawHUD	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
+src/overlays/area/area038/13/area038_13.c	Area_ClearCellColumn	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area039/13/area039_13.c	Area_RunSubStep	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area040/13/area040_13.c	Area_SpawnActorFromRecord	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area041/13/area041_13.c	Area_AnswerComeAgain_801F3D78	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area041/13/area041_13.c	Area_AnswerMasterSubStep3	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area041/13/area041_13.c	Area_ToppleFall	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area041/13/area041_13.c	Area_UpdateStep_801F2C04	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area041/13/area041_13.c	func_801F3F68	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area042/13/area042_13.c	Area_UpdateStep2	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area043/13/area043_13.c	Area_UpdateActorStep	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area048/13/area048_13.c	Area_DoorPairHold	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area049/14/area049_14.c	Area_AnswerPickMessageFlag59	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area050/13/area050_13.c	Area_AnswerComeBackAnytime	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area051/13/area051_13.c	func_801F2C04	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area052/13/area052_13.c	func_801F4290	cast-function-type	pending area: caller reads the result as s32, the definition returns s16
+src/overlays/area/area052/13/area052_13.c	func_801F431C	cast-function-type	pending area: caller reads the result as s32, the definition returns s16
+src/overlays/area/area053/13/area053_13.c	Area_DoNothing_801F2C64	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area056/13/area056_13.c	Area_ChoiceSetFlag8	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area061/13/area061_13.c	Area_AnswerMasterApprenticeOffer	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area062/13/area062_13.c	Area_StartPecoEvent	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area068/13/area068_13.c	Area_UpdateMode_801F2C04	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area068/13/area068_13.c	Well_RaiseCount	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area069/13/area069_13.c	Area_UpdateGlideStep	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area074/13/area074_13.c	Area_AnswerMasterFarewell	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area074/13/area074_13.h	func_801F2D48	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
+src/overlays/area/area075/13/area075_13.c	func_801F2CE4	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area077/14/area077_14.c	Area_LighthouseTraceAim	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
+src/overlays/area/area077/14/area077_14.c	Area_LighthouseTraceTune	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
+src/overlays/area/area077/14/area077_14.c	Area_LighthouseTraceUpdate	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area081/13/area081_13.c	Area_AnswerPickScript	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area082/13/area082_13.c	Area_AngelTowerRingGrow	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area082/13/area082_13.c	Area_AngelTowerRingUpdate	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area082/13/area082_13.c	Area_AngelTowerSkyStart	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area084/13/area084_13.c	func_801F2C04	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area085/13/area085_13.c	Area_GarrFightFlashUpdate	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area086/13/area086_13.c	func_801F2D28	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
+src/overlays/area/area088/13/area088_13.c	Area_TrailRise	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area091/13/area091_13.c	Area_AnswerMasterFarewell	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area094/13/area094_13.c	Area_AnswerPickMessage	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area094/13/area094_13.c	Area_ClaimSlotType1AtMember1	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area098/13/area098_13.c	Area_DeisDissolveUpdate	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area099/13/area099_13.c	Area_StartTurnScript	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
+src/overlays/area/area100/13/area100_13.c	Area_WyndiaBasementBeamStart	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area103/13/area103_13.c	Area_ZubloSpiralUpdate	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area108/14/area108_14.c	Area_AdvanceActorStepOp_801F4108	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area108/14/area108_14.c	Area_ClearScriptVar1Pair2	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area108/14/area108_14.c	Area_PickScriptByFlags	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area108/14/area108_14.c	Area_ZombieDragonDiscFade	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area113/13/area113_13.c	Area_AnswerMasterFarewell	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area116/13/area116_13.c	Area_AnswerMasterSubStep5	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area118/13/area118_13.c	Area_FactoryClockUpdate	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area119/13/area119_13.c	Area_HugeSlugShakeUpdate	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area127/13/area127_13.c	func_801F2C04	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area131/13/area131_13.c	Area_DoNothing	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area139/13/area_cell_triggers.c	Area_SetFlagForMomoLeader	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area142/13/area142_13.c	func_801F2C04	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area144/13/area144_13.c	Area_DragnierPanesUpdate	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area146/13/area146_13.c	Area_EnterRelayPointPortal	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area150/13/area150_13.h	func_801F2C38	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
+src/overlays/area/area172/13/area172_13.c	Area_TeepoFightFallStep	cast-function-type	pending area: caller reads the result as s32, the definition returns s16
+src/overlays/area/area172/13/area172_13.c	Area_TeepoFlashUpdate	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area174/13/area174_13.c	Area_MyriaRoomParticlesUpdate	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area193/13/area193_13.c	func_801F2C9C	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area193/13/area193_13.h	Area_RefillWaterJugs	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
+src/overlays/area/area197/13/area197_13.c	Area_ChimeraShardsUpdate	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area198/13/area198_13.c	Area_MyriaFightFadeUpdate	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area199/13/area199_13.c	Area_RunSceneMode	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/area199/13/area199_13.c	func_801F2CC0	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/shared/Area_AnswerValue.inc.c	Area_AnswerSelectValue	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/shared/Area_DrawHUDBanner.inc.c	Area_DrawHUDBanner	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
+src/overlays/area/shared/Area_DrawHUDValue.inc.c	Area_DrawHUDValue	cast-function-type	pending area: caller passes the full register where the definition narrows a parameter
+src/overlays/area/shared/func_801F2C04.inc.c	func_801F2C04	return-type	pending area: no value is returned although the declaration says one
+src/overlays/area/shared/func_801F2C04_2.inc.c	func_801F2C04	return-type	pending area: no value is returned although the declaration says one
+src/overlays/battle/battle/15/battle_15.h	Battle_ApplyFormationStats	cast-function-type	Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)
+src/overlays/battle/battle/15/battle_15.h	Battle_CastCharge	cast-function-type	Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)
+src/overlays/battle/battle/15/battle_15.h	Battle_CastFlyingKick	cast-function-type	Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)
+src/overlays/battle/battle/15/battle_escape.c	Battle_StartEscapeScroll	cast-function-type	Area_HeightSample returns s16 but the caller reads the whole register; a plain call adds the sign extension (image 15 moves)
+src/overlays/battle/battle/15/battle_gene_menu.c	Battle_GeneEditConfirmPrompt	cast-function-type	UI_CursorDraw takes u16 x, y; retail passes the unmasked s32 cursor expression; a plain call adds andi 0xffff (Battle_GeneEditConfirmPrompt, first difference at +0x80)
+src/overlays/battle/battle/15/battle_menu_draw.c	Battle_DrawAPPanel	cast-function-type	retail passes a fourth word to UI_CursorDraw (three parameters) and unmasked coordinates; a plain call drops the word and adds the masks
+src/overlays/bmagic/magic086/03/barrier.c	-	uninitialized	Area_CellAddPrim receives x and y the retail code never sets (leftover registers); setting them adds instructions and the frame shrinks 8 bytes (first difference at the prologue)
+src/overlays/bmagic/magic086/03/barrier.c	BMagic_BarrierRingUpdate	uninitialized	Area_CellAddPrim receives x and y the retail code never sets (leftover registers); setting them adds instructions and the frame shrinks 8 bytes (first difference at the prologue)
+src/overlays/bmagic/magic150/03/eye_beam.c	BMagic_EyeBeamDrawRing	cast-function-type	MATH_TriangleWinding returns s16 but the caller tests the whole register; a plain call adds sll (BMagic_EyeBeamDrawRing, first difference at +0x1C4: sll v0,v0,0x10 for bgez v0)
+src/overlays/bmagic/magic219/03/magma_breath.c	BMagic_MagmaBreathRecordFly	uninitialized	Battle_StepRangeToward reads vec[3], a stack slot the retail code never sets; setting it adds sw zero,36(sp) (first difference at +0x38)
+src/overlays/boss/boss028/16/boss028_16.c	func_800C1D90	cast-function-type	Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)
+src/overlays/boss/boss028/16/boss028_16.c	func_800C1E80	cast-function-type	Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)
+src/overlays/boss/boss028/16/boss028_16.c	func_800C1F2C	cast-function-type	Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)
+src/overlays/boss/boss054/16/boss054_16.c	func_800C1FA8	cast-function-type	Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x48: sll v0,v0,0x10 for addiu v0,v0,384)
+src/overlays/menu/shisu/00/shisu_screen.c	func_801D2308	cast-function-type	MATH_TriangleWinding returns s16 and the caller tests the whole register (> 0); a plain call adds the sign extension (sll v0,v0,0x10 where retail has blez v0)
+src/overlays/menu/shop/00/menu_party_swap.c	Menu_PartySwapOpenInit	cast-function-type	the caller copies the whole result of Party_CountOrder (u8); a plain call adds andi t1,v0,0xff where retail has move t1,v0
+src/overlays/menu/shop/00/shop.c	Shop_PickPricePercent	cast-function-type	Item_VitalHas returns bool and the caller tests the whole register; a plain call adds andi v0,v0,0xff before the beqz
+src/overlays/menu/start/08/menu_camp.c	Menu_CampChoiceSetupSlide	cast-function-type	func_801E7720 takes s8 tile_type but the caller holds a u8; a plain call loads it with lb where retail has lbu a1,0(s0)
+src/overlays/menu/start/08/menu_camp.c	Menu_CampChoiceSlideIn	cast-function-type	func_801E7720 takes s8 tile_type but the caller holds a u8; a plain call loads it with lb where retail has lbu a1,0(s0)
+src/overlays/menu/start/08/new_game_characters.c	-	cast-function-type	the ability-handler table holds members that take s32 parameters and members that take u8; the table type has u8 and the members cannot change without moving their bytes
+src/overlays/plchar/plp034/00/plchar_linked_actor.c	func_801CFC7C	cast-function-type	SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)
+src/overlays/plchar/plp034/00/plchar_run_personal_action.c	func_801CF3C0	cast-function-type	SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)
+src/overlays/plchar/plp349/00/plchar_linked_actor.c	func_801CEF54	cast-function-type	SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)
+src/overlays/plchar/plp349/00/plchar_run_personal_action.c	func_801CE698	cast-function-type	SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)
+src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c	func_801CF184	cast-function-type	the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were
+src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c	func_801CF1A4	cast-function-type	the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were
+src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c	func_801CF3C0	cast-function-type	the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were
+src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c	func_801CF7A0	cast-function-type	the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were
+src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c	func_801CF99C	cast-function-type	the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were
+src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c	func_801CFEAC	cast-function-type	the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were
+src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c	func_801D02A0	cast-function-type	the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were
+src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c	func_801D04C8	cast-function-type	the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were
+src/overlays/plchar/shared/Char_CheckFacingBlocked.inc.c	func_801D06C4	cast-function-type	the retail caller calls Game_FindRockAhead with no arguments and tests the s8 result; the definition takes (s32, s32), so a truthful call needs registers the retail code leaves as they were
+src/overlays/plchar/shared/PlChar_LinkSlotRequests.inc.c	PlChar_ClaimLinkSlot	cast-function-type	SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)
+src/overlays/plchar/shared/PlChar_ClaimSpawnedSlotStep.h	PlChar_ClaimSpawnedSlotStep	cast-function-type	SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)
+src/overlays/plchar/shared/PlChar_ReleaseSpawnedActor.inc.c	PlChar_ReleaseSpawnedActor	cast-function-type	SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)
+src/overlays/plchar/shared/PlChar_RunGarrFieldTask.inc.c	PlChar_RunGarrFieldTask	cast-function-type	SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)
+src/overlays/plchar/shared/PlChar_RunPersonalAction.inc.c	PlChar_RunPersonalAction	cast-function-type	SND_SEPlay takes u16; retail passes the unmasked s32 (a plain call adds andi 0xffff, SND_SEQueueSelection shows it); Game_FindRockAhead is called with no arguments
+src/overlays/plchar/shared/PlChar_StartFacingInteract.inc.c	PlChar_StartFacingInteract	cast-function-type	SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)
+src/overlays/plchar/shared/PlChar_StartSpawnedActorTurn.inc.c	PlChar_StartSpawnedActorTurn	cast-function-type	SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)
+src/overlays/plchar/shared/PlChar_WalkStep.inc.c	PlChar_WalkStep	cast-function-type	SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)
+src/overlays/scenario/scena04/00/scene_frame.c	func_801F7B00	uninitialized	left by the engine and scenario pass: reads a value the retail code never sets
+src/overlays/scenario/scena08/00/scene_frame.c	Scene_ModeEnterArea	cast-function-type	left by the engine and scenario pass: retail call passes 3 arguments to a function that takes 2, the rest left in registers
+src/overlays/scenario/scena10/00/scena10_00.c	Scene_PickUpItem	cast-function-type	left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter
+src/overlays/scenario/scena10/00/scena10_00.h	Scene_FirstPartCount	cast-function-type	left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter
+src/overlays/scenario/scena10/00/scena10_00.h	Scene_PartsBoardDrawCounts	cast-function-type	left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter
+src/overlays/scenario/scena10/00/scena10_00.h	Scene_PartsBoardSelect	cast-function-type	left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter
+src/overlays/scenario/scena10/00/scena10_00.h	Scene_PartsWindowsShow	cast-function-type	left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter
+src/overlays/scenario/scena17/00/scena17_00.c	Scene_EnterSaveMenu	cast-function-type	left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter
