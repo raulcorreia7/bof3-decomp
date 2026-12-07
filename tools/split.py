@@ -135,6 +135,8 @@ def graph_inputs(root: Path, sources: set[str]) -> list[str]:
         if path and Path(path).is_relative_to(root / "tools"):
             files.add(Path(path).relative_to(root).as_posix())
     files.add(Path(__file__).resolve().relative_to(root).as_posix())
+    # The locked splat, spimdisasm and rabbitizer decide the split; an upgrade configures Meson again.
+    files.add("uv.lock")
     return sorted(files | sources)
 
 
