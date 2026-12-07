@@ -226,9 +226,9 @@ void              func_800AD69C(void);
 void              func_800AD9CC(void);
 void              func_800ADCC4(void);
 void              Battle_RunActionEffect(void);
-void              Battle_LoadSelectionEffect(s32);
-void              Battle_AllocActionEffect(u16, u32);
-void              func_800AE2D4(u32);
+void              Battle_LoadSelectionEffect(s32 selection_index);
+void              Battle_AllocActionEffect(u16 selection, u32 payload);
+void              func_800AE2D4(u32 selection);
 void              func_800AE34C(void);
 void              func_800AE4D0(void);
 void              func_800AE788(void);
@@ -247,7 +247,7 @@ void              func_800C19E4(void);
 void              func_800C19E8(void);
 void              func_800B0118(void);
 void              func_80164EF8(s32 index, u8* patch, u8* flags, u16* values);
-u8                Battle_TargetPrev(u8);
-void              Battle_SetTextActionName(u32, s8);
+u8                Battle_TargetPrev(u8 slot);
+void              Battle_SetTextActionName(u32 action_index, s8 queue_type);
 
 #endif
