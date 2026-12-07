@@ -53,7 +53,7 @@ MATCH void func_801F2C48(void) {
 }
 
 /* func_801F2E98 */
-MATCH void Area_DeisDissolveCopyImage(void) {
+MATCH static void Area_DeisDissolveCopyImage(void) {
     Actor* actor = SELF(Actor);
     RECT   rect;
 
@@ -66,7 +66,7 @@ MATCH void Area_DeisDissolveCopyImage(void) {
 }
 
 /* func_801F2F38 */
-MATCH void Area_DeisDissolveScatter(void) {
+MATCH static void Area_DeisDissolveScatter(void) {
     s32       point[3];
     DVECTOR   screen;
     u8        scratch[32];
@@ -99,7 +99,7 @@ MATCH void Area_DeisDissolveScatter(void) {
 }
 
 /* func_801F3124 */
-MATCH void Area_DeisDissolveShuffle(void) {
+MATCH static void Area_DeisDissolveShuffle(void) {
     u8        order[16];
     TrailDot* dot;
     u16       i;
@@ -146,7 +146,7 @@ MATCH void Area_DeisDissolveShuffle(void) {
 }
 
 /* func_801F331C */
-MATCH void Area_DeisDissolveTwinkle(void) {
+MATCH static void Area_DeisDissolveTwinkle(void) {
     TrailDot* dot;
     TILE_1*   tile;
     u16       i;
@@ -188,7 +188,7 @@ MATCH static void Area_DeisRayUpdate(void) {
 }
 
 /* func_801F3540 */
-MATCH void Area_DeisRayStart(void) {
+MATCH static void Area_DeisRayStart(void) {
     Area_DeisClearRays();
     SELF(Actor)->timer   = 255;
     SELF(Actor)->counter = 0;
@@ -224,7 +224,7 @@ MATCH void func_801F35B0(void) {
 }
 
 /* func_801F36A0 */
-MATCH void Area_DeisRayBlast(void) {
+MATCH static void Area_DeisRayBlast(void) {
     Actor* work;
 
     if (SELF(Actor)->timer == 20) {
@@ -259,7 +259,7 @@ MATCH static void Area_DeisBurstUpdate(void) {
 }
 
 /* func_801F3814 */
-MATCH void Area_DeisBurstStart(void) {
+MATCH static void Area_DeisBurstStart(void) {
     Actor*    work;
     WorldPos* pos;
     s32       z;
@@ -276,7 +276,7 @@ MATCH void Area_DeisBurstStart(void) {
 }
 
 /* func_801F3878 */
-MATCH void Area_DeisBurstGrow(void) {
+MATCH static void Area_DeisBurstGrow(void) {
     u16 scroll;
     u8  remaining;
 
@@ -292,7 +292,7 @@ MATCH void Area_DeisBurstGrow(void) {
 }
 
 /* func_801F3910 */
-MATCH void Area_DeisGlowHold(void) {
+MATCH static void Area_DeisGlowHold(void) {
     u8 remaining;
 
     GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)SELF(Actor)->screen_x, 6);
@@ -304,7 +304,7 @@ MATCH void Area_DeisGlowHold(void) {
 }
 
 /* func_801F3994 */
-MATCH void Area_DeisBurstRise(void) {
+MATCH static void Area_DeisBurstRise(void) {
     SpinEffect* spin;
     u8          timer;
     u8          i;
@@ -336,12 +336,12 @@ MATCH void Area_DeisBurstRise(void) {
 #include "overlays/area/shared/Area_SpawnUpdate.inc.c"
 
 /* func_801F3B5C */
-MATCH void Area_DeisBurstLaunch(void) {
+MATCH static void Area_DeisBurstLaunch(void) {
     AREA_SPAWN_SLOT_STEP(Area_DeisBurstDrawShards);
 }
 
 /* func_801F3BD4 */
-MATCH void Area_DeisBurstFly(void) {
+MATCH static void Area_DeisBurstFly(void) {
     Actor* task;
     u8     frame;
     u8     remaining;
@@ -368,7 +368,7 @@ MATCH void Area_DeisBurstFly(void) {
 }
 
 /* func_801F3CDC */
-MATCH void Area_DeisBurstFlyWait(void) {
+MATCH static void Area_DeisBurstFlyWait(void) {
     u8 tick;
 
     tick                 = SELF(Actor)->vars[3];
@@ -388,7 +388,7 @@ MATCH void Area_DeisBurstFlyWait(void) {
 }
 
 /* func_801F3D98 */
-MATCH void Area_DeisBurstFade(void) {
+MATCH static void Area_DeisBurstFade(void) {
     u8 remaining;
 
     SELF(Actor)->screen_x -= 0x10;
@@ -408,7 +408,7 @@ MATCH static void Area_DeisMoteUpdate(void) {
 }
 
 /* func_801F3E64 */
-MATCH void Area_DeisMoteStart(void) {
+MATCH static void Area_DeisMoteStart(void) {
     Actor* work;
 
     Area_DeisClearMotes();
@@ -420,7 +420,7 @@ MATCH void Area_DeisMoteStart(void) {
 }
 
 /* func_801F3EB0 */
-MATCH void Area_DeisMoteRise(void) {
+MATCH static void Area_DeisMoteRise(void) {
     u8* effect;
     s16 timer;
 
@@ -441,7 +441,7 @@ MATCH void Area_DeisMoteRise(void) {
 }
 
 /* func_801F3F50 */
-MATCH void Area_DeisMoteWall(void) {
+MATCH static void Area_DeisMoteWall(void) {
     u16 level;
     s32 fade;
 
@@ -464,7 +464,7 @@ MATCH void Area_DeisMoteWall(void) {
 }
 
 /* func_801F400C */
-MATCH void Area_DeisMoteWallFade(void) {
+MATCH static void Area_DeisMoteWallFade(void) {
     u16 level;
     s32 fade;
 
