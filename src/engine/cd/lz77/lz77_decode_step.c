@@ -1,7 +1,9 @@
 #include "engine/slus/slus.h"
 
-/* HAND_ASM: `$t0`/`$t3` stay live across calls, `$ra` is parked in `$s6`, `$s0`-`$s7` are saved in the context and `jr $t4` dispatches through an absolute resume table; C89 cannot express them. */
-#if HAND_ASM_MODEL
+/* Hand-written assembly: `$t0`/`$t3` stay live across calls, `$ra` is parked in `$s6`, `$s0`-`$s7` are saved in the context and `jr $t4` dispatches through an absolute resume table; C89 cannot express them. */
+#if USE_ASM
+INCLUDE_ASM(LZ77_DecodeStep);
+#else
 /* C model, run by tools/tests/test_lz77_model.py. In: the context D_800327A0 and the scratchpad window [src, limit). Out: the decoded bytes at ctx->dest, 0 when the window ran out with the resume state saved in the context, 15 at the 0xFF control byte; `$s0`-`$s7` are saved and restored through the context. */
 /* Resume states; the original stores state * 4 as a byte offset into the absolute case-address table at 0x801640C0. */
 typedef enum Lz77DecoderState {
@@ -15,7 +17,7 @@ typedef enum Lz77DecoderState {
 /* Copy kernel: copies count bytes forward and returns the advanced destination. */
 
 /* func_80164064 */
-HAND_ASM s32 LZ77_DecodeStep(void) {
+s32 LZ77_DecodeStep(void) {
     EMIDecodeContext* ctx;
     u8*               dest;
     u8*               src;
@@ -122,6 +124,4 @@ window_check:
     ctx->src   = (u8*)SCRATCH_PAD;
     return 0;
 }
-#else
-INCLUDE_ASM(LZ77_DecodeStep);
 #endif
