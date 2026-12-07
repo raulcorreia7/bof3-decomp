@@ -10,7 +10,7 @@ MATCH static void BMagic_SleepTask(void) {
     ACTOR_RUN_MODE_HANDLER(BMagic_SleepStart, func_801EED40);
 }
 
-/* The g_Self base for the span read must be fetched before the D_801EC364 store and the z member read kept in place; both inline reads or an early span local shift the reload. */
+/* The g_Self base for the span read must be fetched before the pos.x store and the z member read kept in place; both inline reads or an early span local shift the reload. */
 /* func_801EEC5C */
 MATCH static void BMagic_SleepStart(void) {
     PartyMember* work;
