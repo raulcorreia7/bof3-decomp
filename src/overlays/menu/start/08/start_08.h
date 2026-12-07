@@ -8,8 +8,8 @@
 #include <string.h>
 #include <stdio.h>
 
-typedef s32 (*MenuAbilityHandler)(u8 caster_index, u8 target_index, u8 use_battle_record);
-typedef s32 (*MenuItemHandler)(u8 save_slot, u8 record_value);
+typedef s32 (*MenuAbilityHandler)(s32 caster_index, s32 target_index, s32 use_battle_record);
+typedef s32 (*MenuItemHandler)(s32 save_slot, s32 record_value);
 
 /* The start-menu units read the party cursor at both widths, so each function declares the one it needs. */
 FAKE_EXTERN_VIEW_DECL(u8, D_80148656, PartyCursor);
@@ -985,7 +985,7 @@ void Menu_DrawIcon(u16 sprite_x, u16 sprite_y, u8 icon_column, u8 shade_mode);
 
 /* func_801E7608 */
 void Menu_DrawBackdrop(void);
-void func_801E7720(s16 tile_x, s8 tile_type);
+void func_801E7720(s16 tile_x, u8 tile_type);
 
 /* Step the master panel up 16 pixels and stop it at y 62. The member declares task. */
 #define MENU_STEP_PANEL_UP()           \
@@ -1024,18 +1024,18 @@ s32  Item_AddMaxAP(s32 character_index, s32 record_index);
 s32  Item_AddMaxHP(s32 character_index, s32 record_index);
 s32  Item_AddPower(s32 character_index, s32 record_index);
 s32  Item_AddWillpower(s32 character_index, s32 record_index);
-s32  Item_CureBlind(u8 character_index, u8 record_index);
-s32  Item_CurePoison(u8 character_index, u8 record_index);
-s32  Item_CurePoisonParty(s32 slot_count, u8 record_index);
+s32  Item_CureBlind(s32 character_index, s32 record_index);
+s32  Item_CurePoison(s32 character_index, s32 record_index);
+s32  Item_CurePoisonParty(s32 slot_count, s32 record_index);
 s32  Item_Revive(s32 character_index, s32 record_index);
 s32  Menu_Ability_CureConfusionPoison(s32 caster_index, s32 target_index, s32 use_battle_record);
 s32  Menu_Ability_CurePoison(s32 caster_index, s32 target_index, s32 use_battle_record);
 s32  Menu_Ability_RestoreHPByInt120Party(s32 caster_index, s32 target_index, s32 use_battle_record);
-s32  Menu_Ability_RestoreHPByInt20(u8 character_index, u8 target_index, u8 record_index);
+s32  Menu_Ability_RestoreHPByInt20(s32 character_index, s32 target_index, s32 record_index);
 s32  Menu_Ability_RestoreHPByInt40(s32 character_index, s32 quarter_limit, s32 record_index);
 s32  Menu_Ability_RestoreHPByInt40Party(s32 character_index, s32 intelligence_step, s32 slot_count);
 s32  Menu_Ability_RestoreHPFull(s32 caster_index, s32 target_index, s32 use_battle_record);
-s32  Menu_Ability_RestoreHPFullCureConfusionPoison(s32 caster_index, u8 target_index, u8 use_battle_record);
+s32  Menu_Ability_RestoreHPFullCureConfusionPoison(s32 caster_index, s32 target_index, s32 use_battle_record);
 void Menu_ConfigFadeIn(void);
 void Menu_ConfigShow(void);
 void Menu_ConfigSlideIn(void);
@@ -1048,25 +1048,25 @@ void Menu_EquipChooseCommand(void);
 void Menu_EquipOpen(void);
 void Menu_EquipOpenWait(void);
 s32  Menu_Item_AddFatigueFullHP(s32 record_index, s32 use_battle_record);
-s32  Menu_Item_CureConfusionPoison(u8 character_index, u8 use_battle_copy);
-s32  Menu_Item_CurePetrify(u8 character_index, u8 use_battle_copy);
-s32  Menu_Item_RestoreAP100(u8 character_index, u8 record_index);
-s32  Menu_Item_RestoreAP20(u8 character_index, u8 record_index);
-s32  Menu_Item_RestoreAP40(u8 character_index, u8 record_index);
-s32  Menu_Item_RestoreAP5(u8 character_index, u8 record_index);
-s32  Menu_Item_RestoreAP5_801E8B38(u8 character_index, u8 record_index);
-s32  Menu_Item_RestoreHP1(u8 character_index, u8 record_index);
-s32  Menu_Item_RestoreHP100(u8 character_index, u8 record_index);
+s32  Menu_Item_CureConfusionPoison(s32 character_index, s32 use_battle_copy);
+s32  Menu_Item_CurePetrify(s32 character_index, s32 use_battle_copy);
+s32  Menu_Item_RestoreAP100(s32 character_index, s32 record_index);
+s32  Menu_Item_RestoreAP20(s32 character_index, s32 record_index);
+s32  Menu_Item_RestoreAP40(s32 character_index, s32 record_index);
+s32  Menu_Item_RestoreAP5(s32 character_index, s32 record_index);
+s32  Menu_Item_RestoreAP5_801E8B38(s32 character_index, s32 record_index);
+s32  Menu_Item_RestoreHP1(s32 character_index, s32 record_index);
+s32  Menu_Item_RestoreHP100(s32 character_index, s32 record_index);
 s32  Menu_Item_RestoreHP100Party(s32 slot_count, s32 record_index);
-s32  Menu_Item_RestoreHP240Party(s32 slot_count, u8 record_index);
-s32  Menu_Item_RestoreHP40(u8 character_index, u8 record_index);
-s32  Menu_Item_RestoreHP5(u8 character_index, u8 record_index);
+s32  Menu_Item_RestoreHP240Party(s32 slot_count, s32 record_index);
+s32  Menu_Item_RestoreHP40(s32 character_index, s32 record_index);
+s32  Menu_Item_RestoreHP5(s32 character_index, s32 record_index);
 s32  Menu_Item_RestoreHP5CureStatusChance(s32 character_index, s32 record_index);
-s32  Menu_Item_RestoreHP80(u8 character_index, u8 record_index);
-s32  Menu_Item_RestoreHP80Party(s32 slot_count, u8 record_index);
-s32  Menu_Item_RestoreHPFull(u8 character_index, u8 record_index);
-s32  Menu_Item_RestoreHPFullCureStatusParty(s32 first_index, u8 last_index, s32 update_mask);
-s32  Menu_Item_SetDesertReserve(void);
+s32  Menu_Item_RestoreHP80(s32 character_index, s32 record_index);
+s32  Menu_Item_RestoreHP80Party(s32 slot_count, s32 record_index);
+s32  Menu_Item_RestoreHPFull(s32 character_index, s32 record_index);
+s32  Menu_Item_RestoreHPFullCureStatusParty(s32 first_index, s32 last_index);
+s32  Menu_Item_SetDesertReserve(s32 unused_character, s32 unused_record);
 void Menu_LoadGameCardPanelIn(void);
 void Menu_LoadGameCardPanelOut(void);
 void Menu_LoadGameChooseCard(void);
@@ -1118,11 +1118,11 @@ void func_801DA8E0(void);
 void func_801DB5E8(void);
 void func_801DB65C(void);
 void func_801DB67C(void);
-s32  func_801E792C(u8 unused_caster_index, u8 unused_target_index, u8 unused_use_battle_record);
-s32  func_801E7C70(void);
-s32  func_801E7EB4(void);
-s32  func_801E7EBC(u8 character_index, u8 record_index);
-s32  func_801E8BA0(void);
+s32  func_801E792C(s32 unused_caster_index, s32 unused_target_index, s32 unused_use_battle_record);
+s32  func_801E7C70(s32 unused_caster, s32 unused_target, s32 unused_record);
+s32  func_801E7EB4(s32 unused_character, s32 unused_record);
+s32  func_801E7EBC(s32 character_index, s32 record_index);
+s32  func_801E8BA0(s32 unused_character, s32 unused_record);
 
 void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values);
 
