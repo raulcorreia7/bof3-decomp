@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 import re
 import subprocess
@@ -30,6 +31,7 @@ from pathlib import Path
 from bof3.core.paths import ROOT
 from check_c32 import FLAGS, units
 from kept_toml import entries
+from pre_hash import c32_compiler_id, load_pre_hashes
 
 KEPT = "config/kept/signature.toml"
 WARNINGS = [
@@ -105,17 +107,28 @@ def parse(stderr: str) -> dict[Site, list[str]]:
     return found
 
 
-def scan_unit(unit: str, cache: Path | None) -> dict[Site, list[str]]:
-    """Return the sites of one unit, from the cache when its preprocessed text was clean."""
+def scan_unit(
+    unit: str,
+    cache: Path | None,
+    pre_hash: str | None = None,
+    compiler_id: str = "",
+) -> dict[Site, list[str]]:
+    """Return the sites of one unit, from the cache when its preprocessed text is known."""
     base = [a for a in FLAGS if a != "-w"] + WARNINGS + [f"-I{Path(unit).parent}"]
     key = None
     if cache is not None:
-        text = subprocess.run(
-            [*base, "-E", unit], capture_output=True, check=False, cwd=ROOT
-        ).stdout
-        key = cache / hashlib.sha1(text + b"hazards2").hexdigest()
-        if key.exists():
-            return {}
+        if pre_hash is None:
+            text = subprocess.run(
+                [*base, "-E", unit], capture_output=True, check=False, cwd=ROOT
+            ).stdout
+            pre_hash = hashlib.sha1(text).hexdigest()
+        key = (
+            cache
+            / hashlib.sha1(f"hazards3\0{compiler_id}\0{pre_hash}".encode()).hexdigest()
+        )
+        if key.is_file() and key.stat().st_size:
+            stored = json.loads(key.read_text(encoding="utf-8"))
+            return {tuple(k): v for k, v in stored}
     proc = subprocess.run(
         [*base, "-S", "-o", "/dev/null", unit],
         capture_output=True,
@@ -125,8 +138,11 @@ def scan_unit(unit: str, cache: Path | None) -> dict[Site, list[str]]:
         env={**os.environ, "LC_ALL": "C"},
     )
     found = parse(proc.stderr)
-    if key is not None and not found and proc.returncode == 0:
-        key.touch()
+    if key is not None and proc.returncode == 0:
+        key.write_text(
+            json.dumps([[list(k), v] for k, v in sorted(found.items())]),
+            encoding="utf-8",
+        )
     return found
 
 
@@ -196,8 +212,14 @@ def main() -> int:
             / "hazards"
         )
         cache.mkdir(parents=True, exist_ok=True)
+    pre_hashes = load_pre_hashes("c32") if cache is not None else {}
+    compiler_id = c32_compiler_id() if cache is not None else ""
     with ThreadPoolExecutor(args.jobs) as pool:
-        results = list(pool.map(lambda u: scan_unit(u, cache), units()))
+        results = list(
+            pool.map(
+                lambda u: scan_unit(u, cache, pre_hashes.get(u), compiler_id), units()
+            )
+        )
     found: dict[Site, list[str]] = {}
     for result in results:
         found.update(result)

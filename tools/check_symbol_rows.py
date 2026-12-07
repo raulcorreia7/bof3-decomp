@@ -37,6 +37,7 @@ import check_sources
 from bof3.core.io import repo_layout
 from bof3.link import symbols
 from bof3.resolve.layout import read_splat
+from pre_hash import load_pre_hashes
 
 COMPILER = Path("toolchains/gcc-2.7.2-psx")
 BASE_INCLUDES = ("-Isrc", "-Iinclude", "-isystem", "include/psyq")
@@ -91,18 +92,25 @@ def unit_names(
     cache: Path | None,
     source: str,
     includes: tuple[str, ...],
+    pre_hash: str | None = None,
 ) -> tuple[set[str], set[str]]:
     """Return (needed, defined) of one source, from the cache when its preprocessed text is known."""
     cc = [str(root / COMPILER / "gcc"), f"-B{root / COMPILER}/"]
     args = [*flags, *includes, source]
     key = None
     if cache is not None:
-        pre = subprocess.run(
-            [*cc, "-E", *args], check=False, capture_output=True, cwd=root
-        )
-        key = hashlib.sha1(
-            tool.encode() + b"\0" + " ".join(flags).encode() + b"\0" + pre.stdout
-        ).hexdigest()
+        if pre_hash is not None and includes == (f"-I{Path(source).parent}",):
+            key = hashlib.sha1(
+                f"rows2\0{tool}\0{' '.join(flags)}\0{pre_hash}".encode()
+            ).hexdigest()
+        else:
+            pre = subprocess.run(
+                [*cc, "-E", *args], check=False, capture_output=True, cwd=root
+            )
+            pre_sha = hashlib.sha1(pre.stdout).hexdigest()
+            key = hashlib.sha1(
+                f"rows2\0{tool}\0{' '.join(flags)}\0{pre_sha}".encode()
+            ).hexdigest()
         hit = cache / key
         if hit.is_file() and hit.stat().st_size:
             stored = json.loads(hit.read_text())
@@ -177,7 +185,13 @@ def missing_rows(
 def main(argv: list[str]) -> int:
     root = repo_layout().root
     flag_file = Path(argv[0] if argv else root / "build/meson/plain-flags.txt")
-    jobs = int(argv[1]) if len(argv) > 1 else max(1, (os.cpu_count() or 4) // 4)
+    jobs = (
+        int(argv[1])
+        if len(argv) > 1
+        else (
+            int(os.environ.get("HEAVY_JOBS", 0)) or max(1, (os.cpu_count() or 4) // 4)
+        )
+    )
     if not (root / COMPILER / "gcc").is_file() or not flag_file.is_file():
         print(
             "check-symbol-rows: the compiler or plain-flags.txt is missing; run tools/setup.sh",
@@ -196,9 +210,15 @@ def main(argv: list[str]) -> int:
         )
         cache.mkdir(parents=True, exist_ok=True)
     built = build_units(flag_file.parent / "compile_commands.json", root)
+    pre_hashes = load_pre_hashes("psx") if cache is not None else {}
     with ThreadPoolExecutor(jobs) as pool:
         results = list(
-            pool.map(lambda u: unit_names(root, tool, flags, cache, u[1], u[2]), built)
+            pool.map(
+                lambda u: unit_names(
+                    root, tool, flags, cache, u[1], u[2], pre_hashes.get(u[1])
+                ),
+                built,
+            )
         )
     units = {
         (image, source): names
