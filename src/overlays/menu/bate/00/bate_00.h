@@ -19,7 +19,7 @@ extern u8  D_80148654;
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
-extern s8            D_80144DE4;
+extern char          D_80144DE4[5];
 extern char          g_MenuStatFormat[];
 extern char          g_MenuExperienceFormat[];
 extern char          g_MenuExperienceBlank[];

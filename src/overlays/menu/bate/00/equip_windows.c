@@ -123,7 +123,7 @@ MATCH static void Menu_BateFadeOutEnd(void) {
         D_80148650 = 1;
         D_80148651 = 0;
         D_80148652 = 0;
-        strncpy(&D_80144DE4, D_801D86F0, 5);
+        strncpy(D_80144DE4, D_801D86F0, 5);
         return;
     }
     Menu_DrawClutStrip(g_WindowClut);

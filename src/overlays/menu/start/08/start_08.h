@@ -861,22 +861,34 @@ static inline void Menu_AdvancePanelYField6(void) {
     }
 }
 
-s32                    Char_GetExpForLevel(s32 character, s32 level);
-extern u8              D_801485B9;
-extern u8              D_801485BA;
-extern s8              D_80148659;
-extern u8              D_8014865A;
-extern u8              D_80181B1A;
-extern u8*             D_801C8940;
-extern u8*             D_801C8944;
+s32         Char_GetExpForLevel(s32 character, s32 level);
+extern u8   D_801485B9;
+extern u8   D_801485BA;
+extern s8   D_80148659;
+extern u8   D_8014865A;
+extern u8   D_80181B1A;
+extern u8*  D_801C8940;
+extern u8*  D_801C8944;
 /* D_801D0C50 */
-extern char            g_MenuCurrentValueFormat[8];
+extern char g_MenuCurrentValueFormat[8];
 /* D_801D0C58 */
-extern char            g_MenuMaxValueFormat[8];
-extern char            g_MenuClockFormat[];
-extern u8              D_801D0E20[];
-extern s32             D_801D0E28;
-extern s32             D_801D0EA8;
+extern char g_MenuMaxValueFormat[8];
+extern char g_MenuClockFormat[];
+extern u8   D_801D0E20[];
+
+/* The 0x7E-byte six-row panel table and the seven-byte attribute tail copied out of the fixed tables at the top of this unit. */
+typedef struct MenuPanelRows {
+    u8 rows[6][0x15];
+} MenuPanelRows;
+
+ASSERT_SIZE(MenuPanelRows, 0x7E);
+
+typedef struct MenuPanelTail {
+    u8 bytes[7];
+} MenuPanelTail;
+
+extern MenuPanelRows   D_801D0E28;
+extern MenuPanelTail   D_801D0EA8;
 extern char            D_801D0F18[];
 extern char            D_801D0F1C[];
 extern char            D_801D0F24[];
