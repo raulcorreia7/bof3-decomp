@@ -229,7 +229,7 @@ MATCH static void Boss_AscendDiveEffect(void) {
 /* func_800C20CC */
 MATCH static void Boss_StepDiveCharge(void) {
     u8*              type;
-    u8*              work;
+    PartyMember*     work;
     BattleWorkImage* slot;
     u32              index;
 
@@ -244,12 +244,12 @@ MATCH static void Boss_StepDiveCharge(void) {
         g_BattleEffects[index & BYTE_MASK].sub.vars     = 0;
         g_BattleEffects[index & BYTE_MASK].pick.vars    = 0;
         g_BattleEffects[index & BYTE_MASK].header.flags = g_BattleEffects[index & BYTE_MASK].header.flags & 0xBF;
-        work                                            = SELF_BYTES;
-        g_BattleEffects[index & BYTE_MASK].target.bytes = work;
-        g_BattleEffects[index & BYTE_MASK].param.timer  = ((PartyMember*)work)->param.timer;
-        work                                            = SELF_BYTES;
-        if (((PartyMember*)work)->param.timer != 0) {
-            ((PartyMember*)work)->param.timer--;
+        work                                            = SELF(PartyMember);
+        g_BattleEffects[index & BYTE_MASK].target.party = work;
+        g_BattleEffects[index & BYTE_MASK].param.timer  = work->param.timer;
+        work                                            = SELF(PartyMember);
+        if (work->param.timer != 0) {
+            work->param.timer--;
         }
     }
     type = (u8*)&g_Battle.target_selector;

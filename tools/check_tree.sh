@@ -114,8 +114,7 @@ if [ -n "$base" ]; then
 	rm -f "$diff_file"
 	rule() {
 		case $2 in "raw address") src=$fresh ;; *) src=$added ;; esac
-		# The byte view's own definition is the one place its name may be added.
-		printf '%s\n' "$src" | grep -nE "$1" | grep -vE '#[[:space:]]*define[[:space:]]+SELF_BYTES\b' | head -n 5 | while IFS= read -r l; do
+		printf '%s\n' "$src" | grep -nE "$1" | head -n 5 | while IFS= read -r l; do
 			echo "check-tree: $2: $l"
 		done
 	}
