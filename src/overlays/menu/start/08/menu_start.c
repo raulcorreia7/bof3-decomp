@@ -240,18 +240,18 @@ MATCH void Menu_RunStartMain(void) {
 
 /* func_801D1B60 */
 MATCH void Menu_StartChooseCampIcon(void) {
-    u8*  saved_work;
-    u8*  step;
-    u16* counter;
-    s8*  selection;
-    s32  input;
-    u16  i;
-    u8   type;
-    u16  total;
-    u8   value;
+    void* saved_work;
+    u8*   step;
+    u16*  counter;
+    s8*   selection;
+    s32   input;
+    u16   i;
+    u8    type;
+    u16   total;
+    u8    value;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    saved_work                      = SELF_BYTES;
+    saved_work                      = SELF(void);
     g_UIPanelTasks[9].v.pick.cursor = (s8)D_80148655;
     type                            = D_801EC38C[(s8)D_80148655];
     SELF_SET(g_Game.members);

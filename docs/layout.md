@@ -351,9 +351,9 @@ macro, not a second `extern`. A cast macro that names the object itself keeps th
   mode (`Actor` on the field, `PartyMember` for a battler, the effect's own record in a spell effect,
   `FishingState` while fishing), so `struct Self` in `include/psx/mem.h` is incomplete and no member is
   reachable without a view. Read `SELF(Type)->member`; set `SELF_SET(record)`; save and restore through a
-  typed local or `SELF(void)`; read the bytes of a record with no type through `SELF_BYTES[n]`, which
-  `check-tree` rejects in new lines: a new record gets a type. An image that reads it as `volatile`
-  defines `FAKE_DECL_SELF_VOLATILE` before the first include.
+  typed local or `SELF(void)`. `check-tree` rejects raw `(u8*)g_Self` casts and the removed `SELF_BYTES`
+  alias in new lines: every record gets a typed view. An image that reads it as `volatile` defines
+  `FAKE_DECL_SELF_VOLATILE` before the first include.
 - Task header: every record the cell points at starts with the same three bytes: `flags` (0x00),
   `mode` (0x01) and `step` (0x02). A type with a `u8` there uses these names, not `unk_01` or
   `state_02`. Per-object scratch (fishing, a boss) is a union at the record's tail, one view per

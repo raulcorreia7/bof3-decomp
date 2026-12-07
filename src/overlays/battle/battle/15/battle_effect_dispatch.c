@@ -25,7 +25,7 @@ MATCH void Battle_RunGeneIcon(void) {
 
 /* func_800AD2EC */
 MATCH static void Battle_GeneIconStart(void) {
-    volatile u8* record;
+    PartyMember* record;
     PartyMember* ptr;
     u32          first;
     u32          second;
@@ -40,26 +40,26 @@ MATCH static void Battle_GeneIconStart(void) {
     SELF(Actor)->clut_select  = 0x1B;
     SELF(Actor)->palette_8bit = 1;
     {
-        u8* record;
-        u8* other;
+        PartyMember* record;
+        Actor*       other;
 
-        record                  = SELF_BYTES;
-        record[0x2B]            = 0;
-        other                   = SELF_BYTES;
-        *(s16*)(record + 0x2C)  = 2;
-        ((Actor*)other)->mirror = 0;
+        record                      = SELF(PartyMember);
+        record->unk_2B              = 0;
+        other                       = SELF(Actor);
+        record->unk_2C.signed_value = 2;
+        other->mirror               = 0;
     }
-    record                                               = SELF_BYTES;
-    first                                                = record[0xB];
-    remainder                                            = (u8)first % 6;
-    *(volatile s32*)&((PartyMember*)record)->pos.z.fixed = 0;
-    second                                               = ((PartyMember*)record)->param.vars;
-    ((PartyMember*)record)->screen_x.value               = g_UIPanelTasks[21].pos.vx + (remainder * 0x1E + 0x13);
-    count                                                = ((PartyMember*)record)->header.mode;
-    label                                                = g_UIPanelTasks[21].pos.vy;
-    ((PartyMember*)record)->header.mode                  = count + 1;
-    ptr                                                  = SELF(PartyMember);
-    ((PartyMember*)record)->screen_y.value               = (second / 3 * 0x10 & 0x1FE0) + (0x30 + label);
+    record                               = SELF(PartyMember);
+    first                                = *(volatile u8*)&record->param.vars;
+    remainder                            = (u8)first % 6;
+    *(volatile s32*)&record->pos.z.fixed = 0;
+    second                               = record->param.vars;
+    record->screen_x.value               = g_UIPanelTasks[21].pos.vx + (remainder * 0x1E + 0x13);
+    count                                = record->header.mode;
+    label                                = g_UIPanelTasks[21].pos.vy;
+    record->header.mode                  = count + 1;
+    ptr                                  = SELF(PartyMember);
+    record->screen_y.value               = (second / 3 * 0x10 & 0x1FE0) + (0x30 + label);
     Script_Select(ptr->unk_4B);
     Area_AddActor();
 }
@@ -175,22 +175,22 @@ MATCH static void func_800AD71C(void) {
 }
 
 MATCH static void func_800AD808(void) {
-    u8*      work;
-    Callback funcs[2] = {func_800AD8D8, func_800AD930};
+    PartyMember* work;
+    Callback     funcs[2] = {func_800AD8D8, func_800AD930};
 
-    work = SELF_BYTES;
-    funcs[((PartyMember*)work)->header.step]();
-    work = SELF_BYTES;
-    if (!(((PartyMember*)work)->header.flags & 0x1)) {
+    work = SELF(PartyMember);
+    funcs[work->header.step]();
+    work = SELF(PartyMember);
+    if (!(work->header.flags & 0x1)) {
         return;
     }
     if (!(g_UIPanelTasks[21].active & 0x1)) {
-        ((PartyMember*)work)->header.mode = 2;
-        SELF(PartyMember)->header.step    = 0;
+        work->header.mode              = 2;
+        SELF(PartyMember)->header.step = 0;
         return;
     }
-    *(u16*)(work + 0x2E) = g_UIPanelTasks[21].pos.vx + 0x14;
-    *(u16*)(work + 0x30) = g_UIPanelTasks[21].pos.vy + 0x12;
+    work->screen_x.value = g_UIPanelTasks[21].pos.vx + 0x14;
+    work->screen_y.value = g_UIPanelTasks[21].pos.vy + 0x12;
     Area_AddActor();
 }
 
