@@ -1,5 +1,4 @@
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_801A7E54 */
 /* Sets up the party, then requests the Dauna Mine area the event selection picks. */

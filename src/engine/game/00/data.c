@@ -1,5 +1,4 @@
-#include "game_00.h"
-#include "menu/save_data.h"
+#include "engine/game/00/game_00.h"
 
 /* Game front-end data, 0x801C7AC0..0x801CD958, in retail order. */
 

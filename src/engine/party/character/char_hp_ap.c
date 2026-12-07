@@ -1,6 +1,5 @@
 /* The HP and AP add, loss and spend. */
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* Clears bit 0x2000 of status in the record indexed by work byte +0x13C and in the work area's +0x80 when its max_hp >> 2 is below current_hp. */
 /* func_80167FDC */

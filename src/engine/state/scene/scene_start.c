@@ -1,6 +1,5 @@
 /* The scene start and the overlay load. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_801A7704 */
 MATCH void Scene_Start(u8 scenario_index) {

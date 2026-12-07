@@ -1,6 +1,5 @@
 /* The update, overlay load and return of the shop, fishing, ability menu and shisu modes. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 static inline void Game_RunMapLoadHandshake(void) {
     SYS_ThreadWait(1U);

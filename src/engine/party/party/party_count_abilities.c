@@ -1,5 +1,4 @@
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* Selects one ability panel by type (or the shared default table), then counts its nonzero entries. */
 /* func_801664A0 */

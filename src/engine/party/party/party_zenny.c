@@ -1,6 +1,5 @@
 /* The zenny spend and add. */
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* Subtracts amount from the g_SaveData.zenny counter when it is large enough, reporting success. unused is unused; every caller passes 0. */
 /* func_8016663C */

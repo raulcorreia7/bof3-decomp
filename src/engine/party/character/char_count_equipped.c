@@ -1,5 +1,4 @@
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_801C38F4 */
 /* Counts the character's equipment slots of a group (weapon, shield/helmet/armor, accessories) that hold the item id. */

@@ -1,6 +1,5 @@
 /* The vital item has, add and remove. */
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* Scans the 0x20-byte table g_SaveData.vital_item_ids for (item_id & 0xFF), returning 1 on a hit and 0 otherwise. */
 /* func_80166140 */
