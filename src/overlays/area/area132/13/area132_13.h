@@ -23,10 +23,7 @@ u8* Area_FindFreeEffectRow(void);
 void Area_DoNothing(void);
 void Area_RunStep(void);
 void Area_SpawnPeriodicEffect(void);
-void func_801F2E38(void);
 void func_801F2E88(void);
 void func_801F2F20(void);
-void func_801F2F98(void);
-void func_801F3048(void);
 
 #endif

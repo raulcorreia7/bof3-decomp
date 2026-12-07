@@ -47,7 +47,7 @@ MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F2E38(void) {
+MATCH static void func_801F2E38(void) {
     Area_ClearEffectRows();
     SELF(Actor)->timer = 64;
     SELF(Actor)->header.step += 1;
@@ -82,7 +82,7 @@ MATCH static void Area_UpdateStep_801F2F54(void) {
     SYS_DISPATCH_BYTE(D_801F3DF8, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F2F98(void) {
+MATCH static void func_801F2F98(void) {
     u8  i;
     u8* effect;
 
@@ -103,7 +103,7 @@ MATCH void func_801F2F98(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH void func_801F3048(void) {
+MATCH static void func_801F3048(void) {
     if (!(func_801F38B0() & BYTE_MASK)) {
         Actor_Clear();
     }
