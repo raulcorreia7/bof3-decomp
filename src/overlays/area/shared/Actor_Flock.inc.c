@@ -2,7 +2,7 @@
 /* func_801F41BC (area016), func_801F407C (area152), func_801F40F0 (area033), func_801F4128 (area151), func_801F41BC
    (area045), func_801F41BC (area115), func_801F41D0 (area121), func_801F41EC (area087), func_801F41F4 (area065) ,
    func_801F4D1C (area088) */
-MATCH void Actor_SpawnFlock(void) {
+MATCH void Area_ActorSpawnFlock(void) {
     s32  i;
     s16  count;
     s32  roll;
@@ -48,8 +48,8 @@ MATCH void Actor_SpawnFlock(void) {
     } while (i < count);
 }
 
-/* Gives each flock member a velocity from its facing, backs it off along it so the flock enters from out of view (members 1 and 2 two cells to either side) and selects the script for that facing; Actor_Fly follows. */
-MATCH void Actor_StartFlying(void) {
+/* Gives each flock member a velocity from its facing, backs it off along it so the flock enters from out of view (members 1 and 2 two cells to either side) and selects the script for that facing; Area_ActorFly follows. */
+MATCH void Area_ActorStartFlying(void) {
     Actor* actor;
     u16    value;
     u16    y;
@@ -102,7 +102,7 @@ MATCH void Actor_StartFlying(void) {
 /* func_801F4528 (area016), func_801F4528 (area045), func_801F4494 (area151), func_801F4528 (area115),
    func_801F453C (area121), func_801F4558 (area087), func_801F4560 (area065), func_801F5088 (area088),
    func_801F445C (area033), func_801F43E8 (area152) */
-MATCH void Actor_Fly(void) {
+MATCH void Area_ActorFly(void) {
     Actor* work;
     Actor* scratch;
 

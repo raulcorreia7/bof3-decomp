@@ -62,20 +62,20 @@ Engine modules (`src/engine/<module>`):
 
 Game parts (`src/overlays`, `src/logo`):
 
-| Part                    | Tag                                                                                                 | Folder                                   |
-| ----------------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| area load, scene, setup | `Area_ UI_`                                                                                         | `overlays/area`                          |
-| battle                  | `Battle_`                                                                                           | `overlays/battle`                        |
-| battle magic            | `BMagic_ Effect_`                                                                                   | `overlays/bmagic`                        |
-| boss                    | `Boss_`                                                                                             | `overlays/boss`                          |
-| player character        | `PlChar_`                                                                                           | `overlays/plchar`                        |
-| scenario                | `Scene_ Party_`                                                                                     | `overlays/scenario`                      |
-| menu screens            | `Menu_ UI_ Shop_ Master_ Shisu_`                                                                    | `overlays/menu`                          |
-| title                   | `Title_`                                                                                            | `overlays/title`                         |
-| logo                    | `Logo_`                                                                                             | `logo`                                   |
-| fishing pond            | `Fishing_`                                                                                          | `overlays/area`                          |
-| fairy village           | `Fairy_ FairyCasino_ FairyNickname_ FairyCopyShop_ FairyMusician_ FairyFortuneTeller_ FairySinger_` | `overlays/commu`, `area175` to `area185` |
-| well minigame           | `Well_`                                                                                             | `overlays/area`                          |
+| Part                    | Tag                                                                                                           | Folder                                   |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| area load, scene, setup | `Area_ UI_ Fairy_ FairyCasino_ FairyNickname_ FairyCopyShop_ FairyMusician_ FairyFortuneTeller_ FairySinger_` | `overlays/area`                          |
+| battle                  | `Battle_`                                                                                                     | `overlays/battle`                        |
+| battle magic            | `BMagic_ Effect_`                                                                                             | `overlays/bmagic`                        |
+| boss                    | `Boss_`                                                                                                       | `overlays/boss`                          |
+| player character        | `PlChar_`                                                                                                     | `overlays/plchar`                        |
+| scenario                | `Scene_ Party_`                                                                                               | `overlays/scenario`                      |
+| menu screens            | `Menu_ UI_ Shop_ Master_ Shisu_`                                                                              | `overlays/menu`                          |
+| title                   | `Title_`                                                                                                      | `overlays/title`                         |
+| logo                    | `Logo_`                                                                                                       | `logo`                                   |
+| fishing pond            | `Fishing_`                                                                                                    | `overlays/area`                          |
+| fairy village           | `Fairy_ FairyCasino_ FairyNickname_ FairyCopyShop_ FairyMusician_ FairyFortuneTeller_ FairySinger_`           | `overlays/commu`, `area175` to `area185` |
+| well minigame           | `Well_`                                                                                                       | `overlays/area`                          |
 
 A constant or macro takes the tag in capitals (`BATTLE_`, `CAMERA_`). `MATH_TBL`, the EMI archive
 magic, is a container tag.

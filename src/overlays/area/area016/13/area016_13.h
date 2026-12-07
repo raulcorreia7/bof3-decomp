@@ -10,7 +10,7 @@
 
 #define AREA_SCENE_RECORD    0xF
 
-/* Signed spawn offsets (Actor_StartFlying) as u16 words: 0x2000 and -0x2000. */
+/* Signed spawn offsets (Area_ActorStartFlying) as u16 words: 0x2000 and -0x2000. */
 #define SPAWN_OFFSET_FORWARD 0x2000u
 #define SPAWN_OFFSET_BACK    0xE000u
 
@@ -52,23 +52,23 @@ void func_801F30EC(void);
 void Area_RequestRestartOnEntryChange(void);
 /* func_801F3460 */
 /* func_801F350C */
-void Actor_SlideScreenLeft(void);
+void Area_SlideScreenLeft(void);
 /* func_801F355C */
-void Actor_SlideScreenX(void);
+void Area_SlideScreenX(void);
 /* func_801F35B8 */
 void Area_Update(void);
 /* func_801F3608 */
 void Area_SlideHUDBannerLeft(void);
 /* func_801F36D0 */
-void Actor_SetScreenBottom(void);
+void Area_SetScreenBottom(void);
 void func_801F3828(void);
 void func_801F3928(void);
 /* func_801F3B00 */
 void func_801F40C4(s16 x, s16 y);
 /* func_801F41BC */
-void Actor_SpawnFlock(void);
+void Area_ActorSpawnFlock(void);
 /* func_801F42F8 */
-void Actor_StartFlying(void);
+void Area_ActorStartFlying(void);
 /* func_801F4528 */
 void func_801F4610(void);
 void Area_StepStreamSetDrawMode(void);

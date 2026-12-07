@@ -273,8 +273,8 @@ MATCH static void Area_HeShellsLiftStart(void) {
 }
 
 /* func_801F3DE8 */
-#include "overlays/area/shared/Actor_AdvanceWhenPartyNear.inc.c"
+#include "overlays/area/shared/Area_ActorAdvanceWhenPartyNear.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
+#include "overlays/area/shared/Area_SlideScreenX.inc.c"
 
-#include "overlays/area/shared/Actor_AdvanceOutsidePartyCell.inc.c"
+#include "overlays/area/shared/Area_ActorAdvanceOutsidePartyCell.inc.c"

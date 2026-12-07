@@ -6,9 +6,9 @@ Area_MyriaFightFadeWait = { addr = 0x801F2C80, type = "func", source = "Waits fo
 Area_MyriaFightFadeIn = { addr = 0x801F2CB8, type = "func", source = "Fades the palette in each frame, then ends the effect; port routine as evidence" }
 Area_MyriaFightFadePalette = { addr = 0x801F2D28, type = "func", source = "writes the palette scaled by the given fade level" }
 Area_StartPaletteAnimation = { addr = 0x801F2E04, type = "func", source = "frees the palette slot and starts a palette animation" }
-Actor_BeginScriptFromAreaTable = { addr = 0x801F2E5C, type = "func", source = "Starts an actor script from the area table." }
-Actor_BeginScriptFromAreaTableAtStart = { addr = 0x801F2F04, type = "func", source = "Starts the area script step at the cursor once the task script_pc is 2, otherwise moves the cursor back 2 to repeat the command." }
-Actor_FreePalette = { addr = 0x801F2FD4, type = "func", source = "Frees the palette slots owned by the running task g_Self through GFX_PaletteFreeSlotOwner; the same body is Actor_FreePalette in area085." }
+Area_ActorBeginScript = { addr = 0x801F2E5C, type = "func", source = "Starts an actor script from the area table." }
+Area_ActorBeginScriptAtStart = { addr = 0x801F2F04, type = "func", source = "Starts the area script step at the cursor once the task script_pc is 2, otherwise moves the cursor back 2 to repeat the command." }
+Area_ActorFreePalette = { addr = 0x801F2FD4, type = "func", source = "Frees the palette slots owned by the running task g_Self through GFX_PaletteFreeSlotOwner; the same body is Area_ActorFreePalette in area085." }
 Area_PaletteFreeOnChange = { addr = 0x801F35A4, type = "func", source = "Frees the task's palette slot on area change, otherwise rewinds the script cursor to wait." }
 Area_StartPaletteAnimation_801F39B4 = { addr = 0x801F39B4, type = "func", source = "frees the palette slot and starts a palette animation" }
 Area_RunMode = { addr = 0x801F3A24, type = "func", source = "dispatch table indexed by the actor header.mode" }

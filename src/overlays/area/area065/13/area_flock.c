@@ -41,7 +41,7 @@ MATCH static void func_801F4648(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"
 
-#include "overlays/area/shared/WorldMap_UpdateClouds.inc.c"
+#include "overlays/area/shared/Area_WorldMapUpdateClouds.inc.c"
 
 #include "overlays/area/shared/g_AreaFlockModeHandlers.inc.c"
 

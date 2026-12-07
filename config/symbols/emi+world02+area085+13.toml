@@ -14,7 +14,7 @@ Area_GarrFightBlinkStep = { addr = 0x801F35A0, type = "func", source = "Blinks t
 Actor_FreePaletteFades = { addr = 0x801F36B4, type = "func", source = "Frees the two palette fade targets of the actor slot and resets the area work." }
 Area_AngelTowerGarrFightSelectScript = { addr = 0x801F3AF8, type = "func", source = "Selects scene record 0x184 and script 0 and mirrors the actor in area085." }
 Area_AngelTowerGarrFightStartPaletteAnimation = { addr = 0x801F3B5C, type = "func", source = "Frees the palette slot owner, starts the palette animation and selects script 0 in area085." }
-Actor_FreePalette = { addr = 0x801F3BA4, type = "func", source = "Frees the palette slots owned by the running task g_Self through GFX_PaletteFreeSlotOwner; the same body is Actor_FreePalette in area198." }
+Area_ActorFreePalette = { addr = 0x801F3BA4, type = "func", source = "Frees the palette slots owned by the running task g_Self through GFX_PaletteFreeSlotOwner; the same body is Area_ActorFreePalette in area198." }
 Area_AngelTowerGarrFightPlaySound = { addr = 0x801F3BEC, type = "func", source = "Plays area sound 1 unless the area is changing in area085." }
 Area_AngelTowerGarrFightFadePaletteDown = { addr = 0x801F3C1C, type = "func", source = "Calls Area_AngelTowerGarrFightFadePalette with -8 in area085." }
 Area_AngelTowerGarrFightFadePalette = { addr = 0x801F3C3C, type = "func", source = "Copies the 0x80034400 palette to 0x80038400 with delta added to each colour in area085." }

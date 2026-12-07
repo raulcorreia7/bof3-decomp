@@ -44,7 +44,7 @@ reset:
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_AdvanceTimer.inc.c"
+#include "overlays/area/shared/Area_ActorAdvanceTimer.inc.c"
 
 MATCH static void func_801F35B8(void) {
     u16 screen_y;
