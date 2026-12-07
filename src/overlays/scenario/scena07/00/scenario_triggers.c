@@ -4,8 +4,9 @@
 #include "engine/area/collision/collision.h"
 #include "engine/sound/sound.h"
 
-static void          func_801FD000(void);
-static void          func_801FCFB4(void);
+static void func_801FD000(void);
+static void func_801FCFB4(void);
+
 static SpawnedActor* func_801FD610(u8 mode);
 
 /* Advances the scene through its messages and actor effects. */
