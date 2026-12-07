@@ -278,3 +278,13 @@ def test_a_field_access_through_a_record_pointer_becomes_its_member(
     src = "MATCH void F(Actor* rec) {\n    rec->x = FIELD(u8, rec, 0x75u);\n}"
     cands, _ = first("field_member", src)
     assert "rec->x = rec->timer;" in bf.render_function(*cands[0][1])
+
+
+def test_a_literal_address_becomes_the_declared_global(monkeypatch) -> None:
+    monkeypatch.setattr(
+        bf, "declared_at", lambda addr: ("u8", False) if addr == 0x80145E98 else None
+    )
+    cands, _ = first(
+        "mem_global", "MATCH void F(void) {\n    G(MEM(u8, 0x80145E98u));\n}"
+    )
+    assert "G(D_80145E98);" in bf.render_function(*cands[0][1])
