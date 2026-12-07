@@ -58,7 +58,7 @@ MATCH static void func_801F2DA0(void) {
     func_801F3274();
 }
 
-MATCH void func_801F2E14(void) {
+MATCH static void func_801F2E14(void) {
     if (!SYS_TestFlag(g_SceneEventFlags, COORD_FRAC(SELF(Actor)->pos.x))) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;
