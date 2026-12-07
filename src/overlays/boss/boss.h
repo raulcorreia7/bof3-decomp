@@ -8,6 +8,8 @@
 #include <memory.h>
 #include <stdio.h>
 
+void Battle_CancelTurn(u8 battler_index);
+
 extern u8       D_800C1990[];
 extern Callback D_800C19D4[];
 extern u8       D_800C1B1C[];

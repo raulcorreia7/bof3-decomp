@@ -20,6 +20,8 @@
 #include <memory.h>
 #include <stdio.h>
 
+void func_801576FC(u8* record);
+
 /* A ring of glow points around `center`: screen positions of the ring points, projected each frame. */
 typedef struct AreaRing {
     VECTOR  base;                     /* 0x00 */
@@ -357,5 +359,19 @@ s8              Area_FindOverlappingActor(void);
 u8              Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas);
 extern Callback g_AreaStepHandlers[];
 extern u16      g_AreaAnswerMessages[];
+
+void Area_ScrollUpdateWalk(void);
+
+void Area_SetWalkVelocity(void);
+
+s32 Char_CountEquipped(s32 character_index, s32 equip_group, s32 item_id);
+
+void Party_FlashDamage(s32 color_index);
+
+void Party_FloorDamageApply(u8 damage_index);
+
+bool Game_RequestInteract(void);
+
+bool Game_WorldMapRequest(void);
 
 #endif
