@@ -13,7 +13,7 @@
         x         = task->pos.x.fixed + g_FacingStepOffsets[direction].x * 2; \
         y         = task->pos.y.fixed + g_FacingStepOffsets[direction].y * 2; \
         blocked   = Actor_FindInRange(x, y, 0) != -1;                         \
-        if (((s8 (*)(void))Game_FindRockAhead)() != -1) {                     \
+        if (Game_FindRockAhead() != -1) {                                     \
             blocked = 1;                                                      \
         }                                                                     \
                                                                               \

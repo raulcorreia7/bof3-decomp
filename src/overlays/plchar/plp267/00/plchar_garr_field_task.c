@@ -12,13 +12,14 @@ MATCH void PlChar_UpdateGarrFieldTaskMode(void) {
 /* func_801CE654 */
 static s8  PlChar_FindGarrActorSlot(void);
 static s32 PlChar_FollowerInReach(u8 index);
+static s32 PlChar_CheckFacingFollower(u8 index);
 
 /* Shared code, placed here for link order. */
 #include "overlays/plchar/shared/PlChar_RunGarrFieldTask.inc.c"
 
 /* func_801CE654 */
 MATCH void PlChar_RunGarrFieldTask(void) {
-    PLCHAR_RUN_GARR_FIELD_TASK(func_801CEAE0);
+    PLCHAR_RUN_GARR_FIELD_TASK(PlChar_CheckFacingFollower);
 }
 
 /* func_801CE8AC */

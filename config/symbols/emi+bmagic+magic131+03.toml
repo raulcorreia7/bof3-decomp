@@ -1,4 +1,5 @@
 ["emi/bmagic/magic131/03"]
+Battle_ApplyDamageFlags = { addr = 0x800A9610, alias = true }
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
 Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", source = "Centres the battle camera on the living battlers." }
 g_BattleDragonArchives = { addr = 0x800B499C, alias = true, source = "Per dragon form: two rows of EMI archive ids by character." }

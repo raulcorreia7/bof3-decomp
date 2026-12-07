@@ -365,7 +365,7 @@ MATCH static void BMagic_ShadowBreathOrbSeek(void) {
     SELF(PartyMember)->vars[1] = SELF(PartyMember)->vars[0];
     SELF(PartyMember)->vars[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
 
-    if (func_800AF66C((BattleRange*)g_BattleEffectBattler, 0xC000) != 0) {
+    if (Battle_IsInRange((BattleRange*)g_BattleEffectBattler, 0xC000) != 0) {
         SELF(PartyMember)->header.step += 1;
         return;
     }
