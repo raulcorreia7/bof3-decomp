@@ -17,7 +17,7 @@ static void BMagic_WeretigerCopyAdvance(void);
 static void BMagic_WeretigerStreakUpdate(void);
 static void BMagic_WeretigerStreakAlloc(void);
 static void BMagic_WeretigerStreakStart(void);
-static void BMagic_WeretigerStreakGrow();
+static void BMagic_WeretigerStreakGrow(void);
 static void BMagic_WeretigerStreakDrawLine(s16 x0, s16 y0, s16 x1, s16 y1);
 static void BMagic_ProjectCell(s32 px, s32 py, AreaCell* out);
 

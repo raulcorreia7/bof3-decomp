@@ -12,7 +12,7 @@ static void Area_LighthouseDrawTrail(void);
 static void Area_DrawSpinTriangle(const SpinEffect* spin);
 static void Area_LighthouseDrawSpark(void);
 
-static void Area_LighthouseDrawPanel();
+static void Area_LighthouseDrawPanel(s16 x, s16 y);
 static s16  Area_LighthouseTraceShift(s32 origin_x, s32 origin_y, s16 scroll_x, s16 scroll_y, s16 radius, s16 focus_x);
 static void Area_LighthouseFillRect(s16 x, s16 y, s16 w, s16 h);
 static void Area_LighthousePlotPoint(Pos2* pos, u8 shade);

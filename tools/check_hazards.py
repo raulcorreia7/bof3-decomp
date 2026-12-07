@@ -36,12 +36,18 @@ WARNINGS = [
     "-Wcast-function-type",
     "-Wuninitialized",
     "-Wmaybe-uninitialized",
+    "-Wincompatible-pointer-types",
+    "-Wint-conversion",
+    "-Wimplicit-function-declaration",
 ]
 CLASS = {
     "return-type": "return-type",
     "cast-function-type": "cast-function-type",
     "uninitialized": "uninitialized",
     "maybe-uninitialized": "uninitialized",
+    "incompatible-pointer-types": "argument-type",
+    "int-conversion": "argument-type",
+    "implicit-function-declaration": "implicit-declaration",
 }
 WARNING = re.compile(r"^(\S+?):(\d+):\d+: warning: (.*) \[-W([a-z-]+)\]$")
 IN_FUNCTION = re.compile(r"^\S+: In function '([^']+)':$")
@@ -84,6 +90,10 @@ def parse(stderr: str) -> dict[Site, list[str]]:
         elif TOP.match(line):
             function = "-"
         elif (m := WARNING.match(line)) and m[4] in CLASS:
+            if m[1].startswith("include/psyq/"):
+                continue
+            if CLASS[m[4]] == "argument-type" and not m[3].startswith("passing argument"):
+                continue
             if m[4] == "cast-function-type" and sign_only(m[3]):
                 continue
             site = (m[1], function, CLASS[m[4]])
@@ -99,7 +109,7 @@ def scan_unit(unit: str, cache: Path | None) -> dict[Site, list[str]]:
         text = subprocess.run(
             [*base, "-E", unit], capture_output=True, check=False, cwd=ROOT
         ).stdout
-        key = cache / hashlib.sha1(text + b"hazards").hexdigest()
+        key = cache / hashlib.sha1(text + b"hazards2").hexdigest()
         if key.exists():
             return {}
     proc = subprocess.run(

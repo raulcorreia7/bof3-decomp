@@ -12,7 +12,7 @@ extern Callback D_801F3948[];
 /* The countdowns the cell byte pair selects. */
 extern u8       D_801F395C[];
 
-s32 func_801F3194();
+s32 func_801F3194(void);
 
 /* The texture page and colour bits of the cell quads' primitive code. */
 #define AREA_CELL_QUAD_CODE ((0xBAu << 24) | 0x9124u)

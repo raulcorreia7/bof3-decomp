@@ -82,7 +82,7 @@ MATCH static void BMagic_CelerityAddStat(s32 stat) {
 /* func_801EF4C4 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
-static void BMagic_CelerityAuraDrawSpokes();
+static void BMagic_CelerityAuraDrawSpokes(void);
 static void BMagic_CelerityAuraDrawRing(void);
 
 /* func_801EF508 */

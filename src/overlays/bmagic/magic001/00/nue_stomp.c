@@ -239,7 +239,7 @@ MATCH static void BMagic_NueStompChildDim(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_RampTintAndFinish.inc.c"
 
-static void func_801F014C();
+static void func_801F014C(void);
 static void BMagic_NueStompJumpChildDrawShadow(void);
 
 /* func_801EF688 */
