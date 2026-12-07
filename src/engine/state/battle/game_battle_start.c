@@ -51,22 +51,25 @@ MATCH bool Game_BattleLoadPartyScripts(void) {
 
     slot          = 0;
     initial_count = g_Game.party_size;
-    if (initial_count <= 0)
+    if (initial_count <= 0) {
         goto phase2;
+    }
     count = initial_count;
     scan  = 0;
 scan_loop:
-    if ((&D_80145E9B)[scan] != 0)
-        goto found;
-    slot++;
-    scan += BATTLE_PARTY_STRIDE;
-    if (slot < count)
-        goto scan_loop;
-found:
-    if (slot >= g_Game.party_size)
+    if ((&D_80145E9B)[scan] == 0) {
+        slot++;
+        scan += BATTLE_PARTY_STRIDE;
+        if (slot < count) {
+            goto scan_loop;
+        }
+    }
+    if (slot >= g_Game.party_size) {
         goto phase2;
-    if (g_Game.party_size == 0)
+    }
+    if (g_Game.party_size == 0) {
         return 0;
+    }
     slot = 0;
     off  = 0;
     do {
@@ -95,12 +98,14 @@ found:
     } while (++slot < g_Game.party_size);
     return 0;
 phase2:
-    if ((g_Battle.outcome.options & 0x4) != 0)
+    if ((g_Battle.outcome.options & 0x4) != 0) {
         return 1;
+    }
     phase2_count = g_Game.party_size;
     slot         = 0;
-    if (phase2_count <= 0)
+    if (phase2_count <= 0) {
         return 1;
+    }
     tbl = (u8*)GAME_PALETTE_STAGE;
     neg = -0x40;
     off = 0;

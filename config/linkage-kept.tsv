@@ -1,0 +1,5 @@
+# function<TAB>image<TAB>reason: a function whose linkage or prototype stays as it is, and why. tools/check_linkage.py prints each reason.
+Menu_StartCardsHighlight	emi/etc/start/08	the definition cannot include start_08.h: it declares g_BattleChoicePhase and Party_CountOrder with other types than this unit needs
+Menu_StartCursorReset	emi/etc/start/08	the definition cannot include start_08.h: it declares D_80148654 and D_80148665 as plain bytes where this unit polls them as volatile
+func_801B6470	emi/etc/game/00	func_801B6674 calls it with arguments the body ignores; a (void) prototype changes that caller
+Area_Update	emi/world03/area139/13	world03.h declares Area_Update with empty parentheses for every area image of the family, and callers in other images pass arguments

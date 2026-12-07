@@ -223,3 +223,5 @@ MATCH static void func_801EF6A4(void) {
 
 static const StepHandlers3 s_BMagicMainCannonShellStepHandlers = {{BMagic_MainCannonShellAim, BMagic_MainCannonShellFly, Effect_End}};
 static const StepHandlers3 s_BMagicMainCannonBlastStepHandlers = {{BMagic_MainCannonBlastStart, func_801EF6A4, Effect_TickDownAndClear}};
+
+Callback g_BMagicEffectModeHandlers[2] = {BMagic_MainCannonShellUpdate, BMagic_MainCannonBlastUpdate};

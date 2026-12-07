@@ -28,6 +28,5 @@ segments:
       - [0x2720, c, scenario_triggers]
       - [0x5804, bin, g_Scenario14Handlers]
       - [0x5818, .data, scene_frame]
-      - [0x584C, bin, D_801FC44C]
       - [0x5868, bin, g_SceneActorDispatch]
   - [0x58C4]

@@ -16,5 +16,5 @@ segments:
     subsegments:
       - [0x10, .rodata, main_cannon]
       - [0x28, c, main_cannon]
-      - [0xB2C, bin, g_BMagicEffectModeHandlers]
+      - [0xB2C, .data, main_cannon]
   - [0xB34]

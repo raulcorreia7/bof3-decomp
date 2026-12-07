@@ -272,3 +272,5 @@ MATCH static void BMagic_AstralWarpImageBrighten(void) {
 MATCH static void Effect_End(void) {
     Effect_Reset();
 }
+
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_AstralWarpImageRun};

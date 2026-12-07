@@ -398,6 +398,6 @@ MATCH void func_801B2C38(void) {
         Party_BattlersClearState(CHAR_INDEX_RYU);
         SELF(Actor)->header.mode = 1;
         SELF(Actor)->param.value = 0;
-        func_801B036C();
+        Party_LeaderIdle();
     }
 }

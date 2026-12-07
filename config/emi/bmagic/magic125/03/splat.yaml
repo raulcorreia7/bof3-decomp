@@ -16,5 +16,4 @@ segments:
     subsegments:
       - [0x4, c, divine_breath]
       - [0x19D8, .data, divine_breath]
-      - [0x1A04, bin, D_801F0604]
   - [0x3804]

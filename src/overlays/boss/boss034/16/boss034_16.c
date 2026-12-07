@@ -26,7 +26,7 @@ MATCH void func_800C18FC(void) {
     SYS_DISPATCH_TASK(D_800C2714, sub_step, g_Self);
 }
 
-MATCH void func_800C1940(void) {
+MATCH static void func_800C1940(void) {
     if (Script_AnimStepLoop() != 0) {
         SELF(PartyMember)->arg.count    = 64;
         SELF(PartyMember)->timer        = 32;
@@ -34,7 +34,7 @@ MATCH void func_800C1940(void) {
     }
 }
 
-MATCH void func_800C199C(void) {
+MATCH static void func_800C199C(void) {
     u8* flags;
     u8  timer;
 
@@ -92,7 +92,7 @@ MATCH void func_800C1B40(void) {
     }
 }
 
-MATCH void func_800C1C44(void) {
+MATCH static void func_800C1C44(void) {
     Area_SceneSelectRecord(0x1C1);
     SELF(PartyMember)->unk_2A = 1;
     Script_Select(8U);
@@ -102,7 +102,7 @@ MATCH void func_800C1C44(void) {
     SELF(PartyMember)->sub.sub_step += 1;
 }
 
-MATCH void func_800C1CBC(void) {
+MATCH static void func_800C1CBC(void) {
     Script_AnimStepLoop();
     if (EMI_IsReady() != 0) {
         Battle_DefeatEnemy();
@@ -123,7 +123,7 @@ MATCH void Boss_StepScriptAnimation(void) {
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 /* func_800C1D98 */
-MATCH void Boss_DoNothing_800C1D98(void) {
+MATCH static void Boss_DoNothing_800C1D98(void) {
 }
 
 /* func_800C1DA0 */
@@ -131,7 +131,7 @@ MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C1DA8 */
-MATCH void Boss_DoNothing_800C1DA8(void) {
+MATCH static void Boss_DoNothing_800C1DA8(void) {
 }
 
 /* func_800C1DB0 */
@@ -146,7 +146,7 @@ MATCH static void Boss_InitEnemyActionEnemy2(void) {
 #include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
 
 /* func_800C1E90 */
-MATCH void Boss_DoNothing_800C1E90(void) {
+MATCH static void Boss_DoNothing_800C1E90(void) {
 }
 
 /* func_800C1E98 */

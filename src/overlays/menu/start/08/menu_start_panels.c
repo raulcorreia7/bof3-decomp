@@ -34,7 +34,7 @@ MATCH static void Menu_DrawCharacterPanel(MenuPanelTask* task) {
 }
 
 /* func_801E8EA8 */
-MATCH void UI_PanelSlideRight_801E8EA8(void) {
+MATCH void Menu_CharacterPanelSlideRight(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
@@ -46,12 +46,12 @@ MATCH void UI_PanelSlideRight_801E8EA8(void) {
 }
 
 /* func_801E8EE8 */
-MATCH void UI_PanelSlideLeft_801E8EE8(void) {
+MATCH void Menu_CharacterPanelSlideEdge(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 17);
 }
 
 /* func_801E8F28 */
-MATCH void UI_PanelSlideLeft_801E8F28(void) {
+MATCH void Menu_CharacterPanelSlideLeft(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
@@ -63,7 +63,7 @@ MATCH void UI_PanelSlideLeft_801E8F28(void) {
 }
 
 /* func_801E8F68 */
-MATCH void UI_PanelSlideRight_801E8F68(void) {
+MATCH void Menu_CharacterPanelSlideRight2(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
@@ -75,7 +75,7 @@ MATCH void UI_PanelSlideRight_801E8F68(void) {
 }
 
 /* func_801E8FA8 */
-MATCH void UI_PanelSlideUp_801E8FA8(void) {
+MATCH void Menu_CharacterPanelSlideUp(void) {
     MenuPanelTask* task;
 
     MENU_STEP_PANEL_UP();
@@ -104,12 +104,12 @@ MATCH void Menu_CharacterPanelClamp(void) {
 }
 
 /* func_801E90C0 */
-MATCH void UI_PanelSlideOutOption_801E90C0(void) {
+MATCH void Menu_CharacterPanelSlideOutRight(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
 /* func_801E9100 */
-MATCH void UI_PanelSlideLeft_801E9100(void) {
+MATCH void Menu_CharacterPanelSlideLeft2(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
@@ -129,12 +129,12 @@ MATCH void Menu_ZennyPanel(void) {
 }
 
 /* func_801E91A4 */
-MATCH void UI_PanelSlideOutOption_801E91A4(void) {
+MATCH void Menu_ZennyPanelSlideOut(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
 /* func_801E91E4 */
-MATCH void UI_PanelSlideLeft_801E91E4(void) {
+MATCH void Menu_ZennyPanelSlideLeft(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
@@ -200,12 +200,12 @@ MATCH static void Menu_DrawCampIcons(void) {
 }
 
 /* func_801E94D4 */
-MATCH void UI_PanelSlideOutTask_801E94D4(void) {
+MATCH void Menu_CampIconsPanelSlideOut(void) {
     MENU_RETREAT_PANEL(pos.vy, MENU_PANEL_STEP_Y, MENU_PANEL_HIDDEN_Y);
 }
 
 /* func_801E9514 */
-MATCH void UI_PanelSlideDown_801E9514(void) {
+MATCH void Menu_CampIconsPanelSlideDown(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 42);
 }
 
@@ -224,12 +224,12 @@ MATCH void Menu_TitlePanel(void) {
 }
 
 /* func_801E964C */
-MATCH void UI_PanelSlideOutTask_801E964C(void) {
+MATCH void Menu_TitlePanelSlideOut(void) {
     MENU_RETREAT_PANEL(pos.vy, MENU_PANEL_STEP_Y, MENU_PANEL_HIDDEN_Y);
 }
 
 /* func_801E968C */
-MATCH void UI_PanelSlideInTaskTop_801E968C(void) {
+MATCH void Menu_TitlePanelSlideIn(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 16);
 }
 
@@ -240,7 +240,7 @@ MATCH void Menu_StatsPanel(void) {
 }
 
 /* func_801E9748 */
-MATCH void UI_PanelSlideOutOption_801E9748(void) {
+MATCH void Menu_StatsPanelSlideOut(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
@@ -259,7 +259,7 @@ MATCH void Menu_StatsPanelSlideToCard(void) {
 }
 
 /* func_801E97E0 */
-MATCH void UI_PanelSlideUp_801E97E0(void) {
+MATCH void Menu_StatsPanelSlideUp(void) {
     MenuPanelTask* task;
 
     MENU_STEP_PANEL_UP();
@@ -271,7 +271,7 @@ MATCH void Menu_StatsPanelAdvanceY(void) {
 }
 
 /* func_801E9878 */
-MATCH void UI_PanelSlideLeft_801E9878(void) {
+MATCH void Menu_StatsPanelSlideLeft(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
@@ -283,7 +283,7 @@ MATCH void UI_PanelSlideLeft_801E9878(void) {
 }
 
 /* func_801E98B8 */
-MATCH void UI_PanelSlideRight_801E98B8(void) {
+MATCH void Menu_StatsPanelSlideRight(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
@@ -303,12 +303,12 @@ MATCH void Menu_EquipmentPanel(void) {
 }
 
 /* func_801E9974 */
-MATCH void UI_PanelSlideOutOption_801E9974(void) {
+MATCH void Menu_EquipmentPanelSlideOut(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
 /* func_801E99B4 */
-MATCH void UI_PanelSlideLeft_801E99B4(void) {
+MATCH void Menu_EquipmentPanelSlideLeft(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
@@ -326,7 +326,7 @@ MATCH void Menu_ExperiencePanel(void) {
 }
 
 /* func_801E9A70 */
-MATCH void UI_PanelSlideLeft_801E9A70(void) {
+MATCH void Menu_ExperiencePanelSlideLeft(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
@@ -338,7 +338,7 @@ MATCH void UI_PanelSlideLeft_801E9A70(void) {
 }
 
 /* func_801E9AB0 */
-MATCH void UI_PanelSlideRight_801E9AB0(void) {
+MATCH void Menu_ExperiencePanelSlideRight(void) {
     MenuPanelTask* task;
 
     MENU_STEP_PANEL_RIGHT();
@@ -365,7 +365,7 @@ MATCH void Menu_ExperienceNextPanelSlideOut(void) {
 }
 
 /* func_801E9BAC */
-MATCH void UI_PanelSlideRight_801E9BAC(void) {
+MATCH void Menu_ExperienceNextPanelSlideRight(void) {
     MenuPanelTask* task;
 
     MENU_STEP_PANEL_RIGHT();
@@ -383,12 +383,12 @@ MATCH void Menu_MessagePanel(void) {
 }
 
 /* func_801E9D18 */
-MATCH void UI_PanelSlideOutTask_801E9D18(void) {
+MATCH void Menu_MessagePanelSlideOut(void) {
     MENU_RETREAT_PANEL(pos.vy, MENU_PANEL_STEP_Y, MENU_PANEL_HIDDEN_Y);
 }
 
 /* func_801E9D58 */
-MATCH void UI_PanelSlideInTaskTop_801E9D58(void) {
+MATCH void Menu_MessagePanelSlideIn(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 16);
 }
 
@@ -456,12 +456,12 @@ MATCH void Menu_InventoryPanelSlideOut(void) {
 }
 
 /* func_801E9FF0 */
-MATCH void UI_PanelSlideRight_801E9FF0(void) {
+MATCH void Menu_InventoryPanelSlideRight(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 17);
 }
 
 /* func_801EA030 */
-MATCH void UI_PanelSlideOutOption_801EA030(void) {
+MATCH void Menu_InventoryPanelSlideOutRight(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
@@ -483,7 +483,7 @@ MATCH void Menu_CommandsPanel(void) {
 }
 
 /* func_801EA118 */
-MATCH void UI_PanelSlideOutTask_801EA118(void) {
+MATCH void Menu_CommandsPanelSlideOut(void) {
     MENU_RETREAT_PANEL(pos.vy, MENU_PANEL_STEP_Y, MENU_PANEL_HIDDEN_Y);
 }
 
@@ -547,22 +547,22 @@ MATCH void Menu_EquipComparePanel(void) {
 }
 
 /* func_801EA598 */
-MATCH void UI_PanelSlideOutOption_801EA598(void) {
+MATCH void Menu_EquipComparePanelSlideOut(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
 /* func_801EA5D8 */
-MATCH void UI_PanelSlideLeft_801EA5D8(void) {
+MATCH void Menu_EquipComparePanelSlideLeft(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 165);
 }
 
 /* func_801EA618 */
-MATCH void UI_PanelSlideLeft_801EA618(void) {
+MATCH void Menu_EquipComparePanelSlideEdge(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 17);
 }
 
 /* func_801EA658 */
-MATCH void UI_PanelSlideRight_801EA658(void) {
+MATCH void Menu_EquipComparePanelSlideRight(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 165);
 }
 
@@ -573,22 +573,22 @@ MATCH void Menu_AbilitiesPanel(void) {
 }
 
 /* func_801EA6EC */
-MATCH void UI_PanelSlideOutOption_801EA6EC(void) {
+MATCH void Menu_AbilitiesPanelSlideOut(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
 /* func_801EA72C */
-MATCH void UI_PanelSlideLeft_801EA72C(void) {
+MATCH void Menu_AbilitiesPanelSlideLeft(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 150);
 }
 
 /* func_801EA76C */
-MATCH void UI_PanelSlideRight_801EA76C(void) {
+MATCH void Menu_AbilitiesPanelSlideRight(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 150);
 }
 
 /* func_801EA7AC */
-MATCH void UI_PanelSlideLeft_801EA7AC(void) {
+MATCH void Menu_AbilitiesPanelSlideEdge(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 17);
 }
 
@@ -604,7 +604,7 @@ MATCH void Menu_EquipChoicePanelSlideOut(void) {
 }
 
 /* func_801EA880 */
-MATCH void UI_PanelSlideRight_801EA880(void) {
+MATCH void Menu_EquipChoicePanelSlideRight(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
@@ -616,7 +616,7 @@ MATCH void UI_PanelSlideRight_801EA880(void) {
 }
 
 /* func_801EA8C0 */
-MATCH void UI_PanelSlideOutOption_801EA8C0(void) {
+MATCH void Menu_EquipChoicePanelSlideOutRight(void) {
     Menu_SlidePanelIn();
 }
 
@@ -633,12 +633,12 @@ MATCH void Menu_PartyListPanel(void) {
 }
 
 /* func_801EA994 */
-MATCH void UI_PanelSlideOutOption_801EA994(void) {
+MATCH void Menu_PartyListPanelSlideOut(void) {
     Menu_SlidePanelIn();
 }
 
 /* func_801EA9D4 */
-MATCH void UI_PanelSlideLeft_801EA9D4(void) {
+MATCH void Menu_PartyListPanelSlideLeft(void) {
     MenuPanelTask* task;
 
     MENU_STEP_PANEL_LEFT();
@@ -747,12 +747,12 @@ MATCH void Menu_GenePanel(void) {
 }
 
 /* func_801EAF18 */
-MATCH void UI_PanelSlideOutOption_801EAF18(void) {
+MATCH void Menu_GenePanelSlideOut(void) {
     Menu_SlidePanelIn();
 }
 
 /* func_801EAF58 */
-MATCH void UI_PanelSlideLeft_801EAF58(void) {
+MATCH void Menu_GenePanelSlideLeft(void) {
     MenuPanelTask* task;
 
     MENU_STEP_PANEL_LEFT();

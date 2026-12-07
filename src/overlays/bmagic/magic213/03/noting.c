@@ -198,3 +198,5 @@ MATCH static void BMagic_NotingSparkleEnd(void) {
 
 static Callback g_BMagicNotingTargetStepHandlers[4] = {BMagic_NotingTargetStart, BMagic_NotingTargetFadeUp, BMagic_NotingTargetFadeDown, Effect_TickOnZeroTick};
 static Callback D_801EF8B4[3]                       = {BMagic_NotingSparkleDraw, BMagic_NotingSparklePlace, BMagic_NotingSparkleEnd};
+
+BattleEffect D_801EF8C0[64] = {0};

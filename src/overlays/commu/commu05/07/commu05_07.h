@@ -63,4 +63,13 @@ extern u8       D_801D199C[][2];
 extern u8       D_801D19BC[][2];
 extern u8       D_801D19DC[][2];
 
+/* func_801D0C4C */
+void Fairy_CountReportPages(void);
+
+/* func_801D0D4C */
+void Fairy_BrowseReport(void);
+
+/* func_801D0F34 */
+void Fairy_EndVillageReport(void);
+
 #endif

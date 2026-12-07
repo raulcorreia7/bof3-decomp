@@ -19,7 +19,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 #include "overlays/boss/shared/Boss_RunStep.h"
 
 /* func_800C18FC */
-MATCH void Boss_StartDeath(void) {
+MATCH static void Boss_StartDeath(void) {
     EnemyBattler* work;
 
     Script_Request(4);
@@ -39,7 +39,7 @@ MATCH void Boss_StartDeath(void) {
 
 /* Boss_EmitaiClearAction */
 /* func_800C19C4 */
-MATCH void Boss_EmitaiClearAction(void) {
+MATCH static void Boss_EmitaiClearAction(void) {
     g_Battle.action_type = BATTLE_ACTION_NONE;
 }
 
@@ -49,7 +49,7 @@ MATCH void Boss_DoNothing(void) {
 
 /* Boss_DoNothing_800C19DC */
 /* func_800C19DC */
-MATCH void Boss_DoNothing_800C19DC(void) {
+MATCH static void Boss_DoNothing_800C19DC(void) {
 }
 
 /* func_800C19E4 */
@@ -64,15 +64,15 @@ MATCH static void Boss_InitEnemyScriptEnemy2(void) {
 #include "overlays/boss/shared/Boss_EnemyScriptModeEnemy2.h"
 
 /* func_800C1AB8 */
-MATCH void Boss_DoNothing_800C1AB8(void) {
+MATCH static void Boss_DoNothing_800C1AB8(void) {
 }
 
 /* func_800C1AC0 */
-MATCH void Boss_DoNothing_800C1AC0(void) {
+MATCH static void Boss_DoNothing_800C1AC0(void) {
 }
 
 /* func_800C1AC8 */
-MATCH void Boss_DoNothing_800C1AC8(void) {
+MATCH static void Boss_DoNothing_800C1AC8(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

@@ -420,3 +420,5 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
 }
 
 static Callback D_801F0654[2] = {func_801F0070, BMagic_IceblastIceShardRun};
+
+s8 D_801F065C[60] = {0};

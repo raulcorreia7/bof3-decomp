@@ -170,7 +170,7 @@ void FairyCasino_DrawValueWindow(s32 x, s32 y, u8 mode);
 /* func_801D7EA0 */
 u8   Fairy_FindActiveJob(u8 arg);
 /* func_801DA114 */
-s8   Fairy_UpdateNameEntry();
+s8   Fairy_UpdateNameEntry(void);
 /* func_801DA8E8 */
 void Fairy_ApplyFairyName(void);
 /* The area text bank indexes of the tables the fairy name halves come from. */

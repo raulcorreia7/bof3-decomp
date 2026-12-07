@@ -483,3 +483,5 @@ MATCH static void BMagic_InfernoTargetCenter(void) {
 Callback g_BMagicEffectModeHandlers[10] = {BMagic_InfernoScorchUpdate,   BMagic_InfernoScorchStart,      BMagic_InfernoScorchHit,        BMagic_InfernoScorchEnd,       BMagic_InfernoFlameColumnUpdate,
                                            BMagic_InfernoFlameSparkTask, BMagic_InfernoFlameColumnStart, BMagic_InfernoFlameColumnPlace, BMagic_InfernoFlameColumnHold, BMagic_InfernoFlameColumnEnd};
 Callback D_801F08C4[4]                  = {BMagic_InfernoFlameSparkStart, BMagic_InfernoFlameSparkGrow, BMagic_InfernoFlameSparkStretch, BMagic_InfernoFlameSparkEnd};
+
+BattleEffect D_801F08D4[32] = {0};

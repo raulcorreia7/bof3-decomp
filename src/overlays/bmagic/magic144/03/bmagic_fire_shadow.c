@@ -145,3 +145,5 @@ static Callback s_BMagicWallOfFireSlotModeHandlers[2] = {BMagic_WallOfFireFlameU
 static Callback s_BMagicWallOfFireFlameStepHandlers[4] = {Effect_StartAtTarget, BMagic_WallOfFireFlameGrow, Effect_CountUpAndMarkBattler, Effect_CountDownByTwoEndAtOne};
 
 static Callback s_BMagicWallOfFireGlowStepHandlers[4] = {Effect_AppearAtTarget, BMagic_WallOfFireGlowGrow, Effect_StepOnTickFlag, Effect_TickCounter};
+
+BattleEffect g_BMagicWallOfFireEffects[48] = {0};

@@ -1,16 +1,6 @@
 #include "commu03_06.h"
 
 void Fairy_EndCommuScene(void);
-void Fairy_RunMusicRoomOpen(void);
-void Fairy_InitMusicRoom(void);
-void Fairy_SlideInMusicRoom(void);
-void Fairy_RunMusicRoomSelect(void);
-void Fairy_SelectMusicTrack(void);
-void Fairy_PlayMusicTrack(void);
-void Fairy_RunMusicRoomClose(void);
-void Fairy_RestoreMusicRoomBGM(void);
-void Fairy_PlayRestoredBGM(void);
-void Fairy_SlideOutMusicRoom(void);
 
 Callback    g_Commu03StepHandlers[3]      = {Fairy_RunMusicRoomOpen, Fairy_RunMusicRoomSelect, Fairy_RunMusicRoomClose};
 Callback    g_Commu03Step0StepHandlers[2] = {Fairy_InitMusicRoom, Fairy_SlideInMusicRoom};

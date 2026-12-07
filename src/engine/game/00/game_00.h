@@ -509,7 +509,8 @@ void func_80167910(void);
 
 /* func_80167E00 */
 void    Area_AssignDrawLayers(void);
-void    func_801979D4(void);
+/* func_801979D4 */
+void    Game_MessageUpdate(void);
 /* func_80198F1C */
 void    Game_CameraOrbitByPad(void);
 /* func_80199230 */
@@ -643,9 +644,12 @@ void    Script_TintDarkenStep(void);
 void  Party_LeaderStart(void);
 /* func_801B0320 */
 void  Party_LeaderRun(void);
-void  func_801B036C(void);
-void  func_801B0568(void);
-void  func_801B0DA0(void);
+/* func_801B036C */
+void  Party_LeaderIdle(void);
+/* func_801B0568 */
+void  Party_LeaderWalk(void);
+/* func_801B0DA0 */
+void  Party_LeaderMoveTimer(void);
 void  func_801B13BC(void);
 void  func_801B146C(void);
 /* func_801B21E8 */
@@ -720,7 +724,8 @@ void  func_801BCD60(s32 target_x, s32 target_y);
 void  Area_WaitLeaderSwitch(void);
 /* func_801BD35C */
 void  Area_WaitMenu(void);
-void  func_801BD38C(void);
+/* func_801BD38C */
+void  Area_FollowerDoNothing(void);
 void  func_801BD394(void);
 void  func_801BD5A4(void);
 bool  func_801BD938(void);
@@ -742,7 +747,8 @@ void  func_801C0D54(void);
 /* func_801C16B8 */
 void  func_801C1840(void);
 void  func_801C2018(void);
-void  func_801C22D8(void);
+/* func_801C22D8 */
+void  Game_PartyFaceSceneCamera(void);
 /* func_801C27E0 */
 bool  Area_StepFadeIn(s8 tuning_delta);
 /* func_801C2894 */

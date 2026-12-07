@@ -780,9 +780,7 @@ MATCH static s8 Scene_Scenario8TestStepTrigger(s32 x, s32 y) {
             g_ScenarioState.sub_step = 0;
             return 1;
         }
-        goto block_7;
     }
-block_7:
     if ((g_GameAreaId == AREA_ID_MOUNT_LEVETT) && (x == TO_COORD(56) + COORD_HALF) && ((FIX_INT(y) - 46) < 4U)) {
         SYS_SetFlag(g_SceneFlags, 22U);
     }

@@ -20,7 +20,7 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 - Compare one function by opcode, registers ignored: `tools/opcode_diff.py <target>@0x<ADDR> [context]` ([match tools](#match-tools))
 - Show GCC's register-allocation dumps: `tools/rtl_dump.sh <file.c> [letters] [func]`
 - Rank the values that live across a call: `tools/alloc_priority.py <file.c> <func>`
-- Try several full bodies, stop at a match: `tools/try_variants.py <target>@0x<ADDR> <file.c> variants.py`
+- Rewrite bodies by rule and keep what still matches: `tools/bodyfit.py [--apply] [--rules goto_skip,...] <file-or-dir>...` ([bodyfit](#match-tools))
 - Print assembly, attempts and C file: `tools/match_context.sh <target>@0x<ADDR>`
 - Append an attempts row: `tools/attempts.py add --function <target>@0x<ADDR> --tried TEXT`
 - Try one C body for an assembly function: `tools/try_body.py <target>@<func> body.c` ([try body](#try-body))
@@ -69,14 +69,15 @@ Helpers for one function against the retail bytes; each prints its usage with `-
 - `alloc_priority.py` lists each value that lives across a call, its estimated allocator score,
   final register or `STACK`, and first setter. Pass `--dumps DIR` to read the same `lg` snapshot
   without compiling again. The rows describe that snapshot, not later source edits.
-- `try_variants.py` tests the complete bodies in a trusted `variants.py` (`NAME` and a dict `V`)
-  against private copies. Use `-j N` to compile in parallel without changing input order.
-  `--group-code` names the first trial with identical function bytes, not just an equal score.
-  `--combine` also tests compatible subsets of up to six distinct source hypotheses. Write each
-  body against the same source. The tool keeps each hypothesis's edits together, skips overlapping
-  edits and tries the original bodies before combinations. A worse single can still have an exact partner.
-  Only the first exact candidate is written: to the source by default, or to `--output FILE`.
-  Exit 1 means no candidate matches; neither the source nor the output is written.
+- `bodyfit.py` parses each `MATCH` body into a statement tree, applies one rewrite rule at a time
+  (`goto_skip`, `goto_jump`, `goto_loop`, `retcollapse`, `cast_drop`, `fake_drop`, `reg_plain`),
+  compiles the unit through `match.sh` with `MATCH_SRC` and keeps a rewrite only when the function's
+  bytes are identical and the compile adds no warning. A chain of steps must also read better than the
+  original (fewer gotos, no deeper than 3, no new double parentheses or dead temporaries). Comments
+  stay on the next surviving statement; only one that names a removed `goto` is dropped and logged.
+  Misses go to `--tsv` with the first differing instruction. At most 6 workers compile at once.
+  `--stats` counts candidate sites without compiling. Write a body variant by hand and test it with
+  `MATCH_SRC=FILE tools/match.sh <target>@0x<ADDR>`; `MATCH_LOG=FILE` also keeps the compiler's warnings.
 - `match_context.sh` prints the assembly, the last three rows of `config/attempts.jsonl` and the C
   file that holds the function's `INCLUDE_ASM`.
 
@@ -134,7 +135,7 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 | `markers`       | a definition in `src/` lacks exactly one status marker, a change adds a `NON_MATCHING` draft with no `config/attempts.jsonl` object, or an `attempts.jsonl` row carries other keys or another key order | none |
 | `drafts`        | a `.c` file the change touches holds a `NON_MATCHING` draft that does not compile with `-DNON_MATCHING` | compiler   |
 | `names`         | a new name carries an 8-digit address, a listed legacy one is gone, an added line (not one the change also removes, as when files fold into one unit) names a parameter `argN`, a changed image keeps an address-named layout row for a named symbol, or a renamed `func_<ADDR>` loses its `/* func_<ADDR> */` comment or its symbol row | none |
-| `linkage`       | a function is `static` where a header, another unit or another image's table needs it extern; a header prototype has no body, symbol row or INCLUDE_ASM; a call has no header prototype; two headers differ on a signature; a header holds a non-inline body | none       |
+| `linkage`       | a function is `static` where a header, another unit or another image's table needs it extern; a header prototype has no body, symbol row or INCLUDE_ASM; a call has no header prototype; two headers differ on a signature; a header holds a non-inline body; a function has a prototype inside a .c, two header prototypes in one unit, no header prototype for a user in another file, an empty-parentheses prototype, or is `static` while another file uses it (a row of `config/linkage-kept.tsv` with a reason excuses one) | none       |
 | `addrs`         | a symbol address that `config/symbols/<image>.toml` records on `main` is gone                   | none       |
 | `kept`          | a named helper, define, global, type, member or function is lost or degraded; a `FAKE_` name may go | none       |
 | `matches`       | a function that is `MATCH` C at the base is not at an address of its image, without `Match-Removed:` | none       |

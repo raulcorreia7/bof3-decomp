@@ -8,7 +8,6 @@ segments:
     section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
-      - [0x4, bin, g_FormatString]
       - [0x18, .rodata, scena10_00]
       - [0x368, c, scena10_00]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.

@@ -267,7 +267,8 @@ MATCH void Area_WaitMenu(void) {
     }
 }
 
-MATCH void func_801BD38C(void) {
+/* func_801BD38C */
+MATCH void Area_FollowerDoNothing(void) {
 }
 
 MATCH void func_801BD394(void) {

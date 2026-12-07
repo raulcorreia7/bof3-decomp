@@ -191,9 +191,7 @@ MATCH s32 Party_GetWalkTypeSingle(void) {
                     return 3;
                 }
             }
-            goto north_south;
-        }
-        if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
+        } else if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
             PAD_A = func_801B9F08(2, 4, 0);
             if (PAD_A == 0x70) {
                 Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
@@ -210,7 +208,6 @@ MATCH s32 Party_GetWalkTypeSingle(void) {
             }
             return func_801BB7B0(8) & BYTE_MASK;
         }
-    north_south:
         PAD_A = func_801B9F08(3, 5, 0);
         if (PAD_A == 0x70) {
             Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
@@ -245,9 +242,7 @@ MATCH s32 Party_GetWalkTypeSingle(void) {
             }
             return func_801BB7B0(8) & BYTE_MASK;
         }
-        goto diag_south;
-    }
-    if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
+    } else if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
         if (SELF(Actor)->direction & 2) {
             return 3;
         }
@@ -289,7 +284,6 @@ MATCH s32 Party_GetWalkTypeSingle(void) {
         }
         return 3;
     }
-diag_south:
     if (!(WDIR & 2)) {
         return 3;
     }
@@ -347,68 +341,79 @@ MATCH static u8 func_801B9F08(u8 cell0, u8 cell1, s8 cell2) {
     count = 0;
     pos   = cells;
     end   = cells + 3;
-loop:
-    if (*pos == 0)
-        goto done;
-    pos++;
-    count++;
-    if ((s32)pos < (s32)end)
-        goto loop;
+    do {
+        if (*pos == 0) {
+            goto done;
+        }
+        pos++;
+        count++;
+    } while ((s32)pos < (s32)end);
 done:
 
-    for (index = 0; index < (count & BYTE_MASK); index++)
+    for (index = 0; index < (count & BYTE_MASK); index++) {
         cells[index] = g_ScratchPad.cells.bytes[cells[index]];
+    }
 
-    if ((count & BYTE_MASK) == 2 && cells[0] == 0x70 && cells[1] == cells[0])
+    if ((count & BYTE_MASK) == 2 && cells[0] == 0x70 && cells[1] == cells[0]) {
         return 0x70;
+    }
 
     for (index = 0; index < (count & BYTE_MASK); index++) {
-        if (cells[index] == 0x70)
+        if (cells[index] == 0x70) {
             cells[index] = 0xFF;
+        }
     }
 
     for (index = 0; index < (count & BYTE_MASK); index++) {
-        if (cells[index] == GAME_NONE)
+        if (cells[index] == GAME_NONE) {
             return 0x10;
+        }
     }
 
     for (index = 0; index < (count & BYTE_MASK); index++) {
-        if (cells[index] != 0xB0)
+        if (cells[index] != 0xB0) {
             break;
+        }
     }
-    if (index == (count & BYTE_MASK))
+    if (index == (count & BYTE_MASK)) {
         return 0xB0;
+    }
 
     if ((count & 1) != 0) {
         for (index = 0; index < (count & BYTE_MASK); index++) {
-            if ((SELF(Actor)->direction & 1) == 0 && cells[index] == 0xA2)
+            if ((SELF(Actor)->direction & 1) == 0 && cells[index] == 0xA2) {
                 return 0x10;
-            if (cells[index] == 0xA3 || cells[index] == 0xA0)
-                return 0x10;
-        }
-        if ((count & BYTE_MASK) == 1 && (cells[0] & 0xF0) == 0xA0)
-            return cells[0];
-    } else {
-        if ((cells[0] & 0xF0) == 0xA0 || (cells[1] & 0xF0) == 0xA0) {
-            if ((cells[0] & BYTE_MASK) == 0xA2 && cells[1] == cells[0]) {
-                if ((SELF(Actor)->direction & 1) == 0)
-                    return 0x10;
-                return 0xA2;
             }
-            if (cells[0] == 0xA3 && cells[1] == cells[0])
-                return 0xA3;
-            if ((cells[0] & 0xF0) == 0xA0 && (cells[1] & 0xF0) == 0xA0)
-                return 0xA1;
-            return 0x10;
+            if (cells[index] == 0xA3 || cells[index] == 0xA0) {
+                return 0x10;
+            }
         }
+        if ((count & BYTE_MASK) == 1 && (cells[0] & 0xF0) == 0xA0) {
+            return cells[0];
+        }
+    } else if ((cells[0] & 0xF0) == 0xA0 || (cells[1] & 0xF0) == 0xA0) {
+        if ((cells[0] & BYTE_MASK) == 0xA2 && cells[1] == cells[0]) {
+            if ((SELF(Actor)->direction & 1) == 0) {
+                return 0x10;
+            }
+            return 0xA2;
+        }
+        if (cells[0] == 0xA3 && cells[1] == cells[0]) {
+            return 0xA3;
+        }
+        if ((cells[0] & 0xF0) == 0xA0 && (cells[1] & 0xF0) == 0xA0) {
+            return 0xA1;
+        }
+        return 0x10;
     }
 
     if ((count & BYTE_MASK) >= 2U) {
         for (index = 0; index < (count & BYTE_MASK) - 1; index++) {
             if ((cells[index] & 0xF0) == 0x20) {
                 for (inner = 0; inner < (count & BYTE_MASK); inner++) {
-                    if ((cells[inner] & 0xF0) == 0x20 && cells[index] != cells[inner])
+                    if ((cells[inner] & 0xF0) == 0x20 && cells[index] != cells[inner]) {
                         return 0x20;
+                    }
                 }
                 index = (count & BYTE_MASK);
             }
@@ -434,88 +439,107 @@ MATCH static s32 func_801BA278(u8 cell0, u8 cell1, u8 cell2, u8 cell3, u8 cell4)
     count = 0;
     pos   = cells;
     end   = cells + 5;
-loop:
-    if (*pos == 0)
-        goto done;
-    pos++;
-    count++;
-    if ((s32)pos < (s32)end)
-        goto loop;
+    do {
+        if (*pos == 0) {
+            goto done;
+        }
+        pos++;
+        count++;
+    } while ((s32)pos < (s32)end);
 done:
 
-    for (index = 0; index < (count & BYTE_MASK); index++)
+    for (index = 0; index < (count & BYTE_MASK); index++) {
         cells[index] = g_ScratchPad.cells.bytes[cells[index]];
+    }
 
-    if ((count & BYTE_MASK) == 2 && cells[0] == 0x70 && cells[1] == cells[0])
+    if ((count & BYTE_MASK) == 2 && cells[0] == 0x70 && cells[1] == cells[0]) {
         return 0x70;
+    }
 
     for (index = 0; index < (count & BYTE_MASK); index++) {
-        if (cells[index] == 0x70)
+        if (cells[index] == 0x70) {
             cells[index] = 0xFF;
+        }
     }
 
     for (index = 0; index < (count & BYTE_MASK); index++) {
-        if (cells[index] == GAME_NONE)
+        if (cells[index] == GAME_NONE) {
             return 0x10;
+        }
     }
 
     for (index = 0; index < (count & BYTE_MASK); index++) {
-        if (cells[index] != 0xB0)
+        if (cells[index] != 0xB0) {
             break;
+        }
     }
-    if (index == (count & BYTE_MASK))
+    if (index == (count & BYTE_MASK)) {
         return 0xB0;
+    }
 
     if ((count & BYTE_MASK) == 2) {
-        if (cells[0] == 0xA0)
+        if (cells[0] == 0xA0) {
             return 0x10;
-        if (cells[1] == 0xA0)
+        }
+        if (cells[1] == 0xA0) {
             return 0x10;
+        }
         if (cells[0] == 0xA2 || cells[1] == 0xA2) {
-            if ((SELF(Actor)->direction & 0x1) == 0)
+            if ((SELF(Actor)->direction & 0x1) == 0) {
                 return 0x10;
+            }
         }
         if (cells[0] == 0xA3) {
-            if (cells[1] == cells[0])
+            if (cells[1] == cells[0]) {
                 return 0xA3;
+            }
             return 0x10;
         }
         if ((cells[0] & 0xF0) == 0xA0 || (cells[1] & 0xF0) == 0xA0) {
-            if (cells[0] == cells[1])
+            if (cells[0] == cells[1]) {
                 return cells[0];
+            }
             return 0x10;
         }
     } else if ((count & BYTE_MASK) == 3) {
-        if (cells[0] == 0xA3 || cells[1] == 0xA3 || cells[2] == 0xA3)
+        if (cells[0] == 0xA3 || cells[1] == 0xA3 || cells[2] == 0xA3) {
             return 0x10;
+        }
         if (cells[0] == 0xA2 || cells[1] == 0xA2 || cells[2] == 0xA2) {
-            if ((SELF(Actor)->direction & 0x1) == 0)
+            if ((SELF(Actor)->direction & 0x1) == 0) {
                 return 0x10;
+            }
         }
         if ((cells[0] & 0xF0) == 0xA0 || (cells[1] & 0xF0) == 0xA0 || (cells[2] & 0xF0) == 0xA0) {
-            if (cells[0] == 0xA0)
+            if (cells[0] == 0xA0) {
                 cells[0] = 0xA1;
-            if (cells[2] == 0xA0)
+            }
+            if (cells[2] == 0xA0) {
                 cells[2] = 0xA1;
-            if (cells[0] == cells[1] && cells[0] == cells[2])
+            }
+            if (cells[0] == cells[1] && cells[0] == cells[2]) {
                 return cells[0];
+            }
             return 0x10;
         }
     } else {
         for (index = 0; index < (count & BYTE_MASK); index++) {
-            if ((cells[index] & 0xF0) == 0xA0)
+            if ((cells[index] & 0xF0) == 0xA0) {
                 return 0x10;
+            }
         }
     }
 
     for (index = 0; index < (count & BYTE_MASK); index++) {
         if ((cells[index] & 0xF0) == 0x20) {
             inner = index + 1;
-            if (inner >= (count & BYTE_MASK))
+            if (inner >= (count & BYTE_MASK)) {
                 return 0;
+            }
             for (; inner < (count & BYTE_MASK); inner++) {
-                if ((cells[inner] & 0xF0) == 0x20 && cells[index] != cells[inner])
+                if ((cells[inner] & 0xF0) == 0x20 && cells[index] != cells[inner]) {
                     return 0x20;
+                }
             }
             return 0;
         }

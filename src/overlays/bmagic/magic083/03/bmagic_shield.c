@@ -82,7 +82,7 @@ MATCH void BMagic_ShieldDrawRing(void) {
 }
 
 /* func_801EFE54 */
-MATCH static void BMagic_ShieldGemDispatch(void) {
+MATCH void BMagic_ShieldGemDispatch(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), mode, g_Self);
 }
 
