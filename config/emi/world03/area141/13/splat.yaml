@@ -5,9 +5,9 @@ segments:
     start: 0x0
     vram: 0x801F2C00
     align: 4
-    section_order: [.data, .rodata, .text, .bss]
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x0, .data, overlay_header]
+      - [0x0, .rodata, overlay_header]
       - [0x4, .rodata, area141_13]
       - [0x18, .rodata, area_cell_bands]
       - [0xE8, c, area141_13]
