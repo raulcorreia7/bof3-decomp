@@ -56,6 +56,12 @@ if not have_game
 endif
 
 
+# The C sources of every image, from the committed layouts alone: no disc, no compiler. A
+# consumer that compiles the game's C reads this instead of a compile database.
+if fs.exists(root / '.venv/bin/python')
+  run_command(root / '.venv/bin/python', tools / 'emit_units.py', '--output', bld / 'units.tsv', check: true)
+endif
+
 # One unit per image: its retail identity, its symbol maps and its rows in link order. A
 # draft row is a source with a NON_MATCHING function, compiled again for the report.
 units = []
