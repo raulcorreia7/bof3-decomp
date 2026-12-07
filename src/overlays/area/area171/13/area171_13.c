@@ -174,7 +174,7 @@ MATCH static void Area_DrawEntryCellQuads(s32 sample_ground) {
 #include "overlays/area/shared/Area_PlantPulseDraw.inc.c"
 
 /* func_801F34F8 */
-MATCH static void Area_AnswerStartInn(void) {
+MATCH void Area_AnswerStartInn(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(SCENE_EVENT_INN, 5);
@@ -182,7 +182,7 @@ MATCH static void Area_AnswerStartInn(void) {
     }
 }
 
-MATCH static void func_801F3558(void) {
+MATCH void func_801F3558(void) {
     u8* state;
 
     g_CurrentActor->interaction_flags &= 0xFE;
@@ -205,7 +205,7 @@ MATCH static void func_801F3558(void) {
     }
 }
 
-MATCH static void func_801F3650(void) {
+MATCH void func_801F3650(void) {
     s32 index;
 
     index = Actor_FindFreeSpawned() & BYTE_MASK;
@@ -224,7 +224,7 @@ MATCH static void func_801F3650(void) {
 }
 
 /* func_801F3764 */
-MATCH static void Area_ClearCellEventFlag(void) {
+MATCH void Area_ClearCellEventFlag(void) {
     if (g_GameCellType != 3) {
         SYS_ClearFlag(g_SceneEventFlags, 116);
     }

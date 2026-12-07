@@ -96,7 +96,7 @@ MATCH static void func_801F2D5C(s32* center, s32 radius) {
 #include "overlays/area/shared/Area_ZubloRingDrawSegment.inc.c"
 
 /* func_801F300C */
-MATCH static void Area_AnswerPickMessageScript(void) {
+MATCH void Area_AnswerPickMessageScript(void) {
     s8 state;
 
     state              = g_UIMessageChoice;
@@ -114,53 +114,53 @@ MATCH static void Area_AnswerPickMessageScript(void) {
 }
 
 /* func_801F305C */
-MATCH static void UI_MessageAnswerSelectValue(void) {
+MATCH void UI_MessageAnswerSelectValue(void) {
     Area_WorldMapSelectAnswerValue(0xFFFFu, 0x08, 0x0F);
 }
 
 /* func_801F309C */
-MATCH static void Area_SetFlag41ClearFlag40(void) {
+MATCH void Area_SetFlag41ClearFlag40(void) {
     SYS_SetFlag(g_SceneFlags, 41u);
     SYS_ClearFlag(g_SceneFlags, 40u);
 }
 
 /* func_801F30D4 */
-MATCH static void Area_ClearFlag41(void) {
+MATCH void Area_ClearFlag41(void) {
     SYS_ClearFlag(g_SceneFlags, 41u);
 }
 
 /* func_801F30FC */
-MATCH static void Area_SetFlag40(void) {
+MATCH void Area_SetFlag40(void) {
     SYS_SetFlag(g_SceneFlags, 40u);
 }
 
 /* func_801F3124 */
-MATCH static void Area_ClearFlag40(void) {
+MATCH void Area_ClearFlag40(void) {
     SYS_ClearFlag(g_SceneFlags, 40u);
 }
 
 /* func_801F314C */
-MATCH static void Area_SetFlag43(void) {
+MATCH void Area_SetFlag43(void) {
     SYS_SetFlag(g_SceneFlags, 43u);
 }
 
 /* func_801F3174 */
-MATCH static void Area_ClearFlag43(void) {
+MATCH void Area_ClearFlag43(void) {
     SYS_ClearFlag(g_SceneFlags, 43u);
 }
 
 /* func_801F319C */
-MATCH static void Area_SetFlag44(void) {
+MATCH void Area_SetFlag44(void) {
     SYS_SetFlag(g_SceneFlags, 44u);
 }
 
 /* func_801F31C4 */
-MATCH static void Area_ClearFlag44(void) {
+MATCH void Area_ClearFlag44(void) {
     SYS_ClearFlag(g_SceneFlags, 44u);
 }
 
 /* func_801F31EC */
-MATCH static void Area_GiveEgg(void) {
+MATCH void Area_GiveEgg(void) {
     Item_Add(ITEM_CATEGORY_VITAL, VITAL_ITEM_EGG, 1, 0);
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     SYS_SetFlag(g_SceneFlags, 51u);
@@ -171,14 +171,14 @@ MATCH static void Area_GiveEgg(void) {
 
 #include "overlays/area/shared/Area_AddCameraOffsetY20.inc.c"
 
-MATCH static void func_801F3280(void) {
+MATCH void func_801F3280(void) {
     g_AreaCameraOffsetY      = 0;
     g_AreaCameraRefreshCount = 2;
     SND_SeqStop(0u, 0);
 }
 
 /* Slot re-read per site so each emits its own address load. */
-MATCH static void func_801F32B8(void) {
+MATCH void func_801F32B8(void) {
     Actor* work;
     u8     index;
     s16    y;
@@ -199,14 +199,14 @@ MATCH static void func_801F32B8(void) {
 }
 
 /* func_801F3338 */
-MATCH static void Area_SetFlag46(void) {
+MATCH void Area_SetFlag46(void) {
     SYS_SetFlag(g_SceneFlags, 46u);
 }
 
 /* Original sets no mode argument (etc/game/00 revision ignores it); declared
  * arg-less to match. Table is the etc/game/00 SpawnedActor table. */
 
-MATCH static void func_801F3360(void) {
+MATCH void func_801F3360(void) {
     s32           actor_slot;
     SpawnedActor* slot;
 

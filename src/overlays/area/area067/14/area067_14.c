@@ -441,7 +441,7 @@ MATCH static void Area_DropLaunch(s16* row) {
 }
 
 /* func_801F3E04 */
-MATCH static void Area_AnswerPickMessageScript(void) {
+MATCH void Area_AnswerPickMessageScript(void) {
     s8 sel;
 
     sel                = g_UIMessageChoice;
@@ -456,12 +456,12 @@ MATCH static void Area_AnswerPickMessageScript(void) {
 }
 
 /* func_801F3E50 */
-MATCH static void UI_MessageAnswerSet(void) {
+MATCH void UI_MessageAnswerSet(void) {
     g_UIMessageRequest = D_801F5390[g_UIMessageChoice];
 }
 
 /* func_801F3E7C */
-MATCH static void Area_AnswerPickMessageScript_801F3E7C(void) {
+MATCH void Area_AnswerPickMessageScript_801F3E7C(void) {
     s8 sel;
 
     sel                = g_UIMessageChoice;
@@ -473,7 +473,7 @@ MATCH static void Area_AnswerPickMessageScript_801F3E7C(void) {
     }
 }
 
-MATCH static void func_801F3EC4(void) {
+MATCH void func_801F3EC4(void) {
     Actor* actor;
 
     actor               = SELF(Actor);
@@ -481,12 +481,12 @@ MATCH static void func_801F3EC4(void) {
 }
 
 /* func_801F3EE4 */
-MATCH static void Area_Actor0StepRight(void) {
+MATCH void Area_Actor0StepRight(void) {
     *(s32*)D_801468BC += 0x800;
 }
 
 /* func_801F3F00 */
-MATCH static void Area_SpawnType2DAtFocus(void) {
+MATCH void Area_SpawnType2DAtFocus(void) {
     SpawnedActor* actor;
     s32           slot;
 
@@ -518,7 +518,7 @@ MATCH void func_801F3F80(void) {
     }
 }
 
-MATCH static void func_801F400C(void) {
+MATCH void func_801F400C(void) {
     u8  index;
     s16 y;
     s16 x;
@@ -536,7 +536,7 @@ MATCH static void func_801F400C(void) {
     }
 }
 
-MATCH static void func_801F4098(void) {
+MATCH void func_801F4098(void) {
     u8  index;
     s16 y;
     s16 x;
@@ -557,52 +557,52 @@ MATCH static void func_801F4098(void) {
 /* Area_ClaimPartySlot0Type3 */
 /* Area_ClaimPartySlot0Type3 */
 /* func_801F4124 */
-MATCH static void Area_ClaimPartySlot0Type3(void) {
+MATCH void Area_ClaimPartySlot0Type3(void) {
     Area_ClaimPartyActor(0, D_801F4644, 3);
 }
 
 /* Area_ClaimPartySlot1Type3 */
 /* Area_ClaimPartySlot1Type3 */
 /* func_801F41A4 */
-MATCH static void Area_ClaimPartySlot1Type3(void) {
+MATCH void Area_ClaimPartySlot1Type3(void) {
     Area_ClaimPartyActor(1, D_801F4644, 3);
 }
 
 /* Area_ClaimPartySlot2Type3 */
 /* Area_ClaimPartySlot2Type3 */
 /* func_801F4224 */
-MATCH static void Area_ClaimPartySlot2Type3(void) {
+MATCH void Area_ClaimPartySlot2Type3(void) {
     Area_ClaimPartyActor(2, D_801F4644, 3);
 }
 
 /* Area_ClaimPartySlot0Type1 */
 /* Area_ClaimPartySlot0Type1 */
 /* func_801F42A4 */
-MATCH static void Area_ClaimPartySlot0Type1(void) {
+MATCH void Area_ClaimPartySlot0Type1(void) {
     Area_ClaimPartyActor(0, D_801F464C, 1);
 }
 
 /* Area_ClaimPartySlot1Type1 */
 /* Area_ClaimPartySlot1Type1 */
 /* func_801F4324 */
-MATCH static void Area_ClaimPartySlot1Type1(void) {
+MATCH void Area_ClaimPartySlot1Type1(void) {
     Area_ClaimPartyActor(1, D_801F464C, 1);
 }
 
 /* Area_ClaimPartySlot2Type1 */
 /* Area_ClaimPartySlot2Type1 */
 /* func_801F43A4 */
-MATCH static void Area_ClaimPartySlot2Type1(void) {
+MATCH void Area_ClaimPartySlot2Type1(void) {
     Area_ClaimPartyActor(2, D_801F464C, 1);
 }
 
 /* func_801F4424 */
-MATCH static void Area_Actor0StepLeft(void) {
+MATCH void Area_Actor0StepLeft(void) {
     *(s32*)D_801468BC -= 0x800;
 }
 
 /* func_801F4440 */
-MATCH static void Area_Actor1StepRight(void) {
+MATCH void Area_Actor1StepRight(void) {
     void** slot;
 
     slot  = &D_80146954;
@@ -610,7 +610,7 @@ MATCH static void Area_Actor1StepRight(void) {
 }
 
 /* func_801F445C */
-MATCH static void Area_Actor1StepLeft(void) {
+MATCH void Area_Actor1StepLeft(void) {
     void** slot;
 
     slot  = &D_80146954;
@@ -618,18 +618,18 @@ MATCH static void Area_Actor1StepLeft(void) {
 }
 
 /* func_801F4478 */
-MATCH static void Area_StopSequence(void) {
+MATCH void Area_StopSequence(void) {
     SND_SeqStop(0, 1);
 }
 
 /* Area_ClaimPartySlot0Type4 */
 /* Area_ClaimPartySlot0Type4 */
 /* func_801F449C */
-MATCH static void Area_ClaimPartySlot0Type4(void) {
+MATCH void Area_ClaimPartySlot0Type4(void) {
     Area_ClaimPartyActor(0, D_801F4654, 4);
 }
 
-MATCH static void func_801F451C(void) {
+MATCH void func_801F451C(void) {
     if (g_Game.members[0].chr.character_id == CHAR_ID_PECO) {
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
         Game_SetScriptActive();

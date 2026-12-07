@@ -1,6 +1,8 @@
 #ifndef OVERLAY_WORLD04_AREA173_14_H
 #define OVERLAY_WORLD04_AREA173_14_H
 
+#include "area/map.h"
+
 /* The world04/area173/14 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
@@ -96,5 +98,14 @@ extern PartyMemberMessages g_PartyMemberMessages[2];
         SELF(Actor)->timer = 0;          \
         SELF(Actor)->header.step += 1;   \
     }
+
+void Area_MyriaStationInit(void);
+void Area_MyriaStationShowPartyMessage(void);
+void Area_SetSceneMode1(void);
+void Area_SkipIfGarr(void);
+void UI_MessageShowParty(void);
+void func_801F4A4C(void);
+void func_801F4ADC(void);
+void func_801F4BB0(void);
 
 #endif

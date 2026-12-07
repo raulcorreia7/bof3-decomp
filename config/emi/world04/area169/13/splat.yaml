@@ -19,5 +19,5 @@ segments:
     align: 1
     subalign: 1
     subsegments:
-      - [0xE90, bin, area169_13_payload]
+      - [0xE90, .data, payload]
   - [0xFA6]

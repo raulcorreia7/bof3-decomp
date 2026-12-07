@@ -1,6 +1,8 @@
 #ifndef OVERLAY_WORLD04_AREA171_13_H
 #define OVERLAY_WORLD04_AREA171_13_H
 
+#include "area/map.h"
+
 /* The world04/area171/13 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
@@ -19,5 +21,10 @@ extern u8         g_AreaPlantPulseShades[];
 extern TriggerBox D_801F4188[2];
 /* The resident field-step helpers the party sync calls. */
 void              func_801F3868(void);
+
+void Area_AnswerStartInn(void);
+void Area_ClearCellEventFlag(void);
+void func_801F3558(void);
+void func_801F3650(void);
 
 #endif

@@ -1,6 +1,8 @@
 #ifndef OVERLAY_WORLD03_AREA136_13_H
 #define OVERLAY_WORLD03_AREA136_13_H
 
+#include "area/map.h"
+
 /* The world03/area136/13 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
@@ -22,5 +24,22 @@ extern u8  D_801F4400[];
 extern u8  D_801FD288;
 
 /* The map marker the room layout steps draw. */
+
+void Actor_WalkWhileWithinLimit(void);
+void Area_AddCameraOffsetY2(void);
+void Area_AnswerPickMessageScript(void);
+void Area_AnswerPickMessageScript_801F2D2C(void);
+void Area_AnswerStartEvent(void);
+void Area_AnswerStartEvent_801F2C3C(void);
+void Area_BoostCounterSetCellCode10(void);
+void Area_BoostCounterSetCellCode51(void);
+void Area_SpawnLeaderEffect1(void);
+void Area_SpawnMember1Effect1(void);
+void Area_SpawnMember1Effect2(void);
+void Area_SpawnMember1Effect3(void);
+void Area_SpawnMember2Effect2(void);
+void Area_SubCameraOffsetY2(void);
+void func_801F3018(void);
+void func_801F33BC(void);
 
 #endif

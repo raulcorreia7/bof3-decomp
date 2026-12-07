@@ -11,5 +11,5 @@ segments:
       - [0x4, .rodata, area_parch]
       - [0x1C, c, area130_13]
       - [0x4D0, c, area_parch]
-      - [0x12D8, bin, area130_13_payload]
+      - [0x12D8, .data, area_parch]
   - [0x245C]
