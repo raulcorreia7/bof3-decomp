@@ -9,7 +9,6 @@
 extern StepHandlers4 g_BMagicKyrieModeHandlers;
 /* The x/y speed pairs the step indexes by the work counter. */
 extern s16           D_801F004C[];
-/* func_801EF2F0 */
 /* D_801F004E */
 extern s16           g_BMagicKyrieWaveOffsets[];
 /* The ray colours the work counter picks: red, green and blue per row. */

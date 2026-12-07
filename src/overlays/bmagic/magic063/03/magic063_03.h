@@ -25,15 +25,15 @@ extern s16 g_BMagicSuddenDeathWedgeStartAngles[];
 extern s16 g_BMagicSuddenDeathWedgeEndAngles[];
 /* The phase each wedge adds to the effect tick. */
 extern u8  g_BMagicSuddenDeathWedgePhases[];
+/* func_801EEF74 */
+void       BMagic_SuddenDeathTargetRun(void);
+/* func_801EF190 */
+void       BMagic_SuddenDeathTargetEnd(void);
 /* func_801EF994 */
 void       Effect_SetOrbitModelMatrix(void);
 /* func_801EFA5C */
 void       BMagic_SuddenDeathMoteDraw(void);
 u32        BMagic_SuddenDeathMoteAlloc(void);
-/* func_801EEF74 */
-void       BMagic_SuddenDeathTargetRun(void);
-/* func_801EF190 */
-void       BMagic_SuddenDeathTargetEnd(void);
 /* func_801F03B0 */
 void       BMagic_SuddenDeathOrbitClear(void);
 
