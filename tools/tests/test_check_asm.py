@@ -53,3 +53,11 @@ def test_lost_match_offset_by_new_one_elsewhere_fails(tmp_path: Path) -> None:
     assert result.returncode == 1
     assert "image shop/00 has 2 INCLUDE_ASM, 1 at the merge base" in result.stderr
     assert "game/00" not in result.stderr
+
+
+def test_a_new_extern_line_in_a_c_file_fails(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    (repo / "src/engine/slus/f.c").write_text("extern int g;\n")
+    result = run(repo)
+    assert result.returncode == 1
+    assert "more extern lines" in result.stderr
