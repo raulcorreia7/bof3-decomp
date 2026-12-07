@@ -129,6 +129,11 @@ MATCH void Scene_ClearActor(void) {
 /* func_801F7518 */
 #include "overlays/scenario/shared/Scene_UpdateActorMode.h"
 
+static void Scene_PartsBoardDrawWindow(void);
+static void Scene_ModeEnterAreaSetup(void);
+static void Scene_SpawnFromRecord(void);
+static void Scene_ShakeCameraY(void);
+
 MATCH void Scene_PartsBoardStart(void) {
     SELF(Actor)->vars[3] = 0x4E;
     Scene_PartsWindowsStart();

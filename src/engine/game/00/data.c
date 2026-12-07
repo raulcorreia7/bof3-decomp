@@ -20,7 +20,7 @@ u8 s_PaletteSlotStrides[8] = {0x10, 0x00, 0x20, 0x40, 0x80, 0xCC, 0xCC, 0xCC};
 
 Callback g_GameCampMenuLoad[3] = {Game_LoadCampMenu, func_801E3E88, func_801E1680};
 
-Callback g_GameModeHandlers[12] = {Game_NewGame,          Game_UpdateAreaLoad, Game_UpdateField,   Game_MenuUpdate,        func_801979D4,    Game_UpdateBattle,
+Callback g_GameModeHandlers[12] = {Game_NewGame,          Game_UpdateAreaLoad, Game_UpdateField,   Game_MenuUpdate,        Game_MessageUpdate,    Game_UpdateBattle,
                                    Game_CameraLookUpdate, Game_ShopUpdate,     Game_FishingUpdate, Game_AbilityMenuUpdate, Game_ShisuUpdate, Game_SceneCameraUpdate};
 
 Callback g_GameMenuStepHandlers[3] = {Game_MenuLoad, Game_MenuUpdateFrame, Game_MenuReturn};
@@ -1770,9 +1770,9 @@ s8 s_EntityPlacementOffsets[32] = {
 
 Callback g_PartyLeaderModeHandlers[15] = {Party_LeaderStart,      Party_LeaderRun, Party_UpdateMoveStep,      Game_LeaderSwitchUpdate, Game_MenuRun,
                                           Game_BattleGatherUpdate,   func_801B2C38,   Actor_LeaderExamineRun, Area_Climb,           func_801D9B14,
-                                          Area_PersonalActionUpdate, Area_SearchRun,  Area_RunLadderStep,     func_801F4D9C,        func_801C22D8};
+                                          Area_PersonalActionUpdate, Area_SearchRun,  Area_RunLadderStep,     func_801F4D9C,        Game_PartyFaceSceneCamera};
 
-Callback g_PartyLeaderStepHandlers[3] = {func_801B036C, func_801B0568, func_801B0DA0};
+Callback g_PartyLeaderStepHandlers[3] = {Party_LeaderIdle, Party_LeaderWalk, Party_LeaderMoveTimer};
 
 u16 D_801CD0F4[4] = {0x0103, 0x0109, 0x010A, 0x0000};
 
@@ -1889,8 +1889,8 @@ u8 D_801CD384[128] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00
                       0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x00, 0x00,
                       0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xFF, 0xFF};
 
-Callback g_PartyFollowerModeHandlers[15] = {Party_FollowerStart, Party_FollowerRun, Party_UpdateMoveStep, Area_WaitLeaderSwitch, Area_WaitMenu, func_801BD38C, func_801BD394, func_801BD5A4,
-                                            Area_ClimbFollower,  (Callback)0,       (Callback)0,       (Callback)0,           (Callback)0,   (Callback)0,   func_801C22D8};
+Callback g_PartyFollowerModeHandlers[15] = {Party_FollowerStart, Party_FollowerRun, Party_UpdateMoveStep, Area_WaitLeaderSwitch, Area_WaitMenu, Area_FollowerDoNothing, func_801BD394, func_801BD5A4,
+                                            Area_ClimbFollower,  (Callback)0,       (Callback)0,       (Callback)0,           (Callback)0,   (Callback)0,   Game_PartyFaceSceneCamera};
 
 Callback g_PartyFollowerStepHandlers[2] = {Party_FollowerWalk, Area_StepIdleActorTimer};
 

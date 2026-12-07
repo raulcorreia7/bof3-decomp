@@ -245,17 +245,19 @@ typedef struct PaletteColors {
 
 ASSERT_SIZE(PaletteColors, 0x8);
 
-extern u16                 D_1F800002; /* 0x1F800002; packed spawn record staging halfword */
-extern u16                 D_1F800004; /* 0x1F800004 */
-extern s16                 D_1F800008; /* 0x1F800008 */
-extern u16                 D_1F80000A; /* 0x1F80000A */
-extern s16                 D_1F80000C; /* 0x1F80000C */
-extern u16                 D_1F80000E; /* 0x1F80000E */
-extern s8                  D_800E4D40; /* 0x800E4D40 */
-extern s16                 D_800E4D42; /* 0x800E4D42 */
-extern u8                  D_80143BB1;
-/* g_GameAreaId read through a volatile lvalue: the same symbol under a second name. */
-extern volatile u16        g_GameAreaIdVolatile __asm__("g_GameAreaId");
+extern u16 D_1F800002; /* 0x1F800002; packed spawn record staging halfword */
+extern u16 D_1F800004; /* 0x1F800004 */
+extern s16 D_1F800008; /* 0x1F800008 */
+extern u16 D_1F80000A; /* 0x1F80000A */
+extern s16 D_1F80000C; /* 0x1F80000C */
+extern u16 D_1F80000E; /* 0x1F80000E */
+extern s8  D_800E4D40; /* 0x800E4D40 */
+extern s16 D_800E4D42; /* 0x800E4D42 */
+extern u8  D_80143BB1;
+/* A unit that must keep the read where it is written (Actor_SpawnFromDefRow) defines FAKE_DECL_GAME_AREA_ID_VOLATILE before its first include. */
+#ifdef FAKE_DECL_GAME_AREA_ID_VOLATILE
+extern volatile u16 g_GameAreaId;
+#endif
 /* D_80143F06 */
 extern u8                  g_GameLastCellType; /* 0x80143F06 */
 /* D_80143F08 */
@@ -507,7 +509,8 @@ void func_80167910(void);
 
 /* func_80167E00 */
 void    Area_AssignDrawLayers(void);
-void    func_801979D4(void);
+/* func_801979D4 */
+void    Game_MessageUpdate(void);
 /* func_80198F1C */
 void    Game_CameraOrbitByPad(void);
 /* func_80199230 */
@@ -641,9 +644,12 @@ void    Script_TintDarkenStep(void);
 void  Party_LeaderStart(void);
 /* func_801B0320 */
 void  Party_LeaderRun(void);
-void  func_801B036C(void);
-void  func_801B0568(void);
-void  func_801B0DA0(void);
+/* func_801B036C */
+void  Party_LeaderIdle(void);
+/* func_801B0568 */
+void  Party_LeaderWalk(void);
+/* func_801B0DA0 */
+void  Party_LeaderMoveTimer(void);
 void  func_801B13BC(void);
 void  func_801B146C(void);
 /* func_801B21E8 */
@@ -718,7 +724,8 @@ void  func_801BCD60(s32 target_x, s32 target_y);
 void  Area_WaitLeaderSwitch(void);
 /* func_801BD35C */
 void  Area_WaitMenu(void);
-void  func_801BD38C(void);
+/* func_801BD38C */
+void  Area_FollowerDoNothing(void);
 void  func_801BD394(void);
 void  func_801BD5A4(void);
 bool  func_801BD938(void);
@@ -740,7 +747,8 @@ void  func_801C0D54(void);
 /* func_801C16B8 */
 void  func_801C1840(void);
 void  func_801C2018(void);
-void  func_801C22D8(void);
+/* func_801C22D8 */
+void  Game_PartyFaceSceneCamera(void);
 /* func_801C27E0 */
 bool  Area_StepFadeIn(s8 tuning_delta);
 /* func_801C2894 */

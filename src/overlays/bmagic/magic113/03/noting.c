@@ -1,6 +1,9 @@
 /* magic113: one source file; the bytes show no boundary inside this image. */
 #include "magic113_03.h"
 
+static void BMagic_NotingDrawShadow(void);
+static void BMagic_NotingDrawRing(void);
+
 static const StepHandlers8 s_BMagicNotingStepHandlers;
 static s32                 s_BMagicNotingRingRadii[];
 static Callback            s_BMagicNotingRingStepHandlers[];

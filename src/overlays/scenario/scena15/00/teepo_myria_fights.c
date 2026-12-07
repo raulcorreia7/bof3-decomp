@@ -1,6 +1,8 @@
 /* scena15: teepo myria fights. */
 #include "scena15_00.h"
 
+static void func_801FCA3C(u32 mode);
+
 /* func_801FC1D8 */
 MATCH void Scene_TeepoMyriaFightsRun(void) {
     u8* state;

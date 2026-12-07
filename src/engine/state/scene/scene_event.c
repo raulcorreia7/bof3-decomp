@@ -8,7 +8,7 @@ MATCH void Scene_ResetEventState(void) {
 
     i                           = 0;
     D_801448E8                  = 0;
-    D_801448EA[0]               = 1;
+    D_801448EA[0]               = SCENE_STEP_UPDATE_EVENT;
     g_SceneEventState.mode      = SCENE_EVENT_NONE;
     g_SceneEventState.step      = 0;
     D_801448EE                  = 0;

@@ -3,6 +3,8 @@
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
+static void Scene_Scenario15FanDrawBeamEnd(s32 x, s32 y, s16 radius, u16 angle);
+
 static void Scene_Scenario15FanDrawTrail(s32* from, s32* to, u8 level);
 static void Scene_Scenario15FanDrawPanels(s32 value);
 static void Scene_Scenario15FanDrawBeams(s16 amount);

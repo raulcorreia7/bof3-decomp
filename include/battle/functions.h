@@ -37,7 +37,7 @@ void        Battle_QueueActionEffect(s16 target_index, u8 battler_index);
 /* func_800AB0B8 */
 void        Battle_CommitCommand(s32 battler);
 /* func_800AC704 */
-s32         Battle_FindEnemySlotById(s32 entry_id);
+s32         Battle_FindEnemySlotById(s32 enemy_id);
 /* func_800AC870 */
 void        Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 mode);
 /* func_800ACF80 */
@@ -71,7 +71,7 @@ void        func_801DAAE4(void);
 /* func_801DD350 */
 void        Effect_RotatePosition(PartyMember* work);
 /* func_801DD59C */
-s32         Battle_GivePartyExp(s32 amount);
+s32         Battle_GivePartyExp(s32 exp_gain);
 /* func_801DD7AC */
 u8          Battle_GetCharacterSlot(s32 selector);
 /* Battle_RequestScriptAsEnemyActor */

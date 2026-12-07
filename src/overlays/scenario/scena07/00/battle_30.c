@@ -3,6 +3,8 @@
 #include "area/map.h"
 #include "engine/game/00/game_00.h"
 
+static void func_801FC094(void);
+
 /* func_801FB914 */
 MATCH static void Scene_Battle30Part1Run(void) {
     u8 slot;

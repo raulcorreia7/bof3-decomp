@@ -91,7 +91,7 @@ MATCH void Party_FloorDamageBlink(void) {
     work->header.flags       = (work->header.flags & ~ACTOR_FLAG_HIDDEN);
     SELF(Actor)->header.mode = 1;
     SELF(Actor)->header.step = 0;
-    SELF(Actor)->vars[0]     = 0;
+    SELF(Actor)->vars[0]     = PARTY_FLOOR_DAMAGE_STEP_START;
 }
 
 /* func_801B9598 */

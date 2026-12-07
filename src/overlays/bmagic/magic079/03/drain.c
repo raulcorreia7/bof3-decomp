@@ -9,7 +9,7 @@ static Callback D_801F035C[];
 static Callback D_801F036C[];
 static s32      D_801F037C[];
 
-void BMagic_DrainStart(void);
+static void BMagic_DrainStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_DrainTask(void) {

@@ -7,6 +7,9 @@
 #include "engine/area/collision/collision.h"
 #include "engine/sound/sound.h"
 
+static void Scene_SpawnTwoPartyActors(void);
+static void Scene_SetUpRei(void);
+
 /* func_801FC21C */
 MATCH static void Scene_Mode7Run(void) {
     switch (g_ScenarioState.sub_step) {

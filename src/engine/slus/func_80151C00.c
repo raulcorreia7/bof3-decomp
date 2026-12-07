@@ -1,5 +1,4 @@
 #include "engine/slus/slus.h"
-#include "func_80151C00.h"
 
 #define BOB   (D_801490BA_byte)
 #define BLINK (D_801490BB_byte)

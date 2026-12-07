@@ -65,6 +65,7 @@ Game_NewGame = { addr = 0x801970EC, type = "func", source = "Game state loop ste
 Game_UpdateAreaLoad = { addr = 0x801971E8, type = "func", source = "Game state 1: loads the requested area, then sets g_GameEntryState to 8 when g_GameRequestFlags bit 3 is set, else to 2." }
 Game_UpdateField = { addr = 0x80197378, type = "func", source = "Game state 2: runs Game_ScenarioUpdate and Area_RunFrame, then maps g_GameStateIndex to the next g_GameEntryState." }
 Game_MenuUpdate = { addr = 0x801975E4, type = "func", source = "Game state 3: runs the g_GameMenuStepHandlers entry selected by g_GameEntrySubstate." }
+Game_MessageUpdate = { addr = 0x801979D4, type = "func", source = "Slot 4 of g_GameModeHandlers, GAME_MODE_MESSAGE; on the confirm flag it returns the game to field mode, then runs Area_RunScenarioFrame." }
 Game_UpdateBattle = { addr = 0x80197A24, type = "func", source = "Game state 5: runs the g_GameBattleStepHandlers entry selected by g_GameEntrySubstate." }
 Game_BattleTurnToEncounter = { addr = 0x80197A60, type = "func", source = "Step 0 of g_GameBattleStepHandlers: runs the encounter turn, the loading frame, and advances the entry substate." }
 Game_BattleWalkToEncounter = { addr = 0x80197C1C, type = "func", source = "Step 2 of g_GameBattleStepHandlers: runs the walk-in until every member is in place, the battle archive is streamed and the area camera is idle." }
@@ -390,6 +391,9 @@ Game_ProjectWorldPoint = { addr = 0x801AFFD8, type = "func", source = "projects 
 Party_UpdateLeader = { addr = 0x801B00F8, type = "func", source = "Runs the leader's frame: the per-frame helper, the countdown byte, then the mode handler g_PartyLeaderModeHandlers[header.mode]." }
 Party_LeaderStart = { addr = 0x801B016C, type = "func", source = "clears the velocity and timer and sets the leader's first step" }
 Party_LeaderRun = { addr = 0x801B0320, type = "func", source = "runs the step handler then the animation of the leader" }
+Party_LeaderIdle = { addr = 0x801B036C, type = "func", source = "Step 0 of g_PartyLeaderStepHandlers; waits on the six field requests and pad input, then sets step 1 to walk." }
+Party_LeaderWalk = { addr = 0x801B0568, type = "func", source = "Step 1 of g_PartyLeaderStepHandlers, the leader twin of Party_FollowerWalk (step 0 of g_PartyFollowerStepHandlers); routes the pad direction and counts the walk." }
+Party_LeaderMoveTimer = { addr = 0x801B0DA0, type = "func", source = "Step 2 of g_PartyLeaderStepHandlers, the leader twin of Area_StepIdleActorTimer; counts timer down calling Actor_MovementUpdate, then stages the next cell." }
 Actor_MovementUpdate = { addr = 0x801B0DFC, type = "func", source = "moves and animates the current actor rows, called by every area and scene timer" }
 func_801B0E44 = { addr = 0x801B0E44, type = "func", source = "Steps the current actor along its facing, tests the cell it reaches and returns the walk result: 0 to 6, or 0xFF when blocked." }
 Game_LeaderSwitchUpdate = { addr = 0x801B1AE8, type = "func", source = "Field task mode FIELD_TASK_MODE_LEADER_SWITCH (slot 3 of g_PartyLeaderModeHandlers): runs the leader-switch step table g_GameLeaderSwitchStepHandlers, which Game_LeaderSwitchRequest starts" }
@@ -411,7 +415,7 @@ Actor_LeaderExamineStart = { addr = 0x801B2DDC, type = "func", source = "request
 Actor_LeaderExamineChest = { addr = 0x801B2FC8, type = "func", source = "gives the record's zenny or item, marks it opened, asks for message 2 or 3" }
 Actor_LeaderExamineEnd = { addr = 0x801B315C, type = "func", source = "requests the facing script again and returns to mode 1" }
 Actor_LeaderExamineRecord = { addr = 0x801B31F0, type = "func", source = "runs the scenario record the message selected" }
-Area_Climb = { addr = 0x801B3260, type = "func", source = "runs g_AreaClimbStepHandlers[header.step] in field task mode 8 (FIELD_TASK_MODE_CLIMB, entered from cell code 6 by func_801B0568 and Party_FollowerWalk); in that mode the up and down pad move the actor 16 units and Interact turns it round and drops it to mode 2, the field ladder" }
+Area_Climb = { addr = 0x801B3260, type = "func", source = "runs g_AreaClimbStepHandlers[header.step] in field task mode 8 (FIELD_TASK_MODE_CLIMB, entered from cell code 6 by Party_LeaderWalk and Party_FollowerWalk); in that mode the up and down pad move the actor 16 units and Interact turns it round and drops it to mode 2, the field ladder" }
 Area_GrabLadder = { addr = 0x801B32A4, type = "func", source = "Step 0 of g_AreaClimbStepHandlers: runs the grab move and hands the task straight to the climbing step." }
 Area_ClimbMount = { addr = 0x801B32D0, type = "func", source = "runs g_AreaClimbMountStepHandlers[unk_03], the approach to the ladder; its last step hands over to step 2 of g_AreaClimbStepHandlers" }
 Area_ClimbMountApproachBeginStep = { addr = 0x801B3314, type = "func", source = "Mount phase 0: Area_ClimbMountApproachBegin, scrolls the area for the leader, then phase 1." }
@@ -528,6 +532,7 @@ Area_StepIdleActorTimer = { addr = 0x801BC3B8, type = "func", source = "Counts t
 Area_UpdateIdleActor = { addr = 0x801BC400, type = "func", source = "Per-frame upkeep of the idle field actor, run when the scene timer expires: applies the regen and confusion upkeep and the cell-hit checks and, when none fires, stops the actor, sets byte 0x11C of the mode work area to 3, runs Party_FollowerWalk and returns an actor at rest in mode 1 to step 0." }
 Area_WaitLeaderSwitch = { addr = 0x801BD32C, type = "func", source = "returns to mode 1 when the leader switch ends" }
 Area_WaitMenu = { addr = 0x801BD35C, type = "func", source = "returns to mode 1 when the field menu closes" }
+Area_FollowerDoNothing = { addr = 0x801BD38C, type = "func", source = "Mode 5 of g_PartyFollowerModeHandlers, between Area_WaitMenu and the follower walk; the body is empty." }
 Area_ClimbFollower = { addr = 0x801BD7F8, type = "func", source = "Field task mode FIELD_TASK_MODE_CLIMB of a follower (slot 8 of g_PartyFollowerModeHandlers): runs the g_AreaClimbFollowerStepHandlers step selected by header.step, the follower twin of Area_Climb." }
 Area_ClimbFollowerLadder = { addr = 0x801BD83C, type = "func", source = "Follower climb step 2: compares the height of the member it follows with its own and climbs up, climbs down or jumps off." }
 Area_QueuePartyDraw = { addr = 0x801BDAB8, type = "func", source = "walks the party from the last member and queues each for draw or the grid" }
@@ -561,6 +566,7 @@ Party_MemberJoin = { addr = 0x801C187C, type = "func", source = "Appends char_id
 Party_MemberRemove = { addr = 0x801C1ABC, type = "func", source = "Scene_RemoveGarr/Peco/Nina/Rei and scena08 pass a CHAR_ID_* to it; the body clears the id from the walking and battle orders, compacts the battler rows and shrinks g_Game.party_size" }
 Scene_RunScenario = { addr = 0x801C1DF0, type = "func", source = "indexes D_801CD4C0 by g_ScenarioState.scenario_id and calls the handler at the requested index" }
 Game_ScenarioDispatch = { addr = 0x801C1E3C, type = "func", source = "calls the scenario handler selected by scenario id and index" }
+Game_PartyFaceSceneCamera = { addr = 0x801C22D8, type = "func", source = "Last slot of g_PartyLeaderModeHandlers and g_PartyFollowerModeHandlers; while GAME_REQUEST_SCENE_CAMERA holds it turns the actor to the camera base point, else returns to mode 1." }
 Actor_SetSemiTransparent = { addr = 0x801C2438, type = "func", source = "Sets the actor semi-transparent flag and raises the semi-transparency bit of its palette; the last palette color is cleared." }
 Area_RunWalk = { addr = 0x801C24D0, type = "func", source = "Runs one frame of the field walk: the walk velocity and, unless the walk is held, the scroll update." }
 Area_SetWalkVelocity = { addr = 0x801C2538, type = "func", source = "Sets the task's walk timer and velocity from the route type and the shared speed scale, with the step heights along the way." }

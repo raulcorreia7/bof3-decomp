@@ -2,6 +2,9 @@
 #include "scena02_00.h"
 #include "area/map.h"
 
+static void func_801FCD14(s32 variant);
+static void func_801FCECC(s32 variant);
+
 MATCH static void func_801FB6C4(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:

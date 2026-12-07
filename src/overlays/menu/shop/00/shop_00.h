@@ -629,7 +629,7 @@ void Menu_PartySwapReplaceWait(void);
 void Menu_PartySwapReplaceChoose(void);
 /* func_801DEE20 */
 void Menu_PartySwapReplaceEnd(void);
-void func_801DF00C(s32 panel_x, s32 panel_y);
+void func_801DF00C(s32 x, s32 y);
 /* func_801DF978 */
 void Menu_UpdateSkillInk(void);
 /* func_801DF9B4 */
