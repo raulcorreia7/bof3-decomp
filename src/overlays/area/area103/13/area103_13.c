@@ -276,16 +276,11 @@ MATCH static void Area_ZubloRingGrow(void) {
     }
 }
 
+#include "overlays/area/shared/Area_ZubloRingFade.inc.c"
+
 /* func_801F3860 */
 MATCH static void Area_ZubloRingFade(void) {
-    if (--SELF(Actor)->timer == 0) {
-        Actor_Clear();
-    } else {
-        /* FAKE: gravity is s32 but asm accesses offset 0x20 as u16; active_flags is u8 but asm accesses 0x24 as s32 */
-        LOHU(SELF(Actor)->gravity) -= 0x200;
-        FIELD(s32, g_Self, 0x24) -= 0x100000;
-        Area_ZubloDrawRing();
-    }
+    AREA_ZUBLO_RING_FADE(Area_ZubloDrawRing);
 }
 
 /* Shared code, placed here for link order. */
