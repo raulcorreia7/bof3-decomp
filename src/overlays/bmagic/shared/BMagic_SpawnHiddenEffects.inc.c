@@ -1,5 +1,5 @@
 /* Clears the effect slot table, copies the selected battler's pose into the effect and spawns the image's hidden child effects. */
-/* BMagic_SpawnHiddenEffects (magic158), BMagic_SpawnHiddenEffects (magic166) */
+/* func_801EED04 (magic158), func_801EED04 (magic166) */
 /* func_801EED04 */
 MATCH static void BMagic_SpawnHiddenEffects(void) {
     PartyMember* battler;
