@@ -1,5 +1,6 @@
 /* area030: one source file; the bytes show no boundary inside this image. */
 #include "area030_04.h"
+#include "menu/save_data.h"
 
 static void Fishing_FishStepHeading(void);
 
@@ -3178,7 +3179,7 @@ MATCH void Fishing_ShopDrawRodList(s16 x, u16 y) {
     u8            qty;
     u8*           style;
 
-    style = (u8*)&g_WindowStyle;
+    style = (u8*)&g_SaveData.window_style;
     UI_WindowDraw(x, (y + 1) & HALF_MASK, 139, 158, UI_WINDOW_OPEN_ALL, *style);
     slot      = 0;
     row       = 0;
@@ -3425,7 +3426,7 @@ MATCH static void Fishing_ShopDrawPanelFrame(s32 x, s32 y) {
 
     panel_x = x;
     panel_y = y;
-    palette = &g_WindowStyle;
+    palette = &g_SaveData.window_style;
     UI_WindowDraw(panel_x, ((y + 2)), FISHING_PANEL_WIDTH, 58, UI_WINDOW_OPEN_TOP_LEFT, *palette);
     UI_WindowDraw(panel_x, ((y + 66)), FISHING_PANEL_WIDTH, 92, UI_WINDOW_OPEN_TOP_LEFT, *palette);
     Fishing_SetDrawMode(9, GFX_LAYER_UI);
@@ -5182,7 +5183,7 @@ MATCH void Fishing_MenuEquipList(void) {
 }
 
 /* One accessory slot of the slot list: the accessory id the row holds. */
-#define FISHING_ACCESSORY_SLOT(slot) (MEM_PTR(u8, (u8*)&g_WindowStyle + FISHING_ACCESSORY_SLOT_OFFSET)[(slot)])
+#define FISHING_ACCESSORY_SLOT(slot) (MEM_PTR(u8, (u8*)&g_SaveData.window_style + FISHING_ACCESSORY_SLOT_OFFSET)[(slot)])
 
 /* The rod and lure equip panels: the pad repeat walks the cursor row, the page
  * keys step the lure page, and the pick button swaps the selected accessory with

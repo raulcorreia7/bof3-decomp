@@ -1,5 +1,6 @@
 /* The member join and removal. */
 #include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
 
 MATCH s32 Party_MemberJoin(s32 char_id) {
     s32 id;
@@ -70,7 +71,7 @@ MATCH void Party_MemberRemove(s32 character_id) {
     g_Game.members[g_PartySize - 1].header.flags = 0;
     Party_BattlersClearState((g_PartySize - 1) & BYTE_MASK);
     if (g_PartySize == 3) {
-        u8* formation = &g_PartyFormation;
+        u8* formation = &g_SaveData.party.formation;
 
         if (*formation >= 3) {
             *formation = 0;

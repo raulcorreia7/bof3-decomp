@@ -1,5 +1,6 @@
 /* scena15: character swap. */
 #include "scena15_00.h"
+#include "menu/save_data.h"
 
 static void func_801FC100(void);
 
@@ -96,7 +97,7 @@ MATCH void Scene_CharacterSwapRun(void) {
             if (g_ScriptVars[0] == 0x16) {
                 u8* loaded;
 
-                loaded     = &g_EmiLoadedCharacterIndex;
+                loaded     = &g_SaveData.emi_loaded_character_index;
                 D_801FE74C = *loaded;
                 EMI_PartyLoad(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_GARR, EMI_FAMILY_PL);
                 if (D_801FE74C != *loaded) {
@@ -115,7 +116,7 @@ MATCH void Scene_CharacterSwapRun(void) {
                     break;
                 }
                 if (D_801FE74C != 0xFF) {
-                    u8* loaded = &g_EmiLoadedCharacterIndex;
+                    u8* loaded = &g_SaveData.emi_loaded_character_index;
 
                     *loaded = D_801FE74C;
                     Scene_RunScenario(0);
