@@ -52,7 +52,7 @@ MATCH static void BMagic_DreamBreathMoteUpdate(void) {
     }
 }
 
-MATCH s32 func_801EEF3C(void) {
+MATCH void func_801EEF3C(void) {
     PartyMember* member;
     s32          scroll;
     u8           count;

@@ -75,7 +75,7 @@ MATCH static void BMagic_CycloneFunnelTask(void) {
 }
 
 /* func_801EEF3C */
-MATCH static s32 BMagic_CycloneFunnelWait(void) {
+MATCH static void BMagic_CycloneFunnelWait(void) {
     PartyMember* battler;
     PartyMember* work;
 
