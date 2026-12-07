@@ -136,18 +136,5 @@ extern u8             D_801F286D[];
  * it off the selection pointer the commu request walks. */
 #define COMMU_REQUEST_ANCHOR(rec) (*(u32*)((rec) + 0x73F))
 
-void Fairy_Commu01ConfirmRoom(void);
-void Fairy_Commu01DispatchMode(void);
-void Fairy_Commu01DispatchMove(void);
-void Fairy_Commu01DispatchRoom(void);
-void Fairy_Commu01PickCell(void);
-void Fairy_Commu01PickJob(void);
-void Fairy_Commu01PickRoomJob(void);
-void Fairy_Commu01PickRoomLine(void);
-void Fairy_Commu01PickRoomPair(void);
-void Fairy_Commu01PickRoomTarget(void);
-void Fairy_Commu01PickRoomType(void);
-void Fairy_Commu01PickTarget(void);
-void Fairy_Commu01Start(void);
 
 #endif
