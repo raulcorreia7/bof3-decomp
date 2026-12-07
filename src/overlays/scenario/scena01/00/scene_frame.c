@@ -246,9 +246,9 @@ MATCH static void Scene_EnterCedarWoods(void) {
 }
 
 MATCH static void func_801F8050(void) {
-    s32 phase;
-    u32 scene_flags;
-    u8* flags_byte;
+    s32  phase;
+    u32* scene_flags;
+    u8*  flags_byte;
 
     if (g_GameAreaId == AREA_ID_MCNEIL) {
         phase = g_ScriptVars[2];

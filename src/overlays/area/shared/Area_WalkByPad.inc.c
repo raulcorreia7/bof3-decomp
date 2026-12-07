@@ -2,6 +2,9 @@
  * a turn to one facing step, then walks, runs the panel or stops. The three arguments are the image's
  * own gate, interrupt and blocked-step functions. Members: area104/14 func_801F4608, area121/14
  * func_801F4B4C; verify both after a change. */
+/* func_801BDF08 */
+extern s32 Area_GetActorFacingStepX(void);
+
 #define AREA_WALK_BY_PAD(is_held, is_interrupted, on_blocked)                                                                                                 \
     {                                                                                                                                                         \
         u8     saved_facing;                                                                                                                                  \
@@ -74,7 +77,7 @@
         }                                                                                                                                                     \
         switch (func_801B0E44() & BYTE_MASK) {                                                                                                                \
             case 0:                                                                                                                                           \
-                if ((s8)func_801BDF08() != 0) {                                                                                                               \
+                if ((s8)Area_GetActorFacingStepX() != 0) {                                                                                                    \
                     g_Game.current->u.field.mode.value = 0;                                                                                                   \
                     SELF(Actor)->header.step           = 0;                                                                                                   \
                     on_blocked();                                                                                                                             \
@@ -90,7 +93,7 @@
                 func_801C4C48();                                                                                                                              \
                 moving_task = g_Self;                                                                                                                         \
                 moving_task->timer--;                                                                                                                         \
-                func_801B0DFC();                                                                                                                              \
+                Actor_MovementUpdate();                                                                                                                       \
                 g_Game.current->u.field.mode.value = 1;                                                                                                       \
                 SELF(Actor)->header.step           = 1;                                                                                                       \
                 return;                                                                                                                                       \

@@ -25,6 +25,7 @@ static void Area_DesertMapStepMove(void);
 static void Area_DesertMapStepArrive(void);
 static void Char_AddFatigue(void);
 static void func_801F6088(void);
+void        Actor_ClearVelocity_801F5F20(void);
 
 MATCH void func_801F2C04(void) {
     SVECTOR view;
