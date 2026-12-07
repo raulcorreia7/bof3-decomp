@@ -14,7 +14,7 @@ MATCH void Char_HPAdd(s32 amount, u8 char_id) {
         if (record->stats.max_hp < (u16)(hp + amount)) {
             record->hp = record->stats.max_hp;
         }
-        slot = g_GameState->unk_13A[2];
+        slot = g_GameState->character_index;
         if ((g_Characters[slot].stats.max_hp >> 2) < g_Characters[slot].hp) {
             g_Characters[slot].status &= ~STATUS_LOW_HP;
             g_GameState->chr.status &= ~STATUS_LOW_HP;
@@ -58,7 +58,7 @@ MATCH u16 Char_HPLose(s32 amount, s32 character_id) {
     g_Characters[slot].hp = count - amount;
 
     block = g_GameState;
-    slot  = block->unk_13A[2];
+    slot  = block->character_index;
     if ((g_Characters[slot].stats.max_hp >> 2) >= g_Characters[slot].hp) {
         g_Characters[slot].status |= STATUS_LOW_HP;
         block->chr.status |= STATUS_LOW_HP;
