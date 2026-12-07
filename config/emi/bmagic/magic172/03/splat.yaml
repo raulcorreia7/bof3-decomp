@@ -15,5 +15,6 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, magic_ball]
+      - [0x1F74, .data, magic_ball]
       - [0x1F7C, .data, magic_ball]
   - [0x1FAC]

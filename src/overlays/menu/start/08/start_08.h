@@ -126,7 +126,7 @@ typedef struct {
     s32 unk_04;
     s8  unk_08;
     s8  unk_09;
-} __attribute__((packed)) Record10;
+} PACKED Record10;
 
 typedef struct {
     s32 unk_00;
@@ -134,13 +134,13 @@ typedef struct {
     s8  unk_08;
     s8  unk_09;
     s8  unk_0A;
-} __attribute__((packed)) Record11;
+} PACKED Record11;
 
 typedef struct {
     s32 unk_00;
     s8  unk_04;
     s8  unk_05;
-} __attribute__((packed)) Record6;
+} PACKED Record6;
 
 extern Record10 D_801D0DE0;
 extern Record11 D_801D0DEC;

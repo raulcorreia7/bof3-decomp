@@ -15,5 +15,6 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, flame_breath]
+      - [0x16CC, .data, flame_breath]
       - [0x16D0, .data, flame_breath]
   - [0x16E4]

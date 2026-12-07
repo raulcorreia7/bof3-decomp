@@ -612,7 +612,7 @@ MATCH static void Area_BlackShipRouteFromMarker(void) {
 
 /* func_801F4464 */
 MATCH static void Area_BlackShipFollowMarker(void) {
-    if (g_Self != &D_80143F48) {
+    if (g_Self != &g_ScrollActor) {
         SELF(Actor)->pos.x.fixed = g_PartyActors[3].pos.x.fixed;
         SELF(Actor)->pos.y.fixed = g_PartyActors[3].pos.y.fixed;
         SELF(Actor)->pos.z.fixed = g_PartyActors[3].pos.z.fixed;

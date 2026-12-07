@@ -15,5 +15,6 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, tornado]
+      - [0x1A5C, .data, tornado]
       - [0x1A84, .data, tornado]
   - [0x25D4]

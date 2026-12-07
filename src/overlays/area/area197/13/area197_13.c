@@ -247,7 +247,7 @@ MATCH static void Area_ChimeraClearDots(void) {
     s32 i;
     s8* p;
 
-    p = (s8*)0x800E5C00u;
+    p = MEM_PTR(s8, 0x800E5C00u);
     i = 0;
     do {
         *p = 0;

@@ -329,7 +329,6 @@ extern u8                    D_80142CC0[];
 extern u32                   g_AreaCellPackets[];
 /* SLUS-only state: overlays declare these addresses with their own views, so the registry does not emit them; g_SysThreads stays in sys/sched.h. */
 extern struct XF_HDR         g_LogoHeader;
-extern u8                    D_80143F48[];
 extern s16                   g_ScrollHeight[]; /* low half (+2) of the big-endian 0x80143F84 scroll word */
 extern s32                   D_80144967;
 /* Retail data D_80145000-D_80146FFF (one declaration each). */

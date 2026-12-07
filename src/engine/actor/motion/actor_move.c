@@ -26,7 +26,6 @@ MATCH void Actor_UpdateScrollStep(void) {
 
 /* func_801C5874 */
 MATCH void Actor_ScrollScriptStep(void) {
-    u8*           base;
     s32*          px;
     s32*          py;
     ScriptStream* list;
@@ -37,19 +36,17 @@ MATCH void Actor_ScrollScriptStep(void) {
     s32           range;
     s32           step;
 
-    base = &D_80143FBD;
-    if (*base != 0) {
-        *base -= 1;
+    if (g_ScrollActor.timer_75 != 0) {
+        g_ScrollActor.timer_75 -= 1;
         return;
     }
     list   = FIELD(ScriptStream*, g_AreaLoads[g_GameAreaId], 0x1Cu);
     target = list[D_80143FBF];
-    /* The cells at D_80143FBD are g_Self's interaction_flags and timer. */
-    SELF_SET((Actor*)(base - 0x75));
-    sel        = Script_Run((ScriptState*)(base - 1), target);
+    SELF_SET(&g_ScrollActor);
+    sel        = Script_Run((ScriptState*)&g_ScrollActor.interaction_flags, target);
     D_80143F50 = sel;
-    if (base[-1] & 0x8) {
-        base[-1] &= 0xF7;
+    if (g_ScrollActor.interaction_flags & 0x8) {
+        g_ScrollActor.interaction_flags &= 0xF7;
         g_AreaScrollMode = 0;
         g_AreaScrollStep = 0;
         D_80143F4B       = 0;
@@ -57,7 +54,7 @@ MATCH void Actor_ScrollScriptStep(void) {
         return;
     }
     if (sel == GAME_NONE) {
-        if (base[-1] & 0x4) {
+        if (g_ScrollActor.interaction_flags & 0x4) {
             px    = &g_AreaScrollTargetX;
             py    = &g_AreaScrollTargetY;
             dx    = *px - g_PartyX;
@@ -65,7 +62,7 @@ MATCH void Actor_ScrollScriptStep(void) {
             range = ABS(dx);
             CLAMP_MIN(range, ABS(dy));
             if (range == 0) {
-                base[-1] &= 0xFB;
+                g_ScrollActor.interaction_flags &= 0xFB;
             } else {
                 range *= 2;
                 g_AreaCameraSpeed       = (g_RouteSpeedScale[D_80143FC0] * 8);
@@ -85,11 +82,11 @@ MATCH void Actor_ScrollScriptStep(void) {
             D_80143F50 = 0;
         }
     } else {
-        if (base[-1] & 0x20) {
+        if (g_ScrollActor.interaction_flags & 0x20) {
             g_AreaScrollStep = 2;
             return;
         }
-        if (base[-1] & 0x80) {
+        if (g_ScrollActor.interaction_flags & 0x80) {
             g_AreaScrollStep = 4;
             return;
         }
