@@ -1,10 +1,12 @@
 #include "engine/slus/slus.h"
 
-/* HAND_ASM: leaf with `$t0`-`$t2` allocation and `ori` addresses no profile reproduces. */
-#if HAND_ASM_MODEL
+/* Hand-written assembly: leaf with `$t0`-`$t2` allocation and `ori` addresses no profile reproduces. */
+#if USE_ASM
+INCLUDE_ASM(LZ77_DecodeBegin);
+#else
 /* C model, run by tools/tests/test_lz77_model.py. In: `$a0` destination. Out: the context D_800327A0 holds the destination, the input cursor 6 bytes into the scratchpad (past the entry prefix), the window end, the copy entry and a cleared state. */
 /* func_80164028 */
-HAND_ASM void LZ77_DecodeBegin(u8* dest) {
+void LZ77_DecodeBegin(u8* dest) {
     EMIDecodeContext* ctx;
 
     ctx             = D_800327A0;
@@ -15,6 +17,4 @@ HAND_ASM void LZ77_DecodeBegin(u8* dest) {
     ctx->state      = 0;
     ctx->unk_0C     = 0;
 }
-#else
-INCLUDE_ASM(LZ77_DecodeBegin);
 #endif

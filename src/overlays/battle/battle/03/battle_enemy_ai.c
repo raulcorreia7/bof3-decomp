@@ -117,7 +117,7 @@ MATCH void Battle_RequestScriptAsEnemyActor(u32 enemy_index, u32 script_index) {
 }
 
 /* func_801E257C */
-MATCH static void Battle_RequestScriptForEnemy(u32 enemy_index, u32 script_index) {
+MATCH void Battle_RequestScriptForEnemy(u32 enemy_index, u32 script_index) {
     volatile EnemyBattler* saved;
 
     saved                = g_BattleCurrentEnemy;
@@ -135,38 +135,38 @@ MATCH void Battle_ChooseEnemyAction(u8 battler) {
 
     g_Battle.action_type = (g_BattleAIActionSlots[g_BattleEnemyBattlers[battler].choice_ai] >> (RANDOM_MASK(3) * 2)) & 3;
     if ((g_Battle.flags & BATTLE_STATE_INFLUENCE) && g_BattleEnemyBattlers[battler].stats.intelligence < 2) {
-        g_Battle.action_type = 0;
+        g_Battle.action_type = BATTLE_AI_ACTION_ATTACK;
     }
     switch (g_Battle.action_type) {
-        case 0:
-            g_Battle.action_type = 1;
+        case BATTLE_AI_ACTION_ATTACK:
+            g_Battle.action_type = BATTLE_ACTION_ATTACK;
             break;
-        case 1:
-            if (g_BattleEnemyBattlers[battler].event_flags & 0x80) {
-                g_Battle.action_type = 2;
-                g_BattleEnemyBattlers[battler].turn.damage_flags.value |= 2;
+        case BATTLE_AI_ACTION_DEFEND:
+            if (g_BattleEnemyBattlers[battler].event_flags & ENEMY_EVENT_DEFEND) {
+                g_Battle.action_type = BATTLE_ACTION_DEFEND;
+                g_BattleEnemyBattlers[battler].turn.damage_flags.value |= BATTLER_DAMAGE_DEFENDING;
             } else {
-                g_Battle.action_type = 1;
+                g_Battle.action_type = BATTLE_ACTION_ATTACK;
             }
             break;
-        case 2:
-            if (g_BattleEnemyBattlers[battler].event_flags & 0x40) {
-                g_Battle.action_type = 3;
+        case BATTLE_AI_ACTION_ESCAPE:
+            if (g_BattleEnemyBattlers[battler].event_flags & ENEMY_EVENT_ESCAPE) {
+                g_Battle.action_type = BATTLE_ACTION_ESCAPE;
             } else {
-                g_Battle.action_type = 1;
+                g_Battle.action_type = BATTLE_ACTION_ATTACK;
             }
             break;
-        case 3:
-            if (g_BattleEnemyBattlers[battler].event_flags & 0x20) {
-                g_Battle.action_type                           = 4;
+        case BATTLE_AI_ACTION_ABILITY:
+            if (g_BattleEnemyBattlers[battler].event_flags & ENEMY_EVENT_ABILITY) {
+                g_Battle.action_type                           = BATTLE_ACTION_ABILITY;
                 g_BattleEnemyBattlers[battler].turn.command.id = g_BattleEnemyBattlers[battler].skills[RANDOM_MASK(7)];
             } else {
-                g_Battle.action_type = 1;
+                g_Battle.action_type = BATTLE_ACTION_ATTACK;
             }
             break;
     }
-    if ((g_BattleEnemyBattlers[battler].status & 0x20) || (g_BattleEnemyBattlers[battler].turn.action_flags.value & BATTLER_ACTION_CHARGING)) {
-        g_Battle.action_type = 1;
+    if ((g_BattleEnemyBattlers[battler].status & STATUS_CONFUSED) || (g_BattleEnemyBattlers[battler].turn.action_flags.value & BATTLER_ACTION_CHARGING)) {
+        g_Battle.action_type = BATTLE_ACTION_ATTACK;
         if (Battle_CheckInfluenceTarget(battler + 3)) {
             /* FAKE: retail passes the masked slot, which the s8 prototype would sign-extend. */
             ((void (*)(u8))Battle_ChooseEnemyTarget)(battler);
@@ -181,7 +181,7 @@ MATCH void Battle_ChooseEnemyAction(u8 battler) {
         enemy->script_handler(0);
     }
     if (g_Battle.target_selector == GAME_NONE) {
-        g_Battle.action_type                             = 0;
+        g_Battle.action_type                             = BATTLE_ACTION_NONE;
         g_BattleEnemyBattlers[battler].turn.command.type = BATTLE_COMMAND_EXAMINE;
     } else {
         g_BattleEnemyBattlers[battler].turn.command.type = g_Battle.action_type;
@@ -211,7 +211,7 @@ MATCH static u8 Battle_PickEnemyTarget(u8 enemy_index) {
 
     index = enemy_index;
     switch (g_Battle.action_type) {
-        case 1:
+        case BATTLE_ACTION_ATTACK:
             if (g_BattleEnemyBattlers[index].event_flags & 1) {
                 picked = Battle_PickRandomUnlessAlone(index);
                 if (picked == GAME_NONE) {
@@ -223,7 +223,7 @@ MATCH static u8 Battle_PickEnemyTarget(u8 enemy_index) {
                 return Battle_PickWeakestPartySlot(index);
             }
             return Battle_PickFormationTarget();
-        case 4:
+        case BATTLE_ACTION_ABILITY:
             targeting_flags = g_Abilities[g_BattleEnemyBattlers[index].turn.command.id].targeting_flags;
             flags           = g_BattleEnemyBattlers[index].event_flags;
             if (flags & 1) {

@@ -7,9 +7,11 @@ jtbl_800C1824 = { addr = 0x800C1824, type = "Callback", size = 0x1C, source = "T
 jtbl_800C1844 = { addr = 0x800C1844, type = "Callback", size = 0x1C, source = "The switch table of Boss_RunBattleEventSet3: 7 jump targets of its jr dispatch." }
 Boss_RunMode = { addr = 0x800C1860, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemyScript = { addr = 0x800C18A4, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
-func_800C18FC = { addr = 0x800C18FC, type = "func", source = "dispatches a table by header.mode or header.step" }
+Boss_RunHitStep = { addr = 0x800C18FC, type = "func", source = "Dispatches the miner's hit and defeat step handlers." }
 Boss_EndDefeat = { addr = 0x800C1940, type = "func", source = "Defeats the boss with Battle_DefeatEnemy (banks its EXP and Zenny, counts it off and sets BATTLE_RESULT_VICTORY for the last enemy), flags the enemy to skip its action step, unhides the actor and sets header.mode (byte 0x01) to 3 with the step cleared in boss004." }
 Boss_RunStep = { addr = 0x800C19C0, type = "func", source = "body runs the table the task step byte selects" }
+Boss_StartCollapseTimer = { addr = 0x800C1A04, type = "func", source = "Requests the recoil script and sets the 60-frame collapse timer." }
+Boss_DropCharredBody = { addr = 0x800C1A4C, type = "func", source = "Counts down the collapse timer and switches the miner to the charred sprite." }
 Boss_StepScriptAnimation = { addr = 0x800C1B9C, type = "func", source = "Same body as the copies of Actor_StepScriptAnimation in 12 images: Calls Script_AnimStepLoop." }
 Boss_EnemyScriptMode = { addr = 0x800C1BBC, type = "func", source = "enemy script mode handler of the boss's first enemy, the routine Boss_InitEnemyScript passes to Boss_StartEnemyScript" }
 Boss_DoNothing = { addr = 0x800C1BF4, type = "func", source = "empty body" }
@@ -19,14 +21,14 @@ Boss_InstallBattleHooks = { addr = 0x800C1C0C, type = "func", source = "Installs
 Boss_RunBattleEvent = { addr = 0x800C1C44, type = "func", source = "Handles the boss battle events of boss004: g_BossBattleEventHook calls it with the event mode (0 to 6) from the battle loop and tests its u8 result." }
 Boss_ChooseBattleEnding = { addr = 0x800C1DE4, type = "func", source = "Chooses how the boss battle of boss004 ends (g_BattleChooseEndingHook). On defeat sets g_Game.battle_order to 7, sets 0x80 in g_BattleOptions, runs Battle_EndToArea, sets g_ScenarioState.step_05 to 0x32; otherwise advances g_ScenarioState.step_05, runs Battle_EndToArea." }
 Boss_EndBattle = { addr = 0x800C1E64, type = "func", source = "Ends the boss battle of boss004: the battle-end hook (g_BattleEndHook) of this set." }
-Boss_InstallBattleHooksSet2 = { addr = 0x800C1FB0, type = "func", source = "Installs the boss battle hooks of boss004 (set 2): Boss_ChooseBattleEndingSet2 into g_BattleChooseEndingHook, Boss_EndBattleSet2 into g_BattleEndHook and Boss_RunBattleEventSet2 into g_BossBattleEventHook." }
-Boss_RunBattleEventSet2 = { addr = 0x800C1FE8, type = "func", source = "Handles the boss battle events of boss004 (set 2): g_BossBattleEventHook calls it with the event mode (0 to 6) from the battle loop and tests its u8 result." }
-Boss_ChooseBattleEndingSet2 = { addr = 0x800C2188, type = "func", source = "Chooses how the boss battle of boss004 (set 2) ends (g_BattleChooseEndingHook). On defeat sets g_Game.battle_order to 8, sets 0x80 in g_BattleOptions, runs Battle_EndToArea, sets g_ScenarioState.step_05 to 0x32; otherwise advances g_ScenarioState.step_05, runs Battle_EndToArea." }
-Boss_EndBattleSet2 = { addr = 0x800C2208, type = "func", source = "Ends the boss battle of boss004 (set 2): the battle-end hook (g_BattleEndHook) of this set." }
-Boss_InstallBattleHooksSet3 = { addr = 0x800C234C, type = "func", source = "Installs the boss battle hooks of boss004 (set 3): Boss_ChooseBattleEndingSet3 into g_BattleChooseEndingHook, Boss_EndBattleSet3 into g_BattleEndHook and Boss_RunBattleEventSet3 into g_BossBattleEventHook." }
-Boss_RunBattleEventSet3 = { addr = 0x800C2384, type = "func", source = "Handles the boss battle events of boss004 (set 3): g_BossBattleEventHook calls it with the event mode (0 to 6) from the battle loop and tests its u8 result." }
-Boss_ChooseBattleEndingSet3 = { addr = 0x800C2524, type = "func", source = "Chooses how the boss battle of boss004 (set 3) ends (g_BattleChooseEndingHook). On defeat sets g_Game.battle_order to 7, sets 0x80 in g_BattleOptions, runs Battle_EndToArea, sets g_ScenarioState.step_05 to 0x32; otherwise advances g_ScenarioState.step_05, runs Battle_EndToArea." }
-Boss_EndBattleSet3 = { addr = 0x800C25A4, type = "func", source = "Ends the boss battle of boss004 (set 3): the battle-end hook (g_BattleEndHook) of this set." }
+Boss_InstallAltHooks = { addr = 0x800C1FB0, type = "func", source = "Installs the boss battle hooks of boss004 (set 2): Boss_ChooseBattleEndingSet2 into g_BattleChooseEndingHook, Boss_EndBattleSet2 into g_BattleEndHook and Boss_RunBattleEventSet2 into g_BossBattleEventHook." }
+Boss_RunAltEvent = { addr = 0x800C1FE8, type = "func", source = "Handles the boss battle events of boss004 (set 2): g_BossBattleEventHook calls it with the event mode (0 to 6) from the battle loop and tests its u8 result." }
+Boss_ChooseAltEnding = { addr = 0x800C2188, type = "func", source = "Chooses how the boss battle of boss004 (set 2) ends (g_BattleChooseEndingHook). On defeat sets g_Game.battle_order to 8, sets 0x80 in g_BattleOptions, runs Battle_EndToArea, sets g_ScenarioState.step_05 to 0x32; otherwise advances g_ScenarioState.step_05, runs Battle_EndToArea." }
+Boss_EndAltBattle = { addr = 0x800C2208, type = "func", source = "Ends the boss battle of boss004 (set 2): the battle-end hook (g_BattleEndHook) of this set." }
+Boss_InstallThirdHooks = { addr = 0x800C234C, type = "func", source = "Installs the boss battle hooks of boss004 (set 3): Boss_ChooseBattleEndingSet3 into g_BattleChooseEndingHook, Boss_EndBattleSet3 into g_BattleEndHook and Boss_RunBattleEventSet3 into g_BossBattleEventHook." }
+Boss_RunThirdEvent = { addr = 0x800C2384, type = "func", source = "Handles the boss battle events of boss004 (set 3): g_BossBattleEventHook calls it with the event mode (0 to 6) from the battle loop and tests its u8 result." }
+Boss_ChooseThirdEnding = { addr = 0x800C2524, type = "func", source = "Chooses how the boss battle of boss004 (set 3) ends (g_BattleChooseEndingHook). On defeat sets g_Game.battle_order to 7, sets 0x80 in g_BattleOptions, runs Battle_EndToArea, sets g_ScenarioState.step_05 to 0x32; otherwise advances g_ScenarioState.step_05, runs Battle_EndToArea." }
+Boss_EndThirdBattle = { addr = 0x800C25A4, type = "func", source = "Ends the boss battle of boss004 (set 3): the battle-end hook (g_BattleEndHook) of this set." }
 g_BossEnemyScript = { addr = 0x800C2720, source = "enemy script passed to Boss_StartEnemyScript" }
 g_BossEnemyActions = { addr = 0x800C2738, source = "enemy actions passed to Boss_StartEnemyScript" }
 g_BossModeHandlers = { addr = 0x800C2740, source = "table of Boss_RunMode" }

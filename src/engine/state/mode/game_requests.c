@@ -115,7 +115,7 @@ MATCH bool Game_GetInput(void) {
 }
 
 /* func_801B5AE4 */
-MATCH s8 Game_FindRockAhead(s32 route_index, s32 route_flags) {
+MATCH s8 Game_FindRockAhead(void) {
     s32 index;
     s32 route;
     s32 pos_x;

@@ -15,13 +15,15 @@ static void Boss_EndBattle(void);
 /* func_800C18A0 */
 #include "overlays/boss/shared/Boss_RunStep.inc.c"
 
-MATCH static void func_800C18E4(void) {
+/* func_800C18E4 */
+MATCH static void Boss_StartDropAttack(void) {
     SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].script_args[2];
     Battle_RequestEnemyScript(2);
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_800C1950(void) {
+/* func_800C1950 */
+MATCH void Boss_SpawnDropEffect(void) {
     u8 timer;
     u8 index;
 
@@ -45,9 +47,10 @@ MATCH static void Boss_DoNothing_800C1A08(void) {
 
 /* func_800C1A10 */
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_UpdateStep2.inc.c"
+#include "overlays/boss/shared/Boss_RunAltStep.inc.c"
 
-MATCH void func_800C1A54(void) {
+/* func_800C1A54 */
+MATCH void Boss_ApplyPartyHit(void) {
     u8* selector = (u8*)&g_Battle.target_selector;
 
     Script_Select(2);
@@ -94,22 +97,24 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 
 /* func_800C1BCC */
 MATCH static void Boss_EndBattle(void) {
-    func_800AC934(0);
+    Battle_ClearActorEntry(0);
 }
 
 /* func_800C1BEC */
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_UpdateModeEnemy2.inc.c"
+#include "overlays/boss/shared/Boss_RunPartnerMode.inc.c"
 
-MATCH static void func_800C1C30(void) {
-    D_800C21AC[SELF(Actor)->header.step]();
+/* func_800C1C30 */
+MATCH static void Boss_UpdateDropEffect(void) {
+    g_BossDropStepHandlers[SELF(Actor)->header.step]();
     if (SELF(Actor)->header.flags & 0x1) {
         Area_AddGridActor();
     }
 }
 
 /* Moves the boss028 party member beside the effect battler and starts its effect. */
-MATCH static void func_800C1C9C(void) {
+/* func_800C1C9C */
+MATCH static void Boss_InitDropEffect(void) {
     PartyMember* party;
     PartyMember* battler;
     u32          slot;
@@ -178,14 +183,16 @@ MATCH static void func_800C1F2C(void) {
     }
 }
 
-MATCH static void func_800C1FB8(void) {
-    D_800C21BC[SELF(Actor)->header.step]();
+/* func_800C1FB8 */
+MATCH static void Boss_UpdateDropShadow(void) {
+    g_BossShadowStepHandlers[SELF(Actor)->header.step]();
     if (SELF(Actor)->header.flags & 0x1) {
         Area_AddGridActor();
     }
 }
 
-MATCH static void func_800C2024(void) {
+/* func_800C2024 */
+MATCH static void Boss_InitDropShadow(void) {
     s32 y;
 
     SELF(PartyMember)->unk_24 = 0;
@@ -201,7 +208,8 @@ MATCH static void func_800C2024(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_800C20C8(void) {
+/* func_800C20C8 */
+MATCH static void Boss_LoopDropShadow(void) {
     if (!ACTOR_IN_USE(*g_BattleEffectBattler)) {
         SELF(Actor)->header.step++;
     }
@@ -214,15 +222,17 @@ MATCH static void Boss_ResetEffect(void) {
 }
 
 /* D_800C2184 */
-Callback g_BossStepHandlers[3]            = {func_800C18E4, func_800C1950, Boss_DoNothing_800C1A08};
+Callback g_BossStepHandlers[3]            = {Boss_StartDropAttack, Boss_SpawnDropEffect, Boss_DoNothing_800C1A08};
 /* D_800C2190 */
-Callback g_BossStep2Handlers[2]           = {func_800C1A54, Boss_RaiseEffectPlaying};
+Callback g_BossAltStepHandlers[2]         = {Boss_ApplyPartyHit, Boss_RaiseEffectPlaying};
 /* D_800C2198 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1B30, Boss_DoNothing_800C1B38};
 
 /* D_800C21A4 */
-Callback g_BossModeEnemy2Handlers[2] = {func_800C1C30, func_800C1FB8};
+Callback g_BossPartnerModeHandlers[2] = {Boss_UpdateDropEffect, Boss_UpdateDropShadow};
 
-Callback D_800C21AC[4] = {func_800C1C9C, func_800C1D90, func_800C1E80, func_800C1F2C};
+/* D_800C21AC */
+Callback g_BossDropStepHandlers[4] = {Boss_InitDropEffect, func_800C1D90, func_800C1E80, func_800C1F2C};
 
-Callback D_800C21BC[3] = {func_800C2024, func_800C20C8, Boss_ResetEffect};
+/* D_800C21BC */
+Callback g_BossShadowStepHandlers[3] = {Boss_InitDropShadow, Boss_LoopDropShadow, Boss_ResetEffect};

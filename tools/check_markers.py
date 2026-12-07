@@ -4,9 +4,8 @@
 The rule is in include/match/match.h: every lifted function starts its definition with one
 marker. ``MATCH`` marks a body that compiles in the default build. ``NON_MATCHING`` marks a
 draft, which must sit under ``#ifdef NON_MATCHING`` with its ``INCLUDE_ASM`` in the ``#else``.
-``HAND_ASM`` marks the C equivalent of a function the original programmer wrote in assembly. It
-sits under ``#if HAND_ASM_MODEL`` (the model builds under ``NON_MATCHING`` or ``-DHAND_ASM_MODEL=1``), is
-required for every function in ``asm/*/hand/`` and is allowed nowhere else.
+A hand-written assembly function (every function in ``asm/*/hand/`` and nowhere else) links its
+assembly under ``#if USE_ASM`` and puts its plain (unmarked) C equivalent in the ``#else`` branch.
 ``--diff REF`` runs the same whole-tree marker scan and fails a new ``#ifdef NON_MATCHING`` draft:
 every function is matched, so none may land.
 Status markers never take a ``FAKE:`` note.
@@ -31,7 +30,7 @@ from pathlib import Path
 from bof3.adapters.git import ls_files
 from check_names import added_lines
 
-MARKERS = ("MATCH", "NON_MATCHING", "HAND_ASM")
+MARKERS = ("MATCH", "NON_MATCHING")
 TOKEN = re.compile(
     r"""
       (?P<comment>/\*.*?\*/|//[^\n]*)
@@ -59,10 +58,12 @@ class Violation:
 
 
 def _switch(stack: list[tuple[str, bool]]) -> str:
-    """The open switch the next token sits in: ``draft``, ``hand`` or ``plain``."""
+    """The open switch the next token sits in: ``draft``, ``hand``, ``use_asm`` or ``plain``."""
     for guard, in_else in stack:
-        if guard and not in_else:
-            return guard
+        if guard == "draft" and not in_else:
+            return "draft"
+        if guard == "use_asm":
+            return "hand" if in_else else "use_asm"
     return "plain"
 
 
@@ -75,16 +76,25 @@ NON_MATCHING_GUARD = re.compile(r"defined\s*\(?\s*NON_MATCHING\s*\)?")
 
 def _definition_problem(head: Head, markers: Head) -> str | None:
     """Why a definition's markers are wrong, or None."""
+    guard = head[0][2] if head else "plain"
+    if guard == "hand":
+        if not markers:
+            return None
+        if len(markers) > 1:
+            return f"{len(markers)} markers; a definition in `#else` of `#if USE_ASM` takes no marker"
+        if markers[0][0] == "NON_MATCHING":
+            return "NON_MATCHING outside `#ifdef NON_MATCHING`"
+        return "MATCH inside `#if USE_ASM`"
     if len(markers) != 1:
         kind = "no marker" if not markers else f"{len(markers)} markers"
         return f"{kind}; a definition needs exactly one"
-    marker, _, guard = head[0]
+    marker, _, _ = head[0]
     if marker not in MARKERS:
         return "the marker must be the first token of the definition"
     if marker == "NON_MATCHING" and guard != "draft":
         return f"{marker} outside `#ifdef NON_MATCHING`"
-    if marker == "HAND_ASM" and guard != "hand":
-        return "HAND_ASM outside `#if HAND_ASM_MODEL`"
+    if marker == "MATCH" and guard == "use_asm":
+        return "MATCH inside `#if USE_ASM`"
     if marker == "MATCH" and guard != "plain":
         return "MATCH inside a draft switch"
     return None
@@ -119,17 +129,19 @@ def _comment_problem(comment: str, after: str) -> str | None:
 
 
 def _apply_directive(directive: str, stack: list[tuple[str, bool]]) -> None:
-    """Track the `#if` nesting and which branches are the draft switch."""
+    """Track the `#if` nesting and which branches are the draft or USE_ASM switch."""
     parsed = re.match(r"\s*#\s*(\w*)\s*(.*)", directive.replace("\\\n", " "), re.DOTALL)
     word, rest = parsed.groups() if parsed else ("", "")
     if word in ("if", "ifdef", "ifndef"):
         is_draft = (word == "ifdef" and rest.strip() == "NON_MATCHING") or (
             word == "if" and NON_MATCHING_GUARD.fullmatch(rest.strip())
         )
-        is_hand = word == "if" and rest.strip() == "HAND_ASM_MODEL"
-        stack.append(("draft" if is_draft else "hand" if is_hand else "", False))
-    elif word in ("else", "elif") and stack:
+        is_use_asm = word == "if" and rest.strip() == "USE_ASM"
+        stack.append(("draft" if is_draft else "use_asm" if is_use_asm else "", False))
+    elif word == "else" and stack:
         stack[-1] = (stack[-1][0], True)
+    elif word == "elif" and stack:
+        stack[-1] = ("", True)
     elif word == "endif" and stack:
         stack.pop()
 
@@ -140,6 +152,7 @@ class _Scanner:
     def __init__(self, path: str) -> None:
         self.path = path
         self.found: list[Violation] = []
+        self.hand_defs: list[tuple[int, str]] = []
         self.stack: list[tuple[str, bool]] = []
         self.head: Head = []
         self.depth = 0
@@ -151,6 +164,13 @@ class _Scanner:
         self.kr_params = False
 
     def judge(self, is_definition: bool, line: int) -> None:
+        if (
+            is_definition
+            and self.head
+            and self.head[0][2] == "hand"
+            and not any(t[0] == "inline" for t in self.head)
+        ):
+            self.hand_defs.append((self.head[0][1], _function_name(self.head)))
         violation = _head_violation(self.path, self.head, is_definition, line)
         if violation:
             self.found.append(violation)
@@ -186,7 +206,7 @@ class _Scanner:
             self.head.append((tok, line, draft))
 
 
-def check_text(text: str, path: str = "<text>") -> list[Violation]:
+def _scan_text(text: str, path: str = "<text>") -> _Scanner:
     scan = _Scanner(path)
     line = 1
     for m in TOKEN.finditer(text):
@@ -205,7 +225,11 @@ def check_text(text: str, path: str = "<text>") -> list[Violation]:
             scan.body_token(tok)
         else:
             scan.head_token(tok, tok_line)
-    return scan.found
+    return scan
+
+
+def check_text(text: str, path: str = "<text>") -> list[Violation]:
+    return _scan_text(text, path).found
 
 
 def _starts_kr_params(head: list[tuple[str, int, str]]) -> bool:
@@ -245,27 +269,31 @@ def hand_names(hand_file: str) -> set[str]:
 
 
 def check_hand_units(hand_files: list[str], sources: dict[str, str]) -> list[Violation]:
-    """HAND_ASM is required on every asm/*/hand/ function and allowed on no other."""
+    """Every asm/*/hand/ function needs a plain C model in `#else` of `#if USE_ASM`, and nothing else may have one."""
     names = {f: hand_names(f) for f in hand_files}
     hand = set().union(*names.values())
     marked: set[str] = set()
     found: list[Violation] = []
     for path, text in sources.items():
-        for m in re.finditer(r"^HAND_ASM\b[^;{]*?\b(\w+)\s*\(", text, re.M):
-            marked.add(m.group(1))
-            if m.group(1) not in hand:
-                line = text.count("\n", 0, m.start()) + 1
+        for line, name in _scan_text(text, path).hand_defs:
+            marked.add(name)
+            if name not in hand:
                 found.append(
                     Violation(
                         path,
                         line,
-                        m.group(1),
-                        "HAND_ASM on a function with no asm/*/hand/ file",
+                        name,
+                        "C model in `#else` of `#if USE_ASM` with no asm/*/hand/ file",
                     )
                 )
     for name in sorted(Path(f).stem for f, n in names.items() if not n & marked):
         found.append(
-            Violation("asm/hand", 1, name, "hand-written assembly without HAND_ASM")
+            Violation(
+                "asm/hand",
+                1,
+                name,
+                "hand-written assembly without `#if USE_ASM` C model",
+            )
         )
     return found
 

@@ -344,9 +344,9 @@ MATCH void Effect_PlayCueAtTick(void) {
 }
 
 MATCH void func_801F014C(void) {
-    func_800AF2B4(g_BattleEffectBattler, 0x30);
+    func_800AF2B4((BattleRange*)g_BattleEffectBattler, 0x30);
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) + 0x10;
-    if (func_800AF5FC(g_BattleEffectBattler, 0x1C000) != 0) {
+    if (Battle_IsInRangeDepth((BattleRange*)g_BattleEffectBattler, 0x1C000) != 0) {
         SELF(PartyMember)->timer = 30;
         SELF(PartyMember)->header.step += 1;
     }
@@ -369,8 +369,8 @@ MATCH void BMagic_LeechPowerOrbMerge(void) {
     PartyMember* linked;
 
     linked = SELF(PartyMember)->unk_4C;
-    func_800AF2B4(g_BattleEffectBattler, 8);
-    if (func_800AF5FC(g_BattleEffectBattler, 0x4000) != 0) {
+    func_800AF2B4((BattleRange*)g_BattleEffectBattler, 8);
+    if (Battle_IsInRangeDepth((BattleRange*)g_BattleEffectBattler, 0x4000) != 0) {
         linked->param.timer      = 2;
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;

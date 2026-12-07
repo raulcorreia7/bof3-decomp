@@ -1170,7 +1170,7 @@ MATCH static void Scene_BeginSampleFight(u8 point) {
     g_AreaScrollTargetX = LOH(g_SampleEncounters[row]) << 8;
     g_AreaScrollTargetY = LOH(g_SampleEncounters[row + 2]) << 8;
     Area_InitMapRenderer();
-    g_Game.unk_3CE[2] = 0;
+    g_Game.gather.active = 0;
     Scene_SetupParty(0);
     x = LOH(g_SampleEncounters[row + 4]) << 8;
     y = LOH(g_SampleEncounters[row + 6]) << 8;

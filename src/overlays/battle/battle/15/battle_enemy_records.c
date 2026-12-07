@@ -4,29 +4,29 @@
 /* func_8009CF80 */
 MATCH void Battle_SetEnemyResistance(u8* record, s32 index, s32 new_value) {
     switch (index & BYTE_MASK) {
-        case 0:
-            record[0xCF] = new_value;
+        case BATTLE_EVENT_ELEMENT_FIRE:
+            ((EnemyBattler*)record)->base.resistances[RES_INDEX_FIRE] = new_value;
             break;
-        case 1:
-            record[0xD0] = new_value;
+        case BATTLE_EVENT_ELEMENT_FROST:
+            ((EnemyBattler*)record)->base.resistances[RES_INDEX_FROST] = new_value;
             break;
-        case 2:
-            record[0xD1] = new_value;
+        case BATTLE_EVENT_ELEMENT_ELECTRIC:
+            ((EnemyBattler*)record)->base.resistances[RES_INDEX_ELECTRIC] = new_value;
             break;
-        case 3:
-            record[0xD2] = new_value;
+        case BATTLE_EVENT_ELEMENT_EARTH:
+            ((EnemyBattler*)record)->base.resistances[RES_INDEX_EARTH] = new_value;
             break;
-        case 4:
-            record[0xD3] = new_value;
+        case BATTLE_EVENT_ELEMENT_WIND:
+            ((EnemyBattler*)record)->base.resistances[RES_INDEX_WIND] = new_value;
             break;
-        case 5:
-            record[0xD4] = new_value;
+        case BATTLE_EVENT_ELEMENT_HOLY:
+            ((EnemyBattler*)record)->base.resistances[RES_INDEX_HOLY] = new_value;
             break;
-        case 6:
-            record[0xD5] = new_value;
+        case BATTLE_EVENT_ELEMENT_PSIONIC:
+            ((EnemyBattler*)record)->base.resistances[RES_INDEX_PSIONIC] = new_value;
             break;
-        case 7:
-            record[0xD7] = new_value;
+        case BATTLE_EVENT_ELEMENT_DEATH:
+            ((EnemyBattler*)record)->base.resistances[RES_INDEX_DEATH] = new_value;
             break;
     }
 }

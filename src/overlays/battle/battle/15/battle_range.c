@@ -46,7 +46,7 @@ MATCH u8 Battle_TryStatChange(s32 stat_index, u32 battler_index) {
 /* Tries the stat change of variant effect_mode on the target and queues a 0x48 effect for the
  * current task with that variant, or variant 8 when the change misses. */
 /* func_800AEEC8 */
-MATCH static void Battle_QueueModeEffect(s32 effect_mode, u8 target_slot) {
+MATCH void Battle_QueueModeEffect(s32 effect_mode, u8 target_slot) {
     u8 mode;
     u8 stat_index;
     u8 slot;
@@ -75,7 +75,7 @@ MATCH static void Battle_QueueModeEffect(s32 effect_mode, u8 target_slot) {
  * the compiler keeps the $a1 write. The widths are the ones this caller
  * already used: a plain word for the selector and a plain word for the
  * payload. */
-#if defined(MATCHING)
+#if TARGET_PSX
 asm(".globl Actor_SelectScript_keep_a1\n.set Actor_SelectScript_keep_a1, Script_Select\n");
 #endif
 
@@ -244,7 +244,7 @@ MATCH void Battle_StepRangeToward(VECTOR pos, s16 step) {
 }
 
 /* func_800AF4A0 */
-MATCH static s32 Battle_StepRangeTowardOffset(BattleRange* target, s32 step, s32 angle_offset) {
+MATCH s32 Battle_StepRangeTowardOffset(BattleRange* target, s32 step, s32 angle_offset) {
     BattleRange* work;
     s32          angle;
 
@@ -290,7 +290,7 @@ MATCH s32 Battle_IsInRangeDepth(BattleRange* target, u32 extent) {
 }
 
 /* func_800AF66C */
-MATCH static u32 Battle_IsInRange(BattleRange* range, u32 extent) {
+MATCH u32 Battle_IsInRange(BattleRange* range, u32 extent) {
     u32          half_value;
     BattleRange* work;
     u32          first;

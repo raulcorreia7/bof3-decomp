@@ -131,7 +131,7 @@ MATCH static void BMagic_ChlorineCloudStart(void) {
         SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed + SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed + SELF(PartyMember)->vars[1];
         SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed + D_801EF8B0[SELF(PartyMember)->param.timer].z;
-        func_800AF764();
+        Battle_ProjectRange();
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;
     }
