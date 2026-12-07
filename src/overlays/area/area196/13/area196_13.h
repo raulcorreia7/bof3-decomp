@@ -20,7 +20,6 @@ extern PartyMemberMessages g_PartyMemberMessages[2];
 
 /* The image's step passes. */
 
-void func_801F2CA4(void);
 
 void func_801F3030();
 #endif

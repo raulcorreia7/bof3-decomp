@@ -15,7 +15,7 @@ MATCH void func_801F2C48(void) {
     func_801F3850();
 }
 
-MATCH void func_801F2CA4(void) {
+MATCH static void func_801F2CA4(void) {
     if (g_AreaSceneMode == 1) {
         SELF(Actor)->header.step += 1;
     }
