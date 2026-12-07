@@ -48,12 +48,13 @@ typedef struct SaveSlotSummary {
     /* 0x10 */ u32       exp;
     /* 0x14 */ u8        event_flag;
     /* 0x15 */ u8        pad_15[3];
+    /* 0x18 */ u8        unk_18[4]; /* copied with the rest into the 0x1C-byte slot row */
 } SaveSlotSummary;
 
 ASSERT_OFFSET(SaveSlotSummary, party_order, 0x05);
 ASSERT_OFFSET(SaveSlotSummary, level, 0x08);
 ASSERT_OFFSET(SaveSlotSummary, play_clock, 0x0C);
-ASSERT_SIZE(SaveSlotSummary, 0x18);
+ASSERT_SIZE(SaveSlotSummary, 0x1C);
 
 /* The persistent game state: SYS_StartFrontend clears it, SAVE_BuildSlotImage copies it to the memory card file
  * payload (file offset 0x200, so the frame-relative offsets of menu/save.h are these plus 0x200) and
@@ -110,7 +111,7 @@ typedef struct SaveData {
     /* 0xC80 */ GameClock        bonebreak_timer;
     /* 0xC84 */ u8               unk_C84[0x1C];
     /* 0xCA0 */ SaveSlotSummary  summary;
-    /* 0xCB8 */ u8               unk_CB8[0x32];
+    /* 0xCBC */ u8               unk_CBC[0x2E];
     /* 0xCEA */ s8               fairy_count;        /* fairies living in the village */
     /* 0xCEB */ u8               fairy_job_progress; /* the village job step; the copy shop opens at 0xA */
     /* 0xCEC */ u8               fairy_culture;      /* the village culture level; the fairy code tests it against 7 */

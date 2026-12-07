@@ -259,13 +259,22 @@ def test_a_removed_fact_define_must_name_where_the_fact_lives(tmp_path: Path) ->
         {"a.h": {"SaveData", "summary"}},
         names={"g_PartyStandby": {("emi/etc/shop/00", 0x801E6244)}},
     )
-    before = {"SAVE_NAME": "3744", "PARTY_STANDBY": str(0x801E6244), "WINDOW_ALL": "240"}
+    before = {
+        "SAVE_NAME": "3744",
+        "PARTY_STANDBY": str(0x801E6244),
+        "WINDOW_ALL": "240",
+    }
 
     def problems(removed: dict[str, str]) -> list[str]:
         return fact_problems(removed, before, after, tmp_path)
 
     assert problems({"WINDOW_ALL": "no reader"}) == []
-    assert problems({"SAVE_NAME": "-> SaveData.summary", "PARTY_STANDBY": "-> g_PartyStandby"}) == []
+    assert (
+        problems(
+            {"SAVE_NAME": "-> SaveData.summary", "PARTY_STANDBY": "-> g_PartyStandby"}
+        )
+        == []
+    )
     assert problems({"SAVE_NAME": "-> docs/save.md#layout"}) == []
     assert problems({"SAVE_NAME": "-> wiki:data/records"}) == []
     assert problems({"SAVE_NAME": "no reader"}) == [

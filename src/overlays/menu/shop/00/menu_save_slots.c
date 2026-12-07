@@ -49,7 +49,7 @@ typedef struct SaveInputMasks {
     u16 mask[9];
 } SaveInputMasks;
 
-#define SAVE_INPUT_MASKS (*(SaveInputMasks*)&g_SaveData.unk_CB8[4])
+#define SAVE_INPUT_MASKS (*(SaveInputMasks*)&g_SaveData.unk_CBC[0])
 
 /* The resident save image: the bytes that end where the battle-magic script table starts. */
 #define SAVE_IMAGE_SIZE  0x1E00

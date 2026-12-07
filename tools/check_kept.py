@@ -98,7 +98,9 @@ WEAK_WORDS = frozenset(
 )
 KEPT_REMOVED = re.compile(r"^Kept-Removed:\s*(\S+)", re.M)
 REASONED = re.compile(r"^(?:Kept-Removed|Removed):\s*(\S+)[ \t]*(.*)$", re.M)
-FACT_NAME = re.compile(r"(?:_OFFSET|_COUNT|_STRIDE|_SIZE|_MAX|_ROWS|_BASE|_TABLE|_ADDR)$|^SAVE_")
+FACT_NAME = re.compile(
+    r"(?:_OFFSET|_COUNT|_STRIDE|_SIZE|_MAX|_ROWS|_BASE|_TABLE|_ADDR)$|^SAVE_"
+)
 WHERE = re.compile(r"->\s*(\S+)")
 RETAIL_RAM = range(0x1F800000, 0x80200000)
 FOLDED = re.compile(r"^Folded:\s*(\S+)\s*->\s*(\S+)", re.M)
