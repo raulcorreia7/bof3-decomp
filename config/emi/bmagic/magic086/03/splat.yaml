@@ -15,5 +15,6 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x1C, c, barrier]
+      - [0x1754, .data, barrier]
       - [0x1760, .data, barrier]
   - [0x1790]

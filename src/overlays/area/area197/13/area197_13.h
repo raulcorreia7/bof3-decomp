@@ -51,8 +51,6 @@ ASSERT_OFFSET(AreaDropParticle, velocity, 0x04);
 ASSERT_OFFSET(AreaDropParticle, pos, 0x14);
 ASSERT_SIZE(AreaDropParticle, 0x24);
 
-void Area_ChimeraShardsFall(void);
 void Area_ClearActor(void);
-void func_801F3FC0(void);
 
 #endif

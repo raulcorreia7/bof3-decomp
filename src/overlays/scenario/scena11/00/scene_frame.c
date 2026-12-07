@@ -40,7 +40,7 @@ MATCH static void func_801F7178(void) {
     }
 }
 
-MATCH void func_801F7200(void) {
+MATCH static void func_801F7200(void) {
     u16 angle;
     s16 scroll;
 

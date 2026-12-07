@@ -17,7 +17,7 @@ MATCH static void Area_ZombieDragonShardsUpdate(void) {
 }
 
 /* func_801F2C88 */
-MATCH void Area_ZombieDragonShardsStart(void) {
+MATCH static void Area_ZombieDragonShardsStart(void) {
     Actor* work;
 
     Area_ZombieDragonInitShards();
@@ -27,7 +27,7 @@ MATCH void Area_ZombieDragonShardsStart(void) {
 }
 
 /* func_801F2CC8 */
-MATCH void Area_ZombieDragonShardsBurst(void) {
+MATCH static void Area_ZombieDragonShardsBurst(void) {
     /* FAKE: unused frame, 16 bytes; pure C compiles a 24-byte frame. */
     FAKE_STACK_PADS(u8, 16);
 
@@ -38,7 +38,7 @@ MATCH void Area_ZombieDragonShardsBurst(void) {
 }
 
 /* func_801F2D18 */
-MATCH void Area_ClearFollowerAndSelf(void) {
+MATCH static void Area_ClearFollowerAndSelf(void) {
     g_PartyActors[1].header.flags = 0;
     Actor_Clear();
 }
@@ -135,7 +135,7 @@ MATCH static s32 Area_ZombieDragonDrawShards(void) {
 #include "overlays/area/shared/Area_SpriteExpandStep.inc.c"
 
 /* func_801F30FC */
-MATCH void Area_ZombieDragonShardFly(void) {
+MATCH static void Area_ZombieDragonShardFly(void) {
     AREA_SPRITE_EXPAND_STEP(D_801F63EC);
 }
 
@@ -143,7 +143,7 @@ MATCH void Area_ZombieDragonShardFly(void) {
 #include "overlays/area/shared/Area_SpriteDriftStep.inc.c"
 
 /* func_801F3198 */
-MATCH void Area_ZombieDragonShardDrift(void) {
+MATCH static void Area_ZombieDragonShardDrift(void) {
     AREA_SPRITE_DRIFT_STEP(D_801F63EC);
 }
 
@@ -293,7 +293,7 @@ MATCH void func_801F36E8(void) {
 }
 
 /* func_801F376C */
-MATCH void Area_ZombieDragonDiscGrow(void) {
+MATCH static void Area_ZombieDragonDiscGrow(void) {
     Actor* task;
     u16*   screen;
     u16    screen_y;
@@ -314,7 +314,7 @@ MATCH void Area_ZombieDragonDiscGrow(void) {
 }
 
 /* func_801F384C */
-MATCH void Area_ZombieDragonDiscHold(void) {
+MATCH static void Area_ZombieDragonDiscHold(void) {
     u16 y;
     u8  timer;
 
@@ -336,7 +336,7 @@ MATCH void Area_ZombieDragonDiscHold(void) {
 }
 
 /* func_801F3920 */
-MATCH void Area_ZombieDragonDiscShrink(void) {
+MATCH static void Area_ZombieDragonDiscShrink(void) {
     Actor* task;
     u16    y;
 
@@ -357,7 +357,7 @@ MATCH void Area_ZombieDragonDiscShrink(void) {
 }
 
 /* func_801F3A14 */
-MATCH void Area_ZombieDragonDiscWaitCue(void) {
+MATCH static void Area_ZombieDragonDiscWaitCue(void) {
     if (g_ScriptVars[0] == 0x2B) {
         SELF(Actor)->timer       = 16;
         SELF(Actor)->header.mode = 5;
@@ -367,7 +367,7 @@ MATCH void Area_ZombieDragonDiscWaitCue(void) {
 }
 
 /* func_801F3A6C */
-MATCH s32 Area_ZombieDragonDiscFade(void) {
+MATCH static s32 Area_ZombieDragonDiscFade(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
         SELF(Actor)->tint.bytes.rgb.r -= 6;
@@ -381,7 +381,7 @@ MATCH s32 Area_ZombieDragonDiscFade(void) {
 }
 
 /* func_801F3B18 */
-MATCH void Area_ZombieDragonDiscEnd(void) {
+MATCH static void Area_ZombieDragonDiscEnd(void) {
     Actor* saved = SELF(Actor);
     u8     i;
 

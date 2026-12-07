@@ -79,7 +79,7 @@ MATCH static void BMagic_RestLighten(void) {
     }
 }
 
-MATCH void Effect_PlayOnce_801EF344(void) {
+MATCH static void Effect_PlayOnce_801EF344(void) {
     BATTLE_PLAY_ONCE();
 }
 

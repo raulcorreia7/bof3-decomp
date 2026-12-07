@@ -28,14 +28,7 @@ extern PartyMember D_801EB860;
 void func_800C18FC(s32 mode);
 
 void Boss_DoNothing(void);
-void func_800C1934(void);
 void func_800C1A04(void);
-void Boss_DoNothing_800C1CBC(void);
-void func_800C1B4C(void);
-void func_800C1C4C(void);
-void Boss_DoNothing_800C2004(void);
-void func_800C1E90(void);
-void func_800C1F24(void);
 
 void Battle_EnemyEndEscape(void);
 

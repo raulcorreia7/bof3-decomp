@@ -34,12 +34,12 @@ MATCH static void Area_BlackShipPulseUpdate(void) {
 }
 
 /* func_801F2F30 */
-MATCH void Area_BlackShipPulseStart(void) {
+MATCH static void Area_BlackShipPulseStart(void) {
     AREA_RESET_TASK_TO_MODE1();
 }
 
 /* func_801F2F6C */
-MATCH void Area_BlackShipPulseStep(void) {
+MATCH static void Area_BlackShipPulseStep(void) {
     Area_DrawFadeQuad();
 }
 
@@ -49,12 +49,12 @@ MATCH static void Area_BlackShipPulseReleaseUpdate(void) {
 }
 
 /* func_801F310C */
-MATCH void Area_BlackShipPulseReleaseStart(void) {
+MATCH static void Area_BlackShipPulseReleaseStart(void) {
     AREA_RESET_TASK_TO_MODE1();
 }
 
 /* func_801F3148 */
-MATCH void Area_BlackShipPulseReleaseStep(void) {
+MATCH static void Area_BlackShipPulseReleaseStep(void) {
     Area_DrawFadeQuad();
     if (g_ScriptVars[0] == 4) {
         Actor_Clear();

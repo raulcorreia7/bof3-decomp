@@ -15,6 +15,7 @@ static void BMagic_KaiserBreathDrawBeam(void);
 static void Effect_SetActorMatrix_801F0D44(void);
 static void BMagic_KaiserBreathProjectParticle(void);
 static void BMagic_KaiserBreathDrawGlow(void);
+static void BMagic_KaiserBreathFreeParticle(void);
 
 /* func_801EEC24 */
 MATCH static void BMagic_KaiserBreathUpdate(void) {

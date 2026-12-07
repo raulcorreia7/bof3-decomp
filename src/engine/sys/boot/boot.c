@@ -1,6 +1,10 @@
 /* The boot: the main loop, the hardware and display init, the threads and the exception screen. */
 #include "engine/slus/slus.h"
 
+static void SYS_UpdateKeyState(void);
+
+static void SYS_ThreadRun(void);
+
 static void SYS_ThreadStopAll(void);
 
 static void SYS_ThreadInit(void);
@@ -178,7 +182,7 @@ MATCH static void SYS_StartLogo(void) {
 }
 
 /* Publishes the PadRead(0) result into the two pad state records, keeping the previous value and the newly pressed bits. */
-MATCH void SYS_UpdateKeyState(void) {
+MATCH static void SYS_UpdateKeyState(void) {
     /* FAKE: pins three live values to the retail v0/v1/a1 homes. */
     FAKE_REG(u32, pad, "v0");
     FAKE_REG(u32, high, "v1");
@@ -217,7 +221,7 @@ MATCH static void SYS_PrepareFrame(void) {
     ordering        = g_GfxOTHeads;
     buffer_index    = g_GfxBufferIndex;
     packet          = (u8*)g_GfxLayerLinks;
-    g_GfxPrimCursor = (u8*)(0x80020000u + ((buffer_index * 9) << 12));
+    g_GfxPrimCursor = MEM_PTR(u8, 0x80020000u + ((buffer_index * 9) << 12));
     /* The paired no-op increments keep the counter live across the store; a plain while strength-reduces to a countdown and loses the retail shape. */
     while (index < 8) {
         index++;
@@ -236,7 +240,7 @@ MATCH static void SYS_PrepareFrame(void) {
         index++;
     } while (index < 56);
 
-    g_SysSectorBuffer = (void*)AREA_WORK;
+    g_SysSectorBuffer = MEM_PTR(void, AREA_WORK);
     g_GfxUploadCursor = AREA_CODE_BASE;
 }
 
@@ -406,7 +410,7 @@ MATCH static void SYS_ThreadInit(void) {
 }
 
 /* Initializes the current thread to the thread table, then walks all four threads once. */
-MATCH void SYS_ThreadRun(void) {
+MATCH static void SYS_ThreadRun(void) {
     g_SysCurrentThread = g_SysThreads;
     {
         int idle_state = SYS_THREAD_IDLE;

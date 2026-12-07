@@ -8,7 +8,7 @@ static u8  Area_TestCellCodeAheadSingle(u8 wanted_code);
 
 /* func_801B3C3C */
 /* Returns the encounter zone entry of the current area that contains the cell. */
-MATCH u8* Area_EncounterFindZone(s32 bounds_x, s32 bounds_y) {
+MATCH static u8* Area_EncounterFindZone(s32 bounds_x, s32 bounds_y) {
     s32 x;
     s32 y;
     u8* entry;

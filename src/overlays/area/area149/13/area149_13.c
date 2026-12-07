@@ -76,7 +76,7 @@ static void Area_LiftDustSpawn(s8 span);
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
-MATCH void func_801F2F40(void) {
+MATCH static void func_801F2F40(void) {
     if (g_AreaCameraOffsetZ < 0x880) {
         g_PartyActors[0].unk_78 = 1;
         g_ScriptVars[0]         = 10;
@@ -87,7 +87,7 @@ MATCH void func_801F2F40(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F2FC4(void) {
+MATCH static void func_801F2FC4(void) {
     if (g_AreaCameraOffsetZ < 0x680) {
         *g_ScriptVars = 0xF;
         SND_SEPlay(0U);
@@ -100,7 +100,7 @@ MATCH void func_801F2FC4(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F3068(void) {
+MATCH static void func_801F3068(void) {
     if (g_AreaCameraOffsetZ == 0) {
         *g_ScriptVars = 0x14;
         SND_SEPlay(1);
@@ -113,7 +113,7 @@ MATCH void func_801F3068(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F3108(void) {
+MATCH static void func_801F3108(void) {
     Area_LiftDustSpawn(-1);
     g_ScriptState->cursor = (g_ScriptState->cursor - 2);
 }

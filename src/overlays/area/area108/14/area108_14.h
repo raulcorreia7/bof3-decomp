@@ -131,17 +131,6 @@ ASSERT_SIZE(Area108Trigger, 0x04);
 
 extern Area108Trigger D_801F63CC[];
 
-void Area_ClearFollowerAndSelf(void);
-void Area_ZombieDragonDiscEnd(void);
-s32  Area_ZombieDragonDiscFade(void);
-void Area_ZombieDragonDiscGrow(void);
-void Area_ZombieDragonDiscHold(void);
-void Area_ZombieDragonDiscShrink(void);
-void Area_ZombieDragonDiscWaitCue(void);
-void Area_ZombieDragonShardDrift(void);
-void Area_ZombieDragonShardFly(void);
-void Area_ZombieDragonShardsBurst(void);
-void Area_ZombieDragonShardsStart(void);
 void func_801F36E8(void);
 void Area_FadeActorInit(void);
 s32  func_801F4C28(void);

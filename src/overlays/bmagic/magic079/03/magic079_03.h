@@ -8,6 +8,5 @@
 /* The ring radius of each timer cell, read by the effect's step branches. */
 
 void Effect_CountUpAndStep(void);
-void Effect_CountUpAndStep_801EFF08(void);
 
 #endif

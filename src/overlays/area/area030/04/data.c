@@ -38,7 +38,7 @@ ASSERT_SIZE(FishingLureLabel, 0x8);
 struct FishingCueColors {
     u8 unk_00[2];  /* D_801E1F14 */
     u8 unk_02[10]; /* D_801E1F16 */
-} __attribute__((packed));
+} PACKED;
 
 struct FishingStepRows {
     u8       unk_00[1];    /* D_801E1FE8 */
@@ -47,18 +47,18 @@ struct FishingStepRows {
     u8       unk_08[1];    /* D_801E2008 */
     u8       unk_09[1];    /* D_801E2009 */
     u8       unk_0A[10];   /* D_801E200A */
-} __attribute__((packed));
+} PACKED;
 
 struct FishingBannerRows {
     s8 unk_00[1];  /* D_801E2024 */
     u8 unk_01[1];  /* D_801E2025 */
     s8 unk_02[34]; /* D_801E2026 */
-} __attribute__((packed));
+} PACKED;
 
 struct FishingMenuLabels {
     u8 unk_00[5]; /* D_801E21D4 */
     u8 unk_05[7]; /* D_801E21D9 */
-} __attribute__((packed));
+} PACKED;
 
 /* The script and swim state of each swim heading. */
 struct FishingPanelRows {

@@ -21,9 +21,7 @@ extern u8  g_BossEnemyScript[];
 
 void Boss_DoNothing(void);
 void Boss_DoNothing_800C18FC(void);
-void Boss_DoNothing_800C1904(void);
 void Boss_DoNothing_800C19EC(void);
 void Boss_DoNothing_800C1A04(void);
-void func_800C19F4(void);
 
 #endif

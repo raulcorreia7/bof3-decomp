@@ -28,7 +28,5 @@ void func_801A4BC0(s32 arg0, s32 arg1, s32 arg2);
 void Area_SetActorMode(ScriptState* cursor_state, s32 mode_byte, s32 value_18, s32 value_1C, s32 extra_value);
 
 void Area_ClearActor(void);
-void Area_RingGrowRun(void);
-void Area_RingGrowStart(void);
 
 #endif
