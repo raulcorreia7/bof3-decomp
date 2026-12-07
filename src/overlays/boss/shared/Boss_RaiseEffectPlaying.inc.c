@@ -6,6 +6,6 @@ MATCH static void Boss_RaiseEffectPlaying(void) {
     if (func_801E30F8() != 0) {
         BATTLE_RAISE_STATE(BATTLE_STATE_EFFECT_PLAYING);
         Battle_TriggerCritical();
-        func_801E567C();
+        Battle_ResetEnemyTurn();
     }
 }

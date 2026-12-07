@@ -199,7 +199,7 @@ extern const u8 D_80181B34[20][3];
  * fetch one slot: DMACallback 0x04, InterruptCallback 0x08, ResetCallback
  * 0x0C, StopCallback 0x10 (`lw v0, 0x10(v0); jalr v0`,
  * exe/slus_004_22@0x801749E8) and VSyncCallback 0x14, called with (4,
- * callback). Slots stay offset-named.
+ * callback); see IntrDispatch in sys/intr.h.
  *
  * _spu_RXX and D_80183AC4 point at SPU registers 0x1F801C00 and
  * 0x1F801014 (u16 array read at exe/slus_004_22@0x801690F8, u32

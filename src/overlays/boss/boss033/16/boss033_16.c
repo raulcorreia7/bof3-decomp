@@ -70,7 +70,7 @@ MATCH static void func_800C1AF8(void) {
     if ((SELF(Actor)->header.flags & ACTOR_FLAG_HIDDEN) == 0) {
         BATTLE_RAISE_STATE(BATTLE_STATE_EFFECT_PLAYING);
         Battle_TriggerCritical();
-        func_801E567C();
+        Battle_ResetEnemyTurn();
     }
 }
 
@@ -144,7 +144,7 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 /* func_800C1DB0 */
 MATCH static void Boss_ChooseBattleEnding(void) {
     if (FIELD(u32, &g_Battle.outcome.result, 0x0) & 0x6) {
-        func_800AC934(0U);
+        Battle_ClearActorEntry(0U);
         g_ScenarioState.sub_step = 8;
         g_AreaScrollTargetX      = g_Game.members[0].pos.x.fixed;
         g_AreaScrollTargetY      = g_Game.members[0].pos.y.fixed;
@@ -240,15 +240,15 @@ MATCH static void func_800C20CC(void) {
     }
     type = (u8*)&g_Battle.target_selector;
     if (*type < 3) {
-        func_800AF2B4(&g_Game.members[*type], 0x50);
-        if (func_800AF5FC(&g_Game.members[*type], 0x10000) != 0) {
+        func_800AF2B4((BattleRange*)&g_Game.members[*type], 0x50);
+        if (Battle_IsInRangeDepth((BattleRange*)&g_Game.members[*type], 0x10000) != 0) {
             Script_Select(5);
             Battle_MarkDamaged(*type);
             SELF(PartyMember)->header.step++;
         }
     } else {
-        func_800AF2B4(&g_BattleEnemies[*type * BATTLE_ENEMY_STRIDE], 0x50);
-        if (func_800AF5FC(&g_BattleEnemies[*type * BATTLE_ENEMY_STRIDE], 0x10000) != 0) {
+        func_800AF2B4((BattleRange*)&g_BattleEnemies[*type * BATTLE_ENEMY_STRIDE], 0x50);
+        if (Battle_IsInRangeDepth((BattleRange*)&g_BattleEnemies[*type * BATTLE_ENEMY_STRIDE], 0x10000) != 0) {
             Script_Select(5);
             Battle_MarkDamaged(*type);
             SELF(PartyMember)->header.step++;

@@ -676,8 +676,6 @@ void               Battle_DrawFadeTile(s16 x, s16 y, u8 size_index);
 void               Battle_DrawFrameBevel(s16 x, s16 y, s32 bevel_index, s32 shade);
 void               Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 shade);
 void               func_801EA59C(u8* counter, s16* budget_max, void* unused_a, void* unused_b, s16* share, u8* budget, s16* step, u8* clear_flag);
-/* func_801D9DBC */
-void               Battle_DrawTile(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans);
 /* func_801D9E9C */
 void               Battle_DrawGaugeBar(s32 x, s32 y, s32 width, s32 cap_width, u8 variant);
 /* func_801DA078 */

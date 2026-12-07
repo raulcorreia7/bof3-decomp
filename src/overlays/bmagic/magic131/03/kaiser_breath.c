@@ -400,7 +400,7 @@ MATCH static void BMagic_KaiserBreathDragonBreathe(void) {
         return;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
-    func_800A9610(g_Battle.target_selector, 16);
+    Battle_ApplyDamageFlags(g_Battle.target_selector, 16);
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
     battler                            = g_BattleEffectBattler;
     g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_RINGS;
