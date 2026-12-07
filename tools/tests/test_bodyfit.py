@@ -133,7 +133,8 @@ def test_a_comment_of_a_removed_statement_moves_to_the_next_survivor() -> None:
 def test_a_rewrite_that_keeps_every_goto_does_not_read_better() -> None:
     _, body, _ = parse(SKIP)
     assert not bf.reads_better("goto_skip", body, body)
-    assert bf.reads_better("reg_plain", body, body)
+    assert bf.reads_better("cast_drop", body, body)
+    assert not bf.reads_better("reg_plain", body, body)
 
 
 def test_a_dead_temporary_before_a_return_collapses() -> None:
@@ -172,3 +173,29 @@ def test_the_compiler_log_is_kept_and_a_new_warning_rejects_the_candidate(
     assert meas.run("src/a.c", "F", None, "x")[0] == "WARN"
     meas.base_warn["src/a.c"] = True
     assert meas.run("src/a.c", "F", None, "x")[0] == "MATCH"
+
+
+HELPERS = """\
+MATCH s32 Pinned(s32 a) {
+    FAKE_REG(s32, x, "s0");
+    s32 y;
+
+    x = a + 1;
+    y = x * 2;
+    FAKE_BARRIER();
+    return y;
+}"""
+
+
+def test_every_helper_is_dropped_together_then_forms_stand_in() -> None:
+    cands, cur = first("helper_combo", HELPERS)
+    sites = [s for s, _ in cands]
+    assert sites[0] == "none plain"
+    assert "none register" in sites
+    assert "swap decls 0" in sites
+    assert any(s.startswith("type x") for s in sites)
+    plain = bf.render_function(*cands[0][1])
+    assert "FAKE_" not in plain
+    assert "s32 x;" in plain
+    assert bf.nhelpers(cur[1]) == 2
+    assert all(bf.nhelpers(t[1]) < 2 for _, t in cands)
