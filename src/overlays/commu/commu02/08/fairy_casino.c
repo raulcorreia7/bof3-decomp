@@ -991,7 +991,7 @@ MATCH static void FairyCasino_NumbersScoreGuess(void) {
         index  = ((s8)g_Commu02Selection * 3 + g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
         record = Item_GetRecord(D_801DAD00[0][index + 1], D_801DAD00[0][index]);
         for (i = 0; i < 12; i++) {
-            g_TextVariables[0][0x20 + i] = record[i];
+            g_TextVariables[1][i] = record[i];
         }
         g_TextVariables[1][12] = 0;
         UI_MessageStartArea(MSG_AREA175_NUMBERS_WON_PRIZE);
