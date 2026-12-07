@@ -110,14 +110,22 @@ def make(texts: dict[str, str], row: dict[str, str]) -> dict[str, str] | None:
 
 
 def named_elsewhere(
-    row: dict[str, str], words: dict[str, set[str]], toml: dict[str, str]
+    row: dict[str, str],
+    words: dict[str, set[str]],
+    toml: dict[str, str],
+    defines: dict[str, set[str]] | None = None,
+    closure: set[str] = frozenset(),
 ) -> str | None:
-    """Return a file that names the function besides its own file and prototype headers."""
+    """Return a file that uses the function besides its own file and prototype headers.
+
+    A comment, a file of the unit's own closure and a file that defines a function of that name
+    in another image are not uses."""
     name = row["function"]
     own = {row["file"], *(h for h in row["prototype_location"].split(",") if h != "-")}
     for other, found in words.items():
-        if other not in own and name in found:
-            return other
+        if other not in own and other not in closure and name in found:
+            if name not in (defines or {}).get(other, ()):
+                return other
     own_toml = row["image"].replace("/", "+") + ".toml"
     for fname, text in toml.items():
         if fname != own_toml and re.search(r"\b" + re.escape(name) + r"\b", text):
@@ -144,7 +152,14 @@ class Run:
         self.orig = {
             str(p.relative_to(root)): p.read_text(errors="replace") for p in paths
         }
-        self.words = {f: set(IDENT.findall(t)) for f, t in self.orig.items()}
+        self.words = {
+            f: set(IDENT.findall(re.sub(r"/\*.*?\*/|//[^\n]*", "", t, flags=re.S)))
+            for f, t in self.orig.items()
+        }
+        self.defines = {
+            f: set(re.findall(r"^(?:MATCH |HAND_ASM |NON_MATCHING )?(?:static )?[A-Za-z_][\w \*]*?\b(\w+)\s*\([^;]*$", t, flags=re.M))
+            for f, t in self.orig.items()
+        }
         self.toml = {
             p.name: p.read_text() for p in (root / "config/symbols").glob("*.toml")
         }
@@ -267,7 +282,7 @@ def main() -> int:
             "image": r["image"],
             "row": r,
         }
-        why = named_elsewhere(r, run.words, run.toml)
+        why = named_elsewhere(r, run.words, run.toml, run.defines, run.closure(r["file"]))
         if why:
             t["status"] = f"kept: named in {why}"
             log.append(t)
