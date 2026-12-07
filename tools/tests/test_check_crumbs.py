@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from check_crumbs import fix, inventory, judge, kept_rows, top_statements
+from check_crumbs import fix, inventory, judge, top_statements
 
 ROWS = {
     "emi/x/one/00": {
@@ -129,16 +129,16 @@ def test_top_statements_read_bodies_and_initialisers() -> None:
     ]
 
 
-def test_the_exception_list_only_shrinks() -> None:
-    files = {"src/one.c": "MATCH void Run(void) {\n}\n"}
-    items, _ = inventory(files, ROWS, UNITS)
-    key = ("Run", "src/one.c")
-    assert judge(items, {}, {}) != []
-    assert judge(items, {key: "why"}, {key: "why"}) == []
-    assert any("only shrinks" in p for p in judge(items, {key: "why"}, {}))
-    assert any("delete it" in p for p in judge([], {key: "why"}, {key: "why"}))
-    assert any("no reason" in p for p in judge(items, {key: ""}, {key: ""}))
-
-
-def test_kept_rows_skip_comments() -> None:
-    assert kept_rows("# header\nRun\tsrc/one.c\twhy\n") == {("Run", "src/one.c"): "why"}
+def test_judge_rejects_missing_and_stale_breadcrumbs() -> None:
+    for text in (
+        "MATCH void Run(void) {\n}\n",
+        "/* func_80100004 */\nMATCH void Run(void) {\n}\n",
+    ):
+        items, _ = inventory({"src/one.c": text}, ROWS, UNITS)
+        assert len(judge(items)) == 1
+    ok_items, _ = inventory(
+        {"src/one.c": "/* func_80100000 */\nMATCH void Run(void) {\n}\n"},
+        ROWS,
+        UNITS,
+    )
+    assert judge(ok_items) == []

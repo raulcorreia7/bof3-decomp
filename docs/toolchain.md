@@ -153,7 +153,6 @@ Meson reads the build graph when it configures. Run `meson setup --reconfigure b
 you add:
 
 - a header (`check-headers` says so);
-- a `NON_MATCHING` marker (`report` says so);
 - an `asm/<target>/hand/<unit>.s` file (`check` and `check-<image>` say so).
 
 Until Meson is configured again, a new `hand/` file does not enter the build graph and no error appears.
@@ -350,8 +349,7 @@ verdict.
 
 The published match count is the functions whose compiled bytes equal retail's. `report` fails and lists the units where the number of `MATCH` markers differs from the functions scored 100%; the split assembly bounds a function, so a symbol inside a function's last bytes needs `alias = true` and a `size` on the function's row.
 
-A source holding a `NON_MATCHING` draft is compared from its draft object, compiled with
-`-DNON_MATCHING`, so the report carries the draft's fuzzy percent. The smallest open game unit of
+The smallest open game unit of
 every image, ordered by code bytes:
 
 ```sh
