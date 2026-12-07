@@ -16,7 +16,6 @@ MATCH void Area_DrawObjectSprite(void) {
     u8          height;
     s16         x;
     s16         y;
-    s32         page;
     s32         tpage;
     s32         tint;
     u16         clut;
@@ -128,20 +127,20 @@ MATCH void Area_DrawObjectSprite(void) {
                 prim->y0 = y;
                 prim->y2 = height + y;
             }
-            prim->y1    = prim->y0;
-            prim->y3    = prim->y2;
-            prim->v0    = SELF(Actor)->sheet_row + cell->v;
-            prim->v2    = prim->v0 + height - clip_y;
-            prim->v1    = prim->v0;
-            prim->v3    = prim->v2;
-            tint        = SELF(Actor)->tint.bytes.rgb.r - 0x80;
-            prim->r0    = tint;
-            tint        = SELF(Actor)->tint.bytes.rgb.g - 0x80;
-            prim->g0    = tint;
-            tint        = SELF(Actor)->tint.bytes.rgb.b - 0x80;
-            prim->b0    = tint;
-            /* The page is assigned inside the macro: retail computes it once in each branch. */
-            tpage       = getTPage(SELF(Actor)->palette_8bit ? 1 : 0, SELF(Actor)->tint.bytes.flags, (page % 16) << 6, ((page = SELF(Actor)->sheet_page + page_offset) / 16) << 8);
+            prim->y1 = prim->y0;
+            prim->y3 = prim->y2;
+            prim->v0 = SELF(Actor)->sheet_row + cell->v;
+            prim->v2 = prim->v0 + height - clip_y;
+            prim->v1 = prim->v0;
+            prim->v3 = prim->v2;
+            tint     = SELF(Actor)->tint.bytes.rgb.r - 0x80;
+            prim->r0 = tint;
+            tint     = SELF(Actor)->tint.bytes.rgb.g - 0x80;
+            prim->g0 = tint;
+            tint     = SELF(Actor)->tint.bytes.rgb.b - 0x80;
+            prim->b0 = tint;
+            tpage =
+                getTPage(SELF(Actor)->palette_8bit ? 1 : 0, SELF(Actor)->tint.bytes.flags, ((SELF(Actor)->sheet_page + page_offset) % 16) << 6, ((SELF(Actor)->sheet_page + page_offset) / 16) << 8);
             prim->tpage = tpage;
             prim->clut  = clut;
             SetSemiTrans(prim, (SELF(Actor)->header.flags & ACTOR_FLAG_SEMI_TRANSPARENT) != 0);

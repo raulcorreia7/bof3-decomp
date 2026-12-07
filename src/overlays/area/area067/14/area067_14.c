@@ -320,10 +320,10 @@ MATCH static void Area_DropDraw(s16* row) {
 
 /* func_801F39AC */
 MATCH static void Area_ClearEffectRows(void) {
-    s32   index;
-    void* cell;
+    s32 index;
+    u8* cell;
 
-    cell  = (void*)AREA_WORK;
+    cell  = (u8*)AREA_WORK;
     index = 0;
     do {
         FIELD(s16, cell, 0xCu) = 0;

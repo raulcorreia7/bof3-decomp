@@ -71,7 +71,7 @@ MATCH s32 Area_SignOfDelta(s32 delta) {
     s32 v1;
 
     v0 = delta;
-    v1 = v0 << 0x10;
+    v1 = (s32)((u32)v0 << 0x10);
     if (v1 > 0) {
         return 1;
     }

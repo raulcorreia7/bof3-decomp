@@ -6,7 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 #include "slus/exports.h"
 #include "slus/functions.h"
-#include "slus/part.h"
+#include "area/part.h"
 
 /* D_1F800034 read unsigned: the screen x and y RotTransPers writes. */
 extern u16 D_1F800034_U16[2];

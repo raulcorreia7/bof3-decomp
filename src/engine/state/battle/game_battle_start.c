@@ -166,6 +166,12 @@ MATCH bool Game_BattleWalkMembersIn(void) {
                         break;
                     }
                 }
+#ifdef AVOID_UB
+                /* Retail assumes the character id is present in g_PartyBattleOrder; clamp the fallback index. */
+                if (order >= PARTY_SLOT_COUNT) {
+                    order = 0;
+                }
+#endif
                 g_Game.current->status.field.flags.unsigned_value &= 0xFE;
                 SELF(Actor)->draw_layer       = g_AreaDrawMode;
                 SELF(Actor)->pos.x            = g_AreaEncounterPlacement.party[order].x;
