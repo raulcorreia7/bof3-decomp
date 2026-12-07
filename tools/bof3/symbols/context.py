@@ -5,15 +5,30 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from bof3.adapters.git import git
 from bof3.core.paths import ROOT
 from bof3.errors import SymbolError
 from bof3.resolve.ids import source_folder
 
-if TYPE_CHECKING:
-    from bof3.symbols.probe import Layout
+
+@dataclass(frozen=True)
+class Member:
+    """One member of a record, at its absolute offset from the record start."""
+
+    offset: int
+    path: str
+    ctype: str
+    size: int
+
+
+@dataclass(frozen=True)
+class Layout:
+    """A C type's size and members; ``record`` is false for a scalar or pointer."""
+
+    size: int
+    members: tuple[Member, ...]
+    record: bool
 
 
 @dataclass

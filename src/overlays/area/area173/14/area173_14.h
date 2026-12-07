@@ -43,7 +43,7 @@ ASSERT_OFFSET(AreaPart, cell, 0x10);
 ASSERT_SIZE(AreaPart, 0x14);
 
 /* The projected quad's origin: x then y. */
-extern s16 D_1F800034[2];
+extern s16 D_1F800034[6];
 
 /* The part rows: the cell pair, four vertex cells and the part word, 20 bytes each. */
 extern AreaPart D_801F4F14[];

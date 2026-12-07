@@ -113,10 +113,10 @@ MATCH static void Area_EffectRowsSpawn(void) {
 
 /* func_801F3194 */
 MATCH static void Area_ClearEffectRows(void) {
-    s32   index;
-    void* cell;
+    s32 index;
+    u8* cell;
 
-    cell  = (void*)AREA_WORK;
+    cell  = (u8*)AREA_WORK;
     index = 0;
     do {
         FIELD(s8, cell, 0x15u) = 0;

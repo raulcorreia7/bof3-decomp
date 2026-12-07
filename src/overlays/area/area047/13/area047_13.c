@@ -155,10 +155,10 @@ MATCH static void Area_RingEffectDrawGlow(s16 scale) {
 
 /* func_801F3298 */
 MATCH static void Area_ClearEffectRows(void) {
-    s32   index;
-    void* cell;
+    s32 index;
+    u8* cell;
 
-    cell  = (void*)AREA_WORK;
+    cell  = (u8*)AREA_WORK;
     index = 0;
     do {
         FIELD(s8, cell, 0x14u) = 0;

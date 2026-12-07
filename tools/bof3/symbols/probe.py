@@ -11,7 +11,7 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from bof3.symbols.context import Context, grep_files
+from bof3.symbols.context import Context, Layout, Member, grep_files
 
 CLANG = os.environ.get("SYMBOL_CLANG", "clang")
 
@@ -66,25 +66,6 @@ ARRAY = re.compile(r"^(?P<base>.+?)\s*\[(?P<count>[^\]]*)\](?P<rest>.*)$")
 
 
 GLABEL = re.compile(r"^\s*glabel\s+(\w+)\s*$")
-
-
-@dataclass(frozen=True)
-class Member:
-    """One member of a record, at its absolute offset from the record start."""
-
-    offset: int
-    path: str
-    ctype: str
-    size: int
-
-
-@dataclass(frozen=True)
-class Layout:
-    """A C type's size and members; ``record`` is false for a scalar or pointer."""
-
-    size: int
-    members: tuple[Member, ...]
-    record: bool
 
 
 @dataclass(frozen=True)

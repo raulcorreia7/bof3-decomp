@@ -83,7 +83,7 @@ extern s16     g_ScratchPadVectorHalves[];
 
 extern s16 D_1F800016;
 extern s16 D_1F800018;
-extern s16 D_1F800034[2];
+extern s16 D_1F800034[6];
 /* ScratchPad.emit_extent/emit_mode: the area emit pair extent and its mode. */
 extern s16 D_1F800038;
 extern s16 D_1F80003A;

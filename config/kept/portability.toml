@@ -85,7 +85,43 @@ count = 1
 reason = "asm alias for the same $a1-keeping name; matching-only"
 
 [[kept]]
+file = "src/engine/area/map/area_move_route.c"
+kind = "avoid-ub"
+count = 1
+reason = "Area_GetActorSelectorPos copies uninitialized VECTOR.pad into *out"
+
+[[kept]]
+file = "src/engine/area/map/area_scene_draw.c"
+kind = "avoid-ub"
+count = 3
+reason = "Area_DrawGridActors reads OBJ_KEY(actor) and g_AreaCellPackets[packet_index] before bounds checks"
+
+[[kept]]
+file = "src/engine/area/map/area_scene_record.c"
+kind = "avoid-ub"
+count = 1
+reason = "Area_FindOverlappingActor walks g_Actors[30] past its end into adjacent g_PartyActors[4]"
+
+[[kept]]
 file = "src/engine/emi/loader/emi.c"
 kind = "avoid-ub"
 count = 1
 reason = "EMI_NextEntry reads the header entry count through a pointer retail has not set yet"
+
+[[kept]]
+file = "src/engine/sound/xa/xa.c"
+kind = "avoid-ub"
+count = 1
+reason = "SND_XAResolveStream addresses g_SndXAStartSector, g_SndXACurrentSector and g_SndXAFilterChannel by offsets from &g_SndXAFilterFile"
+
+[[kept]]
+file = "src/engine/state/battle/game_battle_start.c"
+kind = "avoid-ub"
+count = 1
+reason = "Game_BattleStart indexes g_AreaEncounterPlacement.party[order] without guarding order == PARTY_SLOT_COUNT"
+
+[[kept]]
+file = "src/engine/ui/message/ui_message_reset.c"
+kind = "avoid-ub"
+count = 1
+reason = "UI_MessageReset writes g_UIPanelPlacement via &g_UIMessageState.flags + 0x2A past MessageState"
