@@ -5,10 +5,6 @@
 
 /* func_801636A0 */
 void SND_XAStartStream(s32 key, s32 unused);
-/* func_80163744 */
-void SND_XAResolveStream(s32 stream_id);
-/* func_80163858 */
-void SND_XASetSyncResult(s32 intr, u8* result);
 /* func_801638B0 */
 void SND_XAUpdate(void);
 /* func_801639B8 */
@@ -29,13 +25,7 @@ void SND_XAStatePause(void);
 void SND_XAStatePauseResult(void);
 /* func_80163E3C */
 void SND_XAStateWaitSync(void);
-/* func_80163E88 */
-bool SND_XAIsShellOpen(void);
 /* func_80163EA0 */
 u8   SND_XAIsIdle(void);
-/* func_80163EB0 */
-void SND_SetCDVolume(u8 volume);
-/* func_80163F50 */
-void SND_FadeCDVolume(s32 level);
 
 #endif

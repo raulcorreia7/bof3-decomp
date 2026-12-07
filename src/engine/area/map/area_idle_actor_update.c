@@ -1,6 +1,8 @@
 /* The idle actor timer and update. */
 #include "engine/game/00/game_00.h"
 
+static void func_801BCD60(s32 target_x, s32 target_y);
+
 static void func_801BD290(s32 pos_x, s32 pos_y, s8* direction_out);
 
 MATCH u8 func_801BC760(void) {
@@ -115,7 +117,7 @@ MATCH u8 func_801BC760(void) {
     return result;
 }
 
-MATCH void func_801BCD60(s32 target_x, s32 target_y) {
+MATCH static void func_801BCD60(s32 target_x, s32 target_y) {
     s8  direction;
     s32 start_x;
     s32 start_y;

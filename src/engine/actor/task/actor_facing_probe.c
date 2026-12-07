@@ -1,6 +1,8 @@
 /* The facing probe and the actors that read the facing step offsets. */
 #include "engine/game/00/game_00.h"
 
+static u8 Actor_FacingCheckHit(void);
+
 /* func_8019EAF4 */
 MATCH void Actor_FacingCheckRun(void) {
     g_ActorFacingCheckModeHandlers[SELF(Actor)->header.mode]();
@@ -93,7 +95,7 @@ MATCH void Actor_CopyLeaderSprite(void) {
 }
 
 /* func_8019EEE4 */
-MATCH u8 Actor_FacingCheckHit(void) {
+MATCH static u8 Actor_FacingCheckHit(void) {
     s16 distance;
     s8  slot;
     u8  found;

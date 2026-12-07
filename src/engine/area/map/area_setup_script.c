@@ -1,6 +1,10 @@
 /* The area setup stream: records, branches and block steps. */
 #include "engine/game/00/game_00.h"
 
+static u8* Area_SkipSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left);
+
+static u8* Area_RunSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left);
+
 MATCH void Area_RunSetupStream(u8* cursor) {
     s16 index;
     s16 slot;
@@ -133,7 +137,7 @@ MATCH void Area_RunSetupIfNot(u8* cursor) {
 
 /* func_801A42F0 */
 /* Runs the next record or control code of an if block: its end code counts down, its else code sets the flag. */
-MATCH u8* Area_RunSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left) {
+MATCH static u8* Area_RunSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left) {
     u8 opcode;
 
     opcode = *cursor;
@@ -156,7 +160,7 @@ MATCH u8* Area_RunSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left) {
 
 /* func_801A4374 */
 /* Steps over the next record or control code of an if block: its end code counts down, its else code sets the flag. */
-MATCH u8* Area_SkipSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left) {
+MATCH static u8* Area_SkipSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left) {
     u8 opcode;
 
     opcode = *cursor;

@@ -1,6 +1,8 @@
 /* The shatter shards, the dust puffs and the effect actors drawn with them. */
 #include "engine/game/00/game_00.h"
 
+static void Actor_ShatterWriteShard(ShatterShard* quad, s16* out);
+
 /* func_8019D648 */
 /* Builds the 24 shards of a broken model from its quads. */
 MATCH void Actor_ShatterBuildShards(void) {
@@ -99,7 +101,7 @@ MATCH void Actor_ShatterSpinShards(void) {
 
 /* func_8019D8C0 */
 /* Writes one shard's four corners rotated by a random tumble at its centre. */
-MATCH void Actor_ShatterWriteShard(ShatterShard* quad, s16* out) {
+MATCH static void Actor_ShatterWriteShard(ShatterShard* quad, s16* out) {
     MATRIX rot;
     VECTOR vtx;
     long   flag;
@@ -164,7 +166,7 @@ loop:
 
 /* func_8019DAA0 */
 /* Draws one dust puff as a semi-transparent screen quad. */
-MATCH s32 Actor_ShatterDrawPuff(s32* puff, s16 quad_size, u8 brightness) {
+MATCH static s32 Actor_ShatterDrawPuff(s32* puff, s16 quad_size, u8 brightness) {
     DVECTOR   screen;
     u16       size[2];
     POLY_FT4* prim;

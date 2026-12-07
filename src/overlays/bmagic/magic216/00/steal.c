@@ -1,6 +1,12 @@
 /* magic216: one source file; the bytes show no boundary inside this image. */
 #include "magic216_00.h"
 
+static void func_801EEC70(void);
+static void BMagic_StealRoll(void);
+static void BMagic_PilferEndWhenIdle(void);
+
+MagicModule g_BMagicModule = {0x1B7, {{func_801EEC70, BMagic_StealRoll, BMagic_PilferEndWhenIdle}}};
+
 static void BMagic_SetTextItemName(s32 index, s32 category);
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"

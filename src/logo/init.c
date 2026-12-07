@@ -1,6 +1,8 @@
 #include "logo/logo.h"
 #include "gfx/prim.h"
 
+static void Logo_InitDisplay(void);
+
 /* func_801CE760 */
 MATCH void Logo_Init(s32 work_base, u_long disc_lba) { /* func_801CE760 */
     volatile u8 scratch[48];
@@ -19,7 +21,7 @@ MATCH void Logo_Init(s32 work_base, u_long disc_lba) { /* func_801CE760 */
 }
 
 /* func_801CE7F4 */
-MATCH void Logo_InitDisplay(void) { /* func_801CE7F4 */
+MATCH static void Logo_InitDisplay(void) { /* func_801CE7F4 */
     DISPENV* disp;
     RECT     clip;
     s32      height;

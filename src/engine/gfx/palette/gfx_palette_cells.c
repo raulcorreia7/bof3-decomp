@@ -1,6 +1,8 @@
 /* The palette cells and animation: search, upload, start, step and copy. */
 #include "engine/game/00/game_00.h"
 
+static void GFX_PaletteCopyAnimationColors(GraphicsPaletteAnimation* slot);
+
 MATCH u8 GFX_PaletteFindFreeCell(u8 mode) {
     u8  row;
     u8* map;
@@ -206,7 +208,7 @@ MATCH void GFX_PaletteStepAnimation(u8 palette_slot) {
     slot->unk_01--;
 }
 
-MATCH void GFX_PaletteCopyAnimationColors(GraphicsPaletteAnimation* slot) {
+MATCH static void GFX_PaletteCopyAnimationColors(GraphicsPaletteAnimation* slot) {
     GraphicsPaletteAnimation* slot_copy;
     Actor*                    owner;
     PaletteAnimationStep*     entry;

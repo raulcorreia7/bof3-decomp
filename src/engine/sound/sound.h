@@ -64,8 +64,6 @@ void        SND_BGMFadeOut(u8 selection_id, s32 cue_level, s32 cue_shape);
 void        SND_BGMPause(s32 cue_id);
 /* func_80161D74 */
 void        SND_BGMResume(s32 cue_id);
-/* func_80161DC8 */
-void        SND_SeqInstallFuncs(void);
 void        SND_VoiceUpdateStatus(void);
 
 #endif

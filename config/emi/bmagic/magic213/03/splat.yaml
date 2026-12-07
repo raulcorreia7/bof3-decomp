@@ -15,6 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, noting]
-      - [0xCA0, bin, g_BMagicEffectModeHandlers]
       - [0xCA4, .data, noting]
   - [0x2AC0]

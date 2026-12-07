@@ -1,6 +1,20 @@
 /* The pushed rock task: run, wait, settle, hit and the blocked tests. */
 #include "engine/game/00/game_00.h"
 
+static void Actor_RockSetTarget(s32 step_byte);
+
+static void Actor_RockReleaseCamera(void);
+
+static s32 Actor_RockIsPointBlocked(s32 x, s32 y);
+
+static s32 Actor_RockIsBlockedAhead(void);
+
+static bool Actor_RockHit(void);
+
+static void Actor_RockClaimCell(void);
+
+static u8 Actor_ProjectileTestHit(void);
+
 /* func_8019B364 */
 /* Runs the mode of the current type 0x17 rock actor. */
 MATCH void Actor_RockRun(void) {
@@ -333,14 +347,14 @@ MATCH void Actor_RockRest(void) {
 
 /* func_8019BF78 */
 /* Saves the cell code under the rock and marks the cell 0x10. */
-MATCH void Actor_RockClaimCell(void) {
+MATCH static void Actor_RockClaimCell(void) {
     SELF(Actor)->param.value = (u8)Area_CellGetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
     Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0x10);
 }
 
 /* func_8019BFD4 */
 /* Sends the camera back to the leader and reverses its height delta. */
-MATCH void Actor_RockReleaseCamera(void) {
+MATCH static void Actor_RockReleaseCamera(void) {
     s32 neg;
 
     g_AreaCameraSpeed           = 0x40;
@@ -353,7 +367,7 @@ MATCH void Actor_RockReleaseCamera(void) {
 
 /* func_8019C028 */
 /* Returns true when an actor or party member stands at the rock: flags it and ends the rock. */
-MATCH bool Actor_RockHit(void) {
+MATCH static bool Actor_RockHit(void) {
     s8 slot;
     s8 other;
 
@@ -379,7 +393,7 @@ fail:
 
 /* func_8019C124 */
 /* Sets the cell edge the rock rolls on to along its velocity and enters the settle mode. */
-MATCH void Actor_RockSetTarget(s32 step_byte) {
+MATCH static void Actor_RockSetTarget(s32 step_byte) {
     Actor* work;
     s32    vel;
 
@@ -419,7 +433,7 @@ set_state:
 
 /* func_8019C1E4 */
 /* Returns whether the cell two steps ahead of the rock blocks it. */
-MATCH s32 Actor_RockIsBlockedAhead(void) {
+MATCH static s32 Actor_RockIsBlockedAhead(void) {
     Actor* work;
     s32    x;
     s32    y;
@@ -480,7 +494,7 @@ MATCH s32 Actor_RockIsBlockedAtEdge(void) {
 
 /* func_8019C344 */
 /* Returns whether the point blocks the rock: its own cell, the half cell it enters and any ground above the rock. */
-MATCH s32 Actor_RockIsPointBlocked(s32 x, s32 y) {
+MATCH static s32 Actor_RockIsPointBlocked(s32 x, s32 y) {
     /* FAKE: retail homes the x high half in $s4. */
     FAKE_REG(s32, xh, "s4");
     /* FAKE: retail homes the y high half in $s1. */
@@ -691,7 +705,7 @@ MATCH void Actor_ProjectileTrailStart(void) {
 }
 
 /* func_8019CAB4 */
-MATCH u8 Actor_ProjectileTestHit(void) {
+MATCH static u8 Actor_ProjectileTestHit(void) {
     Actor* work;
     s8     id;
     u8     walkable;

@@ -412,4 +412,12 @@ MATCH static void func_801F0544(void) {
     COORD_INT(SELF(PartyMember)->pos.z) = sum / count;
 }
 
+u32 D_801F065C[4] = {128, 64, 0, 192};
+
+Callback g_BMagicEffectModeHandlers[1] = {func_801EF224};
+
+Callback D_801F0670[5] = {func_801EF4C4, BMagic_TornadoFunnelGrow, BMagic_TornadoHold_801EF570, Effect_CountDownTimer, BMagic_TornadoMoteTask};
+
 static Callback s_BMagicTornadoMoteTaskStepHandlers[4] = {func_801F0018, BMagic_TornadoMoteRise, BMagic_TornadoHold, func_801F012C};
+
+BattleEffect D_801F0694[24] = {0};
