@@ -243,8 +243,6 @@ MATCH static void func_800AE82C(void) {
     }
 }
 
-#include "common/geometry.h"
-
 /* The panel geometry the draw code reads: the origin x and y place the quad
  * on screen and the height is the quad's row count. */
 typedef struct BattlePanelGeometry {

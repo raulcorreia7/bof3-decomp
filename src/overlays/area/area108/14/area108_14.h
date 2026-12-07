@@ -4,10 +4,8 @@
 /* The world02/area108/14 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
-#include "common/geometry.h"
-#include "shared/AreaSprite.h"
 #include "overlays/area/worlds/world02.h"
-#include <rand.h>
+#include "shared/AreaSprite.h"
 
 /* The vertex rows and the per-row transform state the stage animates. */
 #define AREA_ZOMBIE_DRAGON_SHARDS 16

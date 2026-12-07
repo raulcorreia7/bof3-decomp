@@ -1,6 +1,5 @@
 /* The level-up panel and the result window of the victory screen. */
 #include "batl_end_00.h"
-#include "menu/save_data.h"
 
 static void Battle_DrawLevelUpRows(void);
 static void Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height);

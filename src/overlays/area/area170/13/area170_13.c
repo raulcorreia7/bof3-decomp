@@ -1,6 +1,5 @@
 /* area170: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area170_13.h"
-#include "menu/save_data.h"
 
 static void func_801F31DC(s32 x, s32 y);
 static void Area_HeShellsDrawMode(u16 line_index);

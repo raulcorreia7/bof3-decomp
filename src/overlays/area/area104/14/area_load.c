@@ -1,5 +1,3 @@
-#include "common.h"
-#include "area/map.h"
 #include "area104_14.h"
 
 u8 g_AreaExits[60] = {62, 69, 121, 0, 0, 25, 0,  45, 0,   8, 7,   0,  69, 62, 121, 0, 0, 25, 0,  45, 1,   7, 7,   0,  23, 60, 101, 0, 128, 28,

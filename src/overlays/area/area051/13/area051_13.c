@@ -1,6 +1,5 @@
 /* area051: one source file; the bytes show no boundary inside this image. */
 #include "area051_13.h"
-#include "menu/save_data.h"
 
 MATCH void func_801F2C04(void) {
     u8 code;

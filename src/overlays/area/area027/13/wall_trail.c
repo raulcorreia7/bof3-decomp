@@ -1,5 +1,4 @@
 #include "area027_13.h"
-#include "menu/save_data.h"
 
 static void Area_WallTrailOpen(void);
 

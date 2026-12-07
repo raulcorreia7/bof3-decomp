@@ -1,6 +1,6 @@
 /* area117: one source file; the bytes show no boundary inside this image. */
 #include "area117_13.h"
-#include "menu/save_data.h"
+#include "overlays/area/shared/Area_FindTriggerBox.h"
 
 static void Area_FactoryEntranceDrawGate(void);
 
@@ -336,8 +336,6 @@ MATCH static void func_801F4048(void) {
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/UI_MessageClear.inc.c"
-
-#include "overlays/area/shared/Area_FindTriggerBox.h"
 
 MATCH static u8 func_801F4110(u8 member) {
     AREA_FIND_TRIGGER_BOX_DO(member, D_801F558C, 0);

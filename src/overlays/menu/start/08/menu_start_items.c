@@ -1,7 +1,5 @@
 /* The item screen of the start menu: the category rows, the sort and the description panel. */
 #include "start_08.h"
-#include "menu/save_data.h"
-#include "menu/inventory.h"
 
 static void Menu_UpdateStartSortStep(s32 step_index);
 

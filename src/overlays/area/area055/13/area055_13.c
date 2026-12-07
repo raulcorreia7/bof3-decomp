@@ -1,6 +1,5 @@
 /* area055: one source file; the bytes show no boundary inside this image. */
 #include "area055_13.h"
-#include "menu/save_data.h"
 
 /* func_801F2C04 */
 MATCH static s32 Area_AnswerMasterWisdomFruit(void) {

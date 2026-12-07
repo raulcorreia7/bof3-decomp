@@ -1,6 +1,5 @@
 /* The equip command: choosing the slot and the item, the preview and the menu panels. */
 #include "battle_15.h"
-#include "menu/save_data.h"
 
 static void Battle_InitEquipUsePanel(void);
 static void Battle_InitEquipChangePanel(void);

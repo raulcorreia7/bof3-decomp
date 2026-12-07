@@ -4,7 +4,6 @@
 /* The world03/area118/13 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
-#include "sys/actor.h"
 #include "overlays/area/worlds/world03.h"
 
 extern u8  D_80144ED0[];

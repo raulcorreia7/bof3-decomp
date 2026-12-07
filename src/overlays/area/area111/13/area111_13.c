@@ -1,6 +1,5 @@
 /* area111: one source file; the bytes show no boundary inside this image. */
 #include "area111_13.h"
-#include "menu/save_data.h"
 
 static void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2);
 

@@ -1,6 +1,5 @@
 /* The master menu steps: the offer, the farewell and the skill lessons. */
 #include "sisyou_00.h"
-#include "menu/save_data.h"
 
 static MasterSkill s_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT];
 static MasterStats s_MenuMasterStats[MASTER_COUNT];

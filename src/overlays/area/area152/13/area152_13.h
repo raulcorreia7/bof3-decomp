@@ -5,7 +5,8 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world04.h"
-#include "common/util.h"
+#include "overlays/area/shared/WorldMapMessage.h"
+#include "overlays/area/shared/world_cloud.h"
 
 /* The work origin offset, step and threshold this overlay advances. */
 #define AREA_ORIGIN_OFFSET       0x2E
@@ -23,9 +24,7 @@
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey D_801F4C3C[3];
 extern u8          D_801F4C48[];
-#define AREA_HUD_SPRITE_CELLS (D_801F4C48 + 0x14C)
-
-#include "overlays/area/shared/WorldMapMessage.h"
+#define AREA_HUD_SPRITE_CELLS  (D_801F4C48 + 0x14C)
 
 #define WORLD_MAP_MESSAGE_ROWS 3
 /* The message rows inside the payload data. */
@@ -37,7 +36,5 @@ extern WorldMapMessageRow D_801F4CF8[WORLD_MAP_MESSAGE_ROWS];
 
 extern WorldMapMarker D_801F4DEC[6];
 #define AREA_HUD_MASK_TABLE D_801F4DEC
-
-#include "overlays/area/shared/world_cloud.h"
 
 #endif

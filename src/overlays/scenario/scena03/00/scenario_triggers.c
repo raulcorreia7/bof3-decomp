@@ -1,10 +1,8 @@
 /* scena03: scenario triggers. */
-#include "game.h"
-#include "menu/save_data.h"
+#include "scena03_00.h"
+#include "engine/game/00/game_00.h"
 
 static s32 Scene_BeginStep6WhenFourFlagsSet(void);
-
-#include "scena03_00.h"
 
 static s32 Scene_ShowMessage(s32 message_index);
 static s8  Scene_WyndiaLowerBeginAtStep5(s32 entry_x, s32 entry_y);
@@ -14,7 +12,6 @@ static s32 Scene_MountMyrnegBegin(s32 entry_x, s32 entry_y);
 static s8  Scene_EygnockRoadBegin(s32 entry_x, s32 entry_y);
 static s8  Scene_MountBoumoreFirstBegin(s32 entry_x, s32 entry_y);
 static s8  Scene_MountBoumoreSecondBegin(s32 x, s32 y);
-#include "area/map.h"
 
 static s32  Scene_SpawnStandInAtMember(s32 member_index);
 static void func_801FC3B4(void);

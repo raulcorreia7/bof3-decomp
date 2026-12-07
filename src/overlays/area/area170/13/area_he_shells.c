@@ -1,6 +1,5 @@
 /* area170: code that recurs in other area overlays. */
 #include "area170_13.h"
-#include "menu/save_data.h"
 
 static void Area_HeShellsDrawGate(s32 sample_height);
 

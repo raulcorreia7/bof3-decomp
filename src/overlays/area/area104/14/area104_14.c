@@ -1,6 +1,5 @@
 /* area104: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area104_14.h"
-#include "menu/save_data.h"
 
 /* The sine wave that ripples through the map's cell heights around the target cell. */
 MATCH void func_801F2C14(void) {

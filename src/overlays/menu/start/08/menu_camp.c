@@ -1,6 +1,5 @@
 /* The camp steps: set up, choose a command, update. */
 #include "start_08.h"
-#include "menu/save_data.h"
 
 /* func_801E3E88 */
 MATCH void Menu_UpdateCampStep(void) {

@@ -1,9 +1,5 @@
 /* scena01: scenario triggers. */
 #include "scena01_00.h"
-#include "menu/save_data.h"
-#include "area/map.h"
-#include "menu/panel.h"
-
 #include "shared/etc.h"
 
 #include "shared/Area_DrawDimQuad.inc.c"

@@ -1,4 +1,3 @@
-#include "common.h"
 #include "area/map.h"
 
 u8 g_AreaExits[12] = {45, 17, 151, 0, 0, 38, 0, 48, 1, 5, 4, 0};

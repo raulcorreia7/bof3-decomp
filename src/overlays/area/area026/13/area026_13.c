@@ -1,6 +1,5 @@
 /* area026: one source file; the bytes show no boundary inside this image. */
 #include "area026_13.h"
-#include "menu/save_data.h"
 
 static void func_801F2D5C(s32* center, s32 radius);
 static void Area_ZubloRingDrawSegment(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);

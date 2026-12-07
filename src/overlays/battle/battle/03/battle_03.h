@@ -6,8 +6,6 @@
 #include "overlays/battle/battle.h"
 #include "menu/save_data.h"
 #include <stdio.h>
-#include <memory.h>
-#include "menu/draw.h"
 #include <strings.h>
 
 /* retail addresses */

@@ -1,6 +1,5 @@
 /* area086: one source file; the bytes show no boundary inside this image. */
 #include "area086_13.h"
-#include "menu/save_data.h"
 
 static void func_801F2DE8(void);
 static s8   Area_FindMemberAt(s32 x, s32 y);

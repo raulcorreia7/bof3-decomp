@@ -1,6 +1,5 @@
 /* area134: code that recurs in other area overlays. */
 #include "area134_13.h"
-#include "menu/save_data.h"
 
 /* func_801F5114 */
 MATCH static void Area_SpawnType4AtLeader(void) {

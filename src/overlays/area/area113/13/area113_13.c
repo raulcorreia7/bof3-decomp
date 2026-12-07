@@ -1,6 +1,5 @@
 /* area113: one source file; the bytes show no boundary inside this image. */
 #include "area113_13.h"
-#include "menu/save_data.h"
 
 /* area113's code in link order: one translation unit for the whole .text run. */
 

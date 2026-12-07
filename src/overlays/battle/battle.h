@@ -2,12 +2,8 @@
 #define BATTLE_FAMILY_H
 
 #include "game.h"
-#include "sys/cd.h"
-#include "sys/actor.h"
-#include "menu/panel.h"
-#include "scenario/effect.h"
-#include "sys/exe.h"
 #include "battle/functions.h"
+#include "scenario/effect.h"
 
 #define BATTLE_PANEL_BYTE_CELLS_SIZE 0x1E
 

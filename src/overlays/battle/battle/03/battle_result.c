@@ -1,6 +1,5 @@
 /* The battle result: the end overlay load and the reload of party sprites, audio and text. */
 #include "battle_03.h"
-#include "menu/save_data.h"
 
 /* func_801D6774 */
 MATCH void Battle_UpdateResult(void) {

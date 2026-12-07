@@ -1,5 +1,4 @@
 #include "commu03_06.h"
-#include "menu/save_data.h"
 
 /* D_801D0C00 */
 const OverlayHeader g_EmiOverlayHeader = {ETC_OVERLAY_COMMU03};

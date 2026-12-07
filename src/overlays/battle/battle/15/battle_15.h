@@ -4,13 +4,9 @@
 /* The battle/battle/15 overlay's local declarations: the command, step and damage dispatch tables, the actor views it shares with battle/battle/03 and the prototypes its units use. The common records are in battle/records. */
 
 #include "overlays/battle/battle.h"
-#include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
-#include "sys/exe.h"
-#include "menu/draw.h"
-#include "menu/clock.h"
 #include "menu/save_data.h"
+#include <stdio.h>
+#include <strings.h>
 
 /* The battle choice panel (panel task 16) while it lists one member's abilities. The setup steps the
  * pointer three records on to the cursor frame (panel task 19). */

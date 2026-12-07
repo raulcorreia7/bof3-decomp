@@ -5,10 +5,8 @@
  * work records, handler table and prototypes. Only this image includes the
  * file. */
 
-#include "common/geometry.h"
-#include "shared/AreaSprite.h"
 #include "overlays/area/worlds/world00.h"
-#include "area/effects.h"
+#include "shared/AreaSprite.h"
 
 #define WORLD00_AREA024_WORK_BASE      AREA_WORK_AS(volatile AreaSprite)
 #define WORLD00_AREA024_SPIN_WORK_BASE MEM_PTR(u8, 0x800E5000u)

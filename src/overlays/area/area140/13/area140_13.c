@@ -1,6 +1,5 @@
 /* area140: one source file; the bytes show no boundary inside this image. */
 #include "area140_13.h"
-#include "menu/save_data.h"
 
 static u8 Area_BlockRoomCellHook(s32 x, s32 y);
 

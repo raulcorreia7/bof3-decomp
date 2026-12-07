@@ -1,6 +1,5 @@
 /* area040: one source file; the bytes show no boundary inside this image. */
 #include "area040_13.h"
-#include "menu/save_data.h"
 
 static s32  Area_GateUpdateCells(void);
 static void Area_DrawMarkedCellQuads(void);

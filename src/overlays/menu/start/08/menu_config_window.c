@@ -1,6 +1,5 @@
 /* The config window: frame, option rows, labels, the button rows and their captions. */
 #include "start_08.h"
-#include "menu/save_data.h"
 
 static void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index);
 

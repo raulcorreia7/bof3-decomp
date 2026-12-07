@@ -3,10 +3,6 @@
 #define FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
 #include "scena08_00.h"
 #include "menu/save_data.h"
-#include "area/map.h"
-#include "audio/audio.h"
-#include "menu/gameui.h"
-#include "psx/mem.h"
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 

@@ -1,7 +1,5 @@
 /* area146: one source file; the bytes show no boundary inside this image. */
 #include "area146_13.h"
-#include "menu/save_data.h"
-#include "area/map.h"
 
 /* area146's code in link order: one translation unit for the whole .text run. */
 

@@ -3,7 +3,6 @@
 #define Battle_DrawTile      func_801D9DBC_decl_guard
 #define Battle_DrawStatLabel func_801DA078_decl_guard
 #include "battle_03.h"
-#include "menu/save_data.h"
 #undef Battle_DrawFadeTile
 #undef Battle_DrawTile
 #undef Battle_DrawStatLabel

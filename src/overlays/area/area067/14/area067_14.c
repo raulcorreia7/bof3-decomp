@@ -1,6 +1,5 @@
 /* area067: one source file; the bytes show no boundary inside this image. */
 #include "area067_14.h"
-#include "menu/save_data.h"
 
 static void Area_RippleDrawRays(AreaRippleQuad* quad);
 static void Area_RippleDrawRings(AreaRippleQuad* quad);

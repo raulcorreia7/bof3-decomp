@@ -1,8 +1,6 @@
 #include "commu02_08.h"
-#include "menu/save_data.h"
 
 #include "overlays/commu/shared/Commu_CursorTriangle.inc.c"
-#include "common/util.h"
 
 s32 Fairy_CountFairies(void);
 

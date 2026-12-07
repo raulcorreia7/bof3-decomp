@@ -1,6 +1,5 @@
 /* area173: one source file; the bytes show no boundary inside this image. */
 #include "area173_14.h"
-#include "menu/save_data.h"
 
 static void Area_MyriaStationSetTileCodes(s32 index, s32 flag);
 

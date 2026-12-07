@@ -3,10 +3,8 @@
 
 /* The etc/shisu/00 overlay's local declarations. */
 
-#include "scenario/party.h"
 #include "shared/etc.h"
 #include <stdio.h>
-#include "scenario/party.h"
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 

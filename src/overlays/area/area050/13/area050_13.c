@@ -1,6 +1,5 @@
 /* area050: one source file; the bytes show no boundary inside this image. */
 #include "area050_13.h"
-#include "menu/save_data.h"
 
 MATCH s32 func_801F2C04(void) {
     u16 request;

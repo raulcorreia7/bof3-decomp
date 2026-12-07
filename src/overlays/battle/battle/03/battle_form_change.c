@@ -1,6 +1,5 @@
 /* The form change and form restore of a battler. */
 #include "battle_03.h"
-#include "menu/save_data.h"
 
 static u8   Battle_IsDragonFormQueued(void);
 static void Battle_EndFormRestore(void);

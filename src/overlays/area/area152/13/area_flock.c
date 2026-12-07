@@ -1,6 +1,5 @@
 /* The flock of birds and the world map clouds shared by the area overlays. */
 #include "area152_13.h"
-#include "menu/save_data.h"
 
 #include "overlays/area/shared/Area_DrawHUDBanner.inc.c"
 

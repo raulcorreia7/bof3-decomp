@@ -4,22 +4,9 @@
 /* The area group's declarations: the symbols two or more area images read or call. */
 
 #include "game.h"
-#include "area/map.h"
-#include "sys/exe.h"
-#include "sys/scene.h"
-#include "gfx/vram.h"
-#include "area/fishing.h"
-#include "sys/actor.h"
-#include "menu/save_data.h"
-#include "menu/inventory.h"
-#include "menu/panel.h"
-#include "scenario/party.h"
-#include "common/facing.h"
-#include "scenario/runtime.h"
-#include "common/util.h"
 #include "area/effects.h"
-#include <memory.h>
-#include <stdio.h>
+#include "scenario/runtime.h"
+#include "menu/save_data.h"
 
 void func_801576FC(u8* record);
 

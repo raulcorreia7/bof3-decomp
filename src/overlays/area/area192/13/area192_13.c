@@ -1,6 +1,5 @@
 /* area192: one source file; the bytes show no boundary inside this image. */
 #include "area192_13.h"
-#include "menu/save_data.h"
 
 /* func_801F2C80 */
 #include "overlays/area/shared/Area_AnswerMessage.inc.c"

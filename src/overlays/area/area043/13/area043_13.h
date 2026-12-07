@@ -3,7 +3,6 @@
 
 /* The world01/area043/13 overlay: one file per split function
  * and its data. Only this image includes the file. */
-#include "game/spawn.h"
 #include "overlays/area/worlds/world01.h"
 
 /* func_8019651C */

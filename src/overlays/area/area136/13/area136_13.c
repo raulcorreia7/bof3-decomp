@@ -1,6 +1,5 @@
 /* area136: one source file; the bytes show no boundary inside this image. */
 #include "area136_13.h"
-#include "menu/save_data.h"
 
 /* func_801F2C3C */
 MATCH void Area_AnswerStartEvent_801F2C3C(void) {

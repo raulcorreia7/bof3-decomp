@@ -1,6 +1,5 @@
 /* area088: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area088_13.h"
-#include "menu/save_data.h"
 
 /* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.inc.c"

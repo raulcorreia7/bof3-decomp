@@ -353,8 +353,6 @@ MATCH static void Area_PressSwitch21(void) {
     }
 }
 
-#include "menu/save_data.h"
-
 /* func_801F4188 */
 MATCH static s32 Area_EventBegin(void) {
     u8 i;
@@ -386,8 +384,6 @@ MATCH static s32 Area_EventBegin(void) {
     }
     return 0;
 }
-
-#include "menu/save_data.h"
 
 /* func_801F4378 */
 MATCH void Area_TimerEvent(void) {
@@ -526,8 +522,6 @@ MATCH static s32 Area_TestArriveResetFlags(s32 entry_x, s32 entry_y) {
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/UI_WindowDrawPanel.inc.c"
-
-#include "game/spawn.h"
 
 MATCH static void func_801F5088(void) {
     u8  i;

@@ -3,9 +3,8 @@
 
 /* The scenario/sce15ef0/00 overlay's local declarations. */
 
-#include "common/geometry.h"
-#include "menu/gameui.h"
 #include "overlays/scenario/scenario.h"
+#include <memory.h>
 
 /* D_801D1F88 */
 

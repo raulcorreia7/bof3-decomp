@@ -1,6 +1,6 @@
 /* area049: one source file; the bytes show no boundary inside this image. */
 #include "area049_14.h"
-#include "menu/save_data.h"
+#include "overlays/area/shared/Area_FindTriggerBox.h"
 
 /* func_801F2C04 */
 MATCH static void Area_AnswerPickMessageFlag59(void) {
@@ -32,8 +32,6 @@ MATCH static s32 Area_TestEntryTrigger(s32 entry_x) {
     }
     return 0;
 }
-
-#include "overlays/area/shared/Area_FindTriggerBox.h"
 
 /* func_801F2D00 */
 MATCH static s32 Area_TestTriggerBoxes(u8 member) {

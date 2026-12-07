@@ -5,6 +5,7 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world03.h"
+#include "overlays/area/shared/world_cloud.h"
 
 #define D_801F4D05            (D_801F4D04 + 1u)
 #define D_801F5468            (D_801F4D04 + 0x764u)
@@ -47,8 +48,6 @@ void Area_Update(void);
 
 extern WorldMapMarker D_801F54C0[6];
 #define AREA_HUD_MASK_TABLE D_801F54C0
-
-#include "overlays/area/shared/world_cloud.h"
 
 void Area_SetScreenBottom(void);
 void Area_SlideScreenLeft(void);

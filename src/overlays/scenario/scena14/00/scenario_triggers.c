@@ -1,6 +1,6 @@
 /* scena14: scenario triggers. */
 #include "scena14_00.h"
-#include "menu/save_data.h"
+#include "engine/game/00/game_00.h"
 
 static u16 func_801FA904(u8* tags, u16* messages);
 

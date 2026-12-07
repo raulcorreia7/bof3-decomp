@@ -1,6 +1,5 @@
 /* area130: code that recurs in other area overlays. */
 #include "area130_13.h"
-#include "menu/save_data.h"
 
 #include "shared/Area_InitSpin.inc.c"
 

@@ -1,6 +1,5 @@
 /* The party member records of a battle: experience, slots, stats kept for the end. */
 #include "battle_03.h"
-#include "menu/save_data.h"
 
 static u8 Battle_IsExpRecipient(u8 battler_index);
 

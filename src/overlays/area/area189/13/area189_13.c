@@ -1,9 +1,6 @@
 /* area189: one source file; the bytes show no boundary inside this image. */
 #include "area189_13.h"
 #include <inline_c.h>
-#include "menu/save_data.h"
-#include <abs.h>
-#include "area/map.h"
 
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(189);

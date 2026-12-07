@@ -1,6 +1,6 @@
 /* area171: one source file; the bytes show no boundary inside this image. */
 #include "area171_13.h"
-#include "menu/save_data.h"
+#include "overlays/area/shared/Area_FindTriggerBox.h"
 
 static void Area_DrawEntryCellQuads(s32 sample_ground);
 
@@ -233,8 +233,6 @@ MATCH void Area_ClearCellEventFlag(void) {
         SYS_ClearFlag(g_SaveData.scene_event_flags, 116);
     }
 }
-
-#include "overlays/area/shared/Area_FindTriggerBox.h"
 
 MATCH static u8 func_801F379C(u8 member) {
     AREA_FIND_TRIGGER_BOX_FOR(member, D_801F4188, 2);

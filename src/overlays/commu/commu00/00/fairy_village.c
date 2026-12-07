@@ -1,5 +1,4 @@
 #include "commu00_00.h"
-#include "menu/save_data.h"
 
 static void Fairy_RaiseType4BaseLevel(void);
 

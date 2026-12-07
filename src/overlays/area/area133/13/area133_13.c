@@ -1,6 +1,5 @@
 /* area133: one source file; the bytes show no boundary inside this image. */
 #include "area133_13.h"
-#include "menu/save_data.h"
 
 MATCH void func_801F2C1C(void) {
     Actor* work;

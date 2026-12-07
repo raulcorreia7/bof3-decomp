@@ -1,7 +1,6 @@
 /* scena16: one source file; the bytes show no boundary inside this image. */
 #include "scena16_00.h"
 #include "menu/save_data.h"
-#include "area/map.h"
 
 static void Scene_RestorePalette(void);
 

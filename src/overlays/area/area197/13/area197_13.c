@@ -1,7 +1,5 @@
 /* area197: one source file; the bytes show no boundary inside this image. */
 #include "area197_13.h"
-#include "menu/save_data.h"
-#include "area/map.h"
 
 static void Area_ChimeraInitDots(u16 start, u16 end, Vec3S32* from, Vec3S32* to);
 

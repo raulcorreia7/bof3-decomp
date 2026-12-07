@@ -1,6 +1,5 @@
 /* The party member actors: their modes and their actions. */
 #include "battle_03.h"
-#include "menu/save_data.h"
 
 static void Battle_DispatchPartyMode(void);
 static void Battle_PartyResetToMode2(void);

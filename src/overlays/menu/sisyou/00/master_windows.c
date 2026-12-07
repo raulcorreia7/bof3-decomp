@@ -1,6 +1,5 @@
 /* The stat, party, experience and portrait windows the master menu shares with the other menu overlays. */
 #include "sisyou_00.h"
-#include "menu/save_data.h"
 
 void        Menu_DrawPortrait(u16 x, u16 y, u8 sprite_id, u8 shade);
 static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);

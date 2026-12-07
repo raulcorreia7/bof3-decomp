@@ -1,6 +1,5 @@
 /* area044: a second object, set off by its own .rodata. */
 #include "area044_13.h"
-#include "menu/save_data.h"
 
 /* FAKE: the scene event reads stay on the symbol cells; as record members they moved the schedule. */
 MATCH void func_801F3740(void) {

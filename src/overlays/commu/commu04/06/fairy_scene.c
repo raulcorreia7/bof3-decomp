@@ -1,5 +1,4 @@
 #include "commu04_06.h"
-#include "menu/save_data.h"
 
 static void Fairy_SetupCopyItemPanel(void);
 

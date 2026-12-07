@@ -1,6 +1,5 @@
 /* area112: one source file; the bytes show no boundary inside this image. */
 #include "area112_13.h"
-#include "menu/save_data.h"
 
 static void func_801F3274(void);
 

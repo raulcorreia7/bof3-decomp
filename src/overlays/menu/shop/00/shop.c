@@ -1,6 +1,5 @@
 /* The shop screen steps: buying, selling, price percent and equipping a bought item. */
 #include "shop_00.h"
-#include "menu/save_data.h"
 
 static void func_801D3710(void);
 static void Shop_PickPricePercent(u16* result_code);

@@ -1,6 +1,7 @@
 /* scena15: scene modes. */
 #include "scena15_00.h"
 #include "menu/save_data.h"
+#include "overlays/scenario/shared/Scene_AdvanceBandMotion.h"
 
 #include "shared/Area_DrawScreenTint.inc.c"
 
@@ -611,8 +612,6 @@ MATCH static void Scene_BandStart(void) {
         SND_SEPlay(cue);
     }
 }
-
-#include "overlays/scenario/shared/Scene_AdvanceBandMotion.h"
 
 /* func_801F8BC4 */
 MATCH static void Scene_BandGrow(void) {

@@ -1,5 +1,6 @@
 /* area174: code that recurs in other area overlays. */
 #include "area174_13.h"
+#include "overlays/area/area174/13/Actor_RunScriptRowStep.h"
 
 static void Area_MyriaRoomSetPose(u8* pairs, s32 facing);
 
@@ -140,8 +141,6 @@ MATCH static void Area_MyriaRoomSpawnAheadActor2(void) {
     AREA_SPAWN_AHEAD_ACTOR(2);
 }
 
-#include "Actor_RunScriptRowStep.h"
-
 /* func_801F4810 */
 MATCH static void Area_MyriaRoomTurnRightStep(void) {
     u8* bank;
@@ -150,8 +149,6 @@ MATCH static void Area_MyriaRoomTurnRightStep(void) {
 
     ACTOR_RUN_SCRIPT_ROW_STEP(SELF(Actor)->direction + 1);
 }
-
-#include "Actor_RunScriptRowStep.h"
 
 static void Area_MyriaRoomSetPose(u8* pairs, s32 facing);
 static void Area_MyriaRoomFadeTintUp(void);

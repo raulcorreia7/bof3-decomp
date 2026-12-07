@@ -1,6 +1,5 @@
 /* The party and formation screens of the start menu. */
 #include "start_08.h"
-#include "menu/save_data.h"
 
 static void Menu_OpenFormation();
 static void Menu_OpenPartyChange(u16 buttons);
