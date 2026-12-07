@@ -5,7 +5,7 @@ Each page owns one part of the project.
 | Page                            | Job                                                                             |
 | ------------------------------- | ------------------------------------------------------------------------------- |
 | [toolchain](toolchain.md)       | Set up, build, compile, inspect bytes and find twins                            |
-| [matching](matching.md)         | Match, diagnose and polish a function: gates, markers, labels, permuter         |
+| [matching](matching.md)         | Match, diagnose and polish a function: gates, markers and labels                |
 | [conventions](conventions.md)   | Write the code: types, values, helpers and comments                             |
 | [naming](naming.md)             | Name a function, global, type, value, local, parameter or member                |
 | [layout](layout.md)             | Where source, headers and symbols live, and how a header is laid out            |

@@ -393,10 +393,9 @@ if have_game
   check_sums.set('TEXT', '\n'.join(checksums))
   cdb = configuration_data()
   cdb.set('TEXT', '[\n' + ',\n'.join(cdb_chunks) + '\n]')
-  # The flags the permuter import compiles and assembles with.
+  # The project C flags for one-off compiles and decomp.me.
   flag_files = configuration_data()
   flag_files.set('CFLAGS', ' '.join(cflags))
-  flag_files.set('ASFLAGS', ' '.join(asflags))
   subdir('tools/build/emit')
 
   objdiff_json = custom_target('objdiff.json',
