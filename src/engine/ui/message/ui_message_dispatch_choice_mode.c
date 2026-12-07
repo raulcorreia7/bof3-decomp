@@ -3,8 +3,8 @@
 /* Copies the six-entry table at g_UIMessageChoiceModeHandlers to the stack and dispatches the entry selected by the selection byte g_UIMessageChoiceMode. */
 /* func_801518F4 */
 MATCH void UI_MessageDispatchChoiceMode(void) {
-    StepHandlers6 handlers;
+    UIMessageChoiceModeHandlers handlers;
 
     handlers = g_UIMessageChoiceModeHandlers;
-    handlers.steps[g_UIMessageState.choice_mode]();
+    handlers.modes[g_UIMessageState.choice_mode]();
 }

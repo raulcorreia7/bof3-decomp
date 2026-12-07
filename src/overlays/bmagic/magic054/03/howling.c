@@ -3,7 +3,7 @@
 
 /* func_801EEC2C */
 MATCH static void BMagic_HowlingTask(void) {
-    StepHandlers4 table;
+    BMagicHowlingStepHandlers table;
 
     table = g_BMagicHowlingStepHandlers;
     SYS_DISPATCH_TASK(table.steps, mode, g_Self);
@@ -87,14 +87,14 @@ MATCH static void BMagic_HowlingStart(void) {
 
 #include "shared/Effect_StartPlaying.inc.c"
 
-#include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.inc.c"
+#include "overlays/bmagic/shared/Effect_WaitThenDamage.inc.c"
 
 /* func_801EF158 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF19C */
 MATCH static void BMagic_HowlingChildUpdate(void) {
-    StepHandlers6 handlers;
+    BMagicHowlingChildStepHandlers handlers;
 
     handlers = g_BMagicHowlingChildStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

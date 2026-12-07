@@ -33,7 +33,7 @@ MATCH static void Area_StartScrollRoute(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Area_ClearCellCodesColumns31And32.inc.c"
+#include "overlays/area/shared/Area_UnblockYraalRoad.inc.c"
 
 /* func_801F2D6C */
 /* Stops the music sequence. */
@@ -110,8 +110,8 @@ u8 g_AreaCameraScript5[16] = {161, 1, 244, 0, 16, 40, 161, 2, 244, 3, 192, 40, 2
 
 u8* g_AreaCameraScripts[6] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2, g_AreaCameraScript3, g_AreaCameraScript4, g_AreaCameraScript5};
 
-Callback g_AreaAreaScripts[8] = {Area_PushCameraOut, func_801F2C2C, Area_StartScrollRoute1, Area_StartScrollRoute2, Area_StartScrollRoute3, Area_StartScrollRoute, Area_ClearCellCodesColumns31And32,
-                                 Area_StopSequence};
+Callback g_AreaAreaScripts[8] = {Area_PushCameraOut,     func_801F2C2C,         Area_StartScrollRoute1, Area_StartScrollRoute2,
+                                 Area_StartScrollRoute3, Area_StartScrollRoute, Area_UnblockYraalRoad,  Area_StopSequence};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

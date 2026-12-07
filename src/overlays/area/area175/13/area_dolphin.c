@@ -69,7 +69,7 @@ static void Area_DolphinDrawDisc(s16 x, s16 y, s16 radius);
 
 /* func_801F3438 */
 MATCH void Area_DrawScreenTint(void) {
-    Screen_DrawTintLayer(GFX_LAYER_EFFECT_FRONT, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
+    GFX_DrawTintLayer(GFX_LAYER_EFFECT_FRONT, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
 }
 
 /* func_801F352C */

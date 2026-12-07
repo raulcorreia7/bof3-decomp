@@ -14,26 +14,44 @@ typedef enum BMagicChargeEffectMode {
 /* The effect Flying Kick starts; modes 1 and 2 belong to the other entries. */
 #define BMAGIC_FLYING_KICK_EFFECT_IMAGE 3
 
+typedef struct BMagicFlyingKickModeHandlers {
+    Callback steps[4];
+} BMagicFlyingKickModeHandlers;
+
+ASSERT_SIZE(BMagicFlyingKickModeHandlers, 0x10);
+
+typedef struct BMagicChargeLeadStepHandlers {
+    Callback steps[8];
+} BMagicChargeLeadStepHandlers;
+
+ASSERT_SIZE(BMagicChargeLeadStepHandlers, 0x20);
+
+typedef struct BMagicChargeTrailStepHandlers {
+    Callback steps[5];
+} BMagicChargeTrailStepHandlers;
+
+ASSERT_SIZE(BMagicChargeTrailStepHandlers, 0x14);
+
 /* D_801EEC04 */
-extern StepHandlers4       g_BMagicChargeTaskModeHandlers;
+extern BMagicFlyingKickModeHandlers       g_BMagicChargeTaskModeHandlers;
 /* D_801EEC14 */
-extern const StepHandlers4 g_BMagicRestTaskBStepHandlers;
+extern const BMagicFlyingKickModeHandlers g_BMagicRestTaskBStepHandlers;
 /* D_801EEC24 */
-extern StepHandlers4       g_BMagicFlyingKickTaskModeHandlers;
+extern BMagicFlyingKickModeHandlers       g_BMagicFlyingKickTaskModeHandlers;
 /* D_801EEC34 */
-extern StepHandlers8       g_BMagicChargeLeadStepHandlers;
+extern BMagicChargeLeadStepHandlers       g_BMagicChargeLeadStepHandlers;
 /* D_801EEC54 */
-extern StepHandlers5       g_BMagicChargeTrailStepHandlers;
-extern Callback            D_801EEC68[];
+extern BMagicChargeTrailStepHandlers      g_BMagicChargeTrailStepHandlers;
+extern Callback                           D_801EEC68[];
 /* Per-strength tint steps of the magic015 landing effect: the red step, then the green and blue step. */
-extern u8                  D_801F1640[][2];
+extern u8                                 D_801F1640[][2];
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */
 /* func_800AFB48 */
-u32                        Battle_CopyCellPalette(PartyMember* record);
+u32                                       Battle_CopyCellPalette(PartyMember* record);
 /* func_800AFAB8 */
-void                       Battle_ClearCellPaletteEntry(PartyMember* record);
+void                                      Battle_ClearCellPaletteEntry(PartyMember* record);
 /* D_801EEC84 */
-extern Callback            g_BMagicFlyingKickImageStepHandlers[];
+extern Callback                           g_BMagicFlyingKickImageStepHandlers[];
 
 /* Fades the tint down to -0x80, then once the effect battler's param is 1 and the fade is done, moves the effect onto that battler and advances. Needs a local `s8 tint`. */
 #define EFFECT_APPEAR_AT_BATTLER()                                                                                                      \

@@ -63,7 +63,7 @@ Scene_Mode10BeginAtStep1 = { addr = 0x801FDA9C, type = "func", source = "trigger
 Scene_Scenario10TestStepTrigger = { addr = 0x801FDB14, type = "func", source = "Scenario 10's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario10TestArriveTrigger = { addr = 0x801FE00C, type = "func", source = "Scenario 10's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_JoinPartyRyuAdultGarrNinaAdult = { addr = 0x801FE314, type = "func", source = "Streams the EMI family for adult Ryu, Garr and adult Nina, empties g_Game.party_size and joins the three in that order with Party_MemberJoin, without the palette restage of Scene_SetPartyRyuAdultGarrNinaAdult." }
-Party_LoadAndJoinRyuMomoAdult = { addr = 0x801FE360, type = "func", source = "Removes the whole party, loads the adult Ryu, Momo and Nina archives, empties the party and joins adult Ryu and Momo." }
+Party_LoadRyuMomo = { addr = 0x801FE360, type = "func", source = "Removes the whole party, loads the adult Ryu, Momo and Nina archives, empties the party and joins adult Ryu and Momo." }
 Party_JoinNinaAdult = { addr = 0x801FE3F8, type = "func", source = "Adds Nina Adult to the party." }
 Party_JoinMomo = { addr = 0x801FE418, type = "func", source = "Adds Momo to the party." }
 Party_RestoreSavedMembers = { addr = 0x801FE438, type = "func", source = "Loads the archives of the saved party and joins each saved member but adult Ryu." }

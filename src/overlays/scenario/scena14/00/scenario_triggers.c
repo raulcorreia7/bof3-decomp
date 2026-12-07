@@ -1033,7 +1033,7 @@ MATCH static void Scene_SetPartyRyuAdultMomoPeco(void) {
 }
 
 /* func_801FBE10 */
-MATCH static void Party_SaveCompanionAndReplaceWithWhelp(void) {
+MATCH static void Party_SwapToWhelp(void) {
     u8 ids[3];
     u8 slot;
 
@@ -1095,7 +1095,7 @@ MATCH static void Party_JoinRyuReiSaved(void) {
 }
 
 /* func_801FC130 */
-MATCH static void Party_SaveAndReplaceWithRyuNinaRei(void) {
+MATCH static void Party_SwapToRyuNinaRei(void) {
     u8 slot;
     /* FAKE: the retail frame holds 8 bytes no statement explains. */
     FAKE_STACK_PADS(u8, 8);

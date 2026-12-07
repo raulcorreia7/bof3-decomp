@@ -155,9 +155,9 @@ static inline void Scene_PlaceAtLead(void) {
 }
 
 /* func_801F88B8 */
-void Trail_Update(Trail* trail);
+void Area_TrailUpdate(Trail* trail);
 
-void      Trail_Draw(Trail* trail);
+void      Area_TrailDraw(Trail* trail);
 extern u8 D_801FDFC8;
 
 /* The panel's trail in the work memory: 32 points of 0x18 bytes. kept: a folded constant, so a symbol cannot replace it without growing every panel step. */
@@ -165,8 +165,8 @@ extern u8 D_801FDFC8;
 
 /* The panel fade step Scene_PanelFadeStep and func_801F80F0 share. Every change must keep both members matching. */
 #define SCENA07_PANEL_FADE_STEP()    \
-    Trail_Update(SCENA07_TRAIL);     \
-    Trail_Draw(SCENA07_TRAIL);       \
+    Area_TrailUpdate(SCENA07_TRAIL); \
+    Area_TrailDraw(SCENA07_TRAIL);   \
     D_800E4C1E -= 0xC;               \
     if (--SELF(Actor)->timer == 0) { \
         SELF(Actor)->header.step++;  \
@@ -174,8 +174,8 @@ extern u8 D_801FDFC8;
 
 /* The panel brighten step Scene_PanelBrightenStep and func_801F805C share. Every change must keep both members matching. */
 #define SCENA07_PANEL_BRIGHTEN_STEP() \
-    Trail_Update(SCENA07_TRAIL);      \
-    Trail_Draw(SCENA07_TRAIL);        \
+    Area_TrailUpdate(SCENA07_TRAIL);  \
+    Area_TrailDraw(SCENA07_TRAIL);    \
     D_800E4C1E += 6;                  \
     if (--SELF(Actor)->timer == 0) {  \
         SELF(Actor)->timer = 32;      \

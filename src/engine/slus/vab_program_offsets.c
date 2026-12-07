@@ -197,7 +197,8 @@ u32 g_EmiEntryTypes[11] = {
 };
 
 /* The handler of each XA state, in XAState order. */
-void (*g_SndXAStates[SND_XA_STATE_COUNT])(void) = {
+/* D_80183274 */
+Callback g_SndXAStateHandlers[SND_XA_STATE_COUNT] = {
     SND_XAStateIdle,
     SND_XAStateSeek,
     SND_XAStateSeekResult,

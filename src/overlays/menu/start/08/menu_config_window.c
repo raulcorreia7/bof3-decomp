@@ -63,19 +63,19 @@ typedef struct {
 } ConfigText;
 
 typedef struct {
-    Record10   unk_00;
-    u8         pad_0A[6];
-    Record11   unk_10;
-    u8         pad_1B[5];
-    Record11   unk_20;
-    u8         pad_2B[5];
-    Record6    unk_30;
-    u8         pad_36[2];
-    Cpy8u      unk_38;
-    Record11   unk_40;
-    u8         pad_4B[5];
-    ConfigText chosen;
-    ConfigText all;
+    MenuConfigMediumLabel msg_speed;
+    u8                    pad_0A[6];
+    MenuConfigLongLabel   window_color;
+    u8                    pad_1B[5];
+    MenuConfigLongLabel   background;
+    u8                    pad_2B[5];
+    MenuConfigShortLabel  sound;
+    u8                    pad_36[2];
+    Cpy8u                 autorun;
+    MenuConfigLongLabel   controller;
+    u8                    pad_4B[5];
+    ConfigText            chosen;
+    ConfigText            all;
 } ConfigRowLabels;
 
 typedef union {
@@ -93,19 +93,19 @@ MATCH static void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index,
     s16       line_x;
     LINE_F2*  line;
 
-    work.fields.unk_00      = D_801D0DE0;
-    work.fields.unk_10      = D_801D0DEC;
-    work.fields.unk_20      = D_801D0DF8;
-    work.fields.unk_30      = D_801D0E04;
-    work.fields.unk_38      = D_801D0E0C;
-    work.fields.unk_40      = D_801D0E14;
-    work.fields.all.text[0] = (char*)&work.fields.unk_00;
-    work.fields.all.text[1] = (char*)&work.fields.unk_10;
-    work.fields.all.text[2] = (char*)&work.fields.unk_20;
-    work.fields.all.text[3] = (char*)&work.fields.unk_30;
-    work.fields.all.text[4] = (char*)&work.fields.unk_38;
-    work.fields.all.text[5] = (char*)&work.fields.unk_40;
-    work.fields.chosen      = work.fields.all;
+    work.fields.msg_speed    = D_801D0DE0;
+    work.fields.window_color = D_801D0DEC;
+    work.fields.background   = D_801D0DF8;
+    work.fields.sound        = D_801D0E04;
+    work.fields.autorun      = D_801D0E0C;
+    work.fields.controller   = D_801D0E14;
+    work.fields.all.text[0]  = (char*)&work.fields.msg_speed;
+    work.fields.all.text[1]  = (char*)&work.fields.window_color;
+    work.fields.all.text[2]  = (char*)&work.fields.background;
+    work.fields.all.text[3]  = (char*)&work.fields.sound;
+    work.fields.all.text[4]  = (char*)&work.fields.autorun;
+    work.fields.all.text[5]  = (char*)&work.fields.controller;
+    work.fields.chosen       = work.fields.all;
     UI_WindowDraw(x & HALF_MASK, (y - (select_step & BYTE_MASK)) & HALF_MASK, 249, ((select_step & BYTE_MASK) * 2) + 11, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     if ((u8)select_step == 3) {
         UI_TextDraw((s16)(x + 58) - (strlen(work.fields.chosen.text[option_index]) * 4), (s16)(y - 1), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, work.fields.chosen.text[option_index]);

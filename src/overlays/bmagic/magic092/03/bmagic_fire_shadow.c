@@ -148,7 +148,7 @@ Callback g_BMagicFireblastTargetStepHandlers[4] = {BMagic_FireblastTargetSpawn, 
 static Callback s_BMagicFireblastSlotModeHandlers[2] = {BMagic_FireblastFlameUpdate, BMagic_FireblastGlowUpdate};
 
 /* D_801F07D8 */
-static Callback s_BMagicFireblastFlameStepHandlers[4] = {Effect_StartAtTarget, BMagic_FireblastFlameGrow, Effect_CountUpAndMarkBattler, Effect_CountDownByTwoEndAtOne};
+static Callback s_BMagicFireblastFlameStepHandlers[4] = {Effect_StartAtTarget, BMagic_FireblastFlameGrow, Effect_FlameColumnRise, Effect_CountDownByTwoEndAtOne};
 
 /* D_801F07E8 */
 static Callback s_BMagicFireblastGlowStepHandlers[4] = {Effect_AppearAtTarget, BMagic_FireblastGlowGrow, Effect_StepOnTickFlag, Effect_TickCounter};

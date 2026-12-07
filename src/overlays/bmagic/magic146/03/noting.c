@@ -5,10 +5,10 @@ static void BMagic_NotingQuadUpdate(void);
 
 /* func_801EEC10 */
 MATCH static void BMagic_NotingRun(void) {
-    StepHandlers3 handlers = D_801EEC04;
-    PartyMember*  saved_task;
-    PartyMember*  saved_battler;
-    u8            i;
+    MagicModuleStepHandlers handlers = D_801EEC04;
+    PartyMember*            saved_task;
+    PartyMember*            saved_battler;
+    u8                      i;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 

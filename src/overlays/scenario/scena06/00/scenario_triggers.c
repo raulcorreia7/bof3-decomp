@@ -453,7 +453,7 @@ MATCH static s32 func_801FDEA4(void) {
 }
 
 /* func_801FDFFC */
-MATCH static void Party_LoadAndJoinRyuYoungMomo(void) {
+MATCH static void Party_LoadRyuMomo(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_RYU_YOUNG);
@@ -462,7 +462,7 @@ MATCH static void Party_LoadAndJoinRyuYoungMomo(void) {
 }
 
 /* func_801FE048 */
-MATCH static void Party_LoadAndJoinMomo(void) {
+MATCH static void Party_LoadMomo(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_MOMO);
@@ -470,7 +470,7 @@ MATCH static void Party_LoadAndJoinMomo(void) {
 }
 
 /* func_801FE08C */
-MATCH static void Party_LoadAndJoinNinaYoung(void) {
+MATCH static void Party_LoadNinaYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);
@@ -478,7 +478,7 @@ MATCH static void Party_LoadAndJoinNinaYoung(void) {
 }
 
 /* func_801FE0D0 */
-MATCH static void Party_LoadAndJoinNinaYoungMomo(void) {
+MATCH static void Party_LoadNinaMomo(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);
@@ -500,7 +500,7 @@ MATCH static void Party_JoinPeco(void) {
 #include "overlays/scenario/shared/Scene_JoinNina.inc.c"
 
 /* func_801FE198 */
-MATCH static void Party_LoadAndJoinGarr(void) {
+MATCH static void Party_LoadGarr(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_GARR);
@@ -512,7 +512,7 @@ MATCH static void Scene_JoinNina_801FE1D4(void) {
 }
 
 /* func_801FE210 */
-MATCH static void Party_LoadAndJoinNinaYoungGarr(void) {
+MATCH static void Party_LoadNinaGarr(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);

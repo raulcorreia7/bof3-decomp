@@ -1,8 +1,12 @@
 /* magic013: one source file; the bytes show no boundary inside this image. */
 #include "magic013_03.h"
 
-static const StepHandlers4 s_BMagicSnapStepHandlers;
-static Callback            s_BMagicSnapWaveStepHandlers[];
+typedef struct BMagicSnapStepHandlers {
+    Callback steps[4];
+} BMagicSnapStepHandlers;
+
+static const BMagicSnapStepHandlers s_BMagicSnapStepHandlers;
+static Callback                     s_BMagicSnapWaveStepHandlers[];
 
 static void BMagic_DispatchEffectModeAt7(void);
 static void func_801EF4F0(void);
@@ -14,10 +18,10 @@ static void BMagic_SnapSparkDraw(void);
 
 /* func_801EEC14 */
 MATCH static void BMagic_SnapTask(void) {
-    StepHandlers4 handlers = s_BMagicSnapStepHandlers;
-    PartyMember*  saved_task;
-    PartyMember*  saved_battler;
-    u8            i;
+    BMagicSnapStepHandlers handlers = s_BMagicSnapStepHandlers;
+    PartyMember*           saved_task;
+    PartyMember*           saved_battler;
+    u8                     i;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
@@ -360,7 +364,7 @@ MATCH static void BMagic_SnapSparkDraw(void) {
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* D_801EEC04 */
-static const StepHandlers4 s_BMagicSnapStepHandlers = {{BMagic_SnapStart, Effect_Pause, BMagic_SnapBuff, Effect_StartOnZeroTick}};
+static const BMagicSnapStepHandlers s_BMagicSnapStepHandlers = {{BMagic_SnapStart, Effect_Pause, BMagic_SnapBuff, Effect_StartOnZeroTick}};
 
 /* D_801F03BC */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_SnapWaveUpdate};

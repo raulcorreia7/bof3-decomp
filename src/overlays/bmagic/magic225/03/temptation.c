@@ -6,10 +6,10 @@ static void BMagic_TemptationDrawFlash(void);
 
 /* func_801EEC14 */
 MATCH static void BMagic_TemptationUpdate(void) {
-    ModeHandlers4 handlers = g_BMagicTemptationModeHandlers;
-    PartyMember*  saved_task;
-    PartyMember*  saved_battler;
-    u8            i;
+    BMagicTemptationModeHandlers handlers = g_BMagicTemptationModeHandlers;
+    PartyMember*                 saved_task;
+    PartyMember*                 saved_battler;
+    u8                           i;
 
     SYS_DISPATCH_BYTE(handlers.modes, SELF(PartyMember)->header.mode);
 

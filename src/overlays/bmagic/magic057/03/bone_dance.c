@@ -1,11 +1,19 @@
 /* magic057: one source file; the bytes show no boundary inside this image. */
 #include "magic057_03.h"
 
-static const StepHandlers4 s_BMagicBoneDanceTaskStepHandlers;
-static const StepHandlers3 s_BMagicBoneDanceEffectModeHandlers;
-static const StepHandlers3 s_BMagicBoneDanceBoneStepHandlers;
-static const StepHandlers3 s_BMagicBoneDanceShakeStepHandlers;
-static const StepHandlers3 s_BMagicBoneDanceGroundStepHandlers;
+typedef struct BMagicBoneDanceTaskStepHandlers {
+    Callback steps[4];
+} BMagicBoneDanceTaskStepHandlers;
+
+typedef struct BMagicBoneDanceStepHandlers {
+    Callback steps[3];
+} BMagicBoneDanceStepHandlers;
+
+static const BMagicBoneDanceTaskStepHandlers s_BMagicBoneDanceTaskStepHandlers;
+static const BMagicBoneDanceStepHandlers     s_BMagicBoneDanceEffectModeHandlers;
+static const BMagicBoneDanceStepHandlers     s_BMagicBoneDanceBoneStepHandlers;
+static const BMagicBoneDanceStepHandlers     s_BMagicBoneDanceShakeStepHandlers;
+static const BMagicBoneDanceStepHandlers     s_BMagicBoneDanceGroundStepHandlers;
 
 /* func_801EEC50 */
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
@@ -27,7 +35,7 @@ MATCH static void BMagic_BoneDanceInit(void) {
 /* Runs the task step that header.step (byte 0x02) selects from s_BMagicBoneDanceTaskStepHandlers. */
 /* func_801EED2C */
 MATCH static void BMagic_BoneDanceTaskUpdate(void) {
-    StepHandlers4 table;
+    BMagicBoneDanceTaskStepHandlers table;
 
     table = s_BMagicBoneDanceTaskStepHandlers;
     SYS_DISPATCH_TASK(table.steps, step, g_Self);
@@ -115,7 +123,7 @@ MATCH static void BMagic_BoneDanceEnd(void) {
 /* Runs the effect routine that header.mode (byte 0x01) selects from s_BMagicBoneDanceEffectModeHandlers. */
 /* func_801EF02C */
 MATCH static void BMagic_BoneDanceEffectUpdate(void) {
-    StepHandlers3 handlers;
+    BMagicBoneDanceStepHandlers handlers;
 
     handlers = s_BMagicBoneDanceEffectModeHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
@@ -124,7 +132,7 @@ MATCH static void BMagic_BoneDanceEffectUpdate(void) {
 /* Runs the bone step that header.step selects with the battle script table set, and draws the bone while its effect is in use. */
 /* func_801EF08C */
 MATCH static void BMagic_BoneDanceBoneUpdate(void) {
-    StepHandlers3 handlers;
+    BMagicBoneDanceStepHandlers handlers;
 
     handlers  = s_BMagicBoneDanceBoneStepHandlers;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
@@ -218,7 +226,7 @@ MATCH static void BMagic_BoneDanceBoneEnd(void) {
 /* Runs the shake step that header.step selects from s_BMagicBoneDanceShakeStepHandlers. */
 /* func_801EF55C */
 MATCH static void BMagic_BoneDanceShakeUpdate(void) {
-    StepHandlers3 handlers;
+    BMagicBoneDanceStepHandlers handlers;
 
     handlers = s_BMagicBoneDanceShakeStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
@@ -304,7 +312,7 @@ MATCH static void Effect_End_801EF81C(void) {
 /* Runs the ground step that header.step selects with the battle script table set, and draws it until the first bone has ended (the task's byte 0x0A is 0). */
 /* func_801EF83C */
 MATCH static void BMagic_BoneDanceGroundUpdate(void) {
-    StepHandlers3 handlers;
+    BMagicBoneDanceStepHandlers handlers;
 
     handlers  = s_BMagicBoneDanceGroundStepHandlers;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
@@ -368,12 +376,12 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801EEC10 */
-static const StepHandlers4 s_BMagicBoneDanceTaskStepHandlers   = {{BMagic_BoneDanceStart, BMagic_BoneDanceWaitShake, BMagic_BoneDanceSpawnBones, BMagic_BoneDanceWaitBones}};
+static const BMagicBoneDanceTaskStepHandlers s_BMagicBoneDanceTaskStepHandlers   = {{BMagic_BoneDanceStart, BMagic_BoneDanceWaitShake, BMagic_BoneDanceSpawnBones, BMagic_BoneDanceWaitBones}};
 /* D_801EEC20 */
-static const StepHandlers3 s_BMagicBoneDanceEffectModeHandlers = {{BMagic_BoneDanceBoneUpdate, BMagic_BoneDanceShakeUpdate, BMagic_BoneDanceGroundUpdate}};
+static const BMagicBoneDanceStepHandlers     s_BMagicBoneDanceEffectModeHandlers = {{BMagic_BoneDanceBoneUpdate, BMagic_BoneDanceShakeUpdate, BMagic_BoneDanceGroundUpdate}};
 /* D_801EEC2C */
-static const StepHandlers3 s_BMagicBoneDanceBoneStepHandlers   = {{BMagic_BoneDanceBoneStart, BMagic_BoneDanceBoneBounce, BMagic_BoneDanceBoneEnd}};
+static const BMagicBoneDanceStepHandlers     s_BMagicBoneDanceBoneStepHandlers   = {{BMagic_BoneDanceBoneStart, BMagic_BoneDanceBoneBounce, BMagic_BoneDanceBoneEnd}};
 /* D_801EEC38 */
-static const StepHandlers3 s_BMagicBoneDanceShakeStepHandlers  = {{BMagic_BoneDanceShakeStart, BMagic_BoneDanceShakeRun, Effect_End_801EF81C}};
+static const BMagicBoneDanceStepHandlers     s_BMagicBoneDanceShakeStepHandlers  = {{BMagic_BoneDanceShakeStart, BMagic_BoneDanceShakeRun, Effect_End_801EF81C}};
 /* D_801EEC44 */
-static const StepHandlers3 s_BMagicBoneDanceGroundStepHandlers = {{BMagic_BoneDanceGroundStart, BMagic_BoneDanceGroundFollow, Effect_End}};
+static const BMagicBoneDanceStepHandlers     s_BMagicBoneDanceGroundStepHandlers = {{BMagic_BoneDanceGroundStart, BMagic_BoneDanceGroundFollow, Effect_End}};

@@ -43,7 +43,7 @@ MATCH static void BMagic_VigorSpawn(void) {
 
 /* func_801EEFE0 */
 MATCH static void BMagic_VigorRunStep(void) {
-    StepHandlers6 handlers;
+    BMagicVigorStepHandlers handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicVigorRunStepHandlers, header.step);
 }

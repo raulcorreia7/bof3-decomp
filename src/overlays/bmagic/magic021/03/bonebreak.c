@@ -6,10 +6,10 @@ static void Effect_DrawScreenFade(void);
 
 /* func_801EEC28 */
 MATCH static void BMagic_BonebreakTask(void) {
-    StepHandlers3 handlers = g_BMagicBonebreakStepHandlers;
-    PartyMember*  saved_task;
-    PartyMember*  saved_battler;
-    u8            i;
+    BMagicBonebreakStepHandlers handlers = g_BMagicBonebreakStepHandlers;
+    PartyMember*                saved_task;
+    PartyMember*                saved_battler;
+    u8                          i;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
@@ -65,7 +65,7 @@ MATCH static void BMagic_BonebreakStart(void) {
 
 /* func_801EF020 */
 MATCH static void BMagic_BonebreakUpdateStep(void) {
-    StepHandlers6 handlers;
+    BMagicBonebreakSequenceStepHandlers handlers;
 
     handlers = D_801EEC10;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

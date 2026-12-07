@@ -1,7 +1,11 @@
 /* magic074: code that recurs in other battle magic overlays. */
 #include "magic074_03.h"
 
-static const StepHandlers3 D_801EEC1C;
+typedef struct BMagicVigorSparkleStepHandlers {
+    Callback steps[3];
+} BMagicVigorSparkleStepHandlers;
+
+static const BMagicVigorSparkleStepHandlers D_801EEC1C;
 
 #include "overlays/bmagic/shared/Effect_LaunchSparkleBurst.inc.c"
 
@@ -39,8 +43,8 @@ MATCH void BMagic_DispatchEffectModeAt1(void) {
 
 /* func_801EF754 */
 MATCH static void BMagic_VigorSparkleUpdate(void) {
-    StepHandlers3 handlers;
-    u8            radius;
+    BMagicVigorSparkleStepHandlers handlers;
+    u8                             radius;
 
     handlers = D_801EEC1C;
     handlers.steps[D_801F20DC->header.step]();
@@ -78,7 +82,7 @@ MATCH static void BMagic_VigorSparkleSwayEnd(void) {
 #include "overlays/bmagic/shared/Effect_SparkleDraw.inc.c"
 
 /* D_801EEC04 */
-const StepHandlers6 g_BMagicVigorRunStepHandlers = {
+const BMagicVigorStepHandlers g_BMagicVigorRunStepHandlers = {
     {BMagic_VigorActorStart, Effect_ReplaceSlotPaletteFade, Effect_FadePaletteIn, Effect_NextStepUnderTickLimit, Effect_FadePoisonedBattlerPalette, Effect_EndRecovery}};
 
-static const StepHandlers3 D_801EEC1C = {{Effect_SparkleLaunch, BMagic_VigorSparkleSway, BMagic_VigorSparkleSwayEnd}};
+static const BMagicVigorSparkleStepHandlers D_801EEC1C = {{Effect_SparkleLaunch, BMagic_VigorSparkleSway, BMagic_VigorSparkleSwayEnd}};

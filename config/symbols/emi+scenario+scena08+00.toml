@@ -42,8 +42,8 @@ Scene_SparksUpdate = { addr = 0x801F8BF8, type = "func", source = "runs the step
 Scene_SparkStepGlow = { addr = 0x801F8CDC, type = "func", source = "brightens the shade for life frames, then advances the spark type" }
 Actor_Wait = { addr = 0x801F8D18, type = "func", source = "Counts the actor wait byte down reloads it at zero and advances the handler index." }
 Scene_SparkStepFly = { addr = 0x801F8D4C, type = "func", source = "speeds the spark along z while brightening, deactivates it at life 0" }
-Trail_Update = { addr = 0x801F8D98, type = "func", source = "Pushes the task position onto a chain of 32 points, projects every point to the screen with its width, and sets each point's angle from the headings to its neighbours." }
-Trail_Draw = { addr = 0x801F90C8, type = "func", source = "Draws the trail as a ribbon: a fan at each end and two shaded POLY_G4 quads between each pair of points that differ on screen; one body shared by scena07, scena08 and area088." }
+Area_TrailUpdate = { addr = 0x801F8D98, type = "func", source = "Pushes the task position onto a chain of 32 points, projects every point to the screen with its width, and sets each point's angle from the headings to its neighbours." }
+Area_TrailDraw = { addr = 0x801F90C8, type = "func", source = "Draws the trail as a ribbon: a fan at each end and two shaded POLY_G4 quads between each pair of points that differ on screen; one body shared by scena07, scena08 and area088." }
 MATH_AverageAngle = { addr = 0x801F9420, type = "func", source = "Averages two 12-bit angles along the shorter arc." }
 GFX_DrawFan = { addr = 0x801F9470, type = "func", source = "Draws a fan of eight semi-transparent POLY_G3 triangles from a screen point, the centre corner shaded by the colour byte; one body shared by scena07, scena08 and area088" }
 Scene_UpdateActorMode_801F95D4 = { addr = 0x801F95D4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
@@ -81,10 +81,10 @@ Scene_Scenario8TestArriveTrigger = { addr = 0x801FE2A0, type = "func", source = 
 Scene_SetPartyWhelp = { addr = 0x801FE698, type = "func", source = "clears the party, streams archives and joins the Whelp with party palettes for the scene" }
 Scene_SetPartyRyuAdult = { addr = 0x801FE6DC, type = "func", source = "clears the party and joins adult Ryu for the scene" }
 Party_JoinGarr = { addr = 0x801FE740, type = "func", source = "Adds Garr to the party." }
-Party_LoadAndJoinRyuGarrAdult = { addr = 0x801FE760, type = "func", source = "Loads the adult Ryu, Garr and Rei archives, empties the party and joins adult Ryu and Garr." }
+Party_LoadRyuGarr = { addr = 0x801FE760, type = "func", source = "Loads the adult Ryu, Garr and Rei archives, empties the party and joins adult Ryu and Garr." }
 Scene_SetPartyRyuAdultGarrNinaAdult = { addr = 0x801FE7AC, type = "func", source = "Streams the EMI family for adult Ryu, Garr and adult Nina, empties g_Game.party_size, joins the three with Party_MemberJoin and restages the party palettes." }
 Party_JoinRyuNinaReiAdult = { addr = 0x801FE800, type = "func", source = "Empties the party and joins adult Ryu, adult Nina and Rei." }
-Party_LoadAndJoinRyuNinaReiAdult = { addr = 0x801FE840, type = "func", source = "Loads the adult Ryu, Nina and Rei archives and joins them." }
+Party_LoadRyuNinaRei = { addr = 0x801FE840, type = "func", source = "Loads the adult Ryu, Nina and Rei archives and joins them." }
 Party_RemoveGarr = { addr = 0x801FE874, type = "func", source = "Removes Garr from the party." }
 g_SceneEntityDispatch = { addr = 0x801FE894, source = "scenario entity dispatch table" }
 g_SceneActorModeHandlers = { addr = 0x801FE8A0, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }

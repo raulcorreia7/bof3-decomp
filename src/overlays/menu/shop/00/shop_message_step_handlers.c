@@ -1,7 +1,8 @@
 #include "shop_00.h"
 
 /* clang-format off */
-void (*g_ShopMessageStepHandlers[SHOP_PANEL0_STATE_COUNT])() = {
+/* D_801E5DB4 */
+Callback g_ShopMessageStepHandlers[SHOP_PANEL0_STATE_COUNT] = {
     Menu_IdleStep,
     UI_PanelSlideOutTask_801E2948,
     UI_PanelSlideInTaskTop_801E2988,

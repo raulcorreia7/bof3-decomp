@@ -76,7 +76,7 @@ MATCH static void BMagic_KyrieStart(void) {
 
 /* func_801EEFBC */
 MATCH static void BMagic_KyrieOrbUpdate(void) {
-    StepHandlers4 handlers;
+    BMagicKyrieOrbStepHandlers handlers;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

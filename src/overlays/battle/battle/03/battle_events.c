@@ -6,11 +6,11 @@ static u8 Battle_IsEventIdle(s8 event_type);
 
 /* func_801DE43C */
 MATCH void Battle_UpdateEvents(void) {
-    StepHandlers5    handlers;
-    u8               group;
-    s8               event_slot;
-    BattleEventSlot* slot;
-    ScratchPad*      sp;
+    BattleEventStepHandlers handlers;
+    u8                      group;
+    s8                      event_slot;
+    BattleEventSlot*        slot;
+    ScratchPad*             sp;
 
     handlers                     = g_BattleEvents;
     g_Battle.outcome.event_flags = 0u;

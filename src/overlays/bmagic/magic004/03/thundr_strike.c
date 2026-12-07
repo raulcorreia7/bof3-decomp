@@ -1,7 +1,11 @@
 /* magic004: one source file; the bytes show no boundary inside this image. */
 #include "magic004_03.h"
 
-static const StepHandlers4 s_BMagicThundrStrikeCopyStepHandlers;
+typedef struct BMagicThundrStrikeCopyStepHandlers {
+    Callback steps[4];
+} BMagicThundrStrikeCopyStepHandlers;
+
+static const BMagicThundrStrikeCopyStepHandlers s_BMagicThundrStrikeCopyStepHandlers;
 
 #include "overlays/bmagic/shared/BMagic_UpdateEffectSteps.inc.c"
 
@@ -204,7 +208,7 @@ MATCH static void func_801EF490(void) {
 
 /* func_801EF910 */
 MATCH static void BMagic_ThundrStrikeCopyUpdate(void) {
-    StepHandlers4 handlers;
+    BMagicThundrStrikeCopyStepHandlers handlers;
 
     handlers = s_BMagicThundrStrikeCopyStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -299,4 +303,4 @@ MATCH static void func_801EFD84(void) {
 }
 
 /* D_801EEC18 */
-static const StepHandlers4 s_BMagicThundrStrikeCopyStepHandlers = {{Effect_SetDuration, BMagic_ThundrStrikeCopyPlay, Effect_LowerTickerStepOnReady, Effect_End_801EFAD4}};
+static const BMagicThundrStrikeCopyStepHandlers s_BMagicThundrStrikeCopyStepHandlers = {{Effect_SetDuration, BMagic_ThundrStrikeCopyPlay, Effect_LowerTickerStepOnReady, Effect_End_801EFAD4}};

@@ -111,7 +111,7 @@ MATCH void SND_XAUpdate(void) {
     s8* mode;
 
     mode = &g_EmiServiceState;
-    g_SndXAStates[*mode]();
+    g_SndXAStateHandlers[*mode]();
     g_SndXAWaitFrames++;
 
     if (g_SndXAStopRequested != 0 && *mode < SND_XA_STATE_PAUSE) {

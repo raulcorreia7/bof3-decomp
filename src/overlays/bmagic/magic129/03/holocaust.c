@@ -1,18 +1,22 @@
 /* magic129: one source file; the bytes show no boundary inside this image. */
 #include "magic129_03.h"
 
-static const StepHandlers3 s_BMagicHolocaustStepHandlers;
-static Callback            s_BMagicHolocaustBeamStepHandlers[];
+typedef struct BMagicHolocaustStepHandlers {
+    Callback steps[3];
+} BMagicHolocaustStepHandlers;
+
+static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers;
+static Callback                          s_BMagicHolocaustBeamStepHandlers[];
 
 static void BMagic_DispatchEffectModeAt5(void);
 static void BMagic_HolocaustSparkDraw(void);
 
 /* func_801EEC10 */
 MATCH static void BMagic_HolocaustTask(void) {
-    StepHandlers3 handlers = s_BMagicHolocaustStepHandlers;
-    PartyMember*  saved_task;
-    PartyMember*  saved_battler;
-    u8            i;
+    BMagicHolocaustStepHandlers handlers = s_BMagicHolocaustStepHandlers;
+    PartyMember*                saved_task;
+    PartyMember*                saved_battler;
+    u8                          i;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
@@ -405,7 +409,7 @@ MATCH static void BMagic_HolocaustSparkDraw(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801EEC04 */
-static const StepHandlers3 s_BMagicHolocaustStepHandlers = {{BMagic_HolocaustStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};
+static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers = {{BMagic_HolocaustStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};
 
 /* D_801F05B4 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_HolocaustBeamUpdate};

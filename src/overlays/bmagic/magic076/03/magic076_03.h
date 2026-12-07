@@ -5,12 +5,19 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern s16                 D_1F800004;
-extern StepHandlers6       D_801EEC04;
-extern const StepHandlers3 D_801EEC1C;
+extern s16 D_1F800004;
+
+typedef struct BMagicReviveStepHandlers {
+    Callback steps[6];
+} BMagicReviveStepHandlers;
+
+ASSERT_SIZE(BMagicReviveStepHandlers, 0x18);
+
+extern BMagicReviveStepHandlers          D_801EEC04;
+extern const BMagicDrawRingsStepHandlers D_801EEC1C;
 /* The number of effects each type spawns. */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect        D_801F04A4[];
+extern BattleEffect                      D_801F04A4[];
 #define BMAGIC_EFFECT_SLOTS D_801F04A4
 #define BMAGIC_EFFECT_COUNT 64
 

@@ -69,7 +69,7 @@ MATCH static void BMagic_SuddenDeathSpawn(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 MATCH void func_801EEF74(void) {
-    StepHandlers5 handlers;
+    BMagicSuddenDeathStepHandlers handlers;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_TASK(handlers.steps, step, g_Self);

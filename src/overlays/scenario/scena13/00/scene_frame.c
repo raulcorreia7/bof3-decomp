@@ -50,7 +50,7 @@ MATCH static void func_801F6FD0(void) {
 
 /* func_801F6FF8 */
 MATCH void Area_DrawScreenTint(void) {
-    Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
+    GFX_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
 
 MATCH static void func_801F70DC(void) {
@@ -149,7 +149,7 @@ MATCH static void func_801F7444(void) {
 
 /* func_801F7484 */
 MATCH static void Scene_DrawScreenTint(void) {
-    Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
+    GFX_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
 
 MATCH static void func_801F7568(void) {

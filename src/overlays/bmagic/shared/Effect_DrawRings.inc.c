@@ -1,8 +1,8 @@
 /* Runs the step handler header.step (byte 0x02) selects, draws the effect's two translucent ring layers and projects the battle range. */
 /* func_801EF8EC (magic076), func_801EF8A4 (magic169) */
 MATCH void Effect_DrawRings(void) {
-    StepHandlers3 handlers = BMagic_EffectStepHandlers;
-    s32           tpage;
+    BMagicDrawRingsStepHandlers handlers = BMagic_EffectStepHandlers;
+    s32                         tpage;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);

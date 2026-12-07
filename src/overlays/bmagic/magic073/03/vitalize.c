@@ -52,7 +52,7 @@ MATCH static void BMagic_VitalizeEnd(void) {
 
 /* func_801EEFF4 */
 MATCH static void BMagic_VitalizeRunStep(void) {
-    StepHandlers6 handlers;
+    BMagicVitalizeStepHandlers handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicVitalizeRunStepHandlers, header.step);
 }

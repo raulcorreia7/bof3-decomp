@@ -2,7 +2,7 @@
 #include "area168_13.h"
 #include "menu/save_data.h"
 
-static void func_801F4158_area168(s32 index, s32 row);
+static void Area_MainHallPanelDraw(s32 index, s32 row);
 
 /* func_801F3D6C */
 MATCH static void Area_MainHallPanelUpdate(void) {
@@ -24,8 +24,8 @@ MATCH static void Area_MainHallPanelStart(void) {
     COORD_INT(scratch->pos.z) = 0;
     scratch->gravity          = 0x28709126;
     scratch->screen_y         = 0;
-    func_801F4158_area168(0, 1);
-    func_801F4158_area168(1, 2);
+    Area_MainHallPanelDraw(0, 1);
+    Area_MainHallPanelDraw(1, 2);
 }
 
 /* func_801F3E18 */
@@ -52,8 +52,8 @@ MATCH static void Area_MainHallPanelWaitParty(void) {
         }
         SELF(Actor)->header.step += 1;
     }
-    func_801F4158_area168(0, 1);
-    func_801F4158_area168(1, 2);
+    Area_MainHallPanelDraw(0, 1);
+    Area_MainHallPanelDraw(1, 2);
 }
 
 /* func_801F3F54 */
@@ -65,8 +65,8 @@ MATCH static void Area_MainHallPanelOpen(void) {
     if (work->screen_y >= 0x80) {
         work->header.step++;
     }
-    func_801F4158_area168(0, 0);
-    func_801F4158_area168(1, 3);
+    Area_MainHallPanelDraw(0, 0);
+    Area_MainHallPanelDraw(1, 3);
 }
 
 /* func_801F3FBC */
@@ -90,8 +90,8 @@ MATCH static void Area_MainHallPanelWaitClear(void) {
     if (!found) {
         SELF(Actor)->header.step += 1;
     }
-    func_801F4158_area168(0, 0);
-    func_801F4158_area168(1, 3);
+    Area_MainHallPanelDraw(0, 0);
+    Area_MainHallPanelDraw(1, 3);
 }
 
 /* func_801F40D8 */
@@ -107,12 +107,12 @@ MATCH static void Area_MainHallPanelClose(void) {
         work              = SELF(Actor);
         work->header.step = 1;
     }
-    func_801F4158_area168(0, 1);
-    func_801F4158_area168(1, 2);
+    Area_MainHallPanelDraw(0, 1);
+    Area_MainHallPanelDraw(1, 2);
 }
 
 /* func_801F4158 */
-MATCH static void func_801F4158_area168(s32 index, s32 row) {
+MATCH static void Area_MainHallPanelDraw(s32 index, s32 row) {
     POLY_FT4* prim;
     long      depth;
     long      flag;

@@ -46,6 +46,36 @@ typedef union BattleChoicePanel {
 
 ASSERT_SIZE(BattleChoicePanel, 0x24);
 
+typedef struct BattleEffectStepHandlers {
+    Callback steps[3];
+} BattleEffectStepHandlers;
+
+ASSERT_SIZE(BattleEffectStepHandlers, 0x0C);
+
+typedef struct BattleSelectionEffectModeHandlers {
+    Callback modes[4];
+} BattleSelectionEffectModeHandlers;
+
+ASSERT_SIZE(BattleSelectionEffectModeHandlers, 0x10);
+
+typedef struct BattleChoicePanelModeHandlers {
+    Callback modes[5];
+} BattleChoicePanelModeHandlers;
+
+ASSERT_SIZE(BattleChoicePanelModeHandlers, 0x14);
+
+typedef struct BattleChoicePanelStepHandlers {
+    Callback steps[3];
+} BattleChoicePanelStepHandlers;
+
+ASSERT_SIZE(BattleChoicePanelStepHandlers, 0x0C);
+
+typedef struct BattleGeneListStepHandlers {
+    Callback steps[5];
+} BattleGeneListStepHandlers;
+
+ASSERT_SIZE(BattleGeneListStepHandlers, 0x14);
+
 /* FAKE: the callers pass the counter as volatile and the delta as s32, which the real prototype (u16*, s16) lacks. */
 #define Char_AddStat                   ((s16 (*)(volatile u16*, s32))Char_AddStat)
 
@@ -308,106 +338,106 @@ ASSERT_SIZE(BattleTemplateStats, 0x78);
 extern u32 g_BattleWorkCell;
 
 /* D_80096994 */
-extern StepHandlers3   g_BattleGeneIconStepHandlers;
-extern StepHandlers3   D_800969A0;
-extern StepHandlers3   D_800969AC;
+extern BattleEffectStepHandlers      g_BattleGeneIconStepHandlers;
+extern BattleEffectStepHandlers      D_800969A0;
+extern BattleEffectStepHandlers      D_800969AC;
 /* D_800969B8 */
-extern StepHandlers3   g_BattleCommandGridIconStepHandlers;
+extern BattleEffectStepHandlers      g_BattleCommandGridIconStepHandlers;
 /* D_800969E4 */
-extern ModeHandlers5   g_BattleChoicePanelModeHandlers;
+extern BattleChoicePanelModeHandlers g_BattleChoicePanelModeHandlers;
 /* D_800969F8 */
-extern StepHandlers3   g_BattleAPPanelStepHandlers;
-extern volatile u8     D_80096A04[4];
+extern BattleChoicePanelStepHandlers g_BattleAPPanelStepHandlers;
+extern volatile u8                   D_80096A04[4];
 /* D_80096A08 */
-extern StepHandlers3   g_BattleChoiceBoxesStepHandlers;
+extern BattleChoicePanelStepHandlers g_BattleChoiceBoxesStepHandlers;
 /* D_80096A14 */
-extern StepHandlers5   g_BattleGeneListStepHandlers;
+extern BattleGeneListStepHandlers    g_BattleGeneListStepHandlers;
 /* Main-executable battle state consumed by target-local lifts. */
-extern char            D_80096A28[];
-extern char            D_80096A2C[];
+extern char                          D_80096A28[];
+extern char                          D_80096A2C[];
 /* D_80096A34 */
-extern StepHandlers3   g_BattleCommandListStepHandlers;
+extern BattleChoicePanelStepHandlers g_BattleCommandListStepHandlers;
 /* D_80096A40 */
-extern StepHandlers3   g_BattleCommandGridStepHandlers;
-extern char            D_80096A54[];
+extern BattleChoicePanelStepHandlers g_BattleCommandGridStepHandlers;
+extern char                          D_80096A54[];
 /* D_800B43B8 */
-extern Callback        g_BattleAttackCommandStepHandlers[7];
+extern Callback                      g_BattleAttackCommandStepHandlers[7];
 /* D_800B43D4 */
-extern Callback        g_BattleAbilityCommandStepHandlers[17];
-extern Callback        g_BattleExamineStepHandlers[4];
+extern Callback                      g_BattleAbilityCommandStepHandlers[17];
+extern Callback                      g_BattleExamineStepHandlers[4];
 /* D_800B4428 */
-extern Callback        g_BattleItemCommandStepHandlers[12];
+extern Callback                      g_BattleItemCommandStepHandlers[12];
 /* D_800B4458 */
-extern Callback        g_BattleItemTargetModeHandlers[5];
+extern Callback                      g_BattleItemTargetModeHandlers[5];
 /* D_800B446C */
-extern Callback        g_BattleItemTargetSideModeHandlers[4];
+extern Callback                      g_BattleItemTargetSideModeHandlers[4];
 /* D_800B447C */
-extern Callback        g_BattleEquipChoiceModeHandlers[4];
+extern Callback                      g_BattleEquipChoiceModeHandlers[4];
 /* D_800B448C */
-extern Callback        g_BattleEquipItemModeHandlers[5];
+extern Callback                      g_BattleEquipItemModeHandlers[5];
 /* D_800B44A0 */
-void                   Effect_ShakeScreen(void);
-extern Callback        g_BattleEquipCommandModeHandlers[4];
-extern u8              D_800B44B0[];
-extern u8              D_800B44B8[];
+void                                 Effect_ShakeScreen(void);
+extern Callback                      g_BattleEquipCommandModeHandlers[4];
+extern u8                            D_800B44B0[];
+extern u8                            D_800B44B8[];
 /* D_800B44C8 */
-extern Callback        g_BattleEscapeCommandStepHandlers[3];
-extern Callback        D_800B44D4[4];
+extern Callback                      g_BattleEscapeCommandStepHandlers[3];
+extern Callback                      D_800B44D4[4];
 /* D_800B44E4 */
-extern Callback        g_BattleEscapeScrollModeHandlers[3];
+extern Callback                      g_BattleEscapeScrollModeHandlers[3];
 /* D_800B44F0 */
-extern u8              g_BattleEscapeThresholds[];
+extern u8                            g_BattleEscapeThresholds[];
 /* D_800B44F8 */
-extern u8              g_BattleAbilityEffectIds[];
+extern u8                            g_BattleAbilityEffectIds[];
 /* D_800B46E4 */
 /* D_800B470C */
-extern u8*             g_BattleCategoryEffectIds[4];
+extern u8*                           g_BattleCategoryEffectIds[4];
 /* D_800B471C */
-extern Callback        g_BattleItemEffects[130];
-extern s8              D_800B4924[];
-extern u16             D_800B492C[16];
+extern Callback                      g_BattleItemEffects[130];
+extern s8                            D_800B4924[];
+extern u16                           D_800B492C[16];
 /* Overlay data and routines the sources use; names are the retail addresses. */
 /* D_800B494C */
-extern s16             g_BattleElementHitRates[8];
+extern s16                           g_BattleElementHitRates[8];
 /* D_800B495C */
-extern s16             g_BattleElementDamageRates[8];
+extern s16                           g_BattleElementDamageRates[8];
 /* D_800B496C */
-extern s16             g_BattleHolyHitRates[8];
+extern s16                           g_BattleHolyHitRates[8];
 /* D_800B497C */
-extern s16             g_BattleHealRates[8];
-extern s16             g_BattleDamageVariance[8];
-extern u16*            g_BattleDragonArchives[26][2];
-extern u16             g_BattleDragonArchiveRowsA[6][20];
-extern u16             g_BattleDragonArchiveSoloA[2];
-extern u16             g_BattleDragonArchiveRowB[20];
-extern u16             g_BattleDragonArchiveSoloB[2];
-extern u16             g_BattleDragonArchiveRowsC[6][20];
-extern u8              g_DragonFormMessageIds[28];
+extern s16                           g_BattleHealRates[8];
+extern s16                           g_BattleDamageVariance[8];
+extern u16*                          g_BattleDragonArchives[26][2];
+extern u16                           g_BattleDragonArchiveRowsA[6][20];
+extern u16                           g_BattleDragonArchiveSoloA[2];
+extern u16                           g_BattleDragonArchiveRowB[20];
+extern u16                           g_BattleDragonArchiveSoloB[2];
+extern u16                           g_BattleDragonArchiveRowsC[6][20];
+extern u8                            g_DragonFormMessageIds[28];
 /* D_800B4CAC */
-extern Callback        g_BattleGeneStepHandlers[7];
+extern Callback                      g_BattleGeneStepHandlers[7];
 /* D_800B4CC8 */
-extern Callback        g_BattleGeneLoadModeHandlers[2];
+extern Callback                      g_BattleGeneLoadModeHandlers[2];
 /* D_800B4CD0 */
-extern Callback        g_BattleGeneChoiceModeHandlers[5];
+extern Callback                      g_BattleGeneChoiceModeHandlers[5];
 /* D_800B4CE4 */
-extern Callback        g_BattleGeneLeftListModeHandlers[7];
+extern Callback                      g_BattleGeneLeftListModeHandlers[7];
 /* D_800B4D00 */
-extern Callback        g_BattleGeneGridModeHandlers[5];
+extern Callback                      g_BattleGeneGridModeHandlers[5];
 /* D_800B4D14 */
-extern Callback        g_BattleGeneRightListModeHandlers[7];
+extern Callback                      g_BattleGeneRightListModeHandlers[7];
 /* D_800B4D30 */
-extern Callback        g_BattleGeneStep6ModeHandlers[7];
-extern u8              D_800B4D7C[18][14];
-extern u8              D_800B4E78[5][5];
+extern Callback                      g_BattleGeneStep6ModeHandlers[7];
+extern u8                            D_800B4D7C[18][14];
+extern u8                            D_800B4E78[5][5];
 /* D_800B4E94 */
-extern u8              s_BattleAffinityLevelBonus[5];
-extern u8              D_800B4E99[5];
-extern u8              D_800B4E9E[5];
-extern DragonFormStats g_DragonFormStats[21];
+extern u8                            s_BattleAffinityLevelBonus[5];
+extern u8                            D_800B4E99[5];
+extern u8                            D_800B4E9E[5];
+extern DragonFormStats               g_DragonFormStats[21];
 /* D_800B5008 */
-extern u8              g_BattleFormAbilityIds[21][8];
+extern u8                            g_BattleFormAbilityIds[21][8];
 /* D_800B51E8 */
-extern u16             g_BattleEnemyPanelOrigins[4][2];
+extern u16                           g_BattleEnemyPanelOrigins[4][2];
 
 extern u8          D_800B70AC[];
 extern PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
@@ -1095,10 +1125,10 @@ static inline void Battle_SetSelectionFlag(u32 flag) {
 
 /* Run the handler quad at offset with the spad step. */
 static inline void BattleRunHandlerQuad(s32 offset) {
-    ModeHandlers4 handlers;
-    PartyMember*  work;
+    BattleSelectionEffectModeHandlers handlers;
+    PartyMember*                      work;
 
-    handlers = *(ModeHandlers4*)((Callback*)&g_BattleCommandGridIconStepHandlers + offset);
+    handlers = *(BattleSelectionEffectModeHandlers*)((Callback*)&g_BattleCommandGridIconStepHandlers + offset);
     handlers.modes[SELF(PartyMember)->header.mode]();
     work = SELF(PartyMember);
     if ((work->header.flags != 0u) && (work->header.mode != 0u)) {
@@ -1126,7 +1156,7 @@ void Battle_InitEnemy(u8 enemy_slot, u16 enemy_index, s32 x, s32 y);
 
 void Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 /* Add the queued text message and advance the battle UI state. The member declares temp. */
-#define BATTLE_ADD_MESSAGE_AND_STEP() \
+#define BATTLE_SHOW_COMMAND_MESSAGE() \
     temp = UI_MessageGetText(0x4000); \
     Battle_AddMessage(2, 0xFF, temp); \
     g_Battle.ui_mode += 1;

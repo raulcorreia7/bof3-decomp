@@ -2,7 +2,7 @@
 /* func_801EEC18 (magic068), func_801EEC18 (magic099), func_801EEC18 (magic132) */
 /* func_801EEC18 */
 MATCH static void BMagic_UpdateTaskSteps(void) {
-    StepHandlers5 handlers;
+    BMagicEffectStepHandlers handlers;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);

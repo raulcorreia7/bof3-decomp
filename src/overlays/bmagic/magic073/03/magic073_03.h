@@ -5,9 +5,15 @@
 
 #include "overlays/bmagic/bmagic.h"
 
+typedef struct BMagicVitalizeStepHandlers {
+    Callback steps[6];
+} BMagicVitalizeStepHandlers;
+
+ASSERT_SIZE(BMagicVitalizeStepHandlers, 0x18);
+
 /* D_801EEC04 */
-extern const StepHandlers6 g_BMagicVitalizeRunStepHandlers;
-extern BMagicEffect*       D_801F21F0;
+extern const BMagicVitalizeStepHandlers g_BMagicVitalizeRunStepHandlers;
+extern BMagicEffect*                    D_801F21F0;
 
 u8 func_801F04A4(void);
 

@@ -337,7 +337,7 @@ MATCH static void Party_JoinRyuYoung(void) {
 }
 
 /* func_801FD38C */
-MATCH static void Party_LoadAndJoinMomo(void) {
+MATCH static void Party_LoadMomo(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_MOMO);
@@ -351,7 +351,7 @@ MATCH static void Scene_JoinNinaYoung(void) {
 }
 
 /* func_801FD404 */
-MATCH static void Party_LoadAndJoinPeco(void) {
+MATCH static void Party_LoadPeco(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_PECO, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_PECO);

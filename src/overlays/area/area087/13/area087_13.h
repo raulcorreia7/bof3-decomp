@@ -45,7 +45,7 @@ void Area_SlideScreenX(void);
 void Area_CountHUDBannerHold(void);
 void Area_RaiseHUDBanner(void);
 void Area_RequestRestartOnEntryChange(void);
-void Area_RunStepAndSubStep_801F34D4(void);
+void Area_UpdateHUD(void);
 void Area_SlideHUDBannerLeft(void);
 void Area_StepHUDBannerDown(void);
 void Area_WidenActor(void);

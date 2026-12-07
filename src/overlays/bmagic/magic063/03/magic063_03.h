@@ -5,8 +5,14 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepHandlers5 D_801EEC04;
-extern Callback      D_801F040C[];
+typedef struct BMagicSuddenDeathStepHandlers {
+    Callback steps[5];
+} BMagicSuddenDeathStepHandlers;
+
+ASSERT_SIZE(BMagicSuddenDeathStepHandlers, 0x14);
+
+extern BMagicSuddenDeathStepHandlers D_801EEC04;
+extern Callback                      D_801F040C[];
 
 /* D_801F0440 */
 extern u8 D_801F0454[];

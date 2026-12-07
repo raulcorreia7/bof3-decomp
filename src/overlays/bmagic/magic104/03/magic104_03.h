@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepHandlers4 D_801EEC04;
+extern BMagicCastStepHandlers D_801EEC04;
 
 /* The x and y offset of each of the eight spawned effects. */
 extern Offset2 D_801F08A8[];

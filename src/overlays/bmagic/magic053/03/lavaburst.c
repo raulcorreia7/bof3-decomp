@@ -3,14 +3,18 @@
 
 static void Effect_SetActiveActorMatrix(void);
 
-static const StepHandlers3 s_BMagicLavaburstStepHandlers;
+typedef struct BMagicLavaburstStepHandlers {
+    Callback steps[3];
+} BMagicLavaburstStepHandlers;
+
+static const BMagicLavaburstStepHandlers s_BMagicLavaburstStepHandlers;
 
 /* func_801EEC10 */
 MATCH static void BMagic_LavaburstTask(void) {
-    StepHandlers3 handlers = s_BMagicLavaburstStepHandlers;
-    PartyMember*  saved_task;
-    PartyMember*  saved_battler;
-    u8            i;
+    BMagicLavaburstStepHandlers handlers = s_BMagicLavaburstStepHandlers;
+    PartyMember*                saved_task;
+    PartyMember*                saved_battler;
+    u8                          i;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
@@ -234,4 +238,4 @@ MATCH void BMagic_LavaburstChildEnd(void) {
 #include "overlays/bmagic/shared/Effect_SetActiveActorMatrix.inc.c"
 
 /* D_801EEC04 */
-static const StepHandlers3 s_BMagicLavaburstStepHandlers = {{BMagic_LavaburstStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};
+static const BMagicLavaburstStepHandlers s_BMagicLavaburstStepHandlers = {{BMagic_LavaburstStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};

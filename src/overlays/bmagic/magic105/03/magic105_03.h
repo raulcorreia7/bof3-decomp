@@ -5,17 +5,23 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepHandlers4 D_801EEC04;
+typedef struct BMagicKyrieOrbStepHandlers {
+    Callback steps[4];
+} BMagicKyrieOrbStepHandlers;
+
+ASSERT_SIZE(BMagicKyrieOrbStepHandlers, 0x10);
+
+extern BMagicKyrieOrbStepHandlers D_801EEC04;
 /* The x/y speed pairs the step indexes by the work counter. */
-extern s16           D_801F004C[];
+extern s16                        D_801F004C[];
 /* func_801EF2F0 */
-extern s16           D_801F004E[];
+extern s16                        D_801F004E[];
 /* The ray colours the work counter picks: red, green and blue per row. */
-extern u8            D_801F005C[][3];
+extern u8                         D_801F005C[][3];
 /* The step handlers the bank-swap runner dispatches. */
 /* D_801F0078 */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect  D_801F00A0[];
+extern BattleEffect               D_801F00A0[];
 #define BMAGIC_EFFECT_SLOTS D_801F00A0
 #define BMAGIC_EFFECT_COUNT 64
 

@@ -5,8 +5,14 @@
 
 #include "overlays/bmagic/bmagic.h"
 
+typedef struct BMagicIdentifyStepHandlers {
+    Callback steps[5];
+} BMagicIdentifyStepHandlers;
+
+ASSERT_SIZE(BMagicIdentifyStepHandlers, 0x14);
+
 /* D_801EEC04 */
-extern StepHandlers5 g_BMagicIdentifyStepHandlers;
+extern BMagicIdentifyStepHandlers g_BMagicIdentifyStepHandlers;
 
 /* D_801F0B8C is the twelve-glyph bar four bytes into D_801F0B88, the one-glyph bar. */
 extern u8 D_801F0B64[];

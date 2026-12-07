@@ -1,17 +1,21 @@
 /* magic101: one source file; the bytes show no boundary inside this image. */
 #include "magic101_03.h"
 
-static const StepHandlers5 s_BMagicTyphoonStepHandlers;
-static u16                 D_801EFCC0[];
-static u16                 D_801EFCE0[];
-static Callback            D_801EFCE8[];
+typedef struct BMagicTyphoonStepHandlers {
+    Callback steps[5];
+} BMagicTyphoonStepHandlers;
+
+static const BMagicTyphoonStepHandlers s_BMagicTyphoonStepHandlers;
+static u16                             D_801EFCC0[];
+static u16                             D_801EFCE0[];
+static Callback                        D_801EFCE8[];
 
 static void BMagic_TyphoonDrawFan(void);
 static void BMagic_TyphoonSpiralDraw(void);
 
 /* func_801EEC18 */
 MATCH static void BMagic_TyphoonTask(void) {
-    StepHandlers5 handlers;
+    BMagicTyphoonStepHandlers handlers;
 
     handlers = s_BMagicTyphoonStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
@@ -310,7 +314,7 @@ MATCH static void BMagic_TyphoonSpiralDraw(void) {
 }
 
 /* D_801EEC04 */
-static const StepHandlers5 s_BMagicTyphoonStepHandlers = {{BMagic_TyphoonStart, BMagic_TyphoonHit, Effect_CountDownTimerNextStep, BMagic_TyphoonWait, Effect_MarkDamagedOnZeroTick}};
+static const BMagicTyphoonStepHandlers s_BMagicTyphoonStepHandlers = {{BMagic_TyphoonStart, BMagic_TyphoonHit, Effect_CountDownTimerNextStep, BMagic_TyphoonWait, Effect_MarkDamagedOnZeroTick}};
 
 /* D_801EFCBC */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_TyphoonSpiralRun};

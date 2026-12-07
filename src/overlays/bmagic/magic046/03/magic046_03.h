@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern const StepHandlers3 D_801EEC10;
+extern const BMagicBreathStepHandlers D_801EEC10;
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801EFF3C[];

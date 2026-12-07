@@ -91,7 +91,7 @@ MATCH static void Area_TeepoFlashOut(void) {
 
 /* func_801F2DF4 */
 MATCH static void Area_TeepoDrawScreenTint(s32 blend_mode) {
-    Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, GetTPage(TPAGE_DEPTH_4BIT, blend_mode & BYTE_MASK, FONT_TPAGE_X, FONT_TPAGE_Y));
+    GFX_DrawTintLayer(GFX_LAYER_SCENE_BACK, GetTPage(TPAGE_DEPTH_4BIT, blend_mode & BYTE_MASK, FONT_TPAGE_X, FONT_TPAGE_Y));
 }
 
 /* func_801F2ED8 */

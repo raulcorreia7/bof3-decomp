@@ -10,7 +10,7 @@ BMagic_HowlingTask = { addr = 0x801EEC2C, type = "func", source = "Howling effec
 BMagic_HowlingStart = { addr = 0x801EEC98, type = "func", source = "Howling effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_Hit = { addr = 0x801EF05C, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the selected targets (Battle_MarkDamaged) and advances header.mode (byte 0x01) in magic054 (Howling)." }
 Effect_StartPlaying = { addr = 0x801EF0B8, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic054 (Howling)." }
-Effect_CountDownAndMarkDamaged = { addr = 0x801EF0EC, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic054 (Howling)." }
+Effect_WaitThenDamage = { addr = 0x801EF0EC, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic054 (Howling)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF158, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic054." }
 BMagic_HowlingChildUpdate = { addr = 0x801EF19C, type = "func", source = "Howling effect routine: child run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_HowlingChildStart = { addr = 0x801EF238, type = "func", source = "Howling effect routine: child start. Role read from the body, with the port's routine at the same address as evidence." }

@@ -2,9 +2,17 @@
 #include "magic151_03.h"
 #include "menu/save_data.h"
 
-static const StepHandlers5 s_BMagicAccessionSoloStepHandlers;
-static const StepHandlers5 s_BMagicAccessionMergeStepHandlers;
-static const StepHandlers6 s_BMagicAccessionSequenceStepHandlers;
+typedef struct BMagicAccessionCastStepHandlers {
+    Callback steps[5];
+} BMagicAccessionCastStepHandlers;
+
+typedef struct BMagicAccessionSequenceStepHandlers {
+    Callback steps[6];
+} BMagicAccessionSequenceStepHandlers;
+
+static const BMagicAccessionCastStepHandlers     s_BMagicAccessionSoloStepHandlers;
+static const BMagicAccessionCastStepHandlers     s_BMagicAccessionMergeStepHandlers;
+static const BMagicAccessionSequenceStepHandlers s_BMagicAccessionSequenceStepHandlers;
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -43,7 +51,7 @@ MATCH static void BMagic_AccessionTransformUpdate(void) {
 
 /* func_801EEE38 */
 MATCH static void BMagic_AccessionSoloUpdate(void) {
-    StepHandlers5 handlers;
+    BMagicAccessionCastStepHandlers handlers;
 
     handlers = s_BMagicAccessionSoloStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, sub_step, g_Self);
@@ -152,7 +160,7 @@ MATCH static void BMagic_AccessionTransformEnd(void) {
 
 /* func_801EF318 */
 MATCH static void BMagic_AccessionMergeUpdate(void) {
-    StepHandlers5 handlers;
+    BMagicAccessionCastStepHandlers handlers;
 
     handlers = s_BMagicAccessionMergeStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, sub_step, g_Self);
@@ -265,7 +273,7 @@ MATCH static void BMagic_AccessionEnd(void) {
 
 /* func_801EFA34 */
 MATCH void BMagic_AccessionSequenceUpdate(void) {
-    StepHandlers6 handlers;
+    BMagicAccessionSequenceStepHandlers handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(s_BMagicAccessionSequenceStepHandlers, header.step);
 }
@@ -719,12 +727,13 @@ MATCH void BMagic_AccessionBandGrow(void) {
 #include "overlays/bmagic/shared/Effect_CountDownByTwoAndEnd.inc.c"
 
 /* D_801EEC10 */
-static const StepHandlers5 s_BMagicAccessionSoloStepHandlers = {
+static const BMagicAccessionCastStepHandlers s_BMagicAccessionSoloStepHandlers = {
     {BMagic_AccessionCastStart, BMagic_AccessionCastWait, BMagic_AccessionSoloLoad, BMagic_AccessionSoloShow, BMagic_AccessionTransformEnd}};
 
 /* D_801EEC24 */
-static const StepHandlers5 s_BMagicAccessionMergeStepHandlers = {{BMagic_AccessionCastStart, BMagic_AccessionCastWait, BMagic_AccessionMergeLoad, BMagic_AccessionMerge, BMagic_AccessionTransformEnd}};
+static const BMagicAccessionCastStepHandlers s_BMagicAccessionMergeStepHandlers = {
+    {BMagic_AccessionCastStart, BMagic_AccessionCastWait, BMagic_AccessionMergeLoad, BMagic_AccessionMerge, BMagic_AccessionTransformEnd}};
 
 /* D_801EEC38 */
-static const StepHandlers6 s_BMagicAccessionSequenceStepHandlers = {
+static const BMagicAccessionSequenceStepHandlers s_BMagicAccessionSequenceStepHandlers = {
     {BMagic_AccessionSequenceSpawnBand, BMagic_AccessionSequenceSpawnGlow, BMagic_AccessionSequenceSpawnDome, BMagic_AccessionSequenceWait, func_801EFD80, BMagic_AccessionSequenceEnd}};

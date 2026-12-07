@@ -3,10 +3,10 @@
 
 /* func_801EEC28 */
 MATCH static void BMagic_ReviveUpdate(void) {
-    StepHandlers6 handlers;
-    PartyMember*  saved_task;
-    PartyMember*  saved_battler;
-    u8            i;
+    BMagicReviveStepHandlers handlers;
+    PartyMember*             saved_task;
+    PartyMember*             saved_battler;
+    u8                       i;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);

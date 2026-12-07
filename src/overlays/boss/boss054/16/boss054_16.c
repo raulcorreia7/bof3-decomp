@@ -142,7 +142,7 @@ MATCH void func_800C1D30(void) {
 }
 
 MATCH static void func_800C1D7C(void) {
-    StepHandlers3 handlers;
+    Boss054StepHandlers handlers;
 
     handlers = D_800C182C;
     handlers.steps[SELF(PartyMember)->header.step]();

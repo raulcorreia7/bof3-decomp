@@ -1,8 +1,13 @@
 /* magic065: one source file; the bytes show no boundary inside this image. */
 #include "magic065_00.h"
 
-static void                BMagic_SetTextItemName(u8 item_id, u8 category);
-static const StepHandlers4 s_BMagicPilferCloneStepHandlers;
+static void BMagic_SetTextItemName(u8 item_id, u8 category);
+
+typedef struct BMagicPilferCloneStepHandlers {
+    Callback steps[4];
+} BMagicPilferCloneStepHandlers;
+
+static const BMagicPilferCloneStepHandlers s_BMagicPilferCloneStepHandlers;
 
 #include "overlays/bmagic/shared/BMagic_UpdateRingSteps.inc.c"
 
@@ -131,7 +136,7 @@ MATCH static void BMagic_PilferEndWhenIdle(void) {
 
 /* func_801EF250 */
 MATCH static void BMagic_PilferCloneTask(void) {
-    StepHandlers4 handlers;
+    BMagicPilferCloneStepHandlers handlers;
 
     handlers = s_BMagicPilferCloneStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -190,7 +195,7 @@ MATCH static void BMagic_SetTextItemName(u8 item_id, u8 category) {
 }
 
 /* D_801EEC14 */
-static const StepHandlers4 s_BMagicPilferCloneStepHandlers = {{Effect_SetDuration, BMagic_PilferCloneRun, BMagic_PilferCloneMarkDamaged, Effect_End}};
+static const BMagicPilferCloneStepHandlers s_BMagicPilferCloneStepHandlers = {{Effect_SetDuration, BMagic_PilferCloneRun, BMagic_PilferCloneMarkDamaged, Effect_End}};
 
 s8 D_801EF508[8] = {0, 1, 3, 6, 12, 16, 32, 32};
 

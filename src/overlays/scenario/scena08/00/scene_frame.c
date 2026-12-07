@@ -273,8 +273,8 @@ MATCH static void Scene_SparkEmitterRun(void) {
 
 MATCH static void func_801F7AD0(void) {
     SYS_DISPATCH_TASK(D_801FE8E4, step, g_Self);
-    Trail_Update(SCENA08_TRAIL);
-    Trail_Draw(SCENA08_TRAIL);
+    Area_TrailUpdate(SCENA08_TRAIL);
+    Area_TrailDraw(SCENA08_TRAIL);
 }
 
 MATCH static void func_801F7B2C(void) {

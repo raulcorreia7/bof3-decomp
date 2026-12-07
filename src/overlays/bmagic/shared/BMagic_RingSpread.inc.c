@@ -1,6 +1,6 @@
 /* Moves the effect outward along its angle, raises it, and advances the step when the counter ends; verify every image after a change. */
 /* func_801EFBC4 (magic169), func_801EFC30 (magic076) */
-MATCH static void Effect_SpreadAlongAngleAndStep(void) {
+MATCH static void Effect_RingSpreadRise(void) {
     s32  phase;
     s32  b;
     s16* angle_cell;
@@ -26,7 +26,7 @@ MATCH static void Effect_SpreadAlongAngleAndStep(void) {
 
 /* Moves the effect outward along its angle, raises it, and clears the actor when the counter ends; verify every image after a change. */
 /* func_801EFCF4 (magic169), func_801EFD60 (magic076) */
-MATCH static void Effect_SpreadAlongAngleAndClear(void) {
+MATCH static void Effect_RingSpreadFade(void) {
     s32  phase;
     s32  b;
     s16* angle_cell;

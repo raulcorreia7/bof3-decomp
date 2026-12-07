@@ -1,8 +1,16 @@
 /* magic020: one source file; the bytes show no boundary inside this image. */
 #include "magic020_03.h"
 
-static const StepHandlers8 s_BMagicDisembowelLeadStepHandlers;
-static const StepHandlers3 s_BMagicDisembowelShadowStepHandlers;
+typedef struct BMagicDisembowelLeadStepHandlers {
+    Callback steps[8];
+} BMagicDisembowelLeadStepHandlers;
+
+typedef struct BMagicDisembowelShadowStepHandlers {
+    Callback steps[3];
+} BMagicDisembowelShadowStepHandlers;
+
+static const BMagicDisembowelLeadStepHandlers   s_BMagicDisembowelLeadStepHandlers;
+static const BMagicDisembowelShadowStepHandlers s_BMagicDisembowelShadowStepHandlers;
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
@@ -113,7 +121,7 @@ MATCH static void BMagic_DisembowelEnd(void) {
 
 /* func_801EF3DC */
 MATCH static void BMagic_DisembowelLeadUpdate(void) {
-    StepHandlers8 handlers = s_BMagicDisembowelLeadStepHandlers;
+    BMagicDisembowelLeadStepHandlers handlers = s_BMagicDisembowelLeadStepHandlers;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -220,7 +228,7 @@ MATCH static void Effect_End(void) {
 
 /* func_801EF894 */
 MATCH static void BMagic_DisembowelShadowUpdate(void) {
-    StepHandlers3 handlers;
+    BMagicDisembowelShadowStepHandlers handlers;
 
     handlers = s_BMagicDisembowelShadowStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -341,10 +349,10 @@ MATCH static void func_801EFD88(void) {
 }
 
 /* D_801EEC1C */
-static const StepHandlers8 s_BMagicDisembowelLeadStepHandlers = {
+static const BMagicDisembowelLeadStepHandlers s_BMagicDisembowelLeadStepHandlers = {
     {BMagic_DisembowelLeadStart, BMagic_DisembowelLeadApproach, func_801EF5A4, BMagic_DisembowelLeadWaitSlashes, func_801EF678, func_801EF720, BMagic_DisembowelLeadBrighten, Effect_End}};
 /* D_801EEC3C */
-static const StepHandlers3 s_BMagicDisembowelShadowStepHandlers = {{BMagic_DisembowelShadowStart, BMagic_DisembowelShadowApproach, Effect_End_801EFAD4}};
+static const BMagicDisembowelShadowStepHandlers s_BMagicDisembowelShadowStepHandlers = {{BMagic_DisembowelShadowStart, BMagic_DisembowelShadowApproach, Effect_End_801EFAD4}};
 
 /* D_801EFEB8 */
 Callback g_BMagicEffectModeHandlers[3] = {BMagic_DisembowelLeadUpdate, BMagic_DisembowelShadowUpdate, BMagic_DisembowelSlashRun};

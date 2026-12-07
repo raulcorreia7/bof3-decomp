@@ -38,7 +38,7 @@ MATCH static void Area_ZombieDragonShardsBurst(void) {
 }
 
 /* func_801F2D18 */
-MATCH static void Area_ClearFollowerAndSelf(void) {
+MATCH static void Area_ZombieDragonShardsEnd(void) {
     g_PartyActors[1].header.flags = 0;
     Actor_Clear();
 }
@@ -398,7 +398,7 @@ MATCH static void Area_ZombieDragonDiscEnd(void) {
 
 /* func_801F3BA0 */
 MATCH void Area_DrawScreenTint(void) {
-    Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
+    GFX_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
 
 /* func_801F3C84 */
@@ -1011,7 +1011,7 @@ MATCH static void Area_DoNothing(void) {
 }
 
 /* D_801F56E8 */
-Callback g_AreaZombieDragonShardsModeHandlers[3] = {Area_ZombieDragonShardsStart, Area_ZombieDragonShardsBurst, Area_ClearFollowerAndSelf};
+Callback g_AreaZombieDragonShardsModeHandlers[3] = {Area_ZombieDragonShardsStart, Area_ZombieDragonShardsBurst, Area_ZombieDragonShardsEnd};
 Callback D_801F56F4[2]                           = {Area_ZombieDragonShardFly, Area_ZombieDragonShardDrift};
 /* D_801F56FC */
 Callback g_AreaZombieDragonDiscModeHandlers[7]   = {

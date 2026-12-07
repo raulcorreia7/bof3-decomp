@@ -1,7 +1,11 @@
 /* magic042: one source file; the bytes show no boundary inside this image. */
 #include "magic042_03.h"
 
-static const StepHandlers5 s_BMagicBurstFlareStepHandlers;
+typedef struct BMagicBurstFlareStepHandlers {
+    Callback steps[5];
+} BMagicBurstFlareStepHandlers;
+
+static const BMagicBurstFlareStepHandlers s_BMagicBurstFlareStepHandlers;
 
 static void BMagic_BurstInit(void);
 static void BMagic_BurstDrawGlow(void);
@@ -39,7 +43,7 @@ MATCH static void BMagic_BurstInit(void) {
 
 /* func_801EEDE8 */
 MATCH static void BMagic_BurstFlareUpdate(void) {
-    StepHandlers5 handlers;
+    BMagicBurstFlareStepHandlers handlers;
 
     handlers = s_BMagicBurstFlareStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
@@ -218,7 +222,7 @@ MATCH static void BMagic_BurstDrawGlow(void) {
 }
 
 /* D_801EEC04 */
-static const StepHandlers5 s_BMagicBurstFlareStepHandlers = {{BMagic_BurstFlareStart, BMagic_BurstFlareOpen, BMagic_BurstFlareLengthen, BMagic_BurstFlareGrow, BMagic_BurstFlareEnd}};
+static const BMagicBurstFlareStepHandlers s_BMagicBurstFlareStepHandlers = {{BMagic_BurstFlareStart, BMagic_BurstFlareOpen, BMagic_BurstFlareLengthen, BMagic_BurstFlareGrow, BMagic_BurstFlareEnd}};
 
 /* D_801EFB70 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_BurstFlareUpdate};
