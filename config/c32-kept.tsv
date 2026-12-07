@@ -13,4 +13,3 @@ src/overlays/commu/commu02/08/fairy_casino.c	static-after-extern	Fairy_DrawCellS
 src/overlays/menu/start/08/menu_start.c	conflicting-declaration	D_80148656 has two declarations with different types in this unit's headers; the matching build keeps both, the port shims the view
 src/overlays/menu/start/08/menu_start_items.c	conflicting-qualifiers	D_80148594 is declared with a qualifier in one unit and without it in another; one object keeps one name, the port shims the view
 src/overlays/menu/start/08/menu_start_skills.c	conflicting-declaration	D_80148656 has two declarations with different types in this unit's headers; the matching build keeps both, the port shims the view
-src/overlays/scenario/scena08/00/scene_frame.c	static-after-extern	func_801F81F4 is called before its static definition; a prototype with its narrow parameters moves the bytes (tried), so the call stays implicit

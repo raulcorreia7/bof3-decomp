@@ -171,13 +171,10 @@ src/engine/actor/ops/script_ops_control.c	Script_OpsRunControl	argument-type	pen
 src/engine/actor/task/actor_turn_step.c	Actor_LeaderExamineRecord	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/engine/area/map/area_cell_tiles.c	func_8015684C	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/engine/area/map/area_party_update.c	func_8015A7E8	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/engine/area/map/area_scene_dispatch.c	Area_SceneStepTimer	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/engine/party/character/char_apply_master.c	Char_RebuildStats	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/engine/party/party/party_script_walk.c	Party_ScriptWalkRead	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/area.h	Area_RunBundleObjects	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/area/area042/13/area042_13.c	func_801F37A8	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area047/13/area047_13.c	Area_RingEffectDrawGlow	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/area049/14/area049_14.c	func_801F2DCC	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/area/area067/14/area067_14.c	Area_RippleOpen	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area077/14/area077_14.c	Area_LighthouseScatterStart	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area080/13/area080_13.c	Area_ContestRingWiden	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
@@ -185,24 +182,18 @@ src/overlays/area/area098/13/area098_13.c	Area_DeisBurstFade	argument-type	pendi
 src/overlays/area/area098/13/area098_13.c	Area_DeisBurstFly	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area098/13/area098_13.c	Area_DeisBurstFlyWait	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area098/13/area098_13.c	Area_DeisMoteRise	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/area102/13/area102_13.c	Area_LeaningPillarHurt	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/area/area103/13/area103_13.c	Area_ZubloRingFade	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/area/area103/13/area103_13.c	Area_ZubloSpiralFade	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area103/13/area103_13.c	Area_ZubloSpiralRise	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area104/14/area_tidal_caves.c	func_801F5B24	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area112/13/area112_13.c	Area_RelayChangeArea	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/area/area117/13/area117_13.c	func_801F41D8	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/area/area118/13/area_trigger_boxes.c	func_801F4CD0	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/area/area130/13/area130_13.c	func_801F2C60	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area132/13/area132_13.c	Area_ZubloRingFade	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/area/area135/14/area135_14.c	Area_ShowPlatformActivated	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area135/14/area135_14.c	func_801F529C	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/area140/13/area140_13.c	func_801F35B0	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
+src/overlays/area/area140/13/area140_13.c	func_801F35B0	implicit-declaration	kept: a prototype of Area_CellAllocPrimSlot (returns u16) adds a return mask; the image bytes differ (first differing instruction not measured)
 src/overlays/area/area145/14/area145_14.c	Area_BeamBarrierStart	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/area145/14/area145_14.c	func_801F332C	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/area/area169/13/area_trigger_walk.c	func_801F3628	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/area/area170/13/area170_13.c	Area_HeShellsSetMap	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/area/area171/13/area171_13.c	func_801F3868	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/area/area172/13/area172_13.c	Area_TeepoDrawDebris	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area172/13/area172_13.c	Area_TeepoRingWaitCue	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area174/13/Actor_RunScriptRowStep.h	Area_MyriaRoomTurnRightStep	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
@@ -213,19 +204,18 @@ src/overlays/area/area188/13/area188_13.c	Area_BlackShipLaunchFly	argument-type	
 src/overlays/area/area188/13/area188_13.c	Area_BlackShipLaunchFlyWait	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area189/13/area189_13.c	Area_DesertMapLeaderStart	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/area/area189/13/area189_13.c	Area_DesertMapStepArrive	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/area/area199/13/area199_13.c	Area_DrawRisingGlow	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
+src/overlays/area/area199/13/area199_13.c	Area_DrawRisingGlow	implicit-declaration	kept: a prototype of Area_EndSaveDiscDraw (u8 shade) narrows the argument; the image bytes differ (first differing instruction not measured)
 src/overlays/area/shared/Area_DrawRadialLight.inc.c	Area_DrawRadialLight	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/area/shared/Area_FloorTiles.inc.c	Area_FloorTilesDraw	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/shared/Area_TorchTurnUpdate.inc.c	Area_StartTurn	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/area/shared/Area_WalkByPad.inc.c	Area_SteelBeachWalkLeaderByPad	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/area/shared/Area_WalkByPad.inc.c	Area_TidalCavesWalkLeaderByPad	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
+src/overlays/area/shared/Area_WalkByPad.inc.c	Area_SteelBeachWalkLeaderByPad	implicit-declaration	kept: the callee is named by its address (func_801B0DFC, func_801BDF08) while its definition carries another name; not a prototype job
+src/overlays/area/shared/Area_WalkByPad.inc.c	Area_TidalCavesWalkLeaderByPad	implicit-declaration	kept: the callee is named by its address (func_801B0DFC, func_801BDF08) while its definition carries another name; not a prototype job
 src/overlays/battle/batl_end/00/battle_victory.c	Battle_EndVictoryScreen	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/battle/battle/03/battle_ability_select.c	Battle_TurnAbilityStart	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/battle/battle/03/battle_ability_select.c	Battle_TurnItemStart	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/battle/battle/03/battle_ailments.c	Battle_GhostApply	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/battle/battle/15/battle_damage_rules.c	Battle_PickAbility	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/battle/battle/15/battle_damage_rules.c	Battle_RollKyrieHit	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/battle/battle/15/battle_menu_draw.c	Battle_DrawGeneList	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
+src/overlays/battle/battle/15/battle_menu_draw.c	Battle_DrawGeneList	implicit-declaration	kept: a prototype of Battle_DrawSelectionFrame (s16/u8 parameters) narrows the arguments; the image grows and no longer links
 src/overlays/battle/battle/15/battle_menu_draw.c	func_800B2C90	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/bmagic/bmagic.h	BMagic_FrostWait	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/bmagic/bmagic.h	BMagic_IceblastEnd	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
@@ -233,7 +223,6 @@ src/overlays/bmagic/magic001/00/nue_stomp.c	BMagic_NueStompChildBegin	implicit-d
 src/overlays/bmagic/magic006/03/mind_sword.c	BMagic_MindSwordBladeFly	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/bmagic/magic008/00/magic008_00.h	BMagic_SkillStrikeTwoBlowsHit	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/bmagic/magic009/03/chlorine.c	BMagic_ChlorineCloudStart	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/bmagic/magic009/03/magic009_03.h	Effect_SetDuration	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/bmagic/magic012/00/blitz.c	BMagic_BlitzBoltDrift	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/bmagic/magic012/00/blitz.c	BMagic_BlitzBoltSeek	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/bmagic/magic015/00/flying_kick.c	BMagic_ChargeImageRise	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
@@ -286,12 +275,8 @@ src/overlays/bmagic/magic222/03/bmagic_combustion.c	BMagic_CombustionWavePlace	i
 src/overlays/bmagic/magic223/03/tempest.c	BMagic_TempestEnd	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/bmagic/shared/Effect_PoisonFade.inc.c	Effect_FadePoisonedBattlerPalette	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/bmagic/shared/Effect_QueueEntry.inc.c	Effect_QueueEntry	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/bmagic/shared/Effect_SparkleSteps.inc.c	Effect_SparkleFade	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/boss/boss.h	Boss_ChooseBattleEnding	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/boss/boss.h	Boss_ChooseBattleEndingSet2	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/boss/boss.h	func_800C20A8	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/boss/boss002/16/boss002_16.c	Boss_ChooseBattleEnding	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/boss/boss002/16/boss002_16.c	func_800C191C	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
+src/overlays/boss/boss002/16/boss002_16.c	func_800C191C	implicit-declaration	kept: a prototype of Actor_Run (s8/u8 parameters) narrows the arguments; the image grows and no longer links
 src/overlays/boss/boss014/16/boss014_16.c	Boss_EndBattle	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/boss/boss015/16/boss015_16.c	Boss_EndBattle	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/boss/boss018/16/boss018_16.c	Boss_ChooseBattleEnding	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
@@ -302,7 +287,7 @@ src/overlays/boss/boss028/16/boss028_16.c	Boss_EndBattle	implicit-declaration	th
 src/overlays/boss/boss029/16/boss029_16.c	Boss_EndBattle	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/boss/boss033/16/boss033_16.c	Boss_ChooseBattleEnding	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/boss/boss033/16/boss033_16.c	func_800C1AF8	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/boss/boss033/16/boss033_16.c	func_800C1BD4	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
+src/overlays/boss/boss033/16/boss033_16.c	func_800C1BD4	implicit-declaration	kept: a prototype of Actor_Run (s8/u8 parameters) narrows the arguments; the image grows and no longer links
 src/overlays/boss/boss033/16/boss033_16.c	func_800C20CC	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/boss/boss033/16/boss033_16.c	func_800C20CC	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/boss/boss034/16/boss034_16.c	func_800C199C	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
@@ -313,15 +298,12 @@ src/overlays/boss/boss055/16/boss055_16.c	func_800C27E8	implicit-declaration	the
 src/overlays/boss/shared/Boss_EndBattleSet2.inc.c	Boss_EndBattle	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/boss/shared/Boss_RaiseEffectPlaying.inc.c	Boss_RaiseEffectPlaying	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/commu/commu01/07/fairy_scene.c	Fairy_DrawChannelBox	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/commu/commu02/08/fairy_casino.c	Fairy_DrawFairySlotRow	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
+src/overlays/commu/commu02/08/fairy_casino.c	Fairy_DrawFairySlotRow	implicit-declaration	kept: a prototype of Fairy_DrawCellSprite (s16 parameters) narrows the arguments; the image bytes differ (first differing instruction not measured)
 src/overlays/commu/commu02/08/fairy_casino.c	Fairy_NameFairyEntryEdit	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/commu/commu02/08/fairy_casino.c	Fairy_NameFairyPick	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/menu/bate/00/equip_windows.c	Menu_DrawCharacterWindow	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/menu/shared/Menu_DrawExperienceWindow.inc.c	Menu_DrawExpWindow	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/menu/shared/Menu_DrawExperienceWindow.inc.c	Menu_DrawExpWindow	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/menu/shared/SAVE_DrawPortTabs.inc.c	SAVE_DrawPortTabs	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/menu/shisu/00/menu_windows.c	Menu_DrawCharacterWindow	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/menu/shisu/00/menu_windows.c	Menu_DrawCharacterWindow	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/menu/shop/00/menu_inn_rest.c	Shop_CampRestRestoreArea	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/menu/shop/00/menu_party_swap.c	func_801DF00C	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/menu/shop/00/menu_windows.c	Menu_DrawCharacterWindow	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
@@ -342,31 +324,13 @@ src/overlays/scenario/sce15ef0/00/sce15ef0_00.c	Scene_Scenario15FanDrawBeams	arg
 src/overlays/scenario/sce15ef1/00/orb_effect.c	Scene_Scenario15OrbFade	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/sce15ef1/00/orb_effect.c	Scene_Scenario15OrbFly	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/sce15ef1/00/orb_effect.c	Scene_Scenario15OrbFlyWait	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/scenario/sce15ef1/00/shards_and_ring.c	Scene_Scenario15OrbDrawSparks	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/scenario/sce15ef1/00/shards_and_ring.c	Scene_Scenario15OrbDrawTrail	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/scenario/sce15ef2/00/sce15ef2_00.c	Scene_Scenario15RedGradientFadeIn	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/sce15ef3/00/sce15ef3_00.c	Scene_Scenario15RedGradientFadeIn	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena00/00/dauna_mine_adult.c	Scene_DaunaMineAdultPart1Run	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena00/00/dauna_mine_whelp.c	Scene_DaunaMineWhelpPart1Run	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena01/00/cedar_woods_house.c	Scene_CedarWoodsHousePart1Run	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena01/00/cedar_woods_house.c	Scene_CedarWoodsHousePart4Run	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena01/00/rooftop_confrontation.c	Scene_RooftopConfrontationRun	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
+src/overlays/scenario/sce15ef2/00/sce15ef2_00.c	Scene_Scenario15RedGradientFadeIn	implicit-declaration	kept: a prototype of Scene_DrawRedGradient (s8 parameter) narrows the argument; the image grows and no longer links
+src/overlays/scenario/sce15ef3/00/sce15ef3_00.c	Scene_Scenario15RedGradientFadeIn	implicit-declaration	kept: a prototype of Scene_DrawRedGradient (s8 parameter) narrows the argument; the image grows and no longer links
 src/overlays/scenario/scena01/00/scene_frame.c	func_801F8050	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/scenario/scena02/00/balio_sunder.c	Scene_BalioSunderPart1Run	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena02/00/battle_10.c	Scene_Battle10Run	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena02/00/battle_11.c	Scene_Battle11Run	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena02/00/battle_8.c	Scene_Battle8Part1Run	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena02/00/battle_9.c	Scene_Battle9Run	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena02/00/manor_roof.c	Scene_ManorRoofRun	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena02/00/scenario_triggers.c	func_801FB868	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena03/00/scena03_00.h	Scene_SetFlagThenContinue	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/scenario/scena04/00/scene_frame.c	Scene_ParticlesDrawAll	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/scena04/00/scene_frame.c	Scene_PathSpawnParticles	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/scena04/00/scene_frame.c	func_801F6F2C	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/scenario/scena05/00/contest_first_fight.c	Scene_ContestFirstFightRun	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena05/00/contest_outer.c	Scene_ContestOuterPart1Run	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena05/00/garr_fight.c	Scene_GarrFightPart1Run	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena05/00/scene_frame.c	Scene_ModeEnterArea	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/scenario/scena07/00/battle_30.c	Scene_Battle30Part2Run	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/scenario/scena07/00/fairy_village_dolphin.c	Scene_FairyVillageDolphinRun	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/scenario/scena07/00/scena07_00.h	Scene_TurnBurst	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
@@ -375,23 +339,14 @@ src/overlays/scenario/scena07/00/scene_frame.c	Scene_DrawBurstColumn	argument-ty
 src/overlays/scenario/scena07/00/scene_frame.c	Scene_Mode2Run	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/scenario/scena07/00/scene_frame.c	Scene_ModeEnterArea	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/scenario/scena07/00/scene_frame.c	func_801F90F4	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/scenario/scena08/00/scena08_00.h	Scene_SparkleStart	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena09/00/hidden_factory.c	Scene_HiddenFactoryPart3Run	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena09/00/momo_tower.c	Scene_MomoTowerPart1Run	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/scenario/scena09/00/scene_frame.c	func_801F75BC	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/scena10/00/scena10_00.c	Scene_Mode1Run	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/scenario/scena10/00/scena10_00.c	Scene_Mode7Run	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/scenario/scena10/00/scena10_00.c	Scene_ModeEnterArea	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/scenario/scena10/00/scena10_00.c	Scene_PartsWindowsShow	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/scenario/scena10/00/scena10_00.c	func_801F7C34	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/scenario/scena10/00/scena10_00.c	func_801FCD80	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/scenario/scena11/00/ingredient_hunt.c	Scene_IngredientHuntRun	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena12/00/scenario_triggers.c	func_801FB864	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/scenario/scena14/00/scene_frame.c	Scene_ModeEnterArea	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/scenario/scena15/00/scenario_triggers.c	Scene_Mode6Run	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
-src/overlays/scenario/scena15/00/scene_frame.c	func_801FA6BC	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
 src/overlays/scenario/scena16/00/scene_setup.c	func_801F8358	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/scenario.h	Scene_Scenario15RedGradientFadeOut	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/scenario/shared/Scene_AdvanceBandMotion.h	Scene_BandGrow	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/shared/Scene_AdvanceBandMotion.h	Scene_BandShrink	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/shared/Trail_Run.inc.c	Trail_Draw	implicit-declaration	pending implicit: the callee has a definition; add its prototype where the build allows
