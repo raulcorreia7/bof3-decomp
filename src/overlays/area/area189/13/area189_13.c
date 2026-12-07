@@ -5,6 +5,9 @@
 #include <abs.h>
 #include "area/map.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(189);
+
 static void func_801F2DE0(void);
 static void Area_CellSetTexture(s32 texture, POLY_FT4* prim);
 static void Area_DesertMapSkyFollow(void);
