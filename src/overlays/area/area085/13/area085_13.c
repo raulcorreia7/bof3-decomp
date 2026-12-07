@@ -1,6 +1,8 @@
 /* area085: one source file; the bytes show no boundary inside this image. */
 #include "area085_13.h"
 
+static void Area_AngelTowerGarrFightFadePalette(s32 delta);
+
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(85);
 
@@ -302,7 +304,7 @@ MATCH static void Area_AngelTowerGarrFightFadePaletteDown(void) {
 }
 
 /* func_801F3C3C */
-MATCH void Area_AngelTowerGarrFightFadePalette(s32 delta) {
+MATCH static void Area_AngelTowerGarrFightFadePalette(s32 delta) {
     u16* src;
     u16* dest;
     u16  color;
