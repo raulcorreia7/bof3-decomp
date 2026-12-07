@@ -39,6 +39,7 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 - Count readability debt, gate touched files: `tools/quality.py`, `--queue`, `--diff BASE`, `--markdown [--update]` ([quality](#quality))
 - List every function's linkage and what differs: `tools/linkage_audit.py [--tsv PATH]`; make the extern functions only their own file uses `static`, one image-verified transaction each: `tools/static_transactions.py TSV PREFIX LOG.json`
 - Check every source compiles as 32-bit C: `tools/check_c32.py [--list]`
+- Check every function's signature against its callers (host gcc `-Wreturn-type -Wcast-function-type -Wuninitialized`): `tools/check_hazards.py [--list] [--count]`
 - Check type loss between two revisions: `tools/typeloss.py HEAD~5 HEAD`
 - Format: `meson compile -C build/meson format` (or `tools/format.sh`) ([toolchain: commands](../docs/toolchain.md#commands))
 - Write the progress report: `meson compile -C build/meson report` ([toolchain: commands](../docs/toolchain.md#commands))
@@ -137,6 +138,7 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 | `names`         | a new name carries an 8-digit address, a listed legacy one is gone, an added line (not one the change also removes, as when files fold into one unit) names a parameter `argN`, a changed image keeps an address-named layout row for a named symbol, or a renamed `func_<ADDR>` loses its `/* func_<ADDR> */` comment or its symbol row | none |
 | `linkage`       | a function is `static` where a header, another unit or another image's table needs it extern; a header prototype has no body, symbol row or INCLUDE_ASM; a call has no header prototype; two headers differ on a signature; a header holds a non-inline body; a function has a prototype inside a .c, two header prototypes in one unit, no header prototype for a user in another file, an empty-parentheses prototype, or is `static` while another file uses it (a row of `config/linkage-kept.tsv` with a reason excuses one) | none       |
 | `c32`           | a source does not compile as plain 32-bit C with the host gcc (a row of `config/c32-kept.tsv` with a reason excuses one; a stale row fails; skipped without a 32-bit gcc) | compiler   |
+| `hazards`       | a function returns no value its callers read, is called through a cast to another function type, or reads a value no path sets (a row of `config/signature-kept.tsv` with a reason excuses one; `pending` rows mark families not processed yet; a stale row fails; skipped without a 32-bit gcc) | compiler   |
 | `portability`   | a platform `#if` (MATCHING, port, compiler, OS), dialect syntax (`__attribute__`, `asm`, `typeof`, a statement expression) or a raw RAM, scratchpad or hardware address outside `mem.h` and `match.h` (a row of `config/portability-kept.tsv` with a reason excuses one; a count that differs fails) | none       |
 | `addrs`         | a symbol address that `config/symbols/<image>.toml` records on `main` is gone                   | none       |
 | `kept`          | a named helper, define, global, type, member or function is lost or degraded; a `FAKE_` name may go | none       |

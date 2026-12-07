@@ -56,7 +56,7 @@ MATCH static void BMagic_TimedBlowWait(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Effect_StartPlaying.inc.c"
 
-MATCH s32 func_801EEF3C(void) {
+MATCH void func_801EEF3C(void) {
     SYS_DISPATCH_BYTE(g_BMagicEffectModeHandlers, SELF(PartyMember)->header.mode);
 }
 

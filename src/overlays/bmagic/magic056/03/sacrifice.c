@@ -62,7 +62,7 @@ MATCH static void BMagic_SacrificeInit(void) {
 }
 
 /* func_801EEF3C */
-MATCH static s32 BMagic_SacrificeEnd(void) {
+MATCH static void BMagic_SacrificeEnd(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         func_800AFC54();

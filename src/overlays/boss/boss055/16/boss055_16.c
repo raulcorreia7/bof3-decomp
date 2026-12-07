@@ -1,7 +1,7 @@
 /* boss055: one source file; the bytes show no boundary inside this image. */
 #include "boss055_16.h"
 
-static void Boss_EnemyScriptMode(u8 index);
+static void Boss_EnemyScriptMode(s32 mode);
 static void Boss_SpawnEnemyEffect(u8 mode, u8 index);
 static void Boss_StartEffectAction(u8 mode, u8 index, u8 value);
 static void func_800C227C(void);
@@ -30,7 +30,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 
     enemy         = g_BattleCurrentEnemy;
     g_Battle.work = 0;
-    EnemyBattler_SetScript(enemy, D_800C34F0, (EnemyScriptCallback)Boss_EnemyScriptMode, D_800C34FC);
+    EnemyBattler_SetScript(enemy, D_800C34F0, Boss_EnemyScriptMode, D_800C34FC);
     enemy->unk_29 = 6;
     enemy->turn.action_flags.value |= BATTLER_ACTION_OWN_MODE;
     Battle_RequestEnemyScript(0);
@@ -249,8 +249,8 @@ MATCH static void func_800C227C(void) {
 }
 
 /* func_800C22F0 */
-MATCH static void Boss_EnemyScriptMode(u8 index) {
-    g_BossEnemyScriptModeHandlers[index]();
+MATCH static void Boss_EnemyScriptMode(s32 mode) {
+    g_BossEnemyScriptModeHandlers[(u8)mode]();
 }
 
 /* func_800C2328 */

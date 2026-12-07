@@ -46,7 +46,7 @@
  * block for the selected entry; no lifted caller names those seven words yet,
  * so they keep the panel-task spelling and the selector pointer it also
  * receives. No generic entry carries this contract. */
-typedef void (*BattlePanelTaskCallback)(s32 panel_arg0, s32 panel_arg1, s32 panel_arg2, s32 panel_arg3, s32 panel_arg4, s32 panel_arg5, s32 panel_arg6, u8* selector);
+typedef void (*BattlePanelTaskCallback)(void* panel_arg0, void* panel_arg1, void* panel_arg2, void* panel_arg3, void* panel_arg4, void* panel_arg5, void* panel_arg6, u8* selector);
 
 /* The panel task's type byte (+0x02) selects one of these eight update
  * handlers; Battle_UpdatePanel copies the table and dispatches. */
@@ -675,7 +675,7 @@ void               Battle_DrawDimOverlay(void);
 void               Battle_DrawFadeTile(s16 x, s16 y, u8 size_index);
 void               Battle_DrawFrameBevel(s16 x, s16 y, s32 bevel_index, s32 shade);
 void               Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 shade);
-void               func_801EA59C(u8* counter, s16* budget_max, u32 unused_a, u32 unused_b, s16* share, u8* budget, s16* step, u8* clear_flag);
+void               func_801EA59C(u8* counter, s16* budget_max, void* unused_a, void* unused_b, s16* share, u8* budget, s16* step, u8* clear_flag);
 /* func_801D9DBC */
 void               Battle_DrawTile(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans);
 /* func_801D9E9C */
@@ -1056,7 +1056,7 @@ void               Battle_BuildTurnOrder(void);
 void               Battle_CancelTurn(u8 battler_index);
 void               Battle_DrawEventPanelFrame(s32 x, s32 y);
 void               Battle_StepGaugeScale(u8* scale, s16* max_value, s16* last_max, s16* value, s16* target, u8* delta, s16* steps, s8* direction);
-void               func_801EA530(u8* active_flag, u32, u32, u32, s16* share, u8* budget, s16* counter, u8* clear_flag);
+void               func_801EA530(u8* active_flag, void*, void*, void*, s16* share, u8* budget, s16* counter, u8* clear_flag);
 extern volatile u8 D_801F0000[];
 /* The effect entry points this overlay calls by their fixed address. */
 void               func_801EEEC8(void);

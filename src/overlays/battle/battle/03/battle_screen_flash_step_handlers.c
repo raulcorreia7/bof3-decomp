@@ -92,9 +92,9 @@ StepHandlers3 g_BattleMemberPanelStepHandlers = {
 /* 0x801D0FEC */
 /* D_801D0FEC */
 BattlePanelTaskStepHandlers g_BattlePanelTaskForwarders = {
-    (BattlePanelTaskCallback)Battle_StepGaugeScale,
-    (BattlePanelTaskCallback)func_801EA530,
-    (BattlePanelTaskCallback)func_801EA59C,
+    Battle_StepGaugeScale,
+    func_801EA530,
+    func_801EA59C,
 };
 
 /* 0x801D0FF8 */

@@ -3,7 +3,7 @@
 
 static void Battle_TickCountdowns(void);
 static u8   Battle_GetActionLock(u8 battler_index);
-static bool Battle_EndRound(void);
+static u8   Battle_EndRound(void);
 static u8   func_801D54F8(void);
 static u8   Battle_RecoverPartySleep(void);
 static u8   Battle_RecoverEnemySleep(void);
@@ -11,7 +11,7 @@ static u8   Battle_RecoverPartyConfusion(void);
 static u8   Battle_RecoverEnemyConfusion(void);
 static u8   Battle_ApplyPartyPoison(void);
 static u8   Battle_ApplyTurnDamage(void);
-static s32  Battle_StepBattlers(void);
+static u8   Battle_StepBattlers(void);
 
 /* func_801D3F6C */
 MATCH void Battle_EndEffectLoad(void) {
@@ -407,10 +407,6 @@ MATCH void Battle_RoundEndAdvance(void) {
     *state    = *state + 1;
 }
 
-/* sig-kept: the retail caller tests both results as a byte. */
-#define Battle_EndRound     ((u8 (*)(void))Battle_EndRound)
-#define Battle_StepBattlers ((u8 (*)(void))Battle_StepBattlers)
-
 /* func_801D5024 */
 MATCH void Battle_RoundEndStatuses(void) {
     switch (g_Battle.phase.sub_step) {
@@ -529,13 +525,10 @@ MATCH void Battle_RoundEndStatuses(void) {
     }
 }
 
-#undef Battle_EndRound
-#undef Battle_StepBattlers
-
 /* Ends the round for every sprite slot whose 0x4000 flag is set and whose state reached 3: clears the slot
  * flags, arms the 0x11/6/5 action bytes and opens the round-result overlay. */
 /* func_801D527C */
-MATCH static bool Battle_EndRound(void) {
+MATCH static u8 Battle_EndRound(void) {
     s32 count;
     u8  slot;
 
@@ -905,7 +898,7 @@ MATCH static u8 Battle_ApplyTurnDamage(void) {
  * the countdown is reduced and its state advanced.
  */
 /* func_801D62D8 */
-MATCH static s32 Battle_StepBattlers(void) {
+MATCH static u8 Battle_StepBattlers(void) {
     s32 count;
     u8  index;
     s32 step;

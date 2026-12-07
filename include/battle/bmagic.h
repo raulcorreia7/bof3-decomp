@@ -52,7 +52,7 @@ void Battle_AdvanceUIModeOnPress(void);
 void func_801EEEE4(void);
 void func_801EEF08(void);
 void func_801EEF30(void);
-s32  func_801EEF3C(void);
+void func_801EEF3C(void);
 void func_801EEF48(void);
 void func_801EEF60(void);
 void func_801EEF64(void);

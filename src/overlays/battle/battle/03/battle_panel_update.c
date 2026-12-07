@@ -1,10 +1,10 @@
 /* The battle panels: party, enemy, member, event and message panels. */
 #include "battle_03.h"
 
-static void Battle_DispatchPanelTaskStep(s32 panel_arg0, s32 panel_arg1, s32 panel_arg2, s32 panel_arg3, s32 panel_arg4, s32 panel_arg5, s32 panel_arg6, u8* selector);
+static void Battle_DispatchPanelTaskStep(void* panel_arg0, void* panel_arg1, void* panel_arg2, void* panel_arg3, void* panel_arg4, void* panel_arg5, void* panel_arg6, u8* selector);
 
 static u8   Battle_CountMessageChars(u8* message);
-static void Battle_DispatchPanelTaskStep(s32 panel_arg0, s32 panel_arg1, s32 panel_arg2, s32 panel_arg3, s32 panel_arg4, s32 panel_arg5, s32 panel_arg6, u8* selector);
+static void Battle_DispatchPanelTaskStep(void* panel_arg0, void* panel_arg1, void* panel_arg2, void* panel_arg3, void* panel_arg4, void* panel_arg5, void* panel_arg6, u8* selector);
 static void Battle_LightPanel(void);
 static void Battle_DimPanel(void);
 static void Battle_DrawMessagePanel(void);
@@ -437,7 +437,7 @@ MATCH static void Battle_DimPanel(void) {
 }
 
 /* func_801EA1E0 */
-MATCH static void Battle_DispatchPanelTaskStep(s32 panel_arg0, s32 panel_arg1, s32 panel_arg2, s32 panel_arg3, s32 panel_arg4, s32 panel_arg5, s32 panel_arg6, u8* selector) {
+MATCH static void Battle_DispatchPanelTaskStep(void* panel_arg0, void* panel_arg1, void* panel_arg2, void* panel_arg3, void* panel_arg4, void* panel_arg5, void* panel_arg6, u8* selector) {
     BattlePanelTaskStepHandlers local;
 
     local = g_BattlePanelTaskForwarders;
@@ -505,7 +505,7 @@ MATCH void Battle_StepGaugeScale(u8* scale, s16* max_value, s16* last_max, s16* 
     *value = *target;
 }
 
-MATCH void func_801EA530(u8* active_flag, u32 arg1, u32 arg2, u32 arg3, s16* share, u8* budget, s16* counter, u8* clear_flag) {
+MATCH void func_801EA530(u8* active_flag, void* arg1, void* arg2, void* arg3, s16* share, u8* budget, s16* counter, u8* clear_flag) {
     s16 counter_value;
     u8  budget_value;
 
@@ -522,7 +522,7 @@ MATCH void func_801EA530(u8* active_flag, u32 arg1, u32 arg2, u32 arg3, s16* sha
     }
 }
 
-MATCH void func_801EA59C(u8* counter, s16* budget_max, u32 unused_a, u32 unused_b, s16* share, u8* budget, s16* step, u8* clear_flag) {
+MATCH void func_801EA59C(u8* counter, s16* budget_max, void* unused_a, void* unused_b, s16* share, u8* budget, s16* step, u8* clear_flag) {
     s32 limit;
     s16 step_value;
     u8  counter_value;
