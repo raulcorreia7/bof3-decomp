@@ -35,11 +35,11 @@ ASSERT_SIZE(SpriteRunPart, 0x3);
 
 #define SPRITE_RUN_END 0xFF
 
-/* One 0x28-byte textured-quad record of a panel's quad table: clut index, four vertices, the face
- * normal and four packed uv pairs. */
+/* One 0x28-byte textured-quad record of a 3D panel/area model: clut index, four vertices,
+ * the face normal and four packed uv pairs. */
 typedef struct PanelPiece {
     s16 clut;           /* 0x00 */
-    u16 vertices[4][3]; /* 0x02 */
+    s16 vertices[4][3]; /* 0x02 */
     s16 normal[3];      /* 0x1A */
     u16 uv[4];          /* 0x20 */
 } PanelPiece;
