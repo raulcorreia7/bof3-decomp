@@ -1,6 +1,8 @@
 /* scena07: scene modes. */
 #include "scena07_00.h"
 
+static void Scene_RunActorEvent(void);
+
 static void          Scene_InitSpark(FallingSpark* spark);
 static FallingSpark* Scene_SparkFindFree(void);
 static u8            Scene_SparksUpdate(void);
@@ -454,7 +456,7 @@ MATCH void Scene_SparkDraw(FallingSpark* spark) {
 }
 
 /* func_801F8358 */
-MATCH void Scene_RunActorEvent(void) {
+MATCH static void Scene_RunActorEvent(void) {
     FallingSpark* spark;
     u8            i;
 
@@ -1055,7 +1057,7 @@ MATCH static void func_801FA38C(void) {
 /* func_801FA65C */
 #include "overlays/scenario/shared/Scene_RunFrame.h"
 
-MATCH void func_801FA698(void) {
+MATCH static void func_801FA698(void) {
     D_80144EC0 = 0;
     D_80146872 = 1;
 }
