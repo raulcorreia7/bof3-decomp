@@ -50,6 +50,7 @@ extern DECDCTENV *DecDCTPutEnv(DECDCTENV *env);
 extern int DecDCTBufSize(u_long *bs);
 extern int DecDCTvlc(u_long *bs, u_long *buf);
 extern int DecDCTvlc2(u_long *bs, u_long *buf, DECDCTTAB table);
+extern int DecDCTvlcSize(int size);
 extern int DecDCTvlcSize2(int size);
 extern void DecDCTvlcBuild(u_short *table);
 extern void DecDCTin(u_long *buf, int mode);

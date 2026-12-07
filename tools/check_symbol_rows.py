@@ -39,7 +39,7 @@ from bof3.link import symbols
 from bof3.resolve.layout import read_splat
 
 COMPILER = Path("toolchains/gcc-2.7.2-psx")
-BASE_INCLUDES = ("-Isrc", "-Iinclude", "-Iinclude/psyq")
+BASE_INCLUDES = ("-Isrc", "-Iinclude", "-isystem", "include/psyq")
 LABEL = re.compile(r"^([A-Za-z_]\w*):")
 DEFINING = re.compile(r"^\s*\.(?:comm|lcomm|globl|extern)\s+([A-Za-z_]\w*)")
 WORD_DIRECTIVES = (".word", ".gpword", ".dword", ".half", ".byte")

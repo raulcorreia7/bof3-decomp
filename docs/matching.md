@@ -7,7 +7,7 @@ point to.
 
 ## Route
 
-`tools/worklist.py --order strategy --image <glob>` lists a lane's open functions by payoff:
+`tools/worklist.py --order strategy --image <glob>` lists an image's open functions by payoff:
 promote, twins, near misses, medium shapes, undrafted, hard. Every open function has a draft: start
 from it with `tools/seed.py`, `tools/match.sh`, [diagnose](#diagnose) and [permuter](#permuter).
 After three structurally different tries (another instruction count, call sequence or branch

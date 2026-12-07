@@ -103,8 +103,7 @@ game's own records owns keeps its meaning (`Callback`, `Bank`, `Slot`, `Cell`); 
 `Basis` says where the word comes from. **SDK** is the PlayStation SDK (PsyQ 3.7 headers, counted by
 identifier); **period** is eleven open-source games of the same years (DOOM, Quake, Descent and the
 like: PC code, so weaker evidence for a console game); **owner** is the owner's choice where the
-evidence is silent or points the other way. Counts are unique identifiers; the research is
-`EVIDENCE.md` of the vocabulary lane. A word that no row rejects is allowed where it fits: `Setup`,
+evidence is silent or points the other way. Counts are unique identifiers; a word that no row rejects is allowed where it fits: `Setup`,
 `New`, `Make`, `Delete`, `Do`, `Process`, `Check`, `Test`, `context` and `system` are period words and
 are not rejected; a name does not change to or from them for the word alone.
 
@@ -168,8 +167,8 @@ are not rejected; a name does not change to or from them for the word alone.
 - World map → `WorldMap`; definition: Code and data only the world-map areas use; replaces: `World` in a code name; basis: owner
 - Later-era words → none; definition: `manager`, `controller`, `variant` as a type or an index, `helper`: say what the thing does; replaces: `Manager`, `Controller`, `Variant`, `Helper`; basis: period: `manager` 32 in 2 of 11, `controller` 14, `variant` 18 in 1, `helper` 0; SDK 0. `FairyVariant`, a visual variation, stays
 
-Conventions the owner settled and the period code does not follow; they stay and no lane renames
-them without the owner:
+Conventions the owner settled and the period code does not follow; they stay and no rename
+touches them without the owner:
 
 - `g_` prefix on a global → 1,412 names (89% of globals); period code: none (63%) or a module prefix (16%); the SDK has none
 - `count` over `num` → `count` 480, `num` 3; period code: `num` 954, `count` 417; `cnt` 46

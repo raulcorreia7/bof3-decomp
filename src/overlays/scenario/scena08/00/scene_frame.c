@@ -11,6 +11,7 @@
 
 static void Scene_BillboardSpawn(void);
 static void func_801F8534(void);
+static void func_801F81F4(u16 value);
 
 static void          Scene_BillboardsClear(void);
 static s32           Scene_BillboardsRun(void);
