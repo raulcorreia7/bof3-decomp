@@ -99,10 +99,6 @@ MATCH void Fairy_DrawReportFrame(u16 x, u16 y) {
     }
 }
 
-void Fairy_CountReportPages(void);
-void Fairy_BrowseReport(void);
-void Fairy_EndVillageReport(void);
-
 Callback    g_Commu05StepHandlers[3] = {Fairy_CountReportPages, Fairy_BrowseReport, Fairy_EndVillageReport};
 static char s_gap_801D195C[]         = "faeries";
 static char s_gap_801D1964[8]        = "faery";

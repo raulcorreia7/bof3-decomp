@@ -39,4 +39,7 @@ void Effect_SwingCameraAngle(void);
 
 void BMagic_MeteorStrikeUpdate(void);
 
+/* func_801EFD84 */
+void BMagic_MeteorStrikeSlotUpdate(void);
+
 #endif
