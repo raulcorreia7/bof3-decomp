@@ -185,4 +185,16 @@ void Menu_BateStatsCount(void);
 void Menu_BateStatsEnd(void);
 void Menu_RunBateStep3Sub0(void);
 
+/* func_801D0DD8 */
+void Menu_BateStep0(void);
+
+/* func_801D0E04 */
+void Menu_ResetPanels(void);
+
+/* func_801D2070 */
+void Menu_RunBateStep3(void);
+
+/* func_801D0E38 */
+void Menu_UpdateBateStep2(void);
+
 #endif

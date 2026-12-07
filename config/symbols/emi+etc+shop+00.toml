@@ -214,61 +214,61 @@ Menu_MessagePanel = { addr = 0x801E2808, type = "func", source = "panel mode 0 o
 UI_PanelSlideOutTask_801E2948 = { addr = 0x801E2948, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
 UI_PanelSlideInTaskTop_801E2988 = { addr = 0x801E2988, type = "func", source = "same body as emi/etc/game/00@0x80199978 UI_PanelSlideInTaskTop" }
 Menu_CommandsPanel = { addr = 0x801E29C8, type = "func", source = "panel mode 2 of the shop: the command row" }
-UI_PanelSlideOutTask_801E2A30 = { addr = 0x801E2A30, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
+Shop_CommandsPanelSlideOut = { addr = 0x801E2A30, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
 Menu_AdvancePanelY = { addr = 0x801E2A70, type = "func", source = "same body as emi/etc/shisu/00@0x801D320C Menu_AdvancePanelY" }
 Menu_ZennyPanel = { addr = 0x801E2AB0, type = "func", source = "panel mode 1 of the shop: the zenny window" }
 Shop_ZennyPanelSlideOut = { addr = 0x801E2B14, type = "func", source = "Step 1 of g_ShopZennyStepHandlers, referenced nowhere else; its role is the index" }
-Menu_AdvancePanelY_801E2B54 = { addr = 0x801E2B54, type = "func", source = "same body as emi/etc/shisu/00@0x801D320C Menu_AdvancePanelY" }
+Shop_ZennyPanelAdvanceY = { addr = 0x801E2B54, type = "func", source = "same body as emi/etc/shisu/00@0x801D320C Menu_AdvancePanelY" }
 UI_CursorDrawPanel = { addr = 0x801E2B94, type = "func", source = "Draws the menu panel cursor at the x and y of the current task root through UI_CursorDraw." }
 Menu_CursorFramePanel = { addr = 0x801E2BC4, type = "func", source = "panel mode 4 of the shop: the frame drawn around the selected entry" }
 Menu_EquipStatPanel = { addr = 0x801E2C18, type = "func", source = "panel mode 5 of the shop: the equipment stat window" }
-Menu_RetreatPanelX_801E2C9C = { addr = 0x801E2C9C, type = "func", source = "same body as emi/etc/shop/00@0x801E2E30 Menu_RetreatPanelX" }
-UI_PanelSlideRight_801E2CDC = { addr = 0x801E2CDC, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_EquipStatPanelRetreatX = { addr = 0x801E2C9C, type = "func", source = "same body as emi/etc/shop/00@0x801E2E30 Menu_RetreatPanelX" }
+Shop_EquipStatPanelSlideRight = { addr = 0x801E2CDC, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Shop_EquipStatPanelSlideUp = { addr = 0x801E2D1C, type = "func", source = "Step 3 of g_ShopEquipStatStepHandlers, referenced nowhere else; its role is the index" }
 Shop_EquipStatPanelSlideToMember = { addr = 0x801E2D5C, type = "func", source = "Step 4 of g_ShopEquipStatStepHandlers, referenced nowhere else; its role is the index" }
 Menu_EquipmentPanel = { addr = 0x801E2DB4, type = "func", source = "panel mode 6 of the shop: the equipment window" }
 Menu_RetreatPanelX = { addr = 0x801E2E30, type = "func", source = "Picks a random live target by formation weight." }
-UI_PanelSlideRight_801E2E70 = { addr = 0x801E2E70, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_EquipmentPanelSlideRight = { addr = 0x801E2E70, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_ItemsPanel = { addr = 0x801E2EB0, type = "func", source = "panel mode 7 of the shop: the item list" }
 Shop_DrawItems = { addr = 0x801E2F04, type = "func", source = "Draws the shop item rows with price, icon and name, shaded when the item is not affordable and when it is selected." }
-UI_PanelSlideOutOption_801E31C4 = { addr = 0x801E31C4, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
-UI_PanelSlideLeft_801E3204 = { addr = 0x801E3204, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideLeft_801E3244 = { addr = 0x801E3244, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_ItemsPanelSlideOut = { addr = 0x801E31C4, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
+Shop_ItemsPanelSlideLeft = { addr = 0x801E3204, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_ItemsPanelSlideLeft2 = { addr = 0x801E3244, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Shop_DrawBuyCountWindow = { addr = 0x801E3284, type = "func", source = "draws the item name, total price, quantity and held count for the buy count panel (Shop_PanelMode8)" }
 Shop_PanelMode8 = { addr = 0x801E36F8, type = "func", source = "Mode 8 of g_ShopPanelModeHandlers, referenced nowhere else; its role is the index" }
 Menu_InventoryPanel = { addr = 0x801E3720, type = "func", source = "panel mode 9 of the shop: the inventory window" }
-UI_PanelSlideOutOption_801E3774 = { addr = 0x801E3774, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
-UI_PanelSlideLeft_801E37B4 = { addr = 0x801E37B4, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_InventoryPanelSlideOut = { addr = 0x801E3774, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
+Shop_InventoryPanelSlideLeft = { addr = 0x801E37B4, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Shop_DrawSaleWindow = { addr = 0x801E37F4, type = "func", source = "draws the item name, unit price, total and quantity for the sale panel (Shop_PanelMode10)" }
 Shop_PanelMode10 = { addr = 0x801E3B7C, type = "func", source = "Mode 10 of g_ShopPanelModeHandlers, referenced nowhere else; its role is the index" }
 Shop_AbilityStockPanel = { addr = 0x801E3BA4, type = "func", source = "Mode 11 of g_ShopPanelModeHandlers, referenced nowhere else; its role is the index" }
-UI_PanelSlideOutOption_801E3BF8 = { addr = 0x801E3BF8, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
-UI_PanelSlideLeft_801E3C38 = { addr = 0x801E3C38, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideRight_801E3C78 = { addr = 0x801E3C78, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_AbilityStockPanelSlideOut = { addr = 0x801E3BF8, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
+Shop_AbilityStockPanelSlideLeft = { addr = 0x801E3C38, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_AbilityStockPanelSlideRight = { addr = 0x801E3C78, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 UI_PanelSlideLeft = { addr = 0x801E3CB8, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Shop_SkillListPanel = { addr = 0x801E3CF8, type = "func", source = "Mode 12 of g_ShopPanelModeHandlers, referenced nowhere else; its role is the index" }
-UI_PanelSlideOutOption_801E3D4C = { addr = 0x801E3D4C, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
-UI_PanelSlideLeft_801E3D8C = { addr = 0x801E3D8C, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideLeft_801E3DCC = { addr = 0x801E3DCC, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideRight_801E3E0C = { addr = 0x801E3E0C, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_SkillListPanelSlideOut = { addr = 0x801E3D4C, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
+Shop_SkillListPanelSlideLeft = { addr = 0x801E3D8C, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_SkillListPanelSlideEdge = { addr = 0x801E3DCC, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_SkillListPanelSlideRight = { addr = 0x801E3E0C, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_CharacterPanel = { addr = 0x801E3E4C, type = "func", source = "panel mode 13 of the shop: the character window" }
-Menu_RetreatPanelX_801E3EB4 = { addr = 0x801E3EB4, type = "func", source = "same body as emi/etc/shop/00@0x801E2E30 Menu_RetreatPanelX" }
-UI_PanelSlideRight_801E3EF4 = { addr = 0x801E3EF4, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_CharacterPanelRetreatX = { addr = 0x801E3EB4, type = "func", source = "same body as emi/etc/shop/00@0x801E2E30 Menu_RetreatPanelX" }
+Shop_CharacterPanelSlideRight = { addr = 0x801E3EF4, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Shop_PanelMode14 = { addr = 0x801E3F34, type = "func", source = "Mode 14 of g_ShopPanelModeHandlers, referenced nowhere else; its role is the index" }
 Shop_DrawSortWindow = { addr = 0x801E3F5C, type = "func", source = "draws the sort window rows with g_MenuSortWindowHeader and g_MenuSortRowFrame (Shop_PanelMode14)" }
 Shop_PanelMode15 = { addr = 0x801E4224, type = "func", source = "Mode 15 of g_ShopPanelModeHandlers, referenced nowhere else; its role is the index" }
 Shop_Panel15Step1 = { addr = 0x801E4278, type = "func", source = "Step 1 of g_ShopPanel15StepHandlers, referenced nowhere else; its role is the index" }
-UI_PanelSlideRight_801E42B8 = { addr = 0x801E42B8, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideLeft_801E42F8 = { addr = 0x801E42F8, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_Panel15SlideRight = { addr = 0x801E42B8, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_Panel15SlideLeft = { addr = 0x801E42F8, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Shop_CuePanel = { addr = 0x801E4338, type = "func", source = "Mode 16 of g_ShopPanelModeHandlers, referenced nowhere else; its role is the index" }
-UI_PanelSlideOutOption_801E438C = { addr = 0x801E438C, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
-UI_PanelSlideLeft_801E43CC = { addr = 0x801E43CC, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_CuePanelSlideOut = { addr = 0x801E438C, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
+Shop_CuePanelSlideLeft = { addr = 0x801E43CC, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Shop_PanelMode17 = { addr = 0x801E440C, type = "func", source = "Mode 17 of g_ShopPanelModeHandlers, referenced nowhere else; its role is the index" }
-UI_PanelSlideDown_801E4460 = { addr = 0x801E4460, type = "func", source = "the step that slides a menu panel down by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_Panel17SlideDown = { addr = 0x801E4460, type = "func", source = "the step that slides a menu panel down by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Shop_Panel17Step2 = { addr = 0x801E44A0, type = "func", source = "Step 2 of g_ShopPanel17StepHandlers, referenced nowhere else; its role is the index" }
 Shop_SkillInkCountPanel = { addr = 0x801E44E0, type = "func", source = "Mode 18 of g_ShopPanelModeHandlers, referenced nowhere else; its role is the index" }
-UI_PanelSlideOutOption_801E4540 = { addr = 0x801E4540, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
-UI_PanelSlideLeft_801E4580 = { addr = 0x801E4580, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_SkillInkCountPanelSlideOut = { addr = 0x801E4540, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
+Shop_SkillInkCountPanelSlideLeft = { addr = 0x801E4580, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Shop_DrawTypeList = { addr = 0x801E45C0, type = "func", source = "Draws the shop's nine-row type list, dimming the types Shop_IsTypeEnabled rejects; called by Shop_PanelMode15." }
 Shop_IsTypeEnabled = { addr = 0x801E4C2C, type = "func", source = "tests the party menu flag of the item class" }
 Party_HasSkill = { addr = 0x801E4D4C, type = "func", source = "Returns whether item_id is in the seven character item rows or the 128-entry item list." }

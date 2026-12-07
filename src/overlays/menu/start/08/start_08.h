@@ -670,15 +670,15 @@ void        Menu_PanelIdle(void);
 /* func_801E8D60 */
 void        Menu_CharacterPanel(void);
 /* func_801E8EA8 */
-void        UI_PanelSlideRight_801E8EA8(void);
+void        Menu_CharacterPanelSlideRight(void);
 /* func_801E8EE8 */
-void        UI_PanelSlideLeft_801E8EE8(void);
+void        Menu_CharacterPanelSlideEdge(void);
 /* func_801E8F28 */
-void        UI_PanelSlideLeft_801E8F28(void);
+void        Menu_CharacterPanelSlideLeft(void);
 /* func_801E8F68 */
-void        UI_PanelSlideRight_801E8F68(void);
+void        Menu_CharacterPanelSlideRight2(void);
 /* func_801E8FA8 */
-void        UI_PanelSlideUp_801E8FA8(void);
+void        Menu_CharacterPanelSlideUp(void);
 /* func_801E8FE8 */
 void        Menu_CharacterPanelAdvanceY(void);
 /* func_801E9040 */
@@ -686,15 +686,15 @@ void        Menu_CharacterPanelSlideOut(void);
 /* func_801E9080 */
 void        Menu_CharacterPanelClamp(void);
 /* func_801E90C0 */
-void        UI_PanelSlideOutOption_801E90C0(void);
+void        Menu_CharacterPanelSlideOutRight(void);
 /* func_801E9100 */
-void        UI_PanelSlideLeft_801E9100(void);
+void        Menu_CharacterPanelSlideLeft2(void);
 /* func_801E9140 */
 void        Menu_ZennyPanel(void);
 /* func_801E91A4 */
-void        UI_PanelSlideOutOption_801E91A4(void);
+void        Menu_ZennyPanelSlideOut(void);
 /* func_801E91E4 */
-void        UI_PanelSlideLeft_801E91E4(void);
+void        Menu_ZennyPanelSlideLeft(void);
 /* func_801E9224 */
 void        Menu_PlayTimePanel(void);
 /* func_801E9284 */
@@ -704,53 +704,53 @@ void        Menu_PlayTimePanelClamp(void);
 /* func_801E9304 */
 void        Menu_CampIconsPanel(void);
 /* func_801E94D4 */
-void        UI_PanelSlideOutTask_801E94D4(void);
+void        Menu_CampIconsPanelSlideOut(void);
 /* func_801E9514 */
-void        UI_PanelSlideDown_801E9514(void);
+void        Menu_CampIconsPanelSlideDown(void);
 /* func_801E9554 */
 void        Menu_TitlePanel(void);
 /* func_801E964C */
-void        UI_PanelSlideOutTask_801E964C(void);
+void        Menu_TitlePanelSlideOut(void);
 /* func_801E968C */
-void        UI_PanelSlideInTaskTop_801E968C(void);
+void        Menu_TitlePanelSlideIn(void);
 /* func_801E96CC */
 void        Menu_StatsPanel(void);
 /* func_801E9748 */
-void        UI_PanelSlideOutOption_801E9748(void);
+void        Menu_StatsPanelSlideOut(void);
 /* func_801E9788 */
 void        Menu_StatsPanelSlideToCard(void);
 /* func_801E97E0 */
-void        UI_PanelSlideUp_801E97E0(void);
+void        Menu_StatsPanelSlideUp(void);
 /* func_801E9820 */
 void        Menu_StatsPanelAdvanceY(void);
 /* func_801E9878 */
-void        UI_PanelSlideLeft_801E9878(void);
+void        Menu_StatsPanelSlideLeft(void);
 /* func_801E98B8 */
-void        UI_PanelSlideRight_801E98B8(void);
+void        Menu_StatsPanelSlideRight(void);
 /* func_801E98F8 */
 void        Menu_EquipmentPanel(void);
 /* func_801E9974 */
-void        UI_PanelSlideOutOption_801E9974(void);
+void        Menu_EquipmentPanelSlideOut(void);
 /* func_801E99B4 */
-void        UI_PanelSlideLeft_801E99B4(void);
+void        Menu_EquipmentPanelSlideLeft(void);
 /* func_801E99F4 */
 void        Menu_ExperiencePanel(void);
 /* func_801E9A70 */
-void        UI_PanelSlideLeft_801E9A70(void);
+void        Menu_ExperiencePanelSlideLeft(void);
 /* func_801E9AB0 */
-void        UI_PanelSlideRight_801E9AB0(void);
+void        Menu_ExperiencePanelSlideRight(void);
 /* func_801E9AF0 */
 void        Menu_ExperienceNextPanel(void);
 /* func_801E9B6C */
 void        Menu_ExperienceNextPanelSlideOut(void);
 /* func_801E9BAC */
-void        UI_PanelSlideRight_801E9BAC(void);
+void        Menu_ExperienceNextPanelSlideRight(void);
 /* func_801E9BEC */
 void        Menu_MessagePanel(void);
 /* func_801E9D18 */
-void        UI_PanelSlideOutTask_801E9D18(void);
+void        Menu_MessagePanelSlideOut(void);
 /* func_801E9D58 */
-void        UI_PanelSlideInTaskTop_801E9D58(void);
+void        Menu_MessagePanelSlideIn(void);
 /* func_801E9D98 */
 void        Menu_CursorFramePanel(void);
 /* func_801E9DF4 */
@@ -764,13 +764,13 @@ void        Menu_InventoryPanel(void);
 /* func_801E9FB0 */
 void        Menu_InventoryPanelSlideOut(void);
 /* func_801E9FF0 */
-void        UI_PanelSlideRight_801E9FF0(void);
+void        Menu_InventoryPanelSlideRight(void);
 /* func_801EA030 */
-void        UI_PanelSlideOutOption_801EA030(void);
+void        Menu_InventoryPanelSlideOutRight(void);
 /* func_801EA0B0 */
 void        Menu_CommandsPanel(void);
 /* func_801EA118 */
-void        UI_PanelSlideOutTask_801EA118(void);
+void        Menu_CommandsPanelSlideOut(void);
 /* func_801EA158 */
 void        Menu_AdvancePanelY(void);
 /* func_801EA1C8 */
@@ -778,38 +778,38 @@ void        Menu_SortPanel(void);
 /* func_801EA50C */
 void        Menu_EquipComparePanel(void);
 /* func_801EA598 */
-void        UI_PanelSlideOutOption_801EA598(void);
+void        Menu_EquipComparePanelSlideOut(void);
 /* func_801EA5D8 */
-void        UI_PanelSlideLeft_801EA5D8(void);
+void        Menu_EquipComparePanelSlideLeft(void);
 /* func_801EA618 */
-void        UI_PanelSlideLeft_801EA618(void);
+void        Menu_EquipComparePanelSlideEdge(void);
 /* func_801EA658 */
-void        UI_PanelSlideRight_801EA658(void);
+void        Menu_EquipComparePanelSlideRight(void);
 /* func_801EA698 */
 void        Menu_AbilitiesPanel(void);
 /* func_801EA6EC */
-void        UI_PanelSlideOutOption_801EA6EC(void);
+void        Menu_AbilitiesPanelSlideOut(void);
 /* func_801EA72C */
-void        UI_PanelSlideLeft_801EA72C(void);
+void        Menu_AbilitiesPanelSlideLeft(void);
 /* func_801EA76C */
-void        UI_PanelSlideRight_801EA76C(void);
+void        Menu_AbilitiesPanelSlideRight(void);
 /* func_801EA7AC */
-void        UI_PanelSlideLeft_801EA7AC(void);
+void        Menu_AbilitiesPanelSlideEdge(void);
 /* func_801EA7EC */
 void        Menu_EquipChoicePanel(void);
 /* func_801EA840 */
 void        Menu_EquipChoicePanelSlideOut(void);
 /* func_801EA880 */
-void        UI_PanelSlideRight_801EA880(void);
+void        Menu_EquipChoicePanelSlideRight(void);
 /* func_801EA8C0 */
-void        UI_PanelSlideOutOption_801EA8C0(void);
+void        Menu_EquipChoicePanelSlideOutRight(void);
 void        func_801EA900(void);
 /* func_801EA940 */
 void        Menu_PartyListPanel(void);
 /* func_801EA994 */
-void        UI_PanelSlideOutOption_801EA994(void);
+void        Menu_PartyListPanelSlideOut(void);
 /* func_801EA9D4 */
-void        UI_PanelSlideLeft_801EA9D4(void);
+void        Menu_PartyListPanelSlideLeft(void);
 /* func_801EAEC4 */
 void        Menu_GenePanel(void);
 /* func_801EAF98 */
@@ -891,9 +891,9 @@ extern s32             Menu_ScanSaveCards(void);
 /* Menu_ClearSaveSlots */
 extern void            Menu_ClearSaveSlots(void);
 /* func_801EAF18 */
-void                   UI_PanelSlideOutOption_801EAF18(void);
+void                   Menu_GenePanelSlideOut(void);
 /* func_801EAF58 */
-void                   UI_PanelSlideLeft_801EAF58(void);
+void                   Menu_GenePanelSlideLeft(void);
 extern u8              D_801EC3E0[]; /* 6-byte rows: entry count, then up to five entries */
 extern s32             D_801EC488;
 extern u8              D_801EC4A4[];    /* 6-byte rows: entry count, then up to five entries */
