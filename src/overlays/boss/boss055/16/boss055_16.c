@@ -5,22 +5,22 @@
 static void Boss_EnemyScriptMode(s32 mode);
 static void Boss_SpawnEnemyEffect(u8 mode, u8 index);
 static void Boss_StartEffectAction(u8 mode, u8 index, u8 value);
-static void func_800C227C(void);
+static void Boss_CheckMagicDone(void);
 static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
-static void func_800C2780(void);
+static void Boss_InitLowerLayer(void);
 static void func_800C27E8(void);
-static void func_800C28E0(void);
-static void func_800C2948(void);
-static void func_800C2A40(void);
-static void func_800C2AA8(void);
-static void func_800C2BA0(void);
-static void func_800C2C78(void);
-static void func_800C2D2C(void);
-static void func_800C2E04(void);
-static void func_800C2ECC(void);
-static void func_800C2FA4(void);
+static void Boss_InitUpperLayer(void);
+static void Boss_SyncUpperLayer(void);
+static void Boss_InitCoreLayer(void);
+static void Boss_SyncCoreLayer(void);
+static void Boss_InitCastOverlay(void);
+static void Boss_StepCastOverlay(void);
+static void Boss_InitStrikeOverlay(void);
+static void Boss_StepStrikeOverlay(void);
+static void Boss_InitReactOverlay(void);
+static void Boss_StepReactOverlay(void);
 
 /* func_800C1864 */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
@@ -47,7 +47,8 @@ MATCH static void Boss_InitEnemyScript(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_RunStep.inc.c"
 
-MATCH static void func_800C19A4(void) {
+/* func_800C19A4 */
+MATCH static void Boss_StartStance(void) {
     SELF(PartyMember)->param.timer = 1;
     g_Battle.work                  = 0;
     Battle_RequestEnemyScript(0);
@@ -55,7 +56,8 @@ MATCH static void func_800C19A4(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH static void func_800C19FC(void) {
+/* func_800C19FC */
+MATCH static void Boss_EnterIdleMode(void) {
     SELF(PartyMember)->param.timer = 0;
     func_801E30F8();
     SELF(PartyMember)->header.mode++;
@@ -64,9 +66,10 @@ MATCH static void func_800C19FC(void) {
 
 /* func_800C1A48 */
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_UpdateStep2.inc.c"
+#include "overlays/boss/shared/Boss_RunAltStep.inc.c"
 
-MATCH static void func_800C1A8C(void) {
+/* func_800C1A8C */
+MATCH static void Boss_StartStrikeOverlay(void) {
     u8 type;
 
     Boss_StartEffectAction(4, 2, 2);
@@ -75,7 +78,8 @@ MATCH static void func_800C1A8C(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_800C1B08(void) {
+/* func_800C1B08 */
+MATCH static void Boss_TickStrikeSound(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -87,11 +91,12 @@ MATCH static void func_800C1B08(void) {
 }
 
 /* func_800C1B6C */
-MATCH static void Boss_UpdateStep3(void) {
+MATCH static void Boss_RunStrikeStep(void) {
     SYS_DISPATCH_TASK(D_800C35AC, step, g_Self);
 }
 
-MATCH static void func_800C1BB0(void) {
+/* func_800C1BB0 */
+MATCH static void Boss_MarkStrikeTarget(void) {
     Battle_MarkDamaged(g_Battle.target_selector);
     SELF(PartyMember)->header.step++;
 }
@@ -100,11 +105,12 @@ MATCH static void func_800C1BB0(void) {
 #include "overlays/boss/shared/Boss_RaiseEffectPlaying.inc.c"
 
 /* func_800C1C40 */
-MATCH static void Boss_UpdateStep4(void) {
+MATCH static void Boss_RunHitStep(void) {
     SYS_DISPATCH_TASK(D_800C35B4, step, g_Self);
 }
 
-MATCH static void func_800C1C84(void) {
+/* func_800C1C84 */
+MATCH static void Boss_StartHitReact(void) {
     if (g_Battle.action_type != BATTLE_ACTION_ABILITY || (g_Abilities[g_Battle.action_id].targeting_flags & ABILITY_TARGET_FLAG_NO_HIT_REACT)) {
         Boss_StartEffectAction(5, 4, 4);
     }
@@ -127,11 +133,12 @@ MATCH static void Boss_StartDeath(void) {
 }
 
 /* func_800C1D8C */
-MATCH static void Boss_UpdateStep5(void) {
+MATCH static void Boss_RunCastStep(void) {
     SYS_DISPATCH_TASK(D_800C35CC, step, g_Self);
 }
 
-MATCH static u8 func_800C1DD0(void) {
+/* func_800C1DD0 */
+MATCH static u8 Boss_StartCastAction(void) {
     if (!EMI_IsReady()) {
         return 4;
     }
@@ -173,7 +180,8 @@ MATCH static u8 func_800C1DD0(void) {
     func_801E3160();
 }
 
-MATCH static void func_800C1FBC(void) {
+/* func_800C1FBC */
+MATCH static void Boss_TickCastSound(void) {
     u8 count;
 
     SELF(PartyMember)->param.timer = 0;
@@ -189,7 +197,8 @@ MATCH static void func_800C1FBC(void) {
     func_801E3160();
 }
 
-MATCH static void func_800C204C(void) {
+/* func_800C204C */
+MATCH static void Boss_WaitCastAnim(void) {
     u8 result;
 
     result = func_801E3160();
@@ -199,19 +208,22 @@ MATCH static void func_800C204C(void) {
     }
 }
 
-MATCH static void func_800C20A4(void) {
+/* func_800C20A4 */
+MATCH static void Boss_RunMagicAction(void) {
     D_800C35D8[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.mode == 8 && SELF(PartyMember)->header.step < 3) {
-        func_800C227C();
+        Boss_CheckMagicDone();
     }
 }
 
-MATCH static void func_800C2120(void) {
+/* func_800C2120 */
+MATCH static void Boss_StepMagicAnim(void) {
     func_801E3160();
     SELF(PartyMember)->header.step++;
 }
 
-MATCH static void func_800C2158(void) {
+/* func_800C2158 */
+MATCH static void Boss_ConsumeMagicAP(void) {
     u16* state;
 
     func_801E3160();
@@ -224,23 +236,27 @@ MATCH static void func_800C2158(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_800C21E4(void) {
+/* func_800C21E4 */
+MATCH static void Boss_WaitMagicEffect(void) {
     if ((D_801CA71C[g_Battle.action_id].mask & 0x800) == 0) {
         func_801E3160();
     }
 }
 
-MATCH static void func_800C2234(void) {
+/* func_800C2234 */
+MATCH static void Boss_ClearPartSync(void) {
     SELF(PartyMember)->param.timer = 0;
 }
 
-MATCH static void func_800C2244(void) {
+/* func_800C2244 */
+MATCH static void Boss_EndHolocaustAction(void) {
     func_801E567C();
     ACTOR_SET_MODE(2);
     SELF(PartyMember)->header.step = 0;
 }
 
-MATCH static void func_800C227C(void) {
+/* func_800C227C */
+MATCH static void Boss_CheckMagicDone(void) {
     if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
         if (g_Battle.action_id == ABILITY_HOLOCAUST) {
             SELF(PartyMember)->param.timer = 1;
@@ -337,13 +353,15 @@ MATCH static void Boss_UpdateEffectMode(void) {
     g_BossEffectModeHandlers[SELF(PartyMember)->header.mode]();
 }
 
-MATCH static void func_800C2728(void) {
-    Callback steps[2] = {func_800C2780, func_800C27E8};
+/* func_800C2728 */
+MATCH static void Boss_RunLowerLayer(void) {
+    Callback steps[2] = {Boss_InitLowerLayer, func_800C27E8};
 
     steps[SELF(PartyMember)->header.step]();
 }
 
-MATCH static void func_800C2780(void) {
+/* func_800C2780 */
+MATCH static void Boss_InitLowerLayer(void) {
     Area_SceneSelectRecord(0x30D);
     SELF(Actor)->scale_flag   = 0;
     SELF(Actor)->active_flags = 0;
@@ -364,22 +382,25 @@ MATCH static void func_800C27E8(void) {
     Boss_CopyEffectTransform();
 }
 
-MATCH static void func_800C2888(void) {
-    Callback steps[2] = {func_800C28E0, func_800C2948};
+/* func_800C2888 */
+MATCH static void Boss_RunUpperLayer(void) {
+    Callback steps[2] = {Boss_InitUpperLayer, Boss_SyncUpperLayer};
 
     steps[SELF(PartyMember)->header.step]();
 }
 
-MATCH static void func_800C28E0(void) {
+/* func_800C28E0 */
+MATCH static void Boss_InitUpperLayer(void) {
     Area_SceneSelectRecord(0x30C);
     SELF(Actor)->scale_flag   = 0;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->pos.z.fixed  = 0;
-    func_800C2948();
+    Boss_SyncUpperLayer();
     SELF(PartyMember)->header.step++;
 }
 
-MATCH static void func_800C2948(void) {
+/* func_800C2948 */
+MATCH static void Boss_SyncUpperLayer(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1810;
@@ -391,22 +412,25 @@ MATCH static void func_800C2948(void) {
     Boss_CopyEffectTransform();
 }
 
-MATCH static void func_800C29E8(void) {
-    Callback steps[2] = {func_800C2A40, func_800C2AA8};
+/* func_800C29E8 */
+MATCH static void Boss_RunCoreLayer(void) {
+    Callback steps[2] = {Boss_InitCoreLayer, Boss_SyncCoreLayer};
 
     steps[SELF(PartyMember)->header.step]();
 }
 
-MATCH static void func_800C2A40(void) {
+/* func_800C2A40 */
+MATCH static void Boss_InitCoreLayer(void) {
     Area_SceneSelectRecord(0x30C);
     SELF(Actor)->scale_flag   = 0;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->pos.z.fixed  = 0;
-    func_800C2AA8();
+    Boss_SyncCoreLayer();
     SELF(PartyMember)->header.step++;
 }
 
-MATCH static void func_800C2AA8(void) {
+/* func_800C2AA8 */
+MATCH static void Boss_SyncCoreLayer(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C181C;
@@ -418,13 +442,15 @@ MATCH static void func_800C2AA8(void) {
     Boss_CopyEffectTransform();
 }
 
-MATCH static void func_800C2B48(void) {
-    Callback steps[2] = {func_800C2BA0, func_800C2C78};
+/* func_800C2B48 */
+MATCH static void Boss_RunCastOverlay(void) {
+    Callback steps[2] = {Boss_InitCastOverlay, Boss_StepCastOverlay};
 
     steps[SELF(PartyMember)->header.step]();
 }
 
-MATCH static void func_800C2BA0(void) {
+/* func_800C2BA0 */
+MATCH static void Boss_InitCastOverlay(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1828;
@@ -439,7 +465,8 @@ MATCH static void func_800C2BA0(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH static void func_800C2C78(void) {
+/* func_800C2C78 */
+MATCH static void Boss_StepCastOverlay(void) {
     func_801E30F8();
     if (g_BattleEffectBattler->header.mode == 2) {
         Effect_Reset();
@@ -449,13 +476,15 @@ MATCH static void func_800C2C78(void) {
     }
 }
 
-MATCH static void func_800C2CD4(void) {
-    Callback steps[2] = {func_800C2D2C, func_800C2E04};
+/* func_800C2CD4 */
+MATCH static void Boss_RunStrikeOverlay(void) {
+    Callback steps[2] = {Boss_InitStrikeOverlay, Boss_StepStrikeOverlay};
 
     steps[SELF(PartyMember)->header.step]();
 }
 
-MATCH static void func_800C2D2C(void) {
+/* func_800C2D2C */
+MATCH static void Boss_InitStrikeOverlay(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1834;
@@ -470,7 +499,8 @@ MATCH static void func_800C2D2C(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH static void func_800C2E04(void) {
+/* func_800C2E04 */
+MATCH static void Boss_StepStrikeOverlay(void) {
     if (func_801E3160() & BYTE_MASK) {
         g_BattleEffectBattler->header.mode += 1;
         g_BattleEffectBattler->header.step = 0;
@@ -481,13 +511,15 @@ MATCH static void func_800C2E04(void) {
     Boss_CopyEffectTransform();
 }
 
-MATCH static void func_800C2E74(void) {
-    Callback steps[2] = {func_800C2ECC, func_800C2FA4};
+/* func_800C2E74 */
+MATCH static void Boss_RunReactOverlay(void) {
+    Callback steps[2] = {Boss_InitReactOverlay, Boss_StepReactOverlay};
 
     steps[SELF(PartyMember)->header.step]();
 }
 
-MATCH static void func_800C2ECC(void) {
+/* func_800C2ECC */
+MATCH static void Boss_InitReactOverlay(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1840;
@@ -502,7 +534,8 @@ MATCH static void func_800C2ECC(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH static void func_800C2FA4(void) {
+/* func_800C2FA4 */
+MATCH static void Boss_StepReactOverlay(void) {
     if (g_BattleEffectBattler->header.mode == 2) {
         Effect_Reset();
     } else {
@@ -512,14 +545,16 @@ MATCH static void func_800C2FA4(void) {
     }
 }
 
-MATCH static void func_800C2FFC(void) {
+/* func_800C2FFC */
+MATCH static void Boss_RunHolocaustOverlay(void) {
     Callback steps[3];
 
     memcpy(steps, D_800C184C, sizeof(steps));
     steps[SELF(PartyMember)->header.step]();
 }
 
-MATCH static void func_800C305C(void) {
+/* func_800C305C */
+MATCH static void Boss_InitHolocaustOverlay(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1858;
@@ -534,7 +569,8 @@ MATCH static void func_800C305C(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH static void func_800C3134(void) {
+/* func_800C3134 */
+MATCH static void Boss_WaitHolocaustOverlay(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1858;
@@ -547,7 +583,8 @@ MATCH static void func_800C3134(void) {
     Boss_CopyEffectTransform();
 }
 
-MATCH static void func_800C31F0(void) {
+/* func_800C31F0 */
+MATCH static void Boss_EndHolocaustOverlay(void) {
     if (func_801E3160() & BYTE_MASK) {
         g_BattleEffectBattler->header.step += 1;
         Effect_Reset();

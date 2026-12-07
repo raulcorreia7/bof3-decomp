@@ -8,8 +8,10 @@
 
 extern u8       D_800C2744[];
 extern u16      D_800C2750[];
-extern Callback D_800C27B4[];
-extern Callback D_800C27D0[];
+/* D_800C27B4 */
+extern Callback g_BossDiveStepHandlers[];
+/* D_800C27D0 */
+extern Callback g_BossAfterimageStepHandlers[];
 extern u16      g_BossEnemyActions[];
 extern Callback g_BossEnemyScript[];
 

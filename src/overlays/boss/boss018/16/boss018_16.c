@@ -2,25 +2,26 @@
 #include "boss018_16.h"
 
 static void Boss_EnemyScriptMode(s32 mode);
-static void Boss_EnemyScriptMode2(s32 mode);
-static void Boss_EnemyScriptMode3(s32 mode);
-static void Boss_EnemyScriptMode4(s32 mode);
-static void func_800C29AC(s32 base, s32 pattern);
+static void Boss_RunRematchScript(s32 mode);
+static void Boss_RunFinalScript(s32 mode);
+static void Boss_RunBarrierScript(s32 mode);
+static void Boss_SetBarrierTiles(s32 base, s32 pattern);
 static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
-static u8   Boss_RunBattleEventSet2(u32 mode);
-static void Boss_ChooseBattleEndingSet2(void);
-static void Boss_EndBattleSet2(void);
-static u8   Boss_RunBattleEventSet3(u32 mode);
-static void Boss_ChooseBattleEndingSet3(void);
-static void Boss_EndBattleSet3(void);
-static void func_800C2AA4(void);
+static u8   Boss_RunAltEvent(u32 mode);
+static void Boss_ChooseAltEnding(void);
+static void Boss_EndAltBattle(void);
+static u8   Boss_RunThirdEvent(u32 mode);
+static void Boss_ChooseThirdEnding(void);
+static void Boss_EndThirdBattle(void);
+static void Boss_SyncBarrierTiles(void);
 
 /* func_800C184C */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
 
-MATCH static void func_800C1890(void) {
+/* func_800C1890 */
+MATCH static void Boss_InitFirstEncounter(void) {
     EnemyBattler* work;
 
     if (SYS_TestFlag(g_SceneFlags, 53) != 0) {
@@ -30,7 +31,7 @@ MATCH static void func_800C1890(void) {
         SYS_SetFlag(g_SceneFlags, 53);
     }
     work = g_BattleCurrentEnemy;
-    EnemyBattler_SetScript(work, D_800C2C38, Boss_EnemyScriptMode, D_800C2C8C);
+    EnemyBattler_SetScript(work, g_BossFirstScripts, Boss_EnemyScriptMode, g_BossFirstSoundIds);
     ACTOR_SET_MODE(1);
     Script_Request(2);
     Script_AnimStepLoop();
@@ -43,7 +44,8 @@ MATCH static void func_800C1890(void) {
 /* func_800C197C */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
-MATCH void func_800C19B4(void) {
+/* func_800C19B4 */
+MATCH void Boss_RedirectFirstTarget(void) {
     if (g_Game.members[0].u.turn.command.target == 4) {
         g_Battle.target_selector = 5;
     }
@@ -58,11 +60,12 @@ MATCH void Boss_DoNothing_800C19E0(void) {
 }
 
 /* func_800C19E8 */
-MATCH void func_800C19E8(void) {
-    SYS_DISPATCH_TASK(D_800C2CE8, mode, g_Self);
+MATCH void Boss_RunRematchMode(void) {
+    SYS_DISPATCH_TASK(g_BossRematchModeHandlers, mode, g_Self);
 }
 
-MATCH static void func_800C1A2C(void) {
+/* func_800C1A2C */
+MATCH static void Boss_InitRematchScript(void) {
     EnemyBattler* work;
 
     if (SYS_TestFlag(g_SceneFlags, 54) != 0) {
@@ -72,25 +75,26 @@ MATCH static void func_800C1A2C(void) {
         SYS_SetFlag(g_SceneFlags, 54);
     }
     work = g_BattleCurrentEnemy;
-    EnemyBattler_SetScript(work, D_800C2C44, Boss_EnemyScriptMode2, D_800C2C94);
+    EnemyBattler_SetScript(work, g_BossRematchScripts, Boss_RunRematchScript, g_BossRematchSoundIds);
     ACTOR_SET_MODE(1);
     Script_Request(2);
     Script_AnimStepLoop();
 }
 
 /* func_800C1ADC */
-MATCH static void Boss_EndEntrance2(void) {
+MATCH static void Boss_EndRematchEntrance(void) {
     if (Script_AnimStepOnce() != 0) {
         ACTOR_SET_MODE(2);
     }
 }
 
 /* func_800C1B18 */
-MATCH static void Boss_EnemyScriptMode2(s32 mode) {
-    D_800C2D18[(u8)mode]();
+MATCH static void Boss_RunRematchScript(s32 mode) {
+    g_BossRematchScriptHandlers[(u8)mode]();
 }
 
-MATCH static void func_800C1B50(void) {
+/* func_800C1B50 */
+MATCH static void Boss_RedirectRematchTarget(void) {
     if (g_Game.members[0].u.turn.command.target == 4) {
         g_Battle.target_selector = 5;
     }
@@ -106,30 +110,32 @@ MATCH static void Boss_DoNothing_800C1B7C(void) {
 }
 
 /* func_800C1B84 */
-MATCH static void Boss_UpdateMode2(void) {
-    SYS_DISPATCH_TASK(D_800C2D24, mode, g_Self);
+MATCH static void Boss_RunFinalMode(void) {
+    SYS_DISPATCH_TASK(g_BossFinalModeHandlers, mode, g_Self);
 }
 
-MATCH static void func_800C1BC8(void) {
+/* func_800C1BC8 */
+MATCH static void Boss_InitFinalScript(void) {
     if (SYS_TestFlag(g_SceneFlags, 55) != 0) {
         g_BattleCurrentEnemy->hp = D_801FD700;
         g_BattleCurrentEnemy->ap = D_801FD6FE;
     } else {
         SYS_SetFlag(g_SceneFlags, 55U);
     }
-    g_BattleCurrentEnemy->script         = D_800C2C50;
-    g_BattleCurrentEnemy->script_handler = Boss_EnemyScriptMode3;
-    g_BattleCurrentEnemy->sound_ids      = D_800C2C9C;
+    g_BattleCurrentEnemy->script         = g_BossFinalScripts;
+    g_BattleCurrentEnemy->script_handler = Boss_RunFinalScript;
+    g_BattleCurrentEnemy->sound_ids      = g_BossFinalSoundIds;
     SELF(PartyMember)->header.mode       = 2;
     Script_AnimStepLoop();
 }
 
 /* func_800C1C6C */
-MATCH static void Boss_EnemyScriptMode3(s32 mode) {
-    D_800C2D54[(u8)mode]();
+MATCH static void Boss_RunFinalScript(s32 mode) {
+    g_BossFinalScriptHandlers[(u8)mode]();
 }
 
-MATCH static void func_800C1CA4(void) {
+/* func_800C1CA4 */
+MATCH static void Boss_RedirectFinalTarget(void) {
     if (g_Game.members[0].u.turn.command.target == 4) {
         g_Battle.target_selector = 5;
     }
@@ -143,24 +149,26 @@ MATCH void Boss_DoNothing_800C1CC8(void) {
 MATCH void Boss_DoNothing_800C1CD0(void) {
 }
 
-MATCH void func_800C1CD8(void) {
+/* func_800C1CD8 */
+MATCH void Boss_RunBarrierMode(void) {
     if (SELF(Actor)->vars[2] == 4) {
         if (SYS_TestFlag(g_SceneFlags, 52)) {
-            g_BattleCurrentEnemy->script = D_800C2C68;
+            g_BattleCurrentEnemy->script = g_BossRightDamagedScripts;
         } else {
-            g_BattleCurrentEnemy->script = D_800C2C5C;
+            g_BattleCurrentEnemy->script = g_BossRightBarrierScripts;
         }
     } else {
         if (SYS_TestFlag(g_SceneFlags, 51)) {
-            g_BattleCurrentEnemy->script = D_800C2C80;
+            g_BattleCurrentEnemy->script = g_BossLeftDamagedScripts;
         } else {
-            g_BattleCurrentEnemy->script = D_800C2C74;
+            g_BattleCurrentEnemy->script = g_BossLeftBarrierScripts;
         }
     }
-    D_800C2D60[SELF(Actor)->header.mode]();
+    g_BossBarrierModeHandlers[SELF(Actor)->header.mode]();
 }
 
-MATCH void func_800C1DC4(void) {
+/* func_800C1DC4 */
+MATCH void Boss_InitBarrierScript(void) {
     if ((SYS_TestFlag(g_SceneFlags, 30) != 0) || (SYS_TestFlag(g_SceneFlags, 35) != 0)) {
         if (SELF(PartyMember)->slot == 4) {
             g_BattleCurrentEnemy->hp = D_801FD702;
@@ -170,28 +178,29 @@ MATCH void func_800C1DC4(void) {
     }
     if (SELF(PartyMember)->slot == 5) {
         SELF(PartyMember)->facing |= 2;
-        g_BattleCurrentEnemy->script = D_800C2C74;
+        g_BattleCurrentEnemy->script = g_BossLeftBarrierScripts;
     } else {
-        g_BattleCurrentEnemy->script = D_800C2C5C;
+        g_BattleCurrentEnemy->script = g_BossRightBarrierScripts;
     }
-    g_BattleCurrentEnemy->script_handler = Boss_EnemyScriptMode4;
-    g_BattleCurrentEnemy->sound_ids      = D_800C2CA4;
+    g_BattleCurrentEnemy->script_handler = Boss_RunBarrierScript;
+    g_BattleCurrentEnemy->sound_ids      = g_BossBarrierSoundIds;
     SELF(PartyMember)->header.mode       = 2;
     Script_AnimStepLoop();
 }
 
 /* func_800C1EE4 */
 MATCH static void Boss_UpdateStep_800C1EE4(void) {
-    SYS_DISPATCH_TASK(D_800C2D94, step, g_Self);
+    SYS_DISPATCH_TASK(g_BossBarrierHitHandlers, step, g_Self);
 }
 
-MATCH static void func_800C1F28(void) {
+/* func_800C1F28 */
+MATCH static void Boss_CollapseBarrier(void) {
     Script_Select(4);
     Battle_DefeatEnemy();
     if (SELF(PartyMember)->slot == 4) {
-        func_800C29AC(1, 2);
+        Boss_SetBarrierTiles(1, 2);
     } else {
-        func_800C29AC(0, 2);
+        Boss_SetBarrierTiles(0, 2);
     }
     D_801EB66E                         = Area_HeightSample(D_801EB664, D_801EB668);
     COORD_INT(g_Game.members[0].pos.z) = Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed);
@@ -205,7 +214,8 @@ MATCH static void func_800C1F28(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_RunStep.inc.c"
 
-MATCH static void func_800C203C(void) {
+/* func_800C203C */
+MATCH static void Boss_ShakeBarrier(void) {
     Actor* work;
 
     work = g_Self;
@@ -221,8 +231,8 @@ MATCH static void Boss_DoNothing_800C206C(void) {
 }
 
 /* func_800C2074 */
-MATCH static void Boss_EnemyScriptMode4(s32 mode) {
-    D_800C2DB8[(u8)mode]();
+MATCH static void Boss_RunBarrierScript(s32 mode) {
+    g_BossBarrierScriptHandlers[(u8)mode]();
 }
 
 /* func_800C20AC */
@@ -230,7 +240,8 @@ MATCH static void Boss_ClearAction(void) {
     g_Battle.action_type = BATTLE_ACTION_NONE;
 }
 
-MATCH static void func_800C20BC(void) {
+/* func_800C20BC */
+MATCH static void Boss_PlayBarrierHitSE(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
@@ -312,15 +323,15 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_InstallBattleHooksSet2.inc.c"
+#include "overlays/boss/shared/Boss_InstallAltHooks.inc.c"
 
 /* func_800C2430 */
-MATCH static u8 Boss_RunBattleEventSet2(u32 mode) {
+MATCH static u8 Boss_RunAltEvent(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
 }
 
 /* func_800C253C */
-MATCH static void Boss_ChooseBattleEndingSet2(void) {
+MATCH static void Boss_ChooseAltEnding(void) {
     s8 next_step;
 
     if (!(g_Battle.outcome.result & BATTLE_RESULT_VICTORY)) {
@@ -365,7 +376,7 @@ block_11:
 }
 
 /* func_800C265C */
-MATCH static void Boss_EndBattleSet2(void) {
+MATCH static void Boss_EndAltBattle(void) {
     u8* row;
 
     row = D_801EB6B2;
@@ -380,15 +391,15 @@ MATCH static void Boss_EndBattleSet2(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_InstallBattleHooksSet3.inc.c"
+#include "overlays/boss/shared/Boss_InstallThirdHooks.inc.c"
 
 /* func_800C2714 */
-MATCH static u8 Boss_RunBattleEventSet3(u32 mode) {
+MATCH static u8 Boss_RunThirdEvent(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
 }
 
 /* func_800C2820 */
-MATCH static void Boss_ChooseBattleEndingSet3(void) {
+MATCH static void Boss_ChooseThirdEnding(void) {
     s8 step;
 
     if (!(g_Battle.outcome.result & BATTLE_RESULT_VICTORY)) {
@@ -431,7 +442,7 @@ block_11:
 }
 
 /* func_800C292C */
-MATCH static void Boss_EndBattleSet3(void) {
+MATCH static void Boss_EndThirdBattle(void) {
     u8* row;
 
     row = D_801EB6B2;
@@ -447,13 +458,15 @@ MATCH static void Boss_EndBattleSet3(void) {
 
 #include "area/area.h"
 
-MATCH static void func_800C29AC(s32 base, s32 pattern) {
+/* func_800C29AC */
+MATCH static void Boss_SetBarrierTiles(s32 base, s32 pattern) {
     s32 row;
     s32 col;
 
     for (row = 0; row < 2; row++) {
         for (col = 0; col < 2; col++) {
-            MEM_PTR(u32, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE)[(D_800C2DC4[base].y + row) * AREA_MAP_BUNDLE->width + (D_800C2DC4[base].x + col)] = D_800C2DC8[pattern];
+            MEM_PTR(u32, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE)
+            [(g_BossBarrierTileOrigins[base].y + row) * AREA_MAP_BUNDLE->width + (g_BossBarrierTileOrigins[base].x + col)] = g_BossBarrierTilePatterns[pattern];
         }
     }
 }
@@ -475,18 +488,19 @@ MATCH static void func_800C2A40(void) {
     }
 }
 
-MATCH static void func_800C2AA4(void) {
+/* func_800C2AA4 */
+MATCH static void Boss_SyncBarrierTiles(void) {
     if (!(g_BattleEnemyBattlers[1].status & STATUS_KO)) {
         if (g_BattleEnemyBattlers[1].status & STATUS_LOW_HP) {
             SYS_SetFlag(g_SceneFlags, 52);
             SELF_SET(&g_BattleEnemyBattlers[1]);
             Script_Request(3);
-            func_800C29AC(1, 1);
+            Boss_SetBarrierTiles(1, 1);
         } else {
             SYS_ClearFlag(g_SceneFlags, 52);
             SELF_SET(&g_BattleEnemyBattlers[1]);
             Script_Request(2);
-            func_800C29AC(1, 0);
+            Boss_SetBarrierTiles(1, 0);
         }
     }
     if (!(g_BattleEnemyBattlers[2].status & STATUS_KO)) {
@@ -494,12 +508,12 @@ MATCH static void func_800C2AA4(void) {
             SYS_SetFlag(g_SceneFlags, 51);
             SELF_SET(&g_BattleEnemyBattlers[2]);
             Script_Request(3);
-            func_800C29AC(0, 1);
+            Boss_SetBarrierTiles(0, 1);
         } else {
             SYS_ClearFlag(g_SceneFlags, 51);
             SELF_SET(&g_BattleEnemyBattlers[2]);
             Script_Request(2);
-            func_800C29AC(0, 0);
+            Boss_SetBarrierTiles(0, 0);
         }
     }
     D_801EB66E                         = Area_HeightSample(D_801EB664, D_801EB668);
@@ -509,65 +523,85 @@ MATCH static void func_800C2AA4(void) {
     }
 }
 
-u8 D_800C2C38[12] = {0x03, 0x83, 0x04, 0x84, 0x05, 0x85, 0x04, 0x84, 0x03, 0x83, 0x00, 0x00};
+/* D_800C2C38 */
+u8 g_BossFirstScripts[12] = {0x03, 0x83, 0x04, 0x84, 0x05, 0x85, 0x04, 0x84, 0x03, 0x83, 0x00, 0x00};
 
-u8 D_800C2C44[12] = {0x03, 0x83, 0x04, 0x84, 0x05, 0x85, 0x04, 0x84, 0x03, 0x83, 0x00, 0x00};
+/* D_800C2C44 */
+u8 g_BossRematchScripts[12] = {0x03, 0x83, 0x04, 0x84, 0x05, 0x85, 0x04, 0x84, 0x03, 0x83, 0x00, 0x00};
 
-u8 D_800C2C50[12] = {0x03, 0x83, 0x04, 0x84, 0x05, 0x85, 0x04, 0x84, 0x03, 0x83, 0x00, 0x00};
+/* D_800C2C50 */
+u8 g_BossFinalScripts[12] = {0x03, 0x83, 0x04, 0x84, 0x05, 0x85, 0x04, 0x84, 0x03, 0x83, 0x00, 0x00};
 
-u8 D_800C2C5C[12] = {0x82, 0x02, 0x82, 0x02, 0x82, 0x02, 0x82, 0x02, 0x82, 0x02, 0x00, 0x00};
+/* D_800C2C5C */
+u8 g_BossRightBarrierScripts[12] = {0x82, 0x02, 0x82, 0x02, 0x82, 0x02, 0x82, 0x02, 0x82, 0x02, 0x00, 0x00};
 
-u8 D_800C2C68[12] = {0x83, 0x03, 0x83, 0x03, 0x83, 0x03, 0x83, 0x03, 0x83, 0x03, 0x00, 0x00};
+/* D_800C2C68 */
+u8 g_BossRightDamagedScripts[12] = {0x83, 0x03, 0x83, 0x03, 0x83, 0x03, 0x83, 0x03, 0x83, 0x03, 0x00, 0x00};
 
-u8 D_800C2C74[12] = {0x02, 0x82, 0x02, 0x82, 0x02, 0x82, 0x02, 0x82, 0x02, 0x82, 0x00, 0x00};
+/* D_800C2C74 */
+u8 g_BossLeftBarrierScripts[12] = {0x02, 0x82, 0x02, 0x82, 0x02, 0x82, 0x02, 0x82, 0x02, 0x82, 0x00, 0x00};
 
-u8 D_800C2C80[12] = {0x03, 0x83, 0x03, 0x83, 0x03, 0x83, 0x03, 0x83, 0x02, 0x82, 0x00, 0x00};
+/* D_800C2C80 */
+u8 g_BossLeftDamagedScripts[12] = {0x03, 0x83, 0x03, 0x83, 0x03, 0x83, 0x03, 0x83, 0x02, 0x82, 0x00, 0x00};
 
-u16 D_800C2C8C[4] = {0x0602, 0x0602, 0xFFFF, 0xFFFF};
+/* D_800C2C8C */
+u16 g_BossFirstSoundIds[4] = {0x0602, 0x0602, 0xFFFF, 0xFFFF};
 
-u16 D_800C2C94[4] = {0x0602, 0x0602, 0xFFFF, 0xFFFF};
+/* D_800C2C94 */
+u16 g_BossRematchSoundIds[4] = {0x0602, 0x0602, 0xFFFF, 0xFFFF};
 
-u16 D_800C2C9C[4] = {0x0602, 0x0602, 0xFFFF, 0xFFFF};
+/* D_800C2C9C */
+u16 g_BossFinalSoundIds[4] = {0x0602, 0x0602, 0xFFFF, 0xFFFF};
 
-u16 D_800C2CA4[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+/* D_800C2CA4 */
+u16 g_BossBarrierSoundIds[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C2CAC */
-Callback g_BossModeHandlers[12] = {func_800C1890,         Boss_EndEntrance,       Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossModeHandlers[12] = {Boss_InitFirstEncounter, Boss_EndEntrance,       Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                   Battle_EnemyUpdateHit,   Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 /* D_800C2CDC */
-Callback g_BossEnemyScriptModeHandlers[3] = {func_800C19B4, Boss_DoNothing, Boss_DoNothing_800C19E0};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_RedirectFirstTarget, Boss_DoNothing, Boss_DoNothing_800C19E0};
 
-Callback D_800C2CE8[12] = {func_800C1A2C,         Boss_EndEntrance2,      Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                           Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+/* D_800C2CE8 */
+Callback g_BossRematchModeHandlers[12] = {Boss_InitRematchScript, Boss_EndRematchEntrance, Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                          Battle_EnemyUpdateHit,  Battle_EnemyUpdateCast,  Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
-Callback D_800C2D18[3] = {func_800C1B50, Boss_DoNothing_800C1B74, Boss_DoNothing_800C1B7C};
+/* D_800C2D18 */
+Callback g_BossRematchScriptHandlers[3] = {Boss_RedirectRematchTarget, Boss_DoNothing_800C1B74, Boss_DoNothing_800C1B7C};
 
-Callback D_800C2D24[12] = {func_800C1BC8,         Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                           Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+/* D_800C2D24 */
+Callback g_BossFinalModeHandlers[12] = {Boss_InitFinalScript,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                        Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
-Callback D_800C2D54[3] = {func_800C1CA4, Boss_DoNothing_800C1CC8, Boss_DoNothing_800C1CD0};
+/* D_800C2D54 */
+Callback g_BossFinalScriptHandlers[3] = {Boss_RedirectFinalTarget, Boss_DoNothing_800C1CC8, Boss_DoNothing_800C1CD0};
 
-Callback D_800C2D60[13] = {func_800C1DC4,
-                           Battle_EnemyDoNothing,
-                           Battle_EnemyRequestStance,
-                           Battle_EnemyUpdateIdle,
-                           Battle_EnemyModeStartAction,
-                           Battle_EnemyUpdateStrike,
-                           Boss_UpdateStep_800C1EE4,
-                           Battle_EnemyUpdateCast,
-                           Battle_EnemyUpdateAction,
-                           Battle_EnemyRunEscapeStep,
-                           Battle_EnemyDoNothing,
-                           func_801E5288,
-                           Boss_RunStep};
+/* D_800C2D60 */
+Callback g_BossBarrierModeHandlers[13] = {Boss_InitBarrierScript,
+                                          Battle_EnemyDoNothing,
+                                          Battle_EnemyRequestStance,
+                                          Battle_EnemyUpdateIdle,
+                                          Battle_EnemyModeStartAction,
+                                          Battle_EnemyUpdateStrike,
+                                          Boss_UpdateStep_800C1EE4,
+                                          Battle_EnemyUpdateCast,
+                                          Battle_EnemyUpdateAction,
+                                          Battle_EnemyRunEscapeStep,
+                                          Battle_EnemyDoNothing,
+                                          func_801E5288,
+                                          Boss_RunStep};
 
-Callback D_800C2D94[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, func_800C1F28, Battle_EnemyRunHPChange};
+/* D_800C2D94 */
+Callback g_BossBarrierHitHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_CollapseBarrier, Battle_EnemyRunHPChange};
 
 /* D_800C2DAC */
-Callback g_BossStepHandlers[3] = {func_800C203C, Boss_DoNothing_800C2064, Boss_DoNothing_800C206C};
-Callback D_800C2DB8[3]         = {Boss_ClearAction, func_800C20BC, Boss_DoNothing_800C210C};
+Callback g_BossStepHandlers[3]          = {Boss_ShakeBarrier, Boss_DoNothing_800C2064, Boss_DoNothing_800C206C};
+/* D_800C2DB8 */
+Callback g_BossBarrierScriptHandlers[3] = {Boss_ClearAction, Boss_PlayBarrierHitSE, Boss_DoNothing_800C210C};
 
-Cell2 D_800C2DC4[2] = {{199, 15}, {193, 15}};
+/* D_800C2DC4 */
+Cell2 g_BossBarrierTileOrigins[2] = {{199, 15}, {193, 15}};
 
-u32 D_800C2DC8[3] = {0x10101010, 0xA0A0A0A, 0x6060606};
+/* D_800C2DC8 */
+u32 g_BossBarrierTilePatterns[3] = {0x10101010, 0xA0A0A0A, 0x6060606};

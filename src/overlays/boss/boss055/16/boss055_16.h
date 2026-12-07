@@ -41,6 +41,5 @@ u8 Battle_IsEnemyBlockedOnce(void);
 
 extern Pos2     D_800C34D4[];
 extern Callback D_800C35D8[];
-extern Callback g_BossEffectModeHandlers[];
 
 #endif

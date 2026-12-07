@@ -12,6 +12,7 @@
 extern u8       g_BossEnemyScript[];
 /* D_800C214C */
 extern u16      g_BossEnemyActions[];
-extern Callback D_800C21AC[];
+/* D_800C21AC */
+extern Callback g_BossDropStepHandlers[];
 
 #endif
