@@ -13,7 +13,7 @@ static void GFX_PaletteCopyCapped(u32 intensity);
 #define SCN_MODE_HANDLER_FIRST  5
 #define SCN_STATE_HANDLER_FIRST 8
 
-typedef void (*SceneEventCallback)(void* record, u32 state);
+typedef void (*SceneEventCallback)(void* record, u32* flags);
 
 typedef struct SceneEventDispatch {
     Callback           callbacks[13];
