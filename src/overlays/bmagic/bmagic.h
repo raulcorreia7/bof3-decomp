@@ -102,7 +102,7 @@ ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
     } else {                                                                    \
         battler = (PartyMember*)(g_BattleEnemies + slot * BATTLE_ENEMY_STRIDE); \
     }                                                                           \
-    func_80196718(battler);                                                     \
+    GFX_PaletteFreeFadeTarget(battler);                                         \
     selector = (u8*)&g_Battle.target_selector;                                  \
     Battle_FadePoisonedBattler(*selector);                                      \
     Battle_MarkDamaged(*selector);                                              \

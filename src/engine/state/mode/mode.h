@@ -118,7 +118,7 @@ bool Game_CameraLookRequest(void);
 /* func_801B5910 */
 bool Game_SceneCameraRequest(void);
 /* func_801B5AE4 */
-s8   Game_FindRockAhead(s32 route_index, s32 route_flags);
+s8   Game_FindRockAhead(void);
 /* func_801B5EBC */
 bool Game_RequestPersonalAction(void);
 /* func_801B5F68 */

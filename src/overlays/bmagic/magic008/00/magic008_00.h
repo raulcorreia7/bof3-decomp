@@ -57,7 +57,7 @@ extern u16            D_80145A54[];
                     (&D_80145A7C)[count] = 0;                                                                       \
                 } else {                                                                                            \
                     SELF(PartyMember)->unk_4B = 0xFF;                                                               \
-                    func_801E257C(g_Battle.active_battler, 2);                                                      \
+                    Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);                                       \
                 }                                                                                                   \
                 SELF(PartyMember)->arg.count = func_800AFF98();                                                     \
                 SELF(PartyMember)->header.step++;                                                                   \
@@ -72,7 +72,7 @@ extern u16            D_80145A54[];
                     (&D_80145A7C)[count] = 0;                                                                       \
                 } else {                                                                                            \
                     SELF(PartyMember)->unk_4B = 0xFF;                                                               \
-                    func_801E257C(g_Battle.active_battler, 2);                                                      \
+                    Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);                                       \
                 }                                                                                                   \
                 SELF(PartyMember)->arg.count = func_800AFF98();                                                     \
                 SELF(PartyMember)->header.step++;                                                                   \
