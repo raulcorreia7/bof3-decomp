@@ -1167,6 +1167,130 @@ def r_ret_cast(cur):
             yield f"@{k}", mk(cur, nb)
 
 
+# ---------------------------------------------------------------- casts -> the member the pointer's own record type has there
+WIDTH = {"u8": 1, "s8": 1, "u16": 2, "s16": 2, "u32": 4, "s32": 4}
+_GLOBALS = {}
+_MEMBERS = {}
+
+
+def global_types():
+    """name -> (record type, is_pointer) from the `extern` lines of the headers."""
+    if not _GLOBALS:
+        pat = re.compile(
+            r"^extern\s+(?:volatile\s+)?([A-Za-z_]\w*)\s*(\*?)\s*([A-Za-z_]\w*)\s*;",
+            re.M,
+        )
+        for h in glob.glob("include/**/*.h", recursive=True) + glob.glob(
+            "src/**/*.h", recursive=True
+        ):
+            for m in pat.finditer(Path(h).read_text(errors="replace")):
+                _GLOBALS.setdefault(m.group(3), (m.group(1), bool(m.group(2))))
+        _GLOBALS[""] = None
+    return _GLOBALS
+
+
+def local_type(head, body, name):
+    """(record type, is_pointer) of a parameter or top-level local."""
+    pat = re.compile(r"\b([A-Za-z_]\w*)\s*(\*?)\s*\b" + re.escape(name) + r"\s*[,;)=]")
+    text = head.split("(", 1)[1] if "(" in head else head
+    texts = [text.rsplit(")", 1)[0] + ")"] + [
+        n["text"] for n in body if n["k"] == "simple" and n.get("text")
+    ]
+    for t in texts:
+        m = pat.search(t)
+        if m and m.group(1) not in (
+            "return",
+            "u8",
+            "s8",
+            "u16",
+            "s16",
+            "u32",
+            "s32",
+            "void",
+        ):
+            return m.group(1), bool(m.group(2))
+    return None
+
+
+def members_at(rtype, off):
+    key = (rtype, off)
+    if key not in _MEMBERS:
+        r = subprocess.run(
+            [sys.executable, "tools/symbol.py", "member", rtype, hex(off)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        rows = []
+        if r.returncode == 0:
+            for ln in r.stdout.splitlines():
+                parts = ln.split()
+                if len(parts) == 2 and not parts[0].endswith(":"):
+                    rows.append((parts[0], parts[1]))
+        _MEMBERS[key] = rows
+    return _MEMBERS[key]
+
+
+CAST_IDX = re.compile(
+    r"\(\(\s*(u8|s8|u16|s16|u32|s32)\s*\*\s*\)\s*(\w+)\s*\)\s*\[\s*(0x[0-9A-Fa-f]+|\d+)\s*\]"
+)
+CAST_DEREF = re.compile(
+    r"\*\s*\(\s*(u8|s8|u16|s16|u32|s32)\s*\*\s*\)\s*\(\s*\(\s*(?:u8|s8|char)\s*\*\s*\)\s*(\w+)\s*\+\s*(0x[0-9A-Fa-f]+|\d+)\s*\)"
+)
+CAST_PLAIN = re.compile(
+    r"\*\s*\(\s*(u8|s8|u16|s16|u32|s32)\s*\*\s*\)\s*(\w+)\b(?!\s*[\[(.+-])"
+)
+
+
+@rule
+def r_cast_member(cur):
+    head, body, _tail = cur
+    for k, f in str_fields(body):
+        s = nth(body, k)[2][f]
+        if f == "text" and re.match(r"^\s*(FAKE_|#)", s):
+            continue
+        sites = []
+        for m in CAST_IDX.finditer(s):
+            sites.append(
+                (m, m.group(1), m.group(2), int(m.group(3), 0) * WIDTH[m.group(1)])
+            )
+        for m in CAST_DEREF.finditer(s):
+            sites.append((m, m.group(1), m.group(2), int(m.group(3), 0)))
+        for m in CAST_PLAIN.finditer(s):
+            sites.append((m, m.group(1), m.group(2), 0))
+        for m, t, name, off in sites:
+            ty = local_type(head, body, name) or global_types().get(name)
+            if not ty:
+                continue
+            rtype, is_ptr = ty
+            rows = members_at(rtype, off)
+            if len(rows) > 1:
+                alltext = " ".join(
+                    n.get(g, "") or ""
+                    for _l, _i, n, _a in walk(body)
+                    for g in ("text", "cond")
+                )
+                rows = [
+                    r
+                    for r in rows
+                    if re.search(r"(->|\.)" + re.escape(r[0]) + r"\b", alltext)
+                ]
+            for path, ctype in rows:
+                if "unk_" in path:
+                    continue
+                if WIDTH.get(ctype, -1) != WIDTH[t] or "[" in path:
+                    continue
+                nb = clone(body)
+                nth(nb, k)[2][f] = (
+                    s[: m.start()]
+                    + name
+                    + ("->" if is_ptr else ".")
+                    + path
+                    + s[m.end() :]
+                )
+                yield f"{rtype}+{off:#x} {name}.{path}", mk(cur, nb)
+
+
 def valid(cur):
     """no goto may enter a nested block (label list must enclose the goto)."""
     body = cur[1]
@@ -1333,6 +1457,22 @@ def split_funcs(text):
     return out
 
 
+def first_difference(out):
+    """`+0xOFF #N/M retail <instruction> cand <instruction>` from match.sh's report."""
+    m = re.search(r"\(\+(0x[0-9A-Fa-f]+), instruction (\d+) of (\d+)\)", out)
+    rows = {}
+    for ln in out.split("\n"):
+        w = ln.split(None, 1)
+        if len(w) == 2 and w[0] in ("retail", "candidate"):
+            rows[w[0]] = " ".join(w[1].split()[1:])
+    head = f"+{m.group(1)} #{m.group(2)}/{m.group(3)}" if m else out[:80]
+    return (
+        f"{head} retail {rows.get('retail', '?')} | cand {rows.get('candidate', '?')}"[
+            :200
+        ]
+    )
+
+
 class Measure:
     def __init__(self, tmap):
         self.tmap = tmap
@@ -1382,8 +1522,7 @@ class Measure:
                 return "WARN", warn
             return "MATCH", ""
         if r.returncode == 1:
-            lines = [x for x in out.split("\n") if x.strip()]
-            return "DIFF", " | ".join(lines[:3])[:240]
+            return "DIFF", first_difference(out)
         return "ERR", out.split("\n")[-1][:200]
 
 

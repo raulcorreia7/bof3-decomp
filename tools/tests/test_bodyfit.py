@@ -243,3 +243,26 @@ def test_an_unread_local_and_a_return_cast_go() -> None:
     assert "unused" not in bf.render_function(*cands[0][1])
     cands, _ = first("ret_cast", src)
     assert "return H();" in bf.render_function(*cands[0][1])
+
+
+def test_a_byte_cast_through_a_record_pointer_becomes_its_member(monkeypatch) -> None:
+    monkeypatch.setattr(
+        bf, "members_at", lambda rtype, off: [("steps", "u8")] if off == 7 else []
+    )
+    monkeypatch.setattr(bf, "global_types", lambda: {"g_State": ("ScriptState", True)})
+    cands, _ = first(
+        "cast_member", "MATCH void F(s32 v) {\n    ((u8*)g_State)[7] = v;\n}"
+    )
+    assert "g_State->steps = v;" in bf.render_function(*cands[0][1])
+
+
+def test_the_first_difference_is_one_short_line() -> None:
+    out = (
+        "differs: x, first difference at 0x801AC904 (+0x14, instruction 6 of 56)\n"
+        "  retail    801AC904:  0806b272   j 0x801ac9c8\n"
+        "  candidate 801AC904:  1440000a   bnez v0,0x801ac930"
+    )
+    assert (
+        bf.first_difference(out)
+        == "+0x14 #6/56 retail 0806b272 j 0x801ac9c8 | cand 1440000a bnez v0,0x801ac930"
+    )
