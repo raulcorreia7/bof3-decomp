@@ -1,5 +1,9 @@
 #include "area032_13.h"
 
+static void Area_StartRecordFadePair(void);
+
+static void Area_DiscGrow(void);
+
 static void Area_ClearActor(void);
 static void Area_ShrinkDisc(void);
 static void Area_DiscGlow(void);
@@ -119,7 +123,7 @@ MATCH static s32 Area_UpdateMarker(void) {
 #include "shared/Actor_TrackFocus.inc.c"
 
 /* func_801F2D18 */
-MATCH void Area_DiscGrow(void) {
+MATCH static void Area_DiscGrow(void) {
     GFX_DrawShadedDisc(SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->timer, 0x80, 0);
     SELF(Actor)->timer += 15;
     if (SELF(Actor)->timer >= 61) {
@@ -167,7 +171,7 @@ MATCH static void Area_ClearActor(void) {
 #include "shared/Actor_StartFadePair.inc.c"
 
 /* func_801F30EC */
-MATCH void Area_StartRecordFadePair(void) {
+MATCH static void Area_StartRecordFadePair(void) {
     ACTOR_START_FADE_PAIR(D_801F3F8C);
 }
 

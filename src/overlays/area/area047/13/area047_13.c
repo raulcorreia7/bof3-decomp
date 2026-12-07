@@ -10,7 +10,7 @@ static void Area_AllocRing(void);
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
 /* func_801F2C48 */
-MATCH void Area_RingEffectStart(void) {
+MATCH static void Area_RingEffectStart(void) {
     Actor* actor;
 
     actor              = SELF(Actor);
@@ -19,7 +19,7 @@ MATCH void Area_RingEffectStart(void) {
 }
 
 /* func_801F2C6C */
-MATCH void Area_RingEffectWait(void) {
+MATCH static void Area_RingEffectWait(void) {
     s32 remaining;
 
     remaining          = SELF(Actor)->vel.x - 1;
@@ -62,7 +62,7 @@ MATCH static void Area_RingEffectFade(void) {
 }
 
 /* func_801F2DB4 */
-MATCH void Area_RingEffectDrawFan(s32* pos, s16 radius, u8 center_shade, u8 rim_shade) {
+MATCH static void Area_RingEffectDrawFan(s32* pos, s16 radius, u8 center_shade, u8 rim_shade) {
     DVECTOR  screen;
     Pos2     size;
     Vec2U16  projected;

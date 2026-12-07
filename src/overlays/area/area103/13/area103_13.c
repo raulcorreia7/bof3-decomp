@@ -1,6 +1,8 @@
 /* area103: one source file; the bytes show no boundary inside this image. */
 #include "area103_13.h"
 
+static void Area_ZubloInitSpirals(void);
+
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(103);
 
@@ -174,7 +176,7 @@ MATCH static void Area_ZubloDrawSpiral(AreaSpinEffect* effect) {
 }
 
 /* func_801F349C */
-MATCH void Area_ZubloInitSpirals(void) {
+MATCH static void Area_ZubloInitSpirals(void) {
     AreaSpinEffect* effect = (AreaSpinEffect*)AREA_WORK;
     u8              i;
     /* FAKE: retail reserves 0x10 frame bytes nothing in the body uses. */

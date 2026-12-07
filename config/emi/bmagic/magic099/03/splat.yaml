@@ -15,5 +15,6 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x18, c, myollnir]
+      - [0x1D94, .data, myollnir]
       - [0x1DA0, .data, myollnir]
   - [0x1DD0]

@@ -1,5 +1,7 @@
 #include "engine/slus/slus.h"
 
+static void EMI_ArchiveStart(void);
+
 static void EMI_UpdateStream(void);
 
 static void EMI_SectorCopy(void);
@@ -101,7 +103,7 @@ MATCH static DiscLba EMI_ArchiveGetSector(EMISlotId emi_id) {
 }
 
 /* Resets EMI transfer counters, converts the current LBA to CdlLOC, and arms the next loader phase. */
-MATCH void EMI_ArchiveStart(void) {
+MATCH static void EMI_ArchiveStart(void) {
     volatile u8* read_progress;
     s8           state;
     u32          lba;

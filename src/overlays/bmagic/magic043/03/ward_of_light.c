@@ -57,7 +57,7 @@ MATCH static void func_801EED30(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
 }
 
-MATCH void func_801EEEF0(void) {
+MATCH static void func_801EEEF0(void) {
     PartyMember* battler;
     u8           frames_left;
 

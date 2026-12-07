@@ -32,8 +32,6 @@ void Scene_ZigBoatPart2Run(void);
 void func_801F9184(void);
 void func_801FA3A4(void);
 
-void func_801F7200(void);
-
 s32  Scene_CheckNever(void);
 s8   Scene_Scenario11TestArriveTrigger(s32 y);
 s8   Scene_Scenario11TestCellTrigger(void);

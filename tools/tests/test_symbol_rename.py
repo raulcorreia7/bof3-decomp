@@ -164,6 +164,20 @@ def test_a_rename_renames_the_layout_rows_and_moves_the_unit(repo: Path) -> None
     assert "[0x10, .rodata, New]" in text
 
 
+def test_a_rename_moves_the_shared_body_file_with_the_function(repo: Path) -> None:
+    set_files(
+        repo,
+        {
+            "src/a/shared/Old.inc.c": "void Old(void) {}\n",
+            "src/a/Old.c": '#include "shared/Old.inc.c"\n',
+        },
+    )
+    assert main(repo, ["rename", "Old", "New"]) == 0
+    assert (repo / "src/a/shared/New.inc.c").is_file()
+    assert not (repo / "src/a/shared/Old.inc.c").exists()
+    assert '"shared/New.inc.c"' in (repo / "src/a/New.c").read_text()
+
+
 def test_a_symbol_inside_a_named_unit_renames_in_place(repo: Path) -> None:
     set_files(
         repo,

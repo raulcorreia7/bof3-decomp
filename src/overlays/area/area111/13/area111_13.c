@@ -10,7 +10,7 @@ static void Area_RelayPlatformDrawSlide(void);
 static void Area_RelayPlatformArmEvent(s32 direction);
 
 /* func_801F2CA8 */
-MATCH void Area_RingGrowStart(void) {
+MATCH static void Area_RingGrowStart(void) {
     Actor* work = SELF(Actor);
 
     work->timer    = 40;
@@ -21,7 +21,7 @@ MATCH void Area_RingGrowStart(void) {
 }
 
 /* func_801F2CFC */
-MATCH void Area_RingGrowRun(void) {
+MATCH static void Area_RingGrowRun(void) {
     u8     remaining;
     Actor* actor;
 

@@ -1,6 +1,10 @@
 /* The game over screen: the party falls, the screen fades to black and the title returns. */
 #include "batl_ovr_00.h"
 
+static void func_801EF47C(s32 x);
+
+static void func_801EF180(s32 shade);
+
 static void func_801EF3B4(s32 shade);
 
 static void func_801EF3B4(s32 shade);
@@ -158,7 +162,7 @@ MATCH static void Battle_UpdateGameOver(void) {
     }
 }
 
-MATCH void func_801EF180(s32 shade) {
+MATCH static void func_801EF180(s32 shade) {
     SPRT* sprt;
     s16   y;
     /* FAKE: keeps the last two sprites' x coordinate in retail register s1. */
@@ -229,7 +233,7 @@ MATCH static void func_801EF3B4(s32 shade) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
 }
 
-MATCH void func_801EF47C(s32 x) {
+MATCH static void func_801EF47C(s32 x) {
     TILE*    tile;
     POLY_G4* poly;
 

@@ -5,10 +5,6 @@
 #include "common/callback.h"
 
 struct GfxFrame;
-/* func_8014AFC0 */
-void        SYS_UpdateKeyState(void);
-/* func_8014B73C */
-void        SYS_ThreadRun(void);
 /* func_8014B854 */
 void        SYS_ThreadRegister(s32 thread_index, Callback callback);
 /* func_8014B87C */

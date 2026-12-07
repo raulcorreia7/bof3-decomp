@@ -149,8 +149,8 @@ MATCH static void Area_WalkToColumn69(void) {
     if (scale != 0) {
         g_ScriptState->steps   = ABS(scale);
         SELF(Actor)->direction = 7;
-        if (g_Self == &D_80143F48) {
-            Area_SetFacingOffsetX(D_80143F48.direction);
+        if (g_Self == &g_ScrollActor) {
+            Area_SetFacingOffsetX(g_ScrollActor.direction);
         } else {
             Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
         }

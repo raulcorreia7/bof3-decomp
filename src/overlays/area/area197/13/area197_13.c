@@ -56,7 +56,7 @@ MATCH void func_801F2C48(void) {
 }
 
 /* func_801F2DA4 */
-MATCH void Area_ChimeraShardsFall(void) {
+MATCH static void Area_ChimeraShardsFall(void) {
     MATRIX matrix;
     u8     first;
     u8     second;
@@ -397,7 +397,7 @@ MATCH void func_801F3F80(void) {
     g_CurrentActor->unk_7E -= 2;
 }
 
-MATCH void func_801F3FC0(void) {
+MATCH static void func_801F3FC0(void) {
     if (SELF(Actor)->counter != 0) {
         SELF(Actor)->pos.x.fixed += D_801F4A88[SELF(Actor)->counter & 0xF] << 11;
         SELF(Actor)->pos.y.fixed -= D_801F4A88[SELF(Actor)->counter & 0xF] << 11;

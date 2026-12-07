@@ -221,7 +221,7 @@ MATCH static void func_801EF690(void) {
     }
 }
 
-MATCH void func_801EF700(void) {
+MATCH static void func_801EF700(void) {
     u8           counter;
     s32          value;
     PartyMember* member;

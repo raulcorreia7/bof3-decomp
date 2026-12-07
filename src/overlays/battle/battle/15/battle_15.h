@@ -616,8 +616,6 @@ void        Battle_UpdateDamageDelay(void);
 void        Battle_UpdateMemberActEffect(void);
 /* func_80097FE8 */
 void        Battle_OpenChoicePanel(void);
-/* func_80098254 */
-void        Battle_ConfirmExamine(void);
 /* func_80099364 */
 void        Battle_ChooseEquipAction(void);
 /* func_80099568 */
@@ -643,8 +641,6 @@ void        Battle_MergeEnemyPanels(void);
 extern void Battle_ApplyHeal(void);
 /* func_8009DE8C */
 void        Battle_HealFullHP(void);
-/* func_8009E248 */
-void        Battle_DrainHP(void);
 /* func_8009E500 */
 extern void Battle_DrainAP(void);
 /* func_8009EA30 */
@@ -854,8 +850,6 @@ u8          Battle_InflictStatus(s32 status_mask);
 u8          Battle_TryAddStatus(s32 status_mask);
 /* func_800A4294 */
 s16         Battle_RollHPDamage(s32 divisor);
-/* func_800A8678 */
-void        Battle_JumpAttackAscend(void);
 /* Battle_PickRandomTarget at its battle/15 address: the shared name resolves to both images' copies. */
 u8          func_800AB760(u8 excluded_slot);
 /* func_800ABBE0 */

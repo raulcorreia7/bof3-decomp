@@ -12,6 +12,4 @@ extern BattleEffect D_801EFCA4[];
 /* func_800AED5C */
 u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
 
-void func_801EEEF0(void);
-
 #endif
