@@ -10,6 +10,7 @@ g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 s_BMagicChlorineCopyStepHandlers = { addr = 0x801EEC18, source = "table of BMagic_ChlorineCopyTask: the routine its step byte selects" }
+BMagic_UpdateEffectSteps = { addr = 0x801EEC28, type = "func", source = "Dispatches the work task through the module head's five-handler table." }
 BMagic_ChlorineStart = { addr = 0x801EEC98, type = "func", source = "Chlorine effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ChlorineRelease = { addr = 0x801EEF08, type = "func", source = "Chlorine effect routine: release. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountDownTimerNextStep = { addr = 0x801EF01C, type = "func", source = "Counts the effect timer (byte 0x09) down and advances header.mode (byte 0x01) at zero in magic009 (Chlorine)." }

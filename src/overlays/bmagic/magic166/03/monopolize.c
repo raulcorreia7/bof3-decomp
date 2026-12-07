@@ -3,7 +3,7 @@
 
 static Callback D_801EF71C[];
 
-static void func_801EED04(void);
+static void BMagic_SpawnHiddenEffects(void);
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_MonopolizeStarSetMatrix(void);
 static void BMagic_MonopolizeStarDraw(void);
@@ -14,13 +14,13 @@ MATCH static void BMagic_MonopolizeTask(void) {
     PartyMember* saved_battler;
     u8           i;
 
-    BMagic_DispatchTaskPair(func_801EED04, Effect_MarkDamagedOnZeroTick);
+    BMagic_DispatchTaskPair(BMagic_SpawnHiddenEffects, Effect_MarkDamagedOnZeroTick);
 
     BMAGIC_RUN_EFFECT_SLOTS(D_801EF724, BMagic_DispatchEffectMode);
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/bmagic/shared/func_801EED04.inc.c"
+#include "overlays/bmagic/shared/BMagic_SpawnHiddenEffects.inc.c"
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 

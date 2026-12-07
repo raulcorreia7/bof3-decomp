@@ -1,7 +1,7 @@
 /* magic109: one source file; the bytes show no boundary inside this image. */
 #include "magic109_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC14.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 
 static void BMagic_SwirlDraw(s32 twist);
 

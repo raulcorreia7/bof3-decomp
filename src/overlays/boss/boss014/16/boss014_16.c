@@ -40,7 +40,7 @@ MATCH void func_800C18F0(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/func_800C1934.inc.c"
+#include "overlays/boss/shared/Boss_EnemyInitStep.inc.c"
 
 /* func_800C1998 */
 MATCH static void func_800C1998(s32 mode) {
@@ -101,7 +101,7 @@ Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,  Battle_EnemyDoNothing,
 
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C18E0, Boss_DoNothing_800C18E8};
 
-Callback D_800C1B80[12] = {func_800C1934,         Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+Callback D_800C1B80[12] = {Boss_EnemyInitStep,    Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                            Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 Callback D_800C1BB0[3] = {Boss_DoNothing_800C19D0, Boss_DoNothing_800C19D8, Boss_DoNothing_800C19E0};

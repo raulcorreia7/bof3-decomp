@@ -1,7 +1,7 @@
 /* magic150: one source file; the bytes show no boundary inside this image. */
 #include "magic150_03.h"
 
-#include "overlays/bmagic/shared/func_801EEC20.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateBattlerMode.inc.c"
 
 static void BMagic_EyeBeamSparksClear(void);
 

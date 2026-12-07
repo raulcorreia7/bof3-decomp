@@ -6,7 +6,7 @@ static Callback s_BMagicMyollnirBoltStepHandlers[4];
 static Callback s_BMagicMyollnirOrbStepHandlers[4];
 static Callback s_BMagicMyollnirRingStepHandlers[4];
 
-#include "overlays/bmagic/shared/func_801EEC18.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateTaskSteps.inc.c"
 
 /* func_801EEC88 */
 MATCH static void BMagic_MyollnirStart(void) {

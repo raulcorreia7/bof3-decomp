@@ -4,12 +4,12 @@
 static void     BMagic_MonopolizeStarSetMatrix(void);
 static Callback D_801EF788[];
 
-static void func_801EED04(void);
+static void BMagic_SpawnHiddenEffects(void);
 static void BMagic_CharmMoteDraw(void);
 
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 
-#include "overlays/bmagic/shared/func_801EED04.inc.c"
+#include "overlays/bmagic/shared/BMagic_SpawnHiddenEffects.inc.c"
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.inc.c"
 

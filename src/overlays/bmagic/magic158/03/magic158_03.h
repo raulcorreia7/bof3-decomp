@@ -14,7 +14,7 @@ extern BattleEffect D_801EF794[];
 #define BMAGIC_EFFECT_SLOTS         D_801EF794
 #define BMAGIC_EFFECT_COUNT         64
 #define BMAGIC_EFFECT_SPAWN_COUNT   16
-#define BMAGIC_EFFECT_SETUP_HANDLER func_801EED04
+#define BMAGIC_EFFECT_SETUP_HANDLER BMagic_SpawnHiddenEffects
 #define BMAGIC_EFFECT_START_HANDLER Effect_MarkDamagedOnZeroTick
 #define BMAGIC_EFFECT_SLOT_STEP     BMagic_DispatchEffectMode
 

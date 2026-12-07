@@ -65,9 +65,9 @@ Game parts (`src/overlays`, `src/logo`):
 | Part                    | Tag                                                                                                           | Folder                                   |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
 | area load, scene, setup | `Area_ UI_ Fairy_ FairyCasino_ FairyNickname_ FairyCopyShop_ FairyMusician_ FairyFortuneTeller_ FairySinger_` | `overlays/area`                          |
-| battle                  | `Battle_`                                                                                                     | `overlays/battle`                        |
-| battle magic            | `BMagic_ Effect_`                                                                                             | `overlays/bmagic`                        |
-| boss                    | `Boss_`                                                                                                       | `overlays/boss`                          |
+| battle                  | `Battle_ Actor_ Char_ Effect_ Menu_ UI_`                                                                      | `overlays/battle`                        |
+| battle magic            | `BMagic_ Effect_ Area_ Actor_`                                                                                | `overlays/bmagic`                        |
+| boss                    | `Boss_ Effect_`                                                                                               | `overlays/boss`                          |
 | player character        | `PlChar_`                                                                                                     | `overlays/plchar`                        |
 | scenario                | `Scene_ Party_`                                                                                               | `overlays/scenario`                      |
 | menu screens            | `Menu_ UI_ Shop_ Master_ Shisu_`                                                                              | `overlays/menu`                          |

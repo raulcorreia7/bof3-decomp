@@ -3,7 +3,7 @@
 
 static Callback s_BMagicDoomBreathOrbStepHandlers[];
 
-#include "overlays/bmagic/shared/func_801EEC18.inc.c"
+#include "overlays/bmagic/shared/BMagic_UpdateTaskSteps.inc.c"
 
 /* func_801EEC88 */
 MATCH static void BMagic_DoomBreathStart(void) {
