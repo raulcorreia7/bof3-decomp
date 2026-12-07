@@ -1,6 +1,8 @@
 /* area140: one source file; the bytes show no boundary inside this image. */
 #include "area140_13.h"
 
+static u8 Area_BlockRoomCellHook(s32 x, s32 y);
+
 static void Area_BlockRoomDrawGate(void);
 static void Area_BlockRoomDrawLift(s32 facing, s32 height);
 static s32  Area_BlockRoomMemberNear(s32 x, s32 y);
@@ -493,7 +495,7 @@ MATCH s32 Area_BlockRoomStepHook(s32 entry_x, s32 entry_y) {
 /* The party at (x, y) facing the leader's way stands on a trigger: sets its flag and recolours the cell, or starts
  * the scene event while a party member stands ahead on the trigger's cell. Returns 1 when the trigger fired. */
 /* func_801F4380 */
-MATCH u8 Area_BlockRoomCellHook(s32 x, s32 y) {
+MATCH static u8 Area_BlockRoomCellHook(s32 x, s32 y) {
     s32 i;
     s32 j;
     u8  actor_slot;

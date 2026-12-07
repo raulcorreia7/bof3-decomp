@@ -50,8 +50,6 @@ ASSERT_SIZE(AreaStart, 0x4);
 
 extern AreaStart D_801F47F4[];
 
-/* func_801F4380 */
-u8 Area_BlockRoomCellHook(s32 x, s32 y);
 
 /* The party proximity check's row count. */
 
