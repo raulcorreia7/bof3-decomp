@@ -6,6 +6,7 @@ static Callback s_BMagicShieldBattlerStepHandlers[];
 static void BMagic_ShieldStart(void);
 static s32  BMagic_ShieldVariant(void);
 
+#define BMAGIC_EFFECT_SETUP_HANDLER BMagic_ShieldStart
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 
 /* Clears the effect slot table, then spawns one effect on each selectable battler of the targeted side at its position. */

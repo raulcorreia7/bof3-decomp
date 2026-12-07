@@ -51,12 +51,6 @@ reason = "callers pass arguments; a prototype is a compile error (too many argum
 
 [[kept]]
 file = "src/engine/game/00/game_00.h"
-name = "func_801B6470"
-kind = "empty-parens"
-reason = "callers pass arguments; a prototype is a compile error (too many arguments in game_world_map_request.c and menu_start.c)"
-
-[[kept]]
-file = "src/engine/game/00/game_00.h"
 name = "func_801D0C18"
 kind = "empty-parens"
 reason = "the address is a slot that area overlays each define with another body; no single parameter list is true"
@@ -372,12 +366,6 @@ file = "src/overlays/menu/start/08/menu_start_party.c"
 name = "Menu_OpenFormation"
 kind = "empty-parens"
 reason = "the caller passes arguments the body never reads; a prototype is a compile error (too many arguments)"
-
-[[kept]]
-file = "src/overlays/menu/start/08/start_08.h"
-name = "func_801B6470"
-kind = "empty-parens"
-reason = "callers pass arguments; a prototype is a compile error (too many arguments in game_world_map_request.c and menu_start.c)"
 
 [[kept]]
 file = "src/overlays/scenario/scena00/00/scena00_00.h"

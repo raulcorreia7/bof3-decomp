@@ -224,38 +224,46 @@ extern u8              g_StartSkillLatch[0x49];
 extern s16             D_80148628; /* the computed bar length; func_801D8188 stores it with sh */
 extern u16             D_8014862A; /* the second bar length; func_801D8188 stores it with sh */
 extern u8              D_80148653;
-extern u8              D_80148654;
-extern u8              g_ConfigSelect[2];
+#ifdef FAKE_DECL_START08_TIMER_VOLATILE
+extern volatile u8 D_80148654;
+#else
+extern u8 D_80148654;
+#endif
+extern u8 g_ConfigSelect[2];
 /* D_80148656, the party cursor, has no declaration here: its readers split between lb and lbu, so each unit keeps its own view. */
-extern s8              g_PartyCursor;
-extern s8              D_80148658[6];
-extern u8              D_8014865F;
-extern u8              D_80148660;
-extern s8              D_80148662;
-extern u8              D_80148663;
-extern s8              D_80148664;
-extern u8              D_80148665;
-extern s8              D_80148668[BATTLE_PARTY_CHARACTERS_COUNT];
-extern s8              D_80148669;
-extern s8              D_8014866A;
-extern u8              D_80148694;
+extern s8 g_PartyCursor;
+extern s8 D_80148658[6];
+extern u8 D_8014865F;
+extern u8 D_80148660;
+extern s8 D_80148662;
+extern u8 D_80148663;
+extern s8 D_80148664;
+#ifdef FAKE_DECL_START08_PENDING_CURSOR_VOLATILE
+extern volatile u8 D_80148665;
+#else
+extern u8 D_80148665;
+#endif
+extern s8   D_80148668[BATTLE_PARTY_CHARACTERS_COUNT];
+extern s8   D_80148669;
+extern s8   D_8014866A;
+extern u8   D_80148694;
 /* The save/card probe's result word; the start rows read its low byte with LOBU, and etc/start/09 and etc/shop/00 test and store the whole word. */
 /* D_8018E990 */
-extern u8              g_SaveCardDirectory[];
-extern u8*             g_ItemCategoryIds[];
-extern u8*             g_ItemCategoryCounts[];
-extern char            g_MenuStatFormat[4];
-extern char            g_MenuExperienceFormat[4];
-extern char            g_MenuExperienceBlank[12];
-extern char            g_MenuZennyFormat[4];
+extern u8   g_SaveCardDirectory[];
+extern u8*  g_ItemCategoryIds[];
+extern u8*  g_ItemCategoryCounts[];
+extern char g_MenuStatFormat[4];
+extern char g_MenuExperienceFormat[4];
+extern char g_MenuExperienceBlank[12];
+extern char g_MenuZennyFormat[4];
 /* D_801D0C74 */
-extern char            g_SaveSlotLevelFormat[];
-extern char            g_SaveSlotTimeFormat[];
-extern char            g_SaveSlotTimeColon[4];
-extern u8              D_801D0DC0[4];
-extern u8              D_801D0DC4[4];
-extern char            g_SaveFileNameFormat[];
-extern char            D_801D0F14[];
+extern char g_SaveSlotLevelFormat[];
+extern char g_SaveSlotTimeFormat[];
+extern char g_SaveSlotTimeColon[4];
+extern u8   D_801D0DC0[4];
+extern u8   D_801D0DC4[4];
+extern char g_SaveFileNameFormat[];
+extern char D_801D0F14[];
 
 /* The party records the New Game screen starts from. */
 typedef struct WillpowerCurve {
@@ -501,8 +509,8 @@ extern u8* g_NameEntryGridDot;
 /* Shared calls the start-screen units make. */
 /* Draws one sprite at (x, y); defined in the game overlay (emi/etc/game/00). */
 /* func_801AF494 */
-/* No prototype: the retail caller passes a leftover register value the callee ignores. */
-bool        func_801B6470();
+/* func_801B6470 */
+bool        func_801B6470(void);
 /* The start overlay's handler tables call these functions. */
 /* func_801D177C */
 void        Menu_StartInit(void);
