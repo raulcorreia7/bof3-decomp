@@ -38,12 +38,6 @@ u8          GFX_PaletteStartAnimation(u8* owner, u8* source_table);
 /* func_80196D84 */
 void        GFX_PaletteStepAnimation(u8 palette_slot);
 
-#endif
-
-/* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
-#if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_GFX_PALETTE_H_LOCAL)
-#define OVERLAY_GFX_PALETTE_H_LOCAL
-
 void GFX_PaletteUpload(void);
 
 #endif

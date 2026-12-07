@@ -18,14 +18,11 @@
 
 #include "battle/handlers.h"
 #include "common/callback.h"
-#include "common/copy.h"
 #include "common/fixed.h"
 #include "common/geometry.h"
 #include "game/character.h"
 #include "game/enemy.h"
 #include "game/records.h"
-#include "psx/mem.h"
-#include "common/facing.h"
 #include "types.h"
 #include "sys/task.h"
 

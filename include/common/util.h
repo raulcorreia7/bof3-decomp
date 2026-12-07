@@ -2,7 +2,6 @@
 #define COMMON_UTIL_H
 
 #include "types.h"
-#include <abs.h> /* ABS(a - b) recomputes the difference on the negative path; abs() negates it. */
 
 /* ABS comes from PsyQ <abs.h>. Not abs(): ABS(a - b) recomputes the difference on the
  * negative path, abs() negates the computed value. */

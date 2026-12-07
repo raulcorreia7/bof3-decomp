@@ -1,7 +1,6 @@
 #ifndef ETC_OVERLAY_H
 #define ETC_OVERLAY_H
 
-#include "sys/emi.h"
 #include "types.h"
 
 /* The ETC overlays load at 0x801D0C00 and share one payload prologue: a word

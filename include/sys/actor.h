@@ -19,12 +19,10 @@
  * reader uses; a unit whose bytes need the other width casts the member and
  * carries a FAKE comment. */
 
-#include "common/fixed.h"
 #include "common/callback.h"
 #include "psx/mem.h"
 #include "common/geometry.h"
 #include "common/color.h"
-#include "common/facing.h"
 #include "types.h"
 #include "sys/task.h"
 

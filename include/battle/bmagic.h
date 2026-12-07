@@ -1,7 +1,6 @@
 #ifndef BATTLE_BMAGIC_H
 #define BATTLE_BMAGIC_H
 
-#include "battle/handlers.h"
 #include "common/callback.h"
 #include "sys/emi.h"
 #include "types.h"

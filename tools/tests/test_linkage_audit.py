@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from check_linkage import audited, kept_rows
+from check_linkage import audited
 from linkage_audit import classify
 
 
@@ -69,7 +69,7 @@ def test_empty_parentheses_in_a_header_are_an_implicit_prototype() -> None:
     assert actions(files)["f"] == "implicit-proto"
 
 
-def test_a_kept_row_explains_a_hit_and_one_without_a_reason_fails() -> None:
+def test_audited_reports_every_violation_with_no_exceptions() -> None:
     rows = [
         {
             "action": "implicit-proto",
@@ -77,19 +77,16 @@ def test_a_kept_row_explains_a_hit_and_one_without_a_reason_fails() -> None:
             "image": "img",
             "file": "src/a.c",
             "prototype_location": "src/a.h",
-        }
+        },
+        {
+            "action": "ok",
+            "function": "g",
+            "image": "img",
+            "file": "src/a.c",
+            "prototype_location": "src/a.h",
+        },
     ]
-    found, notes = audited(
-        '[[kept]]\nname = "f"\nimage = "img"\nreason = "callers pass arguments"\n', rows
-    )
-    assert not any(found.values()) and "callers pass arguments" in notes[0]
-    found, _ = audited('[[kept]]\nname = "f"\nimage = "img"\nreason = ""\n', rows)
-    assert len(found["linkage-kept"]) == 1 and len(found["implicit-proto"]) == 1
-
-
-def test_a_kept_row_that_no_longer_applies_is_stale() -> None:
-    found, _ = audited('[[kept]]\nname = "f"\nimage = "img"\nreason = "because"\n', [])
-    assert "stale row" in found["linkage-kept"][0]
-    assert kept_rows(
-        "# comment\n\n" + '[[kept]]\nname = "f"\nimage = "img"\nreason = "why"\n'
-    )[0] == {("f", "img"): "why"}
+    found = audited(rows)
+    assert len(found["implicit-proto"]) == 1
+    assert not any(v for k, v in found.items() if k != "implicit-proto")
+    assert not any(audited([]).values())

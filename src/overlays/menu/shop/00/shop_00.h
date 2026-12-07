@@ -784,7 +784,7 @@ void Shop_SkillInkCountPanelSlideLeft(void);
 /* Returns the save probe's signed byte result; its caller tests it against -1. */
 s8   SAVE_AccessFile(s32 port, char* name, s32 mode, s32 size, s32 offset);
 u32  func_801EF200(void);
-s32  func_801EF27C(s32, s32, u8*);
+s32  func_801EF27C(s32 block_entry, s32 type, u8* title);
 
 void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values);
 

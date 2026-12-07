@@ -38,7 +38,7 @@ extern void checkRECT(char* log, RECT* rect);
 
 /* Game-only: SDK internals the game calls; no staged header declares them. */
 /* func_80168F20 */
-s32         _SpuInit(s32); /* 0x80168F20 */
+s32         _SpuInit(s32 hot); /* 0x80168F20 */
 /* func_8016FC90 */
 extern void SeAutoPan(s16 voice, s16 pan_from, s16 pan_to, s16 delta);
 /* func_8016FE40 */
@@ -50,7 +50,7 @@ extern void SetAutoVol(s16 voice);
 /* func_801729D0 */
 void        _SsVmSetSeqVol(s16 seq, u16 vol_l, u16 vol_r, s32 mode); /* 0x801729D0 */
 /* func_80173CB0 */
-extern s16  SsVabOpenHeadWithMode(s32 arg0, s16 arg1, s32 arg2, s32 arg3); /* 0x80173CB0 */
+extern s16  SsVabOpenHeadWithMode(s32 header_address, s16 vab_id, s32 mode, s32 spu_address); /* 0x80173CB0 */
 void        __main(void);
 /* func_8017F1FC (slus), func_801D7B84 (logo) */
 s32         SetPatchPad(void);
@@ -61,15 +61,15 @@ s32         _Pad1(void);
 /* func_8017F31C (slus), func_801D7CA4 (logo) */
 s32         _IsVSync(void);
 /* func_8017F35C (slus), func_801D7CE4 (logo) */
-s32         InitPAD2(s32, s32, s32, s32); /* 0x801D7CE4 */
+s32         InitPAD2(s32 buffer_a, s32 size_a, s32 buffer_b, s32 size_b); /* 0x801D7CE4 */
 /* func_8017F36C (slus), func_801D7CF4 (logo) */
 void        StartPAD2(void); /* 0x801D7CF4 */
 /* func_8017F38C (slus), func_801D7D14 (logo) */
-s32         PAD_init2(s32, s32, s32, s32); /* 0x801D7D14 */
+s32         PAD_init2(s32 type, s32 button_dest, s32 pad_a, s32 pad_b); /* 0x801D7D14 */
 /* func_8017F39C (slus), func_801D7D24 (logo) */
-s32         SysEnqIntRP(s32, s32*); /* 0x801D7D24 */
+s32         SysEnqIntRP(s32 priority, s32* entry); /* 0x801D7D24 */
 /* func_8017F3AC (slus), func_801D7D34 (logo) */
-s32         SysDeqIntRP(s32, s32*); /* 0x801D7D34 */
+s32         SysDeqIntRP(s32 priority, s32* entry); /* 0x801D7D34 */
 /* func_8017F3E4 (slus), func_801D7D6C (logo) */
 s32         _patch_pad(void); /* 0x801D7D6C */
 

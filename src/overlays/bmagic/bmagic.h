@@ -462,19 +462,13 @@ void Effect_DrawTexturedQuad(void);
     } while (0)
 
 /* Prototypes the images of this group share. */
-u32  func_800AF6B8(u32, u32, s32, u32);
-void func_801EED38();
-void func_801EF174();
-void func_801EF250();
+u32  func_800AF6B8(u32 axis_34_bound, u32 axis_38_bound, s32 packed_span, u32 extent);
+void func_801EED38(void);
 void func_801F07A8(void);
 void Effect_SetActorMatrixRolled(void);
-void func_801EF724();
-void func_801EF72C();
-void func_801EF87C();
 void Effect_SetActorMatrixQuarterRoll(void);
 void BMagic_DrawDarkRing(void);
 u32  BMagic_AllocEffect(void);
-void func_801F0454();
 
 void Effect_SparkleClear(void);
 
