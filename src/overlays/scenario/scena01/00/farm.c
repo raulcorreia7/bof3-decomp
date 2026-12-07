@@ -4,7 +4,7 @@
 #include "menu/panel.h"
 
 /* func_801FC488 */
-MATCH static void Scene_FarmPart1Run(void) {
+MATCH static void Scene_RunManorDeparture(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScenarioState.sub_step = 3;
@@ -63,7 +63,7 @@ MATCH static void Scene_FarmPart1Run(void) {
 }
 
 /* func_801FC6B4 */
-MATCH static void Scene_FarmPart2Run(void) {
+MATCH static void Scene_RunFarmRest(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -131,7 +131,7 @@ MATCH static void Scene_ModeIdle_801FC890(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FC898 */
-MATCH static void Scene_FarmPart4Run(void) {
+MATCH static void Scene_RunHouseRest(void) {
     switch (g_ScenarioState.sub_step) {
         case 0: {
             u8* vars;
@@ -254,7 +254,7 @@ MATCH static void Scene_FarmPart4Run(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FCC24 */
-MATCH static void Scene_FarmPart5Run(void) {
+MATCH static void Scene_RunCubsScene(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             SND_SeqStop(0, 0);
@@ -281,7 +281,7 @@ MATCH static void Scene_ModeIdle_801FCCF4(void) {
 }
 
 /* func_801FCCFC */
-MATCH static void Scene_FarmPart7Run(void) {
+MATCH static void Scene_ShowHouseWarning(void) {
     u8* state;
 
     state = &g_ScenarioState.sub_step;
@@ -303,7 +303,7 @@ MATCH static void Scene_FarmPart7Run(void) {
 }
 
 /* func_801FCD9C */
-MATCH static void Scene_FarmPart8Run(void) {
+MATCH static void Scene_ShowBunyanWarning(void) {
     u8* state;
 
     state = &g_ScenarioState.sub_step;
@@ -323,7 +323,7 @@ MATCH static void Scene_FarmPart8Run(void) {
 }
 
 /* func_801FCE30 */
-MATCH static void Scene_FarmPart9Run(void) {
+MATCH static void Scene_ShowWoodsWarning(void) {
     u8* state;
 
     state = &g_ScenarioState.sub_step;

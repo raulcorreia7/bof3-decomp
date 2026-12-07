@@ -46,23 +46,35 @@ extern u16      D_8014600E;
 extern u8       D_801468E4[];
 extern s16      D_801492DA;
 /* D_801FCF24 */
-extern u8       D_801FCF30[];
-extern s16      D_801FCF40;
-extern s16      D_801FCF42;
-extern u8       D_801FCF5C[];
-extern Callback D_801FCF70[];
-extern Callback D_801FCF88[];
-extern Callback D_801FCF94[];
-extern Callback D_801FCFA0[];
-extern Callback D_801FCFAC[];
+/* D_801FCF30 */
+extern u8       g_SceneAfterimageSetup[];
+/* D_801FCF40 */
+extern s16      g_SceneGlyphBlitX;
+/* D_801FCF42 */
+extern s16      g_SceneGlyphBlitY;
+/* D_801FCF5C */
+extern u8       g_SceneFadePairSetup[];
+/* D_801FCF70 */
+extern Callback g_SceneBurstArmHandlers[];
+/* D_801FCF88 */
+extern Callback g_SceneBurstHandlers[];
+/* D_801FCF94 */
+extern Callback g_SceneEmitterHandlers[];
+/* D_801FCFA0 */
+extern Callback g_SceneRayHandlers[];
+/* D_801FCFAC */
+extern Callback g_SceneDiscHandlers[];
 
 /* D_801FD00C */
 
-extern s8       D_801FD004[4];
-extern s8       D_801FD008[2];
-extern u8       D_801FD030;
+/* D_801FD004 */
+extern s8       g_SceneSlowTremorSteps[4];
+/* D_801FD008 */
+extern s8       g_SceneFastTremorSteps[2];
+/* D_801FD030 */
+extern u8       g_SceneWyndiaCellTriggers;
 /* D_801FD038 */
-extern Callback g_SceneScenario3TestCellTriggerHandlers[];
+extern Callback g_SceneWyndiaCellHandlers[];
 
 /* The camera nudges of 270.c: step the scroll words by the table entry picked with the low bits of the facing counter. They differ only in table and mask. */
 #define SCENA03_NUDGE_SCROLL(table, mask)                     \
@@ -78,10 +90,11 @@ extern Callback g_SceneScenario3TestCellTriggerHandlers[];
 
 void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);
-void func_801F8DE4(void);
+/* func_801F8DE4 */
+void Scene_InitWyndiaChapter(void);
 void Party_JoinNinaYoung(void);
 void Party_ResetToRyuYoung(void);
-void Scene_Mode7BeginWithMessage(void);
+void Scene_PromptBoumoreBurst(void);
 void Scene_RemoveNina(void);
 
 #endif

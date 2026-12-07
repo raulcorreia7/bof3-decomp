@@ -4,37 +4,85 @@ jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", source = "The switch tab
 jtbl_801F6C84 = { addr = 0x801F6C84, type = "Callback", source = "The switch table of func_801F8F98: the jump targets of its jr dispatch." }
 Scene_DispatchEntity = { addr = 0x801F6D00, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6D08 = { addr = 0x801F6D08, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
+Scene_InitLaserBox = { addr = 0x801F6D44, type = "func", source = "initializes Momo's tower door laser box and seeds its five rays" }
+Scene_ExpandLaserBox = { addr = 0x801F6DD4, type = "func", source = "expands the tower laser box and brightens its rays over eight frames" }
+Scene_HoldLaserBox = { addr = 0x801F6EA4, type = "func", source = "holds the tower laser box and rays at full brightness for sixty-four frames" }
+Scene_FadeLaserBox = { addr = 0x801F6F2C, type = "func", source = "widens the laser box and fades its rays out over four frames" }
+Scene_LingerLaserBox = { addr = 0x801F6FF8, type = "func", source = "holds the lingering tower laser glow box for thirty-two frames" }
 Scene_ClearActor = { addr = 0x801F7064, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_BoxFillVertices = { addr = 0x801F7084, type = "func", source = "Fills the eight vertex records of the box from each cross-section corner and half extents." }
 Scene_BoxDrawQuad = { addr = 0x801F732C, type = "func", source = "Draws a Gouraud quad through four path points, flickering with the frame parity." }
+Scene_SeedLaserRays = { addr = 0x801F747C, type = "func", source = "populates the five start and end 3D points of the tower laser rays" }
 Scene_BoxDrawLines = { addr = 0x801F75BC, type = "func", source = "Draws LINE_G2 edges between the box path points with a flicker tint." }
 Scene_UpdateActorMode = { addr = 0x801F77A8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_InitPlumePath = { addr = 0x801F77EC, type = "func", source = "builds eight radial path targets around the party for rocket plume particles" }
 Scene_PathSpawnParticles = { addr = 0x801F78F4, type = "func", source = "Every 16 ticks spawns a particle from the path origin toward each path point." }
 Scene_ClearActor_801F7A64 = { addr = 0x801F7A64, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_UpdateActorMode_801F7A84 = { addr = 0x801F7A84, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_InitRocketSmoke = { addr = 0x801F7AC8, type = "func", source = "clears the particle pool before emitting rocket exhaust smoke" }
+Scene_EmitRocketSmoke = { addr = 0x801F7B00, type = "func", source = "spawns rising smoke puffs from the rocket every eight frames until launch" }
+Scene_BurstRocketSmoke = { addr = 0x801F7BC0, type = "func", source = "emits a sixteen-way radial burst of smoke particles at rocket liftoff" }
+Scene_FadeRocketSmoke = { addr = 0x801F7CA8, type = "func", source = "steps remaining rocket liftoff smoke particles for sixty-four frames then clears" }
 Scene_ParticleDraw = { addr = 0x801F7CF0, type = "func", source = "Draws one particle as a semi-transparent billboard quad shaded by its brightness." }
 Scene_ParticlesDrawAll = { addr = 0x801F7EC0, type = "func", source = "Sets the camera matrix and walks the particle array." }
 Scene_ParticlesClear = { addr = 0x801F7FCC, type = "func", source = "Clears the life of every particle." }
 Scene_ParticleFindFree = { addr = 0x801F7FF8, type = "func", source = "Returns the first of the 128 particles whose life is 0." }
+Scene_AddTaggedPrim = { addr = 0x801F8034, type = "func", source = "queues a GPU primitive into an area cell slot with an explicit packet tag" }
 Scene_RunFrame = { addr = 0x801F8124, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
+Scene_InitTowerChapter = { addr = 0x801F8160, type = "func", source = "clears Momo's Tower chapter flags and advances to area entry mode" }
 Scene_MomoTowerHandOver = { addr = 0x801F817C, type = "func", source = "Runs the scene hand-over for the Momo Tower first floor area and the following areas." }
 Scene_ModeRun = { addr = 0x801F863C, type = "func", source = "dispatches the state_04 table" }
 Scene_ModeIdle = { addr = 0x801F8678, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
-Scene_Mode1Run = { addr = 0x801F8680, type = "func", source = "port run 1 of the state table" }
-Scene_Mode2Run = { addr = 0x801F8F98, type = "func", source = "port run 2 of the state table" }
+Scene_RunTowerVisit = { addr = 0x801F8680, type = "func", source = "runs Momo's Tower door blast, meeting Momo, overnight rest, and tower escape" }
+Scene_RunRocketLaunch = { addr = 0x801F8F98, type = "func", source = "runs the rooftop rocket launch, world-map flight, crash landing, and chapter advance" }
+Scene_ShakeRocketCamera = { addr = 0x801F9CFC, type = "func", source = "shakes the camera height using the four-step rocket tremor offsets" }
 Scene_DispatchActor = { addr = 0x801F9D48, type = "func", source = "dispatches a scenario actor to its callback handler" }
+Scene_MarkTowerIntro = { addr = 0x801F9D88, type = "func", source = "sets the initial Momo's Tower scenario flag" }
 Scene_CheckNever = { addr = 0x801F9DAC, type = "func", source = "Returns 0; a placeholder verdict in the scene tables." }
-Scene_Scenario4TestStepTrigger = { addr = 0x801F9DB4, type = "func", source = "Scenario 4's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
+Scene_CheckTowerStep = { addr = 0x801F9DB4, type = "func", source = "checks area step triggers for the Momo's Tower chapter" }
+Scene_CheckTowerFloor = { addr = 0x801F9DF4, type = "func", source = "checks step triggers and boundary prompts on Momo's Tower first floor" }
 Scene_ShowMessage = { addr = 0x801F9FD0, type = "func", source = "Starts the area message of the given index, switches the game state to 2 and sets the script-active flag." }
 Scene_DispatchByPosition = { addr = 0x801FA010, type = "func", source = "dispatches a scene handler by position index" }
-Scene_Mode2Begin = { addr = 0x801FA074, type = "func", source = "trigger that sets the scene mode to 2 at step 0" }
+Scene_BeginRocketLaunch = { addr = 0x801FA074, type = "func", source = "starts the Momo's Tower rooftop rocket launch cutscene" }
 Party_ResetToRyuNinaYoung = { addr = 0x801FA0B4, type = "func", source = "Loads the young Ryu, Nina and Momo archives, clears the orders and joins young Ryu and Nina." }
 Scene_SetPartyRyuYoungNinaYoungMomo = { addr = 0x801FA12C, type = "func", source = "Streams the EMI family for young Ryu, young Nina and Momo, empties g_Game.party_size and joins the three with Party_MemberJoin." }
 Scene_ModeIdle_801FA178 = { addr = 0x801FA178, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_SceneEntityDispatch = { addr = 0x801FA180, source = "scenario entity dispatch table" }
 g_SceneActorModeHandlers = { addr = 0x801FA198, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
+g_ScenePlumeOffsetsX = { addr = 0x801FA1A4, source = "horizontal offsets for the eight radial rocket plume target points" }
+g_ScenePlumeOffsetsY = { addr = 0x801FA1C4, source = "vertical offsets for the eight radial rocket plume target points" }
+g_SceneSmokeHandlers = { addr = 0x801FA1E4, source = "mode handler table for rocket exhaust smoke and tower entry hooks" }
 g_SceneFrameHandlers = { addr = 0x801FA204, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FA210, source = "table of Scene_ModeRun" }
+g_SceneBlastTremors = { addr = 0x801FA21C, source = "four-step camera tremor offsets for the tower door blast" }
+g_SceneRocketTremors = { addr = 0x801FA220, source = "four-step camera tremor offsets for the rocket liftoff" }
 g_SceneActorDispatch = { addr = 0x801FA224, source = "scenario actor dispatch table" }
 g_ScenePositions = { addr = 0x801FA228, source = "scene position lookup table" }
 g_ScenePositionDispatch = { addr = 0x801FA230, source = "scene position dispatch handlers" }
+g_SceneLaserCorners = { addr = 0x801FA240, source = "eight projected corner points of the tower laser beam box" }
+g_SceneLaserRays = { addr = 0x801FA2C0, source = "five start-and-end 3D segment keys for the tower laser rays" }
+g_SceneRayFirstStartY = { addr = 0x801FA2C4, source = "first tower laser ray start Y coordinate" }
+g_SceneRayFirstStartZ = { addr = 0x801FA2C8, source = "first tower laser ray start Z coordinate" }
+g_SceneRayFirstEndX = { addr = 0x801FA2D0, source = "first tower laser ray end X coordinate" }
+g_SceneRayFirstEndY = { addr = 0x801FA2D4, source = "first tower laser ray end Y coordinate" }
+g_SceneRayFirstEndZ = { addr = 0x801FA2D8, source = "first tower laser ray end Z coordinate" }
+g_SceneRaySecondStartY = { addr = 0x801FA2E4, source = "second tower laser ray start Y coordinate" }
+g_SceneRaySecondStartZ = { addr = 0x801FA2E8, source = "second tower laser ray start Z coordinate" }
+g_SceneRaySecondEndX = { addr = 0x801FA2F0, source = "second tower laser ray end X coordinate" }
+g_SceneRaySecondEndY = { addr = 0x801FA2F4, source = "second tower laser ray end Y coordinate" }
+g_SceneRaySecondEndZ = { addr = 0x801FA2F8, source = "second tower laser ray end Z coordinate" }
+g_SceneRayThirdStartY = { addr = 0x801FA304, source = "third tower laser ray start Y coordinate" }
+g_SceneRayThirdStartZ = { addr = 0x801FA308, source = "third tower laser ray start Z coordinate" }
+g_SceneRayThirdEndX = { addr = 0x801FA310, source = "third tower laser ray end X coordinate" }
+g_SceneRayThirdEndY = { addr = 0x801FA314, source = "third tower laser ray end Y coordinate" }
+g_SceneRayThirdEndZ = { addr = 0x801FA318, source = "third tower laser ray end Z coordinate" }
+g_SceneRayFourthStartY = { addr = 0x801FA324, source = "fourth tower laser ray start Y coordinate" }
+g_SceneRayFourthStartZ = { addr = 0x801FA328, source = "fourth tower laser ray start Z coordinate" }
+g_SceneRayFourthEndX = { addr = 0x801FA330, source = "fourth tower laser ray end X coordinate" }
+g_SceneRayFourthEndY = { addr = 0x801FA334, source = "fourth tower laser ray end Y coordinate" }
+g_SceneRayFourthEndZ = { addr = 0x801FA338, source = "fourth tower laser ray end Z coordinate" }
+g_SceneRayFifthStartY = { addr = 0x801FA344, source = "fifth tower laser ray start Y coordinate" }
+g_SceneRayFifthStartZ = { addr = 0x801FA348, source = "fifth tower laser ray start Z coordinate" }
+g_SceneRayFifthEndX = { addr = 0x801FA350, source = "fifth tower laser ray end X coordinate" }
+g_SceneRayFifthEndY = { addr = 0x801FA354, source = "fifth tower laser ray end Y coordinate" }
+g_SceneRayFifthEndZ = { addr = 0x801FA358, source = "fifth tower laser ray end Z coordinate" }

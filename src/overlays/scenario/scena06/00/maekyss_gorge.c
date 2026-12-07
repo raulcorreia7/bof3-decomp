@@ -3,7 +3,7 @@
 #include "menu/save_data.h"
 
 /* func_801FA8EC */
-MATCH void Scene_MaekyssGorgePart1Run(void) {
+MATCH void Scene_RunFlameChrysm(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScenarioState.sub_step = 1;
@@ -75,10 +75,10 @@ MATCH void Scene_MaekyssGorgePart1Run(void) {
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801FAB08 */
-MATCH void Scene_MaekyssGorgePart2Run(void) {
+MATCH void Scene_RunMaekyssGorge(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            func_801FCB80(0x91);
+            Scene_SeedRhapalaActor(0x91);
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
@@ -218,7 +218,7 @@ MATCH void Scene_MaekyssGorgePart2Run(void) {
 }
 
 /* func_801FB014 */
-MATCH void Scene_MaekyssGorgePart3Run(void) {
+MATCH void Scene_RunGenerator(void) {
     SpawnedActor* actor;
     s32           index;
 

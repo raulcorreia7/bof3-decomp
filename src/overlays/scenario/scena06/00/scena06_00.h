@@ -8,38 +8,47 @@
 #include "overlays/scenario/scenario.h"
 #include "sys/exe.h"
 
-void func_801FD29C(void);
+/* func_801FD29C */
+void Scene_InitBeydStats(void);
 
 extern s8                    D_8014865F;
 extern u8                    D_80148660;
 extern u8                    D_8018E244;
 /* D_801FE3BC */
 extern u8                    g_PartySlotSelection[];
-extern Callback              D_801FE3D8[];
+/* D_801FE3D8 */
+extern Callback              g_SceneRhapalaModes[];
 /* D_801FE42C */
-extern u8                    D_801FE464[8];
-extern ActorMovementCallback D_801FE46C[];
+/* D_801FE464 */
+extern u8                    g_SceneBeydStats[8];
+/* D_801FE46C */
+extern ActorMovementCallback g_SceneJumpCallbacks[];
 
-extern u8 D_801FE478;
-extern s8 (*D_801FE48C[])(void);
-extern u8 D_801FE4E4;
-extern u8 D_801FE4EC[];
+/* D_801FE478 */
+extern u8 g_SceneRhapalaCells;
+extern s8 (*g_SceneRhapalaHooks[])(void);
+/* D_801FE4E4 */
+extern u8 g_SceneSavedPartySize;
+/* D_801FE4EC */
+extern u8 g_SceneSavedBattleOrder[];
 
-void func_801FCB80(s32 variant);
-void func_801FCD38(void);
+/* func_801FCB80 */
+void Scene_SeedRhapalaActor(s32 script_id);
+/* func_801FCD38 */
+void Scene_SyncRhapalaParty(void);
 
-void Scene_Battle28Part1Run(void);
-void Scene_Battle28Part2Run(void);
-void Scene_BeydBattlesPart1Run(void);
-void Scene_BeydBattlesPart2Run(void);
-void Scene_BeydBattlesPart3Run(void);
+void Scene_RunLighthouseBoss(void);
+void Scene_RunBeaconLight(void);
+void Scene_RunBeydSparring(void);
+void Scene_RunZigDuel(void);
+void Scene_RunBeydReward(void);
 void Scene_BeydTrainingRun(void);
-void Scene_MaekyssGorgePart1Run(void);
-void Scene_MaekyssGorgePart2Run(void);
-void Scene_MaekyssGorgePart3Run(void);
+void Scene_RunFlameChrysm(void);
+void Scene_RunMaekyssGorge(void);
+void Scene_RunGenerator(void);
 void Scene_ModeIdle(void);
-void Scene_RhapalaCheckpointPart1Run(void);
-void Scene_RhapalaCheckpointPart2Run(void);
+void Scene_RunBeydGearLoot(void);
+void Scene_RunCheckpoint(void);
 void Scene_WyndiaCastleRun(void);
 
 #endif

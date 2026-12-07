@@ -10,7 +10,8 @@
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
-MATCH static void func_801FCEC0(void) {
+/* func_801FCEC0 */
+MATCH static void Scene_RunCabinRest(void) {
     s32 party_size;
 
     switch (g_ScenarioState.sub_step) {
@@ -158,11 +159,12 @@ MATCH static void func_801FCEC0(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
-MATCH void func_801FD28C(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FE280, 6, variant + 112)}
+/* func_801FD28C */
+MATCH void Scene_SeedLeadActor(s32 script_id){ACTOR_SEED_PARTY_SLOT(0, g_ScenePartySeedIds, 6, script_id + 112)}
 
 /* func_801FD444 */
-MATCH static void Scene_Scenario1DispatchActor(Actor* record) {
-    D_801FE308[record->callback_index](record, &D_80144E90);
+MATCH static void Scene_DispatchWoodsActor(Actor* record) {
+    g_SceneWoodsActorHandlers[record->callback_index](record, &D_80144E90);
 }
 
 /* func_801FD484 */
@@ -170,7 +172,7 @@ MATCH static void Scene_ModeIdle_801FD484(void) {
 }
 
 /* func_801FD48C */
-MATCH static void Scene_FarmPart5Begin(void) {
+MATCH static void Scene_BeginCubsScene(void) {
     if (SYS_TestFlag(g_SceneFlags, 20) == 0) {
         *g_ScriptVars = 0;
         Game_SetScriptActive();
@@ -181,7 +183,7 @@ MATCH static void Scene_FarmPart5Begin(void) {
 }
 
 /* func_801FD4F0 */
-MATCH static void Scene_Mode23Begin(void) {
+MATCH static void Scene_BeginCabinRest(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -190,7 +192,7 @@ MATCH static void Scene_Mode23Begin(void) {
 }
 
 /* func_801FD534 */
-MATCH static void Scene_Mode23BeginAtStep5(void) {
+MATCH static void Scene_BeginNightRest(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 5;
     g_ScriptVars[1]          = 0;
@@ -199,7 +201,7 @@ MATCH static void Scene_Mode23BeginAtStep5(void) {
 }
 
 /* func_801FD57C */
-MATCH static void Scene_Mode23BeginAtStep2(void) {
+MATCH static void Scene_BeginCabinShop(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 2;
     g_ScriptVars[1]          = 0;
@@ -208,7 +210,7 @@ MATCH static void Scene_Mode23BeginAtStep2(void) {
 }
 
 /* func_801FD5C4 */
-MATCH static void Scene_FarmPart4BeginAtStep2(void) {
+MATCH static void Scene_BeginHouseShop(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 2;
     g_ScriptVars[1]          = 0;
@@ -217,7 +219,7 @@ MATCH static void Scene_FarmPart4BeginAtStep2(void) {
 }
 
 /* func_801FD60C */
-MATCH static void Scene_McneilTalkAtStep10(Actor* actor) {
+MATCH static void Scene_StartMcneilTalk(Actor* actor) {
     Game_SetScriptActive();
     g_ScriptVars[0]        = 10;
     g_ScriptVars[1]        = 0;
@@ -234,7 +236,7 @@ MATCH static void Scene_McneilTalkAtStep10(Actor* actor) {
 }
 
 /* func_801FD6CC */
-MATCH static void Scene_McneilTalkAtStep13(Actor* actor) {
+MATCH static void Scene_PromptMcneilTalk(Actor* actor) {
     Game_SetScriptActive();
     actor->header.mode     = 4;
     actor->move_timer      = 0;
@@ -247,7 +249,8 @@ MATCH static void Scene_McneilTalkAtStep13(Actor* actor) {
     g_ScenarioState.step     = 13;
 }
 
-MATCH static void func_801FD788(Actor* actor) {
+/* func_801FD788 */
+MATCH static void Scene_StartGuardTalk(Actor* actor) {
     Game_SetScriptActive();
     actor->header.mode     = 4;
     actor->unk_7E          = 0;
@@ -261,7 +264,8 @@ MATCH static void func_801FD788(Actor* actor) {
     g_ScenarioState.step = 13;
 }
 
-MATCH static void func_801FD84C(Actor* actor) {
+/* func_801FD84C */
+MATCH static void Scene_ResumeGuardTalk(Actor* actor) {
     Game_SetScriptActive();
     actor->header.mode     = 4;
     actor->unk_7E          = 0;
@@ -276,27 +280,27 @@ MATCH static void func_801FD84C(Actor* actor) {
 }
 
 /* func_801FD8F8 */
-MATCH static void Scene_SetScriptVar0To100(void) {
+MATCH static void Scene_SelectConfirmChoice(void) {
     g_ScriptVars[0] = 0x64;
 }
 
 /* func_801FD90C */
-MATCH static void Scene_SetScriptVar0To102(void) {
+MATCH static void Scene_SelectSecondChoice(void) {
     g_ScriptVars[0] = 0x66;
 }
 
 /* func_801FD920 */
-MATCH static void Scene_SetScriptVar0To103(void) {
+MATCH static void Scene_SelectThirdChoice(void) {
     g_ScriptVars[0] = 0x67;
 }
 
 /* func_801FD934 */
-MATCH static void Scene_SetScriptVar0To104(void) {
+MATCH static void Scene_SelectFourthChoice(void) {
     g_ScriptVars[0] = 0x68;
 }
 
 /* func_801FD948 */
-MATCH static void Scene_CedarWoodsHousePart1BeginAtStep40(void) {
+MATCH static void Scene_EnterInnerCave(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 40;
     SCRIPT_VARS_CLEAR_ALL();
@@ -304,7 +308,7 @@ MATCH static void Scene_CedarWoodsHousePart1BeginAtStep40(void) {
 }
 
 /* func_801FD9A0 */
-MATCH static void Scene_FarmPart4Begin(void) {
+MATCH static void Scene_BeginHouseRest(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -313,7 +317,7 @@ MATCH static void Scene_FarmPart4Begin(void) {
 }
 
 /* func_801FD9E4 */
-MATCH static void Scene_FarmPart4BeginAtStep5(void) {
+MATCH static void Scene_BeginShopRest(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 5;
     g_ScriptVars[1]          = 0;
@@ -322,7 +326,7 @@ MATCH static void Scene_FarmPart4BeginAtStep5(void) {
 }
 
 /* func_801FDA2C */
-MATCH static void Scene_CedarWoodsHousePart3BeginAtStep15(void) {
+MATCH static void Scene_DepartToFarm(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0xF;
     g_ScenarioState.step     = 0xB;
@@ -443,8 +447,8 @@ MATCH static s32 Scene_StartPositionEvent(s32 x, s32 y) {
 }
 
 /* func_801FE03C */
-MATCH static s8 Scene_Scenario1TestCellTrigger(s32 x, s32 y) {
-    SCENE_PROBE_POSITION(D_801FE350, 2, D_801FE35C);
+MATCH static s8 Scene_CheckWoodsCell(s32 x, s32 y) {
+    SCENE_PROBE_POSITION(g_SceneWoodsCellTriggers, 2, g_SceneWoodsCellHandlers);
 }
 
 /* func_801FE0A4 */

@@ -5,60 +5,60 @@
 
 static void Scene_TraceGreyLineDraw(void);
 
-static void Scene_BladesGrowFans4(void);
+static void Scene_ExpandFourthRay(void);
 
-static void func_801F6E04(void);
-static void func_801F6E48(void);
+static void Scene_InitHoistCable(void);
+static void Scene_DrawHoistCable(void);
 static void Scene_ChapterFadeStart(void);
 static void Scene_ChapterFadeIn(void);
 static void Scene_ChapterFadeHold(void);
 static void Scene_ChapterFadeOut(void);
-static void func_801F7484(void);
+static void Scene_InitFuseLine(void);
 static void Scene_ClearActor(void);
 static void Scene_TraceLinesDraw(void);
 void        Scene_TraceGreyLineDraw(void);
-static void func_801F7A5C(void);
-static void Scene_BladesGrowFans1(void);
-static void Scene_BladesGrowFans2(void);
-static void Scene_BladesGrowFans3(void);
-static void Scene_BladesGrowFans5(void);
-static void Scene_BladesGrowFans6(void);
-static void Scene_BladesGrowFans7(void);
-static void Scene_BladesGrowFans8(void);
+static void Scene_InitCrystalBlades(void);
+static void Scene_ExpandFirstRay(void);
+static void Scene_ExpandSecondRay(void);
+static void Scene_ExpandThirdRay(void);
+static void Scene_ExpandFifthRay(void);
+static void Scene_ExpandSixthRay(void);
+static void Scene_ExpandSeventhRay(void);
+static void Scene_ExpandEighthRay(void);
 static void Scene_BladesSpin(void);
-static void func_801F878C(void);
-static void func_801F882C(void);
-static void func_801F8930(void);
-static void func_801F89F0(void);
-static void func_801F8AB8(void);
+static void Scene_InitSteamPuff(void);
+static void Scene_DriftSteamLeft(void);
+static void Scene_RiseSteamPuff(void);
+static void Scene_PlaceWorldSteam(void);
+static void Scene_RiseWorldSteam(void);
 static void Scene_RunFrame(void);
 static void Scene_ModeStart(void);
 static void Scene_ModeEnterArea(void);
 static void Scene_ModeRun(void);
 static void Scene_ModeIdle(void);
 static void Scene_ModeIdle_801F9BDC(void);
-static void func_801F9BE4(void);
-static void func_801F9FB8(void);
-static void func_801FA27C(void);
+static void Scene_RunMinePrologue(void);
+static void Scene_RunTitleRailcar(void);
+static void Scene_RunMineBlast(void);
 static void Scene_DrawLine(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color);
 static void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 angle_z);
 static void Scene_BladesDraw(void);
-static void func_801F8BCC(void);
-static void func_801F8D90(void);
-static void func_801F9644(void);
-static void func_801F9868(void);
+static void Scene_DrawSteamPuff(void);
+static void Scene_DrawTetherCable(void);
+static void Scene_EnterMineWorker(void);
+static void Scene_EnterMineWhelp(void);
 
 static Scene00Tables D_801FC980_Tables = {
     {
-        func_801F6E04,         func_801F6E48,         Scene_ChapterFadeStart,
-        Scene_ChapterFadeIn,   Scene_ChapterFadeHold, Scene_ChapterFadeHold,
-        Scene_ChapterFadeOut,  func_801F7484,         (Callback)Scene_TraceGreyLineDraw,
-        Scene_TraceLinesDraw,  Scene_ClearActor,      func_801F7A5C,
-        Scene_BladesGrowFans1, Scene_BladesGrowFans2, Scene_BladesGrowFans3,
-        Scene_BladesGrowFans4, Scene_BladesGrowFans5, Scene_BladesGrowFans6,
-        Scene_BladesGrowFans7, Scene_BladesGrowFans8, Scene_BladesSpin,
-        func_801F878C,         func_801F882C,         func_801F8930,
-        func_801F89F0,         func_801F8AB8,
+        Scene_InitHoistCable,   Scene_DrawHoistCable,  Scene_ChapterFadeStart,
+        Scene_ChapterFadeIn,    Scene_ChapterFadeHold, Scene_ChapterFadeHold,
+        Scene_ChapterFadeOut,   Scene_InitFuseLine,    (Callback)Scene_TraceGreyLineDraw,
+        Scene_TraceLinesDraw,   Scene_ClearActor,      Scene_InitCrystalBlades,
+        Scene_ExpandFirstRay,   Scene_ExpandSecondRay, Scene_ExpandThirdRay,
+        Scene_ExpandFourthRay,  Scene_ExpandFifthRay,  Scene_ExpandSixthRay,
+        Scene_ExpandSeventhRay, Scene_ExpandEighthRay, Scene_BladesSpin,
+        Scene_InitSteamPuff,    Scene_DriftSteamLeft,  Scene_RiseSteamPuff,
+        Scene_PlaceWorldSteam,  Scene_RiseWorldSteam,
     },
     0x0C,
     (s8)0xC8,
@@ -69,7 +69,7 @@ static Scene00Tables D_801FC980_Tables = {
         Scene_RunFrame,
         (Callback)Scene_DispatchActor,
         (Callback)Scene_TestStepTrigger,
-        (Callback)func_801FC8F4,
+        (Callback)Scene_SkipMineTrigger,
     },
     0,
     {
@@ -78,16 +78,16 @@ static Scene00Tables D_801FC980_Tables = {
         Scene_ModeRun,
         Scene_ModeIdle,
         Scene_ModeIdle_801F9BDC,
-        func_801F9BE4,
-        func_801F9FB8,
-        func_801FA27C,
-        Scene_DaunaMineWhelpPart1Run,
-        Scene_DaunaMineWhelpPart2Run,
-        Scene_DaunaMineAdultPart1Run,
-        Scene_DaunaMineAdultPart2Run,
-        Scene_DaunaMineAdultPart3Run,
-        Scene_DaunaMineAdultPart4Run,
-        func_801FB924,
+        Scene_RunMinePrologue,
+        Scene_RunTitleRailcar,
+        Scene_RunMineBlast,
+        Scene_RunWhelpAwakening,
+        Scene_RunWhelpEscape,
+        Scene_RunWhelpCapture,
+        Scene_BeginMineBreakout,
+        Scene_EnterCageDock,
+        Scene_RattleTrainCage,
+        Scene_RunCageEscape,
     },
     {0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00},
     {0x0A, 0x32, 0x14, 0x32, 0x1E, 0x00, 0x00, 0x00},
@@ -116,7 +116,8 @@ MATCH static void Scene_UpdateActorMode(void) {
     g_SceneActorModeHandlers[SELF(Actor)->header.mode]();
 }
 
-MATCH static void func_801F6E04(void) {
+/* func_801F6E04 */
+MATCH static void Scene_InitHoistCable(void) {
     SceneEffect* work;
     u32          value;
     u32          index;
@@ -129,7 +130,8 @@ MATCH static void func_801F6E04(void) {
     work->unk_54 = value;
 }
 
-MATCH static void func_801F6E48(void) {
+/* func_801F6E48 */
+MATCH static void Scene_DrawHoistCable(void) {
     u8*          work;
     SceneEffect* work_cell;
     Actor*       adopted;
@@ -308,10 +310,11 @@ MATCH static void Scene_UpdateActorStep_801F7440(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
-    D_801FC99C[work->step]();
+    g_SceneFuseStepHandlers[work->step]();
 }
 
-MATCH static void func_801F7484(void) {
+/* func_801F7484 */
+MATCH static void Scene_InitFuseLine(void) {
     s16 distance;
 
     SELF(SceneEffect)->pos.x            = TO_COORD(11);
@@ -334,7 +337,7 @@ MATCH static void Scene_TraceGreyLineDraw(void) {
     s16            stop;
 
     work                = SELF(SceneEffect);
-    color               = D_801F6C04;
+    color               = g_SceneFuseLineColor;
     actor               = (Actor*)&g_Actors[work->channel_06];
     point.x             = work->pos.x;
     next.x              = point.x;
@@ -378,7 +381,7 @@ MATCH static void Scene_TraceLinesDraw(void) {
     s16            stop;
 
     work                = SELF(SceneEffect);
-    color               = D_801F6C04;
+    color               = g_SceneFuseLineColor;
     actor               = (Actor*)&g_Actors[work->channel_06];
     point.x             = work->pos.x;
     point.y             = work->pos.y;
@@ -466,10 +469,11 @@ MATCH static void Scene_UpdateActorStep_801F7A18(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
-    D_801FC9AC[work->step]();
+    g_SceneBladesStepHandlers[work->step]();
 }
 
-MATCH static void func_801F7A5C(void) {
+/* func_801F7A5C */
+MATCH static void Scene_InitCrystalBlades(void) {
     SceneEffect* work_pos;
     SceneEffect* work_tail;
     SceneEffect* work_state;
@@ -502,7 +506,7 @@ MATCH static void func_801F7A5C(void) {
 }
 
 /* func_801F7B0C */
-MATCH static void Scene_BladesGrowFans1(void) {
+MATCH static void Scene_ExpandFirstRay(void) {
     s32          step;
     SceneEffect* work;
 
@@ -517,7 +521,7 @@ MATCH static void Scene_BladesGrowFans1(void) {
 }
 
 /* func_801F7B80 */
-MATCH static void Scene_BladesGrowFans2(void) {
+MATCH static void Scene_ExpandSecondRay(void) {
     s32          channel;
     SceneEffect* work;
 
@@ -536,7 +540,7 @@ MATCH static void Scene_BladesGrowFans2(void) {
 }
 
 /* func_801F7C34 */
-MATCH static void Scene_BladesGrowFans3(void) {
+MATCH static void Scene_ExpandThirdRay(void) {
     SceneEffect* work;
 
     Scene_DrawTriangle(SELF(SceneEffect)->channel_18, 0x200, 0, 0);
@@ -551,7 +555,7 @@ MATCH static void Scene_BladesGrowFans3(void) {
 }
 
 /* func_801F7CF0 */
-MATCH static void Scene_BladesGrowFans4(void) {
+MATCH static void Scene_ExpandFourthRay(void) {
     SceneEffect* work;
 
     Scene_DrawTriangle(SELF(SceneEffect)->channel_18, 0x200, 0, 0);
@@ -567,7 +571,7 @@ MATCH static void Scene_BladesGrowFans4(void) {
 }
 
 /* func_801F7DC8 */
-MATCH static void Scene_BladesGrowFans5(void) {
+MATCH static void Scene_ExpandFifthRay(void) {
     SceneEffect* work;
 
     Scene_DrawTriangle(SELF(SceneEffect)->channel_18, 0x200, 0, 0);
@@ -587,7 +591,7 @@ MATCH static void Scene_BladesGrowFans5(void) {
 }
 
 /* func_801F7EE0 */
-MATCH static void Scene_BladesGrowFans6(void) {
+MATCH static void Scene_ExpandSixthRay(void) {
     SceneEffect* work;
 
     Scene_DrawTriangle(SELF(SceneEffect)->channel_18, 0x200, 0, 0);
@@ -608,7 +612,7 @@ MATCH static void Scene_BladesGrowFans6(void) {
 }
 
 /* func_801F8014 */
-MATCH static void Scene_BladesGrowFans7(void) {
+MATCH static void Scene_ExpandSeventhRay(void) {
     SceneEffect* work;
 
     Scene_DrawTriangle(SELF(SceneEffect)->channel_18, 0x200, 0, 0);
@@ -627,7 +631,7 @@ MATCH static void Scene_BladesGrowFans7(void) {
 }
 
 /* func_801F8140 */
-MATCH static void Scene_BladesGrowFans8(void) {
+MATCH static void Scene_ExpandEighthRay(void) {
     s32          channel;
     SceneEffect* work;
 
@@ -789,36 +793,38 @@ MATCH static void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 ang
 
 /* func_801F8748 */
 MATCH static void Scene_UpdateActorMode_801F8748(void) {
-    D_801FC9D4[SELF(Actor)->header.mode]();
+    g_SceneSteamModeHandlers[SELF(Actor)->header.mode]();
 }
 
-MATCH static void func_801F878C(void) {
+/* func_801F878C */
+MATCH static void Scene_InitSteamPuff(void) {
     SceneEffect* work;
     SceneEffect* tail;
     SceneEffect* late;
 
     work                          = SELF(SceneEffect);
-    FIELD(s16, work, 0x2Eu)       = (g_PartyActors[0].screen_x + D_801FC9E8);
-    work->origin.y                = (g_PartyActors[0].screen_y + D_801FC9E9);
+    FIELD(s16, work, 0x2Eu)       = (g_PartyActors[0].screen_x + g_SceneSteamOffsetX);
+    work->origin.y                = (g_PartyActors[0].screen_y + g_SceneSteamOffsetY);
     work->counter_09              = 0;
     SELF(SceneEffect)->channel_06 = 0x20;
     tail                          = SELF(SceneEffect);
     LOB(tail->color.b)            = -0x80;
     LOB(tail->color.g)            = -0x80;
     LOB(tail->color.r)            = -0x80;
-    func_801F8BCC();
+    Scene_DrawSteamPuff();
     late       = SELF(SceneEffect);
     late->step = late->channel_07;
 }
 
-MATCH static void func_801F882C(void) {
+/* func_801F882C */
+MATCH static void Scene_DriftSteamLeft(void) {
     SceneEffect* work;
     SceneEffect* tail;
     s8           shade;
 
     work = SELF(SceneEffect);
     work->origin.x -= 4;
-    work->origin.y += D_801FC9EC[work->counter_09 >> 2];
+    work->origin.y += g_SceneSteamDriftY[work->counter_09 >> 2];
     shade = LOB(work->color.r);
 
     if (shade != 0) {
@@ -833,13 +839,14 @@ MATCH static void func_801F882C(void) {
         if ((tail->counter_09 & 0x3) == 0) {
             tail->channel_06 += 1;
         }
-        func_801F8BCC();
+        Scene_DrawSteamPuff();
     } else {
         Actor_Clear();
     }
 }
 
-MATCH static void func_801F8930(void) {
+/* func_801F8930 */
+MATCH static void Scene_RiseSteamPuff(void) {
     SceneEffect* work;
     SceneEffect* tail;
     s8           shade;
@@ -858,13 +865,14 @@ MATCH static void func_801F8930(void) {
         if ((tail->counter_09 & 0x7) == 0) {
             tail->channel_06 += 1;
         }
-        func_801F8BCC();
+        Scene_DrawSteamPuff();
     } else {
         Actor_Clear();
     }
 }
 
-MATCH static void func_801F89F0(void) {
+/* func_801F89F0 */
+MATCH static void Scene_PlaceWorldSteam(void) {
     s32          deltas[3];
     SceneEffect* update_work;
     SceneEffect* setup_work;
@@ -884,7 +892,8 @@ MATCH static void func_801F89F0(void) {
     update_work->step             = (update_work->step + 1);
 }
 
-MATCH static void func_801F8AB8(void) {
+/* func_801F8AB8 */
+MATCH static void Scene_RiseWorldSteam(void) {
     DVECTOR*     screen;
     SceneEffect* work;
     SceneEffect* tail;
@@ -915,13 +924,14 @@ MATCH static void func_801F8AB8(void) {
         if ((tail->counter_09 & 0x7) == 0) {
             tail->channel_06 += 1;
         }
-        func_801F8BCC();
+        Scene_DrawSteamPuff();
     } else {
         Actor_Clear();
     }
 }
 
-MATCH static void func_801F8BCC(void) {
+/* func_801F8BCC */
+MATCH static void Scene_DrawSteamPuff(void) {
     POLY_FT4* prim;
     u8        half;
 
@@ -940,11 +950,13 @@ MATCH static void func_801F8BCC(void) {
     }
 }
 
-MATCH void func_801F8D70(void) {
-    func_801F8D90();
+/* func_801F8D70 */
+MATCH void Scene_UpdateTetherCable(void) {
+    Scene_DrawTetherCable();
 }
 
-MATCH static void func_801F8D90(void) {
+/* func_801F8D90 */
+MATCH static void Scene_DrawTetherCable(void) {
     u8*          work;
     SceneEffect* work_cell;
     Actor*       first;
@@ -1109,7 +1121,7 @@ MATCH static void Scene_ModeEnterArea(void) {
         }
         g_ScenarioState.step = 0xA;
     }
-    func_801F9644();
+    Scene_EnterMineWorker();
     if (g_GameAreaId == AREA_ID_DAUNA_MINE_INTRO) {
         if (SYS_TestFlag(g_SceneFlags, 0) == 0) {
             g_AreaDrawFlags = 0;
@@ -1122,7 +1134,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             Party_BattlersHide();
         }
     }
-    func_801F9868();
+    Scene_EnterMineWhelp();
     if (g_GameAreaId == AREA_ID_NO_TEXT_25) {
         g_Actors[0].args[0]      = 2;
         D_801468A4               = 2;
@@ -1151,7 +1163,8 @@ MATCH static void Scene_ModeEnterArea(void) {
     D_80146872 = 2;
 }
 
-MATCH static void func_801F9644(void) {
+/* func_801F9644 */
+MATCH static void Scene_EnterMineWorker(void) {
     s16* timer;
     s32  slot;
     u8   id;
@@ -1189,7 +1202,8 @@ MATCH static void func_801F9644(void) {
     }
 }
 
-MATCH static void func_801F9868(void) {
+/* func_801F9868 */
+MATCH static void Scene_EnterMineWhelp(void) {
     s32 slot;
     u8  i;
     u8  free_slot;
@@ -1284,7 +1298,8 @@ MATCH static void Scene_ModeIdle_801F9BDC(void) {
 
 /* PsyQ master volume: the left and right channel levels (SPU_VOL_MAIN_L/R). */
 
-MATCH static void func_801F9BE4(void) {
+/* func_801F9BE4 */
+MATCH static void Scene_RunMinePrologue(void) {
     u16* counter;
 
     switch (g_ScenarioState.sub_step) {
@@ -1380,7 +1395,8 @@ MATCH static void func_801F9BE4(void) {
     }
 }
 
-MATCH static void func_801F9FB8(void) {
+/* func_801F9FB8 */
+MATCH static void Scene_RunTitleRailcar(void) {
     u8* state;
     u8  id;
 
@@ -1433,7 +1449,8 @@ MATCH static void func_801F9FB8(void) {
     }
 }
 
-MATCH static void func_801FA27C(void) {
+/* func_801FA27C */
+MATCH static void Scene_RunMineBlast(void) {
     u8 id;
 
     switch (g_ScenarioState.sub_step) {

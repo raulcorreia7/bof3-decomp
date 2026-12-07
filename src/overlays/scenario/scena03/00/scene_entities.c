@@ -4,7 +4,8 @@
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
-MATCH static void func_801F6EB4(void) {
+/* func_801F6EB4 */
+MATCH static void Scene_SpawnAfterimages(void) {
     u8*    work;
     u8*    data;
     Actor* cell;
@@ -25,7 +26,7 @@ MATCH static void func_801F6EB4(void) {
     }
 
     scratch                                     = (s16*)g_ScratchPad.cells.bytes;
-    data                                        = (u8*)D_801FCF30;
+    data                                        = (u8*)g_SceneAfterimageSetup;
     g_Actors[SELF(Actor)->vars[1]].header.flags = ACTOR_FLAG_IN_USE;
     work                                        = SELF(u8);
     *scratch                                    = work[3];
@@ -53,7 +54,8 @@ MATCH static void func_801F6EB4(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH static void func_801F7260(void) {
+/* func_801F7260 */
+MATCH static void Scene_StepAfterimages(void) {
     if (SELF(Actor)->timer != 0) {
         g_Game.members->header.flags |= 0x40;
         SELF(Actor)->timer -= 1;
@@ -68,14 +70,15 @@ MATCH static void func_801F7260(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Actor_FreePaletteFades.inc.c"
 
-MATCH void func_801F73BC(void) {
+/* func_801F73BC */
+MATCH void Scene_BlitGlyphFrame(void) {
     RECT     rect;
     DR_MOVE* prim;
 
     if (SELF(Actor)->timer == 0) {
         prim = GFX_CURSOR(DR_MOVE);
-        setRECT(&rect, *(&D_801FCF40 + SELF(Actor)->header.mode * 2) / 4 + 0x2C0, *(&D_801FCF42 + SELF(Actor)->header.mode * 2) + 0x100, 0x10, 0x28);
-        SetDrawMove(prim, &rect, D_801FCF40 / 4 + 0x2C0, D_801FCF42 + 0x100);
+        setRECT(&rect, *(&g_SceneGlyphBlitX + SELF(Actor)->header.mode * 2) / 4 + 0x2C0, *(&g_SceneGlyphBlitY + SELF(Actor)->header.mode * 2) + 0x100, 0x10, 0x28);
+        SetDrawMove(prim, &rect, g_SceneGlyphBlitX / 4 + 0x2C0, g_SceneGlyphBlitY + 0x100);
         SELF(Actor)->header.mode++;
         SELF(Actor)->draw_layer = 0;
         SELF(Actor)->timer      = SELF(Actor)->header.mode;
@@ -96,7 +99,7 @@ MATCH void func_801F73BC(void) {
 
 /* func_801F754C */
 MATCH static void Scene_FadePairStart(void) {
-    ACTOR_START_FADE_PAIR(D_801FCF5C);
+    ACTOR_START_FADE_PAIR(g_SceneFadePairSetup);
 }
 
 #include "shared/Actor_Reveal.inc.c"

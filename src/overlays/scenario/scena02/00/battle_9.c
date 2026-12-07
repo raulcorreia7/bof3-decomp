@@ -4,7 +4,7 @@
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F9678 */
-MATCH static void Scene_Battle9Run(void) {
+MATCH static void Scene_RunManorFight(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;

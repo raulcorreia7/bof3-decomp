@@ -3,7 +3,7 @@
 #include "menu/save_data.h"
 
 /* func_801F9DF4 */
-MATCH void Scene_BeydBattlesPart1Run(void) {
+MATCH void Scene_RunBeydSparring(void) {
     PartyMember member;
     u8          i;
     u8          j;
@@ -22,9 +22,9 @@ MATCH void Scene_BeydBattlesPart1Run(void) {
                 }
             }
             for (i = 0; i < g_PartySize; i++) {
-                D_801FE4EC[i] = g_SaveData.party.order[PARTY_ORDER_BATTLE][i];
+                g_SceneSavedBattleOrder[i] = g_SaveData.party.order[PARTY_ORDER_BATTLE][i];
             }
-            D_801FE4E4                                    = g_PartySize;
+            g_SceneSavedPartySize                         = g_PartySize;
             g_SaveData.party.order[PARTY_ORDER_BATTLE][1] = FORMATION_SLOT_EMPTY;
             g_SaveData.party.order[PARTY_ORDER_BATTLE][2] = FORMATION_SLOT_EMPTY;
             g_SaveData.party.order[PARTY_ORDER_BATTLE][0] = 0;
@@ -195,7 +195,7 @@ MATCH void Scene_BeydBattlesPart1Run(void) {
 }
 
 /* func_801FA3D0 */
-MATCH void Scene_BeydBattlesPart2Run(void) {
+MATCH void Scene_RunZigDuel(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -307,7 +307,7 @@ MATCH void Scene_BeydBattlesPart2Run(void) {
 }
 
 /* func_801FA760 */
-MATCH void Scene_BeydBattlesPart3Run(void) {
+MATCH void Scene_RunBeydReward(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {

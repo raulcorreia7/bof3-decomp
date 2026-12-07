@@ -17,10 +17,11 @@ MATCH static void Scene_FreePaletteFades(void) {
 
 /* func_801F7A9C */
 MATCH static void Scene_UpdateActorMode_801F7A9C(void) {
-    SYS_DISPATCH_TASK(D_801FCF70, mode, g_Self);
+    SYS_DISPATCH_TASK(g_SceneBurstArmHandlers, mode, g_Self);
 }
 
-MATCH static void func_801F7AE0(void) {
+/* func_801F7AE0 */
+MATCH static void Scene_InitBurstArm(void) {
     Actor* work;
 
     work        = SELF(Actor);
@@ -29,7 +30,8 @@ MATCH static void func_801F7AE0(void) {
     work->header.mode++;
 }
 
-MATCH static void func_801F7B10(void) {
+/* func_801F7B10 */
+MATCH static void Scene_ExtendBurstArm(void) {
     Actor* actor;
     s32*   quad;
     u8     frames_left;
@@ -47,7 +49,8 @@ MATCH static void func_801F7B10(void) {
     }
 }
 
-MATCH static void func_801F7BB0(void) {
+/* func_801F7BB0 */
+MATCH static void Scene_WidenBurstArm(void) {
     Actor* actor;
     s32*   quad;
     u8     frames_left;
@@ -65,7 +68,8 @@ MATCH static void func_801F7BB0(void) {
     }
 }
 
-MATCH static void func_801F7C50(void) {
+/* func_801F7C50 */
+MATCH static void Scene_HoldBurstArm(void) {
     s32* quad;
     u8   frames_left;
 
@@ -80,7 +84,8 @@ MATCH static void func_801F7C50(void) {
     }
 }
 
-MATCH static void func_801F7CE0(void) {
+/* func_801F7CE0 */
+MATCH static void Scene_SpinBurstArm(void) {
     Actor* work;
     s32*   pos;
     u8     remaining;
@@ -98,7 +103,8 @@ MATCH static void func_801F7CE0(void) {
     }
 }
 
-MATCH static void func_801F7D80(void) {
+/* func_801F7D80 */
+MATCH static void Scene_CollapseBurstArm(void) {
     Actor* work;
     s32*   pos;
     s16    script_pc;
@@ -117,7 +123,7 @@ MATCH static void func_801F7D80(void) {
 
 /* func_801F7DF0 */
 MATCH static void Scene_UpdateActorMode_801F7DF0(void) {
-    SYS_DISPATCH_TASK(D_801FCF88, mode, g_Self);
+    SYS_DISPATCH_TASK(g_SceneBurstHandlers, mode, g_Self);
 }
 
 /* func_801F7E34 */
@@ -253,16 +259,18 @@ MATCH static void Scene_ArmDrawTriangle(s32* vertices, s32 v0, s32 v1, s32 v2) {
 
 /* func_801F82E4 */
 MATCH static void Scene_UpdateActorMode_801F82E4(void) {
-    SYS_DISPATCH_TASK(D_801FCF94, mode, g_Self);
+    SYS_DISPATCH_TASK(g_SceneEmitterHandlers, mode, g_Self);
 }
 
-MATCH static void func_801F8328(void) {
+/* func_801F8328 */
+MATCH static void Scene_InitRayEmitter(void) {
     SELF(Actor)->timer = 96;
     SELF(Actor)->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
 }
 
-MATCH static void func_801F8370(void) {
+/* func_801F8370 */
+MATCH static void Scene_StepRayEmitter(void) {
     SpawnedActor* actor;
     s32           actor_index;
     u8            remaining;
@@ -289,7 +297,7 @@ MATCH static void Scene_ClearActor(void) {
 
 /* func_801F844C */
 MATCH static void Scene_UpdateActorMode_801F844C(void) {
-    SYS_DISPATCH_TASK(D_801FCFA0, mode, g_Self);
+    SYS_DISPATCH_TASK(g_SceneRayHandlers, mode, g_Self);
 }
 
 /* func_801F8490 */
@@ -342,7 +350,7 @@ MATCH static void Scene_ClearActor_801F85DC(void) {
 
 /* func_801F85FC */
 MATCH static void Scene_UpdateActorMode_801F85FC(void) {
-    SYS_DISPATCH_TASK(D_801FCFAC, mode, g_Self);
+    SYS_DISPATCH_TASK(g_SceneDiscHandlers, mode, g_Self);
 }
 
 /* Shared code, placed here for link order. */
@@ -433,7 +441,8 @@ MATCH static void Scene_RayDrawLine(Scena03Line* line) {
 /* func_801F8DA8 */
 #include "overlays/scenario/shared/Scene_RunFrame.inc.c"
 
-MATCH void func_801F8DE4(void) {
+/* func_801F8DE4 */
+MATCH void Scene_InitWyndiaChapter(void) {
     D_80146872 = 1;
     D_80144EA0 = 0;
 }
@@ -542,7 +551,7 @@ MATCH static void Scene_ModeIdle(void) {
 }
 
 /* func_801F9338 */
-MATCH static void Scene_Mode1Run(void) {
+MATCH static void Scene_RunMyrnegAwakening(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             Scene_SetupParty(0);
@@ -651,7 +660,7 @@ MATCH static void Scene_Mode1Run(void) {
 }
 
 /* func_801F97F8 */
-MATCH static void Scene_Mode2Run(void) {
+MATCH static void Scene_RunMyrnegEntry(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             Scene_SetupParty(1);
@@ -669,7 +678,7 @@ MATCH static void Scene_Mode2Run(void) {
 }
 
 /* func_801F9880 */
-MATCH static void Scene_Mode3Run(void) {
+MATCH static void Scene_RunCastlePrison(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {

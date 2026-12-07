@@ -3,7 +3,7 @@
 #include "menu/save_data.h"
 
 /* func_801FC498 */
-MATCH void Scene_RhapalaCheckpointPart1Run(void) {
+MATCH void Scene_RunBeydGearLoot(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -83,7 +83,7 @@ MATCH void Scene_RhapalaCheckpointPart1Run(void) {
 }
 
 /* func_801FC718 */
-MATCH void Scene_RhapalaCheckpointPart2Run(void) {
+MATCH void Scene_RunCheckpoint(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
@@ -173,6 +173,7 @@ MATCH void Scene_RhapalaCheckpointPart2Run(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
-MATCH void func_801FCB80(s32 variant) {
-    ACTOR_SEED_PARTY_SLOT(0, g_PartySlotSelection, 6, variant + 112)
+/* func_801FCB80 */
+MATCH void Scene_SeedRhapalaActor(s32 script_id) {
+    ACTOR_SEED_PARTY_SLOT(0, g_PartySlotSelection, 6, script_id + 112)
 }

@@ -2,11 +2,11 @@
 #include "scena06_00.h"
 #include "menu/save_data.h"
 
-static void func_801FBC88(void);
+static void Scene_PlayLighthouseLines(void);
 
 /* Step script: party lines, a field actor for Ryu in the party, then scripted battle 0x1C. */
 /* func_801FB30C */
-MATCH void Scene_Battle28Part1Run(void) {
+MATCH void Scene_RunLighthouseBoss(void) {
     u8 i;
 
     switch (g_ScenarioState.sub_step) {
@@ -97,11 +97,11 @@ MATCH void Scene_Battle28Part1Run(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            func_801FCB80(0x93);
+            Scene_SeedRhapalaActor(0x93);
             g_ScenarioState.sub_step = 11;
             break;
         case 11:
-            func_801FBC88();
+            Scene_PlayLighthouseLines();
             break;
         case 12:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -185,7 +185,8 @@ MATCH void Scene_Battle28Part1Run(void) {
     }
 }
 
-MATCH static void func_801FBC88(void) {
+/* func_801FBC88 */
+MATCH static void Scene_PlayLighthouseLines(void) {
     u8 i;
 
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
@@ -208,7 +209,7 @@ MATCH static void func_801FBC88(void) {
 }
 
 /* func_801FBD88 */
-MATCH void Scene_Battle28Part2Run(void) {
+MATCH void Scene_RunBeaconLight(void) {
     SpawnedActor* actor;
     u8            slot;
     u8            i;

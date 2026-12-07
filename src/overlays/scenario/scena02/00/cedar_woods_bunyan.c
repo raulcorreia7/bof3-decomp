@@ -3,7 +3,7 @@
 #include "menu/save_data.h"
 
 /* func_801FB0F0 */
-MATCH static void Scene_CedarWoodsBunyanPart1Run(void) {
+MATCH static void Scene_RunBunyanRecovery(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
@@ -62,7 +62,7 @@ MATCH static void Scene_ModeIdle_801FB2F8(void) {
 }
 
 /* func_801FB300 */
-MATCH static void Scene_CedarWoodsBunyanPart2Run(void) {
+MATCH static void Scene_GrantManorZenny(void) {
     u8* step = &g_ScenarioState.sub_step;
 
     if (*step == 0) {
@@ -79,7 +79,7 @@ MATCH static void Scene_CedarWoodsBunyanPart2Run(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FB36C */
-MATCH static void Scene_CedarWoodsBunyanPart3Run(void) {
+MATCH static void Scene_RunGuardBribe(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_101, 1);

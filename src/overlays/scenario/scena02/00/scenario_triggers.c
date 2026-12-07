@@ -3,10 +3,11 @@
 #include "menu/save_data.h"
 #include "area/map.h"
 
-static void func_801FCD14(s32 variant);
-static void func_801FCECC(s32 variant);
+static void Scene_SeedManorActor(s32 script_id);
+static void Scene_SeedAlarmActor(s32 script_id);
 
-MATCH static void func_801FB6C4(void) {
+/* func_801FB6C4 */
+MATCH static void Scene_RunWalletEvent(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScriptVars[0] = 0x15;
@@ -34,7 +35,7 @@ MATCH static void func_801FB6C4(void) {
             break;
         case 16:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                func_801FCD14(145);
+                Scene_SeedManorActor(145);
                 g_ScenarioState.sub_step = 17;
                 g_ScriptVars[0]          = 0x19;
             }
@@ -49,7 +50,8 @@ MATCH static void func_801FB6C4(void) {
     }
 }
 
-MATCH static void func_801FB868(void) {
+/* func_801FB868 */
+MATCH static void Scene_RunManorAlarm(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0B));
@@ -93,7 +95,7 @@ MATCH static void func_801FB868(void) {
             break;
         case 6:
             if (g_ScriptVars[0] == 0x39) {
-                func_801FCD14(0x92);
+                Scene_SeedManorActor(0x92);
                 g_ScenarioState.sub_step = 7;
                 g_ScriptVars[0]          = 0x3A;
             }
@@ -118,7 +120,7 @@ MATCH static void func_801FB868(void) {
             }
             break;
         case 20:
-            func_801FCECC(0x99);
+            Scene_SeedAlarmActor(0x99);
             SND_SeqStop(0, 0);
             g_ScriptVars[0] = 0x41;
             Scene_SetupParty(0x11);
@@ -194,7 +196,8 @@ MATCH static void func_801FB868(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Actor_SeedPartySlot.inc.c"
 
-MATCH static void func_801FBC6C(void) {
+/* func_801FBC6C */
+MATCH static void Scene_RunManorRest(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             UI_MessageStartArea(MSG_SCENA02_111);
@@ -328,9 +331,10 @@ reset:
 /* Shared code, placed here for link order. */
 #include "shared/Actor_SeedPartySlot.inc.c"
 
-static void Scene_ManorAreaPart2Begin(void);
+static void Scene_TriggerGuardCapture(void);
 
-MATCH void func_801FBF24(void) {
+/* func_801FBF24 */
+MATCH void Scene_StepCourtyardSwitch(void) {
     u8* state;
 
     state = &g_ScriptVars[2];
@@ -354,20 +358,22 @@ MATCH void Scene_TestPartyBehindX(u8 actor_id) {
     SCENA02_TRIGGER_BEHIND_X(actor_id, TO_COORD(4), TO_COORD(1) + COORD_HALF);
 }
 
-MATCH void func_801FC0F4(u8 actor_id) {
+/* func_801FC0F4 */
+MATCH void Scene_CheckGuardSouth(u8 actor_id) {
     if (g_GameArea.cell_type == 0) {
         if (g_Actors[actor_id].pos.x.fixed + TO_COORD(1) + COORD_HALF >= g_Game.members[0].pos.x.fixed && g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - TO_COORD(1) - COORD_HALF &&
             g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed + TO_COORD(1) && g_Actors[actor_id].pos.y.fixed + TO_COORD(4) >= g_Game.members[0].pos.y.fixed) {
-            Scene_ManorAreaPart2Begin();
+            Scene_TriggerGuardCapture();
         }
     }
 }
 
-MATCH void func_801FC1A4(u8 actor_id) {
+/* func_801FC1A4 */
+MATCH void Scene_CheckGuardNorth(u8 actor_id) {
     if (g_GameArea.cell_type == 0) {
         if (g_Actors[actor_id].pos.y.fixed + TO_COORD(1) >= g_Game.members[0].pos.y.fixed && g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - TO_COORD(4) &&
             g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - TO_COORD(1) - COORD_HALF && g_Actors[actor_id].pos.x.fixed + TO_COORD(1) + COORD_HALF >= g_Game.members[0].pos.x.fixed) {
-            Scene_ManorAreaPart2Begin();
+            Scene_TriggerGuardCapture();
         }
     }
 }
@@ -377,11 +383,12 @@ MATCH void Scene_TestPartyNearY_801FC25C(u8 actor_id) {
     SCENA02_TRIGGER_NEAR_Y(actor_id, TO_COORD(2), TO_COORD(6));
 }
 
-MATCH void func_801FC308(u8 actor_id) {
+/* func_801FC308 */
+MATCH void Scene_CheckGuardAhead(u8 actor_id) {
     if (g_GameArea.cell_type == 0) {
         if (g_Game.members[0].pos.y.fixed <= g_Actors[actor_id].pos.y.fixed && g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - TO_COORD(5) &&
             g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - TO_COORD(1) && g_Actors[actor_id].pos.x.fixed + TO_COORD(1) >= g_Game.members[0].pos.x.fixed) {
-            Scene_ManorAreaPart2Begin();
+            Scene_TriggerGuardCapture();
         }
     }
 }
@@ -416,7 +423,8 @@ MATCH void Scene_TestPartyNearX_801FC734(u8 actor_id) {
     SCENA02_TRIGGER_NEAR_X(actor_id, TO_COORD(1) + COORD_HALF, TO_COORD(4));
 }
 
-MATCH void func_801FC7E4(void) {
+/* func_801FC7E4 */
+MATCH void Scene_CheckAlarmTrigger(void) {
     if ((g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG) || (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_TEEPO)) {
         if (((u16)(COORD_INT(g_Game.members[0].pos.x) - 0x44) < 2) && (COORD_INT(g_Game.members[0].pos.y) == 0x3F) && (g_Game.members[0].unk_4B == 0x42) && (g_Game.members[0].facing == FACING_UP)) {
             SCENA02_START_SCRIPT_1A();
@@ -432,7 +440,8 @@ MATCH void func_801FC7E4(void) {
     }
 }
 
-MATCH void func_801FC9CC(void) {
+/* func_801FC9CC */
+MATCH void Scene_CheckAlarmRepeat(void) {
     if (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG || g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_TEEPO) {
         if ((u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 0x44) < 2 && COORD_INT(g_Game.members[0].pos.y) == 0x3F && g_Game.members[0].unk_4B == 0x42 && g_Game.members[0].facing == FACING_UP) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0B));
@@ -455,7 +464,7 @@ MATCH void func_801FC9CC(void) {
 }
 
 /* func_801FCB54 */
-MATCH static void Scene_ManorAreaPart2Begin(void) {
+MATCH static void Scene_TriggerGuardCapture(void) {
     g_ScriptVars[0]          = 31;
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -464,7 +473,8 @@ MATCH static void Scene_ManorAreaPart2Begin(void) {
     g_ScenarioState.step     = 7;
 }
 
-MATCH static void func_801FCB94(void) {
+/* func_801FCB94 */
+MATCH static void Scene_ResetAlarmState(void) {
     g_ScriptVars[0]          = 0;
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -473,7 +483,8 @@ MATCH static void func_801FCB94(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
 }
 
-MATCH void func_801FCBDC(s32 delta) {
+/* func_801FCBDC */
+MATCH void Scene_ShakeManorCamera(s32 delta) {
     u8* state;
     s32 amount;
     s32 amount_2;
@@ -517,14 +528,16 @@ MATCH void func_801FCBDC(s32 delta) {
 }
 
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
-MATCH static void func_801FCD14(s32 variant){ACTOR_SEED_PARTY_SLOT(0, g_PartySlotSelection, 6, variant + 112)}
+/* func_801FCD14 */
+MATCH static void Scene_SeedManorActor(s32 script_id){ACTOR_SEED_PARTY_SLOT(0, g_PartySlotSelection, 6, script_id + 112)}
 
 /* Give the lead party member a field actor of type 25: claim a free slot and seed its row from the member. */
-MATCH static void func_801FCECC(s32 variant){ACTOR_SEED_PARTY_SLOT(0, g_PartySlotSelection, 25, variant + 104)}
+/* func_801FCECC */
+MATCH static void Scene_SeedAlarmActor(s32 script_id){ACTOR_SEED_PARTY_SLOT(0, g_PartySlotSelection, 25, script_id + 104)}
 
 /* func_801FD084 */
-MATCH static void Scene_Scenario2DispatchActor(Actor* record) {
-    D_801FE304[record->callback_index](record, &g_Scenario2Flags);
+MATCH static void Scene_DispatchManorActor(Actor* record) {
+    g_SceneManorActorHandlers[record->callback_index](record, &g_Scenario2Flags);
 }
 
 /* func_801FD0C4 */
@@ -532,7 +545,7 @@ MATCH static void Scene_ModeIdle_801FD0C4(void) {
 }
 
 /* func_801FD0CC */
-MATCH static void Scene_CedarWoodsHouseBeginAtStep7(void) {
+MATCH static void Scene_BeginManorShop(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 7;
     g_ScriptVars[1]          = 0;
@@ -541,7 +554,7 @@ MATCH static void Scene_CedarWoodsHouseBeginAtStep7(void) {
 }
 
 /* func_801FD114 */
-MATCH static void Scene_CedarWoodsHouseBeginAtStep2(void) {
+MATCH static void Scene_BeginWoodsShop(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 2;
     g_ScriptVars[1]          = 0;
@@ -554,7 +567,7 @@ MATCH static void Scene_ModeIdle_801FD15C(void) {
 }
 
 /* func_801FD164 */
-MATCH static void Scene_ManorCourtyardPart3BeginAtStep5(void) {
+MATCH static void Scene_BeginWallClimb(void) {
     if (SYS_TestFlag(g_SceneFlags, 5) == 0) {
         g_GameFlags ^= 0x36;
         Game_SetScriptActive();
@@ -566,7 +579,7 @@ MATCH static void Scene_ManorCourtyardPart3BeginAtStep5(void) {
 }
 
 /* func_801FD1DC */
-MATCH static void Scene_ManorCourtyardPart3BeginAtStep7(void) {
+MATCH static void Scene_BeginSideClimb(void) {
     if (SYS_TestFlag(g_SceneFlags, 5) == 0) {
         g_GameFlags ^= 0x36;
         Game_SetScriptActive();
@@ -578,31 +591,32 @@ MATCH static void Scene_ManorCourtyardPart3BeginAtStep7(void) {
 }
 
 /* func_801FD254 */
-MATCH static void Scene_SetScriptVar1To1(void) {
+MATCH static void Scene_FlagFirstSwitch(void) {
     g_ScriptVars[1] = 1;
 }
 
 /* func_801FD268 */
-MATCH static void Scene_SetScriptVar2To1(void) {
+MATCH static void Scene_FlagSecondSwitch(void) {
     g_ScriptVars[2] = 1;
 }
 
-MATCH static void func_801FD27C(void) {
+/* func_801FD27C */
+MATCH static void Scene_MarkGuardSignal(void) {
     g_ScriptVars[1] = 1;
 }
 
 /* func_801FD290 */
-MATCH static void Scene_SetFlag13(void) {
+MATCH static void Scene_MarkManorHall(void) {
     SYS_SetFlag(g_SceneFlags, 0xDU);
 }
 
 /* func_801FD2B8 */
-MATCH static void Scene_SetFlag14(void) {
+MATCH static void Scene_MarkManorVault(void) {
     SYS_SetFlag(g_SceneFlags, 0xEU);
 }
 
 /* func_801FD2E0 */
-MATCH static void Scene_Mode7Begin(void) {
+MATCH static void Scene_BeginGuardCapture(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 1;
     g_ScriptVars[1]          = 0;
@@ -612,7 +626,7 @@ MATCH static void Scene_Mode7Begin(void) {
 }
 
 /* func_801FD330 */
-MATCH static void Scene_CedarWoodsHouseBegin(void) {
+MATCH static void Scene_BeginWoodsRest(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -621,7 +635,7 @@ MATCH static void Scene_CedarWoodsHouseBegin(void) {
 }
 
 /* func_801FD374 */
-MATCH static void Scene_CedarWoodsHouseBeginAtStep5(void) {
+MATCH static void Scene_BeginWoodsSleep(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 5;
     g_ScriptVars[1]          = 0;
@@ -630,7 +644,7 @@ MATCH static void Scene_CedarWoodsHouseBeginAtStep5(void) {
 }
 
 /* func_801FD3BC */
-MATCH static void Scene_ManorCourtyardPart1BeginAtStep20(void) {
+MATCH static void Scene_EnterCourtyardGate(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 20;
     g_ScenarioState.sub_step = 20;
@@ -649,7 +663,7 @@ MATCH static void Scene_ManorCutsceneBegin(void) {
 }
 
 /* func_801FD450 */
-MATCH static void Scene_ManorRoofBeginAtStep15(void) {
+MATCH static void Scene_OpenRoofHatch(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0xF;
     g_ScenarioState.step     = 0x10;
@@ -657,7 +671,7 @@ MATCH static void Scene_ManorRoofBeginAtStep15(void) {
 }
 
 /* func_801FD490 */
-MATCH static void Scene_BalioSunderPart2Begin(void) {
+MATCH static void Scene_BeginFarmReturn(void) {
     Game_SetScriptActive();
     SCRIPT_VARS_CLEAR_ALL();
     g_ScenarioState.sub_step = 0;
@@ -669,7 +683,7 @@ MATCH static void Scene_ModeIdle_801FD4E4(void) {
 }
 
 /* func_801FD4EC */
-MATCH static void Scene_ManorCourtyardPart1BeginAtStep30(void) {
+MATCH static void Scene_BeginManorCamp(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0x1e;
     SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
@@ -677,21 +691,21 @@ MATCH static void Scene_ManorCourtyardPart1BeginAtStep30(void) {
 }
 
 /* func_801FD53C */
-MATCH static void Scene_Mode27BeginAtStep10(void) {
+MATCH static void Scene_OpenManorShop(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0xA;
     g_ScenarioState.step     = 0x1B;
 }
 
 /* func_801FD574 */
-MATCH static void Scene_Mode23Begin(void) {
+MATCH static void Scene_BeginManorZenny(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0;
     g_ScenarioState.step     = 0x17;
 }
 
 /* func_801FD5A8 */
-MATCH static void Scene_Mode25Begin(void) {
+MATCH static void Scene_ReturnManorWallet(void) {
     Game_SetScriptActive();
     SCRIPT_VARS_CLEAR_ALL();
     g_ScenarioState.sub_step = 0;
@@ -699,7 +713,7 @@ MATCH static void Scene_Mode25Begin(void) {
 }
 
 /* func_801FD5FC */
-MATCH static void Scene_Mode25BeginAtStep10(void) {
+MATCH static void Scene_TakeManorWallet(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 10;
     SCRIPT_VARS_CLEAR_ALL();
@@ -708,19 +722,19 @@ MATCH static void Scene_Mode25BeginAtStep10(void) {
 }
 
 /* func_801FD65C */
-MATCH static void Scene_SetFlag49(void) {
+MATCH static void Scene_MarkAlarmCleared(void) {
     SYS_SetFlag(g_SceneFlags, 0x31U);
 }
 
 /* func_801FD684 */
-MATCH static void Scene_Mode26BeginAtStep25(void) {
+MATCH static void Scene_DistractManorGuard(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0x19;
     g_ScenarioState.step     = 0x1A;
 }
 
 /* func_801FD6BC */
-MATCH static void Scene_Mode27BeginAtStep5(void) {
+MATCH static void Scene_BeginManorRest(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 5;
     g_ScenarioState.step     = 0x1B;
@@ -731,7 +745,8 @@ MATCH static s32 Scene_CheckNever(void) {
     return 0;
 }
 
-MATCH void func_801FD6FC(u8 character) {
+/* func_801FD6FC */
+MATCH void Scene_ReturnMemberSkills(u8 character) {
     u8* ability;
     u8  i;
 
@@ -747,7 +762,7 @@ MATCH void func_801FD6FC(u8 character) {
 
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
 /* func_801FD780 */
-MATCH static s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
+MATCH static s8 Scene_CheckManorStep(s32 x, s32 y) {
     if (g_GameArea.area_id == AREA_ID_CEDAR_WOODS_BUNYAN && SYS_TestFlag(g_SceneFlags, 0x1F) && !SYS_TestFlag(g_SceneFlags, 0x20) && (u32)(x - TO_COORD_HALF(85)) <= TO_COORD(1) &&
         (u32)(y - TO_COORD(28)) <= TO_COORD_HALF(1)) {
         Game_SetScriptActive();

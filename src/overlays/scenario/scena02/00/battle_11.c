@@ -5,7 +5,7 @@
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F9BD0 */
-MATCH static void Scene_Battle11Run(void) {
+MATCH static void Scene_RunUpperFight(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             Scene_SetupParty(g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG ? 8 : 9);

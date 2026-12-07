@@ -8,7 +8,7 @@
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FA844 */
-MATCH static void Scene_CedarWoodsHousePart1Run(void) {
+MATCH static void Scene_RunNueHunt(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScenarioState.sub_step = 1;
@@ -308,7 +308,7 @@ MATCH static void Scene_CedarWoodsHousePart1Run(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FB218 */
-MATCH static void Scene_CedarWoodsHousePart2Run(void) {
+MATCH static void Scene_RunNueExit(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScriptVars[0] = 0xA;
@@ -419,7 +419,7 @@ MATCH static void Scene_CedarWoodsHousePart2Run(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FB5BC */
-MATCH static void Scene_CedarWoodsHousePart3Run(void) {
+MATCH static void Scene_RunMcneilArrival(void) {
     u8  slot;
     u8  v;
     u8* step;
@@ -545,7 +545,7 @@ MATCH static void Scene_CedarWoodsHousePart3Run(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FBB1C */
-MATCH static void Scene_CedarWoodsHousePart4Run(void) {
+MATCH static void Scene_RunCabinMorning(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {

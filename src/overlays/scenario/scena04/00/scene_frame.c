@@ -7,14 +7,15 @@
 
 static void Scene_BoxDrawLines(u8 weight, u8 shade);
 
-static void           func_801F747C(void);
+static void           Scene_SeedLaserRays(void);
 static void           Scene_BoxFillVertices(SceneBox* box);
 static void           Scene_BoxDrawQuad(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 shade1);
 static void           Scene_ParticlesClear(void);
 static SceneParticle* Scene_ParticleFindFree(void);
 static void           Scene_ParticlesDrawAll();
 
-MATCH static void func_801F6D44(void) {
+/* func_801F6D44 */
+MATCH static void Scene_InitLaserBox(void) {
     SceneBox* box;
     Actor*    work;
 
@@ -30,12 +31,13 @@ MATCH static void func_801F6D44(void) {
     box->far.pos.vy   = 1212416;
     work->pos.x.fixed = 0x4000;
     work->pos.y.fixed = TO_COORD(544);
-    func_801F747C();
+    Scene_SeedLaserRays();
     SELF(Actor)->timer = 8;
     SELF(Actor)->header.mode += 1;
 }
 
-MATCH void func_801F6DD4(void) {
+/* func_801F6DD4 */
+MATCH void Scene_ExpandLaserBox(void) {
     Actor*    work;
     SceneBox* box;
     s32       fraction;
@@ -54,7 +56,8 @@ MATCH void func_801F6DD4(void) {
     }
 }
 
-MATCH void func_801F6EA4(void) {
+/* func_801F6EA4 */
+MATCH void Scene_HoldLaserBox(void) {
     Actor* work;
     Actor* actor;
     u8     mode;
@@ -72,7 +75,8 @@ MATCH void func_801F6EA4(void) {
 }
 
 /* Steps the scene's entrance focus one cell and fades out the shade as the timer runs down. */
-MATCH static void func_801F6F2C(void) {
+/* func_801F6F2C */
+MATCH static void Scene_FadeLaserBox(void) {
     Actor* work;
     Actor* actor;
     u8     mode;
@@ -93,7 +97,8 @@ MATCH static void func_801F6F2C(void) {
     }
 }
 
-MATCH static void func_801F6FF8(void) {
+/* func_801F6FF8 */
+MATCH static void Scene_LingerLaserBox(void) {
     Actor* work;
 
     Scene_BoxFillVertices((SceneBox*)&SELF(Actor)->vel.x);
@@ -118,7 +123,7 @@ MATCH static void Scene_BoxFillVertices(SceneBox* box) {
 
     tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, tpage);
-    vertex = D_801FA240;
+    vertex = g_SceneLaserCorners;
     setVector(vertex, box->near.pos.vx, box->near.pos.vy + box->near.half_y, box->near.pos.vz + box->near.half_z);
     vertex++;
     setVector(vertex, box->near.pos.vx, box->near.pos.vy - box->near.half_y, box->near.pos.vz + box->near.half_z);
@@ -151,10 +156,10 @@ MATCH static void Scene_BoxDrawQuad(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 
     u8       color1;
 
     prim = GFX_BeginPolyG4(1);
-    Camera_ProjectPoint((s32*)&D_801FA240[v0], (DVECTOR*)&prim->x0);
-    Camera_ProjectPoint((s32*)&D_801FA240[v1], (DVECTOR*)&prim->x1);
-    Camera_ProjectPoint((s32*)&D_801FA240[v2], (DVECTOR*)&prim->x2);
-    Camera_ProjectPoint((s32*)&D_801FA240[v3], (DVECTOR*)&prim->x3);
+    Camera_ProjectPoint((s32*)&g_SceneLaserCorners[v0], (DVECTOR*)&prim->x0);
+    Camera_ProjectPoint((s32*)&g_SceneLaserCorners[v1], (DVECTOR*)&prim->x1);
+    Camera_ProjectPoint((s32*)&g_SceneLaserCorners[v2], (DVECTOR*)&prim->x2);
+    Camera_ProjectPoint((s32*)&g_SceneLaserCorners[v3], (DVECTOR*)&prim->x3);
     color0 = (shade0 << 7) | ((g_FrameCount & 1) << 2);
     color1 = (shade1 << 7) | ((g_FrameCount & 1) << 2);
     setRGB0(prim, color0, color0, color0 >> 1);
@@ -164,47 +169,48 @@ MATCH static void Scene_BoxDrawQuad(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
 }
 
-MATCH static void func_801F747C(void) {
+/* func_801F747C */
+MATCH static void Scene_SeedLaserRays(void) {
     s32* key;
 
-    key        = D_801FA2C0;
-    *key       = 0x568000;
-    D_801FA2C4 = 0x118000;
-    D_801FA2C8 = TO_COORD(768);
-    D_801FA2D0 = 0x5E8000;
-    D_801FA2D4 = 0xF0000;
-    D_801FA2D8 = TO_COORD(1024);
+    key                   = g_SceneLaserRays;
+    *key                  = 0x568000;
+    g_SceneRayFirstStartY = 0x118000;
+    g_SceneRayFirstStartZ = TO_COORD(768);
+    g_SceneRayFirstEndX   = 0x5E8000;
+    g_SceneRayFirstEndY   = 0xF0000;
+    g_SceneRayFirstEndZ   = TO_COORD(1024);
     key += 8;
-    *key       = 0x568000;
-    D_801FA2E4 = 0x118000;
-    D_801FA2E8 = TO_COORD(576);
-    D_801FA2F0 = 0x5E8000;
-    D_801FA2F4 = 0xF0000;
-    D_801FA2F8 = TO_COORD(576);
+    *key                   = 0x568000;
+    g_SceneRaySecondStartY = 0x118000;
+    g_SceneRaySecondStartZ = TO_COORD(576);
+    g_SceneRaySecondEndX   = 0x5E8000;
+    g_SceneRaySecondEndY   = 0xF0000;
+    g_SceneRaySecondEndZ   = TO_COORD(576);
     key += 8;
-    *key       = 0x568000;
-    D_801FA304 = 0x138000;
-    D_801FA308 = TO_COORD(768);
-    D_801FA310 = 0x5E8000;
-    D_801FA314 = 0x158000;
-    D_801FA318 = TO_COORD(1024);
+    *key                  = 0x568000;
+    g_SceneRayThirdStartY = 0x138000;
+    g_SceneRayThirdStartZ = TO_COORD(768);
+    g_SceneRayThirdEndX   = 0x5E8000;
+    g_SceneRayThirdEndY   = 0x158000;
+    g_SceneRayThirdEndZ   = TO_COORD(1024);
     key += 8;
-    *key       = 0x568000;
-    D_801FA324 = 0x138000;
-    D_801FA328 = TO_COORD(640);
-    D_801FA330 = 0x5E8000;
-    D_801FA334 = 0x160000;
-    D_801FA338 = TO_COORD(704);
+    *key                   = 0x568000;
+    g_SceneRayFourthStartY = 0x138000;
+    g_SceneRayFourthStartZ = TO_COORD(640);
+    g_SceneRayFourthEndX   = 0x5E8000;
+    g_SceneRayFourthEndY   = 0x160000;
+    g_SceneRayFourthEndZ   = TO_COORD(704);
     key += 8;
-    *key       = 0x568000;
-    D_801FA344 = 0x138000;
-    D_801FA348 = TO_COORD(288);
-    D_801FA350 = 0x5E8000;
-    D_801FA354 = 0x160000;
-    D_801FA358 = TO_COORD(288);
+    *key                  = 0x568000;
+    g_SceneRayFifthStartY = 0x138000;
+    g_SceneRayFifthStartZ = TO_COORD(288);
+    g_SceneRayFifthEndX   = 0x5E8000;
+    g_SceneRayFifthEndY   = 0x160000;
+    g_SceneRayFifthEndZ   = TO_COORD(288);
 }
 
-#define KEY_WORD(off, n) (*(s32*)((u8*)D_801FA2C0 + (off) + (n) * 4))
+#define KEY_WORD(off, n) (*(s32*)((u8*)g_SceneLaserRays + (off) + (n) * 4))
 
 /* func_801F75BC */
 MATCH static void Scene_BoxDrawLines(u8 weight, u8 shade) {
@@ -226,7 +232,7 @@ MATCH static void Scene_BoxDrawLines(u8 weight, u8 shade) {
         point[0] = (((KEY_WORD(off, 4) - KEY_WORD(off, 0)) * weight) >> 4) + KEY_WORD(off, 0);
         point[1] = (((KEY_WORD(off, 5) - KEY_WORD(off, 1)) * weight) >> 4) + KEY_WORD(off, 1);
         point[2] = (((KEY_WORD(off, 6) - KEY_WORD(off, 2)) * weight) >> 4) + KEY_WORD(off, 2);
-        Camera_ProjectPoint((s32*)((u8*)D_801FA2C0 + off), (DVECTOR*)&line->x0);
+        Camera_ProjectPoint((s32*)((u8*)g_SceneLaserRays + off), (DVECTOR*)&line->x0);
         Camera_ProjectPoint(point, (DVECTOR*)&line->x1);
         flicker    = (g_FrameCount & 1) << 2;
         first_tint = (u8)(((flicker + 0x80) * shade) >> 8);
@@ -241,7 +247,8 @@ MATCH static void Scene_BoxDrawLines(u8 weight, u8 shade) {
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_UpdateActorMode.inc.c"
 
-MATCH static void func_801F77EC(void) {
+/* func_801F77EC */
+MATCH static void Scene_InitPlumePath(void) {
     ScenePath* work;
     u8         i;
 
@@ -249,8 +256,8 @@ MATCH static void func_801F77EC(void) {
     setVector(&work->focus, g_PartyActors[0].pos.x.fixed, g_AreaFocus.y.fixed, g_PartyActors[0].pos.z.fixed >> 8);
     i = 0;
     do {
-        work->points[i].vx = work->focus.vx + D_801FA1A4[i];
-        work->points[i].vy = work->focus.vy + D_801FA1C4[i];
+        work->points[i].vx = work->focus.vx + g_ScenePlumeOffsetsX[i];
+        work->points[i].vy = work->focus.vy + g_ScenePlumeOffsetsY[i];
         {
             Coord sample_x = {work->points[i].vx};
             Coord sample_y = {work->points[i].vy};
@@ -305,10 +312,11 @@ MATCH static void Scene_ClearActor_801F7A64(void) {
 
 /* func_801F7A84 */
 MATCH static void Scene_UpdateActorMode_801F7A84(void) {
-    SYS_DISPATCH_TASK(D_801FA1E4, mode, g_Self);
+    SYS_DISPATCH_TASK(g_SceneSmokeHandlers, mode, g_Self);
 }
 
-MATCH void func_801F7AC8(void) {
+/* func_801F7AC8 */
+MATCH void Scene_InitRocketSmoke(void) {
     Actor* work;
 
     Scene_ParticlesClear();
@@ -316,7 +324,8 @@ MATCH void func_801F7AC8(void) {
     work->header.mode += 1;
 }
 
-MATCH static void func_801F7B00(void) {
+/* func_801F7B00 */
+MATCH static void Scene_EmitRocketSmoke(void) {
     /* FAKE: unused frame, 16 bytes; `particle` and `shade` also stay uninitialized when the frame count skips the spawn, as in retail. */
     FAKE_STACK_PADS(u8, 16);
     SceneParticle* particle;
@@ -345,7 +354,8 @@ MATCH static void func_801F7B00(void) {
     }
 }
 
-MATCH void func_801F7BC0(void) {
+/* func_801F7BC0 */
+MATCH void Scene_BurstRocketSmoke(void) {
     SceneParticle* particle;
     u8             i;
     s32            angle;
@@ -372,7 +382,8 @@ MATCH void func_801F7BC0(void) {
     SELF(Actor)->vel.x = 0x40;
 }
 
-MATCH static void func_801F7CA8(void) {
+/* func_801F7CA8 */
+MATCH static void Scene_FadeRocketSmoke(void) {
     Scene_ParticlesDrawAll();
     SELF(Actor)->vel.x = SELF(Actor)->vel.x - 1;
     if (SELF(Actor)->vel.x == 0) {
@@ -477,7 +488,8 @@ MATCH static SceneParticle* Scene_ParticleFindFree(void) {
 }
 
 /* Area_CellAddPrim with the caller's tag stored in the slot and an unmasked size. */
-MATCH static void func_801F8034(s32 x, s32 y, s32 depth, s32 size, u32 tag) {
+/* func_801F8034 */
+MATCH static void Scene_AddTaggedPrim(s32 x, s32 y, s32 depth, s32 size, u32 tag) {
     u8*  cursor;
     u8*  next;
     u8*  packet;
@@ -528,7 +540,8 @@ MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
-MATCH static void func_801F8160(void) {
+/* func_801F8160 */
+MATCH static void Scene_InitTowerChapter(void) {
     D_80146872 = 1;
     D_80144EA8 = 0;
 }
@@ -645,7 +658,7 @@ MATCH void Scene_ModeIdle(void) {
 
 /* Runs one step of the scena04 scenario script, picked by g_ScenarioState.step. */
 /* func_801F8680 */
-MATCH void Scene_Mode1Run(void) {
+MATCH void Scene_RunTowerVisit(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
@@ -712,7 +725,7 @@ MATCH void Scene_Mode1Run(void) {
         }
         case 6:
             if (g_ScenarioState.timer != 0) {
-                g_AreaCameraHeight += D_801FA21C[g_ScenarioState.timer & 3] * 0x40;
+                g_AreaCameraHeight += g_SceneBlastTremors[g_ScenarioState.timer & 3] * 0x40;
                 g_AreaCameraRefreshCount = 2;
                 g_ScenarioState.timer--;
                 break;
@@ -949,19 +962,23 @@ MATCH void Scene_Mode1Run(void) {
 }
 
 /* D_801FA180 */
-Callback g_SceneEntityDispatch[6] = {func_801F6D44, func_801F6DD4, func_801F6EA4, func_801F6F2C, func_801F6FF8, Scene_ClearActor};
+Callback g_SceneEntityDispatch[6] = {Scene_InitLaserBox, Scene_ExpandLaserBox, Scene_HoldLaserBox, Scene_FadeLaserBox, Scene_LingerLaserBox, Scene_ClearActor};
 
 /* D_801FA198 */
-Callback g_SceneActorModeHandlers[3] = {func_801F77EC, Scene_PathSpawnParticles, Scene_ClearActor_801F7A64};
+Callback g_SceneActorModeHandlers[3] = {Scene_InitPlumePath, Scene_PathSpawnParticles, Scene_ClearActor_801F7A64};
 
-s32 D_801FA1A4[16] = {65536, -65536, 0, 0, 65536, -65536, 65536, -65536, 0, 0, 65536, -65536, 65536, 65536, -65536, -65536};
+/* D_801FA1A4 */
+s32 g_ScenePlumeOffsetsX[16] = {65536, -65536, 0, 0, 65536, -65536, 65536, -65536, 0, 0, 65536, -65536, 65536, 65536, -65536, -65536};
 
-Callback D_801FA1E4[8] = {func_801F7AC8, func_801F7B00, func_801F7BC0, Scene_RunFrame, Scene_DispatchActor, Scene_Scenario4TestStepTrigger, Scene_CheckNever, Scene_DispatchByPosition};
+/* D_801FA1E4 */
+Callback g_SceneSmokeHandlers[8] = {Scene_InitRocketSmoke, Scene_EmitRocketSmoke, Scene_BurstRocketSmoke, Scene_RunFrame,
+                                    Scene_DispatchActor,   Scene_CheckTowerStep,  Scene_CheckNever,       Scene_DispatchByPosition};
 
 /* D_801FA204 */
-Callback g_SceneFrameHandlers[3] = {func_801F8160, Scene_MomoTowerHandOver, Scene_ModeRun};
+Callback g_SceneFrameHandlers[3] = {Scene_InitTowerChapter, Scene_MomoTowerHandOver, Scene_ModeRun};
 
 /* D_801FA210 */
-Callback g_SceneStateHandlers[3] = {Scene_ModeIdle, Scene_Mode1Run, Scene_Mode2Run};
+Callback g_SceneStateHandlers[3] = {Scene_ModeIdle, Scene_RunTowerVisit, Scene_RunRocketLaunch};
 
-s8 D_801FA21C[8] = {0, 1, 0, -1, 0, 1, 0, -1};
+/* D_801FA21C */
+s8 g_SceneBlastTremors[8] = {0, 1, 0, -1, 0, 1, 0, -1};

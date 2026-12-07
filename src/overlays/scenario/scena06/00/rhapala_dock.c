@@ -3,7 +3,7 @@
 #include "menu/save_data.h"
 
 /* func_801F7C6C */
-MATCH static void Scene_RhapalaDockPart1Run(void) {
+MATCH static void Scene_RunWyndiaCourt(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
@@ -120,7 +120,7 @@ MATCH static void Scene_RhapalaDockPart1Run(void) {
 }
 
 /* func_801F8188 */
-MATCH static void Scene_RhapalaDockPart2Run(void) {
+MATCH static void Scene_RunHoneyBalcony(void) {
     u8  slot;
     u8* char_slots;
 
@@ -283,7 +283,7 @@ MATCH static void Scene_RhapalaDockPart2Run(void) {
 }
 
 /* func_801F8B50 */
-MATCH static void Scene_RhapalaDockPart3Run(void) {
+MATCH static void Scene_RunDockArrival(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_013, 1);
@@ -382,7 +382,7 @@ MATCH static void Scene_RhapalaDockPart3Run(void) {
 }
 
 /* func_801F8F18 */
-MATCH static void Scene_RhapalaDockPart4Run(void) {
+MATCH static void Scene_RunRhapalaCamp(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             UI_ModeSet(UI_MODE_LONG_FADE_OUT);
@@ -426,7 +426,7 @@ MATCH static void Scene_RhapalaDockPart4Run(void) {
 }
 
 /* func_801F90C0 */
-MATCH static void Scene_RhapalaDockPart5Run(void) {
+MATCH static void Scene_RunShisuDock(void) {
     u8 count;
     u8 slot;
 
@@ -590,21 +590,6 @@ MATCH static void Scene_RhapalaDockPart5Run(void) {
 }
 
 /* D_801FE3E4 */
-Callback g_SceneStateHandlers[18] = {Scene_ModeIdle,
-                                     Scene_WyndiaCastleRun,
-                                     Scene_RhapalaDockPart1Run,
-                                     Scene_RhapalaDockPart2Run,
-                                     Scene_RhapalaDockPart3Run,
-                                     Scene_RhapalaDockPart4Run,
-                                     Scene_RhapalaDockPart5Run,
-                                     Scene_BeydTrainingRun,
-                                     Scene_BeydBattlesPart1Run,
-                                     Scene_BeydBattlesPart2Run,
-                                     Scene_BeydBattlesPart3Run,
-                                     Scene_MaekyssGorgePart1Run,
-                                     Scene_MaekyssGorgePart2Run,
-                                     Scene_MaekyssGorgePart3Run,
-                                     Scene_Battle28Part1Run,
-                                     Scene_Battle28Part2Run,
-                                     Scene_RhapalaCheckpointPart1Run,
-                                     Scene_RhapalaCheckpointPart2Run};
+Callback g_SceneStateHandlers[18] = {Scene_ModeIdle,        Scene_WyndiaCastleRun, Scene_RunWyndiaCourt,    Scene_RunHoneyBalcony, Scene_RunDockArrival,  Scene_RunRhapalaCamp,
+                                     Scene_RunShisuDock,    Scene_BeydTrainingRun, Scene_RunBeydSparring,   Scene_RunZigDuel,      Scene_RunBeydReward,   Scene_RunFlameChrysm,
+                                     Scene_RunMaekyssGorge, Scene_RunGenerator,    Scene_RunLighthouseBoss, Scene_RunBeaconLight,  Scene_RunBeydGearLoot, Scene_RunCheckpoint};

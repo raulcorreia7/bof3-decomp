@@ -20,55 +20,68 @@ jtbl_801F7174 = { addr = 0x801F7174, type = "Callback", size = 0x7C, source = "T
 jtbl_801F71F4 = { addr = 0x801F71F4, type = "Callback", size = 0x58, source = "The switch table of func_801FC498: 22 jump targets of its jr dispatch." }
 jtbl_801F724C = { addr = 0x801F724C, type = "Callback", size = 0x2C, source = "The switch table of func_801FC718: 11 jump targets of its jr dispatch." }
 jtbl_801F727C = { addr = 0x801F727C, type = "Callback", size = 0x1C, source = "The switch table of func_801FCD38: 7 jump targets of its jr dispatch." }
+Scene_RunRhapalaFrame = { addr = 0x801F72A0, type = "func", source = "dispatches the active Rhapala chapter frame mode handler" }
+Scene_InitRhapalaChapter = { addr = 0x801F72D4, type = "func", source = "seeds Beyd's initial stats and advances to area entry mode" }
 Scene_ModeEnterArea = { addr = 0x801F7300, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F7A00, type = "func", source = "dispatches the state_04 table" }
 Scene_ModeIdle = { addr = 0x801F7A3C, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
 Scene_WyndiaCastleRun = { addr = 0x801F7A44, type = "func", source = "scene mode 1 of the state_04 table, in the wyndia_castle unit" }
-Scene_RhapalaDockPart1Run = { addr = 0x801F7C6C, type = "func", source = "scene mode 2 of the state_04 table, in the rhapala_dock unit" }
-Scene_RhapalaDockPart2Run = { addr = 0x801F8188, type = "func", source = "scene mode 3 of the state_04 table, in the rhapala_dock unit" }
-Scene_RhapalaDockPart3Run = { addr = 0x801F8B50, type = "func", source = "scene mode 4 of the state_04 table, in the rhapala_dock unit" }
-Scene_RhapalaDockPart4Run = { addr = 0x801F8F18, type = "func", source = "scene mode 5 of the state_04 table, in the rhapala_dock unit" }
-Scene_RhapalaDockPart5Run = { addr = 0x801F90C0, type = "func", source = "scene mode 6 of the state_04 table, in the rhapala_dock unit" }
+Scene_RunWyndiaCourt = { addr = 0x801F7C6C, type = "func", source = "runs the Wyndia Castle interior dialogue and camera pan steps" }
+Scene_RunHoneyBalcony = { addr = 0x801F8188, type = "func", source = "runs the Wyndia balcony cutscene, camp before Angel Tower, and Passport grant" }
+Scene_RunDockArrival = { addr = 0x801F8B50, type = "func", source = "runs the Rhapala Dock arrival cutscene and boundary prompts" }
+Scene_RunRhapalaCamp = { addr = 0x801F8F18, type = "func", source = "runs the overnight camp rest before returning to the Rhapala World Map" }
+Scene_RunShisuDock = { addr = 0x801F90C0, type = "func", source = "runs the Rhapala Dock Shisu cutscene, camera zoom, and 1000z reward" }
 Scene_BeydTrainingRun = { addr = 0x801F97C0, type = "func", source = "scene mode 7 of the state_04 table, in the beyd_training unit" }
-Scene_BeydBattlesPart1Run = { addr = 0x801F9DF4, type = "func", source = "scene mode 8 of the state_04 table, in the beyd_battles unit" }
-Scene_BeydBattlesPart2Run = { addr = 0x801FA3D0, type = "func", source = "scene mode 9 of the state_04 table, in the beyd_battles unit" }
-Scene_BeydBattlesPart3Run = { addr = 0x801FA760, type = "func", source = "scene mode 10 of the state_04 table, in the beyd_battles unit" }
-Scene_MaekyssGorgePart1Run = { addr = 0x801FA8EC, type = "func", source = "First state routine of the Maekyss Gorge scene (state 11, ident 3CEC): messages 8 and 10 by flag 39." }
-Scene_MaekyssGorgePart2Run = { addr = 0x801FAB08, type = "func", source = "Scene script of the Maekyss Gorge scene (state 12, started in AREA_ID_MAEKYSS_GORGE)." }
-Scene_MaekyssGorgePart3Run = { addr = 0x801FB014, type = "func", source = "Last state routine of the Maekyss Gorge scene (state 13): message 12 then cell code change." }
-Scene_Battle28Part1Run = { addr = 0x801FB30C, type = "func", source = "scene mode 14 of the state_04 table, in the battle_28 unit" }
-Scene_Battle28Part2Run = { addr = 0x801FBD88, type = "func", source = "scene mode 15 of the state_04 table, in the battle_28 unit" }
-Scene_RhapalaCheckpointPart1Run = { addr = 0x801FC498, type = "func", source = "scene mode 16 of the state_04 table, in the rhapala_checkpoint unit" }
-Scene_RhapalaCheckpointPart2Run = { addr = 0x801FC718, type = "func", source = "scene mode 17 of the state_04 table, in the rhapala_checkpoint unit" }
+Scene_RunBeydSparring = { addr = 0x801F9DF4, type = "func", source = "runs Beyd's solo sparring battles, ability menu, and shop prompts" }
+Scene_RunZigDuel = { addr = 0x801FA3D0, type = "func", source = "runs Beyd's scripted duel against Zig and its win or loss aftermath" }
+Scene_RunBeydReward = { addr = 0x801FA760, type = "func", source = "runs Beyd's post-duel victory fanfare and Rhapala Dock farewell" }
+Scene_RunFlameChrysm = { addr = 0x801FA8EC, type = "func", source = "runs the Lighthouse Flame Chrysm inspection and insertion prompt" }
+Scene_RunMaekyssGorge = { addr = 0x801FAB08, type = "func", source = "runs the Maekyss Gorge ambush, Garr's rescue, and scripted battles" }
+Scene_RunGenerator = { addr = 0x801FB014, type = "func", source = "runs the Lighthouse generator crank minigame and power-up sequence" }
+Scene_RunLighthouseBoss = { addr = 0x801FB30C, type = "func", source = "runs the Lighthouse interior party dialogue and boss encounter" }
+Scene_PlayLighthouseLines = { addr = 0x801FBC88, type = "func", source = "queues party member dialogue lines inside the Lighthouse" }
+Scene_RunBeaconLight = { addr = 0x801FBD88, type = "func", source = "runs the Lighthouse rooftop beacon ignition and Faerie Tiara reward" }
+Scene_RunBeydGearLoot = { addr = 0x801FC498, type = "func", source = "runs the weapon and armor pickup chests for Beyd's loaned equipment" }
+Scene_RunCheckpoint = { addr = 0x801FC718, type = "func", source = "runs the Rhapala Checkpoint crossing through Checkpoint Bridge to the world map" }
+Scene_SeedRhapalaActor = { addr = 0x801FCB80, type = "func", source = "allocates and seeds a cutscene field actor for the Rhapala party leader" }
+Scene_SyncRhapalaParty = { addr = 0x801FCD38, type = "func", source = "dispatches the Rhapala party archive setup for the loaded character index" }
 Scene_DispatchActor = { addr = 0x801FCDD0, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_ModeIdle_801FCE10 = { addr = 0x801FCE10, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_WyndiaCastleBegin = { addr = 0x801FCE18, type = "func", source = "trigger that sets the scene mode to 1 at step 0" }
-Scene_RhapalaDockPart1Begin = { addr = 0x801FCE6C, type = "func", source = "trigger that sets the scene mode to 2 at step 0" }
-Scene_RhapalaDockPart1BeginAtStep10 = { addr = 0x801FCEC0, type = "func", source = "trigger that sets the scene mode to 2 at step 10" }
-Scene_RhapalaDockPart1BeginAtStep15 = { addr = 0x801FCF30, type = "func", source = "trigger that sets the scene mode to 2 at step 15" }
-Scene_SetFlag12 = { addr = 0x801FCF98, type = "func", source = "sets Flag 12" }
-Scene_RhapalaDockPart3Begin = { addr = 0x801FCFC0, type = "func", source = "trigger that sets the scene mode to 4 at step 0" }
-Scene_RhapalaDockPart3BeginAtStep20 = { addr = 0x801FD014, type = "func", source = "trigger that sets the scene mode to 4 at step 20" }
-Scene_RhapalaDockPart5Begin = { addr = 0x801FD06C, type = "func", source = "trigger that sets the scene mode to 6 at step 0" }
-Scene_RhapalaDockPart5BeginAtStep20 = { addr = 0x801FD0C4, type = "func", source = "trigger that sets the scene mode to 6 at step 20" }
-Scene_BeydBattlesPart3Begin = { addr = 0x801FD11C, type = "func", source = "trigger that sets the scene mode to 10 at step 0" }
-Scene_Battle28Part1BeginAtStep10 = { addr = 0x801FD170, type = "func", source = "trigger that sets the scene mode to 14 at step 10" }
-Scene_RhapalaCheckpointPart1Begin = { addr = 0x801FD1C8, type = "func", source = "trigger that sets the scene mode to 16 at step 0" }
-Scene_RhapalaCheckpointPart1BeginAtStep20 = { addr = 0x801FD234, type = "func", source = "trigger that sets the scene mode to 16 at step 20" }
+Scene_BeginWyndiaCourt = { addr = 0x801FCE6C, type = "func", source = "starts the Wyndia Castle interior dialogue sequence" }
+Scene_BeginCourtWalk = { addr = 0x801FCEC0, type = "func", source = "starts the Wyndia Castle directional walk sequence once" }
+Scene_BeginCourtLook = { addr = 0x801FCF30, type = "func", source = "starts the Wyndia Castle camera pan sequence and sets flag 4" }
+Scene_MarkDockVisited = { addr = 0x801FCF98, type = "func", source = "sets the Rhapala Dock visited scene flag" }
+Scene_BeginDockArrival = { addr = 0x801FCFC0, type = "func", source = "starts the Rhapala Dock arrival cutscene" }
+Scene_BeginDockWarn = { addr = 0x801FD014, type = "func", source = "starts the Rhapala Dock warning prompt" }
+Scene_BeginShisuDock = { addr = 0x801FD06C, type = "func", source = "starts the Rhapala Dock Shisu cutscene" }
+Scene_BeginDockPay = { addr = 0x801FD0C4, type = "func", source = "starts the Rhapala Dock 1000z payment cutscene" }
+Scene_BeginBeydReward = { addr = 0x801FD11C, type = "func", source = "starts Beyd's post-duel victory celebration" }
+Scene_BeginLighthouseTalk = { addr = 0x801FD170, type = "func", source = "starts the Lighthouse interior party dialogue sequence" }
+Scene_BeginWeaponLoot = { addr = 0x801FD1C8, type = "func", source = "starts the loaned weapon chest pickup check" }
+Scene_BeginArmorLoot = { addr = 0x801FD234, type = "func", source = "starts the loaned armor chest pickup check" }
 Scene_CheckNever = { addr = 0x801FD294, type = "func", source = "Returns 0; a placeholder verdict in the scene tables." }
-Scene_Scenario6TestStepTrigger = { addr = 0x801FD800, type = "func", source = "Scenario 6's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
-Scene_Scenario6TestCellTrigger = { addr = 0x801FDD14, type = "func", source = "Scenario 6's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
+Scene_InitBeydStats = { addr = 0x801FD29C, type = "func", source = "copies Beyd's initial HP, stats, and equipment into character slot 7" }
+Scene_StepJumpMove = { addr = 0x801FD34C, type = "func", source = "dispatches the current phase of an actor's jumping arc movement" }
+Scene_InitJumpMove = { addr = 0x801FD3BC, type = "func", source = "computes span, horizontal speed, and launch velocity for an actor jump" }
+Scene_FlyJumpMove = { addr = 0x801FD568, type = "func", source = "steps an actor along its airborne jump arc and clamps against floor height" }
+Scene_LandJumpMove = { addr = 0x801FD748, type = "func", source = "drops a jumping actor onto the floor height and completes the jump" }
+Scene_CheckRhapalaStep = { addr = 0x801FD800, type = "func", source = "checks step triggers across Wyndia, Rhapala, Maekyss Gorge, and Lighthouse" }
+Scene_CheckRhapalaCell = { addr = 0x801FDD14, type = "func", source = "checks cell coordinate triggers inside the Lighthouse" }
+Scene_CheckFlameChrysm = { addr = 0x801FDD7C, type = "func", source = "starts the Lighthouse Flame Chrysm check based on inventory count" }
 Scene_ModeIdle_801FDE2C = { addr = 0x801FDE2C, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
-Party_LoadAndJoinRyuYoungMomo = { addr = 0x801FDFFC, type = "func", source = "Loads the young party archives, rebuilds the battlers, joins young Ryu and Momo and loads the palettes." }
-Party_LoadAndJoinMomo = { addr = 0x801FE048, type = "func", source = "Loads the young party archives, rebuilds the battlers, joins Momo and loads the palettes." }
-Party_LoadAndJoinNinaYoung = { addr = 0x801FE08C, type = "func", source = "Loads the young party archives, rebuilds the battlers, joins young Nina and loads the palettes." }
-Party_LoadAndJoinNinaYoungMomo = { addr = 0x801FE0D0, type = "func", source = "Loads the young party archives, rebuilds the battlers, joins young Nina and Momo and loads the palettes." }
+Scene_TriggerGenerator = { addr = 0x801FDE34, type = "func", source = "starts the Lighthouse generator power-up sequence before it is lit" }
+Scene_TriggerBeacon = { addr = 0x801FDEA4, type = "func", source = "starts the Lighthouse rooftop beacon and Faerie Tiara sequence" }
+Party_StageRyuMomo = { addr = 0x801FDFFC, type = "func", source = "loads the young party archives, rebuilds battlers, joins young Ryu and Momo, and loads palettes" }
+Party_StageMomo = { addr = 0x801FE048, type = "func", source = "loads the young party archives, rebuilds battlers, joins Momo, and loads palettes" }
+Party_StageNina = { addr = 0x801FE08C, type = "func", source = "loads the young party archives, rebuilds battlers, joins young Nina, and loads palettes" }
+Party_StageNinaMomo = { addr = 0x801FE0D0, type = "func", source = "loads the young party archives, rebuilds battlers, joins young Nina and Momo, and loads palettes" }
 Party_JoinMomo = { addr = 0x801FE11C, type = "func", source = "Adds Momo to the party." }
 Party_JoinPeco = { addr = 0x801FE13C, type = "func", source = "Adds Peco to the party." }
 Scene_JoinNina = { addr = 0x801FE15C, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild and joins character 1 (CHAR_ID_NINA_YOUNG) with Party_MemberJoin, without the palette restage of Scene_JoinAdultNina." }
-Party_LoadAndJoinGarr = { addr = 0x801FE198, type = "func", source = "Loads the young party archives with Garr, rebuilds the battlers and joins Garr." }
+Party_StageGarr = { addr = 0x801FE198, type = "func", source = "loads the young party archives with Garr, rebuilds battlers, and joins Garr" }
 Scene_JoinNina_801FE1D4 = { addr = 0x801FE1D4, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild and joins character 1 (CHAR_ID_NINA_YOUNG) with Party_MemberJoin, without the palette restage of Scene_JoinAdultNina." }
-Party_LoadAndJoinNinaYoungGarr = { addr = 0x801FE210, type = "func", source = "Loads the young party archives with Garr, rebuilds the battlers and joins young Nina and Garr." }
+Party_StageNinaGarr = { addr = 0x801FE210, type = "func", source = "loads the young party archives with Garr, rebuilds battlers, and joins young Nina and Garr" }
 Scene_RemoveRyuGarr = { addr = 0x801FE254, type = "func", source = "removes RyuYoung and Garr from the party and reloads palettes (scena06)" }
 Scene_RemoveRyuMomo = { addr = 0x801FE284, type = "func", source = "removes RyuYoung and Momo from the party and reloads palettes (scena06)" }
 Scene_RemoveRyuPeco = { addr = 0x801FE2B4, type = "func", source = "removes RyuYoung and Peco from the party and reloads palettes (scena06)" }
@@ -78,5 +91,12 @@ Scene_RemovePecoGarr = { addr = 0x801FE334, type = "func", source = "removes Pec
 Scene_RemoveMomo = { addr = 0x801FE364, type = "func", source = "Removes character 5 (CHAR_ID_MOMO) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 Scene_RemoveMomoPeco = { addr = 0x801FE38C, type = "func", source = "removes Momo and Peco from the party and reloads palettes (scena06)" }
 g_PartySlotSelection = { addr = 0x801FE3BC, source = "Start of the scena06 data blob: the selection byte per character that seeds each party actor in the checkpoint and battle scenes; handler tables follow." }
+g_SceneRhapalaModes = { addr = 0x801FE3D8, source = "frame mode handler table for the Rhapala chapter" }
 g_SceneStateHandlers = { addr = 0x801FE3E4, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FE42C, source = "scenario actor dispatch table" }
+g_SceneBeydStats = { addr = 0x801FE464, source = "initial HP, base stats, and equipment bytes for Beyd" }
+g_SceneJumpCallbacks = { addr = 0x801FE46C, source = "phase callbacks for an actor's jumping arc movement" }
+g_SceneRhapalaCells = { addr = 0x801FE478, source = "cell trigger coordinates inside the Lighthouse" }
+g_SceneRhapalaHooks = { addr = 0x801FE48C, source = "cell trigger callbacks paired with g_SceneRhapalaCells" }
+g_SceneSavedPartySize = { addr = 0x801FE4E4, source = "saved party size while Beyd fights solo in sparring" }
+g_SceneSavedBattleOrder = { addr = 0x801FE4EC, source = "saved battle order array while Beyd fights solo in sparring" }

@@ -18,16 +18,20 @@ extern u8 D_80146871;
 /* g_SceneModeTasks */
 /* D_801FE26C */
 extern Callback           g_SceneModeTasks[];
-extern u8                 D_801FE280[];
-extern SceneActorCallback D_801FE308[66];
+/* D_801FE280 */
+extern u8                 g_ScenePartySeedIds[];
+/* D_801FE308 */
+extern SceneActorCallback g_SceneWoodsActorHandlers[66];
 
-extern u8 D_801FE350;
-extern s8 (*D_801FE35C[])(void);
+/* D_801FE350 */
+extern u8 g_SceneWoodsCellTriggers;
+extern s8 (*g_SceneWoodsCellHandlers[])(void);
 
 /* func_801F7AE4 */
 void Area_AddSpark(void);
 
-void func_801FD28C(s32 variant);
+/* func_801FD28C */
+void Scene_SeedLeadActor(s32 script_id);
 
 void Scene_ModeRun(void);
 

@@ -2,7 +2,7 @@
 #include "scena02_00.h"
 
 /* func_801FA548 */
-MATCH static void Scene_BalioSunderPart1Run(void) {
+MATCH static void Scene_RunMcneilHeist(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             SND_SeqStop(0, 0);
@@ -39,7 +39,7 @@ MATCH static void Scene_BalioSunderPart1Run(void) {
             }
             break;
         case 5:
-            func_801FCBDC(0xA);
+            Scene_ShakeManorCamera(0xA);
             if (g_ScriptVars[0] == 0x14) {
                 g_AreaCameraRefreshCount = 2;
                 g_AreaCameraOffsetY      = 0;
@@ -152,7 +152,7 @@ MATCH static void Scene_BalioSunderPart1Run(void) {
 }
 
 /* func_801FAA68 */
-MATCH static void Scene_BalioSunderPart2Run(void) {
+MATCH static void Scene_RunFarmReturn(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScriptVars[0]          = 1;
@@ -204,7 +204,7 @@ MATCH static void Scene_BalioSunderPart2Run(void) {
 }
 
 /* func_801FAC54 */
-MATCH static void Scene_BalioSunderPart3Run(void) {
+MATCH static void Scene_RunCabinAttack(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
