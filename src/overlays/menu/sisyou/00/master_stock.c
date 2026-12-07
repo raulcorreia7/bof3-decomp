@@ -1,6 +1,5 @@
 /* The master's stock list: the panel reset, the stock rows and the pick of an entry. */
 #include "sisyou_00.h"
-#include "menu/save_data.h"
 
 /* func_801D0C18 */
 MATCH static void Menu_ResetMasterPanel(void) {

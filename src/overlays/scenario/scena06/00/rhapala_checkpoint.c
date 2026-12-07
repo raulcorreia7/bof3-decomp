@@ -1,6 +1,5 @@
 /* scena06: rhapala checkpoint. */
 #include "scena06_00.h"
-#include "menu/save_data.h"
 
 /* func_801FC498 */
 MATCH void Scene_RhapalaCheckpointPart1Run(void) {

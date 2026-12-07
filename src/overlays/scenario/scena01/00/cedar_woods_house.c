@@ -1,7 +1,5 @@
 /* scena01: cedar woods house. */
 #include "scena01_00.h"
-#include "area/map.h"
-#include "menu/panel.h"
 
 #include "shared/Area_DrawDimQuad.inc.c"
 
@@ -536,8 +534,6 @@ MATCH static void Scene_CedarWoodsHousePart3Run(void) {
             break;
     }
 }
-
-#include "shared/etc.h"
 
 /* Shared code, placed here for link order. */
 #include "shared/Area_DrawDimQuad.inc.c"

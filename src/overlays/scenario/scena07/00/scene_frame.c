@@ -15,7 +15,6 @@ static void          func_801F90F4(Scena07BurstBuffer* buffer);
 static void          Scene_SparkStart(FallingSpark* spark);
 static void          Scene_BuildSphereMesh(void);
 static void          func_801FA38C(void);
-#include "area/map.h"
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 

@@ -62,6 +62,15 @@ typedef struct FishingRod {
     u8 snap_right_tension;
 } FishingRod;
 
+ASSERT_OFFSET(FishingRod, cast_power_speed, 0x00);
+ASSERT_OFFSET(FishingRod, cast_sweep_direction, 0x01);
+ASSERT_OFFSET(FishingRod, max_distance, 0x02);
+ASSERT_OFFSET(FishingRod, reel_cursor_size, 0x03);
+ASSERT_OFFSET(FishingRod, cursor_return_speed, 0x04);
+ASSERT_OFFSET(FishingRod, cursor_left_speed, 0x05);
+ASSERT_OFFSET(FishingRod, cursor_right_speed, 0x06);
+ASSERT_OFFSET(FishingRod, snap_left_tension, 0x08);
+ASSERT_OFFSET(FishingRod, snap_right_tension, 0x09);
 ASSERT_SIZE(FishingRod, FISHING_ROD_STRIDE);
 
 typedef struct FishingLure {
@@ -72,8 +81,8 @@ typedef struct FishingLure {
     u8 unk_0C[8];
 } FishingLure;
 
-ASSERT_SIZE(FishingLure, FISHING_LURE_STRIDE);
 ASSERT_OFFSET(FishingLure, idle_float, FISHING_LURE_IDLE_FLOAT_OFFSET);
+ASSERT_SIZE(FishingLure, FISHING_LURE_STRIDE);
 ASSERT_OFFSET(FishingLure, reeling_float, FISHING_LURE_REELING_FLOAT_OFFSET);
 ASSERT_OFFSET(FishingLure, sideways_float, FISHING_LURE_SIDEWAYS_FLOAT_OFFSET);
 

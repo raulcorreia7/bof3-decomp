@@ -1,6 +1,5 @@
 /* area139: code that recurs in other area overlays. */
 #include "area139_13.h"
-#include "menu/save_data.h"
 
 /* func_801F42F4 */
 MATCH void Area_SetFlagForMomoLeader(void) {

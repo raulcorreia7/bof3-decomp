@@ -1,7 +1,5 @@
 /* area145: one source file; the bytes show no boundary inside this image. */
 #include "area145_14.h"
-#include "area/map.h"
-#include "menu/save_data.h"
 
 void Area_BeamBarrierDrawEnd(s16 x, s16 y, s16 radius, u16 angle);
 

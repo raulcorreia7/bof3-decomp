@@ -1,6 +1,5 @@
 /* The gene menu: its archives, picker, gene grid, fusion and combo lists and the gene counts. */
 #include "battle_15.h"
-#include "menu/save_data.h"
 
 static void Battle_SetGeneCount(void);
 static bool Battle_CanPayLeftGeneRow(void);

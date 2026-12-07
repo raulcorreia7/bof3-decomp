@@ -27,6 +27,11 @@ typedef struct SepSequenceHeader {
     u8 data_size[4];      /* 0x09 u32 big-endian, bytes of event data that follow */
 } SepSequenceHeader;
 
+ASSERT_OFFSET(SepSequenceHeader, sequence_id, 0x00);
+ASSERT_OFFSET(SepSequenceHeader, resolution, 0x02);
+ASSERT_OFFSET(SepSequenceHeader, tempo, 0x04);
+ASSERT_OFFSET(SepSequenceHeader, time_signature, 0x07);
+ASSERT_OFFSET(SepSequenceHeader, data_size, 0x09);
 ASSERT_SIZE(SepSequenceHeader, SEP_SEQUENCE_HEADER_SIZE);
 
 #endif

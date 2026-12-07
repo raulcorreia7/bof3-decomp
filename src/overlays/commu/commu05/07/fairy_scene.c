@@ -1,5 +1,4 @@
 #include "commu05_07.h"
-#include "menu/save_data.h"
 
 static void Fairy_DrawDeathPage(s16 x, s16 y, u8 group);
 

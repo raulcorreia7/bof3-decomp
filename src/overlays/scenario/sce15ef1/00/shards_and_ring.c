@@ -1,6 +1,5 @@
 /* sce15ef1: shards and ring. */
 #include "sce15ef1_00.h"
-
 #include "overlays/scenario/shared/Scene_AppendTrailDots.h"
 
 /* func_801D147C */

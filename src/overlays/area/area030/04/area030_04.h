@@ -6,8 +6,6 @@
  * the file. */
 
 #include "overlays/area/worlds/world00.h"
-#include "area/fishing.h"
-#include "game/item.h"
 #include <stdio.h>
 
 #define FISHING_ROW          ((Actor*)g_CurrentActor)

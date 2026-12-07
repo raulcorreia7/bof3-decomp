@@ -1,5 +1,4 @@
 #include "area027_13.h"
-#include "menu/save_data.h"
 
 /* func_801F394C */
 MATCH void Area_DropInEvent2(void) {

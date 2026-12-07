@@ -1,6 +1,5 @@
 /* area149: one source file; the bytes show no boundary inside this image. */
 #include "area149_13.h"
-#include "menu/save_data.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */

@@ -1,5 +1,4 @@
 #include "area041_13.h"
-#include "menu/save_data.h"
 
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(41);

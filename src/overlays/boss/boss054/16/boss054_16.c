@@ -172,15 +172,15 @@ MATCH static void Boss_InitDropProjectile(void) {
     }
     SELF(PartyMember)->vars[5] = -16;
     COORD_INT(SELF(PartyMember)->pos.z) += 0x800;
-    SELF(PartyMember)->vars[2] = 0;
-    SELF(PartyMember)->unk_5D  = 0;
-    SELF(PartyMember)->unk_5E  = 0;
-    SELF(PartyMember)->unk_5F  = 0;
-    SELF(PartyMember)->unk_5C  = 0;
-    SELF(PartyMember)->unk_24  = 0;
-    SELF(PartyMember)->unk_48  = 0;
-    SELF(PartyMember)->unk_2A  = 0;
-    SELF(PartyMember)->unk_29  = 2;
+    SELF(PartyMember)->vars[2]          = 0;
+    SELF(PartyMember)->tint.bytes.rgb.r = 0;
+    SELF(PartyMember)->tint.bytes.rgb.g = 0;
+    SELF(PartyMember)->tint.bytes.rgb.b = 0;
+    SELF(PartyMember)->tint.bytes.flags = 0;
+    SELF(PartyMember)->unk_24           = 0;
+    SELF(PartyMember)->unk_48           = 0;
+    SELF(PartyMember)->unk_2A           = 0;
+    SELF(PartyMember)->unk_29           = 2;
     Script_Select(3);
     SELF(PartyMember)->header.step++;
 }

@@ -1,7 +1,6 @@
 /* scena02: scenario triggers. */
 #include "scena02_00.h"
-#include "menu/save_data.h"
-#include "area/map.h"
+#include "shared/etc.h"
 
 static void func_801FCD14(s32 variant);
 static void func_801FCECC(s32 variant);
@@ -188,8 +187,6 @@ MATCH static void func_801FB868(void) {
         }
     }
 }
-
-#include "shared/etc.h"
 
 /* Shared code, placed here for link order. */
 #include "shared/Actor_SeedPartySlot.inc.c"

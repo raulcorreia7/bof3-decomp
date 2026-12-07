@@ -3,7 +3,6 @@
 
 /* The master and skill menu overlay's local declarations. */
 
-#include "game/character.h"
 #include "shared/etc.h"
 #include <stdio.h>
 

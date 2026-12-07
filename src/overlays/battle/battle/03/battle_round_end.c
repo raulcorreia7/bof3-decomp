@@ -1,6 +1,5 @@
 /* The end of a round: countdowns, status damage, and the messages that report them. */
 #include "battle_03.h"
-#include "menu/save_data.h"
 
 static void Battle_TickCountdowns(void);
 static u8   Battle_GetActionLock(u8 battler_index);

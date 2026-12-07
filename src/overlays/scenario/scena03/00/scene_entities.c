@@ -1,6 +1,5 @@
 /* scena03: entity setup. */
 #include "scena03_00.h"
-#include "area/map.h"
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 

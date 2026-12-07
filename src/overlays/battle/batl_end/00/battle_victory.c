@@ -1,6 +1,5 @@
 /* The victory screen: the experience and zenny split, the item drops and the step to the level-up panel. */
 #include "batl_end_00.h"
-#include "menu/save_data.h"
 
 static u8  Battle_CountExpShareMembers(void);
 static s32 Battle_HasMidasStone(void);

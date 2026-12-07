@@ -4,10 +4,8 @@
 /* The world03/area115/13 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
-#include "common/geometry.h"
-#include "sys/actor.h"
 #include "overlays/area/worlds/world03.h"
-#include <rand.h>
+#include "overlays/area/shared/world_cloud.h"
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey        D_801F4D7C[5];
@@ -32,7 +30,5 @@ extern Callback g_AreaMode2ModeHandlers[2];
 void Area_Update(void);
 
 /* The value of area update step in the shared Area_Update body. */
-
-#include "overlays/area/shared/world_cloud.h"
 
 #endif

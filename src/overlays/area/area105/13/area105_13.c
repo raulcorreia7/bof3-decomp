@@ -1,6 +1,5 @@
 /* area105: one source file; the bytes show no boundary inside this image. */
 #include "area105_13.h"
-#include "menu/save_data.h"
 
 static void func_801F2D9C(s32 phase);
 

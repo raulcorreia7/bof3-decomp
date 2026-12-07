@@ -1,6 +1,5 @@
 /* The flock of birds and the world map clouds shared by the area overlays. */
 #include "area033_13.h"
-#include "menu/save_data.h"
 
 /* func_801F3FF8 */
 MATCH void Area_WorldMapDrawHUD(s16 x, s16 y) {

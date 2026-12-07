@@ -1,6 +1,5 @@
 /* scena06: one object of the overlay link; its role is not known yet. */
 #include "scena06_00.h"
-#include "menu/save_data.h"
 
 /* func_801FA8EC */
 MATCH void Scene_MaekyssGorgePart1Run(void) {

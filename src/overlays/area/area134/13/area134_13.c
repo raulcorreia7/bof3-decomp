@@ -1,7 +1,6 @@
 /* area134: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area134_13.h"
-#include "Area_StepSceneModes.h"
-#include <rand.h>
+#include "overlays/area/area134/13/Area_StepSceneModes.h"
 
 static void Area_ZubloRingDraw(s32* center, s32 radius);
 

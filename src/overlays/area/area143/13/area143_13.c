@@ -1,8 +1,5 @@
 /* area143: one source file; the bytes show no boundary inside this image. */
 #include "area143_13.h"
-#include "menu/save_data.h"
-#include "game/functions.h"
-#include "area/map.h"
 
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(143);

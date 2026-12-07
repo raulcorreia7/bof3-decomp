@@ -1,6 +1,5 @@
 /* The ability stock: its list screen and the sort by cost. */
 #include "shop_00.h"
-#include "menu/save_data.h"
 
 /* Draws the ability stock panel. */
 /* func_801E112C */

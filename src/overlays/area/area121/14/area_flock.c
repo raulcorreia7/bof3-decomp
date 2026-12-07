@@ -1,5 +1,6 @@
 /* The flock of birds and the world map clouds shared by the area overlays. */
 #include "area121_14.h"
+#include "overlays/area/shared/world_cloud.h"
 
 #include "overlays/area/shared/Area_DrawHUDBanner.inc.c"
 
@@ -25,8 +26,6 @@ MATCH static void func_801F4624(void) {
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"
-
-#include "overlays/area/shared/world_cloud.h"
 
 MATCH void func_801F477C(void) {
     POLY_FT4* prim;

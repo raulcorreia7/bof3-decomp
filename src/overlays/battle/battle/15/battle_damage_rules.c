@@ -1,6 +1,5 @@
 /* The damage rules: action damage, resistances, heals, and the status add and cure. */
 #include "battle_15.h"
-#include "menu/save_data.h"
 
 static s16  Battle_GetElementDamage(u8 battler_index, u16 element_mask);
 static s16  Battle_SumElementDamage(u8 battler_index, u16 element_mask);

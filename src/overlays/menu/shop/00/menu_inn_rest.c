@@ -1,7 +1,5 @@
 /* The inn steps after the save: the wait for the message and the answer, closing the inn and the camp rest. */
 #include "shop_00.h"
-#include "menu/save_data.h"
-#include "area/map.h"
 
 /* func_801D5E88 */
 MATCH void Menu_SaveWaitMessage(void) {

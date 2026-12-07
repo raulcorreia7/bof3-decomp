@@ -3,8 +3,8 @@
 
 /* The world03/area145/14 overlay: one file per split function
  * and its data. Only this image includes the file. */
-#include "game/spawn.h"
 #include "overlays/area/worlds/world03.h"
+#include <memory.h>
 extern u8 D_80144EF0[];
 
 /* The actor row table and the per-actor 16-byte turn records. */
@@ -56,6 +56,8 @@ typedef struct {
     u8 unk_2;
     u8 unk_3;
 } Area145Step;
+
+ASSERT_SIZE(Area145Step, 0x04);
 
 extern Area145Step D_801F5CEC[];
 extern Area145Step D_801F5CFC[];

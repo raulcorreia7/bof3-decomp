@@ -5,7 +5,6 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world03.h"
-#include "scenario/state.h"
 
 /* One point of the glow ring: its position and the grey level of the ring edge there. */
 typedef struct AreaGlowPoint {

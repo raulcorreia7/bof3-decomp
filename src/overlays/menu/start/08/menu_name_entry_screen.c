@@ -1,6 +1,5 @@
 /* The name entry screen: the member, the character grid, the controls and the prompt rows. */
 #include "start_08.h"
-#include "menu/save_data.h"
 
 /* Start-overlay state bytes and the prompt bank this unit walks. */
 

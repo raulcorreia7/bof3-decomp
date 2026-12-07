@@ -1,6 +1,5 @@
 /* area096: one source file; the bytes show no boundary inside this image. */
 #include "area096_13.h"
-#include "menu/save_data.h"
 
 static void Area_FloorTilesDraw(s32 depth, s32 height);
 

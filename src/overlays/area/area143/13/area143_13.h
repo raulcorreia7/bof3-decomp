@@ -5,7 +5,6 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world03.h"
-#include "menu/save_data.h"
 
 /* The shop panel step the request sets. */
 
@@ -41,8 +40,6 @@ extern Callback            D_801F5308[];
 /* The overlay's gate the request wrapper tests. */
 /* The focus-point projection and the frame step the handlers enter. */
 s32 Area_StepSparkEmitters(void);
-
-#include "area/effects.h"
 
 /* The number of sprite sparks the spark step updated this frame. */
 extern u16 D_801F5310;

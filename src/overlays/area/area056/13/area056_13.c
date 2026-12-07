@@ -1,6 +1,5 @@
 /* area056: one source file; the bytes show no boundary inside this image. */
 #include "area056_13.h"
-#include "menu/save_data.h"
 
 /* func_801F2C04 */
 MATCH static void Area_ChoiceSetFlag8(void) {

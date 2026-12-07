@@ -2,6 +2,7 @@
 #define WORLD00_FAMILY_H
 
 #include "overlays/area/area.h"
+#include "overlays/area/shared/UI_MessageAnswerSelectValue.h"
 #include "overlays/area/shared/WorldAreaRequest.h"
 
 /* The work origin offset, step and threshold this overlay advances. */
@@ -12,8 +13,6 @@
 /* The variant byte the cancel path stores in the game-overlay state. */
 #define AREA_RESET_SELECTION     0xFF
 #define g_MenuMasterSubStep      (*(s8*)&g_MenuMasterSubStep)
-
-#include "overlays/area/shared/UI_MessageAnswerSelectValue.h"
 
 /* func_800F500C */
 void  Fishing_ShopUpdate(void);

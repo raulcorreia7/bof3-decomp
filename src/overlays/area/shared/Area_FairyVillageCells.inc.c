@@ -17,8 +17,6 @@ MATCH s32 func_801F3378(u16 handler_x, u16 handler_y) {
     return 0;
 }
 
-#include "menu/save_data.h"
-
 MATCH u16 func_801F33E4(s32 entry_x, s32 entry_y) {
     u8* flag;
 

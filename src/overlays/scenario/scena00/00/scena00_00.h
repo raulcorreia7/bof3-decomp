@@ -1,10 +1,7 @@
 #ifndef OVERLAY_SCENARIO_SCENA00_00_H
 #define OVERLAY_SCENARIO_SCENA00_00_H
 
-#include "common/geometry.h"
-#include "common/color.h"
 #include "overlays/scenario/scenario.h"
-#include "common/util.h"
 
 /* The third vertex is `size` rotated by this angle (4096 per turn); the vertices are grey (r = g = b) at these levels. */
 #define SCN_TRI_APEX_ANGLE 0x4F

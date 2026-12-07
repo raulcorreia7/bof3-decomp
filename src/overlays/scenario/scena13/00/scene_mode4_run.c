@@ -1,5 +1,5 @@
 #include "scena13_00.h"
-#include "menu/save_data.h"
+#include "engine/game/00/game_00.h"
 
 static void Scene_PulseVoiceVolume(u16 phase);
 

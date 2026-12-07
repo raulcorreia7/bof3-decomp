@@ -1,6 +1,5 @@
 /* The party member actors: their modes and their actions. */
 #include "battle_03.h"
-#include "menu/save_data.h"
 
 static void Battle_DispatchPartyMode(void);
 static void Battle_PartyResetToMode2(void);
@@ -256,24 +255,24 @@ MATCH void Battle_PartyRunIdle(void) {
     {
         PartyMember* work = SELF(PartyMember);
 
-        work->unk_5F = 0;
-        work->unk_5E = 0;
-        work->unk_5D = 0;
+        work->tint.bytes.rgb.b = 0;
+        work->tint.bytes.rgb.g = 0;
+        work->tint.bytes.rgb.r = 0;
     }
     if ((g_Battle.phase.mode == BATTLE_MODE_COMMANDS) && (g_Battle.phase.step >= 2U)) {
         PartyMember* work;
 
         if (g_Game.current->chr.character_id != g_Game.members[g_Battle.member_index].chr.character_id) {
-            offset       = -0x1E;
-            work         = SELF(PartyMember);
-            work->unk_5F = offset;
+            offset                 = -0x1E;
+            work                   = SELF(PartyMember);
+            work->tint.bytes.rgb.b = offset;
         } else {
-            offset       = 0x78;
-            work         = SELF(PartyMember);
-            work->unk_5F = offset;
+            offset                 = 0x78;
+            work                   = SELF(PartyMember);
+            work->tint.bytes.rgb.b = offset;
         }
-        work->unk_5E = offset;
-        work->unk_5D = offset;
+        work->tint.bytes.rgb.g = offset;
+        work->tint.bytes.rgb.r = offset;
     }
     if (g_Battle.phase.mode != BATTLE_MODE_RESULT) {
         PartyMember* battler = g_Game.current;

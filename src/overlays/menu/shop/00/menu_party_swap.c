@@ -1,7 +1,5 @@
 /* The port tabs and the party swap: open, pick a member and replace. */
 #include "shop_00.h"
-#include "menu/save_data.h"
-#include "area/map.h"
 
 #include "overlays/menu/shared/SAVE_DrawPortTabs.inc.c"
 

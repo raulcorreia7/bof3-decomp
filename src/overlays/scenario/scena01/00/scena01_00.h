@@ -5,8 +5,6 @@
  * includes the file. */
 
 #include "overlays/scenario/scenario.h"
-#include "sys/exe.h"
-#include "area/effects.h"
 
 extern u8 D_80144E90[];
 extern u8 D_80145004[];

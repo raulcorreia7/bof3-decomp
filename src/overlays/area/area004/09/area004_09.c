@@ -1,6 +1,5 @@
 /* area004: one source file; the bytes show no boundary inside this image. */
 #include "area004_09.h"
-#include "menu/save_data.h"
 
 MATCH void func_801F2C04(void) {
     /* FAKE: retail reaches g_SceneEventFlags as g_SceneEventState.mode + 0x63D, so the step byte address is kept in a register. */

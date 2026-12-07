@@ -1,6 +1,5 @@
 /* area094: one source file; the bytes show no boundary inside this image. */
 #include "area094_13.h"
-#include "menu/save_data.h"
 
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(94);

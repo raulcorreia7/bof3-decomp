@@ -1,5 +1,4 @@
 #include "commu02_08.h"
-#include "menu/save_data.h"
 
 /* The bet row: the three digit cells, the row cursor, and the confirm and cancel steps.
  * The split row starts after the bin that holds the function's head. */

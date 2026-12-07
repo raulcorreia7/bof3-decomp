@@ -1,6 +1,5 @@
 /* area168: code that recurs in other area overlays. */
 #include "area168_13.h"
-#include "menu/save_data.h"
 
 static void func_801F4158_area168(s32 index, s32 row);
 

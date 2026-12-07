@@ -1,6 +1,5 @@
 /* area030: one source file; the bytes show no boundary inside this image. */
 #include "area030_04.h"
-#include "menu/save_data.h"
 
 static void Fishing_FishStepHeading(void);
 

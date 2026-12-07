@@ -5,7 +5,6 @@
 
 #define FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
 #include "overlays/scenario/scenario.h"
-#include "engine/game/00/game_00.h"
 
 extern u8  D_80144908[];
 extern u8  D_8014490B[];

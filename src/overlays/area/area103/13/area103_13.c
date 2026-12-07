@@ -1,6 +1,5 @@
 /* area103: one source file; the bytes show no boundary inside this image. */
 #include "area103_13.h"
-#include "menu/save_data.h"
 
 static void Area_ZubloInitSpirals(void);
 

@@ -1,5 +1,4 @@
 #include "commu00_00.h"
-#include "menu/save_data.h"
 
 #include "overlays/commu/shared/Fairy_CountFairies.inc.c"
 

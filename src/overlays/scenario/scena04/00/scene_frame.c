@@ -1,7 +1,6 @@
 /* scena04: scene modes. */
 #include "scena04_00.h"
 #include "menu/save_data.h"
-#include "area/map.h"
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 

@@ -1,7 +1,6 @@
 /* scena11: scene modes. */
 #include "scena11_00.h"
 #include "menu/save_data.h"
-#include "area/map.h"
 
 MATCH static void func_801F70BC(void) {
     u8* entity;

@@ -1,6 +1,5 @@
 /* The spell effects: the casts, the fixed damage and heal effects. */
 #include "battle_15.h"
-#include "menu/save_data.h"
 
 /* func_8009EA30 */
 MATCH void Battle_CastBlind(void) {

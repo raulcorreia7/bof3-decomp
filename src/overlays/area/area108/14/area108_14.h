@@ -4,10 +4,8 @@
 /* The world02/area108/14 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
-#include "common/geometry.h"
-#include "shared/AreaSprite.h"
 #include "overlays/area/worlds/world02.h"
-#include <rand.h>
+#include "shared/AreaSprite.h"
 
 /* The vertex rows and the per-row transform state the stage animates. */
 #define AREA_ZOMBIE_DRAGON_SHARDS 16
@@ -23,6 +21,7 @@ typedef struct AreaZombieDragonWork {
 
 ASSERT_OFFSET(AreaZombieDragonWork, states, 0x280);
 ASSERT_OFFSET(AreaZombieDragonWork, vertices, 0x7A8);
+ASSERT_SIZE(AreaZombieDragonWork, 0x1040);
 
 #define AREA_ZOMBIE_DRAGON_WORK AREA_WORK_AS(AreaZombieDragonWork)
 

@@ -1,6 +1,5 @@
 /* area135: one source file; the bytes show no boundary inside this image. */
 #include "area135_14.h"
-#include "menu/save_data.h"
 
 static void Area_BlackShipSetCameraTarget(s32 value);
 static void Area_BlackShipOpenMessage(s32 message);

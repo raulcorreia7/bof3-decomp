@@ -1,13 +1,11 @@
 #ifndef OVERLAY_WORLD04_AREA173_14_H
 #define OVERLAY_WORLD04_AREA173_14_H
 
-#include "area/map.h"
-
 /* The world04/area173/14 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world04.h"
-#include <string.h>
+#include <memory.h>
 
 /* The map bundle header bytes this overlay reads by their own addresses. */
 extern u8  D_80104001;

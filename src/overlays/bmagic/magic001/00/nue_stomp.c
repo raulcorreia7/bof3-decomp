@@ -209,10 +209,10 @@ MATCH static void BMagic_NueStompChildLand(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_MarkDamaged(g_Battle.target_selector);
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(PartyMember)->unk_5C = 1;
-        SELF(PartyMember)->unk_5D = 0;
-        SELF(PartyMember)->unk_5E = 0;
-        SELF(PartyMember)->unk_5F = 0;
+        SELF(PartyMember)->tint.bytes.flags = 1;
+        SELF(PartyMember)->tint.bytes.rgb.r = 0;
+        SELF(PartyMember)->tint.bytes.rgb.g = 0;
+        SELF(PartyMember)->tint.bytes.rgb.b = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -223,13 +223,13 @@ MATCH static void BMagic_NueStompChildDim(void) {
     PartyMember* source;
     s8           count;
 
-    count = SELF(PartyMember)->unk_5D;
+    count = SELF(PartyMember)->tint.bytes.rgb.r;
     if (count != -0x80) {
-        SELF(PartyMember)->unk_5D = count - 0x10;
-        SELF(PartyMember)->unk_5E -= 16;
-        SELF(PartyMember)->unk_5F -= 16;
+        SELF(PartyMember)->tint.bytes.rgb.r = count - 0x10;
+        SELF(PartyMember)->tint.bytes.rgb.g -= 16;
+        SELF(PartyMember)->tint.bytes.rgb.b -= 16;
     }
-    if ((s8)SELF(PartyMember)->unk_5D == -128) {
+    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == -128) {
         work   = SELF(PartyMember);
         source = g_BattleEffectBattler;
         WorldPos_Copy(&work->pos, &source->pos);
@@ -420,17 +420,17 @@ MATCH static void BMagic_NueStompJumpChildDim(void) {
     s8           count;
     u8           timer;
 
-    count = SELF(PartyMember)->unk_5D;
+    count = SELF(PartyMember)->tint.bytes.rgb.r;
     if (count != -0x80) {
-        SELF(PartyMember)->unk_5D = count - 0x10;
-        SELF(PartyMember)->unk_5E -= 16;
-        SELF(PartyMember)->unk_5F -= 16;
+        SELF(PartyMember)->tint.bytes.rgb.r = count - 0x10;
+        SELF(PartyMember)->tint.bytes.rgb.g -= 16;
+        SELF(PartyMember)->tint.bytes.rgb.b -= 16;
     }
     timer = SELF(PartyMember)->timer;
     if (timer != 0) {
         SELF(PartyMember)->timer = timer - 2;
     }
-    if ((s8)SELF(PartyMember)->unk_5D == -128) {
+    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == -128) {
         work   = SELF(PartyMember);
         source = g_BattleEffectBattler;
         WorldPos_Copy(&work->pos, &source->pos);

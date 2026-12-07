@@ -1,6 +1,5 @@
 /* scena06: beyd battles. */
 #include "scena06_00.h"
-#include "menu/save_data.h"
 
 /* func_801F9DF4 */
 MATCH void Scene_BeydBattlesPart1Run(void) {

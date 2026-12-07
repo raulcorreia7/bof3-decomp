@@ -1,8 +1,6 @@
 #ifndef OVERLAY_WORLD03_AREA150_13_H
 #define OVERLAY_WORLD03_AREA150_13_H
 
-#include "area/map.h"
-
 /* The world03/area150/13 overlay: one file per split function
  * and its data. Only this image includes the file. */
 

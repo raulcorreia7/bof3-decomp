@@ -1,6 +1,5 @@
 /* The party and enemy panels the battle draws. */
 #include "battle_03.h"
-#include "menu/save_data.h"
 
 /* Draw the battle panel frame, its two glyphs and the horizontal rails. */
 static inline void Battle_DrawBevelFrame(s32 x, s32 y, s32 type, s32 bevel, s32 width) {
