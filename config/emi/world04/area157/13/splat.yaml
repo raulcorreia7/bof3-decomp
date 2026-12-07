@@ -5,18 +5,11 @@ segments:
     start: 0x0
     vram: 0x801F2C00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x0, .data, overlay_header]
+      - [0x0, .rodata, overlay_header]
       - [0x4, c, area157_13]
       - [0x498, c, area_screen_update]
       - [0x840, c, area_entry_cell_slide]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0xCCC
-    vram: 0x801F38CC
-    align: 4
-    subsegments:
       - [0xCCC, bin, area157_13_payload]
   - [0x1074]
