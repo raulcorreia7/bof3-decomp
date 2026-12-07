@@ -1511,10 +1511,8 @@ MATCH static void Fairy_RestoreWordPhraseBGM(void) {
         offset = g_SndBGMId * 4;
         SND_SeqStop(g_SelectionSepSlots[offset], g_SelectionSepSlots[offset + 1]);
         SND_BGMRequest(g_Commu02SavedBGM);
-    loop_2:
-        if (EMI_IsReady() == 0) {
+        while (EMI_IsReady() == 0) {
             SYS_ThreadWait(1U);
-            goto loop_2;
         }
         SND_BGMPlay(g_Commu02SavedBGM, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;

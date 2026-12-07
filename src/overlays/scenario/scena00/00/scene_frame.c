@@ -1194,10 +1194,8 @@ MATCH static void func_801F9868(void) {
             case 1:
                 if (SYS_TestFlag(g_SceneFlags, 3) == 0) {
                     SND_BGMRequest(3);
-                loop_10:
-                    if (EMI_IsReady() == 0) {
+                    while (EMI_IsReady() == 0) {
                         SYS_ThreadWait(1U);
-                        goto loop_10;
                     }
                     g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                     g_ScriptVarsReq.word = 0;
