@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Rebuilds the two window cells from the packed halfwords D_80148334/D_80148336. */
+/* func_801503E0 */
 MATCH s32 UI_MessageUpdateLayout(void) {
     u16 confirm;
 

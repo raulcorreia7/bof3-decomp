@@ -1,6 +1,7 @@
 #include "commu03_06.h"
 #include "menu/save_data.h"
 
+/* D_801D0C00 */
 const OverlayHeader g_EmiOverlayHeader = {ETC_OVERLAY_COMMU03};
 
 static void Fairy_DrawMusicRoom(s16 x, s16 y);
@@ -288,9 +289,13 @@ static const char s_gap_801D0C3C[8]  = "TITLE";
 
 void Fairy_EndCommuScene(void);
 
+/* D_801D18C8 */
 Callback    g_Commu03StepHandlers[3]      = {Fairy_RunMusicRoomOpen, Fairy_RunMusicRoomSelect, Fairy_RunMusicRoomClose};
+/* D_801D18D4 */
 Callback    g_Commu03Step0StepHandlers[2] = {Fairy_InitMusicRoom, Fairy_SlideInMusicRoom};
+/* D_801D18DC */
 Callback    g_Commu03Step1StepHandlers[2] = {Fairy_SelectMusicTrack, Fairy_PlayMusicTrack};
+/* D_801D18E4 */
 Callback    g_Commu03Step2StepHandlers[4] = {Fairy_RestoreMusicRoomBGM, Fairy_PlayRestoredBGM, Fairy_SlideOutMusicRoom, Fairy_EndCommuScene};
 static char s_gap_801D18F4[]              = ">>>";
 static u8   s_gap_801D18F8[8]             = {

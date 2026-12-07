@@ -37,6 +37,7 @@ extern u8*           D_801D8744[4];
 extern u8            D_801D8754[];
 /* The item category of each equipment slot. */
 extern u8            D_801D875C[];
+/* D_801D8ECC */
 extern u16           g_BateEquipPreviewStats[];
 extern SpriteRunPart g_MenuCaptionRight[4];
 extern SpriteRunPart g_MenuClockCaption[6];
@@ -143,6 +144,7 @@ extern u8        D_801D86F8[];
 extern BateState D_801D8ED4;
 /* The stat tally: the six targets it counts to and the six shown counters. */
 extern s32       D_801D8EE8[6];
+/* D_801D8F00 */
 extern s32       g_BateTrainingShown[6];
 
 void Menu_DrawPortrait(s32 sprite_x, s32 sprite_y, s32 atlas_index, s32 shade_mode);

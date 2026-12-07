@@ -3,6 +3,7 @@
 #include "menu/save_data.h"
 
 /* Clears bit 0x2000 of status in the record indexed by work byte +0x13C and in the work area's +0x80 when its max_hp >> 2 is below current_hp. */
+/* func_80167FDC */
 MATCH void Char_HPAdd(s32 amount, u8 char_id) {
     Character* record;
     s32        slot;
@@ -24,6 +25,7 @@ MATCH void Char_HPAdd(s32 amount, u8 char_id) {
 }
 
 /* Advances the count halfword at 0x16 of the g_Characters record by the caller's step, clamping back to the stored limit when it would overshoot. */
+/* func_801680CC */
 MATCH void Char_APAdd(s32 amount, s32 char_id) {
     Character* rec;
     u16        current;
@@ -43,6 +45,7 @@ MATCH void Char_APAdd(s32 amount, s32 char_id) {
 }
 
 /* Clamps `amount` to one below the selected character's HP, debits that amount and, when the limit in quarter units no longer covers the gauge, raises bit 0x2000 on the record's flags and the work area's +0x80. */
+/* func_8016813C */
 MATCH u16 Char_HPLose(s32 amount, s32 character_id) {
     PartyMember* block;
     u16          count;
@@ -68,6 +71,7 @@ MATCH u16 Char_HPLose(s32 amount, s32 character_id) {
 }
 
 /* Both the slot map and the gauge are read twice, so the second lookup carries its own mask spelling. */
+/* func_80168248 */
 MATCH s32 Char_APSpend(s32 requested, s32 character_id) {
     u16 gauge;
     s32 amount;

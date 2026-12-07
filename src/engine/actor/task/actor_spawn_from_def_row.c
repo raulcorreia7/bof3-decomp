@@ -4,6 +4,7 @@
 
 /* func_801A68C0 */
 /* Spawns an actor from a type 10 setup record that names its scene record by row index. */
+/* func_801A68C0 */
 MATCH void Actor_SpawnFromDefRow(u8* script) {
     s16*   counter = (s16*)&g_ScratchPad;
     s16    slot;

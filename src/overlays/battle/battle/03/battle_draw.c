@@ -123,6 +123,7 @@ MATCH void Battle_DrawFadeTile(s16 x, s16 y, u8 size_index) {
  * a typed pointer local forms the address once and uses immediate offsets. */
 #define BATTLE_BEVEL_AT(offset) ((BattleFrameBevel*)((u8*)g_BattleFrameBevels + (offset)))
 
+/* func_801D9AB4 */
 MATCH void Battle_DrawFrameBevel(s16 x, s16 y, s32 bevel_index, s32 shade) {
     POLY_F4* prim;
     s8*      selector;
@@ -323,6 +324,7 @@ MATCH void Battle_DrawBlendedLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 
+/* func_801DA5A8 */
 MATCH void Battle_DrawPanelLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b) {
     LINE_F2* prim;
 
@@ -374,6 +376,7 @@ MATCH u8 func_801DA69C(u32 enemy_index) {
 
 /* Orders the live party members by agility and rebuilds the command row list
  * from the surviving ones, after sizing the enemy side. */
+/* func_801DA7D4 */
 MATCH void Battle_BuildCommandOrder(void) {
     BattleRank entries[BATTLE_PARTY_CHARACTERS_COUNT];
     BattleRank held;

@@ -470,7 +470,7 @@ extern u8              D_801ED7EC;
 extern s8              g_MenuStartTimer;
 extern u8              D_801ED7F4;
 extern u8              D_801ED7F8;
-/* D_801ED860 */
+/* D_801ED800 */
 extern u8              g_MenuStartReturnStep;
 extern u8              g_MenuCampStep;
 extern u8              D_801ED864;

@@ -5,6 +5,7 @@
 static void SYS_EnterFrontend(void);
 
 /* Prepares the frontend: clears the game state, reloads the palette stage, publishes the area bank pointers, streams FIRST.EMI and registers the GAME.EMI starter. */
+/* func_8014EA80 */
 MATCH void SYS_StartFrontend(void) {
     u16*       dest;
     const u16* src;
@@ -67,6 +68,7 @@ MATCH void SYS_StartFrontend(void) {
 }
 
 /* Streams BIN/ETC/GAME.EMI (slot 0x262) and calls its entry once the loader is ready. */
+/* func_8014EC64 */
 MATCH static void SYS_EnterFrontend(void) {
     EMI_ArchiveLoad(EMI_SLOT_GAME);
     while (EMI_IsReady() == 0) {

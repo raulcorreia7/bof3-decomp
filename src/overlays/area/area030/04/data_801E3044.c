@@ -16,6 +16,7 @@ u8 D_801E3044[30][8] = {
 
 /* 0x801E3134: 17 rows of ten index bytes used by companion overlay 05.
  * Two zero bytes align the next table, D_801E31E0, on a word boundary. */
+/* D_801E3134 */
 FishingCompanionCells g_FishingShopStock = {
     {
         {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff},

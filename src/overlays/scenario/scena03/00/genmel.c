@@ -11,7 +11,7 @@ MATCH static void Scene_GenmelPart1Run(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 break;
             }
-            if (g_UIMessageRequest != 0x12) {
+            if (g_UIMessageState.request != 0x12) {
                 break;
             }
             g_ScenarioState.sub_step = 1;
@@ -176,7 +176,7 @@ MATCH static void Scene_GenmelPart1Run(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 break;
             }
-            if (g_UIMessageRequest != 0x1F) {
+            if (g_UIMessageState.request != 0x1F) {
                 break;
             }
             g_ScenarioState.sub_step = 17;
@@ -226,7 +226,7 @@ MATCH static void Scene_GenmelPart2Run(void) {
             }
             break;
         case 4:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE && g_UIMessageRequest == 0xC) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE && g_UIMessageState.request == 0xC) {
                 g_ScenarioState.sub_step = 5;
             }
             break;
@@ -296,7 +296,7 @@ MATCH static void Scene_GenmelPart2Run(void) {
             }
             break;
         case 13:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE && g_UIMessageRequest == 0x11) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE && g_UIMessageState.request == 0x11) {
                 g_ScenarioState.sub_step = 14;
             }
             break;

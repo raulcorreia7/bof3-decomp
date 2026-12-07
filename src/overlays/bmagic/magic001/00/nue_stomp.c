@@ -18,6 +18,7 @@ static const StepHandlers11 D_801EEC10 = {{BMagic_NueStompChildBegin, BMagic_Nue
 static void                 BMagic_NueStompEndWhenChildDone_801EFA14(void);
 static void                 BMagic_NueStompJumpStart(void);
 
+/* D_801EEC3C */
 static const StepHandlers3 s_BMagicNueStompJumpStepHandlers = {{BMagic_NueStompJumpStart, BMagic_NueStompEndWhenChildDone_801EFA14, Effect_StartPlaying_801EFA84}};
 static void                BMagic_NueStompJumpChildBegin(void);
 static void                BMagic_NueStompJumpChildDim(void);
@@ -305,6 +306,7 @@ MATCH static void BMagic_NueStompEndWhenChildDone_801EFA14(void) {
     BMagic_ClearWorkFlagsAndStep();
 }
 
+/* func_801EFA84 */
 MATCH void Effect_StartPlaying_801EFA84(void) {
     u16* flags;
 
@@ -500,4 +502,5 @@ MATCH static void BMagic_NueStompJumpChildDrawShadow(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
+/* D_801F04B4 */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_NueStompChildRun, BMagic_NueStompJumpChildRun};

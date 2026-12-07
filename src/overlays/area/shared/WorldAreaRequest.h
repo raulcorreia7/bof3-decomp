@@ -8,9 +8,9 @@
 #define WORLD_SELECT_ANSWER_MESSAGE(selected, idle) \
     do {                                            \
         if (MENU_SELECTION_ARMED()) {               \
-            g_UIMessageRequest = (selected);        \
+            g_UIMessageState.request = (selected);  \
         } else {                                    \
-            g_UIMessageRequest = (idle);            \
+            g_UIMessageState.request = (idle);      \
         }                                           \
     } while (0)
 
@@ -19,7 +19,7 @@
 #define WORLD_SELECT_ANSWER_MESSAGE_ON_VALUE(selection, value) \
     do {                                                       \
         if (g_UIMessageChoice == (selection)) {                \
-            g_UIMessageRequest = (value);                      \
+            g_UIMessageState.request = (value);                \
         } else {                                               \
             MESSAGE_REQUEST_CLEAR();                           \
         }                                                      \
@@ -27,14 +27,14 @@
 
 /* Arm the message request and the master panel step: the message id and step 6
  * when the menu selection is set, the reset sentinel otherwise. */
-#define WORLD_ARM_ANSWER_MESSAGE(request)   \
-    do {                                    \
-        if (MENU_SELECTION_ARMED()) {       \
-            g_UIMessageRequest = (request); \
-            g_MenuMasterStep   = 6;         \
-        } else {                            \
-            MESSAGE_REQUEST_CLEAR();        \
-        }                                   \
+#define WORLD_ARM_ANSWER_MESSAGE(msg_request)         \
+    do {                                              \
+        if (MENU_SELECTION_ARMED()) {                 \
+            g_UIMessageState.request = (msg_request); \
+            g_MenuMasterStep         = 6;             \
+        } else {                                      \
+            MESSAGE_REQUEST_CLEAR();                  \
+        }                                             \
     } while (0)
 
 /* Arm the message request: the idle id when the menu selection is clear, else
@@ -42,10 +42,10 @@
 #define WORLD_ARM_ANSWER_MESSAGE_IDLE(idle, selected) \
     do {                                              \
         if (MENU_SELECTION_IDLE()) {                  \
-            g_UIMessageRequest = (idle);              \
+            g_UIMessageState.request = (idle);        \
         } else {                                      \
-            g_UIMessageRequest = (selected);          \
-            g_MenuMasterStep   = 6;                   \
+            g_UIMessageState.request = (selected);    \
+            g_MenuMasterStep         = 6;             \
         }                                             \
     } while (0)
 

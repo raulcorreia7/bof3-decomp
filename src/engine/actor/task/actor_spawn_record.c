@@ -5,6 +5,7 @@
 
 /* func_801A4D54 */
 /* Spawns an actor in the next free slot from a scene script record. */
+/* func_801A4D54 */
 MATCH void Actor_SpawnFromRecord(u8* script) {
     s16    slot;
     Actor* work;
@@ -65,6 +66,7 @@ MATCH void Actor_SpawnFromRecord(u8* script) {
 
 /* func_801A50C0 */
 /* Spawns an actor from a type 1 setup record: Actor_SpawnFromRecord without the route row byte. */
+/* func_801A50C0 */
 MATCH void Actor_SpawnNoRoute(u8* script) {
     s16    slot;
     Actor* work;
@@ -122,6 +124,7 @@ MATCH void Actor_SpawnNoRoute(u8* script) {
 /* Actor_SpawnBlocker */
 /* func_801A5400 */
 /* Spawns an actor from a short type 8 setup record and marks the cells under it with code 0x10. */
+/* func_801A5400 */
 MATCH void Actor_SpawnBlocker(u8* script) {
     Actor* coord_record;
     Actor* cell_record_a;
@@ -196,6 +199,7 @@ MATCH void Actor_SpawnBlocker(u8* script) {
 
 /* func_801A57F0 */
 /* Spawns an actor from a type 2 setup record: Actor_SpawnFromRecord plus the attach actor and offset row bytes. */
+/* func_801A57F0 */
 MATCH void Actor_SpawnAttached(u8* script) {
     s32    coord_x;
     s32    coord_y;
@@ -260,6 +264,7 @@ MATCH void Actor_SpawnAttached(u8* script) {
 
 /* func_801A5B78 */
 /* Spawns an actor from a type 3 setup record: Actor_SpawnFromRecord plus a voice flags byte. */
+/* func_801A5B78 */
 MATCH void Actor_SpawnVoiced(u8* script) {
     s16    slot;
     Actor* work;
@@ -321,6 +326,7 @@ MATCH void Actor_SpawnVoiced(u8* script) {
 
 /* func_801A5EFC */
 /* Spawns an actor from a type 4 setup record: byte 0x10 is the area action index, not a route row. */
+/* func_801A5EFC */
 MATCH void Actor_SpawnWithAction(u8* script) {
     s16    slot;
     Actor* work;
@@ -379,6 +385,7 @@ MATCH void Actor_SpawnWithAction(u8* script) {
 
 /* func_801A623C */
 /* Spawns a map actor from a type 7 setup record; its last byte is the entry id Battle_FindActorEntry matches. */
+/* func_801A623C */
 MATCH void Actor_SpawnBattleEntry(u8* script) {
     s16    slot;
     Actor* work;
@@ -433,6 +440,7 @@ MATCH void Actor_SpawnBattleEntry(u8* script) {
 
 /* func_801A65A0 */
 /* Spawns a party member actor from a scene script record. */
+/* func_801A65A0 */
 MATCH void Actor_SpawnPartyFromRecord(u8* script) {
     s16*   counter = (s16*)&g_ScratchPad;
     s16    slot;

@@ -217,6 +217,8 @@ MATCH static void BMagic_BurstDrawGlow(void) {
     EFFECT_DRAW_GLOW_FAN((SELF(PartyMember)->timer >> 1) + RANDOM_MASK(3), 0x60);
 }
 
+/* D_801EEC04 */
 static const StepHandlers5 s_BMagicBurstFlareStepHandlers = {{BMagic_BurstFlareStart, BMagic_BurstFlareOpen, BMagic_BurstFlareLengthen, BMagic_BurstFlareGrow, BMagic_BurstFlareEnd}};
 
+/* D_801EFB70 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_BurstFlareUpdate};

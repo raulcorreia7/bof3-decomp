@@ -2,6 +2,7 @@
 #include "start_08.h"
 #include "menu/save_data.h"
 
+/* func_801E62A8 */
 MATCH void Menu_ExitCamp(void) {
     u16* count;
     u8   i;

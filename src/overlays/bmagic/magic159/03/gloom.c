@@ -146,6 +146,8 @@ MATCH static void BMagic_GloomDrawFlare(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_GT4));
 }
 
+/* D_801EF420 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_GloomFlareUpdate};
 
+/* D_801EF424 */
 static Callback s_BMagicGloomFlareStepHandlers[4] = {BMagic_GloomFlareWait, BMagic_GloomFlareGrow, BMagic_GloomFlareHold, BMagic_GloomFlareEnd};

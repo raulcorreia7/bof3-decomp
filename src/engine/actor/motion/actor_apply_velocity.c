@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Integrates the positive velocity components at +0xC/+0x10 into the work record's +0x34/+0x38 coordinates. */
+/* func_8015C9CC */
 MATCH void Actor_ApplyVelocity(void) {
     s32 velocity;
 

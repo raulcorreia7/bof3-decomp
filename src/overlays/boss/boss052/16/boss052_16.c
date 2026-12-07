@@ -74,10 +74,12 @@ MATCH static void func_800C19CC(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C1B44 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
+/* func_800C1B4C */
 MATCH static void Boss_ChooseBattleEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
         BOSS_SEND_PARTY_TO_ENDING_POSE(0)
@@ -90,6 +92,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
     Battle_EndDefeat();
 }
 
+/* func_800C1D14 */
 MATCH static void Boss_EndBattle(void) {
     volatile u8* entry;
 
@@ -144,4 +147,5 @@ MATCH static void Boss_ResetEffect(void) {
     Effect_Reset();
 }
 
+/* D_800C1F98 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C19C4, func_800C19CC};

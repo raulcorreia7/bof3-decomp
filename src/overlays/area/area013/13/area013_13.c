@@ -5,8 +5,8 @@
 MATCH static s32 Area_AnswerPickMessageScript(void) {
     s8 state;
 
-    state              = g_UIMessageChoice;
-    g_UIMessageRequest = ((u16*)(D_801F2E3C + 0x1508u))[state];
+    state                    = g_UIMessageChoice;
+    g_UIMessageState.request = ((u16*)(D_801F2E3C + 0x1508u))[state];
     switch (state) {
         case 0:
             g_ScriptVars[0] = 0x0A;

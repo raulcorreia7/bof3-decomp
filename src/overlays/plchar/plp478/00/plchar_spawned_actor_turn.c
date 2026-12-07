@@ -24,14 +24,21 @@ MATCH void PlChar_StartSpawnedActorTurn(void) {
 
 /* func_801CF694 */
 
+/* D_801CF6D8 */
 Callback g_PlCharReiRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
 
+/* D_801CF6E4 */
 Callback g_PlCharRyuAdultRouteStepHandlers[3] = {PlChar_StartFacingTurn, PlChar_RunStepScriptRyuAdult, Actor_EndRoute};
 
+/* D_801CF6F0 */
 Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingInteract, PlChar_AdvanceScript};
 
+/* D_801CF6FC */
 Callback g_PlCharNinaAdultRouteStepHandlers[3] = {PlChar_StartTurnNinaAdult, PlChar_RunStepScriptNinaAdult, Actor_EndRoute};
 
+/* D_801CF708 */
 Callback g_PlCharSpawnedActorTurnStepHandlers[2] = {PlChar_StartSpawnedActorTurn, PlChar_ClearModeIfSlotFree};
+/* D_801CF710 */
 Callback g_PlCharRouteModeHandlers[3]            = {PlChar_UpdateReiRouteMode, PlChar_RunRyuAdultRouteMode, PlChar_RunNinaAdultRouteMode};
+/* D_801CF71C */
 Callback g_PlCharCharacterModeHandlers[3]        = {PlChar_ClearFieldMode, PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode};

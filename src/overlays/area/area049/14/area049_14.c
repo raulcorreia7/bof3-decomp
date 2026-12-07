@@ -6,8 +6,8 @@
 MATCH static void Area_AnswerPickMessageFlag59(void) {
     s8 sel;
 
-    sel                = g_UIMessageChoice;
-    g_UIMessageRequest = D_801F5CD4[sel];
+    sel                      = g_UIMessageChoice;
+    g_UIMessageState.request = D_801F5CD4[sel];
     if (sel == 0) {
         SYS_SetFlag(g_SceneFlags, 59);
     }

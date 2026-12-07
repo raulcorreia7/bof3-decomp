@@ -84,6 +84,7 @@ typedef union {
 } ConfigRow;
 
 /* Draws one config-menu row: its window, the chosen setting's text, the cursor and a line. */
+/* func_801E2898 */
 MATCH static void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index, s32 select_step) {
     s16       x            = raw_x;
     s16       y            = raw_y;

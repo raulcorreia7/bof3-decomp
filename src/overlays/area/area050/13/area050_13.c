@@ -10,20 +10,22 @@ MATCH s32 func_801F2C04(void) {
     } else if (D_801454F3 < 0x1E) {
         request = 0x83;
     } else {
-        request            = 0x82;
-        g_UIMessageRequest = request;
+        request                  = 0x82;
+        g_UIMessageState.request = request;
         return;
     }
-    g_UIMessageRequest = request;
-    g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
+    g_UIMessageState.request = request;
+    g_MenuMasterStep         = MASTER_STEP_APPLY_MODE;
 }
 
 /* Area_RingSlotsStart */
+/* func_801F2C60 */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* Area_StepSceneModes */
+/* func_801F2C90 */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }

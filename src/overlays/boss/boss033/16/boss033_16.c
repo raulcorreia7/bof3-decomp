@@ -136,10 +136,12 @@ MATCH static void Boss_DoNothing_800C1D68(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C1DA8 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
+/* func_800C1DB0 */
 MATCH static void Boss_ChooseBattleEnding(void) {
     if (FIELD(u32, &g_Battle.outcome.result, 0x0) & 0x6) {
         func_800AC934(0U);
@@ -152,6 +154,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
     Battle_EndDefeat();
 }
 
+/* func_800C1E24 */
 MATCH static void Boss_EndBattle(void) {
 }
 
@@ -346,9 +349,13 @@ MATCH static void func_800C25D4(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Effect_ShakeScreen.inc.c"
 
+/* D_800C278C */
 Callback g_BossStepHandlers[3]            = {func_800C18E4, func_800C1A58, func_800C1AF8};
+/* D_800C2798 */
 Callback g_BossStep2Handlers[2]           = {func_800C1B9C, func_800C1BD4};
+/* D_800C27A0 */
 Callback g_BossEnemyScriptModeHandlers[3] = {func_800C1CDC, func_800C1D14, Boss_DoNothing_800C1D68};
+/* D_800C27AC */
 Callback g_BossModeEnemy2Handlers[2]      = {func_800C1E70, func_800C256C};
 Callback D_800C27B4[7]                    = {func_800C1ED8, func_800C1F38, func_800C1F88, func_800C20CC, func_800C2310, func_800C244C, func_800C24DC};
 Callback D_800C27D0[2]                    = {func_800C25D4, Effect_ShakeScreen};

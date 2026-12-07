@@ -11,6 +11,7 @@
         }                                               \
     } while (0)
 
+/* func_801D121C (commu03), func_801D1670 (commu04), func_801D5A9C (commu02) */
 MATCH void Fairy_EndCommuScene(void) {
     COMMU_ADVANCE_STEP();
 }

@@ -111,6 +111,7 @@ MATCH void func_801F03B0(void) {
     g_BMagicOrbit->unk_04       = 0;
 }
 
+/* D_801F0440 */
 static Callback s_BMagicSuddenDeathOrbitStepHandlers[5] = {BMagic_SuddenDeathOrbitStart, BMagic_SuddenDeathOrbitBrighten, BMagic_SuddenDeathOrbitCircle, BMagic_SuddenDeathOrbitSpin,
                                                            BMagic_SuddenDeathOrbitFade};
 

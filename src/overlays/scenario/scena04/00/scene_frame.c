@@ -948,16 +948,20 @@ MATCH void Scene_Mode1Run(void) {
     }
 }
 
+/* D_801FA180 */
 Callback g_SceneEntityDispatch[6] = {func_801F6D44, func_801F6DD4, func_801F6EA4, func_801F6F2C, func_801F6FF8, Scene_ClearActor};
 
+/* D_801FA198 */
 Callback g_SceneActorModeHandlers[3] = {func_801F77EC, Scene_PathSpawnParticles, Scene_ClearActor_801F7A64};
 
 s32 D_801FA1A4[16] = {65536, -65536, 0, 0, 65536, -65536, 65536, -65536, 0, 0, 65536, -65536, 65536, 65536, -65536, -65536};
 
 Callback D_801FA1E4[8] = {func_801F7AC8, func_801F7B00, func_801F7BC0, Scene_RunFrame, Scene_DispatchActor, Scene_Scenario4TestStepTrigger, Scene_CheckNever, Scene_DispatchByPosition};
 
+/* D_801FA204 */
 Callback g_SceneFrameHandlers[3] = {func_801F8160, Scene_MomoTowerHandOver, Scene_ModeRun};
 
+/* D_801FA210 */
 Callback g_SceneStateHandlers[3] = {Scene_ModeIdle, Scene_Mode1Run, Scene_Mode2Run};
 
 s8 D_801FA21C[8] = {0, 1, 0, -1, 0, 1, 0, -1};

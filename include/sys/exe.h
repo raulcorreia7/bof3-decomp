@@ -4,6 +4,7 @@
 #include "types.h"
 #include "engine/actor/task/task.h"
 
+/* D_80144F5A */
 extern u8 g_PartyFieldOrder[];
 
 /* Forwards the selector byte to func_8014D6DC with a zero extra operand.

@@ -6,10 +6,12 @@ static void Boss_EndBattleSet2(void);
 
 #include "overlays/boss/shared/Boss_InstallBattleHooksSet2.inc.c"
 
+/* func_800C1FE8 */
 MATCH static u8 Boss_RunBattleEventSet2(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
 }
 
+/* func_800C2188 */
 MATCH static void Boss_ChooseBattleEndingSet2(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         g_Game.battle_order = 8;
@@ -25,6 +27,7 @@ MATCH static void Boss_ChooseBattleEndingSet2(void) {
     }
 }
 
+/* func_800C2208 */
 MATCH static void Boss_EndBattleSet2(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         Battle_ShowActorEntry(2);

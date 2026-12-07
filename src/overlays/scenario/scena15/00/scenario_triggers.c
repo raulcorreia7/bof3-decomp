@@ -689,6 +689,7 @@ MATCH static void Party_JoinReiGarr(void) {
     Party_LoadPalettes();
 }
 
+/* func_801FE4CC */
 MATCH static void Scene_SetPartyRyuAdultNinaAdultGarr(void) {
     SCENE_SET_PARTY(CHAR_ID_RYU_ADULT, CHAR_ID_NINA_ADULT, CHAR_ID_GARR);
 }

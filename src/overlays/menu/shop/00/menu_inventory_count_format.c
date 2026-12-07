@@ -1,2 +1,3 @@
+/* D_801D0E20 */
 char g_MenuInventoryCountFormat[] = "%3d/%3d";
 char D_801D0E28[4]                = "";

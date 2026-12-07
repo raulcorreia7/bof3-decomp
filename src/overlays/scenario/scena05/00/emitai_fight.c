@@ -11,7 +11,7 @@ MATCH void Scene_EmitaiFightRun(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if ((g_UIWindowChannel & 2) == 0) {
+            if ((g_UIMessageState.flags & 2) == 0) {
                 break;
             }
             if (g_ScriptVars[0] == 1) {

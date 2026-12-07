@@ -1,3 +1,4 @@
+/* func_801EF348 (magic021), func_801EF6E0 (magic004), func_801F0BBC (magic008) */
 MATCH static void Effect_DrawScreenFade(void) {
     s8       shade;
     POLY_G4* prim;

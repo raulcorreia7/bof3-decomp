@@ -4,18 +4,21 @@
 
 /* func_801C2AAC */
 /* Starts the cell walk step when the actor stands on a cell of code 0xD0. */
+/* func_801C2AAC */
 MATCH s32 Party_StartCellWalk(void) {
     GAME_ARM_WORK_ON_CELL_HIT(0xD0, PARTY_MOVE_STEP_CELL_WALK);
 }
 
 /* func_801C2B4C */
 /* Starts the fall step when the actor stands on a cell of code 0xA4. */
+/* func_801C2B4C */
 MATCH s32 Party_StartFallThrough(void) {
     GAME_ARM_WORK_ON_CELL_HIT(0xA4, PARTY_MOVE_STEP_FALL_THROUGH);
 }
 
 /* func_801C2BEC */
 /* Applies and flashes the floor damage of the damage cell under the party member, unless bit 0x400 of the game flags is set. */
+/* func_801C2BEC */
 MATCH void Party_FloorDamageUpdate(void) {
     u16               flags;
     FloorDamageColors table;
@@ -55,6 +58,7 @@ MATCH void Party_FloorDamageUpdate(void) {
 
 /* func_801C2E34 */
 /* Takes the HP and AP of a floor damage from the active party member and starts its poison or confusion. */
+/* func_801C2E34 */
 MATCH void Party_FloorDamageApply(u8 damage_index) {
     FloorDamages table;
     FloorDamage* damage;
@@ -91,6 +95,7 @@ MATCH void Party_FloorDamageApply(u8 damage_index) {
 /* 8-byte record copied to the stack; read back as halfwords. */
 /* func_801C308C */
 /* Floods the field actor's palette row with a damage colour, plays the common sound effect 8 and sets bit 3 of the member's field flags. */
+/* func_801C308C */
 MATCH void Party_FlashDamage(s32 color_index) {
     PaletteColors   seed;
     volatile Actor* work;
@@ -249,6 +254,7 @@ MATCH void func_801C329C(void) {
 
 /* func_801C3598 */
 /* Counts down the confusion of the active character and clears it at zero. */
+/* func_801C3598 */
 MATCH void Party_TickConfusion(void) {
     u8 index;
 
@@ -264,6 +270,7 @@ MATCH void Party_TickConfusion(void) {
 
 /* func_801C364C */
 /* Starts the floor damage step with a damage row unless a cell under the actor has the wanted code. */
+/* func_801C364C */
 MATCH static s32 Party_StartFloorDamage(s32 wanted_code, s32 damage_index, s32 find_facing) {
     s32 i;
     s32 route;

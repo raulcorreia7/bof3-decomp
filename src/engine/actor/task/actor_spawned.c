@@ -1,6 +1,7 @@
 /* The spawned actor slots: find, create, clear and free. */
 #include "engine/game/00/game_00.h"
 
+/* func_8019601C */
 MATCH u8 Actor_FindFreeSpawned(void) {
     u8 i;
 
@@ -12,6 +13,7 @@ MATCH u8 Actor_FindFreeSpawned(void) {
     return 0xFF;
 }
 
+/* func_80196070 */
 MATCH void Actor_Clear(void) {
     SELF(Actor)->header.flags = 0;
     SELF(Actor)->header.mode  = 0;
@@ -20,6 +22,7 @@ MATCH void Actor_Clear(void) {
     SELF(Actor)->vars[1] = 0;
 }
 
+/* func_801960C0 */
 MATCH void Actor_Free(u8 record_index) {
     g_SpawnedActors[record_index].header.flags = 0;
     g_SpawnedActors[record_index].header.mode  = 0;
@@ -28,6 +31,7 @@ MATCH void Actor_Free(u8 record_index) {
     g_SpawnedActors[record_index].unk_04       = 0;
 }
 
+/* func_8019611C */
 MATCH void Actor_ClearAll(void) {
     u8 record_index;
 
@@ -40,6 +44,7 @@ MATCH void Actor_ClearAll(void) {
 
 /* K&R call keeps a0 undisturbed; the callee ignores its mode argument. */
 
+/* func_8019615C */
 MATCH void Actor_Create(u8* request) {
     u8 slot;
 

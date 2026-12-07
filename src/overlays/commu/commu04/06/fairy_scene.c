@@ -273,7 +273,9 @@ void Fairy_ConfirmCopyItem(void);
 void Fairy_StartCopyJob(void);
 void Fairy_AskChooseOtherItem(void);
 
+/* D_801D1750 */
 Callback  g_Commu04StepHandlers[2]      = {Fairy_UpdateCopyShopSteps, Fairy_EndCommuScene};
+/* D_801D1758 */
 Callback  g_Commu04Step0StepHandlers[7] = {Fairy_AskCopyItem,     Fairy_OpenCopyItemPanel, Fairy_PickCopyItem,      Fairy_CloseCopyItemPanel,
                                            Fairy_ConfirmCopyItem, Fairy_StartCopyJob,      Fairy_AskChooseOtherItem};
 static u8 s_gap_801D1774[4]             = {0x00, 0x00, 0x00, 0x00};

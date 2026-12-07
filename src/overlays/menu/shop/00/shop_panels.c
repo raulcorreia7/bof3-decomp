@@ -11,11 +11,13 @@ static s32  Shop_IsTypeEnabled(s32 item_class);
 static bool Party_HasSkill(s32 item_id);
 static void Shop_DrawPortraitSprite(s32 sprite_x, s32 sprite_y, u8 atlas_index, s32 shade_mode);
 
+/* func_801E2800 */
 MATCH void Menu_IdleStep(void) {
 }
 
 /* File-local declarations: the shared fill-style byte, the panel state handler table and the icon draw helpers owned by this target or the executable. */
 
+/* func_801E2808 */
 MATCH void Menu_MessagePanel(void) {
     g_ShopMessageStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
@@ -80,6 +82,7 @@ MATCH void Shop_ZennyPanelAdvanceY(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 38);
 }
 
+/* func_801E2B94 */
 MATCH void UI_CursorDrawPanel(void) {
     UI_CursorDraw(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, 0);
 }
@@ -182,6 +185,7 @@ MATCH void Menu_ItemsPanel(void) {
 #define SHOP_ITEM_ICON_ENABLED       0
 #define SHOP_ITEM_ICON_DIMMED        1
 
+/* func_801E2F04 */
 MATCH static void Shop_DrawItems(MenuListPanel* panel) {
     u8* names;
     u8* entry;
@@ -726,6 +730,7 @@ MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
     UI_ListDrawScrollbar(entries, task->v.rows.first, ((u16)task->pos.vx + 0x68), ((u16)task->pos.vy + 0x18), 9, 0x11, 0x74);
 }
 
+/* func_801E4C2C */
 MATCH static s32 Shop_IsTypeEnabled(s32 item_class) {
     u8* entry;
     u8  value;
@@ -773,6 +778,7 @@ fail:
 
 /* File-local declarations. */
 
+/* func_801E4D4C */
 MATCH static bool Party_HasSkill(s32 item_id) {
     u8* abilities;
     u8  i;
@@ -807,6 +813,7 @@ MATCH static void Menu_DrawCuePanel(MenuPanelTask* panel_task) {
     WinDrawCueText((panel_task->pos.vx + 14), (panel_task->pos.vy + 4), bytes[0xA] | 0x100);
 }
 
+/* func_801E4E9C */
 MATCH static void Shop_DrawPortraitPanel(MenuPanelTask* panel_task) {
     s16          col;
     s32          row;
@@ -840,6 +847,7 @@ MATCH static void Shop_DrawPortraitPanel(MenuPanelTask* panel_task) {
 
 /* Shop sprite atlas records: u, v, clut x, clut y (4-byte stride). */
 
+/* func_801E4FC8 */
 MATCH static void Shop_DrawPortraitSprite(s32 sprite_x, s32 sprite_y, u8 atlas_index, s32 shade_mode) {
     SPRT*               sprt;
     MenuPortraitSprite* entry;

@@ -3,6 +3,7 @@
 
 /* func_801C1254 */
 /* Loads the party member's field sprite into the work record. */
+/* func_801C1254 */
 MATCH void Party_MemberLoadSprite(s32 character_id, s32 party_slot) {
     Actor*    work;
     const u8* base;
@@ -59,6 +60,7 @@ found:
     GFX_PaletteLoad((slot * 0x40) + GAME_PALETTE_STAGE, 0);
 }
 
+/* func_801C1400 */
 MATCH void Party_BattlersBuild(u32 order) {
     s32          i;
     u8           type;

@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Publishes each of the four field work records as the scratchpad work pointer and steps the ones that are active and not yet flagged 0x40. */
+/* func_8015A758 */
 MATCH void Area_UpdateParty(void) {
     u8 index;
 

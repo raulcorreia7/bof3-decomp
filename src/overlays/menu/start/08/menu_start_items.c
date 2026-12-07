@@ -20,6 +20,7 @@ static bool Menu_EquipClearSelectedSlot(void);
 /* gcc 2.7.2 needs the declaration form to emit the direct symbol store this function matched with. */
 extern volatile u8 D_80148594; /* local: volatile access; the shared copy is plain */
 
+/* func_801D2D74 */
 MATCH void Menu_StatsClosePanels(void) {
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].active = 0;
     D_80148504.active                                = 0;
@@ -730,6 +731,7 @@ MATCH void Menu_ItemsWaitUse(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
 }
 
+/* func_801D4884 */
 MATCH static void Menu_ItemsOpenPanels(void) {
     MenuPanelTask* ptr = g_StartPanels;
     u8             value;
@@ -1021,6 +1023,7 @@ MATCH void Menu_ItemSortEquippableFirst(void) {
     }
 }
 
+/* func_801D528C */
 MATCH static void Menu_ItemsClosePanels(void) {
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].active = 0;
     D_80148504.active                                = 0;
@@ -1032,6 +1035,7 @@ MATCH void Menu_UpdateEquip(void) {
     SYS_DISPATCH_BYTE(g_MenuEquipSubStepHandlers, g_MenuStep.sub_step);
 }
 
+/* func_801D52E8 */
 MATCH void Menu_EquipOpen(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     Menu_EquipOpenPanels();
@@ -1041,6 +1045,7 @@ MATCH void Menu_EquipOpen(void) {
     D_80148651 += 1;
 }
 
+/* func_801D5348 */
 MATCH void Menu_EquipOpenWait(void) {
     u8* timer;
     u8  count;
@@ -1048,6 +1053,7 @@ MATCH void Menu_EquipOpenWait(void) {
     ETC_TICK_SCENE_TIMER();
 }
 
+/* func_801D53AC */
 MATCH void Menu_EquipChooseCommand(void) {
     s32 pressed;
     u8  old;
@@ -1524,10 +1530,12 @@ MATCH void func_801D639C(void) {
     }
 }
 
+/* func_801D6668 */
 MATCH static void Menu_SwapBytes_801D6668(u8* first, u8* second) {
     Menu_SwapEntries(first, second);
 }
 
+/* func_801D667C */
 MATCH static void Menu_EquipOpenPanels(void) {
     MenuPanelTask* panel;
 
@@ -1756,6 +1764,7 @@ MATCH static bool Menu_EquipClearSelectedSlot(void) {
     return 0;
 }
 
+/* func_801D71EC */
 MATCH static void Menu_EquipClosePanels(void) {
     D_80148504.active         = 0;
     g_UIPanelTasks[14].active = 0;

@@ -272,6 +272,7 @@ MATCH static void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u
 
 /* Target-local declarations; the module header is owned elsewhere. */
 
+/* func_801D8050 */
 MATCH static void Menu_InoculationDrawPanel(s32 panel_x) {
     s32 s2;
     s16 s0;
@@ -306,6 +307,7 @@ loop:
     Menu_DrawZennyWindow((s2 << 5) + 0xB4, 0x26, 0, g_SaveData.zenny);
 }
 
+/* func_801D81B4 */
 MATCH static u8 Menu_InoculationDrawCursor(u8* cursor_byte, s32 palette_index) {
     u8* counter;
     u8  count;

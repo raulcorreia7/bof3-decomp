@@ -144,11 +144,13 @@ MATCH static void Area_AnswerFollowMe(void) {
 }
 
 /* Area_RingSlotsStart */
+/* func_801F34A8 */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* Area_StepSceneModes */
+/* func_801F34D8 */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
@@ -218,8 +220,8 @@ MATCH static void Area_AnswerGameInvitation(void) {
         g_ScriptVars[3] = 0x64;
         Scene_SetupParty(3);
     } else {
-        g_UIMessageRequest = MSG_AREA037_GAME_DECLINED_COME_BACK;
-        g_ScriptVars[3]    = 0;
+        g_UIMessageState.request = MSG_AREA037_GAME_DECLINED_COME_BACK;
+        g_ScriptVars[3]          = 0;
     }
 }
 

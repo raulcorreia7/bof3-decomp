@@ -56,17 +56,17 @@ extern u8 D_801F4B30[];
 
 /* Request the card-key door's message for the current menu choice: passed opens the door, failed or
  * none is the message request. A statement macro: the member declares u16 message. */
-#define AREA168_TEST_KEY_CARD()                                   \
-    if (g_UIMessageChoice == 0) {                                 \
-        if (Item_VitalHas(VITAL_ITEM_CARD_KEY_A) != 0) {          \
-            g_UIMessageRequest = AREA168_MESSAGE_ID_CHECK_PASSED; \
-            g_AreaSceneMode |= 1;                                 \
-            return;                                               \
-        }                                                         \
-        message = AREA168_MESSAGE_ID_CHECK_FAILED;                \
-    } else {                                                      \
-        message = MESSAGE_NONE;                                   \
-    }                                                             \
-    g_UIMessageRequest = message
+#define AREA168_TEST_KEY_CARD()                                         \
+    if (g_UIMessageChoice == 0) {                                       \
+        if (Item_VitalHas(VITAL_ITEM_CARD_KEY_A) != 0) {                \
+            g_UIMessageState.request = AREA168_MESSAGE_ID_CHECK_PASSED; \
+            g_AreaSceneMode |= 1;                                       \
+            return;                                                     \
+        }                                                               \
+        message = AREA168_MESSAGE_ID_CHECK_FAILED;                      \
+    } else {                                                            \
+        message = MESSAGE_NONE;                                         \
+    }                                                                   \
+    g_UIMessageState.request = message
 
 #endif

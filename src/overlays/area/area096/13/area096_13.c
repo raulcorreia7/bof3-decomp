@@ -100,4 +100,5 @@ MATCH static void func_801F32FC(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_CellScripts.inc.c"
 
+/* D_801F3614 */
 Callback g_AreaStepHandlers[4] = {Area_FloorTilesStart, Area_FloorTilesWait, Area_FloorTilesCountdown, Area_SweepDepthStep};

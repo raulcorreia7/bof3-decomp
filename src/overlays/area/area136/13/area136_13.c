@@ -22,7 +22,7 @@ MATCH void Area_AnswerStartEvent(void) {
 
 /* func_801F2CF0 */
 MATCH void Area_AnswerPickMessageScript(void) {
-    g_UIMessageRequest = g_AreaAnswerScriptMessages[g_UIMessageChoice];
+    g_UIMessageState.request = g_AreaAnswerScriptMessages[g_UIMessageChoice];
     if (MENU_SELECTION_IDLE()) {
         g_ScriptVars[0] = 6;
     }
@@ -30,7 +30,7 @@ MATCH void Area_AnswerPickMessageScript(void) {
 
 /* func_801F2D2C */
 MATCH void Area_AnswerPickMessageScript_801F2D2C(void) {
-    g_UIMessageRequest = D_801F43FC[g_UIMessageChoice];
+    g_UIMessageState.request = D_801F43FC[g_UIMessageChoice];
     if (MENU_SELECTION_IDLE()) {
         g_ScriptVars[0] = 6;
     }

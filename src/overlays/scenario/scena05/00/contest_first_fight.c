@@ -10,7 +10,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if ((g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) == 0) {
+            if ((g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM) == 0) {
                 break;
             }
             if (g_ScriptVars[0] == 0x14) {

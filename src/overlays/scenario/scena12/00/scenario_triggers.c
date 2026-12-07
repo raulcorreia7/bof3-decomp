@@ -987,6 +987,7 @@ MATCH static s32 func_801FCD58(void) {
 
 #include "overlays/scenario/shared/Scene_JoinMomo.inc.c"
 
+/* func_801FCEB4 */
 MATCH static void Scene_JoinAdultNinaMomo_801FCEB4(void) {
     SCENE_JOIN_ADULT_NINA_AND_MOMO();
 }
@@ -995,6 +996,7 @@ MATCH static void Scene_JoinAdultNinaMomo_801FCEB4(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_JoinMomoWithGarr.inc.c"
 
+/* func_801FCF44 */
 MATCH static void Scene_JoinMomo_801FCF44(void) {
     SCENE_JOIN_MOMO();
 }

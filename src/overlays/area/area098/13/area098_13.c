@@ -212,7 +212,7 @@ MATCH static void func_801F35B0(void) {
         SELF(Actor)->counter = count + 1;
     }
     Area_DeisDrawRays();
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_UIMessageRequest == 0x12 && g_ScenarioState.sub_step == 0xC) {
+    if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_UIMessageState.request == 0x12 && g_ScenarioState.sub_step == 0xC) {
         task          = SELF(Actor);
         task->timer   = 0;
         task->vel.x   = 40960;
@@ -640,8 +640,12 @@ MATCH static void Area_DeisDrawRing(WorldPos* pos, s32 orange_radius, s32 black_
     } while (i < 32);
 }
 
+/* D_801F5F68 */
 Callback g_AreaDeisDissolveModeHandlers[5] = {func_801F2C48, Area_DeisDissolveCopyImage, Area_DeisDissolveScatter, Area_DeisDissolveShuffle, Area_DeisDissolveTwinkle};
+/* D_801F5F7C */
 Callback g_AreaDeisRayModeHandlers[3]      = {Area_DeisRayStart, func_801F35B0, Area_DeisRayBlast};
+/* D_801F5F88 */
 Callback g_AreaDeisBurstModeHandlers[9]    = {Area_DeisBurstStart,  Area_DeisBurstGrow, Area_DeisGlowHold,     Area_DeisBurstRise, Area_UpdateSpawn,
                                               Area_DeisBurstLaunch, Area_DeisBurstFly,  Area_DeisBurstFlyWait, Area_DeisBurstFade};
+/* D_801F5FAC */
 Callback g_AreaDeisMoteModeHandlers[4]     = {Area_DeisMoteStart, Area_DeisMoteRise, Area_DeisMoteWall, Area_DeisMoteWallFade};

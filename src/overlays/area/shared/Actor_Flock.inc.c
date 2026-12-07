@@ -49,6 +49,7 @@ MATCH void Area_ActorSpawnFlock(void) {
 }
 
 /* Gives each flock member a velocity from its facing, backs it off along it so the flock enters from out of view (members 1 and 2 two cells to either side) and selects the script for that facing; Area_ActorFly follows. */
+/* func_801F41B8 (area152), func_801F422C (area033), func_801F4264 (area151), func_801F42F8 (area016, area045, area115), func_801F430C (area121), func_801F4328 (area087), func_801F4330 (area065), func_801F4E58 (area088) */
 MATCH void Area_ActorStartFlying(void) {
     Actor* actor;
     u16    value;

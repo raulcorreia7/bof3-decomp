@@ -457,6 +457,8 @@ Callback D_8011818C[2] = {Area_SparkStart, Area_SparkRun};
 Callback D_80118194[2] = {Area_SparkFly, Area_SparkDrift};
 Callback D_8011819C[4] = {Area_ShardsStart, Area_ShardsEmit, Area_ShardsEmitSlower, Area_ShardsFade};
 
+/* D_801181AC */
 Callback g_AreaStepHandlers[2] = {Area_DimPaletteStart, Area_DimPaletteFade};
 
+/* D_801181B4 */
 Callback g_AreaStep2StepHandlers[3] = {Area_AdvanceActorStepOp, Area_SpawnShardsOnFlag, Area_GlowFadeOut};

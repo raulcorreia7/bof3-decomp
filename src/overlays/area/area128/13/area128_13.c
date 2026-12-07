@@ -54,7 +54,7 @@ MATCH static void func_801F2F84(void) {
 MATCH static void Area_AnswerStartNow(void) {
     if (g_UIMessageChoice == 0) {
         Scene_StartEvent(0x38, 0xA);
-        g_UIMessageRequest = MSG_AREA128_START_NOW;
+        g_UIMessageState.request = MSG_AREA128_START_NOW;
     } else {
         MESSAGE_REQUEST_CLEAR();
     }

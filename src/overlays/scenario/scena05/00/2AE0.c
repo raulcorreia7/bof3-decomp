@@ -5,7 +5,7 @@
 MATCH void func_801F96E0(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (!(g_UIWindowChannel & FRONTEND_FLAG_CONFIRM)) {
+            if (!(g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM)) {
                 break;
             }
             switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {

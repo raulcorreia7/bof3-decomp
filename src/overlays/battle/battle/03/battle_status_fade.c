@@ -8,6 +8,7 @@ MATCH void Battle_StartStatusFade(u32 status) {
     }
 }
 
+/* func_801DDAF0 */
 MATCH static void Battle_SpawnPartyEffect(void) {
     PartyMember*          work_a;
     volatile PartyMember* work_b;
@@ -26,6 +27,7 @@ MATCH static void Battle_SpawnPartyEffect(void) {
 /* Active-enemy flag bytes: element 0 of this stride-0x118 table corresponds to
  * master record slot 3 (the three preceding slots are the party members). */
 
+/* func_801DDB7C */
 MATCH void Battle_SpawnActorEffects(void) {
     PartyMember*  work;
     EnemyBattler* enemy;

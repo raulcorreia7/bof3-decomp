@@ -5,6 +5,7 @@ static void func_801EEC70(void);
 static void BMagic_StealRoll(void);
 static void BMagic_PilferEndWhenIdle(void);
 
+/* D_801EEC00 */
 MagicModule g_BMagicModule = {0x1B7, {{func_801EEC70, BMagic_StealRoll, BMagic_PilferEndWhenIdle}}};
 
 static void BMagic_SetTextItemName(s32 index, s32 category);

@@ -1,7 +1,9 @@
 #include "game_00.h"
 
+/* D_80195FE0 */
 u8 s_FairyConstructionThresholds[12] = {0x14, 0x14, 0x14, 0x28, 0x14, 0x14, 0x3C, 0x14, 0x14, 0x14, 0x0D, 0x00};
 
+/* D_80195FEC */
 FloorDamageColors g_PartyFloorDamageColors = {{
     PARTY_DAMAGE_COLOR_RED,
     PARTY_DAMAGE_COLOR_RED,
@@ -14,6 +16,7 @@ FloorDamageColors g_PartyFloorDamageColors = {{
     PARTY_DAMAGE_COLOR_BLUE,
 }};
 
+/* D_80195FF8 */
 FloorDamages g_PartyFloorDamages = {
     {
         {4, 0, 0},
@@ -28,4 +31,5 @@ FloorDamages g_PartyFloorDamages = {
     },
 };
 
+/* D_80196014 */
 PaletteColors g_PartyDamageColors = {{0x0010, 0x4010, 0x0210, 0x4000}};

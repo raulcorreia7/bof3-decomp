@@ -198,6 +198,7 @@ extern u8           D_80145E61[];
 extern ShopStock    g_GameShopStock[SHOP_COUNT];
 extern s8           D_801EEC08[];
 extern char         D_801EEC44[];
+/* D_801EEC48 */
 extern u8           g_FairyGifts[];
 extern u8           D_801EEC98[];
 extern u8           D_801F2458[];
@@ -216,6 +217,7 @@ extern Callback     g_FairyCommu01StepHandlers[FAIRY_COMMU01_STEP_COUNT];
 extern Callback     g_FairyGiftStepHandlers[FAIRY_GIFT_STEP_COUNT];
 /* D_801F2610 */
 extern Callback     g_FairyExploreRewardStepHandlers[FAIRY_EXPLORE_REWARD_STEP_COUNT];
+/* D_801F2618 */
 extern u8           g_FairyExploreRewards[];
 extern u8           D_801F2619[];
 /* D_801F2678 */

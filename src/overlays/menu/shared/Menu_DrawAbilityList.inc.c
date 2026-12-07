@@ -26,6 +26,7 @@
 #define MENU_ABILITY_LIST_SPRITE_FLAGS  1
 #define MENU_ABILITY_LIST_ICON_DIMMED   1
 
+/* func_801D73B4 (bate), func_801DCE5C (shop) */
 MATCH static void Menu_DrawAbilityList(MenuListPanel* panel) {
     volatile Ability* ability;
     u8*               list;

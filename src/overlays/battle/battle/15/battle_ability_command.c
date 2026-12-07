@@ -493,6 +493,7 @@ MATCH void Battle_OpenChoicePanel(void) {
     panel->mode   = 0;
 }
 
+/* D_800B43D4 */
 Callback g_BattleAbilityCommandStepHandlers[17] = {
     Battle_UpdateAbilityCommandMode, Battle_ChooseAbility,       Battle_ResetAbilitySelection, Battle_RouteAbilityTarget,   Battle_UpdateAbilityCommandSubstate,
     Battle_UpdateExamineCommandMode, Battle_AddMessageAndStep,   Battle_SetCommandType,        Battle_SetCommandId,         Battle_SelectAbilityEnemyTarget,

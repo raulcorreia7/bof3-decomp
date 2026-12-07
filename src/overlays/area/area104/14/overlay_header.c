@@ -1,6 +1,7 @@
 #include "area104_14.h"
 
 /* Loader-verified payload id: 52 + area. */
+/* D_801F2C00 */
 u32 g_AreaModuleId = 156;
 
 /* The torch gauge arrow cells, one per gauge state. */

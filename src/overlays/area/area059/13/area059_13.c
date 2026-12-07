@@ -8,11 +8,13 @@ MATCH static void UI_MessageAnswerOpen(void) {
 }
 
 /* Area_RingSlotsStart */
+/* func_801F2C48 */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* Area_StepSceneModes */
+/* func_801F2C78 */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }

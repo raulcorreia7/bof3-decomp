@@ -2,6 +2,7 @@
 
 /* func_801C2438 */
 /* Makes the current actor semi-transparent. */
+/* func_801C2438 */
 MATCH void Actor_SetSemiTransparent(void) {
     Actor* actor;
     u16*   entry;

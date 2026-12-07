@@ -150,6 +150,7 @@ MATCH void Game_LeaderSwitchGather(void) {
 
 /* func_801B207C */
 /* Step 1: turns the leader one facing per frame while the timer rises and darkens the mode 3 members; advances when arg.count is 4. */
+/* func_801B207C */
 MATCH void Game_LeaderSwitchSpinDarken(void) {
     Actor* work;
     s32    limit;
@@ -272,6 +273,7 @@ MATCH void Game_LeaderSwitchPlaceMembers(void) {
 
 /* func_801B26E0 */
 /* Step 3: turns the leader one facing per frame while the timer falls and restores the mode 3 members; advances when arg.count is 0. */
+/* func_801B26E0 */
 MATCH void Game_LeaderSwitchSpinRestore(void) {
     u8 i;
     u8 level;

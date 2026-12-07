@@ -1,4 +1,5 @@
 /* Advances the script after staging the palette. Check every including image after changes. */
+/* func_801CE9F4 (plp349), func_801CEA04 (plp678), func_801CEC20 (plp467), func_801CF000 (plp567), func_801CF1FC (plp267), func_801CF71C (plp034), func_801CFB00 (plp016), func_801CFD28 (plp056), func_801CFF24 (plp026) */
 MATCH void PlChar_AdvancePaletteScript(void) {
     u8 done;
     u8 state;
@@ -31,6 +32,7 @@ MATCH void PlChar_AdvancePaletteScript(void) {
 }
 
 /* Starts the character script named by the work record's cue byte once Script_AnimStepOnce reports ready, then advances the work byte at +0x03. */
+/* func_801CEB24 (plp349), func_801CEB34 (plp678), func_801CED50 (plp467), func_801CF130 (plp567), func_801CF32C (plp267), func_801CF84C (plp034), func_801CFC30 (plp016), func_801CFE58 (plp056), func_801D0054 (plp026) */
 MATCH void PlChar_StartFacingScript(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Script_Select(SELF(Actor)->direction);

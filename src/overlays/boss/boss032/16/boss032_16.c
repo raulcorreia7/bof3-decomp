@@ -50,10 +50,12 @@ MATCH static void Boss_DoNothing_800C19C0(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C1A00 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
+/* func_800C1A08 */
 MATCH static void Boss_ChooseBattleEnding(void) {
     u8* result;
 
@@ -71,6 +73,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
     Battle_EndDefeat();
 }
 
+/* func_800C1BEC */
 MATCH static void Boss_EndBattle(void) {
     volatile u8* entry;
 
@@ -81,4 +84,5 @@ MATCH static void Boss_EndBattle(void) {
     Script_Select(0);
 }
 
+/* D_800C1C88 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C19B8, Boss_DoNothing_800C19C0};

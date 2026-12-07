@@ -3,6 +3,7 @@
 
 /* func_801A4518 */
 /* Runs the branch of the first holding test of a 0xF4 chain. */
+/* func_801A4518 */
 MATCH u8* Area_RunSetupIfChain(u8* script) {
     ScriptOpCallback* handler;
     s8                flag;

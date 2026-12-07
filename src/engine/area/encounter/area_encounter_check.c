@@ -9,6 +9,7 @@ static u8  Area_TestCellCodeAheadSingle(u8 wanted_code);
 
 /* func_801B3C3C */
 /* Returns the encounter zone entry of the current area that contains the cell. */
+/* func_801B3C3C */
 MATCH static u8* Area_EncounterFindZone(s32 bounds_x, s32 bounds_y) {
     s32 x;
     s32 y;
@@ -39,6 +40,7 @@ block_5:
     goto loop_1;
 }
 
+/* func_801B3CCC */
 MATCH void Area_EncounterRollThreshold(u32 keep_armed) {
     u8* entry;
     u32 total;
@@ -111,6 +113,7 @@ store:
     D_80145FB8 = total & BYTE_MASK;
 }
 
+/* func_801B3EB0 */
 MATCH s32 Area_EncounterCanStart(void) {
     Actor* rec;
     Actor* work;

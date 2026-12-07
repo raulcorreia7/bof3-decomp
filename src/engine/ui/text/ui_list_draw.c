@@ -3,6 +3,7 @@
 
 /* func_801AF800 */
 /* Draws an item row: icon, name and a count of two or more. */
+/* func_801AF800 */
 MATCH void UI_ListDrawItemRow(s16 record_x, s32 record_y, u8 text_shade, u8 category, s32 item_id, s32 quantity, s32 sprite_flag) {
     s16   x;
     s32   row;
@@ -55,6 +56,7 @@ MATCH void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u
 
 /* func_801AFA1C */
 /* Draws a list scrollbar with its row marks and thumb. */
+/* func_801AFA1C */
 MATCH void UI_ListDrawScrollbar(u8* marks, u8 thumb_top, s16 x, s16 y, u8 thumb_size, u8 total, u8 track_size) {
     s32       i;
     TILE*     tile;

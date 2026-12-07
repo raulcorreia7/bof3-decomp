@@ -242,7 +242,7 @@ MATCH void func_801F4B58(void) {
                 g_SpawnedActors[slot].screen_y     = 100;
                 /* FAKE: barrier keeps the message byte load after the slot stores. */
                 FAKE_ORDER_FENCE();
-                g_SpawnedActors[slot].unk_06 = LOBU(g_UIMessageRequest) - 0xB;
+                g_SpawnedActors[slot].unk_06 = LOBU(g_UIMessageState.request) - 0xB;
             }
             g_SaveData.scene_event_timer = 0;
             g_SaveData.scene_event.step  = 0x29;

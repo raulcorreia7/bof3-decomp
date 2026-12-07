@@ -30,7 +30,9 @@ extern u8* g_MenuInventoryTitles[5];
 extern u8* g_MenuEquipTitles[5];
 
 /* The equip choices each item offers: the ids and how many follow. */
+/* D_800B6F70 (battle/15), D_801D8F48 (bate), D_801D9F28 (shisu), D_801E6144 (shop), D_801ED6D8 (start/08) */
 extern u8 g_MenuEquipChoiceIds[];
+/* D_800B6FF0 (battle/15), D_801D8FC8 (bate), D_801D9FA8 (shisu), D_801E61C4 (shop), D_801ED758 (start/08) */
 extern u8 g_MenuEquipChoiceCounts[];
 
 /* The inventory and equip panels' sprite and label tables. */

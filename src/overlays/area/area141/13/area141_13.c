@@ -247,9 +247,9 @@ MATCH void func_801F3A38(void) {
         Area_CellSetRun(D_801F4DBC, 0);
         g_SaveData.scene_event.mode = 0x34;
         g_SaveData.scene_event.step = 0x32;
-        g_UIMessageRequest          = MSG_AREA141_005;
+        g_UIMessageState.request    = MSG_AREA141_005;
     } else {
-        g_UIMessageRequest = MSG_AREA141_006;
+        g_UIMessageState.request = MSG_AREA141_006;
     }
 }
 

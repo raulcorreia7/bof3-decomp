@@ -2,6 +2,7 @@
 
 /* func_801AB458 */
 /* Runs one scene stage opcode. */
+/* func_801AB458 */
 MATCH u8 Script_OpsRunStage(ScriptState* state, ScriptStream table, u8 value) {
     u8        byte;
     u8        flag;

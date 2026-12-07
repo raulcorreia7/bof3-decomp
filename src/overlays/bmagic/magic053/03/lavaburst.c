@@ -233,4 +233,5 @@ MATCH void BMagic_LavaburstChildEnd(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SetActiveActorMatrix.inc.c"
 
+/* D_801EEC04 */
 static const StepHandlers3 s_BMagicLavaburstStepHandlers = {{BMagic_LavaburstStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};

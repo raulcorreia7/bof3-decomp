@@ -3,6 +3,7 @@
 
 /* func_801A271C */
 /* Mode 5: counts down the wait the route script set, then returns to the saved mode. */
+/* func_801A271C */
 MATCH void Actor_RunRouteWait(void* record) {
     u8 timer;
 
@@ -17,6 +18,7 @@ MATCH void Actor_RunRouteWait(void* record) {
 
 /* func_801A275C */
 /* Saves the current mode in unk_03 and switches the actor to the route wait mode. */
+/* func_801A275C */
 MATCH void Actor_StartRouteWait(void* unused) {
     SELF(Actor)->vars[0]     = SELF(Actor)->header.mode;
     SELF(Actor)->header.mode = ACTOR_MODE_ROUTE_WAIT;
@@ -24,6 +26,7 @@ MATCH void Actor_StartRouteWait(void* unused) {
 
 /* func_801A2788 */
 /* Runs the handler of the given mode once on the current actor. */
+/* func_801A2788 */
 MATCH void Actor_RunMode(s32 mode_index) {
     ActorModeCallback* slot;
 
@@ -74,6 +77,7 @@ MATCH void func_801A27C4(Actor* entity) {
 
 /* func_801A2A04 */
 /* Turns by two facings up to four times to the first one with a free cell ahead; returns it or 0xFF. */
+/* func_801A2A04 */
 MATCH u8 Actor_FindFreeFacing(Actor* entity) {
     u8 saved;
     u8 i;

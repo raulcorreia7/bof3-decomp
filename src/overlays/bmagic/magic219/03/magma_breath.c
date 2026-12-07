@@ -253,10 +253,13 @@ MATCH static void BMagic_MagmaBreathRecordDrawGlow(void) {
 /* func_801EF998 */
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
+/* D_801EEC04 */
 static const StepHandlers4 s_BMagicMagmaBreathStepHandlers = {{func_801EED28, BMagic_MagmaBreathSpawn, func_801EEF54, Effect_MarkDamagedOnZeroTick}};
 
 static u8 D_801EF9E8[24] = {0x00, 0x08, 0x04, 0x00, 0x08, 0x04, 0x08, 0x04, 0x10, 0x0C, 0x10, 0x10, 0x0C, 0x0C, 0x10, 0x0C, 0x14, 0x18, 0x14, 0x18, 0x14, 0x18, 0x14, 0x18};
 
+/* D_801EFA00 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_MagmaBreathRecordRun};
 
+/* D_801EFA04 */
 static Callback s_BMagicMagmaBreathRecordStepHandlers[4] = {BMagic_MagmaBreathRecordLaunch, BMagic_MagmaBreathRecordFly, BMagic_MagmaBreathRecordLand, func_801EF5DC};

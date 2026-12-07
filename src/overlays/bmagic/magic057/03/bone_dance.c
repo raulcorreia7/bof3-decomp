@@ -367,8 +367,13 @@ MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
+/* D_801EEC10 */
 static const StepHandlers4 s_BMagicBoneDanceTaskStepHandlers   = {{BMagic_BoneDanceStart, BMagic_BoneDanceWaitShake, BMagic_BoneDanceSpawnBones, BMagic_BoneDanceWaitBones}};
+/* D_801EEC20 */
 static const StepHandlers3 s_BMagicBoneDanceEffectModeHandlers = {{BMagic_BoneDanceBoneUpdate, BMagic_BoneDanceShakeUpdate, BMagic_BoneDanceGroundUpdate}};
+/* D_801EEC2C */
 static const StepHandlers3 s_BMagicBoneDanceBoneStepHandlers   = {{BMagic_BoneDanceBoneStart, BMagic_BoneDanceBoneBounce, BMagic_BoneDanceBoneEnd}};
+/* D_801EEC38 */
 static const StepHandlers3 s_BMagicBoneDanceShakeStepHandlers  = {{BMagic_BoneDanceShakeStart, BMagic_BoneDanceShakeRun, Effect_End_801EF81C}};
+/* D_801EEC44 */
 static const StepHandlers3 s_BMagicBoneDanceGroundStepHandlers = {{BMagic_BoneDanceGroundStart, BMagic_BoneDanceGroundFollow, Effect_End}};

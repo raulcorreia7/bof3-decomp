@@ -5,6 +5,7 @@
 /* Reports bit 0 of the +0x6F flag of the 0xA4-stride record selected by the byte at *cursor. */
 /* func_8015B7F0 */
 /* Script condition: the named character has the party flag set. */
+/* func_8015B7F0 */
 MATCH u8 Game_HasPartyFlag(u8** cursor) {
     s16 flags;
 

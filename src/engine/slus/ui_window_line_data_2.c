@@ -81,11 +81,13 @@ const MenuPanelFuncs g_UIPanels = {{
 
 #include "slus.h"
 
+/* D_80149B30 */
 const struct ModeHandlers3 g_UIMessagePanelModeHandlers  = {{
     UI_MessageUpdateWindow,
     UI_MessageUpdateChoicePanel,
     UI_MessageUpdatePresetPanel,
 }};
+/* D_80149B3C */
 const struct StepHandlers5 g_UIMessageWindowStepHandlers = {{
     UI_MessageOpenPanel,
     UI_MessageGrowPanel,
@@ -93,6 +95,7 @@ const struct StepHandlers5 g_UIMessageWindowStepHandlers = {{
     UI_MessageShrinkPanel,
     UI_PanelClose,
 }};
+/* D_80149B50 */
 const struct StepHandlers5 g_UIMessageChoiceStepHandlers = {{
     UI_MessageOpenChoicePanel,
     UI_MessageGrowPanel,
@@ -100,6 +103,7 @@ const struct StepHandlers5 g_UIMessageChoiceStepHandlers = {{
     UI_MessageShrinkPanel,
     UI_MessageReleasePanel,
 }};
+/* D_80149B64 */
 const struct StepHandlers5 g_UIMessagePresetStepHandlers = {{
     UI_MessageOpenPresetPanel,
     UI_MessageGrowPanel,

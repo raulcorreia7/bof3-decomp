@@ -182,7 +182,7 @@ MATCH static void Area_RelayChangeArea(void) {
 
 /* func_801F3730 */
 MATCH static void Area_RelayChoiceDestination(void) {
-    g_UIMessageRequest = g_UIMessageChoice + 3;
+    g_UIMessageState.request = g_UIMessageChoice + 3;
     SYS_SetFlag(g_SaveData.scene_event_flags, 0x33);
     switch (g_UIMessageChoice) {
         case 0:
@@ -203,11 +203,11 @@ MATCH static void Area_RelayChoiceDestination(void) {
             SYS_SetFlag(g_SaveData.scene_event_flags, 0x35);
             break;
         case 4:
-            g_UIMessageRequest = MESSAGE_NONE;
+            g_UIMessageState.request = MESSAGE_NONE;
             break;
     }
     if (SYS_TestFlag(D_80144EF0, 0x10) == 0) {
-        g_UIMessageRequest = MSG_AREA112_WARP_LOCK_FAILED;
+        g_UIMessageState.request = MSG_AREA112_WARP_LOCK_FAILED;
         /* FAKE: retail reaches g_SceneEventFlags as D_80144EF0 + 0x38, so the offset stays. */
         SYS_ClearFlag(D_80144EF0 + 0x38, 0x33);
     }
@@ -325,6 +325,7 @@ MATCH static bool Area_IsMemberNearBoxes(void) {
 
 #include "overlays/area/shared/Area_DrawLightPillar.inc.c"
 
+/* D_801F41F8 */
 Callback g_AreaStepHandlers[5] = {func_801F2C5C, func_801F2DA0, func_801F2E14, func_801F2DA0, func_801F2D18};
 
 u8 D_801F420C[1616] = {
@@ -398,4 +399,5 @@ u8 D_801F48D4[104] = {0x00, 0x00, 0x00, 0x00, 0x5C, 0x45, 0x1F, 0x80, 0x00, 0x00
                       0x15, 0x15, 0x10, 0x38, 0x18, 0x18, 0x25, 0x39, 0x18, 0x12, 0x52, 0x3A, 0x1B, 0x15, 0xA1, 0x3B, 0x0C, 0x12, 0x0D, 0x19, 0x15, 0x1F, 0x20, 0x20, 0x13, 0x0B,
                       0x1E, 0x0C, 0x21, 0x11, 0x22, 0x1C, 0x3C, 0x3D, 0x3E, 0x3F, 0x13, 0x0B, 0x0A, 0x01, 0x15, 0x1F, 0x0A, 0x01, 0x21, 0x11, 0x01, 0x0A, 0x0C, 0x12, 0x01, 0x06};
 
+/* D_801F493C */
 Callback g_AreaModeHandlers[2] = {Area_ActorSnapToGround, Area_DrawActorLightPillar};

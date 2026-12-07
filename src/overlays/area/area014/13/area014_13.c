@@ -2,6 +2,7 @@
 #include "area014_13.h"
 
 /* Area_SelectionFromMessageChoice */
+/* func_801F2C04 */
 MATCH static void Area_StartScrollRoute0(void) {
     Area_ScrollStartRoute(0);
 }

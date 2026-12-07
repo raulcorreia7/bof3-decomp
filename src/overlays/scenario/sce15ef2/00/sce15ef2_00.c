@@ -1,6 +1,7 @@
 /* sce15ef2: one source file; the bytes show no boundary inside this image. */
 #include "sce15ef2_00.h"
 
+/* D_801D0C00 */
 const u32 g_SceneOverlayHeader = 0X011C;
 
 static void Scene_Scenario15GlowDraw(WorldPos* pos, s16 y, s32 mode);
@@ -266,7 +267,11 @@ MATCH static void Scene_Scenario15EllipseDraw(s16 half_width, s16 half_height, u
 
 #include "overlays/scenario/shared/Scene_DrawRedGradient.inc.c"
 
+/* D_801D1B1C */
 Callback g_SceneEntityDispatch[4]                    = {Scene_Scenario15GlowStart, Scene_Scenario15GlowGrow, Scene_Scenario15GlowHold, Scene_Scenario15GlowShrink};
+/* D_801D1B2C */
 Callback g_SceneScenario15ScanModeHandlers[3]        = {Scene_EndScan, Scene_Scenario15ScanSpawn, Scene_Scenario15ScanDrain};
+/* D_801D1B38 */
 Callback g_SceneScenario15EllipseModeHandlers[4]     = {Scene_Scenario15EllipseStart, Scene_Scenario15EllipseGrow, Scene_Scenario15EllipseHold, Scene_Scenario15EllipseShrink};
+/* D_801D1B48 */
 Callback g_SceneScenario15RedGradientModeHandlers[3] = {Scene_Scenario15RedGradientStart, Scene_Scenario15RedGradientFadeIn, Scene_Scenario15RedGradientFadeOut};

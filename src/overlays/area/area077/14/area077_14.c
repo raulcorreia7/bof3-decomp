@@ -654,6 +654,7 @@ MATCH static void Area_LighthouseDrawFan(s32* pos, s16 radius, u8 center_shade, 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_DrawSpinTriangle.inc.c"
 
+/* func_801F47C8 */
 MATCH static void Area_DrawSpinTriangle(const SpinEffect* spin) {
     Area_DrawSpinTriangleOn(spin, 1);
 }

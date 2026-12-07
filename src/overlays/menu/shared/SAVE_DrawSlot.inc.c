@@ -1,4 +1,5 @@
 /* Draws one save slot: the window, the slot icon and up to three party icons, the name, the level, the play time and the experience line; a NULL slot draws only the window. */
+/* func_801DDCB0 (shop), func_801E11A8 (start/08) */
 MATCH void SAVE_DrawSlot(u8 index, s32 left, s32 top, SaveSlotRow* slot) {
     s16 x;
     s16 y;

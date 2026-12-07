@@ -1,4 +1,5 @@
 /* Fades the palette of the poisoned battler and advances the step when the counter ends; verify every image after a change. */
+/* func_801EF518 (magic074), func_801EF52C (magic073) */
 MATCH void Effect_FadePoisonedBattlerPalette(void) {
     u8           unk04;
     PartyMember* battler;
@@ -20,6 +21,7 @@ MATCH void Effect_FadePoisonedBattlerPalette(void) {
 }
 
 /* Finishes the effect on its targets. */
+/* func_801EF6A4 (magic074), func_801EF6B8 (magic073) */
 MATCH void Effect_EndRecovery(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         g_BattleEffectBattler->param.timer -= 1;

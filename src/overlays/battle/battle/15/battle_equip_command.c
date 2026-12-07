@@ -137,6 +137,7 @@ MATCH void Battle_SelectEquipSlot(void) {
 }
 
 /* Runs the equipment choice list: moves the cursor by row or page, shows the item description and applies or cancels the choice. */
+/* func_80099830 */
 MATCH void Battle_SelectEquipChoice(void) {
     u16*           pad_state;
     MenuPanelTask* panel;
@@ -227,6 +228,7 @@ MATCH void Battle_SelectEquipChoice(void) {
 #define BATTLE_RING_SLOT_MASK 0xF
 
 /* Runs the equipment slot list: steps the slot cursor with wrap, queues the chosen item for the active member or backs out to the command ring. */
+/* func_80099B74 */
 MATCH void Battle_SelectEquipItem(void) {
     s32  repeated;
     u16* pad_state;
@@ -468,10 +470,12 @@ MATCH static void Battle_CancelEquipItem(void) {
     g_Battle.ui_mode          = 0;
 }
 
+/* func_8009A590 */
 MATCH void Battle_UpdateEquipCommandMode(void) {
     g_BattleEquipCommandModeHandlers[g_Battle.ui_mode]();
 }
 
+/* func_8009A5CC */
 MATCH static void Battle_SetItemCommandTarget(void) {
     u16 packed;
     u32 flags;
@@ -805,7 +809,9 @@ MATCH void Battle_ClearMenuPanels(void) {
     } while (i < 20);
 }
 
+/* D_800B448C */
 Callback  g_BattleEquipItemModeHandlers[5]    = {Battle_SetEquipTarget, func_8009A0A4, func_8009A254, Battle_ConfirmEquipItem, Battle_CancelEquipItem};
+/* D_800B44A0 */
 Callback  g_BattleEquipCommandModeHandlers[4] = {Battle_SetItemCommandTarget, func_8009A664, Battle_ConfirmEquipItem, Battle_CancelEquipItem};
 static u8 s_gap_800B44B0[16]                  = {
     0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00, 0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00,

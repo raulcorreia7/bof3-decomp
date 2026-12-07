@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Draws the missing-file notice and the three scratchpad ID bytes, yields one scheduler tick, and repeats forever. */
+/* func_80166DF4 */
 MATCH void SYS_ShowFileNotFound(void) {
     while (1) {
         UI_TextDrawGlyphString(SCREEN_HALF_WIDTH, 100, UI_TEXT_NORMAL, (const u8*)D_80149F9C);

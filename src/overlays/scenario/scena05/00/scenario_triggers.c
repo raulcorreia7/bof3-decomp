@@ -95,7 +95,7 @@ MATCH void func_801FC6A8(void) {
     state = &g_ScenarioState.sub_step;
     switch (*state) {
         case 0:
-            if (!(g_UIWindowChannel & FRONTEND_FLAG_CONFIRM)) {
+            if (!(g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM)) {
                 break;
             }
             next            = 1;
@@ -365,6 +365,7 @@ MATCH static void Party_JoinGarr(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_JoinNina.inc.c"
 
+/* func_801FD49C */
 MATCH static void Scene_JoinNina_801FD49C(void) {
     SCENE_JOIN_NINA();
 }

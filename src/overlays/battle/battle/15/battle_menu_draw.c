@@ -529,6 +529,7 @@ MATCH static void Battle_DrawCommandList(void) {
 /* Draws the battle list box: the frame, the DATA/BEST title over the header, the
  * row and column guide lines and the corner posts that close them. The third and
  * fourth arguments are the panel task's bytes 8 and 9 the callers pass through. */
+/* func_800B1A74 */
 MATCH static void Battle_DrawTitledFrame(s16 x, s16 y, s32 unused_a, s32 unused_b, u8 title_index) {
     u8* title;
     u8  i;
@@ -782,6 +783,7 @@ MATCH static void Battle_PanelSlideOutOption_800B250C(void) {
 /* Shared code, placed here for link order. */
 #include "shared/UI_PanelSlideLeft.inc.c"
 
+/* func_800B254C */
 MATCH void UI_PanelSlideLeft(void) {
     MENU_SLIDE_PANEL_LEFT();
 }
@@ -1256,11 +1258,17 @@ BattleLocalOffsets D_800B6C90[7] = {{0x0018, 0xFFFF, 0xFFE8, 0xFFFF, 0xFFEF, 0xF
                                     {0x000A, 0x0000, 0xFFF6, 0x0000, 0xFFEE, 0xFFF6, 0x0012, 0xFFF6}};
 u8            D_800B6D00[28] = {0x00, 0x01, 0x02, 0x03, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x03, 0x04, 0x00, 0x00, 0x06, 0x06, 0x00, 0x00, 0x05, 0x05, 0x00, 0x00, 0x38, 0x34, 0x66};
 volatile u32  D_800B6D1C[1]  = {0x5041};
+/* D_800B6D20 */
 volatile u16  g_BattleChoiceBoxMarker[4]   = {0x0000, 0x0031, 0xFF00, 0x0000};
+/* D_800B6D28 */
 volatile u16  g_BattleChoiceFixedMarker[4] = {0x0000, 0x0030, 0xFF00, 0x0000};
+/* D_800B6D30 */
 u8            g_BattleChoiceLabels[3][6]   = {"Data", "Pick", "Best"};
+/* D_800B6D44 */
 SpriteRunPart s_BattleFrameLeftRun[4]      = {{0, 0, 11}, {1, 0, 20}, {2, 0, 12}, {0, 0, SPRITE_RUN_END}};
+/* D_800B6D50 */
 SpriteRunPart s_BattleFrameRightRun[4]     = {{13, 0, 9}, {15, 0, 10}, {16, 0, 21}, {0, 0, SPRITE_RUN_END}};
+/* D_800B6D5C */
 u8            s_BattleFrameTitles[2][5]    = {"DATA", "BEST"};
 /* Ability-panel icon indices, one per ability type: Battle_DrawAbilityIcon derives the
  * CLUT and the 6-column sprite cell from the value. */
@@ -1335,11 +1343,16 @@ SpriteRunPart s_BattlePanelValueRun[14] = {
 };
 static u8 s_gap_800B6E06_0                         = 0x00;
 static u8 s_gap_800B6E06_1                         = 0x00;
+/* D_800B6E08 */
 Callback  g_BattlePanelModeHandlers[6]             = {UI_CursorDrawPanel,     Battle_DrawInventoryPanel, Battle_UpdateAbilityListPanel, Battle_UpdateEquipComparePanel, Battle_UpdateEquipChoicePanel,
                                                       Battle_RunUseEquipPanel};
+/* D_800B6E20 */
 Callback  g_BattleInventoryPanelStepHandlers[5]    = {Battle_DoNothing_800B20CC, Battle_PanelSlideLeft, Battle_InventoryPanelSlideRight, Battle_InventoryPanelSlideSettle, Battle_PanelSlideOutOption};
+/* D_800B6E34 */
 Callback  g_BattleAbilityListPanelStepHandlers[3]  = {Battle_DoNothing_800B20CC, Battle_PanelSlideOutOption_800B22AC, Battle_AbilityListPanelSlideIn};
+/* D_800B6E40 */
 Callback  g_BattleEquipComparePanelStepHandlers[4] = {Battle_DoNothing_800B20CC, Battle_PanelSlideOutMenu, Menu_SetPosX_800B23F8, Battle_EquipComparePanelSlideIn};
+/* D_800B6E50 */
 Callback  g_BattleEquipChoicePanelStepHandlers[4]  = {Battle_DoNothing_800B20CC, Battle_EquipChoicePanelSlideIn, Battle_PanelSlideOutOption_800B250C, UI_PanelSlideLeft};
 static u8 s_gap_800B6E60[120]                      = {
     0x49, 0x54, 0x45, 0x4D, 0x00, 0x00, 0x00, 0x00, 0x57, 0x45, 0x41, 0x50, 0x4F, 0x4E, 0x00, 0x00, 0x41, 0x52, 0x4D, 0x4F, 0x52, 0x00, 0x00, 0x00, 0x4F, 0x50, 0x54, 0x49, 0x4F, 0x4E,

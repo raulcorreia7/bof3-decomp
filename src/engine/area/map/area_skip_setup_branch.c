@@ -2,6 +2,7 @@
 
 /* func_801A44A4 */
 /* Steps over a control record without running it. */
+/* func_801A44A4 */
 MATCH u8* Area_SkipSetupBranch(u8* script) {
     switch (script[0]) {
         case AREA_SETUP_CONTROL_IF:

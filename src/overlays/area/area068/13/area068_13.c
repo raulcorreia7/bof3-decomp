@@ -361,8 +361,8 @@ MATCH static void Well_EndFail(void) {
 MATCH static void Area_AnswerPickMessageScript(void) {
     s8 state;
 
-    state              = g_UIMessageChoice;
-    g_UIMessageRequest = g_AreaAnswerScriptMessages[state];
+    state                    = g_UIMessageChoice;
+    g_UIMessageState.request = g_AreaAnswerScriptMessages[state];
     switch (state) {
         case 0:
             g_ScriptVars[0] = 0x14;
@@ -380,8 +380,8 @@ MATCH static void Area_AnswerPickMessageScript_801F386C(void) {
     s32 sel;
     u8  value;
 
-    sel                = g_UIMessageChoice;
-    g_UIMessageRequest = D_801F4D68[sel];
+    sel                      = g_UIMessageChoice;
+    g_UIMessageState.request = D_801F4D68[sel];
     switch (sel) {
         case 0:
             g_ScriptVars[0] = 0;
@@ -401,23 +401,25 @@ MATCH static void Area_AnswerMasterApprentice(void) {
 
     if (g_UIMessageChoice == 0) {
         if ((Item_CountHeld(1) & BYTE_MASK) >= 15U) {
-            g_UIMessageRequest = MSG_AREA068_MASTER_ACCEPT_APPRENTICE;
+            g_UIMessageState.request = MSG_AREA068_MASTER_ACCEPT_APPRENTICE;
             return;
         }
         message = MSG_AREA068_MASTER_NEEDS_ITEM;
     } else {
         message = MSG_AREA068_MASTER_FAREWELL;
     }
-    g_UIMessageRequest = message;
-    g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
+    g_UIMessageState.request = message;
+    g_MenuMasterStep         = MASTER_STEP_APPLY_MODE;
 }
 
 /* Area_RingSlotsStart */
+/* func_801F3930 */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* Area_StepSceneModes */
+/* func_801F3960 */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
@@ -557,6 +559,7 @@ Callback D_801F3FF4[] = {
     func_801F2D88,
 };
 
+/* D_801F4004 */
 Callback g_AreaModeHandlers[] = {
     Well_Begin,
     Well_LowerReady,

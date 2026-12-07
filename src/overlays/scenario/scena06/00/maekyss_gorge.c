@@ -127,7 +127,7 @@ MATCH void Scene_MaekyssGorgePart2Run(void) {
             }
             break;
         case 8:
-            if (g_UIWindowChannel & 2) {
+            if (g_UIMessageState.flags & 2) {
                 Party_MemberAdd(2);
                 g_GameStateIndex         = GAME_REQUEST_SHOP;
                 D_8014865F               = 0;

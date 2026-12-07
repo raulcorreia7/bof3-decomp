@@ -134,6 +134,7 @@ MATCH void Menu_FormationOpen(void) {
 }
 
 /* Moves the formation cursor over the party slots and swaps the picked pair. */
+/* func_801D9BDC */
 MATCH void Menu_UpdateFormation(void) {
     MenuPanelTask* frame;
     s32            index;
@@ -551,6 +552,7 @@ MATCH static void Menu_DrawWindowClutStrip(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
 }
 
+/* func_801DAC08 */
 MATCH static void Menu_SwapBytes_801DAC08(u8* first, u8* second) {
     Menu_SwapEntries(first, second);
 }
@@ -626,6 +628,7 @@ MATCH static void Menu_OpenFormation(void) {
 }
 
 /* Menu_OpenPartyChange: lists the joined characters outside the field party and opens the party change panel */
+/* func_801DAE14 */
 MATCH static void Menu_OpenPartyChange(u16 buttons) {
     s32 count;
     u8  n;

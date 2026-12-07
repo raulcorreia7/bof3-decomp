@@ -8,6 +8,7 @@ static void Shop_Equip(u8 character_id, u8 slot, u8 item_id);
 
 /* Step table dispatched by the shop state counter. */
 
+/* func_801D0EA0 */
 MATCH void Menu_DispatchScreen(void) {
     SYS_DISPATCH_BYTE(g_MenuScreenStepHandlers, g_MenuStep.step);
 }
@@ -1015,6 +1016,7 @@ MATCH static void Shop_PickPricePercent(u16* result_code) {
     }
 }
 
+/* func_801D3654 */
 MATCH s32 Shop_ApplyPercent(s32 value, s32 percent) {
     u32 scaled;
 
@@ -1025,6 +1027,7 @@ MATCH s32 Shop_ApplyPercent(s32 value, s32 percent) {
     return scaled;
 }
 
+/* func_801D3688 */
 MATCH u32 Shop_GetSellPrice(ItemCategory category, s32 item_id, s32 antique_shop) {
     s32 category_byte;
     u32 value;

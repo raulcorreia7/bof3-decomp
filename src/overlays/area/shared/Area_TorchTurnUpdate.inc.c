@@ -1,6 +1,7 @@
 void Area_UpdateTurn(void);
 
 /* Shared by 2 units; verify every image after a change. */
+/* func_801F564C (area104), func_801F5B90 (area121) */
 MATCH static void Area_TorchGaugeUpdate(void) {
     AREA_UPDATE_TORCH_GAUGE(!(g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE), (g_Game.members[0].timer == 0), Area_TorchGaugeDrawSprite, Area_TorchGaugeDrawBar);
 }
@@ -97,6 +98,7 @@ MATCH static u8 Area_StartTurn(s32 direction, s32 previous) {
     return 0;
 }
 
+/* func_801F5AB4 (area104), func_801F5FF8 (area121) */
 MATCH void Area_UpdateTurn(void) {
     Actor* actor;
     s32    heading;

@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 #include "menu/save_data.h"
 
+/* func_801648A0 */
 MATCH void Char_ApplyMaster(Character* character) {
     u8* pc;
     u8* val;
@@ -73,6 +74,7 @@ MATCH void Char_ApplyMaster(Character* character) {
 }
 
 /* Copies the base block over the live block, refreshes derived state, then retunes per-slot values against the matching table entry. */
+/* func_80164A44 */
 MATCH void Char_RebuildStats(Character* record) {
     s32 prod;
     s32 quot;

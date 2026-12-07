@@ -9,6 +9,7 @@
 
 extern u8 D_801457E8[][5];
 /* g_EmiOverlayHeader */
+/* D_801DAAA8 */
 extern u8 g_NameEntryPage;
 /* Entries of the handler tables. */
 #define COMMU02_EVENT0_STEP_COUNT       3
@@ -107,6 +108,7 @@ extern const u8* D_801DB038[];
 extern const u8* volatile D_801DB054;
 extern u8  D_801DB058[][5];
 /* g_CasinoStake */
+/* D_801DB07C */
 extern s32 g_CasinoStake;
 
 /* The overlay's scratch bytes: the Numbers row, the fairy name, and the words each category already gave. */
@@ -122,35 +124,49 @@ typedef union Commu02Scratch {
 ASSERT_SIZE(Commu02Scratch, 0x2c);
 
 /* g_Commu02Scratch */
+/* D_801DB080 */
 extern Commu02Scratch g_Commu02Scratch;
 extern u8             D_801DB089[];
 /* The overlay's state byte the guarded step advances. */
 extern s8             D_801DB093;
 /* g_WordPhraseFirst */
+/* D_801DB0AD */
 extern u8             g_WordPhraseFirst;
 /* g_WordPhraseSecond */
+/* D_801DB0AE */
 extern u8             g_WordPhraseSecond;
 /* g_Commu02Selection */
+/* D_801DB0B4 */
 extern u8             g_Commu02Selection;
 /* g_Commu02ChoiceCursor */
+/* D_801DB0B8 */
 extern s8             g_Commu02ChoiceCursor;
 /* g_HighLowCardIndex */
+/* D_801DB0BC */
 extern s8             g_HighLowCardIndex;
 /* g_HighLowLost */
+/* D_801DB0C0 */
 extern s8             g_HighLowLost;
 /* g_Commu02Tick */
+/* D_801DB0C4 */
 extern u8             g_Commu02Tick;
 /* g_Commu02HeaderMessage */
+/* D_801DB0C8 */
 extern u16            g_Commu02HeaderMessage;
 /* g_Commu02SavedBGM */
+/* D_801DB0CC */
 extern u8             g_Commu02SavedBGM;
 /* g_NameEntryPosition */
+/* D_801DB0D0 */
 extern u8             g_NameEntryPosition;
 /* g_NameEntryColumn */
+/* D_801DB0D4 */
 extern u8             g_NameEntryColumn;
 /* g_NameEntryRow */
+/* D_801DB0D8 */
 extern u8             g_NameEntryRow;
 /* g_NameEntryDone */
+/* D_801DB0DC */
 extern u8             g_NameEntryDone;
 extern u8             D_801F2944;
 extern u8             D_801F2945;

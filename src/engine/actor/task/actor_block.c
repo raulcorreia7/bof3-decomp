@@ -12,12 +12,14 @@ static void Actor_BlockClaimCells(void);
 
 /* func_8019CB94 */
 /* Runs the mode of the current block actor. */
+/* func_8019CB94 */
 MATCH void Actor_BlockRun(void) {
     g_ActorBlockModeHandlers[SELF(Actor)->header.mode]();
 }
 
 /* func_8019CBD8 */
 /* Starts a block: claims its cells and waits for a push. */
+/* func_8019CBD8 */
 MATCH void Actor_BlockStart(void) {
     Actor* other;
     Actor* record;
@@ -46,6 +48,7 @@ MATCH void Actor_BlockStart(void) {
 
 /* func_8019CCB8 */
 /* Waits for Garr's push; slides one step ahead, or shatters when the way ahead is blocked. */
+/* func_8019CCB8 */
 MATCH void Actor_BlockWait(void) {
     /* FAKE: retail frame is 0x28; the 8 bytes below the saved registers are unexplained by this draft's locals. */
     FAKE_STACK_PADS(u8, 8);
@@ -105,6 +108,7 @@ block_9:
 
 /* func_8019CEDC */
 /* Moves the block on by its velocity each frame and claims its new cells when it stops. */
+/* func_8019CEDC */
 MATCH void Actor_BlockSlide(void) {
     Actor* work;
     s32    moved;
@@ -131,6 +135,7 @@ MATCH void Actor_BlockSlide(void) {
 
 /* func_8019CFCC */
 /* Spins the shards and puffs of a broken block until the timer ends, then clears the actor. */
+/* func_8019CFCC */
 MATCH void Actor_BlockShatter(void) {
     u8 timer_left;
 
@@ -149,6 +154,7 @@ MATCH void Actor_BlockShatter(void) {
 
 /* func_8019D054 */
 /* Returns whether the cells at a point stop the block: a solid cell or uneven ground; flags an actor there. */
+/* func_8019D054 */
 MATCH static bool Actor_BlockIsPathBlocked(s32 point_x, s32 point_y) {
     s16 dist[4];
     s16 xi;
@@ -200,6 +206,7 @@ MATCH static bool Actor_BlockIsPathBlocked(s32 point_x, s32 point_y) {
 
 /* func_8019D20C */
 /* Returns whether one map cell code stops the block. */
+/* func_8019D20C */
 MATCH static s32 Actor_BlockIsCellSolid(s16 map_x, s16 map_y) {
     s32 code     = Area_CellGetCode(map_x, map_y);
     s32 low_code = code & BYTE_MASK;
@@ -212,6 +219,7 @@ MATCH static s32 Actor_BlockIsCellSolid(s16 map_x, s16 map_y) {
 
 /* func_8019D270 */
 /* Saves the codes of the cells under the block and marks them 0x11. */
+/* func_8019D270 */
 MATCH static void Actor_BlockClaimCells(void) {
     Area_HeightSet((s32)COORD_INT(SELF(Actor)->pos.x), (s32)COORD_INT(SELF(Actor)->pos.y), 0x10U);
     SELF(Actor)->vel.z = (s32)(Area_CellGetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y)) & BYTE_MASK);
@@ -235,6 +243,7 @@ MATCH static void Actor_BlockClaimCells(void) {
 
 /* func_8019D4BC */
 /* Writes back the saved cell codes under the block. */
+/* func_8019D4BC */
 MATCH static void Actor_BlockReleaseCells(void) {
     Area_HeightSet(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0);
     Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), FIELD(u8, g_Self, 0x14u));

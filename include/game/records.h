@@ -128,6 +128,7 @@ ASSERT_OFFSET(SpawnedActor, pos, 0x34);
 ASSERT_OFFSET(SpawnedActor, camera_angle, 0x64);
 ASSERT_SIZE(SpawnedActor, ACTOR_SLOT_SIZE);
 
+/* D_80143FC8 */
 extern SpawnedActor g_SpawnedActors[ACTOR_SLOT_COUNT];
 
 #endif

@@ -111,6 +111,7 @@ MATCH static void Area_MainHallPanelClose(void) {
     func_801F4158_area168(1, 2);
 }
 
+/* func_801F4158 */
 MATCH static void func_801F4158_area168(s32 index, s32 row) {
     POLY_FT4* prim;
     long      depth;
@@ -236,7 +237,7 @@ MATCH static s32 Area_AnswerTestKeyCard_801F48B4(void) {
 
     if (g_UIMessageChoice == 0) {
         if (Item_VitalHas(VITAL_ITEM_CARD_KEY_B) != 0) {
-            g_UIMessageRequest = AREA168_MESSAGE_ID_CHECK_PASSED;
+            g_UIMessageState.request = AREA168_MESSAGE_ID_CHECK_PASSED;
             g_AreaSceneMode |= 2;
             return;
         }
@@ -244,7 +245,7 @@ MATCH static s32 Area_AnswerTestKeyCard_801F48B4(void) {
     } else {
         message = MESSAGE_NONE;
     }
-    g_UIMessageRequest = message;
+    g_UIMessageState.request = message;
 }
 
 /* Draft matches; adjacent scene globals need a shared type. */
@@ -267,11 +268,11 @@ MATCH static void Area_StartEvent3BStepA(void) {
 /* func_801F49D4 */
 MATCH static void Area_AnswerNavigatorExplain(void) {
     if (g_UIMessageChoice == 0) {
-        g_UIMessageRequest = MSG_AREA168_NAVIGATOR_EXPLAIN;
+        g_UIMessageState.request = MSG_AREA168_NAVIGATOR_EXPLAIN;
     } else if (g_UIMessageChoice == 1) {
-        g_UIMessageRequest = MSG_AREA168_NAVIGATOR_ALREADY_HAVE;
+        g_UIMessageState.request = MSG_AREA168_NAVIGATOR_ALREADY_HAVE;
     } else {
-        g_UIMessageRequest = MSG_AREA168_020;
+        g_UIMessageState.request = MSG_AREA168_020;
     }
 }
 

@@ -70,6 +70,7 @@ ASSERT_SIZE(FishingShopOverlayHeader, 0xc);
 /* Data, in address order. */
 extern const FishingShopOverlayHeader D_800F5000;
 /* The trades of every pond, indexed by the ids of g_FishingShopStock; the area image owns them. */
+/* D_801E2F7C */
 extern FishingTrade                   g_FishingTrades[];
 /* The trade ids each pond offers, by g_GameEntryFacing, GAME_NONE after the last; the area image owns them. */
 extern u8                             g_FishingShopStock[][FISHING_SHOP_STOCK_COUNT];

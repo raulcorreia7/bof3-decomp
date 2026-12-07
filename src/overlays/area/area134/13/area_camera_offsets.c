@@ -23,11 +23,13 @@ MATCH static void Area_SpawnType4AtLeader(void) {
     }
 }
 
+/* func_801F5194 */
 MATCH static void Area_AddCameraOffsetX2(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetX      = g_AreaCameraOffsetX + 2;
 }
 
+/* func_801F51BC */
 MATCH static void Area_SubCameraOffsetX2(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetX      = g_AreaCameraOffsetX - 2;

@@ -414,7 +414,9 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
     }
 }
 
+/* D_801F08B0 */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_LastResortRingUpdate, BMagic_LastResortBeamUpdate};
 
+/* D_801F08B8 */
 static Callback s_BMagicLastResortRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
 Callback        D_801F08C4[4]                         = {BMagic_LastResortBeamWait, BMagic_LastResortBeamRise, BMagic_LastResortBeamShrink, func_801EFBE4};

@@ -1,6 +1,7 @@
 /* The transfer queue, the RGB555 expand and the LZSS decode. */
 #include "engine/slus/slus.h"
 
+/* func_8014E6D0 */
 MATCH void GFX_UpdateTransferQueue(void) {
     RECT rect;
     u16* table1;
@@ -35,6 +36,7 @@ MATCH void GFX_UpdateTransferQueue(void) {
 }
 
 /* Expands packed RGB555 pixel pairs into RGB24 bytes, then uploads the result and advances the shared image cursor past the aligned block. */
+/* func_8014E7F8 */
 MATCH void GFX_ExpandRGB555(u32* pixels, RECT rect) {
     u8* dest;
     u32 color;
@@ -74,6 +76,7 @@ MATCH void GFX_ExpandRGB555(u32* pixels, RECT rect) {
 #define LZSS_RING_MASK  (LZSS_RING_SIZE - 1)
 
 /* Decodes the LZSS stream after the packed record's first word (512-byte scratchpad ring starting at 494, 12-bit positions, 3-18 byte copies) into the shared image cursor, then uploads the result and advances the cursor past the aligned block. */
+/* func_8014E8FC */
 MATCH void GFX_DecodeLzss(u32* packed, RECT rect) {
     u8* src;
     u8* dest;

@@ -221,7 +221,10 @@ MATCH static void func_801EF6A4(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.inc.c"
 
+/* D_801EEC10 */
 static const StepHandlers3 s_BMagicMainCannonShellStepHandlers = {{BMagic_MainCannonShellAim, BMagic_MainCannonShellFly, Effect_End}};
+/* D_801EEC1C */
 static const StepHandlers3 s_BMagicMainCannonBlastStepHandlers = {{BMagic_MainCannonBlastStart, func_801EF6A4, Effect_TickDownAndClear}};
 
+/* D_801EF72C */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_MainCannonShellUpdate, BMagic_MainCannonBlastUpdate};

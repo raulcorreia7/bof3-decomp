@@ -72,7 +72,7 @@ MATCH void Area_RyuDreamEvent(void) {
             if (g_AreaCameraMoving != 0) {
                 break;
             }
-            LOHU(g_UIWindowChannel) |= FRONTEND_FLAG_MODE_LATCH;
+            LOHU(g_UIMessageState.flags) |= FRONTEND_FLAG_MODE_LATCH;
             g_SaveData.scene_event.step = 20;
             break;
         case 20:

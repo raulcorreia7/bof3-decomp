@@ -1,5 +1,5 @@
 /* Draws the experience progress line of a character from x, y. */
-/* func_801D4730 (bate), func_801D56D8 (shisu), func_801DA1D8 (shop) */
+/* func_801D4730 (bate), func_801D56D8 (shisu), func_801DA1D8 (shop), func_801DD6D0 (start/08) */
 MATCH void Menu_DrawExperienceLine(u16 x, u16 y, u8 type, u8 level, u32 exp) {
     LINE_F2* line;
     s16      x0;

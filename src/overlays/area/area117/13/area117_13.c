@@ -304,8 +304,8 @@ MATCH static void Area_HiddenFactoryStartEvent2CSelection5(void) {
 MATCH static void Area_AnswerPickMessageScript(void) {
     s8 choice;
 
-    choice             = g_UIMessageChoice;
-    g_UIMessageRequest = D_801F55D8[choice];
+    choice                   = g_UIMessageChoice;
+    g_UIMessageState.request = D_801F55D8[choice];
     if (choice >= 0) {
         if (choice < 5) {
             g_ScriptVars[0] = 10;
@@ -317,7 +317,7 @@ MATCH static void Area_AnswerPickMessageScript(void) {
 MATCH static void func_801F4048(void) {
     s8 choice = g_UIMessageChoice;
 
-    g_UIMessageRequest = D_801F55E4[choice];
+    g_UIMessageState.request = D_801F55E4[choice];
     switch (choice) {
         case 0:
         case 1:

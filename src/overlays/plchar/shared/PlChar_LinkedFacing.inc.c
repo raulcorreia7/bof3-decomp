@@ -1,4 +1,5 @@
 /* Updates the linked actor facing after the timer expires. Check every including image after changes. */
+/* func_801CEFCC (plp349), func_801CFCF4 (plp034) */
 MATCH void PlChar_UpdateLinkedFacing(void) {
     u8 timer;
 
@@ -22,6 +23,7 @@ MATCH void PlChar_UpdateLinkedFacing(void) {
 }
 
 /* Clears the panel mode byte when the actor slot is unused and the camera is not moving. */
+/* func_801CF0EC (plp349), func_801CFE14 (plp034) */
 MATCH void PlChar_ClearPanelModeIfUnused(void) {
     if ((g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags == 0 || g_SpawnedActors[SELF(Actor)->param.actor_slot].header.mode == 1) && g_AreaCameraMoving == 0) {
         g_Game.current->u.field.mode.value = 0;

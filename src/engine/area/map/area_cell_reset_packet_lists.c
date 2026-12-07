@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Empties the two cell packet lists the buffer index selects in every grid row, then advances to the next row. */
+/* func_80153CC4 */
 MATCH void Area_CellResetPacketLists(void) {
     u8* base;
     u32 level;

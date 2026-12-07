@@ -12,7 +12,7 @@
 
 /* func_801F2CB0 */
 MATCH static void func_801F2CB0(void) {
-    g_UIMessageRequest = D_801F3ADC[g_UIMessageChoice];
+    g_UIMessageState.request = D_801F3ADC[g_UIMessageChoice];
 }
 
 u8 g_AreaExits[192] = {11,  14,  5,   0,  0,   77, 128, 7,   1,   1, 3,  0,  13,  14,  5,  0,  0,  87,  128, 7, 1,  1,  7,  0,  16,  14, 5, 0,   0,  88, 128, 36, 0,   1,   7,  0,  11,  31, 5,

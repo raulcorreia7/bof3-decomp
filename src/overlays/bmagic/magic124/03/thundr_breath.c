@@ -443,10 +443,13 @@ MATCH static void BMagic_ThundrBreathThunderSparkDrawRing(void) {
 /* func_801F088C */
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
+/* D_801EEC04 */
 static const StepHandlers4 s_BMagicThundrBreathStepHandlers = {{BMagic_ThundrBreathStart, Effect_RequestTargetOnTimerZero, BMagic_ThundrBreathWaitBolts, Effect_MarkDamagedOnZeroTick}};
 
+/* D_801F08DC */
 Callback        g_BMagicEffectModeHandlers[6]                   = {BMagic_ThundrBreathThunderBoltTask, BMagic_ThundrBreathThunderSparkUpdate, BMagic_ThundrBreathThunderBoltAim,
                                                                    BMagic_ThundrBreathThunderBoltGrow, BMagic_ThundrBreathThunderBoltHold,    BMagic_ThundrBreathThunderBoltEnd};
+/* D_801F08F4 */
 static Callback s_BMagicThundrBreathThunderSparkStepHandlers[3] = {BMagic_ThundrBreathThunderSparkStart, BMagic_ThundrBreathThunderSparkGrow, func_801F0368};
 
 BattleEffect D_801F0900[64] = {0};

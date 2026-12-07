@@ -62,22 +62,22 @@
 #define g_SceneRecord              (*(RecordKey*)&g_ScenarioState)
 
 /* Kept: as an inline the row literal folds into `addiu` where retail shifts first (instruction 4 differs in 4 of 4 members); the member also returns from inside. */
-#define SLUS_SELECT_ANSWER_MESSAGE(row, delay0, delay1)                                   \
-    do {                                                                                  \
-        u16 value;                                                                        \
-                                                                                          \
-        g_UIMessageRequest = g_AnswerMessages[(row) + g_UIMessageWindow.selection_index]; \
-        switch (g_UIMessageWindow.selection_index) {                                      \
-            case 0:                                                                       \
-                value = (delay0);                                                         \
-                break;                                                                    \
-            case 1:                                                                       \
-                value = (delay1);                                                         \
-                break;                                                                    \
-            default:                                                                      \
-                return;                                                                   \
-        }                                                                                 \
-        g_ScriptVars[0] = (u8)value;                                                      \
+#define SLUS_SELECT_ANSWER_MESSAGE(row, delay0, delay1)                                         \
+    do {                                                                                        \
+        u16 value;                                                                              \
+                                                                                                \
+        g_UIMessageState.request = g_AnswerMessages[(row) + g_UIMessageWindow.selection_index]; \
+        switch (g_UIMessageWindow.selection_index) {                                            \
+            case 0:                                                                             \
+                value = (delay0);                                                               \
+                break;                                                                          \
+            case 1:                                                                             \
+                value = (delay1);                                                               \
+                break;                                                                          \
+            default:                                                                            \
+                return;                                                                         \
+        }                                                                                       \
+        g_ScriptVars[0] = (u8)value;                                                            \
     } while (0)
 
 /* Force the word's top byte to the bundle tag and run its bundle-list entry. */
@@ -328,15 +328,19 @@ extern u8                    D_80142CC0[];
 /* D_80143740 */
 extern u32                   g_AreaCellPackets[];
 /* SLUS-only state: overlays declare these addresses with their own views, so the registry does not emit them; g_SysThreads stays in sys/sched.h. */
+/* D_80143E70 */
 extern struct XF_HDR         g_LogoHeader;
 extern s16                   g_ScrollHeight[]; /* low half (+2) of the big-endian 0x80143F84 scroll word */
 extern s32                   D_80144967;
 /* Retail data D_80145000-D_80146FFF (one declaration each). */
 extern s32                   D_80145030;
+/* D_80145990 */
 extern u32                   g_GfxLayerLinks[][GFX_LAYER_COUNT];
 /* D_801459D0 */
 extern u32*                  g_GfxOTHeads[GFX_LAYER_COUNT];
+/* D_801459F8 */
 extern void*                 g_SysSectorBuffer;
+/* D_801459FC */
 extern u32                   g_GfxUploadCursor;
 extern u16                   D_80145A54[];
 /* Pad repeat decoder state words; shop also reads them (func_801D5D98). */
@@ -346,17 +350,26 @@ extern u16                   D_80145ACC;
 extern u8                    D_80145E9B[];
 extern s32                   D_80145EC4;
 extern u8                    D_8014626C[];
+/* D_80146450 */
 extern volatile u32          g_EmiStartSector;
+/* D_80146454 */
 extern volatile u32          g_EmiBytesLeft;
+/* D_80146458 */
 extern volatile u32          g_EmiLoadArg;
+/* D_8014645C */
 extern volatile u32          g_EmiFirstWord;
+/* D_80146460 */
 extern volatile u16          g_EmiEntryType;
+/* D_80146464 */
 extern volatile u32          g_EmiRingBase;
+/* D_8014646C */
 extern u32                   g_EmiStep;
 /* D_80146474 */
 extern s32                   g_EmiUploadBytesLeft;
 extern volatile u32          D_80146478;
+/* D_80146480 */
 extern volatile u8           g_EmiReadStatus;
+/* D_80146481 */
 extern volatile u8           g_EmiNextSlot;
 /* D_80146482 */
 extern u8                    g_EmiUploadBank;
@@ -367,6 +380,7 @@ extern volatile u8           D_80146485;
 extern volatile u8           D_80146486;
 /* D_80146488 */
 extern s8                    g_EmiRingIndex;
+/* D_80146489 */
 extern s8                    g_EmiRingSlot;
 /* D_8014648A */
 extern s8                    g_CDState;
@@ -376,8 +390,11 @@ extern s32                   g_CDSyncStatus;
 /* D_80146492 */
 /* D_80146498 */
 extern u8                    g_EmiSyncResult[];
+/* D_801464A0 */
 extern volatile u8           g_EmiRingStates[];
+/* D_80146678 */
 extern u32                   g_EmiSlotSectors[];
+/* D_8014677C */
 extern EMIBank               g_EmiBanks[SND_BANK_COUNT];
 /* D_80146780 */
 extern volatile EMIAudioLink g_EmiBankLinks[];
@@ -448,6 +465,52 @@ extern u8*                   g_EmiBank6SERecords;
 extern s32                   g_EmiBank6SequenceBuffer;
 /* D_80146804 */
 extern u16                   g_EmiBank6VABId;
+/* D_80146808 */
+extern volatile u32          g_EmiSectorCursor;
+/* D_8014680C */
+extern s32                   g_SndXAStartSector;
+/* D_80146810 */
+extern s32                   g_SndXAEndSector;
+/* D_80146814 */
+extern s32                   g_SndXACurrentSector;
+extern s16                   D_80146818;
+/* D_8014681A */
+extern u16                   g_SndXAStreamId;
+/* D_8014681C */
+extern u16                   g_SndXAWaitFrames;
+/* D_8014681E */
+extern u16                   g_SndXAStateFrame;
+/* D_80146820 */
+extern u16                   g_SndXARetryCount;
+/* D_80146824 */
+extern u8                    g_SndXACDResult[];
+/* D_8014682C */
+extern s8                    g_SndXAStopRequested;
+/* D_8014682E */
+extern s8                    g_SndXASyncResult;
+extern s8                    D_8014682F;
+/* D_80146830 */
+extern u8                    g_SndCDVolume;
+extern s8                    D_80146832;
+/* D_80146834 */
+extern u8                    g_SndXAFilterFile;
+/* D_80146835 */
+extern u8                    g_SndXAFilterChannel;
+/* D_8014683C */
+extern CdlATV                g_SndCDMix;
+/* D_80146840 */
+extern u8                    g_EmiStreamMode;
+extern OverlaySlotCursor     D_80146844;
+/* D_80146848 */
+extern u32*                  g_EmiHeaderEntryCount;
+/* D_8014684C */
+extern RECT                  g_EmiUploadRect;
+extern u8                    D_80146855;
+extern u8                    D_80146856;
+extern volatile u32          D_80146858;
+extern volatile u32          D_8014685C;
+/* Retail data D_80147000-D_8014FFFF (one declaration each). */
+extern PanelSortItem         D_80147CFC[];
 extern u8                    D_8014871C[];
 extern u8                    D_80148798[];
 extern u8                    D_80148814[];
@@ -482,48 +545,6 @@ extern s32                   g_SndBank4Sequence;
 extern s32                   g_SndBank5Sequence;
 /* D_80148A4C */
 extern s32                   g_SndBank6Sequence;
-extern volatile u32          g_EmiSectorCursor;
-/* D_8014680C */
-extern s32                   g_SndXAStartSector;
-/* D_80146810 */
-extern s32                   g_SndXAEndSector;
-/* D_80146814 */
-extern s32                   g_SndXACurrentSector;
-extern s16                   D_80146818;
-/* D_8014681A */
-extern u16                   g_SndXAStreamId;
-/* D_8014681C */
-extern u16                   g_SndXAWaitFrames;
-/* D_8014681E */
-extern u16                   g_SndXAStateFrame;
-/* D_80146820 */
-extern u16                   g_SndXARetryCount;
-/* D_80146824 */
-extern u8                    g_SndXACDResult[];
-/* D_8014682C */
-extern s8                    g_SndXAStopRequested;
-/* D_8014682E */
-extern s8                    g_SndXASyncResult;
-extern s8                    D_8014682F;
-extern u8                    g_SndCDVolume;
-extern s8                    D_80146832;
-/* D_80146834 */
-extern u8                    g_SndXAFilterFile;
-/* D_80146835 */
-extern u8                    g_SndXAFilterChannel;
-extern CdlATV                g_SndCDMix;
-extern u8                    g_EmiStreamMode;
-extern OverlaySlotCursor     D_80146844;
-/* D_80146848 */
-extern u32*                  g_EmiHeaderEntryCount;
-/* D_8014684C */
-extern RECT                  g_EmiUploadRect;
-extern u8                    D_80146855;
-extern u8                    D_80146856;
-extern volatile u32          D_80146858;
-extern volatile u32          D_8014685C;
-/* Retail data D_80147000-D_8014FFFF (one declaration each). */
-extern PanelSortItem         D_80147CFC[];
 extern PanelSortItem         D_80147D08[]; /* == &D_80147CFC[1] */
 extern PanelSortDepth        D_80147D0C[]; /* == &D_80147CFC[1].depth */
 extern MATRIX                D_801481B8;
@@ -542,12 +563,15 @@ extern Actor*                g_AreaDrawActors[];
 extern s32                   g_AreaGridActors[];
 extern u8                    D_80148332[];
 extern u8                    D_8014865B;
+/* D_801486A0 */
 extern u8                    g_SndBankSE[SND_BANK_COUNT][124];
 extern u16                   D_80148A04;
 extern u16                   D_80148A06;
 extern u16                   D_80148A0C;
 extern u16                   D_80148A0E;
+/* D_80148A18 */
 extern s32                   g_SndBankHeaders[SND_BANK_COUNT];
+/* D_80148A34 */
 extern s32                   g_SndBankSequences[SND_BANK_COUNT];
 /* D_80149010 */
 extern u16                   g_SndVoicePan[];
@@ -559,7 +583,6 @@ extern u16                   g_SndVoicePanPosition[];
 extern u8                    g_UIMessageChoiceStep;
 /* D_801490AC */
 extern u32                   g_UIMessageScript;
-extern u8*                   D_801490B0;
 
 extern u8                         D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
 extern s8                         D_801490BA[];
@@ -667,6 +690,7 @@ extern void (*g_SndXAStates[SND_XA_STATE_COUNT])(void);
 extern u32          D_80183A1C[17];
 extern u32          D_80183A60[4];
 extern u16          D_80183A70[];
+/* D_8018B2B8 */
 extern u32          g_SysStartupReturn; /* start of the BSS stup2 clears */
 /* The four layers of the SE being played, one 0x28-byte block each: the bank readers fill them and SND_SEPlay keys each on with SsUtKeyOnV. The VAB id of every layer is g_SndSEVABId, in block 0. */
 /* D_8018B308 */
@@ -1080,6 +1104,7 @@ u8*                               LZ77_CopyBytes(u8* dest, const u8* src, u32 co
 extern void                       func_80167428(void);
 /* func_8016BA04 */
 void                              SND_QuitSPU(void);
+/* D_8017F8FC */
 extern const BundleOpcodeCallback g_BundleRecordOpcodes[]; /* interior of g_BundleOpcodes (index 3); a separate symbol keeps Area_BundleRunRecords matching */
 extern u8                         D_8017F90D;
 /* func_801A17A0 */

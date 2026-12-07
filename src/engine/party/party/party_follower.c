@@ -4,6 +4,7 @@
 
 /* func_801BBE48 */
 /* Runs a follower's frame: the per-frame helper, then the mode handler. */
+/* func_801BBE48 */
 MATCH void Party_UpdateFollower(void) {
     func_801C3154();
     g_PartyFollowerModeHandlers[SELF(Actor)->header.mode]();

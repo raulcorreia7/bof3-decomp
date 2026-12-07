@@ -359,9 +359,12 @@ MATCH static void BMagic_BarrierSparkDraw(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(LINE_G3));
 }
 
+/* D_801F0354 */
 Callback g_BMagicEffectModeHandlers[3] = {BMagic_BarrierDiscUpdate, BMagic_BarrierRingUpdate, BMagic_BarrierSparkRun};
 
+/* D_801F0360 */
 static Callback s_BMagicBarrierDiscStepHandlers[3] = {BMagic_BarrierDiscGrow, BMagic_BarrierDiscWait, BMagic_BarrierDiscEnd};
+/* D_801F036C */
 static Callback s_BMagicBarrierRingStepHandlers[6] = {Effect_CountUpAndStep,         BMagic_BarrierRingGrow,   BMagic_BarrierRingHold,
                                                       Effect_CountDownTickerAndStep, BMagic_BarrierRingShrink, BMagic_BarrierRingEnd};
 static Callback D_801F0384[3]                      = {Effect_NextStepOnLastTick, BMagic_BarrierSparkWait, BMagic_BarrierSparkFall};

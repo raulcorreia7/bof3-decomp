@@ -218,8 +218,8 @@ MATCH static void Area_SpawnActorB7(void) {
 MATCH static void Area_WyndiaBasementChoiceDestination(void) {
     s8 choice;
 
-    choice             = g_UIMessageChoice;
-    g_UIMessageRequest = D_801F4F5C[choice];
+    choice                   = g_UIMessageChoice;
+    g_UIMessageState.request = D_801F4F5C[choice];
     switch (choice) {
         case 0:
         default:
@@ -243,7 +243,7 @@ MATCH static void Area_WyndiaBasementChoiceDestination(void) {
                 SYS_SetFlag(g_SaveData.scene_event_flags, 0x94);
                 SYS_SetFlag(g_SaveData.scene_event_flags, 0x33);
             } else {
-                g_UIMessageRequest = MSG_AREA100_PORTAL_CODE_FAILED;
+                g_UIMessageState.request = MSG_AREA100_PORTAL_CODE_FAILED;
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 0x33);
             }
             break;
@@ -254,6 +254,7 @@ MATCH static void Area_WyndiaBasementChoiceDestination(void) {
 
 Callback D_801F407C[2] = {Area_WyndiaBasementBeamStart, Area_DrawActorLightPillar_801F2D18};
 
+/* D_801F4084 */
 Callback g_AreaModeHandlers[3] = {Area_WyndiaBasementBeamPlace, Area_WyndiaBasementBeamRise, Area_WyndiaBasementBeamHold};
 
 u8 D_801F4090[720] = {

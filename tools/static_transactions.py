@@ -26,7 +26,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 MARK = r"(?:MATCH |HAND_ASM |NON_MATCHING )?"
-CRUMB = re.compile(r"^\s*/\*\s*(func|D)_[0-9A-F]{8}\s*\*/\s*$")
+CRUMB = re.compile(
+    r"/\*\s*(?:(?:func|D|jtbl)_[0-9A-F]{8}(?:\s*\([^()]*\))?\s*,?\s*)+\*/\s*$"
+)
 IDENT = re.compile(r"[A-Za-z_]\w*")
 
 
@@ -36,6 +38,17 @@ def stmt_end(lines: list[str], i: int) -> int:
     while j + 1 < len(lines) and not lines[j].rstrip().endswith((";", "{")):
         j += 1
     return j
+
+
+def crumb_above(lines: list[str], k: int) -> tuple[int, str] | None:
+    """Return the start line and text of the breadcrumb comment that ends on the line above k."""
+    if k == 0 or not lines[k - 1].rstrip().endswith("*/"):
+        return None
+    start = k - 1
+    while start > 0 and "/*" not in lines[start]:
+        start -= 1
+    text = "\n".join(lines[start:k])
+    return (start, text) if CRUMB.fullmatch(text.strip()) else None
 
 
 def make(texts: dict[str, str], row: dict[str, str]) -> dict[str, str] | None:
@@ -61,6 +74,7 @@ def make(texts: dict[str, str], row: dict[str, str]) -> dict[str, str] | None:
     sig = re.sub(r"^(MATCH|HAND_ASM|NON_MATCHING)\s+", "", sig)
     sig = re.sub(r"\s+", " ", sig)
     lines[di] = marker[1] + "static " + marker[2]
+    crumb = None
     for header in row["prototype_location"].split(","):
         if header == "-" or not header.endswith(".h"):
             continue
@@ -74,7 +88,9 @@ def make(texts: dict[str, str], row: dict[str, str]) -> dict[str, str] | None:
             ):
                 end = stmt_end(body, k)
                 if body[end].rstrip().endswith(";"):
-                    start = k - 1 if k > 0 and CRUMB.match(body[k - 1]) else k
+                    above = crumb_above(body, k)
+                    start = above[0] if above else k
+                    crumb = crumb or (above[1] if above else None)
                     del body[start : end + 1]
                     found = True
                     k = start
@@ -83,6 +99,8 @@ def make(texts: dict[str, str], row: dict[str, str]) -> dict[str, str] | None:
         if not found:
             return None
         out[header] = "\n".join(body)
+    if crumb and not crumb_above(lines, di):
+        lines[di:di] = crumb.split("\n")
     use = next(
         (
             i

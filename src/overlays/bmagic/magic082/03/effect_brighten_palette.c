@@ -267,5 +267,7 @@ MATCH static void func_801EFFE8(void) {
     }
 }
 
+/* D_801F0D14 */
 Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_SteroidsRingUpdate, BMagic_DispatchEffectStepAt5};
+/* D_801F0D1C */
 static Callback s_BMagicSteroidsRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};

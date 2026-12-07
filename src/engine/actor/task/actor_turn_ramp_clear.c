@@ -2,6 +2,7 @@
 
 /* func_801A4B80 */
 /* Clears the turn ramp of one party slot. */
+/* func_801A4B80 */
 MATCH void Actor_TurnRampClear(s32 index) {
     s32 slot;
 

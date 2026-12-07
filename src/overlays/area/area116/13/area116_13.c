@@ -17,20 +17,22 @@ MATCH s32 func_801F2C04(void) {
             message = 3;
         } else {
             *zenny -= 10000;
-            g_UIMessageRequest = MSG_AREA116_MASTER_ACCEPT_PAYMENT;
+            g_UIMessageState.request = MSG_AREA116_MASTER_ACCEPT_PAYMENT;
             return;
         }
     }
-    g_UIMessageRequest = message;
-    g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
+    g_UIMessageState.request = message;
+    g_MenuMasterStep         = MASTER_STEP_APPLY_MODE;
 }
 
 /* Area_AnswerMasterSubStep3 */
+/* func_801F2C6C */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* Area_AnswerMasterSubStep5 */
+/* func_801F2C9C */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }

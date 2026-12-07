@@ -427,6 +427,7 @@ MATCH static void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, 
 }
 
 /* Draws one sprite of a scene record as an FT4 primitive, like the resident Area_SceneDrawSprite, but the sprite stands on the ground. */
+/* func_801F0778 */
 MATCH static void Area_SceneDrawGroundSprite(u8* record, s32 origin_x, s32 origin_y) {
     POLY_FT4* prim;
     u8*       frame;

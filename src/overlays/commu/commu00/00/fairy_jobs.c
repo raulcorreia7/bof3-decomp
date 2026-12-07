@@ -82,6 +82,7 @@ MATCH void Fairy_RollType8Labels(void) {
     }
 }
 
+/* func_801F0534 */
 MATCH void Fairy_StartJobs(void) {
     s32 record;
     s32 task;

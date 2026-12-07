@@ -77,4 +77,5 @@ MATCH static void Battle_CancelExamine(void) {
     g_Battle.ui_step        = 0u;
 }
 
+/* D_800B4418 */
 Callback g_BattleExamineStepHandlers[4] = {Battle_StartExamineTarget, Battle_SelectExamineEnemyTarget, Battle_ConfirmExamine, Battle_CancelExamine};

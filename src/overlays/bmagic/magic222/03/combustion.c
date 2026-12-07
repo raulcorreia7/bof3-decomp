@@ -256,11 +256,15 @@ MATCH static void BMagic_CombustionSparkUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicCombustionSparkStepHandlers, Effect_SetActorMatrix_801F0168, BMagic_CombustionDrawSpark);
 }
 
+/* D_801F0D64 */
 static Callback s_BMagicCombustionActorStepHandlers[6] = {BMagic_CombustionActorPlace,     BMagic_CombustionActorFall, Effect_SwingCameraAngle,
                                                           BMagic_CombustionActorSpawnWave, Effect_StartTint,           BMagic_CombustionActorFade};
 
+/* D_801F0D7C */
 static Callback s_BMagicCombustionShadowStepHandlers[4] = {BMagic_CombustionShadowPlace, BMagic_CombustionShadowGrow, Effect_CountDownAndStep, Effect_TickOnTimerZero};
 
+/* D_801F0D8C */
 static Callback s_BMagicCombustionSparkStepHandlers[3] = {BMagic_CombustionSparkPlace, BMagic_CombustionSparkFly, BMagic_CombustionSparkEnd};
 
+/* D_801F0D98 */
 Callback g_BMagicCombustionWaveStepHandlers[5] = {BMagic_CombustionWavePlace, Effect_CountUpByTwoAndStep, BMagic_CombustionWaveWait, BMagic_CombustionWaveRise, BMagic_CombustionWaveEnd};

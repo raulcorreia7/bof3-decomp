@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Draws the entity of the scratchpad work record g_Self: culls it against the 0x1C0 by 0x170 screen window (setting or clearing the hidden bit 0x80 of the first byte), then queues its sprite cells. */
+/* func_8014C4D4 */
 MATCH void Area_DrawObjectSprite(void) {
     POLY_FT4*   prim;
     SpriteCell* cell;
@@ -160,6 +161,7 @@ MATCH void Area_DrawObjectSprite(void) {
 #include "shared/Area_RoundSpriteCoordinate.inc.c"
 
 /* Packs the work record's texture-page and CLUT selector into the 16-bit word the caller stores: page base 0x1E0/0x1F0 (bit 0x04 of work byte 0x24) plus the page from byte 0x27 shifted up six, and the sub-page bits from byte 0x28's type. */
+/* func_8014CE78 */
 MATCH void Area_BuildClut(u16* dest) {
     s32 base;
     u32 sel;
@@ -198,6 +200,7 @@ MATCH void Area_BuildClut(u16* dest) {
 #define SPAD_CURSOR_REF (scratch_base = (u8*)SP(0u), *((void* volatile*)(scratch_base + 0x44u)))
 
 /* Draws one status sprite from the scratch cursor. */
+/* func_8014CF9C */
 MATCH void Area_DrawSpriteCell(s32 mirror, SpriteCell* cell, u16 clut) {
     u16         tpage;
     s32         delta;
@@ -233,6 +236,7 @@ MATCH void Area_DrawSpriteCell(s32 mirror, SpriteCell* cell, u16 clut) {
 }
 
 /* Stages the shared mode byte g_AreaDrawMode into the work-area state byte at +0x29, then runs the work-area update at Area_AddGridActor. */
+/* func_8014D260 */
 MATCH void Area_SetDrawMode(void) {
     Actor* work;
 
@@ -343,6 +347,7 @@ MATCH void Area_AddGridActor(void) {
     }
 }
 
+/* func_8014D4E0 */
 MATCH void Area_AddActor(void) {
     u8     byte;
     u32    index;

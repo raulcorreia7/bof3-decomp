@@ -3,6 +3,7 @@
 
 /* func_801A83DC */
 /* Sets the found gene's flag, shows the found-gene message and plays the XA stream with the BGM paused. */
+/* func_801A83DC */
 MATCH void Scene_RunGeneFound(void) {
     s8* state;
 

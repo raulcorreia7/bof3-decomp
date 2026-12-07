@@ -287,6 +287,7 @@ loop:
     }
 }
 
+/* D_801F3930 */
 Callback g_AreaStepHandlers[5] = {Area_PillarStart, Area_TickTaskTimer, Area_PillarRise, Area_PillarHold, Area_PillarSink};
 
 u8 D_801F3944[4] = {0x55, 0x2D, 0x3C, 0x1E};

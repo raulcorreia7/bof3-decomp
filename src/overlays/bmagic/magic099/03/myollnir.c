@@ -465,8 +465,12 @@ MATCH static void BMagic_MyollnirDrawFlash(void) {
     } while (i < 8);
 }
 
+/* D_801F0994 */
 Callback g_BMagicEffectModeHandlers[3] = {BMagic_MyollnirBoltUpdate, BMagic_MyollnirOrbUpdate, BMagic_MyollnirRingUpdate};
 
+/* D_801F09A0 */
 static Callback s_BMagicMyollnirBoltStepHandlers[4] = {BMagic_MyollnirBoltStart, BMagic_MyollnirGrowHold, Effect_Wait, func_801EF44C};
+/* D_801F09B0 */
 static Callback s_BMagicMyollnirOrbStepHandlers[4]  = {BMagic_MyollnirOrbStart, BMagic_MyollnirOrbWait, BMagic_MyollnirOrbCircle, func_801EF7D8};
+/* D_801F09C0 */
 static Callback s_BMagicMyollnirRingStepHandlers[4] = {BMagic_MyollnirRingStart, BMagic_MyollnirRingGrow, BMagic_MyollnirRingCircle, func_801F0314};

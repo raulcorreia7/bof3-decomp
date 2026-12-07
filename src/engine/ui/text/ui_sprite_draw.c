@@ -9,6 +9,7 @@ MATCH UvRect* UI_SpriteGetRect(u8 sprite_id, u8 flags) {
 }
 
 /* Sets no draw mode: the sprite uses the page its caller set with UI_SpriteDrawRun (832, 256 when flags bit 0 is set, else 896, 256). */
+/* func_801AF2A0 */
 MATCH void UI_SpriteDraw(s16 x, s16 y, u8 sprite_id, u8 flags) {
     UvRect* rect;
     SPRT*   sprt;
@@ -34,6 +35,7 @@ MATCH void UI_SpriteDraw(s16 x, s16 y, u8 sprite_id, u8 flags) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
+/* func_801AF390 */
 MATCH void UI_SpriteDrawRun(s16 base_x, s16 base_y, const SpriteRunPart* run, u8 flags) {
     s16 x;
     s16 y;

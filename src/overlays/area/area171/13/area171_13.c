@@ -47,6 +47,7 @@ MATCH static void Area_StartEntryCell(void) {
     Area_DrawEntryCellQuads(1);
 }
 
+/* func_801F2E1C */
 MATCH void Area_PlantDoorWait(void) {
     if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) <= COORD_HALF) {
         if (abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y))) <= TO_COORD(1) ||
@@ -61,6 +62,7 @@ MATCH void Area_PlantDoorWait(void) {
 }
 
 /* Draft matches; shared slide body needs typed origin and update. */
+/* func_801F2F00 */
 MATCH static void Area_PlantDoorOpen(void) {
     u16 screen_y;
 
@@ -89,6 +91,7 @@ advance:
     work->header.step++;
 }
 
+/* func_801F3000 */
 MATCH static void Area_PlantDoorClose(void) {
     Actor* work;
 
@@ -302,6 +305,7 @@ MATCH void func_801F3868(void) {
     SELF_SET(saved);
 }
 
+/* func_801F3B4C */
 MATCH void Area_PlantHealPartyEvent(void) {
     switch (g_SaveData.scene_event.step) {
         case 0:

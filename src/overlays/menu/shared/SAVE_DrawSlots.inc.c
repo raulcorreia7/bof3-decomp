@@ -6,6 +6,7 @@
 #define SAVE_SLOT_FRAME_WIDTH  209
 #define SAVE_SLOT_FRAME_HEIGHT 52
 
+/* func_801D67B0 (shop), func_801E6C68 (start/08) */
 MATCH void SAVE_DrawSlots(s16 panel_x, s16 panel_y, u8 slot_cursor) {
     SaveSlotRow* slot;
     s32          index;

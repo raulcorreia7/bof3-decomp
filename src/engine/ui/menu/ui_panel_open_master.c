@@ -2,6 +2,7 @@
 #include "menu/save_data.h"
 
 /* FAKE: the step dispatch and its two pointer increments keep the symbol spelling; the record member moved them. */
+/* func_801A7CF0 */
 MATCH void UI_PanelOpenMaster(void) {
     switch (g_SaveData.scene_event.step) {
         case 0:

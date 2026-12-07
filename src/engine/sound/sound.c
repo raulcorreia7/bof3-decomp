@@ -3,6 +3,7 @@
 
 static void SND_SeqInstallFuncs(void);
 
+/* func_8015CD00 */
 MATCH void SND_Init(void) {
     unsigned long* voice;
 
@@ -45,6 +46,7 @@ MATCH void SND_Init(void) {
 }
 
 /* Starts the sound system, sets master volume to 0x7F, enables the serial attribute, and sets serial volume to 0x6E on both channels. */
+/* func_8015CE70 */
 MATCH void SND_Start(void) {
     SsStart2();
     SsSetMVol(0x7F, 0x7F);
@@ -53,6 +55,7 @@ MATCH void SND_Start(void) {
 }
 
 /* Releases the sound system. */
+/* func_8015CEBC */
 MATCH void SND_Exit(void) {
     SsUtAllKeyOff(0);
     SsVabClose(g_SndVABIds[0]);
@@ -91,6 +94,7 @@ MATCH void SND_Exit(void) {
 }
 
 /* Polls the key-on status of every SPU voice 0..0x17 through SpuGetKeyStatus and stores each result in the g_SndVoiceStatus table. */
+/* func_8015D044 */
 MATCH void SND_VoiceUpdateStatus(void) {
     u8 i;
 
@@ -127,6 +131,7 @@ MATCH void SND_VoiceDecreaseTargetVolume(s32 slot, s32 amount) {
 }
 
 /* Subtracts amount from the voice's pan position and derives its clamped target pan from it. */
+/* func_8015D148 */
 MATCH void SND_VoicePanLower(s32 voice, s32 amount) {
     u32  index;
     u16* target_pan_slot;
@@ -145,6 +150,7 @@ MATCH void SND_VoicePanLower(s32 voice, s32 amount) {
 }
 
 /* Adds amount to the voice's pan position and derives its clamped target pan from it. */
+/* func_8015D1BC */
 MATCH void SND_VoicePanRaise(s32 voice, s32 amount) {
     u32  index;
     u16* target_pan_slot;
@@ -163,6 +169,7 @@ MATCH void SND_VoicePanRaise(s32 voice, s32 amount) {
 }
 
 /* Starts a volume sweep on the voice from the current level in g_SndVoiceVolume to the target level in g_SndVoiceTargetVolume. */
+/* func_8015D228 */
 MATCH void SND_StartVolumeSweep(s32 voice) {
     u16 index;
 
@@ -172,6 +179,7 @@ MATCH void SND_StartVolumeSweep(s32 voice) {
 }
 
 /* Starts a pan sweep on the voice from its pan to its target pan, then records the target as its pan. */
+/* func_8015D290 */
 MATCH void SND_StartPanSweep(s32 voice) {
     u16 index;
 
@@ -181,6 +189,7 @@ MATCH void SND_StartPanSweep(s32 voice) {
 }
 
 /* Stops the effect voice that the sep_slot's entry in g_SelectionEffectVoices names. */
+/* func_8015D300 */
 MATCH void SND_SeqPlay(u16 sep_slot, s32 sequence, s32 left_volume, s32 right_volume) {
     s16 seq;
 
@@ -197,11 +206,13 @@ MATCH void SND_SeqPlay(u16 sep_slot, s32 sequence, s32 left_volume, s32 right_vo
 }
 
 /* Resolves the effect group's entry in the s8 table at g_SelectionEffectVoices and forwards it, with the caller's effect id, to SsSepStop. */
+/* func_8015D404 */
 MATCH void SND_SeqStop(s32 group, s16 sequence) {
     SsSepStop(g_SelectionEffectVoices[group & HALF_MASK], sequence);
 }
 
 /* Refreshes the SsSepVol pair from the paused stream state and forwards the caller's byte-selected volume entry to SsSepSetVol. */
+/* func_8015D438 */
 MATCH void SND_SeqSetVolume(s32 group, s16 sequence, s16 left_volume, s16 right_volume) {
     u16 vA;
     u16 vB;
@@ -214,6 +225,7 @@ MATCH void SND_SeqSetVolume(s32 group, s16 sequence, s16 left_volume, s16 right_
 }
 
 /* Starts the effect group's crescendo: while D_80144954 is clear it pins the SsSepVol pair to 0x7FF and forwards the group's s8 separator id with the caller's cue arguments to SsSepSetCrescendo. */
+/* func_8015D49C */
 MATCH void SND_SeqFadeIn(s32 group, s16 sequence, s16 volume, s32 time) {
     if (D_80144954 != 0) {
         return;
@@ -224,6 +236,7 @@ MATCH void SND_SeqFadeIn(s32 group, s16 sequence, s16 volume, s32 time) {
 }
 
 /* Starts the effect group's decrescendo: while D_80144954 is clear it pins the SsSepVol pair to 0x3FF and forwards the group's s8 separator id with the caller's cue arguments to SsSepSetDecrescendo. */
+/* func_8015D4F8 */
 MATCH void SND_StartDecrescendo(s32 group, s16 sequence, s16 volume, s32 time) {
     if (D_80144954 != 0) {
         return;
@@ -234,6 +247,7 @@ MATCH void SND_StartDecrescendo(s32 group, s16 sequence, s16 volume, s32 time) {
 }
 
 /* Ducks the selection effect. */
+/* func_8015D554 */
 MATCH void SND_SeqFadeOut(u32 effect_group, s32 effect_id, s32 cue_level, s32 cue_shape) {
     if (D_80144954 == 0) {
         D_8018B418 = 0x1F;
@@ -244,6 +258,7 @@ MATCH void SND_SeqFadeOut(u32 effect_group, s32 effect_id, s32 cue_level, s32 cu
 }
 
 /* Stops every voice of every live selection effect. */
+/* func_8015D5D8 */
 MATCH void SND_SeqStopAll(void) {
     u8 i;
     u8 j;
@@ -258,6 +273,7 @@ MATCH void SND_SeqStopAll(void) {
 }
 
 /* Returns 1 when no effect voice is free; otherwise returns 0 and writes the first entry with a bound sep id whose seq slot reports end-of-sequence back as (entry index, seq). */
+/* func_8015D660 */
 MATCH bool SND_VoiceTestEffectsBusy(u8* out_index, u8* out_seq) {
     s32 i;
     s32 j;
@@ -282,6 +298,7 @@ MATCH bool SND_VoiceTestEffectsBusy(u8* out_index, u8* out_seq) {
 
 /* Marks the keyed voice of each of the four SE layers free (-1), queues SE se_id through SND_SEPlay (which keys the voices on), then packs the voice numbers' low five bits into the work record's state word at +0x70 (bits 8, 13, 18, 23) and sets ACTOR_FLAG_SELECTION_EFFECT in its flag byte. */
 /* FAKE: retail accesses the word at +0x70 whole; the member is the byte the entity rows use. */
+/* func_8015D71C */
 MATCH void SND_SEQueueSelection(s32 se_id) {
     u32    packed;
     Actor* work;
@@ -301,6 +318,7 @@ MATCH void SND_SEQueueSelection(s32 se_id) {
 }
 
 /* Latches the g_SndVolumeLevels u16 level-table entries at left_index and right_index into the volume cells g_SndSEVolumeL (volL) and g_SndSEVolumeR (volR) that SND_SEPlay forwards to SsUtSetDetVVol. */
+/* func_8015D7C8 */
 MATCH void SND_SEQueueVolume(s32 se_id, s32 left_index, s32 right_index) {
     g_SndSEVolumeL = g_SndVolumeLevels[left_index & HALF_MASK];
     g_SndSEVolumeR = g_SndVolumeLevels[right_index & HALF_MASK];
@@ -311,6 +329,7 @@ MATCH void SND_SEQueueVolume(s32 se_id, s32 left_index, s32 right_index) {
 #include "engine/sound/se/snd_se_queue_proximity.c"
 
 /* Dispatches an SE's bank and record, updates interpolated channel values, and keys the requested SPU voices. */
+/* func_8015DF18 */
 MATCH void SND_SEPlay(u16 se_id) {
     s32 scaled;
     s32 next;
@@ -697,6 +716,7 @@ MATCH void func_80161454(u32 index) {
 }
 
 /* Lays out the seven sound banks of one layout row (0x1C bytes: header size, sequence size and SPU address per bank): the banks follow one another from the sound heap base. */
+/* func_80161808 */
 MATCH void SND_SetBankLayout(u32 layout) {
     s32 off;
     /* FAKE: pin keeps the accumulator in v1. */
@@ -806,6 +826,7 @@ MATCH void SND_SetBankLayout(u32 layout) {
 }
 
 /* Waits for the overlay loader, then starts the selection cue of the requested selection unless it is already the active one. */
+/* func_80161B24 */
 MATCH void SND_BGMStart(u8 bgm_id, u8 cue_level, u8 cue_shape) {
     if (bgm_id != GAME_NONE) {
         if ((SND_BGMRequest(bgm_id) & BYTE_MASK) != 0) {
@@ -820,6 +841,7 @@ MATCH void SND_BGMStart(u8 bgm_id, u8 cue_level, u8 cue_shape) {
 }
 
 /* Starts the sound entry when the bgm_id selection disagrees with the active one, or when no selection is active. */
+/* func_80161BBC */
 MATCH bool SND_BGMRequest(s32 bgm_id) {
     u8  current;
     u16 track_id;
@@ -835,6 +857,7 @@ MATCH bool SND_BGMRequest(s32 bgm_id) {
 }
 
 /* Sets the active selection cue: resolves the selection's two cue bytes, starts and stops the cue, stores the level, and publishes the id. */
+/* func_80161C20 */
 MATCH void SND_BGMPlay(s32 selection_id, s32 cue_level, s32 cue_shape) {
     u32 index;
 
@@ -848,6 +871,7 @@ MATCH void SND_BGMPlay(s32 selection_id, s32 cue_level, s32 cue_shape) {
 }
 
 /* Starts the selection's cue effect: for any selection byte other than 0xFF, passes the two bytes of the selection's table row and the cue level and shape, both narrowed to a byte, to SND_SeqFadeOut. */
+/* func_80161CD0 */
 MATCH void SND_BGMFadeOut(u8 selection_id, s32 cue_level, s32 cue_shape) {
     if (selection_id != GAME_NONE) {
         SND_SeqFadeOut(g_BGMTracks[selection_id].sep_slot, g_BGMTracks[selection_id].sequence, cue_level & BYTE_MASK, cue_shape & BYTE_MASK);
@@ -855,16 +879,19 @@ MATCH void SND_BGMFadeOut(u8 selection_id, s32 cue_level, s32 cue_shape) {
 }
 
 /* Pauses the sequence player for the sound entry selected by cue_id unless cue_id is 0xFF. */
+/* func_80161D20 */
 MATCH void SND_BGMPause(s32 cue_id) {
     Snd_ToggleSequencePlayer(SsSepPause, cue_id);
 }
 
 /* Replays the sound entry selected by cue_id unless cue_id is 0xFF. */
+/* func_80161D74 */
 MATCH void SND_BGMResume(s32 cue_id) {
     Snd_ToggleSequencePlayer(SsSepReplay, cue_id);
 }
 
 /* fills the libsnd function table the sequence player dispatches through */
+/* func_80161DC8 */
 MATCH static void SND_SeqInstallFuncs(void) {
     SsFCALL.noteon                 = _SsNoteOn;
     SsFCALL.programchange          = _SsSetProgramChange;

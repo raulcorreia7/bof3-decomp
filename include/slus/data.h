@@ -18,18 +18,24 @@ extern u16         D_80033A08[];
 /* retail addresses */
 extern u16         D_800C1A70;
 extern volatile u8 D_80140000[];
+/* D_80143C30 */
 extern u32         g_UIPopupRequest;
+/* D_80143F00 */
 extern u16         g_GameAreaId;
 /* The party's field position, 16.16; g_ScrollHeight is the integer half of z. */
 /* D_80143F7C */
 extern Coord3      g_PartyPos;
+/* D_80143F7C */
 extern s32         g_PartyX; /* 0x80143F7C */
 /* D_80143F80 */
 extern s32         g_PartyY; /* 0x80143F80 */
-/* D_80144E88 */
+/* D_801448FC */
 extern u16         g_SaveAreaId;
+/* D_801448FF */
 extern u8          g_SaveEntryFacing;
+/* D_80144900 */
 extern u32         g_SaveEntryX;
+/* D_80144904 */
 extern u32         g_SaveEntryY;
 extern u8          D_80144954;
 /* D_80144F28 */
@@ -39,6 +45,7 @@ extern u8          g_SceneEventFlags[];
  * panel for each and the shop enables item classes 11, 13 and 14 from them. */
 extern u8          g_PartyMenuFlags;
 /* The battle order: one character id per party slot, FORMATION_SLOT_EMPTY for an empty one. */
+/* D_80144F5D */
 extern u8          g_PartyBattleOrder[PARTY_SLOT_COUNT];
 /* One bit per ability id: set once a party member has learned the ability, from a master or by watching an enemy. */
 extern u32         g_LearnedAbilities[BIT_ARRAY_WORDS(BYTE_VALUE_COUNT)];
@@ -122,6 +129,7 @@ typedef Vec2S32 AreaScrollTarget;
 /* D_80149308 */
 /* A unit that must re-read the target after storing it defines FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE before its first include. */
 #ifdef FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
+/* D_80149308 */
 extern volatile s32 g_AreaScrollTargetX;
 #else
 extern s32 g_AreaScrollTargetX;
@@ -130,6 +138,7 @@ extern s32 g_AreaScrollTargetX;
 extern Coord g_AreaScrollTargetCoordX;
 /* D_8014930C */
 #ifdef FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
+/* D_8014930C */
 extern volatile s32 g_AreaScrollTargetY;
 #else
 extern s32 g_AreaScrollTargetY; /* 0x8014930C */
@@ -143,6 +152,7 @@ extern s32         g_AreaCameraHeight;
 extern AreaMap     g_AreaMap;
 /* D_80149320 */
 extern s16         g_AreaTileOriginX;
+/* D_80149322 */
 extern s16         g_AreaTileOriginY;
 /* D_80149328 */
 extern s16         g_AreaCameraOffsetX;
@@ -161,7 +171,7 @@ extern u8          g_AreaCameraRefreshCount;
 extern u8          D_8014933A;
 /* D_8014933B */
 extern u8          g_AreaSceneMode;
-/* D_8017F974 */
+/* D_80149340 */
 extern u8          g_AreaHeightOffsetEnabled;
 extern void* const g_AreaLoads[200]; /* 0x8017F974 */
 extern u8          D_8014933C;

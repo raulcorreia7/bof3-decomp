@@ -1,4 +1,5 @@
 /* The cell probe of the plchar programs that react to map cells 0xF2 and 0xF8 with the shared PlChar_SpawnActor. */
+/* func_801CED1C (plp012, plp015, plp016, plp025, plp026, plp034, plp056), func_801CEE6C (plp478), func_801CF24C (plp578), func_801CF448 (plp278, plp27a), func_801CF468 (plp457), func_801CF664 (plp247), func_801CFA44 (plp257), func_801CFCF8 (plp678), func_801CFF14 (plp467), func_801D02F4 (plp567), func_801D04F0 (plp267) */
 MATCH s32 PlChar_PickUpCell(s16 x, s16 y) {
     s32 cell;
     s32 i;

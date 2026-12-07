@@ -159,6 +159,7 @@ MATCH static s32 Fairy_StockShopFromJob(volatile Actor* slot) {
     return 0;
 }
 
+/* func_801F1318 */
 MATCH static s32 Fairy_ShowPlayRecordMessage(void) {
     char* dest;
     char* fmt;
@@ -284,7 +285,7 @@ MATCH void Fairy_AskHelpTopic(void) {
 
     state = &g_GameStateIndex;
     if (*state != GAME_REQUEST_MESSAGE) {
-        if (g_UIMessageRequest == 0xF9) {
+        if (g_UIMessageState.request == 0xF9) {
             variant = &g_SceneEventState.step;
             *variant += 1;
         } else {
@@ -352,6 +353,7 @@ MATCH void Fairy_RunGiftScene(void) {
 /* 4-byte gift-shop row: the battle count, the item index and the item type;
  * the handlers take the type first. */
 
+/* func_801F18F8 */
 MATCH void Fairy_GrantGift(void) {
     FairyGift buf[20];
     u8*       src;
@@ -415,6 +417,7 @@ MATCH void Fairy_RunExploreReward(void) {
 
 /* 4-byte weighted-roll entry: a value followed by three weight bytes. */
 
+/* func_801F1BC8 */
 MATCH void Fairy_RollExploreReward(void) {
     FairyRewardRoll buf[3];
     u8*             edp;

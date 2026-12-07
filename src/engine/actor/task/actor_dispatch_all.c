@@ -1,5 +1,6 @@
 #include "engine/game/00/game_00.h"
 
+/* func_8019A0E4 */
 MATCH void Actor_DispatchAll(void) {
     s32           count;
     SpawnedActor* slot;

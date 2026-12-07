@@ -2,6 +2,7 @@
 
 /* func_801A4400 */
 /* Runs one control record 0xF0 to 0xFA. */
+/* func_801A4400 */
 MATCH u8* Area_RunSetupBranch(u8* script) {
     u8 scenario_id;
 

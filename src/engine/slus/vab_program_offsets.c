@@ -7,6 +7,7 @@ static u16 g_SndXACueStream2[22];
 /* clang-format off */
 /* Resident-executable variables and tables 0x801821E0..0x80183B78; widths follow the loads and stores of the consumers, no field meaning is proven. */
 
+/* D_801821E0 */
 u16 g_VABProgramOffsets[4] = {
     0x0000,
     0x0200,
@@ -14,6 +15,7 @@ u16 g_VABProgramOffsets[4] = {
     0x0000,
 };
 
+/* D_801821E8 */
 u16 g_VABToneOffsets[80] = {
     0x0000, 0x0020, 0x0040, 0x0060, 0x0080, 0x00A0, 0x00C0, 0x00E0, 0x0100, 0x0120, 0x0140, 0x0160, 0x0180, 0x01A0,
     0x01C0, 0x01E0, 0x0200, 0x0220, 0x0240, 0x0260, 0x0280, 0x02A0, 0x02C0, 0x02E0, 0x0300, 0x0320, 0x0340, 0x0360,
@@ -39,29 +41,34 @@ u16 g_SndVolumeLevels[80] = {
 
 u32 D_80182328 = 0;
 
+/* D_8018232C */
 u32 g_SndSEReaders[SND_BANK_COUNT] = {
     (u32)SND_SEReadBank0, (u32)SND_SEReadBank1, (u32)SND_SEReadBank2, (u32)SND_SEReadBank3,
     (u32)SND_SEReadBank4, (u32)SND_SEReadBank5, (u32)SND_SEReadBank6,
 };
 
+/* D_80182348 */
 u32 g_SndBankSPUAddress[SND_LAYOUT_COUNT][SND_BANK_COUNT] = {
     {0x00001010, 0x0003E0A0, 0x0004F210, 0x00000000, 0x00000000, 0x00000000, 0x00000000},
     {0x00001010, 0x0003E0A0, 0x000520F0, 0x0005B170, 0x00062A90, 0x0006A3A0, 0x00071CC0},
     {0x00001010, 0x0006C6D0, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000},
 };
 
+/* D_8018239C */
 u32 g_SndBankHeaderSize[SND_LAYOUT_COUNT][SND_BANK_COUNT] = {
     {0x00002A20, 0x00001020, 0x00001220, 0x00000000, 0x00000000, 0x00000000, 0x00000000},
     {0x00002620, 0x00000E20, 0x00000C20, 0x00001020, 0x00001020, 0x00001020, 0x00001A20},
     {0x00003020, 0x00001220, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000},
 };
 
+/* D_801823F0 */
 u32 g_SndBankSequenceSize[SND_LAYOUT_COUNT][SND_BANK_COUNT] = {
     {0x0000C3A0, 0x00000000, 0x00001000, 0x00000000, 0x00000000, 0x00000000, 0x00000000},
     {0x00008D60, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000},
     {0x0000D3A0, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000},
 };
 
+/* D_80182444 */
 DiscLba g_EmiSlotLbas[EMI_SLOT_COUNT + 1] = {
     0x00019, 0x0003C, 0x00065, 0x00089, 0x0009B, 0x000CC, 0x000EB, 0x00241, 0x00397,
     0x003D2, 0x003DA, 0x003E2, 0x003EA, 0x00400, 0x00408, 0x0041E, 0x00434, 0x0043C,
@@ -165,20 +172,24 @@ DiscLba g_EmiSlotLbas[EMI_SLOT_COUNT + 1] = {
     0x2E03A, /* start of CD audio track 2 */
 };
 
+/* D_80183224 */
 char g_EmiHeaderTag[12] = "MATH_TBL";
 
+/* D_80183230 */
 u32 g_SndXAStreamSlots[SND_XA_STREAM_COUNT] = {
     0x000002A9,
     0x000001B2,
     0x000002AA,
 };
 
+/* D_8018323C */
 u32 g_SndXACues[SND_XA_STREAM_COUNT] = {
     (u32)g_SndXACueStream0,
     (u32)g_SndXACueStream1,
     (u32)g_SndXACueStream2,
 };
 
+/* D_80183248 */
 u32 g_EmiEntryTypes[11] = {
     (u32)EMI_LoadToRam, (u32)EMI_LoadCompressed, (u32)EMI_LoadCompressed,  (u32)EMI_LoadToVRAM,
     (u32)EMI_ReadToc,     (u32)EMI_ReadToc,      (u32)EMI_VABLoadHeader, (u32)EMI_VABLoadBody,

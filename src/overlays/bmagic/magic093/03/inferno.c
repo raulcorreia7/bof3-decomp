@@ -484,6 +484,7 @@ MATCH static void BMagic_InfernoTargetCenter(void) {
     COORD_INT(SELF(PartyMember)->pos.z) = z / count;
 }
 
+/* D_801F089C */
 Callback g_BMagicEffectModeHandlers[10] = {BMagic_InfernoScorchUpdate,   BMagic_InfernoScorchStart,      BMagic_InfernoScorchHit,        BMagic_InfernoScorchEnd,       BMagic_InfernoFlameColumnUpdate,
                                            BMagic_InfernoFlameSparkTask, BMagic_InfernoFlameColumnStart, BMagic_InfernoFlameColumnPlace, BMagic_InfernoFlameColumnHold, BMagic_InfernoFlameColumnEnd};
 Callback D_801F08C4[4]                  = {BMagic_InfernoFlameSparkStart, BMagic_InfernoFlameSparkGrow, BMagic_InfernoFlameSparkStretch, BMagic_InfernoFlameSparkEnd};

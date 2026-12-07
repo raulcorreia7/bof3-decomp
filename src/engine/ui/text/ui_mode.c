@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Stores one frontend-local mode and installs the matching callback. */
+/* func_8014ECAC */
 MATCH void UI_ModeSet(u16 local_mode) {
     if (WINDOW_EFFECT_BUSY()) {
         return;
@@ -10,6 +11,7 @@ MATCH void UI_ModeSet(u16 local_mode) {
     SYS_ThreadRegister(2, UI_ModeDispatchLocal);
 }
 
+/* func_8014ECEC */
 MATCH void UI_ModeSetWait(u16 local_mode) {
     u16* busy;
 
@@ -27,6 +29,7 @@ MATCH void UI_ModeSetWait(u16 local_mode) {
 }
 
 /* Snapshots the 21-entry local-mode callback table at g_UIModeLocals to the stack and dispatches the entry selected by the current game-UI local mode. */
+/* func_8014ED6C */
 MATCH void UI_ModeDispatchLocal(void) {
     Cpy16*       dest;
     const Cpy16* src;

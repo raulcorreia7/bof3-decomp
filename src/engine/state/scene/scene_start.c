@@ -2,6 +2,7 @@
 #include "engine/game/00/game_00.h"
 #include "menu/save_data.h"
 
+/* func_801A7704 */
 MATCH void Scene_Start(u8 scenario_index) {
     ScenarioState* state;
     u16            none_sel;
@@ -33,6 +34,7 @@ MATCH void Scene_Start(u8 scenario_index) {
     Game_ScenarioUpdate();
 }
 
+/* func_801A7804 */
 MATCH void Scene_LoadOverlay(void) {
     EMI_ArchiveLoad(g_ScenarioState.scenario_id + EMI_SLOT_SCENA);
 }

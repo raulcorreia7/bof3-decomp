@@ -2,6 +2,7 @@
 #include "menu/save_data.h"
 
 /* Reports whether the character may use the ability in this context: 0 is locked. */
+/* func_801AF5B0 */
 MATCH u8 Char_CanUseAbility(s32 item_category, s32 character_index, s32 ability_type) {
     Ability* ability;
     u8       character;

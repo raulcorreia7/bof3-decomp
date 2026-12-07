@@ -31,6 +31,7 @@ MATCH void Boss_DoNothing_800C18F4(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C1934 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
@@ -38,6 +39,7 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_ChooseBattleEnding.inc.c"
 
+/* func_800C1988 */
 MATCH static void Boss_EndBattle(void) {
 }
 

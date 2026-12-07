@@ -51,11 +51,15 @@ ASSERT_SIZE(Magic109Task, 0x68);
 extern StepHandlers4 D_801EEC04;
 
 /* The screen point the swirl starts from, by g_Battle.scroll_dir. */
+/* D_801EF9D8 */
 extern Offset2 g_BMagicSwirlStartPoints[];
 
 /* BMagic_SwirlDraw's points: the outer and inner edge of the band being drawn, and the texture offsets of the mesh. */
+/* D_801EF9F8 */
 extern Offset2 g_BMagicSwirlOuter[BMAGIC_SWIRL_SEGMENTS];
+/* D_801EFA78 */
 extern Offset2 g_BMagicSwirlInner[BMAGIC_SWIRL_SEGMENTS];
+/* D_801EFAF8 */
 extern Offset2 g_BMagicSwirlTexOffsets[BMAGIC_SWIRL_RINGS + 1][BMAGIC_SWIRL_SEGMENTS];
 
 #endif

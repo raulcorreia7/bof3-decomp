@@ -152,4 +152,5 @@ MATCH static void func_801F3604(void) {
     }
 }
 
+/* D_801F3658 */
 Callback g_AreaStepHandlers[3] = {func_801F2C48, func_801F2CAC, func_801F2D28};

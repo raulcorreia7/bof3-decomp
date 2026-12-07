@@ -79,7 +79,7 @@ MATCH static void Scene_ManorCutsceneRun(void) {
             break;
         case 12:
             if (g_ScriptVars[0] == 5) {
-                if ((g_UIWindowChannel & 2) != 0) {
+                if ((g_UIMessageState.flags & 2) != 0) {
                     SND_SeqFadeOut(0, 0, 4, 0x1E);
                     Char_RebuildPartyStats();
                     g_ScenarioState.sub_step = 0;

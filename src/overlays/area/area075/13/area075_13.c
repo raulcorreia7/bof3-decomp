@@ -240,11 +240,11 @@ MATCH static void Area_AnswerForemanStartTest(void) {
 
     sel = g_UIMessageChoice;
     if (sel == 0) {
-        g_UIMessageRequest          = MSG_AREA075_FOREMAN_START_TEST;
+        g_UIMessageState.request    = MSG_AREA075_FOREMAN_START_TEST;
         g_SaveData.scene_event.step = 0x14;
         g_ScriptVars[0]             = 0x15;
     } else {
-        g_UIMessageRequest = MSG_AREA075_FOREMAN_ASK_REPEAT;
+        g_UIMessageState.request = MSG_AREA075_FOREMAN_ASK_REPEAT;
     }
 }
 
@@ -259,7 +259,7 @@ MATCH static void Area_AnswerForemanReady(void) {
         g_SaveData.scene_event_timer = 0x1E;
         g_ScriptVars[0]              = 0x14;
     } else {
-        g_UIMessageRequest = MSG_AREA075_FOREMAN_ASK_READY;
+        g_UIMessageState.request = MSG_AREA075_FOREMAN_ASK_READY;
     }
 }
 
@@ -700,6 +700,7 @@ MATCH static void Area_ContestDrawCounters(void) {
 MATCH static void Area_DoNothing_801F4FCC(void) {
 }
 
+/* D_801F4FD4 */
 Callback g_AreaModeHandlers[] = {
     (Callback)func_801F2CE4,
     func_801F2D88,

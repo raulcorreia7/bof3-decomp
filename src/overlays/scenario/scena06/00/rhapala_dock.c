@@ -589,6 +589,7 @@ MATCH static void Scene_RhapalaDockPart5Run(void) {
     }
 }
 
+/* D_801FE3E4 */
 Callback g_SceneStateHandlers[18] = {Scene_ModeIdle,
                                      Scene_WyndiaCastleRun,
                                      Scene_RhapalaDockPart1Run,

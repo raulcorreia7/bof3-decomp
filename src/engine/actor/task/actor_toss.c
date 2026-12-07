@@ -3,12 +3,14 @@
 
 /* func_8019ADA4 */
 /* Runs the toss mode of the current type 0x32 actor. */
+/* func_8019ADA4 */
 MATCH void Actor_TossRun(void) {
     g_ActorTossModeHandlers[SELF(Actor)->header.mode]();
 }
 
 /* func_8019ADE8 */
 /* Puts the actor on the position of its source actor, faces it like the leader, starts its route move and launches it. */
+/* func_8019ADE8 */
 MATCH void Actor_TossStart(void) {
     Actor*      actor;
     Actor*      work2;
@@ -39,6 +41,7 @@ MATCH void Actor_TossStart(void) {
 
 /* func_8019AF1C */
 /* Loads the rise speed and gravity of its toss arc when on the ground, then moves by its speeds under gravity. */
+/* func_8019AF1C */
 MATCH void Actor_TossLaunch(void) {
     Actor* work;
     s16    dist;
@@ -60,6 +63,7 @@ MATCH void Actor_TossLaunch(void) {
 
 /* func_8019B024 */
 /* Moves the actor up by its vertical speed under gravity until it is 0x80 above the ground or below it, with a sound. */
+/* func_8019B024 */
 MATCH void Actor_TossFall(void) {
     Actor* work;
     s16    dist;
@@ -82,6 +86,7 @@ MATCH void Actor_TossFall(void) {
 
 /* func_8019B0EC */
 /* Frees the current actor. */
+/* func_8019B0EC */
 MATCH void Actor_ClearSelf(void) {
     Actor_Clear();
 }

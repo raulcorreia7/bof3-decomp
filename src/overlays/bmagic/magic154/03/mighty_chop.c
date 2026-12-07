@@ -209,7 +209,9 @@ MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
+/* D_801EEC14 */
 static const StepHandlers4 s_BMagicMightyChopCopyStepHandlers = {{Effect_SetDuration, BMagic_MightyChopCopyPlay, Effect_LowerTickerStepOnReady, Effect_End}};
 
+/* D_801EF6CC */
 Callback g_BMagicEffectModeHandlers[6] = {BMagic_MightyChopBladeUpdate, BMagic_MightyChopCopyUpdate,  BMagic_MightyChopBladeStart,
                                           BMagic_MightyChopBladeGrow,   BMagic_MightyChopBladeShrink, func_801EF454};

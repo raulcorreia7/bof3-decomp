@@ -2,6 +2,7 @@
 #include "area007_13.h"
 
 /* Area_SelectionFromMessageChoice */
+/* func_801F2C04 */
 MATCH static void Area_StartScrollRoute0(void) {
     Area_ScrollStartRoute(0);
 }
@@ -64,6 +65,7 @@ MATCH static void func_801F2C84(void) {
 
 /* func_801F2EFC */
 /* Stops the music sequence. */
+/* func_801F2EFC */
 MATCH static void Area_StopSequence(void) {
     SND_SeqStop(0, 0);
 }

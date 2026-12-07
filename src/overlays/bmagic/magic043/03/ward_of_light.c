@@ -274,8 +274,10 @@ MATCH static void BMagic_WardOfLightMoteDraw(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
+/* D_801EEC04 */
 static const StepHandlers5 s_BMagicWardOfLightStepHandlers = {{func_801EED30, func_801EEEF0, BMagic_WardOfLightBrighten, BMagic_WardOfLightFade, Effect_MarkDamagedOnZeroTick}};
 
+/* D_801EFC88 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_WardOfLightMoteRun};
 
 static Callback D_801EFC8C[4] = {BMagic_WardOfLightMoteLaunch, BMagic_WardOfLightMoteGrow, BMagic_WardOfLightMoteFly, func_801EF64C};

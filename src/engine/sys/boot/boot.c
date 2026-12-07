@@ -32,6 +32,7 @@ static void SYS_InitCard(void);
 static void SYS_CaptureDrawTime(void);
 
 /* Initializes the game runtime, then runs the permanent frame loop, including the guarded EMI service/reset path. */
+/* func_8014AAC8 */
 MATCH void SYS_Main(void) {
     GfxFrame* work;
 
@@ -84,6 +85,7 @@ MATCH void SYS_Main(void) {
 }
 
 /* Initializes the runtime work buffers and subsystem state used by the executable's boot loop. */
+/* func_8014ACA0 */
 MATCH static void SYS_InitRuntime(void) {
     GfxFrame* work;
 
@@ -102,6 +104,7 @@ MATCH static void SYS_InitRuntime(void) {
 }
 
 /* Initializes the post-logo disc/event path and hands control to the first boot-side callback chain. */
+/* func_8014AD28 */
 MATCH static void SYS_InitHardware(void) {
     ResetCallback();
     EMI_Init();
@@ -128,6 +131,7 @@ MATCH static void SYS_InitHardware(void) {
 }
 
 /* Initializes both display/draw environment pairs used by the boot-side double buffer. */
+/* func_8014AE08 */
 MATCH static void SYS_InitDisplay(void) {
     DRAWENV* draw;
 
@@ -139,6 +143,7 @@ MATCH static void SYS_InitDisplay(void) {
 }
 
 /* Clears one frame's ordering table and arms its draw environment to clear the background to black. */
+/* func_8014AE9C */
 MATCH static void SYS_ResetDisplayFrame(struct GfxFrame* frame) {
     DRAWENV* draw;
 
@@ -151,6 +156,7 @@ MATCH static void SYS_ResetDisplayFrame(struct GfxFrame* frame) {
 }
 
 /* Loads and transfers control to LOGO.EXE, then restores the boot rendering path after the loaded executable returns. */
+/* func_8014AEE0 */
 MATCH static void SYS_StartLogo(void) {
     u_long* ordering_table;
     u_long* text_addr;
@@ -182,6 +188,7 @@ MATCH static void SYS_StartLogo(void) {
 }
 
 /* Publishes the PadRead(0) result into the two pad state records, keeping the previous value and the newly pressed bits. */
+/* func_8014AFC0 */
 MATCH static void SYS_UpdateKeyState(void) {
     /* FAKE: pins three live values to the retail v0/v1/a1 homes. */
     FAKE_REG(u32, pad, "v0");
@@ -211,6 +218,7 @@ MATCH static void SYS_UpdateKeyState(void) {
 }
 
 /* Rebuilds the active boot-frame ordering-table and packet-pointer tables, then restores the two fixed packet arena bounds. */
+/* func_8014B020 */
 MATCH static void SYS_PrepareFrame(void) {
     u8*   packet;
     u32** ordering;
@@ -245,6 +253,7 @@ MATCH static void SYS_PrepareFrame(void) {
 }
 
 /* Links the active frame's eight ordering-table heads to their packet chains with the PsyQ AddPrims helper. */
+/* func_8014B0F0 */
 MATCH static void SYS_LinkOT(void) {
     s32   index;
     u32** ordering_table;
@@ -265,11 +274,13 @@ MATCH static void SYS_LinkOT(void) {
 }
 
 /* Captures the current vertical-blank counter for the boot frame. */
+/* func_8014B17C */
 MATCH static void SYS_CaptureDrawTime(void) {
     g_SysDrawTime = VSync(1);
 }
 
 /* Opens and enables the boot-side event set used after the logo path hands back to the disc/runtime layer. */
+/* func_8014B1A4 */
 MATCH static void SYS_InitCard(void) {
     EnterCriticalSection();
     g_SysCardSoftwareIoEvent      = OpenEvent(SwCARD, EvSpIOE, EvMdNOINTR, NULL);
@@ -294,6 +305,7 @@ MATCH static void SYS_InitCard(void) {
 }
 
 /* Closes every non-empty thread. */
+/* func_8014B33C */
 MATCH static void SYS_ThreadStopAll(void) {
     Thread*          thread_end;
     volatile Thread* next_thread;
@@ -316,6 +328,7 @@ MATCH static void SYS_ThreadStopAll(void) {
 #include "common/copy.h"
 
 /* Displays the boot exception register dump and loops forever updating the double-buffered debug screen. */
+/* func_8014B3C4 */
 MATCH static void SYS_ShowException(void) {
     u32*         exception_frame;
     Cpy16*       src;
@@ -393,6 +406,7 @@ MATCH static void SYS_ShowException(void) {
 /* The kernel's low-memory block starts at 0x100: its exception handler (the stub that ends _patch_gte) reads the +0x08 pointer from it, and the word at +0x10 is the base of a run of 0xC0-byte work blocks. */
 
 /* Seeds the four scheduler threads: each starts empty with work block i + 1 of the kernel run at +0x0C (its +0x94 word pinned to 0x40000404) and the thread stack 0x801FF400 + 0x200 * (i + 1) at +0x10. */
+/* func_8014B6B4 */
 MATCH static void SYS_ThreadInit(void) {
     s32 i;
     s32 block_offset;
@@ -410,6 +424,7 @@ MATCH static void SYS_ThreadInit(void) {
 }
 
 /* Initializes the current thread to the thread table, then walks all four threads once. */
+/* func_8014B73C */
 MATCH static void SYS_ThreadRun(void) {
     g_SysCurrentThread = g_SysThreads;
     {
@@ -442,6 +457,7 @@ MATCH static void SYS_ThreadRun(void) {
 }
 
 /* Stores one entry function in the thread at thread_index and marks it open (state `2`). */
+/* func_8014B854 */
 MATCH void SYS_ThreadRegister(s32 thread_index, Callback callback) {
     g_SysThreads[thread_index].entry = callback;
     g_SysThreads[thread_index].state = SYS_THREAD_OPEN;
@@ -449,6 +465,7 @@ MATCH void SYS_ThreadRegister(s32 thread_index, Callback callback) {
 
 /* Arms the current thread with a countdown and forces one scheduler switch through thread id `0xFF000000`. */
 
+/* func_8014B87C */
 MATCH void SYS_ThreadWait(u16 countdown) {
     Thread* thread;
 
@@ -459,6 +476,7 @@ MATCH void SYS_ThreadWait(u16 countdown) {
 }
 
 /* Clears the current thread's state, closes the thread inside the scheduler critical section, then forces a scheduler switch away from it. */
+/* func_8014B8B0 */
 MATCH void SYS_ThreadExit(void) {
     g_SysCurrentThread->state = SYS_THREAD_EMPTY;
     EnterCriticalSection();
@@ -468,6 +486,7 @@ MATCH void SYS_ThreadExit(void) {
 }
 
 /* Clears one thread and closes its OS thread inside the scheduler critical section. */
+/* func_8014B900 */
 MATCH static void SYS_ThreadClose(s32 thread_index) {
     g_SysThreads[thread_index].state = SYS_THREAD_EMPTY;
     EnterCriticalSection();
@@ -476,6 +495,7 @@ MATCH static void SYS_ThreadClose(s32 thread_index) {
 }
 
 /* Re-arms the current thread with the entry `entry`: the thread is marked open with that entry point. */
+/* func_8014B954 */
 MATCH void SYS_ThreadReplace(Callback entry) {
     g_SysCurrentThread->state = SYS_THREAD_OPEN;
     g_SysCurrentThread->entry = entry;
@@ -486,11 +506,13 @@ MATCH void SYS_ThreadReplace(Callback entry) {
 }
 
 /* Sets SYS_THREAD_SUSPENDED in the state of thread thread_index, which SYS_ThreadRun then skips. */
+/* func_8014B9AC */
 MATCH void SYS_ThreadSuspend(s32 thread_index) {
     g_SysThreads[thread_index].state |= SYS_THREAD_SUSPENDED;
 }
 
 /* Clears SYS_THREAD_SUSPENDED in the state of thread thread_index. */
+/* func_8014B9D8 */
 MATCH void SYS_ThreadResume(s32 thread_index) {
     g_SysThreads[thread_index].state &= ~SYS_THREAD_SUSPENDED;
 }

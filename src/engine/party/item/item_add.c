@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Adds value to the matching key slot, capping at 99; inserts a new slot and flags scratch on success. */
+/* func_801650B4 */
 MATCH bool Item_Add(s32 category, u8 item_id, u8 count, s32 unused) {
     u8  key;
     u8  add;

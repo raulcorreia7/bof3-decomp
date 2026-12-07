@@ -2,6 +2,7 @@
 
 /* func_801A2C10 */
 /* Turns the current actor to a random odd facing. */
+/* func_801A2C10 */
 MATCH u8 Actor_TurnRandom(Actor* record) {
     u8  facing;
     s16 next_facing;

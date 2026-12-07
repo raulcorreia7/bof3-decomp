@@ -77,10 +77,12 @@ MATCH static void Boss_DoNothing_800C1B38(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C1B78 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
+/* func_800C1B80 */
 MATCH static void Boss_ChooseBattleEnding(void) {
     if BATTLE_IS_VICTORY () {
         g_ScriptVars[0] = 30;
@@ -90,6 +92,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
     }
 }
 
+/* func_800C1BCC */
 MATCH static void Boss_EndBattle(void) {
     func_800AC934(0);
 }
@@ -210,10 +213,14 @@ MATCH static void Boss_ResetEffect(void) {
     Effect_Reset();
 }
 
+/* D_800C2184 */
 Callback g_BossStepHandlers[3]            = {func_800C18E4, func_800C1950, Boss_DoNothing_800C1A08};
+/* D_800C2190 */
 Callback g_BossStep2Handlers[2]           = {func_800C1A54, Boss_RaiseEffectPlaying};
+/* D_800C2198 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1B30, Boss_DoNothing_800C1B38};
 
+/* D_800C21A4 */
 Callback g_BossModeEnemy2Handlers[2] = {func_800C1C30, func_800C1FB8};
 
 Callback D_800C21AC[4] = {func_800C1C9C, func_800C1D90, func_800C1E80, func_800C1F2C};

@@ -346,7 +346,7 @@ MATCH static void func_801F3D4C(void) {
         }
         message = 0xFFFF;
     }
-    g_UIMessageRequest = message;
+    g_UIMessageState.request = message;
 }
 
 MATCH static void func_801F3DAC(void) {

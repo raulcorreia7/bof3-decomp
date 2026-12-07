@@ -309,8 +309,10 @@ MATCH static void BMagic_TyphoonSpiralDraw(void) {
     }
 }
 
+/* D_801EEC04 */
 static const StepHandlers5 s_BMagicTyphoonStepHandlers = {{BMagic_TyphoonStart, BMagic_TyphoonHit, Effect_CountDownTimerNextStep, BMagic_TyphoonWait, Effect_MarkDamagedOnZeroTick}};
 
+/* D_801EFCBC */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_TyphoonSpiralRun};
 
 static u16 D_801EFCC0[16] = {0x0002, 0x0006, 0x000D, 0x000B, 0x0000, 0x0008, 0x0004, 0x000C, 0x0001, 0x0007, 0x0003, 0x0005, 0x000E, 0x000A, 0x0009, 0x000F};

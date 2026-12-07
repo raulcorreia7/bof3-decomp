@@ -2,6 +2,7 @@
 #include "engine/game/00/game_00.h"
 
 /* returns the index of the handler row of g_GameAreaId, or WORLD_MAP_REGION_COUNT when no row matches. */
+/* func_8019A194 */
 MATCH u8 WorldMap_FindRegion(void) {
     s32 count;
     s32 offset;
@@ -62,6 +63,7 @@ MATCH void WorldMap_DrawClouds(void) {
     g_WorldMapRegions[WorldMap_FindRegion() & BYTE_MASK].clouds();
 }
 
+/* func_8019A3B8 */
 MATCH void Actor_ScreenSpriteUpdate(void) {
     g_ActorScreenSpriteModeHandlers[SELF(Actor)->header.mode]();
 }
@@ -69,6 +71,7 @@ MATCH void Actor_ScreenSpriteUpdate(void) {
 /* The retail leaves the work pointer in $a1 at this call. */
 
 /* FAKE: retail reads the screen origin as unsigned halfwords (lhu). */
+/* func_8019A3FC */
 MATCH void Actor_ScreenSpriteStart(void) {
     Actor* work;
     Actor* other;
@@ -120,10 +123,12 @@ MATCH void Actor_ScreenSpriteStart(void) {
     SELF(Actor)->header.mode = 1;
 }
 
+/* func_8019A53C */
 MATCH void Actor_ScreenSpriteTypeUpdate(void) {
     g_ActorScreenSpriteTypeHandlers[SELF(Actor)->vars[3]]();
 }
 
+/* func_8019A580 */
 MATCH void Actor_ScreenSpriteBlink(void) {
     Actor* work;
     Actor* next;
@@ -146,6 +151,7 @@ MATCH void Actor_ScreenSpriteBlink(void) {
     }
 }
 
+/* func_8019A630 */
 MATCH void Actor_ScreenSpritePlayOnce(void) {
     Actor* work;
     Actor* next;
@@ -163,6 +169,7 @@ MATCH void Actor_ScreenSpritePlayOnce(void) {
     Area_AddGridActor();
 }
 
+/* func_8019A6AC */
 MATCH void Actor_ScreenSpriteFade(void) {
     Actor* actor;
 
@@ -189,6 +196,7 @@ MATCH void Actor_ScreenSpriteFade(void) {
     }
 }
 
+/* func_8019A7D4 */
 MATCH void Actor_ScreenSpriteEnd(void) {
     Actor* work;
 
@@ -199,10 +207,12 @@ MATCH void Actor_ScreenSpriteEnd(void) {
     Actor_Clear();
 }
 
+/* func_8019A804 */
 MATCH void Actor_ScreenSpriteDriftUpdate(void) {
     g_ActorScreenSpriteDriftModeHandlers[SELF(Actor)->header.mode]();
 }
 
+/* func_8019A848 */
 MATCH void Actor_ScreenSpriteDriftTypeUpdate(void) {
     Actor* work;
 

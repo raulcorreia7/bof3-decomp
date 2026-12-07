@@ -7,12 +7,14 @@ void (*g_ShopMessageStepHandlers[SHOP_PANEL0_STATE_COUNT])() = {
     UI_PanelSlideInTaskTop_801E2988,
 };
 
+/* D_801E5DC0 */
 Callback g_ShopCommandsStepHandlers[SHOP_PANEL2_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_CommandsPanelSlideOut,
     Menu_AdvancePanelY,
 };
 
+/* D_801E5DCC */
 Callback g_ShopZennyStepHandlers[SHOP_PANEL1_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_ZennyPanelSlideOut,
@@ -21,6 +23,7 @@ Callback g_ShopZennyStepHandlers[SHOP_PANEL1_STATE_COUNT] = {
 
 u16 D_801E5DD8[2] = { 0x0070, 0x0000 };
 
+/* D_801E5DDC */
 Callback g_ShopEquipStatStepHandlers[SHOP_PANEL5_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_EquipStatPanelRetreatX,
@@ -29,12 +32,14 @@ Callback g_ShopEquipStatStepHandlers[SHOP_PANEL5_STATE_COUNT] = {
     Shop_EquipStatPanelSlideToMember,
 };
 
+/* D_801E5DF0 */
 Callback g_ShopEquipmentStepHandlers[SHOP_PANEL6_STATE_COUNT] = {
     Menu_IdleStep,
     Menu_RetreatPanelX,
     Shop_EquipmentPanelSlideRight,
 };
 
+/* D_801E5DFC */
 Callback g_ShopItemsStepHandlers[SHOP_PANEL7_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_ItemsPanelSlideOut,
@@ -52,6 +57,7 @@ u8 D_801E5E1C[0x10] = {
     0x16, 0x00, 0x00, 0x00,
 };
 
+/* D_801E5E2C */
 Callback g_ShopInventoryStepHandlers[SHOP_PANEL9_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_InventoryPanelSlideOut,
@@ -63,6 +69,7 @@ u8 D_801E5E38[0x10] = {
     0x16, 0x00, 0x00, 0x00,
 };
 
+/* D_801E5E48 */
 Callback g_ShopAbilityStockStepHandlers[SHOP_PANEL11_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_AbilityStockPanelSlideOut,
@@ -71,6 +78,7 @@ Callback g_ShopAbilityStockStepHandlers[SHOP_PANEL11_STATE_COUNT] = {
     UI_PanelSlideLeft,
 };
 
+/* D_801E5E5C */
 Callback g_ShopSkillListStepHandlers[SHOP_PANEL12_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_SkillListPanelSlideOut,
@@ -79,22 +87,26 @@ Callback g_ShopSkillListStepHandlers[SHOP_PANEL12_STATE_COUNT] = {
     Shop_SkillListPanelSlideRight,
 };
 
+/* D_801E5E70 */
 Callback g_ShopCharacterStepHandlers[SHOP_PANEL13_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_CharacterPanelRetreatX,
     Shop_CharacterPanelSlideRight,
 };
 
+/* D_801E5E7C */
 SpriteRunPart g_MenuSortWindowHeader[12] = {
     {0, 0, 11}, {1, 0, 12}, {4, 0, 1}, {5, 0, 1},
     {6, 0, 1}, {7, 0, 1}, {8, 0, 1}, {9, 0, 1},
     {10, 0, 9}, {12, 0, 10}, {13, 0, 3}, {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E5EA0 */
 SpriteRunPart g_MenuSortRowFrame[3] = {
     {0, 0, 4}, {13, 0, 8}, {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E5EAC */
 SpriteRunPart g_MenuSortWindowFooter[15] = {
     {0, 0, 5}, {1, 0, 6}, {2, 0, 6}, {3, 0, 6},
     {4, 0, 6}, {5, 0, 6}, {6, 0, 6}, {7, 0, 6},
@@ -125,6 +137,7 @@ static struct {
     { 1, 2, 3, 0, 0, 0, 0 },
 };
 
+/* D_801E5F14 */
 Callback g_ShopPanel15StepHandlers[SHOP_PANEL15_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_Panel15Step1,
@@ -132,28 +145,33 @@ Callback g_ShopPanel15StepHandlers[SHOP_PANEL15_STATE_COUNT] = {
     Shop_Panel15SlideLeft,
 };
 
+/* D_801E5F24 */
 Callback g_ShopCueStepHandlers[SHOP_PANEL16_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_CuePanelSlideOut,
     Shop_CuePanelSlideLeft,
 };
 
+/* D_801E5F30 */
 Callback g_ShopPanel17StepHandlers[SHOP_PANEL17_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_Panel17SlideDown,
     Shop_Panel17Step2,
 };
 
+/* D_801E5F3C */
 Callback g_ShopSkillInkCountStepHandlers[SHOP_PANEL18_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_SkillInkCountPanelSlideOut,
     Shop_SkillInkCountPanelSlideLeft,
 };
 
+/* D_801E5F48 */
 SpriteRunPart g_ShopMasterLine1Run[4] = {
     {0, 0, 11}, {1, 0, 20}, {2, 0, 12}, {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E5F54 */
 SpriteRunPart g_ShopMasterLine2Run[4] = {
     {10, 0, 9}, {12, 0, 10}, {13, 0, 21}, {0, 0, SPRITE_RUN_END},
 };
@@ -253,6 +271,7 @@ u8 *D_801E5FC0[17] = {
 u32 unk_801E6004[2] = { 0xA4120A13, 0x00000000 };
 
 /* Portrait cells by portrait index, read by Shop_DrawPortraitSprite; the same cells as g_MenuPortraitAtlas. */
+/* D_801E600C */
 MenuPortraitSprite g_ShopPortraitAtlas[12] = {
     {120, 0, 176, 2},  {40, 48, 240, 2}, {80, 0, 32, 2},   {160, 0, 192, 2},  {200, 0, 208, 2}, {40, 0, 0, 2},
     {80, 48, 208, 1},  {0, 0, 16, 2},    {120, 48, 224, 1}, {120, 0, 176, 2},  {0, 48, 224, 2},  {160, 48, 240, 1},
@@ -297,6 +316,7 @@ static struct {
     u8 pad_59[3];
 } PACKED sShopState = { 0 };
 
+/* D_801E6098 */
 SaveSlotRow g_SaveSlots[3] = { 0 };
 
 static struct {

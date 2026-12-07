@@ -304,6 +304,7 @@ MATCH static void BMagic_ShieldDrawGem(void) {
     Battle_CellAddPrims(x, y, depths, start, 4, sizeof(POLY_G3), 0);
 }
 
+/* func_801F0BA8 */
 MATCH static void BMagic_SetXFixed(s32 radius) {
     POLY_G3* poly;
     s32      tpage;

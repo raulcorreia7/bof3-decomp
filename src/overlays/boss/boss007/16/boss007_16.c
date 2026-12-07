@@ -66,6 +66,7 @@ MATCH void Boss_DoNothing_800C1A04(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C1A44 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     u8* text;
     u8* message_state;
@@ -130,6 +131,7 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
+/* func_800C1CB4 */
 MATCH static void Boss_ChooseBattleEnding(void) {
     u8* result;
 
@@ -151,20 +153,26 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_EndBattle.inc.c"
 
+/* D_800C1D78 */
 u8 g_BossEnemyScript[12] = {0x01, 0x88, 0x01, 0x87, 0x01, 0x89, 0x01, 0x83, 0x01, 0x88, 0x00, 0x00};
 
 u8 D_800C1D84[12] = {0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x00};
 
+/* D_800C1D90 */
 u16 g_BossEnemyActions[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
 u16 D_800C1D98[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 
+/* D_800C1DA0 */
 Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                                    Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
+/* D_800C1DD0 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C18FC, Boss_DoNothing_800C1904};
 
+/* D_800C1DDC */
 Callback g_BossModeEnemy2Handlers[12] = {func_800C1950,         Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                                          Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
+/* D_800C1E0C */
 Callback g_BossEnemyScriptEnemy2ModeHandlers[3] = {Boss_DoNothing_800C19EC, func_800C19F4, Boss_DoNothing_800C1A04};

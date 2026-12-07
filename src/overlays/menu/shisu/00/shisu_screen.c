@@ -14,6 +14,7 @@ MATCH void Menu_UpdateShisuStep(void) {
     SYS_DISPATCH_BYTE(g_ShisuStepHandlers, g_MenuStep.step);
 }
 
+/* func_801D0DBC */
 MATCH void Shisu_Begin(void) {
     Shisu_CountIngredients();
     g_ShisuIngredients.command      = 0;
@@ -40,6 +41,7 @@ MATCH void Menu_UpdateShisuStep1(void) {
     SYS_DISPATCH_BYTE(g_ShisuStep1SubStepHandlers, g_MenuStep.sub_step);
 }
 
+/* func_801D0E88 */
 MATCH void Shisu_FadeInStart(void) {
     u8* counter;
 
@@ -49,6 +51,7 @@ MATCH void Shisu_FadeInStart(void) {
     *counter += 1;
 }
 
+/* func_801D0EC4 */
 MATCH void Shisu_FadeInWait(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     if (WINDOW_EFFECT_IDLE()) {
@@ -65,6 +68,7 @@ MATCH void Menu_UpdateShisuStep3(void) {
     SYS_DISPATCH_BYTE(g_ShisuStep3SubStepHandlers, g_MenuStep.sub_step);
 }
 
+/* func_801D0F60 */
 MATCH void Shisu_FadeOutStart(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     UI_ModeSet(UI_MODE_FAST_FADE_OUT);
@@ -76,6 +80,7 @@ MATCH void Shisu_FadeOutStart(void) {
     }
 }
 
+/* func_801D0FAC */
 MATCH void Shisu_FadeOutWait(void) {
     if (WINDOW_EFFECT_IDLE()) {
         u8* step = &g_MenuStep.step;
@@ -90,6 +95,7 @@ MATCH void Shisu_FadeOutWait(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
 }
 
+/* func_801D1018 */
 MATCH void Shisu_End(void) {
     if (g_ShisuIngredients.rounds != 0) {
         Item_Remove(ITEM_CATEGORY_ITEM, ITEM_MACKEREL, g_ShisuIngredients.used[0], 0);
@@ -134,6 +140,7 @@ MATCH void Menu_UpdateShisuStep2(void) {
 }
 
 /* Reads the command row input: left and right flip mix or leave, up and down open the ingredient list. */
+/* func_801D11F4 */
 MATCH void Shisu_RunCommandMenu(void) {
     u16* input;
     u8*  step;
@@ -197,6 +204,7 @@ MATCH void Shisu_RunCommandMenu(void) {
     Shisu_UpdateTopping();
 }
 
+/* func_801D14C0 */
 MATCH void Shisu_RunIngredientMenu(void) {
     volatile u16* input;
     s32           buttons;
@@ -344,6 +352,7 @@ MATCH void func_801D1910(void) {
 }
 
 /* Copies the equipped item's status values onto the equip list's title row. */
+/* func_801D1964 */
 MATCH void Shisu_StartColorFade(void) {
     if ((D_801DA0C6 != 0) && (D_801DA04E != 0)) {
         D_801DA0C0.header.mode = 4;
@@ -403,6 +412,7 @@ MATCH void func_801D1A20(void) {
 }
 
 /* Fades the topping and base tints down to their own colours, 8 levels a frame, then opens the next round. */
+/* func_801D1B58 */
 MATCH void Shisu_StepColorFade(void) {
     u8* fade;
     u8  level;
@@ -440,6 +450,7 @@ MATCH static void Shisu_CountIngredients(void) {
 }
 
 /* Places the four shisu panels and points the ingredient list at the item counts. */
+/* func_801D1D1C */
 MATCH static void Shisu_OpenPanels(void) {
     g_UIPanelTasks[0].active               = 0;
     g_UIPanelTasks[0].panel                = 1;
@@ -471,6 +482,7 @@ MATCH static void Shisu_OpenPanels(void) {
     g_UIPanelTasks[3].item_table           = (s32)&g_ShisuIngredients;
 }
 
+/* func_801D1E34 */
 MATCH static void Shisu_ClosePanels(void) {
     FIELD(u8, g_UIPanelTasks, 0x0) = 0;
     g_UIPanelTasks[1].state        = 1;
@@ -478,6 +490,7 @@ MATCH static void Shisu_ClosePanels(void) {
     g_UIPanelTasks[3].state        = 1;
 }
 
+/* func_801D1E60 */
 MATCH static s32 Shisu_GetToppingSize(void) {
     u32 value = D_80144FF9;
 
@@ -506,6 +519,7 @@ MATCH static s32 Shisu_GetToppingSize(void) {
 }
 
 /* Scores the mix: four ratios clamped at 0, then their weighted total in D_801DA044. */
+/* func_801D1EE8 */
 MATCH static u8 Shisu_ScoreDish(void) {
     s32  denominator;
     s32  numerator;
@@ -682,6 +696,7 @@ MATCH void func_801D2308(void* record) {
 }
 
 /* Sets the base and topping models at the scroll target, full size, unturned and neutral-tinted. */
+/* func_801D27BC */
 MATCH static void Shisu_InitModels(void) {
     s32*  scroll_x;
     s32*  scroll_y;
@@ -722,6 +737,7 @@ MATCH static void Shisu_InitModels(void) {
 }
 
 /* Draws the base model with its tint shifted by the vinegar used, then restores the tint. */
+/* func_801D2978 */
 MATCH void Shisu_UpdateBaseScale(void) {
     s8 amount;
     u8 saved[3];

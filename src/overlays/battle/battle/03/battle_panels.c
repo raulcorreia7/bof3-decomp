@@ -28,6 +28,7 @@ static void Battle_DrawIcon(u8 clut_index, u16 x, u16 y, u16 width, u8 height, u
 
 /* Draws one battle panel per party member: the frame, the member's name and
  * status glyph, the HP and AP values and the rails around the row. */
+/* func_801D750C */
 MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
     s16 column_x;
     s8  clut;
@@ -167,6 +168,7 @@ MATCH void Battle_DrawMessagePanelFrame(s32 x, s32 y) {
     Battle_DrawBevelFrame(x, y, 3, BATTLE_BEVEL_MESSAGE_TOP, 0x115);
 }
 
+/* func_801D8090 */
 MATCH static void Battle_DrawSmallPanelFrame(s32 x, s32 y) {
     Battle_DrawBevelFrame(x, y, 6, BATTLE_BEVEL_SMALL_TOP, 0x45);
 }
@@ -208,6 +210,7 @@ MATCH void func_801D8450(u32 panel_index) {
 }
 
 /* Draws an enemy's name panel: the two-pass frame around the name and the dimmer lower band. */
+/* func_801D8690 */
 MATCH void Battle_DrawEnemyPanel(s16 x, s16 y, s32 slot) {
     s16 color_r;
     s16 color_g;
@@ -247,6 +250,7 @@ MATCH void Battle_DrawEnemyPanel(s16 x, s16 y, s32 slot) {
     Battle_DrawLine((s16)(x + 2), (s16)(y + 0x12), (s16)(x + 0x49), (s16)(y + 0x12), color_r, color_g, color_b);
 }
 
+/* func_801D8AE4 */
 MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
     u8  index;
     u16 color;

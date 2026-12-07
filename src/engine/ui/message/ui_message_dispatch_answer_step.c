@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Dispatches the selection byte g_UIMessageWindow.step_id through the handler table at 0x34 of the current g_AreaLoads bank record (ids below 0x80) or UI_MessageDispatchStep, then sets owner mode 3: a pending area request latches mode 1 and advances g_UIMessageStep, a cleared one latches 7. */
+/* func_8015136C */
 MATCH void UI_MessageDispatchAnswerStep(void) {
     u8 id;
 
@@ -12,11 +13,11 @@ MATCH void UI_MessageDispatchAnswerStep(void) {
     }
 
     g_UIPanelTasks[1].state = 3;
-    if (g_UIMessageRequest != MESSAGE_NONE) {
+    if (g_UIMessageState.request != MESSAGE_NONE) {
         g_UIPanelTasks[0].state = 1;
-        g_UIMessageStep         = g_UIMessageStep + 1;
+        g_UIMessageState.step   = g_UIMessageState.step + 1;
     } else {
-        g_UIMessageStep = 7;
+        g_UIMessageState.step = 7;
     }
-    D_801490B8[0] = 0;
+    g_UIMessageState.phase = 0;
 }

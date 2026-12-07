@@ -2,6 +2,7 @@
 
 /* func_801ABA24 */
 /* Runs one facing-script opcode. */
+/* func_801ABA24 */
 MATCH u8 Script_OpsRunFace(ScriptState* sub, ScriptStream target, u8 value) {
     u8  action;
     u8  result;

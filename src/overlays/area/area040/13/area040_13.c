@@ -30,6 +30,7 @@ MATCH static void Area_NudgeActorX(void) {
     }
 }
 
+/* func_801F2CB4 */
 MATCH static void Area_ChoiceSetGateFlag5(void) {
     u8* flags;
 
@@ -75,6 +76,7 @@ MATCH static void Area_ChoiceSetGateFlag9(void) {
     }
 }
 
+/* func_801F2E24 */
 MATCH static void Area_ChoiceSetGateFlag8(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
@@ -84,6 +86,7 @@ MATCH static void Area_ChoiceSetGateFlag8(void) {
     }
 }
 
+/* func_801F2E78 */
 MATCH static s32 Area_GateUpdateCells(void) {
     s32 value;
     s32 value2;
@@ -114,11 +117,12 @@ MATCH static s32 Area_GateUpdateCells(void) {
     return 0;
 }
 
+/* func_801F2F80 */
 MATCH static void Area_AnswerStartPuzzle(void) {
     u16* request;
     s8*  mode;
 
-    request  = &g_UIMessageRequest;
+    request  = &g_UIMessageState.request;
     *request = MESSAGE_NONE;
     if (MENU_SELECTION_IDLE()) {
         if (g_Game.members[0].chr.character_id != CHAR_ID_GARR) {
@@ -143,6 +147,7 @@ MATCH static void Area_AnswerStartPuzzle(void) {
 
 #include "overlays/area/shared/UI_MessageClear.inc.c"
 
+/* func_801F30B8 */
 MATCH static s32 Area_PuzzleTileLit(s32 x, s32 y) {
     s16  dx;
     s16  dy;
@@ -197,6 +202,7 @@ MATCH static s32 Area_PuzzleTileLit(s32 x, s32 y) {
     return 0;
 }
 
+/* func_801F3254 */
 MATCH void Area_PuzzleRun(void) {
     u16  held;
     u16* input;
@@ -241,6 +247,7 @@ MATCH void Area_PuzzleRun(void) {
     }
 }
 
+/* func_801F3400 */
 MATCH s32 Area_PuzzleArriveHook(s32 x, s32 y) {
     s32 i;
     s32 j;
@@ -291,6 +298,7 @@ MATCH s32 Area_PuzzleArriveHook(s32 x, s32 y) {
     return 0;
 }
 
+/* func_801F3570 */
 MATCH static s32 Area_IsPuzzleSolved(void) {
     u8 row;
     u8 column;
@@ -314,6 +322,7 @@ MATCH static s32 Area_IsPuzzleSolved(void) {
     return 1;
 }
 
+/* func_801F369C */
 MATCH static void Area_PuzzleClearGrid(void) {
     s8 row;
     s8 col;
@@ -385,6 +394,7 @@ MATCH static void Area_DrawMarkedCellQuads(void) {
     }
 }
 
+/* func_801F3A00 */
 MATCH static void Area_PuzzleInitCells(void) {
     u8* mode;
     u8  y;

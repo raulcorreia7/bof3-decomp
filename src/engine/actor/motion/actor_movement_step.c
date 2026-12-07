@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Seeds the work area from the selected handler entry: the size byte sets the hold counter and the two velocity dividers, and mode 2 instead publishes the direction vector into the movement globals. */
+/* func_8015C2D4 */
 MATCH s8 Actor_MovementInit(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, s32 flags) {
     u8  size;
     s32 abs_x;
@@ -47,6 +48,7 @@ MATCH s8 Actor_MovementInit(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_
 }
 
 /* It keeps the larger ground height in the z integer, and when counter runs out it writes 0x10 divided by the byte from g_RouteSpeedScale into counter, or calls Actor_ApplyVelocity and sets unk_04 to 3. */
+/* func_8015C540 */
 MATCH s8 Actor_MovementStep(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
     Actor* work;
     s32    speed;

@@ -1,5 +1,6 @@
 /* func_801F5418 (area104/14), func_801F595C (area121/14) */
 /* Appends one textured torch gauge bar to the primitive cursor. */
+/* func_801F5418 (area104), func_801F595C (area121) */
 MATCH static void Area_TorchGaugeDrawBar(s32 width, s32 palette) {
     POLY_FT4*       prim;
     TorchGaugeCells cells;
@@ -31,6 +32,7 @@ MATCH static void Area_TorchGaugeDrawBar(s32 width, s32 palette) {
 
 /* func_801F555C (area104/14), func_801F5AA0 (area121/14) */
 /* Draws the torch gauge frame sprite for one row. */
+/* func_801F555C (area104), func_801F5AA0 (area121) */
 MATCH static void Area_TorchGaugeDrawSprite(s16 x, s16 y, u8 row) {
     SPRT* sprite;
 

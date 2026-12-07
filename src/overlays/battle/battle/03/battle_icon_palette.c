@@ -5,6 +5,7 @@
 
 /* In-overlay dispatch targets (split assembly units). */
 
+/* D_801D0C64 */
 BattleIconPalette g_BattleIconPalette = {
     0x08, 0x09, 0x08, 0x09, 0x08, 0x08, 0x08,
 };
@@ -17,6 +18,7 @@ char D_801D0C74[] = "%4d";
 
 s8 D_801D0C78[] = "%3d";
 
+/* D_801D0C7C */
 DamageSpread g_BattleDamageSpread = {
     {50, 50, 50, 50, 60, 60, 60, 70},
 };

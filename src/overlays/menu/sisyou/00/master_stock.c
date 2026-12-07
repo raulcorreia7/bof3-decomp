@@ -2,6 +2,7 @@
 #include "sisyou_00.h"
 #include "menu/save_data.h"
 
+/* func_801D0C18 */
 MATCH static void Menu_ResetMasterPanel(void) {
     g_MenuMasterStep         = MASTER_STEP_START;
     g_MenuMasterSubStep      = 0;
@@ -217,4 +218,5 @@ MATCH void func_801D12FC(void) {
     }
 }
 
+/* D_801D0C00 */
 static const MasterMenuOverlayHeader s_MasterMenuOverlayHeader = {{0x1F}, "%3d", "%3d/   ", "   /%3d"};

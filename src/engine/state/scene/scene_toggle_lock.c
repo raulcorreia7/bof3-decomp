@@ -21,6 +21,7 @@ MATCH void Scene_StepToggleLock(void) {
 
 /* func_8019ABB0 */
 /* Sets scene flag 28 and spawns the actor that clears it after the given frames. */
+/* func_8019ABB0 */
 MATCH void Scene_StartToggleLock(s32 frames) {
     u8 index;
 

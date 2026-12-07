@@ -6,6 +6,7 @@ static void func_801B0C88(void);
 
 /* func_801B00F8 */
 /* Runs the leader's frame: the per-frame helper, the countdown byte, then the mode handler. */
+/* func_801B00F8 */
 MATCH void Party_UpdateLeader(void) {
     u8 countdown;
 
@@ -18,6 +19,7 @@ MATCH void Party_UpdateLeader(void) {
     g_PartyLeaderModeHandlers[SELF(Actor)->header.mode]();
 }
 
+/* func_801B016C */
 MATCH void Party_LeaderStart(void) {
     Actor* work;
     Actor* work2;
@@ -56,6 +58,7 @@ MATCH void Party_LeaderStart(void) {
     ACTOR_CLEAR_STEP();
 }
 
+/* func_801B0320 */
 MATCH void Party_LeaderRun(void) {
     Callback handler = g_PartyLeaderStepHandlers[SELF(Actor)->header.step];
     handler();

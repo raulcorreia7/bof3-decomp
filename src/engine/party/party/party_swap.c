@@ -3,6 +3,7 @@
 #include "menu/save_data.h"
 
 /* The battler rows embed the character record as `chr`; byte 0x79 indexes g_CharSlot and `character_index` stores the mapped record id. */
+/* func_801BE738 */
 MATCH void Party_MemberSwap(u32 slot_a, u32 slot_b, u32 skip_state) {
     Party_BattlersSwapRows(slot_a & BYTE_MASK, slot_b & BYTE_MASK, skip_state & BYTE_MASK);
 
@@ -19,6 +20,7 @@ MATCH void Party_MemberSwap(u32 slot_a, u32 slot_b, u32 skip_state) {
     g_GameState->character_index = g_CharSlot[g_GameState->chr.character_id];
 }
 
+/* func_801BE920 */
 MATCH void Party_BattlersSwapRows(s32 slot_a, s32 slot_b, s32 skip_state) {
     u8  val_b;
     s32 val_w;

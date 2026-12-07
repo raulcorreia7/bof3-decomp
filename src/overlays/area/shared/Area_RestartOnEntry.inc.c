@@ -2,8 +2,7 @@
  * counting the timer down; at zero it clears the reset flag and moves the
  * handler to mode 3.
  */
-/* func_801F3228 (area115), func_801F323C (area121), func_801F3194 (area151), func_801F30E8 (area152),
-   func_801F3158 (area033) */
+/* func_801F30E8 (area152), func_801F3158 (area033), func_801F3194 (area151), func_801F3224 (area016, area045), func_801F3228 (area115), func_801F323C (area121), func_801F3258 (area087), func_801F325C (area065), func_801F32E8 (area104), func_801F3D88 (area088) */
 MATCH void Area_WidenActor(void) {
     Actor* work;
     Actor* reload;
@@ -30,8 +29,7 @@ MATCH void Area_WidenActor(void) {
  * area id, arms the restart: byte 0x48 with 2, byte 0x09 with 8 and handler
  * state 4.
  */
-/* func_801F31D4 (area033), func_801F32A4 (area115), func_801F32B8 (area121), func_801F32D8 (area065),
-   func_801F3164 (area152), func_801F3E04 (area088), func_801F3210 (area151) */
+/* func_801F3164 (area152), func_801F31D4 (area033), func_801F3210 (area151), func_801F32A0 (area016, area045), func_801F32A4 (area115), func_801F32B8 (area121), func_801F32D4 (area087), func_801F32D8 (area065), func_801F3364 (area104), func_801F3E04 (area088) */
 MATCH void Area_RequestRestartOnEntryChange(void) {
     Actor* work;
     u8     step;

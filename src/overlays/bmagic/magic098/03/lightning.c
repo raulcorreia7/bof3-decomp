@@ -77,4 +77,5 @@ MATCH static void BMagic_LightningBoltRise(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_ReleaseTarget.inc.c"
 
+/* D_801F0340 */
 Callback g_BMagicEffectModeHandlers[5] = {BMagic_LightningBoltUpdate, Effect_CountDownAndPickRandom, BMagic_LightningBoltRise, Effect_ReleaseTarget, Effect_CountDownByTwoAndEnd};

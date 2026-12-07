@@ -215,7 +215,7 @@ MATCH static void func_801FBC6C(void) {
             break;
 
         case 5:
-            if ((g_UIWindowChannel & 2) != 0) {
+            if ((g_UIMessageState.flags & 2) != 0) {
                 if (g_ScriptVars[0] == 0x5A) {
                     g_ScriptVars[0] = 0;
                     goto reset;
@@ -263,7 +263,7 @@ MATCH static void func_801FBC6C(void) {
             break;
 
         case 24:
-            if ((g_UIWindowChannel & 2) != 0) {
+            if ((g_UIMessageState.flags & 2) != 0) {
                 if (g_ScriptVars[0] == 0x5C) {
                     D_8014865C               = -2;
                     D_80148698               = 1;

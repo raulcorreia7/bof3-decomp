@@ -135,6 +135,7 @@ MATCH static void BMagic_IdentifyRoll(void) {
 }
 
 /* Sets the bit of the targeted enemy's id in g_IdentifiedEnemies. */
+/* func_801EF0B8 */
 MATCH static void Effect_MarkTargetIdentified(void) {
     u8 id;
 
@@ -143,6 +144,7 @@ MATCH static void Effect_MarkTargetIdentified(void) {
 }
 
 /* Whether the bit of the targeted enemy's id is set in g_IdentifiedEnemies. */
+/* func_801EF118 */
 MATCH static bool Effect_TargetIsIdentified(void) {
     u8 id;
 
@@ -219,6 +221,7 @@ MATCH static void func_801EF470(u8 item_id, u8 category, s32 y) {
     }
 }
 
+/* func_801EF590 */
 MATCH static void Effect_DrawText(u8* text, s32 x, s32 y) {
     POLY_FT4* prim;
     s32       mode;

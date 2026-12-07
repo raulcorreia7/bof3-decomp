@@ -5,6 +5,7 @@ static s8 func_801ADC98(void);
 
 /* The slot scanner is entered with a0 still holding the caller's argument, so it is reached through a K&R declaration rather than its typed prototype. */
 
+/* func_801ADAC0 */
 MATCH void Actor_SpawnSceneActor(s8 actor_slot) {
     s8 offset;
 
@@ -35,6 +36,7 @@ MATCH static s8 func_801ADC98(void) {
 
 /* func_801ADCF4 */
 /* Spawns a type 0x32 actor that starts on the actor in the given slot. */
+/* func_801ADCF4 */
 MATCH void Actor_SpawnToss(u8 source_slot) {
     SELF(Actor)->param.value = Actor_FindFreeSpawned();
     if (SELF(Actor)->param.value != GAME_NONE) {

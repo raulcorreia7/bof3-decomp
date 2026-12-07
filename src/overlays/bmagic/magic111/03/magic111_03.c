@@ -186,6 +186,7 @@ MATCH static void func_801EF870(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.inc.c"
 
+/* func_801EF914 */
 MATCH static void Effect_TickOnTimerZero_801EF914(void) {
     PartyMember* work;
 
@@ -203,6 +204,7 @@ MATCH static void func_801EF970(void) {
     EFFECT_DRAW_FULL_SCREEN_QUAD(BMAGIC_LAYER_OVER_BATTLERS);
 }
 
+/* D_801EFA9C */
 Callback g_BMagicEffectModeHandlers[3] = {func_801EF03C, func_801EF158, func_801EF7F8};
 
 static Callback D_801EFAA8[4] = {func_801EF1D4, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};

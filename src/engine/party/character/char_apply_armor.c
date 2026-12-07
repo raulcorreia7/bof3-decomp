@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* For each of the shield, helmet and armor ids. */
+/* func_801658DC */
 MATCH void Char_ApplyArmor(Character* character) {
     u8     type_bytes[3];
     u8*    type;

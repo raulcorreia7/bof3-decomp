@@ -416,6 +416,7 @@ MATCH static void BMagic_MindSwordFlashGrow(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_NextStepOnLastTick.inc.c"
 
+/* func_801F0684 */
 MATCH static void Effect_TickOnTimerZero_801F0684(void) {
     PartyMember* work;
 
@@ -457,11 +458,15 @@ MATCH static void BMagic_MindSwordFlashDraw(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
+/* D_801EEC04 */
 static const StepHandlers6 s_BMagicMindSwordBladeStepHandlers = {
     {BMagic_MindSwordBladeAppear, BMagic_MindSwordBladeSpin, func_801EF0B8, BMagic_MindSwordBladeFly, BMagic_MindSwordBladeBurst, Effect_TickOnTimerZero}};
+/* D_801EEC1C */
 static const StepHandlers3 s_BMagicMindSwordSparkStepHandlers = {{BMagic_MindSwordSparkStart, BMagic_MindSwordSparkGrow, Effect_CountDownTimer}};
+/* D_801EEC28 */
 static const StepHandlers4 s_BMagicMindSwordFlashStepHandlers = {{func_801F05A4, BMagic_MindSwordFlashGrow, Effect_NextStepOnLastTick, Effect_TickOnTimerZero_801F0684}};
 
+/* D_801F0A24 */
 Callback g_BMagicEffectModeHandlers[3] = {BMagic_MindSwordBladeUpdate, BMagic_MindSwordSparkUpdate, BMagic_MindSwordFlashUpdate};
 
 s16 D_801F0A30[4] = {0, 16, 24, 16};

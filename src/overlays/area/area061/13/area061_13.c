@@ -8,20 +8,22 @@ MATCH static void Area_AnswerMasterApprenticeOffer(void) {
 
     sel = g_UIMessageChoice;
     if (sel == 0) {
-        g_SaveData.zenny   = 0;
-        g_UIMessageRequest = MSG_AREA061_MASTER_OFFER_APPRENTICE;
+        g_SaveData.zenny         = 0;
+        g_UIMessageState.request = MSG_AREA061_MASTER_OFFER_APPRENTICE;
     } else {
-        g_UIMessageRequest = MSG_AREA061_MASTER_ASK_QUIT;
-        g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
+        g_UIMessageState.request = MSG_AREA061_MASTER_ASK_QUIT;
+        g_MenuMasterStep         = MASTER_STEP_APPLY_MODE;
     }
 }
 
 /* Area_RingSlotsStart */
+/* func_801F2C50 */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* Area_StepSceneModes */
+/* func_801F2C80 */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }

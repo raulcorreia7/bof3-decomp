@@ -466,6 +466,7 @@ MATCH s32 Area_MyriaChimeraStepHook(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
+/* D_801F431C */
 Callback g_AreaChimeraShardsModeHandlers[3] = {func_801F2C48, Area_ChimeraShardsFall, Area_ClearActor};
 
 TriangleOffset D_801F4328[235] = {
@@ -517,6 +518,7 @@ TriangleOffset D_801F4328[235] = {
     {0x0002, 0x0003, 0x0004, 0x0005}, {0x0205, 0x0804, 0x0006, 0x0007}, {0x0008, 0x0009, 0x0408, 0x0502}, {0x000A, 0x000B, 0x000C, 0x000D}, {0x0205, 0x0804, 0x000E, 0x000F},
     {0x0010, 0x0011, 0x0508, 0x0402}, {0x0014, 0x0015, 0x0016, 0x0017}, {0x0204, 0x0805, 0x0018, 0x0019}, {0x001A, 0x001B, 0x0504, 0x0208}, {0x001E, 0x001F, 0x0020, 0x0021}};
 
+/* D_801F4A80 */
 Callback g_AreaSubStepHandlers[2] = {func_801F3F80, func_801F3FC0};
 
 s8 D_801F4A88[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

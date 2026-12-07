@@ -3,6 +3,7 @@
 
 /* func_801A4914 */
 /* Selects the animation script for the current actor's facing, mirrored by its option flags when route-locked. */
+/* func_801A4914 */
 MATCH void Actor_StartFacingScript(void) {
     Actor* work;
     u8     flags;

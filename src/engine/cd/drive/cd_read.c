@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Syncs the CD reader, retries the pending read, and latches progress on success. */
+/* func_80162E98 */
 MATCH void CD_Read(void) {
     u8* result;
 

@@ -308,13 +308,16 @@ u8 D_801F5268[12] = {
     0x4D, 0x61, 0x6E, 0x69, 0x6C, 0x6C, 0x6F, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
+/* D_801F5274 */
 Callback g_AreaCellTypeStepHandlers[5] = {func_801F3098, func_801F3124, Area_WidenActor, Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
 
+/* D_801F5288 */
 Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_RunStepAndSubStep};
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/g_AreaStepHandlers.inc.c"
 
+/* D_801F52A0 */
 Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_HUDBoxSlideIn, Area_HUDBoxHold, Area_HUDBoxSlideOut};
 
 u8 D_801F52B0[112] = {

@@ -849,6 +849,7 @@ MATCH static void Battle_UpdateGeneStep6(void) {
     g_BattleGeneStep6ModeHandlers[g_Battle.ui_mode]();
 }
 
+/* func_800A602C */
 MATCH static void Battle_GeneEditOpen(void) {
     u8* counter;
     u8  count;
@@ -868,6 +869,7 @@ MATCH static void Battle_GeneEditOpen(void) {
 
 /* @increments the global counter at g_Battle.ui_mode if g_UIPanelTasks[19].pos.vx equals 0xA3.
  */
+/* func_800A60A8 */
 MATCH static void Battle_GeneEditWaitSlide(void) {
     s16*         state;
     volatile u8* counter;
@@ -961,6 +963,7 @@ MATCH static void func_800A60DC(void) {
     }
 }
 
+/* func_800A632C */
 MATCH static void Battle_GeneEditConfirmPrompt(void) {
     s32           decoded;
     u16           pad;
@@ -1002,6 +1005,7 @@ MATCH static void Battle_GeneEditConfirmPrompt(void) {
 /* Four-byte battle slot rows: the gate byte at +0x03 skips the row, the three
  * slot bytes at +0x00..+0x02 index the g_GeneAPCosts value table. */
 
+/* func_800A6488 */
 MATCH static void Battle_GeneEditCopyRow(void) {
     u8* counter = (u8*)&g_Battle.ui_mode;
 
@@ -1012,6 +1016,7 @@ MATCH static void Battle_GeneEditCopyRow(void) {
     *counter                                         = *counter + 1;
 }
 
+/* func_800A65BC */
 MATCH static void Battle_GeneEditLeftListPick(void) {
     /* FAKE: retail keeps the cursor pair base in a2 for every access; cse folds the +2 word into
      * g_BattleTargetCursorCol+2. */
@@ -1100,6 +1105,7 @@ MATCH static void Battle_GeneEditLeftListPick(void) {
 }
 
 /* Sets g_BattlePanelMode to 4, g_UIPanelTasks[19].state to 2, g_Battle.ui_step to 3 and g_Battle.ui_mode to 2. */
+/* func_800A6870 */
 MATCH static void Battle_GeneEditClose(void) {
     g_BattlePanelMode        = 4;
     g_UIPanelTasks[19].state = 2;
@@ -1578,6 +1584,7 @@ MATCH static void Battle_BuildGeneActionList(void) {
     }
 }
 
+/* func_800A7B40 */
 MATCH static s32 Battle_AppendComboIds(u8 combination, u8 count) {
     Character* character;
     u8         limit;
@@ -1785,6 +1792,7 @@ MATCH static void Battle_SetGeneCount(void) {
     }
 }
 
+/* D_800B499C */
 u16* g_BattleDragonArchives[26][2] = {
     {g_BattleDragonArchiveRowsA[0], g_BattleDragonArchiveRowsA[1]},
     {g_BattleDragonArchiveRowsA[2], g_BattleDragonArchiveRowsA[2]},
@@ -1813,6 +1821,7 @@ u16* g_BattleDragonArchives[26][2] = {
     {g_BattleDragonArchiveRowsC[1], g_BattleDragonArchiveRowsC[1]},
     {g_BattleDragonArchiveRowsC[4], g_BattleDragonArchiveRowsC[5]},
 };
+/* D_800B4A6C */
 u16 g_BattleDragonArchiveRowsA[6][20] = {
     {0x0232, 0x0232, 0x0232, 0x0232, 0x0232, 0x0232, 0x0232, 0x0233, 0x0233, 0x0233, 0x0234, 0x0234, 0x0000, 0x0235, 0x0235, 0x0236, 0x0235, 0x0236, 0x0236, 0x0000},
     {0x0237, 0x0237, 0x0237, 0x0237, 0x0237, 0x0237, 0x0237, 0x0238, 0x0238, 0x0238, 0x0239, 0x0239, 0x0000, 0x023A, 0x023A, 0x023B, 0x023A, 0x023B, 0x023B, 0x0000},
@@ -1821,9 +1830,13 @@ u16 g_BattleDragonArchiveRowsA[6][20] = {
     {0x0217, 0x0217, 0x0217, 0x0217, 0x0217, 0x0217, 0x0217, 0x0218, 0x0218, 0x0218, 0x0219, 0x0219, 0x0000, 0x021A, 0x021A, 0x021B, 0x021A, 0x021B, 0x021B, 0x0000},
     {0x021C, 0x021C, 0x021C, 0x021C, 0x021C, 0x021C, 0x021C, 0x021D, 0x021D, 0x021D, 0x021E, 0x021E, 0x0000, 0x021F, 0x021F, 0x0220, 0x021F, 0x0220, 0x0220, 0x0000},
 };
+/* D_800B4B5C */
 u16 g_BattleDragonArchiveSoloA[2] = {0x0221, 0x0000};
+/* D_800B4B60 */
 u16 g_BattleDragonArchiveRowB[20] = {0x0222, 0x0222, 0x0222, 0x0222, 0x0222, 0x0222, 0x0222, 0x0223, 0x0223, 0x0223, 0x0224, 0x0224, 0x0000, 0x0225, 0x0225, 0x0226, 0x0225, 0x0226, 0x0226, 0x0000};
+/* D_800B4B88 */
 u16 g_BattleDragonArchiveSoloB[2] = {0x0227, 0x0000};
+/* D_800B4B8C */
 u16 g_BattleDragonArchiveRowsC[6][20] = {
     {0x0228, 0x0228, 0x0228, 0x0228, 0x0228, 0x0228, 0x0228, 0x0229, 0x0229, 0x0229, 0x022A, 0x022A, 0x0000, 0x022B, 0x022B, 0x022C, 0x022B, 0x022C, 0x022C, 0x0000},
     {0x022D, 0x022D, 0x022D, 0x022D, 0x022D, 0x022D, 0x022D, 0x022E, 0x022E, 0x022E, 0x022F, 0x022F, 0x0000, 0x0230, 0x0230, 0x0231, 0x0230, 0x0231, 0x0231, 0x0000},
@@ -1832,18 +1845,27 @@ u16 g_BattleDragonArchiveRowsC[6][20] = {
     {0x0209, 0x0209, 0x0209, 0x0209, 0x0209, 0x020A, 0x0209, 0x0244, 0x0244, 0x0244, 0x0245, 0x0245, 0x0000, 0x0246, 0x0246, 0x0247, 0x0246, 0x0247, 0x0247, 0x0000},
     {0x020B, 0x020B, 0x020B, 0x020B, 0x020B, 0x020C, 0x020B, 0x024C, 0x024C, 0x024C, 0x024D, 0x024D, 0x0000, 0x024E, 0x024E, 0x024F, 0x024E, 0x024F, 0x024F, 0x0000},
 };
+/* D_800B4C7C */
 u8        g_GeneAPCosts[GENE_ID_COUNT + 2]     = {0x05, 0x05, 0x05, 0x05, 0x05, 0x08, 0x08, 0x08, 0x10, 0x08, 0x08, 0x03, 0x03, 0x08, 0x08, 0x01, 0x10, 0x28, 0x00, 0x00};
+/* D_800B4C90 */
 u8        g_DragonFormMessageIds[28]           = {0x67, 0x6D, 0x6E, 0x6F, 0x64, 0x65, 0x66, 0x64, 0x64, 0x67, 0x6C, 0x68, 0x69, 0x6A,
                                                   0x6B, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x00, 0x00, 0x00};
+/* D_800B4CAC */
 Callback  g_BattleGeneStepHandlers[7]          = {Battle_UpdateGeneLoad,      Battle_OpenMenu,       Battle_UpdateGeneChoice, Battle_UpdateGeneLeftList, Battle_UpdateGeneGrid,
                                                   Battle_UpdateGeneRightList, Battle_UpdateGeneStep6};
+/* D_800B4CC8 */
 Callback  g_BattleGeneLoadModeHandlers[2]      = {Battle_LoadDraArchive, Battle_EndDraLoad};
+/* D_800B4CD0 */
 Callback  g_BattleGeneChoiceModeHandlers[5]    = {Battle_GeneChoicePick, Battle_GeneChoiceEnter, Battle_GeneChoiceClose, Battle_LoadRe2Archive, Battle_EndRe2Load};
+/* D_800B4CE4 */
 Callback  g_BattleGeneLeftListModeHandlers[7]  = {Battle_GeneLeftListBegin,  Battle_GeneLeftListOpen,  Battle_GeneLeftListPick, Battle_GeneLeftListOpenConfirm,
                                                   Battle_GeneLeftListReturn, Battle_GeneLeftListApply, Battle_GeneLeftListQuit};
+/* D_800B4D00 */
 Callback  g_BattleGeneGridModeHandlers[5]      = {Battle_GeneGridBegin, Battle_GeneGridPick, Battle_StartAbilityPose, Battle_GeneGridQuit, Battle_GeneGridEnd};
+/* D_800B4D14 */
 Callback  g_BattleGeneRightListModeHandlers[7] = {Battle_GeneRightListBegin,  Battle_GeneRightListOpen,  Battle_GeneRightListPick, Battle_GeneRightListOpenConfirm,
                                                   Battle_GeneRightListReturn, Battle_GeneRightListApply, Battle_GeneRightListQuit};
+/* D_800B4D30 */
 Callback  g_BattleGeneStep6ModeHandlers[7]     = {Battle_GeneEditOpen,    Battle_GeneEditWaitSlide,    func_800A60DC,       Battle_GeneEditConfirmPrompt,
                                                   Battle_GeneEditCopyRow, Battle_GeneEditLeftListPick, Battle_GeneEditClose};
 static u8 s_gap_800B4D4C[48]                   = {
@@ -1937,6 +1959,7 @@ static u8       s_gap_800B4EDC                = 0x00;
 static u8       s_gap_800B4EDD                = 0x00;
 static u8       s_gap_800B4EDE                = 0x00;
 static u8       s_gap_800B4EDF                = 0x00;
+/* D_800B4EE0 */
 DragonFormStats g_DragonFormStats[21]         = {
     {{30, 25, 25, 15, 15}, {5, 5, 5, 5, 5, 5, 6, 6, 6}}, {{22, 18, 18, 12, 10}, {6, 6, 6, 2, 2, 5, 2, 2, 2}}, {{1, 25, 30, 20, 10}, {6, 6, 6, 6, 6, 3, 6, 6, 6}},
     {{12, 13, 12, 12, 10}, {2, 2, 2, 2, 2, 5, 2, 2, 2}}, {{30, 25, 25, 15, 15}, {5, 5, 5, 5, 5, 5, 6, 6, 6}}, {{10, 10, 10, 10, 10}, {2, 2, 2, 2, 2, 5, 2, 2, 2}},
@@ -1948,6 +1971,7 @@ DragonFormStats g_DragonFormStats[21]         = {
 };
 static u8 s_gap_800B5006                = 0x00;
 static u8 s_gap_800B5007                = 0x00;
+/* D_800B5008 */
 u8        g_BattleFormAbilityIds[21][8] = {{0x83, 0x15, 0x36, 0x00, 0x00, 0x00, 0x00, 0x00}, {0x7A, 0x7B, 0x7C, 0x79, 0x0D, 0x00, 0x00, 0x00}, {0x78, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
                                            {0x83, 0x15, 0x36, 0x00, 0x00, 0x00, 0x00, 0x00}, {0x83, 0x36, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}, {0x78, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
                                            {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}, {0x84, 0x7E, 0x33, 0x00, 0x00, 0x00, 0x00, 0x00}, {0x02, 0x13, 0x05, 0x04, 0x31, 0x1D, 0x9C, 0xDA},

@@ -280,6 +280,7 @@ MATCH void Scene_BandPart1OrbitFade(void) {
     }
 }
 
+/* func_801D165C */
 MATCH static void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask) {
     long     depth;
     long     flag;

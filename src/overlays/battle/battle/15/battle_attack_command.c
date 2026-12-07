@@ -121,5 +121,6 @@ MATCH static void Battle_CancelAttack(void) {
     g_Battle.ui_mode        = 0u;
 }
 
+/* D_800B43B8 */
 Callback g_BattleAttackCommandStepHandlers[7] = {Battle_ShowAttackName,          Battle_UpdateAttackCommandMode, Battle_StartAttackTarget, Battle_SelectAttackEnemyTarget,
                                                  Battle_SelectAttackPartyTarget, Battle_ConfirmAttack,           Battle_CancelAttack};

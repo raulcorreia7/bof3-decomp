@@ -3,6 +3,7 @@
 
 /* func_8019AC34 */
 /* Runs the pan mode of the current type 0x31 actor, then asks for two camera refreshes. */
+/* func_8019AC34 */
 MATCH void Camera_PanZoomUpdate(void) {
     g_CameraZoomPanModeHandlers[SELF(Actor)->header.mode]();
     g_AreaCameraRefreshCount = 2;
@@ -10,6 +11,7 @@ MATCH void Camera_PanZoomUpdate(void) {
 
 /* func_8019AC84 */
 /* Starts the angle pan and sets the per-frame step of the camera z offset toward the actor's target. */
+/* func_8019AC84 */
 MATCH void Camera_PanZoomStart(void) {
     Actor* work;
 
@@ -20,6 +22,7 @@ MATCH void Camera_PanZoomStart(void) {
 
 /* func_8019ACF4 */
 /* Steps the angle pan and moves the camera z offset toward the target, stopping at it. */
+/* func_8019ACF4 */
 MATCH void Camera_PanZoomStep(void) {
     Actor* work;
     s32    pos;
@@ -42,6 +45,7 @@ MATCH void Camera_PanZoomStep(void) {
 
 /* func_8019AD70 */
 /* Sets the camera z offset to the target and ends the angle pan. */
+/* func_8019AD70 */
 MATCH void Camera_PanZoomEnd(void) {
     Actor* work;
 

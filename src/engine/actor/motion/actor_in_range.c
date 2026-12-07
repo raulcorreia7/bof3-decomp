@@ -3,6 +3,7 @@
 
 /* func_801BDD58 */
 /* Returns whether a point lies within reach of an actor record. */
+/* func_801BDD58 */
 MATCH u8 Actor_IsInRange(s32 pos_x, s32 pos_y, s16 z, s32 reach, Actor* record) {
     s32 step_x;
     s32 step_y;
