@@ -2,7 +2,8 @@
 """`check-hazards`: a function's declared signature tells the truth about its callers (host gcc, no disc needed).
 
 Every C source is compiled with the host gcc as `check_c32.py` does, at -O2 with -Wreturn-type, -Wcast-function-type
-and -Wuninitialized. A warning is a site: a function that returns no value its callers read as one, a call through a
+and -Wuninitialized, plus -Wincompatible-pointer-types and -Wint-conversion on an argument and
+-Wimplicit-function-declaration (the SDK headers are skipped). A warning is a site: a function that returns no value its callers read as one, a call through a
 cast to another function type, a value no path sets. The PS1 left the value in a register; a modern compiler does not.
 A site must be a row of config/signature-kept.tsv (`file<TAB>function<TAB>class<TAB>reason`, function `-` at file
 scope); a site with no row, a row with no reason and a row for a site that no longer warns each fail the check, so the
@@ -36,12 +37,18 @@ WARNINGS = [
     "-Wcast-function-type",
     "-Wuninitialized",
     "-Wmaybe-uninitialized",
+    "-Wincompatible-pointer-types",
+    "-Wint-conversion",
+    "-Wimplicit-function-declaration",
 ]
 CLASS = {
     "return-type": "return-type",
     "cast-function-type": "cast-function-type",
     "uninitialized": "uninitialized",
     "maybe-uninitialized": "uninitialized",
+    "incompatible-pointer-types": "argument-type",
+    "int-conversion": "argument-type",
+    "implicit-function-declaration": "implicit-declaration",
 }
 WARNING = re.compile(r"^(\S+?):(\d+):\d+: warning: (.*) \[-W([a-z-]+)\]$")
 IN_FUNCTION = re.compile(r"^\S+: In function '([^']+)':$")
@@ -84,6 +91,12 @@ def parse(stderr: str) -> dict[Site, list[str]]:
         elif TOP.match(line):
             function = "-"
         elif (m := WARNING.match(line)) and m[4] in CLASS:
+            if m[1].startswith("include/psyq/"):
+                continue
+            if CLASS[m[4]] == "argument-type" and not m[3].startswith(
+                "passing argument"
+            ):
+                continue
             if m[4] == "cast-function-type" and sign_only(m[3]):
                 continue
             site = (m[1], function, CLASS[m[4]])
@@ -99,7 +112,7 @@ def scan_unit(unit: str, cache: Path | None) -> dict[Site, list[str]]:
         text = subprocess.run(
             [*base, "-E", unit], capture_output=True, check=False, cwd=ROOT
         ).stdout
-        key = cache / hashlib.sha1(text + b"hazards").hexdigest()
+        key = cache / hashlib.sha1(text + b"hazards2").hexdigest()
         if key.exists():
             return {}
     proc = subprocess.run(

@@ -5,7 +5,7 @@ static const StepHandlers3 D_801EEC1C;
 
 static void BMagic_FirebreathBreathStart(void);
 static void BMagic_FirebreathBreathMoteUpdate(void);
-static void BMagic_FirebreathBreathMoteSetMatrix();
+static void BMagic_FirebreathBreathMoteSetMatrix(void);
 static void BMagic_FirebreathBreathMoteDrawFlare(void);
 static void BMagic_FirebreathBreathMoteDraw(void);
 

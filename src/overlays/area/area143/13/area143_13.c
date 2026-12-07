@@ -7,7 +7,7 @@
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(143);
 
 static void Area_SparkEmittersSeed(void);
-static s32  Area_SparksStep();
+static s32  Area_SparksStep(void);
 static void Area_DragnierSurfaceDrawRing(s32 height, s32 y, s32 flag);
 static void Area_DrawLightPillar(s32* pos);
 

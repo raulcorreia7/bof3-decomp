@@ -42,7 +42,7 @@ void Fairy_InitVillage(void);
    func_801F35BC (area115), func_801F35D0 (area121), func_801F35EC (area087), func_801F35F0 (area065), func_801F367C
    (area104), func_801F3914 (area168), func_801F3958 (area174), func_801F3F84 (area139), func_801F40F0 (area170),
    func_801F411C (area088), func_801F45E0 (area173) */
-void Area_Update();
+void Area_Update(void);
 
 /* Reset the answer message request, then copy the menu selection into the
  * image's byte. */

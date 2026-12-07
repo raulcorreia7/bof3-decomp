@@ -104,7 +104,7 @@ static void func_801F45C8(void);
 static void Area_LiftDrawBeam(void* first, void* second);
 static void Area_LiftBeamTurnMembers(void);
 static void Area_LiftBeamDrawFan(s32 x, s32 y, s16 radius, u16 angle);
-static void Area_LiftDrawBeamBand(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1);
+static void Area_LiftDrawBeamBand(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2);
 
 /* func_801F3A0C */
 MATCH static void Area_SetSceneMode2(void) {
