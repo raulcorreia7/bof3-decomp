@@ -1,4 +1,8 @@
 /* scena03: scenario triggers. */
+#include "game.h"
+
+static s32 Scene_BeginStep6WhenFourFlagsSet(void);
+
 #include "scena03_00.h"
 
 static s32 Scene_ShowMessage(s32 message_index);
