@@ -9,11 +9,11 @@ MATCH void PlChar_ClearFieldMode(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
-MATCH void func_801CF544(void) {
+MATCH static void func_801CF544(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
-MATCH void func_801CF554(void) {
+MATCH static void func_801CF554(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
