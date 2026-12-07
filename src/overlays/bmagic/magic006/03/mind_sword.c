@@ -478,7 +478,8 @@ static const BMagicMindSwordBladeStepHandlers s_BMagicMindSwordBladeStepHandlers
 /* D_801EEC1C */
 static const BMagicMindSwordSparkStepHandlers s_BMagicMindSwordSparkStepHandlers = {{BMagic_MindSwordSparkStart, BMagic_MindSwordSparkGrow, Effect_CountDownTimer}};
 /* D_801EEC28 */
-static const BMagicMindSwordFlashStepHandlers s_BMagicMindSwordFlashStepHandlers = {{BMagic_MindSwordFlashPlace, BMagic_MindSwordFlashGrow, Effect_NextStepOnLastTick, Effect_TickOnTimerZero_801F0684}};
+static const BMagicMindSwordFlashStepHandlers s_BMagicMindSwordFlashStepHandlers = {
+    {BMagic_MindSwordFlashPlace, BMagic_MindSwordFlashGrow, Effect_NextStepOnLastTick, Effect_TickOnTimerZero_801F0684}};
 
 /* D_801F0A24 */
 Callback g_BMagicEffectModeHandlers[3] = {BMagic_MindSwordBladeUpdate, BMagic_MindSwordSparkUpdate, BMagic_MindSwordFlashUpdate};

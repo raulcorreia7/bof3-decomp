@@ -8,10 +8,10 @@ typedef struct BMagicChillEnemyStepHandlers {
     Callback steps[3];
 } BMagicChillEnemyStepHandlers;
 
-static const BMagicChillStepHandlers s_BMagicChillStepHandlers;
+static const BMagicChillStepHandlers      s_BMagicChillStepHandlers;
 static const BMagicChillEnemyStepHandlers s_BMagicChillEnemyStepHandlers;
-static Callback            s_BMagicChillRayStepHandlers[];
-static Callback            s_BMagicChillFlashStepHandlers[];
+static Callback                           s_BMagicChillRayStepHandlers[];
+static Callback                           s_BMagicChillFlashStepHandlers[];
 
 /* func_801EEC24 */
 MATCH static void BMagic_ChillTask(void) {
@@ -356,7 +356,7 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801EEC04 */
-static const BMagicChillStepHandlers s_BMagicChillStepHandlers      = {{BMagic_ChillStart, Effect_CountDownTimerCallSelector, BMagic_ChillWaitChildren, BMagic_ChillSpawnMarks, Effect_StartOnZeroTick}};
+static const BMagicChillStepHandlers s_BMagicChillStepHandlers = {{BMagic_ChillStart, Effect_CountDownTimerCallSelector, BMagic_ChillWaitChildren, BMagic_ChillSpawnMarks, Effect_StartOnZeroTick}};
 /* D_801EEC18 */
 static const BMagicChillEnemyStepHandlers s_BMagicChillEnemyStepHandlers = {{BMagic_ChillEnemyStart, Effect_AddActor, Effect_End}};
 

@@ -12,9 +12,9 @@
 #define BOLT_FLICKER_CELL g_ScratchPad.cells.words[0]
 
 /* The bolt point g_ScratchPadVectors, also read as halfwords, and the scratch words of the bolt. */
-extern s32           D_1F800004;
-extern s32           D_1F800008;
-extern s32           D_1F80000C;
+extern s32                      D_1F800004;
+extern s32                      D_1F800008;
+extern s32                      D_1F80000C;
 /* D_801EEC04 */
 extern BMagicEffectStepHandlers g_BMagicOverlayModeHandlers;
 

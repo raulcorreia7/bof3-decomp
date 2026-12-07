@@ -23,11 +23,11 @@ typedef struct BMagicNueStompJumpStepHandlers {
 } BMagicNueStompJumpStepHandlers;
 
 /* D_801EEC10 */
-static const BMagicNueStompChildStepHandlers s_BMagicNueStompChildStepHandlers = {{BMagic_NueStompChildBegin, BMagic_NueStompChildLeap, BMagic_NueStompChildRise, BMagic_NueStompChildDrop, BMagic_NueStompChildCrouch,
-                                                                  BMagic_NueStompChildBounce, BMagic_NueStompFall, BMagic_NueStompChildStomp, BMagic_NueStompChildLand, BMagic_NueStompChildDim,
-                                                                  BMagic_NueStompChildFade}};
-static void                 BMagic_NueStompEndWhenChildDone_801EFA14(void);
-static void                 BMagic_NueStompJumpStart(void);
+static const BMagicNueStompChildStepHandlers s_BMagicNueStompChildStepHandlers = {{BMagic_NueStompChildBegin, BMagic_NueStompChildLeap, BMagic_NueStompChildRise, BMagic_NueStompChildDrop,
+                                                                                   BMagic_NueStompChildCrouch, BMagic_NueStompChildBounce, BMagic_NueStompFall, BMagic_NueStompChildStomp,
+                                                                                   BMagic_NueStompChildLand, BMagic_NueStompChildDim, BMagic_NueStompChildFade}};
+static void                                  BMagic_NueStompEndWhenChildDone_801EFA14(void);
+static void                                  BMagic_NueStompJumpStart(void);
 
 /* D_801EEC3C */
 static const BMagicNueStompJumpStepHandlers s_BMagicNueStompJumpStepHandlers = {{BMagic_NueStompJumpStart, BMagic_NueStompEndWhenChildDone_801EFA14, Effect_StartPlaying_801EFA84}};

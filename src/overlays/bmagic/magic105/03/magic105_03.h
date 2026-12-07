@@ -14,9 +14,9 @@ ASSERT_SIZE(BMagicKyrieOrbStepHandlers, 0x10);
 /* D_801EEC04 */
 extern BMagicKyrieOrbStepHandlers g_BMagicKyrieModeHandlers;
 /* The x/y speed pairs the step indexes by the work counter. */
-extern s16           D_801F004C[];
+extern s16                        D_801F004C[];
 /* D_801F004E */
-extern s16           g_BMagicKyrieWaveOffsets[];
+extern s16                        g_BMagicKyrieWaveOffsets[];
 /* The ray colours the work counter picks: red, green and blue per row. */
 extern u8                         D_801F005C[][3];
 /* The step handlers the bank-swap runner dispatches. */

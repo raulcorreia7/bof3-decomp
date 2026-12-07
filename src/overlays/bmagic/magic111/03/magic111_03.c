@@ -11,8 +11,8 @@ typedef struct BMagicGridActorStepHandlers {
 
 /* D_801EEC10 */
 static const BMagicGridActorStepHandlers s_BMagicPrismActorStepHandlers = {{BMagic_PrismActorShow, BMagic_PrismActorWait, Effect_End}};
-static Callback            s_BMagicPrismWaveStepHandlers[];
-static Callback            s_BMagicPrismFlashStepHandlers[];
+static Callback                          s_BMagicPrismWaveStepHandlers[];
+static Callback                          s_BMagicPrismFlashStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 

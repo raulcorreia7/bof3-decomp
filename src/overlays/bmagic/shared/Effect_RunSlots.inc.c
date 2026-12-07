@@ -3,9 +3,9 @@
 /* func_801EEC10 */
 MATCH static void Effect_RunSlots(void) {
     MagicModuleStepHandlers handlers = g_BMagicOverlayModeHandlers;
-    PartyMember*  saved_task;
-    PartyMember*  saved_battler;
-    u8            i;
+    PartyMember*            saved_task;
+    PartyMember*            saved_battler;
+    u8                      i;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 

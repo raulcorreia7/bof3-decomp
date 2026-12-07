@@ -356,6 +356,7 @@ MATCH static void BMagic_FocusAuraDrawDisc(void) {
 }
 
 /* D_801EEC10 */
-static const BMagicFocusAuraStepHandlers s_BMagicFocusAuraStepHandlers = {{BMagic_FocusAuraStart, BMagic_FocusAuraGrow, BMagic_FocusAuraSwell, BMagic_FocusAuraBrighten, BMagic_FocusAuraFade, BMagic_FocusAuraEnd}};
+static const BMagicFocusAuraStepHandlers s_BMagicFocusAuraStepHandlers = {
+    {BMagic_FocusAuraStart, BMagic_FocusAuraGrow, BMagic_FocusAuraSwell, BMagic_FocusAuraBrighten, BMagic_FocusAuraFade, BMagic_FocusAuraEnd}};
 /* D_801EEC28 */
 static const BMagicFocusMoteStepHandlers s_BMagicFocusMoteStepHandlers = {{BMagic_FocusMoteStart, BMagic_FocusMoteGrow, Effect_CountDownTimer}};

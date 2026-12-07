@@ -17,7 +17,7 @@ extern BMagicReviveStepHandlers g_BMagicReviveModeHandlers;
 extern Callback                 g_BMagicRevivePillarStepHandlers[];
 /* The number of effects each type spawns. */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect  g_BMagicReviveEffects[];
+extern BattleEffect             g_BMagicReviveEffects[];
 #define BMAGIC_EFFECT_SLOTS g_BMagicReviveEffects
 #define BMAGIC_EFFECT_COUNT 64
 

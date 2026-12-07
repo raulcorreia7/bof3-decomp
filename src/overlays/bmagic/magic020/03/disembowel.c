@@ -357,8 +357,9 @@ MATCH static void BMagic_DisembowelDrawFlash(void) {
 }
 
 /* D_801EEC1C */
-static const BMagicDisembowelLeadStepHandlers s_BMagicDisembowelLeadStepHandlers   = {{BMagic_DisembowelLeadStart, BMagic_DisembowelLeadApproach, BMagic_DisembowelLeadPose, BMagic_DisembowelLeadWaitSlashes,
-                                                                    BMagic_DisembowelLeadDim, BMagic_DisembowelLeadFade, BMagic_DisembowelLeadBrighten, Effect_End}};
+static const BMagicDisembowelLeadStepHandlers   s_BMagicDisembowelLeadStepHandlers   = {{BMagic_DisembowelLeadStart, BMagic_DisembowelLeadApproach, BMagic_DisembowelLeadPose,
+                                                                                         BMagic_DisembowelLeadWaitSlashes, BMagic_DisembowelLeadDim, BMagic_DisembowelLeadFade,
+                                                                                         BMagic_DisembowelLeadBrighten, Effect_End}};
 /* D_801EEC3C */
 static const BMagicDisembowelShadowStepHandlers s_BMagicDisembowelShadowStepHandlers = {{BMagic_DisembowelShadowStart, BMagic_DisembowelShadowApproach, Effect_End_801EFAD4}};
 

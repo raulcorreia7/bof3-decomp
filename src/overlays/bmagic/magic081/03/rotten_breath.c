@@ -11,9 +11,9 @@ typedef struct BMagicRottenBreathCloudStepHandlers {
     Callback steps[3];
 } BMagicRottenBreathCloudStepHandlers;
 
-static const BMagicRottenBreathStepHandlers s_BMagicRottenBreathStepHandlers;
+static const BMagicRottenBreathStepHandlers      s_BMagicRottenBreathStepHandlers;
 static const BMagicRottenBreathCloudStepHandlers s_BMagicRottenBreathCloudStepHandlers;
-static const BMagicRottenBreathStepHandlers s_BMagicRottenBreathMoteStepHandlers;
+static const BMagicRottenBreathStepHandlers      s_BMagicRottenBreathMoteStepHandlers;
 
 /* func_801EEC30 */
 MATCH static void BMagic_UpdateRottenBreath(void) {
@@ -285,7 +285,7 @@ MATCH static void BMagic_RottenBreathMoteDraw(void) {
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* D_801EEC04 */
-static const BMagicRottenBreathStepHandlers s_BMagicRottenBreathStepHandlers      = {{BMagic_RottenBreathStart, BMagic_RottenBreathWaitScript, BMagic_RottenBreathCloudSpawn, BMagic_RottenBreathEnd}};
+static const BMagicRottenBreathStepHandlers      s_BMagicRottenBreathStepHandlers = {{BMagic_RottenBreathStart, BMagic_RottenBreathWaitScript, BMagic_RottenBreathCloudSpawn, BMagic_RottenBreathEnd}};
 /* D_801EEC14 */
 static const BMagicRottenBreathCloudStepHandlers s_BMagicRottenBreathCloudStepHandlers = {{BMagic_RottenBreathCloudStart, BMagic_RottenBreathCloudSpawnMotes, Effect_TickOnZeroTick}};
 

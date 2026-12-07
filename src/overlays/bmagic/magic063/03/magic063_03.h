@@ -13,7 +13,7 @@ ASSERT_SIZE(BMagicSuddenDeathStepHandlers, 0x14);
 
 /* D_801EEC04 */
 extern BMagicSuddenDeathStepHandlers g_BMagicSuddenDeathStepHandlers;
-extern Callback      g_BMagicSuddenDeathBurstStepHandlers[];
+extern Callback                      g_BMagicSuddenDeathBurstStepHandlers[];
 
 /* D_801F0440 */
 extern u8 g_BMagicSuddenDeathOrbits[];

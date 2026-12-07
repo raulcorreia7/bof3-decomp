@@ -92,7 +92,7 @@ static void BMagic_DrawShrinkingRing(void);
 /* func_801EEF8C */
 MATCH static void BMagic_EnlightenRaysUpdate(void) {
     BMagicEnlightenRaysStepHandlers handlers = s_BMagicEnlightenRayStepHandlers;
-    u8            next_09;
+    u8                              next_09;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & BMAGIC_EFFECT_IN_USE) != 0 && SELF(PartyMember)->header.step != 0) {

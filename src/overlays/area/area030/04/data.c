@@ -149,17 +149,19 @@ static u8             s_FishingOpenBracketLabel[4]    = "[[";
 static u8             s_FishingOpenBracketAltLabel[4] = "[[";
 static u8             s_FishingLineOnRocksLabel[28]   = "Line" T_SP "got" T_SP "caught" T_SP "on" T_SP "rocks]";
 static u8             s_FishingLineBrokeLabel[24]     = "Line" T_SP "broke"
-                                                "\x91" T_SP "lure" T_SP "lost]";
+                                                        "\x91" T_SP "lure" T_SP "lost]";
 static u8             s_FishingLureFellLabel[32]      = "Lure" T_SP "fell" T_SP "off"
-                                                "\x91" T_SP "catch" T_SP "got" T_SP "away]";
+                                                        "\x91" T_SP "catch" T_SP "got" T_SP "away]";
 static u8             s_FishingLessThanLabel[4]       = "<";
 /* Fishing prompt and status messages; D_801E1E7C names the text word at +4
  * and D_801E1E80 the palette byte at +8 of a row. */
-static FishingMessage s_FishingMessages[13]    = {
-    {0x0A, {0, 0, 0}, s_FishingCastingLabel, 0x00, 0x0C, {0, 0}},     {0x11, {0, 0, 0}, s_FishingSetRodLabel, 0x02, 0x0C, {0, 0}},         {0x0F, {0, 0, 0}, s_FishingQuitFishingLabel, 0x01, 0x0C, {0, 0}},
-    {0x0C, {0, 0, 0}, s_FishingWindReelLabel, 0x00, 0x0C, {0, 0}},    {0x1D, {0, 0, 0}, s_FishingMoveRodLabel, 0xFF, 0x0C, {0, 0}},        {0x0D, {0, 0, 0}, s_FishingResetLureLabel, 0x01, 0x0C, {0, 0}},
-    {0x02, {0, 0, 0}, s_FishingOpenBracketLabel, 0xFF, 0x0C, {0, 0}}, {0x02, {0, 0, 0}, s_FishingOpenBracketAltLabel, 0xFF, 0x0C, {0, 0}}, {0x19, {0, 0, 0}, s_FishingLineOnRocksLabel, 0xFF, 0x0C, {0, 0}},
-    {0x17, {0, 0, 0}, s_FishingLineBrokeLabel, 0xFF, 0x0C, {0, 0}},   {0x1E, {0, 0, 0}, s_FishingLureFellLabel, 0xFF, 0x0C, {0, 0}},       {0x01, {0, 0, 0}, s_FishingLessThanLabel, 0x00, 0x0C, {0, 0}},
+static FishingMessage s_FishingMessages[13]           = {
+    {0x0A, {0, 0, 0}, s_FishingCastingLabel, 0x00, 0x0C, {0, 0}},     {0x11, {0, 0, 0}, s_FishingSetRodLabel, 0x02, 0x0C, {0, 0}},
+    {0x0F, {0, 0, 0}, s_FishingQuitFishingLabel, 0x01, 0x0C, {0, 0}}, {0x0C, {0, 0, 0}, s_FishingWindReelLabel, 0x00, 0x0C, {0, 0}},
+    {0x1D, {0, 0, 0}, s_FishingMoveRodLabel, 0xFF, 0x0C, {0, 0}},     {0x0D, {0, 0, 0}, s_FishingResetLureLabel, 0x01, 0x0C, {0, 0}},
+    {0x02, {0, 0, 0}, s_FishingOpenBracketLabel, 0xFF, 0x0C, {0, 0}}, {0x02, {0, 0, 0}, s_FishingOpenBracketAltLabel, 0xFF, 0x0C, {0, 0}},
+    {0x19, {0, 0, 0}, s_FishingLineOnRocksLabel, 0xFF, 0x0C, {0, 0}}, {0x17, {0, 0, 0}, s_FishingLineBrokeLabel, 0xFF, 0x0C, {0, 0}},
+    {0x1E, {0, 0, 0}, s_FishingLureFellLabel, 0xFF, 0x0C, {0, 0}},    {0x01, {0, 0, 0}, s_FishingLessThanLabel, 0x00, 0x0C, {0, 0}},
     {0x11, {0, 0, 0}, s_FishingSetRodLabel, 0x02, 0x01, {0, 0}},
 };
 /* Color entries; the two tables are read together with a 3-byte stride. */
@@ -174,21 +176,18 @@ u8 g_FishingPromptSets[9][4] = {
 };
 /* D_801E1F44 */
 Callback g_FishingPromptStepHandlers[13] = {
-    Area_DoNothing,           Fishing_PromptInit,         Fishing_PromptSlideIn,      Fishing_PromptSpawnIcon, Fishing_PromptDrawTitle,
-    Fishing_PromptHoldTitle,  Fishing_DrawPanelHeader,    Fishing_PromptSlideOut,     Fishing_PromptPickText,  Fishing_PromptScrollText,
-    Fishing_PromptGrowGlyphs, Fishing_PromptScrollGlyphs, Fishing_PromptShrinkGlyphs,
+    Area_DoNothing,         Fishing_PromptInit,     Fishing_PromptSlideIn,    Fishing_PromptSpawnIcon,  Fishing_PromptDrawTitle,    Fishing_PromptHoldTitle,    Fishing_DrawPanelHeader,
+    Fishing_PromptSlideOut, Fishing_PromptPickText, Fishing_PromptScrollText, Fishing_PromptGrowGlyphs, Fishing_PromptScrollGlyphs, Fishing_PromptShrinkGlyphs,
 };
 /* D_801E1F78 */
 Callback g_FishingStepHandlers[17] = {
-    Area_DoNothing,          Fishing_InitCursor,        Fishing_StepPanelBack,    Fishing_DrawRodPage,   Fishing_DrawLurePage,
-    Fishing_ShopPageSlideIn, Fishing_CatchPageNext,     Fishing_CatchPageSlideIn, Fishing_CatchPageShow, Fishing_CatchPageIconOut,
-    Fishing_CatchPageIconIn, Fishing_CatchPageSlideOut, Fishing_RecordInit,       Fishing_RecordSlideIn, Fishing_RecordShow,
-    Fishing_RecordSlideOut,  Fishing_UpdateSubStepByMode,
+    Area_DoNothing,        Fishing_InitCursor,       Fishing_StepPanelBack, Fishing_DrawRodPage,      Fishing_DrawLurePage,        Fishing_ShopPageSlideIn,
+    Fishing_CatchPageNext, Fishing_CatchPageSlideIn, Fishing_CatchPageShow, Fishing_CatchPageIconOut, Fishing_CatchPageIconIn,     Fishing_CatchPageSlideOut,
+    Fishing_RecordInit,    Fishing_RecordSlideIn,    Fishing_RecordShow,    Fishing_RecordSlideOut,   Fishing_UpdateSubStepByMode,
 };
 /* D_801E1FBC */
 Callback g_FishingModeModeHandlers[6] = {
-    Fishing_UpdateSubStep_801D576C, Fishing_RunSubStep_801D5C48, Fishing_RunSubStep_801D6000,
-    Fishing_RunSubStep_801D6554, Fishing_RunSubStep_801D69E8, Fishing_RunSubStep_801D6EC4,
+    Fishing_UpdateSubStep_801D576C, Fishing_RunSubStep_801D5C48, Fishing_RunSubStep_801D6000, Fishing_RunSubStep_801D6554, Fishing_RunSubStep_801D69E8, Fishing_RunSubStep_801D6EC4,
 };
 /* D_801E1FD4 */
 Callback g_FishingGuideIntroHandlers[5] = {
@@ -269,7 +268,7 @@ u8                              g_FishingRodLabel[]   = "ROD";
 /* "LURE" read as a word by the cursor draw. */
 /* D_801E21D0 */
 s32                             g_FishingLureLabel    = 0x4552554C;
-static struct FishingMenuLabels s_FishingMenuLabels       = {
+static struct FishingMenuLabels s_FishingMenuLabels   = {
     "EQUIP",
     "GUIDE",
 };
@@ -315,10 +314,9 @@ Callback g_FishingWaitStepHandlers[4] = {
 };
 /* D_801E2268 */
 Callback g_FishingHookedStepHandlers[15] = {
-    Fishing_HookedStart,        Fishing_HookedWaitBanner, Fishing_HookedReel,         Fishing_CatchRecord,
-    Fishing_CatchBarSlideIn,    Fishing_CatchIconSlideIn, Fishing_CatchRowSlideIn,    Fishing_CatchCountLength,
-    Fishing_CatchRankSlideIn,   Fishing_CatchPage,        Fishing_CatchPromptSlideIn, Fishing_CatchWaitConfirm,
-    Fishing_CatchWaitAnyButton, Fishing_CatchChoose,      Fishing_CatchSlideOut,
+    Fishing_HookedStart,        Fishing_HookedWaitBanner, Fishing_HookedReel,         Fishing_CatchRecord,      Fishing_CatchBarSlideIn,
+    Fishing_CatchIconSlideIn,   Fishing_CatchRowSlideIn,  Fishing_CatchCountLength,   Fishing_CatchRankSlideIn, Fishing_CatchPage,
+    Fishing_CatchPromptSlideIn, Fishing_CatchWaitConfirm, Fishing_CatchWaitAnyButton, Fishing_CatchChoose,      Fishing_CatchSlideOut,
 };
 /* D_801E22A4 */
 Callback g_FishingFailStepHandlers[3] = {
@@ -449,10 +447,10 @@ u8 g_FishingManilloLabel[12] = "Manillo";
 u8 g_FishingUnknownLabel[12] = {
     0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C,
 };
-static u8               s_FishingLureState0[4]        = {0x01, 0x00, 0x01, 0x80};
-static u8               s_FishingLureState1[4]        = {0x01, 0x01, 0x80, 0x00};
-static u8               s_FishingLureState2[8]        = {0x01, 0x01, 0x00, 0x01, 0x80, 0x00, 0x00, 0x00};
-static u8               s_FishingLureState3[8]        = {0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x81, 0x00};
+static u8               s_FishingLureState0[4] = {0x01, 0x00, 0x01, 0x80};
+static u8               s_FishingLureState1[4] = {0x01, 0x01, 0x80, 0x00};
+static u8               s_FishingLureState2[8] = {0x01, 0x01, 0x00, 0x01, 0x80, 0x00, 0x00, 0x00};
+static u8               s_FishingLureState3[8] = {0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x81, 0x00};
 /* Four lure label slots; D_801E28F4 and D_801E28F8 are byte views of a row. */
 static FishingLureLabel s_FishingLureLabels[4] = {
     {s_FishingLureState0, 1},

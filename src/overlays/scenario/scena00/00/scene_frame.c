@@ -49,15 +49,10 @@ static void Scene_EnterMineWhelp(void);
 
 static Scene00Tables D_801FC980_Tables = {
     {
-        Scene_InitHoistCable,   Scene_DrawHoistCable,  Scene_ChapterFadeStart,
-        Scene_ChapterFadeIn,    Scene_ChapterFadeHold, Scene_ChapterFadeHold,
-        Scene_ChapterFadeOut,   Scene_InitFuseLine,    Scene_TraceGreyLineDraw,
-        Scene_TraceLinesDraw,   Scene_ClearActor,      Scene_InitCrystalBlades,
-        Scene_ExpandFirstRay,   Scene_ExpandSecondRay, Scene_ExpandThirdRay,
-        Scene_ExpandFourthRay,  Scene_ExpandFifthRay,  Scene_ExpandSixthRay,
-        Scene_ExpandSeventhRay, Scene_ExpandEighthRay, Scene_BladesSpin,
-        Scene_InitSteamPuff,    Scene_DriftSteamLeft,  Scene_RiseSteamPuff,
-        Scene_PlaceWorldSteam,  Scene_RiseWorldSteam,
+        Scene_InitHoistCable, Scene_DrawHoistCable,    Scene_ChapterFadeStart, Scene_ChapterFadeIn,   Scene_ChapterFadeHold,   Scene_ChapterFadeHold, Scene_ChapterFadeOut,
+        Scene_InitFuseLine,   Scene_TraceGreyLineDraw, Scene_TraceLinesDraw,   Scene_ClearActor,      Scene_InitCrystalBlades, Scene_ExpandFirstRay,  Scene_ExpandSecondRay,
+        Scene_ExpandThirdRay, Scene_ExpandFourthRay,   Scene_ExpandFifthRay,   Scene_ExpandSixthRay,  Scene_ExpandSeventhRay,  Scene_ExpandEighthRay, Scene_BladesSpin,
+        Scene_InitSteamPuff,  Scene_DriftSteamLeft,    Scene_RiseSteamPuff,    Scene_PlaceWorldSteam, Scene_RiseWorldSteam,
     },
     0x0C,
     (s8)0xC8,

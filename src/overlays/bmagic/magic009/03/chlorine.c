@@ -6,7 +6,7 @@ typedef struct BMagicChlorineCopyStepHandlers {
 } BMagicChlorineCopyStepHandlers;
 
 static const BMagicChlorineCopyStepHandlers s_BMagicChlorineCopyStepHandlers;
-static Callback            s_BMagicChlorineCloudStepHandlers[];
+static Callback                             s_BMagicChlorineCloudStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_UpdateEffectSteps.inc.c"
 

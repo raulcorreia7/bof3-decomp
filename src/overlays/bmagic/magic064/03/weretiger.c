@@ -17,10 +17,10 @@ typedef struct BMagicWeretigerBurstStepHandlers {
     Callback steps[5];
 } BMagicWeretigerBurstStepHandlers;
 
-static const BMagicWeretigerStepHandlers s_BMagicWeretigerStepHandlers;
-static const BMagicWeretigerChildStepHandlers  s_BMagicWeretigerChildStepHandlers;
+static const BMagicWeretigerStepHandlers      s_BMagicWeretigerStepHandlers;
+static const BMagicWeretigerChildStepHandlers s_BMagicWeretigerChildStepHandlers;
 static const BMagicWeretigerCopyStepHandlers  s_BMagicWeretigerCopyStepHandlers;
-static const BMagicWeretigerBurstStepHandlers  s_BMagicWeretigerBurstStepHandlers;
+static const BMagicWeretigerBurstStepHandlers s_BMagicWeretigerBurstStepHandlers;
 static const BMagicWeretigerCopyStepHandlers  s_BMagicWeretigerImageStepHandlers;
 
 /* func_801EEC7C */
@@ -784,8 +784,8 @@ MATCH static void BMagic_ProjectCell(s32 px, s32 py, AreaCell* out) {
 
 /* D_801EEC10 */
 static const BMagicWeretigerStepHandlers s_BMagicWeretigerStepHandlers = {{BMagic_WeretigerPose, BMagic_WeretigerWaitPose, BMagic_WeretigerFocusActor, BMagic_WeretigerBurst, BMagic_DoNothing,
-                                                              BMagic_WeretigerCopyAlloc, BMagic_WeretigerFreeFadeTarget, BMagic_DoNothing_801EF29C, BMagic_WeretigerLoadForm, BMagic_WeretigerFadeIn,
-                                                              BMagic_WeretigerWaitScript, BMagic_WeretigerReturn}};
+                                                                           BMagic_WeretigerCopyAlloc, BMagic_WeretigerFreeFadeTarget, BMagic_DoNothing_801EF29C, BMagic_WeretigerLoadForm,
+                                                                           BMagic_WeretigerFadeIn, BMagic_WeretigerWaitScript, BMagic_WeretigerReturn}};
 
 /* D_801EEC40 */
 static const BMagicWeretigerChildStepHandlers s_BMagicWeretigerChildStepHandlers = {{BMagic_WeretigerCopyUpdate, BMagic_WeretigerBurstUpdate, BMagic_WeretigerImageUpdate, BMagic_DispatchEffectStep}};
