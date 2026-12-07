@@ -51,8 +51,6 @@ static inline u8* Area_AdvanceRow(s32 actor_index) {
     return work;
 }
 
-/* func_801F4E64 */
-void Area_ZubloRingDraw(s32* center, s32 radius);
 
 /* The party position x the area compares its work position against. */
 extern s32   D_80145EC4;
@@ -112,66 +110,10 @@ static inline void Area_EnterMode1(void) {
         SELF(Actor)->header.mode = (next_mode); \
     }
 
-void Area_BlackShipAmmoniteEnterMode1(void);
-void Area_BlackShipAmmoniteRow0StepDownToMode14(void);
-void Area_BlackShipAmmoniteRow0StepDownToMode18(void);
-void Area_BlackShipAmmoniteRow0StepUpToMode16(void);
-void Area_BlackShipAmmoniteRow1EnterMode1(void);
-void Area_BlackShipAmmoniteRow1StepDownToMode14(void);
-void Area_BlackShipAmmoniteRow1StepDownToMode18(void);
-void Area_BlackShipAmmoniteRow1StepUpToMode16(void);
-void Area_ChaserRestart(void);
-void Area_ChaserRetry(void);
 void Area_ClearActor(void);
-void Area_ClearActor_801F3D48(void);
-void Area_ClearActor_801F3D68(void);
-void Area_ClearActor_801F41B0(void);
-void Area_ClearMode(void);
 void Area_DoNothing(void);
-void Area_DoNothing_801F3D38(void);
-void Area_DoNothing_801F3D40(void);
-void Area_Row0AdvanceMode11(void);
-void Area_Row0AdvanceMode3(void);
-void Area_Row0AdvanceMode5(void);
-void Area_Row0AdvanceMode7(void);
-void Area_Row0AdvanceMode9(void);
-void Area_Row0CountSteps(void);
-void Area_Row0HoldThenMode15(void);
-void Area_Row0HoldThenMode17(void);
-void Area_Row0TestCaughtMode10(void);
-void Area_Row0TestCaughtMode12(void);
-void Area_Row0TestCaughtMode4(void);
-void Area_Row0TestCaughtMode6(void);
-void Area_Row0TestCaughtMode8(void);
-void Area_Row1AdvanceMode11(void);
-void Area_Row1AdvanceMode3(void);
-void Area_Row1AdvanceMode5(void);
-void Area_Row1AdvanceMode7(void);
-void Area_Row1AdvanceMode9(void);
-void Area_Row1CountSteps(void);
-void Area_Row1HoldThenMode15(void);
-void Area_Row1HoldThenMode17(void);
-void Area_Row1TestCaughtMode10(void);
-void Area_Row1TestCaughtMode12(void);
-void Area_Row1TestCaughtMode4(void);
-void Area_Row1TestCaughtMode6(void);
-void Area_Row1TestCaughtMode8(void);
-void Area_StepSceneModes_801F35D4(void);
-void Area_WaitPressRight(void);
 void func_801F2C78(void);
 void func_801F3440(void);
-void func_801F34DC(void);
-void func_801F3D88(void);
-void func_801F3E8C(void);
-void func_801F3F78(void);
-void func_801F40C8(void);
-void Area_BlackShipAmmoniteSeedVelocity(void);
-void Area_ClearActor_801F453C(void);
-void Area_ClearActor_801F46AC(void);
-void Area_ClearActor_801F46CC(void);
-void Area_QuadEmitterEnd(void);
-void Area_QuadEmitterInit(void);
-void Area_QuadEmitterRun(void);
 void Area_TurnSpinEffect(void);
 void Area_ZubloRingFade(void);
 void Area_ZubloRingGrow(void);
