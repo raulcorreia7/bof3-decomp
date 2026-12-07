@@ -8,16 +8,12 @@
 void    EMI_Init(void);
 /* func_80161FDC */
 void    EMI_ArchiveLoad(u32 emi_id);
-/* func_80162160 */
-DiscLba EMI_ArchiveGetSector(EMISlotId emi_id);
 /* func_80162178 */
 void    EMI_ArchiveStart(void);
 /* func_801621E8 */
 void    CD_OnSync(s32 status, u8* result);
 /* func_80162230 */
 void    CD_OnReady(u8 status, u8* result);
-/* func_80162C14 */
-void    EMI_SectorCopy(void);
 /* func_80162CD8 */
 void    EMI_ArchiveEnd(void);
 /* func_80162D00 */
@@ -40,8 +36,6 @@ void    CD_OnRead(void);
 void    CD_Pause(void);
 /* func_80162F88 */
 void    CD_OnPause(void);
-/* func_8016305C */
-void    EMI_UpdateStream(void);
 void    func_80163230(void);
 /* func_80163238 */
 void    EMI_SectorDecompress(void);
@@ -67,6 +61,5 @@ void    EMI_PartyLoadArchives(u8 member_a, u8 member_b, u8 member_c, u8 family);
 void    EMI_ArchiveLoadFamily(u8 index, u8 family);
 void    EMI_PartyLoadCode(u8 member_a, u8 member_b, u8 member_c);
 void    EMI_PartyLoad(u8 member_a, u8 member_b, u8 member_c, u8 family);
-u8      EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c);
 
 #endif

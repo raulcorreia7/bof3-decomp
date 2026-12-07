@@ -1,6 +1,8 @@
 /* The party archive, code and family loads. */
 #include "engine/slus/slus.h"
 
+static u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c);
+
 MATCH void EMI_PartyLoadArchives(u8 member_a, u8 member_b, u8 member_c, u8 family) {
     if (family == 0) {
         EMI_PartyLoadCode(member_a, member_b, member_c);
@@ -44,7 +46,7 @@ rearm:
     EMI_ArchiveLoadFamily(slot, family);
 }
 
-MATCH u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c) {
+MATCH static u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c) {
     s32       i;
     s32       j;
     s32       count;
