@@ -39,7 +39,7 @@ python-downloads = "manual"
 pythonpath = ["tools"]
 testpaths = ["tools/tests"]
 markers = ["slow: tests that compile or decode real payloads; Meson runs them as `tools-slow`"]
-faulthandler_timeout = 100
+faulthandler_timeout = 500
 
 [tool.ruff]
 target-version = "py312"
