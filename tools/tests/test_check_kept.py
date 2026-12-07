@@ -9,6 +9,8 @@ from check_kept import (
     Entities,
     Snapshot,
     compare,
+    fact_problems,
+    is_fact,
     owner_files,
     parse_layouts,
     rename_problems,
@@ -237,3 +239,41 @@ def test_a_renamed_to_name_declared_in_an_untouched_header_is_accepted(
     assert rename_problems(renames, before, lost) == {
         "func_801D0000": "Renamed: func_801D0000 -> UI_Draw, but func_801D0000 is a function and UI_Draw is not"
     }
+
+
+def test_is_fact_picks_addresses_offsets_and_counts_only() -> None:
+    assert is_fact("FISHING_ROD_TABLE", str(0x801E2748))
+    assert is_fact("SAVE_NAME", "3744")
+    assert is_fact("ENCOUNTER_COUNT", "1600")
+    assert is_fact("EMI_TOC_ENTRY_SIZE", "16")
+    assert not is_fact("UI_WINDOW_OPEN_ALL", "240")
+    assert not is_fact("BATTLE_IS_RANDOM()", "(g_Battle.encounter==0)")
+    assert not is_fact("ENEMY_COUNT", None)
+
+
+def test_a_removed_fact_define_must_name_where_the_fact_lives(tmp_path: Path) -> None:
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "save.md").write_text("the save layout\n")
+    after = snapshot(
+        Entities(),
+        {"a.h": {"SaveData", "summary"}},
+        names={"g_PartyStandby": {("emi/etc/shop/00", 0x801E6244)}},
+    )
+    before = {"SAVE_NAME": "3744", "PARTY_STANDBY": str(0x801E6244), "WINDOW_ALL": "240"}
+
+    def problems(removed: dict[str, str]) -> list[str]:
+        return fact_problems(removed, before, after, tmp_path)
+
+    assert problems({"WINDOW_ALL": "no reader"}) == []
+    assert problems({"SAVE_NAME": "-> SaveData.summary", "PARTY_STANDBY": "-> g_PartyStandby"}) == []
+    assert problems({"SAVE_NAME": "-> docs/save.md#layout"}) == []
+    assert problems({"SAVE_NAME": "-> wiki:data/records"}) == []
+    assert problems({"SAVE_NAME": "no reader"}) == [
+        "#define SAVE_NAME (3744) is an address, offset or count: its line needs '-> <symbol | Record.member | path>'"
+    ]
+    assert problems({"SAVE_NAME": "-> SaveData.nickname"}) == [
+        "#define SAVE_NAME: SaveData.nickname is not in the tree"
+    ]
+    assert problems({"PARTY_STANDBY": "-> docs/missing.md"}) == [
+        "#define PARTY_STANDBY: docs/missing.md is not in the tree"
+    ]

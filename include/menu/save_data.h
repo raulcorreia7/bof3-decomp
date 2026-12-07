@@ -34,6 +34,27 @@ typedef struct ReturnPoint {
 
 ASSERT_SIZE(ReturnPoint, 0xc);
 
+/* What the save slot list shows of a save, kept in the save block at SaveData.summary: the leader's name (frame
+ * offset 0xEA0), the three party portraits (0xEA5), the leader's level (0xEA8), the slot timer (0xEAC) and the
+ * leader's experience. The memory card menu reads these bytes from the file with SAVE_AccessFile(..., 0x1C, 0xEA0). */
+typedef struct SaveSlotSummary {
+    /* 0x00 */ u8        name[CHARACTER_NAME_LENGTH];
+    /* 0x05 */ u8        party_order[PARTY_SLOT_COUNT]; /* the three party portraits, the field order ids */
+    /* 0x08 */ u8        level;
+    /* 0x09 */ u8        window_style;
+    /* 0x0A */ u8        window_clut;
+    /* 0x0B */ u8        pad_0B;
+    /* 0x0C */ GameClock play_clock; /* the slot timer */
+    /* 0x10 */ u32       exp;
+    /* 0x14 */ u8        event_flag;
+    /* 0x15 */ u8        pad_15[3];
+} SaveSlotSummary;
+
+ASSERT_OFFSET(SaveSlotSummary, party_order, 0x05);
+ASSERT_OFFSET(SaveSlotSummary, level, 0x08);
+ASSERT_OFFSET(SaveSlotSummary, play_clock, 0x0C);
+ASSERT_SIZE(SaveSlotSummary, 0x18);
+
 /* The persistent game state: SYS_StartFrontend clears it, SAVE_BuildSlotImage copies it to the memory card file
  * payload (file offset 0x200, so the frame-relative offsets of menu/save.h are these plus 0x200) and
  * SAVE_RunLoadRestore copies it back. */
@@ -87,9 +108,13 @@ typedef struct SaveData {
     /* 0xC74 */ u8               unk_C74[8];
     /* 0xC7C */ GameClock        celerity_timer;
     /* 0xC80 */ GameClock        bonebreak_timer;
-    /* 0xC84 */ u8               unk_C84[0x66];
-    /* 0xCEA */ s8               fairy_count; /* fairies living in the village */
-    /* 0xCEB */ u8               unk_CEB[0x5];
+    /* 0xC84 */ u8               unk_C84[0x1C];
+    /* 0xCA0 */ SaveSlotSummary  summary;
+    /* 0xCB8 */ u8               unk_CB8[0x32];
+    /* 0xCEA */ s8               fairy_count;        /* fairies living in the village */
+    /* 0xCEB */ u8               fairy_job_progress; /* the village job step; the copy shop opens at 0xA */
+    /* 0xCEC */ u8               fairy_culture;      /* the village culture level; the fairy code tests it against 7 */
+    /* 0xCED */ u8               unk_CED[3];
     /* 0xCF0 */ FairyJob         fairy_jobs[FAIRY_JOB_COUNT];
     /* 0xED0 */ u8               unk_ED0[0x1E0];
 } SaveData;
@@ -127,6 +152,9 @@ ASSERT_OFFSET(SaveData, ability_stock, 0xB94);
 ASSERT_OFFSET(SaveData, found_genes, 0xC70);
 ASSERT_OFFSET(SaveData, celerity_timer, 0xC7C);
 ASSERT_OFFSET(SaveData, bonebreak_timer, 0xC80);
+ASSERT_OFFSET(SaveData, summary, 0xCA0);
+ASSERT_OFFSET(SaveData, fairy_job_progress, 0xCEB);
+ASSERT_OFFSET(SaveData, fairy_culture, 0xCEC);
 ASSERT_OFFSET(SaveData, fairy_jobs, 0xCF0);
 ASSERT_SIZE(SaveData, SAVE_BLOCK_SIZE);
 

@@ -553,6 +553,8 @@ g_MenuEquipTitles = { addr = 0x800B6F28, source = "the equip list's category tit
 s_BattlePanelUseLabel = { addr = 0x800B6F3C, source = "Label for the use entry of a battle panel." }
 s_BattlePanelEquipLabel = { addr = 0x800B6F40, source = "Label for the equip entry of a battle panel." }
 s_BattleEquipment = { addr = 0x800B6F50, source = "The six equipment item ids of the battle panel character: weapon, shield, helmet, armor and two accessories." }
+g_BattleDragonId = { addr = 0x800B6F58, type = "u8", size = 0x1, source = "The dragon form id the gene menu selected for the battle (was BATTLE_DRAGON_ID): Battle_EnterDragonForm stores slot + 4, copies it to g_Battle.dragon_form and packs it with the companion byte at 0x800B6F5C." }
+g_BattleGeneAffinity = { addr = 0x800B6F60, type = "s8", size = 0xE, source = "The signed affinity accumulator of the chosen genes (was BATTLE_GENE_AFFINITY): 14 columns in GeneAffinity order, summed from the gene rows of D_800B4D7C by Battle_RebuildFormAffinities." }
 g_MenuEquipChoiceIds = { addr = 0x800B6F70, source = "the item ids of the equip list: the inventory rows the party member can equip in the chosen slot, then zeros" }
 g_MenuEquipChoiceCounts = { addr = 0x800B6FF0, source = "the held counts of the g_MenuEquipChoiceIds rows" }
 g_BattleBossModule = { addr = 0x800C19A8, source = "start of the boss image an archive loads; selection rows call entries at offsets into it." }

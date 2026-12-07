@@ -44,6 +44,15 @@ A rename passes with `Renamed: <old> -> <new>` (`check_tree.sh` reads the same l
 in HEAD as the same kind of thing as <old> (a symbol row, function, global, typedef, record,
 enumerator or `#define`); a `#define` keeps its value with the renamed names replaced.
 
+A removed `#define` whose value is a retail address (0x1F800000 to 0x801FFFFF), or whose name ends in
+`_OFFSET`, `_COUNT`, `_STRIDE`, `_SIZE`, `_MAX`, `_ROWS`, `_BASE`, `_TABLE` or `_ADDR` or starts with `SAVE_`, records a
+fact about the game. Its `Removed:` or `Kept-Removed:` line must say where the fact lives now:
+
+    Removed: SAVE_NAME 0xEA0 -> SaveData.summary
+
+The target is a symbol, a `Record.member`, a path in this repository or a `wiki:<page>`; a name or path that is not in
+the tree fails.
+
 Usage: python3 tools/check_kept.py REF [HEAD]
 """
 
@@ -88,6 +97,10 @@ WEAK_WORDS = frozenset(
     "u8 s8 u16 s16 u32 s32 u64 s64 int char short long unsigned signed void const volatile".split()
 )
 KEPT_REMOVED = re.compile(r"^Kept-Removed:\s*(\S+)", re.M)
+REASONED = re.compile(r"^(?:Kept-Removed|Removed):\s*(\S+)[ \t]*(.*)$", re.M)
+FACT_NAME = re.compile(r"(?:_OFFSET|_COUNT|_STRIDE|_SIZE|_MAX|_ROWS|_BASE|_TABLE|_ADDR)$|^SAVE_")
+WHERE = re.compile(r"->\s*(\S+)")
+RETAIL_RAM = range(0x1F800000, 0x80200000)
 FOLDED = re.compile(r"^Folded:\s*(\S+)\s*->\s*(\S+)", re.M)
 REMOVED = re.compile(r"^Removed:\s*(\S+)\s+\S", re.M)
 DEFINE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+(\w+)(\([^)]*\))?(.*)$")
@@ -676,6 +689,47 @@ def removals(base: str, head: str) -> tuple[set[str], set[str]]:
     )
 
 
+def reasons(base: str, head: str) -> dict[str, str]:
+    """The text after the name of each `Removed:` and `Kept-Removed:` line of the commits in BASE..HEAD."""
+    log = git("log", "--format=%B", f"{base}..{head}", root=ROOT)
+    return {name: why for name, why in REASONED.findall(log)}
+
+
+def is_fact(name: str, value: str | None) -> bool:
+    """Whether a `#define` of a plain number records a retail address, offset or count."""
+    if value is None or not value.isdigit():
+        return False
+    return int(value) in RETAIL_RAM or bool(FACT_NAME.search(name))
+
+
+def fact_problems(
+    removed: dict[str, str], before: dict[str, str], after: Snapshot, root: Path = ROOT
+) -> list[str]:
+    """Each removed fact `#define` whose line names no place that holds the fact now, and why."""
+    problems = []
+    for name, why in sorted(removed.items()):
+        value = before.get(name)
+        if not is_fact(name, value):
+            continue
+        found = WHERE.search(why)
+        if not found:
+            problems.append(
+                f"#define {name} ({value}) is an address, offset or count: its line needs '-> <symbol | Record.member | path>'"
+            )
+            continue
+        target = found.group(1).rstrip(".,;")
+        if target.startswith("wiki:"):
+            continue
+        if "/" in target:
+            if not (root / target.split("#")[0]).exists():
+                problems.append(f"#define {name}: {target} is not in the tree")
+        elif not all(
+            part in after.tokens or part in after.names for part in target.split(".")
+        ):
+            problems.append(f"#define {name}: {target} is not in the tree")
+    return problems
+
+
 def folded(base: str, head: str) -> dict[str, str]:
     """The `Folded: <record> -> <generic>` lines of the commits in BASE..HEAD."""
     log = git("log", "--format=%B", f"{base}..{head}", root=ROOT)
@@ -831,6 +885,7 @@ def main(argv: list[str]) -> int:
             )
         )
         | set(renamed.values())
+        | set(fact_problems(reasons(base, head), before.defines, after))
     )
     for problem in problems:
         print(problem)
