@@ -265,85 +265,85 @@ Menu_UpdateStartPanel = { addr = 0x801E8D14, type = "func", source = "dispatches
 Menu_PanelIdle = { addr = 0x801E8D58, type = "func", source = "The idle state of the start-menu panels; does nothing." }
 Menu_CharacterPanel = { addr = 0x801E8D60, type = "func", source = "panel mode 0 of the start menu: the character window with its portrait" }
 Menu_DrawCharacterPanel = { addr = 0x801E8DB4, type = "func", source = "Draws the character window and its icon." }
-UI_PanelSlideRight_801E8EA8 = { addr = 0x801E8EA8, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideLeft_801E8EE8 = { addr = 0x801E8EE8, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideLeft_801E8F28 = { addr = 0x801E8F28, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideRight_801E8F68 = { addr = 0x801E8F68, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideUp_801E8FA8 = { addr = 0x801E8FA8, type = "func", source = "the step that slides a menu panel up by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_CharacterPanelSlideRight = { addr = 0x801E8EA8, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_CharacterPanelSlideEdge = { addr = 0x801E8EE8, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_CharacterPanelSlideLeft = { addr = 0x801E8F28, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_CharacterPanelSlideRight2 = { addr = 0x801E8F68, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_CharacterPanelSlideUp = { addr = 0x801E8FA8, type = "func", source = "the step that slides a menu panel up by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_CharacterPanelAdvanceY = { addr = 0x801E8FE8, type = "func", source = "Step 6 of g_MenuStartCharacterStepHandlers, referenced nowhere else; its role is the index" }
 Menu_CharacterPanelSlideOut = { addr = 0x801E9040, type = "func", source = "Step 7 of g_MenuStartCharacterStepHandlers, referenced nowhere else; its role is the index" }
 Menu_CharacterPanelClamp = { addr = 0x801E9080, type = "func", source = "Step 8 of g_MenuStartCharacterStepHandlers, referenced nowhere else; its role is the index" }
-UI_PanelSlideOutOption_801E90C0 = { addr = 0x801E90C0, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
-UI_PanelSlideLeft_801E9100 = { addr = 0x801E9100, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_CharacterPanelSlideOutRight = { addr = 0x801E90C0, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
+Menu_CharacterPanelSlideLeft2 = { addr = 0x801E9100, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_ZennyPanel = { addr = 0x801E9140, type = "func", source = "panel mode 1 of the start menu: the zenny window" }
-UI_PanelSlideOutOption_801E91A4 = { addr = 0x801E91A4, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
-UI_PanelSlideLeft_801E91E4 = { addr = 0x801E91E4, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_ZennyPanelSlideOut = { addr = 0x801E91A4, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
+Menu_ZennyPanelSlideLeft = { addr = 0x801E91E4, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_PlayTimePanel = { addr = 0x801E9224, type = "func", source = "panel mode 2 of the start menu: the play time window" }
 Menu_PlayTimePanelSlideOut = { addr = 0x801E9284, type = "func", source = "Step 1 of g_MenuStartPlayTimeStepHandlers, referenced nowhere else; its role is the index" }
 Menu_PlayTimePanelClamp = { addr = 0x801E92C4, type = "func", source = "Step 2 of g_MenuStartPlayTimeStepHandlers, referenced nowhere else; its role is the index" }
 Menu_CampIconsPanel = { addr = 0x801E9304, type = "func", source = "panel mode 3 of the start menu: the row of seven camp menu icons, the selected one grown" }
 Menu_DrawCampIcons = { addr = 0x801E9350, type = "func", source = "Draws the seven camp icons, the selected one enlarged." }
-UI_PanelSlideOutTask_801E94D4 = { addr = 0x801E94D4, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
-UI_PanelSlideDown_801E9514 = { addr = 0x801E9514, type = "func", source = "the step that slides a menu panel down by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_CampIconsPanelSlideOut = { addr = 0x801E94D4, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
+Menu_CampIconsPanelSlideDown = { addr = 0x801E9514, type = "func", source = "the step that slides a menu panel down by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_TitlePanel = { addr = 0x801E9554, type = "func", source = "panel mode 4 of the start menu: the short header bar with a text label" }
-UI_PanelSlideOutTask_801E964C = { addr = 0x801E964C, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
-UI_PanelSlideInTaskTop_801E968C = { addr = 0x801E968C, type = "func", source = "same body as emi/etc/game/00@0x80199978 UI_PanelSlideInTaskTop" }
+Menu_TitlePanelSlideOut = { addr = 0x801E964C, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
+Menu_TitlePanelSlideIn = { addr = 0x801E968C, type = "func", source = "same body as emi/etc/game/00@0x80199978 UI_PanelSlideInTaskTop" }
 Menu_StatsPanel = { addr = 0x801E96CC, type = "func", source = "panel mode 5 of the start menu: the character stat panel" }
-UI_PanelSlideOutOption_801E9748 = { addr = 0x801E9748, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
+Menu_StatsPanelSlideOut = { addr = 0x801E9748, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 Menu_StatsPanelSlideToCard = { addr = 0x801E9788, type = "func", source = "Step 2 of g_MenuStartStatsStepHandlers, referenced nowhere else; its role is the index" }
-UI_PanelSlideUp_801E97E0 = { addr = 0x801E97E0, type = "func", source = "the step that slides a menu panel up by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_StatsPanelSlideUp = { addr = 0x801E97E0, type = "func", source = "the step that slides a menu panel up by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_StatsPanelAdvanceY = { addr = 0x801E9820, type = "func", source = "Step 4 of g_MenuStartStatsStepHandlers, referenced nowhere else; its role is the index" }
-UI_PanelSlideLeft_801E9878 = { addr = 0x801E9878, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideRight_801E98B8 = { addr = 0x801E98B8, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_StatsPanelSlideLeft = { addr = 0x801E9878, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_StatsPanelSlideRight = { addr = 0x801E98B8, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_EquipmentPanel = { addr = 0x801E98F8, type = "func", source = "panel mode 6 of the start menu: the equipment window" }
-UI_PanelSlideOutOption_801E9974 = { addr = 0x801E9974, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
-UI_PanelSlideLeft_801E99B4 = { addr = 0x801E99B4, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_EquipmentPanelSlideOut = { addr = 0x801E9974, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
+Menu_EquipmentPanelSlideLeft = { addr = 0x801E99B4, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_ExperiencePanel = { addr = 0x801E99F4, type = "func", source = "Mode 7 of g_MenuStartPanelModeHandlers, referenced nowhere else; its role is the index" }
-UI_PanelSlideLeft_801E9A70 = { addr = 0x801E9A70, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideRight_801E9AB0 = { addr = 0x801E9AB0, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_ExperiencePanelSlideLeft = { addr = 0x801E9A70, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_ExperiencePanelSlideRight = { addr = 0x801E9AB0, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_ExperienceNextPanel = { addr = 0x801E9AF0, type = "func", source = "Mode 8 of g_MenuStartPanelModeHandlers, referenced nowhere else; its role is the index" }
 Menu_ExperienceNextPanelSlideOut = { addr = 0x801E9B6C, type = "func", source = "Step 1 of g_MenuExperienceNextStepHandlers, referenced nowhere else; its role is the index" }
-UI_PanelSlideRight_801E9BAC = { addr = 0x801E9BAC, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_ExperienceNextPanelSlideRight = { addr = 0x801E9BAC, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_MessagePanel = { addr = 0x801E9BEC, type = "func", source = "panel mode 9 of the start menu: the full-width header bar with a message" }
-UI_PanelSlideOutTask_801E9D18 = { addr = 0x801E9D18, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
-UI_PanelSlideInTaskTop_801E9D58 = { addr = 0x801E9D58, type = "func", source = "same body as emi/etc/game/00@0x80199978 UI_PanelSlideInTaskTop" }
+Menu_MessagePanelSlideOut = { addr = 0x801E9D18, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
+Menu_MessagePanelSlideIn = { addr = 0x801E9D58, type = "func", source = "same body as emi/etc/game/00@0x80199978 UI_PanelSlideInTaskTop" }
 Menu_CursorFramePanel = { addr = 0x801E9D98, type = "func", source = "panel mode 10 of the start menu: the frame drawn around the selected entry" }
 Menu_FormationPanel = { addr = 0x801E9DF4, type = "func", source = "Mode 11 of g_MenuStartPanelModeHandlers, referenced nowhere else; its role is the index" }
 Menu_FormationPanelSlideOut = { addr = 0x801E9EAC, type = "func", source = "Step 1 of g_MenuFormationPanelStepHandlers, referenced nowhere else; its role is the index" }
 Menu_FormationPanelSlideIn = { addr = 0x801E9F04, type = "func", source = "Step 2 of g_MenuFormationPanelStepHandlers, referenced nowhere else; its role is the index" }
 Menu_InventoryPanel = { addr = 0x801E9F5C, type = "func", source = "panel mode 12 of the start menu: the inventory window" }
 Menu_InventoryPanelSlideOut = { addr = 0x801E9FB0, type = "func", source = "Step 1 of g_MenuStartInventoryStepHandlers, referenced nowhere else; its role is the index" }
-UI_PanelSlideRight_801E9FF0 = { addr = 0x801E9FF0, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideOutOption_801EA030 = { addr = 0x801EA030, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
+Menu_InventoryPanelSlideRight = { addr = 0x801E9FF0, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_InventoryPanelSlideOutRight = { addr = 0x801EA030, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft = { addr = 0x801EA070, type = "func", source = "Moves the master panel 0x20 pixels left and clamps its x at 0x98." }
 Menu_CommandsPanel = { addr = 0x801EA0B0, type = "func", source = "panel mode 13 of the start menu: the command row" }
-UI_PanelSlideOutTask_801EA118 = { addr = 0x801EA118, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
+Menu_CommandsPanelSlideOut = { addr = 0x801EA118, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
 Menu_AdvancePanelY = { addr = 0x801EA158, type = "func", source = "same body as emi/etc/shisu/00@0x801D320C Menu_AdvancePanelY" }
 UI_CursorDrawPanel = { addr = 0x801EA198, type = "func", source = "Draws the menu panel cursor at the x and y of the current task root through UI_CursorDraw." }
 Menu_SortPanel = { addr = 0x801EA1C8, type = "func", source = "Mode 15 of g_MenuStartPanelModeHandlers, referenced nowhere else; its role is the index" }
 Menu_DrawSortPanel = { addr = 0x801EA1F0, type = "func", source = "Draws the sort window: its frame, header, labels and the cursor row; called by Menu_SortPanel." }
 Menu_EquipComparePanel = { addr = 0x801EA50C, type = "func", source = "panel mode 16 of the start menu: the equipment compare window" }
-UI_PanelSlideOutOption_801EA598 = { addr = 0x801EA598, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
-UI_PanelSlideLeft_801EA5D8 = { addr = 0x801EA5D8, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideLeft_801EA618 = { addr = 0x801EA618, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideRight_801EA658 = { addr = 0x801EA658, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_EquipComparePanelSlideOut = { addr = 0x801EA598, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
+Menu_EquipComparePanelSlideLeft = { addr = 0x801EA5D8, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_EquipComparePanelSlideEdge = { addr = 0x801EA618, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_EquipComparePanelSlideRight = { addr = 0x801EA658, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_AbilitiesPanel = { addr = 0x801EA698, type = "func", source = "panel mode 17 of the start menu: the ten-row ability list" }
-UI_PanelSlideOutOption_801EA6EC = { addr = 0x801EA6EC, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
-UI_PanelSlideLeft_801EA72C = { addr = 0x801EA72C, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideRight_801EA76C = { addr = 0x801EA76C, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideLeft_801EA7AC = { addr = 0x801EA7AC, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_AbilitiesPanelSlideOut = { addr = 0x801EA6EC, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
+Menu_AbilitiesPanelSlideLeft = { addr = 0x801EA72C, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_AbilitiesPanelSlideRight = { addr = 0x801EA76C, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_AbilitiesPanelSlideEdge = { addr = 0x801EA7AC, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_EquipChoicePanel = { addr = 0x801EA7EC, type = "func", source = "Panel mode handler in g_MenuStartPanelModeHandlers: runs the g_MenuEquipChoiceStepHandlers handler of the panel state and draws Menu_DrawEquipChoiceWindow." }
 Menu_EquipChoicePanelSlideOut = { addr = 0x801EA840, type = "func", source = "Step 1 of g_MenuEquipChoiceStepHandlers, referenced nowhere else; its role is the index" }
-UI_PanelSlideRight_801EA880 = { addr = 0x801EA880, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-UI_PanelSlideOutOption_801EA8C0 = { addr = 0x801EA8C0, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
+Menu_EquipChoicePanelSlideRight = { addr = 0x801EA880, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_EquipChoicePanelSlideOutRight = { addr = 0x801EA8C0, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801EA900 = { addr = 0x801EA900, type = "func", source = "Moves the master panel 0x20 pixels left and clamps its x at 0x98; same bytes as UI_PanelSlideLeft at 0x801EA070." }
 Menu_PartyListPanel = { addr = 0x801EA940, type = "func", source = "Mode 19 of g_MenuStartPanelModeHandlers, referenced nowhere else; its role is the index" }
-UI_PanelSlideOutOption_801EA994 = { addr = 0x801EA994, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
-UI_PanelSlideLeft_801EA9D4 = { addr = 0x801EA9D4, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_PartyListPanelSlideOut = { addr = 0x801EA994, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
+Menu_PartyListPanelSlideLeft = { addr = 0x801EA9D4, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_DrawPartyListPanel = { addr = 0x801EAA14, type = "func", source = "Draws the party summary rows of the character panel; called by Menu_PartyListPanel." }
 Menu_GenePanel = { addr = 0x801EAEC4, type = "func", source = "Mode 20 of g_MenuStartPanelModeHandlers, referenced nowhere else; its role is the index" }
-UI_PanelSlideOutOption_801EAF18 = { addr = 0x801EAF18, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
-UI_PanelSlideLeft_801EAF58 = { addr = 0x801EAF58, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Menu_GenePanelSlideOut = { addr = 0x801EAF18, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
+Menu_GenePanelSlideLeft = { addr = 0x801EAF58, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_DrawGenePanel = { addr = 0x801EAF98, type = "func", source = "lists found_genes bits with a scroll list" }
 g_NewGameCharacters = { addr = 0x801EB514, size = 0x520, source = "The eight base character records a new game starts with (Ryu, Nina, Garr, Teepo, Rei, Momo, Peco and Whelp); Party_InitDefaults copies them into g_Characters." }
 g_NewGameWillpowerCurves = { addr = 0x801EBA34, size = 0x10, source = "Per starting character, the level divisor and base of its starting willpower: Party_InitDefaults computes level * 16 / divisor + base." }
