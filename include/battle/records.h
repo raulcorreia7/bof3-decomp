@@ -769,13 +769,15 @@ extern BattleOutcome g_BattleOutcome;
 /* FAKE: g_Battle.outcome.result as a plain byte; the functions that set a bit in it (boss endings, func_801E51DC) match only with this base. */
 extern u8 g_BattleResult;
 
-/* The type of command the active battler runs; 2 and 3 are enemy AI states with no name yet. */
-enum {
+/* The action the active battler runs (g_Battle.action_type); mirrors BattleCommandType. */
+typedef enum BattleActionType {
     BATTLE_ACTION_NONE    = 0,
     BATTLE_ACTION_ATTACK  = 1, /* a plain attack: Battle_ApplyDamage */
+    BATTLE_ACTION_DEFEND  = 2, /* enemy defend (ENEMY_EVENT_DEFEND) */
+    BATTLE_ACTION_ESCAPE  = 3, /* enemy escape (ENEMY_EVENT_ESCAPE) */
     BATTLE_ACTION_ABILITY = 4, /* g_Battle.action_id indexes the ability table D_801CA71C */
     BATTLE_ACTION_ITEM    = 5, /* g_Battle.action_id is category << 8 | item id */
-};
+} BattleActionType;
 
 extern u16           D_80146386;
 extern u16           D_8014638A;

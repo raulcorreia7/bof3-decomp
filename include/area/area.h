@@ -474,6 +474,25 @@ ASSERT_OFFSET(AreaMap, grid_column, 0x08);
 ASSERT_OFFSET(AreaMap, grid_row, 0x0A);
 ASSERT_SIZE(AreaMap, 0x0C);
 
+#define AREA_CELL_TYPE_MASK 0xF0
+
+/* High-nibble map cell collision and behavior classes (Area_CellGetCode & AREA_CELL_TYPE_MASK). */
+typedef enum AreaCellType {
+    AREA_CELL_OPEN        = 0x00, /* walkable floor */
+    AREA_CELL_SOLID       = 0x10, /* solid obstacle, rock, actor, or push-block (0x11) */
+    AREA_CELL_SPLIT_LAYER = 0x20, /* two-layer boundary (0x20 and 0x21 cannot cross each other) */
+    AREA_CELL_COUNTER     = 0x30, /* NPC/shop counter (blocks walk, interact reaches one cell past) */
+    AREA_CELL_BLOCKED_40  = 0x40, /* impassable terrain class 0x40 */
+    AREA_CELL_EXAMINE     = 0x50, /* interactive/examinable object (0x50..0x55) */
+    AREA_CELL_WALKABLE_60 = 0x60, /* passable terrain class 0x60 */
+    AREA_CELL_LEDGE       = 0x70, /* jump-down ledge (triggers PARTY_MOVE_STEP_JUMP on height drop) */
+    AREA_CELL_HAZARD      = 0x80, /* damaging/ailment floor (0x80..0x8A) */
+    AREA_CELL_EXIT        = 0xA0, /* area exit, world-map point, fall-through (0xA4), or warp (0xAE) */
+    AREA_CELL_LADDER      = 0xB0, /* climbable ladder (directional facing in low nibble) */
+    AREA_CELL_THRESHOLD   = 0xC0, /* walkable exit approach paired with AREA_CELL_EXIT */
+    AREA_CELL_PROP        = 0xF0, /* tall obstacle or personal-action prop (trees, grass, bushes) */
+} AreaCellType;
+
 /* Finds the scene-table record for a wanted scene id and fills its palette and tile fields (exe/slus_004_22@0x8014DD3C). */
 
 void func_801CF564(void);
