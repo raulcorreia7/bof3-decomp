@@ -6,7 +6,6 @@
 
 #include "overlays/area/worlds/world02.h"
 
-#define g_SceneFlags ((void*)g_SceneFlags)
 
 extern u8  D_801F3504[];
 extern u16 D_801F5348[];

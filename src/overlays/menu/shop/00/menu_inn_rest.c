@@ -92,7 +92,7 @@ MATCH void Shop_CampRestPauseMusic(void) {
         UI_MessageStartArea(MSG_AREA175_PICK_NICKNAME_TARGET);
         return;
     }
-    if (g_ScenarioState.scenario_id != 0xE || SYS_TestFlag(*g_SceneFlags, 5) == 0) {
+    if (g_ScenarioState.scenario_id != 0xE || SYS_TestFlag((u8*)g_SceneFlags, 5) == 0) {
         SYS_SetFlag(g_SceneEventFlags, 119);
     }
     i = 0;
@@ -133,7 +133,7 @@ MATCH void Shop_CampRestRestoreArea(void) {
     }
     Shop_ClearScreenTile();
     if (g_GameAreaId == AREA_ID_ADULT_CAMP || g_GameAreaId == AREA_ID_DESERT_ENTRANCE_CAMP ||
-        (g_GameAreaId == AREA_ID_DESERT_CAMP_FIRST && g_ScenarioState.scenario_id == 0xE && SYS_TestFlag(g_SceneFlags[0], 5) != 0)) {
+        (g_GameAreaId == AREA_ID_DESERT_CAMP_FIRST && g_ScenarioState.scenario_id == 0xE && SYS_TestFlag((u8*)g_SceneFlags, 5) != 0)) {
         for (track = 0; track < 4; track++) {
             if (D_801E6100[track] != 0) {
                 SsSepReplay(0, track);

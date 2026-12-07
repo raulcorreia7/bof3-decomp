@@ -9,7 +9,6 @@
 #include "overlays/area/worlds/world03.h"
 #include <rand.h>
 
-#define g_SceneFlags ((void*)g_SceneFlags)
 
 extern u8  D_80144ED0[];
 /* The per-cell byte-code table the map bundle publishes. */

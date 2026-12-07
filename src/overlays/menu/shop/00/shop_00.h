@@ -20,7 +20,6 @@
 
 /* The game clock's seconds byte. */
 #define SHOP_CLOCK_SECONDS_ADDR       0x8014496E
-#define g_SceneFlags                  ((u8**)&g_SceneFlags)
 #define g_AreaLoads                   ((s32**)g_AreaLoads)
 
 /* Kept: as an inline the frame grows 4 bytes (0xBC, retail 0xB8) and the do/while form moves bytes. */
