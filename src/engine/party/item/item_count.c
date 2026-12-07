@@ -1,6 +1,5 @@
 /* The item counts. */
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* Counts how many of one item_id the party holds. */
 /* func_8016628C */

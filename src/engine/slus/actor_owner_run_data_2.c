@@ -1,7 +1,5 @@
 #include "engine/slus/slus.h"
 
-#include "slus.h"
-
 /* Small lookup tables read by the sprite, menu and step-table code (func_8014CF9C, Area_AddGridActor, SYS_StartFrontend, UI_TextDrawString, UI_TextDrawGlyph, UI_MessageAnswerSet1..UI_MessageAnswerSet15). */
 
 /* Sprite cell sizes (width, height) in pixels: width 8 * ((i & 3) + 1), height 8 * ((i >> 2) + 1). */
@@ -48,8 +46,6 @@ const u16 g_AnswerMessages[32] = {
     0xFFFF, 0xFFFF, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001,
     0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001,
 };
-
-#include "slus.h"
 
 /* Callback table read by Area_CellDrawLayer. */
 
@@ -224,8 +220,6 @@ const WindowTextRow D_8017F960[3] = {
 
 const u16 D_8017F972 = 0;
 
-#include "slus.h"
-
 /* Table of 200 pointers into overlay memory (0x801F....), indexed by g_GameAreaId in the emi/etc/game/00 and emi/scenario/scena00/00 consumers. */
 /* D_8017F974 */
 void* const g_AreaLoads[200] = {
@@ -253,8 +247,6 @@ void* const g_AreaLoads[200] = {
     (void*)&D_801F62AC, (void*)&D_801F2C18, (void*)&D_801F418C, (void*)&D_801F37C8, (void*)&D_801F39B8, (void*)&D_801F3048, (void*)&D_801F2D20, (void*)&D_801F42B0, (void*)&D_801F49E8,
     (void*)&D_801F4298, (void*)&D_801F548C,
 };
-
-#include "slus.h"
 
 /* Per-map rectangle lists. */
 /* D_8017FC94 */

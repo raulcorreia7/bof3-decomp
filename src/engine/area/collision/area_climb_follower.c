@@ -1,6 +1,5 @@
 /* The follower climb and its ladder. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_801BD7F8 */
 /* Runs the follower's ladder step that header.step selects. */

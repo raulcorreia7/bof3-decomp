@@ -1,6 +1,5 @@
 /* The frontend start and enter. */
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 static void SYS_EnterFrontend(void);
 

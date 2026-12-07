@@ -1,6 +1,5 @@
 /* The encounter build, pick, roll and placement of party and enemies. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 static s32 Area_EncounterRollEnemies(s32 candidate_id);
 

@@ -1,6 +1,5 @@
 /* The area link request at a cell and the checks that follow it. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 typedef struct {
     u8                 pad_00[0x20]; /* 0x00-0x1F */
