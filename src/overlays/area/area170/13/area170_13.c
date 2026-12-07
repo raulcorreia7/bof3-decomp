@@ -25,27 +25,27 @@ MATCH static void Area_HeShellsDialInput(void) {
     Actor* actor;
     u8     old;
 
-    old = MEM_PTR(u8, SELF(Actor)->unk_4C)[0];
+    old = ((u8*)SELF(Actor)->unk_4C)[0];
     if ((g_PadStates[0].pressed & PADLleft) != 0) {
-        MEM_PTR(u8, SELF(Actor)->unk_4C)[0] = old + 1;
-        if (MEM_PTR(u8, SELF(Actor)->unk_4C)[0] >= 9) {
-            MEM_PTR(u8, SELF(Actor)->unk_4C)[0] = 0;
+        ((u8*)SELF(Actor)->unk_4C)[0] = old + 1;
+        if (((u8*)SELF(Actor)->unk_4C)[0] >= 9) {
+            ((u8*)SELF(Actor)->unk_4C)[0] = 0;
         }
     }
     if ((g_PadStates[0].pressed & PADLright) != 0) {
-        MEM_PTR(u8, SELF(Actor)->unk_4C)[0] -= 1;
-        if (MEM_PTR(s8, SELF(Actor)->unk_4C)[0] < 0) {
-            MEM_PTR(u8, SELF(Actor)->unk_4C)[0] = 8;
+        ((u8*)SELF(Actor)->unk_4C)[0] -= 1;
+        if (((s8*)SELF(Actor)->unk_4C)[0] < 0) {
+            ((u8*)SELF(Actor)->unk_4C)[0] = 8;
         }
     }
-    if (old != MEM_PTR(u8, SELF(Actor)->unk_4C)[0]) {
+    if (old != ((u8*)SELF(Actor)->unk_4C)[0]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
     }
 
     if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
         actor                      = SELF(Actor);
-        D_801F5990[actor->vars[3]] = MEM_PTR(u8, actor->unk_4C)[0];
+        D_801F5990[actor->vars[3]] = ((u8*)actor->unk_4C)[0];
         D_801448EE                 = 1;
         SELF(Actor)->header.mode += 1;
     } else if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) != 0) {

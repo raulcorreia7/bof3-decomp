@@ -101,7 +101,7 @@ typedef struct MessageTable {
 
 ASSERT_SIZE(MessageTable, 0x2);
 
-#define AREA_MESSAGE_TABLE            ((MessageTable*)0x80010000)
+#define AREA_MESSAGE_TABLE            MEM_PTR(MessageTable, 0x80010000)
 #define MESSAGE_TABLE_TEXT(table, id) ((u8*)(table) + (table)->offsets[id])
 
 /* The most bytes of a text record UI_TextDraw draws. */

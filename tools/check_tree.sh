@@ -1,5 +1,5 @@
 #!/bin/sh
-# Reject tracked retail media, files over 1 MiB (config/symbols/<image>.toml and config/attempts.jsonl, the append-only tables: 4 MiB), relative includes or imports, relative splat rows, old-style (K&R) definitions, and what check_sources.py rejects: struct members of enum type, prototypes that differ from their definition, sources no image layout compiles. Needs no build inputs.
+# Reject tracked retail media, files over 1 MiB (config/symbols/<image>.toml and config/attempts.jsonl, the append-only tables: 4 MiB), relative includes or imports, relative splat rows, old-style (K&R) definitions, platform conditionals, dialect syntax and raw addresses outside the three seams (check_portability.py), and what check_sources.py rejects: struct members of enum type, prototypes that differ from their definition, sources no image layout compiles. Needs no build inputs.
 set -eu
 case "${1:-}" in
 -h | --help) sed -n '2,2p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
@@ -62,6 +62,8 @@ if [ -n "$oldstyle" ]; then
 	echo "check-tree: write the types in the parameter list: s16 x as a parameter, or wide parameters and narrowing locals (s16 x = raw_x;)"
 	exit 1
 fi
+# The three portability seams hold: no platform #if, no dialect syntax, no raw address outside them (docs/portability.md).
+python3 tools/check_portability.py
 # Lists the decompiler locals (temp_, var_, phi_, saved_reg_) that a file has at HEAD and lacks at the base.
 local_locals() {
 	tmp=$(mktemp)

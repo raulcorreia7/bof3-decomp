@@ -168,7 +168,7 @@ MATCH static void Menu_PickPartyMember(void) {
     if (D_801E6254 == GAME_NONE) {
         UI_TextDraw(26, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_AREA175_PICK_ITEM));
     } else {
-        UI_MessageSetVariable(0, 5, g_Characters[MEM_PTR(u8, g_CharSlot)[D_801E6254]].name);
+        UI_MessageSetVariable(0, 5, g_Characters[((u8*)g_CharSlot)[D_801E6254]].name);
         UI_TextDraw(26, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_AREA175_CONFIRM_ITEM));
     }
     buttons    = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
@@ -591,7 +591,7 @@ MATCH static void Menu_PartySwapDrawRows(void) {
             x = 0x80;
             y = 0x34;
         }
-        Menu_DrawCursorFrame(MEM(u16, cell), MEM(u16, cell + 2), x, y, 0, 6);
+        Menu_DrawCursorFrame((*(u16*)cell), (*(u16*)(cell + 2)), x, y, 0, 6);
     }
     cell = &D_801E5BC8[D_80148659 * 0xC] + D_80148658 * 6;
     if (cell[4] != 0) {
@@ -601,7 +601,7 @@ MATCH static void Menu_PartySwapDrawRows(void) {
         x = 0x80;
         y = 0x34;
     }
-    Menu_DrawCursorFrame(MEM(u16, cell), MEM(u16, cell + 2), x, y, 1, 6);
+    Menu_DrawCursorFrame((*(u16*)cell), (*(u16*)(cell + 2)), x, y, 1, 6);
 }
 
 MATCH static void Menu_PartySwapClearScreen(void) {

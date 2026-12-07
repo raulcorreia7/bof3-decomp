@@ -5181,7 +5181,7 @@ MATCH void Fishing_MenuEquipList(void) {
 }
 
 /* One accessory slot of the slot list: the accessory id the row holds. */
-#define FISHING_ACCESSORY_SLOT(slot) (MEM_PTR(u8, (u8*)&g_WindowStyle + FISHING_ACCESSORY_SLOT_OFFSET)[(slot)])
+#define FISHING_ACCESSORY_SLOT(slot) (((u8*)&g_WindowStyle + FISHING_ACCESSORY_SLOT_OFFSET)[(slot)])
 
 /* The rod and lure equip panels: the pad repeat walks the cursor row, the page
  * keys step the lure page, and the pick button swaps the selected accessory with

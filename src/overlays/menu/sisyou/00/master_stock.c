@@ -125,7 +125,7 @@ after_input:
     Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, MASTER_MENU_FRAME_Y, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT, g_WindowStyle);
     /* MESSAGE_TABLE_TEXT here changes the stock-row loop's register allocation. */
     i = (s32)&AREA_MESSAGE_TABLE->offsets[message_id & HALF_MASK];
-    UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)(MEM(u16, i) + (u32)AREA_MESSAGE_TABLE));
+    UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)((*(u16*)i) + (u32)AREA_MESSAGE_TABLE));
 }
 
 /* Stock list (stride 0x140 per entry). */
@@ -182,7 +182,7 @@ MATCH void func_801D10AC(u32 message_id) {
     Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, MASTER_MENU_FRAME_Y, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT, g_WindowStyle);
     /* MESSAGE_TABLE_TEXT here changes the stock-row loop's register allocation. */
     i = (s32)&AREA_MESSAGE_TABLE->offsets[message_id & HALF_MASK];
-    UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)(MEM(u16, i) + (u32)AREA_MESSAGE_TABLE));
+    UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)((*(u16*)i) + (u32)AREA_MESSAGE_TABLE));
     UI_CursorDraw((g_MenuMasterBannerLock << 5) + 243, 21, 0);
 }
 

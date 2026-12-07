@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""`check-portability`: the two portability seams hold (docs/portability.md).
+
+1. No `#if` on MATCHING, a port symbol, a compiler or an OS outside the two seam headers (`#if HAND_ASM_MODEL` is the exception).
+2. No integer-literal-to-pointer cast and no raw RAM, scratchpad or hardware address literal outside the memory-seam macros
+   (a `#define` that names an address is the one other place).
+3. No `__attribute__`, `asm`, `typeof` or statement expression outside include/match/match.h.
+
+A violation must be counted in config/portability-kept.tsv (`rule<TAB>file<TAB>count<TAB>reason`). A count that differs from the
+file's real count fails both ways, so the list only shrinks.
+
+Usage: tools/check_portability.py
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+from bof3.adapters.git import ls_files
+from bof3.core.paths import ROOT
+
+KEPT = "config/portability-kept.tsv"
+SEAMS = {"include/match/match.h", "include/psx/mem.h"}
+MEMORY_SEAM = ("include/psx/",)
+CONDITIONAL = re.compile(r"^\s*#\s*(?:if|ifdef|ifndef|elif)\b(.*)")
+PLATFORM = re.compile(
+    r"\b(?:MATCHING|NON_MATCHING|BOF3_PORT|BOF3_ASM_MATCH|M2CTX|PERMUTER|PORT_\w+|__GNUC__|__clang__|_MSC_VER|__STDC__|"
+    r"__STDC_VERSION__|__cplusplus|__linux__|_WIN32|__APPLE__|__mips__|__psx__|__x86_64__|__i386__)\b"
+)
+DIALECT = re.compile(
+    r"__attribute__|__asm__|\basm\s*\(|\bregister\b[^;]*\basm\b|\btypeof\b|__typeof__|\(\{"
+)
+ADDRESS = r"0[xX](?:80[01][0-9A-Fa-f]{5}|1F80[0-9A-Fa-f]{4}|BFC[0-9A-Fa-f]{5}|A0[01][0-9A-Fa-f]{5})[uUlL]*\b"
+POINTER_CAST = re.compile(
+    r"\(\s*(?:(?:const|volatile|struct|unsigned)\s+)*[A-Za-z_]\w*\s*\**\s*\)\s*\(?\s*"
+    + ADDRESS
+)
+RAW = re.compile(ADDRESS)
+MACROS = re.compile(
+    r"\b(?:MEM_PTR|MEM|HW_REF|SP_PTR|SP_REF|SP|KERNEL_RAM|FIELD_PTR|FIELD)\("
+)
+PORT_HOOK = re.compile(r"\bPORT_\w+")
+COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
+
+
+def blank(text: str, pattern: re.Pattern[str]) -> str:
+    """Replace comments and string-free macro arguments with spaces, keeping line numbers."""
+    text = COMMENT.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), text)
+    out, i = [], 0
+    while (m := pattern.search(text, i)) is not None:
+        j, depth = m.end(), 1
+        while j < len(text) and depth:
+            depth += (text[j] == "(") - (text[j] == ")")
+            j += 1
+        out += [text[i : m.start()], re.sub(r"[^\n]", " ", text[m.start() : j])]
+        i = j
+    return "".join(out) + text[i:]
+
+
+def scan(path: str, text: str) -> Counter[str]:
+    """Count violations per rule in one file."""
+    found: Counter[str] = Counter()
+    plain = blank(text, re.compile(r"(?!)"))
+    stripped = blank(text, MACROS)
+    for line in plain.splitlines():
+        m = CONDITIONAL.match(line)
+        if (
+            m
+            and PLATFORM.search(m.group(1))
+            and (path not in SEAMS or PORT_HOOK.search(m.group(1)))
+        ):
+            found["conditional"] += 1
+    if path not in SEAMS:
+        for line in plain.splitlines():
+            if DIALECT.search(re.sub(r'"(?:\\.|[^"\\])*"', '""', line)) or re.search(
+                r'\basm\s*\(\s*"', line
+            ):
+                found["dialect"] += 1
+    if not path.startswith(MEMORY_SEAM) and path not in SEAMS:
+        for line in stripped.splitlines():
+            if re.match(r"\s*#\s*define\b", line):
+                continue
+            if POINTER_CAST.search(line):
+                found["address"] += 1
+            elif RAW.search(line):
+                found["address"] += 1
+    return found
+
+
+def kept_rows(text: str) -> dict[tuple[str, str], tuple[int, str]]:
+    rows = {}
+    for line in text.splitlines():
+        if line.strip() and not line.startswith("#"):
+            rule, file, count, reason = (line.split("\t") + ["", "", "", ""])[:4]
+            rows[(rule, file)] = (int(count or 0), reason)
+    return rows
+
+
+def judge(
+    found: dict[tuple[str, str], int], kept: dict[tuple[str, str], tuple[int, str]]
+) -> list[str]:
+    hits = []
+    for key in sorted(found.keys() | kept.keys()):
+        have, (want, reason) = found.get(key, 0), kept.get(key, (0, "x"))
+        if key in kept and not reason.strip():
+            hits.append(f"{key[1]}: {key[0]} row has no reason")
+        elif have != want:
+            what = "new" if have > want else "stale row"
+            hits.append(
+                f"{key[1]}: {key[0]} {what}: {have} found, {want} listed in {KEPT}"
+            )
+    return hits
+
+
+def units() -> list[str]:
+    return [
+        f
+        for f in ls_files("src", "include")
+        if f.endswith((".c", ".h"))
+        and not f.startswith("include/psyq/")
+        and (ROOT / f).is_file()
+    ]
+
+
+def main() -> int:
+    found: dict[tuple[str, str], int] = {}
+    for f in units():
+        for rule, n in scan(f, (ROOT / f).read_text(errors="replace")).items():
+            found[(rule, f)] = n
+    kept_file = ROOT / KEPT
+    hits = judge(found, kept_rows(kept_file.read_text() if kept_file.exists() else ""))
+    for h in hits:
+        print(f"check-portability: {h}")
+    if hits:
+        print(
+            "check-portability: write the game file in standard C through the seam macros (docs/portability.md)"
+        )
+        return 1
+    print("check-portability: ok")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

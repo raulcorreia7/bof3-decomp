@@ -127,9 +127,9 @@ MATCH void Battle_SelectEquipSlot(void) {
     }
     if ((trigger & PADLdown) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        MEM(u8, (u32)&g_BattleEquipSlot) += 1;
-        if ((s8)MEM(u8, (u32)&g_BattleEquipSlot) >= 6) {
-            MEM(u8, (u32)&g_BattleEquipSlot) = 0;
+        (*(u8*)(u32)&g_BattleEquipSlot) += 1;
+        if ((s8)(*(u8*)(u32)&g_BattleEquipSlot) >= 6) {
+            (*(u8*)(u32)&g_BattleEquipSlot) = 0;
         }
     }
     g_UIPanelTasks[17].v.equip.slot = g_BattleEquipSlot;

@@ -199,6 +199,13 @@
 #define PORT_EMI_ARCHIVE_LOADED() ((void)0)
 #endif
 
+/* Record packing: the retail compiler packs the odd-offset rows of a record; a compiler without the GNU attribute gets plain C. */
+#ifdef __GNUC__
+#define PACKED __attribute__((packed))
+#else
+#define PACKED
+#endif
+
 #ifdef NON_MATCHING
 #undef NON_MATCHING
 #define NON_MATCHING
