@@ -133,7 +133,7 @@ if have_compiler
   cc_deps = [tools / 'cc.py', tools / 'psxdecomp/dmpsx.py']
 
   cpp_includes = ['-Isrc', '-Iinclude', '-isystem', 'include/psyq']
-  cpp_defines = ['-DMATCHING']
+  cpp_defines = ['-DTARGET_PSX=1']
   cc_opt = ['-O2']
   cc_target = ['-G0', '-funsigned-char', '-msoft-float', '-gcoff']
   as_maspsx = ['-Wa,--aspsx-version=2.56', '-Wa,--expand-div']
@@ -144,7 +144,7 @@ if have_compiler
 
   dep_flags = ['-MMD', '-MP', '-MF', '@DEPFILE@']
 
-  # The flags `check-plain` compiles with: the C flags without MATCHING and without the
+  # The flags `check-plain` compiles with: the C flags without TARGET_PSX=1 and without the
   # assembler ones, which carry the source root.
   plain_flags = configuration_data()
   plain_flags.set('TEXT', ' '.join(cpp_includes + cc_target + cc_opt))

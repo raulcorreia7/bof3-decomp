@@ -42,7 +42,7 @@ ROW = re.compile(r"^(\w+)\s*=\s*\{([^\n]*)", re.M)
 ADDR = re.compile(r"addr\s*=\s*0x([0-9A-Fa-f]+)")
 INCLUDE = re.compile(r'^\s*#\s*include\s*[<"]([^>"]+)[>"]', re.M)
 WORDS = frozenset(
-    "static extern inline INLINE STATIC MATCH NON_MATCHING HAND_ASM FAKE_MATCH MATCH_FAKE PACKED const volatile".split()
+    "static extern inline INLINE STATIC MATCH NON_MATCHING FAKE_MATCH MATCH_FAKE PACKED const volatile".split()
 )
 KEYWORDS = frozenset("typedef struct union enum".split())
 

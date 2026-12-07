@@ -43,7 +43,7 @@ script is safe to run again; each step checks its result first. It runs:
 
 `--no-payloads` skips step 4. `--no-sdk` skips `tools/psyq.sh`: no SDK object is downloaded or
 staged, and the tracked `include/psyq/` headers still work. The build uses `CARGO_TARGET_DIR` when set, else `build/rust/`. clangd reads the database `meson setup` writes
-to `build/meson/tools/build/emit/` (the `MATCHING` build; `.clangd` adds `LANGUAGE_C`, drops what clang rejects; add `-DNON_MATCHING` for a draft). About 150 of 1671 units still report GCC-only code (lvalue casts, `Coord` integer assignments, a call before its `static` definition) that clang rejects and the build needs.
+to `build/meson/tools/build/emit/` (the `TARGET_PSX=1` build; `.clangd` adds `LANGUAGE_C`, drops what clang rejects; add `-DNON_MATCHING` for a draft). About 150 of 1671 units still report GCC-only code (lvalue casts, `Coord` integer assignments, a call before its `static` definition) that clang rejects and the build needs.
 
 ### Without a disc
 
@@ -165,7 +165,7 @@ source whose match marker decides a placed section. The rest of `config/` (addre
 
 For a scratch on [decomp.me](https://decomp.me/), choose PlayStation and `gcc2.7.2-psx`. The project
 flags are in `build/meson/tools/build/emit/cflags.txt`; the base set is
-`-O2 -G0 -funsigned-char -msoft-float -gcoff -Wa,--aspsx-version=2.56,--expand-div`. Define `MATCHING` and
+`-O2 -G0 -funsigned-char -msoft-float -gcoff -Wa,--aspsx-version=2.56,--expand-div`. Define `TARGET_PSX=1` (or legacy `MATCHING`) and
 supply the required declarations in the scratch context. A scratch is a comparison tool;
 `check` verifies the project build.
 
@@ -218,7 +218,7 @@ assembler expansion.
 Known compiler residuals:
 
 - `exe/slus_004_22@0x80162B08` → The zero-slot arm loads `v0 = 1`, and GCC's delay-slot reorganization moves the common return into the jump delay slot. The pinned GCC's raw assembly contains the `li`, so maspsx and ASPSX do not cause it.
-- SLUS stream decoder: `func_80164028`, `func_80164064`, `LZ77_RestoreRegisters`, `LZ77_CopyBytes` → No exact C match under GCC 2.8.0, 2.8.1 or 2.95.2 profiles. The `.c` files link the split assembly and keep the C89 model behind `HAND_ASM`.
+- SLUS stream decoder: `func_80164028`, `func_80164064`, `LZ77_RestoreRegisters`, `LZ77_CopyBytes` → No exact C match under GCC 2.8.0, 2.8.1 or 2.95.2 profiles. The `.c` files link the split assembly under `#if USE_ASM` and keep the C89 model in `#else`.
 
 ### maspsx fork
 
@@ -337,8 +337,8 @@ compiled objects, so `check` and the image bytes do not change.
 - `categories` → The same figures per category; `game` is the game's own code only
 
 Authored assembly is assembly in the original. A unit under `asm/<target>/hand/` has the
-`hand-asm` category and no C comparison: it counts complete only with a `HAND_ASM`
-function, and the `game` category never includes it. A `#ifdef NON_MATCHING <model> #else INCLUDE_ASM` function with no `hand/` unit links the split
+`hand-asm` category and no C comparison: it counts complete only with a `#if USE_ASM` / `#else`
+C model, and the `game` category never includes it. A `#ifdef NON_MATCHING <model> #else INCLUDE_ASM` function with no `hand/` unit links the split
 assembly like any `INCLUDE_ASM` function and scores 0% until its model matches. An SDK member scores against its PsyQ library object, not
 against C.
 

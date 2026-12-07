@@ -25,7 +25,7 @@ case $f in /*) ;; *) f=$R/$f ;; esac
 for prior in "$OUT/${f##*/}".* "$OUT/out.s"; do
 	[ ! -e "$prior" ] || { echo "rtl: $prior exists; use a fresh OUT" >&2; exit 1; }
 done
-(cd "$OUT" && COMPILER_PATH=$(dirname "$(readlink -f "$G/gcc")") "$G/gcc" -DMATCHING -DNON_MATCHING \
+(cd "$OUT" && COMPILER_PATH=$(dirname "$(readlink -f "$G/gcc")") "$G/gcc" -DTARGET_PSX=1 -DNON_MATCHING \
 	-I"$R/src" -I"$R/include" -isystem "$R/include/psyq" -G0 -funsigned-char -msoft-float -gcoff \
 	'-DASM_DIR="x"' -I"$(dirname "$f")" -O2 "-d$d" -S -o out.s "$f") >"$OUT/gcc.log" 2>&1 ||
 	{ cat "$OUT/gcc.log" >&2; exit 1; }

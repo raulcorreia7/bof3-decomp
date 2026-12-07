@@ -1,10 +1,12 @@
 #include "engine/slus/slus.h"
 
-/* HAND_ASM: a sprite-quad emitter whose prologue, saved registers and frame the compiler profiles do not reproduce. */
-#if HAND_ASM_MODEL
+/* Hand-written assembly: a sprite-quad emitter whose prologue, saved registers and frame the compiler profiles do not reproduce. */
+#if USE_ASM
+INCLUDE_ASM(UI_IconDrawCell);
+#else
 /* In: `$a0` cell index, `$a1`/`$a2` position, `$a3` width, stack height and shade. Out: a draw mode and one textured quad (the cell's texture rows and CLUT) queued in the UI layer. */
 /* func_801644D8 */
-HAND_ASM void UI_IconDrawCell(s32 index, s32 x, s32 y, s32 width, s32 height, s32 shade) {
+void UI_IconDrawCell(s32 index, s32 x, s32 y, s32 width, s32 height, s32 shade) {
     POLY_FT4* prim;
     u8        slot = index;
 
@@ -42,6 +44,4 @@ HAND_ASM void UI_IconDrawCell(s32 index, s32 x, s32 y, s32 width, s32 height, s3
     prim->clut = (D_80149C78[slot] & 0x3F) | 0x7800;
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
-#else
-INCLUDE_ASM(UI_IconDrawCell);
 #endif

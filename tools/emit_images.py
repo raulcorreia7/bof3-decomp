@@ -33,8 +33,10 @@ from bof3.resolve.registry import load_target_manifests
 IMPORTED = re.compile(r"^(\w+) = 0x([0-9A-F]+);", re.MULTILINE)
 FUNC_NAME = re.compile(r"^func_([0-9A-F]{8})$")
 BREADCRUMB = re.compile(r"^/\* func_([0-9A-F]{8}) \*/$")
-DEFINITION = re.compile(
-    r"^(?:MATCH|HAND_ASM)\b[^(=;]*?\b([A-Za-z_]\w*)\s*\(", re.MULTILINE
+DEFINITION = re.compile(r"^MATCH\b[^(=;]*?\b([A-Za-z_]\w*)\s*\(", re.MULTILINE)
+BREADCRUMB_DEF = re.compile(
+    r"^/\* func_([0-9A-F]{8}) \*/\n(?:static\s+)?[A-Za-z_][\w\s\*]*?\b([A-Za-z_]\w*)\s*\(",
+    re.MULTILINE,
 )
 INCLUDE_ASM = re.compile(r"INCLUDE_ASM\((?:[^,()]*,)?\s*(\w+)\s*\)")
 MACRO_DEFINITION = re.compile(
@@ -88,6 +90,8 @@ def defined(path: Path, root: Path) -> tuple[tuple[str, int | None], ...]:
         above = text[text.rfind("\n", 0, end) + 1 : end].strip()
         crumb = BREADCRUMB.match(above)
         found.append((m[1], int(crumb[1], 16) if crumb else None))
+    for m in BREADCRUMB_DEF.finditer(text):
+        found.append((m[2], int(m[1], 16)))
     for name in INCLUDE.findall(text):
         for folder in (path.parent, root / "src", root / "include"):
             if (folder / name).is_file():

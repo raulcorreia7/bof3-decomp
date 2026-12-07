@@ -46,11 +46,12 @@ nothing and take no `FAKE:` note.
 
 - `MATCH`: this C is the original and compiles to the retail bytes; a plain definition; a C match.
 - `NON_MATCHING`: a C draft; the split assembly builds until it matches; debt.
-- `HAND_ASM`: the original was hand-written assembly and this C is equivalent; same shape as a
-  draft, the `INCLUDE_ASM` is the original; done, counted apart. `check_markers.py` requires it on
-  every function in `asm/<target>/hand/` and nowhere else. The model sits under
-  `#if HAND_ASM_MODEL` (true under `NON_MATCHING` or `-DHAND_ASM_MODEL=1`), has the assembly's inputs,
-  outputs and effects, and keeps a note on why C89 cannot express it.
+- Hand-written assembly (`#if USE_ASM` / `#else`): the original was hand-written assembly (`asm/<target>/hand/`)
+  and the `#else` branch holds its plain (unmarked) C equivalent with the assembly's inputs, outputs and
+  effects plus a note on why C89 cannot express it. `USE_ASM` is derived automatically in `include/match/match.h`
+  (`1` under `-DTARGET_PSX=1` without `NON_MATCHING`; `0` under `-DTARGET_PSX=0` or `NON_MATCHING`).
+  `check_markers.py` requires a `#if USE_ASM` ... `#else` C model for every function in `asm/<target>/hand/`
+  and allows unmarked non-inline definitions nowhere else; counted apart, not debt.
 
 A draft builds only with `-DNON_MATCHING`; the matching build links the split assembly:
 
