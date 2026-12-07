@@ -7,12 +7,12 @@ const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(94);
 /* area094's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
-MATCH static s32 Area_AnswerPickMessage(void) {
+MATCH s32 Area_AnswerPickMessage(void) {
     g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
 }
 
 /* func_801F2C30 */
-MATCH static void Area_AnswerRhapalaPickMessage(void) {
+MATCH void Area_AnswerRhapalaPickMessage(void) {
     g_UIMessageRequest = D_801F5348[g_UIMessageChoice];
 }
 
@@ -27,7 +27,7 @@ MATCH void Area_AnswerSetFlag21(void) {
 }
 
 /* func_801F2CB4 */
-MATCH static void Area_AnswerRunByFlags22And26(void) {
+MATCH void Area_AnswerRunByFlags22And26(void) {
     u8 value;
 
     g_UIMessageRequest = D_801F5358[g_UIMessageChoice];
@@ -61,7 +61,7 @@ MATCH static void Area_AnswerRunByFlags22And26(void) {
 }
 
 /* func_801F2DC4 */
-MATCH static void Area_AnswerRunByFlag32(void) {
+MATCH void Area_AnswerRunByFlag32(void) {
     u8 state;
 
     g_UIMessageRequest = D_801F535C[g_UIMessageChoice];
@@ -97,25 +97,25 @@ state_store:
 /* Area_ClaimPartySlot0Type2 */
 /* Area_ClaimPartySlot0Type2 */
 /* func_801F2ED0 */
-MATCH static void Area_ClaimPartySlot0Type2(void) {
+MATCH void Area_ClaimPartySlot0Type2(void) {
     Area_ClaimPartyActor(0, D_801F3504, 2);
 }
 
 /* Area_ClaimPartySlot1Type3 */
 /* Area_ClaimPartySlot1Type3 */
 /* func_801F2F50 */
-MATCH static void Area_ClaimPartySlot1Type3(void) {
+MATCH void Area_ClaimPartySlot1Type3(void) {
     Area_ClaimPartyActor(1, D_801F3504, 3);
 }
 
 /* Area_ClaimPartySlot2Type3 */
 /* Area_ClaimPartySlot2Type3 */
 /* func_801F2FD0 */
-MATCH static void Area_ClaimPartySlot2Type3(void) {
+MATCH void Area_ClaimPartySlot2Type3(void) {
     Area_ClaimPartyActor(2, D_801F3504, 3);
 }
 
-MATCH static void func_801F3050(void) {
+MATCH void func_801F3050(void) {
     u8  index;
     s16 y;
     s16 x;
@@ -136,14 +136,14 @@ MATCH static void func_801F3050(void) {
 }
 
 /* func_801F30D0 */
-MATCH static void Area_RhapalaClearCells(void) {
+MATCH void Area_RhapalaClearCells(void) {
     Area_CellSetCode(82, 50, 0);
     Area_CellSetCode(82, 51, 0);
     Area_CellSetCode(82, 52, 0);
 }
 
 /* func_801F3118 */
-MATCH static s32 Area_ClaimSlotType1AtMember1(void) {
+MATCH s32 Area_ClaimSlotType1AtMember1(void) {
     u8  index;
     s16 y;
     s16 x;
@@ -164,7 +164,7 @@ MATCH static s32 Area_ClaimSlotType1AtMember1(void) {
 }
 
 /* func_801F3198 */
-MATCH static void Area_ClaimSlotType1AtMember2(void) {
+MATCH void Area_ClaimSlotType1AtMember2(void) {
     u8  index;
     s16 y;
     s16 x;
@@ -191,12 +191,12 @@ MATCH static void Area_ClaimSlotType1AtMember2(void) {
 /* Area_ClaimPartySlot0Type3 */
 /* Area_ClaimPartySlot0Type3 */
 /* func_801F3230 */
-MATCH static void Area_ClaimPartySlot0Type3(void) {
+MATCH void Area_ClaimPartySlot0Type3(void) {
     Area_ClaimPartyActor(0, D_801F5364, 3);
 }
 
 /* func_801F32B0 */
-MATCH static void Area_ClaimSlotType4AtMember1(void) {
+MATCH void Area_ClaimSlotType4AtMember1(void) {
     u8  index;
     s16 y;
     s16 x;
@@ -217,7 +217,7 @@ MATCH static void Area_ClaimSlotType4AtMember1(void) {
 }
 
 /* func_801F3330 */
-MATCH static void Area_ClaimSlotType4AtMember2(void) {
+MATCH void Area_ClaimSlotType4AtMember2(void) {
     u8  index;
     s16 y;
     s16 x;
@@ -238,7 +238,7 @@ MATCH static void Area_ClaimSlotType4AtMember2(void) {
 }
 
 /* func_801F33B0 */
-MATCH static void Area_RhapalaGiveGuildBadge(void) {
+MATCH void Area_RhapalaGiveGuildBadge(void) {
     Item_VitalAdd(VITAL_ITEM_GUILD_BADGE);
     SYS_SetFlag(g_SceneFlags, 30);
 }
@@ -246,7 +246,7 @@ MATCH static void Area_RhapalaGiveGuildBadge(void) {
 /* Area_ClaimPartySlot0Type4 */
 /* Area_ClaimPartySlot0Type4 */
 /* func_801F33E0 */
-MATCH static void Area_ClaimPartySlot0Type4(void) {
+MATCH void Area_ClaimPartySlot0Type4(void) {
     Area_ClaimPartyActor(0, D_801F536C, 4);
 }
 

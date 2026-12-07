@@ -17,5 +17,5 @@ segments:
     align: 1
     subalign: 1
     subsegments:
-      - [0x904, bin, area094_13_payload]
+      - [0x904, .data, payload]
   - [0x2775]

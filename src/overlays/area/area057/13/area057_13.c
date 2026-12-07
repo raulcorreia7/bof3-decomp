@@ -10,23 +10,23 @@ const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(57);
 /* Area_ClaimPartySlot0Type2 */
 /* Area_ClaimPartySlot0Type2 */
 /* func_801F2C30 */
-MATCH static void Area_ClaimPartySlot0Type2(void) {
+MATCH void Area_ClaimPartySlot0Type2(void) {
     Area_ClaimPartyActor(0, D_801F4B08, 2);
 }
 
 /* Area_ClaimPartySlot0Type4 */
 /* Area_ClaimPartySlot0Type4 */
 /* func_801F2CB0 */
-MATCH static void Area_ClaimPartySlot0Type4(void) {
+MATCH void Area_ClaimPartySlot0Type4(void) {
     Area_ClaimPartyActor(0, D_801F4B10, 4);
 }
 
 /* func_801F2D30 */
-MATCH static void Area_PauseBGM(void) {
+MATCH void Area_PauseBGM(void) {
     SND_BGMPause(g_SndBGMId);
 }
 
 /* func_801F2D58 */
-MATCH static void Area_ResumeBGM(void) {
+MATCH void Area_ResumeBGM(void) {
     SND_BGMResume(g_SndBGMId);
 }

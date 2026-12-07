@@ -3,7 +3,7 @@
 #include "menu/save_data.h"
 
 /* func_801F2C38 */
-MATCH static void func_801F2C38(void) {
+MATCH void func_801F2C38(void) {
     g_UIMessageRequest = D_801F3804[g_UIMessageChoice];
     if (g_UIMessageChoice == 0) {
         if (Item_Add(ITEM_CATEGORY_ITEM, ITEM_WATER_JUG, 16 - (u16)Item_Count(ITEM_CATEGORY_ITEM, ITEM_WATER_JUG, 0), 0) != 0) {
@@ -17,7 +17,7 @@ MATCH static void func_801F2C38(void) {
 #include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.inc.c"
 
 /* func_801F2CDC */
-MATCH static void Area_AnswerPickStep(void) {
+MATCH void Area_AnswerPickStep(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
         g_SceneEventState.step = 0xE;
