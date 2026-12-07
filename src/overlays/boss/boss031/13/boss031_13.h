@@ -5,8 +5,6 @@
 
 #include "overlays/boss/boss.h"
 
-#define g_CurrentActor ((void*)g_CurrentActor)
-
 extern u8  D_800C1AB8[];
 extern u16 D_800C1AC4[];
 extern u16 g_BossEnemyActions[];

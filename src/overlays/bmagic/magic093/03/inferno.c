@@ -4,6 +4,8 @@
 static void BMagic_InfernoStart(void);
 static void BMagic_InfernoFlameSparkDraw(void);
 
+static void BMagic_DispatchEffectModeAt4(void);
+
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 
 static void BMagic_InfernoTargetCenter(void);
