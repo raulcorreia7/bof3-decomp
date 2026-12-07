@@ -17,7 +17,7 @@ extern BattleEffect D_801EFA14[];
 #define BMAGIC_EFFECT_COUNT 32
 u32 func_800AF720(u32 start, u32 end, u32 value);
 
-/* battle/15 defines this as Battle_StepRangeToward(VECTOR, s16); magma_breath.c passes four words plus step. */
-void Battle_StepRangeToward(s32 vx, s32 vy, s32 vz, s32 pad, s32 step);
+/* func_800AF3A0 */
+void Battle_StepRangeToward(VECTOR pos, s16 step);
 
 #endif

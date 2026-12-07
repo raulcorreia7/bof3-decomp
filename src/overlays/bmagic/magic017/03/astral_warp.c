@@ -178,7 +178,7 @@ MATCH static void BMagic_AstralWarpImageReturn(void) {
             SELF(PartyMember)->unk_5E = 0;
             SELF(PartyMember)->unk_5F = 0;
             if (g_Battle.active_battler >= 3) {
-                func_801E257C(g_Battle.active_battler, 2);
+                Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);
             }
             SELF(PartyMember)->arg.vars = func_800AFF98();
             SELF(PartyMember)->header.step += 1;
@@ -221,7 +221,7 @@ MATCH static void func_801EF6EC(void) {
     SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         if (g_Battle.active_battler >= 3U) {
-            func_801E257C(g_Battle.active_battler, 0);
+            Battle_RequestScriptForEnemy(g_Battle.active_battler, 0);
         }
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
         SELF(PartyMember)->unk_5C    = 1;

@@ -87,7 +87,7 @@ MATCH static void BMagic_RagnarokBurst(void) {
 
     BMagic_RagnarokDrawScreenTint();
     if (SELF(PartyMember)->param.timer == 0) {
-        func_800A9610(g_Battle.target_selector, 16);
+        Battle_ApplyDamageFlags(g_Battle.target_selector, 16);
         for (i = 0; i < 6; i++) {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 16) & BYTE_MASK;
             work                               = SELF(PartyMember);

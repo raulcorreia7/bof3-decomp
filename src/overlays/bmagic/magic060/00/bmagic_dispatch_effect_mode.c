@@ -177,7 +177,7 @@ MATCH static void BMagic_IdentifyFadeDown(void) {
         SELF(PartyMember)->header.step = 1;
     }
     if (g_BattleEffectBattler->param.timer & 0x80) {
-        func_80196718(g_Battle.selected_actor);
+        GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
         g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
