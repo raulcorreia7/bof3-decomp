@@ -47,6 +47,21 @@ typedef enum FairyJobType {
     FAIRY_JOB_BUILD = 11,
 } FairyJobType;
 
+/* Fairy Village room types stored at g_FairyRooms[room * 8]; labels in commu01 g_FairyMenuText. */
+typedef enum FairyRoomType {
+    FAIRY_ROOM_EMPTY    = 0,
+    FAIRY_ROOM_SCHOLAR  = 4,
+    FAIRY_ROOM_MERCHANT = 5,
+    FAIRY_ROOM_INN      = 6,
+    FAIRY_ROOM_GIFT     = 7,
+    FAIRY_ROOM_FORTUNE  = 8,
+    FAIRY_ROOM_EXPLORER = 9,
+    FAIRY_ROOM_ANTIQUES = 10,
+    FAIRY_ROOM_MUSIC    = 11,
+    FAIRY_ROOM_CASINO   = 12,
+    FAIRY_ROOM_COPY     = 13,
+} FairyRoomType;
+
 /* A village job and the battle count when it last advanced. */
 typedef struct FairyJob {
     u8  active;
