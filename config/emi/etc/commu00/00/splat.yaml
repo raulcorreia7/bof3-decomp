@@ -1,33 +1,17 @@
 sha1: 9194f952f747f67935b44048690ee954d50f4daa
 segments:
-  - name: data
+  - name: main
     type: code
     start: 0x0
     vram: 0x801EEC00
     align: 4
-    section_order: [.data, .rodata]
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x0, .data, overlay_header]
+      - [0x0, .rodata, overlay_header]
       - [0xC, .rodata, fairy_jobs]
-  # Placement: a source shared with the earlier segment must claim its sections first.
-  - name: main
-    type: code
-    start: 0x44
-    vram: 0x801EEC44
-    align: 4
-    section_order: [.data, .text, .rodata, .bss]
-    subsegments:
-      - [0x44, .data, fairy_village_rewards]
+      - [0x44, .rodata, fairy_village_rewards]
       - [0xA4, c, fairy_village]
       - [0x16E4, c, fairy_jobs]
-  # Placement: .text resumes after another section in the retail bytes; one segment would group both .text runs.
-  - name: text
-    type: code
-    start: 0x1FF4
-    vram: 0x801F0BF4
-    align: 4
-    section_order: [.text, .data, .rodata, .bss]
-    subsegments:
       - [0x1FF4, c, fairy_events]
       - [0x38FC, .data, fairy_village_tables]
   - [0x3D50]
