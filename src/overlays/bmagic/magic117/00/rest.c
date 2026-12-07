@@ -1,7 +1,11 @@
 /* magic117: one source file; the bytes show no boundary inside this image. */
 #include "magic117_00.h"
 
-static const StepHandlers4 g_BMagicRestTaskBStepHandlers;
+typedef struct BMagicRestFadeStepHandlers {
+    Callback steps[4];
+} BMagicRestFadeStepHandlers;
+
+static const BMagicRestFadeStepHandlers g_BMagicRestTaskBStepHandlers;
 
 #include "overlays/bmagic/shared/BMagic_UpdateRingSteps.inc.c"
 
@@ -49,7 +53,7 @@ MATCH static void BMagic_RestDim(void) {
 
 /* func_801EF000 */
 MATCH static void BMagic_RestTaskB(void) {
-    StepHandlers4 handlers;
+    BMagicRestFadeStepHandlers handlers;
 
     handlers = g_BMagicRestTaskBStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
@@ -58,7 +62,8 @@ MATCH static void BMagic_RestTaskB(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_StartPaletteFade.inc.c"
 
-MATCH static void func_801EF0F8(void) {
+/* func_801EF0F8 */
+MATCH static void BMagic_RestDarken(void) {
     g_PaletteFades[SELF(PartyMember)->param.timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->param.timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->param.timer].offset.b--;
@@ -85,4 +90,4 @@ MATCH static void Effect_PlayOnce_801EF344(void) {
 }
 
 /* D_801EEC14 */
-static const StepHandlers4 g_BMagicRestTaskBStepHandlers = {{Effect_StartPaletteFade, func_801EF0F8, BMagic_RestLighten, Effect_PlayOnce_801EF344}};
+static const BMagicRestFadeStepHandlers g_BMagicRestTaskBStepHandlers = {{Effect_StartPaletteFade, BMagic_RestDarken, BMagic_RestLighten, Effect_PlayOnce_801EF344}};

@@ -2,15 +2,16 @@
 #include "scena14_00.h"
 #include "engine/game/00/game_00.h"
 
-MATCH static void func_801F6FE0(void) {
+/* func_801F6FE0 */
+MATCH static void Scene_RunFrame(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
 
-    SYS_DISPATCH_INDEX(D_801FC418, index);
+    SYS_DISPATCH_INDEX(g_SceneFrameHandlers, index);
 }
 
 /* func_801F7014 */
-MATCH void Scene_SelectFrameHandler1(void) {
+MATCH void Scene_ModeStart(void) {
     D_80146872 = 1;
 }
 
@@ -26,7 +27,7 @@ MATCH void Scene_ModeEnterArea(void) {
         Scene_SetupParty(5);
         g_AreaCameraAngle.vx = -0x462;
         g_AreaCameraAngle.vz = 0x3B8;
-        func_801F7960();
+        Scene_GrayscalePalettes();
     }
     if (g_GameAreaId == AREA_ID_MIKBA_CHECKPOINT) {
         if (SYS_TestFlag(g_SceneFlags, 0x13) && !SYS_TestFlag(g_SceneFlags, 0x14)) {
@@ -178,7 +179,8 @@ MATCH void Scene_ModeEnterArea(void) {
 }
 
 /* Averages each working palette colour's red, green and blue channels into a grey level and keeps the mask bit, then marks the palette for upload. */
-MATCH void func_801F7960(void) {
+/* func_801F7960 */
+MATCH void Scene_GrayscalePalettes(void) {
     u16* cell;
     u32  row;
     u32  col;
@@ -214,7 +216,7 @@ MATCH void func_801F7960(void) {
 #include "overlays/scenario/shared/Scene_SpawnActor.inc.c"
 
 /* func_801F7A18 */
-MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx){SCENE_SPAWN_ACTOR(D_801FC4C0)}
+MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx){SCENE_SPAWN_ACTOR(g_SceneActorSlot)}
 
 /* func_801F7B5C */
 MATCH void Scene_ModeRun(void) {
@@ -225,7 +227,8 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-MATCH static void func_801F7BA0(void) {
+/* func_801F7BA0 */
+MATCH static void Scene_RunDesertGuide(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -262,7 +265,7 @@ MATCH static void func_801F7BA0(void) {
             }
             break;
         case 4:
-            if (!(g_SpawnedActors[D_801FC4C0].header.flags & 1)) {
+            if (!(g_SpawnedActors[g_SceneActorSlot].header.flags & 1)) {
                 SCENARIO_MESSAGE_WAIT(MSG_SCENA14_019, 5);
             }
             break;
@@ -275,7 +278,7 @@ MATCH static void func_801F7BA0(void) {
             }
             break;
         case 6:
-            if (!(g_SpawnedActors[D_801FC4C0].header.flags & 1)) {
+            if (!(g_SpawnedActors[g_SceneActorSlot].header.flags & 1)) {
                 SCENARIO_MESSAGE_WAIT(MSG_SCENA14_020, 7);
             }
             break;
@@ -335,7 +338,8 @@ MATCH static void func_801F7BA0(void) {
     }
 }
 
-MATCH static void func_801F7FB8(void) {
+/* func_801F7FB8 */
+MATCH static void Scene_RunManmoFight(void) {
     u8* char_slots;
     u8* flags;
     u8* exit_flags;
@@ -381,7 +385,7 @@ MATCH static void func_801F7FB8(void) {
                 g_ScriptVars[0]++;
             } else {
                 g_ScenarioState.timer--;
-                func_801F8800(4);
+                Scene_ShakeCameraY(4);
             }
             break;
         case 4:
@@ -395,7 +399,7 @@ MATCH static void func_801F7FB8(void) {
         case 5:
             if (g_ScenarioState.timer != 0) {
                 g_ScenarioState.timer--;
-                func_801F8800(4);
+                Scene_ShakeCameraY(4);
             } else {
                 g_AreaSceneMode          = 2;
                 g_ScenarioState.sub_step = 6;
@@ -414,7 +418,7 @@ MATCH static void func_801F7FB8(void) {
         case 7:
             if (g_ScenarioState.timer != 0) {
                 g_ScenarioState.timer--;
-                func_801F8800(4);
+                Scene_ShakeCameraY(4);
                 if (g_ScenarioState.timer != 0xB4 && g_ScenarioState.timer < 0xB4) {
                     g_AreaCameraOffsetZ = g_ScenarioState.timer * 0x76C / 0xB4;
                 }
@@ -523,11 +527,11 @@ MATCH static void func_801F7FB8(void) {
             if (g_ScriptVars[0] != 5) {
                 break;
             }
-            slot       = Actor_FindFreeSpawned();
-            D_801FC4C0 = slot;
+            slot             = Actor_FindFreeSpawned();
+            g_SceneActorSlot = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
-                g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
-                g_SpawnedActors[D_801FC4C0].type   = 0x91;
+                g_SpawnedActors[slot].header.flags     = ACTOR_FLAG_IN_USE;
+                g_SpawnedActors[g_SceneActorSlot].type = 0x91;
             }
             g_ScenarioState.sub_step = 31;
             break;
@@ -569,16 +573,17 @@ MATCH static void func_801F7FB8(void) {
     }
 }
 
-MATCH void func_801F8800(u8 amount) {
+/* func_801F8800 */
+MATCH void Scene_ShakeCameraY(u8 amount) {
     s32 step;
 
-    step                     = D_801FC44C[g_FrameCount & 0x3] * amount;
+    step                     = g_SceneShakeOffsets[g_FrameCount & 0x3] * amount;
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetY += step;
 }
 
 /* func_801F8850 */
-MATCH static void Scene_Mode2Begin(void) {
+MATCH static void Scene_BeginManmoFight(void) {
     u8* flags;
 
     flags = &g_Game.members[1].unk_24;
@@ -591,18 +596,24 @@ MATCH static void Scene_Mode2Begin(void) {
     g_ScenarioState.flags_01 &= 0xFE;
 }
 
-Callback D_801FC418[3] = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};
+/* D_801FC418 */
+Callback g_SceneFrameHandlers[3] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
 
 /* D_801FC424 */
-Callback g_SceneStateHandlers[10] = {Scene_ModeIdle, func_801F7BA0, func_801F7FB8, Scene_OasisRun, Scene_CaerXhanLiftRun,
-                                     func_801F9320,  func_801F9834, func_801FA9C8, Scene_ModeIdle, Scene_ModeIdle_801FB374};
+Callback g_SceneStateHandlers[10] = {Scene_ModeIdle,        Scene_RunDesertGuide,   Scene_RunManmoFight, Scene_OasisRun, Scene_CaerXhanLiftRun,
+                                     Scene_RunMyriaStation, Scene_RunEdenFlashback, Scene_RunTeepoFight, Scene_ModeIdle, Scene_ModeIdle_801FB374};
 
-s8 D_801FC44C[4] = {0, 1, 0, -1};
+/* D_801FC44C */
+s8 g_SceneShakeOffsets[4] = {0, 1, 0, -1};
 
-u8 D_801FC450[4] = {8, 2, 5, 4};
+/* D_801FC450 */
+u8 g_EdenIntroOrder[4] = {8, 2, 5, 4};
 
-u8 D_801FC454[4] = {4, 5, 2, 8};
+/* D_801FC454 */
+u8 g_EdenReplyOrder[4] = {4, 5, 2, 8};
 
-u16 D_801FC458[4] = {2, 3, 4, 5};
+/* D_801FC458 */
+u16 g_EdenIntroMessages[4] = {2, 3, 4, 5};
 
-u16 D_801FC460[4] = {6, 7, 8, 9};
+/* D_801FC460 */
+u16 g_EdenReplyMessages[4] = {6, 7, 8, 9};

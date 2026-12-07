@@ -5,17 +5,23 @@
 
 #include "overlays/bmagic/bmagic.h"
 
+typedef struct BMagicIdentifyStepHandlers {
+    Callback steps[5];
+} BMagicIdentifyStepHandlers;
+
+ASSERT_SIZE(BMagicIdentifyStepHandlers, 0x14);
+
 /* D_801EEC04 */
-extern StepHandlers5 g_BMagicIdentifyStepHandlers;
+extern BMagicIdentifyStepHandlers g_BMagicIdentifyStepHandlers;
 
 /* D_801F0B8C is the twelve-glyph bar four bytes into D_801F0B88, the one-glyph bar. */
-extern u8 D_801F0B64[];
-extern u8 D_801F0B6C[];
-extern u8 D_801F0B70[];
-extern u8 D_801F0B74[];
-extern u8 D_801F0B7C[];
-extern u8 D_801F0B88[];
-extern u8 D_801F0B8C[];
+extern u8 g_BMagicIdentifyWeakText[];
+extern u8 g_BMagicIdentifyExpText[];
+extern u8 g_BMagicIdentifyZennyText[];
+extern u8 g_BMagicIdentifyItemText[];
+extern u8 g_BMagicIdentifyPointText[];
+extern u8 g_BMagicIdentifyMaskGlyph[];
+extern u8 g_BMagicIdentifyMaskBar[];
 
 /* D_801F0B98: the texture origin (u, v) of the 12x12 glyph of each of the six resistance elements. */
 extern Vec2U16 g_BMagicIdentifyResistanceCells[6];

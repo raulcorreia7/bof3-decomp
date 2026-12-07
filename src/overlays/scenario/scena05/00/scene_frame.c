@@ -6,9 +6,10 @@
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
-static void func_801F7660(s32 x, s32 y, s32 z, u16 angle);
+static void Scene_DrawAuraRing(s32 x, s32 y, s32 z, u16 angle);
 
-MATCH static void func_801F743C(void) {
+/* func_801F743C */
+MATCH static void Scene_InitAuraRing(void) {
     Actor* actor;
 
     actor              = SELF(Actor);
@@ -17,11 +18,12 @@ MATCH static void func_801F743C(void) {
 }
 
 /* Hint: a3 is lhu of the low half of vx (0x0C), while 0x0C is also read as a word; the same field needs two widths. */
-MATCH static void func_801F745C(void) {
+/* func_801F745C */
+MATCH static void Scene_ExpandAuraRing(void) {
     Actor* work;
 
     work = SELF(Actor);
-    func_801F7660(work->pos.x.fixed, work->pos.y.fixed, work->pos.z.fixed, work->vel.x);
+    Scene_DrawAuraRing(work->pos.x.fixed, work->pos.y.fixed, work->pos.z.fixed, work->vel.x);
     SELF(Actor)->vel.x += 16;
     if (SELF(Actor)->vel.x > 1280) {
         SELF(Actor)->header.mode += 1;
@@ -37,7 +39,8 @@ MATCH static void Scene_ClearActor(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_UpdateActorMode.inc.c"
 
-MATCH static void func_801F7530(void) {
+/* func_801F7530 */
+MATCH static void Scene_InitRingEmitter(void) {
     Actor* actor;
 
     actor              = SELF(Actor);
@@ -45,7 +48,8 @@ MATCH static void func_801F7530(void) {
     actor->header.mode = actor->header.mode + 1;
 }
 
-MATCH static void func_801F7554(void) {
+/* func_801F7554 */
+MATCH static void Scene_StepRingEmitter(void) {
     SpawnedActor* spawned;
     Actor*        actor;
     u8            slot;
@@ -80,7 +84,8 @@ static inline s32 Scene_RingRadius(s32 unit) {
 }
 
 /* draws a ring of 16 shaded quads about (x, y, z), its rim and inner edge set by angle */
-MATCH static void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
+/* func_801F7660 */
+MATCH static void Scene_DrawAuraRing(s32 x, s32 y, s32 z, u16 angle) {
     u16      radial;
     u16      next_radial;
     u8       segment;
@@ -160,7 +165,7 @@ MATCH static void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
 #include "overlays/scenario/shared/Scene_RunFrame.inc.c"
 
 /* func_801F7AB4 */
-MATCH void Scene_SelectFrameHandler1(void) {
+MATCH void Scene_InitContestChapter(void) {
     D_80146872 = 1;
 }
 
@@ -410,7 +415,8 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-MATCH void func_801F8430(void) {
+/* func_801F8430 */
+MATCH void Scene_RunCafeVisit(void) {
     u8* step;
 
     step = &g_ScenarioState.sub_step;

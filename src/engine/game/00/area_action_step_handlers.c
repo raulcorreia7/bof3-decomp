@@ -1,7 +1,7 @@
 #include "engine/game/00/game_00.h"
 
 /* D_80195ED4 */
-StepHandlers5 g_AreaActionStepHandlers = {
+AreaActionStepHandlers g_AreaActionStepHandlers = {
     AreaAction_RollStep, AreaAction_FindSmall, AreaAction_FindLarge, AreaAction_End, AreaAction_WaitMessage,
 };
 

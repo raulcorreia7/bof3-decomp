@@ -11,7 +11,7 @@ g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 g_BMagicVigorRunStepHandlers = { addr = 0x801EEC04, source = "Handlers that BMagic_VigorRunStep runs by the step byte (header.step) in magic074." }
-D_801EEC1C = { addr = 0x801EEC1C, type = "Magic074StepHandlers", source = "Step handlers of magic074, run by header.step (byte 0x02) from func_801EF754." }
+s_BMagicVigorSparkleStepHandlers = { addr = 0x801EEC1C, type = "Magic074StepHandlers", source = "Step handlers of magic074, run by header.step (byte 0x02) from func_801EF754." }
 BMagic_VigorTask = { addr = 0x801EEC28, type = "func", source = "Vigor effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_VigorSpawn = { addr = 0x801EED18, type = "func", source = "Vigor effect routine: spawn. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartOnZeroTick = { addr = 0x801EEF50, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic074 (Vigor)." }
@@ -23,7 +23,7 @@ Effect_FadePaletteIn = { addr = 0x801EF3C0, type = "func", source = "Raises the 
 Effect_NextStepUnderTickLimit = { addr = 0x801EF4D0, type = "func", source = "While the effect ticker (byte 0x0B) is under 5, reloads the effect timer (byte 0x09) with 8 and advances header.step (byte 0x02) in magic074 (Vigor)." }
 Effect_FadePoisonedBattlerPalette = { addr = 0x801EF518, type = "func", source = "Counts the palette fade offsets of the poisoned battler down and, when byte 0x09 reaches zero, updates the battler and advances the step." }
 Effect_EndRecovery = { addr = 0x801EF6A4, type = "func", source = "Finishes the Vigor effect on selected battlers once its ticker reaches zero." }
-BMagic_DispatchEffectModeAt1 = { addr = 0x801EF710, type = "func", source = "Runs the handler that byte 0x01 of D_801F20DC selects from g_BMagicEffectModeHandlers, starting at entry 1." }
+BMagic_VigorSlotUpdate = { addr = 0x801EF710, type = "func", source = "Runs the handler that byte 0x01 of D_801F20DC selects from g_BMagicEffectModeHandlers, starting at entry 1." }
 BMagic_VigorSparkleUpdate = { addr = 0x801EF754, type = "func", source = "Runs the sparkle's step handler, then draws its disc and rays in magic074 (Vigor)." }
 Effect_SparkleLaunch = { addr = 0x801EF850, type = "func", source = "Counts the launch delay (byte 0x05) down; at zero places the sparkle at the battler's screen point plus a random launch offset, picks its drift (byte 0x08), sway phase (+0x0C), rise (byte 0x07), resets the delay to 16 and advances header.step (byte 0x02)." }
 BMagic_VigorSparkleSway = { addr = 0x801EFA50, type = "func", source = "Advances the sparkle's sway phase and moves it by the sway wave in magic074 (Vigor)." }

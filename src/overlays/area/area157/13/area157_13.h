@@ -12,14 +12,26 @@
 #define ACTOR_SCREEN_X_THRESHOLD 0x100
 
 /* The per-sprite-row screen scale of the quad's far edge: a signed byte a row. */
-#define AREA_ROW_SCALE_OFFSET    0x54
+#define AREA_ROW_SCALE_OFFSET    0x40
 
 /* The scratchpad cell holding this mode's work pointer. */
 
 /* The party position in 16.16 fixed point. */
 /* The payload's first words: the per-state handler pointers. */
-extern u8 D_801F38CC[];
-extern u8 D_801F3924[];
+extern Callback D_801F38CC[];
+extern u8       D_801F38E0[];
+extern Callback D_801F3924[];
+extern u8       D_801F3938[];
+
+void Area_ActorAdvanceWhenPartyNear(void);
+void Area_SlideScreenX(void);
+void Area_ActorAdvanceWhenPartyAway(void);
+void Area_SlideScreenDown(void);
+void func_801F3484(void);
+void func_801F35E0(void);
+void func_801F3718(void);
+void func_801F3760(void);
+void func_801F3864(void);
 
 /* The target's final handler. */
 #endif

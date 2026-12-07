@@ -3,18 +3,22 @@
 
 static void Effect_SetActiveActorMatrix(void);
 
-static const StepHandlers3 s_BMagicLavaburstStepHandlers;
+typedef struct BMagicLavaburstStepHandlers {
+    Callback steps[3];
+} BMagicLavaburstStepHandlers;
+
+static const BMagicLavaburstStepHandlers s_BMagicLavaburstStepHandlers;
 
 /* func_801EEC10 */
 MATCH static void BMagic_LavaburstTask(void) {
-    StepHandlers3 handlers = s_BMagicLavaburstStepHandlers;
-    PartyMember*  saved_task;
-    PartyMember*  saved_battler;
-    u8            i;
+    BMagicLavaburstStepHandlers handlers = s_BMagicLavaburstStepHandlers;
+    PartyMember*                saved_task;
+    PartyMember*                saved_battler;
+    u8                          i;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801F0578, BMagic_DispatchEffectModeAt6);
+    BMAGIC_RUN_EFFECT_SLOTS(D_801F0578, BMagic_LavaburstSlotUpdate);
 }
 
 /* func_801EED18 */
@@ -47,9 +51,9 @@ MATCH static void BMagic_LavaburstStart(void) {
         owner                              = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].target.party = owner;
-        g_BattleEffects[slot].pick.vars    = D_801F0548[i] >> 4;
+        g_BattleEffects[slot].pick.vars    = g_BMagicLavaburstSlotDelays[i] >> 4;
         g_BattleEffects[slot].param.timer  = i;
-        g_BattleEffects[slot].arg.count    = D_801F0548[i] + 1;
+        g_BattleEffects[slot].arg.count    = g_BMagicLavaburstSlotDelays[i] + 1;
         SELF(PartyMember)->param.timer += 1;
     }
     for (i = 0; i < AREA_PALETTE_COLORS; i++) {
@@ -234,4 +238,4 @@ MATCH void BMagic_LavaburstChildEnd(void) {
 #include "overlays/bmagic/shared/Effect_SetActiveActorMatrix.inc.c"
 
 /* D_801EEC04 */
-static const StepHandlers3 s_BMagicLavaburstStepHandlers = {{BMagic_LavaburstStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};
+static const BMagicLavaburstStepHandlers s_BMagicLavaburstStepHandlers = {{BMagic_LavaburstStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};

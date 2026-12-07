@@ -6,34 +6,58 @@ jtbl_801F6D04 = { addr = 0x801F6D04, type = "Callback", source = "The switch tab
 jtbl_801F6D3C = { addr = 0x801F6D3C, type = "Callback", source = "The switch table of func_801F8CE4: the jump targets of its jr dispatch." }
 jtbl_801F6DA4 = { addr = 0x801F6DA4, type = "Callback", source = "The switch table of func_801F9320: the jump targets of its jr dispatch." }
 jtbl_801F6E2C = { addr = 0x801F6E2C, type = "Callback", source = "The switch table of func_801F9834: the jump targets of its jr dispatch." }
-jtbl_801F6F54 = { addr = 0x801F6F54, type = "Callback", source = "The switch table of func_801FA9C8: the jump targets of its jr dispatch." }
-Scene_SelectFrameHandler1 = { addr = 0x801F7014, type = "func", source = "Sets the scene frame handler index D_80146872 to 1." }
+jtbl_801F6F54 = { addr = 0x801F6F54, type = "Callback", source = "The switch table of Scene_RunTeepoFight: the jump targets of its jr dispatch." }
+Scene_RunFrame = { addr = 0x801F6FE0, type = "func", source = "Dispatches the active scena14 frame mode handler from g_SceneFrameHandlers." }
+Scene_ModeStart = { addr = 0x801F7014, type = "func", source = "Advances the scene frame mode from 0 to 1 on area entry." }
 Scene_ModeEnterArea = { addr = 0x801F7028, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
+Scene_GrayscalePalettes = { addr = 0x801F7960, type = "func", source = "Averages RGB channels in the working area palette into grayscale for Eden flashback scenes." }
 Scene_SpawnActor = { addr = 0x801F7A18, type = "func", source = "Claims a free actor slot and seeds its type, camera angles, scene step and layer; returns whether a slot was free; one role shared by scena14 and scena15." }
 Scene_ModeRun = { addr = 0x801F7B5C, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_ModeIdle = { addr = 0x801F7B98, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
-Scene_Mode2Begin = { addr = 0x801F8850, type = "func", source = "sets state Scene_Mode2Begin" }
+Scene_RunDesertGuide = { addr = 0x801F7BA0, type = "func", source = "Step 1 handler: runs the Desert of Death star navigation guide and camp return." }
+Scene_RunManmoFight = { addr = 0x801F7FB8, type = "func", source = "Step 2 handler: runs the Desert Manmo encounter, Nina exhaustion, and desert camp progression." }
+Scene_ShakeCameraY = { addr = 0x801F8800, type = "func", source = "Applies a vertical camera shake offset from g_SceneShakeOffsets." }
+Scene_BeginManmoFight = { addr = 0x801F8850, type = "func", source = "Warps to the Desert Manmo area and begins the Manmo fight cutscene." }
 Scene_OasisRun = { addr = 0x801F88DC, type = "func", source = "scene mode 3 of the state_04 table, in the oasis unit" }
 Scene_CaerXhanLiftRun = { addr = 0x801F8CE4, type = "func", source = "scene mode 4 of the state_04 table, in the caer_xhan_lift unit" }
+Scene_WrapLiftScroll = { addr = 0x801F924C, type = "func", source = "Wraps camera and party X coordinates to loop the Caer Xhan lift background scroll." }
+Scene_RunMyriaStation = { addr = 0x801F9320, type = "func", source = "Step 5 handler: runs the Myria Station Chimera battle and Card Key B pickup." }
+Scene_RunEdenFlashback = { addr = 0x801F9834, type = "func", source = "Step 6 handler: runs the Eden arrival, grayscale memory montage, and entry to Ryu's Dream." }
+Scene_ShowMemberReply = { addr = 0x801FA904, type = "func", source = "Starts the first matching party member's Eden reaction dialogue from a priority list." }
+Scene_RunTeepoFight = { addr = 0x801FA9C8, type = "func", source = "Step 7 handler: runs Ryu's Dream party splits, the Eden Teepo battle, Card Key A pickup, and chapter advance." }
 Scene_ModeIdle_801FB374 = { addr = 0x801FB374, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_DispatchActor = { addr = 0x801FB37C, type = "func", source = "dispatches a scenario actor to its callback handler" }
-Scene_Mode5BeginAtStep5 = { addr = 0x801FB574, type = "func", source = "trigger that sets the scene mode to 5 at step 5" }
+Scene_TalkNinaCamp = { addr = 0x801FB3BC, type = "func", source = "Actor callback: starts Nina's desert camp dialogue." }
+Scene_TalkReiCamp = { addr = 0x801FB414, type = "func", source = "Actor callback: starts Rei's desert camp dialogue." }
+Scene_TalkGarrCamp = { addr = 0x801FB46C, type = "func", source = "Actor callback: starts Garr's desert camp dialogue." }
+Scene_TalkMomoCamp = { addr = 0x801FB4C4, type = "func", source = "Actor callback: starts Momo's desert camp dialogue." }
+Scene_TalkPecoCamp = { addr = 0x801FB51C, type = "func", source = "Actor callback: starts Peco's desert camp dialogue." }
+Scene_BeginStationScroll = { addr = 0x801FB574, type = "func", source = "Actor callback: starts the Myria Station scroll route cutscene." }
+Scene_BeginCardKeyB = { addr = 0x801FB5A8, type = "func", source = "Actor callback: starts the Myria Station Card Key B pickup sequence." }
+Scene_BeginCardKeyA = { addr = 0x801FB5F8, type = "func", source = "Actor callback: starts the Eden Card Key A pickup and chapter advance sequence." }
 Scene_Scenario14TestStepTrigger = { addr = 0x801FB648, type = "func", source = "Scenario 14's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario14TestArriveTrigger = { addr = 0x801FB84C, type = "func", source = "Scenario 14's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_JoinPartyRyuAdultReiNinaAdult = { addr = 0x801FBD2C, type = "func", source = "Streams the EMI family for adult Ryu, adult Nina and Rei, empties g_Game.party_size and joins adult Ryu, Rei then adult Nina with Party_MemberJoin, without the palette restage and in a different join order than Scene_SetPartyRyuAdultNinaAdultRei." }
 Scene_SetPartyRyuAdultReiPeco = { addr = 0x801FBD78, type = "func", source = "Streams the EMI family for adult Ryu, Rei and Peco, empties g_Game.party_size and joins the three in that order with Party_MemberJoin." }
 Scene_SetPartyRyuAdultMomoPeco = { addr = 0x801FBDC4, type = "func", source = "Streams the EMI family for adult Ryu, Momo and Peco, empties g_Game.party_size and joins the three in that order with Party_MemberJoin." }
-Party_SaveCompanionAndReplaceWithWhelp = { addr = 0x801FBE10, type = "func", source = "Saves the member that is neither Ryu nor Rei, removes the party and loads the whelp archive." }
+Party_SwapToWhelp = { addr = 0x801FBE10, type = "func", source = "Saves the member that is neither Ryu nor Rei, removes the party and loads the whelp archive." }
 Party_JoinRyuReiNinaAdult = { addr = 0x801FBF18, type = "func", source = "Clears a character flag, loads the adult Ryu, Rei and Nina archives, empties the party and joins the three." }
 Party_JoinRyuNinaMomoYoung = { addr = 0x801FBFA8, type = "func", source = "Loads the young Ryu, Nina and Momo archives, joins them, loads the palettes and sets the battle order." }
 Scene_SetPartyRyuAdultGarrPeco = { addr = 0x801FC020, type = "func", source = "Streams the EMI family for adult Ryu, Garr and Peco, empties g_Game.party_size, joins the three in that order with Party_MemberJoin and restages the party palettes." }
 Scene_SetPartyRyuAdultGarrNinaAdult = { addr = 0x801FC074, type = "func", source = "Streams the EMI family for adult Ryu, Garr and adult Nina, empties g_Game.party_size, joins the three with Party_MemberJoin and restages the party palettes." }
 Party_JoinRyuReiSaved = { addr = 0x801FC0C8, type = "func", source = "Loads the archives of adult Ryu, Rei and the saved member, empties the party and joins the three." }
-Party_SaveAndReplaceWithRyuNinaRei = { addr = 0x801FC130, type = "func", source = "Saves the three members, removes them, loads the adult Ryu, Nina and Rei archives and joins adult Ryu." }
+Party_SwapToRyuNinaRei = { addr = 0x801FC130, type = "func", source = "Saves the three members, removes them, loads the adult Ryu, Nina and Rei archives and joins adult Ryu." }
 Party_LoadRyuGarrPecoAdult = { addr = 0x801FC1E8, type = "func", source = "Loads the adult Ryu, Garr and Peco archives, empties the party and joins adult Ryu." }
 Scene_SetPartyRyuAdultNinaAdultRei = { addr = 0x801FC22C, type = "func", source = "Streams the EMI family for adult Ryu, adult Nina and Rei, empties g_Game.party_size, joins the three with Party_MemberJoin and restages the party palettes." }
 Party_JoinRyuReiSavedCompanion = { addr = 0x801FC280, type = "func", source = "Takes the saved member that is neither Ryu nor Rei, loads the archives and joins Ryu, Rei and that member." }
 Party_KeepOnlyRyuAdult = { addr = 0x801FC328, type = "func", source = "Counts the occupied party slots and removes every member but adult Ryu." }
 g_Scenario14Handlers = { addr = 0x801FC404, source = "The ScenarioHandlers record of scenario 14: g_ScenarioHandlers[14] points at it." }
+g_SceneFrameHandlers = { addr = 0x801FC418, source = "Top-level frame mode handler table for scena14." }
 g_SceneStateHandlers = { addr = 0x801FC424, source = "table of Scene_ModeRun" }
+g_SceneShakeOffsets = { addr = 0x801FC44C, source = "Four-step vertical camera shake offset pattern for Scene_ShakeCameraY." }
+g_EdenIntroOrder = { addr = 0x801FC450, source = "Party member priority order for the first Eden reaction message." }
+g_EdenReplyOrder = { addr = 0x801FC454, source = "Party member priority order for the second Eden reaction message." }
+g_EdenIntroMessages = { addr = 0x801FC458, source = "Area message IDs paired with g_EdenIntroOrder for the first Eden reaction." }
+g_EdenReplyMessages = { addr = 0x801FC460, source = "Area message IDs paired with g_EdenReplyOrder for the second Eden reaction." }
 g_SceneActorDispatch = { addr = 0x801FC468, source = "scenario actor dispatch table" }
+g_SceneActorSlot = { addr = 0x801FC4C0, source = "Active spawned actor slot index tracked across scena14 cutscenes." }

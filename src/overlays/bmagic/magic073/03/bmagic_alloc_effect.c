@@ -13,7 +13,8 @@ MATCH void BMagic_VitalizeEffectClear(void) {
     D_801F21F0->unk_04       = 0;
 }
 
-MATCH u8 func_801F04A4(void) {
+/* func_801F04A4 */
+MATCH u8 BMagic_VitalizeCountBusy(void) {
     s32 i;
     s32 count;
 

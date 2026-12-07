@@ -24,16 +24,30 @@ Scene_SmallSparkleStart = { addr = 0x801F743C, type = "func", source = "as the s
 Scene_SmallSparkleGrow = { addr = 0x801F74E0, type = "func", source = "as the sparkle grow with reset 0x2D" }
 Scene_SmallSparkleWait = { addr = 0x801F757C, type = "func", source = "same body as the sparkle wait" }
 Scene_SmallSparkleRingTighten = { addr = 0x801F75E4, type = "func", source = "ring draw step of the small sparkle" }
+Scene_StartRippleDisc = { addr = 0x801F7688, type = "func", source = "projects the actor position, captures VRAM, and starts the shrinking ripple disc" }
 Scene_SparkleRingShrink = { addr = 0x801F774C, type = "func", source = "ring radius -0x10 per frame" }
+Scene_DrawRedBillboard = { addr = 0x801F77B4, type = "func", source = "draws an additive red-tinted billboard quad at the sprite's world position" }
 Scene_UpdateActorMode_801F7928 = { addr = 0x801F7928, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunActorStep = { addr = 0x801F796C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_SparkEmitterInit = { addr = 0x801F79B0, type = "func", source = "clears the pool and starts the 64 frame countdown" }
 Scene_SparkEmitterRun = { addr = 0x801F79EC, type = "func", source = "every 8th frame takes a free spark and starts it" }
 Scene_SparkEmitterEnd = { addr = 0x801F7A9C, type = "func", source = "clears the actor once no spark is alive" }
+Scene_StepSweepTrail = { addr = 0x801F7AD0, type = "func", source = "dispatches the ribbon sweep step table, then updates and draws the trail" }
+Scene_StartTrailSweep = { addr = 0x801F7B2C, type = "func", source = "starts the first ribbon trail sweep across the mine floor and plays SE 2" }
+Scene_AdvanceTrailSweep = { addr = 0x801F7BA8, type = "func", source = "advances the ribbon trail forward along Y for thirty-two frames" }
+Scene_ResetTrailSweep = { addr = 0x801F7C08, type = "func", source = "waits sixteen frames, relocates the ribbon trail, and plays SE 2" }
+Scene_RetractTrailSweep = { addr = 0x801F7C98, type = "func", source = "sweeps the ribbon trail back along Y for thirty-two frames" }
+Scene_HoldTrailSweep = { addr = 0x801F7CF8, type = "func", source = "holds the ribbon trail visible for 128 frames before fading" }
+Scene_FadeTrailSweep = { addr = 0x801F7D54, type = "func", source = "fades the ribbon trail intensity over eight frames and clears the actor" }
 Scene_BillboardFindFree = { addr = 0x801F7DAC, type = "func", source = "returns the first unused 0x28-byte row of the 64 in AREA_WORK" }
 Scene_BillboardsClear = { addr = 0x801F7DE8, type = "func", source = "zeroes the first byte of the 64 billboard rows" }
 Scene_BillboardsRun = { addr = 0x801F7E14, type = "func", source = "draws and steps every used billboard, returns 1 when none was drawn" }
 Scene_BillboardSpawn = { addr = 0x801F802C, type = "func", source = "takes a free row and fills it from the actor position and vel.x angle" }
+Scene_CaptureRippleVRAM = { addr = 0x801F8108, type = "func", source = "copies two 64x128 screen strips around (x, y) into offscreen VRAM for ripple distortion" }
+Scene_PushRippleWave = { addr = 0x801F81F4, type = "func", source = "shifts the sixty-five-entry ripple wave buffer and pushes a new seed" }
+Scene_DrawRippleOrb = { addr = 0x801F823C, type = "func", source = "draws the wobbled refractive orb from captured VRAM strips" }
+Scene_StepRippleOrb = { addr = 0x801F8534, type = "func", source = "projects the actor, captures VRAM, pushes the ripple seed, and draws the orb" }
+Scene_DrawRippleDisc = { addr = 0x801F85F0, type = "func", source = "draws a sixteen-slice refractive disc of blended quads around (x, y)" }
 Scene_SparkDraw = { addr = 0x801F8964, type = "func", source = "draws one spark as a projected disc by its shade" }
 Scene_SparkPoolClear = { addr = 0x801F8AE8, type = "func", source = "zeroes the active flag of every FallingSpark in AREA_WORK" }
 Scene_SparkFindFree = { addr = 0x801F8B14, type = "func", source = "returns the first inactive FallingSpark or NULL" }
@@ -42,54 +56,84 @@ Scene_SparksUpdate = { addr = 0x801F8BF8, type = "func", source = "runs the step
 Scene_SparkStepGlow = { addr = 0x801F8CDC, type = "func", source = "brightens the shade for life frames, then advances the spark type" }
 Actor_Wait = { addr = 0x801F8D18, type = "func", source = "Counts the actor wait byte down reloads it at zero and advances the handler index." }
 Scene_SparkStepFly = { addr = 0x801F8D4C, type = "func", source = "speeds the spark along z while brightening, deactivates it at life 0" }
-Trail_Update = { addr = 0x801F8D98, type = "func", source = "Pushes the task position onto a chain of 32 points, projects every point to the screen with its width, and sets each point's angle from the headings to its neighbours." }
-Trail_Draw = { addr = 0x801F90C8, type = "func", source = "Draws the trail as a ribbon: a fan at each end and two shaded POLY_G4 quads between each pair of points that differ on screen; one body shared by scena07, scena08 and area088." }
+Area_TrailUpdate = { addr = 0x801F8D98, type = "func", source = "Pushes the task position onto a chain of 32 points, projects every point to the screen with its width, and sets each point's angle from the headings to its neighbours." }
+Area_TrailDraw = { addr = 0x801F90C8, type = "func", source = "Draws the trail as a ribbon: a fan at each end and two shaded POLY_G4 quads between each pair of points that differ on screen; one body shared by scena07, scena08 and area088." }
 MATH_AverageAngle = { addr = 0x801F9420, type = "func", source = "Averages two 12-bit angles along the shorter arc." }
 GFX_DrawFan = { addr = 0x801F9470, type = "func", source = "Draws a fan of eight semi-transparent POLY_G3 triangles from a screen point, the centre corner shaded by the colour byte; one body shared by scena07, scena08 and area088" }
 Scene_UpdateActorMode_801F95D4 = { addr = 0x801F95D4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_HoldMineVignette = { addr = 0x801F9618, type = "func", source = "draws the dark ellipse vignette until leaving the Dauna Mine worker area" }
 Scene_ClearActor = { addr = 0x801F9668, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_DrawMineVignette = { addr = 0x801F9688, type = "func", source = "draws sixteen subtractive quads forming a screen-edge ellipse vignette" }
 Scene_UpdateActorMode_801F986C = { addr = 0x801F986C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_WaitShadowLeap = { addr = 0x801F98B0, type = "func", source = "arms a sixty-frame delay before launching the Weretiger shadow leap" }
+Scene_StartShadowArc = { addr = 0x801F98E0, type = "func", source = "launches the Weretiger shadow silhouette leap on Ogre Road with SE 2 and 3" }
+Scene_StepShadowWest = { addr = 0x801F995C, type = "func", source = "steps the first westbound Weretiger shadow leap arc before pivoting" }
+Scene_StepShadowSouth = { addr = 0x801F9A10, type = "func", source = "steps the second southbound Weretiger shadow leap arc and arms a pause" }
+Scene_StartShadowExit = { addr = 0x801F9AC0, type = "func", source = "waits sixty frames and launches the retreating Weretiger shadow leap" }
+Scene_StepShadowExit = { addr = 0x801F9B68, type = "func", source = "steps the retreating Weretiger shadow leap until it leaves the scene" }
+Scene_StartFarmShadow = { addr = 0x801F9C00, type = "func", source = "launches the Farm Weretiger shadow drop from above with SE 4 and 5" }
+Scene_StepFarmShadow = { addr = 0x801F9C58, type = "func", source = "steps the Farm Weretiger shadow silhouette fall" }
+Scene_StartMikbaShadow = { addr = 0x801F9CE0, type = "func", source = "launches Rei's shadow leap down at Mikba Checkpoint with SE 10" }
+Scene_StepMikbaShadow = { addr = 0x801F9D30, type = "func", source = "steps Rei's shadow leap at Mikba Checkpoint until landing" }
 Scene_UpdateActorMode_801F9DBC = { addr = 0x801F9DBC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_InitSlashLine = { addr = 0x801F9E00, type = "func", source = "places the Mikba Checkpoint sword-slash streak endpoints" }
+Scene_SweepSlashLine = { addr = 0x801F9E50, type = "func", source = "sweeps the sword-slash streak endpoints west across the screen" }
+Scene_CloseSlashLine = { addr = 0x801F9EC4, type = "func", source = "contracts the trailing endpoint of the sword-slash streak" }
 Scene_StepAdvanceActorMode = { addr = 0x801F9F2C, type = "func", source = "Calls Scene_AdvanceActorMode." }
+Scene_EndSlashLine = { addr = 0x801F9F4C, type = "func", source = "advances the final hold mode before clearing the sword-slash actor" }
 Scene_ClearActor_801F9F6C = { addr = 0x801F9F6C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_DrawShadowDisc = { addr = 0x801F9F8C, type = "func", source = "draws a wobbled dark semi-transparent disc of horizontal scanline segments" }
+Scene_DrawSlashLine = { addr = 0x801FA19C, type = "func", source = "draws an additive Gouraud line between two projected world endpoints" }
 Scene_RunFrame = { addr = 0x801FA294, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeStart = { addr = 0x801FA2D0, type = "func", source = "Scenario mode 0: sets up the first frame and moves the mode byte on to 1." }
 Party_RebuildAllStats = { addr = 0x801FA32C, type = "func", source = "Flags every character as joined, rebuilds the party stats, then leaves only the first character joined." }
 Scene_ModeEnterArea = { addr = 0x801FA3E4, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801FAB5C, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_ModeIdle = { addr = 0x801FAB98, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
-Scene_Mode1Run = { addr = 0x801FABA0, type = "func", source = "state 1 steps 0..12: timed music, spawn actors on script var progress" }
-Scene_Mode2Run = { addr = 0x801FB168, type = "func", source = "state 2 steps 0..2 on a wait chain" }
-Scene_Mode3Run = { addr = 0x801FB270, type = "func", source = "state 3 steps 0..0x12" }
-Scene_DaunaMineWorkerPart1Run = { addr = 0x801FB8A0, type = "func", source = "scene mode 4 of the state_04 table, in the dauna_mine_worker unit" }
-Scene_DaunaMineWorkerPart2Run = { addr = 0x801FBA70, type = "func", source = "scene mode 5 of the state_04 table, in the dauna_mine_worker unit" }
+Scene_RunAdultAwakening = { addr = 0x801FABA0, type = "func", source = "runs the timeskip transition and Adult Ryu's awakening in Dauna Mine" }
+Scene_EnterDaunaMine = { addr = 0x801FB168, type = "func", source = "triggers the Dauna Mine entry event after the worker cue" }
+Scene_RunMineDragon = { addr = 0x801FB270, type = "func", source = "runs the Dauna Mine Chrysm dragon encounter and unlocks adult dragon genes" }
+Scene_RunMineWages = { addr = 0x801FB8A0, type = "func", source = "runs the Dauna Mine worker talk, exit prompt, and 3000z wages payout" }
+Scene_RunMineDeparture = { addr = 0x801FBA70, type = "func", source = "runs the Dauna Mine exit vignette, camp cutscene, and departure to the world map" }
 Scene_OgreRoadRun = { addr = 0x801FBCA4, type = "func", source = "state 6 steps 0..8: music decrescendo then effects" }
-Scene_Mode7Run = { addr = 0x801FC21C, type = "func", source = "state 7 steps 0,1,10..15 between mode 6 and 8, set by the trigger at state 7" }
-Scene_Mode8Run = { addr = 0x801FC45C, type = "func", source = "state 8 steps 0..0x1B: area change then scene" }
+Scene_RunMcNeilRest = { addr = 0x801FC21C, type = "func", source = "runs the McNeil Village arrival talk and overnight rest cutscene" }
+Scene_RunHouseMemory = { addr = 0x801FC45C, type = "func", source = "runs the Cedar Woods burned house flashback and adult party reunion" }
 Scene_SpawnTwoPartyActors = { addr = 0x801FD07C, type = "func", source = "claims two field actors, spawns the party record into each with its script" }
-Scene_Mode9Run = { addr = 0x801FD1A4, type = "func", source = "state 9 steps 0..7" }
-Scene_Mode10Run = { addr = 0x801FD400, type = "func", source = "state 10 steps 0, 0xA..0xC" }
-Scene_Mode11Run = { addr = 0x801FD704, type = "func", source = "state 11 steps 0..0x15 and 0x64" }
+Scene_RunManorVisit = { addr = 0x801FD1A4, type = "func", source = "runs the McNeil Manor and Farm visit with the Weretiger sighting" }
+Scene_RunSynCity = { addr = 0x801FD400, type = "func", source = "runs the Syn City arrival setup and camera pan" }
+Scene_RunMikbaFight = { addr = 0x801FD704, type = "func", source = "runs the Mikba Checkpoint ambush, Rei's return, scripted fight, and chapter advance" }
 Scene_SetUpRei = { addr = 0x801FDF84, type = "func", source = "Rei gains 10000 exp, levels, gear and full HP" }
 Scene_DispatchActor = { addr = 0x801FE018, type = "func", source = "dispatches a scenario actor to its callback handler" }
-Scene_Mode7Begin = { addr = 0x801FE058, type = "func", source = "trigger that sets the scene mode to 7 at step 0" }
-Scene_Mode7BeginAtStep10 = { addr = 0x801FE0A0, type = "func", source = "trigger that sets the scene mode to 7 at step 10" }
-Scene_Mode10Begin = { addr = 0x801FE0E0, type = "func", source = "clears var 0, sets script active, state 10 step 0, flag 19" }
+Scene_BeginMcNeilTalk = { addr = 0x801FE058, type = "func", source = "starts the McNeil Village arrival dialogue sequence" }
+Scene_BeginMcNeilRest = { addr = 0x801FE0A0, type = "func", source = "starts the McNeil Village overnight rest sequence" }
+Scene_BeginSynCity = { addr = 0x801FE0E0, type = "func", source = "starts the Syn City arrival sequence and sets flag 19" }
 Scene_ReplacePassportWithOldPassport = { addr = 0x801FE12C, type = "func", source = "vital item 4 becomes 14 in the list" }
-Scene_Scenario8TestStepTrigger = { addr = 0x801FE170, type = "func", source = "Scenario 8's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
-Scene_Scenario8TestArriveTrigger = { addr = 0x801FE2A0, type = "func", source = "Scenario 8's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
+Scene_CheckAdultStep = { addr = 0x801FE170, type = "func", source = "checks step triggers in Adult Dauna Mine and Mount Levett" }
+Scene_CheckAdultArrive = { addr = 0x801FE2A0, type = "func", source = "checks arrival triggers in Dauna Mine, Cedar Woods, Farm, Ogre Road, and Mikba Checkpoint" }
 Scene_SetPartyWhelp = { addr = 0x801FE698, type = "func", source = "clears the party, streams archives and joins the Whelp with party palettes for the scene" }
 Scene_SetPartyRyuAdult = { addr = 0x801FE6DC, type = "func", source = "clears the party and joins adult Ryu for the scene" }
 Party_JoinGarr = { addr = 0x801FE740, type = "func", source = "Adds Garr to the party." }
-Party_LoadAndJoinRyuGarrAdult = { addr = 0x801FE760, type = "func", source = "Loads the adult Ryu, Garr and Rei archives, empties the party and joins adult Ryu and Garr." }
+Party_LoadRyuGarr = { addr = 0x801FE760, type = "func", source = "Loads the adult Ryu, Garr and Rei archives, empties the party and joins adult Ryu and Garr." }
 Scene_SetPartyRyuAdultGarrNinaAdult = { addr = 0x801FE7AC, type = "func", source = "Streams the EMI family for adult Ryu, Garr and adult Nina, empties g_Game.party_size, joins the three with Party_MemberJoin and restages the party palettes." }
 Party_JoinRyuNinaReiAdult = { addr = 0x801FE800, type = "func", source = "Empties the party and joins adult Ryu, adult Nina and Rei." }
-Party_LoadAndJoinRyuNinaReiAdult = { addr = 0x801FE840, type = "func", source = "Loads the adult Ryu, Nina and Rei archives and joins them." }
+Party_LoadRyuNinaRei = { addr = 0x801FE840, type = "func", source = "Loads the adult Ryu, Nina and Rei archives and joins them." }
 Party_RemoveGarr = { addr = 0x801FE874, type = "func", source = "Removes Garr from the party." }
 g_SceneEntityDispatch = { addr = 0x801FE894, source = "scenario entity dispatch table" }
 g_SceneActorModeHandlers = { addr = 0x801FE8A0, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
+g_SceneBillboardModes = { addr = 0x801FE8D0, source = "mode dispatch table for the red billboard emitter actor" }
 g_SceneActorStepHandlers = { addr = 0x801FE8D8, source = "table of Scene_RunActorStep" }
+g_SceneSweepTrailSteps = { addr = 0x801FE8E4, source = "step dispatch table for the Dauna Mine two-sweep ribbon trail actor" }
+g_SceneAdultSparkSteps = { addr = 0x801FE8FC, source = "phase update callbacks for Dauna Mine falling sparks" }
+g_SceneVignetteModes = { addr = 0x801FE908, source = "mode dispatch table for the Dauna Mine ellipse vignette actor" }
+g_SceneShadowLeapModes = { addr = 0x801FE910, source = "mode dispatch table for Weretiger and Rei shadow leap silhouettes" }
+g_SceneSlashLineModes = { addr = 0x801FE938, source = "mode dispatch table for the Mikba Checkpoint sword-slash streak actor" }
 g_SceneFrameHandlers = { addr = 0x801FE964, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FE970, source = "table of Scene_ModeRun" }
+g_SceneReunionRecords = { addr = 0x801FE9A0, source = "two sixteen-byte party actor spawn records for the Cedar Woods reunion" }
 g_SceneActorDispatch = { addr = 0x801FE9C0, source = "scenario actor dispatch table" }
-D_801FEA6C = { addr = 0x801FEA6C, type = "u8", size = 0x1, source = "A byte the scene handlers store and reload." }
+g_SceneRippleWaves = { addr = 0x801FE9EC, source = "sixty-five-entry wave ring buffer for the refractive ripple orb" }
+g_SceneActiveCamSlot = { addr = 0x801FEA6C, type = "u8", size = 0x1, source = "spawned actor slot index tracked by camera pan steps" }
+g_SceneSavedFacing = { addr = 0x801FEA70, source = "saved player facing or actor slot index during the Cedar Woods house scene" }
+g_SceneSavedPosX = { addr = 0x801FEA74, source = "saved player X position or first companion actor slot during the Cedar Woods house scene" }
+g_SceneSavedPosY = { addr = 0x801FEA78, source = "saved player Y position or second companion actor slot during the Cedar Woods house scene" }
+g_SceneReunionOrder = { addr = 0x801FEA7C, source = "saved two-slot party battle order restored after the Cedar Woods reunion" }

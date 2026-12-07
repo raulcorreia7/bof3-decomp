@@ -2,7 +2,8 @@
 #include "scena05_00.h"
 #include "menu/save_data.h"
 
-MATCH void func_801F96E0(void) {
+/* func_801F96E0 */
+MATCH void Scene_PromptArenaEntry(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (!(g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM)) {

@@ -8,7 +8,7 @@
 */
 /* func_801EEC10 (magic038, magic048, magic050, magic066, magic075, magic100, magic103, magic120, magic130, magic145, magic216, magic222), func_801EEC18 (magic002), func_801EEC1C (magic052, magic111, magic137), func_801EEC20 (magic040), func_801EEC24 (magic096, magic161), func_801EEC28 (magic138), func_801EEC34 (magic039, magic056), func_801EEC38 (magic017), func_801EEC50 (magic057, magic151), func_801EEC64 (magic001), func_801EEC7C (magic064) */
 MATCH void BMagic_DispatchMode(void) {
-    StepHandlers3 handlers;
+    MagicModuleStepHandlers handlers;
 
     handlers = D_801EEC00.steps;
     handlers.steps[SELF(PartyMember)->header.mode]();

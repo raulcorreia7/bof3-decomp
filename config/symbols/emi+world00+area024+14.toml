@@ -1,5 +1,6 @@
 ["emi/world00/area024/14"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
+g_AreaDebrisOrigin = { addr = 0x801F2C04, source = "Zero origin vector loaded by Area_DebrisDrawModel." }
 Area_RunMode = { addr = 0x801F2C14, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_DebrisStart = { addr = 0x801F2C58, type = "func", source = "starts pieces, shards and vertices then mode up" }
 Area_DebrisGlow = { addr = 0x801F2CB0, type = "func", source = "draws the model with the timer and plays the sounds" }
@@ -14,6 +15,9 @@ Area_ExpandSpriteStep = { addr = 0x801F31B4, type = "func", source = "AREA_SPRIT
 Area_DriftSpriteStep = { addr = 0x801F3250, type = "func", source = "AREA_SPRITE_DRIFT_STEP macro" }
 Area_AdvanceSpriteStage = { addr = 0x801F32D4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AdvanceSpriteStage_801F32F4 = { addr = 0x801F32F4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DebrisInitMesh = { addr = 0x801F3314, type = "func", source = "Copies crystal mesh quads, centers each around its centroid and computes outward normals." }
+Area_DebrisStepMesh = { addr = 0x801F362C, type = "func", source = "Advances falling crystal quad velocities and updates their rotated vertices." }
+Area_DebrisRotateQuad = { addr = 0x801F3708, type = "func", source = "Applies a random rotation matrix and translation to a four-vertex debris quad." }
 Area_DebrisDrawPiece = { addr = 0x801F3944, type = "func", source = "draws one piece triangle" }
 Area_DebrisPieceInit = { addr = 0x801F3BE4, type = "func", source = "starts one piece at the actor" }
 Area_DebrisPiecesInit = { addr = 0x801F3D0C, type = "func", source = "starts every piece" }
@@ -23,6 +27,7 @@ Area_TriangleCross = { addr = 0x801F4158, type = "func", source = "cross product
 Area_ClearMessage = { addr = 0x801F41D8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ClearMessage_801F41EC = { addr = 0x801F41EC, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 g_AreaModeHandlers = { addr = 0x801F4200, source = "table Area_RunMode dispatches by the scenario state" }
+g_AreaShardStepHandlers = { addr = 0x801F4214, alias = true, source = "Slice of g_AreaModeHandlers for shard sprite update stages." }
 g_AreaExits = { addr = 0x801F4224, source = "Exit records of the area program, 12 bytes each, read by Area_RequestLinkAtCell through AreaLoad.exits." }
 g_AreaSetupStream = { addr = 0x801F4290, source = "Setup stream of the area program, run by Area_RunSetupStream when the area loads." }
 g_AreaScript0 = { addr = 0x801F46F0, source = "Actor script 0, run by Script_Run through AreaLoad.scripts." }
@@ -94,6 +99,9 @@ g_AreaCameraScript3 = { addr = 0x801F4D84, source = "Camera script 3 of the area
 g_AreaCameraScript4 = { addr = 0x801F4D90, source = "Camera script 4 of the area program." }
 g_AreaCameraScript5 = { addr = 0x801F4D9C, source = "Camera script 5 of the area program." }
 g_AreaCameraScripts = { addr = 0x801F4DA4, source = "Table of the camera scripts of the area program, read by the actor move code through AreaLoad.camera_scripts." }
+s_AreaCrystalMeshA = { addr = 0x801F4DBC, source = "First crystal mesh quad buffer for the Dauna Mine whelp shatter effect." }
+s_AreaCrystalMeshB = { addr = 0x801F51F4, source = "Second crystal mesh quad buffer for the Dauna Mine whelp shatter effect." }
+s_AreaCrystalMeshC = { addr = 0x801F562C, source = "Third crystal mesh quad buffer for the Dauna Mine whelp shatter effect." }
 g_AreaDefRow0Setup = { addr = 0x801F5A64, source = "Actor definition rows of the area program, read by the actor spawn code through AreaLoad.def_rows." }
 g_AreaDefRow0Pointer = { addr = 0x801F5A68, source = "Bytes 4 to 7 of actor definition row 0, a pointer into the area tail (AreaLoad.def_rows)." }
 g_AreaDefRow1Setup = { addr = 0x801F5A6C, source = "Bytes 0 to 3 of actor definition row 1, the scratchpad setup the row copies (AreaLoad.def_rows)." }
@@ -101,3 +109,6 @@ g_AreaDefRow1Pointer = { addr = 0x801F5A70, source = "Bytes 4 to 7 of actor defi
 g_AreaDefRow2Setup = { addr = 0x801F5A74, source = "Bytes 0 to 3 of actor definition row 2, the scratchpad setup the row copies (AreaLoad.def_rows)." }
 g_AreaDefRow2Pointer = { addr = 0x801F5A78, source = "Bytes 4 to 7 of actor definition row 2, a pointer into the area tail (AreaLoad.def_rows)." }
 g_AreaRoutePoints = { addr = 0x801F5A7C, source = "Route points of the area program (x, y, z as u16), read by the area route move through AreaLoad.route_points." }
+g_AreaSteps = { addr = 0x801F5AB4, source = "Step callback table referenced by AreaLoad.steps in Dauna Mine B4." }
+g_AreaLoad = { addr = 0x801F5ABC, source = "Area program record referenced by g_AreaLoads[AREA_DAUNA_MINE_B4]." }
+s_AreaCurrentShard = { addr = 0x801F5B00, source = "Active shard sprite pointer walked by the debris burst handlers." }

@@ -11,7 +11,7 @@ static void Area_HugeSlugDrawColumn(s32 steps);
 
 /* func_801F2C04 */
 MATCH static void Area_HugeSlugShakeUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F45C4 + 0x8, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(D_801F45CC, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */
@@ -133,7 +133,7 @@ MATCH static void Area_HugeSlugShakeRepeat(void) {
 
 /* func_801F2E98 */
 MATCH static void Area_HugeSlugSlideUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F45C4 + 0x28, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(D_801F45EC, SELF(Actor)->header.step);
 }
 
 /* Clears the work halfword, routes the state by the overlay flag and the camera,
@@ -264,7 +264,7 @@ MATCH static void Area_HugeSlugDrawSlide(void) {
 
 /* func_801F358C */
 MATCH static void Area_HugeSlugRaysUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F45C4 + 0x40, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(D_801F4604, SELF(Actor)->header.step);
 }
 
 /* func_801F35D0 */
@@ -382,7 +382,7 @@ MATCH static void Area_HugeSlugDrawRays(s32 level) {
 
 /* func_801F3AFC */
 MATCH static void Area_HugeSlugSpawnUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F45C4 + 0x48, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(D_801F460C, SELF(Actor)->header.step);
 }
 
 /* func_801F3B40 */
@@ -421,7 +421,7 @@ MATCH static void Area_HugeSlugSpawnStep(void) {
 
 /* func_801F3D08 */
 MATCH static void Area_HugeSlugColumnUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F45C4 + 0x70, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(D_801F4634, SELF(Actor)->header.step);
 }
 
 /* func_801F3D4C */
@@ -583,23 +583,22 @@ MATCH static void Area_AnswerPickScript(void) {
     }
 }
 
-u8 D_801F45C4[20] = {1, 4, 4, 1, 1, 4, 4, 1, 72, 44, 31, 128, 136, 44, 31, 128, 224, 44, 31, 128};
+u8 D_801F45C4[8] = {1, 4, 4, 1, 1, 4, 4, 1};
 
-u8 D_801F45D8[12] = {24, 45, 31, 128, 108, 45, 31, 128, 196, 45, 31, 128};
+Callback D_801F45CC[8] = {Area_PickRandomMode,      Area_HugeSlugShakeNudgeY, Area_HugeSlugShakeHoldY, Area_HugeSlugShakeBackY,
+                          Area_HugeSlugShakeNudgeX, Area_HugeSlugShakeHoldX,  Area_HugeSlugShakeBackX, Area_HugeSlugShakeRepeat};
 
-u8 D_801F45E4[12] = {252, 45, 31, 128, 80, 46, 31, 128, 220, 46, 31, 128};
+Callback D_801F45EC[6] = {Area_HugeSlugSlideStart, Area_HugeSlugSlideWait, Area_HugeSlugSlideOut, Area_HugeSlugSlideHold, Area_HugeSlugSlideIn, Area_HugeSlugSlideWaitFlag};
 
-u8 D_801F45F0[12] = {28, 48, 31, 128, 20, 49, 31, 128, 112, 49, 31, 128};
+Callback D_801F4604[2] = {Area_HugeSlugRaysWait, Area_HugeSlugRaysStep};
 
-u8 D_801F45FC[12] = {16, 50, 31, 128, 152, 50, 31, 128, 208, 53, 31, 128};
-
-u8 D_801F4608[12] = {8, 54, 31, 128, 64, 59, 31, 128, 152, 59, 31, 128};
+Callback D_801F460C[2] = {Area_HugeSlugSpawnStart, Area_HugeSlugSpawnStep};
 
 Vec2U16 D_801F4614[8] = {{112, 864}, {80, 832}, {112, 816}, {128, 848}, {88, 856}, {120, 856}, {80, 816}, {120, 832}};
 
-u8 D_801F4634[12] = {76, 61, 31, 128, 144, 61, 31, 128, 24, 62, 31, 128};
+Callback D_801F4634[4] = {Area_HugeSlugColumnStart, Area_DrawTimedStep, Area_HugeSlugColumnHold, Area_HugeSlugColumnFade};
 
-u8 D_801F4640[28] = {148, 62, 31, 128, 0, 0, 44, 0, 42, 34, 18, 30, 30, 0, 0, 0, 0, 0, 40, 0, 38, 40, 18, 38, 38, 0, 0, 0};
+u8 D_801F4644[24] = {0, 0, 44, 0, 42, 34, 18, 30, 30, 0, 0, 0, 0, 0, 40, 0, 38, 40, 18, 38, 38, 0, 0, 0};
 
 u8 g_AreaExits[96] = {91, 74, 118, 0, 0, 4, 128, 12, 1, 2, 3, 0, 89, 69, 118, 0, 0, 7,  128, 7,  1, 2, 3, 0, 89, 65, 118, 0, 0, 7,  128, 3,  1, 2, 3, 0, 81, 77, 118, 0, 128, 71, 0,   4,  0, 2, 5, 0,
                       67, 45, 119, 0, 0, 6, 128, 2,  1, 2, 3, 0, 5,  2,  119, 0, 0, 66, 128, 45, 1, 2, 7, 0, 65, 62, 119, 0, 0, 21, 128, 52, 1, 2, 7, 0, 22, 52, 119, 0, 0,   66, 128, 62, 1, 2, 3, 0};

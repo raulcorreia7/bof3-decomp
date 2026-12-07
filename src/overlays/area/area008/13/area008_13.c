@@ -11,7 +11,7 @@ MATCH static void Area_UpdateMode_801F2C18(void) {
 /* func_801F2C5C */
 MATCH static void Area_TrialStart(void) {
     SELF(Actor)->timer       = 0;
-    D_801F53F4               = 0;
+    g_AreaTrialDelay         = 0;
     SELF(Actor)->header.mode = 1;
 }
 
@@ -35,7 +35,7 @@ MATCH static void Area_TrialBegin(void) {
 }
 
 /* func_801F2D24 */
-MATCH static void Area_TrialWaitPose4(void) {
+MATCH static void Area_TrialWaitReady(void) {
     volatile Actor* previous;
 
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
@@ -52,7 +52,7 @@ MATCH static void Area_TrialWaitPose4(void) {
     WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
     SELF_SET(&g_BattlePartyBattlers[1]);
     if (g_Game.members[1].unk_58 == 4 && g_Game.members[1].unk_4A == 1) {
-        D_801F53F4            = D_801F4674[RANDOM_MASK(7)];
+        g_AreaTrialDelay      = g_AreaCueDelays[RANDOM_MASK(7)];
         g_Self                = previous;
         previous->header.mode = 3;
     }
@@ -73,15 +73,15 @@ MATCH static void Area_TrialCountdown(void) {
         SELF(Actor)->header.mode = 6;
         return;
     }
-    temp       = (D_801F53F4 - 1);
-    D_801F53F4 = temp;
+    temp             = (g_AreaTrialDelay - 1);
+    g_AreaTrialDelay = temp;
     if ((temp & BYTE_MASK) < 2) {
         g_ScriptVars[2]           = 2;
         previous                  = SELF(Actor);
         WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
         SELF_SET(&g_BattlePartyBattlers[1]);
         Script_Select(1);
-        D_801F53F4            = D_801F4680[RANDOM_MASK(3)];
+        g_AreaTrialDelay      = g_AreaCooldownDelays[RANDOM_MASK(3)];
         g_Self                = previous;
         previous->header.mode = 4;
     }
@@ -104,11 +104,11 @@ MATCH static void Area_TrialCooldown(void) {
     halfword        = D_80146876;
     g_ScriptVars[2] = 0;
     if (halfword[0] == GAME_NONE) {
-        halfword[0] = 0;
-        D_801F53F4  = 2;
+        halfword[0]      = 0;
+        g_AreaTrialDelay = 2;
     }
-    temp       = (D_801F53F4 - 1);
-    D_801F53F4 = temp;
+    temp             = (g_AreaTrialDelay - 1);
+    g_AreaTrialDelay = temp;
     if (temp < 2) {
         g_ScriptVars[1]          = 0;
         SELF(Actor)->header.mode = 1;
@@ -135,7 +135,7 @@ MATCH static void Area_TrialHit(void) {
 }
 
 /* func_801F30B8 */
-MATCH static void Area_TrialWaitPose8(void) {
+MATCH static void Area_TrialWaitSwing(void) {
     volatile Actor* previous;
 
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
@@ -147,7 +147,7 @@ MATCH static void Area_TrialWaitPose8(void) {
     SELF_SET(&g_BattlePartyBattlers[1]);
     if (g_Game.members[1].unk_58 == 8 && g_Game.members[1].unk_4A == 1) {
         Script_Select(1);
-        D_801F53F4            = D_801F4680[RANDOM_MASK(3)];
+        g_AreaTrialDelay      = g_AreaCooldownDelays[RANDOM_MASK(3)];
         g_Self                = previous;
         previous->header.mode = 8;
     }
@@ -175,7 +175,7 @@ MATCH static void Area_TrialEnd(void) {
 
 /* func_801F3244 */
 MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F46B0, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaTargetModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3288 */
@@ -256,7 +256,7 @@ MATCH static void Area_TargetStrike(void) {
 }
 
 /* func_801F34FC */
-MATCH static void Area_TargetWaitPose2(void) {
+MATCH static void Area_TargetWaitMiss(void) {
     Actor* s;
     Actor* e;
     u8     index;
@@ -283,7 +283,7 @@ MATCH void Area_DoNothing(void) {
 }
 
 /* func_801F365C */
-MATCH static void Area_TargetWaitPose8(void) {
+MATCH static void Area_TargetWaitSplit(void) {
     Actor* s;
     Actor* e;
     u8     index;
@@ -300,7 +300,8 @@ MATCH static void Area_TargetWaitPose8(void) {
     g_Self = s;
 }
 
-MATCH static void func_801F36DC(void) {
+/* func_801F36DC */
+MATCH static void Area_TargetResetSplit(void) {
     Area_FieldActivateActor();
 }
 
@@ -327,7 +328,8 @@ MATCH static void Area_TargetRecoil(void) {
     g_Self = s;
 }
 
-MATCH void func_801F385C(void) {
+/* func_801F385C */
+MATCH static void Area_TargetWaitRecoil(void) {
     Actor* s;
     Actor* e;
     u8     index;
@@ -344,7 +346,8 @@ MATCH void func_801F385C(void) {
     g_Self = s;
 }
 
-MATCH void func_801F38DC(void) {
+/* func_801F38DC */
+MATCH static void Area_TargetResetRecoil(void) {
     Area_FieldActivateActor();
 }
 
@@ -400,7 +403,8 @@ MATCH static void Area_TimerTick(void) {
     }
 }
 
-MATCH static void func_801F3BB4(void) {
+/* func_801F3BB4 */
+MATCH static void Area_TimerEnd(void) {
     u8* p;
     u8  flag;
 
@@ -455,16 +459,17 @@ MATCH static void Area_TimerDrawCount(void) {
 #include "shared/Menu_DrawHeaderBar.inc.c"
 
 Callback g_AreaModeHandlers[10] = {
-    Area_TrialStart,    Area_TrialBegin, Area_TrialWaitPose4, Area_TrialCountdown,          Area_DrawSelectMode,
-    Area_TrialCooldown, Area_TrialHit,   Area_TrialWaitPose8, Area_DrawSelectMode_801F317C, Area_TrialEnd,
+    Area_TrialStart,    Area_TrialBegin, Area_TrialWaitReady, Area_TrialCountdown,          Area_DrawSelectMode,
+    Area_TrialCooldown, Area_TrialHit,   Area_TrialWaitSwing, Area_DrawSelectMode_801F317C, Area_TrialEnd,
 };
-Callback D_801F46B0[15] = {
-    Area_TargetStart, Area_TargetArm,          Area_TargetCue,    Area_TargetStrike, Area_TargetWaitPose2, Area_TargetRearm,        Area_DoNothing, Area_TargetWaitPose8,
-    func_801F36DC,    Area_DoNothing_801F37B4, Area_TargetRecoil, func_801F385C,     func_801F38DC,        Area_DoNothing_801F39B4, Area_TargetEnd,
+/* D_801F46B0 */
+Callback g_AreaTargetModeHandlers[15] = {
+    Area_TargetStart,      Area_TargetArm,          Area_TargetCue,    Area_TargetStrike,     Area_TargetWaitMiss,    Area_TargetRearm,        Area_DoNothing, Area_TargetWaitSplit,
+    Area_TargetResetSplit, Area_DoNothing_801F37B4, Area_TargetRecoil, Area_TargetWaitRecoil, Area_TargetResetRecoil, Area_DoNothing_801F39B4, Area_TargetEnd,
 };
 /* D_801F46EC */
 Callback g_AreaMode2ModeHandlers[3] = {
     Area_TimerStart,
     Area_TimerTick,
-    func_801F3BB4,
+    Area_TimerEnd,
 };

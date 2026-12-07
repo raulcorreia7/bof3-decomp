@@ -89,7 +89,7 @@ MATCH static void BMagic_FrostBreathStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF108 */
-MATCH void func_801EF108(void) {
+MATCH void BMagic_FrostBreathSlotUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 2), step, g_Self);
 }
 
@@ -149,7 +149,8 @@ MATCH static void BMagic_FrostBreathMoteFly(void) {
     }
 }
 
-MATCH static void func_801EF4AC(void) {
+/* func_801EF4AC */
+MATCH static void BMagic_FrostBreathMoteFade(void) {
     u8 timer;
 
     SELF(PartyMember)->param.timer += 1;
@@ -289,4 +290,4 @@ draw:
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801EFD54 */
-Callback g_BMagicEffectModeHandlers[2] = {func_801EF108, func_801EF108};
+Callback g_BMagicEffectModeHandlers[2] = {BMagic_FrostBreathSlotUpdate, BMagic_FrostBreathSlotUpdate};

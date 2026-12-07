@@ -1,22 +1,26 @@
 /* magic129: one source file; the bytes show no boundary inside this image. */
 #include "magic129_03.h"
 
-static const StepHandlers3 s_BMagicHolocaustStepHandlers;
-static Callback            s_BMagicHolocaustBeamStepHandlers[];
+typedef struct BMagicHolocaustStepHandlers {
+    Callback steps[3];
+} BMagicHolocaustStepHandlers;
 
-static void BMagic_DispatchEffectModeAt5(void);
+static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers;
+static Callback                          s_BMagicHolocaustBeamStepHandlers[];
+
+static void BMagic_HolocaustSlotUpdate(void);
 static void BMagic_HolocaustSparkDraw(void);
 
 /* func_801EEC10 */
 MATCH static void BMagic_HolocaustTask(void) {
-    StepHandlers3 handlers = s_BMagicHolocaustStepHandlers;
-    PartyMember*  saved_task;
-    PartyMember*  saved_battler;
-    u8            i;
+    BMagicHolocaustStepHandlers handlers = s_BMagicHolocaustStepHandlers;
+    PartyMember*                saved_task;
+    PartyMember*                saved_battler;
+    u8                          i;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801F05D8, BMagic_DispatchEffectModeAt5);
+    BMAGIC_RUN_EFFECT_SLOTS(g_BMagicHolocaustEffects, BMagic_HolocaustSlotUpdate);
 }
 
 /* func_801EED18 */
@@ -292,7 +296,7 @@ MATCH static void BMagic_HolocaustBeamDraw(void) {
 }
 
 /* func_801EFF40 */
-MATCH static void BMagic_DispatchEffectModeAt5(void) {
+MATCH static void BMagic_HolocaustSlotUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), mode, g_Self);
 }
 
@@ -405,7 +409,7 @@ MATCH static void BMagic_HolocaustSparkDraw(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801EEC04 */
-static const StepHandlers3 s_BMagicHolocaustStepHandlers = {{BMagic_HolocaustStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};
+static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers = {{BMagic_HolocaustStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};
 
 /* D_801F05B4 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_HolocaustBeamUpdate};
@@ -414,4 +418,5 @@ Callback g_BMagicEffectModeHandlers[1] = {BMagic_HolocaustBeamUpdate};
 static Callback s_BMagicHolocaustBeamStepHandlers[8] = {BMagic_HolocaustBeamAim,     Effect_CountUpTimerByTwoAndStep, BMagic_HolocaustBeamSpawnSparks, BMagic_HolocaustBeamEnd,
                                                         BMagic_HolocaustSparkUpdate, BMagic_HolocaustSparkPlace,      BMagic_HolocaustSparkRise,       BMagic_HolocaustSparkEnd};
 
-BattleEffect D_801F05D8[64] = {0};
+/* D_801F05D8 */
+BattleEffect g_BMagicHolocaustEffects[64] = {0};

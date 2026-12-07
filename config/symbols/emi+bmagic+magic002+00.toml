@@ -7,5 +7,13 @@ D_801EC344 = { addr = 0x801EC344, type = "BattleEffectWordColumn", source = "g_B
 D_801EC350 = { addr = 0x801EC350, type = "BattleEffectWordColumn", source = "g_BattleEffects+0x20", alias = true }
 D_801EC388 = { addr = 0x801EC388, type = "BattleEffectHalfColumn", source = "g_BattleEffects+0x58", alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicOrbLightVector = { addr = 0x801EEC10, type = "SVECTOR", source = "Light direction vector used to shade the 3D orb sphere." }
 BMagic_DispatchMode = { addr = 0x801EEC18, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic002." }
+BMagic_OrbSpawn = { addr = 0x801EEC78, type = "func", source = "Spawns a lit orb flying from the lead party member to the target." }
+BMagic_OrbWait = { addr = 0x801EEDE4, type = "func", source = "Waits until the lit orb finishes its dissolve timer before advancing mode." }
 Effect_StartPlaying = { addr = 0x801EEE30, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic002." }
+BMagic_OrbUpdate = { addr = 0x801EEE64, type = "func", source = "Dispatches the lit orb flight and dissolve phases." }
+BMagic_OrbFly = { addr = 0x801EEEBC, type = "func", source = "Moves, spins, and draws the lit orb flying toward the target." }
+BMagic_OrbDissolve = { addr = 0x801EEF84, type = "func", source = "Expands and fades the lit orb at the target until it ends." }
+BMagic_OrbDrawStar = { addr = 0x801EF030, type = "func", source = "Draws a rotating six-pointed star using two semi-transparent triangles." }
+BMagic_OrbDrawSphere = { addr = 0x801EF1FC, type = "func", source = "Draws a Gouraud-shaded 3D sphere from concentric quad rings." }

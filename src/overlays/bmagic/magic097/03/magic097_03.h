@@ -4,7 +4,6 @@
 /* The bmagic/magic097/03 overlay. Only this image includes the file. */
 
 #include "overlays/bmagic/bmagic.h"
-#include "slus/functions.h"
 
 /* The scratch words g_ScratchPad read as halfwords: the bolt radius, angle, flicker and segment count. */
 extern s16 g_ScratchPadHalves[];

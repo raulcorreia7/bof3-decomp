@@ -5,11 +5,18 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801EEC04 */
-extern const StepHandlers6 g_BMagicVitalizeRunStepHandlers;
-extern BMagicEffect*       D_801F21F0;
+typedef struct BMagicVitalizeStepHandlers {
+    Callback steps[6];
+} BMagicVitalizeStepHandlers;
 
-u8 func_801F04A4(void);
+ASSERT_SIZE(BMagicVitalizeStepHandlers, 0x18);
+
+/* D_801EEC04 */
+extern const BMagicVitalizeStepHandlers g_BMagicVitalizeRunStepHandlers;
+extern BMagicEffect*                    D_801F21F0;
+
+/* func_801F04A4 */
+u8 BMagic_VitalizeCountBusy(void);
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BMagicEffect D_801F0670[];
@@ -33,7 +40,7 @@ extern u8 D_801F0644[][4][3];
 
 void Effect_SparkleLaunch(void);
 
-void BMagic_DispatchEffectModeAt1(void);
+void BMagic_VitalizeSlotUpdate(void);
 void Effect_EndRecovery(void);
 void Effect_FadePaletteIn(void);
 void Effect_FadePoisonedBattlerPalette(void);

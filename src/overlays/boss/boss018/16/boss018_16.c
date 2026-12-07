@@ -457,8 +457,6 @@ MATCH static void Boss_EndThirdBattle(void) {
     Battle_ShowActorEntry(4);
 }
 
-#include "area/area.h"
-
 /* func_800C29AC */
 MATCH static void Boss_SetBarrierTiles(s32 base, s32 pattern) {
     s32 row;

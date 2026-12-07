@@ -6,12 +6,15 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
 BMagic_UpdateStepHandlers = { addr = 0x801EEC14, type = "func", source = "Runs the handler that the active battler's mode selects from the module head's four-handler table." }
 BMagic_QuakeStart = { addr = 0x801EEC80, type = "func", source = "Quake effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_QuakeRumble = { addr = 0x801EF218, type = "func", source = "Quake effect routine: rumble. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_QuakeHeave = { addr = 0x801EF2B8, type = "func", source = "Quake effect routine: heave. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_QuakeEnd = { addr = 0x801EFD7C, type = "func", source = "Quake effect routine: end. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_QuakeDrawTile = { addr = 0x801EFEFC, type = "func", source = "Transforms and draws one height-displaced Quake terrain tile." }
 Effect_DrawShadedQuads = { addr = 0x801F016C, type = "func", source = "Draws the effect's Gouraud-shaded quads with a depth offset." }
 BMagic_QuakeMapCellDrawSpinQuads = { addr = 0x801F0488, type = "func", source = "Quake effect routine: map cell draw spin quads. Role read from the body, with the port's routine at the same address as evidence." }
 Area_SceneDrawGroundSprite = { addr = 0x801F0778, type = "func", source = "Draws one sprite of a scene record as an FT4 primitive like Area_SceneDrawSprite, with its depth from Area_HeightSample under its origin, so the sprite stands on the ground." }
-D_801F0C94 = { addr = 0x801F0C94, size = 0x8, source = "Eight bytes." }
+BMagic_QuakeSampleWave = { addr = 0x801F0ADC, type = "func", source = "Samples the bilinearly interpolated Quake ripple height at a map coordinate." }
+g_BMagicQuakeOriginOffsets = { addr = 0x801F0C94, size = 0x8, source = "Eight bytes." }

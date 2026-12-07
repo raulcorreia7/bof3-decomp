@@ -1,7 +1,8 @@
 /* area004: one source file; the bytes show no boundary inside this image. */
 #include "area004_09.h"
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH static void Area_AnswerMineIntro(void) {
     /* FAKE: retail reaches g_SceneEventFlags as g_SceneEventState.mode + 0x63D, so the step byte address is kept in a register. */
     u8* step;
 
@@ -168,7 +169,7 @@ u8 g_AreaScript14_7[24] = {248, 7, 1, 10, 0, 40, 173, 48, 248, 4, 14, 11, 0, 1, 
 
 u8* g_AreaScripts14[8] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2, g_AreaScript14_3, g_AreaScript14_4, g_AreaScript14_5, g_AreaScript14_6, g_AreaScript14_7};
 
-Callback g_AreaSteps[1] = {func_801F2C04};
+Callback g_AreaSteps[1] = {Area_AnswerMineIntro};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

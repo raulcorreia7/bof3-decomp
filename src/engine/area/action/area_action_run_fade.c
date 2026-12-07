@@ -11,8 +11,8 @@ MATCH void AreaAction_None_801AD69C(void) {
 
 /* func_801AD6BC */
 MATCH void AreaAction_UpdateFadeSteps(void) {
-    Actor*        actor;
-    StepHandlers6 table;
+    Actor*                     actor;
+    AreaActionFadeStepHandlers table;
 
     actor = SELF(Actor);
     table = g_AreaActionFadeStepHandlers;

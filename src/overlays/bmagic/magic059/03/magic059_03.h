@@ -12,12 +12,12 @@ extern volatile s16 D_1F80000E;
 extern u16 g_BattleEffectPalette[256];
 
 /* The facing lookup that seeds the actor's effect timer. */
-extern u32      D_801F065C[4];
-extern Callback D_801F0670[];
+extern u32      g_BMagicTornadoFacingPhases[4];
+extern Callback g_BMagicTornadoFunnelStepHandlers[];
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801F0694[];
-#define BMAGIC_EFFECT_SLOTS D_801F0694
+extern BattleEffect g_BMagicTornadoEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicTornadoEffects
 #define BMAGIC_EFFECT_COUNT 24
 
 #endif

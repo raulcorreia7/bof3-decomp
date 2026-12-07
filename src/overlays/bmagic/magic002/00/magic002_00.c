@@ -3,7 +3,8 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
-MATCH static void func_801EEC78(void) {
+/* func_801EEC78 */
+MATCH static void BMagic_OrbSpawn(void) {
     u32 index;
 
     index                                            = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 1) & BYTE_MASK;
@@ -21,7 +22,8 @@ MATCH static void func_801EEC78(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801EEDE4(void) {
+/* func_801EEDE4 */
+MATCH void BMagic_OrbWait(void) {
     if (D_801EC2E0->target.party->arg.count >= 0x28) {
         SELF(PartyMember)->header.mode++;
     }
@@ -30,13 +32,16 @@ MATCH void func_801EEDE4(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Effect_StartPlaying.inc.c"
 
-static void func_801EF1FC(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2);
+/* func_801EF1FC */
+static void BMagic_OrbDrawSphere(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2);
 
-MATCH void func_801EEE64(void) {
-    BMagic_DispatchTaskPair(func_801EEEBC, func_801EEF84);
+/* func_801EEE64 */
+MATCH void BMagic_OrbUpdate(void) {
+    BMagic_DispatchTaskPair(BMagic_OrbFly, BMagic_OrbDissolve);
 }
 
-MATCH void func_801EEEBC(void) {
+/* func_801EEEBC */
+MATCH void BMagic_OrbFly(void) {
     PartyMember* member;
     PartyMember* draw;
 
@@ -47,13 +52,14 @@ MATCH void func_801EEEBC(void) {
     member->arg.count++;
     member->vars[1] += member->vars[5];
     draw = SELF(PartyMember);
-    func_801EF1FC(draw->vars[0] >> 16, draw->vars[1] >> 16, (draw->vars[3] << 15) >> 16, draw->vars[2], draw->unk_60, draw->unk_58);
+    BMagic_OrbDrawSphere(draw->vars[0] >> 16, draw->vars[1] >> 16, (draw->vars[3] << 15) >> 16, draw->vars[2], draw->unk_60, draw->unk_58);
     if (SELF(PartyMember)->arg.count >= 0xB) {
         SELF(PartyMember)->header.mode++;
     }
 }
 
-MATCH void func_801EEF84(void) {
+/* func_801EEF84 */
+MATCH void BMagic_OrbDissolve(void) {
     PartyMember* member;
     PartyMember* draw;
 
@@ -63,13 +69,14 @@ MATCH void func_801EEF84(void) {
     member->unk_58 -= 8;
     member->vars[2] += 0x20;
     draw = SELF(PartyMember);
-    func_801EF1FC(draw->vars[0] >> 16, draw->vars[1] >> 16, (draw->vars[3] << 15) >> 16, draw->vars[2], draw->unk_60, draw->unk_58);
+    BMagic_OrbDrawSphere(draw->vars[0] >> 16, draw->vars[1] >> 16, (draw->vars[3] << 15) >> 16, draw->vars[2], draw->unk_60, draw->unk_58);
     if (SELF(PartyMember)->arg.count >= 0x29) {
         Effect_Reset();
     }
 }
 
-MATCH static void func_801EF030(s32 x, s32 y, u16 radius, s32 phase) {
+/* func_801EF030 */
+MATCH static void BMagic_OrbDrawStar(s32 x, s32 y, u16 radius, s32 phase) {
     SVECTOR  points[6];
     POLY_F3* prim;
     s32      angle;
@@ -94,7 +101,8 @@ MATCH static void func_801EF030(s32 x, s32 y, u16 radius, s32 phase) {
 }
 
 /* Draws the magic002 effect's shaded sphere: rings of ten points from the south pole to the equator, each ring quad also drawn mirrored below the centre. */
-MATCH static void func_801EF1FC(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2) {
+/* func_801EF1FC */
+MATCH static void BMagic_OrbDrawSphere(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2) {
     POLY_G4* prim;
     s16      prev_x[12];
     s16      prev_z[12];
@@ -107,7 +115,7 @@ MATCH static void func_801EF1FC(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2) 
     VECTOR   centre;
     VECTOR   vec;
     SVECTOR  normal;
-    SVECTOR  light = D_801EEC10;
+    SVECTOR  light = g_BMagicOrbLightVector;
     s16      quad_x[4];
     s16      quad_y[4];
     s16      ring_radius;

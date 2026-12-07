@@ -8,14 +8,27 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+s_BMagicPrismActorStepHandlers = { addr = 0x801EEC10, source = "Step handlers for the prism battler copy." }
 BMagic_DispatchMode = { addr = 0x801EEC1C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic111." }
+BMagic_PrismStart = { addr = 0x801EEC7C, type = "func", source = "Copies the active battler and spawns the prism wave and screen flash effects." }
+BMagic_PrismEnd = { addr = 0x801EEF44, type = "func", source = "Restores the active battler pose, marks targets damaged, and advances mode." }
 Effect_StartPlaying = { addr = 0x801EEFC4, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic111." }
 BMagic_DispatchEffectMode = { addr = 0x801EEFF8, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic111." }
+BMagic_PrismActorUpdate = { addr = 0x801EF03C, type = "func", source = "Dispatches the prism actor copy steps and draws it on the battle grid." }
+BMagic_PrismActorShow = { addr = 0x801EF0C0, type = "func", source = "Sets the prism actor copy draw layer and advances step." }
+BMagic_PrismActorWait = { addr = 0x801EF0F0, type = "func", source = "Waits until the screen wave and flash finish before ending the actor copy." }
 Effect_End = { addr = 0x801EF138, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
+BMagic_PrismWaveUpdate = { addr = 0x801EF158, type = "func", source = "Dispatches the prism wave steps, advances color phases, and draws the wave." }
+BMagic_PrismWaveStart = { addr = 0x801EF1D4, type = "func", source = "Seeds random phase angles and duration for the prism screen wave." }
 Effect_CountUpAndStep = { addr = 0x801EF238, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic111." }
 Effect_CountDownAndStep = { addr = 0x801EF288, type = "func", source = "Counts the effect counter (byte 0x0A) down and advances header.step (byte 0x02) at zero in magic111." }
 Effect_TickOnTimerZero = { addr = 0x801EF2D4, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic111." }
+BMagic_PrismDrawWave = { addr = 0x801EF330, type = "func", source = "Draws a full-screen subtractive Gouraud rainbow wash over the battlefield." }
+BMagic_PrismFlashUpdate = { addr = 0x801EF7F8, type = "func", source = "Dispatches the prism flash steps and draws the full-screen flash quad." }
+BMagic_PrismFlashWait = { addr = 0x801EF870, type = "func", source = "Waits for the prism wave to begin fading before triggering the screen flash." }
 Effect_CountUpByTwoAndStep = { addr = 0x801EF8C4, type = "func", source = "Counts the effect timer (byte 0x09) up by two and advances header.step (byte 0x02) at 16 in magic111." }
 Effect_TickOnTimerZero_801EF914 = { addr = 0x801EF914, type = "func", source = "Counts the effect timer (byte 0x09) down by 2 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic111." }
+BMagic_PrismDrawFlash = { addr = 0x801EF970, type = "func", source = "Draws the full-screen flash quad for the prism effect." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFA9C, source = "Handlers of magic111, run by header.mode (byte 0x01)." }
-D_801EFAA8 = { addr = 0x801EFAA8, source = "Step handlers of the effect, run by header.step (byte 0x02) through SYS_DISPATCH_BYTE." }
+s_BMagicPrismWaveStepHandlers = { addr = 0x801EFAA8, source = "Step handlers of the effect, run by header.step (byte 0x02) through SYS_DISPATCH_BYTE." }
+s_BMagicPrismFlashStepHandlers = { addr = 0x801EFAB8, source = "Step handlers for the prism screen flash." }

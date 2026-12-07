@@ -1,10 +1,13 @@
 #include "area/map.h"
+#include "area165_13.h"
 
-u8 D_801F3594[12] = {72, 44, 31, 128, 184, 45, 31, 128, 248, 46, 31, 128};
+Callback D_801F3594[5] = {func_801F2C48, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX, Area_ActorAdvanceWhenPartyAway, Area_SlideScreenDown};
 
-u8 D_801F35A0[20] = {84, 47, 31, 128, 100, 48, 31, 128, 30, 2, 38, 2, 1, 255, 0, 0, 92, 52, 31, 128};
+u8 D_801F35A8[8] = {30, 2, 38, 2, 1, 255, 0, 0};
 
-u8 D_801F35B4[16] = {200, 52, 31, 128, 24, 53, 31, 128, 212, 48, 31, 128, 30, 2, 38, 2};
+Callback D_801F35B0[4] = {func_801F345C, Area_ActorAdvanceTimer, func_801F3518, Area_Update};
+
+u8 D_801F35C0[4] = {30, 2, 38, 2};
 
 u8 g_AreaExits[48] = {15, 16, 157, 0, 0, 47, 128, 18, 1, 2, 3, 0, 4, 25, 165, 0, 128, 38, 0, 3, 0, 2, 5, 0, 38, 2, 165, 0, 128, 4, 0, 24, 0, 2, 1, 0, 30, 2, 166, 0, 128, 38, 0, 12, 0, 2, 1, 0};
 

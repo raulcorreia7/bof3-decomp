@@ -23,6 +23,4 @@ ASSERT_SIZE(AreaSlotWork, WORLD_SLOT_WORK_SIZE);
 
 extern DVECTOR D_800E4A00;
 
-void func_801F2C80(void);
-
 #endif

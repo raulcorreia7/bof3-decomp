@@ -18,6 +18,6 @@ u8 Battle_CopyCellPalette(PartyMember* battler);
 void Effect_PrimeTintOnScriptReady(void);
 void Effect_CopyBattlerCoords(void);
 void Effect_CountDownTimerCapped(void);
-void Effect_CountUpAndStepAt30(void);
+void Effect_HoldShadowStep(void);
 
 #endif

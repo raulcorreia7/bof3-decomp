@@ -6,6 +6,7 @@
 
 #include "overlays/area/worlds/world00.h"
 
-extern u16 D_801F3ADC[];
+/* D_801F3ADC */
+extern u16 g_AreaAnswerReplies[];
 
 #endif

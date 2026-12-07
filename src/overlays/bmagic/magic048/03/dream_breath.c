@@ -52,7 +52,8 @@ MATCH static void BMagic_DreamBreathMoteUpdate(void) {
     }
 }
 
-MATCH void func_801EEF3C(void) {
+/* func_801EEF3C */
+MATCH void BMagic_DreamBreathMoteStart(void) {
     PartyMember* member;
     s32          scroll;
     u8           count;
@@ -82,7 +83,8 @@ MATCH void func_801EEF3C(void) {
     }
 }
 
-MATCH static void func_801EF05C(void) {
+/* func_801EF05C */
+MATCH static void BMagic_DreamBreathMoteFly(void) {
     VECTOR pos;
 
     SELF(PartyMember)->arg.count += 1;
@@ -96,7 +98,8 @@ MATCH static void func_801EF05C(void) {
     }
 }
 
-MATCH void func_801EF158(void) {
+/* func_801EF158 */
+MATCH void BMagic_DreamBreathMoteFade(void) {
     VECTOR pos;
     u8     count;
 
@@ -206,4 +209,4 @@ MATCH static void BMagic_DreamBreathTargetMeanZ(void) {
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_DreamBreathMoteUpdate};
 
 /* D_801EF81C */
-static Callback s_BMagicDreamBreathMoteStepHandlers[3] = {func_801EEF3C, func_801EF05C, func_801EF158};
+static Callback s_BMagicDreamBreathMoteStepHandlers[3] = {BMagic_DreamBreathMoteStart, BMagic_DreamBreathMoteFly, BMagic_DreamBreathMoteFade};

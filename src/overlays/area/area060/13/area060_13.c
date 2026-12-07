@@ -90,8 +90,8 @@ MATCH void func_801F2C90(void) {
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_ReservePrimBytes(sizeof(DR_MODE));
 
-    /* The step table's payload: the band's x stops at +8 and its top and bottom rows at +0x14. */
-    x_stops     = (u16*)(D_801F3330 + 8);
+    /* The step table's payload: the band's x stops and its top and bottom rows. */
+    x_stops     = D_801F3338;
     band_offset = -((g_AreaScrollTargetX - 0x2D0000) >> 15);
     x_next      = x_stops + 1;
     quads       = GFX_CURSOR(POLY_G4);
@@ -99,7 +99,7 @@ MATCH void func_801F2C90(void) {
         quad = &quads[i];
         SetPolyG4(quad);
         PSX_SET_SEMI_TRANSPARENT(quad);
-        setXY4(quad, x_stops[i], 0x40, x_next[i], 0x40, x_stops[i], D_801F3330[0x14 + i] + band_offset, x_next[i], D_801F3330[0x15 + i] + band_offset);
+        setXY4(quad, x_stops[i], 0x40, x_next[i], 0x40, x_stops[i], D_801F3344[i] + band_offset, x_next[i], D_801F3344[1 + i] + band_offset);
         setRGB0(quad, 0xFF, 0xFF, 0xFF);
         setRGB1(quad, 0xFF, 0xFF, 0xFF);
         setRGB2(quad, 0, 0, 0);
@@ -139,7 +139,11 @@ MATCH static void func_801F3310(void) {
     g_GameFlags |= 0x2000;
 }
 
-u8 D_801F3330[28] = {72, 44, 31, 128, 144, 44, 31, 128, 0, 0, 60, 0, 160, 0, 4, 1, 64, 1, 0, 0, 90, 87, 85, 87, 90, 0, 0, 5};
+Callback D_801F3330[2] = {func_801F2C48, func_801F2C90};
+
+u16 D_801F3338[6] = {0, 60, 160, 260, 320, 0};
+
+u8 D_801F3344[8] = {90, 87, 85, 87, 90, 0, 0, 5};
 
 u8 g_AreaExits[24] = {45, 71, 65, 0, 0, 28, 0, 25, 0, 4, 4, 0, 45, 36, 87, 0, 0, 34, 0, 57, 0, 4, 4, 0};
 

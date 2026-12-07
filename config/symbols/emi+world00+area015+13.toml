@@ -7,5 +7,12 @@ Area_SubCameraOffsetY20 = { addr = 0x801F2D0C, type = "func", source = "Subtract
 Area_AddCameraOffsetY20 = { addr = 0x801F2D34, type = "func", source = "Adds 0x14 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetY = { addr = 0x801F2D5C, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_RunSubStep = { addr = 0x801F2D78, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_GuardLookStart = { addr = 0x801F2DBC, type = "func", source = "Picks a look animation and mirror direction for the manor guard and starts its hold counter." }
+Area_GuardLookWait = { addr = 0x801F2E60, type = "func", source = "Holds the guard's look pose until the counter or scenario timer expires." }
 Area_UpdateSubStep_801F2EE8 = { addr = 0x801F2EE8, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_PatrolLookStart = { addr = 0x801F2F2C, type = "func", source = "Picks a look animation and mirror direction for the patrolling manor guard." }
 g_AreaSubStepHandlers = { addr = 0x801F40F0, source = "table Area_RunSubStep dispatches by its mode, step or sub-step index" }
+g_AreaGuardLookAnims = { addr = 0x801F40F8, source = "Animation and mirror pairs for the manor guard's look poses." }
+g_AreaGuardLookMirrors = { addr = 0x801F40F9, alias = true, source = "Mirror byte view into g_AreaGuardLookAnims." }
+g_AreaPatrolStepHandlers = { addr = 0x801F40FC, source = "Sub-step handlers for the patrolling manor guard's look cycle." }
+g_AreaPatrolLookAnims = { addr = 0x801F4104, source = "Animation and mirror pairs for the patrolling manor guard's look poses." }

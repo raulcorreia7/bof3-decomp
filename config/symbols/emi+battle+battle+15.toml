@@ -26,7 +26,7 @@ Battle_ConfirmAttack = { addr = 0x80096E14, type = "func", source = "Plays SE 4,
 Battle_CancelAttack = { addr = 0x80096E90, type = "func", source = "Plays SE 6, shows the active message slot and returns the battle to phase step 2." }
 Battle_UpdateAbilityCommand = { addr = 0x80096F00, type = "func", source = "Runs the Ability command: calls the step its ui_step selects. Entry 1 of the battle command sub-steps." }
 Battle_UpdateAbilityCommandMode = { addr = 0x80096F3C, type = "func", source = "dispatches D_800B43D4 at ui_mode + 6; slot 0 of the command table" }
-Battle_AddMessageAndStep = { addr = 0x80096F78, type = "func", source = "BATTLE_ADD_MESSAGE_AND_STEP; slot 6 of the command table" }
+Battle_ShowAbilityMessage = { addr = 0x80096F78, type = "func", source = "BATTLE_SHOW_COMMAND_MESSAGE; slot 6 of the command table" }
 Battle_SetCommandType = { addr = 0x80096FBC, type = "func", source = "the body stores into g_BattleActorTurn->command.type" }
 Battle_ChooseAbility = { addr = 0x8009704C, type = "func", source = "Ability list step: moves the group and page cursor; confirm stores the ability id as the command id." }
 Battle_IsAbilityLocked = { addr = 0x80097574, type = "func", source = "returns true when the selected ability cannot be used in battle" }
@@ -51,7 +51,7 @@ Battle_ConfirmExamine = { addr = 0x80098254, type = "func", source = "Plays SE 4
 Battle_CancelExamine = { addr = 0x800982E4, type = "func", source = "Plays SE 6, shows the active message slot and returns the battle to phase step 2." }
 Battle_UpdateItemCommand = { addr = 0x8009834C, type = "func", source = "Runs the Item command: calls the step its ui_step selects. Entry 2 of the battle command sub-steps." }
 Battle_UpdateItemCommandMode = { addr = 0x80098388, type = "func", source = "dispatches D_800B4428 at ui_mode + 10; slot 0 of the item command table" }
-Battle_AddMessageAndStep_800983C4 = { addr = 0x800983C4, type = "func", source = "BATTLE_ADD_MESSAGE_AND_STEP; slot 10 of the item command table" }
+Battle_ShowItemMessage = { addr = 0x800983C4, type = "func", source = "BATTLE_SHOW_COMMAND_MESSAGE; slot 10 of the item command table" }
 Battle_StartItemCommand = { addr = 0x80098408, type = "func", source = "Sets the command type to Item, initializes the item panel and moves the party-state step on." }
 Battle_SelectItem = { addr = 0x80098450, type = "func", source = "Item picker: directions move the panel mode and the group and page cursor; confirm tests the item." }
 Battle_ResetItemSelection = { addr = 0x800989B4, type = "func", source = "Item step that calls Battle_ResetSelectionState." }

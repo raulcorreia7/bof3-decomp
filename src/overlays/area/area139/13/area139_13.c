@@ -272,7 +272,7 @@ MATCH static void func_801F3AD0(void) {
 #include "overlays/area/shared/Area_ActorAdvanceWhenPartyNear.inc.c"
 
 /* func_801F3DA8 */
-MATCH static void Area_SlideScreenOffBottom(void) {
+MATCH void Area_SlideScreenOffBottom(void) {
     Actor* work;
 
     work           = SELF(Actor);

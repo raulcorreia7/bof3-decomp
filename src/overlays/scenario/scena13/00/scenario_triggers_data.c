@@ -1,3 +1,4 @@
 #include "scena13_00.h"
 
-u8 D_801FBFEC = 0x00;
+/* D_801FBFEC */
+u8 g_SceneActorSlot = 0x00;

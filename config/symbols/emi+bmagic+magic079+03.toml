@@ -35,3 +35,10 @@ BMagic_DrainOrbDiscWait = { addr = 0x801EFF58, type = "func", source = "Raises t
 BMagic_DrainOrbDiscEnd = { addr = 0x801EFFB0, type = "func", source = "Raises the timer and lowers the counter; at 4 lowers the active ticker and clears the effect in magic079 (Drain)." }
 BMagic_DrainOrbDrawDisc = { addr = 0x801F002C, type = "func", source = "Drain effect routine: orb draw disc. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801F02A4, source = "Handlers of magic079 (Drain), run by header.mode (byte 0x01)." }
+s_BMagicDrainOrbAStepHandlers = { addr = 0x801F02B4, source = "Step handlers for primary Drain orb." }
+s_BMagicDrainOrbBStepHandlers = { addr = 0x801F02C8, source = "Step handlers for secondary Drain orb." }
+s_BMagicDrainOrbBrightPulse = { addr = 0x801F02DC, type = "s32", source = "Bright channel brightness curve for Drain orbs." }
+s_BMagicDrainOrbDimPulse = { addr = 0x801F031C, type = "s32", source = "Dim channel brightness curve for Drain orbs." }
+s_BMagicDrainOrbCStepHandlers = { addr = 0x801F035C, source = "Step handlers for Drain target disc." }
+s_BMagicDrainOrbDiscStepHandlers = { addr = 0x801F036C, source = "Step handlers for Drain caster disc." }
+s_BMagicDrainDiscShades = { addr = 0x801F037C, type = "s32", source = "Shade intensity cycle for Drain discs." }

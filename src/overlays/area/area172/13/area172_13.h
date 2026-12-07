@@ -15,8 +15,13 @@
 /* The scratchpad cell holding this mode's work pointer. */
 
 /* The payload's first words: the per-state handler pointers. */
-extern u8 D_801F507C[];
-extern s8 D_801F6780[];
+extern Callback D_801F507C[];
+extern Callback D_801F5090[];
+extern Callback D_801F50A8[];
+extern Callback D_801F6770[];
+extern Callback D_801F6778[];
+extern s8       D_801F6780[];
+extern Callback D_801F6790[];
 
 /* The overlay's flag word. */
 

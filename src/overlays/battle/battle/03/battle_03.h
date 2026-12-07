@@ -95,6 +95,42 @@ typedef struct {
 
 ASSERT_SIZE(BattleEffectModeHandlers, 0x10);
 
+typedef struct BattleEventStepHandlers {
+    Callback steps[5];
+} BattleEventStepHandlers;
+
+ASSERT_SIZE(BattleEventStepHandlers, 0x14);
+
+typedef struct BattleDamageNumberStepHandlers {
+    Callback steps[5];
+} BattleDamageNumberStepHandlers;
+
+ASSERT_SIZE(BattleDamageNumberStepHandlers, 0x14);
+
+typedef struct BattleScreenEffectStepHandlers {
+    Callback steps[3];
+} BattleScreenEffectStepHandlers;
+
+ASSERT_SIZE(BattleScreenEffectStepHandlers, 0x0C);
+
+typedef struct BattleAilmentStepHandlers {
+    Callback steps[5];
+} BattleAilmentStepHandlers;
+
+ASSERT_SIZE(BattleAilmentStepHandlers, 0x14);
+
+typedef struct BattlePanelStepHandlers {
+    Callback steps[3];
+} BattlePanelStepHandlers;
+
+ASSERT_SIZE(BattlePanelStepHandlers, 0x0C);
+
+typedef struct BattleMessagePanelStepHandlers {
+    Callback steps[4];
+} BattleMessagePanelStepHandlers;
+
+ASSERT_SIZE(BattleMessagePanelStepHandlers, 0x10);
+
 /* Drop chance per EnemyDrop.rate, out of 256: 0, 0, 1, 3, 7, 31, 127, 255. */
 typedef struct DropChances {
     u8 chance[8];
@@ -264,7 +300,7 @@ extern DamageSpread               g_BattleDamageSpread;
 
 /* D_801D0C84 */
 
-extern StepHandlers5                   g_BattleEvents;
+extern BattleEventStepHandlers         g_BattleEvents;
 /* D_801D0C98 */
 extern u8                              s_BattleSEIds[];
 extern DropChances                     g_BattleDropChances;
@@ -277,39 +313,39 @@ extern BattleMagicEffectStepHandlers   g_BattleMagicEffectStepHandlers;
 /* D_801D0ED4 */
 extern BattleBossEffectStepHandlers    g_BattleBossEffectStepHandlers;
 /* D_801D0EF4 */
-extern StepHandlers5                   g_BattleDamageNumberStepHandlers;
+extern BattleDamageNumberStepHandlers  g_BattleDamageNumberStepHandlers;
 /* D_801D0F20 */
-extern StepHandlers3                   g_BattleScreenFlashStepHandlers;
+extern BattleScreenEffectStepHandlers  g_BattleScreenFlashStepHandlers;
 /* D_801D0F2C */
-extern StepHandlers3                   g_BattleScreenFadeStepHandlers;
+extern BattleScreenEffectStepHandlers  g_BattleScreenFadeStepHandlers;
 /* D_801D0F38 */
-extern StepHandlers3                   g_BattleScreenEffectModeStepHandlers;
+extern BattleScreenEffectStepHandlers  g_BattleScreenEffectModeStepHandlers;
 /* D_801D0F44 */
-extern StepHandlers5                   g_BattleAilmentActorStepHandlers;
+extern BattleAilmentStepHandlers       g_BattleAilmentActorStepHandlers;
 /* D_801D0F58 */
-extern StepHandlers5                   g_BattleAilmentModeStepHandlers;
+extern BattleAilmentStepHandlers       g_BattleAilmentModeStepHandlers;
 /* D_801D0F6C */
 extern BattleFormChangeStepHandlers    g_BattleFormChangeStepHandlers;
 /* D_801D0F80 */
 extern BattlePanelModeHandlers         g_BattlePanelModeHandlers;
 /* D_801D0FA0 */
-extern StepHandlers3                   g_BattlePartyPanelStepHandlers;
+extern BattlePanelStepHandlers         g_BattlePartyPanelStepHandlers;
 /* D_801D0FAC */
-extern StepHandlers3                   g_BattleMenuRowsPanelStepHandlers;
-extern StepHandlers3                   D_801D0FB8;
-extern StepHandlers3                   D_801D0FC4;
+extern BattlePanelStepHandlers         g_BattleMenuRowsPanelStepHandlers;
+extern BattlePanelStepHandlers         D_801D0FB8;
+extern BattlePanelStepHandlers         D_801D0FC4;
 /* The panel's four state handlers; Battle_UpdateEnemyPanel copies them to the stack
  * before the indexed call. */
 /* D_801D0FD0 */
 extern Callback                        g_BattleEnemyPanelStepHandlers[4];
 /* D_801D0FE0 */
-extern StepHandlers3                   g_BattleMemberPanelStepHandlers;
+extern BattlePanelStepHandlers         g_BattleMemberPanelStepHandlers;
 /* D_801D0FEC */
 extern BattlePanelTaskStepHandlers     g_BattlePanelTaskForwarders;
 /* D_801D0FF8 */
-extern StepHandlers3                   g_BattleEventPanelStepHandlers;
+extern BattlePanelStepHandlers         g_BattleEventPanelStepHandlers;
 /* D_801D1004 */
-extern StepHandlers4                   g_BattleMessagePanelStepHandlers;
+extern BattleMessagePanelStepHandlers  g_BattleMessagePanelStepHandlers;
 /* D_801EABB8 */
 extern Callback                        g_BattleCommandStepHandlers[];
 extern u16                             D_801EABCC[];

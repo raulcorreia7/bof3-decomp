@@ -1,6 +1,7 @@
 #include "area030_04.h"
 
-FishingAnchors D_801D0C30 = {
+/* D_801D0C30 */
+FishingAnchors g_FishingCatchAnchors = {
     {
         {0x68, 0x42},
         {0x20, 0x70},
@@ -34,8 +35,10 @@ FishingIcons g_FishingRankIcons = {
 
 /* The count thresholds that pick the roster row, read by Fishing_DrawRank: 13 halfwords ending in 0xFFFF; the struct is
    padded to a word. */
-FishingThreshold D_801D0C70 = {
+/* D_801D0C70 */
+FishingThreshold g_FishingRankThresholds = {
     {100, 300, 500, 1000, 1500, 2000, 3000, 4000, 5000, 7000, 9000, 9500, 0xFFFF},
 };
 
-u8 D_801D0C8C[4] = {0x25, 0x34, 0x64, 0x00};
+/* D_801D0C8C */
+char g_FishingPointsFormat[4] = "%4d";

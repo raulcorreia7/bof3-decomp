@@ -161,7 +161,7 @@ MATCH static void BMagic_ForetellRead(void) {
             adjust = 5;
         }
         score += adjust;
-        score += D_801EFC9F[party_count - enemy_count];
+        score += g_BMagicForetellCountBias[party_count - enemy_count];
         CLAMP_MIN(score, 0);
         if (score > 100) {
             score = 100;
@@ -283,7 +283,7 @@ MATCH static void BMagic_ForetellDrawTiles(void) {
 static void BMagic_ForetellOrbDraw(void);
 
 /* func_801EF780 */
-MATCH static void BMagic_DispatchEffectStepAt1(void) {
+MATCH static void BMagic_ForetellOrbUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, step, g_Self);
 }
 

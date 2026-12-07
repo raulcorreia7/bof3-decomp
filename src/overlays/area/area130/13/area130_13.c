@@ -8,7 +8,7 @@ MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F3ED8, SELF(Actor)->header.mode);
 }
 
-MATCH static void func_801F2C60(void) {
+MATCH void func_801F2C60(void) {
     s32         i;
     SpinEffect* work;
 
@@ -27,7 +27,7 @@ MATCH static void func_801F2C60(void) {
 #include "overlays/area/shared/Area_UpdateSpin.inc.c"
 
 /* func_801F2E10 */
-MATCH static void Area_ClearActor(void) {
+MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
 

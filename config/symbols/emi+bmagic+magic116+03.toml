@@ -2,11 +2,15 @@
 Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the selected battlers as damaged." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
 BMagic_UpdateStepHandlers = { addr = 0x801EEC14, type = "func", source = "Runs the handler that the active battler's mode selects from the module head's four-handler table." }
 BMagic_UtmostAttackStart = { addr = 0x801EEC80, type = "func", source = "UtmostAttack effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_UtmostAttackWaitCaster = { addr = 0x801EED2C, type = "func", source = "UtmostAttack effect routine: wait caster. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_UtmostAttackStream = { addr = 0x801EEDB0, type = "func", source = "UtmostAttack effect routine: stream. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_UtmostAttackEnd = { addr = 0x801EEE34, type = "func", source = "Draws remaining Utmost Attack streaks and ends the effect when none remain." }
 BMagic_UtmostAttackDrawStreak = { addr = 0x801EEE7C, type = "func", source = "UtmostAttack effect routine: draw streak. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_UtmostAttackAllocStreak = { addr = 0x801EEFB8, type = "func", source = "Returns the first inactive Utmost Attack streak slot or NULL." }
 BMagic_UtmostAttackClearStreaks = { addr = 0x801EEFF4, type = "func", source = "UtmostAttack effect routine: clear streaks. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_UtmostAttackInitStreak = { addr = 0x801EF020, type = "func", source = "UtmostAttack effect routine: init streak. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_UtmostAttackDrawStreaks = { addr = 0x801EF118, type = "func", source = "UtmostAttack effect routine: draw streaks. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_UtmostAttackSpawnStreaks = { addr = 0x801EF258, type = "func", source = "Spawns up to eight Utmost Attack speed streaks." }

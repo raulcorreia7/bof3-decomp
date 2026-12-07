@@ -9,6 +9,7 @@
 /* The per-scene y limit bytes the walk step reads, in 16.16 units. */
 /* The field step bytes the palette path tests. */
 /* The request value blob the selection handlers index. */
+extern u8  D_801F3424[];
 /* The request value tables indexed by the selection byte. */
 /* D_801F43F8 */
 extern u16 g_AreaAnswerScriptMessages[];

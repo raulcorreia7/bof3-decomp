@@ -4,21 +4,20 @@
 /* The bmagic/magic102/03 overlay. Only this image includes the file. */
 
 #include "overlays/bmagic/bmagic.h"
-#include "slus/exports.h"
-#include "slus/functions.h"
-#include "area/part.h"
 
 /* D_1F800034 read unsigned: the screen x and y RotTransPers writes. */
 extern u16 D_1F800034_U16[2];
 
-extern StepHandlers4 D_801EEC04;
+/* D_801EEC04 */
+extern BMagicCastStepHandlers g_BMagicOverlayModeHandlers;
 
 /* This effect steps the shared tick counter (unk_09) by one per step and advances the magic step at its limit. */
 #define EFFECT_TICK_INCREMENT 1
 #define EFFECT_TICK_LIMIT     0x10
 
 /* The target cell offset of each facing: a signed x and y byte at facing * 2. */
-extern s8 D_801F0C94[8];
+/* D_801F0C94 */
+extern s8 g_BMagicQuakeOriginOffsets[8];
 /* Per facing pair (D_801F0CBC >> 1): the divisor of the rise at each step from the target cell. */
 extern u8 D_801F0C9C[2][15];
 

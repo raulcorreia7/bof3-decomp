@@ -16,7 +16,8 @@
 /* The mode byte the handler tests and the overlay's flag word. */
 /* The party position in 16.16 fixed point. */
 /* The payload's first words: the per-state handler pointers. */
-extern u8 D_801F3A90[];
+extern Callback D_801F3A90[];
+extern u8       D_801F3AA4[];
 
 /* The screen spread of the quad's far edge: a signed byte a sprite row. */
 extern volatile u8 D_801F3AAC[];
@@ -29,6 +30,10 @@ extern TriggerBox D_801F3B9C[2];
 
 /* The target's final handler. */
 
+void Area_ActorAdvanceWhenPartyNear(void);
+void Area_SlideScreenX(void);
+void Area_ActorAdvanceWhenPartyAway(void);
+void Area_SlideScreenDown16(void);
 void Area_ClearCellEventFlag(void);
 
 #endif

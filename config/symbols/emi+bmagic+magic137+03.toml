@@ -8,16 +8,20 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags.", alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicEffectStepHandlers = { addr = 0x801EEC10, type = "StepHandlers3", source = "Step handlers dispatched by Effect_DispatchStep." }
 BMagic_DispatchMode = { addr = 0x801EEC1C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic137 (Corona)." }
 BMagic_CoronaStart = { addr = 0x801EEC7C, type = "func", source = "Corona effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountDownTimerCallSelector = { addr = 0x801EEEFC, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero asks the target selector for targets (Battle_ApplyDamageFlags with 0x20) and advances header.mode (byte 0x01) in magic137 (Corona)." }
 BMagic_CoronaEnd = { addr = 0x801EEF64, type = "func", source = "Corona effect routine: end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EEFD4, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic137." }
+BMagic_CoronaRayUpdate = { addr = 0x801EF018, type = "func", source = "Dispatches Corona ray steps and draws the solar ray." }
 BMagic_CoronaRayStart = { addr = 0x801EF090, type = "func", source = "Corona effect routine: ray start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ChillRayGrow = { addr = 0x801EF174, type = "func", source = "same body as emi/bmagic/magic067/03@0x801EF44C BMagic_ChillRayGrow" }
+BMagic_CoronaRayHold = { addr = 0x801EF21C, type = "func", source = "Spins and tightens the Corona ray until its contraction limit." }
 Effect_Drift = { addr = 0x801EF2C4, type = "func", source = "Drifts the effect actor each frame along its phase (header.param.phase) and at effect timer (byte 0x09) value 0x30 lowers the ticker (byte 0x0B) of battler g_BattleEffectBattler and clears the effect in magic137 (Corona)." }
 Effect_SetFacingMatrix = { addr = 0x801EF3B0, type = "func", source = "Sets the GTE model matrix from the effect's facing and its position, half its height span deep, viewed through the camera in magic137." }
 BMagic_CoronaRayDraw = { addr = 0x801EF4C4, type = "func", source = "Corona effect routine: ray draw. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_CoronaFlashUpdate = { addr = 0x801EFC58, type = "func", source = "Dispatches Corona flash steps and draws the flash burst." }
 Effect_ArmCounterNextStep = { addr = 0x801EFCC0, type = "func", source = "Clears the effect timer (byte 0x09), loads the effect counter (byte 0x0A) with 0x88 and advances header.step (byte 0x02) in magic137 (Corona)." }
 Effect_CountUpAndStep = { addr = 0x801EFD00, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic137 (Corona)." }
 Effect_CountDownAndStep = { addr = 0x801EFD50, type = "func", source = "Counts the effect counter (byte 0x0A) down and advances header.step (byte 0x02) at zero in magic137 (Corona)." }
@@ -28,3 +32,4 @@ BMagic_CoronaEnemyStart = { addr = 0x801F001C, type = "func", source = "Corona e
 Effect_AddActor = { addr = 0x801F007C, type = "func", source = "Adds the effect's actor and advances header.step (byte 0x02) once BATTLE_STATE_EFFECT_PLAYING is set in magic137 (Corona)." }
 Effect_End = { addr = 0x801F00D8, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 g_BMagicEffectModeHandlers = { addr = 0x801F00F8, source = "Handlers of magic137 (Corona), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+s_BMagicCoronaRayStepHandlers = { addr = 0x801F0104, source = "Step handlers for the Corona solar ray." }

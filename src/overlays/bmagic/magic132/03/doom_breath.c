@@ -75,7 +75,8 @@ MATCH static void BMagic_DoomBreathEnd(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
-static void func_801EF4A4(void);
+/* func_801EF4A4 */
+static void BMagic_DoomBreathMatrix(void);
 static void BMagic_DoomBreathOrbDrawStream(void);
 static void BMagic_DoomBreathOrbDrawGlow(void);
 
@@ -86,7 +87,7 @@ MATCH static void BMagic_DoomBreathOrbUpdate(void) {
         if (SELF(PartyMember)->header.step >= 2) {
             SELF(PartyMember)->timer += 1;
         }
-        func_801EF4A4();
+        BMagic_DoomBreathMatrix();
         BMagic_DoomBreathOrbDrawStream();
         BMagic_DoomBreathOrbDrawGlow();
         PopMatrix();
@@ -121,7 +122,8 @@ MATCH static void BMagic_DoomBreathOrbLaunch(void) {
     }
 }
 
-MATCH static void func_801EF324(void) {
+/* func_801EF324 */
+MATCH static void BMagic_DoomBreathOrbFly(void) {
     PartyMember* member;
     u8           count;
 
@@ -167,7 +169,8 @@ MATCH static void BMagic_DoomBreathOrbEnd(void) {
     }
 }
 
-MATCH static void func_801EF4A4(void) {
+/* func_801EF4A4 */
+MATCH static void BMagic_DoomBreathMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -302,4 +305,4 @@ MATCH static void BMagic_DoomBreathOrbDrawGlow(void) {
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_DoomBreathOrbUpdate};
 
 /* D_801EFD5C */
-static Callback s_BMagicDoomBreathOrbStepHandlers[5] = {BMagic_DoomBreathOrbLaunch, func_801EF324, BMagic_DoomBreathOrbGrow, BMagic_DoomBreathOrbShrink, BMagic_DoomBreathOrbEnd};
+static Callback s_BMagicDoomBreathOrbStepHandlers[5] = {BMagic_DoomBreathOrbLaunch, BMagic_DoomBreathOrbFly, BMagic_DoomBreathOrbGrow, BMagic_DoomBreathOrbShrink, BMagic_DoomBreathOrbEnd};

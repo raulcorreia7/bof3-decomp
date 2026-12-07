@@ -19,7 +19,7 @@ MATCH static void BMagic_VigorTask(void) {
             saved                 = g_BattleEffectBattler;
             D_801F20DC            = &BMAGIC_EFFECT_SLOTS[i];
             g_BattleEffectBattler = BMAGIC_EFFECT_SLOTS[i].battler;
-            BMagic_DispatchEffectModeAt1();
+            BMagic_VigorSlotUpdate();
             g_BattleEffectBattler = saved;
         }
     }
@@ -43,7 +43,7 @@ MATCH static void BMagic_VigorSpawn(void) {
 
 /* func_801EEFE0 */
 MATCH static void BMagic_VigorRunStep(void) {
-    StepHandlers6 handlers;
+    BMagicVigorStepHandlers handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicVigorRunStepHandlers, header.step);
 }

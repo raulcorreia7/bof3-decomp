@@ -6,6 +6,7 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicReviveModeHandlers = { addr = 0x801EEC04, type = "StepHandlers6", source = "Top-level mode handlers for Revive." }
 BMagic_EffectStepHandlers = { addr = 0x801EEC1C, source = "Step handlers of magic076, run by header.step (byte 0x02) through Effect_DrawRings." }
 BMagic_ReviveUpdate = { addr = 0x801EEC28, type = "func", source = "Runs the module mode handler, then every effect slot in magic076 (revive light, tests Raise Dead)." }
 BMagic_ReviveStart = { addr = 0x801EED48, type = "func", source = "Mode 0 start of magic076: clears the effects, notes whether the action is Raise Dead and spawns the light effect." }
@@ -22,12 +23,16 @@ BMagic_RevivePillarSpawnSparks = { addr = 0x801EF4A8, type = "func", source = "A
 Effect_CountDownAndStep = { addr = 0x801EF5F0, type = "func", source = "Counts the effect counter (byte 0x0A) down and advances header.step (byte 0x02) at zero in magic076." }
 Effect_TickOnTimerZero = { addr = 0x801EF63C, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic076." }
 BMagic_RevivePillarDraw = { addr = 0x801EF698, type = "func", source = "Draws the pillar as an additive textured quad, taller for the variant that is not Raise Dead, in magic076." }
-BMagic_DispatchEffectModeAt6 = { addr = 0x801EF8A8, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 6." }
+BMagic_ReviveSlotUpdate = { addr = 0x801EF8A8, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 6." }
 Effect_DrawRings = { addr = 0x801EF8EC, type = "func", source = "Runs the step handler header.step (byte 0x02) selects, draws the effect's two translucent ring layers and projects the battle range in magic076." }
-Effect_SpreadAlongAngleAndStep = { addr = 0x801EFC30, type = "func", source = "Moves the effect outward along the angle in byte 0x0B at 2 per frame, raises it by the Z velocity, and counts byte 0x09 up by 2; at 16 advances the step." }
-Effect_SpreadAlongAngleAndClear = { addr = 0x801EFD60, type = "func", source = "Moves the effect outward along the angle in byte 0x0B at 1 per frame, raises it by the Z velocity, and every other frame counts down byte 0x09; at zero decrements the battler's byte 0x0B and clears the actor." }
+BMagic_ReviveSparkLaunch = { addr = 0x801EFA60, type = "func", source = "Launches a rising golden Revive spark around the revived battler." }
+Effect_RingSpreadRise = { addr = 0x801EFC30, type = "func", source = "Moves the effect outward along the angle in byte 0x0B at 2 per frame, raises it by the Z velocity, and counts byte 0x09 up by 2; at 16 advances the step." }
+Effect_RingSpreadFade = { addr = 0x801EFD60, type = "func", source = "Moves the effect outward along the angle in byte 0x0B at 1 per frame, raises it by the Z velocity, and every other frame counts down byte 0x09; at zero decrements the battler's byte 0x0B and clears the actor." }
 BMagic_DrawRingTriangles = { addr = 0x801EFEA8, type = "func", source = "draws 8 semi-transparent POLY_G3 triangles in a ring around the effect's screen point with sine and cosine offsets; one body shared with the other bmagic overlays" }
 BMagic_DrawRingQuads = { addr = 0x801F00FC, type = "func", source = "draws 8 semi-transparent POLY_G4 quads in a ring around the effect's screen point with sine and cosine offsets; one body shared with the other bmagic overlays" }
 BMagic_AllocEffect = { addr = 0x801F03D4, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic076." }
 Actor_Clear = { addr = 0x801F0438, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0488, source = "Handlers of magic076, run by header.mode (byte 0x01)." }
+g_BMagicRevivePillarStepHandlers = { addr = 0x801F048C, type = "Callback", source = "Step handlers for the Revive light pillar." }
+s_BMagicReviveSparkCounts = { addr = 0x801F049C, type = "u8", source = "Spark counts spawned per Revive pillar stage." }
+g_BMagicReviveEffects = { addr = 0x801F04A4, type = "BattleEffect", source = "Effect slots allocated by Revive." }

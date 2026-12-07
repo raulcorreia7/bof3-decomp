@@ -13,18 +13,27 @@ g_BattleEffects = { addr = 0x801EC330, source = "Battle effect work records (str
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 BMagic_TornadoTask = { addr = 0x801EEC04, type = "func", source = "Tornado effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TornadoStart = { addr = 0x801EED0C, type = "func", source = "Tornado effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_TornadoOrbitWait = { addr = 0x801EF118, type = "func", source = "Orbits the Tornado center while sub-effects run, then marks targets damaged." }
 BMagic_DispatchEffectMode = { addr = 0x801EF1E0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic059." }
+BMagic_TornadoFunnelUpdate = { addr = 0x801EF224, type = "func", source = "Dispatches Tornado funnel steps and draws its 16 spinning wind bands." }
+BMagic_TornadoFunnelStart = { addr = 0x801EF4C4, type = "func", source = "Resets Tornado funnel counters and advances step." }
 BMagic_TornadoFunnelGrow = { addr = 0x801EF504, type = "func", source = "Tornado effect routine: funnel grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TornadoHold_801EF570 = { addr = 0x801EF570, type = "func", source = "same body as emi/bmagic/magic059/03@0x801F00DC BMagic_TornadoHold" }
 Effect_CountDownTimer = { addr = 0x801EF5C0, type = "func", source = "Raises the effect timer (byte 0x09) by 1, counts the effect counter (byte 0x0A) down and at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic059 (Tornado)." }
+BMagic_TornadoFunnelMatrix = { addr = 0x801EF638, type = "func", source = "Sets the GTE model matrix for the Tornado funnel from the active battler." }
 BMagic_TornadoFunnelDrawBand = { addr = 0x801EF70C, type = "func", source = "Tornado effect routine: funnel draw band. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_DispatchEffectModeAt5 = { addr = 0x801EFE48, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 5." }
+BMagic_TornadoSlotUpdate = { addr = 0x801EFE48, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 5." }
 BMagic_TornadoMoteTask = { addr = 0x801EFE8C, type = "func", source = "Tornado effect routine: mote task. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_TornadoMoteStart = { addr = 0x801F0018, type = "func", source = "Places a Tornado debris mote at the battler plus its height offset." }
 BMagic_TornadoMoteRise = { addr = 0x801F0070, type = "func", source = "Tornado effect routine: mote rise. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TornadoHold = { addr = 0x801F00DC, type = "func", source = "Tornado effect routine: fx hold. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_TornadoMoteFade = { addr = 0x801F012C, type = "func", source = "Counts down a Tornado mote's timer and frees its slot." }
 BMagic_TornadoMoteDraw = { addr = 0x801F01A4, type = "func", source = "Tornado effect routine: mote draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801F0490, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 24 slots are in use in magic059 (Tornado)." }
 Actor_Clear = { addr = 0x801F04F4, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
-D_801F065C = { addr = 0x801F065C, type = "u32", size = 0x10, source = "The four-entry facing lookup that seeds the actor timer in magic059 (Tornado)." }
+BMagic_TornadoMeanZ = { addr = 0x801F0544, type = "func", source = "Sets the Tornado height to the mean Z of all active targets." }
+g_BMagicTornadoFacingPhases = { addr = 0x801F065C, type = "u32", size = 0x10, source = "The four-entry facing lookup that seeds the actor timer in magic059 (Tornado)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F066C, source = "Handlers of magic059 (Tornado), run by header.mode (byte 0x01)." }
+g_BMagicTornadoFunnelStepHandlers = { addr = 0x801F0670, type = "Callback", source = "Step handlers for the Tornado funnel." }
 s_BMagicTornadoMoteTaskStepHandlers = { addr = 0x801F0684, source = "table BMagic_TornadoMoteTask dispatches by its mode, step or sub-step index" }
+g_BMagicTornadoEffects = { addr = 0x801F0694, type = "BattleEffect", source = "Effect slots allocated by Tornado." }

@@ -135,12 +135,12 @@ MATCH void UI_MessageRunScript(void) {
                 entry_cursor      = *(u8**)(s3 + 0xE);
                 *(u8**)(s3 + 0xE) = entry_cursor + 1;
                 p                 = g_UIMessageState.cursor;
-                entry             = D_8017F5B8[entry_cursor[1]].unk_00;
+                entry             = D_8017F5B8[entry_cursor[1]].mode;
                 s3[1]             = 0;
                 s3[-1]            = 0;
                 s3[0]             = entry;
-                HALF_AT(s3, 8)    = D_8017F5B8[*p].unk_02;
-                HALF_AT(s3, 0x26) = (s8)D_8017F5B8[*p].unk_01;
+                HALF_AT(s3, 8)    = D_8017F5B8[*p].timer;
+                HALF_AT(s3, 0x26) = (s8)D_8017F5B8[*p].scroll_delta;
                 break;
             case STRING_COLOR:
             case STRING_BOX:

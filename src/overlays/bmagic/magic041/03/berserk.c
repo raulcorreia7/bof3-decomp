@@ -1,8 +1,16 @@
 /* magic041: one source file; the bytes show no boundary inside this image. */
 #include "magic041_03.h"
 
-static const StepHandlers3 s_BMagicBerserkRingStepHandlers;
-static const StepHandlers4 s_BMagicBerserkGlowStepHandlers;
+typedef struct BMagicBerserkRingStepHandlers {
+    Callback steps[3];
+} BMagicBerserkRingStepHandlers;
+
+typedef struct BMagicBerserkGlowStepHandlers {
+    Callback steps[4];
+} BMagicBerserkGlowStepHandlers;
+
+static const BMagicBerserkRingStepHandlers s_BMagicBerserkRingStepHandlers;
+static const BMagicBerserkGlowStepHandlers s_BMagicBerserkGlowStepHandlers;
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
@@ -92,7 +100,7 @@ static void BMagic_BerserkRingDraw(void);
 
 /* func_801EF1D4 */
 MATCH static void BMagic_BerserkRingUpdate(void) {
-    StepHandlers3 handlers;
+    BMagicBerserkRingStepHandlers handlers;
 
     handlers = s_BMagicBerserkRingStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -101,7 +109,8 @@ MATCH static void BMagic_BerserkRingUpdate(void) {
     }
 }
 
-MATCH void func_801EF27C(void) {
+/* func_801EF27C */
+MATCH void BMagic_BerserkRingStart(void) {
     PartyMember* src;
     PartyMember* dest;
 
@@ -124,7 +133,8 @@ MATCH static void BMagic_BerserkRingGrow(void) {
     BMAGIC_STEP_TIMER(timer, 4, 32);
 }
 
-MATCH static void func_801EF358(void) {
+/* func_801EF358 */
+MATCH static void BMagic_BerserkRingFade(void) {
     PartyMember* work;
     PartyMember* active;
     u8           count;
@@ -143,7 +153,7 @@ MATCH static void func_801EF358(void) {
 
 /* func_801EF3D0 */
 MATCH static void BMagic_BerserkGlowUpdate(void) {
-    StepHandlers4 handlers;
+    BMagicBerserkGlowStepHandlers handlers;
 
     handlers = s_BMagicBerserkGlowStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -152,7 +162,8 @@ MATCH static void BMagic_BerserkGlowUpdate(void) {
     }
 }
 
-MATCH static void func_801EF484(void) {
+/* func_801EF484 */
+MATCH static void BMagic_BerserkGlowStart(void) {
     PartyMember* src;
 
     src                            = (PartyMember*)g_BattleEffectBattler;
@@ -258,9 +269,9 @@ MATCH static void BMagic_BerserkGlowDraw(void) {
 }
 
 /* D_801EEC1C */
-static const StepHandlers3 s_BMagicBerserkRingStepHandlers = {{func_801EF27C, BMagic_BerserkRingGrow, func_801EF358}};
+static const BMagicBerserkRingStepHandlers s_BMagicBerserkRingStepHandlers = {{BMagic_BerserkRingStart, BMagic_BerserkRingGrow, BMagic_BerserkRingFade}};
 /* D_801EEC28 */
-static const StepHandlers4 s_BMagicBerserkGlowStepHandlers = {{func_801EF484, Effect_CountUpByTwoAndStep, Effect_NextStepOnLastTick, Effect_TickOnTimerZero}};
+static const BMagicBerserkGlowStepHandlers s_BMagicBerserkGlowStepHandlers = {{BMagic_BerserkGlowStart, Effect_CountUpByTwoAndStep, Effect_NextStepOnLastTick, Effect_TickOnTimerZero}};
 
 /* D_801EFD8C */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_BerserkRingUpdate, BMagic_BerserkGlowUpdate};

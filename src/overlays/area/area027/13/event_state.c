@@ -1,7 +1,7 @@
 #include "area027_13.h"
 
 /* func_801F394C */
-MATCH void Area_DropInEvent2(void) {
+MATCH void Area_RunWestDropIn(void) {
     switch (g_SaveData.scene_event.step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {

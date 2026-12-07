@@ -5,7 +5,7 @@
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8564 */
-MATCH static void Scene_ContestOuterPart1Run(void) {
+MATCH static void Scene_RunDumpBattle(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScriptVars[2]          = 2;
@@ -77,7 +77,7 @@ MATCH static void Scene_ContestOuterPart1Run(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F87C4 */
-MATCH static void Scene_ContestOuterPart2Run(void) {
+MATCH static void Scene_RunPecoBirth(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             break;
@@ -226,7 +226,7 @@ MATCH static void Scene_ContestOuterPart2Run(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8B94 */
-MATCH static void Scene_ContestOuterPart3Run(void) {
+MATCH static void Scene_EndPlantReturn(void) {
     if (g_ScenarioState.sub_step == 0) {
         if (g_ScriptVars[0] == 0x18) {
             SYS_SetFlag(g_SceneFlags, 10);
@@ -238,7 +238,7 @@ MATCH static void Scene_ContestOuterPart3Run(void) {
 }
 
 /* func_801F8C1C */
-MATCH static void Scene_ContestOuterPart4Run(void) {
+MATCH static void Scene_ShowPlantWarning(void) {
     u8* state;
 
     state = &g_ScenarioState.sub_step;
@@ -261,7 +261,7 @@ MATCH static void Scene_ContestOuterPart4Run(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8CAC */
-MATCH static void Scene_ContestOuterPart5Run(void) {
+MATCH static void Scene_RunPlantRest(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScenarioState.sub_step = 1;
@@ -316,7 +316,7 @@ MATCH static void Scene_ContestOuterPart5Run(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8EB0 */
-MATCH static void Scene_ContestOuterPart6Run(void) {
+MATCH static void Scene_RunContestTravel(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             SND_BGMPlay(1, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -390,7 +390,7 @@ MATCH static void Scene_ContestOuterPart6Run(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F9148 */
-MATCH static void Scene_ContestOuterPart7Run(void) {
+MATCH static void Scene_RunContestCheckin(void) {
     u8* step = &g_ScenarioState.sub_step;
 
     switch (*step) {
@@ -432,7 +432,7 @@ MATCH static void Scene_ContestOuterPart7Run(void) {
 }
 
 /* func_801F92EC */
-MATCH static void Scene_ContestOuterPart8Run(void) {
+MATCH static void Scene_ShowGorgeWarning(void) {
     u8* state;
 
     state = &g_ScenarioState.sub_step;
@@ -456,28 +456,9 @@ MATCH static void Scene_ModeIdle_801F937C(void) {
 }
 
 /* D_801FD5DC */
-Callback g_SceneFrameHandlers[3]  = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};
+Callback g_SceneFrameHandlers[3]  = {Scene_InitContestChapter, Scene_ModeEnterArea, Scene_ModeRun};
 /* D_801FD5E8 */
-Callback g_SceneStateHandlers[23] = {Scene_ModeIdle,
-                                     func_801F8430,
-                                     Scene_ModeIdle_801F8554,
-                                     Scene_ModeIdle_801F855C,
-                                     Scene_ContestOuterPart1Run,
-                                     Scene_ContestOuterPart2Run,
-                                     Scene_ContestOuterPart3Run,
-                                     Scene_ContestOuterPart4Run,
-                                     Scene_ContestOuterPart5Run,
-                                     Scene_ContestOuterPart6Run,
-                                     Scene_ContestOuterPart7Run,
-                                     Scene_ContestOuterPart8Run,
-                                     Scene_ModeIdle_801F937C,
-                                     func_801F9384,
-                                     func_801F96E0,
-                                     Scene_ModeIdle_801F989C,
-                                     Scene_ContestFirstFightRun,
-                                     Scene_EmitaiFightRun,
-                                     Scene_GarrFightPart1Run,
-                                     Scene_GarrFightPart2Run,
-                                     func_801FC380,
-                                     func_801FC6A8,
-                                     func_801FC778};
+Callback g_SceneStateHandlers[23] = {Scene_ModeIdle,          Scene_RunCafeVisit,     Scene_ModeIdle_801F8554, Scene_ModeIdle_801F855C, Scene_RunDumpBattle,        Scene_RunPecoBirth,
+                                     Scene_EndPlantReturn,    Scene_ShowPlantWarning, Scene_RunPlantRest,      Scene_RunContestTravel,  Scene_RunContestCheckin,    Scene_ShowGorgeWarning,
+                                     Scene_ModeIdle_801F937C, Scene_SwapArenaPartner, Scene_PromptArenaEntry,  Scene_ModeIdle_801F989C, Scene_ContestFirstFightRun, Scene_EmitaiFightRun,
+                                     Scene_RunGarrMatch,      Scene_ShowGarrPrompt,   Scene_RunContestEnding,  Scene_RunArenaPan,       Scene_ShowArenaClosed};

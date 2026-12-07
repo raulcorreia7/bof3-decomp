@@ -9,7 +9,8 @@
 /* The scratchpad cell holding this mode's work pointer. */
 
 /* The payload's per-state handler table. */
-extern u8 D_801F3F5C[];
+extern Callback D_801F3F5C[];
+extern u8       D_801F3F70[];
 
 /* The signed step scale the quad's height sample uses. */
 extern u8         D_801F3F84[];
@@ -18,6 +19,11 @@ extern u8         D_801F3F84[];
 extern u8         g_AreaPlantPulseShades[];
 extern TriggerBox D_801F4188[2];
 /* The resident field-step helpers the party sync calls. */
+void              Area_StartEntryCell(void);
+void              Area_PlantDoorWait(void);
+void              Area_PlantDoorOpen(void);
+void              func_801F2F5C(void);
+void              Area_PlantDoorClose(void);
 void              func_801F3868(void);
 
 void Area_AnswerStartInn(void);

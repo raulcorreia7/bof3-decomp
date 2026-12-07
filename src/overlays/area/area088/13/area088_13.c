@@ -15,7 +15,7 @@ MATCH static void Area_TrailStart(void) {
     FAKE_ORDER_FENCE(); /* FAKE: keeps the D_800E4B3E store below the work stores */
     D_800E4B3E = 0x60;
     do {
-        Trail_Update(AREA_TRAIL);
+        Area_TrailUpdate(AREA_TRAIL);
         i += 1;
     } while ((i & BYTE_MASK) < 0x20U);
     SELF(Actor)->timer = 0;
@@ -32,8 +32,8 @@ MATCH static void Area_TrailRise(void) {
     if (tick == 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
     }
-    Trail_Update(AREA_TRAIL);
-    Trail_Draw(AREA_TRAIL);
+    Area_TrailUpdate(AREA_TRAIL);
+    Area_TrailDraw(AREA_TRAIL);
     x                        = SELF(Actor)->pos.x.fixed + TO_COORD(1);
     SELF(Actor)->pos.x.fixed = x;
     if (x == TO_COORD(23)) {
@@ -46,8 +46,8 @@ MATCH static void Area_TrailRise(void) {
 MATCH static void Area_TrailHold(void) {
     u8 remaining;
 
-    Trail_Update(AREA_TRAIL);
-    Trail_Draw(AREA_TRAIL);
+    Area_TrailUpdate(AREA_TRAIL);
+    Area_TrailDraw(AREA_TRAIL);
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
         SELF(Actor)->timer = 16;
@@ -57,8 +57,8 @@ MATCH static void Area_TrailHold(void) {
 
 /* func_801F2E04 */
 MATCH static void Area_TrailFade(void) {
-    Trail_Update(AREA_TRAIL);
-    Trail_Draw(AREA_TRAIL);
+    Area_TrailUpdate(AREA_TRAIL);
+    Area_TrailDraw(AREA_TRAIL);
     D_800E4B3E -= 6;
     if (--SELF(Actor)->timer == 0) {
         SELF(Actor)->header.mode++;
@@ -242,13 +242,8 @@ MATCH static void Area_UpdateMode_801F3F80(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_ActorNextStep.inc.c"
 
-/* Area_RunStepAndSubStep_801F4004 */
-/* Area_RunStepAndSubStep_801F4004 */
-/* func_801F4004 */
-MATCH void Area_RunStepAndSubStep_801F4004(void) {
-    Area_RunStep();
-    Area_UpdateSubStepByWork0();
-}
+#define AREA_HUD_RUN_SUBSTEP() Area_UpdateSubStepByWork0()
+#include "overlays/area/shared/Area_UpdateHUD.inc.c"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F402C */

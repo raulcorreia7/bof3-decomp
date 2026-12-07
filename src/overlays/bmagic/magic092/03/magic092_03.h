@@ -38,7 +38,7 @@ void BMagic_FireblastTargetHit(void);
 void BMagic_FireblastTargetSpawn(void);
 void Effect_StepOnOwnTickFlag(void);
 void Effect_CountDownByTwoEndAtOne(void);
-void Effect_CountUpAndMarkBattler(void);
+void Effect_FlameColumnRise(void);
 void Effect_StartAtTarget(void);
 void Effect_AppearAtTarget(void);
 void Effect_StepOnTickFlag(void);

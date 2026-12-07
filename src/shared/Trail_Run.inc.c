@@ -7,9 +7,9 @@ u32 MATH_AverageAngle(u16 a, u16 b);
 /* Link headings follow the points; the shifted offset keeps the trail pointer first in the add. */
 #define TRAIL_HEADING(trail, i) (*(u16*)((u8*)(trail) + ((i) << 1) + sizeof((trail)->point)))
 
-/* func_801F8D98 */
-/* Trail_Update (func_801F88B8 in scena07, func_801F8D98 in scena08, func_801F2F28 in area088): shifts the trail history, puts the task position first, projects every point to the screen and sets the point angles from the headings to their neighbours. Every change must verify every member. */
-MATCH void Trail_Update(Trail* trail) {
+/* Area_TrailUpdate (func_801F88B8 in scena07, func_801F8D98 in scena08, func_801F2F28 in area088): shifts the trail history, puts the task position first, projects every point to the screen and sets the point angles from the headings to their neighbours. Every change must verify every member. */
+/* func_801F88B8 (scena07), func_801F8D98 (scena08), func_801F2F28 (area088) */
+MATCH void Area_TrailUpdate(Trail* trail) {
     s8     i;
     s8     j;
     s32    prev;
@@ -66,8 +66,9 @@ MATCH void Trail_Update(Trail* trail) {
 
 #include "area/effects.h"
 
-/* Trail_Draw (func_801F8BE8 in scena07, func_801F90C8 in scena08, func_801F3258 in area088): draws the trail ribbon. */
-MATCH void Trail_Draw(Trail* trail) {
+/* Area_TrailDraw (func_801F8BE8 in scena07, func_801F90C8 in scena08, func_801F3258 in area088): draws the trail ribbon. */
+/* func_801F8BE8 (scena07), func_801F90C8 (scena08), func_801F3258 (area088) */
+MATCH void Area_TrailDraw(Trail* trail) {
     TrailPoint* point;
     POLY_G4*    prim;
     s32         color;

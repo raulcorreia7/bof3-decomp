@@ -8,6 +8,16 @@
 extern BattleEffect* D_801EC2E0;
 
 /* The direction the magic002 sphere's two shades are measured against. */
-extern const SVECTOR D_801EEC10;
+/* D_801EEC10 */
+extern const SVECTOR g_BMagicOrbLightVector;
+
+/* func_801EEDE4 */
+void BMagic_OrbWait(void);
+/* func_801EEE64 */
+void BMagic_OrbUpdate(void);
+/* func_801EEEBC */
+void BMagic_OrbFly(void);
+/* func_801EEF84 */
+void BMagic_OrbDissolve(void);
 
 #endif

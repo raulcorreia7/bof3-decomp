@@ -68,36 +68,61 @@ ASSERT_SIZE(SceneParticlePathWork, 0x1490);
 extern s8 D_80144EA8;
 
 /* The eight 16-byte path points the scene's quad draws from: Scene_BoxFillVertices stamps the box's eight corners into D_801FA240 and Scene_BoxDrawQuad draws them. */
-extern ScenePathPoint D_801FA240[];
+extern ScenePathPoint g_SceneLaserCorners[];
 
 /* The five 0x20-byte segment keys Scene_BoxDrawLines draws: a start and an end 16.16 point with a spare word after each. func_801F747C seeds the start x through the D_801FA2C0 pointer and every other word through its own absolute name; retail does the same, so a record view would not reproduce the bytes (needs: scena04 owner). */
-extern s32 D_801FA2C0[];
-extern s32 D_801FA2C4;
-extern s32 D_801FA2C8;
-extern s32 D_801FA2D0;
-extern s32 D_801FA2D4;
-extern s32 D_801FA2D8;
-extern s32 D_801FA2E4;
-extern s32 D_801FA2E8;
-extern s32 D_801FA2F0;
-extern s32 D_801FA2F4;
-extern s32 D_801FA2F8;
-extern s32 D_801FA304;
-extern s32 D_801FA308;
-extern s32 D_801FA310;
-extern s32 D_801FA314;
-extern s32 D_801FA318;
-extern s32 D_801FA324;
-extern s32 D_801FA328;
-extern s32 D_801FA330;
-extern s32 D_801FA334;
-extern s32 D_801FA338;
-extern s32 D_801FA344;
-extern s32 D_801FA348;
-extern s32 D_801FA350;
-extern s32 D_801FA354;
+extern s32 g_SceneLaserRays[];
+/* D_801FA2C4 */
+extern s32 g_SceneRayFirstStartY;
+/* D_801FA2C8 */
+extern s32 g_SceneRayFirstStartZ;
+/* D_801FA2D0 */
+extern s32 g_SceneRayFirstEndX;
+/* D_801FA2D4 */
+extern s32 g_SceneRayFirstEndY;
+/* D_801FA2D8 */
+extern s32 g_SceneRayFirstEndZ;
+/* D_801FA2E4 */
+extern s32 g_SceneRaySecondStartY;
+/* D_801FA2E8 */
+extern s32 g_SceneRaySecondStartZ;
+/* D_801FA2F0 */
+extern s32 g_SceneRaySecondEndX;
+/* D_801FA2F4 */
+extern s32 g_SceneRaySecondEndY;
+/* D_801FA2F8 */
+extern s32 g_SceneRaySecondEndZ;
+/* D_801FA304 */
+extern s32 g_SceneRayThirdStartY;
+/* D_801FA308 */
+extern s32 g_SceneRayThirdStartZ;
+/* D_801FA310 */
+extern s32 g_SceneRayThirdEndX;
+/* D_801FA314 */
+extern s32 g_SceneRayThirdEndY;
+/* D_801FA318 */
+extern s32 g_SceneRayThirdEndZ;
+/* D_801FA324 */
+extern s32 g_SceneRayFourthStartY;
+/* D_801FA328 */
+extern s32 g_SceneRayFourthStartZ;
+/* D_801FA330 */
+extern s32 g_SceneRayFourthEndX;
+/* D_801FA334 */
+extern s32 g_SceneRayFourthEndY;
+/* D_801FA338 */
+extern s32 g_SceneRayFourthEndZ;
+/* D_801FA344 */
+extern s32 g_SceneRayFifthStartY;
+/* D_801FA348 */
+extern s32 g_SceneRayFifthStartZ;
+/* D_801FA350 */
+extern s32 g_SceneRayFifthEndX;
+/* D_801FA354 */
+extern s32 g_SceneRayFifthEndY;
 
-extern s32 D_801FA358;
+/* D_801FA358 */
+extern s32 g_SceneRayFifthEndZ;
 extern u8  g_PartyFieldOrder;
 extern u8  D_80144F5B;
 extern u8  D_80144F5C;
@@ -123,12 +148,17 @@ extern s16 D_801492DA;
 extern s16 D_801492DC;
 
 /* D_801FA180 */
-extern s32      D_801FA1A4[];
-extern s32      D_801FA1C4[];
-extern Callback D_801FA1E4[];
+/* D_801FA1A4 */
+extern s32      g_ScenePlumeOffsetsX[];
+/* D_801FA1C4 */
+extern s32      g_ScenePlumeOffsetsY[];
+/* D_801FA1E4 */
+extern Callback g_SceneSmokeHandlers[];
 
-extern s8       D_801FA21C[];
-extern s8       D_801FA220[];
+/* D_801FA21C */
+extern s8       g_SceneBlastTremors[];
+/* D_801FA220 */
+extern s8       g_SceneRocketTremors[];
 /* D_801FA224 */
 /* D_801FA228 */
 extern u8       g_ScenePositions;
@@ -136,21 +166,22 @@ extern u8       g_ScenePositions;
 extern Callback g_ScenePositionDispatch[];
 
 /* The eight 16-byte path points the scene's quad draws from; Scene_BoxFillVertices stamps the box's eight corners into D_801FA240 and Scene_BoxDrawQuad draws them. */
-extern ScenePathPoint D_801FA240[];
+extern ScenePathPoint g_SceneLaserCorners[];
 
-void Scene_ModeRun(void);
-
-s32  Scene_CheckNever(void);
-void Scene_DispatchActor(Actor* entity);
-s32  Scene_DispatchByPosition(s32 x, s32 y);
+/* func_801F6DD4 */
+void Scene_ExpandLaserBox(void);
+/* func_801F7AC8 */
+void Scene_InitRocketSmoke(void);
+/* func_801F7BC0 */
+void Scene_BurstRocketSmoke(void);
 void Scene_RunFrame(void);
-s8   Scene_Scenario4TestStepTrigger(s32 x, s32 y);
-void func_801F7AC8(void);
-void func_801F7BC0(void);
-void Scene_Mode1Run(void);
-void Scene_Mode2Run(void);
+void Scene_ModeRun(void);
 void Scene_ModeIdle(void);
-
-void func_801F6DD4(void);
+void Scene_RunTowerVisit(void);
+void Scene_RunRocketLaunch(void);
+void Scene_DispatchActor(Actor* entity);
+s32  Scene_CheckNever(void);
+s8   Scene_CheckTowerStep(s32 x, s32 y);
+s32  Scene_DispatchByPosition(s32 x, s32 y);
 
 #endif

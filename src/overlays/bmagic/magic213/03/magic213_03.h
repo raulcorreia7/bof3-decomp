@@ -7,8 +7,8 @@
 
 /* D_801EF8A4 */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801EF8C0[];
-#define BMAGIC_EFFECT_SLOTS         D_801EF8C0
+extern BattleEffect g_BMagicNotingEffects[];
+#define BMAGIC_EFFECT_SLOTS         g_BMagicNotingEffects
 #define BMAGIC_EFFECT_COUNT         64
 #define BMAGIC_EFFECT_SETUP_HANDLER BMagic_NotingStart
 #define BMAGIC_EFFECT_START_HANDLER Effect_StartOnZeroTick

@@ -17,8 +17,8 @@ MATCH void func_801F2C88(void) {
 
     actor = SELF(Actor);
     if (actor->counter != 0) {
-        actor->pos.x.fixed += ((s8*)(D_801F4C10 + 8))[actor->counter & 0xF] << 11;
-        actor->pos.y.fixed -= ((s8*)(D_801F4C10 + 8))[actor->counter & 0xF] << 11;
+        actor->pos.x.fixed += D_801F4C18[actor->counter & 0xF] << 11;
+        actor->pos.y.fixed -= D_801F4C18[actor->counter & 0xF] << 11;
         actor->counter -= 1;
         g_CurrentActor->unk_7E -= 2;
     } else {
@@ -480,4 +480,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u8 D_801F4C10[24] = {72, 44, 31, 128, 136, 44, 31, 128, 255, 0, 1, 0, 255, 0, 1, 0, 255, 0, 1, 0, 255, 0, 1, 0};
+Callback D_801F4C10[2] = {func_801F2C48, func_801F2C88};
+
+s8 D_801F4C18[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

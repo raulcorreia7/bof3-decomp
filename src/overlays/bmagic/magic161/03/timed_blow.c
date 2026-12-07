@@ -1,7 +1,11 @@
 /* magic161: one source file; the bytes show no boundary inside this image. */
 #include "magic161_03.h"
 
-static const StepHandlers5 s_BMagicTimedBlowCopyStepHandlers;
+typedef struct BMagicTimedBlowCopyStepHandlers {
+    Callback steps[5];
+} BMagicTimedBlowCopyStepHandlers;
+
+static const BMagicTimedBlowCopyStepHandlers s_BMagicTimedBlowCopyStepHandlers;
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -56,13 +60,14 @@ MATCH static void BMagic_TimedBlowWait(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Effect_StartPlaying.inc.c"
 
-MATCH void func_801EEF3C(void) {
+/* func_801EEF3C */
+MATCH void BMagic_TimedBlowModeRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicEffectModeHandlers, SELF(PartyMember)->header.mode);
 }
 
 /* func_801EEF80 */
 MATCH static void BMagic_TimedBlowCopyUpdate(void) {
-    StepHandlers5 handlers;
+    BMagicTimedBlowCopyStepHandlers handlers;
 
     handlers = s_BMagicTimedBlowCopyStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -147,7 +152,8 @@ MATCH static void BMagic_TimedBlowDrawFlash(void) {
 }
 
 /* D_801EEC10 */
-static const StepHandlers5 s_BMagicTimedBlowCopyStepHandlers = {{Effect_SetDuration, BMagic_TimedBlowCopyStrike, BMagic_TimedBlowCopyFlash, Effect_LowerTickerStepOnReady, Effect_End}};
+static const BMagicTimedBlowCopyStepHandlers s_BMagicTimedBlowCopyStepHandlers = {
+    {Effect_SetDuration, BMagic_TimedBlowCopyStrike, BMagic_TimedBlowCopyFlash, Effect_LowerTickerStepOnReady, Effect_End}};
 
 /* D_801EF3E8 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_TimedBlowCopyUpdate};

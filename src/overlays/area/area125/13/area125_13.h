@@ -13,10 +13,11 @@
 /* The row count this overlay clears. */
 #define SCRATCH_COLUMN_COUNT 16
 
-extern DVECTOR D_801F364C[];
-extern DVECTOR D_801F368C[];
-extern u8      D_801F36F0[];
-extern u8      D_801F36F8[];
-extern u8      D_801F3834;
+extern DVECTOR  D_801F364C[];
+extern DVECTOR  D_801F368C[];
+extern Callback D_801F36CC[];
+extern u8       D_801F36F0[];
+extern u8       D_801F36F8[];
+extern u8       D_801F3834;
 
 #endif

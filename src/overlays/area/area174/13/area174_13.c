@@ -23,7 +23,7 @@ MATCH void Area_MyriaRoomParticlesStop(void) {
 }
 
 /* func_801F2CA8 */
-MATCH static void Area_MyriaRoomParticlesEmit(void) {
+MATCH void Area_MyriaRoomParticlesEmit(void) {
     AreaShot* result;
 
     if (!(SELF(Actor)->timer & 0x7)) {
@@ -42,7 +42,7 @@ MATCH static void Area_MyriaRoomParticlesEmit(void) {
 }
 
 /* func_801F2D68 */
-MATCH static void Area_MyriaRoomParticlesEmitOn(void) {
+MATCH void Area_MyriaRoomParticlesEmitOn(void) {
     AreaShot* result;
 
     if (!(SELF(Actor)->timer & 0x7)) {
@@ -61,7 +61,7 @@ MATCH static void Area_MyriaRoomParticlesEmitOn(void) {
 }
 
 /* func_801F2E28 */
-MATCH static void Area_MyriaRoomShotsRun(void) {
+MATCH void Area_MyriaRoomShotsRun(void) {
     if (!(Area_UpdateShots() & BYTE_MASK)) {
         Actor_Clear();
     }
@@ -222,14 +222,14 @@ MATCH static void Area_MyriaRoomInitParticle(AreaShot* shot) {
 
 /* func_801F344C */
 MATCH static void Area_MyriaRoomCellLiftUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4FAC + 0x10, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(D_801F4FBC, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/func_801F2C48.inc.c"
 
 /* func_801F3490 */
-MATCH static void Area_MyriaRoomCellLiftPlace(void) {
+MATCH void Area_MyriaRoomCellLiftPlace(void) {
     Actor* work;
     Actor* cell;
     Actor* actor;
@@ -241,11 +241,11 @@ MATCH static void Area_MyriaRoomCellLiftPlace(void) {
     pair                   = entry * 2;
     work->direction        = COORD_INT(work->pos.y) == 0;
     cell                   = SELF(Actor);
-    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(D_801F4FAC, u8, 0x34, pair);
-    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(D_801F4FAC, u8, 0x35, pair);
-    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(D_801F4FAC, u16, 0x24, pair);
-    cell->gravity          = AREA_PAYLOAD_FIELD(D_801F4FAC, s32, 0x2C, entry * 4);
-    cell->screen_x         = AREA_PAYLOAD_FIELD(D_801F4FAC, u16, 0x28, pair);
+    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(D_801F4FD0, u8, 0x10, pair);
+    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(D_801F4FD0, u8, 0x11, pair);
+    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(D_801F4FD0, u16, 0, pair);
+    cell->gravity          = AREA_PAYLOAD_FIELD(D_801F4FD0, s32, 8, entry * 4);
+    cell->screen_x         = AREA_PAYLOAD_FIELD(D_801F4FD0, u16, 4, pair);
     cell->header.step += 1;
     cell->screen_y = 0;
     AREA_ENTRY_CELL_AWAY_STEP(128, 1)

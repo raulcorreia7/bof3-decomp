@@ -1,7 +1,7 @@
 /* magic095: one source file; the bytes show no boundary inside this image. */
 #include "magic095_03.h"
 
-static Callback D_801F0654[];
+static Callback s_BMagicIceblastShardModeHandlers[];
 
 static void BMagic_IceblastDrawDisc(void);
 static void BMagic_IceblastDrawSpires(void);
@@ -12,7 +12,7 @@ static void BMagic_IceblastIceShardDraw(void);
 MATCH static void BMagic_IceblastTask(void) {
     Callback handlers[5];
 
-    memcpy(handlers, D_801EEC04, sizeof(handlers));
+    memcpy(handlers, g_BMagicIceblastModeHandlers, sizeof(handlers));
     Effect_SetActorMatrix();
     SYS_DISPATCH_BYTE(handlers, SELF(PartyMember)->header.mode);
     PopMatrix();
@@ -31,7 +31,7 @@ MATCH static void BMagic_IceblastStart(void) {
     SELF(PartyMember)->pos.x.fixed    = actor->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed    = actor->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed    = actor->pos.z.fixed;
-    jitter                            = D_801F065C;
+    jitter                            = g_BMagicIceblastVertexJitter;
     do {
         if RANDOM_MASK (1) {
             *jitter = -RANDOM_MASK(0xF);
@@ -39,7 +39,7 @@ MATCH static void BMagic_IceblastStart(void) {
             *jitter = RANDOM_MASK(0xF);
         }
         jitter++;
-    } while (jitter < &D_801F065C[56]);
+    } while (jitter < &g_BMagicIceblastVertexJitter[56]);
     for (i = 0; i < 12; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 23);
         g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -146,15 +146,15 @@ MATCH static void BMagic_IceblastDrawSpires(void) {
 
     for (row = 0; row < 6; row++) {
         g_ScratchPad.cells.words[1] = 0x100 - row * 41;
-        g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + D_801F065C[row * 8];
+        g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[row * 8];
         g_ScratchPadVectors[0].vx   = FIXED_MUL(rsin(0), g_ScratchPad.cells.words[0]);
         g_ScratchPadVectors[0].vy   = FIXED_MUL(rcos(0), g_ScratchPad.cells.words[0]);
-        g_ScratchPadVectors[0].vz   = -(D_801F065C[row * 8] + row * 72);
+        g_ScratchPadVectors[0].vz   = -(g_BMagicIceblastVertexJitter[row * 8] + row * 72);
         g_ScratchPad.cells.words[1] = 0x100 - (row + 1) * 41;
-        g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + D_801F065C[row * 8 + 8];
+        g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[row * 8 + 8];
         g_ScratchPadVectors[1].vx   = FIXED_MUL(rsin(0), g_ScratchPad.cells.words[0]);
         g_ScratchPadVectors[1].vy   = FIXED_MUL(rcos(0), g_ScratchPad.cells.words[0]);
-        g_ScratchPadVectors[1].vz   = -((row + 1) * 72 + D_801F065C[row * 8 + 8]);
+        g_ScratchPadVectors[1].vz   = -((row + 1) * 72 + g_BMagicIceblastVertexJitter[row * 8 + 8]);
         if (row == 5) {
             g_ScratchPadVectors[1].vy = 0;
             g_ScratchPadVectors[1].vx = 0;
@@ -167,12 +167,13 @@ MATCH static void BMagic_IceblastDrawSpires(void) {
             g_ScratchPadVectors[3].vy   = g_ScratchPadVectors[0].vy;
             g_ScratchPadVectors[3].vz   = g_ScratchPadVectors[0].vz;
             g_ScratchPad.cells.words[1] = 0x100 - row * 41;
-            g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + D_801F065C[row * 8 + (i & 7)];
-            setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]), -(D_801F065C[row * 8 + (i & 7)] + row * 72));
+            g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[row * 8 + (i & 7)];
+            setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
+                      -(g_BMagicIceblastVertexJitter[row * 8 + (i & 7)] + row * 72));
             g_ScratchPad.cells.words[1] = 0x100 - (row + 1) * 41;
-            g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + D_801F065C[(row + 1) * 8 + (i & 7)];
+            g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[(row + 1) * 8 + (i & 7)];
             setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
-                      -(D_801F065C[(row + 1) * 8 + (i & 7)] + (row + 1) * 72));
+                      -(g_BMagicIceblastVertexJitter[(row + 1) * 8 + (i & 7)] + (row + 1) * 72));
             if (row == 5) {
                 g_ScratchPadVectors[1].vy = 0;
                 g_ScratchPadVectors[1].vx = 0;
@@ -225,15 +226,15 @@ MATCH static void BMagic_IceblastDrawSpiresInner(void) {
 
     for (row = 0; row < 6; row++) {
         g_ScratchPad.cells.words[1] = 0x100 - row * 41;
-        g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + D_801F065C[row * 8];
+        g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[row * 8];
         g_ScratchPadVectors[0].vx   = FIXED_MUL(rsin(0), g_ScratchPad.cells.words[0]);
         g_ScratchPadVectors[0].vy   = FIXED_MUL(rcos(0), g_ScratchPad.cells.words[0]);
-        g_ScratchPadVectors[0].vz   = -(D_801F065C[row * 8] + row * 72);
+        g_ScratchPadVectors[0].vz   = -(g_BMagicIceblastVertexJitter[row * 8] + row * 72);
         g_ScratchPad.cells.words[1] = 0x100 - (row + 1) * 41;
-        g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + D_801F065C[row * 8 + 8];
+        g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[row * 8 + 8];
         g_ScratchPadVectors[1].vx   = FIXED_MUL(rsin(0), g_ScratchPad.cells.words[0]);
         g_ScratchPadVectors[1].vy   = FIXED_MUL(rcos(0), g_ScratchPad.cells.words[0]);
-        g_ScratchPadVectors[1].vz   = -((row + 1) * 72 + D_801F065C[row * 8 + 8]);
+        g_ScratchPadVectors[1].vz   = -((row + 1) * 72 + g_BMagicIceblastVertexJitter[row * 8 + 8]);
         if (row == 5) {
             g_ScratchPadVectors[1].vy = 0;
             g_ScratchPadVectors[1].vx = 0;
@@ -246,12 +247,13 @@ MATCH static void BMagic_IceblastDrawSpiresInner(void) {
             g_ScratchPadVectors[3].vy   = g_ScratchPadVectors[1].vy;
             g_ScratchPadVectors[3].vz   = g_ScratchPadVectors[1].vz;
             g_ScratchPad.cells.words[1] = 0x100 - row * 41;
-            g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + D_801F065C[row * 8 + (i & 7)];
-            setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]), -(D_801F065C[row * 8 + (i & 7)] + row * 72));
+            g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[row * 8 + (i & 7)];
+            setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
+                      -(g_BMagicIceblastVertexJitter[row * 8 + (i & 7)] + row * 72));
             g_ScratchPad.cells.words[1] = 0x100 - (row + 1) * 41;
-            g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + D_801F065C[(row + 1) * 8 + (i & 7)];
+            g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[(row + 1) * 8 + (i & 7)];
             setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
-                      -(D_801F065C[(row + 1) * 8 + (i & 7)] + (row + 1) * 72));
+                      -(g_BMagicIceblastVertexJitter[(row + 1) * 8 + (i & 7)] + (row + 1) * 72));
             if (row == 5) {
                 g_ScratchPadVectors[1].vy = 0;
                 g_ScratchPadVectors[1].vx = 0;
@@ -326,13 +328,15 @@ MATCH static void BMagic_IceblastDrawDisc(void) {
     }
 }
 
-MATCH void func_801F0018(void) {
+/* func_801F0018 */
+MATCH void BMagic_IceblastShardUpdate(void) {
     Effect_SetActorMatrix();
-    D_801F0654[SELF(PartyMember)->header.mode]();
+    s_BMagicIceblastShardModeHandlers[SELF(PartyMember)->header.mode]();
     PopMatrix();
 }
 
-MATCH static void func_801F0070(void) {
+/* func_801F0070 */
+MATCH static void BMagic_IceblastShardWait(void) {
     u8 counter;
 
     if (g_BattleEffectBattler->header.mode == 3) {
@@ -373,19 +377,20 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
     row = SELF(PartyMember)->param.timer >> 1;
     for (i = 1; i < 33; i++) {
         g_ScratchPad.cells.words[1] = 0x100 - row * 41;
-        g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + D_801F065C[row * 8 + (i / 8 & 7)];
+        g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[row * 8 + (i / 8 & 7)];
         if (SELF(PartyMember)->timer != 0) {
             g_ScratchPad.cells.words[0] += SELF(PartyMember)->timer * 4;
         } else {
             g_ScratchPad.cells.words[0] += SELF(PartyMember)->arg.count * 4;
         }
-        setVector(&center, FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.words[0]), -(D_801F065C[row * 8 + (i / 8 & 7)] + row * 72));
+        setVector(&center, FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.words[0]),
+                  -(g_BMagicIceblastVertexJitter[row * 8 + (i / 8 & 7)] + row * 72));
         if (SELF(PartyMember)->param.timer & 1) {
             center.vz -= 0x24;
         }
-        center.vx += D_801F065C[i + row];
-        center.vy += D_801F065C[i + row];
-        center.vz += D_801F065C[i + row];
+        center.vx += g_BMagicIceblastVertexJitter[i + row];
+        center.vy += g_BMagicIceblastVertexJitter[i + row];
+        center.vz += g_BMagicIceblastVertexJitter[i + row];
         x     = (center.vx << 9) + SELF(PartyMember)->pos.x.fixed;
         y     = (center.vy << 9) + SELF(PartyMember)->pos.y.fixed;
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
@@ -419,6 +424,8 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
     }
 }
 
-static Callback D_801F0654[2] = {func_801F0070, BMagic_IceblastIceShardRun};
+/* D_801F0654 */
+static Callback s_BMagicIceblastShardModeHandlers[2] = {BMagic_IceblastShardWait, BMagic_IceblastIceShardRun};
 
-s8 D_801F065C[60] = {0};
+/* D_801F065C */
+s8 g_BMagicIceblastVertexJitter[60] = {0};

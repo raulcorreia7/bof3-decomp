@@ -6,6 +6,9 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EFA5C */
-extern u16 D_801EFA6C[];
+extern u16 g_BMagicVenomSpriteWidths[];
+
+/* func_801EF1E0 */
+void BMagic_VenomSpriteFade(void);
 
 #endif

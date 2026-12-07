@@ -34,8 +34,8 @@ MATCH static void BMagic_SiroccoStart(void) {
         g_BattleEffects[slot].param.timer  = i;
         g_BattleEffects[slot].arg.count    = 0;
         g_BattleEffects[slot].timer        = i * 2;
-        SELF(PartyMember)->vars[0]         = D_801F08A8[i].x;
-        SELF(PartyMember)->vars[1]         = D_801F08A8[i].y;
+        SELF(PartyMember)->vars[0]         = g_BMagicSiroccoTargetOffsets[i].x;
+        SELF(PartyMember)->vars[1]         = g_BMagicSiroccoTargetOffsets[i].y;
         Effect_RotatePosition(SELF(PartyMember));
         g_BattleEffects[slot].pos.x.fixed = g_AreaScrollTargetX + SELF(PartyMember)->vars[0];
         g_BattleEffects[slot].pos.y.fixed = g_AreaScrollTargetY + SELF(PartyMember)->vars[1];
@@ -70,8 +70,8 @@ MATCH static void BMagic_SiroccoSecondRing(void) {
             g_BattleEffects[slot].param.timer  = i;
             g_BattleEffects[slot].arg.count    = 0;
             g_BattleEffects[slot].timer        = i * 16 + 1;
-            SELF(PartyMember)->vars[0]         = D_801F08A8[i].x;
-            SELF(PartyMember)->vars[1]         = D_801F08A8[i].y;
+            SELF(PartyMember)->vars[0]         = g_BMagicSiroccoTargetOffsets[i].x;
+            SELF(PartyMember)->vars[1]         = g_BMagicSiroccoTargetOffsets[i].y;
             Effect_RotatePosition(SELF(PartyMember));
             g_BattleEffects[slot].pos.x.fixed = g_AreaScrollTargetX + SELF(PartyMember)->vars[0];
             g_BattleEffects[slot].pos.y.fixed = g_AreaScrollTargetY + SELF(PartyMember)->vars[1];
@@ -93,7 +93,8 @@ MATCH static void BMagic_SiroccoEnd(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
-static void func_801EFA54(void);
+/* func_801EFA54 */
+static void BMagic_SiroccoMatrix(void);
 static void BMagic_SiroccoDrawRing(void);
 static void BMagic_SiroccoDrawDisc(void);
 static void BMagic_SiroccoDrawFunnel(void);
@@ -103,7 +104,7 @@ static void BMagic_SiroccoDrawSphere(void);
 MATCH static void BMagic_SiroccoWhirl(void) {
     SYS_DISPATCH_BYTE(s_BMagicSiroccoWhirlStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        func_801EFA54();
+        BMagic_SiroccoMatrix();
         BMagic_SiroccoDrawRing();
         BMagic_SiroccoDrawDisc();
         BMagic_SiroccoDrawFunnel();
@@ -111,7 +112,8 @@ MATCH static void BMagic_SiroccoWhirl(void) {
     }
 }
 
-MATCH static void func_801EF178(void) {
+/* func_801EF178 */
+MATCH static void BMagic_SiroccoWhirlWait(void) {
     s32 cue;
     u8  timer_next;
 
@@ -245,7 +247,8 @@ MATCH static void BMagic_SiroccoDrawFunnel(void) {
     }
 }
 
-MATCH static void func_801EFA54(void) {
+/* func_801EFA54 */
+MATCH static void BMagic_SiroccoMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -381,11 +384,12 @@ MATCH static void BMagic_SiroccoBurstDelay(void) {
     }
 }
 
-MATCH static void func_801F034C(void) {
+/* func_801F034C */
+MATCH static void BMagic_SiroccoBurstDrop(void) {
     PartyMember* work;
     u8           next;
 
-    func_801EFA54();
+    BMagic_SiroccoMatrix();
     BMagic_SiroccoDrawSphere();
     PopMatrix();
     work = SELF(PartyMember);
@@ -448,6 +452,6 @@ MATCH static void BMagic_SiroccoDrawSphere(void) {
 }
 
 /* D_801F08F0 */
-static Callback s_BMagicSiroccoWhirlStepHandlers[4] = {func_801EF178, BMagic_SiroccoWhirlGrow, BMagic_SiroccoWhirlSpin, BMagic_SiroccoWhirlEnd};
+static Callback s_BMagicSiroccoWhirlStepHandlers[4] = {BMagic_SiroccoWhirlWait, BMagic_SiroccoWhirlGrow, BMagic_SiroccoWhirlSpin, BMagic_SiroccoWhirlEnd};
 /* D_801F0900 */
-static Callback s_BMagicSiroccoBurstStepHandlers[2] = {BMagic_SiroccoBurstDelay, func_801F034C};
+static Callback s_BMagicSiroccoBurstStepHandlers[2] = {BMagic_SiroccoBurstDelay, BMagic_SiroccoBurstDrop};

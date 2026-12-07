@@ -2,30 +2,30 @@
 #include "scena03_00.h"
 #include "engine/game/00/game_00.h"
 
-static s32 Scene_BeginStep6WhenFourFlagsSet(void);
+static s32 Scene_EndHideSeek(void);
 
 static s32 Scene_ShowMessage(s32 message_index);
-static s8  Scene_WyndiaLowerBeginAtStep5(s32 entry_x, s32 entry_y);
-static s32 Scene_WyndiaCastleBasementBeginAtStep10(s32 entry_x, s32 entry_y);
-static s8  Scene_GenmelPart1BeginAtStep16(s32 entry_x, s32 entry_y);
+static s8  Scene_CheckWyndiaExit(s32 entry_x, s32 entry_y);
+static s32 Scene_CheckBasementTrigger(s32 entry_x, s32 entry_y);
+static s8  Scene_CheckGenmelExit(s32 entry_x, s32 entry_y);
 static s32 Scene_MountMyrnegBegin(s32 entry_x, s32 entry_y);
 static s8  Scene_EygnockRoadBegin(s32 entry_x, s32 entry_y);
 static s8  Scene_MountBoumoreFirstBegin(s32 entry_x, s32 entry_y);
 static s8  Scene_MountBoumoreSecondBegin(s32 x, s32 y);
 
 static s32  Scene_SpawnStandInAtMember(s32 member_index);
-static void func_801FC3B4(void);
-static void func_801FC410(void);
-static s32  Scene_BeginStep6WhenFourFlagsSet(void);
+static void Scene_TremorSlowZ(void);
+static void Scene_TremorFastZ(void);
+static s32  Scene_EndHideSeek(void);
 
 /* Sets one scene flag bit, then runs Scene_BeginStep6WhenFourFlagsSet. */
 static inline void Scene_SetFlagThenContinue(void* flags, u8 bit) {
     SYS_SetFlag(flags, bit);
-    Scene_BeginStep6WhenFourFlagsSet();
+    Scene_EndHideSeek();
 }
 
 /* func_801FB268 */
-MATCH static void Scene_Mode7Run(void) {
+MATCH static void Scene_RunBoumoreBurst(void) {
     u8  slot;
     s8  staged_index;
     s8  staged;
@@ -159,7 +159,7 @@ MATCH static void Scene_Mode7Run(void) {
 }
 
 /* func_801FB8A4 */
-MATCH static void Scene_Mode8Run(void) {
+MATCH static void Scene_RunBoumoreWarp(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
@@ -239,7 +239,7 @@ MATCH static void Scene_Mode8Run(void) {
                 Scene_SpawnStandInAtMember(0);
                 Scene_SpawnStandInAtMember(1);
             }
-            func_801FC3B4();
+            Scene_TremorSlowZ();
             g_ScenarioState.timer++;
             break;
         case 8:
@@ -251,7 +251,7 @@ MATCH static void Scene_Mode8Run(void) {
                 Scene_SpawnStandInAtMember(0);
                 Scene_SpawnStandInAtMember(1);
             }
-            func_801FC410();
+            Scene_TremorFastZ();
             g_ScenarioState.timer++;
             break;
         case 9:
@@ -264,7 +264,7 @@ MATCH static void Scene_Mode8Run(void) {
                 Scene_SpawnStandInAtMember(0);
                 Scene_SpawnStandInAtMember(1);
             }
-            func_801FC410();
+            Scene_TremorFastZ();
             g_ScenarioState.timer++;
             break;
         case 10:
@@ -283,7 +283,7 @@ MATCH static void Scene_Mode8Run(void) {
                 Scene_SpawnStandInAtMember(0);
                 Scene_SpawnStandInAtMember(1);
             }
-            func_801FC410();
+            Scene_TremorFastZ();
             g_ScenarioState.timer++;
             break;
         case 11:
@@ -297,7 +297,7 @@ MATCH static void Scene_Mode8Run(void) {
                 Scene_SpawnStandInAtMember(0);
                 Scene_SpawnStandInAtMember(1);
             }
-            func_801FC410();
+            Scene_TremorFastZ();
             g_ScenarioState.timer++;
             break;
         case 12:
@@ -311,7 +311,7 @@ MATCH static void Scene_Mode8Run(void) {
                 Scene_SpawnStandInAtMember(0);
                 Scene_SpawnStandInAtMember(1);
             }
-            func_801FC410();
+            Scene_TremorFastZ();
             g_ScenarioState.timer++;
             break;
         case 13:
@@ -323,7 +323,7 @@ MATCH static void Scene_Mode8Run(void) {
                 Scene_SpawnStandInAtMember(0);
                 Scene_SpawnStandInAtMember(1);
             }
-            func_801FC410();
+            Scene_TremorFastZ();
             g_ScenarioState.timer++;
             break;
         case 14:
@@ -456,12 +456,14 @@ MATCH static s32 Scene_SpawnStandInAtMember(s32 member_index) {
     return 1;
 }
 
-MATCH static void func_801FC3B4(void) {
-    SCENA03_NUDGE_SCROLL(D_801FD004, 3);
+/* func_801FC3B4 */
+MATCH static void Scene_TremorSlowZ(void) {
+    SCENA03_NUDGE_SCROLL(g_SceneSlowTremorSteps, 3);
 }
 
-MATCH static void func_801FC410(void) {
-    SCENA03_NUDGE_SCROLL(D_801FD008, 1);
+/* func_801FC410 */
+MATCH static void Scene_TremorFastZ(void) {
+    SCENA03_NUDGE_SCROLL(g_SceneFastTremorSteps, 1);
 }
 
 /* Shared code, placed here for link order. */
@@ -476,27 +478,27 @@ MATCH static void Scene_WyndiaLowerBegin(void* entity, void* bits) {
 }
 
 /* func_801FC4F4 */
-MATCH static void Scene_SetFlag16ThenContinue(void* entity, void* flags) {
+MATCH static void Scene_FindFirstKid(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x10);
 }
 
 /* func_801FC520 */
-MATCH static void Scene_SetFlag17ThenContinue(void* entity, void* flags) {
+MATCH static void Scene_FindSecondKid(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x11);
 }
 
 /* func_801FC54C */
-MATCH static void Scene_SetFlag18ThenContinue(void* entity, void* flags) {
+MATCH static void Scene_FindThirdKid(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x12);
 }
 
 /* func_801FC578 */
-MATCH static void Scene_SetFlag19ThenContinue(void* entity, void* flags) {
+MATCH static void Scene_FindFourthKid(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x13);
 }
 
 /* func_801FC5A4 */
-MATCH static s32 Scene_BeginStep6WhenFourFlagsSet(void) {
+MATCH static s32 Scene_EndHideSeek(void) {
     if ((D_80144EA2 & 0xF) == 0xF) {
         Game_SetScriptActive();
         g_ScenarioState.sub_step = 6;
@@ -524,7 +526,7 @@ MATCH static void Scene_ModeIdle_801FC688(void) {
 }
 
 /* func_801FC690 */
-MATCH static s32 Scene_GenmelPart2Begin(void) {
+MATCH static s32 Scene_BeginBoumoreClimb(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 6;
     g_ScenarioState.sub_step = 0;
@@ -532,7 +534,7 @@ MATCH static s32 Scene_GenmelPart2Begin(void) {
 }
 
 /* func_801FC6C4 */
-MATCH static s32 Scene_Mode7Begin(void) {
+MATCH static s32 Scene_BeginBoumoreBurst(void) {
     Game_SetScriptActive();
     g_ScenarioState.timer    = 30;
     g_ScenarioState.step     = 7;
@@ -541,15 +543,15 @@ MATCH static s32 Scene_Mode7Begin(void) {
 }
 
 /* func_801FC704 */
-MATCH static s8 Scene_Scenario3TestStepTrigger(s32 entry_x, s32 entry_y) {
+MATCH static s8 Scene_CheckWyndiaStep(s32 entry_x, s32 entry_y) {
     /* kept: the LOHU halfword compare matches retail; the plain u16 lvalue adds four bytes. */
     switch (g_GameArea.area_id) {
         case AREA_ID_WYNDIA_LOWER:
-            return Scene_WyndiaLowerBeginAtStep5(entry_x, entry_y);
+            return Scene_CheckWyndiaExit(entry_x, entry_y);
         case AREA_ID_WYNDIA_CASTLE_BASEMENT:
-            return Scene_WyndiaCastleBasementBeginAtStep10(entry_x, entry_y);
+            return Scene_CheckBasementTrigger(entry_x, entry_y);
         case AREA_ID_GENMEL:
-            return Scene_GenmelPart1BeginAtStep16(entry_x, entry_y);
+            return Scene_CheckGenmelExit(entry_x, entry_y);
         case AREA_ID_MOUNT_MYRNEG:
             return Scene_MountMyrnegBegin(entry_x, entry_y);
         case AREA_ID_EYGNOCK_ROAD:
@@ -584,7 +586,7 @@ MATCH static s32 Scene_MountMyrnegBegin(s32 entry_x, s32 entry_y) {
 }
 
 /* func_801FC8AC */
-MATCH static s32 Scene_WyndiaCastleBasementBeginAtStep10(s32 entry_x, s32 entry_y) {
+MATCH static s32 Scene_CheckBasementTrigger(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 7) == 0) {
         if (((entry_y >> 0x10) - 7) < 2U) {
             if (entry_x == TO_COORD(92)) {
@@ -601,7 +603,7 @@ MATCH static s32 Scene_WyndiaCastleBasementBeginAtStep10(s32 entry_x, s32 entry_
 }
 
 /* func_801FC944 */
-MATCH static s8 Scene_WyndiaLowerBeginAtStep5(s32 entry_x, s32 entry_y) {
+MATCH static s8 Scene_CheckWyndiaExit(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 21) == 0) {
         if (entry_y == TO_COORD(65) + COORD_HALF) {
             if (((entry_x >> 0x10) - 32) < 4U) {
@@ -653,7 +655,7 @@ MATCH static s8 Scene_EygnockRoadBegin(s32 entry_x, s32 entry_y) {
 }
 
 /* func_801FCAB8 */
-MATCH static s8 Scene_GenmelPart1BeginAtStep16(s32 entry_x, s32 entry_y) {
+MATCH static s8 Scene_CheckGenmelExit(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 26) != 0) {
         if ((entry_x >> 0x10) == 21) {
             if (((entry_y >> 0x10) - 52) < 2U) {
@@ -702,7 +704,7 @@ MATCH static s8 Scene_MountBoumoreFirstBegin(s32 entry_x, s32 entry_y) {
 #include "overlays/scenario/shared/Scene_ShowMessage.inc.c"
 
 /* func_801FCCDC */
-MATCH static s8 Scene_Scenario3TestArriveTrigger(s32 x, s32 y) {
+MATCH static s8 Scene_CheckWyndiaArrive(s32 x, s32 y) {
     if (g_GameArea.area_id == AREA_ID_MOUNT_BOUMORE_SECOND) {
         return Scene_MountBoumoreSecondBegin(x, y);
     }
@@ -727,13 +729,13 @@ MATCH static s8 Scene_MountBoumoreSecondBegin(s32 x, s32 y) {
 
 /* needs: D_801FD030 and g_SceneScenario3TestCellTriggerHandlers declarations. */
 /* func_801FCDB4 */
-MATCH static s8 Scene_Scenario3TestCellTrigger(s32 entry_x, s32 entry_y) {
+MATCH static s8 Scene_CheckWyndiaCell(s32 entry_x, s32 entry_y) {
     s8  index;
     s32 result;
 
-    index = func_801A7AD8(&D_801FD030, 1, entry_x, entry_y);
+    index = func_801A7AD8(&g_SceneWyndiaCellTriggers, 1, entry_x, entry_y);
     if (index >= 0) {
-        SYS_DISPATCH_BYTE(g_SceneScenario3TestCellTriggerHandlers, index);
+        SYS_DISPATCH_BYTE(g_SceneWyndiaCellHandlers, index);
         result = 1;
     } else {
         result = -1;
@@ -742,7 +744,7 @@ MATCH static s8 Scene_Scenario3TestCellTrigger(s32 entry_x, s32 entry_y) {
 }
 
 /* func_801FCE18 */
-MATCH void Scene_Mode7BeginWithMessage(void) {
+MATCH void Scene_PromptBoumoreBurst(void) {
     MESSAGE_START_WAIT(MSG_SCENA03_025);
     Game_SetScriptActive();
     g_ScenarioState.timer    = 30;

@@ -1,6 +1,6 @@
 /* Updates the area spin effect. */
 /* func_801F2CDC (area130), func_801F2CD8 (area175) */
-MATCH static void Area_UpdateSpin(void) {
+MATCH void Area_UpdateSpin(void) {
     u8          scratch[0x20];
     SpinEffect* spin;
     u8          index;

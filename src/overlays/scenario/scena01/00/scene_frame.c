@@ -5,18 +5,20 @@
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
-static void func_801F7678(s32 shade_arg);
-static void func_801F7DCC(s32 red, s32 green, s32 blue);
-static void func_801F7EDC(void);
+static void Scene_DrawDragonBeam(s32 shade_arg);
+static void Scene_DrawSunsetSky(s32 red, s32 green, s32 blue);
+static void Scene_DrawSunsetGlow(void);
 u8          Area_StepSparks(void);
 
-MATCH void func_801F71C0(void) {
+/* func_801F71C0 */
+MATCH void Scene_DrawForestShadow(void) {
     POLY_G4* prim;
 
     AREA_DRAW_DIM_QUAD(3, 0);
 }
 
-MATCH void func_801F729C(void) {
+/* func_801F729C */
+MATCH void Scene_DrawSkyShade(void) {
     POLY_G4* prim;
 
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 0x140, 0) & HALF_MASK);
@@ -45,7 +47,8 @@ MATCH static void Scene_UpdateActorMode(void) {
     SYS_DISPATCH_TASK(g_SceneModeTasks, mode, g_Self);
 }
 
-MATCH static void func_801F73FC(void) {
+/* func_801F73FC */
+MATCH static void Scene_InitDragonBeam(void) {
     Actor* work;
     s32    height;
 
@@ -65,8 +68,9 @@ MATCH static void func_801F73FC(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
 }
 
-MATCH static void func_801F7480(void) {
-    func_801F7678(SELF(Actor)->timer);
+/* func_801F7480 */
+MATCH static void Scene_BrightenDragonBeam(void) {
+    Scene_DrawDragonBeam(SELF(Actor)->timer);
     if ((g_FrameCount & 0x1) == 0) {
         Area_AddSpark();
     }
@@ -78,8 +82,9 @@ MATCH static void func_801F7480(void) {
     }
 }
 
-MATCH static void func_801F752C(void) {
-    func_801F7678(0xFF);
+/* func_801F752C */
+MATCH static void Scene_HoldDragonBeam(void) {
+    Scene_DrawDragonBeam(0xFF);
     if ((g_FrameCount & 0x1) == 0) {
         Area_AddSpark();
     }
@@ -90,8 +95,9 @@ MATCH static void func_801F752C(void) {
     }
 }
 
-MATCH static void func_801F75C8(void) {
-    func_801F7678(SELF(Actor)->timer);
+/* func_801F75C8 */
+MATCH static void Scene_FadeDragonBeam(void) {
+    Scene_DrawDragonBeam(SELF(Actor)->timer);
     Area_StepSparks();
     SELF(Actor)->timer = SELF(Actor)->timer - 4;
     if (SELF(Actor)->timer == 0) {
@@ -99,14 +105,15 @@ MATCH static void func_801F75C8(void) {
     }
 }
 
-MATCH static void func_801F7644(void) {
+/* func_801F7644 */
+MATCH static void Scene_ClearDragonBeam(void) {
     if (!(Area_StepSparks() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
 /* func_801F7678 */
-MATCH static void func_801F7678(s32 shade_arg) {
+MATCH static void Scene_DrawDragonBeam(s32 shade_arg) {
     DVECTOR  last_inner;
     DVECTOR  last_outer;
     DVECTOR  inner;
@@ -173,7 +180,8 @@ MATCH static void func_801F7678(s32 shade_arg) {
 
 #include "shared/Area_StepSparks.inc.c"
 
-MATCH void func_801F7D04(void) {
+/* func_801F7D04 */
+MATCH void Scene_UpdateGlausSunset(void) {
     s16 screen_x;
     u16 next_x;
     s32 red;
@@ -184,7 +192,7 @@ MATCH void func_801F7D04(void) {
             break;
         case 1:
             SELF(Actor)->screen_x = 0;
-            func_801F7DCC(64, 90, 255);
+            Scene_DrawSunsetSky(64, 90, 255);
             break;
         case 2:
             screen_x = SELF(Actor)->screen_x;
@@ -196,13 +204,14 @@ MATCH void func_801F7D04(void) {
             blue = 255 - red * 2;
             red += 64;
             CLAMP_MIN(blue, 0);
-            func_801F7DCC(red, 90, blue);
-            func_801F7EDC();
+            Scene_DrawSunsetSky(red, 90, blue);
+            Scene_DrawSunsetGlow();
             break;
     }
 }
 
-MATCH static void func_801F7DCC(s32 red, s32 green, s32 blue) {
+/* func_801F7DCC */
+MATCH static void Scene_DrawSunsetSky(s32 red, s32 green, s32 blue) {
     POLY_G4* prim;
     s32      tpage;
 
@@ -216,7 +225,8 @@ MATCH static void func_801F7DCC(s32 red, s32 green, s32 blue) {
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_G4));
 }
 
-MATCH static void func_801F7EDC(void) {
+/* func_801F7EDC */
+MATCH static void Scene_DrawSunsetGlow(void) {
     POLY_F4* prim;
     s32      tpage;
 
@@ -244,7 +254,8 @@ MATCH static void Scene_EnterCedarWoods(void) {
     D_80146872           = 1;
 }
 
-MATCH static void func_801F8050(void) {
+/* func_801F8050 */
+MATCH static void Scene_EnterCedarRegion(void) {
     s32  phase;
     u32* scene_flags;
     u8*  flags_byte;
@@ -517,7 +528,8 @@ MATCH void Scene_ModeRun(void) {
 MATCH static void Scene_ModeIdle(void) {
 }
 
-MATCH static void func_801F8AE4(void) {
+/* func_801F8AE4 */
+MATCH static void Scene_RunWoodsArrival(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_ScriptVars[0] == 1) {
@@ -545,7 +557,8 @@ MATCH static void func_801F8AE4(void) {
     }
 }
 
-MATCH static void func_801F8C0C(void) {
+/* func_801F8C0C */
+MATCH static void Scene_RunWakingCabin(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_ScriptVars[0] == 2) {
@@ -621,7 +634,8 @@ MATCH static void func_801F8C0C(void) {
     }
 }
 
-MATCH static void func_801F8F34(void) {
+/* func_801F8F34 */
+MATCH static void Scene_RunYraallAmbush(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             Area_ScrollStartRoute(0);
@@ -812,4 +826,4 @@ MATCH static void Scene_ModeIdle_801F986C(void) {
 }
 
 /* D_801FE29C */
-Callback g_SceneFrameHandlers[3] = {Scene_EnterCedarWoods, func_801F8050, Scene_ModeRun};
+Callback g_SceneFrameHandlers[3] = {Scene_EnterCedarWoods, Scene_EnterCedarRegion, Scene_ModeRun};

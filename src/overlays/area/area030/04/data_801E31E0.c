@@ -4,22 +4,28 @@
 u8 D_801E31E0[4] = {0};
 
 /* 0x801E31E4 */
-u8 D_801E31E4[12] = {0};
+/* D_801E31E4 */
+u8 g_FishingTechTimers[12] = {0};
 
 /* 0x801E31F0 */
-u8 D_801E31F0 ALIGNED(4) = 0;
+/* D_801E31F0 */
+u8 g_FishingTechPressed ALIGNED(4) = 0;
 
 /* 0x801E31F4 */
-u8 D_801E31F4 ALIGNED(4) = 0;
+/* D_801E31F4 */
+u8 g_FishingTechPrevPressed ALIGNED(4) = 0;
 
 /* 0x801E31F8 */
-u8 D_801E31F8 ALIGNED(4) = 0;
+/* D_801E31F8 */
+u8 g_FishingReelState ALIGNED(4) = 0;
 
 /* 0x801E31FC */
-u8 D_801E31FC ALIGNED(4) = 0;
+/* D_801E31FC */
+u8 g_FishingReelPrevState ALIGNED(4) = 0;
 
 /* 0x801E3200 */
-u8 D_801E3200 ALIGNED(4) = 0;
+/* D_801E3200 */
+u8 g_FishingSplashActive ALIGNED(4) = 0;
 
 /* 0x801E3204 */
 /* D_801E3204 */

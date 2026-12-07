@@ -20,31 +20,42 @@
 /* The steppers that must reload the cell after every store select the
  * volatile declaration. */
 extern WorldMapKey   D_801F4D7C[9];
-extern WorldMapPoint D_801F4DA0[137];
+/* D_801F4DA0 */
+extern WorldMapPoint g_AreaMapPoints[137];
 /* Key rows: column 0 is matched against g_GameEntryAreaId; column g_ScenarioState is
  * the value Fishing_ShowLocation passes on. */
-extern u16           D_801F4FC4[9][16];
-extern u8            D_801F50E4[28];
-extern u8            D_801F50E5[]; /* the record-selector byte at +1 */
-extern u8            D_801F50F4[]; /* the "Manillo" text at +0x10 */
+/* D_801F4FC4 */
+extern u16           g_AreaRegionMessages[9][16];
+/* D_801F50E4 */
+extern u8            g_AreaFishingSpots[16];
+/* D_801F50E5 */
+extern u8            g_AreaFishingSpotFish[]; /* the record-selector byte at +1 */
+/* D_801F50F4 */
+extern u8            g_AreaManilloName[12]; /* the "Manillo" text at +0x10 */
 /* D_801F5100 */
 extern Callback      g_AreaCellCodeStepHandlers[5];
-extern Callback      D_801F5114[2];
+/* D_801F5114 */
+extern Callback      g_AreaScreenModeHandlers[2];
 /* D_801F512C */
 extern Callback      g_AreaSubStepHandlers[4];
-extern u8            D_801F513C[88];
-#define AREA_HUD_SPRITE_CELLS D_801F513C
-extern WorldMapMarker D_801F5194[6];
-#define AREA_HUD_MASK_TABLE D_801F5194
+/* D_801F513C */
+extern u8            g_AreaHUDSpriteCells[88];
+#define AREA_HUD_SPRITE_CELLS g_AreaHUDSpriteCells
+/* D_801F5194 */
+extern WorldMapMarker g_AreaHUDMarkers[6];
+#define AREA_HUD_MASK_TABLE g_AreaHUDMarkers
 /* D_801F51AC */
 extern Callback g_AreaFlockModeHandlers[3];
 /* D_801F51B8 */
 /* D_801F51C8 */
 /* D_801F51D0 */
 extern Callback g_AreaMode2ModeHandlers[2];
-extern u8       D_801F51D8[4];
-extern u8       D_801F51DC[4];
-extern u8       D_801F51E0[2];
+/* D_801F51D8 */
+extern u8       g_AreaCloudShadowU[4];
+/* D_801F51DC */
+extern u8       g_AreaCloudShadowV[4];
+/* D_801F51E0 */
+extern u8       g_AreaCloudShadowSteps[2];
 
 void func_801F30EC(void);
 /* func_801F32A0 */
@@ -69,7 +80,8 @@ void Area_ActorSpawnFlock(void);
 /* func_801F42F8 */
 void Area_ActorStartFlying(void);
 /* func_801F4528 */
-void func_801F4610(void);
+/* func_801F4610 */
+void Area_InitMapMarker(void);
 void Area_StepStreamSetDrawMode(void);
 /* func_801F3224 */
 void Area_WidenActor(void);

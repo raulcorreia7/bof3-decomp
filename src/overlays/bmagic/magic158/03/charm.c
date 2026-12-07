@@ -2,7 +2,7 @@
 #include "magic158_03.h"
 
 static void     BMagic_MonopolizeStarSetMatrix(void);
-static Callback D_801EF788[];
+static Callback s_BMagicCharmMoteStepHandlers[];
 
 /* func_801EED04 */
 static void BMagic_SpawnHiddenEffects(void);
@@ -22,11 +22,12 @@ static void BMagic_DispatchEffectMode(void);
 /* BMagic_CharmMoteRun */
 /* func_801EEF34 */
 MATCH static void BMagic_CharmMoteRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EF788, BMagic_MonopolizeStarSetMatrix, BMagic_CharmMoteDraw);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicCharmMoteStepHandlers, BMagic_MonopolizeStarSetMatrix, BMagic_CharmMoteDraw);
 }
 
 /* At the ticker's zero, places the effect half a cell from the battler by the angle byte 0x0B and starts its rise from a random tint row. */
-MATCH static void func_801EEFBC(void) {
+/* func_801EEFBC */
+MATCH static void BMagic_CharmMoteStart(void) {
     u8   count;
     s32  phase;
     s32  entry;
@@ -73,7 +74,8 @@ MATCH static void BMagic_CharmMoteToOwner(void) {
     }
 }
 
-MATCH static void func_801EF1C8(void) {
+/* func_801EF1C8 */
+MATCH static void BMagic_CharmMoteDrift(void) {
     s16* angle_cell;
     u8   phase;
 
@@ -145,4 +147,5 @@ MATCH static void BMagic_CharmMoteDraw(void) {
 
 /* func_801EF708 */
 
-static Callback D_801EF788[3] = {func_801EEFBC, BMagic_CharmMoteToOwner, func_801EF1C8};
+/* D_801EF788 */
+static Callback s_BMagicCharmMoteStepHandlers[3] = {BMagic_CharmMoteStart, BMagic_CharmMoteToOwner, BMagic_CharmMoteDrift};

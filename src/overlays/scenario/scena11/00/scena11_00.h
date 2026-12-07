@@ -13,7 +13,8 @@ extern s16      D_801492DA;
 extern Callback g_SceneEntityTypeHandlers[];
 /* D_801FAF24 */
 
-extern u8  D_801FAECC[];
+/* D_801FAECC */
+extern u8  g_SceneTreeDropModes[];
 extern u16 g_AreaCameraOffsetZHalf;
 
 extern Vec3S32 D_801481E8;
@@ -26,12 +27,14 @@ void Scene_ModeIdle(void);
 void Scene_ModeIdle_801F917C(void);
 void Scene_ModeRun(void);
 void Scene_ModeStart(void);
-void Scene_ParchPart1Run(void);
+void Scene_RunParchShisu(void);
 void Scene_ShisuIngredientsRun(void);
-void Scene_ZigBoatPart1Run(void);
-void Scene_ZigBoatPart2Run(void);
-void func_801F9184(void);
-void func_801FA3A4(void);
+void Scene_RunBoatVoyage(void);
+void Scene_RunBoatArrival(void);
+/* func_801F9184 */
+void Scene_RunMarinerVoyage(void);
+/* func_801FA3A4 */
+void Scene_RunVoyageEnd(void);
 
 s32  Scene_CheckNever(void);
 s8   Scene_Scenario11TestArriveTrigger(s32 y);

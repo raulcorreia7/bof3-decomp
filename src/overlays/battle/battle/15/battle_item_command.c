@@ -12,10 +12,10 @@ MATCH static void Battle_UpdateItemCommandMode(void) {
 }
 
 /* func_800983C4 */
-MATCH static void Battle_AddMessageAndStep_800983C4(void) {
+MATCH static void Battle_ShowItemMessage(void) {
     u8* temp;
 
-    BATTLE_ADD_MESSAGE_AND_STEP();
+    BATTLE_SHOW_COMMAND_MESSAGE();
 }
 
 /* func_80098408 */
@@ -390,8 +390,8 @@ MATCH static void Battle_UpdateEquipChoiceMode(void) {
 
 /* D_800B4428 */
 Callback g_BattleItemCommandStepHandlers[12] = {
-    Battle_UpdateItemCommandMode, Battle_SelectItem,     Battle_ResetItemSelection,  Battle_RouteItemTarget,        Battle_UpdateItemTargetMode,       Battle_UpdateItemTargetSideMode,
-    Battle_UpdateEquipChoiceMode, Battle_RouteEquipItem, Battle_UpdateEquipItemMode, Battle_UpdateEquipCommandMode, Battle_AddMessageAndStep_800983C4, Battle_StartItemCommand};
+    Battle_UpdateItemCommandMode, Battle_SelectItem,     Battle_ResetItemSelection,  Battle_RouteItemTarget,        Battle_UpdateItemTargetMode, Battle_UpdateItemTargetSideMode,
+    Battle_UpdateEquipChoiceMode, Battle_RouteEquipItem, Battle_UpdateEquipItemMode, Battle_UpdateEquipCommandMode, Battle_ShowItemMessage,      Battle_StartItemCommand};
 /* D_800B4458 */
 Callback g_BattleItemTargetModeHandlers[5]     = {Battle_StartItemTarget, Battle_SelectItemEnemyTarget, Battle_SelectItemPartyTarget, Battle_ConfirmItem, Battle_CancelItem};
 /* D_800B446C */

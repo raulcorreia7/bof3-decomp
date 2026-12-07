@@ -8,8 +8,13 @@
 void func_801EEDB8(void);
 
 /* Per ring of BMagic_AuraBreathDomeDraw, indexed ring - 1: the texture row its band starts at, and the band height. */
-extern u8 D_801EF780[];
-extern u8 D_801EF788[];
+/* D_801EF780 */
+extern u8 g_BMagicAuraBreathRingStarts[];
+/* D_801EF788 */
+extern u8 g_BMagicAuraBreathRingHeights[];
 extern s8 D_801EF790[];
+
+/* func_801EEEE4 */
+void BMagic_AuraBreathDomeStart(void);
 
 #endif

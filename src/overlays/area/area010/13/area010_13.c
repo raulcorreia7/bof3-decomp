@@ -11,11 +11,12 @@
 /* func_801F2C84 */
 
 /* func_801F2CB0 */
-MATCH static void func_801F2CB0(void) {
-    g_UIMessageState.request = D_801F3634[g_UIMessageChoice];
+MATCH static void Area_AnswerPickReply(void) {
+    g_UIMessageState.request = g_AreaAnswerReplies[g_UIMessageChoice];
 }
 
-MATCH void func_801F2CDC(void) {
+/* func_801F2CDC */
+MATCH static void Area_SpawnSparkColumn(void) {
     SpawnedActor* slot;
     s32           index;
 
@@ -187,7 +188,7 @@ u8* g_AreaScripts14[32] = {g_AreaScript14_0,  g_AreaScript14_1,  g_AreaScript14_
                            g_AreaScript14_16, g_AreaScript14_17, g_AreaScript14_18, g_AreaScript14_19, g_AreaScript14_20, g_AreaScript14_21, g_AreaScript14_22, g_AreaScript14_23,
                            g_AreaScript14_24, g_AreaScript14_25, g_AreaScript14_26, g_AreaScript14_27, g_AreaScript14_28, g_AreaScript14_29, g_AreaScript14_30, g_AreaScript14_31};
 
-Callback g_AreaSteps[5] = {Area_AnswerSelectValue, Area_AnswerSelectValue_801F2C44, Area_AnswerPickMessage, func_801F2CB0, func_801F2CDC};
+Callback g_AreaSteps[5] = {Area_AnswerSelectValue, Area_AnswerSelectValue_801F2C44, Area_AnswerPickMessage, Area_AnswerPickReply, Area_SpawnSparkColumn};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -210,4 +211,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[4],
                        NULL};
 
-u8 D_801F362C[16] = {59, 0, 60, 0, 61, 0, 62, 0, 68, 0, 69, 0, 70, 0, 71, 0};
+/* D_801F362C */
+u16 g_AreaAnswerMessages[4] = {59, 60, 61, 62};
+/* D_801F3634 */
+u16 g_AreaAnswerReplies[4]  = {68, 69, 70, 71};

@@ -10,22 +10,39 @@
 extern u8 D_801F341C[6336];
 extern u8 D_801F4CE4;
 
-void Area_AddCameraOffsetY20(void);
+/* func_801F300C */
 void Area_AnswerPickMessageScript(void);
-void Area_ClearFlag40(void);
-void Area_ClearFlag41(void);
-void Area_ClearFlag43(void);
-void Area_ClearFlag44(void);
-void Area_GiveEgg(void);
-void Area_SetFlag40(void);
-void Area_SetFlag41ClearFlag40(void);
-void Area_SetFlag43(void);
-void Area_SetFlag44(void);
-void Area_SetFlag46(void);
-void Area_SubCameraOffsetY20(void);
+/* func_801F305C */
 void UI_MessageAnswerSelectValue(void);
-void func_801F3280(void);
-void func_801F32B8(void);
-void func_801F3360(void);
+/* func_801F309C */
+void Area_SwitchGuardWatchY(void);
+/* func_801F30D4 */
+void Area_DisableGuardWatchY(void);
+/* func_801F30FC */
+void Area_EnableGuardWatchX(void);
+/* func_801F3124 */
+void Area_DisableGuardWatchX(void);
+/* func_801F314C */
+void Area_EnablePatrolWatchX(void);
+/* func_801F3174 */
+void Area_DisablePatrolWatchX(void);
+/* func_801F319C */
+void Area_EnablePatrolWatchY(void);
+/* func_801F31C4 */
+void Area_DisablePatrolWatchY(void);
+/* func_801F31EC */
+void Area_GiveEgg(void);
+/* func_801F3230 */
+void Area_SubCameraOffsetY20(void);
+/* func_801F3258 */
+void Area_AddCameraOffsetY20(void);
+/* func_801F3280 */
+void Area_ResetCameraBGM(void);
+/* func_801F32B8 */
+void Area_SpawnEmotionIcon(void);
+/* func_801F3338 */
+void Area_DisableGateWatch(void);
+/* func_801F3360 */
+void Area_SpawnSpinEffect(void);
 
 #endif

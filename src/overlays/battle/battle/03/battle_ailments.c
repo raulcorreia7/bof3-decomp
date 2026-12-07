@@ -5,7 +5,7 @@ static void Battle_CopyBattlerGhost(void);
 
 /* func_801E6C84 */
 MATCH void Battle_UpdateAilmentActor(void) {
-    StepHandlers5 handlers;
+    BattleAilmentStepHandlers handlers;
 
     handlers = g_BattleAilmentActorStepHandlers;
     if (g_Battle.phase.mode != BATTLE_MODE_RESULT) {
@@ -212,7 +212,7 @@ MATCH static void Battle_CopyBattlerGhost(void) {
 
 /* func_801E74B8 */
 MATCH void Battle_DispatchAilmentMode(void) {
-    StepHandlers5 handlers;
+    BattleAilmentStepHandlers handlers;
 
     handlers = g_BattleAilmentModeStepHandlers;
     handlers.steps[SELF(PartyMember)->header.mode]();

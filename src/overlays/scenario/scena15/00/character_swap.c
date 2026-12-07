@@ -2,7 +2,8 @@
 #include "scena15_00.h"
 #include "menu/save_data.h"
 
-static void func_801FC100(void);
+/* func_801FC100 */
+static void Scene_SpawnRoomActors(void);
 
 /* Step script: the cutscene that swaps the party's loaded character, then the area changes that follow it. */
 /* func_801FB788 */
@@ -49,10 +50,10 @@ MATCH void Scene_CharacterSwapRun(void) {
             break;
         case 4:
             if (EMI_IsReady() && g_ScriptVars[0] == 0xF) {
-                D_801FE748 = Actor_FindFreeSpawned();
-                if (D_801FE748 != 0xFF) {
-                    g_SpawnedActors[D_801FE748].header.flags = ACTOR_FLAG_IN_USE;
-                    g_SpawnedActors[D_801FE748].type         = 0xA0;
+                g_SceneActorSlot = Actor_FindFreeSpawned();
+                if (g_SceneActorSlot != 0xFF) {
+                    g_SpawnedActors[g_SceneActorSlot].header.flags = ACTOR_FLAG_IN_USE;
+                    g_SpawnedActors[g_SceneActorSlot].type         = 0xA0;
                 }
                 SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 0x10);
                 g_ScenarioState.sub_step = 5;
@@ -60,11 +61,11 @@ MATCH void Scene_CharacterSwapRun(void) {
             break;
         case 5:
             if (g_ScriptVars[0] == 0x11) {
-                D_801FE748 = Actor_FindFreeSpawned();
-                if (D_801FE748 != 0xFF) {
-                    g_SpawnedActors[D_801FE748].header.flags = ACTOR_FLAG_IN_USE;
-                    g_SpawnedActors[D_801FE748].type         = 0x9F;
-                    g_ScenarioState.sub_step                 = 6;
+                g_SceneActorSlot = Actor_FindFreeSpawned();
+                if (g_SceneActorSlot != 0xFF) {
+                    g_SpawnedActors[g_SceneActorSlot].header.flags = ACTOR_FLAG_IN_USE;
+                    g_SpawnedActors[g_SceneActorSlot].type         = 0x9F;
+                    g_ScenarioState.sub_step                       = 6;
                 }
                 SND_SeqStop(0, 0);
             }
@@ -97,14 +98,14 @@ MATCH void Scene_CharacterSwapRun(void) {
             if (g_ScriptVars[0] == 0x16) {
                 u8* loaded;
 
-                loaded     = &g_SaveData.emi_loaded_character_index;
-                D_801FE74C = *loaded;
+                loaded            = &g_SaveData.emi_loaded_character_index;
+                g_ScenePulseTimer = *loaded;
                 EMI_PartyLoad(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_GARR, EMI_FAMILY_PL);
-                if (D_801FE74C != *loaded) {
-                    D_801FE74C = *loaded;
-                    *loaded    = 0xFF;
+                if (g_ScenePulseTimer != *loaded) {
+                    g_ScenePulseTimer = *loaded;
+                    *loaded           = 0xFF;
                 } else {
-                    D_801FE74C = 0xFF;
+                    g_ScenePulseTimer = 0xFF;
                 }
                 g_ScenarioState.timer    = 0x3C;
                 g_ScenarioState.sub_step = 11;
@@ -115,22 +116,22 @@ MATCH void Scene_CharacterSwapRun(void) {
                 if (!EMI_IsReady()) {
                     break;
                 }
-                if (D_801FE74C != 0xFF) {
+                if (g_ScenePulseTimer != 0xFF) {
                     u8* loaded = &g_SaveData.emi_loaded_character_index;
 
-                    *loaded = D_801FE74C;
+                    *loaded = g_ScenePulseTimer;
                     Scene_RunScenario(0);
                     *loaded = 0xFF;
                     EMI_PartyLoadCode(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_GARR);
-                    *loaded = D_801FE74C;
+                    *loaded = g_ScenePulseTimer;
                 } else {
                     Scene_RunScenario(0);
                 }
                 Scene_SetupParty(8);
-                func_801FC100();
+                Scene_SpawnRoomActors();
                 g_ScriptVars[0]++;
                 SND_BGMPlay(0xA2, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-                g_SpawnedActors[D_801FE748].header.mode++;
+                g_SpawnedActors[g_SceneActorSlot].header.mode++;
                 g_ScenarioState.sub_step = 12;
             } else {
                 g_ScenarioState.timer--;
@@ -235,19 +236,20 @@ MATCH void Scene_CharacterSwapRun(void) {
     }
 }
 
-MATCH static void func_801FC100(void) {
+/* func_801FC100 */
+MATCH static void Scene_SpawnRoomActors(void) {
     u8 i;
 
     for (i = 0; i < 3; i++) {
         g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
         if (g_ScratchPad.cells.halves[0] != GAME_NONE) {
-            Actor_SpawnFromRecord(&D_801FE694[i * 17]);
+            Actor_SpawnFromRecord(&g_MyriaActorSpawns[i * 17]);
         }
     }
     for (i = 0; i < 2; i++) {
         g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
         if (g_ScratchPad.cells.halves[0] != GAME_NONE) {
-            Actor_SpawnPartyFromRecord(&D_801FE6C8[i * 16]);
+            Actor_SpawnPartyFromRecord(&g_MyriaPartySpawns[i * 16]);
         }
     }
 }

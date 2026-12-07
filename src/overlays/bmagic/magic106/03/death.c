@@ -14,10 +14,10 @@ MATCH static void BMagic_DeathTask(void) {
     BMagic_DispatchTaskPair(BMagic_DeathStart, Effect_MarkDamagedOnZeroTick);
     count = 0;
     do {
-        if (D_801EF9F8[(u8)count << 5] & 0x1) {
+        if (g_BMagicDeathOrbits[(u8)count << 5] & 0x1) {
             saved                 = g_BattleEffectBattler;
             swap                  = D_801EFA14[(u8)count].owner;
-            g_BMagicOrbit         = D_801EF9F8 + ((u8)count << 5);
+            g_BMagicOrbit         = g_BMagicDeathOrbits + ((u8)count << 5);
             g_BattleEffectBattler = swap;
             BMagic_DeathUpdateMode();
             g_BattleEffectBattler = saved;
@@ -35,9 +35,9 @@ MATCH static void BMagic_DeathStart(void) {
     u8           slot;
 
     for (i = 0; i < 96; i++) {
-        D_801EF9F8[i << 5]       = 0;
-        D_801EF9F8[(i << 5) + 1] = 0;
-        D_801EF9F8[(i << 5) + 2] = 0;
+        g_BMagicDeathOrbits[i << 5]       = 0;
+        g_BMagicDeathOrbits[(i << 5) + 1] = 0;
+        g_BMagicDeathOrbits[(i << 5) + 2] = 0;
     }
     work                         = SELF(PartyMember);
     work->pos.x.fixed            = g_Battle.selected_actor->pos.x.fixed;
@@ -47,14 +47,14 @@ MATCH static void BMagic_DeathStart(void) {
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 96; i++) {
-        slot                   = BMagic_DeathSparkAlloc();
-        row                    = slot << 5;
-        D_801EFA14[slot].owner = SELF(PartyMember);
-        D_801EF9F8[row + 1]    = 0;
-        D_801EF9F8[row + 4]    = i;
-        growth                 = ((i >> 1) & 0x70) + RANDOM_MASK(0xF) + 1;
-        D_801EF9F8[row + 10]   = growth;
-        D_801EF9F8[row + 8]    = 0x40 - growth;
+        slot                          = BMagic_DeathSparkAlloc();
+        row                           = slot << 5;
+        D_801EFA14[slot].owner        = SELF(PartyMember);
+        g_BMagicDeathOrbits[row + 1]  = 0;
+        g_BMagicDeathOrbits[row + 4]  = i;
+        growth                        = ((i >> 1) & 0x70) + RANDOM_MASK(0xF) + 1;
+        g_BMagicDeathOrbits[row + 10] = growth;
+        g_BMagicDeathOrbits[row + 8]  = 0x40 - growth;
         SELF(PartyMember)->param.timer += 1;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -74,7 +74,7 @@ MATCH static void BMagic_DeathUpdateMode(void) {
 
 /* func_801EEF24 */
 MATCH static void BMagic_DeathUpdateStep(void) {
-    SYS_DISPATCH_BYTE(D_801EF9C4, g_BMagicOrbit->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicDeathSparkStepHandlers, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();
         BMagic_DeathDrawSpark();

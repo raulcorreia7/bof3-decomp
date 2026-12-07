@@ -335,7 +335,8 @@ MATCH static void func_801F3B98(void) {
 
 #include "shared/Area_RoundSpriteCoordinate.inc.c"
 
-u8 D_801F3DFC[12] = {72, 44, 31, 128, 128, 44, 31, 128, 184, 44, 31, 128};
+/* D_801F3DFC */
+Callback g_AreaMyriaFightFadeStepHandlers[3] = {Area_MyriaFightFadeStart, Area_MyriaFightFadeWait, Area_MyriaFightFadeIn};
 
 u8 g_AreaExits[12] = {9, 8, 23, 0, 0, 74, 128, 65, 0, 1, 7, 0};
 

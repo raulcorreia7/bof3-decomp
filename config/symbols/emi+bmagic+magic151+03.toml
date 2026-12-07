@@ -33,6 +33,7 @@ BMagic_AccessionSequenceSpawnBand = { addr = 0x801EFAAC, type = "func", source =
 BMagic_AccessionSequenceSpawnGlow = { addr = 0x801EFBAC, type = "func", source = "Counts down, then starts the glow effect." }
 BMagic_AccessionSequenceSpawnDome = { addr = 0x801EFC68, type = "func", source = "Counts down, then starts the dome effect with its sound." }
 BMagic_AccessionSequenceWait = { addr = 0x801EFD24, type = "func", source = "Counts down, then marks the task ready (sets its byte 0x0B to 1)." }
+BMagic_AccessionWaitPhase = { addr = 0x801EFD80, type = "func", source = "Waits until the Accession effect battler enters mode 2 before advancing step." }
 BMagic_AccessionSequenceEnd = { addr = 0x801EFDC0, type = "func", source = "Once its live-effect count (byte 0x0B) is zero, marks the task done (sets the effect battler's byte 0x0B to 2) and resets the effect." }
 BMagic_AccessionDomeUpdate = { addr = 0x801EFE00, type = "func", source = "Runs the dome's step and, once started, draws the dome and its flare." }
 BMagic_AccessionDomeStart = { addr = 0x801EFE90, type = "func", source = "Places the dome at the battler and sets its shade, flare, ray index and the hold of 30 (timer, byte 0x0A)." }

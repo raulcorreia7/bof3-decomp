@@ -11,8 +11,8 @@ Area_AdvanceMode_801F2EA8 = { addr = 0x801F2EA8, type = "func", source = "Area b
 Area_AdvanceMode_801F2EC8 = { addr = 0x801F2EC8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AdvanceMode_801F2EE8 = { addr = 0x801F2EE8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ClearActor = { addr = 0x801F2F08, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Trail_Update = { addr = 0x801F2F28, type = "func", source = "Pushes the task position onto a chain of 32 points, projects every point to the screen with its width, and sets each point's angle from the headings to its neighbours." }
-Trail_Draw = { addr = 0x801F3258, type = "func", source = "Draws the trail as a ribbon: a fan at each end and two shaded POLY_G4 quads between each pair of points that differ on screen; one body shared by scena07, scena08 and area088." }
+Area_TrailUpdate = { addr = 0x801F2F28, type = "func", source = "Pushes the task position onto a chain of 32 points, projects every point to the screen with its width, and sets each point's angle from the headings to its neighbours." }
+Area_TrailDraw = { addr = 0x801F3258, type = "func", source = "Draws the trail as a ribbon: a fan at each end and two shaded POLY_G4 quads between each pair of points that differ on screen; one body shared by scena07, scena08 and area088." }
 MATH_AverageAngle = { addr = 0x801F35B0, type = "func", source = "Averages two 12-bit angles along the shorter arc." }
 GFX_DrawFan = { addr = 0x801F3600, type = "func", source = "Draws a fan of eight semi-transparent POLY_G3 triangles from a screen point, the centre corner shaded by the colour byte; one body shared by scena07, scena08 and area088" }
 UI_MessageClearOnCancel = { addr = 0x801F3764, type = "func", source = "Sets g_SceneEventStep to 2 when the menu selection is idle, and clears the message request." }
@@ -23,7 +23,7 @@ Area_ActorZoomOut = { addr = 0x801F3EC4, type = "func", source = "Centres the ac
 Area_SetScreenOrigin = { addr = 0x801F3F64, type = "func", source = "Sets the actor screen_x to 0xA0 and screen_y to 0x50." }
 Area_UpdateMode_801F3F80 = { addr = 0x801F3F80, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ActorNextStep = { addr = 0x801F3FC4, type = "func", source = "Zeroes the work bytes 0x09 and 0x0B and adds 1 to header.mode (byte 0x01)." }
-Area_RunStepAndSubStep_801F4004 = { addr = 0x801F4004, type = "func", source = "runs the step and the sub-step tables in turn" }
+Area_UpdateHUD = { addr = 0x801F4004, type = "func", source = "runs the step and the sub-step tables in turn" }
 Area_RunStep = { addr = 0x801F402C, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_SlideScreenLeft = { addr = 0x801F4070, type = "func", source = "Sets the actor screen_x to -0x30 and adds 1 to header.step (byte 0x02), when D_801454F2 is not 2 and no script is active." }
 Area_SlideScreenX = { addr = 0x801F40C0, type = "func", source = "Adds ACTOR_SCREEN_X_STEP to the screen origin of the work record and, once it reaches ACTOR_SCREEN_X_THRESHOLD, adds 1 to the step (byte 0x02); runs Area_Update." }

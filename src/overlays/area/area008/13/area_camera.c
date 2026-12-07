@@ -27,13 +27,13 @@ MATCH static void Area_SetCellCodes(void) {
 
 /* func_801F437C */
 MATCH static void Area_ShowMasterTestFailed(void) {
-    TEXT_Format(g_TextVariables[0], D_801F2C14, g_ScriptVars[3] & 0x7F);
+    TEXT_Format(g_TextVariables[0], g_AreaScoreFormat, g_ScriptVars[3] & 0x7F);
     MESSAGE_START_WAIT(MSG_AREA008_MASTER_TEST_FAILED);
 }
 
 /* func_801F43C8 */
 MATCH static void Area_ShowMasterTestPassed(void) {
-    TEXT_Format(g_TextVariables[0], D_801F2C14, g_ScriptVars[3] & 0x7F);
+    TEXT_Format(g_TextVariables[0], g_AreaScoreFormat, g_ScriptVars[3] & 0x7F);
     MESSAGE_START_WAIT(MSG_AREA008_MASTER_TEST_PASSED);
     SND_BGMPlay(0xA, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
 }
@@ -52,7 +52,8 @@ MATCH static void Area_ShowMasterTestPassed(void) {
  * slot index of the record it selects, which this function files at the
  * entry's `+0x0B` byte. */
 
-MATCH static void func_801F4424(void) {
+/* func_801F4424 */
+MATCH static void Area_SpawnTrialTarget(void) {
     u8 actor_slot;
 
     actor_slot                  = Actor_FindFreeSpawned();
@@ -66,13 +67,13 @@ MATCH static void func_801F4424(void) {
 }
 
 /* func_801F450C */
-MATCH static void Area_AddCameraOffsetX20(void) {
+MATCH static void Area_PanCameraRight(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetX      = g_AreaCameraOffsetX + 0x14;
 }
 
 /* func_801F4534 */
-MATCH static void Area_SubCameraOffsetX20(void) {
+MATCH static void Area_PanCameraLeft(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetX      = g_AreaCameraOffsetX - 0x14;
 }
@@ -87,7 +88,7 @@ MATCH static void Area_SubCameraOffsetX20(void) {
 #include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"
 
 /* func_801F45E4 */
-MATCH static void Area_Actor6StepRight(void) {
+MATCH static void Area_StepChopperRight(void) {
     s32* counter;
 
     counter = &g_Actors[6].pos.x.fixed;
@@ -95,7 +96,7 @@ MATCH static void Area_Actor6StepRight(void) {
 }
 
 /* func_801F4600 */
-MATCH static void Area_Actor6StepLeft(void) {
+MATCH static void Area_StepChopperLeft(void) {
     s32* counter;
 
     counter = &g_Actors[6].pos.x.fixed;
@@ -270,9 +271,9 @@ u8 g_AreaCameraScript2[16] = {232, 2, 161, 14, 13, 52, 0, 16, 5, 131, 160, 15, 2
 
 u8* g_AreaCameraScripts[3] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2};
 
-Callback g_AreaSteps[14] = {Area_AnswerPickMessageScript, Area_SetCellCodes,       Area_ShowMasterTestFailed, Area_ShowMasterTestPassed, func_801F4424,
-                            Area_AddCameraOffsetX20,      Area_SubCameraOffsetX20, Area_ResetCameraOffsetX,   Area_AddCameraOffsetY20,   Area_SubCameraOffsetY20,
-                            Area_ResetCameraOffsetY,      Area_Actor6StepRight,    Area_Actor6StepLeft,       Area_ClearCellCodes};
+Callback g_AreaSteps[14] = {Area_AnswerPickMessageScript, Area_SetCellCodes,     Area_ShowMasterTestFailed, Area_ShowMasterTestPassed, Area_SpawnTrialTarget,
+                            Area_PanCameraRight,          Area_PanCameraLeft,    Area_ResetCameraOffsetX,   Area_AddCameraOffsetY20,   Area_SubCameraOffsetY20,
+                            Area_ResetCameraOffsetY,      Area_StepChopperRight, Area_StepChopperLeft,      Area_ClearCellCodes};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

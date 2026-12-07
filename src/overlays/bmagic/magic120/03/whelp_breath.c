@@ -552,8 +552,8 @@ MATCH static void BMagic_WhelpBreathDrawShadeWedge(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* D_801F0CB0 */
-static Callback s_BMagicWhelpBreathStreamStepHandlers[5] = {BMagic_WhelpBreathStreamStart, BMagic_WhelpBreathStreamGrow, Effect_CountUpTimerCallSelector, Effect_CountUpAndStepAt120,
-                                                            Effect_CountUpAndEndAt136};
+static Callback s_BMagicWhelpBreathStreamStepHandlers[5] = {BMagic_WhelpBreathStreamStart, BMagic_WhelpBreathStreamGrow, Effect_CountUpTimerCallSelector, Effect_HoldBreathStream,
+                                                            Effect_FadeBreathStream};
 
 /* D_801F0CC4 */
 Callback BMagic_StepHandlers[8] = {BMagic_WhelpBreathActorStart, BMagic_WhelpBreathActorPlay,   BMagic_WhelpBreathActorLoop, BMagic_WhelpBreathPuffsLoop,

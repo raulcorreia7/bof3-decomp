@@ -4,7 +4,6 @@
 /* The bmagic/magic146/03 overlay. Only this image includes the file. */
 
 #include "overlays/bmagic/bmagic.h"
-#include "battle/bmagic.h"
 
 /* D_801EF9B8 */
 extern Callback     g_BMagicNotingTargetStepHandlers[];
@@ -19,6 +18,7 @@ extern BattleEffect D_801EF9F4[];
 #define BMAGIC_EFFECT_SLOTS D_801EF9F4
 #define BMAGIC_EFFECT_COUNT 64
 
-extern StepHandlers3 D_801EEC04;
+/* D_801EEC04 */
+extern MagicModuleStepHandlers g_BMagicNotingModeHandlers;
 
 #endif

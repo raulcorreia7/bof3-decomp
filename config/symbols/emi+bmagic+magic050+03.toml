@@ -17,6 +17,7 @@ BMagic_DispatchEffectMode = { addr = 0x801EEF08, type = "func", source = "Runs t
 BMagic_PollenMoteUpdate = { addr = 0x801EEF4C, type = "func", source = "Pollen effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_PollenMoteStart = { addr = 0x801EEFDC, type = "func", source = "Pollen effect routine: mote start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountUpTimerByTwoAndStep = { addr = 0x801EF0E8, type = "func", source = "Counts the effect counter (byte 0x0A) up by two and advances header.step (byte 0x02) at 16 in magic050 (Pollen, Venom Breath)." }
+BMagic_PollenMoteFade = { addr = 0x801EF138, type = "func", source = "Counts down a Pollen mote's lifetime and releases its slot." }
 BMagic_PollenMoteDrawFan = { addr = 0x801EF1B0, type = "func", source = "Pollen effect routine: mote draw fan. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_PollenMoteDrawRing = { addr = 0x801EF4C4, type = "func", source = "Pollen effect routine: mote draw ring. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_PollenMoteDrawSparks = { addr = 0x801EF898, type = "func", source = "Pollen effect routine: mote draw sparks. Role read from the body, with the port's routine at the same address as evidence." }

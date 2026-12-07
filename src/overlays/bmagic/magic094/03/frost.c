@@ -3,7 +3,8 @@
 
 static void BMagic_FrostRingSetMatrix(void);
 static void BMagic_FrostRingDraw(void);
-static void func_801EF710(void);
+/* func_801EF710 */
+static void BMagic_FrostDrawStarburst(void);
 
 static Callback s_BMagicFrostRingTaskModeHandlers[];
 
@@ -57,7 +58,7 @@ MATCH static void BMagic_FrostRingTask(void) {
     if (g_BattleEffectBattler->param.timer != 0xFF) {
         BMagic_FrostRingSetMatrix();
         BMagic_FrostRingDraw();
-        func_801EF710();
+        BMagic_FrostDrawStarburst();
         PopMatrix();
     }
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
@@ -215,7 +216,8 @@ MATCH static void BMagic_FrostRingSetMatrix(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-MATCH static void func_801EF710(void) {
+/* func_801EF710 */
+MATCH static void BMagic_FrostDrawStarburst(void) {
     POLY_G3* prim;
     s32      tpage;
     s32      i;

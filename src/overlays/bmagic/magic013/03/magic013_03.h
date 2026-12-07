@@ -8,11 +8,11 @@
 extern s32 D_1F800004;
 
 /* D_801F03C0 */
-extern u8           D_801F03D4[];
-extern Callback     D_801F03DC[];
+extern u8           g_BMagicSnapWaveAngles[];
+extern Callback     g_BMagicSnapSparkStepHandlers[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801F03E4[];
-#define BMAGIC_EFFECT_SLOTS D_801F03E4
+extern BattleEffect g_BMagicSnapEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicSnapEffects
 #define BMAGIC_EFFECT_COUNT 64
 /* func_800AED5C */
 u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
@@ -29,7 +29,7 @@ u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));                                                                                         \
     WAVE_SHADE                = SELF(PartyMember)->pick.variant * 12;                                                                                                                             \
     WAVE_HEIGHT               = FIXED_MUL(rsin(0), 64);                                                                                                                                           \
-    WAVE_ANGLE                = D_801F03D4[SELF(PartyMember)->facing] << 7;                                                                                                                       \
+    WAVE_ANGLE                = g_BMagicSnapWaveAngles[SELF(PartyMember)->facing] << 7;                                                                                                           \
     g_ScratchPadVectors[3].vx = (u32)rsin(WAVE_ANGLE) >> 5;                                                                                                                                       \
     g_ScratchPadVectors[3].vy = (u32)rcos(WAVE_ANGLE) >> 5;                                                                                                                                       \
     g_ScratchPadVectors[3].vz = FIXED_MUL(rsin(0), WAVE_HEIGHT);                                                                                                                                  \
@@ -38,7 +38,7 @@ u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
         SetPolyG4(prim);                                                                                                                                                                          \
         SetSemiTrans(prim, 1);                                                                                                                                                                    \
         WAVE_HEIGHT               = FIXED_MUL(rsin(i << 7), 64);                                                                                                                                  \
-        WAVE_ANGLE                = ((D_801F03D4[SELF(PartyMember)->facing] + i) & 0x1F) << 7;                                                                                                    \
+        WAVE_ANGLE                = ((g_BMagicSnapWaveAngles[SELF(PartyMember)->facing] + i) & 0x1F) << 7;                                                                                        \
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[3].vx;                                                                                                                                    \
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[3].vy;                                                                                                                                    \
         g_ScratchPadVectors[0].vz = g_ScratchPadVectors[3].vz + (lift);                                                                                                                           \
@@ -64,6 +64,7 @@ void Effect_Pause(void);
 
 void Effect_CountUpWorkByteAndStep(void);
 void BMagic_SnapSparkLaunch(void);
-void func_801EFF88(void);
+/* func_801EFF88 */
+void BMagic_SnapSparkFly(void);
 
 #endif

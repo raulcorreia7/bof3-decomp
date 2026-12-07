@@ -8,4 +8,7 @@
 void Effect_LowerTickerStepOnReady(void);
 void Effect_SetDuration(void);
 
+/* func_801EEF3C */
+void BMagic_TimedBlowModeRun(void);
+
 #endif

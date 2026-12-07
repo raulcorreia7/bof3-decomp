@@ -27,12 +27,14 @@ MATCH static void UI_MessageAnswerSelectValue(void) {
     Area_WorldMapSelectAnswerValue(0xFFFFu, 20, 25);
 }
 
-MATCH void func_801F2C8C(void) {
+/* func_801F2C8C */
+MATCH static void Area_DispatchActorFacing(void) {
     SELF(Actor)->direction = g_CurrentActor->unk_79;
     Script_DispatchSelector(SELF(Actor)->direction);
 }
 
-MATCH static void func_801F2CD8(void) {
+/* func_801F2CD8 */
+MATCH static void Area_StartActorRoute(void) {
     s32 value;
 
     Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);

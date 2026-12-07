@@ -20,7 +20,7 @@ MATCH static void BMagic_VitalizeTask(void) {
             saved                 = g_BattleEffectBattler;
             D_801F21F0            = &BMAGIC_EFFECT_SLOTS[i];
             g_BattleEffectBattler = BMAGIC_EFFECT_SLOTS[i].battler;
-            BMagic_DispatchEffectModeAt1();
+            BMagic_VitalizeSlotUpdate();
             g_BattleEffectBattler = saved;
         }
     }
@@ -40,7 +40,7 @@ MATCH static void BMagic_VitalizeSpawn(void) {
 MATCH static void BMagic_VitalizeEnd(void) {
     u16* flags;
 
-    if (SELF(PartyMember)->param.timer == 0 && func_801F04A4() == 0) {
+    if (SELF(PartyMember)->param.timer == 0 && BMagic_VitalizeCountBusy() == 0) {
         BATTLE_RAISE_STATE(BATTLE_STATE_EFFECT_PLAYING);
         Effect_Reset();
     }
@@ -52,7 +52,7 @@ MATCH static void BMagic_VitalizeEnd(void) {
 
 /* func_801EEFF4 */
 MATCH static void BMagic_VitalizeRunStep(void) {
-    StepHandlers6 handlers;
+    BMagicVitalizeStepHandlers handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicVitalizeRunStepHandlers, header.step);
 }
