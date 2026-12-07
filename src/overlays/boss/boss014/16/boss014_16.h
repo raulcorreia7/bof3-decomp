@@ -21,10 +21,5 @@ extern Callback D_800C1B80[];
 extern Callback D_800C1BB0[];
 
 void Boss_DoNothing(void);
-void Boss_DoNothing_800C18E0(void);
-void Boss_DoNothing_800C18E8(void);
-void Boss_DoNothing_800C19D0(void);
-void Boss_DoNothing_800C19D8(void);
-void Boss_DoNothing_800C19E0(void);
 
 #endif

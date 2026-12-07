@@ -46,15 +46,15 @@ MATCH static void Boss_EnemyScriptMode2(s32 mode) {
 
 /* Boss_DoNothing_800C19C4 */
 /* func_800C19C4 */
-MATCH void Boss_DoNothing_800C19C4(void) {
+MATCH static void Boss_DoNothing_800C19C4(void) {
 }
 
 /* func_800C19CC */
-MATCH void Boss_DoNothing_800C19CC(void) {
+MATCH static void Boss_DoNothing_800C19CC(void) {
 }
 
 /* func_800C19D4 */
-MATCH void Boss_DoNothing_800C19D4(void) {
+MATCH static void Boss_DoNothing_800C19D4(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

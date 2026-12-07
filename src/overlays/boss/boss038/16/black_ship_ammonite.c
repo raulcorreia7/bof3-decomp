@@ -38,11 +38,11 @@ MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C192C */
-MATCH void Boss_DoNothing_800C192C(void) {
+MATCH static void Boss_DoNothing_800C192C(void) {
 }
 
 /* func_800C1934 */
-MATCH void Boss_DoNothing_800C1934(void) {
+MATCH static void Boss_DoNothing_800C1934(void) {
 }
 
 /* Boss_AmmoniteUpdateStep */
@@ -57,15 +57,15 @@ MATCH void Boss_AmmoniteUpdateStep(void) {
 #include "overlays/boss/shared/Boss_EnemyScriptMode.h"
 
 /* func_800C1A1C */
-MATCH void Boss_DoNothing_800C1A1C(void) {
+MATCH static void Boss_DoNothing_800C1A1C(void) {
 }
 
 /* func_800C1A24 */
-MATCH void Boss_DoNothing_800C1A24(void) {
+MATCH static void Boss_DoNothing_800C1A24(void) {
 }
 
 /* func_800C1A2C */
-MATCH void Boss_DoNothing_800C1A2C(void) {
+MATCH static void Boss_DoNothing_800C1A2C(void) {
 }
 
 /* func_800C1A34 */

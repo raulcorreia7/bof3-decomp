@@ -50,7 +50,7 @@ MATCH void Boss_DoNothing_800C19DC(void) {
 }
 
 /* func_800C19E4 */
-MATCH void Boss_DoNothing_800C19E4(void) {
+MATCH static void Boss_DoNothing_800C19E4(void) {
 }
 
 /* func_800C19EC */
