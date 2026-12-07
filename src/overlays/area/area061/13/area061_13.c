@@ -2,7 +2,7 @@
 #include "area061_13.h"
 
 /* func_801F2C04 */
-MATCH static s32 Area_AnswerMasterApprenticeOffer(void) {
+MATCH static void Area_AnswerMasterApprenticeOffer(void) {
     s8 sel;
 
     sel = g_UIMessageChoice;

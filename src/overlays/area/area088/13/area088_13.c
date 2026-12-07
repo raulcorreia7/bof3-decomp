@@ -23,7 +23,7 @@ MATCH static void Area_TrailStart(void) {
 }
 
 /* func_801F2CE4 */
-MATCH static s32 Area_TrailRise(void) {
+MATCH static void Area_TrailRise(void) {
     u8  tick;
     s32 x;
 

@@ -12,7 +12,7 @@ static s32  Area_ChimeraMoveDots(void);
 static void Area_ChimeraDrawFloor(s32 shade, s32 rise);
 
 /* func_801F2C04 */
-MATCH static s32 Area_ChimeraShardsUpdate(void) {
+MATCH static void Area_ChimeraShardsUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaChimeraShardsModeHandlers, SELF(Actor)->header.mode);
 }
 

@@ -9,7 +9,7 @@ static void      Area_MyriaRoomDrawBurst(s32* pos, s16 radius_x, s16 radius_y, u
 static u16       Area_MyriaRoomScreenAngle(s32* from, s32* to);
 
 /* func_801F2C04 */
-MATCH static s32 Area_MyriaRoomParticlesUpdate(void) {
+MATCH static void Area_MyriaRoomParticlesUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F4FAC, SELF(Actor)->header.mode);
 }
 

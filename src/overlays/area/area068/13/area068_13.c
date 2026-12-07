@@ -7,7 +7,7 @@ u8 g_WellTimeLimits[WELL_TIME_LIMIT_COUNT] = {
 };
 
 /* func_801F2C04 */
-MATCH static s32 Area_UpdateMode_801F2C04(void) {
+MATCH static void Area_UpdateMode_801F2C04(void) {
     SYS_DISPATCH_BYTE(D_801F3FF4, SELF(Actor)->header.mode);
 }
 
@@ -288,7 +288,7 @@ MATCH static void Well_RaiseReady(void) {
 }
 
 /* func_801F3658 */
-MATCH static s32 Well_RaiseCount(void) {
+MATCH static void Well_RaiseCount(void) {
     Actor* work;
     u8     step;
 

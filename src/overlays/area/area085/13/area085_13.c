@@ -9,7 +9,7 @@ const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(85);
 static void Area_GarrFightRedrawSprites(void);
 
 /* func_801F2C04 */
-MATCH static s32 Area_GarrFightFlashUpdate(void) {
+MATCH static void Area_GarrFightFlashUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaGarrFightFlashModeHandlers, SELF(Actor)->header.mode);
 }
 

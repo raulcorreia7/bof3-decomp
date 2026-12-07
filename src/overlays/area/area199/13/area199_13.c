@@ -11,7 +11,7 @@ static void Area_EndSaveDiscDraw(s32 x, s32 y, s32 radius, s32 shade_in);
 void        func_801F2E14(void);
 
 /* func_801F2C04 */
-MATCH static s32 Area_RunSceneMode(void) {
+MATCH static void Area_RunSceneMode(void) {
     Callback handler;
 
     handler = D_801F44B8[g_AreaSceneMode];
@@ -35,7 +35,7 @@ MATCH static void Area_EndSaveOverlaySlide(void) {
     Area_DrawBackdrop(x);
 }
 
-MATCH s32 func_801F2CC0(void) {
+MATCH void func_801F2CC0(void) {
     Area_DrawBackdrop(0);
 }
 

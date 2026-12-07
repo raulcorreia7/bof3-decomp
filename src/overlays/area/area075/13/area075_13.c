@@ -10,7 +10,7 @@ static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mode);
 /* func_801F2CA0 */
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
-MATCH s32 func_801F2CE4(void) {
+MATCH void func_801F2CE4(void) {
     D_801F58CE[SELF(Actor)->param.value] = SELF(SpawnedActor) - g_SpawnedActors;
     SELF(Actor)->counter                 = 0x80;
     SELF(Actor)->vel.x                   = 0;

@@ -32,7 +32,7 @@ MATCH static void Area_AnswerMasterSubStep5(void) {
 }
 
 /* func_801F2CE4 */
-MATCH static s32 Area_AnswerMasterFarewell(void) {
+MATCH static void Area_AnswerMasterFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA091_MASTER_FAREWELL);
 }
 

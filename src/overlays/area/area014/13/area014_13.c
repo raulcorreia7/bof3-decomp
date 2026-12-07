@@ -3,7 +3,7 @@
 
 /* Area_SelectionFromMessageChoice */
 /* func_801F2C04 */
-MATCH static s32 Area_StartScrollRoute0(void) {
+MATCH static void Area_StartScrollRoute0(void) {
     Area_ScrollStartRoute(0);
 }
 

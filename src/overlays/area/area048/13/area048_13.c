@@ -210,7 +210,7 @@ MATCH static void Area_DoorPairSwing(void) {
 }
 
 /* func_801F3944 */
-MATCH static s32 Area_DoorPairHold(void) {
+MATCH static void Area_DoorPairHold(void) {
     Area_DoorPairDrawLeaf(0x400, 0x858000, 0x10);
     Area_DoorPairDrawLeaf(0xC00, 0x878000, 0x11);
     SELF(Actor)->timer += 1;

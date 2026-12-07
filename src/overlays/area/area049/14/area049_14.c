@@ -2,7 +2,7 @@
 #include "area049_14.h"
 
 /* func_801F2C04 */
-MATCH static s32 Area_AnswerPickMessageFlag59(void) {
+MATCH static void Area_AnswerPickMessageFlag59(void) {
     s8 sel;
 
     sel                = g_UIMessageChoice;
