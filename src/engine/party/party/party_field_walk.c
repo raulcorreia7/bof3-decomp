@@ -14,12 +14,14 @@ static bool func_801BB6F0(s32 command);
 
 /* func_801B91CC */
 /* Runs the floor damage sub-step the actor's unk_03 selects. */
+/* func_801B91CC */
 MATCH void Party_FloorDamageRun(void) {
     g_PartyFloorDamageStepHandlers[SELF(Actor)->vars[0]]();
 }
 
 /* func_801B9210 */
 /* Applies the floor damage, knocks the actor back a step and starts the blink. */
+/* func_801B9210 */
 MATCH void Party_FloorDamageStart(void) {
     u8  saved;
     u8  mode;
@@ -69,6 +71,7 @@ MATCH void Party_FloorDamageStart(void) {
 
 /* func_801B9478 */
 /* Blinks the actor for eight frames, then returns it to mode 1. */
+/* func_801B9478 */
 MATCH void Party_FloorDamageBlink(void) {
     Actor* work;
     Actor* flag_work;

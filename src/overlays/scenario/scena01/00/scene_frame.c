@@ -812,4 +812,5 @@ MATCH static void func_801F8F34(void) {
 MATCH static void Scene_ModeIdle_801F986C(void) {
 }
 
+/* D_801FE29C */
 Callback g_SceneFrameHandlers[3] = {Scene_EnterCedarWoods, func_801F8050, Scene_ModeRun};

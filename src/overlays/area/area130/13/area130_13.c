@@ -34,6 +34,7 @@ MATCH static void Area_ClearActor(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_DrawSpinTriangle.inc.c"
 
+/* func_801F2E30 */
 MATCH static void Area_DrawSpinTriangle(const SpinEffect* spin) {
     Area_DrawSpinTriangleOn(spin, 1);
 }

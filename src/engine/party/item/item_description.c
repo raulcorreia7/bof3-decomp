@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* The description message id of a row. */
+/* func_801666C8 */
 MATCH s32 Item_GetDescription(s32 category, s32 item_id) {
     switch (category & BYTE_MASK) {
         case ITEM_CATEGORY_ITEM:

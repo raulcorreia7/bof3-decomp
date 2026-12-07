@@ -146,6 +146,8 @@ MATCH static void BMagic_TimedBlowDrawFlash(void) {
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, tpage);
 }
 
+/* D_801EEC10 */
 static const StepHandlers5 s_BMagicTimedBlowCopyStepHandlers = {{Effect_SetDuration, BMagic_TimedBlowCopyStrike, BMagic_TimedBlowCopyFlash, Effect_LowerTickerStepOnReady, Effect_End}};
 
+/* D_801EF3E8 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_TimedBlowCopyUpdate};

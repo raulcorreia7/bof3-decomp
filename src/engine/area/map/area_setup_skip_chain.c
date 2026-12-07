@@ -3,6 +3,7 @@
 
 /* func_801A4798 */
 /* Steps over a 0xF0 or 0xF1 block. */
+/* func_801A4798 */
 MATCH u8* Area_SkipSetupIf(u8* script) {
     u8 opcode;
 

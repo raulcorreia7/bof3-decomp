@@ -52,6 +52,7 @@ u8 D_801F50E4[28] = {
 };
 
 /* Step handlers. */
+/* D_801F5100 */
 Callback g_AreaCellCodeStepHandlers[5] = {
     func_801F3060, func_801F30EC, Area_WidenActor, Area_RequestRestartOnEntryChange, Area_ActorZoomOut,
 };
@@ -64,6 +65,7 @@ Callback D_801F5114[2] = {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/g_AreaStepHandlers.inc.c"
 
+/* D_801F512C */
 Callback g_AreaSubStepHandlers[4] = {
     Area_SetScreenBottom,
     func_801F3750,
@@ -93,6 +95,7 @@ WorldMapMarker D_801F5194[6] = {
 #include "overlays/area/shared/g_AreaFlockModeHandlers.inc.c"
 
 /* Spawn offsets selected by the work byte at +0x08. */
+/* D_801F51B8 */
 Vec2U16 g_FlockVelocity[4] = {
     {0, SPAWN_OFFSET_BACK},
     {SPAWN_OFFSET_BACK, 0},
@@ -100,8 +103,10 @@ Vec2U16 g_FlockVelocity[4] = {
     {SPAWN_OFFSET_FORWARD, 0},
 };
 
+/* D_801F51C8 */
 u8 g_FlockScript[4][2] = {{0x00, 0x00}, {0x00, 0x01}, {0x01, 0x00}, {0x01, 0x01}};
 
+/* D_801F51D0 */
 Callback g_AreaMode2ModeHandlers[2] = {
     func_801F4610,
     Area_StepStreamSetDrawMode,

@@ -15,6 +15,7 @@ static s32  func_801C6888(s32 entity_index);
 static s32  func_801C69C8(s32 record_index);
 static bool func_801C6EE0(s32 entry_count, s32 pos_x, s32 pos_y, s32 reach);
 
+/* func_801C60E0 */
 MATCH s32 Area_EncounterBuild(u8 work_mode, s32 work_index) {
     s32 result;
     /* FAKE: both loops' counter; retail keeps it in s2 while the record pointers take s1/s0 (allocation only, no source shape reached it). */

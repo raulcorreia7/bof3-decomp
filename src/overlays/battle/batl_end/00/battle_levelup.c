@@ -97,12 +97,14 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
     return delta;
 }
 
+/* func_801EFD98 */
 MATCH static void Battle_UpdateLevelUpPanelMode(void) {
     ModeHandlers6 handlers = {{Battle_UpdateLevelUpRowsState, Battle_DrawResultDrops, NULL, NULL, Battle_UpdateResultPanelState, func_801F097C}};
 
     handlers.modes[g_UIPanelCurrent->mode]();
 }
 
+/* func_801EFE10 */
 MATCH static void Battle_UpdateLevelUpRowsState(void) {
     Callback handlers[2];
 
@@ -216,6 +218,7 @@ MATCH static void Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height) {
     Battle_DrawBlendedLine(x + 2, y + height, x + width - 3, y + height, r, g, b);
 }
 
+/* func_801F0650 */
 MATCH static void Battle_DrawResultDrops(void) {
     u8  slot;
     u16 item;
@@ -233,16 +236,19 @@ MATCH static void Battle_DrawResultDrops(void) {
     }
 }
 
+/* func_801F0768 */
 MATCH static void Battle_UpdateResultPanelState(void) {
     Callback table[2] = {Battle_ResultPanelAdvance, Battle_DrawResultText};
 
     table[BATTLE_PANEL_TASK->state]();
 }
 
+/* func_801F07C0 */
 MATCH static void Battle_ResultPanelAdvance(void) {
     g_UIPanelCurrent->state += 1;
 }
 
+/* func_801F07E0 */
 MATCH static void Battle_DrawResultText(void) {
     u8  i;
     u8  y;

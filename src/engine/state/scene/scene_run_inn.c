@@ -1,5 +1,6 @@
 #include "engine/game/00/game_00.h"
 
+/* func_801A802C */
 MATCH void Scene_RunInn(void) {
     u16 id;
 

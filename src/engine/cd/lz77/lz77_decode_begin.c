@@ -3,6 +3,7 @@
 /* HAND_ASM: leaf with `$t0`-`$t2` allocation and `ori` addresses no profile reproduces. */
 #if HAND_ASM_MODEL
 /* C model, run by tools/tests/test_lz77_model.py. In: `$a0` destination. Out: the context D_800327A0 holds the destination, the input cursor 6 bytes into the scratchpad (past the entry prefix), the window end, the copy entry and a cleared state. */
+/* func_80164028 */
 HAND_ASM void LZ77_DecodeBegin(u8* dest) {
     EMIDecodeContext* ctx;
 

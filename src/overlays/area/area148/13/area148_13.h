@@ -44,7 +44,9 @@ extern SceneTrigger        D_801F615C[];
 extern Callback            g_AreaLiftBeamModeHandlers[];
 /* The trail step of each follower per walk phase, and the cell offset of a
  * trail step by facing block: one winding around the walking leader. */
+/* D_801F616C */
 extern s8                  g_PartyTrailStep[10][2];
+/* D_801F6180 */
 extern s8                  g_PartyTrailOffset[32][2];
 
 /* The setup step the selector enters. */

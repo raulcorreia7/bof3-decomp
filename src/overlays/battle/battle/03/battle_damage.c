@@ -290,6 +290,7 @@ MATCH static u32 Battle_RollHitOnEnemy(s16 damage, u8 attacker, u8 target) {
     return 0;
 }
 
+/* func_801DCAD8 */
 MATCH static u32 Battle_RollBaseDamage(u8 attacker_slot, u8 target_slot, u8 skip_reduction) {
     s32 damage;
     s32 band;

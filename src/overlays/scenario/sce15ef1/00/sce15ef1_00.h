@@ -36,6 +36,7 @@ extern u8        D_801D40AC;
 extern u16*      D_801D40B0;
 extern TrailDot* D_801D40B4;
 
+/* D_801D3B28 */
 extern SpinEffect g_WorldSpins[];
 
 /* func_801D147C */

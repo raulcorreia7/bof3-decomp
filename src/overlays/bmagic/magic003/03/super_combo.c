@@ -629,21 +629,29 @@ MATCH static void BMagic_SuperComboDrawBox(s32 box_index) {
 /* func_801F0A28 */
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
+/* D_801EEC04 */
 static const StepHandlers5 s_BMagicSuperComboStrikeStepHandlers = {
     {BMagic_SuperComboStrikeStart, BMagic_SuperComboStrikeJump, BMagic_SuperComboStrikeHit, BMagic_SuperComboStrikeReturn, BMagic_SuperComboStrikeEnd}};
 
+/* D_801EEC18 */
 static const StepHandlers4 s_BMagicSuperComboAfterimageStepHandlers = {
     {BMagic_SuperComboAfterimageStart, BMagic_SuperComboAfterimageJump, BMagic_SuperComboAfterimageTurn, BMagic_SuperComboAfterimageEnd}};
 
+/* D_801F0A78 */
 RGBS8 g_BMagicSuperComboAfterimageTints[4] = {{8, -10, 31}, {4, -6, 31}, {0, 0, 31}, {0, 0, 0}};
 
+/* D_801F0A84 */
 u8 g_BMagicSuperComboPressTimes[20] = {60, 45, 30, 25, 20, 18, 16, 14, 12, 10, 9, 8, 7, 6, 5, 4, 3, 3, 3, 3};
 
+/* D_801F0A98 */
 u8 g_BMagicSuperComboButtonMasks[4] = {32, 64, 16, 128};
 
+/* D_801F0A9C */
 u8 g_BMagicSuperComboLabelLengths[4] = {9, 5, 4, 4};
 
+/* D_801F0AA0 */
 u8 g_BMagicSuperComboLabels[4][13] = {
     {255, 72, 73, 84, 255, 67, 79, 77, 66, 79, 64, 64, 0}, {82, 69, 65, 68, 89, 0, 1, 2, 3, 4, 5, 6, 7}, {71, 79, 64, 64, 0, 1, 2, 3, 4, 5, 6, 7, 8}, {77, 73, 83, 83, 0, 1, 2, 3, 4, 5, 6, 7, 8}};
 
+/* D_801F0AD4 */
 u8 g_BMagicSuperComboButtonCluts[4] = {32, 16, 96, 80};

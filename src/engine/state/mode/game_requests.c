@@ -19,6 +19,7 @@ MATCH bool Game_LeaderSwitchRequest(void) {
 
 /* func_801B5758 */
 /* Opens the field menu on the menu button; true when requested. */
+/* func_801B5758 */
 MATCH bool Game_MenuRequestField(void) {
     if (g_PadStates[0].pressed & g_InputMasks[FIELD_INPUT_MENU]) {
         if (!(g_Game.flags & GAME_FLAG_MENU_LOCK)) {
@@ -48,6 +49,7 @@ MATCH static s32 func_801B57F8(void) {
 
 /* func_801B5884 */
 /* Starts the camera look state on the view button; true when requested. */
+/* func_801B5884 */
 MATCH bool Game_CameraLookRequest(void) {
     if (!(g_Game.flags & 0x2000) && (g_Game.input & g_InputMasks[FIELD_INPUT_VIEW])) {
         g_GameStateIndex = GAME_REQUEST_CAMERA_LOOK;
@@ -61,6 +63,7 @@ MATCH bool Game_CameraLookRequest(void) {
 
 /* func_801B5910 */
 /* Starts the scene camera state unless the area load flags forbid it; true when requested. */
+/* func_801B5910 */
 MATCH bool Game_SceneCameraRequest(void) {
     if (!(g_Game.flags & 0x2000)) {
         if (!(g_GameRequestFlags & (AREA_LOAD_FLAG_WORLD_MAP | AREA_LOAD_FLAG_FISHING | AREA_LOAD_FLAG_NO_ACTOR_SCRIPT | AREA_LOAD_FLAG_SHOP)) && (g_PadStates[0].pressed & PADstart)) {

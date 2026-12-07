@@ -62,6 +62,7 @@ MATCH static void func_801F2DAC(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Area_DrawScreenTint.inc.c"
 
+/* func_801F2DE0 */
 MATCH void Area_DrawScreenTint(void) {
     Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
@@ -182,6 +183,7 @@ MATCH void func_801F32D4(void) {
 }
 
 /* Runs the lift scene: shifts the area by 20 units, then changes area. */
+/* func_801F3460 */
 MATCH static void Area_SceneRunEvent(void) {
     s8* step;
     u16 height;
@@ -283,4 +285,5 @@ MATCH static void Area_LiftRideInit(void) {
     }
 }
 
+/* D_801F4580 */
 Callback g_AreaSubStepHandlers[4] = {func_801F2F40, func_801F2FC4, func_801F3068, func_801F3108};

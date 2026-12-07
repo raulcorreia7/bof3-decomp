@@ -79,8 +79,10 @@ MATCH static void BMagic_RestLighten(void) {
     }
 }
 
+/* func_801EF344 */
 MATCH static void Effect_PlayOnce_801EF344(void) {
     BATTLE_PLAY_ONCE();
 }
 
+/* D_801EEC14 */
 static const StepHandlers4 g_BMagicRestTaskBStepHandlers = {{Effect_StartPaletteFade, func_801EF0F8, BMagic_RestLighten, Effect_PlayOnce_801EF344}};

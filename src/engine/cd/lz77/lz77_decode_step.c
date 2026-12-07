@@ -14,6 +14,7 @@ typedef enum Lz77DecoderState {
 
 /* Copy kernel: copies count bytes forward and returns the advanced destination. */
 
+/* func_80164064 */
 HAND_ASM s32 LZ77_DecodeStep(void) {
     EMIDecodeContext* ctx;
     u8*               dest;

@@ -2,6 +2,7 @@
 
 #include "slus.h"
 
+/* D_80149800 */
 const char g_LogoExePath[0x14] = "\\LOGO\\LOGO.EXE;1\0\0\0\0";
 
 /* Exception monitor labels and diagnostics. */

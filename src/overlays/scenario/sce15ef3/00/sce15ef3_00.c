@@ -519,8 +519,13 @@ MATCH static void Scene_DrawRedFade(u8 red) {
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_ScanBars.inc.c"
 
+/* D_801D27CC */
 Callback g_SceneScenario15RedGradientModeHandlers[3] = {Scene_Scenario15RedGradientStart, Scene_Scenario15RedGradientFadeIn, Scene_Scenario15RedGradientFadeOut};
+/* D_801D27D8 */
 Callback g_SceneScenario15PillarModeHandlers[5]      = {Scene_Scenario15PillarStart, Scene_Scenario15PillarRise, Scene_StepAdvanceActorMode, func_801D1028, Scene_ClearActor_801D1048};
+/* D_801D27EC */
 Callback g_SceneScenario15BeamModeHandlers[5]        = {Scene_Scenario15BeamStart, Scene_Scenario15BeamDrop, Scene_Scenario15BeamOpen, Scene_Scenario15BeamClose, Scene_Scenario15BeamShrink};
+/* D_801D2800 */
 Callback g_SceneScenario15RedFadeModeHandlers[3]     = {Scene_Scenario15RedFadeStart, Scene_Scenario15RedFadeIn, Scene_Scenario15RedFadeOut};
+/* D_801D280C */
 Callback g_SceneScenario15ScanModeHandlers[3]        = {Scene_EndScan, Scene_Scenario15ScanSpawn, Scene_ClearActor_801D16BC};

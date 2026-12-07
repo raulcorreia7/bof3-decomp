@@ -17,6 +17,7 @@ static void Fairy_LoseRandomFairy(void);
 /* ABI view: the callee truncates its count to u8, but this caller keeps the
  * word result (`move` before the explicit & 0xFF) as retail does. */
 
+/* func_801EECA4 */
 MATCH void Fairy_InitVillage(void) {
     s32 active_count;
     s32 i;
@@ -60,6 +61,7 @@ MATCH void Fairy_InitVillage(void) {
     Fairy_StartJobs();
 }
 
+/* func_801EEDF8 */
 MATCH static void Fairy_AddRooms(void) {
     s32 flags;
     s32 index;
@@ -626,6 +628,7 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
     return more_group_rows;
 }
 
+/* func_801F00D4 */
 MATCH static void Fairy_JoinVillage(void) {
     u32* count_ptr;
     /* FAKE: keeps the advanced destination pointer in v1. */

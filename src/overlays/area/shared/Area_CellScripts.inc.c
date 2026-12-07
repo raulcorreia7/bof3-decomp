@@ -1,4 +1,5 @@
 /* Selects the actor script for the current direction; verify both area images. */
+/* func_801F33E0 (area096), func_801F3450 (area095) */
 MATCH static void Area_StartDirectionalScript(Actor* actor) {
     u8 direction;
 

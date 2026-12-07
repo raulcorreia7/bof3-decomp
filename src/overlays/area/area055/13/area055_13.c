@@ -17,11 +17,13 @@ MATCH static s32 Area_AnswerMasterWisdomFruit(void) {
 }
 
 /* Area_RingSlotsStart */
+/* func_801F2C88 */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* Area_StepSceneModes */
+/* func_801F2CB8 */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }

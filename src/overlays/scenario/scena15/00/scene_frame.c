@@ -35,6 +35,7 @@ MATCH static void Scene_InitTaskArea(void) {
     SELF(Actor)->header.mode = SELF(Actor)->header.mode + 1;
 }
 
+/* func_801F6FCC */
 MATCH static void Scene_LightPillarGrow(void) {
     Scene_DrawLightPillar(SELF(Actor)->timer);
     if (g_FrameCount & 0x1) {
@@ -212,6 +213,7 @@ MATCH static void func_801F783C(void) {
     SELF(Actor)->header.mode = 1;
 }
 
+/* func_801F7900 */
 MATCH static void Scene_DarkenRun(void) {
     Scene_DrawDarkenLayer();
 }
@@ -314,6 +316,7 @@ MATCH static void func_801F7AEC(void) {
     }
 }
 
+/* func_801F7D1C */
 MATCH static void Scene_GlowFollow(void) {
     Vec2U16 pos;
 
@@ -329,6 +332,7 @@ MATCH static void Scene_GlowFollow(void) {
     }
 }
 
+/* func_801F7E2C */
 MATCH static void Scene_GlowFadeIn(void) {
     Vec2U16 pos;
 
@@ -350,6 +354,7 @@ MATCH static void Scene_GlowFadeIn(void) {
     }
 }
 
+/* func_801F7F5C */
 MATCH static void Scene_GlowFadeOut(void) {
     Vec2U16 pos;
 
@@ -367,6 +372,7 @@ MATCH static void Scene_GlowFadeOut(void) {
 }
 
 /* Draw the sprite quad in a fixed grey with the tint's red and green lifted into the lower vertices. */
+/* func_801F7FFC */
 MATCH static void Scene_GlowDrawBright(s16 x, s16 y) {
     POLY_GT4* prim;
     u8        red;
@@ -385,6 +391,7 @@ MATCH static void Scene_GlowDrawBright(s16 x, s16 y) {
 }
 
 /* Draw the 24 by 48 tinted sprite at the screen point, its texture window centred on the work record's screen position. */
+/* func_801F81D8 */
 MATCH static void Scene_GlowDraw(s16 x, s16 y) {
     POLY_GT4* prim;
     u8        red;
@@ -402,6 +409,7 @@ MATCH static void Scene_GlowDraw(s16 x, s16 y) {
     SCENA15_SPRITE_END(prim);
 }
 
+/* func_801F83AC */
 MATCH static void Scene_GlowProject(Vec2U16* out) {
     SVECTOR vec;
     long    depth;
@@ -461,6 +469,7 @@ MATCH static void Scene_TintFadeInStep(void) {
     Scene_TintPartyExceptRyu();
 }
 
+/* func_801F85F0 */
 MATCH static void Scene_DarkenPartyRun(void) {
     Scene_DrawDarkenLayer();
     Scene_TintPartyExceptRyu();
@@ -570,6 +579,7 @@ MATCH static void Scene_UpdateActorMode_801F8A5C(void) {
     SYS_DISPATCH_TASK(D_801FE5CC, mode, g_Self);
 }
 
+/* func_801F8AA0 */
 MATCH static void Scene_BandStart(void) {
     s32 cue;
 
@@ -604,10 +614,12 @@ MATCH static void Scene_BandStart(void) {
 
 #include "overlays/scenario/shared/Scene_AdvanceBandMotion.h"
 
+/* func_801F8BC4 */
 MATCH static void Scene_BandGrow(void) {
     SCENE_ADVANCE_BAND_MOTION(+, Scene_BandDrawLines);
 }
 
+/* func_801F8C78 */
 MATCH static void Scene_BandFlash(void) {
     MATRIX matrix;
     Actor* work;
@@ -674,6 +686,7 @@ MATCH static void func_801F8EA8(void) {
     }
 }
 
+/* func_801F8F4C */
 MATCH static void Scene_BandShrink(void) {
     SCENE_ADVANCE_BAND_MOTION(-, Scene_BandDrawLines);
 }
@@ -683,6 +696,7 @@ MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
+/* func_801F9020 */
 MATCH static void Scene_BandDrawLines(Coord* position, s32* step) {
     LINE_F4* line4;
     LINE_F2* line2;
@@ -746,6 +760,7 @@ MATCH static void Scene_BandDrawLines(Coord* position, s32* step) {
     }
 }
 
+/* func_801F92F0 */
 MATCH static void Scene_BandDrawFlash(Coord* position, s32* step) {
     POLY_F4* poly;
     s32*     delta;
@@ -853,6 +868,7 @@ MATCH static void func_801F9500(WorldPos* pos, s32* vx) {
     }
 }
 
+/* func_801F97CC */
 MATCH static void Scene_BandDrawWall(WorldPos* pos, s32* arg) {
     POLY_F4* poly;
     s32      point[3];
@@ -1152,6 +1168,7 @@ MATCH static void func_801FA6BC(u8 point) {
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_SpawnActor.inc.c"
 
+/* func_801FA854 */
 MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx){SCENE_SPAWN_ACTOR(D_801FE748)}
 
 /* func_801FA998 */
@@ -1547,8 +1564,10 @@ MATCH void func_801FAFA8(void) {
     }
 }
 
+/* D_801FE57C */
 Callback g_SceneEntityDispatch[5] = {Scene_InitTaskArea, Scene_LightPillarGrow, Scene_LightPillarHold, Scene_LightPillarFade, Scene_LightPillarEnd};
 
+/* D_801FE590 */
 Callback g_SceneActorModeHandlers[4] = {func_801F783C, Scene_DarkenRun, Scene_TintFadeOutStep, Scene_ModeIdle_801F79BC};
 Callback D_801FE5A0[4]               = {func_801F7AEC, Scene_GlowFollow, Scene_GlowFadeIn, Scene_GlowFadeOut};
 Callback D_801FE5B0[4]               = {Scene_PartySetup, Scene_TintFadeInStep, Scene_DarkenPartyRun, func_801F8618};

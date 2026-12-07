@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Decrements g_UIMessageStateTimer and clears g_UIMessageState when it reaches zero. */
+/* func_80150E14 */
 MATCH void UI_MessageTickChoiceTimer(void) {
     u8 frames_left;
 

@@ -1013,6 +1013,7 @@ MATCH static s8 Scene_Scenario14TestArriveTrigger(s32 x, s32 y) {
     return 0;
 }
 
+/* func_801FBD2C */
 MATCH static void Scene_JoinPartyRyuAdultReiNinaAdult(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_NINA_ADULT, CHAR_ID_REI, EMI_FAMILY_PL);
     g_Game.party_size = 0;
@@ -1021,10 +1022,12 @@ MATCH static void Scene_JoinPartyRyuAdultReiNinaAdult(void) {
     Party_MemberJoin(CHAR_ID_NINA_ADULT);
 }
 
+/* func_801FBD78 */
 MATCH static void Scene_SetPartyRyuAdultReiPeco(void) {
     SCENE_SET_PARTY_NO_RESTAGE(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_PECO);
 }
 
+/* func_801FBDC4 */
 MATCH static void Scene_SetPartyRyuAdultMomoPeco(void) {
     SCENE_SET_PARTY_NO_RESTAGE(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_PECO);
 }
@@ -1073,6 +1076,7 @@ MATCH static void Party_JoinRyuNinaMomoYoung(void) {
     D_80144F5F            = 5;
 }
 
+/* func_801FC020 */
 MATCH static void Scene_SetPartyRyuAdultGarrPeco(void) {
     SCENE_SET_PARTY(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_PECO);
 }

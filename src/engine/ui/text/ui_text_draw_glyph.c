@@ -23,6 +23,7 @@ ASSERT_SIZE(MessageWindowBlock, 0x14);
 #define GLYPH_RIGHT  ((u16)WINDOW->window.cue_counter + (WINDOW->window.text.x + 8))
 
 /* Draws one glyph of the message text at the window's text cursor in a palette colour, then advances the cursor. */
+/* func_80151E24 */
 MATCH void UI_TextDrawGlyph(s32 color, u8* text) {
     s32 height;
     s32 index;

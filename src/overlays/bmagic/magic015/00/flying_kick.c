@@ -111,6 +111,7 @@ MATCH static void BMagic_ChargeEnd_801EF594(void) {
     EFFECT_RESTORE_PALETTE_AND_RELEASE_ACTIVE();
 }
 
+/* func_801EF610 */
 MATCH static void Effect_StartPlaying_801EF610(void) {
     u16* flags;
 
@@ -163,6 +164,7 @@ MATCH static void BMagic_FlyingKickEnd(void) {
     }
 }
 
+/* func_801EF9B0 */
 MATCH static void Effect_StartPlaying_801EF9B0(void) {
     u16* flags;
 

@@ -245,4 +245,5 @@ MATCH static void BMagic_ThunderClapBoltDrawFlash(void) {
     }
 }
 
+/* D_801EFEE8 */
 Callback g_BMagicEffectModeHandlers[5] = {BMagic_ThunderClapBoltUpdate, BMagic_ThunderClapBoltStart, BMagic_ThunderClapBoltRise, BMagic_ThunderClapBoltFade, Effect_CountDownByTwoAndEnd};

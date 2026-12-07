@@ -356,6 +356,7 @@ void            Area_EncounterRollThreshold(u32 keep_armed);
 s8              Area_FindOverlappingActor(void);
 u8              Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas);
 extern Callback g_AreaStepHandlers[];
+/* D_801F33B4 (area021), D_801F362C (area010), D_801F3808 (area150), D_801F39FC (area193), D_801F3AD4 (area005), D_801F4AFC (area057), D_801F533C (area094), D_801F56C4 (area042), D_801F5CD8 (area049/14), D_801F6B1C (area077) */
 extern u16      g_AreaAnswerMessages[];
 
 #endif

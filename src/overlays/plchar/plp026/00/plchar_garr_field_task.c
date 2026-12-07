@@ -18,6 +18,7 @@ static s32 PlChar_FollowerInReach(u8 index);
 /* Shared code, placed here for link order. */
 #include "overlays/plchar/shared/PlChar_RunGarrFieldTask.inc.c"
 
+/* func_801CF37C */
 MATCH void PlChar_RunGarrFieldTask(void) {
     PLCHAR_RUN_GARR_FIELD_TASK(func_801CF808);
 }

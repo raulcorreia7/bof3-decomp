@@ -801,4 +801,5 @@ MATCH static void Area_ColonyDrawGradient(void) {
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_G4));
 }
 
+/* D_801F5434 */
 Callback g_AreaModeHandlers[2] = {func_801F2CD4, func_801F2D44};

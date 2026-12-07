@@ -1,6 +1,7 @@
 /* sce15ef0: one source file; the bytes show no boundary inside this image. */
 #include "sce15ef0_00.h"
 
+/* D_801D0C00 */
 const u32 g_SceneOverlayHeader = 0X011A;
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"

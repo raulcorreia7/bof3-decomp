@@ -231,11 +231,15 @@ MATCH static void BMagic_BoneDartShadowFade(void) {
     }
 }
 
+/* func_801EF8A4 */
 MATCH static void Effect_TickDownAndClear_801EF8A4(void) {
     EFFECT_TICK_DOWN_AND_CLEAR();
 }
 
+/* D_801EF8D8 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_BoneDartShaftUpdate};
 
+/* D_801EF8DC */
 static Callback s_BMagicBoneDartShaftHandlers[4]  = {BMagic_BoneDartShadowUpdate, BMagic_BoneDartShaftStart, BMagic_BoneDartShaftFly, BMagic_BoneDartShaftBounce};
+/* D_801EF8EC */
 static Callback s_BMagicBoneDartShadowHandlers[5] = {Effect_TickDownAndClear, BMagic_BoneDartShadowStart, BMagic_BoneDartShadowFollow, BMagic_BoneDartShadowFade, Effect_TickDownAndClear_801EF8A4};

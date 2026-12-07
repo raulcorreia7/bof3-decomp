@@ -223,6 +223,7 @@ MATCH static void func_801EFE04(s16 band_height, s16 radius, u16 jitter_mask) {
     }
 }
 
+/* func_801F0568 */
 MATCH void Effect_DrawBolt(void) {
     LINE_G2* prim;
     s16*     d;

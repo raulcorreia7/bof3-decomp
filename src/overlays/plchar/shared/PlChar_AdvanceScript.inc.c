@@ -1,4 +1,5 @@
 /* Advances the character's script phase: the work byte at +0x0B selects idle (0), the select-and-advance step (1) or the finished-scene check (anything else). */
+/* func_801CEC30 (plp012, plp015, plp016, plp025, plp026, plp034, plp056), func_801CED80 (plp478), func_801CF160 (plp578), func_801CF35C (plp278, plp27a), func_801CF37C (plp457), func_801CF578 (plp247), func_801CF958 (plp257), func_801CFC0C (plp678), func_801CFE28 (plp467), func_801D0208 (plp567), func_801D0404 (plp267) */
 MATCH void PlChar_AdvanceScript(void) {
     u8 done;
 

@@ -7,6 +7,7 @@
     Party_MemberJoin(CHAR_ID_MOMO);                                                 \
     Party_LoadPalettes()
 
+/* func_801FAB74 (scena11), func_801FCDE0 (scena12), func_801FDD7C (scena09) */
 MATCH void Scene_JoinAdultNinaMomo(void) {
     SCENE_JOIN_ADULT_NINA_AND_MOMO();
 }

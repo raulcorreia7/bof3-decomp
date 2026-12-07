@@ -191,10 +191,12 @@ MATCH void Battle_SetTextActionName(u32 action_index, s8 queue_type) {
 /* Per-battler selector byte table and ability-template records (stride 0xA4).
  */
 
+/* func_801DE9A8 */
 MATCH void Battle_SetTextPartyName(u32 party_slot) {
     SYS_CopyString(g_TextVariables[0], (u8*)g_Characters[g_CharSlot[g_Game.members[(party_slot & BYTE_MASK)].chr.character_id]].name, 5u);
 }
 
+/* func_801DEA18 */
 MATCH void Battle_SetTextEnemyName(u32 enemy_index) {
     SYS_CopyString(g_TextVariables[0], ENEMY_COMBATANT(enemy_index & BYTE_MASK).name, 8u);
 }
@@ -211,6 +213,7 @@ MATCH void Battle_ShowMessage(s32 message_slot) {
     Battle_SetSlotEvent(0u, 1u, 1u, 0u, 255u, table);
 }
 
+/* func_801DEAE0 */
 MATCH void Battle_PlayVictorySE(void) {
     u8  local_18[6];
     u32 x;
@@ -252,6 +255,7 @@ MATCH void Battle_QueueScriptMessage(u32 script_index, u32 event_index) {
     Battle_QueueEvent(2u, 0u, 0u, 45u, UI_MessageGetText(event_id));
 }
 
+/* func_801DEC28 */
 MATCH static void Battle_CopyTextPadded(u8* out, u8* text, s32 width, s32 max_chars) {
     s32 used;
     s32 pad;

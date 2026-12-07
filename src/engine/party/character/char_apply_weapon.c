@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Adds to the character's power and agility by the type-selected bytes of the 0x18-stride table Weapon.power and .weight, then by the weapon's own bonus to the stat block. */
+/* func_80165760 */
 MATCH void Char_ApplyWeapon(Character* character) {
     Character* record;
     Stats*     stats;

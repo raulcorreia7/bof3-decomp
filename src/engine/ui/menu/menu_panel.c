@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Copies the nine menu-panel handlers to the stack, then dispatches active panel tasks whose mode is at or above the current menu mode. */
+/* func_80158C80 */
 MATCH void UI_PanelUpdateTasks(void) {
     MenuPanelFuncs handlers;
     Callback*      funcs;
@@ -36,6 +37,7 @@ MATCH void UI_PanelUpdateTasks(void) {
 }
 
 /* Arms the panel task selected by the panel index and reports 0xFF when it is already armed, otherwise the panel index. */
+/* func_80158DB8 */
 MATCH u8 UI_PanelOpenTask(u8 panel_index, u8 panel) {
     u32 index;
 
@@ -59,6 +61,7 @@ MATCH void UI_PanelClear(void) {
 }
 
 /* Clears the 22 front-end slots field by field and the trailing flag byte g_UIPanelMode. */
+/* func_80158E50 */
 MATCH void UI_PanelResetTasks(void) {
     s32 i;
 
@@ -297,6 +300,7 @@ MATCH void UI_MessageShrinkPanel(void) {
 }
 
 /* When the front-end frame helper (UI_MessageUpdateLayout) reports zero, clears g_UIPanelMode and resets the menu panel task. */
+/* func_801598B8 */
 MATCH void UI_PanelClose(void) {
     if ((UI_MessageUpdateLayout() & BYTE_MASK) == 0) {
         g_UIPanelMode = 0;

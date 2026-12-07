@@ -21,6 +21,7 @@ typedef enum AreaSetupType {
 
 /* func_801A4BF8 */
 /* Runs one setup record of type 0x0 to 0xE; returns the next record. */
+/* func_801A4BF8 */
 MATCH u8* Area_RunSetupRecord(u8* script) {
     switch (script[0] >> 4) {
         case AREA_SETUP_TYPE_ACTOR:

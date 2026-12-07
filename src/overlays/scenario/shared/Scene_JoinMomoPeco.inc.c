@@ -7,6 +7,7 @@
     Party_MemberJoin(CHAR_ID_PECO);                                           \
     Party_LoadPalettes()
 
+/* func_801FAD1C (scena11), func_801FCF88 (scena12), func_801FDE80 (scena09) */
 MATCH void Scene_JoinMomoPeco(void) {
     SCENE_JOIN_MOMO_AND_PECO();
 }

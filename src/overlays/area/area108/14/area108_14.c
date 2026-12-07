@@ -396,6 +396,7 @@ MATCH static void Area_ZombieDragonDiscEnd(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Area_DrawScreenTint.inc.c"
 
+/* func_801F3BA0 */
 MATCH void Area_DrawScreenTint(void) {
     Screen_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
@@ -1009,7 +1010,9 @@ MATCH static void Area_SetCellsRaised(u8 raise) {
 MATCH static void Area_DoNothing(void) {
 }
 
+/* D_801F56E8 */
 Callback g_AreaZombieDragonShardsModeHandlers[3] = {Area_ZombieDragonShardsStart, Area_ZombieDragonShardsBurst, Area_ClearFollowerAndSelf};
 Callback D_801F56F4[2]                           = {Area_ZombieDragonShardFly, Area_ZombieDragonShardDrift};
+/* D_801F56FC */
 Callback g_AreaZombieDragonDiscModeHandlers[7]   = {
     func_801F36E8, Area_ZombieDragonDiscGrow, Area_ZombieDragonDiscHold, Area_ZombieDragonDiscShrink, Area_ZombieDragonDiscWaitCue, Area_ZombieDragonDiscFade, Area_ZombieDragonDiscEnd};

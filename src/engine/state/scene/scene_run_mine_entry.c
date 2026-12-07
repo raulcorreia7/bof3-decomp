@@ -3,6 +3,7 @@
 
 /* func_801A7E54 */
 /* Sets up the party, then requests the Dauna Mine area the event selection picks. */
+/* func_801A7E54 */
 MATCH void Scene_RunMineEntry(void) {
     u8* flag;
 

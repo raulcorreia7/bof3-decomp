@@ -1392,4 +1392,5 @@ MATCH static void Scene_Mode2Run(void) {
     }
 }
 
+/* D_801FDE10 */
 Callback g_SceneFrameHandlers[3] = {func_801FA698, Scene_ModeEnterArea, Scene_ModeRun};

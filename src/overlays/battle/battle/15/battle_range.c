@@ -4,6 +4,7 @@
 /* Makes the battler the current target, snapshots its stats and changes its stat multiplier
  * stat_index by the ability power unless the roll fails; restores the target and tells whether
  * the change landed. */
+/* func_800AED5C */
 MATCH u8 Battle_TryStatChange(s32 stat_index, u32 battler_index) {
     u8*         target;
     BattleTurn* saved_record;
@@ -100,6 +101,7 @@ MATCH void Battle_SelectActiveBattlerScript(s32 step, s32 payload) {
     SELF_SET(saved);
 }
 
+/* func_800AF014 */
 MATCH static void Battle_DrawScreenGradient(void) {
     POLY_G4* prim;
 
@@ -253,6 +255,7 @@ MATCH static s32 Battle_StepRangeTowardOffset(BattleRange* target, s32 step, s32
     return angle;
 }
 
+/* func_800AF550 */
 MATCH static s32 Battle_RangeStepToward(s32 target_x, s32 target_y, s32 step, s32 angle_offset) {
     BattleRange* work;
     s32          angle;

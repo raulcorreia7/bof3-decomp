@@ -65,11 +65,13 @@ MATCH static void func_801F4424(void) {
     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].link = ((s32)(-(((s32)g_CurrentActor - (s32)g_Actors) * 0xD79435E5)) >> 3);
 }
 
+/* func_801F450C */
 MATCH static void Area_AddCameraOffsetX20(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetX      = g_AreaCameraOffsetX + 0x14;
 }
 
+/* func_801F4534 */
 MATCH static void Area_SubCameraOffsetX20(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetX      = g_AreaCameraOffsetX - 0x14;

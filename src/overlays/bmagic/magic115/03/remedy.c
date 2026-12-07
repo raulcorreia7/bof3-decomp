@@ -214,11 +214,15 @@ MATCH static void func_801EF7F4(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
+/* func_801EF888 */
 MATCH static void Effect_TickDownAndClear_801EF888(void) {
     EFFECT_TICK_DOWN_AND_CLEAR();
 }
 
+/* D_801EF8BC */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_RemedyOrbitUpdate};
 
+/* D_801EF8C0 */
 static Callback s_BMagicRemedyOrbitHandlers[4] = {BMagic_RemedyMoteUpdate, BMagic_RemedyOrbitStart, BMagic_RemedyOrbit, BMagic_RemedyOrbitFade};
+/* D_801EF8D0 */
 static Callback s_BMagicRemedyMoteHandlers[5]  = {Effect_TickDownAndClear, BMagic_RemedyMoteStart, BMagic_RemedyMoteTick, func_801EF7F4, Effect_TickDownAndClear_801EF888};

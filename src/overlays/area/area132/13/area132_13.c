@@ -392,7 +392,9 @@ MATCH static void Area_ColonyDrawGradient(void) {
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_G4));
 }
 
+/* D_801F3DD8 */
 Callback g_AreaModeHandlers[3] = {Area_EffectStart, Area_SpawnPeriodicEffect, Area_DoNothing};
 Callback D_801F3DE4[2]         = {Area_RunStep, Area_UpdateStep_801F2F54};
+/* D_801F3DEC */
 Callback g_AreaStepHandlers[3] = {func_801F2E38, func_801F2E88, func_801F2F20};
 Callback D_801F3DF8[2]         = {func_801F2F98, func_801F3048};

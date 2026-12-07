@@ -214,5 +214,7 @@ MATCH void GFX_DrawColorFan(void* position, s32 radius, s32 colors) {
     Area_DrawRadialLight(position, radius, colors, 5);
 }
 
+/* D_801F4DF4 */
 Callback g_AreaBlackShipPulseModeHandlers[2]        = {Area_BlackShipPulseStart, Area_BlackShipPulseStep};
+/* D_801F4DFC */
 Callback g_AreaBlackShipPulseReleaseModeHandlers[2] = {Area_BlackShipPulseReleaseStart, Area_BlackShipPulseReleaseStep};

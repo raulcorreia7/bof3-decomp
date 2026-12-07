@@ -30,11 +30,13 @@ const char* D_801E5434[10] = {
     D_801E540C, D_801E5410, D_801E5414, D_801E5418, D_801E541C, D_801E5420, D_801E5424, D_801E5428, D_801E542C, D_801E5430,
 };
 
+/* D_801E545C */
 Callback g_InoculationSubStepHandlers[INOCULATION_STEP_COUNT] = {
     Menu_InoculationSlideIn,  Menu_InoculationChooseMember, Menu_InoculationChooseType,  Menu_InoculationConfirm,
     Menu_InoculationSlideOut, Menu_InoculationDoneMessage,  Menu_InoculationQuitMessage, Menu_InoculationRefuseMessage,
 };
 
+/* D_801E547C */
 SpriteRunPart g_MenuCharacterFrameSprites[47] = {
     {0, 0, 0},
     {0, 2, 2},
@@ -85,20 +87,24 @@ SpriteRunPart g_MenuCharacterFrameSprites[47] = {
     {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E550C */
 SpriteRunPart g_MenuStatFrameLeft[14] = {
     {0, 0, 15}, {0, 1, 16}, {0, 2, 16}, {0, 3, 16}, {0, 4, 16}, {0, 5, 17}, {1, 0, 9}, {1, 1, 10}, {1, 2, 10}, {1, 3, 10}, {1, 4, 10}, {1, 5, 11}, {1, 6, 12}, {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E5538 */
 SpriteRunPart g_MenuStatFrameMiddle[3] = {
     {2, 0, 13},
     {2, 5, 14},
     {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E5544 */
 SpriteRunPart g_MenuStatFrameRight[8] = {
     {18, 0, 18}, {18, 1, 16}, {18, 2, 16}, {18, 3, 16}, {18, 4, 16}, {18, 5, 19}, {19, 0, 49}, {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E555C */
 SpriteRunPart g_MenuCaptionLeft[4] = {
     {0, 0, 40},
     {0, 1, 43},
@@ -106,12 +112,14 @@ SpriteRunPart g_MenuCaptionLeft[4] = {
     {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E5568 */
 SpriteRunPart g_MenuCaptionMiddle[3] = {
     {1, 0, 41},
     {1, 2, 46},
     {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E5574 */
 SpriteRunPart g_MenuCaptionRight[4] = {
     {12, 0, 42},
     {12, 1, 44},
@@ -119,36 +127,44 @@ SpriteRunPart g_MenuCaptionRight[4] = {
     {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E5580 */
 SpriteRunPart g_MenuClockCaption[6] = {
     {0, 0, 48}, {0, 2, 45}, {1, 2, 46}, {2, 2, 46}, {3, 2, 46}, {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E5594 */
 SpriteRunPart g_MenuFormationFrameLeft[11] = {
     {0, 0, 28}, {0, 1, 29}, {0, 2, 29}, {0, 3, 29}, {0, 4, 36}, {1, 0, 9}, {1, 1, 10}, {1, 2, 10}, {1, 3, 10}, {1, 4, 37}, {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E55B8 */
 SpriteRunPart g_MenuFormationFrameMiddle[3] = {
     {2, 0, 13},
     {2, 4, 38},
     {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E55C4 */
 SpriteRunPart g_MenuFormationFrameRight[7] = {
     {8, 0, 18}, {8, 1, 16}, {8, 2, 16}, {8, 3, 16}, {8, 4, 39}, {9, 0, 49}, {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E55DC */
 SpriteRunPart g_MenuCommandFrame[8] = {
     {0, 0, 50}, {0, 2, 51}, {1, 2, 52}, {2, 2, 52}, {3, 2, 52}, {4, 2, 52}, {5, 2, 53}, {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E55F4 */
 SpriteRunPart g_MenuCommandFrameSelected[8] = {
     {0, 0, 54}, {0, 2, 55}, {1, 2, 56}, {2, 2, 56}, {3, 2, 56}, {4, 2, 56}, {5, 2, 57}, {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E560C */
 SpriteRunPart g_MenuEquipCompareSprites[14] = {
     {0, 0, 11}, {1, 0, 12}, {4, 0, 1}, {5, 0, 1}, {6, 0, 1}, {7, 0, 1}, {8, 0, 1}, {9, 0, 1}, {10, 0, 1}, {11, 0, 1}, {12, 0, 9}, {14, 0, 10}, {15, 0, 3}, {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E5638 */
 SpriteRunPart g_MenuListTab2OffSprites[4] = {
     {0, 0, 11},
     {1, 0, 20},
@@ -156,6 +172,7 @@ SpriteRunPart g_MenuListTab2OffSprites[4] = {
     {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E5644 */
 SpriteRunPart g_MenuInventoryTab1OffSprites[4] = {
     {15, 0, 9},
     {17, 0, 10},
@@ -163,6 +180,7 @@ SpriteRunPart g_MenuInventoryTab1OffSprites[4] = {
     {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E5650 */
 SpriteRunPart g_MenuListTab2OnSprites[4] = {
     {0, 0, 11},
     {1, 0, 45},
@@ -170,6 +188,7 @@ SpriteRunPart g_MenuListTab2OnSprites[4] = {
     {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E565C */
 SpriteRunPart g_MenuInventoryTab1OnSprites[4] = {
     {15, 0, 9},
     {17, 0, 10},
@@ -177,6 +196,7 @@ SpriteRunPart g_MenuInventoryTab1OnSprites[4] = {
     {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E5668 */
 SpriteRunPart g_MenuListTab1OffSprites[4] = {
     {15, 0, 9},
     {17, 0, 10},
@@ -184,6 +204,7 @@ SpriteRunPart g_MenuListTab1OffSprites[4] = {
     {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E5674 */
 SpriteRunPart g_MenuListTab1OnSprites[4] = {
     {15, 0, 9},
     {17, 0, 10},
@@ -191,11 +212,13 @@ SpriteRunPart g_MenuListTab1OnSprites[4] = {
     {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E5680 */
 SpriteRunPart g_MenuExperienceSprites[30] = {
     {0, 0, 11}, {1, 0, 12}, {4, 0, 1}, {5, 0, 1}, {6, 0, 1}, {7, 0, 1}, {8, 0, 1}, {9, 0, 1}, {10, 0, 9}, {12, 0, 10}, {13, 0, 3}, {0, 3, 4},  {0, 4, 4},  {13, 3, 8}, {13, 4, 8},
     {0, 5, 5},  {1, 5, 6},  {2, 5, 6}, {3, 5, 6}, {4, 5, 6}, {5, 5, 6}, {6, 5, 6}, {7, 5, 6}, {8, 5, 6},  {9, 5, 6},   {10, 5, 6}, {11, 5, 6}, {12, 5, 6}, {13, 5, 7}, {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E56DC */
 SpriteRunPart g_MenuEquipStatSprites[30] = {
     {0, 0, 23},  {1, 0, 24},  {2, 0, 24},  {3, 0, 24},  {4, 0, 24},  {5, 0, 25},  {6, 0, 26},  {7, 0, 26},  {8, 0, 27},  {9, 0, 9},
     {9, 1, 10},  {9, 2, 10},  {9, 3, 10},  {9, 4, 10},  {9, 5, 11},  {9, 6, 12},  {10, 0, 13}, {10, 5, 14}, {11, 0, 13}, {11, 5, 14},
@@ -203,6 +226,7 @@ SpriteRunPart g_MenuEquipStatSprites[30] = {
 };
 
 /* clang-format off */
+/* D_801E5738 */
 SpriteRunPart g_SaveSlotFrameSprites[73] = {
     {0, 0, 0}, {3, 0, 1}, {4, 0, 1}, {5, 0, 1},
     {6, 0, 1}, {7, 0, 1}, {8, 0, 1}, {9, 0, 1},

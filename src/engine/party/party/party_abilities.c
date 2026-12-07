@@ -1,5 +1,6 @@
 #include "engine/slus/slus.h"
 
+/* func_80166AE4 */
 MATCH u8* Party_GetAbilities(u32 formation_index, u32 ability_type, u32 mode) {
     Character* record;
     u32        slot;

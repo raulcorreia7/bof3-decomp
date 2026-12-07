@@ -1,4 +1,5 @@
 /* Moves the effect outward along its angle, raises it, and advances the step when the counter ends; verify every image after a change. */
+/* func_801EFBC4 (magic169), func_801EFC30 (magic076) */
 MATCH static void Effect_SpreadAlongAngleAndStep(void) {
     s32  phase;
     s32  b;
@@ -24,6 +25,7 @@ MATCH static void Effect_SpreadAlongAngleAndStep(void) {
 }
 
 /* Moves the effect outward along its angle, raises it, and clears the actor when the counter ends; verify every image after a change. */
+/* func_801EFCF4 (magic169), func_801EFD60 (magic076) */
 MATCH static void Effect_SpreadAlongAngleAndClear(void) {
     s32  phase;
     s32  b;
@@ -52,6 +54,7 @@ MATCH static void Effect_SpreadAlongAngleAndClear(void) {
 }
 
 /* Draws the ring of eight Gouraud triangles around the effect position, shaded by the work bytes 0x5D to 0x5F. */
+/* func_801EFE3C (magic169), func_801EFEA8 (magic076) */
 MATCH static void BMagic_DrawRingTriangles(void) {
     POLY_G3* prim;
     s16      i;
@@ -79,6 +82,7 @@ MATCH static void BMagic_DrawRingTriangles(void) {
 }
 
 /* Draws the ring of eight Gouraud quads around the effect position, shaded by the work bytes 0x5D to 0x5F. */
+/* func_801F0090 (magic169), func_801F00FC (magic076) */
 MATCH static void BMagic_DrawRingQuads(void) {
     POLY_G4* prim;
     s16      i;

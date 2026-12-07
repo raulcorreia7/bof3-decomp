@@ -9,6 +9,7 @@
     g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;          \
     Effect_Reset()
 
+/* func_800C1AEC (boss050), func_801EEDE4 (magic145), func_801EEF58 (magic010), func_801EEFB8 (magic117), func_801EF004 (magic146), func_801EF010 (magic008), func_801EF200 (magic015), func_801EF350 (magic020) */
 MATCH void Effect_PlayOnce(void) {
     BATTLE_PLAY_ONCE();
 }

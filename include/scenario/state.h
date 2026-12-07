@@ -52,6 +52,7 @@ ASSERT_SIZE(ScenarioState, 0x10);
 /* The scenario record the overlays switch on. */
 /* D_80146870 */
 /* The byte nine bytes before g_ScenarioState; the field readers still name it by address. */
+/* D_80146870 */
 extern ScenarioState g_ScenarioState; /* 0x80146870 */
 /* step and sub_step as one halfword (sub_step in the high byte); area085 and area105 compare the pair with one lhu. */
 #define SCENARIO_PROGRESS (*(u16*)&g_ScenarioState.step)

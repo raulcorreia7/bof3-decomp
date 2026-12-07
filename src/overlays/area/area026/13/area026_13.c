@@ -237,6 +237,7 @@ static const s32 D_801F340C[4] = {1, 1, -1, -1};
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
 
 /* Request codes for state 0/1, and the party-order byte table. */
+/* D_801F4CDC */
 static u16 g_AreaAnswerScriptMessages[2] = {0x0031, 0xFFFF};
 static u8  D_801F4CE0[4]                 = {0x1C, 0x00, 0x00, 0x1C};
 

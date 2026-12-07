@@ -25,6 +25,7 @@ MATCH static void func_801F2C50(void) {
     }
 }
 
+/* func_801F2C7C */
 MATCH static void Area_EndSaveOverlaySlide(void) {
     s32 x;
 
@@ -285,6 +286,7 @@ MATCH static void Area_DrawShadedRing(s32 x, s32 y, s32 radius, s32 shade) {
     } while (i < 64);
 }
 
+/* func_801F3EA0 */
 MATCH static void Area_EndSaveDiscDraw(s32 x, s32 y, s32 radius, u8 shade) {
     POLY_G3* prim;
     s32      i;

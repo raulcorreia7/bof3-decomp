@@ -9,6 +9,7 @@ s32         Char_GetExpForLevel(s32 character, s32 level);
 
 /* Stat glyph-row templates in this overlay. */
 
+/* func_801D1444 */
 MATCH void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index) {
     u8*        base;
     Character* entryp;
@@ -58,6 +59,7 @@ MATCH void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index) {
     UI_SpriteDrawRun(panel_x, panel_y, g_MenuStatFrameRight, 0);
 }
 
+/* func_801D177C */
 MATCH void Menu_DrawMasterPartyRow(u16 x, u16 y, u8 entry, u8 icon) {
     Character* record;
     u8*        base;
@@ -120,6 +122,7 @@ s32 Char_GetExpForLevel(s32 character, s32 level);
 
 /* Draws the experience line for character `char_id` at `level`, from the cumulative experience: the sum of the `exp` halfwords of the first `level` 8-byte LevelGrowth rows for that character in the level-growth table (0x318-byte character stride). */
 
+/* func_801D1B28 */
 MATCH void Menu_DrawExperienceLine(u16 x, u16 y, u8 char_id, u8 level, u32 exp) {
     LINE_F2* line;
     s16      x0;
@@ -201,6 +204,7 @@ MATCH void Menu_DrawSelectionBox(s32 x, s32 y, s32 width, s32 height, u8 color, 
 
 /* Panel atlas records: u, v, clut x, clut y (4-byte stride). */
 
+/* func_801D23A0 */
 MATCH void Menu_DrawPortrait(u16 x, u16 y, u8 sprite_id, u8 shade) {
     SPRT*               sprt;
     MenuPortraitSprite* entry;
@@ -243,6 +247,7 @@ MATCH void Menu_DrawPortrait(u16 x, u16 y, u8 sprite_id, u8 shade) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
+/* func_801D2520 */
 MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
     UI_DrawPanelIcon(x, y, u, v, clut, color);
 }

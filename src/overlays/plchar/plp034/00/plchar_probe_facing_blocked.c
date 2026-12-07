@@ -12,6 +12,7 @@ MATCH void PlChar_UpdateReiRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharReiRouteStepHandlers, step, g_Self);
 }
 
+/* func_801D0094 */
 MATCH void PlChar_StartTurnRei(void) {
     CHAR_START_TURN(CHARACTER_FACING_BACK, CHARACTER_FACING_AWAY);
 }

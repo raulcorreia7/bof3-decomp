@@ -1,4 +1,5 @@
 /* Draws one sprite at (x, y) from the four-byte (w, h, u0, v0) cell that sprite_id selects in AREA_HUD_SPRITE_CELLS. */
+/* func_801F389C (area152), func_801F390C (area033), func_801F3948 (area151), func_801F39D8 (area016, area045), func_801F39DC (area115), func_801F39F0 (area121), func_801F3A0C (area087), func_801F3A10 (area065), func_801F3A9C (area104), func_801F453C (area088) */
 MATCH void Area_DrawHUDSprite(s32 x, s32 y, u32 sprite_id) {
     SPRT* sprt;
     s32   tpage;
@@ -17,6 +18,7 @@ MATCH void Area_DrawHUDSprite(s32 x, s32 y, u32 sprite_id) {
 }
 
 /* Queues the area screen overlay at (x, y): one sprite per pad mask hit through AREA_HUD_MASK_TABLE, then the gradient diamond. */
+/* func_801F39C4 (area152), func_801F3A34 (area033), func_801F3A70 (area151), func_801F3B00 (area016, area045), func_801F3B04 (area115), func_801F3B18 (area121), func_801F3B34 (area087), func_801F3B38 (area065), func_801F3BC4 (area104), func_801F4664 (area088) */
 MATCH void Area_DrawHUD(s16 x, s16 y) {
     s32 i;
     s32 type;

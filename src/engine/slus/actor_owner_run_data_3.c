@@ -3,6 +3,7 @@
 #include "slus.h"
 /* Route, step and lookup tables of the resident executable. */
 
+/* D_80181AC0 */
 const Offset2 g_FacingOffsets[8] = {
     {-2048, -2048}, {0, -2048}, {1024, -1024}, {2048, 0}, {2048, 2048}, {0, 2048}, {-1024, 1024}, {-2048, 0},
 };
@@ -12,6 +13,7 @@ const s8 D_80181B00[8][2] = {
     {-1, -1}, {0, -1}, {1, -1}, {1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0},
 };
 
+/* D_80181B10 */
 const u8 g_CharSlot[12] = {
     0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x00, 0x01, 0x00, 0x07, 0x00,
 };
@@ -29,18 +31,22 @@ const u8 D_80181B34[20][3] = {
     {2, 7, 8}, {2, 7, 10}, {3, 4, 9}, {4, 5, 7}, {4, 6, 7}, {4, 7, 8}, {5, 6, 7}, {5, 7, 8}, {6, 7, 8}, {0, 0, 0},
 };
 
+/* D_80181B70 */
 const s16 g_AreaClimbHeightOffsets[12] = {
     128, 192, 448, 128, 384, 384, 128, 384, 384, 128, 128, 0,
 };
 
+/* D_80181B88 */
 const u8 g_AreaClimbRiseSteps[12] = {
     0x20, 0x20, 0x30, 0x20, 0x30, 0x30, 0x20, 0x30, 0x30, 0x20, 0x20, 0x00,
 };
 
+/* D_80181B94 */
 const Offset2 g_FacingStepOffsets[8] = {
     {-32768, -32768}, {0, -32768}, {32768, -32768}, {32768, 0}, {32768, 32768}, {0, 32768}, {-32768, 32768}, {-32768, 0},
 };
 
+/* D_80181BD4 */
 const u8 g_RouteSpeedScale[8] = {
     0x00, 0x01, 0x02, 0x04, 0x08, 0x10, 0x00, 0x00,
 };
@@ -99,6 +105,7 @@ const s32 D_80181CA8[30][2] = {
 };
 
 /* Stride 2 at [character_id * 2] in func_801E1BA8, and byte runs at fixed offsets from 0x18 in the same function. needs: type, the run table. */
+/* D_80181D98 */
 const u8 s_LoaderRecordBytes[168] = {
     0x03, 0x1E, 0x03, 0x1E, 0x08, 0x32, 0x03, 0x1E, 0x03, 0x32, 0x03, 0x32, 0x03, 0x1E, 0x03, 0x32, 0x03, 0x2C, 0x03, 0x1E, 0x03, 0x1E, 0x00, 0x00, 0x13, 0x01, 0x03, 0xFF,
     0x01, 0x02, 0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x3A, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x64, 0x08, 0x01, 0x13, 0x00, 0x00, 0x00, 0x00, 0x7F, 0x08, 0x01, 0x7E,

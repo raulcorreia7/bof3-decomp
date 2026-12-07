@@ -23,6 +23,7 @@ MATCH void Battle_StartCommands(void) {
 
 /* Starts the next queued battler: walks the live battler cursors, arms the
  * first one whose row is idle and queues its action step. */
+/* func_801D1D10 */
 MATCH void Battle_NextCommandMember(void) {
     s8* cursor;
     s8* slot;
@@ -69,6 +70,7 @@ MATCH void Battle_NextCommandMember(void) {
 /* func_801D1E8C */
 /* Reads the pad on the command menu: cancel steps back to the previous member's command,
  * confirm or a second press of the same entry opens it, select opens the party panels. */
+/* func_801D1E8C */
 MATCH void Battle_ReadCommandMenu(void) {
     PartyMember* member;
     u32          damage_flags;

@@ -330,6 +330,7 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
     }
 }
 
+/* D_801F0078 */
 static Callback s_BMagicKyrieMoteStepHandlers[2] = {BMagic_KyrieMoteStart, BMagic_KyrieMoteDrift};
 
 u8 D_801F0080[16][2] = {{8, 8}, {16, 8}, {24, 8}, {32, 8}, {8, 16}, {16, 16}, {24, 16}, {32, 16}, {8, 24}, {16, 24}, {24, 24}, {32, 24}, {8, 32}, {16, 32}, {24, 32}, {32, 32}};

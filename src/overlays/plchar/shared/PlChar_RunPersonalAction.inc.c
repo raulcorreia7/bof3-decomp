@@ -1,6 +1,7 @@
 /* Runs the personal action's target step. Check every including image after changes. */
 /* Each image defines CHAR_CELL_PROBE as its map-cell probe and CHAR_PERSONAL_ACTION_HAS_CUE for its action's cue. */
 
+/* func_801CE7B8 (plp349, plp678), func_801CE9D4 (plp467), func_801CEDB4 (plp567), func_801CEFB0 (plp267), func_801CF4E0 (plp034), func_801CF8B4 (plp016), func_801CFADC (plp056), func_801CFCD8 (plp026) */
 MATCH void PlChar_RunPersonalAction(void) {
     s32 cell_x;
     s32 cell_y;

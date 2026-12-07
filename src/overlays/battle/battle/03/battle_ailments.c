@@ -218,6 +218,7 @@ MATCH void Battle_DispatchAilmentMode(void) {
     handlers.steps[SELF(PartyMember)->header.mode]();
 }
 
+/* func_801E7528 */
 MATCH void Battle_GhostStart(void) {
     u8* work;
 
@@ -226,10 +227,12 @@ MATCH void Battle_GhostStart(void) {
     *work                         = (*work + 1);
 }
 
+/* func_801E7558 */
 MATCH void Battle_GhostWait(void) {
     Battle_DrainWorkCounter();
 }
 
+/* func_801E75B0 */
 MATCH void Battle_GhostLoad(void) {
     u32 slot;
 
@@ -254,6 +257,7 @@ MATCH void Battle_GhostLoad(void) {
  * tables and cursors for its slot, clears the record's low flag, then restores the previous record and advances its
  * counter.
  */
+/* func_801E7634 */
 MATCH void Battle_GhostApply(void) {
     PartyMember* saved;
 
@@ -276,6 +280,7 @@ MATCH void Battle_GhostApply(void) {
 /* clears one local work flag bit, then either integrates the local
  * velocity or resets the step and clears the selected record's pending flag.
  */
+/* func_801E7778 */
 MATCH void Battle_GhostGrow(void) {
     PartyMember* work;
     u8           flag;

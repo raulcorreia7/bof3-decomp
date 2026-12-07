@@ -160,6 +160,7 @@ MATCH void BMagic_AccessionGlowGrow(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_RiseUntilTimerZero.inc.c"
 
+/* func_801F1DC0 */
 MATCH static void Effect_SetActorMatrix_801F1DC0(void) {
     SVECTOR pos;
     SVECTOR rot;
@@ -174,6 +175,7 @@ MATCH static void Effect_SetActorMatrix_801F1DC0(void) {
 #define GLOW_RING_OUTER g_ScratchPad.cells.halves[2]
 #define GLOW_RING_SHADE g_ScratchPad.cells.halves[5]
 
+/* func_801F1E70 */
 MATCH static void BMagic_DrawGlowRingInner(void) {
     POLY_G4* prim;
     long     depth;
@@ -211,6 +213,7 @@ MATCH static void BMagic_DrawGlowRingInner(void) {
 }
 
 /* The outer half of the glow ring: the ring from 64 to 128 past the effect radius, fading out at its outer edge. */
+/* func_801F2188 */
 MATCH static void BMagic_DrawGlowRingOuter(void) {
     POLY_G4* prim;
     long     depth;
@@ -247,10 +250,13 @@ MATCH static void BMagic_DrawGlowRingOuter(void) {
     }
 }
 
+/* D_801F24A4 */
 Callback g_BMagicEffectModeHandlers[5] = {BMagic_AccessionDomeUpdate, BMagic_AccessionRayUpdate, BMagic_AccessionBandUpdate, BMagic_AccessionGlowUpdate, BMagic_AccessionSequenceUpdate};
 
+/* D_801F24B8 */
 Callback g_BMagicAccessionDomeStepHandlers[6] = {BMagic_AccessionDomeStart, BMagic_AccessionDomeGrow, BMagic_AccessionDomeSpawnRays,
                                                  Effect_StepOnZeroTick,     BMagic_AccessionDomeDim,  BMagic_AccessionDomeEnd};
 
+/* D_801F24D0 */
 u8 g_BMagicAccessionRayAngles[16][2] = {{208, 80}, {64, 104}, {224, 112}, {16, 88},  {0, 96},  {32, 72},   {208, 88}, {48, 100},
                                         {208, 96}, {64, 72},  {24, 108},  {220, 88}, {16, 96}, {208, 110}, {32, 72},  {8, 112}};

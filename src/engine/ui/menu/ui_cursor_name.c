@@ -34,6 +34,7 @@ MATCH void UI_CursorDrawName(s32 line_x, s32 line_y, s32 line_length, s32 line_m
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 
+/* func_801AE2B0 */
 MATCH void UI_CursorDrawBox(s16 quad_x, s16 quad_y, s32 quad_width, s32 quad_height, u8 use_frame_shade) {
     POLY_F4* prim;
     u32      shade;

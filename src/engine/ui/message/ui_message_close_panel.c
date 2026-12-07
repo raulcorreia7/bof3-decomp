@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Closes the front-end panel. */
+/* func_801515A8 */
 MATCH void UI_MessageClosePanel(void) {
     u8 count;
 

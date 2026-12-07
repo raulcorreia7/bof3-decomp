@@ -33,6 +33,7 @@ static inline void Master_RequestMasterMessage(u8* state, s32 offset) {
 
 /* Sisyou step table: the seven step handlers Master_Start, Master_UpdateGreeting, Master_UpdateOffer, Master_UpdateEnroll, Master_UpdateQuit, Master_UpdateLesson and Menu_ApplyMasterMode, indexed by the step byte g_MenuMasterStep. */
 
+/* func_801D25D8 */
 MATCH static void Menu_UpdateMaster(void) {
     SYS_DISPATCH_BYTE(g_MasterMenuStepHandlers, g_MenuMasterStep);
 }
@@ -95,6 +96,7 @@ MATCH static void Master_UpdateOffer(void) {
 
 /* Panel-lock flag owned by the main executable. */
 
+/* func_801D27C8 */
 MATCH static void Master_StartOffer(void) {
     MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_OFFER));
     g_MenuMasterSubStep++;
@@ -395,6 +397,7 @@ MATCH static void Master_SetNameVariable(u32 entry) {
 
 /* func_801D3A24 */
 /* The learned-ability bits (g_LearnedAbilities) are read as g_SaveData bytes 0x6A8.. so their base relates to the selection's address. */
+/* func_801D3A24 */
 MATCH static void Master_LessonGrant(void) {
     s32 rec;
     u8  chr_master;
@@ -495,6 +498,7 @@ MATCH static void Master_LessonNext(void) {
 
 /* Work-entry stock list, its selector, and the per-entry stock table. */
 
+/* func_801D3ED0 */
 MATCH static void Menu_ApplyMasterMode(void) {
     u8 value;
 
@@ -512,6 +516,7 @@ MATCH static void Menu_ApplyMasterMode(void) {
 /* The overlay's data block, in retail address order. */
 
 /* Panel sprite frames handed to UI_SpriteDrawRun. */
+/* D_801D3F58 */
 SpriteRunPart g_MenuCharacterFrameSprites[47] = {
     {0, 0, 0},
     {0, 2, 2},
@@ -562,30 +567,40 @@ SpriteRunPart g_MenuCharacterFrameSprites[47] = {
     {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801D3FE8 */
 SpriteRunPart g_MenuStatFrameLeft[14] = {
     {0, 0, 15}, {0, 1, 16}, {0, 2, 16}, {0, 3, 16}, {0, 4, 16}, {0, 5, 17}, {1, 0, 9}, {1, 1, 10}, {1, 2, 10}, {1, 3, 10}, {1, 4, 10}, {1, 5, 11}, {1, 6, 12}, {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801D4014 */
 SpriteRunPart g_MenuStatFrameMiddle[3] = {
     {2, 0, 13},
     {2, 5, 14},
     {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801D4020 */
 SpriteRunPart g_MenuStatFrameRight[8] = {
     {18, 0, 18}, {18, 1, 16}, {18, 2, 16}, {18, 3, 16}, {18, 4, 16}, {18, 5, 19}, {19, 0, 49}, {0, 0, SPRITE_RUN_END},
 };
 
 /* Panel stat labels. */
+/* D_801D4038 */
 u8   g_MenuLabelPower[MASTER_MENU_LABEL_SIZE]          = "Pwr";
+/* D_801D403C */
 u8   g_MenuLabelDefense[MASTER_MENU_LABEL_SIZE]        = "Def";
+/* D_801D4040 */
 u8   g_MenuLabelIntelligence[MASTER_MENU_LABEL_SIZE]   = "Int";
+/* D_801D4044 */
 u8   g_MenuLabelAgility[MASTER_MENU_LABEL_SIZE]        = "Agl";
+/* D_801D4048 */
 char g_MenuLabelPoison[MASTER_MENU_LABEL_LONG_SIZE]    = "Pois";
+/* D_801D4050 */
 char g_MenuLabelConfusion[MASTER_MENU_LABEL_LONG_SIZE] = "Conf";
 
 /* Panel atlas records. */
 /* clang-format off */
+/* D_801D4058 */
 MenuPortraitSprite g_MenuPortraitAtlas[MASTER_MENU_ATLAS_COUNT] = {
     {120, 0, 176, 2},
     {40, 48, 240, 2},
@@ -603,6 +618,7 @@ MenuPortraitSprite g_MenuPortraitAtlas[MASTER_MENU_ATLAS_COUNT] = {
 /* clang-format on */
 
 /* Master skill grants: {level threshold, ability id}; MASTER_SKILL_NONE marks an empty slot. */
+/* D_801D4088 */
 static MasterSkill s_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT] = {
     /* MASTER_BUNYAN */ {{2, ABILITY_RISKY_BLOW}, {5, ABILITY_FOCUS}, {8, ABILITY_SUPER_COMBO}, {10, ABILITY_DISEMBOWEL}, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
     /* MASTER_MYGAS */ {{1, ABILITY_FROST_SKILL}, {4, ABILITY_MEDITATION}, {6, ABILITY_MAGIC_BALL}, {8, ABILITY_TYPHOON_SKILL}, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
@@ -625,6 +641,7 @@ static MasterSkill s_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT] = {
 
 /* Master stat bonuses: hp, ap, power, defense, agility, intelligence. */
 /* clang-format off */
+/* D_801D4154 */
 static MasterStats s_MenuMasterStats[MASTER_COUNT] = {
     /* MASTER_BUNYAN */ {2, -2, 2, 1, 0, -3},
     /* MASTER_MYGAS */ {0, 1, -1, -1, 0, 2},
@@ -650,6 +667,7 @@ static u8 D_801D41BA = 0x00;
 static u8 D_801D41BB = 0x00;
 
 /* Message ids the panels queue. */
+/* D_801D41BC */
 static s16 s_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT] = {
     64, 0, 32, 128, 128, 0, 0, 144, 0, 43, 96, 92, 112, 132, 152, 80, 3, 0,
 };
@@ -664,34 +682,45 @@ static Callback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT] = {
     Master_GreetingEnd,
 };
 
+/* D_801D4204 */
 static Callback s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT] = {
     Master_StartOffer, Master_WaitOfferReply, Master_TestAllEnrolled, Master_WaitAllEnrolledReply, Master_TestPupils, Master_StartFarewell,
 };
 
+/* D_801D421C */
 static Callback s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT] = {
     Master_PartyListOpen, Master_PartyListSlideIn, Master_PickApprentice, Master_ConfirmEnroll, func_801D12FC, Master_Enroll, Master_WaitEnrollReply, Master_NextEnroll, Master_WaitEnrollMessage,
 };
 
+/* D_801D4240 */
 static Callback s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT] = {
     Master_PartyListOpen, Master_PartyListSlideIn, Master_PickQuitter, Master_ConfirmQuit, func_801D12FC, Master_Quit, Master_WaitQuitReply, Master_NextQuit, Master_WaitQuitMessage,
 };
 
+/* D_801D4264 */
 static Callback s_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT] = {
     Master_LessonStart,
     Master_LessonGrant,
     Master_LessonNext,
 };
 
+/* D_801D4270 */
 static u8 s_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT] = {
     GAME_NONE, GAME_NONE, GAME_NONE, 3, GAME_NONE, 3, GAME_NONE, GAME_NONE, GAME_NONE, 6, GAME_NONE, GAME_NONE, GAME_NONE, GAME_NONE, GAME_NONE, GAME_NONE, GAME_NONE, 0, 0, 0,
 };
 
 /* Shop panel state. */
+/* D_801D4284 */
 u8 g_MenuMasterBannerLock = 0;
+/* D_801D4285 */
 u8 g_MenuMasterStep       = 0;
+/* D_801D4286 */
 u8 g_MenuMasterSubStep    = 0;
+/* D_801D4287 */
 u8 g_MenuMasterPanelLock  = 0;
 
 u8 D_801D4288               = 0;
+/* D_801D4289 */
 u8 g_MenuMasterScrollOffset = 0;
+/* D_801D428A */
 u8 g_MenuMasterCursor       = 0;

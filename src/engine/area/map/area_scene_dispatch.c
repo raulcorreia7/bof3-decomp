@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Installs the mode work area and dispatches through the D_80183A60 table. */
+/* func_80167344 */
 MATCH void Area_SceneDispatch(void) {
     SELF_SET(D_8014626C);
     g_GameState = g_Game.members;
@@ -10,6 +11,7 @@ MATCH void Area_SceneDispatch(void) {
 }
 
 /* Seeds the scratch work area for the incoming scene: clears work byte 0x5, copies D_80145FBC to byte 0xB, sets byte 0x11C of the local-work block, stores g_Game.members[0].pos.x.fixed/8/C at +0x34/+0x38/+0x3C and advances the work byte at 0x1. */
+/* func_801673AC */
 MATCH void Area_SceneInit(void) {
     Actor* work;
 
@@ -132,6 +134,7 @@ MATCH void func_80167428(void) {
 #define AREA_SCENE_TIMER_EXPIRED Area_SceneReset
 
 /* Tick the scene timer and run Area_SceneReset when it expires, else the motion update. */
+/* func_80167800 */
 MATCH void Area_SceneStepTimer(void) {
     Actor* work;
     u8     timer;

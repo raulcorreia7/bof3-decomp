@@ -3,6 +3,7 @@
 
 /* The scenario handler `call` (+0x10): the optional handler this unit belongs to (offsets +0x08/+0x0C carry its siblings, declared in Area_IsStepBlocked.c and Area_TestStepHooks.c). */
 
+/* func_801A7A34 */
 MATCH s32 Game_ScenarioCall(u16 handler_arg0, u16 handler_arg1) {
     Actor* saved;
     s8 (*handler)(s32 handler_arg0, s32 handler_arg1);
@@ -60,6 +61,7 @@ MATCH s8 func_801A7AD8(u8* entry, u8 count, u8 x, u8 y) {
     return -1;
 }
 
+/* func_801A7BF0 */
 MATCH void Game_UpdateScene(void) {
     SYS_DISPATCH_BYTE(g_SceneStepHandlers, D_801448EA[0]);
 }

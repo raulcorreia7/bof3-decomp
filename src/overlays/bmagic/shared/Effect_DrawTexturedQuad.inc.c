@@ -1,5 +1,6 @@
 /* Draws the effect's textured quad as four diamond corners around its screen point. */
 /* Effect_DrawTexturedQuad (magic145, magic146) */
+/* func_801EF118 (magic145), func_801EF604 (magic146) */
 MATCH void Effect_DrawTexturedQuad(void) {
     POLY_FT4* prim;
 

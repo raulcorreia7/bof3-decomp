@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Returns the index of the first empty record at g_Actors, or 0xFF when all 0x1E records are occupied (Actor_FindFreeSpawned searches g_SpawnedActors). */
+/* func_8015CA48 */
 MATCH s32 Actor_FindFreeField(void) {
     s32 index;
     s32 offset;
@@ -18,6 +19,7 @@ MATCH s32 Actor_FindFreeField(void) {
 }
 
 /* Reads the scratchpad work record: with mode byte +0x4A == 1 it returns 2 when half the entry index (+0x58) matches the filter byte (+0x49), else the length of the indexed stream entry at +0x50; otherwise the raw index halfword. */
+/* func_8015CA9C */
 MATCH u16 Actor_ReadState(void) {
     Actor* record;
     u8*    entry;

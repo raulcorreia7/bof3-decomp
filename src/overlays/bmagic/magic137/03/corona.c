@@ -277,6 +277,7 @@ MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
+/* D_801F00F8 */
 Callback        g_BMagicEffectModeHandlers[3] = {func_801EF018, func_801EFC58, Effect_DispatchStep};
 static Callback D_801F0104[8]                 = {BMagic_CoronaRayStart,     BMagic_ChillRayGrow,   func_801EF21C,           Effect_Drift,
                                                  Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};

@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Advances the scratchpad work cursor, refreshes the staged view, and switches the active stream record when the cursor expires and the limit reaches the next script position. */
+/* func_8015C750 */
 MATCH s8 Actor_StepScroll(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, s32 flags) {
     s16 limit;
 
@@ -41,6 +42,7 @@ MATCH s8 Actor_StepScroll(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_de
 }
 
 /* Adds the work record's 0x14 speed accumulator high byte to the 0x3E distance counter, advances the accumulator by the signed step and measures the distance to the record coordinates. */
+/* func_8015C940 */
 MATCH s32 Actor_RiseToGround(s32 entry, s32 dir_x, s32 dir_y, s32 vz_start, s16 vz_delta) {
     s16 distance;
 

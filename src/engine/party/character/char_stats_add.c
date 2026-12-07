@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Adds delta to *value unless already 999, clamps at 999. */
+/* func_8016546C */
 MATCH s32 Char_AddCappedStat(u16* value, s32 delta) {
     u16 current;
     u16 next;
@@ -19,6 +20,7 @@ MATCH s32 Char_AddCappedStat(u16* value, s32 delta) {
 }
 
 /* Adds delta to *value unless already 99, clamps at 99. delta is unsigned: a decrement is not representable in this path, so a negative delta would wrap to a large byte and clamp to 99. */
+/* func_801654B0 */
 MATCH s32 Char_AddWillpower(u8* value, u16 delta) {
     u8 current;
     u8 next;
@@ -36,6 +38,7 @@ MATCH s32 Char_AddWillpower(u8* value, u16 delta) {
 }
 
 /* Moves the 16-bit record value toward its 999/0 bounds by delta, clamping at the crossed bound and returning the remaining distance. */
+/* func_801654F4 */
 MATCH s16 Char_AddStat(u16* value, s16 delta) {
     u16 current;
     u16 next;
@@ -67,6 +70,7 @@ MATCH s16 Char_AddStat(u16* value, s16 delta) {
 }
 
 /* Steps *value toward limit by delta, clamping upward at limit and downward at zero. */
+/* func_80165570 */
 MATCH s16 Char_AddPoints(u16* value, u16 limit, s16 delta) {
     u16 current;
     u16 next;
@@ -98,6 +102,7 @@ MATCH s16 Char_AddPoints(u16* value, u16 limit, s16 delta) {
 }
 
 /* Modifies a bounded byte counter by a signed delta: positive delta: increment counter, cap at 6 negative delta: decrement counter, floor at 0 zero delta:     set counter to 7 (special max) Returns 1 if the counter value changed, 0 otherwise. */
+/* func_801655F4 */
 MATCH s32 Char_AddResistance(u8* counter, s32 delta) {
     s32 signed_delta;
 
@@ -133,6 +138,7 @@ MATCH s32 Char_AddResistance(u8* counter, s32 delta) {
 }
 
 /* Moves the 8-bit record value toward its 100/0 bounds by delta, clamping at the crossed bound; a value already at 100 stays put. */
+/* func_80165694 */
 MATCH u32 Char_AddPercent(u8* value, u8 delta) {
     u8 current;
 

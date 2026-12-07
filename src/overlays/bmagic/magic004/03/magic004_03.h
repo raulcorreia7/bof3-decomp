@@ -17,6 +17,7 @@ extern u16 g_BMagicThundrStrikeHitCues[];
 
 /* D_801EFE60 */
 extern Callback BMagic_StepHandlers[];
+/* D_801EFE34 */
 extern u8       g_BMagicThundrStrikePlaceAtActorStepHandlers[];
 
 void Effect_LowerTickerStepOnReady(void);

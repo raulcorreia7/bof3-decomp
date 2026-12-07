@@ -30,6 +30,7 @@ extern u8            D_801455C3;
 extern u8            D_801455C4;
 extern u8            D_801455C5;
 /* The fairy village rooms, eight bytes each. */
+/* D_801457A8 */
 extern const u8      g_FairyRooms[];
 extern s32           D_80145EC4; /* 0x80145EC4 */
 extern u8            D_8014842D;
@@ -87,6 +88,7 @@ extern u8          g_SaveSlotCount;
 /* D_801E6098 (shop), D_801ED80C (start) */
 extern SaveSlotRow g_SaveSlots[];
 /* The fairy roster: nine bytes a fairy, the five-byte name first. */
+/* D_801F2700 */
 extern u8          g_Fairies[][9];
 /* The active village UI record the fairy scenes hand to one another. */
 extern u8*         D_801F2948;

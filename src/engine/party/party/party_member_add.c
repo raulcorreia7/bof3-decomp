@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Adds character_id to the party order arrays g_PartyFieldOrder and g_PartyBattleOrder: below PARTY_SLOT_COUNT it appends and returns 1, otherwise it replaces the first field-order member with record flag bit 1 clear that is also in the battle order (1), or returns 0. */
+/* func_801667A4 */
 MATCH s32 Party_MemberAdd(u8 character_id) {
     s32 char_rec;
     s32 field_rec;

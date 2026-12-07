@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* When the graphics-flag word has bit 0x20, draws an 8x8 flat sprite at the position. */
+/* func_801526F4 */
 MATCH void UI_MessageDrawWaitMarker(s16 x, s16 y) {
     SPRT* prim;
 

@@ -1,5 +1,6 @@
 #include "engine/game/00/game_00.h"
 
+/* func_801C7A54 */
 MATCH void Game_BattleStartScripted(u8 mode_byte) {
     u8 seed;
 

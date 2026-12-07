@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Scans the 0x20-byte table g_VitalItemIds for (item_id & 0xFF), returning 1 on a hit and 0 otherwise. */
+/* func_80166140 */
 MATCH bool Item_VitalHas(s32 item_id) {
     u8* entry;
     s32 index;
@@ -19,6 +20,7 @@ MATCH bool Item_VitalHas(s32 item_id) {
 }
 
 /* Stores item_id in the first empty slot of the 0x20-byte table at g_VitalItemIds, returning 1, or 0 when the table is full. */
+/* func_80166180 */
 MATCH s32 Item_VitalAdd(u8 item_id) {
     u8* entry;
     u32 index;
@@ -37,6 +39,7 @@ MATCH s32 Item_VitalAdd(u8 item_id) {
 }
 
 /* Scans the 32-entry table g_VitalItemIds for the low byte of item_id, clears the matching entry, and reports whether one was found. */
+/* func_801661C4 */
 MATCH s32 Item_VitalRemove(s32 item_id) {
     u8* entry;
     s32 index;

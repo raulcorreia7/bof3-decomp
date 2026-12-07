@@ -505,6 +505,7 @@ MATCH static void Party_LoadAndJoinGarr(void) {
     Party_MemberJoin(CHAR_ID_GARR);
 }
 
+/* func_801FE1D4 */
 MATCH static void Scene_JoinNina_801FE1D4(void) {
     SCENE_JOIN_NINA();
 }

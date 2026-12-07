@@ -259,6 +259,8 @@ MATCH static void func_801EF47C(s32 x) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
 }
 
+/* D_801EF5F8 */
 Callback g_BattleGameOverStepHandlers[5] = {Battle_StartGameOver, Battle_PlaceGameOverParty, func_801EEEB8, Battle_RunDefeatFade, Battle_UpdateGameOver};
 
+/* D_801EF60C */
 s32 g_BattleGameOverPartyPositions[3][3][2] = {{{160, 132}, {0, 0}, {0, 0}}, {{128, 152}, {192, 112}, {0, 0}}, {{160, 122}, {112, 156}, {208, 148}}};

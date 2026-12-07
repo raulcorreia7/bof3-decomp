@@ -115,6 +115,7 @@ MATCH static void Area_RingClose(void) {
 }
 
 /* Draws the current actor's spinning cone: sixteen rotated copies of a tapered ring of twisted gouraud quads, each with a back quad, and two depth-scaled sprites per copy. */
+/* func_801F3030 */
 MATCH static void Area_DrawRingCone(s32 tint) {
     s32       row;
     s32       i;
@@ -315,4 +316,5 @@ MATCH static void Area_SetSceneMode1(void) {
     g_AreaSceneMode = 1;
 }
 
+/* D_801F4138 */
 Callback g_AreaStepHandlers[6] = {func_801F2C48, func_801F2CA4, Area_RingRise, Area_RingHold, Area_RingFade, Area_RingClose};

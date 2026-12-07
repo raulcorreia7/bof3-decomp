@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Subtracts amount from the g_Zenny counter when it is large enough, reporting success. unused is unused; every caller passes 0. */
+/* func_8016663C */
 MATCH bool Party_SpendZenny(u32 amount, s32 unused) {
     u32  held;
     s32  remaining;
@@ -19,6 +20,7 @@ MATCH bool Party_SpendZenny(u32 amount, s32 unused) {
 }
 
 /* Adds amount to the g_Zenny accumulator (and to D_80145030 when skip_earned is zero), clamping the accumulator at 0x98967F. */
+/* func_8016666C */
 MATCH s32 Party_AddZenny(s32 amount, s32 skip_earned) {
     u32  sum;
     u32* zenny;

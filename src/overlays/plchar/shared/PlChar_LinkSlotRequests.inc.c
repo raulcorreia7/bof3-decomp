@@ -1,4 +1,5 @@
 /* Launches the facing probe from a free actor slot once the script reaches CHAR_LAUNCH_SCRIPT_PC. */
+/* func_801CE820 (plp567, plp578), func_801CEA3C (plp457), func_801CF018 (plp257), func_801CF548 (plp056), func_801CF91C (plp015), func_801CFD40 (plp025) */
 MATCH void PlChar_ClaimLinkSlot(void) {
     Script_AnimStepLoop();
     if (SELF(Actor)->script_pc == CHAR_LAUNCH_SCRIPT_PC) {
@@ -15,6 +16,7 @@ MATCH void PlChar_ClaimLinkSlot(void) {
 }
 
 /* Answers the character's script request once ready. */
+/* func_801CE92C (plp567, plp578), func_801CEB48 (plp457), func_801CF124 (plp257), func_801CF654 (plp056), func_801CFA28 (plp015), func_801CFE4C (plp025) */
 MATCH void PlChar_PollScriptRequest(void) {
     if (SELF(Actor)->option_flags != 0) {
         if (Script_AnimStepOnce() & BYTE_MASK) {

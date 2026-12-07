@@ -412,11 +412,13 @@ MATCH static void Area_AnswerMasterApprentice(void) {
 }
 
 /* Area_RingSlotsStart */
+/* func_801F3930 */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* Area_StepSceneModes */
+/* func_801F3960 */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
@@ -556,6 +558,7 @@ Callback D_801F3FF4[] = {
     func_801F2D88,
 };
 
+/* D_801F4004 */
 Callback g_AreaModeHandlers[] = {
     Well_Begin,
     Well_LowerReady,

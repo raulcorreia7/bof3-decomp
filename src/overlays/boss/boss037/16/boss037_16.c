@@ -31,10 +31,12 @@ MATCH static void Boss_DoNothing_800C18F4(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C1934 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
+/* func_800C193C */
 MATCH static void Boss_ChooseBattleEnding(void) {
     if BATTLE_IS_VICTORY () {
         g_ScenarioState.sub_step = 28;
@@ -44,6 +46,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
     }
 }
 
+/* func_800C1988 */
 MATCH static void Boss_EndBattle(void) {
 }
 

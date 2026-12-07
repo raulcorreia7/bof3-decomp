@@ -5,6 +5,7 @@ static void Actor_ShatterWriteShard(ShatterShard* quad, s16* out);
 
 /* func_8019D648 */
 /* Builds the 24 shards of a broken model from its quads. */
+/* func_8019D648 */
 MATCH void Actor_ShatterBuildShards(void) {
     s32 args[3];
     s32 count;
@@ -62,6 +63,7 @@ MATCH void Actor_ShatterBuildShards(void) {
 
 /* func_8019D800 */
 /* Moves the 24 shards and writes their vertices. */
+/* func_8019D800 */
 MATCH void Actor_ShatterSpinShards(void) {
     s16*          src;
     volatile u16* dest;
@@ -101,6 +103,7 @@ MATCH void Actor_ShatterSpinShards(void) {
 
 /* func_8019D8C0 */
 /* Writes one shard's four corners rotated by a random tumble at its centre. */
+/* func_8019D8C0 */
 MATCH static void Actor_ShatterWriteShard(ShatterShard* quad, s16* out) {
     MATRIX rot;
     VECTOR vtx;
@@ -134,6 +137,7 @@ MATCH static void Actor_ShatterWriteShard(ShatterShard* quad, s16* out) {
 
 /* func_8019D9C0 */
 /* Starts the eight dust puffs at the actor with random velocities. */
+/* func_8019D9C0 */
 MATCH void Actor_ShatterStartDust(void) {
     Actor* work;
     s32*   dest;
@@ -166,6 +170,7 @@ loop:
 
 /* func_8019DAA0 */
 /* Draws one dust puff as a semi-transparent screen quad. */
+/* func_8019DAA0 */
 MATCH static void Actor_ShatterDrawPuff(s32* puff, s16 quad_size, u8 brightness) {
     DVECTOR   screen;
     u16       size[2];
@@ -198,6 +203,7 @@ MATCH static void Actor_ShatterDrawPuff(s32* puff, s16 quad_size, u8 brightness)
 
 /* func_8019DC6C */
 /* Moves and draws the eight dust puffs, growing them first and then fading them. */
+/* func_8019DC6C */
 MATCH void Actor_ShatterRunDust(void) {
     u8           scratch[32];
     ShatterPuff* rec;
@@ -229,16 +235,19 @@ MATCH void Actor_ShatterRunDust(void) {
     }
 }
 
+/* func_8019DDCC */
 MATCH void Actor_DebrisUpdate(void) {
     g_ActorDebrisModeHandlers[SELF(Actor)->header.mode]();
 }
 
+/* func_8019DE10 */
 MATCH void Actor_DebrisBurstUpdate(void) {
     g_ActorDebrisBurstStepHandlers[SELF(Actor)->header.step]();
 }
 
 /* K&R call keeps a0 undisturbed; the callee ignores its mode argument. */
 
+/* func_8019DE54 */
 MATCH void Actor_DebrisBurstStart(void) {
     s32    i;
     u8     index;
@@ -267,11 +276,13 @@ MATCH void Actor_DebrisBurstStart(void) {
     Actor_Clear();
 }
 
+/* func_8019DF8C */
 MATCH void Actor_DebrisBurstEnd(void) {
     g_AreaCameraOffsetZ = 0;
     Actor_Clear();
 }
 
+/* func_8019DFB4 */
 MATCH void Actor_DebrisPieceStart(void) {
     s32    jitter;
     s32    step_x;
@@ -345,6 +356,7 @@ loop_1:
     work_g->header.step  = (u8)(work_g->header.step + 1);
 }
 
+/* func_8019E1A0 */
 MATCH void Actor_DebrisPieceFly(void) {
     u8     scene_timer;
     u8     step_timer;
@@ -374,10 +386,12 @@ MATCH void Actor_DebrisPieceFly(void) {
     }
 }
 
+/* func_8019E264 */
 MATCH void Actor_DebrisHopUpdate(void) {
     g_ActorDebrisHopStepHandlers[SELF(Actor)->header.step]();
 }
 
+/* func_8019E2A8 */
 MATCH void Actor_DebrisHopStart(void) {
     Actor* work;
     Actor* state;
@@ -402,6 +416,7 @@ MATCH void Actor_DebrisHopStart(void) {
     flags->header.step = (flags->header.step + 1);
 }
 
+/* func_8019E36C */
 MATCH void Actor_DebrisHopFall(void) {
     s32 add;
     s16 dist;
@@ -422,16 +437,19 @@ MATCH void Actor_DebrisHopFall(void) {
     }
 }
 
+/* func_8019E424 */
 MATCH void Actor_DebrisRainUpdate(void) {
     g_ActorDebrisRainStepHandlers[SELF(Actor)->header.step]();
 }
 
+/* func_8019E468 */
 MATCH void Actor_DebrisRainStart(void) {
     SELF(Actor)->timer   = 0;
     SELF(Actor)->counter = 5;
     SELF(Actor)->header.step++;
 }
 
+/* func_8019E4A8 */
 MATCH void Actor_DebrisRainSpawn(void) {
     Actor* work;
     u8     index;
@@ -458,6 +476,7 @@ MATCH void Actor_DebrisRainSpawn(void) {
     }
 }
 
+/* func_8019E5D4 */
 MATCH void Actor_DebrisRainPieceStart(void) {
     s32 value;
     u8  sel;
@@ -497,6 +516,7 @@ MATCH void Actor_DebrisRainPieceStart(void) {
     SELF(Actor)->header.step++;
 }
 
+/* func_8019E6F8 */
 MATCH void Actor_DebrisRainPieceFall(void) {
     Actor* work;
     s32    vel_z;
@@ -513,10 +533,12 @@ MATCH void Actor_DebrisRainPieceFall(void) {
     Area_SetDrawMode();
 }
 
+/* func_8019E780 */
 MATCH void Actor_DebrisFallUpdate(void) {
     g_ActorDebrisFallStepHandlers[SELF(Actor)->header.step]();
 }
 
+/* func_8019E7C4 */
 MATCH void Actor_DebrisFallStart(void) {
     Actor* work;
     Actor* other;
@@ -541,6 +563,7 @@ MATCH void Actor_DebrisFallStart(void) {
     SELF(Actor)->header.step = (SELF(Actor)->header.step + 1);
 }
 
+/* func_8019E884 */
 MATCH void Actor_DebrisFallDrop(void) {
     Actor* work;
     s32    add;
@@ -559,11 +582,13 @@ MATCH void Actor_DebrisFallDrop(void) {
     Area_SetDrawMode();
 }
 
+/* func_8019E918 */
 MATCH void Actor_DebrisDriftRun(void) {
     Callback handler = g_ActorDebrisDriftStepHandlers[SELF(Actor)->header.step];
     handler();
 }
 
+/* func_8019E95C */
 MATCH void Actor_DebrisDriftStart(void) {
     Actor* work;
     Actor* other;
@@ -591,6 +616,7 @@ MATCH void Actor_DebrisDriftStart(void) {
     SELF(Actor)->header.step = (SELF(Actor)->header.step + 1);
 }
 
+/* func_8019EA60 */
 MATCH void Actor_DebrisDriftMove(void) {
     SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
     SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
@@ -602,6 +628,7 @@ MATCH void Actor_DebrisDriftMove(void) {
     Area_SetDrawMode();
 }
 
+/* func_8019EAD4 */
 MATCH void Actor_DebrisEnd(void) {
     Actor_Clear();
 }

@@ -18,6 +18,7 @@ MATCH void func_800C18FC(void) {
     SYS_DISPATCH_TASK(D_800C2770, step, g_Self);
 }
 
+/* func_800C1940 */
 MATCH static void Boss_EndDefeat(void) {
     BOSS_END_DEFEAT();
 }
@@ -84,10 +85,12 @@ MATCH static void Boss_DoNothing_800C1C04(void) {
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 #include "common.h"
 
+/* func_800C1C44 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
 }
 
+/* func_800C1DE4 */
 MATCH static void Boss_ChooseBattleEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         g_Game.battle_order = 7;
@@ -103,6 +106,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
     }
 }
 
+/* func_800C1E64 */
 MATCH static void Boss_EndBattle(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         Battle_ShowActorEntry(0);
@@ -129,7 +133,9 @@ MATCH static void Boss_EndBattle(void) {
     SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[1].unk_5A;
 }
 
+/* D_800C2788 */
 Callback g_BossStepHandlers[3]            = {func_800C1A04, func_800C1A4C, Boss_StepScriptAnimation};
+/* D_800C2794 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1BFC, Boss_DoNothing_800C1C04};
 
 /* The 4 bytes from 0x800C1820 to 0x800C1824. */

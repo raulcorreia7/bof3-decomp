@@ -242,4 +242,5 @@ MATCH static void BMagic_PollenMoteDrawSparks(void) {
     }
 }
 
+/* D_801EFAF0 */
 static Callback s_BMagicPollenMoteStepHandlers[3] = {BMagic_PollenMoteStart, Effect_CountUpTimerByTwoAndStep, func_801EF138};

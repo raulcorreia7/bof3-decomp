@@ -5,6 +5,7 @@
 
 /* In-overlay dispatch targets (split assembly units). */
 
+/* D_801D0CB8 */
 DropChances g_BattleDropChances = {
     0x00, 0x00, 0x01, 0x03, 0x07, 0x1F, 0x7F, 0xFF,
 };
@@ -176,6 +177,7 @@ BattleBossEffectStepHandlers g_BattleBossEffectStepHandlers = {
 };
 
 /* 0x801D0EF4 */
+/* D_801D0EF4 */
 StepHandlers5 g_BattleDamageNumberStepHandlers = {
     (Callback)Battle_StartDamageNumber, (Callback)Battle_HoldDamageNumber, (Callback)Battle_RiseDamageNumber, (Callback)Battle_BounceDamageNumber, (Callback)Battle_EndDamageNumber,
 };

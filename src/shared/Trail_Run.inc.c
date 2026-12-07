@@ -135,6 +135,7 @@ MATCH u32 MATH_AverageAngle(u16 a, u16 b) {
 
 /* Draws a fan of eight semi-transparent triangles from a point, the centre corner in the given shade. */
 /* GFX_DrawFan (scena07, scena08, area088) */
+/* func_801F3600 (area088), func_801F8F90 (scena07), func_801F9470 (scena08) */
 MATCH void GFX_DrawFan(Pos2* point, s16 radius, u16 angle, u8 color) {
     POLY_G3* prim;
     u8       i;

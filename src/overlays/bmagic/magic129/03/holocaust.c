@@ -404,10 +404,13 @@ MATCH static void BMagic_HolocaustSparkDraw(void) {
 /* func_801F0564 */
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
+/* D_801EEC04 */
 static const StepHandlers3 s_BMagicHolocaustStepHandlers = {{BMagic_HolocaustStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};
 
+/* D_801F05B4 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_HolocaustBeamUpdate};
 
+/* D_801F05B8 */
 static Callback s_BMagicHolocaustBeamStepHandlers[8] = {BMagic_HolocaustBeamAim,     Effect_CountUpTimerByTwoAndStep, BMagic_HolocaustBeamSpawnSparks, BMagic_HolocaustBeamEnd,
                                                         BMagic_HolocaustSparkUpdate, BMagic_HolocaustSparkPlace,      BMagic_HolocaustSparkRise,       BMagic_HolocaustSparkEnd};
 

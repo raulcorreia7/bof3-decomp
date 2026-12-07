@@ -70,6 +70,7 @@ extern CellZone D_801F492C[4];
 
 /* The height-table byte offset as the scalar retail reads: one lui per access.
  * Same cell as AreaMapBundle.height_offset. */
+/* D_8010402A */
 extern u16 g_AreaMapHeightOffset;
 
 void Area_ActorSnapToGround(void);

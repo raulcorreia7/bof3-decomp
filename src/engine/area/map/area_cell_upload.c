@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Maps panel coordinates px/py into the map bundle (x = g_AreaTileOriginX + px/2 + py, y = g_AreaTileOriginY + px/2 - py) and, strictly inside the bundle's size, reads the 16-bit cell and reports a non-zero one through out, else zeroes out. */
+/* func_801541C0 */
 MATCH void Area_CellGet(s32 px, s32 py, AreaCell* out) {
     AreaMapBundle* bundle;
     s32            width;
@@ -33,6 +34,7 @@ MATCH void Area_CellGet(s32 px, s32 py, AreaCell* out) {
 }
 
 /* Resolves the bundle cell at (column, row) and uploads its word list plus the pad2 and pad1 linked rows to the g_AreaCellPrims row context for display buffer slot. */
+/* func_80154294 */
 MATCH s32 Area_CellUpload(s32 column, s32 row, POLY_FT4* context, s32 slot) {
     u8* entry;
     s32 tile_word;
@@ -148,6 +150,7 @@ MATCH void Area_BundleApplyObjects(void) {
 }
 
 /* Pops the primitive-ring slot at the free ring index g_AreaCellPrimFreeIndex and advances it, returning 0 when the ring is empty. */
+/* func_8015456C */
 MATCH u16 Area_CellAllocPrimSlot(void) {
     u16 index;
     u16 prim_slot;
@@ -162,6 +165,7 @@ MATCH u16 Area_CellAllocPrimSlot(void) {
 }
 
 /* Releases the cell's low-12-bit prim_slot, then the nonzero pad1 and pad2 link slots of its g_AreaCellPrims slot. */
+/* func_801545B4 */
 MATCH void Area_CellReleasePrims(AreaCell* entry) {
     u16 id;
     u16 linked_id;
@@ -184,6 +188,7 @@ MATCH void Area_CellReleasePrims(AreaCell* entry) {
 }
 
 /* Pushes a primitive-ring slot back onto the free ring at index (g_AreaCellPrimFreeIndex - 1) & 0x3FF. */
+/* func_80154664 */
 MATCH void Area_CellFreePrimSlot(u16 prim_slot) {
     u16 index;
 
@@ -193,6 +198,7 @@ MATCH void Area_CellFreePrimSlot(u16 prim_slot) {
 }
 
 /* Walks the 0x38 x 0x1C cell grid, advancing the row and column cursors from g_AreaGridRowCursor/g_AreaGridColCursor with wraparound at 0x37/0x1B and passing each rotated cell of g_AreaCells to func_801541C0. */
+/* func_80154698 */
 MATCH void Area_CellRefreshGrid(void) {
     s32 row;
     s32 col;

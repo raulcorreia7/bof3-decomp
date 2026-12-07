@@ -75,7 +75,9 @@ extern SpriteRunPart g_MenuCommandFrameSelected[8];
 extern u8            D_80148654;
 extern u8*           g_ItemCategoryIds[];
 extern u8*           g_ItemCategoryCounts[];
+/* D_801D9780 */
 extern SpriteRunPart g_ShisuLine1Run[4];
+/* D_801D978C */
 extern SpriteRunPart g_ShisuLine2Run[4];
 extern u8            D_801D9798[4];
 extern u8            D_801D979C[];
@@ -98,6 +100,7 @@ extern u8            g_MenuPortraitAtlas[];
 extern u8            g_MenuStatLabels[24];
 extern u8            g_MenuLabelExp[4];
 extern u8            g_MenuLabelNext[8];
+/* D_801D9688 */
 extern u32           g_ShisuScales[];
 extern u8            g_MenuCaptionIcon[];
 extern u8            g_MenuClockColon[];
@@ -107,11 +110,14 @@ extern u8*           g_MenuAbilityListNames[];
 extern s32           D_801DA098;
 /* The two work pointers retail stores and then re-reads; volatile keeps the reload. */
 extern s32* volatile D_801DA09C;
+/* D_801DA0B4 */
 extern s32 g_ShisuBaseAngle;
+/* D_801DA088 */
 extern s32 g_ShisuBaseScale;
 extern s32 D_801DA0FC;
 extern s32 D_801DA110;
 extern s32* volatile D_801DA114;
+/* D_801DA12C */
 extern s32  g_ShisuToppingAngle;
 extern s32* D_801F501C;
 
@@ -156,6 +162,7 @@ extern s32              D_801DA038;
 extern s32              D_801DA03C;
 extern s32              D_801DA040;
 extern s32              D_801DA044;
+/* D_801DA0A5 */
 extern s8               g_ShisuBase[3];
 extern u8               g_ShisuBaseR;
 extern u8               g_ShisuBaseG;
@@ -167,8 +174,10 @@ extern Actor            D_801DA048;
 extern Actor            D_801DA0C0;
 extern u8               D_801DA0C6;
 extern s32              D_801DA0FC;
+/* D_801DA100 */
 extern u32              g_ShisuToppingScale;
 /* kept: Shisu_UpdateToppingScale reads the tint bytes as three globals; one array shares their base register and leaves it eight bytes short. */
+/* D_801DA11D */
 extern s8               g_ShisuTopping[3];
 extern u8               g_ShisuToppingR;
 extern u8               g_ShisuToppingG;

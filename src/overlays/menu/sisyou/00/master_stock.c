@@ -1,6 +1,7 @@
 /* The master's stock list: the panel reset, the stock rows and the pick of an entry. */
 #include "sisyou_00.h"
 
+/* func_801D0C18 */
 MATCH static void Menu_ResetMasterPanel(void) {
     g_MenuMasterStep         = MASTER_STEP_START;
     g_MenuMasterSubStep      = 0;
@@ -216,4 +217,5 @@ MATCH void func_801D12FC(void) {
     }
 }
 
+/* D_801D0C00 */
 static const MasterMenuOverlayHeader s_MasterMenuOverlayHeader = {{0x1F}, "%3d", "%3d/   ", "   /%3d"};

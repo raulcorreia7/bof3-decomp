@@ -99,6 +99,7 @@ MATCH static void Area_RingEffectDrawFan(s32* pos, s16 radius, u8 center_shade, 
     } while ((u16)angle < ONE);
 }
 
+/* func_801F2F60 */
 MATCH static void Area_DrawRingQuads(AreaRingEffect* ring) {
     DVECTOR  screen;
     DVECTOR  size;
@@ -336,6 +337,7 @@ MATCH static void func_801F396C(void) {
     slot->type         = 0x3D;
 }
 
+/* D_801F39C8 */
 Callback g_AreaModeHandlers[] = {
     Area_RingEffectStart,
     Area_RingEffectWait,

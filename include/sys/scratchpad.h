@@ -66,6 +66,7 @@ ASSERT_SIZE(ScratchPad, SCRATCH_PAD_SIZE);
 #define SPAD(byte_offset) SP_PTR(ScratchPad, byte_offset)
 
 /* ScratchPad.vectors as the symbol the area, bmagic and scenario code names directly. */
+/* D_1F800014 */
 extern SVECTOR g_ScratchPadVectors[4];
 /* The same four vectors read a halfword at a time. */
 extern s16     g_ScratchPadVectorHalves[];

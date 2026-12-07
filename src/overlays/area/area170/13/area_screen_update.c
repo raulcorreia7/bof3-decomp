@@ -9,6 +9,7 @@
 s16  Area_HeightSample(s32 x, s32 y);
 void Area_ApplyTileToQuad(u32 part_word, POLY_FT4* prim, s32 mode);
 
+/* func_801F40F0 */
 MATCH void Area_Update(void) {
     POLY_FT4* prim;
     long      depth;

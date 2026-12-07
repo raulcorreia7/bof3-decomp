@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Refreshes the stage palette to VRAM when the stage serial is set, then clears the serial. */
+/* func_8014E22C */
 MATCH void GFX_PaletteUpload(void) {
     RECT rect;
 
@@ -13,6 +14,7 @@ MATCH void GFX_PaletteUpload(void) {
 }
 
 /* Clears the four 0x200-byte rows 0x1C..0x1F of the 0x80033800 palette work area, then copies all 0x20 rows of that area into the palette destination at g_GraphicsPaletteDest. */
+/* func_8014E284 */
 MATCH void GFX_PaletteReset(void) {
     u16  row;
     u16  column;
@@ -33,6 +35,7 @@ MATCH void GFX_PaletteReset(void) {
 }
 
 /* Copies 0x100 halfwords from the 0x80033800 bank into the 0x80037800 bank for the 0x200-stride slot selected by slot, then marks the copy complete. */
+/* func_8014E3A0 */
 MATCH void GFX_PaletteCopy(s32 slot) {
     u32        count;
     u16*       dest;
@@ -55,6 +58,7 @@ MATCH void GFX_PaletteCopy(s32 slot) {
 }
 
 /* Resets the palette work area: clears the flag byte of each of the 32 0x0C-byte palette work records, then fills the four 16-byte palette maps with 0xFF. */
+/* func_8014E3F4 */
 MATCH void GFX_PaletteResetFades(void) {
     u8  entry;
     u8  row;
@@ -76,6 +80,7 @@ MATCH void GFX_PaletteResetFades(void) {
 }
 
 /* Clears the 0x10-stride flag byte selected by slot when its bit 0 is set. */
+/* func_8014E484 */
 MATCH void GFX_PaletteFreeSlot(s32 slot) {
     if (g_PaletteAnimations[slot & BYTE_MASK].flags & 0x1u) {
         g_PaletteAnimations[slot & BYTE_MASK].flags = 0u;
@@ -83,6 +88,7 @@ MATCH void GFX_PaletteFreeSlot(s32 slot) {
 }
 
 /* Scans the g_PaletteAnimations slots and hands the index of every entry whose key word equals owner to GFX_PaletteFreeSlot. */
+/* func_8014E4BC */
 MATCH void GFX_PaletteFreeSlotOwner(void* owner) {
     s32   index;
     void* key;
@@ -98,6 +104,7 @@ MATCH void GFX_PaletteFreeSlotOwner(void* owner) {
 }
 
 /* Hands every slot index 0..7 of g_PaletteAnimations to GFX_PaletteFreeSlot (refresh-all). */
+/* func_8014E528 */
 MATCH void GFX_PaletteFreeAllSlots(void) {
     s32 index;
 

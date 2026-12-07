@@ -13,6 +13,7 @@
         }                                                                        \
     } while (0)
 
+/* func_801EF194 (magic130), func_801EF394 (magic096), func_801EF4DC (magic110), func_801EF990 (magic088), func_801F0868 (magic113) */
 MATCH void Effect_CountDownTimerStep(void) {
     BMAGIC_COUNT_DOWN_TIMER_STEP();
 }

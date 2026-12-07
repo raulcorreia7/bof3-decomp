@@ -1,4 +1,5 @@
 /* Counts the pause timer down and ends the pause at zero. */
+/* func_801CE83C (plp247, plp257, plp267, plp278, plp27a), func_801CF564 (plp025, plp026), func_801CF938 (plp012) */
 MATCH void PlChar_TickPauseTimer(void) {
     if (SELF(Actor)->timer == 0) {
         g_Game.current->u.field.mode.value = 0;
@@ -11,6 +12,7 @@ MATCH void PlChar_TickPauseTimer(void) {
 }
 
 /* Finds the actor slot for Garr's follower reach check; verify every image after a change. */
+/* func_801CE8AC (plp247, plp257, plp267, plp278, plp27a), func_801CF5D4 (plp025, plp026), func_801CF9A8 (plp012) */
 MATCH static s8 PlChar_FindGarrActorSlot(void) {
     PartyMember* member;
     s32          direction;

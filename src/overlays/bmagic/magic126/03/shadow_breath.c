@@ -145,6 +145,7 @@ MATCH static void BMagic_ShadowBreathDrawShadow(void) {
 }
 
 /* The outer half of the glow ring: 16 additive quads from twice the effect timer (byte 0x0A) out to three times it, plus a random 0 to 3 for flicker, fading out at the outer edge. */
+/* func_801EF438 */
 MATCH static void BMagic_DrawGlowRingOuter(void) {
     POLY_G4* prim;
     long     depth;
@@ -184,6 +185,7 @@ MATCH static void BMagic_DrawGlowRingOuter(void) {
 }
 
 /* The inner half: from the timer out to twice it, coloured at the outer edge where the outer half starts. */
+/* func_801EF7A4 */
 MATCH static void BMagic_DrawGlowRingInner(void) {
     POLY_G4* prim;
     long     depth;
@@ -546,6 +548,7 @@ MATCH static void BMagic_ShadowBreathMoteEnd(void) {
 }
 
 /* The mote's quad: the screen point at unk_0C/unk_0E, half-width unk_05, height unk_05*4, coloured by unk_06*6, blitted from the 0x340/0x100 page. */
+/* func_801F0ED0 */
 MATCH static void BMagic_DrawMote(void) {
     POLY_FT4* prim;
 
@@ -598,16 +601,23 @@ MATCH static void BMagic_ShadowBreathMoteProject(void) {
     ((s16*)&g_BMagicShadowBreathMote->vars[0])[1] = prim->y0;
 }
 
+/* D_801F125C */
 Callback g_BMagicEffectModeHandlers[3] = {BMagic_ShadowBreathGlowUpdate, BMagic_ShadowBreathPillarUpdate, BMagic_ShadowBreathOrbUpdate};
 
+/* D_801F1268 */
 static Callback s_BMagicShadowBreathGlowStepHandlers[4] = {Effect_CopyBattlerCoords, BMagic_ShadowBreathGlowGrow, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
 
+/* D_801F1278 */
 static Callback s_BMagicShadowBreathPillarStepHandlers[4] = {BMagic_ShadowBreathPillarStart, Effect_CountUpTimersAndStep, BMagic_ShadowBreathPillarRise, BMagic_ShadowBreathPillarEnd};
 
+/* D_801F1288 */
 static Callback s_BMagicShadowBreathOrbStepHandlers[4] = {BMagic_ShadowBreathOrbStart, BMagic_ShadowBreathOrbSeek, BMagic_ShadowBreathOrbBurst, Effect_TickOnTimerNegative};
 
+/* D_801F1298 */
 static BMagicTint s_BMagicShadowBreathOrbTints[8] = {{0x0C, 0x0E}, {0x0A, 0x0C}, {0x08, 0x0A}, {0x06, 0x08}, {0x04, 0x06}, {0x03, 0x04}, {0x01, 0x02}, {0x01, 0x01}};
 
+/* D_801F12A8 */
 static Callback s_BMagicShadowBreathMoteModeHandlers[1] = {BMagic_ShadowBreathMoteUpdate};
 
+/* D_801F12AC */
 static Callback s_BMagicShadowBreathMoteStepHandlers[4] = {BMagic_ShadowBreathMoteStart, BMagic_ShadowBreathMoteRise, BMagic_ShadowBreathMoteAccelerate, BMagic_ShadowBreathMoteEnd};

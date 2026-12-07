@@ -86,4 +86,5 @@ MATCH static void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }
 
+/* D_801EF418 */
 static Callback g_BMagicNotingQuadStepHandlers[3] = {BMagic_NotingQuadPlace, Effect_CountUpTimersByTwoNextStep, Effect_CountDownTimer};

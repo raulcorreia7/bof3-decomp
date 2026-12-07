@@ -2,6 +2,7 @@
 
 /* func_801A3D1C */
 /* Adds one frame of the current party actor's turn ramp to its angles. */
+/* func_801A3D1C */
 MATCH void Actor_TurnRampStep(void* unused) {
     Actor* work;
     s32    slot;

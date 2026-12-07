@@ -128,6 +128,7 @@ MATCH static void Battle_RequestScriptForEnemy(u32 enemy_index, u32 script_index
 /* Advances the active enemy battler's AI state: rolls the next state from its behavior row, gates it on
  * health and flags, then dispatches the state update and records it.
  */
+/* func_801E25E0 */
 MATCH void Battle_ChooseEnemyAction(u8 battler) {
     EnemyBattler* enemy;
 
@@ -200,6 +201,7 @@ MATCH static void Battle_ChooseEnemyTarget(s8 enemy_index) {
 /* picks the auto-target result byte for one enemy slot: dispatches on the global battle mode byte (1 =
  * enemy-state helper, 4 = decide from enemy targeting flags, otherwise read the preset table entry directly).
  */
+/* func_801E2A88 */
 MATCH static u8 Battle_PickEnemyTarget(u8 enemy_index) {
     u16 flags;
     u8  targeting_flags;
@@ -294,6 +296,7 @@ MATCH static u8 Battle_PickLowestHPTarget(void) {
     return best_slot;
 }
 
+/* func_801E2D4C */
 MATCH static u8 Battle_PickFormationOrRandom(u8 slot_offset) {
     u8 slot;
 
@@ -382,6 +385,7 @@ MATCH static u8 Battle_PickFormationTarget(void) {
     }
 }
 
+/* func_801E30B8 */
 MATCH static u8 Battle_PickRandomUnlessAlone(u8 slot_offset) {
     if (g_Battle.living_enemy_count != 1u) {
         return Battle_PickRandomTarget((slot_offset + 3));
@@ -574,6 +578,7 @@ MATCH void Battle_EnemyRequestStance(void) {
  * steps the active queued slot's signed level (flipping at 12 and -12) and sets the area's unk_34 or unk_38 from the
  * slot word plus level << 9; calls Battle_IsEnemyBlocked unless bit 0x1000 of unk_100 is set.
  */
+/* func_801E3638 */
 MATCH void Battle_EnemyUpdateIdle(void) {
     PartyMember* work;
 
@@ -706,6 +711,7 @@ MATCH void Battle_EnemyUpdateDamage(void) {
  * the step for the current action type, applies the 0xF8 and 0xFA cells, marks a
  * knockout at zero hp, then advances the step.
  */
+/* func_801E3C14 */
 MATCH void Battle_EnemyDamageStart(void) {
     EnemyBattler* self;
     EnemyBattler* lock_work;
@@ -808,6 +814,7 @@ MATCH void Battle_EnemyNextSubStepAfterAnim(void) {
     }
 }
 
+/* func_801E414C */
 MATCH void Battle_EnemyDamageEnd(void) {
     u16*          half;
     u16*          half2;
@@ -849,6 +856,7 @@ MATCH void Battle_EnemyDamageEnd(void) {
     SELF(PartyMember)->sub.sub_step = 0;
 }
 
+/* func_801E4368 */
 MATCH static u8 Battle_CanEnemyReprisal(void) {
     if ((BATTLE_CURRENT_ENEMY_PTR->status & (STATUS_PARALYZED | STATUS_CONFUSED | STATUS_SLEEPING | STATUS_KO)) != 0u) {
         return 0u;
@@ -881,6 +889,7 @@ MATCH void Battle_EnemyUpdateRecoil(void) {
 /* clears the current enemy's deferred halfword, resets the local work point pair, runs the mirror helper,
  * selects local work mode 4, runs the battle update, posts event 0x205 and advances the local substate.
  */
+/* func_801E44D4 */
 MATCH void Battle_EnemyRecoilStart(void) {
     PartyMember* member;
 
@@ -895,10 +904,12 @@ MATCH void Battle_EnemyRecoilStart(void) {
     SELF(PartyMember)->sub.sub_step += 1;
 }
 
+/* func_801E4544 */
 MATCH void Battle_EnemyRecoilSlide(void) {
     Battle_AdvanceCoords(Battle_IsEnemyBlocked);
 }
 
+/* func_801E45DC */
 MATCH void Battle_EnemyRecoilApply(void) {
     PartyMember* work;
     u32          slot;
@@ -923,6 +934,7 @@ MATCH void Battle_EnemyRecoilApply(void) {
     Battle_IsEnemyBlocked();
 }
 
+/* func_801E46EC */
 MATCH void Battle_EnemyRecoilWaitAnim(void) {
     if (Battle_IsEnemyBlockedOnce() != 0u) {
         SELF(PartyMember)->sub.sub_step += 1;

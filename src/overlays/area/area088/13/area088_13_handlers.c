@@ -2,7 +2,9 @@
 
 Callback D_801F61A0[5]            = {func_801F3BC4, func_801F3C50, Area_WidenActor, Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
 Callback D_801F61B4[2]            = {Area_ActorNextStep, Area_RunStepAndSubStep_801F4004};
+/* D_801F61BC */
 Callback g_AreaStepHandlers[4]    = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
+/* D_801F61CC */
 Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_RaiseHUDBanner, Area_CountHUDBannerHold, Area_StepHUDBannerDown};
 
 u8 D_801F61DC[112] = {0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68, 0x80, 0x18, 0x00, 0x38, 0x08, 0x18, 0x00, 0x50, 0x08, 0x08, 0x40, 0x50,

@@ -1,6 +1,7 @@
 /* The actor turn step and the area scripts that follow it. */
 #include "engine/game/00/game_00.h"
 
+/* func_801B2D00 */
 MATCH s32 Actor_GetTurnStep(s32 target_facing) {
     s32 field;
     s32 facing;

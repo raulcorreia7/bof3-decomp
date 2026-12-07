@@ -239,6 +239,7 @@ MATCH void func_801DF3B8(void) {
 /* updates the active battler's animation: runs its state handler, eases the hurt blend bytes and recomputes
  * the sprite vector from the pose tables.
  */
+/* func_801DF3F8 */
 MATCH void Battle_PartyRunIdle(void) {
     PartyMember* actor;
     s32          y_pos;
@@ -382,6 +383,7 @@ MATCH void Battle_PartyRunCharacterStep(void) {
  * battler table or the current battler table, queues the palette step and
  * advances the area's phase.
  */
+/* func_801DF914 */
 MATCH void Battle_PartyStartCharacterAnim(void) {
     PartyMember* current;
     PartyMember* work;
@@ -484,6 +486,7 @@ MATCH void Battle_PartyRunDamage(void) {
  * applies the 0x11C and 0x11E cells, marks a knockout at zero hp, then
  * advances the step.
  */
+/* func_801DFCB4 */
 MATCH void Battle_PartyDamageStart(void) {
     PartyMember* self;
     PartyMember* stats_work;
@@ -595,6 +598,7 @@ MATCH void Battle_PartyDamageStart(void) {
     SELF(PartyMember)->sub.sub_step += 1;
 }
 
+/* func_801E019C */
 MATCH void Battle_PartyWaitHitAnim(void) {
     if (Script_AnimStepOnce() != 0u) {
         SELF(PartyMember)->sub.sub_step += 1u;
@@ -611,6 +615,7 @@ MATCH void Battle_PartyWaitHitAnim(void) {
 /* runs the queued step: while not retreating and the enemy's spin flag is set it clears the gate and arms
  * the retreat; otherwise it re-arms the gate from the type and flag records and reseeds the step and tint fields.
  */
+/* func_801E020C */
 MATCH void Battle_PartyDamageEnd(void) {
     PartyMember* work;
 
@@ -662,6 +667,7 @@ MATCH void Battle_PartyRunRecoil(void) {
     (*g_BattlePartyRecoilStepHandlers[SELF(PartyMember)->sub.sub_step])();
 }
 
+/* func_801E04B0 */
 MATCH void Battle_PartyRecoilStart(void) {
     PartyMember* enemy_work;
     PartyMember* member;
@@ -683,6 +689,7 @@ MATCH void Battle_PartyRecoilStart(void) {
     SELF(PartyMember)->sub.sub_step += 1;
 }
 
+/* func_801E0554 */
 MATCH void Battle_PartyRecoilSlide(void) {
     Battle_AdvanceCoords(Battle_IsPartyMemberBlocked);
 }
@@ -691,6 +698,7 @@ MATCH void Battle_PartyRecoilSlide(void) {
  * increments the active step; otherwise subtracts its deltas, decrements the
  * countdown and runs the next step.
  */
+/* func_801E05EC */
 MATCH void Battle_PartyRecoilApply(void) {
     u32          slot;
     PartyMember* member;
@@ -739,6 +747,7 @@ MATCH void Battle_PartyRecoilApply(void) {
     Battle_IsPartyMemberBlocked();
 }
 
+/* func_801E06EC */
 MATCH void Battle_PartyRecoilWaitAnim(void) {
     volatile PartyMember* work = SELF(PartyMember);
     volatile PartyMember* battle_work;
@@ -755,6 +764,7 @@ MATCH void Battle_PartyRunKnockout(void) {
     g_BattlePartyKnockoutStepHandlers[SELF(PartyMember)->sub.sub_step]();
 }
 
+/* func_801E0788 */
 MATCH void Battle_PartyKnockoutStart(void) {
     PartyMember* w;
     PartyMember* w2;
@@ -976,6 +986,7 @@ MATCH void Battle_PartyEnterMode3(void) {
     SELF(PartyMember)->sub.sub_step = 0;
 }
 
+/* func_801E10C8 */
 MATCH void Battle_PartyKnockoutBreakGear(void) {
     PartyMember* current;
     u32          slot;
@@ -1030,6 +1041,7 @@ MATCH void Battle_PartyRunKnockoutPhase(void) {
 /* when no active local damage row carries the 0x2000 flag, marks the local work word, records the work
  * pointer in the slot the route state selects and advances the work byte at 0x04.
  */
+/* func_801E12DC */
 MATCH void Battle_PartyKnockoutFormEnd(void) {
     PartyMember* work;
     PartyMember* slot_work;
@@ -1059,6 +1071,7 @@ MATCH void Battle_PartyKnockoutFormEnd(void) {
  * status bits, clears the active battler's pending bit, and restarts the local
  * presentation at substate 2.
  */
+/* func_801E13B8 */
 MATCH void Battle_PartyKnockoutRelease(void) {
     PartyMember*          work;
     volatile PartyMember* cell;
@@ -1330,6 +1343,7 @@ MATCH void Battle_PartyRunItem(void) {
     g_BattlePartyItemStepHandlers[SELF(PartyMember)->header.step]();
 }
 
+/* func_801E1D1C */
 MATCH void Battle_PartyStartItemAnim(void) {
     if (EMI_IsReady() != 0) {
         Script_Request(SELF(PartyMember)->facing + 0x24u);
@@ -1367,6 +1381,7 @@ MATCH void Battle_PartyRunDragonFormStep(void) {
     g_BattlePartyDragonFormStepHandlers[SELF(PartyMember)->header.step]();
 }
 
+/* func_801E1EC0 */
 MATCH void Battle_PartyStartFormEffect(void) {
     u32                   effect_slot;
     Cpy16*                src;
@@ -1428,6 +1443,7 @@ MATCH void Battle_PartyPlayStrikeSE(void) {
     }
 }
 
+/* func_801E2120 */
 MATCH void Battle_PartyEndFormEffect(void) {
     volatile PartyMember* work;
     volatile u16*         gate;

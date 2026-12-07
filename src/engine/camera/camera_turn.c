@@ -2,11 +2,13 @@
 #include "engine/slus/slus.h"
 
 /* Converts a degree target and a degree-per-frame step to the 4096-unit turn the rotation applier works in and hands them to the approach that owns the g_AreaCameraAngle.vx state cell; the returned status is masked to a byte. */
+/* func_8015BBA4 */
 MATCH s32 Camera_TurnX(s16 target_degrees, s8 step_degrees) {
     return Camera_StepX(DEG(target_degrees) & ANGLE_MASK, DEG(step_degrees)) & BYTE_MASK;
 }
 
 /* Otherwise it snaps to target and rebuilds D_801481D8 from g_AreaCameraBias.vx + 0x2AA. The two arms spell the comparison with the masked accumulator on the left. */
+/* func_8015BC14 */
 MATCH u8 Camera_StepX(s16 target, s8 step) {
     s32  next_angle;
     u16* angle;
@@ -33,11 +35,13 @@ MATCH u8 Camera_StepX(s16 target, s8 step) {
 }
 
 /* Converts a degree target and a degree-per-frame step to the 4096-unit turn the rotation applier works in and hands them to the approach that owns the g_AreaCameraAngle.vy state cell; the returned status is masked to a byte. */
+/* func_8015BCA4 */
 MATCH s32 Camera_TurnY(s16 target_degrees, s8 step_degrees) {
     return Camera_StepY(DEG(target_degrees) & ANGLE_MASK, DEG(step_degrees)) & BYTE_MASK;
 }
 
 /* Steps the scene angle g_AreaCameraAngle.vy by step and reports 1 once the masked accumulator has passed target; otherwise it snaps to target and rebuilds D_801481DA from g_AreaCameraBias.vy. */
+/* func_8015BD14 */
 MATCH u8 Camera_StepY(s16 target, s8 step) {
     s32  next_angle;
     u16* angle;
@@ -62,11 +66,13 @@ MATCH u8 Camera_StepY(s16 target, s8 step) {
 }
 
 /* Converts a degree target and a degree-per-frame step to the 4096-unit turn the rotation applier works in and hands them to the approach that owns the g_AreaCameraAngle.vz state cell; the returned status is masked to a byte. */
+/* func_8015BDA0 */
 MATCH s32 Camera_TurnZ(s16 target_degrees, s8 step_degrees) {
     return Camera_StepZ(DEG(target_degrees) & ANGLE_MASK, DEG(step_degrees)) & BYTE_MASK;
 }
 
 /* Advances the 12-bit rotation position g_AreaCameraAngle.vz by the signed step step toward target and reports 1 once it has passed the target; otherwise it snaps to target and rebuilds D_801481DC from g_AreaCameraBias.vz - ANGLE_45. */
+/* func_8015BE10 */
 MATCH u8 Camera_StepZ(s16 target, s8 step) {
     s32  next_angle;
     u16* angle;
@@ -93,6 +99,7 @@ MATCH u8 Camera_StepZ(s16 target, s8 step) {
 }
 
 /* Turns the camera towards an angle in degrees, one step a call, the step count scaled by the route speed; true while steps remain. */
+/* func_8015BEA0 */
 MATCH bool Camera_StepAngle(s16 degrees, s8 duration) {
     s32* remaining;
     s32  frames;

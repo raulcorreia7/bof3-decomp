@@ -360,7 +360,9 @@ extern Callback        g_BattleEscapeScrollModeHandlers[3];
 extern u8*             g_BattleCategoryEffectIds[4];
 /* D_800B471C */
 extern Callback        g_BattleItemEffects[130];
+/* D_800B44F0 */
 extern u8              g_BattleEscapeThresholds[];
+/* D_800B44F8 */
 extern u8              g_BattleAbilityEffectIds[];
 extern s8              D_800B4924[];
 extern u16             D_800B492C[16];
@@ -422,8 +424,10 @@ extern u16         D_800B50EC[][7];
 /* D_800B5108 */
 extern Callback    g_BattleLoadScriptedEncounterHandlers[];
 /* The entry `offset` bytes into the effect module g_BattleEffectModule, where an archive loads,, or in the boss image g_BattleBossModule. */
+/* D_801EEC00 */
 extern u8          g_BattleEffectModule[];
 #define BATTLE_EFFECT_ENTRY(offset) ((Callback)(g_BattleEffectModule + (offset)))
+/* D_800C19A8 */
 extern u8 g_BattleBossModule[];
 #define BATTLE_BOSS_ENTRY(offset) ((Callback)(g_BattleBossModule + (offset)))
 /* D_800B65F8 */

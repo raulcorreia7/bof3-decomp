@@ -3,6 +3,7 @@
 /* The grey of the header bar's quads. */
 #define MENU_HEADER_GREY 172
 
+/* func_801D1E54 (sisyou), func_801D50E8 (bate), func_801D6090 (shisu), func_801D8A40 (commu02), func_801DAB90 (shop), func_801DE088 (start/08), func_801F3D88 (area008), func_801F765C (scena12) */
 MATCH void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style) {
     RECT*     window;
     POLY_FT4* prim;

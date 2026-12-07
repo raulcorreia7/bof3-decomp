@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Switches the stack to the top of the scratchpad, runs the three front-end frame steps, clears the gameui bytes g_AreaDrawActorCount and g_AreaGridActorCount, then restores the interrupted stack pointer. */
+/* func_8014BA54 */
 MATCH void Area_SceneDraw(void) {
     unsigned long stack;
 
@@ -16,6 +17,7 @@ MATCH void Area_SceneDraw(void) {
 }
 
 /* Swaps two entries of the g_AreaGridActors queue. */
+/* func_8014BAB8 */
 MATCH void Area_SwapGridActors(s32 first, s32 second) {
     s32* a;
     s32* b;
@@ -35,6 +37,7 @@ MATCH void Area_SwapGridActors(s32 first, s32 second) {
 }
 
 /* Swaps the two indexed words of the g_AreaDrawActors table. */
+/* func_8014BAEC */
 MATCH void Area_SwapActors(s32 first, s32 second) {
     Actor** table;
     Actor** a;
@@ -52,6 +55,7 @@ MATCH void Area_SwapActors(s32 first, s32 second) {
 }
 
 /* Sorts the active work-record table by its 0x3E key with a descending bubble pass. */
+/* func_8014BB20 */
 MATCH void Area_DrawActors(void) {
     s32 count;
     s32 i;

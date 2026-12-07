@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Advances the record halfword toward its limit by delta, clamping at the limit. */
+/* func_8016534C */
 MATCH s32 Char_APRestore(s32 character_index, s32 amount, s32 use_battle_copy) {
     Character* rec;
     s32        current;

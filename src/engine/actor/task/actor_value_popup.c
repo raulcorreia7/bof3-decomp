@@ -8,6 +8,7 @@ MATCH void Actor_ValuePopupRun(void) {
     g_ActorValuePopupModeHandlers[SELF(Actor)->header.mode]();
 }
 
+/* func_8019F310 */
 MATCH void Actor_ValuePopupStart(void) {
     u8 alt;
 
@@ -24,6 +25,7 @@ MATCH void Actor_ValuePopupStart(void) {
     SELF(Actor)->header.mode++;
 }
 
+/* func_8019F384 */
 MATCH void Actor_ValuePopupHold(void) {
     s32 offset;
 
@@ -36,6 +38,7 @@ MATCH void Actor_ValuePopupHold(void) {
     }
 }
 
+/* func_8019F430 */
 MATCH void Actor_ValuePopupFall(void) {
     s32    height_offset;
     s32    step;
@@ -59,6 +62,7 @@ MATCH void Actor_ValuePopupFall(void) {
                           slot->vars[3], slot->clut_select);
 }
 
+/* func_8019F4F8 */
 MATCH void Actor_ValuePopupBounce(void) {
     u8  timer;
     s32 step;
@@ -115,6 +119,7 @@ MATCH static void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette) {
 
 /* func_8019F75C */
 /* Copies the actor's model, builds its shards and starts the dust with a 16-frame timer. */
+/* func_8019F75C */
 MATCH void Actor_ShatterStart(void) {
     /* FAKE: unused frame, 8 bytes. */
     FAKE_STACK_PADS(u8, 8);
@@ -141,6 +146,7 @@ MATCH void Actor_ShatterStart(void) {
 
 /* func_8019F818 */
 /* Spins the shards and runs the dust of a broken actor. */
+/* func_8019F818 */
 MATCH void Actor_ShatterRun(Actor* actor) {
     Actor_ShatterSpinShards();
     Actor_ShatterRunDust();
@@ -192,6 +198,7 @@ MATCH void Actor_RunTaskMode(void) {
     g_TaskModeHandlers[SELF(Actor)->header.mode]();
 }
 
+/* func_8019F9D0 */
 MATCH void Actor_SelectModeFromParam(void) {
     SELF(Actor)->header.mode = SELF(Actor)->param.value;
     ACTOR_CLEAR_STEP();

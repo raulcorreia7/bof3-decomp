@@ -1,4 +1,5 @@
 /* Sets the model matrix from the orbit effect angle and position; verify every image after a change. */
+/* func_801EF52C (magic106), func_801EF994 (magic063) */
 MATCH void Effect_SetOrbitModelMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;

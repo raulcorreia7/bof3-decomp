@@ -654,6 +654,7 @@ MATCH static void Area_StartGeneFoundEvent(void) {
     g_SceneEventState.selection = 1;
 }
 
+/* D_801F4624 */
 Callback g_AreaModeHandlers[] = {
     Area_RippleStart, Area_RippleSpin, Area_RipplePause, Area_RippleOpen, Area_RipplePour, Area_RippleClose, Area_RippleLift, Area_RippleEnd,
 };

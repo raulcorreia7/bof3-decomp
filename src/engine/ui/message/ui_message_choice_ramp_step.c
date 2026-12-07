@@ -2,6 +2,7 @@
 
 /* func_80151B50 */
 /* Moves the cue counter by 2 (down in choice mode 2, up otherwise) until it crosses zero, then clears the mode and the pending flag. */
+/* func_80151B50 */
 MATCH void UI_MessageChoiceRampStep(void) {
     u16 ramp;
 

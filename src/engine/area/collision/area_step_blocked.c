@@ -1,6 +1,7 @@
 /* The blocked-step test. */
 #include "engine/game/00/game_00.h"
 
+/* func_801A7914 */
 MATCH s32 Area_IsStepBlocked(s32 handler_x, s32 handler_y) {
     Actor* saved;
     s8     result;

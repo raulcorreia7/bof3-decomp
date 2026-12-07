@@ -3,6 +3,7 @@
 #include <inline_c.h>
 
 /* Probes the bundle cell grid. */
+/* func_8015507C */
 MATCH s32 Area_CellSetPalette(s32 x, s32 y) {
     s16  dx;
     s16  dy;
@@ -64,6 +65,7 @@ MATCH s32 Area_CellSetPalette(s32 x, s32 y) {
 }
 
 /* Probes the bundle cell grid. */
+/* func_80155218 */
 MATCH u8 Area_CellClearPalette(s32 x, s32 y) {
     u8*  map;
     u8*  entry;
@@ -126,6 +128,7 @@ MATCH u8 Area_CellClearPalette(s32 x, s32 y) {
 }
 
 /* Clears the cell byte in the map's byte-code table, maps the cell through the grid table g_AreaCellGrid, then walks the cell's primitive list and rewrites the render code of every quad command to 0x30. */
+/* func_801553B8 */
 MATCH void Area_CellClear(s32 x, s32 y) {
     AreaMapBundle* map;
     u8*            prim;
@@ -271,6 +274,7 @@ MATCH void Area_ApplyTileToQuad(u32 part_word, POLY_FT4* prim, s32 mode) {
 
 /* Probes the bundle cell grid. */
 
+/* func_801558F0 */
 MATCH s32 Area_CellGetId(s32 x, s32 y) {
     s32 dx;
     s32 dy;
@@ -299,6 +303,7 @@ MATCH s32 Area_CellGetId(s32 x, s32 y) {
 }
 
 /* Maps the screen cell (column, row) through the cell lookup and returns the pool record for the current display buffer (g_GfxBufferIndex). */
+/* func_801559AC */
 MATCH POLY_FT4* Area_CellFindQuad(s32 column, s32 row) {
     POLY_FT4* prim;
     s32       index;
@@ -313,6 +318,7 @@ MATCH POLY_FT4* Area_CellFindQuad(s32 column, s32 row) {
 }
 
 /* Claims a packet slot for the map cell at the packed (x, y) position: an in-range slot under the buffer's packet limit takes a 0x30-byte record whose tag address becomes the cursor. */
+/* func_80155A08 */
 MATCH void Area_CellAddPrim(s32 x, s32 y, s32 depth, s32 size) {
     u8* cursor;
     u8* next;
@@ -356,6 +362,7 @@ MATCH void Area_CellAddPrim(s32 x, s32 y, s32 depth, s32 size) {
 }
 
 /* Unless bit 0 of g_ScenarioState.flags_01 is set, re-tints the palette working copy via Area_PaletteApplyTint (row seeds 0xFFFF and 0xFFF, the cue in delta as the red/green/blue delta) and walks the palette record list g_AreaMapBundle.record_list_offset through Area_PaletteCycle, which marks the palette dirty. */
+/* func_80155AF8 */
 MATCH void Area_PaletteUpdateTint(s32 delta) {
     if ((g_ScenarioState.flags_01 & 0x1) == 0) {
         Area_PaletteApplyTint(0xFFFF, 0xFFF, delta, delta, delta);
@@ -364,6 +371,7 @@ MATCH void Area_PaletteUpdateTint(s32 delta) {
 }
 
 /* Rotates the row/column cursors, walks a segment of the g_AreaCellGrid cell table and dispatches every populated cell's record list through the g_AreaCellDrawHandlers callbacks. */
+/* func_80155B40 */
 MATCH void Area_CellDrawLayer(s32 layer) {
     /* FAKE: unused frame, 8 bytes. */
     FAKE_STACK_PADS(u8, 8);
@@ -429,6 +437,7 @@ MATCH void Area_CellDrawLayer(s32 layer) {
 }
 
 /* Chooses the draw mode for the current scene, appends a 12-byte primitive, then re-links the scene's cached packet into the ordering-table slot selected by g_AreaDrawMode when the scene entry is live. */
+/* func_80155D88 */
 MATCH void Area_SceneAddPrim(s32 scene) {
     u32* slot;
     u32* packet;
@@ -447,6 +456,7 @@ MATCH void Area_SceneAddPrim(s32 scene) {
 }
 
 /* Resolves a palette-tint request word (bits 8-15 the class, bit 0 the polarity): classes FA/FF compare the low byte with a reference byte, FC00 folds in the entry-0 UI state, FB00 tests g_AreaCameraAngle.vz against a 0x801-frame window at 0x200, and the low classes test a bit of the g_SceneFlagRows row the class byte names. */
+/* func_80155E7C */
 MATCH s8 Area_TestCondition(s32 request) {
     s16 tag     = request;
     s32 shifted = request << 16;
@@ -487,6 +497,7 @@ MATCH s8 Area_TestCondition(s32 request) {
 }
 
 /* Projects the anchor vertex of each five-record part in the list at parts and, when it lands on screen, builds a textured quadrangle from the part's four vertex offsets and packed colour word, appending it to the ordering-table bucket its flag bits select. */
+/* func_80156000 */
 MATCH void Area_DrawPartQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
     SVECTOR    verts[4];
     ScenePart* p;
@@ -538,6 +549,7 @@ MATCH void Area_DrawPartQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
 }
 
 /* Draws one textured quadrangle per five-word part in the list at parts: four vertices built from signed byte offsets around the projected origin, and a primitive code chosen from the part texture word. */
+/* func_80156228 */
 MATCH void Area_DrawQuad(ScenePart* parts, s32 origin_x, s32 origin_y) {
     SVECTOR    verts[4];
     ScenePart* rec;
@@ -813,6 +825,7 @@ MATCH void func_801569B8(u8* record, s32 cell_x, s32 cell_y) {
 }
 
 /* Draws the part list of one scene record: per run it builds an FT4 primitive from four packed cells (byte offsets around the origin), projects the quad, picks one of the run's animation frames from g_FrameCount modulo the run length and queues it. */
+/* func_80156C18 */
 MATCH void Area_DrawPartAnimation(ScenePart* parts, s32 origin_x, s32 origin_y) {
     SVECTOR    verts[4];
     ScenePart* run;
@@ -857,6 +870,7 @@ MATCH void Area_DrawPartAnimation(ScenePart* parts, s32 origin_x, s32 origin_y) 
 
 /* When the low 12 bits of the prim_slot of the rotated g_AreaCells entry are set they go to Area_CellDrawQuad with the slot byte minus 0x10. */
 
+/* func_80156E00 */
 MATCH void Area_CellDrawAtPoint(u8* unit, s32 x, s32 y) {
     s32 dx;
     s32 dy;
@@ -889,6 +903,7 @@ MATCH void Area_CellDrawAtPoint(u8* unit, s32 x, s32 y) {
 }
 
 /* Copies the four vertex pairs of the g_AreaCellPrims rows that the mask bits select (1, 2, 4: the row, its pad2 and pad1 links) into one flat quad. */
+/* func_80156ED4 */
 MATCH void Area_CellDrawQuad(s32 mask, s32 index) {
     POLY_F4*  prim;
     u16*      color;
@@ -924,6 +939,7 @@ MATCH void Area_CellDrawQuad(s32 mask, s32 index) {
 }
 
 /* Draws one Gouraud-shaded quadrangle per eight-record part in the list at parts: four vertices built from signed byte offsets around the projected origin, four packed RGBA colours, and a draw mode selected from the first colour's tpage bits. */
+/* func_8015707C */
 MATCH void Area_DrawGouraudQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
     SVECTOR    verts[4];
     SVECTOR*   v;

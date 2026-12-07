@@ -6,6 +6,7 @@ static char D_801E5B30[8] = "ARMOR";
 static char D_801E5B38[8] = "OPTION";
 static char D_801E5B40[8] = "VITAL";
 
+/* D_801E5B48 */
 u8* g_MenuInventoryTitles[5] = {
     (u8*)D_801E5B20, (u8*)D_801E5B28, (u8*)D_801E5B30, (u8*)D_801E5B38, (u8*)D_801E5B40,
 };
@@ -15,6 +16,7 @@ static u8 D_801E5B64[8] = "ASSIST";
 static u8 D_801E5B6C[8] = "ATTACK";
 static u8 D_801E5B74[8] = "SKILL";
 
+/* D_801E5B7C */
 u8* g_MenuAbilityListNames[4] = {
     D_801E5B5C,
     D_801E5B64,

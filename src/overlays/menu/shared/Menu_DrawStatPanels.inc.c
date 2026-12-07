@@ -72,6 +72,7 @@ MATCH void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index) {
 #define MENU_EQUIPMENT_ROW_COUNT    6
 
 /* 0x801D2F64 (bate), 0x801D3F0C (shisu), 0x801D8A0C (shop), 0x801DBF04 (start) */
+/* func_801D2F64 (bate), func_801D3F0C (shisu), func_801D8A0C (shop), func_801DBF04 (start/08) */
 MATCH void Menu_DrawEquipmentPanel(s16 x, s16 y, u8 record_index) {
     const volatile void* items[MENU_EQUIPMENT_ROW_COUNT];
     Character*           record;

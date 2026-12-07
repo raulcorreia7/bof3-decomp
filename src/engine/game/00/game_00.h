@@ -276,6 +276,7 @@ extern s8                  D_80143F4E; /* 0x80143F4E */
 extern u8                  D_80143F51;
 extern s32                 D_80143F5C;
 extern s32                 D_80143F84;
+/* D_80143F86 */
 extern s16                 g_ScrollHeight; /* the exe declares it as an array; the scalar keeps these bytes */
 extern u8                  D_80143FBC;
 extern u8                  D_80143FBF;
@@ -811,6 +812,7 @@ s32   func_801D0C18();
 void  func_801D0C98(void);
 void  func_801D0D38(void);
 void  func_801D0DA4(void);
+/* func_801D0EA0 */
 void  Shop_DispatchStep(void);
 void  func_801D0EAC(void);
 void  func_801D0EF8(void);
@@ -1156,9 +1158,13 @@ void Area_FillWideWalkCells(s16 from_x, s16 from_y, s16 to_x, s16 to_y);
 /* The blocked-cell probe, called through the retail caller's signature. */
 #define AREA_CELL_BLOCKED(x, y) ((u8 (*)(s32, s32))Area_CellIsBlocked)((x), (y))
 
+/* D_801F6D58 */
 extern u8 g_Scenario18Handlers; /* 0x801F6D58 */
+/* D_801F6DBC */
 extern u8 g_Scenario19Handlers; /* 0x801F6DBC */
+/* D_801F9728 */
 extern u8 g_Scenario17Handlers; /* 0x801F9728 */
+/* D_801FC404 */
 extern u8 g_Scenario14Handlers; /* 0x801FC404 */
 
 #endif

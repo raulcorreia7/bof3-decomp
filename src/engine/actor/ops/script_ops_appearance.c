@@ -10,6 +10,7 @@ typedef union ScriptStateHead {
 
 /* func_801AAB00 */
 /* Runs one appearance opcode. */
+/* func_801AAB00 */
 MATCH u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u8 value) {
     u8* code;
     u8* cmd;

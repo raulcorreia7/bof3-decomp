@@ -122,4 +122,5 @@ MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
+/* D_801EEC10 */
 static const StepHandlers3 s_BMagicOvumChildStepHandlers = {{BMagic_OvumChildStart, func_801EF070, Effect_End}};

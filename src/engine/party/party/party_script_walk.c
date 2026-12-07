@@ -3,12 +3,14 @@
 
 /* func_801B69C0 */
 /* Runs the handler of the actor's current step in mode 2. */
+/* func_801B69C0 */
 MATCH void Party_UpdateMoveStep(void) {
     g_PartyMoveStepHandlers[SELF(Actor)->header.step]();
 }
 
 /* func_801B6A04 */
 /* Runs the script walk sub-step, then advances the actor's animation. */
+/* func_801B6A04 */
 MATCH void Party_ScriptWalkUpdate(void) {
     Actor* work;
 
@@ -26,6 +28,7 @@ MATCH void Party_ScriptWalkUpdate(void) {
 
 /* func_801B6AB0 */
 /* Snaps the actor onto the half-cell grid, then starts reading its script. */
+/* func_801B6AB0 */
 MATCH void Party_ScriptWalkAlign(void) {
     s32 x;
 
@@ -47,6 +50,7 @@ MATCH void Party_ScriptWalkAlign(void) {
 
 /* func_801B6BC8 */
 /* Reads the next script record and picks the sub-step it asks for. */
+/* func_801B6BC8 */
 MATCH void Party_ScriptWalkRead(void) {
     Actor* work;
     u8     sel;
@@ -130,6 +134,7 @@ MATCH void Party_ScriptWalkRead(void) {
 
 /* func_801B6F1C */
 /* Moves the actor for its remaining step frames, then reads the next record. */
+/* func_801B6F1C */
 MATCH void Party_ScriptWalkMove(void) {
     u8  count;
     u8  wait;
@@ -161,6 +166,7 @@ MATCH void Party_ScriptWalkMove(void) {
 
 /* func_801B6FDC */
 /* Waits for the message window to close. */
+/* func_801B6FDC */
 MATCH void Party_ScriptWalkWaitMessage(void) {
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
         return;
@@ -171,6 +177,7 @@ MATCH void Party_ScriptWalkWaitMessage(void) {
 
 /* func_801B7024 */
 /* Fades the actor out until its tint reaches the end value. */
+/* func_801B7024 */
 MATCH void Party_ScriptWalkFadeOut(void) {
     u8 flags;
 
@@ -183,6 +190,7 @@ MATCH void Party_ScriptWalkFadeOut(void) {
 
 /* func_801B707C */
 /* Fades the actor back in and restores its palette. */
+/* func_801B707C */
 MATCH void Party_ScriptWalkFadeIn(void) {
     if (Area_StepFadeIn(4) & BYTE_MASK) {
         g_Game.current->u.field.flags &= 0xFB;
@@ -192,6 +200,7 @@ MATCH void Party_ScriptWalkFadeIn(void) {
 
 /* func_801B70D4 */
 /* Places the actor on party actor args[0], offset by row args[1], then runs the script walk. */
+/* func_801B70D4 */
 MATCH void Party_AttachRun(void) {
     Actor* work;
     s32    delta[3];
@@ -216,12 +225,14 @@ MATCH void Party_AttachRun(void) {
 
 /* func_801B726C */
 /* Runs the fade-in sub-step the actor's unk_03 selects. */
+/* func_801B726C */
 MATCH void Party_FadeInUpdate(void) {
     g_PartyFadeInStepHandlers[SELF(Actor)->vars[0]]();
 }
 
 /* func_801B72B0 */
 /* Shows the actor at the faded-out tint and begins fading it in. */
+/* func_801B72B0 */
 MATCH void Party_FadeInStart(void) {
     Actor_SetSemiTransparent();
     SELF(Actor)->tint.steps.delta.r             = -0x80;
@@ -235,6 +246,7 @@ MATCH void Party_FadeInStart(void) {
 
 /* func_801B7344 */
 /* Waits for the fade-in to end, then returns the actor to mode 1. */
+/* func_801B7344 */
 MATCH void Party_FadeInWait(void) {
     if (Area_StepFadeIn(8) & BYTE_MASK) {
         g_Game.current->u.field.mode.unsigned_value = 0;

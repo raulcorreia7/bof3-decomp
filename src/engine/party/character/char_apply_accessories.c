@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Applies the per-type adjustments for the two equipped accessories. */
+/* func_80165B3C */
 MATCH void Char_ApplyAccessories(Character* character) {
     u8     types[2];
     Stats* stats;

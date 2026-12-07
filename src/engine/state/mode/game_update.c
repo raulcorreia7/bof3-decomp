@@ -2,6 +2,7 @@
 #include "engine/game/00/game_00.h"
 #include "menu/save_data.h"
 
+/* func_80196F78 */
 MATCH void Game_UpdateCampMenu(void) {
     const Callback* callbacks;
 
@@ -18,6 +19,7 @@ MATCH void Game_UpdateCampMenu(void) {
     }
 }
 
+/* func_80196FFC */
 MATCH void Game_LoadCampMenu(void) {
     u16* ent;
     u16  ev;
@@ -49,6 +51,7 @@ struct GameSelState {
 
 #define GAME_SEL_STATE ((volatile struct GameSelState*)&D_80140000)
 
+/* func_80197068 */
 MATCH void Game_UpdateMain(void) {
     const Callback* callbacks;
 
@@ -65,6 +68,7 @@ MATCH void Game_UpdateMain(void) {
     }
 }
 
+/* func_801970EC */
 MATCH void Game_NewGame(void) {
     u16 area_id;
     u16 world_flags;
@@ -100,6 +104,7 @@ MATCH void Game_NewGame(void) {
     g_GameEntryState = GAME_MODE_AREA_LOAD;
 }
 
+/* func_801971E8 */
 MATCH void Game_UpdateAreaLoad(void) {
     u16 area_id;
     u32 entry_x;
@@ -153,6 +158,7 @@ MATCH void Game_UpdateAreaLoad(void) {
     g_Game.walk_flags = final_world_flags & ~AREA_WALK_ENTRY_PENDING;
 }
 
+/* func_80197378 */
 MATCH void Game_UpdateField(void) {
     u32* counter;
 
@@ -238,6 +244,7 @@ MATCH void Game_UpdateField(void) {
     }
 }
 
+/* func_801975E4 */
 MATCH void Game_MenuUpdate(void) {
     Callback* handlers;
     u16       state;
@@ -348,6 +355,7 @@ MATCH void Game_MessageUpdate(void) {
     Area_RunScenarioFrame();
 }
 
+/* func_80197A24 */
 MATCH void Game_UpdateBattle(void) {
     Callback* handlers;
     u16       state;

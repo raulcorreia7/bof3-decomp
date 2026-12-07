@@ -2,6 +2,7 @@
 
 /* func_801A8D38 */
 /* Runs the actor script at the cursor and returns the facing it selects. */
+/* func_801A8D38 */
 MATCH u8 Script_Run(ScriptState* sub, ScriptStream target) {
     u8 script;
     u8 value;

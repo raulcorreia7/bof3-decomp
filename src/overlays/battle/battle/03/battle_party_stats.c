@@ -99,6 +99,7 @@ MATCH void Battle_UpdateBlink(void) {
     *blink = next;
 }
 
+/* func_801DD858 */
 MATCH void Battle_PlayEffectSE(u32 effect_index) {
     u32 base;
     u32 addr;

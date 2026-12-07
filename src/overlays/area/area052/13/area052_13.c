@@ -268,6 +268,7 @@ MATCH static void Area_StepPartyToBridge_801F3894(void) {
     AREA_STEP_PARTY_TO_BRIDGE(TO_COORD_HALF(102));
 }
 
+/* func_801F3980 */
 MATCH static s32 Area_GetCursor(s32* x, s32* y) {
     Actor* actor = SELF(Actor);
     s32    y_half;
@@ -585,6 +586,7 @@ MATCH static void Area_BlockShiftXBack(void) {
     g_ScriptState->steps = 2;
 }
 
+/* D_801F44B8 */
 Callback g_AreaModeHandlers[] = {
     func_801F2D08,
     Area_EffectBurstRun,

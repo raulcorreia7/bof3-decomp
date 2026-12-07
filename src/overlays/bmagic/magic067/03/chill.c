@@ -346,9 +346,13 @@ MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
+/* D_801EEC04 */
 static const StepHandlers5 s_BMagicChillStepHandlers = {{BMagic_ChillStart, Effect_CountDownTimerCallSelector, BMagic_ChillWaitChildren, BMagic_ChillSpawnMarks, Effect_StartOnZeroTick}};
 static const StepHandlers3 D_801EEC18                = {{BMagic_ChillEnemyStart, Effect_AddActor, Effect_End}};
 
+/* D_801F04B8 */
 Callback        g_BMagicEffectModeHandlers[4]     = {BMagic_ChillRayRun, BMagic_ChillFlashRun, BMagic_DispatchEffectStepAt12, BMagic_ChillEnemyRun};
+/* D_801F04C8 */
 static Callback s_BMagicChillRayStepHandlers[4]   = {BMagic_ChillRayStart, BMagic_ChillRayGrow, func_801EF4F4, Effect_Drift};
+/* D_801F04D8 */
 static Callback s_BMagicChillFlashStepHandlers[6] = {Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero, Effect_QueueEntry, Effect_TickOnZeroTick};

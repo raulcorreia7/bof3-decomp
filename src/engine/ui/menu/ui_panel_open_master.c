@@ -1,6 +1,7 @@
 #include "engine/game/00/game_00.h"
 
 /* FAKE: the step dispatch and its two pointer increments keep the symbol spelling; the record member moved them. */
+/* func_801A7CF0 */
 MATCH void UI_PanelOpenMaster(void) {
     switch (g_SceneEventStep) {
         case 0:

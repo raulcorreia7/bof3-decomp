@@ -276,6 +276,7 @@ ASSERT_OFFSET(BattleEffect, target_index, 0x60);
 ASSERT_OFFSET(BattleEffect, target, 0x74);
 
 /* Stats of the two battlers a damage calculation reads. */
+/* D_801EC2E8 */
 extern Stats g_BattleCalcStats[2];
 
 /* A flag word of a battle work record. The overlays test and set bits through

@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Subtracts count from the slot of item_id in the category rows; clears the slot when it reaches zero. */
+/* func_801665A0 */
 MATCH u8 Item_Remove(s32 category, u8 item_id, s32 count, s32 unused) {
     u8* ids;
     u8* qtys;

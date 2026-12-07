@@ -22,6 +22,7 @@ MATCH static void BMagic_UpdateBurn(void) {
     }
 }
 
+/* func_801EECD4 */
 MATCH static void BMagic_SpawnBurnFlames(void) {
     u32          i;
     u8           slot;
@@ -138,6 +139,7 @@ MATCH void func_801EF108(void) {
 }
 
 /* Draws the flame's ring of 32 textured quads around the effect cell, its texture row scrolling with the frame count. */
+/* func_801EF194 */
 MATCH static void BMagic_DrawBurnSprites(void) {
     POLY_GT4* prim;
     long      depth;
@@ -200,6 +202,7 @@ MATCH static void BMagic_DrawBurnSprites(void) {
 #define DARK_RING_SHADE g_ScratchPad.cells.halves[5]
 
 /* A ring of 32 subtractive quads from radius 128 to 192 that darkens toward its inner edge by six times the effect counter (byte 0x09), then the draw mode back to plain blending. */
+/* func_801EF6BC */
 MATCH static void BMagic_DrawBurnFlameQuads(void) {
     POLY_G4* prim;
     long     depth;
@@ -237,6 +240,7 @@ MATCH static void BMagic_DrawBurnFlameQuads(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
 }
 
+/* func_801EFA1C */
 MATCH static void BMagic_DrawBurnFlameTris(void) {
     POLY_G3* prim;
     long     depth;
@@ -267,6 +271,8 @@ MATCH static void BMagic_DrawBurnFlameTris(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
+/* D_801EEC04 */
 static const StepHandlers5 s_BMagicBurnStepHandlers = {{BMagic_SpawnBurnFlames, BMagic_ApplyBurnDamage, Effect_NextStepOnWorkLastTick, Effect_CountDownTimerNextStep, Effect_MarkDamagedOnZeroTick}};
 
+/* D_801EFCD4 */
 static Callback s_BMagicUpdateBurnSpritesModeHandlers[3] = {BMagic_BurnFlameStart, func_801EF0A4, func_801EF108};

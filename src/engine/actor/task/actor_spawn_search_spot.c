@@ -4,6 +4,7 @@
 
 /* func_801A7330 */
 /* Spawns a searchable object from a type 9 setup record; its flag bit says whether it was already searched. */
+/* func_801A7330 */
 MATCH void Actor_SpawnSearchSpot(const volatile u8* data) {
     s16    dist;
     s16    slot;

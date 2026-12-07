@@ -3,6 +3,7 @@
 
 #include "overlays/area/shared/Area_DrawSpinTriangle.inc.c"
 
+/* func_801F40F4 */
 MATCH static void Area_DrawSpinTriangle(const SpinEffect* spin) {
     Area_DrawSpinTriangleOn(spin, 2);
 }

@@ -182,6 +182,7 @@ ASSERT_OFFSET(AreaMapBundle, byte_code_offset, 0x14);
 ASSERT_OFFSET(AreaMapBundle, opcode_list_offset, 0x20);
 ASSERT_OFFSET(AreaMapBundle, height_offset, 0x2A);
 
+/* D_80104000 */
 extern AreaMapBundle g_AreaMapBundle;
 
 /* The bundle at its load address; a section address built from it adds the base last, a local copy adds it first. */
@@ -278,15 +279,22 @@ typedef struct AreaCell {
 
 ASSERT_SIZE(AreaCell, 0x4);
 
+/* D_8012C000 */
 extern AreaCell g_AreaCells[AREA_CELL_GRID_ROWS][AREA_CELL_GRID_COLS];
+/* D_80141880 */
 extern u16      g_AreaCellGrid[AREA_CELL_GRID_ROWS][AREA_CELL_GRID_COLS];
 /* Zero in the load image: 0x400 slots of one POLY_FT4 per display buffer
  * (g_GfxBufferIndex). In a slot's second record, pad1 and pad2 hold the slots of the two linked
  * cells (0 = none); in its first, pad1 holds the pending upload request. */
+/* D_8012D880 */
 extern POLY_FT4 g_AreaCellPrims[][2];
+/* D_801424C0 */
 extern u16      g_AreaCellPrimFreeSlots[0x400];
+/* D_80149334 */
 extern u16      g_AreaCellPrimFreeIndex;
+/* D_80149324 */
 extern s16      g_AreaGridColCursor;
+/* D_80149326 */
 extern s16      g_AreaGridRowCursor;
 
 /* Four-byte tile table A rectangle. */

@@ -2,6 +2,7 @@
 /* needs: type: D_80148656 is read signed here and unsigned by its other readers. */
 extern u8 D_80148656;
 
+/* func_801D6C54 (bate), func_801D7BFC (shisu), func_801DC6FC (shop), func_801DFBF4 (start/08) */
 MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
     u8   scroll_y;
     u8   scroll_rows;

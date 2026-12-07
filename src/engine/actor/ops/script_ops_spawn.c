@@ -3,6 +3,7 @@
 /* The retail caller loads the fifth argument with lh, so the declaration keeps s16 although the definition names it u16; the low halfword is identical. */
 /* func_801AB8B0 */
 /* Runs one helper-spawn opcode. */
+/* func_801AB8B0 */
 MATCH s32 Script_OpsRunSpawn(ScriptState* state, ScriptStream table, s32 value) {
     switch (table[state->cursor]) {
         case ACTOR_SCRIPT_SPAWN_CLAIM_AT_SCREEN_FIRST:

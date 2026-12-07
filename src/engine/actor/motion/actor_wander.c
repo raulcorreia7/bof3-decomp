@@ -71,6 +71,7 @@ MATCH void Actor_UpdateWander(Actor* record) {
 
 /* func_801A0CFC */
 /* Mode 1: walks away from the leader once the leader is inside the actor's box. */
+/* func_801A0CFC */
 MATCH void Actor_RunFlee(Actor* entity) {
     s32    value;
     Actor* work;
@@ -126,6 +127,7 @@ MATCH void Actor_RunFlee(Actor* entity) {
 
 /* func_801A0F24 */
 /* Mode 2: walks toward the leader once the leader is inside the actor's box. */
+/* func_801A0F24 */
 MATCH void Actor_UpdateChase(Actor* record) {
     u8     result;
     u8     mode;
@@ -191,6 +193,7 @@ MATCH void Actor_UpdateChase(Actor* record) {
 
 /* func_801A114C */
 /* Mode 3: walks as mode 0 but turns only to facings that stay inside its box around the spawn position. */
+/* func_801A114C */
 MATCH void Actor_UpdateWanderHome(Actor* record) {
     u8     result;
     u8     mode;
@@ -255,6 +258,7 @@ MATCH void Actor_UpdateWanderHome(Actor* record) {
 
 /* func_801A1384 */
 /* Mode 4: runs the route script row of the area, starting its moves and fades. */
+/* func_801A1384 */
 MATCH void Actor_RunRoute(void* entity) {
     u8* rec;
     u8* sub;
@@ -415,6 +419,7 @@ MATCH void func_801A18C8(Actor* record) {
 
 /* func_801A1A24 */
 /* Mode 6: raises the script request bit every frame unless the live flag is 8. */
+/* func_801A1A24 */
 MATCH void Actor_RunRequestScript(u8* record) {
     Actor* actor = SELF(Actor);
 
@@ -425,6 +430,7 @@ MATCH void Actor_RunRequestScript(u8* record) {
 
 /* func_801A1A58 */
 /* Returns whether the cell ahead lies inside the actor's half extents around its spawn position. */
+/* func_801A1A58 */
 MATCH bool Actor_IsAheadInHomeBox(Actor* actor) {
     /* FAKE: entity base in a2. */
     FAKE_REG(Actor*, entity, "a2");
@@ -463,6 +469,7 @@ MATCH bool Actor_IsAheadInHomeBox(Actor* actor) {
 
 /* func_801A1AE4 */
 /* Returns whether the area cell test rejects the cells ahead or an actor or party member stands there. */
+/* func_801A1AE4 */
 MATCH bool Actor_IsAheadBlocked(Actor* arg) {
     u8  route;
     s32 pos_x;

@@ -2,6 +2,7 @@
 
 /* func_801A4844 */
 /* Steps over a 0xF4 chain. */
+/* func_801A4844 */
 MATCH u8* Area_SkipSetupIfChain(u8* script) {
     u8* cursor;
     u8  opcode;

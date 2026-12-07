@@ -455,7 +455,9 @@ MATCH static void Scene_ContestOuterPart8Run(void) {
 MATCH static void Scene_ModeIdle_801F937C(void) {
 }
 
+/* D_801FD5DC */
 Callback g_SceneFrameHandlers[3]  = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};
+/* D_801FD5E8 */
 Callback g_SceneStateHandlers[23] = {Scene_ModeIdle,
                                      func_801F8430,
                                      Scene_ModeIdle_801F8554,

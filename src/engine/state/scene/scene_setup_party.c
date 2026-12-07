@@ -7,6 +7,7 @@ static void Scene_PlacePartyMembers(s32 count, u8* ids);
 #define SP_SLOTS  ((u8*)&g_ScratchPad.cells.bytes[4])
 #define SP_TAKEN  ((u8*)&g_ScratchPad.cells.halves[4])
 
+/* func_801BE1B0 */
 MATCH s32 Scene_SetupParty(u32 scene) {
     u8** lists;
     u8*  ids;
@@ -81,6 +82,7 @@ MATCH s32 Scene_SetupParty(u32 scene) {
     return 0;
 }
 
+/* func_801BE574 */
 MATCH static void Scene_PlacePartyMembers(s32 count, u8* ids) {
     s32 i;
 
@@ -100,6 +102,7 @@ MATCH static void Scene_PlacePartyMembers(s32 count, u8* ids) {
     g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
 }
 
+/* func_801BE710 */
 MATCH void Scene_ClearMemberState(GameReset* record) {
     record->unk_0A = 0;
     record->unk_07 = 0;

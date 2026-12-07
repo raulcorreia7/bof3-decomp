@@ -19,6 +19,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_RunStep.inc.c"
 
+/* func_800C1900 */
 MATCH static void Boss_EndDefeat2(void) {
     BOSS_END_DEFEAT();
 }
@@ -89,6 +90,7 @@ MATCH static void Boss_InitEnemyScript2(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_UpdateStep2.inc.c"
 
+/* func_800C1C20 */
 MATCH static void Boss_EndDefeat(void) {
     BOSS_END_DEFEAT();
 }
@@ -151,6 +153,7 @@ MATCH static void Boss_DoNothing_800C1E48(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
 
+/* func_800C1E88 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     switch (mode & BYTE_MASK) {
         case BOSS_EVENT_ACTION_START:
@@ -207,6 +210,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
     Battle_EndToArea();
 }
 
+/* func_800C2060 */
 MATCH static void Boss_EndBattle(void) {
     Battle_ShowActorEntry(6);
     Battle_CopyActorEntry(6, (PartyMember*)g_BattleEnemyBattlers, 1);
@@ -240,9 +244,11 @@ u16 D_800C21AC[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
 u16 D_800C21B4[4] = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
 
+/* D_800C21BC */
 Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                                    Boss_RunStep,         Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Boss_UpdateStep_800C1980};
 
+/* D_800C21EC */
 Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_EndDefeat2, Battle_EnemyRunHPChange};
 
 Callback D_800C2204[3] = {func_800C19C4, func_800C1A08, Boss_StepScriptAnimation};
@@ -251,7 +257,10 @@ Callback D_800C2210[3] = {Boss_DoNothing, Boss_DoNothing_800C1B30, Boss_DoNothin
 Callback D_800C221C[12] = {Boss_InitEnemyScript2, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                            Boss_UpdateStep2,      Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Boss_UpdateStep3};
 
+/* D_800C224C */
 Callback g_BossStep2Handlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_EndDefeat, Battle_EnemyRunHPChange};
 
+/* D_800C2264 */
 Callback g_BossStep3StepHandlers[3]       = {func_800C1CE4, func_800C1D24, func_800C1DE0};
+/* D_800C2270 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing_800C1E38, Boss_DoNothing_800C1E40, Boss_DoNothing_800C1E48};

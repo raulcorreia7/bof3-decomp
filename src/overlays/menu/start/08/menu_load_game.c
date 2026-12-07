@@ -258,6 +258,7 @@ MATCH void Menu_LoadGameConfirm(void) {
     }
 }
 
+/* func_801E5A00 */
 MATCH void SAVE_RunLoadVerify(void) {
     u32* clear;
     u8*  src;
@@ -404,6 +405,7 @@ MATCH void Menu_LoadGameFadeOut(void) {
     g_MenuCampStep += 1;
 }
 
+/* func_801E5FD4 */
 MATCH void SAVE_RunLoadRestore(void) {
     u8  countdown;
     s32 i;
@@ -467,4 +469,5 @@ MATCH void SAVE_RunLoadRestore(void) {
 }
 
 /* g_SaveFileNameFormat: the memory card save file name, "BASLUS-00422BOF3" and the two-digit slot. */
+/* D_801D0EC8 */
 char g_SaveFileNameFormat[24] = "BASLUS-00422BOF3%02d";

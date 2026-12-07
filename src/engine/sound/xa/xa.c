@@ -10,6 +10,7 @@ static bool SND_XAIsShellOpen(void);
 static void SND_FadeCDVolume(s32 level);
 
 /* Resets the loader request block for the given position. */
+/* func_801636A0 */
 MATCH void SND_XAStartStream(s32 key, s32 unused) {
     s16* req;
 
@@ -30,6 +31,7 @@ MATCH void SND_XAStartStream(s32 key, s32 unused) {
 }
 
 /* Resolves XA stream stream_id (cue table in bits 12 and up, cue index in the low 12) into its start and end sectors and sets the file and channel of the CdlFILTER the drive filters on. */
+/* func_80163744 */
 MATCH static void SND_XAResolveStream(s32 stream_id) {
     s32  scale;
     u8*  filter_channel;
@@ -84,6 +86,7 @@ MATCH static void SND_XAResolveStream(s32 stream_id) {
 }
 
 /* CD sync callback: keeps the drive result bytes and flags the command complete, else failed. */
+/* func_80163858 */
 MATCH static void SND_XASetSyncResult(s32 intr, u8* result) {
     s32 i;
 
@@ -102,6 +105,7 @@ MATCH static void SND_XASetSyncResult(s32 intr, u8* result) {
 }
 
 /* Runs the active state handler, then advances the timer and steps the state machine forward on expiry. */
+/* func_801638B0 */
 MATCH void SND_XAUpdate(void) {
     s32 temp;
     s8* mode;
@@ -121,12 +125,14 @@ MATCH void SND_XAUpdate(void) {
 }
 
 /* XA state: idle; clears the wait frames and the sync result. */
+/* func_801639B8 */
 MATCH void SND_XAStateIdle(void) {
     g_SndXAWaitFrames = 0;
     g_SndXASyncResult = 0;
 }
 
 /* Syncs the CD reader, sets the read mode, then seeks while idle. */
+/* func_801639D0 */
 MATCH void SND_XAStateSeek(void) {
     u8 mode;
 
@@ -143,6 +149,7 @@ MATCH void SND_XAStateSeek(void) {
 
 /* Steps the pending dispatch timer, else arms the next mode. */
 
+/* func_80163A54 */
 MATCH void SND_XAStateSeekResult(void) {
     if (g_SndXASyncResult < 0) {
         g_EmiServiceState = SND_XA_STATE_SEEK;
@@ -157,6 +164,7 @@ MATCH void SND_XAStateSeekResult(void) {
 }
 
 /* Polls CD sync, then issues the filter/read commands. */
+/* func_80163AF0 */
 MATCH void SND_XAStateRead(void) {
     if ((CdSync(1, NULL) != CdlNoIntr) && (CdControl(CdlSetfilter, &g_SndXAFilterFile, NULL) != 0)) {
         g_SndXASyncResult = 0;
@@ -171,6 +179,7 @@ MATCH void SND_XAStateRead(void) {
 
 /* Polls the pending dispatch timer, else advances the retry counter. */
 /* Polls the status flag and issues the pending CD command. */
+/* func_80163B74 */
 MATCH void SND_XAStateReadProgress(void) {
     s32 wrap;
     s8* flag;
@@ -196,6 +205,7 @@ MATCH void SND_XAStateReadProgress(void) {
 }
 
 /* Retries the pending read, then converts the stored position. */
+/* func_80163C58 */
 MATCH void SND_XAStateReadResult(void) {
     s32  value;
     u16  count;
@@ -225,6 +235,7 @@ MATCH void SND_XAStateReadResult(void) {
 
 /* Pauses the CD reader once synced, then clears the dispatch timer. */
 /* Pauses the CD reader when the status counter expires. */
+/* func_80163D20 */
 MATCH void SND_XAStatePause(void) {
     g_SndXASyncResult = 0;
     SND_FadeCDVolume(0);
@@ -235,6 +246,7 @@ MATCH void SND_XAStatePause(void) {
 }
 
 /* Steps the status counter and issues the pending CD command. */
+/* func_80163D80 */
 MATCH void SND_XAStatePauseResult(void) {
     s8* flag;
 
@@ -255,6 +267,7 @@ MATCH void SND_XAStatePauseResult(void) {
 }
 
 /* Syncs the CD reader and stores the pending result word. */
+/* func_80163E3C */
 MATCH void SND_XAStateWaitSync(void) {
     s16* base;
 
@@ -269,6 +282,7 @@ MATCH void SND_XAStateWaitSync(void) {
 
 /* true when the drive status of the last command has the shell-open bit. */
 
+/* func_80163E88 */
 MATCH static bool SND_XAIsShellOpen(void) {
     if ((g_SndXACDResult[0] & CdlStatShellOpen) == 0)
         return false;
@@ -276,11 +290,13 @@ MATCH static bool SND_XAIsShellOpen(void) {
 }
 
 /* true when the XA state machine is idle. */
+/* func_80163EA0 */
 MATCH u8 SND_XAIsIdle(void) {
     return g_EmiServiceState == SND_XA_STATE_IDLE;
 }
 
 /* Latch the CD level and write the CD attenuator. */
+/* func_80163EB0 */
 MATCH static void SND_SetCDVolume(u8 volume) {
     /* FAKE: volatile pointee keeps one materialized level address. */
     volatile u8* level = &g_SndCDVolume;
@@ -305,6 +321,7 @@ MATCH static void SND_SetCDVolume(u8 volume) {
 }
 
 /* The address flows through two pointer locals before the loop pointer; the allocator only keeps retail's second live copy (a2) in that shape. */
+/* func_80163F50 */
 MATCH static void SND_FadeCDVolume(s32 level) {
     u8  target;
     u8* base;

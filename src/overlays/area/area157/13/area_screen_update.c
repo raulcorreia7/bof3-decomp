@@ -5,6 +5,7 @@
 
 /* Draws the area157 floor quad at the work record's cell: the four corner vectors the GTE
  * projects, the tile word of the sprite row, and the cell primitive before and after it. */
+/* func_801F3108 */
 MATCH void Area_Update(void) {
     POLY_FT4* prim;
     long      depth;

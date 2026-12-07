@@ -143,6 +143,7 @@ MATCH static void BMagic_SkillStrikeDashEnd(void) {
     EFFECT_RESTORE_PALETTE_AND_RELEASE_ACTIVE();
 }
 
+/* func_801EF728 */
 MATCH static void Effect_StartPlaying_801EF728(void) {
     u16* flags;
 
@@ -186,6 +187,7 @@ MATCH static void BMagic_SkillStrikeTwoBlowsEnd(void) {
     MAGIC008_RELEASE_ACTIVE_AT_END();
 }
 
+/* func_801EFA40 */
 MATCH static void Effect_StartPlaying_801EFA40(void) {
     u16* flags;
 
@@ -231,6 +233,7 @@ MATCH static void BMagic_SkillStrikeThreeBlowsEnd(void) {
     MAGIC008_RELEASE_ACTIVE_AT_END();
 }
 
+/* func_801EFCFC */
 MATCH static void Effect_StartPlaying_801EFCFC(void) {
     u16* flags;
 
@@ -715,6 +718,7 @@ MATCH static void BMagic_SkillStrikeThreeBlowsRun(void) {
     }
 }
 
+/* func_801F17BC */
 MATCH static void Effect_SetDuration_801F17BC(void) {
     BMAGIC_RELOAD_TIMER_AND_STEP();
 }

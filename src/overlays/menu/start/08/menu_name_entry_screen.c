@@ -18,6 +18,7 @@ MATCH static void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y) {
 }
 
 /* Character grid of the name entry window. */
+/* func_801E6490 */
 MATCH static void Menu_DrawNameEntryGrid(u8 page, s16 grid_x, s32 grid_y) {
     NameEntryLabels labels;
     u16             base_y;

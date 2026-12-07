@@ -995,11 +995,13 @@ MATCH static void Area_ShowEntryDenied(void) {
     g_GameStateIndex = GAME_REQUEST_MESSAGE;
 }
 
+/* D_801F5734 */
 Callback g_AreaAngelTowerRingModeHandlers[7] = {Area_AngelTowerRingStart,  Area_AngelTowerRingGrow, Area_AngelTowerRingWait, Area_AngelTowerRingRise,
                                                 Area_AngelTowerRingShrink, Area_AngelTowerRingAim,  Area_AngelTowerRingFall};
 Callback D_801F5750[5]                       = {Area_AngelTowerSparkStart, Area_AngelTowerSparkRise, Area_AngelTowerSparkEmit, Area_AngelTowerSparkSettle, Area_AngelTowerSparkShrink};
 
 Vec2S8 D_801F5764[4] = {{-1, -1}, {1, -1}, {1, 1}, {-1, 1}};
 
+/* D_801F576C */
 Callback g_AreaAngelTowerSpinStepHandlers[7] = {Area_AngelTowerSpinStart,     func_801F3C7C,          func_801F3D04, func_801F3D8C, Area_AngelTowerSpinTrailsIn,
                                                 Area_AngelTowerSpinTrailsOut, Area_AngelTowerSpinTurn};

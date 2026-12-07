@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* Advances the front-end step counter while the pad holds the cue mask, then moves the choice cursor on repeat input. */
+/* func_80151628 */
 MATCH void UI_MessageScrollChoice(void) {
     volatile u16* pad;
     s32           action;

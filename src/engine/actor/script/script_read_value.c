@@ -2,6 +2,7 @@
 
 /* func_8015B870 */
 /* Returns the value the script test id selects; 0xFF for an id with no value. */
+/* func_8015B870 */
 MATCH s32 Script_ReadValue(u32 type) {
     switch (type & BYTE_MASK) {
         case SCRIPT_TEST_SCENE_RECORD:

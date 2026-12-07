@@ -197,8 +197,10 @@ MATCH static void BMagic_NotingSparkleEnd(void) {
 /* func_801EF850 */
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
+/* D_801EF8A0 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_NotingTargetUpdate};
 
+/* D_801EF8A4 */
 static Callback g_BMagicNotingTargetStepHandlers[4] = {BMagic_NotingTargetStart, BMagic_NotingTargetFadeUp, BMagic_NotingTargetFadeDown, Effect_TickOnZeroTick};
 static Callback D_801EF8B4[3]                       = {BMagic_NotingSparkleDraw, BMagic_NotingSparklePlace, BMagic_NotingSparkleEnd};
 

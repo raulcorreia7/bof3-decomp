@@ -346,8 +346,11 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
 
 /* func_801F0390 */
 
+/* D_801F0A1C */
 static Callback s_BMagicEvilEyeBeamStepHandlers[4] = {BMagic_EvilEyeBeamAim, func_801EF138, BMagic_EvilEyeBeamTrail, Effect_EndTrail};
 
+/* D_801F0A2C */
 Callback g_BMagicEvilEyeSparkStepHandlers[3] = {BMagic_EvilEyeSparkStart, BMagic_EvilEyeSparkGrow, BMagic_EvilEyeSparkFade};
 
+/* D_801F0A38 */
 BMagicTrailPoint BMagic_Trail[2][32] = {0};

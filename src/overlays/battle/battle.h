@@ -188,6 +188,7 @@ extern volatile BattleSelectionType D_801CA71C[];
 /* D_801EB0B0 */
 extern s8                           g_BattlePanelOffsets[];
 extern BattleTurn*                  g_BattleActorTurn;
+/* D_801EB4F0 */
 extern BattleEventSlot              g_BattleEventSlots[8];
 /* A byte view of g_BattleEventSlots: Battle_SetSlotEvent reaches every field by byte offset. */
 extern u8                           g_BattleEventSlotBytes[];

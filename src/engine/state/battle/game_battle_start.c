@@ -251,6 +251,7 @@ MATCH void Game_BattlePlaceMembers(void) {
 
 /* func_801BF5A8 */
 /* Places the current actor at its party slot of the formation, turned to the camera scroll. */
+/* func_801BF5A8 */
 MATCH static void Game_BattleSetEncounterSpot(s32 x, s32 y, s32 party_slot) {
     u8 base;
 

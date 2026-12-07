@@ -653,6 +653,7 @@ MATCH void FairyCasino_DrawCellUnderline(s16 x, s16 y) {
 }
 
 /* Queues the 128-grey sprite whose source rectangle is entry index of the rectangle table. */
+/* func_801D2EDC */
 MATCH static void FairyCasino_DrawFramePiece(s32 x, s32 y, s32 index) {
     SPRT* sprt;
 

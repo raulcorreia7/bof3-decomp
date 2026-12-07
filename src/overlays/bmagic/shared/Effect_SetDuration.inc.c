@@ -9,6 +9,7 @@
     SELF(PartyMember)->arg.count   = EFFECT_TIMER_RELOAD();             \
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1
 
+/* func_801EF024 (magic161), func_801EF0BC (magic021), func_801EF2E0 (magic065), func_801EF544 (magic154), func_801EF740 (magic009), func_801EF9A0 (magic004), func_801F133C (magic008) */
 MATCH void Effect_SetDuration(void) {
     BMAGIC_RELOAD_TIMER_AND_STEP();
 }

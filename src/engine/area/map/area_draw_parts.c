@@ -3,6 +3,7 @@
 #include "battle/records.h"
 
 /* Draws the textured quads in part_list: builds the local position and rotation vectors, then per 0x18-byte part pushes the GTE matrix, rotates the part, emits a POLY_FT4 with four packed texture coordinates and appends it with the part's draw mode. */
+/* func_80157358 */
 MATCH void Area_DrawParts(ScenePart* part_list, s32 x, s32 y) {
     SVECTOR   pos;
     SVECTOR   rot;
@@ -184,6 +185,7 @@ MATCH void func_801576FC(u8* record) {
 }
 
 /* Draws one sprite of a scene record as an FT4 primitive: projects the record origin, skips it when it falls outside the screen margin, picks an animation frame from g_FrameCount modulo the frame count and sizes the quad from the frame's byte offsets, scaled by the projected depth. */
+/* func_801579A8 */
 MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
     POLY_FT4* prim;
     u8*       frame;
@@ -243,6 +245,7 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
 #define MAP_CELL_CORNER_HEIGHT(word, corner) (((word) << (3 - (corner)) * BYTE_WIDTH) >> 3 * BYTE_WIDTH)
 
 /* Draws the wall quads between a map cell and its left or upper neighbour; the record's byte 3 picks one side or both. */
+/* func_80157CE4 */
 MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
     SVECTOR          v[4];
     s32              p;
@@ -304,6 +307,7 @@ MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
 }
 
 /* Mirrors bit 0 of g_ScenarioState.flags_01 into D_8014933C, walks the bundle's opcode list g_AreaMapBundle.opcode_list_offset through the g_BundleOpcodes handlers (opcode = low six bits of byte +3, byte +2 the stride), marks the palette dirty via Area_PaletteCycle, then walks g_AreaMapBundle.object_list_28 through func_801576FC; both stop at a zero terminator. */
+/* func_80157F98 */
 MATCH void Area_BundleRunOpcodes(void) {
     u8* record;
 
@@ -322,6 +326,7 @@ MATCH void Area_BundleRunOpcodes(void) {
 }
 
 /* Walks the bundle record list from g_AreaMapBundle.record_list_offset: a 0x80 record picks the sub-record that the g_FrameCount serial modulo the low byte selects and copies its eight palette words to g_GraphicsPaletteDest, raising the palette stage serial. */
+/* func_801580A4 */
 MATCH void Area_PaletteCycle(void) {
     u32* record;
     u32* dest;
@@ -364,6 +369,7 @@ typedef union PaletteTint {
     s8  deltas[4];
 } PaletteTint;
 
+/* func_801581B4 */
 MATCH void Area_ReadTintRecord(u8* record) {
     PaletteTint tint;
     u32         masks;
@@ -394,6 +400,7 @@ MATCH void Area_ReadTintRecord(u8* record) {
 }
 
 /* Shifts the 12 palette planes that the mask pair selects (row mask the 0x200-byte plane, column mask the 16-cell rows): each nonzero 15-bit channel is offset by red, green and blue and clamped to 1..0x1F, into the working copy of the 0x600 offset slice, marking the palette dirty. */
+/* func_8015822C */
 MATCH void Area_PaletteApplyTint(s32 column_mask, s32 row_mask, s32 red, s32 green, s32 blue) {
     s32  plane;
     s32  row;
@@ -480,6 +487,7 @@ MATCH void func_801583BC(void* obj) {
 }
 
 /* Writes one 4-byte cell record into the bundle's cell area: the u16 grid slot under (row, column) holds the record id, and the record is copied from cell+4 (cell+8 while D_8014933C is zero) to the scaled slot after the 4bpp cell image. */
+/* func_80158400 */
 MATCH void Area_CellWriteRecord(u8* cell) {
     u32  scratch[2];
     u32* src;
@@ -494,6 +502,7 @@ MATCH void Area_CellWriteRecord(u8* cell) {
 }
 
 /* While bit 2 of g_AreaDrawFlags is set, walks the bundle record list at g_AreaMapBundle.record_list_offset (four-byte units): the opcode (low seven bits of +3) selects the handler in g_BundleRecordOpcodes and the word count at +2 advances. */
+/* func_801584A4 */
 MATCH void Area_BundleRunRecords(void) {
     u8* record;
 
@@ -509,6 +518,7 @@ MATCH void Area_BundleRunRecords(void) {
 /* The constant keeps the lui+ori codegen the original binary uses for the bank. */
 
 /* Searches the palette records for the id g_FrameCount modulo the header word gives, copies the record's 0x20 bytes into the palette bank and raises the palette stage serial; a record id above the wanted id ends the search. */
+/* func_80158550 */
 MATCH void Area_AnimateClut(u8* palette_list) {
     s32* dest;
     s32* src;
@@ -547,6 +557,7 @@ MATCH void Area_AnimateClut(u8* palette_list) {
 }
 
 /* Draws a Gouraud-shaded quadrangle sized and coloured from the record at record when its corners fall inside the current draw area. */
+/* func_8015864C */
 MATCH void Area_DrawGouraudQuad(u32* record) {
     u8*      src;
     u32      x_limit;
@@ -702,6 +713,7 @@ MATCH void func_80158940(void* obj) {
     }
 }
 
+/* func_80158B24 */
 MATCH void Area_CellIndex(void) {
     /* FAKE: unused frame, 8 bytes. */
     FAKE_STACK_PADS(u8, 8);

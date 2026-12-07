@@ -206,6 +206,7 @@ MATCH static void BMagic_FocusMoteGrow(void) {
     BMAGIC_STEP_TIMER(arg.count, 16, 128);
 }
 
+/* func_801EF6E0 */
 MATCH static void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(8);
 }
@@ -344,5 +345,7 @@ MATCH static void BMagic_FocusAuraDrawDisc(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
+/* D_801EEC10 */
 static const StepHandlers6 s_BMagicFocusAuraStepHandlers = {{func_801EF070, BMagic_FocusAuraGrow, BMagic_FocusAuraSwell, BMagic_FocusAuraBrighten, func_801EF320, BMagic_FocusAuraEnd}};
+/* D_801EEC28 */
 static const StepHandlers3 s_BMagicFocusMoteStepHandlers = {{BMagic_FocusMoteStart, BMagic_FocusMoteGrow, Effect_CountDownTimer}};

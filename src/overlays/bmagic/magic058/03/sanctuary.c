@@ -301,4 +301,5 @@ MATCH static s32 func_801EFDD4(void* battler) {
 /* func_801EFE9C */
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
+/* D_801EFEEC */
 Callback g_BMagicEffectModeHandlers[2] = {func_801EEF74, func_801EF3B0};

@@ -764,11 +764,14 @@ static const StepHandlers12 D_801EEC10 = {{BMagic_WeretigerPose, BMagic_Weretige
                                            BMagic_WeretigerFreeFadeTarget, BMagic_DoNothing_801EF29C, BMagic_WeretigerLoadForm, BMagic_WeretigerFadeIn, BMagic_WeretigerWaitScript,
                                            BMagic_WeretigerReturn}};
 
+/* D_801EEC40 */
 static const StepHandlers4 s_BMagicWeretigerChildStepHandlers = {{BMagic_WeretigerCopyUpdate, BMagic_WeretigerBurstUpdate, BMagic_WeretigerImageUpdate, BMagic_DispatchEffectStep}};
 
+/* D_801EEC50 */
 static const StepHandlers3 s_BMagicWeretigerCopyStepHandlers = {{BMagic_WeretigerNextStep, BMagic_WeretigerCopyDispatch, Effect_End}};
 static const StepHandlers5 D_801EEC5C = {{BMagic_WeretigerBurstStart, BMagic_WeretigerBurstSpawn, BMagic_WeretigerBurstGrow, BMagic_WeretigerBurstWaitOwner, BMagic_WeretigerBurstEnd}};
 
+/* D_801EEC70 */
 static const StepHandlers3 s_BMagicWeretigerImageStepHandlers = {{BMagic_WeretigerImagePlay, BMagic_WeretigerImageNext, BMagic_WeretigerImageEnd}};
 
 s8 D_801F138C[4][2] = {{0, -24}, {0, -24}, {4, -20}, {-4, -20}};

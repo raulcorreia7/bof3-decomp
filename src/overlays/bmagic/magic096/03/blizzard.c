@@ -274,6 +274,7 @@ MATCH static void BMagic_BlizzardShardDrawFan(void) {
 #define GLOW_RING_GREEN g_ScratchPad.cells.halves[7]
 
 /* A ring of 8 additive quads around the effect position, from 16 times the effect timer (byte 0x0A) plus 16 out to plus 128, coloured at the inner edge and fading out. */
+/* func_801EFDF4 */
 MATCH static void BMagic_DrawGlowRing(void) {
     POLY_G4* prim;
     long     depth;

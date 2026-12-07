@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Counts how many of one item_id the party holds. */
+/* func_8016628C */
 MATCH s32 Item_Count(u8 category, u8 item_id, u8 mode) {
     u8*        ids;
     u8*        qtys;
@@ -59,6 +60,7 @@ MATCH s32 Item_Count(u8 category, u8 item_id, u8 mode) {
 }
 
 /* Counts the non-zero bytes of the selected inventory record slot. */
+/* func_80166438 */
 MATCH u8 Item_CountHeld(u32 category) {
     u8* p;
     u8  count;

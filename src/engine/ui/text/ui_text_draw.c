@@ -2,6 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Seeds the text cursor (current x at D_80145ACA, current y at D_80145ACC = y + 1, line-start x at D_80145ACE = x, state byte D_80145AD0 = 0) and prints the record with UI_TextDrawGlyphs(palette, byte_count, text). */
+/* func_8014F800 */
 MATCH void UI_TextDraw(s16 x, s16 y, s32 palette, u32 byte_count, u8* text) {
     D_80145ACA = x;
     D_80145ACE = x;
@@ -11,6 +12,7 @@ MATCH void UI_TextDraw(s16 x, s16 y, s32 palette, u32 byte_count, u8* text) {
 }
 
 /* Draws a text record through the shared sprite cursor: STRING_COLOR selects the next byte as a palette source, STRING_NOCOLOR restores the saved one, STRING_NEWLINE advances a line, STRING_VAR recurses into a 0x20-byte row, STRING_NUM selects a glyph from the 21-column sheet, and ordinary bytes use the 31-column sheet. */
+/* func_8014F84C */
 MATCH u8* UI_TextDrawGlyphs(u8 palette, u8 byte_count, u8* text) {
     u8* str;
     u8  current_palette;
@@ -81,6 +83,7 @@ MATCH u8* UI_TextDrawGlyphs(u8 palette, u8 byte_count, u8* text) {
 }
 
 /* Queues the glyph sprite UI_TextDrawString prepared: neutral colour, clut, position (x, y + shade), semi-transparent, on the UI layer. */
+/* func_8014FB80 */
 MATCH void UI_TextQueueGlyph(s16 x, s16 y, u16 clut, u8 shade) {
     SPRT* sprite;
     SPRT* position;
@@ -115,6 +118,7 @@ MATCH void UI_TextAddDrawMode(s32 mode) {
 }
 
 /* Draws a text string's glyph bytes through the shared sprite cursor at (x, y): 0x01 starts a new line 9 lower at the first x, 0xFF skips one glyph, 0x15 maps the next byte into the 32-column sheet and other bytes the 31-column sheet. */
+/* func_8014FC90 */
 MATCH const u8* UI_TextDrawString(s16 x, s16 y, s32 palette, u8 byte_count, const u8* text) {
     u8* str;
     s16 left;
@@ -173,6 +177,7 @@ MATCH const u8* UI_TextDrawString(s16 x, s16 y, s32 palette, u8 byte_count, cons
 }
 
 /* Draws the ASCII string at (x, y + 1) as 8x12 sprite cells. */
+/* func_8014FF0C */
 MATCH void UI_TextDrawASCII(s16 left, s16 top, s32 flags, u8* text) {
     /* FAKE: the two pins reproduce retail's callee-saved assignment; the logic alone lets the allocator pick different saved registers. */
     FAKE_REG(SPRT*, sprite, "s1"); /* FAKE: sprite cursor */
@@ -220,6 +225,7 @@ MATCH void UI_TextDrawASCII(s16 left, s16 top, s32 flags, u8* text) {
 }
 
 /* Emits one 8x8 glyph sprite per non-space byte in the string, advancing eight pixels per byte and wrapping to the next row on newline. */
+/* func_80150098 */
 MATCH void UI_TextDrawGlyphString(s16 x, s16 y, u32 clut, const u8* text) {
     s16 start_x;
     /* FAKE: retail keeps the CLUT argument in s0 across the calls. */

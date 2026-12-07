@@ -2,6 +2,7 @@
  * position; the slot's radius shrinks every frame and its centre and rim shades colour the fan. Every change must
  * keep all three members matching. */
 /* Area_DrawSpawnSlot (sce15ef1, area098, area188) */
+/* func_801D1B10 (sce15ef1), func_801F3F30 (area188), func_801F53BC (area098) */
 MATCH void Area_DrawSpawnSlot(AreaSpawnSlot* slot) {
     u16      size[2];
     u16      scale[2];

@@ -4,6 +4,7 @@
 /* FAKE: the step increment stays on the mode symbol; both spellings name the same byte. */
 /* func_801A852C */
 /* Shows the entry message, then requests the Fairy Village area picked by the highest set flag of 246 to 255. */
+/* func_801A852C */
 MATCH void WorldMap_RunFairyEntry(void) {
     s8* state;
     s32 bit_index;

@@ -1,6 +1,7 @@
 /* The area frame and the loading frame. */
 #include "engine/game/00/game_00.h"
 
+/* func_801991B8 */
 MATCH void Area_RunFrame(void) {
     Actor_UpdateScrollMode();
     func_8015A7E8();
@@ -34,6 +35,7 @@ MATCH void Area_RunScenarioFrame(void) {
     Area_SceneDraw();
 }
 
+/* func_801992B8 */
 MATCH void Area_RunLoadingFrame(void) {
     Camera_Update();
     Area_UpdateParty();

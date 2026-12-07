@@ -184,6 +184,9 @@ MATCH static void BMagic_IdentifyFadeDown(void) {
     }
 }
 
+/* D_801F0BB0 */
 Callback        g_BMagicEffectModeHandlers[3]         = {BMagic_IdentifyDimUpdate, BMagic_IdentifySquareUpdate, BMagic_DispatchEffectStepAt11};
+/* D_801F0BBC */
 static Callback s_BMagicIdentifyDimStepHandlers[4]    = {Effect_ClearTimerNextStep, BMagic_IdentifyDimIn, BMagic_IdentifyDimHold, Effect_TickOnTimerZero};
+/* D_801F0BCC */
 static Callback s_BMagicIdentifySquareStepHandlers[4] = {BMagic_IdentifySquareWait, BMagic_IdentifySquareSpin, BMagic_IdentifySquareHold, BMagic_IdentifyEffectEnd};

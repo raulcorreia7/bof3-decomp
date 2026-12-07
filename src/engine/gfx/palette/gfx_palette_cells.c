@@ -3,6 +3,7 @@
 
 static void GFX_PaletteCopyAnimationColors(GraphicsPaletteAnimation* slot);
 
+/* func_801968BC */
 MATCH u8 GFX_PaletteFindFreeCell(u8 mode) {
     u8  row;
     u8* map;
@@ -89,6 +90,7 @@ MATCH u8 GFX_PaletteFindFreeCell(u8 mode) {
     return 0xFFu;
 }
 
+/* func_80196B20 */
 MATCH u8 GFX_PaletteFindCell(u8 value) {
     u8        row;
     u8        column;
@@ -109,6 +111,7 @@ MATCH u8 GFX_PaletteFindCell(u8 value) {
     return 0xFFu;
 }
 
+/* func_80196B9C */
 MATCH void GFX_PaletteUploadRows(void) {
     Actor* work;
     u32    table_index;
@@ -155,6 +158,7 @@ MATCH void GFX_PaletteUploadRows(void) {
     g_GfxPalettePending = 1u;
 }
 
+/* func_80196C8C */
 MATCH void GFX_PaletteUpdateAnimations(void) {
     u8 palette_slot;
 
@@ -165,6 +169,7 @@ MATCH void GFX_PaletteUpdateAnimations(void) {
     }
 }
 
+/* func_80196CF0 */
 MATCH u8 GFX_PaletteStartAnimation(u8* owner, u8* source_table) {
     u8 palette_slot;
 
@@ -181,6 +186,7 @@ MATCH u8 GFX_PaletteStartAnimation(u8* owner, u8* source_table) {
     return 0xFFu;
 }
 
+/* func_80196D84 */
 MATCH void GFX_PaletteStepAnimation(u8 palette_slot) {
     GraphicsPaletteAnimation* slot;
     PaletteAnimationStep*     entry;
@@ -208,6 +214,7 @@ MATCH void GFX_PaletteStepAnimation(u8 palette_slot) {
     slot->unk_01--;
 }
 
+/* func_80196E74 */
 MATCH static void GFX_PaletteCopyAnimationColors(GraphicsPaletteAnimation* slot) {
     GraphicsPaletteAnimation* slot_copy;
     Actor*                    owner;
