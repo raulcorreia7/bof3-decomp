@@ -5,7 +5,7 @@ static void Area_BeamBarrierDrawLine(s32* first, s32* second);
 static void Area_BeamBarrierHurtParty(void);
 static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2);
 static void func_801F37A8(s32 depth, s32 color);
-static s32  Scene_EventBegin(void);
+static s32  Area_EventBegin(void);
 static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mode);
 
 /* func_801F2C40 */
@@ -310,7 +310,7 @@ MATCH static void Area_PressSwitch18(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SceneEventFlags, 18) == 0)) {
         SYS_SetFlag(g_SceneEventFlags, 18U);
-        Scene_EventBegin();
+        Area_EventBegin();
         if (SYS_TestFlag(g_SceneEventFlags, 11) == 0) {
             g_CurrentActor->unk_7E += 1;
         }
@@ -322,7 +322,7 @@ MATCH static void Area_PressSwitch19(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SceneEventFlags, 19) == 0)) {
         SYS_SetFlag(g_SceneEventFlags, 19U);
-        Scene_EventBegin();
+        Area_EventBegin();
         if (SYS_TestFlag(g_SceneEventFlags, 11) == 0) {
             g_CurrentActor->unk_7E += 1;
         }
@@ -334,7 +334,7 @@ MATCH static void Area_PressSwitch20(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SceneEventFlags, 20) == 0)) {
         SYS_SetFlag(g_SceneEventFlags, 20U);
-        Scene_EventBegin();
+        Area_EventBegin();
         if (SYS_TestFlag(g_SceneEventFlags, 11) == 0) {
             g_CurrentActor->unk_7E += 1;
         }
@@ -346,7 +346,7 @@ MATCH static void Area_PressSwitch21(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SceneEventFlags, 21) == 0)) {
         SYS_SetFlag(g_SceneEventFlags, 21U);
-        Scene_EventBegin();
+        Area_EventBegin();
         if (SYS_TestFlag(g_SceneEventFlags, 11) == 0) {
             g_CurrentActor->unk_7E += 1;
         }
@@ -356,7 +356,7 @@ MATCH static void Area_PressSwitch21(void) {
 #include "menu/save_data.h"
 
 /* func_801F4188 */
-MATCH static s32 Scene_EventBegin(void) {
+MATCH static s32 Area_EventBegin(void) {
     u8 i;
     u8 phase;
 

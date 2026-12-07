@@ -22,7 +22,7 @@ static void Area_LighthouseTrailClear(void);
 static void Area_LighthouseDrawFan(s32* pos, s16 radius, u8 center_shade, u8 rim_shade);
 static void Area_PaletteCopyRow(s32 src_x, s32 src_y, s32 dest_x, s32 dest_y);
 static void Area_LighthouseSlideDraw(void);
-static void Actor_InitSlot(s32 type);
+static void Area_ActorInitSlot(s32 type);
 #undef Area_LighthouseDrawPanel
 static void Area_LighthouseDrawPanel(s16 x, s16 y);
 
@@ -158,7 +158,7 @@ MATCH static void func_801F30E8(s16 x0, s16 y0, s16 x1, s16 y1) {
 }
 
 /* func_801F3198 */
-MATCH static void GFX_AddBlendDrawMode(u8 blend_mode) {
+MATCH static void Area_AddBlendDrawMode(u8 blend_mode) {
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, blend_mode, FONT_TPAGE_X, FONT_TPAGE_Y));
 }
 
@@ -183,17 +183,17 @@ MATCH static void Area_LighthouseDrawPanel(s16 x, s16 y) {
     top    = y;
     right  = x + 0x47;
     bottom = y + 0x47;
-    GFX_AddBlendDrawMode(2);
+    Area_AddBlendDrawMode(2);
     D_801F6B74 = 0x40;
     D_801F6B70 = 0x40;
     D_801F6B6C = 0x40;
     Area_LighthouseFillRect(x, y, 0x48, 0x48);
-    GFX_AddBlendDrawMode(1);
+    Area_AddBlendDrawMode(1);
     D_801F6B70 = 0x40;
     D_801F6B74 = 0;
     D_801F6B6C = 0;
     Area_LighthouseFillRect(x, y, 0x48, 0x48);
-    GFX_AddBlendDrawMode(1);
+    Area_AddBlendDrawMode(1);
     D_801F6B70   = 0x40;
     D_801F6B74   = 0;
     D_801F6B6C   = 0;
@@ -205,12 +205,12 @@ MATCH static void Area_LighthouseDrawPanel(s16 x, s16 y) {
     func_801F30E8(left, top, left, bottom);
     func_801F30E8(inner_left, inner_bottom, inner_right, inner_bottom);
     func_801F30E8(inner_right, inner_top, inner_right, inner_bottom);
-    GFX_AddBlendDrawMode(2);
+    Area_AddBlendDrawMode(2);
     func_801F30E8(left, bottom, right, bottom);
     func_801F30E8(right, top, right, bottom);
     func_801F30E8(inner_left, inner_top, inner_right, inner_top);
     func_801F30E8(inner_left, inner_top, inner_left, inner_bottom);
-    GFX_AddBlendDrawMode(1);
+    Area_AddBlendDrawMode(1);
     for (step = 0xC; step < 0x44; step += 8) {
         if (step == 0x24) {
             r = 0x40;
@@ -274,7 +274,7 @@ MATCH static void Area_LighthouseDrawTrace(s32 x, s32 y) {
     RECT rect;
 
     setRECT(&rect, x + 4, y + 4, 64, 64);
-    GFX_AddBlendDrawMode(1);
+    Area_AddBlendDrawMode(1);
     if (D_800E4800 >= rect.x && D_800E4800 < rect.x + rect.w) {
         Area_LighthousePlotPoint(AREA_LIGHTHOUSE_TRACE, 128);
     }
@@ -1086,12 +1086,12 @@ MATCH static void Area_LighthouseSpawnType3AtMember0_801F6004(void) {
 
 /* func_801F6084 */
 MATCH static void Area_LighthouseInitActor4A(void) {
-    Actor_InitSlot(0x4A);
+    Area_ActorInitSlot(0x4A);
 }
 
 /* func_801F60A4 */
 MATCH static void Area_LighthouseInitActor4C(void) {
-    Actor_InitSlot(0x4C);
+    Area_ActorInitSlot(0x4C);
 }
 
 /* func_801F60C4 */
@@ -1133,7 +1133,7 @@ MATCH static void Area_SetSceneMode2(void) {
 }
 
 /* func_801F61F0 */
-MATCH static void Actor_InitSlot(s32 type) {
+MATCH static void Area_ActorInitSlot(s32 type) {
     SpawnedActor* record;
     u8            slot;
 

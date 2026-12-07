@@ -153,7 +153,8 @@ MATCH void func_801FC808(void) {
 
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
 MATCH static void func_801FC8A0(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FD5C0, 6, variant + 112)}
-#include "overlays/scenario/shared/Scene_DispatchActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801FCA98 */
 MATCH static void Scene_ModeIdle_801FCA98(void) {
@@ -361,7 +362,8 @@ MATCH static void Party_JoinGarr(void) {
     Party_MemberJoin(CHAR_ID_GARR);
 }
 
-#include "overlays/scenario/shared/Scene_JoinNina.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_JoinNina.inc.c"
 
 MATCH static void Scene_JoinNina_801FD49C(void) {
     SCENE_JOIN_NINA();
@@ -374,11 +376,12 @@ MATCH static void Scene_RemoveMomoNina(void) {
     Party_LoadPalettes();
 }
 
-#include "overlays/scenario/shared/Scene_RemoveNina.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RemoveNina.inc.c"
 
-#include "overlays/scenario/shared/Scene_RemoveMomo.h"
+#include "overlays/scenario/shared/Scene_RemoveMomo.inc.c"
 
-#include "overlays/scenario/shared/Scene_RemovePeco.h"
+#include "overlays/scenario/shared/Scene_RemovePeco.inc.c"
 
 /* func_801FD580 */
 MATCH static void Scene_RemoveRyuYoung(void) {

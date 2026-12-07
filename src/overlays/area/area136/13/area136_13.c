@@ -36,10 +36,10 @@ MATCH void Area_AnswerPickMessageScript_801F2D2C(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_WalkWhileWithinLimit.inc.c"
+#include "overlays/area/shared/Area_ActorWalkWhileWithinLimit.inc.c"
 
 /* func_801F2D68 */
-MATCH void Actor_WalkWhileWithinLimit(void) {
+MATCH void Area_ActorWalkWhileWithinLimit(void) {
     Area_WalkWhileWithinLimit(D_801F4400);
 }
 

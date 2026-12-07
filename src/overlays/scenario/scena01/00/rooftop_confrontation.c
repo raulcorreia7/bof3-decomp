@@ -2,7 +2,7 @@
 #include "scena01_00.h"
 #include "area/map.h"
 
-#include "shared/Area_DrawDimQuad.h"
+#include "shared/Area_DrawDimQuad.inc.c"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 

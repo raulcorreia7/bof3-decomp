@@ -2,7 +2,7 @@
 #include "scena01_00.h"
 #include "area/map.h"
 
-#include "shared/Area_DrawDimQuad.h"
+#include "shared/Area_DrawDimQuad.inc.c"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
@@ -180,9 +180,9 @@ MATCH static void Scene_BunyanBeforeNuePart1Run(void) {
     }
 }
 
-#include "shared/Area_DrawDimQuad.h"
-
 /* Shared code, placed here for link order. */
+#include "shared/Area_DrawDimQuad.inc.c"
+
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FA244 */

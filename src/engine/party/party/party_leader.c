@@ -72,7 +72,7 @@ MATCH void Party_LeaderIdle(void) {
         if ((g_Game.input != 0) && !(g_Characters[g_Game.current->character_index].status & STATUS_CONFUSED)) {
             g_Game.current->u.field.step.value = 0;
         }
-        if (!(func_801B6674() & BYTE_MASK) && !(Game_RequestInteract() & BYTE_MASK) && !(Game_LeaderSwitchRequest() & BYTE_MASK) && !(Game_MenuRequestField() & BYTE_MASK) &&
+        if (!(Game_WorldMapRequest() & BYTE_MASK) && !(Game_RequestInteract() & BYTE_MASK) && !(Game_LeaderSwitchRequest() & BYTE_MASK) && !(Game_MenuRequestField() & BYTE_MASK) &&
             !(Game_RequestPersonalAction() & BYTE_MASK) && !(Game_CameraLookRequest() & BYTE_MASK) && !(Game_SceneCameraRequest() & BYTE_MASK) && (g_Game.input != 0)) {
             Game_GetInput();
             SELF(Actor)->option_flags = 0;

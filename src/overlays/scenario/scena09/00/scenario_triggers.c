@@ -182,7 +182,8 @@ MATCH static void func_801FC590(void) {
 MATCH static void Scene_ModeIdle_801FC5DC(void) {
 }
 
-#include "overlays/scenario/shared/Scene_DispatchActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801FC624 */
 MATCH static void Scene_ModeIdle_801FC624(void) {
@@ -786,11 +787,12 @@ MATCH static void Scene_JoinGarrWithAdultNina(void) {
     Party_LoadPalettes();
 }
 
-#include "overlays/scenario/shared/Scene_JoinAdultNinaMomo.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_JoinAdultNinaMomo.inc.c"
 
-#include "overlays/scenario/shared/Scene_JoinMomo.h"
+#include "overlays/scenario/shared/Scene_JoinMomo.inc.c"
 
-#include "overlays/scenario/shared/Scene_JoinAdultNina.h"
+#include "overlays/scenario/shared/Scene_JoinAdultNina.inc.c"
 
 /* func_801FDE50 */
 MATCH static void Party_JoinPeco(void) {
@@ -799,9 +801,8 @@ MATCH static void Party_JoinPeco(void) {
     Party_LoadPalettes();
 }
 
-#include "overlays/scenario/shared/Scene_JoinMomoPeco.h"
-
-#include "overlays/scenario/shared/Scene_JoinPeco.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_JoinMomoPeco.inc.c"
 
 /* func_801FDF10 */
 MATCH static void Scene_JoinMomoWithPeco(void) {
@@ -811,7 +812,8 @@ MATCH static void Scene_JoinMomoWithPeco(void) {
     Party_LoadPalettes();
 }
 
-#include "overlays/scenario/shared/Scene_RebuildRyuGarrParty.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RebuildRyuGarrParty.inc.c"
 
 /* func_801FE014 */
 MATCH static void Scene_JoinAdultNinaWithRei(void) {
@@ -846,7 +848,8 @@ MATCH static void Scene_JoinRyuAdult(void) {
     Party_LoadPalettes();
 }
 
-#include "overlays/scenario/shared/Scene_RemoveRei.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RemoveRei.inc.c"
 
 /* func_801FE154 */
 MATCH static void Scene_RemoveReiGarr(void) {
@@ -855,7 +858,8 @@ MATCH static void Scene_RemoveReiGarr(void) {
     Party_LoadPalettes();
 }
 
-#include "overlays/scenario/shared/Scene_RemoveGarr.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RemoveGarr.inc.c"
 
 /* func_801FE1AC */
 MATCH static void Scene_RemoveGarrAdultNina(void) {
@@ -871,13 +875,14 @@ MATCH static void Scene_RemoveReiAdultNina(void) {
     Party_LoadPalettes();
 }
 
-#include "overlays/scenario/shared/Scene_RemoveAdultNina.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RemoveAdultNina.inc.c"
 
-#include "overlays/scenario/shared/Scene_StashPartyExceptRyuAdult.h"
+#include "overlays/scenario/shared/Scene_StashPartyExceptRyuAdult.inc.c"
 
-#include "overlays/scenario/shared/Scene_RemoveMomo.h"
+#include "overlays/scenario/shared/Scene_RemoveMomo.inc.c"
 
-#include "overlays/scenario/shared/Scene_RemovePeco.h"
+#include "overlays/scenario/shared/Scene_RemovePeco.inc.c"
 
 /* func_801FE35C */
 MATCH static void Scene_RemoveRyuAdult(void) {

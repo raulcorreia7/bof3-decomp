@@ -835,7 +835,8 @@ MATCH void func_801FA9C8(void) {
 MATCH void Scene_ModeIdle_801FB374(void) {
 }
 
-#include "overlays/scenario/shared/Scene_DispatchActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* Starts the area message `message`: the area overlay's own lookup (func_801F326C for the second desert camp, func_801F37AC otherwise) maps it to a message index. */
 #define SCENA14_START_AREA_MESSAGE(message)           \
@@ -1076,7 +1077,8 @@ MATCH static void Scene_SetPartyRyuAdultGarrPeco(void) {
     SCENE_SET_PARTY(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_PECO);
 }
 
-#include "overlays/scenario/shared/Scene_SetPartyRyuAdultGarrNinaAdult.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_SetPartyRyuAdultGarrNinaAdult.inc.c"
 
 /* func_801FC0C8 */
 MATCH static void Party_JoinRyuReiSaved(void) {
@@ -1114,7 +1116,8 @@ MATCH static void Party_LoadRyuGarrPecoAdult(void) {
     Party_LoadPalettes();
 }
 
-#include "overlays/scenario/shared/Scene_SetPartyRyuAdultNinaAdultRei.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_SetPartyRyuAdultNinaAdultRei.inc.c"
 
 /* func_801FC280 */
 MATCH static void Party_JoinRyuReiSavedCompanion(void) {

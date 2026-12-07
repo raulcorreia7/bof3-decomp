@@ -211,7 +211,8 @@ MATCH void func_801F7960(void) {
     g_GfxPalettePending = 1;
 }
 
-#include "overlays/scenario/shared/Scene_SpawnActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_SpawnActor.inc.c"
 
 MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx){SCENE_SPAWN_ACTOR(D_801FC4C0)}
 

@@ -2,7 +2,7 @@
 #include "scena01_00.h"
 #include "area/map.h"
 
-#include "shared/Area_DrawDimQuad.h"
+#include "shared/Area_DrawDimQuad.inc.c"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
@@ -233,7 +233,8 @@ MATCH static void func_801F7EDC(void) {
 }
 
 /* func_801F7FC4 */
-#include "overlays/scenario/shared/Scene_RunFrame.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RunFrame.inc.c"
 
 /* func_801F8000 */
 MATCH static void Scene_EnterCedarWoods(void) {
@@ -503,9 +504,9 @@ MATCH static void func_801F8050(void) {
     g_ScenarioState.mode = 2;
 }
 
-#include "shared/Area_DrawDimQuad.h"
-
 /* Shared code, placed here for link order. */
+#include "shared/Area_DrawDimQuad.inc.c"
+
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8AA0 */
@@ -802,9 +803,9 @@ MATCH static void func_801F8F34(void) {
     }
 }
 
-#include "shared/Area_DrawDimQuad.h"
-
 /* Shared code, placed here for link order. */
+#include "shared/Area_DrawDimQuad.inc.c"
+
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F986C */

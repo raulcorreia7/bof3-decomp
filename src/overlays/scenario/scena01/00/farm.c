@@ -114,9 +114,9 @@ MATCH static void Scene_FarmPart2Run(void) {
     }
 }
 
-#include "shared/Area_DrawDimQuad.h"
-
 /* Shared code, placed here for link order. */
+#include "shared/Area_DrawDimQuad.inc.c"
+
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FC890 */
@@ -124,9 +124,10 @@ MATCH static void Scene_ModeIdle_801FC890(void) {
 }
 
 #include "shared/etc.h"
-#include "shared/Area_DrawDimQuad.h"
 
 /* Shared code, placed here for link order. */
+#include "shared/Area_DrawDimQuad.inc.c"
+
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FC898 */
@@ -247,9 +248,9 @@ MATCH static void Scene_FarmPart4Run(void) {
     }
 }
 
-#include "shared/Area_DrawDimQuad.h"
-
 /* Shared code, placed here for link order. */
+#include "shared/Area_DrawDimQuad.inc.c"
+
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FCC24 */

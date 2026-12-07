@@ -461,7 +461,8 @@ MATCH static void func_801FC410(void) {
     SCENA03_NUDGE_SCROLL(D_801FD008, 1);
 }
 
-#include "overlays/scenario/shared/Scene_DispatchActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801FC4AC */
 MATCH static void Scene_WyndiaLowerBegin(void* entity, void* bits) {
@@ -694,7 +695,8 @@ MATCH static s8 Scene_MountBoumoreFirstBegin(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-#include "overlays/scenario/shared/Scene_ShowMessage.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_ShowMessage.inc.c"
 
 /* func_801FCCDC */
 MATCH static s8 Scene_Scenario3TestArriveTrigger(s32 x, s32 y) {
@@ -763,4 +765,4 @@ MATCH void Party_JoinNinaYoung(void) {
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);
 }
 
-#include "overlays/scenario/shared/Scene_RemoveNina.h"
+#include "overlays/scenario/shared/Scene_RemoveNina.inc.c"

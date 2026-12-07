@@ -509,7 +509,8 @@ MATCH s32 Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link) {
     return 0;
 }
 
-#include "overlays/scenario/shared/Scene_DispatchActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801FDDC0 */
 MATCH static void Scene_ShowEntityMessage(Actor* entity) {
@@ -691,7 +692,8 @@ MATCH static void Scene_SetPartyRyuAdultNinaAdultGarr(void) {
     SCENE_SET_PARTY(CHAR_ID_RYU_ADULT, CHAR_ID_NINA_ADULT, CHAR_ID_GARR);
 }
 
-#include "overlays/scenario/shared/Scene_SetPartyRyuAdultNinaAdultRei.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_SetPartyRyuAdultNinaAdultRei.inc.c"
 
 /* func_801FE574 */
 MATCH static void Scene_ModeIdle_801FE574(void) {

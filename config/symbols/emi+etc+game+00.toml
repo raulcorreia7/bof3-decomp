@@ -458,6 +458,7 @@ Game_RequestGarrPush = { addr = 0x801B6044, type = "func", source = "Starts Garr
 Game_StartInteract = { addr = 0x801B60DC, type = "func", source = "starts the interaction with the found actor: route request, script pending flag or the leader's examine script" }
 Game_RequestInteract = { addr = 0x801B6258, type = "func", source = "on the interact button probes the facing and starts the talk" }
 Game_SetBattlefieldEntry = { addr = 0x801B6418, type = "func", source = "looks the world map area up in the battlefield table and sets the entry area" }
+Game_WorldMapRequest = { addr = 0x801B6674, type = "func", source = "Field request on the world map: enter an area, open the location guide, or use the save return point." }
 Game_SetEntryFromWorldMapPoint = { addr = 0x801B690C, type = "func", source = "on cell code 0xA0, finds the world map point at the leader's cell and stages its area, facing and entry position" }
 Party_UpdateMoveStep = { addr = 0x801B69C0, type = "func", source = "Runs the g_PartyMoveStepHandlers handler the actor's step selects: mode 2 of the leader and follower tables." }
 Party_ScriptWalkUpdate = { addr = 0x801B6A04, type = "func", source = "Step 0 of g_PartyMoveStepHandlers: runs the g_PartyScriptWalkStepHandlers sub-step the actor's unk_03 selects, then advances its animation." }

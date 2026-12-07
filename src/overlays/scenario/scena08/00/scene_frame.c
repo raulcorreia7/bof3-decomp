@@ -7,7 +7,7 @@
 #include "menu/gameui.h"
 #include "psx/mem.h"
 
-#include "overlays/scenario/shared/Scene_DispatchEntity.h"
+#include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
 static void Scene_BillboardSpawn(void);
 static void func_801F8534(void);
@@ -55,7 +55,8 @@ MATCH static void Scene_BillboardEmitterEnd(void) {
 }
 
 /* func_801F707C */
-#include "overlays/scenario/shared/Scene_UpdateActorMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_UpdateActorMode.inc.c"
 
 /* func_801F70C0 */
 MATCH static void Scene_SparkleStart(void) {
@@ -232,7 +233,8 @@ MATCH static void Scene_UpdateActorMode_801F7928(void) {
 }
 
 /* func_801F796C */
-#include "overlays/scenario/shared/Scene_RunActorStep.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RunActorStep.inc.c"
 
 /* func_801F79B0 */
 MATCH static void Scene_SparkEmitterInit(void) {
@@ -264,7 +266,8 @@ MATCH static void Scene_SparkEmitterRun(void) {
 }
 
 /* Scene_RunSparksThenClear */
-#include "overlays/scenario/shared/Scene_SparkEmitterEnd.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_SparkEmitterEnd.inc.c"
 
 MATCH static void func_801F7AD0(void) {
     SYS_DISPATCH_TASK(D_801FE8E4, step, g_Self);
@@ -678,7 +681,8 @@ MATCH static FallingSpark* Scene_SparkFindFree(void) {
     return NULL;
 }
 
-#include "overlays/scenario/shared/Scene_InitSpark.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_InitSpark.inc.c"
 
 /* func_801F8BF8 */
 MATCH static u8 Scene_SparksUpdate(void) {
@@ -714,7 +718,8 @@ MATCH static void Scene_SparkStepGlow(FallingSpark* spark) {
     }
 }
 
-#include "overlays/scenario/shared/Actor_Wait.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Actor_Wait.inc.c"
 
 /* func_801F8D4C */
 MATCH static void Scene_SparkStepFly(FallingSpark* spark) {
@@ -1029,7 +1034,8 @@ MATCH static void func_801FA19C(WorldPos* pos, s32* vx) {
 }
 
 /* func_801FA294 */
-#include "overlays/scenario/shared/Scene_RunFrame.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RunFrame.inc.c"
 
 /* func_801FA2D0 */
 MATCH void Scene_ModeStart(void) {
