@@ -121,8 +121,8 @@ MATCH static void Area_UpdateMode_801F341C(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Actor_NextStep.inc.c"
 
-void func_801F34C8(void); /* extern */
-void func_801F368C(void); /* extern */
+static void func_801F34C8(void); /* extern */
+static void func_801F368C(void); /* extern */
 #include "overlays/area/shared/func_801F34A0.inc.c"
 
 MATCH void func_801F34C8(void) {
