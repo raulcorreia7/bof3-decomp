@@ -5,8 +5,6 @@
 #include "overlays/scenario/scenario.h"
 #include "engine/game/00/game_00.h"
 
-static s32 Scene_BeginStep6WhenFourFlagsSet(void);
-
 /* The line record Scene_RayDrawLine draws at +0x0C of the task row. */
 typedef struct Scena03Line {
     s16   radius;      /* +0x00 */
@@ -54,12 +52,6 @@ extern Callback D_801FCFA0[];
 extern Callback D_801FCFAC[];
 
 /* D_801FD00C */
-
-/* Sets one scene flag bit, then runs Scene_BeginStep6WhenFourFlagsSet. */
-static inline void Scene_SetFlagThenContinue(void* flags, u8 bit) {
-    SYS_SetFlag(flags, bit);
-    Scene_BeginStep6WhenFourFlagsSet();
-}
 
 extern u8 D_80144EA2;
 extern u8 D_80144F5B;

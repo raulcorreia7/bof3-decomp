@@ -9,8 +9,6 @@
 #include "area/effects.h"
 #include "shared/AreaSprite.h"
 
-static void func_801F81F4(u16 value);
-
 #define SCRATCH_ROW_STRIDE 0x28
 #define SCRATCH_ROW_OFFSET 0x00
 

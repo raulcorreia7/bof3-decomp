@@ -1,8 +1,6 @@
 /* The scene dispatch, init and step timer. */
 #include "engine/slus/slus.h"
 
-void Area_SceneReset(void);
-
 /* Installs the mode work area and dispatches through the D_80183A60 table. */
 MATCH void Area_SceneDispatch(void) {
     SELF_SET(D_8014626C);

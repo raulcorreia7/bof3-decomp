@@ -134,6 +134,7 @@ void        Area_SceneInit(void);
 extern s32  Area_RoundSpriteCoordinate(s32 pair, s32 step);
 /* func_80167800 */
 void        Area_SceneStepTimer(void);
+void        Area_SceneReset(void);
 
 #endif
 

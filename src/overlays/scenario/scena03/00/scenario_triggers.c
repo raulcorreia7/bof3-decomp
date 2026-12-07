@@ -19,7 +19,12 @@ static s32  Scene_SpawnStandInAtMember(s32 member_index);
 static void func_801FC3B4(void);
 static void func_801FC410(void);
 static s32  Scene_BeginStep6WhenFourFlagsSet(void);
-static s32  Scene_BeginStep6WhenFourFlagsSet(void);
+
+/* Sets one scene flag bit, then runs Scene_BeginStep6WhenFourFlagsSet. */
+static inline void Scene_SetFlagThenContinue(void* flags, u8 bit) {
+    SYS_SetFlag(flags, bit);
+    Scene_BeginStep6WhenFourFlagsSet();
+}
 
 /* func_801FB268 */
 MATCH static void Scene_Mode7Run(void) {
