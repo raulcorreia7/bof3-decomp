@@ -1225,7 +1225,6 @@ static inline void AreaAction_Roll(s32 actor_slot) {
     }
 }
 
-
 /* func_801B690C */
 void Game_SetEntryFromWorldMapPoint(void);
 
