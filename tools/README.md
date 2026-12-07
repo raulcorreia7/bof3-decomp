@@ -12,6 +12,7 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 - Check one image: `meson compile -C build/meson check-<image>`
 - Write rows for another program: `<tool> --jsonl` (quality `--queue`, symbol refs)
 - List every image's C sources with no disc: `tools/emit_units.py [--output FILE]`; configure writes `build/meson/units.tsv`
+- Describe every image with no disc (load address, each function's address and size, its data rows): `tools/emit_images.py --output-dir DIR`; configure writes `build/meson/images/<image>.image.h`
 - Run every check before a push: `meson compile -C build/meson pre-push` ([pre-push](#pre-push))
 - Compare one function with retail: `tools/match.sh <target>@0x<ADDR>` ([match.sh](../docs/toolchain.md#matchsh))
 - Permute a near match: `tools/permuter_import.py src/<path>/<Name>.c` ([permuter](../docs/toolchain.md#permuter))

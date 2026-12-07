@@ -18,6 +18,7 @@ PlChar_UpdateGarrFieldTaskMode = { addr = 0x801CF338, type = "func", source = "R
 PlChar_RunGarrFieldTask = { addr = 0x801CF37C, type = "func", size = 0x1E8, source = "Runs Garr's field task: handles the located actor or queues interaction with the actor two facing steps ahead." }
 PlChar_TickPauseTimer = { addr = 0x801CF564, type = "func", source = "same body as emi/plchar/plp247/00@0x801CE83C PlChar_TickPauseTimer" }
 PlChar_FindGarrActorSlot = { addr = 0x801CF5D4, type = "func", source = "Finds the actor slot the Garr field task checks with PlChar_FollowerInReach." }
+PlChar_FollowerInReach = { addr = 0x801CF738, type = "func", source = "Returns 1 when a party member after the leader is within reach of the record at the index" }
 PlChar_CheckFacingFollower = { addr = 0x801CF808, type = "func", source = "Probes the cell one facing step (doubled) from the indexed route record for a party member." }
 PlChar_RunPecoRouteMode = { addr = 0x801CF924, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Peco along its route: the turn toward the route facing, then the route script." }
 PlChar_StartTurnPeco = { addr = 0x801CF968, type = "func", source = "Starts the character turn: picks the farther of this image's two turn facings from direction, stores it in byte 0x03 and its Actor_GetTurnStep sign in param.turn_step, sets timer to 2 and advances header.step. It is the step-table copy of Peco, route 2 of this image's party row (the task's byte 0x2C selects the route)." }
