@@ -878,8 +878,6 @@ void Fishing_StartCueScene(void);
 /* func_801E01DC */
 void Fishing_WaitCueFlags(void);
 void func_801E023C(void);
-/* func_801E03F8 */
-void Fishing_FishStepHeading(void);
 
 /* When the AREA030 state byte is 3, arm the selection cue and advance the
  * sub-state, then run the shared world update. */
