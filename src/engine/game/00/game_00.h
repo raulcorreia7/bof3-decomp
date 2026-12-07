@@ -551,8 +551,6 @@ void    Actor_ProjectileFly(void);
 void    Actor_ProjectileEnd(void);
 /* func_8019C954 */
 void    Actor_ProjectileTrailStart(void);
-/* func_8019CAB4 */
-u8      Actor_ProjectileTestHit(void);
 void    Actor_DebrisUpdate(void);
 void    Actor_DebrisBurstUpdate(void);
 void    Actor_DebrisBurstStart(void);
@@ -582,8 +580,6 @@ void    Actor_FacingCheckMove(void);
 void    Actor_FacingCheckHitRun(void);
 /* func_8019EE10 */
 void    Actor_CopyLeaderSprite(void);
-/* func_8019EEE4 */
-u8      Actor_FacingCheckHit(void);
 void    Actor_ValuePopupStart(void);
 void    Actor_ValuePopupHold(void);
 void    Actor_ValuePopupFall(void);
@@ -596,7 +592,6 @@ u8      func_801A0348(s16 map_x, s16 map_y);
 void    func_801A0380(s16 x, s16 y, u16 type);
 /* func_801A17A0 */
 s32     Actor_StartMessage(ScriptState* entry_record);
-s32     func_801A1C5C(s32 x, s32 y, s32 route, s32 unused);
 /* func_801A21EC */
 s32     Area_IsStepTooHighAt(s32 x, s32 y);
 s32     func_801A223C(s32 x, s32 y);
@@ -687,8 +682,6 @@ void  Area_RunLadderStep(void);
 s32   Area_FindInteractTarget(void);
 /* func_801B4494 */
 u8    Area_TestCellCodeAhead(u8 wanted_code);
-/* func_801B4D7C */
-u8    Area_TestCellCodeAheadWide(u8 wanted_code);
 bool  func_801B544C(void);
 /* func_801B5C54 */
 void* Actor_FindExamineRecord(void);
@@ -701,14 +694,8 @@ bool  func_801B6470();
 bool  func_801B6674(void);
 /* func_801B9598 */
 s32   Party_GetWalkType(void);
-/* func_801B95E0 */
-s32   Party_GetWalkTypeSingle(void);
-/* func_801BA678 */
-s32   Party_GetWalkTypeWide(void);
 /* No prototype: the retail caller passes a leftover register value the callee ignores. */
 s32   func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1);
-/* func_801BB760 */
-s32   Party_IsStepTooHighRead(s32 x, s32 y);
 /* func_801BB934 */
 bool  Actor_SnapFacingByCells(s32 first_index, s32 second_index, s8 route_value, s32 expected_value);
 /* func_801BBE98 */
@@ -719,7 +706,6 @@ void  Party_FollowerRun(void);
 void  Party_FollowerWalk(void);
 s32   func_801BC4D0(void);
 u8    func_801BC760(void);
-void  func_801BCD60(s32 target_x, s32 target_y);
 /* func_801BD32C */
 void  Area_WaitLeaderSwitch(void);
 /* func_801BD35C */
@@ -731,8 +717,6 @@ void  func_801BD5A4(void);
 bool  func_801BD938(void);
 void  func_801BDBC4(void);
 s16   func_801BDCF8(s32 x, s32 y);
-/* func_801BE574 */
-void  Scene_PlacePartyMembers(s32 count, u8* ids);
 /* func_801BE710 */
 void  Scene_ClearMemberState(GameReset* record);
 void  func_801BEBB0(void);
@@ -1240,8 +1224,6 @@ static inline void AreaAction_Roll(s32 actor_slot) {
         SELF(Actor)->vars[1] = 3;
     }
 }
-
-s32 func_801B1B2C(s32 x, s32 y, s32 probe_type, s32 flags);
 
 /* func_801B690C */
 void Game_SetEntryFromWorldMapPoint(void);

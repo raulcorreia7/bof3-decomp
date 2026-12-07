@@ -28,8 +28,6 @@ bool Game_BattleLoadPartyScripts(void);
 bool Game_BattleWalkMembersIn(void);
 /* func_801BF448 */
 void Game_BattlePlaceMembers(void);
-/* func_801BF5A8 */
-void Game_BattleSetEncounterSpot(s32 x, s32 y, s32 party_slot);
 /* func_801BF78C */
 bool Game_BattleIsPartyInPlace(void);
 /* func_801BF8E0 */

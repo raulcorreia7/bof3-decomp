@@ -223,10 +223,6 @@ typedef enum AreaSetupControl {
     AREA_SETUP_CONTROL_STREAM_END           = 0xFF, /* ends the stream */
 } AreaSetupControl;
 
-/* func_801A42F0 */
-u8* Area_RunSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left);
-/* func_801A4374 */
-u8* Area_SkipSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left);
 /* func_801A4640 */
 u8* Area_RunSetupChainBody(u8* cursor);
 /* func_801A46E8 */

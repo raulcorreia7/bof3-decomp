@@ -1,6 +1,8 @@
 /* The scroll to the party, the return from battle and the camera look. */
 #include "engine/game/00/game_00.h"
 
+static void Game_CameraLookEnd(void);
+
 /* func_80197EFC */
 MATCH void Game_ScrollToParty(void) {
     u16* state;
@@ -69,7 +71,7 @@ MATCH static void func_801981B4(void) {
 }
 
 /* func_801981D4 */
-MATCH void Game_CameraLookEnd(void) {
+MATCH static void Game_CameraLookEnd(void) {
     Game_EaseCameraToRest();
     if (g_AreaCameraAngle.vx == -682 && g_AreaCameraAngle.vz == ANGLE_45) {
         g_SysThreads[0].tail.game_entry.request  = GAME_REQUEST_IDLE;

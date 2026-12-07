@@ -1,6 +1,8 @@
 /* The area action runner: steps, rolls, finds, reactions and waits. */
 #include "engine/game/00/game_00.h"
 
+static void AreaAction_React(void);
+
 /* func_801AD0EC */
 MATCH void AreaAction_FindSmall(void) {
     s32 ui_mode;
@@ -67,7 +69,7 @@ MATCH void AreaAction_UpdateReact(void) {
 }
 
 /* func_801AD3B4 */
-MATCH void AreaAction_React(void) {
+MATCH static void AreaAction_React(void) {
     u32 choice;
 
     choice = RANDOM_MASK(0xF);

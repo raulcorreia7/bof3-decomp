@@ -1,6 +1,12 @@
 /* The screen fades to and from black. */
 #include "engine/slus/slus.h"
 
+static s32 GFX_FadeUpdateScreen(u16* level, s32 delta, char semi_trans, u32 order, u8 blend_mode);
+
+static void GFX_FadeRunWhite(s32 delta, s32 semi_trans, s32 order);
+
+static void GFX_FadeRunBlack(s32 delta, s32 semi_trans, s32 order);
+
 /* Arms the full-screen tint fade with delta 0x800, semi-transparency 1 and order 0 through GFX_FadeRunBlack. */
 /* func_8014EDF0 */
 MATCH void GFX_FadeToBlack(void) {
@@ -321,7 +327,7 @@ loop:
 }
 
 /* Fades the full-screen tint in a loop, then exits the callback thread. */
-MATCH void GFX_FadeRunBlack(s32 delta, s32 semi_trans, s32 order) {
+MATCH static void GFX_FadeRunBlack(s32 delta, s32 semi_trans, s32 order) {
     s16 delta16;
     s16 level;
     s32 step;
@@ -354,7 +360,7 @@ MATCH void GFX_FadeRunBlack(s32 delta, s32 semi_trans, s32 order) {
 }
 
 /* Fades the full-screen tint in a loop, then exits the callback thread. */
-MATCH void GFX_FadeRunWhite(s32 delta, s32 semi_trans, s32 order) {
+MATCH static void GFX_FadeRunWhite(s32 delta, s32 semi_trans, s32 order) {
     s32 step;
     s16 delta16;
     u16 level;
@@ -395,7 +401,7 @@ MATCH void GFX_FadeRunWhite(s32 delta, s32 semi_trans, s32 order) {
 }
 
 /* Draws a draw-mode primitive for blend_mode and a full-screen tint tile shaded by level >> 7. */
-MATCH s32 GFX_FadeUpdateScreen(u16* level, s32 delta, char semi_trans, u32 order, u8 blend_mode) {
+MATCH static s32 GFX_FadeUpdateScreen(u16* level, s32 delta, char semi_trans, u32 order, u8 blend_mode) {
     TILE* sprite;
     u16   tpage;
     u8    shade;

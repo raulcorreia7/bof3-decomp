@@ -1,6 +1,8 @@
 /* The value popup digits, the shatter start and run, and the task mode run. */
 #include "engine/game/00/game_00.h"
 
+static void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette);
+
 /* func_8019F2CC */
 MATCH void Actor_ValuePopupRun(void) {
     g_ActorValuePopupModeHandlers[SELF(Actor)->header.mode]();
@@ -83,7 +85,7 @@ MATCH void Actor_ValuePopupBounce(void) {
 
 /* Draws the formatted work-record byte as 8x8 digit sprites starting at (x, y). */
 /* func_8019F5B8 */
-MATCH void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette) {
+MATCH static void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette) {
     SPRT* sprt;
     s32   index;
     s32   next;
