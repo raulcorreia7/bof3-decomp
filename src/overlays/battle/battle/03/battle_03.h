@@ -35,7 +35,7 @@
 /* Single fixed-address globals (inline; no symbol binding required). */
 #define BATTLE_GLOBAL_WORD_598C  (*(u32*)&g_GfxPrimCursor)
 /* D_80033A08 as a fixed address: retail indexes the window colour words as a literal (addu at,index,at). */
-#define BATTLE_GLOBAL_BYTES_3A08 MEM_PTR(u8, 0x80033A08u)
+#define BATTLE_GLOBAL_BYTES_3A08 ((u8*)&g_AreaPaletteArena[1][4])
 /* The same window color words read a halfword at a time: 32 per window style. */
 #define BATTLE_WINDOW_COLORS     ((u16*)BATTLE_GLOBAL_BYTES_3A08)
 /* Party slot the entrance pass is on, and the entrance sub-step byte 0x801462E2. */

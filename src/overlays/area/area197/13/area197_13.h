@@ -38,7 +38,7 @@ extern TriangleOffset D_801F4328[];
 /* The dropped sparks follow the sparks at AREA_WORK. */
 #define AREA_SPARK_ROW_COUNT 128
 #define AREA_DROP_COUNT      128
-#define AREA_DROP_ROWS       (AREA_WORK + AREA_SPARK_ROW_COUNT * sizeof(SparkParticle))
+#define AREA_DROP_ROWS       ((AreaDropParticle*)(AREA_WORK_AS(u8) + AREA_SPARK_ROW_COUNT * sizeof(SparkParticle)))
 
 /* One dropped spark: it falls and bounces like an SparkParticle. */
 typedef struct AreaDropParticle {

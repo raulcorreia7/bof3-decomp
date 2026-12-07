@@ -296,7 +296,7 @@ typedef struct BattleEnemyEvents {
 
 ASSERT_SIZE(BattleEnemyEvents, ENEMY_STRIDE);
 
-#define BATTLE_ENEMY_EVENTS MEM_PTR(BattleEnemyEvents, 0x800E407Cu)
+#define BATTLE_ENEMY_EVENTS ((BattleEnemyEvents*)ENCOUNTER_ENEMIES[0].ai)
 
 typedef struct BattleSelectionState {
     volatile u8 active_count; /* +0x00 */
