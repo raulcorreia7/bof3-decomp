@@ -512,7 +512,6 @@ MATCH void func_801FB864(void) {
             Game_ClearScriptActive();
             g_ScriptVars[0] = 0;
             goto reset_state;
-            break;
         case 10:
             SND_SeqStop(0, 0);
             SND_BGMPlay(0xA4, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -672,9 +671,9 @@ MATCH void func_801FB864(void) {
                 SYS_SetFlag(g_SceneFlags, 0x2D);
                 g_GameFlags ^= 8;
                 Game_ClearScriptActive();
-                goto reset_state;
+            } else {
+                break;
             }
-            break;
         reset_state:
             D_80146865 = 0;
             D_80146866 = 0;

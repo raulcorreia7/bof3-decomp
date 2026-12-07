@@ -133,10 +133,10 @@ MATCH u8 Battle_CheckInfluenceTarget(u8 slot) {
                 return true;
             }
         }
+    } else {
         /* shared exit: the panel copies the current selection */
-        goto copy_selection;
+        return true;
     }
-    return true;
 
 copy_selection:
     g_Battle.target_selector = g_Battle.influence_target;

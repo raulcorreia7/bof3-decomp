@@ -430,7 +430,7 @@ MATCH void Fairy_RollExploreReward(void) {
         UI_MessageStartArea(MSG_AREA175_EXPLORE_FOUND_NOTHING);
         g_FairyJobs[*edp].progress_anchor = g_BattleCount;
         /* FAKE: retail keeps this arm's anchor stamp in place; the barrier
-         * stops the cross-jump that merges it into the state-2 tail. */
+        * stops the cross-jump that merges it into the state-2 tail. */
         FAKE_BARRIER();
         g_FairyJobs[*edp].record_state            = 0;
         ((Actor*)FAIRY_VILLAGE_ACTIVE_UI)->unk_7C = 0x51;
@@ -458,25 +458,23 @@ MATCH void Fairy_RollExploreReward(void) {
         low    = g_FairyExploreRewards[offset];
         if (!(Item_Add(high, low, 1, 0) & BYTE_MASK)) {
             UI_MessageStartArea(MSG_AREA175_EXPLORE_ITEMS_FULL);
+        } else {
             /* The item pair was rejected: skip the refresh tail. */
-            goto done;
+            src = Item_GetRecord(high, low);
+            for (i = 0; i < 12; i++) {
+                g_TextVariables[0][i] = src[i];
+            }
+            D_801490E4[0] = 0;
+            UI_MessageStartArea(MSG_AREA175_EXPLORE_FOUND_ITEM);
+            edp_tail                                                   = &g_SceneEventState.selection;
+            g_FairyJobs[*edp_tail].progress_anchor                     = g_BattleCount;
+            /* FAKE: retail reloads the index through the materialized pointer. */
+            g_FairyJobs[*FAKE_VOLATILE_PTR(u8, edp_tail)].record_state = 0;
+            ((Actor*)FAIRY_VILLAGE_ACTIVE_UI)->unk_7C                  = 0x51;
         }
-        src = Item_GetRecord(high, low);
-        for (i = 0; i < 12; i++) {
-            g_TextVariables[0][i] = src[i];
-        }
-        D_801490E4[0] = 0;
-        UI_MessageStartArea(MSG_AREA175_EXPLORE_FOUND_ITEM);
-        edp_tail                                                   = &g_SceneEventState.selection;
-        g_FairyJobs[*edp_tail].progress_anchor                     = g_BattleCount;
-        /* FAKE: retail reloads the index through the materialized pointer. */
-        g_FairyJobs[*FAKE_VOLATILE_PTR(u8, edp_tail)].record_state = 0;
-        ((Actor*)FAIRY_VILLAGE_ACTIVE_UI)->unk_7C                  = 0x51;
     } else {
-        /* No live state: leave the record untouched. */
-        goto done;
     }
-done:
+    /* No live state: leave the record untouched. */
     g_GameStateIndex = GAME_REQUEST_MESSAGE;
     FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
 }

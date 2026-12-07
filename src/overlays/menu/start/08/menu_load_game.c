@@ -153,9 +153,7 @@ MATCH void Menu_LoadGameReadDirectory(void) {
             return;
         }
         g_SaveCardStatus = SAVE_LOAD_STATUS_NO_FILE;
-        goto queue_cue;
     }
-queue_cue:
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
     g_MenuCampStep = 0xD;
 }
