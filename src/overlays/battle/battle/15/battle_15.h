@@ -51,7 +51,6 @@ ASSERT_SIZE(BattleChoicePanel, 0x24);
 
 /* retail addresses */
 
-
 /* Engine helpers this target calls. The implementing bodies live in the
  * battle/battle/03 overlay; the call sites in this target fix the parameter roles
  * named in the prototypes below. */

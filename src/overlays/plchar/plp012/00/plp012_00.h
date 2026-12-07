@@ -10,8 +10,7 @@
 #include "overlays/plchar/plchar.h"
 
 /* The SE id multiplier of this image's rare spawn cue. */
-#define CHAR_SPAWN_CUE_SCALE    10
-
+#define CHAR_SPAWN_CUE_SCALE 10
 
 void PlChar_AdvanceScript(void);
 void PlChar_RunFacingInteract(void);

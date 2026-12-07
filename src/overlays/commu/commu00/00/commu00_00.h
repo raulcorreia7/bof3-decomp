@@ -15,8 +15,6 @@
  * and the 60 job rows that pair with them at 0x801455C8. */
 #define FAIRY_VILLAGE_COUNT                   60
 
-
-
 #define FAIRY_EXPLORE_SUCCESS_NEAR            65
 #define FAIRY_EXPLORE_SUCCESS_MIDDLE          55
 #define FAIRY_EXPLORE_SUCCESS_FAR             15
@@ -24,7 +22,6 @@
 #define FAIRY_LABEL_CAP_NEAR                  15
 #define FAIRY_LABEL_CAP_MIDDLE                20
 #define FAIRY_LABEL_CAP_FAR                   25
-
 
 /* The fairy job row: 8 bytes, the stride the village code walks
  * (Fairy_UpdateFoodStock, Fairy_QueueCopyJobs). */

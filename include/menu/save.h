@@ -18,7 +18,6 @@
  * and compare the low halfword against the stored value.
  */
 
-
 #define SAVE_CHECKSUM_FIRST  0x200u
 #define SAVE_CHECKSUM_LENGTH SAVE_BLOCK_SIZE
 /* The file the card calls open and transfer on: the payload ends at 0x12B0 (frame + 0x200 + 0x10B0). */

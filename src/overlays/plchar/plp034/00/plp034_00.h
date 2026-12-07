@@ -12,7 +12,6 @@
 /* The SE id multiplier of this image's rare spawn cue. */
 #define CHAR_SPAWN_CUE_SCALE         10
 
-
 /* D_801D030C */
 extern Callback g_PlCharTeepoRouteStepHandlers[];
 

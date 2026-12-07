@@ -42,7 +42,6 @@
 
 #define MASTER_COUNT                   17
 
-
 #define FAIRY_GIFT_COUNT               20
 #define FAIRY_EXPLORE_COUNT            48
 

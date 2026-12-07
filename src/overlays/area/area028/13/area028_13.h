@@ -21,7 +21,6 @@ typedef struct AreaSlotWork {
 ASSERT_OFFSET(AreaSlotWork, screen, 0x0C);
 ASSERT_SIZE(AreaSlotWork, WORLD_SLOT_WORK_SIZE);
 
-
 extern DVECTOR D_800E4A00;
 
 void func_801F2C80(void);

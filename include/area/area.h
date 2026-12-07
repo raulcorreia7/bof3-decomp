@@ -45,7 +45,6 @@
 
 #define AREA_MAP_BUNDLE_SIZE             0x30
 
-
 /* A scenario script owns the field while the active bit is set. */
 #define GAME_SCRIPT_ACTIVE()             (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE)
 
@@ -113,13 +112,11 @@ ASSERT_SIZE(PaletteBank, AREA_PALETTE_ROWS* AREA_PALETTE_ROW);
 #define AREA_CELL_GRID_COLS        28          /* columns of the cell grids */
 #define MAP_BUNDLE_BASE            0x80104000u /* the map bundle */
 
-
 /* The area program's work memory (AreaWorkPointers.work). */
 #define AREA_WORK                  0x800E4800u
 
 /* The work memory read as one layout: each task names the table it lays there for its effect. */
 #define AREA_WORK_AS(Type)         MEM_PTR(Type, AREA_WORK)
-
 
 #define WORLD_VERTEX_RECORD_SIZE   0x28
 
@@ -132,7 +129,6 @@ ASSERT_SIZE(PaletteBank, AREA_PALETTE_ROWS* AREA_PALETTE_ROW);
 #define WORLD_SLOT_WORK_SIZE       0x10
 #define WORLD_WORK_SLOT_COUNT      32u
 #define WORLD_WORK_SLOT_STRIDE     0x10u
-
 
 /* One area slot's message record: WORLD_ShowAreaSlotMessage shows messages[i]
  * through func_80150224 for the first tag that equals byte 0 of a battle

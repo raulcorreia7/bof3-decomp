@@ -782,43 +782,41 @@ ASSERT_SIZE(BattleRange, 0x40);
     *flags |= (flag)
 
 /* The party rows 0-2 and enemy rows 3-10 share one battler index space. */
-#define COMBATANT_COUNT                   11
+#define COMBATANT_COUNT               11
 /* The drop list cap Battle_RollEnemyDrops walks. */
-#define BATTLE_DROP_COUNT_MAX             15
+#define BATTLE_DROP_COUNT_MAX         15
 
 /* Battle_FindLevelThreshold reads six threshold bytes per row. */
-#define BATTLE_LEVEL_THRESHOLD_COUNT      6u
+#define BATTLE_LEVEL_THRESHOLD_COUNT  6u
 
-#define BATTLE_PARTY_CHARACTERS_COUNT     3 /* player slots 0-2; enemy slots start at 3 */
-#define BATTLE_PARTY_STRIDE               0x140
-#define BATTLE_ENEMY_STRIDE               0x118
-#define BATTLE_EFFECT_STRIDE              0x78
-#define BATTLE_RING_STRIDE                0x08
+#define BATTLE_PARTY_CHARACTERS_COUNT 3 /* player slots 0-2; enemy slots start at 3 */
+#define BATTLE_PARTY_STRIDE           0x140
+#define BATTLE_ENEMY_STRIDE           0x118
+#define BATTLE_EFFECT_STRIDE          0x78
+#define BATTLE_RING_STRIDE            0x08
 
-#define ENEMY_COMBATANT_BASE              0x801EB630u
-
+#define ENEMY_COMBATANT_BASE          0x801EB630u
 
 /* The 0x40-stride action blocks GFX_PaletteLoad copies an action step into, one
  * per battler slot (index << 6). */
-#define BATTLE_ACTION_BLOCK_TABLE         0x80035600u
+#define BATTLE_ACTION_BLOCK_TABLE     0x80035600u
 
 /* The enemy battler row for a battler slot: enemy slots begin after the party
  * slots, so slot 3 is the first enemy row. An lvalue, so reads, writes and
  * member access all use it. */
-#define ENEMY_COMBATANT(slot)             (g_BattleEnemyBattlers[(slot) - BATTLE_PARTY_CHARACTERS_COUNT])
+#define ENEMY_COMBATANT(slot)         (g_BattleEnemyBattlers[(slot) - BATTLE_PARTY_CHARACTERS_COUNT])
 /* A battler slot on the player side: slots 0-2 are the party rows. */
-#define BATTLER_IS_PLAYER(slot)           ((slot) < BATTLE_PARTY_CHARACTERS_COUNT)
+#define BATTLER_IS_PLAYER(slot)       ((slot) < BATTLE_PARTY_CHARACTERS_COUNT)
 
 /* A random battle has encounter 0; a scripted battle holds its s_BattleModeRecords index. */
-#define BATTLE_IS_RANDOM()                (g_Battle.encounter == 0)
-#define BATTLE_IS_SCRIPTED()              (g_Battle.encounter != 0)
+#define BATTLE_IS_RANDOM()            (g_Battle.encounter == 0)
+#define BATTLE_IS_SCRIPTED()          (g_Battle.encounter != 0)
 
 /* The battle ended with the party's victory: the result bit the ending step
  * sets when no enemy is left. */
-#define BATTLE_IS_VICTORY()               (g_Battle.outcome.result & BATTLE_RESULT_VICTORY)
+#define BATTLE_IS_VICTORY()           (g_Battle.outcome.result & BATTLE_RESULT_VICTORY)
 
-
-#define BATTLE_ACTIVE_WORK                ((PartyMember*)g_BattleEffectBattler)
+#define BATTLE_ACTIVE_WORK            ((PartyMember*)g_BattleEffectBattler)
 
 /* A hit's target answers with a reprisal when its reprisal roll passes
  * (Character.stats.reprisal_chance, or the enemy's event_flags bit 2): the hit's

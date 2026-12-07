@@ -9,7 +9,6 @@
 #define CHAR_CELL_PROBE              PlChar_SpawnLinkedFromCell
 #define CHAR_PERSONAL_ACTION_HAS_CUE 0
 
-
 /* D_801CF5EC */
 extern Callback g_PlCharTeepoRouteStepHandlers[];
 

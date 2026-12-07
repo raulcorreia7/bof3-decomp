@@ -16,7 +16,6 @@
 /* The SE id multiplier of this image's rare spawn cue. */
 #define CHAR_SPAWN_CUE_SCALE         10
 
-
 /* func_801CFD24 */
 s32        PlChar_SpawnLinkedFromCell(s16 x, s16 y);
 extern s32 func_801D02A0(void);

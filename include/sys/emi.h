@@ -13,9 +13,9 @@
 /* Container layout, measured over all 880 US Breath of Fire III (USA) archives (@source: wiki:formats/emi#padding). */
 #define EMI_SECTOR_SIZE           0x800 /* payload alignment; also the first payload offset */
 #define EMI_STREAM_TIMEOUT_FRAMES 301   /* frames without progress before a read restarts */
-#define EMI_MAGIC_SIZE            8    /* archive header magic size; see EMI_MAGIC_STR */
+#define EMI_MAGIC_SIZE            8     /* archive header magic size; see EMI_MAGIC_STR */
 #define EMI_ARCHIVE_HEADER_SIZE   0x10
-#define EMI_TOC_ENTRY_SIZE        0x10   /* TOC row size; the header is 0x10 + entry_count * 0x10 bytes */
+#define EMI_TOC_ENTRY_SIZE        0x10 /* TOC row size; the header is 0x10 + entry_count * 0x10 bytes */
 
 /* Entry slots inside one archive (disc names; @source: wiki:formats/emi). */
 typedef enum EMISoundSlot {
@@ -24,9 +24,6 @@ typedef enum EMISoundSlot {
     EMI_SOUND_SLOT_SEQUENCE   = 1, /* BGM */
     EMI_SOUND_SLOT_VAB_BODY   = 2, /* BGM: 3 when the archive also carries an SE table at 2 */
 } EMISoundSlot;
-
-
-
 
 /* Entry type ids (@source: wiki:formats/emi#entry-types): what the loader does with a payload. */
 typedef enum EMIEntryType {
