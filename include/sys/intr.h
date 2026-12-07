@@ -14,7 +14,7 @@ typedef struct InterruptHooks {
 
 ASSERT_SIZE(InterruptHooks, 0x0C);
 
-/* The libetc interrupt dispatch table behind D_80185690 (0x80185670). */
+/* The libetc interrupt dispatch table behind D_80185690. */
 typedef struct IntrDispatch {
     u32 reserved_00;
     s32 (*dma_callback)();       /* 0x04: DMACallback */

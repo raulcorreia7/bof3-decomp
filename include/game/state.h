@@ -1,7 +1,7 @@
 #ifndef GAME_STATE_H
 #define GAME_STATE_H
 
-/* The live party and game state at 0x80145E90: the three party member work records (shared by field
+/* The live party and game state (D_80145E90): the three party member work records (shared by field
  * and battle code), the party-gather state, the game and walk flags, and the indicator base point. */
 
 #include "common/fixed.h"
@@ -247,7 +247,7 @@ ASSERT_SIZE(PartyMember, 0x140);
 /* The four bytes at +0x08 as one word; the bmagic tests mask it. */
 #define PARTY_MEMBER_WORD_08(battler) (*(u32*)&(battler)->facing)
 
-/* The party-gather state at 0x80146260 (GameState +0x3D0): active flag, handler mode index (D_801CD49C),
+/* The party-gather state (GameState +0x3D0): active flag, handler mode index (D_801CD49C),
  * member cursor and 16.16 gather origin. */
 typedef struct PartyGatherState {
     /* 0x00 */ u8    active;
@@ -264,7 +264,7 @@ ASSERT_OFFSET(PartyGatherState, origin_x, 0x04);
 ASSERT_OFFSET(PartyGatherState, origin_y, 0x08);
 ASSERT_SIZE(PartyGatherState, 0x0C);
 
-/* The game's party state at 0x80145E90: the three party members, the one the running mode points at, the party
+/* The game's party state (D_80145E90): the three party members, the one the running mode points at, the party
  * size and order, the game and walk flags, the party-gather state and the indicator base position. */
 typedef struct GameState {
     /* 0x000 */ PartyMember      members[3];

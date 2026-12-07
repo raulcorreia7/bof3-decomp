@@ -301,7 +301,7 @@ ASSERT_OFFSET(Actor, ext, 0x8C);
 ASSERT_OFFSET(Actor, fish_row, 0x92);
 ASSERT_SIZE(Actor, ACTOR_SIZE);
 
-/* The scroll script's 0x80-byte actor record at 0x80143F48 (ends flush before g_SpawnedActors at 0x80143FC8):
+/* The scroll script's 0x80-byte actor record (D_80143F48, ends flush before g_SpawnedActors):
  * the shared 0x74-byte Actor prefix plus an embedded ScriptState at +0x74, without Actor's 0x80..0x97 walk tail. */
 typedef struct ScrollActor {
     TaskHeader      header;         /* 0x00 */
@@ -326,7 +326,7 @@ typedef struct ScrollActor {
     u16             screen_x;       /* 0x2E */
     s16             screen_y;       /* 0x30 */
     s16             sort_key;       /* 0x32 */
-    WorldPos        pos;            /* 0x34 - aliases g_PartyPos at 0x80143F7C */
+    WorldPos        pos;            /* 0x34 - aliases g_PartyPos */
     SpriteScale     scale;          /* 0x40 */
     u8              scale_flag;     /* 0x48 */
     u8              unk_49;         /* 0x49 */
