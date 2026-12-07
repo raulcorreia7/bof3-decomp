@@ -144,8 +144,6 @@ void Party_CellWalkUpdate(void);
 void Party_CellWalkStart(void);
 /* func_801B87B8 */
 void Party_CellWalkMove(void);
-/* func_801B8A0C */
-void Party_CellWalkEnd(void);
 /* func_801B9048 */
 void Party_FallThroughUpdate(void);
 /* func_801B90A0 */
@@ -168,8 +166,6 @@ s32  Party_StartFallThrough(void);
 void Party_FloorDamageApply(u8 damage_index);
 /* func_801C308C */
 void Party_FlashDamage(s32 color_index);
-/* func_801C364C */
-s32  Party_StartFloorDamage(s32 wanted_code, s32 damage_index, s32 find_facing);
 
 void Party_RunFrame(void);
 s32  Party_MemberAdd(u8 character_id);

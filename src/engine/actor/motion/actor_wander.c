@@ -1,6 +1,8 @@
 /* The actor motion modes: wander, flee, chase, route and the request script. */
 #include "engine/game/00/game_00.h"
 
+static s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused);
+
 static s32 func_801A1BC0(Actor* record);
 static s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused);
 
@@ -517,7 +519,7 @@ MATCH static s32 func_801A1BC0(Actor* record) {
 }
 
 /* Accumulates the blocked-cell and step-height probes across the edge the route faces. */
-MATCH s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused) {
+MATCH static s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused) {
     u8  sum;
     s32 along;
 

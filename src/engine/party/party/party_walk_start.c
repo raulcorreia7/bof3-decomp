@@ -263,7 +263,7 @@ MATCH void Party_TickConfusion(void) {
 
 /* func_801C364C */
 /* Starts the floor damage step with a damage row unless a cell under the actor has the wanted code. */
-MATCH s32 Party_StartFloorDamage(s32 wanted_code, s32 damage_index, s32 find_facing) {
+MATCH static s32 Party_StartFloorDamage(s32 wanted_code, s32 damage_index, s32 find_facing) {
     s32 i;
     s32 route;
     s32 result;

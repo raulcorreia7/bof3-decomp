@@ -632,5 +632,7 @@ MATCH void BMagic_FireWhipDrawRays(void) {
     }
 }
 
+s32 D_801F11F4[5][2] = {{-1536, 0}, {0, 1536}, {1536, 0}, {0, -1536}, {-1536, 0}};
+
 Callback        g_BMagicEffectModeHandlers[5] = {BMagic_DispatchEffectStepAt3, BMagic_FireWhipBeamTask, BMagic_FireWhipUpdateScript, BMagic_FireWhipTrailStart, BMagic_FireWhipTrailSpawn};
 static Callback D_801F1230[5]                 = {func_801EFE70, BMagic_ApplyDamageFlags, BMagic_FireWhipBeamFade, BMagic_FireWhipInitActor, BMagic_FireWhipAnimStep};

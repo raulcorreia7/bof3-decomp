@@ -1,6 +1,32 @@
 /* The boot: the main loop, the hardware and display init, the threads and the exception screen. */
 #include "engine/slus/slus.h"
 
+static void SYS_ThreadStopAll(void);
+
+static void SYS_ThreadInit(void);
+
+static void SYS_ThreadClose(s32 thread_index);
+
+static void SYS_StartLogo(void);
+
+static void SYS_ShowException(void);
+
+static void SYS_ResetDisplayFrame(struct GfxFrame* frame);
+
+static void SYS_PrepareFrame(void);
+
+static void SYS_LinkOT(void);
+
+static void SYS_InitRuntime(void);
+
+static void SYS_InitHardware(void);
+
+static void SYS_InitDisplay(void);
+
+static void SYS_InitCard(void);
+
+static void SYS_CaptureDrawTime(void);
+
 /* Initializes the game runtime, then runs the permanent frame loop, including the guarded EMI service/reset path. */
 MATCH void SYS_Main(void) {
     GfxFrame* work;
@@ -54,7 +80,7 @@ MATCH void SYS_Main(void) {
 }
 
 /* Initializes the runtime work buffers and subsystem state used by the executable's boot loop. */
-MATCH void SYS_InitRuntime(void) {
+MATCH static void SYS_InitRuntime(void) {
     GfxFrame* work;
 
     SYS_InitHardware();
@@ -72,7 +98,7 @@ MATCH void SYS_InitRuntime(void) {
 }
 
 /* Initializes the post-logo disc/event path and hands control to the first boot-side callback chain. */
-MATCH void SYS_InitHardware(void) {
+MATCH static void SYS_InitHardware(void) {
     ResetCallback();
     EMI_Init();
 
@@ -98,7 +124,7 @@ MATCH void SYS_InitHardware(void) {
 }
 
 /* Initializes both display/draw environment pairs used by the boot-side double buffer. */
-MATCH void SYS_InitDisplay(void) {
+MATCH static void SYS_InitDisplay(void) {
     DRAWENV* draw;
 
     draw = &g_GfxBuffers[0].draw;
@@ -109,7 +135,7 @@ MATCH void SYS_InitDisplay(void) {
 }
 
 /* Clears one frame's ordering table and arms its draw environment to clear the background to black. */
-MATCH void SYS_ResetDisplayFrame(struct GfxFrame* frame) {
+MATCH static void SYS_ResetDisplayFrame(struct GfxFrame* frame) {
     DRAWENV* draw;
 
     ClearOTagR(frame->ot, GFX_LAYER_COUNT);
@@ -121,7 +147,7 @@ MATCH void SYS_ResetDisplayFrame(struct GfxFrame* frame) {
 }
 
 /* Loads and transfers control to LOGO.EXE, then restores the boot rendering path after the loaded executable returns. */
-MATCH void SYS_StartLogo(void) {
+MATCH static void SYS_StartLogo(void) {
     u_long* ordering_table;
     u_long* text_addr;
 
@@ -181,7 +207,7 @@ MATCH void SYS_UpdateKeyState(void) {
 }
 
 /* Rebuilds the active boot-frame ordering-table and packet-pointer tables, then restores the two fixed packet arena bounds. */
-MATCH void SYS_PrepareFrame(void) {
+MATCH static void SYS_PrepareFrame(void) {
     u8*   packet;
     u32** ordering;
     u8    buffer_index;
@@ -215,7 +241,7 @@ MATCH void SYS_PrepareFrame(void) {
 }
 
 /* Links the active frame's eight ordering-table heads to their packet chains with the PsyQ AddPrims helper. */
-MATCH void SYS_LinkOT(void) {
+MATCH static void SYS_LinkOT(void) {
     s32   index;
     u32** ordering_table;
     u8*   packet;
@@ -235,12 +261,12 @@ MATCH void SYS_LinkOT(void) {
 }
 
 /* Captures the current vertical-blank counter for the boot frame. */
-MATCH void SYS_CaptureDrawTime(void) {
+MATCH static void SYS_CaptureDrawTime(void) {
     g_SysDrawTime = VSync(1);
 }
 
 /* Opens and enables the boot-side event set used after the logo path hands back to the disc/runtime layer. */
-MATCH void SYS_InitCard(void) {
+MATCH static void SYS_InitCard(void) {
     EnterCriticalSection();
     g_SysCardSoftwareIoEvent      = OpenEvent(SwCARD, EvSpIOE, EvMdNOINTR, NULL);
     g_SysCardSoftwareTimeoutEvent = OpenEvent(SwCARD, EvSpTIMOUT, EvMdNOINTR, NULL);
@@ -264,7 +290,7 @@ MATCH void SYS_InitCard(void) {
 }
 
 /* Closes every non-empty thread. */
-MATCH void SYS_ThreadStopAll(void) {
+MATCH static void SYS_ThreadStopAll(void) {
     Thread*          thread_end;
     volatile Thread* next_thread;
     s32              thread_index;
@@ -286,7 +312,7 @@ MATCH void SYS_ThreadStopAll(void) {
 #include "common/copy.h"
 
 /* Displays the boot exception register dump and loops forever updating the double-buffered debug screen. */
-MATCH void SYS_ShowException(void) {
+MATCH static void SYS_ShowException(void) {
     u32*         exception_frame;
     Cpy16*       src;
     Cpy16*       dest;
@@ -363,7 +389,7 @@ MATCH void SYS_ShowException(void) {
 /* The kernel's low-memory block starts at 0x100: its exception handler (the stub that ends _patch_gte) reads the +0x08 pointer from it, and the word at +0x10 is the base of a run of 0xC0-byte work blocks. */
 
 /* Seeds the four scheduler threads: each starts empty with work block i + 1 of the kernel run at +0x0C (its +0x94 word pinned to 0x40000404) and the thread stack 0x801FF400 + 0x200 * (i + 1) at +0x10. */
-MATCH void SYS_ThreadInit(void) {
+MATCH static void SYS_ThreadInit(void) {
     s32 i;
     s32 block_offset;
     u8* kernel;
@@ -438,7 +464,7 @@ MATCH void SYS_ThreadExit(void) {
 }
 
 /* Clears one thread and closes its OS thread inside the scheduler critical section. */
-MATCH void SYS_ThreadClose(s32 thread_index) {
+MATCH static void SYS_ThreadClose(s32 thread_index) {
     g_SysThreads[thread_index].state = SYS_THREAD_EMPTY;
     EnterCriticalSection();
     CloseTh(g_SysThreads[thread_index].thread_id);

@@ -1,5 +1,7 @@
 #include "engine/slus/slus.h"
 
+static void SND_SeqInstallFuncs(void);
+
 MATCH void SND_Init(void) {
     unsigned long* voice;
 
@@ -749,7 +751,7 @@ MATCH void SND_BGMResume(s32 cue_id) {
 }
 
 /* fills the libsnd function table the sequence player dispatches through */
-MATCH void SND_SeqInstallFuncs(void) {
+MATCH static void SND_SeqInstallFuncs(void) {
     SsFCALL.noteon                 = _SsNoteOn;
     SsFCALL.programchange          = _SsSetProgramChange;
     SsFCALL.metaevent              = _SsGetMetaEvent;

@@ -1,6 +1,8 @@
 /* The party cell walk and the fall through. */
 #include "engine/game/00/game_00.h"
 
+static void Party_CellWalkEnd(void);
+
 static void func_801B8A9C(void);
 static bool func_801B8D18(void);
 static bool Party_CanClimbStep(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode);
@@ -81,7 +83,7 @@ MATCH void Party_CellWalkMove(void) {
 
 /* func_801B8A0C */
 /* Returns the actor to mode 1, facing its stored walk direction. */
-MATCH void Party_CellWalkEnd(void) {
+MATCH static void Party_CellWalkEnd(void) {
     Actor* work;
 
     g_Game.current->u.field.counter.value = 3;

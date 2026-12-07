@@ -319,5 +319,7 @@ MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
 }
 
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_FlameBreathBeamUpdate};
+
 static Callback s_BMagicFlameBreathBeamStepHandlers[5] = {BMagic_FlameBreathBeamAim, BMagic_FlameBreathBeamWiden, Effect_CountUpTimerCallSelector, Effect_CountUpAndStepAt120,
                                                           Effect_CountUpAndEndAt136};

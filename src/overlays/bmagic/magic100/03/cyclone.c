@@ -313,4 +313,6 @@ MATCH static void BMagic_CycloneFunnelDrawGround(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_CycloneFunnelTask};
+
 static Callback s_BMagicCycloneFunnelTaskStepHandlers[4] = {BMagic_CycloneFunnelWait, BMagic_CycloneFunnelApproach, BMagic_CycloneFunnelOrbit, BMagic_CycloneFunnelRise};
