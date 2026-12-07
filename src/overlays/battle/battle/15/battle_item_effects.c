@@ -380,7 +380,7 @@ MATCH static void Battle_Heal100AP(void) {
 
 /* Takes a fifth of the target's HP and gives it to the active battler. */
 /* func_8009E248 */
-MATCH void Battle_DrainHP(void) {
+MATCH static void Battle_DrainHP(void) {
     s16 gained;
 
     if (!(Battle_PickAbility(g_Battle.active_battler, g_Battle.target) & BYTE_MASK)) {
