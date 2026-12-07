@@ -2,7 +2,8 @@
 """`check-hazards`: a function's declared signature tells the truth about its callers (host gcc, no disc needed).
 
 Every C source is compiled with the host gcc as `check_c32.py` does, at -O2 with -Wreturn-type, -Wcast-function-type
-and -Wuninitialized. A warning is a site: a function that returns no value its callers read as one, a call through a
+and -Wuninitialized, plus -Wincompatible-pointer-types and -Wint-conversion on an argument and
+-Wimplicit-function-declaration (the SDK headers are skipped). A warning is a site: a function that returns no value its callers read as one, a call through a
 cast to another function type, a value no path sets. The PS1 left the value in a register; a modern compiler does not.
 A site must be a row of config/signature-kept.tsv (`file<TAB>function<TAB>class<TAB>reason`, function `-` at file
 scope); a site with no row, a row with no reason and a row for a site that no longer warns each fail the check, so the
