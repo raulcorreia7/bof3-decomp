@@ -62,7 +62,7 @@ MATCH static void func_801F4424(void) {
     }
     g_SpawnedActors[actor_slot].header.flags          = ACTOR_FLAG_IN_USE;
     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type = 0x54;
-    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].link = ((s32)(-((g_CurrentActor - (s32)g_Actors) * 0xD79435E5)) >> 3);
+    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].link = ((s32)(-(((s32)g_CurrentActor - (s32)g_Actors) * 0xD79435E5)) >> 3);
 }
 
 MATCH static void Area_AddCameraOffsetX20(void) {

@@ -7,7 +7,6 @@
 
 /* The scratchpad work area is a PartyMember record in this image. */
 
-#define g_CurrentActor ((void*)g_CurrentActor)
 
 /* D_800C1C2C */
 extern u8  g_BossEnemyScript[];

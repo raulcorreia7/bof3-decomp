@@ -6,7 +6,6 @@
 
 #include "overlays/area/worlds/world02.h"
 
-#define g_CurrentActor ((void*)g_CurrentActor)
 
 extern PartyMember D_801469B8;
 /* D_801F3D2C */
