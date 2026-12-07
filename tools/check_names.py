@@ -6,7 +6,7 @@ only identifiers allowed to hold an address: ``func_<ADDR>``, ``D_<ADDR>``, ``L<
 ``jtbl_*``, ``jpt_*`` and ``s_gap_*``. Comments, strings and config/symbols/<image>.toml text are not
 checked.
 
-The check is a ratchet. ``config/address_names.txt`` lists the offenders that exist today as
+The check is a ratchet. ``config/names/address_names.txt`` lists the offenders that exist today as
 ``<file><TAB><identifier>``. A name that is not on the list fails, and so does a listed entry
 that no longer occurs, so the list only shrinks. Rename the identifier, then delete its line.
 
@@ -27,7 +27,7 @@ checks the images whose layout or symbol table the change touches; without it, e
 A function takes the tag of the module it is linked in. ``docs/naming.md`` lists each folder's tags
 in its two tag tables; a function defined in a folder under those tables whose prefix is not one of
 that folder's tags fails (``Camera_Update`` in ``field/camera`` passes, ``Party_Load`` in
-``emi/loader`` does not). ``config/tag_mismatches.txt`` lists the mismatches that exist today as
+``emi/loader`` does not). ``config/names/tag_mismatches.txt`` lists the mismatches that exist today as
 ``<file><TAB><name>``; the list only shrinks, like the address list. A moved file keeps its entry
 through the rename.
 
@@ -50,8 +50,8 @@ from bof3.diff import added_lines as added_diff_lines
 from bof3.diff import removed_lines, renames
 from bof3.resolve.layout import target_of
 
-BASELINE = Path("config/address_names.txt")
-TAG_BASELINE = Path("config/tag_mismatches.txt")
+BASELINE = Path("config/names/address_names.txt")
+TAG_BASELINE = Path("config/names/tag_mismatches.txt")
 NAMING = Path("docs/naming.md")
 ROOTS = ("include", "src")
 SUFFIXES = (".c", ".h", ".inc")
