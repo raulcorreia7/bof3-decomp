@@ -8,10 +8,7 @@
 #include <stdio.h>
 #include "scenario/party.h"
 
-/* FAKE: the callers pass and read the cost as s32, the width the real prototype (u8) lacks. */
-#define Char_AbilityGetCost ((s32 (*)(s32, s32, s32))Char_AbilityGetCost)
-
-#define g_ScenarioState     (*(struct ScenarioState*)&g_ScenarioState)
+#define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
 extern u8            D_80148656;
 /* g_EmiOverlayHeader */

@@ -31,7 +31,7 @@ u32  Char_ClearStatus(u8 index, u16 mask, u8 mode);
 /* func_801660DC */
 s32  Char_AbilityGetElement(s32 ability_id);
 /* func_80166A10 */
-u8   Char_AbilityGetCost(u8 character_index, u8 ability_type, u8 mode);
+s32  Char_AbilityGetCost(u8 character_index, u8 ability_type, u8 mode);
 /* func_80166B94 */
 u8*  Char_GetAbilities(u8 character_index, u8 ability_id, u8 mode);
 /* func_80167FDC */
