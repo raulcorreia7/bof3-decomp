@@ -7,7 +7,7 @@ MATCH void Battle_UpdateExamineCommand(void) {
 }
 
 /* func_800980E4 */
-MATCH void Battle_StartExamineTarget(void) {
+MATCH static void Battle_StartExamineTarget(void) {
     u8  result;
     u8* game_ram;
 
@@ -23,7 +23,7 @@ MATCH void Battle_StartExamineTarget(void) {
 }
 
 /* func_80098144 */
-MATCH void Battle_SelectExamineEnemyTarget(void) {
+MATCH static void Battle_SelectExamineEnemyTarget(void) {
     u16 held;
     s32 trigger;
 
@@ -65,7 +65,7 @@ MATCH void Battle_ConfirmExamine(void) {
 }
 
 /* func_800982E4 */
-MATCH void Battle_CancelExamine(void) {
+MATCH static void Battle_CancelExamine(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     g_UIPanelTasks[3].state = 1u;
     g_UIPanelTasks[2].state = 1u;

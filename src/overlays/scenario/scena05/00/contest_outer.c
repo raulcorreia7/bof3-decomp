@@ -5,7 +5,7 @@
 #include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F8564 */
-MATCH void Scene_ContestOuterPart1Run(void) {
+MATCH static void Scene_ContestOuterPart1Run(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScriptVars[2]          = 2;
@@ -76,7 +76,7 @@ MATCH void Scene_ContestOuterPart1Run(void) {
 #include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F87C4 */
-MATCH void Scene_ContestOuterPart2Run(void) {
+MATCH static void Scene_ContestOuterPart2Run(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             break;
@@ -224,7 +224,7 @@ MATCH void Scene_ContestOuterPart2Run(void) {
 #include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F8B94 */
-MATCH void Scene_ContestOuterPart3Run(void) {
+MATCH static void Scene_ContestOuterPart3Run(void) {
     if (g_ScenarioState.sub_step == 0) {
         if (g_ScriptVars[0] == 0x18) {
             SYS_SetFlag(g_SceneFlags, 10);
@@ -236,7 +236,7 @@ MATCH void Scene_ContestOuterPart3Run(void) {
 }
 
 /* func_801F8C1C */
-MATCH void Scene_ContestOuterPart4Run(void) {
+MATCH static void Scene_ContestOuterPart4Run(void) {
     u8* state;
 
     state = &g_ScenarioState.sub_step;
@@ -258,7 +258,7 @@ MATCH void Scene_ContestOuterPart4Run(void) {
 #include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F8CAC */
-MATCH void Scene_ContestOuterPart5Run(void) {
+MATCH static void Scene_ContestOuterPart5Run(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScenarioState.sub_step = 1;
@@ -312,7 +312,7 @@ MATCH void Scene_ContestOuterPart5Run(void) {
 #include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F8EB0 */
-MATCH void Scene_ContestOuterPart6Run(void) {
+MATCH static void Scene_ContestOuterPart6Run(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             SND_BGMPlay(1, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -385,7 +385,7 @@ MATCH void Scene_ContestOuterPart6Run(void) {
 #include "shared/Actor_SeedPartySlot.h"
 
 /* func_801F9148 */
-MATCH void Scene_ContestOuterPart7Run(void) {
+MATCH static void Scene_ContestOuterPart7Run(void) {
     u8* step = &g_ScenarioState.sub_step;
 
     switch (*step) {
@@ -427,7 +427,7 @@ MATCH void Scene_ContestOuterPart7Run(void) {
 }
 
 /* func_801F92EC */
-MATCH void Scene_ContestOuterPart8Run(void) {
+MATCH static void Scene_ContestOuterPart8Run(void) {
     u8* state;
 
     state = &g_ScenarioState.sub_step;
@@ -447,7 +447,7 @@ MATCH void Scene_ContestOuterPart8Run(void) {
 }
 
 /* func_801F937C */
-MATCH void Scene_ModeIdle_801F937C(void) {
+MATCH static void Scene_ModeIdle_801F937C(void) {
 }
 
 Callback g_SceneFrameHandlers[3]  = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};

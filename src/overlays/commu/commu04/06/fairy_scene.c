@@ -13,12 +13,12 @@ MATCH static void Fairy_UpdateCopyShop(void) {
 }
 
 /* func_801D0C5C */
-MATCH void Fairy_UpdateCopyShopSteps(void) {
+MATCH static void Fairy_UpdateCopyShopSteps(void) {
     SYS_DISPATCH_BYTE(g_Commu04Step0StepHandlers, D_801F294D);
 }
 
 /* func_801D0C98 */
-MATCH void Fairy_AskCopyItem(void) {
+MATCH static void Fairy_AskCopyItem(void) {
     u8* state = &g_GameStateIndex;
 
     if (*state != GAME_REQUEST_MESSAGE) {
@@ -29,7 +29,7 @@ MATCH void Fairy_AskCopyItem(void) {
 }
 
 /* func_801D0CF4 */
-MATCH void Fairy_OpenCopyItemPanel(void) {
+MATCH static void Fairy_OpenCopyItemPanel(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         UI_PanelResetTasks();
         Fairy_SetupCopyItemPanel();
@@ -40,7 +40,7 @@ MATCH void Fairy_OpenCopyItemPanel(void) {
 
 /* The fairy job picker: the choice panel walks the item list and confirm stores the pick. */
 /* func_801D0D4C */
-MATCH void Fairy_PickCopyItem(void) {
+MATCH static void Fairy_PickCopyItem(void) {
     s32 buttons;
     u32 row_limit;
     u32 row_count;
@@ -146,7 +146,7 @@ MATCH void Fairy_PickCopyItem(void) {
 }
 
 /* func_801D11DC */
-MATCH void Fairy_CloseCopyItemPanel(void) {
+MATCH static void Fairy_CloseCopyItemPanel(void) {
     if (D_801D1774 < 4U) {
         D_801D1774 += 1;
     }
@@ -160,7 +160,7 @@ MATCH void Fairy_CloseCopyItemPanel(void) {
 }
 
 /* func_801D12C8 */
-MATCH void Fairy_ConfirmCopyItem(void) {
+MATCH static void Fairy_ConfirmCopyItem(void) {
     u8* record;
     s32 i;
     u8  flags;
@@ -209,7 +209,7 @@ MATCH void Fairy_ConfirmCopyItem(void) {
 }
 
 /* func_801D1568 */
-MATCH void Fairy_StartCopyJob(void) {
+MATCH static void Fairy_StartCopyJob(void) {
     u8* selection;
     u8  step;
     u8  job_index;
@@ -227,7 +227,7 @@ MATCH void Fairy_StartCopyJob(void) {
 }
 
 /* func_801D1628 */
-MATCH void Fairy_AskChooseOtherItem(void) {
+MATCH static void Fairy_AskChooseOtherItem(void) {
     u8* state = &g_GameStateIndex;
 
     if (*state != GAME_REQUEST_MESSAGE) {

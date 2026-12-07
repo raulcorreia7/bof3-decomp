@@ -44,7 +44,6 @@ void        GFX_PaletteStepAnimation(u8 palette_slot);
 #if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_GFX_PALETTE_H_LOCAL)
 #define OVERLAY_GFX_PALETTE_H_LOCAL
 
-void GFX_PaletteCopyAnimationColors(GraphicsPaletteAnimation* slot);
 void GFX_PaletteUpload(void);
 
 #endif

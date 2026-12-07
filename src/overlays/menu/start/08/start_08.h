@@ -812,8 +812,6 @@ void        Menu_PartyListPanelSlideOut(void);
 void        Menu_PartyListPanelSlideLeft(void);
 /* func_801EAEC4 */
 void        Menu_GenePanel(void);
-/* func_801EAF98 */
-extern void Menu_DrawGenePanel(MenuPanelTask* task);
 extern s8   SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset);
 extern s32  func_801EFCA8(char* prefix, u8 length);
 
@@ -959,8 +957,6 @@ void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 /* func_801E2D84 */
 void Menu_DrawButtonConfigWindow(s16 x, s32 y);
-/* func_801E2E90 */
-void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index);
 
 void Menu_DrawPortrait(s32 sprite_x, s32 sprite_y, s32 atlas_index, s32 shade_mode);
 void Menu_DrawIcon(u16 sprite_x, u16 sprite_y, u8 icon_column, u8 shade_mode);

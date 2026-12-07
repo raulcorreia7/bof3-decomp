@@ -124,8 +124,6 @@ extern s16 D_801492DC;
 /* D_801FA180 */
 extern s32      D_801FA1A4[];
 extern s32      D_801FA1C4[];
-/* func_801F75BC */
-void            Scene_BoxDrawLines(u8 weight, u8 shade);
 extern Callback D_801FA1E4[];
 
 extern s8       D_801FA21C[];
@@ -139,23 +137,14 @@ extern Callback g_ScenePositionDispatch[];
 /* The eight 16-byte path points the scene's quad draws from; Scene_BoxFillVertices stamps the box's eight corners into D_801FA240 and Scene_BoxDrawQuad draws them. */
 extern ScenePathPoint D_801FA240[];
 
-/* func_801F7CF0 */
-void Scene_ParticleDraw(SceneParticle* particle);
-
 void Scene_ModeRun(void);
-void Scene_MomoTowerHandOver(void);
-void func_801F8160(void);
 
-void Scene_ClearActor_801F7A64(void);
-void Scene_PathSpawnParticles(void);
-void func_801F77EC(void);
 s32  Scene_CheckNever(void);
 void Scene_DispatchActor(Actor* entity);
 s32  Scene_DispatchByPosition(s32 x, s32 y);
 void Scene_RunFrame(void);
 s8   Scene_Scenario4TestStepTrigger(s32 x, s32 y);
 void func_801F7AC8(void);
-void func_801F7B00(void);
 void func_801F7BC0(void);
 void Scene_Mode1Run(void);
 void Scene_Mode2Run(void);

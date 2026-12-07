@@ -3,6 +3,8 @@
 
 static void func_801EF3B4(s32 shade);
 
+static void func_801EF3B4(s32 shade);
+
 static void Battle_DrawBlackScreen(void);
 static void func_801EF3B4(s32 shade);
 
@@ -211,7 +213,7 @@ MATCH static void Battle_DrawBlackScreen(void) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE));
 }
 
-MATCH void func_801EF3B4(s32 shade) {
+MATCH static void func_801EF3B4(s32 shade) {
     SPRT* sprt;
 
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 0x340, 0x100));

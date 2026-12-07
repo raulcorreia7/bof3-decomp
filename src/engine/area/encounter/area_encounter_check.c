@@ -1,6 +1,8 @@
 /* The encounter zone lookup and the roll that decides a battle. */
 #include "engine/game/00/game_00.h"
 
+static u8 Area_TestCellCodeAheadWide(u8 wanted_code);
+
 static s32 Area_FindInteractTargetAt(s32 x, s32 y, s32 dir);
 static u8  Area_TestCellCodeAheadSingle(u8 wanted_code);
 
@@ -438,7 +440,7 @@ MATCH static u8 func_801B4BE4(u8 mode, u8 code) {
 
 /* Turns the work actor towards a neighbouring cell carrying the wanted code. */
 /* func_801B4D7C */
-MATCH u8 Area_TestCellCodeAheadWide(u8 wanted_code) {
+MATCH static u8 Area_TestCellCodeAheadWide(u8 wanted_code) {
     s8  delta;
     s32 x;
     s32 y;

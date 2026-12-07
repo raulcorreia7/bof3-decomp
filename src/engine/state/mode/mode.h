@@ -58,8 +58,6 @@ void Game_ScrollToParty(void);
 /* func_80197F48 */
 void Game_ReturnFromBattle(void);
 void Game_CameraLookUpdate(void);
-/* func_801981D4 */
-void Game_CameraLookEnd(void);
 void Game_ShopUpdate(void);
 void Game_ShopLoadOverlay(void);
 void Game_ShopReturn(void);

@@ -15,10 +15,6 @@ u8*  Area_EncounterFindZoneOf(s32 map_x, s32 map_y, s32 table_index);
 u8*  Area_EncounterFindZone(s32 bounds_x, s32 bounds_y);
 void Area_EncounterRollThreshold(u32 keep_armed);
 s32  Area_EncounterCanStart(void);
-/* func_801C63B0 */
-bool Area_EncounterPlaceParty(void);
-/* func_801C6A7C */
-s32  Area_EncounterPick(void);
 /* func_801C6AEC */
 s32  Area_EncounterRollEnemies(s32 candidate_id);
 /* func_801C6BB4 */

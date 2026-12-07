@@ -1,6 +1,8 @@
 /* The scene party setup. */
 #include "engine/game/00/game_00.h"
 
+static void Scene_PlacePartyMembers(s32 count, u8* ids);
+
 #define SP_VALUES ((u8*)&g_ScratchPad.cells.bytes[4] - 4)
 #define SP_SLOTS  ((u8*)&g_ScratchPad.cells.bytes[4])
 #define SP_TAKEN  ((u8*)&g_ScratchPad.cells.halves[4])
@@ -79,7 +81,7 @@ MATCH s32 Scene_SetupParty(u32 scene) {
     return 0;
 }
 
-MATCH void Scene_PlacePartyMembers(s32 count, u8* ids) {
+MATCH static void Scene_PlacePartyMembers(s32 count, u8* ids) {
     s32 i;
 
     for (i = 0; i < (count & BYTE_MASK); i++) {

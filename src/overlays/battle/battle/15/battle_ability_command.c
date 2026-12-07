@@ -10,19 +10,19 @@ MATCH void Battle_UpdateAbilityCommand(void) {
 }
 
 /* func_80096F3C */
-MATCH void Battle_UpdateAbilityCommandMode(void) {
+MATCH static void Battle_UpdateAbilityCommandMode(void) {
     g_BattleAbilityCommandStepHandlers[g_Battle.ui_mode + 6u]();
 }
 
 /* func_80096F78 */
-MATCH void Battle_AddMessageAndStep(void) {
+MATCH static void Battle_AddMessageAndStep(void) {
     u8* temp;
 
     BATTLE_ADD_MESSAGE_AND_STEP();
 }
 
 /* func_80096FBC */
-MATCH void Battle_SetCommandType(void) {
+MATCH static void Battle_SetCommandType(void) {
     u32 flags;
     u8  stage;
     u8  message_slot;
@@ -59,7 +59,7 @@ typedef struct BattleSelectionScratch {
 } BattleSelectionScratch;
 
 /* func_8009704C */
-MATCH void Battle_ChooseAbility(void) {
+MATCH static void Battle_ChooseAbility(void) {
     u8*                     phase;
     BattleSelectionScratch* sel;
     BattleSelectionGroup*   group;
@@ -212,7 +212,7 @@ MATCH void Battle_ResetAbilitySelection(void) {
 }
 
 /* func_8009761C */
-MATCH void Battle_RouteAbilityTarget(void) {
+MATCH static void Battle_RouteAbilityTarget(void) {
     u8* entry;
     u8  flags;
 
@@ -242,7 +242,7 @@ MATCH void Battle_RouteAbilityTarget(void) {
 }
 
 /* func_8009773C */
-MATCH void Battle_UpdateAbilityCommandSubstate(void) {
+MATCH static void Battle_UpdateAbilityCommandSubstate(void) {
     u8* substate_base;
     u32 substate;
 
@@ -252,7 +252,7 @@ MATCH void Battle_UpdateAbilityCommandSubstate(void) {
 }
 
 /* func_80097778 */
-MATCH void Battle_SetCommandId(void) {
+MATCH static void Battle_SetCommandId(void) {
     u16 type;
 
     type = g_BattleActorTurn->command.id;
@@ -272,7 +272,7 @@ MATCH void Battle_SetCommandId(void) {
 }
 
 /* func_80097844 */
-MATCH void Battle_SelectAbilityEnemyTarget(void) {
+MATCH static void Battle_SelectAbilityEnemyTarget(void) {
     u16 held;
     s32 trigger;
     u8* message;
@@ -309,7 +309,7 @@ MATCH void Battle_SelectAbilityEnemyTarget(void) {
 }
 
 /* func_800979E4 */
-MATCH void Battle_SelectAbilityPartyTarget(void) {
+MATCH static void Battle_SelectAbilityPartyTarget(void) {
     u16 held;
     s32 trigger;
     u8* message;
@@ -354,7 +354,7 @@ MATCH void Battle_SelectAbilityPartyTarget(void) {
 }
 
 /* func_80097C0C */
-MATCH void Battle_ResetSelectionLatch(void) {
+MATCH static void Battle_ResetSelectionLatch(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
     g_Battle.selection_latch        = 0;
     g_BattleActorTurn->command.type = BATTLE_COMMAND_ABILITY;
@@ -370,7 +370,7 @@ MATCH void Battle_ResetSelectionLatch(void) {
 }
 
 /* func_80097CBC */
-MATCH void Battle_SetPhaseStep(void) {
+MATCH static void Battle_SetPhaseStep(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     Battle_ShowMessage((void*)BATTLE_ACTIVE_MESSAGE_SLOT_PTR);
     g_Battle.phase.step      = 4u;
@@ -382,12 +382,12 @@ MATCH void Battle_SetPhaseStep(void) {
 }
 
 /* func_80097D1C */
-MATCH void Battle_UpdateExamineCommandMode(void) {
+MATCH static void Battle_UpdateExamineCommandMode(void) {
     g_BattleExamineStepHandlers[g_Battle.ui_mode - 4]();
 }
 
 /* func_80097D58 */
-MATCH void Battle_SetAbilityTargetSide(void) {
+MATCH static void Battle_SetAbilityTargetSide(void) {
     u16 type;
 
     type = g_BattleActorTurn->command.id;
@@ -402,7 +402,7 @@ MATCH void Battle_SetAbilityTargetSide(void) {
 }
 
 /* func_80097DC0 */
-MATCH void Battle_ToggleAbilityTargetSide(void) {
+MATCH static void Battle_ToggleAbilityTargetSide(void) {
     u16 held;
     u8* message;
     u8* entry;

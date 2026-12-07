@@ -13,7 +13,7 @@ extern u16 D_800C1FB4[];
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss002+16.toml. */
 
 /* func_800AC7D0 */
-s32 Battle_FindActorByEntry(u8 entry_id);
+s32 Battle_FindActorByEntry(s32 entry_id);
 
 void Boss_DoNothing(void);
 

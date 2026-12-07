@@ -25,8 +25,6 @@ void AreaAction_End(void);
 void AreaAction_WaitMessage(void);
 /* func_801AD35C */
 void AreaAction_UpdateReact(void);
-/* func_801AD3B4 */
-void AreaAction_React(void);
 /* func_801AD44C */
 void AreaAction_None(void);
 /* func_801AD46C */

@@ -13,7 +13,7 @@ MATCH static void Battle_ShowAttackName(void) {
 }
 
 /* func_80096AE8 */
-MATCH void Battle_UpdateAttackCommandMode(void) {
+MATCH static void Battle_UpdateAttackCommandMode(void) {
     g_BattleAbilityCommandStepHandlers[g_Battle.ui_mode - 5]();
 }
 

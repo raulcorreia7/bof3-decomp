@@ -2,6 +2,8 @@
 #include "start_08.h"
 #include "sys/actor.h"
 
+static void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index);
+
 static void Menu_DrawConfigRow(s32 x, s32 y, s32 option_index, s32 select_step);
 static void Menu_DrawConfigLabels(u16 x, s32 y, s32 group, s32 selected, s32 mode);
 static void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags);
@@ -177,7 +179,7 @@ typedef struct MenuPanelTail {
 } MenuPanelTail;
 
 /* func_801E2E90 */
-MATCH void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
+MATCH static void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     MenuPanelRows table;
     MenuPanelTail tail;
     u8*           row;

@@ -168,8 +168,6 @@ extern u8                D_801FCA65[];
 extern SceneSampleEffect g_SceneEffect;
 
 void func_80164020();
-/* func_801F7CF0 */
-void Scene_BladesGrowFans4(void);
 void func_801F8D70(void);
 /* func_801FA7D8 */
 void Scene_DaunaMineWhelpPart1Run(void);

@@ -1,6 +1,10 @@
 /* The encounter build, pick, roll and placement of party and enemies. */
 #include "engine/game/00/game_00.h"
 
+static bool Area_EncounterPlaceParty(void);
+
+static s32 Area_EncounterPick(void);
+
 static bool func_801C6DCC(void);
 static bool func_801C6658(s32 table_index, s32 table_slot, s32 entry_index, s32 selection);
 static s32  func_801C6888(s32 entity_index);
@@ -102,7 +106,7 @@ block_29:
 }
 
 /* func_801C63B0 */
-MATCH bool Area_EncounterPlaceParty(void) {
+MATCH static bool Area_EncounterPlaceParty(void) {
     u8         mode;
     u8         count;
     u8         i;
@@ -290,7 +294,7 @@ MATCH static s32 func_801C69C8(s32 record_index) {
 }
 
 /* func_801C6A7C */
-MATCH s32 Area_EncounterPick(void) {
+MATCH static s32 Area_EncounterPick(void) {
     s32 sum;
     u8* base;
     s32 index;

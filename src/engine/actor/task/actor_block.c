@@ -1,6 +1,14 @@
 /* The block task: run, wait, slide, shatter and the blocked tests. */
 #include "engine/game/00/game_00.h"
 
+static void Actor_BlockReleaseCells(void);
+
+static bool Actor_BlockIsPathBlocked(s32 point_x, s32 point_y);
+
+static s32 Actor_BlockIsCellSolid(s16 map_x, s16 map_y);
+
+static void Actor_BlockClaimCells(void);
+
 /* func_8019CB94 */
 /* Runs the mode of the current block actor. */
 MATCH void Actor_BlockRun(void) {
@@ -140,7 +148,7 @@ MATCH void Actor_BlockShatter(void) {
 
 /* func_8019D054 */
 /* Returns whether the cells at a point stop the block: a solid cell or uneven ground; flags an actor there. */
-MATCH bool Actor_BlockIsPathBlocked(s32 point_x, s32 point_y) {
+MATCH static bool Actor_BlockIsPathBlocked(s32 point_x, s32 point_y) {
     s16 dist[4];
     s16 xi;
     s16 yi;
@@ -191,7 +199,7 @@ MATCH bool Actor_BlockIsPathBlocked(s32 point_x, s32 point_y) {
 
 /* func_8019D20C */
 /* Returns whether one map cell code stops the block. */
-MATCH s32 Actor_BlockIsCellSolid(s16 map_x, s16 map_y) {
+MATCH static s32 Actor_BlockIsCellSolid(s16 map_x, s16 map_y) {
     s32 code     = Area_CellGetCode(map_x, map_y);
     s32 low_code = code & BYTE_MASK;
 
@@ -203,7 +211,7 @@ MATCH s32 Actor_BlockIsCellSolid(s16 map_x, s16 map_y) {
 
 /* func_8019D270 */
 /* Saves the codes of the cells under the block and marks them 0x11. */
-MATCH void Actor_BlockClaimCells(void) {
+MATCH static void Actor_BlockClaimCells(void) {
     Area_HeightSet((s32)COORD_INT(SELF(Actor)->pos.x), (s32)COORD_INT(SELF(Actor)->pos.y), 0x10U);
     SELF(Actor)->vel.z = (s32)(Area_CellGetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y)) & BYTE_MASK);
     Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0x11);
@@ -226,7 +234,7 @@ MATCH void Actor_BlockClaimCells(void) {
 
 /* func_8019D4BC */
 /* Writes back the saved cell codes under the block. */
-MATCH void Actor_BlockReleaseCells(void) {
+MATCH static void Actor_BlockReleaseCells(void) {
     Area_HeightSet(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0);
     Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), FIELD(u8, g_Self, 0x14u));
     if (COORD_FRAC(SELF(Actor)->pos.x) != 0) {

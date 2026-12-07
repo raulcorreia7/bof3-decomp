@@ -29,24 +29,11 @@ extern Callback g_SceneScenario15ScanModeHandlers[];
 
 s32 Area_StepSparkEmitters(void);
 
-void Scene_ClearActor_801D1048(void);
-void Scene_ClearActor_801D16BC(void);
 void Scene_EndScan(void);
-void Scene_Scenario15BeamClose(void);
-void Scene_Scenario15BeamDrop(void);
-void Scene_Scenario15BeamOpen(void);
-void Scene_Scenario15BeamShrink(void);
-void Scene_Scenario15BeamStart(void);
-void Scene_Scenario15PillarRise(void);
-void Scene_Scenario15PillarStart(void);
-void Scene_Scenario15RedFadeIn(void);
-void Scene_Scenario15RedFadeOut(void);
-void Scene_Scenario15RedFadeStart(void);
 void Scene_Scenario15RedGradientFadeIn(void);
 void Scene_Scenario15RedGradientFadeOut(void);
 void Scene_Scenario15RedGradientStart(void);
 void Scene_Scenario15ScanSpawn(void);
 void Scene_StepAdvanceActorMode(void);
-void func_801D1028(void);
 
 #endif

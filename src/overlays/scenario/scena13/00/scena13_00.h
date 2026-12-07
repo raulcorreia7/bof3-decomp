@@ -60,15 +60,8 @@ void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);
 void Scene_ModeStart(void);
 
-void Scene_ReleaseActors(void);
-void func_801F71DC(void);
-void func_801F7248(void);
 void func_801F72A0(void);
 void func_801F735C(void);
-void func_801F7444(void);
-void func_801F763C(void);
-void func_801F7958(void);
-void func_801F7A1C(void);
 void func_801F3E60(s32 shift);
 void Scene_DragnierSurfaceRun(void);
 void Scene_Mode1Run(void);

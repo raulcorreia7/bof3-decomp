@@ -66,7 +66,7 @@ MATCH void Battle_UpdateJumpAttack(void) {
 }
 
 /* func_800A85A8 */
-MATCH void Battle_JumpAttackTakeOff(void) {
+MATCH static void Battle_JumpAttackTakeOff(void) {
     PartyMember* member;
 
     member          = SELF(PartyMember);
@@ -77,7 +77,7 @@ MATCH void Battle_JumpAttackTakeOff(void) {
 }
 
 /* func_800A8610 */
-MATCH void Battle_JumpAttackWaitTakeOff(void) {
+MATCH static void Battle_JumpAttackWaitTakeOff(void) {
     if (func_801DEE4C() & BYTE_MASK) {
         Script_Select((SELF(PartyMember)->facing + 0x3C) & BYTE_MASK);
         SELF(PartyMember)->header.mode++;
@@ -113,7 +113,7 @@ MATCH void Battle_JumpAttackAscend(void) {
 
 /* Copies the battle work record into a queued slot and arms the active actor. */
 /* func_800A87D4 */
-MATCH void Battle_JumpAttackStrike(void) {
+MATCH static void Battle_JumpAttackStrike(void) {
     u8*              type;
     u8*              work;
     BattleWorkImage* slot;
@@ -159,7 +159,7 @@ MATCH void Battle_JumpAttackStrike(void) {
 }
 
 /* func_800A8A28 */
-MATCH void Battle_JumpAttackReturnStart(void) {
+MATCH static void Battle_JumpAttackReturnStart(void) {
     volatile u8* battler;
     PartyMember* member;
     u8           index;
@@ -194,7 +194,7 @@ MATCH void Battle_JumpAttackReturnStart(void) {
 }
 
 /* func_800A8B40 */
-MATCH void Battle_JumpAttackReturnArc(void) {
+MATCH static void Battle_JumpAttackReturnArc(void) {
     PartyMember* member;
 
     member = SELF(PartyMember);
@@ -210,7 +210,7 @@ MATCH void Battle_JumpAttackReturnArc(void) {
 }
 
 /* func_800A8BD0 */
-MATCH void Battle_JumpAttackEnd(void) {
+MATCH static void Battle_JumpAttackEnd(void) {
     u8*   work;
     void* saved;
 
@@ -230,7 +230,7 @@ MATCH void func_800A8C60(void) {
     }
 }
 
-MATCH void func_800A8CC8(void) {
+MATCH static void func_800A8CC8(void) {
     Script_Select((SELF(PartyMember)->facing + 0x50) & BYTE_MASK);
     func_801DEE4C();
     SELF(PartyMember)->unk_29    = 3;
@@ -241,7 +241,7 @@ MATCH void func_800A8CC8(void) {
 /* Battle-readiness helper lifted with target emi/battle/battle/03. */
 /* EXE-side pointer to the shared battle state record. */
 
-MATCH void func_800A8D3C(void) {
+MATCH static void func_800A8D3C(void) {
     func_801DEE4C();
     if (g_BattleEffectBattler->header.mode == 5) {
         Effect_Reset();
