@@ -114,16 +114,14 @@ def named_elsewhere(
     words: dict[str, set[str]],
     toml: dict[str, str],
     defines: dict[str, set[str]] | None = None,  # file -> names its units define
-    closure: set[str] = frozenset(),
 ) -> str | None:
     """Return a file that uses the function besides its own file and prototype headers.
 
-    A comment, a file of the unit's own closure and a file that defines a function of that name
-    in another image are not uses."""
+    A comment and a file every including unit defines the name in are not uses."""
     name = row["function"]
     own = {row["file"], *(h for h in row["prototype_location"].split(",") if h != "-")}
     for other, found in words.items():
-        if other not in own and other not in closure and name in found:
+        if other not in own and name in found:
             if name not in (defines or {}).get(other, ()):
                 return other
     own_toml = row["image"].replace("/", "+") + ".toml"
@@ -174,13 +172,13 @@ class Run:
         self.changed: set[str] = set()
 
     def header_defines(self) -> dict[str, set[str]]:
-        """Map each header to the names the units that include it define."""
+        """Map each file to the names every unit that includes it defines."""
         if self.defined_by_header is None:
-            found: dict[str, set[str]] = defaultdict(set)
+            found: dict[str, set[str]] = {}
             for u in self.units:
                 names = set().union(*(self.defines.get(f, set()) for f in self.closure(u)))
                 for f in self.closure(u):
-                    found[f] |= names
+                    found[f] = found[f] & names if f in found else set(names)
             self.defined_by_header = found
         return self.defined_by_header
 
@@ -294,7 +292,7 @@ def main() -> int:
             "image": r["image"],
             "row": r,
         }
-        why = named_elsewhere(r, run.words, run.toml, run.header_defines(), run.closure(r["file"]))
+        why = named_elsewhere(r, run.words, run.toml, run.header_defines())
         if why:
             t["status"] = f"kept: named in {why}"
             log.append(t)

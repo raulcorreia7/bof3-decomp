@@ -52,7 +52,7 @@ def test_a_name_used_by_another_file_or_image_blocks_the_function() -> None:
     assert named_elsewhere(ROW, {"src/a.c": {"Helper"}}, toml) == "emi+y+00.toml"
 
 
-def test_named_elsewhere_ignores_definitions_and_own_closure():
-    words = {"src/b.c": {"Helper"}, "src/c.inc.c": {"Helper"}}
-    assert named_elsewhere(ROW, words, {}, {"src/b.c": {"Helper"}}, {"src/c.inc.c"}) is None
-    assert named_elsewhere(ROW, words, {}, {}, {"src/c.inc.c"}) == "src/b.c"
+def test_named_elsewhere_ignores_files_every_includer_defines():
+    words = {"src/b.c": {"Helper"}}
+    assert named_elsewhere(ROW, words, {}, {"src/b.c": {"Helper"}}) is None
+    assert named_elsewhere(ROW, words, {}, {"src/b.c": set()}) == "src/b.c"

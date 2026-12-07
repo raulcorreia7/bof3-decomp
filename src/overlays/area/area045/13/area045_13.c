@@ -121,11 +121,11 @@ MATCH static void Area_UpdateMode_801F341C(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Actor_NextStep.inc.c"
 
-static void func_801F34C8(void); /* extern */
-static void func_801F368C(void); /* extern */
+void func_801F34C8(void); /* extern */
+void func_801F368C(void); /* extern */
 #include "overlays/area/shared/func_801F34A0.inc.c"
 
-MATCH static void func_801F34C8(void) {
+MATCH void func_801F34C8(void) {
     SYS_DISPATCH_BYTE(D_801F5354, SELF(Actor)->header.step);
 }
 
@@ -136,7 +136,7 @@ MATCH static void func_801F34C8(void) {
 
 #include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
-MATCH static void func_801F368C(void) {
+MATCH void func_801F368C(void) {
     SYS_DISPATCH_BYTE(D_801F5364, SELF(Actor)->vars[0]);
 }
 
