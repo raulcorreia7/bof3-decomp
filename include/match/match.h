@@ -24,7 +24,7 @@
  * build, inert in a build that omits it. These are not status markers; see
  * the status markers (`MATCH`, `NON_MATCHING`) below.
  */
-#if defined(MATCHING)
+#if defined(MATCHING) && MATCHING
 /* Barrier that constrains scheduling and reloads. */
 #define FAKE_BARRIER()                __asm__ __volatile__("" : : : "memory")
 
@@ -79,14 +79,14 @@
  * They do not emit or select an opcode; use them only after the disassembly diff
  * shows the required register and placement. `reg` is a GCC MIPS register name: FAKE_CLOBBER("a1").
  */
-#if defined(__GNUC__) && defined(MATCHING)
+#if defined(__GNUC__) && defined(MATCHING) && MATCHING
 #define FAKE_CLOBBER(reg) __asm__ __volatile__("" : : : reg)
 #else
 #define FAKE_CLOBBER(reg)
 #endif
 
 /* An empty boundary: splits the schedule at this point without holding any statement. */
-#if defined(MATCHING)
+#if defined(MATCHING) && MATCHING
 #define FAKE_ORDER_FENCE() \
     do {                   \
     } while (0)
@@ -102,6 +102,7 @@
  * of the FAKE_ family, so a new one is added here and in the header that tests it.
  *
  *   FAKE_DECL_SELF_VOLATILE                     psx/mem.h        g_Self read after every store
+ *   FAKE_DECL_GAME_AREA_ID_VOLATILE             slus/data.h      g_GameAreaId read in place as volatile
  *   FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE slus/data.h      the pending palette flag read as volatile
  *   FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE       slus/data.h      the scroll target read as volatile
  *   FAKE_DECL_GAME_REQUEST_FLAGS_VOLATILE       menu/gameui.h    the request flags read as volatile
@@ -113,7 +114,7 @@
  * Unmatched code/data inclusion for C source. `ASM_DIR` is the image's one asm folder, passed as
  * `-DASM_DIR="build/asm/<target>"` (or its `hand` subfolder for authored assembly).
  */
-#if defined(MATCHING) && !defined(M2CTX)
+#if defined(MATCHING) && MATCHING && !defined(M2CTX)
 #ifndef ASM_DIR
 #error "INCLUDE_ASM needs -DASM_DIR=\"build/asm/<target>\" from the build"
 #endif
@@ -201,12 +202,43 @@
 #endif
 
 /* The menu cue bytes of func_80151C00 as scalars (slus.h holds their array form): retail addresses the scalar form differently. */
-#if defined(MATCHING)
+#if defined(MATCHING) && MATCHING
 extern s8 D_801490BA_byte __asm__("D_801490BA");
 extern u8 D_801490BB_byte __asm__("D_801490BB");
 #else
 #define D_801490BA_byte (*(s8*)&D_801490BA)
 #define D_801490BB_byte (*(u8*)&D_801490BB)
+#endif
+
+/* Const qualifier omitted in matching builds so callers that drop const keep retail bytes
+ * (e.g. g_CharSlot in slus/data.h), while non-matching builds see the true const definition. */
+#if defined(MATCHING) && MATCHING
+#define FAKE_CONST_OMIT
+#else
+#define FAKE_CONST_OMIT const
+#endif
+
+/* Parameter list omitted in matching builds so GCC 2.7.2 passes narrow arguments unnarrowed
+ * (e.g. UI_WindowDrawBoxOutline in area135_14.h), while non-matching builds keep the full prototype. */
+#if defined(MATCHING) && MATCHING
+#define FAKE_OMIT_PROTO(params) ()
+#else
+#define FAKE_OMIT_PROTO(params) params
+#endif
+
+/* Block-scope view of a global whose retail callers redeclare it with conflicting signedness
+ * in the same unit (e.g. D_80148656 in start_08.h): matching builds emit the block-scope
+ * extern; non-matching builds shadow a typedef and cast through the single u8 declaration. */
+#if defined(MATCHING) && MATCHING
+#define FAKE_EXTERN_VIEW_DECL(type, sym, view_tag) typedef type view_tag
+#define FAKE_EXTERN_VIEW(type, sym, view_tag)      extern type sym
+#define FAKE_VIEW_REF(sym, view_tag)               sym
+#else
+#define FAKE_EXTERN_VIEW_DECL(type, sym, view_tag) \
+    extern type  sym;                              \
+    typedef type view_tag
+#define FAKE_EXTERN_VIEW(type, sym, view_tag) typedef type view_tag
+#define FAKE_VIEW_REF(sym, view_tag)          (*(view_tag*)&(sym))
 #endif
 
 #endif /* BASE_MATCH_H */
