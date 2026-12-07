@@ -5,10 +5,10 @@ static Callback s_BMagicGeoBreathChildStepHandlers[];
 static Callback s_BMagicGeoBreathRecordModeHandlers[];
 static Callback D_801F0704[];
 
+static void BMagic_GeoBreathRecordTask(void);
+
 #include "overlays/bmagic/shared/Effect_RunSlots.inc.c"
 
-static void BMagic_GeoBreathRecordTask(void);
-static void BMagic_GeoBreathRecordTask(void);
 static void Effect_SetActiveActorMatrix(void);
 
 /* Mode entry: clears the effect slots, moves the task to the scroll target, spawns effect 0x61 and brightens the palette rows. */
