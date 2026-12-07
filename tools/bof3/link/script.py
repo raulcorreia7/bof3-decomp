@@ -11,9 +11,8 @@ from bof3.link.inputs import Input, parse, write_if_changed
 from bof3.resolve import normalize_target_id
 from bof3.resolve.layout import parse_splat_layout
 from bof3.resolve.manifests import SectionPlacement, load_target_manifest
-from bof3.state.canonical import suffix_address
+from bof3.status import claims
 from bof3.status import map as target_map
-from bof3.status import model as status_model
 
 __all__ = [
     "Input",
@@ -30,6 +29,25 @@ __all__ = [
 
 _UNIT_OBJECT = re.compile(r"^(?P<stem>.*)\.(?:c|s)\.o$")
 _OUTPUT_SECTION = re.compile(r"^\s*\.\S+\s+(0x[0-9a-fA-F]+)\s*:")
+_NAME_SUFFIX = re.compile(r"(?:func|D|jtbl)_([0-9A-Fa-f]{8})$")
+# Splat names a jump table inside a function `jtbl_<TABLE>_<FUNCTION NAME>`.
+_JUMP_TABLE_OF_FUNCTION = re.compile(r"(?:^|_)jtbl_([0-9A-Fa-f]{8})_[A-Za-z_]\w*$")
+
+
+def suffix_address(name: str) -> int | None:
+    """Address of a canonical name, also when an overlay prefixes it (``AREA_D_80149333``)."""
+    match = _JUMP_TABLE_OF_FUNCTION.search(name) or _NAME_SUFFIX.search(name)
+    return int(match[1], 16) if match else None
+
+
+def unit_state(unit: target_map.Unit) -> str:
+    """Exact / non_matching (by marker claim), untagged, or unlifted (no source)."""
+    if unit.source is None:
+        return "unlifted"
+    marker = claims.read(unit.source, unit.vaddr, unit.names)
+    if marker.claim_type == "matching":
+        return "exact"
+    return marker.claim_type or "untagged"
 
 
 def unit_of(path: str) -> str | None:
@@ -182,9 +200,7 @@ def prepare_link(root: Path, target: str) -> Prepared:
     manifest = load_target_manifest(manifest_path, root=root, target=target)
     tmap = target_map.load_target(root, manifest)
     exact_units = frozenset(
-        unit.name
-        for unit in tmap.reviewed_code
-        if status_model.unit_state(unit) == "exact"
+        unit.name for unit in tmap.reviewed_code if unit_state(unit) == "exact"
     )
     placements = tuple(
         placement for rows in manifest.section_placements.values() for placement in rows

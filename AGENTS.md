@@ -7,5 +7,4 @@ bytes. Preserve every matched function's bytes. Run `make gate` before you repor
 - Never read another decompilation of this game. The one exception is the decompilation of the 2001 PC
   port (github.com/kerokline/BreathOfFire3PCPort), as a guide to structure only.
 - Only the owner adds a `Match-Removed` line.
-- Matching: [docs/matching.md](docs/matching.md) and
-  [references/match.md](.agents/skills/decomp/references/match.md).
+- Matching: [docs/matching.md](docs/matching.md).

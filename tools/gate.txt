@@ -7,7 +7,7 @@
 check|disc|chain||meson compile -C $bld check
 check-headers|compiler|chain||meson compile -C $bld check-headers
 objdiff|disc|chain||meson compile -C $bld objdiff.json
-check-plain|compiler|par|check-plain|tools/check_plain.sh $bld/plain-flags.txt
+check-plain|compiler|par|check-plain|python3 tools/check_plain.py $bld/plain-flags.txt
 symbol-rows|compiler|par||python3 tools/check_symbol_rows.py $bld/plain-flags.txt
 check-tree|none|par|check-tree|tools/check_tree.sh $ref
 check-asm|none|par|check-asm|tools/check_asm.sh $ref
