@@ -2,9 +2,6 @@
  * a turn to one facing step, then walks, runs the panel or stops. The three arguments are the image's
  * own gate, interrupt and blocked-step functions. Members: area104/14 func_801F4608, area121/14
  * func_801F4B4C; verify both after a change. */
-/* func_801BDF08 */
-extern s32 Area_GetActorFacingStepX(void);
-
 #define AREA_WALK_BY_PAD(is_held, is_interrupted, on_blocked)                                                                                                 \
     {                                                                                                                                                         \
         u8     saved_facing;                                                                                                                                  \
