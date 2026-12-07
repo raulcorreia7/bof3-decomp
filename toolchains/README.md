@@ -1,7 +1,7 @@
 # toolchains
 
 Generated staging area; only this README is tracked. `tools/setup.sh` creates what is missing and
-verifies the pinned digests. `inputs/` and `toolchains/` are read-only to an agent.
+verifies the pinned digests.
 
 `tools/setup.sh` fetches the pinned GCC 2.7.2 PSX archive and the PSn00b binutils. The git tools under `third_party/` are submodules pinned by their gitlinks.
 

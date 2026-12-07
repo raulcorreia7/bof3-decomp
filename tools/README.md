@@ -11,7 +11,7 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 - Build and check every image: `meson compile -C build/meson check` ([toolchain: commands](../docs/toolchain.md#commands))
 - Check one image: `meson compile -C build/meson check-<image>`
 - List the open functions, shortest first: `tools/worklist.py -n 10 [--image <glob>]`
-- List one lane's open functions in match order: `tools/worklist.py --image <glob> [--except <name>] --order strategy [--measure]`
+- List the open functions in match order: `tools/worklist.py --image <glob> [--except <name>] --order strategy [--measure]`
 - Write rows for another program: `<tool> --jsonl` (worklist, quality `--queue`, symbol refs)
 - Run every check before a push: `meson compile -C build/meson pre-push` ([pre-push](#pre-push))
 - Compare one function with retail: `tools/match.sh <target>@0x<ADDR>` ([match.sh](../docs/toolchain.md#matchsh))
@@ -164,7 +164,7 @@ that checkout while the worktree exists.
 
 ## Build plumbing
 
-Meson, setup and the pre-push checks call every other script in `tools/`; a contributor runs none of them. The compiler wrapper `cc.py` keeps its object cache in `~/.cache/bof3-cc` (`--prune`, `--stats`). `bin/internal/` holds `find-tool` and the binutils wrappers the build uses. `maspsx_patch.sh` is a transitional stub that applies nothing (the fix is in the pinned maspsx); remove it after 12-14.
+Meson, setup and the pre-push checks call every other script in `tools/`; a contributor runs none of them. The compiler wrapper `cc.py` keeps its object cache in `~/.cache/bof3-cc` (`--prune`, `--stats`). `bin/internal/` holds `find-tool` and the binutils wrappers the build uses.
 
 ## Layout
 
