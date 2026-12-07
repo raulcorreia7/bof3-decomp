@@ -85,8 +85,7 @@ MATCH void Script_Begin(s32 script_index, s32 position) {
         flags = SELF(Actor)->active_flags;
         if (flags & 0x2) {
             flags &= 0xFC;
-            /* FAKE: the retail call passes script_index as a third argument the real prototype lacks. */
-            ((void (*)(s32, s32, s32))Party_MemberLoadSprite)((u8)SELF(Actor)->angle.x, (SELF(Actor)->angle.y / 80) & BYTE_MASK, script_index);
+            Party_MemberLoadSprite((u8)SELF(Actor)->angle.x, (SELF(Actor)->angle.y / 80) & BYTE_MASK);
             SELF(Actor)->active_flags = SELF(Actor)->active_flags | flags;
         }
         SELF(Actor)->script_record = selector;

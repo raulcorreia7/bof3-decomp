@@ -106,7 +106,7 @@ typedef struct SceneSphereWork {
     u16                quads[512][4]; /* 0x27F4 32 cap + 14 x 32 band + 32 cap quads */
     u8                 shade[482];    /* 0x37F4 one tone per vertex; D_800E81D8 follows after 2 pad bytes */
     u8                 pad_39D6[2];
-    s32                normal[3]; /* 0x39D8 the light direction D_800E81D8..D_800E81E0 */
+    VECTOR             normal; /* 0x39D8 the light direction D_800E81D8..D_800E81E0 */
 } SceneSphereWork;
 
 ASSERT_OFFSET(SceneSphereWork, panel_trail, 0x0E0);

@@ -4,97 +4,45 @@
 # where start/09 defines it as u8; the direct call only keeps the bytes with the caller's word-wide argument.
 
 [[kept]]
-file = "src/engine/actor/script/actor_script.c"
-name = "Script_Begin"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: retail call passes 3 arguments to a function that takes 2, the rest left in registers"
-
-[[kept]]
-file = "src/engine/actor/task/actor_owner_run.c"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/engine/actor/task/actor_shatter.c"
-name = "Actor_ShatterBuildShards"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: retail call passes 3 arguments to a function that takes 2, the rest left in registers"
-
-[[kept]]
 file = "src/engine/actor/task/actor_turn_random.c"
 name = "Actor_TurnRandom"
 kind = "cast-function-type"
-reason = "left by the engine and scenario pass: retail call passes 1 arguments to a function that takes 0, the rest left in registers"
-
-[[kept]]
-file = "src/engine/area/map/area_is_step_too_high.c"
-name = "Area_IsStepTooHigh"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: retail call passes 4 arguments to a function that takes 3, the rest left in registers"
-
-[[kept]]
-file = "src/engine/area/map/area_setup_script.c"
-name = "Area_RunSetupRecords"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: retail call passes 2 arguments to a function that takes 1, the rest left in registers"
+reason = "retail passes 0x80 to rand(void); a plain rand() call drops the saved s1 register and shrinks Actor_TurnRandom from 0x84 to 0x80 (first diff at +0xC: sw s1,20(sp) becomes sw ra,24(sp))"
 
 [[kept]]
 file = "src/engine/emi/loader/emi.c"
 name = "EMI_ArchiveLoad"
 kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
+reason = "CdSyncCallback expects CdlCB (u_char, u_char*) but CD_OnSync takes s32 status; narrowing CD_OnSync to u_char grows it from 0x48 to 0x4C (first diff at +0x0: li v1,7 becomes li a2,7)"
 
 [[kept]]
 file = "src/engine/game/00/data.c"
 kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller reads the result as u8, the definition returns s32"
-
-[[kept]]
-file = "src/engine/game/00/game_00.h"
-name = "func_801A1C5C"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller reads the result as u8, the definition returns s32"
-
-[[kept]]
-file = "src/engine/game/00/game_00.h"
-name = "func_801A1ED8"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller reads the result as u8, the definition returns s32"
-
-[[kept]]
-file = "src/engine/party/party/party_sprites.c"
-name = "Party_BattlersBuild"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
-
-[[kept]]
-file = "src/engine/slus/actor_owner_run_data_2.c"
-kind = "cast-function-type"
-reason = "left by the engine and scenario pass: retail call passes 3 arguments to a function that takes 1, the rest left in registers"
+reason = "g_SceneObjects holds SceneActorCallback (void(*)(void*, void*)) entries alongside overlay-shared addresses (func_801F2C04, func_801F3A6C) and func_801A8714 whose declarations return s32 (area_run_cell_hook reads the result; func_801A8714 emits move v0,zero)"
 
 [[kept]]
 file = "src/engine/sound/xa/xa.c"
 name = "SND_XAStartStream"
 kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
+reason = "CdSyncCallback expects CdlCB (u_char, u_char*) but SND_XASetSyncResult takes s32 intr; narrowing it to u_char adds andi a0,a0,0xff at +0x0 and grows it from 0x58 to 0x5C"
 
 [[kept]]
 file = "src/engine/state/mode/game_scenario_dispatch.c"
 name = "func_801C2018"
 kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
+reason = "SYS_SetFlag takes u8 bit_index; a plain call masks bit_index at +0x1F4 (andi a1,s0,0xff where retail has move a1,s0)"
 
 [[kept]]
 file = "src/engine/ui/message/ui_message_rows.c"
 name = "UI_MessageDrawPresetCursor"
 kind = "cast-function-type"
-reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
+reason = "UI_CursorDraw takes u16 x, y; a plain call adds masks and grows UI_MessageDrawPresetCursor from 0x8C to 0x90 (first diff at +0x30: nop becomes move a2,zero); widening UI_CursorDraw breaks battle/15"
 
 [[kept]]
 file = "src/engine/worldmap/worldmap.c"
 name = "Actor_ScreenSpriteStart"
 kind = "cast-function-type"
-reason = "left by the engine and scenario pass: retail call passes 2 arguments to a function that takes 1, the rest left in registers"
+reason = "retail passes other as a second argument to Script_Select(u8); a plain one-argument call shifts register allocation at +0x20 (lui v1,0x1f80 becomes lui a0,0x1f80)"
 
 [[kept]]
 file = "src/overlays/area/area016/13/area_flock.c"
@@ -263,29 +211,6 @@ file = "src/overlays/menu/shop/00/menu_party_swap.c"
 name = "Menu_PartySwapOpenInit"
 kind = "cast-function-type"
 reason = "the caller copies the whole result of Party_CountOrder (u8); a plain call adds andi t1,v0,0xff where retail has move t1,v0"
-
-[[kept]]
-file = "src/overlays/menu/shop/00/shop.c"
-name = "Shop_PickPricePercent"
-kind = "cast-function-type"
-reason = "Item_VitalHas returns bool and the caller tests the whole register; a plain call adds andi v0,v0,0xff before the beqz"
-
-[[kept]]
-file = "src/overlays/menu/start/08/menu_camp.c"
-name = "Menu_CampChoiceSetupSlide"
-kind = "cast-function-type"
-reason = "func_801E7720 takes s8 tile_type but the caller holds a u8; a plain call loads it with lb where retail has lbu a1,0(s0)"
-
-[[kept]]
-file = "src/overlays/menu/start/08/menu_camp.c"
-name = "Menu_CampChoiceSlideIn"
-kind = "cast-function-type"
-reason = "func_801E7720 takes s8 tile_type but the caller holds a u8; a plain call loads it with lb where retail has lbu a1,0(s0)"
-
-[[kept]]
-file = "src/overlays/menu/start/08/new_game_characters.c"
-kind = "cast-function-type"
-reason = "the ability-handler table holds members that take s32 parameters and members that take u8; the table type has u8 and the members cannot change without moving their bytes"
 
 [[kept]]
 file = "src/overlays/plchar/plp034/00/plchar_linked_actor.c"
@@ -462,126 +387,6 @@ kind = "cast-function-type"
 reason = "left by the engine and scenario pass: caller passes the full register where the definition narrows a parameter"
 
 [[kept]]
-file = "include/psx/mem.h"
-name = "Area_AngelTowerGarrFightStartPaletteAnimation"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "include/psx/mem.h"
-name = "BMagic_AstralWarpStart"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "include/psx/mem.h"
-name = "BMagic_ChargeCopyBattler"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "include/psx/mem.h"
-name = "BMagic_ChargeInit"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "include/psx/mem.h"
-name = "BMagic_DisembowelStart"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "include/psx/mem.h"
-name = "BMagic_FlyingKickInit"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "include/psx/mem.h"
-name = "BMagic_NueStompJumpStart"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "include/psx/mem.h"
-name = "BMagic_NueStompStart"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "include/psx/mem.h"
-name = "BMagic_SacrificeInit"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "include/psx/mem.h"
-name = "BMagic_SkillStrikeDashInit"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "include/psx/mem.h"
-name = "BMagic_SkillStrikeGlowInit"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "include/psx/mem.h"
-name = "Scene_BuildSphereMesh"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "include/slus/functions.h"
-name = "Fairy_BrowseReport"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "include/slus/functions.h"
-name = "Fairy_DrawBirthPage"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/engine/actor/motion/actor_route_wait.c"
-name = "func_801A27C4"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/engine/actor/ops/script_ops_control.c"
-name = "Script_OpsRunControl"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/engine/actor/task/actor_turn_step.c"
-name = "Actor_LeaderExamineRecord"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/engine/area/map/area_cell_tiles.c"
-name = "func_8015684C"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/engine/area/map/area_party_update.c"
-name = "func_8015A7E8"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/engine/party/party/party_script_walk.c"
-name = "Party_ScriptWalkRead"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
 file = "src/overlays/area/area042/13/area042_13.c"
 name = "func_801F37A8"
 kind = "argument-type"
@@ -688,42 +493,6 @@ file = "src/overlays/area/shared/Area_WalkByPad.inc.c"
 name = "Area_TidalCavesWalkLeaderByPad"
 kind = "implicit-declaration"
 reason = "kept: the callee is named by its address (func_801B0DFC, func_801BDF08) while its definition carries another name; not a prototype job"
-
-[[kept]]
-file = "src/overlays/battle/batl_end/00/battle_victory.c"
-name = "Battle_EndVictoryScreen"
-kind = "argument-type"
-reason = "kept: the verbatim SDK prototype takes char* for the format and buffer; the game's text is u8 and const; no declaration of ours to change"
-
-[[kept]]
-file = "src/overlays/battle/battle/03/battle_ability_select.c"
-name = "Battle_TurnAbilityStart"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/battle/battle/03/battle_ability_select.c"
-name = "Battle_TurnItemStart"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_damage_rules.c"
-name = "Battle_PickAbility"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_damage_rules.c"
-name = "Battle_RollKyrieHit"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_menu_draw.c"
-name = "func_800B2C90"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
 
 [[kept]]
 file = "src/overlays/bmagic/bmagic.h"
@@ -1192,54 +961,6 @@ file = "src/overlays/boss/shared/Boss_RaiseEffectPlaying.inc.c"
 name = "Boss_RaiseEffectPlaying"
 kind = "implicit-declaration"
 reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/commu/commu01/07/fairy_scene.c"
-name = "Fairy_DrawChannelBox"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/commu/commu02/08/fairy_casino.c"
-name = "Fairy_NameFairyEntryEdit"
-kind = "implicit-declaration"
-reason = "the callee has no body in the decomp (another image or not yet decompiled), so no signature is known"
-
-[[kept]]
-file = "src/overlays/menu/bate/00/equip_windows.c"
-name = "Menu_DrawCharacterWindow"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/menu/shared/Menu_DrawExperienceWindow.inc.c"
-name = "Menu_DrawExpWindow"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/menu/shared/SAVE_DrawPortTabs.inc.c"
-name = "SAVE_DrawPortTabs"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/menu/shop/00/menu_inn_rest.c"
-name = "Shop_CampRestRestoreArea"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/menu/start/08/menu_name_entry_screen.c"
-name = "Menu_DrawCampMember"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
-
-[[kept]]
-file = "src/overlays/menu/start/08/menu_name_entry_screen.c"
-name = "Menu_DrawNameEntryControls"
-kind = "argument-type"
-reason = "pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site"
 
 [[kept]]
 file = "src/overlays/plchar/plp012/00/plchar_run_step_script_garr.c"

@@ -731,7 +731,7 @@ MATCH void func_8015684C(u32* record, s32 cell_x, s32 cell_y) {
     POLY_FT4*        prim;
     SVECTOR*         vert;
     SVECTOR          v[4];
-    u16              flag;
+    long             flag;
     s32              p;
     s32              x;
     s32              y;

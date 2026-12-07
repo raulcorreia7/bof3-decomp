@@ -277,8 +277,8 @@ MATCH static void Area_AngelTowerGarrFightSelectScript(void) {
 
 /* func_801F3B5C */
 MATCH void Area_AngelTowerGarrFightStartPaletteAnimation(void) {
-    GFX_PaletteFreeSlotOwner(SP_REF(s32, 0x44));
-    GFX_PaletteStartAnimation(SELF(Actor), D_801F4330);
+    GFX_PaletteFreeSlotOwner(SELF(Actor));
+    GFX_PaletteStartAnimation(SELF(u8), D_801F4330);
     Script_Select(0);
 }
 

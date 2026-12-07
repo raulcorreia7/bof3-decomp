@@ -1020,7 +1020,7 @@ static inline void Battle_ResetSelectionState(void) {
  * u16 load widened to the signed /5 dividend emits a redundant `andi 0xFFFF`
  * zero-extend the original bytes do not have.
  */
-static inline u8 Battle_RollHitForSelection(u8 selection_type, s16 (*hit_rate)(s32, s32)) {
+static inline u8 Battle_RollHitForSelection(u8 selection_type, s16 (*hit_rate)(u8, u16)) {
     s32 rate;
     s32 threshold;
     s32 roll_seed;
@@ -1134,6 +1134,6 @@ void Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group, u8 t
 void Battle_RunEnemyEvents(void);
 
 /* func_800AE108 */
-void Battle_StartActionEffect(s32 battler_index, s32 work_ptr);
+void Battle_StartActionEffect(s32 battler_index, PartyMember* work_ptr);
 
 #endif

@@ -47,7 +47,7 @@ void        Battle_ProjectRange(void);
 /* func_800AF814 */
 void        Battle_FadePoisonedBattler(u32 battler_index);
 /* func_800AF8F0 */
-void        Battle_SetCellPaletteStp(PaletteOwner* record);
+void        Battle_SetCellPaletteStp(PartyMember* member);
 /* func_800AFC98 */
 void        Battle_PlayActiveBattlerSE(s32 effect_0, s32 effect_1);
 u8          Battle_SlotIsBlocked(u32 slot);

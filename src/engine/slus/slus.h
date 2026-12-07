@@ -311,7 +311,7 @@ typedef union OverlaySlotCursor {
 
 ASSERT_SIZE(OverlaySlotCursor, 0x4);
 
-typedef s8 (*ActorMovementCallback)(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, s32 flags);
+typedef s8 (*ActorMovementCallback)(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
 
 /* Data. */
 
@@ -1087,8 +1087,8 @@ void                              func_8015684C(u32* record, s32 cell_x, s32 cel
 void                              func_801569B8(u8* record, s32 cell_x, s32 cell_y);
 /* func_8015763C */
 void                              Area_CellDrawNone(void);
-void                              func_80157644(u32* record);
-void                              func_801576A0(u32* record);
+void                              func_80157644(u32* record, s32 unused_x, s32 unused_y);
+void                              func_801576A0(u32* record, s32 unused_x, s32 unused_y);
 void                              func_801576FC(u8* record);
 void                              func_801583BC(void* obj);
 void                              func_80158830(void* obj);

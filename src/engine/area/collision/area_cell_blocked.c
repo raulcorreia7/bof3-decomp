@@ -2,10 +2,10 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801A20F8 */
-MATCH s32 Area_CellIsBlocked(s16 cell_x, s16 cell_y) {
+MATCH u8 Area_CellIsBlocked(u16 cell_x, u16 cell_y) {
     s32 code_type;
 
-    code_type = Area_CellGetCode(cell_x, cell_y) & 0xF0;
+    code_type = Area_CellGetCode((s16)cell_x, (s16)cell_y) & 0xF0;
     switch (code_type) {
         case 0x10:
         case 0x20:

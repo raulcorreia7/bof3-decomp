@@ -48,13 +48,13 @@ MATCH void Actor_StartMemberFloorDamage(s32 slot, u8 value) {
 /* The body reads them through the registered symbol. */
 static ActorMovementCallback const s_dispatch[] = {
     Actor_MovementInit,
-    (ActorMovementCallback)Actor_MovementStep,
+    Actor_MovementStep,
     Actor_StepScroll,
-    (ActorMovementCallback)Actor_RiseToGround,
+    Actor_RiseToGround,
 };
 
 /* Forwards the caller's seven arguments to the handler the work area's dispatch byte at +0x04 selects and returns the handler's byte result. */
 /* func_8015C264 */
-MATCH s8 Actor_Run(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 landing_flags) {
+MATCH s8 Actor_Run(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 landing_flags) {
     return ((ActorMovementCallback*)(void*)&g_ActorMovementHandlers)[SELF(Actor)->vars[1]](entry, dir_x, dir_y, vz_start, vz_delta, landing_script, landing_flags);
 }
