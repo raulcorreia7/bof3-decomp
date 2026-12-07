@@ -50,17 +50,17 @@ typedef struct BattleSelectionGroup {
 
 /* func_8009704C */
 MATCH static void Battle_ChooseAbility(void) {
-    u8*                     phase;
-    BattleAbilityPanel*     sel;
-    BattleSelectionGroup*   group;
-    u8*                     message;
-    u8*                     entry;
-    s32                     trigger;
-    s32                     ring_index;
-    u8*                     handle;
-    u8                      type;
-    s32                     cursor;
-    u16                     pressed;
+    u8*                   phase;
+    BattleAbilityPanel*   sel;
+    BattleSelectionGroup* group;
+    u8*                   message;
+    u8*                   entry;
+    s32                   trigger;
+    s32                   ring_index;
+    u8*                   handle;
+    u8                    type;
+    s32                   cursor;
+    u16                   pressed;
 
     phase = &g_BattleChoicePanel.abilities.state;
     if (*phase != 0) {
@@ -110,11 +110,11 @@ MATCH static void Battle_ChooseAbility(void) {
         if (base == 0) {
             sel->cursor = 0;
         } else if (base < 7) {
-            sel->cursor = cursor - base;
-            sel->first_row  = 0;
+            sel->cursor    = cursor - base;
+            sel->first_row = 0;
         } else {
-            sel->cursor = cursor - 7;
-            sel->first_row  = (u16)sel->first_row - 7;
+            sel->cursor    = cursor - 7;
+            sel->first_row = (u16)sel->first_row - 7;
         }
     } else if ((trigger & 8) != 0) {
         s16 base = sel->first_row;
@@ -122,11 +122,11 @@ MATCH static void Battle_ChooseAbility(void) {
         if (base == 3) {
             sel->cursor = 9;
         } else if (base >= -3) {
-            sel->cursor = cursor - (base - 3);
-            sel->first_row  = 3;
+            sel->cursor    = cursor - (base - 3);
+            sel->first_row = 3;
         } else {
-            sel->cursor = cursor + 7;
-            sel->first_row  = (u16)sel->first_row + 7;
+            sel->cursor    = cursor + 7;
+            sel->first_row = (u16)sel->first_row + 7;
         }
     }
     if (cursor != sel->cursor) {

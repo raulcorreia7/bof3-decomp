@@ -161,14 +161,14 @@ MATCH void Menu_StartInit(void) {
     s8         j;
     Character* chr;
 
-    D_80148655 = 0;
-    D_80148662 = 0;
-    D_80148663 = 0;
-    D_80148664 = 0;
-    D_8014866A = 0;
-    D_80148669 = 0;
+    D_80148655    = 0;
+    D_80148662    = 0;
+    D_80148663    = 0;
+    D_80148664    = 0;
+    D_8014866A    = 0;
+    D_80148669    = 0;
     D_80148668[0] = 0;
-    D_80148665 = 0;
+    D_80148665    = 0;
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         D_80148668[i] = 0;
     }
@@ -675,7 +675,7 @@ MATCH static void Menu_StartOpenStatsPanels(void) {
 /* func_801D2AC8 */
 MATCH static void Menu_StartOpenEquipmentPanel(void) {
     EXTERN_PARTY_CURSOR_S8;
-    u8  i;
+    u8             i;
     MenuPanelTask* panel;
 
     for (i = 0; i < (Party_CountOrder(PARTY_ORDER_FIELD)); i++) {

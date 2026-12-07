@@ -534,12 +534,12 @@ MATCH void func_801D3D00(void) {
 
 /* func_801D40D8 */
 MATCH void Menu_ItemsConfirmDiscard(void) {
-    s32  sel;
-    u16  pressed;
-    u8*  step;
+    s32            sel;
+    u16            pressed;
+    u8*            step;
     MenuPanelTask* slot;
-    u8** records;
-    u16* pad;
+    u8**           records;
+    u16*           pad;
     /* FAKE: retail keeps the toggle in s1; the best pure form (no pins) scores 16 rows. */
     FAKE_REG(s8*, toggle, "s1");
 

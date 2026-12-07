@@ -670,7 +670,7 @@ MATCH void Battle_ResetPartyStats(void) {
     u8                         res;
 
     slot = 0;
-    tpl  = &D_801EBEF0;
+    tpl  = &g_BattleStatDisplayTemplate;
 
     do {
         if (g_Game.members[slot].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM) {

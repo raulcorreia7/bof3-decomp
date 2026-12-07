@@ -224,7 +224,7 @@ extern u16             D_801485BE;
 extern MenuPanelTask   g_StartCursorPanel; /* slot 21 of g_UIPanelTasks, the pointing-hand cursor */
 extern MenuPanelTask   g_StartEquipPanel;  /* slot 15 of g_UIPanelTasks, the equipment panel */
 extern MenuPanelTask   g_CursorFramePanel; /* slot 19 of g_UIPanelTasks, the cursor frame */
-extern MenuPanelTask   D_801484BC; /* slot 11 of g_UIPanelTasks, the description bar, stepped on through one pointer */
+extern MenuPanelTask   D_801484BC;         /* slot 11 of g_UIPanelTasks, the description bar, stepped on through one pointer */
 extern u8              D_801485E7;
 extern s16             D_80148628; /* the computed bar length; func_801D8188 stores it with sh */
 extern u16             D_8014862A; /* the second bar length; func_801D8188 stores it with sh */

@@ -440,10 +440,10 @@ MATCH void Menu_UpdatePartyChange(void) {
             D_8014865D = 0x7F;
             return;
         }
-        D_80148654                = 5;
+        D_80148654                                           = 5;
         g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].active = 0;
-        g_UIPanelTasks[20].active = 0;
-        g_UIPanelTasks[12].state  = 1;
+        g_UIPanelTasks[20].active                            = 0;
+        g_UIPanelTasks[12].state                             = 1;
         D_80148652 += 1;
     }
 }
