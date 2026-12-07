@@ -1,4 +1,4 @@
-#include "game_00.h"
+#include "engine/game/00/game_00.h"
 
 MATCH s32 func_801BC4D0(void) {
     u8  saved;

@@ -1,6 +1,5 @@
 /* The scene lock toggle: step and start. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_8019AB5C */
 MATCH void Scene_StepToggleLock(void) {

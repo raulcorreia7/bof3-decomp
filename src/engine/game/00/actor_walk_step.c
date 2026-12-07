@@ -1,4 +1,3 @@
-#include "game_00.h"
 #include "engine/game/00/game_00.h"
 
 /* Steps the current actor along its facing, tests the cell it reaches and returns the walk result: 0 to 6, or 0xFF when the step is blocked in mode 2. */

@@ -1,6 +1,5 @@
 /* The leader switch: run, gather, spin and end, and the menu request. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_801B1AE8 */
 MATCH void Game_LeaderSwitchUpdate(void) {

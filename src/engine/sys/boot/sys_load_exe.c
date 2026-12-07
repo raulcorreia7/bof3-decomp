@@ -1,6 +1,5 @@
 /* The CD read and the executable load. */
 #include "engine/slus/slus.h"
-#include "common/copy.h"
 
 /* Starts one disc read sized from a byte count and waits until the read finishes or returns a terminal status. */
 /* func_8014E0A8 */
