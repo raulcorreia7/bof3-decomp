@@ -450,17 +450,14 @@ MATCH static bool func_801C6EE0(s32 entry_count, s32 pos_x, s32 pos_y, s32 reach
                 return 0;
             }
             fields += 0xC;
-            goto block_6;
+        } else {
+            fields += 0xC;
         }
-        fields += 0xC;
-    block_6:
         index += 1;
         entry++;
-        if ((index & BYTE_MASK) >= (u32)(count & BYTE_MASK)) {
-            goto block_7;
+        if ((index & BYTE_MASK) < (u32)(count & BYTE_MASK)) {
+            goto loop_2;
         }
-        goto loop_2;
     }
-block_7:
     return 1;
 }

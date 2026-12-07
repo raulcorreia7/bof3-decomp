@@ -66,23 +66,24 @@ MATCH void Actor_ScrollScriptStep(void) {
             CLAMP_MIN(range, ABS(dy));
             if (range == 0) {
                 base[-1] &= 0xFB;
-                goto tail;
+            } else {
+                range *= 2;
+                g_AreaCameraSpeed       = (g_RouteSpeedScale[D_80143FC0] * 8);
+                step                    = (D_80143F84 - TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY))) / ((0x80 / g_AreaCameraSpeed) * (range >> 16));
+                g_AreaCameraHeightDelta = 0;
+                g_AreaScrollStep        = 3;
+                g_ScrollHeight          = g_AreaCameraHeight;
+                *px                     = g_PartyX;
+                *py                     = g_PartyY;
+                D_80143F5C              = step;
+                return;
             }
-            range *= 2;
-            g_AreaCameraSpeed       = (g_RouteSpeedScale[D_80143FC0] * 8);
-            step                    = (D_80143F84 - TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY))) / ((0x80 / g_AreaCameraSpeed) * (range >> 16));
-            g_AreaCameraHeightDelta = 0;
-            g_AreaScrollStep        = 3;
-            g_ScrollHeight          = g_AreaCameraHeight;
-            *px                     = g_PartyX;
-            *py                     = g_PartyY;
-            D_80143F5C              = step;
-            return;
+        } else {
+            g_AreaScrollTargetX = g_PartyX;
+            g_AreaScrollTargetY = g_PartyY;
+            Area_InitMapRenderer();
+            D_80143F50 = 0;
         }
-        g_AreaScrollTargetX = g_PartyX;
-        g_AreaScrollTargetY = g_PartyY;
-        Area_InitMapRenderer();
-        D_80143F50 = 0;
     } else {
         if (base[-1] & 0x20) {
             g_AreaScrollStep = 2;
@@ -101,7 +102,6 @@ MATCH void Actor_ScrollScriptStep(void) {
             return;
         }
     }
-tail:
     g_AreaScrollStep = 0;
 }
 

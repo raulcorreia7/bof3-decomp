@@ -191,9 +191,7 @@ MATCH s32 Party_GetWalkTypeSingle(void) {
                     return 3;
                 }
             }
-            goto north_south;
-        }
-        if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
+        } else if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
             PAD_A = func_801B9F08(2, 4, 0);
             if (PAD_A == 0x70) {
                 Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
@@ -210,7 +208,6 @@ MATCH s32 Party_GetWalkTypeSingle(void) {
             }
             return func_801BB7B0(8) & BYTE_MASK;
         }
-    north_south:
         PAD_A = func_801B9F08(3, 5, 0);
         if (PAD_A == 0x70) {
             Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
@@ -245,9 +242,7 @@ MATCH s32 Party_GetWalkTypeSingle(void) {
             }
             return func_801BB7B0(8) & BYTE_MASK;
         }
-        goto diag_south;
-    }
-    if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
+    } else if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
         if (SELF(Actor)->direction & 2) {
             return 3;
         }
@@ -289,7 +284,6 @@ MATCH s32 Party_GetWalkTypeSingle(void) {
         }
         return 3;
     }
-diag_south:
     if (!(WDIR & 2)) {
         return 3;
     }

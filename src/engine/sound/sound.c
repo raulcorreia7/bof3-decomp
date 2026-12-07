@@ -376,7 +376,6 @@ MATCH void SND_SEPlay(u16 se_id) {
         } else if (g_SndSELayers != 3) {
             return;
         }
-    initial_mode3:
         g_SndSELayer3KeyedVoice =
             SsUtKeyOnV(g_SndSELayer3SPUVoice, g_SndSEVABId, g_SndSELayer3Program, g_SndSELayer3Tone, g_SndSELayer3Note, g_SndSELayer3Fine, g_SndSELayer3VolumeL, g_SndSELayer3VolumeR);
         if (g_SndSEUseVolume == 0x80) {
@@ -400,7 +399,6 @@ MATCH void SND_SEPlay(u16 se_id) {
         if (g_SndSEUseVolume == 0x80) {
             SsUtSetDetVVol(g_SndSELayer0KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
         }
-    initial_done:
         D_8018232A           = -1;
         g_SndSELastVoice     = g_SndSELayer0SPUVoice;
         g_SndSELastRetrigger = g_SndSERetrigger;
@@ -473,7 +471,7 @@ queue_array_guard:
     }
     return;
 
-/* A duplicate of the array-guard mode-0 tail: deleting it moves the shared tail and breaks the match. */
+    /* A duplicate of the array-guard mode-0 tail: deleting it moves the shared tail and breaks the match. */
 queue_standard_low:
     if (g_SndSELayers == 0) {
         goto queue_standard0;
@@ -481,19 +479,16 @@ queue_standard_low:
     return;
 
 queue_standard23:
-    if (g_SndSELayers == 2) {
-        goto queue_standard2;
+    if (g_SndSELayers != 2) {
+        if (g_SndSELayers != 3) {
+            return;
+        }
+        g_SndSELayer3KeyedVoice =
+            SsUtKeyOnV(g_SndSELayer3SPUVoice, g_SndSEVABId, g_SndSELayer3Program, g_SndSELayer3Tone, g_SndSELayer3Note, g_SndSELayer3Fine, g_SndSELayer3VolumeL, g_SndSELayer3VolumeR);
+        if (g_SndSEUseVolume == 0x80) {
+            SsUtSetDetVVol(g_SndSELayer3KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
+        }
     }
-    if (g_SndSELayers != 3) {
-        return;
-    }
-queue_standard3:
-    g_SndSELayer3KeyedVoice =
-        SsUtKeyOnV(g_SndSELayer3SPUVoice, g_SndSEVABId, g_SndSELayer3Program, g_SndSELayer3Tone, g_SndSELayer3Note, g_SndSELayer3Fine, g_SndSELayer3VolumeL, g_SndSELayer3VolumeR);
-    if (g_SndSEUseVolume == 0x80) {
-        SsUtSetDetVVol(g_SndSELayer3KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
-    }
-queue_standard2:
     g_SndSELayer2KeyedVoice =
         SsUtKeyOnV(g_SndSELayer2SPUVoice, g_SndSEVABId, g_SndSELayer2Program, g_SndSELayer2Tone, g_SndSELayer2Note, g_SndSELayer2Fine, g_SndSELayer2VolumeL, g_SndSELayer2VolumeR);
     if (g_SndSEUseVolume == 0x80) {
@@ -514,7 +509,7 @@ queue_standard0:
 queue_update:
     g_SndSELastVoice     = g_SndSELayer0SPUVoice;
     g_SndSELastRetrigger = g_SndSERetrigger;
-queue_done:;
+queue_done:
 }
 
 /* Bank 0's SE reader: loads SE g_SndSERecord of the bank into layer 0. */
