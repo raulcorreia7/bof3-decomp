@@ -22,8 +22,6 @@ typedef SparkParticle SceneSparkPool[SCENE_SPARK_COUNT];
 
 #define SCENE_SPARK_POOLS MEM_PTR(SceneSparkPool, AREA_WORK + 0x800)
 
-s32 func_801F75BC(void);
-
 /* D_801FE434 */
 
 extern u8 D_801FE474;

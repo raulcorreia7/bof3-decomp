@@ -1,6 +1,8 @@
 /* area030: one source file; the bytes show no boundary inside this image. */
 #include "area030_04.h"
 
+static void Fishing_FishStepHeading(void);
+
 static s32 Fishing_CheckAnchorSettle(void);
 
 static void Fishing_DrawHUD(s16 panel_x, s16 panel_y);
@@ -6682,7 +6684,7 @@ MATCH static void Fishing_MoveFish(void) {
 
 /* Reflects the work velocity off the play-field bounds. */
 /* func_801E03F8 */
-MATCH void Fishing_FishStepHeading(void) {
+MATCH static void Fishing_FishStepHeading(void) {
     s32 row_offset;
     s32 base;
     s32 face_offset;

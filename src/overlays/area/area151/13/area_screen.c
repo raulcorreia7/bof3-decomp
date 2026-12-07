@@ -6,6 +6,7 @@
 static void Area_SetScreenOrigin(void);
 static void Area_RunStep(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
+static void Area_UpdateSubStepByWork0(void);
 
 MATCH void func_801F305C(void) {
     Actor* scratch;

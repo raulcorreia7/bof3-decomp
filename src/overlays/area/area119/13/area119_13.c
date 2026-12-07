@@ -1,6 +1,8 @@
 /* area119: one source file; the bytes show no boundary inside this image. */
 #include "area119_13.h"
 
+static void Area_HugeSlugDrawRays(s32 level);
+
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(119);
 
@@ -162,7 +164,7 @@ MATCH static void Area_HugeSlugSlideStart(void) {
 }
 
 /* func_801F301C */
-MATCH void Area_HugeSlugSlideWait(void) {
+MATCH static void Area_HugeSlugSlideWait(void) {
     if (g_AreaSceneMode != 0) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
@@ -291,7 +293,7 @@ MATCH static void Area_HugeSlugRaysStep(void) {
 }
 
 /* func_801F369C */
-MATCH void Area_HugeSlugDrawRays(s32 level) {
+MATCH static void Area_HugeSlugDrawRays(s32 level) {
     POLY_FT4* prim;
     long      depth;
     long      flag;

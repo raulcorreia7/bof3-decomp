@@ -1,6 +1,10 @@
 /* The boot: the main loop, the hardware and display init, the threads and the exception screen. */
 #include "engine/slus/slus.h"
 
+static void SYS_UpdateKeyState(void);
+
+static void SYS_ThreadRun(void);
+
 static void SYS_ThreadStopAll(void);
 
 static void SYS_ThreadInit(void);
@@ -178,7 +182,7 @@ MATCH static void SYS_StartLogo(void) {
 }
 
 /* Publishes the PadRead(0) result into the two pad state records, keeping the previous value and the newly pressed bits. */
-MATCH void SYS_UpdateKeyState(void) {
+MATCH static void SYS_UpdateKeyState(void) {
     /* FAKE: pins three live values to the retail v0/v1/a1 homes. */
     FAKE_REG(u32, pad, "v0");
     FAKE_REG(u32, high, "v1");
@@ -406,7 +410,7 @@ MATCH static void SYS_ThreadInit(void) {
 }
 
 /* Initializes the current thread to the thread table, then walks all four threads once. */
-MATCH void SYS_ThreadRun(void) {
+MATCH static void SYS_ThreadRun(void) {
     g_SysCurrentThread = g_SysThreads;
     {
         int idle_state = SYS_THREAD_IDLE;

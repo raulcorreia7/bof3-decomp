@@ -8,6 +8,12 @@ static void Area_UpdateRunGauge(void);
 static void Area_TidalCavesWalkLeaderStep(void);
 static u8   Area_StartTurn(s32 direction, s32 previous);
 static s32  func_801F66D0(s16 cell_x, s16 cell_y);
+static void Area_InteractStep(void);
+static bool Area_TryFreeFacingStep(void);
+static bool Area_GameRequestMenuOnInput(void);
+static void Area_ActorStopMoving(void);
+static bool Area_ActorTurnByPad(void);
+static void Area_UpdatePanelRun(void);
 
 MATCH void func_801F4238(void) {
     POLY_FT4* prim;

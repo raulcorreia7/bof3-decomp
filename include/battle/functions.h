@@ -7,12 +7,8 @@
 
 /* The battle overlays' functions that the battle, bmagic and boss images call, in address order. */
 
-/* func_800975D4 */
-void        Battle_ResetAbilitySelection(void);
 /* func_80097EB8 */
 u8          Battle_ReturnTrue_80097EB8(void);
-/* func_800989B4 */
-void        Battle_ResetItemSelection(void);
 /* func_8009AF7C */
 u8          Battle_ReturnTrue(void);
 /* func_800A4458 */
@@ -60,11 +56,6 @@ u8          Battle_SlotIsBlocked(u32 slot);
 /* func_800AFD9C */
 void        Battle_CenterCamera(void);
 u8          func_800AFF98(void);
-void        Battle_PanelSlideOutOption(void);
-void        Battle_PanelSlideOutOption_800B22AC(void);
-void        Battle_PanelSlideOutMenu(void);
-/* func_800B23F8 */
-void        Menu_SetPosX_800B23F8(void);
 extern void func_801D8270(s32 x, s32 y);
 void        func_801D9484(void);
 void        func_801DAAE4(void);

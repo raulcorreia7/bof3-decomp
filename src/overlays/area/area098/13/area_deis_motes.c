@@ -6,7 +6,7 @@
 #include "shared/GFX_DrawProjectedDisc.inc.c"
 
 /* func_801F4BC0 */
-MATCH void Area_DeisDrawMote(FallingSpark* slot) {
+MATCH static void Area_DeisDrawMote(FallingSpark* slot) {
     GFX_DRAW_PROJECTED_DISC(&slot->pos.vx, slot->header.shade, 0x18, 2);
 }
 

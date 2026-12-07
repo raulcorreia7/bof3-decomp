@@ -15,11 +15,7 @@ extern u16      D_800C202C[];
 u8 Battle_IsEnemyBlocked(void);
 
 void Boss_DoNothing(void);
-void Boss_DoNothing_800C1B64(void);
 void func_800C18FC(void);
-void func_800C1980(void);
-void func_800C1A98(void);
-void func_800C1AE8(void);
 void func_800C1B6C(void);
 
 #endif

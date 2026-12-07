@@ -1,6 +1,8 @@
 /* area125: one source file; the bytes show no boundary inside this image. */
 #include "area125_13.h"
 
+static void Area_DesertBattlefieldQuadSpriteSpawn(s32 slot);
+
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(125);
 
@@ -145,7 +147,7 @@ MATCH static void Area_DesertBattlefieldQuadSpriteDraw(void* sprite) {
 }
 
 /* func_801F31B0 */
-MATCH void Area_DesertBattlefieldQuadSpriteSpawn(s32 slot) {
+MATCH static void Area_DesertBattlefieldQuadSpriteSpawn(s32 slot) {
     AreaQuadSprite* sprite;
     u8              index;
     s32             x;
