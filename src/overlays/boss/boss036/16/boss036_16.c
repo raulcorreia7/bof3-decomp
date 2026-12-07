@@ -26,7 +26,7 @@ MATCH void func_800C18FC(void) {
     u8 type;
 
     type                        = g_BattleCurrentEnemy->type;
-    SELF(PartyMember)->arg.vars = MEM_PTR(u8, 0x800E40CEu)[type * 0x88u];
+    SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[type].unk_84[2];
     Battle_RequestEnemyScript(2);
     func_801E30F8();
     SELF(PartyMember)->vars[0] = 0x4000;

@@ -286,7 +286,7 @@ typedef struct Enemy {
     u16          intelligence;
     EnemyDrop    drops[2];
     EnemyAIBlock ai[ENEMY_AI_COUNT];
-    u8           unk_74[4];
+    u8           panel_offset[4]; /* +0x74: the x pair then the y pair Battle_SetEnemyPanelOffset turns by facing */
     u8           resistances[RES_INDEX_COUNT];
     u8           status; /* +0x81: the StatusFlags the enemy enters battle with */
     u8           reach;  /* +0x82: sizes the probe step and the overlap extent of encounter placement */

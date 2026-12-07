@@ -70,7 +70,7 @@ MATCH static void func_800C1A8C(void) {
 
     Boss_StartEffectAction(4, 2, 2);
     type                        = g_BattleCurrentEnemy->type;
-    SELF(PartyMember)->arg.vars = MEM_PTR(u8, 0x800E40CEu)[type * 0x88u];
+    SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[type].unk_84[2];
     SELF(PartyMember)->header.step += 1;
 }
 
