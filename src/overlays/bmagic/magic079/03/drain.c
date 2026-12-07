@@ -388,7 +388,7 @@ MATCH static void BMagic_DrainOrbDiscPlace(void) {
     }
 }
 
-MATCH void Effect_CountUpAndStep_801EFF08(void) {
+MATCH static void Effect_CountUpAndStep_801EFF08(void) {
     BMAGIC_COUNT_UP_AND_STEP();
 }
 
