@@ -27,9 +27,7 @@ checks the images whose layout or symbol table the change touches; without it, e
 A function takes the tag of the module it is linked in. ``docs/naming.md`` lists each folder's tags
 in its two tag tables; a function defined in a folder under those tables whose prefix is not one of
 that folder's tags fails (``Camera_Update`` in ``field/camera`` passes, ``Party_Load`` in
-``emi/loader`` does not). ``config/names/tag_mismatches.txt`` lists the mismatches that exist today as
-``<file><TAB><name>``; the list only shrinks, like the address list. A moved file keeps its entry
-through the rename.
+``emi/loader`` does not). No mismatch is listed: every one fails.
 
 A change that names a ``func_<ADDR>`` keeps ``/* func_<ADDR> */`` above the named definition and each
 declaration in the files it renames, and gives the address a row in its ``config/symbols/<image>.toml``;
@@ -51,7 +49,6 @@ from bof3.diff import removed_lines, renames
 from bof3.resolve.layout import target_of
 
 BASELINE = Path("config/names/address_names.txt")
-TAG_BASELINE = Path("config/names/tag_mismatches.txt")
 NAMING = Path("docs/naming.md")
 ROOTS = ("include", "src")
 SUFFIXES = (".c", ".h", ".inc")
@@ -245,21 +242,9 @@ def tag_entries() -> set[str]:
     return entries
 
 
-def tag_baseline() -> set[str]:
-    if not TAG_BASELINE.is_file():
-        return set()
-    return {
-        line
-        for line in TAG_BASELINE.read_text().splitlines()
-        if line and not line.startswith("#")
-    }
-
-
 def check_tags() -> bool:
-    """Print each new tag mismatch and each stale entry; True when any was found."""
-    base = tag_baseline()
-    entries = tag_entries()
-    new, gone = fold_moves(entries - base, base - entries)
+    """Print each tag mismatch; True when any was found."""
+    new = tag_entries()
     for entry in sorted(new):
         path, name = entry.split("\t", 1)
         print(
@@ -267,12 +252,7 @@ def check_tags() -> bool:
             f"({NAMING} tag tables); rename it or move the file",
             file=sys.stderr,
         )
-    for entry in sorted(gone):
-        print(
-            f"{TAG_BASELINE}: {entry.replace(chr(9), ': ')} no longer a mismatch; delete the line",
-            file=sys.stderr,
-        )
-    return bool(new or gone)
+    return bool(new)
 
 
 LAYOUT_ROW = re.compile(r"(?:func|D|data)_([0-9A-F]{8})$")
@@ -718,10 +698,6 @@ def check_diff(ref: str) -> int:
 
 def write_baseline(now: set[str]) -> int:
     """Rewrite the baseline files with the current entries."""
-    TAG_BASELINE.write_text(
-        "# Functions whose prefix is not a tag of their folder (file, name). check_names.py only lets this shrink.\n"
-        + "".join(f"{e}\n" for e in sorted(tag_entries()))
-    )
     BASELINE.write_text(
         "# Identifiers that still carry an address (file, name). check_names.py only lets this shrink.\n"
         + "".join(f"{e}\n" for e in sorted(now))

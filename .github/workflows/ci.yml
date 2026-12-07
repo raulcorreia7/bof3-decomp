@@ -89,16 +89,20 @@ jobs:
             toolchains/psyq-compilers
             toolchains/psn00b_toolchain
           key: toolchain-${{ runner.os }}-${{ hashFiles('tools/setup.sh') }}
-      # `check-plain` keeps one empty file per preprocessed source it compiled, a few megabytes in
-      # all. A file's name covers the compiler, the flags and the preprocessed text, so a stale
-      # entry cannot pass a changed source; restoring them replaces most compiles with a
-      # preprocess. The 9 GB object cache beside it is not restored.
+      # `check-plain`, `symbol-rows`, `c32` and `hazards` each keep one small file per preprocessed
+      # source; a file's name covers the compiler, flags and preprocessed text, so a stale entry
+      # cannot pass a changed source. Restoring them replaces most compiles with one shared
+      # preprocess pass. The 9 GB object cache beside them is not restored.
       - if: steps.changes.outputs.code == 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.cache/bof3-cc/plain
-          key: plain-check-${{ runner.os }}-${{ hashFiles('tools/check_plain.sh', 'tools/setup.sh') }}
-          restore-keys: plain-check-${{ runner.os }}-
+          path: |
+            ~/.cache/bof3-cc/plain
+            ~/.cache/bof3-cc/rows
+            ~/.cache/bof3-cc/c32
+            ~/.cache/bof3-cc/hazards
+          key: check-cache-${{ runner.os }}-${{ hashFiles('tools/pre_hash.py', 'tools/check_plain.py', 'tools/check_symbol_rows.py', 'tools/check_c32.py', 'tools/check_hazards.py', 'tools/setup.sh') }}
+          restore-keys: check-cache-${{ runner.os }}-
       # The compiler and tracked headers only: no SDK object is downloaded or built.
       - if: steps.changes.outputs.code == 'true'
         run: tools/setup.sh --dev --no-payloads --no-sdk
