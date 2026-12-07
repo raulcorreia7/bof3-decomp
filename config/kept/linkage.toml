@@ -1,0 +1,21 @@
+# Functions whose linkage or prototype stays as it is, and why; image names the image of the function. tools/check_linkage.py prints each reason.
+
+[[kept]]
+name = "BMagic_ShieldStart"
+image = "emi/bmagic/magic083/03"
+reason = "only shield.c expands the header macro BMAGIC_EFFECT_SETUP_HANDLER that names it; bmagic_alloc_effect.c never uses it"
+
+[[kept]]
+name = "Menu_StartCardsHighlight"
+image = "emi/etc/start/08"
+reason = "the definition cannot include start_08.h: it declares g_BattleChoicePhase and Party_CountOrder with other types than this unit needs"
+
+[[kept]]
+name = "Menu_StartCursorReset"
+image = "emi/etc/start/08"
+reason = "the definition cannot include start_08.h: it declares D_80148654 and D_80148665 as plain bytes where this unit polls them as volatile"
+
+[[kept]]
+name = "func_801B6470"
+image = "emi/etc/game/00"
+reason = "Game_WorldMapRequest calls it with arguments the body ignores; a (void) prototype changes that caller"
