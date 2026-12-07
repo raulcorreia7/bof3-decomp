@@ -68,4 +68,6 @@ void func_801FC380(void);
 void func_801FC6A8(void);
 void func_801FC778(void);
 
+void func_801FC808(void);
+
 #endif

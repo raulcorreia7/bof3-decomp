@@ -1374,4 +1374,9 @@ void Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group, u8 t
     Battle_AddMessage(2, 0xFF, temp); \
     g_Battle.ui_mode += 1;
 
+void Battle_RunEnemyEvents(void);
+
+/* func_800AE108 */
+void Battle_StartActionEffect(s32 battler_index, s32 work_ptr);
+
 #endif

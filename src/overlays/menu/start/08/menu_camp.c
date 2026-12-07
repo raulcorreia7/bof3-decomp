@@ -47,16 +47,12 @@ MATCH void Menu_UpdateCampChoice(void) {
     SYS_DISPATCH_BYTE(g_MenuCampChoiceStepHandlers, g_MenuCampStep);
 }
 
-void Menu_DrawBackdrop(void);
-
 /* func_801E4060 */
 MATCH void Menu_CampChoiceBegin(void) {
     Menu_DrawBackdrop();
     D_80148654 = 2;
     g_MenuCampStep += 1;
 }
-
-void Menu_DrawBackdrop(void);
 
 /* func_801E40A0 */
 MATCH void Menu_CampChoiceDelay(void) {
@@ -101,8 +97,6 @@ MATCH void Menu_CampChoiceScanCards(void) {
 /* sig-kept: the retail caller passes the tile and type as words. */
 #define func_801E7720 ((void (*)(s32, u8))func_801E7720)
 
-void Menu_DrawBackdrop(void);
-
 /* func_801E4288 */
 MATCH void Menu_CampChoiceSetupSlide(void) {
     u8* state;
@@ -120,8 +114,6 @@ MATCH void Menu_CampChoiceSetupSlide(void) {
 
 /* sig-kept: the retail caller passes the tile and type as words. */
 #define func_801E7720 ((void (*)(s32, u8))func_801E7720)
-
-void Menu_DrawBackdrop(void);
 
 /* func_801E4318 */
 MATCH void Menu_CampChoiceSlideIn(void) {
@@ -146,8 +138,6 @@ MATCH void Menu_CampChoiceSlideIn(void) {
         g_MenuCampStep += 1;
     }
 }
-
-void Menu_DrawBackdrop(void);
 
 /* func_801E441C */
 MATCH void Menu_CampChoicePick(void) {
@@ -180,8 +170,6 @@ MATCH void Menu_CampChoicePick(void) {
         }
     }
 }
-
-void Menu_DrawBackdrop(void);
 
 /* func_801E45CC */
 MATCH void Menu_CampChoiceEnd(void) {

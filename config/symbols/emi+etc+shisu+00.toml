@@ -57,13 +57,13 @@ Menu_UpdateShisuTask = { addr = 0x801D2F9C, type = "func", source = "dispatches 
 Menu_DoNothing_801D2FE0 = { addr = 0x801D2FE0, type = "func", source = "empty body" }
 UI_CursorDrawPanel = { addr = 0x801D2FE8, type = "func", source = "Draws the menu panel cursor at the x and y of the current task root through UI_CursorDraw." }
 Menu_UpdateShisuTask1 = { addr = 0x801D3018, type = "func", source = "dispatches g_ShisuTask1StepHandlers by the panel state" }
-UI_PanelSlideOutTask_801D30E4 = { addr = 0x801D30E4, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
-UI_PanelSlideInTaskTop_801D3124 = { addr = 0x801D3124, type = "func", source = "same body as emi/etc/game/00@0x80199978 UI_PanelSlideInTaskTop" }
+Shisu_Task1PanelSlideOut = { addr = 0x801D30E4, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
+Shisu_Task1PanelSlideIn = { addr = 0x801D3124, type = "func", source = "same body as emi/etc/game/00@0x80199978 UI_PanelSlideInTaskTop" }
 Shisu_UpdateCommandPanel = { addr = 0x801D3164, type = "func", source = "Entry at 0x801D9754 of the shisu step table: runs the g_ShisuTask2StepHandlers handler of the panel state and draws the command row, like Menu_CommandsPanel in the start menu." }
-UI_PanelSlideOutTask_801D31CC = { addr = 0x801D31CC, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
+Shisu_Task2PanelSlideOut = { addr = 0x801D31CC, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
 Menu_AdvancePanelY = { addr = 0x801D320C, type = "func", source = "the body stores into g_UIPanelCurrent->pos.y" }
 Menu_UpdateShisuTask3 = { addr = 0x801D324C, type = "func", source = "dispatches g_ShisuTask3StepHandlers by the panel state" }
-UI_PanelSetPosX_801D32E0 = { addr = 0x801D32E0, type = "func", source = "the body stores into g_UIPanelCurrent->pos.x. Same body as emi/etc/game/00@0x8019982C UI_PanelSetPosX." }
+Shisu_Task3PanelSetPosX = { addr = 0x801D32E0, type = "func", source = "the body stores into g_UIPanelCurrent->pos.x. Same body as emi/etc/game/00@0x8019982C UI_PanelSetPosX." }
 Menu_DrawCharacterWindow = { addr = 0x801D376C, type = "func", source = "Draws the window of one party member of the Bate menu from g_Characters: portrait, name, level, poison and confusion labels, HP and AP values and the experience bar." }
 Menu_DrawStatPanel = { addr = 0x801D3BD4, type = "func", source = "Draws the stat panel of party member palette_index at panel_x, panel_y: the power, defense, intelligence and agility labels with their u16 values from the character record, the status text when the status byte is not GAME_NONE, and the panel border sprite runs." }
 Menu_DrawEquipmentPanel = { addr = 0x801D3F0C, type = "func", source = "Draws the equipment panel of character record_index: the filled panel, the EQUIP caption, the emblem and six rows with the weapon, shield, helmet, armor and two accessories, each with its row icon." }

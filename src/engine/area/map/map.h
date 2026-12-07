@@ -235,4 +235,11 @@ u8* Area_SkipSetupChainBody(u8* cursor);
 void Area_ScrollUpdateWalk(void);
 void Area_SetWalkVelocity(void);
 
+/* func_80167E00 */
+void Area_AssignDrawLayers(void);
+
+void func_8015A7E8(void);
+
+void func_80167910(void);
+
 #endif

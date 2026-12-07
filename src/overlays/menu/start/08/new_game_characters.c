@@ -752,32 +752,32 @@ Callback           g_MenuStartPanelModeHandlers[MENU_START_MODE_COUNT] = {
     Menu_ExperiencePanel, Menu_ExperienceNextPanel, Menu_MessagePanel,      Menu_CursorFramePanel, Menu_FormationPanel,   Menu_InventoryPanel, Menu_CommandsPanel,
     UI_CursorDrawPanel,   Menu_SortPanel,           Menu_EquipComparePanel, Menu_AbilitiesPanel,   Menu_EquipChoicePanel, Menu_PartyListPanel, Menu_GenePanel};
 Callback        g_MenuStartCharacterStepHandlers[MENU_START_PANEL0_STATE_COUNT]  = {Menu_PanelIdle,
-                                                                                    UI_PanelSlideRight_801E8EA8,
-                                                                                    UI_PanelSlideLeft_801E8EE8,
-                                                                                    UI_PanelSlideLeft_801E8F28,
-                                                                                    UI_PanelSlideRight_801E8F68,
-                                                                                    UI_PanelSlideUp_801E8FA8,
+                                                                                    Menu_CharacterPanelSlideRight,
+                                                                                    Menu_CharacterPanelSlideEdge,
+                                                                                    Menu_CharacterPanelSlideLeft,
+                                                                                    Menu_CharacterPanelSlideRight2,
+                                                                                    Menu_CharacterPanelSlideUp,
                                                                                     Menu_CharacterPanelAdvanceY,
                                                                                     Menu_CharacterPanelSlideOut,
                                                                                     Menu_CharacterPanelClamp,
-                                                                                    UI_PanelSlideOutOption_801E90C0,
-                                                                                    UI_PanelSlideLeft_801E9100};
-Callback        g_MenuStartZennyStepHandlers[MENU_START_PANEL1_STATE_COUNT]      = {Menu_PanelIdle, UI_PanelSlideOutOption_801E91A4, UI_PanelSlideLeft_801E91E4};
+                                                                                    Menu_CharacterPanelSlideOutRight,
+                                                                                    Menu_CharacterPanelSlideLeft2};
+Callback        g_MenuStartZennyStepHandlers[MENU_START_PANEL1_STATE_COUNT]      = {Menu_PanelIdle, Menu_ZennyPanelSlideOut, Menu_ZennyPanelSlideLeft};
 Callback        g_MenuStartPlayTimeStepHandlers[MENU_START_PANEL2_STATE_COUNT]   = {Menu_PanelIdle, Menu_PlayTimePanelSlideOut, Menu_PlayTimePanelClamp};
-Callback        g_MenuStartCampIconsStepHandlers[MENU_START_PANEL3_STATE_COUNT]  = {Menu_PanelIdle, UI_PanelSlideOutTask_801E94D4, UI_PanelSlideDown_801E9514};
-Callback        g_MenuStartTitleStepHandlers[MENU_START_PANEL4_STATE_COUNT]      = {Menu_PanelIdle, UI_PanelSlideOutTask_801E964C, UI_PanelSlideInTaskTop_801E968C};
-Callback        g_MenuStartStatsStepHandlers[MENU_START_PANEL5_STATE_COUNT]      = {Menu_PanelIdle,          UI_PanelSlideOutOption_801E9748, Menu_StatsPanelSlideToCard, UI_PanelSlideUp_801E97E0,
-                                                                                    Menu_StatsPanelAdvanceY, UI_PanelSlideLeft_801E9878,      UI_PanelSlideRight_801E98B8};
-Callback        g_MenuStartEquipmentStepHandlers[MENU_START_PANEL6_STATE_COUNT]  = {Menu_PanelIdle, UI_PanelSlideOutOption_801E9974, UI_PanelSlideLeft_801E99B4};
-Callback        g_MenuExperienceStepHandlers[MENU_START_PANEL7_STATE_COUNT]      = {Menu_PanelIdle, UI_PanelSlideLeft_801E9A70, UI_PanelSlideRight_801E9AB0};
-Callback        g_MenuExperienceNextStepHandlers[MENU_START_PANEL8_STATE_COUNT]  = {Menu_PanelIdle, Menu_ExperienceNextPanelSlideOut, UI_PanelSlideRight_801E9BAC};
-Callback        g_MenuStartMessageStepHandlers[MENU_START_PANEL9_STATE_COUNT]    = {Menu_PanelIdle, UI_PanelSlideOutTask_801E9D18, UI_PanelSlideInTaskTop_801E9D58};
+Callback        g_MenuStartCampIconsStepHandlers[MENU_START_PANEL3_STATE_COUNT]  = {Menu_PanelIdle, Menu_CampIconsPanelSlideOut, Menu_CampIconsPanelSlideDown};
+Callback        g_MenuStartTitleStepHandlers[MENU_START_PANEL4_STATE_COUNT]      = {Menu_PanelIdle, Menu_TitlePanelSlideOut, Menu_TitlePanelSlideIn};
+Callback        g_MenuStartStatsStepHandlers[MENU_START_PANEL5_STATE_COUNT]      = {Menu_PanelIdle,          Menu_StatsPanelSlideOut,  Menu_StatsPanelSlideToCard, Menu_StatsPanelSlideUp,
+                                                                                    Menu_StatsPanelAdvanceY, Menu_StatsPanelSlideLeft, Menu_StatsPanelSlideRight};
+Callback        g_MenuStartEquipmentStepHandlers[MENU_START_PANEL6_STATE_COUNT]  = {Menu_PanelIdle, Menu_EquipmentPanelSlideOut, Menu_EquipmentPanelSlideLeft};
+Callback        g_MenuExperienceStepHandlers[MENU_START_PANEL7_STATE_COUNT]      = {Menu_PanelIdle, Menu_ExperiencePanelSlideLeft, Menu_ExperiencePanelSlideRight};
+Callback        g_MenuExperienceNextStepHandlers[MENU_START_PANEL8_STATE_COUNT]  = {Menu_PanelIdle, Menu_ExperienceNextPanelSlideOut, Menu_ExperienceNextPanelSlideRight};
+Callback        g_MenuStartMessageStepHandlers[MENU_START_PANEL9_STATE_COUNT]    = {Menu_PanelIdle, Menu_MessagePanelSlideOut, Menu_MessagePanelSlideIn};
 /* The width and height of the frame the cursor-frame panel draws, by its frame type (panel task byte 0x0A). */
 CursorFrameSize g_MenuStartCursorFrames[4]                                       = {{0x0110, 0x34}, {0x80, 0x34}, {0x44, 0x34}, {0x80, 0x30}};
 Callback        g_MenuFormationPanelStepHandlers[MENU_START_PANEL11_STATE_COUNT] = {Menu_PanelIdle, Menu_FormationPanelSlideOut, Menu_FormationPanelSlideIn};
-Callback        g_MenuStartInventoryStepHandlers[MENU_START_PANEL12_STATE_COUNT] = {Menu_PanelIdle, Menu_InventoryPanelSlideOut, UI_PanelSlideRight_801E9FF0, UI_PanelSlideOutOption_801EA030,
+Callback        g_MenuStartInventoryStepHandlers[MENU_START_PANEL12_STATE_COUNT] = {Menu_PanelIdle, Menu_InventoryPanelSlideOut, Menu_InventoryPanelSlideRight, Menu_InventoryPanelSlideOutRight,
                                                                                     UI_PanelSlideLeft};
-Callback        g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_COUNT]  = {Menu_PanelIdle, UI_PanelSlideOutTask_801EA118, Menu_AdvancePanelY};
+Callback        g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_COUNT]  = {Menu_PanelIdle, Menu_CommandsPanelSlideOut, Menu_AdvancePanelY};
 SpriteRunPart   g_MenuSortWindowHeader[12]                                       = {
     {0, 0, 11}, {1, 0, 12}, {4, 0, 1}, {5, 0, 1}, {6, 0, 1}, {7, 0, 1}, {8, 0, 1}, {9, 0, 1}, {10, 0, 9}, {12, 0, 10}, {13, 0, 3}, {0, 0, SPRITE_RUN_END},
 };
@@ -808,16 +808,17 @@ u8* g_MenuSortLabels[11] = {s_SortTitle, s_SortManual, s_SortNormalItem, s_SortC
 u8  g_MenuSortLists[7][6] = {
     {3, 1, 2, 3, 0, 0}, {2, 1, 4, 0, 0, 0}, {3, 1, 5, 6, 0, 0}, {2, 1, 6, 0, 0, 0}, {1, 1, 0, 0, 0, 0}, {3, 1, 7, 8, 0, 0}, {3, 1, 7, 8, 0, 0},
 };
-Callback  g_MenuStartEquipCompareStepHandlers[MENU_START_PANEL16_STATE_COUNT] = {Menu_PanelIdle, UI_PanelSlideOutOption_801EA598, UI_PanelSlideLeft_801EA5D8, UI_PanelSlideLeft_801EA618,
-                                                                                 UI_PanelSlideRight_801EA658};
-Callback  g_MenuStartAbilitiesStepHandlers[MENU_START_PANEL17_STATE_COUNT]    = {Menu_PanelIdle, UI_PanelSlideOutOption_801EA6EC, UI_PanelSlideLeft_801EA72C, UI_PanelSlideRight_801EA76C,
-                                                                                 UI_PanelSlideLeft_801EA7AC};
-Callback  g_MenuEquipChoiceStepHandlers[MENU_START_PANEL18_STATE_COUNT] = {Menu_PanelIdle, Menu_EquipChoicePanelSlideOut, UI_PanelSlideRight_801EA880, UI_PanelSlideOutOption_801EA8C0, func_801EA900};
-Callback  g_MenuPartyListStepHandlers[MENU_START_PANEL19_STATE_COUNT]   = {Menu_PanelIdle, UI_PanelSlideOutOption_801EA994, UI_PanelSlideLeft_801EA9D4};
-static u8 s_gap_801ED5D4[16]                                            = {
+Callback  g_MenuStartEquipCompareStepHandlers[MENU_START_PANEL16_STATE_COUNT] = {Menu_PanelIdle, Menu_EquipComparePanelSlideOut, Menu_EquipComparePanelSlideLeft, Menu_EquipComparePanelSlideEdge,
+                                                                                 Menu_EquipComparePanelSlideRight};
+Callback  g_MenuStartAbilitiesStepHandlers[MENU_START_PANEL17_STATE_COUNT]    = {Menu_PanelIdle, Menu_AbilitiesPanelSlideOut, Menu_AbilitiesPanelSlideLeft, Menu_AbilitiesPanelSlideRight,
+                                                                                 Menu_AbilitiesPanelSlideEdge};
+Callback  g_MenuEquipChoiceStepHandlers[MENU_START_PANEL18_STATE_COUNT]       = {Menu_PanelIdle, Menu_EquipChoicePanelSlideOut, Menu_EquipChoicePanelSlideRight, Menu_EquipChoicePanelSlideOutRight,
+                                                                                 func_801EA900};
+Callback  g_MenuPartyListStepHandlers[MENU_START_PANEL19_STATE_COUNT]         = {Menu_PanelIdle, Menu_PartyListPanelSlideOut, Menu_PartyListPanelSlideLeft};
+static u8 s_gap_801ED5D4[16]                                                  = {
     0xFF, 0xFF, 0xA0, 0x62, 0x00, 0x00, 0x00, 0x00, 0x64, 0x88, 0x81, 0x88, 0x00, 0x00, 0x00, 0x00,
 };
-Callback      g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT] = {Menu_PanelIdle, UI_PanelSlideOutOption_801EAF18, UI_PanelSlideLeft_801EAF58};
+Callback      g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT] = {Menu_PanelIdle, Menu_GenePanelSlideOut, Menu_GenePanelSlideLeft};
 SpriteRunPart g_MenuGeneBarLeft[4]                                   = {
     {0, 0, 11},
     {1, 0, 20},
