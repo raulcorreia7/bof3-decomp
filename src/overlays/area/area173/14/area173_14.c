@@ -439,7 +439,7 @@ MATCH static void Area_MyriaStationGateWaitNear(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
+#include "overlays/area/shared/Area_SlideScreenX.inc.c"
 
 MATCH static void func_801F44B4(void) {
     Actor* work;
@@ -461,7 +461,7 @@ call:
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_SlideScreenDown16.inc.c"
+#include "overlays/area/shared/Area_SlideScreenDown16.inc.c"
 
 MATCH void Area_Update(void) {
     POLY_FT4* prim;

@@ -1,15 +1,15 @@
 /* Advances the world when the party comes near and updates the area.
  */
 /* func_801F2DF4, func_801F2E64 */
-MATCH void WorldMap_AdvanceAreaWhenPartyNear(void) {
-    WorldMap_AdvanceWhenPartyNear();
+MATCH void Area_WorldMapAdvanceAreaWhenPartyNear(void) {
+    Area_WorldMapAdvanceWhenPartyNear();
     Area_Update(0);
 }
 
 /* Slides the actor screen origin by 0x10 and advances the step at 0x80. */
 /* func_801F2F34 (area147) */
 /* func_801F2FA4 (area148) */
-MATCH void Actor_SlideScreenToEdge(void) {
+MATCH void Area_SlideScreenToEdge(void) {
     Actor* work;
     u16    screen_y;
     s16    v;

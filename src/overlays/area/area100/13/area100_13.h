@@ -13,7 +13,7 @@ extern u16      D_801F4F5C[];
 extern Callback D_801F4F68[];
 
 
-void Actor_SnapToGround(void);
+void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);
 
 extern u8  D_801F4090[];

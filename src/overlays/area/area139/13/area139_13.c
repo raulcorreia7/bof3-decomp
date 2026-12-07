@@ -269,10 +269,10 @@ MATCH static void func_801F3AD0(void) {
 
 /* func_801F3C68 */
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_AdvanceWhenPartyNear.inc.c"
+#include "overlays/area/shared/Area_ActorAdvanceWhenPartyNear.inc.c"
 
 /* func_801F3DA8 */
-MATCH static void Actor_SlideScreenOffBottom(void) {
+MATCH static void Area_SlideScreenOffBottom(void) {
     Actor* work;
 
     work           = SELF(Actor);
@@ -283,4 +283,4 @@ MATCH static void Actor_SlideScreenOffBottom(void) {
     Area_Update();
 }
 
-#include "overlays/area/shared/Actor_AdvanceWhenPartyAway.inc.c"
+#include "overlays/area/shared/Area_ActorAdvanceWhenPartyAway.inc.c"

@@ -33,7 +33,7 @@ MATCH static void Area_AnswerMasterFarewell_801F2CEC(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_EnterWyndiaTeleporter.inc.c"
 
-#include "overlays/area/shared/Actor_RunAreaStep.inc.c"
+#include "overlays/area/shared/Area_ActorRunAreaStep.inc.c"
 
 /* func_801F2D90 */
 MATCH static void Area_ClearCellCodes(void) {
@@ -96,7 +96,7 @@ MATCH static s32 func_801F2F34(void) {
 /* func_801F2FD0 */
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
-#include "overlays/area/shared/Actor_SnapToGround.inc.c"
+#include "overlays/area/shared/Area_ActorSnapToGround.inc.c"
 
 static void Area_DrawLightPillar(s32* pos);
 

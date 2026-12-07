@@ -131,8 +131,8 @@ MATCH void func_801999F8(MenuPanelTask* task) {
         y += 13;
     }
     /* FAKE: retail reads g_WindowStyle as s8. */
-    UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 3), 153, 20, task->v.items.dimmed, *(u8*)((s8*)&g_WindowStyle));
-    UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 146), 153, 8, task->v.items.dimmed, *(u8*)((s8*)&g_WindowStyle));
+    UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 3), 153, 20, task->v.items.dimmed, *(u8*)((s8*)&g_SaveData.window_style));
+    UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 146), 153, 8, task->v.items.dimmed, *(u8*)((s8*)&g_SaveData.window_style));
     slotp  = &g_ItemCategoryLabelPointers[task->v.items.group];
     value  = Game_ReadCommand(*slotp) & BYTE_MASK;
     offset = (value * 4) - 0x4E;

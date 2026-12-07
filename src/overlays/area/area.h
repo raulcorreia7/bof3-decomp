@@ -191,7 +191,7 @@ void            func_801F31EC(void);
 void            func_801F3244(void);
 void            func_801F3264(void);
 /* func_801F3360 */
-void            Actor_ZoomOut(void);
+void            Area_ActorZoomOut(void);
 s32             Actor_StartMessage(ScriptState* entry_record);
 void            func_801F34E0(void);
 void            func_801F35FC(void);

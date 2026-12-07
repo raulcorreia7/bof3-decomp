@@ -252,8 +252,8 @@ MATCH static void Area_MyriaRoomCellLiftPlace(void) {
 }
 
 /* func_801F363C */
-#include "overlays/area/shared/Actor_AdvanceWhenPartyNear.inc.c"
+#include "overlays/area/shared/Area_ActorAdvanceWhenPartyNear.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
+#include "overlays/area/shared/Area_SlideScreenX.inc.c"
 
-#include "overlays/area/shared/Actor_AdvanceWhenPartyAway.inc.c"
+#include "overlays/area/shared/Area_ActorAdvanceWhenPartyAway.inc.c"

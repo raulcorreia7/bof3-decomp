@@ -95,7 +95,7 @@ MATCH static void Area_TidalCavesWalkLeaderByPad(s32 input) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_FacingToward.inc.c"
+#include "overlays/area/shared/Area_ActorFacingToward.inc.c"
 
 /* The probe loop matches area121 func_801F5028 but keeps a separate body: the functions have different names, addresses and parameter forms. */
 /* func_801F4AE4 */
@@ -104,7 +104,7 @@ MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, s32 dir) {
 
     if ((u8)dir != 0xFF) {
         tries                  = 0;
-        SELF(Actor)->direction = CALL_AS(s32 (*)(), Actor_FacingToward)();
+        SELF(Actor)->direction = CALL_AS(s32 (*)(), Area_ActorFacingToward)();
         do {
             if (func_801B0E44() == 0 && Actor_FindInRange(x, y, 0) == -1) {
                 break;
@@ -150,7 +150,7 @@ MATCH static void Area_TidalCavesWalkLeaderStep(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Game_RequestMenuOnInput.inc.c"
+#include "overlays/area/shared/Area_GameRequestMenuOnInput.inc.c"
 
 /* func_801F50A8 */
 MATCH static bool Area_TestViewInput(void) {

@@ -210,7 +210,7 @@ MATCH void func_801F3BC4(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/WorldMap_SelectKeyScript.inc.c"
 
-static void Actor_SetScreenOrigin(void);
+static void Area_SetScreenOrigin(void);
 static void Area_RunStep(void);
 static void Area_UpdateSubStepByWork0(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
@@ -229,9 +229,9 @@ MATCH void func_801F3C50(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RestartOnEntry.inc.c"
 
-#include "overlays/area/shared/Actor_ZoomOut.inc.c"
+#include "overlays/area/shared/Area_ActorZoomOut.inc.c"
 
-#include "overlays/area/shared/Actor_SetScreenOrigin.inc.c"
+#include "overlays/area/shared/Area_SetScreenOrigin.inc.c"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3F80 */
@@ -240,7 +240,7 @@ MATCH static void Area_UpdateMode_801F3F80(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_NextStep.inc.c"
+#include "overlays/area/shared/Area_ActorNextStep.inc.c"
 
 /* Area_RunStepAndSubStep_801F4004 */
 /* Area_RunStepAndSubStep_801F4004 */
@@ -255,9 +255,9 @@ MATCH void Area_RunStepAndSubStep_801F4004(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenLeft.inc.c"
+#include "overlays/area/shared/Area_SlideScreenLeft.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
+#include "overlays/area/shared/Area_SlideScreenX.inc.c"
 
 #include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
@@ -265,7 +265,7 @@ MATCH void Area_RunStepAndSubStep_801F4004(void) {
 /* func_801F41F0 */
 #include "overlays/area/shared/Area_UpdateSubStepByWork0.inc.c"
 
-#include "overlays/area/shared/Actor_SetScreenBottom.inc.c"
+#include "overlays/area/shared/Area_SetScreenBottom.inc.c"
 
 #include "overlays/area/shared/Area_RaiseHUDBanner.inc.c"
 

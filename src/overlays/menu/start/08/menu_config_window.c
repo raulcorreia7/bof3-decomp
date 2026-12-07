@@ -105,7 +105,7 @@ MATCH static void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index,
     work.fields.all.text[4] = (char*)&work.fields.unk_38;
     work.fields.all.text[5] = (char*)&work.fields.unk_40;
     work.fields.chosen      = work.fields.all;
-    UI_WindowDraw(x & HALF_MASK, (y - (select_step & BYTE_MASK)) & HALF_MASK, 249, ((select_step & BYTE_MASK) * 2) + 11, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(x & HALF_MASK, (y - (select_step & BYTE_MASK)) & HALF_MASK, 249, ((select_step & BYTE_MASK) * 2) + 11, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     if ((u8)select_step == 3) {
         UI_TextDraw((s16)(x + 58) - (strlen(work.fields.chosen.text[option_index]) * 4), (s16)(y - 1), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, work.fields.chosen.text[option_index]);
         if (g_MenuStep.state != 1) {
@@ -196,7 +196,7 @@ MATCH static void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     /* FAKE: a second name for the row pointer reorders the allocator's pseudo numbers. */
     row   = (entry = table.rows[index]);
     /* The window style and auto run read as bytes 2 and 6 of the option block the message speed heads. */
-    UI_WindowDraw(x, y, 84, 16, 0, ((u8*)&g_MessageSpeed)[2]);
+    UI_WindowDraw(x, y, 84, 16, 0, ((u8*)&g_SaveData.message_speed)[2]);
     icon = *row;
     row++;
     text_left = x + 32;
@@ -206,7 +206,7 @@ MATCH static void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     if (index != 1) {
         UI_MessageGetText((u8)row_index + 0xCA);
     } else {
-        UI_MessageGetText((u16)(((u8*)&g_MessageSpeed)[6] == 0 ? (u8)row_index + 0xCA : 0xD0));
+        UI_MessageGetText((u16)(((u8*)&g_SaveData.message_speed)[6] == 0 ? (u8)row_index + 0xCA : 0xD0));
     }
 
     line = (LINE_F2*)g_GfxPrimCursor;

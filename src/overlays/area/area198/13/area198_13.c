@@ -91,7 +91,7 @@ MATCH static void Area_StartPaletteAnimation(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Actor_BeginAreaScript.inc.c"
 
-#include "overlays/area/shared/Actor_FreePalette.inc.c"
+#include "overlays/area/shared/Area_ActorFreePalette.inc.c"
 
 MATCH static void func_801F2FFC(void) {
     Actor* work;

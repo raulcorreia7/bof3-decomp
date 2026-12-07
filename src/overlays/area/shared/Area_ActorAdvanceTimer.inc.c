@@ -1,6 +1,6 @@
 /* Advance the work-area timer; once it reaches 8, step the origin counter and keep counting. */
 /* func_801F3568 */
-MATCH static void Actor_AdvanceTimer(void) {
+MATCH static void Area_ActorAdvanceTimer(void) {
     Actor* work;
 
     work = SELF(Actor);

@@ -1448,7 +1448,7 @@ MATCH void func_801D639C(void) {
     u8  next_slot;
     u8  prev_slot;
 
-    choice = &g_WindowClut;
+    choice = &g_SaveData.window_clut;
     Menu_DrawClutStrip(*choice);
     choice += 0x15;
     record = (g_CharSlot[g_PartyFieldOrder[g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]] * PARTY_RECORD_STRIDE) + choice;

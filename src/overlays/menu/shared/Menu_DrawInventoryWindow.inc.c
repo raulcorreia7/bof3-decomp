@@ -23,7 +23,7 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
     s32  title_x;
     u8   scroll_shift;
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, task->v.items.dimmed, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, task->v.items.dimmed, g_SaveData.window_style);
     first  = UI_ScrollList(&task->v.items.first, &scroll_y, &scroll_rows, (u8*)&task->u.list.scroll);
     y      = task->pos.vy + (s8)scroll_y;
     ids    = g_ItemCategoryIds[task->v.items.group] + first;
@@ -65,8 +65,8 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
         y += 13;
     }
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, task->v.items.dimmed, CHARACTER_BLOCK->window_style);
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 146, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, task->v.items.dimmed, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, task->v.items.dimmed, g_SaveData.window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 146, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, task->v.items.dimmed, g_SaveData.window_style);
     title   = &g_MenuInventoryTitles[task->v.items.group];
     length  = Game_ReadCommand(*title);
     title_x = length * 4 - 78;

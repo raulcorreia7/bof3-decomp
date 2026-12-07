@@ -34,6 +34,6 @@ MATCH void func_801F2CA0(void) {
     Area_Update(0);
 }
 
-#include "overlays/area/shared/WorldMap_AdvanceWhenPartyNear.h"
+#include "overlays/area/shared/Area_WorldMapAdvanceWhenPartyNear.h"
 
 #include "overlays/area/shared/Area_ScreenSlide.inc.c"

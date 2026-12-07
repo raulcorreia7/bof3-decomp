@@ -73,7 +73,7 @@ extern CellZone D_801F492C[4];
  * Same cell as AreaMapBundle.height_offset. */
 extern u16 g_AreaMapHeightOffset;
 
-void Actor_SnapToGround(void);
+void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);
 
 extern u8*      D_801F485C[];

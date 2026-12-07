@@ -5,4 +5,4 @@ Area_DoNothing_801F2C70 = { addr = 0x801F2C70, type = "func", source = "Area bod
 Area_AnswerSetChoiceResult = { addr = 0x801F2C78, type = "func", source = "AREA_SET_MESSAGE_CHOICE_RESULT macro" }
 Area_AnswerSetChoiceResult_801F2CF8 = { addr = 0x801F2CF8, type = "func", source = "AREA_SET_MESSAGE_CHOICE_RESULT macro" }
 Area_AnswerSetChoiceResult_801F2D38 = { addr = 0x801F2D38, type = "func", source = "AREA_SET_MESSAGE_CHOICE_RESULT macro" }
-Actor_Spawn = { addr = 0x801F2E1C, type = "func", source = "Claims a free g_SpawnedActors entry, sets header.flags to 1 and type to 0x44; does nothing when no slot is free." }
+Area_ActorSpawn = { addr = 0x801F2E1C, type = "func", source = "Claims a free g_SpawnedActors entry, sets header.flags to 1 and type to 0x44; does nothing when no slot is free." }

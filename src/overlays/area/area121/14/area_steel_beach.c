@@ -24,7 +24,7 @@ MATCH static void Area_SteelBeachWalkLeaderByPad(s32 input) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_FacingToward.inc.c"
+#include "overlays/area/shared/Area_ActorFacingToward.inc.c"
 
 /* func_801F5028 */
 MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, u8 dir) {
@@ -32,7 +32,7 @@ MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, u8 dir) {
 
     if (dir != 0xFF) {
         tries                  = 0;
-        SELF(Actor)->direction = CALL_AS(s32 (*)(), Actor_FacingToward)();
+        SELF(Actor)->direction = CALL_AS(s32 (*)(), Area_ActorFacingToward)();
         do {
             if (func_801B0E44() == 0 && Actor_FindInRange(x, y, 0) == -1) {
                 break;
@@ -80,7 +80,7 @@ MATCH static void Area_SteelBeachWalkLeaderStep(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Game_RequestMenuOnInput.inc.c"
+#include "overlays/area/shared/Area_GameRequestMenuOnInput.inc.c"
 
 /* func_801F55EC */
 MATCH static bool Area_TestViewInput_801F55EC(void) {

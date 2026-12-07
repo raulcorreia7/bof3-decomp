@@ -611,7 +611,7 @@ MATCH void Menu_SaveConfirmOverwrite(void) {
 MATCH void Menu_SaveOverwriteSlot(void) {
     u8* name;
 
-    name = &g_WindowStyle;
+    name = &g_SaveData.window_style;
     Menu_DrawHeaderBar(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, *name);
     WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, D_801E60EC + 0x85);
     SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);

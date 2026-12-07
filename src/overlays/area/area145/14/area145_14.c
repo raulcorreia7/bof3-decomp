@@ -336,7 +336,7 @@ MATCH void Area_ColonyDropFall(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_EnterRelayPointPortal.inc.c"
 
-#include "overlays/area/shared/Actor_RunAreaStep.inc.c"
+#include "overlays/area/shared/Area_ActorRunAreaStep.inc.c"
 
 #include "overlays/area/shared/UI_MessageShowPartySlot0.inc.c"
 

@@ -164,7 +164,7 @@ MATCH static void Area_WyndiaBasementChangeArea(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_RunAreaStep.inc.c"
+#include "overlays/area/shared/Area_ActorRunAreaStep.inc.c"
 
 /* func_801F3608 */
 MATCH static void Area_WyndiaBasementSetEventFlag69(void) {
@@ -383,8 +383,8 @@ u8 D_801F485C[1688] = {
     0x15, 0xA8, 0x0E, 0xB7, 0x00, 0xA8, 0x07, 0xB7, 0x05, 0x00, 0xD0, 0xFF, 0x50, 0x00, 0xF0, 0xFF, 0x30, 0x00, 0x50, 0x00, 0xF0, 0xFF, 0xF0, 0xFF, 0x40, 0x00, 0xB0, 0xFF, 0x10, 0x00, 0x40, 0x00,
     0xB0, 0xFF, 0x00, 0x00, 0x64, 0xF0, 0x86, 0x03, 0x00, 0x98, 0x15, 0x98, 0x07, 0xA7, 0x0E, 0xA7, 0x2A, 0x00, 0x00, 0x80, 0x5C, 0x48, 0x1F, 0x80};
 
-Callback D_801F4EF4[9] = {Area_WyndiaBasementChangeArea,  Actor_RunAreaStep, Area_WyndiaBasementSetEventFlag69,   Area_AddCameraOffsetY4, Area_SubCameraOffsetY4, Area_ResetCameraOffsetY,
-                          Area_WyndiaBasementPillarSpawn, Area_SpawnActorB7, Area_WyndiaBasementChoiceDestination};
+Callback D_801F4EF4[9] = {Area_WyndiaBasementChangeArea,  Area_ActorRunAreaStep, Area_WyndiaBasementSetEventFlag69,   Area_AddCameraOffsetY4, Area_SubCameraOffsetY4, Area_ResetCameraOffsetY,
+                          Area_WyndiaBasementPillarSpawn, Area_SpawnActorB7,     Area_WyndiaBasementChoiceDestination};
 
 u8* D_801F4F18[3] = {&D_801F4090[104], (u8*)D_801F4850, &D_801F485C[1680]};
 
@@ -395,7 +395,7 @@ u8* D_801F4F28[5] = {(u8*)D_801F4360, (u8*)D_801F4790, (u8*)&D_801F4790[6], &D_8
 u8 D_801F4F3C[44] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xD8, 0x40, 0x1F, 0x80, 0x05, 0x03, 0x00, 0x00, 0x14, 0x4F, 0x1F, 0x80, 0x00, 0x00,
                      0x00, 0x00, 0xF4, 0x4E, 0x1F, 0x80, 0x2C, 0x3C, 0x1F, 0x80, 0x04, 0x00, 0x05, 0x00, 0x06, 0x00, 0x08, 0x00, 0xFF, 0xFF, 0x00, 0x00};
 
-Callback D_801F4F68[2] = {Actor_SnapToGround, Area_DrawActorLightPillar};
+Callback D_801F4F68[2] = {Area_ActorSnapToGround, Area_DrawActorLightPillar};
 
 /* The 4 bytes from 0x801F2C18 to 0x801F2C1C. */
 const u8 D_801F2C18[4] = {

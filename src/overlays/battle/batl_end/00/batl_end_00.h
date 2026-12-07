@@ -2,6 +2,7 @@
 #define OVERLAY_BATTLE_BATL_END_00_H
 
 #include "overlays/battle/battle.h"
+#include "menu/save_data.h"
 #include <stdio.h>
 
 extern u16        D_801463B0;

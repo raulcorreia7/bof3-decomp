@@ -10,7 +10,7 @@ MATCH static s32 Area_EnterRelayPointPortal(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_RunAreaStep.inc.c"
+#include "overlays/area/shared/Area_ActorRunAreaStep.inc.c"
 
 MATCH static void func_801F2C68(void) {
     g_Game.current->status.field.flags.unsigned_value &= 0xFE;
@@ -41,7 +41,7 @@ MATCH static void Area_ContainerYardStartEvent2CSelection4(void) {
 /* func_801F2D90 */
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
-#include "overlays/area/shared/Actor_SnapToGround.inc.c"
+#include "overlays/area/shared/Area_ActorSnapToGround.inc.c"
 
 static void Area_DrawLightPillar(s32* pos);
 

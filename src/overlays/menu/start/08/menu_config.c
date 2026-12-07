@@ -158,7 +158,7 @@ MATCH void Menu_ConfigChooseOption(void) {
         case 0:
             if (g_PadStates[0].pressed & PADLright) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-                option  = &g_MessageSpeed;
+                option  = &g_SaveData.message_speed;
                 next    = *option + 1;
                 *option = next;
                 if ((s8)next >= 3) {
@@ -166,7 +166,7 @@ MATCH void Menu_ConfigChooseOption(void) {
                 }
             } else if (g_PadStates[0].pressed & PADLleft) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-                option  = &g_MessageSpeed;
+                option  = &g_SaveData.message_speed;
                 next    = *option - 1;
                 *option = next;
                 if ((s8)next < 0) {
@@ -177,7 +177,7 @@ MATCH void Menu_ConfigChooseOption(void) {
         case 1:
             if (g_PadStates[0].pressed & PADLright) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-                option  = &g_WindowStyle;
+                option  = &g_SaveData.window_style;
                 next    = *option + 1;
                 *option = next;
                 if ((s8)next >= 4) {
@@ -185,7 +185,7 @@ MATCH void Menu_ConfigChooseOption(void) {
                 }
             } else if (g_PadStates[0].pressed & PADLleft) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-                option  = &g_WindowStyle;
+                option  = &g_SaveData.window_style;
                 next    = *option - 1;
                 *option = next;
                 if ((s8)next < 0) {
@@ -196,7 +196,7 @@ MATCH void Menu_ConfigChooseOption(void) {
         case 2:
             if (g_PadStates[0].pressed & PADLleft) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-                option  = &g_WindowClut;
+                option  = &g_SaveData.window_clut;
                 next    = *option - 1;
                 *option = next;
                 if ((s8)next < 0) {
@@ -204,7 +204,7 @@ MATCH void Menu_ConfigChooseOption(void) {
                 }
             } else if (g_PadStates[0].pressed & PADLright) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-                option  = &g_WindowClut;
+                option  = &g_SaveData.window_clut;
                 next    = *option + 1;
                 *option = next;
                 if ((s8)next >= 4) {
@@ -228,7 +228,7 @@ MATCH void Menu_ConfigChooseOption(void) {
         case 4:
             if (g_PadStates[0].pressed & (PADLright | PADLleft)) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-                option  = &g_AutoRun;
+                option  = &g_SaveData.auto_run;
                 next    = *option ^ 1;
                 *option = next;
             }

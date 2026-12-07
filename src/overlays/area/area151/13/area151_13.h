@@ -50,9 +50,9 @@ extern WorldMapMarker D_801F54C0[6];
 
 #include "overlays/area/shared/world_cloud.h"
 
-void Actor_SetScreenBottom(void);
-void Actor_SlideScreenLeft(void);
-void Actor_SlideScreenX(void);
+void Area_SetScreenBottom(void);
+void Area_SlideScreenLeft(void);
+void Area_SlideScreenX(void);
 void Area_CountHUDBannerHold(void);
 void Area_RaiseHUDBanner(void);
 void Area_RequestRestartOnEntryChange(void);
@@ -60,9 +60,9 @@ void Area_RunStepAndSubStep_801F3410(void);
 void Area_SlideHUDBannerLeft(void);
 void Area_StepHUDBannerDown(void);
 void Area_WidenActor(void);
-void WorldMap_StartScene(void);
+void Area_WorldMapStartScene(void);
 void func_801F305C(void);
-void Actor_SpawnFlock(void);
-void Actor_StartFlying(void);
+void Area_ActorSpawnFlock(void);
+void Area_ActorStartFlying(void);
 
 #endif
