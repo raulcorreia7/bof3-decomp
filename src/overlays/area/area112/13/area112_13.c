@@ -1,6 +1,8 @@
 /* area112: one source file; the bytes show no boundary inside this image. */
 #include "area112_13.h"
 
+static void func_801F3274(void);
+
 static bool Area_IsMemberNearBoxes(void);
 
 static void func_801F2EA8(void);
@@ -42,7 +44,7 @@ MATCH void func_801F2D18(void) {
     func_801F3274();
 }
 
-MATCH void func_801F2DA0(void) {
+MATCH static void func_801F2DA0(void) {
     Actor* work  = SELF(Actor);
     u8     timer = work->timer + 1;
     u16    y     = COORD_INT(work->pos.y);
@@ -107,7 +109,7 @@ MATCH static void func_801F2EA8(void) {
     }
 }
 
-MATCH void func_801F3274(void) {
+MATCH static void func_801F3274(void) {
     POLY_FT4*     prim;
     Coord         x;
     Coord         y;
