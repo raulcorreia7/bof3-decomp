@@ -25,7 +25,6 @@ extern Callback g_AreaSubStepHandlers[];
 
 void func_801F2F40(void);
 void func_801F2FC4(void);
-void func_801F3068(void);
 void func_801F3108(void);
 
 #endif

@@ -100,7 +100,7 @@ MATCH void func_801F2FC4(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F3068(void) {
+MATCH static void func_801F3068(void) {
     if (g_AreaCameraOffsetZ == 0) {
         *g_ScriptVars = 0x14;
         SND_SEPlay(1);
