@@ -17,7 +17,7 @@
     Camera_SetMatrix(&matrix);                   \
                                                  \
     actor = g_Self;                              \
-    PROJECT(&actor->pos.x, &actor->vel);         \
+    PROJECT(&actor->pos.x, &actor->vel.x);       \
                                                  \
     timer              = SELF(Actor)->timer - 1; \
     SELF(Actor)->timer = timer;                  \
