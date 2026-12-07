@@ -7,10 +7,10 @@ MATCH u8* Area_RunSetupBranch(u8* script) {
 
     switch (script[0]) {
         case AREA_SETUP_CONTROL_IF:
-            script = ((u8 * (*)(u8*)) Area_RunSetupIf)(script + 1);
+            script = Area_RunSetupIf(script + 1);
             break;
         case AREA_SETUP_CONTROL_IF_NOT:
-            script = ((u8 * (*)(u8*)) Area_RunSetupIfNot)(script + 1);
+            script = Area_RunSetupIfNot(script + 1);
             break;
         case AREA_SETUP_CONTROL_IF_CHAIN:
             script = Area_RunSetupIfChain(script + 1);
