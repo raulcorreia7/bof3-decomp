@@ -1,6 +1,9 @@
 /* area128: one source file; the bytes show no boundary inside this image. */
 #include "area128_13.h"
 
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(128);
+
 /* Draws the six translucent glow quads of the ring: each spans two ring points and fades from their shade to black where it reaches out along the camera angle. */
 MATCH void func_801F2C04(void) {
     POLY_G4* prim;
