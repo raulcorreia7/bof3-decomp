@@ -13,7 +13,7 @@ MATCH void UI_MessageLayoutChoicePanel(void) {
     u8  i;
 
     count  = 0;
-    cursor = D_801490B0;
+    cursor = g_UIMessageState.cursor;
     row    = 0;
     if (g_UIMessageWindow.last_row >= 0) {
         do {

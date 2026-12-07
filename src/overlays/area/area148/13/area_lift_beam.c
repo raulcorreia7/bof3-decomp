@@ -126,7 +126,7 @@ MATCH static void UI_MessageAnswerSelect(void) {
 /* func_801F3BD0 */
 MATCH static void Area_AnswerLiftNormalMode(void) {
     if (MENU_SELECTION_IDLE()) {
-        g_UIMessageRequest = MSG_AREA148_NORMAL_MODE_ENGAGED;
+        g_UIMessageState.request = MSG_AREA148_NORMAL_MODE_ENGAGED;
         SYS_SetFlag(g_SceneEventFlags, 89);
     } else {
         MESSAGE_REQUEST_CLEAR();

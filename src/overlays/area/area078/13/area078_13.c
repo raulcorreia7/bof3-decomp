@@ -52,8 +52,8 @@ MATCH static void Area_AnswerSetChoiceResult_801F2D38(void) {
 MATCH void func_801F2D78(void) {
     s8 choice;
 
-    choice             = g_UIMessageChoice;
-    g_UIMessageRequest = D_801F4184[choice];
+    choice                   = g_UIMessageChoice;
+    g_UIMessageState.request = D_801F4184[choice];
     switch (choice) {
         case 0:
             Game_SetScriptActive();

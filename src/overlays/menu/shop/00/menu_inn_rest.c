@@ -42,7 +42,7 @@ MATCH void Menu_SaveWaitAnswer(void) {
     u8 count;
 
     MENU_DRAW_HEADER();
-    if (g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) {
+    if (g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM) {
         if (D_8014865B == 0) {
             count      = D_80148651;
             D_80148654 = 0;
@@ -215,7 +215,7 @@ MATCH void Shop_CampRestDone(void) {
 
 /* func_801D66C8 */
 MATCH void Shop_CampRestWaitMessage(void) {
-    if (g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) {
+    if (g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM) {
         g_MenuStep.step     = 1;
         g_MenuStep.sub_step = 0;
     }

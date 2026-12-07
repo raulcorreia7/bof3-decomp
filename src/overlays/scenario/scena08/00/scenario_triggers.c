@@ -278,7 +278,7 @@ MATCH static void Scene_Mode8Run(void) {
             }
             break;
         case 26:
-            if (g_UIMessageRequest == 0xE && g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_UIMessageState.request == 0xE && g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 D_801FEA70 = g_ScriptWorkRecord - g_Actors;
                 D_801FEA74 = g_ScriptWorkRecord->pos.x.fixed;
                 D_801FEA78 = g_ScriptWorkRecord->pos.y.fixed;

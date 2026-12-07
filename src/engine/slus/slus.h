@@ -62,22 +62,22 @@
 #define g_SceneRecord              (*(RecordKey*)&g_ScenarioState)
 
 /* Kept: as an inline the row literal folds into `addiu` where retail shifts first (instruction 4 differs in 4 of 4 members); the member also returns from inside. */
-#define SLUS_SELECT_ANSWER_MESSAGE(row, delay0, delay1)                                   \
-    do {                                                                                  \
-        u16 value;                                                                        \
-                                                                                          \
-        g_UIMessageRequest = g_AnswerMessages[(row) + g_UIMessageWindow.selection_index]; \
-        switch (g_UIMessageWindow.selection_index) {                                      \
-            case 0:                                                                       \
-                value = (delay0);                                                         \
-                break;                                                                    \
-            case 1:                                                                       \
-                value = (delay1);                                                         \
-                break;                                                                    \
-            default:                                                                      \
-                return;                                                                   \
-        }                                                                                 \
-        g_ScriptVars[0] = (u8)value;                                                      \
+#define SLUS_SELECT_ANSWER_MESSAGE(row, delay0, delay1)                                         \
+    do {                                                                                        \
+        u16 value;                                                                              \
+                                                                                                \
+        g_UIMessageState.request = g_AnswerMessages[(row) + g_UIMessageWindow.selection_index]; \
+        switch (g_UIMessageWindow.selection_index) {                                            \
+            case 0:                                                                             \
+                value = (delay0);                                                               \
+                break;                                                                          \
+            case 1:                                                                             \
+                value = (delay1);                                                               \
+                break;                                                                          \
+            default:                                                                            \
+                return;                                                                         \
+        }                                                                                       \
+        g_ScriptVars[0] = (u8)value;                                                            \
     } while (0)
 
 /* Force the word's top byte to the bundle tag and run its bundle-list entry. */
@@ -559,7 +559,6 @@ extern u16                   g_SndVoicePanPosition[];
 extern u8                    g_UIMessageChoiceStep;
 /* D_801490AC */
 extern u32                   g_UIMessageScript;
-extern u8*                   D_801490B0;
 
 extern u8                         D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
 extern s8                         D_801490BA[];

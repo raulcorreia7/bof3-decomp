@@ -45,7 +45,7 @@ MATCH static void Scene_WyndiaLowerRun(void) {
             break;
 
         case 5:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE && g_UIMessageRequest == 0x33) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE && g_UIMessageState.request == 0x33) {
                 g_ScenarioState.sub_step = 10;
             }
             break;

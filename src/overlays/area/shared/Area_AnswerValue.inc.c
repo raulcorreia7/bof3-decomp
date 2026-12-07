@@ -10,5 +10,5 @@ MATCH static void Area_AnswerSelectValue_801F2C44(void) {
 
 /* Shared by 2 units; verify every image after a change. */
 MATCH static void Area_AnswerPickMessage(void) {
-    g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
+    g_UIMessageState.request = g_AreaAnswerMessages[g_UIMessageChoice];
 }

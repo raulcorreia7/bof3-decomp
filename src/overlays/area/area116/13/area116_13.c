@@ -17,12 +17,12 @@ MATCH s32 func_801F2C04(void) {
             message = 3;
         } else {
             *zenny -= 10000;
-            g_UIMessageRequest = MSG_AREA116_MASTER_ACCEPT_PAYMENT;
+            g_UIMessageState.request = MSG_AREA116_MASTER_ACCEPT_PAYMENT;
             return;
         }
     }
-    g_UIMessageRequest = message;
-    g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
+    g_UIMessageState.request = message;
+    g_MenuMasterStep         = MASTER_STEP_APPLY_MODE;
 }
 
 /* Area_AnswerMasterSubStep3 */

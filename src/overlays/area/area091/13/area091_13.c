@@ -9,12 +9,12 @@ MATCH static s32 Area_AnswerMasterFlowerJewel(void) {
     if (MENU_SELECTION_IDLE()) {
         if (Item_Count(ITEM_CATEGORY_ITEM, ITEM_FLOWER_JEWEL, 0) != 0) {
             Item_Remove(ITEM_CATEGORY_ITEM, ITEM_FLOWER_JEWEL, 1, 0);
-            g_UIMessageRequest = MSG_AREA091_MASTER_ACCEPT_APPRENTICE;
+            g_UIMessageState.request = MSG_AREA091_MASTER_ACCEPT_APPRENTICE;
             return;
         }
-        g_UIMessageRequest = MSG_AREA091_MASTER_NO_ITEM;
+        g_UIMessageState.request = MSG_AREA091_MASTER_NO_ITEM;
     } else {
-        g_UIMessageRequest = MSG_AREA091_MASTER_FAREWELL;
+        g_UIMessageState.request = MSG_AREA091_MASTER_FAREWELL;
     }
     g_MenuMasterStep = MASTER_STEP_APPLY_MODE;
 }

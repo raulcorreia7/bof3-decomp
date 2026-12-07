@@ -29,7 +29,7 @@ MATCH void Fairy_AnswerReplayScene(void) {
 /* func_801F38E8, func_801F2C94 */
 MATCH void FairyMusician_AnswerPlaySongs(void) {
     if (g_UIMessageChoice == 1) {
-        g_UIMessageRequest                 = MSG_AREA175_THANKS_COME_BACK;
+        g_UIMessageState.request           = MSG_AREA175_THANKS_COME_BACK;
         g_ScriptWorkRecord->callback_index = GAME_NONE;
     } else {
         MESSAGE_REQUEST_CLEAR();
@@ -41,8 +41,8 @@ MATCH void FairyMusician_AnswerPlaySongs(void) {
 /* func_801F392C, func_801F2CD8 */
 MATCH void FairyCopyShop_AnswerGiveItem(void) {
     if (g_UIMessageChoice == 1) {
-        g_UIMessageRequest     = MSG_AREA175_SEE_YOU_LATER;
-        g_SceneEventState.step = 1;
+        g_UIMessageState.request = MSG_AREA175_SEE_YOU_LATER;
+        g_SceneEventState.step   = 1;
     } else {
         MESSAGE_REQUEST_CLEAR();
     }
@@ -63,7 +63,7 @@ MATCH void FairyCopyShop_AnswerChooseOther(void) {
         MESSAGE_REQUEST_CLEAR();
         D_801F294D = 0;
     } else {
-        g_UIMessageRequest = MSG_AREA175_SEE_YOU_LATER;
+        g_UIMessageState.request = MSG_AREA175_SEE_YOU_LATER;
         D_801F294C++;
     }
 }
@@ -73,9 +73,9 @@ MATCH void FairyCopyShop_AnswerChooseOther(void) {
 /* func_801F39EC, func_801F2D98 */
 MATCH void FairyCasino_AnswerPlayGames(void) {
     if (MENU_SELECTION_IDLE()) {
-        g_UIMessageRequest = MSG_AREA175_ASK_WHICH_GAME;
+        g_UIMessageState.request = MSG_AREA175_ASK_WHICH_GAME;
     } else {
-        g_UIMessageRequest                 = MSG_AREA175_DECLINE_GAME;
+        g_UIMessageState.request           = MSG_AREA175_DECLINE_GAME;
         g_ScriptWorkRecord->callback_index = GAME_NONE;
     }
 }
@@ -101,8 +101,8 @@ MATCH void FairyCasino_AnswerHighLowKeepPlaying(void) {
     if (MENU_SELECTION_IDLE()) {
         MESSAGE_REQUEST_CLEAR();
     } else {
-        g_UIMessageRequest = MSG_AREA175_HIGH_LOW_QUIT_PAYOUT;
-        D_801F294D         = 0xA;
+        g_UIMessageState.request = MSG_AREA175_HIGH_LOW_QUIT_PAYOUT;
+        D_801F294D               = 0xA;
     }
 }
 
@@ -111,13 +111,13 @@ MATCH void FairyCasino_AnswerHighLowKeepPlaying(void) {
 /* func_801F3AC8, func_801F2E74 */
 MATCH void FairyCasino_AnswerGameChoice(void) {
     if (MENU_SELECTION_IDLE()) {
-        g_UIMessageRequest          = MSG_AREA175_ASK_RULES_KNOWN;
+        g_UIMessageState.request    = MSG_AREA175_ASK_RULES_KNOWN;
         g_SceneEventState.selection = 0;
     } else if (g_Zenny >= 500u) {
-        g_UIMessageRequest          = MSG_AREA175_ASK_NEED_RULES;
+        g_UIMessageState.request    = MSG_AREA175_ASK_NEED_RULES;
         g_SceneEventState.selection = 1;
     } else {
-        g_UIMessageRequest                 = MSG_AREA175_NOT_ENOUGH_ZENNY;
+        g_UIMessageState.request           = MSG_AREA175_NOT_ENOUGH_ZENNY;
         g_ScriptWorkRecord->callback_index = GAME_NONE;
     }
 }
@@ -151,12 +151,12 @@ MATCH void FairyCasino_AnswerNumbersPlayAgain(void) {
     } else if (g_Zenny < 500u) {
         value = MSG_AREA175_NOT_ENOUGH_ZENNY;
     } else {
-        g_UIMessageRequest = MSG_AREA175_NUMBERS_START;
-        D_801F294F         = 0;
+        g_UIMessageState.request = MSG_AREA175_NUMBERS_START;
+        D_801F294F               = 0;
         return;
     }
-    g_UIMessageRequest = value;
-    D_801F294F         = 1;
+    g_UIMessageState.request = value;
+    D_801F294F               = 1;
 }
 
 #include "menu/gameui.h"
@@ -164,10 +164,10 @@ MATCH void FairyCasino_AnswerNumbersPlayAgain(void) {
 /* func_801F3C08, func_801F2FB4 */
 MATCH void FairyCasino_AnswerPickNumbersInvite(void) {
     if (MENU_SELECTION_IDLE()) {
-        g_UIMessageRequest = MSG_AREA175_ASK_RULES_REMEMBERED;
+        g_UIMessageState.request = MSG_AREA175_ASK_RULES_REMEMBERED;
     } else {
-        g_UIMessageRequest = MSG_AREA175_DECLINE_PICK_NUMBERS;
-        D_801F294C         = 2;
+        g_UIMessageState.request = MSG_AREA175_DECLINE_PICK_NUMBERS;
+        D_801F294C               = 2;
     }
 }
 
@@ -201,11 +201,11 @@ MATCH void FairyFortuneTeller_AnswerPreviousLifeName(void) {
 /* func_801F3CCC, func_801F3078 */
 MATCH void FairyCasino_AnswerHighLowPlayAgain(void) {
     if (MENU_SELECTION_IDLE()) {
-        g_UIMessageRequest = MSG_AREA175_HIGH_LOW_START;
-        D_801F294D         = 0xB;
+        g_UIMessageState.request = MSG_AREA175_HIGH_LOW_START;
+        D_801F294D               = 0xB;
     } else {
-        g_UIMessageRequest = MSG_AREA175_DECLINE_HIGH_LOW;
-        D_801F294D         = 0xC;
+        g_UIMessageState.request = MSG_AREA175_DECLINE_HIGH_LOW;
+        D_801F294D               = 0xC;
     }
     D_801F294E = 0;
 }
@@ -217,7 +217,7 @@ MATCH void FairyNickname_AnswerHelpNicknames(void) {
     if (MENU_SELECTION_IDLE()) {
         MESSAGE_REQUEST_CLEAR();
     } else {
-        g_UIMessageRequest                 = MSG_AREA175_BYE_SEE_YOU;
+        g_UIMessageState.request           = MSG_AREA175_BYE_SEE_YOU;
         g_ScriptWorkRecord->callback_index = GAME_NONE;
     }
 }
@@ -231,7 +231,7 @@ MATCH void FairyNickname_AnswerWhoGivesNicknames(void) {
     } else {
         D_801F294C = 2;
     }
-    g_UIMessageRequest = MSG_AREA175_PICK_NICKNAME_TARGET;
+    g_UIMessageState.request = MSG_AREA175_PICK_NICKNAME_TARGET;
 }
 
 /* func_801F3D94, func_801F3140 */
@@ -252,8 +252,8 @@ MATCH void FairyNickname_AnswerKeepMakingNicknames(void) {
         MESSAGE_REQUEST_CLEAR();
         D_801F294C = 0;
     } else {
-        g_UIMessageRequest = MSG_AREA175_BYE_SEE_YOU;
-        D_801F294C         = 4;
+        g_UIMessageState.request = MSG_AREA175_BYE_SEE_YOU;
+        D_801F294C               = 4;
     }
 }
 
@@ -268,19 +268,19 @@ MATCH void Fairy_AnswerKnowsWhatToDo(void) {
 MATCH void UI_MessageAnswerSet(void) {
     switch (g_UIMessageChoice) {
         case 0:
-            g_UIMessageRequest = MSG_AREA175_HELP_WHICH_JOBS;
+            g_UIMessageState.request = MSG_AREA175_HELP_WHICH_JOBS;
             break;
         case 1:
-            g_UIMessageRequest = MSG_AREA175_HELP_ASSIGN_JOBS;
+            g_UIMessageState.request = MSG_AREA175_HELP_ASSIGN_JOBS;
             break;
         case 2:
-            g_UIMessageRequest = MSG_AREA175_HELP_ABILITIES;
+            g_UIMessageState.request = MSG_AREA175_HELP_ABILITIES;
             break;
         case 3:
-            g_UIMessageRequest = MSG_AREA175_HELP_HOUSING;
+            g_UIMessageState.request = MSG_AREA175_HELP_HOUSING;
             break;
         case 4:
-            g_UIMessageRequest = MSG_AREA175_HELP_UP_TO_YOU;
+            g_UIMessageState.request = MSG_AREA175_HELP_UP_TO_YOU;
             break;
     }
 }
@@ -296,7 +296,7 @@ MATCH void FairySinger_AnswerHearSong(void) {
         MESSAGE_REQUEST_CLEAR();
         D_801F2944 = 1;
     } else {
-        g_UIMessageRequest                 = MSG_AREA175_SEE_YOU_LATER_END;
+        g_UIMessageState.request           = MSG_AREA175_SEE_YOU_LATER_END;
         g_ScriptWorkRecord->callback_index = GAME_NONE;
     }
 }

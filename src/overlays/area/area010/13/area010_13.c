@@ -12,7 +12,7 @@
 
 /* func_801F2CB0 */
 MATCH static void func_801F2CB0(void) {
-    g_UIMessageRequest = D_801F3634[g_UIMessageChoice];
+    g_UIMessageState.request = D_801F3634[g_UIMessageChoice];
 }
 
 MATCH void func_801F2CDC(void) {
