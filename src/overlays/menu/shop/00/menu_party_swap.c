@@ -450,7 +450,7 @@ MATCH static void func_801DF00C(s32 x, s32 y) {
         UI_WindowDraw(base_x, base_y, MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
         Menu_DrawCharacterPortrait(x + 0x5D, base_y, record->character_id, shaded ? 1 : (record->status >> 6) & 2);
         index = clut & BYTE_MASK;
-        UI_TextDraw(base_x + 20, base_y + 1, index, CHARACTER_NAME_LENGTH, record);
+        UI_TextDraw(base_x + 20, base_y + 1, index, CHARACTER_NAME_LENGTH, record->name);
         Menu_DrawIcon(base_x + 2, base_y + 0x15, 3, D_801D0E78[0]);
         TEXT_Format(g_UITextFormatBuffer, D_801D0E64, record->level);
         UI_TextDrawGlyphString(x + 0x1F, base_y + 0x15, index, g_UITextFormatBuffer);

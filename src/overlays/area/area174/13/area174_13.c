@@ -2,7 +2,7 @@
 #include "area174_13.h"
 
 static void Area_MyriaRoomClearParticles(void);
-static u8*  Area_MyriaRoomFindParticle(void);
+static AreaShot* Area_MyriaRoomFindParticle(void);
 static void Area_MyriaRoomInitParticle(AreaShot* shot);
 static u8   Area_UpdateShots(void);
 static void Area_MyriaRoomDrawBurst(s32* pos, s16 radius_x, s16 radius_y, u16 rotation, u8 center_shade, u8 rim_shade);
@@ -24,7 +24,7 @@ MATCH void Area_MyriaRoomParticlesStop(void) {
 
 /* func_801F2CA8 */
 MATCH static void Area_MyriaRoomParticlesEmit(void) {
-    s32 result;
+    AreaShot* result;
 
     if (!(SELF(Actor)->timer & 0x7)) {
         result = Area_MyriaRoomFindParticle();
@@ -43,7 +43,7 @@ MATCH static void Area_MyriaRoomParticlesEmit(void) {
 
 /* func_801F2D68 */
 MATCH static void Area_MyriaRoomParticlesEmitOn(void) {
-    s32 result;
+    AreaShot* result;
 
     if (!(SELF(Actor)->timer & 0x7)) {
         result = Area_MyriaRoomFindParticle();
@@ -88,16 +88,16 @@ MATCH static void Area_MyriaRoomClearParticles(void) {
  * NULL. The counter is 16-bit here, unlike the shared body's u8 member. */
 
 /* func_801F2E88 */
-MATCH static u8* Area_MyriaRoomFindParticle(void) {
-    u8* p;
-    u16 i;
+MATCH static AreaShot* Area_MyriaRoomFindParticle(void) {
+    AreaShot* p;
+    u16       i;
 
-    p = (u8*)AREA_SHOTS;
+    p = AREA_SHOTS;
     for (i = 0; i < 32; i++) {
-        if (p[3] == 0) {
+        if (p->active == 0) {
             return p;
         }
-        p += 0x2C;
+        p++;
     }
     return NULL;
 }

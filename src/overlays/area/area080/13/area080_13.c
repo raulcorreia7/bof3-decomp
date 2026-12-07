@@ -83,7 +83,7 @@ MATCH static void Area_ContestRingWiden(void) {
         D_801F44A0->radius = 384;
     }
     Area_ProjectRing(D_801F44A0);
-    Area_ContestRingDraw((s32)D_801F44A0);
+    Area_ContestRingDraw(D_801F44A0);
     Area_ContestRingDrawCone(D_801F44A0);
     Area_ContestSparksStep();
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);

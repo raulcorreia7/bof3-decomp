@@ -39,7 +39,7 @@ MATCH static void Area_ZubloSpiralRise(void) {
     pos.x = SELF(Actor)->pos.x.fixed;
     pos.y = SELF(Actor)->pos.y.fixed;
     pos.z = SELF(Actor)->pos.z.fixed;
-    Area_ZubloDrawGlow(&pos, SELF(Actor)->counter << 2, 0x80, 0);
+    Area_ZubloDrawGlow(&pos.x, SELF(Actor)->counter << 2, 0x80, 0);
     Camera_SetMatrix(&matrix);
     effect = (AreaSpinEffect*)AREA_WORK;
     for (i = 0; i < 3; i++) {
@@ -75,7 +75,7 @@ MATCH static void Area_ZubloSpiralFade(void) {
     pos.x = SELF(Actor)->pos.x.fixed;
     pos.y = SELF(Actor)->pos.y.fixed;
     pos.z = SELF(Actor)->pos.z.fixed;
-    Area_ZubloDrawGlow(&pos, SELF(Actor)->timer << 2, 0x80, 0);
+    Area_ZubloDrawGlow(&pos.x, SELF(Actor)->timer << 2, 0x80, 0);
     Camera_SetMatrix(&matrix);
     effect = (AreaSpinEffect*)AREA_WORK;
     for (i = 0; i < 3; i++) {
