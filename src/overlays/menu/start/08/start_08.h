@@ -370,6 +370,7 @@ extern u8*                g_MenuAbilityListNames[];
 extern Callback           g_MenuConfigOpenStepHandlers[3];
 /* D_801ECD1C */
 extern Callback           g_MenuConfigCloseStepHandlers[2];
+/* D_801ED100 */
 extern u8                 s_CampMenuState[8];
 /* D_801ED11C */
 extern Callback           g_MenuCampChoiceStepHandlers[7];

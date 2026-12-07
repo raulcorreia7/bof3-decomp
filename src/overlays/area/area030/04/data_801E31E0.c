@@ -7,27 +7,27 @@ u8 D_801E31E0[4] = {0};
 u8 D_801E31E4[12] = {0};
 
 /* 0x801E31F0 */
-u8 D_801E31F0 __attribute__((aligned(4))) = 0;
+u8 D_801E31F0 ALIGNED(4) = 0;
 
 /* 0x801E31F4 */
-u8 D_801E31F4 __attribute__((aligned(4))) = 0;
+u8 D_801E31F4 ALIGNED(4) = 0;
 
 /* 0x801E31F8 */
-u8 D_801E31F8 __attribute__((aligned(4))) = 0;
+u8 D_801E31F8 ALIGNED(4) = 0;
 
 /* 0x801E31FC */
-u8 D_801E31FC __attribute__((aligned(4))) = 0;
+u8 D_801E31FC ALIGNED(4) = 0;
 
 /* 0x801E3200 */
-u8 D_801E3200 __attribute__((aligned(4))) = 0;
+u8 D_801E3200 ALIGNED(4) = 0;
 
 /* 0x801E3204 */
 /* D_801E3204 */
-u8 g_FishingFullNoticeShown __attribute__((aligned(4))) = 0;
+u8 g_FishingFullNoticeShown ALIGNED(4) = 0;
 
 /* 0x801E3208 */
 /* D_801E3208 */
-u8 g_FishingHookedFish __attribute__((aligned(4))) = 0;
+u8 g_FishingHookedFish ALIGNED(4) = 0;
 
 /* 0x801E320C */
 /* D_801E320C */

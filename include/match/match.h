@@ -186,6 +186,13 @@
 #define PACKED
 #endif
 
+/* Explicit alignment: the retail compiler aligns byte globals and tables (e.g. D_801E31F0, s_CampMenuState) to n bytes; a compiler without the GNU attribute gets plain C. */
+#ifdef __GNUC__
+#define ALIGNED(n) __attribute__((aligned(n)))
+#else
+#define ALIGNED(n)
+#endif
+
 #ifdef NON_MATCHING
 #undef NON_MATCHING
 #define NON_MATCHING

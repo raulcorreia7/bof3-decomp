@@ -687,12 +687,12 @@ SpriteRunPart g_NameEntryControlsFrame[54] = {
     {13, 5, 14}, {14, 0, 18}, {14, 1, 16}, {14, 2, 16}, {14, 3, 16}, {14, 4, 16}, {14, 5, 19}, {15, 0, 49}, {0, 0, SPRITE_RUN_END},
 };
 /* D_801ED100 */
-u8       s_CampMenuState[8] __attribute__((aligned(4))) = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00};
-Callback g_MenuCampStepHandlers[5]                      = {Menu_CampInit, Menu_UpdateCampChoice, Menu_UpdateCamp, Menu_UpdateLoadGame, Menu_ExitCamp};
+u8       s_CampMenuState[8] ALIGNED(4)   = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00};
+Callback g_MenuCampStepHandlers[5]       = {Menu_CampInit, Menu_UpdateCampChoice, Menu_UpdateCamp, Menu_UpdateLoadGame, Menu_ExitCamp};
 /* D_801ED11C */
-Callback g_MenuCampChoiceStepHandlers[7]                = {Menu_CampChoiceBegin,   Menu_CampChoiceDelay, Menu_CampChoiceScanCards, Menu_CampChoiceSetupSlide,
-                                                           Menu_CampChoiceSlideIn, Menu_CampChoicePick,  Menu_CampChoiceEnd};
-Callback D_801ED138[4]                                  = {Menu_NameEntryInit, Menu_NameEntryFadeIn, Menu_NameEntryPick, Menu_NameEntryEnd};
+Callback g_MenuCampChoiceStepHandlers[7] = {Menu_CampChoiceBegin,   Menu_CampChoiceDelay, Menu_CampChoiceScanCards, Menu_CampChoiceSetupSlide,
+                                            Menu_CampChoiceSlideIn, Menu_CampChoicePick,  Menu_CampChoiceEnd};
+Callback D_801ED138[4]                   = {Menu_NameEntryInit, Menu_NameEntryFadeIn, Menu_NameEntryPick, Menu_NameEntryEnd};
 /* D_801ED148 */
 Callback g_MenuLoadGameStepHandlers[17] = {Menu_LoadGameFadeIn,        Menu_LoadGameHeaderIn,     Menu_LoadGameShowChecking, Menu_LoadGameScanCards,  Menu_LoadGameCardPanelIn, Menu_LoadGameChooseCard,
                                            Menu_LoadGameReadDirectory, Menu_LoadGameCardPanelOut, Menu_LoadGameSlotsIn,      Menu_LoadGameChooseSlot, Menu_LoadGameConfirm,     SAVE_RunLoadVerify,
@@ -889,7 +889,7 @@ SpriteRunPart g_MenuSortRowFrame[3] = {
     {0, 0, SPRITE_RUN_END},
 };
 /* D_801ED498 */
-SpriteRunPart g_MenuSortWindowFooter[15] __attribute__((aligned(4))) = {
+SpriteRunPart g_MenuSortWindowFooter[15] ALIGNED(4) = {
     {0, 0, 5}, {1, 0, 6}, {2, 0, 6}, {3, 0, 6}, {4, 0, 6}, {5, 0, 6}, {6, 0, 6}, {7, 0, 6}, {8, 0, 6}, {9, 0, 6}, {10, 0, 6}, {11, 0, 6}, {12, 0, 6}, {13, 0, 7}, {0, 0, SPRITE_RUN_END},
 };
 static u8 s_SortTitle[8]          = "SORT";
