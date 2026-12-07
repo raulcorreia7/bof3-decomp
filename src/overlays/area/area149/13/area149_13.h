@@ -23,8 +23,5 @@ extern Callback g_AreaSubStepHandlers[];
 
 /* The overlay's companion step the wrapper enters. */
 
-void func_801F2F40(void);
-void func_801F2FC4(void);
-void func_801F3108(void);
 
 #endif
