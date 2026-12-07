@@ -75,6 +75,25 @@ void Actor_TossLaunch(void);
 void Actor_TossFall(void);
 /* func_8019B0EC */
 void Actor_ClearSelf(void);
+
+/* func_8019B284 */
+void Actor_LinkedOffsetRun(void);
+/* func_8019B364 */
+void Actor_RockRun(void);
+/* func_8019B3A8 */
+void Actor_RockStart(void);
+/* func_8019B4A0 */
+void Actor_RockWait(void);
+/* func_8019BBA4 */
+void Actor_RockSettle(void);
+/* func_8019BE28 */
+void Actor_RockEnd(void);
+/* func_8019BEFC */
+void Actor_RockRest(void);
+/* func_8019C244 */
+s32  Actor_RockIsBlockedAtEdge(void);
+/* func_8019C4F0 */
+s32  Actor_RockIsCellBlocked();
 /* func_801A4914 */
 void Actor_StartFacingScript(void);
 /* func_801A4B80 */
@@ -97,25 +116,6 @@ void Actor_SpawnFromDefRow(u8* script);
 void Actor_SpawnAttachedFixedFlags(u8* script);
 /* func_801ADCF4 */
 void Actor_SpawnToss(u8 source_slot);
-
-/* func_8019B284 */
-void Actor_LinkedOffsetRun(void);
-/* func_8019B364 */
-void Actor_RockRun(void);
-/* func_8019B3A8 */
-void Actor_RockStart(void);
-/* func_8019B4A0 */
-void Actor_RockWait(void);
-/* func_8019BBA4 */
-void Actor_RockSettle(void);
-/* func_8019BE28 */
-void Actor_RockEnd(void);
-/* func_8019BEFC */
-void Actor_RockRest(void);
-/* func_8019C244 */
-s32  Actor_RockIsBlockedAtEdge(void);
-/* func_8019C4F0 */
-s32  Actor_RockIsCellBlocked();
 
 /* One of the 24 shards of a broken model, + n * 0x38. */
 typedef struct ShatterShard {
