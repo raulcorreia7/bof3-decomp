@@ -3,14 +3,16 @@
 #include "menu/save_data.h"
 #include "area/map.h"
 
-MATCH static void func_801F70BC(void) {
+/* func_801F70BC */
+MATCH static void Scene_BoatSwayUpdate(void) {
     u8* entity;
 
     g_SceneEntityTypeHandlers[entity[1]]();
     g_AreaCameraRefreshCount = 2;
 }
 
-MATCH static s32 func_801F7104(void) {
+/* func_801F7104 */
+MATCH static s32 Scene_BoatSwayInit(void) {
     s32 mode;
 
     D_801481F8.x             = 0;
@@ -25,7 +27,8 @@ MATCH static s32 func_801F7104(void) {
     return mode;
 }
 
-MATCH static void func_801F7178(void) {
+/* func_801F7178 */
+MATCH static void Scene_BoatSwayRight(void) {
     u16 angle;
     s16 scroll;
 
@@ -41,7 +44,8 @@ MATCH static void func_801F7178(void) {
     }
 }
 
-MATCH static void func_801F7200(void) {
+/* func_801F7200 */
+MATCH static void Scene_BoatSwayLeft(void) {
     u16 angle;
     s16 scroll;
 
@@ -248,14 +252,15 @@ MATCH void Scene_ModeIdle(void) {
 }
 
 /* D_801FAEC0 */
-Callback g_SceneEntityTypeHandlers[3] = {func_801F7104, func_801F7178, func_801F7200};
+Callback g_SceneEntityTypeHandlers[3] = {Scene_BoatSwayInit, Scene_BoatSwayRight, Scene_BoatSwayLeft};
 
-u8 D_801FAECC[16] = {0x00, 0x00, 0x02, 0x02, 0x02, 0x04, 0x04, 0x04, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05};
+/* D_801FAECC */
+u8 g_SceneTreeDropModes[16] = {0x00, 0x00, 0x02, 0x02, 0x02, 0x04, 0x04, 0x04, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05};
 
 Callback g_Scenario11Handlers[5] = {Scene_RunFrame, Scene_DispatchActor, Scene_CheckNever, Scene_Scenario11TestArriveTrigger, Scene_Scenario11TestCellTrigger};
 
 /* D_801FAEF0 */
 Callback g_SceneFrameHandlers[3]  = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
 /* D_801FAEFC */
-Callback g_SceneStateHandlers[10] = {Scene_ModeIdle,          Scene_ZigBoatPart1Run, Scene_ZigBoatPart2Run, Scene_ShisuIngredientsRun, Scene_IngredientHuntRun, Scene_CafeRun, Scene_ParchPart1Run,
-                                     Scene_ModeIdle_801F917C, func_801F9184,         func_801FA3A4};
+Callback g_SceneStateHandlers[10] = {Scene_ModeIdle, Scene_RunBoatVoyage, Scene_RunBoatArrival,    Scene_ShisuIngredientsRun, Scene_IngredientHuntRun,
+                                     Scene_CafeRun,  Scene_RunParchShisu, Scene_ModeIdle_801F917C, Scene_RunMarinerVoyage,    Scene_RunVoyageEnd};

@@ -9,8 +9,10 @@
 static void Scene_EndingDrawTopBar(void);
 static void Scene_EndingDrawSnapshot(s32 semi, s32 color);
 static bool Scene_UpdateEndingRoll(void);
-static void func_801F8B10(s32 scale, s32 shade);
-static void func_801F8FAC(s32 x, s32 y, s32 color, u8 semi_trans);
+/* func_801F8B10 */
+static void Scene_EndingDrawIris(s32 scale, s32 shade);
+/* func_801F8FAC */
+static void Scene_EndingDrawEmblem(s32 x, s32 y, s32 color, u8 semi_trans);
 static void Scene_RunSaveMenu(void);
 
 /* func_801F771C */
@@ -64,12 +66,13 @@ MATCH void Scene_ModeIdle_801F78D8(void) {
 }
 
 /* func_801F78E0 */
-MATCH void Scene_EndingRunPartOne(void) {
-    SYS_DISPATCH_BYTE(g_SceneEndingPartOneStepHandlers, (s8)g_ScenarioState.step);
+MATCH void Scene_EndingRunFlyover(void) {
+    SYS_DISPATCH_BYTE(g_EndingFlyoverSteps, (s8)g_ScenarioState.step);
     Scene_EndingDrawTopBar();
 }
 
-MATCH void func_801F7924(void) {
+/* func_801F7924 */
+MATCH void Scene_EndingBeginFlyover(void) {
     s8* step;
 
     if (WINDOW_EFFECT_IDLE()) {
@@ -85,7 +88,8 @@ MATCH void func_801F7924(void) {
     }
 }
 
-MATCH void func_801F79AC(void) {
+/* func_801F79AC */
+MATCH void Scene_EndingWaitBGM(void) {
     if ((WINDOW_EFFECT_IDLE()) && (EMI_IsReady() != 0)) {
         g_ScenarioState.sub_step = 0x5A;
         g_ScenarioState.step += 1;
@@ -107,7 +111,8 @@ MATCH void Scene_EndingWaitThenPlayBGM(void) {
     Scene_EndingDrawSnapshot(0, 0x80);
 }
 
-MATCH void func_801F7A84(void) {
+/* func_801F7A84 */
+MATCH void Scene_EndingStartPan(void) {
     u8* timer;
     u8  count;
 
@@ -126,7 +131,8 @@ MATCH void func_801F7A84(void) {
     Scene_EndingDrawSnapshot(0, 0x80);
 }
 
-MATCH void func_801F7B20(void) {
+/* func_801F7B20 */
+MATCH void Scene_EndingFadeSnapshot(void) {
     u8* timer;
 
     timer = &g_ScenarioState.sub_step;
@@ -137,7 +143,8 @@ MATCH void func_801F7B20(void) {
     }
 }
 
-MATCH void func_801F7B88(void) {
+/* func_801F7B88 */
+MATCH void Scene_EndingPanApproach(void) {
     s8* step;
 
     if (!g_AreaCameraMoving) {
@@ -147,7 +154,8 @@ MATCH void func_801F7B88(void) {
     }
 }
 
-MATCH void func_801F7BC0(void) {
+/* func_801F7BC0 */
+MATCH void Scene_EndingTiltCamera(void) {
     s8* step;
 
     g_AreaCameraAngle.vx -= 5;
@@ -159,7 +167,8 @@ MATCH void func_801F7BC0(void) {
     }
 }
 
-MATCH void func_801F7C14(void) {
+/* func_801F7C14 */
+MATCH void Scene_EndingPanDunes(void) {
     s8* step;
 
     if (g_AreaCameraMoving == 0 && g_ScriptVars[3] == 0x14) {
@@ -170,7 +179,8 @@ MATCH void func_801F7C14(void) {
     }
 }
 
-MATCH void func_801F7C6C(void) {
+/* func_801F7C6C */
+MATCH void Scene_EndingDropCamera(void) {
     s8* step;
 
     if (g_AreaCameraMoving == 0) {
@@ -184,7 +194,8 @@ MATCH void func_801F7C6C(void) {
 }
 
 /* The script counter is read and written through one materialized address (a0), so the increment store lands in the jump's delay slot; a direct g_ScenarioState.step += 1 reloads the address per access. */
-MATCH void func_801F7D08(void) {
+/* func_801F7D08 */
+MATCH void Scene_EndingRiseCamera(void) {
     s32 height;
     s8* step;
 
@@ -204,7 +215,8 @@ MATCH void func_801F7D08(void) {
     }
 }
 
-MATCH void func_801F7DF4(void) {
+/* func_801F7DF4 */
+MATCH void Scene_EndingZoomDesert(void) {
     s8* state;
 
     if (g_AreaCameraMoving == 0) {
@@ -220,7 +232,8 @@ MATCH void func_801F7DF4(void) {
     }
 }
 
-MATCH void func_801F7E9C(void) {
+/* func_801F7E9C */
+MATCH void Scene_EndingClimbOverlook(void) {
     s8* step;
 
     if (g_AreaCameraMoving == 0) {
@@ -235,7 +248,8 @@ MATCH void func_801F7E9C(void) {
     }
 }
 
-MATCH void func_801F7F04(void) {
+/* func_801F7F04 */
+MATCH void Scene_EndingWaitWalk(void) {
     s8* step;
 
     if (g_ScriptVars[3] == 0x64) {
@@ -245,7 +259,8 @@ MATCH void func_801F7F04(void) {
     }
 }
 
-MATCH void func_801F7F3C(void) {
+/* func_801F7F3C */
+MATCH void Scene_EndingRiseSky(void) {
     s32 height;
 
     height             = g_AreaCameraHeight + 0x10;
@@ -257,7 +272,8 @@ MATCH void func_801F7F3C(void) {
     g_AreaCameraRefreshCount = 2;
 }
 
-MATCH void func_801F7F94(void) {
+/* func_801F7F94 */
+MATCH void Scene_EndingFadeSky(void) {
     u8* timer;
     u8  count;
 
@@ -270,7 +286,8 @@ MATCH void func_801F7F94(void) {
     }
 }
 
-MATCH void func_801F7FF0(void) {
+/* func_801F7FF0 */
+MATCH void Scene_EndingEndFlyover(void) {
     u8* bgm;
     s8* stage;
     u32 row;
@@ -289,8 +306,8 @@ MATCH void func_801F7FF0(void) {
 }
 
 /* func_801F8088 */
-MATCH void Scene_EndingRunPartTwo(void) {
-    SYS_DISPATCH_BYTE(g_SceneEndingPartTwoStepHandlers, (s8)g_ScenarioState.step);
+MATCH void Scene_EndingRunCredits(void) {
+    SYS_DISPATCH_BYTE(g_EndingCreditsSteps, (s8)g_ScenarioState.step);
     Scene_EndingDrawTopBar();
 }
 
@@ -336,7 +353,8 @@ MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
-MATCH void func_801F81F8(void) {
+/* func_801F81F8 */
+MATCH void Scene_EpilogueBegin(void) {
     /* FAKE: the two words size the frame like retail. */
     s32 unused[2];
     s8* step;
@@ -352,15 +370,17 @@ MATCH void func_801F81F8(void) {
     *step += 1;
 }
 
-MATCH void func_801F8274(void) {
+/* func_801F8274 */
+MATCH void Scene_EpilogueWaitFade(void) {
     if (WINDOW_EFFECT_IDLE()) {
         g_ScenarioState.sub_step = 0;
         g_ScenarioState.step += 1;
     }
-    func_801F8B10(0, 0xFF);
+    Scene_EndingDrawIris(0, 0xFF);
 }
 
-MATCH void func_801F82C0(void) {
+/* func_801F82C0 */
+MATCH void Scene_EpilogueOpenIris(void) {
     u8* timer;
     u8  value;
 
@@ -370,13 +390,14 @@ MATCH void func_801F82C0(void) {
     if (value == 50) {
         *timer = 150;
         g_ScenarioState.step += 1;
-        func_801F8B10(0x1F4, 0xFF);
+        Scene_EndingDrawIris(0x1F4, 0xFF);
     } else {
-        func_801F8B10(value * 10, 0xFF);
+        Scene_EndingDrawIris(value * 10, 0xFF);
     }
 }
 
-MATCH void func_801F833C(void) {
+/* func_801F833C */
+MATCH void Scene_EpilogueHoldSprout(void) {
     u8* timer;
 
     timer = &g_ScenarioState.sub_step;
@@ -386,10 +407,11 @@ MATCH void func_801F833C(void) {
         g_ScenarioState.step += 1;
         *timer = 70;
     }
-    func_801F8B10(0x1F4, 0xFF);
+    Scene_EndingDrawIris(0x1F4, 0xFF);
 }
 
-MATCH void func_801F83A8(void) {
+/* func_801F83A8 */
+MATCH void Scene_EpilogueWaitSprout(void) {
     u8* timer;
     u8  count;
 
@@ -399,10 +421,11 @@ MATCH void func_801F83A8(void) {
     if (count == 0) {
         g_ScenarioState.step = g_ScenarioState.step + 1;
     }
-    func_801F8B10(0x1F4, 0xFF);
+    Scene_EndingDrawIris(0x1F4, 0xFF);
 }
 
-MATCH void func_801F8404(void) {
+/* func_801F8404 */
+MATCH void Scene_EpilogueExpandIris(void) {
     u8* timer;
     u8  value;
 
@@ -412,13 +435,14 @@ MATCH void func_801F8404(void) {
     if (value >= 0x46) {
         *timer = 0;
         g_ScenarioState.step += 1;
-        func_801F8B10(0x4B0, 0xFF);
+        Scene_EndingDrawIris(0x4B0, 0xFF);
     } else {
-        func_801F8B10(value * 10 + 0x1F4, 0xFF);
+        Scene_EndingDrawIris(value * 10 + 0x1F4, 0xFF);
     }
 }
 
-MATCH void func_801F8480(void) {
+/* func_801F8480 */
+MATCH void Scene_EpilogueFadeIris(void) {
     u8* timer;
     u32 value;
 
@@ -428,13 +452,14 @@ MATCH void func_801F8480(void) {
     if ((u8)value >= 127) {
         *timer = 0;
         g_ScenarioState.step += 1;
-        func_801F8B10(0x4B0, 0x80);
+        Scene_EndingDrawIris(0x4B0, 0x80);
     } else {
-        func_801F8B10(0x4B0, (u8)~value);
+        Scene_EndingDrawIris(0x4B0, (u8)~value);
     }
 }
 
-MATCH void func_801F84F4(void) {
+/* func_801F84F4 */
+MATCH void Scene_EpilogueFadeEmblem(void) {
     u8* timer;
     u8  value;
 
@@ -442,24 +467,25 @@ MATCH void func_801F84F4(void) {
     value  = *timer + 1;
     *timer = value;
     if (value >= 128) {
-        g_ScriptVars[3] = 0x3C;
-        *timer          = 30;
-        D_801F9DD8      = 0;
+        g_ScriptVars[3]      = 0x3C;
+        *timer               = 30;
+        g_EndingInputPressed = 0;
         g_ScenarioState.step += 1;
         EMI_ArchiveLoad(EMI_SLOT_ENDKANJI);
-        func_801F8FAC(0xE0, 0xBE, 0x80, 1);
+        Scene_EndingDrawEmblem(0xE0, 0xBE, 0x80, 1);
     } else {
-        func_801F8FAC(0xE0, 0xBE, value, 1);
+        Scene_EndingDrawEmblem(0xE0, 0xBE, value, 1);
     }
-    func_801F8B10(0x4B0, 0x80);
+    Scene_EndingDrawIris(0x4B0, 0x80);
 }
 
-MATCH void func_801F8594(void) {
+/* func_801F8594 */
+MATCH void Scene_EpilogueHoldEmblem(void) {
     u8* timer;
     u8* count;
 
     if (g_PadStates[0].pressed & PADRdown) {
-        D_801F9DD8 = 1;
+        g_EndingInputPressed = 1;
     }
     if (EMI_IsReady() != 0) {
         timer = &g_ScenarioState.sub_step;
@@ -474,21 +500,22 @@ MATCH void func_801F8594(void) {
             }
         }
     }
-    func_801F8B10(0x4B0, 0x80);
-    func_801F8FAC(0xE0, 0xBE, 0x80, 1);
+    Scene_EndingDrawIris(0x4B0, 0x80);
+    Scene_EndingDrawEmblem(0xE0, 0xBE, 0x80, 1);
 }
 
-MATCH void func_801F8664(void) {
+/* func_801F8664 */
+MATCH void Scene_EpilogueWaitExit(void) {
     s8* state;
 
-    if ((g_PadStates[0].pressed & PADRdown) || D_801F9DD8 != 0) {
+    if ((g_PadStates[0].pressed & PADRdown) || g_EndingInputPressed != 0) {
         SND_StartDecrescendo(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence, BGM_CUE_LEVEL_DEFAULT, 16);
         UI_ModeSet(UI_MODE_LONG_FADE_OUT);
         state = &g_ScenarioState.step;
         (*state)++;
     }
-    func_801F8B10(0x4B0, 0x80);
-    func_801F8FAC(0xE0, 0xBE, 0x80, 1);
+    Scene_EndingDrawIris(0x4B0, 0x80);
+    Scene_EndingDrawEmblem(0xE0, 0xBE, 0x80, 1);
 }
 
 /* func_801F8710 */
@@ -506,8 +533,8 @@ MATCH void Scene_EndingStopBGM(void) {
         state = &g_ScenarioState.step;
         (*state)++;
     }
-    func_801F8B10(0x4B0, 0x80);
-    func_801F8FAC(0xE0, 0xBE, 0x80, 1);
+    Scene_EndingDrawIris(0x4B0, 0x80);
+    Scene_EndingDrawEmblem(0xE0, 0xBE, 0x80, 1);
 }
 
 /* func_801F87D0 */
@@ -587,7 +614,8 @@ MATCH static void Scene_EndingDrawSnapshot(s32 semi, s32 color) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
 }
 
-MATCH static void func_801F8B10(s32 scale, s32 shade) {
+/* func_801F8B10 */
+MATCH static void Scene_EndingDrawIris(s32 scale, s32 shade) {
     SVECTOR  rot;
     SVECTOR  axis;
     MATRIX   mtx;
@@ -673,7 +701,8 @@ MATCH static void Scene_EndingDrawTopBar(void) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
-MATCH static void func_801F8FAC(s32 x, s32 y, s32 color, u8 semi_trans) {
+/* func_801F8FAC */
+MATCH static void Scene_EndingDrawEmblem(s32 x, s32 y, s32 color, u8 semi_trans) {
     s32   tpage;
     SPRT* sprite;
 
@@ -693,7 +722,8 @@ MATCH static void func_801F8FAC(s32 x, s32 y, s32 color, u8 semi_trans) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
 }
 
-MATCH static void func_801F90BC(s16 x, s16 y, u8 clut, u8 uv) {
+/* func_801F90BC */
+MATCH static void Scene_CreditsDrawGlyph(s16 x, s16 y, u8 clut, u8 uv) {
     SPRT_16* prim;
 
     prim = GFX_CURSOR(SPRT_16);
@@ -705,7 +735,8 @@ MATCH static void func_801F90BC(s16 x, s16 y, u8 clut, u8 uv) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT_16));
 }
 
-MATCH static void func_801F9160(s16 x, s16 y) {
+/* func_801F9160 */
+MATCH static void Scene_CreditsDrawLogo(s16 x, s16 y) {
     SPRT* prim;
 
     prim = GFX_CURSOR(SPRT);
@@ -739,14 +770,14 @@ MATCH static void Scene_DrawEndingRollLine(s16 x, s16 y, u8* text) {
                 text++;
                 index = *text + 4;
                 glyph = index;
-                func_801F90BC(x, y, color, glyph);
+                Scene_CreditsDrawGlyph(x, y, color, glyph);
                 x += g_EndingGlyphWidth[glyph];
                 break;
             case ' ':
                 x += 12;
                 break;
             case '@':
-                func_801F9160(x, y);
+                Scene_CreditsDrawLogo(x, y);
                 x += 0x58;
                 break;
             default:
@@ -757,7 +788,7 @@ MATCH static void Scene_DrawEndingRollLine(s16 x, s16 y, u8* text) {
                     index = *text - 0x47;
                 }
                 glyph = index;
-                func_801F90BC(x, y, color, glyph);
+                Scene_CreditsDrawGlyph(x, y, color, glyph);
                 x += g_EndingGlyphWidth[glyph];
                 break;
         }

@@ -4,7 +4,7 @@
 #include "sys/exe.h"
 
 /* func_801F9498 */
-MATCH static void Scene_HiddenFactoryPart1Run(void) {
+MATCH static void Scene_RunFactoryConsoles(void) {
     u8* game_state_index;
     u8* script_vars;
 
@@ -358,7 +358,7 @@ MATCH static void Scene_HiddenFactoryPart1Run(void) {
 }
 
 /* func_801FA08C */
-MATCH static void Scene_HiddenFactoryPart2Run(void) {
+MATCH static void Scene_RunFactoryRooms(void) {
     u8* step = &g_ScenarioState.sub_step;
 
     switch (*step) {
@@ -395,7 +395,7 @@ MATCH static void Scene_HiddenFactoryPart2Run(void) {
 }
 
 /* func_801FA1F0 */
-MATCH static void Scene_HiddenFactoryPart3Run(void) {
+MATCH static void Scene_RunFactorySlug(void) {
     Actor* work;
     u8     i;
     s32    x;

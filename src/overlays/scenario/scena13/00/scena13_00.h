@@ -20,15 +20,20 @@ extern u32      D_80147B5C;
 /* D_801FBEF0 */
 extern Callback g_SceneEntityDispatch[];
 
-extern Callback D_801FBF10[];
+/* D_801FBF10 */
+extern Callback g_SceneSpiritModeHandlers[];
 
-extern u8                 D_801FBF20[];
-extern u8                 D_801FBF78[];
-extern u8                 D_801FBF98[];
+/* D_801FBF20 */
+extern u8                 g_SceneSpiritSpawn[];
+/* D_801FBF78 */
+extern u8                 g_SceneCampIntroSpawns[];
+/* D_801FBF98 */
+extern u8                 g_SceneCampNightSpawns[];
 /* D_801FBFB8 */
 extern SceneActorCallback g_SceneActorDispatch[];
-/* A byte the scene handlers store and reload. */
-extern u8                 D_801FBFEC;
+/* Active spawned actor slot used across Scenario 13 cutscenes. */
+/* D_801FBFEC */
+extern u8                 g_SceneActorSlot;
 
 /* Reserve two actor slots and start the same pair of scripts on them; the second script sits 0x10 bytes after the first. */
 #define SCENE_START_SCRIPT_PAIR(script)                                 \
@@ -60,17 +65,19 @@ void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);
 void Scene_ModeStart(void);
 
-void func_801F72A0(void);
-void func_801F735C(void);
+/* func_801F72A0 */
+void Scene_MonologueFade(void);
+/* func_801F735C */
+void Scene_MonologueNext(void);
 void func_801F3E60(s32 shift);
 void Scene_DragnierSurfaceRun(void);
-void Scene_Mode1Run(void);
-void Scene_Mode2Run(void);
-void Scene_Mode3Run(void);
-void Scene_Mode4Run(void);
-void Scene_Mode5Run(void);
-void Scene_Mode7Run(void);
-void Scene_Mode8Run(void);
+void Scene_RunKombinatArrival(void);
+void Scene_RunKombinatCamp(void);
+void Scene_RunColonyPortal(void);
+void Scene_RunFreighterArrival(void);
+void Scene_RunRadioTuning(void);
+void Scene_RunElderFight(void);
+void Scene_RunDragnierExit(void);
 void Scene_ModeIdle(void);
 
 s8   Scene_Scenario13TestArriveTrigger(s32 x, s32 y);

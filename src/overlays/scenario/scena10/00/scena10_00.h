@@ -10,17 +10,23 @@ extern s16        D_801492DA;
 extern u8         D_80181BD7;
 /* D_801F6C04 */
 extern const char g_FormatString[];
-extern const char D_801F6C08[];
-extern const char D_801F6C10[];
+/* D_801F6C08 */
+extern const char g_SceneCountFormat[];
+/* D_801F6C10 */
+extern const char g_ScenePartCountFormat[];
 
 /* A scene rectangle the panel draws: position and size. */
 /* D_801FE7CC */
 extern RectU16 g_ItemWindowBoxes[];
-extern u8      D_801FE804[2];
-extern u8      D_801FE808[2];
+/* D_801FE804 */
+extern u8      g_ScenePartSpriteOffset[2];
+/* D_801FE808 */
+extern u8      g_ScenePartCursorPos[2];
 extern u8      D_801FE830[8][3];
-extern Pos2    D_801FE848[];
-extern u8      D_801FE874[];
+/* D_801FE848 */
+extern Pos2    g_ScenePartGlyphPos[];
+/* D_801FE874 */
+extern u8      g_ScenePartsTitle[];
 
 /* The g_SceneFlags bit the scene trigger row flags count from. */
 #define SCENE_TRIGGER_FLAG_BASE 0x20
@@ -41,22 +47,33 @@ ASSERT_SIZE(SceneTriggerRow, 6);
 extern u8 D_8014554F[];
 
 /* D_801FE80C */
-extern SceneTriggerRow D_801FE894[16];
+/* D_801FE894 */
+extern SceneTriggerRow g_ScenePartPickups[16];
 
-extern u8 D_801FE938[];
+/* D_801FE938 */
+extern u8 g_SceneDockNpcSpawn[];
 
-extern s8  D_801FE94C[4];
-extern u8  D_801FE950[4];
-extern u16 D_801FE954[4];
-extern u8  D_801FE95C[5];
-extern u16 D_801FE964[5];
-extern u8  D_801FE970[3];
-extern u16 D_801FE974[3];
-extern u8  D_801FE9D8;
-extern u8  D_801FE9DC;
+/* D_801FE94C */
+extern s8  g_SceneShakeOffsets[4];
+/* D_801FE950 */
+extern u8  g_SceneAnglerCharIds[4];
+/* D_801FE954 */
+extern u16 g_SceneAnglerMessages[4];
+/* D_801FE95C */
+extern u8  g_SceneDeisCharIds[5];
+/* D_801FE964 */
+extern u16 g_SceneDeisMessages[5];
+/* D_801FE970 */
+extern u8  g_SceneDockCharIds[3];
+/* D_801FE974 */
+extern u16 g_SceneDockMessages[3];
+/* D_801FE9D8 */
+extern u8  g_SceneCameraActorSlot;
+/* D_801FE9DC */
+extern u8  g_SceneCameraShaking;
 /* D_801FE97C */
 
-/* The two end-of-pan actors of Scene_Mode12Run: spawn a type 0x13 actor on layer 0x40 with the given x and z scene rotation and the current y. */
+/* The two end-of-pan actors of Scene_RunTidalCaves: spawn a type 0x13 actor on layer 0x40 with the given x and z scene rotation and the current y. */
 #define SCENA10_SPAWN_ANGLED_ACTOR(angle_x, angle_z)                                  \
     do {                                                                              \
         u8 slot;                                                                      \
@@ -98,24 +115,26 @@ extern u8  D_801FE9DC;
 
 void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);
-void Scene_SelectFrameHandler1(void);
+/* func_801F7F8C */
+void Scene_ModeStart(void);
 
 void Scene_ClearActor(void);
 void Scene_PartsBoardSelect(void);
 void Scene_PartsBoardShow(void);
 void Scene_PartsBoardStart(void);
-void Scene_Mode10Run(void);
-void Scene_Mode11Run(void);
-void Scene_Mode12Run(void);
-void Scene_Mode1Run(void);
-void Scene_Mode2Run(void);
-void Scene_Mode3Run(void);
-void Scene_Mode4Run(void);
-void Scene_Mode5Run(void);
-void Scene_Mode6Run(void);
-void Scene_Mode7Run(void);
+void Scene_RunCaveTrigger(void);
+void Scene_RunTowerEntry(void);
+void Scene_RunTidalCaves(void);
+void Scene_RunGarrFlashback(void);
+void Scene_RunDeisMeeting(void);
+void Scene_RunGuildDock(void);
+void Scene_RunShipParts(void);
+void Scene_RunAnglerFight(void);
+void Scene_RunSeaVoyage(void);
+void Scene_RunZigVoyage(void);
 void Scene_ModeIdle(void);
-void func_801FCD80(void);
+/* func_801FCD80 */
+void Scene_RunGaistDuel(void);
 
 void Scene_PartsWindowsGrow(void);
 void Scene_PartsWindowsShow(void);

@@ -2,7 +2,7 @@
 #include "scena11_00.h"
 
 /* func_801F778C */
-MATCH void Scene_ZigBoatPart1Run(void) {
+MATCH void Scene_RunBoatVoyage(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
@@ -173,7 +173,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
 }
 
 /* func_801F7BFC */
-MATCH void Scene_ZigBoatPart2Run(void) {
+MATCH void Scene_RunBoatArrival(void) {
     u8* state;
     s32 next;
 

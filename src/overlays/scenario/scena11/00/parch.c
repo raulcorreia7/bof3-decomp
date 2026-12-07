@@ -2,7 +2,7 @@
 #include "scena11_00.h"
 
 /* func_801F8B84 */
-MATCH void Scene_ParchPart1Run(void) {
+MATCH void Scene_RunParchShisu(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {

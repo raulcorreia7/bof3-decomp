@@ -12,8 +12,10 @@ extern u8 D_801460FB;
 extern u8 D_8014623B;
 /* D_801FE384 */
 
-extern TriangleOffset D_801FE38C[];
-extern u8             D_801FE430[4];
+/* D_801FE38C */
+extern TriangleOffset g_SceneSparkOffsets[];
+/* D_801FE430 */
+extern u8             g_SceneShakeOffsets[4];
 
 #define SCENE_SPARK_COUNT 32
 
@@ -24,12 +26,16 @@ typedef SparkParticle SceneSparkPool[SCENE_SPARK_COUNT];
 
 /* D_801FE434 */
 
-extern u8 D_801FE474;
-extern s8 (*D_801FE4BC[])(void);
-extern u8 D_801FE554;
+/* D_801FE474 */
+extern u8 g_SceneTriggerCells;
+/* D_801FE4BC */
+extern s8 (*g_SceneTriggerHandlers[])(void);
+/* D_801FE554 */
+extern u8 g_SceneCameraActorSlot;
 
 void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);
-void Scene_SelectFrameHandler1(void);
+/* func_801F790C */
+void Scene_ModeStart(void);
 
 #endif

@@ -13,12 +13,13 @@ MATCH void Scene_RunActorStep(void) {
     SYS_DISPATCH_TASK(g_SceneActorStepHandlers, step, g_Self);
 }
 
-MATCH void func_801F71FC(void) {
+/* func_801F71FC */
+MATCH void Scene_BoostCounterInit(void) {
     Actor* actor;
 
-    D_801FD288.half    = (RANDOM_MASK(1)) << 15;
-    actor              = SELF(Actor);
-    actor->header.step = actor->header.step + 1;
+    g_SceneBoostCounter.half = (RANDOM_MASK(1)) << 15;
+    actor                    = SELF(Actor);
+    actor->header.step       = actor->header.step + 1;
 }
 
 #define SCENA12_STEP_COUNTER()                                                                      \
@@ -33,14 +34,14 @@ MATCH void func_801F71FC(void) {
             Actor_Clear();                                                                          \
             return;                                                                                 \
         }                                                                                           \
-        high = (u16)D_801FD288.half >> 0xF;                                                         \
-        if ((u32)(D_801FD288.half & BYTE_MASK) >= 0xC8U) {                                          \
+        high = (u16)g_SceneBoostCounter.half >> 0xF;                                                \
+        if ((u32)(g_SceneBoostCounter.half & BYTE_MASK) >= 0xC8U) {                                 \
             actor = g_Self;                                                                         \
             actor->header.step += 1;                                                                \
             return;                                                                                 \
         }                                                                                           \
-        count = ((u32)(D_801FD288.half & 0x7F00) >> 8) + 1;                                         \
-        value = D_801FD288.half;                                                                    \
+        count = ((u32)(g_SceneBoostCounter.half & 0x7F00) >> 8) + 1;                                \
+        value = g_SceneBoostCounter.half;                                                           \
         if (((high & BYTE_MASK) == 0 && count >= 30) || ((high & BYTE_MASK) != 0 && count >= 40)) { \
             count = 0;                                                                              \
             value += 1;                                                                             \
@@ -50,7 +51,7 @@ MATCH void func_801F71FC(void) {
         }                                                                                           \
         bits = high << 15;                                                                          \
         bits |= count << 8;                                                                         \
-        D_801FD288.half = (value & BYTE_MASK) | bits;                                               \
+        g_SceneBoostCounter.half = (value & BYTE_MASK) | bits;                                      \
     }
 
 /* func_801F7240 */
@@ -74,7 +75,7 @@ MATCH void Scene_StartScript(void) {
 
 /* func_801F73CC */
 MATCH void Scene_RunActorStep_801F73CC(void) {
-    SYS_DISPATCH_TASK(D_801FD190, step, g_Self);
+    SYS_DISPATCH_TASK(g_SceneCounterStepHandlers, step, g_Self);
 }
 
 /* func_801F7410 */
@@ -103,8 +104,8 @@ MATCH static void Scene_BoostCounterDraw(void) {
 
     buffer = (char*)g_UITextFormatBuffer;
     Menu_DrawHeaderBar(138, 30, 45, 20, 1u);
-    value = D_801FD288.bytes[0];
-    fmt   = D_801F6C04;
+    value = g_SceneBoostCounter.bytes[0];
+    fmt   = g_SceneCounterFormat;
     TEXT_Format(buffer, fmt, value);
     UI_TextDrawASCII(0x95, 0x22, UI_TEXT_NORMAL, buffer);
 }
@@ -115,7 +116,8 @@ MATCH static void Scene_BoostCounterDraw(void) {
 /* func_801F7BA8 */
 #include "overlays/scenario/shared/Scene_UpdateActorMode.inc.c"
 
-MATCH void func_801F7BEC(void) {
+/* func_801F7BEC */
+MATCH void Scene_BeamStart(void) {
     Actor* actor;
 
     actor              = SELF(Actor);
@@ -125,7 +127,8 @@ MATCH void func_801F7BEC(void) {
 }
 
 /* Places the task on an orbit round the focus point by its angle; at frame 330 it plays a sound and moves on. */
-MATCH void func_801F7C24(void) {
+/* func_801F7C24 */
+MATCH void Scene_BeamUpdate(void) {
     VECTOR from;
     VECTOR to;
     s32    cos;
@@ -181,11 +184,12 @@ MATCH void Scene_RunFrame(void) {
 }
 
 /* func_801F7F64 */
-MATCH void Scene_SelectFrameHandler1(void) {
+MATCH void Scene_ModeStart(void) {
     D_80146872 = 1;
 }
 
-MATCH void func_801F7F78(void) {
+/* func_801F7F78 */
+MATCH void Scene_ModeEnterArea(void) {
     u8 slot;
 
     if (g_GameArea.area_id == AREA_ID_LEGENDARY_MARINER_HUT) {
@@ -444,7 +448,8 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-MATCH void func_801F88B0(void) {
+/* func_801F88B0 */
+MATCH void Scene_RunShipTalk(void) {
     u8* state;
     u8* script;
 
@@ -468,7 +473,8 @@ MATCH void func_801F88B0(void) {
     }
 }
 
-MATCH void func_801F894C(void) {
+/* func_801F894C */
+MATCH void Scene_RunBeachPrompt(void) {
     switch (g_ScenarioState.sub_step) {
         case 51:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -492,7 +498,8 @@ MATCH void func_801F894C(void) {
 MATCH void Scene_ModeIdle_801F89FC(void) {
 }
 
-MATCH void func_801F8A04(void) {
+/* func_801F8A04 */
+MATCH void Scene_RunShipBoarding(void) {
     u8   row;
     u16  column;
     u16* line;
@@ -803,7 +810,8 @@ MATCH void func_801F8A04(void) {
 }
 
 /* The step sequence of one scena12 scenario state. */
-MATCH void func_801F9680(void) {
+/* func_801F9680 */
+MATCH void Scene_RunBoostGame(void) {
     u8* state;
     u8  slot;
 
@@ -896,7 +904,7 @@ MATCH void func_801F9680(void) {
                 break;
             }
             g_ScriptVars[0] = 1;
-            if (D_801FD288.bytes[0] >= 0x62 && D_801FD288.bytes[0] < 0x67) {
+            if (g_SceneBoostCounter.bytes[0] >= 0x62 && g_SceneBoostCounter.bytes[0] < 0x67) {
                 Scene_SetupParty(9);
                 SYS_SetFlag(g_SceneFlags, 0x16);
                 g_ScenarioState.sub_step = 40;
@@ -1083,7 +1091,8 @@ MATCH void func_801F9680(void) {
 }
 
 /* Word 1 of the overlay's secondary-state handler run: the step sequence of primary state 6. */
-MATCH void func_801F9F0C(void) {
+/* func_801F9F0C */
+MATCH void Scene_RunShipLaunch(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScriptVars[2]          = 1;

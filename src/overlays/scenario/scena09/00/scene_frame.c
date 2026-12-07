@@ -4,25 +4,31 @@
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
-static s32 func_801F75BC(void);
+/* func_801F75BC */
+static s32 Scene_SparkStep(void);
 
-static void Scene_ClearWorkRows(void);
-static void func_801F76D0(void);
+/* func_801F7574 */
+static void Scene_SparkClear(void);
+/* func_801F76D0 */
+static void Scene_SparkSpawn(void);
 
-MATCH static void func_801F73A0(void) {
-    Scene_ClearWorkRows();
-    func_801F76D0();
+/* func_801F73A0 */
+MATCH static void Scene_SparkInit(void) {
+    Scene_SparkClear();
+    Scene_SparkSpawn();
     SELF(Actor)->timer = 0xFF;
     SELF(Actor)->header.mode++;
 }
 
-MATCH static void func_801F73F0(void) {
-    if (!(func_801F75BC() & BYTE_MASK)) {
+/* func_801F73F0 */
+MATCH static void Scene_SparkUpdate(void) {
+    if (!(Scene_SparkStep() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
-MATCH static void func_801F7424(SparkParticle* particle) {
+/* func_801F7424 */
+MATCH static void Scene_SparkDraw(SparkParticle* particle) {
     POLY_F3* poly;
     /* FAKE: retail reserves 16 more frame bytes than the two cell positions take; no statement uses them. */
     FAKE_STACK_PADS(u8, 16);
@@ -38,10 +44,10 @@ MATCH static void func_801F7424(SparkParticle* particle) {
     SetPolyF3(poly);
     PSX_SET_SEMI_TRANSPARENT(poly);
     Camera_ProjectPoint(&particle->pos.vx, POLY_XY(poly, 0));
-    poly->x1 = poly->x0 + D_801FE38C[particle->frame].dx1;
-    poly->y1 = poly->y0 + D_801FE38C[particle->frame].dy1;
-    poly->x2 = poly->x0 + D_801FE38C[particle->frame].dx2;
-    poly->y2 = poly->y0 + D_801FE38C[particle->frame].dy2;
+    poly->x1 = poly->x0 + g_SceneSparkOffsets[particle->frame].dx1;
+    poly->y1 = poly->y0 + g_SceneSparkOffsets[particle->frame].dy1;
+    poly->x2 = poly->x0 + g_SceneSparkOffsets[particle->frame].dx2;
+    poly->y2 = poly->y0 + g_SceneSparkOffsets[particle->frame].dy2;
     setRGB0(poly, 0, particle->header.shade, particle->header.shade);
     {
         Coord cell_x = {particle->pos.vx};
@@ -52,7 +58,7 @@ MATCH static void func_801F7424(SparkParticle* particle) {
 }
 
 /* func_801F7574 */
-MATCH static void Scene_ClearWorkRows(void) {
+MATCH static void Scene_SparkClear(void) {
     SparkParticle* particle;
     u8             i;
 
@@ -62,7 +68,8 @@ MATCH static void Scene_ClearWorkRows(void) {
     }
 }
 
-MATCH static s32 func_801F75BC(void) {
+/* func_801F75BC */
+MATCH static s32 Scene_SparkStep(void) {
     MATRIX         camera;
     SparkParticle* particle;
     u8             i;
@@ -87,13 +94,14 @@ MATCH static s32 func_801F75BC(void) {
         if (life == 0) {
             particle->header.active = 0;
         }
-        func_801F7424(particle);
+        Scene_SparkDraw(particle);
         alive = 1;
     }
     return alive;
 }
 
-MATCH static void func_801F76D0(void) {
+/* func_801F76D0 */
+MATCH static void Scene_SparkSpawn(void) {
     SparkParticle* spark;
     u8             mode;
     u8             i;
@@ -127,7 +135,7 @@ MATCH static void func_801F76D0(void) {
 #include "overlays/scenario/shared/Scene_RunFrame.inc.c"
 
 /* func_801F790C */
-MATCH void Scene_SelectFrameHandler1(void) {
+MATCH void Scene_ModeStart(void) {
     D_80146872 = 1;
 }
 
@@ -410,7 +418,8 @@ MATCH void Scene_ModeRun(void) {
 MATCH static void Scene_ModeIdle(void) {
 }
 
-MATCH static void func_801F841C(void) {
+/* func_801F841C */
+MATCH static void Scene_RunEygnockRoad(void) {
     u8* step = &g_ScenarioState.sub_step;
 
     switch (*step) {
@@ -435,4 +444,4 @@ MATCH static void func_801F841C(void) {
 }
 
 /* D_801FE3E0 */
-Callback g_SceneFrameHandlers[3] = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};
+Callback g_SceneFrameHandlers[3] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};

@@ -11,20 +11,20 @@ MATCH void Scene_DragnierSurfaceRun(void) {
             break;
         case 1:
             if (g_ScriptVars[0] == 7) {
-                D_801FBFEC = Actor_FindFreeSpawned();
-                if (D_801FBFEC != 0xFF) {
-                    g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
-                    g_SpawnedActors[D_801FBFEC].type           = 0x13;
-                    g_SpawnedActors[D_801FBFEC].camera_angle.x = g_AreaCameraAngle.vx;
-                    g_SpawnedActors[D_801FBFEC].camera_angle.y = g_AreaCameraAngle.vy;
-                    g_SpawnedActors[D_801FBFEC].camera_angle.z = ANGLE_45;
-                    g_SpawnedActors[D_801FBFEC].layer          = 0x20;
-                    g_ScenarioState.sub_step                   = 2;
+                g_SceneActorSlot = Actor_FindFreeSpawned();
+                if (g_SceneActorSlot != 0xFF) {
+                    g_SpawnedActors[g_SceneActorSlot].header.flags   = ACTOR_FLAG_IN_USE;
+                    g_SpawnedActors[g_SceneActorSlot].type           = 0x13;
+                    g_SpawnedActors[g_SceneActorSlot].camera_angle.x = g_AreaCameraAngle.vx;
+                    g_SpawnedActors[g_SceneActorSlot].camera_angle.y = g_AreaCameraAngle.vy;
+                    g_SpawnedActors[g_SceneActorSlot].camera_angle.z = ANGLE_45;
+                    g_SpawnedActors[g_SceneActorSlot].layer          = 0x20;
+                    g_ScenarioState.sub_step                         = 2;
                 }
             }
             break;
         case 2:
-            if (!(g_SpawnedActors[D_801FBFEC].header.flags & 1)) {
+            if (!(g_SpawnedActors[g_SceneActorSlot].header.flags & 1)) {
                 g_ScenarioState.sub_step = 3;
                 g_ScriptVars[0]++;
             }
@@ -59,31 +59,31 @@ MATCH void Scene_DragnierSurfaceRun(void) {
                 g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_AreaCameraAngle.vx = -0x1CE;
                 g_AreaCameraOffsetZ  = -0x780;
-                D_801FBFEC           = Actor_FindFreeSpawned();
-                if (D_801FBFEC != 0xFF) {
-                    g_SpawnedActors[D_801FBFEC].header.flags   = ACTOR_FLAG_IN_USE;
-                    g_SpawnedActors[D_801FBFEC].type           = 0x31;
-                    g_SpawnedActors[D_801FBFEC].camera_angle.x = -0x2AA;
-                    g_SpawnedActors[D_801FBFEC].camera_angle.y = g_AreaCameraAngle.vy;
-                    g_SpawnedActors[D_801FBFEC].camera_angle.z = g_AreaCameraAngle.vz;
-                    g_SpawnedActors[D_801FBFEC].vx             = 0;
-                    g_SpawnedActors[D_801FBFEC].layer          = 0x3C;
+                g_SceneActorSlot     = Actor_FindFreeSpawned();
+                if (g_SceneActorSlot != 0xFF) {
+                    g_SpawnedActors[g_SceneActorSlot].header.flags   = ACTOR_FLAG_IN_USE;
+                    g_SpawnedActors[g_SceneActorSlot].type           = 0x31;
+                    g_SpawnedActors[g_SceneActorSlot].camera_angle.x = -0x2AA;
+                    g_SpawnedActors[g_SceneActorSlot].camera_angle.y = g_AreaCameraAngle.vy;
+                    g_SpawnedActors[g_SceneActorSlot].camera_angle.z = g_AreaCameraAngle.vz;
+                    g_SpawnedActors[g_SceneActorSlot].vx             = 0;
+                    g_SpawnedActors[g_SceneActorSlot].layer          = 0x3C;
                 }
                 g_ScenarioState.sub_step = 7;
             }
             break;
         case 7:
-            if (!(g_SpawnedActors[D_801FBFEC].header.flags & 1)) {
+            if (!(g_SpawnedActors[g_SceneActorSlot].header.flags & 1)) {
                 g_ScenarioState.sub_step = 8;
                 g_ScriptVars[0]++;
             }
             break;
         case 8:
             if (g_ScriptVars[0] == 0xB) {
-                D_801FBFEC = Actor_FindFreeSpawned();
-                if (D_801FBFEC != 0xFF) {
-                    g_SpawnedActors[D_801FBFEC].header.flags = ACTOR_FLAG_IN_USE;
-                    g_SpawnedActors[D_801FBFEC].type         = 0x81;
+                g_SceneActorSlot = Actor_FindFreeSpawned();
+                if (g_SceneActorSlot != 0xFF) {
+                    g_SpawnedActors[g_SceneActorSlot].header.flags = ACTOR_FLAG_IN_USE;
+                    g_SpawnedActors[g_SceneActorSlot].type         = 0x81;
                 }
                 g_ScenarioState.sub_step = 9;
             }

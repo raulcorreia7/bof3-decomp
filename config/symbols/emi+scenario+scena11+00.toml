@@ -9,34 +9,41 @@ jtbl_801F6E74 = { addr = 0x801F6E74, type = "Callback", source = "The switch tab
 jtbl_801F6F24 = { addr = 0x801F6F24, type = "Callback", source = "The switch table of func_801F8B84: the jump targets of its jr dispatch." }
 jtbl_801F6FEC = { addr = 0x801F6FEC, type = "Callback", source = "The switch table of func_801F9184: the jump targets of its jr dispatch." }
 jtbl_801F708C = { addr = 0x801F708C, type = "Callback", source = "The switch table of func_801FA3A4: the jump targets of its jr dispatch." }
+Scene_BoatSwayUpdate = { addr = 0x801F70BC, type = "func", source = "Dispatches the boat camera sway entity and marks the camera for refresh." }
+Scene_BoatSwayInit = { addr = 0x801F7104, type = "func", source = "Captures the base camera angles and starts the boat sway cycle." }
+Scene_BoatSwayRight = { addr = 0x801F7178, type = "func", source = "Rolls the boat camera rightward until the peak angle, then plays a creak SE and reverses." }
+Scene_BoatSwayLeft = { addr = 0x801F7200, type = "func", source = "Rolls the boat camera leftward until the peak angle, then plays a creak SE and reverses." }
 Scene_RunFrame = { addr = 0x801F7288, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeStart = { addr = 0x801F72C4, type = "func", source = "Scenario mode 0: sets up the first frame and moves the mode byte on to 1." }
 Scene_ModeEnterArea = { addr = 0x801F72E4, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F7748, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
-Scene_ModeIdle = { addr = 0x801F7784, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
-Scene_ZigBoatPart1Run = { addr = 0x801F778C, type = "func", source = "scene mode 1 of the state_04 table, in the zig_boat unit" }
-Scene_ZigBoatPart2Run = { addr = 0x801F7BFC, type = "func", source = "scene mode 2 of the state_04 table, in the zig_boat unit" }
-Scene_ShisuIngredientsRun = { addr = 0x801F7CC8, type = "func", source = "scene mode 3 of the state_04 table, in the shisu_ingredients unit" }
-Scene_IngredientHuntRun = { addr = 0x801F7F08, type = "func", source = "scene mode 4 of the state_04 table, in the ingredient_hunt unit" }
-Scene_CafeRun = { addr = 0x801F83C8, type = "func", source = "scene mode 5 of the state_04 table, in the cafe unit" }
-Scene_ParchPart1Run = { addr = 0x801F8B84, type = "func", source = "scene mode 6 of the state_04 table, in the parch unit" }
-Scene_ModeIdle_801F917C = { addr = 0x801F917C, type = "func", source = "scene mode 7 of the state_04 table, in the parch unit" }
+Scene_ModeIdle = { addr = 0x801F7784, type = "func", source = "Idle scenario step handler." }
+Scene_RunBoatVoyage = { addr = 0x801F778C, type = "func", source = "Runs the Zig boat sailing sequence from Steel Beach to the Outer Sea." }
+Scene_RunBoatArrival = { addr = 0x801F7BFC, type = "func", source = "Runs the Zig boat arrival follow-up script and sets its completion flag." }
+Scene_ShisuIngredientsRun = { addr = 0x801F7CC8, type = "func", source = "Checks and turns in the four Shisu ingredients for the Parch Mayor." }
+Scene_IngredientHuntRun = { addr = 0x801F7F08, type = "func", source = "Runs the Shaly Seed tree shake and Horseradish pickup events." }
+Scene_SetupShalySeed = { addr = 0x801F82D8, type = "func", source = "Configures the falling Shaly Seed sprite actor after Peco headbutts the tree." }
+Scene_CafeRun = { addr = 0x801F83C8, type = "func", source = "Runs the Rhapala Cafe minigame and Vinegar reward cutscene." }
+Scene_RunParchShisu = { addr = 0x801F8B84, type = "func", source = "Runs the Parch Mayor Shisu tasting screen and pass or fail cutscenes." }
+Scene_ModeIdle_801F917C = { addr = 0x801F917C, type = "func", source = "Idle scenario step handler." }
+Scene_RunMarinerVoyage = { addr = 0x801F9184, type = "func", source = "Runs the Legendary Mariner hut cutscene and Outer Sea crossing." }
+Scene_RunVoyageEnd = { addr = 0x801FA3A4, type = "func", source = "Runs the post-crossing Mariner dialogue, chapter advance, and return to Steel Beach." }
 Scene_DispatchActor = { addr = 0x801FA5B8, type = "func", source = "dispatches a scenario actor to its callback handler" }
-Scene_ModeIdle_801FA5F8 = { addr = 0x801FA5F8, type = "func", source = "scene mode 10 of the state_04 table, in the scenario_triggers unit" }
-Scene_ZigBoatPart2Begin = { addr = 0x801FA600, type = "func", source = "trigger that sets the scene mode to 2 at step 0" }
-Scene_ShisuIngredientsBegin = { addr = 0x801FA674, type = "func", source = "trigger that sets the scene mode to 3 at step 0" }
-Scene_CafeBegin = { addr = 0x801FA6C0, type = "func", source = "trigger that sets the scene mode to 5 at step 0" }
-Scene_ShisuIngredientsBeginAtStep10 = { addr = 0x801FA70C, type = "func", source = "trigger that sets the scene mode to 3 at step 10" }
-Scene_ParchPart1Begin = { addr = 0x801FA75C, type = "func", source = "trigger that sets the scene mode to 6 at step 0" }
-Scene_Mode7Begin = { addr = 0x801FA7A8, type = "func", source = "trigger that sets the scene mode to 7 at step 0" }
-Scene_Mode9Begin = { addr = 0x801FA7F4, type = "func", source = "trigger that sets the scene mode to 9 at step 0" }
-Scene_Mode9BeginAtStep5 = { addr = 0x801FA840, type = "func", source = "trigger that sets the scene mode to 9 at step 5" }
-Scene_Mode10BeginAtStep20 = { addr = 0x801FA890, type = "func", source = "trigger that sets the scene mode to 10 at step 20" }
-Scene_Mode11BeginAtStep20 = { addr = 0x801FA8E0, type = "func", source = "trigger that sets the scene mode to 11 at step 20" }
-Scene_Mode11BeginAtStep2 = { addr = 0x801FA930, type = "func", source = "trigger that sets the scene mode to 11 at step 2" }
-Scene_Mode14Begin = { addr = 0x801FA988, type = "func", source = "trigger that sets the scene mode to 14 at step 0" }
-Scene_Mode14BeginAtStep30 = { addr = 0x801FA9D4, type = "func", source = "trigger that sets the scene mode to 14 at step 30" }
-Scene_CafeBeginAtStep40 = { addr = 0x801FAA24, type = "func", source = "trigger that sets the scene mode to 5 at step 40" }
+Scene_ModeIdle_801FA5F8 = { addr = 0x801FA5F8, type = "func", source = "Idle scenario actor dispatch handler." }
+Scene_BeginBoatArrival = { addr = 0x801FA600, type = "func", source = "Starts the Zig boat arrival follow-up sequence when not yet seen." }
+Scene_ShisuIngredientsBegin = { addr = 0x801FA674, type = "func", source = "Starts the Shisu ingredient quest briefing." }
+Scene_CafeBegin = { addr = 0x801FA6C0, type = "func", source = "Starts the Rhapala Cafe vinegar sequence." }
+Scene_CheckShisuItems = { addr = 0x801FA70C, type = "func", source = "Starts the four-ingredient Shisu inventory check." }
+Scene_BeginParchShisu = { addr = 0x801FA75C, type = "func", source = "Starts the Parch Mayor Shisu tasting cutscene." }
+Scene_BeginIdleWait = { addr = 0x801FA7A8, type = "func", source = "Locks script input and selects the idle scenario step." }
+Scene_BeginVoyageTalk = { addr = 0x801FA7F4, type = "func", source = "Starts the post-crossing Mariner dialogue sequence." }
+Scene_BeginVoyageEnd = { addr = 0x801FA840, type = "func", source = "Starts the chapter-ending Steel Beach departure sequence." }
+Scene_StartHarborEvent = { addr = 0x801FA890, type = "func", source = "Locks script input and sets the harbor event trigger step." }
+Scene_StartDeckEvent = { addr = 0x801FA8E0, type = "func", source = "Locks script input and sets the deck event trigger step." }
+Scene_ResetDeckEvent = { addr = 0x801FA930, type = "func", source = "Clears script variables and resets the deck event trigger step." }
+Scene_StartSeaEvent = { addr = 0x801FA988, type = "func", source = "Locks script input and starts the Outer Sea event trigger step." }
+Scene_ResumeSeaEvent = { addr = 0x801FA9D4, type = "func", source = "Locks script input and resumes the Outer Sea event trigger step." }
+Scene_RetryCafeGame = { addr = 0x801FAA24, type = "func", source = "Starts the Rhapala Cafe minigame retry prompt." }
 Scene_Scenario11TestArriveTrigger = { addr = 0x801FAA74, type = "func", source = "Scenario 11's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_CheckNever = { addr = 0x801FAB64, type = "func", source = "Returns 0; a placeholder verdict in the scene tables." }
 Scene_Scenario11TestCellTrigger = { addr = 0x801FAB6C, type = "func", source = "Scenario 11's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
@@ -55,6 +62,7 @@ Scene_RemovePeco = { addr = 0x801FAE48, type = "func", source = "Removes charact
 Scene_RemoveMomo = { addr = 0x801FAE70, type = "func", source = "Removes character 5 (CHAR_ID_MOMO) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 Scene_RemoveAdultNina = { addr = 0x801FAE98, type = "func", source = "Removes character 8 (CHAR_ID_NINA_ADULT) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 g_SceneEntityTypeHandlers = { addr = 0x801FAEC0, source = "Start of the scena11 data blob: the handlers the entity code calls by the entity type byte; byte and handler tables follow." }
+g_SceneTreeDropModes = { addr = 0x801FAECC, source = "Weighted random outcomes for Peco headbutting the Shaly Seed tree." }
 g_SceneFrameHandlers = { addr = 0x801FAEF0, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FAEFC, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FAF24, source = "scenario actor dispatch table" }

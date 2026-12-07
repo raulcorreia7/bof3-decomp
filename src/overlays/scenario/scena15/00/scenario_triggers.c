@@ -2,12 +2,13 @@
 #include "scena15_00.h"
 #include "menu/save_data.h"
 
-static void func_801FDB84(void);
+/* func_801FDB84 */
+static void Scene_TickCollapsePulse(void);
 static void Scene_ShakeCameraY(s32 shift);
 
 /* Scene 15's step script: the rooftop approach, the battle and the world-map return. */
 /* func_801FCBAC */
-MATCH void Scene_Mode6Run(void) {
+MATCH void Scene_RunMyriaBattle(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
@@ -69,7 +70,7 @@ MATCH void Scene_Mode6Run(void) {
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
-            if (g_SpawnedActors[D_801FE748].header.flags & 1) {
+            if (g_SpawnedActors[g_SceneActorSlot].header.flags & 1) {
                 break;
             }
             g_ScenarioState.timer    = 0x1E;
@@ -128,7 +129,7 @@ MATCH void Scene_Mode6Run(void) {
             g_ScenarioState.sub_step = 0xD;
             break;
         case 13:
-            if (g_SpawnedActors[D_801FE748].header.flags & 1) {
+            if (g_SpawnedActors[g_SceneActorSlot].header.flags & 1) {
                 break;
             }
             Game_BattleStartScripted(0x37);
@@ -162,8 +163,8 @@ MATCH void Scene_Mode6Run(void) {
             if (--g_ScenarioState.timer != 0) {
                 break;
             }
-            D_801FE74C = 0;
-            func_801FDB84();
+            g_ScenePulseTimer = 0;
+            Scene_TickCollapsePulse();
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
             g_ScenarioState.timer    = 0x3C;
             g_ScenarioState.sub_step = 0x12;
@@ -173,21 +174,21 @@ MATCH void Scene_Mode6Run(void) {
                 g_ScriptVars[0]          = 2;
                 g_ScenarioState.sub_step = 0x13;
             }
-            func_801FDB84();
+            Scene_TickCollapsePulse();
             break;
         case 19:
             if (g_ScriptVars[0] == 0) {
                 g_ScenarioState.timer    = 0x3C;
                 g_ScenarioState.sub_step = 0x14;
             }
-            func_801FDB84();
+            Scene_TickCollapsePulse();
             break;
         case 20:
             if (--g_ScenarioState.timer == 0) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.sub_step = 0x15;
             }
-            func_801FDB84();
+            Scene_TickCollapsePulse();
             break;
         case 21:
             if (WINDOW_EFFECT_BUSY()) {
@@ -213,8 +214,8 @@ MATCH void Scene_Mode6Run(void) {
                 break;
             }
             SND_BGMRequest(0x5F);
-            D_801FE750 = 1;
-            D_801FE754 = 4;
+            g_SceneShakeActive = 1;
+            g_SceneShakeShift  = 4;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
             g_ScenarioState.timer    = 8;
             g_ScenarioState.sub_step = 0x18;
@@ -223,7 +224,7 @@ MATCH void Scene_Mode6Run(void) {
             if (--g_ScenarioState.timer != 0) {
                 break;
             }
-            D_801FE750               = 0;
+            g_SceneShakeActive       = 0;
             g_ScenarioState.sub_step = 0x19;
             g_ScriptVars[0]++;
             break;
@@ -232,8 +233,8 @@ MATCH void Scene_Mode6Run(void) {
                 break;
             }
             SND_BGMPlay(0x5F, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-            D_801FE750               = 1;
-            D_801FE754               = 3;
+            g_SceneShakeActive       = 1;
+            g_SceneShakeShift        = 3;
             g_ScenarioState.sub_step = 0x1A;
             break;
         case 26:
@@ -402,7 +403,7 @@ MATCH void Scene_Mode6Run(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            D_801FE754               = 3;
+            g_SceneShakeShift        = 3;
             g_ScenarioState.sub_step = 0x30;
             break;
         case 48:
@@ -468,15 +469,16 @@ MATCH void Scene_Mode6Run(void) {
             Scene_RequestChapterAdvance();
             break;
     }
-    Scene_ShakeCameraY(D_801FE754);
+    Scene_ShakeCameraY(g_SceneShakeShift);
 }
 
-MATCH static void func_801FDB84(void) {
-    if (D_801FE74C == 0) {
-        g_ScriptVars[1] = 1;
-        D_801FE74C      = (RANDOM_MOD(38) + 42) / 2;
+/* func_801FDB84 */
+MATCH static void Scene_TickCollapsePulse(void) {
+    if (g_ScenePulseTimer == 0) {
+        g_ScriptVars[1]   = 1;
+        g_ScenePulseTimer = (RANDOM_MOD(38) + 42) / 2;
     } else {
-        D_801FE74C--;
+        g_ScenePulseTimer--;
     }
 }
 
@@ -484,8 +486,8 @@ MATCH static void func_801FDB84(void) {
 MATCH static void Scene_ShakeCameraY(s32 shift) {
     s32 offset;
 
-    if (D_801FE750 != 0) {
-        offset                   = D_801FE6E8[g_FrameCount & 0x3];
+    if (g_SceneShakeActive != 0) {
+        offset                   = g_SceneShakeOffsets[g_FrameCount & 0x3];
         g_AreaCameraRefreshCount = 2;
         g_AreaCameraOffsetY += offset << shift;
     }
@@ -517,7 +519,7 @@ MATCH s32 Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link) {
 MATCH static void Scene_ShowEntityMessage(Actor* entity) {
     u8 message;
 
-    message = D_801FE71C[entity->callback_index];
+    message = g_CampCharacterIds[entity->callback_index];
     if (g_GameAreaId == AREA_ID_DESERT_CAMP_SECOND) {
         UI_MessageStartArea(func_801F326C(message));
     } else {
@@ -527,14 +529,14 @@ MATCH static void Scene_ShowEntityMessage(Actor* entity) {
 }
 
 /* func_801FDE2C */
-MATCH static void Scene_Mode3BeginAtStep50(void) {
+MATCH static void Scene_BeginDaunaVision(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 3;
     g_ScenarioState.sub_step = 0x32;
 }
 
 /* func_801FDE64 */
-MATCH static void Scene_SetFlag13AndSetupParty11AndAdvanceActor(void* entity) {
+MATCH static void Scene_TalkReiRoom(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -545,7 +547,7 @@ MATCH static void Scene_SetFlag13AndSetupParty11AndAdvanceActor(void* entity) {
 }
 
 /* func_801FDEB4 */
-MATCH static void Scene_SetFlag14AndSetupParty12AndAdvanceActor(void* entity) {
+MATCH static void Scene_TalkGarrRoom(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -556,7 +558,7 @@ MATCH static void Scene_SetFlag14AndSetupParty12AndAdvanceActor(void* entity) {
 }
 
 /* func_801FDF04 */
-MATCH static void Scene_SetFlag12AndAdvanceActor(void* entity) {
+MATCH static void Scene_TalkNinaRoom(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -566,7 +568,7 @@ MATCH static void Scene_SetFlag12AndAdvanceActor(void* entity) {
 }
 
 /* func_801FDF4C */
-MATCH static void Scene_SetFlag16AndSetupParty14AndAdvanceActor(void* entity) {
+MATCH static void Scene_TalkMomoRoom(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -577,7 +579,7 @@ MATCH static void Scene_SetFlag16AndSetupParty14AndAdvanceActor(void* entity) {
 }
 
 /* func_801FDF9C */
-MATCH static void Scene_SetFlag15AndSetupParty13AndAdvanceActor(void* entity) {
+MATCH static void Scene_TalkPecoRoom(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -588,7 +590,7 @@ MATCH static void Scene_SetFlag15AndSetupParty13AndAdvanceActor(void* entity) {
 }
 
 /* func_801FDFEC */
-MATCH static void Scene_ActivateScriptAndAdvanceActor(void* entity) {
+MATCH static void Scene_AdvanceRoomActor(void* entity) {
     Actor* actor;
 
     actor = entity;
