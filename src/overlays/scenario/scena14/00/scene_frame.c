@@ -192,9 +192,9 @@ MATCH void func_801F7960(void) {
     row = 0;
     do {
         col      = 0;
-        row_base = AREA_PALETTE_WORK + (row & BYTE_MASK) * AREA_PALETTE_ROW;
+        row_base = (u32)g_AreaPaletteCopy[row & BYTE_MASK];
         do {
-            cell    = MEM_PTR(u16, (col & HALF_MASK) * 2 + row_base);
+            cell    = (u16*)((col & HALF_MASK) * 2 + row_base);
             color   = *cell;
             red     = PSX_COLOR_R(color);
             rgb     = color & HALF_MASK;

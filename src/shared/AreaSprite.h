@@ -14,6 +14,7 @@ typedef struct AreaSprite {
     VECTOR  normal;
     u16     half_size;
     u8      unk_26;
+    u8      pad_27;
 } AreaSprite;
 
 ASSERT_OFFSET(AreaSprite, origin, 0x04);

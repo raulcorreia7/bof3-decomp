@@ -88,22 +88,22 @@ MATCH void BMagic_MeteorStrikeStart(void) {
     SELF(PartyMember)->vars[1]     = 0;
     SELF(PartyMember)->vars[5]     = 0x300000;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->unk_25       = 0x1D;
-    SELF(PartyMember)->unk_26       = 0;
-    SELF(PartyMember)->unk_27       = 0x1A;
-    SELF(PartyMember)->unk_28       = 1;
-    SELF(PartyMember)->scale.x      = 0x10000;
-    SELF(PartyMember)->scale.y      = 0x10000;
-    SELF(PartyMember)->unk_48       = 0;
-    SELF(PartyMember)->unk_5D       = 0;
-    SELF(PartyMember)->unk_5E       = 0;
-    SELF(PartyMember)->unk_5F       = 0;
-    SELF(PartyMember)->unk_5C       = 0;
-    SELF(PartyMember)->unk_2A       = 0;
-    SELF(PartyMember)->unk_29       = 4;
-    SELF(PartyMember)->unk_2C.value = 0;
-    SELF(PartyMember)->unk_2B       = 0;
-    SELF(PartyMember)->unk_24       = 0;
+    SELF(PartyMember)->unk_25           = 0x1D;
+    SELF(PartyMember)->unk_26           = 0;
+    SELF(PartyMember)->unk_27           = 0x1A;
+    SELF(PartyMember)->unk_28           = 1;
+    SELF(PartyMember)->scale.x          = 0x10000;
+    SELF(PartyMember)->scale.y          = 0x10000;
+    SELF(PartyMember)->unk_48           = 0;
+    SELF(PartyMember)->tint.bytes.rgb.r = 0;
+    SELF(PartyMember)->tint.bytes.rgb.g = 0;
+    SELF(PartyMember)->tint.bytes.rgb.b = 0;
+    SELF(PartyMember)->tint.bytes.flags = 0;
+    SELF(PartyMember)->unk_2A           = 0;
+    SELF(PartyMember)->unk_29           = 4;
+    SELF(PartyMember)->unk_2C.value     = 0;
+    SELF(PartyMember)->unk_2B           = 0;
+    SELF(PartyMember)->unk_24           = 0;
     Script_Select(0);
     SELF(PartyMember)->pick.vars   = 0;
     SELF(PartyMember)->param.timer = 0;
@@ -148,15 +148,15 @@ MATCH void BMagic_MeteorStrikeFall(void) {
     do {
         slot = BMagic_AllocEffect();
         if (slot != GAME_NONE) {
-            battler                                = g_BattleEffectBattler;
-            BMAGIC_EFFECT_SLOTS[slot].header.mode  = BMAGIC_METEOR_STRIKE_SLOT_FRAGMENT;
-            BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
-            index                                  = i;
-            shade                                  = g_BMagicMeteorStrikeFragmentTints[index >> 3];
-            BMAGIC_EFFECT_SLOTS[slot].param.timer  = index & 7;
-            BMAGIC_EFFECT_SLOTS[slot].arg.count    = (index >> 3) * 3 + 1;
-            BMAGIC_EFFECT_SLOTS[slot].unk_5D       = shade;
-            BMAGIC_EFFECT_SLOTS[slot].timer        = g_BMagicMeteorWaveTimers[index >> 3];
+            battler                                    = g_BattleEffectBattler;
+            BMAGIC_EFFECT_SLOTS[slot].header.mode      = BMAGIC_METEOR_STRIKE_SLOT_FRAGMENT;
+            BMAGIC_EFFECT_SLOTS[slot].target.party     = battler;
+            index                                      = i;
+            shade                                      = g_BMagicMeteorStrikeFragmentTints[index >> 3];
+            BMAGIC_EFFECT_SLOTS[slot].param.timer      = index & 7;
+            BMAGIC_EFFECT_SLOTS[slot].arg.count        = (index >> 3) * 3 + 1;
+            BMAGIC_EFFECT_SLOTS[slot].tint.bytes.rgb.r = shade;
+            BMAGIC_EFFECT_SLOTS[slot].timer            = g_BMagicMeteorWaveTimers[index >> 3];
             g_BattleEffectBattler->param.timer += 1;
         }
         i++;
@@ -183,10 +183,10 @@ MATCH void BMagic_MeteorStrikeEnd(void) {
     if (timer_next != 0) {
         SELF(PartyMember)->timer = timer_next - 2;
     }
-    SELF(PartyMember)->unk_5D -= 8;
-    SELF(PartyMember)->unk_5E -= 8;
-    SELF(PartyMember)->unk_5F -= 8;
-    if ((s8)SELF(PartyMember)->unk_5D == -0x80) {
+    SELF(PartyMember)->tint.bytes.rgb.r -= 8;
+    SELF(PartyMember)->tint.bytes.rgb.g -= 8;
+    SELF(PartyMember)->tint.bytes.rgb.b -= 8;
+    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == -0x80) {
         g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }

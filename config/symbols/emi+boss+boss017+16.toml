@@ -2,6 +2,7 @@
 Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again.", alias = true }
 g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
+Boss_InitEnemyScript = { addr = 0x800C1848, type = "func", source = "Sets the boss script, mode handler, and sound ids, then enters stance mode." }
 Boss_RunStep = { addr = 0x800C18A0, type = "func", source = "body runs the table the task step byte selects" }
 Boss_EndDefeat = { addr = 0x800C18E4, type = "func", source = "Defeats the boss with Battle_DefeatEnemy (banks its EXP and Zenny, counts it off and sets BATTLE_RESULT_VICTORY for the last enemy), flags the enemy to skip its action step, unhides the actor and sets header.mode (byte 0x01) to 3 with the step cleared in boss017." }
 Boss_EnemyScriptMode = { addr = 0x800C1964, type = "func", source = "same body as the named Boss_EnemyScriptMode" }

@@ -189,10 +189,7 @@ typedef struct PartyMember {
     s32                 unk_54;
     u16                 unk_58;
     u16                 unk_5A;
-    u8                  unk_5C;
-    u8                  unk_5D;
-    u8                  unk_5E;
-    u8                  unk_5F;
+    ActorTint           tint;
     s32                 unk_60; /* +0x60 the cell Area_AddGridActor stores the rotation in; bmagic effects read its low halfword */
     s32                 unk_64; /* +0x64 the offset magic109 sweeps between -0x7F and 0x80 in steps of 8 */
     u8                  pad_68[8];
@@ -234,6 +231,7 @@ ASSERT_OFFSET(PartyMember, unk_29, 0x29);
 ASSERT_OFFSET(PartyMember, unk_2C, 0x2C);
 ASSERT_OFFSET(PartyMember, depth, 0x32);
 ASSERT_OFFSET(PartyMember, pos, 0x34);
+ASSERT_OFFSET(PartyMember, tint, 0x5C);
 ASSERT_OFFSET(PartyMember, unk_60, 0x60);
 ASSERT_OFFSET(PartyMember, speed, 0x70);
 ASSERT_OFFSET(PartyMember, chr, 0x74);

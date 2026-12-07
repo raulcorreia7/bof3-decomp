@@ -152,7 +152,7 @@ MATCH static void func_801F3224(void) {
     u8* row;
     u16 i;
 
-    row = MEM_PTR(u8, 0x800E7500u);
+    row = AREA_WORK_AS(u8) + 0x2D00;
     for (i = 0; i < D_801F4FD4; i++) {
         *row = 3;
         row += 12;
@@ -375,29 +375,33 @@ MATCH static void Area_GaistPulseWaitBattle(void) {
     Area_GaistDrawPulse(0x80, 0x40, 1, 0);
 }
 
+static inline u32 Area_GaistStateWord(Actor* actor) {
+    return *(u32*)actor->vel.x;
+}
+
 MATCH static void func_801F3B84(void) {
     s32 arg;
 
     if (g_GameEntryState == GAME_MODE_BATTLE && g_GameEntrySubstate != g_GameEntryState) {
         SELF(Actor)->header.step -= 1;
     }
-    if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x20800) {
+    if ((Area_GaistStateWord(SELF(Actor)) & 0xFFFF00) == 0x20800) {
         SELF(Actor)->header.step = 4;
     }
-    if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x10600) {
+    if ((Area_GaistStateWord(SELF(Actor)) & 0xFFFF00) == 0x10600) {
         SELF(Actor)->header.step = 6;
     }
-    if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x20600) {
+    if ((Area_GaistStateWord(SELF(Actor)) & 0xFFFF00) == 0x20600) {
         SELF(Actor)->header.step = 6;
     }
-    if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x30600) {
+    if ((Area_GaistStateWord(SELF(Actor)) & 0xFFFF00) == 0x30600) {
         SELF(Actor)->header.step = 5;
     }
-    if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x40600) {
+    if ((Area_GaistStateWord(SELF(Actor)) & 0xFFFF00) == 0x40600) {
         SELF(Actor)->header.step = 3;
     }
     arg = 0x80;
-    if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x10300) {
+    if ((Area_GaistStateWord(SELF(Actor)) & 0xFFFF00) == 0x10300) {
         arg = (g_Battle.blink * 6 + 0x3F) & 0xF8;
     }
     Area_GaistDrawPulse(arg, 0x40, 1, 0);
@@ -415,7 +419,7 @@ MATCH static void func_801F3D14(void) {
 }
 
 MATCH static void func_801F3D94(void) {
-    if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) != 0x20800) {
+    if ((Area_GaistStateWord(SELF(Actor)) & 0xFFFF00) != 0x20800) {
         SELF(Actor)->header.step = 2;
     }
     Area_GaistDrawPulse(0xE0, 0x70, 2, 0);
@@ -448,7 +452,7 @@ MATCH static void func_801F3E7C(void) {
     s32 x;
     s32 y;
 
-    if ((MEM(s32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x30600) {
+    if (((s32)Area_GaistStateWord(SELF(Actor)) & 0xFFFF00) == 0x30600) {
         SELF(Actor)->timer       = 0;
         SELF(Actor)->header.step = 5;
         Area_GaistPulseStep();

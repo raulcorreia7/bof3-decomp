@@ -248,7 +248,7 @@ MATCH static void SYS_PrepareFrame(void) {
         index++;
     } while (index < 56);
 
-    g_SysSectorBuffer = MEM_PTR(void, AREA_WORK);
+    g_SysSectorBuffer = AREA_WORK_AS(void);
     g_GfxUploadCursor = AREA_CODE_BASE;
 }
 

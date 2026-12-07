@@ -63,11 +63,11 @@ MATCH static void BMagic_ThundrStrikeTint(void) {
 
     if (SELF(PartyMember)->param.timer < 2) {
         BMAGIC_SELECT_TARGET_BATTLER();
-        SELF(PartyMember)->unk_5D = D_801EFE10[SELF(PartyMember)->pick.variant * 3];
-        SELF(PartyMember)->unk_5E = g_BMagicThundrStrikeTintG[SELF(PartyMember)->pick.variant * 3];
-        SELF(PartyMember)->unk_5F = g_BMagicThundrStrikeTintB[SELF(PartyMember)->pick.variant * 3];
+        SELF(PartyMember)->tint.bytes.rgb.r = D_801EFE10[SELF(PartyMember)->pick.variant * 3];
+        SELF(PartyMember)->tint.bytes.rgb.g = g_BMagicThundrStrikeTintG[SELF(PartyMember)->pick.variant * 3];
+        SELF(PartyMember)->tint.bytes.rgb.b = g_BMagicThundrStrikeTintB[SELF(PartyMember)->pick.variant * 3];
         GFX_PaletteFreeFadeTarget(battler);
-        SELF(PartyMember)->timer = GFX_PaletteAllocFade(battler, (s8)SELF(PartyMember)->unk_5D, (s8)SELF(PartyMember)->unk_5E, (s8)SELF(PartyMember)->unk_5F, 0);
+        SELF(PartyMember)->timer = GFX_PaletteAllocFade(battler, (s8)SELF(PartyMember)->tint.bytes.rgb.r, (s8)SELF(PartyMember)->tint.bytes.rgb.g, (s8)SELF(PartyMember)->tint.bytes.rgb.b, 0);
         Battle_SelectActiveBattlerScript(4, 0);
         g_BattleEffectBattler->header.flags &= ~ACTOR_FLAG_HIDDEN;
         Battle_ApplyDamageFlags(LOBU(g_Battle.target_selector), 0x20);
@@ -103,19 +103,19 @@ MATCH static void BMagic_ThundrStrikeFade(void) {
         Effect_DrawScreenFade();
         SELF(PartyMember)->arg.count += 4;
     }
-    if ((s8)SELF(PartyMember)->unk_5D != 0) {
-        SELF(PartyMember)->unk_5D -= 2;
+    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r != 0) {
+        SELF(PartyMember)->tint.bytes.rgb.r -= 2;
     }
-    if ((s8)SELF(PartyMember)->unk_5E != 0) {
-        SELF(PartyMember)->unk_5E -= 2;
+    if ((s8)SELF(PartyMember)->tint.bytes.rgb.g != 0) {
+        SELF(PartyMember)->tint.bytes.rgb.g -= 2;
     }
-    if ((s8)SELF(PartyMember)->unk_5F != 0) {
-        SELF(PartyMember)->unk_5F -= 2;
+    if ((s8)SELF(PartyMember)->tint.bytes.rgb.b != 0) {
+        SELF(PartyMember)->tint.bytes.rgb.b -= 2;
     }
-    g_PaletteFades[SELF(PartyMember)->timer].offset.r = SELF(PartyMember)->unk_5D;
-    g_PaletteFades[SELF(PartyMember)->timer].offset.g = SELF(PartyMember)->unk_5E;
-    g_PaletteFades[SELF(PartyMember)->timer].offset.b = SELF(PartyMember)->unk_5F;
-    if ((LOWU(SELF(PartyMember)->unk_5C) & ~0xFF) == 0) {
+    g_PaletteFades[SELF(PartyMember)->timer].offset.r = SELF(PartyMember)->tint.bytes.rgb.r;
+    g_PaletteFades[SELF(PartyMember)->timer].offset.g = SELF(PartyMember)->tint.bytes.rgb.g;
+    g_PaletteFades[SELF(PartyMember)->timer].offset.b = SELF(PartyMember)->tint.bytes.rgb.b;
+    if ((LOWU(SELF(PartyMember)->tint.bytes.flags) & ~0xFF) == 0) {
         BMAGIC_SELECT_TARGET_BATTLER();
         GFX_PaletteFreeFadeTarget(battler);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
@@ -268,14 +268,14 @@ MATCH static void BMagic_ThundrStrikePlaceAtActor(void) {
         SELF(PartyMember)->unk_28 = 0;
         SELF(PartyMember)->unk_24 = 4;
     }
-    SELF(PartyMember)->unk_5D       = 0;
-    SELF(PartyMember)->unk_5E       = 0;
-    SELF(PartyMember)->unk_5F       = 0;
-    SELF(PartyMember)->unk_5C       = 0;
-    SELF(PartyMember)->unk_2A       = 0;
-    SELF(PartyMember)->unk_29       = 4;
-    SELF(PartyMember)->unk_2C.value = 0;
-    SELF(PartyMember)->unk_2B       = 1;
+    SELF(PartyMember)->tint.bytes.rgb.r = 0;
+    SELF(PartyMember)->tint.bytes.rgb.g = 0;
+    SELF(PartyMember)->tint.bytes.rgb.b = 0;
+    SELF(PartyMember)->tint.bytes.flags = 0;
+    SELF(PartyMember)->unk_2A           = 0;
+    SELF(PartyMember)->unk_29           = 4;
+    SELF(PartyMember)->unk_2C.value     = 0;
+    SELF(PartyMember)->unk_2B           = 1;
     Script_Select(0);
     SELF(PartyMember)->arg.vars = g_BMagicThundrStrikePlaceAtActorStepHandlers[SELF(PartyMember)->pick.variant];
     SELF(PartyMember)->header.step += 1;

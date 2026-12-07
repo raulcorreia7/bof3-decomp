@@ -44,21 +44,21 @@ MATCH static void BMagic_MonopolizeStarPlace(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        angle_cell                     = &g_ScratchPad.cells.halves[2];
-        phase                          = SELF(PartyMember)->param.timer & 0xF;
-        *angle_cell                    = phase << 8;
+        angle_cell                          = &g_ScratchPad.cells.halves[2];
+        phase                               = SELF(PartyMember)->param.timer & 0xF;
+        *angle_cell                         = phase << 8;
         /* kept: (s16) types the rsin angle; without it GCC folds the two shifts. */
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin((s16)(phase << 8)), 0x8000);
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(*angle_cell), 0x8000);
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-        entry                          = RANDOM_MASK(7) * 3;
-        SELF(PartyMember)->unk_5D      = D_801EF700[entry];
-        SELF(PartyMember)->unk_5E      = D_801EF700[entry + 1];
-        SELF(PartyMember)->unk_5F      = D_801EF700[entry + 2];
-        SELF(PartyMember)->vars[2]     = 0x80;
-        SELF(PartyMember)->vars[5]     = -8;
-        SELF(PartyMember)->arg.count   = 1;
-        SELF(PartyMember)->timer       = 16;
+        SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin((s16)(phase << 8)), 0x8000);
+        SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(*angle_cell), 0x8000);
+        SELF(PartyMember)->pos.z.fixed      = g_BattleEffectBattler->pos.z.fixed;
+        entry                               = RANDOM_MASK(7) * 3;
+        SELF(PartyMember)->tint.bytes.rgb.r = D_801EF700[entry];
+        SELF(PartyMember)->tint.bytes.rgb.g = D_801EF700[entry + 1];
+        SELF(PartyMember)->tint.bytes.rgb.b = D_801EF700[entry + 2];
+        SELF(PartyMember)->vars[2]          = 0x80;
+        SELF(PartyMember)->vars[5]          = -8;
+        SELF(PartyMember)->arg.count        = 1;
+        SELF(PartyMember)->timer            = 16;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -110,9 +110,9 @@ MATCH static void BMagic_MonopolizeStarDraw(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 2;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count * 4;
-    g_ScratchPad.cells.halves[3] = (s8)SELF(PartyMember)->unk_5D * SELF(PartyMember)->timer;
-    g_ScratchPad.cells.halves[4] = (s8)SELF(PartyMember)->unk_5E * SELF(PartyMember)->timer;
-    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->unk_5F * SELF(PartyMember)->timer;
+    g_ScratchPad.cells.halves[3] = (s8)SELF(PartyMember)->tint.bytes.rgb.r * SELF(PartyMember)->timer;
+    g_ScratchPad.cells.halves[4] = (s8)SELF(PartyMember)->tint.bytes.rgb.g * SELF(PartyMember)->timer;
+    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.bytes.rgb.b * SELF(PartyMember)->timer;
     for (i = 0; i < 10; i += 2) {
         prim = GFX_CURSOR(POLY_F4);
         SetPolyF4(prim);

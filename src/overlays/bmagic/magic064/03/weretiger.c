@@ -747,7 +747,7 @@ MATCH static void BMagic_ProjectCell(s32 px, s32 py, AreaCell* out) {
     y = g_AreaTileOriginY + px / 2 - py;
 
     if (x > 0) {
-        buffer = MEM_PTR(u8, 0x80104000u);
+        buffer = (u8*)AREA_MAP_BUNDLE;
         width  = buffer[0];
         if (x < width - 1) {
             if (y > 0) {

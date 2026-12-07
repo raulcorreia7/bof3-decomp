@@ -20,6 +20,10 @@ typedef struct XASubheader {
     u8 coding;  /* 0x03 bit 0: stereo; bit 2: 18.9 kHz rate */
 } XASubheader;
 
+ASSERT_OFFSET(XASubheader, file, 0x00);
+ASSERT_OFFSET(XASubheader, channel, 0x01);
+ASSERT_OFFSET(XASubheader, submode, 0x02);
+ASSERT_OFFSET(XASubheader, coding, 0x03);
 ASSERT_SIZE(XASubheader, STR_XA_SUBHEADER_SIZE);
 
 #endif

@@ -79,6 +79,11 @@ typedef struct EMITocEntry {
     u16 padding;    /* 0x0e EMI_TOC_ENTRY_PAD */
 } EMITocEntry;
 
+ASSERT_OFFSET(EMITocEntry, size, 0x00);
+ASSERT_OFFSET(EMITocEntry, load_arg, 0x04);
+ASSERT_OFFSET(EMITocEntry, first_word, 0x08);
+ASSERT_OFFSET(EMITocEntry, type, 0x0C);
+ASSERT_OFFSET(EMITocEntry, padding, 0x0E);
 ASSERT_SIZE(EMITocEntry, EMI_TOC_ENTRY_SIZE);
 
 #endif

@@ -70,28 +70,28 @@ MATCH static void BMagic_CombustionActorPlace(void) {
     PartyMember* work;
 
     if (--SELF(PartyMember)->arg.count == 0) {
-        SELF(PartyMember)->vars[2]      = TO_COORD(0x780);
-        SELF(PartyMember)->vars[5]      = TO_COORD(96);
-        SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->vars[2];
-        SELF(PartyMember)->unk_25       = 0x1D;
-        SELF(PartyMember)->unk_26       = 0;
-        SELF(PartyMember)->unk_27       = 0x1A;
-        SELF(PartyMember)->unk_28       = 1;
-        work                            = SELF(PartyMember);
-        work->unk_48                    = 2;
-        work->scale.x                   = 0x10000;
-        work->scale.y                   = 0x10000;
-        SELF(PartyMember)->unk_5D       = 0;
-        SELF(PartyMember)->unk_5E       = 0;
-        SELF(PartyMember)->unk_5F       = 0;
-        SELF(PartyMember)->unk_5C       = 0;
-        SELF(PartyMember)->unk_2A       = 0;
-        SELF(PartyMember)->unk_29       = 4;
-        SELF(PartyMember)->unk_2C.value = 0;
-        SELF(PartyMember)->unk_2B       = 1;
-        SELF(PartyMember)->unk_24       = 0;
+        SELF(PartyMember)->vars[2]          = TO_COORD(0x780);
+        SELF(PartyMember)->vars[5]          = TO_COORD(96);
+        SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed;
+        SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed;
+        SELF(PartyMember)->pos.z.fixed      = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->vars[2];
+        SELF(PartyMember)->unk_25           = 0x1D;
+        SELF(PartyMember)->unk_26           = 0;
+        SELF(PartyMember)->unk_27           = 0x1A;
+        SELF(PartyMember)->unk_28           = 1;
+        work                                = SELF(PartyMember);
+        work->unk_48                        = 2;
+        work->scale.x                       = 0x10000;
+        work->scale.y                       = 0x10000;
+        SELF(PartyMember)->tint.bytes.rgb.r = 0;
+        SELF(PartyMember)->tint.bytes.rgb.g = 0;
+        SELF(PartyMember)->tint.bytes.rgb.b = 0;
+        SELF(PartyMember)->tint.bytes.flags = 0;
+        SELF(PartyMember)->unk_2A           = 0;
+        SELF(PartyMember)->unk_29           = 4;
+        SELF(PartyMember)->unk_2C.value     = 0;
+        SELF(PartyMember)->unk_2B           = 1;
+        SELF(PartyMember)->unk_24           = 0;
         Script_Select(0U);
         SELF(PartyMember)->arg.count = 0x10;
         SELF(PartyMember)->header.step += 1;
@@ -141,11 +141,11 @@ MATCH static void BMagic_CombustionActorSpawnWave(void) {
         g_BattleEffects[slot].target.party = work;
         g_BattleEffectBattler->param.timer += 1;
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(PartyMember)->unk_5C    = 1;
-        SELF(PartyMember)->unk_5D    = 0x40;
-        SELF(PartyMember)->unk_5E    = 0x40;
-        SELF(PartyMember)->unk_5F    = 0x40;
-        SELF(PartyMember)->arg.count = 12;
+        SELF(PartyMember)->tint.bytes.flags = 1;
+        SELF(PartyMember)->tint.bytes.rgb.r = 0x40;
+        SELF(PartyMember)->tint.bytes.rgb.g = 0x40;
+        SELF(PartyMember)->tint.bytes.rgb.b = 0x40;
+        SELF(PartyMember)->arg.count        = 12;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -157,11 +157,11 @@ static void BMagic_CombustionDrawShadow(void);
 
 /* func_801EF4F0 */
 MATCH static void BMagic_CombustionActorFade(void) {
-    SELF(PartyMember)->unk_5D -= 0x10;
-    SELF(PartyMember)->unk_5E -= 0x10;
-    SELF(PartyMember)->unk_5F -= 0x10;
+    SELF(PartyMember)->tint.bytes.rgb.r -= 0x10;
+    SELF(PartyMember)->tint.bytes.rgb.g -= 0x10;
+    SELF(PartyMember)->tint.bytes.rgb.b -= 0x10;
     SELF(PartyMember)->scale.x += 0x1800;
-    if ((s8)SELF(PartyMember)->unk_5D == -0x80) {
+    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == -0x80) {
         g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }

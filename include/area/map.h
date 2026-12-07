@@ -327,6 +327,10 @@ typedef struct WorldMapPoint {
     u8 type;    /* 0x03 */
 } WorldMapPoint;
 
+ASSERT_OFFSET(WorldMapPoint, x, 0x00);
+ASSERT_OFFSET(WorldMapPoint, y, 0x01);
+ASSERT_OFFSET(WorldMapPoint, area_id, 0x02);
+ASSERT_OFFSET(WorldMapPoint, type, 0x03);
 ASSERT_SIZE(WorldMapPoint, 4);
 
 #endif

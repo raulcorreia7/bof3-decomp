@@ -21,10 +21,10 @@ MATCH static void BMagic_KyrieTask(void) {
     count = 0;
     do {
         if (BMAGIC_EFFECT_SLOTS[(u8)count].header.flags & 0x1) {
-            saved_work            = SELF(PartyMember);
-            saved_active          = g_BattleEffectBattler;
-            swap                  = BMAGIC_EFFECT_SLOTS[(u8)count].target.party;
-            g_Self                = MEM_PTR(PartyMember, &BMAGIC_EFFECT_SLOTS[(u8)count]);
+            saved_work   = SELF(PartyMember);
+            saved_active = g_BattleEffectBattler;
+            swap         = BMAGIC_EFFECT_SLOTS[(u8)count].target.party;
+            SELF_SET(&BMAGIC_EFFECT_SLOTS[(u8)count]);
             g_BattleEffectBattler = swap;
             BMagic_KyrieSlotUpdate();
             BMagic_KyrieMoteDraw();
@@ -242,16 +242,16 @@ MATCH static void BMagic_KyrieMoteStart(void) {
     SELF(PartyMember)->unk_27           = 0xA0;
     SELF(PartyMember)->unk_28           = 0;
     SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    tint                            = -0x40;
-    SELF(PartyMember)->unk_5D       = tint;
-    SELF(PartyMember)->unk_5E       = tint;
-    SELF(PartyMember)->unk_5F       = tint;
-    SELF(PartyMember)->unk_5C       = 1;
-    SELF(PartyMember)->unk_2A       = 0;
-    SELF(PartyMember)->unk_29       = 3;
-    SELF(PartyMember)->unk_24       = 4;
-    SELF(PartyMember)->unk_2C.value = 0;
-    SELF(PartyMember)->unk_2B       = 0;
+    tint                                = -0x40;
+    SELF(PartyMember)->tint.bytes.rgb.r = tint;
+    SELF(PartyMember)->tint.bytes.rgb.g = tint;
+    SELF(PartyMember)->tint.bytes.rgb.b = tint;
+    SELF(PartyMember)->tint.bytes.flags = 1;
+    SELF(PartyMember)->unk_2A           = 0;
+    SELF(PartyMember)->unk_29           = 3;
+    SELF(PartyMember)->unk_24           = 4;
+    SELF(PartyMember)->unk_2C.value     = 0;
+    SELF(PartyMember)->unk_2B           = 0;
     Script_Select((RANDOM_MASK(1)) + 1);
     SELF(PartyMember)->timer = RANDOM_MASK(0x3F);
     SELF(PartyMember)->header.step += 1;
@@ -305,18 +305,18 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
         clut = getClut((SELF(PartyMember)->unk_27 & 0xF) << 4, (SELF(PartyMember)->unk_27 >> 4) + 0x1F0);
     }
     for (; count != 0; count--) {
-        tpage = getTPage(SELF(PartyMember)->unk_28 != 0, SELF(PartyMember)->unk_5C, 832, 256);
+        tpage = getTPage(SELF(PartyMember)->unk_28 != 0, SELF(PartyMember)->tint.bytes.flags, 832, 256);
         GFX_ADD_LAYER_DRAW_MODE((u8)SELF(PartyMember)->unk_29, tpage);
         prim = GFX_CURSOR(SPRT);
         SetSprt(prim);
         setWH(prim, g_BMagicKyrieSpriteSizes[cell[0] & 0xF][0], g_BMagicKyrieSpriteSizes[cell[0] & 0xF][1]);
         setUV0(prim, cell[3], SELF(PartyMember)->unk_26 + cell[4]);
         prim->clut = clut;
-        shade      = SELF(PartyMember)->unk_5D - 0x80;
+        shade      = SELF(PartyMember)->tint.bytes.rgb.r - 0x80;
         prim->r0   = shade;
-        shade      = SELF(PartyMember)->unk_5E - 0x80;
+        shade      = SELF(PartyMember)->tint.bytes.rgb.g - 0x80;
         prim->g0   = shade;
-        shade      = SELF(PartyMember)->unk_5F - 0x80;
+        shade      = SELF(PartyMember)->tint.bytes.rgb.b - 0x80;
         prim->b0   = shade;
         if ((cell[0] & 0x80) && (work = SELF(PartyMember), (u8)work->unk_2A != 0)) {
             setXY0(prim, work->screen_x.value - (s8)cell[1] - prim->w, work->screen_y.value + (s8)cell[2]);

@@ -32,6 +32,11 @@ typedef struct ReturnPoint {
     /* 0xB */ u8  facing;
 } ReturnPoint;
 
+ASSERT_OFFSET(ReturnPoint, x, 0x00);
+ASSERT_OFFSET(ReturnPoint, y, 0x04);
+ASSERT_OFFSET(ReturnPoint, area_id, 0x08);
+ASSERT_OFFSET(ReturnPoint, pending, 0x0A);
+ASSERT_OFFSET(ReturnPoint, facing, 0x0B);
 ASSERT_SIZE(ReturnPoint, 0xc);
 
 /* What the save slot list shows of a save, kept in the save block at SaveData.summary: the leader's name (frame

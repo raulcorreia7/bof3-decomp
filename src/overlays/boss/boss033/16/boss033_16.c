@@ -18,7 +18,8 @@ MATCH static void Boss_InitEnemyScript(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_RunStep.inc.c"
 
-MATCH static void func_800C18E4(void) {
+/* func_800C18E4 */
+MATCH static void Boss_SpawnDiveEffect(void) {
     u32    slot;
     s32    enemy;
     Cpy16* src;
@@ -52,7 +53,8 @@ MATCH static void func_800C18E4(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH static void func_800C1A58(void) {
+/* func_800C1A58 */
+MATCH static void Boss_PlayDiveSounds(void) {
     u8 timer;
 
     timer                    = SELF(PartyMember)->timer - 1;
@@ -80,9 +82,10 @@ MATCH static void Boss_DoNothing(void) {
 
 /* func_800C1B58 */
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_UpdateStep2.inc.c"
+#include "overlays/boss/shared/Boss_RunAltStep.inc.c"
 
-MATCH static void func_800C1B9C(void) {
+/* func_800C1B9C */
+MATCH static void Boss_StartFleeAnim(void) {
     Script_Select(0);
     SELF(Actor)->header.step++;
 }
@@ -108,14 +111,16 @@ MATCH static void func_800C1BD4(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
-MATCH static void func_800C1CDC(void) {
+/* func_800C1CDC */
+MATCH static void Boss_TriggerRetreat(void) {
     if (g_BattleCurrentEnemy->hp == 65535) {
         g_Battle.action_type = 3;
         SELF(Actor)->vars[1] = 0;
     }
 }
 
-MATCH static void func_800C1D14(void) {
+/* func_800C1D14 */
+MATCH static void Boss_CheckRetreatHP(void) {
     EnemyBattler* enemy = g_BattleCurrentEnemy;
     volatile u8*  flag;
     s32           remaining;
@@ -160,16 +165,18 @@ MATCH static void Boss_EndBattle(void) {
 
 /* func_800C1E2C */
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_UpdateModeEnemy2.inc.c"
+#include "overlays/boss/shared/Boss_RunPartnerMode.inc.c"
 
-MATCH static void func_800C1E70(void) {
-    D_800C27B4[SELF(Actor)->header.step]();
+/* func_800C1E70 */
+MATCH static void Boss_UpdateDiveEffect(void) {
+    g_BossDiveStepHandlers[SELF(Actor)->header.step]();
     if (SELF(Actor)->header.flags != 0) {
         Area_AddGridActor();
     }
 }
 
-MATCH static void func_800C1ED8(void) {
+/* func_800C1ED8 */
+MATCH static void Boss_InitDiveEffect(void) {
     Actor* work;
 
     work          = SELF(Actor);
@@ -179,14 +186,16 @@ MATCH static void func_800C1ED8(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH static void func_800C1F38(void) {
+/* func_800C1F38 */
+MATCH static void Boss_WaitDiveWindup(void) {
     if (Script_AnimStepOnce() != 0) {
         Script_Select(3);
         SELF(Actor)->header.step++;
     }
 }
 
-MATCH static void func_800C1F88(void) {
+/* func_800C1F88 */
+MATCH static void Boss_AscendDiveEffect(void) {
     Actor* work;
     u32    offset;
     u32    value;
@@ -257,7 +266,8 @@ MATCH static void func_800C20CC(void) {
     Script_AnimStepOnce();
 }
 
-MATCH static void func_800C2310(void) {
+/* func_800C2310 */
+MATCH static void Boss_StartDiveReturn(void) {
     volatile u8* battler;
     PartyMember* member;
     u8           index;
@@ -291,7 +301,8 @@ MATCH static void func_800C2310(void) {
     }
 }
 
-MATCH static void func_800C244C(void) {
+/* func_800C244C */
+MATCH static void Boss_ArcDiveReturn(void) {
     PartyMember* member;
 
     member = SELF(PartyMember);
@@ -306,7 +317,8 @@ MATCH static void func_800C244C(void) {
     Script_AnimStepOnce();
 }
 
-MATCH static void func_800C24DC(void) {
+/* func_800C24DC */
+MATCH static void Boss_EndDiveEffect(void) {
     PartyMember* saved;
     s32          index;
 
@@ -319,29 +331,31 @@ MATCH static void func_800C24DC(void) {
     Effect_Reset();
 }
 
-MATCH static void func_800C256C(void) {
-    D_800C27D0[SELF(Actor)->header.step]();
+/* func_800C256C */
+MATCH static void Boss_UpdateAfterimage(void) {
+    g_BossAfterimageStepHandlers[SELF(Actor)->header.step]();
     if (SELF(Actor)->header.flags != 0) {
         Area_AddGridActor();
     }
 }
 
-MATCH static void func_800C25D4(void) {
+/* func_800C25D4 */
+MATCH static void Boss_InitAfterimage(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
     work->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    work            = SELF(PartyMember);
-    work->unk_5C    = 3u;
-    work            = SELF(PartyMember);
-    work->unk_5D    = -(work->param.timer * 16);
-    work            = SELF(PartyMember);
-    work->unk_5F    = -(work->param.timer * 16);
-    work            = SELF(PartyMember);
-    work->unk_5E    = -(work->param.timer * 16);
-    work            = SELF(PartyMember);
-    work->arg.count = 8u;
-    work            = SELF(PartyMember);
+    work                   = SELF(PartyMember);
+    work->tint.bytes.flags = 3u;
+    work                   = SELF(PartyMember);
+    work->tint.bytes.rgb.r = -(work->param.timer * 16);
+    work                   = SELF(PartyMember);
+    work->tint.bytes.rgb.b = -(work->param.timer * 16);
+    work                   = SELF(PartyMember);
+    work->tint.bytes.rgb.g = -(work->param.timer * 16);
+    work                   = SELF(PartyMember);
+    work->arg.count        = 8u;
+    work                   = SELF(PartyMember);
     work->header.step++;
     Script_AnimStepOnce();
 }
@@ -350,12 +364,14 @@ MATCH static void func_800C25D4(void) {
 #include "shared/Effect_ShakeScreen.inc.c"
 
 /* D_800C278C */
-Callback g_BossStepHandlers[3]            = {func_800C18E4, func_800C1A58, func_800C1AF8};
+Callback g_BossStepHandlers[3]            = {Boss_SpawnDiveEffect, Boss_PlayDiveSounds, func_800C1AF8};
 /* D_800C2798 */
-Callback g_BossStep2Handlers[2]           = {func_800C1B9C, func_800C1BD4};
+Callback g_BossAltStepHandlers[2]         = {Boss_StartFleeAnim, func_800C1BD4};
 /* D_800C27A0 */
-Callback g_BossEnemyScriptModeHandlers[3] = {func_800C1CDC, func_800C1D14, Boss_DoNothing_800C1D68};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_TriggerRetreat, Boss_CheckRetreatHP, Boss_DoNothing_800C1D68};
 /* D_800C27AC */
-Callback g_BossModeEnemy2Handlers[2]      = {func_800C1E70, func_800C256C};
-Callback D_800C27B4[7]                    = {func_800C1ED8, func_800C1F38, func_800C1F88, func_800C20CC, func_800C2310, func_800C244C, func_800C24DC};
-Callback D_800C27D0[2]                    = {func_800C25D4, Effect_ShakeScreen};
+Callback g_BossPartnerModeHandlers[2]     = {Boss_UpdateDiveEffect, Boss_UpdateAfterimage};
+/* D_800C27B4 */
+Callback g_BossDiveStepHandlers[7]        = {Boss_InitDiveEffect, Boss_WaitDiveWindup, Boss_AscendDiveEffect, func_800C20CC, Boss_StartDiveReturn, Boss_ArcDiveReturn, Boss_EndDiveEffect};
+/* D_800C27D0 */
+Callback g_BossAfterimageStepHandlers[2]  = {Boss_InitAfterimage, Effect_ShakeScreen};

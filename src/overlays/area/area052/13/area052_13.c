@@ -135,7 +135,7 @@ MATCH static s32 Area_UpdateEffectRows(void) {
 
     active = 0;
     Camera_SetMatrix(&camera);
-    row = MEM_PTR(AreaEffectRow, AREA_WORK);
+    row = AREA_WORK_AS(AreaEffectRow);
     for (i = 0; i < 16; i++) {
         if (row->active != 0) {
             Area_EffectRowDraw(row);

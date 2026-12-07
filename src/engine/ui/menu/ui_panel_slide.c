@@ -32,7 +32,7 @@ MATCH void UI_PanelUpdateAction(void) {
 
     g_MenuActionStepHandlers[((MenuPanelTask*)g_UIPanelCurrent)->state]();
     task = (MenuPanelTask*)g_UIPanelCurrent;
-    func_801D5634(7, task->pos.vx, task->pos.vy, task->item_table, task->flags, task);
+    func_801D5634(7, task->pos.vx, task->pos.vy, (s32)task->item_table, task->flags, task);
 }
 
 /* func_801997EC */

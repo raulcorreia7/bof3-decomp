@@ -130,7 +130,7 @@ MATCH void Game_LeaderSwitchGather(void) {
                 Party_BattlersClearState(i & BYTE_MASK);
                 SELF(PartyMember)->header.mode = 3;
                 Actor_SetSemiTransparent();
-                SELF(PartyMember)->unk_5C = 1;
+                SELF(PartyMember)->tint.bytes.flags = 1;
             }
         next:
             count = g_PartySize;
@@ -222,8 +222,8 @@ MATCH void Game_LeaderSwitchPlaceMembers(void) {
             if (i != 0) {
                 Actor_SetSemiTransparent();
                 SELF(PartyMember)->header.flags &= 0xBF;
-                SELF(PartyMember)->unk_5C = 1;
-                SELF(PartyMember)->facing = g_Game.members[0].facing ^ 4;
+                SELF(PartyMember)->tint.bytes.flags = 1;
+                SELF(PartyMember)->facing           = g_Game.members[0].facing ^ 4;
             }
             if (!(g_Game.members[0].status.field.flags.unsigned_value & 1)) {
                 if (i != 0) {

@@ -70,16 +70,16 @@ MATCH static void BMagic_UpdateDragonBreath(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), step, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if ((g_FrameCount & 0x7) == 0) {
-            SELF(PartyMember)->unk_5D = RANDOM_MASK(1);
-            SELF(PartyMember)->unk_5E = RANDOM_MASK(3);
-            SELF(PartyMember)->unk_5F = RANDOM_MASK(3);
+            SELF(PartyMember)->tint.bytes.rgb.r = RANDOM_MASK(1);
+            SELF(PartyMember)->tint.bytes.rgb.g = RANDOM_MASK(3);
+            SELF(PartyMember)->tint.bytes.rgb.b = RANDOM_MASK(3);
         }
-        BMagic_DragonBreathDrawLeftBolt(SELF(PartyMember)->unk_5D + 3);
-        BMagic_DragonBreathDrawLeftBolt(SELF(PartyMember)->unk_5E + 7);
-        BMagic_DragonBreathDrawLeftBolt(11 - SELF(PartyMember)->unk_5F);
-        BMagic_DragonBreathDrawRightBolt(4 - SELF(PartyMember)->unk_5D);
-        BMagic_DragonBreathDrawRightBolt(SELF(PartyMember)->unk_5F + 8);
-        BMagic_DragonBreathDrawRightBolt(12 - SELF(PartyMember)->unk_5E);
+        BMagic_DragonBreathDrawLeftBolt(SELF(PartyMember)->tint.bytes.rgb.r + 3);
+        BMagic_DragonBreathDrawLeftBolt(SELF(PartyMember)->tint.bytes.rgb.g + 7);
+        BMagic_DragonBreathDrawLeftBolt(11 - SELF(PartyMember)->tint.bytes.rgb.b);
+        BMagic_DragonBreathDrawRightBolt(4 - SELF(PartyMember)->tint.bytes.rgb.r);
+        BMagic_DragonBreathDrawRightBolt(SELF(PartyMember)->tint.bytes.rgb.b + 8);
+        BMagic_DragonBreathDrawRightBolt(12 - SELF(PartyMember)->tint.bytes.rgb.g);
         BMagic_DrawDragonBreath();
     }
 }
@@ -109,18 +109,18 @@ MATCH static void BMagic_DragonBreathBeamAim(void) {
         Battle_ProjectRange();
         SELF(PartyMember)->screen_x.value += SELF(PartyMember)->vars[0];
         SELF(PartyMember)->screen_y.value += SELF(PartyMember)->vars[1];
-        D_1F800008[0]                  = SELF(PartyMember)->screen_x.value;
-        D_1F800008[1]                  = SELF(PartyMember)->screen_y.value;
-        SELF(PartyMember)->vars[2]     = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]);
-        SELF(PartyMember)->unk_5D      = RANDOM_MASK(1);
-        SELF(PartyMember)->unk_5E      = RANDOM_MASK(3);
-        SELF(PartyMember)->unk_5F      = RANDOM_MASK(3);
-        effect                         = SELF(PartyMember);
-        effect->pick.vars              = 0;
-        effect->vars[0]                = 0;
-        SELF(PartyMember)->param.timer = 0;
-        SELF(PartyMember)->arg.count   = 16;
-        SELF(PartyMember)->timer       = 0;
+        D_1F800008[0]                       = SELF(PartyMember)->screen_x.value;
+        D_1F800008[1]                       = SELF(PartyMember)->screen_y.value;
+        SELF(PartyMember)->vars[2]          = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]);
+        SELF(PartyMember)->tint.bytes.rgb.r = RANDOM_MASK(1);
+        SELF(PartyMember)->tint.bytes.rgb.g = RANDOM_MASK(3);
+        SELF(PartyMember)->tint.bytes.rgb.b = RANDOM_MASK(3);
+        effect                              = SELF(PartyMember);
+        effect->pick.vars                   = 0;
+        effect->vars[0]                     = 0;
+        SELF(PartyMember)->param.timer      = 0;
+        SELF(PartyMember)->arg.count        = 16;
+        SELF(PartyMember)->timer            = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }

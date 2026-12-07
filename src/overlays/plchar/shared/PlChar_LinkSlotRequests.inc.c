@@ -6,7 +6,7 @@ MATCH void PlChar_ClaimLinkSlot(void) {
         SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
         if (SELF(Actor)->param.actor_slot != GAME_NONE) {
             g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
-            g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = ACTOR_TYPE_FACING_PROBE;
+            g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = ACTOR_TYPE_FACING_CHECK;
         }
         /* FAKE: retail reads SND_SEPlay as void(s32). */
         ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);

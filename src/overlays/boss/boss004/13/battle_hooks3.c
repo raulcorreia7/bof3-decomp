@@ -1,18 +1,18 @@
 #include "boss004_13.h"
 
-static u8   Boss_RunBattleEventSet3(u32 mode);
-static void Boss_ChooseBattleEndingSet3(void);
-static void Boss_EndBattleSet3(void);
+static u8   Boss_RunThirdEvent(u32 mode);
+static void Boss_ChooseThirdEnding(void);
+static void Boss_EndThirdBattle(void);
 
-#include "overlays/boss/shared/Boss_InstallBattleHooksSet3.inc.c"
+#include "overlays/boss/shared/Boss_InstallThirdHooks.inc.c"
 
 /* func_800C2384 */
-MATCH static u8 Boss_RunBattleEventSet3(u32 mode) {
+MATCH static u8 Boss_RunThirdEvent(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
 }
 
 /* func_800C2524 */
-MATCH static void Boss_ChooseBattleEndingSet3(void) {
+MATCH static void Boss_ChooseThirdEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         g_Game.battle_order = 7;
         g_Battle.outcome.options |= 0x80;
@@ -28,7 +28,7 @@ MATCH static void Boss_ChooseBattleEndingSet3(void) {
 }
 
 /* func_800C25A4 */
-MATCH static void Boss_EndBattleSet3(void) {
+MATCH static void Boss_EndThirdBattle(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         Battle_ShowActorEntry(4);
         Battle_ShowActorEntry(5);

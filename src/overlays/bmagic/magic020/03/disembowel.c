@@ -183,11 +183,11 @@ MATCH static void BMagic_DisembowelLeadDim(void) {
         s8 tone;
 
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(PartyMember)->unk_5C = 1;
-        tone                      = -0x40;
-        SELF(PartyMember)->unk_5D = tone;
-        SELF(PartyMember)->unk_5E = tone;
-        SELF(PartyMember)->unk_5F = tone;
+        SELF(PartyMember)->tint.bytes.flags = 1;
+        tone                                = -0x40;
+        SELF(PartyMember)->tint.bytes.rgb.r = tone;
+        SELF(PartyMember)->tint.bytes.rgb.g = tone;
+        SELF(PartyMember)->tint.bytes.rgb.b = tone;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -197,10 +197,10 @@ MATCH static void BMagic_DisembowelLeadFade(void) {
     PartyMember* work;
     PartyMember* source;
 
-    SELF(PartyMember)->unk_5D -= 8;
-    SELF(PartyMember)->unk_5E -= 8;
-    SELF(PartyMember)->unk_5F -= 8;
-    if ((s8)SELF(PartyMember)->unk_5D == -128) {
+    SELF(PartyMember)->tint.bytes.rgb.r -= 8;
+    SELF(PartyMember)->tint.bytes.rgb.g -= 8;
+    SELF(PartyMember)->tint.bytes.rgb.b -= 8;
+    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == -128) {
         work   = SELF(PartyMember);
         source = g_BattleEffectBattler;
         WorldPos_Copy(&work->pos, &source->pos);
@@ -210,10 +210,10 @@ MATCH static void BMagic_DisembowelLeadFade(void) {
 
 /* func_801EF7D0 */
 MATCH static void BMagic_DisembowelLeadBrighten(void) {
-    SELF(PartyMember)->unk_5D += 0x10;
-    SELF(PartyMember)->unk_5E += 0x10;
-    SELF(PartyMember)->unk_5F += 0x10;
-    if ((s8)SELF(PartyMember)->unk_5D == 0) {
+    SELF(PartyMember)->tint.bytes.rgb.r += 0x10;
+    SELF(PartyMember)->tint.bytes.rgb.g += 0x10;
+    SELF(PartyMember)->tint.bytes.rgb.b += 0x10;
+    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == 0) {
         g_BattleEffectBattler->param.timer = 0xFF;
         SELF(PartyMember)->header.step += 1;
     }
@@ -245,14 +245,14 @@ MATCH static void BMagic_DisembowelShadowStart(void) {
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(PartyMember)->unk_5C = 1;
-        SELF(PartyMember)->unk_5D = -((SELF(PartyMember)->param.timer + 1) * 20);
-        SELF(PartyMember)->unk_5E = -((SELF(PartyMember)->param.timer + 1) * 20);
-        SELF(PartyMember)->unk_5F = -((SELF(PartyMember)->param.timer + 1) * 20);
-        SELF(PartyMember)->unk_2B = 0;
-        SELF(PartyMember)->unk_27 = g_BattleEffectBattler->unk_27;
-        work                      = SELF(PartyMember);
-        source                    = g_BattleEffectBattler;
+        SELF(PartyMember)->tint.bytes.flags = 1;
+        SELF(PartyMember)->tint.bytes.rgb.r = -((SELF(PartyMember)->param.timer + 1) * 20);
+        SELF(PartyMember)->tint.bytes.rgb.g = -((SELF(PartyMember)->param.timer + 1) * 20);
+        SELF(PartyMember)->tint.bytes.rgb.b = -((SELF(PartyMember)->param.timer + 1) * 20);
+        SELF(PartyMember)->unk_2B           = 0;
+        SELF(PartyMember)->unk_27           = g_BattleEffectBattler->unk_27;
+        work                                = SELF(PartyMember);
+        source                              = g_BattleEffectBattler;
         WorldPos_Copy(&work->pos, &source->pos);
         work->header.step += 1;
     }
