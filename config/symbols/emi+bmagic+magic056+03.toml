@@ -7,6 +7,7 @@ Battle_CopyCellPalette = { addr = 0x800AFB48, type = "func", source = "Copies th
 Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", source = "Centres the battle camera on the living battlers." }
 g_GameState = { addr = 0x80146250, alias = true, source = "The member of g_Game that the running mode works on; the current member of g_Game." }
 Battle_PlayEffectSE = { addr = 0x801DD858, source = "plays the SE of one battle effect for the current character from the effect SE table", alias = true }
+Battle_RequestScriptForEnemy = { addr = 0x801E257C, alias = true }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BattleEnemies = { addr = 0x801EB2E8, alias = true, source = "The enemy battlers." }

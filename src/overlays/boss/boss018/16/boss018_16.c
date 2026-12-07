@@ -16,6 +16,7 @@ static u8   Boss_RunBattleEventSet3(u32 mode);
 static void Boss_ChooseBattleEndingSet3(void);
 static void Boss_EndBattleSet3(void);
 static void func_800C2AA4(void);
+static void Boss_SetCharacterId(void);
 
 /* func_800C184C */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
@@ -456,7 +457,8 @@ MATCH static void func_800C29AC(s32 base, s32 pattern) {
     }
 }
 
-MATCH static void func_800C2A40(void) {
+/* func_800C2A40 */
+MATCH static void Boss_SetCharacterId(void) {
     switch (g_Game.members[0].chr.character_id) {
         case CHAR_ID_RYU_YOUNG:
             g_Game.battle_order = 0x2C;

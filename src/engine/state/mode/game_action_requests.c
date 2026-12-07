@@ -41,7 +41,7 @@ MATCH bool Game_RequestRockKick(s32 walk_speed) {
         return false;
     if ((walk_speed & BYTE_MASK) != FIELD_SPEED_RUN)
         return false;
-    result = Game_FindRockAhead(walk_speed, type);
+    result = Game_FindRockAhead();
     if (result == -1)
         return false;
     g_Game.current->u.field.mode.unsigned_value = GAME_PANEL_MODE_PERSONAL_ACTION;

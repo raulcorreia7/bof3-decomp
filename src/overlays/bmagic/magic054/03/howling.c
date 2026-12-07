@@ -34,7 +34,7 @@ MATCH static void BMagic_HowlingStart(void) {
             if (func_801DB524((u8)(i + 3)) != 0) {
                 continue;
             }
-            func_801E24F8((u8)(i + 3), 4);
+            Battle_RequestScriptAsEnemyActor((u8)(i + 3), 4);
             index                                      = func_801E590C(1, 0x2C);
             image                                      = (BattleWorkImage*)&g_BattleEnemyBattlers[i];
             slot                                       = (BattleWorkImage*)&D_801EC330[index & BYTE_MASK];
