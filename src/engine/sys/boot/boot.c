@@ -221,7 +221,7 @@ MATCH static void SYS_PrepareFrame(void) {
     ordering        = g_GfxOTHeads;
     buffer_index    = g_GfxBufferIndex;
     packet          = (u8*)g_GfxLayerLinks;
-    g_GfxPrimCursor = (u8*)(0x80020000u + ((buffer_index * 9) << 12));
+    g_GfxPrimCursor = MEM_PTR(u8, 0x80020000u + ((buffer_index * 9) << 12));
     /* The paired no-op increments keep the counter live across the store; a plain while strength-reduces to a countdown and loses the retail shape. */
     while (index < 8) {
         index++;
@@ -240,7 +240,7 @@ MATCH static void SYS_PrepareFrame(void) {
         index++;
     } while (index < 56);
 
-    g_SysSectorBuffer = (void*)AREA_WORK;
+    g_SysSectorBuffer = MEM_PTR(void, AREA_WORK);
     g_GfxUploadCursor = AREA_CODE_BASE;
 }
 
