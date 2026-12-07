@@ -155,7 +155,8 @@ MATCH void Fairy_SlideOutMusicRoom(void) {
     }
 }
 
-#include "overlays/commu/shared/Fairy_EndCommuScene.h"
+/* Shared code, placed here for link order. */
+#include "overlays/commu/shared/Fairy_EndCommuScene.inc.c"
 
 /* Draws the fairy's leave-taking screen: the cue's text in the two windows, the
  * volume labels and the left and right volume bars. */

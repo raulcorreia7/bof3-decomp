@@ -190,7 +190,8 @@ MATCH static s32 Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
     return func_801AF390(left, top, g_NameEntryControlsFrame, 0);
 }
 
-#include "overlays/menu/shared/SAVE_DrawSlots.h"
+/* Shared code, placed here for link order. */
+#include "overlays/menu/shared/SAVE_DrawSlots.inc.c"
 
 static void func_801E6E18(s16 x, s16 y, s32 row, s32 shade, u8 blend);
 

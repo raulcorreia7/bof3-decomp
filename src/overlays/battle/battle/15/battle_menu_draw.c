@@ -772,7 +772,8 @@ MATCH static void Battle_PanelSlideOutOption_800B250C(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
-#include "shared/UI_PanelSlideLeft.h"
+/* Shared code, placed here for link order. */
+#include "shared/UI_PanelSlideLeft.inc.c"
 
 MATCH void UI_PanelSlideLeft(void) {
     MENU_SLIDE_PANEL_LEFT();

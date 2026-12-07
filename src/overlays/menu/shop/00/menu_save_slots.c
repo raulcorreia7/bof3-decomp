@@ -9,7 +9,8 @@ MATCH static s32 func_801D66F8(u8* cursor_byte, s32 palette_index) {
     ETC_DRAW_CURSOR(0x16, 0x85, 0xA);
 }
 
-#include "overlays/menu/shared/SAVE_DrawSlots.h"
+/* Shared code, placed here for link order. */
+#include "overlays/menu/shared/SAVE_DrawSlots.inc.c"
 
 static void SAVE_FormatSlot(void);
 

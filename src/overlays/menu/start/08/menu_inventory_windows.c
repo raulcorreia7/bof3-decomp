@@ -84,7 +84,7 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
 /* Shared code, placed here for link order. */
 #include "overlays/menu/shared/Menu_DrawEquipChoiceWindow.inc.c"
 
-#include "overlays/menu/shared/SAVE_DrawSlot.h"
+#include "overlays/menu/shared/SAVE_DrawSlot.inc.c"
 
 /* Draws the start-menu row and its two flag indicators. */
 /* func_801E14A8 */
