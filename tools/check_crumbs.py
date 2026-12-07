@@ -42,7 +42,7 @@ ROW = re.compile(r"^(\w+)\s*=\s*\{([^\n]*)", re.M)
 ADDR = re.compile(r"addr\s*=\s*0x([0-9A-Fa-f]+)")
 INCLUDE = re.compile(r'^\s*#\s*include\s*[<"]([^>"]+)[>"]', re.M)
 WORDS = frozenset(
-    "static extern inline INLINE STATIC MATCH NON_MATCHING HAND_ASM FAKE_MATCH MATCH_FAKE const volatile".split()
+    "static extern inline INLINE STATIC MATCH NON_MATCHING HAND_ASM FAKE_MATCH MATCH_FAKE PACKED const volatile".split()
 )
 KEYWORDS = frozenset("typedef struct union enum".split())
 
@@ -104,7 +104,8 @@ def top_statements(file: str, text: str) -> list[Stmt]:
                     "=" not in head
                     and "(" in head
                     and re.search(
-                        r"\)\s*(?:__attribute__\s*\(\(.*?\)\)\s*)?\{\}$", head
+                        r"\)\s*(?:(?:__attribute__\s*\(\(.*?\)\)|ALIGNED\s*\([^)]*\)|PACKED)\s*)*\{\}$",
+                        head,
                     )
                 ):
                     finish("{")
@@ -122,10 +123,13 @@ def classify(file: str, line: int, head: str, end: str) -> Stmt | None:
         return Stmt(file, line, asm[1], "func", True, False)
     if not head or re.match(r"(?:typedef|#)", head):
         return None
-    words = set(re.findall(r"\b\w+\b", head.split("(")[0].split("=")[0]))
-    extern = "extern" in words
     cut = head.split("=")[0] if "=" in head else head
     cut = re.sub(r"__attribute__\s*\(\(.*?\)\)", " ", cut)
+    cut = re.sub(r"\bALIGNED\s*\([^)]*\)", " ", cut)
+    words = set(re.findall(r"\b\w+\b", cut.split("(")[0]))
+    extern = "extern" in words
+    brace = "{}" in cut
+    after_brace = cut.rsplit("{}", 1)[1] if brace else ""
     cut = re.sub(r"\{\}", " ", cut)
     pointer = re.search(r"\(\s*\*\s*(\w+)\s*\)", cut)
     if pointer and "=" in head or (pointer and re.search(r"\)\s*\(", cut)):
@@ -141,12 +145,18 @@ def classify(file: str, line: int, head: str, end: str) -> Stmt | None:
         for t in re.findall(r"[A-Za-z_]\w*", re.sub(r"\[[^\]]*\]", " ", cut))
         if t not in WORDS
     ]
-    if len(tokens) < 2 or (
-        tokens[0] in KEYWORDS and len(tokens) < 3 and "{" not in cut
-    ):
+    if len(tokens) < 2 or (tokens[0] in KEYWORDS and len(tokens) < 3 and not brace):
         return None
-    if tokens[0] in KEYWORDS and cut.rstrip().endswith("}") and "=" not in head:
-        return None
+    if tokens[0] in KEYWORDS and brace and "=" not in head:
+        tail = [
+            t
+            for t in re.findall(
+                r"[A-Za-z_]\w*", re.sub(r"\[[^\]]*\]", " ", after_brace)
+            )
+            if t not in WORDS
+        ]
+        if not tail:
+            return None
     return Stmt(file, line, tokens[-1], "data", not extern, extern)
 
 

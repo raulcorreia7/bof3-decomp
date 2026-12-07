@@ -15,11 +15,6 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 - Describe every image with no disc (load address, each function's address and size, its data rows): `tools/emit_images.py --output-dir DIR`; configure writes `build/meson/images/<image>.image.h`
 - Run every check before a push: `meson compile -C build/meson pre-push` ([pre-push](#pre-push))
 - Compare one function with retail: `tools/match.sh <target>@0x<ADDR>` ([match.sh](../docs/toolchain.md#matchsh))
-- Permute a near match: `tools/permuter_import.py src/<path>/<Name>.c` ([permuter](../docs/toolchain.md#permuter))
-- Compare one function by opcode, registers ignored: `tools/opcode_diff.py <target>@0x<ADDR> [context]` ([match tools](#match-tools))
-- Show GCC's register-allocation dumps: `tools/rtl_dump.sh <file.c> [letters] [func]`
-- Rank the values that live across a call: `tools/alloc_priority.py <file.c> <func>`
-- Rewrite bodies by rule and keep what still matches: `tools/bodyfit.py [--apply] [--rules goto_skip,...] <file-or-dir>...` ([bodyfit](#match-tools))
 - Find twins in one image: `bin/coddog match <target> <func> -t 0.95` ([coddog](../docs/toolchain.md#coddog))
 - Rename a function or global everywhere: `tools/symbol.py rename OLD NEW` (an address name: `--image <target> --local`); its layout rows and unit file follow, unless the unit holds other functions: it keeps its name ([rename steps](../docs/naming.md#rename-steps))
 - Rename parameters: `tools/symbol.py params <func> old=new ...`
@@ -43,32 +38,6 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 - Write the progress report: `meson compile -C build/meson report` ([toolchain: commands](../docs/toolchain.md#commands))
 - Set up a worktree for parallel work: `tools/worktree.sh --from <checkout> [--dir <dir>] <branch>` ([worktrees](#worktrees))
 - Read bytes through Rizin: `bin/rz <target> 'pdf @ <func>'` ([rizin](../docs/toolchain.md#rizin))
-
-## Match tools
-
-Helpers for one function against the retail bytes; each prints its usage with `--help`.
-
-- `opcode_diff.py` aligns the two sides of `match.sh --diff` on opcodes only; the last line is
-  `hunks N retail R cand C`.
-- `rtl_dump.sh` leaves the raw GCC passes and compiler log in the printed directory. Use an empty
-  `OUT` for each trial; a failed compile is not a dump.
-- `alloc_priority.py` lists each value that lives across a call, its estimated allocator score,
-  final register or `STACK`, and first setter. Pass `--dumps DIR` to read the same `lg` snapshot
-  without compiling again. The rows describe that snapshot, not later source edits.
-- `bodyfit.py` parses each `MATCH` body into a statement tree, applies one rewrite rule at a time
-  (`goto_skip`, `goto_jump`, `goto_loop`, `retcollapse`, `cast_drop`, `fake_drop`, `reg_plain`),
-  compiles the unit through `match.sh` with `MATCH_SRC` and keeps a rewrite only when the function's
-  bytes are identical and the compile adds no warning. A chain of steps must also read better than the
-  original (fewer gotos, no deeper than 3, no new double parentheses or dead temporaries). Comments
-  stay on the next surviving statement; only one that names a removed `goto` is dropped and logged.
-  Misses go to `--tsv` with the first differing instruction. At most 6 workers compile at once.
-  `--stats` counts candidate sites without compiling. Write a body variant by hand and test it with
-  `MATCH_SRC=FILE tools/match.sh <target>@0x<ADDR>`; `MATCH_LOG=FILE` also keeps the compiler's warnings.
-
-```sh
-tools/opcode_diff.py exe/slus_004_22@0x801530D0 2
-tools/alloc_priority.py src/engine/area/map/area_cell_draw_ring.c Area_CellDrawRing
-```
 
 ## Lookup
 
@@ -110,7 +79,7 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 | `typeloss`      | a rename, move or retype weakens a type                                                 | none       |
 | `markers`       | a definition in `src/` lacks exactly one status marker, or a change adds a `NON_MATCHING` draft | none |
 | `names`         | a new name carries an 8-digit address, a listed legacy one is gone, an added line (not one the change also removes, as when files fold into one unit) names a parameter `argN`, a changed image keeps an address-named layout row for a named symbol, or a renamed `func_<ADDR>` loses its `/* func_<ADDR> */` comment or its symbol row | none |
-| `linkage`       | a function is `static` where a header, another unit or another image's table needs it extern; a header prototype has no body, symbol row or INCLUDE_ASM; a call has no header prototype; two headers differ on a signature; a header holds a non-inline body; a function has a prototype inside a .c, two header prototypes in one unit, no header prototype for a user in another file, an empty-parentheses prototype, or is `static` while another file uses it (a row of `config/kept/linkage.toml` with a reason excuses one) | none       |
+| `linkage`       | a function is `static` where a header, another unit or another image's table needs it extern; a header prototype has no body, symbol row or INCLUDE_ASM; a call has no header prototype; two headers differ on a signature; a header holds a non-inline body; a function has a prototype inside a .c, two header prototypes in one unit, no header prototype for a user in another file, an empty-parentheses prototype, or is `static` while another file uses it | none       |
 | `c32`           | a source does not compile as plain 32-bit C with the host gcc (an entry of `config/kept/c32.toml` with a reason excuses one; a stale entry fails; skipped without a 32-bit gcc) | compiler   |
 | `hazards`       | a function returns no value its callers read, is called through a cast to another function type, reads a value no path sets, takes an argument of another pointer or integer type than its prototype, or is called with no prototype (a row of `config/kept/signature.toml` with a reason excuses one; `pending` entries mark families not processed yet; a stale row fails; skipped without a 32-bit gcc) | compiler   |
 | `prototypes`    | a prototype leaves a parameter unnamed, names it other than its definition does, uses a placeholder (`argN`, or `unused` for a parameter the body reads) or is written `f()` (a row of `config/kept/prototypes.toml` with a reason excuses one; a stale row fails) | none       |
@@ -145,6 +114,6 @@ Meson, setup and the pre-push checks call every other script in `tools/`; a cont
 One flat file per task: `tools/<name>.py`, in snake case, with verbs as sub-commands. Shared logic
 lives in the `tools/bof3/` package, and the tests are in `tools/tests/`. The package is pure and typed:
 it raises `bof3.errors.Bof3Error` and never prints, exits or starts a process. The only code that
-reads files, runs Git or `match.sh`, or exits is `tools/bof3/adapters/` and each tool's `main`,
+reads files, runs Git, or exits is `tools/bof3/adapters/` and each tool's `main`,
 which parses its arguments, calls the package, prints and returns the exit code. A command with no
 arguments that every contributor runs is also a Meson run target.

@@ -1,6 +1,5 @@
 /* The actor script run: copy, switch, stage, select, request, seek and the animation steps. */
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* Selects the stream record `record_index` through Actor_SelectSprite, copies `size` bytes from the work-area cursor to the staging buffer advanced by size * the work-area byte at +0x05, then leaves the cursor at the copy end. */
 /* func_8014D54C */

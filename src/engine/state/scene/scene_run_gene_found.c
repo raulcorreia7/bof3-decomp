@@ -1,5 +1,4 @@
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_801A83DC */
 /* Sets the found gene's flag, shows the found-gene message and plays the XA stream with the BGM paused. */

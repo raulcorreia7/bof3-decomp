@@ -1,6 +1,5 @@
 /* The cell walk and fall start, the floor damage and the confusion tick. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_801C2AAC */
 /* Starts the cell walk step when the actor stands on a cell of code 0xD0. */

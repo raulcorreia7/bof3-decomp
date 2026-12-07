@@ -1,6 +1,5 @@
 /* The party order count. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_801BDB7C */
 MATCH u8 Party_CountOrder(u8 order) {

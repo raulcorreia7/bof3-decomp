@@ -1,6 +1,5 @@
 /* The walk into a battle: encounter turn, party sprites, archive load and entrance. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_80197A60 */
 MATCH void Game_BattleTurnToEncounter(void) {
