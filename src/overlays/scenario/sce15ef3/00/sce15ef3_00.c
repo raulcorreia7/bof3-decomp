@@ -1,7 +1,7 @@
 /* sce15ef3: one source file; the bytes show no boundary inside this image. */
 #include "sce15ef3_00.h"
 
-#include "overlays/scenario/shared/Scene_DispatchEntity.h"
+#include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
 static void Scene_Scenario15SparksClear(void);
 static void Scene_Scenario15SparksSeed(void);
@@ -45,7 +45,8 @@ MATCH static void Scene_ClearActor(void) {
 }
 
 /* func_801D0D38 */
-#include "overlays/scenario/shared/Scene_Scenario15RedGradientUpdate.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_Scenario15RedGradientUpdate.inc.c"
 
 /* func_801D0D7C */
 MATCH void Scene_Scenario15RedGradientStart(void) {
@@ -244,9 +245,8 @@ MATCH static void Scene_Scenario15RedFadeOut(void) {
 }
 
 /* func_801D1588 */
-#include "overlays/scenario/shared/Scene_Scenario15ScanUpdate.h"
-
-#include "overlays/scenario/shared/Scene_EndScan.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_Scenario15Scan.inc.c"
 
 /* func_801D1614 */
 MATCH void Scene_Scenario15ScanSpawn(void) {
@@ -383,7 +383,7 @@ MATCH static void Scene_Scenario15SparksSeed(void){AREA_SEED_SPARK_EMITTERS(g_Sc
 /* Shared code, placed here for link order. */
 #include "shared/Area_StepSparkEmitters.inc.c"
 
-#include "overlays/scenario/shared/Scene_DrawRedGradient.h"
+#include "overlays/scenario/shared/Scene_DrawRedGradient.inc.c"
 
 /* func_801D1D20 */
 MATCH static void Scene_Scenario15PillarDraw(WorldPos* pos, s32* step, u8 red, u8 green) {
@@ -516,13 +516,8 @@ MATCH static void Scene_DrawRedFade(u8 red) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
-#include "overlays/scenario/shared/Scene_DrawScanBar.h"
-
-#include "overlays/scenario/shared/Scene_ClearScanBars.h"
-
-#include "overlays/scenario/shared/Scene_ClaimScanBar.h"
-
-#include "overlays/scenario/shared/Scene_UpdateScanBars.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_ScanBars.inc.c"
 
 Callback g_SceneScenario15RedGradientModeHandlers[3] = {Scene_Scenario15RedGradientStart, Scene_Scenario15RedGradientFadeIn, Scene_Scenario15RedGradientFadeOut};
 Callback g_SceneScenario15PillarModeHandlers[5]      = {Scene_Scenario15PillarStart, Scene_Scenario15PillarRise, Scene_StepAdvanceActorMode, func_801D1028, Scene_ClearActor_801D1048};

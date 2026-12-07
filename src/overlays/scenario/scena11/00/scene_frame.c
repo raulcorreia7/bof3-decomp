@@ -57,7 +57,8 @@ MATCH static void func_801F7200(void) {
 }
 
 /* func_801F7288 */
-#include "overlays/scenario/shared/Scene_RunFrame.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RunFrame.inc.c"
 
 /* func_801F72C4 */
 MATCH void Scene_ModeStart(void) {

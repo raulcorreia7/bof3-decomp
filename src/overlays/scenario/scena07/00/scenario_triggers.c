@@ -489,7 +489,8 @@ MATCH static void Scene_Mode8Run(void) {
     }
 }
 
-#include "overlays/scenario/shared/Scene_DispatchActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 static bool Scene_PartyHasGarr(void);
 
@@ -640,7 +641,8 @@ MATCH static bool Scene_PartyHasGarr(void) {
     return 0;
 }
 
-#include "overlays/scenario/shared/Scene_DispatchByPosition.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_DispatchByPosition.inc.c"
 
 /* func_801FDAFC */
 MATCH static void Scene_Mode6BeginAtStep10(void) {
@@ -649,7 +651,8 @@ MATCH static void Scene_Mode6BeginAtStep10(void) {
     g_ScenarioState.sub_step = 0xA;
 }
 
-#include "overlays/scenario/shared/Scene_SetPartyRyuYoungNinaYoungMomo.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_SetPartyRyuYoungNinaYoungMomo.inc.c"
 
 MATCH static void Scene_SetPartyRyuYoungNinaYoungGarr(void) {
     SCENE_SET_PARTY_NO_RESTAGE(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR);

@@ -1,7 +1,15 @@
 /* scena10: one source file; the bytes show no boundary inside this image. */
 #include "scena10_00.h"
 
-#include "overlays/scenario/shared/Scene_DispatchEntity.h"
+const u32 g_SceneOverlayHeader = 0X010F;
+
+const char g_FormatString[4] = "%s";
+
+const char D_801F6C08[8] = "%02d";
+
+const char D_801F6C10[8] = {42, 37, 50, 100, 0, -53, 65, -66};
+
+#include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
 static void Scene_PartsBoardDrawFrame(u16 x, u16 y, u16 width, u16 height);
 static void Scene_PartsBoardDrawCorner(u16 x, u16 y);
@@ -129,7 +137,8 @@ MATCH void Scene_ClearActor(void) {
 }
 
 /* func_801F7518 */
-#include "overlays/scenario/shared/Scene_UpdateActorMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_UpdateActorMode.inc.c"
 
 static void Scene_PartsBoardDrawWindow(void);
 static void Scene_ModeEnterAreaSetup(void);
@@ -295,7 +304,8 @@ MATCH static void Scene_PartsBoardDrawWindow(void) {
 }
 
 /* func_801F7F50 */
-#include "overlays/scenario/shared/Scene_RunFrame.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RunFrame.inc.c"
 
 /* func_801F7F8C */
 MATCH void Scene_SelectFrameHandler1(void) {
@@ -2258,7 +2268,8 @@ MATCH static u16 Scene_Mode3MemberMessage(void) {
     SCENA10_PARTY_LOOKUP(3, D_801FE970, D_801FE974, 0xFFFF);
 }
 
-#include "overlays/scenario/shared/Scene_DispatchActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 MATCH static void Scene_SetupParty1(void) {
     Game_SetScriptActive();
@@ -2559,7 +2570,8 @@ MATCH static void Party_RestoreSavedMembers(void) {
     }
 }
 
-#include "overlays/scenario/shared/Scene_RebuildRyuGarrParty.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RebuildRyuGarrParty.inc.c"
 
 /* func_801FE5B0 */
 MATCH static void Party_RemoveMomo(void) {
@@ -2568,7 +2580,8 @@ MATCH static void Party_RemoveMomo(void) {
     Party_LoadPalettes();
 }
 
-#include "overlays/scenario/shared/Scene_RemoveMomo.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RemoveMomo.inc.c"
 
 /* func_801FE63C */
 MATCH static void Party_KeepOnlyRyuAdult(void) {
@@ -2586,4 +2599,4 @@ MATCH static void Party_KeepOnlyRyuAdult(void) {
     Party_LoadPalettes();
 }
 
-#include "overlays/scenario/shared/Scene_StashPartyExceptRyuAdult.h"
+#include "overlays/scenario/shared/Scene_StashPartyExceptRyuAdult.inc.c"

@@ -819,7 +819,8 @@ SND_SetCDVolume = { addr = 0x80163EB0, type = "func", source = "Latches the leve
 SND_FadeCDVolume = { addr = 0x80163F50, type = "func", source = "Steps the latched level toward the requested level through SND_SetCDVolume." }
 LZ77_DecodeBegin = { addr = 0x80164028, type = "func", source = "Starts decoding an EMI entry." }
 LZ77_DecodeStep = { addr = 0x80164064, type = "func", source = "Decodes one step of the EMI stream." }
-func_801642D0 = { addr = 0x801642D0, type = "func", source = "The restore tail of the handwritten dispatcher func_801642CC: it restores $s0-$s7 from the $t0 context base and returns." }
+LZ77_RestoreRegisters = { addr = 0x801642CC, type = "func", source = "Register-restore tail of the LZ77 decoder: reloads the saved registers from the caller's context; a second entry skips the first reload." }
+func_801642D0 = { addr = 0x801642D0, type = "func", source = "The restore tail of the handwritten dispatcher LZ77_RestoreRegisters: it restores $s0-$s7 from the $t0 context base and returns." }
 LZ77_CopyBytes = { addr = 0x801642F4, type = "func", source = "copies count bytes in 32-byte blocks and returns the end of the destination; LZ77_DecodeStep calls it" }
 UI_IconDrawCell = { addr = 0x801644D8, type = "func", source = "Draws one indexed icon cell as a textured quad with its selected texture page and palette." }
 UI_CursorDraw = { addr = 0x801647C4, type = "func", source = "Draws the menu cursor sprite." }
@@ -1147,7 +1148,7 @@ csqrt_1 = { addr = 0x80178468, type = "func", source = "LIBGTE.LIB 496 bytes" }
 csqrt = { addr = 0x801785BC, type = "func", source = "LIBGTE.LIB 496 bytes" }
 InitGeom = { addr = 0x80178660, type = "func", source = "LIBGTE.LIB 144 bytes" }
 SquareRoot0 = { addr = 0x801786E8, type = "func", source = "LIBGTE.LIB 144 bytes" }
-func_80178764 = { addr = 0x80178764, type = "func", source = "LIBGTE msc01.o SquareRoot0, the return-zero tail it branches to" }
+SquareRoot0_ReturnZero = { addr = 0x80178764, type = "func", source = "Return-zero tail that libgte SquareRoot0 branches to." }
 InvSquareRoot = { addr = 0x80178778, type = "func", source = "LIBGTE.LIB 672 bytes" }
 VectorNormalS = { addr = 0x80178804, type = "func", source = "Normalizes a vector." }
 VectorNormal = { addr = 0x80178818, type = "func", source = "LIBGTE.LIB 672 bytes" }

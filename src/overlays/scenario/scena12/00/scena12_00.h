@@ -22,7 +22,7 @@ extern union {
     u16 half;
 } D_801FD288;
 
-extern char D_801F6C04[];
+extern const char D_801F6C04[];
 
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 

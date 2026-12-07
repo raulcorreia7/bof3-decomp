@@ -1,7 +1,9 @@
 /* sce15ef0: one source file; the bytes show no boundary inside this image. */
 #include "sce15ef0_00.h"
 
-#include "overlays/scenario/shared/Scene_DispatchEntity.h"
+const u32 g_SceneOverlayHeader = 0X011A;
+
+#include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
 static void Scene_Scenario15FanDrawBeamEnd(s32 x, s32 y, s16 radius, u16 angle);
 

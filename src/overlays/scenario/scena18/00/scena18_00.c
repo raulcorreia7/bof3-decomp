@@ -27,7 +27,8 @@ MATCH void Scene_ModeRun(void) {
 MATCH static void Scene_ModeIdle(void) {
 }
 
-#include "overlays/scenario/shared/Scene_DispatchActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801F6CEC */
 MATCH static void Scene_ModeIdle_801F6CEC(void) {
@@ -43,7 +44,8 @@ MATCH static s32 Scene_Scenario18TestStepTrigger(void) {
     return 0;
 }
 
-#include "overlays/scenario/shared/Scene_SetPartyRyuYoungTeepoRei.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_SetPartyRyuYoungTeepoRei.inc.c"
 
 /* func_801F6D50 */
 MATCH static void Scene_ModeIdle_801F6D50(void) {

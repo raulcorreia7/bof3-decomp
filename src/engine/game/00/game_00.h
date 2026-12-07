@@ -689,7 +689,8 @@ bool  Game_RequestInteract(void);
 void  Game_SetBattlefieldEntry(void);
 /* No prototype: the retail callers pass leftover register values the callee ignores. */
 bool  func_801B6470();
-bool  func_801B6674(void);
+/* func_801B6674 */
+bool  Game_WorldMapRequest(void);
 /* func_801B9598 */
 s32   Party_GetWalkType(void);
 /* No prototype: the retail caller passes a leftover register value the callee ignores. */
@@ -1145,83 +1146,6 @@ void  func_801F8D70(void);
 void  func_801F95D4(void);
 void  func_801F986C(void);
 void  func_801F9DBC(void);
-
-/* Adds step moves to the actor's move counter when bit 0 of g_EncounterSteps changed since the last actor update. */
-static inline s32 Game_AddStepByFlag(s32 step, Actor* actor, s32 value_b, u8 flag_bits) {
-    s32 bit0;
-    s32 flags;
-    u8  value;
-    u8* work;
-
-    bit0 = flag_bits & 1;
-    if (bit0 != 0) {
-        if ((g_ScenarioState.unk_08 & 0x1) != (g_EncounterSteps & 0x1)) {
-            value = actor->move_timer;
-            if (value < 0xFAu) {
-                actor->move_timer = (u8)(value + step);
-            }
-            return 1;
-        }
-    }
-    flags = flag_bits & 0x2;
-    if (flags != 0) {
-        if (actor->move_timer != 0u) {
-            work      = SELF(u8);
-            work[9]   = (u8)(0x20 / (s32)(value_b & BYTE_MASK));
-            work      = SELF(u8);
-            work[0xA] = (u8)(work[9] >> 1);
-        }
-    }
-    return 0;
-}
-
-/* Roll the field action's find; a miss leaves the action to end. */
-static inline void AreaAction_Roll(s32 actor_slot) {
-    u32 choice;
-
-    choice = (u32)RANDOM_MASK(0xF);
-    if ((SELF(Actor)->option_flags & ACTOR_OPT_ROUTE_LOCKED) == 0) {
-        Script_DispatchSelector((u8)((g_Game.members[0].facing ^ 4) & 7));
-    }
-    g_Game.flags |= GAME_FLAG_SCRIPT_ACTIVE;
-    if ((g_CurrentActor->action_index & 0x80) == 0) {
-        g_CurrentActor->action_index |= 0x80;
-        switch ((u8)choice) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-                Actor_SpawnSceneActor(1);
-                SELF(Actor)->vars[1] = 3;
-                break;
-            case 4:
-            case 5:
-            case 6:
-                Actor_SpawnSceneActor(1);
-                Party_AddZenny(2, 0);
-                Actor_SpawnToss((u8)((s32)(-(((s32)GAME_WORK_AREA_PTR - (s32)g_Actors) * 0xD79435E5)) >> 3));
-                SELF(Actor)->vars[1] = 1;
-                break;
-            case 7:
-                Actor_SpawnSceneActor(1);
-                Party_AddZenny(5, 0);
-                Actor_SpawnToss((u8)((s32)(-(((s32)GAME_WORK_AREA_PTR - (s32)g_Actors) * 0xD79435E5)) >> 3));
-                SELF(Actor)->vars[1] = 2;
-                break;
-            default:
-                Actor_SpawnSceneActor(actor_slot);
-                SELF(Actor)->vars[1] = 3;
-                break;
-        }
-    } else {
-        if (choice >= 8) {
-            Actor_SpawnSceneActor(1);
-        } else {
-            Actor_SpawnSceneActor(actor_slot);
-        }
-        SELF(Actor)->vars[1] = 3;
-    }
-}
 
 /* func_801B690C */
 void Game_SetEntryFromWorldMapPoint(void);

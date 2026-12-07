@@ -4,7 +4,8 @@
 #include "menu/panel.h"
 
 #include "shared/etc.h"
-#include "shared/Area_DrawDimQuad.h"
+
+#include "shared/Area_DrawDimQuad.inc.c"
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
@@ -150,9 +151,9 @@ MATCH static void func_801FCEC0(void) {
     }
 }
 
-#include "shared/Area_DrawDimQuad.h"
-
 /* Shared code, placed here for link order. */
+#include "shared/Area_DrawDimQuad.inc.c"
+
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
@@ -481,4 +482,4 @@ MATCH static void Party_JoinRei(void) {
     Party_MemberJoin(CHAR_ID_REI);
 }
 
-#include "overlays/scenario/shared/Scene_RemoveRei.h"
+#include "overlays/scenario/shared/Scene_RemoveRei.inc.c"

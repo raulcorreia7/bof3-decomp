@@ -2,7 +2,7 @@
 #include "scena03_00.h"
 #include "area/map.h"
 
-#include "overlays/scenario/shared/Scene_DispatchEntity.h"
+#include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
 MATCH static void func_801F6EB4(void) {
     u8*    work;
@@ -89,9 +89,9 @@ MATCH void func_801F73BC(void) {
 }
 
 /* func_801F7508 */
-#include "overlays/scenario/shared/Scene_UpdateActorMode.h"
-
 /* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_UpdateActorMode.inc.c"
+
 #include "shared/Actor_StartFadePair.inc.c"
 
 /* func_801F754C */

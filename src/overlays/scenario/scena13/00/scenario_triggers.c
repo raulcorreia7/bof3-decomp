@@ -240,7 +240,8 @@ MATCH static void Scene_ShowCaption(s32 message, u8 frames) {
     }
 }
 
-#include "overlays/scenario/shared/GFX_PaletteCopyCapped.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/GFX_PaletteCopyCapped.inc.c"
 
 /* func_801FB164 */
 MATCH static void Scene_RestorePalette(void) {
@@ -313,7 +314,8 @@ MATCH void Scene_Mode8Run(void) {
     }
 }
 
-#include "overlays/scenario/shared/Scene_DispatchActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 MATCH static void func_801FB390(Actor* entity) {
     entity->unk_7E = (entity->unk_7E + 1);

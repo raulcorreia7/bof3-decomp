@@ -1,7 +1,7 @@
 /* scena09: scene modes. */
 #include "scena09_00.h"
 
-#include "overlays/scenario/shared/Scene_DispatchEntity.h"
+#include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
 static s32 func_801F75BC(void);
 
@@ -122,7 +122,8 @@ MATCH static void func_801F76D0(void) {
 }
 
 /* func_801F78D0 */
-#include "overlays/scenario/shared/Scene_RunFrame.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RunFrame.inc.c"
 
 /* func_801F790C */
 MATCH void Scene_SelectFrameHandler1(void) {

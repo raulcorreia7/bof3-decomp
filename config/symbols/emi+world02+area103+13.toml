@@ -42,7 +42,7 @@ Area_FindTaggedPartySlot = { addr = 0x801F56B0, type = "func", source = "Returns
 Area_SkipScriptUnlessRyuYoung = { addr = 0x801F5738, type = "func", source = "skips script bytes unless CHAR_ID_RYU_YOUNG leads" }
 Area_CountYoungRyuLeader = { addr = 0x801F5778, type = "func", source = "counter + 1 when the young Ryu leads" }
 Area_ZubloShakeCameraHeight = { addr = 0x801F57B4, type = "func", source = "area103 routine; role read from the body, the PC port routine at the same address agrees" }
-Actor_SetGroundHeight = { addr = 0x801F57FC, type = "func", source = "Stores the ground height Area_HeightSample returns at the task position in its Z; unlike Area_ActorSnapToGround it does not advance the mode. No C caller, it is reached through the area103 tables." }
+Area_ActorSetGroundHeight = { addr = 0x801F57FC, type = "func", source = "Stores the ground height Area_HeightSample returns at the task position in its Z; unlike Area_ActorSnapToGround it does not advance the mode. No C caller, it is reached through the area103 tables." }
 Area_SpawnType4DAtActor = { addr = 0x801F5834, type = "func", source = "spawns actor type 4D at the actor" }
 Area_ZubloStartEvent2CSelection8 = { addr = 0x801F58F4, type = "func", source = "area103 routine; role read from the body, the PC port routine at the same address agrees" }
 g_AreaZubloRingModeHandlers = { addr = 0x801F5948, source = "routine table dispatched by Area_ZubloRingUpdate (Mode byte)" }

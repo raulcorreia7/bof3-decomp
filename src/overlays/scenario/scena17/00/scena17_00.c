@@ -528,7 +528,8 @@ MATCH void Scene_EndingOpenSaveMenu(void) {
     SYS_ThreadReplace(Scene_RunSaveMenu);
 }
 
-#include "overlays/scenario/shared/Scene_DispatchActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801F88BC */
 MATCH static s32 Scene_CheckNever(void) {
@@ -854,7 +855,8 @@ MATCH static s32 Scene_Scenario17TestStepTrigger(void) {
     return 0;
 }
 
-#include "overlays/scenario/shared/Scene_SetPartyRyuYoungTeepoRei.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_SetPartyRyuYoungTeepoRei.inc.c"
 
 /* func_801F9720 */
 MATCH void Scene_ModeIdle_801F9720(void) {

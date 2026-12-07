@@ -253,7 +253,8 @@ MATCH static void func_801F9CFC(void) {
     g_AreaCameraHeight += offset * 4;
 }
 
-#include "overlays/scenario/shared/Scene_DispatchActor.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 static s8 func_801F9DF4(s32 x, s32 y);
 
@@ -316,9 +317,10 @@ MATCH static s8 func_801F9DF4(s32 x, s32 y) {
     return 0;
 }
 
-#include "overlays/scenario/shared/Scene_ShowMessage.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_ShowMessage.inc.c"
 
-#include "overlays/scenario/shared/Scene_DispatchByPosition.h"
+#include "overlays/scenario/shared/Scene_DispatchByPosition.inc.c"
 
 /* func_801FA074 */
 MATCH static void Scene_Mode2Begin(void) {
@@ -342,7 +344,8 @@ MATCH static void Party_ResetToRyuNinaYoung(void) {
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);
 }
 
-#include "overlays/scenario/shared/Scene_SetPartyRyuYoungNinaYoungMomo.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_SetPartyRyuYoungNinaYoungMomo.inc.c"
 
 /* func_801FA178 */
 MATCH static void Scene_ModeIdle_801FA178(void) {

@@ -16,10 +16,10 @@ static void          Scene_BuildSphereMesh(void);
 static void          func_801FA38C(void);
 #include "area/map.h"
 
-#include "overlays/scenario/shared/Scene_DispatchEntity.h"
+#include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
 /* func_801F6E10 */
-#include "overlays/scenario/shared/Scene_RunActorStep.h"
+#include "overlays/scenario/shared/Scene_RunActorStep.inc.c"
 
 /* func_801F6E54 */
 MATCH static void Scene_SparkEmitterInit(void) {
@@ -48,7 +48,8 @@ MATCH static void Scene_SparkEmitterRun(void) {
 }
 
 /* func_801F6F14 */
-#include "overlays/scenario/shared/Scene_SparkEmitterEnd.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_SparkEmitterEnd.inc.c"
 
 static void Scene_EffectRowStart(u8* effect);
 
@@ -487,7 +488,8 @@ MATCH static FallingSpark* Scene_SparkFindFree(void) {
     return NULL;
 }
 
-#include "overlays/scenario/shared/Scene_InitSpark.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_InitSpark.inc.c"
 
 /* Starts a spark row at a random point of a sphere around the actor, raised 512 units. */
 /* func_801F8478 */
@@ -550,7 +552,8 @@ MATCH static void Scene_SparkStepGlow(FallingSpark* spark) {
     }
 }
 
-#include "overlays/scenario/shared/Actor_Wait.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Actor_Wait.inc.c"
 
 MATCH static void func_801F8764(FallingSpark* spark) {
     u8  life;
@@ -1051,7 +1054,8 @@ MATCH static void func_801FA38C(void) {
 }
 
 /* func_801FA65C */
-#include "overlays/scenario/shared/Scene_RunFrame.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_RunFrame.inc.c"
 
 MATCH static void func_801FA698(void) {
     D_80144EC0 = 0;

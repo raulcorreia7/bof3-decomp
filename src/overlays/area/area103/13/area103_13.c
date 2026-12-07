@@ -933,7 +933,7 @@ MATCH static void Area_ZubloShakeCameraHeight(void) {
 }
 
 /* func_801F57FC */
-MATCH static void Actor_SetGroundHeight(void) {
+MATCH static void Area_ActorSetGroundHeight(void) {
     s32 ground_z = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
 
     COORD_INT(SELF(Actor)->pos.z) = ground_z;

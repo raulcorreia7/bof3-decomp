@@ -5,18 +5,10 @@ segments:
     start: 0x0
     vram: 0x801F6C00
     align: 4
-    section_order: [.data, .rodata, .text, .bss]
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x0, .data, overlay_header]
-      - [0x18, .rodata, scena10_00]
+      - [0x0, .rodata, scena10_00]
       - [0x368, c, scena10_00]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x7BCC
-    vram: 0x801FE7CC
-    align: 4
-    subsegments:
       - [0x7BCC, bin, g_ItemWindowBoxes]
       - [0x7C0C, .data, scene_actor_mode_handlers]
       - [0x7C30, bin, D_801FE830]

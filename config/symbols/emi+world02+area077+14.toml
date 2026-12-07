@@ -4,7 +4,7 @@ Area_LighthouseTraceUpdate = { addr = 0x801F2C04, type = "func", source = "Dispa
 Area_LighthouseTraceTune = { addr = 0x801F2D0C, type = "func", source = "Draws the panel and the trace while the player tunes; port routine as evidence" }
 Area_LighthouseTraceAim = { addr = 0x801F2EC0, type = "func", source = "Draws the panel and the trace until the aim is reached; port routine as evidence" }
 Area_LighthouseTraceEnd = { addr = 0x801F307C, type = "func", source = "Ends the trace effect on scene flags 37 and 38; port routine as evidence" }
-GFX_AddBlendDrawMode = { addr = 0x801F3198, type = "func", source = "Adds a draw mode for the given blend mode on the texture page at VRAM 960,0 (GetTPage, GFX_AddDrawMode); called by func_801F36E8 before it draws a 64x64 area effect." }
+Area_AddBlendDrawMode = { addr = 0x801F3198, type = "func", source = "Adds a draw mode for the given blend mode on the texture page at VRAM 960,0 (GetTPage, GFX_AddDrawMode); called by func_801F36E8 before it draws a 64x64 area effect." }
 Area_LighthouseDrawPanel = { addr = 0x801F31EC, type = "func", source = "Draws the panel as a grey and a green rectangle; port routine as evidence" }
 Area_LighthouseTraceShift = { addr = 0x801F35E0, type = "func", source = "Moves each trace point to the next slot" }
 Area_LighthouseDrawTrace = { addr = 0x801F36E8, type = "func", source = "Draws the trace clipped to a 64 by 64 rectangle; port routine as evidence" }
@@ -70,5 +70,5 @@ Area_LighthouseSpawnType3AtMember0_801F6004 = { addr = 0x801F6004, type = "func"
 Area_LighthouseInitActor4A = { addr = 0x801F6084, type = "func", source = "area077 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_LighthouseInitActor4C = { addr = 0x801F60A4, type = "func", source = "area077 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_SetSceneMode2 = { addr = 0x801F61DC, type = "func", source = "Sets g_AreaSceneMode to 2." }
-Actor_InitSlot = { addr = 0x801F61F0, type = "func", source = "finds a free actor slot and sets its flags and type (called by func_801F6084 and func_801F60A4)" }
+Area_ActorInitSlot = { addr = 0x801F61F0, type = "func", source = "finds a free actor slot and sets its flags and type (called by func_801F6084 and func_801F60A4)" }
 g_AreaAnswerMessages = { addr = 0x801F6B1C, source = "message id chosen by the answer in UI_MessageAnswerSetFromAnswerMessages" }

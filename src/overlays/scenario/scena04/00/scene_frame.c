@@ -2,7 +2,7 @@
 #include "scena04_00.h"
 #include "area/map.h"
 
-#include "overlays/scenario/shared/Scene_DispatchEntity.h"
+#include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
 static void Scene_BoxDrawLines(u8 weight, u8 shade);
 
@@ -237,7 +237,8 @@ MATCH static void Scene_BoxDrawLines(u8 weight, u8 shade) {
 }
 
 /* func_801F77A8 */
-#include "overlays/scenario/shared/Scene_UpdateActorMode.h"
+/* Shared code, placed here for link order. */
+#include "overlays/scenario/shared/Scene_UpdateActorMode.inc.c"
 
 MATCH static void func_801F77EC(void) {
     ScenePath* work;

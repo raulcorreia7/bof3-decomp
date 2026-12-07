@@ -429,7 +429,7 @@ MATCH static void Scene_RayDrawLine(Scena03Line* line) {
 #include "shared/GFX_DrawShadedDisc.inc.c"
 
 /* func_801F8DA8 */
-#include "overlays/scenario/shared/Scene_RunFrame.h"
+#include "overlays/scenario/shared/Scene_RunFrame.inc.c"
 
 MATCH void func_801F8DE4(void) {
     D_80146872 = 1;
