@@ -1833,7 +1833,7 @@ MATCH static void Fairy_NameFairyEntrySlideIn(void) {
 /* func_801D67F0 */
 MATCH static void Fairy_NameFairyEntryEdit(void) {
     Fairy_DrawFairyBox(0x44, 0x32, Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, 1);
-    func_801AE214((g_NameEntryPosition * 8) + 0x4A, 0x42, 8, 0);
+    UI_CursorDrawName((g_NameEntryPosition * 8) + 0x4A, 0x42, 8, 0);
     Fairy_DrawStatLegend(g_NameEntryPage, 0xB0, 0x2B);
     Fairy_DrawWindowFrame(0x12, 0x61, 0x24, 0x11);
     Fairy_DrawNameGrid(g_NameEntryPage, 0x18, 0x67, g_NameEntryColumn, g_NameEntryRow);
@@ -2160,7 +2160,7 @@ MATCH static void Fairy_NameMemberEntrySlideIn(void) {
 /* func_801D7878 */
 MATCH static void Fairy_NameMemberEntryEdit(void) {
     Fairy_DrawMemberWindow(0x20, 0x2B, Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK, 1);
-    func_801AE214((g_NameEntryPosition * 8) + 0x5B, 0x50, 8, 0);
+    UI_CursorDrawName((g_NameEntryPosition * 8) + 0x5B, 0x50, 8, 0);
     Fairy_DrawStatLegend(g_NameEntryPage, 0xB0, 0x2B);
     Fairy_DrawWindowFrame(0x12, 0x61, 0x24, 0x11);
     Fairy_DrawNameGrid(g_NameEntryPage, 0x18, 0x67, g_NameEntryColumn, g_NameEntryRow);

@@ -29,5 +29,5 @@ u8       g_AreaScript0[8]      = {0xF4, 0xFA, 0xC0, 0x00, 0xCA, 0x00, 0xFF, 0x00
 /* D_801F2D08 */
 u8*      g_AreaScripts[1]      = {g_AreaScript0};
 /* D_801F2D0C */
-Callback g_AreaAreaScripts[1]  = {(Callback)func_801F2C04};
+Callback g_AreaAreaScripts[1]  = {func_801F2C04};
 AreaLoad D_801F2D10 = {g_AreaSetupStream, NULL, (u8*)g_AreaAreaScripts, NULL, (u8*)g_AreaScripts, NULL, NULL, NULL, g_AreaExits, NULL, NULL, NULL, 5, 0, 0, 0, NULL, NULL, g_AreaAreaScripts, NULL};

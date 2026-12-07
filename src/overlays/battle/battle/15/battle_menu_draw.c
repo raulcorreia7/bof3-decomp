@@ -16,7 +16,7 @@ void        Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
 static void Battle_DrawUseEquipBoxes(s16 x, s16 y, u8 selected);
 
 MATCH u8 func_800B0058(void) {
-    BATTLE_BATTLER_STEP_RULE(D_800B6C74, D_800B6C68, MEM_PTR(u8, 0x800E40CFu));
+    BATTLE_BATTLER_STEP_RULE(D_800B6C74, D_800B6C68, (&ENCOUNTER_ENEMIES[0].script_args[3]));
 }
 
 MATCH void func_800B0118(void) {
@@ -117,9 +117,9 @@ MATCH void Battle_APPanelSlideOut(void) {
 /* Battle-selection cells. Read through plain byte views: each site reads
  * the cell exactly once, so the volatile qualification battle_15.h carries
  * is not needed and would block byte-load folding. */
-#define SEL_MODE     (*MEM_PTR(u8, &g_Battle.ui_step))
-#define SEL_SUBSTATE (*MEM_PTR(s8, &g_Battle.cursor.panel_entry))
-#define SEL_SLOT     (*MEM_PTR(u8, &D_801462E7))
+#define SEL_MODE     (*(u8*)&g_Battle.ui_step)
+#define SEL_SUBSTATE (*(s8*)&g_Battle.cursor.panel_entry)
+#define SEL_SLOT     (*(u8*)&D_801462E7)
 
 /* func_800B0498 */
 MATCH static void Battle_DrawAPPanel(void) {
@@ -726,7 +726,7 @@ MATCH static void Battle_UpdateEquipComparePanel(void) {
     g_BattleEquipComparePanelStepHandlers[BATTLE_PANEL_TASK->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
     Battle_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_SaveData.party.order[PARTY_ORDER_BATTLE][g_UIPanelCurrent->v.selection.member]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy,
-                                  g_UIPanelCurrent->item_table, BATTLE_PANEL_TASK->cursor, g_UIPanelCurrent);
+                                  (s32)g_UIPanelCurrent->item_table, BATTLE_PANEL_TASK->cursor, g_UIPanelCurrent);
 }
 
 /* func_800B23B8 */
@@ -915,7 +915,7 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
 
     UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 153, 130, UI_WINDOW_STYLE_PLAIN, (s32)g_SaveData.window_style);
     index     = 0;
-    selection = UI_ScrollList(&task->u.battle.cursor, &scroll_y, &count, &task->u.battle.row_base);
+    selection = UI_ScrollList((u8*)&task->u.battle.cursor, &scroll_y, &count, (u8*)&task->u.battle.row_base);
     types     = Party_GetAbilities((u32)task->v.abilities.member, (u32)task->v.abilities.ability_type, 1U) + (u8)selection;
     line_y    = task->pos.vy + (s8)scroll_y;
     if ((count + 7) != 0) {
@@ -932,11 +932,11 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
                 icon_x       = (s16)task->u.battle.cursor + index;
                 if ((icon_x == task->flags) || (icon_x == task->v.abilities.cursor)) {
                     if (icon != 7) {
-                        UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(line_y + 0x1A), UI_TEXT_DIM, ability_id & BYTE_MASK, ability_obj, ability_type & BYTE_MASK, 1);
+                        UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(line_y + 0x1A), UI_TEXT_DIM, ability_id & BYTE_MASK, (u8*)ability_obj, ability_type & BYTE_MASK, 1);
                     }
-                    UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(line_y + 0x18), icon, ability_id & BYTE_MASK, ability_obj, ability_type & BYTE_MASK, has_icon);
+                    UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(line_y + 0x18), icon, ability_id & BYTE_MASK, (u8*)ability_obj, ability_type & BYTE_MASK, has_icon);
                 } else {
-                    UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(line_y + 0x1A), icon, ability_id & BYTE_MASK, ability_obj, ability_type & BYTE_MASK, has_icon);
+                    UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(line_y + 0x1A), icon, ability_id & BYTE_MASK, (u8*)ability_obj, ability_type & BYTE_MASK, has_icon);
                 }
             }
             index += 1;

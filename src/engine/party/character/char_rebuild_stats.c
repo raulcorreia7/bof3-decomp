@@ -29,6 +29,7 @@ MATCH void Char_RebuildPartyStats(void) {
     } while (count < CHAR_INDEX_COUNT);
 
     /* Signed gate: retail tests the party byte with blez. */
+    /* Signed gate: retail tests the party byte with blez. */
     count = 0;
     if ((s16)g_Game.party_size > 0) {
         src_base  = g_SaveData.characters;
@@ -36,7 +37,7 @@ MATCH void Char_RebuildPartyStats(void) {
         dest_off  = 0;
         do {
             /* Destination offset-first addition keeps retail's addu operand order. */
-            *MEM_PTR(Character, dest_off + (u32)dest_base) = src_base[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][count]]];
+            *(Character*)(dest_off + (u32)dest_base) = src_base[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][count]]];
             dest_off += BATTLE_PARTY_STRIDE;
             count += 1;
         } while (count < g_PartySize);

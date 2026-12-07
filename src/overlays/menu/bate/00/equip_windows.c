@@ -268,7 +268,7 @@ MATCH void func_801D1C90(void) {
     g_UIPanelTasks[0].v.equip.category     = ITEM_CATEGORY_ITEM;
     g_UIPanelTasks[0].flags                = 0;
     g_UIPanelTasks[0].u.addr.unk_10        = 0;
-    g_UIPanelTasks[0].item_table           = (s32)D_801D8EE0;
+    g_UIPanelTasks[0].item_table           = D_801D8EE0;
     g_UIPanelTasks[1].panel                = 2;
     g_UIPanelTasks[1].mode                 = 3;
     g_UIPanelTasks[1].state                = 2;
@@ -279,7 +279,7 @@ MATCH void func_801D1C90(void) {
     g_UIPanelTasks[1].v.selection.member   = 7;
     g_UIPanelTasks[1].v.selection.selected = GAME_NONE;
     g_UIPanelTasks[1].flags                = 1;
-    g_UIPanelTasks[1].item_table           = (s32)D_801D8EE0;
+    g_UIPanelTasks[1].item_table           = D_801D8EE0;
     g_UIPanelTasks[2].panel                = 2;
     g_UIPanelTasks[2].mode                 = 4;
     g_UIPanelTasks[2].state                = 2;

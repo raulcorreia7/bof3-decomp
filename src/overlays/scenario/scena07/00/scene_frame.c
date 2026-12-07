@@ -988,7 +988,7 @@ MATCH static void Scene_BuildSphereMesh(void) {
     D_800E81D8 = 0;
     D_800E81DC = 0x1000;
     D_800E81E0 = 0x1000;
-    VectorNormal(SCENE_SPHERE_WORK->normal, SCENE_SPHERE_WORK->normal);
+    VectorNormal(&SCENE_SPHERE_WORK->normal, &SCENE_SPHERE_WORK->normal);
     shade  = SCENE_SPHERE_WORK->shade;
     vertex = SCENE_SPHERE_WORK->vertices;
     for (col = 0; col < 482; col++) {

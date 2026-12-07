@@ -294,6 +294,29 @@ typedef struct Enemy {
     u8           script_args[4]; /* +0x84: [0] and [1] go to the battler, [2] and [3] are the script arguments the AI and bosses load into arg.vars */
 } Enemy;
 
+ASSERT_OFFSET(Enemy, name, 0x00);
+ASSERT_OFFSET(Enemy, enemy_id, 0x08);
+ASSERT_OFFSET(Enemy, choice_ai, 0x0A);
+ASSERT_OFFSET(Enemy, event_flags, 0x0E);
+ASSERT_OFFSET(Enemy, zenny, 0x10);
+ASSERT_OFFSET(Enemy, exp, 0x12);
+ASSERT_OFFSET(Enemy, level, 0x14);
+ASSERT_OFFSET(Enemy, scene_record_id, 0x16);
+ASSERT_OFFSET(Enemy, initial_skills, 0x18);
+ASSERT_OFFSET(Enemy, hp, 0x20);
+ASSERT_OFFSET(Enemy, ap, 0x22);
+ASSERT_OFFSET(Enemy, power, 0x24);
+ASSERT_OFFSET(Enemy, defense, 0x26);
+ASSERT_OFFSET(Enemy, agility, 0x28);
+ASSERT_OFFSET(Enemy, intelligence, 0x2A);
+ASSERT_OFFSET(Enemy, drops, 0x2C);
+ASSERT_OFFSET(Enemy, ai, 0x34);
+ASSERT_OFFSET(Enemy, panel_offset, 0x74);
+ASSERT_OFFSET(Enemy, resistances, 0x78);
+ASSERT_OFFSET(Enemy, status, 0x81);
+ASSERT_OFFSET(Enemy, reach, 0x82);
+ASSERT_OFFSET(Enemy, height, 0x83);
+ASSERT_OFFSET(Enemy, script_args, 0x84);
 ASSERT_SIZE(Enemy, ENEMY_STRIDE);
 
 /* The enemy records in the encounter block at 0x800E4000, from block +0x48 and indexed by enemy index. */

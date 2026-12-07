@@ -385,16 +385,17 @@ MATCH void Battle_FadePoisonedBattler(u32 battler_index) {
 }
 
 /* func_800AF8F0 */
-MATCH void Battle_SetCellPaletteStp(PaletteOwner* record) {
-    u8  index;
-    u32 quotient;
-    u32 remainder;
-    u8  base;
-    u32 product;
-    u32 dividend;
-    u32 divisor;
-    u32 i;
-    u32 clut;
+MATCH void Battle_SetCellPaletteStp(PartyMember* member) {
+    PaletteOwner* record = PALETTE_OWNER(member);
+    u8            index;
+    u32           quotient;
+    u32           remainder;
+    u8            base;
+    u32           product;
+    u32           dividend;
+    u32           divisor;
+    u32           i;
+    u32           clut;
 
     index     = record->palette_type;
     dividend  = record->saved_byte;
@@ -599,7 +600,7 @@ MATCH void Battle_CenterCamera(void) {
 
 /* func_800AFF98 */
 MATCH static u8 Battle_SelectStepRule(void) {
-    BATTLE_BATTLER_STEP_RULE(D_800B6C4C, D_800B6C40, MEM_PTR(u8, 0x800E40CEu));
+    BATTLE_BATTLER_STEP_RULE(D_800B6C4C, D_800B6C40, (&ENCOUNTER_ENEMIES[0].script_args[2]));
 }
 
 /* D_800B6C28 */

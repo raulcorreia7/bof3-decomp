@@ -345,17 +345,17 @@ MATCH static void Boss_InitAfterimage(void) {
 
     work = SELF(PartyMember);
     work->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    work            = SELF(PartyMember);
-    work->unk_5C    = 3u;
-    work            = SELF(PartyMember);
-    work->unk_5D    = -(work->param.timer * 16);
-    work            = SELF(PartyMember);
-    work->unk_5F    = -(work->param.timer * 16);
-    work            = SELF(PartyMember);
-    work->unk_5E    = -(work->param.timer * 16);
-    work            = SELF(PartyMember);
-    work->arg.count = 8u;
-    work            = SELF(PartyMember);
+    work                   = SELF(PartyMember);
+    work->tint.bytes.flags = 3u;
+    work                   = SELF(PartyMember);
+    work->tint.bytes.rgb.r = -(work->param.timer * 16);
+    work                   = SELF(PartyMember);
+    work->tint.bytes.rgb.b = -(work->param.timer * 16);
+    work                   = SELF(PartyMember);
+    work->tint.bytes.rgb.g = -(work->param.timer * 16);
+    work                   = SELF(PartyMember);
+    work->arg.count        = 8u;
+    work                   = SELF(PartyMember);
     work->header.step++;
     Script_AnimStepOnce();
 }

@@ -700,7 +700,7 @@ MATCH static void Area_DoNothing_801F4FCC(void) {
 
 /* D_801F4FD4 */
 Callback g_AreaModeHandlers[] = {
-    (Callback)func_801F2CE4,
+    func_801F2CE4,
     func_801F2D88,
     func_801F2DD8,
 };

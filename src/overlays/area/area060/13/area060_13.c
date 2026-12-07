@@ -15,7 +15,7 @@ MATCH void func_801F2C48(void) {
 }
 
 /* Column `col` of the map bundle's per-cell shade words; index it by a row's first cell. */
-#define CELL_COLUMN(col)       (MEM_PTR(u32, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE) + (col))
+#define CELL_COLUMN(col)       ((u32*)(AREA_MAP_BUNDLE + 1) + (col))
 /* One cell's shade word: `high` in its two upper bytes and `low` in its two lower ones. */
 #define CELL_SHADES(high, low) (((high) << 24) | ((high) << 16) | ((low) << 8) | (low))
 

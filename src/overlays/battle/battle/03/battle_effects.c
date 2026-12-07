@@ -72,17 +72,17 @@ MATCH void Battle_ClearEffectSlots(void) {
 
         n = index;
         index += 1u;
-        g_BattleEffects[n].header.flags = 0u;
-        g_BattleEffects[n].effect_type  = 0u;
-        g_BattleEffects[n].slot_mode    = 0u;
-        g_BattleEffects[n].header.mode  = 0u;
-        g_BattleEffects[n].header.step  = 0u;
-        g_BattleEffects[n].sub.vars     = 0u;
-        g_BattleEffects[n].pick.vars    = 0u;
-        g_BattleEffects[n].unk_48       = 0u;
-        g_BattleEffects[n].unk_5D       = 0u;
-        g_BattleEffects[n].unk_5E       = 0u;
-        g_BattleEffects[n].unk_5F       = 0u;
+        g_BattleEffects[n].header.flags     = 0u;
+        g_BattleEffects[n].effect_type      = 0u;
+        g_BattleEffects[n].slot_mode        = 0u;
+        g_BattleEffects[n].header.mode      = 0u;
+        g_BattleEffects[n].header.step      = 0u;
+        g_BattleEffects[n].sub.vars         = 0u;
+        g_BattleEffects[n].pick.vars        = 0u;
+        g_BattleEffects[n].unk_48           = 0u;
+        g_BattleEffects[n].tint.bytes.rgb.r = 0u;
+        g_BattleEffects[n].tint.bytes.rgb.g = 0u;
+        g_BattleEffects[n].tint.bytes.rgb.b = 0u;
     } while (index < BATTLE_EFFECT_COUNT);
 }
 

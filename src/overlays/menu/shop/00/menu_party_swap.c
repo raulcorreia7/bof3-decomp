@@ -167,7 +167,7 @@ MATCH static void Menu_PickPartyMember(void) {
     if (D_801E6254 == GAME_NONE) {
         UI_TextDraw(26, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_AREA175_PICK_ITEM));
     } else {
-        UI_MessageSetVariable(0, 5, g_SaveData.characters[MEM_PTR(u8, g_CharSlot)[D_801E6254]].name);
+        UI_MessageSetVariable(0, 5, g_SaveData.characters[g_CharSlot[D_801E6254]].name);
         UI_TextDraw(26, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_AREA175_CONFIRM_ITEM));
     }
     buttons    = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
@@ -565,12 +565,12 @@ MATCH static s32 Menu_PartySwapApply(void) {
 
 /* func_801DF6A8 */
 MATCH static void Menu_PartySwapDrawRows(void) {
-    u8* cell;
-    u8  count;
-    u8  record;
-    u8  slot;
-    u16 x;
-    u16 y;
+    PartySwapCell* cell;
+    u8             count;
+    u8             record;
+    u8             slot;
+    u16            x;
+    u16            y;
 
     slot = 0;
     Menu_DrawClutStrip(g_SaveData.window_clut);
@@ -587,25 +587,25 @@ MATCH static void Menu_PartySwapDrawRows(void) {
     }
     func_801DF00C(0x96, 0x3B);
     if (D_8014865A != 0x7F) {
-        cell = &D_801E5BC8[(s8)D_8014865D * 0xC] + D_8014865A * 6;
-        if (cell[4] != 0) {
+        cell = &D_801E5BC8[(s8)D_8014865D][D_8014865A];
+        if (cell->compact != 0) {
             x = 0x7E;
             y = 0x30;
         } else {
             x = 0x80;
             y = 0x34;
         }
-        Menu_DrawCursorFrame(MEM(u16, cell), MEM(u16, cell + 2), x, y, 0, 6);
+        Menu_DrawCursorFrame(cell->x, cell->y, x, y, 0, 6);
     }
-    cell = &D_801E5BC8[D_80148659 * 0xC] + D_80148658 * 6;
-    if (cell[4] != 0) {
+    cell = &D_801E5BC8[D_80148659][D_80148658];
+    if (cell->compact != 0) {
         x = 0x7E;
         y = 0x30;
     } else {
         x = 0x80;
         y = 0x34;
     }
-    Menu_DrawCursorFrame(MEM(u16, cell), MEM(u16, cell + 2), x, y, 1, 6);
+    Menu_DrawCursorFrame(cell->x, cell->y, x, y, 1, 6);
 }
 
 /* func_801DF90C */
@@ -613,10 +613,11 @@ MATCH static void Menu_PartySwapClearScreen(void) {
     Menu_ClearScreenTile();
 }
 
-/* Cells of 6 bytes, two cells per 0xC row: Menu_PartySwapDrawRows reads [a * 6 + b * 0xC]. needs: type, the cell members. */
-u8 D_801E5BC8[0x24] = {
-    0x11, 0x00, 0x3E, 0x00, 0x00, 0x00, 0x9D, 0x00, 0x41, 0x00, 0x01, 0x00, 0x11, 0x00, 0x74, 0x00, 0x00, 0x00,
-    0x9D, 0x00, 0x75, 0x00, 0x01, 0x00, 0x11, 0x00, 0xAA, 0x00, 0x00, 0x00, 0x9D, 0x00, 0xA9, 0x00, 0x01, 0x00,
+/* Cells of 6 bytes, two cells per 0xC row: Menu_PartySwapDrawRows reads [row][side]. */
+PartySwapCell D_801E5BC8[3][2] = {
+    {{0x0011, 0x003E, 0, 0}, {0x009D, 0x0041, 1, 0}},
+    {{0x0011, 0x0074, 0, 0}, {0x009D, 0x0075, 1, 0}},
+    {{0x0011, 0x00AA, 0, 0}, {0x009D, 0x00A9, 1, 0}},
 };
 
 /* D_801E5BEC */

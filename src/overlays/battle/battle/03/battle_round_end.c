@@ -1035,14 +1035,14 @@ u32 D_801D0C00 = 16;
 /* 0x801D0C04 */
 /* D_801D0C04 */
 BattleModeHandlers g_BattleModeHandlers = {
-    (Callback)Battle_DispatchStep, (Callback)Battle_UpdateCommands, (Callback)Battle_UpdateTurnSetup, (Callback)Battle_UpdateTurns, (Callback)Battle_UpdateRoundEnd, (Callback)Battle_UpdateResult,
+    Battle_DispatchStep, Battle_UpdateCommands, Battle_UpdateTurnSetup, Battle_UpdateTurns, Battle_UpdateRoundEnd, Battle_UpdateResult,
 };
 
 /* 0x801D0C1C */
 /* D_801D0C1C */
 BattleEntranceStepHandlers g_BattleEntrances = {
-    (Callback)Battle_OpenPanels,
-    (Callback)Battle_WaitForUI,
-    (Callback)Battle_InitPanels,
-    (Callback)Battle_EnterIntro,
+    Battle_OpenPanels,
+    Battle_WaitForUI,
+    Battle_InitPanels,
+    Battle_EnterIntro,
 };

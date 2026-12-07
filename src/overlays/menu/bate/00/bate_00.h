@@ -118,7 +118,7 @@ extern SpriteRunPart g_MenuListTab1OffSprites[4];
 /* D_801D8978 */
 extern SpriteRunPart g_MenuListTab1OnSprites[4];
 /* D_801D8984 */
-extern u8            D_801D8984[];
+extern SpriteRunPart D_801D8984[];
 /* D_801D8E80 */
 extern u8*           g_MenuAbilityListNames[];
 
@@ -159,15 +159,15 @@ void UI_ListDrawAbilityRow(s16 x, s16 y, u8 shade, u8 element, volatile Ability*
 void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height);
 
 /* The stat, empty and blank cell formats. */
-extern char g_BateEquipStatFormat[];
-extern char g_BateEquipUnavailable[];
-extern char g_BateUnequipped[];
-extern char g_BateTrainingTallyFormat[];
-extern char g_BateTrainingGainFormat[];
-extern char D_801D0C24[];
-extern char D_801D0C2C[];
-extern u8   D_801D8780[];
-extern u8   D_801D8EE0[];
+extern char          g_BateEquipStatFormat[];
+extern char          g_BateEquipUnavailable[];
+extern char          g_BateUnequipped[];
+extern char          g_BateTrainingTallyFormat[];
+extern char          g_BateTrainingGainFormat[];
+extern char          D_801D0C24[];
+extern char          D_801D0C2C[];
+extern SpriteRunPart D_801D8780[];
+extern u8            D_801D8EE0[];
 
 void Menu_BateEquipChooseItem(void);
 void Menu_UpdateBateStep2Sub0(void);

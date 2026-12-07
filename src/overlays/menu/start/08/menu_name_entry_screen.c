@@ -14,7 +14,7 @@ MATCH static void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y) {
     UI_CursorDrawName((s16)(base_x + ((u32)D_801ED7DC * 8 + 0x3B)), (s16)(base_y + 0x25), 8, 0);
     base_x <<= 0x10;
     base_y <<= 0x10;
-    UI_SpriteDrawRun(base_x >> 0x10, base_y >> 0x10, &g_MenuCampMemberFrame, 0);
+    UI_SpriteDrawRun(base_x >> 0x10, base_y >> 0x10, g_MenuCampMemberFrame, 0);
 }
 
 /* Character grid of the name entry window. */
@@ -132,7 +132,7 @@ MATCH static void Menu_DrawNameEntryGrid(u8 page, s16 grid_x, s32 grid_y) {
 #define CONTROLS_SPRITE_SHADE     0x80
 
 /* func_801E6784 */
-MATCH static s32 Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
+MATCH static void Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
     SPRT*   sprite;
     UvRect* rect;
     u16     left;
@@ -188,7 +188,7 @@ MATCH static s32 Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
     Menu_DrawPanelIcon(left + CONTROLS_PAIR_X, top + CONTROLS_FOOTER_Y, CONTROLS_ICON_PAIR_FIRST, CONTROLS_ICON_PAIR_V, GetClut(0, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
     Menu_DrawPanelIcon(left + CONTROLS_PAIR_X + CONTROLS_ICON_STEP, top + CONTROLS_FOOTER_Y, CONTROLS_ICON_PAIR_SECOND, CONTROLS_ICON_PAIR_V, GetClut(0, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
 
-    return func_801AF390(left, top, g_NameEntryControlsFrame, 0);
+    UI_SpriteDrawRun(left, top, g_NameEntryControlsFrame, 0);
 }
 
 /* Shared code, placed here for link order. */

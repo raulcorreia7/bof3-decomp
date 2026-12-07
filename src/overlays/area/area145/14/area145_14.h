@@ -57,6 +57,8 @@ typedef struct {
     u8 unk_3;
 } Area145Step;
 
+ASSERT_SIZE(Area145Step, 0x04);
+
 extern Area145Step D_801F5CEC[];
 extern Area145Step D_801F5CFC[];
 extern Area145Step D_801F5D0C[];

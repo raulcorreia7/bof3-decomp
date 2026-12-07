@@ -33,7 +33,7 @@
 /* Single fixed-address globals (inline; no symbol binding required). */
 #define BATTLE_GLOBAL_WORD_598C  (*(u32*)&g_GfxPrimCursor)
 /* D_80033A08 as a fixed address: retail indexes the window colour words as a literal (addu at,index,at). */
-#define BATTLE_GLOBAL_BYTES_3A08 MEM_PTR(u8, 0x80033A08u)
+#define BATTLE_GLOBAL_BYTES_3A08 ((u8*)&g_AreaPaletteArena[1][4])
 /* The same window color words read a halfword at a time: 32 per window style. */
 #define BATTLE_WINDOW_COLORS     ((u16*)BATTLE_GLOBAL_BYTES_3A08)
 /* Party slot the entrance pass is on, and the entrance sub-step byte 0x801462E2. */
@@ -52,6 +52,8 @@ typedef struct {
     Callback modes[8];
 } BattlePanelModeHandlers;
 
+ASSERT_SIZE(BattlePanelModeHandlers, 0x20);
+
 /* The queued slot's effect_type (+0x05) selects one of these eight handlers in slot
  * mode 3 (`g_BattleEffectModeHandlers` row 3); Battle_RunBossEffect copies the
  * table and dispatches. */
@@ -59,12 +61,16 @@ typedef struct {
     Callback steps[8];
 } BattleBossEffectStepHandlers;
 
+ASSERT_SIZE(BattleBossEffectStepHandlers, 0x20);
+
 /* The queued slot's effect_type (+0x05) selects one of these 110 handlers in slot
  * mode 1 (`g_BattleEffectModeHandlers` row 1); Battle_RunMagicEffect copies the
  * table and dispatches. */
 typedef struct {
     Callback steps[110];
 } BattleMagicEffectStepHandlers;
+
+ASSERT_SIZE(BattleMagicEffectStepHandlers, 0x1B8);
 
 /* The eight random damage percentages Battle_CalcDamage copies to the stack. */
 typedef struct DamageSpread {
@@ -79,11 +85,15 @@ typedef struct {
     Callback steps[4];
 } BattleEntranceStepHandlers;
 
+ASSERT_SIZE(BattleEntranceStepHandlers, 0x10);
+
 /* The queued slot's mode (+0x06, stored by Battle_AllocEffect) selects one
  * of these four effect handlers, copied to the stack from 0x801D0CC0. */
 typedef struct {
     Callback modes[4];
 } BattleEffectModeHandlers;
+
+ASSERT_SIZE(BattleEffectModeHandlers, 0x10);
 
 /* Drop chance per EnemyDrop.rate, out of 256: 0, 0, 1, 3, 7, 31, 127, 255. */
 typedef struct DropChances {
@@ -152,6 +162,8 @@ typedef struct {
     Callback modes[6];
 } BattleModeHandlers;
 
+ASSERT_SIZE(BattleModeHandlers, 0x18);
+
 /* Seven-byte palette table copied from the icon CLUT source at 0x801D0C64. */
 typedef struct BattleIconPalette {
     u8 bytes[7];
@@ -183,16 +195,22 @@ typedef struct {
     Callback steps[19];
 } BattleBattlerEffectStepHandlers;
 
+ASSERT_SIZE(BattleBattlerEffectStepHandlers, 0x4C);
+
 /* The form change effect's five step handlers, at 0x801D0F6C. */
 typedef struct {
     Callback modes[5];
 } BattleFormChangeStepHandlers;
+
+ASSERT_SIZE(BattleFormChangeStepHandlers, 0x14);
 
 /* The panel task forwarder Battle_DispatchPanelTaskStep calls the routine its selector names
  * with the caller's seven words. */
 typedef struct {
     BattlePanelTaskCallback steps[3];
 } BattlePanelTaskStepHandlers;
+
+ASSERT_SIZE(BattlePanelTaskStepHandlers, 0x0C);
 
 /* Overlay data and routines the sources use; names are the retail addresses. */
 extern u16*            D_800B4A64;
@@ -491,7 +509,7 @@ s32                func_800ABBA4(void);
 /* func_800AC964 */
 void               Battle_PlaceEnemyPanels(void);
 void               func_800AD074(u8 bit_index);
-s32                Battle_StartActionEffect(u8 battler_index, s32 work_ptr);
+s32                Battle_StartActionEffect(u8 battler_index, PartyMember* work_ptr);
 /* func_800AE1F8 */
 /* defined by the battle/battle/15 chain */
 extern s32         D_80145FB4;

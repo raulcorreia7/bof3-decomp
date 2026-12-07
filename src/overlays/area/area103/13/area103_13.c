@@ -236,6 +236,11 @@ MATCH static void Area_ZubloRingUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaZubloRingModeHandlers, SELF(Actor)->header.mode);
 }
 
+static inline void Area_InitZubloRingWork(Actor* work, s32 active_word) {
+    ((s16*)work)[16] = 0;
+    ((s32*)work)[9]  = active_word;
+}
+
 /* func_801F3718 */
 MATCH static void Area_ZubloRingStart(void) {
     Actor* work = SELF(Actor);
@@ -244,15 +249,14 @@ MATCH static void Area_ZubloRingStart(void) {
     s32    y = work->pos.y.fixed;
     s32    z = work->pos.z.fixed;
 
-    work->timer            = 60;
-    work2                  = SELF(Actor);
+    work->timer = 60;
+    work2       = SELF(Actor);
     /* FAKE: indexed stores across gravity and active_flags preserve the coordinate load order. */
-    MEM_PTR(s16, work)[16] = 0;
-    MEM_PTR(s32, work)[9]  = AREA_EFFECT_ACTIVE_WORD;
-    work->vel.x            = x;
-    work->vel.y            = y;
-    work->vel.z            = z;
-    work->args[1]          = z;
+    Area_InitZubloRingWork(work, AREA_EFFECT_ACTIVE_WORD);
+    work->vel.x   = x;
+    work->vel.y   = y;
+    work->vel.z   = z;
+    work->args[1] = z;
     work2->header.mode++;
     SND_SEPlay(D_801F5934[16] == 0 ? 0x208 : 0x209);
 }

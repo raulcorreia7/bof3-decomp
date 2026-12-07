@@ -377,16 +377,18 @@ MATCH static void Battle_GeneLeftListReturn(void) {
 
 /* func_800A5164 */
 MATCH static void Battle_GeneLeftListApply(void) {
-    s32 i;
-    s32 entry_index;
-    u8  value;
-    u8* entry;
-    u8* counter;
+    s32  i;
+    s32  entry_index;
+    u8   value;
+    u8*  entry;
+    u8*  counter;
+    s16* cursor;
 
     g_Battle.gene_count = 0;
     i                   = 0;
+    cursor              = &g_BattleTargetCursorCol;
     do {
-        entry_index = MEM(s16, (u32)&g_BattleTargetCursorCol) + FIELD(s16, (&g_BattleTargetCursorCol), 0x2u);
+        entry_index = cursor[0] + cursor[1];
         entry       = (u8*)&g_BattleTargetRows[entry_index];
         value       = entry[i & BYTE_MASK];
         if (value != GAME_NONE) {

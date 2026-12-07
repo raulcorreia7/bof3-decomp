@@ -612,12 +612,12 @@ MATCH static void Fairy_DrawChannelBox(s16 x, s16 y, u8 slot, s32 selected) {
 
     /* The window style leads the shared block; the five-byte name rows sit 0xE96 above it. */
     block = &g_SaveData.window_style;
-    func_801AE3F0((u16)(x + 4), (u16)(y + 4), 0x48, 0x28, 0x81, block[0]);
-    func_801AE3F0((u16)x, (u16)y, 0x48, 0x26, 0x80, block[0]);
+    UI_WindowDraw((u16)(x + 4), (u16)(y + 4), 0x48, 0x28, 0x81, block[0]);
+    UI_WindowDraw((u16)x, (u16)y, 0x48, 0x26, 0x80, block[0]);
     Fairy_DrawChannelGrid(x, y);
     offset = slot * 5;
     names  = block + 0xE96;
-    func_8014F800((s16)(x + 6), (s16)(y + 4), 0, 5, (u32)&names[offset]);
+    UI_TextDraw((s16)(x + 6), (s16)(y + 4), 0, 5, &names[offset]);
     prim = GFX_CURSOR(TILE);
     SetTile(prim);
     setXY0(prim, x + 6, y + 0x12);

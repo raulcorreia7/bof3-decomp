@@ -147,7 +147,7 @@ MATCH static void Area_HugeSlugSlideStart(void) {
 
     SELF(Actor)->screen_y = 0;
     if (SYS_TestFlag(D_80144ED0, 0x0F) == 0) {
-        bundle                                 = MEM_PTR(u8, MAP_BUNDLE_BASE);
+        bundle                                 = (u8*)AREA_MAP_BUNDLE;
         g_AreaCellCodes[bundle[0] * 62 + 0x41] = 0x52;
         g_AreaCellCodes[bundle[0] * 63 + 0x41] = 0x52;
         SELF(Actor)->header.step               = 5;

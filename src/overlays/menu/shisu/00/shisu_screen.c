@@ -478,7 +478,7 @@ MATCH static void Shisu_OpenPanels(void) {
     g_UIPanelTasks[3].pos.vx               = -0x78;
     g_UIPanelTasks[3].pos.vy               = 0x3F;
     g_UIPanelTasks[3].v.selection.cursor   = 0xFF;
-    g_UIPanelTasks[3].item_table           = (s32)&g_ShisuIngredients;
+    g_UIPanelTasks[3].item_table           = (u8*)&g_ShisuIngredients;
 }
 
 /* func_801D1E34 */

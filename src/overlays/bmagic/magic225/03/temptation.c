@@ -328,22 +328,22 @@ MATCH static void BMagic_TemptationActorPlace(void) {
         } else {
             SELF(PartyMember)->vars[2] -= RANDOM_MASK(0xFF);
         }
-        SELF(PartyMember)->unk_25       = 0x1D;
-        SELF(PartyMember)->unk_26       = 0x80;
-        SELF(PartyMember)->scale.x      = 0x10000;
-        SELF(PartyMember)->scale.y      = 0x10000;
-        SELF(PartyMember)->unk_48       = 2;
-        SELF(PartyMember)->unk_27       = 2;
-        SELF(PartyMember)->unk_28       = 1;
-        SELF(PartyMember)->unk_24       = 0;
-        SELF(PartyMember)->unk_5C       = 0;
-        SELF(PartyMember)->unk_5D       = 0;
-        SELF(PartyMember)->unk_5E       = 0;
-        SELF(PartyMember)->unk_5F       = 0;
-        SELF(PartyMember)->unk_2A       = SELF(PartyMember)->facing & 1;
-        SELF(PartyMember)->unk_29       = 2;
-        SELF(PartyMember)->unk_2C.value = 0;
-        SELF(PartyMember)->unk_2B       = 1;
+        SELF(PartyMember)->unk_25           = 0x1D;
+        SELF(PartyMember)->unk_26           = 0x80;
+        SELF(PartyMember)->scale.x          = 0x10000;
+        SELF(PartyMember)->scale.y          = 0x10000;
+        SELF(PartyMember)->unk_48           = 2;
+        SELF(PartyMember)->unk_27           = 2;
+        SELF(PartyMember)->unk_28           = 1;
+        SELF(PartyMember)->unk_24           = 0;
+        SELF(PartyMember)->tint.bytes.flags = 0;
+        SELF(PartyMember)->tint.bytes.rgb.r = 0;
+        SELF(PartyMember)->tint.bytes.rgb.g = 0;
+        SELF(PartyMember)->tint.bytes.rgb.b = 0;
+        SELF(PartyMember)->unk_2A           = SELF(PartyMember)->facing & 1;
+        SELF(PartyMember)->unk_29           = 2;
+        SELF(PartyMember)->unk_2C.value     = 0;
+        SELF(PartyMember)->unk_2B           = 1;
         Script_Select(0);
         task            = SELF(PartyMember);
         task->arg.count = 16;

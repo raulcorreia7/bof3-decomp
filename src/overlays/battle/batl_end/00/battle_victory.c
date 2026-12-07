@@ -214,7 +214,7 @@ MATCH static void Battle_EndVictoryScreen(void) {
     UI_PanelOpenTask(1, 4);
     g_UIPanelTasks[1].mode  = 5;
     g_UIPanelTasks[1].state = 0;
-    sprintf(g_TextVariables, D_801EEC04, g_Battle.outcome.reward_zenny);
+    TEXT_Format(g_TextVariables, D_801EEC04, g_Battle.outcome.reward_zenny);
     g_BattleEventSlots[0].payload = UI_MessageGetText(6);
     if ((u32)g_Battle.outcome.reward_zenny < 30) {
         D_801463B0 = 1;

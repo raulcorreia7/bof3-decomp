@@ -236,7 +236,7 @@ static inline void Area_ClaimPartyActor(s32 slot, const u8* table, s32 type) {
 static inline void Area_RunBundleObjects(void) {
     u8* record;
 
-    record = MEM_PTR(u8, MAP_BUNDLE_BASE + g_AreaMapBundle.object_list_28 * 4);
+    record = (u8*)AREA_MAP_SECTION(g_AreaMapBundle.object_list_28);
     while (FIELD(u32, record, 0) != 0) {
         func_801576FC(record);
         record += FIELD(u16, record, 2) * 4 + 4;

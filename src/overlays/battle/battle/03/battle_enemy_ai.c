@@ -1204,12 +1204,12 @@ MATCH void Battle_EnemyStartEscape(void) {
     SELF(PartyMember)->timer = 8;
     Battle_RequestEnemyScript(0);
     GFX_PaletteAllocFade(SELF(void), -4, -4, -4, 1);
-    work                      = SELF(PartyMember);
-    work->header.flags        = work->header.flags | ACTOR_FLAG_SEMI_TRANSPARENT;
-    SELF(PartyMember)->unk_5C = 2;
-    SELF(PartyMember)->unk_5D = 0;
-    SELF(PartyMember)->unk_5E = 0;
-    SELF(PartyMember)->unk_5F = 0;
+    work                                = SELF(PartyMember);
+    work->header.flags                  = work->header.flags | ACTOR_FLAG_SEMI_TRANSPARENT;
+    SELF(PartyMember)->tint.bytes.flags = 2;
+    SELF(PartyMember)->tint.bytes.rgb.r = 0;
+    SELF(PartyMember)->tint.bytes.rgb.g = 0;
+    SELF(PartyMember)->tint.bytes.rgb.b = 0;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     Battle_IsEnemyBlocked();
     work              = SELF(PartyMember);
@@ -1230,9 +1230,9 @@ MATCH void func_801E50C0(void) {
             countdown   = work->timer - 1;
             work->timer = countdown;
             if (countdown != 0) {
-                SELF(PartyMember)->unk_5D -= 0x10;
-                SELF(PartyMember)->unk_5E -= 0x10;
-                SELF(PartyMember)->unk_5F -= 0x10;
+                SELF(PartyMember)->tint.bytes.rgb.r -= 0x10;
+                SELF(PartyMember)->tint.bytes.rgb.g -= 0x10;
+                SELF(PartyMember)->tint.bytes.rgb.b -= 0x10;
 
                 {
                     PartyMember* motion_work;

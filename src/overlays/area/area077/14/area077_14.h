@@ -49,6 +49,7 @@ typedef struct AreaLighthouseTrailWork {
 } AreaLighthouseTrailWork;
 
 ASSERT_OFFSET(AreaLighthouseTrailWork, spins, 0xD04);
+ASSERT_SIZE(AreaLighthouseTrailWork, 0x1284);
 
 #define AREA_LIGHTHOUSE_TRAIL AREA_WORK_AS(AreaLighthouseTrailWork)
 

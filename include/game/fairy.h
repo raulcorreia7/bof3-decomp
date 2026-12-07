@@ -71,6 +71,10 @@ typedef struct FairyJob {
     u32 progress_anchor;
 } FairyJob;
 
+ASSERT_OFFSET(FairyJob, active, 0x00);
+ASSERT_OFFSET(FairyJob, type, 0x01);
+ASSERT_OFFSET(FairyJob, record_state, 0x02);
+ASSERT_OFFSET(FairyJob, progress_anchor, 0x04);
 ASSERT_SIZE(FairyJob, FAIRY_JOB_STRIDE);
 
 /* D_801455C8 */

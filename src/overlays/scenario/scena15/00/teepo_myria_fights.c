@@ -235,32 +235,32 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
 }
 
 MATCH static void func_801FCA3C(u32 mode) {
-    u8  row;
-    u16 col;
-    u32 row_base;
-    u32 palette;
-    u16 color;
-    u16 red;
-    u16 green;
-    u16 blue;
-    u16 average;
-    u16 flag;
+    u8   row;
+    u16  col;
+    u16* row_base;
+    u32  palette;
+    u16  color;
+    u16  red;
+    u16  green;
+    u16  blue;
+    u16  average;
+    u16  flag;
 
     row     = 0;
-    palette = AREA_PALETTE_WORK;
+    palette = (u32)g_AreaPaletteCopy;
     do {
         if (row != 11) {
             col      = 0;
-            row_base = row * AREA_PALETTE_ROW + palette;
+            row_base = (u16*)(row * AREA_PALETTE_ROW + palette);
             do {
-                color   = *MEM_PTR(u16, col * 2 + row_base);
+                color   = row_base[col];
                 red     = PSX_COLOR_R(color);
                 green   = PSX_COLOR_G(color);
                 blue    = PSX_COLOR_B(color);
                 flag    = color & 0x8000;
                 average = (red + green + blue) / 3;
                 if ((u8)mode != 0) {
-                    *MEM_PTR(u16, col * 2 + row_base) = flag | (average << 10) | (average << 5) | average;
+                    row_base[col] = flag | (average << 10) | (average << 5) | average;
                 } else {
                     if (red != average) {
                         red += (average - red >= 0) ? 1 : -1;
@@ -271,7 +271,7 @@ MATCH static void func_801FCA3C(u32 mode) {
                     if (blue != average) {
                         blue += (average - blue >= 0) ? 1 : -1;
                     }
-                    *MEM_PTR(u16, col * 2 + row_base) = flag | (blue << 10) | (green << 5) | red;
+                    row_base[col] = flag | (blue << 10) | (green << 5) | red;
                 }
                 col++;
             } while (col < AREA_PALETTE_COLORS);

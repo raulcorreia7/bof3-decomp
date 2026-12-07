@@ -338,7 +338,7 @@ MATCH static void Area_DropsDraw(s32 x, s32 y, u32 sprite_id) {
     s16* row;
     u8   i;
 
-    row = MEM_PTR(s16, AREA_WORK);
+    row = AREA_WORK_AS(s16);
     for (i = 0; i < 128; i++) {
         if (row[6] != 0) {
             Area_DropDraw(row);
@@ -359,7 +359,7 @@ MATCH s16* Area_FindFreeEffectRow(void) {
     s16* row;
     u8   i;
 
-    row = MEM_PTR(s16, AREA_WORK);
+    row = AREA_WORK_AS(s16);
     for (i = 0; i < 128; i++) {
         if (row[6] == 0) {
             return row;

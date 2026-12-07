@@ -584,7 +584,7 @@ MATCH static s16 func_801F4A04(s32 x, s32 y) {
     row         = cell_y & 0xF;
     col         = cell_x & 0xF;
     cell_index  = ((block & 0xF0) | row) * 0x60 + ((block & 0xF) << 4 | col);
-    packed      = MEM_PTR(u32, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE)[cell_index];
+    packed      = ((AreaCellCorners*)(AREA_MAP_BUNDLE + 1))[cell_index].word;
 
     c0 = (s8)packed;
     c1 = (s8)(packed >> 8);

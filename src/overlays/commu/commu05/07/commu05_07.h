@@ -17,6 +17,8 @@ typedef struct {
     u8 pages[3];
 } Commu05State;
 
+ASSERT_SIZE(Commu05State, 0x03);
+
 extern Commu05State D_801D19F0;
 /* The page shown, counted across the three lists. */
 extern s8           D_801D19F4;
