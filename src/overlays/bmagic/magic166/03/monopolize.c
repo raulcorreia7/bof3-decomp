@@ -3,6 +3,7 @@
 
 static Callback D_801EF71C[];
 
+/* func_801EED04 */
 static void BMagic_SpawnHiddenEffects(void);
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_MonopolizeStarSetMatrix(void);
