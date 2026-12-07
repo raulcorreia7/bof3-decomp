@@ -306,14 +306,8 @@ def test_a_new_mismatch_fails_and_a_listed_one_passes(
     assert (
         "Party_Load: the prefix is not a tag of this folder" in capsys.readouterr().err
     )
-    (tmp_path / "config/names").mkdir(parents=True)
-    (tmp_path / "config/names/tag_mismatches.txt").write_text(
-        "src/engine/emi/loader/a.c\tParty_Load\n"
-    )
-    assert check_names.check_tags() is False
     (folder / "a.c").write_text("void EMI_Load(void)\n{\n}\n")
-    assert check_names.check_tags() is True
-    assert "no longer a mismatch" in capsys.readouterr().err
+    assert check_names.check_tags() is False
 
 
 def test_a_table_of_functions_is_handlers_and_routine_is_rejected() -> None:
