@@ -668,7 +668,7 @@ MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
         task->flags = 0xFF;
     }
 
-    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, 0x71, 0x9A, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, 0x71, 0x9A, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
 
     start = UI_ScrollList(&task->v.rows.first, &row_offset, &count, &task->v.rows.scroll);
     row_y = (s8)row_offset + ((u16)task->pos.vy + 0x1A);
@@ -697,8 +697,8 @@ MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
         row_y += 0xD;
     }
 
-    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, 0x71, 0x14, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
-    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 0x92) & HALF_MASK, 0x71, 8, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, 0x71, 0x14, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 0x92) & HALF_MASK, 0x71, 8, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
 
     title_x = (Game_ReadCommand((u8*)D_801E5F60) & BYTE_MASK) * 4 - 0x3A;
     UI_TextDraw(((u16)task->pos.vx - title_x), ((u16)task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, (u8*)D_801E5F60);
@@ -786,7 +786,7 @@ MATCH static bool Party_HasSkill(s32 item_id) {
             abilities++;
         }
     }
-    abilities = D_8014546C;
+    abilities = g_SaveData.ability_stock;
     for (i = 0; i < ABILITY_STOCK_SLOT_COUNT; i++) {
         if (*abilities == (item_id & BYTE_MASK)) {
             return 1;
@@ -814,7 +814,7 @@ MATCH static void Shop_DrawPortraitPanel(MenuPanelTask* panel_task) {
     /* FAKE: volatile pointer stops extra IV. */
     volatile u8* slot;
 
-    base = &g_WindowStyle;
+    base = &g_SaveData.window_style;
     UI_WindowDraw((u16)(panel_task->pos.vx + 3), (u16)(panel_task->pos.vy + 3), 114, 88, UI_WINDOW_STYLE_PLAIN, base[0]);
     col  = 0;
     row  = 0;

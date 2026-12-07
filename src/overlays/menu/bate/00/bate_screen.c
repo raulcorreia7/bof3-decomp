@@ -42,7 +42,7 @@ MATCH void Menu_StartFadeIn(void) {
 }
 
 MATCH void func_801D0EE4(void) {
-    u8* base = &g_WindowClut;
+    u8* base = &g_SaveData.window_clut;
     Menu_DrawClutStrip(*base);
     if (WINDOW_EFFECT_BUSY()) {
         return;
@@ -51,7 +51,7 @@ MATCH void func_801D0EE4(void) {
     func_801D1C90();
     D_80148654 = 4;
     D_80148652++;
-    strncpy((char*)(base + 0x491), (char*)D_801D86F8, 5);
+    strncpy((char*)g_SaveData.characters[CHAR_INDEX_WHELP].name, (char*)D_801D86F8, 5);
 }
 
 MATCH void func_801D0F70(void) {

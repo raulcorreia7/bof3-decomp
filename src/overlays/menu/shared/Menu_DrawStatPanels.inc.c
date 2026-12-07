@@ -15,7 +15,7 @@ MATCH void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index) {
     u8  i;
     s32 index_off;
 
-    base = &g_WindowStyle;
+    base = &g_SaveData.window_style;
     y15  = panel_x + 5;
     UI_WindowDraw((s32)((u16)y15), (s32)((u16)(panel_y + 3)), MENU_STAT_WINDOW_WIDTH, MENU_STAT_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, (s32)base[0]);
     xb        = panel_x + 0xB;

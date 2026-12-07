@@ -40,7 +40,7 @@ MATCH static void Menu_DrawAbilityList(MenuListPanel* panel) {
     u8                n;
 
     UI_WindowDraw((panel->pos.x + MENU_ABILITY_LIST_SHADOW_OFFSET) & HALF_MASK, (panel->pos.y + MENU_ABILITY_LIST_SHADOW_OFFSET) & HALF_MASK, MENU_ABILITY_LIST_WINDOW_WIDTH,
-                  MENU_ABILITY_LIST_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
+                  MENU_ABILITY_LIST_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
 
     n    = 0;
     list = Party_GetAbilities(panel->source.abilities.member, panel->source.abilities.type, 0);

@@ -15,7 +15,7 @@ MATCH s32 Char_AbilityAdd(s32 ability_id, s32 character_index, s32 to_stock, s32
         table = Char_GetAbilities(character_index, type, mode);
     } else {
         limit = 128;
-        table = D_8014546C;
+        table = g_SaveData.ability_stock;
     }
     index = 0;
     if ((limit & BYTE_MASK) != 0) {

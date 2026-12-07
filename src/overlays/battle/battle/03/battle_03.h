@@ -4,6 +4,7 @@
 /* The battle/battle/03 overlay's local declarations: the command, step and damage dispatch tables, its actor views and the prototypes its units share. The common records are in battle/records. */
 
 #include "overlays/battle/battle.h"
+#include "menu/save_data.h"
 #include <stdio.h>
 #include <memory.h>
 #include "menu/draw.h"

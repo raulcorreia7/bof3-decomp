@@ -50,7 +50,7 @@ typedef struct SaveSlotSummary {
     u8        party_order[PARTY_SLOT_COUNT];
     u8        level;
     u8        window_style;
-    u8        unk_0A;
+    u8        window_clut;
     u8        pad_0B;
     GameClock play_clock;
     u32       exp;
@@ -114,7 +114,7 @@ MATCH void SAVE_BuildSlotImage(void) {
     summary->level        = leader->level;
     summary->play_clock   = work->play_clock;
     summary->window_style = work->window_style;
-    summary->unk_0A       = work->unk_7B[0];
+    summary->window_clut  = work->window_clut;
     summary->exp          = leader->exp;
     summary->event_flag   = SYS_TestFlag(g_SaveData.scene_event_flags, 0x92U);
     sum                   = 0;

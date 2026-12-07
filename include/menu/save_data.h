@@ -51,9 +51,14 @@ typedef struct SaveData {
     /* 0x02C */ u32              entry_y;
     /* 0x030 */ u8               unk_30[0x40];
     /* 0x070 */ u16              checksum;     /* zeroed while the payload is summed, then holds the sum */
-    /* 0x072 */ u8               unk_72[8];    /* holds g_SndMono at 0x79, read through volatile views */
+    /* 0x072 */ u8               unk_72[6];
+    /* 0x078 */ s8               message_speed;
+    /* 0x079 */ u8               snd_mono;
     /* 0x07A */ u8               window_style; /* the last argument of UI_WindowDraw */
-    /* 0x07B */ u8               unk_7B[0x15];
+    /* 0x07B */ u8               window_clut;
+    /* 0x07C */ u8               unk_7C[2];
+    /* 0x07E */ u8               auto_run;
+    /* 0x07F */ u8               unk_7F[0x11];
     /* 0x090 */ Character        characters[CHAR_INDEX_COUNT];
     /* 0x5B0 */ u8               scene_flag_rows[SCENARIO_COUNT][SCENE_FLAG_ROW_BYTES]; /* the flag bits of each scenario */
     /* 0x650 */ u8               scene_event_flags[40];
@@ -76,7 +81,8 @@ typedef struct SaveData {
     /* 0x774 */ u8               inventory_ids[4][INV_SLOTS_PER_CATEGORY];
     /* 0x974 */ u8               inventory_counts[4][INV_SLOTS_PER_CATEGORY];
     /* 0xB74 */ u8               vital_item_ids[INV_VITAL_ITEM_SLOTS];
-    /* 0xB94 */ u8               unk_B94[0xDC];
+    /* 0xB94 */ u8               ability_stock[ABILITY_STOCK_SLOT_COUNT]; /* the abilities the party carries unequipped, packed to the front */
+    /* 0xC14 */ u8               unk_C14[0x5C];
     /* 0xC70 */ u32              found_genes; /* bit n set: the dragon gene of picker cell n is found (18 genes) */
     /* 0xC74 */ u8               unk_C74[8];
     /* 0xC7C */ GameClock        celerity_timer;
@@ -96,7 +102,11 @@ ASSERT_OFFSET(SaveData, entry_facing, 0x027);
 ASSERT_OFFSET(SaveData, entry_x, 0x028);
 ASSERT_OFFSET(SaveData, entry_y, 0x02C);
 ASSERT_OFFSET(SaveData, checksum, 0x070);
+ASSERT_OFFSET(SaveData, message_speed, 0x078);
+ASSERT_OFFSET(SaveData, snd_mono, 0x079);
 ASSERT_OFFSET(SaveData, window_style, 0x07A);
+ASSERT_OFFSET(SaveData, window_clut, 0x07B);
+ASSERT_OFFSET(SaveData, auto_run, 0x07E);
 ASSERT_OFFSET(SaveData, characters, 0x090);
 ASSERT_OFFSET(SaveData, scene_flag_rows, 0x5B0);
 ASSERT_OFFSET(SaveData, scene_event_flags, 0x650);
@@ -113,6 +123,7 @@ ASSERT_OFFSET(SaveData, return_point, 0x768);
 ASSERT_OFFSET(SaveData, inventory_ids, 0x774);
 ASSERT_OFFSET(SaveData, inventory_counts, 0x974);
 ASSERT_OFFSET(SaveData, vital_item_ids, 0xB74);
+ASSERT_OFFSET(SaveData, ability_stock, 0xB94);
 ASSERT_OFFSET(SaveData, found_genes, 0xC70);
 ASSERT_OFFSET(SaveData, celerity_timer, 0xC7C);
 ASSERT_OFFSET(SaveData, bonebreak_timer, 0xC80);

@@ -31,6 +31,7 @@
 #define MANILLO_TRADE_COUNT            10
 #define CHARACTER_ACCESSORY_COUNT      2
 #define CHARACTER_ABILITY_COUNT        10 /* per ability class: healing, assist, attack, skill */
+#define ABILITY_STOCK_SLOT_COUNT       128 /* the abilities the party carries unequipped (SaveData.ability_stock) */
 #define CHARACTER_LEVEL_MODIFIER_COUNT 6
 #define MASTER_SKILL_COUNT             6
 #define ENEMY_NAME_LENGTH              8

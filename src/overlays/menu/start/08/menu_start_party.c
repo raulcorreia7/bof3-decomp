@@ -314,7 +314,7 @@ MATCH void func_801DA35C(void) {
     u8*            timer;
     u8*            state_counter;
 
-    panel_data = &g_WindowClut;
+    panel_data = &g_SaveData.window_clut;
     Menu_DrawClutStrip(*panel_data);
     timer     = &D_80148654;
     remaining = *timer - 1;
@@ -350,7 +350,7 @@ MATCH void Menu_UpdatePartyChange(void) {
     u8             result;
     u16            y;
 
-    clut = &g_WindowClut;
+    clut = &g_SaveData.window_clut;
     Menu_DrawClutStrip(*clut);
     frame                                                       = &g_CursorFramePanel;
     frame->active                                               = 0;

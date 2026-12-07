@@ -2348,7 +2348,7 @@ MATCH static void Fairy_DrawFairyBox(s32 x, s32 y, u8 fairy_id, u8 mode) {
 
     left  = x;
     top   = y;
-    style = &g_WindowStyle;
+    style = &g_SaveData.window_style;
     UI_WindowDraw(left, top, 0x48, 0x26, UI_WINDOW_OPEN_TOP_LEFT, style[0]);
     Fairy_DrawStatSlots(x, y);
     if (mode == 0) {

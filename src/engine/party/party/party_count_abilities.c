@@ -31,7 +31,7 @@ MATCH u8 Party_CountAbilities(u8 character_index, u8 ability_type, u8 mode) {
             length = 0xA;
             break;
         default:
-            table  = D_8014546C;
+            table  = g_SaveData.ability_stock;
             length = 0x80;
             break;
     }
