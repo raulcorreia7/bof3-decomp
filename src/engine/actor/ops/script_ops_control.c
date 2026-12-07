@@ -130,10 +130,10 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
             state->flags = (state->flags | ACTOR_INTERACTION_MOVING);
             goto block_29;
         case ACTOR_SCRIPT_CONTROL_RELEASE_ROUTE:
-            spad_work_e4               = SELF(Actor);
-            SP_REF(u8, 0x3)            = 0xFF;
-            spad_work_e4->option_flags = (spad_work_e4->option_flags & ~(ACTOR_OPT_ROUTE_LOCKED | ACTOR_OPT_WAIT_STREAM));
-            state->flags               = (state->flags & ~ACTOR_INTERACTION_SCRIPT_RUNNING);
+            spad_work_e4                = SELF(Actor);
+            g_ScratchPad.cells.bytes[3] = 0xFF;
+            spad_work_e4->option_flags  = (spad_work_e4->option_flags & ~(ACTOR_OPT_ROUTE_LOCKED | ACTOR_OPT_WAIT_STREAM));
+            state->flags                = (state->flags & ~ACTOR_INTERACTION_SCRIPT_RUNNING);
             goto block_29;
         case ACTOR_SCRIPT_CONTROL_SET_TINT:
             spad_work_ea = SELF(Actor);

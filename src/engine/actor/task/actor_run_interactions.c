@@ -18,7 +18,7 @@ MATCH u32 Actor_RunInteractions(void) {
             if (!ACTOR_IN_USE(*actor)) {
                 continue;
             }
-            SP_REF(s8, 0x3) = 0;
+            g_ScratchPad.cells.bytes[3] = 0;
             if (actor->timer == 0 && (g_Actors[i].interaction_flags & ACTOR_INTERACTION_SCRIPT_PENDING)) {
                 if (g_Actors[i].interaction_flags & ACTOR_INTERACTION_SCRIPT_REQUEST) {
                     if ((s8)Actor_StartMessage((ScriptState*)&g_Actors[i].interaction_flags) && !(SELF(Actor)->option_flags & ACTOR_OPT_ROUTE_LOCKED)) {
