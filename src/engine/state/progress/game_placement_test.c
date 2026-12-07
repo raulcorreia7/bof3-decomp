@@ -192,7 +192,7 @@ MATCH static s32 func_801C4040(s32 pos_x, s32 pos_y, s16 probe_range) {
         return 1;
     }
     if ((pos_x & HALF_MASK) != 0) {
-        if (Area_HeightReadStep(pos_x, pos_y, FACING_RIGHT) >= 0x41) {
+        if ((s16)Area_HeightReadStep(pos_x, pos_y, FACING_RIGHT) >= 0x41) {
             /* Retail reloads the scratch flag per test; clean C may hoist. */
             if (SP_REF(u8, 0x0u) != 0) {
                 return 1;
@@ -200,14 +200,14 @@ MATCH static s32 func_801C4040(s32 pos_x, s32 pos_y, s16 probe_range) {
         }
     }
     if ((pos_y & HALF_MASK) != 0) {
-        if (Area_HeightReadStep(pos_x, pos_y, FACING_DOWN) >= 0x41) {
+        if ((s16)Area_HeightReadStep(pos_x, pos_y, FACING_DOWN) >= 0x41) {
             if (SP_REF(u8, 0x0u) != 0) {
                 return 1;
             }
         }
     }
     if (((pos_x & HALF_MASK) != 0) && ((pos_y & HALF_MASK) != 0)) {
-        if (Area_HeightReadStep(pos_x, pos_y, 4) >= 0x41) {
+        if ((s16)Area_HeightReadStep(pos_x, pos_y, 4) >= 0x41) {
             if (SP_REF(u8, 0x0u) != 0) {
                 return 1;
             }
@@ -225,7 +225,7 @@ MATCH static s32 func_801C4040(s32 pos_x, s32 pos_y, s16 probe_range) {
     return 1;
 }
 
-#define BLOCKED(px, py, dir) (Area_HeightReadStep((px), (py), (dir)) >= 0x41 && g_ScratchPad.cells.bytes[0])
+#define BLOCKED(px, py, dir) ((s16)Area_HeightReadStep((px), (py), (dir)) >= 0x41 && g_ScratchPad.cells.bytes[0])
 
 MATCH static s32 func_801C41D0(s32 pos_x, s32 pos_y, s16 probe_range) {
     Coord a;

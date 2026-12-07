@@ -6,6 +6,4 @@
 
 #include "overlays/area/worlds/world00.h"
 
-#define g_CurrentActor ((void*)g_CurrentActor)
-
 #endif

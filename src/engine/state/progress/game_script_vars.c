@@ -2,7 +2,7 @@
 #include "engine/slus/slus.h"
 
 /* Returns 1 when the first byte of the record at cursor equals g_ScriptVars. */
-MATCH s32 Game_IsScriptVar0Equal(u8** cursor) {
+MATCH u8 Game_IsScriptVar0Equal(u8** cursor) {
     u8 result; /* the record byte, then the verdict */
 
     result = **cursor;
@@ -14,7 +14,7 @@ MATCH s32 Game_IsScriptVar0Equal(u8** cursor) {
 }
 
 /* Returns 1 when the first byte of the record at cursor equals g_ScriptVars[1]. */
-MATCH s32 Game_IsScriptVar1Equal(u8** cursor) {
+MATCH u8 Game_IsScriptVar1Equal(u8** cursor) {
     u8 result; /* the record byte, then the verdict */
 
     result = **cursor;
@@ -26,7 +26,7 @@ MATCH s32 Game_IsScriptVar1Equal(u8** cursor) {
 }
 
 /* Returns 1 when the first byte of the record at cursor equals g_ScriptVars[2]. */
-MATCH s32 Game_IsScriptVar2Equal(u8** cursor) {
+MATCH u8 Game_IsScriptVar2Equal(u8** cursor) {
     u8 result; /* the record byte, then the verdict */
 
     result = **cursor;
@@ -38,7 +38,7 @@ MATCH s32 Game_IsScriptVar2Equal(u8** cursor) {
 }
 
 /* Returns 1 when the first byte of the record at cursor equals g_ScriptVars[3]. */
-MATCH s32 Game_IsScriptVar3Equal(u8** cursor) {
+MATCH u8 Game_IsScriptVar3Equal(u8** cursor) {
     u8 result; /* the record byte, then the verdict */
 
     result = **cursor;
@@ -76,6 +76,6 @@ MATCH s32 Game_ScriptVarInc(u8* operand) {
  */
 /* func_8015BABC */
 /* Script condition that is always false. */
-MATCH s32 Game_TestNever(void) {
+MATCH s32 Game_TestNever(u8* operand) {
     return 0;
 }

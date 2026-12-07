@@ -7,7 +7,6 @@
 #include "overlays/area/worlds/world03.h"
 
 /* The scratchpad work pointer; the dispatch entry bytes select a handler. */
-#define g_CurrentActor ((u8*)g_CurrentActor)
 
 /* The overlay payload: one three-byte colour row per actor row (red at
  * D_801F442C, green at D_801F442D, blue at D_801F442E), and behind it the

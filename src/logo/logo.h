@@ -44,7 +44,7 @@ void Logo_Init(s32 work_base, u_long disc_lba);
 void Logo_FlipDisplay(void);
 s32  Logo_StartStream(u_long disc_lba);
 void Logo_DecodeSlice(void);
-s32  Logo_FadeInAudio(void);
+void Logo_FadeInAudio(void);
 void Logo_Main(void);
 
 #endif

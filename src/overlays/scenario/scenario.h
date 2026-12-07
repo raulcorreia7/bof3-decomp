@@ -74,7 +74,6 @@ ASSERT_OFFSET(ScanBar, y, 0x04);
 ASSERT_SIZE(ScanBar, 6);
 
 /* The scene context record the entity dispatchers pass to their handler. */
-#define g_SceneFlags ((void*)g_SceneFlags)
 
 /* Advance the current actor's step byte. */
 static inline void Scene_AdvanceActorStep(void) {

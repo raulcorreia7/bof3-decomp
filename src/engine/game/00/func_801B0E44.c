@@ -33,7 +33,7 @@ MATCH u8 func_801B0E44(void) {
         Coord step_x = {g_ScratchPad.cells.words[2]};
         Coord step_y = {g_ScratchPad.cells.words[3]};
 
-        if (((s32 (*)(s32, s32))Area_IsStepBlocked)(step_x.fixed, step_y.fixed) != 0) {
+        if (Area_IsStepBlocked(step_x.fixed, step_y.fixed) != 0) {
             result = 0;
             if (SELF(Actor)->header.mode == 2) {
                 return 0xFF;
@@ -47,7 +47,7 @@ MATCH u8 func_801B0E44(void) {
                 Coord sample_x = {g_ScratchPad.cells.words[2]};
                 Coord sample_y = {g_ScratchPad.cells.words[3]};
 
-                height = ((s32 (*)(s32, s32, s32))Area_HeightReadStep)(sample_x.fixed, sample_y.fixed, SELF(Actor)->direction);
+                height = Area_HeightReadStep(sample_x.fixed, sample_y.fixed, SELF(Actor)->direction);
             }
             func_801B13BC();
             if (g_ScratchPad.cells.bytes[0] != 0) {
@@ -91,7 +91,7 @@ MATCH u8 func_801B0E44(void) {
                 Coord sample_x = {g_ScratchPad.cells.words[2]};
                 Coord sample_y = {g_ScratchPad.cells.words[3]};
 
-                height = ((s32 (*)(s32, s32, s32))Area_HeightReadStep)(sample_x.fixed, sample_y.fixed, SELF(Actor)->direction);
+                height = Area_HeightReadStep(sample_x.fixed, sample_y.fixed, SELF(Actor)->direction);
             }
             if (g_ScratchPad.cells.bytes[0] != 0) {
                 if ((s16)height >= 0x41) {

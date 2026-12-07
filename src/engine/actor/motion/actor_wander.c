@@ -91,7 +91,7 @@ MATCH void Actor_RunFlee(Actor* entity) {
             return;
         }
         if (g_ActorPaceStepHandlers[SELF(Actor)->header.step](entity, param, 2) != 0) {
-            value = ((s32 (*)(Actor*))Actor_PickFleeFacing)(entity);
+            value = Actor_PickFleeFacing(entity);
             if (SELF(Actor)->timer != 0) {
                 entity->move_timer = (RANDOM_MASK(3) + 3);
             }
@@ -100,7 +100,7 @@ MATCH void Actor_RunFlee(Actor* entity) {
         }
     } else {
         g_ActorPaceStepHandlers[SELF(Actor)->header.step](entity, param, 2);
-        value = ((s32 (*)(Actor*, s32))Actor_PickFacingByLeaderDistance)(entity, 1);
+        value = Actor_PickFacingByLeaderDistance(entity, 1);
         entity->move_timer -= 1;
     }
     if (((value & BYTE_MASK) != GAME_NONE) && (SELF(Actor)->timer != 0)) {

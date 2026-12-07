@@ -45,7 +45,7 @@ MATCH void Area_RunSetupRecords(u8* script) {
 
 /* func_801A3FC0 */
 /* Runs a 0xF0 block when the area test holds. */
-MATCH void Area_RunSetupIf(u8* cursor) {
+MATCH u8* Area_RunSetupIf(u8* cursor) {
     u8 flag;
     u8 count;
 
@@ -87,11 +87,12 @@ MATCH void Area_RunSetupIf(u8* cursor) {
         }
     }
     cursor++;
+    return cursor;
 }
 
 /* func_801A4158 */
 /* Runs a 0xF1 block when the area test fails. */
-MATCH void Area_RunSetupIfNot(u8* cursor) {
+MATCH u8* Area_RunSetupIfNot(u8* cursor) {
     u8 flag;
     u8 count;
 
@@ -133,6 +134,7 @@ MATCH void Area_RunSetupIfNot(u8* cursor) {
         }
     }
     cursor++;
+    return cursor;
 }
 
 /* func_801A42F0 */

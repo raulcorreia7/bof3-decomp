@@ -3,7 +3,7 @@
 
 /* func_801A2C94 */
 /* Picks the free facing farthest from the leader while the leader is inside the actor's box, else a random one. */
-MATCH u8 Actor_PickFleeFacing(Actor* actor) {
+MATCH s32 Actor_PickFleeFacing(Actor* actor) {
     s32    dx;
     s32    dy;
     Actor* entity;
@@ -87,7 +87,7 @@ MATCH u8 Actor_PickChaseFacing(Actor* entity) {
 
 /* func_801A2ED4 */
 /* Returns the free facing of the odd or even four that is nearest to, or with the flag farthest from, the leader. */
-MATCH u8 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
+MATCH s32 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
     u32        target_x;
     u32        target_y;
     u8         best;

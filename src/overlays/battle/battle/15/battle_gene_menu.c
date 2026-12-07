@@ -560,7 +560,7 @@ MATCH static void Battle_GeneGridPick(void) {
 }
 
 /* func_800A581C */
-MATCH void Battle_StartAbilityPose(void) {
+MATCH static void Battle_StartAbilityPose(void) {
     u8* counter;
 
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
