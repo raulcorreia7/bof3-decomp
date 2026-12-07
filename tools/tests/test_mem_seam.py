@@ -15,7 +15,7 @@ FLAGS = [
     "-m32",
     "-std=gnu89",
     "-w",
-    "-DHAND_ASM_MODEL=1",
+    "-DTARGET_PSX=0",
     "-DLANGUAGE_C",
     "-D_LANGUAGE_C",
     "-Isrc",

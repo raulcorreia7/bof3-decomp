@@ -1,7 +1,7 @@
 """The LZ77 decoder's C models decode what the original decodes.
 
 LZ77_DecodeBegin, LZ77_DecodeStep and LZ77_CopyBytes are hand-written assembly; their C models build
-on the host (`HAND_ASM_MODEL`, the native port). The test runs the models under the game's loop: a 0x400-byte
+on the host (`-DTARGET_PSX=0`, where `USE_ASM` is `0`). The test runs the models under the game's loop: a 0x400-byte
 scratchpad window per call, the first one starting after the 6-byte entry prefix, until the step returns 15.
 The expected bytes come from a reference decoder written from the format (include/sys/lz77.h) and, when a
 disc and the `bof3` binary are present, from `bof3 assets extract` (BOF3_BIN, BOF3_CUE).
@@ -169,7 +169,7 @@ def harness(tmp_path_factory: pytest.TempPathFactory) -> Path:
         "-std=gnu89",
         "-w",
         "-funsigned-char",
-        "-DHAND_ASM_MODEL=1",
+        "-DTARGET_PSX=0",
         "-DLANGUAGE_C",
         "-D_LANGUAGE_C",
         "-O1",

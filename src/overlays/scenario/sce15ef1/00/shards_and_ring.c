@@ -43,7 +43,7 @@ MATCH void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags) {
 /* func_801D1678 */
 MATCH void Scene_Scenario15OrbDrawTrail(s32* from, s32* to, u8 intensity) {
     POLY_G4* prim;
-    TILE*    segment;
+    TILE_1*  segment;
     VECTOR   current;
     VECTOR   step;
     DVECTOR  projected;
@@ -86,7 +86,7 @@ MATCH void Scene_Scenario15OrbDrawTrail(s32* from, s32* to, u8 intensity) {
     setVector(&current, to[0] + step.vx * phase, to[1] + step.vy * phase, to[2] + step.vz * phase);
     while (from[0] < current.vx) {
         Camera_ProjectPoint(&current.vx, &projected);
-        segment = GFX_CURSOR(TILE);
+        segment = GFX_CURSOR(TILE_1);
         SetTile1(segment);
         PSX_SET_SEMI_TRANSPARENT(segment);
         setXY0(segment, projected.vx, projected.vy);

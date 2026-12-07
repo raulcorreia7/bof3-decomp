@@ -1,6 +1,5 @@
 /* The party flag test. */
 #include "engine/slus/slus.h"
-#include "menu/save_data.h"
 
 /* Reports bit 0 of the +0x6F flag of the 0xA4-stride record selected by the byte at *cursor. */
 /* func_8015B7F0 */

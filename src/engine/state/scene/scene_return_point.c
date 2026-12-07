@@ -1,6 +1,5 @@
 /* The scene object dispatch and the handlers beside it. */
 #include "engine/game/00/game_00.h"
-#include "menu/save_data.h"
 
 /* func_801A8A98 */
 MATCH bool Scene_TestReturnPoint(s32 candidate_x, s32 candidate_y) {

@@ -1,7 +1,5 @@
 #include "engine/slus/slus.h"
 
-#include "slus.h"
-
 const u32 g_UIModeLocals[21] = {
     (u32)GFX_FadeToBlack,      (u32)GFX_FadeFromBlack,      (u32)GFX_FadeToBlackFast,     (u32)GFX_FadeFromBlackFast, (u32)GFX_FadeToBlackSlow,     (u32)GFX_FadeFromBlackSlow,
     (u32)GFX_FadeToBlackFront, (u32)GFX_FadeFromBlackFront, (u32)GFX_FadeToWhite,         (u32)GFX_FadeFromWhite,     (u32)GFX_ZoomToBlackSlow,     (u32)GFX_ZoomFromBlackSlow,
