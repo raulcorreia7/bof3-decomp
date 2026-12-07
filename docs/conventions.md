@@ -28,6 +28,10 @@ statements. A workaround stays only when the retail bytes need it, and its comme
 - A value that differs is a statement macro; a structural difference stays per image → the group header
 - Never `#include` a `.c` file, except a shared `.inc.c` body → `src`
 
+### Address breadcrumbs
+
+- `/* func_ADDR */` or `/* D_ADDR */` on the line above every named definition, and above an extern that only assembly defines; a body in several images lists each address once with its images, `/* func_A (area001, area002), func_B (area003) */` → `tools/check_crumbs.py`
+
 ## Write it as the original programmer did
 
 Every type, struct, member, value and helper reads the way the game's programmer wrote it in 1997:

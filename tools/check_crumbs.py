@@ -33,7 +33,6 @@ from pathlib import Path
 
 import check_linkage as cl
 import check_sources
-from bof3.core.io import repo_layout
 from bof3.source import ctext
 
 KEPT = "config/crumbs-kept.tsv"
@@ -137,7 +136,7 @@ def classify(file: str, line: int, head: str, end: str) -> Stmt | None:
         return Stmt(file, line, pointer[1], "data", end != ";" or not extern, extern)
     call = re.search(r"\b([A-Za-z_]\w*)\s*\(", cut)
     if call:
-        before = re.sub(r"\b(?:%s)\b" % "|".join(WORDS), " ", cut[: call.start()])
+        before = re.sub(rf"\b(?:{'|'.join(WORDS)})\b", " ", cut[: call.start()])
         if not before.strip():
             return None
         return Stmt(file, line, call[1], "func", end == "{", extern)
@@ -265,7 +264,7 @@ def inventory(
     texts: dict[str, str],
     rows: dict[str, dict[str, tuple[int, bool]]],
     unit_image: list[tuple[str, str]],
-) -> tuple[list[Item], list[tuple[str, int, str]]]:
+) -> tuple[list[Item], list[tuple[str, int, int, str, bool]]]:
     """Return one Item per definition that needs a breadcrumb, and the breadcrumbs above nothing."""
     images = file_images(texts, unit_image)
     stmts = {
@@ -284,7 +283,6 @@ def inventory(
     tagimages = tag_images(rows)
     items: list[Item] = []
     first_decl: set[str] = set()
-    paired: set[tuple[str, int]] = set()
     for file in sorted(stmts):
         lines = texts[file].split("\n")
         for s in unique(stmts[file]):
@@ -315,10 +313,13 @@ def inventory(
             item.images_at = at
             above = comment_above(lines, s.line)
             if above:
-                first, last, text = above
-                item.found = {int(m[2], 16) for m in CRUMB_WORD.finditer(text)}
-                paired.add((file, first + 1))
-            if s.kind == "func" and above and PURE.fullmatch(above[2]) and (file.endswith(".inc.c") or "/shared/" in file):
+                item.found = {int(m[2], 16) for m in CRUMB_WORD.finditer(above[2])}
+            if (
+                s.kind == "func"
+                and above
+                and PURE.fullmatch(above[2])
+                and (file.endswith(".inc.c") or "/shared/" in file)
+            ):
                 item.extra = (
                     set(item.found)
                     - set(want)
@@ -380,11 +381,6 @@ def contradicted(name: str, text: str, rows, tagimages) -> set[int]:
                 if row and not row[1] and row[0] != addr:
                     bad.add(addr)
     return bad
-
-
-def allowed(images, rows) -> set[int]:
-    """Return every row address of the images: a copy of a shared body that has no name of its own is one."""
-    return {a for i in images for a, _ in rows.get(i, {}).values()}
 
 
 def form(tags: dict[int, list[str]], kind: str) -> str:
@@ -492,7 +488,6 @@ def main(argv: list[str]) -> int:
     if argv[1:2] in (["-h"], ["--help"]):
         print(__doc__.strip())
         return 0
-    root = repo_layout().root if hasattr(repo_layout(), "root") else Path.cwd()
     root = Path.cwd()
     texts, rows, unit_image = load(root)
     items, orphans = inventory(texts, rows, unit_image)
