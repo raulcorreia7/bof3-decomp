@@ -70,3 +70,19 @@ def test_a_cast_that_differs_only_in_signedness_is_no_site() -> None:
     assert not sign_only("from 's16 (*)(void)' to 'u16 (*)(void)'")
     assert not sign_only("from 'short int (*)(void)' to 'short unsigned int (*)(void)'")
     assert sign_only("from 's16 (*)(u8)' to 's16 (*)(s8)'")
+
+
+def test_an_argument_pointer_mismatch_and_an_implicit_call_are_sites_an_assignment_is_not() -> (
+    None
+):
+    err = (
+        "src/a.c: In function 'f':\n"
+        "src/a.c:3:3: warning: passing argument 1 of 'g' from incompatible pointer type [-Wincompatible-pointer-types]\n"
+        "src/a.c:4:3: warning: assignment to 'int *' from incompatible pointer type 'char *' [-Wincompatible-pointer-types]\n"
+        "src/a.c:5:3: warning: implicit declaration of function 'h' [-Wimplicit-function-declaration]\n"
+        "include/psyq/x.h:1:1: warning: implicit declaration of function 'k' [-Wimplicit-function-declaration]\n"
+    )
+    assert set(parse(err)) == {
+        ("src/a.c", "f", "argument-type"),
+        ("src/a.c", "f", "implicit-declaration"),
+    }

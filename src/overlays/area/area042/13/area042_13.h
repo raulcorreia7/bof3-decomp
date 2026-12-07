@@ -29,7 +29,7 @@ extern AreaQuadCell D_801F52F4[];
 extern u8 D_801F532C[];
 
 /* func_801F3D18 */
-void Area_LightColumnCopyFrame(s32);
+void Area_LightColumnCopyFrame(s32 column);
 
 /* One bit per spawn-gate flag byte. */
 extern u8 D_80144FC4[];

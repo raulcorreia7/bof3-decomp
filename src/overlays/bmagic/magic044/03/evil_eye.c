@@ -4,8 +4,8 @@
 static Callback s_BMagicEvilEyeBeamStepHandlers[];
 
 static void BMagic_EvilEyeStart(void);
-static void Effect_RecordTrail();
-static void Effect_ClearTrail();
+static void Effect_RecordTrail(void);
+static void Effect_ClearTrail(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_EvilEyeTask(void) {

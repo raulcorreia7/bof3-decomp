@@ -9,7 +9,7 @@ static void func_801EF4F0(void);
 static void BMagic_SnapWaveDrawRingA(void);
 static void func_801EF648(void);
 static void BMagic_SnapWaveDrawRingB(void);
-static void func_801F00A8();
+static void func_801F00A8(void);
 static void BMagic_SnapSparkDraw(void);
 
 /* func_801EEC14 */

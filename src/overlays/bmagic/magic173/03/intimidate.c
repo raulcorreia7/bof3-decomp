@@ -7,8 +7,8 @@ static Callback s_BMagicIntimidateImpactStepHandlers[];
 static void BMagic_IntimidateInit(void);
 static void BMagic_IntimidateDrawStreakNarrow(void);
 static void BMagic_IntimidateDrawStreakWide(void);
-static void Effect_RecordTrail();
-static void Effect_ClearTrail();
+static void Effect_RecordTrail(void);
+static void Effect_ClearTrail(void);
 static void BMagic_IntimidateDrawImpactBurst(void);
 
 /* BMagic_IntimidateUpdate */

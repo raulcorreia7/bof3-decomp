@@ -1,0 +1,73 @@
+# file<TAB>function<TAB>class<TAB>reason: a declaration that stays as it is (unnamed or placeholder parameters, empty parentheses) and why. Classes: unnamed, name-differs, placeholder, empty-parens. A reason that starts with pending marks a family not processed yet. tools/check_prototypes.py gates the list; it may only shrink.
+include/psx/psyq.h	InitPAD2	unnamed	SDK entry point with no body in the decomp; its parameters are only known by position
+include/psx/psyq.h	PAD_init2	unnamed	SDK entry point with no body in the decomp; its parameters are only known by position
+include/psx/psyq.h	SsVabOpenHeadWithMode	placeholder	SDK entry point with no body in the decomp; its parameters are only known by position
+include/psx/psyq.h	SysDeqIntRP	unnamed	SDK entry point with no body in the decomp; its parameters are only known by position
+include/psx/psyq.h	SysEnqIntRP	unnamed	SDK entry point with no body in the decomp; its parameters are only known by position
+include/psx/psyq.h	_SpuInit	unnamed	SDK entry point with no body in the decomp; its parameters are only known by position
+src/engine/actor/task/task.h	Actor_RockIsCellBlocked	empty-parens	a call passes fewer arguments than the body reads; a prototype is a compile error (too few arguments)
+src/engine/game/00/game_00.h	func_80164020	empty-parens	callers pass arguments; a prototype is a compile error (too many arguments in script_ops_stage.c and dauna_mine_whelp.c)
+src/engine/game/00/game_00.h	func_801B6470	empty-parens	callers pass arguments; a prototype is a compile error (too many arguments in game_world_map_request.c and menu_start.c)
+src/engine/game/00/game_00.h	func_801D0C18	empty-parens	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801D25D8	empty-parens	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801D50E8	placeholder	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801D5634	placeholder	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F2C64	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F2C98	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F2C9C	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F2CC0	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F2DB4	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F2DCC	empty-parens	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F2E80	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F2F58	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F3118	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F3628	empty-parens	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F3658	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F3868	empty-parens	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F3A6C	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F3CD4	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F3F2C	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F3F68	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F41D8	empty-parens	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F42F4	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F4CC4	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F4CD0	empty-parens	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F4FA4	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F5208	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/engine/game/00/game_00.h	func_801F53A4	unnamed	the address is a slot that area overlays each define with another body; no single parameter list is true
+src/overlays/area/area111/13/area111_13.h	func_801A4BC0	placeholder	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/area/area135/14/area135_14.h	UI_WindowDrawBoxOutline	empty-parens	a prototype moves bytes: area135/14 then links Area_BlackShipCameraLowerStep at another address (image check fails at link)
+src/overlays/area/area135/14/area135_14.h	UI_WindowDrawPanelBox	empty-parens	a prototype moves bytes: area135/14 then links Area_BlackShipCameraLowerStep at another address (image check fails at link)
+src/overlays/area/area139/13/area139_13.c	func_801F3A7C	empty-parens	the callers pass two pointers the body never reads; a prototype is a compile error (too many arguments)
+src/overlays/area/area188/13/area188_13.h	func_801F40F4	placeholder	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/area/area196/13/area196_13.h	func_801F3030	empty-parens	the body lives in another image under a different parameter list; this image has none to copy
+src/overlays/area/worlds/world03.h	Area_Update	empty-parens	the body lives in another image under a different parameter list; this image has none to copy
+src/overlays/battle/battle/03/battle_03.h	func_800A2AE0	placeholder	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/battle/battle/15/battle_15.h	func_801DEE4C	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/bmagic/bmagic.h	func_800AF6B8	unnamed	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/bmagic/bmagic.h	func_801EED38	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/bmagic/bmagic.h	func_801EF174	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/bmagic/bmagic.h	func_801EF250	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/bmagic/bmagic.h	func_801EF724	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/bmagic/bmagic.h	func_801EF72C	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/bmagic/bmagic.h	func_801EF87C	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/bmagic/bmagic.h	func_801F0454	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/bmagic/magic058/03/magic058_03.h	func_801DE8C0	placeholder	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/bmagic/magic065/00/magic065_00.h	func_801DE8C0	placeholder	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/bmagic/magic108/03/magic108_03.h	Battle_StepRangeToward	unnamed	the body lives in another image under a different parameter list; this image has none to copy
+src/overlays/bmagic/magic219/03/magic219_03.h	Battle_StepRangeToward	empty-parens	the body lives in another image under a different parameter list; this image has none to copy
+src/overlays/boss/boss.h	func_800C18C4	unnamed	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/boss/boss.h	func_800C1A80	unnamed	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/boss/boss.h	func_800C1C88	unnamed	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/menu/shop/00/shop_00.h	func_801EF27C	unnamed	the body lives in another image under a different parameter list; this image has none to copy
+src/overlays/menu/start/08/menu_start_party.c	Menu_OpenFormation	empty-parens	the caller passes arguments the body never reads; a prototype is a compile error (too many arguments)
+src/overlays/menu/start/08/start_08.h	func_801B6470	empty-parens	callers pass arguments; a prototype is a compile error (too many arguments in game_world_map_request.c and menu_start.c)
+src/overlays/scenario/scena00/00/scena00_00.h	func_80164020	empty-parens	callers pass arguments; a prototype is a compile error (too many arguments in script_ops_stage.c and dauna_mine_whelp.c)
+src/overlays/scenario/scena04/00/scene_frame.c	Scene_ParticlesDrawAll	empty-parens	one call passes shade and particle the definition ignores; a prototype is a compile error (too many arguments)
+src/overlays/scenario/scenario.h	func_801F7180	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/scenario/scenario.h	func_801F78CC	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/scenario/scenario.h	func_801F845C	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/scenario/scenario.h	func_801F8530	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/scenario/scenario.h	func_801F9BD4	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/scenario/scenario.h	func_801FC810	empty-parens	no body in the decomp (another image or not yet decompiled); the parameters are known only by position
+src/overlays/boss/boss034/16/boss034_16.h	Battle_InsertTurnFirst	empty-parens	a prototype with s8 narrows the argument at the call and the boss034/16 image no longer matches (emi/boss/boss034/16)
