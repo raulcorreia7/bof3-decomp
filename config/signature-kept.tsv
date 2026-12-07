@@ -169,41 +169,23 @@ include/slus/functions.h	Fairy_DrawBirthPage	implicit-declaration	the callee has
 src/engine/actor/motion/actor_route_wait.c	func_801A27C4	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/engine/actor/ops/script_ops_control.c	Script_OpsRunControl	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/engine/actor/task/actor_turn_step.c	Actor_LeaderExamineRecord	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/engine/area/map/area_cell_tiles.c	func_8015642C	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/engine/area/map/area_cell_tiles.c	func_8015684C	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/engine/area/map/area_draw_parts.c	Area_CellDrawSides	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/engine/area/map/area_party_update.c	func_8015A7E8	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/engine/area/map/area_sprite_draw.c	Area_AddGridActor	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/engine/emi/loader/emi.c	EMI_VABUploadBody	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/engine/party/party/party_script_walk.c	Party_ScriptWalkRead	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area042/13/area042_13.c	func_801F37A8	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/area047/13/area047_13.c	Area_RingEffectDrawGlow	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/area052/13/area052_13.c	Area_EffectRowDraw	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area067/14/area067_14.c	Area_RippleOpen	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/area077/14/area077_14.c	Area_LighthouseDrawSpark	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/area077/14/area077_14.c	Area_LighthouseDrawTrail	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/area080/13/Area_ProjectRing.h	Area_ProjectRing	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/area098/13/area098_13.c	Area_DeisDissolveCopyImage	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/area098/13/area098_13.c	Area_DeisDrawRay	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/area098/13/area098_13.c	Area_DeisDrawRing	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area098/13/area098_13.c	Area_DeisMoteRise	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/area098/13/area_deis_motes.c	Area_DeisDrawMote	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area103/13/area103_13.c	Area_ZubloRingFade	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/area/area112/13/area112_13.c	Area_RelayChangeArea	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/area/area120/13/area120_13.c	func_801F2F84	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area132/13/area132_13.c	Area_ZubloRingFade	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/area/area135/14/area135_14.c	Area_ShowPlatformActivated	argument-type	kept: the verbatim SDK prototype takes char* for the format and buffer; the game's text is u8 and const; no declaration of ours to change
 src/overlays/area/area135/14/area135_14.c	func_801F529C	argument-type	kept: the verbatim SDK prototype takes char* for the format and buffer; the game's text is u8 and const; no declaration of ours to change
 src/overlays/area/area140/13/area140_13.c	func_801F35B0	implicit-declaration	kept: a prototype of Area_CellAllocPrimSlot (returns u16) adds a return mask; the image bytes differ (first differing instruction not measured)
-src/overlays/area/area143/13/area143_13.c	Area_DragnierSurfaceDrawRing	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/area143/13/area143_13.c	Area_SparkDraw	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area145/14/area145_14.c	Area_BeamBarrierStart	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/area/area145/14/area145_14.c	func_801F2F30	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area170/13/area170_13.c	Area_HeShellsSetMap	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/area/area174/13/Actor_RunScriptRowStep.h	Area_MyriaRoomTurnRightStep	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/area/area189/13/area189_13.c	Area_DesertMapLeaderStart	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/area/area189/13/area189_13.c	Area_DesertMapStepArrive	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/area/area197/13/area197_13.c	Area_ChimeraDrawChip	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/area/area199/13/area199_13.c	Area_DrawRisingGlow	implicit-declaration	kept: a prototype of Area_EndSaveDiscDraw (u8 shade) narrows the argument; the image bytes differ (first differing instruction not measured)
 src/overlays/area/shared/Area_DrawRadialLight.inc.c	Area_DrawRadialLight	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/area/shared/Area_FloorTiles.inc.c	Area_FloorTilesDraw	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
@@ -263,7 +245,6 @@ src/overlays/bmagic/magic129/03/holocaust.c	BMagic_HolocaustSparkUpdate	implicit
 src/overlays/bmagic/magic131/03/kaiser_breath.c	BMagic_KaiserBreathDragonBreathe	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/bmagic/magic143/03/thunder_clap.c	BMagic_ThunderClapBoltFade	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/bmagic/magic143/03/thunder_clap.c	BMagic_ThunderClapBoltUpdate	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/bmagic/magic150/03/eye_beam.c	BMagic_ProjectSpan	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/bmagic/magic151/03/accession.c	BMagic_AccessionSoloShow	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/bmagic/magic169/03/benediction.c	BMagic_BenedictionStart	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/bmagic/magic172/03/magic_ball.c	BMagic_MagicBallCoreFly	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
@@ -314,16 +295,10 @@ src/overlays/plchar/plp267/00/plchar_garr_field_task.c	PlChar_RunGarrFieldTask	i
 src/overlays/plchar/plp278/00/plchar_garr_field_task.c	PlChar_RunGarrFieldTask	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/plchar/plp27a/00/plchar_garr_field_task.c	PlChar_RunGarrFieldTask	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/plchar/plp349/00/plchar_run_personal_action.c	func_801CE698	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/scenario/sce15ef0/00/sce15ef0_00.c	Scene_Scenario15FanDrawBeams	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/scenario/sce15ef1/00/shards_and_ring.c	Scene_Scenario15DissolveCapture	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/sce15ef1/00/shards_and_ring.c	Scene_Scenario15OrbDrawTrail	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/scenario/sce15ef1/00/shards_and_ring.c	Scene_Scenario15ReformCapture	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/scenario/sce15ef1/00/shards_and_ring.c	Scene_Scenario15RingDrawRing	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/sce15ef2/00/sce15ef2_00.c	Scene_Scenario15RedGradientFadeIn	implicit-declaration	kept: a prototype of Scene_DrawRedGradient (s8 parameter) narrows the argument; the image grows and no longer links
 src/overlays/scenario/sce15ef3/00/sce15ef3_00.c	Scene_Scenario15RedGradientFadeIn	implicit-declaration	kept: a prototype of Scene_DrawRedGradient (s8 parameter) narrows the argument; the image grows and no longer links
-src/overlays/scenario/sce15ef3/00/sce15ef3_00.c	Scene_Scenario15SparkDraw	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/scena01/00/scene_frame.c	func_801F8050	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/scenario/scena03/00/scene_frame.c	Scene_RayDrawLine	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/scena04/00/scene_frame.c	Scene_ParticlesDrawAll	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/scena04/00/scene_frame.c	Scene_PathSpawnParticles	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/scena04/00/scene_frame.c	func_801F6F2C	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
@@ -331,12 +306,9 @@ src/overlays/scenario/scena07/00/battle_30.c	Scene_Battle30Part2Run	implicit-dec
 src/overlays/scenario/scena07/00/fairy_village_dolphin.c	Scene_FairyVillageDolphinRun	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/scenario/scena07/00/scena07_00.h	Scene_TurnBurst	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/scenario/scena07/00/scenario_triggers.c	Scene_Mode6Run	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/scenario/scena07/00/scene_frame.c	Scene_DrawBurstColumn	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/scena07/00/scene_frame.c	Scene_Mode2Run	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/scenario/scena07/00/scene_frame.c	Scene_ModeEnterArea	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/scenario/scena07/00/scene_frame.c	Scene_SparkDraw	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/scena07/00/scene_frame.c	func_801F90F4	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/overlays/scenario/scena08/00/scene_frame.c	Scene_SparkDraw	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/scena09/00/scene_frame.c	func_801F75BC	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/scena10/00/scena10_00.c	Scene_Mode1Run	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/scenario/scena10/00/scena10_00.c	Scene_Mode7Run	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
@@ -344,8 +316,5 @@ src/overlays/scenario/scena10/00/scena10_00.c	Scene_ModeEnterArea	implicit-decla
 src/overlays/scenario/scena10/00/scena10_00.c	func_801F7C34	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/scenario/scena10/00/scena10_00.c	func_801FCD80	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
 src/overlays/scenario/scena14/00/scene_frame.c	Scene_ModeEnterArea	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/overlays/scenario/scena15/00/scene_frame.c	Scene_DrawSparkDot	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/scena16/00/scene_setup.c	func_801F8358	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
 src/overlays/scenario/scenario.h	Scene_Scenario15RedGradientFadeOut	implicit-declaration	the callee has no body in the decomp (another image or not yet decompiled), so no signature is known
-src/shared/Area_DrawSparkCell.inc.c	Area_DrawSparkCell	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
-src/shared/Trail_Run.inc.c	Trail_Update	argument-type	pending argument-type: the argument type disagrees with the prototype; to be resolved by the build per site
