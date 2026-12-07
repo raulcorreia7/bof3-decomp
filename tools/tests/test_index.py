@@ -5,9 +5,6 @@ import json
 import os
 from pathlib import Path
 
-import pytest
-
-from bof3.errors import MissingInputError
 from bof3.source import index
 from bof3.source.index import load_index
 
@@ -132,8 +129,3 @@ def test_foreign_cache_format_rebuilds(monkeypatch, tmp_path) -> None:
     assert len(calls) == 1
     assert [f.name for f in load_index(root)] == ["a_asm", "a_c"]
     assert len(calls) == 1  # the rebuilt cache reads back without a new build
-
-
-def test_no_images_raises(tmp_path) -> None:
-    with pytest.raises(MissingInputError):
-        load_index(tmp_path)

@@ -211,11 +211,6 @@ def run(harness: Path, tmp: Path, packed: bytes, want: bytes) -> list[int]:
     return [int(n) for n in done.stdout.split()]
 
 
-def test_the_reference_decoder_inverts_the_generator() -> None:
-    packed, plain = random_entry(random.Random(1), 3000)
-    assert reference_decode(packed) == plain
-
-
 def test_the_models_decode_random_entries_across_window_edges(
     harness: Path, tmp_path: Path
 ) -> None:

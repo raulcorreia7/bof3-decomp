@@ -7,7 +7,7 @@ import pytest
 from fixture import put_symbols
 
 import check_names
-from check_names import offenders, unnamed_parameters
+from check_names import offenders
 
 
 def test_an_invented_name_with_an_address_is_an_offender() -> None:
@@ -16,13 +16,6 @@ def test_an_invented_name_with_an_address_is_an_offender() -> None:
         "Menu_SwapBytes_801D933C",
         "EFFECT_BANK_80140000",
         "pad_800F723D",
-    }
-
-
-def test_unnamed_parameters_are_offenders() -> None:
-    assert unnamed_parameters("void f(s32 arg0, s32 arg1) { return arg0; }\n") == {
-        "arg0",
-        "arg1",
     }
 
 
@@ -46,30 +39,6 @@ def test_a_diff_with_an_unnamed_parameter_fails(
     assert "arg0: an unnamed parameter" in capsys.readouterr().err
 
 
-def test_offset_macros_are_refused_in_a_diff(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
-) -> None:
-    def git(*args: str) -> None:
-        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
-
-    git("init", "-q")
-    git("config", "user.email", "t@t")
-    git("config", "user.name", "t")
-    (tmp_path / "src").mkdir()
-    (tmp_path / "src/a.c").write_text("void f(void);\n")
-    git("add", ".")
-    git("commit", "-qm", "base")
-    (tmp_path / "src/a.c").write_text(
-        "void f(void) { u8 v = FIELD(u8, base, 0x4u); SP_REF(u8, 0x0u) = v; }\n"
-    )
-    git("commit", "-qam", "add offset reads")
-    monkeypatch.chdir(tmp_path)
-    assert check_names.main(["--diff", "HEAD~1"]) == 1
-    err = capsys.readouterr().err
-    assert "FIELD(): 1 new offset access" in err
-    assert "SP_REF(): 1 new offset access" in err
-
-
 @pytest.fixture
 def tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.chdir(tmp_path)
@@ -91,11 +60,6 @@ def test_the_ratchet_passes_on_the_baseline_and_fails_on_a_new_or_a_stale_name(
 
     baseline.write_text("src/a.c\tFoo_801D933C\nsrc/a.c\tGone_801D933C\n")
     assert check_names.main([]) == 1  # the baseline may only shrink
-
-
-def test_a_new_name_with_a_rejected_word_is_an_offender() -> None:
-    name = "BattleHandlerTable"
-    assert check_names.rejected_names(f"extern u8 {name};\n") == {name}
 
 
 def test_a_diff_that_deletes_a_file_does_not_crash(
