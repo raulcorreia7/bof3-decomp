@@ -5,7 +5,7 @@ Area_AnswerSelectMessage = { addr = 0x801F2C80, type = "func", source = "WORLD_S
 Area_SceneResumeAfterMessage = { addr = 0x801F2CA8, type = "func", source = "Clears the message request; when the menu selection is idle sets the script-active flag, g_ScenarioState.state_04 to 1 and step_05 to 0x14." }
 Area_AnswerPickRecordPair_801F2CFC = { addr = 0x801F2CFC, type = "func", source = "choice selects two record bytes" }
 Area_AnswerSelectMessage_801F2D54 = { addr = 0x801F2D54, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
-Area_RunSelectEventStep = { addr = 0x801F2D7C, type = "func", source = "calls WorldMap_SelectEventStep" }
+Area_RunSelectEventStep = { addr = 0x801F2D7C, type = "func", source = "calls Area_WorldMapSelectEventStep" }
 Area_CloseTalk = { addr = 0x801F2E44, type = "func", source = "Reactivates the script (Game_SetScriptActive), clears the current actor's ACTOR_FLAG_INTERACTION_PENDING bit and advances its counter at 0x7E." }
 Area_DesertCampSecondStartEntryEvent36 = { addr = 0x801F3118, type = "func", source = "area192 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_SelectIndexedEntry = { addr = 0x801F33E4, type = "func", source = "AREA_INDEXED_ENTRY" }

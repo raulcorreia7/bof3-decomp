@@ -3,7 +3,7 @@
  * fired.
  */
 /* func_801F5034 (area104), func_801F5578 (area121) */
-MATCH static bool Game_RequestMenuOnInput(void) {
+MATCH static bool Area_GameRequestMenuOnInput(void) {
     if ((g_PadStates[0].pressed & g_InputMasks[FIELD_INPUT_MENU]) == 0) {
         return 0;
     }

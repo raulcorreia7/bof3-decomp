@@ -1,6 +1,6 @@
 /* Clears the actor velocity words and sets the game overlay byte to 3. */
 /* func_801F5108 (area104), func_801F564C (area121) */
-MATCH static void Actor_StopMoving(void) {
+MATCH static void Area_ActorStopMoving(void) {
     Actor* work;
 
     g_Game.current->u.field.counter.unsigned_value = 3;
@@ -14,7 +14,7 @@ MATCH static void Actor_StopMoving(void) {
 
 /* Turns the task facing by the held pad direction: down reverses it, right steps it forward and left steps it back, then it is kept to the eight facings. Returns 0 when no direction is held. */
 /* func_801F5140 (area104/14), func_801F5684 (area121/14) */
-MATCH static bool Actor_TurnByPad(void) {
+MATCH static bool Area_ActorTurnByPad(void) {
     if (g_PadStates[0].held & PADLdown) {
         SELF(Actor)->direction ^= 4;
     } else if (g_PadStates[0].held & PADLright) {

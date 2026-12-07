@@ -115,7 +115,7 @@ MATCH static void Area_AnswerPickMessageScript(void) {
 
 /* func_801F305C */
 MATCH static void UI_MessageAnswerSelectValue(void) {
-    WorldMap_SelectAnswerValue(0xFFFFu, 0x08, 0x0F);
+    Area_WorldMapSelectAnswerValue(0xFFFFu, 0x08, 0x0F);
 }
 
 /* func_801F309C */

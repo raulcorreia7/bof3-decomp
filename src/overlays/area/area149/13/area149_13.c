@@ -67,7 +67,7 @@ MATCH void Area_DrawScreenTint(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_PlaceAtFocus.inc.c"
+#include "overlays/area/shared/Area_ActorPlaceAtFocus.inc.c"
 
 static void Area_LiftDustSpawn(s8 span);
 

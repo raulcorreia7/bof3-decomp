@@ -170,7 +170,7 @@ MATCH static void Area_RelayChangeArea(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_RunAreaStep.inc.c"
+#include "overlays/area/shared/Area_ActorRunAreaStep.inc.c"
 
 /* func_801F366C */
 #include "overlays/area/shared/UI_MessageShowPartySlot0.inc.c"
@@ -314,7 +314,7 @@ MATCH bool Area_IsMemberNearBoxes(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
-#include "overlays/area/shared/Actor_SnapToGround.inc.c"
+#include "overlays/area/shared/Area_ActorSnapToGround.inc.c"
 
 #include "overlays/area/shared/Area_DrawActorLightPillar.inc.c"
 
@@ -380,7 +380,7 @@ u8* D_801F485C[12] = {&D_801F420C[1228], &D_801F420C[1232], &D_801F420C[1236], &
 
 u8 D_801F488C[20] = {0xF9, 0x0D, 0xF1, 0x02, 0x10, 0xD0, 0x00, 0x00, 0x0D, 0xFD, 0xD0, 0x00, 0x00, 0x01, 0xFE, 0xFF, 0x8C, 0x48, 0x1F, 0x80};
 
-Callback D_801F48A0[6] = {Area_RelayChangeArea, Actor_RunAreaStep, UI_MessageShowParty, Area_RelayChoiceDestination, UI_MessageAnswerSelect, Area_RelayChoiceClearFlags};
+Callback D_801F48A0[6] = {Area_RelayChangeArea, Area_ActorRunAreaStep, UI_MessageShowParty, Area_RelayChoiceDestination, UI_MessageAnswerSelect, Area_RelayChoiceClearFlags};
 
 u8* D_801F48B8[3] = {&D_801F420C[1112], &D_801F488C[16], (u8*)D_801F48A0};
 
@@ -393,4 +393,4 @@ u8 D_801F48D4[104] = {0x00, 0x00, 0x00, 0x00, 0x5C, 0x45, 0x1F, 0x80, 0x00, 0x00
                       0x15, 0x15, 0x10, 0x38, 0x18, 0x18, 0x25, 0x39, 0x18, 0x12, 0x52, 0x3A, 0x1B, 0x15, 0xA1, 0x3B, 0x0C, 0x12, 0x0D, 0x19, 0x15, 0x1F, 0x20, 0x20, 0x13, 0x0B,
                       0x1E, 0x0C, 0x21, 0x11, 0x22, 0x1C, 0x3C, 0x3D, 0x3E, 0x3F, 0x13, 0x0B, 0x0A, 0x01, 0x15, 0x1F, 0x0A, 0x01, 0x21, 0x11, 0x01, 0x0A, 0x0C, 0x12, 0x01, 0x06};
 
-Callback g_AreaModeHandlers[2] = {Actor_SnapToGround, Area_DrawActorLightPillar};
+Callback g_AreaModeHandlers[2] = {Area_ActorSnapToGround, Area_DrawActorLightPillar};

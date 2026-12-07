@@ -53,11 +53,11 @@ u8 D_801F50E4[28] = {
 
 /* Step handlers. */
 Callback g_AreaCellCodeStepHandlers[5] = {
-    func_801F3060, func_801F30EC, Area_WidenActor, Area_RequestRestartOnEntryChange, Actor_ZoomOut,
+    func_801F3060, func_801F30EC, Area_WidenActor, Area_RequestRestartOnEntryChange, Area_ActorZoomOut,
 };
 
 Callback D_801F5114[2] = {
-    Actor_NextStep,
+    Area_ActorNextStep,
     func_801F34A0,
 };
 
@@ -65,7 +65,7 @@ Callback D_801F5114[2] = {
 #include "overlays/area/shared/g_AreaStepHandlers.inc.c"
 
 Callback g_AreaSubStepHandlers[4] = {
-    Actor_SetScreenBottom,
+    Area_SetScreenBottom,
     func_801F3750,
     func_801F3828,
     func_801F3928,

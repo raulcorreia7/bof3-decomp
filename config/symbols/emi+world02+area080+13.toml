@@ -21,5 +21,5 @@ Area_AnswerPickMessageScript_801F3C94 = { addr = 0x801F3C94, type = "func", sour
 Area_SubCameraOffsetY20 = { addr = 0x801F3CE4, type = "func", source = "Subtracts 0x14 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_AddCameraOffsetY20 = { addr = 0x801F3D0C, type = "func", source = "Adds 0x14 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetY = { addr = 0x801F3D34, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
-Actor_Spawn = { addr = 0x801F3D50, type = "func", source = "Claims a free g_SpawnedActors entry, sets header.flags to 1 and type to 0x44; does nothing when no slot is free." }
+Area_ActorSpawn = { addr = 0x801F3D50, type = "func", source = "Claims a free g_SpawnedActors entry, sets header.flags to 1 and type to 0x44; does nothing when no slot is free." }
 g_AreaAnswerScriptMessages = { addr = 0x801F4494, source = "message id chosen by the answer in Area_AnswerPickMessageScript" }

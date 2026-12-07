@@ -56,7 +56,7 @@ void Area_SparksStart(void);
 void func_801F3230(void);
 void func_801F3278(void);
 void func_801F3304(void);
-void Actor_SnapToGround(void);
+void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);
 
 #endif

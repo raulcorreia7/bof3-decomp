@@ -31,8 +31,8 @@ MATCH void func_801F2C48(void) {
 }
 
 /* func_801F2DCC */
-#include "overlays/area/shared/Actor_AdvanceWhenPartyNear.inc.c"
+#include "overlays/area/shared/Area_ActorAdvanceWhenPartyNear.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
+#include "overlays/area/shared/Area_SlideScreenX.inc.c"
 
-#include "overlays/area/shared/Actor_AdvanceWhenPartyAway.inc.c"
+#include "overlays/area/shared/Area_ActorAdvanceWhenPartyAway.inc.c"

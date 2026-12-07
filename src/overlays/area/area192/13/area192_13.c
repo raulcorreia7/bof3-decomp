@@ -24,11 +24,11 @@ MATCH static void Area_AnswerSelectMessage_801F2D54(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/WorldMap_SelectEventStep.inc.c"
+#include "overlays/area/shared/Area_WorldMapSelectEventStep.inc.c"
 
 /* func_801F2D7C */
 MATCH static void Area_RunSelectEventStep(void) {
-    WorldMap_SelectEventStep();
+    Area_WorldMapSelectEventStep();
 }
 
 MATCH static void func_801F2DBC(void) {

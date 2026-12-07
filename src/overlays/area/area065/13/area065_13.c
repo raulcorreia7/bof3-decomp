@@ -119,7 +119,7 @@ MATCH static void func_801F3098(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/WorldMap_SelectKeyScript.inc.c"
 
-static void Actor_SetScreenOrigin(void);
+static void Area_SetScreenOrigin(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
 
 MATCH static void func_801F3124(void) {
@@ -136,14 +136,14 @@ MATCH static void func_801F3124(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RestartOnEntry.inc.c"
 
-#include "overlays/area/shared/Actor_ZoomOut.inc.c"
+#include "overlays/area/shared/Area_ActorZoomOut.inc.c"
 
-#include "overlays/area/shared/Actor_SetScreenOrigin.inc.c"
+#include "overlays/area/shared/Area_SetScreenOrigin.inc.c"
 
 /* func_801F3454 */
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
-#include "overlays/area/shared/Actor_NextStep.inc.c"
+#include "overlays/area/shared/Area_ActorNextStep.inc.c"
 
 static void Area_RunStep(void);    /* extern */
 static void Area_RunSubStep(void); /* extern */
@@ -160,9 +160,9 @@ MATCH void Area_RunStep(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_SlideScreenLeft.inc.c"
+#include "overlays/area/shared/Area_SlideScreenLeft.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
+#include "overlays/area/shared/Area_SlideScreenX.inc.c"
 
 #include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
@@ -172,7 +172,7 @@ MATCH void Area_RunSubStep(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_SetScreenBottom.inc.c"
+#include "overlays/area/shared/Area_SetScreenBottom.inc.c"
 
 /* func_801F3788 */
 MATCH static void Area_HUDBoxSlideIn(void) {
@@ -307,14 +307,14 @@ u8 D_801F5268[12] = {
     0x4D, 0x61, 0x6E, 0x69, 0x6C, 0x6C, 0x6F, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
-Callback g_AreaCellTypeStepHandlers[5] = {func_801F3098, func_801F3124, Area_WidenActor, Area_RequestRestartOnEntryChange, Actor_ZoomOut};
+Callback g_AreaCellTypeStepHandlers[5] = {func_801F3098, func_801F3124, Area_WidenActor, Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
 
-Callback g_AreaModeHandlers[2] = {Actor_NextStep, Area_RunStepAndSubStep};
+Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_RunStepAndSubStep};
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/g_AreaStepHandlers.inc.c"
 
-Callback g_AreaSubStepHandlers[4] = {Actor_SetScreenBottom, Area_HUDBoxSlideIn, Area_HUDBoxHold, Area_HUDBoxSlideOut};
+Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_HUDBoxSlideIn, Area_HUDBoxHold, Area_HUDBoxSlideOut};
 
 u8 D_801F52B0[112] = {
     0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68, 0x80, 0x18, 0x00, 0x38, 0x08, 0x18, 0x00, 0x50, 0x08, 0x08, 0x40, 0x50,

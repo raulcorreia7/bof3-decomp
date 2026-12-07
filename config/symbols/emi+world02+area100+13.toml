@@ -14,7 +14,7 @@ Area_WyndiaBasementBeamRise = { addr = 0x801F3108, type = "func", source = "acce
 Area_WyndiaBasementBeamHold = { addr = 0x801F31A0, type = "func", source = "draws the beam at full height" }
 Area_WyndiaBasementBeamDraw = { addr = 0x801F31E8, type = "func", source = "draws the beam column as a ring of gouraud quads of a given height" }
 Area_WyndiaBasementChangeArea = { addr = 0x801F34FC, type = "func", source = "picks the destination area from story flags 147 and 148" }
-Actor_RunAreaStep = { addr = 0x801F35D4, type = "func", source = "Clears the work byte 0x48 and frees the palette fade target of the current g_Self." }
+Area_ActorRunAreaStep = { addr = 0x801F35D4, type = "func", source = "Clears the work byte 0x48 and frees the palette fade target of the current g_Self." }
 Area_WyndiaBasementSetEventFlag69 = { addr = 0x801F3608, type = "func", source = "area100 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_AddCameraOffsetY4 = { addr = 0x801F3630, type = "func", source = "Adds 4 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_SubCameraOffsetY4 = { addr = 0x801F3658, type = "func", source = "Subtracts 4 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
@@ -29,7 +29,7 @@ Area_TriggerSetFlag64 = { addr = 0x801F3B9C, type = "func", source = "object tri
 Area_WyndiaBasementStartEvent2CSelection2 = { addr = 0x801F3BEC, type = "func", source = "area100 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_WyndiaBasementInitCells = { addr = 0x801F3C2C, type = "func", source = "blocks the four doorway cells until flag 69 is set" }
 Area_UpdateMode_801F3C98 = { addr = 0x801F3C98, type = "func", source = "dispatch table indexed by the actor header.mode" }
-Actor_SnapToGround = { addr = 0x801F3CDC, type = "func", source = "Stores the ground height Area_HeightSample returns at the actor position, shifted left 16, at byte 0x3C and adds 1 to header.mode (byte 0x01)." }
+Area_ActorSnapToGround = { addr = 0x801F3CDC, type = "func", source = "Stores the ground height Area_HeightSample returns at the actor position, shifted left 16, at byte 0x3C and adds 1 to header.mode (byte 0x01)." }
 Area_DrawActorLightPillar = { addr = 0x801F3D28, type = "func", source = "draws a light pillar at the actor's position" }
 Area_DrawLightPillar = { addr = 0x801F3D70, type = "func", source = "Draws a pillar of light at pos: sixteen semi-transparent Gouraud quads from a ring of radius 32 at pos to the same ring 0x800 units higher, shaded 0x20 or 0x24 by the frame parity and stepped by 4 per segment." }
 g_AreaModeHandlers = { addr = 0x801F4084, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }

@@ -4,7 +4,7 @@
    func_801F34CC (area151), func_801F355C (area016), func_801F355C (area045), func_801F3560 (area115), func_801F3574
    (area121), func_801F3590 (area087), func_801F3594 (area065), func_801F3620 (area104), func_801F3738 (area168),
    func_801F377C (area174), func_801F3F28 (area170), func_801F40C0 (area088), func_801F4458 (area173) */
-MATCH void Actor_SlideScreenX(void) {
+MATCH void Area_SlideScreenX(void) {
     u8* work;
     u16 origin;
 

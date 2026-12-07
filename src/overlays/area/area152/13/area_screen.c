@@ -3,7 +3,7 @@
 
 #include "overlays/area/shared/WorldMap_SelectKeyScript.inc.c"
 
-static void Actor_SetScreenOrigin(void);
+static void Area_SetScreenOrigin(void);
 static void Area_RunStep(void);
 static void Area_RunSubStep(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
@@ -22,9 +22,9 @@ MATCH void func_801F2FB0(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RestartOnEntry.inc.c"
 
-#include "overlays/area/shared/Actor_ZoomOut.inc.c"
+#include "overlays/area/shared/Area_ActorZoomOut.inc.c"
 
-#include "overlays/area/shared/Actor_SetScreenOrigin.inc.c"
+#include "overlays/area/shared/Area_SetScreenOrigin.inc.c"
 
 /* func_801F32E0 */
 MATCH static void Area_RunMode(void) {
@@ -32,7 +32,7 @@ MATCH static void Area_RunMode(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_NextStep.inc.c"
+#include "overlays/area/shared/Area_ActorNextStep.inc.c"
 
 /* Area_RunStepAndSubStep_801F3364 */
 /* Area_RunStepAndSubStep_801F3364 */
@@ -48,9 +48,9 @@ MATCH static void Area_RunStep(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_SlideScreenLeft.inc.c"
+#include "overlays/area/shared/Area_SlideScreenLeft.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
+#include "overlays/area/shared/Area_SlideScreenX.inc.c"
 
 #include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
@@ -60,7 +60,7 @@ MATCH static void Area_RunSubStep(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_SetScreenBottom.inc.c"
+#include "overlays/area/shared/Area_SetScreenBottom.inc.c"
 
 /* func_801F3614 */
 MATCH void Area_RaiseHUDBanner(void) {

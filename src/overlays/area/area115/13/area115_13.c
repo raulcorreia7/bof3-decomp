@@ -118,7 +118,7 @@ MATCH void func_801F3064(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/WorldMap_SelectKeyScript.inc.c"
 
-static void Actor_SetScreenOrigin(void);
+static void Area_SetScreenOrigin(void);
 static void Area_RunStep(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
 
@@ -138,12 +138,12 @@ MATCH static void func_801F30F0(void) {
 
 #include "overlays/area/shared/Area_NarrowActorOrClear.inc.c"
 
-#include "overlays/area/shared/Actor_SetScreenOrigin.inc.c"
+#include "overlays/area/shared/Area_SetScreenOrigin.inc.c"
 
 /* func_801F3420 */
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
-#include "overlays/area/shared/Actor_NextStep.inc.c"
+#include "overlays/area/shared/Area_ActorNextStep.inc.c"
 
 /* Area_RunStepAndSubStep_801F34A4 */
 /* Area_RunStepAndSubStep_801F34A4 */
@@ -157,16 +157,16 @@ MATCH static void Area_RunStepAndSubStep_801F34A4(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenLeft.inc.c"
+#include "overlays/area/shared/Area_SlideScreenLeft.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
+#include "overlays/area/shared/Area_SlideScreenX.inc.c"
 
 #include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
 /* func_801F3690 */
 #include "overlays/area/shared/Area_UpdateSubStepByWork0.inc.c"
 
-#include "overlays/area/shared/Actor_SetScreenBottom.inc.c"
+#include "overlays/area/shared/Area_SetScreenBottom.inc.c"
 
 #include "overlays/area/shared/Area_RaiseHUDBanner.inc.c"
 
@@ -209,12 +209,12 @@ u8 D_801F4F3C[12] = {
 
 Callback g_AreaCellTypeStepHandlers[5] = {func_801F3064, func_801F30F0, Area_WidenActor, Area_RequestRestartOnEntryChange, Area_NarrowActorOrClear};
 
-Callback g_AreaModeHandlers[2] = {Actor_NextStep, Area_RunStepAndSubStep_801F34A4};
+Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_RunStepAndSubStep_801F34A4};
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/g_AreaStepHandlers.inc.c"
 
-Callback g_AreaSubStepHandlers[4] = {Actor_SetScreenBottom, Area_RaiseHUDBanner, Area_CountHUDBannerHold, Area_StepHUDBannerDown};
+Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_RaiseHUDBanner, Area_CountHUDBannerHold, Area_StepHUDBannerDown};
 
 u8 D_801F4F84[112] = {
     0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68, 0x80, 0x18, 0x00, 0x38, 0x08, 0x18, 0x00, 0x50, 0x08, 0x08, 0x40, 0x50,

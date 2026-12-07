@@ -280,7 +280,7 @@ MATCH void Area_AngelTowerGarrFightStartPaletteAnimation(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_FreePalette.inc.c"
+#include "overlays/area/shared/Area_ActorFreePalette.inc.c"
 
 MATCH static void func_801F3BCC(void) {
     Actor* actor;

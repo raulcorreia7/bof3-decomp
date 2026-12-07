@@ -1,5 +1,5 @@
 /* The world map cloud layer: drifts it down the map and draws it over the cells around its position, with the image's g_WorldMapCloudTexture. */
-MATCH static void WorldMap_UpdateClouds(void) {
+MATCH static void Area_WorldMapUpdateClouds(void) {
     POLY_FT4* prim;
     POLY_FT4* cell;
     SVECTOR*  quad;

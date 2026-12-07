@@ -95,7 +95,7 @@ MATCH static void Area_SetSceneMode1(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_EndCutscene.inc.c"
 
-#include "overlays/area/shared/Actor_PlaceAtFocus.inc.c"
+#include "overlays/area/shared/Area_ActorPlaceAtFocus.inc.c"
 
 static void Area_HeightSampleForward(void);
 static void func_801F45C8(void);
@@ -632,7 +632,8 @@ u8* D_801F60AC[1]  = {D_801F5DD0};
 u8  D_801F60B0[36] = {0x00, 0x00, 0x60, 0x00, 0xF0, 0xFE, 0xA0, 0xFF, 0xF0, 0xFF, 0xF0, 0xFE, 0x60, 0x00, 0xF0, 0xFF, 0xF0, 0xFE,
                       0x00, 0x00, 0xC0, 0xFF, 0xF0, 0xFE, 0xA0, 0xFF, 0x60, 0x00, 0xF0, 0xFE, 0x60, 0x00, 0x60, 0x00, 0xF0, 0xFE};
 
-Callback D_801F60D4[8] = {UI_MessageAnswerSelect, Area_AnswerLiftNormalMode, Area_SetSceneMode1, Area_EndCutscene, Actor_PlaceAtFocus, Area_SetSceneMode2, UI_MessageShowParty, Area_ShowPartyMessage1};
+Callback D_801F60D4[8] = {UI_MessageAnswerSelect, Area_AnswerLiftNormalMode, Area_SetSceneMode1,  Area_EndCutscene,
+                          Area_ActorPlaceAtFocus, Area_SetSceneMode2,        UI_MessageShowParty, Area_ShowPartyMessage1};
 
 u8* D_801F60F4[9] = {&D_801F5034[320], &D_801F5504[44], &D_801F5504[2972], &D_801F5504[2988], (u8*)D_801F52BC, (u8*)D_801F54B4, (u8*)&D_801F54B4[4], (u8*)&D_801F54B4[16], &D_801F5034[112]};
 

@@ -103,15 +103,15 @@ MATCH void Fishing_ShowLocation(void) {
 
 #include "overlays/area/shared/func_801F30EC.inc.c"
 
-static void Actor_SetScreenOrigin(void);
+static void Area_SetScreenOrigin(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RestartOnEntry.inc.c"
 
-#include "overlays/area/shared/Actor_ZoomOut.inc.c"
+#include "overlays/area/shared/Area_ActorZoomOut.inc.c"
 
-#include "overlays/area/shared/Actor_SetScreenOrigin.inc.c"
+#include "overlays/area/shared/Area_SetScreenOrigin.inc.c"
 
 /* func_801F341C */
 MATCH static void Area_UpdateMode_801F341C(void) {
@@ -119,7 +119,7 @@ MATCH static void Area_UpdateMode_801F341C(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_NextStep.inc.c"
+#include "overlays/area/shared/Area_ActorNextStep.inc.c"
 
 void func_801F34C8(void); /* extern */
 void func_801F368C(void); /* extern */
@@ -130,9 +130,9 @@ MATCH void func_801F34C8(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/Actor_SlideScreenLeft.inc.c"
+#include "overlays/area/shared/Area_SlideScreenLeft.inc.c"
 
-#include "overlays/area/shared/Actor_SlideScreenX.inc.c"
+#include "overlays/area/shared/Area_SlideScreenX.inc.c"
 
 #include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
@@ -140,7 +140,7 @@ MATCH void func_801F368C(void) {
     SYS_DISPATCH_BYTE(D_801F5364, SELF(Actor)->vars[0]);
 }
 
-#include "overlays/area/shared/Actor_SetScreenBottom.inc.c"
+#include "overlays/area/shared/Area_SetScreenBottom.inc.c"
 
 #include "overlays/area/shared/Area_PanelSteps.inc.c"
 
