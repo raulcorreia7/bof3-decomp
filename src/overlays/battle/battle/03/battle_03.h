@@ -601,8 +601,6 @@ extern void        Battle_TurnEnemyMessages(void);
 extern void        Battle_TurnEnd(void);
 /* func_801D4850 */
 void               Battle_ResetFocusCounter(void);
-/* func_801D4AC0 */
-extern void        Battle_UpdateRoundEnd(void);
 /* func_801D4AFC */
 extern void        Battle_RunRoundEndBegin(void);
 /* func_801D4B38 */
