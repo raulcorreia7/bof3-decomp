@@ -29,20 +29,29 @@ def test_a_site_needs_a_row_with_a_reason() -> None:
     found = {SITE: ["5: control reaches end"]}
     hits, _ = judge(found, "")
     assert len(hits) == 1 and "return-type" in hits[0]
-    hits, notes = judge(found, "src/a.c\tf\treturn-type\tcallers read v0\n")
+    hits, notes = judge(
+        found,
+        '[[kept]]\nfile = "src/a.c"\nname = "f"\nkind = "return-type"\nreason = "callers read v0"\n',
+    )
     assert not hits and notes == ["kept other: 1 sites"]
-    hits, _ = judge(found, "src/a.c\tf\treturn-type\t\n")
+    hits, _ = judge(
+        found,
+        '[[kept]]\nfile = "src/a.c"\nname = "f"\nkind = "return-type"\nreason = ""\n',
+    )
     assert any("no reason" in h for h in hits)
 
 
 def test_a_row_for_a_site_that_no_longer_warns_is_stale() -> None:
-    hits, _ = judge({}, "src/a.c\tf\treturn-type\twhy\n")
+    hits, _ = judge(
+        {},
+        '[[kept]]\nfile = "src/a.c"\nname = "f"\nkind = "return-type"\nreason = "why"\n',
+    )
     assert "stale row" in hits[0]
 
 
 def test_pending_rows_are_listed_by_family() -> None:
     found = {("src/overlays/area/area001/a.c", "f", "return-type"): ["1: x"]}
-    row = "src/overlays/area/area001/a.c\tf\treturn-type\tpending area: x\n"
+    row = '[[kept]]\nfile = "src/overlays/area/area001/a.c"\nname = "f"\nkind = "return-type"\nreason = "pending area: x"\n'
     hits, notes = judge(found, row)
     assert not hits and notes == ["pending area: 1 sites"]
 
@@ -50,7 +59,9 @@ def test_pending_rows_are_listed_by_family() -> None:
 def test_family_names_the_overlay_or_the_engine() -> None:
     assert family("src/overlays/plchar/plp034/00/a.c") == "plchar"
     assert family("src/engine/ui/a.c") == "engine"
-    assert kept_rows("# c\n\nf\tg\tc\tr\n")[0] == {("f", "g", "c"): "r"}
+    assert kept_rows(
+        '# c\n\n[[kept]]\nfile = "f"\nname = "g"\nkind = "c"\nreason = "r"\n'
+    )[0] == {("f", "g", "c"): "r"}
 
 
 def test_a_cast_that_differs_only_in_signedness_is_no_site() -> None:

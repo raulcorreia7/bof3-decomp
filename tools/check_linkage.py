@@ -17,8 +17,8 @@ Rules, each one line per hit:
 7. local-extern, needs-extern, duplicate-proto, no-header-proto, implicit-proto: the per-function
    rule of tools/linkage_audit.py. One prototype in the owning module's header, none inside a .c
    file, `static` only for what no other file or image uses, and no empty-parentheses prototype.
-   A function that must stay as it is has a row `function<TAB>image<TAB>reason` in
-   config/kept/linkage.tsv; the check prints each reason, and a row without one fails.
+   A function that must stay as it is has an entry (`name`, `image`, `reason`) in
+   config/kept/linkage.toml; the check prints each reason, and an entry without one fails.
 
 Usage: tools/check_linkage.py [--count]
 """
@@ -33,6 +33,7 @@ from pathlib import Path
 import check_sources
 from bof3.core.io import repo_layout
 from bof3.source import ctext, decls
+from kept_toml import entries
 
 RULES = (
     "static-vs-header",
@@ -49,7 +50,7 @@ AUDITED = (
     "no-header-proto",
     "implicit-proto",
 )
-KEPT = "config/kept/linkage.tsv"
+KEPT = "config/kept/linkage.toml"
 ADDRESS = re.compile(r"(?:func|D|jtbl|jpt)_[0-9A-F]{8}")
 IDENT = re.compile(r"[A-Za-z_]\w*")
 ROW = re.compile(r"^(\w+)\s*=\s*\{([^\n]*)", re.M)
@@ -310,18 +311,9 @@ def analyze(
 
 
 def kept_rows(text: str) -> tuple[dict[tuple[str, str], str], list[str]]:
-    """Return (function, image) -> reason, and the lines that name no reason."""
-    kept: dict[tuple[str, str], str] = {}
-    bad: list[str] = []
-    for line in text.split("\n"):
-        if not line.strip() or line.startswith("#"):
-            continue
-        parts = line.split("\t")
-        if len(parts) < 3 or not parts[2].strip():
-            bad.append(f"{KEPT}: no reason: {line}")
-            continue
-        kept[(parts[0], parts[1])] = parts[2].strip()
-    return kept, bad
+    """Return (function, image) -> reason, and the entries that name no reason."""
+    rows, bad = entries(text, KEPT, ("name", "image", "reason"))
+    return {(r["name"], r["image"]): r["reason"].strip() for r in rows}, bad
 
 
 def audited(

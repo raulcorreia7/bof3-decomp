@@ -3,8 +3,8 @@
 
 The check parses each unit with `gcc -m32 -std=gnu89 -fsyntax-only` against the retail SDK headers
 in include/psyq (the form a port builds the game in). A unit that fails must be a row of
-config/kept/c32.tsv (`unit<TAB>class<TAB>reason`); a row with no reason, a row for a unit that
-compiles or no longer exists, and a failing unit with no row each fail the check. A source whose
+config/kept/c32.toml (`file`, `kind`, `reason`); an entry with no reason, an entry for a unit that
+compiles or no longer exists, and a failing unit with no entry each fail the check. A source whose
 preprocessed text compiled before is skipped (a key file in ~/.cache/bof3-cc/c32, moved by
 BOF3_CC_CACHE_DIR, switched off by BOF3_CC_CACHE=0). With no 32-bit gcc the check is skipped.
 
@@ -25,9 +25,10 @@ from pathlib import Path
 
 from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
+from kept_toml import entries
 from pre_hash import c32_compiler_id, load_pre_hashes
 
-KEPT = "config/kept/c32.tsv"
+KEPT = "config/kept/c32.toml"
 FLAGS = [
     "gcc",
     "-m32",
@@ -112,18 +113,9 @@ def compile_unit(
 
 
 def kept_rows(text: str) -> tuple[dict[str, tuple[str, str]], list[str]]:
-    """Return unit -> (class, reason) and the lines that name no reason."""
-    kept: dict[str, tuple[str, str]] = {}
-    bad: list[str] = []
-    for line in text.split("\n"):
-        if not line.strip() or line.startswith("#"):
-            continue
-        parts = line.split("\t")
-        if len(parts) < 3 or not parts[2].strip():
-            bad.append(f"{KEPT}: no reason: {line}")
-        else:
-            kept[parts[0]] = (parts[1], parts[2].strip())
-    return kept, bad
+    """Return unit -> (class, reason) and the entries that name no reason."""
+    rows, bad = entries(text, KEPT, ("file", "kind", "reason"))
+    return {r["file"]: (r["kind"], r["reason"].strip()) for r in rows}, bad
 
 
 def judge(
