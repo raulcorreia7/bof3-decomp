@@ -19,7 +19,7 @@ MATCH static void Area_BlackShipAmmoniteEnterMode1(void) {
     Area_EnterMode1();
 }
 
-MATCH void func_801F2C78(void) {
+MATCH static void func_801F2C78(void) {
     Actor* work;
 
     AREA_STEP_SCENE_MODES(work);

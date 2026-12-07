@@ -112,7 +112,6 @@ static inline void Area_EnterMode1(void) {
 
 void Area_ClearActor(void);
 void Area_DoNothing(void);
-void func_801F2C78(void);
 void func_801F3440(void);
 void Area_TurnSpinEffect(void);
 void Area_ZubloRingFade(void);
