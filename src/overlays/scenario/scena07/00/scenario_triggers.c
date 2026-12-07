@@ -128,7 +128,7 @@ MATCH static void Scene_Mode6Run(void) {
             if (g_ScriptVars[0] == 0x13) {
                 g_GameFlags |= 0x80;
                 func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x1F);
-                func_801C7A54(0x1F);
+                Game_BattleStartScripted(0x1F);
                 g_ScenarioState.sub_step = 19;
             }
             break;
@@ -355,7 +355,7 @@ MATCH static void Scene_Mode6Run(void) {
                 g_ScriptVars[0]          = 0;
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
-                func_801A78F8();
+                Scene_RequestChapterAdvance();
                 Game_RequestAreaChange(AREA_ID_DAUNA_MINE_GARR, 0x900000, 0x550000, FACING_RIGHT);
                 g_GameEntryMode = UI_MODE_SLOW_FADE_OUT;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));

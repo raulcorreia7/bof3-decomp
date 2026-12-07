@@ -167,7 +167,7 @@ MATCH static void Scene_Battle30Part2Run(void) {
     step = &g_ScenarioState.sub_step;
     switch (*step) {
         case 0:
-            func_8019FA28(AREA_ID_CAMP_BEFORE_ANGEL_TOWER, 0x120000, 0x180000, FACING_UP);
+            Game_RequestAreaChange(AREA_ID_CAMP_BEFORE_ANGEL_TOWER, 0x120000, 0x180000, FACING_UP);
             g_GamePrevSelection = 0x4D;
             *step               = 1;
             break;
@@ -179,7 +179,7 @@ MATCH static void Scene_Battle30Part2Run(void) {
         case 2:
             if (*g_ScriptVars == 9) {
                 SYS_SetFlag(g_SceneFlags, 7);
-                func_8019FA28(AREA_ID_URKAN_TAPA_WORLD_MAP, 0x350000, 0x230000, FACING_RIGHT);
+                Game_RequestAreaChange(AREA_ID_URKAN_TAPA_WORLD_MAP, 0x350000, 0x230000, FACING_RIGHT);
                 g_GameFlags &= ~GAME_FLAG_SCROLL_LOCK;
                 Game_ClearScriptActive();
                 g_ScenarioState.step = 0;

@@ -74,7 +74,7 @@
         }                                                                                                                                                     \
         switch (func_801B0E44() & BYTE_MASK) {                                                                                                                \
             case 0:                                                                                                                                           \
-                if ((s8)func_801BDF08() != 0) {                                                                                                               \
+                if ((s8)Area_GetActorFacingStepX() != 0) {                                                                                                    \
                     g_Game.current->u.field.mode.value = 0;                                                                                                   \
                     SELF(Actor)->header.step           = 0;                                                                                                   \
                     on_blocked();                                                                                                                             \
@@ -90,7 +90,7 @@
                 func_801C4C48();                                                                                                                              \
                 moving_task = g_Self;                                                                                                                         \
                 moving_task->timer--;                                                                                                                         \
-                func_801B0DFC();                                                                                                                              \
+                Actor_MovementUpdate();                                                                                                                       \
                 g_Game.current->u.field.mode.value = 1;                                                                                                       \
                 SELF(Actor)->header.step           = 1;                                                                                                       \
                 return;                                                                                                                                       \
