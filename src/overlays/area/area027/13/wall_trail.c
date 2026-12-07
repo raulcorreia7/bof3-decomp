@@ -1,6 +1,8 @@
 #include "area027_13.h"
 #include "area/map.h"
 
+static void Area_WallTrailOpen(void);
+
 static void      Area_WallTrailSpin(void);
 static void      Area_WallTrailStart(void);
 static void      Area_WallTrailArm(void);
@@ -216,7 +218,7 @@ MATCH static void Area_WallTrailSwing(void) {
 }
 
 /* func_801F33A8 */
-MATCH void Area_WallTrailOpen(void) {
+MATCH static void Area_WallTrailOpen(void) {
     s16 point[3];
     s32 u;
     s32 v;
