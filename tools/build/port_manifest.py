@@ -14,6 +14,7 @@ import argparse
 import bisect
 import json
 import re
+import struct
 import sys
 import tomllib
 from pathlib import Path
@@ -38,6 +39,12 @@ from build.emit_images import (
 SDK_PROTO = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
 SDK_SOURCE = re.compile(r"\bLIB(API|C|C2|CARD|CD|ETC|GPU|GTE|GS|MATH|PRESS|SND|SPU)\b")
 ADDR_SYM = re.compile(r"\bD_([0-9A-F]{8})\b")
+BOSS_FUNC_SYM = re.compile(r"\b(func_([0-9A-F]{8}))\b")
+BATTLE15_ENCOUNTER_GAP = re.compile(
+    r"\bs_gap_800B5108\s*\[\s*224\s*\]\s*=\s*\{(.*?)\};", re.S
+)
+HEX_BYTE = re.compile(r"0x([0-9A-Fa-f]{2})")
+BOSS_IMPORT_CONSUMERS = frozenset({"emi/battle/battle/03", "emi/battle/battle/15"})
 DEFAULT_OUTPUT = Path("exports/port_manifest.json")
 SCHEMA_VERSION = "bof3.port-manifest/v1"
 
@@ -986,6 +993,35 @@ def _check_scenario_handlers(images: list[dict[str, object]]) -> None:
         raise ValueError("\n".join(errors))
 
 
+def _boss_overlay_imports(
+    root: Path,
+    img: dict[str, object],
+    boss_funcs_by_addr: dict[int, list[str]],
+) -> list[list[object]]:
+    """Return ``[[addr, name, providing_images], ...]`` for boss-overlay hooks referenced by ``img``."""
+    refs: dict[int, str] = {}
+    for unit in img.get("units", ()):  # type: ignore[union-attr]
+        path = root / str(unit["file"])  # type: ignore[index]
+        if not path.is_file():
+            continue
+        text = path.read_text(errors="replace")
+        for match in BOSS_FUNC_SYM.finditer(text):
+            addr = int(match.group(2), 16)
+            if addr in boss_funcs_by_addr:
+                refs.setdefault(addr, match.group(1))
+        gap_match = BATTLE15_ENCOUNTER_GAP.search(text)
+        if gap_match is not None:
+            raw = bytes(int(b, 16) for b in HEX_BYTE.findall(gap_match.group(1)))
+            if len(raw) % 4 == 0:
+                for (addr,) in struct.iter_unpack("<I", raw):
+                    if addr in boss_funcs_by_addr:
+                        refs.setdefault(addr, f"func_{addr:08X}")
+    return [
+        [addr, name, boss_funcs_by_addr[addr]]
+        for addr, name in sorted(refs.items(), key=lambda kv: (kv[0], kv[1]))
+    ]
+
+
 def build_manifest(root: Path) -> dict[str, object]:
     """Build the complete port manifest dictionary."""
     tables = load(root)
@@ -999,21 +1035,38 @@ def build_manifest(root: Path) -> dict[str, object]:
     # Deduplicate overlay imports that are already present in any image's
     # exported funcs/data or in the resident images' imports.
     known: set[tuple[int, str]] = set()
+    boss_providers: dict[int, set[str]] = {}
     for img in images:
+        img_id = str(img["id"])
+        is_boss = img_id.startswith("emi/boss/")
         for addr, _, name in img["funcs"]:  # type: ignore[union-attr]
             known.add((addr, name))
+            if is_boss:
+                boss_providers.setdefault(int(addr), set()).add(img_id)
         for addr, name, _ in img["data"]:  # type: ignore[union-attr]
             known.add((addr, name))
-        if img["id"] in ("exe/slus_004_22", "emi/etc/game/00"):
+        if img_id in ("exe/slus_004_22", "emi/etc/game/00"):
             for addr, name in img["imports"]:  # type: ignore[union-attr]
                 known.add((addr, name))
+    boss_funcs_by_addr = {addr: sorted(ids) for addr, ids in boss_providers.items()}
     for img in images:
-        if img["id"] not in ("exe/slus_004_22", "emi/etc/game/00"):
+        img_id = str(img["id"])
+        if img_id not in ("exe/slus_004_22", "emi/etc/game/00"):
             img["imports"] = [
                 pair
                 for pair in img["imports"]  # type: ignore[union-attr]
                 if (pair[0], pair[1]) not in known
             ]
+        if img_id in BOSS_IMPORT_CONSUMERS:
+            boss_imports = _boss_overlay_imports(root, img, boss_funcs_by_addr)
+            seen = {(int(row[0]), str(row[1])) for row in boss_imports}
+            merged: list[list[object]] = [
+                pair
+                for pair in img["imports"]  # type: ignore[union-attr]
+                if (int(pair[0]), str(pair[1])) not in seen
+            ]
+            merged.extend(boss_imports)
+            img["imports"] = sorted(merged, key=lambda r: (int(r[0]), str(r[1])))
     return {
         "aliases": _aliases(root, tables),
         "code_trampolines": _code_trampolines(root),
