@@ -18,7 +18,7 @@
 #define DECOMP_STATIC_ASSERT(name, condition) typedef char DECOMP_JOIN(static_assertion_, name)[(condition) ? 1 : -1]
 
 /* Pointer-bearing structs grow on 64-bit hosts, so PS1 layout assertions only fire under TARGET_PSX. */
-#if (defined(TARGET_PSX) && TARGET_PSX) || (!defined(TARGET_PSX) && defined(MATCHING) && MATCHING)
+#if (defined(TARGET_PSX) && TARGET_PSX) || (!defined(TARGET_PSX) && defined(MATCHING) && MATCHING) || defined(__mips__)
 #define ASSERT_SIZE(type, expected_size) DECOMP_STATIC_ASSERT(type, sizeof(type) == (expected_size))
 
 /* PsyQ 3.7's <stddef.h> shadows the compiler's and does not define offsetof. */
@@ -56,7 +56,7 @@ typedef signed int bool;
 #endif
 
 /* clang-format off */
-#if (defined(TARGET_PSX) && TARGET_PSX) || (!defined(TARGET_PSX) && defined(MATCHING) && MATCHING)
+#if (defined(TARGET_PSX) && TARGET_PSX) || (!defined(TARGET_PSX) && defined(MATCHING) && MATCHING) || defined(__mips__)
 /* PS1 MIPS GCC 2.7.2 / PsyQ 3.7 ABI: 32-bit SDK integers and pointer-sized integers are long. */
 typedef signed char        s8;
 typedef signed short       s16;

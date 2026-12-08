@@ -210,16 +210,24 @@ g_EmiEntryType = { addr = 0x80146460, alias = true, source = "Type of the EMI en
 g_EmiRingBase = { addr = 0x80146464, alias = true, source = "EMI_ArchiveLoad stores the CD base and EMI_SectorCopy, StageSector and UploadSector index it by sector" }
 g_EmiRequestedSlotId = { addr = 0x80146468, alias = true, source = "Slot id stored by EMI_ArchiveLoad before stream dispatch." }
 g_EmiStep = { addr = 0x8014646C, alias = true, source = "EMI_NextEntry clears it; the payload loaders count sectors in it and CD_OnReady checks the first sector at 0" }
+g_EmiUploadBytesLeft = { addr = 0x80146474, alias = true, type = "s32", source = "The bytes of the sound bank body still to send to the SPU; the upload_bytes_left member of g_EmiStream.", field = "g_EmiStream.upload_bytes_left" }
 g_EmiReadStatus = { addr = 0x80146480, alias = true, source = "EMI_ArchiveStart clears it; CD_OnReady sets 1 on a sector mismatch and the VAB body loaders set 2; EMI_UpdateStream tests it" }
 g_EmiNextSlot = { addr = 0x80146481, alias = true, source = "EMI_ArchiveLoad clears it and CD_OnReady passes it, then increments it, to EMI_NextEntry" }
+g_EmiUploadBank = { addr = 0x80146482, alias = true, type = "u8", source = "The sound bank being uploaded; the upload_bank member of g_EmiStream.", field = "g_EmiStream.upload_bank" }
 g_EmiEntryBank = { addr = 0x80146483, alias = true, type = "u8", source = "The sound bank the current EMI entry belongs to: EMI_VABLoadHeader stores the entry's bank index and the loaders reach vab_id, vab_header, se_records and sequence_buffer through it." }
 g_EmiRingIndex = { addr = 0x80146488, alias = true, type = "s8", source = "The index of the ring sector the loader copies from next." }
 g_EmiRingSlot = { addr = 0x80146489, alias = true, source = "Slot of the EMI sector ring." }
+g_CDState = { addr = 0x8014648A, alias = true, type = "u8", source = "The CD loader state; the cd_state member of g_EmiStream.", field = "g_EmiStream.cd_state" }
+g_CDSyncStatus = { addr = 0x8014648C, alias = true, type = "s32", source = "The last CdSync result latched by CD_OnSync; the cd_sync_status member of g_EmiStream.", field = "g_EmiStream.cd_sync_status" }
 g_EmiStreamIdleFrames = { addr = 0x80146490, alias = true, source = "Frames since the EMI stream last made progress; EMI_ArchiveStart clears it and EMI_UpdateStream restarts the read at EMI_STREAM_TIMEOUT_FRAMES." }
 g_EmiSeekRetries = { addr = 0x80146492, alias = true, type = "u16", source = "The seeks the loader may still retry." }
 g_EmiStreamState = { addr = 0x80146494, alias = true, source = "State of the EMI stream." }
+g_EmiSyncResult = { addr = 0x80146498, alias = true, type = "u8", source = "The result bytes of the loader's last CdSync; the sync_result member of g_EmiStream.", field = "g_EmiStream.sync_result" }
 g_EmiRingStates = { addr = 0x801464A0, alias = true, source = "CD_OnReady tests bit 7 of the ring slot state; EMI_LoadToVRAM and EMI_VABLoadBody store 3 and 4" }
+g_EmiRingHandlers = { addr = 0x801464B8, alias = true, source = "Per-slot EMI ring handler/metadata words; the ring_handlers member of g_EmiStream.", field = "g_EmiStream.ring_handlers" }
+g_EmiRingSizes = { addr = 0x80146518, alias = true, source = "Per-slot EMI ring sector byte counts; the ring_sizes member of g_EmiStream.", field = "g_EmiStream.ring_sizes" }
 g_EmiSlotSectors = { addr = 0x80146678, alias = true, source = "Start sector of each EMI slot." }
+g_EmiSeekTarget = { addr = 0x80146778, alias = true, type = "CdlLOC", source = "Target CD sector position; the seek_target member of g_EmiStream.", field = "g_EmiStream.seek_target" }
 g_EmiBanks = { addr = 0x8014677C, size = 0x8C, source = "The seven sound bank records of the EMI loader: SPU address, VAB header, SE table, sequence buffer and VAB id of each bank; SND_SetBankLayout fills them." }
 g_EmiBankLinks = { addr = 0x80146780, alias = true, type = "EMIAudioLink", source = "The bank records of g_EmiBanks read from their VAB header word on: each element's word is the VAB header address, its index the VAB id and its state the flags." }
 g_EmiBank0SERecords = { addr = 0x80146784, alias = true, type = "u8*", source = "The SE table address of sound bank 0's record in g_EmiBanks." }
@@ -257,8 +265,21 @@ g_EmiBank6SequenceBuffer = { addr = 0x80146800, alias = true, type = "s32", sour
 g_EmiBank6VABId = { addr = 0x80146804, alias = true, type = "u16", source = "The VAB id of sound bank 6's record in g_EmiBanks." }
 g_EmiSectorCursor = { addr = 0x80146808, source = "Current sector of the EMI stream." }
 g_SndXA = { addr = 0x8014680C, type = "SndXAState", size = 0x34, source = "The contiguous XA streaming state block (0x8014680C..0x8014683F)." }
+g_SndXAStartSector = { addr = 0x8014680C, alias = true, type = "s32", source = "The start_sector member of g_SndXA.", field = "g_SndXA.start_sector" }
 g_SndXAEndSector = { addr = 0x80146810, alias = true, type = "s32", source = "The disc sector where the current XA stream ends; the stream pauses once it is reached." }
 g_SndXACurrentSector = { addr = 0x80146814, alias = true, type = "s32", source = "The disc sector the XA stream last reported reading." }
+g_SndXAStreamId = { addr = 0x8014681A, alias = true, type = "u16", source = "The stream_id member of g_SndXA.", field = "g_SndXA.stream_id" }
+g_SndXAWaitFrames = { addr = 0x8014681C, alias = true, type = "u16", source = "The wait_frames member of g_SndXA.", field = "g_SndXA.wait_frames" }
+g_SndXAStateFrame = { addr = 0x8014681E, alias = true, type = "u16", source = "The state_frame member of g_SndXA.", field = "g_SndXA.state_frame" }
+g_SndXARetryCount = { addr = 0x80146820, alias = true, type = "u16", source = "The retry_count member of g_SndXA.", field = "g_SndXA.retry_count" }
+g_SndXACDResult = { addr = 0x80146824, alias = true, source = "The cd_result member of g_SndXA.", field = "g_SndXA.cd_result" }
+g_SndXAStopRequested = { addr = 0x8014682C, alias = true, type = "s8", source = "The stop_requested member of g_SndXA.", field = "g_SndXA.stop_requested" }
+g_EmiServiceState = { addr = 0x8014682D, alias = true, type = "s8", source = "The emi_service_state member of g_SndXA.", field = "g_SndXA.emi_service_state" }
+g_SndXASyncResult = { addr = 0x8014682E, alias = true, type = "s8", source = "The sync_result member of g_SndXA.", field = "g_SndXA.sync_result" }
+g_SndCDVolume = { addr = 0x80146830, alias = true, type = "u8", source = "The cd_volume member of g_SndXA.", field = "g_SndXA.cd_volume" }
+g_SndXAFilterFile = { addr = 0x80146834, alias = true, type = "u8", source = "The filter_file member of g_SndXA.", field = "g_SndXA.filter_file" }
+g_SndXAFilterChannel = { addr = 0x80146835, alias = true, type = "u8", source = "The filter_channel member of g_SndXA.", field = "g_SndXA.filter_channel" }
+g_SndCDMix = { addr = 0x8014683C, alias = true, type = "CdlATV", size = 4, source = "The cd_mix member of g_SndXA.", field = "g_SndXA.cd_mix" }
 g_EmiStreamMode = { addr = 0x80146840, source = "EMI_Update runs EMI_UpdateStream for 1 and SND_XAUpdate for 2" }
 g_EmiHeaderEntryCount = { addr = 0x80146848, source = "EMI_ReadToc points it at the active archive header's entry count; EMI_NextEntry reads it, and retail calls it before the first header is read" }
 g_EmiUploadRect = { addr = 0x8014684C, type = "RECT", size = 0x8, source = "The LoadImage rectangle EMI_SectorUploadImage builds for the current stream slot: the entry's texture page offsets x and y, then 32 by 32." }
