@@ -4,10 +4,10 @@
 /* func_801EEC70 */
 static void BMagic_StealStart(void);
 static void BMagic_StealRoll(void);
-static void BMagic_PilferEndWhenIdle(void);
+static void BMagic_StealEndWhenIdle(void);
 
 /* D_801EEC00 */
-MagicModule g_BMagicModule = {0x1B7, {{BMagic_StealStart, BMagic_StealRoll, BMagic_PilferEndWhenIdle}}};
+MagicModule g_BMagicModule = {0x1B7, {{BMagic_StealStart, BMagic_StealRoll, BMagic_StealEndWhenIdle}}};
 
 static void BMagic_SetTextItemName(s32 index, s32 category);
 
@@ -93,7 +93,7 @@ MATCH static void BMagic_StealRoll(void) {
 }
 
 /* func_801EEF58 */
-MATCH static void BMagic_PilferEndWhenIdle(void) {
+MATCH static void BMagic_StealEndWhenIdle(void) {
     u16* flags;
 
     if (D_801EC2E4 == 0) {

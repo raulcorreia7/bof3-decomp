@@ -14,7 +14,7 @@ MATCH static void BMagic_SteroidsStart(void) {
     actor                     = g_Battle.selected_actor;
     SELF(PartyMember)->facing = actor->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &actor->pos);
-    SELF(PartyMember)->pick.variant = BMagic_SteroidsPickVariant();
+    SELF(PartyMember)->pick.variant = BMagic_StatBuffSelectAbility();
     SELF(PartyMember)->param.timer  = 0;
     SELF(PartyMember)->arg.count    = 16;
     SELF(PartyMember)->header.mode += 1;

@@ -38,10 +38,10 @@ void func_801CF180(void);
 void PlChar_AdvanceScript(void);
 void PlChar_ClearFieldMode(void);
 void PlChar_RunFacingInteract(void);
-void PlChar_RunPecoRouteMode(void);
+void PlChar_UpdatePecoRouteMode(void);
 void PlChar_RunPersonalActionMode(void);
 void PlChar_UpdateReiRouteMode(void);
-void PlChar_RunRyuAdultRouteMode(void);
+void PlChar_UpdateRyuAdultRouteMode(void);
 void PlChar_RunWalkInteractMode(void);
 void PlChar_WalkStep(void);
 

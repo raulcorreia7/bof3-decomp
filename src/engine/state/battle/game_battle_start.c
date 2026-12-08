@@ -98,7 +98,7 @@ scan_loop:
     } while (++slot < g_Game.party_size);
     return 0;
 phase2:
-    if ((g_Battle.outcome.options & 0x4) != 0) {
+    if ((g_Battle.outcome.options & BATTLE_OPT_SKIP_WALK_IN) != 0) {
         return 1;
     }
     phase2_count = g_Game.party_size;
@@ -148,7 +148,7 @@ MATCH bool Game_BattleWalkMembersIn(void) {
     u16          color;
     s32          palette_offset;
 
-    if (g_Battle.outcome.options & 0x4) {
+    if (g_Battle.outcome.options & BATTLE_OPT_SKIP_WALK_IN) {
         return 1;
     }
 
@@ -291,7 +291,7 @@ MATCH bool Game_BattleIsPartyInPlace(void) {
     s32 i;
     u8  j;
 
-    if (g_Battle.outcome.options & 0x10) {
+    if (g_Battle.outcome.options & BATTLE_OPT_SKIP_SPRITES) {
         return 1;
     }
     for (i = 0; i < g_Game.party_size; i++) {
@@ -365,7 +365,7 @@ MATCH void Game_BattleScrollToLeader(void) {
             }
         }
     }
-    if (!(g_Battle.outcome.options & 0x2)) {
+    if (!(g_Battle.outcome.options & BATTLE_OPT_KEEP_SCROLL)) {
         member_offset     = index * BATTLE_PARTY_STRIDE;
         px                = &g_AreaScrollTargetX;
         dx                = *px;
@@ -466,7 +466,7 @@ MATCH void Game_BattlePlaceFieldMembers(void) {
             size = g_PartySize;
         } while (i < size);
     }
-    if (!(g_Battle.outcome.options & 0x80)) {
+    if (!(g_Battle.outcome.options & BATTLE_OPT_RUN_SCENE_PARTY)) {
         for (i = 0; i < g_PartySize; i++) {
             member      = &g_Game.members[i];
             g_GameState = member;

@@ -16,7 +16,7 @@ MATCH static void Boss_InitEnemyScript(void) {
     work = g_BattleCurrentEnemy;
     /* FAKE: retail reads D_800C1A70 as u8[]. */
     EnemyBattler_SetScript(work, ((u8*)&D_800C1A70), Boss_EnemyScriptMode, D_800C1A94);
-    ACTOR_SET_MODE(2);
+    ACTOR_SET_MODE(BATTLE_ENEMY_MODE_STANCE);
     Script_AnimStepLoop();
 }
 

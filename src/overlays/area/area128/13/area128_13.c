@@ -124,7 +124,7 @@ MATCH static void func_801F31D0(void) {
         SYS_ClearFlag(g_SaveData.scene_event_flags, 66);
         Area_RunBundleObjects();
     }
-    if (g_ScenarioState.scenario_id >= 11 && SYS_TestFlag(g_SaveData.scene_event_flags, 67)) {
+    if (g_ScenarioState.scenario_id >= SCENARIO_SHISU && SYS_TestFlag(g_SaveData.scene_event_flags, 67)) {
         Area_CellSetCode(31, 57, 0xC0);
         Area_CellSetCode(32, 57, 0xC0);
         Area_CellSetCode(31, 58, 0xA1);

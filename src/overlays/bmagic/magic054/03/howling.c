@@ -17,7 +17,7 @@ MATCH static void BMagic_HowlingStart(void) {
     u32          index;
     u8           i;
 
-    if (g_Battle.encounter == 0x37) {
+    if (g_Battle.encounter == BATTLE_ENC_MYRIA) {
         func_800A9610(g_Battle.target_selector, 0x10);
         SELF(PartyMember)->header.mode = 3;
         SELF(PartyMember)->arg.count   = 0x1E;

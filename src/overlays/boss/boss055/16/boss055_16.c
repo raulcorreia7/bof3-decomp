@@ -10,7 +10,8 @@ static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 static void Boss_InitLowerLayer(void);
-static void func_800C27E8(void);
+/* Boss_SyncLowerLayer */
+static void Boss_SyncLowerLayer(void);
 static void Boss_InitUpperLayer(void);
 static void Boss_SyncUpperLayer(void);
 static void Boss_InitCoreLayer(void);
@@ -66,8 +67,9 @@ MATCH static void Boss_EnterIdleMode(void) {
 }
 
 /* func_800C1A48 */
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_RunAltStep.inc.c"
+MATCH static void Boss_RunStrikeSubStep(void) {
+    SYS_DISPATCH_TASK(g_BossStrikeSubStepHandlers, step, g_Self);
+}
 
 /* func_800C1A8C */
 MATCH static void Boss_StartStrikeOverlay(void) {
@@ -128,7 +130,7 @@ MATCH static void Boss_StartDeath(void) {
     work = g_BattleCurrentEnemy;
     work->turn.damage_flags.value |= BATTLER_DAMAGE_SKIP_ACTION_STEP;
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    ACTOR_SET_MODE(2);
+    ACTOR_SET_MODE(BATTLE_ENEMY_MODE_STANCE);
     SELF(PartyMember)->header.step  = 0;
     SELF(PartyMember)->sub.sub_step = 0;
 }
@@ -252,7 +254,7 @@ MATCH static void Boss_ClearPartSync(void) {
 /* func_800C2244 */
 MATCH static void Boss_EndHolocaustAction(void) {
     Battle_ResetEnemyTurn();
-    ACTOR_SET_MODE(2);
+    ACTOR_SET_MODE(BATTLE_ENEMY_MODE_STANCE);
     SELF(PartyMember)->header.step = 0;
 }
 
@@ -356,7 +358,7 @@ MATCH static void Boss_UpdateEffectMode(void) {
 
 /* func_800C2728 */
 MATCH static void Boss_RunLowerLayer(void) {
-    Callback steps[2] = {Boss_InitLowerLayer, func_800C27E8};
+    Callback steps[2] = {Boss_InitLowerLayer, Boss_SyncLowerLayer};
 
     steps[SELF(PartyMember)->header.step]();
 }
@@ -367,11 +369,13 @@ MATCH static void Boss_InitLowerLayer(void) {
     SELF(Actor)->scale_flag   = 0;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->pos.z.fixed  = 0;
-    func_800C27E8();
+    Boss_SyncLowerLayer();
     SELF(PartyMember)->header.step++;
 }
 
-MATCH static void func_800C27E8(void) {
+/* Boss_SyncLowerLayer */
+/* func_800C27E8 */
+MATCH static void Boss_SyncLowerLayer(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1804;

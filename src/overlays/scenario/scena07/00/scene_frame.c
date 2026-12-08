@@ -1394,7 +1394,7 @@ MATCH static void Scene_RunDolphinBattle(void) {
             break;
         case 26:
             if (g_ScriptVars[0] == 0x46) {
-                Game_BattleStartScripted(0x1D);
+                Game_BattleStartScripted(BATTLE_ENC_DOLPHIN);
                 SYS_SetFlag(g_SceneFlags, 1);
                 g_ScenarioState.sub_step = 0x1B;
             }

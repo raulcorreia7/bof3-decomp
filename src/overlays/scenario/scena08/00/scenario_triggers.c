@@ -605,7 +605,7 @@ MATCH static void Scene_RunMikbaFight(void) {
             if (g_ScriptVars[0] != 0x1A) {
                 break;
             }
-            Game_BattleStartScripted(0x22);
+            Game_BattleStartScripted(BATTLE_ENC_MIKBA);
             g_ScenarioState.sub_step = 11;
             break;
         case 12:

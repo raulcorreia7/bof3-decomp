@@ -27,7 +27,7 @@ void BMagic_LavaburstChildLaunch(void);
 void BMagic_LavaburstChildQuake(void);
 void BMagic_LavaburstChildRise(void);
 void BMagic_LavaburstChildSettle(void);
-void BMagic_CombustionSparkPlace(void);
+void BMagic_FireSparkPlace(void);
 /* func_801EFF24 */
 void BMagic_LavaburstSparkExpand(void);
 /* func_801F0018 */

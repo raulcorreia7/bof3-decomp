@@ -128,7 +128,7 @@ MATCH static void Scene_RunAngelTower(void) {
             if (g_ScriptVars[0] == 0x13) {
                 g_GameFlags |= 0x80;
                 func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x1F);
-                Game_BattleStartScripted(0x1F);
+                Game_BattleStartScripted(BATTLE_ENC_GARR_ANGEL_TOWER);
                 g_ScenarioState.sub_step = 19;
             }
             break;

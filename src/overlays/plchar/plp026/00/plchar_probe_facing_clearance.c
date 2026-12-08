@@ -30,6 +30,6 @@ Callback g_PlCharPersonalActionSubStepHandlers[5] = {PlChar_FaceFreeDirection, P
 /* D_801D0AA8 */
 Callback g_PlCharFacingTurnSubStepHandlers[3]     = {PlChar_StartFacingTurn, PlChar_ReleaseSpawnedActor, PlChar_ClearModeIfUnused};
 /* D_801D0AB4 */
-Callback g_PlCharRouteModeHandlers[3]             = {PlChar_UpdateRyuRouteMode, PlChar_UpdateGarrRouteMode, PlChar_RunPecoRouteMode};
+Callback g_PlCharRouteModeHandlers[3]             = {PlChar_UpdateRyuRouteMode, PlChar_UpdateGarrRouteMode, PlChar_UpdatePecoRouteMode};
 /* D_801D0AC0 */
 Callback g_PlCharCharacterModeHandlers[3]         = {PlChar_RunWalkInteractMode, PlChar_UpdateGarrFieldTaskMode, PlChar_RunPersonalActionMode};

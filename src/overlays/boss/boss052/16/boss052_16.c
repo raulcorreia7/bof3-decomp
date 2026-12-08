@@ -25,7 +25,7 @@ MATCH void Boss_StartDeath(void) {
     Battle_DefeatEnemy();
     g_BattleCurrentEnemy->turn.damage_flags.value |= BATTLER_DAMAGE_SKIP_ACTION_STEP;
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    ACTOR_SET_MODE(3);
+    ACTOR_SET_MODE(BATTLE_ENEMY_MODE_IDLE);
     SELF(Actor)->header.step = 0;
     SELF(Actor)->vars[0]     = 0;
 }
@@ -54,7 +54,7 @@ MATCH static void Boss_SpawnCastOverlay(void) {
     s32              enemy;
 
     task = SELF(PartyMember);
-    if (task->header.mode != 7 || task->header.step != 1 || task->arg.count != 0) {
+    if (task->header.mode != BATTLE_ENEMY_MODE_CAST || task->header.step != 1 || task->arg.count != 0) {
         return;
     }
 
@@ -105,8 +105,9 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* func_800C1D54 */
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_RunPartnerMode.inc.c"
+MATCH static void Boss_RunCastOverlayMode(void) {
+    SYS_DISPATCH_TASK(g_BossCastOverlayModeHandlers, mode, g_Self);
+}
 
 #include "overlays/boss/shared/Boss_UpdateSubStep.inc.c"
 

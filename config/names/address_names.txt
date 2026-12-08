@@ -281,7 +281,7 @@ src/overlays/battle/battle/15/battle_selection_effects.c	Battle_StartScreenFade_
 src/overlays/bmagic/magic001/00/magic001_00.h	Effect_StartPlaying_801EFA84
 src/overlays/bmagic/magic001/00/nue_stomp.c	BMagic_NueStompEndWhenChildDone_801EFA14
 src/overlays/bmagic/magic001/00/nue_stomp.c	Effect_StartPlaying_801EFA84
-src/overlays/bmagic/magic004/03/thundr_strike.c	Effect_End_801EFAD4
+src/overlays/bmagic/magic004/03/elemental_strike.c	Effect_End_801EFAD4
 src/overlays/bmagic/magic006/03/mind_sword.c	Effect_TickOnTimerZero_801F0684
 src/overlays/bmagic/magic008/00/skill_strike.c	BMagic_SkillStrikeGrowUpdate_801EF75C
 src/overlays/bmagic/magic008/00/skill_strike.c	Effect_End_801F1274
@@ -327,8 +327,6 @@ src/overlays/boss/boss001/13/boss001_13.c	Boss_DoNothing_800C1B38
 src/overlays/boss/boss001/13/boss001_13.c	Boss_DoNothing_800C1E38
 src/overlays/boss/boss001/13/boss001_13.c	Boss_DoNothing_800C1E40
 src/overlays/boss/boss001/13/boss001_13.c	Boss_DoNothing_800C1E48
-src/overlays/boss/boss001/13/boss001_13.c	Boss_EnemyScriptMode_800C1AF0
-src/overlays/boss/boss001/13/boss001_13.c	Boss_UpdateStep_800C1980
 src/overlays/boss/boss002/16/boss002_16.c	Boss_DoNothing_800C1AA0
 src/overlays/boss/boss002/16/boss002_16.c	Boss_DoNothing_800C1C48
 src/overlays/boss/boss002/16/boss002_16.c	Boss_DoNothing_800C1C50
@@ -355,11 +353,10 @@ src/overlays/boss/boss008/16/boss008_16.c	Boss_DoNothing_800C1EA8
 src/overlays/boss/boss008/16/boss008_16.c	Boss_DoNothing_800C1F84
 src/overlays/boss/boss008/16/boss008_16.c	Boss_DoNothing_800C1F8C
 src/overlays/boss/boss008/16/boss008_16.c	Boss_DoNothing_800C1F94
-src/overlays/boss/boss012/16/balio_sunder.c	Boss_DoNothing_800C1B58
-src/overlays/boss/boss012/16/balio_sunder.c	Boss_DoNothing_800C1B60
+src/overlays/boss/boss012/16/amalgam.c	Boss_DoNothing_800C1B58
+src/overlays/boss/boss012/16/amalgam.c	Boss_DoNothing_800C1B60
 src/overlays/boss/boss013/16/boss013_16.c	Boss_DoNothing_800C1CBC
 src/overlays/boss/boss013/16/boss013_16.c	Boss_DoNothing_800C2004
-src/overlays/boss/boss013/16/boss013_16.c	Boss_UpdateMode_800C1A34
 src/overlays/boss/boss014/16/boss014_16.c	Boss_DoNothing_800C18E0
 src/overlays/boss/boss014/16/boss014_16.c	Boss_DoNothing_800C18E8
 src/overlays/boss/boss014/16/boss014_16.c	Boss_DoNothing_800C19D0
@@ -379,7 +376,6 @@ src/overlays/boss/boss018/16/boss018_16.c	Boss_DoNothing_800C1CD0
 src/overlays/boss/boss018/16/boss018_16.c	Boss_DoNothing_800C2064
 src/overlays/boss/boss018/16/boss018_16.c	Boss_DoNothing_800C206C
 src/overlays/boss/boss018/16/boss018_16.c	Boss_DoNothing_800C210C
-src/overlays/boss/boss018/16/boss018_16.c	Boss_UpdateStep_800C1EE4
 src/overlays/boss/boss018/16/boss018_16.h	Boss_DoNothing_800C19E0
 src/overlays/boss/boss018/16/boss018_16.h	Boss_DoNothing_800C1B74
 src/overlays/boss/boss018/16/boss018_16.h	Boss_DoNothing_800C1CC8
@@ -444,7 +440,6 @@ src/overlays/boss/boss038/16/black_ship_ammonite.c	Boss_DoNothing_800C1934
 src/overlays/boss/boss038/16/black_ship_ammonite.c	Boss_DoNothing_800C1A1C
 src/overlays/boss/boss038/16/black_ship_ammonite.c	Boss_DoNothing_800C1A24
 src/overlays/boss/boss038/16/black_ship_ammonite.c	Boss_DoNothing_800C1A2C
-src/overlays/boss/boss038/16/black_ship_ammonite.c	Boss_DoNothing_800C1B74
 src/overlays/boss/boss040/16/boss040_16.c	Boss_DoNothing_800C18EC
 src/overlays/boss/boss040/16/boss040_16.c	Boss_DoNothing_800C18F4
 src/overlays/boss/boss040/16/boss040_16.c	Boss_DoNothing_800C19DC

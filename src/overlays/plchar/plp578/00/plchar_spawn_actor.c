@@ -4,7 +4,7 @@
 #include "overlays/plchar/shared/PlChar_SpawnActor.inc.c"
 
 /* func_801CF65C */
-MATCH void PlChar_RunNinaAdultRouteMode(void) {
+MATCH void PlChar_UpdateNinaAdultRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharNinaAdultRouteStepHandlers, step, g_Self);
 }
 

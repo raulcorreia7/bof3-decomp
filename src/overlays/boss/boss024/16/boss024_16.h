@@ -5,17 +5,14 @@
 
 #include "overlays/boss/boss.h"
 
-#define BOSS_ENEMY_SCRIPT    g_BossEnemyScripts
-#define BOSS_ENEMY_STEP_DATA g_BossEnemySoundIds
-
 /* D_800C1B44 */
 extern u8       g_BossEnemyScripts[];
 /* D_800C1B50 */
 extern u16      g_BossEnemySoundIds[];
 /* D_800C1B94 */
-extern Callback g_BossPartnerModeHandlers[];
+extern Callback g_BossSample10ModeHandlers[];
 /* D_800C1BC4 */
-extern Callback g_BossPartnerScriptHandlers[];
+extern Callback g_BossSample10ScriptHandlers[];
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss024+16.toml. */
 

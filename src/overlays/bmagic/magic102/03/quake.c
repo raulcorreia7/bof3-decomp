@@ -94,10 +94,10 @@ MATCH static void BMagic_QuakeStart(void) {
         }
     }
     switch (g_Battle.encounter) {
-        case 0x1C:
-        case 0x23:
-        case 0x2F:
-        case 0x34:
+        case BATTLE_ENC_GAZER:
+        case BATTLE_ENC_GAIST:
+        case BATTLE_ENC_SAMPLE_9:
+        case BATTLE_ENC_DRAGON_LORD:
             D_801F0CC0 = 1;
             break;
         default:
@@ -465,7 +465,7 @@ ASSERT_SIZE(GroundSpriteFrame, 0x10);
 
 /* Draws one sprite of a scene record as an FT4 primitive, like the resident Area_SceneDrawSprite, but the sprite stands on the ground. */
 /* func_801F0778 */
-MATCH static void Area_SceneDrawGroundSprite(u8* record, s32 origin_x, s32 origin_y) {
+MATCH static void BMagic_QuakeDrawGroundSprite(u8* record, s32 origin_x, s32 origin_y) {
     POLY_FT4*          prim;
     GroundSpriteFrame* frame;
     s32                z;

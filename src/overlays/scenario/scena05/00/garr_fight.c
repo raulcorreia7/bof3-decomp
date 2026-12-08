@@ -105,7 +105,7 @@ MATCH void Scene_RunGarrMatch(void) {
                 break;
             }
             Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x16);
-            Game_BattleStartScripted(0x16);
+            Game_BattleStartScripted(BATTLE_ENC_CONTEST_GARR);
             g_ScenarioState.sub_step = 11;
             break;
         case 11:

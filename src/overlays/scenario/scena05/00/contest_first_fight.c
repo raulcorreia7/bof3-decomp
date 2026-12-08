@@ -354,7 +354,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
             Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x12);
-            Game_BattleStartScripted(0x12);
+            Game_BattleStartScripted(BATTLE_ENC_CONTEST_CLAW);
             g_ScenarioState.sub_step = 25;
             break;
 
@@ -523,7 +523,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                 break;
             }
             Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x13);
-            Game_BattleStartScripted(0x13);
+            Game_BattleStartScripted(BATTLE_ENC_CONTEST_CAWER);
             g_ScenarioState.sub_step = 34;
             break;
 
@@ -599,7 +599,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                 break;
             }
             Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x14);
-            Game_BattleStartScripted(0x14);
+            Game_BattleStartScripted(BATTLE_ENC_CONTEST_PATRIO);
             g_ScenarioState.sub_step = 40;
             break;
 
@@ -843,14 +843,14 @@ MATCH void Scene_ContestFirstFightRun(void) {
             if (SYS_TestFlag(g_SceneFlags, 0x1E) != 0) {
                 if (SYS_TestFlag(g_SceneFlags, 0x1F) != 0) {
                     Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x14);
-                    Game_BattleStartScripted(0x14);
+                    Game_BattleStartScripted(BATTLE_ENC_CONTEST_PATRIO);
                 } else {
                     Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x13);
-                    Game_BattleStartScripted(0x13);
+                    Game_BattleStartScripted(BATTLE_ENC_CONTEST_CAWER);
                 }
             } else {
                 Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x12);
-                Game_BattleStartScripted(0x12);
+                Game_BattleStartScripted(BATTLE_ENC_CONTEST_CLAW);
             }
             g_ScenarioState.sub_step = 57;
             break;
@@ -1182,14 +1182,14 @@ MATCH void Scene_ContestFirstFightRun(void) {
             if (SYS_TestFlag(g_SceneFlags, 0x1E) != 0) {
                 if (SYS_TestFlag(g_SceneFlags, 0x1F) != 0) {
                     Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x14);
-                    Game_BattleStartScripted(0x14);
+                    Game_BattleStartScripted(BATTLE_ENC_CONTEST_PATRIO);
                 } else {
                     Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x13);
-                    Game_BattleStartScripted(0x13);
+                    Game_BattleStartScripted(BATTLE_ENC_CONTEST_CAWER);
                 }
             } else {
                 Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x12);
-                Game_BattleStartScripted(0x12);
+                Game_BattleStartScripted(BATTLE_ENC_CONTEST_CLAW);
             }
             g_ScenarioState.sub_step = 67;
             break;

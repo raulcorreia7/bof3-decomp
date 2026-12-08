@@ -165,7 +165,7 @@ MATCH void Scene_RunLighthouseBoss(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            Game_BattleStartScripted(0x1C);
+            Game_BattleStartScripted(BATTLE_ENC_GAZER);
             g_ScenarioState.sub_step = 35;
             break;
         case 35:

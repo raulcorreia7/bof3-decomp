@@ -27,7 +27,7 @@ MATCH static void Scene_RunDumpBattle(void) {
             break;
         case 3:
             if (g_ScriptVars[0] == 0xF) {
-                Game_BattleStartScripted(0x11);
+                Game_BattleStartScripted(BATTLE_ENC_MUTANT);
                 g_ScenarioState.sub_step = 7;
             }
             break;

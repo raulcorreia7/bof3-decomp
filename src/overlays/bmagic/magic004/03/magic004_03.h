@@ -11,13 +11,13 @@ extern BMagicEffectStepHandlers g_BMagicOverlayModeHandlers;
 /* D_801EEC18 */
 extern u8  D_801EFE10[];
 /* D_801EFE11 */
-extern u8  g_BMagicThundrStrikeTintG[];
+extern u8  g_BMagicElementalStrikeTintG[];
 /* D_801EFE12 */
-extern u8  g_BMagicThundrStrikeTintB[];
+extern u8  g_BMagicElementalStrikeTintB[];
 /* D_801EFE34 */
-extern u8  g_BMagicThundrStrikePlaceAtActorStepHandlers[];
+extern u8  g_BMagicElementalStrikePlaceStepHandlers[];
 /* D_801EFE40 */
-extern u16 g_BMagicThundrStrikeHitCues[];
+extern u16 g_BMagicElementalStrikeHitCues[];
 
 /* D_801EFE60 */
 extern Callback BMagic_StepHandlers[];

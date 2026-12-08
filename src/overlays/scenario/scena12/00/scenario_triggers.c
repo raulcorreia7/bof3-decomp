@@ -652,7 +652,7 @@ MATCH void Scene_RunAmmonite(void) {
         case 22:
             if (g_ScriptVars[0] == 0x19) {
                 g_ScenarioState.sub_step = 0x17;
-                Game_BattleStartScripted(0x26);
+                Game_BattleStartScripted(BATTLE_ENC_AMMONITE);
             }
             break;
         case 30:
@@ -664,7 +664,7 @@ MATCH void Scene_RunAmmonite(void) {
         case 31:
             if (g_ScriptVars[0] == 1) {
                 Game_BattleStartEncounter(D_80146144 + 0x30000, 0x258000, 0x26);
-                Game_BattleStartScripted(0x26);
+                Game_BattleStartScripted(BATTLE_ENC_AMMONITE);
                 g_ScenarioState.sub_step = 0x20;
             }
             break;

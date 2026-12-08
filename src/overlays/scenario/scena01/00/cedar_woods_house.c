@@ -248,7 +248,7 @@ MATCH static void Scene_RunNueHunt(void) {
             break;
         case 36:
             if (g_ScriptVars[0] == 0x6C) {
-                Game_BattleStartScripted(3);
+                Game_BattleStartScripted(BATTLE_ENC_NUE_CAVE);
                 g_ScenarioState.sub_step = 0x25;
             }
             break;

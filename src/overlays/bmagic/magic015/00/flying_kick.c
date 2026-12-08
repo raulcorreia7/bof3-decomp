@@ -67,8 +67,8 @@ MATCH static void BMagic_ChargeEnd(void) {
 #include "shared/Effect_PlayOnce.inc.c"
 
 /* func_801EF248 */
-MATCH void BMagic_RestTaskB(void) {
-    BMagicFlyingKickModeHandlers table = g_BMagicRestTaskBStepHandlers;
+MATCH void BMagic_AirRaidUpdate(void) {
+    BMagicFlyingKickModeHandlers table = g_BMagicAirRaidModeHandlers;
 
     SYS_DISPATCH_TASK(table.steps, mode, g_Self);
 }

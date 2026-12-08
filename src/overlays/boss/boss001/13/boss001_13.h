@@ -8,25 +8,29 @@
 /* The scratchpad work area is a PartyMember record in this image. */
 
 /* D_800C217C */
-extern u8           g_BossLeaderScripts[];
+extern u8           g_BossGaryScripts[];
 /* D_800C2188 */
-extern u8           g_BossLeaderCharredScripts[];
+extern u8           g_BossGaryCharredScripts[];
 /* D_800C2194 */
-extern u8           g_BossPartnerScripts[];
+extern u8           g_BossMoguScripts[];
 /* D_800C21A0 */
-extern u8           g_BossPartnerCharredScripts[];
+extern u8           g_BossMoguCharredScripts[];
 /* D_800C21AC */
-extern u16          g_BossLeaderSoundIds[];
+extern u16          g_BossGarySoundIds[];
 /* D_800C21B4 */
-extern u16          g_BossPartnerSoundIds[];
+extern u16          g_BossMoguSoundIds[];
 /* D_800C2204 */
-extern Callback     g_BossCollapseStepHandlers[];
+extern Callback     g_BossGaryCollapseStepHandlers[];
 /* D_800C2210 */
-extern Callback     g_BossLeaderScriptHandlers[];
+extern Callback     g_BossGaryScriptHandlers[];
 /* D_800C221C */
-extern Callback     g_BossPartnerModeHandlers[];
+extern Callback     g_BossMoguModeHandlers[];
+/* D_800C224C */
+extern Callback     g_BossMoguHitStepHandlers[];
 /* D_800C2264 */
-extern Callback     g_BossPartnerCollapseHandlers[];
+extern Callback     g_BossMoguCollapseStepHandlers[];
+/* D_800C2270 */
+extern Callback     g_BossMoguScriptHandlers[];
 /* Battle RAM cell cleared by the mode start; the block around it belongs to include/battle/records.h, which does not name this halfword yet. */
 extern volatile u16 D_801463BE;
 /* D_801EB630 */

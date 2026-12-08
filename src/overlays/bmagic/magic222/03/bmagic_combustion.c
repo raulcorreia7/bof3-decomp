@@ -1,7 +1,7 @@
 /* magic222: code that recurs in other battle magic overlays. */
 #include "magic222_03.h"
 
-#include "overlays/bmagic/shared/BMagic_CombustionSparkPlace.inc.c"
+#include "overlays/bmagic/shared/BMagic_FireSparkPlace.inc.c"
 
 static void BMagic_CombustionDrawWave(void);
 

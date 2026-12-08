@@ -22,7 +22,7 @@ MATCH static void Scene_RunCourtyardGate(void) {
             break;
         case 2:
             if (g_ScriptVars[0] == 0xB) {
-                Game_BattleStartScripted(0xE);
+                Game_BattleStartScripted(BATTLE_ENC_ROCKY);
                 g_ScenarioState.sub_step = 3;
             }
             break;
@@ -265,7 +265,7 @@ MATCH static void Scene_RunHallAmbush(void) {
             break;
         case 8:
             if (g_ScriptVars[0] == 0x10) {
-                Game_BattleStartScripted(8);
+                Game_BattleStartScripted(BATTLE_ENC_TORAST);
                 g_ScenarioState.sub_step = 9;
             }
             break;

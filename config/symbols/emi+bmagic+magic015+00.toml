@@ -15,7 +15,7 @@ g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 g_BMagicChargeTaskModeHandlers = { addr = 0x801EEC04, source = "The task modes of Charge (g_BattleSelections row 4): init, end, start playing, play once." }
-g_BMagicRestTaskBStepHandlers = { addr = 0x801EEC14, source = "table of BMagic_RestTaskB: the routine its step byte selects" }
+g_BMagicAirRaidModeHandlers = { addr = 0x801EEC14, source = "table of BMagic_AirRaidUpdate: the routine its step byte selects" }
 g_BMagicFlyingKickTaskModeHandlers = { addr = 0x801EEC24, source = "The task modes of Flying Kick (g_BattleSelections row 55): init, end, start playing, play once." }
 g_BMagicChargeLeadStepHandlers = { addr = 0x801EEC34, type = "Magic015SecondStepHandlers", source = "The steps of the lead image of Charge, run by header.step (byte 0x02) from BMagic_ChargeLeadUpdate; the eight Callback slots are copied to a local table first." }
 g_BMagicChargeTrailStepHandlers = { addr = 0x801EEC54, source = "The steps of a trailing image of Charge, run by header.step from BMagic_ChargeTrailUpdate." }
@@ -26,7 +26,7 @@ BMagic_ChargeInit = { addr = 0x801EED0C, type = "func", source = "Starts the lea
 BMagic_ChargeEnd = { addr = 0x801EF150, type = "func", source = "Restores the palette and releases the active battler." }
 Effect_StartPlaying = { addr = 0x801EF1CC, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic015 (Flying Kick, Charge)." }
 Effect_PlayOnce = { addr = 0x801EF200, type = "func", source = "Plays the effect the target selector chose, raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic015 (Flying Kick, Charge)." }
-BMagic_RestTaskB = { addr = 0x801EF248, type = "func", source = "same body as emi/bmagic/magic117/00@0x801EF000 BMagic_RestTaskB" }
+BMagic_AirRaidUpdate = { addr = 0x801EF248, type = "func", source = "same body as emi/bmagic/magic117/00@0x801EF000 BMagic_AirRaidUpdate" }
 BMagic_ChargeCopyBattler = { addr = 0x801EF2B4, type = "func", source = "Copies the effect battler's facing, position, palette and sprite flags into the actor in magic015 (Charge)." }
 BMagic_ChargeEnd_801EF594 = { addr = 0x801EF594, type = "func", source = "same body as emi/bmagic/magic015/00@0x801EF150 BMagic_ChargeEnd" }
 Effect_StartPlaying_801EF610 = { addr = 0x801EF610, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic015 (Flying Kick, Charge)." }

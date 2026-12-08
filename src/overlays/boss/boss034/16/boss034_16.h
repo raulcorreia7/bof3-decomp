@@ -20,6 +20,10 @@ extern u8       g_BossMikbaScripts[];
 extern u16      g_BossMikbaSoundIds[];
 /* D_800C2714 */
 extern Callback g_BossSpinDefeatHandlers[];
+/* D_800C273C */
+extern Callback g_BossSample3ModeHandlers[];
+/* D_800C276C */
+extern Callback g_BossSample3ScriptHandlers[];
 extern u8       D_800C2778;
 extern u8       D_80181B14;
 

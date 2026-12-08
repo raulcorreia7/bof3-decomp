@@ -2,7 +2,7 @@
 #include "battle_03.h"
 
 /* func_801DDFEC */
-MATCH void Battle_GetTurnCursor(u32 battler_index) {
+MATCH void Battle_RestoreQueuedItem(u32 battler_index) {
     u32 index;
     u32 battler;
     u32 substate;

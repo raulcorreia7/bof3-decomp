@@ -12,6 +12,14 @@ extern Callback D_800C1804[];
 extern u8       g_BossLungeScripts[];
 /* D_800C202C */
 extern u16      g_BossLungeSoundIds[];
+/* D_800C206C */
+extern Callback g_BossLungeRetreatStepHandlers[];
+/* D_800C2080 */
+extern Callback g_BossSample5ModeHandlers[];
+/* D_800C20B0 */
+extern Callback g_BossSample5ScriptHandlers[];
+/* D_800C20BC */
+extern Callback g_BossCastOverlayModeHandlers[];
 
 u8 Battle_IsEnemyBlocked(void);
 

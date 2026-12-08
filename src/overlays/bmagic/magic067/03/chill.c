@@ -64,7 +64,7 @@ MATCH static void BMagic_ChillStart(void) {
         src++;
     }
     g_GfxPalettePending = 1;
-    if (g_Battle.encounter != 0) {
+    if (g_Battle.encounter != BATTLE_ENC_RANDOM) {
         if (g_BattleEnemyBattlers[g_Battle.active_battler - BATTLE_PARTY_CHARACTERS_COUNT].unk_F0 == 0x29) {
             slot          = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x13) & BYTE_MASK;
             effect_offset = slot * sizeof(g_BattleEffects[0]);

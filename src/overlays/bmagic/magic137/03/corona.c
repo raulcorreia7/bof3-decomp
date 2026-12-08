@@ -38,7 +38,7 @@ MATCH static void BMagic_CoronaStart(void) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     g_GfxPalettePending = 1;
-    if (g_Battle.encounter != 0) {
+    if (g_Battle.encounter != BATTLE_ENC_RANDOM) {
         if (g_BattleEnemyBattlers[g_Battle.active_battler - BATTLE_PARTY_CHARACTERS_COUNT].unk_F0 == 0x29) {
             slot          = (u8)Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x4B);
             effect_offset = slot * sizeof(g_BattleEffects[0]);
@@ -110,7 +110,7 @@ MATCH static void BMagic_CoronaRayStart(void) {
 }
 
 /* func_801EF174 */
-MATCH static void BMagic_ChillRayGrow(void) {
+MATCH static void BMagic_CoronaRayGrow(void) {
     PartyMember* work = SELF(PartyMember);
     u8           count;
     u8           phase = work->param.timer;
@@ -283,5 +283,5 @@ MATCH static void Effect_End(void) {
 /* D_801F00F8 */
 Callback        g_BMagicEffectModeHandlers[3]    = {BMagic_CoronaRayUpdate, BMagic_CoronaFlashUpdate, Effect_DispatchStep};
 /* D_801F0104 */
-static Callback s_BMagicCoronaRayStepHandlers[8] = {BMagic_CoronaRayStart,     BMagic_ChillRayGrow,   BMagic_CoronaRayHold,    Effect_Drift,
+static Callback s_BMagicCoronaRayStepHandlers[8] = {BMagic_CoronaRayStart,     BMagic_CoronaRayGrow,  BMagic_CoronaRayHold,    Effect_Drift,
                                                     Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};

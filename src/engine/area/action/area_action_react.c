@@ -4,7 +4,7 @@
 static void AreaAction_React(void);
 
 /* func_801AD0EC */
-MATCH void AreaAction_FindSmall(void) {
+MATCH void AreaAction_ShowSmallZenny(void) {
     s32 ui_mode;
 
     ui_mode = GAME_REQUEST_MESSAGE;
@@ -17,7 +17,7 @@ MATCH void AreaAction_FindSmall(void) {
 }
 
 /* func_801AD184 */
-MATCH void AreaAction_FindLarge(void) {
+MATCH void AreaAction_ShowLargeZenny(void) {
     if (!ACTOR_IN_USE(g_SpawnedActors[SELF(Actor)->param.actor_slot])) {
         TEXT_Format(&g_TextVariables[0], g_AreaActionFindFormat, 5);
         UI_MessageRequest(MSG_SYSTEM_FOUND_ZENNY);

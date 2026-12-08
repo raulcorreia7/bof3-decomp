@@ -21,7 +21,7 @@ MATCH static void Scene_RunManorFight(void) {
         case 2:
             if (g_ScriptVars[0] == 0x1F) {
                 Game_BattleStartEncounter(TO_COORD(5), TO_COORD(55), 9);
-                Game_BattleStartScripted(9);
+                Game_BattleStartScripted(BATTLE_ENC_KASSEN);
                 g_ScenarioState.sub_step = 3;
             }
             break;

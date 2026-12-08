@@ -33,7 +33,7 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 #include "overlays/plchar/shared/PlChar_CheckFacingFollower.inc.c"
 
 /* func_801CEBFC */
-MATCH void PlChar_RunPecoRouteMode(void) {
+MATCH void PlChar_UpdatePecoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharPecoRouteStepHandlers, step, g_Self);
 }
 

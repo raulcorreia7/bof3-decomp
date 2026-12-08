@@ -12,13 +12,13 @@ extern s16 g_ScratchPadHalves;
 extern s16 D_1F800004;
 
 /* func_801EF3A0 */
-s32 BMagic_SteroidsPickVariant(void);
+s32 BMagic_StatBuffSelectAbility(void);
 
 /* func_801F03E0 */
-void BMagic_SteroidsSpikeDraw(void);
+void BMagic_BuffSpikeDraw(void);
 
 /* func_801F0A84 */
-void BMagic_SteroidsSpikeDrawGlow(s32 radius);
+void BMagic_BuffSpikeDrawGlow(s32 radius);
 
 /* battle/battle/15: the stat each variant of the stat change effect changes, and the try of that change on a battler. */
 /* D_800B6BF0 */

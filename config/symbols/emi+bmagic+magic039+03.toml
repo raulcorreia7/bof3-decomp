@@ -14,7 +14,7 @@ BMagic_DispatchMode = { addr = 0x801EEC34, type = "func", source = "Runs the han
 BMagic_FocusStart = { addr = 0x801EEC94, type = "func", source = "Focus effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_NextStepOnZeroTick = { addr = 0x801EEEA8, type = "func", source = "Advances header.mode (byte 0x01) when the effect ticker (byte 0x0B) is zero in magic039 (Focus, Meditation)." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEEDC, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic039 (Focus, Meditation)." }
-BMagic_FocusPickVariant = { addr = 0x801EEF3C, type = "func", source = "Focus effect routine: picks the effect variant. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_FocusSelectAbility = { addr = 0x801EEF3C, type = "func", source = "Focus effect routine: picks the effect variant. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EEF64, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic039." }
 BMagic_FocusAuraUpdate = { addr = 0x801EEFA8, type = "func", source = "Focus effect routine: aura run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FocusAuraStart = { addr = 0x801EF070, type = "func", source = "Places the Focus aura at the active battler and resets its timers." }

@@ -147,7 +147,7 @@ a prototype compiles the call differently. A module whose functions are not cont
 file, or joins its neighbour where the bytes need it (`emi/loader/emi.c` holds the CD drive states of
 `cd/drive`, which interleave with the loader). A draft or `INCLUDE_ASM` function stays inside its unit ([multi-function units](#multi-function-units)); `actor/ops`, `area/action` and `gfx/palette` of `game/00` also stay per function, because
 their jump-table `.rodata` alternates with `.data` rows of other objects, which one unit cannot hold. `game/00` is never one unit: `"%d"` is pooled twice in its
-`.rodata`, so `Actor_DrawValueDigits` and `AreaAction_FindSmall` lie in different objects.
+`.rodata`, so `Actor_DrawValueDigits` and `AreaAction_ShowSmallZenny` lie in different objects.
 
 ### Shared code
 

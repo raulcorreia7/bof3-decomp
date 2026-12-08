@@ -1,7 +1,7 @@
 /* plp015: spawn actor. */
 #include "plp015_00.h"
 
-#include "overlays/plchar/shared/Char_RunFacingProbe.inc.c"
+#include "overlays/plchar/shared/PlChar_RunFacingCheck.inc.c"
 
 #include "overlays/plchar/shared/PlChar_SpawnActor.inc.c"
 

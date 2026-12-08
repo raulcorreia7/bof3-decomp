@@ -3,17 +3,17 @@
 #include "menu/save_data.h"
 
 static void Boss_EnemyScriptMode(u8 index);
-static void Boss_RunPartnerScript(s32 mode);
-static void Boss_RunThirdScript(s32 mode);
-static void Boss_BeydChooseBattleEnding(void);
-static void Boss_BeydEndBattle(void);
-static u8   Boss_BeydRunBattleEvent(u32 mode);
-static void Boss_ChooseAltEnding(void);
-static void Boss_EndAltBattle(void);
-static u8   Boss_RunAltEvent(u32 mode);
-static u8   Boss_RunBattleEvent(u32 mode);
-static void Boss_ChooseBattleEnding(void);
-static void Boss_EndBattle(void);
+static void Boss_RunBeydDuelScript(s32 mode);
+static void Boss_RunZigScript(s32 mode);
+static void Boss_ChooseTraining1Ending(void);
+static void Boss_EndTraining1Battle(void);
+static u8   Boss_RunTraining1Event(u32 mode);
+static void Boss_ChooseTraining2Ending(void);
+static void Boss_EndTraining2Battle(void);
+static u8   Boss_RunTraining2Event(u32 mode);
+static u8   Boss_RunZigDuelEvent(u32 mode);
+static void Boss_ChooseZigDuelEnding(void);
+static void Boss_EndZigDuelBattle(void);
 
 /* func_800C1850 */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
@@ -28,9 +28,9 @@ MATCH static void Boss_InitEnemyScript(void) {
     enemy->script_handler = Boss_EnemyScriptMode;
     enemy->sound_ids      = g_BossBeydEnemyActions;
 
-    SELF(PartyMember)->header.mode = 2;
+    SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_STANCE;
     Script_AnimStepLoop();
-    if (g_Battle.encounter == 26) {
+    if (g_Battle.encounter == BATTLE_ENC_BEYD_TRAINING_2) {
         Battle_LoadEnemyBattler(0, Battle_FindEnemySlotById(89));
         g_BattleCurrentEnemy->unk_7F = 1;
         g_BattleCurrentEnemy->unk_F0 = 30;
@@ -62,10 +62,10 @@ MATCH static void Boss_StartDeath(void) {
     Script_AnimStepOnce();
     Battle_DefeatEnemy();
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    SELF(PartyMember)->header.mode  = 3;
+    SELF(PartyMember)->header.mode  = BATTLE_ENEMY_MODE_IDLE;
     SELF(PartyMember)->header.step  = 0;
     SELF(PartyMember)->sub.sub_step = 0;
-    if (g_Battle.encounter == 0x19) {
+    if (g_Battle.encounter == BATTLE_ENC_BEYD_TRAINING_1) {
         g_UIPanelMode = 2;
         UI_MessageStartArea(MSG_BOSS025_032);
     }
@@ -78,7 +78,7 @@ MATCH static void Boss_EnemyScriptMode(u8 index) {
 
 /* func_800C1AA0 */
 MATCH static void Boss_BeydForceAttack(void) {
-    if (g_Battle.encounter == 25) {
+    if (g_Battle.encounter == BATTLE_ENC_BEYD_TRAINING_1) {
         if (D_80146322 != 0) {
             g_BattleCurrentEnemy->turn.damage_flags.value &= ~BATTLER_DAMAGE_DEFENDING;
         }
@@ -102,20 +102,21 @@ MATCH static void Boss_BeydShowActorEntry(void) {
 }
 
 /* func_800C1B6C */
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_RunPartnerMode.inc.c"
+MATCH static void Boss_RunBeydDuelMode(void) {
+    SYS_DISPATCH_TASK(g_BossBeydDuelModeHandlers, mode, g_Self);
+}
 
 /* func_800C1BB0 */
-MATCH static void Boss_InitPartnerScript(void) {
+MATCH static void Boss_InitBeydDuelScript(void) {
     EnemyBattler* enemy;
     u16           v;
 
     enemy                 = g_BattleCurrentEnemy;
     enemy->script         = g_BossBeydEnemyScript;
-    enemy->script_handler = Boss_RunPartnerScript;
+    enemy->script_handler = Boss_RunBeydDuelScript;
     enemy->sound_ids      = g_BossBeydEnemyActions;
 
-    SELF(PartyMember)->header.mode = 2;
+    SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_STANCE;
     Script_AnimStepLoop();
     SELF(PartyMember)->facing = FACING_UP;
 
@@ -137,24 +138,26 @@ MATCH static void Boss_InitPartnerScript(void) {
 }
 
 /* func_800C1C6C */
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_RunPartnerStep.inc.c"
+MATCH static void Boss_RunBeydDuelHitStep(void) {
+    SYS_DISPATCH_TASK(g_BossBeydDuelHitStepHandlers, step, g_Self);
+}
 
 /* func_800C1CB0 */
-MATCH static void Boss_StartPartnerDeath(void) {
+MATCH static void Boss_StartBeydDuelDeath(void) {
     Script_Request(0xF);
     SELF(PartyMember)->unk_2A = 0;
     Script_AnimStepOnce();
     Battle_DefeatEnemy();
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    SELF(PartyMember)->header.mode  = 3;
+    SELF(PartyMember)->header.mode  = BATTLE_ENEMY_MODE_IDLE;
     SELF(PartyMember)->header.step  = 0;
     SELF(PartyMember)->sub.sub_step = 0;
 }
 
 /* func_800C1D2C */
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_RunPartnerScript.inc.c"
+MATCH static void Boss_RunBeydDuelScript(s32 mode) {
+    g_BossBeydDuelScriptHandlers[(u8)mode]();
+}
 
 /* func_800C1D64 */
 MATCH static void Boss_BeydSelectTarget(void) {
@@ -171,24 +174,25 @@ MATCH static void Boss_DoNothing_800C1D80(void) {
 }
 
 /* func_800C1D88 */
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_RunThirdMode.inc.c"
+MATCH static void Boss_RunZigMode(void) {
+    SYS_DISPATCH_TASK(g_BossZigModeHandlers, mode, g_Self);
+}
 
 /* func_800C1DCC */
-MATCH static void Boss_InitThirdScript(void) {
+MATCH static void Boss_InitZigScript(void) {
     EnemyBattler* work;
 
     work                           = g_BattleCurrentEnemy;
-    work->script                   = g_BossRivalScripts;
-    work->script_handler           = Boss_RunThirdScript;
-    work->sound_ids                = g_BossRivalSoundIds;
+    work->script                   = g_BossZigScripts;
+    work->script_handler           = Boss_RunZigScript;
+    work->sound_ids                = g_BossZigSoundIds;
     SELF(PartyMember)->facing      = FACING_RIGHT;
-    SELF(PartyMember)->header.mode = 2;
+    SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_STANCE;
     Script_AnimStepLoop();
 }
 
 /* func_800C1E34 */
-MATCH static void Boss_BeydPickEnemyScript(void) {
+MATCH static void Boss_ZigPickEnemyScript(void) {
     if ((D_801462EC & 0x2800) != 0x800) {
         if (g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_DEFENDING) {
             Battle_RequestEnemyScript(8);
@@ -203,12 +207,12 @@ MATCH static void Boss_BeydPickEnemyScript(void) {
 }
 
 /* func_800C1EC8 */
-MATCH static void Boss_RunThirdStep(void) {
-    SYS_DISPATCH_TASK(g_BossThirdStepHandlers, step, g_Self);
+MATCH static void Boss_RunZigStrikeStep(void) {
+    SYS_DISPATCH_TASK(g_BossZigStrikeStepHandlers, step, g_Self);
 }
 
 /* func_800C1F0C */
-MATCH static void Boss_BeydWaitThenPlaySound(void) {
+MATCH static void Boss_ZigWaitAttackSE(void) {
     u8 count;
 
     func_801E30F8();
@@ -221,7 +225,7 @@ MATCH static void Boss_BeydWaitThenPlaySound(void) {
 }
 
 /* func_800C1F90 */
-MATCH static void Boss_BeydApplyHit(void) {
+MATCH static void Boss_ZigApplyHit(void) {
     if (func_801E30F8()) {
         Battle_MarkDamaged(g_Battle.target_selector);
         if (RANDOM_MASK(3) == 0) {
@@ -235,28 +239,29 @@ MATCH static void Boss_BeydApplyHit(void) {
 }
 
 /* func_800C2030 */
-MATCH static void Boss_RunRivalHitStep(void) {
-    SYS_DISPATCH_TASK(g_BossBeydStepHandlers, step, g_Self);
+MATCH static void Boss_RunZigHitStep(void) {
+    SYS_DISPATCH_TASK(g_BossZigHitStepHandlers, step, g_Self);
 }
 
 /* func_800C2074 */
-MATCH static void Boss_StartThirdDeath(void) {
+MATCH static void Boss_StartZigDeath(void) {
     Script_Request(0xD);
     SELF(PartyMember)->unk_2A = 0;
     Script_AnimStepOnce();
     Battle_DefeatEnemy();
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    SELF(PartyMember)->header.mode  = 3;
+    SELF(PartyMember)->header.mode  = BATTLE_ENEMY_MODE_IDLE;
     SELF(PartyMember)->header.step  = 0;
     SELF(PartyMember)->sub.sub_step = 0;
 }
 
 /* func_800C20F0 */
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_RunThirdScript.inc.c"
+MATCH static void Boss_RunZigScript(s32 mode) {
+    g_BossZigScriptHandlers[(u8)mode]();
+}
 
 /* func_800C2128 */
-MATCH static void Boss_BeydSelectTargetOrSkip(void) {
+MATCH static void Boss_ZigSelectTarget(void) {
     if (!(g_Battle.boss_flags & 0x8)) {
         g_Battle.target_selector = 3;
     } else {
@@ -265,7 +270,7 @@ MATCH static void Boss_BeydSelectTargetOrSkip(void) {
 }
 
 /* func_800C2160 */
-MATCH static void Boss_MarkRivalStruck(void) {
+MATCH static void Boss_MarkZigStruck(void) {
     u8* flag = &g_Battle.boss_flags;
     *flag |= 0x20;
 }
@@ -275,16 +280,16 @@ MATCH static void Boss_DoNothing_800C217C(void) {
 }
 
 /* func_800C2184 */
-MATCH static void Boss_BeydInstallBattleHooks(void) {
+MATCH static void Boss_InstallTraining1Hooks(void) {
     u16  hp;
     u16  max_hp;
     u16  ap;
     u16  max_ap;
     u16* hp_cell;
 
-    g_Battle.choose_ending_hook = Boss_BeydChooseBattleEnding;
-    g_Battle.end_hook           = Boss_BeydEndBattle;
-    g_Battle.boss_event_hook    = Boss_BeydRunBattleEvent;
+    g_Battle.choose_ending_hook = Boss_ChooseTraining1Ending;
+    g_Battle.end_hook           = Boss_EndTraining1Battle;
+    g_Battle.boss_event_hook    = Boss_RunTraining1Event;
     g_Battle.outcome.surprise   = 3;
 
     hp_cell = &g_BattlePartyBattlers[0].chr.hp;
@@ -300,7 +305,7 @@ MATCH static void Boss_BeydInstallBattleHooks(void) {
 }
 
 /* func_800C2208 */
-MATCH static u8 Boss_BeydRunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunTraining1Event(u32 mode) {
     switch (mode & BYTE_MASK) {
         case BOSS_EVENT_TICK:
             if (!(g_Battle.boss_flags & 0x20) && g_Battle.phase.mode == 1) {
@@ -392,7 +397,7 @@ MATCH static u8 Boss_BeydRunBattleEvent(u32 mode) {
 }
 
 /* func_800C2634 */
-MATCH static void Boss_BeydChooseBattleEnding(void) {
+MATCH static void Boss_ChooseTraining1Ending(void) {
     g_ScenarioState.sub_step = 4;
     D_80145F18               = D_800C32B4;
     D_80145F1A[0]            = D_800C32B8;
@@ -400,7 +405,7 @@ MATCH static void Boss_BeydChooseBattleEnding(void) {
 }
 
 /* func_800C2680 */
-MATCH static void Boss_BeydEndBattle(void) {
+MATCH static void Boss_EndTraining1Battle(void) {
     u16* flags;
     u8   i;
 
@@ -414,17 +419,17 @@ MATCH static void Boss_BeydEndBattle(void) {
 }
 
 /* func_800C2710 */
-MATCH static void Boss_InstallAltHooks(void) {
-    g_Battle.choose_ending_hook = Boss_ChooseAltEnding;
-    g_Battle.end_hook           = Boss_EndAltBattle;
-    g_Battle.boss_event_hook    = Boss_RunAltEvent;
+MATCH static void Boss_InstallTraining2Hooks(void) {
+    g_Battle.choose_ending_hook = Boss_ChooseTraining2Ending;
+    g_Battle.end_hook           = Boss_EndTraining2Battle;
+    g_Battle.boss_event_hook    = Boss_RunTraining2Event;
     D_801FE4F0                  = 0;
     D_801FE4E8                  = 0;
     D_801FE4EF                  = 0;
 }
 
 /* func_800C2760 */
-MATCH static u8 Boss_RunAltEvent(u32 mode) {
+MATCH static u8 Boss_RunTraining2Event(u32 mode) {
     s16 hp_change;
 
     switch (mode & BYTE_MASK) {
@@ -455,7 +460,7 @@ MATCH static u8 Boss_RunAltEvent(u32 mode) {
             if (g_BattleEnemyBattlers[0].choice_ai != g_Battle.turn_cursor) {
                 break;
             }
-            g_BattleEnemyBattlers[0].header.mode       = 2;
+            g_BattleEnemyBattlers[0].header.mode       = BATTLE_ENEMY_MODE_STANCE;
             g_BattleEnemyBattlers[0].header.step       = 0;
             g_BattleEnemyBattlers[0].turn.command.type = BATTLE_COMMAND_DEFEND;
             g_BattleEnemyBattlers[0].turn.damage_flags.value |= BATTLER_DAMAGE_DEFENDING;
@@ -483,7 +488,7 @@ MATCH static u8 Boss_RunAltEvent(u32 mode) {
 }
 
 /* func_800C2984 */
-MATCH static void Boss_ChooseAltEnding(void) {
+MATCH static void Boss_ChooseTraining2Ending(void) {
     BOSS_SEND_PARTY_TO_ENDING_POSE(0)
     BOSS_SEND_PARTY_TO_ENDING_POSE(1)
     BOSS_SEND_PARTY_TO_ENDING_POSE(2)
@@ -495,15 +500,17 @@ MATCH static void Boss_ChooseAltEnding(void) {
 #include "overlays/boss/shared/Boss_SetEndWindowBody.inc.c"
 
 /* func_800C2B2C */
-MATCH static void Boss_EndAltBattle(void) {
+MATCH static void Boss_EndTraining2Battle(void) {
     BOSS_SET_END_WINDOW_BODY();
 }
 
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
+/* func_800C2B60 */
+MATCH static void Boss_InstallZigDuelHooks(void) {
+    BOSS_INSTALL_HOOKS(Boss_ChooseZigDuelEnding, Boss_EndZigDuelBattle, Boss_RunZigDuelEvent);
+}
 
 /* func_800C2B98 */
-MATCH static u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunZigDuelEvent(u32 mode) {
     u8 damage_flags;
     u8 battler;
 
@@ -551,7 +558,7 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 }
 
 /* func_800C2D7C */
-MATCH static void Boss_ChooseBattleEnding(void) {
+MATCH static void Boss_ChooseZigDuelEnding(void) {
     volatile u8* flags;
 
     BOSS_SEND_PARTY_TO_ENDING_POSE(0)
@@ -571,7 +578,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 }
 
 /* func_800C2F74 */
-MATCH static void Boss_EndBattle(void) {
+MATCH static void Boss_EndZigDuelBattle(void) {
     if (g_Battle.boss_flags & 0x1) {
         Battle_CopyActorEntry(1, (PartyMember*)g_BattleEnemyBattlers, 0);
     }
@@ -583,8 +590,9 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* func_800C2FF4 */
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_RunFourthMode.inc.c"
+MATCH static void Boss_RunTurnCounterMode(void) {
+    SYS_DISPATCH_TASK(g_BossTurnCounterModeHandlers, mode, g_Self);
+}
 
 /* func_800C3038 */
 MATCH static void Boss_BeydWaitPanel(void) {
@@ -615,13 +623,13 @@ MATCH static void Boss_BeydDrawTurnCounter(void) {
 u8 g_BossBeydEnemyScript[12] = {0x8B, 0x0B, 0x8C, 0x0C, 0x8D, 0x0D, 0x8C, 0x0C, 0x8E, 0x0E, 0x00, 0x00};
 
 /* D_800C3180 */
-u8 g_BossRivalScripts[12] = {0x04, 0x84, 0x0A, 0x8A, 0x0B, 0x8B, 0x0A, 0x8A, 0x09, 0x89, 0x00, 0x00};
+u8 g_BossZigScripts[12] = {0x04, 0x84, 0x0A, 0x8A, 0x0B, 0x8B, 0x0A, 0x8A, 0x09, 0x89, 0x00, 0x00};
 
 /* D_800C318C */
 u16 g_BossBeydEnemyActions[4] = {0x0600, 0x0600, 0x0601, 0x0601};
 
 /* D_800C3194 */
-u16 g_BossRivalSoundIds[4] = {0x0602, 0x0602, 0x0603, 0x0603};
+u16 g_BossZigSoundIds[4] = {0x0602, 0x0602, 0x0603, 0x0603};
 
 /* D_800C319C */
 Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
@@ -634,29 +642,29 @@ Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDama
 Callback g_BossBeydEnemyScriptModeHandlers[3] = {Boss_BeydForceAttack, Boss_DoNothing, Boss_BeydShowActorEntry};
 
 /* D_800C31F0 */
-Callback g_BossPartnerModeHandlers[12] = {Boss_InitPartnerScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                          Boss_RunPartnerStep,    Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossBeydDuelModeHandlers[12] = {Boss_InitBeydDuelScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                           Boss_RunBeydDuelHitStep, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 /* D_800C3220 */
-Callback g_BossPartnerStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_StartPartnerDeath, Battle_EnemyRunHPChange};
+Callback g_BossBeydDuelHitStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_StartBeydDuelDeath, Battle_EnemyRunHPChange};
 
 /* D_800C3238 */
-Callback g_BossPartnerScriptHandlers[3] = {Boss_BeydSelectTarget, Boss_DoNothing_800C1D78, Boss_DoNothing_800C1D80};
+Callback g_BossBeydDuelScriptHandlers[3] = {Boss_BeydSelectTarget, Boss_DoNothing_800C1D78, Boss_DoNothing_800C1D80};
 
 /* D_800C3244 */
-Callback g_BossThirdModeHandlers[12] = {Boss_InitThirdScript, Battle_EnemyDoNothing,  Boss_BeydPickEnemyScript, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Boss_RunThirdStep,
-                                        Boss_RunRivalHitStep, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction, Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossZigModeHandlers[12] = {Boss_InitZigScript, Battle_EnemyDoNothing,  Boss_ZigPickEnemyScript,  Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Boss_RunZigStrikeStep,
+                                      Boss_RunZigHitStep, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction, Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 /* D_800C3274 */
-Callback g_BossThirdStepHandlers[2] = {Boss_BeydWaitThenPlaySound, Boss_BeydApplyHit};
+Callback g_BossZigStrikeStepHandlers[2] = {Boss_ZigWaitAttackSE, Boss_ZigApplyHit};
 
 /* D_800C327C */
-Callback g_BossBeydStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_StartThirdDeath, Battle_EnemyRunHPChange};
+Callback g_BossZigHitStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_StartZigDeath, Battle_EnemyRunHPChange};
 
 /* D_800C3294 */
-Callback g_BossThirdScriptHandlers[3] = {Boss_BeydSelectTargetOrSkip, Boss_MarkRivalStruck, Boss_DoNothing_800C217C};
+Callback g_BossZigScriptHandlers[3]       = {Boss_ZigSelectTarget, Boss_MarkZigStruck, Boss_DoNothing_800C217C};
 /* D_800C32A0 */
-Callback g_BossFourthModeHandlers[2]  = {Boss_BeydWaitPanel, Boss_BeydDrawTurnCounter};
+Callback g_BossTurnCounterModeHandlers[2] = {Boss_BeydWaitPanel, Boss_BeydDrawTurnCounter};
 
 /* D_800C32A8 */
 u8 g_BossTurnsLeftText[12] = {0x74, 0x75, 0x72, 0x6E, 0x73, 0xFF, 0x6C, 0x65, 0x66, 0x74, 0x00, 0x00};

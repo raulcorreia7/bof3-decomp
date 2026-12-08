@@ -203,7 +203,7 @@ typedef enum BMagicEffectType {
     BMAGIC_EFFECT_EBONFIRE           = 52,
     BMAGIC_EFFECT_WALL_OF_FIRE       = 54,
     BMAGIC_EFFECT_INFLUENCE          = 57,
-    BMAGIC_EFFECT_BURST              = 62,
+    BMAGIC_EFFECT_COUNTER            = 62,
     BMAGIC_EFFECT_BONE_DANCE         = 65,
     BMAGIC_EFFECT_ACCESSION          = 68,
     BMAGIC_EFFECT_SHADOW_BREATH      = 78,
@@ -522,9 +522,9 @@ ASSERT_SIZE(BattleRange, 0x40);
 /* A battler slot on the player side: slots 0-2 are the party rows. */
 #define BATTLER_IS_PLAYER(slot)       ((slot) < BATTLE_PARTY_CHARACTERS_COUNT)
 
-/* A random battle has encounter 0; a scripted battle holds its s_BattleModeRecords index. */
-#define BATTLE_IS_RANDOM()            (g_Battle.encounter == 0)
-#define BATTLE_IS_SCRIPTED()          (g_Battle.encounter != 0)
+/* A random battle has encounter 0; a scripted battle holds its BattleEncounterId (s_BattleModeRecords index). */
+#define BATTLE_IS_RANDOM()            (g_Battle.encounter == BATTLE_ENC_RANDOM)
+#define BATTLE_IS_SCRIPTED()          (g_Battle.encounter != BATTLE_ENC_RANDOM)
 
 /* The battle ended with the party's victory: the result bit the ending step
  * sets when no enemy is left. */
@@ -547,10 +547,100 @@ typedef struct BattleDrops {
 ASSERT_OFFSET(BattleDrops, item_counts, 0x20);
 ASSERT_SIZE(BattleDrops, 0x30);
 
+/* Scripted battle encounter index (g_Battle.encounter), indexing s_BattleModeRecords and g_BattleLoadScriptedEncounterHandlers. */
+typedef enum BattleEncounterId {
+    BATTLE_ENC_RANDOM               = 0,
+    BATTLE_ENC_GARY_MOGU            = 1,
+    BATTLE_ENC_NUE_MOUNT_GLAUS      = 2,
+    BATTLE_ENC_NUE_CAVE             = 3,
+    BATTLE_ENC_MINER_ENGINEER       = 4,
+    BATTLE_ENC_ENGINEER_FOREMAN     = 5,
+    BATTLE_ENC_MINER_FOREMAN        = 6,
+    BATTLE_ENC_WORKER_OPERATOR      = 7,
+    BATTLE_ENC_TORAST               = 8,
+    BATTLE_ENC_KASSEN               = 9,
+    BATTLE_ENC_GALTEL               = 10,
+    BATTLE_ENC_DOKSEN               = 11,
+    BATTLE_ENC_AMALGAM              = 12,
+    BATTLE_ENC_BALIO_SUNDER_CAPTURE = 13,
+    BATTLE_ENC_ROCKY                = 14,
+    BATTLE_ENC_POOCH                = 15,
+    BATTLE_ENC_BALIO_SUNDER_RESCUE  = 16,
+    BATTLE_ENC_MUTANT               = 17,
+    BATTLE_ENC_CONTEST_CLAW         = 18,
+    BATTLE_ENC_CONTEST_CAWER        = 19,
+    BATTLE_ENC_CONTEST_PATRIO       = 20,
+    BATTLE_ENC_CONTEST_EMITAI       = 21,
+    BATTLE_ENC_CONTEST_GARR         = 22,
+    BATTLE_ENC_BULLY                = 23,
+    BATTLE_ENC_STALLION             = 24,
+    BATTLE_ENC_BEYD_TRAINING_1      = 25,
+    BATTLE_ENC_BEYD_TRAINING_2      = 26,
+    BATTLE_ENC_BEYD_ZIG_DUEL        = 27,
+    BATTLE_ENC_GAZER                = 28,
+    BATTLE_ENC_DOLPHIN              = 29,
+    BATTLE_ENC_GISSHAN              = 30,
+    BATTLE_ENC_GARR_ANGEL_TOWER     = 31,
+    BATTLE_ENC_DRAGON_ZOMBIE        = 32,
+    BATTLE_ENC_WERETIGER            = 33,
+    BATTLE_ENC_MIKBA                = 34,
+    BATTLE_ENC_GAIST                = 35,
+    BATTLE_ENC_ANGLER               = 36,
+    BATTLE_ENC_ELDER                = 37,
+    BATTLE_ENC_AMMONITE             = 38,
+    BATTLE_ENC_SAMPLE_1             = 39,
+    BATTLE_ENC_SAMPLE_2             = 40,
+    BATTLE_ENC_SAMPLE_3             = 41,
+    BATTLE_ENC_SAMPLE_4             = 42,
+    BATTLE_ENC_SAMPLE_5             = 43,
+    BATTLE_ENC_SAMPLE_6             = 44,
+    BATTLE_ENC_SAMPLE_7             = 45,
+    BATTLE_ENC_SAMPLE_8             = 46,
+    BATTLE_ENC_SAMPLE_9             = 47,
+    BATTLE_ENC_SAMPLE_10            = 48,
+    BATTLE_ENC_MANMO                = 49,
+    BATTLE_ENC_CHIMERA              = 50,
+    BATTLE_ENC_ARWAN                = 51,
+    BATTLE_ENC_DRAGON_LORD          = 52,
+    BATTLE_ENC_HUGE_SLUG            = 53,
+    BATTLE_ENC_SHROOM               = 54,
+    BATTLE_ENC_MYRIA                = 55,
+    BATTLE_ENC_COUNT                = 56,
+} BattleEncounterId;
+
+/* Bits of g_Battle.outcome.options, seeded from s_BattleModeRecords[encounter * 4]. */
+typedef enum BattleOptionFlags {
+    BATTLE_OPT_KEEP_CAMERA       = 1 << 0, /* skip the start-of-battle camera shift and height pitch */
+    BATTLE_OPT_KEEP_SCROLL       = 1 << 1, /* skip scrolling back to the leader on exit */
+    BATTLE_OPT_SKIP_WALK_IN      = 1 << 2, /* skip fading out and walking party members into formation */
+    BATTLE_OPT_UNK_3             = 1 << 3, /* set on Gary/Mogu, Nue (Mt. Glaus) and Balio/Sunder Capture */
+    BATTLE_OPT_SKIP_SPRITES      = 1 << 4, /* skip streaming BPLU/BPLD sprites and waiting for entrance anim */
+    BATTLE_OPT_SKIP_VICTORY_POSE = 1 << 5, /* keep the current pose instead of switching to the victory pose */
+    BATTLE_OPT_KEEP_BGM          = 1 << 6, /* do not pause or stop the field BGM across the battle */
+    BATTLE_OPT_RUN_SCENE_PARTY   = 1 << 7, /* run Scene_SetupParty(g_Game.battle_order) when returning to the field */
+} BattleOptionFlags;
+
+/* `header.mode` of an enemy battler task, indexing g_BattleEnemyModeHandlers and each boss overlay's mode table. */
+typedef enum BattleEnemyMode {
+    BATTLE_ENEMY_MODE_INIT         = 0,  /* Battle_EnemyModeInit / Boss_Init*Script */
+    BATTLE_ENEMY_MODE_ENTRANCE     = 1,  /* Battle_EnemyRunEntrance / boss entrance step */
+    BATTLE_ENEMY_MODE_STANCE       = 2,  /* Battle_EnemyRequestStance */
+    BATTLE_ENEMY_MODE_IDLE         = 3,  /* Battle_EnemyUpdateIdle */
+    BATTLE_ENEMY_MODE_START_ACTION = 4,  /* Battle_EnemyModeStartAction */
+    BATTLE_ENEMY_MODE_STRIKE       = 5,  /* Battle_EnemyUpdateStrike */
+    BATTLE_ENEMY_MODE_HIT          = 6,  /* Battle_EnemyUpdateHit / Boss_RunStep */
+    BATTLE_ENEMY_MODE_CAST         = 7,  /* Battle_EnemyUpdateCast */
+    BATTLE_ENEMY_MODE_ACTION       = 8,  /* Battle_EnemyUpdateAction */
+    BATTLE_ENEMY_MODE_ESCAPE       = 9,  /* Battle_EnemyRunEscapeStep */
+    BATTLE_ENEMY_MODE_UNK_10       = 10, /* Battle_EnemyDoNothing */
+    BATTLE_ENEMY_MODE_REACT        = 11, /* damage/flinch reaction (func_801E5288; boss001 overrides with collapse) */
+    BATTLE_ENEMY_MODE_COUNT        = 12,
+} BattleEnemyMode;
+
 /* How the battle went at 0x80146324. */
 typedef struct BattleOutcome {
     u8          surprise;    /* 0x00 */
-    u8          options;     /* 0x01 battle option flags */
+    u8          options;     /* 0x01 BattleOptionFlags */
     u8          attempts;    /* 0x02 escape attempts; battle/battle/15 reads this byte */
     u8          drop_count;  /* 0x03 listed drops, capped at BATTLE_DROP_COUNT_MAX */
     u8          result;      /* 0x04 battle result flags */

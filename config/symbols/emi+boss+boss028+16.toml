@@ -8,7 +8,7 @@ Boss_RunStep = { addr = 0x800C18A0, type = "func", source = "body runs the table
 Boss_StartDropAttack = { addr = 0x800C18E4, type = "func", source = "Loads the drop attack delay, requests script 2, and advances step." }
 Boss_SpawnDropEffect = { addr = 0x800C1950, type = "func", source = "Plays the launch sound and spawns the falling body-slam effect." }
 Boss_DoNothing_800C1A08 = { addr = 0x800C1A08, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
-Boss_RunAltStep = { addr = 0x800C1A10, type = "func", source = "body runs the table the task step byte selects" }
+Boss_RunDropHitStep = { addr = 0x800C1A10, type = "func", source = "body runs the table the task step byte selects" }
 Boss_ApplyPartyHit = { addr = 0x800C1A54, type = "func", source = "Selects the impact animation and marks the party side damaged." }
 Boss_RaiseEffectPlaying = { addr = 0x800C1AA0, type = "func", source = "raises BATTLE_STATE_EFFECT_PLAYING and runs Battle_TriggerCritical and func_801E567C when func_801E30F8 is ready in boss028" }
 Boss_EnemyScriptMode = { addr = 0x800C1AF0, type = "func", source = "enemy script mode handler of the boss's first enemy, the routine Boss_InitEnemyScript passes to Boss_StartEnemyScript" }
@@ -19,9 +19,12 @@ Boss_InstallBattleHooks = { addr = 0x800C1B40, type = "func", source = "Installs
 Boss_RunBattleEvent = { addr = 0x800C1B78, type = "func", source = "Handles the boss battle events of boss028: ignores every event mode and returns 0." }
 Boss_ChooseBattleEnding = { addr = 0x800C1B80, type = "func", source = "Chooses how the boss battle of boss028 ends (g_BattleChooseEndingHook). On victory sets script variable 0 to 30, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
 Boss_EndBattle = { addr = 0x800C1BCC, type = "func", source = "Ends the boss battle of boss028: the battle-end hook (g_BattleEndHook) of this set, which runs func_800AC934(0)." }
-Boss_RunPartnerMode = { addr = 0x800C1BEC, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
+Boss_RunDropEffectMode = { addr = 0x800C1BEC, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_UpdateDropEffect = { addr = 0x800C1C30, type = "func", source = "Dispatches the falling body-slam effect steps and queues its actor." }
 Boss_InitDropEffect = { addr = 0x800C1C9C, type = "func", source = "Positions the falling sprite above the boss and spawns its shadow." }
+Boss_FallDropEffect = { addr = 0x800C1D90, type = "func", source = "Drops the Gazer drop-attack effect with gravity until impact, then triggers bounce or exit." }
+Boss_BounceDropEffect = { addr = 0x800C1E80, type = "func", source = "Bounces the Gazer drop-attack effect upward to peak height before falling again." }
+Boss_RiseDropEffect = { addr = 0x800C1F2C, type = "func", source = "Lifts the Gazer drop-attack effect offscreen after the final impact and ends the effect." }
 Boss_UpdateDropShadow = { addr = 0x800C1FB8, type = "func", source = "Dispatches the drop shadow steps and queues its actor." }
 Boss_InitDropShadow = { addr = 0x800C2024, type = "func", source = "Places the drop shadow on the ground beneath the boss." }
 Boss_LoopDropShadow = { addr = 0x800C20C8, type = "func", source = "Loops the drop shadow animation until the falling effect ends." }
@@ -30,9 +33,9 @@ g_BossEnemyScript = { addr = 0x800C2140, source = "enemy script passed to Boss_S
 g_BossEnemyActions = { addr = 0x800C214C, source = "enemy actions passed to Boss_StartEnemyScript" }
 g_BossModeHandlers = { addr = 0x800C2154, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C2184, source = "table of Boss_RunStep" }
-g_BossAltStepHandlers = { addr = 0x800C2190, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
+g_BossDropHitStepHandlers = { addr = 0x800C2190, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C2198, source = "table of Boss_EnemyScriptMode" }
-g_BossPartnerModeHandlers = { addr = 0x800C21A4, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossDropEffectModeHandlers = { addr = 0x800C21A4, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
 g_BossDropStepHandlers = { addr = 0x800C21AC, source = "Step handlers for the falling body-slam effect." }
 g_BossShadowStepHandlers = { addr = 0x800C21BC, source = "Step handlers for the falling body-slam ground shadow." }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }

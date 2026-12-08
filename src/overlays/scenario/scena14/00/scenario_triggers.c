@@ -101,7 +101,7 @@ MATCH void Scene_RunMyriaStation(void) {
                 g_AreaCameraRefreshCount = 2;
                 g_AreaCameraOffsetZ -= 0x58;
             } else {
-                Game_BattleStartScripted(0x32);
+                Game_BattleStartScripted(BATTLE_ENC_CHIMERA);
                 g_ScenarioState.sub_step = 0xF;
             }
             break;
@@ -710,7 +710,7 @@ MATCH void Scene_RunTeepoFight(void) {
                 break;
             }
             Game_BattleStartEncounter(TO_COORD_HALF(44), TO_COORD_HALF(39), 0x25);
-            Game_BattleStartScripted(0x33);
+            Game_BattleStartScripted(BATTLE_ENC_ARWAN);
             g_ScenarioState.sub_step = 14;
             break;
         case 15:
@@ -799,7 +799,7 @@ MATCH void Scene_RunTeepoFight(void) {
             if (--g_ScenarioState.timer != 0) {
                 break;
             }
-            Game_BattleStartScripted(0x34);
+            Game_BattleStartScripted(BATTLE_ENC_DRAGON_LORD);
             g_ScenarioState.sub_step = 25;
             break;
         case 26:

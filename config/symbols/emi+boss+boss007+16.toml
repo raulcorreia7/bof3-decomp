@@ -3,14 +3,14 @@ Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", source = "Clears the
 g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 jtbl_800C1804 = { addr = 0x800C1804, type = "Callback", size = 0x1C, source = "The switch table of Boss_RunBattleEvent: 7 jump targets of its jr dispatch." }
 Boss_RunMode = { addr = 0x800C1820, type = "func", source = "body runs the table the task mode byte selects" }
-Boss_InitEnemyScript = { addr = 0x800C1864, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
+Boss_InitWorkerScript = { addr = 0x800C1864, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_EnemyScriptMode = { addr = 0x800C18BC, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing = { addr = 0x800C18F4, type = "func", source = "empty body" }
 Boss_DoNothing_800C18FC = { addr = 0x800C18FC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Boss_DoNothing_800C1904 = { addr = 0x800C1904, type = "func", source = "empty body" }
-Boss_RunPartnerMode = { addr = 0x800C190C, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
-Boss_InitCompanionScript = { addr = 0x800C1950, type = "func", source = "Sets up the companion battler's script, facing, and battle mode." }
-Boss_RunPartnerScript = { addr = 0x800C19B4, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
+Boss_RunOperatorMode = { addr = 0x800C190C, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
+Boss_InitOperatorScript = { addr = 0x800C1950, type = "func", source = "Sets up the companion battler's script, facing, and battle mode." }
+Boss_RunOperatorScript = { addr = 0x800C19B4, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing_800C19EC = { addr = 0x800C19EC, type = "func", source = "empty body" }
 Boss_ClearHitDamage = { addr = 0x800C19F4, type = "func", source = "Clears the pending hit value for the companion battler." }
 Boss_DoNothing_800C1A04 = { addr = 0x800C1A04, type = "func", source = "empty body" }
@@ -19,13 +19,13 @@ Boss_RunBattleEvent = { addr = 0x800C1A44, type = "func", source = "Handles the 
 Boss_ChooseBattleEnding = { addr = 0x800C1CB4, type = "func", source = "Chooses how the boss battle of boss007 ends: the ending hook (g_BattleChooseEndingHook) of this set." }
 Boss_EndBattle = { addr = 0x800C1D50, type = "func", source = "Ends the boss battle of boss007: the battle-end hook (g_BattleEndHook) of this set, which runs Battle_ShowActorEntry(0) and Battle_ShowActorEntry(1)." }
 g_BossEnemyScript = { addr = 0x800C1D78, source = "enemy script passed to Boss_StartEnemyScript" }
-g_BossCompanionScripts = { addr = 0x800C1D84, source = "Animation script ids for the companion battler." }
+g_BossOperatorScripts = { addr = 0x800C1D84, source = "Animation script ids for the companion battler." }
 g_BossEnemyActions = { addr = 0x800C1D90, source = "enemy actions passed to Boss_StartEnemyScript" }
-g_BossCompanionSoundIds = { addr = 0x800C1D98, source = "Sound effect ids for the companion battler." }
+g_BossOperatorSoundIds = { addr = 0x800C1D98, source = "Sound effect ids for the companion battler." }
 g_BossModeHandlers = { addr = 0x800C1DA0, source = "table of Boss_RunMode" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C1DD0, source = "table of Boss_EnemyScriptMode" }
-g_BossPartnerModeHandlers = { addr = 0x800C1DDC, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
-g_BossPartnerScriptHandlers = { addr = 0x800C1E0C, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
+g_BossOperatorModeHandlers = { addr = 0x800C1DDC, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossOperatorScriptHandlers = { addr = 0x800C1E0C, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script.", alias = true }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }
 Battle_EnemyUpdateIdle = { addr = 0x801E3638, type = "func", source = "Enemy mode 3: target flash steps and the confused sway." }

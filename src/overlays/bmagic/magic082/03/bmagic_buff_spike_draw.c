@@ -3,7 +3,7 @@
 
 /* Draw the magic082 shell as two fans of four flat triangles. */
 /* func_801F03E0 */
-MATCH void BMagic_SteroidsSpikeDraw(void) {
+MATCH void BMagic_BuffSpikeDraw(void) {
     POLY_G3* prim;
     u8*      base;
     long     depth;

@@ -41,6 +41,6 @@ Callback g_PlCharNinaAdultRouteStepHandlers[3] = {PlChar_StartTurnNinaAdult, PlC
 /* D_801D05BC */
 Callback g_PlCharSpawnedActorTurnStepHandlers[2] = {PlChar_StartSpawnedActorTurn, PlChar_ClearModeIfSlotFree};
 /* D_801D05C4 */
-Callback g_PlCharRouteModeHandlers[3]            = {PlChar_RunPecoRouteMode, PlChar_RunRyuAdultRouteMode, PlChar_RunNinaAdultRouteMode};
+Callback g_PlCharRouteModeHandlers[3]            = {PlChar_UpdatePecoRouteMode, PlChar_UpdateRyuAdultRouteMode, PlChar_UpdateNinaAdultRouteMode};
 /* D_801D05D0 */
 Callback g_PlCharCharacterModeHandlers[3]        = {PlChar_RunPersonalActionMode, PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode};

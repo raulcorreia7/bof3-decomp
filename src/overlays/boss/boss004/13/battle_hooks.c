@@ -1,9 +1,9 @@
 #include "boss004_13.h"
 
 static void Boss_EnemyScriptMode(s32 mode);
-static u8   Boss_RunBattleEvent(u32 mode);
-static void Boss_ChooseBattleEnding(void);
-static void Boss_EndBattle(void);
+static u8   Boss_RunMinerEngineerEvent(u32 mode);
+static void Boss_ChooseMinerEngineerEnding(void);
+static void Boss_EndMinerEngineerBattle(void);
 
 /* func_800C1860 */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
@@ -43,7 +43,7 @@ MATCH static void Boss_DropCharredBody(void) {
     SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         Area_SceneSelectRecord(0x5F);
-        if (g_Battle.encounter == 5) {
+        if (g_Battle.encounter == BATTLE_ENC_ENGINEER_FOREMAN) {
             SELF(PartyMember)->unk_2A = 0;
             SELF(PartyMember)->pos.y.fixed += TO_COORD(1) + COORD_HALF;
         } else {
@@ -83,19 +83,21 @@ MATCH static void Boss_DoNothing_800C1BFC(void) {
 MATCH static void Boss_DoNothing_800C1C04(void) {
 }
 
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
+/* func_800C1C0C */
+MATCH static void Boss_InstallMinerEngineerHooks(void) {
+    BOSS_INSTALL_HOOKS(Boss_ChooseMinerEngineerEnding, Boss_EndMinerEngineerBattle, Boss_RunMinerEngineerEvent);
+}
 
 /* func_800C1C44 */
-MATCH static u8 Boss_RunBattleEvent(u32 mode) {
+MATCH static u8 Boss_RunMinerEngineerEvent(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
 }
 
 /* func_800C1DE4 */
-MATCH static void Boss_ChooseBattleEnding(void) {
+MATCH static void Boss_ChooseMinerEngineerEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         g_Game.battle_order = 7;
-        g_Battle.outcome.options |= 0x80;
+        g_Battle.outcome.options |= BATTLE_OPT_RUN_SCENE_PARTY;
         Battle_EndToArea();
         g_ScenarioState.sub_step = 0x32;
     } else {
@@ -108,7 +110,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 }
 
 /* func_800C1E64 */
-MATCH static void Boss_EndBattle(void) {
+MATCH static void Boss_EndMinerEngineerBattle(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
         Battle_ShowActorEntry(0);
         Battle_ShowActorEntry(1);

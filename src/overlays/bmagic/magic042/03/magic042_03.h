@@ -6,10 +6,10 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EFB74 */
-extern Pos2 g_BMagicBurstCharacterOffsets[][2];
+extern Pos2 g_BMagicCounterCharacterOffsets[][2];
 /* D_801EFBCC */
-extern Pos2 g_BMagicBurstFormOffsets[][2];
+extern Pos2 g_BMagicCounterFormOffsets[][2];
 /* D_801EFC24 */
-extern u8   g_BMagicBurstFormTypes[];
+extern u8   g_BMagicCounterFormTypes[];
 
 #endif

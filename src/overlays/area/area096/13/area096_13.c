@@ -72,7 +72,7 @@ MATCH static void func_801F3188(void) {
 
         if (g_GameArea.area_id == AREA_ID_BEFORE_MOUNT_GLAUS_BEFORE_NUE) {
             SYS_SetFlag(g_SaveData.scene_event_flags, 0x20);
-        } else if (g_ScenarioState.scenario_id < 7) {
+        } else if (g_ScenarioState.scenario_id < SCENARIO_ANGEL_TOWER) {
             SYS_SetFlag(g_SaveData.scene_event_flags, 0x21);
         } else {
             SYS_SetFlag(g_SaveData.scene_event_flags, 0x22);

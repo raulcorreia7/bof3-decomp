@@ -1,25 +1,25 @@
 /* magic042: one source file; the bytes show no boundary inside this image. */
 #include "magic042_03.h"
 
-typedef struct BMagicBurstFlareStepHandlers {
+typedef struct BMagicCounterFlareStepHandlers {
     Callback steps[5];
-} BMagicBurstFlareStepHandlers;
+} BMagicCounterFlareStepHandlers;
 
-static const BMagicBurstFlareStepHandlers s_BMagicBurstFlareStepHandlers;
+static const BMagicCounterFlareStepHandlers s_BMagicCounterFlareStepHandlers;
 
-static void BMagic_BurstInit(void);
-static void BMagic_BurstDrawGlow(void);
-static void BMagic_BurstDrawRays(u8 start, u16 radius);
-static void BMagic_BurstDrawSpokes(u8 start, u16 radius);
-static void BMagic_BurstFlareOffset(void);
+static void BMagic_CounterInit(void);
+static void BMagic_CounterDrawGlow(void);
+static void BMagic_CounterDrawRays(u8 start, u16 radius);
+static void BMagic_CounterDrawSpokes(u8 start, u16 radius);
+static void BMagic_CounterFlareOffset(void);
 
 /* func_801EEC18 */
-MATCH static void BMagic_BurstUpdate(void) {
-    BMagic_DispatchTaskPair(BMagic_BurstInit, Effect_MarkDamagedOnZeroTick);
+MATCH static void BMagic_CounterUpdate(void) {
+    BMagic_DispatchTaskPair(BMagic_CounterInit, Effect_MarkDamagedOnZeroTick);
 }
 
 /* func_801EEC70 */
-MATCH static void BMagic_BurstInit(void) {
+MATCH static void BMagic_CounterInit(void) {
     u32 slot;
 
     SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
@@ -28,7 +28,7 @@ MATCH static void BMagic_BurstInit(void) {
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_BURST) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_COUNTER) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     SELF(PartyMember)->param.timer += 1;
@@ -42,27 +42,27 @@ MATCH static void BMagic_BurstInit(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEDE8 */
-MATCH static void BMagic_BurstFlareUpdate(void) {
-    BMagicBurstFlareStepHandlers handlers;
+MATCH static void BMagic_CounterFlareUpdate(void) {
+    BMagicCounterFlareStepHandlers handlers;
 
-    handlers = s_BMagicBurstFlareStepHandlers;
+    handlers = s_BMagicCounterFlareStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
     if (SELF(PartyMember)->header.flags & 0x1 && SELF(PartyMember)->header.step != 0) {
-        BMagic_BurstDrawGlow();
-        BMagic_BurstDrawRays(0, SELF(PartyMember)->arg.count);
-        BMagic_BurstDrawSpokes(SELF(PartyMember)->param.timer + 8, SELF(PartyMember)->timer);
-        BMagic_BurstDrawSpokes(SELF(PartyMember)->param.timer + 0x10, SELF(PartyMember)->timer);
-        BMagic_BurstDrawSpokes(SELF(PartyMember)->param.timer + 0x18, SELF(PartyMember)->timer);
+        BMagic_CounterDrawGlow();
+        BMagic_CounterDrawRays(0, SELF(PartyMember)->arg.count);
+        BMagic_CounterDrawSpokes(SELF(PartyMember)->param.timer + 8, SELF(PartyMember)->timer);
+        BMagic_CounterDrawSpokes(SELF(PartyMember)->param.timer + 0x10, SELF(PartyMember)->timer);
+        BMagic_CounterDrawSpokes(SELF(PartyMember)->param.timer + 0x18, SELF(PartyMember)->timer);
     }
 }
 
 /* func_801EEF08 */
-MATCH static void BMagic_BurstFlareStart(void) {
+MATCH static void BMagic_CounterFlareStart(void) {
     SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-    BMagic_BurstFlareOffset();
+    BMagic_CounterFlareOffset();
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->timer       = 0;
@@ -70,7 +70,7 @@ MATCH static void BMagic_BurstFlareStart(void) {
 }
 
 /* func_801EEFB8 */
-MATCH static void BMagic_BurstFlareOpen(void) {
+MATCH static void BMagic_CounterFlareOpen(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -84,7 +84,7 @@ MATCH static void BMagic_BurstFlareOpen(void) {
 }
 
 /* func_801EF024 */
-MATCH static void BMagic_BurstFlareLengthen(void) {
+MATCH static void BMagic_CounterFlareLengthen(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -98,7 +98,7 @@ MATCH static void BMagic_BurstFlareLengthen(void) {
 }
 
 /* func_801EF090 */
-MATCH static void BMagic_BurstFlareGrow(void) {
+MATCH static void BMagic_CounterFlareGrow(void) {
     u8 timer;
 
     SELF(PartyMember)->param.timer += 1;
@@ -111,7 +111,7 @@ MATCH static void BMagic_BurstFlareGrow(void) {
 }
 
 /* func_801EF118 */
-MATCH static void BMagic_BurstFlareEnd(void) {
+MATCH static void BMagic_CounterFlareEnd(void) {
     u8 count;
     u8 timer_next;
 
@@ -132,16 +132,16 @@ MATCH static void BMagic_BurstFlareEnd(void) {
 #include "overlays/bmagic/shared/Effect_OffsetByTargetPose.inc.c"
 
 /* func_801EF1B0 */
-MATCH static void BMagic_BurstFlareOffset(void) {
+MATCH static void BMagic_CounterFlareOffset(void) {
     PartyMember* work;
     u32          slot;
     u8           type;
 
-    EFFECT_OFFSET_BY_TARGET_POSE(g_BMagicBurstFormTypes, g_BMagicBurstFormOffsets, g_BMagicBurstCharacterOffsets);
+    EFFECT_OFFSET_BY_TARGET_POSE(g_BMagicCounterFormTypes, g_BMagicCounterFormOffsets, g_BMagicCounterCharacterOffsets);
 }
 
 /* func_801EF380 */
-MATCH static void BMagic_BurstDrawRays(u8 start, u16 radius) {
+MATCH static void BMagic_CounterDrawRays(u8 start, u16 radius) {
     LINE_G2* line;
     s32      tpage;
     u8       i;
@@ -185,7 +185,7 @@ MATCH static void BMagic_BurstDrawRays(u8 start, u16 radius) {
 }
 
 /* func_801EF71C */
-MATCH static void BMagic_BurstDrawSpokes(u8 start, u16 radius) {
+MATCH static void BMagic_CounterDrawSpokes(u8 start, u16 radius) {
     LINE_G2* line;
     s32      tpage;
     s16      i;
@@ -213,7 +213,7 @@ MATCH static void BMagic_BurstDrawSpokes(u8 start, u16 radius) {
 #include "overlays/bmagic/shared/Effect_DrawGlowFan.inc.c"
 
 /* func_801EF920 */
-MATCH static void BMagic_BurstDrawGlow(void) {
+MATCH static void BMagic_CounterDrawGlow(void) {
     POLY_G3* poly;
     s32      tpage;
     s32      i;
@@ -222,7 +222,8 @@ MATCH static void BMagic_BurstDrawGlow(void) {
 }
 
 /* D_801EEC04 */
-static const BMagicBurstFlareStepHandlers s_BMagicBurstFlareStepHandlers = {{BMagic_BurstFlareStart, BMagic_BurstFlareOpen, BMagic_BurstFlareLengthen, BMagic_BurstFlareGrow, BMagic_BurstFlareEnd}};
+static const BMagicCounterFlareStepHandlers s_BMagicCounterFlareStepHandlers = {
+    {BMagic_CounterFlareStart, BMagic_CounterFlareOpen, BMagic_CounterFlareLengthen, BMagic_CounterFlareGrow, BMagic_CounterFlareEnd}};
 
 /* D_801EFB70 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_BurstFlareUpdate};
+Callback g_BMagicEffectModeHandlers[1] = {BMagic_CounterFlareUpdate};

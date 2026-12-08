@@ -432,7 +432,7 @@ MATCH static void Scene_RunManmoFight(void) {
         case 8:
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             Game_BattleStartEncounter(TO_COORD_HALF(24), TO_COORD_HALF(22), 0x31);
-            Game_BattleStartScripted(0x31);
+            Game_BattleStartScripted(BATTLE_ENC_MANMO);
             g_ScenarioState.sub_step = 9;
             break;
         case 10:

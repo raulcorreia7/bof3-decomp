@@ -546,7 +546,7 @@ MATCH static void Scene_RunFactorySlug(void) {
             }
             g_ScriptVars[0] = 0;
             Game_BattleStartEncounter(TO_COORD(13) + COORD_HALF, TO_COORD(52) + COORD_HALF, 0x35);
-            Game_BattleStartScripted(0x35);
+            Game_BattleStartScripted(BATTLE_ENC_HUGE_SLUG);
             g_ScenarioState.sub_step = 0x25;
             break;
         case 38:

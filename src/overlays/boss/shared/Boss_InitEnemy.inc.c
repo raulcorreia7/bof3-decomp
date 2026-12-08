@@ -8,6 +8,6 @@ MATCH static void Boss_InitEnemy(void) {
     work->script_handler = Boss_EnemyScriptMode;
     work->turn.action_flags.value |= BATTLER_ACTION_OWN_MODE;
     work->sound_ids = D_800C199C;
-    ACTOR_SET_MODE(2);
+    ACTOR_SET_MODE(BATTLE_ENEMY_MODE_STANCE);
     Script_AnimStepLoop();
 }

@@ -26,7 +26,7 @@ jtbl_80195E78 = { addr = 0x80195E78, type = "Callback", source = "The switch tab
 jtbl_80195EB8 = { addr = 0x80195EB8, type = "Callback", source = "The switch table of func_801ABA24: the jump targets of its jr dispatch." }
 g_AreaActionStepHandlers = { addr = 0x80195ED4, source = "The field action's step table: roll, small find, large find, none, message." }
 jtbl_80195EEC = { addr = 0x80195EEC, type = "Callback", source = "The switch table of AreaAction_RollStep: the jump targets of its jr dispatch." }
-g_AreaActionFindFormat = { addr = 0x80195F0C, source = "format string AreaAction_FindLarge, FindSmall and ShowFind give TEXT_Format with the message id" }
+g_AreaActionFindFormat = { addr = 0x80195F0C, source = "format string AreaAction_ShowLargeZenny, ShowSmallZenny and ShowFind give TEXT_Format with the message id" }
 g_AreaActionAltStepHandlers = { addr = 0x80195F10, source = "The alternate field action's step table." }
 jtbl_80195F24 = { addr = 0x80195F24, type = "Callback", source = "The switch table of AreaAction_RollAltStep: the jump targets of its jr dispatch." }
 g_AreaActionFadeStepHandlers = { addr = 0x80195F44, source = "The fading field action's step table." }
@@ -347,8 +347,8 @@ Script_TintDarkenStep = { addr = 0x801ACCD8, type = "func", source = "Steps the 
 AreaAction_Run = { addr = 0x801ACE10, type = "func", source = "The party leader's field action: runs the area's action table entry, or the leader's own." }
 AreaAction_UpdateSteps = { addr = 0x801ACEBC, type = "func", source = "Runs the field action step table by the actor's step." }
 AreaAction_RollStep = { addr = 0x801ACF2C, type = "func", source = "Step 0 of the field action: rolls for a find, a miss ends the action." }
-AreaAction_FindSmall = { addr = 0x801AD0EC, type = "func", source = "Pays the small zenny find and shows its message." }
-AreaAction_FindLarge = { addr = 0x801AD184, type = "func", source = "Pays the large zenny find and shows its message." }
+AreaAction_ShowSmallZenny = { addr = 0x801AD0EC, type = "func", source = "Pays the small zenny find and shows its message." }
+AreaAction_ShowLargeZenny = { addr = 0x801AD184, type = "func", source = "Pays the large zenny find and shows its message." }
 AreaAction_End = { addr = 0x801AD218, type = "func", source = "Ends the field action: restores the actor's facing script and clears the pending flag." }
 AreaAction_WaitMessage = { addr = 0x801AD2CC, type = "func", source = "Waits for the find message to close, then ends the field action." }
 AreaAction_UpdateReact = { addr = 0x801AD35C, type = "func", source = "Runs the reaction step of a field action by the actor's step." }

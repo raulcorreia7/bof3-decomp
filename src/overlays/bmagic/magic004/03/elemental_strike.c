@@ -1,22 +1,22 @@
 /* magic004: one source file; the bytes show no boundary inside this image. */
 #include "magic004_03.h"
 
-typedef struct BMagicThundrStrikeCopyStepHandlers {
+typedef struct BMagicElementalStrikeCopyStepHandlers {
     Callback steps[4];
-} BMagicThundrStrikeCopyStepHandlers;
+} BMagicElementalStrikeCopyStepHandlers;
 
-static const BMagicThundrStrikeCopyStepHandlers s_BMagicThundrStrikeCopyStepHandlers;
+static const BMagicElementalStrikeCopyStepHandlers s_BMagicElementalStrikeCopyStepHandlers;
 
 #include "overlays/bmagic/shared/BMagic_UpdateEffectSteps.inc.c"
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
 
 /* func_801EF490 */
-static void BMagic_ThundrStrikeSelect(void);
+static void BMagic_ElementalStrikeSelect(void);
 static void Effect_DrawScreenFade(void);
 
 /* func_801EEC98 */
-MATCH static void BMagic_ThundrStrikeStart(void) {
+MATCH static void BMagic_ElementalStrikeStart(void) {
     PartyMember* battler;
     PartyMember* task;
     PartyMember* owner;
@@ -34,7 +34,7 @@ MATCH static void BMagic_ThundrStrikeStart(void) {
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.mode++;
     Battle_SelectActiveBattlerScript(12, 2);
-    BMagic_ThundrStrikeSelect();
+    BMagic_ElementalStrikeSelect();
     slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 70) & BYTE_MASK;
     Effect_CopyActiveBattlerToSlot(slot);
     owner                              = SELF(PartyMember);
@@ -61,15 +61,15 @@ MATCH static void BMagic_ThundrStrikeStart(void) {
 }
 
 /* func_801EEF8C */
-MATCH static void BMagic_ThundrStrikeTint(void) {
+MATCH static void BMagic_ElementalStrikeTint(void) {
     PartyMember* battler;
     u8           selector;
 
     if (SELF(PartyMember)->param.timer < 2) {
         BMAGIC_SELECT_TARGET_BATTLER();
         SELF(PartyMember)->tint.bytes.rgb.r = D_801EFE10[SELF(PartyMember)->pick.variant * 3];
-        SELF(PartyMember)->tint.bytes.rgb.g = g_BMagicThundrStrikeTintG[SELF(PartyMember)->pick.variant * 3];
-        SELF(PartyMember)->tint.bytes.rgb.b = g_BMagicThundrStrikeTintB[SELF(PartyMember)->pick.variant * 3];
+        SELF(PartyMember)->tint.bytes.rgb.g = g_BMagicElementalStrikeTintG[SELF(PartyMember)->pick.variant * 3];
+        SELF(PartyMember)->tint.bytes.rgb.b = g_BMagicElementalStrikeTintB[SELF(PartyMember)->pick.variant * 3];
         GFX_PaletteFreeFadeTarget(battler);
         SELF(PartyMember)->timer = GFX_PaletteAllocFade(battler, (s8)SELF(PartyMember)->tint.bytes.rgb.r, (s8)SELF(PartyMember)->tint.bytes.rgb.g, (s8)SELF(PartyMember)->tint.bytes.rgb.b, 0);
         Battle_SelectActiveBattlerScript(4, 0);
@@ -84,11 +84,11 @@ MATCH static void BMagic_ThundrStrikeTint(void) {
 }
 
 /* func_801EF158 */
-MATCH static void BMagic_ThundrStrikeHit(void) {
+MATCH static void BMagic_ElementalStrikeHit(void) {
     u16 cue;
 
     if (SELF(PartyMember)->param.timer == 0) {
-        cue = g_BMagicThundrStrikeHitCues[SELF(PartyMember)->pick.variant];
+        cue = g_BMagicElementalStrikeHitCues[SELF(PartyMember)->pick.variant];
         if (cue != 0) {
             SND_SEQueueSelection(cue);
         }
@@ -99,7 +99,7 @@ MATCH static void BMagic_ThundrStrikeHit(void) {
 }
 
 /* func_801EF1F0 */
-MATCH static void BMagic_ThundrStrikeFade(void) {
+MATCH static void BMagic_ElementalStrikeFade(void) {
     PartyMember* battler;
     u8           selector;
 
@@ -128,7 +128,7 @@ MATCH static void BMagic_ThundrStrikeFade(void) {
 }
 
 /* func_801EF3E0 */
-MATCH static void BMagic_ThundrStrikeEnd(void) {
+MATCH static void BMagic_ElementalStrikeEnd(void) {
     u8           slot;
     PartyMember* battler;
 
@@ -146,7 +146,7 @@ MATCH static void BMagic_ThundrStrikeEnd(void) {
 }
 
 /* func_801EF490 */
-MATCH static void BMagic_ThundrStrikeSelect(void) {
+MATCH static void BMagic_ElementalStrikeSelect(void) {
     switch (g_Battle.action_id) {
         case ABILITY_THUNDER_STRIKE:
             SELF(PartyMember)->sub.sub_step = 0;
@@ -209,10 +209,10 @@ MATCH static void BMagic_ThundrStrikeSelect(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF910 */
-MATCH static void BMagic_ThundrStrikeCopyUpdate(void) {
-    BMagicThundrStrikeCopyStepHandlers handlers;
+MATCH static void BMagic_ElementalStrikeCopyUpdate(void) {
+    BMagicElementalStrikeCopyStepHandlers handlers;
 
-    handlers = s_BMagicThundrStrikeCopyStepHandlers;
+    handlers = s_BMagicElementalStrikeCopyStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
@@ -223,7 +223,7 @@ MATCH static void BMagic_ThundrStrikeCopyUpdate(void) {
 #include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
 /* func_801EF9E8 */
-MATCH static void BMagic_ThundrStrikeCopyPlay(void) {
+MATCH static void BMagic_ElementalStrikeCopyPlay(void) {
     u8 counter;
 
     Script_AnimStepOnce();
@@ -254,7 +254,7 @@ MATCH static void Effect_End_801EFAD4(void) {
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.inc.c"
 
 /* func_801EFBEC */
-MATCH static void BMagic_ThundrStrikePlaceAtActor(void) {
+MATCH static void BMagic_ElementalStrikePlaceAtActor(void) {
     PartyMember* work;
 
     work                      = SELF(PartyMember);
@@ -281,12 +281,12 @@ MATCH static void BMagic_ThundrStrikePlaceAtActor(void) {
     SELF(PartyMember)->unk_2C.value     = 0;
     SELF(PartyMember)->unk_2B           = 1;
     Script_Select(0);
-    SELF(PartyMember)->arg.vars = g_BMagicThundrStrikePlaceAtActorStepHandlers[SELF(PartyMember)->pick.variant];
+    SELF(PartyMember)->arg.vars = g_BMagicElementalStrikePlaceStepHandlers[SELF(PartyMember)->pick.variant];
     SELF(PartyMember)->header.step += 1;
 }
 
 /* func_801EFD84 */
-MATCH static void BMagic_ThundrStrikeBurst(void) {
+MATCH static void BMagic_ElementalStrikeBurst(void) {
     u8 count;
 
     count = SELF(PartyMember)->arg.count;
@@ -306,4 +306,4 @@ MATCH static void BMagic_ThundrStrikeBurst(void) {
 }
 
 /* D_801EEC18 */
-static const BMagicThundrStrikeCopyStepHandlers s_BMagicThundrStrikeCopyStepHandlers = {{Effect_SetDuration, BMagic_ThundrStrikeCopyPlay, Effect_LowerTickerStepOnReady, Effect_End_801EFAD4}};
+static const BMagicElementalStrikeCopyStepHandlers s_BMagicElementalStrikeCopyStepHandlers = {{Effect_SetDuration, BMagic_ElementalStrikeCopyPlay, Effect_LowerTickerStepOnReady, Effect_End_801EFAD4}};

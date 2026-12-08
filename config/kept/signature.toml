@@ -183,37 +183,37 @@ reason = "MATH_TriangleWinding returns s16 but the caller tests the whole regist
 
 [[kept]]
 file = "src/overlays/boss/boss002/16/boss002_16.c"
-name = "func_800C191C"
+name = "Boss_EndFleeAnim"
 kind = "implicit-declaration"
 reason = "kept: a prototype of Actor_Run (s8/u8 parameters) narrows the arguments; the image grows and no longer links"
 
 [[kept]]
 file = "src/overlays/boss/boss028/16/boss028_16.c"
-name = "func_800C1D90"
+name = "Boss_FallDropEffect"
 kind = "cast-function-type"
 reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)"
 
 [[kept]]
 file = "src/overlays/boss/boss028/16/boss028_16.c"
-name = "func_800C1E80"
+name = "Boss_BounceDropEffect"
 kind = "cast-function-type"
 reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)"
 
 [[kept]]
 file = "src/overlays/boss/boss028/16/boss028_16.c"
-name = "func_800C1F2C"
+name = "Boss_RiseDropEffect"
 kind = "cast-function-type"
 reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)"
 
 [[kept]]
 file = "src/overlays/boss/boss033/16/boss033_16.c"
-name = "func_800C1BD4"
+name = "Boss_EndFleeAnim"
 kind = "implicit-declaration"
 reason = "kept: a prototype of Actor_Run (s8/u8 parameters) narrows the arguments; the image grows and no longer links"
 
 [[kept]]
 file = "src/overlays/boss/boss054/16/boss054_16.c"
-name = "func_800C1FA8"
+name = "Boss_FallDropProjectile"
 kind = "cast-function-type"
 reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x48: sll v0,v0,0x10 for addiu v0,v0,384)"
 

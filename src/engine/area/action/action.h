@@ -10,9 +10,9 @@ void AreaAction_UpdateSteps(void);
 /* func_801ACF2C */
 void AreaAction_RollStep(void);
 /* func_801AD0EC */
-void AreaAction_FindSmall(void);
+void AreaAction_ShowSmallZenny(void);
 /* func_801AD184 */
-void AreaAction_FindLarge(void);
+void AreaAction_ShowLargeZenny(void);
 /* func_801AD218 */
 void AreaAction_End(void);
 /* func_801AD2CC */

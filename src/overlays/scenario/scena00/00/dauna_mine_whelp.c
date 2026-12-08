@@ -245,7 +245,7 @@ MATCH void Scene_RunWhelpAwakening(void) {
         case 15:
             if (g_ScriptVarsReq.byte == 7u) {
                 Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 1u);
-                Game_BattleStartScripted(1u);
+                Game_BattleStartScripted(BATTLE_ENC_GARY_MOGU);
                 SYS_SetFlag(g_SceneFlags, 5u);
                 g_ScenarioState.sub_step = 0x10u;
                 return;
@@ -286,7 +286,7 @@ MATCH void Scene_RunWhelpEscape(void) {
         case 11:
             if (g_ScriptVarsReq.byte == 0xB) {
                 Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 4);
-                Game_BattleStartScripted(4);
+                Game_BattleStartScripted(BATTLE_ENC_MINER_ENGINEER);
                 g_ScenarioState.sub_step = 0xC;
             }
             break;
@@ -309,7 +309,7 @@ MATCH void Scene_RunWhelpEscape(void) {
         case 21:
             if (g_ScriptVarsReq.byte == 5) {
                 Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 5);
-                Game_BattleStartScripted(5);
+                Game_BattleStartScripted(BATTLE_ENC_ENGINEER_FOREMAN);
                 g_ScenarioState.sub_step = 0x16;
             }
             break;
@@ -326,7 +326,7 @@ MATCH void Scene_RunWhelpEscape(void) {
         case 31:
             if (g_ScriptVarsReq.byte == 4) {
                 Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 6);
-                Game_BattleStartScripted(6);
+                Game_BattleStartScripted(BATTLE_ENC_MINER_FOREMAN);
                 g_ScenarioState.sub_step = 0x20;
             }
             break;

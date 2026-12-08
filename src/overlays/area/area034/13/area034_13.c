@@ -19,7 +19,7 @@ MATCH void func_801F2C04(void) {
     *step = 5;
     SYS_SetFlag(step + 0x63D, 30);
 resume:
-    if (g_UIMessageChoice != 2 && g_ScenarioState.scenario_id == 8 && SYS_TestFlag(g_SceneFlags, 3) == 0) {
+    if (g_UIMessageChoice != 2 && g_ScenarioState.scenario_id == SCENARIO_ADULT_DAUNA && SYS_TestFlag(g_SceneFlags, 3) == 0) {
         g_SaveData.scene_event.mode = 0;
         Game_SetScriptActive();
         Scene_SetupParty(2);

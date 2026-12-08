@@ -1,42 +1,42 @@
 ["emi/boss/boss035/16"]
 g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
-jtbl_800C1804 = { addr = 0x800C1804, type = "Callback", size = 0x18, source = "The switch table of Boss_RunBattleEvent: 6 jump targets of its jr dispatch." }
+jtbl_800C1804 = { addr = 0x800C1804, type = "Callback", size = 0x18, source = "The switch table of Boss_RunGaistEvent: 6 jump targets of its jr dispatch." }
 Boss_RunMode = { addr = 0x800C181C, type = "func", source = "body runs the table the task mode byte selects" }
-Boss_InitEnemyAction = { addr = 0x800C1860, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
+Boss_InitGaistScript = { addr = 0x800C1860, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
 Boss_EnemyScriptMode = { addr = 0x800C18C4, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing_800C18FC = { addr = 0x800C18FC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Boss_DoNothing = { addr = 0x800C1904, type = "func", source = "empty body" }
 Boss_ClearWindowBusy = { addr = 0x800C190C, type = "func", source = "Clears the window-busy battle flag once the UI effect is idle." }
-Boss_RunPartnerMode = { addr = 0x800C1950, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
-Boss_InitPartnerAction = { addr = 0x800C1994, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
-Boss_RunPartnerScript = { addr = 0x800C19F8, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
-Boss_TargetMainBoss = { addr = 0x800C1A30, type = "func", source = "Forces the partner enemy's target selector onto the main boss slot." }
+Boss_RunTorchMode = { addr = 0x800C1950, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
+Boss_InitTorchScript = { addr = 0x800C1994, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
+Boss_RunTorchScript = { addr = 0x800C19F8, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
+Boss_TargetGaist = { addr = 0x800C1A30, type = "func", source = "Forces the partner enemy's target selector onto the main boss slot." }
 Boss_DoNothing_800C1A44 = { addr = 0x800C1A44, type = "func", source = "empty body" }
 Boss_DoNothing_800C1A4C = { addr = 0x800C1A4C, type = "func", source = "empty body" }
-Boss_RunThirdMode = { addr = 0x800C1A54, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 3, numbered by the image's run-mode routines in address order" }
-Boss_InitThirdAction = { addr = 0x800C1A98, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
-Boss_RunThirdScript = { addr = 0x800C1AFC, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
+Boss_RunSample9Mode = { addr = 0x800C1A54, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 3, numbered by the image's run-mode routines in address order" }
+Boss_InitSample9Script = { addr = 0x800C1A98, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
+Boss_RunSample9Script = { addr = 0x800C1AFC, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing_800C1B34 = { addr = 0x800C1B34, type = "func", source = "empty body" }
 Boss_DoNothing_800C1B3C = { addr = 0x800C1B3C, type = "func", source = "empty body" }
 Boss_DoNothing_800C1B44 = { addr = 0x800C1B44, type = "func", source = "empty body" }
-Boss_InstallBattleHooks = { addr = 0x800C1B4C, type = "func", source = "Installs the boss battle hooks of boss035: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
-Boss_RunBattleEvent = { addr = 0x800C1B84, type = "func", source = "Handles the boss battle events of boss035: g_BossBattleEventHook calls it with the event mode (0 to 6) from the battle loop and tests its u8 result." }
-Boss_ChooseBattleEnding = { addr = 0x800C1BF0, type = "func", source = "Chooses how the boss battle of boss035 ends (g_BattleChooseEndingHook). On victory sets g_ScenarioState.step_05 to 21, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
-Boss_EndBattle = { addr = 0x800C1C3C, type = "func", source = "Ends the boss battle of boss035: the battle-end hook (g_BattleEndHook) of this set, which runs ." }
-Boss_InstallAltHooks = { addr = 0x800C1C70, type = "func", source = "Installs the boss battle hooks of boss035 (set 2): Boss_ChooseBattleEndingSet2 into g_BattleChooseEndingHook, Boss_EndBattleSet2 into g_BattleEndHook and Boss_RunBattleEventSet2 into g_BossBattleEventHook." }
-Boss_RunAltEvent = { addr = 0x800C1CA8, type = "func", source = "Handles the boss battle events of boss035 (set 2): ignores every event mode and returns 0." }
-Boss_ChooseAltEnding = { addr = 0x800C1CB0, type = "func", source = "Chooses how the boss battle of boss035 (set 2) ends (g_BattleChooseEndingHook). On victory sets g_ScenarioState.step_05 to 5, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
-Boss_EndAltBattle = { addr = 0x800C1CFC, type = "func", source = "Ends the boss battle of boss035 (set 2): the battle-end hook (g_BattleEndHook) of this set, which does nothing." }
-g_BossMainScripts = { addr = 0x800C1D04, source = "Animation script ids for the main boss." }
-g_BossPartnerScripts = { addr = 0x800C1D10, source = "Animation script ids for the partner enemy." }
-g_BossMainSoundIds = { addr = 0x800C1D1C, source = "Sound effect ids for the main boss." }
-g_BossPartnerSoundIds = { addr = 0x800C1D24, source = "Sound effect ids for the partner enemy." }
+Boss_InstallGaistHooks = { addr = 0x800C1B4C, type = "func", source = "Installs the boss battle hooks of boss035: Boss_ChooseGaistEnding into g_BattleChooseEndingHook, Boss_EndGaistBattle into g_BattleEndHook and Boss_RunGaistEvent into g_BossBattleEventHook." }
+Boss_RunGaistEvent = { addr = 0x800C1B84, type = "func", source = "Handles the boss battle events of boss035: g_BossBattleEventHook calls it with the event mode (0 to 6) from the battle loop and tests its u8 result." }
+Boss_ChooseGaistEnding = { addr = 0x800C1BF0, type = "func", source = "Chooses how the boss battle of boss035 ends (g_BattleChooseEndingHook). On victory sets g_ScenarioState.step_05 to 21, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
+Boss_EndGaistBattle = { addr = 0x800C1C3C, type = "func", source = "Ends the boss battle of boss035: the battle-end hook (g_BattleEndHook) of this set, which runs ." }
+Boss_InstallSample9Hooks = { addr = 0x800C1C70, type = "func", source = "Installs the boss battle hooks of boss035 (set 2): Boss_ChooseBattleEndingSet2 into g_BattleChooseEndingHook, Boss_EndBattleSet2 into g_BattleEndHook and Boss_RunBattleEventSet2 into g_BossBattleEventHook." }
+Boss_RunSample9Event = { addr = 0x800C1CA8, type = "func", source = "Handles the boss battle events of boss035 (set 2): ignores every event mode and returns 0." }
+Boss_ChooseSample9Ending = { addr = 0x800C1CB0, type = "func", source = "Chooses how the boss battle of boss035 (set 2) ends (g_BattleChooseEndingHook). On victory sets g_ScenarioState.step_05 to 5, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
+Boss_EndSample9Battle = { addr = 0x800C1CFC, type = "func", source = "Ends the boss battle of boss035 (set 2): the battle-end hook (g_BattleEndHook) of this set, which does nothing." }
+g_BossGaistScripts = { addr = 0x800C1D04, source = "Animation script ids for the main boss." }
+g_BossTorchScripts = { addr = 0x800C1D10, source = "Animation script ids for the partner enemy." }
+g_BossGaistSoundIds = { addr = 0x800C1D1C, source = "Sound effect ids for the main boss." }
+g_BossTorchSoundIds = { addr = 0x800C1D24, source = "Sound effect ids for the partner enemy." }
 g_BossModeHandlers = { addr = 0x800C1D2C, source = "table of Boss_RunMode" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C1D5C, source = "table of Boss_EnemyScriptMode" }
-g_BossPartnerModeHandlers = { addr = 0x800C1D68, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
-g_BossPartnerScriptHandlers = { addr = 0x800C1D98, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
-g_BossThirdModeHandlers = { addr = 0x800C1DA4, source = "table Boss_UpdateModeEnemy3 dispatches by its mode, step or sub-step index" }
-g_BossThirdScriptHandlers = { addr = 0x800C1DD4, source = "table Boss_EnemyScriptModeEnemy3 dispatches by its mode, step or sub-step index" }
+g_BossTorchModeHandlers = { addr = 0x800C1D68, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossTorchScriptHandlers = { addr = 0x800C1D98, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
+g_BossSample9ModeHandlers = { addr = 0x800C1DA4, source = "table Boss_UpdateModeEnemy3 dispatches by its mode, step or sub-step index" }
+g_BossSample9ScriptHandlers = { addr = 0x800C1DD4, source = "table Boss_EnemyScriptModeEnemy3 dispatches by its mode, step or sub-step index" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }

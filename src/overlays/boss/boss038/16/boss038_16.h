@@ -12,8 +12,10 @@
 extern u8       g_BossEnemyScript[];
 /* D_800C1C1C */
 extern u16      g_BossEnemyActions[];
-extern Callback g_BossAmmoniteEnemyScriptModeHandlers[];
-extern Callback g_BossAmmoniteModeHandlers[];
+extern Callback g_BossAmmoniteScriptHandlers[];
+extern Callback g_BossSample6ModeHandlers[];
+/* D_800C1C90 */
+extern Callback g_BossSample6ScriptHandlers[];
 
 void Boss_DoNothing(void);
 

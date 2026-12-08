@@ -1,13 +1,13 @@
 ["emi/boss/boss012/16"]
 g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
-Boss_BalioSunderInitEnemyScript = { addr = 0x800C1848, type = "func", source = "Sets the enemy script, starts the palette animation and enters mode 2 in boss012 (Balio and Sunder, ident bosses.tsv)." }
+Boss_AmalgamInitEnemyScript = { addr = 0x800C1848, type = "func", source = "Sets the enemy script, starts the palette animation and enters mode 2 in boss012 (Amalgam)." }
 Boss_RunStep = { addr = 0x800C18B4, type = "func", source = "body runs the table the task step byte selects" }
-Boss_BalioSunderUpdateDeathStep = { addr = 0x800C18F8, type = "func", source = "Runs the defeat sequence step table in boss012 (Balio and Sunder)." }
-Boss_BalioSunderDeathWait = { addr = 0x800C193C, type = "func", source = "Waits for the script animation to finish, then step 1 of the defeat sequence in boss012." }
-Boss_BalioSunderDeathStart = { addr = 0x800C1978, type = "func", source = "Loads the effect, moves the actor to the screen corner and starts the wipe in boss012." }
-Boss_BalioSunderDeathWipe = { addr = 0x800C1A24, type = "func", source = "Draws the growing wipe each tick until it reaches full height in boss012." }
-Boss_BalioSunderDeathEnd = { addr = 0x800C1A90, type = "func", source = "Frees the palette, defeats the enemy and skips its action step in boss012." }
+Boss_AmalgamUpdateDeathStep = { addr = 0x800C18F8, type = "func", source = "Runs the defeat sequence step table in boss012 (Amalgam)." }
+Boss_AmalgamDeathWait = { addr = 0x800C193C, type = "func", source = "Waits for the script animation to finish, then step 1 of the defeat sequence in boss012." }
+Boss_AmalgamDeathStart = { addr = 0x800C1978, type = "func", source = "Loads the effect, moves the actor to the screen corner and starts the wipe in boss012." }
+Boss_AmalgamDeathWipe = { addr = 0x800C1A24, type = "func", source = "Draws the growing wipe each tick until it reaches full height in boss012." }
+Boss_AmalgamDeathEnd = { addr = 0x800C1A90, type = "func", source = "Frees the palette, defeats the enemy and skips its action step in boss012." }
 Boss_EnemyScriptMode = { addr = 0x800C1B18, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing = { addr = 0x800C1B50, type = "func", source = "empty body" }
 Boss_DoNothing_800C1B58 = { addr = 0x800C1B58, type = "func", source = "empty body" }
@@ -16,14 +16,14 @@ Boss_InstallBattleHooks = { addr = 0x800C1B68, type = "func", source = "Installs
 Boss_RunBattleEvent = { addr = 0x800C1BA0, type = "func", source = "Handles the boss battle events of boss012: ignores every event mode and returns 0." }
 Boss_ChooseBattleEnding = { addr = 0x800C1BA8, type = "func", source = "Chooses how the boss battle of boss012 ends (g_BattleChooseEndingHook). On victory sets script variable 0 to 0x23, sets BATTLE_RESULT_NO_BGM in g_BattleResult and runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
 Boss_EndBattle = { addr = 0x800C1C00, type = "func", source = "Ends the boss battle of boss012: the battle-end hook (g_BattleEndHook) of this set, which does nothing." }
-Boss_BalioSunderDeathDrawStrip = { addr = 0x800C1C08, type = "func", source = "Draws the sprite strip of the defeat wipe in boss012." }
-Boss_BalioSunderDeathDrawFade = { addr = 0x800C1CD8, type = "func", source = "Draws the shaded polygon of the defeat wipe in boss012." }
-g_BossBalioSunderEnemyScript = { addr = 0x800C1E14, source = "Enemy script bytes that Boss_BalioSunderInitEnemyScript hands to EnemyBattler_SetScript in boss012." }
-g_BossBalioSunderEnemyActions = { addr = 0x800C1E20, source = "Action table that Boss_BalioSunderInitEnemyScript hands to EnemyBattler_SetScript in boss012." }
-g_BossBalioSunderPaletteAnimation = { addr = 0x800C1E64, source = "Palette animation that Boss_BalioSunderInitEnemyScript starts in boss012." }
+Boss_AmalgamDeathDrawStrip = { addr = 0x800C1C08, type = "func", source = "Draws the sprite strip of the defeat wipe in boss012." }
+Boss_AmalgamDeathDrawFade = { addr = 0x800C1CD8, type = "func", source = "Draws the shaded polygon of the defeat wipe in boss012." }
+g_BossAmalgamEnemyScript = { addr = 0x800C1E14, source = "Enemy script bytes that Boss_AmalgamInitEnemyScript hands to EnemyBattler_SetScript in boss012." }
+g_BossAmalgamEnemyActions = { addr = 0x800C1E20, source = "Action table that Boss_AmalgamInitEnemyScript hands to EnemyBattler_SetScript in boss012." }
+g_BossAmalgamPaletteAnimation = { addr = 0x800C1E64, source = "Palette animation that Boss_AmalgamInitEnemyScript starts in boss012." }
 g_BossModeHandlers = { addr = 0x800C1E74, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C1EA4, source = "table of Boss_RunStep" }
-g_BossBalioSunderDeathStepHandlers = { addr = 0x800C1EBC, source = "Handlers that Boss_BalioSunderUpdateDeathStep runs by the step index in boss012." }
+g_BossAmalgamDeathStepHandlers = { addr = 0x800C1EBC, source = "Handlers that Boss_AmalgamUpdateDeathStep runs by the step index in boss012." }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C1ECC, source = "table of Boss_EnemyScriptMode" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }

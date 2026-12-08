@@ -24,5 +24,5 @@ segments:
       - [0x750, bin, g_BossModeHandlers]
       - [0x780, bin, g_BossStepHandlers]
       - [0x798, .data, boss052_16]
-      - [0x7A4, bin, g_BossModeEnemy2Handlers]
+      - [0x7A4, bin, g_BossCastOverlayModeHandlers]
   - [0x7A8]

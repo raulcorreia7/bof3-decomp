@@ -1,7 +1,7 @@
 /* plp026: run personal action. */
 #include "plp026_00.h"
 
-#include "overlays/plchar/shared/Char_RunFacingProbe.inc.c"
+#include "overlays/plchar/shared/PlChar_RunFacingCheck.inc.c"
 
 #include "overlays/plchar/shared/PlChar_RunGarrFieldTask.inc.c"
 

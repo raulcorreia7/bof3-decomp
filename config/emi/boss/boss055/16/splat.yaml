@@ -26,7 +26,7 @@ segments:
       - [0x1D2C, bin, D_800C352C]
       - [0x1D6C, bin, g_BossModeHandlers]
       - [0x1D9C, bin, g_BossStepHandlers]
-      - [0x1DA4, bin, g_BossStep2Handlers]
+      - [0x1DA4, bin, g_BossStrikeSubStepHandlers]
       - [0x1DAC, bin, D_800C35AC]
       - [0x1DB4, bin, D_800C35B4]
       - [0x1DCC, bin, D_800C35CC]

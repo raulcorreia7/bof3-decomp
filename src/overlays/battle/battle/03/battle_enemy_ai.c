@@ -23,8 +23,8 @@ MATCH void Battle_UpdateEnemies(void) {
             SELF_SET((PartyMember*)enemy);
             g_BattleCurrentEnemy = (EnemyBattler*)enemy;
             if (BATTLE_IS_SCRIPTED()) {
-                if (enemy->header.mode != 0u) {
-                    enemy->script_handler(2);
+                if (enemy->header.mode != BATTLE_ENEMY_MODE_INIT) {
+                    enemy->script_handler(BOSS_SCRIPT_TICK);
                 }
                 D_801EB298[g_BattleCurrentEnemy->unk_F0]();
             } else {
@@ -177,7 +177,7 @@ MATCH void Battle_ChooseEnemyAction(u8 battler) {
         enemy                = &g_BattleEnemyBattlers[battler];
         g_BattleCurrentEnemy = enemy;
         SELF_SET(enemy);
-        enemy->script_handler(0);
+        enemy->script_handler(BOSS_SCRIPT_CHOOSE);
     }
     if (g_Battle.target_selector == GAME_NONE) {
         g_Battle.action_type                             = BATTLE_ACTION_NONE;
@@ -486,7 +486,7 @@ MATCH void Battle_EnemyGrowIn(void) {
         member->vars[0] += member->vars[3];
     } else {
         member->unk_48                  = 0;
-        SELF(PartyMember)->header.mode  = 3;
+        SELF(PartyMember)->header.mode  = BATTLE_ENEMY_MODE_IDLE;
         SELF(PartyMember)->header.step  = 0;
         SELF(PartyMember)->sub.sub_step = 0;
     }
@@ -553,7 +553,7 @@ MATCH void Battle_EnemyRunEntryMove(void) {
     COORD_INT(work2->pos.z) = value;
     if (work2->pos.x.fixed == work2->vars[3]) {
         if (work2->pos.y.fixed == work2->vars[4]) {
-            work2->header.mode              = 3;
+            work2->header.mode              = BATTLE_ENEMY_MODE_IDLE;
             SELF(PartyMember)->header.step  = 0;
             SELF(PartyMember)->sub.sub_step = 0;
         }
@@ -745,7 +745,7 @@ MATCH void Battle_EnemyDamageStart(void) {
             break;
     }
     if (BATTLE_IS_SCRIPTED()) {
-        g_BattleCurrentEnemy->script_handler(1);
+        g_BattleCurrentEnemy->script_handler(BOSS_SCRIPT_HIT);
     }
     lock_work = g_BattleCurrentEnemy;
     if ((lock_work->turn.target_flags & BATTLE_HIT_HP) && lock_work->turn.hp_change == 0) {
@@ -827,7 +827,7 @@ MATCH void Battle_EnemyDamageEnd(void) {
         GFX_PaletteFreeFadeTarget(SELF(void));
         half = &g_Battle.flags;
         *half &= ~BATTLE_STATE_REPRISAL_PENDING;
-        SELF(PartyMember)->header.mode = 6;
+        SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_HIT;
         SELF(PartyMember)->header.step = 4;
     } else {
         half2 = &g_Battle.flags;
@@ -850,7 +850,7 @@ MATCH void Battle_EnemyDamageEnd(void) {
         enemy                          = g_BattleCurrentEnemy;
         flags                          = enemy->turn.damage_flags.value & ~(BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN);
         enemy->turn.damage_flags.value = flags & ~0x200;
-        SELF(PartyMember)->header.mode = 2;
+        SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_STANCE;
         SELF(PartyMember)->header.step = 0;
     }
     SELF(PartyMember)->sub.sub_step = 0;
@@ -1054,11 +1054,11 @@ MATCH void Battle_EnemyApplyHPChange(void) {
 /* func_801E4A50 */
 MATCH void Battle_EnemyEndHPChange(void) {
     if ((g_BattleCurrentEnemy->status & STATUS_KO) != 0u) {
-        SELF(PartyMember)->header.mode = 6;
+        SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_HIT;
         SELF(PartyMember)->header.step = 4;
     } else {
         Battle_ClearSlotPending(SELF(PartyMember)->slot);
-        SELF(PartyMember)->header.mode = 2;
+        SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_STANCE;
         SELF(PartyMember)->header.step = 0;
     }
     SELF(PartyMember)->sub.sub_step = 0;

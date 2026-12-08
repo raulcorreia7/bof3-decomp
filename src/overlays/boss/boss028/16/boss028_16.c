@@ -46,8 +46,9 @@ MATCH static void Boss_DoNothing_800C1A08(void) {
 }
 
 /* func_800C1A10 */
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_RunAltStep.inc.c"
+MATCH static void Boss_RunDropHitStep(void) {
+    SYS_DISPATCH_TASK(g_BossDropHitStepHandlers, step, g_Self);
+}
 
 /* func_800C1A54 */
 MATCH void Boss_ApplyPartyHit(void) {
@@ -101,8 +102,9 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* func_800C1BEC */
-/* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_RunPartnerMode.inc.c"
+MATCH static void Boss_RunDropEffectMode(void) {
+    SYS_DISPATCH_TASK(g_BossDropEffectModeHandlers, mode, g_Self);
+}
 
 /* func_800C1C30 */
 MATCH static void Boss_UpdateDropEffect(void) {
@@ -139,7 +141,8 @@ MATCH static void Boss_InitDropEffect(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_800C1D90(void) {
+/* func_800C1D90 */
+MATCH static void Boss_FallDropEffect(void) {
     COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
     SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
     /* FAKE: the s16 return is read as s32; retail adds 0x200 to the raw register. */
@@ -157,7 +160,8 @@ MATCH static void func_800C1D90(void) {
     }
 }
 
-MATCH static void func_800C1E80(void) {
+/* func_800C1E80 */
+MATCH static void Boss_BounceDropEffect(void) {
     COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
     SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
     /* FAKE: the s16 return is read as s32; retail adds 0x400 to the raw register. */
@@ -169,7 +173,8 @@ MATCH static void func_800C1E80(void) {
     }
 }
 
-MATCH static void func_800C1F2C(void) {
+/* func_800C1F2C */
+MATCH static void Boss_RiseDropEffect(void) {
     PartyMember* task;
 
     task = SELF(PartyMember);
@@ -177,7 +182,7 @@ MATCH static void func_800C1F2C(void) {
     task->vars[2] += task->vars[5];
     /* FAKE: the s16 return is read as s32; retail adds 0x1000 to the raw register. */
     if (COORD_INT(task->pos.z) > ((s32 (*)(s32, s32))Area_HeightSample)(task->pos.x.fixed, task->pos.y.fixed) + 0x1000) {
-        g_BattleEffectBattler->header.mode = 5;
+        g_BattleEffectBattler->header.mode = BATTLE_ENEMY_MODE_STRIKE;
         g_BattleEffectBattler->header.step = 0;
         Effect_Reset();
     }
@@ -224,15 +229,15 @@ MATCH static void Boss_ResetEffect(void) {
 /* D_800C2184 */
 Callback g_BossStepHandlers[3]            = {Boss_StartDropAttack, Boss_SpawnDropEffect, Boss_DoNothing_800C1A08};
 /* D_800C2190 */
-Callback g_BossAltStepHandlers[2]         = {Boss_ApplyPartyHit, Boss_RaiseEffectPlaying};
+Callback g_BossDropHitStepHandlers[2]     = {Boss_ApplyPartyHit, Boss_RaiseEffectPlaying};
 /* D_800C2198 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1B30, Boss_DoNothing_800C1B38};
 
 /* D_800C21A4 */
-Callback g_BossPartnerModeHandlers[2] = {Boss_UpdateDropEffect, Boss_UpdateDropShadow};
+Callback g_BossDropEffectModeHandlers[2] = {Boss_UpdateDropEffect, Boss_UpdateDropShadow};
 
 /* D_800C21AC */
-Callback g_BossDropStepHandlers[4] = {Boss_InitDropEffect, func_800C1D90, func_800C1E80, func_800C1F2C};
+Callback g_BossDropStepHandlers[4] = {Boss_InitDropEffect, Boss_FallDropEffect, Boss_BounceDropEffect, Boss_RiseDropEffect};
 
 /* D_800C21BC */
 Callback g_BossShadowStepHandlers[3] = {Boss_InitDropShadow, Boss_LoopDropShadow, Boss_ResetEffect};

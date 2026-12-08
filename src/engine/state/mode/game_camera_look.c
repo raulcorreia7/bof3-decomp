@@ -29,10 +29,10 @@ MATCH void Game_ReturnFromBattle(void) {
         Game_BattlePlaceFieldMembers();
         flags            = &g_Battle.outcome.options;
         g_EncounterSteps = 0;
-        if ((*flags & 0x2) == 0) {
+        if ((*flags & BATTLE_OPT_KEEP_SCROLL) == 0) {
             Area_ScrollAdvance(Area_HeightSample(g_AreaCamera.scroll_x.fixed, g_AreaCamera.scroll_y.fixed));
         }
-        if ((*flags & 0x40) == 0 && (g_Battle.outcome.result & BATTLE_RESULT_NO_BGM) == 0 && g_SaveData.snd_bgm_id != BGM_NONE) {
+        if ((*flags & BATTLE_OPT_KEEP_BGM) == 0 && (g_Battle.outcome.result & BATTLE_RESULT_NO_BGM) == 0 && g_SaveData.snd_bgm_id != BGM_NONE) {
             for (i = 0; i < 1376; i++) {
                 D_80148A50[i] = D_8018E268[i];
             }
@@ -42,7 +42,7 @@ MATCH void Game_ReturnFromBattle(void) {
             SND_SeqFadeIn((u16)(s8)(u8)g_SelectionEffectVoices[g_BGMTracks[*sel].sep_slot], g_BGMTracks[*sel].sequence, 0x64, 8);
         }
         g_Battle.outcome.options = 0;
-        g_Battle.encounter       = 0;
+        g_Battle.encounter       = BATTLE_ENC_RANDOM;
         Area_EncounterRollThreshold(0);
         func_801C2018();
         changed = 1;

@@ -27,6 +27,6 @@ Callback g_PlCharRyuAdultRouteStepHandlers[3] = {PlChar_StartFacingTurn, PlChar_
 /* D_801D03F8 */
 Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingInteract, PlChar_AdvanceScript};
 /* D_801D0404 */
-Callback g_PlCharRouteModeHandlers[3]        = {PlChar_UpdateReiRouteMode, PlChar_RunPecoRouteMode, PlChar_RunRyuAdultRouteMode};
+Callback g_PlCharRouteModeHandlers[3]        = {PlChar_UpdateReiRouteMode, PlChar_UpdatePecoRouteMode, PlChar_UpdateRyuAdultRouteMode};
 /* D_801D0410 */
 Callback g_PlCharCharacterModeHandlers[3]    = {PlChar_ClearFieldMode, PlChar_RunPersonalActionMode, PlChar_RunWalkInteractMode};

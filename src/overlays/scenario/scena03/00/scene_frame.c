@@ -795,7 +795,7 @@ MATCH static void Scene_RunCastlePrison(void) {
                 break;
             }
             Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x10);
-            Game_BattleStartScripted(0x10);
+            Game_BattleStartScripted(BATTLE_ENC_BALIO_SUNDER_RESCUE);
             g_ScenarioState.sub_step = 12;
             break;
         case 12:

@@ -1,12 +1,12 @@
 /* func_801F00EC (magic062), func_801F0260 (magic082) */
-MATCH void BMagic_SteroidsSpikeOrbit(void) {
+MATCH void BMagic_BuffSpikeOrbit(void) {
     s16* angle;
     u16  phase;
     u8   count;
 
     Battle_ProjectRange();
-    BMagic_SteroidsSpikeDrawGlow(RANDOM_MASK(3) | 0x20);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
+    BMagic_BuffSpikeDrawGlow(RANDOM_MASK(3) | 0x20);
+    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BuffSpikeDraw);
     SELF(PartyMember)->vars[1] += 4;
     SELF(PartyMember)->arg.count += SELF(PartyMember)->vars[0];
     phase                          = SELF(PartyMember)->param.timer + 2;

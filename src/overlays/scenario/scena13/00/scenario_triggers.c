@@ -185,7 +185,7 @@ MATCH void Scene_RunElderFight(void) {
             if (g_ScriptVars[0] != 0x37) {
                 break;
             }
-            Game_BattleStartScripted(0x25);
+            Game_BattleStartScripted(BATTLE_ENC_ELDER);
             g_ScenarioState.sub_step = 0x1B;
             break;
         case 28:

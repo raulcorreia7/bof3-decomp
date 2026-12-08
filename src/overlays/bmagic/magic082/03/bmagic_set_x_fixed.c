@@ -4,7 +4,7 @@
 /* Draws a semi-transparent disc of the given radius round the effect's screen point as eight shaded triangles, bright at the centre and dark at the rim. */
 /* Sets the battle magic x position in fixed point. */
 /* func_801F0A84 */
-MATCH void BMagic_SteroidsSpikeDrawGlow(s32 radius) {
+MATCH void BMagic_BuffSpikeDrawGlow(s32 radius) {
     POLY_G3* prim;
     s32      tpage;
     s32      i;

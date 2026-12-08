@@ -29,7 +29,7 @@ MATCH static void Boss_StartDeath(void) {
     work = g_BattleCurrentEnemy;
     work->turn.damage_flags.value |= BATTLER_DAMAGE_SKIP_ACTION_STEP;
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    ACTOR_SET_MODE(3);
+    ACTOR_SET_MODE(BATTLE_ENEMY_MODE_IDLE);
     SELF(Actor)->header.step = 0;
     SELF(Actor)->vars[0]     = 0;
 }
@@ -64,7 +64,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
         g_ScenarioState.sub_step = 0x14;
         Battle_EndVictory();
     } else {
-        g_Battle.outcome.options &= 0xBF;
+        g_Battle.outcome.options &= ~BATTLE_OPT_KEEP_BGM;
         Battle_EndDefeat();
     }
 }

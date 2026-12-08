@@ -36,7 +36,7 @@ void PlChar_RunAnimation(void);
 void PlChar_RunFacingTurnSubMode(void);
 void PlChar_UpdateLinkSlotMode(void);
 void PlChar_UpdateMomoRouteMode(void);
-void PlChar_RunPecoRouteMode(void);
+void PlChar_UpdatePecoRouteMode(void);
 void PlChar_RunPersonalAction(void);
 void PlChar_RunPersonalActionMode(void);
 void PlChar_RunPersonalActionSubMode(void);

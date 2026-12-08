@@ -1,7 +1,7 @@
 /* plp025: garr field task. */
 #include "plp025_00.h"
 
-#include "overlays/plchar/shared/Char_RunFacingProbe.inc.c"
+#include "overlays/plchar/shared/PlChar_RunFacingCheck.inc.c"
 
 /* func_801CF23C */
 MATCH void PlChar_RunStepScript(void) {

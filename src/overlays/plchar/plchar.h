@@ -169,7 +169,6 @@ extern Callback D_801CF90C[];
    func_801D05D0 (plp567), func_801D07CC (plp267) */
 s32 PlChar_CheckFacingCell(void);
 s32 PlChar_PickUpCell(s16 x, s16 y);
-s32 PlChar_PickUpCell(s16 x, s16 y);
 
 /* Probes the cell one facing step (doubled) from the indexed route record for a party member. */
 #define PLCHAR_CHECK_FACING_FOLLOWER(index)                                                                                  \

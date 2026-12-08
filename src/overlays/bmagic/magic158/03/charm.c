@@ -1,7 +1,7 @@
 /* magic158: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic158_03.h"
 
-static void     BMagic_MonopolizeStarSetMatrix(void);
+static void     BMagic_CharmMoteSetMatrix(void);
 static Callback s_BMagicCharmMoteStepHandlers[];
 
 /* func_801EED04 */
@@ -18,11 +18,9 @@ static void BMagic_DispatchEffectMode(void);
 /* func_801EEEF0 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
-/* BMagic_CharmMoteRun */
-/* BMagic_CharmMoteRun */
 /* func_801EEF34 */
 MATCH static void BMagic_CharmMoteRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicCharmMoteStepHandlers, BMagic_MonopolizeStarSetMatrix, BMagic_CharmMoteDraw);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicCharmMoteStepHandlers, BMagic_CharmMoteSetMatrix, BMagic_CharmMoteDraw);
 }
 
 /* At the ticker's zero, places the effect half a cell from the battler by the angle byte 0x0B and starts its rise from a random tint row. */
@@ -99,7 +97,7 @@ MATCH static void BMagic_CharmMoteDrift(void) {
 #include "overlays/bmagic/shared/BMagic_SetupEffectMatrix.h"
 
 /* func_801EF2F0 */
-MATCH static void BMagic_MonopolizeStarSetMatrix(void) {
+MATCH static void BMagic_CharmMoteSetMatrix(void) {
     BMAGIC_SETUP_EFFECT_MATRIX();
 }
 
