@@ -41,7 +41,8 @@ extern Callback            D_801F545C[];
 extern Callback            g_AreaSubStepHandlers[];
 /* D_801F5C9C */
 extern PartyMemberMessages g_PartyMemberMessages[3];
-extern SceneTrigger        D_801F5CC0[];
+/* D_801F5CC0 */
+extern SceneTrigger        g_Area145Triggers[];
 /* The stage table: the route index, the stage length and the next stage code. */
 extern u8                  D_801F5CDC[];
 extern u8                  D_801F5CDD[];

@@ -116,3 +116,5 @@ g_Scenario02Handlers = { addr = 0x801FE274, source = "The ScenarioHandlers recor
 g_SceneManorFrameHandlers = { addr = 0x801FE288, source = "frame handler table for the McNeil Manor chapter" }
 g_SceneStateHandlers = { addr = 0x801FE294, source = "table of Scene_ModeRun" }
 g_SceneManorActorHandlers = { addr = 0x801FE304, source = "actor callback table for interacted McNeil Manor scenario actors" }
+g_Scenario02RunHandlers = { addr = 0x801FE370, source = "The 1-entry run callback table of scenario 02: D_801CD4C0[2] points at it." }
+g_Scenario02DispatchHandlers = { addr = 0x801FE374, source = "The 2-entry dispatch callback table of scenario 02: D_801CD510[2] points at it." }

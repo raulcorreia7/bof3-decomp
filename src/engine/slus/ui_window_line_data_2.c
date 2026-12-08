@@ -49,15 +49,11 @@ const StepHandlers16 g_UIMessageStepHandlers = {
 
 const CallbackHandlers9 g_UIPanels = {
     {
-     UI_MessageUpdatePanel, (Callback)&D_801D2F9C,
-     (Callback)&D_80199558,
-     (Callback)&D_801E9074,
-     (Callback)&D_801EFD98,
-     (Callback)&D_800B0180,
-     (Callback)&D_801E8D14,
-     (Callback)&D_801E27BC,
-     (Callback)&D_800B2088,
-     }
+     UI_MessageUpdatePanel, func_801D2F9C,
+     func_80199558, func_801E9074,
+     func_801EFD98, func_800B0180,
+     func_801E8D14, func_801E27BC,
+     func_800B2088, }
 };
 
 /* D_80149B30 */

@@ -112,3 +112,5 @@ g_SceneStateHandlers = { addr = 0x801FD5E8, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FD644, source = "scenario actor dispatch table" }
 g_SceneDumpCellTriggers = { addr = 0x801FD668, source = "cell coordinate trigger list for Dump lever and gate switches" }
 g_SceneDumpCellHandlers = { addr = 0x801FD674, source = "callback table for Dump cell coordinate triggers" }
+g_Scenario05RunHandlers = { addr = 0x801FD67C, source = "The 11-entry run callback table of scenario 05: D_801CD4C0[5] points at it." }
+g_Scenario05DispatchHandlers = { addr = 0x801FD6A8, source = "The 5-entry dispatch callback table of scenario 05: D_801CD510[5] points at it." }

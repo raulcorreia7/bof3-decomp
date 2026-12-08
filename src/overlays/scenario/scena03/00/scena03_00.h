@@ -144,4 +144,9 @@ void Scene_ModeIdle_801FC688(void);
 s32  Scene_BeginBoumoreClimb(void);
 s32  Scene_BeginBoumoreBurst(void);
 
+/* D_801FD03C */
+extern Callback g_Scenario03RunHandlers[];
+/* D_801FD044 */
+extern Callback g_Scenario03DispatchHandlers[];
+
 #endif

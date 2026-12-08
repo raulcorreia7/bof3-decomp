@@ -92,7 +92,7 @@ MATCH static void Area_AnswerPickScript_801F2DE4(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
-MATCH static void func_801F2E68(void) {
+MATCH void func_801F2E68(void) {
     AREA_SLIDE_BACK_STEP();
 }
 

@@ -294,4 +294,9 @@ void Party_RemoveCompanions(void);
 void                    Scene_SparkEmitterEnd(void);
 void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario07Handlers;
+/* D_801FDFAC */
+extern Callback         g_Scenario07RunHandlers[];
+/* D_801FDFB4 */
+extern Callback         g_Scenario07DispatchHandlers[];
+
 #endif

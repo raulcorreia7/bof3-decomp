@@ -445,7 +445,7 @@ MATCH s32 func_801F3D78(s32 x, s32 y) {
     return 0;
 }
 
-MATCH static s32 func_801F3E00(void) {
+MATCH s32 func_801F3E00(void) {
     Game_SetScriptActive();
     g_SaveData.scene_event.mode      = SCENE_EVENT_MASTER;
     g_SaveData.scene_event.selection = 0xF;

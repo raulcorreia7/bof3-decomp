@@ -12,7 +12,7 @@ MATCH void Area_EnterRelayPointPortal(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_ActorRunAreaStep.inc.c"
 
-MATCH static void func_801F2C68(void) {
+MATCH void func_801F2C68(void) {
     g_Game.current->status.field.flags.unsigned_value &= 0xFE;
     SELF(Actor)->draw_layer = g_AreaDrawMode;
 }

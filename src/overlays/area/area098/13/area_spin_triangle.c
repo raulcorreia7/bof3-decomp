@@ -104,7 +104,7 @@ MATCH void Area_ChangeAreaEvent(void) {
     }
 }
 
-MATCH static s32 func_801F5EBC(void) {
+MATCH s32 func_801F5EBC(void) {
     /* FAKE: the product needs the retail temporary registers. */
     FAKE_REG(s32, step, "v1");
     FAKE_REG(s32, part, "a0");

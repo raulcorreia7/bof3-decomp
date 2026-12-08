@@ -67,3 +67,5 @@ g_Scenario11Handlers = { addr = 0x801FAEDC, source = "The ScenarioHandlers recor
 g_SceneFrameHandlers = { addr = 0x801FAEF0, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FAEFC, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FAF24, source = "scenario actor dispatch table" }
+g_Scenario11RunHandlers = { addr = 0x801FAF60, source = "The 9-entry run callback table of scenario 11: D_801CD4C0[11] points at it." }
+g_Scenario11DispatchHandlers = { addr = 0x801FAF84, source = "The 5-entry dispatch callback table of scenario 11: D_801CD510[11] points at it." }

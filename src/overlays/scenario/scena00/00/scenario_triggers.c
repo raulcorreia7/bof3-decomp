@@ -327,8 +327,14 @@ MATCH static void Scene_StepShatterSamples(void) {
 
 /* The scenario entity-handler table, indexed by byte 0x7A of the entity record. */
 /* D_801FCA84 */
-static SceneActorCallback s_SceneActorDispatch[] = {(SceneActorCallback)Scene_ModeIdle_801FC810,
-                                                    (SceneActorCallback)Scene_ClearParty};
+static SceneActorCallback s_SceneActorDispatch[1] = {
+    (SceneActorCallback)Scene_ModeIdle_801FC810,
+};
+
+/* D_801FCA88 */
+Callback g_Scenario00RunHandlers[1] = {
+    Scene_ClearParty,
+};
 
 /* func_801FC7D0. Not Scene_DispatchActor.h: that body reads the global g_SceneActorDispatch, and this table is file-local. */
 MATCH void Scene_DispatchActor(Actor* entity) {

@@ -122,4 +122,9 @@ void Scene_ModeIdle_801FE574(void);
 
 void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario15Handlers;
+/* D_801FE724 */
+extern Callback         g_Scenario15RunHandlers[];
+/* D_801FE734 */
+extern Callback         g_Scenario15DispatchHandlers[];
+
 #endif

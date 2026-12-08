@@ -418,7 +418,8 @@ MATCH static u8 Area_TestCellFacing(u8 x, u8 y) {
     s32 i;
 
     for (i = 0; i < 7; i++) {
-        if (x == D_801F5CC0[i].x && y == D_801F5CC0[i].y && (D_801F5CC0[i].facing & 0xF) == g_Game.members[0].facing) {
+        if (x == g_Area145Triggers[i].x && y == g_Area145Triggers[i].y &&
+            (g_Area145Triggers[i].facing & 0xF) == g_Game.members[0].facing) {
             break;
         }
     }
@@ -428,7 +429,7 @@ MATCH static u8 Area_TestCellFacing(u8 x, u8 y) {
     if (SYS_TestFlag(D_80144EF0, 9)) {
         Game_SetScriptActive();
         g_SaveData.scene_event.mode = 0x14;
-        g_SaveData.scene_event.step = D_801F5CC0[i].step;
+        g_SaveData.scene_event.step = g_Area145Triggers[i].step;
         return 1;
     }
     return 0;

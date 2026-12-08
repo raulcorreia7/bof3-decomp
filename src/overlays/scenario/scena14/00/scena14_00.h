@@ -85,4 +85,9 @@ void Scene_SetPartyRyuAdultNinaAdultRei(void);
 void Party_JoinRyuReiSavedCompanion(void);
 void Party_KeepOnlyRyuAdult(void);
 
+/* D_801FC488 */
+extern Callback g_Scenario14RunHandlers[];
+/* D_801FC4BC */
+extern Callback g_Scenario14DispatchHandlers[];
+
 #endif

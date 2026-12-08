@@ -33,43 +33,39 @@ u8                 g_SceneTriggerCells[72] ALIGNED(4)  = {
     0x07, 0x01, 0x76, 0x41, 0x12, 0x07, 0x01, 0x76, 0x3C, 0x0D, 0x07, 0x01, 0x77, 0x4F, 0x43, 0x07, 0x01, 0x77,
     0x4F, 0x3F, 0x07, 0x01, 0x77, 0x4F, 0x3B, 0x07, 0x01, 0x77, 0x3C, 0x46, 0x07, 0x01, 0x77, 0x3C, 0x44, 0x07,
     0x01, 0x77, 0x48, 0x4C, 0x07, 0x01, 0x77, 0x0D, 0x0C, 0x05, 0x01, 0x27, 0x58, 0x0D, 0x01, 0x02, 0x00, 0x00};
-s8 (*g_SceneTriggerHandlers[38])(void) ALIGNED(4) = {(s8 (*)(void))(void (*)(void))Scene_CheckFirstConsole,
-                                                     (s8 (*)(void))(void (*)(void))Scene_CheckSecondConsole,
-                                                     (s8 (*)(void))(void (*)(void))Scene_CheckThirdConsole,
-                                                     (s8 (*)(void))(void (*)(void))Scene_CheckFourthConsole,
-                                                     (s8 (*)(void))(void (*)(void))Scene_CheckUpperDoor,
-                                                     (s8 (*)(void))(void (*)(void))Scene_CheckLowerDoor,
-                                                     (s8 (*)(void))(void (*)(void))Scene_ReadFirstTerminal,
-                                                     (s8 (*)(void))(void (*)(void))Scene_ReadSecondTerminal,
-                                                     (s8 (*)(void))(void (*)(void))Scene_ReadThirdTerminal,
-                                                     (s8 (*)(void))(void (*)(void))Scene_ReadFourthTerminal,
-                                                     (s8 (*)(void))(void (*)(void))Scene_ReadFifthTerminal,
-                                                     (s8 (*)(void))(void (*)(void))Scene_TogglePowerSwitch,
-                                                     (s8 (*)(void))(void (*)(void))Scene_CheckFactoryExit,
-                                                     (s8 (*)(void))(void (*)(void))Scene_CheckReiLock,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinAdultNinaWithGarr,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinGarrWithAdultNina,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinAdultNinaMomo,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinMomo,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinAdultNina,
-                                                     (s8 (*)(void))(void (*)(void))Party_JoinPeco,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinMomoPeco,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinPeco,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinMomoWithPeco,
-                                                     (s8 (*)(void))(void (*)(void))Scene_RebuildRyuGarrParty,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinAdultNinaWithRei,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinReiAdultNina,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinReiWithAdultNina,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinRyuAdult,
-                                                     (s8 (*)(void))(void (*)(void))Scene_RemoveRei,
-                                                     (s8 (*)(void))(void (*)(void))Scene_RemoveReiGarr,
-                                                     (s8 (*)(void))(void (*)(void))Scene_RemoveGarr,
-                                                     (s8 (*)(void))(void (*)(void))Scene_RemoveGarrAdultNina,
-                                                     (s8 (*)(void))(void (*)(void))Scene_RemoveReiAdultNina,
-                                                     (s8 (*)(void))(void (*)(void))Scene_RemoveAdultNina,
-                                                     (s8 (*)(void))(void (*)(void))Scene_StashPartyExceptRyuAdult,
-                                                     (s8 (*)(void))(void (*)(void))Scene_RemoveMomo,
-                                                     (s8 (*)(void))(void (*)(void))Scene_RemovePeco,
-                                                     (s8 (*)(void))(void (*)(void))Scene_RemoveRyuAdult};
+s8 (*g_SceneTriggerHandlers[14])(void) ALIGNED(4) = {
+    (s8 (*)(void))(void (*)(void))Scene_CheckFirstConsole, (s8 (*)(void))(void (*)(void))Scene_CheckSecondConsole,
+    (s8 (*)(void))(void (*)(void))Scene_CheckThirdConsole, (s8 (*)(void))(void (*)(void))Scene_CheckFourthConsole,
+    (s8 (*)(void))(void (*)(void))Scene_CheckUpperDoor,    (s8 (*)(void))(void (*)(void))Scene_CheckLowerDoor,
+    (s8 (*)(void))(void (*)(void))Scene_ReadFirstTerminal, (s8 (*)(void))(void (*)(void))Scene_ReadSecondTerminal,
+    (s8 (*)(void))(void (*)(void))Scene_ReadThirdTerminal, (s8 (*)(void))(void (*)(void))Scene_ReadFourthTerminal,
+    (s8 (*)(void))(void (*)(void))Scene_ReadFifthTerminal, (s8 (*)(void))(void (*)(void))Scene_TogglePowerSwitch,
+    (s8 (*)(void))(void (*)(void))Scene_CheckFactoryExit,  (s8 (*)(void))(void (*)(void))Scene_CheckReiLock,
+};
+
+/* D_801FE4F4 */
+Callback g_Scenario09RunHandlers[14] = {
+    Scene_JoinAdultNinaWithGarr, Scene_JoinGarrWithAdultNina,
+    Scene_JoinAdultNinaMomo,     Scene_JoinMomo,
+    Scene_JoinAdultNina,         Party_JoinPeco,
+    Scene_JoinMomoPeco,          Scene_JoinPeco,
+    Scene_JoinMomoWithPeco,      Scene_RebuildRyuGarrParty,
+    Scene_JoinAdultNinaWithRei,  Scene_JoinReiAdultNina,
+    Scene_JoinReiWithAdultNina,  Scene_JoinRyuAdult,
+};
+
+/* D_801FE52C */
+Callback g_Scenario09DispatchHandlers[10] = {
+    Scene_RemoveRei,
+    Scene_RemoveReiGarr,
+    Scene_RemoveGarr,
+    Scene_RemoveGarrAdultNina,
+    Scene_RemoveReiAdultNina,
+    Scene_RemoveAdultNina,
+    Scene_StashPartyExceptRyuAdult,
+    Scene_RemoveMomo,
+    Scene_RemovePeco,
+    Scene_RemoveRyuAdult,
+};
 /* D_801FE554 */
-u8 g_SceneCameraActorSlot ALIGNED(4)              = 0x00;
+u8 g_SceneCameraActorSlot ALIGNED(4) = 0x00;

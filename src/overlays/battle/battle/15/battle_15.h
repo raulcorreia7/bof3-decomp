@@ -439,9 +439,7 @@ extern Callback                      g_BattleGeneStep6ModeHandlers[7];
 extern u8                            D_800B4D7C[18][14];
 extern u8                            D_800B4E78[5][5];
 /* D_800B4E94 */
-extern u8                            s_BattleAffinityLevelBonus[5];
-extern u8                            D_800B4E99[5];
-extern u8                            D_800B4E9E[5];
+extern u8                            s_BattleAffinityLevelBonus[3][5];
 extern DragonFormStats               g_DragonFormStats[21];
 /* D_800B5008 */
 extern u8                            g_BattleFormAbilityIds[21][8];

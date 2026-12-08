@@ -63,7 +63,7 @@ MATCH static void Area_TeepoFlashHold(void) {
     Area_TeepoRedrawSprites();
 }
 
-MATCH static void func_801F2D48(void) {
+MATCH void func_801F2D48(void) {
     Actor* work        = SELF(Actor);
     work->tint.delta.b = -1;
     work->tint.delta.g = -1;
