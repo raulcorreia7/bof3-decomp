@@ -22,21 +22,27 @@
 /* Fixed retail addresses the units dereference. */
 #define SCENE_TABLE_BASE    PSX_ARENA_SCENES /* scene table: a u32 count, then AreaActorDef entries */
 #define RESOURCE_TABLE_BASE 0x8001A000u      /* resource id table. @source: read:UI_MessageGetText@0x801502D0 */
-#define RESOURCE_ID_GROUP_WORD(id) \
-    (((id) >> 12) & 0xC)                            /* byte offset of the group base word: id bits 14 and 15 times 4 */
-#define RESOURCE_ID_INDEX(id) ((id) & 0x3FFF)       /* index into the group's u16 offset table */
-#define SLUS_LOAD_ADDRESS     PSX_ARENA_TEXT        /* the main executable's link address */
-#define AREA_CODE_BASE        PSX_ARENA_AREA_CODE   /* the area code base (AreaHandlerRecord.code_base) */
-#define SND_BANK_COUNT        7                     /* sound banks per layout row */
-#define SND_LAYOUT_COUNT      3                     /* layout rows of the bank tables */
-#define SND_XA_STREAM_COUNT   3                     /* XA streams, each with a slot and a cue table */
-#define WORD_SIGN_BIT         0x80000000u           /* the sign bit of a word */
-#define COPY_KERNEL_ENTRY     ((uptr) & D_8016432C) /* resume entry of the stream copy kernel */
-#define MAP_ZONE_COUNT        666                   /* records in g_AreaEncounterZones */
-#define MAP_ZONE_LIST_COUNT   200                   /* lists in g_EncounterZones, one per map index */
+#define RESOURCE_ID_GROUP_WORD(id)                                                                                    \
+    (((id) >> 12) & 0xC)                          /* byte offset of the group base word: id bits 14 and 15 times 4 */
+#define RESOURCE_ID_INDEX(id) ((id) & 0x3FFF)     /* index into the group's u16 offset table */
+#define SLUS_LOAD_ADDRESS     PSX_ARENA_TEXT      /* the main executable's link address */
+#define AREA_CODE_BASE        PSX_ARENA_AREA_CODE /* the area code base (AreaHandlerRecord.code_base) */
+#define SND_BANK_COUNT        7                   /* sound banks per layout row */
+#define SND_LAYOUT_COUNT      3                   /* layout rows of the bank tables */
+#define SND_XA_STREAM_COUNT   3                   /* XA streams, each with a slot and a cue table */
+#define WORD_SIGN_BIT         0x80000000u         /* the sign bit of a word */
+#if TARGET_PSX
+#define COPY_KERNEL_ENTRY ((uptr) & D_8016432C) /* resume entry of the stream copy kernel */
+#else
+#ifndef COPY_KERNEL_ENTRY
+#define COPY_KERNEL_ENTRY ((uptr)0)
+#endif
+#endif
+#define MAP_ZONE_COUNT      666 /* records in g_AreaEncounterZones */
+#define MAP_ZONE_LIST_COUNT 200 /* lists in g_EncounterZones, one per map index */
 /* The tone a record reader looked up last. */
-#define SE_TONE(vab_header)   MEM_PTR(VagAtr, D_8018B40C + (vab_header))
-#define g_SceneRecord         (*(RecordKey*)&g_ScenarioState)
+#define SE_TONE(vab_header) MEM_PTR(VagAtr, D_8018B40C + (vab_header))
+#define g_SceneRecord       (*(RecordKey*)&g_ScenarioState)
 
 /* Kept: as an inline the row literal folds into `addiu` where retail shifts first (instruction 4 differs in 4 of 4 members); the member also returns from inside. */
 #define SLUS_SELECT_ANSWER_MESSAGE(row, delay0, delay1)                                         \
@@ -276,9 +282,11 @@ extern u8  D_1F800004;
 extern u32 D_1F80000C;
 
 /* Retail data below D_80145000 (one declaration each). */
-extern s32              D_80010004;
+extern s32 D_80010004;
+#if TARGET_PSX || !defined(D_800327A0)
 extern EMIDecodeContext D_800327A0[];
-extern u8               D_800E3800;
+#endif
+extern u8 D_800E3800;
 
 extern u8            D_80142CC0[];
 /* D_80143740 */
@@ -304,7 +312,6 @@ extern u16           D_80145A54[];
 extern u16           D_80145ACA;
 extern u16           D_80145ACC;
 extern u8            D_80145E9B[];
-extern s32           D_80145EC4;
 extern u8            D_8014626C[];
 /* D_80146450 */
 FAKE_ALIAS_DECL(volatile u32 g_EmiStartSector);
@@ -431,7 +438,6 @@ extern Actor*      g_AreaDrawActors[];
 /* D_8014828C */
 extern sptr        g_AreaGridActors[];
 extern u8          D_80148332[];
-extern u8          D_8014865B;
 /* D_801486A0 */
 extern u8          g_SndBankSE[SND_BANK_COUNT][124];
 extern u16         D_80148A04;
@@ -531,7 +537,6 @@ extern const EncounterZone* const  g_EncounterZones[MAP_ZONE_LIST_COUNT];
 /* D_80181484 */
 extern const SceneFlagPair         g_SceneFlagPairs[SCENE_FLAG_COUNT];
 extern const ScriptEntry* const    D_80181C7C[11];
-extern const BGMTrack              g_BGMTracks[BGM_TRACK_COUNT];
 extern u8                          D_80182174;
 extern u8                          D_80182175;
 extern u8                          D_80182176;
@@ -682,7 +687,7 @@ extern u32                     D_80190C60; /* end of the BSS stup2 clears */
 extern u8                      D_801C839C[];
 extern u8                      D_801C839D[];
 /* D_801C83D8 */
-extern ActorModeCallback       g_ActorModeHandlers[];
+extern ActorModeCallback       g_ActorModeHandlers[ACTOR_MODE_COUNT];
 extern u8*                     g_ItemCategoryIds[];
 extern u8*                     g_ItemCategoryCounts[];
 /* Ability elements and flags share a 16-bit mask in this image. */

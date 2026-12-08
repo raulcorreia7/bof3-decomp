@@ -151,7 +151,7 @@ g_FairyVillagePendingQueueCount = { addr = 0x80145E5C, source = "Number of fairy
 g_FairyVillageUpdateCount = { addr = 0x80145E5D, type = "u8", source = "Number of fairy village updates." }
 g_Game = { addr = 0x80145E90, type = "GameState", size = 0x41C, source = "The game's party state: the three party members, the member the running mode points at, the party size and order, and the game and walk flags." }
 g_BattlePartyBattlers = { addr = 0x80145E90, alias = true, field = "g_Game.members", source = "The three party members; the members of g_Game." }
-g_AreaPartySpeed = { addr = 0x80145FAC, alias = true, field = "g_Game.members[0].u.field.counter_11C", source = "The speed level of each party member (u.field.counter_11C), one per 0x140-byte member of g_Game; Area_EncounterCanStart reads member 0." }
+g_AreaPartySpeed = { addr = 0x80145FAC, alias = true, field = "g_Game.members[0].u.field.counter", source = "The speed level of each party member (u.field.counter), one per 0x140-byte member of g_Game; Area_EncounterCanStart reads member 0." }
 g_GameState = { addr = 0x80146250, alias = true, field = "g_Game.current", source = "The member of g_Game that the running mode works on; the current member of g_Game." }
 g_PartySize = { addr = 0x80146254, alias = true, field = "g_Game.party_size", source = "Number of characters in the party; the party_size member of g_Game." }
 g_BattlePartyOrder = { addr = 0x80146255, alias = true, field = "g_Game.battle_order", source = "Party order command list applied when play resumes; the battle_order member of g_Game." }
@@ -182,8 +182,8 @@ g_BattleOptions = { addr = 0x80146325, alias = true, field = "g_Battle.outcome.o
 g_BattleDrops = { addr = 0x80146326, alias = true, field = "g_Battle.outcome.drops", source = "The escape attempts and drop count of g_BattleOutcome, where the drop list used to start." }
 g_BattleResult = { addr = 0x80146328, alias = true, field = "g_Battle.outcome.result", source = "Battle result flags; the member of g_BattleOutcome." }
 g_BattleEventFlags = { addr = 0x80146329, alias = true, field = "g_Battle.outcome.event_flags", source = "Flags of the battle events that fired; the member of g_BattleOutcome." }
-g_BattleRewardExp = { addr = 0x8014632C, alias = true, field = "g_Battle.outcome.exp", source = "Experience gained in the battle; the member of g_BattleOutcome." }
-g_BattleRewardZenny = { addr = 0x80146330, alias = true, field = "g_Battle.outcome.zenny", source = "Zenny gained in the battle; the member of g_BattleOutcome." }
+g_BattleRewardExp = { addr = 0x8014632C, alias = true, field = "g_Battle.outcome.reward_exp", source = "Experience gained in the battle; the member of g_BattleOutcome." }
+g_BattleRewardZenny = { addr = 0x80146330, alias = true, field = "g_Battle.outcome.reward_zenny", source = "Zenny gained in the battle; the member of g_BattleOutcome." }
 g_BattleActiveBattler = { addr = 0x80146374, type = "u8", alias = true, field = "g_Battle.active_battler", source = "Slot of the acting battler; the active_battler member of g_Battle." }
 g_BattleActionType = { addr = 0x80146375, type = "u8", alias = true, field = "g_Battle.action_type", source = "Type of the chosen battle action; the action_type member of g_Battle." }
 g_BattleActiveActor = { addr = 0x8014637C, type = "PartyMember*", alias = true, field = "g_Battle.active_actor", source = "The active battler's record; the active_actor member of g_Battle." }
@@ -316,7 +316,7 @@ g_BattleChoicePanel = { addr = 0x80148570, alias = true, field = "g_UIPanelTasks
 g_BattleChoicePhase = { addr = 0x80148573, type = "u8", alias = true, field = "g_UIPanelTasks[16].state", source = "Phase of the battle choice panel." }
 g_BattleListCursor = { addr = 0x8014859F, type = "u8", alias = true, field = "g_UIPanelTasks[17].flags", source = "Cursor row of the battle list." }
 g_BattlePanelMode = { addr = 0x801485BB, type = "u8", alias = true, field = "g_UIPanelTasks[18].state", source = "Current battle panel mode." }
-g_BattleEquipSlot = { addr = 0x801485C2, type = "u8", alias = true, field = "g_UIPanelTasks[18].v.bytes[2]", source = "Selected equipment slot of the battle item panel, 0..5." }
+g_BattleEquipSlot = { addr = 0x801485C2, type = "u8", alias = true, field = "g_UIPanelTasks[18].v.vars[2]", source = "Selected equipment slot of the battle item panel, 0..5." }
 g_BattleTargetCursorCol = { addr = 0x801485C8, type = "s16", alias = true, field = "g_UIPanelTasks[18].u.addr.unk_10", source = "Target cursor column of the battle." }
 g_UIPanelCurrent = { addr = 0x80148648, source = "The current menu panel." }
 g_UIPanelMode = { addr = 0x8014864C, type = "u8", source = "Mode of the menu panel tasks." }

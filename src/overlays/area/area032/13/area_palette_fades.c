@@ -14,45 +14,8 @@ static void func_801F3C18(void);
 void        func_801F3D28(void);
 static void func_801F3DCC(void);
 
-/* The area actor's mode handlers; the records of the area032_13 script block point at it. */
-static const Callback s_AreaActorModeHandlers[8] = {
-    func_801F363C, UI_MessageClear, Area_RunSubStep, Area_RunSubStep_801F3800,
-    func_801F3A78, func_801F3C18,   func_801F3D28,   func_801F3DCC,
-};
-/* D_801F48BC */
-const AreaLoad g_AreaLoad = {
-    (void*)(D_801F3F8C + 0x80),
-    NULL,
-    (void*)g_AreaDefRows,
-    NULL,
-    (void*)D_801F419C,
-    (u8**)D_801F4400,
-    (void*)&D_801F4400[4],
-    (u8**)D_801F4454,
-    (u8*)(D_801F3F8C + 0x14),
-    NULL,
-    NULL,
-    NULL,
-    8,
-    0,
-    0,
-    0,
-    (Callback*)s_AreaActorModeHandlers,
-    NULL,
-    (void*)&s_AreaActorModeHandlers[2],
-    NULL,
-};
-
-/* Handlers selected by work byte +0x04. */
-/* D_801F4900 */
-static const Callback g_AreaSubStepHandlers[2] = {
-    func_801F3728,
-    func_801F378C,
-};
-static const Callback D_801F4908[2] = {
-    func_801F3844,
-    func_801F3920,
-};
+static const Callback g_AreaSubStepHandlers[2];
+static const Callback D_801F4908[2];
 
 /* Shared code, placed here for link order. */
 #include "shared/Actor_FreePaletteFades.inc.c"
@@ -231,3 +194,43 @@ MATCH static void func_801F3DCC(void) {
     g_SpawnedActors[SELF(Actor)->param.value].pos.z.fixed  = SELF(Actor)->pos.z.fixed + 0x01000000;
     g_SpawnedActors[SELF(Actor)->param.value].layer        = 0x3C;
 }
+
+/* The area actor's mode handlers; the records of the area032_13 script block point at it. */
+static const Callback s_AreaActorModeHandlers[8] = {
+    func_801F363C, UI_MessageClear, Area_RunSubStep, Area_RunSubStep_801F3800,
+    func_801F3A78, func_801F3C18,   func_801F3D28,   func_801F3DCC,
+};
+/* D_801F48BC */
+const AreaLoad g_AreaLoad = {
+    (void*)(D_801F3F8C + 0x80),
+    NULL,
+    (void*)g_AreaDefRows,
+    NULL,
+    (void*)D_801F419C,
+    (u8**)D_801F4400,
+    (void*)&D_801F4400[4],
+    (u8**)D_801F4454,
+    (u8*)(D_801F3F8C + 0x14),
+    NULL,
+    NULL,
+    NULL,
+    8,
+    0,
+    0,
+    0,
+    (Callback*)s_AreaActorModeHandlers,
+    NULL,
+    (void*)&s_AreaActorModeHandlers[2],
+    NULL,
+};
+
+/* Handlers selected by work byte +0x04. */
+/* D_801F4900 */
+static const Callback g_AreaSubStepHandlers[2] = {
+    func_801F3728,
+    func_801F378C,
+};
+static const Callback D_801F4908[2] = {
+    func_801F3844,
+    func_801F3920,
+};

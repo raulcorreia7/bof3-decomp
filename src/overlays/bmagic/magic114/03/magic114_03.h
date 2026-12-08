@@ -5,8 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern s16      D_1F800016;
-extern s16      D_1F800018;
 /* D_801EEC04 */
 extern Callback g_BMagicFireWhipModeHandlers[];
 extern s32      g_BMagicFireWhipDirs[][2];

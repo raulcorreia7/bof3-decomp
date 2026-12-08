@@ -167,11 +167,9 @@ extern u8               g_ShisuBaseG;
 extern u8               g_ShisuBaseB;
 extern u8               D_801DA04E;
 extern s32              D_801DA084;
-extern s32              g_ShisuBaseScale;
 extern Actor            D_801DA048;
 extern Actor            D_801DA0C0;
 extern u8               D_801DA0C6;
-extern s32              D_801DA0FC;
 /* D_801DA100 */
 extern u32              g_ShisuToppingScale;
 /* kept: Shisu_UpdateToppingScale reads the tint bytes as three globals; one array shares their base register and leaves it eight bytes short. */
@@ -181,11 +179,7 @@ extern u8               g_ShisuToppingR;
 extern u8               g_ShisuToppingG;
 extern u8               g_ShisuToppingB;
 
-/* The clut strip tables of this overlay, bound in config/symbols/<image>.toml. */
-extern UvRect g_MenuClutStripCells[];
-extern u8     g_MenuClutStripEntries[];
-extern u8     g_MenuClutStripPalettes[];
-void          Menu_DrawClutStrip(u8 clut_index);
+void Menu_DrawClutStrip(u8 clut_index);
 
 void Menu_AdvancePanelY(void);
 void Menu_DoNothing(void);

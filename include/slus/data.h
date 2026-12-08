@@ -7,6 +7,7 @@
 #include "common/util.h"
 #include "common/geometry.h"
 #include "area/area.h"
+#include "area/map.h"
 #include "scenario/flags.h"
 #include "scenario/party.h"
 #include "menu/save_data.h"
@@ -49,6 +50,8 @@ FAKE_ALIAS_DECL(u8 g_SceneEventFlags[]);
 FAKE_ALIAS_DECL(u8 g_PartyBattleOrder[PARTY_SLOT_COUNT]);
 /* One bit per ability id: set once a party member has learned the ability, from a master or by watching an enemy. */
 FAKE_ALIAS_DECL(u32 g_LearnedAbilities[BIT_ARRAY_WORDS(BYTE_VALUE_COUNT)]);
+extern u8 D_8014554C[];
+extern u8 D_8014554F[];
 /* A unit that must re-read the cell after every store (etc/game/00) defines FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE before its first include. */
 #ifdef FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
 /* D_80145988 */
@@ -60,6 +63,7 @@ extern u8 g_GfxPalettePending; /* 0x80145988 */
 extern u8  D_80145E91[];
 extern u8  D_80145E92[];
 extern u8  D_80145E93[];
+extern s32 D_80145EC4;
 extern s32 D_80145EC8;
 /* Player battle-record copies (stride 0x140), selected by g_Battle.active_battler. */
 extern u8  D_80145F04[];
@@ -105,6 +109,8 @@ extern u8            D_80148624;
 extern u8            D_80148625;
 extern u8            D_80148626;
 extern volatile u8   D_80148627;
+extern s8            D_8014865B;
+extern u8            D_80148698;
 /* D_801492D8 */
 extern AreaCamera    g_AreaCamera;
 /* D_801492E8 */
@@ -168,7 +174,7 @@ extern u8                 D_8014933A;
 extern u8                 g_AreaSceneMode;
 /* D_80149340 */
 extern u8                 g_AreaHeightOffsetEnabled;
-extern void* const        g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
+extern AreaLoad* const    g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
 extern u8                 D_8014933C;
 /* D_80181B10 */
 extern const u8           D_80149C78[0x18]; /* clut row per icon cell */
@@ -177,6 +183,9 @@ extern FAKE_CONST_OMIT u8 g_CharSlot[12];
 extern const u8           g_AreaClimbRiseSteps[12];
 /* D_80181BD4 */
 extern const u8           g_RouteSpeedScale[]; /* 0x80181BD4 */
+extern u8                 D_801F294C;
+extern u8                 D_801F294D;
+extern u8                 D_801F294E;
 
 /* D_80143F22 */
 extern s16      g_EncounterSteps;

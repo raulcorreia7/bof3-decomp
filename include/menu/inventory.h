@@ -39,10 +39,10 @@ extern u8 g_MenuEquipChoiceCounts[];
 extern char          g_MenuNextExpBlank[];
 extern SpriteRunPart g_MenuInventoryTab1OffSprites[4];
 extern SpriteRunPart g_MenuInventoryTab1OnSprites[4];
-extern u8            g_MenuEquipStatLabels[];
-extern u8            g_MenuEquipCompareLabels[];
+extern u8            g_MenuEquipStatLabels[20];
+extern u8            g_MenuEquipCompareLabels[24];
 extern SpriteRunPart g_MenuEquipCompareSprites[14];
-extern u8            g_MenuEquipSlotIcons[];
+extern u8            g_MenuEquipSlotIcons[8];
 extern SpriteRunPart g_MenuEquipStatSprites[30];
 extern SpriteRunPart g_SaveSlotFrameSprites[73];
 

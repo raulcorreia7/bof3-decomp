@@ -1,4 +1,4 @@
-"""Tests for tools/build/port_manifest.py boss imports, multi-line formatting, and module_id export."""
+"""Tests for tools/build/port_manifest.py external imports, trampolines, formatting, and module_id export."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pathlib import Path
 from bof3.core.io import repo_layout
 from build.port_manifest import (
     DEFAULT_OUTPUT,
-    _boss_overlay_imports,
+    _external_func_imports,
     build_manifest,
     format_manifest,
 )
@@ -16,19 +16,31 @@ from build.port_manifest import (
 ROOT = Path(repo_layout().root)
 
 
-def test_boss_overlay_imports_extracts_and_sorts_refs(tmp_path: Path) -> None:
+def test_external_func_imports_extracts_strips_comments_and_sorts_refs(
+    tmp_path: Path,
+) -> None:
     unit = tmp_path / "src/battle_03.c"
     unit.parent.mkdir(parents=True)
     unit.write_text(
+        "/* func_800C1800 breadcrumb should be ignored */\n"
+        "// func_800C1808 line comment should be ignored\n"
         "Callback t[] = { func_800C18FC, func_800C1804, func_800C18FC, func_800C9999 };\n"
     )
     providers = {
+        0x800C1800: ["emi/boss/boss001/13"],
         0x800C1804: ["emi/boss/boss002/16", "emi/boss/boss008/16"],
+        0x800C1808: ["emi/boss/boss002/16"],
         0x800C18FC: ["emi/boss/boss004/13", "emi/boss/boss037/16"],
     }
 
-    got = _boss_overlay_imports(
-        tmp_path, {"units": [{"file": "src/battle_03.c"}]}, providers
+    got = _external_func_imports(
+        tmp_path,
+        {
+            "id": "emi/battle/battle/03",
+            "funcs": [],
+            "units": [{"file": "src/battle_03.c"}],
+        },
+        providers,
     )
     assert got == [
         [0x800C1804, "func_800C1804", ["emi/boss/boss002/16", "emi/boss/boss008/16"]],
@@ -36,44 +48,49 @@ def test_boss_overlay_imports_extracts_and_sorts_refs(tmp_path: Path) -> None:
     ]
 
 
-def test_checked_in_manifest_battle_boss_imports_and_compat() -> None:
+def test_checked_in_manifest_external_imports_trampolines_and_compat() -> None:
     manifest = json.loads((ROOT / "exports/port_manifest.json").read_text())
     by_id = {img["id"]: img for img in manifest["images"]}
-    boss_func_addrs = {
-        img["id"]: {addr for addr, _, _ in img["funcs"]}
-        for img in manifest["images"]
-        if img["id"].startswith("emi/boss/")
+    func_addrs_by_img = {
+        img["id"]: {addr for addr, _, _ in img["funcs"]} for img in manifest["images"]
     }
 
-    for battle_id, min_count in (
-        ("emi/battle/battle/03", 40),
-        ("emi/battle/battle/15", 48),
+    for target_id, min_count in (
+        ("exe/slus_004_22", 16),
+        ("emi/battle/battle/03", 150),
+        ("emi/battle/battle/15", 80),
     ):
-        imports = by_id[battle_id]["imports"]
-        assert len(imports) >= min_count
+        imports = by_id[target_id]["imports"]
+        ext = [row for row in imports if len(row) == 3]
+        assert len(ext) >= min_count
         keys = [(row[0], row[1]) for row in imports]
         assert keys == sorted(keys)
-        by_name = {row[1]: row for row in imports}
-        assert "func_800C18FC" in by_name
-        for row in imports:
-            assert len(row) == 3
-            addr, name, providers = row
+        for addr, name, providers in ext:
             assert isinstance(addr, int)
             assert isinstance(name, str)
             assert isinstance(providers, list) and providers
             assert providers == sorted(set(providers))
             for prov in providers:
-                assert prov.startswith("emi/boss/")
-                assert addr in boss_func_addrs[prov]
+                assert prov != target_id
+                assert addr in func_addrs_by_img[prov]
 
     # Backward compatibility: every image's imports rows expose (int addr, str name)
-    # at indices 0 and 1, and non-battle images keep 2-element [addr, name] rows.
+    # at indices 0 and 1, and optional sorted providers list at index 2.
     for img in manifest["images"]:
         for row in img["imports"]:
+            assert len(row) in (2, 3)
             assert isinstance(row[0], int)
             assert isinstance(row[1], str)
-            if img["id"] not in ("emi/battle/battle/03", "emi/battle/battle/15"):
-                assert len(row) == 2
+            if len(row) == 3:
+                assert isinstance(row[2], list) and row[2]
+
+    # Top-level code_trampolines and addr_data_symbols are present and sorted.
+    trampolines = manifest["code_trampolines"]
+    assert len(trampolines) >= 100
+    assert trampolines == sorted(trampolines, key=lambda r: (r[0], r[1]))
+    addr_data = manifest["addr_data_symbols"]
+    assert len(addr_data) >= 1000
+    assert addr_data == sorted(addr_data, key=lambda r: (r[0], r[1]))
 
 
 def test_format_manifest_is_multiline_deterministic_and_roundtrips() -> None:

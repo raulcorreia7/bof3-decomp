@@ -501,8 +501,9 @@ AreaLoad g_AreaLoad = {
 u16      D_801F4F5C[6] = {0x0004, 0x0005, 0x0006, 0x0008, 0xFFFF, 0x0000};
 Callback D_801F4F68[2] = {Area_ActorSnapToGround, Area_DrawActorLightPillar};
 
-/* The 4 bytes from 0x801F2C18 to 0x801F2C1C. */
-const u8 D_801F2C18[4] = {
+/* The 4 bytes from 0x801F2C18 to 0x801F2C1C (.rodata padding after jtbl_801F2C04). */
+/* D_801F2C18 */
+const u8 g_AreaRodataPad[4] = {
     0x00,
     0x00,
     0x00,

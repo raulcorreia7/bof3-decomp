@@ -60,8 +60,6 @@ void Area_DrawRisingGroundQuad(void* actor);
 /* func_801F656C */
 void Area_BuildMinimap(void);
 
-extern const BGMTrack g_BGMTracks[BGM_TRACK_COUNT];
-
 void Area_EndTurn(void);
 void Area_SceneInitActor(void);
 void Area_SpawnSpinEffect(void);

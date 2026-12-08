@@ -17,7 +17,7 @@ MATCH u8 WorldMap_FindRegion(void) {
 loop:
     if (current != D_801C7F74[offset]) {
         count += 1;
-        offset += 0x1C;
+        offset += sizeof(WorldMapRegion);
         if (count < WORLD_MAP_REGION_COUNT) {
             goto loop;
         }

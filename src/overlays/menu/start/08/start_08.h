@@ -933,12 +933,6 @@ extern u8              g_MenuLabelConfusion[8];
 extern u8              g_MenuClockColon[];
 extern u8*             g_MenuCommandLabels[];   /* label id -> button text */
 extern u8              g_MenuCommandRows[9][5]; /* button count, then four label ids */
-extern u8              g_MenuEquipCompareLabels[24];
-extern u8              g_MenuEquipSlotIcons[8];
-extern u8              g_MenuEquipStatLabels[20];
-extern UvRect          g_MenuClutStripCells[43];
-extern u8              g_MenuClutStripEntries[0x4C];
-extern u8              g_MenuClutStripPalettes[4];
 extern u8              D_801485B8;
 extern u8              D_801ECD0C[];
 extern u8              D_801ECD14[];
