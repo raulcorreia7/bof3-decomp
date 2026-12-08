@@ -1141,11 +1141,15 @@ extern ScenarioHandlers g_Scenario10Handlers; /* 0x801FE880 */
 extern ScenarioHandlers g_Scenario11Handlers; /* 0x801FAEDC */
 extern ScenarioHandlers g_Scenario12Handlers; /* 0x801FD1A4 */
 extern ScenarioHandlers g_Scenario13Handlers; /* 0x801FBF34 */
+/* D_801FC404 */
 extern ScenarioHandlers g_Scenario14Handlers; /* 0x801FC404 */
 extern ScenarioHandlers g_Scenario15Handlers; /* 0x801FE5F4 */
 extern ScenarioHandlers g_Scenario16Handlers; /* 0x801F8538 */
+/* D_801F9728 */
 extern ScenarioHandlers g_Scenario17Handlers; /* 0x801F9728 */
+/* D_801F6D58 */
 extern ScenarioHandlers g_Scenario18Handlers; /* 0x801F6D58 */
+/* D_801F6DBC */
 extern ScenarioHandlers g_Scenario19Handlers; /* 0x801F6DBC */
 
 #define AREA_DISPATCH_TIDAL_CAVES(on_tidal_caves, on_other)         \

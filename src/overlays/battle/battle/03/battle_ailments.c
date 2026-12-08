@@ -224,7 +224,7 @@ MATCH void Battle_GhostStart(void) {
     u8* work;
 
     g_BattleEffectBattler->scale_flag = 2;
-    work                              = MEM(u8*, SP(0x44u)) + 1;
+    work                              = SELF(u8) + 1;
     *work                             = (*work + 1);
 }
 

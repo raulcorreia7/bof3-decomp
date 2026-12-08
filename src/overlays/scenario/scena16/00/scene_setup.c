@@ -734,21 +734,26 @@ MATCH static void Scene_RestorePalette(void) {
 MATCH static void Scene_ModeIdle_801F8530(void) {
 }
 
+/* 16 handlers at 0x801F8538. Scene_RunFrame and Scene_ModeRun select from
+ * entries 5 and 8; Scene_DispatchIntroActor calls entries 13-15 as (record, state). */
 /* D_801F8538 */
 ScenarioHandlers g_Scenario16Handlers = {
     Scene_RunFrame, (void (*)(void*))Scene_DispatchIntroActor, Scene_TestStepNone, Scene_TestArriveNone, NULL,
 };
 
+/* D_801F854C */
 static Callback s_SceneFrameHandlers[3] = {
     Scene_ModeStart,
     Scene_ModeEnterArea,
     Scene_ModeRun,
 };
 
+/* D_801F8558 */
 static Callback s_SceneStateHandlers[5] = {
     Scene_ModeIdle_801F7180, Scene_ExitTitleIntro, Scene_RunMineIntro, Scene_RunTitleIntro, Scene_RunMineDiscovery,
 };
 
+/* D_801F856C */
 static SceneEventCallback s_SceneEventHandlers[3] = {
     (SceneEventCallback)(Callback)Scene_CheckNever,
     (SceneEventCallback)Scene_ClearParty,
