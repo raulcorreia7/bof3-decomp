@@ -41,3 +41,15 @@ file = "src/engine/state/battle/game_battle_start.c"
 kind = "avoid-ub"
 count = 1
 reason = "Game_BattleStart indexes g_AreaEncounterPlacement.party[order] without guarding order == PARTY_SLOT_COUNT"
+
+[[kept]]
+file = "src/engine/ui/text/ui_list_draw.c"
+kind = "avoid-ub"
+count = 1
+reason = "UI_ListDrawScrollbar divides by total even when total == 0 because MIPS div does not trap on zero"
+
+[[kept]]
+file = "src/overlays/scenario/scena11/00/scene_frame.c"
+kind = "avoid-ub"
+count = 1
+reason = "Scene_BoatSwayUpdate reads uninitialized local entity ($v0 holds g_Self from the caller)"

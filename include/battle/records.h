@@ -639,7 +639,7 @@ typedef enum BattleOptionFlags {
     BATTLE_OPT_RUN_SCENE_PARTY   = 1 << 7, /* run Scene_SetupParty(g_Game.battle_order) when returning to the field */
 } BattleOptionFlags;
 
-/* One row of s_BattleEncounters (0x801CD78C), indexed by BattleEncounterId. */
+/* One row of s_BattleEncounters, indexed by BattleEncounterId. */
 typedef struct BattleEncounter {
     u8 options;     /* 0x00 - BATTLE_OPT_* flags seeded into g_Battle.outcome.options */
     u8 scroll_dir;  /* 0x01 - g_Battle.scroll_dir */
