@@ -433,7 +433,7 @@ MATCH void Battle_DispatchEnemyMode(void) {
 
 /* func_801E320C */
 MATCH void Battle_EnemyModeInit(void) {
-    g_BattleCurrentEnemy->script = g_BattleEnemies - 0x60;
+    g_BattleCurrentEnemy->script = D_801EB288;
     g_Battle.choose_ending_hook  = Battle_RunDesertDefeat;
     g_Battle.end_hook            = Battle_EndDesertDefeat;
     Battle_RequestEnemyScript(0);
@@ -723,19 +723,19 @@ MATCH void Battle_EnemyDamageStart(void) {
     u16*          flags;
     s16*          pending;
 
-    D_801463DA                               = 0;
-    g_Battle.pending_status                  = 0;
-    slot                                     = SELF(PartyMember)->slot;
-    self                                     = g_BattleCurrentEnemy;
-    D_8014639C                               = g_Self;
-    g_Battle.target_record                   = &self->turn;
-    g_Battle.target                          = slot;
+    D_801463DA                                                         = 0;
+    g_Battle.pending_status                                            = 0;
+    slot                                                               = SELF(PartyMember)->slot;
+    self                                                               = g_BattleCurrentEnemy;
+    D_8014639C                                                         = g_Self;
+    g_Battle.target_record                                             = &self->turn;
+    g_Battle.target                                                    = slot;
     /* Plain pointer stores, not field stores: retail keeps each one ahead
      * of the next g_Battle.target_record reload. */
-    *(s16*)((u8*)self + 0xF8)                = 0;
-    *(s16*)((u8*)g_Battle.target_record + 6) = 0;
-    *((u8*)g_Battle.target_record + 8)       = 0;
-    g_BattleCalcStats[0]                     = g_BattleCurrentEnemy->stats;
+    *(s16*)((u8*)self + DECOMP_OFFSETOF(EnemyBattler, turn.hp_change)) = 0;
+    *(s16*)((u8*)g_Battle.target_record + 6)                           = 0;
+    *((u8*)g_Battle.target_record + 8)                                 = 0;
+    g_BattleCalcStats[0]                                               = g_BattleCurrentEnemy->stats;
     switch (LOBU(g_Battle.action_type)) {
         case BATTLE_ACTION_ATTACK:
             g_Battle.target_record->hp_change =

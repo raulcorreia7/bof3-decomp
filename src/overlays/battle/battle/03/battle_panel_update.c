@@ -191,7 +191,7 @@ MATCH void Battle_UpdateEnemyPanel(void) {
     handlers[BATTLE_PANEL_TASK->state]();
 
     task = BATTLE_PANEL_TASK;
-    cell = D_801EB35C + task->selection.slot * BATTLE_ENEMY_STRIDE;
+    cell = g_BattleEnemyBattlers[task->selection.slot - BATTLE_PARTY_CHARACTERS_COUNT].name;
     Battle_DispatchPanelTaskStep(&task->hp_bar, (cell + 0x2C), &task->max_hp, &task->hp, (cell + 0x20), &task->cursor,
                                  &task->pad_16[2], &task->w);
 
@@ -203,14 +203,14 @@ MATCH void Battle_UpdateEnemyPanel(void) {
     }
 
     slot   = BATTLE_PANEL_TASK->selection.slot - 3;
-    offset = slot * BATTLE_ENEMY_STRIDE;
+    offset = slot * sizeof(EnemyBattler);
     if (g_BattleEnemyBattlers[slot].hp < (g_BattleEnemyBattlers[slot].stats.max_hp >> 2)) {
         /* Retail reads the status through its own address, not the EnemyBattler row. */
-        flags = *(u16*)(D_801EB6B2 + offset) | 0x2000;
+        flags = *(u16*)((u8*)&g_BattleEnemyBattlers[0].status + offset) | 0x2000;
     } else {
-        flags = *(u16*)(D_801EB6B2 + offset) & 0xDFFF;
+        flags = *(u16*)((u8*)&g_BattleEnemyBattlers[0].status + offset) & 0xDFFF;
     }
-    *(u16*)(D_801EB6B2 + offset) = flags;
+    *(u16*)((u8*)&g_BattleEnemyBattlers[0].status + offset) = flags;
 }
 
 /* func_801E97A8 */
@@ -296,23 +296,23 @@ MATCH void Battle_UpdateMemberPanel(void) {
 
     handlers = g_BattleMemberPanelStepHandlers;
     handlers.steps[BATTLE_PANEL_TASK->state]();
-    cell = g_Game.members[0].chr.name + BATTLE_PANEL_TASK->selection.slot * BATTLE_PARTY_STRIDE;
+    cell = g_Game.members[0].chr.name + BATTLE_PANEL_TASK->selection.slot * sizeof(PartyMember);
     Battle_DispatchPanelTaskStep((((u8*)g_UIPanelCurrent) + 0xB), (cell + 0x1C), (((u8*)g_UIPanelCurrent) + 0x1C),
                                  (((u8*)g_UIPanelCurrent) + 0x14), (cell + 0x14), (((u8*)g_UIPanelCurrent) + 0xD),
                                  (((u8*)g_UIPanelCurrent) + 0x18), ((u8*)g_UIPanelCurrent) + 0x8);
-    cell = g_Game.members[0].chr.name + BATTLE_PANEL_TASK->selection.slot * BATTLE_PARTY_STRIDE;
+    cell = g_Game.members[0].chr.name + BATTLE_PANEL_TASK->selection.slot * sizeof(PartyMember);
     Battle_DispatchPanelTaskStep((((u8*)g_UIPanelCurrent) + 0xC), (cell + 0x1E), (((u8*)g_UIPanelCurrent) + 0x1E),
                                  (((u8*)g_UIPanelCurrent) + 0x16), (cell + 0x16), (((u8*)g_UIPanelCurrent) + 0xE),
                                  (((u8*)g_UIPanelCurrent) + 0x1A), ((u8*)g_UIPanelCurrent) + 0x9);
-    /* The chr.status view changes the schedule and size, so the flags keep the D_80145F10 address view. */
+    /* The chr.status view changes the schedule and size, so the flags keep the address view. */
     slot   = BATTLE_PANEL_TASK->selection.slot;
-    offset = slot * BATTLE_PARTY_STRIDE;
+    offset = slot * sizeof(PartyMember);
     if (g_Game.members[slot].chr.hp < (g_Game.members[slot].chr.stats.max_hp >> 2)) {
-        flags = *(u16*)(D_80145F10 + offset) | 0x2000;
+        flags = *(u16*)((u8*)&g_Game.members[0].chr.status + offset) | 0x2000;
     } else {
-        flags = *(u16*)(D_80145F10 + offset) & 0xDFFF;
+        flags = *(u16*)((u8*)&g_Game.members[0].chr.status + offset) & 0xDFFF;
     }
-    *(u16*)(D_80145F10 + offset) = flags;
+    *(u16*)((u8*)&g_Game.members[0].chr.status + offset) = flags;
 }
 
 /* loads the active menu panel's gauge fraction and caps for both

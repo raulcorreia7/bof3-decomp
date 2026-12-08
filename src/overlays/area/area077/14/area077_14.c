@@ -1107,7 +1107,7 @@ MATCH static void Area_LighthouseInitActor4C(void) {
 MATCH static void func_801F60C4(void) {
     AreaLoad*    load;
     ScriptState* state;
-    u8*          table;
+    u8**         table;
     u8*          base;
     u8*          entry;
     u8           index;
@@ -1117,8 +1117,8 @@ MATCH static void func_801F60C4(void) {
 
     state = g_ScriptState;
     load  = g_AreaLoads[g_GameArea.area_id];
-    table = load->scripts;
-    base  = *(u8**)(table + state->script_index * 4);
+    table = (u8**)load->scripts;
+    base  = table[state->script_index];
     entry = base + state->cursor;
     index = entry[2];
     if (func_801FD34C(state, D_801F6B60[index][0], D_801F6B60[index][1], 0x40, -0x400, 4, 0)) {

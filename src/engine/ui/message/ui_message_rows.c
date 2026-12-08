@@ -1,7 +1,6 @@
 /* The message preset and text rows and the cursors. */
 #include "engine/slus/slus.h"
 
-/* The front-end state block shares its base with the cursor word at 0x00; retail addresses the row selector and count from there at +0x15/+0x16. */
 typedef struct {
     u8 row;
     s8 count;
@@ -22,7 +21,8 @@ MATCH void UI_MessageDrawPresetRows(void) {
     cursor = *(u8**)state;
     i      = 0;
     if (g_UIMessageWindow.last_row >= 0) {
-        rowp = (PanelRowIndex*)(state + 0x15);
+        rowp = (PanelRowIndex*)(state + (DECOMP_OFFSETOF(MessageState, window.panel_index) -
+                                         DECOMP_OFFSETOF(MessageState, cursor)));
         do {
             row          = rowp->row;
             table_offset = row * 6;

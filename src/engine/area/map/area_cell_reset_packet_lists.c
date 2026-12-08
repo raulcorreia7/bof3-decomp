@@ -14,7 +14,7 @@ MATCH void Area_CellResetPacketLists(void) {
 
     row        = 0;
     level      = g_GfxBufferIndex & BYTE_MASK;
-    base       = (u8*)&D_80142CC0;
+    base       = (u8*)g_AreaCellPacketLists;
     row_offset = 0;
     do {
         column        = 0;
@@ -22,10 +22,10 @@ MATCH void Area_CellResetPacketLists(void) {
         do {
             address = column_offset << (sizeof(AreaCellPacketList) == 16 ? 4 : 3);
             column++;
-            slot                          = address + row_offset;
-            address                       = address + (uptr)base;
-            *(P_TAG**)(D_80142CC4 + slot) = (P_TAG*)(row_offset + address);
-            *(P_TAG**)(D_80142CC0 + slot) = NULL;
+            slot                                                      = address + row_offset;
+            address                                                   = address + (uptr)base;
+            *(P_TAG**)((u8*)&g_AreaCellPacketLists[0][0].tail + slot) = (P_TAG*)(row_offset + address);
+            *(P_TAG**)((u8*)&g_AreaCellPacketLists[0][0].head + slot) = NULL;
             column_offset += 2;
         } while (column < 2);
         row++;

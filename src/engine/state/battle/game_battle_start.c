@@ -17,11 +17,11 @@ MATCH void Game_BattleQueueEncounterTurns(void) {
     if (count <= index) {
         return;
     }
-    work = (u8*)g_Game.members + index * BATTLE_PARTY_STRIDE;
+    work = (u8*)g_Game.members + index * sizeof(PartyMember);
     do {
         SELF_SET(work);
         SELF(Actor)->param.value = Actor_GetTurnStep(s_BattleScrollFacings[g_Battle.scroll_dir]);
-        work += BATTLE_PARTY_STRIDE;
+        work += sizeof(PartyMember);
         index += 1;
     } while (index < g_Game.party_size);
 }
@@ -59,7 +59,7 @@ MATCH bool Game_BattleLoadPartyScripts(void) {
 scan_loop:
     if ((&D_80145E9B)[scan] == 0) {
         slot++;
-        scan += BATTLE_PARTY_STRIDE;
+        scan += sizeof(PartyMember);
         if (slot < count) {
             goto scan_loop;
         }
@@ -94,7 +94,7 @@ scan_loop:
             }
             Script_AnimStepLoop();
         }
-        off += BATTLE_PARTY_STRIDE;
+        off += sizeof(PartyMember);
     } while (++slot < g_Game.party_size);
     return 0;
 phase2:
@@ -123,7 +123,7 @@ phase2:
             destination[index] = source[index];
             index++;
         } while (index < 32);
-        off += BATTLE_PARTY_STRIDE;
+        off += sizeof(PartyMember);
         Actor_SetSemiTransparent();
         SELF(Actor)->param.value    = 0;
         SELF(Actor)->tint.rgb.r     = neg;
@@ -253,7 +253,7 @@ MATCH void Game_BattlePlaceMembers(void) {
             else
                 Script_Select(g_Battle.scroll_dir);
             tab += 8;
-            rec_off += BATTLE_PARTY_STRIDE;
+            rec_off += sizeof(PartyMember);
         } while (++count < g_Game.party_size);
     }
 }
@@ -299,7 +299,7 @@ MATCH bool Game_BattleIsPartyInPlace(void) {
         return 1;
     }
     for (i = 0; i < g_Game.party_size; i++) {
-        work        = (u8*)g_Game.members + i * BATTLE_PARTY_STRIDE;
+        work        = (u8*)g_Game.members + i * sizeof(PartyMember);
         g_GameState = work;
         SELF_SET(work);
         for (j = 0; j < BATTLE_PARTY_CHARACTERS_COUNT; j++) {
@@ -351,7 +351,7 @@ MATCH void Game_BattleScrollToLeader(void) {
             temp = ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + src))->y.fixed;
             ((PartyMember*)((u8*)g_Game.members + dest))->pos.y.fixed = temp;
             src += 2 * sizeof(s32);
-            dest += BATTLE_PARTY_STRIDE;
+            dest += sizeof(PartyMember);
         } while (index < count);
     }
     index = 0;
@@ -363,14 +363,14 @@ MATCH void Game_BattleScrollToLeader(void) {
     loop:
         if (key != (&g_Game.members[0].chr.character_id)[dest]) {
             index++;
-            dest += BATTLE_PARTY_STRIDE;
+            dest += sizeof(PartyMember);
             if (index < src) {
                 goto loop;
             }
         }
     }
     if (!(g_Battle.outcome.options & BATTLE_OPT_KEEP_SCROLL)) {
-        member_offset     = index * BATTLE_PARTY_STRIDE;
+        member_offset     = index * sizeof(PartyMember);
         px                = &g_AreaScrollTargetX;
         dx                = *px;
         x                 = *((s32*)((u8*)&g_Game.members[0].pos.x.fixed + member_offset));
@@ -406,7 +406,7 @@ MATCH void Game_BattleRunPartyAnims(void) {
 
     i = 0;
     while (i < g_PartySize) {
-        work        = (u8*)g_Game.members + i * BATTLE_PARTY_STRIDE;
+        work        = (u8*)g_Game.members + i * sizeof(PartyMember);
         g_GameState = work;
         SELF_SET(work);
         Script_AnimStepLoop();
@@ -527,7 +527,7 @@ MATCH void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode
             SELF(Actor)->scale_flag                                                = 0;
             SELF(Actor)->direction = s_BattleScrollFacings[g_Battle.scroll_dir];
             Script_Request(SELF(Actor)->direction);
-            offset += BATTLE_PARTY_STRIDE;
+            offset += sizeof(PartyMember);
             count += 1;
         } while (count < g_Game.party_size);
     }
@@ -650,9 +650,9 @@ MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
                         SELF(Actor)->clut_select = (SELF(Actor)->vars[2] + 0x78);
                         GFX_PaletteLoad((SELF(Actor)->vars[2] << 6) + GAME_PALETTE_STAGE, 0);
                     }
-                    mask += BATTLE_PARTY_STRIDE;
-                    work += BATTLE_PARTY_STRIDE;
-                    off += BATTLE_PARTY_STRIDE;
+                    mask += sizeof(PartyMember);
+                    work += sizeof(PartyMember);
+                    off += sizeof(PartyMember);
                     i++;
                 } while (i < g_Game.party_size);
             }
@@ -765,7 +765,7 @@ MATCH static void func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index) {
             g_Game.members[0].pos.y.fixed = y + D_801CD47C[(anchor_index & BYTE_MASK) >> 1].y;
         }
         g_Game.members[0].facing = anchor_index;
-        for (i = 1, off = BATTLE_PARTY_STRIDE; i < count; i++, off += BATTLE_PARTY_STRIDE) {
+        for (i = 1, off = sizeof(PartyMember); i < count; i++, off += sizeof(PartyMember)) {
             /* FAKE: allocation-steering copy into dead y. */
             y = off;
             if ((&g_Game.members[0].speed)[y] != 0) {
@@ -905,7 +905,7 @@ MATCH static s32 func_801C0E48(void) {
         state  = &D_80146262;
         count  = *state;
         next   = count + 1;
-        record = &((u8*)g_Game.members)[count * BATTLE_PARTY_STRIDE];
+        record = &((u8*)g_Game.members)[count * sizeof(PartyMember)];
         SELF_SET(record);
         g_Game.current = record;
         *state         = next;

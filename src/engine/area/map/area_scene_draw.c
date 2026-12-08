@@ -247,7 +247,11 @@ MATCH void Area_DrawGridActors(void) {
                     panel = rows;
                     rows++;
                     D_80147D08[panel].primitive = obj;
-                    D_80147D0C[panel].depth     = ((Actor*)obj)->screen_depth | WORD_SIGN_BIT;
+                    if (sizeof(PanelSortItem) == 0xC) {
+                        D_80147D0C[panel].depth = ((Actor*)obj)->screen_depth | WORD_SIGN_BIT;
+                    } else {
+                        *(s32*)&D_80147D08[panel].z = ((Actor*)obj)->screen_depth | WORD_SIGN_BIT;
+                    }
                 }
                 actor += 1;
 #ifdef AVOID_UB
@@ -268,7 +272,7 @@ MATCH void Area_DrawGridActors(void) {
             if (rows > 0) {
                 limit = rows;
                 do {
-                    if (D_80147D0C[row].depth < 0) {
+                    if ((sizeof(PanelSortItem) == 0xC ? D_80147D0C[row].depth : *(s32*)&D_80147D08[row].z) < 0) {
                         if (g_AreaDrawFlags & AREA_DRAW_NEGATIVE_DEPTH) {
                             SELF_SET(D_80147D08[row].primitive);
                             Area_DrawObjectSprite();

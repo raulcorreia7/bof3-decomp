@@ -161,28 +161,6 @@
 
 /* Types. */
 
-/* The text, panel and cue handlers share this state block. */
-typedef struct MenuState {
-    Vec2U16 text;
-    Vec2U16 origin;
-    u8      step_id;         /* 0x08 */
-    u8      panel_index;     /* 0x09 */
-    s8      last_row;        /* 0x0A */
-    s8      selection_index; /* 0x0B */
-    s16     cue_counter;     /* 0x0C */
-    s16     cue_timer;       /* 0x0E */
-} MenuState;
-
-ASSERT_OFFSET(MenuState, text, 0x00);
-ASSERT_OFFSET(MenuState, origin, 0x04);
-ASSERT_OFFSET(MenuState, step_id, 0x08);
-ASSERT_OFFSET(MenuState, panel_index, 0x09);
-ASSERT_OFFSET(MenuState, last_row, 0x0A);
-ASSERT_OFFSET(MenuState, selection_index, 0x0B);
-ASSERT_OFFSET(MenuState, cue_counter, 0x0C);
-ASSERT_OFFSET(MenuState, cue_timer, 0x0E);
-ASSERT_SIZE(MenuState, 0x10);
-
 /* The spill offsets and the 0x40 extent are retail reads: the decoder stores s0-s7 with `sw s0..s7, 0x20..0x3C($t0)` on the context base. */
 typedef struct EMIDecodeContext {
     u8* dest;       /* 0x00 decompressed output cursor */
@@ -694,7 +672,15 @@ extern u8*                     g_ItemCategoryCounts[];
 /* Ability elements and flags share a 16-bit mask in this image. */
 extern u16                     D_801CA71C;
 /* Not volatile: 37 matched SLUS readers keep the pointer in a register across a block (func_8015AD00 at +0xBC), and a volatile cell adds a reload there. */
+extern u8                      D_800B0180;
+extern u8                      D_800B2088;
+extern u8                      D_80199558;
+extern u8                      D_801D2F9C;
+extern u8                      D_801E27BC;
+extern u8                      D_801E8D14;
+extern u8                      D_801E9074;
 extern u8                      D_801EFEFC;
+extern u8                      D_801EFD98;
 extern u8                      D_801F016C;
 extern u8                      D_801F0488;
 extern u8                      D_801F0778;
@@ -930,6 +916,8 @@ void                              UI_MessageChoiceRampUpdate(void);
 extern void                       UI_MessageChoiceRampBegin(void);
 /* func_80151B50 */
 extern void                       UI_MessageChoiceRampStep(void);
+/* func_80151C00 */
+void                              UI_MessageChoiceBob(void);
 /* func_80151D3C */
 void                              UI_MessageChoiceShiftUpdate(void);
 /* func_80151D8C */

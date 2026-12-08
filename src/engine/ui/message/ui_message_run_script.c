@@ -1,10 +1,10 @@
 #include "engine/slus/slus.h"
 
-/* The channel record at g_UIWindowChannel is addressed by byte offsets from its flag halfword: +0 flags, +2 a result byte, +3 a repeat count, +0xC the script cursor, +0x10 the return cursor. */
-#define CHAN_CURSOR(base)  (*(u8**)((base) + 0xC))
-#define CHAN_RETURN(base)  (*(u8**)((base) + 0x10))
+#define MS_DELTA(from, to) ((s32)DECOMP_OFFSETOF(MessageState, to) - (s32)DECOMP_OFFSETOF(MessageState, from))
+#define CHAN_CURSOR(base)  (*(u8**)((base) + MS_DELTA(flags, cursor)))
+#define CHAN_RETURN(base)  (*(u8**)((base) + MS_DELTA(flags, return_cursor)))
 #define CHAN_FLAGS(base)   (*(u16*)(base))
-#define CHAN_STATE(base)   ((base)[-4])
+#define CHAN_STATE(base)   ((base)[MS_DELTA(flags, state)])
 /* the halfword at a byte offset from a script or channel byte pointer */
 #define HALF_AT(base, off) (*(u16*)((base) + (off)))
 
@@ -24,6 +24,7 @@ MATCH void UI_MessageRunScript(void) {
     u8*  step_cursor;
     u8*  pair_cursor;
     u8*  entry_cursor;
+    u32  base_off;
     u8*  base8;
     u8   entry;
     u8   hi;
@@ -34,15 +35,15 @@ MATCH void UI_MessageRunScript(void) {
     u16  timer_flags;
 
     loop = 1;
-    chan = (u8*)&g_UIMessageState + 4;
-    s5   = (u8**)(chan + 0xC);
-    s4   = chan + 2;
-    s2   = chan + 0x20;
-    s3   = chan - 2;
+    chan = (u8*)&g_UIMessageState.flags;
+    s5   = &g_UIMessageState.cursor;
+    s4   = &g_UIMessageState.count;
+    s2   = &g_UIMessageState.window.step_id;
+    s3   = &g_UIMessageState.choice_mode;
     do {
         flags = CHAN_FLAGS(chan);
         if (flags & FRONTEND_FLAG_TIMER_ACTIVE) {
-            if (--chan[3] == 0) {
+            if (--chan[MS_DELTA(flags, return_count)] == 0) {
                 CHAN_FLAGS(chan)  = flags & ~FRONTEND_FLAG_TIMER_ACTIVE;
                 CHAN_CURSOR(chan) = CHAN_RETURN(chan) + 1;
             }
@@ -71,15 +72,15 @@ MATCH void UI_MessageRunScript(void) {
                 }
                 break;
             case STRING_BOXEND:
-                step_cursor       = *(u8**)(s4 + 0xA);
-                loop              = 0;
-                *(u8**)(s4 + 0xA) = step_cursor + 1;
-                s4[0]             = step_cursor[1];
-                s4[-6]            = 7;
+                step_cursor                           = *(u8**)(s4 + MS_DELTA(count, cursor));
+                loop                                  = 0;
+                *(u8**)(s4 + MS_DELTA(count, cursor)) = step_cursor + 1;
+                s4[0]                                 = step_cursor[1];
+                s4[MS_DELTA(count, state)]            = 7;
                 break;
             case STRING_GAP:
-                loop   = 0;
-                s4[-6] = 1;
+                loop                       = 0;
+                s4[MS_DELTA(count, state)] = 1;
                 s4[0] += 8;
                 break;
             case STRING_PAGE:
@@ -87,20 +88,20 @@ MATCH void UI_MessageRunScript(void) {
                 loop                   = 0;
                 break;
             case STRING_CHOICE:
-                pair_cursor        = *(u8**)(s2 - 0x14);
-                *(u8**)(s2 - 0x14) = pair_cursor + 1;
-                count              = pair_cursor[1];
-                *(u8**)(s2 - 0x14) = pair_cursor + 3;
-                p                  = g_UIMessageState.cursor;
-                s2[0]              = count;
-                s2[2]              = (*p & 0xF) - 1;
-                loop               = 0;
-                hi                 = *p >> 4;
-                s2[1]              = hi;
+                pair_cursor                                    = *(u8**)(s2 + MS_DELTA(window.step_id, cursor));
+                *(u8**)(s2 + MS_DELTA(window.step_id, cursor)) = pair_cursor + 1;
+                count                                          = pair_cursor[1];
+                *(u8**)(s2 + MS_DELTA(window.step_id, cursor)) = pair_cursor + 3;
+                p                                              = g_UIMessageState.cursor;
+                s2[0]                                          = count;
+                s2[2]                                          = (*p & 0xF) - 1;
+                loop                                           = 0;
+                hi                                             = *p >> 4;
+                s2[1]                                          = hi;
                 if (hi == 0) {
-                    s2[-0x24] = 5;
+                    s2[MS_DELTA(window.step_id, state)] = 5;
                 } else {
-                    s2[-0x24] = 4;
+                    s2[MS_DELTA(window.step_id, state)] = 4;
                 }
                 break;
             case STRING_VAR:
@@ -108,39 +109,39 @@ MATCH void UI_MessageRunScript(void) {
                 next7             = CHAN_CURSOR(chan) + 1;
                 CHAN_CURSOR(chan) = next7;
                 CHAN_FLAGS(chan) |= FRONTEND_FLAG_TIMER_ACTIVE;
-                CHAN_RETURN(chan) = next7;
-                block             = *g_UIMessageState.cursor;
-                chan[3]           = 0x21;
-                CHAN_CURSOR(chan) = (u8*)&D_801490D7 + (block << 5);
+                CHAN_RETURN(chan)                   = next7;
+                block                               = *g_UIMessageState.cursor;
+                chan[MS_DELTA(flags, return_count)] = 0x21;
+                CHAN_CURSOR(chan)                   = (u8*)&D_801490D7 + (block << 5);
                 break;
             case STRING_GOTO:
                 CHAN_FLAGS(chan) |= FRONTEND_FLAG_TIMER_ACTIVE;
-                CHAN_RETURN(chan) = CHAN_CURSOR(chan);
-                idx               = g_CharSlot[g_Game.members[0].chr.character_id];
-                loop              = 0;
-                chan[3]           = 6;
-                CHAN_CURSOR(chan) = (u8*)&D_80144967 + idx * PARTY_RECORD_STRIDE;
+                CHAN_RETURN(chan)                   = CHAN_CURSOR(chan);
+                idx                                 = g_CharSlot[g_Game.members[0].chr.character_id];
+                loop                                = 0;
+                chan[MS_DELTA(flags, return_count)] = 6;
+                CHAN_CURSOR(chan)                   = (u8*)&D_80144967 + idx * PARTY_RECORD_STRIDE;
                 break;
             case STRING_INSERT:
                 loop              = 0;
                 next4             = CHAN_CURSOR(chan) + 1;
                 CHAN_CURSOR(chan) = next4;
                 CHAN_FLAGS(chan) |= FRONTEND_FLAG_TIMER_ACTIVE;
-                CHAN_RETURN(chan) = next4;
-                idx               = *g_UIMessageState.cursor;
-                chan[3]           = 6;
-                CHAN_CURSOR(chan) = (u8*)&D_80144967 + idx * PARTY_RECORD_STRIDE;
+                CHAN_RETURN(chan)                   = next4;
+                idx                                 = *g_UIMessageState.cursor;
+                chan[MS_DELTA(flags, return_count)] = 6;
+                CHAN_CURSOR(chan)                   = (u8*)&D_80144967 + idx * PARTY_RECORD_STRIDE;
                 break;
             case STRING_STYLE:
-                entry_cursor      = *(u8**)(s3 + 0xE);
-                *(u8**)(s3 + 0xE) = entry_cursor + 1;
-                p                 = g_UIMessageState.cursor;
-                entry             = D_8017F5B8[entry_cursor[1]].mode;
-                s3[1]             = 0;
-                s3[-1]            = 0;
-                s3[0]             = entry;
-                HALF_AT(s3, 8)    = D_8017F5B8[*p].timer;
-                HALF_AT(s3, 0x26) = (s8)D_8017F5B8[*p].scroll_delta;
+                entry_cursor                                           = *(u8**)(s3 + MS_DELTA(choice_mode, cursor));
+                *(u8**)(s3 + MS_DELTA(choice_mode, cursor))            = entry_cursor + 1;
+                p                                                      = g_UIMessageState.cursor;
+                entry                                                  = D_8017F5B8[entry_cursor[1]].mode;
+                s3[MS_DELTA(choice_mode, choice_step)]                 = 0;
+                s3[MS_DELTA(choice_mode, step)]                        = 0;
+                s3[0]                                                  = entry;
+                HALF_AT(s3, MS_DELTA(choice_mode, choice_timer))       = D_8017F5B8[*p].timer;
+                HALF_AT(s3, MS_DELTA(choice_mode, window.cue_counter)) = (s8)D_8017F5B8[*p].scroll_delta;
                 break;
             case STRING_COLOR:
             case STRING_BOX:
@@ -149,17 +150,18 @@ MATCH void UI_MessageRunScript(void) {
             case STRING_LINK:
                 timer_flags = CHAN_FLAGS(chan);
                 p           = CHAN_CURSOR(chan);
-                base8       = (u8*)(uptr)D_80010004;
+                base_off    = D_80010004;
+                FAKE_BARRIER();
                 timer_flags |= FRONTEND_FLAG_TIMER_ACTIVE;
                 p += 1;
-                CHAN_FLAGS(chan)  = timer_flags;
-                CHAN_CURSOR(chan) = p;
-                CHAN_RETURN(chan) = p;
-                v                 = *g_UIMessageState.cursor;
-                base8             = MEM_PTR(u8, (u32)(uptr)base8 + SLUS_LOAD_ADDRESS);
-                CHAN_CURSOR(chan) = base8;
-                CHAN_CURSOR(chan) = base8 + HALF_AT(g_UIMessageState.cursor, v * 2);
-                chan[3]           = 0x11;
+                CHAN_FLAGS(chan)                    = timer_flags;
+                CHAN_CURSOR(chan)                   = p;
+                CHAN_RETURN(chan)                   = p;
+                v                                   = *g_UIMessageState.cursor;
+                base8                               = MEM_PTR(u8, base_off + SLUS_LOAD_ADDRESS);
+                CHAN_CURSOR(chan)                   = base8;
+                CHAN_CURSOR(chan)                   = base8 + HALF_AT(g_UIMessageState.cursor, v * 2);
+                chan[MS_DELTA(flags, return_count)] = 0x11;
                 break;
             case STRING_STYLE_ALT:
             case STRING_WAIT:
@@ -173,14 +175,14 @@ MATCH void UI_MessageRunScript(void) {
             default:
                 if (!(CHAN_FLAGS(chan) & FRONTEND_FLAG_NO_INPUT_WAIT)) {
                     if (g_PadStates[0].held & g_InputMasks[MESSAGE_INPUT_SPEED_UP]) {
-                        chan[2] = D_8017F5B4[g_SaveData.message_speed];
+                        chan[MS_DELTA(flags, count)] = D_8017F5B4[g_SaveData.message_speed];
                     } else {
-                        chan[2] = D_8017F5B4[g_SaveData.message_speed + 1];
+                        chan[MS_DELTA(flags, count)] = D_8017F5B4[g_SaveData.message_speed + 1];
                     }
                     if (CHAN_FLAGS(chan) & FRONTEND_FLAG_FORCE_STEP) {
-                        chan[2] = 3;
+                        chan[MS_DELTA(flags, count)] = 3;
                     }
-                    if (chan[2] == 0) {
+                    if (chan[MS_DELTA(flags, count)] == 0) {
                         CHAN_STATE(chan) = 0;
                     } else {
                         CHAN_STATE(chan) = 1;

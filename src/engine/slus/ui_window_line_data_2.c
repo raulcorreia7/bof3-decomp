@@ -30,8 +30,8 @@ const ModeHandlers6 g_UIMessageChoiceModeHandlers = {
     {
      UI_MessageChoiceIdle, UI_MessageUpdateChoice,
      UI_MessageChoiceRampUpdate, UI_MessageChoiceRampUpdate,
-     (Callback)0x80151C00u,
-     UI_MessageChoiceShiftUpdate, }
+     UI_MessageChoiceBob, UI_MessageChoiceShiftUpdate,
+     }
 };
 
 const StepHandlers16 g_UIMessageStepHandlers = {
@@ -49,14 +49,14 @@ const StepHandlers16 g_UIMessageStepHandlers = {
 
 const CallbackHandlers9 g_UIPanels = {
     {
-     UI_MessageUpdatePanel, (Callback)0x801D2F9Cu,
-     (Callback)0x80199558u,
-     (Callback)0x801E9074u,
-     (Callback)0x801EFD98u,
-     (Callback)0x800B0180u,
-     (Callback)0x801E8D14u,
-     (Callback)0x801E27BCu,
-     (Callback)0x800B2088u,
+     UI_MessageUpdatePanel, (Callback)&D_801D2F9C,
+     (Callback)&D_80199558,
+     (Callback)&D_801E9074,
+     (Callback)&D_801EFD98,
+     (Callback)&D_800B0180,
+     (Callback)&D_801E8D14,
+     (Callback)&D_801E27BC,
+     (Callback)&D_800B2088,
      }
 };
 

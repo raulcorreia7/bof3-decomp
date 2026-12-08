@@ -60,7 +60,7 @@ MATCH void UI_MessageChoiceRampStep(void) {
 /* Steps the menu cursor bob and its blink timer. */
 /* UI_MessageChoiceBob */
 /* func_80151C00 */
-MATCH static void UI_MessageChoiceBob(void) {
+MATCH void UI_MessageChoiceBob(void) {
     s8  pos;
     u16 timer;
     u8* step = &g_UIMessageChoiceStep;

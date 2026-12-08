@@ -49,31 +49,54 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
         56 * 6 * 8,
         "exe/slus_004_22",
     ),
-    "g_AreaCellPackets": ("u32[12]", 0x30, "exe/slus_004_22"),
     "g_SysThreads": ("Thread[4]", 0x200, "exe/slus_004_22"),
+    "g_SysCurrentThread": ("Thread*", 4, "exe/slus_004_22"),
     "g_GfxBuffers": ("GfxFrame[2]", 0x120, "exe/slus_004_22"),
+    "g_GfxCurrentBuffer": ("GfxFrame*", 4, "exe/slus_004_22"),
     "g_ScrollActor": ("ScrollActor", 0x80, "exe/slus_004_22"),
     "g_SpawnedActors": ("SpawnedActor[20]", 20 * 0x74, "exe/slus_004_22"),
     "g_GfxOTHeads": ("u32*[8]", 0x20, "exe/slus_004_22"),
+    "g_GfxPrimCursor": ("u8*", 4, "exe/slus_004_22"),
+    "g_SceneActorDefs": ("struct AreaActorDef*", 4, "exe/slus_004_22"),
+    "g_SysSectorBuffer": ("void*", 4, "exe/slus_004_22"),
+    "g_GfxUploadCursor": ("u8*", 4, "exe/slus_004_22"),
     "g_PaletteFades": ("PaletteFade[16]", 0x180, "exe/slus_004_22"),
     "g_PaletteAnimations": ("GraphicsPaletteAnimation[8]", 0x80, "exe/slus_004_22"),
     "g_Game": ("GameState", 0x41C, "exe/slus_004_22"),
     "g_Battle": ("BattleState", 0xFC, "exe/slus_004_22"),
+    "g_EmiHeaderEntryCount": ("u32*", 4, "exe/slus_004_22"),
+    "g_SceneFlags": ("u32*", 4, "exe/slus_004_22"),
+    "g_CurrentActor": ("Actor*", 4, "exe/slus_004_22"),
     "g_ActorPool": ("ActorPool", 34 * 0x98, "exe/slus_004_22"),
     "D_80147CFC": ("PanelSortItem[65]", 65 * 0x0C, "exe/slus_004_22"),
+    "g_ScriptActor": ("Actor*", 4, "exe/slus_004_22"),
+    "g_ScriptState": ("ScriptState*", 4, "exe/slus_004_22"),
+    "g_AreaDrawActors": ("Actor*[30]", 30 * 4, "exe/slus_004_22"),
+    "g_AreaGridActors": ("sptr[40]", 40 * 4, "exe/slus_004_22"),
     "g_UIPanelTasks": ("MenuPanelTask[22]", 0x318, "exe/slus_004_22"),
+    "g_UIPanelCurrent": ("MenuPanelTask*", 4, "exe/slus_004_22"),
     "g_UIMessageState": ("MessageState", 0x30, "exe/slus_004_22"),
+    "g_AreaMap": ("AreaMap", 0x0C, "exe/slus_004_22"),
     "g_AreaCellDrawHandlers": ("CellDrawCallback[77]", 77 * 4, "exe/slus_004_22"),
     "g_BundleOpcodes": ("BundleOpcodeCallback[7]", 7 * 4, "exe/slus_004_22"),
     "g_AreaLoads": ("void* const[200]", 200 * 4, "exe/slus_004_22"),
     "D_80181E40": ("ScriptList[15]", 15 * 8, "exe/slus_004_22"),
     "g_ScenarioHandlers": ("Callback[20]", 20 * 4, "emi/etc/game/00"),
     "g_SceneObjects": ("SceneActorCallback[66]", 66 * 4, "emi/etc/game/00"),
+    "g_BattleActorTurn": ("BattleTurn*", 4, "emi/battle/battle/03"),
+    "D_801EB4DC": ("BattleEventSlot*", 4, "emi/battle/battle/03"),
+    "g_BattleEffectBattler": ("PartyMember*", 4, "emi/battle/battle/03"),
+    "g_BattleCurrentEnemy": ("EnemyBattler*", 4, "emi/battle/battle/03"),
+    "g_BattleEnemyBattlers": ("EnemyBattler[8]", 8 * 0x118, "emi/battle/battle/03"),
+    "D_801EC2E0": ("BattleEffect*", 4, "emi/battle/battle/03"),
+    "g_BattleEffects": ("BattleEffect[48]", 48 * 0x78, "emi/battle/battle/03"),
 }
 
 _GROWN_FIXED_ADDRS: dict[str, int] = {
     "D_80147CFC": 0x80147CFC,
     "D_80181E40": 0x80181E40,
+    "D_801EB4DC": 0x801EB4DC,
+    "D_801EC2E0": 0x801EC2E0,
 }
 
 _ACTOR_BASE_OFFSETS: dict[int, str] = {
@@ -327,14 +350,26 @@ _MESSAGE_STATE_OFFSETS: dict[int, str] = {
     0x03: "choice_step",
     0x04: "flags",
     0x06: "count",
-    0x07: "pad_07",
+    0x07: "return_count",
     0x08: "request",
     0x0A: "choice_timer",
     0x0C: "entry",
     0x10: "cursor",
+    0x14: "return_cursor",
     0x18: "phase",
     0x19: "index",
-    0x28: "scroll",
+    0x1A: "dx",
+    0x1B: "dy",
+    0x1C: "window.text.x",
+    0x1E: "window.text.y",
+    0x20: "window.origin.x",
+    0x22: "window.origin.y",
+    0x24: "window.step_id",
+    0x25: "window.panel_index",
+    0x26: "window.last_row",
+    0x27: "window.selection_index",
+    0x28: "window.cue_counter",
+    0x2A: "window.cue_timer",
     0x2E: "panel_placement",
     0x2F: "pad_2F",
 }
@@ -394,13 +429,6 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
                 f"g_AreaCellPacketLists[{row}][{col}].tail",
                 None,
             )
-    # g_AreaCellPackets (0x80143740..0x80143770)
-    if 0x80143740 <= addr < 0x80143770:
-        idx, sub = divmod(addr - 0x80143740, 0x08)
-        if sub == 0:
-            return "g_AreaCellPackets", f"g_AreaCellPackets[{idx}].head", None
-        if sub == 4:
-            return "g_AreaCellPackets", f"g_AreaCellPackets[{idx}].tail", None
     # g_SysThreads[4] (0x80143B40..0x80143D40)
     if 0x80143B40 <= addr < 0x80143D40:
         idx, sub = divmod(addr - 0x80143B40, 0x80)
@@ -513,12 +541,16 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
         member = _MESSAGE_STATE_OFFSETS.get(sub)
         if member is not None:
             return "g_UIMessageState", f"g_UIMessageState.{member}", None
-        if 0x14 <= sub < 0x18:
-            return "g_UIMessageState", f"g_UIMessageState.pad_14[{sub - 0x14}]", None
-        if 0x1A <= sub < 0x28:
-            return "g_UIMessageState", f"g_UIMessageState.pad_1A[{sub - 0x1A}]", None
-        if 0x2A <= sub < 0x2E:
-            return "g_UIMessageState", f"g_UIMessageState.pad_2A[{sub - 0x2A}]", None
+        if 0x2C <= sub < 0x2E:
+            return "g_UIMessageState", f"g_UIMessageState.pad_2C[{sub - 0x2C}]", None
+    # g_AreaDrawActors[30] (0x80148214..0x8014828C)
+    if 0x80148214 <= addr < 0x8014828C and (addr - 0x80148214) % 4 == 0:
+        idx = (addr - 0x80148214) // 4
+        return "g_AreaDrawActors", f"g_AreaDrawActors[{idx}]", idx
+    # g_AreaGridActors[40] (0x8014828C..0x8014832C)
+    if 0x8014828C <= addr < 0x8014832C and (addr - 0x8014828C) % 4 == 0:
+        idx = (addr - 0x8014828C) // 4
+        return "g_AreaGridActors", f"g_AreaGridActors[{idx}]", idx
     # g_BundleOpcodes[7] (0x8017F8F0..0x8017F90C)
     if 0x8017F8F0 <= addr < 0x8017F90C and (addr - 0x8017F8F0) % 4 == 0:
         idx = (addr - 0x8017F8F0) // 4
@@ -548,6 +580,8 @@ def _aliases(root: Path, tables: dict) -> dict[str, dict[str, object]]:
             if key in out:
                 continue
             parent = e.field.split(".", 1)[0].split("[", 1)[0]
+            if parent not in _GROWN_GLOBAL_SPECS:
+                continue
             out[key] = {
                 "addr": e.addr,
                 "field": e.field,
@@ -611,7 +645,7 @@ def _grown_globals(tables: dict) -> list[dict[str, object]]:
         return []
     by_target = {
         t: {e.name: e for e in tables.get(t, ())}
-        for t in ("exe/slus_004_22", "emi/etc/game/00")
+        for t in ("exe/slus_004_22", "emi/etc/game/00", "emi/battle/battle/03")
     }
     out: list[dict[str, object]] = []
     for name, (c_type, fallback_size, target) in _GROWN_GLOBAL_SPECS.items():
@@ -685,13 +719,14 @@ def _code_trampolines(root: Path) -> list[list[int | str]]:
     sources = (
         ("src/engine/game/00/data.c", "g_SceneObjects"),
         ("src/engine/slus/actor_owner_run_data_2.c", "g_AreaCellDrawHandlers"),
+        ("src/engine/slus/ui_window_line_data_2.c", "g_UIPanels"),
     )
     for rel, arr_name in sources:
         p = root / rel
         if not p.is_file():
             continue
         text = p.read_text(errors="replace")
-        m = re.search(rf"\b{arr_name}\[\d*\]\s*=\s*\{{([^}}]+)\}};", text, re.S)
+        m = re.search(rf"\b{arr_name}(?:\[\d*\])?\s*=\s*\{{(.*?)\}};", text, re.S)
         if not m:
             continue
         for sym in re.findall(r"&(D_[0-9A-F]{8})\b", m.group(1)):
@@ -709,6 +744,8 @@ def _check_grown_span_coverage(
         (str(g["name"]), int(g["addr"]), int(g["size"]))  # type: ignore[arg-type]
         for g in grown_globals
         if int(g["size"]) > 0  # type: ignore[arg-type]
+        and _GROWN_GLOBAL_SPECS.get(str(g["name"]), ("", 0, ""))[2]
+        in ("exe/slus_004_22", "emi/etc/game/00")
     ]
     seen: set[int] = set()
     for base in (root / "src", root / "include"):
@@ -730,6 +767,13 @@ def _check_grown_span_coverage(
                     f"port-manifest: D_{addr:08X} lies inside grown global {name} (+0x{addr - start:X}) with no alias"
                 )
                 break
+    grown_names = {str(g["name"]) for g in grown_globals}
+    for key, entry in sorted(aliases.items()):
+        parent = str(entry.get("parent", ""))
+        if parent and parent not in grown_names:
+            missing.append(
+                f"port-manifest: alias {key} ({entry.get('symbol', '')}) references parent {parent!r} not in grown_globals"
+            )
     return missing
 
 

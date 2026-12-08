@@ -253,8 +253,8 @@ MATCH static void Boss_StepDiveCharge(void) {
             SELF(PartyMember)->header.step++;
         }
     } else {
-        func_800AF2B4((BattleRange*)&g_BattleEnemies[*type * BATTLE_ENEMY_STRIDE], 0x50);
-        if (Battle_IsInRangeDepth((BattleRange*)&g_BattleEnemies[*type * BATTLE_ENEMY_STRIDE], 0x10000) != 0) {
+        func_800AF2B4((BattleRange*)&ENEMY_COMBATANT(*type), 0x50);
+        if (Battle_IsInRangeDepth((BattleRange*)&ENEMY_COMBATANT(*type), 0x10000) != 0) {
             Script_Select(5);
             Battle_MarkDamaged(*type);
             SELF(PartyMember)->header.step++;

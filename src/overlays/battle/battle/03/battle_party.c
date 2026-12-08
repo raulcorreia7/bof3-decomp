@@ -504,20 +504,20 @@ MATCH void Battle_PartyDamageStart(void) {
     s16*         pending;
     u16*         flags;
 
-    D_801463DA                               = 0;
-    g_Battle.pending_status                  = 0;
-    slot                                     = SELF(PartyMember)->slot;
-    self                                     = g_GameState;
-    D_8014639C                               = g_Self;
-    g_Battle.target_record                   = &self->u.turn;
-    g_Battle.target                          = slot;
+    D_801463DA                                                          = 0;
+    g_Battle.pending_status                                             = 0;
+    slot                                                                = SELF(PartyMember)->slot;
+    self                                                                = g_GameState;
+    D_8014639C                                                          = g_Self;
+    g_Battle.target_record                                              = &self->u.turn;
+    g_Battle.target                                                     = slot;
     /* Plain pointer stores, not field stores: retail keeps each one ahead
      * of the next g_Battle.target_record reload. */
-    *(s16*)((u8*)self + 0x11C)               = 0;
-    *(s16*)((u8*)g_Battle.target_record + 6) = 0;
-    *((u8*)g_Battle.target_record + 8)       = 0;
-    g_BattleCalcStats[0]                     = g_Game.current->chr.stats;
-    stats_work                               = g_Game.current;
+    *(s16*)((u8*)self + DECOMP_OFFSETOF(PartyMember, u.turn.hp_change)) = 0;
+    *(s16*)((u8*)g_Battle.target_record + 6)                            = 0;
+    *((u8*)g_Battle.target_record + 8)                                  = 0;
+    g_BattleCalcStats[0]                                                = g_Game.current->chr.stats;
+    stats_work                                                          = g_Game.current;
     if (HAS_STATUS(*stats_work, 0x800)) {
         D_801EC2EE = 1;
     }
@@ -687,10 +687,10 @@ MATCH void Battle_PartyRecoilStart(void) {
         SELF(PartyMember)->timer        = 0;
         return;
     }
-    member                               = SELF(PartyMember);
-    *(u16*)(((uptr)enemy_work + 0x11Cu)) = 0;
-    member->vars[0]                      = 0;
-    member->vars[1]                      = -0x2000;
+    member                                                                       = SELF(PartyMember);
+    *(u16*)(((uptr)enemy_work + DECOMP_OFFSETOF(PartyMember, u.turn.hp_change))) = 0;
+    member->vars[0]                                                              = 0;
+    member->vars[1]                                                              = -0x2000;
     Effect_RotatePosition(member);
     SELF(PartyMember)->timer = 4;
     Battle_IsPartyMemberBlocked();
@@ -866,9 +866,9 @@ MATCH void Battle_RebuildPartyStats(void) {
         do {
             s32 offset;
 
-            offset      = index * BATTLE_PARTY_STRIDE;
+            offset      = index * sizeof(PartyMember);
             dest        = (u8*)g_Game.members[0].chr.name + offset;
-            field_index = D_80145FCC[offset];
+            field_index = ((u8*)&g_Game.members[0].character_index)[offset];
             src         = (u8*)&g_SaveData.characters[field_index];
             dest[0x0E]  = src[0x0E];
             dest[0x0F]  = src[0x0F];
@@ -887,7 +887,8 @@ MATCH void Battle_RebuildPartyStats(void) {
     index      = 0;
     if (*band_count != 0) {
         do {
-            memcpy(&D_80145F20[index * BATTLE_PARTY_STRIDE], &D_80145F20[index * BATTLE_PARTY_STRIDE + 0x20], 0x20);
+            memcpy(&((u8*)&g_Game.members[0].chr.stats)[index * sizeof(PartyMember)],
+                   &((u8*)&g_Game.members[0].chr.stats)[index * sizeof(PartyMember) + 0x20], 0x20);
             index++;
         } while (index < *band_count);
     }

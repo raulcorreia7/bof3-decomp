@@ -415,15 +415,15 @@ MATCH void func_801D8188(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     /* FAKE: hides slot's constant so the bar read stays s1-relative; pure form 87.93%. */
     FAKE_OPAQUE(slot);
-    bar                                                       = *(u16*)(slot - 0x164);
-    *slot                                                     = 1;
+    bar   = *(u16*)(slot - (10 * sizeof(MenuPanelTask) - DECOMP_OFFSETOF(MenuPanelTask, pos.vx)));
+    *slot = 1;
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x31;
     toggle                                                    = &D_8014865B;
     sel                                                       = 1 - *toggle;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx            = bar + (sel << 5) + 0xDE;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy            = g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].pos.vy + 5;
     key                                                       = &g_PadStates[0].pressed;
-    slot -= 180;
+    slot -= 5 * sizeof(MenuPanelTask);
     if (*key & (PADLright | PADLleft)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
         *toggle ^= 1;

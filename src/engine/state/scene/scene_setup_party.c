@@ -88,7 +88,7 @@ MATCH static void Scene_PlacePartyMembers(s32 count, u8* ids) {
 
     for (i = 0; i < (count & BYTE_MASK); i++) {
         SELF_SET(&g_Game.members[i]);
-        ((u8*)g_Game.members)[i * BATTLE_PARTY_STRIDE] &= 0xDF;
+        ((u8*)g_Game.members)[i * sizeof(PartyMember)] &= 0xDF;
         ACTOR_CLEAR_TINT();
         SELF(Actor)->tint.rgb.flags = 2;
         Party_BattlersClearState(i & BYTE_MASK);
@@ -96,7 +96,8 @@ MATCH static void Scene_PlacePartyMembers(s32 count, u8* ids) {
         SELF(Actor)->option_flags       = 0;
         SELF(Actor)->timer              = 0;
         g_Game.members[i].u.field.index = ((uptr*)((AreaLoad*)g_AreaLoads[g_GameAreaId])->actor_indices)[ids[i]];
-        Scene_ClearMemberState((GameReset*)&((u8*)g_Game.members)[i * BATTLE_PARTY_STRIDE + 0x118]);
+        Scene_ClearMemberState(
+            (GameReset*)&((u8*)g_Game.members)[i * sizeof(PartyMember) + DECOMP_OFFSETOF(PartyMember, u.field)]);
         GFX_PaletteLoad((SELF(Actor)->vars[2] << 6) + GAME_PALETTE_STAGE, 0);
     }
     g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;

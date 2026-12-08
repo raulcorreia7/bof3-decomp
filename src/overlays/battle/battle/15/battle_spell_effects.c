@@ -622,11 +622,11 @@ MATCH void Battle_CastWeretiger(void) {
         if (g_Battle.party_count != 0) {
             u8* rows;
 
-            rows = D_80145F04;
+            rows = (u8*)g_Game.members[0].chr.name;
             do {
                 s32 offset;
 
-                offset     = index * BATTLE_PARTY_STRIDE;
+                offset     = index * sizeof(PartyMember);
                 chr        = &g_SaveData.characters[g_Game.members[index].character_index];
                 dest       = (u8*)(offset + (uptr)rows);
                 dest[0x0E] = chr->equip.weapon;
@@ -644,8 +644,8 @@ MATCH void Battle_CastWeretiger(void) {
         index = 0;
         if (*count != 0) {
             do {
-                memcpy(&D_80145F20[index * BATTLE_PARTY_STRIDE], &D_80145F20[index * BATTLE_PARTY_STRIDE + 0x20],
-                       sizeof(Stats));
+                memcpy(&((u8*)&g_Game.members[0].chr.stats)[index * sizeof(PartyMember)],
+                       &((u8*)&g_Game.members[0].chr.stats)[index * sizeof(PartyMember) + 0x20], sizeof(Stats));
                 index++;
             } while (index < *count);
         }
