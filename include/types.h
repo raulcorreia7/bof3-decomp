@@ -65,7 +65,13 @@ typedef unsigned long      uptr;
 #endif
 
 #ifndef DECOMP_OFFSETOF
+#ifdef offsetof
 #define DECOMP_OFFSETOF(type, member) offsetof(type, member)
+#elif defined(__GNUC__) || defined(__clang__)
+#define DECOMP_OFFSETOF(type, member) __builtin_offsetof(type, member)
+#else
+#define DECOMP_OFFSETOF(type, member) ((size_t)&((type*)0)->member)
+#endif
 #endif
 
 #ifndef ASSERT_OFFSET

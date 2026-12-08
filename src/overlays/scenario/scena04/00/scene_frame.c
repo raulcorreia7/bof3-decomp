@@ -525,7 +525,7 @@ MATCH static void Scene_AddTaggedPrim(s32 x, s32 y, s32 depth, s32 size, u32 tag
             packet = *(u8**)(D_80142CC4 + offset);
             setaddr(packet, cursor);
             g_GfxPrimCursor                 = next;
-            *(P_TAG**)(D_80142CC4 + offset) = (P_TAG*)tag;
+            *(P_TAG**)(D_80142CC4 + offset) = (P_TAG*)(uptr)tag;
         }
     }
 }
