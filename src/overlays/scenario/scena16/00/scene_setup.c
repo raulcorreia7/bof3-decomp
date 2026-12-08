@@ -734,7 +734,7 @@ MATCH static void Scene_RestorePalette(void) {
 MATCH static void Scene_ModeIdle_801F8530(void) {
 }
 
-/* 16 handlers at 0x801F8538. Scene_RunFrame and Scene_ModeRun select from
+/* 16 contiguous handlers split by table: Scene_RunFrame and Scene_ModeRun select from
  * entries 5 and 8; Scene_DispatchIntroActor calls entries 13-15 as (record, state). */
 /* D_801F8538 */
 ScenarioHandlers g_Scenario16Handlers = {
