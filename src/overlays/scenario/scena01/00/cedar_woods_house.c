@@ -14,11 +14,11 @@ MATCH void Scene_RunNueHunt(void) {
             break;
         case 1:
             UI_MessageStartArea(1);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 2;
             break;
         case 2:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0;
                 g_ScriptVars[0]          = 0;
@@ -47,11 +47,11 @@ MATCH void Scene_RunNueHunt(void) {
             break;
         case 4:
             UI_MessageStartArea(2);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 5;
             break;
         case 5:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Area_CellSetCode(0x51, 0x1F, 0);
                 Area_CellSetCode(0x52, 0x1F, 0);
                 Area_CellSetCode(0x51, 0x20, 0);
@@ -133,11 +133,11 @@ MATCH void Scene_RunNueHunt(void) {
             break;
         case 18:
             UI_MessageStartArea(0xC);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x13;
             break;
         case 19:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.sub_step = 0x14;
             }
             break;
@@ -314,7 +314,7 @@ MATCH void Scene_RunNueExit(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA01_024, 1);
             break;
         case 1:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 2;
@@ -483,13 +483,13 @@ MATCH void Scene_RunMcneilArrival(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA01_032, 11);
             break;
         case 11:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 SCENARIO_RETURN_TO_START();
             }
             break;
         case 15:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Scene_SetupParty(1);
                 g_ScenarioState.sub_step = 0x10;
             }
@@ -612,7 +612,7 @@ MATCH void Scene_RunCabinMorning(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA01_004, 8);
             break;
         case 8:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScriptVars[2]          = 2;

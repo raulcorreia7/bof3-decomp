@@ -29,7 +29,7 @@ MATCH s32 Party_MemberJoin(s32 char_id) {
         } while (0);
         return 0;
     }
-    g_GameStateIndex = GAME_REQUEST_SHOP;
+    g_GameRequest = GAME_REQUEST_SHOP;
     return 1;
 }
 

@@ -42,7 +42,7 @@ MATCH void func_801F2D44(void) {
 }
 
 MATCH void func_801F2E2C(void) {
-    if (g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) {
+    if (g_GameRequest != GAME_REQUEST_AREA_CHANGE) {
         SELF(Actor)->header.step = 1;
     }
 }
@@ -51,7 +51,7 @@ MATCH void func_801F2E2C(void) {
 /* Area_PlaySEOnAreaChange */
 /* func_801F2E58 */
 MATCH void Area_PlaySEOnAreaChange(void) {
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
+    if (g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
     }
 }
@@ -361,7 +361,7 @@ MATCH void Area_ShowFoundKeyItem(void) {
     D_801490E4[0] = 0;
     Item_VitalAdd(VITAL_ITEM_KEY);
     UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM);
-    g_GameStateIndex = GAME_REQUEST_MESSAGE;
+    g_GameRequest = GAME_REQUEST_MESSAGE;
 }
 
 /* func_801F4304 */

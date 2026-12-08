@@ -77,7 +77,7 @@ MATCH void Scene_RunContestEnding(void) {
             }
             break;
         case 5:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 g_ScriptVars[0]          = 0x5;
                 g_ScenarioState.sub_step = 6;
             }

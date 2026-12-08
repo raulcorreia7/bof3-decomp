@@ -5,7 +5,7 @@
     do {                                                \
         u8* state;                                      \
                                                         \
-        if (g_GameStateIndex != GAME_REQUEST_MESSAGE) { \
+        if (g_GameRequest != GAME_REQUEST_MESSAGE) { \
             state = &g_SaveData.scene_event.step;       \
             *state += 1;                                \
         }                                               \

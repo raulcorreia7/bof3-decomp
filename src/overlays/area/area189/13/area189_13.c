@@ -637,7 +637,7 @@ MATCH void Area_StartEvent32Step1(void) {
 MATCH void func_801F4D14(void) {
     u8* flags;
 
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         Game_ClearScriptActive();
         flags  = &g_ScenarioState.flags_01;
         *flags = *flags & 0xFE;
@@ -760,7 +760,7 @@ MATCH void Area_DesertMapLeaderControl(void) {
     if (g_Game.walk_flags & AREA_WALK_ENTRY_PENDING) {
         return;
     }
-    state = &g_GameStateIndex;
+    state = &g_GameRequest;
     if (*state != GAME_REQUEST_IDLE) {
         return;
     }
@@ -911,7 +911,7 @@ MATCH static void Area_DesertMapStepArrive(void) {
             D_80146880 = D_80146880 + 1;
         }
     }
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 4) == 0 &&
             (u32)((COORD_INT(SELF(Actor)->pos.x) >> 8) - 0x16) < 2 && (COORD_INT(SELF(Actor)->pos.y) >> 8) < 0x11) {
             func_801F8850();
@@ -1007,7 +1007,7 @@ MATCH static bool Area_DesertMapMenuButton(void) {
         return 0;
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 5));
-    g_GameStateIndex         = GAME_REQUEST_MENU;
+    g_GameRequest         = GAME_REQUEST_MENU;
     SELF(Actor)->header.step = 2;
     return 1;
 }

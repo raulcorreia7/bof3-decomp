@@ -8,7 +8,7 @@
 MATCH static void Area_AnswerPickRecordPair_801F2CFC(void) {
     Actor* record;
 
-    record = g_ScriptWorkRecord;
+    record = g_ScriptActor;
     MESSAGE_REQUEST_CLEAR();
     record->args[0] = D_801F380C[g_UIMessageChoice * 2];
     /* FAKE: retail reloads the selection byte after the 0x18 store; the
@@ -55,7 +55,7 @@ MATCH void func_801F2E98(void) {
             g_SaveData.scene_event.step = 1;
             break;
         case 2:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
                 g_SaveData.scene_event.step = 3;
             }
@@ -92,7 +92,7 @@ MATCH void func_801F2E98(void) {
             }
             break;
         case 10:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 u16* area;
 
                 Game_ClearScriptActive();
@@ -107,14 +107,14 @@ MATCH void func_801F2E98(void) {
             }
             break;
         case 20:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;
             }
             break;
         case 30:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 s8* word;
                 u8* flag;
                 u8  value;

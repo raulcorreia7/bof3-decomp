@@ -8,7 +8,7 @@ MATCH void Scene_RunMineEntry(void) {
 
     switch (g_SaveData.scene_event.step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_SetScriptActive();
                 g_SaveData.scene_event.step = 1;
             }

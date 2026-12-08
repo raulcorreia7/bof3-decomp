@@ -6,7 +6,7 @@ Area_RingHold = { addr = 0x801F2DB0, type = "func", source = "waits for scene mo
 Area_RingFade = { addr = 0x801F2E48, type = "func", source = "fades the ring colours in a cascade" }
 Area_RingClose = { addr = 0x801F2FC4, type = "func", source = "shrinks the ring by 4 per frame and ends it" }
 Area_DrawRingCone = { addr = 0x801F3030, type = "func", source = "Draws sixteen rotated copies of a tapered ring of gouraud quads around the party leader, with two scaled sprites on each rim; the step routines of the effect call it with a tint." }
-UI_MessageShowParty = { addr = 0x801F3F90, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameStateIndex to GAME_REQUEST_MESSAGE." }
+UI_MessageShowParty = { addr = 0x801F3F90, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameRequest to GAME_REQUEST_MESSAGE." }
 Area_ShowPartyMessage1 = { addr = 0x801F4054, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[1] lists." }
 Area_SetSceneMode1 = { addr = 0x801F4118, type = "func", source = "Sets g_AreaSceneMode to 1." }
 g_AreaStepHandlers = { addr = 0x801F4138, source = "table of Area_RunStep" }

@@ -76,7 +76,7 @@ MATCH void func_801F2E1C(void) {
             break;
 
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode      = 0;
                 *step                            = 0;

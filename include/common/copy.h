@@ -27,6 +27,11 @@ typedef struct Cpy32u {
     u8 b[32];
 } Cpy32u;
 
+/* 116 aligned bytes: block-move copy of a battler's 0x74-byte work image. */
+typedef struct Cpy116 {
+    u32 w[29];
+} Cpy116;
+
 /* The word after a run of Cpy16 steps, stored as its own block. */
 #define COPY_TAIL_WORD(dest, src)   \
     do {                            \
@@ -37,5 +42,6 @@ ASSERT_SIZE(Cpy16, 0x10);
 ASSERT_SIZE(Cpy8u, 0x8);
 ASSERT_SIZE(Cpy16u, 0x10);
 ASSERT_SIZE(Cpy32u, 0x20);
+ASSERT_SIZE(Cpy116, 0x74);
 
 #endif

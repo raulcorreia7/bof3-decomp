@@ -78,7 +78,7 @@ MATCH void func_801F46CC(void) {
 MATCH void func_801F477C(void) {
     Actor* work;
 
-    work                     = g_ScriptWorkRecord;
+    work                     = g_ScriptActor;
     g_UIMessageState.request = MESSAGE_NONE;
     work->args[0]            = D_801F688C[g_UIMessageChoice * 2];
     FAKE_BARRIER(); /* FAKE: retail reads the choice again for the second row. */
@@ -175,7 +175,7 @@ MATCH void func_801F4B80(void) {
             }
             break;
         case 1:
-            state = &g_GameStateIndex;
+            state = &g_GameRequest;
             if (*state != GAME_REQUEST_MESSAGE) {
                 UI_MessageStartArea(MSG_AREA188_ID_REJECTED);
                 *state                      = GAME_REQUEST_MESSAGE;
@@ -183,7 +183,7 @@ MATCH void func_801F4B80(void) {
             }
             break;
         case 2:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_SaveData.scene_event.mode      = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step      = 0;
                 g_SaveData.scene_event.selection = 0;
@@ -191,7 +191,7 @@ MATCH void func_801F4B80(void) {
             }
             break;
         case 10:
-            state = &g_GameStateIndex;
+            state = &g_GameRequest;
             if (*state != GAME_REQUEST_MESSAGE) {
                 UI_MessageStartArea(MSG_AREA188_ID_ACCEPTED);
                 *state = GAME_REQUEST_MESSAGE;
@@ -200,7 +200,7 @@ MATCH void func_801F4B80(void) {
             }
             break;
         case 11:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Scene_SetupParty(6);
                 g_SaveData.scene_event.step = 0xC;
             }

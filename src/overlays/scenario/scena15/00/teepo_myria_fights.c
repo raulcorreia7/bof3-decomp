@@ -94,7 +94,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA15_043, 0x10);
             break;
         case 16:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
@@ -139,7 +139,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA15_045, 0x15);
             break;
         case 21:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.timer    = 0x3C;
@@ -204,7 +204,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA15_101, 0x22);
             break;
         case 34:
-            state = &g_GameStateIndex;
+            state = &g_GameRequest;
             if (*state == GAME_REQUEST_MESSAGE) {
                 break;
             }
@@ -213,7 +213,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             g_ScenarioState.sub_step = 0x23;
             break;
         case 35:
-            mode = &g_GameStateIndex;
+            mode = &g_GameRequest;
             if (*mode != GAME_REQUEST_IDLE) {
                 break;
             }
@@ -222,7 +222,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             g_ScenarioState.sub_step = 0x24;
             break;
         case 36:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
             Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(22), TO_COORD(18),

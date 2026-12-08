@@ -222,7 +222,7 @@ ASSERT_OFFSET(MenuPanelBattle, max_ap, 0x0E);
 ASSERT_SIZE(MenuPanelBattle, 0x10);
 
 /* Cells read by address where the bytes change from use to use. */
-typedef struct MenuPanelRaw {
+typedef struct MenuPanelExtraCells {
     u16 unk_10;
     u16 unk_12;
     u16 unk_14;
@@ -231,17 +231,17 @@ typedef struct MenuPanelRaw {
     u16 unk_1A;
     u16 unk_1C;
     u16 unk_1E;
-} MenuPanelRaw;
+} MenuPanelExtraCells;
 
-ASSERT_OFFSET(MenuPanelRaw, unk_10, 0x00);
-ASSERT_OFFSET(MenuPanelRaw, unk_12, 0x02);
-ASSERT_OFFSET(MenuPanelRaw, unk_14, 0x04);
-ASSERT_OFFSET(MenuPanelRaw, unk_16, 0x06);
-ASSERT_OFFSET(MenuPanelRaw, unk_18, 0x08);
-ASSERT_OFFSET(MenuPanelRaw, unk_1A, 0x0A);
-ASSERT_OFFSET(MenuPanelRaw, unk_1C, 0x0C);
-ASSERT_OFFSET(MenuPanelRaw, unk_1E, 0x0E);
-ASSERT_SIZE(MenuPanelRaw, 0x10);
+ASSERT_OFFSET(MenuPanelExtraCells, unk_10, 0x00);
+ASSERT_OFFSET(MenuPanelExtraCells, unk_12, 0x02);
+ASSERT_OFFSET(MenuPanelExtraCells, unk_14, 0x04);
+ASSERT_OFFSET(MenuPanelExtraCells, unk_16, 0x06);
+ASSERT_OFFSET(MenuPanelExtraCells, unk_18, 0x08);
+ASSERT_OFFSET(MenuPanelExtraCells, unk_1A, 0x0A);
+ASSERT_OFFSET(MenuPanelExtraCells, unk_1C, 0x0C);
+ASSERT_OFFSET(MenuPanelExtraCells, unk_1E, 0x0E);
+ASSERT_SIZE(MenuPanelExtraCells, 0x10);
 
 /* Where a message panel opens: x and y in screen units, 16 per panel position step. Bank 0 is for the wide panels
  * (UI_MessageOpenPanel gives them width 0xC8), bank 1 for the narrow ones (width 0x78, panel flags & 2). */
@@ -551,7 +551,7 @@ typedef struct MenuPanelTask {
         MenuPanelList    list;       /* the list windows: tab marks and scroll */
         u16              icons_grow; /* the camp menu icon row: pixels the selected icon is grown by, up to 3 */
         MenuPanelBattle  battle;     /* the battle panels: cursor, first row and the HP/AP bars */
-        MenuPanelRaw     addr;       /* cells whose purpose is not read yet, by address */
+        MenuPanelExtraCells     addr;       /* cells whose purpose is not read yet, by address */
     } u;
 
     u8* item_table; /* 0x20: the panel's item-table base */

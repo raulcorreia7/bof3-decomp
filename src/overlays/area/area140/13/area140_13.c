@@ -46,7 +46,7 @@ MATCH static void Area_BlockRoomGateWaitNear(void) {
     if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD(COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) <= COORD_HALF) {
         if (abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(SELF(Actor)->pos.y))) <= TO_COORD(1) ||
             abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(SELF(Actor)->pos.y) + 1)) <= TO_COORD(1)) {
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
             }
             SELF(Actor)->header.step++;
@@ -92,7 +92,7 @@ MATCH static void Area_BlockRoomGateClose(void) {
     work = SELF(Actor);
     work->screen_y += 0x20;
     if (work->screen_y >= 0) {
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
         }
         SELF(Actor)->header.step = 1;
@@ -103,7 +103,7 @@ MATCH static void Area_BlockRoomGateClose(void) {
 /* func_801F2FEC */
 MATCH static void Area_BlockRoomGateWaitFlag(void) {
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 84) != 0) {
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
         }
         SELF(Actor)->header.step = 2;
@@ -181,7 +181,7 @@ MATCH static void Area_BlockRoomLiftWaitFlag(void) {
         Area_CellSetPalette((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1),
                             (s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
         SELF(Actor)->header.step += 1;
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x05));
         }
         Area_BlockRoomDrawLift(SELF(Actor)->direction, COORD_INT(SELF(Actor)->pos.z));
@@ -266,7 +266,7 @@ MATCH static void Area_BlockRoomLiftWaitFlagBack(void) {
         Area_CellSetPalette((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1),
                             (s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
         SELF(Actor)->header.step += 1;
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x05));
         }
         Area_BlockRoomDrawLift(SELF(Actor)->direction, COORD_INT(SELF(Actor)->pos.z));
@@ -449,7 +449,7 @@ MATCH void func_801F40C0(void) {
             g_AreaCameraRefreshCount = 2;
             break;
         case 2:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 held                         = &g_PadStates[0].held;
                 input                        = *held;
                 low_buttons                  = input & (~INPUT_DIRECTIONAL & HALF_MASK);
@@ -488,7 +488,7 @@ MATCH void func_801F40C0(void) {
             g_SaveData.scene_event.step = 11;
             break;
         case 11:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;
@@ -588,7 +588,7 @@ MATCH static void Area_BlockRoomCountdownTick(void) {
     if (work->timer == 0) {
         SELF(Actor)->header.mode = 2;
     }
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
+    if (g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
         SELF(Actor)->header.mode = 2;
     }
 }

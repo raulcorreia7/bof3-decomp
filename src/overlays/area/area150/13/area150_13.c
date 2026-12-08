@@ -33,7 +33,7 @@ MATCH void func_801F2D0C(void) {
             g_SaveData.scene_event.step = 11;
             break;
         case 12:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 Game_RequestAreaChange(AREA_ID_DESERT_OF_DEATH_MAP, TO_COORD(0x1780), TO_COORD(0xF00), 0xA);
                 g_SaveData.return_point.facing = 0xA;
@@ -49,25 +49,25 @@ MATCH void func_801F2D0C(void) {
             }
             break;
         case 14:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode = 0;
                 g_SaveData.scene_event.step = 0;
             }
             break;
         case 20:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 3)) {
                     UI_MessageStartArea(MSG_AREA150_037);
                 } else {
                     UI_MessageStartArea(MSG_AREA150_032);
                 }
-                g_GameStateIndex            = GAME_REQUEST_MESSAGE;
+                g_GameRequest            = GAME_REQUEST_MESSAGE;
                 g_SaveData.scene_event.step = 21;
             }
             break;
         case 21:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Char_RebuildPartyStats();
                 SND_XAStartStream(0, 1);
                 g_SaveData.scene_event.step = 22;

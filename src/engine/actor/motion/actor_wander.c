@@ -375,7 +375,7 @@ MATCH s32 Actor_StartMessage(ScriptState* entry_record) {
     } else {
         UI_MessageRequest(mode & 0xFFF);
     }
-    g_GameStateIndex = GAME_REQUEST_MESSAGE;
+    g_GameRequest = GAME_REQUEST_MESSAGE;
 stored:
     work                     = SELF(Actor);
     entry_record->message_id = flags;
@@ -385,7 +385,7 @@ stored:
     } else {
         result = 1;
     }
-    g_ScriptWorkRecord = g_CurrentActor;
+    g_ScriptActor = g_CurrentActor;
     return result;
 }
 
@@ -395,7 +395,7 @@ MATCH void func_801A18C8(Actor* record) {
     s32    state;
 
     work       = record;
-    game_state = &g_GameStateIndex;
+    game_state = &g_GameRequest;
     state      = GAME_REQUEST_MESSAGE;
     if (*game_state != state) {
         if (work->callback_index != GAME_NONE) {
@@ -406,7 +406,7 @@ MATCH void func_801A18C8(Actor* record) {
                 D_8014865C          = work - g_Actors;
                 g_MenuStep.step     = 0;
                 g_MenuStep.sub_step = 0;
-                g_GameEntryState    = GAME_MODE_SHOP;
+                g_GameMode    = GAME_MODE_SHOP;
                 return;
             }
             if ((g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE) == 0) {

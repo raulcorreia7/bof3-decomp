@@ -17,14 +17,14 @@ MATCH void WorldMap_RunFairyEntry(void) {
             (&g_SaveData.scene_event.mode)[1] += 1;
             break;
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_SceneEventState.mode = SCENE_EVENT_NONE;
                 *state                 = 0;
             }
             break;
         case 2:
-            if (g_GameStateIndex != *state) {
+            if (g_GameRequest != *state) {
                 bit_index = GAME_NONE;
                 seed      = 0xB9;
                 state += 0x63C;

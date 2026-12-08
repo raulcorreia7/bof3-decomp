@@ -14,7 +14,7 @@ MATCH void Scene_RunManorDeparture(void) {
             MESSAGE_START_WAIT(MSG_SCENA01_016);
             break;
         case 3:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[2]          = 1;
                 g_ScenarioState.sub_step = 4;
                 SYS_SetFlag(g_SceneFlags, 0x3E);
@@ -38,7 +38,7 @@ MATCH void Scene_RunManorDeparture(void) {
             }
             break;
         case 7:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 UI_ModeSet(UI_MODE_LONG_FADE_IN);
                 g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.sub_step = 8;
@@ -65,7 +65,7 @@ MATCH void Scene_RunManorDeparture(void) {
 MATCH void Scene_RunFarmRest(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 if (g_ScriptVars[0] == 0x64) {
                     g_ScriptVars[0]          = 0;
                     g_ScenarioState.sub_step = 1;
@@ -105,7 +105,7 @@ MATCH void Scene_RunFarmRest(void) {
             }
             break;
         case 5:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 SCENARIO_RETURN_TO_START();
             }
@@ -186,13 +186,13 @@ MATCH void Scene_RunHouseRest(void) {
             }
             break;
         case 2:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             if (g_ScriptVars[0] == 0xC8) {
                 D_8014865C               = -2;
                 D_80148698               = 1;
-                g_GameEntryState         = GAME_MODE_SHOP;
+                g_GameMode         = GAME_MODE_SHOP;
                 g_MenuStep.step          = 0;
                 D_80148699               = 0;
                 g_ScenarioState.sub_step = 3;
@@ -231,7 +231,7 @@ MATCH void Scene_RunHouseRest(void) {
             if (g_ScriptVars[0] == 1) {
                 D_8014865C               = -2;
                 D_80148698               = 1;
-                g_GameEntryState         = GAME_MODE_SHOP;
+                g_GameMode         = GAME_MODE_SHOP;
                 g_MenuStep.step          = 0;
                 D_80148699               = 0;
                 g_ScenarioState.sub_step = 7;
@@ -239,7 +239,7 @@ MATCH void Scene_RunHouseRest(void) {
             break;
         case 3:
         case 7:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 SCRIPT_VARS_CLEAR_ALL();
                 Game_ClearScriptActive();
                 SCENARIO_RETURN_TO_START();
@@ -291,7 +291,7 @@ MATCH void Scene_ShowHouseWarning(void) {
             *state = 1;
             return;
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_ScriptVars[1]      = 0;
                 g_ScriptVars[2]      = 0;

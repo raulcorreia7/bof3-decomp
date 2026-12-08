@@ -12,7 +12,7 @@ MATCH void Menu_ExitCamp(void) {
             Char_RebuildStats(&g_SaveData.characters[i]);
         }
         if (D_801ED7EC != 0) {
-            count               = &g_GameEntryState;
+            count               = &g_GameMode;
             g_GameEntrySubstate = MENU_CAMP_STEP_INIT;
             (*count)++;
         } else {

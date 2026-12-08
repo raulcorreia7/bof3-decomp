@@ -14,7 +14,7 @@
     if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) { \
         goto force;                                         \
     }                                                       \
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {         \
+    if (g_GameRequest == GAME_REQUEST_MESSAGE) {         \
         goto force;                                         \
     }                                                       \
     if (GAME_SCRIPT_ACTIVE() == 0) {                        \
@@ -38,7 +38,7 @@
     if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) { \
         goto bump;                                          \
     }                                                       \
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {         \
+    if (g_GameRequest == GAME_REQUEST_MESSAGE) {         \
         goto bump;                                          \
     }                                                       \
     if (GAME_SCRIPT_ACTIVE() == 0) {                        \
@@ -58,7 +58,7 @@
     if (origin_y >= SCREEN_HEIGHT) {                                                                \
         actor->vars[0] = 0;                                                                         \
     }                                                                                               \
-    if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) { \
+    if (D_801454F2 == 0 && g_GameRequest != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) { \
         actor          = SELF(Actor);                                                               \
         actor->vars[0] = 1;                                                                         \
     }                                                                                               \

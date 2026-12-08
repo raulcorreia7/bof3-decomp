@@ -172,7 +172,7 @@ MATCH void func_801F3118(void) {
 
 MATCH static void func_801F3458(void) {
     if (g_ScriptVars[0] != 1) {
-        if (g_GameStateIndex == GAME_REQUEST_BATTLE) {
+        if (g_GameRequest == GAME_REQUEST_BATTLE) {
             SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
             SELF(Actor)->vars[1] = 1;
         }
@@ -181,7 +181,7 @@ MATCH static void func_801F3458(void) {
 }
 
 MATCH static void func_801F34D0(void) {
-    if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
+    if (g_GameRequest != GAME_REQUEST_BATTLE) {
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
         Script_Select(SELF(Actor)->direction);
         SELF(Actor)->vars[1] = 0;

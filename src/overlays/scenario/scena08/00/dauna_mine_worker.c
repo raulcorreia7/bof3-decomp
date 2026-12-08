@@ -28,7 +28,7 @@ MATCH void Scene_RunMineWages(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA08_036, 6);
             break;
         case 6:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;

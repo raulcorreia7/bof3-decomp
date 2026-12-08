@@ -110,7 +110,7 @@ MATCH void func_801B146C(void) {
             BYTE_MASK) {
             work_h = SELF(Actor);
             Area_RequestLinkAtCell(COORD_INT(work_h->pos.x), COORD_INT(work_h->pos.y));
-            g_GameStateIndex = GAME_REQUEST_AREA_CHANGE;
+            g_GameRequest = GAME_REQUEST_AREA_CHANGE;
             Script_Request(SELF(Actor)->direction);
             goto block_46;
         }

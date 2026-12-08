@@ -63,11 +63,11 @@ MATCH void Scene_RunCabinRest(void) {
             }
             break;
         case 2:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 if (g_ScriptVars[0] == 0xC8) {
                     D_8014865C               = -2;
                     D_80148698               = 1;
-                    g_GameEntryState         = GAME_MODE_SHOP;
+                    g_GameMode         = GAME_MODE_SHOP;
                     g_MenuStep.step          = 0;
                     D_80148699               = 0;
                     g_ScenarioState.sub_step = 3;
@@ -78,7 +78,7 @@ MATCH void Scene_RunCabinRest(void) {
             }
             break;
         case 3:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 g_ScriptVars[0] = 0;
                 SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
                 Game_ClearScriptActive();

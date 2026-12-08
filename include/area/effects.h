@@ -108,22 +108,22 @@ ASSERT_SIZE(SpinEffect, 0x2C);
  * accessor below names the table for the effect that uses it; counts that differ per user stay with the user. */
 /* The burst effect: the glow discs the shared spawn-slot code claims and updates, then the spin triangles (the users run
  * 16 or 32 of them). */
-typedef struct AreaBurstWork {
+typedef struct AreaBurstEffect {
     AreaSpawnSlot spawn_slots[AREA_SPAWN_SLOT_COUNT]; /* 0x00, 8 slots of 0x18, ends at 0xC0 */
     SpinEffect    spins[32];                          /* 0xC0 */
-} AreaBurstWork;
+} AreaBurstEffect;
 
-ASSERT_OFFSET(AreaBurstWork, spins, 0xC0);
-ASSERT_SIZE(AreaBurstWork, 0x640);
+ASSERT_OFFSET(AreaBurstEffect, spins, 0xC0);
+ASSERT_SIZE(AreaBurstEffect, 0x640);
 
-typedef union AreaWork {
-    AreaBurstWork burst;
+typedef union AreaEffects {
+    AreaBurstEffect burst;
     AreaSpark     sparks[AREA_SPARK_COUNT];
     SpriteSpark   sprite_sparks[SPRITE_SPARK_COUNT];
     FallingSpark  falling_sparks[16]; /* the users run 16 (area098) or 8 (scena07, scena08) */
-} AreaWork;
+} AreaEffects;
 
-ASSERT_SIZE(AreaWork, 0x1800);
+ASSERT_SIZE(AreaEffects, 0x1800);
 
 /* The dissolve effects store the captured screen image (StoreImage, one 16-bit pixel each) at the work base and keep one
  * particle row per pixel after it; the pixel count is the image's width times height. */
@@ -133,10 +133,10 @@ ASSERT_SIZE(AreaWork, 0x1800);
 /* The spin triangles of the effects that keep nothing else: 32 rows of 0x2C from the base. */
 #define AREA_SPIN_EFFECTS                    AREA_WORK_AS(SpinEffect)
 
-#define AREA_BURST_WORK                      AREA_WORK_AS(AreaBurstWork)
-#define AREA_SPARKS                          (AREA_WORK_AS(AreaWork)->sparks)
-#define AREA_SPRITE_SPARKS                   (AREA_WORK_AS(AreaWork)->sprite_sparks)
-#define AREA_FALLING_SPARKS                  (AREA_WORK_AS(AreaWork)->falling_sparks)
+#define AREA_BURST_WORK                      AREA_WORK_AS(AreaBurstEffect)
+#define AREA_SPARKS                          (AREA_WORK_AS(AreaEffects)->sparks)
+#define AREA_SPRITE_SPARKS                   (AREA_WORK_AS(AreaEffects)->sprite_sparks)
+#define AREA_FALLING_SPARKS                  (AREA_WORK_AS(AreaEffects)->falling_sparks)
 
 /* One point of a trail: a world position and where it lands on the screen. */
 typedef struct TrailPoint {

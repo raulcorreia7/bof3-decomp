@@ -161,7 +161,7 @@ MATCH static void Area_BlockCellsUnderActor(void) {
     s32 cell;
     u8  i;
 
-    if (g_GameStateIndex == 5) {
+    if (g_GameRequest == 5) {
         g_ScriptState->cursor -= 2;
         return;
     }
@@ -278,7 +278,7 @@ MATCH static s32 Area_GetCursor(s32* x, s32* y) {
     *x     = actor->pos.x.fixed - COORD_HALF;
     y_half = actor->pos.y.fixed - COORD_HALF;
     *y     = y_half;
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
+    if (g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
         Area_BlockRestore(*x, y_half);
     }
     if (g_ScriptVars[3] == 0) {
@@ -434,7 +434,7 @@ MATCH void func_801F3F34(void) {
             break;
 
         case 11:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;

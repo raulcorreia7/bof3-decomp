@@ -185,7 +185,7 @@ reason = "MATH_TriangleWinding returns s16 but the caller tests the whole regist
 file = "src/overlays/boss/boss002/16/boss002_16.c"
 name = "Boss_EndFleeAnim"
 kind = "implicit-declaration"
-reason = "kept: a prototype of Actor_Run (s8/u8 parameters) narrows the arguments; the image grows and no longer links"
+reason = "kept: a prototype of Actor_DispatchMovement (s8/u8 parameters) narrows the arguments; the image grows and no longer links"
 
 [[kept]]
 file = "src/overlays/boss/boss028/16/boss028_16.c"
@@ -209,7 +209,7 @@ reason = "Area_HeightSample returns s16 but the caller adds to the whole registe
 file = "src/overlays/boss/boss033/16/boss033_16.c"
 name = "Boss_EndFleeAnim"
 kind = "implicit-declaration"
-reason = "kept: a prototype of Actor_Run (s8/u8 parameters) narrows the arguments; the image grows and no longer links"
+reason = "kept: a prototype of Actor_DispatchMovement (s8/u8 parameters) narrows the arguments; the image grows and no longer links"
 
 [[kept]]
 file = "src/overlays/boss/boss054/16/boss054_16.c"

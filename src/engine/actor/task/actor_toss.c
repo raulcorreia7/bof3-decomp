@@ -139,7 +139,7 @@ MATCH void Actor_AnimOncePlay(void) {
 /* Column bases: +0x2E, +0x30 and +0x29 of every work record. */
 
 /* func_8019B284 */
-MATCH void Actor_LinkedOffsetRun(void) {
+MATCH void Actor_ApplyLinkedOffset(void) {
     Actor* work;
     u8     index;
 

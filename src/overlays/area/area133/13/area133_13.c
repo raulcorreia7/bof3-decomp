@@ -4,7 +4,7 @@
 MATCH void func_801F2C1C(void) {
     Actor* work;
 
-    work                     = g_ScriptWorkRecord;
+    work                     = g_ScriptActor;
     g_UIMessageState.request = MESSAGE_NONE;
     work->args[0]            = D_801F3DF0[g_UIMessageChoice].unk_0;
     FAKE_BARRIER(); /* FAKE: re-reads the choice for the second byte. */

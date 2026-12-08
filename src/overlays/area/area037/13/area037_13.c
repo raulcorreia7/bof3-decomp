@@ -254,7 +254,7 @@ MATCH void func_801F38DC(void) {
     state = &g_SaveData.scene_event.step;
     switch (*state) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(state + 0x63C, 114);
                 Game_RequestAreaChange(AREA_ID_WYNDIA_LOWER, TO_COORD_HALF(44), TO_COORD(39), FACING_UP);
                 g_GameRequestType = 0xFE;
@@ -262,7 +262,7 @@ MATCH void func_801F38DC(void) {
             }
             break;
         case 1:
-            request = &g_GameStateIndex;
+            request = &g_GameRequest;
             if (*request == GAME_REQUEST_IDLE) {
                 UI_MessageStartArea(MSG_AREA037_GAME_READY);
                 *request = GAME_REQUEST_MESSAGE;
@@ -270,7 +270,7 @@ MATCH void func_801F38DC(void) {
             }
             break;
         case 2:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 *state          = *state + 1;

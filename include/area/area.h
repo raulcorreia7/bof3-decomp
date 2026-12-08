@@ -118,7 +118,7 @@ ASSERT_SIZE(PaletteBank, AREA_PALETTE_ROWS* AREA_PALETTE_ROW);
 #define AREA_CELL_GRID_COLS        28                   /* columns of the cell grids */
 #define MAP_BUNDLE_BASE            PSX_ARENA_MAP_BUNDLE /* the map bundle */
 
-/* The area program's work memory (AreaWorkPointers.work). */
+/* The area program's work memory (AreaRuntimePointers.work). */
 #define AREA_WORK                  PSX_ARENA_AREA_WORK
 
 /* The work memory read as one layout: each task names the table it lays there for its effect. */
@@ -346,12 +346,12 @@ typedef struct AreaMapCellHeader {
 ASSERT_SIZE(AreaMapCellHeader, AREA_MAP_CELL_HEADER_SIZE);
 
 /* +0x28 object header; the body follows as body_words_02 words. */
-typedef struct AreaMapObjectHeader {
+typedef struct AreaMapPartHeader {
     u16 tag;
     u16 body_size;
-} AreaMapObjectHeader;
+} AreaMapPartHeader;
 
-ASSERT_SIZE(AreaMapObjectHeader, AREA_MAP_OBJECT_HEADER_SIZE);
+ASSERT_SIZE(AreaMapPartHeader, AREA_MAP_OBJECT_HEADER_SIZE);
 
 /* `0x800D3800` - the area script table, a table of actor animation streams: a
  * `u32` directory, then per section a `u16` slot table followed by its
@@ -416,18 +416,18 @@ ASSERT_SIZE(AreaActorDefs, 0xc);
  * its own name in the tree (`g_Scripts` the script table, `g_SceneActorDefs` the scene
  * records); this type is what a reader casts the address to when it wants all
  * four, so the words keep their own declarations. */
-typedef struct AreaWorkPointers {
+typedef struct AreaRuntimePointers {
     u32 scripts;       /* 0x00 -> 0x800D3800 (swapped per battle handler) */
     u32 scene_records; /* 0x04 -> 0x800E3804 */
     u32 work;          /* 0x08 -> 0x800E4800 */
     u32 code_base;     /* 0x0C -> 0x800F5000 */
-} AreaWorkPointers;
+} AreaRuntimePointers;
 
-ASSERT_OFFSET(AreaWorkPointers, scripts, 0x00);
-ASSERT_OFFSET(AreaWorkPointers, scene_records, 0x04);
-ASSERT_OFFSET(AreaWorkPointers, work, 0x08);
-ASSERT_OFFSET(AreaWorkPointers, code_base, 0x0C);
-ASSERT_SIZE(AreaWorkPointers, AREA_WORK_POINTERS_SIZE);
+ASSERT_OFFSET(AreaRuntimePointers, scripts, 0x00);
+ASSERT_OFFSET(AreaRuntimePointers, scene_records, 0x04);
+ASSERT_OFFSET(AreaRuntimePointers, work, 0x08);
+ASSERT_OFFSET(AreaRuntimePointers, code_base, 0x0C);
+ASSERT_SIZE(AreaRuntimePointers, AREA_WORK_POINTERS_SIZE);
 
 #define AREA_SPAWN_SLOT_COUNT 8
 
@@ -492,7 +492,7 @@ ASSERT_OFFSET(AreaMap, grid_row, 0x0A);
 ASSERT_SIZE(AreaMap, 0x0C);
 
 /* The camera orbit work block. */
-typedef struct CameraOrbitWork {
+typedef struct CameraOrbitState {
     MATRIX      matrix;      /* 0x00 - D_801481B8 */
     CameraAngle angle;       /* 0x20 - D_801481D8 */
     CameraAngle bias;        /* 0x28 - g_AreaCameraBias */
@@ -500,14 +500,14 @@ typedef struct CameraOrbitWork {
     s32         step_frames; /* 0x3C - g_CameraAngleStepFrames */
     Vec3S32     offset;      /* 0x40 - D_801481F8 */
     s32         pad_4C;      /* 0x4C */
-} CameraOrbitWork;
+} CameraOrbitState;
 
-ASSERT_OFFSET(CameraOrbitWork, angle, 0x20);
-ASSERT_OFFSET(CameraOrbitWork, bias, 0x28);
-ASSERT_OFFSET(CameraOrbitWork, origin, 0x30);
-ASSERT_OFFSET(CameraOrbitWork, step_frames, 0x3C);
-ASSERT_OFFSET(CameraOrbitWork, offset, 0x40);
-ASSERT_SIZE(CameraOrbitWork, 0x50);
+ASSERT_OFFSET(CameraOrbitState, angle, 0x20);
+ASSERT_OFFSET(CameraOrbitState, bias, 0x28);
+ASSERT_OFFSET(CameraOrbitState, origin, 0x30);
+ASSERT_OFFSET(CameraOrbitState, step_frames, 0x3C);
+ASSERT_OFFSET(CameraOrbitState, offset, 0x40);
+ASSERT_SIZE(CameraOrbitState, 0x50);
 
 /* The area camera and draw state block, immediately after g_AreaMap. */
 typedef struct AreaCameraDrawState {

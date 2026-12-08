@@ -438,8 +438,8 @@ MATCH static void Area_ZubloSceneWaitBattle(void) {
     u32* state;
     u8   ticks;
 
-    /* g_GameEntryState and the entry substate, read as one word. */
-    state = (u32*)&g_GameEntryState;
+    /* g_GameMode and the entry substate, read as one word. */
+    state = (u32*)&g_GameMode;
     if (*state == 0x50005 && (LOHU(*D_801EB6B2) & 0x4000) != 0) {
         SELF(Actor)->header.step++;
     }
@@ -536,8 +536,8 @@ MATCH static void Area_ZubloBeatWaitBattle(void) {
     u32* state;
     u8   ticks;
 
-    /* g_GameEntryState and the entry substate, read as one word. */
-    state = (u32*)&g_GameEntryState;
+    /* g_GameMode and the entry substate, read as one word. */
+    state = (u32*)&g_GameMode;
     if (*state == 0x50005 && (D_801EB7CA & 0x4000) != 0) {
         SELF(Actor)->header.step++;
     }

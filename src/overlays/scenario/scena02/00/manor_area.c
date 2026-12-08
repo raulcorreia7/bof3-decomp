@@ -11,7 +11,7 @@ MATCH void Scene_RunCourtyardRetreat(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_048, 1);
             break;
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 if (g_ScriptVars[0] == 0xBE) {
                     g_ScenarioState.sub_step = 2;
                 }
@@ -78,7 +78,7 @@ MATCH void Scene_RunGuardCapture(void) {
             }
             break;
         case 3:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[2]          = 0;
                 g_ScriptVars[0]          = 0;
                 g_ScenarioState.sub_step = 4;

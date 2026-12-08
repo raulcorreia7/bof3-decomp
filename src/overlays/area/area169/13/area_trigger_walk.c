@@ -45,7 +45,7 @@ MATCH void func_801F390C(void) {
             }
             return;
         case 3:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(state + 0x63C, 116);
                 g_SaveData.scene_event.mode = 0;

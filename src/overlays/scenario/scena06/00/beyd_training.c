@@ -8,12 +8,12 @@ MATCH void Scene_BeydTrainingRun(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.sub_step = 1;
             }
             break;
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[2]          = 1;
                 g_ScenarioState.sub_step = 2;
                 g_ScenarioState.flags_01 |= 1;
@@ -25,7 +25,7 @@ MATCH void Scene_BeydTrainingRun(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_001, 3);
             break;
         case 3:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 Area_ScrollStartRoute(0);
                 g_ScenarioState.sub_step = 4;
@@ -33,14 +33,14 @@ MATCH void Scene_BeydTrainingRun(void) {
             break;
         case 4:
             if (g_ScriptVars[0] == 2) {
-                g_GameStateIndex         = GAME_REQUEST_ABILITY_MENU;
+                g_GameRequest         = GAME_REQUEST_ABILITY_MENU;
                 D_8018E244               = 0;
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.sub_step = 5;
             }
             break;
         case 5:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 g_ScenarioState.sub_step = 6;
             }
             break;
@@ -70,7 +70,7 @@ MATCH void Scene_BeydTrainingRun(void) {
                                    AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             break;
         case 18:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 1;
                 SYS_SetFlag(g_SceneFlags, 0x1B);
                 g_ScenarioState.sub_step = 0x13;
@@ -99,12 +99,12 @@ MATCH void Scene_BeydTrainingRun(void) {
             SCENARIO_RETURN_TO_START();
             break;
         case 25:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.sub_step = 0x1A;
             }
             break;
         case 26:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.sub_step = 0x1B;
                 g_ScenarioState.flags_01 |= 1;
@@ -115,7 +115,7 @@ MATCH void Scene_BeydTrainingRun(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_001, 0x1C);
             break;
         case 28:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 Area_ScrollStartRoute(0);
                 g_ScenarioState.sub_step = 0x1D;
@@ -123,14 +123,14 @@ MATCH void Scene_BeydTrainingRun(void) {
             break;
         case 29:
             if (g_ScriptVars[0] == 2) {
-                g_GameStateIndex         = GAME_REQUEST_ABILITY_MENU;
+                g_GameRequest         = GAME_REQUEST_ABILITY_MENU;
                 D_8018E244               = 0;
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.sub_step = 0x1E;
             }
             break;
         case 30:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 g_ScenarioState.sub_step = 0x1F;
             }
             break;
@@ -151,7 +151,7 @@ MATCH void Scene_BeydTrainingRun(void) {
                                    AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             break;
         case 35:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0]          = 1;
                 g_ScenarioState.sub_step = 0x24;
                 Scene_SetupParty(3);
@@ -182,7 +182,7 @@ MATCH void Scene_BeydTrainingRun(void) {
             g_GamePrevSelection = 0x3C;
             break;
         case 50:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.sub_step = 0x33;
                 g_ScriptVars[2]          = 1;
                 g_ScenarioState.flags_01 |= 1;
@@ -201,7 +201,7 @@ MATCH void Scene_BeydTrainingRun(void) {
             }
             break;
         case 60:
-            state = &g_GameStateIndex;
+            state = &g_GameRequest;
             if (*state == GAME_REQUEST_MESSAGE) {
                 break;
             }
@@ -211,7 +211,7 @@ MATCH void Scene_BeydTrainingRun(void) {
             g_ScenarioState.sub_step = 0x3D;
             break;
         case 61:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 g_ScenarioState.sub_step = 0x3E;
             }
             break;

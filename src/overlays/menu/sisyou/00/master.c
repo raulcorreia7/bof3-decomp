@@ -79,7 +79,7 @@ MATCH static void Master_GreetingStart(void) {
 
 /* func_801D2738 */
 MATCH static void Master_GreetingEnd(void) {
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest == GAME_REQUEST_MESSAGE) {
         return;
     }
     SYS_SetFlag(D_8014554F, g_SceneEventState.selection);
@@ -104,7 +104,7 @@ MATCH static void Master_StartOffer(void) {
 
 /* func_801D282C */
 MATCH static void Master_WaitOfferReply(void) {
-    u8* state = &g_GameStateIndex;
+    u8* state = &g_GameRequest;
 
     Master_RequestMasterMessage(state, MASTER_MESSAGE_OFFER_REPLY);
 }
@@ -117,7 +117,7 @@ MATCH static void Master_WaitOfferReply(void) {
 MATCH static void Master_TestAllEnrolled(void) {
     s32 i;
 
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest == GAME_REQUEST_MESSAGE) {
         return;
     }
     for (i = 0; i < g_Game.party_size; i++) {
@@ -136,7 +136,7 @@ MATCH static void Master_TestAllEnrolled(void) {
 
 /* func_801D29C8 */
 MATCH static void Master_WaitAllEnrolledReply(void) {
-    u8* state = &g_GameStateIndex;
+    u8* state = &g_GameRequest;
 
     Master_RequestMasterMessage(state, MASTER_MESSAGE_ALL_ENROLLED_QUERY);
 }
@@ -147,7 +147,7 @@ MATCH static void Master_WaitAllEnrolledReply(void) {
 MATCH static void Master_TestPupils(void) {
     s32 i;
 
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest == GAME_REQUEST_MESSAGE) {
         return;
     }
     for (i = 0; i < g_Game.party_size; i++) {
@@ -166,7 +166,7 @@ MATCH static void Master_TestPupils(void) {
 
 /* func_801D2B64 */
 MATCH static void Master_StartFarewell(void) {
-    u8* state = &g_GameStateIndex;
+    u8* state = &g_GameRequest;
 
     if (*state == GAME_REQUEST_MESSAGE) {
         return;
@@ -238,7 +238,7 @@ MATCH static void Master_Enroll(void) {
 
 /* func_801D30C4 */
 MATCH static void Master_WaitEnrollReply(void) {
-    u8* state = &g_GameStateIndex;
+    u8* state = &g_GameRequest;
 
     Master_RequestMasterMessage(state, MASTER_MESSAGE_ENROLLED_MORE_QUERY);
 }
@@ -251,7 +251,7 @@ MATCH static void Master_WaitEnrollReply(void) {
 MATCH static void Master_NextEnroll(void) {
     s32 i;
 
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest == GAME_REQUEST_MESSAGE) {
         return;
     }
     for (i = 0; i < g_Game.party_size; i++) {
@@ -269,7 +269,7 @@ MATCH static void Master_NextEnroll(void) {
 
 /* func_801D3258 */
 MATCH static void Master_WaitEnrollMessage(void) {
-    u8* state = &g_GameStateIndex;
+    u8* state = &g_GameRequest;
 
     Master_RunActivePanelMessage(state);
 }
@@ -324,7 +324,7 @@ MATCH static void Master_Quit(void) {
 
 /* func_801D3714 */
 MATCH static void Master_WaitQuitReply(void) {
-    u8* state = &g_GameStateIndex;
+    u8* state = &g_GameRequest;
 
     Master_RequestMasterMessage(state, MASTER_MESSAGE_DISMISSED_MORE_QUERY);
 }
@@ -337,7 +337,7 @@ MATCH static void Master_WaitQuitReply(void) {
 MATCH static void Master_NextQuit(void) {
     s32 i;
 
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest == GAME_REQUEST_MESSAGE) {
         return;
     }
     for (i = 0; i < g_Game.party_size; i++) {
@@ -355,7 +355,7 @@ MATCH static void Master_NextQuit(void) {
 
 /* func_801D38A8 */
 MATCH static void Master_WaitQuitMessage(void) {
-    u8* state = &g_GameStateIndex;
+    u8* state = &g_GameRequest;
 
     Master_RunActivePanelMessage(state);
 }
@@ -415,7 +415,7 @@ MATCH static void Master_LessonGrant(void) {
     s32 k;
 
     done = 0;
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest == GAME_REQUEST_MESSAGE) {
         return;
     }
     rec        = g_Game.members[g_MenuMasterCursor].character_index;
@@ -492,7 +492,7 @@ MATCH static void Master_LessonGrant(void) {
 
 /* func_801D3E70 */
 MATCH static void Master_LessonNext(void) {
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest == GAME_REQUEST_MESSAGE) {
         return;
     }
     g_MenuMasterCursor++;
@@ -512,7 +512,7 @@ MATCH static void Master_LessonNext(void) {
 MATCH static void Menu_ApplyMasterMode(void) {
     u8 value;
 
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest == GAME_REQUEST_MESSAGE) {
         return;
     }
     value = s_MenuMasterActorModes[g_SceneEventState.selection];

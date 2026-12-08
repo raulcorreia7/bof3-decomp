@@ -62,7 +62,7 @@ MATCH static void Area_BeamBarrierHurtParty(void) {
         SELF(Actor)->pos.y.fixed = TO_COORD(16);
         code                     = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, TO_COORD(16), 0);
         if (code != 0xFF && (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 &&
-            g_GameStateIndex == GAME_REQUEST_IDLE) {
+            g_GameRequest == GAME_REQUEST_IDLE) {
             Actor_StartMemberFloorDamage(code, 2);
         }
     }

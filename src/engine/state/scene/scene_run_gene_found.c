@@ -10,7 +10,7 @@ MATCH void Scene_RunGeneFound(void) {
     switch (*state) {
         case 0: {
             u8* game_state;
-            game_state = &g_GameStateIndex;
+            game_state = &g_GameRequest;
 
             if (*game_state != GAME_REQUEST_MESSAGE) {
                 /* kept as step + 0xC5C = g_SaveData.found_genes: the member's absolute address lengthens the function */
@@ -30,11 +30,11 @@ MATCH void Scene_RunGeneFound(void) {
             return;
         }
         case 1:
-            if ((SND_XAIsIdle() & BYTE_MASK) && (g_GameStateIndex != GAME_REQUEST_MESSAGE)) {
+            if ((SND_XAIsIdle() & BYTE_MASK) && (g_GameRequest != GAME_REQUEST_MESSAGE)) {
                 if (g_SaveData.snd_bgm_id != GAME_NONE) {
                     SND_BGMResume(g_SaveData.snd_bgm_id);
                 }
-                g_ScriptWorkRecord->header.flags = 0;
+                g_ScriptActor->header.flags = 0;
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode      = SCENE_EVENT_NONE;
                 *state                           = 0;

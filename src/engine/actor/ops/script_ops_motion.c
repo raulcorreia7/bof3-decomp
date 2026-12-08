@@ -130,7 +130,7 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
             Actor* work;
             u16    mode;
 
-            if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
+            if (g_GameRequest != GAME_REQUEST_BATTLE) {
                 mode                = Actor_ReadState();
                 work                = SELF(Actor);
                 GAME_ENTITY_COUNTER = mode;

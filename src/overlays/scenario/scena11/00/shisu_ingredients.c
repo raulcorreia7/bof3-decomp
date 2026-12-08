@@ -5,7 +5,7 @@
 MATCH void Scene_ShisuIngredientsRun(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScriptVars[0] = 1;
@@ -25,7 +25,7 @@ MATCH void Scene_ShisuIngredientsRun(void) {
             g_ScenarioState.step     = 0;
             break;
         case 10:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             if ((u16)Item_Count(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED, 0) == 0 ||
@@ -39,13 +39,13 @@ MATCH void Scene_ShisuIngredientsRun(void) {
             break;
         case 11:
             UI_MessageStartArea(MSG_SCENA11_053);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0xC;
             break;
         case 12: {
             u8* progress;
 
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             progress = &g_ScriptVars[0];
@@ -67,7 +67,7 @@ MATCH void Scene_ShisuIngredientsRun(void) {
             g_ScenarioState.sub_step = 0x10;
             break;
         case 16:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             if (g_ScriptVars[0] != 5) {

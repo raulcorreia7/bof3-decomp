@@ -222,13 +222,13 @@ typedef enum ResistanceIndex {
     RES_INDEX_DEATH    = 8,
 } ResistanceIndex;
 
-typedef struct EnemyAIBlock {
+typedef struct EnemyAIRule {
     u8 condition;
     u8 parameters[ENEMY_AI_PARAMETER_COUNT];
     u8 skills[ENEMY_SKILL_COUNT];
-} EnemyAIBlock;
+} EnemyAIRule;
 
-ASSERT_SIZE(EnemyAIBlock, ENEMY_AI_BLOCK_SIZE);
+ASSERT_SIZE(EnemyAIRule, ENEMY_AI_BLOCK_SIZE);
 
 /* The enemy id as the records store it, read as two bytes: the low byte tells
  * enemies apart (func_801DA69C, func_8009CFEC, Battle_DefeatEnemy) and the high byte is the
@@ -285,7 +285,7 @@ typedef struct Enemy {
     u16          agility;
     u16          intelligence;
     EnemyDrop    drops[2];
-    EnemyAIBlock ai[ENEMY_AI_COUNT];
+    EnemyAIRule ai[ENEMY_AI_COUNT];
     u8           panel_offset[4]; /* +0x74: the x pair then the y pair Battle_SetEnemyPanelOffset turns by facing */
     u8           resistances[RES_INDEX_COUNT];
     u8           status; /* +0x81: the StatusFlags the enemy enters battle with */

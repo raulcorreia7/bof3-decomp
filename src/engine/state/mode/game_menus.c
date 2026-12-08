@@ -16,9 +16,9 @@ static inline void Game_RunMapLoadHandshake(void) {
             SYS_ThreadWait(1U);
         } while (WINDOW_EFFECT_BUSY());
     }
-    g_GameEntryState    = GAME_MODE_FIELD;
+    g_GameMode    = GAME_MODE_FIELD;
     g_GameEntrySubstate = 0;
-    g_GameStateIndex    = GAME_REQUEST_IDLE;
+    g_GameRequest    = GAME_REQUEST_IDLE;
     Area_RunFrame();
 }
 
@@ -41,9 +41,9 @@ MATCH void Game_ShopLoadOverlay(void) {
         work = &g_Actors[D_8014865C];
         SELF_SET(work);
         if (work->args[0] == 9) {
-            g_GameEntryState    = GAME_MODE_FIELD;
+            g_GameMode    = GAME_MODE_FIELD;
             g_GameEntrySubstate = 0u;
-            g_GameStateIndex    = GAME_REQUEST_IDLE;
+            g_GameRequest    = GAME_REQUEST_IDLE;
             if (!(work->option_flags & ACTOR_OPT_ROUTE_LOCKED)) {
                 work->direction = work->target_direction;
                 Script_DispatchSelector(SELF(Actor)->direction);
@@ -84,9 +84,9 @@ MATCH void Game_ShopReturn(void) {
         }
         func_801F03D0();
     }
-    g_GameEntryState    = GAME_MODE_FIELD;
+    g_GameMode    = GAME_MODE_FIELD;
     g_GameEntrySubstate = 0u;
-    g_GameStateIndex    = GAME_REQUEST_IDLE;
+    g_GameRequest    = GAME_REQUEST_IDLE;
     Area_RunFrame();
 }
 
@@ -118,7 +118,7 @@ MATCH void Game_FishingEnd(void) {
     GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(DR_MOVE));
     Fishing_RunFrame();
     g_EncounterSteps = 0;
-    g_GameStateIndex = GAME_REQUEST_IDLE;
+    g_GameRequest = GAME_REQUEST_IDLE;
     {
         u16 substate   = g_GameEntrySubstate;
         u16 walk_flags = g_AreaWalkFlags;
@@ -155,7 +155,7 @@ MATCH void Game_FishingReturn(void) {
     if (selection != GAME_NONE && g_GamePrevSelection != selection) {
         SND_SeqStop(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence);
     }
-    g_GameEntryState    = GAME_MODE_AREA_LOAD;
+    g_GameMode    = GAME_MODE_AREA_LOAD;
     g_GameEntrySubstate = 0;
 }
 

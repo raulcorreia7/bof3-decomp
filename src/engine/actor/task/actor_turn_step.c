@@ -100,7 +100,7 @@ MATCH void Actor_LeaderExamineStart(void) {
     } else {
         UI_MessageRequest(MSG_SYSTEM_000);
     }
-    g_GameStateIndex = GAME_REQUEST_MESSAGE;
+    g_GameRequest = GAME_REQUEST_MESSAGE;
     SELF(Actor)->header.step++;
 }
 
@@ -113,7 +113,7 @@ MATCH void Actor_LeaderExamineChest(void) {
     s32            resource;
     s32            i;
 
-    if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+    if (g_GameRequest == GAME_REQUEST_IDLE) {
         sel      = Actor_FindExamineRecord();
         marks    = (u8*)&D_80145004;
         marked   = SYS_TestFlag(marks, sel->key.parts.index);
@@ -146,14 +146,14 @@ MATCH void Actor_LeaderExamineChest(void) {
         }
         UI_MessageRequest(resource);
     state:
-        g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+        g_GameRequest         = GAME_REQUEST_MESSAGE;
         SELF(Actor)->header.step = 2;
     }
 }
 
 /* func_801B315C */
 MATCH void Actor_LeaderExamineEnd(void) {
-    if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+    if (g_GameRequest == GAME_REQUEST_IDLE) {
         if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
             Actor_RequestRoute(SELF(Actor)->direction);
         } else {
@@ -177,7 +177,7 @@ MATCH void Actor_LeaderExamineRecord(void) {
     ScenarioRecord record;
     u8             type;
 
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         type         = g_Game.current->u.field.type;
         record.type  = type;
         record.value = g_Game.current->u.field.value;

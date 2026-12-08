@@ -24,7 +24,7 @@ MATCH void Scene_Start(u8 scenario_index) {
     Scene_LoadOverlay();
 
     while (!EMI_IsReady()) {
-        if ((g_GameAreaId != none_sel) && (g_GameStateIndex != ready_phase)) {
+        if ((g_GameAreaId != none_sel) && (g_GameRequest != ready_phase)) {
             Area_RunLoadingFrame();
         }
         SYS_ThreadWait(1u);

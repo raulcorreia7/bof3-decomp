@@ -9,7 +9,7 @@
 MATCH static void Area_WaitForBattle(void) {
     Actor* state;
 
-    if (g_GameStateIndex == GAME_REQUEST_BATTLE) {
+    if (g_GameRequest == GAME_REQUEST_BATTLE) {
         state              = SELF(Actor);
         state->header.mode = 1;
     }
@@ -17,7 +17,7 @@ MATCH static void Area_WaitForBattle(void) {
 
 /* func_801F2C74 */
 MATCH static void Area_CheckBattleCount(void) {
-    if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
+    if (g_GameRequest != GAME_REQUEST_BATTLE) {
         if (g_SaveData.battle_count % 5 != 0) {
             SELF(Actor)->header.mode = 0;
         } else {
@@ -46,7 +46,7 @@ MATCH static void func_801F2D4C(void) {
     if (!(timer & BYTE_MASK)) {
         UI_MessageStartArea(MSG_AREA107_TIDE_LEVEL_CHANGED);
         work              = SELF(Actor);
-        g_GameStateIndex  = GAME_REQUEST_MESSAGE;
+        g_GameRequest  = GAME_REQUEST_MESSAGE;
         work->header.mode = 4;
     } else {
         step                     = D_801F2E58[SELF(Actor)->timer & 0x3];
@@ -57,7 +57,7 @@ MATCH static void func_801F2D4C(void) {
 
 /* func_801F2DFC */
 MATCH static void Area_EndMessage(void) {
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         Game_ClearScriptActive();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
         SELF(Actor)->header.mode = 0;

@@ -1171,7 +1171,7 @@ MATCH void Scene_RunDolphinIntro(void) {
             }
             break;
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_AreaScrollTargetX = 0x2D8000;
                 g_AreaScrollTargetY = 0x5D0000;
@@ -1205,18 +1205,18 @@ MATCH void Scene_RunDolphinBattle(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             UI_MessageStartArea(MSG_SCENA07_017);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
         case 2:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
             }
             break;
         case 3:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
                 if (g_SaveData.snd_bgm_id != BGM_NONE) {
                     SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -1276,7 +1276,7 @@ MATCH void Scene_RunDolphinBattle(void) {
             }
             break;
         case 10:
-            if (g_ScriptVars[0] == 4 && g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_ScriptVars[0] == 4 && g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SND_BGMPlay(0x60, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_ScenarioState.sub_step = 0xB;
             }

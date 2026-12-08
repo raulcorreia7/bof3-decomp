@@ -110,7 +110,7 @@ MATCH void Scene_DragnierSurfaceRun(void) {
             }
             break;
         case 12:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(g_SceneFlags, 0x22);
                 SYS_ClearFlag(g_SceneFlags, 0x21);
                 Game_RequestAreaChange(AREA_ID_DRAGNIER_SURFACE, 0x90000, 0x4C0000,
@@ -146,21 +146,21 @@ MATCH void Scene_DragnierSurfaceRun(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA13_038, 21);
             break;
         case 21:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
             }
             break;
         case 25:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Scene_RunScenario(7);
                 Scene_SetupParty(7);
-                g_Game.members[2].pos.x.fixed = g_ScriptWorkRecord->pos.x.fixed;
-                g_Game.members[2].pos.y.fixed = g_ScriptWorkRecord->pos.y.fixed;
+                g_Game.members[2].pos.x.fixed = g_ScriptActor->pos.x.fixed;
+                g_Game.members[2].pos.y.fixed = g_ScriptActor->pos.y.fixed;
                 COORD_INT(g_Game.members[2].pos.z) =
                     Area_HeightSample(g_Game.members[2].pos.x.fixed, g_Game.members[2].pos.y.fixed);
-                g_ScriptWorkRecord->header.flags = 0;
+                g_ScriptActor->header.flags = 0;
                 g_ScenarioState.sub_step         = 26;
             }
             break;
@@ -182,7 +182,7 @@ MATCH void Scene_DragnierSurfaceRun(void) {
             }
             break;
         case 28:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(g_SceneFlags, 0x15);
                 Game_RequestAreaChange(AREA_ID_DRAGNIER_SURFACE, 0xC8000, 0x218000, 0x89);
                 g_ScenarioState.sub_step = 29;

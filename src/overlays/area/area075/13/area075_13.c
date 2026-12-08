@@ -216,7 +216,7 @@ MATCH void func_801F3638(void) {
 }
 
 MATCH void func_801F3680(void) {
-    if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+    if (g_GameRequest != GAME_REQUEST_IDLE) {
         SELF(Actor)->pos.y.fixed = g_AreaScrollTargetY;
         g_ScriptState->cursor -= 2;
     } else {
@@ -225,7 +225,7 @@ MATCH void func_801F3680(void) {
 }
 
 MATCH void func_801F36DC(void) {
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
+    if (g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x07));
     } else {
         SELF(Actor)->pos.y.fixed = g_AreaScrollTargetY;
@@ -343,13 +343,13 @@ MATCH void Area_PressesEvent(void) {
                 u8* flags = &D_801F58C6;
 
                 UI_MessageStartArea(0x17);
-                g_GameStateIndex = GAME_REQUEST_MESSAGE;
+                g_GameRequest = GAME_REQUEST_MESSAGE;
                 *flags |= 4;
                 g_SaveData.scene_event.step = 0xA;
             }
             break;
         case 10:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 D_801F58C0 = 2;
                 D_801F58C3 = 0;
                 D_801F58C9 = 0;
@@ -386,7 +386,7 @@ MATCH void Area_PressesEvent(void) {
             }
         } break;
         case 20:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Area_ContestReset();
                 D_801F58C0 = 2;
                 D_801F58C3 = 0;
@@ -424,12 +424,12 @@ MATCH void Area_PressesEvent(void) {
                             g_SelectionSequences[g_SaveData.snd_bgm_id * 4]);
                 SND_XAStartStream(6, 1);
                 UI_MessageStartArea(0x1B);
-                g_GameStateIndex            = GAME_REQUEST_MESSAGE;
+                g_GameRequest            = GAME_REQUEST_MESSAGE;
                 g_SaveData.scene_event.step = 0x21;
             }
             break;
         case 33:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE && (SND_XAIsIdle() & BYTE_MASK) != 0) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE && (SND_XAIsIdle() & BYTE_MASK) != 0) {
                 g_SaveData.scene_event.step = 0x22;
             }
             break;

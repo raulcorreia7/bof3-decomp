@@ -27,14 +27,14 @@ MATCH void func_801F2CF0(void) {
             g_SceneEventStep = func_801F2E48();
             break;
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_SceneEventMode = SCENE_EVENT_NONE;
                 g_SceneEventStep = 0;
             }
             break;
         case 5:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 Game_ClearScriptActive();
                 g_SceneEventMode = SCENE_EVENT_NONE;
@@ -42,7 +42,7 @@ MATCH void func_801F2CF0(void) {
             }
             break;
         case 10:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SND_BGMPause(g_SndBGMId);
                 SND_XAStartStream(2, 1);
                 g_SceneEventStep = 0xB;
@@ -50,10 +50,10 @@ MATCH void func_801F2CF0(void) {
             break;
         case 11:
             if (SND_XAIsIdle() & BYTE_MASK) {
-                if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+                if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                     SND_BGMResume(g_SndBGMId);
                     Game_ClearScriptActive();
-                    g_ScriptWorkRecord->message_id = 9;
+                    g_ScriptActor->message_id = 9;
                     g_SceneEventMode               = SCENE_EVENT_NONE;
                     g_SceneEventStep               = 0;
                 }
@@ -147,7 +147,7 @@ set_result_1:
 
 tail:
     UI_MessageStartArea(message);
-    g_GameStateIndex = GAME_REQUEST_MESSAGE;
+    g_GameRequest = GAME_REQUEST_MESSAGE;
     return result;
 }
 

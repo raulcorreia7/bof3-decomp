@@ -17,6 +17,7 @@
  * decides: the comment on each member records which unit reads it. */
 
 #include "battle/handlers.h"
+#include "common/copy.h"
 #include "match/match.h"
 #include "common/callback.h"
 #include "common/fixed.h"
@@ -46,13 +47,6 @@
 /* The active battler's row. Each battle overlay declares the active-battler
  * byte itself, so the macro expands where it is used. */
 #define BATTLE_ACTIVE_PARTY         (g_Game.members[g_Battle.active_battler])
-
-/* The 0x74 bytes of a battler's work record that a queued effect slot copies; GCC expands the copy into its 16-byte block-move loop. */
-typedef struct BattleWorkImage {
-    u32 words[29];
-} BattleWorkImage;
-
-ASSERT_SIZE(BattleWorkImage, 0x74);
 
 /* Record behind the g_Battle.action cell; +0x01 is the action type and +0x02 the action id. */
 typedef struct BattleAction {
@@ -145,8 +139,8 @@ ASSERT_SIZE(BattleEffectArg, 1);
 /* One queued action slot of the table at 0x801EC330 (stride 0x78). */
 typedef struct BattleEffect {
     TaskHeader     header; /* 0x00 */
-    BattleTaskSub  sub;    /* +0x03 */
-    BattleTaskPick pick;   /* +0x04 */
+    BattleTaskSubStep  sub;    /* +0x03 */
+    BattleTaskSelector pick;   /* +0x04 */
     u8 effect_type; /* +0x05 the effect's type: picks its routine in the mode's effect table; Battle_AllocEffect stores it */
     u8 slot_mode; /* +0x06 the mode of the slot: picks the table that runs it; Battle_AllocEffect stores it */
     BattleEffectDetail detail; /* +0x07 */

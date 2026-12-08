@@ -77,7 +77,7 @@ MATCH void Party_FollowerWalk(void) {
     Actor* temp12;
 
     temp5 = SELF(Actor);
-    if (g_GameStateIndex == GAME_REQUEST_SCENE_CAMERA) {
+    if (g_GameRequest == GAME_REQUEST_SCENE_CAMERA) {
         temp5->header.mode = 0xE;
         temp7              = SELF(Actor);
         temp7->header.step = 0;

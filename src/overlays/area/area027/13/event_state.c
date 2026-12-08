@@ -4,7 +4,7 @@
 MATCH void Area_RunWestDropIn(void) {
     switch (g_SaveData.scene_event.step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_SetScriptActive();
                 SYS_SetFlag(g_SaveData.scene_event_flags, 0);
                 g_SaveData.scene_event.step = 1;

@@ -89,7 +89,7 @@ MATCH void func_80167428(void) {
             dx       = abs(g_Game.members[0].pos.x.fixed - (a->pos.x.fixed + g_FacingStepOffsets[a->direction].x));
             dy       = abs(g_Game.members[0].pos.y.fixed - (a->pos.y.fixed + g_FacingStepOffsets[a->direction].y));
         }
-        if (dx > TO_COORD(6) || dy > TO_COORD(6) || g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
+        if (dx > TO_COORD(6) || dy > TO_COORD(6) || g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
             {
                 Actor* w = SELF(Actor);
                 w->timer = 0;
@@ -127,7 +127,7 @@ MATCH void func_80167428(void) {
         SELF(Actor)->timer                             = 0;
         SELF(Actor)->header.mode                       = 1;
     }
-    g_GameStateIndex = GAME_REQUEST_SCENE_CAMERA;
+    g_GameRequest = GAME_REQUEST_SCENE_CAMERA;
     g_AreaWalkFlags &= 0x1F;
 }
 

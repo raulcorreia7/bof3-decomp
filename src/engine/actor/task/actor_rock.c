@@ -18,7 +18,7 @@ static u8 Actor_ProjectileTestHit(void);
 /* func_8019B364 */
 /* Runs the mode of the current type 0x17 rock actor. */
 /* func_8019B364 */
-MATCH void Actor_RockRun(void) {
+MATCH void Actor_RockUpdate(void) {
     g_ActorRockModeHandlers[SELF(Actor)->header.mode]();
 }
 

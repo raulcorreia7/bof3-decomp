@@ -23,7 +23,7 @@ MATCH void Scene_EmitaiFightRun(void) {
             }
             break;
         case 1:
-            mode = &g_GameStateIndex;
+            mode = &g_GameRequest;
             if (*mode == 2) {
                 break;
             }
@@ -32,7 +32,7 @@ MATCH void Scene_EmitaiFightRun(void) {
             g_ScenarioState.sub_step = 2;
             break;
         case 2:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             if (g_ScriptVars[0] == 3) {

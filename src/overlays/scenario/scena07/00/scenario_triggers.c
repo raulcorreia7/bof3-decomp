@@ -29,14 +29,14 @@ MATCH void Scene_RunAngelTower(void) {
             }
             break;
         case 5: {
-            s32 state = g_GameStateIndex;
+            s32 state = g_GameRequest;
             if (state == 2 && g_UIMessageState.request == state) {
                 g_ScenarioState.sub_step = 6;
             }
             break;
         }
         case 6:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
                 g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
@@ -44,11 +44,11 @@ MATCH void Scene_RunAngelTower(void) {
             break;
         case 10:
             UI_MessageStartArea(6);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 11;
             break;
         case 11:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 func_801C1E3C(1);
                 Scene_SetupParty(1);
                 g_ScenarioState.sub_step = 12;
@@ -222,12 +222,12 @@ MATCH void Scene_RunAngelTower(void) {
                 g_AreaDrawFlags = 0;
                 SND_BGMPause(g_SaveData.snd_bgm_id);
                 UI_MessageStartArea(MSG_SCENA07_017);
-                g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                g_GameRequest         = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 28;
             }
             break;
         case 28:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_AreaScrollTargetX = 0x258000;
                 g_AreaScrollTargetY = 0x410000;
                 Area_InitMapRenderer();
@@ -240,12 +240,12 @@ MATCH void Scene_RunAngelTower(void) {
             if (g_ScriptVars[0] == 0x1C) {
                 g_AreaDrawFlags = 0;
                 UI_MessageStartArea(0x12);
-                g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                g_GameRequest         = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 30;
             }
             break;
         case 30:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.sub_step = 31;
                 g_ScriptVars[0]++;
@@ -412,7 +412,7 @@ MATCH void Scene_WaitTidalNotice(void) {
     u8* timer;
 
     timer = &g_ScenarioState.sub_step;
-    if (*timer == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (*timer == 0 && g_GameRequest != GAME_REQUEST_MESSAGE) {
         Game_ClearScriptActive();
         g_ScenarioState.step = 0;
         *timer               = 0;
@@ -517,7 +517,7 @@ MATCH s8 Scene_CheckAngelStep(s32 x, s32 y) {
     if ((g_GameArea.area_id == AREA_ID_ANGEL_TOWER_GARR_FIGHT) && (y == 0x1C8000) && ((u32)(FIX_INT(x) - 0x25) < 2U) &&
         (SYS_TestFlag(g_SceneFlags, 9) == 0)) {
         UI_MessageStartArea(MSG_SCENA07_002);
-        g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+        g_GameRequest         = GAME_REQUEST_MESSAGE;
         g_ScenarioState.step     = 6;
         g_ScenarioState.sub_step = 5;
         g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
@@ -531,7 +531,7 @@ MATCH s8 Scene_CheckAngelStep(s32 x, s32 y) {
         if (((u32)facing >= 2U) && (facing != 2) && (FIX_INT(y) >= 0x1E)) {
             Game_SetScriptActive();
             UI_MessageStartArea(MSG_SCENA07_001);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step     = 8;
             g_ScenarioState.sub_step = 0;
             return 1;

@@ -54,7 +54,7 @@ MATCH void Area_PlantDoorWait(void) {
         COORD_HALF) {
         if (abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y))) <= TO_COORD(1) ||
             abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y) + 1)) <= TO_COORD(1)) {
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
             }
             SELF(Actor)->header.step++;
@@ -100,7 +100,7 @@ MATCH void Area_PlantDoorClose(void) {
     work = SELF(Actor);
     work->screen_y -= 0x10;
     if (work->screen_y <= 0) {
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
         }
         SELF(Actor)->header.step = 1;
@@ -277,7 +277,7 @@ MATCH void Area_PlantHealPartyEvent(void) {
             }
             break;
         case 3:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(g_SaveData.scene_event_flags, 0x74);
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
@@ -297,7 +297,7 @@ MATCH void Area_PlantHealPartyEvent(void) {
             g_SaveData.scene_event.step = 0x15;
             break;
         case 21:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;

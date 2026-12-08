@@ -104,7 +104,7 @@ MATCH static void Scene_MonologueInit(void) {
 
 /* func_801F7248 */
 MATCH static void Scene_MonologueWait(void) {
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         SELF(Actor)->timer       = 30;
         SELF(Actor)->header.mode = 2;
     }
@@ -434,12 +434,12 @@ MATCH void Scene_RunKombinatArrival(void) {
             if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = 0;
                 SYS_ThreadWait(1);
-                g_GameStateIndex         = GAME_REQUEST_SHOP;
+                g_GameRequest         = GAME_REQUEST_SHOP;
                 g_ScenarioState.sub_step = 3;
             }
             break;
         case 3:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 g_ScriptVars[0] = 0;
                 SYS_SetFlag(g_SceneFlags, 0);
                 Game_RequestAreaChange(AREA_ID_KOMBINAT_ARRIVAL, 0x4E0000, 0x2C8000, FACING_UP);
@@ -449,7 +449,7 @@ MATCH void Scene_RunKombinatArrival(void) {
             }
             break;
         case 4:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.sub_step = 5;
@@ -664,7 +664,7 @@ MATCH void Scene_RunColonyPortal(void) {
             }
             break;
         case 12:
-            state = &g_GameStateIndex;
+            state = &g_GameRequest;
             if (*state != GAME_REQUEST_MESSAGE) {
                 g_AreaScrollTargetX     = TO_COORD(10);
                 x                       = g_AreaScrollTargetX;
@@ -693,7 +693,7 @@ MATCH void Scene_RunColonyPortal(void) {
             }
             break;
         case 13:
-            if (!(g_SpawnedActors[g_SceneActorSlot].header.flags & 1) && g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (!(g_SpawnedActors[g_SceneActorSlot].header.flags & 1) && g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(g_SceneFlags, 9);
                 Game_RequestAreaChange(AREA_ID_COLONY_OUTSIDE, TO_COORD_HALF(63), TO_COORD(94), 0x88);
                 g_SaveData.snd_bgm_id    = 0x5C;

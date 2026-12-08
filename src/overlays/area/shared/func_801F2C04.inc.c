@@ -1,7 +1,7 @@
 MATCH void func_801F2C04(void) {
     Actor* record;
 
-    record = g_ScriptWorkRecord;
+    record = g_ScriptActor;
     MESSAGE_REQUEST_CLEAR();
     record->args[0] = AREA_SELECTION_FIRST[g_UIMessageChoice * 2];
     /* FAKE: retail reloads the selection after the 0x18 store. */

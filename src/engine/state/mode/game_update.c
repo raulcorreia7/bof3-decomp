@@ -5,7 +5,7 @@
 MATCH void Game_UpdateCampMenu(void) {
     const Callback* callbacks;
 
-    g_GameEntryState    = GAME_MODE_NEW_GAME;
+    g_GameMode    = GAME_MODE_NEW_GAME;
     g_GameEntrySubstate = 0u;
     SYS_ClearCurrentThread();
     UI_PanelResetTasks();
@@ -13,7 +13,7 @@ MATCH void Game_UpdateCampMenu(void) {
     while (1) {
         callbacks = g_GameCampMenuLoad;
         SYS_ThreadWait(1u);
-        callbacks[g_GameEntryState]();
+        callbacks[g_GameMode]();
         UI_PanelUpdateTasks();
     }
 }
@@ -32,7 +32,7 @@ MATCH void Game_LoadCampMenu(void) {
 
     GFX_PaletteReset();
 
-    ent = (u16*)&g_GameEntryState;
+    ent = (u16*)&g_GameMode;
     ev  = g_GfxPalettePending;
     pv  = ev;
     ev  = *ent;
@@ -46,14 +46,14 @@ MATCH void Game_LoadCampMenu(void) {
 MATCH void Game_UpdateMain(void) {
     const Callback* callbacks;
 
-    g_GameEntryState    = 0u;
+    g_GameMode    = 0u;
     g_GameEntrySubstate = 0u;
     SYS_ClearCurrentThread();
     UI_PanelResetTasks();
 
     while (1) {
         callbacks = g_GameModeHandlers;
-        callbacks[g_GameEntryState]();
+        callbacks[g_GameMode]();
         Game_UpdateClock();
         SYS_ThreadWait(1u);
     }
@@ -92,7 +92,7 @@ MATCH void Game_NewGame(void) {
     }
 
     g_SaveData.snd_bgm_id = BGM_NONE;
-    g_GameEntryState      = GAME_MODE_AREA_LOAD;
+    g_GameMode      = GAME_MODE_AREA_LOAD;
 }
 
 /* func_801971E8 */
@@ -115,7 +115,7 @@ MATCH void Game_UpdateAreaLoad(void) {
     Game_EnterArea(area_id, entry_x, entry_y, entry_facing);
 
     if (g_GameRequestFlags & AREA_LOAD_FLAG_FISHING) {
-        g_GameEntryState = GAME_MODE_FISHING;
+        g_GameMode = GAME_MODE_FISHING;
         return;
     }
 
@@ -144,8 +144,8 @@ MATCH void Game_UpdateAreaLoad(void) {
     }
 
     final_world_flags = g_AreaWalkFlags;
-    g_GameStateIndex  = GAME_REQUEST_IDLE;
-    g_GameEntryState  = GAME_MODE_FIELD;
+    g_GameRequest  = GAME_REQUEST_IDLE;
+    g_GameMode  = GAME_MODE_FIELD;
     g_Game.walk_flags = final_world_flags & ~AREA_WALK_ENTRY_PENDING;
 }
 
@@ -156,17 +156,17 @@ MATCH void Game_UpdateField(void) {
     Game_ScenarioUpdate();
     Area_RunFrame();
 
-    switch (g_GameStateIndex) {
+    switch (g_GameRequest) {
         case GAME_REQUEST_IDLE:
             break;
         case GAME_REQUEST_MENU:
             UI_ModeSet(UI_MODE_FAST_FADE_OUT);
             Area_WaitWindowEffect(0);
-            g_GameEntryState    = GAME_MODE_MENU;
+            g_GameMode    = GAME_MODE_MENU;
             g_GameEntrySubstate = 0;
             break;
         case GAME_REQUEST_MESSAGE:
-            g_GameEntryState = GAME_MODE_MESSAGE;
+            g_GameMode = GAME_MODE_MESSAGE;
             break;
         case GAME_REQUEST_BATTLE:
             g_Battle.phase.mode     = BATTLE_MODE_ENTRANCE;
@@ -176,12 +176,12 @@ MATCH void Game_UpdateField(void) {
             D_80145FDB              = 0;
             D_8014611B              = 0;
             counter                 = &g_SaveData.battle_count;
-            g_GameEntryState        = GAME_MODE_BATTLE;
+            g_GameMode        = GAME_MODE_BATTLE;
             g_GameEntrySubstate     = 0;
             (*counter)++;
             break;
         case GAME_REQUEST_CAMERA_LOOK:
-            g_GameEntryState = GAME_MODE_CAMERA_LOOK;
+            g_GameMode = GAME_MODE_CAMERA_LOOK;
             break;
         case GAME_REQUEST_AREA_CHANGE: {
             u8 selection;
@@ -200,7 +200,7 @@ MATCH void Game_UpdateField(void) {
             if (selection != GAME_NONE && g_GamePrevSelection != selection) {
                 SND_SeqStop(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence);
             }
-            g_GameEntryState = GAME_MODE_AREA_LOAD;
+            g_GameMode = GAME_MODE_AREA_LOAD;
             break;
         }
         case GAME_REQUEST_SHOP:
@@ -208,18 +208,18 @@ MATCH void Game_UpdateField(void) {
             D_8014865C          = -1;
             g_MenuStep.sub_step = 0;
             g_MenuStep.state    = 0;
-            g_GameEntryState    = GAME_MODE_SHOP;
+            g_GameMode    = GAME_MODE_SHOP;
             g_GameEntrySubstate = 0;
             break;
         case GAME_REQUEST_ABILITY_MENU:
-            g_GameEntryState    = GAME_MODE_ABILITY_MENU;
+            g_GameMode    = GAME_MODE_ABILITY_MENU;
             g_GameEntrySubstate = 0;
             g_MenuStep.step     = 0;
             g_MenuStep.sub_step = 0;
             g_MenuStep.state    = 0;
             break;
         case GAME_REQUEST_SHISU:
-            g_GameEntryState    = GAME_MODE_SHISU;
+            g_GameMode    = GAME_MODE_SHISU;
             g_GameEntrySubstate = 0;
             g_MenuStep.step     = 0;
             g_MenuStep.sub_step = 0;
@@ -231,7 +231,7 @@ MATCH void Game_UpdateField(void) {
             D_8014626E       = 0;
             D_8014626F       = 0;
             D_80146270       = 0;
-            g_GameEntryState = GAME_MODE_SCENE_CAMERA;
+            g_GameMode = GAME_MODE_SCENE_CAMERA;
             break;
     }
 }
@@ -333,10 +333,10 @@ MATCH void Game_MenuReturn(void) {
         Game_RequestAreaChange(D_8014869D, TO_COORD(67), TO_COORD(22), FACING_DOWN_RIGHT);
         D_8014869D = 0u;
     } else {
-        g_GameStateIndex = GAME_REQUEST_IDLE;
+        g_GameRequest = GAME_REQUEST_IDLE;
     }
     UI_PanelResetTasks();
-    g_GameEntryState    = GAME_MODE_FIELD;
+    g_GameMode    = GAME_MODE_FIELD;
     g_GameEntrySubstate = 0u;
 }
 

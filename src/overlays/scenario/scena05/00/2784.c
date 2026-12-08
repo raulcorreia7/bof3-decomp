@@ -23,25 +23,25 @@ MATCH void Scene_SwapArenaPartner(void) {
         case 1:
             if (g_UIMessageState.flags & 2) {
                 UI_MessageStartArea(MSG_SCENA05_032);
-                g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                g_GameRequest         = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 2;
             }
             break;
 
         case 2:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.sub_step = 3;
             }
             break;
 
         case 3:
             if (g_ScriptVars[0] == 0x2B) {
-                if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+                if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                     g_ScriptVars[0]          = 0x2D;
                     g_ScenarioState.sub_step = 4;
                 }
             } else if (g_ScriptVars[0] == 0x2C) {
-                if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+                if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                     g_ScriptVars[0]          = 0x32;
                     g_ScenarioState.sub_step = 5;
                 }
@@ -50,7 +50,7 @@ MATCH void Scene_SwapArenaPartner(void) {
 
         case 4:
             if (g_ScriptVars[0] == 0x2E) {
-                if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+                if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                     g_ScriptVars[0] = 0;
                     goto scene_end;
                 }
@@ -59,7 +59,7 @@ MATCH void Scene_SwapArenaPartner(void) {
 
         case 5:
             if (g_ScriptVars[0] == 0x33) {
-                if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+                if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                     g_ScriptVars[2]          = 6;
                     g_ScenarioState.sub_step = 6;
                     SYS_SetFlag(g_SceneFlags, 0x17);
@@ -83,19 +83,19 @@ MATCH void Scene_SwapArenaPartner(void) {
         case 15:
             if (g_UIMessageState.flags & 2) {
                 UI_MessageStartArea(MSG_SCENA05_031);
-                g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                g_GameRequest         = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 0x11;
             }
             break;
 
         case 17:
             if (g_ScriptVars[0] == 0x2B) {
-                if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+                if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                     g_ScriptVars[0]          = 0x2D;
                     g_ScenarioState.sub_step = 4;
                 }
             } else if (g_ScriptVars[0] == 0x2C) {
-                if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+                if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                     g_ScriptVars[0]          = 0x32;
                     g_ScenarioState.sub_step = 0x12;
                 }
@@ -104,7 +104,7 @@ MATCH void Scene_SwapArenaPartner(void) {
 
         case 18:
             if (g_ScriptVars[0] == 0x33) {
-                if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+                if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                     g_ScriptVars[2]          = 5;
                     g_ScenarioState.sub_step = 6;
                     SYS_SetFlag(g_SceneFlags, 0x16);

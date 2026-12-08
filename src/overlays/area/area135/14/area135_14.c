@@ -717,7 +717,7 @@ MATCH void Area_BlackShipFreeCellsOp(void) {
 
 /* func_801F4888 */
 MATCH void Area_BlackShipFreeCellsOnLeave(void) {
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
+    if (g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
         Area_BlackShipFreeCells();
     } else {
         g_ScriptState->cursor = (g_ScriptState->cursor - 2);
@@ -962,7 +962,7 @@ MATCH void func_801F529C(void) {
 
     switch (g_SaveData.scene_event.step) {
         case 0:
-            game_state = &g_GameStateIndex;
+            game_state = &g_GameRequest;
             if (*game_state != GAME_REQUEST_MESSAGE) {
                 Item_VitalAdd(VITAL_ITEM_ID_CARD);
                 UI_MessageStartArea(MSG_AREA135_FOUND_ID_CARD);
@@ -974,7 +974,7 @@ MATCH void func_801F529C(void) {
             break;
         case 1:
             xa_idle = SND_XAIsIdle();
-            if (xa_idle != 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (xa_idle != 0 && g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SND_BGMResume(g_SaveData.snd_bgm_id);
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
@@ -1013,18 +1013,18 @@ MATCH void func_801F529C(void) {
                 SYS_SetFlag(g_SaveData.scene_event_flags, 12);
             }
         message_request:
-            g_GameStateIndex            = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_SaveData.scene_event.step = 11;
             break;
         case 11:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;
             }
             break;
         case 20:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Area_BlackShipSetCameraTarget(g_RouteSpeedScale[3] << 3);
                 g_AreaCameraHeightDelta     = 0;
                 g_SaveData.scene_event.step = 21;
@@ -1211,7 +1211,7 @@ MATCH static void Area_BlackShipBlockCells(void) {
     s32 cell;
     u8  i;
 
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
+    if (g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
         g_ScriptState->cursor -= 2;
         return;
     }

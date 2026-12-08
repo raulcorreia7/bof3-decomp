@@ -19,12 +19,12 @@ MATCH void Scene_PromptArenaEntry(void) {
                 default:
                     return;
             }
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
             if (g_ScriptVars[0] == 2) {
-                if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+                if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                     g_ScenarioState.sub_step = 2;
                 }
                 break;
@@ -37,7 +37,7 @@ MATCH void Scene_PromptArenaEntry(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA05_037, 3);
             break;
         case 3:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 SCRIPT_VARS_CLEAR_ALL();
                 SCENARIO_RETURN_TO_START();

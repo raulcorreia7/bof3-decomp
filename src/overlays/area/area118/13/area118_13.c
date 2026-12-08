@@ -18,19 +18,19 @@ MATCH static void Area_FactoryClockTick(void) {
     u8  phase;
     u8  frames;
     u8  tick;
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest == GAME_REQUEST_MESSAGE) {
         return;
     }
-    if (g_GameEntryState == GAME_MODE_MESSAGE) {
+    if (g_GameMode == GAME_MODE_MESSAGE) {
         return;
     }
     if ((u8)g_Game.members[2].u.field.mode.value == 2) {
         return;
     }
-    if (g_GameStateIndex == GAME_REQUEST_MENU) {
+    if (g_GameRequest == GAME_REQUEST_MENU) {
         return;
     }
-    if (g_GameEntryState == GAME_MODE_MENU) {
+    if (g_GameMode == GAME_MODE_MENU) {
         return;
     }
     if ((g_PadStates[0].pressed & g_InputMasks[FIELD_INPUT_MENU]) != 0) {
@@ -56,9 +56,9 @@ MATCH static void Area_FactoryClockTick(void) {
 
 /* func_801F2D78 */
 MATCH static void Area_FactoryClockStop(void) {
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_GameEntryState != GAME_MODE_MESSAGE &&
-        g_Game.members[0].u.field.mode.unsigned_value != 2 && g_GameStateIndex != GAME_REQUEST_MENU &&
-        g_GameEntryState != GAME_MODE_MENU && (g_PadStates[0].pressed & g_InputMasks[FIELD_INPUT_MENU]) == 0) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE && g_GameMode != GAME_MODE_MESSAGE &&
+        g_Game.members[0].u.field.mode.unsigned_value != 2 && g_GameRequest != GAME_REQUEST_MENU &&
+        g_GameMode != GAME_MODE_MENU && (g_PadStates[0].pressed & g_InputMasks[FIELD_INPUT_MENU]) == 0) {
         Game_SetScriptActive();
         g_ScenarioState.sub_step = 5;
         g_ScenarioState.step     = 7;
@@ -162,7 +162,7 @@ MATCH static void Area_FactoryGateStart(void) {
 MATCH static void Area_FactoryGateWait(void) {
     if (g_GameArea.cell_type == 0) {
         if (g_AreaSceneMode == SELF(Actor)->counter) {
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
             }
             SELF(Actor)->header.step = 2;
@@ -173,7 +173,7 @@ MATCH static void Area_FactoryGateWait(void) {
             COORD_HALF) {
             if (abs(g_Game.members[0].pos.x.fixed - TO_COORD(COORD_INT(SELF(Actor)->pos.x))) <= TO_COORD(1) ||
                 abs(g_Game.members[0].pos.x.fixed - TO_COORD(COORD_INT(SELF(Actor)->pos.x) + 1)) <= TO_COORD(1)) {
-                if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+                if (g_GameRequest == GAME_REQUEST_IDLE) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
                 }
                 SELF(Actor)->header.step = 2;
@@ -184,7 +184,7 @@ MATCH static void Area_FactoryGateWait(void) {
             COORD_HALF) {
             if (abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(SELF(Actor)->pos.y))) <= TO_COORD(1) ||
                 abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(SELF(Actor)->pos.y) + 1)) <= TO_COORD(1)) {
-                if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+                if (g_GameRequest == GAME_REQUEST_IDLE) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
                 }
                 SELF(Actor)->header.step = 2;
@@ -248,7 +248,7 @@ MATCH static void Area_FactoryGateRaise(void) {
         if (SELF(Actor)->header.step == 2) {
             return;
         }
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
         }
         SELF(Actor)->header.step = 1;
@@ -379,7 +379,7 @@ MATCH static void Area_FactoryMirrorGateStart(void) {
 /* func_801F3EEC */
 MATCH static void Area_FactoryMirrorGateWait(void) {
     if (g_AreaSceneMode == SELF(Actor)->counter) {
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
         }
         (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] =

@@ -24,7 +24,7 @@ MATCH void Fairy_AnswerReplayScene(void) {
 MATCH void FairyMusician_AnswerPlaySongs(void) {
     if (g_UIMessageChoice == 1) {
         g_UIMessageState.request           = MSG_AREA175_THANKS_COME_BACK;
-        g_ScriptWorkRecord->callback_index = GAME_NONE;
+        g_ScriptActor->callback_index = GAME_NONE;
     } else {
         MESSAGE_REQUEST_CLEAR();
     }
@@ -62,7 +62,7 @@ MATCH void FairyCasino_AnswerPlayGames(void) {
         g_UIMessageState.request = MSG_AREA175_ASK_WHICH_GAME;
     } else {
         g_UIMessageState.request           = MSG_AREA175_DECLINE_GAME;
-        g_ScriptWorkRecord->callback_index = GAME_NONE;
+        g_ScriptActor->callback_index = GAME_NONE;
     }
 }
 
@@ -96,7 +96,7 @@ MATCH void FairyCasino_AnswerGameChoice(void) {
         g_SaveData.scene_event.selection = 1;
     } else {
         g_UIMessageState.request           = MSG_AREA175_NOT_ENOUGH_ZENNY;
-        g_ScriptWorkRecord->callback_index = GAME_NONE;
+        g_ScriptActor->callback_index = GAME_NONE;
     }
 }
 
@@ -178,7 +178,7 @@ MATCH void FairyNickname_AnswerHelpNicknames(void) {
         MESSAGE_REQUEST_CLEAR();
     } else {
         g_UIMessageState.request           = MSG_AREA175_BYE_SEE_YOU;
-        g_ScriptWorkRecord->callback_index = GAME_NONE;
+        g_ScriptActor->callback_index = GAME_NONE;
     }
 }
 
@@ -250,6 +250,6 @@ MATCH void FairySinger_AnswerHearSong(void) {
         D_801F2944 = 1;
     } else {
         g_UIMessageState.request           = MSG_AREA175_SEE_YOU_LATER_END;
-        g_ScriptWorkRecord->callback_index = GAME_NONE;
+        g_ScriptActor->callback_index = GAME_NONE;
     }
 }

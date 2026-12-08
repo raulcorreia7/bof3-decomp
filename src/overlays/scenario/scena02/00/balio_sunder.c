@@ -10,7 +10,7 @@ MATCH void Scene_RunMcneilHeist(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_020, 1);
             break;
         case 1:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Area_ScrollStartRoute(2);
@@ -103,7 +103,7 @@ MATCH void Scene_RunMcneilHeist(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_041, 0x17);
             break;
         case 23:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 0x18;
@@ -131,7 +131,7 @@ MATCH void Scene_RunMcneilHeist(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_056, 0x1C);
             break;
         case 28:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScriptVars[2] = 6;

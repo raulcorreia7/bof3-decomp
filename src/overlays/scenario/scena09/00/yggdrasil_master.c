@@ -86,7 +86,7 @@ MATCH void Scene_RunYggdrasilMeet(void) {
             }
             break;
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 UI_ModeSet(UI_MODE_SLOW_FADE_IN);
                 g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.sub_step = 2;
@@ -161,7 +161,7 @@ MATCH void Scene_RunYggdrasilMeet(void) {
             }
             break;
         case 10:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SND_XAStartStream(3, 1);
                 g_ScenarioState.sub_step = 0xB;
             }
@@ -174,7 +174,7 @@ MATCH void Scene_RunYggdrasilMeet(void) {
             }
             break;
         case 12:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 g_ScenarioState.sub_step = 0xD;
                 Game_RequestAreaChange(AREA_ID_YGGDRASIL_MASTER, 0x160000, 0x130000,
                                        AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
@@ -356,7 +356,7 @@ MATCH void Scene_RunPlantTalk(void) {
 
     switch (*step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 *g_ScriptVars = 1;
                 Scene_SetupParty(0xC);
                 *step = 1;
@@ -374,7 +374,7 @@ MATCH void Scene_RunPlantTalk(void) {
             }
             break;
         case 5:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 *g_ScriptVars = 1;
                 *step         = 6;
             }

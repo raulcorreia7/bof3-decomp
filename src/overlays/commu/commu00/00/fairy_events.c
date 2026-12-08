@@ -283,7 +283,7 @@ MATCH void Fairy_AskHelpTopic(void) {
     u8* state;
     s8* variant;
 
-    state = &g_GameStateIndex;
+    state = &g_GameRequest;
     if (*state != GAME_REQUEST_MESSAGE) {
         if (g_UIMessageState.request == 0xF9) {
             variant = &g_SceneEventState.step;
@@ -382,13 +382,13 @@ MATCH void Fairy_GrantGift(void) {
             g_FairyJobs[g_SceneEventState.selection].progress_anchor = g_SaveData.battle_count;
         }
     }
-    g_GameStateIndex = GAME_REQUEST_MESSAGE;
+    g_GameRequest = GAME_REQUEST_MESSAGE;
     FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
 }
 
 /* func_801F1AFC */
 MATCH void Fairy_EndGiftScene(void) {
-    if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+    if (g_GameRequest == GAME_REQUEST_IDLE) {
         func_801F1684();
         Fairy_ResumeActiveActor();
     }
@@ -400,7 +400,7 @@ MATCH void Fairy_EndGiftScene(void) {
 MATCH void Fairy_WarnGiftItemsFull(void) {
     u8* state;
 
-    state = &g_GameStateIndex;
+    state = &g_GameRequest;
     if (*state == GAME_REQUEST_IDLE) {
         UI_MessageStartArea(MSG_AREA175_GIFT_ITEMS_FULL);
         *state           = GAME_REQUEST_MESSAGE;
@@ -480,7 +480,7 @@ MATCH void Fairy_RollExploreReward(void) {
     } else {
     }
     /* No live state: leave the record untouched. */
-    g_GameStateIndex = GAME_REQUEST_MESSAGE;
+    g_GameRequest = GAME_REQUEST_MESSAGE;
     FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
 }
 
@@ -582,7 +582,7 @@ MATCH void Fairy_GrantCopyResult(void) {
 
 /* func_801F222C */
 MATCH void Fairy_LoadCommu04(void) {
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         g_AreaWalkFlags |= AREA_WALK_BUSY_ALL;
         EMI_ArchiveLoad(EMI_SLOT_COMMU04);
         FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
@@ -638,7 +638,7 @@ MATCH static void Fairy_RunFarewellStream(void) {
             }
             break;
         case 2:
-            if (g_GameStateIndex != *variant) {
+            if (g_GameRequest != *variant) {
                 SND_BGMPlay(D_801F2945, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
                 func_801F1684();

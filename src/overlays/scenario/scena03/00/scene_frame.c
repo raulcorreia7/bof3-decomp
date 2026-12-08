@@ -694,7 +694,7 @@ MATCH void Scene_RunCastlePrison(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA03_001, 1);
             break;
         case 1:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             UI_ModeSet(UI_MODE_FADE_IN);
@@ -867,7 +867,7 @@ MATCH void Scene_RunCastlePrison(void) {
             }
             break;
         case 22:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             UI_ModeSet(UI_MODE_FADE_IN);

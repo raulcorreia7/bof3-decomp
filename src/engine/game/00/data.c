@@ -136,8 +136,8 @@ Callback g_ActorTypes[187] = {WorldMap_StepWalk,
                               func_801F6E70,
                               func_801F2C18,
                               WorldMap_StepFlock,
-                              Actor_RockRun,
-                              Actor_RunTaskMode,
+                              Actor_RockUpdate,
+                              Actor_DispatchTaskMode,
                               Actor_ScreenSpriteDriftUpdate,
                               func_801D42A0,
                               Actor_ProjectileUpdate,
@@ -161,7 +161,7 @@ Callback g_ActorTypes[187] = {WorldMap_StepWalk,
                               (Callback)func_801F2C04,
                               func_801F7A84,
                               func_801F2C30,
-                              Actor_BlockRun,
+                              Actor_BlockUpdate,
                               Camera_PanZoomUpdate,
                               Actor_TossRun,
                               (Callback)func_801F2C04,
@@ -259,7 +259,7 @@ Callback g_ActorTypes[187] = {WorldMap_StepWalk,
                               (Callback)func_801F2C04,
                               func_801F41D0,
                               func_801F2C80,
-                              Actor_LinkedOffsetRun,
+                              Actor_ApplyLinkedOffset,
                               func_801F4344,
                               (Callback)func_801F2C04,
                               (Callback)func_801F2C04,
@@ -351,7 +351,7 @@ ActorToss s_ActorTossArcs[3] = {
 /* D_801C8120 */
 Callback g_ActorAnimOnceModeHandlers[3] = {Actor_AnimOnceStart, Actor_AnimOncePlay, Actor_ClearSelf};
 
-/* Rock mode handlers by ActorRockMode, run by Actor_RockRun with header.mode; 6 rows. */
+/* Rock mode handlers by ActorRockMode, run by Actor_RockUpdate with header.mode; 6 rows. */
 /* D_801C812C */
 Callback g_ActorRockModeHandlers[ACTOR_ROCK_MODE_COUNT] = {
     /* ACTOR_ROCK_MODE_START */ Actor_RockStart,
@@ -524,7 +524,7 @@ u8 s_EntityModes[4] = {0x00, 0x03, 0x02, 0x06};
 u16 D_801C8384[28] = {0x0010, 0x0021, 0x002D, 0x0041, 0x0057, 0x0058, 0x0068, 0x0073, 0x0079, 0x0097, 0x0098, 0x0000, 0x0004, 0x0003,
                       0x0002, 0x0001, 0x0000, 0x0101, 0x0102, 0x0103, 0x0004, 0x0006, 0x0002, 0x0005, 0x0000, 0x0105, 0x0102, 0x0106};
 
-/* Move pace handlers by ActorPace, called by the Actor_Run handlers with header.step; 7 rows. */
+/* Move pace handlers by ActorPace, called by the Actor_DispatchMovement handlers with header.step; 7 rows. */
 /* D_801C83BC */
 ActorStepCallback g_ActorPaceStepHandlers[ACTOR_PACE_COUNT] = {
     /* ACTOR_PACE_FREE */ Actor_PaceFree,

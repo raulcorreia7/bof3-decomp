@@ -31,13 +31,13 @@ ASSERT_SIZE(WorldMapMessageRow, 0x20);
                 }                                                                   \
                 rows = (table);                                                     \
                 UI_MessageStartArea(rows[i].messages[g_ScenarioState.scenario_id]); \
-                g_GameStateIndex = 2;                                               \
+                g_GameRequest = 2;                                               \
                 counter          = (u8*)&g_SaveData.scene_event.step;               \
                 *counter += 1;                                                      \
                 break;                                                              \
                                                                                     \
             case 1:                                                                 \
-                if (g_GameStateIndex != 2) {                                        \
+                if (g_GameRequest != 2) {                                        \
                     Game_ClearScriptActive();                                       \
                     g_SaveData.scene_event.mode      = 0;                           \
                     *step                            = 0;                           \

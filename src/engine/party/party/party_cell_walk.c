@@ -305,7 +305,7 @@ MATCH void Party_FallThroughSpin(void) {
     Script_Request(SELF(Actor)->direction);
     distance = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     if (distance - (s16)COORD_INT(SELF(Actor)->pos.z) >= 257) {
-        u8* state = &g_GameStateIndex;
+        u8* state = &g_GameRequest;
 
         if (*state != GAME_REQUEST_AREA_CHANGE) {
             *state = GAME_REQUEST_AREA_CHANGE;

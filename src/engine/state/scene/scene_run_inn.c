@@ -36,7 +36,7 @@ MATCH void Scene_RunInn(void) {
             g_SaveData.scene_event.step = SCENE_INN_SHOW_MESSAGE;
             break;
         case SCENE_INN_SAVE_WAIT_MESSAGE:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Game_SetScriptActive();
@@ -45,13 +45,13 @@ MATCH void Scene_RunInn(void) {
         case SCENE_INN_SAVE_OPEN:
             D_8014865C                  = -2;
             D_80148698                  = 1;
-            g_GameEntryState            = GAME_MODE_SHOP;
+            g_GameMode            = GAME_MODE_SHOP;
             g_MenuStep.step             = 0;
             D_80148699                  = 0;
             g_SaveData.scene_event.step = SCENE_INN_SAVE_WAIT_CLOSE;
             break;
         case SCENE_INN_SAVE_WAIT_CLOSE:
-            if (g_GameEntryState != GAME_MODE_FIELD) {
+            if (g_GameMode != GAME_MODE_FIELD) {
                 break;
             }
             g_SaveData.scene_event.step = SCENE_INN_SHOW_MESSAGE;
@@ -64,7 +64,7 @@ MATCH void Scene_RunInn(void) {
             g_SaveData.scene_event.step = SCENE_INN_DONE;
             break;
         case SCENE_INN_DONE:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Game_ClearScriptActive();
@@ -102,7 +102,7 @@ MATCH void Scene_RunInn(void) {
             }
             D_8014865C                  = -2;
             D_80148698                  = 1;
-            g_GameEntryState            = GAME_MODE_SHOP;
+            g_GameMode            = GAME_MODE_SHOP;
             g_MenuStep.step             = 0;
             D_80148699                  = 0;
             g_SaveData.scene_event.step = SCENE_INN_SAVE_OPEN;

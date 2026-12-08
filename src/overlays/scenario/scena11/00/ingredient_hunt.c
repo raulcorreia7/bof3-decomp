@@ -50,11 +50,11 @@ MATCH void Scene_IngredientHuntRun(void) {
             Party_FlashDamage(PARTY_DAMAGE_COLOR_RED);
             Char_HPLose(1, CHAR_ID_PECO);
             UI_MessageRequest(MSG_SYSTEM_STUNG_BY_CATERPILLAR);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 2;
             break;
         case 2:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 0x32;
@@ -65,16 +65,16 @@ MATCH void Scene_IngredientHuntRun(void) {
                 strncpy((char*)g_TextVariables[0], (char*)name, 12);
                 D_801490E4[0] = 0;
                 UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM_NO_ROOM);
-                g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                g_GameRequest         = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 2;
             } else {
                 UI_MessageStartArea(MSG_SCENA11_066);
-                g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                g_GameRequest         = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 6;
             }
             break;
         case 6:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -87,11 +87,11 @@ MATCH void Scene_IngredientHuntRun(void) {
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             UI_MessageStartArea(MSG_SCENA11_000);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x15;
             break;
         case 0x15:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Item_Add(ITEM_CATEGORY_ITEM, ITEM_HORSERADISH, 1, 0);

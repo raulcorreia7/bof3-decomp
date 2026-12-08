@@ -14,7 +14,7 @@ static const BMagicPilferCloneStepHandlers s_BMagicPilferCloneStepHandlers;
 /* Sets the steal task up from the effect battler, queues the stolen-item effect, then rolls the steal. */
 /* func_801EEC90 */
 MATCH void BMagic_PilferStart(void) {
-    BattleWorkImage* row;
+    Cpy116* row;
     s32              value;
     s32              scale;
     u32              slot;
@@ -30,8 +30,8 @@ MATCH void BMagic_PilferStart(void) {
     Battle_SelectActiveBattlerScript(12, 2);
     slot                                             = func_801E590C(1, 0x45);
     D_801EC330[slot & BYTE_MASK].target.party        = SELF(PartyMember);
-    row                                              = (BattleWorkImage*)&g_Game.members[g_Battle.active_battler];
-    *(BattleWorkImage*)&D_801EC330[slot & BYTE_MASK] = *row;
+    row                                              = (Cpy116*)&g_Game.members[g_Battle.active_battler];
+    *(Cpy116*)&D_801EC330[slot & BYTE_MASK] = *row;
     D_801EC330[slot & BYTE_MASK].slot_mode           = 1;
     D_801EC330[slot & BYTE_MASK].header.mode         = 0;
     D_801EC330[slot & BYTE_MASK].header.step         = 0;

@@ -76,7 +76,7 @@ extern s16 D_801F4F34[];
 
 /* Queues the effect's sprite at its 16.16 position. */
 
-/* g_GameEntryState and the byte after it, read as one word. */
+/* g_GameMode and the byte after it, read as one word. */
 extern u32 g_GameEntryStateWord;
 extern u8  D_801EB748[];
 extern u8  D_801F4404[];

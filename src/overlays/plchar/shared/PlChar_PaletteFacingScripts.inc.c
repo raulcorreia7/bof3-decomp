@@ -19,7 +19,7 @@ MATCH void PlChar_AdvancePaletteScript(void) {
         } else {
             Script_AnimStepLoop();
         }
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             done = 1;
         }
     } else if (Script_AnimStepOnce() & BYTE_MASK) {

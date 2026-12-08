@@ -19,7 +19,7 @@ MATCH void func_801F35E0(void) {
             COORD_HALF) {
             if (abs(g_Game.members[0].pos.x.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x))) <= TO_COORD(1) ||
                 abs(g_Game.members[0].pos.x.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1)) <= TO_COORD(1)) {
-                if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+                if (g_GameRequest == GAME_REQUEST_IDLE) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
                 }
                 SELF(Actor)->header.step++;
@@ -30,7 +30,7 @@ MATCH void func_801F35E0(void) {
             COORD_HALF) {
             if (abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y))) <= TO_COORD(1) ||
                 abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y) + 1)) <= TO_COORD(1)) {
-                if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+                if (g_GameRequest == GAME_REQUEST_IDLE) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
                 }
                 SELF(Actor)->header.step++;
@@ -83,7 +83,7 @@ MATCH void func_801F3864(void) {
     work = SELF(Actor);
     work->screen_y -= 0x20;
     if (work->screen_y <= 0) {
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
         }
         SELF(Actor)->header.step = 1;

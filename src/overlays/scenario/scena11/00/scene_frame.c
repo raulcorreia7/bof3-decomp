@@ -36,7 +36,7 @@ MATCH static void Scene_BoatSwayRight(void) {
     g_AreaCameraAngle.vy = angle + 4;
     Area_ScrollAdvance(scroll);
     if (g_AreaCameraAngle.vy >= 241) {
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
         }
         SELF(Actor)->header.mode = 2;
@@ -53,7 +53,7 @@ MATCH static void Scene_BoatSwayLeft(void) {
     g_AreaCameraAngle.vy = angle - 4;
     Area_ScrollAdvance(scroll);
     if (g_AreaCameraAngle.vy < -240) {
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
         }
         SELF(Actor)->header.mode = 1;

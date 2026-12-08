@@ -147,7 +147,7 @@ void Party_FlashDamage(s32 color_index);
             *state = 1;                                     \
             return;                                         \
         case 1:                                             \
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) { \
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) { \
                 Game_ClearScriptActive();                   \
                 *state               = 0;                   \
                 g_ScenarioState.step = (next_step);         \

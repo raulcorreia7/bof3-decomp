@@ -5,7 +5,7 @@
 MATCH void Scene_WyndiaCastleRun(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 1;
                 Scene_SetupParty(0);
                 g_ScenarioState.sub_step = 1;

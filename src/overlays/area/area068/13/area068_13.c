@@ -521,7 +521,7 @@ MATCH static void Area_ClaimPartySlot2Type3(void) {
 
 MATCH static s32 func_801F3F48(void) {
     /* CLEANUP: the shift-and-subtract run is GCC's exact division of the pointer difference, so
-     * the readable form is the actor index g_ScriptWorkRecord - g_Actors (the same as in
+     * the readable form is the actor index g_ScriptActor - g_Actors (the same as in
      * area059 func_801F2F34). */
     /* FAKE: the product needs the retail temporary registers. */
     FAKE_REG(s32, step, "v1");
@@ -537,12 +537,12 @@ MATCH static s32 func_801F3F48(void) {
     FAKE_REG(sptr, base, "v1");
 
     Game_SetScriptActive();
-    record1               = g_ScriptWorkRecord;
+    record1               = g_ScriptActor;
     request               = 4;
     record1->header.mode  = request;
-    record2               = g_ScriptWorkRecord;
+    record2               = g_ScriptActor;
     record2->script_index = 5;
-    record                = g_ScriptWorkRecord;
+    record                = g_ScriptActor;
     base                  = (sptr)g_Actors;
     record->script_cursor = 0;
     AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);

@@ -60,7 +60,7 @@ MATCH void Scene_StepCounter(void) {
 
 /* The statements of Scene_StartScript and Scene_StartScript_801F7518, byte-identical twins: unless a message is pending, the entry state is 4 or scene flag 0x2E is set, queue script step 5 with g_ScenarioState.step = 0x19, raise the script-active flag and clear the work. */
 #define SCENA12_START_SCRIPT()                                                                                        \
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_GameEntryState != 4 && SYS_TestFlag(g_SceneFlags, 0x2E) == 0) { \
+    if (g_GameRequest != GAME_REQUEST_MESSAGE && g_GameMode != 4 && SYS_TestFlag(g_SceneFlags, 0x2E) == 0) { \
         g_ScenarioState.sub_step = 0x19;                                                                              \
         g_ScenarioState.step     = 5;                                                                                 \
         g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;                                                                       \
@@ -90,7 +90,7 @@ MATCH void Scene_StartScript_801F7518(void) {
 /* func_801F759C */
 MATCH void Scene_BoostCounterRun(void) {
     Scene_BoostCounterDraw();
-    if ((g_GameStateIndex != GAME_REQUEST_MESSAGE) && (g_GameEntryState != GAME_MODE_MESSAGE)) {
+    if ((g_GameRequest != GAME_REQUEST_MESSAGE) && (g_GameMode != GAME_MODE_MESSAGE)) {
         Actor_Clear();
     }
 }
@@ -456,7 +456,7 @@ MATCH void Scene_RunShipTalk(void) {
     state = &g_ScenarioState.sub_step;
     switch (*state) {
         case 0xA:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 0x32;
                 *state          = 0xB;
             }
@@ -477,7 +477,7 @@ MATCH void Scene_RunShipTalk(void) {
 MATCH void Scene_RunBeachPrompt(void) {
     switch (g_ScenarioState.sub_step) {
         case 51:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0;
@@ -538,7 +538,7 @@ MATCH void Scene_RunShipBoarding(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA12_011, 11);
             break;
         case 11:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Game_ClearScriptActive();
@@ -546,7 +546,7 @@ MATCH void Scene_RunShipBoarding(void) {
             g_ScenarioState.step     = 0;
             break;
         case 20:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScriptVars[0] = 1;
@@ -572,7 +572,7 @@ MATCH void Scene_RunShipBoarding(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA12_017, 23);
             break;
         case 23:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             for (row = 0; row < 32; row++) {
@@ -620,7 +620,7 @@ MATCH void Scene_RunShipBoarding(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA12_017, 27);
             break;
         case 27:
-            state = &g_GameStateIndex;
+            state = &g_GameRequest;
             if (*state == GAME_REQUEST_MESSAGE) {
                 break;
             }
@@ -628,7 +628,7 @@ MATCH void Scene_RunShipBoarding(void) {
             g_ScenarioState.sub_step = 28;
             break;
         case 28:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
             g_ScenarioState.sub_step = 29;
@@ -670,7 +670,7 @@ MATCH void Scene_RunShipBoarding(void) {
                                    AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             break;
         case 30:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
             if (D_8014865F != 1) {
@@ -824,7 +824,7 @@ MATCH void Scene_RunBoostGame(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA12_002, 1);
             break;
         case 1:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             SCRIPT_VARS_CLEAR_ALL();
@@ -832,7 +832,7 @@ MATCH void Scene_RunBoostGame(void) {
             SCENARIO_RETURN_TO_START();
             break;
         case 2:
-            state = &g_GameStateIndex;
+            state = &g_GameRequest;
             if (*state != GAME_REQUEST_MESSAGE) {
                 slot = Actor_FindFreeSpawned();
                 if (slot != 0xFF) {
@@ -847,7 +847,7 @@ MATCH void Scene_RunBoostGame(void) {
             g_ScenarioState.sub_step = 3;
             break;
         case 3:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 0x14);
@@ -906,7 +906,7 @@ MATCH void Scene_RunBoostGame(void) {
             }
             break;
         case 20:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScriptVars[0] = 1;
@@ -977,7 +977,7 @@ MATCH void Scene_RunBoostGame(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA12_019, 28);
             break;
         case 28:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Game_ClearScriptActive();

@@ -30,7 +30,7 @@ MATCH void Party_WalkExit(void) {
         step                 = SELF(Actor)->counter + 1;
         SELF(Actor)->counter = step;
         if (step == 3) {
-            g_GameStateIndex = GAME_REQUEST_AREA_CHANGE;
+            g_GameRequest = GAME_REQUEST_AREA_CHANGE;
         }
         Area_RunWalk();
     }

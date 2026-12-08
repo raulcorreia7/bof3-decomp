@@ -8,7 +8,7 @@ MATCH void Scene_CafeRun(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 1;
                 Scene_SetupParty(1);
                 g_ScenarioState.sub_step = 1;
@@ -49,7 +49,7 @@ MATCH void Scene_CafeRun(void) {
             }
             break;
         case 5:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 6;
@@ -105,11 +105,11 @@ MATCH void Scene_CafeRun(void) {
                 break;
             }
             UI_MessageStartArea(MSG_SCENA11_040);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0xC;
             break;
         case 12:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 0xD;
@@ -164,17 +164,17 @@ MATCH void Scene_CafeRun(void) {
                 strncpy((char*)g_TextVariables[0], (char*)Item_GetRecord(ITEM_CATEGORY_ITEM, ITEM_VINEGAR), 12);
                 D_801490E4[0] = 0;
                 UI_MessageStartArea(MSG_SCENA11_051);
-                g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                g_GameRequest         = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 0x14;
             } else {
                 UI_MessageStartArea(MSG_SCENA11_050);
-                g_GameStateIndex = GAME_REQUEST_MESSAGE;
+                g_GameRequest = GAME_REQUEST_MESSAGE;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 g_ScenarioState.sub_step = 0x14;
             }
             break;
         case 0x14:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScriptVars[0]          = 2;
@@ -191,7 +191,7 @@ MATCH void Scene_CafeRun(void) {
         case 0x28: {
             u8* progress;
 
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             progress = &g_ScriptVars[0];

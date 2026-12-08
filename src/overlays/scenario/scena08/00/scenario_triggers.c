@@ -62,9 +62,9 @@ MATCH void Scene_RunMcNeilRest(void) {
             break;
         case 15:
             if (g_ScriptVars[0] == 0) {
-                g_ScriptWorkRecord->vars[3] = 5;
-                g_ScriptWorkRecord->args[0] = 1;
-                g_ScriptWorkRecord->args[1] = 3;
+                g_ScriptActor->vars[3] = 5;
+                g_ScriptActor->args[0] = 1;
+                g_ScriptActor->args[1] = 3;
                 Game_ClearScriptActive();
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
@@ -92,12 +92,12 @@ MATCH void Scene_RunHouseMemory(void) {
         case 1:
             if (!WINDOW_EFFECT_BUSY()) {
                 UI_MessageStartArea(0x27);
-                g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                g_GameRequest         = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 2;
             }
             break;
         case 2:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 SND_BGMStart(0xC, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 UI_ModeSet(UI_MODE_FADE_IN);
@@ -138,7 +138,7 @@ MATCH void Scene_RunHouseMemory(void) {
             }
             break;
         case 7:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(g_SceneFlags, 0xC);
                 Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_AFTER_BALIO_SUNDER, g_SceneSavedPosX, g_SceneSavedPosY,
                                        g_SceneSavedFacing);
@@ -148,7 +148,7 @@ MATCH void Scene_RunHouseMemory(void) {
             }
             break;
         case 8:
-            if (!WINDOW_EFFECT_BUSY() && g_GameStateIndex != 5) {
+            if (!WINDOW_EFFECT_BUSY() && g_GameRequest != 5) {
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 g_ScriptVars[0] = 0;
@@ -283,10 +283,10 @@ MATCH void Scene_RunHouseMemory(void) {
             }
             break;
         case 26:
-            if (g_UIMessageState.request == 0xE && g_GameStateIndex == GAME_REQUEST_MESSAGE) {
-                g_SceneSavedFacing = g_ScriptWorkRecord - g_Actors;
-                g_SceneSavedPosX   = g_ScriptWorkRecord->pos.x.fixed;
-                g_SceneSavedPosY   = g_ScriptWorkRecord->pos.y.fixed;
+            if (g_UIMessageState.request == 0xE && g_GameRequest == GAME_REQUEST_MESSAGE) {
+                g_SceneSavedFacing = g_ScriptActor - g_Actors;
+                g_SceneSavedPosX   = g_ScriptActor->pos.x.fixed;
+                g_SceneSavedPosY   = g_ScriptActor->pos.y.fixed;
                 Scene_SetupParty(2);
                 g_ScenarioState.sub_step = 27;
             }
@@ -570,7 +570,7 @@ MATCH void Scene_RunMikbaFight(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA08_009, 7);
             break;
         case 7: {
-            u8* state = &g_GameStateIndex;
+            u8* state = &g_GameRequest;
             u8* slots = (u8*)g_CharSlot;
 
             if (*state == GAME_REQUEST_MESSAGE) {
@@ -586,7 +586,7 @@ MATCH void Scene_RunMikbaFight(void) {
             break;
         }
         case 8: {
-            u8* state = &g_GameStateIndex;
+            u8* state = &g_GameRequest;
 
             if (*state != 0) {
                 break;
@@ -597,7 +597,7 @@ MATCH void Scene_RunMikbaFight(void) {
             break;
         }
         case 9:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
             Scene_SetupParty(2);
@@ -671,7 +671,7 @@ MATCH void Scene_RunMikbaFight(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA08_034, 19);
             break;
         case 19: {
-            u8* state = &g_GameStateIndex;
+            u8* state = &g_GameRequest;
             u8* slots = (u8*)g_CharSlot;
 
             if (*state == GAME_REQUEST_MESSAGE) {
@@ -684,7 +684,7 @@ MATCH void Scene_RunMikbaFight(void) {
             break;
         }
         case 20:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
             SND_BGMStart(100, BGM_CUE_LEVEL_DEFAULT, 0x20);

@@ -43,13 +43,13 @@ MATCH void func_801F2C7C(void) {
                 } else {
                     UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM_NO_ROOM);
                 }
-                g_GameStateIndex            = GAME_REQUEST_MESSAGE;
+                g_GameRequest            = GAME_REQUEST_MESSAGE;
                 g_SaveData.scene_event.step = 2;
             }
             break;
 
         case 2:
-            if (g_GameStateIndex != *state) {
+            if (g_GameRequest != *state) {
                 Game_ClearScriptActive();
                 g_ScriptVars[0]             = 0;
                 g_SaveData.scene_event.mode = 0;

@@ -10,11 +10,11 @@ MATCH void Scene_RunFactoryConsoles(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             UI_MessageStartArea(0xA);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0;
@@ -22,31 +22,31 @@ MATCH void Scene_RunFactoryConsoles(void) {
             break;
         case 2:
             UI_MessageStartArea(0xB);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
         case 3:
             UI_MessageStartArea(0xD);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
         case 5:
             UI_MessageStartArea(0xC);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
         case 6:
             UI_MessageStartArea(0xF);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
         case 7:
             UI_MessageStartArea(0x2B);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 8;
             break;
         case 8:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 if (g_ScriptVars[0] == 0xA) {
                     g_ScenarioState.sub_step = 9;
                 } else if (g_ScriptVars[0] == 0x14) {
@@ -249,11 +249,11 @@ MATCH void Scene_RunFactoryConsoles(void) {
             break;
         case 50:
             UI_MessageStartArea(0x2B);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x33;
             break;
         case 51:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 if (g_ScriptVars[0] == 0xA) {
                     Scene_SetupParty(0xC);
                     g_ScenarioState.sub_step = 0x34;
@@ -313,7 +313,7 @@ MATCH void Scene_RunFactoryConsoles(void) {
             }
             break;
         case 100:
-            game_state_index = &g_GameStateIndex;
+            game_state_index = &g_GameRequest;
             if (*game_state_index != GAME_REQUEST_MESSAGE) {
                 UI_MessageStartArea(0x1B);
                 *game_state_index        = GAME_REQUEST_MESSAGE;
@@ -375,7 +375,7 @@ MATCH void Scene_RunFactoryRooms(void) {
             }
             break;
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(g_SceneFlags, 0x13);
                 Game_ClearScriptActive();
                 *step                = 0;
@@ -383,7 +383,7 @@ MATCH void Scene_RunFactoryRooms(void) {
             }
             break;
         case 5:
-            if (!(g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_MENU]) && g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (!(g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_MENU]) && g_GameRequest == GAME_REQUEST_IDLE) {
                 *g_ScriptVars = 0;
                 *step         = 6;
                 Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ROOMS, 0x490000, 0x188000,
@@ -391,7 +391,7 @@ MATCH void Scene_RunFactoryRooms(void) {
             }
             break;
         case 6:
-            if (*g_ScriptVars == 1 && g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (*g_ScriptVars == 1 && g_GameRequest != GAME_REQUEST_MESSAGE) {
                 *g_ScriptVars = 0;
                 Game_ClearScriptActive();
                 *step                = 0;
@@ -431,7 +431,7 @@ MATCH void Scene_RunFactorySlug(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA09_034, 0xA);
             break;
         case 10:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Game_ClearScriptActive();
@@ -538,7 +538,7 @@ MATCH void Scene_RunFactorySlug(void) {
                     UI_MessageStartArea(MSG_SCENA09_045);
                 }
             }
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest         = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x23;
             break;
         case 35:
