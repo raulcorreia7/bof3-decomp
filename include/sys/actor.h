@@ -361,8 +361,8 @@ ASSERT_SIZE(ActorTurnRamp, 0x10);
 
 /* D_80146884 */
 extern Actor* g_CurrentActor; /* 0x80146884 */
-/* D_80146888 */
 #define PARTY_ACTOR_COUNT 4
+/* D_80146888 */
 extern Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
 
 /* The four party rows that follow the 30 field actor rows in g_Actors; scripts and overlays index them by party slot. */
