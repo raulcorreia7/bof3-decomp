@@ -135,36 +135,88 @@ if [ -n "$base" ]; then
 		bad=1
 	fi
 	# A prototype added to a header must be the only declaration of that name in a visible header.
-	dups=$(git diff -U0 "$base...HEAD" -- include src | awk '
-		/^\+\+\+ b\// { f = substr($0, 7); next }
-		/^\+[^+]/ && f ~ /\.h$/ {
-			line = substr($0, 2)
-			if (line ~ /^[[:space:]]*#/ || line ~ /MATCH|static inline|typedef/) next
-			if (line ~ /;[[:space:]]*$/) print f "\t" line
-		}' | while IFS='	' read -r f line; do
-			fn=$(printf '%s\n' "$line" | sed -nE 's/^[A-Za-z_][A-Za-z0-9_ *]*[ *]([A-Za-z_][A-Za-z0-9_]*)\(.*/\1/p')
-			[ -n "$fn" ] || continue
-			hits=$(git grep -lE "^[[:space:]]*[A-Za-z_][A-Za-z0-9_ *]*[ *]$fn\([^;]*\);[[:space:]]*$" HEAD -- include src |
-				sed 's/^HEAD://' | grep '\.h$' |
-				while IFS= read -r o; do
-					[ "$o" = "$f" ] && continue
-					case $f in
-					include/*) case $o in include/*) printf '%s ' "$o" ;; esac ;;
-					*)
-						case $o in
-						include/*) printf '%s ' "$o" ;;
-						*)
-							d=$(dirname "$o")
-							[ "$d" = "$(dirname "$f")" ] && continue
-							case $f in "$d"/*) printf '%s ' "$o" ;; esac
-							;;
-						esac
-						;;
-					esac
-				done)
-			hits=${hits% }
-			[ -z "$hits" ] || echo "check-tree: duplicate declaration: $f declares $fn, also in $hits"
-		done)
+	dups=$(python3 - "$base" <<'PY'
+import os
+import re
+import subprocess
+import sys
+
+base = sys.argv[1]
+grep = subprocess.run(
+    [
+        "git",
+        "grep",
+        "-E",
+        r"^[[:space:]]*[A-Za-z_][A-Za-z0-9_ *]*[ *][A-Za-z_][A-Za-z0-9_]*\([^;]*\);[[:space:]]*$",
+        "HEAD",
+        "--",
+        "include",
+        "src",
+    ],
+    capture_output=True,
+    text=True,
+    errors="replace",
+    check=False,
+)
+decl_re = re.compile(
+    r"^[ \t]*[A-Za-z_][A-Za-z0-9_ *]*[ *]([A-Za-z_][A-Za-z0-9_]*)\([^;]*\);[ \t]*$"
+)
+by_fn: dict[str, set[str]] = {}
+for row in grep.stdout.splitlines():
+    if not row.startswith("HEAD:"):
+        continue
+    path, _, text = row[5:].partition(":")
+    if not path.endswith(".h"):
+        continue
+    match = decl_re.match(text)
+    if match:
+        by_fn.setdefault(match.group(1), set()).add(path)
+
+diff = subprocess.run(
+    ["git", "diff", "-U0", f"{base}...HEAD", "--", "include", "src"],
+    capture_output=True,
+    text=True,
+    errors="replace",
+    check=False,
+)
+added_fn_re = re.compile(r"^[A-Za-z_][A-Za-z0-9_ *]*[ *]([A-Za-z_][A-Za-z0-9_]*)\(")
+cur_file = ""
+for raw in diff.stdout.splitlines():
+    if raw.startswith("+++ b/"):
+        cur_file = raw[6:]
+        continue
+    if not (raw.startswith("+") and not raw.startswith("++") and cur_file.endswith(".h")):
+        continue
+    line = raw[1:]
+    if re.match(r"^[ \t]*#", line) or re.search(r"MATCH|static inline|typedef", line):
+        continue
+    if not re.search(r";[ \t]*$", line):
+        continue
+    match = added_fn_re.match(line)
+    if not match:
+        continue
+    fn = match.group(1)
+    hits: list[str] = []
+    for other in sorted(by_fn.get(fn, ())):
+        if other == cur_file:
+            continue
+        if cur_file.startswith("include/"):
+            if other.startswith("include/"):
+                hits.append(other)
+        elif other.startswith("include/"):
+            hits.append(other)
+        else:
+            other_dir = os.path.dirname(other)
+            if other_dir != os.path.dirname(cur_file) and cur_file.startswith(
+                other_dir + "/"
+            ):
+                hits.append(other)
+    if hits:
+        print(
+            f"check-tree: duplicate declaration: {cur_file} declares {fn}, also in {' '.join(hits)}"
+        )
+PY
+	)
 	if [ -n "$dups" ]; then
 		echo "$dups"
 		bad=1
