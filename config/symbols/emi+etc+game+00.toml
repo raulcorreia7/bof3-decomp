@@ -824,6 +824,8 @@ Fishing_ShowLocation = { addr = 0x801F2C38, type = "func", source = "Prints the 
 g_Scenario18Handlers = { addr = 0x801F6D58, source = "The ScenarioHandlers record of scenario 18: g_ScenarioHandlers[18] points at it." }
 g_Scenario19Handlers = { addr = 0x801F6DBC, source = "The ScenarioHandlers record of scenario 19: g_ScenarioHandlers[19] points at it." }
 g_Scenario16Handlers = { addr = 0x801F8538, source = "The ScenarioHandlers record of scenario 16: g_ScenarioHandlers[16] points at it." }
+g_Scenario16RunHandlers = { addr = 0x801F8570, source = "The 1-entry run callback table of scenario 16: D_801CD4C0[16] points at it." }
+g_Scenario16DispatchHandlers = { addr = 0x801F8574, source = "The 1-entry dispatch callback table of scenario 16: D_801CD510[16] points at it." }
 g_Scenario17Handlers = { addr = 0x801F9728, source = "The ScenarioHandlers record of scenario 17: g_ScenarioHandlers[17] points at it." }
 g_Scenario04Handlers = { addr = 0x801FA1F0, source = "The ScenarioHandlers record of scenario 04: g_ScenarioHandlers[4] points at it." }
 g_Scenario11Handlers = { addr = 0x801FAEDC, source = "The ScenarioHandlers record of scenario 11: g_ScenarioHandlers[11] points at it." }
