@@ -14,19 +14,19 @@ static void SND_FadeCDVolume(s32 level);
 MATCH void SND_XAStartStream(s32 key, s32 unused) {
     s16* req;
 
-    req                  = &D_80146818;
-    *req                 = 0;
-    g_EmiServiceState    = SND_XA_STATE_SEEK;
-    g_SndXAStreamId      = key;
-    D_8014682F           = 0;
-    g_SndXAStopRequested = 0;
-    D_80146832           = 0;
-    g_SndXARetryCount    = 0;
-    g_SndXAWaitFrames    = 0;
-    g_EmiStreamMode      = 2;
-    g_EmiStream.state    = 0;
+    req                       = &D_80146818;
+    *req                      = 0;
+    g_SndXA.emi_service_state = SND_XA_STATE_SEEK;
+    g_SndXA.stream_id         = key;
+    D_8014682F                = 0;
+    g_SndXA.stop_requested    = 0;
+    D_80146832                = 0;
+    g_SndXA.retry_count       = 0;
+    g_SndXA.wait_frames       = 0;
+    g_EmiStreamMode           = 2;
+    g_EmiStream.state         = 0;
     SND_XAResolveStream(key);
-    CdIntToPos(g_SndXAStartSector, (CdlLOC*)((u8*)req + 0x20));
+    CdIntToPos(g_SndXA.start_sector, (CdlLOC*)((u8*)req + 0x20));
     CdSyncCallback((CdlCB)SND_XASetSyncResult);
 }
 
@@ -52,7 +52,7 @@ MATCH static void SND_XAResolveStream(s32 stream_id) {
 
     buffer_ptr      = buffer;
     scale           = ((stream_id >> 12) != 0) ? 0x10 : 8;
-    filter_channel  = &g_SndXAFilterChannel;
+    filter_channel  = &g_SndXA.filter_channel;
     *filter_channel = 0;
     entry           = (u16*)g_SndXACues[stream_id >> 12];
     count           = stream_id & 0xFFF;
@@ -91,17 +91,17 @@ MATCH static void SND_XASetSyncResult(s32 intr, u8* result) {
     s32 i;
 
     if (intr == CdlComplete) {
-        g_SndXASyncResult = 0x1;
+        g_SndXA.sync_result = 0x1;
         result += (i = 0x7);
         do {
             /* The folded pair preserves the original GCC setup scheduling. */
             i++;
             i--;
-            g_SndXACDResult[i] = *result--;
+            g_SndXA.cd_result[i] = *result--;
         } while (i-- != 0x0);
         return;
     }
-    g_SndXASyncResult = -0x1;
+    g_SndXA.sync_result = -0x1;
 }
 
 /* Runs the active state handler, then advances the timer and steps the state machine forward on expiry. */
@@ -110,28 +110,28 @@ MATCH void SND_XAUpdate(void) {
     s32 temp;
     s8* mode;
 
-    mode = &g_EmiServiceState;
+    mode = &g_SndXA.emi_service_state;
     g_SndXAStateHandlers[*mode]();
-    g_SndXAWaitFrames++;
+    g_SndXA.wait_frames++;
 
-    if (g_SndXAStopRequested != 0 && *mode < SND_XA_STATE_PAUSE) {
-        g_SndXAWaitFrames = 0;
-        *mode             = SND_XA_STATE_WAIT_SYNC;
+    if (g_SndXA.stop_requested != 0 && *mode < SND_XA_STATE_PAUSE) {
+        g_SndXA.wait_frames = 0;
+        *mode               = SND_XA_STATE_WAIT_SYNC;
     }
 
-    if (g_SndXAWaitFrames >= 0xB5 &&
-        ((g_EmiServiceState = SND_XA_STATE_SEEK, temp = (s16)g_SndXARetryCount++ < 6, temp == 0) ||
+    if (g_SndXA.wait_frames >= 0xB5 &&
+        ((g_SndXA.emi_service_state = SND_XA_STATE_SEEK, temp = (s16)g_SndXA.retry_count++ < 6, temp == 0) ||
          SND_XAIsShellOpen() != 0) &&
-        g_EmiServiceState < SND_XA_STATE_PAUSE) {
-        g_EmiServiceState = SND_XA_STATE_WAIT_SYNC;
+        g_SndXA.emi_service_state < SND_XA_STATE_PAUSE) {
+        g_SndXA.emi_service_state = SND_XA_STATE_WAIT_SYNC;
     }
 }
 
 /* XA state: idle; clears the wait frames and the sync result. */
 /* func_801639B8 */
 MATCH void SND_XAStateIdle(void) {
-    g_SndXAWaitFrames = 0;
-    g_SndXASyncResult = 0;
+    g_SndXA.wait_frames = 0;
+    g_SndXA.sync_result = 0;
 }
 
 /* Syncs the CD reader, sets the read mode, then seeks while idle. */
@@ -140,12 +140,12 @@ MATCH void SND_XAStateSeek(void) {
     u8 mode;
 
     mode = CdlModeSpeed | CdlModeRT | CdlModeSF;
-    if ((CdSync(1, NULL) != CdlNoIntr) && (CdControl(CdlSetmode, &mode, g_SndXACDResult) != 0)) {
-        g_SndXASyncResult = 0;
+    if ((CdSync(1, NULL) != CdlNoIntr) && (CdControl(CdlSetmode, &mode, g_SndXA.cd_result) != 0)) {
+        g_SndXA.sync_result = 0;
         /* Seek param is the word at 0x80146838 (sibling reaches it as g_SndXAFilterFile + 4); aggregate layout unrecovered. */
-        if (CdSeekP(&g_SndXACDResult[0x14]) != 0) {
-            g_EmiServiceState = SND_XA_STATE_SEEK_RESULT;
-            D_80146832        = 0;
+        if (CdSeekP(&g_SndXA.cd_result[0x14]) != 0) {
+            g_SndXA.emi_service_state = SND_XA_STATE_SEEK_RESULT;
+            D_80146832                = 0;
         }
     }
 }
@@ -154,30 +154,30 @@ MATCH void SND_XAStateSeek(void) {
 
 /* func_80163A54 */
 MATCH void SND_XAStateSeekResult(void) {
-    if (g_SndXASyncResult < 0) {
-        g_EmiServiceState = SND_XA_STATE_SEEK;
-        if ((((s16)g_SndXARetryCount++ < 6) == 0) || (SND_XAIsShellOpen() != 0)) {
-            g_EmiServiceState = SND_XA_STATE_WAIT_SYNC;
+    if (g_SndXA.sync_result < 0) {
+        g_SndXA.emi_service_state = SND_XA_STATE_SEEK;
+        if ((((s16)g_SndXA.retry_count++ < 6) == 0) || (SND_XAIsShellOpen() != 0)) {
+            g_SndXA.emi_service_state = SND_XA_STATE_WAIT_SYNC;
         }
-    } else if (g_SndXASyncResult != 0) {
-        g_EmiServiceState = SND_XA_STATE_READ;
-        D_80146832        = 1;
-        g_SndXAWaitFrames = 0;
+    } else if (g_SndXA.sync_result != 0) {
+        g_SndXA.emi_service_state = SND_XA_STATE_READ;
+        D_80146832                = 1;
+        g_SndXA.wait_frames       = 0;
     }
 }
 
 /* Polls CD sync, then issues the filter/read commands. */
 /* func_80163AF0 */
 MATCH void SND_XAStateRead(void) {
-    if ((CdSync(1, NULL) != CdlNoIntr) && (CdControl(CdlSetfilter, &g_SndXAFilterFile, NULL) != 0)) {
-        g_SndXASyncResult = 0;
+    if ((CdSync(1, NULL) != CdlNoIntr) && (CdControl(CdlSetfilter, &g_SndXA.filter_file, NULL) != 0)) {
+        g_SndXA.sync_result = 0;
         /* Param is the word at 0x80146838 (sibling reaches it as g_SndXACDResult[0x14]); aggregate layout unrecovered. */
-        if (CdControl(CdlReadS, &g_SndXAFilterFile + 4, NULL) != 0) {
-            g_EmiServiceState = SND_XA_STATE_READ_PROGRESS;
-            g_SndXAStateFrame = 0;
+        if (CdControl(CdlReadS, &g_SndXA.filter_file + 4, NULL) != 0) {
+            g_SndXA.emi_service_state = SND_XA_STATE_READ_PROGRESS;
+            g_SndXA.state_frame       = 0;
         }
     }
-    g_SndXAWaitFrames = 0;
+    g_SndXA.wait_frames = 0;
 }
 
 /* Polls the pending dispatch timer, else advances the retry counter. */
@@ -187,22 +187,22 @@ MATCH void SND_XAStateReadProgress(void) {
     s32 wrap;
     s8* flag;
 
-    flag = &g_SndXASyncResult;
+    flag = &g_SndXA.sync_result;
     if (*flag < 0) {
-        g_EmiServiceState = SND_XA_STATE_READ;
-        if ((((s16)g_SndXARetryCount++ < 6) == 0) || (SND_XAIsShellOpen() != 0)) {
-            g_EmiServiceState = SND_XA_STATE_WAIT_SYNC;
+        g_SndXA.emi_service_state = SND_XA_STATE_READ;
+        if ((((s16)g_SndXA.retry_count++ < 6) == 0) || (SND_XAIsShellOpen() != 0)) {
+            g_SndXA.emi_service_state = SND_XA_STATE_WAIT_SYNC;
         }
     } else if (*flag != 0) {
         SND_FadeCDVolume(0x80);
-        wrap = g_SndXAStateFrame < 6U;
-        g_SndXAStateFrame += 1;
+        wrap = g_SndXA.state_frame < 6U;
+        g_SndXA.state_frame += 1;
         if (wrap == 0) {
-            g_EmiServiceState = SND_XA_STATE_READ_RESULT;
-            g_SndXAStateFrame = 0;
-            g_SndXAWaitFrames = 0;
-            *flag             = 0;
-            D_8014682F        = 1;
+            g_SndXA.emi_service_state = SND_XA_STATE_READ_RESULT;
+            g_SndXA.state_frame       = 0;
+            g_SndXA.wait_frames       = 0;
+            *flag                     = 0;
+            D_8014682F                = 1;
         }
     }
 }
@@ -214,23 +214,23 @@ MATCH void SND_XAStateReadResult(void) {
     u16  count;
     u16* counter;
 
-    counter  = &g_SndXAStateFrame;
+    counter  = &g_SndXA.state_frame;
     count    = *counter + 1;
     *counter = count;
     if (count & 0x1) {
-        if (g_SndXASyncResult <= 0) {
-            g_SndXASyncResult = 0;
+        if (g_SndXA.sync_result <= 0) {
+            g_SndXA.sync_result = 0;
             CdControlF(CdlGetlocL, 0);
             return;
         }
-        g_SndXASyncResult = 0;
-        g_SndXAWaitFrames = 0;
+        g_SndXA.sync_result = 0;
+        g_SndXA.wait_frames = 0;
         if (CdLastCom() == CdlGetlocL) {
             value                = CdPosToInt((CdlLOC*)((u8*)counter + 6));
             g_SndXACurrentSector = value;
             if (value >= g_SndXAEndSector) {
-                g_EmiServiceState = SND_XA_STATE_PAUSE;
-                g_SndXASyncResult = 0;
+                g_SndXA.emi_service_state = SND_XA_STATE_PAUSE;
+                g_SndXA.sync_result       = 0;
             }
         }
     }
@@ -240,11 +240,11 @@ MATCH void SND_XAStateReadResult(void) {
 /* Pauses the CD reader when the status counter expires. */
 /* func_80163D20 */
 MATCH void SND_XAStatePause(void) {
-    g_SndXASyncResult = 0;
+    g_SndXA.sync_result = 0;
     SND_FadeCDVolume(0);
     if ((CdSync(1, NULL) != CdlNoIntr) && (CdPause() != 0)) {
-        g_EmiServiceState = SND_XA_STATE_PAUSE_RESULT;
-        g_SndXAWaitFrames = 0;
+        g_SndXA.emi_service_state = SND_XA_STATE_PAUSE_RESULT;
+        g_SndXA.wait_frames       = 0;
     }
 }
 
@@ -253,18 +253,18 @@ MATCH void SND_XAStatePause(void) {
 MATCH void SND_XAStatePauseResult(void) {
     s8* flag;
 
-    flag = &g_SndXASyncResult;
+    flag = &g_SndXA.sync_result;
     if (*flag < 0) {
-        g_EmiServiceState = SND_XA_STATE_PAUSE;
-        if ((((s16)g_SndXARetryCount++ < 6) == 0) || (SND_XAIsShellOpen() != 0)) {
-            g_EmiServiceState = SND_XA_STATE_WAIT_SYNC;
+        g_SndXA.emi_service_state = SND_XA_STATE_PAUSE;
+        if ((((s16)g_SndXA.retry_count++ < 6) == 0) || (SND_XAIsShellOpen() != 0)) {
+            g_SndXA.emi_service_state = SND_XA_STATE_WAIT_SYNC;
         }
     } else if (*flag != 0) {
-        D_8014682F        = 2;
-        g_EmiServiceState = SND_XA_STATE_IDLE;
-        g_SndXAWaitFrames = 0;
-        *flag             = 0;
-        g_EmiStream.state = 3;
+        D_8014682F                = 2;
+        g_SndXA.emi_service_state = SND_XA_STATE_IDLE;
+        g_SndXA.wait_frames       = 0;
+        *flag                     = 0;
+        g_EmiStream.state         = 3;
         CdSyncCallback(0);
     }
 }
@@ -274,12 +274,12 @@ MATCH void SND_XAStatePauseResult(void) {
 MATCH void SND_XAStateWaitSync(void) {
     s16* base;
 
-    base  = &g_SndXAWaitFrames;
+    base  = &g_SndXA.wait_frames;
     *base = 0;
     /* Result buffer is g_SndXACDResult; aggregate layout unrecovered. */
     if (CdSync(1, (u8*)base + 8) != CdlNoIntr) {
-        g_EmiServiceState = SND_XA_STATE_PAUSE;
-        *base             = 0;
+        g_SndXA.emi_service_state = SND_XA_STATE_PAUSE;
+        *base                     = 0;
     }
 }
 
@@ -287,7 +287,7 @@ MATCH void SND_XAStateWaitSync(void) {
 
 /* func_80163E88 */
 MATCH static bool SND_XAIsShellOpen(void) {
-    if ((g_SndXACDResult[0] & CdlStatShellOpen) == 0)
+    if ((g_SndXA.cd_result[0] & CdlStatShellOpen) == 0)
         return false;
     return true;
 }
@@ -295,32 +295,32 @@ MATCH static bool SND_XAIsShellOpen(void) {
 /* true when the XA state machine is idle. */
 /* func_80163EA0 */
 MATCH u8 SND_XAIsIdle(void) {
-    return g_EmiServiceState == SND_XA_STATE_IDLE;
+    return g_SndXA.emi_service_state == SND_XA_STATE_IDLE;
 }
 
 /* Latch the CD level and write the CD attenuator. */
 /* func_80163EB0 */
 MATCH static void SND_SetCDVolume(u8 volume) {
     /* FAKE: volatile pointee keeps one materialized level address. */
-    volatile u8* level = &g_SndCDVolume;
+    volatile u8* level = &g_SndXA.cd_volume;
     u8           current;
     u8           half;
 
     *level = volume;
     if (g_SndMono == 0) {
-        g_SndCDMix.val1 = 0;
-        g_SndCDMix.val3 = 0;
-        current         = *level;
-        g_SndCDMix.val0 = current;
-        g_SndCDMix.val2 = current;
+        g_SndXA.cd_mix.val1 = 0;
+        g_SndXA.cd_mix.val3 = 0;
+        current             = *level;
+        g_SndXA.cd_mix.val0 = current;
+        g_SndXA.cd_mix.val2 = current;
     } else {
-        half            = *level >> 1;
-        g_SndCDMix.val0 = half;
-        g_SndCDMix.val1 = half;
-        g_SndCDMix.val2 = half;
-        g_SndCDMix.val3 = half;
+        half                = *level >> 1;
+        g_SndXA.cd_mix.val0 = half;
+        g_SndXA.cd_mix.val1 = half;
+        g_SndXA.cd_mix.val2 = half;
+        g_SndXA.cd_mix.val3 = half;
     }
-    CdMix(&g_SndCDMix);
+    CdMix(&g_SndXA.cd_mix);
 }
 
 /* The address flows through two pointer locals before the loop pointer; the allocator only keeps retail's second live copy (a2) in that shape. */
@@ -333,7 +333,7 @@ MATCH static void SND_FadeCDVolume(s32 level) {
     s32 i;
 
     target = level;
-    base   = &g_SndCDVolume;
+    base   = &g_SndXA.cd_volume;
     alias  = base;
     p      = alias;
     i      = 0;
@@ -348,7 +348,7 @@ MATCH static void SND_FadeCDVolume(s32 level) {
             p[i] = (p[i] - 1);
         } while (target < p[i]);
     }
-    SND_SetCDVolume(g_SndCDVolume);
+    SND_SetCDVolume(g_SndXA.cd_volume);
 }
 
 /* Empty stub (retail `jr ra; nop`); callers pass two arguments. */

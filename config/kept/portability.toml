@@ -14,27 +14,9 @@ reason = "boot loader load address and thread stacks held in integers"
 
 [[kept]]
 file = "src/engine/party/party/party_field_walk.c"
-kind = "conditional"
+kind = "avoid-ub"
 count = 1
-reason = "draft-only stores the retail pack does not have; no standard-C form keeps the bytes"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_15.h"
-kind = "conditional"
-count = 1
-reason = "second name for Script_Select that keeps the $a1 write; matching-only"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_range.c"
-kind = "conditional"
-count = 1
-reason = "asm alias for the same $a1-keeping name; matching-only"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_range.c"
-kind = "dialect"
-count = 1
-reason = "asm alias for the same $a1-keeping name; matching-only"
+reason = "uninitialized COORD_FRAC(to_x/to_y) read-modify-write before high-half mask clears it; no standard-C form keeps the bytes"
 
 [[kept]]
 file = "src/engine/area/map/area_move_route.c"

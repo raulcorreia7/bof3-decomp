@@ -386,16 +386,11 @@ MATCH void func_801D93E4(u8 mode) {
 }
 
 MATCH void func_801D9428(u8 index) {
-    volatile u8*  state8;
-    volatile u16* state16;
-
     UI_PanelOpenTask(4, 3);
-    state8                                                = FAKE_PSX_EXPR((u8*)(PARTY_STATE_PTR), (volatile u8*)NULL);
-    state16                                               = FAKE_PSX_EXPR(BATTLE_GLOBAL_RAM_U16, (volatile u16*)NULL);
-    FAKE_PSX_EXPR(state8[0x83C2], g_UIPanelTasks[4].mode) = 3;
-    FAKE_PSX_EXPR(state16[0x41E2], g_UIPanelTasks[4].pos.vx) = 0x7C;
-    FAKE_PSX_EXPR(state8[0x83C3], g_UIPanelTasks[4].state)   = index;
-    FAKE_PSX_EXPR(state16[0x41E3], g_UIPanelTasks[4].pos.vy) = 0x2A;
+    g_UIPanelTasks[4].mode   = 3;
+    g_UIPanelTasks[4].pos.vx = 0x7C;
+    g_UIPanelTasks[4].state  = index;
+    g_UIPanelTasks[4].pos.vy = 0x2A;
 }
 
 /* func_801D9484 */

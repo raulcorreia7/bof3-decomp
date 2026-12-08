@@ -37,7 +37,140 @@ from build.emit_images import (
 
 SDK_PROTO = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
 SDK_SOURCE = re.compile(r"\bLIB(API|C|C2|CARD|CD|ETC|GPU|GTE|GS|MATH|PRESS|SND|SPU)\b")
+ADDR_SYM = re.compile(r"\bD_([0-9A-F]{8})\b")
 DEFAULT_OUTPUT = Path("config/port_manifest.json")
+
+_PANEL_TASK_OFFSETS: dict[int, str] = {
+    0x00: "active",
+    0x01: "panel",
+    0x02: "mode",
+    0x03: "state",
+    0x04: "pos.vx",
+    0x06: "pos.vy",
+    0x08: "v.bytes[0]",
+    0x09: "v.bytes[1]",
+    0x0A: "v.bytes[2]",
+    0x0B: "v.bytes[3]",
+    0x0C: "v.bytes[4]",
+    0x0D: "flags",
+    0x0E: "ap_extra_bar",
+    0x0F: "layer",
+    0x10: "u.addr.unk_10",
+    0x12: "u.addr.unk_12",
+    0x14: "u.addr.unk_14",
+    0x16: "u.addr.unk_16",
+    0x18: "u.addr.unk_18",
+    0x1A: "u.addr.unk_1A",
+    0x1C: "u.addr.unk_1C",
+    0x1E: "u.addr.unk_1E",
+    0x20: "item_table",
+}
+
+_MESSAGE_STATE_OFFSETS: dict[int, str] = {
+    0x00: "state",
+    0x01: "step",
+    0x02: "choice_mode",
+    0x03: "choice_step",
+    0x04: "flags",
+    0x06: "count",
+    0x07: "pad_07",
+    0x08: "request",
+    0x0A: "choice_timer",
+    0x0C: "entry",
+    0x10: "cursor",
+    0x18: "phase",
+    0x19: "index",
+    0x28: "scroll",
+    0x2E: "panel_placement",
+    0x2F: "pad_2F",
+}
+
+
+def _resolve_grown_addr(addr: int) -> tuple[str, str] | None:
+    """Resolve an address inside a pointer-bearing resident struct to ``(parent, c_field)``."""
+    if 0x80148330 <= addr < 0x80148648:
+        idx, sub = divmod(addr - 0x80148330, 0x24)
+        member = _PANEL_TASK_OFFSETS.get(sub)
+        if member is not None:
+            return "g_UIPanelTasks", f"g_UIPanelTasks[{idx}].{member}"
+        if 0x10 <= sub < 0x20:
+            return (
+                "g_UIPanelTasks",
+                f"((u8*)&g_UIPanelTasks[{idx}].u.addr)[{sub - 0x10}]",
+            )
+        return "g_UIPanelTasks", f"((u8*)&g_UIPanelTasks[{idx}])[{sub}]"
+    if 0x801490A0 <= addr < 0x801490D0:
+        sub = addr - 0x801490A0
+        member = _MESSAGE_STATE_OFFSETS.get(sub)
+        if member is not None:
+            return "g_UIMessageState", f"g_UIMessageState.{member}"
+        if 0x14 <= sub < 0x18:
+            return "g_UIMessageState", f"g_UIMessageState.pad_14[{sub - 0x14}]"
+        if 0x1A <= sub < 0x28:
+            return "g_UIMessageState", f"g_UIMessageState.pad_1A[{sub - 0x1A}]"
+        if 0x2A <= sub < 0x2E:
+            return "g_UIMessageState", f"g_UIMessageState.pad_2A[{sub - 0x2A}]"
+    if 0x80143B40 <= addr < 0x80143D40:
+        idx, sub = divmod(addr - 0x80143B40, 0x80)
+        if sub == 0x00:
+            return "g_SysThreads", f"g_SysThreads[{idx}].state"
+        if sub == 0x04:
+            return "g_SysThreads", f"g_SysThreads[{idx}].entry"
+        if sub == 0x50:
+            return "g_SysThreads", f"g_SysThreads[{idx}].tail.game_entry.state"
+        if sub == 0x52:
+            return "g_SysThreads", f"g_SysThreads[{idx}].tail.game_entry.substate"
+        if sub == 0x70:
+            return "g_SysThreads", f"g_SysThreads[{idx}].tail.game_entry.request"
+        if 0x71 <= sub < 0x80:
+            return (
+                "g_SysThreads",
+                f"g_SysThreads[{idx}].tail.game_entry.pad_29[{sub - 0x71}]",
+            )
+    if 0x80143740 <= addr < 0x80143770:
+        idx, sub = divmod(addr - 0x80143740, 0x08)
+        if sub == 0:
+            return "g_AreaCellPackets", f"g_AreaCellPackets[{idx}].head"
+        if sub == 4:
+            return "g_AreaCellPackets", f"g_AreaCellPackets[{idx}].tail"
+    return None
+
+
+def _aliases(root: Path, tables: dict) -> dict[str, dict[str, str]]:
+    """Build ``{"0xADDR": {"field": ..., "parent": ..., "symbol": ...}}`` for subfield aliases."""
+    out: dict[str, dict[str, str]] = {}
+    # 1. Explicit `field = "..."` annotations in config/symbols/*.toml (slus wins on ties).
+    ordered_targets = sorted(
+        tables, key=lambda t: (0 if t == "exe/slus_004_22" else 1, t)
+    )
+    for target in ordered_targets:
+        for e in tables[target]:
+            if not e.field:
+                continue
+            key = f"0x{e.addr:08X}"
+            if key in out:
+                continue
+            parent = e.field.split(".", 1)[0].split("[", 1)[0]
+            out[key] = {"field": e.field, "parent": parent, "symbol": e.name}
+    # 2. Any D_<HEX> address-named symbol referenced in src/ or include/ inside grown structs.
+    seen_addrs: set[int] = set()
+    for base in (root / "src", root / "include"):
+        if not base.is_dir():
+            continue
+        for path in base.rglob("*"):
+            if path.suffix not in (".c", ".h") or not path.is_file():
+                continue
+            for m in ADDR_SYM.finditer(path.read_text(errors="replace")):
+                seen_addrs.add(int(m[1], 16))
+    for addr in sorted(seen_addrs):
+        key = f"0x{addr:08X}"
+        if key in out:
+            continue
+        resolved = _resolve_grown_addr(addr)
+        if resolved is not None:
+            parent, field = resolved
+            out[key] = {"field": field, "parent": parent, "symbol": f"D_{addr:08X}"}
+    return out
 
 
 def _subsegments(document: dict) -> list[list[int | str]]:
@@ -229,6 +362,7 @@ def build_manifest(root: Path) -> dict[str, object]:
                 if (pair[0], pair[1]) not in known
             ]
     return {
+        "aliases": _aliases(root, tables),
         "images": images,
         "sdk_names": _sdk_names(root),
     }
@@ -257,7 +391,7 @@ def main() -> int:
     if args.check:
         if not output.is_file() or output.read_text() != text:
             print(
-                f"port-manifest: {output.relative_to(root)} is stale; run python3 tools/port_manifest.py",
+                f"port-manifest: {output.relative_to(root)} is stale; run python3 tools/build/port_manifest.py",
                 file=sys.stderr,
             )
             return 1

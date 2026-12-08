@@ -884,7 +884,7 @@ MATCH s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
     hx0 = TO_COORD((u32)x0);
     hy0 = TO_COORD((u32)y0);
     /* The retail pack preserves each old fraction until the high-half mask clears it. */
-#if !TARGET_PSX
+#ifdef AVOID_UB
     COORD_FRAC(to_x) = 0;
     COORD_FRAC(to_y) = 0;
 #endif

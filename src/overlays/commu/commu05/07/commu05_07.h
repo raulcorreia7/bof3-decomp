@@ -6,15 +6,13 @@
 
 #include "shared/etc.h"
 
-#define FAIRY_DEATH_CAUSE_TEXT(msg_id)                                                               \
-    FAKE_PSX_EXPR((u8*)(MEM(u16, (u32)AREA_MESSAGE_TABLE + (msg_id) * 2) + (u32)AREA_MESSAGE_TABLE), \
-                  (u8*)AREA_MESSAGE_TABLE + AREA_MESSAGE_TABLE->offsets[(msg_id)])
+#define FAIRY_DEATH_CAUSE_TEXT(msg_id) ((u8*)AREA_MESSAGE_TABLE + MEM(u16, PSX_ARENA_TEXT + (msg_id) * 2))
 
 /* The overlay's step table: the handlers the entry stub dispatches, selected
  * by the commu step byte commu00 owns. */
-#define COMMU05_STEP_COUNT       3
+#define COMMU05_STEP_COUNT             3
 
-#define FAIRY_POPULATION_COUNT_X 108
+#define FAIRY_POPULATION_COUNT_X       108
 
 /* The page counts of the three lists. */
 typedef struct {

@@ -314,9 +314,7 @@ FAKE_ALIAS_DECL(u8 g_GameEntryMode);
 /* D_80145024 */
 /* D_80145024 */
 FAKE_ALIAS_DECL(u8 g_EmiLoadedCharacterIndex);
-extern u8 D_80145025;
-/* D_8014502C */
-FAKE_ALIAS_DECL(u32 g_BattleCount);
+extern u8  D_80145025;
 extern u16 D_80145A7C;
 
 extern u16          D_80145ACE;

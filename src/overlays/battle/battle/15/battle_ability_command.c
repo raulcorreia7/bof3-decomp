@@ -234,12 +234,7 @@ MATCH static void Battle_RouteAbilityTarget(void) {
 
 /* func_8009773C */
 MATCH static void Battle_UpdateAbilityCommandSubstate(void) {
-    u8* substate_base;
-    u32 substate;
-
-    substate_base = (u8*)(u8*)(PARTY_STATE_PTR);
-    substate      = FAKE_PSX_EXPR(substate_base[0x62E4], g_Battle.ui_mode);
-    g_BattleAbilityCommandStepHandlers[substate + 8u]();
+    g_BattleAbilityCommandStepHandlers[g_Battle.ui_mode + 8u]();
 }
 
 /* func_80097778 */

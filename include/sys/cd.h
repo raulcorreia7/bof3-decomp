@@ -29,12 +29,7 @@ typedef enum CDState {
     CD_STATE_IDLE_END   = 8, /* CD_Idle, the stream's last state */
 } CDState;
 
-#define CD_STATE_COUNT                 9
-
-/* The loader's step counter, a word in the bank mapped at 0x80140000 (EMI_VABLoadBody, EMI_LoadSE, EMI_LoadSequence). */
-#define EMI_LOADER_STEP                FAKE_PSX_EXPR(*(volatile u32*)(D_80140000 + 0x646C), g_EmiStream.step)
-#define EMI_RING_HANDLER_U32(ptr, idx) FAKE_PSX_EXPR(*(u32*)(ptr), g_EmiRingHandlers[(idx)])
-#define EMI_RING_HANDLER_S32(ptr, idx) FAKE_PSX_EXPR(*(s32*)(ptr), *(s32*)&g_EmiRingHandlers[(idx)])
+#define CD_STATE_COUNT 9
 
 /* The load in flight: the disc sector it reads from, then its TOC row with `size` counting down. */
 typedef struct EMIActiveLoad {
@@ -77,7 +72,13 @@ typedef struct EMIStream {
     /* 0x42 */ u16          seek_retries;
     /* 0x44 */ u8           state;
     /* 0x45 */ u8           pad_45[0x03];
-    /* 0x48 */ u8           sync_result[8]; /* g_EmiSyncResult */
+    /* 0x48 */ u8           sync_result[8];    /* g_EmiSyncResult */
+    /* 0x50 */ volatile u8  ring_states[24];   /* g_EmiRingStates */
+    /* 0x68 */ u32          ring_handlers[24]; /* g_EmiRingHandlers */
+    /* 0xC8 */ u32          ring_sizes[24];    /* g_EmiRingSizes */
+    /* 0x128 */ u8          pad_128[0x100];
+    /* 0x228 */ u32         slot_sectors[64]; /* g_EmiSlotSectors */
+    /* 0x328 */ CdlLOC      seek_target;      /* g_EmiSeekTarget */
 } EMIStream;
 
 ASSERT_OFFSET(EMIStream, start_sector, 0x00);
@@ -104,16 +105,15 @@ ASSERT_OFFSET(EMIStream, idle_frames, 0x40);
 ASSERT_OFFSET(EMIStream, seek_retries, 0x42);
 ASSERT_OFFSET(EMIStream, state, 0x44);
 ASSERT_OFFSET(EMIStream, sync_result, 0x48);
-ASSERT_SIZE(EMIStream, 0x50);
+ASSERT_OFFSET(EMIStream, ring_states, 0x50);
+ASSERT_OFFSET(EMIStream, ring_handlers, 0x68);
+ASSERT_OFFSET(EMIStream, ring_sizes, 0xC8);
+ASSERT_OFFSET(EMIStream, slot_sectors, 0x228);
+ASSERT_OFFSET(EMIStream, seek_target, 0x328);
+ASSERT_SIZE(EMIStream, 0x32C);
 
 /* D_80146450 */
 extern EMIStream g_EmiStream;
-/* D_801464B8 */
-extern u32       g_EmiRingHandlers[24];
-/* D_80146518 */
-extern u32       g_EmiRingSizes[24];
-/* D_80146778 */
-extern CdlLOC    g_EmiSeekTarget;
 
 /* The EMI loader control block, immediately after g_SndXA. */
 typedef struct EmiLoaderState {

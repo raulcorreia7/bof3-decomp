@@ -42,26 +42,18 @@ MATCH void Game_LoadCampMenu(void) {
     *ent                = ev;
 }
 
-struct GameSelState {
-    u8           pad[0x3B90];
-    volatile u16 state;
-    volatile u16 substate;
-};
-
-#define GAME_SEL_STATE ((volatile struct GameSelState*)&D_80140000)
-
 /* func_80197068 */
 MATCH void Game_UpdateMain(void) {
     const Callback* callbacks;
 
-    FAKE_PSX_EXPR(GAME_SEL_STATE->state, g_GameEntryState)       = 0u;
-    FAKE_PSX_EXPR(GAME_SEL_STATE->substate, g_GameEntrySubstate) = 0u;
+    g_GameEntryState    = 0u;
+    g_GameEntrySubstate = 0u;
     SYS_ClearCurrentThread();
     UI_PanelResetTasks();
 
     while (1) {
         callbacks = g_GameModeHandlers;
-        callbacks[FAKE_PSX_EXPR(GAME_SEL_STATE->state, g_GameEntryState)]();
+        callbacks[g_GameEntryState]();
         Game_UpdateClock();
         SYS_ThreadWait(1u);
     }

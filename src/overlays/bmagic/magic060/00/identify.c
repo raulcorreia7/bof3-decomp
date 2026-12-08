@@ -141,7 +141,7 @@ MATCH static void BMagic_IdentifyMarkTarget(void) {
     u8 id;
 
     id = ENEMY_COMBATANT(g_Battle.target_selector).enemy_id.byte.type;
-    BIT_ARRAY_SET(g_IdentifiedEnemies, id);
+    BIT_ARRAY_SET(g_SaveData.identified_enemies, id);
 }
 
 /* Whether the bit of the targeted enemy's id is set in g_IdentifiedEnemies. */
@@ -150,7 +150,7 @@ MATCH static bool BMagic_IdentifyIsTargetMarked(void) {
     u8 id;
 
     id = ENEMY_COMBATANT(g_Battle.target_selector).enemy_id.byte.type;
-    return BIT_ARRAY_TEST(g_IdentifiedEnemies, id) != 0;
+    return BIT_ARRAY_TEST(g_SaveData.identified_enemies, id) != 0;
 }
 
 /* func_801EF174 */

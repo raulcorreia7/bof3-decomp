@@ -187,14 +187,12 @@ MATCH void Battle_DispatchScreenEffectMode(void) {
 }
 
 MATCH void func_801E6B28(void) {
-    volatile u8* global;
-    u32          type;
+    u32 type;
 
     Area_SceneSelectRecord(0x18);
     SELF(PartyMember)->active_flags = 0x80;
     SELF(PartyMember)->mirror       = 0;
-    global                          = (u8*)(PARTY_STATE_PTR);
-    type = FAKE_PSX_EXPR(*(u16*)((*(uptr*)((global + 0x6380u)) + 2u)), *(u16*)((u8*)g_Battle.action + 2u));
+    type                            = *(u16*)((u8*)g_Battle.action + 2u);
     if ((D_801CA71C[type].mask & 0x200u) != 0u) {
         Script_Select(0);
     } else {

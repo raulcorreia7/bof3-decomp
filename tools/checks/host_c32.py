@@ -51,6 +51,21 @@ FLAGS = [
     "-Wint-conversion",
     "-Wimplicit-function-declaration",
 ]
+FLAGS_C64 = [
+    "gcc",
+    "-std=gnu89",
+    "-funsigned-char",
+    "-DTARGET_PSX=0",
+    "-DLANGUAGE_C",
+    "-D_LANGUAGE_C",
+    "-Isrc",
+    "-Iinclude",
+    "-isystem",
+    "include/psyq",
+    "-fsyntax-only",
+    "-Werror=pointer-to-int-cast",
+    "-Werror=int-to-pointer-cast",
+]
 ERROR_CLASSES = (
     ("static-after-extern", r"static declaration of .* follows non-static"),
     ("cast-as-lvalue", r"lvalue required|using rvalue as lvalue"),
@@ -75,7 +90,27 @@ FAMILY = re.compile(r"^src/(?:overlays/)?([a-z0-9]+)(?:/|$)")
 CAST_TYPES = re.compile(
     r"from '([^']*)'(?: \{aka '([^']*)'\})? to '([^']*)'(?: \{aka '([^']*)'\})?"
 )
+EXPECTED_ARG_TYPES = re.compile(
+    r"note: expected '([^']*)'(?: \{aka '([^']*)'\})? but argument is of type '([^']*)'(?: \{aka '([^']*)'\})?"
+)
 SIGN = re.compile(r"\b(?:unsigned|signed)\b\s*|\b[su](?=(?:8|16|32|64)\b)")
+_LONG_INT = re.compile(r"\blong\s+(unsigned\s+)?int\b")
+
+
+def int_long_only(lines: list[str], index: int) -> bool:
+    """Return whether the note following an argument-type warning differs only in 32-bit int vs PsyQ long."""
+    for j in range(index + 1, len(lines)):
+        line = lines[j]
+        if WARNING.match(line) or IN_FUNCTION.match(line) or TOP.match(line):
+            break
+        m = EXPECTED_ARG_TYPES.search(line)
+        if m:
+            exp, got = m[2] or m[1], m[4] or m[3]
+            return exp != got and _LONG_INT.sub(r"\1int", exp) == _LONG_INT.sub(
+                r"\1int", got
+            )
+    return False
+
 
 Site = tuple[str, str, str]
 
@@ -109,7 +144,8 @@ def parse(stderr: str) -> dict[Site, list[str]]:
     """Return (file, function, class) -> messages from one compile's diagnostics."""
     found: dict[Site, list[str]] = {}
     function = "-"
-    for line in stderr.splitlines():
+    lines = stderr.splitlines()
+    for idx, line in enumerate(lines):
         if m := IN_FUNCTION.match(line):
             function = m[1]
         elif TOP.match(line):
@@ -119,6 +155,8 @@ def parse(stderr: str) -> dict[Site, list[str]]:
                 continue
             cls = WARNING_CLASS[m[4]]
             if cls == "argument-type" and not m[3].startswith("passing argument"):
+                continue
+            if m[4] == "incompatible-pointer-types" and int_long_only(lines, idx):
                 continue
             if m[4] == "cast-function-type" and sign_only(m[3]):
                 continue
@@ -139,7 +177,7 @@ def scan_unit(
         pre_hash = hashlib.sha1(text).hexdigest()
         key = (
             cache
-            / hashlib.sha1(f"hostc32v2\0{compiler_id}\0{pre_hash}".encode()).hexdigest()
+            / hashlib.sha1(f"hostc32v4\0{compiler_id}\0{pre_hash}".encode()).hexdigest()
         )
         if key.is_file() and key.stat().st_size:
             stored = json.loads(key.read_text(encoding="utf-8"))
@@ -185,6 +223,47 @@ def scan_unit(
             encoding="utf-8",
         )
     return None, found
+
+
+def scan_unit_c64(
+    unit: str, cache: Path | None, compiler_id: str = ""
+) -> tuple[str, str] | None:
+    """Return compile_error for one unit under native 64-bit -DTARGET_PSX=0."""
+    base = [*FLAGS_C64, f"-I{Path(unit).parent}"]
+    key = None
+    if cache is not None:
+        text = subprocess.run(
+            [*base[:-3], "-E", unit], capture_output=True, check=False, cwd=ROOT
+        ).stdout
+        pre_hash = hashlib.sha1(text).hexdigest()
+        key = (
+            cache
+            / hashlib.sha1(f"hostc64v1\0{compiler_id}\0{pre_hash}".encode()).hexdigest()
+        )
+        if key.is_file() and key.stat().st_size:
+            stored = json.loads(key.read_text(encoding="utf-8"))
+            return (stored["cls"], stored["first"]) if not stored["ok"] else None
+    proc = subprocess.run(
+        [*base, unit],
+        capture_output=True,
+        text=True,
+        check=False,
+        cwd=ROOT,
+        env={**os.environ, "LC_ALL": "C"},
+    )
+    if proc.returncode != 0:
+        errors = [m[1] for m in map(ERROR.match, proc.stderr.splitlines()) if m]
+        first = errors[0] if errors else "no diagnostic"
+        err = (classify(first), first)
+        if key is not None:
+            key.write_text(
+                json.dumps({"ok": False, "cls": err[0], "first": err[1]}),
+                encoding="utf-8",
+            )
+        return err
+    if key is not None:
+        key.write_text(json.dumps({"ok": True}), encoding="utf-8")
+    return None
 
 
 def family(path: str) -> str:
@@ -251,12 +330,15 @@ def main() -> int:
         print("host-c32: no 32-bit gcc; skipped")
         return 0
     cache = None
+    cache64 = None
     if os.environ.get("BOF3_CC_CACHE") != "0":
-        cache = (
-            Path(os.environ.get("BOF3_CC_CACHE_DIR", Path.home() / ".cache/bof3-cc"))
-            / "host-c32"
+        cache_root = Path(
+            os.environ.get("BOF3_CC_CACHE_DIR", Path.home() / ".cache/bof3-cc")
         )
+        cache = cache_root / "host-c32"
+        cache64 = cache_root / "host-c64"
         cache.mkdir(parents=True, exist_ok=True)
+        cache64.mkdir(parents=True, exist_ok=True)
     ver = subprocess.run(
         ["gcc", "--version"], capture_output=True, text=True, check=False
     )
@@ -264,15 +346,23 @@ def main() -> int:
     every = units()
     with ThreadPoolExecutor(args.jobs) as pool:
         results = list(pool.map(lambda u: scan_unit(u, cache, compiler_id), every))
+        results64 = list(
+            pool.map(lambda u: scan_unit_c64(u, cache64, compiler_id), every)
+        )
     failing: dict[str, tuple[str, str]] = {}
+    failing64: dict[str, tuple[str, str]] = {}
     found: dict[Site, list[str]] = {}
-    for unit, (err, sites) in zip(every, results, strict=True):
+    for unit, (err, sites), err64 in zip(every, results, results64, strict=True):
         if err:
             failing[unit] = err
+        if err64:
+            failing64[unit] = err64
         found.update(sites)
     if args.list:
         for unit, (cls, first) in sorted(failing.items()):
             print(f"{unit}\tcompile-error\t{cls}\t{first}")
+        for unit, (cls, first) in sorted(failing64.items()):
+            print(f"{unit}\tcompile-error-64\t{cls}\t{first}")
         for (file, function, cls), messages in sorted(found.items()):
             print(f"{file}\t{function}\t{cls}\t{messages[0]}")
         return 0
@@ -281,7 +371,10 @@ def main() -> int:
         for (fam, cls), n in sorted(by.items()):
             print(f"{fam}\t{cls}\t{n}")
         return 0
-    compile_hits = judge_compile(failing)
+    compile_hits = judge_compile(failing) + [
+        f"{unit}: does not compile as 64-bit C ({cls}: {first})"
+        for unit, (cls, first) in sorted(failing64.items())
+    ]
     path = ROOT / KEPT
     hazard_hits, notes = judge(
         found, path.read_text(encoding="utf-8") if path.is_file() else ""
@@ -291,7 +384,8 @@ def main() -> int:
     for hit in compile_hits + hazard_hits:
         print(f"host-c32: {hit}", file=sys.stderr)
     print(
-        f"host-c32: {len(every) - len(failing)} of {len(every)} units compile; "
+        f"host-c32: {len(every) - len(failing)} of {len(every)} 32-bit and "
+        f"{len(every) - len(failing64)} of {len(every)} 64-bit units compile; "
         f"{len(found)} sites, {len(compile_hits) + len(hazard_hits)} faults"
     )
     return 1 if (compile_hits or hazard_hits) else 0

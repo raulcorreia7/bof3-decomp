@@ -48,7 +48,9 @@ def make_repo(tmp_path: Path, base: str) -> Path:
     ):
         (repo / path).mkdir(parents=True)
     (repo / "config/names/address_names.txt").write_text("")
-    (repo / "config/port_manifest.json").write_text('{"images":[],"sdk_names":[]}\n')
+    (repo / "config/port_manifest.json").write_text(
+        '{"aliases":{},"images":[],"sdk_names":[]}\n'
+    )
     (repo / "docs/subsystems.md").write_text(SUBSYSTEMS)
     (repo / "include/thing.h").write_text(base)
     (repo / ".gitignore").write_text("__pycache__/\nbuild/\n")

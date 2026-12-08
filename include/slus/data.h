@@ -12,13 +12,12 @@
 #include "menu/save_data.h"
 
 /* SLUS_004.22 data the overlays share, in address order. */
-extern u16         D_80033A08[];
+extern u16 D_80033A08[];
 /* Main-executable RAM state shared with overlays. */
 /* retail addresses */
-extern u16         D_800C1A70;
-extern volatile u8 D_80140000[];
+extern u16 D_800C1A70;
 /* D_80143C30 */
-extern u32         g_UIPopupRequest;
+extern u32 g_UIPopupRequest;
 /* A unit that must keep the read where it is written (Actor_SpawnFromDefRow) defines FAKE_DECL_GAME_AREA_ID_VOLATILE before its first include. */
 #ifdef FAKE_DECL_GAME_AREA_ID_VOLATILE
 /* D_80143F00 */
@@ -45,19 +44,11 @@ FAKE_ALIAS_DECL(u32 g_SaveEntryY);
 extern u8 D_80144954;
 /* D_80144F28 */
 FAKE_ALIAS_DECL(u8 g_SceneEventFlags[]);
-/* D_80144F59. Bits 3, 4 and 5 (1 << CharacterIndex of Teepo, Rei, Momo): the first reward of that
- * character's special master was given. The master menu sets them, the start menu arms a choice
- * panel for each and the shop enables item classes 11, 13 and 14 from them. */
-FAKE_ALIAS_DECL(u8 g_PartyMenuFlags);
 /* The battle order: one character id per party slot, FORMATION_SLOT_EMPTY for an empty one. */
 /* D_80144F5D */
 FAKE_ALIAS_DECL(u8 g_PartyBattleOrder[PARTY_SLOT_COUNT]);
 /* One bit per ability id: set once a party member has learned the ability, from a master or by watching an enemy. */
 FAKE_ALIAS_DECL(u32 g_LearnedAbilities[BIT_ARRAY_WORDS(BYTE_VALUE_COUNT)]);
-/* One bit per enemy type byte: set once Identify has examined that type. */
-FAKE_ALIAS_DECL(u32 g_IdentifiedEnemies[BIT_ARRAY_WORDS(BYTE_VALUE_COUNT)]);
-/* g_SaveData.return_point.x and .y as scalars. */
-FAKE_ALIAS_DECL(u8 D_8014546C[ABILITY_STOCK_SLOT_COUNT]);
 extern u8 D_801454F4[][3];
 /* A unit that must re-read the cell after every store (etc/game/00) defines FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE before its first include. */
 #ifdef FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE

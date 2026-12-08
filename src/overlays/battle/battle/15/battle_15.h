@@ -85,9 +85,6 @@ ASSERT_SIZE(BattleGeneListStepHandlers, 0x14);
 #define ACTOR_TARGET_STEP(delta)       ((s8)g_BattleActorTurn->command.target + (delta))
 #define BATTLE_ACTIVE_MESSAGE_SLOT_PTR (*(volatile void**)&g_BattleMessageSlot)
 #define BATTLE_ACTIVE_MEMBER           ((PartyMember*)g_BattleMessageSlot)
-/* Fixed-address bases, tables, and rodata pointers. The raw literals live only
- * here; function bodies reference these named accessors. */
-#define BATTLE_LOCK_RAM_BASE           D_80150000
 
 /* Entry table at D_8014688E with its parallel id byte table at D_8014691A:
  * thirty records of stride 0x98, type 7 marks a live entry
@@ -622,7 +619,6 @@ extern u8                        D_80148656;
  * references it through a local extern of this exact type. */
 /* Handle ring slot array: one u32 per 8-byte record (func_800A60DC writes
  * g_BattleMessages[(D_801EC328 - 1) & 0xF].text). */
-extern volatile u8               D_80150000[];
 extern u8*                       g_ItemCategoryIds[];
 extern u8*                       g_ItemCategoryCounts[];
 extern char                      g_MenuInventoryCountFormat[];
@@ -977,12 +973,6 @@ void        Battle_AddMessage(u32 index, u32 record_type, u8* text);
 /* func_801DEA64 */
 void        Battle_ShowMessage(void* message_slot);
 s32         func_801DEE4C(void);
-#if TARGET_PSX
-/* A second name for Script_Select that also passes the payload the retail call leaves in $a1. */
-void Actor_SelectScript_keep_a1(u32 selector, u32 payload);
-#else
-#define Actor_SelectScript_keep_a1(selector, payload) Script_Select(selector)
-#endif
 /* func_8009C994 */
 extern void Battle_ApplyEnemyEvent(EnemyBattler* work_arg, BattleEventPacket* event);
 /* func_800A3B6C */
@@ -1038,18 +1028,13 @@ static inline s32 Battle_CompareStatusByte(s32 battler_index, s32 compare_value,
 /* Reset the three selection bytes once the lock at -0x7A8D is clear, then run
  * the selection update. */
 static inline void Battle_ResetSelectionState(void) {
-    volatile u8* battle_selection_state;
-    volatile u8* battle_selection_lock;
-
-    battle_selection_state = FAKE_PSX_EXPR((u8*)(PARTY_STATE_PTR), (volatile u8*)NULL);
-    battle_selection_lock  = FAKE_PSX_EXPR(BATTLE_LOCK_RAM_BASE, (volatile u8*)NULL);
-    if (FAKE_PSX_EXPR(battle_selection_lock[-0x7A8D], g_UIPanelTasks[16].state) != 0u) {
+    if (g_UIPanelTasks[16].state != 0u) {
         return;
     }
 
-    FAKE_PSX_EXPR(battle_selection_state[0x62E1u], g_Battle.phase.step)     = 1u;
-    FAKE_PSX_EXPR(battle_selection_state[0x62E2u], g_Battle.phase.sub_step) = 0u;
-    FAKE_PSX_EXPR(battle_selection_state[0x62E3u], g_Battle.ui_step)        = 0u;
+    g_Battle.phase.step     = 1u;
+    g_Battle.phase.sub_step = 0u;
+    g_Battle.ui_step        = 0u;
     Battle_ClearMenuPanels();
 }
 

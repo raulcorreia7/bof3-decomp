@@ -891,16 +891,16 @@ MATCH void Fishing_ActorUpdate(void) {
  * Fishing_ActorFollow and advances the scratch work index at 0x01. */
 /* func_801D29BC */
 MATCH void Fishing_ActorInit(void) {
-    volatile u8* world;
-    volatile u8* work;
+    volatile Actor* leader;
+    volatile u8*    work;
 
-    world = D_80140000;
+    leader = (volatile Actor*)&g_SpawnedActors[0];
 
-    SELF(FishingState)->active_flags   = FISHING_WORLD_U8(world, 0x3FECu);
-    SELF(FishingState)->saved_25       = FISHING_WORLD_U8(world, 0x3FEDu);
-    SELF(FishingState)->saved_26       = FISHING_WORLD_U8(world, 0x3FEEu);
-    SELF(FishingState)->saved_value_27 = FISHING_WORLD_U8(world, 0x3FEFu);
-    SELF(FishingState)->saved_value_28 = FISHING_WORLD_U8(world, 0x3FF0u);
+    SELF(FishingState)->active_flags   = leader->active_flags;
+    SELF(FishingState)->saved_25       = leader->sheet_page;
+    SELF(FishingState)->saved_26       = leader->sheet_row;
+    SELF(FishingState)->saved_value_27 = leader->clut_select;
+    SELF(FishingState)->saved_value_28 = leader->palette_8bit;
     SELF(FishingState)->state_29       = 5;
 
     work                       = SELF(volatile u8);
@@ -926,32 +926,32 @@ MATCH void Fishing_ActorInit(void) {
  * not active. */
 /* func_801D2AE0 */
 MATCH void Fishing_ActorFollow(void) {
-    volatile u8* work;
-    volatile u8* world;
+    Actor*          work;
+    volatile Actor* leader;
 
-    world = ((volatile u8*)&D_80140000);
+    leader = (volatile Actor*)&g_SpawnedActors[0];
 
-    if ((FISHING_WORLD_S16(world, 0x4006u) <= 0) || (FISHING_WORLD_U8(world, 0x3FC9u) == 0u)) {
+    if ((g_SpawnedActors[0].pos.z.part.integer <= 0) || (leader->header.mode == 0u)) {
         Actor_Clear();
         return;
     }
 
-    work                    = SELF(volatile u8);
-    *(u32*)((work + 0x34u)) = FISHING_WORLD_U32(world, 0x3FFCu);
-    *(u32*)((work + 0x38u)) = FISHING_WORLD_U32(world, 0x4000u);
-    work[0x2Au]             = FISHING_WORLD_U8(world, 0x3FF2u);
+    work              = SELF(Actor);
+    work->pos.x.fixed = leader->pos.x.fixed;
+    work->pos.y.fixed = leader->pos.y.fixed;
+    work->mirror      = leader->mirror;
 
-    work                    = SELF(volatile u8);
-    work[0x49u]             = FISHING_WORLD_U8(world, 0x4011u);
-    work                    = SELF(volatile u8);
-    work[0x4Au]             = FISHING_WORLD_U8(world, 0x4012u);
-    work                    = SELF(volatile u8);
-    work[0x4Bu]             = FISHING_WORLD_U8(world, 0x4013u);
-    work                    = SELF(volatile u8);
-    *(u32*)((work + 0x50u)) = FISHING_WORLD_U32(world, 0x4018u);
-    *(u32*)((work + 0x54u)) = FISHING_WORLD_U32(world, 0x401Cu);
-    *(u16*)((work + 0x58u)) = FISHING_WORLD_U16(world, 0x4020u);
-    *(u16*)(work + 0x5Au)   = FISHING_WORLD_U16(world, 0x4022u);
+    work                    = SELF(Actor);
+    work->script_step_count = leader->script_step_count;
+    work                    = SELF(Actor);
+    work->anim_delay        = leader->anim_delay;
+    work                    = SELF(Actor);
+    work->script_record     = leader->script_record;
+    work                    = SELF(Actor);
+    work->script            = leader->script;
+    work->range_54          = leader->range_54;
+    work->script_pc         = leader->script_pc;
+    work->frame_cells       = leader->frame_cells;
     Area_AddGridActor();
 }
 
@@ -4297,11 +4297,14 @@ MATCH void Fishing_WaitInput(void) {
         COORD_INT(g_SpawnedActors[0].pos.z)) {
         chance = g_FishingLureRow->chance;
         if ((RANDOM_MASK(0xF) < chance) && !(g_FrameCount & 0xF)) {
+            s32* scroll_y;
+
             g_SpawnedActors[0].vx        = 0;
             g_SpawnedActors[0].selection = 0;
             g_SpawnedActors[0].vz        = 0;
-            if ((s32)g_AreaScrollTargetY < g_SpawnedActors[0].pos.y.fixed) {
-                g_AreaScrollTargetY = g_SpawnedActors[0].pos.y.fixed;
+            scroll_y                     = &g_AreaScrollTargetY;
+            if (*scroll_y < g_SpawnedActors[0].pos.y.fixed) {
+                *scroll_y = g_SpawnedActors[0].pos.y.fixed;
             }
             g_AreaCameraSpeed              = 0x10;
             SELF(FishingState)->mode_index = 5;
@@ -6537,10 +6540,12 @@ MATCH void Fishing_FishFight(void) {
         }
         height = SELF(FishingState)->y_38.pos_y;
         if (height > 0x150000) {
-            g_AreaCameraSpeed   = 0x10;
-            g_AreaScrollTargetY = height;
+            s32* scroll_y = &g_AreaScrollTargetY;
+
+            g_AreaCameraSpeed = 0x10;
+            *scroll_y         = height;
             if (height > 0x3C0000) {
-                g_AreaScrollTargetY = 0x3C0000;
+                *scroll_y = 0x3C0000;
             }
         }
         if (SELF(FishingState)->pos_x < 0) {

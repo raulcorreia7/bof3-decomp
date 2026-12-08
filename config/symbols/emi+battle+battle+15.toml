@@ -1,5 +1,5 @@
 ["emi/battle/battle/15"]
-g_BattleWorkCell = { addr = 0x1F800044, alias = true, source = "The task cell at 0x1F800044 as one u32: the plain word Battle_CureStatus saves and restores without reloading g_Self." }
+g_BattleWorkCell = { addr = 0x1F800044, alias = true, source = "The task cell at 0x1F800044 as one u32: the plain word Battle_CureStatus saves and restores without reloading g_Self.", field = "g_ScratchPad.self" }
 jtbl_80096804 = { addr = 0x80096804, type = "Callback", source = "The switch table of Battle_TriggerEnemyEvents: the jump targets of its jr dispatch." }
 jtbl_8009689C = { addr = 0x8009689C, type = "Callback", source = "The switch table of Battle_RunEnemyEvents: the jump targets of its jr dispatch." }
 jtbl_80096914 = { addr = 0x80096914, type = "Callback", source = "The switch table of Battle_ApplyEnemyEvent: the jump targets of its jr dispatch." }
@@ -563,15 +563,15 @@ D_801454F4 = { addr = 0x801454F4, source = "Group index of each battle selection
 D_80145F04 = { addr = 0x80145F04, source = "The battle panel records, stride 0x140, one per party slot: Battle_RescaleStats and the battle overlays read a member's stats, name and command state from a row." }
 D_80145F2A = { addr = 0x80145F2A, size = 0x2, source = "Halfword cell written by func_800A4458 and read by func_8009F010" }
 D_801461CA = { addr = 0x801461CA, source = "The stat halfword at +0x46 of the third battle panel row (D_80145F04 + 0x2C6); Battle_ApplyFormationStats adds or subtracts growth on it and the two rows before it at -0x140 steps." }
-g_BattleUIStep_nv = { addr = 0x801462E3, alias = true, source = "The g_Battle.ui_step byte (0x801462E3) under a symbol of its own; Battle_OpenMenu steps it and the battle sites need the separate %hi/%lo load." }
-D_801462F0_state = { addr = 0x801462F0, alias = true, source = "The g_BattlePartyCount byte (0x801462F0) read as a BattleSelectionState: func_800A1CB4 tests its selection_index and walks its active_count slots." }
-g_BattleTurnOrder = { addr = 0x8014630C, size = 0xB, source = "Battler index of each turn-order rank, 0xFF for an empty or cancelled entry; Battle_BuildTurnOrder fills it; the turn_order member of g_Battle.", alias = true }
-g_BattleTurnCursor = { addr = 0x80146322, source = "Index into g_BattleTurnOrder of the battler whose turn is next; Battle_BuildTurnOrder resets it to 0 and Battle_InsertTurnFirst steps it back; the turn_cursor member of g_Battle.", alias = true }
-g_BattleTurnCount = { addr = 0x80146323, source = "Number of battlers ranked in g_BattleTurnOrder, set by Battle_BuildTurnOrder; the turn_count member of g_Battle.", alias = true }
-g_BattleActiveBattler_nv = { addr = 0x80146374, alias = true, source = "The g_Battle.active_battler byte (0x80146374) under a symbol of its own; the battle sites that need a separate %hi/%lo load match through it." }
-g_BattleTarget_nv = { addr = 0x80146394, alias = true, source = "The g_Battle.target byte (0x80146394) under a symbol of its own; the battle sites that need a separate %hi/%lo load match through it." }
-g_BattleSelectionHead = { addr = 0x80148570, alias = true, source = "Folded into g_BattleChoicePanel.items.active (panel task 16)." }
-D_801485DD = { addr = 0x801485DD, size = 0x1, source = "Set to 8 when a battle selection starts." }
+g_BattleUIStep_nv = { addr = 0x801462E3, alias = true, source = "The g_Battle.ui_step byte (0x801462E3) under a symbol of its own; Battle_OpenMenu steps it and the battle sites need the separate %hi/%lo load.", field = "g_Battle.ui_step" }
+D_801462F0_state = { addr = 0x801462F0, alias = true, source = "The g_BattlePartyCount byte (0x801462F0) read as a BattleSelectionState: func_800A1CB4 tests its selection_index and walks its active_count slots.", field = "g_Battle.party_count" }
+g_BattleTurnOrder = { addr = 0x8014630C, size = 0xB, source = "Battler index of each turn-order rank, 0xFF for an empty or cancelled entry; Battle_BuildTurnOrder fills it; the turn_order member of g_Battle.", alias = true, field = "g_Battle.turn_order" }
+g_BattleTurnCursor = { addr = 0x80146322, source = "Index into g_BattleTurnOrder of the battler whose turn is next; Battle_BuildTurnOrder resets it to 0 and Battle_InsertTurnFirst steps it back; the turn_cursor member of g_Battle.", alias = true, field = "g_Battle.turn_cursor" }
+g_BattleTurnCount = { addr = 0x80146323, source = "Number of battlers ranked in g_BattleTurnOrder, set by Battle_BuildTurnOrder; the turn_count member of g_Battle.", alias = true, field = "g_Battle.turn_count" }
+g_BattleActiveBattler_nv = { addr = 0x80146374, alias = true, source = "The g_Battle.active_battler byte (0x80146374) under a symbol of its own; the battle sites that need a separate %hi/%lo load match through it.", field = "g_Battle.active_battler" }
+g_BattleTarget_nv = { addr = 0x80146394, alias = true, source = "The g_Battle.target byte (0x80146394) under a symbol of its own; the battle sites that need a separate %hi/%lo load match through it.", field = "g_Battle.target" }
+g_BattleSelectionHead = { addr = 0x80148570, alias = true, source = "Folded into g_BattleChoicePanel.items.active (panel task 16).", field = "g_UIPanelTasks[16]" }
+D_801485DD = { addr = 0x801485DD, size = 0x1, source = "Set to 8 when a battle selection starts.", alias = true, field = "g_UIPanelTasks[19].panel" }
 D_80148656 = { addr = 0x80148656, size = 0x1, source = "Party slot of the battler whose message the battle shows; the field menu line draw also uses it as an index into g_PartyFieldOrder." }
 g_ItemCategoryIds = { addr = 0x801C893C, size = 0x14, source = "Pointers to the five item categories." }
 Battle_PlayEffectSE = { addr = 0x801DD858, source = "plays the SE of one battle effect for the current character from the effect SE table", alias = true }

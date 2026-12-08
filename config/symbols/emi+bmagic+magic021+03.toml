@@ -1,5 +1,5 @@
 ["emi/bmagic/magic021/03"]
-g_ScratchPadHalves = { addr = 0x1F800000, type = "s16", alias = true }
+g_ScratchPadHalves = { addr = 0x1F800000, type = "s16", alias = true, field = "g_ScratchPad.cells.bytes" }
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
 Battle_SelectActiveBattlerScript = { addr = 0x800AEF98, type = "func", source = "Selects the active battler's actor script for a step and payload; a party member's facing offsets the step.", alias = true }
 Battle_ProjectRange = { addr = 0x800AF764, type = "func", source = "Projects the battle range to the screen." }

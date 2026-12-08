@@ -28,9 +28,17 @@
     DECOMP_STATIC_ASSERT(DECOMP_JOIN(type, DECOMP_JOIN(_offset_, member)),   \
                          DECOMP_OFFSETOF(type, member) == (expected_offset))
 #else
+#include <stdint.h>
+
 #define ASSERT_SIZE(type, expected_size) DECOMP_STATIC_ASSERT(type, 1)
 
-#define DECOMP_OFFSETOF(type, member)    ((size_t)&((type*)0)->member)
+#ifdef offsetof
+#define DECOMP_OFFSETOF(type, member) offsetof(type, member)
+#elif defined(__GNUC__) || defined(__clang__)
+#define DECOMP_OFFSETOF(type, member) __builtin_offsetof(type, member)
+#else
+#define DECOMP_OFFSETOF(type, member) ((size_t)&((type*)0)->member)
+#endif
 
 #define ASSERT_OFFSET(type, member, expected_offset)                          \
     DECOMP_STATIC_ASSERT(DECOMP_JOIN(type, DECOMP_JOIN(_offset_, member)), 1)
@@ -48,34 +56,49 @@ typedef signed int bool;
 #endif
 
 /* clang-format off */
-/* The SDK declares its 32-bit values as long. s32 and u32 are long wherever long is 32 bits
- * (PS1, i686), so they are the SDK's type; elsewhere they stay 32 bits wide as int. */
-#if defined(__mips__) || (defined(__SIZEOF_LONG__) && __SIZEOF_LONG__ == 4)
-typedef signed long        s32;
-typedef unsigned long      u32;
-#else
-typedef signed int         s32;
-typedef unsigned int       u32;
-#endif
-
+#if (defined(TARGET_PSX) && TARGET_PSX) || (!defined(TARGET_PSX) && defined(MATCHING) && MATCHING)
+/* PS1 MIPS GCC 2.7.2 / PsyQ 3.7 ABI: 32-bit SDK integers and pointer-sized integers are long. */
 typedef signed char        s8;
 typedef signed short       s16;
+typedef signed long        s32;
 typedef signed long long   s64;
 
 typedef unsigned char      u8;
 typedef unsigned short     u16;
+typedef unsigned long      u32;
 typedef unsigned long long u64;
+
+typedef signed long        sptr;
+typedef unsigned long      uptr;
+#else
+/* Native host builds use exact-width <stdint.h> types across LP64, LLP64, and ILP32. */
+typedef int8_t             s8;
+typedef int16_t            s16;
+typedef int32_t            s32;
+typedef int64_t            s64;
+
+typedef uint8_t            u8;
+typedef uint16_t           u16;
+typedef uint32_t           u32;
+typedef uint64_t           u64;
+
+typedef intptr_t           sptr;
+typedef uintptr_t          uptr;
+#endif
 
 typedef float              f32;
 typedef double             f64;
+/* clang-format on */
 
-/* Pointer-sized integers: 32-bit on PS1/i686 (matching s32/u32), 64-bit on 64-bit hosts. */
-#if defined(_WIN64)
-typedef s64 sptr;
-typedef u64 uptr;
-#else
-typedef signed long   sptr;
-typedef unsigned long uptr;
-#endif
+DECOMP_STATIC_ASSERT(s8_width, sizeof(s8) == 1);
+DECOMP_STATIC_ASSERT(s16_width, sizeof(s16) == 2);
+DECOMP_STATIC_ASSERT(s32_width, sizeof(s32) == 4);
+DECOMP_STATIC_ASSERT(s64_width, sizeof(s64) == 8);
+DECOMP_STATIC_ASSERT(u8_width, sizeof(u8) == 1);
+DECOMP_STATIC_ASSERT(u16_width, sizeof(u16) == 2);
+DECOMP_STATIC_ASSERT(u32_width, sizeof(u32) == 4);
+DECOMP_STATIC_ASSERT(u64_width, sizeof(u64) == 8);
+DECOMP_STATIC_ASSERT(sptr_width, sizeof(sptr) == sizeof(void*));
+DECOMP_STATIC_ASSERT(uptr_width, sizeof(uptr) == sizeof(void*));
 
 #endif

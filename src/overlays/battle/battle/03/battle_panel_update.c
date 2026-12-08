@@ -422,31 +422,25 @@ MATCH void Battle_MovePanel(void) {
 
 /* func_801EA174 */
 MATCH static void Battle_LightPanel(void) {
-    u8* volatile* root = FAKE_PSX_EXPR(BATTLE_PANEL_ROOT_BASE, (u8* volatile*)NULL);
-    u8*           task;
-
-    FAKE_PSX_EXPR(root[-0x1E6E][0xF], g_UIPanelCurrent->layer) = 1u;
-    task                                                       = FAKE_PSX_EXPR(root[-0x1E6E], (u8*)g_UIPanelCurrent);
-    task[3]                                                    = (task[3] + 1u);
+    g_UIPanelCurrent->layer = 1u;
+    g_UIPanelCurrent->state = (g_UIPanelCurrent->state + 1u);
 }
 
 /* func_801EA1A4 */
 MATCH static void Battle_DimPanel(void) {
-    u8* volatile* root;
-    u8*           task;
-    u8*           task2;
-    u16           value_10;
-    u16           value_12;
+    MenuPanelTask* task;
+    MenuPanelTask* task2;
+    u16            value_10;
+    u16            value_12;
 
-    root                = FAKE_PSX_EXPR(BATTLE_PANEL_ROOT_BASE, (u8* volatile*)NULL);
-    task                = FAKE_PSX_EXPR(root[-0x1E6E], (u8*)g_UIPanelCurrent);
-    value_10            = *(u16*)((task + 0x10));
-    value_12            = *(u16*)((task + 0x12));
-    task[0xF]           = 0u;
-    task2               = FAKE_PSX_EXPR(root[-0x1E6E], (u8*)g_UIPanelCurrent);
-    *(u16*)((task + 4)) = value_10;
-    *(u16*)((task + 6)) = value_12;
-    task2[3]            = (task2[3] - 1u);
+    task         = g_UIPanelCurrent;
+    value_10     = task->u.addr.unk_10;
+    value_12     = task->u.addr.unk_12;
+    task->layer  = 0u;
+    task2        = g_UIPanelCurrent;
+    task->pos.vx = value_10;
+    task->pos.vy = value_12;
+    task2->state = (task2->state - 1u);
 }
 
 /* func_801EA1E0 */
