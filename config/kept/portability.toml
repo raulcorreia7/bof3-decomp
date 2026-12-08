@@ -1,4 +1,4 @@
-# Portability violations that stay, counted per rule and file; kind is the rule and the counts only shrink (tools/check_portability.py).
+# Portability violations that stay, counted per rule and file; kind is the rule and the counts only shrink (tools/checks/portability.py).
 
 [[kept]]
 file = "src/engine/slus/ui_window_line_data_2.c"

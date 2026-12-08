@@ -39,17 +39,18 @@ def make_repo(tmp_path: Path, base: str) -> Path:
     )
     shutil.copytree(REPO / "bin" / "internal", repo / "bin" / "internal")
     for path in (
-        "config/names",
+        "config/kept",
         "config/symbols",
+        "exports",
         "src",
         "include",
         "docs",
         "build/cmake",
     ):
         (repo / path).mkdir(parents=True)
-    (repo / "config/names/address_names.txt").write_text("")
-    (repo / "config/port_manifest.json").write_text(
-        '{"aliases":{},"images":[],"sdk_names":[]}\n'
+    (repo / "config/kept/address_names.toml").write_text("")
+    (repo / "exports/port_manifest.json").write_text(
+        '{"aliases":{},"grown_globals":[],"images":[],"schema":"bof3.port-manifest/v1","sdk_names":[]}\n'
     )
     (repo / "docs/subsystems.md").write_text(SUBSYSTEMS)
     (repo / "include/thing.h").write_text(base)

@@ -29,5 +29,5 @@ Area_AnswerTestKeyCard_801F4848 = { addr = 0x801F4848, type = "func", source = "
 Area_AnswerTestKeyCard_801F48B4 = { addr = 0x801F48B4, type = "func", source = "VITAL_ITEM_CARD_KEY_B check" }
 Area_StartEvent3BStepA = { addr = 0x801F4980, type = "func", source = "Clears the message request, then starts scene event 0x3B at step 0xA once the menu selection is idle." }
 Area_AnswerNavigatorExplain = { addr = 0x801F49D4, type = "func", source = "Answer callback: picks MSG_AREA168_NAVIGATOR_EXPLAIN or MSG_AREA168_NAVIGATOR_ALREADY_HAVE by the choice." }
-D_801F4B2D = { addr = 0x801F4B2D, type = "u8", source = "D_801F4B2C+0x1", alias = true }
-D_801F4B2E = { addr = 0x801F4B2E, type = "u8", source = "D_801F4B2C+0x2", alias = true }
+D_801F4B2D = { addr = 0x801F4B2D, type = "u8", alias = true, source = "D_801F4B2C+0x1" }
+D_801F4B2E = { addr = 0x801F4B2E, type = "u8", alias = true, source = "D_801F4B2C+0x2" }

@@ -1,10 +1,10 @@
 ["emi/bmagic/magic082/03"]
-g_ScratchPadHalves = { addr = 0x1F800000, type = "s16", source = "The scratchpad base 0x1F800000 as signed halfwords; func_801F0260 stages the ring radius there for its rsin and rcos scaling.", alias = true, field = "g_ScratchPad.cells.bytes" }
+g_ScratchPadHalves = { addr = 0x1F800000, type = "s16", alias = true, field = "g_ScratchPad.cells.bytes", source = "The scratchpad base 0x1F800000 as signed halfwords; func_801F0260 stages the ring radius there for its rsin and rcos scaling." }
 Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the selected battlers as damaged." }
 Battle_TryStatChange = { addr = 0x800AED5C, type = "func", source = "Changes the battler's stat multiplier stat_index (0 power, 1 defense, 2 agility, 3 intelligence) by the action's ability power: it makes the battler the current target, copies its stats to g_BattleCalcStats and calls Battle_AddAbilityStat, which skips the change when Battle_PickAbility's roll fails; restores the target and returns true when the change lands. battle/15 owns the body." }
 Battle_CellAddPrims = { addr = 0x800AF0F8, type = "func", source = "Depth-sorts and links a batch of primitives into the battle cell at (pos_x, pos_y) with layer bias seed, or rolls back g_GfxPrimCursor when out of bounds; battle/15 owns the body." }
 Battle_ProjectRange = { addr = 0x800AF764, type = "func", source = "Projects the battle range to the screen." }
-Battle_FadePoisonedBattler = { addr = 0x800AF814, type = "func", source = "Starts the palette fade of the battler at battler_index when it is poisoned: party members 0 to 2 from g_Game.members, enemies from g_BattleEnemies; does nothing for a blocked slot.", alias = true }
+Battle_FadePoisonedBattler = { addr = 0x800AF814, type = "func", alias = true, source = "Starts the palette fade of the battler at battler_index when it is poisoned: party members 0 to 2 from g_Game.members, enemies from g_BattleEnemies; does nothing for a blocked slot." }
 g_BattleStatChangeStats = { addr = 0x800B6BF0, source = "Defined in battle/battle/15; read from here: the stat each mode of the stat change effect changes." }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }

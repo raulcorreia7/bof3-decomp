@@ -1,5 +1,5 @@
 # Declarations that stay as they are (unnamed or placeholder parameters, empty parentheses), and why. kind: unnamed, name-differs, placeholder, empty-parens.
-# A reason that starts with pending marks a family not processed yet. tools/check_prototypes.py gates the list; it may only shrink.
+# A reason that starts with pending marks a family not processed yet. tools/checks/prototypes.py gates the list; it may only shrink.
 
 [[kept]]
 file = "src/engine/actor/task/task.h"

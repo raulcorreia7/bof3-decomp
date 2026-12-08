@@ -1,7 +1,7 @@
 ["emi/boss/boss002/16"]
 Battle_FindActorByEntry = { addr = 0x800AC7D0, type = "func", source = "battle routine; role read from the body and its callers" }
-Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again.", alias = true }
-Battle_CopyActorEntry = { addr = 0x800AC870, type = "func", source = "Copies a record into the actor entry entry_id: mode 0 copies its state fields and marks the entry, mode 1 copies its position.", alias = true }
+Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", alias = true, source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again." }
+Battle_CopyActorEntry = { addr = 0x800AC870, type = "func", alias = true, source = "Copies a record into the actor entry entry_id: mode 0 copies its state fields and marks the entry, mode 1 copies its position." }
 Battle_ClearActorEntry = { addr = 0x800AC934, alias = true }
 g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
@@ -50,8 +50,8 @@ g_BossNueCaveHitStepHandlers = { addr = 0x800C2030, source = "table of Boss_Upda
 g_BossNueCaveScriptHandlers = { addr = 0x800C2048, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
 g_BossSample1ModeHandlers = { addr = 0x800C2054, source = "table of Boss_UpdateModeEnemy3: the routine its mode byte selects" }
 g_BossSample1ScriptHandlers = { addr = 0x800C2084, source = "table of Boss_EnemyScriptModeEnemy3: the routine its mode byte selects" }
-Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
-Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }
+Battle_EndVictory = { addr = 0x801DDED8, type = "func", alias = true, source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory." }
+Battle_EndDefeat = { addr = 0x801DDF00, type = "func", alias = true, source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory." }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }
 Battle_EnemyUpdateIdle = { addr = 0x801E3638, type = "func", source = "Enemy mode 3: target flash steps and the confused sway." }
 Battle_EnemyModeStartAction = { addr = 0x801E3980, type = "func", source = "requests script 2, loads the timer from the enemy type, mode + 1" }

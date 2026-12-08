@@ -644,7 +644,7 @@ g_GameModeHandlers = { addr = 0x801C7B14, size = 0x30, source = "12 game state h
 g_GameMenuStepHandlers = { addr = 0x801C7B44, size = 0xC, source = "3 handlers of game state 3 (menu), indexed by g_GameEntrySubstate by Game_MenuUpdate." }
 s_DirectionJitters = { addr = 0x801C7B50, size = 0x4, source = "Random offsets Game_MenuReturn adds to the palette index when it picks a direction." }
 g_GameBattleStepHandlers = { addr = 0x801C7B54, size = 0x20, source = "8 handlers of game state 5 (battle), indexed by g_GameEntrySubstate by Game_UpdateBattle." }
-s_BattleScrollCellSteps = { addr = 0x801C7B74, source = "g_BattleScrollDir selects the cell step Game_BattleLoadPartySprites adds to the target cell", size = 0x8 }
+s_BattleScrollCellSteps = { addr = 0x801C7B74, size = 0x8, source = "g_BattleScrollDir selects the cell step Game_BattleLoadPartySprites adds to the target cell" }
 g_GameShopStepHandlers = { addr = 0x801C7B7C, size = 0xC, source = "3 handlers of game state 7 (shop), indexed by g_GameEntrySubstate by Game_ShopUpdate." }
 g_GameFishingStepHandlers = { addr = 0x801C7B88, size = 0x10, source = "4 handlers of game state 8 (fishing), indexed by g_GameEntrySubstate by Game_FishingUpdate." }
 g_MenuAbilityOpen = { addr = 0x801C7B98, size = 0xC, source = "3 handlers of game state 9 (ability menu), indexed by g_GameEntrySubstate by Game_AbilityMenuUpdate." }
@@ -672,7 +672,7 @@ g_ActorScreenSpriteDriftTypeHandlers = { addr = 0x801C80C8, size = 0x18, source 
 g_CameraAnglePanModeHandlers = { addr = 0x801C80E0, source = "Indexed by header.mode in Camera_PanAngleUpdate: start, step, end." }
 g_CameraZoomPanModeHandlers = { addr = 0x801C80EC, source = "Indexed by header.mode in Camera_PanZoomUpdate: start, step, end." }
 g_ActorTossModeHandlers = { addr = 0x801C80F8, source = "Indexed by header.mode in Actor_TossRun: start, launch, fall, clear." }
-s_ActorTossArcs = { addr = 0x801C8108, source = "Actor_TossLaunch starts a toss at step 0..2 with its vertical speed in the first member and gravity in the second", size = 0x18 }
+s_ActorTossArcs = { addr = 0x801C8108, size = 0x18, source = "Actor_TossLaunch starts a toss at step 0..2 with its vertical speed in the first member and gravity in the second" }
 D_801C810C = { addr = 0x801C810C, alias = true, source = "s_ActorTossArcs +0x4, folded into that table in #400" }
 g_ActorAnimOnceModeHandlers = { addr = 0x801C8120, size = 0xC, source = "start, play, free modes of the one-shot animation actor" }
 g_ActorRockModeHandlers = { addr = 0x801C812C, source = "The six rock mode handlers (start, wait, roll, settle, end, rest) that Actor_RockUpdate runs by header.mode." }
@@ -786,8 +786,8 @@ g_AreaScrollStepHandlers = { addr = 0x801CD570, size = 0x14, source = "the five 
 D_801CD584 = { addr = 0x801CD584, size = 0x38, source = "The 56-byte route step table at 0x801CD584; no matched code reads it." }
 s_EncounterSpawnOffsets = { addr = 0x801CD5BC, size = 0x64, source = "49 s8 x, y pairs around the party that Area_EncounterPlaceEnemies searches for a spawn position." }
 D_801CD5BD = { addr = 0x801CD5BD, alias = true, source = "s_EncounterSpawnOffsets +0x1, the y half of the first GameDelta pair (#379)" }
-s_EncounterEnemyOffsets = { addr = 0x801CD620, source = "Area_EncounterPlaceEnemies places each encounter enemy at its slot offset from the formation origin, rotated by facing", size = 0x120 }
-s_EncounterOriginNudges = { addr = 0x801CD740, source = "Area_EncounterPlaceParty tries each one-cell nudge of the formation origin until the cell is walkable", size = 0x30 }
+s_EncounterEnemyOffsets = { addr = 0x801CD620, size = 0x120, source = "Area_EncounterPlaceEnemies places each encounter enemy at its slot offset from the formation origin, rotated by facing" }
+s_EncounterOriginNudges = { addr = 0x801CD740, size = 0x30, source = "Area_EncounterPlaceParty tries each one-cell nudge of the formation origin until the cell is walkable" }
 s_EncounterSpawnChances = { addr = 0x801CD770, size = 0x8, source = "Chance per slot; Area_EncounterRollEnemies keeps an entity when its random roll is within the entry." }
 g_CameraEncounterOffsets = { addr = 0x801CD778, size = 0x14, source = "Camera_SetEncounter reads the x and y offset of the encounter mode" }
 D_801CD77A = { addr = 0x801CD77A, size = 0x1, alias = true, source = "View of a record member; the row names the address the link reads, not a second object." }
@@ -806,9 +806,9 @@ D_801CD954 = { addr = 0x801CD954, size = 0x4, source = "The average height Camer
 Shop_DispatchStep = { addr = 0x801D0EA0, type = "func", source = "Runs the shop step handler selected by the menu step byte g_MenuStep.step from D_801E5144." }
 Menu_DispatchStep = { addr = 0x801D1740, type = "func", source = "Runs the menu step handler selected by the menu step byte g_MenuStep.step from D_801EC35C." }
 Fishing_ActorUpdate = { addr = 0x801D2978, type = "func", source = "Runs the fishing actor's init and update states." }
-Fishing_RunFrame = { addr = 0x801E0BD0, type = "func", source = "Defined in world00/area030/04; runs the pond scene per-frame update chain (fish, camera, actors, scene draw); called by the fishing mode steps", alias = true }
-Fishing_RunShopStep = { addr = 0x801E0C20, type = "func", source = "Defined in world00/area030/04; calls Fishing_ShopUpdate as step 3 of g_GameFishingStepHandlers", alias = true }
-Fishing_RunSceneFrame = { addr = 0x801E0C40, type = "func", source = "Defined in world00/area030/04; runs the pond scene update and draw without the fish update; called while the engine waits for an archive or a window effect", alias = true }
+Fishing_RunFrame = { addr = 0x801E0BD0, type = "func", alias = true, source = "Defined in world00/area030/04; runs the pond scene per-frame update chain (fish, camera, actors, scene draw); called by the fishing mode steps" }
+Fishing_RunShopStep = { addr = 0x801E0C20, type = "func", alias = true, source = "Defined in world00/area030/04; calls Fishing_ShopUpdate as step 3 of g_GameFishingStepHandlers" }
+Fishing_RunSceneFrame = { addr = 0x801E0C40, type = "func", alias = true, source = "Defined in world00/area030/04; runs the pond scene update and draw without the fish update; called while the engine waits for an archive or a window effect" }
 Fairy_RunCommu01Scene = { addr = 0x801F16BC, type = "func", source = "Runs the commu01 scene's steps: g_FairyCommu01StepHandlers indexed by g_SceneEventStep. Entry 14 of the game's own scene event table g_SceneEvents; the definition is in emi/etc/commu00/00." }
 Fairy_RunGiftScene = { addr = 0x801F18BC, type = "func", source = "Runs the fairy gift event's steps: g_FairyGiftStepHandlers indexed by g_SceneEventStep. Entry 21 of g_SceneEvents; the definition is in emi/etc/commu00/00." }
 Fairy_RunExploreReward = { addr = 0x801F1B8C, type = "func", source = "Runs the fairy explore-reward event's steps: g_FairyExploreRewardStepHandlers indexed by g_SceneEventStep. Entry 22 of g_SceneEvents; the definition is in emi/etc/commu00/00." }

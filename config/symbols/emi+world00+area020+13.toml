@@ -7,4 +7,4 @@ g_AreaScript0 = { addr = 0x801F2DB8, source = "Actor script 0, run by Script_Run
 g_AreaScripts = { addr = 0x801F2DBC, source = "Table of the area actor scripts, indexed by ScriptState.script_index." }
 g_AreaSpawnPositions = { addr = 0x801F2DC0, source = "Positions for weighted actor spawns." }
 g_AreaSpawnWeights = { addr = 0x801F2DD0, source = "Weights for actor spawns." }
-g_AreaLoad = { addr = 0x801F2DD8, source = "Area program header for Yraall Battlefield.", size = 0x44 }
+g_AreaLoad = { addr = 0x801F2DD8, size = 0x44, source = "Area program header for Yraall Battlefield." }

@@ -1,5 +1,5 @@
 # Functions whose declared signature differs from how they are called, and why the truthful form is not used. An entry with no name is file scope.
-# A reason that starts with pending marks a family not processed yet. tools/check_hazards.py gates the list; it may only shrink.
+# A reason that starts with pending marks a family not processed yet. tools/checks/host_c32.py gates the list; it may only shrink.
 # One site the gcc scan cannot see (no warning, so an entry would be stale): shop_00.h declares SAVE_AccessFile with an s32 port argument
 # where start/09 defines it as u8; the direct call only keeps the bytes with the caller's word-wide argument.
 

@@ -6,15 +6,12 @@ import os
 import re
 import tempfile
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from bof3.core.hashing import file_digest
 from bof3.core.io import read_json
 from bof3.core.paths import BUILD
 from bof3.resolve import load_target_manifests, normalize_target_id
-
-if TYPE_CHECKING:
-    from bof3.resolve.manifests import _CompanionOverlay
 
 TARGET_RE = re.compile(r"^(?P<archive>.+?)(?:\.EMI)?#(?P<slot>\d+)$", re.IGNORECASE)
 
@@ -77,82 +74,6 @@ def entry_for(root: Path, identifier: str) -> dict[str, Any]:
     }
 
 
-def _jal_target(word: int, caller_address: int) -> int | None:
-    if word >> 26 != 3:
-        return None
-    return ((caller_address + 4) & 0xF0000000) | ((word & 0x03FFFFFF) << 2)
-
-
-def _relation_entry(
-    *, caller: str, companion: _CompanionOverlay, calls: list[dict[str, int]]
-) -> dict[str, Any]:
-    return {
-        "caller": caller,
-        "companion": companion.target.value,
-        "disc_id": companion.disc_id,
-        "payload_sha256": companion.payload_sha256,
-        "load_address": companion.load_address,
-        "size": companion.size,
-        "static_calls": calls,
-        "evidence": companion.evidence,
-    }
-
-
-def verify_companion_relations(root: Path) -> list[dict[str, Any]]:
-    """Return declared companion calls whose disc identity and call bytes agree."""
-    relations: list[dict[str, Any]] = []
-    for manifest in load_target_manifests(root).values():
-        for companion in manifest.companions:
-            caller = entry_for(root, manifest.disc_id)
-            target = entry_for(root, companion.disc_id)
-            if (
-                file_digest(Path(target["payload_path"]), "sha256")
-                != companion.payload_sha256
-                or int(target["load_address"]) != companion.load_address
-                or int(target["size"]) != companion.size
-            ):
-                raise ValueError(
-                    f"companion disc identity mismatch: {manifest.id.value} -> "
-                    f"{companion.target.value}"
-                )
-            caller_start = int(caller["load_address"])
-            caller_size = int(caller["size"])
-            if manifest.load_address != caller_start:
-                raise ValueError(
-                    f"caller disc load address mismatch: {manifest.id.value}"
-                )
-            if target["payload_type"] != "ram":
-                raise ValueError(
-                    f"companion is not a RAM payload: {companion.target.value}"
-                )
-            payload = Path(caller["payload_path"]).read_bytes()
-            calls: list[dict[str, int]] = []
-            for call in companion.static_calls:
-                offset = call.caller_address - caller_start
-                if offset < 0 or offset + 4 > caller_size:
-                    raise ValueError(
-                        f"companion call outside caller payload: {manifest.id.value}"
-                    )
-                word = int.from_bytes(payload[offset : offset + 4], "little")
-                if _jal_target(word, call.caller_address) != call.target_address:
-                    raise ValueError(
-                        f"companion call bytes differ: {manifest.id.value} at "
-                        f"0x{call.caller_address:08X}"
-                    )
-                calls.append(
-                    {
-                        "caller_address": call.caller_address,
-                        "target_address": call.target_address,
-                    }
-                )
-            relations.append(
-                _relation_entry(
-                    caller=manifest.id.value, companion=companion, calls=calls
-                )
-            )
-    return sorted(relations, key=lambda item: (item["caller"], item["companion"]))
-
-
 def verify_copy_relations(root: Path) -> list[dict[str, Any]]:
     """Return declared copies whose disc payload agrees with their source."""
     relations: list[dict[str, Any]] = []
@@ -161,32 +82,28 @@ def verify_copy_relations(root: Path) -> list[dict[str, Any]]:
             continue
         source = entry_for(root, manifest.disc_id)
         source_hash = file_digest(Path(source["payload_path"]), "sha256")
+        source_size = int(source["size"])
         for copy in manifest.copies:
             entry = entry_for(root, copy.disc_id)
             digest = file_digest(Path(entry["payload_path"]), "sha256")
-            if digest != copy.payload_sha256 or digest != source_hash:
+            if digest != source_hash:
                 raise ValueError(
                     f"copy payload differs from its source: {copy.disc_id}"
                 )
-            if (
-                int(entry["load_address"]) != copy.load_address
-                or copy.load_address != manifest.load_address
-            ):
+            if int(entry["load_address"]) != manifest.load_address:
                 raise ValueError(
                     f"copy load address differs from its source: {copy.disc_id}"
                 )
-            if int(entry["size"]) != copy.size:
-                raise ValueError(
-                    f"copy size differs from its pinned size: {copy.disc_id}"
-                )
+            if int(entry["size"]) != source_size:
+                raise ValueError(f"copy size differs from its source: {copy.disc_id}")
             relations.append(
                 {
                     "source": manifest.id.value,
                     "copy": copy.target.value,
                     "disc_id": copy.disc_id,
                     "payload_sha256": digest,
-                    "load_address": copy.load_address,
-                    "size": copy.size,
+                    "load_address": manifest.load_address,
+                    "size": source_size,
                 }
             )
     return sorted(relations, key=lambda item: (item["source"], item["copy"]))
@@ -212,7 +129,6 @@ def _write_new(path: Path, content: bytes) -> None:
 
 def materialize_reviewed_targets(*, root: Path) -> list[Path]:
     """Copy each reviewed EMI target's payload from the extracted disc."""
-    verify_companion_relations(root)
     verify_copy_relations(root)
     images: list[Path] = []
     for manifest in sorted(

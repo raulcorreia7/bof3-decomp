@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Export a self-contained port manifest (``config/port_manifest.json``) from committed config.
+"""Export a self-contained port manifest (``exports/port_manifest.json``) from committed config.
 
-Usage: tools/port_manifest.py [--output FILE] [--check]
+Usage: tools/build/port_manifest.py [--output FILE] [--check]
 
 Describes every non-logo image (``exe/slus_004_22``, ``emi/etc/game/00``, and all EMI overlays)
 together with the sorted SDK symbol list so downstream consumers (such as ``bof3-decomp-port``)
@@ -38,7 +38,15 @@ from build.emit_images import (
 SDK_PROTO = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
 SDK_SOURCE = re.compile(r"\bLIB(API|C|C2|CARD|CD|ETC|GPU|GTE|GS|MATH|PRESS|SND|SPU)\b")
 ADDR_SYM = re.compile(r"\bD_([0-9A-F]{8})\b")
-DEFAULT_OUTPUT = Path("config/port_manifest.json")
+DEFAULT_OUTPUT = Path("exports/port_manifest.json")
+SCHEMA_VERSION = "bof3.port-manifest/v1"
+
+_GROWN_GLOBAL_TYPES: dict[str, str] = {
+    "g_AreaCellPackets": "u32[12]",
+    "g_SysThreads": "Thread[4]",
+    "g_UIPanelTasks": "MenuPanelTask[22]",
+    "g_UIMessageState": "MessageState",
+}
 
 _PANEL_TASK_OFFSETS: dict[int, str] = {
     0x00: "active",
@@ -151,7 +159,12 @@ def _aliases(root: Path, tables: dict) -> dict[str, dict[str, str]]:
             if key in out:
                 continue
             parent = e.field.split(".", 1)[0].split("[", 1)[0]
-            out[key] = {"field": e.field, "parent": parent, "symbol": e.name}
+            out[key] = {
+                "addr": e.addr,
+                "field": e.field,
+                "parent": parent,
+                "symbol": e.name,
+            }
     # 2. Any D_<HEX> address-named symbol referenced in src/ or include/ inside grown structs.
     seen_addrs: set[int] = set()
     for base in (root / "src", root / "include"):
@@ -169,8 +182,32 @@ def _aliases(root: Path, tables: dict) -> dict[str, dict[str, str]]:
         resolved = _resolve_grown_addr(addr)
         if resolved is not None:
             parent, field = resolved
-            out[key] = {"field": field, "parent": parent, "symbol": f"D_{addr:08X}"}
+            out[key] = {
+                "addr": addr,
+                "field": field,
+                "parent": parent,
+                "symbol": f"D_{addr:08X}",
+            }
     return out
+
+
+def _grown_globals(tables: dict) -> list[dict[str, object]]:
+    """Export pointer-bearing resident globals whose host size exceeds their PS1 size."""
+    by_name = {e.name: e for e in tables.get("exe/slus_004_22", ())}
+    out: list[dict[str, object]] = []
+    for name, c_type in _GROWN_GLOBAL_TYPES.items():
+        entry = by_name.get(name)
+        if entry is None:
+            continue
+        out.append(
+            {
+                "addr": entry.addr,
+                "name": entry.name,
+                "size": entry.size,
+                "type": c_type,
+            }
+        )
+    return sorted(out, key=lambda row: int(row["addr"]))  # type: ignore[arg-type]
 
 
 def _subsegments(document: dict) -> list[list[int | str]]:
@@ -246,13 +283,13 @@ def _image_units(root: Path, document: dict) -> list[dict[str, object]]:
 
 
 def _sdk_names(root: Path) -> list[str]:
-    """Return sorted SDK symbol names from library-units.jsonl, include/psyq, and symbols/*.toml."""
+    """Return sorted SDK symbol names from sdk_units.jsonl, include/psyq, and symbols/*.toml."""
     names: set[str] = set()
     psyq_dir = root / "include" / "psyq"
     if psyq_dir.is_dir():
         for h in psyq_dir.rglob("*.h"):
             names |= set(SDK_PROTO.findall(h.read_text(errors="replace")))
-    lib_units = root / "config" / "sdk" / "library-units.jsonl"
+    lib_units = root / "config" / "sdk_units.jsonl"
     if lib_units.is_file():
         for line in lib_units.read_text().splitlines():
             if not line.strip():
@@ -363,7 +400,9 @@ def build_manifest(root: Path) -> dict[str, object]:
             ]
     return {
         "aliases": _aliases(root, tables),
+        "grown_globals": _grown_globals(tables),
         "images": images,
+        "schema": SCHEMA_VERSION,
         "sdk_names": _sdk_names(root),
     }
 
@@ -376,7 +415,7 @@ def render_manifest(root: Path) -> str:
 
 
 def main() -> int:
-    """Write or verify ``config/port_manifest.json``."""
+    """Write or verify ``exports/port_manifest.json``."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument(

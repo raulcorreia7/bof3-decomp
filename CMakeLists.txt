@@ -495,7 +495,7 @@ if(HAVE_GAME)
   add_custom_command(
     OUTPUT "${BLD}/objdiff.json" "${BLD}/sdk.json"
     COMMAND "${VENV_PYTHON}" "${TOOLS}/build/objdiff_config.py" generate --root "${ROOT}" --build-dir "${BLD}"
-    DEPENDS ${IMAGE_BINS} "${ROOT}/config/sdk/library-units.jsonl" "${TOOLS}/build/objdiff_config.py"
+    DEPENDS ${IMAGE_BINS} "${ROOT}/config/sdk_units.jsonl" "${TOOLS}/build/objdiff_config.py"
     WORKING_DIRECTORY "${ROOT}"
     VERBATIM
   )

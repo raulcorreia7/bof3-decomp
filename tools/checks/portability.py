@@ -10,7 +10,7 @@
 A violation must be counted in config/kept/portability.toml (`kind` is the rule, then `file`, `count`, `reason`). A count that differs from the
 file's real count fails both ways, so the list only shrinks.
 
-Usage: tools/check_portability.py
+Usage: tools/checks/portability.py
 """
 
 from __future__ import annotations

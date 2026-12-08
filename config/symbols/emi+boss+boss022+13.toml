@@ -1,5 +1,5 @@
 ["emi/boss/boss022/13"]
-Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again.", alias = true }
+Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", alias = true, source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again." }
 g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_GarrInitEnemyScript = { addr = 0x800C1848, type = "func", source = "Sets the enemy script, selects scene record 0x153 and script 0 in boss022 (Garr, ident bosses.tsv)." }
@@ -19,4 +19,4 @@ g_BossGarrEnemyActions = { addr = 0x800C1B24, source = "Action table that Boss_G
 g_BossModeHandlers = { addr = 0x800C1B2C, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C1B5C, source = "table of Boss_RunStep" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C1B74, source = "table of Boss_EnemyScriptMode" }
-Battle_EndToArea = { addr = 0x801DDF28, type = "func", source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script.", alias = true }
+Battle_EndToArea = { addr = 0x801DDF28, type = "func", alias = true, source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script." }

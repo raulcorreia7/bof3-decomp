@@ -60,7 +60,7 @@ def elf_symbols(path: Path) -> tuple[int, dict[int, tuple[str, int]], dict[str, 
 
 def library_ranges(target: str) -> list[tuple[int, int]]:
     out = []
-    for line in (ROOT / "config/sdk/library-units.jsonl").read_text().splitlines():
+    for line in (ROOT / "config/sdk_units.jsonl").read_text().splitlines():
         row = json.loads(line)
         image, _, address = row["id"].partition("@")
         if image == target:

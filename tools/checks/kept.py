@@ -53,7 +53,7 @@ fact about the game. Its `Removed:` or `Kept-Removed:` line must say where the f
 The target is a symbol, a `Record.member`, a path in this repository or a `wiki:<page>`; a name or path that is not in
 the tree fails.
 
-Usage: python3 tools/check_kept.py REF [HEAD]
+Usage: python3 tools/checks/kept.py REF [HEAD]
 """
 
 from __future__ import annotations

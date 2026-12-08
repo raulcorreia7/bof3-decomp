@@ -1,5 +1,5 @@
 ["emi/bmagic/magic225/03"]
-D_1F800000_WORD = { addr = 0x1F800000, type = "s32", alias = true, source = "ScratchPad.cells.words: func_801EF7D4 stages its radii and its shade there.", field = "g_ScratchPad.cells.bytes" }
+D_1F800000_WORD = { addr = 0x1F800000, type = "s32", alias = true, field = "g_ScratchPad.cells.bytes", source = "ScratchPad.cells.words: func_801EF7D4 stages its radii and its shade there." }
 Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the selected battlers as damaged." }
 Battle_TryStatChange = { addr = 0x800AED5C, type = "func", source = "Changes the battler's stat multiplier stat_index (0 power, 1 defense, 2 agility, 3 intelligence) by the action's ability power: it makes the battler the current target, copies its stats to g_BattleCalcStats and calls Battle_AddAbilityStat, which skips the change when Battle_PickAbility's roll fails; restores the target and returns true when the change lands. battle/15 owns the body." }
 Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", source = "Centres the battle camera on the living battlers." }

@@ -110,5 +110,5 @@ g_AreaDefRow2Setup = { addr = 0x801F5A74, source = "Bytes 0 to 3 of actor defini
 g_AreaDefRow2Pointer = { addr = 0x801F5A78, source = "Bytes 4 to 7 of actor definition row 2, a pointer into the area tail (AreaLoad.def_rows)." }
 g_AreaRoutePoints = { addr = 0x801F5A7C, source = "Route points of the area program (x, y, z as u16), read by the area route move through AreaLoad.route_points." }
 g_AreaSteps = { addr = 0x801F5AB4, source = "Step callback table referenced by AreaLoad.steps in Dauna Mine B4." }
-g_AreaLoad = { addr = 0x801F5ABC, source = "Area program record referenced by g_AreaLoads[AREA_DAUNA_MINE_B4].", size = 0x44 }
+g_AreaLoad = { addr = 0x801F5ABC, size = 0x44, source = "Area program record referenced by g_AreaLoads[AREA_DAUNA_MINE_B4]." }
 s_AreaCurrentShard = { addr = 0x801F5B00, source = "Active shard sprite pointer walked by the debris burst handlers." }

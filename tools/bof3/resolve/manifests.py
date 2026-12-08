@@ -18,7 +18,6 @@ from bof3.resolve.ids import (
 )
 from bof3.resolve.layout import splat_facts
 
-_SHA256 = re.compile(r"[0-9a-f]{64}")
 _LOAD_ADDRESS_MIN = 0x80000000
 _LOAD_ADDRESS_MAX = 0x80200000
 #: Target identity is the folder id plus the layout; a manifest may not restate it.
@@ -40,39 +39,11 @@ class SectionPlacement:
 
 
 @dataclass(frozen=True)
-class _CompanionStaticCall:
-    caller_address: int
-    target_address: int
-
-
-@dataclass(frozen=True)
-class _CompanionAbi:
-    target_address: int
-    prototype: str
-    evidence: str
-
-
-@dataclass(frozen=True)
-class _CompanionOverlay:
-    target: TargetId
-    disc_id: str
-    payload_sha256: str
-    load_address: int
-    size: int
-    static_calls: tuple[_CompanionStaticCall, ...]
-    evidence: str
-    abi: _CompanionAbi | None = None
-
-
-@dataclass(frozen=True)
 class CopyOverlay:
     """A disc entry whose payload is this target's payload, byte for byte."""
 
     target: TargetId
     disc_id: str
-    payload_sha256: str
-    load_address: int
-    size: int
 
 
 @dataclass(frozen=True)
@@ -87,7 +58,6 @@ class TargetManifest:
     section_placements: dict[int, tuple[SectionPlacement, ...]] = field(
         default_factory=dict
     )
-    companions: tuple[_CompanionOverlay, ...] = ()
     copies: tuple[CopyOverlay, ...] = ()
     #: Sources outside ``source_dir`` that the image's ``c`` rows name, relative to the repository.
     outside_sources: tuple[str, ...] = ()
@@ -95,8 +65,6 @@ class TargetManifest:
     def __post_init__(self) -> None:
         if self.type not in {"executable", "emi"}:
             raise ValueError(f"unsupported target type: {self.type}")
-        if self.companions and self.type != "emi":
-            raise ValueError("only EMI targets may declare companion overlays")
         if self.copies and self.type != "emi":
             raise ValueError("only EMI targets may declare copy payloads")
 
@@ -231,127 +199,17 @@ def _load_address(value: object, path: Path) -> int:
     return value
 
 
-def _toml_integer(value: object, label: str) -> int:
-    if type(value) is not int:
-        raise ValueError(f"{label} must be a TOML integer")
-    return value
-
-
-def _parse_companions(
-    raw: dict[str, Any], caller: TargetId
-) -> tuple[_CompanionOverlay, ...]:
-    values = raw.get("companion_overlays", [])
-    if not isinstance(values, list):
-        raise ValueError("companion_overlays must be an array of tables")
-    companions: list[_CompanionOverlay] = []
-    seen: set[str] = set()
-    for value in values:
-        if not isinstance(value, dict):
-            raise ValueError("companion overlay must be a table")
-        target = normalize_target_id(str(value["target"]))
-        disc_id = str(value["disc_id"])
-        if target.type != "emi" or normalize_target_id(disc_id).value != target.value:
-            raise ValueError(f"invalid companion overlay identity: {disc_id}")
-        if target.value == caller.value:
-            raise ValueError(
-                f"companion overlay cannot reference itself: {target.value}"
-            )
-        if target.value in seen:
-            raise ValueError(f"duplicate companion overlay: {target.value}")
-        seen.add(target.value)
-        digest = str(value["payload_sha256"])
-        if _SHA256.fullmatch(digest) is None:
-            raise ValueError(f"invalid companion payload SHA-256: {target.value}")
-        load_address = _toml_integer(value["load_address"], "companion load_address")
-        size = _toml_integer(value["size"], "companion size")
-        if load_address % 4 or not 0x80000000 <= load_address < 0x80200000:
-            raise ValueError(f"invalid companion load address: {target.value}")
-        if size <= 0 or load_address + size > 0x80200000:
-            raise ValueError(f"invalid companion payload size: {target.value}")
-        calls = value.get("static_calls", [])
-        if not isinstance(calls, list) or not calls:
-            raise ValueError(f"missing companion static calls: {target.value}")
-        static_calls: list[_CompanionStaticCall] = []
-        seen_calls: set[tuple[int, int]] = set()
-        for call in calls:
-            if not isinstance(call, dict):
-                raise ValueError(f"invalid companion static call: {target.value}")
-            caller_address = _toml_integer(
-                call["caller_address"], "companion caller_address"
-            )
-            target_address = _toml_integer(
-                call["target_address"], "companion target_address"
-            )
-            key = (caller_address, target_address)
-            if caller_address % 4 or target_address % 4:
-                raise ValueError(f"unaligned companion static call: {target.value}")
-            if not load_address <= target_address < load_address + size:
-                raise ValueError(f"companion call outside payload: {target.value}")
-            if key in seen_calls:
-                raise ValueError(f"duplicate companion static call: {target.value}")
-            seen_calls.add(key)
-            static_calls.append(_CompanionStaticCall(*key))
-        evidence = str(value["evidence"]).strip()
-        if not evidence:
-            raise ValueError(f"missing companion evidence: {target.value}")
-        abi_raw = value.get("abi")
-        abi = None
-        if abi_raw is not None:
-            if not isinstance(abi_raw, dict):
-                raise ValueError(f"invalid companion ABI: {target.value}")
-            target_address = _toml_integer(
-                abi_raw.get("target_address", 0), "companion ABI target_address"
-            )
-            prototype = str(abi_raw.get("prototype", "")).strip()
-            abi_evidence = str(abi_raw.get("evidence", "")).strip()
-            call_targets = {call.target_address for call in static_calls}
-            if target_address not in call_targets or not prototype or not abi_evidence:
-                raise ValueError(f"missing companion ABI evidence: {target.value}")
-            abi = _CompanionAbi(target_address, prototype, abi_evidence)
-        companions.append(
-            _CompanionOverlay(
-                target=target,
-                disc_id=disc_id,
-                payload_sha256=digest,
-                load_address=load_address,
-                size=size,
-                static_calls=tuple(static_calls),
-                evidence=evidence,
-                abi=abi,
-            )
-        )
-    return tuple(companions)
-
-
-def _validate_companions(manifests: dict[str, TargetManifest]) -> None:
-    for manifest in manifests.values():
-        for companion in manifest.companions:
-            target = manifests.get(companion.target.value)
-            if target is None:
-                raise ValueError(f"unknown companion overlay: {companion.target.value}")
-            if (
-                target.type != "emi"
-                or target.disc_id != companion.disc_id
-                or target.load_address != companion.load_address
-            ):
-                raise ValueError(
-                    f"companion overlay identity mismatch: {companion.target.value}"
-                )
-
-
-def _parse_copies(
-    raw: dict[str, Any], caller: TargetId, source_load_address: int
-) -> tuple[CopyOverlay, ...]:
+def _parse_copies(raw: dict[str, Any], caller: TargetId) -> tuple[CopyOverlay, ...]:
     """Parse the byte-identical disc entries that reuse this target's sources."""
     values = raw.get("copies", [])
     if not isinstance(values, list):
-        raise ValueError("copies must be an array of tables")
+        raise ValueError("copies must be an array of disc id strings")
     copies: list[CopyOverlay] = []
     seen: set[str] = set()
     for value in values:
-        if not isinstance(value, dict):
-            raise ValueError("copy must be a table")
-        disc_id = str(value["disc_id"])
+        if not isinstance(value, str):
+            raise ValueError("copy entry must be a disc id string")
+        disc_id = value
         target = normalize_target_id(disc_id)
         if target.type != "emi":
             raise ValueError(f"invalid copy target: {disc_id}")
@@ -360,31 +218,7 @@ def _parse_copies(
         if target.value in seen:
             raise ValueError(f"duplicate copy target: {target.value}")
         seen.add(target.value)
-        digest = str(value["payload_sha256"])
-        if _SHA256.fullmatch(digest) is None:
-            raise ValueError(f"invalid copy payload SHA-256: {target.value}")
-        load_address = _toml_integer(value["load_address"], "copy load_address")
-        if (
-            load_address % 4
-            or not _LOAD_ADDRESS_MIN <= load_address < _LOAD_ADDRESS_MAX
-        ):
-            raise ValueError(f"invalid copy load address: {target.value}")
-        if load_address != source_load_address:
-            raise ValueError(
-                f"copy load address differs from its source: {target.value}"
-            )
-        size = _toml_integer(value["size"], "copy size")
-        if size <= 0 or load_address + size > _LOAD_ADDRESS_MAX:
-            raise ValueError(f"invalid copy payload size: {target.value}")
-        copies.append(
-            CopyOverlay(
-                target=target,
-                disc_id=disc_id,
-                payload_sha256=digest,
-                load_address=load_address,
-                size=size,
-            )
-        )
+        copies.append(CopyOverlay(target=target, disc_id=disc_id))
     return tuple(copies)
 
 
@@ -418,12 +252,6 @@ def _parse_target_manifest(path: Path, target_id: TargetId) -> TargetManifest:
         facts = splat_facts(path.parent / "splat.yaml")
     except (OSError, ValueError) as exc:
         raise ValueError(f"cannot read the target layout {path.parent}: {exc}") from exc
-
-    sdk = raw.get("sdk", {})
-    if not isinstance(sdk, dict):
-        raise ValueError(f"sdk must be a table in {path}")
-    if "surface" in sdk:
-        raise ValueError(f"sdk.surface is derived from the link; remove it from {path}")
 
     matching = raw.get("matching", {})
     if not isinstance(matching, dict):
@@ -473,8 +301,7 @@ def _parse_target_manifest(path: Path, target_id: TargetId) -> TargetManifest:
             section_placements={
                 function: tuple(values) for function, values in placements.items()
             },
-            companions=_parse_companions(raw, target_id),
-            copies=_parse_copies(raw, target_id, load_address),
+            copies=_parse_copies(raw, target_id),
             outside_sources=facts.outside,
         )
     except ManifestPathError:

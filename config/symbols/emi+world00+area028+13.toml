@@ -62,5 +62,5 @@ g_AreaCameraScripts = { addr = 0x801F3D94, source = "Table of the camera scripts
 g_AreaSetupChain0 = { addr = 0x801F3DA0, source = "Setup chain 0 of the area program, read by the actor turn and wander steps through AreaLoad.setup_lists." }
 g_AreaSetupLists = { addr = 0x801F3DAC, source = "Table of the area program setup chains, indexed by message id." }
 g_AreaAreaScripts = { addr = 0x801F3DB0, source = "Area script handlers of the area program, run by op CALL_AREA_SCRIPT (AreaLoad.area_scripts)." }
-g_AreaLoad = { addr = 0x801F3DBC, source = "Area program record referenced by g_AreaLoads[AREA_MCNEIL_MANOR_ROOF].", size = 0x44 }
+g_AreaLoad = { addr = 0x801F3DBC, size = 0x44, source = "Area program record referenced by g_AreaLoads[AREA_MCNEIL_MANOR_ROOF]." }
 s_AreaRingSlot = { addr = 0x801F3E00, source = "Active ring particle slot pointer walked by the roof ring handlers." }

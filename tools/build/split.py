@@ -46,7 +46,7 @@ WORKERS = 8
 
 #: The files under ``config/`` that decide the graph: a target's layout and manifest, and the two
 #: tables its link script resolves names against. The rest of ``config/`` is bookkeeping (address names), the disc manifest or the SDK unit list, and none of it decides a row.
-GRAPH_CONFIG = frozenset({"splat.yaml", "target.toml", "link.toml", "symbols.toml"})
+GRAPH_CONFIG = frozenset({"splat.yaml", "target.toml", "link.toml"})
 
 
 def ensure_payload(root: Path, manifest: TargetManifest) -> Path:

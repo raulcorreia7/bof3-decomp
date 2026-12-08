@@ -12,8 +12,8 @@ blocks, which changes no value or definition. The other rules are reported as `[
 would change an implicit value, depends on table order only the owner knows, or crosses source files.
 
 Usage:
-    python3 tools/order_check.py [PATH ...]
-    python3 tools/order_check.py --diff REF
+    python3 tools/checks/order.py [PATH ...]
+    python3 tools/checks/order.py --diff REF
 """
 
 from __future__ import annotations
@@ -403,14 +403,40 @@ def table_regions(lines: list[str]) -> list[tuple[int, int]]:
     return [(s + 1, e) for s, e in zip(starts, starts[1:] + [len(lines)], strict=False)]
 
 
+ROW_KEYS = ("addr", "type", "size", "alias", "field", "source")
+ROW_KEY_RANK = {k: i for i, k in enumerate(ROW_KEYS)}
+INLINE_KEY = re.compile(r"(?:^|[{,])\s*([a-z]+)\s*=")
+
+
+def _row_keys(line: str) -> list[str]:
+    """Extract inline-table keys outside double-quoted string values."""
+    brace = line.find("{")
+    if brace < 0:
+        return []
+    body = re.sub(r'"(?:\\.|[^"\\])*"', '""', line[brace:])
+    return INLINE_KEY.findall(body)
+
+
 def check_symbols(path: str, lines: list[str]) -> list[Finding]:
-    """Rows inside each symbols.toml table are in address order."""
+    """Rows inside each symbols.toml table are in address order and canonical key order."""
     findings: list[Finding] = []
     for lo, hi in table_regions(lines):
         items: list[tuple[int, int]] = []
         for i in range(lo, hi):
             if ROW.match(lines[i]):
                 items.append((comment_start(lines, i, lo, hash_comments=True), i + 1))
+                keys = _row_keys(lines[i])
+                ranks = [ROW_KEY_RANK.get(k, len(ROW_KEYS)) for k in keys]
+                if ranks != sorted(ranks):
+                    findings.append(
+                        Finding(
+                            path,
+                            i + 1,
+                            "symbols.toml keys",
+                            f"keys out of canonical order ({', '.join(ROW_KEYS)})",
+                            fixable=True,
+                        )
+                    )
         if len(items) < 2:
             continue
         keys = [int(ROW.match(lines[b - 1]).group(2), 16) for _, b in items]

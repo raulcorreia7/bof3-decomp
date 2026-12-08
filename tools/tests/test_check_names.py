@@ -49,16 +49,19 @@ def tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 def test_the_ratchet_passes_on_the_baseline_and_fails_on_a_new_or_a_stale_name(
     tree: Path,
 ) -> None:
-    baseline = tree / "config/names/address_names.txt"
+    baseline = tree / "config/kept/address_names.toml"
     baseline.parent.mkdir(parents=True)
 
-    baseline.write_text("src/a.c\tFoo_801D933C\n")
+    baseline.write_text('[[kept]]\nfile = "src/a.c"\nname = "Foo_801D933C"\n')
     assert check_names.main([]) == 0
 
     baseline.write_text("")
     assert check_names.main([]) == 1  # new name
 
-    baseline.write_text("src/a.c\tFoo_801D933C\nsrc/a.c\tGone_801D933C\n")
+    baseline.write_text(
+        '[[kept]]\nfile = "src/a.c"\nname = "Foo_801D933C"\n'
+        '\n[[kept]]\nfile = "src/a.c"\nname = "Gone_801D933C"\n'
+    )
     assert check_names.main([]) == 1  # the baseline may only shrink
 
 
@@ -175,8 +178,10 @@ def rename_repo(root: Path) -> None:
         subprocess.run(["git", "config", key, value], cwd=root, check=True)
     (root / "src/a").mkdir(parents=True)
     (root / "src/a/A.c").write_text("extern u8 Foo_801D933C;\n")
-    (root / "config/names").mkdir(parents=True)
-    (root / "config/names/address_names.txt").write_text("src/a/A.c\tFoo_801D933C\n")
+    (root / "config/kept").mkdir(parents=True)
+    (root / "config/kept/address_names.toml").write_text(
+        '[[kept]]\nfile = "src/a/A.c"\nname = "Foo_801D933C"\n'
+    )
     subprocess.run(["git", "add", "."], cwd=root, check=True)
     subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
 
