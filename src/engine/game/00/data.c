@@ -2042,11 +2042,11 @@ SlotSource D_801CD4AC[5] = {{0x00, 0x00, 0x00, 0x00}, {0x02, 0x02, 0x00, 0x00}, 
 
 Callback* D_801CD4C0[20] = {(Callback*)&D_801FCA88, (Callback*)&D_801FE364, (Callback*)&D_801FE370, (Callback*)&D_801FD03C, (Callback*)&D_801FA234, (Callback*)&D_801FD67C, (Callback*)&D_801FE49C,
                             (Callback*)&D_801FDFAC, (Callback*)&D_801FE9CC, (Callback*)&D_801FE4F4, (Callback*)&D_801FE9B0, (Callback*)&D_801FAF60, (Callback*)&D_801FD24C, (Callback*)&D_801FBFC8,
-                            (Callback*)&D_801FC488, (Callback*)&D_801FE724, (Callback*)&D_801F8570, (Callback*)&D_801F9DC8, (Callback*)&D_801F6D80, (Callback*)&D_801F6DE4};
+                            (Callback*)&D_801FC488, (Callback*)&D_801FE724, g_Scenario16RunHandlers, (Callback*)&D_801F9DC8, (Callback*)&D_801F6D80, (Callback*)&D_801F6DE4};
 
 Callback* D_801CD510[20] = {(Callback*)0,           (Callback*)&D_801FE370, (Callback*)&D_801FE374, (Callback*)&D_801FD044, (Callback*)&D_801FA23C, (Callback*)&D_801FD6A8, (Callback*)&D_801FE4C4,
                             (Callback*)&D_801FDFB4, (Callback*)&D_801FE9E8, (Callback*)&D_801FE52C, (Callback*)&D_801FE9C8, (Callback*)&D_801FAF84, (Callback*)&D_801FD274, (Callback*)&D_801FBFE8,
-                            (Callback*)&D_801FC4BC, (Callback*)&D_801FE734, (Callback*)&D_801F8574, (Callback*)&D_801F9DCC, (Callback*)&D_801F6D84, (Callback*)&D_801F6DE8};
+                            (Callback*)&D_801FC4BC, (Callback*)&D_801FE734, g_Scenario16DispatchHandlers, (Callback*)&D_801F9DCC, (Callback*)&D_801F6D84, (Callback*)&D_801F6DE8};
 
 /* D_801CD560 */
 u8 s_AreaProbeCellCodes[8] = {0x30, 0x40, 0x50, 0x80, 0x90, 0xE0, 0xF0, 0xFF};

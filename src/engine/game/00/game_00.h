@@ -428,8 +428,6 @@ extern u8                         D_801F6D80; /* 0x801F6D80 */
 extern u8                         D_801F6D84; /* 0x801F6D84 */
 extern u8                         D_801F6DE4; /* 0x801F6DE4 */
 extern u8                         D_801F6DE8; /* 0x801F6DE8 */
-extern u8                         D_801F8570; /* 0x801F8570 */
-extern u8                         D_801F8574; /* 0x801F8574 */
 extern u8                         D_801F9DC8; /* 0x801F9DC8 */
 extern u8                         D_801F9DCC; /* 0x801F9DCC */
 extern u8                         D_801FA234; /* 0x801FA234 */
@@ -1145,6 +1143,10 @@ extern ScenarioHandlers g_Scenario13Handlers; /* 0x801FBF34 */
 extern ScenarioHandlers g_Scenario14Handlers; /* 0x801FC404 */
 extern ScenarioHandlers g_Scenario15Handlers; /* 0x801FE5F4 */
 extern ScenarioHandlers g_Scenario16Handlers; /* 0x801F8538 */
+/* D_801F8570 */
+extern Callback         g_Scenario16RunHandlers[];
+/* D_801F8574 */
+extern Callback         g_Scenario16DispatchHandlers[];
 /* D_801F9728 */
 extern ScenarioHandlers g_Scenario17Handlers; /* 0x801F9728 */
 /* D_801F6D58 */
