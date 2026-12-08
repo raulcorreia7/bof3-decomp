@@ -12,19 +12,29 @@ SceneActorCallback g_SceneActorDispatch[10] ALIGNED(4) = {(SceneActorCallback)(v
                                                           (SceneActorCallback)(void (*)(void))Scene_AdvanceVoyageStep,
                                                           (SceneActorCallback)(void (*)(void))Scene_MarkVoyageFlag};
 u8                 D_801FE9A4[4] ALIGNED(4)            = {0x00, 0x00, 0x00, 0x00};
-Callback           D_801FE9A8[12] ALIGNED(4)           = {(Callback)Scene_BeginCaveTrigger,
-                                                          (Callback)Scene_BeginGaistTalk,
-                                                          (Callback)Scene_JoinPartyRyuAdultGarrNinaAdult,
-                                                          (Callback)Party_LoadRyuMomo,
-                                                          (Callback)Party_JoinNinaAdult,
-                                                          (Callback)Party_JoinMomo,
-                                                          (Callback)Party_RestoreSavedMembers,
-                                                          (Callback)Scene_RebuildRyuGarrParty,
-                                                          (Callback)Party_RemoveMomo,
-                                                          (Callback)Scene_RemoveMomo,
-                                                          (Callback)Party_KeepOnlyRyuAdult,
-                                                          (Callback)Scene_StashPartyExceptRyuAdult};
+Callback           D_801FE9A8[2] ALIGNED(4)            = {
+    (Callback)Scene_BeginCaveTrigger,
+    (Callback)Scene_BeginGaistTalk,
+};
+
+/* D_801FE9B0 */
+Callback g_Scenario10RunHandlers[6] = {
+    Scene_JoinPartyRyuAdultGarrNinaAdult,
+    Party_LoadRyuMomo,
+    Party_JoinNinaAdult,
+    Party_JoinMomo,
+    Party_RestoreSavedMembers,
+    Scene_RebuildRyuGarrParty,
+};
+
+/* D_801FE9C8 */
+Callback g_Scenario10DispatchHandlers[4] = {
+    Party_RemoveMomo,
+    Scene_RemoveMomo,
+    Party_KeepOnlyRyuAdult,
+    Scene_StashPartyExceptRyuAdult,
+};
 /* D_801FE9D8 */
-u8 g_SceneCameraActorSlot ALIGNED(4)                   = 0x00;
+u8 g_SceneCameraActorSlot ALIGNED(4) = 0x00;
 /* D_801FE9DC */
-u8 g_SceneCameraShaking   ALIGNED(4)                   = 0x00;
+u8 g_SceneCameraShaking   ALIGNED(4) = 0x00;

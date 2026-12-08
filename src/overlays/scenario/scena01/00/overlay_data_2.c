@@ -32,10 +32,19 @@ SceneActorCallback g_SceneWoodsActorHandlers[18] ALIGNED(4) = {
     (SceneActorCallback)(void (*)(void))Scene_DepartToFarm};
 /* D_801FE350 */
 u8 g_SceneWoodsCellTriggers[12] ALIGNED(4) = {0x08, 0x32, 0x16, 0x07, 0x02, 0x08, 0x32, 0x16, 0x07, 0x02, 0x00, 0x00};
-s8 (*g_SceneWoodsCellHandlers[6])(void)
-    ALIGNED(4) = {(s8 (*)(void))(void (*)(void))(void (*)(void))Scene_BunyanPlateBegin,
-                  (s8 (*)(void))(void (*)(void))(void (*)(void))Scene_BunyanPlateBegin,
-                  (s8 (*)(void))(void (*)(void))(void (*)(void))Scene_InitOpeningParty,
-                  (s8 (*)(void))(void (*)(void))(void (*)(void))Scene_SetPartyRyuTeepoRei,
-                  (s8 (*)(void))(void (*)(void))(void (*)(void))Party_JoinRei,
-                  (s8 (*)(void))(void (*)(void))(void (*)(void))Scene_RemoveRei};
+s8 (*g_SceneWoodsCellHandlers[2])(void) ALIGNED(4) = {
+    (s8 (*)(void))(void (*)(void))(void (*)(void))Scene_BunyanPlateBegin,
+    (s8 (*)(void))(void (*)(void))(void (*)(void))Scene_BunyanPlateBegin,
+};
+
+/* D_801FE364 */
+Callback g_Scenario01RunHandlers[3] = {
+    Scene_InitOpeningParty,
+    Scene_SetPartyRyuTeepoRei,
+    Party_JoinRei,
+};
+
+/* D_801FE370 */
+Callback g_Scenario01DispatchHandlers[1] = {
+    Scene_RemoveRei,
+};

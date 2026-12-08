@@ -112,5 +112,10 @@ void Scene_RemovePeco(void);
 void Scene_RemoveMomo(void);
 void Scene_RemoveAdultNina(void);
 
-void Scene_JoinMomoWithGarr(void);
+void            Scene_JoinMomoWithGarr(void);
+/* D_801FD24C */
+extern Callback g_Scenario12RunHandlers[];
+/* D_801FD274 */
+extern Callback g_Scenario12DispatchHandlers[];
+
 #endif

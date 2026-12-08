@@ -2040,13 +2040,17 @@ Callback D_801CD49C[4] = {func_801C0AB4, func_801C0CDC, func_801C0D34, func_801C
 
 SlotSource D_801CD4AC[5] = {{0x00, 0x00, 0x00, 0x00}, {0x02, 0x02, 0x00, 0x00}, {0x02, 0x04, 0x01, 0x06}, {0x02, 0x04, 0x00, 0x02}, {0x02, 0x05, 0x02, 0x00}};
 
-Callback* D_801CD4C0[20] = {(Callback*)&D_801FCA88, (Callback*)&D_801FE364, (Callback*)&D_801FE370, (Callback*)&D_801FD03C, (Callback*)&D_801FA234, (Callback*)&D_801FD67C, (Callback*)&D_801FE49C,
-                            (Callback*)&D_801FDFAC, (Callback*)&D_801FE9CC, (Callback*)&D_801FE4F4, (Callback*)&D_801FE9B0, (Callback*)&D_801FAF60, (Callback*)&D_801FD24C, (Callback*)&D_801FBFC8,
-                            (Callback*)&D_801FC488, (Callback*)&D_801FE724, g_Scenario16RunHandlers, (Callback*)&D_801F9DC8, (Callback*)&D_801F6D80, (Callback*)&D_801F6DE4};
+Callback* D_801CD4C0[20] = {g_Scenario00RunHandlers, g_Scenario01RunHandlers, g_Scenario02RunHandlers, g_Scenario03RunHandlers,
+                            g_Scenario04RunHandlers, g_Scenario05RunHandlers, g_Scenario06RunHandlers, g_Scenario07RunHandlers,
+                            g_Scenario08RunHandlers, g_Scenario09RunHandlers, g_Scenario10RunHandlers, g_Scenario11RunHandlers,
+                            g_Scenario12RunHandlers, g_Scenario13RunHandlers, g_Scenario14RunHandlers, g_Scenario15RunHandlers,
+                            g_Scenario16RunHandlers, g_Scenario17RunHandlers, g_Scenario18RunHandlers, g_Scenario19RunHandlers};
 
-Callback* D_801CD510[20] = {(Callback*)0,           (Callback*)&D_801FE370, (Callback*)&D_801FE374, (Callback*)&D_801FD044, (Callback*)&D_801FA23C, (Callback*)&D_801FD6A8, (Callback*)&D_801FE4C4,
-                            (Callback*)&D_801FDFB4, (Callback*)&D_801FE9E8, (Callback*)&D_801FE52C, (Callback*)&D_801FE9C8, (Callback*)&D_801FAF84, (Callback*)&D_801FD274, (Callback*)&D_801FBFE8,
-                            (Callback*)&D_801FC4BC, (Callback*)&D_801FE734, g_Scenario16DispatchHandlers, (Callback*)&D_801F9DCC, (Callback*)&D_801F6D84, (Callback*)&D_801F6DE8};
+Callback* D_801CD510[20] = {(Callback*)0,                 g_Scenario01DispatchHandlers, g_Scenario02DispatchHandlers, g_Scenario03DispatchHandlers,
+                            g_Scenario04DispatchHandlers, g_Scenario05DispatchHandlers, g_Scenario06DispatchHandlers, g_Scenario07DispatchHandlers,
+                            g_Scenario08DispatchHandlers, g_Scenario09DispatchHandlers, g_Scenario10DispatchHandlers, g_Scenario11DispatchHandlers,
+                            g_Scenario12DispatchHandlers, g_Scenario13DispatchHandlers, g_Scenario14DispatchHandlers, g_Scenario15DispatchHandlers,
+                            g_Scenario16DispatchHandlers, g_Scenario17DispatchHandlers, g_Scenario18DispatchHandlers, g_Scenario19DispatchHandlers};
 
 /* D_801CD560 */
 u8 s_AreaProbeCellCodes[8] = {0x30, 0x40, 0x50, 0x80, 0x90, 0xE0, 0xF0, 0xFF};

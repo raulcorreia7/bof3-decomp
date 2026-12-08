@@ -26,4 +26,9 @@ void Scene_ModeIdle_801F6DB4(void);
 
 extern ScenarioHandlers g_Scenario19Handlers;
 
+/* D_801F6DE4 */
+extern Callback g_Scenario19RunHandlers[];
+/* D_801F6DE8 */
+extern Callback g_Scenario19DispatchHandlers[];
+
 #endif

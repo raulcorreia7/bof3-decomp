@@ -191,4 +191,9 @@ void Party_ResetToRyuNinaYoung(void);
 void Scene_SetPartyRyuYoungNinaYoungMomo(void);
 void Scene_ModeIdle_801FA178(void);
 
+/* D_801FA234 */
+extern Callback g_Scenario04RunHandlers[];
+/* D_801FA23C */
+extern Callback g_Scenario04DispatchHandlers[];
+
 #endif

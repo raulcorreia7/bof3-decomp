@@ -11,13 +11,27 @@ u8 g_SceneReunionRecords[32] ALIGNED(4) = {0x61, 0x02, 0x03, 0x03, 0x00, 0x2F, 0
                                            0x48, 0x00, 0x03, 0x02, 0x01, 0x65, 0x04, 0x03, 0x03, 0x00, 0x07,
                                            0x00, 0x0B, 0x04, 0x02, 0x00, 0x40, 0x00, 0x00, 0x01, 0x02};
 /* D_801FE9C0 */
-SceneActorCallback g_SceneActorDispatch[11] ALIGNED(4) = {
-    (SceneActorCallback)Scene_BeginMcNeilTalk,     (SceneActorCallback)Scene_BeginMcNeilRest,
-    (SceneActorCallback)Scene_BeginSynCity,        (SceneActorCallback)Scene_SetPartyWhelp,
-    (SceneActorCallback)Scene_SetPartyRyuAdult,    (SceneActorCallback)Party_JoinGarr,
-    (SceneActorCallback)Party_LoadRyuGarr,         (SceneActorCallback)Scene_SetPartyRyuAdultGarrNinaAdult,
-    (SceneActorCallback)Party_JoinRyuNinaReiAdult, (SceneActorCallback)Party_LoadRyuNinaRei,
-    (SceneActorCallback)Party_RemoveGarr};
+SceneActorCallback g_SceneActorDispatch[3] ALIGNED(4) = {
+    (SceneActorCallback)Scene_BeginMcNeilTalk,
+    (SceneActorCallback)Scene_BeginMcNeilRest,
+    (SceneActorCallback)Scene_BeginSynCity,
+};
+
+/* D_801FE9CC */
+Callback g_Scenario08RunHandlers[7] = {
+    Scene_SetPartyWhelp,
+    Scene_SetPartyRyuAdult,
+    Party_JoinGarr,
+    Party_LoadRyuGarr,
+    Scene_SetPartyRyuAdultGarrNinaAdult,
+    Party_JoinRyuNinaReiAdult,
+    Party_LoadRyuNinaRei,
+};
+
+/* D_801FE9E8 */
+Callback g_Scenario08DispatchHandlers[1] = {
+    Party_RemoveGarr,
+};
 /* D_801FE9EC */
 u16 g_SceneRippleWaves[64] ALIGNED(4) = {
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
