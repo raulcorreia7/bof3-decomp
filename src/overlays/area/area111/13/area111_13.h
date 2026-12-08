@@ -45,4 +45,6 @@ void Area_RelayPlatformSlideAhead(void);
 void func_801F3D3C(void);
 void Area_RelayPlatformInit(void);
 
+s32 Area_RelayPlatformArriveHook(s32 x, s32 y);
+
 #endif

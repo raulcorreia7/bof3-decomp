@@ -39,4 +39,6 @@ extern u8       D_801F59EC;
 void func_801F4CD0(void);
 /* The resident field-step helpers the party sync calls. */
 
+s32 func_801F502C(s32 x, s32 y);
+
 #endif

@@ -61,7 +61,7 @@ if [ -n "$missing" ]; then
 	exit 1
 fi
 if [ -n "$dev" ] && ! command -v dprint >/dev/null 2>&1; then
-	echo "setup: dprint is missing; the format step needs it: https://dprint.dev/install/ (version 0.64.3)" >&2
+	echo "setup: dprint is missing; the format step needs it: https://dprint.dev/install/ (version 0.66.2)" >&2
 	[ -z "$check" ] || exit 1
 fi
 [ -z "$check" ] || { echo "setup: host tools found"; exit 0; }

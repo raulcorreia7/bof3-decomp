@@ -160,18 +160,9 @@
             "    .set reorder\n"                         \
             "    .set at\n")
 #endif
-#ifndef INCLUDE_RODATA
-#define INCLUDE_RODATA(NAME)                             \
-    __asm__(".section .rodata\n"                         \
-            "    .include \"" ASM_DIR "/" #NAME ".s\"\n" \
-            ".section .text")
-#endif
 #else
 #ifndef INCLUDE_ASM
 #define INCLUDE_ASM(NAME)
-#endif
-#ifndef INCLUDE_RODATA
-#define INCLUDE_RODATA(NAME)
 #endif
 #endif
 
@@ -213,11 +204,6 @@
 #define ALIGNED(n) __attribute__((aligned(n)))
 #else
 #define ALIGNED(n)
-#endif
-
-#ifdef NON_MATCHING
-#undef NON_MATCHING
-#define NON_MATCHING
 #endif
 
 /* The menu cue bytes of func_80151C00 as scalars (slus.h holds their array form): retail addresses the scalar form differently. */

@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 
 bad=$(git ls-files -z | xargs -0 stat -c '%s %n' | awk '{
 	name = substr($0, length($1) + 2)
-	limit = (name ~ /^config\/symbols\/[^\/]+\.toml$/) ? 4194304 : 1048576
+	limit = (name ~ /^config\/symbols\/[^\/]+\.toml$/ || name == "config/port_manifest.json") ? 4194304 : 1048576
 	if ($1 > limit || tolower(name) ~ /\.(bin|iso|img|cue|exe|psx|7z|mdf|ccd|ecm)$/) print name
 }')
 if [ -n "$bad" ]; then

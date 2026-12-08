@@ -654,7 +654,7 @@ def _game_units(
 
 def _linked_objects(project: Project, target_id: str) -> set[str] | None:
     """Return the objects an image links, or None when its link map is missing."""
-    path = project.root / "build/cmake" / f"{target_id.replace('/', '+')}.map"
+    path = project.build_dir / f"{target_id.replace('/', '+')}.map"
     if not path.is_file():
         return None
     return set(path.read_text(encoding="utf-8", errors="replace").split())

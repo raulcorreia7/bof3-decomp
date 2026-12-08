@@ -53,4 +53,6 @@ void Area_SlideScreenX(void);
 void Area_ActorAdvanceOutsidePartyCell(void);
 void Area_SlideScreenDown16(void);
 
+s32 Area_HeShellsStepHook(s32 x, s32 y);
+
 #endif

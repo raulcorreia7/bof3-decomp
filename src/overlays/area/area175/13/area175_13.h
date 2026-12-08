@@ -37,4 +37,7 @@ void Area_FairyVillageDolphinInitSpins(void);
 void Area_UpdateSpin(void);
 void Area_ClearActor(void);
 
+s32 Area_FairyVillageDolphinReturnFromCell(s32 entry_x, s32 entry_y);
+s32 Area_FairyVillageCheckEventCell(u16 handler_x, u16 handler_y);
+
 #endif

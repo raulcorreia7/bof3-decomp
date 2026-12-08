@@ -57,7 +57,7 @@ MATCH static u8 Battle_StepActorAnim(void) {
         return 1u;
     }
 
-    if ((battle_global[0x63CEu] != 0u) &&
+    if ((FAKE_PSX_EXPR(battle_global[0x63CEu], g_Battle.action_lock) != 0u) &&
         ((battle_work->u.turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
         return 1u;
     }

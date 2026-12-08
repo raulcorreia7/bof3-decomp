@@ -24,4 +24,6 @@ extern u8 D_801F4970[];
 /* The event's lookup table of pad-direction overrides, indexed by the held pad's top nibble. */
 extern u8 D_801F4984[];
 
+s32 Area_PuzzleArriveHook(s32 x, s32 y);
+
 #endif

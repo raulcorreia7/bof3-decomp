@@ -13,4 +13,4 @@ concurrency:
 
 jobs:
   check:
-    uses: raulcorreia7/bof3/.github/workflows/pr.yml@132d3e9b511c9c8fbf371f9edb2efac3d0f07f27 # main
+    uses: raulcorreia7/bof3/.github/workflows/pr.yml@5c8c45c7144e43309a6d663f426e3565d2a9b908 # main

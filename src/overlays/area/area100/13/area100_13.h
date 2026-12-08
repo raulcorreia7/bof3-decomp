@@ -22,4 +22,6 @@ extern u8* D_801F4790[];
 extern u8  D_801F47E0[];
 extern u8* D_801F4850[];
 extern u8  D_801F485C[];
+s32        Area_WyndiaBasementStepTrigger(s32 x, s32 y);
+
 #endif

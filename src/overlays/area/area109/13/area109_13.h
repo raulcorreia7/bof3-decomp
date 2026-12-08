@@ -13,4 +13,6 @@ extern u8 D_801F2E90[];
 #define g_AreaStepHeights ((u16*)(D_801F2E90 + 2))
 #define g_AreaStepModes   (D_801F2E90 + 0xF)
 
+s32 Area_SwitchHook(s32 cell_x, s32 cell_y);
+
 #endif

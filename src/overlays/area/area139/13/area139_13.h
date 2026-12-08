@@ -28,4 +28,6 @@ extern u8       D_801F45E4[];
 
 void Area_Update(void);
 
+s32 Area_FactoryOutsideCellHook(s32 x, s32 y);
+
 #endif

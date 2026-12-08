@@ -681,11 +681,12 @@ def lost_breadcrumbs(ref: str) -> list[str]:
     return messages
 
 
-def check_diff(ref: str) -> int:
+def check_diff(ref: str, *, run_tags: bool = True) -> int:
     """Check the names a change adds against ``ref``."""
     bad = _report_new_names(ref)
     bad = _report_new_offsets(ref) or bad
-    bad = check_tags() or bad
+    if run_tags:
+        bad = check_tags() or bad
     for message in stale_rows(layout_images(ref)) + lost_breadcrumbs(ref):
         print(message, file=sys.stderr)
         bad = True
@@ -745,10 +746,18 @@ def main(argv: list[str]) -> int:
         print(__doc__.strip())
         return 0
     if argv and argv[0] == "--diff":
-        if len(argv) != 2:
-            print("usage: python3 tools/check_names.py --diff REF", file=sys.stderr)
+        run_tags = True
+        rest = argv[1:]
+        if "--no-tags" in rest:
+            run_tags = False
+            rest = [a for a in rest if a != "--no-tags"]
+        if len(rest) != 1:
+            print(
+                "usage: python3 tools/check_names.py --diff REF [--no-tags]",
+                file=sys.stderr,
+            )
             return 2
-        return check_diff(argv[1])
+        return check_diff(rest[0], run_tags=run_tags)
     now = tree_entries()
     if argv == ["--write"]:
         return write_baseline(now)

@@ -136,4 +136,6 @@ void func_801F4A4C(void);
 void func_801F4ADC(void);
 void func_801F4BB0(void);
 
+s32 Area_MyriaStationArriveHook(s32 entry_x, s32 entry_y);
+
 #endif

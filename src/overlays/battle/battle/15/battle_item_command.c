@@ -25,12 +25,12 @@ MATCH static void Battle_StartItemCommand(void) {
     u8          selection_root_state;
 
     actor_turn               = g_BattleActorTurn;
-    battle_selection_state   = (u8*)(u8*)(PARTY_STATE_PTR);
+    battle_selection_state   = FAKE_PSX_EXPR((u8*)(u8*)(PARTY_STATE_PTR), (volatile u8*)NULL);
     actor_turn->command.type = BATTLE_COMMAND_ITEM;
     Battle_InitItemPanel();
-    selection_root_state            = battle_selection_state[0x62E3u];
-    battle_selection_state[0x62E4u] = 0u;
-    battle_selection_state[0x62E3u] = selection_root_state + 1u;
+    selection_root_state = FAKE_PSX_EXPR(battle_selection_state[0x62E3u], g_Battle.ui_step);
+    FAKE_PSX_EXPR(battle_selection_state[0x62E4u], g_Battle.ui_mode) = 0u;
+    FAKE_PSX_EXPR(battle_selection_state[0x62E3u], g_Battle.ui_step) = selection_root_state + 1u;
 }
 
 /* Drives the primary battle-selection panel: seeds the scroll band, reads the 0xF00C triggers (group cycle,

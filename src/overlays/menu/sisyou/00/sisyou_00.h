@@ -153,4 +153,6 @@ typedef enum MasterGreetingStep {
     MASTER_GREETING_STEP_END   = 1,
 } MasterGreetingStep;
 
+void Menu_DrawExperienceLine(u16 x, u16 y, u8 char_id, u8 level, u32 exp);
+
 #endif

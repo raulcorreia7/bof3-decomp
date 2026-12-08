@@ -91,6 +91,7 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 | `quality`       | a touched file gains casts, fake helpers, `func_`/`D_` names or pasted bodies           | none       |
 | `order`         | declarations or symbols in a changed file are out of their recorded order               | none       |
 | `message-ids`   | `include/menu/message_ids.h` is stale, or a message id has no line in `include/msg/messages.def` | none       |
+| `port-manifest` | `config/port_manifest.json` is stale relative to the committed config and sources       | none       |
 
 `check-plain` (`python3 tools/check_plain.py build/cmake/plain-flags.txt`) skips a source whose plain preprocessed text compiled before: the keys are empty files
 under `~/.cache/bof3-cc/plain`, shared like the object cache, so a header change recompiles only the

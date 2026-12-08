@@ -16,7 +16,7 @@ shell|none|par||for f in $(git ls-files 'tools/*.sh' 'bin/*'); do sh -n "$f" || 
 test|none|par||ctest --test-dir $bld --output-on-failure
 typeloss|none|par||python3 tools/typeloss.py $base HEAD
 markers|none|par||python3 tools/check_markers.py --diff $ref
-names|none|par||python3 tools/check_names.py --diff $ref && python3 tools/check_names.py
+names|none|par||python3 tools/check_names.py --diff $ref --no-tags && python3 tools/check_names.py
 linkage|none|par||python3 tools/check_linkage.py
 c32|compiler|par|check-c32|python3 tools/check_c32.py
 hazards|compiler|par|check-hazards|python3 tools/check_hazards.py
@@ -29,3 +29,4 @@ matches|none|par||python3 tools/check_matches.py $ref HEAD
 quality|none|par||python3 tools/quality.py --diff $ref
 order|none|par||python3 tools/order_check.py --diff $ref
 message-ids|none|par||python3 tools/message_ids.py --check
+port-manifest|none|par||python3 tools/port_manifest.py --check
