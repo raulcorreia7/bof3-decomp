@@ -75,7 +75,7 @@ if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
 
 from bof3.adapters.config import symbols_text
-from bof3.adapters.git import changed_files, git, merge_base
+from bof3.adapters.git import changed_files, merge_base, messages
 from bof3.core.paths import ROOT
 from bof3.symbols import parse
 from bof3.symbols import renames as renaming
@@ -690,7 +690,7 @@ def compare(
 
 def removals(base: str, head: str) -> tuple[set[str], set[str]]:
     """The `Kept-Removed:` and `Renamed:` old names, and the `Removed:` names of the commits in BASE..HEAD."""
-    log = git("log", "--format=%B", f"{base}..{head}", root=ROOT)
+    log = messages(base, head, root=ROOT)
     return set(KEPT_REMOVED.findall(log)) | set(renaming.pairs(log)), set(
         REMOVED.findall(log)
     )
@@ -698,7 +698,7 @@ def removals(base: str, head: str) -> tuple[set[str], set[str]]:
 
 def reasons(base: str, head: str) -> dict[str, str]:
     """The text after the name of each `Removed:` and `Kept-Removed:` line of the commits in BASE..HEAD."""
-    log = git("log", "--reverse", "--format=%B", f"{base}..{head}", root=ROOT)
+    log = messages(base, head, "--reverse", root=ROOT)
     return {name: why for name, why in REASONED.findall(log)}
 
 
@@ -739,7 +739,7 @@ def fact_problems(
 
 def folded(base: str, head: str) -> dict[str, str]:
     """The `Folded: <record> -> <generic>` lines of the commits in BASE..HEAD."""
-    log = git("log", "--format=%B", f"{base}..{head}", root=ROOT)
+    log = messages(base, head, root=ROOT)
     return dict(FOLDED.findall(log))
 
 
