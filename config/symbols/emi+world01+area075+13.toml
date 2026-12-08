@@ -1,6 +1,7 @@
 ["emi/world01/area075/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x90, source = "The switch table of func_801F37EC: 36 jump targets of its jr dispatch." }
+g_AreaContestDistanceFormat = { addr = 0x801F2C94, source = "format string %02d.%02dM passed to sprintf in Area_ContestDrawCounters" }
 Area_RunMode = { addr = 0x801F2CA0, type = "func", source = "body runs the table the task mode or step selects" }
 Area_StartEvent30 = { addr = 0x801F319C, type = "func", source = "starts scene event 30" }
 Area_MarkActorSlot = { addr = 0x801F31D0, type = "func", source = "stores the running actor's slot in a global" }

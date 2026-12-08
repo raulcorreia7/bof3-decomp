@@ -422,12 +422,12 @@ extern u8                              D_801EB05B[];
 extern u8                              D_801EB068[];
 extern u8                              D_801EB075[];
 extern u8                              D_801EB082[];
-extern volatile u16                    D_801EB09C[][10]; /* Event-script records (10 halfwords each) in high RAM. */
-/* D_801EB108 */
-extern u8                              s_BattlePanelYOffsets[];
 extern s32                             D_801EB08F;
+extern volatile u16                    D_801EB09C[][10]; /* Event-script records (10 halfwords each) in high RAM. */
 /* g_BattlePanelOffsets + 1: Battle_TurnAbilityLoad only, the sum changes its bytes */
 extern s8                              D_801EB0B1[];
+/* D_801EB108 */
+extern u8                              s_BattlePanelYOffsets[];
 extern u8                              D_801EB109[];
 /* D_801EB120 */
 extern Callback                        g_BattlePartyModeHandlers[];
@@ -723,6 +723,7 @@ void               Battle_DrawPartyPanel(s16 x, s16 y);
 void               Battle_DrawPanels(s16 x, s16 y);
 /* func_801D7EB0 */
 void               Battle_DrawMessagePanelFrame(s32 x, s32 y);
+void               Battle_DrawEventPanelFrame(s32 x, s32 y);
 void               func_801D8450(u32 panel_index);
 /* func_801D8690 */
 void               Battle_DrawEnemyPanel(s16 x, s16 y, s32 slot);
@@ -733,6 +734,7 @@ void               Battle_OpenPartyPanel(u8 index);
 void               func_801D9388(u8 index);
 void               func_801D93E4(u8 mode);
 void               func_801D9428(u8 index);
+void               Battle_OpenPanel(void);
 /* func_801D94D4 */
 void               Battle_DrawSmallNumber(s32 x, u32 y, s32 clut_index, s32 text_value);
 /* func_801D9684 */
@@ -745,7 +747,6 @@ void               Battle_DrawDimOverlay(void);
 void               Battle_DrawFadeTile(s16 x, s16 y, u8 size_index);
 void               Battle_DrawFrameBevel(s16 x, s16 y, s32 bevel_index, s32 shade);
 void               Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 shade);
-void               func_801EA59C(u8* counter, s16* budget_max, void* unused_a, void* unused_b, s16* share, u8* budget, s16* step, u8* clear_flag);
 /* func_801D9E9C */
 void               Battle_DrawGaugeBar(s32 x, s32 y, s32 width, s32 cap_width, u8 variant);
 /* func_801DA078 */
@@ -756,6 +757,7 @@ void               Battle_DrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u
 void               Battle_DrawBlendedLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 void               Battle_DrawPanelLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 u8                 func_801DA69C(u32 enemy_index);
+void               Battle_BuildTurnOrder(void);
 void               Battle_BuildCommandOrder(void);
 u8                 Battle_FlagPreemptiveTurns(void);
 /* func_801DB494 */
@@ -769,6 +771,7 @@ u32                Battle_ApplyDamage(u8 attacker_slot, u8 target_slot);
 void               Battle_SetPoisonDamage(u32 battler_index);
 /* func_801DD08C */
 void               Battle_CopyCharactersToMembers(void);
+void               Battle_CancelTurn(u8 battler_index);
 /* func_801DD29C */
 void               Battle_QueueAttackCommands(void);
 void               func_801DD3CC(PartyMember* work);
@@ -781,10 +784,12 @@ void               Battle_SpawnActorEffects(void);
 /* func_801DDCB4 */
 u8                 Battle_RollStatusRecovery(u32 battler_index);
 u8                 Battle_RestoreItem(u32 counter_index, u32 packed_value);
+void               Battle_RestoreQueuedItem(u32 battler_index);
 /* func_801DE1D4 */
 void               Battle_StartBattlerGhosts(void);
 /* func_801DE43C */
 void               Battle_UpdateEvents(void);
+void               Battle_QueueEvent(u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 /* func_801DE60C */
 void               Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 /* func_801DE690 */
@@ -810,11 +815,6 @@ void               Battle_QueueScriptMessage(u32 script_index, u32 event_index);
 void               Battle_UpdateParty(void);
 /* func_801DED54 */
 void               Battle_UpdatePartyActors(void);
-u8                 Battle_IsEnemyBlocked(void);
-u8                 Battle_IsEnemyBlockedOnce(void);
-void               Battle_OpenPanel(void);
-void               Battle_RestoreQueuedItem(u32 battler_index);
-void               Battle_QueueEvent(u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 /* func_801DEF0C */
 void               Battle_PartyModeInit(void);
 /* func_801DEFDC */
@@ -911,6 +911,8 @@ void               Battle_UpdateEnemies(void);
 /* func_801E2284 */
 void               Battle_UpdateEnemyActors(void);
 void               Battle_ChooseEnemyAction(u8 battler);
+u8                 Battle_IsEnemyBlocked(void);
+u8                 Battle_IsEnemyBlockedOnce(void);
 /* func_801E31C8 */
 void               Battle_DispatchEnemyMode(void);
 /* func_801E320C */
@@ -1100,6 +1102,9 @@ extern void        Battle_SetPanelGauges(void);
 extern void        Battle_ShowMemberPanel(void);
 /* func_801E9FDC */
 extern void        Battle_MovePanel(void);
+void               Battle_StepGaugeScale(u8* scale, s16* max_value, s16* last_max, s16* value, s16* target, u8* delta, s16* steps, s8* direction);
+void               func_801EA530(u8* active_flag, void* unused_a, void* unused_b, void* unused_c, s16* share, u8* budget, s16* counter, u8* clear_flag);
+void               func_801EA59C(u8* counter, s16* budget_max, void* unused_a, void* unused_b, s16* share, u8* budget, s16* step, u8* clear_flag);
 /* func_801EA650 */
 void               Battle_UpdateEventPanel(void);
 /* func_801EA728 */
@@ -1120,11 +1125,6 @@ extern void        Battle_HoldMessagePanel(void);
 extern void        Battle_SlideOutMessagePanel(void);
 /* func_801EAB64 */
 extern void        Battle_DoNothing(void);
-void               Battle_BuildTurnOrder(void);
-void               Battle_CancelTurn(u8 battler_index);
-void               Battle_DrawEventPanelFrame(s32 x, s32 y);
-void               Battle_StepGaugeScale(u8* scale, s16* max_value, s16* last_max, s16* value, s16* target, u8* delta, s16* steps, s8* direction);
-void               func_801EA530(u8* active_flag, void* unused_a, void* unused_b, void* unused_c, s16* share, u8* budget, s16* counter, u8* clear_flag);
 extern volatile u8 D_801F0000[];
 /* The effect entry points this overlay calls by their fixed address. */
 void               func_801EEEC8(void);

@@ -673,7 +673,7 @@ MATCH static void Area_ContestDrawCounters(void) {
         ones = D_801F58CA % 100;
         UI_WindowDrawPanel(0x18, 0x20, 0x54, 0x11, 0);
         buffer = g_UITextFormatBuffer;
-        sprintf((char*)buffer, (char*)D_801F2C94, (u8)tens, (u8)ones);
+        sprintf((char*)buffer, (char*)g_AreaContestDistanceFormat, (u8)tens, (u8)ones);
         separator  = &g_UITextFormatBuffer[2];
         *separator = 0x3E;
         if (shown) {
@@ -682,7 +682,7 @@ MATCH static void Area_ContestDrawCounters(void) {
         tens = D_801F58CC / 100;
         ones = D_801F58CC % 100;
         UI_WindowDrawPanel(0x90, 0x20, 0x54, 0x11, 0);
-        sprintf((char*)buffer, (char*)D_801F2C94, (u8)tens, (u8)ones);
+        sprintf((char*)buffer, (char*)g_AreaContestDistanceFormat, (u8)tens, (u8)ones);
         separator  = &g_UITextFormatBuffer[2];
         *separator = 0x3E;
         if (shown) {
@@ -705,7 +705,7 @@ Callback g_AreaModeHandlers[] = {
     func_801F2DD8,
 };
 
-/* The 12 bytes from 0x801F2C94 to 0x801F2CA0. */
-const u8 D_801F2C94[12] = {
+/* D_801F2C94 */
+const u8 g_AreaContestDistanceFormat[12] = {
     0x25, 0x30, 0x32, 0x64, 0x2E, 0x25, 0x30, 0x32, 0x64, 0x4D, 0x00, 0xEF,
 };

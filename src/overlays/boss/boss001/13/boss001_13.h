@@ -25,10 +25,10 @@ extern Callback     g_BossGaryCollapseStepHandlers[];
 extern Callback     g_BossGaryScriptHandlers[];
 /* D_800C221C */
 extern Callback     g_BossMoguModeHandlers[];
-/* D_800C2264 */
-extern Callback     g_BossMoguCollapseStepHandlers[];
 /* D_800C224C */
 extern Callback     g_BossMoguHitStepHandlers[];
+/* D_800C2264 */
+extern Callback     g_BossMoguCollapseStepHandlers[];
 /* D_800C2270 */
 extern Callback     g_BossMoguScriptHandlers[];
 /* Battle RAM cell cleared by the mode start; the block around it belongs to include/battle/records.h, which does not name this halfword yet. */
