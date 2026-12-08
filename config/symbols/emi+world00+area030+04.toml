@@ -2,6 +2,7 @@
 Fishing_ShopUpdate = { addr = 0x800F500C, type = "func", source = "Runs the shop's current state." }
 Fishing_ShopDrawItemIcon = { addr = 0x800F7094, type = "func", source = "Draws a trade item's icon." }
 s_ShopMode = { addr = 0x800F724C, source = "Index of the shop state." }
+g_FishingShopStep = { addr = 0x800F724D, source = "Sub-step index within the current fishing shop mode." }
 g_FishingEquipment = { addr = 0x80145026, size = 0x3, source = "The equipped lure, the lures held and the equipped rod; its rows select the lure and rod table entries and Item_Count counts them." }
 g_FishingLureQty = { addr = 0x80145027, alias = true, source = "g_FishingEquipment.lure_count: the lures held." }
 g_FishingRod = { addr = 0x80145028, alias = true, source = "g_FishingEquipment.rod_id: the equipped rod's accessory id." }
@@ -266,13 +267,17 @@ g_FishingActorRunHandlers = { addr = 0x801E1D78, source = "Two handlers the fish
 g_FishingReelGaugeStepHandlers = { addr = 0x801E1D80, source = "reel gauge steps: idle, start, update" }
 g_FishingPopupModeHandlers = { addr = 0x801E1D8C, source = "steps of the popup" }
 g_FishingPopupScenes = { addr = 0x801E1DA0, source = "Scene record ids for the fishing popup banners." }
+g_FishingCueColors = { addr = 0x801E1F14, source = "Palette color entries for fishing cue glyphs." }
 g_FishingPromptSets = { addr = 0x801E1F20, source = "prompt ids of each prompt set (cue_index_06): up to three prompts, 0xFF ends the list, the last byte says whether a follow-up bar is spawned" }
 g_FishingPromptStepHandlers = { addr = 0x801E1F44, source = "prompt bar steps: idle, init, slide in, first prompt, show, hold, wait, slide out, ready, scroll text, expand, button, close" }
 g_FishingStepHandlers = { addr = 0x801E1F78, source = "Data page steps: idle, init and the fish page, rank and cursor steps" }
 g_FishingModeModeHandlers = { addr = 0x801E1FBC, source = "Indexed by the mode index in Fishing_UpdateSubStepByMode." }
 g_FishingGuideIntroHandlers = { addr = 0x801E1FD4, source = "Sub-step handlers for guide page 1 (Ryu, fish, and cast demos)." }
+g_FishingStepRows = { addr = 0x801E1FE8, source = "Packed sound, state, and handler rows for the fishing guide." }
 g_FishingGuideDepthHandlers = { addr = 0x801E2014, source = "Sub-step handlers for guide page 3 (depth gauge and bite alert demo)." }
+g_FishingBannerRows = { addr = 0x801E2024, source = "Packed banner script rows for the fishing guide." }
 g_FishingGuideTechHandlers = { addr = 0x801E2048, source = "Sub-step handlers for guide page 4 (lure technique rhythm demo)." }
+g_FishingCells = { addr = 0x801E2050, source = "Four 8-byte rhythm cell rows for the fishing technique guide." }
 g_FishingTechGlyphs = { addr = 0x801E2070, source = "Glyph bytes drawn for inactive and active beats in the lure technique guide." }
 g_FishingGuideReelHandlers = { addr = 0x801E2074, source = "Sub-step handlers for guide page 5 (reel cursor demo)." }
 g_FishingGuideReelSteps = { addr = 0x801E207C, source = "Animation steps driving the guide page 5 reel cursor demonstration." }
@@ -281,8 +286,10 @@ g_FishingGuideTensionSteps = { addr = 0x801E20CC, source = "Animation steps driv
 g_FishingGuideTitles = { addr = 0x801E2114, source = "Message ids for the six fishing guide page titles." }
 g_FishingGuideLines = { addr = 0x801E2120, source = "Message ids for the nine text rows of each fishing guide page." }
 g_FishingWindowFills = { addr = 0x801E218C, source = "Five interior fill texture definitions read by Fishing_DrawWindowFill." }
+g_FishingGearRule = { addr = 0x801E21C0, source = "Header strip label (GearDataRule) for the fishing menu." }
 g_FishingRodLabel = { addr = 0x801E21CC, source = "Header label (ROD) drawn above the rod selection list." }
 g_FishingLureLabel = { addr = 0x801E21D0, source = "Header label (LURE) drawn above the lure selection list." }
+g_FishingMenuLabels = { addr = 0x801E21D4, source = "Packed EQUIP and GUIDE menu labels." }
 g_FishingSceneModeHandlers = { addr = 0x801E21E0, source = "fishing scene modes: entry, ready, cast, 3, hooked, 5 to 8, gear menu, 10 and 11" }
 g_FishingEntryStepHandlers = { addr = 0x801E2210, source = "entry steps: settle the lure at the pond edge, wait for the window effect, wait for the fade" }
 g_FishingReadyStepHandlers = { addr = 0x801E221C, source = "ready steps: init, wait, choose action and the prompt and panel steps" }
@@ -299,6 +306,7 @@ g_FishingMenuEquipStepHandlers = { addr = 0x801E22F0, source = "steps of the equ
 g_FishingSurveyHandlers = { addr = 0x801E22FC, source = "Sub-step handlers for the L1 pond survey camera sweep." }
 g_FishingExitStepHandlers = { addr = 0x801E2304, source = "Indexed by the work byte in Fishing_RunExitStep." }
 g_FishingFishStepHandlers = { addr = 0x801E2314, source = "handlers of a pond fish row by its mode byte (0x01): appear, swim, and the later modes" }
+g_FishingPanelRows = { addr = 0x801E2330, source = "The script and swim state of each swim heading." }
 g_FishingCellSnapStepHandlers = { addr = 0x801E2340, source = "Indexed by the actor step in Fishing_RunCellSnapStep." }
 g_FishingCueStepHandlers = { addr = 0x801E2348, source = "Indexed by the actor step in Fishing_RunCueStep." }
 g_FishingCueEndFlags = { addr = 0x801E2354, source = "Target animation flags per fish species waited on by Fishing_WaitCueFlags." }

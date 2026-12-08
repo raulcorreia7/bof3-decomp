@@ -45,8 +45,8 @@ MATCH void Actor_StartMemberFloorDamage(s32 slot, u8 value) {
 
 /* Dispatch ABI of the reviewed dispatch table this unit owns (0x801821D0, 16 bytes): four handler entries taking the caller's seven arguments and returning a byte result code. */
 
-/* The body reads them through the registered symbol. */
-static ActorMovementCallback const s_dispatch[] = {
+/* D_801821D0 */
+ActorMovementCallback const g_ActorMovementHandlers[] = {
     Actor_MovementInit,
     Actor_MovementStep,
     Actor_StepScroll,

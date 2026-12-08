@@ -12,9 +12,12 @@ g_BattleChoicePanelModeHandlers = { addr = 0x800969E4, source = "modes of the ch
 g_BattleAPPanelStepHandlers = { addr = 0x800969F8, source = "steps of the AP panel: open, slide in, slide out" }
 g_BattleChoiceBoxesStepHandlers = { addr = 0x80096A08, source = "steps of the choice boxes" }
 g_BattleGeneListStepHandlers = { addr = 0x80096A14, source = "steps of the gene list" }
+g_BattleFormatCount = { addr = 0x80096A28, source = "Format string (%d) for battle list counts." }
+g_BattleFormatAP = { addr = 0x80096A2C, source = "Format string (AP%2d) for battle AP costs." }
 g_BattleCommandListStepHandlers = { addr = 0x80096A34, source = "steps of the command list" }
 g_BattleCommandGridStepHandlers = { addr = 0x80096A40, source = "steps of the command grid" }
 g_MenuInventoryCountFormat = { addr = 0x80096A4C, source = "the inventory panel's held count and capacity, two right-aligned numbers" }
+g_BattleFormatValue = { addr = 0x80096A54, source = "Format string (%3d) for battle stat values." }
 jtbl_80096A5C = { addr = 0x80096A5C, type = "Callback", source = "The switch table of Menu_DrawEquipChoiceWindow: the jump targets of its jr dispatch." }
 Battle_UpdateAttackCommand = { addr = 0x80096A74, type = "func", source = "Runs the Attack command: calls the step its ui_step selects. Entry 0 of the battle command sub-steps." }
 Battle_ShowAttackName = { addr = 0x80096AB0, type = "func", source = "Shows the Attack action name over the command and advances ui_step." }
