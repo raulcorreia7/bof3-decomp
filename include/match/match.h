@@ -152,8 +152,8 @@
 extern s8 D_801490BA_byte __asm__("D_801490BA");
 extern u8 D_801490BB_byte __asm__("D_801490BB");
 
-/* Const qualifier omitted in matching builds so callers that drop const keep retail bytes. */
-#define FAKE_CONST_OMIT
+/* Const qualifier omitted in matching builds so read-only .data tables and callers keep retail bytes. */
+#define FAKE_CONST
 
 /* Parameter list omitted in matching builds so GCC 2.7.2 passes narrow arguments unnarrowed. */
 #define FAKE_OMIT_PROTO(params)                         ()
@@ -197,7 +197,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_801490BA_byte         (*(s8*)&D_801490BA)
 #define D_801490BB_byte         (*(u8*)&D_801490BB)
 
-#define FAKE_CONST_OMIT         const
+#define FAKE_CONST              const
 #define FAKE_OMIT_PROTO(params) params
 
 #define FAKE_EXTERN_VIEW_DECL(type, sym, view_tag) \

@@ -156,33 +156,33 @@ FAKE_ALIAS_DECL(s16 g_AreaTileOriginX);
 /* D_80149322 */
 FAKE_ALIAS_DECL(s16 g_AreaTileOriginY);
 /* D_80149328 */
-extern s16                g_AreaCameraOffsetX;
+extern s16             g_AreaCameraOffsetX;
 /* D_8014932A */
-extern s16                g_AreaCameraOffsetY;
+extern s16             g_AreaCameraOffsetY;
 /* D_8014932C */
-extern s16                g_AreaCameraOffsetZ;
+extern s16             g_AreaCameraOffsetZ;
 /* D_8014932E */
-extern s16                g_AreaCameraSpeed;
+extern s16             g_AreaCameraSpeed;
 /* D_80149330 */
-extern s16                g_AreaCameraHeightDelta;
+extern s16             g_AreaCameraHeightDelta;
 /* D_80149332 */
-extern u8                 g_AreaCameraMoving;
+extern u8              g_AreaCameraMoving;
 /* D_80149333 */
-extern u8                 g_AreaCameraRefreshCount;
-extern u8                 D_8014933A;
+extern u8              g_AreaCameraRefreshCount;
+extern u8              D_8014933A;
 /* D_8014933B */
-extern u8                 g_AreaSceneMode;
-extern u8                 D_8014933C;
+extern u8              g_AreaSceneMode;
+extern u8              D_8014933C;
 /* D_80149340 */
-extern u8                 g_AreaHeightOffsetEnabled;
-extern AreaLoad* const    g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
+extern u8              g_AreaHeightOffsetEnabled;
+extern AreaLoad* const g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
 /* D_80181B10 */
-extern const u8           D_80149C78[0x18]; /* clut row per icon cell */
-extern FAKE_CONST_OMIT u8 g_CharSlot[12];
+extern const u8        D_80149C78[0x18]; /* clut row per icon cell */
+extern FAKE_CONST u8   g_CharSlot[12];
 /* D_80181B88 */
-extern const u8           g_AreaClimbRiseSteps[12];
+extern const u8        g_AreaClimbRiseSteps[12];
 /* D_80181BD4 */
-extern const u8           g_RouteSpeedScale[]; /* 0x80181BD4 */
+extern const u8        g_RouteSpeedScale[]; /* 0x80181BD4 */
 
 /* D_80143F22 */
 extern s16      g_EncounterSteps;

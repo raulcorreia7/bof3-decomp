@@ -680,7 +680,7 @@ def _grown_globals(tables: dict) -> list[dict[str, object]]:
 
 
 _PTR_ARRAY_DEF = re.compile(
-    r"^\s*(?:static\s+)?(?:const\s+)?(?:(?:[A-Za-z_]*Callback)|(?:(?:const\s+)?[A-Za-z_]\w*\s*\*))\s+([A-Za-z_]\w*)\s*\[(\d*)\]\s*(?:ALIGNED\(\d+\)\s*)?=",
+    r"^\s*(?:static\s+)?(?:(?:const|FAKE_CONST)\s+)?(?:(?:[A-Za-z_]*Callback)|(?:(?:(?:const|FAKE_CONST)\s+)?[A-Za-z_]\w*\s*\*))\s+([A-Za-z_]\w*)\s*\[(\d*)\]\s*(?:ALIGNED\(\d+\)\s*)?=",
     re.M,
 )
 
@@ -913,7 +913,7 @@ def _sdk_names(root: Path) -> list[str]:
 
 _EMI_CONST_CACHE: dict[Path, dict[str, int]] = {}
 _FIRST_DATA_DEF = re.compile(
-    r"(?:^|\n)(?:(?:static|const|volatile)\s+)*([A-Za-z_]\w*)\s+([A-Za-z_]\w*)(?:\[[^\]]*\])?(?:\s+ALIGNED\(\d+\))?\s*=\s*(\{[^;]*|\S[^;]*);",
+    r"(?:^|\n)(?:(?:static|const|FAKE_CONST|volatile)\s+)*([A-Za-z_]\w*)\s+([A-Za-z_]\w*)(?:\[[^\]]*\])?(?:\s+ALIGNED\(\d+\))?\s*=\s*(\{[^;]*|\S[^;]*);",
     re.S,
 )
 _AREA_MODULE_ID = re.compile(
