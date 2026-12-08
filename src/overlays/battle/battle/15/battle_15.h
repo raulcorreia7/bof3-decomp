@@ -447,79 +447,79 @@ extern u8                            g_BattleFormAbilityIds[21][8];
 /* D_800B51E8 */
 extern u16                           g_BattleEnemyPanelOrigins[4][2];
 
-extern u8                         D_800B70AC[];
-extern PartyMember                s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
+extern u8          D_800B70AC[];
+extern PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
 /* D_800B50B0 */
-extern Callback                   g_BattleJumpAttackModeHandlers[7];
-extern Callback                   D_800B50CC[2];
+extern Callback    g_BattleJumpAttackModeHandlers[7];
+extern Callback    D_800B50CC[2];
 /* D_800B50D4 */
-extern Callback                   g_BattleUpdateAfterimageModeHandlers[2];
+extern Callback    g_BattleUpdateAfterimageModeHandlers[2];
 /* D_800B50DC */
-extern u8                         g_BattleLearnOdds[];
+extern u8          g_BattleLearnOdds[];
 /* D_800B50E4 */
-extern u8                         g_BattleLearnOddsPeco[];
-extern u16                        D_800B50EC[][7];
+extern u8          g_BattleLearnOddsPeco[];
+extern u16         D_800B50EC[][7];
 /* D_800B5108 */
-extern Callback                   g_BattleLoadScriptedEncounterHandlers[];
+extern Callback    g_BattleLoadScriptedEncounterHandlers[];
 /* D_800B65F8 */
-extern FAKE_CONST BattleSelection g_BattleSelections[];
-extern BattleSelectionAction      D_800B65FC[];
+extern PORT(const) BattleSelection g_BattleSelections[];
+extern BattleSelectionAction D_800B65FC[];
 /* D_800B6BF0 */
-extern u8                         g_BattleStatChangeStats[4];
+extern u8                    g_BattleStatChangeStats[4];
 /* D_800B6BF4 */
-extern Callback                   g_BattleEffectActorModeHandlers[4];
+extern Callback              g_BattleEffectActorModeHandlers[4];
 /* D_800B6C04 */
-extern u8                         g_BattlePanelUV[];
+extern u8                    g_BattlePanelUV[];
 /* D_800B6C28 */
-extern u8                         s_BattleCellRowCount[8];
+extern u8                    s_BattleCellRowCount[8];
 /* D_800B6C30 */
-extern u8                         s_BattleCellRowDivisor[8];
+extern u8                    s_BattleCellRowDivisor[8];
 /* D_800B6C38 */
-extern u8                         s_BattleCellRowScale[8];
-extern u8                         D_800B6C40[12];
-extern u8                         D_800B6C4C[28];
-extern u8                         D_800B6C68[12];
-extern u8                         D_800B6C74[28];
-extern BattleLocalOffsets         D_800B6C90[7];
-extern u8                         D_800B6D00[28];
-extern volatile u32               D_800B6D1C[1];
-extern volatile u16               g_BattleChoiceBoxMarker[4];
-extern volatile u16               g_BattleChoiceFixedMarker[4];
-extern u8                         g_BattleChoiceLabels[3][6];
-extern SpriteRunPart              s_BattleFrameLeftRun[4];
-extern SpriteRunPart              s_BattleFrameRightRun[4];
+extern u8                    s_BattleCellRowScale[8];
+extern u8                    D_800B6C40[12];
+extern u8                    D_800B6C4C[28];
+extern u8                    D_800B6C68[12];
+extern u8                    D_800B6C74[28];
+extern BattleLocalOffsets    D_800B6C90[7];
+extern u8                    D_800B6D00[28];
+extern volatile u32          D_800B6D1C[1];
+extern volatile u16          g_BattleChoiceBoxMarker[4];
+extern volatile u16          g_BattleChoiceFixedMarker[4];
+extern u8                    g_BattleChoiceLabels[3][6];
+extern SpriteRunPart         s_BattleFrameLeftRun[4];
+extern SpriteRunPart         s_BattleFrameRightRun[4];
 /* D_800B6D5C */
-extern u8                         s_BattleFrameTitles[2][5];
+extern u8                    s_BattleFrameTitles[2][5];
 /* D_800B6D68 */
-extern u8                         s_BattleAbilityIcon[25];
+extern u8                    s_BattleAbilityIcon[25];
 /* D_800B6D84 */
-extern SpriteRunPart              s_BattleAbilityLine1Run[4];
+extern SpriteRunPart         s_BattleAbilityLine1Run[4];
 /* D_800B6D90 */
-extern SpriteRunPart              s_BattleAbilityLine2Run[4];
+extern SpriteRunPart         s_BattleAbilityLine2Run[4];
 /* D_800B6D9C */
-extern SpriteRunPart              s_BattleAbilityLine1FlagRun[4];
+extern SpriteRunPart         s_BattleAbilityLine1FlagRun[4];
 /* D_800B6DA8 */
-extern SpriteRunPart              s_BattleAbilityLine2FlagRun[4];
+extern SpriteRunPart         s_BattleAbilityLine2FlagRun[4];
 /* The panel slots' palette and sprite blocks; Battle_DrawUseEquipBoxes hands their
  * addresses to func_8014F800 and UI_SpriteDrawRun. */
 /* D_800B6DCC */
-extern SpriteRunPart              s_BattlePanelSelectedMarker[2];
+extern SpriteRunPart         s_BattlePanelSelectedMarker[2];
 /* D_800B6DD4 */
-extern SpriteRunPart              s_BattlePanelUnselectedMarker[2];
+extern SpriteRunPart         s_BattlePanelUnselectedMarker[2];
 /* D_800B6DDC */
-extern SpriteRunPart              s_BattlePanelValueRun[14];
+extern SpriteRunPart         s_BattlePanelValueRun[14];
 /* D_800B6E08 */
-extern Callback                   g_BattlePanelModeHandlers[6];
+extern Callback              g_BattlePanelModeHandlers[6];
 /* D_800B6E20 */
-extern Callback                   g_BattleInventoryPanelStepHandlers[5];
+extern Callback              g_BattleInventoryPanelStepHandlers[5];
 /* D_800B6E34 */
-extern Callback                   g_BattleAbilityListPanelStepHandlers[3];
+extern Callback              g_BattleAbilityListPanelStepHandlers[3];
 /* D_800B6E40 */
-extern Callback                   g_BattleEquipComparePanelStepHandlers[4];
+extern Callback              g_BattleEquipComparePanelStepHandlers[4];
 /* D_800B6E50 */
-extern Callback                   g_BattleEquipChoicePanelStepHandlers[4];
-extern char*                      D_800B6EC4[];
-extern char*                      D_800B6ED4;
+extern Callback              g_BattleEquipChoicePanelStepHandlers[4];
+extern char*                 D_800B6EC4[];
+extern char*                 D_800B6ED4;
 
 /* The stat labels, slot icons and slot categories inside the panel data block, then the
  * second label block. */

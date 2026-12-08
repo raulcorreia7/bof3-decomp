@@ -310,7 +310,8 @@ MATCH void func_800AE9C4(u8 texture_index) {
 }
 
 /* D_800B65F8 */
-FAKE_CONST BattleSelection g_BattleSelections[151] = {
+PORT(const)
+BattleSelection g_BattleSelections[151] = {
     {0xFFFF, 0, Battle_UpdateDamageDelay    },
     {0x0125, 0, func_801EEC64               },
     {0x0126, 0, func_801EEC18               },

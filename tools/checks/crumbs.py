@@ -46,7 +46,7 @@ ROW = re.compile(r"^(\w+)\s*=\s*\{([^\n]*)", re.M)
 ADDR = re.compile(r"addr\s*=\s*0x([0-9A-Fa-f]+)")
 INCLUDE = re.compile(r'^\s*#\s*include\s*[<"]([^>"]+)[>"]', re.M)
 WORDS = frozenset(
-    "static extern inline INLINE STATIC MATCH NON_MATCHING FAKE_MATCH MATCH_FAKE FAKE_CONST PACKED const volatile".split()
+    "static extern inline INLINE STATIC MATCH NON_MATCHING FAKE_MATCH MATCH_FAKE PACKED const volatile".split()
 )
 KEYWORDS = frozenset("typedef struct union enum".split())
 
@@ -131,6 +131,7 @@ def classify(file: str, line: int, head: str, end: str) -> Stmt | None:
     cut = head.split("=")[0] if "=" in head else head
     cut = re.sub(r"__attribute__\s*\(\(.*?\)\)", " ", cut)
     cut = re.sub(r"\bALIGNED\s*\([^)]*\)", " ", cut)
+    cut = re.sub(r"\b(?:FAKE|PORT)\s*\([^)]*\)", " ", cut)
     words = set(re.findall(r"\b\w+\b", cut.split("(")[0]))
     extern = "extern" in words
     brace = "{}" in cut

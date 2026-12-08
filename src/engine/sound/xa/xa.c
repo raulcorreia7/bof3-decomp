@@ -95,7 +95,7 @@ MATCH static void SND_XASetSyncResult(s32 intr, u8* result) {
         result += (i = 0x7);
         do {
             /* The folded pair preserves the original GCC setup scheduling. */
-            FAKE_SCHED_NOOP(i++; i--);
+            FAKE(i++; i--);
             g_SndXA.cd_result[i] = *result--;
         } while (i-- != 0x0);
         return;

@@ -130,7 +130,7 @@ signedness, the original control flow, temporary lifetimes and declaration order
 grouping, the unit's compiler profile, then a helper. Prefer benign over harmful: a pointer local,
 a recomputed address or a statement reorder usually moves the allocator before a pin does.
 
-- Benign: `FAKE_VOLATILE_PTR`, `FAKE_BARRIER`, `FAKE_ORDER_FENCE` (the empty boundary), `FAKE_SCHED_NOOP` (a dead scheduling no-op compiled out on host), a bare
+- Benign: `FAKE_VOLATILE_PTR`, `FAKE_BARRIER`, `FAKE_ORDER_FENCE` (the empty boundary), `FAKE(...)` (a dead scheduling no-op compiled out on host), a bare
   `do { ... } while (0)` block, `FAKE_STACK_PADS` (retail frame bytes nothing explains).
 - Harmful: `FAKE_REG` (register pin), `FAKE_CLOBBER_*`, `FAKE_OPAQUE`/`FAKE_USE`.
 

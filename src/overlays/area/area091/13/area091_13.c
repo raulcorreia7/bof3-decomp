@@ -102,7 +102,7 @@ MATCH static void func_801F2ED4(u16 radius, u16 color) {
         angle = i << 7;
         /* FAKE: the counter's spare refs keep it in s1; the plain loop leaves the
          * scratch-vector pointer there and the two swap (19 rows). */
-        FAKE_SCHED_NOOP(i++; i--);
+        FAKE(i++; i--);
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = 0;
         g_ScratchPadVectors[0].vz = 0;

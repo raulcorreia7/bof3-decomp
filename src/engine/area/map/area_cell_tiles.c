@@ -340,7 +340,7 @@ MATCH void Area_CellAddPrim(s32 x, s32 y, s32 depth, s32 size) {
         value += 1;
     }
     /* FAKE: keeps index in its own pseudo so the sum lands in a fresh register; pure C best 93.33. */
-    FAKE_SCHED_NOOP(index++; index--);
+    FAKE(index++; index--);
     cell = index;
     cell += value;
     seed = (s8)depth;
