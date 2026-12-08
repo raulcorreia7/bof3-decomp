@@ -6,7 +6,8 @@
 #include "common/geometry.h"
 
 /* func_8014C47C */
-void MATH_SwapVectors(Vec3S32* a, Vec3S32* b);
+struct PanelSortItem;
+void MATH_SwapVectors(struct PanelSortItem* a, struct PanelSortItem* b);
 /* func_801AFF64 */
 void MATH_SetIdentity(MATRIX* matrix);
 

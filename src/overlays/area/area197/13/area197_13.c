@@ -244,15 +244,15 @@ MATCH static s32 Area_ChimeraMoveDots(void) {
 
 /* func_801F3474 */
 MATCH static void Area_ChimeraClearDots(void) {
-    s32 i;
-    s8* p;
+    s32               i;
+    AreaDropParticle* p;
 
-    p = AREA_WORK_AS(s8) + 0x1400;
+    p = AREA_DROP_ROWS;
     i = 0;
     do {
-        *p = 0;
+        p->header.active = 0;
         i += 1;
-        p += 0x24;
+        p += 1;
     } while ((i & HALF_MASK) < 0x80U);
 }
 

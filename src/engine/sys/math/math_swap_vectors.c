@@ -2,8 +2,8 @@
 
 /* Swaps the two 12-byte triples. */
 /* func_8014C47C */
-MATCH void MATH_SwapVectors(Vec3S32* a, Vec3S32* b) {
-    Vec3S32 held;
+MATCH void MATH_SwapVectors(PanelSortItem* a, PanelSortItem* b) {
+    PanelSortItem held;
 
     held = *b;
     *b   = *a;

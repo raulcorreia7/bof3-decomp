@@ -247,7 +247,7 @@ MATCH void Area_DrawGridActors(void) {
                     panel = rows;
                     rows++;
                     D_80147D08[panel].primitive = obj;
-                    D_80147D0C[panel].depth     = *(s32*)(obj + 0x60) | WORD_SIGN_BIT;
+                    D_80147D0C[panel].depth     = ((Actor*)obj)->screen_depth | WORD_SIGN_BIT;
                 }
                 actor += 1;
 #ifdef AVOID_UB
@@ -260,7 +260,7 @@ MATCH void Area_DrawGridActors(void) {
             for (row = 0; row < (rows - 1); row++) {
                 for (other = rows - 1; other >= (row + 1); other--) {
                     if ((s16)D_80147D08[other].z > (s16)D_80147D08[other - 1].z) {
-                        MATH_SwapVectors((Vec3S32*)&D_80147D08[other], (Vec3S32*)&D_80147D08[other - 1]);
+                        MATH_SwapVectors(&D_80147D08[other], &D_80147D08[other - 1]);
                     }
                 }
             }
