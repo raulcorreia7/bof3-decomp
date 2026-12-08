@@ -28,6 +28,7 @@ extern Callback g_SceneLeftRingSteps[];
 extern Callback g_SceneSphereSteps[];
 /* D_801FDDD0 */
 extern Callback g_SceneGlideTrailSteps[];
+/* D_801FDDF0 */
 extern void (*g_SceneSparkCallbacks[])(FallingSpark* spark);
 
 /* One 32-byte row of SceneSphereWork.effects; a row is free while active is 0. */
@@ -204,9 +205,8 @@ extern u8 g_SceneSparkRisePlayed;
 
 /* D_801FDD14 */
 
-extern u8  D_80144EB8[];
-extern u16 D_80146258;
-extern void (*g_SceneSparkCallbacks[])(FallingSpark* spark);
+extern u8       D_80144EB8[];
+extern u16      D_80146258;
 /* D_801FDFA0 */
 extern u8       g_ScenePositions[];
 /* D_801FDFA8 */
