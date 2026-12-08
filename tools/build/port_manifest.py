@@ -14,7 +14,6 @@ import argparse
 import bisect
 import json
 import re
-import struct
 import sys
 import tomllib
 from pathlib import Path
@@ -40,10 +39,6 @@ SDK_PROTO = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
 SDK_SOURCE = re.compile(r"\bLIB(API|C|C2|CARD|CD|ETC|GPU|GTE|GS|MATH|PRESS|SND|SPU)\b")
 ADDR_SYM = re.compile(r"\bD_([0-9A-F]{8})\b")
 BOSS_FUNC_SYM = re.compile(r"\b(func_([0-9A-F]{8}))\b")
-BATTLE15_ENCOUNTER_GAP = re.compile(
-    r"\bs_gap_800B5108\s*\[\s*224\s*\]\s*=\s*\{(.*?)\};", re.S
-)
-HEX_BYTE = re.compile(r"0x([0-9A-Fa-f]{2})")
 BOSS_IMPORT_CONSUMERS = frozenset({"emi/battle/battle/03", "emi/battle/battle/15"})
 DEFAULT_OUTPUT = Path("exports/port_manifest.json")
 SCHEMA_VERSION = "bof3.port-manifest/v1"
@@ -1009,13 +1004,6 @@ def _boss_overlay_imports(
             addr = int(match.group(2), 16)
             if addr in boss_funcs_by_addr:
                 refs.setdefault(addr, match.group(1))
-        gap_match = BATTLE15_ENCOUNTER_GAP.search(text)
-        if gap_match is not None:
-            raw = bytes(int(b, 16) for b in HEX_BYTE.findall(gap_match.group(1)))
-            if len(raw) % 4 == 0:
-                for (addr,) in struct.iter_unpack("<I", raw):
-                    if addr in boss_funcs_by_addr:
-                        refs.setdefault(addr, f"func_{addr:08X}")
     return [
         [addr, name, boss_funcs_by_addr[addr]]
         for addr, name in sorted(refs.items(), key=lambda kv: (kv[0], kv[1]))

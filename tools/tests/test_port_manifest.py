@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import struct
 from pathlib import Path
 
 from bof3.core.io import repo_layout
@@ -10,37 +9,23 @@ from build.port_manifest import _boss_overlay_imports
 ROOT = Path(repo_layout().root)
 
 
-def test_boss_overlay_imports_extracts_symbolic_and_gap_refs(tmp_path: Path) -> None:
-    sym_unit = tmp_path / "src/battle_03.c"
-    sym_unit.parent.mkdir(parents=True)
-    sym_unit.write_text(
+def test_boss_overlay_imports_extracts_and_sorts_refs(tmp_path: Path) -> None:
+    unit = tmp_path / "src/battle_03.c"
+    unit.parent.mkdir(parents=True)
+    unit.write_text(
         "Callback t[] = { func_800C18FC, func_800C1804, func_800C18FC, func_800C9999 };\n"
     )
-    gap_unit = tmp_path / "src/battle_15.c"
-    words = [0x800ABC28, 0x800C1E50, 0x800C18FC] + [0x800ABC28] * 53
-    raw_bytes = ", ".join(f"0x{b:02X}" for b in struct.pack("<56I", *words))
-    gap_unit.write_text(f"static u8 s_gap_800B5108[224] = {{ {raw_bytes} }};\n")
-
     providers = {
         0x800C1804: ["emi/boss/boss002/16", "emi/boss/boss008/16"],
         0x800C18FC: ["emi/boss/boss004/13", "emi/boss/boss037/16"],
-        0x800C1E50: ["emi/boss/boss001/13"],
     }
 
-    got_sym = _boss_overlay_imports(
+    got = _boss_overlay_imports(
         tmp_path, {"units": [{"file": "src/battle_03.c"}]}, providers
     )
-    assert got_sym == [
+    assert got == [
         [0x800C1804, "func_800C1804", ["emi/boss/boss002/16", "emi/boss/boss008/16"]],
         [0x800C18FC, "func_800C18FC", ["emi/boss/boss004/13", "emi/boss/boss037/16"]],
-    ]
-
-    got_gap = _boss_overlay_imports(
-        tmp_path, {"units": [{"file": "src/battle_15.c"}]}, providers
-    )
-    assert got_gap == [
-        [0x800C18FC, "func_800C18FC", ["emi/boss/boss004/13", "emi/boss/boss037/16"]],
-        [0x800C1E50, "func_800C1E50", ["emi/boss/boss001/13"]],
     ]
 
 
