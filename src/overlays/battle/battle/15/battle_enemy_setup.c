@@ -30,20 +30,111 @@ MATCH void Battle_InitEnemies(void) {
     g_Battle.living_enemy_count = g_Battle.enemy_count;
 }
 
+extern void func_800C18F0(void);
+extern void func_800C18FC(void);
+extern void func_800C1908(void);
+extern void func_800C1930(void);
+extern void func_800C1984(void);
+extern void func_800C19C4(void);
+extern void func_800C19C8(void);
+extern void func_800C19DC(void);
+extern void func_800C19E8(void);
+extern void func_800C19F4(void);
+extern void func_800C1A08(void);
+extern void func_800C1A0C(void);
+extern void func_800C1A14(void);
+extern void func_800C1A34(void);
+extern void func_800C1A88(void);
+extern void func_800C1A94(void);
+extern void func_800C1AB0(void);
+extern void func_800C1AD0(void);
+extern void func_800C1B0C(void);
+extern void func_800C1B40(void);
+extern void func_800C1B4C(void);
+extern void func_800C1B68(void);
+extern void func_800C1B7C(void);
+extern void func_800C1C0C(void);
+extern void func_800C1C70(void);
+extern void func_800C1D50(void);
+extern void func_800C1D70(void);
+extern void func_800C1D78(void);
+extern void func_800C1E0C(void);
+extern void func_800C1E3C(void);
+extern void func_800C1E50(void);
+extern void func_800C1EA8(void);
+extern void func_800C1F08(void);
+extern void func_800C1F9C(void);
+extern void func_800C1FB0(void);
+extern void func_800C200C(void);
+extern void func_800C2088(void);
+extern void func_800C20D8(void);
+extern void func_800C2114(void);
+extern void func_800C2184(void);
+extern void func_800C2280(void);
+extern void func_800C2340(void);
+extern void func_800C234C(void);
+extern void func_800C23F8(void);
+extern void func_800C24A0(void);
+extern void func_800C26DC(void);
+extern void func_800C2710(void);
+extern void func_800C2B60(void);
+
 /* D_800B5108 */
 Callback g_BattleLoadScriptedEncounterHandlers[56] = {
-    (Callback)(uptr)0x800ABC28, (Callback)(uptr)0x800C1E50, (Callback)(uptr)0x800C1D50, (Callback)(uptr)0x800C1E3C,
-    (Callback)(uptr)0x800C1C0C, (Callback)(uptr)0x800C1FB0, (Callback)(uptr)0x800C234C, (Callback)(uptr)0x800C1A0C,
-    (Callback)(uptr)0x800C1F9C, (Callback)(uptr)0x800C2088, (Callback)(uptr)0x800C2184, (Callback)(uptr)0x800C2280,
-    (Callback)(uptr)0x800C1B68, (Callback)(uptr)0x800C200C, (Callback)(uptr)0x800C19E8, (Callback)(uptr)0x800C18F0,
-    (Callback)(uptr)0x800C20D8, (Callback)(uptr)0x800C19C4, (Callback)(uptr)0x800C2114, (Callback)(uptr)0x800C23F8,
-    (Callback)(uptr)0x800C26DC, (Callback)(uptr)0x800C1AD0, (Callback)(uptr)0x800C1A08, (Callback)(uptr)0x800C1984,
-    (Callback)(uptr)0x800C19E8, (Callback)(uptr)0x800C2184, (Callback)(uptr)0x800C2710, (Callback)(uptr)0x800C2B60,
-    (Callback)(uptr)0x800C1B40, (Callback)(uptr)0x800C18F0, (Callback)(uptr)0x800C19DC, (Callback)(uptr)0x800C19C8,
-    (Callback)(uptr)0x800C19C8, (Callback)(uptr)0x800C1D70, (Callback)(uptr)0x800C1EA8, (Callback)(uptr)0x800C1B4C,
-    (Callback)(uptr)0x800C1D78, (Callback)(uptr)0x800C18FC, (Callback)(uptr)0x800C1A34, (Callback)(uptr)0x800C1F08,
-    (Callback)(uptr)0x800C19F4, (Callback)(uptr)0x800C2340, (Callback)(uptr)0x800C18FC, (Callback)(uptr)0x800C1E0C,
-    (Callback)(uptr)0x800C1B7C, (Callback)(uptr)0x800C19F4, (Callback)(uptr)0x800C1A94, (Callback)(uptr)0x800C1C70,
-    (Callback)(uptr)0x800C1AB0, (Callback)(uptr)0x800C1A88, (Callback)(uptr)0x800C1908, (Callback)(uptr)0x800C1A14,
-    (Callback)(uptr)0x800C1B0C, (Callback)(uptr)0x800C1A88, (Callback)(uptr)0x800C1930, (Callback)(uptr)0x800C24A0,
+    Battle_DoNothing_800ABC28,
+    func_800C1E50,
+    func_800C1D50,
+    func_800C1E3C,
+    func_800C1C0C,
+    func_800C1FB0,
+    func_800C234C,
+    func_800C1A0C,
+    func_800C1F9C,
+    func_800C2088,
+    func_800C2184,
+    func_800C2280,
+    func_800C1B68,
+    func_800C200C,
+    func_800C19E8,
+    func_800C18F0,
+    func_800C20D8,
+    func_800C19C4,
+    func_800C2114,
+    func_800C23F8,
+    func_800C26DC,
+    func_800C1AD0,
+    func_800C1A08,
+    func_800C1984,
+    func_800C19E8,
+    func_800C2184,
+    func_800C2710,
+    func_800C2B60,
+    func_800C1B40,
+    func_800C18F0,
+    func_800C19DC,
+    func_800C19C8,
+    func_800C19C8,
+    func_800C1D70,
+    func_800C1EA8,
+    func_800C1B4C,
+    func_800C1D78,
+    func_800C18FC,
+    func_800C1A34,
+    func_800C1F08,
+    func_800C19F4,
+    func_800C2340,
+    func_800C18FC,
+    func_800C1E0C,
+    func_800C1B7C,
+    func_800C19F4,
+    func_800C1A94,
+    func_800C1C70,
+    func_800C1AB0,
+    func_800C1A88,
+    func_800C1908,
+    func_800C1A14,
+    func_800C1B0C,
+    func_800C1A88,
+    func_800C1930,
+    func_800C24A0,
 };
