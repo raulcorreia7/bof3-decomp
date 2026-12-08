@@ -105,10 +105,10 @@ g_MyriaPartySpawns = { addr = 0x801FE6C8, source = "Spawn records for Rei and Ga
 g_SceneShakeOffsets = { addr = 0x801FE6E8, source = "Four-step vertical camera shake offset pattern inside g_MyriaActorSpawns." }
 g_SceneActorDispatch = { addr = 0x801FE6EC, source = "scenario actor dispatch table" }
 g_CampCharacterIds = { addr = 0x801FE71C, source = "Character IDs indexed by actor callback_index for desert camp companion dialogue." }
+g_Scenario15RunHandlers = { addr = 0x801FE724, source = "The 4-entry run callback table of scenario 15: D_801CD4C0[15] points at it." }
+g_Scenario15DispatchHandlers = { addr = 0x801FE734, source = "The 1-entry dispatch callback table of scenario 15: D_801CD510[15] points at it." }
 g_SceneBandVelocity = { addr = 0x801FE738, source = "Active energy barrier band sweep velocity vector." }
 g_SceneActorSlot = { addr = 0x801FE748, source = "Active spawned actor slot index tracked across scena15 cutscenes." }
 g_ScenePulseTimer = { addr = 0x801FE74C, source = "Countdown timer for collapse flash pulses and saved character archive index during swap." }
 g_SceneShakeActive = { addr = 0x801FE750, source = "Non-zero while vertical camera shake is active in scena15." }
 g_SceneShakeShift = { addr = 0x801FE754, source = "Left-shift amplitude for Scene_ShakeCameraY." }
-g_Scenario15RunHandlers = { addr = 0x801FE724, source = "The 4-entry run callback table of scenario 15: D_801CD4C0[15] points at it." }
-g_Scenario15DispatchHandlers = { addr = 0x801FE734, source = "The 1-entry dispatch callback table of scenario 15: D_801CD510[15] points at it." }

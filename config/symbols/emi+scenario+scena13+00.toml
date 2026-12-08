@@ -73,6 +73,6 @@ g_SceneStateHandlers = { addr = 0x801FBF54, source = "table of Scene_ModeRun" }
 g_SceneCampIntroSpawns = { addr = 0x801FBF78, source = "Spawn templates for the two Kombinat camp party NPC pairs." }
 g_SceneCampNightSpawns = { addr = 0x801FBF98, source = "Spawn templates for the second Kombinat camp party NPC pair." }
 g_SceneActorDispatch = { addr = 0x801FBFB8, source = "scenario actor dispatch table" }
-g_SceneActorSlot = { addr = 0x801FBFEC, type = "u8", size = 0x1, source = "Active spawned actor slot used across Scenario 13 cutscenes." }
 g_Scenario13RunHandlers = { addr = 0x801FBFC8, source = "The 8-entry run callback table of scenario 13: D_801CD4C0[13] points at it." }
 g_Scenario13DispatchHandlers = { addr = 0x801FBFE8, source = "The 1-entry dispatch callback table of scenario 13: D_801CD510[13] points at it." }
+g_SceneActorSlot = { addr = 0x801FBFEC, type = "u8", size = 0x1, source = "Active spawned actor slot used across Scenario 13 cutscenes." }
