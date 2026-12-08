@@ -5,7 +5,6 @@ static Callback s_BMagicGeoBreathChildStepHandlers[];
 static Callback s_BMagicGeoBreathRecordModeHandlers[];
 static Callback s_BMagicGeoBreathSpiralStepHandlers[];
 
-
 #include "overlays/bmagic/shared/Effect_RunSlots.inc.c"
 
 static void Effect_SetActiveActorMatrix(void);
