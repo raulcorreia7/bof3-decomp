@@ -644,7 +644,7 @@ MATCH void Battle_CastWeretiger(void) {
         index = 0;
         if (*count != 0) {
             do {
-                Battle_CopyMemberBaseStats(index);
+                BATTLE_COPY_MEMBER_BASE_STATS(index);
                 index++;
             } while (index < *count);
         }

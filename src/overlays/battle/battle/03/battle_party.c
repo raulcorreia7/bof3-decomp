@@ -887,7 +887,7 @@ MATCH void Battle_RebuildPartyStats(void) {
     index      = 0;
     if (*band_count != 0) {
         do {
-            Battle_CopyMemberBaseStats(index);
+            BATTLE_COPY_MEMBER_BASE_STATS(index);
             index++;
         } while (index < *band_count);
     }
