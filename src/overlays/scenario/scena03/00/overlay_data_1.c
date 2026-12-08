@@ -8,7 +8,8 @@ u8       g_SceneAfterimageSetup[16] ALIGNED(4)     = {0x65, 0x00, 0x03, 0x03, 0x
                                                       0x06, 0x02, 0x00, 0xC0, 0x00, 0x00, 0x00, 0x01};
 /* D_801FCF40 */
 s16 g_SceneGlyphBlitX ALIGNED(4)                   = 40;
-static s16            s_gap_801FCF42               = 216;
+/* D_801FCF42 */
+s16                   g_SceneGlyphBlitY            = 216;
 static s16            s_gap_801FCF44[6] ALIGNED(4) = {0, 112, 64, 112, 128, 112};
 /* D_801FCF50 */
 Callback              g_SceneActorModeHandlers[3] ALIGNED(4) = {(Callback)Scene_FadePairStart, (Callback)Actor_Reveal,

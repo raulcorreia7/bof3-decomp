@@ -25,7 +25,7 @@ MATCH static void func_801F2CAC(void) {
     func_801F3070();
 }
 
-MATCH static void func_801F2D28(void) {
+MATCH void func_801F2D28(void) {
     COORD_INT(SELF(Actor)->pos.z) += D_801F3670[COORD_INT(SELF(Actor)->pos.y)];
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 16) {

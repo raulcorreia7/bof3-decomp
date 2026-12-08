@@ -604,20 +604,20 @@ Callback g_WorldMapGuides[11] = {Fishing_ShowLocation, func_801F2D18,        Fis
 
 /* D_801C85F0 */
 SceneActorCallback g_SceneObjects[66] = {
-    (SceneActorCallback)&D_801F2D28, (SceneActorCallback)func_801A8714, (SceneActorCallback)&D_801F1294,   (SceneActorCallback)&D_801F1318,   (SceneActorCallback)&D_801F13B8,
-    (SceneActorCallback)&D_801F1444, (SceneActorCallback)&D_801F1484,   (SceneActorCallback)&D_801F14C4,   (SceneActorCallback)&D_801F14F8,   (SceneActorCallback)&D_801F1538,
-    (SceneActorCallback)&D_801F12C8, (SceneActorCallback)&D_801F1578,   (SceneActorCallback)&D_801F15F8,   (SceneActorCallback)&D_801F3B9C,   (SceneActorCallback)func_801F2C90,
-    (SceneActorCallback)&D_801F2F08, (SceneActorCallback)&D_801F3B20,   (SceneActorCallback)&D_801F4168,   (SceneActorCallback)&D_801F4674,   (SceneActorCallback)&D_801F5698,
-    (SceneActorCallback)&D_801F56E0, (SceneActorCallback)&D_801F2D38,   (SceneActorCallback)&D_801F2DE0,   (SceneActorCallback)&D_801F2D70,   (SceneActorCallback)&D_801F2F34,
-    (SceneActorCallback)&D_801F3F48, (SceneActorCallback)&D_801F2E68,   (SceneActorCallback)&D_801F2D48,   (SceneActorCallback)&D_801F2E94,   (SceneActorCallback)&D_801F4250,
-    (SceneActorCallback)&D_801F3BEC, (SceneActorCallback)&D_801F45E4,   (SceneActorCallback)&D_801F2D50,   (SceneActorCallback)&D_801F3F70,   (SceneActorCallback)&D_801F599C,
-    (SceneActorCallback)&D_801F58F4, (SceneActorCallback)&D_801F3140,   (SceneActorCallback)func_801F2C04, (SceneActorCallback)func_801F2C04, (SceneActorCallback)&D_801F2C68,
-    (SceneActorCallback)&D_801F439C, (SceneActorCallback)&D_801F3FF4,   (SceneActorCallback)func_801F2C04, (SceneActorCallback)&D_801F2DA0,   (SceneActorCallback)&D_801F5EBC,
-    (SceneActorCallback)&D_801F3A34, (SceneActorCallback)func_801F3A6C, (SceneActorCallback)&D_801F3AA4,   (SceneActorCallback)&D_801F3ADC,   (SceneActorCallback)&D_801F35BC,
-    (SceneActorCallback)&D_801F3E00, (SceneActorCallback)&D_801F2DC4,   (SceneActorCallback)&D_801F346C,   (SceneActorCallback)func_801F2C04, (SceneActorCallback)&D_801F2DA8,
-    (SceneActorCallback)&D_801F3F24, (SceneActorCallback)&D_801F5708,   (SceneActorCallback)&D_801F4230,   (SceneActorCallback)func_801F3070, (SceneActorCallback)&D_801F4288,
-    (SceneActorCallback)&D_801F4288, (SceneActorCallback)&D_801F3184,   (SceneActorCallback)&D_801F15B8,   (SceneActorCallback)func_801F2CA8, (SceneActorCallback)&D_801F4594,
-    (SceneActorCallback)&D_801F3C9C};
+    (SceneActorCallback)func_801F2D28, (SceneActorCallback)func_801A8714, (SceneActorCallback)func_801F1294,   (SceneActorCallback)func_801F1318,   (SceneActorCallback)func_801F13B8,
+    (SceneActorCallback)func_801F1444, (SceneActorCallback)func_801F1484,   (SceneActorCallback)func_801F14C4,   (SceneActorCallback)func_801F14F8,   (SceneActorCallback)func_801F1538,
+    (SceneActorCallback)func_801F12C8, (SceneActorCallback)func_801F1578,   (SceneActorCallback)func_801F15F8,   (SceneActorCallback)func_801F3B9C,   (SceneActorCallback)func_801F2C90,
+    (SceneActorCallback)func_801F2F08, (SceneActorCallback)func_801F3B20,   (SceneActorCallback)func_801F4168,   (SceneActorCallback)func_801F4674,   (SceneActorCallback)func_801F5698,
+    (SceneActorCallback)func_801F56E0, (SceneActorCallback)func_801F2D38,   (SceneActorCallback)func_801F2DE0,   (SceneActorCallback)func_801F2D70,   (SceneActorCallback)func_801F2F34,
+    (SceneActorCallback)func_801F3F48, (SceneActorCallback)func_801F2E68,   (SceneActorCallback)func_801F2D48,   (SceneActorCallback)func_801F2E94,   (SceneActorCallback)func_801F4250,
+    (SceneActorCallback)func_801F3BEC, (SceneActorCallback)func_801F45E4,   (SceneActorCallback)func_801F2D50,   (SceneActorCallback)func_801F3F70,   (SceneActorCallback)func_801F599C,
+    (SceneActorCallback)func_801F58F4, (SceneActorCallback)func_801F3140,   (SceneActorCallback)func_801F2C04, (SceneActorCallback)func_801F2C04, (SceneActorCallback)func_801F2C68,
+    (SceneActorCallback)func_801F439C, (SceneActorCallback)func_801F3FF4,   (SceneActorCallback)func_801F2C04, (SceneActorCallback)func_801F2DA0,   (SceneActorCallback)func_801F5EBC,
+    (SceneActorCallback)func_801F3A34, (SceneActorCallback)func_801F3A6C, (SceneActorCallback)func_801F3AA4,   (SceneActorCallback)func_801F3ADC,   (SceneActorCallback)func_801F35BC,
+    (SceneActorCallback)func_801F3E00, (SceneActorCallback)func_801F2DC4,   (SceneActorCallback)func_801F346C,   (SceneActorCallback)func_801F2C04, (SceneActorCallback)func_801F2DA8,
+    (SceneActorCallback)func_801F3F24, (SceneActorCallback)func_801F5708,   (SceneActorCallback)func_801F4230,   (SceneActorCallback)func_801F3070, (SceneActorCallback)func_801F4288,
+    (SceneActorCallback)func_801F4288, (SceneActorCallback)func_801F3184,   (SceneActorCallback)func_801F15B8,   (SceneActorCallback)func_801F2CA8, (SceneActorCallback)func_801F4594,
+    (SceneActorCallback)func_801F3C9C};
 
 /* D_801C86F8 */
 AreaHooks g_AreaHooks = {
@@ -2040,13 +2040,17 @@ Callback D_801CD49C[4] = {func_801C0AB4, func_801C0CDC, func_801C0D34, func_801C
 
 SlotSource D_801CD4AC[5] = {{0x00, 0x00, 0x00, 0x00}, {0x02, 0x02, 0x00, 0x00}, {0x02, 0x04, 0x01, 0x06}, {0x02, 0x04, 0x00, 0x02}, {0x02, 0x05, 0x02, 0x00}};
 
-Callback* D_801CD4C0[20] = {(Callback*)&D_801FCA88, (Callback*)&D_801FE364, (Callback*)&D_801FE370, (Callback*)&D_801FD03C, (Callback*)&D_801FA234, (Callback*)&D_801FD67C, (Callback*)&D_801FE49C,
-                            (Callback*)&D_801FDFAC, (Callback*)&D_801FE9CC, (Callback*)&D_801FE4F4, (Callback*)&D_801FE9B0, (Callback*)&D_801FAF60, (Callback*)&D_801FD24C, (Callback*)&D_801FBFC8,
-                            (Callback*)&D_801FC488, (Callback*)&D_801FE724, g_Scenario16RunHandlers, (Callback*)&D_801F9DC8, (Callback*)&D_801F6D80, (Callback*)&D_801F6DE4};
+Callback* D_801CD4C0[20] = {g_Scenario00RunHandlers, g_Scenario01RunHandlers, g_Scenario02RunHandlers, g_Scenario03RunHandlers,
+                            g_Scenario04RunHandlers, g_Scenario05RunHandlers, g_Scenario06RunHandlers, g_Scenario07RunHandlers,
+                            g_Scenario08RunHandlers, g_Scenario09RunHandlers, g_Scenario10RunHandlers, g_Scenario11RunHandlers,
+                            g_Scenario12RunHandlers, g_Scenario13RunHandlers, g_Scenario14RunHandlers, g_Scenario15RunHandlers,
+                            g_Scenario16RunHandlers, g_Scenario17RunHandlers, g_Scenario18RunHandlers, g_Scenario19RunHandlers};
 
-Callback* D_801CD510[20] = {(Callback*)0,           (Callback*)&D_801FE370, (Callback*)&D_801FE374, (Callback*)&D_801FD044, (Callback*)&D_801FA23C, (Callback*)&D_801FD6A8, (Callback*)&D_801FE4C4,
-                            (Callback*)&D_801FDFB4, (Callback*)&D_801FE9E8, (Callback*)&D_801FE52C, (Callback*)&D_801FE9C8, (Callback*)&D_801FAF84, (Callback*)&D_801FD274, (Callback*)&D_801FBFE8,
-                            (Callback*)&D_801FC4BC, (Callback*)&D_801FE734, g_Scenario16DispatchHandlers, (Callback*)&D_801F9DCC, (Callback*)&D_801F6D84, (Callback*)&D_801F6DE8};
+Callback* D_801CD510[20] = {(Callback*)0,                 g_Scenario01DispatchHandlers, g_Scenario02DispatchHandlers, g_Scenario03DispatchHandlers,
+                            g_Scenario04DispatchHandlers, g_Scenario05DispatchHandlers, g_Scenario06DispatchHandlers, g_Scenario07DispatchHandlers,
+                            g_Scenario08DispatchHandlers, g_Scenario09DispatchHandlers, g_Scenario10DispatchHandlers, g_Scenario11DispatchHandlers,
+                            g_Scenario12DispatchHandlers, g_Scenario13DispatchHandlers, g_Scenario14DispatchHandlers, g_Scenario15DispatchHandlers,
+                            g_Scenario16DispatchHandlers, g_Scenario17DispatchHandlers, g_Scenario18DispatchHandlers, g_Scenario19DispatchHandlers};
 
 /* D_801CD560 */
 u8 s_AreaProbeCellCodes[8] = {0x30, 0x40, 0x50, 0x80, 0x90, 0xE0, 0xF0, 0xFF};

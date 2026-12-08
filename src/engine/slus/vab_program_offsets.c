@@ -313,11 +313,11 @@ uptr D_80183A1C[17] = {
     0x00000000, 0x00000000,       0x00000000,       (uptr)&D_80183A10, (uptr)&D_80183A18,
 };
 
-uptr D_80183A60[4] = {
-    (uptr)Area_SceneInit,
-    (uptr)func_80167428,
-    (uptr)Area_SceneStepTimer,
-    (uptr)Area_HeightSyncScroll,
+Callback D_80183A60[4] = {
+    Area_SceneInit,
+    func_80167428,
+    Area_SceneStepTimer,
+    Area_HeightSyncScroll,
 };
 
 u16 D_80183A70[32] = {

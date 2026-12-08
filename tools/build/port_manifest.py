@@ -38,6 +38,8 @@ from build.emit_images import (
 SDK_PROTO = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
 SDK_SOURCE = re.compile(r"\bLIB(API|C|C2|CARD|CD|ETC|GPU|GTE|GS|MATH|PRESS|SND|SPU)\b")
 ADDR_SYM = re.compile(r"\bD_([0-9A-F]{8})\b")
+BOSS_FUNC_SYM = re.compile(r"\b(func_([0-9A-F]{8}))\b")
+BOSS_IMPORT_CONSUMERS = frozenset({"emi/battle/battle/03", "emi/battle/battle/15"})
 DEFAULT_OUTPUT = Path("exports/port_manifest.json")
 SCHEMA_VERSION = "bof3.port-manifest/v1"
 
@@ -67,7 +69,7 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_EmiHeaderEntryCount": ("u32*", 4, "exe/slus_004_22"),
     "g_SceneFlags": ("u32*", 4, "exe/slus_004_22"),
     "g_CurrentActor": ("Actor*", 4, "exe/slus_004_22"),
-    "g_ActorPool": ("ActorPool", 34 * 0x98, "exe/slus_004_22"),
+    "g_Actors": ("Actor[34]", 34 * 0x98, "exe/slus_004_22"),
     "D_80147CFC": ("PanelSortItem[65]", 65 * 0x0C, "exe/slus_004_22"),
     "g_ScriptActor": ("Actor*", 4, "exe/slus_004_22"),
     "g_ScriptState": ("ScriptState*", 4, "exe/slus_004_22"),
@@ -510,13 +512,13 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
         if member is not None:
             return "g_Battle", f"g_Battle.{member}", None
         return "g_Battle", f"((u8*)&g_Battle)[{sub}]", None
-    # g_ActorPool (0x80146888..0x80147CB8, 34 * 0x98)
+    # g_Actors (0x80146888..0x80147CB8, 34 * 0x98)
     if 0x80146888 <= addr < 0x80147CB8:
         idx, sub = divmod(addr - 0x80146888, 0x98)
         member = _ACTOR_BASE_OFFSETS.get(sub) or _ACTOR_TAIL_OFFSETS.get(sub)
         if member is not None:
-            return "g_ActorPool", f"g_ActorPool.all[{idx}].{member}", None
-        return "g_ActorPool", f"((u8*)&g_ActorPool.all[{idx}])[{sub}]", None
+            return "g_Actors", f"g_Actors[{idx}].{member}", None
+        return "g_Actors", f"((u8*)&g_Actors[{idx}])[{sub}]", None
     # D_80147CFC PanelSortItem[65] (0x80147CFC..0x80148008)
     if 0x80147CFC <= addr < 0x80148008:
         idx, sub = divmod(addr - 0x80147CFC, 0x0C)
@@ -882,6 +884,94 @@ def _sdk_names(root: Path) -> list[str]:
     return sorted(names)
 
 
+_EMI_CONST_CACHE: dict[Path, dict[str, int]] = {}
+_FIRST_DATA_DEF = re.compile(
+    r"(?:^|\n)(?:(?:static|const|volatile)\s+)*([A-Za-z_]\w*)\s+([A-Za-z_]\w*)(?:\[[^\]]*\])?(?:\s+ALIGNED\(\d+\))?\s*=\s*(\{[^;]*|\S[^;]*);",
+    re.S,
+)
+_AREA_MODULE_ID = re.compile(
+    r"^\s*(?:\{\s*)*AREA_MODULE_ID\(\s*(0[xX][0-9A-Fa-f]+|\d+)\s*\)"
+)
+_LEADING_INT_OR_CONST = re.compile(
+    r"^\s*(?:\{\s*)*(0[xX][0-9A-Fa-f]+|\d+|[A-Z][A-Z0-9_]+)[uUlL]*\b"
+)
+_LEADING_4_BYTES = re.compile(
+    r"^\s*\{\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*,\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*,\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*,\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*"
+)
+_NON_DATA_KEYWORDS = frozenset(
+    (
+        "return",
+        "typedef",
+        "enum",
+        "struct",
+        "union",
+        "if",
+        "while",
+        "for",
+        "switch",
+        "else",
+    )
+)
+
+
+def _emi_constants(root: Path) -> dict[str, int]:
+    """Read integer enum and macro constants from ``include/sys/emi.h``."""
+    cached = _EMI_CONST_CACHE.get(root)
+    if cached is not None:
+        return cached
+    consts: dict[str, int] = {}
+    emi_h = root / "include/sys/emi.h"
+    if emi_h.is_file():
+        text = emi_h.read_text(errors="replace")
+        for m in re.finditer(
+            r"\b([A-Z][A-Z0-9_]+)\s*=\s*(0[xX][0-9A-Fa-f]+|\d+)", text
+        ):
+            consts[m.group(1)] = int(m.group(2), 0)
+        for m in re.finditer(
+            r"#define\s+([A-Z][A-Z0-9_]+)\s+(0[xX][0-9A-Fa-f]+|\d+)", text
+        ):
+            consts[m.group(1)] = int(m.group(2), 0)
+    _EMI_CONST_CACHE[root] = consts
+    return consts
+
+
+def _extract_module_id(
+    root: Path, src_dir: str, rows: list[tuple[int, str, str]]
+) -> int | None:
+    """Extract the leading u32 module id from the first subsegment's C prologue."""
+    if not rows:
+        return None
+    _, kind0, name0 = rows[0]
+    if kind0 == "bin":
+        return None
+    cpath = root / f"{source_stem(src_dir, name0)}.c"
+    if not cpath.is_file():
+        return None
+    text = re.sub(r"/\*.*?\*/", "", cpath.read_text(errors="replace"), flags=re.S)
+    text = re.sub(r"//[^\n]*", "", text)
+    consts = _emi_constants(root)
+    for m in _FIRST_DATA_DEF.finditer(text):
+        typ, _, init = m.group(1), m.group(2), m.group(3)
+        if typ in _NON_DATA_KEYWORDS:
+            continue
+        am = _AREA_MODULE_ID.match(init)
+        if am:
+            return 52 + int(am.group(1), 0)
+        if typ in ("u8", "s8", "char"):
+            bm = _LEADING_4_BYTES.match(init)
+            if bm:
+                b = [int(bm.group(i), 0) & 0xFF for i in range(1, 5)]
+                return b[0] | (b[1] << 8) | (b[2] << 16) | (b[3] << 24)
+        vm = _LEADING_INT_OR_CONST.match(init)
+        if vm:
+            tok = vm.group(1)
+            if tok in consts:
+                return consts[tok]
+            if tok[0].isdigit():
+                return int(tok, 0)
+    return None
+
+
 def _describe_image(
     root: Path, target: str, manifest, tables: dict
 ) -> dict[str, object]:
@@ -940,6 +1030,7 @@ def _describe_image(
         "id": target,
         "imports": imports,
         "load": rows[0][0],
+        "module_id": _extract_module_id(root, src_dir, rows),
         "ptr_aliases": _image_ptr_aliases(root, units, data, imports),
         "subsegments": _subsegments(document),
         "units": units,
@@ -988,6 +1079,28 @@ def _check_scenario_handlers(images: list[dict[str, object]]) -> None:
         raise ValueError("\n".join(errors))
 
 
+def _boss_overlay_imports(
+    root: Path,
+    img: dict[str, object],
+    boss_funcs_by_addr: dict[int, list[str]],
+) -> list[list[object]]:
+    """Return ``[[addr, name, providing_images], ...]`` for boss-overlay hooks referenced by ``img``."""
+    refs: dict[int, str] = {}
+    for unit in img.get("units", ()):  # type: ignore[union-attr]
+        path = root / str(unit["file"])  # type: ignore[index]
+        if not path.is_file():
+            continue
+        text = path.read_text(errors="replace")
+        for match in BOSS_FUNC_SYM.finditer(text):
+            addr = int(match.group(2), 16)
+            if addr in boss_funcs_by_addr:
+                refs.setdefault(addr, match.group(1))
+    return [
+        [addr, name, boss_funcs_by_addr[addr]]
+        for addr, name in sorted(refs.items(), key=lambda kv: (kv[0], kv[1]))
+    ]
+
+
 def build_manifest(root: Path) -> dict[str, object]:
     """Build the complete port manifest dictionary."""
     tables = load(root)
@@ -1001,21 +1114,38 @@ def build_manifest(root: Path) -> dict[str, object]:
     # Deduplicate overlay imports that are already present in any image's
     # exported funcs/data or in the resident images' imports.
     known: set[tuple[int, str]] = set()
+    boss_providers: dict[int, set[str]] = {}
     for img in images:
+        img_id = str(img["id"])
+        is_boss = img_id.startswith("emi/boss/")
         for addr, _, name in img["funcs"]:  # type: ignore[union-attr]
             known.add((addr, name))
+            if is_boss:
+                boss_providers.setdefault(int(addr), set()).add(img_id)
         for addr, name, _ in img["data"]:  # type: ignore[union-attr]
             known.add((addr, name))
-        if img["id"] in ("exe/slus_004_22", "emi/etc/game/00"):
+        if img_id in ("exe/slus_004_22", "emi/etc/game/00"):
             for addr, name in img["imports"]:  # type: ignore[union-attr]
                 known.add((addr, name))
+    boss_funcs_by_addr = {addr: sorted(ids) for addr, ids in boss_providers.items()}
     for img in images:
-        if img["id"] not in ("exe/slus_004_22", "emi/etc/game/00"):
+        img_id = str(img["id"])
+        if img_id not in ("exe/slus_004_22", "emi/etc/game/00"):
             img["imports"] = [
                 pair
                 for pair in img["imports"]  # type: ignore[union-attr]
                 if (pair[0], pair[1]) not in known
             ]
+        if img_id in BOSS_IMPORT_CONSUMERS:
+            boss_imports = _boss_overlay_imports(root, img, boss_funcs_by_addr)
+            seen = {(int(row[0]), str(row[1])) for row in boss_imports}
+            merged: list[list[object]] = [
+                pair
+                for pair in img["imports"]  # type: ignore[union-attr]
+                if (int(pair[0]), str(pair[1])) not in seen
+            ]
+            merged.extend(boss_imports)
+            img["imports"] = sorted(merged, key=lambda r: (int(r[0]), str(r[1])))
     return {
         "aliases": _aliases(root, tables),
         "code_trampolines": _code_trampolines(root),
@@ -1026,11 +1156,101 @@ def build_manifest(root: Path) -> dict[str, object]:
     }
 
 
+def _compact(value: object) -> str:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"))
+
+
+def _format_dict_entries(d: dict[str, object], indent: str) -> list[str]:
+    if not d:
+        return ["{}"]
+    inner = indent + "  "
+    keys = sorted(d)
+    lines = ["{"]
+    for idx, k in enumerate(keys):
+        comma = "," if idx + 1 < len(keys) else ""
+        lines.append(f"{inner}{_compact(k)}:{_compact(d[k])}{comma}")
+    lines.append(f"{indent}}}")
+    return lines
+
+
+def _format_list_items(items: list[object], indent: str) -> list[str]:
+    if not items:
+        return ["[]"]
+    inner = indent + "  "
+    lines = ["["]
+    for idx, item in enumerate(items):
+        comma = "," if idx + 1 < len(items) else ""
+        lines.append(f"{inner}{_compact(item)}{comma}")
+    lines.append(f"{indent}]")
+    return lines
+
+
+def _format_image(img: dict[str, object], indent: str) -> list[str]:
+    inner = indent + "  "
+    keys = sorted(img)
+    lines = ["{"]
+    multiline_fields = {
+        "data",
+        "funcs",
+        "imports",
+        "ptr_aliases",
+        "subsegments",
+        "units",
+    }
+    for idx, k in enumerate(keys):
+        comma = "," if idx + 1 < len(keys) else ""
+        v = img[k]
+        if k in multiline_fields and isinstance(v, list) and v:
+            sub = _format_list_items(v, inner)
+            lines.append(f"{inner}{_compact(k)}:{sub[0]}")
+            lines.extend(sub[1:-1])
+            lines.append(f"{sub[-1]}{comma}")
+        elif k in multiline_fields and isinstance(v, dict) and v:
+            sub = _format_dict_entries(v, inner)
+            lines.append(f"{inner}{_compact(k)}:{sub[0]}")
+            lines.extend(sub[1:-1])
+            lines.append(f"{sub[-1]}{comma}")
+        else:
+            lines.append(f"{inner}{_compact(k)}:{_compact(v)}{comma}")
+    lines.append(f"{indent}}}")
+    return lines
+
+
+def format_manifest(manifest: dict[str, object]) -> str:
+    """Serialize the port manifest as deterministic, merge-friendly multi-line JSON."""
+    keys = sorted(manifest)
+    lines = ["{"]
+    for idx, k in enumerate(keys):
+        comma = "," if idx + 1 < len(keys) else ""
+        v = manifest[k]
+        if k == "images" and isinstance(v, list) and v:
+            lines.append(f'  "{k}":[')
+            for i_idx, img in enumerate(v):
+                i_comma = "," if i_idx + 1 < len(v) else ""
+                sub = _format_image(img, "    ")  # type: ignore[arg-type]
+                lines.append(f"    {sub[0]}")
+                lines.extend(sub[1:-1])
+                lines.append(f"{sub[-1]}{i_comma}")
+            lines.append(f"  ]{comma}")
+        elif isinstance(v, dict) and v:
+            sub = _format_dict_entries(v, "  ")
+            lines.append(f'  "{k}":{sub[0]}')
+            lines.extend(sub[1:-1])
+            lines.append(f"{sub[-1]}{comma}")
+        elif isinstance(v, list) and v:
+            sub = _format_list_items(v, "  ")
+            lines.append(f'  "{k}":{sub[0]}')
+            lines.extend(sub[1:-1])
+            lines.append(f"{sub[-1]}{comma}")
+        else:
+            lines.append(f'  "{k}":{_compact(v)}{comma}')
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
 def render_manifest(root: Path) -> str:
-    """Serialize the port manifest as compact, deterministic JSON."""
-    return (
-        json.dumps(build_manifest(root), sort_keys=True, separators=(",", ":")) + "\n"
-    )
+    """Serialize the port manifest as deterministic multi-line JSON."""
+    return format_manifest(build_manifest(root))
 
 
 def main() -> int:
@@ -1046,7 +1266,7 @@ def main() -> int:
     root = repo_layout().root
     output = args.output if args.output.is_absolute() else root / args.output
     manifest = build_manifest(root)
-    text = json.dumps(manifest, sort_keys=True, separators=(",", ":")) + "\n"
+    text = format_manifest(manifest)
     if args.check:
         missing = _check_grown_span_coverage(
             root,

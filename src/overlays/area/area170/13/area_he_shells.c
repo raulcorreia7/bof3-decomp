@@ -404,7 +404,7 @@ MATCH s32 Area_HeShellsStepHook(s32 x, s32 y) {
     return 0;
 }
 
-MATCH static s32 func_801F5698(void) {
+MATCH s32 func_801F5698(void) {
     s8* flags;
 
     Game_SetScriptActive();
@@ -420,7 +420,7 @@ MATCH static void Area_HeShellsSetEventFlag103(void) {
     SYS_SetFlag(g_SaveData.scene_event_flags, 103);
 }
 
-MATCH static void func_801F5708(void) {
+MATCH void func_801F5708(void) {
     Actor* work;
     s32    request;
 

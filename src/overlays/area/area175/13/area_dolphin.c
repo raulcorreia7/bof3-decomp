@@ -254,7 +254,7 @@ MATCH static void func_801F431C(void) {
     }
 }
 
-MATCH static void func_801F439C(void) {
+MATCH void func_801F439C(void) {
     AreaLoad* bank;
     u8**      table;
     u8*       row;
@@ -302,7 +302,7 @@ MATCH s32 Area_FairyVillageCheckEventCell(u16 handler_x, u16 handler_y) {
     return 0;
 }
 
-MATCH static void func_801F4594(Actor* actor) {
+MATCH void func_801F4594(Actor* actor) {
     actor->header.mode   = 4;
     actor->move_mode     = 2;
     actor->script_index  = 0xD;

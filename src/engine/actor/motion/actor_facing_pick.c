@@ -221,13 +221,13 @@ MATCH void Actor_RunAttach(void* work_index) {
     if (actor->timer == 0) {
         actor->active_flags |= 0x20;
         actor              = SELF(Actor);
-        actor->pos.x.fixed = g_ActorPool.all[index].pos.x.fixed;
-        actor->pos.y.fixed = g_ActorPool.all[index].pos.y.fixed;
-        actor->pos.z.fixed = g_ActorPool.all[index].pos.z.fixed;
+        actor->pos.x.fixed = g_Actors[index].pos.x.fixed;
+        actor->pos.y.fixed = g_Actors[index].pos.y.fixed;
+        actor->pos.z.fixed = g_Actors[index].pos.z.fixed;
         if (actor->vars[3] != 0xA) {
-            actor->angle.x = g_ActorPool.all[index].angle.x;
-            actor->angle.y = g_ActorPool.all[index].angle.y;
-            actor->angle.z = g_ActorPool.all[index].angle.z;
+            actor->angle.x = g_Actors[index].angle.x;
+            actor->angle.y = g_Actors[index].angle.y;
+            actor->angle.z = g_Actors[index].angle.z;
         }
         Area_GetRoutePointOffset(delta, LOBU(SELF(Actor)->args[1]));
         actor = SELF(Actor);

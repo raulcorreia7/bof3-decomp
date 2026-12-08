@@ -26,7 +26,7 @@ Callback g_SceneStateHandlers[28] ALIGNED(4)     = {
     (Callback)Scene_RunGuardBribe,        (Callback)Scene_RunWalletEvent,
     (Callback)Scene_RunManorAlarm,        (Callback)Scene_RunManorRest};
 /* D_801FE304 */
-SceneActorCallback g_SceneManorActorHandlers[30] ALIGNED(4) = {
+SceneActorCallback g_SceneManorActorHandlers[27] ALIGNED(4) = {
     (SceneActorCallback)Scene_ModeIdle_801FD0C4,  (SceneActorCallback)Scene_BeginManorShop,
     (SceneActorCallback)Scene_BeginWoodsShop,     (SceneActorCallback)Scene_ModeIdle_801FD15C,
     (SceneActorCallback)Scene_BeginWallClimb,     (SceneActorCallback)Scene_BeginSideClimb,
@@ -40,5 +40,16 @@ SceneActorCallback g_SceneManorActorHandlers[30] ALIGNED(4) = {
     (SceneActorCallback)Scene_OpenManorShop,      (SceneActorCallback)Scene_BeginManorZenny,
     (SceneActorCallback)Scene_ReturnManorWallet,  (SceneActorCallback)Scene_TakeManorWallet,
     (SceneActorCallback)Scene_MarkAlarmCleared,   (SceneActorCallback)Scene_DistractManorGuard,
-    (SceneActorCallback)Scene_BeginManorRest,     (SceneActorCallback)Party_JoinRei,
-    (SceneActorCallback)Scene_RemoveRei,          (SceneActorCallback)Scene_RemoveReiTeepo};
+    (SceneActorCallback)Scene_BeginManorRest,
+};
+
+/* D_801FE370 */
+Callback g_Scenario02RunHandlers[1] = {
+    Party_JoinRei,
+};
+
+/* D_801FE374 */
+Callback g_Scenario02DispatchHandlers[2] = {
+    Scene_RemoveRei,
+    Scene_RemoveReiTeepo,
+};

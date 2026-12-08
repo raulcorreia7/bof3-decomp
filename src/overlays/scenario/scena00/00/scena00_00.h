@@ -173,4 +173,7 @@ s8   Scene_SkipMineTrigger(s32 x, s32 y);
 
 extern ScenarioHandlers g_Scenario00Handlers;
 
+/* D_801FCA88 */
+extern Callback g_Scenario00RunHandlers[];
+
 #endif

@@ -358,56 +358,6 @@ extern FloorDamageColors          g_PartyFloorDamageColors;
 extern FloorDamages               g_PartyFloorDamages;
 /* D_80196014 */
 extern PaletteColors              g_PartyDamageColors;
-extern u8                         D_801F1294; /* 0x801F1294 */
-extern u8                         D_801F12C8; /* 0x801F12C8 */
-extern u8                         D_801F1318; /* 0x801F1318 */
-extern u8                         D_801F13B8; /* 0x801F13B8 */
-extern u8                         D_801F1444; /* 0x801F1444 */
-extern u8                         D_801F1484; /* 0x801F1484 */
-extern u8                         D_801F14C4; /* 0x801F14C4 */
-extern u8                         D_801F14F8; /* 0x801F14F8 */
-extern u8                         D_801F1538; /* 0x801F1538 */
-extern u8                         D_801F1578; /* 0x801F1578 */
-extern u8                         D_801F15B8; /* 0x801F15B8 */
-extern u8                         D_801F15F8; /* 0x801F15F8 */
-extern u8                         D_801F2C68; /* 0x801F2C68 */
-extern u8                         D_801F2D28; /* 0x801F2D28 */
-extern u8                         D_801F2D38; /* 0x801F2D38 */
-extern u8                         D_801F2D48; /* 0x801F2D48 */
-extern u8                         D_801F2D50; /* 0x801F2D50 */
-extern u8                         D_801F2D70; /* 0x801F2D70 */
-extern u8                         D_801F2DA0; /* 0x801F2DA0 */
-extern u8                         D_801F2DA8; /* 0x801F2DA8 */
-extern u8                         D_801F2DC4; /* 0x801F2DC4 */
-extern u8                         D_801F2DE0; /* 0x801F2DE0 */
-extern u8                         D_801F2E68; /* 0x801F2E68 */
-extern u8                         D_801F2E94; /* 0x801F2E94 */
-extern u8                         D_801F2F08; /* 0x801F2F08 */
-extern u8                         D_801F2F34; /* 0x801F2F34 */
-extern u8                         D_801F3140; /* 0x801F3140 */
-extern u8                         D_801F3184; /* 0x801F3184 */
-extern u8                         D_801F346C; /* 0x801F346C */
-extern u8                         D_801F35BC; /* 0x801F35BC */
-extern u8                         D_801F3A34; /* 0x801F3A34 */
-extern u8                         D_801F3AA4; /* 0x801F3AA4 */
-extern u8                         D_801F3ADC; /* 0x801F3ADC */
-extern u8                         D_801F3B20; /* 0x801F3B20 */
-extern u8                         D_801F3B9C; /* 0x801F3B9C */
-extern u8                         D_801F3BEC; /* 0x801F3BEC */
-extern u8                         D_801F3C9C; /* 0x801F3C9C */
-extern u8                         D_801F3E00; /* 0x801F3E00 */
-extern u8                         D_801F3F24; /* 0x801F3F24 */
-extern u8                         D_801F3F48; /* 0x801F3F48 */
-extern u8                         D_801F3F70; /* 0x801F3F70 */
-extern u8                         D_801F3FF4; /* 0x801F3FF4 */
-extern u8                         D_801F4168; /* 0x801F4168 */
-extern u8                         D_801F4230; /* 0x801F4230 */
-extern u8                         D_801F4250; /* 0x801F4250 */
-extern u8                         D_801F4288; /* 0x801F4288 */
-extern u8                         D_801F439C; /* 0x801F439C */
-extern u8                         D_801F4594; /* 0x801F4594 */
-extern u8                         D_801F45E4; /* 0x801F45E4 */
-extern u8                         D_801F4674; /* 0x801F4674 */
 extern u8                         D_801F4C48; /* 0x801F4C48 */
 extern u8                         D_801F4CC8; /* 0x801F4CC8 */
 extern u8                         D_801F4D04; /* 0x801F4D04 */
@@ -416,50 +366,8 @@ extern u8                         D_801F4DA0; /* 0x801F4DA0 */
 extern u8                         D_801F4DA4; /* 0x801F4DA4 */
 extern u8                         D_801F4DD4; /* 0x801F4DD4 */
 extern u8                         D_801F4DE0; /* 0x801F4DE0 */
-extern u8                         D_801F5698; /* 0x801F5698 */
-extern u8                         D_801F56E0; /* 0x801F56E0 */
-extern u8                         D_801F5708; /* 0x801F5708 */
-extern u8                         D_801F58F4; /* 0x801F58F4 */
 extern u8                         D_801F591C; /* 0x801F591C */
-extern u8                         D_801F599C; /* 0x801F599C */
-extern u8                         D_801F5EBC; /* 0x801F5EBC */
 extern u8                         D_801F64E8; /* 0x801F64E8 */
-extern u8                         D_801F6D80; /* 0x801F6D80 */
-extern u8                         D_801F6D84; /* 0x801F6D84 */
-extern u8                         D_801F6DE4; /* 0x801F6DE4 */
-extern u8                         D_801F6DE8; /* 0x801F6DE8 */
-extern u8                         D_801F9DC8; /* 0x801F9DC8 */
-extern u8                         D_801F9DCC; /* 0x801F9DCC */
-extern u8                         D_801FA234; /* 0x801FA234 */
-extern u8                         D_801FA23C; /* 0x801FA23C */
-extern u8                         D_801FAF60; /* 0x801FAF60 */
-extern u8                         D_801FAF84; /* 0x801FAF84 */
-extern u8                         D_801FBFC8; /* 0x801FBFC8 */
-extern u8                         D_801FBFE8; /* 0x801FBFE8 */
-extern u8                         D_801FC488; /* 0x801FC488 */
-extern u8                         D_801FC4BC; /* 0x801FC4BC */
-extern u8                         D_801FCA88; /* 0x801FCA88 */
-extern u8                         D_801FD03C; /* 0x801FD03C */
-extern u8                         D_801FD044; /* 0x801FD044 */
-extern u8                         D_801FD24C; /* 0x801FD24C */
-extern u8                         D_801FD274; /* 0x801FD274 */
-extern u8                         D_801FD67C; /* 0x801FD67C */
-extern u8                         D_801FD6A8; /* 0x801FD6A8 */
-extern u8                         D_801FDFAC; /* 0x801FDFAC */
-extern u8                         D_801FDFB4; /* 0x801FDFB4 */
-extern u8                         D_801FE364; /* 0x801FE364 */
-extern u8                         D_801FE370; /* 0x801FE370 */
-extern u8                         D_801FE374; /* 0x801FE374 */
-extern u8                         D_801FE49C; /* 0x801FE49C */
-extern u8                         D_801FE4C4; /* 0x801FE4C4 */
-extern u8                         D_801FE4F4; /* 0x801FE4F4 */
-extern u8                         D_801FE52C; /* 0x801FE52C */
-extern u8                         D_801FE724; /* 0x801FE724 */
-extern u8                         D_801FE734; /* 0x801FE734 */
-extern u8                         D_801FE9B0; /* 0x801FE9B0 */
-extern u8                         D_801FE9C8; /* 0x801FE9C8 */
-extern u8                         D_801FE9CC; /* 0x801FE9CC */
-extern u8                         D_801FE9E8; /* 0x801FE9E8 */
 
 void func_80117004(void);
 void func_80117610(void);
@@ -813,6 +721,61 @@ void  Fishing_RunShopStep(void);
 void  Fishing_RunSceneFrame(void);
 void  func_801E3E88(void);
 s32   func_801F2C04(void);
+void  func_801F1294(void);
+void  func_801F12C8(void);
+void  func_801F1318(void);
+void  func_801F13B8(void);
+void  func_801F1444(void);
+void  func_801F1484(void);
+void  func_801F14C4(void);
+void  func_801F14F8(void);
+void  func_801F1538(void);
+void  func_801F1578(void);
+void  func_801F15B8(void);
+void  func_801F15F8(void);
+void  func_801F2C68(void);
+void  func_801F2D28(void);
+void  func_801F2D38(void);
+void  func_801F2D48(void);
+void  func_801F2D50(void);
+void  func_801F2D70(void);
+void  func_801F2DA0(void);
+void  func_801F2DA8(void);
+void  func_801F2DC4(void);
+void  func_801F2DE0(void);
+void  func_801F2E68(void);
+void  func_801F2E94(void);
+void  func_801F2F08(void);
+void  func_801F2F34(void);
+void  func_801F3140(void);
+void  func_801F3184(void);
+void  func_801F346C(void);
+void  func_801F35BC(void);
+void  func_801F3A34(void);
+void  func_801F3AA4(void);
+void  func_801F3ADC(void);
+void  func_801F3B20(void);
+void  func_801F3B9C(void);
+void  func_801F3BEC(void);
+void  func_801F3C9C(void);
+void  func_801F3E00(void);
+void  func_801F3F24(void);
+void  func_801F3F48(void);
+void  func_801F3F70(void);
+void  func_801F3FF4(void);
+void  func_801F4168(void);
+void  func_801F4230(void);
+void  func_801F4250(void);
+void  func_801F4288(void);
+void  func_801F439C(void);
+void  func_801F4594(void);
+void  func_801F4674(void);
+void  func_801F5698(void);
+void  func_801F56E0(void);
+void  func_801F5708(void);
+void  func_801F58F4(void);
+void  func_801F599C(void);
+void  func_801F5EBC(void);
 void  func_801F2C18(void);
 void  func_801F2C1C(void);
 void  func_801F2C30(void);
@@ -1126,22 +1089,84 @@ void Area_FillWideWalkCells(s16 from_x, s16 from_y, s16 to_x, s16 to_y);
 #define AREA_CELL_BLOCKED(x, y) Area_CellIsBlocked((x), (y))
 
 extern ScenarioHandlers g_Scenario00Handlers; /* 0x801FC9FC */
+/* D_801FCA88 */
+extern Callback         g_Scenario00RunHandlers[];
 extern ScenarioHandlers g_Scenario01Handlers; /* 0x801FE288 */
+/* D_801FE364 */
+extern Callback         g_Scenario01RunHandlers[];
+/* D_801FE370 */
+extern Callback         g_Scenario01DispatchHandlers[];
 extern ScenarioHandlers g_Scenario02Handlers; /* 0x801FE274 */
+/* D_801FE370 */
+extern Callback         g_Scenario02RunHandlers[];
+/* D_801FE374 */
+extern Callback         g_Scenario02DispatchHandlers[];
 extern ScenarioHandlers g_Scenario03Handlers; /* 0x801FCFC0 */
+/* D_801FD03C */
+extern Callback         g_Scenario03RunHandlers[];
+/* D_801FD044 */
+extern Callback         g_Scenario03DispatchHandlers[];
 extern ScenarioHandlers g_Scenario04Handlers; /* 0x801FA1F0 */
+/* D_801FA234 */
+extern Callback         g_Scenario04RunHandlers[];
+/* D_801FA23C */
+extern Callback         g_Scenario04DispatchHandlers[];
 extern ScenarioHandlers g_Scenario05Handlers; /* 0x801FD5C8 */
+/* D_801FD67C */
+extern Callback         g_Scenario05RunHandlers[];
+/* D_801FD6A8 */
+extern Callback         g_Scenario05DispatchHandlers[];
 extern ScenarioHandlers g_Scenario06Handlers; /* 0x801FE3C4 */
+/* D_801FE49C */
+extern Callback         g_Scenario06RunHandlers[];
+/* D_801FE4C4 */
+extern Callback         g_Scenario06DispatchHandlers[];
 extern ScenarioHandlers g_Scenario07Handlers; /* 0x801FDDFC */
+/* D_801FDFAC */
+extern Callback         g_Scenario07RunHandlers[];
+/* D_801FDFB4 */
+extern Callback         g_Scenario07DispatchHandlers[];
 extern ScenarioHandlers g_Scenario08Handlers; /* 0x801FE950 */
+/* D_801FE9CC */
+extern Callback         g_Scenario08RunHandlers[];
+/* D_801FE9E8 */
+extern Callback         g_Scenario08DispatchHandlers[];
 extern ScenarioHandlers g_Scenario09Handlers; /* 0x801FE3CC */
+/* D_801FE4F4 */
+extern Callback         g_Scenario09RunHandlers[];
+/* D_801FE52C */
+extern Callback         g_Scenario09DispatchHandlers[];
 extern ScenarioHandlers g_Scenario10Handlers; /* 0x801FE880 */
+/* D_801FE9B0 */
+extern Callback         g_Scenario10RunHandlers[];
+/* D_801FE9C8 */
+extern Callback         g_Scenario10DispatchHandlers[];
 extern ScenarioHandlers g_Scenario11Handlers; /* 0x801FAEDC */
+/* D_801FAF60 */
+extern Callback         g_Scenario11RunHandlers[];
+/* D_801FAF84 */
+extern Callback         g_Scenario11DispatchHandlers[];
 extern ScenarioHandlers g_Scenario12Handlers; /* 0x801FD1A4 */
+/* D_801FD24C */
+extern Callback         g_Scenario12RunHandlers[];
+/* D_801FD274 */
+extern Callback         g_Scenario12DispatchHandlers[];
 extern ScenarioHandlers g_Scenario13Handlers; /* 0x801FBF34 */
+/* D_801FBFC8 */
+extern Callback         g_Scenario13RunHandlers[];
+/* D_801FBFE8 */
+extern Callback         g_Scenario13DispatchHandlers[];
 /* D_801FC404 */
 extern ScenarioHandlers g_Scenario14Handlers; /* 0x801FC404 */
+/* D_801FC488 */
+extern Callback         g_Scenario14RunHandlers[];
+/* D_801FC4BC */
+extern Callback         g_Scenario14DispatchHandlers[];
 extern ScenarioHandlers g_Scenario15Handlers; /* 0x801FE5F4 */
+/* D_801FE724 */
+extern Callback         g_Scenario15RunHandlers[];
+/* D_801FE734 */
+extern Callback         g_Scenario15DispatchHandlers[];
 extern ScenarioHandlers g_Scenario16Handlers; /* 0x801F8538 */
 /* D_801F8570 */
 extern Callback         g_Scenario16RunHandlers[];
@@ -1149,10 +1174,22 @@ extern Callback         g_Scenario16RunHandlers[];
 extern Callback         g_Scenario16DispatchHandlers[];
 /* D_801F9728 */
 extern ScenarioHandlers g_Scenario17Handlers; /* 0x801F9728 */
+/* D_801F9DC8 */
+extern Callback         g_Scenario17RunHandlers[];
+/* D_801F9DCC */
+extern Callback         g_Scenario17DispatchHandlers[];
 /* D_801F6D58 */
 extern ScenarioHandlers g_Scenario18Handlers; /* 0x801F6D58 */
+/* D_801F6D80 */
+extern Callback         g_Scenario18RunHandlers[];
+/* D_801F6D84 */
+extern Callback         g_Scenario18DispatchHandlers[];
 /* D_801F6DBC */
 extern ScenarioHandlers g_Scenario19Handlers; /* 0x801F6DBC */
+/* D_801F6DE4 */
+extern Callback         g_Scenario19RunHandlers[];
+/* D_801F6DE8 */
+extern Callback         g_Scenario19DispatchHandlers[];
 
 #define AREA_DISPATCH_TIDAL_CAVES(on_tidal_caves, on_other)         \
     if (LOHU(g_GameArea.area_id) == AREA_ID_TIDAL_CAVES_ENTRANCE) { \

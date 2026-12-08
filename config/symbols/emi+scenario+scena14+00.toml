@@ -61,4 +61,6 @@ g_EdenReplyOrder = { addr = 0x801FC454, source = "Party member priority order fo
 g_EdenIntroMessages = { addr = 0x801FC458, source = "Area message IDs paired with g_EdenIntroOrder for the first Eden reaction." }
 g_EdenReplyMessages = { addr = 0x801FC460, source = "Area message IDs paired with g_EdenReplyOrder for the second Eden reaction." }
 g_SceneActorDispatch = { addr = 0x801FC468, source = "scenario actor dispatch table" }
+g_Scenario14RunHandlers = { addr = 0x801FC488, source = "The 13-entry run callback table of scenario 14: D_801CD4C0[14] points at it." }
+g_Scenario14DispatchHandlers = { addr = 0x801FC4BC, source = "The 1-entry dispatch callback table of scenario 14: D_801CD510[14] points at it." }
 g_SceneActorSlot = { addr = 0x801FC4C0, source = "Active spawned actor slot index tracked across scena14 cutscenes." }

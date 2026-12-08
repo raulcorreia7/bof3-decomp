@@ -10,7 +10,7 @@ BattleIconPalette g_BattleIconPalette = {
     0x08, 0x09, 0x08, 0x09, 0x08, 0x08, 0x08,
 };
 
-static u32 s_gap_801D0C6C = 0x2F;
+char D_801D0C6C[4] = "/";
 
 char D_801D0C70[] = ":";
 

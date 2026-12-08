@@ -19,22 +19,21 @@ SceneActorCallback g_SceneActorDispatch[15] ALIGNED(4) = {(SceneActorCallback)(v
 /* D_801FD228 */
 u8                 g_SceneTriggerCells[20] ALIGNED(4)  = {0x88, 0x09, 0x59, 0x87, 0x02, 0x88, 0x09, 0x5A, 0x87, 0x02,
                                                           0x88, 0x09, 0x5B, 0x87, 0x02, 0xBC, 0x0F, 0x3B, 0x01, 0x02};
-s8 (*g_SceneTriggerHandlers[19])(void) ALIGNED(4) = {(s8 (*)(void))(void (*)(void))Scene_CheckBoostConsole,
-                                                     (s8 (*)(void))(void (*)(void))Scene_CheckBoostConsole,
-                                                     (s8 (*)(void))(void (*)(void))Scene_CheckBoostConsole,
-                                                     (s8 (*)(void))(void (*)(void))Scene_ToggleShipSwitch,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinAdultNinaMomo,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinAdultNina,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinMomo,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinAdultNinaMomo_801FCEB4,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinMomoWithGarr,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinMomo_801FCF44,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinMomoPeco,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinPeco,
-                                                     (s8 (*)(void))(void (*)(void))Scene_JoinReiGarr,
-                                                     (s8 (*)(void))(void (*)(void))Party_JoinGarrMomo,
-                                                     (s8 (*)(void))(void (*)(void))Scene_RemoveRei,
-                                                     (s8 (*)(void))(void (*)(void))Scene_RemoveGarr,
-                                                     (s8 (*)(void))(void (*)(void))Scene_RemovePeco,
-                                                     (s8 (*)(void))(void (*)(void))Scene_RemoveMomo,
-                                                     (s8 (*)(void))(void (*)(void))Scene_RemoveAdultNina};
+s8 (*g_SceneTriggerHandlers[4])(void) ALIGNED(4)       = {
+    (s8 (*)(void))(void (*)(void))Scene_CheckBoostConsole,
+    (s8 (*)(void))(void (*)(void))Scene_CheckBoostConsole,
+    (s8 (*)(void))(void (*)(void))Scene_CheckBoostConsole,
+    (s8 (*)(void))(void (*)(void))Scene_ToggleShipSwitch,
+};
+
+/* D_801FD24C */
+Callback g_Scenario12RunHandlers[10] = {
+    Scene_JoinAdultNinaMomo, Scene_JoinAdultNina,     Scene_JoinMomo,     Scene_JoinAdultNinaMomo_801FCEB4,
+    Scene_JoinMomoWithGarr,  Scene_JoinMomo_801FCF44, Scene_JoinMomoPeco, Scene_JoinPeco,
+    Scene_JoinReiGarr,       Party_JoinGarrMomo,
+};
+
+/* D_801FD274 */
+Callback g_Scenario12DispatchHandlers[5] = {
+    Scene_RemoveRei, Scene_RemoveGarr, Scene_RemovePeco, Scene_RemoveMomo, Scene_RemoveAdultNina,
+};

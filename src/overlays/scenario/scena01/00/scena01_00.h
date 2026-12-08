@@ -94,4 +94,9 @@ void Scene_RemoveRei(void);
 void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario01Handlers;
 
+/* D_801FE364 */
+extern Callback g_Scenario01RunHandlers[];
+/* D_801FE370 */
+extern Callback g_Scenario01DispatchHandlers[];
+
 #endif

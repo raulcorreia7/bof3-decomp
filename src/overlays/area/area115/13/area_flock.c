@@ -1,5 +1,6 @@
 /* The flock of birds and the world map clouds shared by the area overlays. */
 #include "area115_13.h"
+#include "overlays/area/shared/world_cloud.h"
 
 #include "overlays/area/shared/Area_DrawHUDBanner.inc.c"
 
@@ -18,7 +19,7 @@ MATCH static void Area_UpdateMode_801F45CC(void) {
 
 #include "overlays/area/shared/Area_StartCellActor.inc.c"
 
-MATCH static void func_801F4610(void) {
+MATCH static void func_801F4610(void){
     AREA_START_MAP_POINT_ACTOR(D_801F4D90)
 }
 
@@ -29,14 +30,27 @@ MATCH static void func_801F4610(void) {
 
 #include "overlays/area/shared/g_AreaFlockModeHandlers.inc.c"
 
-static u8 s_gap_801F5000[24] = {
-    0x00, 0x00, 0x00, 0xE0, 0x00, 0xE0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20,
-    0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x01, 0x01,
+/* D_801F5000 */
+Vec2U16 g_FlockVelocity[4] = {
+    {0x0000, 0xE000},
+    {0xE000, 0x0000},
+    {0x0000, 0x2000},
+    {0x2000, 0x0000},
+};
+/* D_801F5010 */
+u8 g_FlockScript[4][2] = {
+    {0x00, 0x00},
+    {0x00, 0x01},
+    {0x01, 0x00},
+    {0x01, 0x01},
 };
 
 /* D_801F5018 */
 Callback g_AreaMode2ModeHandlers[2] = {func_801F4610, Area_StepStreamSetDrawMode};
 
-static u8 s_gap_801F5020[10] = {
-    0x00, 0x50, 0x00, 0x00, 0xA0, 0xC0, 0x00, 0x00, 0x0A, 0x0C,
+/* D_801F5020 */
+WorldCloudTexture g_WorldMapCloudTexture = {
+    {0, 80, 0, 0},
+    {160, 192, 0, 0},
+    {10, 12},
 };

@@ -108,3 +108,5 @@ g_SceneFastTremorSteps = { addr = 0x801FD008, source = "two-step vertical tremor
 g_SceneActorDispatch = { addr = 0x801FD00C, source = "scenario actor dispatch table" }
 g_SceneWyndiaCellTriggers = { addr = 0x801FD030, source = "cell coordinate trigger entry for the Wyndia chapter" }
 g_SceneWyndiaCellHandlers = { addr = 0x801FD038, source = "callback table for Wyndia chapter cell triggers" }
+g_Scenario03RunHandlers = { addr = 0x801FD03C, source = "The 2-entry run callback table of scenario 03: D_801CD4C0[3] points at it." }
+g_Scenario03DispatchHandlers = { addr = 0x801FD044, source = "The 1-entry dispatch callback table of scenario 03: D_801CD510[3] points at it." }

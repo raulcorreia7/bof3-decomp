@@ -5,7 +5,7 @@
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(189);
 
-static void func_801F2DE0(void);
+void        func_801F2DE0(void);
 static void Area_CellSetTexture(s32 texture, POLY_FT4* prim);
 static void Area_DesertMapSkyFollow(void);
 static void Area_DesertMapSkyDraw(void);
@@ -56,7 +56,7 @@ MATCH void func_801F2C04(void) {
 /* Draws the visible band of the map: the two per-buffer lists of every grid row are emptied, then
  * each cell of the rotated band is projected, culled against the screen box, textured, and linked
  * into the list its row and the draw buffer select. */
-MATCH static void func_801F2DE0(void) {
+MATCH void func_801F2DE0(void) {
     u8*       base;
     u8*       next;
     s8*       rec;

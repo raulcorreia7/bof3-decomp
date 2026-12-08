@@ -194,4 +194,9 @@ void Party_RemoveGarr(void);
 void                    Scene_RunActorStep(void);
 void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario08Handlers;
+/* D_801FE9CC */
+extern Callback         g_Scenario08RunHandlers[];
+/* D_801FE9E8 */
+extern Callback         g_Scenario08DispatchHandlers[];
+
 #endif
