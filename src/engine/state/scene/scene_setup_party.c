@@ -18,7 +18,7 @@ MATCH s32 Scene_SetupParty(u32 scene) {
     s32  i;
     s32  j;
 
-    lists   = GAME_TILE_RUN(g_GameAreaId)->party_setups;
+    lists   = ((AreaLoad*)g_AreaLoads[g_GameAreaId])->scripts_14;
     ids     = lists[(u8)scene];
     count   = *ids & 0xF;
     command = *ids++;

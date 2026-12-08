@@ -250,7 +250,7 @@ typedef struct AreaLoad {
     /* 0x28 */ u8*       exit_counts; /* one count per exit list */
     /* 0x2C */ u8*       unk_2C;      /* 8-byte rows, no reader */
     /* 0x30 */ u8        last_exit;
-    u8                   pad_31;
+    /* 0x31 */ u8        last_run;
     /* 0x32 */ u8        flags;
     u8                   pad_33;
     /* 0x34 */ Callback* steps;

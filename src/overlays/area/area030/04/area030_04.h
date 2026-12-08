@@ -412,7 +412,8 @@ ASSERT_SIZE(FishingMessage, 0xC);
  * signed growth byte it folds into the bar. */
 typedef struct {
     u8* frames;
-    s32 growth;
+    s8  growth;
+    u8  pad_05[3];
 } FishingLureLabel;
 
 ASSERT_SIZE(FishingLureLabel, 0x8);
@@ -525,8 +526,7 @@ extern u8                    D_801E2748[];
 extern u8                    g_FishingManilloLabel[];
 /* D_801E28D0 */
 extern u8                    g_FishingUnknownLabel[];
-extern u8                    D_801E28F4[];
-extern s8                    D_801E28F8[];
+extern FishingLureLabel      D_801E28F4[4];
 /* D_801E2AB8 */
 extern u8                    g_FishingPullPatterns[];
 /* D_801E2AC8 */

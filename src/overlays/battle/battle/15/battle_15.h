@@ -533,10 +533,9 @@ typedef struct BattlePanelEquipTables {
     u8 slot_icons[8];
     u8 slot_categories[6];
     u8 pad_26[2];
-    u8 rest[0x3C];
 } BattlePanelEquipTables;
 
-ASSERT_SIZE(BattlePanelEquipTables, 0x64);
+ASSERT_SIZE(BattlePanelEquipTables, 0x28);
 
 extern BattlePanelEquipTables s_BattlePanelEquipTables;
 /* D_800B6F3C */

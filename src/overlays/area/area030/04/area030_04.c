@@ -5836,7 +5836,7 @@ MATCH static void Fishing_StepLabelSlots(void) {
     Fishing_UpdateButtonFlag();
     for (i = 0; i < 4; i++) {
         v    = D_801E31E0[i];
-        m    = (*(u8*)(*(u8**)(D_801E28F4 + i * 8) + v) & 0x7F);
+        m    = D_801E28F4[i].frames[v] & 0x7F;
         mode = 0;
         if (v != 0) {
             g_FishingTechTimers[i] = (g_FishingTechTimers[i] - 1);
@@ -5859,8 +5859,8 @@ MATCH static void Fishing_StepLabelSlots(void) {
         }
         if (mode == 1) {
             v = D_801E31E0[i];
-            if ((*(u8*)(*(u8**)(D_801E28F4 + i * 8) + v) & 0x80) != 0) {
-                grow  = D_801E28F8[i * 8];
+            if ((D_801E28F4[i].frames[v] & 0x80) != 0) {
+                grow  = D_801E28F4[i].growth;
                 limit = g_SpawnedActors[0].owner_slot;
                 span  = g_FishingLureRow->unk_0F;
                 if (grow + span >= limit) {

@@ -428,12 +428,12 @@ static u8               s_FishingLureState0[4] = {0x01, 0x00, 0x01, 0x80};
 static u8               s_FishingLureState1[4] = {0x01, 0x01, 0x80, 0x00};
 static u8               s_FishingLureState2[8] = {0x01, 0x01, 0x00, 0x01, 0x80, 0x00, 0x00, 0x00};
 static u8               s_FishingLureState3[8] = {0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x81, 0x00};
-/* Four lure label slots; D_801E28F4 and D_801E28F8 are byte views of a row. */
-static FishingLureLabel s_FishingLureLabels[4] = {
-    {s_FishingLureState0, 1},
-    {s_FishingLureState1, 2},
-    {s_FishingLureState2, 3},
-    {s_FishingLureState3, 4},
+/* Four lure label slots. */
+FishingLureLabel D_801E28F4[4] = {
+    {s_FishingLureState0, 1, {0, 0, 0}},
+    {s_FishingLureState1, 2, {0, 0, 0}},
+    {s_FishingLureState2, 3, {0, 0, 0}},
+    {s_FishingLureState3, 4, {0, 0, 0}},
 };
 /* Remaining lure-slot bytes: no reader names a row inside this block. */
 static u8 s_FishingLureTail[420] = {

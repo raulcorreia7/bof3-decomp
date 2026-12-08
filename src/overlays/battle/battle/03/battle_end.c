@@ -9,15 +9,15 @@ MATCH u8 Battle_RestoreItem(u32 counter_index, u32 packed_value) {
     char* counter_ptr;
     char  counter;
 
-    table_index   = (packed_value >> 6) & 0x3FCu;
-    counter_table = *(char**)((char*)g_ItemCategoryCounts + table_index);
+    table_index   = (packed_value >> 8) & BYTE_MASK;
+    counter_table = (char*)g_ItemCategoryCounts[table_index];
     counter_ptr   = counter_table + (counter_index & BYTE_MASK);
     counter       = *counter_ptr;
     if (counter == 'c') {
         return 1u;
     }
     *counter_ptr                           = counter + 1;
-    value_table                            = *(char**)((char*)g_ItemCategoryIds + table_index);
+    value_table                            = (char*)g_ItemCategoryIds[table_index];
     value_table[counter_index & BYTE_MASK] = packed_value;
     return 0u;
 }

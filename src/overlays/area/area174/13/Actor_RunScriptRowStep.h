@@ -5,7 +5,7 @@
 #define ACTOR_RUN_SCRIPT_ROW_STEP(NEXT_DIRECTION)                                                             \
     bank  = g_AreaLoads[g_GameAreaId];                                                                        \
     table = ((AreaLoad*)bank)->scripts;                                                                       \
-    row   = *(u8**)(table + g_ScriptState->script_index * 4);                                                 \
+    row   = ((u8**)table)[g_ScriptState->script_index];                                                       \
     if (SELF(Actor)->direction != row[g_ScriptState->cursor + 2]) {                                           \
         SELF(Actor)->direction = (NEXT_DIRECTION) & 7;                                                        \
         Area_MyriaRoomSetPose(D_801F6748[*(row + (u32)(g_ScriptState->cursor + 3))], SELF(Actor)->direction); \

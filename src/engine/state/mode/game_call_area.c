@@ -10,9 +10,9 @@ MATCH s8 Game_CallArea(s32 handler_x, s32 handler_y) {
     current = LOHU(g_GameAreaId);
     offset  = 0;
 scan_loop:
-    if (g_AreaHooks.bytes[offset] != current) {
+    if (((AreaHook*)((u8*)g_AreaHooks.rows + offset))->map != current) {
         count += 1;
-        offset += 8;
+        offset += sizeof(AreaHook);
         if (count < 28) {
             goto scan_loop;
         }
@@ -20,6 +20,6 @@ scan_loop:
     if (count == 28) {
         return 0;
     }
-    return (*(s8(**)(s32, s32, s32, s32))(&g_AreaHooks.bytes[(count * 8) + 4]))(handler_x & HALF_MASK,
-                                                                                handler_y & HALF_MASK, offset, current);
+    return ((s8 (*)(s32, s32, s32, s32))g_AreaHooks.rows[count].handler)(handler_x & HALF_MASK, handler_y & HALF_MASK,
+                                                                         offset, current);
 }

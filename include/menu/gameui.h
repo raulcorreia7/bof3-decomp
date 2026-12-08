@@ -372,7 +372,7 @@ extern u16      g_UIMessageRequest;
 extern u16      g_UIMessageChoiceTimer;
 extern u8       D_801490CF[];
 /* D_80181D98 */
-extern const u8 s_LoaderSceneBytes[168];
+extern const u8 s_LoaderSceneBytes[24];
 extern u8       D_80181D99;
 /* 0x80181EBA / 0x80181EBB: the sep_slot and sequence bytes of g_BGMTracks. Only the sites that share one
  * `id * 4` between calls or walk a byte offset keep them; typing those moves their bytes. */
