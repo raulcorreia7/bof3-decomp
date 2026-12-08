@@ -278,8 +278,6 @@ extern u32 D_1F80000C;
 /* Retail data below D_80145000 (one declaration each). */
 extern s32              D_80010004;
 extern EMIDecodeContext D_800327A0[];
-extern u8               D_800B0180;
-extern u8               D_800B2088;
 extern u8               D_800E3800;
 
 extern u8            D_80142CC0[];
@@ -681,7 +679,6 @@ extern void (*D_8018E7D4)(s16 voice);
 extern void (*D_8018E988)(s16 voice);
 extern s8                      D_8018E98C;
 extern u32                     D_80190C60; /* end of the BSS stup2 clears */
-extern u8                      D_80199558;
 extern u8                      D_801C839C[];
 extern u8                      D_801C839D[];
 /* D_801C83D8 */
@@ -691,11 +688,6 @@ extern u8*                     g_ItemCategoryCounts[];
 /* Ability elements and flags share a 16-bit mask in this image. */
 extern u16                     D_801CA71C;
 /* Not volatile: 37 matched SLUS readers keep the pointer in a register across a block (func_8015AD00 at +0xBC), and a volatile cell adds a reload there. */
-extern u8                      D_801D2F9C;
-extern u8                      D_801E27BC;
-extern u8                      D_801E8D14;
-extern u8                      D_801E9074;
-extern u8                      D_801EFD98;
 extern u8                      D_801EFEFC;
 extern u8                      D_801F016C;
 extern u8                      D_801F0488;
@@ -993,7 +985,15 @@ extern const BundleOpcodeCallback g_BundleRecordOpcodes
 extern u8  D_8017F90D;
 /* func_801A17A0 */
 s32        Actor_StartMessage(ScriptState* entry_record);
+void       func_800B0180(void);
+void       func_800B2088(void);
+void       func_80199558(void);
 void       func_801D0C04(void);
+void       func_801D2F9C(void);
+void       func_801E27BC(void);
+void       func_801E8D14(void);
+void       func_801E9074(void);
+void       func_801EFD98(void);
 extern s32 func_801F2C04(void);
 
 /* Pause or replay the sequence player for the selected sound entry. */
