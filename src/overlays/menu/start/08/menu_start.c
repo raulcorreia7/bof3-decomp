@@ -179,13 +179,13 @@ MATCH void Menu_StartInit(void) {
     }
     i = 0;
     while (i < (Party_CountOrder(PARTY_ORDER_FIELD) & BYTE_MASK)) {
-        s_PartyCharacterIds[0][i] = g_SaveData.party.order[PARTY_ORDER_FIELD][i];
-        s_PartyCharacterIds[1][i] = g_SaveData.party.order[PARTY_ORDER_BATTLE][i];
+        s_PartyCharacterIds[i] = g_SaveData.party.order[PARTY_ORDER_FIELD][i];
+        D_801ED613[i]          = g_SaveData.party.order[PARTY_ORDER_BATTLE][i];
         i++;
     }
     for (; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
-        s_PartyCharacterIds[0][i] = 0xFF;
-        s_PartyCharacterIds[1][i] = 0xFF;
+        s_PartyCharacterIds[i] = 0xFF;
+        D_801ED613[i]          = 0xFF;
     }
     D_80148661 = 0;
     i          = 0;
@@ -439,11 +439,11 @@ MATCH static void func_801D21F4(void) {
 
     count = 0;
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-        if (s_PartyCharacterIds[0][i] != CHAR_ID_BLANK) {
+        if (s_PartyCharacterIds[i] != CHAR_ID_BLANK) {
             j = 0;
             do {
                 if (g_SaveData.party.order[PARTY_ORDER_FIELD][j] != CHAR_ID_BLANK &&
-                    s_PartyCharacterIds[0][i] == g_SaveData.party.order[PARTY_ORDER_FIELD][j]) {
+                    s_PartyCharacterIds[i] == g_SaveData.party.order[PARTY_ORDER_FIELD][j]) {
                     unmatched = 0;
                     goto add; /* a match skips the not-found flag */
                 }
@@ -464,8 +464,7 @@ MATCH static void func_801D21F4(void) {
         if (g_SaveData.party.order[PARTY_ORDER_BATTLE][i] != CHAR_ID_BLANK) {
             j = 0;
             do {
-                if (s_PartyCharacterIds[1][j] != CHAR_ID_BLANK &&
-                    g_SaveData.party.order[PARTY_ORDER_BATTLE][i] == s_PartyCharacterIds[1][j]) {
+                if (D_801ED613[j] != CHAR_ID_BLANK && g_SaveData.party.order[PARTY_ORDER_BATTLE][i] == D_801ED613[j]) {
                     g_SaveData.battle_ability_cursors[i][0] = saved[j][0];
                     g_SaveData.battle_ability_cursors[i][1] = saved[j][1];
                     g_SaveData.battle_ability_cursors[i][2] = saved[j][2];

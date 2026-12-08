@@ -21,7 +21,7 @@ MATCH void Actor_SpawnFromDefRow(u8* script) {
     }
 
     tile   = g_GameAreaId;
-    offset = script[9] * 8;
+    offset = script[9] * sizeof(AreaDefRow);
     SELF_SET(&g_Actors[slot]);
     GAME_WORK_AREA_PTR = &g_Actors[slot];
     actors             = g_Actors;

@@ -461,7 +461,8 @@ extern Callback      g_MenuEquipChoiceStepHandlers[MENU_START_PANEL18_STATE_COUN
 extern Callback      g_MenuPartyListStepHandlers[MENU_START_PANEL19_STATE_COUNT];
 /* D_801ED5E4 */
 extern Callback      g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT];
-extern u8            s_PartyCharacterIds[2][3];
+extern u8            s_PartyCharacterIds[3];
+extern u8            D_801ED613[];
 extern s8            D_801ED618;
 extern u8            D_801ED620;
 /* D_801ED63C */
@@ -474,6 +475,7 @@ extern u8       g_FormationCells[][3]; /* the 3x3 formation grid: column 0 a mem
 extern u8       g_MenuPartyCommand;
 extern u8       D_801ED690[];
 extern u8       D_801ED694[][2];
+extern u8       D_801ED695[][2];
 extern u8       D_801ED6A0;
 extern u8*      D_801ED7D8;
 extern u8       D_801ED7DC;

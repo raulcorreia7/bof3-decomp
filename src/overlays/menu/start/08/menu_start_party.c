@@ -671,11 +671,11 @@ MATCH static void Menu_OpenPartyChange(u16 buttons) {
     }
 
     for (i = 0; i < g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.row; i++) {
-        D_801ED694[i][1] = 1;
+        D_801ED695[i][0] = 1;
     }
     /* Retail tests the same count again, which the loop above has already reached. */
     for (; i < g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.row; i++) {
-        D_801ED694[i][1] = 0;
+        D_801ED695[i][0] = 0;
     }
 
     D_8014865A    = 0x7F;

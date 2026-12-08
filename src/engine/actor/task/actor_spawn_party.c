@@ -35,7 +35,7 @@ MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
     Actor*       entry;
 
     script = record;
-    off    = script[9] * 8;
+    off    = script[9] * sizeof(AreaDefRow);
     SELF_SET(&g_PartyActors[script[0xB]]);
     g_CurrentActor         = &g_PartyActors[script[0xB]];
     src                    = (u8*)((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->def_rows + off;
