@@ -75,3 +75,17 @@ def test_a_name_without_a_row_is_reported_and_an_address_name_is_not(
     assert rows.missing_rows(root, units) == [
         ("emi/img/00", "Battle_Renamed", "src/a.c")
     ]
+
+
+def test_build_units_falls_back_to_units_tsv_without_compile_commands(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "units.tsv").write_text(
+        "emi/img/00\tsrc/overlays/img/00/a.c\tbuild/asm/emi/img/00\n"
+        "exe/main\tsrc/b.c\tbuild/asm/exe/main\n",
+        encoding="utf-8",
+    )
+    assert rows.build_units(tmp_path / "compile_commands.json", tmp_path) == [
+        ("emi/img/00", "src/overlays/img/00/a.c", ("-Isrc/overlays/img/00",)),
+        ("exe/main", "src/b.c", ()),
+    ]

@@ -135,6 +135,18 @@ def unit_names(
 
 def build_units(database: Path, root: Path) -> list[tuple[str, str, tuple[str, ...]]]:
     """Return (image, source, include flags) of every game source CMake builds, as the build compiles it."""
+    if not database.is_file():
+        units_file = database.parent / "units.tsv"
+        if units_file.is_file():
+            found = set()
+            for row in units_file.read_text(encoding="utf-8").splitlines():
+                if not row:
+                    continue
+                image, source, _ = row.split("\t", 2)
+                inc = f"-I{Path(source).parent}"
+                includes = () if inc in BASE_INCLUDES else (inc,)
+                found.add((image, source, includes))
+            return sorted(found)
     found = set()
     for entry in json.loads(database.read_text()):
         if not entry["file"].endswith(".c") or not entry["output"].startswith("src+"):
