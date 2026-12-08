@@ -249,7 +249,7 @@ MATCH static void SYS_PrepareFrame(void) {
     } while (index < 56);
 
     g_SysSectorBuffer = AREA_WORK_AS(void);
-    g_GfxUploadCursor = AREA_CODE_BASE;
+    g_GfxUploadCursor = MEM_PTR(u8, AREA_CODE_BASE);
 }
 
 /* Links the active frame's eight ordering-table heads to their packet chains with the PsyQ AddPrims helper. */
