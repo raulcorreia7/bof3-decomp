@@ -4743,6 +4743,7 @@
         [2148233056,"g_BattleGeneAffinity",14],
         [2148233072,"g_MenuEquipChoiceIds",0],
         [2148233200,"g_MenuEquipChoiceCounts",0],
+        [2148276648,"g_BattleBossModule",0],
         [2148417660,"g_BattleEnemyEvents",0],
         [2148816116,"D_801454F4",0],
         [2148818692,"D_80145F04",0],
@@ -4770,7 +4771,8 @@
         [2149498608,"g_BattleStatDisplayTemplate",24],
         [2149498656,"s_BattleBattlerTemplates",0],
         [2149499696,"g_BattleEffects",0],
-        [2149499748,"g_BattleTemplateStats",0]
+        [2149499748,"g_BattleTemplateStats",0],
+        [2149510144,"g_BattleEffectModule",0]
       ],
       "disc_id":"BIN/BATTLE/BATTLE.EMI#15",
       "funcs":[

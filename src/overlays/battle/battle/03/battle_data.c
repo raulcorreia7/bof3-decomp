@@ -738,6 +738,7 @@ PartyMember* g_BattleEffectBattler = 0;
 static u8 s_gap_801EB4E4[0x0C] = {0};
 
 /* 0x801EB4F0 */
+/* D_801EB4F0 */
 BattleEventSlot g_BattleEventSlots[8] = {0};
 
 /* 0x801EB550 */

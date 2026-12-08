@@ -7,6 +7,13 @@ static void func_801D21F4(void);
 static void Menu_StartOpenStatsPanels(void);
 static void Menu_StartOpenEquipmentPanel(void);
 
+static u8 s_gap_801D0C00[4] = {
+    0x12,
+    0x00,
+    0x00,
+    0x00,
+};
+
 /* Seeds the save image from one starting point of the D_801EBA44 table. */
 MATCH void func_801D0F2C(u8 start) {
     u8*       stage;
@@ -724,10 +731,3 @@ MATCH static void Menu_StartOpenEquipmentPanel(void) {
     g_UIPanelTasks[17].pos.vy         = 168;
     g_UIPanelTasks[17].v.member.order = D_80148656;
 }
-
-static u8 s_gap_801D0C00[4] = {
-    0x12,
-    0x00,
-    0x00,
-    0x00,
-};

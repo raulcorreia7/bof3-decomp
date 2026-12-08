@@ -1067,7 +1067,6 @@ void func_801EF248(void);
 void func_801EF384(void);
 void func_801EF644(void);
 void func_801EF72C(void);
-void func_801EF75C(void);
 void func_801EFA74(void);
 void func_801EFD30(void);
 /* func_801AF494 */

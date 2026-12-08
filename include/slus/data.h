@@ -172,10 +172,10 @@ extern u8                 g_AreaCameraRefreshCount;
 extern u8                 D_8014933A;
 /* D_8014933B */
 extern u8                 g_AreaSceneMode;
+extern u8                 D_8014933C;
 /* D_80149340 */
 extern u8                 g_AreaHeightOffsetEnabled;
 extern AreaLoad* const    g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
-extern u8                 D_8014933C;
 /* D_80181B10 */
 extern const u8           D_80149C78[0x18]; /* clut row per icon cell */
 extern FAKE_CONST_OMIT u8 g_CharSlot[12];
@@ -183,14 +183,14 @@ extern FAKE_CONST_OMIT u8 g_CharSlot[12];
 extern const u8           g_AreaClimbRiseSteps[12];
 /* D_80181BD4 */
 extern const u8           g_RouteSpeedScale[]; /* 0x80181BD4 */
-extern u8                 D_801F294C;
-extern u8                 D_801F294D;
-extern u8                 D_801F294E;
 
 /* D_80143F22 */
 extern s16      g_EncounterSteps;
 extern u8       D_80145E44;
 extern const u8 D_80181B34[20][3];
+extern u8       D_801F294C;
+extern u8       D_801F294D;
+extern u8       D_801F294E;
 /* The main executable keeps the interrupt dispatcher table and SPU handles.
  * D_80185690 stores the table address 0x80185670; libetc wrappers load it and
  * fetch one slot: DMACallback 0x04, InterruptCallback 0x08, ResetCallback

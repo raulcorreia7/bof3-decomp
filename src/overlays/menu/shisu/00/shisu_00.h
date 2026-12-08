@@ -160,14 +160,14 @@ extern s32              D_801DA038;
 extern s32              D_801DA03C;
 extern s32              D_801DA040;
 extern s32              D_801DA044;
+extern Actor            D_801DA048;
+extern u8               D_801DA04E;
+extern s32              D_801DA084;
 /* D_801DA0A5 */
 extern s8               g_ShisuBase[3];
 extern u8               g_ShisuBaseR;
 extern u8               g_ShisuBaseG;
 extern u8               g_ShisuBaseB;
-extern u8               D_801DA04E;
-extern s32              D_801DA084;
-extern Actor            D_801DA048;
 extern Actor            D_801DA0C0;
 extern u8               D_801DA0C6;
 /* D_801DA100 */
