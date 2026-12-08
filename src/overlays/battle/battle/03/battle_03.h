@@ -1059,7 +1059,7 @@ extern void        Battle_SlideOutMessagePanel(void);
 /* func_801EAB64 */
 extern void        Battle_DoNothing(void);
 extern volatile u8 D_801F0000[];
-/* Under TARGET_PSX, D_801EC328 and D_801EBF04 share the 0x801F0000 lui base
+/* Under TARGET_PSX, D_801EC328 and D_801EBF04 share the D_801F0000 lui base
  * in Battle_HasPendingMessages and Battle_AdvanceMessage; on host, read the
  * symbols directly without OOB negative indexing. */
 #if TARGET_PSX
