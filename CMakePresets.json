@@ -1,0 +1,53 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 24,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "default",
+      "displayName": "Default (Ninja)",
+      "description": "Configure the PSX matching and verification build into build/cmake",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/cmake"
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "check",
+      "displayName": "Check all images",
+      "configurePreset": "default",
+      "targets": ["check"]
+    },
+    {
+      "name": "check-headers",
+      "displayName": "Check headers",
+      "configurePreset": "default",
+      "targets": ["check-headers"]
+    },
+    {
+      "name": "pre-push",
+      "displayName": "Pre-push gate",
+      "configurePreset": "default",
+      "targets": ["pre-push"]
+    },
+    {
+      "name": "format",
+      "displayName": "Format sources",
+      "configurePreset": "default",
+      "targets": ["format"]
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "default",
+      "displayName": "Run Python unit tests",
+      "configurePreset": "default",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

@@ -155,11 +155,9 @@ MATCH void Battle_TurnEnd(void) {
             *battle_flags &= ~BATTLE_STATE_REPRISAL_DONE;
         }
         if (*battle_flags & BATTLE_STATE_REPRISAL_PENDING) {
-            saved                                        = *(BattleActorSlot*)&g_Battle.active_battler;
-            *(BattleActorSlot*)&g_Battle.active_battler  = *(BattleActorSlot*)&g_Battle.target_selector;
-            *(BattleActorSlot*)&g_Battle.target_selector = saved;
-            g_Battle.action_type                         = BATTLE_ACTION_ATTACK;
-            index                                        = g_Battle.active_battler;
+            BATTLE_SWAP_ACTOR_SLOTS(g_Battle, saved);
+            g_Battle.action_type = BATTLE_ACTION_ATTACK;
+            index                = g_Battle.active_battler;
             if (index < 3) {
                 flags                = g_Game.members[index].u.turn.damage_flags.value;
                 g_BattleCalcStats[1] = g_Game.members[index].chr.stats;
