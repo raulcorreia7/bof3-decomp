@@ -763,10 +763,14 @@ Callback g_SceneSpiritModeHandlers[4] = {Scene_SpiritSpawn, Scene_SpiritMerge, S
 u8 g_SceneSpiritSpawn[20] = {0x00, 0x02, 0xA7, 0x00, 0x03, 0x03, 0x05, 0x21, 0x05, 0x1D,
                              0x06, 0x02, 0x00, 0x48, 0xFF, 0xFF, 0x00, 0x74, 0x00, 0x00};
 
-Callback g_Scenario13Handlers[4] = {Scene_RunFrame, Scene_DispatchActor, Scene_Scenario13TestStepTrigger,
-                                    Scene_Scenario13TestArriveTrigger};
-
-u8 D_801FBF44[4] = {0x00, 0x00, 0x00, 0x00};
+/* D_801FBF34 */
+ScenarioHandlers g_Scenario13Handlers = {
+    Scene_RunFrame,
+    (void (*)(void*))Scene_DispatchActor,
+    Scene_Scenario13TestStepTrigger,
+    Scene_Scenario13TestArriveTrigger,
+    NULL,
+};
 
 /* D_801FBF48 */
 Callback g_SceneFrameHandlers[3] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};

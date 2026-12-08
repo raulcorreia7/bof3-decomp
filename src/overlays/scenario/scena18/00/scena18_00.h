@@ -6,7 +6,8 @@
 
 #include "overlays/scenario/scenario.h"
 
-extern Callback D_801F6D6C[];
+/* D_801F6D6C */
+extern Callback g_SceneFrameHandlers[];
 
 /* D_801F6D7C */
 
@@ -14,14 +15,15 @@ void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);
 void Scene_SelectFrameHandler1(void);
 
+void Scene_RunFrame(void);
 void Scene_DispatchActor(Actor* entity);
-s32  Scene_Scenario18TestStepTrigger(void);
-s32  Scene_Scenario18TestArriveTrigger(void);
+s8   Scene_Scenario18TestStepTrigger(s32 x, s32 y);
+s8   Scene_Scenario18TestArriveTrigger(s32 x, s32 y);
 void Scene_ModeIdle(void);
 void Scene_ModeIdle_801F6CEC(void);
 void Scene_SetPartyRyuYoungTeepoRei(void);
 void Scene_ModeIdle_801F6D50(void);
 
-extern u8 D_801F6C04[];
+extern ScenarioHandlers g_Scenario18Handlers;
 
 #endif

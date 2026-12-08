@@ -193,7 +193,7 @@ MATCH static void Area_DrawRingCone(s32 tint) {
             g_ScratchPadVectors[2].vx = (u16)g_ScratchPad.screen[0] + (rsin(angle) >> 8) * D_801F4150[8];
             g_ScratchPadVectors[2].vy = (u16)g_ScratchPad.screen[1] + (rcos(angle) >> 8) * D_801F4150[8];
             g_ScratchPadVectors[2].vz = -(D_801F415C[8] << 5);
-            RotTransPers(&g_ScratchPadVectors[2], &g_ScratchPad.rim_screen.word, &p, &flag);
+            RotTransPers(&g_ScratchPadVectors[2], (long*)&g_ScratchPad.rim_screen.word, &p, &flag);
             size = (abs(3 - ((g_FrameCount + row / 2) & 7)) + 0x10) * 0x1194;
             size = size / (g_AreaCameraOffsetZ + 0x1194) + (i << 3);
             quad = GFX_CURSOR(POLY_GT4);

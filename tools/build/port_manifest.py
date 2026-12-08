@@ -81,8 +81,10 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_BundleOpcodes": ("BundleOpcodeCallback[7]", 7 * 4, "exe/slus_004_22"),
     "g_AreaLoads": ("void* const[200]", 200 * 4, "exe/slus_004_22"),
     "D_80181E40": ("ScriptList[15]", 15 * 8, "exe/slus_004_22"),
-    "g_ScenarioHandlers": ("Callback[20]", 20 * 4, "emi/etc/game/00"),
+    "g_ScenarioHandlers": ("ScenarioHandlers*[20]", 20 * 4, "emi/etc/game/00"),
     "g_SceneObjects": ("SceneActorCallback[66]", 66 * 4, "emi/etc/game/00"),
+    "D_80148A50": ("u8[2 * 4 * SS_SEQ_TABSIZ]", 1376, "exe/slus_004_22"),
+    "D_8018E268": ("u8[2 * 4 * SS_SEQ_TABSIZ]", 1376, "exe/slus_004_22"),
     "g_BattleActorTurn": ("BattleTurn*", 4, "emi/battle/battle/03"),
     "D_801EB4DC": ("BattleEventSlot*", 4, "emi/battle/battle/03"),
     "g_BattleEffectBattler": ("PartyMember*", 4, "emi/battle/battle/03"),
@@ -94,7 +96,9 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
 
 _GROWN_FIXED_ADDRS: dict[str, int] = {
     "D_80147CFC": 0x80147CFC,
+    "D_80148A50": 0x80148A50,
     "D_80181E40": 0x80181E40,
+    "D_8018E268": 0x8018E268,
     "D_801EB4DC": 0x801EB4DC,
     "D_801EC2E0": 0x801EC2E0,
 }
@@ -940,6 +944,48 @@ def _describe_image(
     }
 
 
+def _check_scenario_handlers(images: list[dict[str, object]]) -> None:
+    """Verify every scenario overlay exports g_ScenarioNNHandlers matching emi/etc/game/00."""
+    by_id = {str(img["id"]): img for img in images}
+    if "emi/etc/game/00" not in by_id and not any(
+        k.startswith("emi/scenario/scena") for k in by_id
+    ):
+        return
+    game_img = by_id.get("emi/etc/game/00")
+    if game_img is None:
+        raise ValueError("port-manifest: missing emi/etc/game/00 image")
+    game_refs: dict[str, int] = {
+        name: addr
+        for addr, name, _ in game_img["data"]  # type: ignore[union-attr]
+    }
+    for addr, name in game_img["imports"]:  # type: ignore[union-attr]
+        game_refs.setdefault(name, addr)
+    errors: list[str] = []
+    for i in range(20):
+        img_id = f"emi/scenario/scena{i:02d}/00"
+        sym = f"g_Scenario{i:02d}Handlers"
+        scena_img = by_id.get(img_id)
+        if scena_img is None:
+            errors.append(f"port-manifest: missing {img_id}")
+            continue
+        scena_data = {
+            name: addr
+            for addr, name, _ in scena_img["data"]  # type: ignore[union-attr]
+        }
+        if sym not in scena_data:
+            errors.append(f"port-manifest: {img_id} does not export {sym} in data")
+            continue
+        game_addr = game_refs.get(sym)
+        if game_addr != scena_data[sym]:
+            errors.append(
+                f"port-manifest: {sym} address mismatch: {img_id} has "
+                f"0x{scena_data[sym]:08X}, emi/etc/game/00 has "
+                f"{f'0x{game_addr:08X}' if game_addr is not None else 'missing'}"
+            )
+    if errors:
+        raise ValueError("\n".join(errors))
+
+
 def build_manifest(root: Path) -> dict[str, object]:
     """Build the complete port manifest dictionary."""
     tables = load(root)
@@ -949,6 +995,7 @@ def build_manifest(root: Path) -> dict[str, object]:
         for target in sorted(manifests)
         if target != "exe/logo"
     ]
+    _check_scenario_handlers(images)
     # Deduplicate overlay imports that are already present in any image's
     # exported funcs/data or in the resident images' imports.
     known: set[tuple[int, str]] = set()

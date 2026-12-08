@@ -90,6 +90,7 @@ g_SceneEntityDispatch = { addr = 0x801FD178, source = "scenario entity dispatch 
 g_SceneActorStepHandlers = { addr = 0x801FD184, source = "table Scene_RunActorStep dispatches by its mode, step or sub-step index" }
 g_SceneCounterStepHandlers = { addr = 0x801FD190, source = "Secondary boost counter step handler table." }
 g_SceneActorModeHandlers = { addr = 0x801FD198, source = "table of Scene_UpdateActorMode" }
+g_Scenario12Handlers = { addr = 0x801FD1A4, source = "The ScenarioHandlers record of scenario 12: g_ScenarioHandlers[12] points at it." }
 g_SceneFrameHandlers = { addr = 0x801FD1B8, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FD1C4, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FD1EC, source = "scenario actor dispatch table" }

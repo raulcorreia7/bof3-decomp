@@ -67,6 +67,7 @@ g_SceneEntityDispatch = { addr = 0x801FBEF0, source = "scenario entity dispatch 
 g_SceneActorModeHandlers = { addr = 0x801FBEFC, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
 g_SceneSpiritModeHandlers = { addr = 0x801FBF10, source = "Mode handler table for the merging red and blue spirit actors." }
 g_SceneSpiritSpawn = { addr = 0x801FBF20, source = "Spawn bytes for the merging spirit actors in Scenario 13." }
+g_Scenario13Handlers = { addr = 0x801FBF34, source = "The ScenarioHandlers record of scenario 13: g_ScenarioHandlers[13] points at it." }
 g_SceneFrameHandlers = { addr = 0x801FBF48, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FBF54, source = "table of Scene_ModeRun" }
 g_SceneCampIntroSpawns = { addr = 0x801FBF78, source = "Spawn templates for the two Kombinat camp party NPC pairs." }

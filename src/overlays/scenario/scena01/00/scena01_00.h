@@ -40,8 +40,8 @@ void Scene_FadeDragonBeam(void);
 void Scene_ClearDragonBeam(void);
 void Scene_EnterCedarWoods(void);
 void Scene_DispatchWoodsActor(Actor* record);
-s32  Scene_StartPositionEvent(s32 x, s32 y);
-s32  Scene_CheckNever(void);
+s8   Scene_StartPositionEvent(s32 x, s32 y);
+s8   Scene_CheckNever(s32 x, s32 y);
 s8   Scene_CheckWoodsCell(s32 x, s32 y);
 void Scene_ModeIdle(void);
 void Scene_RunWoodsArrival(void);
@@ -91,6 +91,7 @@ void Scene_SetPartyRyuTeepoRei(void);
 void Party_JoinRei(void);
 void Scene_RemoveRei(void);
 
-void Scene_RunFrame(void);
+void                    Scene_RunFrame(void);
+extern ScenarioHandlers g_Scenario01Handlers;
 
 #endif

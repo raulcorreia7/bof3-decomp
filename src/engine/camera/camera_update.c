@@ -92,9 +92,9 @@ MATCH void Camera_Update(void) {
     RotMatrix(&g_AreaCameraAngle, &g_CameraMatrix);
     setVector(&view, (u32)g_AreaCameraX >> 1, g_AreaCameraY >> 1, (u32)g_AreaCameraHeight >> 1);
     ApplyMatrix(&g_CameraMatrix, &view, &trans);
-    D_801492FC = trans.vx + g_AreaCameraOffsetX;
-    D_80149300 = trans.vy + g_AreaCameraOffsetY;
-    D_80149304 = trans.vz + g_AreaCameraOffsetZ + 0x1194;
+    g_CameraMatrix.t[0] = trans.vx + g_AreaCameraOffsetX;
+    g_CameraMatrix.t[1] = trans.vy + g_AreaCameraOffsetY;
+    g_CameraMatrix.t[2] = trans.vz + g_AreaCameraOffsetZ + 0x1194;
     SetRotMatrix(&g_CameraMatrix);
     SetTransMatrix(&g_CameraMatrix);
     if (g_AreaCameraRefreshCount != 0) {

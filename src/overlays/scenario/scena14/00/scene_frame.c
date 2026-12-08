@@ -2,12 +2,9 @@
 #include "scena14_00.h"
 #include "engine/game/00/game_00.h"
 
-/* func_801F6FE0 */
+/* func_801F6FD8 */
 MATCH void Scene_RunFrame(void) {
-    /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
-    FAKE_UNINIT(u32, index);
-
-    SYS_DISPATCH_INDEX(g_SceneFrameHandlers, index);
+    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, SCENARIO_MODE);
 }
 
 /* func_801F7014 */

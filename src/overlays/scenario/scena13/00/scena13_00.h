@@ -24,6 +24,7 @@ extern Callback g_SceneSpiritModeHandlers[];
 
 /* D_801FBF20 */
 extern u8                 g_SceneSpiritSpawn[];
+extern ScenarioHandlers   g_Scenario13Handlers;
 /* D_801FBF78 */
 extern u8                 g_SceneCampIntroSpawns[];
 /* D_801FBF98 */

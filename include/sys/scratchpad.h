@@ -47,9 +47,9 @@ typedef struct ScratchPad {
     /* 0x03A */ s16             emit_mode;   /* the area emit pair mode */
     /* 0x03C */ u8              unk_3C[4];
     /* 0x040 */ union {
-        s16  xy[2];
-        long word;
-    } rim_screen; /* secondary RotTransPers projected x and y (long-sized so LP64 RotTransPers cannot touch self) */
+        s16 xy[2];
+        s32 word;
+    } rim_screen; /* secondary RotTransPers projected x and y */
     /* 0x044 */ struct Self* self;
     /* 0x048 */ u8           unk_48[0x3B8];
 } ScratchPad;
@@ -64,6 +64,7 @@ ASSERT_OFFSET(ScratchPad, unk_3C, 0x03C);
 ASSERT_OFFSET(ScratchPad, self, 0x044);
 ASSERT_OFFSET(ScratchPad, unk_48, 0x048);
 ASSERT_SIZE(ScratchPad, SCRATCH_PAD_SIZE);
+DECOMP_STATIC_ASSERT(scratchpad_self_offset, DECOMP_OFFSETOF(ScratchPad, self) == (sizeof(void*) == 8 ? 0x48 : 0x44));
 
 /* The scratchpad as a typed object at a byte offset: SPAD(0u)->cells.bytes[0]. The existing
  * SCRATCH_PAD/SP/SP_PTR/SP_REF helpers in psx/mem.h keep working. */

@@ -1,11 +1,9 @@
 /* scena18: one source file; the bytes show no boundary inside this image. */
 #include "scena18_00.h"
 
-MATCH static void func_801F6C0C(void) {
-    /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
-    u32 index;
-
-    SYS_DISPATCH_INDEX(D_801F6D6C, index);
+/* func_801F6C04 */
+MATCH void Scene_RunFrame(void) {
+    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, SCENARIO_MODE);
 }
 
 /* func_801F6C40 */
@@ -35,12 +33,12 @@ MATCH void Scene_ModeIdle_801F6CEC(void) {
 }
 
 /* func_801F6CF4 */
-MATCH s32 Scene_Scenario18TestArriveTrigger(void) {
+MATCH s8 Scene_Scenario18TestArriveTrigger(s32 x, s32 y) {
     return 0;
 }
 
 /* func_801F6CFC */
-MATCH s32 Scene_Scenario18TestStepTrigger(void) {
+MATCH s8 Scene_Scenario18TestStepTrigger(s32 x, s32 y) {
     return 0;
 }
 
@@ -51,4 +49,5 @@ MATCH s32 Scene_Scenario18TestStepTrigger(void) {
 MATCH void Scene_ModeIdle_801F6D50(void) {
 }
 
-Callback D_801F6D6C[3] = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};
+/* D_801F6D6C */
+Callback g_SceneFrameHandlers[3] = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};

@@ -25,7 +25,7 @@
     Actor_SpawnFromRecord(data);                                                \
     *scratch = work->vars[1];                                                   \
     Actor_SpawnFromRecord(data);                                                \
-    SP_REF(Actor*, 0x44) = work;                                                \
+    SELF_SET(work);                                                             \
     g_Actors[work->vars[0]].pos.x.fixed -= ONE;                                 \
     g_Actors[work->vars[0]].pos.y.fixed += ONE;                                 \
     g_Actors[work->vars[1]].pos.x.fixed += ONE;                                 \

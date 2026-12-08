@@ -34,7 +34,7 @@ MATCH void Game_ReturnFromBattle(void) {
         }
         if ((*flags & BATTLE_OPT_KEEP_BGM) == 0 && (g_Battle.outcome.result & BATTLE_RESULT_NO_BGM) == 0 &&
             g_SaveData.snd_bgm_id != BGM_NONE) {
-            for (i = 0; i < 1376; i++) {
+            for (i = 0; i < SND_SEQ_STATE_SIZE; i++) {
                 D_80148A50[i] = D_8018E268[i];
             }
             sel = &g_SaveData.snd_bgm_id;

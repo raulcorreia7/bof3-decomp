@@ -3,7 +3,7 @@
 #include "overlays/area/worlds/world00.h"
 #include <stdio.h>
 
-#define WORLD00_AREA008_SCRATCH_PTR SP_REF(volatile Actor*, 0x44u)
+#define WORLD00_AREA008_SCRATCH_PTR (*(volatile Actor**)&g_Self)
 #define WORLD00_AREA008_STATE_PTR   (*(volatile Actor**)&g_Game.current)
 
 /* The world overlay's reading of the shared field work row. */

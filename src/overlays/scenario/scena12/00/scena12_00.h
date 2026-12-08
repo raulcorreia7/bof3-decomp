@@ -35,39 +35,40 @@ extern u8 g_SceneTriggerCells[];
 /* D_801FD23C */
 extern s8 (*g_SceneTriggerHandlers[])(void);
 
-void Scene_ClearActor(void);
-void Scene_DispatchActor(Actor* entity);
-void Scene_ModeIdle(void);
-void Scene_ModeIdle_801F89FC(void);
-void Scene_ModeRun(void);
-void Scene_RunFrame(void);
-s8   Scene_Scenario12TestArriveTrigger(s32 y);
-s8   Scene_Scenario12TestCellTrigger(s32 x, s32 y);
-s8   Scene_Scenario12TestStepTrigger(s32 x, s32 y);
+void                    Scene_ClearActor(void);
+void                    Scene_DispatchActor(Actor* entity);
+void                    Scene_ModeIdle(void);
+void                    Scene_ModeIdle_801F89FC(void);
+void                    Scene_ModeRun(void);
+void                    Scene_RunFrame(void);
+extern ScenarioHandlers g_Scenario12Handlers;
+s8                      Scene_Scenario12TestArriveTrigger(s32 y, s32 unused);
+s8                      Scene_Scenario12TestCellTrigger(s32 x, s32 y);
+s8                      Scene_Scenario12TestStepTrigger(s32 x, s32 y);
 /* func_801F7F64 */
-void Scene_ModeStart(void);
+void                    Scene_ModeStart(void);
 /* func_801F7BEC */
-void Scene_BeamStart(void);
+void                    Scene_BeamStart(void);
 /* func_801F7C24 */
-void Scene_BeamUpdate(void);
+void                    Scene_BeamUpdate(void);
 /* func_801F7F78 */
-void Scene_ModeEnterArea(void);
+void                    Scene_ModeEnterArea(void);
 /* func_801F88B0 */
-void Scene_RunShipTalk(void);
+void                    Scene_RunShipTalk(void);
 /* func_801F894C */
-void Scene_RunBeachPrompt(void);
+void                    Scene_RunBeachPrompt(void);
 /* func_801F8A04 */
-void Scene_RunShipBoarding(void);
+void                    Scene_RunShipBoarding(void);
 /* func_801F9680 */
-void Scene_RunBoostGame(void);
+void                    Scene_RunBoostGame(void);
 /* func_801F9F0C */
-void Scene_RunShipLaunch(void);
+void                    Scene_RunShipLaunch(void);
 /* func_801FA7DC */
-void Scene_RunShipDeck(void);
+void                    Scene_RunShipDeck(void);
 /* func_801FAE04 */
-void Scene_RunShipCabins(void);
+void                    Scene_RunShipCabins(void);
 /* func_801FB864 */
-void Scene_RunAmmonite(void);
+void                    Scene_RunAmmonite(void);
 
 void Scene_BoostCounterRun(void);
 void Scene_RunActorStep(void);

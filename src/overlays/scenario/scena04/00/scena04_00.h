@@ -149,11 +149,12 @@ extern s16 D_801492DC;
 
 /* D_801FA180 */
 /* D_801FA1A4 */
-extern s32      g_ScenePlumeOffsetsX[];
+extern s32              g_ScenePlumeOffsetsX[];
 /* D_801FA1C4 */
-extern s32      g_ScenePlumeOffsetsY[];
+extern s32              g_ScenePlumeOffsetsY[];
 /* D_801FA1E4 */
-extern Callback g_SceneSmokeHandlers[];
+extern Callback         g_SceneSmokeHandlers[];
+extern ScenarioHandlers g_Scenario04Handlers;
 
 /* D_801FA21C */
 extern s8       g_SceneBlastTremors[];
@@ -180,9 +181,9 @@ void Scene_ModeIdle(void);
 void Scene_RunTowerVisit(void);
 void Scene_RunRocketLaunch(void);
 void Scene_DispatchActor(Actor* entity);
-s32  Scene_CheckNever(void);
+s8   Scene_CheckNever(s32 x, s32 y);
 s8   Scene_CheckTowerStep(s32 x, s32 y);
-s32  Scene_DispatchByPosition(s32 x, s32 y);
+s8   Scene_DispatchByPosition(s32 x, s32 y);
 
 s32  Scene_MarkTowerIntro(void* entity, void* flags);
 void Scene_BeginRocketLaunch(void);

@@ -63,6 +63,7 @@ Scene_RemoveMomo = { addr = 0x801FAE70, type = "func", source = "Removes charact
 Scene_RemoveAdultNina = { addr = 0x801FAE98, type = "func", source = "Removes character 8 (CHAR_ID_NINA_ADULT) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 g_SceneEntityTypeHandlers = { addr = 0x801FAEC0, source = "Start of the scena11 data blob: the handlers the entity code calls by the entity type byte; byte and handler tables follow." }
 g_SceneTreeDropModes = { addr = 0x801FAECC, source = "Weighted random outcomes for Peco headbutting the Shaly Seed tree." }
+g_Scenario11Handlers = { addr = 0x801FAEDC, source = "The ScenarioHandlers record of scenario 11: g_ScenarioHandlers[11] points at it." }
 g_SceneFrameHandlers = { addr = 0x801FAEF0, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FAEFC, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FAF24, source = "scenario actor dispatch table" }

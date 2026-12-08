@@ -25,11 +25,15 @@ Pos2 g_ScenePartGlyphPos[11] ALIGNED(4) = {
     {0,   0 }
 };
 /* D_801FE874 */
-u8       g_ScenePartsTitle[12] ALIGNED(4) = {0x43, 0x68, 0x6F, 0x6F, 0x73, 0x65, 0xFF, 0x70, 0x61, 0x72, 0x74, 0x73};
-Callback D_801FE880[4] ALIGNED(4)         = {(Callback)Scene_RunFrame, (Callback)Scene_DispatchActor,
-                                             (Callback)Scene_Scenario10TestStepTrigger,
-                                             (Callback)Scene_Scenario10TestArriveTrigger};
-u8       D_801FE890[4] ALIGNED(4)         = {0x00, 0x00, 0x00, 0x00};
+u8 g_ScenePartsTitle[12] ALIGNED(4) = {0x43, 0x68, 0x6F, 0x6F, 0x73, 0x65, 0xFF, 0x70, 0x61, 0x72, 0x74, 0x73};
+/* D_801FE880 */
+ScenarioHandlers g_Scenario10Handlers ALIGNED(4) = {
+    Scene_RunFrame,
+    (void (*)(void*))Scene_DispatchActor,
+    Scene_Scenario10TestStepTrigger,
+    Scene_Scenario10TestArriveTrigger,
+    NULL,
+};
 /* D_801FE894 */
 SceneTriggerRow g_ScenePartPickups[16] ALIGNED(4) = {
     {0,  0, 20, 19},

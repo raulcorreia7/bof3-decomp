@@ -269,8 +269,8 @@ void Scene_RiseSpark(FallingSpark* spark);
 void Scene_InitAngelChapter(void);
 void Scene_DispatchActor(Actor* entity);
 s8   Scene_CheckAngelStep(s32 x, s32 y);
-s32  Scene_BeginGisshanFight(s32 x, s32 y);
-s32  Scene_DispatchByPosition(s32 x, s32 y);
+s8   Scene_BeginGisshanFight(s32 x, s32 y);
+s8   Scene_DispatchByPosition(s32 x, s32 y);
 void Scene_ModeIdle(void);
 void Scene_RunDolphinIntro(void);
 void Scene_RunDolphinBattle(void);
@@ -291,6 +291,7 @@ void Scene_SetPartyRyuYoungNinaYoungGarr(void);
 void Party_RemoveThirdMember(void);
 void Party_RemoveCompanions(void);
 
-void Scene_SparkEmitterEnd(void);
-void Scene_RunFrame(void);
+void                    Scene_SparkEmitterEnd(void);
+void                    Scene_RunFrame(void);
+extern ScenarioHandlers g_Scenario07Handlers;
 #endif

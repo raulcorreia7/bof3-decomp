@@ -49,12 +49,12 @@ Callback g_SceneGlideTrailSteps[8] ALIGNED(4) = {(Callback)Scene_TrailPrime,    
                                                  (Callback)Scene_HoldGlideTrail, (Callback)Scene_BrightenGlidePanel,
                                                  (Callback)Scene_FadeGlidePanel, (Callback)Scene_HoldGlidePanel,
                                                  (Callback)Scene_EndGlidePanel,  (Callback)Scene_ClearActor_801F81B4};
-void (*g_SceneSparkCallbacks[8])(FallingSpark* spark)
-    ALIGNED(4) = {(void (*)(FallingSpark* spark))(void (*)(void))Scene_SparkStepGlow,
-                  (void (*)(FallingSpark* spark))(void (*)(void))Actor_Wait,
-                  (void (*)(FallingSpark* spark))(void (*)(void))Scene_RiseSpark,
-                  (void (*)(FallingSpark* spark))(void (*)(void))Scene_RunFrame,
-                  (void (*)(FallingSpark* spark))(void (*)(void))Scene_DispatchActor,
-                  (void (*)(FallingSpark* spark))(void (*)(void))Scene_CheckAngelStep,
-                  (void (*)(FallingSpark* spark))(void (*)(void))Scene_BeginGisshanFight,
-                  (void (*)(FallingSpark* spark))(void (*)(void))Scene_DispatchByPosition};
+void (*g_SceneSparkCallbacks[3])(FallingSpark* spark)
+    ALIGNED(4)                                   = {(void (*)(FallingSpark* spark))(void (*)(void))Scene_SparkStepGlow,
+                                                    (void (*)(FallingSpark* spark))(void (*)(void))Actor_Wait,
+                                                    (void (*)(FallingSpark* spark))(void (*)(void))Scene_RiseSpark};
+/* D_801FDDFC */
+ScenarioHandlers g_Scenario07Handlers ALIGNED(4) = {
+    Scene_RunFrame,           (void (*)(void*))Scene_DispatchActor, Scene_CheckAngelStep, Scene_BeginGisshanFight,
+    Scene_DispatchByPosition,
+};

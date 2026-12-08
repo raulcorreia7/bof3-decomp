@@ -12,36 +12,19 @@ static void Scene_EnterMineIntro(void);
 static void Scene_EnterTitleIntro(void);
 static void GFX_PaletteCopyCapped(u32 intensity);
 
-#define SCN_MODE_HANDLER_FIRST  5
-#define SCN_STATE_HANDLER_FIRST 8
-
 typedef void (*SceneEventCallback)(void* record, u32* flags);
 
-typedef struct SceneEventDispatch {
-    Callback           callbacks[13];
-    SceneEventCallback events[3];
-} SceneEventDispatch;
-
-ASSERT_SIZE(SceneEventDispatch, 0x40);
-ASSERT_OFFSET(SceneEventDispatch, events, 0x34);
-
-typedef union ScenarioCallbacks {
-    Callback           callbacks[16];
-    SceneEventDispatch event;
-} ScenarioCallbacks;
-
-ASSERT_SIZE(ScenarioCallbacks, 0x40);
-
-/* Declared here for the handlers below; defined at its address after them. */
-/* D_801F8538 */
-static ScenarioCallbacks s_SceneCallbacks;
+/* Declared here for the handlers below; defined at their addresses after them. */
+static Callback           s_SceneFrameHandlers[3];
+static Callback           s_SceneStateHandlers[5];
+static SceneEventCallback s_SceneEventHandlers[3];
 
 /* func_801F6C90 */
 MATCH void Scene_RunFrame(void) {
     s8 mode;
 
     mode = D_80146872;
-    s_SceneCallbacks.callbacks[SCN_MODE_HANDLER_FIRST + mode]();
+    s_SceneFrameHandlers[mode]();
 }
 
 /* func_801F6CCC */
@@ -171,7 +154,7 @@ MATCH void Scene_ModeRun(void) {
     s8 state;
 
     state = g_ScenarioState.step;
-    s_SceneCallbacks.callbacks[SCN_STATE_HANDLER_FIRST + state]();
+    s_SceneStateHandlers[state]();
 }
 
 /* func_801F7180 */
@@ -711,7 +694,7 @@ MATCH static void Scene_DispatchIntroActor(void* record) {
     u8 callback_index;
 
     callback_index = ((Actor*)record)->callback_index;
-    s_SceneCallbacks.event.events[callback_index](record, g_SceneFlags);
+    s_SceneEventHandlers[callback_index](record, g_SceneFlags);
 }
 
 /* func_801F8398 */
@@ -720,12 +703,12 @@ MATCH static s32 Scene_CheckNever(void) {
 }
 
 /* func_801F83A0 */
-MATCH static s32 Scene_TestStepNone(void) {
+MATCH static s8 Scene_TestStepNone(s32 x, s32 y) {
     return 0;
 }
 
 /* func_801F83A8 */
-MATCH static s32 Scene_TestArriveNone(void) {
+MATCH static s8 Scene_TestArriveNone(s32 x, s32 y) {
     return 0;
 }
 
@@ -751,19 +734,23 @@ MATCH static void Scene_RestorePalette(void) {
 MATCH static void Scene_ModeIdle_801F8530(void) {
 }
 
-/* 16 handlers at 0x801F8538. Scene_RunFrame and Scene_ModeRun select from
- * entries 5 and 8; Scene_DispatchIntroActor calls entries 13-15 as (record, state). */
 /* D_801F8538 */
-static ScenarioCallbacks s_SceneCallbacks = {
-    {
-     Scene_RunFrame, (Callback)Scene_DispatchIntroActor,
-     (Callback)Scene_TestStepNone,
-     (Callback)Scene_TestArriveNone,
-     0, Scene_ModeStart,
-     Scene_ModeEnterArea, Scene_ModeRun,
-     Scene_ModeIdle_801F7180, Scene_ExitTitleIntro,
-     Scene_RunMineIntro, Scene_RunTitleIntro,
-     Scene_RunMineDiscovery, (Callback)Scene_CheckNever,
-     Scene_ClearParty, Scene_ModeIdle_801F8530,
-     }
+ScenarioHandlers g_Scenario16Handlers = {
+    Scene_RunFrame, (void (*)(void*))Scene_DispatchIntroActor, Scene_TestStepNone, Scene_TestArriveNone, NULL,
+};
+
+static Callback s_SceneFrameHandlers[3] = {
+    Scene_ModeStart,
+    Scene_ModeEnterArea,
+    Scene_ModeRun,
+};
+
+static Callback s_SceneStateHandlers[5] = {
+    Scene_ModeIdle_801F7180, Scene_ExitTitleIntro, Scene_RunMineIntro, Scene_RunTitleIntro, Scene_RunMineDiscovery,
+};
+
+static SceneEventCallback s_SceneEventHandlers[3] = {
+    (SceneEventCallback)(Callback)Scene_CheckNever,
+    (SceneEventCallback)Scene_ClearParty,
+    (SceneEventCallback)Scene_ModeIdle_801F8530,
 };

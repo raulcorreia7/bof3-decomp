@@ -548,7 +548,7 @@ MATCH s8 Scene_CheckAngelStep(s32 x, s32 y) {
 }
 
 /* func_801FD960 */
-MATCH s32 Scene_BeginGisshanFight(s32 x, s32 y) {
+MATCH s8 Scene_BeginGisshanFight(s32 x, s32 y) {
     if (g_GameArea.area_id == AREA_ID_MOUNT_ZUBLO_GISSHAN) {
         if ((SYS_TestFlag(g_SceneFlags, 3) == 0) && (y <= TO_COORD(32))) {
             if ((FIX_INT(x) - 74) < 2U) {

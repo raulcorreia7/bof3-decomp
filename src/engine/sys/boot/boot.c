@@ -263,7 +263,7 @@ MATCH static void SYS_LinkOT(void) {
     index          = 0;
     ordering_table = g_GfxOTHeads;
     packet         = (u8*)g_GfxLayerLinks;
-    work_offset    = 0x70;
+    work_offset    = DECOMP_OFFSETOF(GfxFrame, ot);
     do {
         AddPrims((u32*)((u8*)g_GfxCurrentBuffer + work_offset), (void*)((g_GfxBufferIndex << 5) + (uptr)packet),
                  *ordering_table);

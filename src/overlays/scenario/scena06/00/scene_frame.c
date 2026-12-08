@@ -1,12 +1,9 @@
 /* scena06: scene modes. */
 #include "scena06_00.h"
 
-/* func_801F72A0 */
-MATCH static void Scene_RunRhapalaFrame(void) {
-    /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
-    u32 index;
-
-    SYS_DISPATCH_INDEX(g_SceneRhapalaModes, index);
+/* func_801F7298 */
+MATCH void Scene_RunFrame(void) {
+    SYS_DISPATCH_BYTE(g_SceneRhapalaModes, SCENARIO_MODE);
 }
 
 /* func_801F72D4 */

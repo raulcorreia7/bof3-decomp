@@ -3,6 +3,8 @@
 
 /* The game overlay's data tables. */
 
+#include "scenario/state.h"
+
 #define WORLD_MAP_REGION_COUNT       11
 
 /* Cells in the square-spiral search order around a formation: the centre, then rings one to three, and a closing centre. */
@@ -65,17 +67,6 @@ typedef union WorldMapBattlefields {
 } WorldMapBattlefields;
 
 ASSERT_SIZE(WorldMapBattlefields, 0x28);
-
-/* The handlers of one scenario, behind g_ScenarioHandlers: update (+0x00), record, step_test, cell_test and call (+0x10). */
-typedef struct ScenarioHandlers {
-    Callback update;
-    void (*record)(void*);
-    s8 (*step_test)(s32, s32);
-    s8 (*cell_test)(s32, s32);
-    s8 (*call)(s32, s32);
-} ScenarioHandlers;
-
-ASSERT_SIZE(ScenarioHandlers, 0x14);
 
 /* Four-byte battle party slot. */
 typedef struct PartySlot {

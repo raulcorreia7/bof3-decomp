@@ -16,6 +16,7 @@ extern u8                    D_80148660;
 extern u8                    D_8018E244;
 /* D_801FE3BC */
 extern u8                    g_PartySlotSelection[];
+extern ScenarioHandlers      g_Scenario06Handlers;
 /* D_801FE3D8 */
 extern Callback              g_SceneRhapalaModes[];
 /* D_801FE42C */
@@ -51,9 +52,10 @@ void Scene_RunBeydGearLoot(void);
 void Scene_RunCheckpoint(void);
 void Scene_WyndiaCastleRun(void);
 
+void Scene_RunFrame(void);
 void Scene_DispatchActor(Actor* entity);
 s8   Scene_CheckRhapalaStep(s32 x, s32 y);
-s32  Scene_CheckNever(void);
+s8   Scene_CheckNever(s32 x, s32 y);
 s8   Scene_CheckRhapalaCell(s32 x, s32 y);
 void Scene_InitRhapalaChapter(void);
 void Scene_ModeEnterArea(void);

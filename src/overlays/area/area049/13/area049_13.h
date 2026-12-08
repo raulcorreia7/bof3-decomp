@@ -30,6 +30,7 @@ extern AreaSprite* D_801181DC;
 extern u8          D_80144ED0[];
 extern u16         D_1F800034_U16[2];
 
+void Area_SparkUpdateMode(void);
 void Area_AdvanceActorStepOp(void);
 
 #endif

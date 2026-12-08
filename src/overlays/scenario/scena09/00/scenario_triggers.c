@@ -482,7 +482,7 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
 }
 
 /* func_801FD278 */
-MATCH s32 Scene_CheckNever(void) {
+MATCH s8 Scene_CheckNever(s32 x, s32 y) {
     return 0;
 }
 

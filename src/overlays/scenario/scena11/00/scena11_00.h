@@ -14,8 +14,9 @@ extern Callback g_SceneEntityTypeHandlers[];
 /* D_801FAF24 */
 
 /* D_801FAECC */
-extern u8  g_SceneTreeDropModes[];
-extern u16 g_AreaCameraOffsetZHalf;
+extern u8               g_SceneTreeDropModes[];
+extern ScenarioHandlers g_Scenario11Handlers;
+extern u16              g_AreaCameraOffsetZHalf;
 
 extern Vec3S32 D_801481E8;
 extern Vec3S32 D_801481F8;
@@ -36,9 +37,9 @@ void Scene_RunMarinerVoyage(void);
 /* func_801FA3A4 */
 void Scene_RunVoyageEnd(void);
 
-s32  Scene_CheckNever(void);
-s8   Scene_Scenario11TestArriveTrigger(s32 y);
-s8   Scene_Scenario11TestCellTrigger(void);
+s8   Scene_CheckNever(s32 x, s32 y);
+s8   Scene_Scenario11TestArriveTrigger(s32 y, s32 unused);
+s8   Scene_Scenario11TestCellTrigger(s32 x, s32 y);
 void Scene_DispatchActor(Actor* entity);
 void Scene_ModeIdle_801FA5F8(void);
 void Scene_BeginBoatArrival(void);

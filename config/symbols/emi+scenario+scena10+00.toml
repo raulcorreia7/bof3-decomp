@@ -88,6 +88,7 @@ g_SceneEntityDispatch = { addr = 0x801FE80C, source = "scenario entity dispatch 
 g_SceneActorModeHandlers = { addr = 0x801FE820, source = "table of Scene_UpdateActorMode" }
 g_ScenePartGlyphPos = { addr = 0x801FE848, source = "Board-relative positions of the installed ship part indicator glyphs." }
 g_ScenePartsTitle = { addr = 0x801FE874, source = "Title text drawn in the ship parts selection window." }
+g_Scenario10Handlers = { addr = 0x801FE880, source = "The ScenarioHandlers record of scenario 10: g_ScenarioHandlers[10] points at it." }
 g_ScenePartPickups = { addr = 0x801FE894, source = "Cell coordinates, flags, and scripts for the 16 hidden ship part pickups." }
 g_SceneFrameHandlers = { addr = 0x801FE8F4, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FE900, source = "table of Scene_ModeRun" }

@@ -52,6 +52,7 @@ g_SceneActorModeHandlers = { addr = 0x801FA198, source = "table Scene_UpdateActo
 g_ScenePlumeOffsetsX = { addr = 0x801FA1A4, source = "horizontal offsets for the eight radial rocket plume target points" }
 g_ScenePlumeOffsetsY = { addr = 0x801FA1C4, source = "vertical offsets for the eight radial rocket plume target points" }
 g_SceneSmokeHandlers = { addr = 0x801FA1E4, source = "mode handler table for rocket exhaust smoke and tower entry hooks" }
+g_Scenario04Handlers = { addr = 0x801FA1F0, source = "The ScenarioHandlers record of scenario 04: g_ScenarioHandlers[4] points at it." }
 g_SceneFrameHandlers = { addr = 0x801FA204, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FA210, source = "table of Scene_ModeRun" }
 g_SceneBlastTremors = { addr = 0x801FA21C, source = "four-step camera tremor offsets for the tower door blast" }

@@ -24,7 +24,8 @@ jtbl_801F704C = { addr = 0x801F704C, type = "Callback", source = "The switch tab
 jtbl_801F7094 = { addr = 0x801F7094, type = "Callback", source = "The switch table of func_801FB868: the jump targets of its jr dispatch." }
 jtbl_801F7114 = { addr = 0x801F7114, type = "Callback", source = "The switch table of func_801FB868: the jump targets of its jr dispatch." }
 jtbl_801F7134 = { addr = 0x801F7134, type = "Callback", source = "The switch table of func_801FBC6C: the jump targets of its jr dispatch." }
-Scene_RunManorFrame = { addr = 0x801F71A4, type = "func", source = "dispatches the McNeil Manor chapter frame handler table" }
+Scene_RunFrame = { addr = 0x801F719C, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
+func_801F71A4 = { addr = 0x801F71A4, type = "func", alias = true, source = "Scene_RunFrame+0x8, after its D_80146872 load; the start the split used before the function was reunited" }
 Scene_InitManorChapter = { addr = 0x801F71D8, type = "func", source = "clears McNeil Manor scenario flags and advances to area entry mode" }
 Scene_ModeEnterArea = { addr = 0x801F71FC, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F7A60, type = "func", source = "dispatches the state_04 table" }
@@ -111,6 +112,7 @@ Party_JoinRei = { addr = 0x801FE178, type = "func", source = "Adds Rei to the pa
 Scene_RemoveRei = { addr = 0x801FE198, type = "func", source = "Removes character 4 (CHAR_ID_REI) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 Scene_RemoveReiTeepo = { addr = 0x801FE1C0, type = "func", source = "Removes Rei and Teepo from the party and restages the party palettes." }
 g_PartySlotSelection = { addr = 0x801FE26C, source = "Start of the scena02 data blob: the selection byte per character that seeds each party actor; handler tables follow." }
+g_Scenario02Handlers = { addr = 0x801FE274, source = "The ScenarioHandlers record of scenario 02: g_ScenarioHandlers[2] points at it." }
 g_SceneManorFrameHandlers = { addr = 0x801FE288, source = "frame handler table for the McNeil Manor chapter" }
 g_SceneStateHandlers = { addr = 0x801FE294, source = "table of Scene_ModeRun" }
 g_SceneManorActorHandlers = { addr = 0x801FE304, source = "actor callback table for interacted McNeil Manor scenario actors" }

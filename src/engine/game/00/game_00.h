@@ -333,7 +333,7 @@ extern u8                         s_ScriptCopyBlock[16]; /* 0x8018216C */
 extern const ScriptOpCallback     g_AreaScriptTests[17]; /* 0x8018217C */
 /* D_801821C0 */
 extern ScriptVarOpCallback        g_ScriptFlowOperandHandlers[];
-extern u8                         D_8018E268[];
+extern u8                         D_8018E268[SND_SEQ_STATE_SIZE];
 extern char                       D_80195858[]; /* 0x80195858 */
 /* D_80195860 */
 extern char                       g_ActorValueDigitsFormat[]; /* 0x80195860 */
@@ -428,52 +428,36 @@ extern u8                         D_801F6D80; /* 0x801F6D80 */
 extern u8                         D_801F6D84; /* 0x801F6D84 */
 extern u8                         D_801F6DE4; /* 0x801F6DE4 */
 extern u8                         D_801F6DE8; /* 0x801F6DE8 */
-extern u8                         D_801F8538; /* 0x801F8538 */
 extern u8                         D_801F8570; /* 0x801F8570 */
 extern u8                         D_801F8574; /* 0x801F8574 */
 extern u8                         D_801F9DC8; /* 0x801F9DC8 */
 extern u8                         D_801F9DCC; /* 0x801F9DCC */
-extern u8                         D_801FA1F0; /* 0x801FA1F0 */
 extern u8                         D_801FA234; /* 0x801FA234 */
 extern u8                         D_801FA23C; /* 0x801FA23C */
-extern u8                         D_801FAEDC; /* 0x801FAEDC */
 extern u8                         D_801FAF60; /* 0x801FAF60 */
 extern u8                         D_801FAF84; /* 0x801FAF84 */
-extern u8                         D_801FBF34; /* 0x801FBF34 */
 extern u8                         D_801FBFC8; /* 0x801FBFC8 */
 extern u8                         D_801FBFE8; /* 0x801FBFE8 */
 extern u8                         D_801FC488; /* 0x801FC488 */
 extern u8                         D_801FC4BC; /* 0x801FC4BC */
-extern u8                         D_801FC9FC; /* 0x801FC9FC */
 extern u8                         D_801FCA88; /* 0x801FCA88 */
-extern u8                         D_801FCFC0; /* 0x801FCFC0 */
 extern u8                         D_801FD03C; /* 0x801FD03C */
 extern u8                         D_801FD044; /* 0x801FD044 */
-extern u8                         D_801FD1A4; /* 0x801FD1A4 */
 extern u8                         D_801FD24C; /* 0x801FD24C */
 extern u8                         D_801FD274; /* 0x801FD274 */
-extern u8                         D_801FD5C8; /* 0x801FD5C8 */
 extern u8                         D_801FD67C; /* 0x801FD67C */
 extern u8                         D_801FD6A8; /* 0x801FD6A8 */
-extern u8                         D_801FDDFC; /* 0x801FDDFC */
 extern u8                         D_801FDFAC; /* 0x801FDFAC */
 extern u8                         D_801FDFB4; /* 0x801FDFB4 */
-extern u8                         D_801FE274; /* 0x801FE274 */
-extern u8                         D_801FE288; /* 0x801FE288 */
 extern u8                         D_801FE364; /* 0x801FE364 */
 extern u8                         D_801FE370; /* 0x801FE370 */
 extern u8                         D_801FE374; /* 0x801FE374 */
-extern u8                         D_801FE3C4; /* 0x801FE3C4 */
-extern u8                         D_801FE3CC; /* 0x801FE3CC */
 extern u8                         D_801FE49C; /* 0x801FE49C */
 extern u8                         D_801FE4C4; /* 0x801FE4C4 */
 extern u8                         D_801FE4F4; /* 0x801FE4F4 */
 extern u8                         D_801FE52C; /* 0x801FE52C */
-extern u8                         D_801FE5F4; /* 0x801FE5F4 */
 extern u8                         D_801FE724; /* 0x801FE724 */
 extern u8                         D_801FE734; /* 0x801FE734 */
-extern u8                         D_801FE880; /* 0x801FE880 */
-extern u8                         D_801FE950; /* 0x801FE950 */
 extern u8                         D_801FE9B0; /* 0x801FE9B0 */
 extern u8                         D_801FE9C8; /* 0x801FE9C8 */
 extern u8                         D_801FE9CC; /* 0x801FE9CC */
@@ -1143,14 +1127,26 @@ void Area_FillWideWalkCells(s16 from_x, s16 from_y, s16 to_x, s16 to_y);
 /* The blocked-cell probe, called through the retail caller's signature. */
 #define AREA_CELL_BLOCKED(x, y) Area_CellIsBlocked((x), (y))
 
-/* D_801F6D58 */
-extern u8 g_Scenario18Handlers; /* 0x801F6D58 */
-/* D_801F6DBC */
-extern u8 g_Scenario19Handlers; /* 0x801F6DBC */
-/* D_801F9728 */
-extern u8 g_Scenario17Handlers; /* 0x801F9728 */
-/* D_801FC404 */
-extern u8 g_Scenario14Handlers; /* 0x801FC404 */
+extern ScenarioHandlers g_Scenario00Handlers; /* 0x801FC9FC */
+extern ScenarioHandlers g_Scenario01Handlers; /* 0x801FE288 */
+extern ScenarioHandlers g_Scenario02Handlers; /* 0x801FE274 */
+extern ScenarioHandlers g_Scenario03Handlers; /* 0x801FCFC0 */
+extern ScenarioHandlers g_Scenario04Handlers; /* 0x801FA1F0 */
+extern ScenarioHandlers g_Scenario05Handlers; /* 0x801FD5C8 */
+extern ScenarioHandlers g_Scenario06Handlers; /* 0x801FE3C4 */
+extern ScenarioHandlers g_Scenario07Handlers; /* 0x801FDDFC */
+extern ScenarioHandlers g_Scenario08Handlers; /* 0x801FE950 */
+extern ScenarioHandlers g_Scenario09Handlers; /* 0x801FE3CC */
+extern ScenarioHandlers g_Scenario10Handlers; /* 0x801FE880 */
+extern ScenarioHandlers g_Scenario11Handlers; /* 0x801FAEDC */
+extern ScenarioHandlers g_Scenario12Handlers; /* 0x801FD1A4 */
+extern ScenarioHandlers g_Scenario13Handlers; /* 0x801FBF34 */
+extern ScenarioHandlers g_Scenario14Handlers; /* 0x801FC404 */
+extern ScenarioHandlers g_Scenario15Handlers; /* 0x801FE5F4 */
+extern ScenarioHandlers g_Scenario16Handlers; /* 0x801F8538 */
+extern ScenarioHandlers g_Scenario17Handlers; /* 0x801F9728 */
+extern ScenarioHandlers g_Scenario18Handlers; /* 0x801F6D58 */
+extern ScenarioHandlers g_Scenario19Handlers; /* 0x801F6DBC */
 
 #define AREA_DISPATCH_TIDAL_CAVES(on_tidal_caves, on_other)         \
     if (LOHU(g_GameArea.area_id) == AREA_ID_TIDAL_CAVES_ENTRANCE) { \

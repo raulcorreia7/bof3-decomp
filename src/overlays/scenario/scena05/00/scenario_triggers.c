@@ -226,7 +226,7 @@ MATCH void Scene_PromptPartnerSwap(void) {
 }
 
 /* func_801FCD60 */
-MATCH s32 Scene_CheckNever(void) {
+MATCH s8 Scene_CheckNever(s32 x, s32 y) {
     return 0;
 }
 
