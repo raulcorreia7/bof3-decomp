@@ -4,12 +4,7 @@
 static void BMagic_EvilEyeSparkDraw(void);
 
 /* func_801F0478 */
-MATCH static void BMagic_EvilEyeSparkUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicEvilEyeSparkStepHandlers, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        BMagic_EvilEyeSparkDraw();
-    }
-}
+MATCH static void BMagic_EvilEyeSparkUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicEvilEyeSparkStepHandlers, BMagic_EvilEyeSparkDraw)}
 
 /* func_801F04F0 */
 MATCH void BMagic_EvilEyeSparkStart(void) {

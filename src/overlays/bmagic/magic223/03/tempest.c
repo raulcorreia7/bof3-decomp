@@ -134,12 +134,7 @@ MATCH void BMagic_TempestGustUpdate(void) {
 }
 
 /* func_801EF404 */
-MATCH void BMagic_TempestGustStep(void) {
-    SYS_DISPATCH_BYTE(g_BMagicTempestGustStepHandlers, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        BMagic_TempestGustDraw();
-    }
-}
+MATCH void BMagic_TempestGustStep(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicTempestGustStepHandlers, BMagic_TempestGustDraw)}
 
 /* func_801EF47C */
 MATCH void BMagic_TempestGustLaunch(void) {

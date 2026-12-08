@@ -218,58 +218,24 @@ MATCH static void BMagic_SteroidsSpikeUpdate(void) {
 #include "overlays/bmagic/shared/Effect_LaunchFromRing.inc.c"
 
 /* func_801EFEF4 */
-MATCH static void BMagic_SteroidsSpikeDrop(void) {
-    s32          timer;
-    s32          vel;
-    PartyMember* task;
-    PartyMember* reset;
-
-    Battle_ProjectRange();
-    BMagic_BuffSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BuffSpikeDraw);
-    if (g_FrameCount & 0x1) {
-        SELF(PartyMember)->arg.count += 1;
-    }
-    task          = SELF(PartyMember);
-    timer         = task->timer - 1;
-    vel           = task->vars[2] + task->vars[5];
-    task->timer   = timer;
-    task->vars[2] = vel;
-    COORD_INT(task->pos.z) += vel;
-    if ((timer & BYTE_MASK) == 0) {
-        reset          = SELF(PartyMember);
-        reset->vars[2] = -0x10;
-        reset->timer   = 8;
-        reset->vars[5] = 4;
-        SELF(PartyMember)->header.step += 1;
-    }
+MATCH static void BMagic_SteroidsSpikeDrop(void){
+#define BMAGIC_SPIKE_DROP_MODE 1
+#define BMAGIC_SPIKE_DRAW_GLOW BMagic_BuffSpikeDrawGlow
+#define BMAGIC_SPIKE_DRAW_BODY BMagic_BuffSpikeDraw
+#include "overlays/bmagic/shared/BMagic_BuffSpikeSteps.inc.c"
 }
 
 /* func_801EFFE8 */
-MATCH static void BMagic_SteroidsSpikeBounce(void) {
-    s32          timer;
-    s32          vel;
-    PartyMember* task;
-
-    Battle_ProjectRange();
-    BMagic_BuffSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BuffSpikeDraw);
-    if (g_FrameCount & 0x1) {
-        SELF(PartyMember)->arg.count += 1;
-    }
-    task          = SELF(PartyMember);
-    timer         = task->timer - 1;
-    vel           = task->vars[2] + task->vars[5];
-    task->timer   = timer;
-    task->vars[2] = vel;
-    COORD_INT(task->pos.z) += vel;
-    if ((timer & BYTE_MASK) == 0) {
-        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.timer;
-        SELF(PartyMember)->header.step += 1;
-    }
+MATCH static void BMagic_SteroidsSpikeBounce(void){
+#define BMAGIC_SPIKE_DRAW_GLOW BMagic_BuffSpikeDrawGlow
+#define BMAGIC_SPIKE_DRAW_BODY BMagic_BuffSpikeDraw
+#include "overlays/bmagic/shared/BMagic_BuffSpikeSteps.inc.c"
 }
 
 /* D_801F0D14 */
-Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_SteroidsRingUpdate, BMagic_SteroidsSpikeUpdate};
+Callback g_BMagicEffectModeHandlers[2] = {
+    BMagic_SteroidsRingUpdate,
+    BMagic_SteroidsSpikeUpdate
+};
 /* D_801F0D1C */
 static Callback s_BMagicSteroidsRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};

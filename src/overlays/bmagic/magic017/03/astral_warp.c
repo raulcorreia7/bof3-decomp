@@ -76,15 +76,7 @@ MATCH static void BMagic_AstralWarpEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF058 */
-MATCH static void BMagic_AstralWarpImageRun(void) {
-    BMagicAstralWarpImageStepHandlers handlers;
-
-    handlers = s_BMagicAstralWarpImageStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Area_AddGridActor();
-    }
-}
+MATCH static void BMagic_AstralWarpImageRun(void){BMAGIC_DISPATCH_TABLE_GRID_IF_RUNNING(BMagicAstralWarpImageStepHandlers, s_BMagicAstralWarpImageStepHandlers)}
 
 /* func_801EF11C */
 MATCH static void BMagic_AstralWarpImageStart(void) {

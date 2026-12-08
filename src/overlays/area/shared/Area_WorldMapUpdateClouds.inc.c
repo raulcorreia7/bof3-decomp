@@ -1,6 +1,19 @@
 /* The world map cloud layer: drifts it down the map and draws it over the cells around its position, with the image's g_WorldMapCloudTexture. */
-/* func_801F4628 (area152), func_801F469C (area033), func_801F46D4 (area151), func_801F4768 (area045, area115), func_801F4798 (area087), func_801F47A0 (area065), func_801F52C8 (area088) */
-MATCH static void Area_WorldMapUpdateClouds(void) {
+#ifndef AREA_CLOUD_FUNC
+#define AREA_CLOUD_FUNC Area_WorldMapUpdateClouds
+#endif
+#ifndef AREA_CLOUD_U
+#define AREA_CLOUD_U g_WorldMapCloudTexture.u_origin
+#endif
+#ifndef AREA_CLOUD_V
+#define AREA_CLOUD_V g_WorldMapCloudTexture.v_origin
+#endif
+#ifndef AREA_CLOUD_STEPS
+#define AREA_CLOUD_STEPS g_WorldMapCloudTexture.cell_size
+#endif
+
+/* func_801F4628 (area152), func_801F469C (area033), func_801F46D4 (area151), func_801F4768 (area016, area045, area115), func_801F4798 (area087), func_801F47A0 (area065), func_801F52C8 (area088) */
+MATCH static void AREA_CLOUD_FUNC(void) {
     POLY_FT4* prim;
     POLY_FT4* cell;
     SVECTOR*  quad;
@@ -78,17 +91,18 @@ MATCH static void Area_WorldMapUpdateClouds(void) {
             prim->clut       = getClut(176, 483);
             prim->tpage      = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 704, 256);
             setRGB0(prim, 40, 40, 40);
-            setUV4(prim, g_WorldMapCloudTexture.u_origin[width] + col * g_WorldMapCloudTexture.cell_size[width],
-                   g_WorldMapCloudTexture.v_origin[width] + row * g_WorldMapCloudTexture.cell_size[width] - g_WorldMapCloudTexture.cell_size[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000,
-                   g_WorldMapCloudTexture.cell_size[width] + (g_WorldMapCloudTexture.u_origin[width] + g_WorldMapCloudTexture.cell_size[width] * col),
-                   g_WorldMapCloudTexture.v_origin[width] + row * g_WorldMapCloudTexture.cell_size[width] - g_WorldMapCloudTexture.cell_size[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000,
-                   g_WorldMapCloudTexture.u_origin[width] + col * g_WorldMapCloudTexture.cell_size[width],
-                   g_WorldMapCloudTexture.cell_size[width] + (u8)(g_WorldMapCloudTexture.v_origin[width] + row * g_WorldMapCloudTexture.cell_size[width] -
-                                                                  g_WorldMapCloudTexture.cell_size[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000),
-                   g_WorldMapCloudTexture.cell_size[width] + (g_WorldMapCloudTexture.u_origin[width] + g_WorldMapCloudTexture.cell_size[width] * col),
-                   g_WorldMapCloudTexture.cell_size[width] + (u8)(g_WorldMapCloudTexture.v_origin[width] + row * g_WorldMapCloudTexture.cell_size[width] -
-                                                                  g_WorldMapCloudTexture.cell_size[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000));
+            setUV4(prim, AREA_CLOUD_U[width] + col * AREA_CLOUD_STEPS[width], AREA_CLOUD_V[width] + row * AREA_CLOUD_STEPS[width] - AREA_CLOUD_STEPS[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000,
+                   AREA_CLOUD_STEPS[width] + (AREA_CLOUD_U[width] + AREA_CLOUD_STEPS[width] * col),
+                   AREA_CLOUD_V[width] + row * AREA_CLOUD_STEPS[width] - AREA_CLOUD_STEPS[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000, AREA_CLOUD_U[width] + col * AREA_CLOUD_STEPS[width],
+                   AREA_CLOUD_STEPS[width] + (u8)(AREA_CLOUD_V[width] + row * AREA_CLOUD_STEPS[width] - AREA_CLOUD_STEPS[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000),
+                   AREA_CLOUD_STEPS[width] + (AREA_CLOUD_U[width] + AREA_CLOUD_STEPS[width] * col),
+                   AREA_CLOUD_STEPS[width] + (u8)(AREA_CLOUD_V[width] + row * AREA_CLOUD_STEPS[width] - AREA_CLOUD_STEPS[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000));
             Area_CellAddPrim((COORD_INT(SELF(Actor)->pos.x) - (2 - width) + col) << 16, (COORD_INT(SELF(Actor)->pos.y) - (2 - width) + row) << 16, 1, 0x28);
         }
     }
 }
+
+#undef AREA_CLOUD_FUNC
+#undef AREA_CLOUD_U
+#undef AREA_CLOUD_V
+#undef AREA_CLOUD_STEPS

@@ -233,15 +233,7 @@ MATCH static void Effect_End(void) {
 }
 
 /* func_801EF894 */
-MATCH static void BMagic_DisembowelShadowUpdate(void) {
-    BMagicDisembowelShadowStepHandlers handlers;
-
-    handlers = s_BMagicDisembowelShadowStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Area_AddGridActor();
-    }
-}
+MATCH static void BMagic_DisembowelShadowUpdate(void){BMAGIC_DISPATCH_TABLE_GRID_IF_RUNNING(BMagicDisembowelShadowStepHandlers, s_BMagicDisembowelShadowStepHandlers)}
 
 /* func_801EF928 */
 MATCH static void BMagic_DisembowelShadowStart(void) {

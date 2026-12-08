@@ -592,15 +592,7 @@ MATCH static void BMagic_WeretigerStreakDrawLine(s16 x0, s16 y0, s16 x1, s16 y1)
 }
 
 /* func_801F0C38 */
-MATCH static void BMagic_WeretigerImageUpdate(void) {
-    BMagicWeretigerCopyStepHandlers handlers;
-
-    handlers = s_BMagicWeretigerImageStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0) {
-        Area_AddGridActor();
-    }
-}
+MATCH static void BMagic_WeretigerImageUpdate(void){BMAGIC_DISPATCH_TABLE_GRID_IF_ALIVE(BMagicWeretigerCopyStepHandlers, s_BMagicWeretigerImageStepHandlers)}
 
 /* func_801F0CBC */
 MATCH static void BMagic_WeretigerImagePlay(void) {

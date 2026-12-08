@@ -42,20 +42,12 @@ MATCH void BMagic_VitalizeSlotUpdate(void) {
 }
 
 /* func_801EF768 */
-MATCH static void BMagic_VitalizeSparkleUpdate(void) {
-    BMagicVitalizeSparkleStepHandlers handlers;
-    u8                                radius;
-
-    handlers = s_BMagicVitalizeSparkleStepHandlers;
-    handlers.steps[D_801F21F0->header.step]();
-    if ((D_801F21F0->header.flags & BMAGIC_EFFECT_IN_USE) && D_801F21F0->header.step != 0) {
-        Effect_SparkleDrawDisc();
-        if (D_801F21F0->phase_0C & 0x3) {
-            Effect_SparkleDrawRays(g_FrameCount >> 1, D_801F21F0->unk_06);
-            radius = D_801F21F0->unk_06;
-            Effect_SparkleDrawWedges((g_FrameCount >> 1) + 4, radius + (radius >> 1));
-        }
-    }
+MATCH static void BMagic_VitalizeSparkleUpdate(void){
+#define BMAGIC_SPARKLE_HANDLERS_T BMagicVitalizeSparkleStepHandlers
+#define BMAGIC_SPARKLE_HANDLERS   s_BMagicVitalizeSparkleStepHandlers
+#define BMAGIC_SPARKLE_WORK       D_801F21F0
+#define BMAGIC_SPARKLE_IN_USE     BMAGIC_EFFECT_IN_USE
+#include "overlays/bmagic/shared/Effect_SparkleStepBody.inc.c"
 }
 
 /* Shared code, placed here for link order. */

@@ -284,30 +284,10 @@ MATCH static void BMagic_RagnarokRingGrow(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EFA48 */
-MATCH static void BMagic_RagnarokDrawDisc(void) {
-    POLY_G3* prim;
-    long     depth;
-    long     flag;
-    s32      i;
-    s32      tpage;
-
-    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
-    GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[2];
-    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->arg.count << 2;
-    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
-    g_ScratchPadVectors[1].vz = 0;
-    g_ScratchPadVectors[0].vz = 0;
-
-    for (i = 1; i <= 64; i++) {
-        prim = GFX_BeginPolyG3(1);
-        GFX_STEP_TRIANGLE_FAN(i << 6, g_ScratchPad.cells.halves[0]);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
-        setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
-        setRGB1(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
-        setRGB2(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
-        GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_G3));
-    }
+MATCH static void BMagic_RagnarokDrawDisc(void){
+#define BMAGIC_SUB_DISC_LAYER     BMAGIC_LAYER_FOREGROUND
+#define BMAGIC_SUB_DISC_SHADE_IDX 2
+#include "overlays/bmagic/shared/BMagic_DrawSubDisc.inc.c"
 }
 
 /* Shared code, placed here for link order. */

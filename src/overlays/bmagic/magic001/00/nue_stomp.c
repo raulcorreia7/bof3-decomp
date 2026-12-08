@@ -98,15 +98,7 @@ MATCH static void BMagic_NueStompEndWhenChildDone(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF01C */
-MATCH static void BMagic_NueStompChildRun(void) {
-    BMagicNueStompChildStepHandlers handlers;
-
-    handlers = s_BMagicNueStompChildStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Area_AddGridActor();
-    }
-}
+MATCH static void BMagic_NueStompChildRun(void){BMAGIC_DISPATCH_TABLE_GRID_IF_RUNNING(BMagicNueStompChildStepHandlers, s_BMagicNueStompChildStepHandlers)}
 
 /* func_801EF0E8 */
 MATCH static void BMagic_NueStompChildBegin(void) {

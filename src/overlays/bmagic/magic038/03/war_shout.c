@@ -103,12 +103,7 @@ MATCH static void BMagic_WarShoutRally(void) {
 
 /* func_801EF114 */
 MATCH static void BMagic_WarShoutMoteUpdate(void) {
-    g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicWarShoutMoteHandlers + 1, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Area_AddGridActor();
-    }
-    g_Scripts = AREA_SCRIPT_TABLE;
+    BMAGIC_DISPATCH_SCRIPT_GRID(g_BMagicWarShoutMoteHandlers + 1);
 }
 
 /* func_801EF1AC */

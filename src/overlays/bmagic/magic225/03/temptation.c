@@ -293,12 +293,7 @@ MATCH static void BMagic_TemptationSlotUpdate(void) {
 
 /* func_801EFE50 */
 MATCH static void BMagic_TemptationActorUpdate(void) {
-    g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicTemptationActorStepHandlers + 1, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Area_AddGridActor();
-    }
-    g_Scripts = AREA_SCRIPT_TABLE;
+    BMAGIC_DISPATCH_SCRIPT_GRID(g_BMagicTemptationActorStepHandlers + 1);
 }
 
 /* func_801EFEE8 */

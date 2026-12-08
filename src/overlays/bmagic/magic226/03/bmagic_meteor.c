@@ -18,13 +18,7 @@ MATCH void BMagic_MeteorStrikeSlotUpdate(void) {
 }
 
 /* func_801EFDC8 */
-MATCH static void BMagic_MeteorStrikeFragmentUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicMeteorStrikeFragmentStepHandlers, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Battle_ProjectRange();
-        BMagic_MeteorStrikeDrawFragment();
-    }
-}
+MATCH static void BMagic_MeteorStrikeFragmentUpdate(void){BMAGIC_DISPATCH_PROJECT_AND_DRAW(s_BMagicMeteorStrikeFragmentStepHandlers, BMagic_MeteorStrikeDrawFragment)}
 
 /* Starts the meteor's arc. */
 /* func_801EFE48 */

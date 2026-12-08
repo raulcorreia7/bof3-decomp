@@ -53,16 +53,6 @@ MATCH void func_801F31B0(void) {
 
 #include "overlays/area/shared/Area_CountHUDBannerHold.inc.c"
 
-/* func_801F39EC */
-MATCH void Area_StepHUDBannerDown(void) {
-    SELF(Actor)->screen_y += 0xA;
-    if (SELF(Actor)->screen_y >= 0xF0) {
-        SELF(Actor)->vars[0] = 0;
-    }
-    if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) {
-        SELF(Actor)->vars[0] = 1;
-    }
-    Area_DrawHUDBanner(92, SELF(Actor)->screen_y);
-}
+#include "overlays/area/shared/Area_StepHUDBannerDown.inc.c"
 
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"

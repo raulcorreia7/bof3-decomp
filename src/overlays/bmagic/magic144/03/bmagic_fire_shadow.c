@@ -53,14 +53,7 @@ MATCH void BMagic_WallOfFireSlotUpdate(void) {
 }
 
 /* func_801EF554 */
-MATCH static void BMagic_WallOfFireFlameUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicWallOfFireFlameStepHandlers, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Battle_ProjectRange();
-        Effect_DrawFlameColumn();
-    }
-}
-
+MATCH static void BMagic_WallOfFireFlameUpdate(void){BMAGIC_DISPATCH_PROJECT_AND_DRAW(s_BMagicWallOfFireFlameStepHandlers, Effect_DrawFlameColumn)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_StartAtTarget.inc.c"
 

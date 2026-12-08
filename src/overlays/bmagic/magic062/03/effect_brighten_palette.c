@@ -189,59 +189,25 @@ MATCH static void BMagic_CeleritySpikeUpdate(void) {
 #include "overlays/bmagic/shared/Effect_LaunchFromRing.inc.c"
 
 /* func_801EFD80 */
-MATCH static void BMagic_CeleritySpikeDrop(void) {
-    s32          timer;
-    s32          vel;
-    PartyMember* task;
-    PartyMember* reset;
-
-    Battle_ProjectRange();
-    BMagic_BuffSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BuffSpikeDraw);
-    if (g_FrameCount & 0x1) {
-        SELF(PartyMember)->arg.count += 1;
-    }
-    task          = SELF(PartyMember);
-    timer         = task->timer - 1;
-    vel           = task->vars[2] + task->vars[5];
-    task->timer   = timer;
-    task->vars[2] = vel;
-    COORD_INT(task->pos.z) += vel;
-    if ((timer & BYTE_MASK) == 0) {
-        reset          = SELF(PartyMember);
-        reset->vars[2] = -0x10;
-        reset->timer   = 8;
-        reset->vars[5] = 4;
-        SELF(PartyMember)->header.step += 1;
-    }
+MATCH static void BMagic_CeleritySpikeDrop(void){
+#define BMAGIC_SPIKE_DROP_MODE 1
+#define BMAGIC_SPIKE_DRAW_GLOW BMagic_BuffSpikeDrawGlow
+#define BMAGIC_SPIKE_DRAW_BODY BMagic_BuffSpikeDraw
+#include "overlays/bmagic/shared/BMagic_BuffSpikeSteps.inc.c"
 }
 
 /* func_801EFE74 */
-MATCH static void BMagic_CeleritySpikeBounce(void) {
-    s32          timer;
-    s32          vel;
-    PartyMember* task;
-
-    Battle_ProjectRange();
-    BMagic_BuffSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BuffSpikeDraw);
-    if (g_FrameCount & 0x1) {
-        SELF(PartyMember)->arg.count += 1;
-    }
-    task          = SELF(PartyMember);
-    timer         = task->timer - 1;
-    vel           = task->vars[2] + task->vars[5];
-    task->timer   = timer;
-    task->vars[2] = vel;
-    COORD_INT(task->pos.z) += vel;
-    if ((timer & BYTE_MASK) == 0) {
-        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.timer;
-        SELF(PartyMember)->header.step += 1;
-    }
+MATCH static void BMagic_CeleritySpikeBounce(void){
+#define BMAGIC_SPIKE_DRAW_GLOW BMagic_BuffSpikeDrawGlow
+#define BMAGIC_SPIKE_DRAW_BODY BMagic_BuffSpikeDraw
+#include "overlays/bmagic/shared/BMagic_BuffSpikeSteps.inc.c"
 }
 
 /* D_801F0C10 */
-Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_CelerityAuraUpdate, BMagic_CeleritySpikeUpdate};
+Callback g_BMagicEffectModeHandlers[2] = {
+    BMagic_CelerityAuraUpdate,
+    BMagic_CeleritySpikeUpdate
+};
 /* D_801F0C18 */
 static Callback s_BMagicCelerityAuraStepHandlers[9] = {Effect_CountUpAndStep,    Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero, Effect_CountDownAndStep, Effect_LaunchFromRing,
                                                        BMagic_CeleritySpikeDrop, BMagic_CeleritySpikeBounce,     BMagic_BuffSpikeSpin,   BMagic_BuffSpikeOrbit};

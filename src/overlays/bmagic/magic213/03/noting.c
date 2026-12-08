@@ -138,12 +138,7 @@ MATCH static void BMagic_NotingSparkleUpdate(void) {
 
 /* func_801EF524 */
 MATCH static void BMagic_NotingSparkleDraw(void) {
-    g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(s_BMagicNotingSparkleStepHandlers + 1, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Area_AddGridActor();
-    }
-    g_Scripts = AREA_SCRIPT_TABLE;
+    BMAGIC_DISPATCH_SCRIPT_GRID(s_BMagicNotingSparkleStepHandlers + 1);
 }
 
 /* func_801EF5BC */

@@ -3,9 +3,17 @@
  * or script active it loads state 1 instead, and draws the banner record
  * 0x5C at the work y coordinate.
  */
-/* func_801F392C (area115), func_801F3940 (area121), func_801F448C
- * (area088), func_801F37EC (area152), func_801F395C (area087) */
-MATCH void Area_StepHUDBannerDown(void) {
+#ifndef AREA_HUD_DOWN_FUNC
+#define AREA_HUD_DOWN_FUNC Area_StepHUDBannerDown
+#endif
+#ifndef AREA_HUD_DRAW_FN
+#define AREA_HUD_DRAW_FN Area_DrawHUDBanner
+#endif
+
+/* func_801F3928 (area016, area045), func_801F385C (area033), func_801F3960 (area065), func_801F395C (area087),
+ * func_801F448C (area088), func_801F39EC (area104), func_801F392C (area115), func_801F3940 (area121),
+ * func_801F3898 (area151), func_801F37EC (area152) */
+MATCH void AREA_HUD_DOWN_FUNC(void) {
     Actor* actor;
     s16    origin_y;
 
@@ -21,5 +29,8 @@ MATCH void Area_StepHUDBannerDown(void) {
         actor->vars[0] = 1;
     }
 
-    Area_DrawHUDBanner(0x5C, SELF(Actor)->screen_y);
+    AREA_HUD_DRAW_FN(0x5C, SELF(Actor)->screen_y);
 }
+
+#undef AREA_HUD_DOWN_FUNC
+#undef AREA_HUD_DRAW_FN

@@ -107,37 +107,12 @@ MATCH static void Area_FactoryEntranceGateClosed(void) {
 }
 
 /* func_801F314C */
-MATCH static void Area_FactoryEntranceDrawGate(void) {
-    POLY_FT4* prim;
-    long      depth;
-    long      flag;
-    s32       y;
-    s32       x;
-    s32       y1;
-    s32       x1;
-
-    if ((g_AreaDrawFlags & 0x4) == 0) {
-        return;
-    }
-    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
-    prim = GFX_CURSOR(POLY_FT4);
-    SetPolyFT4(prim);
-    SetShadeTex(prim, 0);
-    g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = -0x3F40;
-    g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy = SELF(Actor)->screen_y - 0x34C0;
-    g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy = SELF(Actor)->screen_y - 0x35C0;
-    x                                                     = (g_ScratchPadVectors[0].vx + 0x4000) << 9;
-    y                                                     = (g_ScratchPadVectors[0].vy + 0x4000) << 9;
-    g_ScratchPadVectors[0].vz                             = -Area_HeightSample(x, y) / 2 + 0x40;
-    g_ScratchPadVectors[2].vz                             = -Area_HeightSample(x, y) / 2 + 0x180;
-    x1                                                    = (g_ScratchPadVectors[1].vx + 0x4000) << 9;
-    y1                                                    = (g_ScratchPadVectors[1].vy + 0x4000) << 9;
-    g_ScratchPadVectors[1].vz                             = -Area_HeightSample(x1, y1) / 2 + 0x40;
-    g_ScratchPadVectors[3].vz                             = -Area_HeightSample(x1, y1) / 2 + 0x180;
-    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
-                  &flag);
-    Area_ApplyTileToQuad((0x2550 << 16) | 0x123, prim, 1);
-    GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(POLY_FT4));
+MATCH static void Area_FactoryEntranceDrawGate(void){
+#define AREA_SLIDE_GATE_X    (-0x3F40)
+#define AREA_SLIDE_GATE_Y0   0x34C0
+#define AREA_SLIDE_GATE_Y1   0x35C0
+#define AREA_SLIDE_GATE_TILE ((0x2550 << 16) | 0x123)
+#include "overlays/area/shared/Area_DrawSlideGate.inc.c"
 }
 
 /* func_801F33B4 */
@@ -341,79 +316,12 @@ MATCH static u8 func_801F4110(u8 member) {
     AREA_FIND_TRIGGER_BOX_DO(member, D_801F558C, 0);
 }
 
-/* Rebuilds the party rows in this area from the cell bounds the walk step
- * returns, keeping each member's facing and walk flag in step. */
-MATCH void func_801F41D8(void) {
-    /* kept: area118 func_801F4CD0 has the same party sync; this image keeps its own helper and table names. */
-    PartyMember* saved;
-    PartyMember* record;
-    u32          index;
-    s32          i;
-    u8           bounds;
-    u8           type;
-
-    g_GameFlags &= 0xDFFF;
-    saved = SELF(PartyMember);
-    i     = 0;
-    if (g_PartySize != 0) {
-        do {
-            index       = i & BYTE_MASK;
-            record      = &g_Game.members[index];
-            g_GameState = record;
-            SELF_SET(record);
-            if ((bounds = func_801F4110((u8)index)) == 0xFF) {
-                if (((saved->param.vars >> index) & 1) != 0) {
-                    saved->param.vars &= ~BIT(index);
-                    g_AreaWalkFlags &= ~BIT(index);
-                }
-                goto next_record;
-            }
-            if (((saved->param.vars >> index) & 1) == 0) {
-                if ((((g_GameFlags | g_AreaWalkFlags) >> index) & 1) != 0) {
-                    goto next_record;
-                }
-                g_GameState->u.field.counter.unsigned_value = 2;
-                SELF(PartyMember)->arg.count                = 0;
-                saved->param.vars |= BIT(index);
-                g_AreaWalkFlags |= BIT(index);
-                SELF(PartyMember)->facing = D_801F5590[bounds * 6];
-                if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F5591[bounds * 6]) != 0) {
-                    SELF(PartyMember)->facing ^= 4;
-                }
-                Script_Request(SELF(PartyMember)->facing);
-                goto next_record;
-            }
-            if (SELF(PartyMember)->arg.count == 0) {
-                Area_SetWalkVelocity();
-                if (index == 0) {
-                    Area_ScrollUpdateWalk();
-                }
-            } else {
-                type = D_801F558C[bounds * 6 + 4];
-                if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F5591[bounds * 6]) != 0) {
-                    type ^= 4;
-                }
-                if (SELF(PartyMember)->facing != type) {
-                    SELF(PartyMember)->facing    = type;
-                    SELF(PartyMember)->vars[0]   = -SELF(PartyMember)->vars[0];
-                    SELF(PartyMember)->vars[1]   = -SELF(PartyMember)->vars[1];
-                    SELF(PartyMember)->vars[2]   = -SELF(PartyMember)->vars[2];
-                    SELF(PartyMember)->arg.count = 8 - SELF(PartyMember)->arg.count;
-                }
-            }
-            Actor_MovementUpdate();
-            SELF(PartyMember)->arg.count--;
-            Script_AnimStepLoop();
-            g_GameFlags |= 0x2000;
-        next_record:
-            i++;
-        } while ((u32)(i & BYTE_MASK) < g_PartySize);
-    }
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
-        g_GameFlags &= 0xDFFF;
-    }
-    SELF_SET(saved);
-}
+#define AREA_TRIGGER_WALK_FUNC  func_801F41D8
+#define AREA_TRIGGER_FIND_BOX   func_801F4110
+#define AREA_TRIGGER_BOX_TABLE  D_801F558C
+#define AREA_TRIGGER_DIR_TABLE  D_801F5590
+#define AREA_TRIGGER_FLAG_TABLE D_801F5591
+#include "overlays/area/shared/Area_TriggerWalkSync.inc.c"
 
 MATCH s32 func_801F4534(s32 x, s32 y) {
     s32 i;

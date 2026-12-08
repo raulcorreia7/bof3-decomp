@@ -126,95 +126,46 @@ MATCH s32 Menu_Item_RestoreHPFullCureStatusParty(s32 first_index, s32 last_index
     return (flags & BYTE_MASK) == 0 ? 3 : 0;
 }
 
+#define ITEM_ADD_STAT_BODY(add_fn, field)                                 \
+    Character* rec = Menu_PickPartyRecord(character_index, record_index); \
+    u8         a   = add_fn(&rec->base.field, 1);                         \
+    u8         b   = add_fn(&rec->stats.field, 1);                        \
+    if ((a != 0) || (b != 0)) {                                           \
+        return 0;                                                         \
+    }                                                                     \
+    return 4
+
 /* func_801E83AC */
 MATCH s32 Item_AddMaxHP(s32 character_index, s32 record_index) {
-    Character* rec;
-    u8         a;
-    u8         b;
-
-    rec = Menu_PickPartyRecord(character_index, record_index);
-    a   = Char_AddCappedStat(&rec->base.max_hp, 1);
-    b   = Char_AddCappedStat(&rec->stats.max_hp, 1);
-    if ((a != 0) || (b != 0)) {
-        return 0;
-    }
-    return 4;
+    ITEM_ADD_STAT_BODY(Char_AddCappedStat, max_hp);
 }
 
 /* func_801E8448 */
 MATCH s32 Item_AddMaxAP(s32 character_index, s32 record_index) {
-    Character* rec;
-    u8         a;
-    u8         b;
-
-    rec = Menu_PickPartyRecord(character_index, record_index);
-    a   = Char_AddCappedStat(&rec->base.max_ap, 1);
-    b   = Char_AddCappedStat(&rec->stats.max_ap, 1);
-    if ((a != 0) || (b != 0)) {
-        return 0;
-    }
-    return 4;
+    ITEM_ADD_STAT_BODY(Char_AddCappedStat, max_ap);
 }
 
 /* func_801E84E4 */
 MATCH s32 Item_AddPower(s32 character_index, s32 record_index) {
-    Character* rec;
-    u8         a;
-    u8         b;
-
-    rec = Menu_PickPartyRecord(character_index, record_index);
-    a   = Char_AddStat(&rec->base.power, 1);
-    b   = Char_AddStat(&rec->stats.power, 1);
-    if ((a != 0) || (b != 0)) {
-        return 0;
-    }
-    return 4;
+    ITEM_ADD_STAT_BODY(Char_AddStat, power);
 }
 
 /* func_801E8580 */
 MATCH s32 Item_AddDefense(s32 character_index, s32 record_index) {
-    Character* rec;
-    u8         a;
-    u8         b;
-
-    rec = Menu_PickPartyRecord(character_index, record_index);
-    a   = Char_AddStat(&rec->base.defense, 1);
-    b   = Char_AddStat(&rec->stats.defense, 1);
-    if ((a != 0) || (b != 0)) {
-        return 0;
-    }
-    return 4;
+    ITEM_ADD_STAT_BODY(Char_AddStat, defense);
 }
 
 /* func_801E861C */
 MATCH s32 Item_AddAgility(s32 character_index, s32 record_index) {
-    Character* rec;
-    u8         a;
-    u8         b;
-
-    rec = Menu_PickPartyRecord(character_index, record_index);
-    a   = Char_AddStat(&rec->base.agility, 1);
-    b   = Char_AddStat(&rec->stats.agility, 1);
-    if ((a != 0) || (b != 0)) {
-        return 0;
-    }
-    return 4;
+    ITEM_ADD_STAT_BODY(Char_AddStat, agility);
 }
 
 /* func_801E86B8 */
 MATCH s32 Item_AddIntelligence(s32 character_index, s32 record_index) {
-    Character* rec;
-    u8         a;
-    u8         b;
-
-    rec = Menu_PickPartyRecord(character_index, record_index);
-    a   = Char_AddStat(&rec->base.intelligence, 1);
-    b   = Char_AddStat(&rec->stats.intelligence, 1);
-    if ((a != 0) || (b != 0)) {
-        return 0;
-    }
-    return 4;
+    ITEM_ADD_STAT_BODY(Char_AddStat, intelligence);
 }
+
+#undef ITEM_ADD_STAT_BODY
 
 /* func_801E8754 */
 MATCH s32 Item_AddWillpower(s32 character_index, s32 record_index) {

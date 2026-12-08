@@ -93,15 +93,7 @@ MATCH static void BMagic_HowlingStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF19C */
-MATCH static void BMagic_HowlingChildUpdate(void) {
-    BMagicHowlingChildStepHandlers handlers;
-
-    handlers = g_BMagicHowlingChildStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0) {
-        Area_AddGridActor();
-    }
-}
+MATCH static void BMagic_HowlingChildUpdate(void){BMAGIC_DISPATCH_TABLE_GRID_IF_ALIVE(BMagicHowlingChildStepHandlers, g_BMagicHowlingChildStepHandlers)}
 
 /* func_801EF238 */
 MATCH static void BMagic_HowlingChildStart(void) {

@@ -138,4 +138,21 @@ void UI_WindowDrawPanelBox(s16 x, s16 y, u8 w, u8 h);
 
 void Party_FlashDamage(s32 color_index);
 
+/* Shows a one-shot warning message, then clears script active and sets the scenario step. */
+#define SCENE_SHOW_WARNING_STEP(msg_id, next_step)          \
+    u8* state = &g_ScenarioState.sub_step;                  \
+    switch (*state) {                                       \
+        case 0:                                             \
+            MESSAGE_START_WAIT(msg_id);                     \
+            *state = 1;                                     \
+            return;                                         \
+        case 1:                                             \
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) { \
+                Game_ClearScriptActive();                   \
+                *state               = 0;                   \
+                g_ScenarioState.step = (next_step);         \
+            }                                               \
+            return;                                         \
+    }
+
 #endif

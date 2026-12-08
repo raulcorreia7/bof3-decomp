@@ -121,22 +121,7 @@ MATCH void Scene_RunArenaPan(void) {
 
 /* func_801FC778 */
 MATCH void Scene_ShowArenaClosed(void) {
-    u8* state;
-
-    state = &g_ScenarioState.sub_step;
-    switch (*state) {
-        case 0:
-            MESSAGE_START_WAIT(MSG_SCENA05_076);
-            *state = 1;
-            return;
-        case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                Game_ClearScriptActive();
-                *state               = 0;
-                g_ScenarioState.step = 0;
-            }
-            return;
-    }
+    SCENE_SHOW_WARNING_STEP(MSG_SCENA05_076, 0);
 }
 
 /* func_801FC808 */

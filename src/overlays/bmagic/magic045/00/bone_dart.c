@@ -55,12 +55,7 @@ MATCH static void BMagic_BoneDartStart(void) {
 
 /* func_801EEEE8 */
 MATCH static void BMagic_BoneDartShaftUpdate(void) {
-    g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(s_BMagicBoneDartShaftHandlers + 1, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Area_AddGridActor();
-    }
-    g_Scripts = AREA_SCRIPT_TABLE;
+    BMAGIC_DISPATCH_SCRIPT_GRID(s_BMagicBoneDartShaftHandlers + 1);
 }
 
 /* func_801EEF80 */
@@ -156,12 +151,7 @@ MATCH static void BMagic_BoneDartShaftBounce(void) {
 
 /* func_801EF40C */
 MATCH static void BMagic_BoneDartShadowUpdate(void) {
-    g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(s_BMagicBoneDartShadowHandlers + 1, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Area_AddGridActor();
-    }
-    g_Scripts = AREA_SCRIPT_TABLE;
+    BMAGIC_DISPATCH_SCRIPT_GRID(s_BMagicBoneDartShadowHandlers + 1);
 }
 
 /* func_801EF4A4 */

@@ -310,13 +310,7 @@ MATCH static void BMagic_InfernoFlameColumnDrawBand(void) {
 }
 
 /* func_801EFE5C */
-MATCH static void BMagic_InfernoFlameSparkTask(void) {
-    SYS_DISPATCH_BYTE(g_BMagicInfernoSparkStepHandlers, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Battle_ProjectRange();
-        BMagic_InfernoFlameSparkDraw();
-    }
-}
+MATCH static void BMagic_InfernoFlameSparkTask(void){BMAGIC_DISPATCH_PROJECT_AND_DRAW(g_BMagicInfernoSparkStepHandlers, BMagic_InfernoFlameSparkDraw)}
 
 /* func_801EFEDC */
 MATCH static void BMagic_InfernoFlameSparkStart(void) {

@@ -4,98 +4,15 @@
 
 #include "overlays/area/shared/Fishing_ShowLocation.inc.c"
 
-MATCH void func_801F2C6C(void) {
-    s8*            state;
-    s16*           pos;
-    s16*           at;
-    WorldMapPoint* point;
-    u8*            dest;
-    u8*            src;
-    u8*            from;
-    s32            slot;
-    s32            offset;
-    s32            index;
-    s32            count;
-    s32            i;
-    s32            value;
-    u8             blank;
-    u32            id;
-
-    state = &g_SaveData.scene_event.step;
-    switch (*state) {
-        case 0:
-            Game_SetScriptActive();
-            pos = &COORD_INT(g_Game.members[0].pos.x);
-            if ((Area_CellGetCode(pos[0], COORD_INT(g_Game.members[0].pos.y)) & BYTE_MASK) == 0xA1) {
-                for (index = 0; index < 11; index++) {
-                    if (g_GameArea.request_area_id == D_801F50FC[index][0]) {
-                        break;
-                    }
-                }
-                UI_MessageStartArea((s16)D_801F50FC[index][g_ScenarioState.scenario_id]);
-            } else {
-                at    = pos;
-                point = (WorldMapPoint*)D_801F4DE0;
-                for (;;) {
-                    s16 x = at[0];
-
-                    if (x == point->x && at[2] == point->y) {
-                        break;
-                    }
-                    point++;
-                }
-                for (index = 0; index < 2; index++) {
-                    if (point->type == D_801F525C[index].type) {
-                        break;
-                    }
-                }
-                count = 1;
-                slot  = 0;
-                dest  = (u8*)g_TextVariables;
-                from  = D_801F525C[index].fish_id;
-            next:
-                id = *from;
-                if ((id & BYTE_MASK) != GAME_NONE) {
-                    if (g_SaveData.fish_best_catch[id & BYTE_MASK] != 0) {
-                        if ((id & BYTE_MASK) == 0x16) {
-                            src = D_801F5268;
-                        } else {
-                            src = Item_GetRecord(ITEM_CATEGORY_ITEM, (id + 0x38) & BYTE_MASK);
-                        }
-                        for (i = 0; i < 12; i++) {
-                            dest[i] = src[i];
-                        }
-                    } else {
-                        blank = 0x5C;
-                        for (i = 11; i >= 0; i--) {
-                            dest[i] = blank;
-                        }
-                    }
-                    D_801490E4[slot] = 0;
-                    slot += 32;
-                    dest += 0x20;
-                    count++;
-                    from++;
-                    if (count < 6) {
-                        goto next;
-                    }
-                }
-                UI_MessageStartArea((s16)(index + 22));
-            }
-            g_GameStateIndex = GAME_REQUEST_MESSAGE;
-            (LOBU(g_SaveData.scene_event.step))++;
-            break;
-
-        case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                Game_ClearScriptActive();
-                g_SaveData.scene_event.mode      = SCENE_EVENT_NONE;
-                *state                           = 0;
-                g_SaveData.scene_event.selection = 0;
-            }
-            break;
-    }
-}
+#define AREA_WORLDMAP_SPOT_FUNC func_801F2C6C
+#define AREA_REGION_TABLE       D_801F50FC
+#define AREA_REGION_COUNT       11
+#define AREA_MAP_POINTS         D_801F4DE0
+#define AREA_SPOT_TABLE         D_801F525C
+#define AREA_SPOT_COUNT         2
+#define AREA_SPOT_FISH_MAX      6
+#define AREA_MANILLO_NAME       D_801F5268
+#include "overlays/area/shared/Area_ShowWorldMapSpot.inc.c"
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunCellTypeStep.inc.c"
@@ -172,74 +89,19 @@ MATCH void Area_RunSubStep(void) {
 #include "overlays/area/shared/Area_SetScreenBottom.inc.c"
 
 /* func_801F3788 */
-MATCH static void Area_HUDBoxSlideIn(void) {
-    Actor* actor;
-
-    actor = SELF(Actor);
-    actor->screen_y -= 0xA;
-    if (actor->screen_y < 0xC9) {
-        actor->vars[0]++;
-    }
-
-    if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) {
-        goto force; /* skips the 0x100 test: force state byte 0x03 */
-    }
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
-        goto force; /* skips the 0x100 test: force state byte 0x03 */
-    }
-    if (GAME_SCRIPT_ACTIVE() == 0) {
-        goto done; /* skips the forced write: panel `0x5C` draws next */
-    }
-force:
-    SELF(Actor)->vars[0] = 3;
-done:
-    func_801F40FC(92, SELF(Actor)->screen_y);
-}
+#define AREA_HUD_RAISE_FUNC Area_HUDBoxSlideIn
+#define AREA_HUD_DRAW_FN    func_801F40FC
+#include "overlays/area/shared/Area_RaiseHUDBanner.inc.c"
 
 /* func_801F3860 */
-MATCH static void Area_HUDBoxHold(void) {
-    Actor* work;
-
-    work = SELF(Actor);
-    if (work->param.value == 0) {
-        work->timer++;
-        work = SELF(Actor);
-        if (work->timer >= 90) {
-            work->param.value++;
-        }
-    }
-
-    if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) {
-        goto bump; /* skips the 0x100 test: advance state byte 0x03 */
-    }
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
-        goto bump; /* skips the 0x100 test: advance state byte 0x03 */
-    }
-    if (GAME_SCRIPT_ACTIVE() == 0) {
-        goto done; /* skips the advance: panel `0x5C` draws next */
-    }
-bump:
-    SELF(Actor)->vars[0]++;
-done:
-    func_801F40FC(92, SELF(Actor)->screen_y);
-}
+#define AREA_HUD_HOLD_FUNC Area_HUDBoxHold
+#define AREA_HUD_DRAW_FN   func_801F40FC
+#include "overlays/area/shared/Area_CountHUDBannerHold.inc.c"
 
 /* func_801F3960 */
-MATCH static void Area_HUDBoxSlideOut(void) {
-    Actor* actor;
-    s32    armed;
-
-    actor = SELF(Actor);
-    actor->screen_y += 0xA;
-    if (actor->screen_y >= 0xF0) {
-        actor->vars[0] = 0;
-    }
-    if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) {
-        armed                = 1;
-        SELF(Actor)->vars[0] = armed;
-    }
-    func_801F40FC(92, SELF(Actor)->screen_y);
-}
+#define AREA_HUD_DOWN_FUNC Area_HUDBoxSlideOut
+#define AREA_HUD_DRAW_FN   func_801F40FC
+#include "overlays/area/shared/Area_StepHUDBannerDown.inc.c"
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"

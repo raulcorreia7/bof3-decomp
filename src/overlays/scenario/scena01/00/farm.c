@@ -301,40 +301,10 @@ MATCH static void Scene_ShowHouseWarning(void) {
 
 /* func_801FCD9C */
 MATCH static void Scene_ShowBunyanWarning(void) {
-    u8* state;
-
-    state = &g_ScenarioState.sub_step;
-    switch (*state) {
-        case 0:
-            MESSAGE_START_WAIT(MSG_SCENA01_052);
-            *state = 1;
-            return;
-        case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                Game_ClearScriptActive();
-                *state               = 0;
-                g_ScenarioState.step = 0x6;
-            }
-            return;
-    }
+    SCENE_SHOW_WARNING_STEP(MSG_SCENA01_052, 0x6);
 }
 
 /* func_801FCE30 */
 MATCH static void Scene_ShowWoodsWarning(void) {
-    u8* state;
-
-    state = &g_ScenarioState.sub_step;
-    switch (*state) {
-        case 0:
-            MESSAGE_START_WAIT(MSG_SCENA01_052);
-            *state = 1;
-            return;
-        case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                Game_ClearScriptActive();
-                *state               = 0;
-                g_ScenarioState.step = 0;
-            }
-            return;
-    }
+    SCENE_SHOW_WARNING_STEP(MSG_SCENA01_052, 0);
 }

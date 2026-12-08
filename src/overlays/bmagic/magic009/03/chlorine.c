@@ -112,12 +112,7 @@ MATCH void BMagic_ChlorineApply(void) {
 static void BMagic_ChlorineCloudDraw(void);
 
 /* func_801EF120 */
-MATCH static void BMagic_ChlorineCloudUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicChlorineCloudStepHandlers, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        BMagic_ChlorineCloudDraw();
-    }
-}
+MATCH static void BMagic_ChlorineCloudUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(s_BMagicChlorineCloudStepHandlers, BMagic_ChlorineCloudDraw)}
 
 /* func_801EF198 */
 MATCH static void BMagic_ChlorineCloudStart(void) {
@@ -175,16 +170,7 @@ MATCH static void BMagic_ChlorineCloudDraw(void) {
 }
 
 /* func_801EF6B0 */
-MATCH static void BMagic_ChlorineCopyTask(void) {
-    BMagicChlorineCopyStepHandlers handlers;
-
-    handlers = s_BMagicChlorineCopyStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0) {
-        Area_AddGridActor();
-    }
-}
-
+MATCH static void BMagic_ChlorineCopyTask(void){BMAGIC_DISPATCH_TABLE_GRID_IF_ALIVE(BMagicChlorineCopyStepHandlers, s_BMagicChlorineCopyStepHandlers)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 

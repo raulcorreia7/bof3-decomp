@@ -147,23 +147,7 @@ MATCH static void Area_ParchSpawnType3AtMember1(void) {
 
 /* func_801F3870 */
 MATCH static void Area_ParchSpawnType3AtMember2(void) {
-    Actor* work;
-    u8     index;
-    s16    y;
-    s16    x;
-    u8     selection;
-    s32    result;
-
-    SELF_SET(&D_80146110);
-    index     = D_80144F5C;
-    y         = D_80146140;
-    x         = D_8014613E;
-    selection = D_801F3EF4[0xCu + index];
-    result    = Actor_ClaimSlot(3, 0, selection, x, y);
-    if ((u8)result != GAME_NONE) {
-        work              = SELF(Actor);
-        work->param.value = result;
-    }
+    Area_ClaimPartyActor(2, D_801F3EF4 + 0xCu, 3);
 }
 
 /* func_801F38F0 */
@@ -184,128 +168,32 @@ MATCH static void Area_ParchSpawnEffect78(void) {
 
 /* func_801F397C */
 MATCH static void Area_ParchSpawnType1AtMember1(void) {
-    Actor* work;
-    u8     index;
-    s16    y;
-    s16    x;
-    u8     selection;
-    s32    result;
-
-    SELF_SET(&D_80145FD0);
-    index     = D_80144F5B;
-    y         = D_80146000;
-    x         = D_80145FFE;
-    selection = D_801F3EF4[0xCu + index];
-    result    = Actor_ClaimSlot(1, 0, selection, x, y);
-    if ((u8)result != 0xFF) {
-        work              = SELF(Actor);
-        work->param.value = result;
-    }
+    Area_ClaimPartyActor(1, D_801F3EF4 + 0xCu, 1);
 }
 
 /* func_801F39FC */
 MATCH static void Area_ParchSpawnType1AtMember2(void) {
-    Actor* work;
-    u8     index;
-    s16    y;
-    s16    x;
-    u8     selection;
-    s32    result;
-
-    SELF_SET(&D_80146110);
-    index     = D_80144F5C;
-    y         = D_80146140;
-    x         = D_8014613E;
-    selection = D_801F3EF4[0xCu + index];
-    result    = Actor_ClaimSlot(1, 0, selection, x, y);
-    if ((u8)result != 0xFF) {
-        work              = SELF(Actor);
-        work->param.value = result;
-    }
+    Area_ClaimPartyActor(2, D_801F3EF4 + 0xCu, 1);
 }
 
 /* func_801F3A7C */
 MATCH static void Area_ParchSpawnType4AtMember1(void) {
-    Actor* work;
-    u8     index;
-    s16    y;
-    s16    x;
-    u8     selection;
-    s32    result;
-
-    SELF_SET(&D_80145FD0);
-    index     = D_80144F5B;
-    y         = D_80146000;
-    x         = D_80145FFE;
-    selection = D_801F3EF4[0x18u + index];
-    result    = Actor_ClaimSlot(4, 0, selection, x, y);
-    if ((u8)result != 0xFF) {
-        work              = SELF(Actor);
-        work->param.value = result;
-    }
+    Area_ClaimPartyActor(1, D_801F3EF4 + 0x18u, 4);
 }
 
 /* func_801F3AFC */
 MATCH static void Area_ParchSpawnType4AtMember2(void) {
-    Actor* work;
-    u8     index;
-    s16    y;
-    s16    x;
-    u8     selection;
-    s32    result;
-
-    SELF_SET(&D_80146110);
-    index     = D_80144F5C;
-    y         = D_80146140;
-    x         = D_8014613E;
-    selection = D_801F3EF4[0x18u + index];
-    result    = Actor_ClaimSlot(4, 0, selection, x, y);
-    if ((u8)result != 0xFF) {
-        work              = SELF(Actor);
-        work->param.value = result;
-    }
+    Area_ClaimPartyActor(2, D_801F3EF4 + 0x18u, 4);
 }
 
 /* func_801F3B7C */
 MATCH static void Area_ParchSpawnType5AtMember1(void) {
-    Actor* work;
-    u8     index;
-    s16    y;
-    s16    x;
-    u8     selection;
-    s32    result;
-
-    SELF_SET(&D_80145FD0);
-    index     = D_80144F5B;
-    y         = D_80146000;
-    x         = D_80145FFE;
-    selection = D_801F3EF4[0x18u + index];
-    result    = Actor_ClaimSlot(5, 0, selection, x, y);
-    if ((u8)result != 0xFF) {
-        work              = SELF(Actor);
-        work->param.value = result;
-    }
+    Area_ClaimPartyActor(1, D_801F3EF4 + 0x18u, 5);
 }
 
 /* func_801F3BFC */
 MATCH static void Area_ParchSpawnType5AtMember2(void) {
-    Actor* work;
-    u8     index;
-    s16    y;
-    s16    x;
-    u8     selection;
-    s32    result;
-
-    SELF_SET(&D_80146110);
-    index     = D_80144F5C;
-    y         = D_80146140;
-    x         = D_8014613E;
-    selection = D_801F3EF4[0x18u + index];
-    result    = Actor_ClaimSlot(5, 0, selection, x, y);
-    if ((u8)result != 0xFF) {
-        work              = SELF(Actor);
-        work->param.value = result;
-    }
+    Area_ClaimPartyActor(2, D_801F3EF4 + 0x18u, 5);
 }
 
 /* func_801F3C7C */

@@ -6,44 +6,16 @@
 static void BMagic_CombustionDrawWave(void);
 
 /* func_801EFF7C */
-MATCH void BMagic_CombustionSparkFly(void) {
-    PartyMember* task;
-    s16*         angle_cell;
-    s32          direction;
-    s32          velocity;
-
-    task       = SELF(PartyMember);
-    angle_cell = &g_ScratchPad.cells.halves[2];
-    direction  = task->param.timer;
-    task->vars[0] += 1;
-    *angle_cell                    = direction << 9;
-    velocity                       = rsin((s16)(direction << 9)) * SELF(PartyMember)->vars[0];
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + velocity;
-    velocity                       = rcos(*angle_cell) * SELF(PartyMember)->vars[0];
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + velocity;
-    if (--SELF(PartyMember)->arg.count == 0) {
-        SELF(PartyMember)->header.step += 1;
-    }
+MATCH void BMagic_CombustionSparkFly(void){
+#define BMAGIC_SPARK_EXPAND_SPEED 1
+#include "overlays/bmagic/shared/BMagic_FireSparkExpand.inc.c"
 }
 
 /* func_801F0070 */
-MATCH void BMagic_CombustionSparkEnd(void) {
-    s16* angle_cell;
-    s32  phase;
-    u8   count;
-
-    angle_cell = &g_ScratchPad.cells.halves[2];
-    phase      = SELF(PartyMember)->param.timer;
-    SELF(PartyMember)->vars[0] += 1;
-    *angle_cell                    = phase << 9;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(phase << 9)) * SELF(PartyMember)->vars[0];
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * SELF(PartyMember)->vars[0];
-    count                          = SELF(PartyMember)->timer - 1;
-    SELF(PartyMember)->timer       = count;
-    if (count == 0) {
-        g_BattleEffectBattler->param.timer -= 1;
-        Effect_Reset();
-    }
+MATCH void BMagic_CombustionSparkEnd(void){
+#define BMAGIC_SPARK_FADE_COUNTER g_BattleEffectBattler->param.timer
+#define BMAGIC_SPARK_FADE_CLEAR   Effect_Reset
+#include "overlays/bmagic/shared/BMagic_FireSparkFade.inc.c"
 }
 
 /* func_801F0168 */

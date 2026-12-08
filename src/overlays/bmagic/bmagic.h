@@ -68,6 +68,48 @@ ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
     SYS_DISPATCH_BYTE(table, SELF(PartyMember)->header.step); \
     BMAGIC_DRAW_IF_RUNNING(draw)
 
+/* Run a copied step handler table, then queue the grid actor while running (past step 0). */
+#define BMAGIC_DISPATCH_TABLE_GRID_IF_RUNNING(Type, table)                             \
+    Type handlers;                                                                     \
+    handlers = (table);                                                                \
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);                 \
+    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) { \
+        Area_AddGridActor();                                                           \
+    }
+
+/* Run a copied step handler table, then queue the grid actor while alive. */
+#define BMAGIC_DISPATCH_TABLE_GRID_IF_ALIVE(Type, table)               \
+    Type handlers;                                                     \
+    handlers = (table);                                                \
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step); \
+    if (SELF(PartyMember)->header.flags != 0) {                        \
+        Area_AddGridActor();                                           \
+    }
+
+/* Run the step handler the table gives, then call draw while running. */
+#define BMAGIC_DISPATCH_AND_CALL_RUNNING(table, draw)                                  \
+    SYS_DISPATCH_BYTE(table, SELF(PartyMember)->header.step);                          \
+    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) { \
+        draw();                                                                        \
+    }
+
+/* Run the step handler the table gives, then project range and call draw while running. */
+#define BMAGIC_DISPATCH_PROJECT_AND_DRAW(table, draw)                                  \
+    SYS_DISPATCH_BYTE(table, SELF(PartyMember)->header.step);                          \
+    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) { \
+        Battle_ProjectRange();                                                         \
+        draw();                                                                        \
+    }
+
+/* Switch to battle magic scripts, dispatch the step table, queue grid actor while running, and restore area scripts. */
+#define BMAGIC_DISPATCH_SCRIPT_GRID(table)                                             \
+    g_Scripts = BMAGIC_SCRIPT_TABLE;                                                   \
+    SYS_DISPATCH_BYTE(table, SELF(PartyMember)->header.step);                          \
+    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) { \
+        Area_AddGridActor();                                                           \
+    }                                                                                  \
+    g_Scripts = AREA_SCRIPT_TABLE
+
 /* Draw while the effect task is in use and past its setup step, in a matrix the effect builds itself. */
 #define BMAGIC_DRAW_IF_RUNNING_IN_OWN_MATRIX(set_matrix, draw)                         \
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) { \

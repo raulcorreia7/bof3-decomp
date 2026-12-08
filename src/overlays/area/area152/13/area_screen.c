@@ -57,30 +57,7 @@ MATCH static void Area_RunSubStep(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_SetScreenBottom.inc.c"
 
-/* func_801F3614 */
-MATCH void Area_RaiseHUDBanner(void) {
-    Actor* actor;
-
-    actor = SELF(Actor);
-    actor->screen_y -= 0xA;
-    if (actor->screen_y < 0xC9) {
-        actor->vars[0]++;
-    }
-
-    if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) {
-        goto force;
-    }
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
-        goto force;
-    }
-    if (GAME_SCRIPT_ACTIVE() == 0) {
-        goto done;
-    }
-force:
-    SELF(Actor)->vars[0] = 3;
-done:
-    Area_DrawHUDBanner(92, SELF(Actor)->screen_y);
-}
+#include "overlays/area/shared/Area_RaiseHUDBanner.inc.c"
 
 #include "overlays/area/shared/Area_CountHUDBannerHold.inc.c"
 

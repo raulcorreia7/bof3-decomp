@@ -68,12 +68,7 @@ MATCH static void BMagic_RemedyFadeOut(void) {
 
 /* func_801EF098 */
 MATCH static void BMagic_RemedyOrbitUpdate(void) {
-    g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(s_BMagicRemedyOrbitHandlers + 1, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Area_AddGridActor();
-    }
-    g_Scripts = AREA_SCRIPT_TABLE;
+    BMAGIC_DISPATCH_SCRIPT_GRID(s_BMagicRemedyOrbitHandlers + 1);
 }
 
 /* func_801EF130 */
@@ -167,12 +162,7 @@ MATCH static void BMagic_RemedyOrbitFade(void) {
 
 /* func_801EF5F8 */
 MATCH static void BMagic_RemedyMoteUpdate(void) {
-    g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(s_BMagicRemedyMoteHandlers + 1, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Area_AddGridActor();
-    }
-    g_Scripts = AREA_SCRIPT_TABLE;
+    BMAGIC_DISPATCH_SCRIPT_GRID(s_BMagicRemedyMoteHandlers + 1);
 }
 
 /* func_801EF690 */

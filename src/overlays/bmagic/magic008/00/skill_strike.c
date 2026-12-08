@@ -335,15 +335,7 @@ MATCH static u32 BMagic_SkillStrikeFollowUp(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801F0294 */
-MATCH static void BMagic_SkillStrikeGrowRun(void) {
-    BMagicSkillStrikeSequenceStepHandlers handlers;
-
-    handlers = g_BMagicSkillStrikeGrowStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0) {
-        Area_AddGridActor();
-    }
-}
+MATCH static void BMagic_SkillStrikeGrowRun(void){BMAGIC_DISPATCH_TABLE_GRID_IF_ALIVE(BMagicSkillStrikeSequenceStepHandlers, g_BMagicSkillStrikeGrowStepHandlers)}
 
 /* func_801F0330 */
 MATCH static void BMagic_SkillStrikeGrowStart(void) {
@@ -414,15 +406,7 @@ MATCH static void Effect_End(void) {
 }
 
 /* func_801F0568 */
-MATCH static void BMagic_SkillStrikeGlowRun(void) {
-    BMagicSkillStrikeGlowStepHandlers handlers;
-
-    handlers = g_BMagicSkillStrikeGlowStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0) {
-        Area_AddGridActor();
-    }
-}
+MATCH static void BMagic_SkillStrikeGlowRun(void){BMAGIC_DISPATCH_TABLE_GRID_IF_ALIVE(BMagicSkillStrikeGlowStepHandlers, g_BMagicSkillStrikeGlowStepHandlers)}
 
 /* Starts the effect: semi-transparent, tinted, at the scroll target on the battler's depth. */
 /* func_801F05FC */
@@ -564,15 +548,7 @@ MATCH static void BMagic_SkillStrikeEffectEnd(void) {
 #include "overlays/bmagic/shared/Effect_DrawScreenFade.inc.c"
 
 /* func_801F0DA8 */
-MATCH static void BMagic_SkillStrikeDashRun(void) {
-    BMagicSkillStrikeSequenceStepHandlers handlers;
-
-    handlers = g_BMagicSkillStrikeDashStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Area_AddGridActor();
-    }
-}
+MATCH static void BMagic_SkillStrikeDashRun(void){BMAGIC_DISPATCH_TABLE_GRID_IF_RUNNING(BMagicSkillStrikeSequenceStepHandlers, g_BMagicSkillStrikeDashStepHandlers)}
 
 /* func_801F0E54 */
 MATCH static void BMagic_SkillStrikeDashStart(void) {
@@ -663,16 +639,7 @@ MATCH static void Effect_End_801F1274(void) {
 }
 
 /* func_801F1294 */
-MATCH static void BMagic_SkillStrikeTwoBlowsUpdate(void) {
-    BMagicSkillStrikeTwoBlowsStepHandlers handlers;
-
-    handlers = g_BMagicSkillStrikeTwoBlowsStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0) {
-        Area_AddGridActor();
-    }
-}
-
+MATCH static void BMagic_SkillStrikeTwoBlowsUpdate(void){BMAGIC_DISPATCH_TABLE_GRID_IF_ALIVE(BMagicSkillStrikeTwoBlowsStepHandlers, g_BMagicSkillStrikeTwoBlowsStepHandlers)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
@@ -708,15 +675,7 @@ MATCH static void Effect_End_801F16E8(void) {
 }
 
 /* func_801F1708 */
-MATCH static void BMagic_SkillStrikeThreeBlowsRun(void) {
-    BMagicSkillStrikeThreeBlowsStepHandlers handlers;
-
-    handlers = g_BMagicSkillStrikeComboStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0) {
-        Area_AddGridActor();
-    }
-}
+MATCH static void BMagic_SkillStrikeThreeBlowsRun(void){BMAGIC_DISPATCH_TABLE_GRID_IF_ALIVE(BMagicSkillStrikeThreeBlowsStepHandlers, g_BMagicSkillStrikeComboStepHandlers)}
 
 /* func_801F17BC */
 MATCH static void Effect_SetDuration_801F17BC(void) {
