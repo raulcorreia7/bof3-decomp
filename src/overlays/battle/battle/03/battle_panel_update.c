@@ -422,12 +422,12 @@ MATCH void Battle_MovePanel(void) {
 
 /* func_801EA174 */
 MATCH static void Battle_LightPanel(void) {
-    u8* volatile* root = BATTLE_PANEL_ROOT_BASE;
+    u8* volatile* root = FAKE_PSX_EXPR(BATTLE_PANEL_ROOT_BASE, (u8* volatile*)NULL);
     u8*           task;
 
-    root[-0x1E6E][0xF] = 1u;
-    task               = root[-0x1E6E];
-    task[3]            = (task[3] + 1u);
+    FAKE_PSX_EXPR(root[-0x1E6E][0xF], g_UIPanelCurrent->layer) = 1u;
+    task                                                       = FAKE_PSX_EXPR(root[-0x1E6E], (u8*)g_UIPanelCurrent);
+    task[3]                                                    = (task[3] + 1u);
 }
 
 /* func_801EA1A4 */
@@ -438,12 +438,12 @@ MATCH static void Battle_DimPanel(void) {
     u16           value_10;
     u16           value_12;
 
-    root                = BATTLE_PANEL_ROOT_BASE;
-    task                = root[-0x1E6E];
+    root                = FAKE_PSX_EXPR(BATTLE_PANEL_ROOT_BASE, (u8* volatile*)NULL);
+    task                = FAKE_PSX_EXPR(root[-0x1E6E], (u8*)g_UIPanelCurrent);
     value_10            = *(u16*)((task + 0x10));
     value_12            = *(u16*)((task + 0x12));
     task[0xF]           = 0u;
-    task2               = root[-0x1E6E];
+    task2               = FAKE_PSX_EXPR(root[-0x1E6E], (u8*)g_UIPanelCurrent);
     *(u16*)((task + 4)) = value_10;
     *(u16*)((task + 6)) = value_12;
     task2[3]            = (task2[3] - 1u);

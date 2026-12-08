@@ -486,7 +486,7 @@ if(HAVE_GAME)
 
   # The disc: the packed archives and the executables patched into a copy of yours, compared with config/disc.toml.
   add_custom_target(disc
-    COMMAND "${VENV_PYTHON}" "${TOOLS}/disc.py" rebuild
+    COMMAND "${VENV_PYTHON}" "${TOOLS}/disc.py" rebuild --build-dir "${BLD}"
     DEPENDS ${ARCHIVES} ${ENGINE_BINS}
     WORKING_DIRECTORY "${ROOT}"
     VERBATIM

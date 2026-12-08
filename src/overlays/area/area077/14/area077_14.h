@@ -93,4 +93,6 @@ extern u8       D_801F6B74;
 /* The resident scenario dispatcher that runs the motion helper the scratchpad work byte 0x04 selects. */
 s8 func_801FD34C(ScriptState* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
 
+s32 func_801F5880(s32 x, s32 y);
+
 #endif

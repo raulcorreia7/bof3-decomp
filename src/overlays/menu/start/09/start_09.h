@@ -175,4 +175,6 @@ extern u8       D_801F0014[]; /* icon 2 image.data */
 
 /* SDK and cross-unit functions used by this image. */
 
+s32 SAVE_ScanDirectory(char* prefix, u8 length);
+
 #endif

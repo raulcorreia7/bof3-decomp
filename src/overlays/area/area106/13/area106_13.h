@@ -50,4 +50,6 @@ void func_801F38E8(void);
 void Area_PlaceByFlags(void);
 void Area_PlaceByFlagPair(void);
 
+s32 Area_TidalCavesInnerStepHook(s32 entry_x, s32 entry_y);
+
 #endif

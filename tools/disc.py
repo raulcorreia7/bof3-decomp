@@ -138,9 +138,10 @@ def _cli() -> str:
     sys.exit("disc: no bof3 command; run tools/setup.sh or set BOF3_CLI")
 
 
-def archive_file(path: str) -> Path:
+def archive_file(path: str, build_dir: Path | None = None) -> Path:
     """The packed archive of the disc file ``path``, as CMake names it."""
-    return ROOT / "build/cmake" / ("archive+" + path.replace("/", "+"))
+    base = build_dir if build_dir is not None else ROOT / "build/cmake"
+    return base / ("archive+" + path.replace("/", "+"))
 
 
 def pack(args: argparse.Namespace) -> int:
@@ -171,22 +172,28 @@ def rebuild(args: argparse.Namespace) -> int:
     cli = _cli()
     out = ROOT / args.output
     shutil.rmtree(out, ignore_errors=True)
+    build_dir = Path(args.build_dir)
+    if not build_dir.is_absolute():
+        build_dir = ROOT / build_dir
     executables = {}
     for target, manifest in load_target_manifests(ROOT).items():
         if manifest.type == "executable":
-            executables[manifest.disc_id] = (
-                ROOT / "build/cmake" / (target.replace("/", "+") + ".bin")
+            executables[manifest.disc_id] = build_dir / (
+                target.replace("/", "+") + ".bin"
             )
     files = []
     for entry in data["iso"]["files"]:
         path = entry["path"]
-        image = archive_file(path) if path.endswith(".EMI") else executables.get(path)
+        image = (
+            archive_file(path, build_dir)
+            if path.endswith(".EMI")
+            else executables.get(path)
+        )
         if image is None:
             continue
         if not image.is_file():
-            sys.exit(
-                f"disc: {image.relative_to(ROOT)} is missing; run cmake --build build/cmake"
-            )
+            rel = image.relative_to(ROOT) if image.is_relative_to(ROOT) else image
+            sys.exit(f"disc: {rel} is missing; run cmake --build {args.build_dir}")
         files.append(f"{path}={image}")
     patched = out / "disc"
     subprocess.run(
@@ -241,6 +248,9 @@ def main(argv: list[str] | None = None) -> int:
     one.set_defaults(run=pack)
     again = sub.add_parser("rebuild", help="rebuild the disc from the packed archives")
     again.add_argument("--output", default="build/disc-rebuild", help="repo-relative")
+    again.add_argument(
+        "--build-dir", default="build/cmake", help="CMake build directory"
+    )
     again.set_defaults(run=rebuild)
     args = parser.parse_args(argv)
     return args.run(args)

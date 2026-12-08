@@ -30,4 +30,6 @@ extern Callback D_801F6790[];
 #define AREA_SPAWN_SLOT_CORE_SHADE  SELF(Actor)->tint.rgb.r
 #define AREA_SPAWN_SLOT_RADIUS_STEP 0xC
 
+s32 Area_TeepoStepHook(s32 x, s32 y);
+
 #endif

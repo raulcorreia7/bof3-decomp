@@ -1127,4 +1127,11 @@ typedef enum MenuCampStep {
     MENU_CAMP_STEP_EXIT             = 4,
 } MenuCampStep;
 
+void func_801D0F2C(u8 start);
+void Menu_DrawZennyWindow(s32 panel_x, s32 panel_y, s32 panel_type, s32 caption_value);
+u8   Menu_ChooseYesNo(void);
+void Menu_DrawCursorFrame(u16 x, u16 y, s32 width, s32 height, u8 color, s32 frame_mode);
+void Menu_DrawFilledPanel(s16 x, s16 y, s16 width, s32 height);
+void SAVE_DrawSlots(s16 panel_x, s16 panel_y, u8 slot_cursor);
+
 #endif

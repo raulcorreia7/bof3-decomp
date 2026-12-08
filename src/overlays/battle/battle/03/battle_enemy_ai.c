@@ -405,7 +405,8 @@ MATCH u8 Battle_IsEnemyBlocked(void) {
         return 1u;
     }
 
-    if ((battle_global[0x63CEu] != 0u) && ((ew->turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
+    if ((FAKE_PSX_EXPR(battle_global[0x63CEu], g_Battle.action_lock) != 0u) &&
+        ((ew->turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
         return 1u;
     }
 
@@ -421,7 +422,8 @@ MATCH u8 Battle_IsEnemyBlockedOnce(void) {
         return 1u;
     }
 
-    if ((battle_global[0x63CEu] != 0u) && ((ew->turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
+    if ((FAKE_PSX_EXPR(battle_global[0x63CEu], g_Battle.action_lock) != 0u) &&
+        ((ew->turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
         return 1u;
     }
 
@@ -1000,7 +1002,7 @@ MATCH void Battle_EnemyFlashDefeat(void) {
 
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
     global = (u8*)(PARTY_STATE_PTR);
-    if (global[0x62EAu] != 0u) {
+    if (FAKE_PSX_EXPR(global[0x62EAu], g_Battle.encounter) != 0u) {
         Battle_PlayEnemySE(g_BattleCurrentEnemy->sound_ids[3]);
     }
     GFX_PaletteFreeFadeTarget(SELF(void));

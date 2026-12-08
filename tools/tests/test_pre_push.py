@@ -35,13 +35,20 @@ def make_repo(tmp_path: Path, base: str) -> Path:
     shutil.copytree(
         TOOLS,
         repo / "tools",
-        ignore=shutil.ignore_patterns("tests", "__pycache__"),
+        ignore=shutil.ignore_patterns("tests", "__pycache__", "bof3-tools"),
     )
     shutil.copytree(REPO / "bin" / "internal", repo / "bin" / "internal")
-    for path in ("config/names", "src", "include", "docs", "build/cmake"):
+    for path in (
+        "config/names",
+        "config/symbols",
+        "src",
+        "include",
+        "docs",
+        "build/cmake",
+    ):
         (repo / path).mkdir(parents=True)
     (repo / "config/names/address_names.txt").write_text("")
-    (repo / "config/symbols.toml").write_text("")
+    (repo / "config/port_manifest.json").write_text('{"images":[],"sdk_names":[]}\n')
     (repo / "docs/subsystems.md").write_text(SUBSYSTEMS)
     (repo / "include/thing.h").write_text(base)
     (repo / ".gitignore").write_text("__pycache__/\nbuild/\n")

@@ -21,7 +21,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from bof3.adapters.git import changed_files, ls_files, merge_base
 from bof3.core.paths import ROOT
@@ -59,16 +59,13 @@ COMMENT_LINE = ("/*", "*", "*/", "//")
 
 @dataclass
 class Finding:
-    """One broken rule. A fixable finding replaces lines[start:end] with `new`."""
+    """One broken rule."""
 
     path: str
     line: int
     rule: str
     detail: str
     fixable: bool = False
-    start: int = 0
-    end: int = 0
-    new: list[str] = field(default_factory=list)
 
     def render(self) -> str:
         tail = "" if self.fixable else " [manual]"
@@ -146,21 +143,9 @@ def sort_finding(
     rule: str,
     detail: str,
 ) -> Finding | None:
-    """Build a finding that places `items[order[pos]]` in slot `pos` of the same region."""
+    """Build a finding when `items` are not in `order`."""
     if order == list(range(len(items))):
         return None
-    lo = items[0][0]
-    hi = items[-1][1]
-    prefix = lines[lo : items[0][0]]
-    gaps = [lines[items[j][1] : items[j + 1][0]] for j in range(len(items) - 1)]
-    suffix = lines[items[-1][1] : hi]
-    new = list(prefix)
-    for pos, src in enumerate(order):
-        a, b = items[src]
-        new.extend(lines[a:b])
-        if pos < len(gaps):
-            new.extend(gaps[pos])
-    new.extend(suffix)
     first_bad = next(pos for pos in range(len(order)) if order[pos] != pos)
     return Finding(
         path,
@@ -168,9 +153,6 @@ def sort_finding(
         rule,
         detail,
         fixable=True,
-        start=lo,
-        end=hi,
-        new=new,
     )
 
 
@@ -460,16 +442,19 @@ def check_data_file(path: str, lines: list[str]) -> list[Finding]:
     return findings
 
 
-def tracked() -> tuple[list[str], list[str]]:
+def tracked() -> tuple[list[str], list[str], list[str]]:
     paths = ls_files("include", "src", root=ROOT)
     headers = [
         f for f in paths if f.endswith(".h") and not f.startswith("include/psyq/")
     ]
     data = [f for f in paths if f.endswith(".c")]
-    return headers, data
+    symbols = [
+        p.relative_to(ROOT).as_posix() for p in sorted((ROOT / SPLIT).glob("*.toml"))
+    ]
+    return headers, data, symbols
 
 
-def changed(ref: str) -> tuple[list[str], list[str]]:
+def changed(ref: str) -> tuple[list[str], list[str], list[str]]:
     base = merge_base(ref, root=ROOT)
     paths = changed_files(
         "--diff-filter=ACMR",
@@ -483,6 +468,7 @@ def changed(ref: str) -> tuple[list[str], list[str]]:
     return (
         [f for f in paths if f.endswith(".h") and not f.startswith("include/psyq/")],
         [f for f in paths if f.endswith(".c")],
+        [f for f in paths if f.startswith(f"{SPLIT}/") and f.endswith(".toml")],
     )
 
 
@@ -504,9 +490,10 @@ def duplicate_prototype_names(headers: list[str]) -> set[str]:
     return {name for name, files in owners.items() if len(files) > 1}
 
 
-def inspect(headers: list[str], data: list[str]) -> list[Finding]:
-    all_headers, _ = tracked()
-    dupes = duplicate_prototype_names(all_headers)
+def inspect(
+    headers: list[str], data: list[str], symbols: list[str] | None = None
+) -> list[Finding]:
+    dupes = duplicate_prototype_names(tracked()[0]) if headers else set()
     findings: list[Finding] = []
     for path in headers:
         target = ROOT / path
@@ -522,9 +509,14 @@ def inspect(headers: list[str], data: list[str]) -> list[Finding]:
                 else check(path, lines)
             )
             findings.extend(hits)
-    for target in sorted((ROOT / SPLIT).glob("*.toml")):
+    sym_paths = (
+        [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / SPLIT).glob("*.toml"))]
+        if symbols is None
+        else symbols
+    )
+    for name in sym_paths:
+        target = ROOT / name
         if target.is_file():
-            name = target.relative_to(ROOT).as_posix()
             lines = target.read_text(errors="replace").splitlines(keepends=True)
             hits = check_symbols(name, lines)
             findings.extend(hits)
@@ -551,11 +543,12 @@ def main() -> int:
     if args.paths:
         headers = [p for p in args.paths if p.endswith(".h")]
         data = [p for p in args.paths if p.endswith(".c")]
+        symbols = [p for p in args.paths if p.endswith(".toml")]
     elif args.diff:
-        headers, data = changed(args.diff)
+        headers, data, symbols = changed(args.diff)
     else:
-        headers, data = tracked()
-    findings = inspect(headers, data)
+        headers, data, symbols = tracked()
+    findings = inspect(headers, data, symbols)
     for finding in findings:
         print(finding.render())
     fixable = [f for f in findings if f.fixable]

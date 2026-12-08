@@ -1041,15 +1041,15 @@ static inline void Battle_ResetSelectionState(void) {
     volatile u8* battle_selection_state;
     volatile u8* battle_selection_lock;
 
-    battle_selection_state = (u8*)(PARTY_STATE_PTR);
-    battle_selection_lock  = BATTLE_LOCK_RAM_BASE;
-    if (battle_selection_lock[-0x7A8D] != 0u) {
+    battle_selection_state = FAKE_PSX_EXPR((u8*)(PARTY_STATE_PTR), (volatile u8*)NULL);
+    battle_selection_lock  = FAKE_PSX_EXPR(BATTLE_LOCK_RAM_BASE, (volatile u8*)NULL);
+    if (FAKE_PSX_EXPR(battle_selection_lock[-0x7A8D], g_UIPanelTasks[16].state) != 0u) {
         return;
     }
 
-    battle_selection_state[0x62E1u] = 1u;
-    battle_selection_state[0x62E2u] = 0u;
-    battle_selection_state[0x62E3u] = 0u;
+    FAKE_PSX_EXPR(battle_selection_state[0x62E1u], g_Battle.phase.step)     = 1u;
+    FAKE_PSX_EXPR(battle_selection_state[0x62E2u], g_Battle.phase.sub_step) = 0u;
+    FAKE_PSX_EXPR(battle_selection_state[0x62E3u], g_Battle.ui_step)        = 0u;
     Battle_ClearMenuPanels();
 }
 
@@ -1176,5 +1176,11 @@ void Battle_RunEnemyEvents(void);
 
 /* func_800AE108 */
 void Battle_StartActionEffect(s32 battler_index, PartyMember* work_ptr);
+
+u8  Battle_RollStatusHit(u8 battler_index, u8 selection_type);
+u8  Battle_PickRandomLivingSlot(void);
+s32 Battle_AnyDamagePending(void);
+s32 Battle_CanUseAbilityOnTarget(void);
+s32 Battle_CanUseItemOnTarget(void);
 
 #endif

@@ -397,16 +397,19 @@ def cached_compile(plan, gcc_args, env, tmp, build_dir):
     return status
 
 
+KEY_SUBDIRS = ("plain", "rows", "c32", "hazards")
+
+
 def _folders():
-    """Return the cache's top folder, its two-digit object folders and the `plain` folder."""
-    objects, plain = [], None
+    """Return the cache's two-digit object folders and its key-cache subfolders."""
+    objects, key_folders = [], []
     with contextlib.suppress(FileNotFoundError), os.scandir(CACHE_DIR) as items:
         for item in items:
             if item.is_dir() and re.fullmatch(r"[0-9a-f]{2}", item.name):
                 objects.append(item.path)
-            elif item.is_dir() and item.name == "plain":
-                plain = item.path
-    return objects, plain
+            elif item.is_dir() and item.name in KEY_SUBDIRS:
+                key_folders.append(item.path)
+    return objects, key_folders
 
 
 def _scan(folder, deadline):
@@ -459,16 +462,17 @@ def prune(deadline=float("inf")):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             return "another prune is running"
-        objects, plain = _folders()
-        folders = [CACHE_DIR, *objects, *([plain] if plain else [])]
+        objects, key_folders = _folders()
+        folders = [CACHE_DIR, *objects, *key_folders]
         with concurrent.futures.ThreadPoolExecutor(8) as pool:
             scans = list(pool.map(lambda f: _scan(f, deadline), folders))
         strays = sum(scan[1] for scan in scans)
         removed = freed = 0
         if all(scan[2] for scan in scans):
-            groups = [(scans[: len(objects) + 1], MAX_BYTES)]
-            if plain:
-                groups.append((scans[-1:], 1 << 62))
+            obj_end = len(objects) + 1
+            groups = [(scans[:obj_end], MAX_BYTES)]
+            for idx in range(obj_end, len(scans)):
+                groups.append((scans[idx : idx + 1], 1 << 62))
             for group, max_bytes in groups:
                 entries = [entry for scan in group for entry in scan[0]]
                 count, size = _evict(entries, MAX_ENTRIES, max_bytes)
@@ -481,13 +485,14 @@ def prune(deadline=float("inf")):
 
 def stats():
     """Return the cache's entries, bytes and inodes (every file and folder in it)."""
-    objects, plain = _folders()
+    objects, key_folders = _folders()
+    key_set = set(key_folders)
     entries = size = keys = inodes = 0
-    for folder in [CACHE_DIR, *objects, *([plain] if plain else [])]:
+    for folder in [CACHE_DIR, *objects, *key_folders]:
         with os.scandir(folder) as items:
             for item in items:
                 inodes += 1
-                if folder == plain:
+                if folder in key_set:
                     keys += 1
                 elif ENTRY.match(item.name):
                     entries, size = entries + 1, size + item.stat().st_size
@@ -532,12 +537,17 @@ def main(argv):
     tmp = tempfile.mkdtemp(prefix="bof3-cc-")
     env = compiler_env(tmp)
     stderr = os.dup(2)
+    devnull = None
     try:
         if empty:
-            os.dup2(os.open(os.devnull, os.O_WRONLY), 2)
+            devnull = os.open(os.devnull, os.O_WRONLY)
+            os.dup2(devnull, 2)
         status = cached_compile(plan, gcc_arguments(plan), env, tmp, build_dir)
     finally:
         os.dup2(stderr, 2)
+        os.close(stderr)
+        if devnull is not None:
+            os.close(devnull)
         shutil.rmtree(tmp)
     if status and empty:
         open(plan["output"], "wb").close()

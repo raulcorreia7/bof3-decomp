@@ -60,4 +60,6 @@ extern Area140Trigger D_801F4A84[AREA140_TRIGGER_COUNT];
 /* The cells a party member's projected position must not touch. */
 extern Vec2U16        D_801F4AB4[];
 
+s32 Area_BlockRoomStepHook(s32 entry_x, s32 entry_y);
+
 #endif

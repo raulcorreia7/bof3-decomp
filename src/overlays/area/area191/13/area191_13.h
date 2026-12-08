@@ -46,4 +46,6 @@ extern u8* D_801F43D8[];
 /* Starts scene event 0x35 when the actor stands on an 0xA6 cell. */
 /* The camp message the selection row picks. */
 
+u16 Area_CampTalkMessage(u8 character_id);
+
 #endif

@@ -37,4 +37,6 @@ extern u8 D_801F3CFB[];
 
 void func_801F3604(void);
 
+s32 func_801F3350(s32 x, s32 y);
+
 #endif

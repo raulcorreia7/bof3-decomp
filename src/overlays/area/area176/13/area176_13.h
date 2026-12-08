@@ -52,4 +52,6 @@ void Area_QueueSelectEffect(void);
 void Area_PinActorToScrollX(void);
 void func_801F32D8(void);
 
+s32 func_801F3378(u16 handler_x, u16 handler_y);
+
 #endif
