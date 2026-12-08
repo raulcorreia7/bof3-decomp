@@ -300,7 +300,9 @@ MATCH void BMagic_SkillStrikeSpawnFollowUp(void) {
         SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
         SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
-        if (Battle_TryStatChange(g_BattleStatChangeStats[SELF(PartyMember)->pick.variant & 3], g_Battle.target_selector) & BYTE_MASK) {
+        if (Battle_TryStatChange(g_BattleStatChangeStats[SELF(PartyMember)->pick.variant & 3],
+                                 g_Battle.target_selector) &
+            BYTE_MASK) {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72);
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
@@ -327,7 +329,8 @@ MATCH void BMagic_SkillStrikeSpawnFollowUp(void) {
 
 /* func_801F0230 */
 MATCH static u32 BMagic_SkillStrikeFollowUp(void) {
-    return g_Battle.action_id == ABILITY_MIND_FLAY ? BMAGIC_SKILL_STRIKE_FOLLOW_UP_MIND_FLAY : BMAGIC_SKILL_STRIKE_FOLLOW_UP_NONE;
+    return g_Battle.action_id == ABILITY_MIND_FLAY ? BMAGIC_SKILL_STRIKE_FOLLOW_UP_MIND_FLAY
+                                                   : BMAGIC_SKILL_STRIKE_FOLLOW_UP_NONE;
 }
 
 /* func_801F0250 */
@@ -335,7 +338,8 @@ MATCH static u32 BMagic_SkillStrikeFollowUp(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801F0294 */
-MATCH void BMagic_SkillStrikeGrowRun(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicSkillStrikeSequenceStepHandlers, g_BMagicSkillStrikeGrowStepHandlers)}
+MATCH void BMagic_SkillStrikeGrowRun(void){
+    BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicSkillStrikeSequenceStepHandlers, g_BMagicSkillStrikeGrowStepHandlers)}
 
 /* func_801F0330 */
 MATCH void BMagic_SkillStrikeGrowStart(void) {
@@ -406,7 +410,8 @@ MATCH void Effect_End(void) {
 }
 
 /* func_801F0568 */
-MATCH void BMagic_SkillStrikeGlowRun(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicSkillStrikeGlowStepHandlers, g_BMagicSkillStrikeGlowStepHandlers)}
+MATCH void BMagic_SkillStrikeGlowRun(void){
+    BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicSkillStrikeGlowStepHandlers, g_BMagicSkillStrikeGlowStepHandlers)}
 
 /* Starts the effect: semi-transparent, tinted, at the scroll target on the battler's depth. */
 /* func_801F05FC */
@@ -548,7 +553,8 @@ MATCH void BMagic_SkillStrikeEffectEnd(void) {
 #include "overlays/bmagic/shared/Effect_DrawScreenFade.inc.c"
 
 /* func_801F0DA8 */
-MATCH void BMagic_SkillStrikeDashRun(void){BMAGIC_DISPATCH_STEPS_GRID_IF_RUNNING(BMagicSkillStrikeSequenceStepHandlers, g_BMagicSkillStrikeDashStepHandlers)}
+MATCH void BMagic_SkillStrikeDashRun(void){
+    BMAGIC_DISPATCH_STEPS_GRID_IF_RUNNING(BMagicSkillStrikeSequenceStepHandlers, g_BMagicSkillStrikeDashStepHandlers)}
 
 /* func_801F0E54 */
 MATCH void BMagic_SkillStrikeDashStart(void) {
@@ -639,7 +645,8 @@ MATCH void Effect_End_801F1274(void) {
 }
 
 /* func_801F1294 */
-MATCH void BMagic_SkillStrikeTwoBlowsUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicSkillStrikeTwoBlowsStepHandlers, g_BMagicSkillStrikeTwoBlowsStepHandlers)}
+MATCH void BMagic_SkillStrikeTwoBlowsUpdate(void){
+    BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicSkillStrikeTwoBlowsStepHandlers, g_BMagicSkillStrikeTwoBlowsStepHandlers)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
@@ -675,7 +682,8 @@ MATCH void Effect_End_801F16E8(void) {
 }
 
 /* func_801F1708 */
-MATCH void BMagic_SkillStrikeThreeBlowsRun(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicSkillStrikeThreeBlowsStepHandlers, g_BMagicSkillStrikeComboStepHandlers)}
+MATCH void BMagic_SkillStrikeThreeBlowsRun(void){
+    BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicSkillStrikeThreeBlowsStepHandlers, g_BMagicSkillStrikeComboStepHandlers)}
 
 /* func_801F17BC */
 MATCH void Effect_SetDuration_801F17BC(void) {

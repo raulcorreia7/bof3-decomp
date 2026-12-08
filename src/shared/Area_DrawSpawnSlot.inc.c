@@ -13,7 +13,8 @@ MATCH void Area_DrawSpawnSlot(AreaSpawnSlot* slot) {
     u8       core;
     u8       rim;
 
-    GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
+    GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT,
+                            GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     size[0] = slot->radius;
     Game_ProjectWorldPoint(&slot->pos, size, scale);
     Camera_ProjectPoint(&slot->pos.x.fixed, &screen);
@@ -21,7 +22,8 @@ MATCH void Area_DrawSpawnSlot(AreaSpawnSlot* slot) {
     angle  = 0;
     do {
         prim = GFX_BeginPolyG3(1);
-        setXY2(prim, screen.vx, screen.vy, screen.vx + FIXED_MUL(radius, rcos((u16)angle)), screen.vy + FIXED_MUL(radius, rsin((u16)angle)));
+        setXY2(prim, screen.vx, screen.vy, screen.vx + FIXED_MUL(radius, rcos((u16)angle)),
+               screen.vy + FIXED_MUL(radius, rsin((u16)angle)));
         angle += 128;
         prim->x2 = screen.vx + FIXED_MUL(radius, rcos((u16)angle));
         prim->y2 = screen.vy + FIXED_MUL(radius, rsin((u16)angle));

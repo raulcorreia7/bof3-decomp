@@ -90,7 +90,7 @@ typedef struct MenuChoicePanel {
     u8   group_cursor; /* 0x0C: the cursor's entry */
     u8   drawn_cursor; /* 0x0D: the drawn cursor, 0xFF when none */
     u8   pad_0E[0x02];
-    s16  message_id;    /* 0x10: the message the header bar draws (MenuPanelMessage.id); 0x31 or 0x32 after a group step */
+    s16  message_id; /* 0x10: the message the header bar draws (MenuPanelMessage.id); 0x31 or 0x32 after a group step */
     s16  confirm_timer; /* 0x12: non-zero closes the confirm step */
     u16  unk_14;
     u8   pad_16[0x0E];
@@ -532,7 +532,7 @@ ASSERT_SIZE(MenuPanelCells, 0x05);
 typedef struct MenuPanelTask {
     u8   active; /* set to open the panel, cleared to close it */
     u8   panel;  /* UI_PanelUpdateTasks calls g_UIPanels.handlers[panel] */
-    u8   mode;   /* the panel's own mode: g_UIPanelModeHandlers[mode], the slide target choice, and the battle mode_00 */
+    u8   mode; /* the panel's own mode: g_UIPanelModeHandlers[mode], the slide target choice, and the battle mode_00 */
     u8   state;
     /* vx and vy are screen positions. Signed so the slides write negatives plainly; a reader that
      * loads them with lhu writes (u16) at the use. */

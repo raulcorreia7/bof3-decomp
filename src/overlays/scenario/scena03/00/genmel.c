@@ -34,7 +34,8 @@ MATCH void Scene_RunGenmelArrival(void) {
         case 3:
             if (g_ScenarioState.timer == 0) {
                 g_GameFlags |= 0x80;
-                Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(40), TO_COORD(34), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
+                Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(40), TO_COORD(34),
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                 g_GameRequestType        = UI_MODE_FADE_IN;
                 g_GameEntryMode          = GAME_NONE;
                 g_ScenarioState.sub_step = 4;
@@ -161,7 +162,8 @@ MATCH void Scene_RunGenmelArrival(void) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 0x19);
-            Game_RequestAreaChange(AREA_ID_GENMEL, TO_COORD(23), TO_COORD(54), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+            Game_RequestAreaChange(AREA_ID_GENMEL, TO_COORD(23), TO_COORD(54),
+                                   AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             g_ScenarioState.sub_step = 15;
             break;
         case 15:
@@ -318,7 +320,8 @@ MATCH void Scene_RunBoumoreClimb(void) {
             }
             break;
         case 17:
-            Game_RequestAreaChange(AREA_ID_MOUNT_BOUMORE_FIRST, TO_COORD_HALF(6), TO_COORD(35), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+            Game_RequestAreaChange(AREA_ID_MOUNT_BOUMORE_FIRST, TO_COORD_HALF(6), TO_COORD(35),
+                                   AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             g_GameRequestType        = GAME_NONE;
             g_GameEntryMode          = GAME_NONE;
             g_ScenarioState.sub_step = 18;

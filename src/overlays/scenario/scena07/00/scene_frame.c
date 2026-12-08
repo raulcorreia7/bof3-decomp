@@ -743,8 +743,10 @@ MATCH static void Scene_DrawBurstColumn(Scena07Burst* burst) {
     }
     for (i = 0; i < 32; i++) {
         angle += 0x80;
-        setVector(&point, burst->pos.vx + (rcos((u16)angle) << 5), burst->pos.vy + (rsin((u16)angle) << 5), burst->pos.vz);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
+        setVector(&point, burst->pos.vx + (rcos((u16)angle) << 5), burst->pos.vy + (rsin((u16)angle) << 5),
+                  burst->pos.vz);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y),
+                    NULL);
         Area_CellAddPrim(point.vx, point.vy, 0, sizeof(DR_MODE));
         prim = GFX_BeginPolyG4(1);
         setXY2(prim, low.vx, low.vy, high.vx, high.vy);
@@ -951,7 +953,8 @@ MATCH static void Scene_BuildSphereMesh(void) {
     for (ring = 0; ring < 15; ring++) {
         angle += 0x80;
         for (phase = 0, col = 0; col < 32; phase += 0x80, col++) {
-            setVector(vertex, FIXED_MUL(rsin((u16)angle), rcos(phase)), FIXED_MUL(rsin((u16)angle), rsin(phase)), rcos((u16)angle));
+            setVector(vertex, FIXED_MUL(rsin((u16)angle), rcos(phase)), FIXED_MUL(rsin((u16)angle), rsin(phase)),
+                      rcos((u16)angle));
             vertex++;
         }
     }
@@ -1050,7 +1053,8 @@ MATCH static void Scene_DrawLightSphere(void) {
         poly = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
-        setXY4(poly, screen[quad[0]].vx, screen[quad[0]].vy, screen[quad[1]].vx, screen[quad[1]].vy, screen[quad[2]].vx, screen[quad[2]].vy, screen[quad[3]].vx, screen[quad[3]].vy);
+        setXY4(poly, screen[quad[0]].vx, screen[quad[0]].vy, screen[quad[1]].vx, screen[quad[1]].vy, screen[quad[2]].vx,
+               screen[quad[2]].vy, screen[quad[3]].vx, screen[quad[3]].vy);
         tone     = shade[quad[0]];
         poly->r0 = poly->g0 = poly->b0 = tone;
         tone                           = shade[quad[1]];
@@ -1231,7 +1235,8 @@ MATCH void Scene_RunDolphinBattle(void) {
             if (--g_ScenarioState.timer == 0) {
                 g_ScenarioState.flags_01 |= 1;
                 Scene_RunScenario(0);
-                Game_RequestAreaChange(AREA_ID_FAIRY_VILLAGE_DOLPHIN, 0x240000, 0x1E0000, AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_FAIRY_VILLAGE_DOLPHIN, 0x240000, 0x1E0000,
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GameArea.entry_mode    = GAME_NONE;
                 g_GameArea.request_type  = GAME_NONE;
                 g_ScenarioState.sub_step = 6;

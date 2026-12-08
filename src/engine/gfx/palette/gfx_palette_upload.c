@@ -30,7 +30,8 @@ MATCH void GFX_PaletteReset(void) {
     }
 
     for (row = 0; row < AREA_PALETTE_ROWS; row++) {
-        memcpy((u8*)g_GraphicsPaletteDest + row * AREA_PALETTE_ROW, (u8*)g_AreaPaletteArena[0] + row * AREA_PALETTE_ROW, AREA_PALETTE_ROW);
+        memcpy((u8*)g_GraphicsPaletteDest + row * AREA_PALETTE_ROW, (u8*)g_AreaPaletteArena[0] + row * AREA_PALETTE_ROW,
+               AREA_PALETTE_ROW);
     }
 }
 

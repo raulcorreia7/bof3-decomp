@@ -1,24 +1,41 @@
 #include "scena01_00.h"
 
 /* D_801FE2A8 */
-Callback           g_SceneStateHandlers[24] ALIGNED(4)      = {(Callback)Scene_ModeIdle,          (Callback)Scene_RunWoodsArrival,   (Callback)Scene_RunWakingCabin,
-                                                               (Callback)Scene_RunYraallAmbush,   (Callback)Scene_ModeIdle_801F986C, (Callback)Scene_BunyanPlateRun,
-                                                               (Callback)Scene_RunBunyanRaid,     (Callback)Scene_ModeIdle_801FA244, (Callback)Scene_RooftopConfrontationRun,
-                                                               (Callback)Scene_RunNueHunt,        (Callback)Scene_RunNueExit,        (Callback)Scene_RunMcneilArrival,
-                                                               (Callback)Scene_RunCabinMorning,   (Callback)Scene_McneilRun,         (Callback)Scene_RunManorDeparture,
-                                                               (Callback)Scene_RunFarmRest,       (Callback)Scene_ModeIdle_801FC890, (Callback)Scene_RunHouseRest,
-                                                               (Callback)Scene_RunCubsScene,      (Callback)Scene_ModeIdle_801FCCF4, (Callback)Scene_ShowHouseWarning,
-                                                               (Callback)Scene_ShowBunyanWarning, (Callback)Scene_ShowWoodsWarning,  (Callback)Scene_RunCabinRest};
+Callback g_SceneStateHandlers[24] ALIGNED(4) = {
+    (Callback)Scene_ModeIdle,          (Callback)Scene_RunWoodsArrival,   (Callback)Scene_RunWakingCabin,
+    (Callback)Scene_RunYraallAmbush,   (Callback)Scene_ModeIdle_801F986C, (Callback)Scene_BunyanPlateRun,
+    (Callback)Scene_RunBunyanRaid,     (Callback)Scene_ModeIdle_801FA244, (Callback)Scene_RooftopConfrontationRun,
+    (Callback)Scene_RunNueHunt,        (Callback)Scene_RunNueExit,        (Callback)Scene_RunMcneilArrival,
+    (Callback)Scene_RunCabinMorning,   (Callback)Scene_McneilRun,         (Callback)Scene_RunManorDeparture,
+    (Callback)Scene_RunFarmRest,       (Callback)Scene_ModeIdle_801FC890, (Callback)Scene_RunHouseRest,
+    (Callback)Scene_RunCubsScene,      (Callback)Scene_ModeIdle_801FCCF4, (Callback)Scene_ShowHouseWarning,
+    (Callback)Scene_ShowBunyanWarning, (Callback)Scene_ShowWoodsWarning,  (Callback)Scene_RunCabinRest};
 /* D_801FE308 */
 SceneActorCallback g_SceneWoodsActorHandlers[18] ALIGNED(4) = {
-    (SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FD484, (SceneActorCallback)(void (*)(void))Scene_BeginCubsScene,      (SceneActorCallback)(void (*)(void))Scene_BeginCabinRest,
-    (SceneActorCallback)(void (*)(void))Scene_BeginNightRest,    (SceneActorCallback)(void (*)(void))Scene_BeginCabinShop,      (SceneActorCallback)(void (*)(void))Scene_BeginHouseShop,
-    (SceneActorCallback)(void (*)(void))Scene_StartMcneilTalk,   (SceneActorCallback)(void (*)(void))Scene_PromptMcneilTalk,    (SceneActorCallback)(void (*)(void))Scene_StartGuardTalk,
-    (SceneActorCallback)(void (*)(void))Scene_ResumeGuardTalk,   (SceneActorCallback)(void (*)(void))Scene_SelectConfirmChoice, (SceneActorCallback)(void (*)(void))Scene_SelectSecondChoice,
-    (SceneActorCallback)(void (*)(void))Scene_SelectThirdChoice, (SceneActorCallback)(void (*)(void))Scene_SelectFourthChoice,  (SceneActorCallback)(void (*)(void))Scene_EnterInnerCave,
-    (SceneActorCallback)(void (*)(void))Scene_BeginHouseRest,    (SceneActorCallback)(void (*)(void))Scene_BeginShopRest,       (SceneActorCallback)(void (*)(void))Scene_DepartToFarm};
+    (SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FD484,
+    (SceneActorCallback)(void (*)(void))Scene_BeginCubsScene,
+    (SceneActorCallback)(void (*)(void))Scene_BeginCabinRest,
+    (SceneActorCallback)(void (*)(void))Scene_BeginNightRest,
+    (SceneActorCallback)(void (*)(void))Scene_BeginCabinShop,
+    (SceneActorCallback)(void (*)(void))Scene_BeginHouseShop,
+    (SceneActorCallback)(void (*)(void))Scene_StartMcneilTalk,
+    (SceneActorCallback)(void (*)(void))Scene_PromptMcneilTalk,
+    (SceneActorCallback)(void (*)(void))Scene_StartGuardTalk,
+    (SceneActorCallback)(void (*)(void))Scene_ResumeGuardTalk,
+    (SceneActorCallback)(void (*)(void))Scene_SelectConfirmChoice,
+    (SceneActorCallback)(void (*)(void))Scene_SelectSecondChoice,
+    (SceneActorCallback)(void (*)(void))Scene_SelectThirdChoice,
+    (SceneActorCallback)(void (*)(void))Scene_SelectFourthChoice,
+    (SceneActorCallback)(void (*)(void))Scene_EnterInnerCave,
+    (SceneActorCallback)(void (*)(void))Scene_BeginHouseRest,
+    (SceneActorCallback)(void (*)(void))Scene_BeginShopRest,
+    (SceneActorCallback)(void (*)(void))Scene_DepartToFarm};
 /* D_801FE350 */
-u8 g_SceneWoodsCellTriggers[12] ALIGNED(4)         = {0x08, 0x32, 0x16, 0x07, 0x02, 0x08, 0x32, 0x16, 0x07, 0x02, 0x00, 0x00};
-s8 (*g_SceneWoodsCellHandlers[6])(void) ALIGNED(4) = {(s8 (*)(void))(void (*)(void))(void (*)(void))Scene_BunyanPlateBegin, (s8 (*)(void))(void (*)(void))(void (*)(void))Scene_BunyanPlateBegin,
-                                                      (s8 (*)(void))(void (*)(void))(void (*)(void))Scene_InitOpeningParty, (s8 (*)(void))(void (*)(void))(void (*)(void))Scene_SetPartyRyuTeepoRei,
-                                                      (s8 (*)(void))(void (*)(void))(void (*)(void))Party_JoinRei,          (s8 (*)(void))(void (*)(void))(void (*)(void))Scene_RemoveRei};
+u8 g_SceneWoodsCellTriggers[12] ALIGNED(4) = {0x08, 0x32, 0x16, 0x07, 0x02, 0x08, 0x32, 0x16, 0x07, 0x02, 0x00, 0x00};
+s8 (*g_SceneWoodsCellHandlers[6])(void)
+    ALIGNED(4) = {(s8 (*)(void))(void (*)(void))(void (*)(void))Scene_BunyanPlateBegin,
+                  (s8 (*)(void))(void (*)(void))(void (*)(void))Scene_BunyanPlateBegin,
+                  (s8 (*)(void))(void (*)(void))(void (*)(void))Scene_InitOpeningParty,
+                  (s8 (*)(void))(void (*)(void))(void (*)(void))Scene_SetPartyRyuTeepoRei,
+                  (s8 (*)(void))(void (*)(void))(void (*)(void))Party_JoinRei,
+                  (s8 (*)(void))(void (*)(void))(void (*)(void))Scene_RemoveRei};

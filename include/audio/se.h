@@ -37,17 +37,18 @@ typedef enum SndBank {
 } SndBank;
 
 /* The SE id: bank in bits 8-11, record index in bits 0-7. */
-#define EMI_SE_ID_BANK_SHIFT   8
-#define EMI_SE_ID_BANK_MASK    0x0F00
-#define EMI_SE_ID_INDEX_MASK   0x00FF
+#define EMI_SE_ID_BANK_SHIFT 8
+#define EMI_SE_ID_BANK_MASK  0x0F00
+#define EMI_SE_ID_INDEX_MASK 0x00FF
 
-#define EMI_SE_ID_BANK(id)     (((id) & EMI_SE_ID_BANK_MASK) >> EMI_SE_ID_BANK_SHIFT)
-#define EMI_SE_ID_INDEX(id)    ((id) & EMI_SE_ID_INDEX_MASK)
+#define EMI_SE_ID_BANK(id)   (((id) & EMI_SE_ID_BANK_MASK) >> EMI_SE_ID_BANK_SHIFT)
+#define EMI_SE_ID_INDEX(id)  ((id) & EMI_SE_ID_INDEX_MASK)
 
 /* SE id: `(bank << 8) | record_index`. The images call the dispatcher with
  * the constructed id, e.g. `emi/etc/game/00@0x8019B024` passes bank 1,
  * record 6. */
-#define EMI_SE_ID(bank, index) ((((u32)(bank) << EMI_SE_ID_BANK_SHIFT) & EMI_SE_ID_BANK_MASK) | ((u32)(index) & EMI_SE_ID_INDEX_MASK))
+#define EMI_SE_ID(bank, index)                                                                              \
+    ((((u32)(bank) << EMI_SE_ID_BANK_SHIFT) & EMI_SE_ID_BANK_MASK) | ((u32)(index) & EMI_SE_ID_INDEX_MASK))
 
 typedef struct EMISE {
     u8 alias_bank; /* bits 2-0: bank that supplies the voice index and its VAB

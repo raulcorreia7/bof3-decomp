@@ -33,7 +33,8 @@ MATCH s32 Menu_Item_RestoreHP100Party(s32 slot_count, s32 record_index) {
 
     result = 0;
     for (i = 0; i < (Party_CountOrder(PARTY_ORDER_FIELD) & BYTE_MASK); i++) {
-        result |= Char_HPRestore(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][i]], 100, record_index & BYTE_MASK);
+        result |=
+            Char_HPRestore(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][i]], 100, record_index & BYTE_MASK);
     }
     return -((result & BYTE_MASK) == 0) & 0x3;
 }
@@ -93,7 +94,8 @@ MATCH s32 Menu_Item_CurePetrify(s32 character_index, s32 use_battle_copy) {
 
 /* func_801E823C */
 MATCH s32 Menu_Item_CureConfusionPoison(s32 character_index, s32 use_battle_copy) {
-    return (Char_ClearStatus(character_index, STATUS_CONFUSED | STATUS_POISONED, use_battle_copy) & BYTE_MASK) == 0 ? 3 : 0;
+    return (Char_ClearStatus(character_index, STATUS_CONFUSED | STATUS_POISONED, use_battle_copy) & BYTE_MASK) == 0 ? 3
+                                                                                                                    : 0;
 }
 
 /* func_801E8270 */
@@ -106,7 +108,8 @@ MATCH s32 Item_Revive(s32 character_index, s32 record_index) {
         rec = &g_Game.members[character_index & BYTE_MASK].chr;
     }
     rec->hp = 1;
-    return -((Char_ClearStatus(character_index & BYTE_MASK, STATUS_KO, record_index & BYTE_MASK) & BYTE_MASK) == 0) & 0x3;
+    return -((Char_ClearStatus(character_index & BYTE_MASK, STATUS_KO, record_index & BYTE_MASK) & BYTE_MASK) == 0) &
+           0x3;
 }
 
 /* func_801E82F8 */
@@ -238,7 +241,8 @@ MATCH s32 Menu_Item_RestoreHP80Party(s32 slot_count, s32 record_index) {
 
     changed = 0;
     for (i = 0; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
-        changed |= Char_HPRestore(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][i]], 80, record_index & BYTE_MASK);
+        changed |=
+            Char_HPRestore(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][i]], 80, record_index & BYTE_MASK);
     }
     return (changed & BYTE_MASK) == 0 ? 3 : 0;
 }
@@ -250,7 +254,8 @@ MATCH s32 Menu_Item_RestoreHP240Party(s32 slot_count, s32 record_index) {
 
     changed = 0;
     for (i = 0; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
-        changed |= Char_HPRestore(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][i]], 240, record_index & BYTE_MASK);
+        changed |=
+            Char_HPRestore(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][i]], 240, record_index & BYTE_MASK);
     }
     return (changed & BYTE_MASK) == 0 ? 3 : 0;
 }
@@ -262,7 +267,8 @@ MATCH s32 Item_CurePoisonParty(s32 slot_count, s32 record_index) {
 
     changed = 0;
     for (i = 0; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
-        changed |= Char_ClearStatus(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][i]], STATUS_POISONED, record_index);
+        changed |=
+            Char_ClearStatus(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][i]], STATUS_POISONED, record_index);
     }
     return (changed & BYTE_MASK) == 0 ? 3 : 0;
 }

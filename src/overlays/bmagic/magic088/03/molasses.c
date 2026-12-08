@@ -43,7 +43,9 @@ MATCH void BMagic_MolassesStart(void) {
     g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
     g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
     SELF(PartyMember)->param.timer += 1;
-    for (i = 0, dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW], src = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW]; i < 16; i++) {
+    for (i = 0, dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW],
+        src = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW];
+         i < 16; i++) {
         dest[i]      = src[i];
         dest[i + 16] = src[i + 16];
     }
@@ -107,7 +109,8 @@ MATCH void BMagic_MolassesApply(void) {
     if (SELF(PartyMember)->param.timer != 0) {
         return;
     }
-    if (Battle_TryStatChange(g_BattleStatChangeStats[SELF(PartyMember)->pick.variant], g_Battle.target_selector) & BYTE_MASK) {
+    if (Battle_TryStatChange(g_BattleStatChangeStats[SELF(PartyMember)->pick.variant], g_Battle.target_selector) &
+        BYTE_MASK) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant + 4;
@@ -199,13 +202,15 @@ MATCH static void BMagic_MolassesDrawFan(void) {
         g_ScratchPadVectors[0].vy = 0;
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
-        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.halves[0]), 0);
+        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[0]),
+                  FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
         prim                      = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);
@@ -283,33 +288,46 @@ MATCH static void BMagic_MolassesDrawWave(void) {
     for (band = 0; band < 6; band++) {
         g_ScratchPad.cells.halves[0] = band << 5;
         g_ScratchPad.cells.halves[1] = (band + 1) << 5;
-        g_ScratchPad.cells.halves[5] = g_BMagicMolassesWaveBandColors[SELF(PartyMember)->pick.variant][band][0] * (SELF(PartyMember)->arg.count >> 1);
-        g_ScratchPad.cells.halves[6] = g_BMagicMolassesWaveBandColors[SELF(PartyMember)->pick.variant][band][1] * (SELF(PartyMember)->arg.count >> 1);
-        g_ScratchPad.cells.halves[7] = g_BMagicMolassesWaveBandColors[SELF(PartyMember)->pick.variant][band][2] * (SELF(PartyMember)->arg.count >> 1);
+        g_ScratchPad.cells.halves[5] = g_BMagicMolassesWaveBandColors[SELF(PartyMember)->pick.variant][band][0] *
+                                       (SELF(PartyMember)->arg.count >> 1);
+        g_ScratchPad.cells.halves[6] = g_BMagicMolassesWaveBandColors[SELF(PartyMember)->pick.variant][band][1] *
+                                       (SELF(PartyMember)->arg.count >> 1);
+        g_ScratchPad.cells.halves[7] = g_BMagicMolassesWaveBandColors[SELF(PartyMember)->pick.variant][band][2] *
+                                       (SELF(PartyMember)->arg.count >> 1);
         g_ScratchPad.cells.halves[3] = (g_BMagicMolassesBandPhases[band] & 0xF) << 8;
         g_ScratchPadVectors[1].vx    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[1]);
         g_ScratchPadVectors[1].vy    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]);
-        g_ScratchPadVectors[1].vz    = -(g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[4]));
+        g_ScratchPadVectors[1].vz    = -(g_ScratchPad.cells.halves[4] +
+                                         FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[4]));
         g_ScratchPad.cells.halves[3] = ((g_BMagicMolassesBandPhases[band] + 1) & 0xF) << 8;
         g_ScratchPadVectors[3].vx    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[3].vy    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
-        g_ScratchPadVectors[3].vz    = -(g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[4]));
+        g_ScratchPadVectors[3].vz    = -(g_ScratchPad.cells.halves[4] +
+                                         FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[4]));
         for (i = 1; i <= 64; i++) {
             g_ScratchPad.cells.halves[2] = i << 6;
             g_ScratchPadVectors[0].vx    = g_ScratchPadVectors[1].vx;
             g_ScratchPadVectors[0].vy    = g_ScratchPadVectors[1].vy;
             g_ScratchPadVectors[0].vz    = g_ScratchPadVectors[1].vz;
-            setVector(&g_ScratchPadVectors[2], g_ScratchPadVectors[3].vx, g_ScratchPadVectors[3].vy, g_ScratchPadVectors[3].vz);
-            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]), FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]),
-                      -(g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[4])));
+            setVector(&g_ScratchPadVectors[2], g_ScratchPadVectors[3].vx, g_ScratchPadVectors[3].vy,
+                      g_ScratchPadVectors[3].vz);
+            setVector(&g_ScratchPadVectors[1],
+                      FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]),
+                      FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]),
+                      -(g_ScratchPad.cells.halves[4] +
+                        FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[4])));
             g_ScratchPad.cells.halves[3] = ((i + g_BMagicMolassesBandPhases[band] + 1) & 0xF) << 8;
-            setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
-                      -(g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[4])));
+            setVector(&g_ScratchPadVectors[3],
+                      FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
+                      FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
+                      -(g_ScratchPad.cells.halves[4] +
+                        FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[4])));
             prim = GFX_CURSOR(POLY_F4);
             SetPolyF4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                          &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, &depth, &flag);
             setRGB0(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
             Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_F4));
         }

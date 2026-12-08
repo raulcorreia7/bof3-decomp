@@ -35,9 +35,10 @@ MATCH void Party_FloorDamageStart(void) {
     }
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     if ((SELF(Actor)->pos.x.fixed & 0x7FFF) != 0 || (SELF(Actor)->pos.y.fixed & 0x7FFF) != 0) {
-        SELF(Actor)->pos.x.fixed      = (SELF(Actor)->pos.x.fixed + 0x4800) & ~0x7FFF;
-        SELF(Actor)->pos.y.fixed      = (SELF(Actor)->pos.y.fixed + 0x4800) & ~0x7FFF;
-        COORD_INT(SELF(Actor)->pos.z) = Area_HeightReadStep(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->direction);
+        SELF(Actor)->pos.x.fixed = (SELF(Actor)->pos.x.fixed + 0x4800) & ~0x7FFF;
+        SELF(Actor)->pos.y.fixed = (SELF(Actor)->pos.y.fixed + 0x4800) & ~0x7FFF;
+        COORD_INT(SELF(Actor)->pos.z) =
+            Area_HeightReadStep(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->direction);
         if (SELF(Actor)->vars[2] == 0) {
             v                           = SELF(Actor)->pos.x.fixed;
             g_AreaCamera.scroll_x.fixed = v;
@@ -190,7 +191,8 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
                             return 1;
                         }
                         if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
-                            height = Area_HeightReadStep(x << 0x10, (((s16)COORD_INT(SELF(Actor)->pos.y) + y) << 0x10) >> 1, FACING_UP);
+                            height = Area_HeightReadStep(
+                                x << 0x10, (((s16)COORD_INT(SELF(Actor)->pos.y) + y) << 0x10) >> 1, FACING_UP);
                             if (PAD_FLAG != 0 && height >= 0x41) {
                                 Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
                                 return 1;
@@ -286,7 +288,8 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
         if ((PAD_A & 0xF0) == 0xA0) {
             return func_801BB7B0(8) & BYTE_MASK;
         }
-        height = Area_HeightReadStep(((((s16)COORD_INT(SELF(Actor)->pos.x) * 2) + 1) << 0x10) >> 1, y_arg << 0x10, FACING_UP);
+        height = Area_HeightReadStep(((((s16)COORD_INT(SELF(Actor)->pos.x) * 2) + 1) << 0x10) >> 1, y_arg << 0x10,
+                                     FACING_UP);
         if (PAD_FLAG != 0 && height >= 0x41) {
             WDIR = 7;
             return 1;
@@ -633,10 +636,12 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
                 if (func_801BB1B8() & BYTE_MASK) {
                     return 0;
                 }
-                if ((g_ScratchPad.cells.bytes[9] & 0xF0) == 0xA0 && (SELF(Actor)->direction == FACING_UP || SELF(Actor)->direction == FACING_DOWN)) {
+                if ((g_ScratchPad.cells.bytes[9] & 0xF0) == 0xA0 &&
+                    (SELF(Actor)->direction == FACING_UP || SELF(Actor)->direction == FACING_DOWN)) {
                     return (u8)func_801BB7B0(9);
                 }
-                if ((g_ScratchPad.cells.bytes[10] & 0xF0) == 0xA0 && (SELF(Actor)->direction == FACING_RIGHT || SELF(Actor)->direction == FACING_LEFT)) {
+                if ((g_ScratchPad.cells.bytes[10] & 0xF0) == 0xA0 &&
+                    (SELF(Actor)->direction == FACING_RIGHT || SELF(Actor)->direction == FACING_LEFT)) {
                     return (u8)func_801BB7B0(10);
                 }
                 if ((g_ScratchPad.cells.bytes[9] & 0xF0) == 0xA0) {
@@ -669,13 +674,15 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
                 return 3;
             }
             probe = ahead_x;
-            if (Area_IsStepTooHigh(probe, probe, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.y) + 1, 1) & BYTE_MASK) {
+            if (Area_IsStepTooHigh(probe, probe, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.y) + 1, 1) &
+                BYTE_MASK) {
                 Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
             }
             if (SELF(Actor)->direction & 1) {
                 return 3;
             }
-            if (Area_IsStepTooHigh(probe, probe, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.y) - 1, 1) & BYTE_MASK) {
+            if (Area_IsStepTooHigh(probe, probe, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.y) - 1, 1) &
+                BYTE_MASK) {
                 Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
             }
             return 3;
@@ -697,13 +704,15 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
             return 3;
         }
         probe = ahead_y;
-        if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.x) + 1, probe, probe, 3) & BYTE_MASK) {
+        if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.x) + 1, probe, probe, 3) &
+            BYTE_MASK) {
             Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
         }
         if (SELF(Actor)->direction & 1) {
             return 3;
         }
-        if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.x) - 1, probe, probe, 3) & BYTE_MASK) {
+        if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.x) - 1, probe, probe, 3) &
+            BYTE_MASK) {
             Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
         }
         return 3;
@@ -731,12 +740,16 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
             }
             if (SELF(Actor)->direction & 2) {
                 probe = ahead_x;
-                if (Area_IsStepTooHigh(probe, probe, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.y) + 1, 1) & BYTE_MASK) {
+                if (Area_IsStepTooHigh(probe, probe, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.y) + 1,
+                                       1) &
+                    BYTE_MASK) {
                     return 0;
                 }
             } else {
                 probe = ahead_y;
-                if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.x) + 1, probe, probe, 3) & BYTE_MASK) {
+                if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.x) + 1, probe, probe,
+                                       3) &
+                    BYTE_MASK) {
                     return 0;
                 }
             }
@@ -774,11 +787,13 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
                 return (u8)func_801BB7B0(8);
             }
             probe = ahead_x;
-            if (Area_IsStepTooHigh(probe, probe, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.y) + 1, 1) & BYTE_MASK) {
+            if (Area_IsStepTooHigh(probe, probe, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.y) + 1, 1) &
+                BYTE_MASK) {
                 SELF(Actor)->direction = FACING_UP;
                 return 1;
             }
-            if (Area_IsStepTooHigh(probe, probe, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.y) - 1, 1) & BYTE_MASK) {
+            if (Area_IsStepTooHigh(probe, probe, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.y) - 1, 1) &
+                BYTE_MASK) {
                 SELF(Actor)->direction = FACING_DOWN;
                 return 1;
             }
@@ -817,11 +832,13 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
             return (u8)func_801BB7B0(8);
         }
         probe = ahead_y;
-        if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.x) + 1, probe, probe, 3) & BYTE_MASK) {
+        if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.x) + 1, probe, probe, 3) &
+            BYTE_MASK) {
             SELF(Actor)->direction = FACING_LEFT;
             return 1;
         }
-        if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.x) - 1, probe, probe, 3) & BYTE_MASK) {
+        if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.x) - 1, probe, probe, 3) &
+            BYTE_MASK) {
             SELF(Actor)->direction = FACING_RIGHT;
             return 1;
         }
@@ -835,7 +852,8 @@ MATCH static bool func_801BB1B8(void) {
 
     mode = g_ScratchPad.cells.bytes[8];
     if (mode == 0x10 || mode == 0x20) {
-        if ((g_ScratchPad.cells.bytes[9] == 0x10 || g_ScratchPad.cells.bytes[9] == 0x20) && (g_ScratchPad.cells.bytes[10] == 0x10 || g_ScratchPad.cells.bytes[10] == 0x20)) {
+        if ((g_ScratchPad.cells.bytes[9] == 0x10 || g_ScratchPad.cells.bytes[9] == 0x20) &&
+            (g_ScratchPad.cells.bytes[10] == 0x10 || g_ScratchPad.cells.bytes[10] == 0x20)) {
             return 1;
         }
         if (g_ScratchPad.cells.bytes[9] == 0x10 || g_ScratchPad.cells.bytes[9] == 0x20) {
@@ -879,10 +897,12 @@ MATCH s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
     to_x.fixed &= mask;
     to_y.fixed &= mask;
 
-    if ((COORD_FRAC(actor->pos.x) == 0 && actor->voice_flags.scene_flag == 0) || (COORD_FRAC(actor->pos.x) != 0 && actor->voice_flags.scene_flag != 0)) {
+    if ((COORD_FRAC(actor->pos.x) == 0 && actor->voice_flags.scene_flag == 0) ||
+        (COORD_FRAC(actor->pos.x) != 0 && actor->voice_flags.scene_flag != 0)) {
         hx0 = (hx0 + to_x.fixed) / 2;
     }
-    if ((COORD_FRAC(SELF(Actor)->pos.y) == 0 && SELF(Actor)->voice_flags.scene_flag == 0) || (COORD_FRAC(SELF(Actor)->pos.y) != 0 && SELF(Actor)->voice_flags.scene_flag != 0)) {
+    if ((COORD_FRAC(SELF(Actor)->pos.y) == 0 && SELF(Actor)->voice_flags.scene_flag == 0) ||
+        (COORD_FRAC(SELF(Actor)->pos.y) != 0 && SELF(Actor)->voice_flags.scene_flag != 0)) {
         hy0 = (hy0 + to_y.fixed) / 2;
     }
 

@@ -21,7 +21,9 @@ MATCH void BMagic_DoomBreathStart(void) {
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.count    = 24;
     g_BattleEffects[slot].target.party = work;
-    for (i = 0, dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW], src = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW]; i < AREA_PALETTE_COLORS; i++) {
+    for (i = 0, dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW],
+        src = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW];
+         i < AREA_PALETTE_COLORS; i++) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     selected            = &g_BattleActiveActor;
@@ -214,7 +216,8 @@ MATCH static void BMagic_DoomBreathOrbDrawStream(void) {
     } else {
         g_ScratchPad.cells.halves[2] = 0x80;
     }
-    setVector(&g_ScratchPadVectors[2], 0, 0, FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]));
+    setVector(&g_ScratchPadVectors[2], 0, 0,
+              FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]));
     for (i = 1; i < 64; i++) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
@@ -224,14 +227,17 @@ MATCH static void BMagic_DoomBreathOrbDrawStream(void) {
         g_ScratchPadVectors[0].vz = g_ScratchPadVectors[2].vz;
         setVector(&g_ScratchPadVectors[1], 0xE00, g_ScratchPadVectors[2].vy, g_ScratchPadVectors[2].vz);
         g_ScratchPad.cells.halves[1] = ((SELF(PartyMember)->param.timer + i) & 0x3F) << 7;
-        setVector(&g_ScratchPadVectors[2], 0, i << 6, FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]));
+        setVector(&g_ScratchPadVectors[2], 0, i << 6,
+                  FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]));
         setVector(&g_ScratchPadVectors[3], 0xE00, g_ScratchPadVectors[2].vy, g_ScratchPadVectors[2].vz);
         setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
         prim->tpage                  = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 832, 256);
         prim->clut                   = GetClut(0, 506);
         g_ScratchPad.cells.halves[3] = ((SELF(PartyMember)->timer + i) % 14) * 16 + 8;
-        setUV4(prim, 8, g_ScratchPad.cells.halves[3], 248, g_ScratchPad.cells.halves[3], 8, g_ScratchPad.cells.halves[3] + 16, 248, g_ScratchPad.cells.halves[3] + 16);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        setUV4(prim, 8, g_ScratchPad.cells.halves[3], 248, g_ScratchPad.cells.halves[3], 8,
+               g_ScratchPad.cells.halves[3] + 16, 248, g_ScratchPad.cells.halves[3] + 16);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_FT4));
     }
@@ -273,7 +279,8 @@ MATCH static void BMagic_DoomBreathOrbDrawGlow(void) {
         g_ScratchPadVectors[1].vy    = g_ScratchPadVectors[2].vy;
         g_ScratchPadVectors[1].vz    = g_ScratchPadVectors[2].vz;
         g_ScratchPad.cells.halves[1] = ((SELF(PartyMember)->param.timer + i) & 0x3F) << 7;
-        setVector(&g_ScratchPadVectors[2], 0, (i - 1) << 6, FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]));
+        setVector(&g_ScratchPadVectors[2], 0, (i - 1) << 6,
+                  FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]));
         g_ScratchPadVectors[3].vx = 0xC00;
         g_ScratchPadVectors[3].vy = g_ScratchPadVectors[2].vy;
         g_ScratchPadVectors[3].vz = g_ScratchPadVectors[2].vz;
@@ -285,15 +292,20 @@ MATCH static void BMagic_DoomBreathOrbDrawGlow(void) {
         if (i == 1) {
             setRGB0(prim, 1, 1, 1);
             setRGB1(prim, 1, 1, 1);
-            setRGB2(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2] / 4, g_ScratchPad.cells.halves[2] / 4);
-            setRGB3(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2] / 4, g_ScratchPad.cells.halves[2] / 4);
+            setRGB2(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2] / 4,
+                    g_ScratchPad.cells.halves[2] / 4);
+            setRGB3(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2] / 4,
+                    g_ScratchPad.cells.halves[2] / 4);
         } else {
-            setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2] / 4, g_ScratchPad.cells.halves[2] / 4);
-            setRGB1(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2] / 4, g_ScratchPad.cells.halves[2] / 4);
+            setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2] / 4,
+                    g_ScratchPad.cells.halves[2] / 4);
+            setRGB1(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2] / 4,
+                    g_ScratchPad.cells.halves[2] / 4);
             setRGB2(prim, 1, 1, 1);
             setRGB3(prim, 1, 1, 1);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_G4));
     }
@@ -305,4 +317,6 @@ MATCH static void BMagic_DoomBreathOrbDrawGlow(void) {
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_DoomBreathOrbUpdate};
 
 /* D_801EFD5C */
-static Callback s_BMagicDoomBreathOrbStepHandlers[5] = {BMagic_DoomBreathOrbLaunch, BMagic_DoomBreathOrbFly, BMagic_DoomBreathOrbGrow, BMagic_DoomBreathOrbShrink, BMagic_DoomBreathOrbEnd};
+static Callback s_BMagicDoomBreathOrbStepHandlers[5] = {BMagic_DoomBreathOrbLaunch, BMagic_DoomBreathOrbFly,
+                                                        BMagic_DoomBreathOrbGrow, BMagic_DoomBreathOrbShrink,
+                                                        BMagic_DoomBreathOrbEnd};

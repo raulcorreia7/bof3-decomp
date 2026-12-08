@@ -162,7 +162,8 @@ MATCH static void BMagic_DrawBurnSprites(void) {
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[1].vy    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[1].vz    = -(g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(0), 0x20));
-    setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), 0);
+    setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]),
+              FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), 0);
     for (i = 1; i <= 32; i++) {
         g_ScratchPad.cells.halves[4] = ((i + g_FrameCount) & 0xF) << 8;
         g_ScratchPadVectors[0].vx    = g_ScratchPadVectors[1].vx;
@@ -170,16 +171,17 @@ MATCH static void BMagic_DrawBurnSprites(void) {
         g_ScratchPadVectors[0].vz    = g_ScratchPadVectors[1].vz;
         g_ScratchPadVectors[1].vx    = FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vy    = FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.halves[0]);
-        g_ScratchPadVectors[1].vz    = -(g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), 0x20));
-        g_ScratchPadVectors[2].vx    = g_ScratchPadVectors[3].vx;
-        g_ScratchPadVectors[2].vy    = g_ScratchPadVectors[3].vy;
-        g_ScratchPadVectors[2].vz    = 0;
-        g_ScratchPadVectors[3].vx    = FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.halves[0]);
-        g_ScratchPadVectors[3].vy    = FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.halves[0]);
-        g_ScratchPadVectors[3].vz    = 0;
-        x                            = (g_ScratchPadVectors[1].vx << 9) + SELF(PartyMember)->pos.x.fixed;
-        y                            = (g_ScratchPadVectors[1].vx << 9) + SELF(PartyMember)->pos.y.fixed;
-        tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
+        g_ScratchPadVectors[1].vz =
+            -(g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), 0x20));
+        g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
+        g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
+        g_ScratchPadVectors[2].vz = 0;
+        g_ScratchPadVectors[3].vx = FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.halves[0]);
+        g_ScratchPadVectors[3].vy = FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.halves[0]);
+        g_ScratchPadVectors[3].vz = 0;
+        x                         = (g_ScratchPadVectors[1].vx << 9) + SELF(PartyMember)->pos.x.fixed;
+        y                         = (g_ScratchPadVectors[1].vx << 9) + SELF(PartyMember)->pos.y.fixed;
+        tpage                     = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));
         prim = GFX_CURSOR(POLY_GT4);
@@ -191,9 +193,10 @@ MATCH static void BMagic_DrawBurnSprites(void) {
         setRGB3(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
         prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x340, 0x100);
         prim->clut  = GetClut(0, 0x1FA);
-        setUV4(prim, i << 3, SELF(PartyMember)->timer * 4 + 0x20, (i << 3) + 8, SELF(PartyMember)->timer * 4 + 0x20, i << 3, SELF(PartyMember)->timer * 4 + 0x28, (i << 3) + 8,
-               SELF(PartyMember)->timer * 4 + 0x28);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        setUV4(prim, i << 3, SELF(PartyMember)->timer * 4 + 0x20, (i << 3) + 8, SELF(PartyMember)->timer * 4 + 0x20,
+               i << 3, SELF(PartyMember)->timer * 4 + 0x28, (i << 3) + 8, SELF(PartyMember)->timer * 4 + 0x28);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         Area_CellAddPrim(x, y, 2, sizeof(POLY_GT4));
     }
@@ -235,7 +238,8 @@ MATCH static void BMagic_DrawBurnFlameQuads(void) {
         g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(i << 7), DARK_RING_OUTER);
         g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 7), DARK_RING_INNER);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 7), DARK_RING_INNER);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
@@ -259,14 +263,16 @@ MATCH static void BMagic_DrawBurnFlameTris(void) {
     g_ScratchPad.cells.halves[0] = 0x80;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->arg.count * 4;
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->arg.count * 6;
-    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
+    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]),
+              FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
     g_ScratchPadVectors[1].vz = 0;
     g_ScratchPadVectors[0].vz = 0;
 
     for (i = 1; i <= 32; i++) {
         prim = GFX_BeginPolyG3(1);
         GFX_STEP_TRIANGLE_FAN(i << 7, g_ScratchPad.cells.halves[0]);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6]);
@@ -279,7 +285,10 @@ MATCH static void BMagic_DrawBurnFlameTris(void) {
 
 /* D_801EEC04 */
 static const BMagicBurnStepHandlers s_BMagicBurnStepHandlers = {
-    {BMagic_SpawnBurnFlames, BMagic_ApplyBurnDamage, Effect_NextStepOnWorkLastTick, Effect_CountDownTimerNextStep, Effect_MarkDamagedOnZeroTick}};
+    {BMagic_SpawnBurnFlames, BMagic_ApplyBurnDamage, Effect_NextStepOnWorkLastTick, Effect_CountDownTimerNextStep,
+     Effect_MarkDamagedOnZeroTick}
+};
 
 /* D_801EFCD4 */
-static Callback s_BMagicUpdateBurnSpritesModeHandlers[3] = {BMagic_BurnFlameStart, BMagic_BurnFlameRise, BMagic_BurnFlameFade};
+static Callback s_BMagicUpdateBurnSpritesModeHandlers[3] = {BMagic_BurnFlameStart, BMagic_BurnFlameRise,
+                                                            BMagic_BurnFlameFade};

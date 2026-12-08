@@ -201,7 +201,8 @@ MATCH static void BMagic_SilenceDrawColumn(s32 phase) {
         PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.words[1] = ((SELF(PartyMember)->pick.variant + i + phase + 1) & 0x1F) << 7;
         offset                      = FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), 8) + 4;
-        setXY2(prim, SELF(PartyMember)->screen_x.value - offset, SELF(PartyMember)->screen_y.value - (i + 1) * 8, prim->x0 + 8, SELF(PartyMember)->screen_y.value - (i + 1) * 8);
+        setXY2(prim, SELF(PartyMember)->screen_x.value - offset, SELF(PartyMember)->screen_y.value - (i + 1) * 8,
+               prim->x0 + 8, SELF(PartyMember)->screen_y.value - (i + 1) * 8);
         g_ScratchPad.cells.words[1] = ((SELF(PartyMember)->pick.variant + phase + i) & 0x1F) << 7;
         offset                      = FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), 8) + 4;
         prim->x2                    = SELF(PartyMember)->screen_x.value - offset;
@@ -219,7 +220,9 @@ MATCH static void BMagic_SilenceDrawColumn(s32 phase) {
         setRGB1(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
         prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, 0x100);
         prim->clut  = GetClut(0, 0x1FA);
-        setUV4(prim, 0, (i * 8 + SELF(PartyMember)->pick.variant * 2) & 0x1F, 8, (i * 8 + SELF(PartyMember)->pick.variant * 2) & 0x1F, 0, ((i * 8 + SELF(PartyMember)->pick.variant * 2) & 0x1F) + 8, 8,
+        setUV4(prim, 0, (i * 8 + SELF(PartyMember)->pick.variant * 2) & 0x1F, 8,
+               (i * 8 + SELF(PartyMember)->pick.variant * 2) & 0x1F, 0,
+               ((i * 8 + SELF(PartyMember)->pick.variant * 2) & 0x1F) + 8, 8,
                ((i * 8 + SELF(PartyMember)->pick.variant * 2) & 0x1F) + 8);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_GT4));
     }
@@ -270,14 +273,15 @@ MATCH static void BMagic_SilenceOrbitSpin(void) {
     s32          offset;
 
     SELF(PartyMember)->param.timer += 1;
-    g_ScratchPad.cells.words[1]    = (++SELF(PartyMember)->arg.count & 0x3F) << 6;
-    g_ScratchPad.cells.words[0]    = SELF(PartyMember)->vars[0] -= SELF(PartyMember)->vars[3];
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + ((rsin(g_ScratchPad.cells.words[1]) * g_ScratchPad.cells.words[0]) >> 3);
-    offset                         = rcos(g_ScratchPad.cells.words[1]) * g_ScratchPad.cells.words[0];
-    battler                        = g_BattleEffectBattler;
-    work                           = SELF(PartyMember);
-    work->pos.y.fixed              = battler->pos.y.fixed + (offset >> 3);
-    work->pos.z.fixed              = battler->pos.z.fixed;
+    g_ScratchPad.cells.words[1] = (++SELF(PartyMember)->arg.count & 0x3F) << 6;
+    g_ScratchPad.cells.words[0] = SELF(PartyMember)->vars[0] -= SELF(PartyMember)->vars[3];
+    SELF(PartyMember)->pos.x.fixed =
+        g_BattleEffectBattler->pos.x.fixed + ((rsin(g_ScratchPad.cells.words[1]) * g_ScratchPad.cells.words[0]) >> 3);
+    offset            = rcos(g_ScratchPad.cells.words[1]) * g_ScratchPad.cells.words[0];
+    battler           = g_BattleEffectBattler;
+    work              = SELF(PartyMember);
+    work->pos.y.fixed = battler->pos.y.fixed + (offset >> 3);
+    work->pos.z.fixed = battler->pos.z.fixed;
     if (work->timer < 33) {
         work->timer += 1;
     }
@@ -327,7 +331,8 @@ MATCH static void BMagic_SilenceOrbitEnd(void) {
 /* BMagic_SilenceTriangleRun */
 /* func_801EFD7C */
 MATCH void BMagic_SilenceTriangleRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicSilenceRiseStepHandlers, BMagic_SilenceTriangleMatrix, BMagic_SilenceDrawTriangle);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicSilenceRiseStepHandlers, BMagic_SilenceTriangleMatrix,
+                                           BMagic_SilenceDrawTriangle);
 }
 
 /* func_801EFE04 */
@@ -375,7 +380,9 @@ MATCH static void BMagic_SilenceTriangleMatrix(void) {
     ;
     PushMatrix();
     setVector(&rot, 0, 0, (SELF(PartyMember)->param.timer & 0x3f) << 6);
-    setVector(&pos, (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (SELF(PartyMember)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -(COORD_INT(SELF(PartyMember)->pos.z) + 0x200) / 2);
+    setVector(&pos, (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN,
+              (SELF(PartyMember)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN,
+              -(COORD_INT(SELF(PartyMember)->pos.z) + 0x200) / 2);
     RotTransMatrix(&pos, matrix, &flags);
     Camera_SetModelMatrix(&rot, &matrix);
 }
@@ -400,11 +407,16 @@ MATCH static void BMagic_SilenceDrawTriangle(void) {
     } else {
         g_ScratchPad.cells.words[0] = SELF(PartyMember)->arg.count * 4 + 0x80;
     }
-    setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.words[0]), 0);
-    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x600), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(0x600), g_ScratchPad.cells.words[0]), 0);
-    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0xA00), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(0xA00), g_ScratchPad.cells.words[0]), 0);
-    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
-    g_ScratchPad.cells.words[2] = SELF(PartyMember)->timer * g_BMagicSilenceRadiusScales[SELF(PartyMember)->pick.variant];
+    setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.words[0]),
+              FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.words[0]), 0);
+    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x600), g_ScratchPad.cells.words[0]),
+              FIXED_MUL(rcos(0x600), g_ScratchPad.cells.words[0]), 0);
+    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0xA00), g_ScratchPad.cells.words[0]),
+              FIXED_MUL(rcos(0xA00), g_ScratchPad.cells.words[0]), 0);
+    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                  (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+    g_ScratchPad.cells.words[2] =
+        SELF(PartyMember)->timer * g_BMagicSilenceRadiusScales[SELF(PartyMember)->pick.variant];
     setRGB0(prim, g_ScratchPad.cells.words[2], 1, g_ScratchPad.cells.words[2]);
     setRGB1(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], 1);
     setRGB2(prim, g_ScratchPad.cells.words[2], 1, g_ScratchPad.cells.words[2]);
@@ -413,10 +425,14 @@ MATCH static void BMagic_SilenceDrawTriangle(void) {
     prim = GFX_CURSOR(LINE_G3);
     SetLineG3(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0xA00), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(0xA00), g_ScratchPad.cells.words[0]), 0);
-    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0xE00), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(0xE00), g_ScratchPad.cells.words[0]), 0);
-    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.words[0]), 0);
-    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+    setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0xA00), g_ScratchPad.cells.words[0]),
+              FIXED_MUL(rcos(0xA00), g_ScratchPad.cells.words[0]), 0);
+    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0xE00), g_ScratchPad.cells.words[0]),
+              FIXED_MUL(rcos(0xE00), g_ScratchPad.cells.words[0]), 0);
+    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.words[0]),
+              FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.words[0]), 0);
+    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                  (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
     setRGB0(prim, g_ScratchPad.cells.words[2], 1, g_ScratchPad.cells.words[2]);
     setRGB1(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], 1);
     setRGB2(prim, g_ScratchPad.cells.words[2], 1, g_ScratchPad.cells.words[2]);
@@ -428,7 +444,8 @@ MATCH static void BMagic_SilenceDrawTriangle(void) {
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* D_801F0530 */
-static Callback s_BMagicSilenceOrbitStepHandlers[4] = {BMagic_SilenceOrbitStart, BMagic_SilenceOrbitSpin, BMagic_SilenceOrbitWait, BMagic_SilenceOrbitEnd};
+static Callback s_BMagicSilenceOrbitStepHandlers[4] = {BMagic_SilenceOrbitStart, BMagic_SilenceOrbitSpin,
+                                                       BMagic_SilenceOrbitWait, BMagic_SilenceOrbitEnd};
 /* D_801F0540 */
 static Callback s_BMagicSilenceRiseStepHandlers[2]  = {BMagic_SilenceRiseStart, BMagic_SilenceTriangleRise};
 

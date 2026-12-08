@@ -32,7 +32,8 @@ typedef enum ScenarioId {
 
 /* Bits of the SCENARIO_DESERT_OF_DEATH row that one meaning covers; the other bits stay numbers. */
 typedef enum DesertFlag {
-    DESERT_FLAG_INTRO = 1, /* set while the crossing's opening scene runs (scena15 steps 1 to 7); the Desert of Death map marks the leader while it is set */
+    DESERT_FLAG_INTRO =
+        1, /* set while the crossing's opening scene runs (scena15 steps 1 to 7); the Desert of Death map marks the leader while it is set */
 } DesertFlag;
 
 #endif

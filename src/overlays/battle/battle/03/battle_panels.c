@@ -39,7 +39,8 @@ MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     Battle_DrawFrameBevel(x, y, ((g_Battle.party_count * 2) + BATTLE_BEVEL_PARTY_1_TOP - 2) & 0xFE, 1);
-    Battle_DrawFrameBevel(x, (s16)(y + 0x18), ((g_Battle.party_count * 2) + BATTLE_BEVEL_PARTY_1_BOTTOM - 2) & BYTE_MASK, 1);
+    Battle_DrawFrameBevel(x, (s16)(y + 0x18),
+                          ((g_Battle.party_count * 2) + BATTLE_BEVEL_PARTY_1_BOTTOM - 2) & BYTE_MASK, 1);
     Battle_DrawWindowTile(x, (s16)(y + 2), (g_Battle.party_count + 0xD) & BYTE_MASK, 1);
     color = BATTLE_WINDOW_COLORS[((s8)g_SaveData.window_style << 5) | 0x10];
     r     = PSX_COLOR_R(color) << 3;
@@ -48,13 +49,18 @@ MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
     for (i = 0; i < g_Battle.party_count; i++) {
         column_x = x + 0x14;
         Battle_DrawTile(column_x, (s16)(y + 0xE), 9, 0, 0);
-        Battle_DrawGaugeBar(column_x, (s16)(y + 0xE), g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.hp_bar, g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].flags, 0);
+        Battle_DrawGaugeBar(column_x, (s16)(y + 0xE), g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.hp_bar,
+                            g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].flags, 0);
         if (g_Game.members[i].chr.stats.max_ap != 0) {
-            Battle_DrawPanelLine(column_x, (s16)(y + 0xE), (s16)(x + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar + 0x14)), (s16)(y + 0xE), 100, 0, 200);
+            Battle_DrawPanelLine(column_x, (s16)(y + 0xE),
+                                 (s16)(x + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar + 0x14)),
+                                 (s16)(y + 0xE), 100, 0, 200);
             if (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].ap_extra_bar != 0) {
-                Battle_DrawPanelLine((s16)(x + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar + 0x14)), (s16)(y + 0xE),
-                                     (s16)(g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].ap_extra_bar + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar + column_x)), (s16)(y + 0xE), 200,
-                                     0, 0);
+                Battle_DrawPanelLine((s16)(x + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar + 0x14)),
+                                     (s16)(y + 0xE),
+                                     (s16)(g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].ap_extra_bar +
+                                           (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar + column_x)),
+                                     (s16)(y + 0xE), 200, 0, 0);
             }
         }
         if (g_Game.members[i].chr.status & 0x4000) {
@@ -105,25 +111,30 @@ MATCH void Battle_DrawPanels(s16 x, s16 y) {
             shade = 0x80;
             /* Panels 2 and 3 use shade 0x40 instead of 0x80 while the battle
              * message slot's word at +0x128 has 0x2 set. */
-            if ((panel_index == 0x2 || panel_index == 3) && (((PartyMember*)g_BattleMessageSlot)->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
+            if ((panel_index == 0x2 || panel_index == 3) &&
+                (((PartyMember*)g_BattleMessageSlot)->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
                 shade = 0x40;
             }
             panel_width = g_Battle.panel_widths[panel_index];
-            UI_IconDrawCell(panel_index, x + s_BattlePanelOffsets[panel_index][0] - (panel_width >> 1), y + s_BattlePanelOffsets[panel_index][1] - (panel_width >> 1), panel_width + BATTLE_PANEL_SIZE,
-                            panel_width + BATTLE_PANEL_SIZE, shade);
+            UI_IconDrawCell(panel_index, x + s_BattlePanelOffsets[panel_index][0] - (panel_width >> 1),
+                            y + s_BattlePanelOffsets[panel_index][1] - (panel_width >> 1),
+                            panel_width + BATTLE_PANEL_SIZE, panel_width + BATTLE_PANEL_SIZE, shade);
         }
     }
     if (g_Battle.panel_slot < BATTLE_PANEL_SLOT_COUNT) {
         shade = 0x80;
-        if ((g_Battle.panel_slot == 0x2 || g_Battle.panel_slot == 3) && (((PartyMember*)g_BattleMessageSlot)->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
+        if ((g_Battle.panel_slot == 0x2 || g_Battle.panel_slot == 3) &&
+            (((PartyMember*)g_BattleMessageSlot)->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
             shade = 0x40;
         }
     }
     panel_width = g_Battle.panel_widths[g_Battle.panel_slot];
     if (panel_width == 0) {
-        UI_IconDrawCell(g_Battle.panel_slot, x + s_BattlePanelOffsets[g_Battle.panel_slot][0], y + s_BattlePanelOffsets[g_Battle.panel_slot][1], BATTLE_PANEL_SIZE, BATTLE_PANEL_SIZE, shade);
+        UI_IconDrawCell(g_Battle.panel_slot, x + s_BattlePanelOffsets[g_Battle.panel_slot][0],
+                        y + s_BattlePanelOffsets[g_Battle.panel_slot][1], BATTLE_PANEL_SIZE, BATTLE_PANEL_SIZE, shade);
     } else {
-        Battle_DrawIcon(g_Battle.panel_slot, (x + s_BattlePanelOffsets[g_Battle.panel_slot][0] - (panel_width >> 1)), (y + s_BattlePanelOffsets[g_Battle.panel_slot][1] - (panel_width >> 1)),
+        Battle_DrawIcon(g_Battle.panel_slot, (x + s_BattlePanelOffsets[g_Battle.panel_slot][0] - (panel_width >> 1)),
+                        (y + s_BattlePanelOffsets[g_Battle.panel_slot][1] - (panel_width >> 1)),
                         (u8)(panel_width + BATTLE_PANEL_SIZE), (panel_width + BATTLE_PANEL_SIZE), shade);
     }
     /* The entrance origins are the panels after the queued ones, with their
@@ -132,14 +143,18 @@ MATCH void Battle_DrawPanels(s16 x, s16 y) {
     entrance_widths = g_Battle.panel_widths + BATTLE_PANEL_SLOT_COUNT;
     panel_width     = entrance_widths[0];
     if (panel_width != 0) {
-        Battle_DrawIcon(BATTLE_PANEL_SLOT_COUNT, (x + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT][0] - (panel_width >> 1)),
-                        (y + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT][1] - (panel_width >> 1)), (u8)(panel_width + BATTLE_PANEL_SIZE), (panel_width + BATTLE_PANEL_SIZE), 0x80);
+        Battle_DrawIcon(BATTLE_PANEL_SLOT_COUNT,
+                        (x + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT][0] - (panel_width >> 1)),
+                        (y + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT][1] - (panel_width >> 1)),
+                        (u8)(panel_width + BATTLE_PANEL_SIZE), (panel_width + BATTLE_PANEL_SIZE), 0x80);
     }
     entrance_widths++;
     panel_width = entrance_widths[0];
     if (panel_width != 0) {
-        Battle_DrawIcon(BATTLE_PANEL_SLOT_COUNT + 1, (x + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT + 1][0] - (panel_width >> 1)),
-                        (y + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT + 1][1] - (panel_width >> 1)), (u8)(panel_width + BATTLE_PANEL_SIZE), (panel_width + BATTLE_PANEL_SIZE), 0x80);
+        Battle_DrawIcon(BATTLE_PANEL_SLOT_COUNT + 1,
+                        (x + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT + 1][0] - (panel_width >> 1)),
+                        (y + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT + 1][1] - (panel_width >> 1)),
+                        (u8)(panel_width + BATTLE_PANEL_SIZE), (panel_width + BATTLE_PANEL_SIZE), 0x80);
     }
 }
 
@@ -276,12 +291,14 @@ MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
     panel_x = x;
     panel_y = y;
     if (g_BattleEnemyBattlers[index].identified == 1) {
-        Battle_DrawGaugeBar((s16)(x + 6), (s16)(y + 0xA), (u16)g_UIPanelCurrent->v.gauge.hp_bar, (u16)g_UIPanelCurrent->flags, 1);
+        Battle_DrawGaugeBar((s16)(x + 6), (s16)(y + 0xA), (u16)g_UIPanelCurrent->v.gauge.hp_bar,
+                            (u16)g_UIPanelCurrent->flags, 1);
     } else {
         Battle_DrawSmallNumber((s16)(x + 0x24), (s16)(y + 0xC), 0, 0xFFFF);
     }
     if (func_801DA69C(index) != 0) {
-        UI_TextDrawString((panel_x + 4), (panel_y + 3), 0, ENEMY_NAME_LENGTH, (const u8*)g_BattleEnemyBattlers[index].name);
+        UI_TextDrawString((panel_x + 4), (panel_y + 3), 0, ENEMY_NAME_LENGTH,
+                          (const u8*)g_BattleEnemyBattlers[index].name);
     }
     Battle_DrawPanelLine((panel_x + 2), (panel_y + 2), (panel_x + 0x49), (panel_y + 2), r, g, b);
     Battle_DrawPanelLine((panel_x + 2), (panel_y + 3), (panel_x + 2), (panel_y + 0x12), r, g, b);

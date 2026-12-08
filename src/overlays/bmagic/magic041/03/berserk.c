@@ -199,8 +199,10 @@ MATCH static void BMagic_BerserkRingDraw(void) {
     start                        = g_ScratchPad.cells.halves[2];
     g_ScratchPad.cells.halves[0] = 0x80;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count + 160 - FIXED_MUL(rsin(start), 16);
-    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->timer << 3) + 32 - FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 8);
-    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[1]), FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]), -g_ScratchPad.cells.halves[4]);
+    g_ScratchPad.cells.halves[4] =
+        (SELF(PartyMember)->timer << 3) + 32 - FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 8);
+    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[1]),
+              FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]), -g_ScratchPad.cells.halves[4]);
     g_ScratchPadVectors[3].vx = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[3].vy = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[2].vz = 0;
@@ -210,12 +212,15 @@ MATCH static void BMagic_BerserkRingDraw(void) {
         if (i == 64) {
             g_ScratchPad.cells.halves[2] = start;
         }
-        g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count + 160 - FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 16);
-        g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->timer << 3) + 32 - FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 8);
-        g_ScratchPadVectors[0].vx    = g_ScratchPadVectors[1].vx;
-        g_ScratchPadVectors[0].vy    = g_ScratchPadVectors[1].vy;
-        g_ScratchPadVectors[0].vz    = g_ScratchPadVectors[1].vz;
-        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(i << 6), g_ScratchPad.cells.halves[1]), FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[1]), -g_ScratchPad.cells.halves[4]);
+        g_ScratchPad.cells.halves[1] =
+            SELF(PartyMember)->arg.count + 160 - FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 16);
+        g_ScratchPad.cells.halves[4] =
+            (SELF(PartyMember)->timer << 3) + 32 - FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 8);
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
+        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
+        g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz;
+        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(i << 6), g_ScratchPad.cells.halves[1]),
+                  FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[1]), -g_ScratchPad.cells.halves[4]);
         g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
         g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
         g_ScratchPadVectors[3].vx = FIXED_MUL(rcos(i << 6), g_ScratchPad.cells.halves[0]);
@@ -232,7 +237,8 @@ MATCH static void BMagic_BerserkRingDraw(void) {
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 0xC0, 0x30, 0x30);
         setRGB3(prim, 0xC0, 0x30, 0x30);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         Area_CellAddPrim(x, y, 0, sizeof(POLY_G4));
     }
@@ -250,14 +256,16 @@ MATCH static void BMagic_BerserkGlowDraw(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     g_ScratchPad.cells.halves[0] = 0x88;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count << 3;
-    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
+    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]),
+              FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
     g_ScratchPadVectors[1].vz = 0;
     g_ScratchPadVectors[0].vz = 0;
 
     for (i = 1; i <= 16; i++) {
         prim = GFX_BeginPolyG3(1);
         GFX_STEP_TRIANGLE_FAN(i << 8, g_ScratchPad.cells.halves[0]);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3] / 4, g_ScratchPad.cells.halves[3] / 4);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3] / 4, g_ScratchPad.cells.halves[3] / 4);
@@ -269,9 +277,13 @@ MATCH static void BMagic_BerserkGlowDraw(void) {
 }
 
 /* D_801EEC1C */
-static const BMagicBerserkRingStepHandlers s_BMagicBerserkRingStepHandlers = {{BMagic_BerserkRingStart, BMagic_BerserkRingGrow, BMagic_BerserkRingFade}};
+static const BMagicBerserkRingStepHandlers s_BMagicBerserkRingStepHandlers = {
+    {BMagic_BerserkRingStart, BMagic_BerserkRingGrow, BMagic_BerserkRingFade}
+};
 /* D_801EEC28 */
-static const BMagicBerserkGlowStepHandlers s_BMagicBerserkGlowStepHandlers = {{BMagic_BerserkGlowStart, Effect_CountUpByTwoAndStep, Effect_NextStepOnLastTick, Effect_TickOnTimerZero}};
+static const BMagicBerserkGlowStepHandlers s_BMagicBerserkGlowStepHandlers = {
+    {BMagic_BerserkGlowStart, Effect_CountUpByTwoAndStep, Effect_NextStepOnLastTick, Effect_TickOnTimerZero}
+};
 
 /* D_801EFD8C */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_BerserkRingUpdate, BMagic_BerserkGlowUpdate};

@@ -3,15 +3,15 @@
 #
 #   tools/setup.sh [--dev] [--matching] [--no-payloads] [--no-sdk] [--check]
 #
-#   --dev          also install Meson, Ninja, clang-format, Ruff, pytest and the other pinned dev tools
+#   --dev          also install Ninja, clang-format, Ruff, pytest and the other pinned dev tools
 #   --matching     also install the matching tools and their submodules (implies --dev)
 #   --no-payloads  skip the retail media; the disc-free checks still work
 #   --no-sdk       skip the PsyQ 3.7 library objects; the toolchain and tracked headers remain
 #   --check        only list the host tools the other options need, and which are missing
 #
 # Safe to run again: every step checks its result first. With --dev it ends with
-# `meson setup build/meson`. Then put .venv/bin on PATH and run
-#   meson compile -C build/meson check
+# `cmake -G Ninja -B build/cmake -S .`. Then put .venv/bin on PATH and run
+#   cmake --build build/cmake --target check
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -51,7 +51,7 @@ missing=
 want() {
 	for tool; do command -v "$tool" >/dev/null 2>&1 || missing="$missing $tool"; done
 }
-want git curl tar sha256sum unzip uv
+want git curl tar sha256sum unzip uv cmake
 if command -v uv >/dev/null 2>&1 && ! uv python find '>=3.12' >/dev/null 2>&1; then missing="$missing python3.12"; fi
 [ -z "$sdk" ] || want 7z
 [ -z "$payloads" ] || want cargo cc
@@ -148,12 +148,12 @@ fi
 failed=
 if [ -n "$payloads" ]; then .venv/bin/python tools/setup.py || failed=1; else step "retail payloads skipped"; fi
 
-# The build graph; --reconfigure also picks up a disc added since the last run.
-if [ -x .venv/bin/meson ]; then
-	step "meson setup build/meson"
+# The build graph; re-running configure also picks up a disc added since the last run.
+if command -v cmake >/dev/null 2>&1 && { [ -x .venv/bin/ninja ] || command -v ninja >/dev/null 2>&1; }; then
+	step "cmake -G Ninja -B build/cmake -S ."
 	mkdir -p build
-	PATH="$PWD/.venv/bin:$PATH" meson setup --reconfigure build/meson >build/setup.log 2>&1 ||
-		{ echo "setup: meson setup failed; see build/setup.log" >&2; exit 1; }
+	PATH="$PWD/.venv/bin:$PATH" cmake -G Ninja -B build/cmake -S . >build/setup.log 2>&1 ||
+		{ echo "setup: cmake configure failed; see build/setup.log" >&2; exit 1; }
 fi
 [ -z "$failed" ] || exit 1
-step "done. Put .venv/bin on PATH, then: meson compile -C build/meson check"
+step "done. Put .venv/bin on PATH, then: cmake --build build/cmake --target check"

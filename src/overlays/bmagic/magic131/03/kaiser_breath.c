@@ -60,8 +60,8 @@ MATCH static void BMagic_KaiserBreathInit(void) {
     SELF(PartyMember)->arg.count   = 10;
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
-    target                             = SELF(PartyMember);
+    slot   = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
+    target = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_FLASH;
     g_BattleEffects[slot].target.party = target;
     SELF(PartyMember)->param.timer += 1;
@@ -105,11 +105,11 @@ MATCH static void BMagic_KaiserBreathStartDragon(void) {
     if (!EMI_IsReady()) {
         return;
     }
-    g_Game.members[0].header.flags     = 0;
-    g_Game.members[1].header.flags     = 0;
-    g_Game.members[2].header.flags     = 0;
-    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
-    work                               = SELF(PartyMember);
+    g_Game.members[0].header.flags = 0;
+    g_Game.members[1].header.flags = 0;
+    g_Game.members[2].header.flags = 0;
+    slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
+    work = SELF(PartyMember);
     g_BattleEffects[slot].pick.variant = 0x21;
     g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_DRAGON;
     g_BattleEffects[slot].arg.count    = 0x18;
@@ -128,8 +128,8 @@ MATCH static void BMagic_KaiserBreathWaitDragon(void) {
     u32          slot;
 
     if (SELF(PartyMember)->param.timer == 0) {
-        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
-        work                               = SELF(PartyMember);
+        slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
+        work = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_FLASH;
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.timer++;
@@ -151,7 +151,8 @@ MATCH static void BMagic_KaiserBreathLoadCharacter(void) {
         return;
     }
     for (i = 0; i < g_Game.party_size; i++) {
-        if (g_Game.members[i].chr.character_id == CHAR_ID_REI && (g_Game.members[i].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED)) {
+        if (g_Game.members[i].chr.character_id == CHAR_ID_REI &&
+            (g_Game.members[i].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED)) {
             found = 1;
         }
     }
@@ -400,13 +401,13 @@ MATCH static void BMagic_KaiserBreathDragonBreathe(void) {
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
     Battle_ApplyDamageFlags(g_Battle.target_selector, 16);
-    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
-    battler                            = g_BattleEffectBattler;
+    slot    = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
+    battler = g_BattleEffectBattler;
     g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_RINGS;
     g_BattleEffects[slot].target.party = battler;
     g_BattleEffectBattler->param.timer += 1;
-    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
-    battler                            = g_BattleEffectBattler;
+    slot    = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_KAISER_BREATH) & BYTE_MASK;
+    battler = g_BattleEffectBattler;
     g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_BEAM;
     g_BattleEffects[slot].target.party = battler;
     g_BattleEffectBattler->param.timer += 1;
@@ -498,7 +499,8 @@ MATCH static void BMagic_KaiserBreathDragonEnd(void) {
 }
 
 /* func_801F0100 */
-MATCH static void BMagic_KaiserBreathUpdateFlash(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(s_BMagicKaiserBreathFlashStepHandlers, BMagic_KaiserBreathDrawFlash)}
+MATCH static void BMagic_KaiserBreathUpdateFlash(void){
+    BMAGIC_DISPATCH_AND_CALL_RUNNING(s_BMagicKaiserBreathFlashStepHandlers, BMagic_KaiserBreathDrawFlash)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_ClearTimerNextStep.inc.c"
 
@@ -627,11 +629,15 @@ MATCH static void BMagic_KaiserBreathDrawRings(void) {
             PSX_SET_SEMI_TRANSPARENT(poly);
             poly->tpage = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 0x340, 0x100);
             poly->clut  = GetClut(0, 0x1FA);
-            setUV4(poly, ((i & 1) + (ring - 1) / 4 * 2) << 6, g_BMagicRingUvRows[0xB + ring], (((i & 1) + (ring - 1) / 4 * 2) << 6) + 0x3F, g_BMagicRingUvRows[0xB + ring],
-                   ((i & 1) + (ring - 1) / 4 * 2) << 6, g_BMagicRingUvRows[0x13 + ring] - 1 + g_BMagicRingUvRows[0xB + ring], (((i & 1) + (ring - 1) / 4 * 2) << 6) + 0x3F,
+            setUV4(poly, ((i & 1) + (ring - 1) / 4 * 2) << 6, g_BMagicRingUvRows[0xB + ring],
+                   (((i & 1) + (ring - 1) / 4 * 2) << 6) + 0x3F, g_BMagicRingUvRows[0xB + ring],
+                   ((i & 1) + (ring - 1) / 4 * 2) << 6,
+                   g_BMagicRingUvRows[0x13 + ring] - 1 + g_BMagicRingUvRows[0xB + ring],
+                   (((i & 1) + (ring - 1) / 4 * 2) << 6) + 0x3F,
                    g_BMagicRingUvRows[0x13 + ring] - 1 + g_BMagicRingUvRows[0xB + ring]);
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
-                          &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2,
+                          (long*)&poly->x3, &depth, &flag);
             setRGB0(poly, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
             if ((u8)(i - 10) >= 2) {
                 GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_FT4));
@@ -642,7 +648,8 @@ MATCH static void BMagic_KaiserBreathDrawRings(void) {
 
 /* func_801F0B44 */
 MATCH static void BMagic_KaiserBreathRunBeam(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(g_BMagicKaiserBreathBeamStepHandlers, Effect_SetActorMatrix_801F0D44, BMagic_KaiserBreathDrawBeam);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(g_BMagicKaiserBreathBeamStepHandlers, Effect_SetActorMatrix_801F0D44,
+                                           BMagic_KaiserBreathDrawBeam);
 }
 
 /* func_801F0BCC */
@@ -742,7 +749,8 @@ MATCH static void BMagic_KaiserBreathDrawBeam(void) {
         u           = (i & 1) << 6;
         setUV4(prim, u, 0, u + 63, 0, u, 191, u + 63, 191);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         if (i < 7 || i > 14) {
             GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_FT4));
@@ -827,7 +835,8 @@ MATCH void BMagic_KaiserBreathSparkStart(void) {
     g_BMagicKaiserBreathParticle->pos.x.fixed = g_AreaScrollTargetX + ((rsin(phase << 6) << 6) >> 3);
     g_BMagicKaiserBreathParticle->pos.y.fixed = g_AreaScrollTargetY + ((rcos(*angle_cell) << 6) >> 3);
     g_BMagicKaiserBreathParticle->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-    COORD_INT(g_BMagicKaiserBreathParticle->pos.z) += g_BMagicKaiserBreathSparkDepths[g_BMagicKaiserBreathParticle->unk_07] << 6;
+    COORD_INT(g_BMagicKaiserBreathParticle->pos.z) +=
+        g_BMagicKaiserBreathSparkDepths[g_BMagicKaiserBreathParticle->unk_07] << 6;
     g_BMagicKaiserBreathParticle->phase_0C = 0x40;
     g_BMagicKaiserBreathParticle->timer_05 = 16;
     g_BMagicKaiserBreathParticle->unk_06   = 8;
@@ -871,11 +880,15 @@ MATCH static void BMagic_KaiserBreathDrawGlow(void) {
         PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
         g_ScratchPad.cells.halves[3] = (i << 9) & ANGLE_MASK;
-        prim->x1                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[0]);
-        prim->y1                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[0]);
+        prim->x1 =
+            g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[0]);
+        prim->y1 =
+            g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[0]);
         g_ScratchPad.cells.halves[3] = ((i + 1) << 9) & ANGLE_MASK;
-        prim->x2                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[0]);
-        prim->y2                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[0]);
+        prim->x2 =
+            g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[0]);
+        prim->y2 =
+            g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[0]);
         setRGB0(prim, shade, shade, shade);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);
@@ -923,18 +936,27 @@ MATCH static void BMagic_KaiserBreathProjectParticle(void) {
 }
 
 /* D_801EEC04 */
-static const Callback s_BMagicKaiserBreathModeHandlers[8] = {BMagic_KaiserBreathInit,          BMagic_KaiserBreathLoadDragon,        BMagic_KaiserBreathStartDragon, BMagic_KaiserBreathWaitDragon,
-                                                             BMagic_KaiserBreathLoadCharacter, BMagic_KaiserBreathLoadCharacterForm, BMagic_KaiserBreathShowParty,   Effect_StartOnZeroTick};
+static const Callback s_BMagicKaiserBreathModeHandlers[8] = {
+    BMagic_KaiserBreathInit,          BMagic_KaiserBreathLoadDragon,
+    BMagic_KaiserBreathStartDragon,   BMagic_KaiserBreathWaitDragon,
+    BMagic_KaiserBreathLoadCharacter, BMagic_KaiserBreathLoadCharacterForm,
+    BMagic_KaiserBreathShowParty,     Effect_StartOnZeroTick};
 
 /* D_801F1BC4 */
-Callback g_BMagicEffectModeHandlers[4] = {BMagic_KaiserBreathUpdateDragon, BMagic_KaiserBreathUpdateFlash, BMagic_KaiserBreathRunRings, BMagic_KaiserBreathRunBeam};
+Callback g_BMagicEffectModeHandlers[4] = {BMagic_KaiserBreathUpdateDragon, BMagic_KaiserBreathUpdateFlash,
+                                          BMagic_KaiserBreathRunRings, BMagic_KaiserBreathRunBeam};
 
 /* D_801F1BD4 */
-static Callback s_BMagicKaiserBreathDragonStepHandlers[8] = {BMagic_KaiserBreathDragonStart,   BMagic_KaiserBreathDragonFlyIn,      BMagic_KaiserBreathDragonSettle, BMagic_KaiserBreathDragonHover,
-                                                             BMagic_KaiserBreathDragonBreathe, BMagic_KaiserBreathDragonBreatheEnd, BMagic_KaiserBreathDragonLeave,  BMagic_KaiserBreathDragonEnd};
+static Callback s_BMagicKaiserBreathDragonStepHandlers[8] = {
+    BMagic_KaiserBreathDragonStart, BMagic_KaiserBreathDragonFlyIn,   BMagic_KaiserBreathDragonSettle,
+    BMagic_KaiserBreathDragonHover, BMagic_KaiserBreathDragonBreathe, BMagic_KaiserBreathDragonBreatheEnd,
+    BMagic_KaiserBreathDragonLeave, BMagic_KaiserBreathDragonEnd};
 
 /* D_801F1BF4 */
-static Callback s_BMagicKaiserBreathFlashStepHandlers[5] = {Effect_ClearTimerNextStep, Effect_CountUpByTwoAndStep, BMagic_KaiserBreathFlashHold, Effect_CountDownAndStep, Effect_TickOnTimerZero};
+static Callback s_BMagicKaiserBreathFlashStepHandlers[5] = {Effect_ClearTimerNextStep, Effect_CountUpByTwoAndStep,
+                                                            BMagic_KaiserBreathFlashHold, Effect_CountDownAndStep,
+                                                            Effect_TickOnTimerZero};
 
 /* D_801F1C08 */
-static Callback s_BMagicKaiserBreathRingsStepHandlers[2] = {BMagic_KaiserBreathRingsStart, BMagic_KaiserBreathRingsGrow};
+static Callback s_BMagicKaiserBreathRingsStepHandlers[2] = {BMagic_KaiserBreathRingsStart,
+                                                            BMagic_KaiserBreathRingsGrow};

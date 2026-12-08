@@ -41,10 +41,10 @@ def render(root: Path, only: list[str]) -> str:
                 f"    fullname: {target}",
                 "    paths:",
                 f"      target: {root / manifest.binary}",
-                f"      build_dir: {root / 'build/meson'}",
-                f"      map: {root}/build/meson/{flat}.map",
-                f"      compiled_target: {root}/build/meson/{flat}.bin",
-                f"      elf: {root}/build/meson/{flat}.elf",
+                f"      build_dir: {root / 'build/cmake'}",
+                f"      map: {root}/build/cmake/{flat}.map",
+                f"      compiled_target: {root}/build/cmake/{flat}.bin",
+                f"      elf: {root}/build/cmake/{flat}.elf",
                 f"      asm: {root}/build/asm/{target}",
             ]
         )

@@ -166,13 +166,21 @@ BattleMagicEffectStepHandlers g_BattleMagicEffectStepHandlers = {
  * slot's effect_type (+0x05) here; eight handlers. */
 /* D_801D0ED4 */
 StepHandlers8 g_BattleBossEffectStepHandlers = {
-    Battle_DoNothing_801E5AEC, func_801EEE64, func_800C1BEC, func_800C1EA0, func_800C1D54, func_800C26D4, func_800C1E2C, func_800C1AA8,
+    Battle_DoNothing_801E5AEC,
+    func_801EEE64,
+    func_800C1BEC,
+    func_800C1EA0,
+    func_800C1D54,
+    func_800C26D4,
+    func_800C1E2C,
+    func_800C1AA8,
 };
 
 /* 0x801D0EF4 */
 /* D_801D0EF4 */
 StepHandlers5 g_BattleDamageNumberStepHandlers = {
-    Battle_StartDamageNumber, Battle_HoldDamageNumber, Battle_RiseDamageNumber, Battle_BounceDamageNumber, Battle_EndDamageNumber,
+    Battle_StartDamageNumber,  Battle_HoldDamageNumber, Battle_RiseDamageNumber,
+    Battle_BounceDamageNumber, Battle_EndDamageNumber,
 };
 
 static u8 s_gap_801D0F08[4] = {

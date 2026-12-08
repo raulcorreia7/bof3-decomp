@@ -65,7 +65,8 @@ MATCH void func_801B146C(void) {
     }
     Party_TickConfusion();
     Party_FloorDamageUpdate();
-    if (!(Party_TestFloorDamageHeavy(0) & BYTE_MASK) && !(Party_TestFloorDamageMedium(0) & BYTE_MASK) && !(Party_StartCellWalk() & BYTE_MASK)) {
+    if (!(Party_TestFloorDamageHeavy(0) & BYTE_MASK) && !(Party_TestFloorDamageMedium(0) & BYTE_MASK) &&
+        !(Party_StartCellWalk() & BYTE_MASK)) {
         if (Party_StartFallThrough() & BYTE_MASK) {
             work_b = SELF(Actor);
             Area_CellSetPalette(COORD_INT(work_b->pos.x), COORD_INT(work_b->pos.y));
@@ -95,15 +96,18 @@ MATCH void func_801B146C(void) {
         }
         if ((state_flags & 0x2) &&
             ((work_f = SELF(Actor), speed = work_f->voice_flags.scene_flag, route_index2 = work_f->direction * 2,
-              pos_x = work_f->pos.x.fixed + ((*(s32*)((u8*)g_FacingStepOffsets + route_index2 * 4)) * speed), pos_y = work_f->pos.y.fixed + (g_FacingStepY[route_index2] * speed),
-              (pos_x == TO_COORD(2)) || (pos_y == TO_COORD(2)) || (pos_x == ((g_AreaMapBundle.width - 3) << 0x10)) || (pos_y == ((g_AreaMapBundle.height - 3) << 0x10))))) {
+              pos_x = work_f->pos.x.fixed + ((*(s32*)((u8*)g_FacingStepOffsets + route_index2 * 4)) * speed),
+              pos_y = work_f->pos.y.fixed + (g_FacingStepY[route_index2] * speed),
+              (pos_x == TO_COORD(2)) || (pos_y == TO_COORD(2)) || (pos_x == ((g_AreaMapBundle.width - 3) << 0x10)) ||
+                  (pos_y == ((g_AreaMapBundle.height - 3) << 0x10))))) {
             Script_Request(SELF(Actor)->direction);
             Game_RequestAreaChange(g_GameLastAreaId, g_GameLastX, g_GameLastY, FACING_DOWN_RIGHT);
             goto block_46;
         }
     block_24:
         work_g = SELF(Actor);
-        if (Game_TestMapCells(work_g->pos.x.fixed, work_g->pos.y.fixed, work_g->voice_flags.scene_flag, 0xA7, 0U) & BYTE_MASK) {
+        if (Game_TestMapCells(work_g->pos.x.fixed, work_g->pos.y.fixed, work_g->voice_flags.scene_flag, 0xA7, 0U) &
+            BYTE_MASK) {
             work_h = SELF(Actor);
             Area_RequestLinkAtCell(COORD_INT(work_h->pos.x), COORD_INT(work_h->pos.y));
             g_GameStateIndex = GAME_REQUEST_AREA_CHANGE;
@@ -111,10 +115,12 @@ MATCH void func_801B146C(void) {
             goto block_46;
         }
         work_i = SELF(Actor);
-        if (!(Area_CellTestCorners(work_i->pos.x.fixed, work_i->pos.y.fixed, work_i->voice_flags.scene_flag, 0xA6, 0U) & BYTE_MASK)) {
+        if (!(Area_CellTestCorners(work_i->pos.x.fixed, work_i->pos.y.fixed, work_i->voice_flags.scene_flag, 0xA6, 0U) &
+              BYTE_MASK)) {
             Script_Request(SELF(Actor)->direction);
             g_SaveData.return_point.pending = 0;
-            Game_RequestAreaChange(g_SaveData.return_point.area_id, g_SaveData.return_point.x, g_SaveData.return_point.y, FACING_DOWN_RIGHT);
+            Game_RequestAreaChange(g_SaveData.return_point.area_id, g_SaveData.return_point.x,
+                                   g_SaveData.return_point.y, FACING_DOWN_RIGHT);
             return;
         }
         world_flags = g_AreaWalkFlags;
@@ -136,7 +142,8 @@ MATCH void func_801B146C(void) {
         Actor_ClearVelocity();
         g_AreaCameraSpeed       = 0;
         g_AreaCameraHeightDelta = 0;
-        if (!(g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) && !(g_Game.walk_flags & (0x20 | AREA_WALK_ENTRY_PENDING))) {
+        if (!(g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) &&
+            !(g_Game.walk_flags & (0x20 | AREA_WALK_ENTRY_PENDING))) {
             if (Area_EncounterCanStart() & BYTE_MASK) {
                 g_Game.current->u.field.counter.unsigned_value = 3U;
                 Script_Request(SELF(Actor)->direction);
@@ -156,7 +163,8 @@ MATCH void func_801B146C(void) {
                 goto block_46;
             }
             func_801C329C();
-            if (!GAME_SCRIPT_ACTIVE() && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) && (g_Game.input & (g_InputMasks[FIELD_INPUT_INTERACT] | INPUT_DIRECTIONAL))) {
+            if (!GAME_SCRIPT_ACTIVE() && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) &&
+                (g_Game.input & (g_InputMasks[FIELD_INPUT_INTERACT] | INPUT_DIRECTIONAL))) {
                 Party_LeaderWalk();
                 return;
             }

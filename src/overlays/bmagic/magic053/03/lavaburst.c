@@ -57,7 +57,8 @@ MATCH static void BMagic_LavaburstStart(void) {
         SELF(PartyMember)->param.timer += 1;
     }
     for (i = 0; i < AREA_PALETTE_COLORS; i++) {
-        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][i] | PSX_COLOR_STP_BIT;
+        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] =
+            g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][i] | PSX_COLOR_STP_BIT;
     }
     for (i = 0; i < 16; i++) {
         g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW][i] = g_AreaPaletteArena[2][i] | PSX_COLOR_STP_BIT;
@@ -104,15 +105,17 @@ MATCH void BMagic_LavaburstChildLaunch(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
-        angle                          = &g_ScratchPad.cells.halves[2];
-        *angle                         = SELF(PartyMember)->param.timer << 9;
-        g_ScratchPad.cells.halves[0]   = (RANDOM_MASK(0x10)) + 0x18;
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(*angle) * g_ScratchPad.cells.halves[0];
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle) * g_ScratchPad.cells.halves[0];
-        SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
-        SELF(PartyMember)->vars[0]     = 0x20000;
-        SELF(PartyMember)->vars[1]     = 0;
-        SELF(PartyMember)->vars[2]     = TO_COORD(1536);
+        angle                        = &g_ScratchPad.cells.halves[2];
+        *angle                       = SELF(PartyMember)->param.timer << 9;
+        g_ScratchPad.cells.halves[0] = (RANDOM_MASK(0x10)) + 0x18;
+        SELF(PartyMember)->pos.x.fixed =
+            g_BattleEffectBattler->pos.x.fixed + rsin(*angle) * g_ScratchPad.cells.halves[0];
+        SELF(PartyMember)->pos.y.fixed =
+            g_BattleEffectBattler->pos.y.fixed + rcos(*angle) * g_ScratchPad.cells.halves[0];
+        SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
+        SELF(PartyMember)->vars[0] = 0x20000;
+        SELF(PartyMember)->vars[1] = 0;
+        SELF(PartyMember)->vars[2] = TO_COORD(1536);
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
@@ -238,4 +241,6 @@ MATCH void BMagic_LavaburstChildEnd(void) {
 #include "overlays/bmagic/shared/Effect_SetActiveActorMatrix.inc.c"
 
 /* D_801EEC04 */
-static const BMagicLavaburstStepHandlers s_BMagicLavaburstStepHandlers = {{BMagic_LavaburstStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};
+static const BMagicLavaburstStepHandlers s_BMagicLavaburstStepHandlers = {
+    {BMagic_LavaburstStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}
+};

@@ -221,22 +221,36 @@ MATCH static s32 Actor_BlockIsCellSolid(s16 map_x, s16 map_y) {
 /* func_8019D270 */
 MATCH static void Actor_BlockClaimCells(void) {
     Area_HeightSet((s32)COORD_INT(SELF(Actor)->pos.x), (s32)COORD_INT(SELF(Actor)->pos.y), 0x10U);
-    SELF(Actor)->vel.z = (s32)(Area_CellGetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y)) & BYTE_MASK);
+    SELF(Actor)->vel.z =
+        (s32)(Area_CellGetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y)) & BYTE_MASK);
     Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0x11);
     if (COORD_FRAC(SELF(Actor)->pos.x) != 0) {
         Area_HeightSet((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), (s32)COORD_INT(SELF(Actor)->pos.y), 0x10U);
-        SELF(Actor)->vel.z = (s32)(SELF(Actor)->vel.z | ((Area_CellGetCode((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), COORD_INT(SELF(Actor)->pos.y)) & BYTE_MASK) << 8));
+        SELF(Actor)->vel.z =
+            (s32)(SELF(Actor)->vel.z |
+                  ((Area_CellGetCode((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), COORD_INT(SELF(Actor)->pos.y)) &
+                    BYTE_MASK)
+                   << 8));
         Area_CellSetCode((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), COORD_INT(SELF(Actor)->pos.y), 0x11);
     }
     if (COORD_FRAC(SELF(Actor)->pos.y) != 0) {
-        Area_HeightSet((s32)COORD_INT(SELF(Actor)->pos.x), (s32)(s16)(*(u16*)&COORD_INT(SELF(Actor)->pos.y) + 1), 0x10U);
-        SELF(Actor)->vel.z = (s32)(SELF(Actor)->vel.z | ((Area_CellGetCode(COORD_INT(SELF(Actor)->pos.x), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1)) & BYTE_MASK) << 0x10));
+        Area_HeightSet((s32)COORD_INT(SELF(Actor)->pos.x), (s32)(s16)(*(u16*)&COORD_INT(SELF(Actor)->pos.y) + 1),
+                       0x10U);
+        SELF(Actor)->vel.z =
+            (s32)(SELF(Actor)->vel.z |
+                  ((Area_CellGetCode(COORD_INT(SELF(Actor)->pos.x), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1)) &
+                    BYTE_MASK)
+                   << 0x10));
         Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), 0x11);
     }
     if ((COORD_FRAC(SELF(Actor)->pos.x) != 0) && (COORD_FRAC(SELF(Actor)->pos.y) != 0)) {
-        Area_HeightSet((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), (s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), 0x10U);
-        SELF(Actor)->vel.z = (s32)(SELF(Actor)->vel.z | (Area_CellGetCode((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1)) << 0x18));
-        Area_CellSetCode((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), 0x11);
+        Area_HeightSet((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1),
+                       (s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), 0x10U);
+        SELF(Actor)->vel.z = (s32)(SELF(Actor)->vel.z | (Area_CellGetCode((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1),
+                                                                          (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1))
+                                                         << 0x18));
+        Area_CellSetCode((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1),
+                         0x11);
     }
 }
 
@@ -255,14 +269,17 @@ MATCH static void Actor_BlockReleaseCells(void) {
     Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(BlockSavedCells)->cells[0]);
     if (COORD_FRAC(SELF(Actor)->pos.x) != 0) {
         Area_HeightSet((s16)(COORD_INT(SELF(Actor)->pos.x) + 1), COORD_INT(SELF(Actor)->pos.y), 0);
-        Area_CellSetCode((s16)(COORD_INT(SELF(Actor)->pos.x) + 1), COORD_INT(SELF(Actor)->pos.y), SELF(BlockSavedCells)->cells[1]);
+        Area_CellSetCode((s16)(COORD_INT(SELF(Actor)->pos.x) + 1), COORD_INT(SELF(Actor)->pos.y),
+                         SELF(BlockSavedCells)->cells[1]);
     }
     if (COORD_FRAC(SELF(Actor)->pos.y) != 0) {
         Area_HeightSet(COORD_INT(SELF(Actor)->pos.x), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), 0);
-        Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), SELF(BlockSavedCells)->cells[2]);
+        Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1),
+                         SELF(BlockSavedCells)->cells[2]);
     }
     if ((COORD_FRAC(SELF(Actor)->pos.x) != 0) && (COORD_FRAC(SELF(Actor)->pos.y) != 0)) {
         Area_HeightSet((s16)(COORD_INT(SELF(Actor)->pos.x) + 1), (s16)(COORD_INT(SELF(Actor)->pos.y) + 1), 0);
-        Area_CellSetCode((s16)(COORD_INT(SELF(Actor)->pos.x) + 1), (s16)(COORD_INT(SELF(Actor)->pos.y) + 1), SELF(BlockSavedCells)->cells[3]);
+        Area_CellSetCode((s16)(COORD_INT(SELF(Actor)->pos.x) + 1), (s16)(COORD_INT(SELF(Actor)->pos.y) + 1),
+                         SELF(BlockSavedCells)->cells[3]);
     }
 }

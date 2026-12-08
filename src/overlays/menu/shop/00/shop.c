@@ -282,7 +282,7 @@ MATCH void Shop_BuyChooseItem(void) {
         g_ShopItemCount    = 1;
         g_ShopItemPrice    = Shop_ApplyPercent(Item_GetPrice(g_ShopItemCategory, g_ShopItemId), g_ShopPricePercent);
         g_ShopItemCountMax = g_SaveData.zenny / (u32)g_ShopItemPrice;
-        held               = Item_Count(g_ShopItemCategory, g_ShopItemId, 0) + Item_Count(g_ShopItemCategory, g_ShopItemId, 1);
+        held = Item_Count(g_ShopItemCategory, g_ShopItemId, 0) + Item_Count(g_ShopItemCategory, g_ShopItemId, 1);
         if ((u8)held >= 100) {
             g_ShopItemCount    = 0;
             g_ShopItemCountMax = 0;
@@ -507,7 +507,9 @@ MATCH void Shop_BuyChooseMember(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        if ((Item_GetEquipability(g_ShopItemCategory, g_ShopItemId) >> g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*pick]]) & 1) {
+        if ((Item_GetEquipability(g_ShopItemCategory, g_ShopItemId) >>
+             g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*pick]]) &
+            1) {
             for (i = 0; i < (u8)Party_CountOrder(PARTY_ORDER_FIELD); i++) {
                 if (i == (s8)D_80148656) {
                     g_UIPanelTasks[i + 3].state = 3;
@@ -568,7 +570,8 @@ MATCH void Shop_BuyEquip(void) {
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         cursor = &D_80148656;
-        Shop_Equip(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*cursor]], (selection + (D_801E6054 + 0xFF)) & BYTE_MASK, g_ShopItemId);
+        Shop_Equip(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*cursor]],
+                   (selection + (D_801E6054 + 0xFF)) & BYTE_MASK, g_ShopItemId);
         Char_RebuildStats(&g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*cursor]]]);
         D_80148652 += 1;
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
@@ -748,7 +751,8 @@ MATCH void Shop_SellChooseItem(void) {
             selected_item             = (g_ShopItemId = g_ItemCategoryIds[panel->group][panel->group_cursor]);
             g_ShopItemCategory        = panel->group;
             g_UIPanelTasks[21].pos.vx = panel->pos.vx + 7;
-            g_UIPanelTasks[21].pos.vy = panel->pos.vy + (((panel->group_cursor - panel->group_first) * ((u32)0xD)) + 0x1B);
+            g_UIPanelTasks[21].pos.vy =
+                panel->pos.vy + (((panel->group_cursor - panel->group_first) * ((u32)0xD)) + 0x1B);
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             if (Item_PassesTest(panel->type, CHAR_ID_RYU_YOUNG, g_ShopItemCategory, g_ShopItemId) & BYTE_MASK) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
@@ -778,13 +782,14 @@ MATCH void Shop_SellChooseCount(void) {
     s32 input;
     u8  previous;
 
-    D_80148340                         = 0x51;
-    g_UIPanelTasks[7].v.items.dimmed   = 1;
-    g_UIPanelTasks[10].active          = 1;
-    g_UIPanelTasks[10].panel           = 7;
-    g_UIPanelTasks[10].mode            = 0xA;
-    g_UIPanelTasks[10].pos.vx          = g_UIPanelTasks[7].pos.vx;
-    g_UIPanelTasks[10].pos.vy          = (g_UIPanelTasks[7].pos.vy + (g_ShopStockIndex - g_UIPanelTasks[7].v.items.first) * 0xD) + 0x14;
+    D_80148340                       = 0x51;
+    g_UIPanelTasks[7].v.items.dimmed = 1;
+    g_UIPanelTasks[10].active        = 1;
+    g_UIPanelTasks[10].panel         = 7;
+    g_UIPanelTasks[10].mode          = 0xA;
+    g_UIPanelTasks[10].pos.vx        = g_UIPanelTasks[7].pos.vx;
+    g_UIPanelTasks[10].pos.vy =
+        (g_UIPanelTasks[7].pos.vy + (g_ShopStockIndex - g_UIPanelTasks[7].v.items.first) * 0xD) + 0x14;
     g_UIPanelTasks[10].v.sale.category = g_ShopItemCategory;
     g_UIPanelTasks[10].v.sale.item_id  = g_ShopItemId;
     g_UIPanelTasks[10].v.sale.count    = g_ShopItemCount;
@@ -1032,7 +1037,8 @@ MATCH u32 Shop_GetSellPrice(ItemCategory category, s32 item_id, s32 antique_shop
 
     category_byte = category & BYTE_MASK;
     value         = Item_GetPrice(category_byte, item_id & BYTE_MASK) & HALF_MASK;
-    if ((antique_shop & BYTE_MASK) && category_byte == ITEM_CATEGORY_ITEM && ((item_id - SHOP_ANTIQUE_FIRST) & BYTE_MASK) < SHOP_ANTIQUE_COUNT) {
+    if ((antique_shop & BYTE_MASK) && category_byte == ITEM_CATEGORY_ITEM &&
+        ((item_id - SHOP_ANTIQUE_FIRST) & BYTE_MASK) < SHOP_ANTIQUE_COUNT) {
         return value * SHOP_ANTIQUE_PRICE_MULTIPLIER;
     }
     return value >> 1;

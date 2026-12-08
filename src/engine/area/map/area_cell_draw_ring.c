@@ -1,11 +1,12 @@
 #include "engine/slus/slus.h"
 #include <inline_c.h>
 
-#define SCRATCH_AT(type, off)       ((type*)((u8*)&g_ScratchPad + (off)))
-#define SCRATCH(type, off)          (*SCRATCH_AT(type, off))
+#define SCRATCH_AT(type, off) ((type*)((u8*)&g_ScratchPad + (off)))
+#define SCRATCH(type, off)    (*SCRATCH_AT(type, off))
 
 /* Appends the packet to a list of the cell ordering table. */
-#define LINK_PACKET(row, list, pkt) (setaddr(g_AreaCellPacketLists[row][list].tail, pkt), g_AreaCellPacketLists[row][list].tail = (P_TAG*)(pkt))
+#define LINK_PACKET(row, list, pkt)                                                                              \
+    (setaddr(g_AreaCellPacketLists[row][list].tail, pkt), g_AreaCellPacketLists[row][list].tail = (P_TAG*)(pkt))
 
 /* Draws the visible window of the 0x37 by 0x1C tile ring. */
 /* func_801530D0 */
@@ -144,12 +145,15 @@ MATCH void Area_CellDrawRing(void) {
                     if (prim_slot != 0) {
                         east_edge_heights = D_1F800010;
                         prim              = g_AreaCellPrims[prim_slot];
-                        if (((east_edge_heights[4] < ((*(s32*)east_edge_heights << 0x10) >> 0x18)) | (east_edge_heights[6] < (*(s32*)east_edge_heights >> 0x18))) != 0) {
+                        if (((east_edge_heights[4] < ((*(s32*)east_edge_heights << 0x10) >> 0x18)) |
+                             (east_edge_heights[6] < (*(s32*)east_edge_heights >> 0x18))) != 0) {
                             prim[1].pad1 = Area_CellAllocPrimSlot();
                         }
                         south_edge_heights = D_1F800010;
                         next_row_heights   = (s8*)(*map_width_ptr * 4 + (s32)south_edge_heights);
-                        if (((next_row_heights[0] < ((*(s32*)south_edge_heights << 8) >> 0x18)) | (((*(s32*)next_row_heights << 0x10) >> 0x18) < (*(s32*)south_edge_heights >> 0x18))) != 0) {
+                        if (((next_row_heights[0] < ((*(s32*)south_edge_heights << 8) >> 0x18)) |
+                             (((*(s32*)next_row_heights << 0x10) >> 0x18) < (*(s32*)south_edge_heights >> 0x18))) !=
+                            0) {
                             prim[1].pad2 = Area_CellAllocPrimSlot();
                         }
                         cell->prim_slot |= Area_CellUpload(cell->tile_x, cell->tile_y, prim, g_GfxBufferIndex);
@@ -164,7 +168,8 @@ MATCH void Area_CellDrawRing(void) {
                         corner_x                = SPAD(0u)->vectors[0].vx;
                         corner_y                = SPAD(0u)->vectors[0].vy;
                         corner_heights          = D_1F800010;
-                        setVector(&SPAD(0u)->vectors[1], corner_x + 0x80, corner_y, -(((*(s32*)corner_heights << 0x10) >> 0x18) * 0x10));
+                        setVector(&SPAD(0u)->vectors[1], corner_x + 0x80, corner_y,
+                                  -(((*(s32*)corner_heights << 0x10) >> 0x18) * 0x10));
                         setVector(&SPAD(0u)->vectors[2], corner_x, corner_y + 0x80, -(corner_heights[2] * 0x10));
                         setVector(&SPAD(0u)->vectors[3], corner_x + 0x80, corner_y + 0x80, -(corner_heights[3] * 0x10));
                         gte_ldv3c(remaining_corners);
@@ -176,7 +181,9 @@ MATCH void Area_CellDrawRing(void) {
                             } else {
                                 LINK_PACKET(draw_row, g_GfxBufferIndex + 2, cell_packet);
                             }
-                        } else if ((cell->prim_slot & 0x4000) && ((g_AreaDrawMode == GFX_LAYER_FIELD_SCENE) || ((g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) && (depth_threshold < draw_row)))) {
+                        } else if ((cell->prim_slot & 0x4000) &&
+                                   ((g_AreaDrawMode == GFX_LAYER_FIELD_SCENE) ||
+                                    ((g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) && (depth_threshold < draw_row)))) {
                             {
                                 /* FAKE: retail keeps the first height byte in v0 and the reload in v1; pure C swaps them (10 rows). */
                                 FAKE_REG(u32, first_height, "v0");
@@ -199,11 +206,14 @@ MATCH void Area_CellDrawRing(void) {
                             }
                             packet_index = g_AreaCellPacketCount;
                             g_AreaCellPacketCount += 1;
-                            g_AreaCellPackets[packet_index] = (draw_row << 0x18) | (cell->prim_slot & AREA_CELL_PRIM_MASK) | (*min_corner_height << 0x10);
+                            g_AreaCellPackets[packet_index] = (draw_row << 0x18) |
+                                                              (cell->prim_slot & AREA_CELL_PRIM_MASK) |
+                                                              (*min_corner_height << 0x10);
                         } else {
                             LINK_PACKET(draw_row, g_GfxBufferIndex, &prim[g_GfxBufferIndex]);
                         }
-                        gte_stsxy3((s32*)&prim[g_GfxBufferIndex].x1, (s32*)&prim[g_GfxBufferIndex].x2, (s32*)&prim[g_GfxBufferIndex].x3);
+                        gte_stsxy3((s32*)&prim[g_GfxBufferIndex].x1, (s32*)&prim[g_GfxBufferIndex].x2,
+                                   (s32*)&prim[g_GfxBufferIndex].x3);
                         wall_slot = g_AreaCellPrims[prim_slot][1].pad1;
                         if (wall_slot != 0) {
                             s32 east_x;
@@ -232,9 +242,12 @@ MATCH void Area_CellDrawRing(void) {
                             wall_y += AREA_CELL_HALF;
                             setVector(&g_ScratchPadVectors[1], east_x, wall_y, -((s8) * (u16*)(D_1F800010 + 2) * 0x10));
                             gte_ldv3c(&g_ScratchPadVectors[0]);
-                            setaddr(g_AreaCellPacketLists[draw_row][buffer_index + (((cell->prim_slot >> 0xC) & 2) ^ 2)].tail, wall_packet);
+                            setaddr(g_AreaCellPacketLists[draw_row][buffer_index + (((cell->prim_slot >> 0xC) & 2) ^ 2)]
+                                        .tail,
+                                    wall_packet);
                             gte_rtpt();
-                            g_AreaCellPacketLists[draw_row][buffer_index + (((cell->prim_slot >> 0xC) & 2) ^ 2)].tail = (P_TAG*)wall_packet;
+                            g_AreaCellPacketLists[draw_row][buffer_index + (((cell->prim_slot >> 0xC) & 2) ^ 2)].tail =
+                                (P_TAG*)wall_packet;
                             gte_stsxy3((s32*)&wall_packet->x3, (s32*)&wall_packet->x2, (s32*)screen_xy);
                         }
                         wall_slot = g_AreaCellPrims[prim_slot][1].pad2;
@@ -267,9 +280,12 @@ MATCH void Area_CellDrawRing(void) {
                             SPAD(0u)->vectors[1].vy   = south_y;
                             SPAD(0u)->vectors[1].vz   = -(((*(s32*)D_1F800010 << 0x10) >> 0x18) * 0x10);
                             gte_ldv3c(&g_ScratchPadVectors[0]);
-                            setaddr(g_AreaCellPacketLists[draw_row][buffer_index + (((cell->prim_slot >> 0xB) & 2) ^ 2)].tail, wall_packet);
+                            setaddr(g_AreaCellPacketLists[draw_row][buffer_index + (((cell->prim_slot >> 0xB) & 2) ^ 2)]
+                                        .tail,
+                                    wall_packet);
                             gte_rtpt();
-                            g_AreaCellPacketLists[draw_row][buffer_index + (((cell->prim_slot >> 0xB) & 2) ^ 2)].tail = (P_TAG*)wall_packet;
+                            g_AreaCellPacketLists[draw_row][buffer_index + (((cell->prim_slot >> 0xB) & 2) ^ 2)].tail =
+                                (P_TAG*)wall_packet;
                             gte_stsxy3((s32*)&wall_packet->x2, (s32*)&wall_packet->x3, (s32*)screen_xy);
                         }
                     }

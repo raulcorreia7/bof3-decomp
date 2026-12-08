@@ -22,7 +22,6 @@ Issues = "https://github.com/raulcorreia7/bof3-decomp/issues"
 # The tools CI and the gate run: tools/setup.sh --dev installs them into .venv, and CI puts .venv/bin on PATH.
 dev = [
   "clang-format==23.1.5",
-  "meson==1.12.1",
   "ninja==1.13.2",
   "pyright==1.1.414",
   "pytest>=8.0",
@@ -38,7 +37,7 @@ python-downloads = "manual"
 [tool.pytest.ini_options]
 pythonpath = ["tools"]
 testpaths = ["tools/tests"]
-markers = ["slow: tests that compile or decode real payloads; Meson runs them as `tools-slow`"]
+markers = ["slow: tests that compile or decode real payloads; CTest runs them as `tools-slow`"]
 faulthandler_timeout = 500
 
 [tool.ruff]

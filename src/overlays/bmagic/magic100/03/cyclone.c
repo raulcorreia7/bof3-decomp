@@ -93,7 +93,9 @@ MATCH static void BMagic_CycloneFunnelWait(void) {
         battler                        = g_BattleEffectBattler;
         work                           = SELF(PartyMember);
         WorldPos_Copy(&work->pos, &battler->pos);
-        SELF(PartyMember)->vars[5] = (ratan2(battler->pos.x.fixed - work->pos.x.fixed, battler->pos.y.fixed - work->pos.y.fixed) + ANGLE_180) & ANGLE_MASK;
+        SELF(PartyMember)->vars[5] =
+            (ratan2(battler->pos.x.fixed - work->pos.x.fixed, battler->pos.y.fixed - work->pos.y.fixed) + ANGLE_180) &
+            ANGLE_MASK;
         if (SELF(PartyMember)->param.timer & 1) {
             SELF(PartyMember)->vars[3] = -(RANDOM_MASK(3) + 4);
         } else {
@@ -122,9 +124,10 @@ MATCH static void BMagic_CycloneFunnelApproach(void) {
     } else {
         SELF(PartyMember)->vars[5] = (SELF(PartyMember)->vars[5] - ANGLE_45) & ANGLE_MASK;
     }
-    SELF(PartyMember)->vars[2] = Battle_StepRangeTowardOffset((BattleRange*)battler, 0xC000, SELF(PartyMember)->vars[3] << 6);
-    timer                      = SELF(PartyMember)->timer + 4;
-    SELF(PartyMember)->timer   = timer;
+    SELF(PartyMember)->vars[2] =
+        Battle_StepRangeTowardOffset((BattleRange*)battler, 0xC000, SELF(PartyMember)->vars[3] << 6);
+    timer                    = SELF(PartyMember)->timer + 4;
+    SELF(PartyMember)->timer = timer;
     if (timer == 16) {
         SELF(PartyMember)->header.step++;
     }
@@ -147,9 +150,11 @@ MATCH static void BMagic_CycloneFunnelOrbit(void) {
         SELF(PartyMember)->vars[5] = (SELF(PartyMember)->vars[5] - ANGLE_45) & ANGLE_MASK;
     }
     SELF(PartyMember)->vars[1] = SELF(PartyMember)->vars[2];
-    SELF(PartyMember)->vars[2] = Battle_StepRangeTowardOffset((BattleRange*)battler, 0xC000, SELF(PartyMember)->vars[3] << 6);
+    SELF(PartyMember)->vars[2] =
+        Battle_StepRangeTowardOffset((BattleRange*)battler, 0xC000, SELF(PartyMember)->vars[3] << 6);
     if (Battle_IsInRange((BattleRange*)battler, 0xC000) == 0) {
-        SELF(PartyMember)->vars[1] = (SELF(PartyMember)->vars[1] & ANGLE_MASK) - (SELF(PartyMember)->vars[2] & ANGLE_MASK);
+        SELF(PartyMember)->vars[1] =
+            (SELF(PartyMember)->vars[1] & ANGLE_MASK) - (SELF(PartyMember)->vars[2] & ANGLE_MASK);
         if (SELF(PartyMember)->vars[1] < 0) {
             SELF(PartyMember)->vars[1] = ~SELF(PartyMember)->vars[1] + 1;
         }
@@ -204,7 +209,9 @@ MATCH static void BMagic_CycloneUpperMatrix(void) {
     ;
     PushMatrix();
     setVector(&rot, 0, 0, 0);
-    setVector(&pos, (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (SELF(PartyMember)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -(COORD_INT(SELF(PartyMember)->pos.z) + 0x100) / 2);
+    setVector(&pos, (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN,
+              (SELF(PartyMember)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN,
+              -(COORD_INT(SELF(PartyMember)->pos.z) + 0x100) / 2);
     RotTransMatrix(&pos, matrix, &flags);
     Camera_SetModelMatrix(&rot, &matrix);
 }
@@ -234,13 +241,16 @@ MATCH static void BMagic_CycloneFunnelDraw(void) {
     g_ScratchPadVectors[3].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[1]);
     for (i = 1; i < 32; i++) {
         g_ScratchPad.cells.halves[5] = ((i + g_ScratchPad.cells.halves[4]) & 0x3F) * 64;
-        g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[4] + FIXED_MUL(rsin(i << 6), SELF(PartyMember)->vars[4] / 2);
-        g_ScratchPadVectors[0].vx    = g_ScratchPadVectors[1].vx;
-        g_ScratchPadVectors[0].vy    = g_ScratchPadVectors[1].vy;
-        g_ScratchPadVectors[0].vz    = 0;
-        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[0]), 0);
+        g_ScratchPad.cells.halves[0] =
+            SELF(PartyMember)->vars[4] + FIXED_MUL(rsin(i << 6), SELF(PartyMember)->vars[4] / 2);
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
+        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
+        g_ScratchPadVectors[0].vz = 0;
+        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[0]),
+                  FIXED_MUL(rcos(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[0]), 0);
         setVector(&g_ScratchPadVectors[2], g_ScratchPadVectors[3].vx, g_ScratchPadVectors[3].vy, 0);
-        setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[1]), FIXED_MUL(rcos(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[1]), 0);
+        setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[1]),
+                  FIXED_MUL(rcos(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[1]), 0);
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
@@ -248,7 +258,8 @@ MATCH static void BMagic_CycloneFunnelDraw(void) {
         setRGB1(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB3(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
     }
@@ -297,19 +308,23 @@ MATCH static void BMagic_CycloneFunnelDrawGround(void) {
     g_ScratchPadVectors[3].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[1]);
     for (i = 1; i < 32; i++) {
         g_ScratchPad.cells.halves[5] = ((i + g_ScratchPad.cells.halves[4]) & 0x3F) * 64;
-        g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[1] / 2);
-        g_ScratchPadVectors[0].vx    = g_ScratchPadVectors[1].vx;
-        g_ScratchPadVectors[0].vy    = g_ScratchPadVectors[1].vy;
-        g_ScratchPadVectors[0].vz    = 0;
-        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[0]), 0);
+        g_ScratchPad.cells.halves[0] =
+            g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[1] / 2);
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
+        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
+        g_ScratchPadVectors[0].vz = 0;
+        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[0]),
+                  FIXED_MUL(rcos(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[0]), 0);
         setVector(&g_ScratchPadVectors[2], g_ScratchPadVectors[3].vx, g_ScratchPadVectors[3].vy, 0);
-        setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[1]), FIXED_MUL(rcos(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[1]), 0);
+        setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[1]),
+                  FIXED_MUL(rcos(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[1]), 0);
         prim = GFX_BeginPolyG4(1);
         setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
         setRGB1(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
         setRGB2(prim, 1, 1, 1);
         setRGB3(prim, 1, 1, 1);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G4));
     }
@@ -321,4 +336,5 @@ MATCH static void BMagic_CycloneFunnelDrawGround(void) {
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_CycloneFunnelTask};
 
 /* D_801EFDD0 */
-static Callback s_BMagicCycloneFunnelTaskStepHandlers[4] = {BMagic_CycloneFunnelWait, BMagic_CycloneFunnelApproach, BMagic_CycloneFunnelOrbit, BMagic_CycloneFunnelRise};
+static Callback s_BMagicCycloneFunnelTaskStepHandlers[4] = {BMagic_CycloneFunnelWait, BMagic_CycloneFunnelApproach,
+                                                            BMagic_CycloneFunnelOrbit, BMagic_CycloneFunnelRise};

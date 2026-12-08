@@ -288,10 +288,11 @@ typedef struct Enemy {
     EnemyAIBlock ai[ENEMY_AI_COUNT];
     u8           panel_offset[4]; /* +0x74: the x pair then the y pair Battle_SetEnemyPanelOffset turns by facing */
     u8           resistances[RES_INDEX_COUNT];
-    u8           status;         /* +0x81: the StatusFlags the enemy enters battle with */
-    u8           reach;          /* +0x82: sizes the probe step and the overlap extent of encounter placement */
-    u8           height;         /* +0x83: the final probe must lie this far plus 8 pixels below the screen top */
-    u8           script_args[4]; /* +0x84: [0] and [1] go to the battler, [2] and [3] are the script arguments the AI and bosses load into arg.vars */
+    u8           status; /* +0x81: the StatusFlags the enemy enters battle with */
+    u8           reach;  /* +0x82: sizes the probe step and the overlap extent of encounter placement */
+    u8           height; /* +0x83: the final probe must lie this far plus 8 pixels below the screen top */
+    u8           script_args
+        [4]; /* +0x84: [0] and [1] go to the battler, [2] and [3] are the script arguments the AI and bosses load into arg.vars */
 } Enemy;
 
 ASSERT_OFFSET(Enemy, name, 0x00);

@@ -39,7 +39,8 @@ MATCH void Scene_DrawSkyShade(void) {
     prim->b3 = 0;
     prim->b2 = 0;
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G4));
-    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_QUARTER, 0x140, 0x140) & HALF_MASK);
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT,
+                            GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_QUARTER, 0x140, 0x140) & HALF_MASK);
 }
 
 /* func_801F73B8 */
@@ -148,10 +149,12 @@ MATCH static void Scene_DrawDragonBeam(s32 shade_arg) {
         point[2] = SELF(Actor)->pos.z.fixed + TO_COORD(SELF(Actor)->screen_y);
         Camera_ProjectPoint(point, &outer);
 
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y),
+                    NULL);
         Area_CellAddPrim(point[0], point[1], 0, sizeof(DR_MODE));
         prim = GFX_BeginPolyG4(1);
-        setXY4(prim, last_inner.vx, last_inner.vy, last_outer.vx, last_outer.vy, inner.vx, inner.vy, outer.vx, outer.vy);
+        setXY4(prim, last_inner.vx, last_inner.vy, last_outer.vx, last_outer.vy, inner.vx, inner.vy, outer.vx,
+               outer.vy);
         level = shade_arg & BYTE_MASK;
         color = level * (shade & BYTE_MASK) >> 8;
         setRGB0(prim, color, color, color);
@@ -166,7 +169,8 @@ MATCH static void Scene_DrawDragonBeam(s32 shade_arg) {
         setRGB2(prim, color, color, color);
         setRGB3(prim, color, color, color);
         Area_CellAddPrim(point[0], point[1], 0, sizeof(POLY_G4));
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y),
+                    NULL);
         Area_CellAddPrim(point[0], point[1], 0, sizeof(DR_MODE));
     }
 }
@@ -563,7 +567,8 @@ MATCH void Scene_RunWakingCabin(void) {
             if (g_ScriptVars[0] == 2) {
                 g_ScriptVars[1]          = 1;
                 g_ScenarioState.sub_step = 1;
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x52), TO_COORD(0x23), FACING_RIGHT);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x52), TO_COORD(0x23),
+                                       FACING_RIGHT);
             }
             break;
         case 1:
@@ -582,7 +587,8 @@ MATCH void Scene_RunWakingCabin(void) {
                 g_ScriptVars[2]          = 7;
                 g_ScenarioState.sub_step = 3;
                 SND_SeqStop(0, 1);
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x60), TO_COORD(0x12), FACING_RIGHT);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x60), TO_COORD(0x12),
+                                       FACING_RIGHT);
             }
             break;
         case 3:
@@ -610,7 +616,8 @@ MATCH void Scene_RunWakingCabin(void) {
                 g_ScriptVars[1]          = 4;
                 g_ScriptVars[2]          = 0;
                 g_ScenarioState.sub_step = 0xA;
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x5F), TO_COORD(0x31), FACING_RIGHT);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x5F), TO_COORD(0x31),
+                                       FACING_RIGHT);
             }
             break;
         case 10:
@@ -618,7 +625,8 @@ MATCH void Scene_RunWakingCabin(void) {
                 g_ScriptVars[1]          = 5;
                 g_ScenarioState.sub_step = 0xB;
                 g_GameFlags ^= 0x80;
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x4F), TO_COORD(5), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x4F), TO_COORD(5),
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             }
             break;
         case 11:

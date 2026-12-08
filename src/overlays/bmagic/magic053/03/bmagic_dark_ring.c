@@ -23,4 +23,6 @@ u8 g_BMagicLavaburstSlotDelays[8] = {0x10, 0x50, 0x30, 0x00, 0x40, 0x70, 0x20, 0
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_LavaburstChildUpdate};
 
 /* D_801F0554 */
-Callback g_BMagicLavaburstChildStepHandlers[5] = {BMagic_LavaburstChildLaunch, BMagic_LavaburstChildRise, BMagic_LavaburstChildQuake, BMagic_LavaburstChildSettle, BMagic_LavaburstChildEnd};
+Callback g_BMagicLavaburstChildStepHandlers[5] = {BMagic_LavaburstChildLaunch, BMagic_LavaburstChildRise,
+                                                  BMagic_LavaburstChildQuake, BMagic_LavaburstChildSettle,
+                                                  BMagic_LavaburstChildEnd};

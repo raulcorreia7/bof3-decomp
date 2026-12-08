@@ -15,7 +15,7 @@ They are per architecture so a 64-bit build still gets a 32-bit `s32` (as `int`)
 
 A single mode switch controls the build:
 
-- `-DTARGET_PSX=1` (the Meson matching build): retail PS1 MIPS GCC 2.7.2 matching mode (`USE_ASM=1`, matching `FAKE_*` helpers active, `AVOID_UB` unset). Legacy `-DMATCHING` / `-DMATCHING=1` maps to `TARGET_PSX=1`.
+- `-DTARGET_PSX=1` (the CMake matching build): retail PS1 MIPS GCC 2.7.2 matching mode (`USE_ASM=1`, matching `FAKE_*` helpers active, `AVOID_UB` unset). Legacy `-DMATCHING` / `-DMATCHING=1` maps to `TARGET_PSX=1`.
 - `-DTARGET_PSX=0` (or omitting the flag, as in native/host builds): portable C mode (`USE_ASM=0`, `AVOID_UB=1` derived automatically, matching `FAKE_*` helpers inert).
 
 A port that maps PS1 memory elsewhere defines `PSX_ADDR` (for example `#define PSX_ADDR(a) ((void*)port_map(a))`) and

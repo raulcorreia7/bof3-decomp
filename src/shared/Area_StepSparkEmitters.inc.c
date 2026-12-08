@@ -19,7 +19,8 @@ MATCH s32 Area_StepSparkEmitters(void) {
                     if (spark != NULL) {
                         spark->active = 1;
                         spark->life   = RANDOM_MASK(0x1F) + 0x20;
-                        setVector(&spark->pos, emitter->pos.vx + (RANDOM_MASK(0xFF) << 8) - 0x10000, emitter->pos.vy + (RANDOM_MASK(0xFF) << 8) - 0x10000, emitter->pos.vz);
+                        setVector(&spark->pos, emitter->pos.vx + (RANDOM_MASK(0xFF) << 8) - 0x10000,
+                                  emitter->pos.vy + (RANDOM_MASK(0xFF) << 8) - 0x10000, emitter->pos.vz);
                         spark->z_delta = 0;
                         spark->blink   = RANDOM_MASK(1);
                     }

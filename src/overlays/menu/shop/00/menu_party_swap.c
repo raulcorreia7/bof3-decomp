@@ -306,8 +306,10 @@ MATCH static void Menu_PartySwapReplaceChoose(void) {
     party = g_SaveData.party.order[0];
     actor = &g_Game.members[0].chr.character_id;
     mode  = actor[0];
-    EMI_PartyLoadArchives(party[0], g_SaveData.party.order[PARTY_ORDER_FIELD][1], g_SaveData.party.order[PARTY_ORDER_FIELD][2], EMI_FAMILY_PL);
-    if (g_SaveData.return_point.pending == 0 || (SYS_TestFlag(g_SaveData.scene_event_flags, 119) != 0 && g_GameArea.area_id != AREA_ID_ADULT_CAMP) ||
+    EMI_PartyLoadArchives(party[0], g_SaveData.party.order[PARTY_ORDER_FIELD][1],
+                          g_SaveData.party.order[PARTY_ORDER_FIELD][2], EMI_FAMILY_PL);
+    if (g_SaveData.return_point.pending == 0 ||
+        (SYS_TestFlag(g_SaveData.scene_event_flags, 119) != 0 && g_GameArea.area_id != AREA_ID_ADULT_CAMP) ||
         g_GameArea.area_id == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
         g_PartySize = Party_CountOrder(PARTY_ORDER_FIELD);
         Party_BattlersBuild(PARTY_ORDER_FIELD);
@@ -412,7 +414,8 @@ MATCH static void Menu_PartySwapSlideRows(void) {
         counter = &D_80148654;
         row_y   = slot * 0x36;
         id      = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][slot]];
-        Menu_DrawCharacterWindow((0x11 - (*counter * 0x28)) & HALF_MASK, (row_y + 0x3E) & 0xFFFE, id, g_SaveData.characters[id].party_flags & 0x2, 0);
+        Menu_DrawCharacterWindow((0x11 - (*counter * 0x28)) & HALF_MASK, (row_y + 0x3E) & 0xFFFE, id,
+                                 g_SaveData.characters[id].party_flags & 0x2, 0);
         TEXT_Format(g_UITextFormatBuffer, D_801D0E60, slot + 1);
         row_y += 0x43;
         UI_TextDrawGlyphString(26 - (*counter * 40), row_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
@@ -420,7 +423,8 @@ MATCH static void Menu_PartySwapSlideRows(void) {
     /* FAKE: second pointer local for the post-loop use, pure-C best 85.85%. */
     counter_end = &D_80148654;
     func_801DF00C(((*counter_end * 0x2D) + 0x96) & HALF_MASK, 0x3B);
-    Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - (*counter_end * 8)) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - (*counter_end * 8)) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT,
+                       g_SaveData.window_style);
 }
 
 MATCH static void func_801DF00C(s32 x, s32 y) {
@@ -447,7 +451,8 @@ MATCH static void func_801DF00C(s32 x, s32 y) {
         FAKE_OPAQUE(clut);
         party  = g_SaveData.characters;
         record = &party[g_CharSlot[D_801E6244[row]]];
-        UI_WindowDraw(base_x, base_y, MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
+        UI_WindowDraw(base_x, base_y, MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT,
+                      UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
         Menu_DrawCharacterPortrait(x + 0x5D, base_y, record->character_id, shaded ? 1 : (record->status >> 6) & 2);
         index = clut & BYTE_MASK;
         UI_TextDraw(base_x + 20, base_y + 1, index, CHARACTER_NAME_LENGTH, record->name);
@@ -457,17 +462,21 @@ MATCH static void func_801DF00C(s32 x, s32 y) {
         if ((LOWU(record->status) & (STATUS_CONFUSED | STATUS_POISONED)) == (STATUS_CONFUSED | STATUS_POISONED)) {
             if (g_FrameCount & 0x20) {
                 label_clut = 1;
-                UI_TextDrawString(label_x = base_x + 0x30, base_y + 0x15, label_clut = index != 0 ? index : label_clut, MENU_LABEL_LENGTH, D_801E5C68);
+                UI_TextDrawString(label_x = base_x + 0x30, base_y + 0x15, label_clut = index != 0 ? index : label_clut,
+                                  MENU_LABEL_LENGTH, D_801E5C68);
             } else {
                 label_clut = 1;
-                UI_TextDrawString(label_x = base_x + 0x30, base_y + 0x15, label_clut = index != 0 ? index : label_clut, MENU_LABEL_LENGTH, D_801E5C70);
+                UI_TextDrawString(label_x = base_x + 0x30, base_y + 0x15, label_clut = index != 0 ? index : label_clut,
+                                  MENU_LABEL_LENGTH, D_801E5C70);
             }
         } else if (record->status & STATUS_POISONED) {
             label_clut = 1;
-            UI_TextDrawString(label_x = base_x + 0x30, base_y + 0x15, label_clut = index != 0 ? index : label_clut, MENU_LABEL_LENGTH, D_801E5C68);
+            UI_TextDrawString(label_x = base_x + 0x30, base_y + 0x15, label_clut = index != 0 ? index : label_clut,
+                              MENU_LABEL_LENGTH, D_801E5C68);
         } else if (record->status & STATUS_CONFUSED) {
             label_clut = 1;
-            UI_TextDrawString(label_x = base_x + 0x30, base_y + 0x15, label_clut = index != 0 ? index : label_clut, MENU_LABEL_LENGTH, D_801E5C70);
+            UI_TextDrawString(label_x = base_x + 0x30, base_y + 0x15, label_clut = index != 0 ? index : label_clut,
+                              MENU_LABEL_LENGTH, D_801E5C70);
         }
         Menu_DrawIcon(base_x + 2, base_y + 0x1D, 0, 0);
         if (!shaded) {
@@ -525,7 +534,8 @@ MATCH static s32 Menu_PartySwapApply(void) {
 
     if (D_80148658 == D_8014865A) {
         if (D_80148658 == 0) {
-            Menu_SwapBytes_801DF464(&g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148659], &g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_8014865D]);
+            Menu_SwapBytes_801DF464(&g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148659],
+                                    &g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_8014865D]);
         } else {
             Menu_SwapBytes_801DF464(&D_801E6244[D_80148659], &D_801E6244[(s8)D_8014865D]);
         }
@@ -579,9 +589,11 @@ MATCH static void Menu_PartySwapDrawRows(void) {
     if (count != 0) {
         do {
             record = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][slot]];
-            Menu_DrawCharacterWindow(0x11, (slot * 0x36 + 0x3E) & 0xFFFE, record, (g_SaveData.characters[record].party_flags >> 1) & 1, 0);
+            Menu_DrawCharacterWindow(0x11, (slot * 0x36 + 0x3E) & 0xFFFE, record,
+                                     (g_SaveData.characters[record].party_flags >> 1) & 1, 0);
             TEXT_Format(g_UITextFormatBuffer, D_801D0E60, slot + 1);
-            UI_TextDrawGlyphString(26, (s16)(slot * 54 + 67), -((g_SaveData.characters[record].party_flags & 2) != 0) & 7, g_UITextFormatBuffer);
+            UI_TextDrawGlyphString(26, (s16)(slot * 54 + 67),
+                                   -((g_SaveData.characters[record].party_flags & 2) != 0) & 7, g_UITextFormatBuffer);
             slot += 1;
         } while (slot < count);
     }
@@ -621,13 +633,16 @@ PartySwapCell D_801E5BC8[3][2] = {
 };
 
 /* D_801E5BEC */
-Callback g_PartySwapSubStepHandlers[PARTY_SWAP_STEP_COUNT] = {Menu_UpdatePartySwapOpen, Menu_PartySwapSlideIn, Menu_PickPartyMember, Menu_UpdatePartySwapReplace};
+Callback g_PartySwapSubStepHandlers[PARTY_SWAP_STEP_COUNT] = {Menu_UpdatePartySwapOpen, Menu_PartySwapSlideIn,
+                                                              Menu_PickPartyMember, Menu_UpdatePartySwapReplace};
 
 /* D_801E5BFC */
-Callback g_PartySwapOpenStepHandlers[PARTY_SWAP_SUB0_COUNT] = {Menu_PartySwapOpenInit, Menu_StartFadeIn, Menu_PartySwapOpenWait};
+Callback g_PartySwapOpenStepHandlers[PARTY_SWAP_SUB0_COUNT] = {Menu_PartySwapOpenInit, Menu_StartFadeIn,
+                                                               Menu_PartySwapOpenWait};
 
 /* D_801E5C08 */
-Callback g_PartySwapReplaceStepHandlers[PARTY_SWAP_SUB3_COUNT] = {Menu_PartySwapReplaceOpen, Menu_PartySwapReplaceWait, Menu_PartySwapReplaceChoose, Menu_PartySwapReplaceEnd};
+Callback g_PartySwapReplaceStepHandlers[PARTY_SWAP_SUB3_COUNT] = {
+    Menu_PartySwapReplaceOpen, Menu_PartySwapReplaceWait, Menu_PartySwapReplaceChoose, Menu_PartySwapReplaceEnd};
 
 /* Where the party stands on the boat after the Black Ship, one position per party slot; read by Menu_PartySwapReplaceChoose. */
 /* D_801E5C18 */
@@ -640,7 +655,14 @@ BoatPartyPos g_ShopBoatPartyPositions[PARTY_SLOT_COUNT] = {
 /* The step each facing walks, by Facing; read by Menu_PartySwapReplaceChoose. */
 /* D_801E5C48 */
 Pos2 g_ShopFacingSteps[8] = {
-    {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}, {1, 0},
+    {1,  1 },
+    {0,  1 },
+    {-1, 1 },
+    {-1, 0 },
+    {-1, -1},
+    {0,  -1},
+    {1,  -1},
+    {1,  0 },
 };
 
 u8 D_801E5C68[8] = {0xFF, 0xFF, 0xA0, 0x62, 0x00, 0x00, 0x00, 0x00};
@@ -649,103 +671,112 @@ u8 D_801E5C70[8] = {0x64, 0x88, 0x81, 0x88, 0x00, 0x30, 0x31, 0x0B};
 
 /* D_801E5C78 */
 SpriteRunPart g_ShopLine1Run[4] = {
-    {0, 0, 11},
-    {1, 0, 20},
-    {2, 0, 12},
+    {0, 0, 11            },
+    {1, 0, 20            },
+    {2, 0, 12            },
     {0, 0, SPRITE_RUN_END},
 };
 
 /* D_801E5C84 */
 SpriteRunPart g_ShopLine2Run[4] = {
-    {15, 0, 9},
-    {17, 0, 10},
-    {18, 0, 21},
-    {0, 0, SPRITE_RUN_END},
+    {15, 0, 9             },
+    {17, 0, 10            },
+    {18, 0, 21            },
+    {0,  0, SPRITE_RUN_END},
 };
 
 /* D_801E5C90 */
 SpriteRunPart g_ShopLine1FlagRun[4] = {
-    {0, 0, 11},
-    {1, 0, 45},
-    {2, 0, 12},
+    {0, 0, 11            },
+    {1, 0, 45            },
+    {2, 0, 12            },
     {0, 0, SPRITE_RUN_END},
 };
 /* D_801E5C9C */
 SpriteRunPart g_ShopLine2FlagRun[4] = {
-    {15, 0, 9},
-    {17, 0, 10},
-    {18, 0, 46},
-    {0, 0, SPRITE_RUN_END},
+    {15, 0, 9             },
+    {17, 0, 10            },
+    {18, 0, 46            },
+    {0,  0, SPRITE_RUN_END},
 };
 
 /* D_801E5CA8 */
 SpriteRunPart g_ShopLine3Run[4] = {
-    {15, 0, 9},
-    {17, 0, 10},
-    {18, 0, 31},
-    {0, 0, SPRITE_RUN_END},
+    {15, 0, 9             },
+    {17, 0, 10            },
+    {18, 0, 31            },
+    {0,  0, SPRITE_RUN_END},
 };
 
 /* D_801E5CB4 */
 SpriteRunPart g_ShopLine3FlagRun[4] = {
-    {15, 0, 9},
-    {17, 0, 10},
-    {18, 0, 47},
-    {0, 0, SPRITE_RUN_END},
+    {15, 0, 9             },
+    {17, 0, 10            },
+    {18, 0, 47            },
+    {0,  0, SPRITE_RUN_END},
 };
 
 /* D_801E5CC0 */
 SpriteRunPart g_ShopSkillInkCaptionLeft[4] = {
-    {0, 0, 40},
-    {0, 1, 43},
-    {0, 2, 45},
+    {0, 0, 40            },
+    {0, 1, 43            },
+    {0, 2, 45            },
     {0, 0, SPRITE_RUN_END},
 };
 
 /* D_801E5CCC */
 SpriteRunPart g_ShopSkillInkCaptionMiddle[3] = {
-    {1, 0, 41},
-    {1, 2, 46},
+    {1, 0, 41            },
+    {1, 2, 46            },
     {0, 0, SPRITE_RUN_END},
 };
 
 /* D_801E5CD8 */
 SpriteRunPart g_ShopSkillInkCaptionRight[4] = {
-    {10, 0, 42},
-    {10, 1, 44},
-    {10, 2, 47},
-    {0, 0, SPRITE_RUN_END},
+    {10, 0, 42            },
+    {10, 1, 44            },
+    {10, 2, 47            },
+    {0,  0, SPRITE_RUN_END},
 };
 static u8 s_gap_801E5CE4[4] = {0x12, 0x11, 0x07, 0x00};
 
 /* D_801E5CE8 */
-Callback g_SkillInkSubStepHandlers[SKILL_INK_STEP_COUNT] = {Menu_SkillInkOpen, Menu_SkillInkChooseCommand, Menu_UpdateSkillInkSub2, Menu_UpdateSkillInkSub3, Menu_SkillInkWaitClose};
+Callback g_SkillInkSubStepHandlers[SKILL_INK_STEP_COUNT] = {Menu_SkillInkOpen, Menu_SkillInkChooseCommand,
+                                                            Menu_UpdateSkillInkSub2, Menu_UpdateSkillInkSub3,
+                                                            Menu_SkillInkWaitClose};
 
 /* D_801E5CFC */
-Callback g_SkillInkSub2StepHandlers[SKILL_INK_SUB2_COUNT] = {Menu_SkillInkSub2Step0, Menu_SkillInkSub2Step1, Menu_SkillInkSub2Step2, Menu_SkillInkSub2Step3, Menu_SkillInkSub2Step4};
+Callback g_SkillInkSub2StepHandlers[SKILL_INK_SUB2_COUNT] = {Menu_SkillInkSub2Step0, Menu_SkillInkSub2Step1,
+                                                             Menu_SkillInkSub2Step2, Menu_SkillInkSub2Step3,
+                                                             Menu_SkillInkSub2Step4};
 
 /* D_801E5D10 */
-Callback g_SkillInkSub3StepHandlers[SKILL_INK_SUB3_COUNT] = {Menu_SkillInkSub3Step0, Menu_SkillInkSub3Step1, Menu_SkillInkSub3Step2};
+Callback g_SkillInkSub3StepHandlers[SKILL_INK_SUB3_COUNT] = {Menu_SkillInkSub3Step0, Menu_SkillInkSub3Step1,
+                                                             Menu_SkillInkSub3Step2};
 
 u8 D_801E5D1C[8] = "NOTE";
 u8 D_801E5D24[8] = "SKILL";
 
 /* D_801E5D2C */
-Callback g_AbilityStockCommands[3] = {Menu_PackAbilityStock, Menu_SortAbilityStockByCostDescending, Menu_SortAbilityStockByCostAscending};
+Callback g_AbilityStockCommands[3] = {Menu_PackAbilityStock, Menu_SortAbilityStockByCostDescending,
+                                      Menu_SortAbilityStockByCostAscending};
 
 u8 D_801E5D38[] = "Ink";
 
 /* D_801E5D3C */
-Callback g_ShopStep9SubStepHandlers[SHOP_STEP9_COUNT] = {Shop_UpdateStep9Sub0, Shop_UpdateStep9Sub1, Shop_UpdateStep9Sub2};
+Callback g_ShopStep9SubStepHandlers[SHOP_STEP9_COUNT] = {Shop_UpdateStep9Sub0, Shop_UpdateStep9Sub1,
+                                                         Shop_UpdateStep9Sub2};
 
 /* D_801E5D48 */
 Callback g_ShopStep9Sub0StepHandlers[SHOP_STEP9_SUB0_COUNT] = {Shop_Step9Sub0Step0, Shop_Step9Sub0Step1};
 
 /* D_801E5D50 */
-Callback g_ShopStep9Sub1StepHandlers[SHOP_STEP9_SUB1_COUNT] = {Shop_Step9Sub1Step0, Shop_Step9Sub1Step1, Shop_Step9Sub1Step2};
+Callback g_ShopStep9Sub1StepHandlers[SHOP_STEP9_SUB1_COUNT] = {Shop_Step9Sub1Step0, Shop_Step9Sub1Step1,
+                                                               Shop_Step9Sub1Step2};
 
 /* D_801E5D5C */
-Callback g_ShopStep9Sub2StepHandlers[SHOP_STEP9_SUB2_COUNT] = {Shop_Step9Sub2Step0, Shop_Step9Sub2Step1, Shop_Step9Sub2Step2};
+Callback g_ShopStep9Sub2StepHandlers[SHOP_STEP9_SUB2_COUNT] = {Shop_Step9Sub2Step0, Shop_Step9Sub2Step1,
+                                                               Shop_Step9Sub2Step2};
 
 /* clang-format off */
 /* D_801E5D68 */

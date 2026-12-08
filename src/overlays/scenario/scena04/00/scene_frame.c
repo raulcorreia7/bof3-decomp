@@ -878,7 +878,8 @@ MATCH void Scene_RunTowerVisit(void) {
             g_ScriptVars[1] = 0;
             g_ScriptVars[0] = 0;
             SYS_SetFlag(g_SceneFlags, 4);
-            Game_RequestAreaChange(AREA_ID_MOMO_TOWER_FIRST_FLOOR, TO_COORD(0xAC), TO_COORD(0x21), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_MOMO_TOWER_FIRST_FLOOR, TO_COORD(0xAC), TO_COORD(0x21),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GameEntryMode          = GAME_NONE;
             g_ScenarioState.sub_step = 0x15;
             break;
@@ -911,7 +912,8 @@ MATCH void Scene_RunTowerVisit(void) {
             }
             g_ScriptVars[1] = 0;
             g_ScriptVars[0] = 0;
-            Game_RequestAreaChange(AREA_ID_MOMO_TOWER_FIRST_FLOOR, TO_COORD(0xAC), TO_COORD(0x21), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+            Game_RequestAreaChange(AREA_ID_MOMO_TOWER_FIRST_FLOOR, TO_COORD(0xAC), TO_COORD(0x21),
+                                   AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             g_ScenarioState.sub_step = 0x18;
             break;
         case 24:
@@ -962,17 +964,20 @@ MATCH void Scene_RunTowerVisit(void) {
 }
 
 /* D_801FA180 */
-Callback g_SceneEntityDispatch[6] = {Scene_InitLaserBox, Scene_ExpandLaserBox, Scene_HoldLaserBox, Scene_FadeLaserBox, Scene_LingerLaserBox, Scene_ClearActor};
+Callback g_SceneEntityDispatch[6] = {Scene_InitLaserBox, Scene_ExpandLaserBox, Scene_HoldLaserBox,
+                                     Scene_FadeLaserBox, Scene_LingerLaserBox, Scene_ClearActor};
 
 /* D_801FA198 */
 Callback g_SceneActorModeHandlers[3] = {Scene_InitPlumePath, Scene_PathSpawnParticles, Scene_ClearActor_801F7A64};
 
 /* D_801FA1A4 */
-s32 g_ScenePlumeOffsetsX[16] = {65536, -65536, 0, 0, 65536, -65536, 65536, -65536, 0, 0, 65536, -65536, 65536, 65536, -65536, -65536};
+s32 g_ScenePlumeOffsetsX[16] = {65536, -65536, 0,     0,      65536, -65536, 65536,  -65536,
+                                0,     0,      65536, -65536, 65536, 65536,  -65536, -65536};
 
 /* D_801FA1E4 */
-Callback g_SceneSmokeHandlers[8] = {Scene_InitRocketSmoke, Scene_EmitRocketSmoke, Scene_BurstRocketSmoke, Scene_RunFrame,
-                                    Scene_DispatchActor,   Scene_CheckTowerStep,  Scene_CheckNever,       Scene_DispatchByPosition};
+Callback g_SceneSmokeHandlers[8] = {Scene_InitRocketSmoke, Scene_EmitRocketSmoke,   Scene_BurstRocketSmoke,
+                                    Scene_RunFrame,        Scene_DispatchActor,     Scene_CheckTowerStep,
+                                    Scene_CheckNever,      Scene_DispatchByPosition};
 
 /* D_801FA204 */
 Callback g_SceneFrameHandlers[3] = {Scene_InitTowerChapter, Scene_MomoTowerHandOver, Scene_ModeRun};

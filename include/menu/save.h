@@ -37,20 +37,29 @@
 #define SAVE_FAIRY_JOB       0xEF0
 
 /* The frame offsets agree with SaveData, which the frame holds from SAVE_CHECKSUM_FIRST on. */
-DECOMP_STATIC_ASSERT(save_frame_checksum, DECOMP_OFFSETOF(SaveData, checksum) + SAVE_CHECKSUM_FIRST == SAVE_CHECKSUM_SLOT);
+DECOMP_STATIC_ASSERT(save_frame_checksum,
+                     DECOMP_OFFSETOF(SaveData, checksum) + SAVE_CHECKSUM_FIRST == SAVE_CHECKSUM_SLOT);
 DECOMP_STATIC_ASSERT(save_frame_zenny, DECOMP_OFFSETOF(SaveData, zenny) + SAVE_CHECKSUM_FIRST == SAVE_ZENNY);
-DECOMP_STATIC_ASSERT(save_frame_party_formation, DECOMP_OFFSETOF(SaveData, party.formation) + SAVE_CHECKSUM_FIRST == SAVE_FORMATION);
-DECOMP_STATIC_ASSERT(save_frame_field_order, DECOMP_OFFSETOF(SaveData, party.order[0][0]) + SAVE_CHECKSUM_FIRST == SAVE_FIELD_ORDER);
-DECOMP_STATIC_ASSERT(save_frame_battle_order, DECOMP_OFFSETOF(SaveData, party.order[1][0]) + SAVE_CHECKSUM_FIRST == SAVE_BATTLE_ORDER);
+DECOMP_STATIC_ASSERT(save_frame_party_formation,
+                     DECOMP_OFFSETOF(SaveData, party.formation) + SAVE_CHECKSUM_FIRST == SAVE_FORMATION);
+DECOMP_STATIC_ASSERT(save_frame_field_order,
+                     DECOMP_OFFSETOF(SaveData, party.order[0][0]) + SAVE_CHECKSUM_FIRST == SAVE_FIELD_ORDER);
+DECOMP_STATIC_ASSERT(save_frame_battle_order,
+                     DECOMP_OFFSETOF(SaveData, party.order[1][0]) + SAVE_CHECKSUM_FIRST == SAVE_BATTLE_ORDER);
 DECOMP_STATIC_ASSERT(save_frame_play_clock, DECOMP_OFFSETOF(SaveData, play_clock) + SAVE_CHECKSUM_FIRST == SAVE_CLOCK);
-DECOMP_STATIC_ASSERT(save_frame_fish_best_catch, DECOMP_OFFSETOF(SaveData, fish_best_catch) + SAVE_CHECKSUM_FIRST == SAVE_FISHING_RECORD);
-DECOMP_STATIC_ASSERT(save_frame_celerity_timer, DECOMP_OFFSETOF(SaveData, celerity_timer) + SAVE_CHECKSUM_FIRST == SAVE_CELERITY_TIMER);
-DECOMP_STATIC_ASSERT(save_frame_bonebreak_timer, DECOMP_OFFSETOF(SaveData, bonebreak_timer) + SAVE_CHECKSUM_FIRST == SAVE_BONEBREAK_TIMER);
-DECOMP_STATIC_ASSERT(save_frame_fairy_jobs, DECOMP_OFFSETOF(SaveData, fairy_jobs) + SAVE_CHECKSUM_FIRST == SAVE_FAIRY_JOB);
+DECOMP_STATIC_ASSERT(save_frame_fish_best_catch,
+                     DECOMP_OFFSETOF(SaveData, fish_best_catch) + SAVE_CHECKSUM_FIRST == SAVE_FISHING_RECORD);
+DECOMP_STATIC_ASSERT(save_frame_celerity_timer,
+                     DECOMP_OFFSETOF(SaveData, celerity_timer) + SAVE_CHECKSUM_FIRST == SAVE_CELERITY_TIMER);
+DECOMP_STATIC_ASSERT(save_frame_bonebreak_timer,
+                     DECOMP_OFFSETOF(SaveData, bonebreak_timer) + SAVE_CHECKSUM_FIRST == SAVE_BONEBREAK_TIMER);
+DECOMP_STATIC_ASSERT(save_frame_fairy_jobs,
+                     DECOMP_OFFSETOF(SaveData, fairy_jobs) + SAVE_CHECKSUM_FIRST == SAVE_FAIRY_JOB);
 DECOMP_STATIC_ASSERT(save_frame_menu_flags, DECOMP_OFFSETOF(SaveData, party.menu_flags) + SAVE_CHECKSUM_FIRST == 0x881);
 DECOMP_STATIC_ASSERT(save_frame_found_genes, DECOMP_OFFSETOF(SaveData, found_genes) + SAVE_CHECKSUM_FIRST == 0xE70);
 DECOMP_STATIC_ASSERT(save_frame_summary, DECOMP_OFFSETOF(SaveData, summary) + SAVE_CHECKSUM_FIRST == 0xEA0);
-DECOMP_STATIC_ASSERT(save_frame_summary_clock, DECOMP_OFFSETOF(SaveData, summary.play_clock) + SAVE_CHECKSUM_FIRST == 0xEAC);
+DECOMP_STATIC_ASSERT(save_frame_summary_clock,
+                     DECOMP_OFFSETOF(SaveData, summary.play_clock) + SAVE_CHECKSUM_FIRST == 0xEAC);
 DECOMP_STATIC_ASSERT(save_frame_block, sizeof(SaveData) == SAVE_BLOCK_SIZE);
 
 #endif

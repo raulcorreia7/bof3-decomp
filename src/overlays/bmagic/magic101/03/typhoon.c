@@ -112,10 +112,12 @@ MATCH static void BMagic_TyphoonDrawFan(void) {
         g_ScratchPadVectors[0].vy = 0;
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
-        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
+        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
+                  FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4]);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);
@@ -136,7 +138,8 @@ static void BMagic_TyphoonSpiralSetMatrix(void);
 /* BMagic_TyphoonSpiralRun */
 /* func_801EF354 */
 MATCH static void BMagic_TyphoonSpiralRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicTyphoonSpiralStepHandlers, BMagic_TyphoonSpiralSetMatrix, BMagic_TyphoonSpiralDraw);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicTyphoonSpiralStepHandlers, BMagic_TyphoonSpiralSetMatrix,
+                                           BMagic_TyphoonSpiralDraw);
 }
 
 /* func_801EF3DC */
@@ -309,23 +312,30 @@ MATCH static void BMagic_TyphoonSpiralDraw(void) {
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4]);
         setRGB2(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
         setRGB3(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
     }
 }
 
 /* D_801EEC04 */
-static const BMagicTyphoonStepHandlers s_BMagicTyphoonStepHandlers = {{BMagic_TyphoonStart, BMagic_TyphoonHit, Effect_CountDownTimerNextStep, BMagic_TyphoonWait, Effect_MarkDamagedOnZeroTick}};
+static const BMagicTyphoonStepHandlers s_BMagicTyphoonStepHandlers = {
+    {BMagic_TyphoonStart, BMagic_TyphoonHit, Effect_CountDownTimerNextStep, BMagic_TyphoonWait,
+     Effect_MarkDamagedOnZeroTick}
+};
 
 /* D_801EFCBC */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_TyphoonSpiralRun};
 
 /* D_801EFCC0 */
-static u16 s_BMagicTyphoonRingSeeds[16] = {0x0002, 0x0006, 0x000D, 0x000B, 0x0000, 0x0008, 0x0004, 0x000C, 0x0001, 0x0007, 0x0003, 0x0005, 0x000E, 0x000A, 0x0009, 0x000F};
+static u16 s_BMagicTyphoonRingSeeds[16] = {0x0002, 0x0006, 0x000D, 0x000B, 0x0000, 0x0008, 0x0004, 0x000C,
+                                           0x0001, 0x0007, 0x0003, 0x0005, 0x000E, 0x000A, 0x0009, 0x000F};
 
 /* D_801EFCE0 */
 static u16 s_BMagicTyphoonFacingPhases[4] = {0x000F, 0x0000, 0x001F, 0x002F};
 
 /* D_801EFCE8 */
-static Callback s_BMagicTyphoonSpiralStepHandlers[5] = {BMagic_TyphoonSpiralStart, BMagic_TyphoonSpiralGrow, BMagic_TyphoonSpiralHold, BMagic_TyphoonSpiralSpin, BMagic_TyphoonSpiralFade};
+static Callback s_BMagicTyphoonSpiralStepHandlers[5] = {BMagic_TyphoonSpiralStart, BMagic_TyphoonSpiralGrow,
+                                                        BMagic_TyphoonSpiralHold, BMagic_TyphoonSpiralSpin,
+                                                        BMagic_TyphoonSpiralFade};

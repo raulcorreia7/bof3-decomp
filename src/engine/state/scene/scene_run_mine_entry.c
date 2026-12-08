@@ -28,15 +28,18 @@ MATCH void Scene_RunMineEntry(void) {
                 switch (g_SaveData.scene_event.selection) {
                     case 0:
                     case 4:
-                        Game_RequestAreaChange(AREA_ID_DAUNA_MINE_ZOMBIE_DRAGON, TO_COORD(17), TO_COORD(89), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                        Game_RequestAreaChange(AREA_ID_DAUNA_MINE_ZOMBIE_DRAGON, TO_COORD(17), TO_COORD(89),
+                                               AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                         break;
                     case 1:
                     case 2:
-                        Game_RequestAreaChange(AREA_ID_DAUNA_MINE_BAIS, TO_COORD(52), TO_COORD(67), AREA_ENTRY_MAP_LOADING | FACING_UP);
+                        Game_RequestAreaChange(AREA_ID_DAUNA_MINE_BAIS, TO_COORD(52), TO_COORD(67),
+                                               AREA_ENTRY_MAP_LOADING | FACING_UP);
                         break;
                     case 3:
                     case 5:
-                        Game_RequestAreaChange(AREA_ID_DAUNA_MINE_INTRO, TO_COORD(62), TO_COORD(5), AREA_ENTRY_MAP_LOADING | FACING_UP);
+                        Game_RequestAreaChange(AREA_ID_DAUNA_MINE_INTRO, TO_COORD(62), TO_COORD(5),
+                                               AREA_ENTRY_MAP_LOADING | FACING_UP);
                         break;
                 }
                 g_SaveData.scene_event.step = 4;

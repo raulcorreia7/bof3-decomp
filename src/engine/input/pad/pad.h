@@ -4,8 +4,9 @@
 #include "types.h"
 
 /* The repeatable buttons of a pad mask. */
-#define INPUT_DIRECTIONAL                (PADLup | PADLright | PADLdown | PADLleft)
-#define INPUT_ACTION_BUTTONS             (PADRup | PADRdown | PADRleft | PADRright | PADL1 | PADL2 | PADR1 | PADR2 | PADstart | PADselect)
+#define INPUT_DIRECTIONAL (PADLup | PADLright | PADLdown | PADLleft)
+#define INPUT_ACTION_BUTTONS                                                                          \
+    (PADRup | PADRdown | PADRleft | PADRright | PADL1 | PADL2 | PADR1 | PADR2 | PADstart | PADselect)
 #define INPUT_REPEATED(pressed, buttons) (INPUT_GetRepeatedButtons((pressed) & (buttons)))
 
 /* One pad's button record: SYS_UpdateKeyState stores the PadRead(0) half of the pad each frame. */

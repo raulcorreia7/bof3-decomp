@@ -12,11 +12,14 @@ MATCH void BMagic_ShieldDrawDisc(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count * 5;
-    g_ScratchPad.cells.halves[4] = g_BMagicShieldDiscTints[SELF(PartyMember)->pick.variant].r * SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[5] = g_BMagicShieldDiscTints[SELF(PartyMember)->pick.variant].g * SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[6] = g_BMagicShieldDiscTints[SELF(PartyMember)->pick.variant].b * SELF(PartyMember)->arg.count;
-    g_ScratchPadVectors[2].vx    = (u32)rsin(0) >> 5;
-    g_ScratchPadVectors[2].vy    = (u32)rcos(0) >> 5;
+    g_ScratchPad.cells.halves[4] =
+        g_BMagicShieldDiscTints[SELF(PartyMember)->pick.variant].r * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[5] =
+        g_BMagicShieldDiscTints[SELF(PartyMember)->pick.variant].g * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[6] =
+        g_BMagicShieldDiscTints[SELF(PartyMember)->pick.variant].b * SELF(PartyMember)->arg.count;
+    g_ScratchPadVectors[2].vx = (u32)rsin(0) >> 5;
+    g_ScratchPadVectors[2].vy = (u32)rcos(0) >> 5;
     for (i = 1; i < 17; i++) {
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = 0;
@@ -28,7 +31,8 @@ MATCH void BMagic_ShieldDrawDisc(void) {
         poly                      = GFX_CURSOR(POLY_G3);
         SetPolyG3(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&poly->x0,
+                      (long*)&poly->x1, (long*)&poly->x2, &depth, &flag);
         setRGB0(poly, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB1(poly, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB2(poly, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -48,13 +52,16 @@ MATCH void BMagic_ShieldDrawRing(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
-    g_ScratchPad.cells.halves[4] = g_BMagicShieldRingTints[SELF(PartyMember)->pick.variant].r * SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[5] = g_BMagicShieldRingTints[SELF(PartyMember)->pick.variant].g * SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[6] = g_BMagicShieldRingTints[SELF(PartyMember)->pick.variant].b * SELF(PartyMember)->arg.count;
-    g_ScratchPadVectors[1].vx    = (u32)rsin(0) >> 5;
-    g_ScratchPadVectors[1].vy    = (u32)rcos(0) >> 5;
-    g_ScratchPadVectors[3].vx    = (u32)rsin(0) >> 4;
-    g_ScratchPadVectors[3].vy    = (u32)rcos(0) >> 4;
+    g_ScratchPad.cells.halves[4] =
+        g_BMagicShieldRingTints[SELF(PartyMember)->pick.variant].r * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[5] =
+        g_BMagicShieldRingTints[SELF(PartyMember)->pick.variant].g * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[6] =
+        g_BMagicShieldRingTints[SELF(PartyMember)->pick.variant].b * SELF(PartyMember)->arg.count;
+    g_ScratchPadVectors[1].vx = (u32)rsin(0) >> 5;
+    g_ScratchPadVectors[1].vy = (u32)rcos(0) >> 5;
+    g_ScratchPadVectors[3].vx = (u32)rsin(0) >> 4;
+    g_ScratchPadVectors[3].vy = (u32)rcos(0) >> 4;
     for (i = 1; i < 17; i++) {
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
@@ -69,7 +76,8 @@ MATCH void BMagic_ShieldDrawRing(void) {
         poly                      = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                       &depth, &flag);
         setRGB0(poly, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(poly, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -183,9 +191,12 @@ MATCH static void BMagic_ShieldDrawGem(void) {
         g_ScratchPad.cells.halves[1] = 0x50;
         g_ScratchPad.cells.halves[0] = 0x30;
         g_ScratchPad.cells.halves[7] = (i - SELF(PartyMember)->arg.count) / 8;
-        g_ScratchPad.cells.halves[4] = g_BMagicShieldGemUpperShades[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][0];
-        g_ScratchPad.cells.halves[5] = g_BMagicShieldGemUpperShades[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][1];
-        g_ScratchPad.cells.halves[6] = g_BMagicShieldGemUpperShades[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][2];
+        g_ScratchPad.cells.halves[4] =
+            g_BMagicShieldGemUpperShades[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][0];
+        g_ScratchPad.cells.halves[5] =
+            g_BMagicShieldGemUpperShades[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][1];
+        g_ScratchPad.cells.halves[6] =
+            g_BMagicShieldGemUpperShades[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][2];
         g_ScratchPadVectors[0].vx    = 0;
         g_ScratchPadVectors[0].vy    = 0;
         g_ScratchPadVectors[0].vz    = g_ScratchPad.cells.halves[1];
@@ -203,7 +214,8 @@ MATCH static void BMagic_ShieldDrawGem(void) {
         SetPolyG3(prim);
         SetSemiTrans(prim, 0);
         depths[(i - SELF(PartyMember)->arg.count) / 8] =
-            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                        (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -215,9 +227,12 @@ MATCH static void BMagic_ShieldDrawGem(void) {
     start = g_GfxPrimCursor;
     for (i = SELF(PartyMember)->arg.count; i < SELF(PartyMember)->arg.count + 32; i += 8) {
         g_ScratchPad.cells.halves[7] = (i - SELF(PartyMember)->arg.count) / 8;
-        g_ScratchPad.cells.halves[4] = g_BMagicShieldGemLowerShades[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][0];
-        g_ScratchPad.cells.halves[5] = g_BMagicShieldGemLowerShades[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][1];
-        g_ScratchPad.cells.halves[6] = g_BMagicShieldGemLowerShades[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][2];
+        g_ScratchPad.cells.halves[4] =
+            g_BMagicShieldGemLowerShades[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][0];
+        g_ScratchPad.cells.halves[5] =
+            g_BMagicShieldGemLowerShades[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][1];
+        g_ScratchPad.cells.halves[6] =
+            g_BMagicShieldGemLowerShades[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][2];
         g_ScratchPadVectors[0].vx    = 0;
         g_ScratchPadVectors[0].vy    = 0;
         g_ScratchPadVectors[0].vz    = -g_ScratchPad.cells.halves[1];
@@ -235,7 +250,8 @@ MATCH static void BMagic_ShieldDrawGem(void) {
         SetPolyG3(prim);
         SetSemiTrans(prim, 0);
         depths[(i - SELF(PartyMember)->arg.count) / 8] =
-            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                        (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);

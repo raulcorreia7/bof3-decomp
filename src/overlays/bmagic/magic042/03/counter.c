@@ -28,7 +28,7 @@ MATCH static void BMagic_CounterInit(void) {
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_COUNTER) & BYTE_MASK;
+    slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_COUNTER) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     SELF(PartyMember)->param.timer += 1;
@@ -155,7 +155,8 @@ MATCH static void BMagic_CounterDrawRays(u8 start, u16 radius) {
         SetLineG2(line);
         PSX_SET_SEMI_TRANSPARENT(line);
         g_ScratchPad.cells.halves[4] = (i & 0x1F) << 7;
-        setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[0] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), radius),
+        setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1],
+               g_ScratchPad.cells.halves[0] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), radius),
                g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), radius));
         setRGB0(line, 0xC0, 0xC0, 0xC0);
         setRGB1(line, 1, 1, 1);
@@ -165,8 +166,11 @@ MATCH static void BMagic_CounterDrawRays(u8 start, u16 radius) {
         SetLineG2(line);
         PSX_SET_SEMI_TRANSPARENT(line);
         g_ScratchPad.cells.halves[4] = (i & 0x1F) << 7;
-        setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1] - 1, g_ScratchPad.cells.halves[0] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]),
-               g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]) - 1);
+        setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1] - 1,
+               g_ScratchPad.cells.halves[0] +
+                   FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]),
+               g_ScratchPad.cells.halves[1] +
+                   FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]) - 1);
         PSX_SET_NEUTRAL_RGB(line);
         setRGB1(line, 1, 1, 1);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(LINE_G2));
@@ -174,8 +178,11 @@ MATCH static void BMagic_CounterDrawRays(u8 start, u16 radius) {
         SetLineG2(line);
         PSX_SET_SEMI_TRANSPARENT(line);
         g_ScratchPad.cells.halves[4] = (i & 0x1F) << 7;
-        setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1] + 1, g_ScratchPad.cells.halves[0] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]),
-               g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]) + 1);
+        setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1] + 1,
+               g_ScratchPad.cells.halves[0] +
+                   FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]),
+               g_ScratchPad.cells.halves[1] +
+                   FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]) + 1);
         PSX_SET_NEUTRAL_RGB(line);
         setRGB1(line, 1, 1, 1);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(LINE_G2));
@@ -205,7 +212,9 @@ MATCH static void BMagic_CounterDrawGlow(void) {
 
 /* D_801EEC04 */
 static const BMagicCounterFlareStepHandlers s_BMagicCounterFlareStepHandlers = {
-    {BMagic_CounterFlareStart, BMagic_CounterFlareOpen, BMagic_CounterFlareLengthen, BMagic_CounterFlareGrow, BMagic_CounterFlareEnd}};
+    {BMagic_CounterFlareStart, BMagic_CounterFlareOpen, BMagic_CounterFlareLengthen, BMagic_CounterFlareGrow,
+     BMagic_CounterFlareEnd}
+};
 
 /* D_801EFB70 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_CounterFlareUpdate};

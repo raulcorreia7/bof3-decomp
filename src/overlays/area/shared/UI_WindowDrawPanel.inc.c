@@ -21,7 +21,8 @@ MATCH static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mod
     texture_window->y = 240;
     texture_window->x = 0;
     setWH(texture_window, 16, 16);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, abr, FONT_TPAGE_X, FONT_TPAGE_Y), texture_window);
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, abr, FONT_TPAGE_X, FONT_TPAGE_Y),
+                texture_window);
     width++;
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
     height++;
@@ -56,7 +57,8 @@ MATCH static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mod
     prim = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, x + half + 2, y, x + half + (s16)(half + odd + 2), y, x + half + 2, y + height, x + half + (s16)(half + odd + 2), y + height);
+    setXY4(prim, x + half + 2, y, x + half + (s16)(half + odd + 2), y, x + half + 2, y + height,
+           x + half + (s16)(half + odd + 2), y + height);
     setUV4(prim, 0, 0, half + odd, 0, 0, height, half + odd, height);
     setRGB0(prim, color, color, color);
     prim->clut  = GetClut((mode << 5) | 0x10, 0x1E1);
@@ -86,7 +88,8 @@ MATCH static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mod
     texture_window->x = 0;
     texture_window->y = 0;
     setWH(texture_window, 256, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, abr, FONT_TPAGE_X, FONT_TPAGE_Y), texture_window);
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, abr, FONT_TPAGE_X, FONT_TPAGE_Y),
+                texture_window);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
     UI_WindowDrawFrame(x + 2, y + 2, width - 5, height - 5, mode);
 }

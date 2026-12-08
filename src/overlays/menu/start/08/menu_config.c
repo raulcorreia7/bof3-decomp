@@ -40,7 +40,8 @@ MATCH void Menu_ConfigSlideIn(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - D_80148654 * 0x10) & 0xFFF0, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - D_80148654 * 0x10) & 0xFFF0, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT,
+                       g_SaveData.window_style);
     Menu_DrawConfigWindow((D_80148654 << 6) | 0x1C, 0x40);
     Menu_DrawConfigCommandRow(0xFF, 0x70, 0x26 - D_80148654 * 0x10);
     next       = D_80148654 - 1;
@@ -52,7 +53,8 @@ MATCH void Menu_ConfigSlideIn(void) {
     }
 }
 
-extern void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style); /* local: void read; a sibling copy is s32 */
+extern void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height,
+                               u8 window_style); /* local: void read; a sibling copy is s32 */
 
 /* func_801E18D0 */
 MATCH void Menu_ConfigChooseHeader(void) {
@@ -376,7 +378,8 @@ MATCH void Menu_ConfigSlideOut(void) {
         return;
     }
     level = &D_80148654;
-    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - *level * 0x10) & 0xFFF0, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - *level * 0x10) & 0xFFF0, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT,
+                       g_SaveData.window_style);
     Menu_DrawConfigWindow((*level << 6) | 0x1C, 0x40);
     Menu_DrawConfigCommandRow(0, 0x70, 0x26 - *level * 0x10);
     value  = *level + 1;

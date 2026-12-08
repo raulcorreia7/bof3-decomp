@@ -57,7 +57,8 @@ MATCH static void Battle_SelectItem(void) {
     if (g_BattleChoicePanel.items.state == 0u) {
         D_801485DC = 1u;
         D_801485E0 = (g_UIPanelTasks[16].pos.vx + 7);
-        D_801485E2 = (g_UIPanelTasks[16].pos.vy + ((g_UIPanelTasks[16].v.items.cursor - g_UIPanelTasks[16].v.items.first) * 0xD + 0x1A));
+        D_801485E2 = (g_UIPanelTasks[16].pos.vy +
+                      ((g_UIPanelTasks[16].v.items.cursor - g_UIPanelTasks[16].v.items.first) * 0xD + 0x1A));
     }
     panel   = &g_BattleChoicePanel.items;
     trigger = INPUT_REPEATED(g_PadStates[0].pressed, (INPUT_DIRECTIONAL | PADL1 | PADR1));
@@ -115,7 +116,10 @@ MATCH static void Battle_SelectItem(void) {
     if (old_cursor != panel->group_cursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
-    handle = UI_MessageGetText(Item_GetDescription(g_UIPanelTasks[16].v.items.group, g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) & HALF_MASK);
+    handle = UI_MessageGetText(
+        Item_GetDescription(g_UIPanelTasks[16].v.items.group,
+                            g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) &
+        HALF_MASK);
     g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = handle;
     if (g_BattleChoicePanel.items.confirm_timer != 0) {
         return;
@@ -146,9 +150,12 @@ MATCH static void Battle_SelectItem(void) {
         return;
     }
     if ((g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CONFIRM]) != 0u) {
-        value                         = g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor] + (g_UIPanelTasks[16].v.items.group << 8);
+        value = g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor] +
+                (g_UIPanelTasks[16].v.items.group << 8);
         g_BattleActorTurn->command.id = value;
-        if ((Item_PassesTest(g_UIPanelTasks[16].v.items.type, CHAR_ID_RYU_YOUNG, g_BattleChoicePanel.items.group, value) & BYTE_MASK) == 0) {
+        if ((Item_PassesTest(g_UIPanelTasks[16].v.items.type, CHAR_ID_RYU_YOUNG, g_BattleChoicePanel.items.group,
+                             value) &
+             BYTE_MASK) == 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
             return;
         }
@@ -171,7 +178,8 @@ MATCH static void Battle_ResetItemSelection(void) {
 MATCH static void Battle_RouteItemTarget(void) {
     u32 flags;
 
-    flags = Item_GetFlags(g_UIPanelTasks[16].v.items.group, g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]);
+    flags = Item_GetFlags(g_UIPanelTasks[16].v.items.group,
+                          g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]);
     if ((flags & ITEM_SHOW_ANIMATION) != 0u) {
         if ((flags & ITEM_STORY_ITEM) != 0u) {
             g_Battle.ui_step = 5u;
@@ -204,7 +212,8 @@ MATCH static void Battle_UpdateItemTargetMode(void) {
 MATCH static void Battle_StartItemTarget(void) {
     u32 flags;
 
-    flags = Item_GetFlags(g_UIPanelTasks[16].v.items.group, g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]);
+    flags = Item_GetFlags(g_UIPanelTasks[16].v.items.group,
+                          g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]);
     if ((flags & ITEM_SHOW_NAME) != 0u) {
         g_BattleActorTurn->command.target = Battle_TargetNext(3);
         g_Battle.ui_mode                  = 1u;
@@ -235,7 +244,9 @@ MATCH static void Battle_SelectItemEnemyTarget(void) {
     }
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
     if ((trigger & (PADLup | PADLdown)) != 0) {
-        if ((Item_GetFlags(g_UIPanelTasks[16].v.items.group, g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) & ITEM_USABLE_MENU) != 0u) {
+        if ((Item_GetFlags(g_UIPanelTasks[16].v.items.group,
+                           g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) &
+             ITEM_USABLE_MENU) != 0u) {
             if (Battle_ReturnTrue() != 0u) {
                 g_BattleActorTurn->command.target = 0u;
             } else {
@@ -249,11 +260,13 @@ MATCH static void Battle_SelectItemEnemyTarget(void) {
         }
     }
     if ((trigger & PADLright) != 0) {
-        g_BattleActorTurn->command.target = Battle_TargetNext(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
+        g_BattleActorTurn->command.target =
+            Battle_TargetNext(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     if ((trigger & PADLleft) != 0) {
-        g_BattleActorTurn->command.target = Battle_TargetPrev(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
+        g_BattleActorTurn->command.target =
+            Battle_TargetPrev(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
 }
@@ -277,7 +290,9 @@ MATCH static void Battle_SelectItemPartyTarget(void) {
     }
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
     if ((trigger & (PADLup | PADLdown)) != 0) {
-        if ((Item_GetFlags(g_UIPanelTasks[16].v.items.group, g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) & ITEM_USABLE_MENU) != 0u) {
+        if ((Item_GetFlags(g_UIPanelTasks[16].v.items.group,
+                           g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) &
+             ITEM_USABLE_MENU) != 0u) {
             g_BattleActorTurn->command.target = Battle_TargetNext(3);
             g_Battle.ui_mode -= 1u;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
@@ -286,17 +301,21 @@ MATCH static void Battle_SelectItemPartyTarget(void) {
     }
     if ((trigger & PADLright) != 0) {
         if ((Battle_ReturnTrue() & BYTE_MASK) != 0u) {
-            g_BattleActorTurn->command.target = Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1));
+            g_BattleActorTurn->command.target =
+                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1));
         } else {
-            g_BattleActorTurn->command.target = Battle_TargetNext(Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
+            g_BattleActorTurn->command.target = Battle_TargetNext(
+                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     if ((trigger & PADLleft) != 0) {
         if ((Battle_ReturnTrue() & BYTE_MASK) != 0u) {
-            g_BattleActorTurn->command.target = Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1));
+            g_BattleActorTurn->command.target =
+                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1));
         } else {
-            g_BattleActorTurn->command.target = Battle_TargetPrev(Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
+            g_BattleActorTurn->command.target = Battle_TargetPrev(
+                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
@@ -351,7 +370,9 @@ MATCH static void Battle_UpdateItemTargetSideMode(void) {
 
 /* func_800991B4 */
 MATCH static void Battle_SetItemTargetSide(void) {
-    if (Item_GetFlags(g_UIPanelTasks[16].v.items.group, g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) & ITEM_SHOW_NAME) {
+    if (Item_GetFlags(g_UIPanelTasks[16].v.items.group,
+                      g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) &
+        ITEM_SHOW_NAME) {
         g_BattleActorTurn->command.target = BATTLE_TARGET_ENEMY_SIDE;
     } else {
         g_BattleActorTurn->command.target = BATTLE_TARGET_PARTY_SIDE;
@@ -377,7 +398,9 @@ MATCH static void Battle_ToggleItemTargetSide(void) {
     if ((INPUT_REPEATED(held, INPUT_DIRECTIONAL) & INPUT_DIRECTIONAL) == 0) {
         return;
     }
-    if ((Item_GetFlags(g_UIPanelTasks[16].v.items.group, g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) & ITEM_USABLE_MENU) != 0u) {
+    if ((Item_GetFlags(g_UIPanelTasks[16].v.items.group,
+                       g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) &
+         ITEM_USABLE_MENU) != 0u) {
         g_BattleActorTurn->command.target ^= BATTLE_TARGET_BOTH_SIDES;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
@@ -390,11 +413,16 @@ MATCH static void Battle_UpdateEquipChoiceMode(void) {
 
 /* D_800B4428 */
 Callback g_BattleItemCommandStepHandlers[12] = {
-    Battle_UpdateItemCommandMode, Battle_SelectItem,     Battle_ResetItemSelection,  Battle_RouteItemTarget,        Battle_UpdateItemTargetMode, Battle_UpdateItemTargetSideMode,
-    Battle_UpdateEquipChoiceMode, Battle_RouteEquipItem, Battle_UpdateEquipItemMode, Battle_UpdateEquipCommandMode, Battle_ShowItemMessage,      Battle_StartItemCommand};
+    Battle_UpdateItemCommandMode,  Battle_SelectItem,           Battle_ResetItemSelection,
+    Battle_RouteItemTarget,        Battle_UpdateItemTargetMode, Battle_UpdateItemTargetSideMode,
+    Battle_UpdateEquipChoiceMode,  Battle_RouteEquipItem,       Battle_UpdateEquipItemMode,
+    Battle_UpdateEquipCommandMode, Battle_ShowItemMessage,      Battle_StartItemCommand};
 /* D_800B4458 */
-Callback g_BattleItemTargetModeHandlers[5]     = {Battle_StartItemTarget, Battle_SelectItemEnemyTarget, Battle_SelectItemPartyTarget, Battle_ConfirmItem, Battle_CancelItem};
+Callback g_BattleItemTargetModeHandlers[5]     = {Battle_StartItemTarget, Battle_SelectItemEnemyTarget,
+                                                  Battle_SelectItemPartyTarget, Battle_ConfirmItem, Battle_CancelItem};
 /* D_800B446C */
-Callback g_BattleItemTargetSideModeHandlers[4] = {Battle_SetItemTargetSide, Battle_ToggleItemTargetSide, Battle_ConfirmItem, Battle_CancelItem};
+Callback g_BattleItemTargetSideModeHandlers[4] = {Battle_SetItemTargetSide, Battle_ToggleItemTargetSide,
+                                                  Battle_ConfirmItem, Battle_CancelItem};
 /* D_800B447C */
-Callback g_BattleEquipChoiceModeHandlers[4]    = {Battle_ChooseEquipAction, Battle_SelectEquipSlot, Battle_SelectEquipChoice, Battle_SelectEquipItem};
+Callback g_BattleEquipChoiceModeHandlers[4]    = {Battle_ChooseEquipAction, Battle_SelectEquipSlot,
+                                                  Battle_SelectEquipChoice, Battle_SelectEquipItem};

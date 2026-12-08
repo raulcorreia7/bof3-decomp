@@ -644,6 +644,9 @@ def renamed_addresses(ref: str) -> list[tuple[str, str, str, bool]]:
             hunks[-1][2].append(" ".join(row[1:].split()))
     found = []
     for path, removed, added in hunks:
+        unchanged = set(removed) & set(added)
+        removed = [ln for ln in removed if ln not in unchanged]
+        added = [ln for ln in added if ln not in unchanged]
         for line in removed:
             old = "func_" + ADDRESS_DECL.match(line).group(1)
             shape = re.compile(re.escape(line).replace(old, r"([A-Za-z_]\w*)", 1))

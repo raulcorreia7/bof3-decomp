@@ -38,7 +38,8 @@ MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask
         g_ScratchPadVectors[3].vx = 0;
         g_ScratchPadVectors[3].vy = g_ScratchPadVectors[0].vy - band_height;
         g_ScratchPadVectors[3].vz = g_ScratchPadVectors[0].vz;
-        setVector(&g_ScratchPadVectors[0], 0, FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]), -(i << 6));
+        setVector(&g_ScratchPadVectors[0], 0,
+                  FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]), -(i << 6));
         setVector(&g_ScratchPadVectors[1], 0, g_ScratchPadVectors[0].vy - band_height, -(i << 6));
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
@@ -52,8 +53,9 @@ MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask
             setRGB2(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
             setRGB3(prim, g_ScratchPad.cells.halves[6], 1, g_ScratchPad.cells.halves[6]);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy -= band_height;
@@ -71,8 +73,9 @@ MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask
             setRGB2(prim, g_ScratchPad.cells.halves[6], 1, g_ScratchPad.cells.halves[6]);
             setRGB3(prim, 1, 1, 1);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy += band_height * 2;
@@ -90,8 +93,9 @@ MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask
             setRGB2(prim, g_ScratchPad.cells.halves[6], 1, g_ScratchPad.cells.halves[6]);
             setRGB3(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy += band_height;
@@ -109,8 +113,9 @@ MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask
             setRGB2(prim, 1, 1, 1);
             setRGB3(prim, g_ScratchPad.cells.halves[6], 1, g_ScratchPad.cells.halves[6]);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         g_ScratchPadVectors[0].vy -= band_height * 2;
     }
@@ -202,7 +207,8 @@ MATCH static void BMagic_DrawGlowRingInner(void) {
         g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
         g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 6), GLOW_RING_INNER);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 6), GLOW_RING_INNER);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, GLOW_RING_SHADE, GLOW_RING_SHADE, GLOW_RING_SHADE);
         setRGB1(prim, GLOW_RING_SHADE, GLOW_RING_SHADE, GLOW_RING_SHADE);
@@ -240,7 +246,8 @@ MATCH static void BMagic_DrawGlowRingOuter(void) {
         g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
         g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 6), GLOW_RING_INNER);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 6), GLOW_RING_INNER);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
@@ -251,12 +258,31 @@ MATCH static void BMagic_DrawGlowRingOuter(void) {
 }
 
 /* D_801F24A4 */
-Callback g_BMagicEffectModeHandlers[5] = {BMagic_AccessionDomeUpdate, BMagic_AccessionRayUpdate, BMagic_AccessionBandUpdate, BMagic_AccessionGlowUpdate, BMagic_AccessionSequenceUpdate};
+Callback g_BMagicEffectModeHandlers[5] = {BMagic_AccessionDomeUpdate, BMagic_AccessionRayUpdate,
+                                          BMagic_AccessionBandUpdate, BMagic_AccessionGlowUpdate,
+                                          BMagic_AccessionSequenceUpdate};
 
 /* D_801F24B8 */
-Callback g_BMagicAccessionDomeStepHandlers[6] = {BMagic_AccessionDomeStart, BMagic_AccessionDomeGrow, BMagic_AccessionDomeSpawnRays,
-                                                 Effect_StepOnZeroTick,     BMagic_AccessionDomeDim,  BMagic_AccessionDomeEnd};
+Callback g_BMagicAccessionDomeStepHandlers[6] = {BMagic_AccessionDomeStart,     BMagic_AccessionDomeGrow,
+                                                 BMagic_AccessionDomeSpawnRays, Effect_StepOnZeroTick,
+                                                 BMagic_AccessionDomeDim,       BMagic_AccessionDomeEnd};
 
 /* D_801F24D0 */
-u8 g_BMagicAccessionRayAngles[16][2] = {{208, 80}, {64, 104}, {224, 112}, {16, 88},  {0, 96},  {32, 72},   {208, 88}, {48, 100},
-                                        {208, 96}, {64, 72},  {24, 108},  {220, 88}, {16, 96}, {208, 110}, {32, 72},  {8, 112}};
+u8 g_BMagicAccessionRayAngles[16][2] = {
+    {208, 80 },
+    {64,  104},
+    {224, 112},
+    {16,  88 },
+    {0,   96 },
+    {32,  72 },
+    {208, 88 },
+    {48,  100},
+    {208, 96 },
+    {64,  72 },
+    {24,  108},
+    {220, 88 },
+    {16,  96 },
+    {208, 110},
+    {32,  72 },
+    {8,   112}
+};

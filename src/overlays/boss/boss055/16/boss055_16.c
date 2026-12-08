@@ -114,7 +114,8 @@ MATCH static void Boss_RunHitStep(void) {
 
 /* func_800C1C84 */
 MATCH static void Boss_StartHitReact(void) {
-    if (g_Battle.action_type != BATTLE_ACTION_ABILITY || (g_Abilities[g_Battle.action_id].targeting_flags & ABILITY_TARGET_FLAG_NO_HIT_REACT)) {
+    if (g_Battle.action_type != BATTLE_ACTION_ABILITY ||
+        (g_Abilities[g_Battle.action_id].targeting_flags & ABILITY_TARGET_FLAG_NO_HIT_REACT)) {
         Boss_StartEffectAction(5, 4, 4);
     }
     SELF(PartyMember)->header.step = 1;
@@ -620,33 +621,52 @@ MATCH static void Boss_CopyEffectTransform(void) {
     SELF(PartyMember)->tint.rgb.b     = g_BattleEffectBattler->tint.rgb.b;
 
     if (SELF(PartyMember)->scale_flag != 0) {
-        SELF(PartyMember)->screen_x.value += Area_RoundSpriteCoordinate(D_800C34D4[SELF(PartyMember)->header.mode].vx * SELF(PartyMember)->scale.x, SELF(PartyMember)->scale.x);
-        SELF(PartyMember)->screen_y.value += Area_RoundSpriteCoordinate(D_800C34D4[SELF(PartyMember)->header.mode].vy * SELF(PartyMember)->scale.y, SELF(PartyMember)->scale.y);
+        SELF(PartyMember)->screen_x.value += Area_RoundSpriteCoordinate(
+            D_800C34D4[SELF(PartyMember)->header.mode].vx * SELF(PartyMember)->scale.x, SELF(PartyMember)->scale.x);
+        SELF(PartyMember)->screen_y.value += Area_RoundSpriteCoordinate(
+            D_800C34D4[SELF(PartyMember)->header.mode].vy * SELF(PartyMember)->scale.y, SELF(PartyMember)->scale.y);
     } else {
-        SELF(PartyMember)->screen_x.value += Area_RoundSpriteCoordinate(TO_COORD(D_800C34D4[SELF(PartyMember)->header.mode].vx), TO_COORD(1));
-        SELF(PartyMember)->screen_y.value += Area_RoundSpriteCoordinate(TO_COORD(D_800C34D4[SELF(PartyMember)->header.mode].vy), TO_COORD(1));
+        SELF(PartyMember)->screen_x.value +=
+            Area_RoundSpriteCoordinate(TO_COORD(D_800C34D4[SELF(PartyMember)->header.mode].vx), TO_COORD(1));
+        SELF(PartyMember)->screen_y.value +=
+            Area_RoundSpriteCoordinate(TO_COORD(D_800C34D4[SELF(PartyMember)->header.mode].vy), TO_COORD(1));
     }
 }
 
-Pos2     D_800C34D4[7]                    = {{-47, 41}, {-60, -73}, {0, 0}, {-60, -73}, {-28, -73}, {-60, -73}, {-60, -73}};
-u8       D_800C34F0[12]                   = {0x0D, 0x0D, 0x0B, 0x0B, 0x09, 0x09, 0x08, 0x08, 0x09, 0x09, 0x0B, 0x0B};
-u16      D_800C34FC[24]                   = {0x0600, 0x0602, 0x0601, 0xFFFF, 0xD078, 0x6208, 0xA878, 0x0208, 0xD878, 0x0208, 0xA078, 0x0208,
-                                             0xD878, 0x0208, 0xA878, 0x0208, 0xD078, 0x0208, 0x06FF, 0x0000, 0xD078, 0x4008, 0x01FF, 0x0000};
-u8*      D_800C352C[16]                   = {(u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x8,
-                                             (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28,
-                                             (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28};
+Pos2 D_800C34D4[7] = {
+    {-47, 41 },
+    {-60, -73},
+    {0,   0  },
+    {-60, -73},
+    {-28, -73},
+    {-60, -73},
+    {-60, -73}
+};
+u8  D_800C34F0[12] = {0x0D, 0x0D, 0x0B, 0x0B, 0x09, 0x09, 0x08, 0x08, 0x09, 0x09, 0x0B, 0x0B};
+u16 D_800C34FC[24] = {0x0600, 0x0602, 0x0601, 0xFFFF, 0xD078, 0x6208, 0xA878, 0x0208, 0xD878, 0x0208, 0xA078, 0x0208,
+                      0xD878, 0x0208, 0xA878, 0x0208, 0xD078, 0x0208, 0x06FF, 0x0000, 0xD078, 0x4008, 0x01FF, 0x0000};
+u8* D_800C352C[16] = {(u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x8,
+                      (u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28,
+                      (u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28,
+                      (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28};
 /* D_800C356C */
-Callback g_BossModeHandlers[12]           = {Boss_InitEnemyScript, Battle_EnemyDoNothing, Boss_RunStep,        Battle_EnemyUpdateIdle,    Boss_RunStrikeSubStep, Boss_RunStrikeStep,
-                                             Boss_RunHitStep,      Boss_RunCastStep,      Boss_RunMagicAction, Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
+Callback g_BossModeHandlers[12]         = {Boss_InitEnemyScript,      Battle_EnemyDoNothing, Boss_RunStep,
+                                           Battle_EnemyUpdateIdle,    Boss_RunStrikeSubStep, Boss_RunStrikeStep,
+                                           Boss_RunHitStep,           Boss_RunCastStep,      Boss_RunMagicAction,
+                                           Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
 /* D_800C359C */
-Callback g_BossStepHandlers[2]            = {Boss_StartStance, Boss_EnterIdleMode};
+Callback g_BossStepHandlers[2]          = {Boss_StartStance, Boss_EnterIdleMode};
 /* D_800C35A4 */
-Callback g_BossStrikeSubStepHandlers[2]   = {Boss_StartStrikeOverlay, Boss_TickStrikeSound};
-Callback D_800C35AC[2]                    = {Boss_MarkStrikeTarget, Boss_RaiseEffectPlaying};
-Callback D_800C35B4[6]                    = {Boss_StartHitReact, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_StartDeath, Battle_EnemyRunHPChange};
-Callback D_800C35CC[3]                    = {Boss_StartCastAction, Boss_TickCastSound, Boss_WaitCastAnim};
-Callback D_800C35D8[5]                    = {Boss_StepMagicAnim, Boss_ConsumeMagicAP, Boss_WaitMagicEffect, Boss_ClearPartSync, Boss_EndHolocaustAction};
+Callback g_BossStrikeSubStepHandlers[2] = {Boss_StartStrikeOverlay, Boss_TickStrikeSound};
+Callback D_800C35AC[2]                  = {Boss_MarkStrikeTarget, Boss_RaiseEffectPlaying};
+Callback D_800C35B4[6]                  = {Boss_StartHitReact,       Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
+                                           Battle_EnemyUpdateRecoil, Boss_StartDeath,          Battle_EnemyRunHPChange};
+Callback D_800C35CC[3]                  = {Boss_StartCastAction, Boss_TickCastSound, Boss_WaitCastAnim};
+Callback D_800C35D8[5] = {Boss_StepMagicAnim, Boss_ConsumeMagicAP, Boss_WaitMagicEffect, Boss_ClearPartSync,
+                          Boss_EndHolocaustAction};
 /* D_800C35EC */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C2330, Boss_DoNothing_800C2338};
 /* D_800C35F8 */
-Callback g_BossEffectModeHandlers[7]      = {Boss_RunLowerLayer, Boss_RunUpperLayer, Boss_RunCoreLayer, Boss_RunCastOverlay, Boss_RunStrikeOverlay, Boss_RunReactOverlay, Boss_RunHolocaustOverlay};
+Callback g_BossEffectModeHandlers[7]      = {Boss_RunLowerLayer,      Boss_RunUpperLayer,    Boss_RunCoreLayer,
+                                             Boss_RunCastOverlay,     Boss_RunStrikeOverlay, Boss_RunReactOverlay,
+                                             Boss_RunHolocaustOverlay};

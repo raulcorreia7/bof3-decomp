@@ -173,7 +173,8 @@ MATCH void Scene_RunHouseRest(void) {
                 break;
             }
             g_ScenarioState.sub_step = 0x18;
-            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x51), TO_COORD(8), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x51), TO_COORD(8),
+                                   AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             SND_BGMPlay(7, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             break;
         case 0x18:
@@ -211,9 +212,11 @@ MATCH void Scene_RunHouseRest(void) {
                 Char_RebuildPartyStats();
                 SND_XAStartStream(0, 1);
                 if (g_Game.party_size == 3) {
-                    Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x51), TO_COORD(8), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x51), TO_COORD(8),
+                                           AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                 } else {
-                    Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x51), TO_COORD(8), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x51), TO_COORD(8),
+                                           AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                 }
             }
             if (g_ScriptVars[0] == 0x65) {

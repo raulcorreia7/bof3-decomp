@@ -57,9 +57,10 @@ MATCH void Shop_Step9Sub1Step0(void) {
     g_UIPanelTasks[21].active        = 1;
     g_UIPanelTasks[8].v.stock.dimmed = 0;
     g_UIPanelTasks[21].pos.vx        = g_UIPanelTasks[1].pos.vx + 4;
-    g_UIPanelTasks[21].pos.vy        = g_UIPanelTasks[1].pos.vy + (g_UIPanelTasks[1].v.rows.cursor - g_UIPanelTasks[1].v.rows.first) * 0xD + 0x1A;
-    buttons                          = INPUT_REPEATED(g_PadStates[0].pressed, (INPUT_DIRECTIONAL | PADL1 | PADR1));
-    row                              = g_UIPanelTasks[1].v.rows.cursor;
+    g_UIPanelTasks[21].pos.vy =
+        g_UIPanelTasks[1].pos.vy + (g_UIPanelTasks[1].v.rows.cursor - g_UIPanelTasks[1].v.rows.first) * 0xD + 0x1A;
+    buttons = INPUT_REPEATED(g_PadStates[0].pressed, (INPUT_DIRECTIONAL | PADL1 | PADR1));
+    row     = g_UIPanelTasks[1].v.rows.cursor;
     if (buttons & PADLup) {
         if (row != 0) {
             g_UIPanelTasks[1].v.rows.cursor = row - 1;

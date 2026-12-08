@@ -226,9 +226,11 @@ MATCH void Area_BoostCounterEvent(void) {
         case 12:
             if (g_ScriptVars[3] == 0x28) {
                 if (g_SaveData.scene_event.selection == 0) {
-                    Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(51), TO_COORD(71), AREA_ENTRY_MAP_LOADING | FACING_UP);
+                    Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(51), TO_COORD(71),
+                                           AREA_ENTRY_MAP_LOADING | FACING_UP);
                 } else {
-                    Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(8), TO_COORD(34), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(8), TO_COORD(34),
+                                           AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 }
                 g_SaveData.scene_event.step = 0xD;
             }

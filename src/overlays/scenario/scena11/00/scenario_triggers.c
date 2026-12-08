@@ -153,7 +153,8 @@ MATCH void Scene_RunMarinerVoyage(void) {
             g_ScenarioState.sub_step = 0xD;
             g_ScriptVars[0]          = 0;
             g_ScriptVars[2]          = 1;
-            Game_RequestAreaChange(AREA_ID_LEGENDARY_MARINER_HUT, 0x490000, 0x90000, AREA_ENTRY_MAP_LOADING | FACING_UP);
+            Game_RequestAreaChange(AREA_ID_LEGENDARY_MARINER_HUT, 0x490000, 0x90000,
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
 
         case 13: {
@@ -166,7 +167,8 @@ MATCH void Scene_RunMarinerVoyage(void) {
             *progress                = 0;
             g_ScriptVars[2]          = 1;
             g_ScenarioState.sub_step = 0xE;
-            Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x530000, 0x1B0000, AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+            Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x530000, 0x1B0000,
+                                   AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             break;
         }
 
@@ -353,7 +355,8 @@ MATCH void Scene_RunMarinerVoyage(void) {
             g_ScenarioState.sub_step = 0x1D;
             SYS_SetFlag(g_SceneFlags, 0xF);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
-            Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x50000, 0x460000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+            Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x50000, 0x460000,
+                                   AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             break;
         }
 

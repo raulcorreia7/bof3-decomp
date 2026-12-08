@@ -1,19 +1,19 @@
-# The push checks, one per line: name | needs | run | meson target | command
+# The push checks, one per line: name | needs | run | build target | command
 # needs: disc, compiler or none. run: chain (one after the other; two Ninja runs must not share a
 # build directory) or par (at the same time as the rest). The command runs with sh from the
-# repository root; $ref is the base ref, $base its merge base with HEAD, $bld the Meson build
-# folder. A Meson target of the same name runs the command with $ref empty.
-# tools/pre_push.sh and meson.build read this file; the table in tools/README.md#pre-push is tested against it.
-check|disc|chain||meson compile -C $bld check
-check-headers|compiler|chain||meson compile -C $bld check-headers
-objdiff|disc|chain||meson compile -C $bld objdiff.json
+# repository root; $ref is the base ref, $base its merge base with HEAD, $bld the CMake build
+# folder. A CMake target of the same name runs the command with $ref empty.
+# tools/pre_push.sh and CMakeLists.txt read this file; the table in tools/README.md#pre-push is tested against it.
+check|disc|chain||cmake --build $bld --target check
+check-headers|compiler|chain||cmake --build $bld --target check-headers
+objdiff|disc|chain||cmake --build $bld --target objdiff
 check-plain|compiler|par|check-plain|python3 tools/check_plain.py $bld/plain-flags.txt
 symbol-rows|compiler|par||python3 tools/check_symbol_rows.py $bld/plain-flags.txt
 check-tree|none|par|check-tree|tools/check_tree.sh $ref
 check-asm|none|par|check-asm|tools/check_asm.sh $ref
 check-format|none|par|check-format|tools/format.sh --check
 shell|none|par||for f in $(git ls-files 'tools/*.sh' 'bin/*'); do sh -n "$f" || exit 1; done; shellcheck --severity=warning $(git ls-files 'tools/*.sh')
-test|none|par||meson test -C $bld --no-rebuild --print-errorlogs
+test|none|par||ctest --test-dir $bld --output-on-failure
 typeloss|none|par||python3 tools/typeloss.py $base HEAD
 markers|none|par||python3 tools/check_markers.py --diff $ref
 names|none|par||python3 tools/check_names.py --diff $ref && python3 tools/check_names.py

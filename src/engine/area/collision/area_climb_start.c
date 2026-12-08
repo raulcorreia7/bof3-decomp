@@ -131,7 +131,8 @@ MATCH s32 Area_ClimbMountLower(void) {
     if (ground - g_AreaClimbHeightOffsets[slot] < z) {
         COORD_INT(SELF(Actor)->pos.z) -= g_AreaClimbRiseSteps[slot];
     } else {
-        COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(target_x, target_y) - g_AreaClimbHeightOffsets[g_Game.current->chr.character_id];
+        COORD_INT(SELF(Actor)->pos.z) =
+            Area_HeightRead(target_x, target_y) - g_AreaClimbHeightOffsets[g_Game.current->chr.character_id];
         if (SELF(Actor)->direction == FACING_LEFT) {
             Script_Request(0x3C);
         } else {
@@ -140,7 +141,8 @@ MATCH s32 Area_ClimbMountLower(void) {
         landed = 1;
     }
 
-    if (SELF(Actor)->vars[2] == 0 && !((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE))) {
+    if (SELF(Actor)->vars[2] == 0 &&
+        !((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE))) {
         Area_ScrollAdvance((s16)COORD_INT(SELF(Actor)->pos.z));
     }
     if (!(g_FrameCount & 0x3)) {
@@ -193,7 +195,8 @@ MATCH s32 Area_ClimbDismountRise(void) {
     sum_y    = actor->pos.y.fixed + (g_FacingStepOffsets[actor->direction].y * step);
     target_y = sum_y;
     if (COORD_INT(actor->pos.z) < Area_HeightRead(sum_x, sum_y)) {
-        COORD_INT(SELF(Actor)->pos.z) = (s16)((u16)COORD_INT(SELF(Actor)->pos.z) + g_AreaClimbRiseSteps[g_Game.current->chr.character_id]);
+        COORD_INT(SELF(Actor)->pos.z) =
+            (s16)((u16)COORD_INT(SELF(Actor)->pos.z) + g_AreaClimbRiseSteps[g_Game.current->chr.character_id]);
     } else {
         COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(target_x, target_y);
         animation                     = 0x3F;
@@ -203,7 +206,8 @@ MATCH s32 Area_ClimbDismountRise(void) {
         done = 1;
         Script_Request(animation);
     }
-    if ((SELF(Actor)->vars[2] == 0) && !((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE))) {
+    if ((SELF(Actor)->vars[2] == 0) &&
+        !((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE))) {
         Area_ScrollAdvance(COORD_INT(SELF(Actor)->pos.z));
     }
     if (!(g_FrameCount & 0x3)) {

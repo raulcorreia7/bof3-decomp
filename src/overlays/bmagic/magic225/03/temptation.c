@@ -31,8 +31,8 @@ MATCH void BMagic_TemptationInit(void) {
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 24;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_TEMPTATION) & BYTE_MASK;
-    work                               = SELF(PartyMember);
+    slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_TEMPTATION) & BYTE_MASK;
+    work = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = work;
     SELF(PartyMember)->param.timer += 1;
@@ -92,7 +92,8 @@ MATCH void BMagic_TemptationSpawnTargetEffects(void) {
                     j       = 0;
                     battler = i + BATTLE_PARTY_CHARACTERS_COUNT;
                     do {
-                        if (Battle_TryStatChange(g_BattleStatChangeStats[j & BYTE_MASK], battler & BYTE_MASK) & BYTE_MASK) {
+                        if (Battle_TryStatChange(g_BattleStatChangeStats[j & BYTE_MASK], battler & BYTE_MASK) &
+                            BYTE_MASK) {
                             slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 2);
                             if (slot != 0xFF) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -247,8 +248,10 @@ MATCH static void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color)
     D_1F800000_WORD[6] = g_BMagicTemptationGlowColors[color & BYTE_MASK].b * SELF(PartyMember)->arg.count;
     for (i = 0; (u32)(i & BYTE_MASK) < 32; i++) {
         prim = GFX_BeginPolyG3(1);
-        setXY3(prim, x, y, x + FIXED_MUL(rsin((i & BYTE_MASK) << 7), D_1F800000_WORD[0]), y + FIXED_MUL(rcos((i & BYTE_MASK) << 7), D_1F800000_WORD[0]),
-               x + FIXED_MUL(rsin(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[0]), y + FIXED_MUL(rcos(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[0]));
+        setXY3(prim, x, y, x + FIXED_MUL(rsin((i & BYTE_MASK) << 7), D_1F800000_WORD[0]),
+               y + FIXED_MUL(rcos((i & BYTE_MASK) << 7), D_1F800000_WORD[0]),
+               x + FIXED_MUL(rsin(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[0]),
+               y + FIXED_MUL(rcos(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[0]));
         setRGB0(prim, D_1F800000_WORD[4], D_1F800000_WORD[5], D_1F800000_WORD[6]);
         setRGB1(prim, D_1F800000_WORD[4], D_1F800000_WORD[5], D_1F800000_WORD[6]);
         setRGB2(prim, D_1F800000_WORD[4], D_1F800000_WORD[5], D_1F800000_WORD[6]);
@@ -256,10 +259,14 @@ MATCH static void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color)
     }
     for (i = 0; (u32)(i & BYTE_MASK) < 32; i++) {
         quad = GFX_BeginPolyG4(1);
-        setXY4(quad, x + FIXED_MUL(rsin((i & BYTE_MASK) << 7), D_1F800000_WORD[1]), y + FIXED_MUL(rcos((i & BYTE_MASK) << 7), D_1F800000_WORD[1]),
-               x + FIXED_MUL(rsin(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[1]), y + FIXED_MUL(rcos(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[1]),
-               x + FIXED_MUL(rsin((i & BYTE_MASK) << 7), D_1F800000_WORD[0]), y + FIXED_MUL(rcos((i & BYTE_MASK) << 7), D_1F800000_WORD[0]),
-               x + FIXED_MUL(rsin(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[0]), y + FIXED_MUL(rcos(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[0]));
+        setXY4(quad, x + FIXED_MUL(rsin((i & BYTE_MASK) << 7), D_1F800000_WORD[1]),
+               y + FIXED_MUL(rcos((i & BYTE_MASK) << 7), D_1F800000_WORD[1]),
+               x + FIXED_MUL(rsin(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[1]),
+               y + FIXED_MUL(rcos(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[1]),
+               x + FIXED_MUL(rsin((i & BYTE_MASK) << 7), D_1F800000_WORD[0]),
+               y + FIXED_MUL(rcos((i & BYTE_MASK) << 7), D_1F800000_WORD[0]),
+               x + FIXED_MUL(rsin(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[0]),
+               y + FIXED_MUL(rcos(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[0]));
         setRGB0(quad, 1, 1, 1);
         setRGB1(quad, 1, 1, 1);
         setRGB2(quad, D_1F800000_WORD[4], D_1F800000_WORD[5], D_1F800000_WORD[6]);
@@ -312,12 +319,13 @@ MATCH void BMagic_TemptationActorPlace(void) {
         SELF(PartyMember)->vars[0] = 0x10000;
         SELF(PartyMember)->vars[1] = 0;
         Effect_RotatePosition(SELF(PartyMember));
-        member                     = SELF(PartyMember);
-        battler                    = g_BattleEffectBattler;
-        member->pos.x.fixed        = caster->pos.x.fixed + member->vars[0];
-        member->pos.y.fixed        = caster->pos.y.fixed + member->vars[1];
-        member->pos.z.fixed        = caster->pos.z.fixed + TO_COORD(256);
-        SELF(PartyMember)->vars[2] = ratan2(battler->pos.x.fixed - member->pos.x.fixed, battler->pos.y.fixed - member->pos.y.fixed);
+        member              = SELF(PartyMember);
+        battler             = g_BattleEffectBattler;
+        member->pos.x.fixed = caster->pos.x.fixed + member->vars[0];
+        member->pos.y.fixed = caster->pos.y.fixed + member->vars[1];
+        member->pos.z.fixed = caster->pos.z.fixed + TO_COORD(256);
+        SELF(PartyMember)->vars[2] =
+            ratan2(battler->pos.x.fixed - member->pos.x.fixed, battler->pos.y.fixed - member->pos.y.fixed);
         if (SELF(PartyMember)->param.timer & 1) {
             SELF(PartyMember)->vars[2] += RANDOM_MASK(0xFF);
         } else {

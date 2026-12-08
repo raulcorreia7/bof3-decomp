@@ -21,7 +21,8 @@ MATCH u8 BMagic_VitalizeCountBusy(void) {
     count = 0;
     i     = 0;
     do {
-        if (!(Battle_SlotIsBlocked((i + 3) & BYTE_MASK) & BYTE_MASK) && g_BattleEnemyBattlers[(i & BYTE_MASK) + 3].header.mode == 6) {
+        if (!(Battle_SlotIsBlocked((i + 3) & BYTE_MASK) & BYTE_MASK) &&
+            g_BattleEnemyBattlers[(i & BYTE_MASK) + 3].header.mode == 6) {
             count++;
         }
         i++;

@@ -292,7 +292,8 @@ MATCH void Menu_SkillInkSub2Step3(void) {
     u8  previous;
     s8  next;
 
-    entry      = (u8*)&g_SaveData.characters[g_UIPanelTasks[3].v.skills.member] + DECOMP_OFFSETOF(Character, abilities.skill) + g_UIPanelTasks[3].v.skills.cursor;
+    entry      = (u8*)&g_SaveData.characters[g_UIPanelTasks[3].v.skills.member] +
+                 DECOMP_OFFSETOF(Character, abilities.skill) + g_UIPanelTasks[3].v.skills.cursor;
     D_80148340 = g_Abilities[*entry].description;
     if (g_UIPanelTasks[3].state == 0) {
         g_UIPanelTasks[21].active = 1;
@@ -323,7 +324,8 @@ MATCH void Menu_SkillInkSub2Step3(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
     g_UIPanelTasks[3].v.skills.mark = GAME_NONE;
-    cell                            = (u8*)&g_SaveData.characters[g_UIPanelTasks[3].v.skills.member] + DECOMP_OFFSETOF(Character, abilities.skill) + *index;
+    cell                            = (u8*)&g_SaveData.characters[g_UIPanelTasks[3].v.skills.member] +
+                                      DECOMP_OFFSETOF(Character, abilities.skill) + *index;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         u8* step;
 
@@ -427,8 +429,9 @@ MATCH void Menu_SkillInkSub2Step4(void) {
     }
     if (D_801483CD == 0) {
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-            item_ptr = (u8*)&g_SaveData.characters[D_801483A6] + DECOMP_OFFSETOF(Character, abilities.skill) + D_801483A7;
-            slot     = g_SaveData.ability_stock[*cursor_ptr];
+            item_ptr =
+                (u8*)&g_SaveData.characters[D_801483A6] + DECOMP_OFFSETOF(Character, abilities.skill) + D_801483A7;
+            slot = g_SaveData.ability_stock[*cursor_ptr];
             if ((slot != 0) || (*item_ptr != 0)) {
                 swapped                               = *item_ptr;
                 *item_ptr                             = slot;
@@ -609,8 +612,8 @@ MATCH void Menu_SkillInkSub3Step2(void) {
                 return;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-            slot                                                        = g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.cursor];
-            swapped                                                     = g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.mark];
+            slot    = g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.cursor];
+            swapped = g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.mark];
             g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.mark]   = slot;
             g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.cursor] = swapped;
             g_UIPanelTasks[4].v.skills.mark                             = GAME_NONE;

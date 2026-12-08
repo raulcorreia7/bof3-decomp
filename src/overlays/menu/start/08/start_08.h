@@ -365,7 +365,7 @@ extern SpriteRunPart       g_MenuListTab1OnSprites[4];
 extern SpriteRunPart       g_MenuExperienceSprites[30];
 extern u8                  g_MenuLabelAgility[4];
 extern u8                  g_MenuEquipRowIcons[8]; /* equipment-row sprites. @source: read:Menu_DrawEquipmentPanel */
-extern u8                  g_MenuLabelEquip[8];    /* the equipment panel caption. @source: read:Menu_DrawEquipmentPanel */
+extern u8                  g_MenuLabelEquip[8]; /* the equipment panel caption. @source: read:Menu_DrawEquipmentPanel */
 extern u8                  g_MenuPortraitAtlas[48];
 extern u8                  g_MenuStatLabels[24];
 extern u8                  g_MenuLabelExp[4];
@@ -452,41 +452,41 @@ extern u8            g_EquipPreview[EQUIP_SLOT_COUNT];
 extern s8            D_801ED648;
 /* The start overlay's slot rows (three bytes per slot) and its byte table; every reader indexes or walks them as bytes. */
 /* D_801ED680 */
-extern u8            g_FormationCells[][3]; /* the 3x3 formation grid: column 0 a member present, 1 and 2 a usable cell */
+extern u8       g_FormationCells[][3]; /* the 3x3 formation grid: column 0 a member present, 1 and 2 a usable cell */
 /* D_801ED68C */
-extern u8            g_MenuPartyCommand;
-extern u8            D_801ED690[];
-extern u8            D_801ED694[][2];
-extern u8            D_801ED695[][2];
-extern u8            D_801ED6A0;
-extern u8*           D_801ED7D8;
-extern u8            D_801ED7DC;
-extern s8            D_801ED7E0;
-extern s8            D_801ED7E4;
-extern u8            D_801ED7E8;
-extern u8            D_801ED7EC;
+extern u8       g_MenuPartyCommand;
+extern u8       D_801ED690[];
+extern u8       D_801ED694[][2];
+extern u8       D_801ED695[][2];
+extern u8       D_801ED6A0;
+extern u8*      D_801ED7D8;
+extern u8       D_801ED7DC;
+extern s8       D_801ED7E0;
+extern s8       D_801ED7E4;
+extern u8       D_801ED7E8;
+extern u8       D_801ED7EC;
 /* D_801ED7F0 */
-extern s8            g_MenuStartTimer;
-extern u8            D_801ED7F4;
-extern u8            D_801ED7F8;
+extern s8       g_MenuStartTimer;
+extern u8       D_801ED7F4;
+extern u8       D_801ED7F8;
 /* D_801ED800 */
-extern u8            g_MenuStartReturnStep;
-extern u8            g_MenuCampStep;
-extern u8            D_801ED864;
-extern u8            D_801ED868;
-extern u8            D_801ED86C;
-extern u8            D_801ED870;
-extern u8            D_801ED890;
-extern u8            D_801ED891;
-extern u8            s_ChoiceMenuValues[8];
-extern u8            s_ChoiceMenuCursors[12];
+extern u8       g_MenuStartReturnStep;
+extern u8       g_MenuCampStep;
+extern u8       D_801ED864;
+extern u8       D_801ED868;
+extern u8       D_801ED86C;
+extern u8       D_801ED870;
+extern u8       D_801ED890;
+extern u8       D_801ED891;
+extern u8       s_ChoiceMenuValues[8];
+extern u8       s_ChoiceMenuCursors[12];
 /* The g_SndMono byte under a plain view of its own (an alias row); the settings step reads and writes it through one pointer. */
-extern u8            g_SndMono_nv;
-extern u8            s_SkillOrderCursors[4][4];
-extern u8            s_SkillOrderGroups[4][6];
-extern u8            s_SkillOrderTypes[3][6];
-extern Callback      g_MenuConfigStepHandlers[5];
-extern Callback      g_MenuCampStepHandlers[5];
+extern u8       g_SndMono_nv;
+extern u8       s_SkillOrderCursors[4][4];
+extern u8       s_SkillOrderGroups[4][6];
+extern u8       s_SkillOrderTypes[3][6];
+extern Callback g_MenuConfigStepHandlers[5];
+extern Callback g_MenuCampStepHandlers[5];
 /* D_801ED05C */
 extern SpriteRunPart g_NameEntryControlsFrame[54];
 
@@ -883,32 +883,32 @@ typedef struct MenuPanelTail {
 
 ASSERT_SIZE(MenuPanelTail, 0x07);
 
-extern MenuPanelRows   D_801D0E28;
-extern MenuPanelTail   D_801D0EA8;
-extern char            D_801D0F18[];
-extern char            D_801D0F1C[];
-extern char            D_801D0F24[];
-void                   Party_InitDefaults(void);
+extern MenuPanelRows D_801D0E28;
+extern MenuPanelTail D_801D0EA8;
+extern char          D_801D0F18[];
+extern char          D_801D0F1C[];
+extern char          D_801D0F24[];
+void                 Party_InitDefaults(void);
 /* func_801D2C7C */
-extern void            Menu_StartCardsHighlight(void);
-void                   Menu_StatsClosePanels(void);
-void                   Menu_DrawPlayTimeWindow(u16 panel_x, u16 panel_y);
-void                   Menu_DrawPanelIcon(u16 icon_x, u16 icon_y, s32 icon_u, s32 icon_v, u16 icon_clut, u8 icon_shade);
-void                   Menu_DrawEquipCompareWindow(u8 index, s32 x, s32 y, u8* patch, u8 hide_changes, MenuPanelTask* task);
-void                   func_801E6D88(s32 prompt_x);
+extern void          Menu_StartCardsHighlight(void);
+void                 Menu_StatsClosePanels(void);
+void                 Menu_DrawPlayTimeWindow(u16 panel_x, u16 panel_y);
+void                 Menu_DrawPanelIcon(u16 icon_x, u16 icon_y, s32 icon_u, s32 icon_v, u16 icon_clut, u8 icon_shade);
+void        Menu_DrawEquipCompareWindow(u8 index, s32 x, s32 y, u8* patch, u8 hide_changes, MenuPanelTask* task);
+void        func_801E6D88(s32 prompt_x);
 /* func_801E7000 */
-void                   Menu_DrawNameEntryScreen(void);
+void        Menu_DrawNameEntryScreen(void);
 /* Menu_ScanSaveCards */
-extern s32             Menu_ScanSaveCards(void);
+extern s32  Menu_ScanSaveCards(void);
 /* Menu_ClearSaveSlots */
-extern void            Menu_ClearSaveSlots(void);
+extern void Menu_ClearSaveSlots(void);
 /* func_801EAF18 */
-void                   Menu_GenePanelSlideOut(void);
+void        Menu_GenePanelSlideOut(void);
 /* func_801EAF58 */
-void                   Menu_GenePanelSlideLeft(void);
-extern u8              D_801EC3E0[]; /* 6-byte rows: entry count, then up to five entries */
-extern s32             D_801EC488;
-extern u8              D_801EC4A4[];    /* 6-byte rows: entry count, then up to five entries */
+void        Menu_GenePanelSlideLeft(void);
+extern u8   D_801EC3E0[]; /* 6-byte rows: entry count, then up to five entries */
+extern s32  D_801EC488;
+extern u8   D_801EC4A4[];               /* 6-byte rows: entry count, then up to five entries */
 extern PartyChangeCell D_801EC548[][2]; /* by row, then side */
 extern SpriteRunPart   g_MenuCharacterFrameSprites[47];
 extern SpriteRunPart   g_MenuClockCaption[6];

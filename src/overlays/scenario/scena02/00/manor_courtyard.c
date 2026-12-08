@@ -35,7 +35,8 @@ MATCH void Scene_RunManorApproach(void) {
                 SYS_SetFlag(g_SceneFlags, 5);
                 SYS_SetFlag(g_SceneFlags, 6);
                 g_GameFlags ^= 0xB0;
-                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(0x31), TO_COORD(0x4B), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(0x31), TO_COORD(0x4B),
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             }
             break;
         case 7:
@@ -52,7 +53,8 @@ MATCH void Scene_RunManorApproach(void) {
                 SYS_SetFlag(g_SceneFlags, 5);
                 SYS_SetFlag(g_SceneFlags, 6);
                 g_GameFlags ^= 0xB0;
-                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(0x31), TO_COORD(0x4B), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(0x31), TO_COORD(0x4B),
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             }
             break;
         case 20:
@@ -61,7 +63,8 @@ MATCH void Scene_RunManorApproach(void) {
                 SCENARIO_RETURN_TO_START();
                 if (g_Game.party_size == 3) {
                     g_GameFlags ^= 0x80;
-                    Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(0x31), TO_COORD(0x4B), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                    Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(0x31), TO_COORD(0x4B),
+                                           AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                 } else {
                     g_GameFlags ^= 0x80;
                     Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(0x31), TO_COORD(0x4B), 0x8B);
@@ -159,7 +162,8 @@ MATCH void Scene_RunWallInfiltration(void) {
                 SYS_SetFlag(g_SceneFlags, 5);
                 SYS_SetFlag(g_SceneFlags, 6);
                 g_GameFlags ^= 0x80;
-                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(49), TO_COORD(75), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(49), TO_COORD(75),
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                 g_GameArea.request_type = 1;
             }
             break;
@@ -177,7 +181,8 @@ MATCH void Scene_RunWallInfiltration(void) {
                 SYS_SetFlag(g_SceneFlags, 5);
                 SYS_SetFlag(g_SceneFlags, 6);
                 g_GameFlags ^= 0x80;
-                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(49), TO_COORD(75), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(49), TO_COORD(75),
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                 g_GameArea.request_type = 1;
             }
             break;

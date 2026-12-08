@@ -116,7 +116,7 @@ jobs:
       # The compiler and tracked headers only: no SDK object is downloaded or built.
       - if: steps.changes.outputs.code == 'true'
         run: tools/setup.sh --dev --no-payloads --no-sdk
-      # clang-format, meson, ninja, ruff, pyright and shellcheck come pinned from uv.lock; setup.sh also runs `meson setup`.
+      # clang-format, ninja, ruff, pyright and shellcheck come pinned from uv.lock; setup.sh also runs `cmake -G Ninja`.
       - if: steps.changes.outputs.code == 'true'
         run: echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
       - name: Compare with main

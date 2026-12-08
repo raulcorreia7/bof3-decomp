@@ -105,23 +105,39 @@ MATCH static void BMagic_MainCannonShellAim(void) {
 
     if (g_Battle.active_battler < 3) {
         if (g_BattleEffectBattler->arg.count & 1) {
-            left                       = SELF(PartyMember)->screen_x.signed_value - 40;
-            SELF(PartyMember)->vars[0] = ((g_Game.members[g_Battle.active_battler].screen_x.signed_value - left) << 4) / 8;
-            SELF(PartyMember)->vars[1] = ((g_Game.members[g_Battle.active_battler].screen_y.signed_value - SELF(PartyMember)->screen_y.signed_value) << 4) / 8;
+            left = SELF(PartyMember)->screen_x.signed_value - 40;
+            SELF(PartyMember)->vars[0] =
+                ((g_Game.members[g_Battle.active_battler].screen_x.signed_value - left) << 4) / 8;
+            SELF(PartyMember)->vars[1] = ((g_Game.members[g_Battle.active_battler].screen_y.signed_value -
+                                           SELF(PartyMember)->screen_y.signed_value)
+                                          << 4) /
+                                         8;
         } else {
-            left                       = SELF(PartyMember)->screen_x.signed_value - 20;
-            SELF(PartyMember)->vars[0] = ((g_Game.members[g_Battle.active_battler].screen_x.signed_value - left) << 4) / 8;
-            SELF(PartyMember)->vars[1] = ((g_Game.members[g_Battle.active_battler].screen_y.signed_value - SELF(PartyMember)->screen_y.signed_value) << 4) / 8;
+            left = SELF(PartyMember)->screen_x.signed_value - 20;
+            SELF(PartyMember)->vars[0] =
+                ((g_Game.members[g_Battle.active_battler].screen_x.signed_value - left) << 4) / 8;
+            SELF(PartyMember)->vars[1] = ((g_Game.members[g_Battle.active_battler].screen_y.signed_value -
+                                           SELF(PartyMember)->screen_y.signed_value)
+                                          << 4) /
+                                         8;
         }
     } else {
         if (g_BattleEffectBattler->arg.count & 1) {
-            left                       = SELF(PartyMember)->screen_x.signed_value - 40;
-            SELF(PartyMember)->vars[0] = ((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_x - left) << 4) / 8;
-            SELF(PartyMember)->vars[1] = ((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_y - SELF(PartyMember)->screen_y.signed_value) << 4) / 8;
+            left = SELF(PartyMember)->screen_x.signed_value - 40;
+            SELF(PartyMember)->vars[0] =
+                ((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_x - left) << 4) / 8;
+            SELF(PartyMember)->vars[1] = ((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_y -
+                                           SELF(PartyMember)->screen_y.signed_value)
+                                          << 4) /
+                                         8;
         } else {
-            left                       = SELF(PartyMember)->screen_x.signed_value - 20;
-            SELF(PartyMember)->vars[0] = ((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_x - left) << 4) / 8;
-            SELF(PartyMember)->vars[1] = ((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_y - SELF(PartyMember)->screen_y.signed_value) << 4) / 8;
+            left = SELF(PartyMember)->screen_x.signed_value - 20;
+            SELF(PartyMember)->vars[0] =
+                ((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_x - left) << 4) / 8;
+            SELF(PartyMember)->vars[1] = ((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_y -
+                                           SELF(PartyMember)->screen_y.signed_value)
+                                          << 4) /
+                                         8;
         }
     }
     SELF(PartyMember)->vars[3]              = SELF(PartyMember)->screen_x.signed_value << 4;
@@ -154,7 +170,8 @@ MATCH static void BMagic_MainCannonShellFly(void) {
     SELF(PartyMember)->vars[3] += SELF(PartyMember)->vars[0];
     SELF(PartyMember)->vars[4] += SELF(PartyMember)->vars[1];
     if (g_Battle.active_battler < 3) {
-        if (SELF(PartyMember)->screen_y.signed_value < g_Game.members[g_Battle.active_battler].screen_y.signed_value - 20) {
+        if (SELF(PartyMember)->screen_y.signed_value <
+            g_Game.members[g_Battle.active_battler].screen_y.signed_value - 20) {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 86);
             g_BattleEffects[slot].header.mode  = 1;
             g_BattleEffects[slot].header.step  = 0;
@@ -165,7 +182,8 @@ MATCH static void BMagic_MainCannonShellFly(void) {
             SELF(PartyMember)->header.step += 1;
         }
     } else {
-        if (SELF(PartyMember)->screen_y.signed_value < g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_y - 40) {
+        if (SELF(PartyMember)->screen_y.signed_value <
+            g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_y - 40) {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 86);
             g_BattleEffects[slot].header.mode  = 1;
             g_BattleEffects[slot].header.step  = 0;
@@ -228,9 +246,13 @@ MATCH static void BMagic_MainCannonBlastPlay(void) {
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.inc.c"
 
 /* D_801EEC10 */
-static const BMagicMainCannonStepHandlers s_BMagicMainCannonShellStepHandlers = {{BMagic_MainCannonShellAim, BMagic_MainCannonShellFly, Effect_End}};
+static const BMagicMainCannonStepHandlers s_BMagicMainCannonShellStepHandlers = {
+    {BMagic_MainCannonShellAim, BMagic_MainCannonShellFly, Effect_End}
+};
 /* D_801EEC1C */
-static const BMagicMainCannonStepHandlers s_BMagicMainCannonBlastStepHandlers = {{BMagic_MainCannonBlastStart, BMagic_MainCannonBlastPlay, Effect_TickDownAndClear}};
+static const BMagicMainCannonStepHandlers s_BMagicMainCannonBlastStepHandlers = {
+    {BMagic_MainCannonBlastStart, BMagic_MainCannonBlastPlay, Effect_TickDownAndClear}
+};
 
 /* D_801EF72C */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_MainCannonShellUpdate, BMagic_MainCannonBlastUpdate};

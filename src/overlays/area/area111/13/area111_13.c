@@ -78,7 +78,8 @@ MATCH static void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2) {
         setXY2(prim, inner.vx, inner.vy, outer.vx, outer.vy);
         turn += ONE / 32;
         angle = turn;
-        setVector(&point, pos[0], pos[1] + (((s16)radius1 * rcos(angle)) >> 4), pos[2] + (((s16)radius1 * rsin(angle)) << 4));
+        setVector(&point, pos[0], pos[1] + (((s16)radius1 * rcos(angle)) >> 4),
+                  pos[2] + (((s16)radius1 * rsin(angle)) << 4));
         Camera_ProjectPoint((s32*)&point, &inner);
         point.vy = pos[1] + (((s16)radius2 * rcos(angle)) >> 4);
         point.vz = pos[2] + (((s16)radius2 * rsin(angle)) << 4);
@@ -162,7 +163,8 @@ MATCH static void Area_RelayPlatformDrawSlide(void) {
     quad->vz = corner1->vz = 0x140;
     corner2->vz = corner3->vz = 0x280;
 
-    RotTransPers4(quad, corner1, corner2, corner3, (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+    RotTransPers4(quad, corner1, corner2, corner3, (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                  (long*)&prim->x3, &depth, &flag);
 
     Area_ApplyTileToQuad((0x2378u << 16) | 0x013Du, prim, 1);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));

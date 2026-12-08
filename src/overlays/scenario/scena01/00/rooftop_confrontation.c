@@ -80,7 +80,8 @@ MATCH void Scene_RooftopConfrontationRun(void) {
                 g_ScenarioState.sub_step = 0xE;
                 *flags |= 1;
                 SYS_SetFlag(g_SceneFlags, 9);
-                Game_RequestAreaChange(AREA_ID_MOUNT_GLAUS, TO_COORD(0x48), TO_COORD(6), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
+                Game_RequestAreaChange(AREA_ID_MOUNT_GLAUS, TO_COORD(0x48), TO_COORD(6),
+                                       AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             }
             break;
         case 14:

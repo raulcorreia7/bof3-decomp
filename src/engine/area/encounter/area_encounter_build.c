@@ -87,7 +87,9 @@ loop_18:
     slot = fields[-7];
     off  = slot * ENEMY_STRIDE;
     if (entry->active != 0) {
-        if (!(func_801C7064(*(s32*)(fields - 4), *(s32*)(fields), ENCOUNTER_ENEMY_AT(off)->reach, ENCOUNTER_ENEMY_AT(off)->height) & BYTE_MASK)) {
+        if (!(func_801C7064(*(s32*)(fields - 4), *(s32*)(fields), ENCOUNTER_ENEMY_AT(off)->reach,
+                            ENCOUNTER_ENEMY_AT(off)->height) &
+              BYTE_MASK)) {
             entry->active = 0;
             D_801CD8C4 -= 1;
         }
@@ -132,7 +134,8 @@ MATCH static bool Area_EncounterPlaceParty(void) {
     for (; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         s_PartySlotOrder[i] = i;
         slot->active        = 0;
-        if ((g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][i]] == 2) || (g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][i]] == 6)) {
+        if ((g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][i]] == 2) ||
+            (g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][i]] == 6)) {
             slot->key = 1;
         } else {
             slot->key = 0;
@@ -155,7 +158,8 @@ MATCH static bool Area_EncounterPlaceParty(void) {
         for (i = 0; i < ARRAY_COUNT(s_EncounterOriginNudges); i++) {
             x = g_EncounterOriginX + s_EncounterOriginNudges[i].x;
             y = g_EncounterOriginY + s_EncounterOriginNudges[i].y;
-            if (((func_801C7518(x, y, 1) & BYTE_MASK) != 0) && ((Area_CanWalkBetween(D_80143F2A, D_80143F2A, FIX_INT(x), FIX_INT(y)) & BYTE_MASK) != 0)) {
+            if (((func_801C7518(x, y, 1) & BYTE_MASK) != 0) &&
+                ((Area_CanWalkBetween(D_80143F2A, D_80143F2A, FIX_INT(x), FIX_INT(y)) & BYTE_MASK) != 0)) {
                 break;
             }
         }
@@ -274,7 +278,9 @@ loop:
     if ((count & BYTE_MASK) < 3u) {
         goto loop;
     }
-    return (Area_CanWalkBetween(COORD_INT(g_AreaEncounterPlacement.origin.x), COORD_INT(g_AreaEncounterPlacement.origin.y), COORD_INT(g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].x),
+    return (Area_CanWalkBetween(COORD_INT(g_AreaEncounterPlacement.origin.x),
+                                COORD_INT(g_AreaEncounterPlacement.origin.y),
+                                COORD_INT(g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].x),
                                 COORD_INT(g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].y)) &
             BYTE_MASK) != 0;
 }
@@ -387,7 +393,8 @@ MATCH static bool Area_EncounterPlaceEnemies(void) {
             for (i = 0; i < ENTITY_SPAWN_SEARCH_COUNT; i++) {
                 entry->pos.x = g_EncounterOriginX + x + (s_EncounterSpawnOffsets[i].x << 15);
                 entry->pos.y = g_EncounterOriginY + y + (s_EncounterSpawnOffsets[i].y << 15);
-                if ((func_801C7518(entry->pos.x, entry->pos.y, type->reach) & BYTE_MASK) && (func_801C6EE0((u8)index, entry->pos.x, entry->pos.y, type->reach) & BYTE_MASK)) {
+                if ((func_801C7518(entry->pos.x, entry->pos.y, type->reach) & BYTE_MASK) &&
+                    (func_801C6EE0((u8)index, entry->pos.x, entry->pos.y, type->reach) & BYTE_MASK)) {
                     D_801CD8C4++;
                     break;
                 }
@@ -421,7 +428,10 @@ MATCH static bool func_801C6DCC(void) {
                 if (inner >= (Party_CountOrder(PARTY_ORDER_BATTLE) & BYTE_MASK)) {
                     break;
                 }
-                if ((Area_CanWalkBetween(COORD_INT(g_AreaEncounterPlacement.party[inner].x), COORD_INT(g_AreaEncounterPlacement.party[inner].y), *(s16*)(field - 4), *(s16*)field) & BYTE_MASK) != 0) {
+                if ((Area_CanWalkBetween(COORD_INT(g_AreaEncounterPlacement.party[inner].x),
+                                         COORD_INT(g_AreaEncounterPlacement.party[inner].y), *(s16*)(field - 4),
+                                         *(s16*)field) &
+                     BYTE_MASK) != 0) {
                     flag = 1;
                     D_801CD8C4 += 1;
                     break;
@@ -455,7 +465,9 @@ MATCH static bool func_801C6EE0(s32 entry_count, s32 pos_x, s32 pos_y, s32 reach
             u8 slot;
 
             slot = fields[-7];
-            if (!(Area_IsWithinReach(pos_x, pos_y, *(s32*)(fields - 4), *(s32*)(fields), probe_reach & BYTE_MASK, ENCOUNTER_ENEMIES[slot].reach) & BYTE_MASK)) {
+            if (!(Area_IsWithinReach(pos_x, pos_y, *(s32*)(fields - 4), *(s32*)(fields), probe_reach & BYTE_MASK,
+                                     ENCOUNTER_ENEMIES[slot].reach) &
+                  BYTE_MASK)) {
                 return 0;
             }
             fields += 0xC;

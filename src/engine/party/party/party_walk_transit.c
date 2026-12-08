@@ -52,8 +52,8 @@ MATCH void Party_WalkEnterBegin(void) {
         SELF(Actor)->pos.y.fixed -= g_FacingOffsets[SELF(Actor)->direction].y * 0x40;
         SELF(Actor)->counter = 5;
     }
-    SELF(Actor)->timer                             = 0;
-    COORD_INT(SELF(Actor)->pos.z)                  = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+    SELF(Actor)->timer            = 0;
+    COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     g_Game.current->u.field.counter.unsigned_value = 2;
     Script_Request(SELF(Actor)->direction + 8);
     if (SELF(Actor)->vars[2] != 0) {

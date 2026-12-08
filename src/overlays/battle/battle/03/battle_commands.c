@@ -43,7 +43,9 @@ MATCH void Battle_NextCommandMember(void) {
                 if (index != GAME_NONE) {
                     slot[-0x15] = id;
                     if (!HAS_STATUS(g_Game.members[index], STATUS_CONFUSED) &&
-                        !(g_Game.members[index].u.turn.action_flags.volatile_value & (BATTLER_ACTION_DRAGON_FORM_QUEUED | BATTLER_ACTION_CHARGING | BATTLER_ACTION_DRAGON_FORM_BERSERK))) {
+                        !(g_Game.members[index].u.turn.action_flags.volatile_value &
+                          (BATTLER_ACTION_DRAGON_FORM_QUEUED | BATTLER_ACTION_CHARGING |
+                           BATTLER_ACTION_DRAGON_FORM_BERSERK))) {
                         g_BattleMessageSlot = (u8*)&g_Game.members[index];
                         g_BattleActorTurn   = &g_Game.members[index].u.turn.command;
                         Battle_ShowMessage((s32)&g_Game.members[index]);
@@ -92,7 +94,8 @@ MATCH void Battle_ReadCommandMenu(void) {
         if (((PartyMember*)g_BattleMessageSlot)->u.turn.command.type == BATTLE_COMMAND_ITEM) {
             damage_flags = ((PartyMember*)g_BattleMessageSlot)->u.turn.damage_flags.value;
             if (!(damage_flags & 0x4000)) {
-                Battle_RestoreItem(((PartyMember*)g_BattleMessageSlot)->u.turn.choice, ((PartyMember*)g_BattleMessageSlot)->u.turn.command.id);
+                Battle_RestoreItem(((PartyMember*)g_BattleMessageSlot)->u.turn.choice,
+                                   ((PartyMember*)g_BattleMessageSlot)->u.turn.command.id);
             } else {
                 ((PartyMember*)g_BattleMessageSlot)->u.turn.damage_flags.value = damage_flags & ~0x4000;
             }
@@ -102,7 +105,8 @@ MATCH void Battle_ReadCommandMenu(void) {
         return;
     }
     if (g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CONFIRM]) {
-        if (((u32)(g_Battle.panel_slot - 2) < 2U) && (g_BattleActorTurn->action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
+        if (((u32)(g_Battle.panel_slot - 2) < 2U) &&
+            (g_BattleActorTurn->action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
             return;
         }
@@ -131,7 +135,8 @@ MATCH void Battle_ReadCommandMenu(void) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
                     if (g_Battle.cursor.panel_entry == i + 1) {
                         if (g_Battle.selection != 0) {
-                            if ((u8)(i - 1) < 2 && (g_BattleActorTurn->action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
+                            if ((u8)(i - 1) < 2 &&
+                                (g_BattleActorTurn->action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
                                 g_Battle.selection          = 0;
                                 g_Battle.cursor.panel_entry = 0;
                                 return;
@@ -200,7 +205,9 @@ MATCH void Battle_DrawEntrances(void) {
     Battle_DrawDimOverlay();
     for (panel_index = 0; panel_index < 7; panel_index++) {
         func_801D8450(panel_index);
-        UI_IconDrawCell(panel_index, s_BattlePanelOffsets[panel_index][0] + 0x88, s_BattlePanelOffsets[panel_index][1] + 0x58, BATTLE_PANEL_SIZE, BATTLE_PANEL_SIZE, GFX_COLOR_NEUTRAL);
+        UI_IconDrawCell(panel_index, s_BattlePanelOffsets[panel_index][0] + 0x88,
+                        s_BattlePanelOffsets[panel_index][1] + 0x58, BATTLE_PANEL_SIZE, BATTLE_PANEL_SIZE,
+                        GFX_COLOR_NEUTRAL);
     }
 }
 
@@ -268,7 +275,8 @@ MATCH void Battle_ArmCommands(void) {
     if (g_Battle.party_count != 0) {
         do {
             if (((Battle_SlotIsBlocked(i & BYTE_MASK) & BYTE_MASK) == 0) &&
-                ((g_Battle.action_lock == 0) || ((g_Game.members[i & BYTE_MASK].u.turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) != 0))) {
+                ((g_Battle.action_lock == 0) || ((g_Game.members[i & BYTE_MASK].u.turn.action_flags.value &
+                                                  BATTLER_ACTION_SUPPRESSION_EXEMPT) != 0))) {
                 g_Game.members[i & BYTE_MASK].header.mode = 2;
             }
             i += 1;

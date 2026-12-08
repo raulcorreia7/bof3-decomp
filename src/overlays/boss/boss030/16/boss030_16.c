@@ -99,16 +99,20 @@ u16 g_BossEnemyActions[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 u16 g_BossScyllaCharybdisSoundIds[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1ADC */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
+                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
+                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 /* D_800C1B0C */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C18E0, Boss_DoNothing_800C18E8};
 
 /* D_800C1B18 */
-Callback g_BossScyllaCharybdisModeHandlers[12] = {Boss_InitScyllaCharybdisScript, Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-                                                  Battle_EnemyModeStartAction,    Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-                                                  Battle_EnemyUpdateAction,       Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+Callback g_BossScyllaCharybdisModeHandlers[12] = {
+    Boss_InitScyllaCharybdisScript, Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+    Battle_EnemyModeStartAction,    Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
+    Battle_EnemyUpdateAction,       Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
 
 /* D_800C1B48 */
-Callback g_BossScyllaCharybdisScriptHandlers[3] = {Boss_DoNothing_800C19C4, Boss_DoNothing_800C19CC, Boss_DoNothing_800C19D4};
+Callback g_BossScyllaCharybdisScriptHandlers[3] = {Boss_DoNothing_800C19C4, Boss_DoNothing_800C19CC,
+                                                   Boss_DoNothing_800C19D4};

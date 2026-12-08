@@ -11,7 +11,9 @@ static void Area_FloorTilesDraw(s32 depth, s32 height);
 MATCH void Area_FloorTilesStart(void) {
     u8* width;
 
-    if ((SYS_TestFlag(g_SaveData.scene_event_flags, 34) != 0) || ((SYS_TestFlag(g_SaveData.scene_event_flags, 33) != 0) && (g_ScenarioState.scenario_id < SCENARIO_ADULT_DAUNA))) {
+    if ((SYS_TestFlag(g_SaveData.scene_event_flags, 34) != 0) ||
+        ((SYS_TestFlag(g_SaveData.scene_event_flags, 33) != 0) &&
+         (g_ScenarioState.scenario_id < SCENARIO_ADULT_DAUNA))) {
         g_AreaSceneMode = 1;
         Actor_Clear();
     } else {
@@ -25,7 +27,9 @@ MATCH void Area_FloorTilesStart(void) {
 
 /* func_801F2D3C */
 MATCH void Area_FloorTilesWait(void) {
-    if ((SYS_TestFlag(g_SaveData.scene_event_flags, 34) != 0) || ((SYS_TestFlag(g_SaveData.scene_event_flags, 33) != 0) && (g_ScenarioState.scenario_id < SCENARIO_ADULT_DAUNA))) {
+    if ((SYS_TestFlag(g_SaveData.scene_event_flags, 34) != 0) ||
+        ((SYS_TestFlag(g_SaveData.scene_event_flags, 33) != 0) &&
+         (g_ScenarioState.scenario_id < SCENARIO_ADULT_DAUNA))) {
         g_AreaSceneMode          = 1;
         SELF(Actor)->pos.z.fixed = -0x100;
         SELF(Actor)->param.value = 0x80;
@@ -101,4 +105,5 @@ MATCH static void func_801F336C(void) {
 #include "overlays/area/shared/Area_CellScripts.inc.c"
 
 /* D_801F3684 */
-Callback g_AreaStepHandlers[4] = {Area_FloorTilesStart, Area_FloorTilesWait, Area_FloorTilesCountdown, Area_SweepDepthStep};
+Callback g_AreaStepHandlers[4] = {Area_FloorTilesStart, Area_FloorTilesWait, Area_FloorTilesCountdown,
+                                  Area_SweepDepthStep};

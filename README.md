@@ -17,7 +17,7 @@ Linux x86_64; on Windows use WSL2. Install `git`, `curl`, `tar`, `unzip`, `7z`, 
 later, [`uv`](https://docs.astral.sh/uv/), Rust with a C compiler and, for `format`,
 [`dprint`](https://dprint.dev/) 0.64.3. `tools/setup.sh --check` lists what is missing. The script
 downloads GCC 2.7.2 PSX, maspsx, MIPS binutils and PsyQ 3.7 (each checked by SHA-256) and installs
-Meson, Ninja, clang-format and Ruff, pinned by `uv.lock`, into `.venv`
+Ninja, clang-format and Ruff, pinned by `uv.lock`, into `.venv`
 ([host tools](docs/toolchain.md#host-tools)).
 
 The disc is a dump of the US release, serial `SLUS-00422`: a CUE sheet and two BIN tracks in
@@ -26,13 +26,13 @@ and run the disc-free checks ([without a disc](docs/toolchain.md#without-a-disc)
 
 ## Commands
 
-`make help` lists them. Each wraps a Meson target or a script; Meson stays the build graph
-(`meson compile -C build/meson <name>` does the same without make). `make check-<image>` checks one
+`make help` lists them. Each wraps a CMake target or a script; CMake + Ninja stays the build graph
+(`cmake --build build/cmake --target <name>` does the same without make). `make check-<image>` checks one
 image, for example `check-exe+slus_004_22`; `make match FUNC=exe/slus_004_22@0x8015C9CC` compares one function.
 
 From a disc to a matching disc: `make setup`, `make check` (428 images match), `make archives`,
 `make disc` (all 887 files and both tracks match). `make archives` and `make disc` need the `bof3`
-command (`make -C tools/bof3-tools build`, or set `BOF3_CLI`). Run `meson setup --reconfigure build/meson`
+command (`make -C tools/bof3-tools build`, or set `BOF3_CLI`). Run `cmake -G Ninja -B build/cmake -S .`
 again after a header or marker change.
 
 The repository holds no disc image, executable, audio or other game media and no SDK object. Setup

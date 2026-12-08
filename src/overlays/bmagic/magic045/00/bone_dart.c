@@ -18,8 +18,10 @@ MATCH static void BMagic_BoneDartStart(void) {
     u16* src;
     u32  slot;
 
-    if ((g_Battle.target_selector < BATTLE_PARTY_CHARACTERS_COUNT && g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) ||
-        (g_Battle.target_selector >= BATTLE_PARTY_CHARACTERS_COUNT && g_Battle.active_battler >= BATTLE_PARTY_CHARACTERS_COUNT)) {
+    if ((g_Battle.target_selector < BATTLE_PARTY_CHARACTERS_COUNT &&
+         g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) ||
+        (g_Battle.target_selector >= BATTLE_PARTY_CHARACTERS_COUNT &&
+         g_Battle.active_battler >= BATTLE_PARTY_CHARACTERS_COUNT)) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();
@@ -99,7 +101,8 @@ MATCH static void BMagic_BoneDartShaftFly(void) {
 
     Script_AnimStepLoop();
     selected = &g_Battle.selected_actor;
-    setVector(&pos, ((*selected)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, ((*selected)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, (COORD_INT((*selected)->pos.z) + 0xC0) >> 1);
+    setVector(&pos, ((*selected)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN,
+              ((*selected)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, (COORD_INT((*selected)->pos.z) + 0xC0) >> 1);
     Battle_StepRangeToward(pos, 0x30);
     if (Battle_IsInRange((BattleRange*)*selected, 0x8000)) {
         BATTLE_RAISE_STATE(BATTLE_STATE_DAMAGE_APPLIED);
@@ -110,7 +113,8 @@ MATCH static void BMagic_BoneDartShaftFly(void) {
         SELF(PartyMember)->tint.rgb.r     = 0;
         SELF(PartyMember)->tint.rgb.g     = 0;
         SELF(PartyMember)->tint.rgb.b     = 0;
-        SELF(PartyMember)->vars[0]        = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+        SELF(PartyMember)->vars[0]        = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed,
+                                                   g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
         member                            = SELF(PartyMember);
         member->vars[2]                   = 0x40;
         member->arg.count                 = 16;
@@ -230,6 +234,9 @@ MATCH static void Effect_TickDownAndClear_801EF8A4(void) {
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_BoneDartShaftUpdate};
 
 /* D_801EF8DC */
-static Callback s_BMagicBoneDartShaftHandlers[4]  = {BMagic_BoneDartShadowUpdate, BMagic_BoneDartShaftStart, BMagic_BoneDartShaftFly, BMagic_BoneDartShaftBounce};
+static Callback s_BMagicBoneDartShaftHandlers[4]  = {BMagic_BoneDartShadowUpdate, BMagic_BoneDartShaftStart,
+                                                     BMagic_BoneDartShaftFly, BMagic_BoneDartShaftBounce};
 /* D_801EF8EC */
-static Callback s_BMagicBoneDartShadowHandlers[5] = {Effect_TickDownAndClear, BMagic_BoneDartShadowStart, BMagic_BoneDartShadowFollow, BMagic_BoneDartShadowFade, Effect_TickDownAndClear_801EF8A4};
+static Callback s_BMagicBoneDartShadowHandlers[5] = {Effect_TickDownAndClear, BMagic_BoneDartShadowStart,
+                                                     BMagic_BoneDartShadowFollow, BMagic_BoneDartShadowFade,
+                                                     Effect_TickDownAndClear_801EF8A4};

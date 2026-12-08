@@ -56,11 +56,13 @@ MATCH void UI_PanelUpdateTask(void) {
     u8* color;
 
     g_UIPanelTaskStepHandlers[g_UIPanelCurrent->state]();
-    func_801D50E8(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, (s16)g_UIPanelCurrent->u.message.w, 0x13, (s32)GAME_WINDOW_STYLE);
+    func_801D50E8(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, (s16)g_UIPanelCurrent->u.message.w, 0x13,
+                  (s32)GAME_WINDOW_STYLE);
     message_id = g_UIPanelCurrent->u.message.id;
     if (message_id != 0) {
         color = UI_MessageGetText((u32)(u16)message_id);
-        UI_TextDraw((s16)(g_UIPanelCurrent->pos.vx + 7), (s16)(g_UIPanelCurrent->pos.vy + 3), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, color);
+        UI_TextDraw((s16)(g_UIPanelCurrent->pos.vx + 7), (s16)(g_UIPanelCurrent->pos.vy + 3), UI_TEXT_NORMAL,
+                    TEXT_LENGTH_MAX, color);
     }
 }
 
@@ -104,7 +106,8 @@ MATCH void func_801999F8(MenuPanelTask* task) {
     u16  field;
     s32  offset;
 
-    UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 3), 153, 154, task->v.items.dimmed, g_SaveData.window_style);
+    UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 3), 153, 154, task->v.items.dimmed,
+                  g_SaveData.window_style);
     value = UI_ScrollList(&task->v.items.first, &row, &count, (u8*)&task->u.list.scroll) & BYTE_MASK;
     y     = task->pos.vy + (s8)row;
     src   = g_ItemCategoryIds[task->v.items.group] + value;
@@ -113,7 +116,10 @@ MATCH void func_801999F8(MenuPanelTask* task) {
         byte = *src;
         if (byte != 0) {
             flag = 0;
-            if (task->v.items.dimmed != 0 || (Item_PassesTest(task->v.items.type, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148656]], task->v.items.group, byte) & BYTE_MASK) == 0) {
+            if (task->v.items.dimmed != 0 ||
+                (Item_PassesTest(task->v.items.type, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148656]],
+                                 task->v.items.group, byte) &
+                 BYTE_MASK) == 0) {
                 flag = 1;
             }
             visible = flag;
@@ -131,9 +137,11 @@ MATCH void func_801999F8(MenuPanelTask* task) {
                 if (flip8 != 7) {
                     UI_ListDrawItemRow((task->pos.vx + 7), (s16)(y + 0x1A), 7, task->v.items.group, *src, shade, 1);
                 }
-                UI_ListDrawItemRow((task->pos.vx + 7), (s16)(y + 0x18), flip8, task->v.items.group, *src, shade, visible);
+                UI_ListDrawItemRow((task->pos.vx + 7), (s16)(y + 0x18), flip8, task->v.items.group, *src, shade,
+                                   visible);
             } else {
-                UI_ListDrawItemRow((task->pos.vx + 7), (s16)(y + 0x1A), flip8, task->v.items.group, *src, shade, visible);
+                UI_ListDrawItemRow((task->pos.vx + 7), (s16)(y + 0x1A), flip8, task->v.items.group, *src, shade,
+                                   visible);
             }
         }
         src++;
@@ -141,16 +149,23 @@ MATCH void func_801999F8(MenuPanelTask* task) {
         y += 13;
     }
     /* FAKE: retail reads g_WindowStyle as s8. */
-    UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 3), 153, 20, task->v.items.dimmed, *(u8*)((s8*)&g_SaveData.window_style));
-    UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 146), 153, 8, task->v.items.dimmed, *(u8*)((s8*)&g_SaveData.window_style));
+    UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 3), 153, 20, task->v.items.dimmed,
+                  *(u8*)((s8*)&g_SaveData.window_style));
+    UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 146), 153, 8, task->v.items.dimmed,
+                  *(u8*)((s8*)&g_SaveData.window_style));
     slotp  = &g_ItemCategoryLabelPointers[task->v.items.group];
     value  = Game_ReadCommand(*slotp) & BYTE_MASK;
     offset = (value * 4) - 0x4E;
-    UI_TextDraw((task->pos.vx - offset), (task->pos.vy + 0x7), -(task->v.items.dimmed != 0) & 7, MENU_LABEL_LENGTH, *slotp);
-    TEXT_Format(g_UITextFormatBuffer, D_80195858, Item_CountHeld(task->v.items.group) & BYTE_MASK, (task->v.items.group != ITEM_CATEGORY_VITAL) ? 0x80 : 0x20);
-    UI_TextDrawGlyphString((task->pos.vx + 85), (task->pos.vy + 146), -(task->v.items.dimmed != 0) & 0x7, g_UITextFormatBuffer);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->u.list.tabs & 0x2) != 0 ? s_MenuLine1FlagRun : s_MenuLine1Run, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->u.list.tabs & 0x1) != 0 ? s_MenuLine2FlagRun : s_MenuLine2Run, UI_SPRITE_ALT_PAGE);
+    UI_TextDraw((task->pos.vx - offset), (task->pos.vy + 0x7), -(task->v.items.dimmed != 0) & 7, MENU_LABEL_LENGTH,
+                *slotp);
+    TEXT_Format(g_UITextFormatBuffer, D_80195858, Item_CountHeld(task->v.items.group) & BYTE_MASK,
+                (task->v.items.group != ITEM_CATEGORY_VITAL) ? 0x80 : 0x20);
+    UI_TextDrawGlyphString((task->pos.vx + 85), (task->pos.vy + 146), -(task->v.items.dimmed != 0) & 0x7,
+                           g_UITextFormatBuffer);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->u.list.tabs & 0x2) != 0 ? s_MenuLine1FlagRun : s_MenuLine1Run,
+                     UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->u.list.tabs & 0x1) != 0 ? s_MenuLine2FlagRun : s_MenuLine2Run,
+                     UI_SPRITE_ALT_PAGE);
     field = task->u.list.tabs;
     if ((field & 0xF0) == 0) {
         task->u.list.tabs = 0;
@@ -177,6 +192,6 @@ MATCH void func_801999F8(MenuPanelTask* task) {
         UI_SpriteDraw((task->pos.vx + (i + 11) * 8), (task->pos.vy + 144), 0x1C, UI_SPRITE_ALT_PAGE);
     }
     UI_SpriteDraw((task->pos.vx + 136), (task->pos.vy + 144), 0x1D, UI_SPRITE_ALT_PAGE);
-    UI_ListDrawScrollbar(g_ItemCategoryIds[task->v.items.group], task->v.items.first, (task->pos.vx + 0x90), (task->pos.vy + 0x18), 9, (task->v.items.group != ITEM_CATEGORY_VITAL) ? 0x80 : 0x20,
-                         0x74);
+    UI_ListDrawScrollbar(g_ItemCategoryIds[task->v.items.group], task->v.items.first, (task->pos.vx + 0x90),
+                         (task->pos.vy + 0x18), 9, (task->v.items.group != ITEM_CATEGORY_VITAL) ? 0x80 : 0x20, 0x74);
 }

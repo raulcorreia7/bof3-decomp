@@ -44,7 +44,8 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 Callback g_PlCharRyuRouteModeStepHandlers[3] = {PlChar_StartTurnRyu, PlChar_RunStepScriptRyu, Actor_EndRoute};
 
 /* D_801CFD8C */
-Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_StartFacingInteract, PlChar_RunFacingInteract, PlChar_AdvanceScript};
+Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_StartFacingInteract, PlChar_RunFacingInteract,
+                                                PlChar_AdvanceScript};
 
 /* D_801CFD98 */
 Callback g_PlCharNinaRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
@@ -58,6 +59,8 @@ Callback g_PlCharGarrRouteStepHandlers[3] = {PlChar_StartTurnGarr, PlChar_RunSte
 /* D_801CFDB8 */
 Callback g_PlCharGarrFieldTaskStepHandlers[2] = {PlChar_RunGarrFieldTask, PlChar_TickPauseTimer};
 /* D_801CFDC0 */
-Callback g_PlCharRouteModeHandlers[3]         = {PlChar_UpdateRyuRouteMode, PlChar_UpdateNinaRouteMode, PlChar_UpdateGarrRouteMode};
+Callback g_PlCharRouteModeHandlers[3]         = {PlChar_UpdateRyuRouteMode, PlChar_UpdateNinaRouteMode,
+                                                 PlChar_UpdateGarrRouteMode};
 /* D_801CFDCC */
-Callback g_PlCharCharacterModeHandlers[3]     = {PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode, PlChar_UpdateGarrFieldTaskMode};
+Callback g_PlCharCharacterModeHandlers[3]     = {PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode,
+                                                 PlChar_UpdateGarrFieldTaskMode};

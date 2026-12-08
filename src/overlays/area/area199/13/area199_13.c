@@ -155,10 +155,12 @@ MATCH static void Area_DrawBackdrop(s32 y_offset) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 1);
-        setXY4(prim, D_801F44D4[i].x, D_801F44D4[i].y + y_offset, D_801F44D4[i].x + D_801F44D4[i].w, D_801F44D4[i].y + y_offset, D_801F44D4[i].x, D_801F44D4[i].y + y_offset + D_801F44D4[i].h,
+        setXY4(prim, D_801F44D4[i].x, D_801F44D4[i].y + y_offset, D_801F44D4[i].x + D_801F44D4[i].w,
+               D_801F44D4[i].y + y_offset, D_801F44D4[i].x, D_801F44D4[i].y + y_offset + D_801F44D4[i].h,
                D_801F44D4[i].x + D_801F44D4[i].w, D_801F44D4[i].y + y_offset + D_801F44D4[i].h);
-        setUV4(prim, D_801F44D4[i].u, D_801F44D4[i].v, D_801F44D4[i].u + D_801F44D4[i].u_size, D_801F44D4[i].v, D_801F44D4[i].u, D_801F44D4[i].v + D_801F44D4[i].v_size,
-               D_801F44D4[i].u + D_801F44D4[i].u_size, D_801F44D4[i].v + D_801F44D4[i].v_size);
+        setUV4(prim, D_801F44D4[i].u, D_801F44D4[i].v, D_801F44D4[i].u + D_801F44D4[i].u_size, D_801F44D4[i].v,
+               D_801F44D4[i].u, D_801F44D4[i].v + D_801F44D4[i].v_size, D_801F44D4[i].u + D_801F44D4[i].u_size,
+               D_801F44D4[i].v + D_801F44D4[i].v_size);
         prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, (D_801F44D4[i].page << 7) + 0x140, 256);
         prim->clut  = getClut(0, D_801F44D4[i].page + 0x1E5);
         GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_FT4));
@@ -179,7 +181,8 @@ MATCH static void Area_DrawMemberTrails(void) {
     s32       x;
 
     for (member = 0; member < 2; member++) {
-        if (g_Area199TrailCells[D_801F44B4[member]][member].x > (x = FIX_INT(g_Actors[member + 1].pos.x.fixed + 0x4000))) {
+        if (g_Area199TrailCells[D_801F44B4[member]][member].x >
+            (x = FIX_INT(g_Actors[member + 1].pos.x.fixed + 0x4000))) {
             slot                                   = (D_801F44B4[member] + 1) & 0x1F;
             g_Area199TrailCells[slot][member].x    = x;
             g_Area199TrailCells[slot][member].y    = COORD_INT(g_Actors[member + 1].pos.y);
@@ -199,10 +202,13 @@ MATCH static void Area_DrawMemberTrails(void) {
             LOWU(prim->x1) = LOWU(quad->x1);
             LOWU(prim->x2) = LOWU(quad->x2);
             LOWU(prim->x3) = LOWU(quad->x3);
-            Area_ApplyTileToQuad(AREA199_TRAIL_PART_WORD + D_801F4544[member * 2] + g_Area199TrailCells[i][member].flag, prim, 1);
-            Area_CellAddPrim(TO_COORD(g_Area199TrailCells[i][member].x), TO_COORD(g_Area199TrailCells[i][member].y), 0, sizeof(POLY_FT4));
+            Area_ApplyTileToQuad(AREA199_TRAIL_PART_WORD + D_801F4544[member * 2] + g_Area199TrailCells[i][member].flag,
+                                 prim, 1);
+            Area_CellAddPrim(TO_COORD(g_Area199TrailCells[i][member].x), TO_COORD(g_Area199TrailCells[i][member].y), 0,
+                             sizeof(POLY_FT4));
 
-            below = Area_CellFindQuad(g_Area199TrailCells[i][member].x, g_Area199TrailCells[i][member].y + (s8)D_801F4548[member]);
+            below = Area_CellFindQuad(g_Area199TrailCells[i][member].x,
+                                      g_Area199TrailCells[i][member].y + (s8)D_801F4548[member]);
             if (below == NULL) {
                 continue;
             }
@@ -213,8 +219,10 @@ MATCH static void Area_DrawMemberTrails(void) {
             LOWU(prim->x1) = LOWU(below->x1);
             LOWU(prim->x2) = LOWU(below->x2);
             LOWU(prim->x3) = LOWU(below->x3);
-            Area_ApplyTileToQuad(AREA199_TRAIL_PART_WORD + D_801F4545[member * 2] + g_Area199TrailCells[i][member].flag, prim, 1);
-            Area_CellAddPrim(TO_COORD(g_Area199TrailCells[i][member].x), TO_COORD(g_Area199TrailCells[i][member].y + (s8)D_801F4548[member]), 0, sizeof(POLY_FT4));
+            Area_ApplyTileToQuad(AREA199_TRAIL_PART_WORD + D_801F4545[member * 2] + g_Area199TrailCells[i][member].flag,
+                                 prim, 1);
+            Area_CellAddPrim(TO_COORD(g_Area199TrailCells[i][member].x),
+                             TO_COORD(g_Area199TrailCells[i][member].y + (s8)D_801F4548[member]), 0, sizeof(POLY_FT4));
         }
     }
 }
@@ -248,10 +256,14 @@ MATCH static void Area_DrawRisingGlow(void) {
     size = SELF(Actor)->timer * 12;
     size = MIN(0x30, size);
 
-    Area_DrawShadedRing(0x82 + rsin(0x100) * (0x10E - SELF(Actor)->timer * 9) / ONE, SELF(Actor)->timer + 0xA + rcos(0x100) * (0x10E - SELF(Actor)->timer * 9) / ONE, 0x40, size);
-    Area_DrawShadedRing(0x82 + rsin(0x100) * (0xF0 - SELF(Actor)->timer * 8) / ONE, SELF(Actor)->timer + 0xA + rcos(0x100) * (0xF0 - SELF(Actor)->timer * 8) / ONE, 0x20, size);
-    Area_DrawShadedRing(0x82 + rsin(0x100) * (0xB4 - SELF(Actor)->timer * 6) / ONE, SELF(Actor)->timer + 0xA + rcos(0x100) * (0xB4 - SELF(Actor)->timer * 6) / ONE, 8, size);
-    Area_DrawShadedRing(0x82 + rsin(0x100) * (0x78 - SELF(Actor)->timer * 4) / ONE, SELF(Actor)->timer + 0xA + rcos(0x100) * (0x78 - SELF(Actor)->timer * 4) / ONE, 0x10, size);
+    Area_DrawShadedRing(0x82 + rsin(0x100) * (0x10E - SELF(Actor)->timer * 9) / ONE,
+                        SELF(Actor)->timer + 0xA + rcos(0x100) * (0x10E - SELF(Actor)->timer * 9) / ONE, 0x40, size);
+    Area_DrawShadedRing(0x82 + rsin(0x100) * (0xF0 - SELF(Actor)->timer * 8) / ONE,
+                        SELF(Actor)->timer + 0xA + rcos(0x100) * (0xF0 - SELF(Actor)->timer * 8) / ONE, 0x20, size);
+    Area_DrawShadedRing(0x82 + rsin(0x100) * (0xB4 - SELF(Actor)->timer * 6) / ONE,
+                        SELF(Actor)->timer + 0xA + rcos(0x100) * (0xB4 - SELF(Actor)->timer * 6) / ONE, 8, size);
+    Area_DrawShadedRing(0x82 + rsin(0x100) * (0x78 - SELF(Actor)->timer * 4) / ONE,
+                        SELF(Actor)->timer + 0xA + rcos(0x100) * (0x78 - SELF(Actor)->timer * 4) / ONE, 0x10, size);
 }
 
 /* Draws a shaded ring around a screen position. */
@@ -265,8 +277,10 @@ MATCH static void Area_DrawShadedRing(s32 x, s32 y, s32 radius, s32 shade) {
         quad = GFX_CURSOR(POLY_G4);
         SetPolyG4(quad);
         PSX_SET_SEMI_TRANSPARENT(quad);
-        setXY4(quad, x + rsin(i * 64) * (radius + 2) / ONE, y + rcos(i * 64) * (radius + 2) / ONE, x + rsin((i + 1) * 64) * (radius + 2) / ONE, y + rcos((i + 1) * 64) * (radius + 2) / ONE,
-               x + rsin(i * 64) * radius / ONE, y + rcos(i * 64) * radius / ONE, x + rsin((i + 1) * 64) * radius / ONE, y + rcos((i + 1) * 64) * radius / ONE);
+        setXY4(quad, x + rsin(i * 64) * (radius + 2) / ONE, y + rcos(i * 64) * (radius + 2) / ONE,
+               x + rsin((i + 1) * 64) * (radius + 2) / ONE, y + rcos((i + 1) * 64) * (radius + 2) / ONE,
+               x + rsin(i * 64) * radius / ONE, y + rcos(i * 64) * radius / ONE, x + rsin((i + 1) * 64) * radius / ONE,
+               y + rcos((i + 1) * 64) * radius / ONE);
         setRGB0(quad, 0, 0, 0);
         setRGB1(quad, 0, 0, 0);
         setRGB2(quad, shade, shade, shade);
@@ -276,8 +290,10 @@ MATCH static void Area_DrawShadedRing(s32 x, s32 y, s32 radius, s32 shade) {
         quad = GFX_CURSOR(POLY_G4);
         SetPolyG4(quad);
         PSX_SET_SEMI_TRANSPARENT(quad);
-        setXY4(quad, x + rsin(i * 64) * radius / ONE, y + rcos(i * 64) * radius / ONE, x + rsin((i + 1) * 64) * radius / ONE, y + rcos((i + 1) * 64) * radius / ONE,
-               x + rsin(i * 64) * (radius - 8) / ONE, y + rcos(i * 64) * (radius - 8) / ONE, x + rsin((i + 1) * 64) * (radius - 8) / ONE, y + rcos((i + 1) * 64) * (radius - 8) / ONE);
+        setXY4(quad, x + rsin(i * 64) * radius / ONE, y + rcos(i * 64) * radius / ONE,
+               x + rsin((i + 1) * 64) * radius / ONE, y + rcos((i + 1) * 64) * radius / ONE,
+               x + rsin(i * 64) * (radius - 8) / ONE, y + rcos(i * 64) * (radius - 8) / ONE,
+               x + rsin((i + 1) * 64) * (radius - 8) / ONE, y + rcos((i + 1) * 64) * (radius - 8) / ONE);
         setRGB0(quad, shade, shade, shade);
         setRGB1(quad, shade, shade, shade);
         setRGB2(quad, 0, 0, 0);
@@ -298,7 +314,8 @@ MATCH static void Area_EndSaveDiscDraw(s32 x, s32 y, s32 radius, s32 shade_in) {
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY3(prim, x, y, x + rsin(i << 6) * radius / ONE, y + rcos(i << 6) * radius / ONE, x + rsin((i + 1) << 6) * radius / ONE, y + rcos((i + 1) << 6) * radius / ONE);
+        setXY3(prim, x, y, x + rsin(i << 6) * radius / ONE, y + rcos(i << 6) * radius / ONE,
+               x + rsin((i + 1) << 6) * radius / ONE, y + rcos((i + 1) << 6) * radius / ONE);
         setRGB0(prim, shade, shade, shade);
         setRGB1(prim, 0, 0, 0);
         setRGB2(prim, 0, 0, 0);
@@ -342,7 +359,8 @@ MATCH static void Area_DrawLightPillar(void) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY4(prim, -size[i], size[i] - 0x20, -size[i] + 0x100, size[i] - 0x20, -size[i], size[i] + 0xE0, -size[i] + 0x100, size[i] + 0xE0);
+        setXY4(prim, -size[i], size[i] - 0x20, -size[i] + 0x100, size[i] - 0x20, -size[i], size[i] + 0xE0,
+               -size[i] + 0x100, size[i] + 0xE0);
         setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
         setRGB0(prim, shade[i], shade[i], shade[i]);
         prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
@@ -353,7 +371,8 @@ MATCH static void Area_DrawLightPillar(void) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY4(prim, 0x100 - size[i], size[i] - 0x20, 0x200 - size[i], size[i] - 0x20, 0x100 - size[i], size[i] + 0xE0, 0x200 - size[i], size[i] + 0xE0);
+        setXY4(prim, 0x100 - size[i], size[i] - 0x20, 0x200 - size[i], size[i] - 0x20, 0x100 - size[i], size[i] + 0xE0,
+               0x200 - size[i], size[i] + 0xE0);
         setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
         setRGB0(prim, shade[i], shade[i], shade[i]);
         prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
@@ -382,4 +401,5 @@ MATCH void Area_AnswerPickStep(void) {
     }
 }
 
-Callback D_801F44B8[7] = {func_801F2C50, Area_EndSaveOverlaySlide, func_801F2CC0, func_801F2CE0, func_801F2D7C, func_801F2DE8, func_801F2E14};
+Callback D_801F44B8[7] = {
+    func_801F2C50, Area_EndSaveOverlaySlide, func_801F2CC0, func_801F2CE0, func_801F2D7C, func_801F2DE8, func_801F2E14};

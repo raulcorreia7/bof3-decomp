@@ -130,7 +130,8 @@ MATCH void Fairy_StartJobs(void) {
             task++;
         } else if (type == FAIRY_JOB_BUILD) {
             scene = g_GameArea.area_id;
-            if (scene == AREA_ID_FAIRY_VILLAGE_DOLPHIN || scene == AREA_ID_FAIRY_VILLAGE_178 || scene == AREA_ID_FAIRY_VILLAGE_181 || scene == AREA_ID_FAIRY_VILLAGE_185) {
+            if (scene == AREA_ID_FAIRY_VILLAGE_DOLPHIN || scene == AREA_ID_FAIRY_VILLAGE_178 ||
+                scene == AREA_ID_FAIRY_VILLAGE_181 || scene == AREA_ID_FAIRY_VILLAGE_185) {
                 label = 0xCE;
             } else {
                 variant = RANDOM_MASK(0x7);
@@ -187,9 +188,10 @@ MATCH static void Fairy_SetupJobActor(u8 source_index, u8 task_index) {
     COORD_FRAC(SELF(Actor)->pos.x) = 0;
     COORD_INT(SELF(Actor)->pos.y)  = D_801F2568[task_index][1];
     COORD_FRAC(SELF(Actor)->pos.y) = 0;
-    distance                       = Area_HeightSample(g_Actors[task_index & BYTE_MASK].pos.x.fixed, g_Actors[task_index & BYTE_MASK].pos.y.fixed);
-    COORD_INT(SELF(Actor)->pos.z)  = distance;
-    SELF(Actor)->vars[2]           = source_index;
+    distance =
+        Area_HeightSample(g_Actors[task_index & BYTE_MASK].pos.x.fixed, g_Actors[task_index & BYTE_MASK].pos.y.fixed);
+    COORD_INT(SELF(Actor)->pos.z) = distance;
+    SELF(Actor)->vars[2]          = source_index;
     Area_SceneSelectRecord(D_801F24FC[SELF(Actor)->vars[2] % 6]);
     Script_DispatchSelector(SELF(Actor)->direction);
 }
@@ -216,10 +218,11 @@ MATCH static void Fairy_SpawnWorker(u8 source_index, u8 task_index) {
     variant_index                  = index;
     COORD_INT(SELF(Actor)->pos.y)  = D_801F25A4[index][D_801F2928[index]][1];
     COORD_FRAC(SELF(Actor)->pos.y) = 0;
-    distance                       = Area_HeightSample(*((u32*)(&COORD_FRAC(SELF(Actor)->pos.x))), *((u32*)(&COORD_FRAC(SELF(Actor)->pos.y))));
-    COORD_INT(SELF(Actor)->pos.z)  = distance;
-    SELF(Actor)->direction         = D_801F25A4[variant_index][D_801F2928[variant_index]][2];
-    SELF(Actor)->scale_flag        = 0;
+    distance =
+        Area_HeightSample(*((u32*)(&COORD_FRAC(SELF(Actor)->pos.x))), *((u32*)(&COORD_FRAC(SELF(Actor)->pos.y))));
+    COORD_INT(SELF(Actor)->pos.z) = distance;
+    SELF(Actor)->direction        = D_801F25A4[variant_index][D_801F2928[variant_index]][2];
+    SELF(Actor)->scale_flag       = 0;
     Area_SceneSelectRecord(D_801F24FC[SELF(Actor)->vars[2] % 6]);
     Script_DispatchSelector(SELF(Actor)->direction);
     switch (g_FairyRooms[variant_index * 8]) {

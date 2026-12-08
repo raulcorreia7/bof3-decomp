@@ -13,7 +13,8 @@ static void Battle_Reset(void);
 MATCH static void Battle_Update(void) {
     s32 status = g_Battle.flags;
 
-    if (!(status & BATTLE_STATE_WINDOW_BUSY) && ((g_UIPanelTasks[0].active == 0) || (g_Battle.phase.mode == BATTLE_MODE_RESULT)) &&
+    if (!(status & BATTLE_STATE_WINDOW_BUSY) &&
+        ((g_UIPanelTasks[0].active == 0) || (g_Battle.phase.mode == BATTLE_MODE_RESULT)) &&
         ((g_Battle.outcome.event_flags & 0x2) == 0 || (g_Battle.phase.mode == BATTLE_MODE_RESULT))) {
         Battle_DispatchMode();
     }
@@ -214,13 +215,13 @@ MATCH void Battle_OpenPanels(void) {
             D_80148332[MENU_PANEL_BATTLER_FIRST + battler].mode_00 = 5;
             D_80148332[MENU_PANEL_BATTLER_FIRST + battler].state   = 0;
             first                                                  = g_Game.members[battler].facing;
-            index                                                  = first * CHAR_ID_GARR + g_Game.members[battler].chr.character_id * 8;
-            panel_x                                                = g_Game.members[battler].screen_x.value + g_BattlePanelOffsets[index];
-            panel_x                                                = D_801EAEA4[(g_Battle.scroll_dir & 0xFE) ^ 0x2] + panel_x;
-            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].x_02    = panel_x;
+            index   = first * CHAR_ID_GARR + g_Game.members[battler].chr.character_id * 8;
+            panel_x = g_Game.members[battler].screen_x.value + g_BattlePanelOffsets[index];
+            panel_x = D_801EAEA4[(g_Battle.scroll_dir & 0xFE) ^ 0x2] + panel_x;
+            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].x_02 = panel_x;
             /* The y lookup reloads the row bytes; the x store may have changed them. */
-            index                                                  = g_Game.members[battler].facing * CHAR_ID_GARR + g_Game.members[battler].chr.character_id * 8;
-            panel_y                                                = g_Game.members[battler].screen_y.value + (g_BattlePanelOffsets + 1)[index] + 0xC;
+            index   = g_Game.members[battler].facing * CHAR_ID_GARR + g_Game.members[battler].chr.character_id * 8;
+            panel_y = g_Game.members[battler].screen_y.value + (g_BattlePanelOffsets + 1)[index] + 0xC;
             D_80148332[MENU_PANEL_BATTLER_FIRST + battler].battler = battler;
             D_80148332[MENU_PANEL_BATTLER_FIRST + battler].w       = 0;
             D_80148332[MENU_PANEL_BATTLER_FIRST + battler].h       = 0;
@@ -282,7 +283,8 @@ MATCH void Battle_EnterIntro(void) {
     /* Retail materialises &g_Battle.outcome.surprise once and reloads the group byte where the
      * source reads it twice; a scalar read repeats lui. */
     value = &g_BattleOutcome.surprise;
-    if (((*value >= 2) || (g_UIPanelTasks[2].state == 1)) && ((Battle_HasPendingMessages() & BYTE_MASK) == 0) && (EMI_IsReady() != 0)) {
+    if (((*value >= 2) || (g_UIPanelTasks[2].state == 1)) && ((Battle_HasPendingMessages() & BYTE_MASK) == 0) &&
+        (EMI_IsReady() != 0)) {
         mode = 2;
         if (*value < 2) {
             mode = 1;

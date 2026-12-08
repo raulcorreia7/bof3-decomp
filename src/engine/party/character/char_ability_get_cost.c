@@ -15,9 +15,11 @@ MATCH s32 Char_AbilityGetCost(u8 character_index, u8 ability_type, u8 mode) {
     /* kept: the volatile table read changes the retail register schedule. */
     cost = ((Ability*)g_Abilities)[ability_type].cost;
 
-    if ((record->equip.accessories[0] == ACCESSORY_SPIRIT_RING) || (record->equip.accessories[1] == ACCESSORY_SPIRIT_RING)) {
+    if ((record->equip.accessories[0] == ACCESSORY_SPIRIT_RING) ||
+        (record->equip.accessories[1] == ACCESSORY_SPIRIT_RING)) {
         cost = (cost + 1) >> 1;
-    } else if ((record->equip.accessories[0] == ACCESSORY_SHAMANS_RING) || (record->equip.accessories[1] == ACCESSORY_SHAMANS_RING)) {
+    } else if ((record->equip.accessories[0] == ACCESSORY_SHAMANS_RING) ||
+               (record->equip.accessories[1] == ACCESSORY_SHAMANS_RING)) {
         cost = 3 * cost;
         if ((cost & 0x3) != 0) {
             cost = (cost >> 2) + 1;

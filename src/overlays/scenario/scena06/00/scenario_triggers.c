@@ -306,7 +306,8 @@ MATCH s8 Scene_CheckRhapalaStep(s32 x, s32 y) {
             g_ScenarioState.step = 2;
             return 1;
         }
-        if (SYS_TestFlag(g_SceneFlags, 7) && SYS_TestFlag(g_SceneFlags, 8) == 0 && (y == TO_COORD(55) || y == TO_COORD_HALF(55)) && (u32)(x - TO_COORD(67)) <= TO_COORD_HALF(1)) {
+        if (SYS_TestFlag(g_SceneFlags, 7) && SYS_TestFlag(g_SceneFlags, 8) == 0 &&
+            (y == TO_COORD(55) || y == TO_COORD_HALF(55)) && (u32)(x - TO_COORD(67)) <= TO_COORD_HALF(1)) {
             SYS_SetFlag(g_SceneFlags, 8);
             Game_SetScriptActive();
             SCRIPT_VARS_CLEAR_ALL();
@@ -314,7 +315,8 @@ MATCH s8 Scene_CheckRhapalaStep(s32 x, s32 y) {
             g_ScenarioState.step     = 3;
         }
     }
-    if (g_GameArea.area_id == AREA_ID_RHAPALA_ENTRANCE && SYS_TestFlag(g_SceneFlags, 16) && SYS_TestFlag(g_SceneFlags, 17) == 0 && (y == TO_COORD(82) || y == TO_COORD_HALF(82)) &&
+    if (g_GameArea.area_id == AREA_ID_RHAPALA_ENTRANCE && SYS_TestFlag(g_SceneFlags, 16) &&
+        SYS_TestFlag(g_SceneFlags, 17) == 0 && (y == TO_COORD(82) || y == TO_COORD_HALF(82)) &&
         (u32)(x - TO_COORD(39)) <= TO_COORD_HALF(11)) {
         Game_SetScriptActive();
         SCRIPT_VARS_CLEAR_ALL();
@@ -322,7 +324,8 @@ MATCH s8 Scene_CheckRhapalaStep(s32 x, s32 y) {
         g_ScenarioState.step     = 5;
         return 1;
     }
-    if (g_GameArea.area_id == AREA_ID_MAEKYSS_GORGE && SYS_TestFlag(g_SceneFlags, 0) == 0 && (y == TO_COORD(31) || y == TO_COORD_HALF(31)) && (u32)(x - TO_COORD(28)) <= TO_COORD_HALF(3)) {
+    if (g_GameArea.area_id == AREA_ID_MAEKYSS_GORGE && SYS_TestFlag(g_SceneFlags, 0) == 0 &&
+        (y == TO_COORD(31) || y == TO_COORD_HALF(31)) && (u32)(x - TO_COORD(28)) <= TO_COORD_HALF(3)) {
         Game_SetScriptActive();
         SCRIPT_VARS_CLEAR_ALL();
         g_ScenarioState.sub_step = 0;
@@ -330,14 +333,16 @@ MATCH s8 Scene_CheckRhapalaStep(s32 x, s32 y) {
         return 1;
     }
     if (g_GameArea.area_id == AREA_ID_LIGHTHOUSE_INSIDE) {
-        if (SYS_TestFlag(g_SceneFlags, 40) == 0 && SYS_TestFlag(g_SceneFlags, 39) && (x == TO_COORD(48) || x == TO_COORD_HALF(49)) && (u32)(y - TO_COORD(4)) <= TO_COORD_HALF(5)) {
+        if (SYS_TestFlag(g_SceneFlags, 40) == 0 && SYS_TestFlag(g_SceneFlags, 39) &&
+            (x == TO_COORD(48) || x == TO_COORD_HALF(49)) && (u32)(y - TO_COORD(4)) <= TO_COORD_HALF(5)) {
             Game_SetScriptActive();
             SCRIPT_VARS_CLEAR_ALL();
             g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 14;
             return 1;
         }
-        if (SYS_TestFlag(g_SceneFlags, 42) == 0 && SYS_TestFlag(g_SceneFlags, 39) && (x == TO_COORD_HALF(27) || x == TO_COORD(28)) && (u32)(y - TO_COORD(4)) <= TO_COORD_HALF(5)) {
+        if (SYS_TestFlag(g_SceneFlags, 42) == 0 && SYS_TestFlag(g_SceneFlags, 39) &&
+            (x == TO_COORD_HALF(27) || x == TO_COORD(28)) && (u32)(y - TO_COORD(4)) <= TO_COORD_HALF(5)) {
             Game_SetScriptActive();
             g_ScriptVars[0]          = 20;
             g_ScenarioState.sub_step = 20;
@@ -347,7 +352,8 @@ MATCH s8 Scene_CheckRhapalaStep(s32 x, s32 y) {
         }
     }
     if (g_GameArea.area_id == AREA_ID_RHAPALA_DOCK) {
-        if (SYS_TestFlag(g_SceneFlags, 13) && SYS_TestFlag(g_SceneFlags, 14) == 0 && (x == TO_COORD(67) || x == TO_COORD_HALF(67)) && (u32)(y - TO_COORD(50)) <= TO_COORD_HALF(2)) {
+        if (SYS_TestFlag(g_SceneFlags, 13) && SYS_TestFlag(g_SceneFlags, 14) == 0 &&
+            (x == TO_COORD(67) || x == TO_COORD_HALF(67)) && (u32)(y - TO_COORD(50)) <= TO_COORD_HALF(2)) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 10;
             g_ScriptVars[0]          = 0;
@@ -364,7 +370,8 @@ MATCH s8 Scene_CheckRhapalaStep(s32 x, s32 y) {
                 g_ScenarioState.step = 4;
                 return 1;
             }
-        } else if (SYS_TestFlag(g_SceneFlags, 36) == 0 && (x == TO_COORD_HALF(27) || x == TO_COORD(28)) && (u32)(y - TO_COORD(61)) <= TO_COORD_HALF(2)) {
+        } else if (SYS_TestFlag(g_SceneFlags, 36) == 0 && (x == TO_COORD_HALF(27) || x == TO_COORD(28)) &&
+                   (u32)(y - TO_COORD(61)) <= TO_COORD_HALF(2)) {
             Game_SetScriptActive();
             g_ScriptVars[0]          = 20;
             g_ScenarioState.sub_step = 5;
@@ -434,7 +441,8 @@ MATCH s32 Scene_TriggerBeacon(void) {
         g_ScenarioState.sub_step = 0;
         g_ScenarioState.step     = 15;
         return 1;
-    } else if (SYS_TestFlag(g_SaveData.scene_event_flags, 5) == 0 || SYS_TestFlag(g_SaveData.scene_event_flags, 6) == 0) {
+    } else if (SYS_TestFlag(g_SaveData.scene_event_flags, 5) == 0 ||
+               SYS_TestFlag(g_SaveData.scene_event_flags, 6) == 0) {
         Game_SetScriptActive();
         g_ScriptVars[0]          = 0;
         g_ScriptVars[1]          = 0;

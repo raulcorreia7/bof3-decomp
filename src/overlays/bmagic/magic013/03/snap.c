@@ -221,7 +221,9 @@ MATCH static void BMagic_SnapUpperMatrix(void) {
             break;
     }
     rot.vz = 0;
-    setVector(&pos, (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (SELF(PartyMember)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -(COORD_INT(SELF(PartyMember)->pos.z) + 0x20) / 2);
+    setVector(&pos, (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN,
+              (SELF(PartyMember)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN,
+              -(COORD_INT(SELF(PartyMember)->pos.z) + 0x20) / 2);
     RotTransMatrix(&pos, matrix, &flags);
     Camera_SetModelMatrix(&rot, &matrix);
 }
@@ -363,8 +365,10 @@ MATCH static void BMagic_SnapSparkDraw(void) {
     setVector(&g_ScratchPadVectors[0], (u32)rsin(0) >> 8, (u32)rcos(0) >> 8, 0);
     setVector(&g_ScratchPadVectors[1], (u32)rsin(DEG(120)) >> 8, (u32)rcos(DEG(120)) >> 8, 0);
     setVector(&g_ScratchPadVectors[2], (u32)rsin(DEG(240)) >> 8, (u32)rcos(DEG(240)) >> 8, 0);
-    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
-    setRGB0(prim, RANDOM_MASK(0xF) * SELF(PartyMember)->arg.count, RANDOM_MASK(0xF) * SELF(PartyMember)->arg.count, RANDOM_MASK(0xF) * SELF(PartyMember)->arg.count);
+    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                  (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+    setRGB0(prim, RANDOM_MASK(0xF) * SELF(PartyMember)->arg.count, RANDOM_MASK(0xF) * SELF(PartyMember)->arg.count,
+            RANDOM_MASK(0xF) * SELF(PartyMember)->arg.count);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_F3));
 }
 
@@ -373,13 +377,16 @@ MATCH static void BMagic_SnapSparkDraw(void) {
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* D_801EEC04 */
-static const BMagicSnapStepHandlers s_BMagicSnapStepHandlers = {{BMagic_SnapStart, Effect_Pause, BMagic_SnapBuff, Effect_StartOnZeroTick}};
+static const BMagicSnapStepHandlers s_BMagicSnapStepHandlers = {
+    {BMagic_SnapStart, Effect_Pause, BMagic_SnapBuff, Effect_StartOnZeroTick}
+};
 
 /* D_801F03BC */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_SnapWaveUpdate};
 
 /* D_801F03C0 */
-static Callback s_BMagicSnapWaveStepHandlers[5] = {BMagic_SnapWaveStart, Effect_CountUpWorkByteAndStep, BMagic_SnapWaveBurst, BMagic_SnapWaveSwing, BMagic_SnapWaveEnd};
+static Callback s_BMagicSnapWaveStepHandlers[5] = {BMagic_SnapWaveStart, Effect_CountUpWorkByteAndStep,
+                                                   BMagic_SnapWaveBurst, BMagic_SnapWaveSwing, BMagic_SnapWaveEnd};
 
 /* D_801F03D4 */
 u8 g_BMagicSnapWaveAngles[8] = {16, 8, 0, 24, 248, 253, 30, 128};

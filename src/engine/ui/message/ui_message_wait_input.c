@@ -8,5 +8,6 @@ MATCH void UI_MessageWaitInput(void) {
         g_UIMessageState.step++;
     }
     /* FAKE: retail reads D_8014833A as u8. */
-    UI_MessageDrawWaitMarker((g_UIMessageWindow.origin.x + ((*(u8*)D_8014833A) >> 1) - 0xE), (g_UIMessageWindow.cue_counter + (g_UIMessageWindow.text.y + 0xC)));
+    UI_MessageDrawWaitMarker((g_UIMessageWindow.origin.x + ((*(u8*)D_8014833A) >> 1) - 0xE),
+                             (g_UIMessageWindow.cue_counter + (g_UIMessageWindow.text.y + 0xC)));
 }

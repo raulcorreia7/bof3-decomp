@@ -58,14 +58,16 @@ MATCH void Scene_BeydTrainingRun(void) {
             g_ScenarioState.sub_step = 0xB;
             SYS_SetFlag(g_SceneFlags, 0x1A);
             SYS_SetFlag(g_SceneFlags, 0x1B);
-            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60), AREA_ENTRY_MAP_LOADING | FACING_UP);
+            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP);
             g_GamePrevSelection = 0x3C;
             break;
         case 14:
             g_ScriptVars[2]          = 2;
             g_ScenarioState.sub_step = 0xF;
             SYS_SetFlag(g_SceneFlags, 0x17);
-            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             break;
         case 18:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -145,7 +147,8 @@ MATCH void Scene_BeydTrainingRun(void) {
             g_ScriptVars[2]          = 2;
             g_ScenarioState.sub_step = 0x21;
             SYS_SetFlag(g_SceneFlags, 0x17);
-            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             break;
         case 35:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -174,7 +177,8 @@ MATCH void Scene_BeydTrainingRun(void) {
             g_ScriptVars[2]          = 2;
             SYS_SetFlag(g_SceneFlags, 0x1A);
             SYS_SetFlag(g_SceneFlags, 0x1B);
-            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60), AREA_ENTRY_MAP_LOADING | FACING_UP);
+            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP);
             g_GamePrevSelection = 0x3C;
             break;
         case 50:

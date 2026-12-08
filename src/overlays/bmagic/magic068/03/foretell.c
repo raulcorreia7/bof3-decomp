@@ -351,12 +351,15 @@ MATCH static void BMagic_ForetellOrbDraw(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
-    setXY4(prim, SELF(PartyMember)->screen_x.value - 12, SELF(PartyMember)->screen_y.value - 12, SELF(PartyMember)->screen_x.value + 12, SELF(PartyMember)->screen_y.value - 12,
-           SELF(PartyMember)->screen_x.value - 12, SELF(PartyMember)->screen_y.value + 12, SELF(PartyMember)->screen_x.value + 12, SELF(PartyMember)->screen_y.value + 12);
+    setXY4(prim, SELF(PartyMember)->screen_x.value - 12, SELF(PartyMember)->screen_y.value - 12,
+           SELF(PartyMember)->screen_x.value + 12, SELF(PartyMember)->screen_y.value - 12,
+           SELF(PartyMember)->screen_x.value - 12, SELF(PartyMember)->screen_y.value + 12,
+           SELF(PartyMember)->screen_x.value + 12, SELF(PartyMember)->screen_y.value + 12);
     PSX_SET_NEUTRAL_RGB(prim);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
     prim->clut  = GetClut(0, 480);
-    setUV4(prim, SELF(PartyMember)->param.timer, 36, SELF(PartyMember)->param.timer + 11, 36, SELF(PartyMember)->param.timer, 46, SELF(PartyMember)->param.timer + 11, 46);
+    setUV4(prim, SELF(PartyMember)->param.timer, 36, SELF(PartyMember)->param.timer + 11, 36,
+           SELF(PartyMember)->param.timer, 46, SELF(PartyMember)->param.timer + 11, 46);
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_FT4));
 }
 

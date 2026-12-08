@@ -148,8 +148,9 @@ MATCH static void Area_DrawRingCone(s32 tint) {
             g_ScratchPadVectors[3].vx = (u16)g_ScratchPad.screen[0] + (rsin((row + 1) << 8) >> 8) * D_801F4150[i + 1];
             g_ScratchPadVectors[3].vy = (u16)g_ScratchPad.screen[1] + (rcos((row + 1) << 8) >> 8) * D_801F4150[i + 1];
             g_ScratchPadVectors[3].vz = -(D_801F415C[i + 1] << 5);
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&quad->x0, (long*)&quad->x1, (long*)&quad->x2, (long*)&quad->x3,
-                          &p, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&quad->x0, (long*)&quad->x1, (long*)&quad->x2,
+                          (long*)&quad->x3, &p, &flag);
             setUV4(quad, 0xB0, 0x20, 0xCF, 0x20, 0xB0, 0x3F, 0xCF, 0x3F);
             quad->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 320, 256);
             quad->clut  = getClut(0, 485);
@@ -157,7 +158,8 @@ MATCH static void Area_DrawRingCone(s32 tint) {
             setRGB1(quad, D_801F412C[i], D_801F412C[i], D_801F412C[i]);
             setRGB2(quad, D_801F412C[i + 1], D_801F412C[i + 1], D_801F412C[i + 1]);
             setRGB3(quad, D_801F412C[i + 1], D_801F412C[i + 1], D_801F412C[i + 1]);
-            Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, (s8)D_801F4168[row], sizeof(POLY_GT4));
+            Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, (s8)D_801F4168[row],
+                             sizeof(POLY_GT4));
 
             /* The back quad reuses the projected corners and texture with its own palette and blend mode. */
             back = GFX_CURSOR(POLY_GT4);
@@ -195,14 +197,17 @@ MATCH static void Area_DrawRingCone(s32 tint) {
             quad = GFX_CURSOR(POLY_GT4);
             SetPolyFT4(((POLY_FT4*)quad));
             SetShadeTex(((POLY_FT4*)quad), 0);
-            setXY4(((POLY_FT4*)quad), (u16)g_ScratchPad.screen[6] - size, (u16)g_ScratchPad.screen[7] - size, (u16)g_ScratchPad.screen[6] + size, (u16)g_ScratchPad.screen[7] - size,
-                   (u16)g_ScratchPad.screen[6] - size, (u16)g_ScratchPad.screen[7] + size, (u16)g_ScratchPad.screen[6] + size, (u16)g_ScratchPad.screen[7] + size);
+            setXY4(((POLY_FT4*)quad), (u16)g_ScratchPad.screen[6] - size, (u16)g_ScratchPad.screen[7] - size,
+                   (u16)g_ScratchPad.screen[6] + size, (u16)g_ScratchPad.screen[7] - size,
+                   (u16)g_ScratchPad.screen[6] - size, (u16)g_ScratchPad.screen[7] + size,
+                   (u16)g_ScratchPad.screen[6] + size, (u16)g_ScratchPad.screen[7] + size);
             PSX_SET_SEMI_TRANSPARENT(((POLY_FT4*)quad));
             setUV4(((POLY_FT4*)quad), 0xE0, 0x30, 0xFF, 0x30, 0xE0, 0x4F, 0xFF, 0x4F);
             ((POLY_FT4*)quad)->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
             setRGB0(((POLY_FT4*)quad), tint, tint, tint / 2);
             ((POLY_FT4*)quad)->clut = getClut(160, 483);
-            Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, (s8)(D_801F4168[row] + 1), sizeof(POLY_FT4));
+            Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, (s8)(D_801F4168[row] + 1),
+                             sizeof(POLY_FT4));
         }
     }
 }
@@ -250,7 +255,8 @@ MATCH void func_801F38C0(void) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY4(prim, -0x80 - size[i], size[i] - 0x80, 0x80 - size[i], size[i] - 0x80, -0x80 - size[i], size[i] + 0x80, 0x80 - size[i], size[i] + 0x80);
+        setXY4(prim, -0x80 - size[i], size[i] - 0x80, 0x80 - size[i], size[i] - 0x80, -0x80 - size[i], size[i] + 0x80,
+               0x80 - size[i], size[i] + 0x80);
         setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
         setRGB0(prim, shade[i], shade[i], shade[i]);
         prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
@@ -261,7 +267,8 @@ MATCH void func_801F38C0(void) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY4(prim, 0x80 - size[i], size[i] - 0x80, 0x180 - size[i], size[i] - 0x80, 0x80 - size[i], size[i] + 0x80, 0x180 - size[i], size[i] + 0x80);
+        setXY4(prim, 0x80 - size[i], size[i] - 0x80, 0x180 - size[i], size[i] - 0x80, 0x80 - size[i], size[i] + 0x80,
+               0x180 - size[i], size[i] + 0x80);
         setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
         setRGB0(prim, shade[i], shade[i], shade[i]);
         prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
@@ -272,7 +279,8 @@ MATCH void func_801F38C0(void) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY4(prim, -0x80 - size[i], size[i] + 0x80, 0x80 - size[i], size[i] + 0x80, -0x80 - size[i], size[i] + 0x180, 0x80 - size[i], size[i] + 0x180);
+        setXY4(prim, -0x80 - size[i], size[i] + 0x80, 0x80 - size[i], size[i] + 0x80, -0x80 - size[i], size[i] + 0x180,
+               0x80 - size[i], size[i] + 0x180);
         setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
         setRGB0(prim, shade[i], shade[i], shade[i]);
         prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
@@ -283,7 +291,8 @@ MATCH void func_801F38C0(void) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY4(prim, 0x80 - size[i], size[i] + 0x80, 0x180 - size[i], size[i] + 0x80, 0x80 - size[i], size[i] + 0x180, 0x180 - size[i], size[i] + 0x180);
+        setXY4(prim, 0x80 - size[i], size[i] + 0x80, 0x180 - size[i], size[i] + 0x80, 0x80 - size[i], size[i] + 0x180,
+               0x180 - size[i], size[i] + 0x180);
         setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
         setRGB0(prim, shade[i], shade[i], shade[i]);
         prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
@@ -317,4 +326,5 @@ MATCH void Area_SetSceneMode1(void) {
 }
 
 /* D_801F4138 */
-Callback g_AreaStepHandlers[6] = {func_801F2C48, func_801F2CA4, Area_RingRise, Area_RingHold, Area_RingFade, Area_RingClose};
+Callback g_AreaStepHandlers[6] = {func_801F2C48, func_801F2CA4, Area_RingRise,
+                                  Area_RingHold, Area_RingFade, Area_RingClose};

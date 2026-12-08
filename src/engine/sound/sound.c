@@ -28,14 +28,14 @@ MATCH void SND_Init(void) {
     g_SelectionEffectVoices[5] = -1;
     g_SelectionEffectVoices[6] = -1;
     SND_SeqInstallFuncs();
-    D_8018B410                          = 0xFFFF;
-    D_8018B414                          = 3;
-    D_80148A04                          = 0x7FF;
-    D_80148A06                          = 0x7FF;
-    D_8018B418                          = 0x7FF;
-    D_8018B41A                          = 0x7FF;
-    voice                               = &g_SndReservedVoiceAttr.voice;
-    *voice                              = (SPU_16CH | SPU_17CH | SPU_18CH | SPU_19CH | SPU_20CH | SPU_21CH | SPU_22CH | SPU_23CH);
+    D_8018B410 = 0xFFFF;
+    D_8018B414 = 3;
+    D_80148A04 = 0x7FF;
+    D_80148A06 = 0x7FF;
+    D_8018B418 = 0x7FF;
+    D_8018B41A = 0x7FF;
+    voice      = &g_SndReservedVoiceAttr.voice;
+    *voice     = (SPU_16CH | SPU_17CH | SPU_18CH | SPU_19CH | SPU_20CH | SPU_21CH | SPU_22CH | SPU_23CH);
     g_SndReservedVoiceAttr.mask         = SPU_VOICE_VOLL | SPU_VOICE_VOLR;
     D_80148A0C                          = 0x3FFF;
     D_80148A0E                          = 0x3FFF;
@@ -409,25 +409,29 @@ MATCH void SND_SEPlay(u16 se_id) {
             return;
         }
         g_SndSELayer3KeyedVoice =
-            SsUtKeyOnV(g_SndSELayer3SPUVoice, g_SndSEVABId, g_SndSELayer3Program, g_SndSELayer3Tone, g_SndSELayer3Note, g_SndSELayer3Fine, g_SndSELayer3VolumeL, g_SndSELayer3VolumeR);
+            SsUtKeyOnV(g_SndSELayer3SPUVoice, g_SndSEVABId, g_SndSELayer3Program, g_SndSELayer3Tone, g_SndSELayer3Note,
+                       g_SndSELayer3Fine, g_SndSELayer3VolumeL, g_SndSELayer3VolumeR);
         if (g_SndSEUseVolume == 0x80) {
             SsUtSetDetVVol(g_SndSELayer3KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
         }
     initial_mode2:
         g_SndSELayer2KeyedVoice =
-            SsUtKeyOnV(g_SndSELayer2SPUVoice, g_SndSEVABId, g_SndSELayer2Program, g_SndSELayer2Tone, g_SndSELayer2Note, g_SndSELayer2Fine, g_SndSELayer2VolumeL, g_SndSELayer2VolumeR);
+            SsUtKeyOnV(g_SndSELayer2SPUVoice, g_SndSEVABId, g_SndSELayer2Program, g_SndSELayer2Tone, g_SndSELayer2Note,
+                       g_SndSELayer2Fine, g_SndSELayer2VolumeL, g_SndSELayer2VolumeR);
         if (g_SndSEUseVolume == 0x80) {
             SsUtSetDetVVol(g_SndSELayer2KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
         }
     initial_mode1:
         g_SndSELayer1KeyedVoice =
-            SsUtKeyOnV(g_SndSELayer1SPUVoice, g_SndSEVABId, g_SndSELayer1Program, g_SndSELayer1Tone, g_SndSELayer1Note, g_SndSELayer1Fine, g_SndSELayer1VolumeL, g_SndSELayer1VolumeR);
+            SsUtKeyOnV(g_SndSELayer1SPUVoice, g_SndSEVABId, g_SndSELayer1Program, g_SndSELayer1Tone, g_SndSELayer1Note,
+                       g_SndSELayer1Fine, g_SndSELayer1VolumeL, g_SndSELayer1VolumeR);
         if (g_SndSEUseVolume == 0x80) {
             SsUtSetDetVVol(g_SndSELayer1KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
         }
     initial_mode0:
         g_SndSELayer0KeyedVoice =
-            SsUtKeyOnV(g_SndSELayer0SPUVoice, g_SndSEVABId, g_SndSELayer0Program, g_SndSELayer0Tone, g_SndSELayer0Note, g_SndSELayer0Fine, g_SndSELayer0VolumeL, g_SndSELayer0VolumeR);
+            SsUtKeyOnV(g_SndSELayer0SPUVoice, g_SndSEVABId, g_SndSELayer0Program, g_SndSELayer0Tone, g_SndSELayer0Note,
+                       g_SndSELayer0Fine, g_SndSELayer0VolumeL, g_SndSELayer0VolumeR);
         if (g_SndSEUseVolume == 0x80) {
             SsUtSetDetVVol(g_SndSELayer0KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
         }
@@ -464,25 +468,29 @@ MATCH void SND_SEPlay(u16 se_id) {
 
 queue_special3:
     g_SndSELayer3KeyedVoice =
-        SsUtKeyOnV(g_SndSELayer3SPUVoice, g_SndSEVABId, g_SndSELayer3Program, g_SndSELayer3Tone, g_SndSELayer3Note, g_SndSELayer3Fine, g_SndSELayer3VolumeL, g_SndSELayer3VolumeR);
+        SsUtKeyOnV(g_SndSELayer3SPUVoice, g_SndSEVABId, g_SndSELayer3Program, g_SndSELayer3Tone, g_SndSELayer3Note,
+                   g_SndSELayer3Fine, g_SndSELayer3VolumeL, g_SndSELayer3VolumeR);
     if (g_SndSEUseVolume == 0x80) {
         SsUtSetDetVVol(g_SndSELayer3KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
     }
 queue_special2:
     g_SndSELayer2KeyedVoice =
-        SsUtKeyOnV(g_SndSELayer2SPUVoice, g_SndSEVABId, g_SndSELayer2Program, g_SndSELayer2Tone, g_SndSELayer2Note, g_SndSELayer2Fine, g_SndSELayer2VolumeL, g_SndSELayer2VolumeR);
+        SsUtKeyOnV(g_SndSELayer2SPUVoice, g_SndSEVABId, g_SndSELayer2Program, g_SndSELayer2Tone, g_SndSELayer2Note,
+                   g_SndSELayer2Fine, g_SndSELayer2VolumeL, g_SndSELayer2VolumeR);
     if (g_SndSEUseVolume == 0x80) {
         SsUtSetDetVVol(g_SndSELayer2KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
     }
 queue_special1:
     g_SndSELayer1KeyedVoice =
-        SsUtKeyOnV(g_SndSELayer1SPUVoice, g_SndSEVABId, g_SndSELayer1Program, g_SndSELayer1Tone, g_SndSELayer1Note, g_SndSELayer1Fine, g_SndSELayer1VolumeL, g_SndSELayer1VolumeR);
+        SsUtKeyOnV(g_SndSELayer1SPUVoice, g_SndSEVABId, g_SndSELayer1Program, g_SndSELayer1Tone, g_SndSELayer1Note,
+                   g_SndSELayer1Fine, g_SndSELayer1VolumeL, g_SndSELayer1VolumeR);
     if (g_SndSEUseVolume == 0x80) {
         SsUtSetDetVVol(g_SndSELayer1KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
     }
 queue_special0:
     g_SndSELayer0KeyedVoice =
-        SsUtKeyOnV(g_SndSELayer0SPUVoice, g_SndSEVABId, g_SndSELayer0Program, g_SndSELayer0Tone, g_SndSELayer0Note, g_SndSELayer0Fine, g_SndSELayer0VolumeL, g_SndSELayer0VolumeR);
+        SsUtKeyOnV(g_SndSELayer0SPUVoice, g_SndSEVABId, g_SndSELayer0Program, g_SndSELayer0Tone, g_SndSELayer0Note,
+                   g_SndSELayer0Fine, g_SndSELayer0VolumeL, g_SndSELayer0VolumeR);
     if (g_SndSEUseVolume == 0x80) {
         SsUtSetDetVVol(g_SndSELayer0KeyedVoice, g_SndSEVolumeR, g_SndSEVolumeR);
     }
@@ -516,25 +524,29 @@ queue_standard23:
             return;
         }
         g_SndSELayer3KeyedVoice =
-            SsUtKeyOnV(g_SndSELayer3SPUVoice, g_SndSEVABId, g_SndSELayer3Program, g_SndSELayer3Tone, g_SndSELayer3Note, g_SndSELayer3Fine, g_SndSELayer3VolumeL, g_SndSELayer3VolumeR);
+            SsUtKeyOnV(g_SndSELayer3SPUVoice, g_SndSEVABId, g_SndSELayer3Program, g_SndSELayer3Tone, g_SndSELayer3Note,
+                       g_SndSELayer3Fine, g_SndSELayer3VolumeL, g_SndSELayer3VolumeR);
         if (g_SndSEUseVolume == 0x80) {
             SsUtSetDetVVol(g_SndSELayer3KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
         }
     }
     g_SndSELayer2KeyedVoice =
-        SsUtKeyOnV(g_SndSELayer2SPUVoice, g_SndSEVABId, g_SndSELayer2Program, g_SndSELayer2Tone, g_SndSELayer2Note, g_SndSELayer2Fine, g_SndSELayer2VolumeL, g_SndSELayer2VolumeR);
+        SsUtKeyOnV(g_SndSELayer2SPUVoice, g_SndSEVABId, g_SndSELayer2Program, g_SndSELayer2Tone, g_SndSELayer2Note,
+                   g_SndSELayer2Fine, g_SndSELayer2VolumeL, g_SndSELayer2VolumeR);
     if (g_SndSEUseVolume == 0x80) {
         SsUtSetDetVVol(g_SndSELayer2KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
     }
 queue_standard1:
     g_SndSELayer1KeyedVoice =
-        SsUtKeyOnV(g_SndSELayer1SPUVoice, g_SndSEVABId, g_SndSELayer1Program, g_SndSELayer1Tone, g_SndSELayer1Note, g_SndSELayer1Fine, g_SndSELayer1VolumeL, g_SndSELayer1VolumeR);
+        SsUtKeyOnV(g_SndSELayer1SPUVoice, g_SndSEVABId, g_SndSELayer1Program, g_SndSELayer1Tone, g_SndSELayer1Note,
+                   g_SndSELayer1Fine, g_SndSELayer1VolumeL, g_SndSELayer1VolumeR);
     if (g_SndSEUseVolume == 0x80) {
         SsUtSetDetVVol(g_SndSELayer1KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
     }
 queue_standard0:
     g_SndSELayer0KeyedVoice =
-        SsUtKeyOnV(g_SndSELayer0SPUVoice, g_SndSEVABId, g_SndSELayer0Program, g_SndSELayer0Tone, g_SndSELayer0Note, g_SndSELayer0Fine, g_SndSELayer0VolumeL, g_SndSELayer0VolumeR);
+        SsUtKeyOnV(g_SndSELayer0SPUVoice, g_SndSEVABId, g_SndSELayer0Program, g_SndSELayer0Tone, g_SndSELayer0Note,
+                   g_SndSELayer0Fine, g_SndSELayer0VolumeL, g_SndSELayer0VolumeR);
     if (g_SndSEUseVolume == 0x80) {
         SsUtSetDetVVol(g_SndSELayer0KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
     }
@@ -855,7 +867,8 @@ MATCH void SND_BGMPlay(s32 selection_id, s32 cue_level, s32 cue_shape) {
 /* func_80161CD0 */
 MATCH void SND_BGMFadeOut(u8 selection_id, s32 cue_level, s32 cue_shape) {
     if (selection_id != GAME_NONE) {
-        SND_SeqFadeOut(g_BGMTracks[selection_id].sep_slot, g_BGMTracks[selection_id].sequence, cue_level & BYTE_MASK, cue_shape & BYTE_MASK);
+        SND_SeqFadeOut(g_BGMTracks[selection_id].sep_slot, g_BGMTracks[selection_id].sequence, cue_level & BYTE_MASK,
+                       cue_shape & BYTE_MASK);
     }
 }
 

@@ -208,7 +208,8 @@ MATCH void func_801F4B80(void) {
         case 12:
             if (g_ScriptVars[3] == 0x28) {
                 if (g_SaveData.scene_event.selection == 0) {
-                    Game_RequestAreaChange(AREA_ID_BLACK_SHIP, TO_COORD(51), TO_COORD(71), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
+                    Game_RequestAreaChange(AREA_ID_BLACK_SHIP, TO_COORD(51), TO_COORD(71),
+                                           AREA_ENTRY_MAP_LOADING | FACING_LEFT);
                 } else {
                     Game_RequestAreaChange(AREA_ID_BLACK_SHIP, TO_COORD(8), TO_COORD(34), AREA_ENTRY_MAP_LOADING | 8);
                 }

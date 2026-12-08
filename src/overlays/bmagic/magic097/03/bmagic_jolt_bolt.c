@@ -38,7 +38,8 @@ MATCH void BMagic_JoltBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask)
         g_ScratchPadVectors[3].vx    = 0;
         g_ScratchPadVectors[3].vy    = g_ScratchPadVectors[0].vy - g_ScratchPad.cells.halves[5];
         g_ScratchPadVectors[3].vz    = g_ScratchPadVectors[0].vz;
-        setVector(&g_ScratchPadVectors[0], 0, FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]), -(i << 6));
+        setVector(&g_ScratchPadVectors[0], 0,
+                  FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]), -(i << 6));
         g_ScratchPadVectors[1].vx = 0;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[0].vy - g_ScratchPad.cells.halves[6];
         g_ScratchPadVectors[1].vz = -(i << 6);
@@ -53,8 +54,9 @@ MATCH void BMagic_JoltBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask)
             setRGB2(prim, 1, 1, 1);
             setRGB3(prim, 1, 1, 1);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy -= g_ScratchPad.cells.halves[6];
@@ -71,8 +73,9 @@ MATCH void BMagic_JoltBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask)
             setRGB2(prim, 1, 1, 1);
             setRGB3(prim, 1, 1, 1);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy += g_ScratchPad.cells.halves[6] * 2;
@@ -89,8 +92,9 @@ MATCH void BMagic_JoltBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask)
             setRGB2(prim, 1, 1, 1);
             setRGB3(prim, 1, 1, 1);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy += g_ScratchPad.cells.halves[6] * 2;
@@ -107,8 +111,9 @@ MATCH void BMagic_JoltBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask)
             setRGB2(prim, 1, 1, 1);
             setRGB3(prim, 1, 1, 1);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         g_ScratchPadVectors[0].vy -= g_ScratchPad.cells.halves[6] * 3;
     }
@@ -145,7 +150,8 @@ MATCH static void BMagic_JoltDrawArc(s16 band_height, s16 radius, u16 jitter_mas
         g_ScratchPadVectors[3].vx = 0;
         g_ScratchPadVectors[3].vy = g_ScratchPadVectors[0].vy - band_height;
         g_ScratchPadVectors[3].vz = g_ScratchPadVectors[0].vz;
-        setVector(&g_ScratchPadVectors[0], 0, FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]), -(i << 6));
+        setVector(&g_ScratchPadVectors[0], 0,
+                  FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]), -(i << 6));
         g_ScratchPadVectors[1].vx = 0;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[0].vy - band_height;
         g_ScratchPadVectors[1].vz = -(i << 6);
@@ -160,8 +166,9 @@ MATCH static void BMagic_JoltDrawArc(s16 band_height, s16 radius, u16 jitter_mas
             setRGB2(prim, 1, 1, 1);
             setRGB3(prim, 1, 1, 1);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy -= band_height;
@@ -179,8 +186,9 @@ MATCH static void BMagic_JoltDrawArc(s16 band_height, s16 radius, u16 jitter_mas
             setRGB2(prim, 1, 1, g_ScratchPad.cells.halves[3]);
             setRGB3(prim, 1, 1, 1);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy += band_height * 2;
@@ -198,8 +206,9 @@ MATCH static void BMagic_JoltDrawArc(s16 band_height, s16 radius, u16 jitter_mas
             setRGB2(prim, 1, 1, g_ScratchPad.cells.halves[3]);
             setRGB3(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy += band_height;
@@ -217,8 +226,9 @@ MATCH static void BMagic_JoltDrawArc(s16 band_height, s16 radius, u16 jitter_mas
             setRGB2(prim, 1, 1, 1);
             setRGB3(prim, 1, 1, g_ScratchPad.cells.halves[3]);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         g_ScratchPadVectors[0].vy -= band_height * 2;
     }

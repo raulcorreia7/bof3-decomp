@@ -22,11 +22,15 @@ MATCH u8 func_801B0E44(void) {
     divisor            = g_RouteSpeedScale[g_Game.current->u.field.counter.unsigned_value];
     SELF(Actor)->timer = (u8)(SELF(Actor)->timer / (u32)(divisor & BYTE_MASK));
     if (SELF(Actor)->voice_flags.scene_flag == 0) {
-        g_ScratchPad.cells.words[2] = SELF(Actor)->pos.x.fixed + g_FacingOffsets[SELF(Actor)->direction].x * divisor * SELF(Actor)->timer;
-        g_ScratchPad.cells.words[3] = SELF(Actor)->pos.y.fixed + g_FacingOffsets[SELF(Actor)->direction].y * divisor * SELF(Actor)->timer;
+        g_ScratchPad.cells.words[2] =
+            SELF(Actor)->pos.x.fixed + g_FacingOffsets[SELF(Actor)->direction].x * divisor * SELF(Actor)->timer;
+        g_ScratchPad.cells.words[3] =
+            SELF(Actor)->pos.y.fixed + g_FacingOffsets[SELF(Actor)->direction].y * divisor * SELF(Actor)->timer;
     } else {
-        g_ScratchPad.cells.words[2] = SELF(Actor)->pos.x.fixed + g_FacingOffsets[SELF(Actor)->direction].x * divisor * SELF(Actor)->timer * 2;
-        g_ScratchPad.cells.words[3] = SELF(Actor)->pos.y.fixed + g_FacingOffsets[SELF(Actor)->direction].y * divisor * SELF(Actor)->timer * 2;
+        g_ScratchPad.cells.words[2] =
+            SELF(Actor)->pos.x.fixed + g_FacingOffsets[SELF(Actor)->direction].x * divisor * SELF(Actor)->timer * 2;
+        g_ScratchPad.cells.words[3] =
+            SELF(Actor)->pos.y.fixed + g_FacingOffsets[SELF(Actor)->direction].y * divisor * SELF(Actor)->timer * 2;
     }
     if (g_GameStateIndex != GAME_REQUEST_SCENE_CAMERA) {
         Coord step_x = {g_ScratchPad.cells.words[2]};
@@ -51,8 +55,12 @@ MATCH u8 func_801B0E44(void) {
             func_801B13BC();
             if (g_ScratchPad.cells.bytes[0] != 0) {
                 if ((s16)height >= 0x41) {
-                    if (!(Area_RequestLinkAtCell(g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[3]) & BYTE_MASK) && (g_Self == (void*)g_Game.members)) {
-                        if (Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)) & BYTE_MASK) {
+                    if (!(Area_RequestLinkAtCell(g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[3]) &
+                          BYTE_MASK) &&
+                        (g_Self == (void*)g_Game.members)) {
+                        if (Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x),
+                                                COORD_INT(g_Game.members[0].pos.y)) &
+                            BYTE_MASK) {
                             SND_SEPlay(D_801CD0F4[g_ScratchPad.cells.bytes[1]]);
                             Script_Request((SELF(Actor)->direction >> 1) + 0x10);
                         } else {
@@ -69,7 +77,8 @@ MATCH u8 func_801B0E44(void) {
                 diff = COORD_INT(SELF(Actor)->pos.z) - (s16)height;
                 diff = ABS(diff);
                 if (diff >= 0x81) {
-                    if (!(Area_RequestLinkAtCell(g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[3]) & BYTE_MASK)) {
+                    if (!(Area_RequestLinkAtCell(g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[3]) &
+                          BYTE_MASK)) {
                         g_GameStateIndex = GAME_REQUEST_AREA_CHANGE;
                     }
                     g_AreaCameraSpeed = 0;

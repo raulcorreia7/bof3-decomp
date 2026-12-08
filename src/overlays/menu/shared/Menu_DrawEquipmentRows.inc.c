@@ -16,7 +16,8 @@ MATCH static void Menu_DrawItemRow(s32 x0, s32 y0, s32 item, s32 selection) {
     mode       = selection & BYTE_MASK;
     palette    = (u8)((0u - (u32)(mode != 0)) & 7);
     item_index = item & BYTE_MASK;
-    UI_WindowDrawOutline((s16)(x0 + 2), (s16)(y0 + 2), 0x86, 0x2A, UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
+    UI_WindowDrawOutline((s16)(x0 + 2), (s16)(y0 + 2), 0x86, 0x2A,
+                         UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
     row_off = item_index * PARTY_RECORD_STRIDE;
     stats   = (Stats*)((u8*)&g_SaveData.characters[0].stats + row_off);
     TEXT_Format(g_UITextFormatBuffer, g_MenuStatFormat, stats->power);
@@ -33,7 +34,8 @@ MATCH static void Menu_DrawItemRow(s32 x0, s32 y0, s32 item, s32 selection) {
     UI_TextDraw((s16)(x0 + 5), (s16)(y0 + 16), (s32)palette, 4U, &g_MenuStatLabels[6]);
     UI_TextDraw((s16)(x0 + 75), (s16)(y0 + 3), (s32)palette, 4U, &g_MenuStatLabels[12]);
     UI_TextDraw((s16)(x0 + 75), (s16)(y0 + 16), (s32)palette, 4U, &g_MenuStatLabels[18]);
-    UI_WindowDrawOutline((s16)(x0 + 0x33), (s16)(y0 + 0x2E), 0x56, 0x14, UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
+    UI_WindowDrawOutline((s16)(x0 + 0x33), (s16)(y0 + 0x2E), 0x56, 0x14,
+                         UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
     icon_x = (x0 + 0x36) & HALF_MASK;
     Menu_DrawIcon(icon_x, (y0 + 0x30) & HALF_MASK, 4U, mode);
     TEXT_Format(g_UITextFormatBuffer, g_MenuZennyFormat, (s32)g_SaveData.characters[item_index].exp);
@@ -69,15 +71,18 @@ MATCH static void Menu_DrawEquipment(s32 origin_x, s32 origin_y, s32 index, s32 
     selected     = selection & BYTE_MASK;
     palette      = selected ? UI_TEXT_DIM : UI_TEXT_NORMAL;
     record_index = index;
-    UI_WindowDrawOutline((s16)(x + 2), (s16)(y + 0x44), 0x87, 0x58, UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
+    UI_WindowDrawOutline((s16)(x + 2), (s16)(y + 0x44), 0x87, 0x58,
+                         UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
     icon_x = (s16)(x + 0xF);
     record = &g_SaveData.characters[record_index];
     UI_TextDraw(icon_x, (s16)(y + 70), palette, MENU_EQUIPMENT_NAME_LENGTH, (u8*)(&g_Weapons[record->equip.weapon]));
     UI_TextDraw(icon_x, (s16)(y + 83), palette, MENU_EQUIPMENT_NAME_LENGTH, (u8*)(&g_Armors[record->equip.shield]));
     UI_TextDraw(icon_x, (s16)(y + 96), palette, MENU_EQUIPMENT_NAME_LENGTH, (u8*)(&g_Armors[record->equip.helmet]));
     UI_TextDraw(icon_x, (s16)(y + 109), palette, MENU_EQUIPMENT_NAME_LENGTH, (u8*)(&g_Armors[record->equip.armor]));
-    UI_TextDraw(icon_x, (s16)(y + 129), palette, MENU_EQUIPMENT_NAME_LENGTH, (u8*)(&g_Accessories[record->equip.accessories[0]]));
-    UI_TextDraw(icon_x, (s16)(y + 142), palette, MENU_EQUIPMENT_NAME_LENGTH, (u8*)(&g_Accessories[record->equip.accessories[1]]));
+    UI_TextDraw(icon_x, (s16)(y + 129), palette, MENU_EQUIPMENT_NAME_LENGTH,
+                (u8*)(&g_Accessories[record->equip.accessories[0]]));
+    UI_TextDraw(icon_x, (s16)(y + 142), palette, MENU_EQUIPMENT_NAME_LENGTH,
+                (u8*)(&g_Accessories[record->equip.accessories[1]]));
     x = (x + 5) & HALF_MASK;
     UI_IconDraw(x, (y + 0x49) & HALF_MASK, 8, selected);
     UI_IconDraw(x, (y + 0x56) & HALF_MASK, 0xA, selected);
@@ -123,10 +128,12 @@ MATCH void Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle
 
     table = *(Formations*)g_MenuFormations;
     order = g_MenuFormationOrder;
-    UI_WindowDraw(x + 3, y + 3, MENU_FORMATION_WINDOW_WIDTH, MENU_FORMATION_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw(x + 3, y + 3, MENU_FORMATION_WINDOW_WIDTH, MENU_FORMATION_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN,
+                  g_SaveData.window_style);
 
     layout = &table.layouts[index];
-    UI_TextDrawString(x + FORMATION_PREVIEW_CENTER_X - layout->name_length * 4, y + FORMATION_PREVIEW_NAME_Y, 0, layout->name_length, layout->name);
+    UI_TextDrawString(x + FORMATION_PREVIEW_CENTER_X - layout->name_length * 4, y + FORMATION_PREVIEW_NAME_Y, 0,
+                      layout->name_length, layout->name);
 
     switch (index) {
         case 0:
@@ -144,15 +151,20 @@ MATCH void Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle
 
     /* Turn the arrow and the members by angle, x at twice the scale of y. */
     for (i = 0; i < ARRAY_COUNT(g_MenuFormationArrow); i++) {
-        g_MenuFormationArrowTurned[i][0] = (g_MenuFormationArrow[i][0] * rcos(angle) - g_MenuFormationArrow[i][1] * rsin(angle)) >> 11;
-        g_MenuFormationArrowTurned[i][1] = (g_MenuFormationArrow[i][0] * rsin(angle) + g_MenuFormationArrow[i][1] * rcos(angle)) >> 12;
+        g_MenuFormationArrowTurned[i][0] =
+            (g_MenuFormationArrow[i][0] * rcos(angle) - g_MenuFormationArrow[i][1] * rsin(angle)) >> 11;
+        g_MenuFormationArrowTurned[i][1] =
+            (g_MenuFormationArrow[i][0] * rsin(angle) + g_MenuFormationArrow[i][1] * rcos(angle)) >> 12;
     }
 
     poly = (POLY_G3*)g_GfxPrimCursor;
     SetPolyG3(poly);
-    setXY3(poly, x + FORMATION_PREVIEW_CENTER_X - 1 + g_MenuFormationArrowTurned[0][0], y + FORMATION_PREVIEW_CENTER_Y + g_MenuFormationArrowTurned[0][1],
-           x + FORMATION_PREVIEW_CENTER_X - 1 + g_MenuFormationArrowTurned[1][0], y + FORMATION_PREVIEW_CENTER_Y + g_MenuFormationArrowTurned[1][1],
-           x + FORMATION_PREVIEW_CENTER_X - 1 + g_MenuFormationArrowTurned[2][0], y + FORMATION_PREVIEW_CENTER_Y + g_MenuFormationArrowTurned[2][1]);
+    setXY3(poly, x + FORMATION_PREVIEW_CENTER_X - 1 + g_MenuFormationArrowTurned[0][0],
+           y + FORMATION_PREVIEW_CENTER_Y + g_MenuFormationArrowTurned[0][1],
+           x + FORMATION_PREVIEW_CENTER_X - 1 + g_MenuFormationArrowTurned[1][0],
+           y + FORMATION_PREVIEW_CENTER_Y + g_MenuFormationArrowTurned[1][1],
+           x + FORMATION_PREVIEW_CENTER_X - 1 + g_MenuFormationArrowTurned[2][0],
+           y + FORMATION_PREVIEW_CENTER_Y + g_MenuFormationArrowTurned[2][1]);
     poly->r0 = poly->g0 = g_MenuFormationArrowTurned[0][1] * 8 - 97;
     poly->b0            = 0;
     poly->r1 = poly->g1 = g_MenuFormationArrowTurned[1][1] * 8 - 97;
@@ -203,8 +215,9 @@ MATCH void Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle
 
     /* Each icon stands on its spot: the spot is the middle of the icon's bottom edge. */
     for (i = 0; i < members; i++) {
-        Menu_DrawPanelIcon(x + FORMATION_PREVIEW_CENTER_X + g_MenuFormationSpots[i][0] - 4, y + FORMATION_PREVIEW_CENTER_Y + g_MenuFormationSpots[i][1] - 8, (u8)(order.members[i] + 3), 0x1E,
-                           GetClut(16, STAGE_PALETTE_Y), shade[i]);
+        Menu_DrawPanelIcon(x + FORMATION_PREVIEW_CENTER_X + g_MenuFormationSpots[i][0] - 4,
+                           y + FORMATION_PREVIEW_CENTER_Y + g_MenuFormationSpots[i][1] - 8, (u8)(order.members[i] + 3),
+                           0x1E, GetClut(16, STAGE_PALETTE_Y), shade[i]);
     }
 
     UI_SpriteDrawRun(x, y, g_MenuFormationFrameLeft, 0);

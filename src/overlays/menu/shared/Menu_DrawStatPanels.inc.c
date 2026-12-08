@@ -17,7 +17,8 @@ MATCH void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index) {
 
     base = &g_SaveData.window_style;
     y15  = panel_x + 5;
-    UI_WindowDraw((s32)((u16)y15), (s32)((u16)(panel_y + 3)), MENU_STAT_WINDOW_WIDTH, MENU_STAT_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, (s32)base[0]);
+    UI_WindowDraw((s32)((u16)y15), (s32)((u16)(panel_y + 3)), MENU_STAT_WINDOW_WIDTH, MENU_STAT_WINDOW_HEIGHT,
+                  UI_WINDOW_STYLE_PLAIN, (s32)base[0]);
     xb        = panel_x + 0xB;
     y8        = panel_y + 8;
     /* FAKE: pointer local. The index product is materialised first and the `+0x16` in its own statement, so the constant lands on the base pointer's register instead of folding onto the index register; `base` is dead after this point, so base16 reuses it. */
@@ -81,8 +82,10 @@ MATCH void Menu_DrawEquipmentPanel(s16 x, s16 y, u8 record_index) {
 
     Menu_DrawFilledPanel(x, y, MENU_EQUIPMENT_PANEL_WIDTH, MENU_EQUIPMENT_PANEL_HEIGHT);
     record = &g_SaveData.characters[record_index];
-    UI_TextDraw((s16)(x + MENU_EQUIPMENT_CAPTION_X), (s16)(y + MENU_EQUIPMENT_CAPTION_Y), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_MenuLabelEquip);
-    UI_IconDrawCell(0, (s32)(u16)(x + MENU_EQUIPMENT_EMBLEM_X), (s32)(u16)(y + MENU_EQUIPMENT_EMBLEM_Y), MENU_EQUIPMENT_EMBLEM_SIZE, MENU_EQUIPMENT_EMBLEM_SIZE, GFX_COLOR_NEUTRAL);
+    UI_TextDraw((s16)(x + MENU_EQUIPMENT_CAPTION_X), (s16)(y + MENU_EQUIPMENT_CAPTION_Y), UI_TEXT_NORMAL,
+                TEXT_LENGTH_MAX, g_MenuLabelEquip);
+    UI_IconDrawCell(0, (s32)(u16)(x + MENU_EQUIPMENT_EMBLEM_X), (s32)(u16)(y + MENU_EQUIPMENT_EMBLEM_Y),
+                    MENU_EQUIPMENT_EMBLEM_SIZE, MENU_EQUIPMENT_EMBLEM_SIZE, GFX_COLOR_NEUTRAL);
 
     items[0] = &g_Weapons[record->equip.weapon];
     items[1] = &g_Armors[record->equip.shield];
@@ -93,7 +96,9 @@ MATCH void Menu_DrawEquipmentPanel(s16 x, s16 y, u8 record_index) {
 
     for (row = 0; row < MENU_EQUIPMENT_ROW_COUNT; row++) {
         row_y = (u16)(y + (row * MENU_EQUIPMENT_ROW_HEIGHT + MENU_EQUIPMENT_FIRST_ROW_Y));
-        UI_IconDraw((s32)(u16)(x + MENU_EQUIPMENT_ROW_ICON_X), (s32)(u16)(row_y + MENU_EQUIPMENT_ROW_ICON_DY), g_MenuEquipRowIcons[row], 0);
-        UI_TextDraw((s16)(x + MENU_EQUIPMENT_ROW_NAME_X), (s16)row_y, UI_TEXT_NORMAL, Game_ReadCommand((u8*)items[row]) & BYTE_MASK, (u8*)items[row]);
+        UI_IconDraw((s32)(u16)(x + MENU_EQUIPMENT_ROW_ICON_X), (s32)(u16)(row_y + MENU_EQUIPMENT_ROW_ICON_DY),
+                    g_MenuEquipRowIcons[row], 0);
+        UI_TextDraw((s16)(x + MENU_EQUIPMENT_ROW_NAME_X), (s16)row_y, UI_TEXT_NORMAL,
+                    Game_ReadCommand((u8*)items[row]) & BYTE_MASK, (u8*)items[row]);
     }
 }

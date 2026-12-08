@@ -50,11 +50,13 @@ MATCH static void Battle_SelectAttackEnemyTarget(void) {
         return;
     }
     if ((trigger & PADLright) != 0) {
-        g_BattleActorTurn->command.target = Battle_TargetNext(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
+        g_BattleActorTurn->command.target =
+            Battle_TargetNext(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     if ((trigger & PADLleft) != 0) {
-        g_BattleActorTurn->command.target = Battle_TargetPrev(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
+        g_BattleActorTurn->command.target =
+            Battle_TargetPrev(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
 }
@@ -81,11 +83,13 @@ MATCH static void Battle_SelectAttackPartyTarget(void) {
         return;
     }
     if ((trigger & PADLright) != 0) {
-        g_BattleActorTurn->command.target = Battle_TargetNext(Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
+        g_BattleActorTurn->command.target =
+            Battle_TargetNext(Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     if ((trigger & PADLleft) != 0) {
-        g_BattleActorTurn->command.target = Battle_TargetPrev(Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
+        g_BattleActorTurn->command.target =
+            Battle_TargetPrev(Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
 }
@@ -122,5 +126,10 @@ MATCH static void Battle_CancelAttack(void) {
 }
 
 /* D_800B43B8 */
-Callback g_BattleAttackCommandStepHandlers[7] = {Battle_ShowAttackName,          Battle_UpdateAttackCommandMode, Battle_StartAttackTarget, Battle_SelectAttackEnemyTarget,
-                                                 Battle_SelectAttackPartyTarget, Battle_ConfirmAttack,           Battle_CancelAttack};
+Callback g_BattleAttackCommandStepHandlers[7] = {Battle_ShowAttackName,
+                                                 Battle_UpdateAttackCommandMode,
+                                                 Battle_StartAttackTarget,
+                                                 Battle_SelectAttackEnemyTarget,
+                                                 Battle_SelectAttackPartyTarget,
+                                                 Battle_ConfirmAttack,
+                                                 Battle_CancelAttack};

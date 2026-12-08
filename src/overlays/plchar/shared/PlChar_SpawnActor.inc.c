@@ -5,13 +5,14 @@ MATCH void PlChar_SpawnActor(u8 type, s32 x, s32 y) {
 
     slot = Actor_FindFreeSpawned();
     if (slot != GAME_NONE) {
-        g_SpawnedActors[slot].header.flags     = ACTOR_FLAG_IN_USE;
-        g_SpawnedActors[slot].type             = 0x34;
-        g_SpawnedActors[slot].header.mode      = type;
-        g_SpawnedActors[slot].pos.x.fixed      = TO_COORD(x);
-        g_SpawnedActors[slot].pos.y.fixed      = TO_COORD(y);
-        COORD_INT(g_SpawnedActors[slot].pos.z) = Area_HeightSample(g_SpawnedActors[slot].pos.x.fixed, g_SpawnedActors[slot].pos.y.fixed) + 0x100;
-        g_SpawnedActors[slot].link             = 0;
+        g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
+        g_SpawnedActors[slot].type         = 0x34;
+        g_SpawnedActors[slot].header.mode  = type;
+        g_SpawnedActors[slot].pos.x.fixed  = TO_COORD(x);
+        g_SpawnedActors[slot].pos.y.fixed  = TO_COORD(y);
+        COORD_INT(g_SpawnedActors[slot].pos.z) =
+            Area_HeightSample(g_SpawnedActors[slot].pos.x.fixed, g_SpawnedActors[slot].pos.y.fixed) + 0x100;
+        g_SpawnedActors[slot].link = 0;
     }
 }
 

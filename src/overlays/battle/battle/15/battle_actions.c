@@ -114,7 +114,9 @@ MATCH void Battle_CommitCommand(s32 battler) {
     do {
         g_Battle.action_type = turn->command.type;
     } while (0);
-    if ((g_Game.members[(u8)battler].chr.status & STATUS_CONFUSED) || (g_Game.members[(u8)battler].u.turn.action_flags.value & (BATTLER_ACTION_CHARGING | BATTLER_ACTION_DRAGON_FORM_BERSERK)) ||
+    if ((g_Game.members[(u8)battler].chr.status & STATUS_CONFUSED) ||
+        (g_Game.members[(u8)battler].u.turn.action_flags.value &
+         (BATTLER_ACTION_CHARGING | BATTLER_ACTION_DRAGON_FORM_BERSERK)) ||
         (g_Game.members[(u8)battler].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED)) {
         if (Battle_CheckInfluenceTarget((u8)battler) != 0) {
             if (g_Game.members[(u8)battler].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED) {
@@ -202,7 +204,8 @@ after_retarget:
                             g_Battle.target_selector = Battle_PickRandomPartySlot((u8)battler);
                         } while (0);
                     } else {
-                        battle_flags += DECOMP_OFFSETOF(BattleState, target_selector) - DECOMP_OFFSETOF(BattleState, flags);
+                        battle_flags +=
+                            DECOMP_OFFSETOF(BattleState, target_selector) - DECOMP_OFFSETOF(BattleState, flags);
                         *battle_flags = battler;
                     }
                 } else if (g_Battle.living_enemy_count != 1) {
@@ -360,8 +363,9 @@ MATCH void Battle_StartHitEffect(void) {
     }
     work = SELF(PartyMember);
     if ((u32)work->slot < 3) {
-        current                        = g_Game.current;
-        g_BattleEffects[slot].screen_x = work->screen_x.value + (s8)g_BattlePanelOffsets[current->chr.character_id * 8 + work->facing * 2];
+        current = g_Game.current;
+        g_BattleEffects[slot].screen_x =
+            work->screen_x.value + (s8)g_BattlePanelOffsets[current->chr.character_id * 8 + work->facing * 2];
         panel_index                    = work->facing * 2 + current->chr.character_id * 8;
         g_BattleEffects[slot].screen_y = work->screen_y.value + (s8)g_BattlePanelOffsets[panel_index + 1];
         g_BattleEffects[slot].depth    = work->depth;

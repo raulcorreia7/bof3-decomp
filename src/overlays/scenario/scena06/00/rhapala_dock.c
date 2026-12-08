@@ -126,7 +126,8 @@ MATCH static void Scene_RunHoneyBalcony(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScenarioState.sub_step = 1;
-            Game_RequestAreaChange(AREA_ID_WYNDIA_HONEY_BALCONY, TO_COORD(113) + COORD_HALF, TO_COORD(9), AREA_ENTRY_MAP_LOADING);
+            Game_RequestAreaChange(AREA_ID_WYNDIA_HONEY_BALCONY, TO_COORD(113) + COORD_HALF, TO_COORD(9),
+                                   AREA_ENTRY_MAP_LOADING);
             g_GamePrevSelection = GAME_NONE;
             break;
         case 1:
@@ -325,7 +326,8 @@ MATCH static void Scene_RunDockArrival(void) {
                 g_ScriptVars[2]          = 1;
                 g_ScenarioState.sub_step = 7;
                 SYS_SetFlag(g_SceneFlags, 13);
-                Game_RequestAreaChange(AREA_ID_RHAPALA_DOCK, TO_COORD(51), TO_COORD(33), AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_RHAPALA_DOCK, TO_COORD(51), TO_COORD(33),
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP);
             }
             break;
         case 7:
@@ -391,7 +393,8 @@ MATCH static void Scene_RunRhapalaCamp(void) {
             if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.sub_step = 2;
-                Game_RequestAreaChange(AREA_ID_CAMP_BEFORE_ANGEL_TOWER, TO_COORD(18), TO_COORD(24), AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_CAMP_BEFORE_ANGEL_TOWER, TO_COORD(18), TO_COORD(24),
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP);
             }
             break;
         case 2:
@@ -441,7 +444,8 @@ MATCH static void Scene_RunShisuDock(void) {
             g_ScenarioState.sub_step = 2;
             g_ScriptVars[2]          = 2;
             SYS_SetFlag(g_SceneFlags, 18);
-            Game_RequestAreaChange(AREA_ID_RHAPALA_DOCK, TO_COORD(46), TO_COORD(46), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+            Game_RequestAreaChange(AREA_ID_RHAPALA_DOCK, TO_COORD(46), TO_COORD(46),
+                                   AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             break;
         case 2:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_056, 3);
@@ -521,7 +525,8 @@ MATCH static void Scene_RunShisuDock(void) {
             }
             g_ScenarioState.sub_step = 10;
             SYS_SetFlag(g_SceneFlags, 19);
-            Game_RequestAreaChange(AREA_ID_RHAPALA_DOCK, TO_COORD(44), TO_COORD(41), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+            Game_RequestAreaChange(AREA_ID_RHAPALA_DOCK, TO_COORD(44), TO_COORD(41),
+                                   AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             g_GamePrevSelection = 0x42;
             break;
         case 10:
@@ -571,7 +576,8 @@ MATCH static void Scene_RunShisuDock(void) {
             break;
         case 30:
             g_ScenarioState.sub_step = 31;
-            Game_RequestAreaChange(AREA_ID_RHAPALA_DOCK, TO_COORD(82), TO_COORD(51), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_DOWN_LEFT);
+            Game_RequestAreaChange(AREA_ID_RHAPALA_DOCK, TO_COORD(82), TO_COORD(51),
+                                   AREA_ENTRY_MAP_LOADING | 0x08 | FACING_DOWN_LEFT);
             break;
         case 31:
             g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
@@ -589,6 +595,8 @@ MATCH static void Scene_RunShisuDock(void) {
 }
 
 /* D_801FE3E4 */
-Callback g_SceneStateHandlers[18] = {Scene_ModeIdle,        Scene_WyndiaCastleRun, Scene_RunWyndiaCourt,    Scene_RunHoneyBalcony, Scene_RunDockArrival,  Scene_RunRhapalaCamp,
-                                     Scene_RunShisuDock,    Scene_BeydTrainingRun, Scene_RunBeydSparring,   Scene_RunZigDuel,      Scene_RunBeydReward,   Scene_RunFlameChrysm,
-                                     Scene_RunMaekyssGorge, Scene_RunGenerator,    Scene_RunLighthouseBoss, Scene_RunBeaconLight,  Scene_RunBeydGearLoot, Scene_RunCheckpoint};
+Callback g_SceneStateHandlers[18] = {
+    Scene_ModeIdle,       Scene_WyndiaCastleRun, Scene_RunWyndiaCourt,  Scene_RunHoneyBalcony, Scene_RunDockArrival,
+    Scene_RunRhapalaCamp, Scene_RunShisuDock,    Scene_BeydTrainingRun, Scene_RunBeydSparring, Scene_RunZigDuel,
+    Scene_RunBeydReward,  Scene_RunFlameChrysm,  Scene_RunMaekyssGorge, Scene_RunGenerator,    Scene_RunLighthouseBoss,
+    Scene_RunBeaconLight, Scene_RunBeydGearLoot, Scene_RunCheckpoint};

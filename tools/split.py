@@ -134,7 +134,7 @@ def graph_inputs(root: Path, sources: set[str]) -> list[str]:
         if path and Path(path).is_relative_to(root / "tools"):
             files.add(Path(path).relative_to(root).as_posix())
     files.add(Path(__file__).resolve().relative_to(root).as_posix())
-    # The locked splat, spimdisasm and rabbitizer decide the split; an upgrade configures Meson again.
+    # The locked splat, spimdisasm and rabbitizer decide the split; an upgrade configures CMake again.
     files.add("uv.lock")
     return sorted(files | sources)
 
@@ -160,7 +160,7 @@ def draft_rows(root: Path, rows: list[str]) -> list[str]:
 
 
 def main() -> int:
-    """Split every stale target and print the Meson graph."""
+    """Split every stale target and print the build graph."""
     if sys.argv[1:] in (["-h"], ["--help"]):
         print(__doc__.strip())
         return 0

@@ -4,7 +4,8 @@
 /* func_801AF800 */
 /* Draws an item row: icon, name and a count of two or more. */
 /* func_801AF800 */
-MATCH void UI_ListDrawItemRow(s16 record_x, s32 record_y, u8 text_shade, u8 category, s32 item_id, s32 quantity, s32 sprite_flag) {
+MATCH void UI_ListDrawItemRow(s16 record_x, s32 record_y, u8 text_shade, u8 category, s32 item_id, s32 quantity,
+                              s32 sprite_flag) {
     s16   x;
     s32   row;
     u8    item_category;

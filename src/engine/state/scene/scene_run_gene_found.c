@@ -15,7 +15,8 @@ MATCH void Scene_RunGeneFound(void) {
             if (*game_state != GAME_REQUEST_MESSAGE) {
                 /* kept as step + 0xC5C = g_SaveData.found_genes: the member's absolute address lengthens the function */
                 SYS_SetFlag(state + 0xC5C, g_SaveData.scene_event.selection);
-                strncpy((char*)g_TextVariables[0], (char*)UI_MessageGetText((g_SaveData.scene_event.selection + 0x4172)), 8);
+                strncpy((char*)g_TextVariables[0],
+                        (char*)UI_MessageGetText((g_SaveData.scene_event.selection + 0x4172)), 8);
                 D_801490E0 = 0;
                 UI_MessageRequest(MSG_SYSTEM_FOUND_GENE);
                 *game_state = GAME_REQUEST_MESSAGE;

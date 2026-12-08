@@ -1,11 +1,11 @@
 #!/bin/sh
 # Run every check a push needs, one line per check; exit 1 when any fails.
 #
-#   tools/pre_push.sh [BASE_REF]          or    meson compile -C build/meson pre-push
+#   tools/pre_push.sh [BASE_REF]          or    cmake --build build/cmake --target pre-push
 #
 # The checks are the rows of tools/gate.txt, described in tools/README.md#pre-push. BASE_REF is what the work is compared with; it defaults to the newest of
 # public/main, origin/main and main; comparisons use the merge base with HEAD. Each log is
-# build/pre-push/<check>.log. Format first with `meson compile -C build/meson format`, then commit:
+# build/pre-push/<check>.log. Format first with `cmake --build build/cmake --target format`, then commit:
 # a tree with uncommitted changes fails.
 set -u
 case "${1:-}" in
@@ -19,7 +19,7 @@ if [ -n "$dirty" ]; then
 	echo "pre-push: uncommitted changes; commit them first, the checks compare commits" >&2
 	exit 1
 fi
-bld=${BUILD_DIR:-build/meson}
+bld=${BUILD_DIR:-build/cmake}
 logs=build/pre-push
 mkdir -p "$logs"
 
@@ -63,7 +63,7 @@ trap 'rm -f "$par_file"' EXIT
 while IFS='|' read -r name needs run _ cmd; do
 	case $name in '' | '#'*) continue ;; esac
 	case $needs in
-	disc) $have_check || { echo "skip  $name (no disc: Meson offers no check target)"; continue; } ;;
+	disc) $have_check || { echo "skip  $name (no disc: CMake offers no check target)"; continue; } ;;
 	compiler) $have_compiler || { echo "skip  $name (no toolchains/gcc-2.7.2-psx)"; continue; } ;;
 	esac
 	names="$names $name"
@@ -75,7 +75,7 @@ while IFS='|' read -r name needs run _ cmd; do
 	fi
 done <tools/gate.txt
 
-# Run chain checks (Ninja/Meson) first, then par checks bounded to $jobs workers.
+# Run chain checks (CMake/Ninja) first, then par checks bounded to $jobs workers.
 printf '%s' "$chain" | while IFS='|' read -r name cmd; do
 	[ -n "$name" ] || continue
 	sh -c "$cmd" </dev/null >"$logs/$name.log" 2>&1

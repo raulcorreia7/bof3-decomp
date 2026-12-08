@@ -171,9 +171,11 @@ MATCH static void BMagic_SacrificeDrawDome(void) {
         }
         g_ScratchPad.cells.halves[1] = FIXED_MUL(rcos((band - 1) << 7), g_ScratchPad.cells.halves[0]);
         g_ScratchPad.cells.halves[2] = FIXED_MUL(rcos(band << 7), g_ScratchPad.cells.halves[0]);
-        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[1]),
+        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]),
+                  FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[1]),
                   g_ScratchPadVectors[0].vz = FIXED_MUL(rsin((band - 1) << 7), g_ScratchPad.cells.halves[0]));
-        setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[2]),
+        setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[2]),
+                  FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[2]),
                   g_ScratchPadVectors[2].vz = FIXED_MUL(rsin(band << 7), g_ScratchPad.cells.halves[0]));
         for (i = 1; i <= 32; i++) {
             g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
@@ -192,11 +194,13 @@ MATCH static void BMagic_SacrificeDrawDome(void) {
             prim = GFX_CURSOR(POLY_GT4);
             SetPolyGT4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                          &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, &depth, &flag);
             prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x340, 0x100);
             prim->clut  = GetClut(0, 0x1FA);
-            setUV4(prim, i * 8, (band - 16) * 8 + 0x20, i * 8 + 8, (band - 16) * 8 + 0x20, i * 8, (band - 16) * 8 + 0x28, i * 8 + 8, (band - 16) * 8 + 0x28);
+            setUV4(prim, i * 8, (band - 16) * 8 + 0x20, i * 8 + 8, (band - 16) * 8 + 0x20, i * 8,
+                   (band - 16) * 8 + 0x28, i * 8 + 8, (band - 16) * 8 + 0x28);
             setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4]);
             setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4]);
             setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
@@ -251,7 +255,8 @@ MATCH static void BMagic_SacrificeDrawShadow(void) {
     }
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer * 8;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * 6;
-    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
+    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]),
+              FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
     g_ScratchPadVectors[1].vz = 0;
     g_ScratchPadVectors[0].vz = 0;
     for (i = 1; i <= 16; i++) {
@@ -260,13 +265,15 @@ MATCH static void BMagic_SacrificeDrawShadow(void) {
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB1(prim, 0, 0, 0);
         setRGB2(prim, 0, 0, 0);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G3));
     }
 }
 
 /* func_801EFF28 */
-MATCH static void BMagic_SacrificeCloneUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_RUNNING(BMagicSacrificeCloneStepHandlers, s_BMagicSacrificeCloneStepHandlers)}
+MATCH static void BMagic_SacrificeCloneUpdate(void){
+    BMAGIC_DISPATCH_STEPS_GRID_IF_RUNNING(BMagicSacrificeCloneStepHandlers, s_BMagicSacrificeCloneStepHandlers)}
 
 /* func_801EFFE8 */
 MATCH static void BMagic_SacrificeCloneStart(void) {
@@ -412,15 +419,20 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801EEC10 */
-static const BMagicSacrificeCloneStepHandlers s_BMagicSacrificeCloneStepHandlers = {{BMagic_SacrificeCloneStart, Effect_PrimeTintOnScriptReady, BMagic_SacrificeCloneHide, BMagic_SacrificeCloneShow,
-                                                                                     BMagic_SacrificeCloneCast, BMagic_SacrificeCloneHold, BMagic_SacrificeCloneVanish, BMagic_SacrificeCloneReturn,
-                                                                                     Effect_End}};
+static const BMagicSacrificeCloneStepHandlers s_BMagicSacrificeCloneStepHandlers = {
+    {BMagic_SacrificeCloneStart, Effect_PrimeTintOnScriptReady, BMagic_SacrificeCloneHide, BMagic_SacrificeCloneShow,
+     BMagic_SacrificeCloneCast, BMagic_SacrificeCloneHold, BMagic_SacrificeCloneVanish, BMagic_SacrificeCloneReturn,
+     Effect_End}
+};
 
 /* D_801F0744 */
-Callback g_BMagicEffectModeHandlers[4] = {BMagic_SacrificeDomeUpdate, BMagic_SacrificeDomeUpdate, BMagic_SacrificeShadowUpdate, BMagic_SacrificeCloneUpdate};
+Callback g_BMagicEffectModeHandlers[4] = {BMagic_SacrificeDomeUpdate, BMagic_SacrificeDomeUpdate,
+                                          BMagic_SacrificeShadowUpdate, BMagic_SacrificeCloneUpdate};
 
 /* D_801F0754 */
-static Callback s_BMagicSacrificeDomeStepHandlers[3] = {Effect_CopyBattlerCoords, BMagic_SacrificeDomeExpand, BMagic_SacrificeDomeEnd};
+static Callback s_BMagicSacrificeDomeStepHandlers[3] = {Effect_CopyBattlerCoords, BMagic_SacrificeDomeExpand,
+                                                        BMagic_SacrificeDomeEnd};
 
 /* D_801F0760 */
-static Callback s_BMagicSacrificeShadowStepHandlers[4] = {Effect_CopyBattlerCoords_801EFAD8, BMagic_SacrificeShadowGrow, Effect_HoldShadowStep, Effect_CountDownTimerCapped};
+static Callback s_BMagicSacrificeShadowStepHandlers[4] = {Effect_CopyBattlerCoords_801EFAD8, BMagic_SacrificeShadowGrow,
+                                                          Effect_HoldShadowStep, Effect_CountDownTimerCapped};

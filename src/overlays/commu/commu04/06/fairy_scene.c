@@ -52,14 +52,16 @@ MATCH static void Fairy_PickCopyItem(void) {
     if (D_801D1774 != 0) {
         D_801D1774--;
     }
-    UI_WindowDraw(0x14, (0x12 - (D_801D1774 * 12)) & 0xFFFE, 0x118, 0x13, UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
+    UI_WindowDraw(0x14, (0x12 - (D_801D1774 * 12)) & 0xFFFE, 0x118, 0x13,
+                  UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
     UI_WindowDrawOutline(0x16, 0x14 - (D_801D1774 * 12), 0x113, 0xF, 0);
     if (g_UIPanelTasks[0].state != 0) {
         return;
     }
     g_UIPanelTasks[1].active = 1;
     g_UIPanelTasks[1].pos.vx = g_UIPanelTasks[0].pos.vx + 7;
-    g_UIPanelTasks[1].pos.vy = (u16)(g_UIPanelTasks[0].pos.vy + ((g_Commu04ItemPanel.group_cursor - g_Commu04ItemPanel.group_first) * 0xD + 0x1A));
+    g_UIPanelTasks[1].pos.vy = (u16)(g_UIPanelTasks[0].pos.vy +
+                                     ((g_Commu04ItemPanel.group_cursor - g_Commu04ItemPanel.group_first) * 0xD + 0x1A));
     buttons                  = INPUT_REPEATED(g_PadStates[0].pressed, (INPUT_DIRECTIONAL | PADL1 | PADR1));
     if (buttons & PADLleft) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
@@ -140,7 +142,8 @@ MATCH static void Fairy_PickCopyItem(void) {
         }
         item_entry = g_ItemCategoryIds[g_Commu04ItemPanel.group][g_Commu04ItemPanel.group_cursor];
         if (item_entry != 0) {
-            UI_TextDraw(0x1D, 0x15, UI_TEXT_NORMAL, 0xFF, UI_MessageGetText(Item_GetDescription(g_Commu04ItemPanel.group, item_entry) & HALF_MASK));
+            UI_TextDraw(0x1D, 0x15, UI_TEXT_NORMAL, 0xFF,
+                        UI_MessageGetText(Item_GetDescription(g_Commu04ItemPanel.group, item_entry) & HALF_MASK));
         }
     }
 }
@@ -150,7 +153,8 @@ MATCH static void Fairy_CloseCopyItemPanel(void) {
     if (D_801D1774 < 4U) {
         D_801D1774 += 1;
     }
-    UI_WindowDraw(0x14, (0x12 - (D_801D1774 * 12)) & 0xFFFE, 0x118, 0x13, UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
+    UI_WindowDraw(0x14, (0x12 - (D_801D1774 * 12)) & 0xFFFE, 0x118, 0x13,
+                  UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
     UI_WindowDrawOutline(0x16, 0x14 - (D_801D1774 * 12), 0x113, 0xF, 0);
     if (g_UIPanelTasks[0].state == 0) {
         UI_PanelResetTasks();
@@ -168,7 +172,8 @@ MATCH static void Fairy_ConfirmCopyItem(void) {
     if (D_801D1774 < 4U) {
         D_801D1774 += 1;
     }
-    UI_WindowDraw(0x14, (0x12 - (D_801D1774 * 12)) & 0xFFFE, 0x118, 0x13, UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
+    UI_WindowDraw(0x14, (0x12 - (D_801D1774 * 12)) & 0xFFFE, 0x118, 0x13,
+                  UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
     UI_WindowDrawOutline(0x16, 0x14 - (D_801D1774 * 12), 0x113, 0xF, 0);
     if (g_UIPanelTasks[0].state != 0) {
         return;
@@ -196,7 +201,8 @@ MATCH static void Fairy_ConfirmCopyItem(void) {
         UI_MessageStartArea(MSG_AREA175_COPY_CANNOT_HELP);
         D_801F294D = 6;
     } else {
-        record = Item_GetRecord(g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].copy_slot_state, g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].record_state);
+        record = Item_GetRecord(g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].copy_slot_state,
+                                g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].record_state);
         for (i = 0; i < ITEM_NAME_LENGTH; i++) {
             g_TextVariables[0][i] = record[i];
         }
@@ -216,7 +222,8 @@ MATCH static void Fairy_StartCopyJob(void) {
 
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         selection = &g_SaveData.scene_event.selection;
-        Item_Remove(g_SaveData.fairy_jobs[*selection].copy_slot_state, g_SaveData.fairy_jobs[*selection].record_state, 1, 0);
+        Item_Remove(g_SaveData.fairy_jobs[*selection].copy_slot_state, g_SaveData.fairy_jobs[*selection].record_state,
+                    1, 0);
         g_SaveData.fairy_jobs[*selection].copy_slot_state |= 0x10;
         step      = D_801F294C;
         job_index = *selection;
@@ -275,6 +282,7 @@ void Fairy_AskChooseOtherItem(void);
 /* D_801D1750 */
 Callback  g_Commu04StepHandlers[2]      = {Fairy_UpdateCopyShopSteps, Fairy_EndCommuScene};
 /* D_801D1758 */
-Callback  g_Commu04Step0StepHandlers[7] = {Fairy_AskCopyItem,     Fairy_OpenCopyItemPanel, Fairy_PickCopyItem,      Fairy_CloseCopyItemPanel,
-                                           Fairy_ConfirmCopyItem, Fairy_StartCopyJob,      Fairy_AskChooseOtherItem};
+Callback  g_Commu04Step0StepHandlers[7] = {Fairy_AskCopyItem,        Fairy_OpenCopyItemPanel, Fairy_PickCopyItem,
+                                           Fairy_CloseCopyItemPanel, Fairy_ConfirmCopyItem,   Fairy_StartCopyJob,
+                                           Fairy_AskChooseOtherItem};
 static u8 s_gap_801D1774[4]             = {0x00, 0x00, 0x00, 0x00};

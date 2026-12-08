@@ -11,7 +11,8 @@ static void Scene_Scenario15FanDrawBeamEnd(s32 x, s32 y, s16 radius, u16 angle);
 static void Scene_Scenario15FanDrawTrail(s32* from, s32* to, u8 level);
 static void Scene_Scenario15FanDrawPanels(s32 value);
 static void Scene_Scenario15FanDrawBeams(s16 amount);
-static void Scene_Scenario15FanDrawBeamSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2);
+static void Scene_Scenario15FanDrawBeamSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2,
+                                             u16 angle2);
 
 /* func_801D0C48 */
 MATCH void Scene_Scenario15FanStart(void) {
@@ -223,13 +224,14 @@ MATCH static void Scene_Scenario15FanDrawBeamEnd(s32 x, s32 y, s16 radius, u16 a
 }
 
 /* func_801D1690 */
-MATCH static void Scene_Scenario15FanDrawBeamSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
+MATCH static void Scene_Scenario15FanDrawBeamSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2,
+                                                   u16 angle2) {
     POLY_G4* poly;
     poly = GFX_CURSOR(POLY_G4);
     SetPolyG4(poly);
     PSX_SET_SEMI_TRANSPARENT(poly);
-    setXY4(poly, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)), x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)),
-           y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
+    setXY4(poly, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)),
+           x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)), y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
     setRGB0(poly, 64, 0, 0);
     setRGB1(poly, 64, 0, 0);
     setRGB2(poly, 0, 0, 0);

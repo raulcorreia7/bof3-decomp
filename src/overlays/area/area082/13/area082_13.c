@@ -255,10 +255,12 @@ MATCH static void Area_AngelTowerSparkDraw(void) {
         point[2] = SELF(Actor)->pos.z.fixed + TO_COORD(SELF(Actor)->screen_y);
         Camera_ProjectPoint(point, &outer);
 
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y),
+                    NULL);
         Area_CellAddPrim(point[0], point[1], 0, sizeof(DR_MODE));
         prim = GFX_BeginPolyG4(1);
-        setXY4(prim, last_inner.vx, last_inner.vy, last_outer.vx, last_outer.vy, inner.vx, inner.vy, outer.vx, outer.vy);
+        setXY4(prim, last_inner.vx, last_inner.vy, last_outer.vx, last_outer.vy, inner.vx, inner.vy, outer.vx,
+               outer.vy);
         setRGB0(prim, shade, shade, shade);
         setRGB1(prim, shade, shade, shade);
         if ((u8)(i - 4) >= 8) {
@@ -269,7 +271,8 @@ MATCH static void Area_AngelTowerSparkDraw(void) {
         setRGB2(prim, shade, shade, shade);
         setRGB3(prim, shade, shade, shade);
         Area_CellAddPrim(point[0], point[1], 0, sizeof(POLY_G4));
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y),
+                    NULL);
         Area_CellAddPrim(point[0], point[1], 0, sizeof(DR_MODE));
     }
 }
@@ -557,7 +560,8 @@ MATCH static void Area_AngelTowerSpinDrawImage(void) {
         quad[3].vz = 0;
         quad[2].vz = 0;
 
-        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                      (long*)&prim->x3, &depth, &flag);
 
         screen_y = SELF(Actor)->screen_y;
         if (screen_y >= 0x41) {
@@ -611,7 +615,8 @@ MATCH static void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 h
             prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            RotTransPers3(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3], &g_ScratchPadVectors[0], (long*)&prim->x0, (long*)&prim->x1, (long*)g_ScratchPad.screen, &depth, &flag);
+            RotTransPers3(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3], &g_ScratchPadVectors[0], (long*)&prim->x0,
+                          (long*)&prim->x1, (long*)g_ScratchPad.screen, &depth, &flag);
             setRGB0(prim, 0xC8, 0xB4, 0x0A);
             setRGB1(prim, 0xC8, 0xB4, 0x0A);
             setRGB2(prim, 0, 0, 0);
@@ -692,7 +697,8 @@ MATCH void Area_AngelTowerSkyWarm(void) {
 
     draw_cell  = SELF(Actor);
     level      = draw_cell->timer;
-    color      = (u32)1 << 28 | ((u32)(0x1F - level * 27 / 100) << 10) | ((u32)(0x19 - level * 27 / 100) << 5) | (u32)(u8)((u32)level / 17);
+    color      = (u32)1 << 28 | ((u32)(0x1F - level * 27 / 100) << 10) | ((u32)(0x19 - level * 27 / 100) << 5) |
+                 (u32)(u8)((u32)level / 17);
     D_8014933A = 0;
     Area_DrawGradient((s32)color);
     inc_cell = SELF(Actor);
@@ -719,8 +725,8 @@ MATCH void func_801F4C90(void) {
     s32 level;
     u32 color;
 
-    level      = SELF(Actor)->timer;
-    color      = (u32)1 << 28 | ((u32)(level / 5 + 6) << 10) | ((u32)(level / 5) << 5) | (u32)(5 - (u8)((u32)level / 24));
+    level = SELF(Actor)->timer;
+    color = (u32)1 << 28 | ((u32)(level / 5 + 6) << 10) | ((u32)(level / 5) << 5) | (u32)(5 - (u8)((u32)level / 24));
     D_8014933A = 0;
     Area_DrawGradient((s32)color);
     SELF(Actor)->timer++;
@@ -755,7 +761,8 @@ MATCH void Area_AngelTowerSkyDim(void) {
 
     color_cell = SELF(Actor);
     level      = color_cell->timer;
-    color      = (u32)1 << 28 | ((u32)(0x1F - level * 27 / 100) << 10) | ((u32)(0x19 - level * 27 / 100) << 5) | (u32)(u8)((u32)level / 17);
+    color      = (u32)1 << 28 | ((u32)(0x1F - level * 27 / 100) << 10) | ((u32)(0x19 - level * 27 / 100) << 5) |
+                 (u32)(u8)((u32)level / 17);
     D_8014933A = 0;
     Area_DrawGradient((s32)color);
     shade_cell = SELF(Actor);
@@ -953,17 +960,26 @@ MATCH void func_801F5608(void) {
 
 /* func_801F56EC */
 MATCH void Area_ShowEntryDenied(void) {
-    UI_MessageStartArea(SYS_TestFlag(g_SceneFlags, 4) ? MSG_AREA082_ENTRY_DENIED_HOLY_GROUND : MSG_AREA082_ENTRY_DENIED_PERMIT);
+    UI_MessageStartArea(SYS_TestFlag(g_SceneFlags, 4) ? MSG_AREA082_ENTRY_DENIED_HOLY_GROUND
+                                                      : MSG_AREA082_ENTRY_DENIED_PERMIT);
     g_GameStateIndex = GAME_REQUEST_MESSAGE;
 }
 
 /* D_801F5734 */
-Callback g_AreaAngelTowerRingModeHandlers[7] = {Area_AngelTowerRingStart,  Area_AngelTowerRingGrow, Area_AngelTowerRingWait, Area_AngelTowerRingRise,
-                                                Area_AngelTowerRingShrink, Area_AngelTowerRingAim,  Area_AngelTowerRingFall};
-Callback D_801F5750[5]                       = {Area_AngelTowerSparkStart, Area_AngelTowerSparkRise, Area_AngelTowerSparkEmit, Area_AngelTowerSparkSettle, Area_AngelTowerSparkShrink};
+Callback g_AreaAngelTowerRingModeHandlers[7] = {
+    Area_AngelTowerRingStart,  Area_AngelTowerRingGrow, Area_AngelTowerRingWait, Area_AngelTowerRingRise,
+    Area_AngelTowerRingShrink, Area_AngelTowerRingAim,  Area_AngelTowerRingFall};
+Callback D_801F5750[5] = {Area_AngelTowerSparkStart, Area_AngelTowerSparkRise, Area_AngelTowerSparkEmit,
+                          Area_AngelTowerSparkSettle, Area_AngelTowerSparkShrink};
 
-Vec2S8 D_801F5764[4] = {{-1, -1}, {1, -1}, {1, 1}, {-1, 1}};
+Vec2S8 D_801F5764[4] = {
+    {-1, -1},
+    {1,  -1},
+    {1,  1 },
+    {-1, 1 }
+};
 
 /* D_801F576C */
-Callback g_AreaAngelTowerSpinStepHandlers[7] = {Area_AngelTowerSpinStart,     func_801F3C7C,          func_801F3D04, func_801F3D8C, Area_AngelTowerSpinTrailsIn,
-                                                Area_AngelTowerSpinTrailsOut, Area_AngelTowerSpinTurn};
+Callback g_AreaAngelTowerSpinStepHandlers[7] = {
+    Area_AngelTowerSpinStart,     func_801F3C7C,          func_801F3D04, func_801F3D8C, Area_AngelTowerSpinTrailsIn,
+    Area_AngelTowerSpinTrailsOut, Area_AngelTowerSpinTurn};

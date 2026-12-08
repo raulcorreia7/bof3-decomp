@@ -10,5 +10,6 @@
 
 /* func_801F31AC */
 MATCH void Area_Update(s32 arg) {
-    AREA_UPDATE_FLOOR_PAIR(SELF(Actor)->screen_x, D_801F5018_U8, (SELF(Actor)->direction << 21) | (SELF(Actor)->gravity + i), (void)0, D_801F5018);
+    AREA_UPDATE_FLOOR_PAIR(SELF(Actor)->screen_x, D_801F5018_U8,
+                           (SELF(Actor)->direction << 21) | (SELF(Actor)->gravity + i), (void)0, D_801F5018);
 }

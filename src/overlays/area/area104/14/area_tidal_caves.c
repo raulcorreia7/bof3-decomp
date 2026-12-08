@@ -283,7 +283,8 @@ loop:
     setPolyF3(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     angle = i * 0xAA;
-    setXY2(prim, centre_x, centre_y, centre_x + FIXED_MUL(radius, rcos(angle)), centre_y + FIXED_MUL(radius, rsin(angle)));
+    setXY2(prim, centre_x, centre_y, centre_x + FIXED_MUL(radius, rcos(angle)),
+           centre_y + FIXED_MUL(radius, rsin(angle)));
     i++;
     angle    = i * 0xAA;
     prim->x2 = centre_x + FIXED_MUL(radius, rcos(angle));

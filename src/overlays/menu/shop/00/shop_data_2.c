@@ -2,8 +2,9 @@
 
 /* D_801E5144 */
 Callback g_MenuScreenStepHandlers[MENU_SCREEN_COUNT] = {
-    Menu_SelectScreen,    Menu_ScreenStep1,    Shop_RunScreen,     Menu_UpdateInn,   Menu_ScreenStep1,    Menu_UpdateInoculation,
-    Menu_UpdatePartySwap, Menu_UpdateSkillInk, Master_PickQuitter, Shop_UpdateStep9, Shop_UpdateCampRest,
+    Menu_SelectScreen,  Menu_ScreenStep1,       Shop_RunScreen,       Menu_UpdateInn,
+    Menu_ScreenStep1,   Menu_UpdateInoculation, Menu_UpdatePartySwap, Menu_UpdateSkillInk,
+    Master_PickQuitter, Shop_UpdateStep9,       Shop_UpdateCampRest,
 };
 
 /* D_801E5170 */
@@ -24,7 +25,8 @@ Callback g_ShopCommandChoiceStepHandlers[SHOP_STEP2_SUB1_COUNT] = {
 
 /* D_801E5190 */
 Callback g_ShopBuyStepHandlers[SHOP_STEP2_SUB2_COUNT] = {
-    Shop_BuyOpen, Shop_BuyChooseItem, Shop_BuyChooseCount, Shop_BuyConfirm, Shop_BuyAskEquip, Shop_BuyChooseMember, Shop_BuyEquip, Shop_BuyEquipMessage,
+    Shop_BuyOpen,     Shop_BuyChooseItem,   Shop_BuyChooseCount, Shop_BuyConfirm,
+    Shop_BuyAskEquip, Shop_BuyChooseMember, Shop_BuyEquip,       Shop_BuyEquipMessage,
 };
 
 /* D_801E51B0 */

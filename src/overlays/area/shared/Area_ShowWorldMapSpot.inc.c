@@ -81,14 +81,15 @@
             break;                                                                                           \
     }
 
-#define AREA_SHOW_WORLDMAP_SPOT_STRIDED(regions, region_count, map_points, spots, spot_fish, spot_count, spot_stride, fish_max, manillo_name) \
-    AREA_SHOW_WORLDMAP_SPOT_COMMON(                                                                                                           \
-        regions, region_count, map_points,                                                                                                    \
-        for (offset = 0, index = 0; index < (spot_count); index++, offset += (spot_stride)) {                                                 \
-            if (point->type == (spots)[offset]) {                                                                                             \
-                break;                                                                                                                        \
-            }                                                                                                                                 \
-        } count = 1;                                                                                                                          \
+#define AREA_SHOW_WORLDMAP_SPOT_STRIDED(regions, region_count, map_points, spots, spot_fish, spot_count, spot_stride, \
+                                        fish_max, manillo_name)                                                       \
+    AREA_SHOW_WORLDMAP_SPOT_COMMON(                                                                                   \
+        regions, region_count, map_points,                                                                            \
+        for (offset = 0, index = 0; index < (spot_count); index++, offset += (spot_stride)) {                         \
+            if (point->type == (spots)[offset]) {                                                                     \
+                break;                                                                                                \
+            }                                                                                                         \
+        } count = 1;                                                                                                  \
         slot = 0; dest = (u8*)g_TextVariables; from = (spot_fish) + index * (spot_stride), fish_max, manillo_name)
 
 #define AREA_SHOW_WORLDMAP_SPOT_RECORDS(regions, region_count, map_points, spots, spot_count, fish_max, manillo_name) \

@@ -142,7 +142,8 @@ MATCH void Game_FishingReturn(void) {
     }
     selection = g_SaveData.snd_bgm_id;
     if (selection != GAME_NONE && g_GamePrevSelection != selection) {
-        SND_StartDecrescendo(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence, BGM_CUE_LEVEL_DEFAULT, 16);
+        SND_StartDecrescendo(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence, BGM_CUE_LEVEL_DEFAULT,
+                             16);
     }
     UI_ModeSet(UI_MODE_FADE_OUT);
     while (WINDOW_EFFECT_BUSY()) {

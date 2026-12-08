@@ -24,7 +24,8 @@ MATCH void Area_DrawHUD(s16 x, s16 y) {
     s32 type;
     s32 tpage;
 
-    if ((g_AreaDrawFlags & (AREA_DRAW_SORTED_RECORDS | AREA_DRAW_NEGATIVE_DEPTH | AREA_DRAW_APPEND_ACTOR_PRIMITIVES | AREA_DRAW_APPEND_AREA_PRIMITIVES)) == 0) {
+    if ((g_AreaDrawFlags & (AREA_DRAW_SORTED_RECORDS | AREA_DRAW_NEGATIVE_DEPTH | AREA_DRAW_APPEND_ACTOR_PRIMITIVES |
+                            AREA_DRAW_APPEND_AREA_PRIMITIVES)) == 0) {
         return;
     }
 
@@ -67,7 +68,8 @@ MATCH void Area_DrawHUD(s16 x, s16 y) {
         }
     }
 
-    if ((func_801B6610(COORD_INT(g_AreaScrollTargetCoordX), COORD_INT(g_AreaScrollTargetCoordY)) & BYTE_MASK) || (g_Game.walk_flags & AREA_WALK_TRANSITION) ||
+    if ((func_801B6610(COORD_INT(g_AreaScrollTargetCoordX), COORD_INT(g_AreaScrollTargetCoordY)) & BYTE_MASK) ||
+        (g_Game.walk_flags & AREA_WALK_TRANSITION) ||
         (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) == 0xC || (g_Game.flags & 0x4000)) {
         Area_DrawHUDSprite((s16)(x + 0x30), (s16)(y + 0x18), 3);
     }
@@ -99,8 +101,8 @@ MATCH static void Area_DrawGradientDiamond(s16 x, s16 y) {
     setVector(&g_ScratchPadVectors[3], 10, 0, 0);
 
     SetPolyG4(prim);
-    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
-                  &flag);
+    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
+                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
     setRGB0(prim, 0xFF, 0, 0);
     setRGB1(prim, 0x80, 0, 0x80);
     setRGB2(prim, 0x80, 0, 0x80);

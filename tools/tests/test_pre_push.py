@@ -38,7 +38,7 @@ def make_repo(tmp_path: Path, base: str) -> Path:
         ignore=shutil.ignore_patterns("tests", "__pycache__"),
     )
     shutil.copytree(REPO / "bin" / "internal", repo / "bin" / "internal")
-    for path in ("config/names", "src", "include", "docs", "build/meson"):
+    for path in ("config/names", "src", "include", "docs", "build/cmake"):
         (repo / path).mkdir(parents=True)
     (repo / "config/names/address_names.txt").write_text("")
     (repo / "config/symbols.toml").write_text("")
@@ -47,7 +47,7 @@ def make_repo(tmp_path: Path, base: str) -> Path:
     (repo / ".gitignore").write_text("__pycache__/\nbuild/\n")
     stubs = tmp_path / "stubs"
     stubs.mkdir()
-    for name in ("ninja", "meson"):
+    for name in ("ninja", "cmake", "ctest"):
         (stubs / name).write_text(STUB)
         (stubs / name).chmod(0o755)
     git(repo, "init", "-q", "-b", "main")

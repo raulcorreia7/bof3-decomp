@@ -359,28 +359,43 @@ MATCH static void BMagic_RagnarokDrawSpark(void) {
     PSX_SET_SEMI_TRANSPARENT(prim);
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 3;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->timer * 2;
-    setVector(&g_ScratchPadVectors[0], FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.halves[0]), 0);
-    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(1536), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(1536), g_ScratchPad.cells.halves[0]), 0);
-    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rcos(3584), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(3584), g_ScratchPad.cells.halves[0]), 0);
-    setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(2560), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(2560), g_ScratchPad.cells.halves[0]), 0);
+    setVector(&g_ScratchPadVectors[0], FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.halves[0]),
+              FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.halves[0]), 0);
+    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(1536), g_ScratchPad.cells.halves[0]),
+              FIXED_MUL(rsin(1536), g_ScratchPad.cells.halves[0]), 0);
+    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rcos(3584), g_ScratchPad.cells.halves[0]),
+              FIXED_MUL(rsin(3584), g_ScratchPad.cells.halves[0]), 0);
+    setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(2560), g_ScratchPad.cells.halves[0]),
+              FIXED_MUL(rsin(2560), g_ScratchPad.cells.halves[0]), 0);
     setTPage(prim, TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
     prim->clut = GetClut(0, 482);
     setUVWH(prim, 0, 128, 32, 32);
     setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
-    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
-                  &flag);
+    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
+                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_FT4));
 }
 
 /* D_801F046C */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_RagnarokSpriteChild, BMagic_RagnarokRingUpdate, BMagic_RagnarokSparkRun};
+Callback g_BMagicEffectModeHandlers[3] = {BMagic_RagnarokSpriteChild, BMagic_RagnarokRingUpdate,
+                                          BMagic_RagnarokSparkRun};
 
 /* D_801F0478 */
-static Callback s_BMagicRagnarokSpriteChildStepHandlers[5] = {Effect_CountDownTimerStep, BMagic_RagnarokSpriteInit, BMagic_RagnarokSpriteRise, BMagic_RagnarokSpriteClimb, BMagic_RagnarokSpriteLeave};
+static Callback s_BMagicRagnarokSpriteChildStepHandlers[5] = {Effect_CountDownTimerStep, BMagic_RagnarokSpriteInit,
+                                                              BMagic_RagnarokSpriteRise, BMagic_RagnarokSpriteClimb,
+                                                              BMagic_RagnarokSpriteLeave};
 /* D_801F048C */
-Callback        g_BMagicRagnarokRingStepHandlers[4]        = {BMagic_RagnarokRingInit, BMagic_RagnarokRingGrow, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
+Callback        g_BMagicRagnarokRingStepHandlers[4]        = {BMagic_RagnarokRingInit, BMagic_RagnarokRingGrow,
+                                                              Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
 /* D_801F049C */
 static Callback s_BMagicRagnarokSparkStepHandlers[2]       = {BMagic_RagnarokSparkInit, BMagic_RagnarokSparkFade};
 
 /* D_801F04A4 */
-Offset2 g_BMagicRagnarokSparkOffsets[6] = {{131072, 0}, {-262144, 0}, {-65536, 196608}, {-163840, -327680}, {131072, 131072}, {131072, -196608}};
+Offset2 g_BMagicRagnarokSparkOffsets[6] = {
+    {131072,  0      },
+    {-262144, 0      },
+    {-65536,  196608 },
+    {-163840, -327680},
+    {131072,  131072 },
+    {131072,  -196608}
+};

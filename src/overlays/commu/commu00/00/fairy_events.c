@@ -18,7 +18,8 @@ MATCH void Fairy_SetLabelRoomType0(u8 task_index) {
 MATCH void Fairy_SetLabelRoomType4(u8 task_index, u8 record_type_index) {
     SELF(Actor)->vars[3] = 1;
 
-    if ((D_801455C4 == 7 && VILLAGE_ROOM_SUBTYPE(record_type_index) != 0) || (D_801455C3 == 0xA && VILLAGE_ROOM_SUBTYPE(record_type_index) == 0)) {
+    if ((D_801455C4 == 7 && VILLAGE_ROOM_SUBTYPE(record_type_index) != 0) ||
+        (D_801455C3 == 0xA && VILLAGE_ROOM_SUBTYPE(record_type_index) == 0)) {
         g_Actors[task_index].message_id = 0xCC;
     } else {
         g_Actors[task_index].message_id = VILLAGE_ROOM_SUBTYPE(record_type_index) + 0xC8;

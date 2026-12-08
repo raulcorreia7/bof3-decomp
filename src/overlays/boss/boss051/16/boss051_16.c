@@ -164,8 +164,10 @@ u8       g_BossEnemyScript[12]  = {0x00, 0x00, 0x01, 0x01, 0x03, 0x03, 0x01, 0x0
 /* D_800C1DBC */
 u16      g_BossEnemyActions[4]  = {0x0601, 0x0600, 0x0602, 0xFFFF};
 /* D_800C1DC4 */
-Callback g_BossModeHandlers[12] = {Boss_SetEnemyScript,   Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Boss_RunStep,          Boss_EndStrikeHit,
-                                   Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
+Callback g_BossModeHandlers[12] = {Boss_SetEnemyScript,       Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
+                                   Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_EndStrikeHit,
+                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
+                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  func_801E5288};
 
 /* Shared code, placed here for link order. */
 #include "shared/Effect_StartPlaying.inc.c"

@@ -818,6 +818,21 @@ def owner_files(tree: Path, names: set[str], changed: set[str]) -> set[str]:
     return found
 
 
+def _whitespace_only(before: str, after: str) -> bool:
+    """True when only whitespace changed and every preprocessor line kept its tokens."""
+    if before.split() != after.split():
+        return False
+    b_pp = [
+        " ".join(ln.split())
+        for ln in before.splitlines()
+        if ln.lstrip().startswith("#")
+    ]
+    a_pp = [
+        " ".join(ln.split()) for ln in after.splitlines() if ln.lstrip().startswith("#")
+    ]
+    return b_pp == a_pp
+
+
 def main(argv: list[str]) -> int:
     if len(argv) == 2 and argv[1] in ("-h", "--help"):
         print(__doc__.strip())
@@ -841,10 +856,26 @@ def main(argv: list[str]) -> int:
         for rev, commit in (("before", base), ("after", head)):
             trees[rev].mkdir()
             extract(commit, trees[rev])
-        before_entities = scan(trees["before"], changed)
-        after_uses, after_defines = read_tree(trees["after"])
+        before_root, after_root = trees["before"], trees["after"]
+        changed = [
+            p
+            for p in changed
+            if not (
+                (before_root / p).is_file()
+                and (after_root / p).is_file()
+                and _whitespace_only(
+                    (before_root / p).read_text(encoding="utf-8", errors="replace"),
+                    (after_root / p).read_text(encoding="utf-8", errors="replace"),
+                )
+            )
+        ]
+        if not changed:
+            print(f"check-kept: only formatting changed against {ref}")
+            return 0
+        before_entities = scan(before_root, changed)
+        after_uses, after_defines = read_tree(after_root)
         after_tokens = set().union(*after_uses.values())
-        after_entities = scan(trees["after"], changed)
+        after_entities = scan(after_root, changed)
         # A record kept by name but defined in an untouched file still needs its members.
         missing = {
             n

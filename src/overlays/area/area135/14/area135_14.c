@@ -69,7 +69,8 @@ MATCH void func_801F2D20(void) {
 
     Area_GetRoutePointOffset(origin, work->args[1]);
 
-    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
+    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN,
+              ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
               -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
 
     work->screen_depth = RotTransPers(&projection, (long*)&poly->x3, &depth, &flag);
@@ -95,7 +96,8 @@ MATCH void func_801F2D20(void) {
     poly->clut  = clut;
     poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
 
-    setUV4(poly, 0, SELF(Actor)->timer & 0x15, 16, SELF(Actor)->timer & 0x15, 0, (SELF(Actor)->timer & 0x15) + poly->y2, 16, (SELF(Actor)->timer & 0x15) + poly->y2);
+    setUV4(poly, 0, SELF(Actor)->timer & 0x15, 16, SELF(Actor)->timer & 0x15, 0, (SELF(Actor)->timer & 0x15) + poly->y2,
+           16, (SELF(Actor)->timer & 0x15) + poly->y2);
 
     SetShadeTex(poly, 0);
 
@@ -355,9 +357,11 @@ MATCH static void Area_BlackShipPanelDrawPiece(s32 texture, s32 cell) {
 
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
-    setXY4(prim, D_801F6230[(u8)cell].x, D_801F6230[(u8)cell].y, D_801F6230[(u8)cell].x + D_801F6230[(u8)cell].w, D_801F6230[(u8)cell].y, D_801F6230[(u8)cell].x,
-           D_801F6230[(u8)cell].y + D_801F6230[(u8)cell].h, D_801F6230[(u8)cell].x + D_801F6230[(u8)cell].w, D_801F6230[(u8)cell].y + D_801F6230[(u8)cell].h);
-    setUVWH(prim, D_801F6248[(u8)texture][0], D_801F6248[(u8)texture][1], D_801F6248[(u8)texture][2], D_801F6248[(u8)texture][3]);
+    setXY4(prim, D_801F6230[(u8)cell].x, D_801F6230[(u8)cell].y, D_801F6230[(u8)cell].x + D_801F6230[(u8)cell].w,
+           D_801F6230[(u8)cell].y, D_801F6230[(u8)cell].x, D_801F6230[(u8)cell].y + D_801F6230[(u8)cell].h,
+           D_801F6230[(u8)cell].x + D_801F6230[(u8)cell].w, D_801F6230[(u8)cell].y + D_801F6230[(u8)cell].h);
+    setUVWH(prim, D_801F6248[(u8)texture][0], D_801F6248[(u8)texture][1], D_801F6248[(u8)texture][2],
+            D_801F6248[(u8)texture][3]);
     PSX_SET_NEUTRAL_RGB(prim);
     prim->clut  = GetClut(0, 0x1E8);
     prim->tpage = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 0x240, 0x100);
@@ -449,12 +453,14 @@ MATCH static void Area_BlackShipGateDraw(void) {
         prim     = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = -0x2940;
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx =
+            -0x2940;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy = y_top;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy = y_bottom;
         g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = COORD_FRAC(SELF(Actor)->pos.z);
         g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = FIX_FRAC(SELF(Actor)->pos.z.fixed + 0x100);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(AREA135_FLOOR_PART_WORD, prim, 1);
         Area_CellAddPrim(TO_COORD(44), TO_COORD(48 + i * 2), 0, sizeof(POLY_FT4));
@@ -464,7 +470,8 @@ MATCH static void Area_BlackShipGateDraw(void) {
         SetShadeTex(prim, 0);
         g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = -0x2A40;
         g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = COORD_FRAC(SELF(Actor)->pos.z);
-        RotTransPers4(&g_ScratchPadVectors[3], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[0], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[3], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[0], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(AREA135_WALL_PART_WORD, prim, 1);
         Area_CellAddPrim(TO_COORD(44), TO_COORD(48 + i * 2), 0, sizeof(POLY_FT4));
@@ -563,11 +570,13 @@ MATCH void Area_BlackShipTakeExit(void) {
     if (g_GameCellType == 4) {
         entry_x = D_801F6AAC[(u8)index * 2];
         entry_y = D_801F6AAD[(u8)index * 2];
-        Game_RequestAreaChange(AREA_ID_BLACK_SHIP_EARLY, TO_COORD(entry_x), TO_COORD(entry_y), AREA_ENTRY_MAP_LOADING | FACING_UP);
+        Game_RequestAreaChange(AREA_ID_BLACK_SHIP_EARLY, TO_COORD(entry_x), TO_COORD(entry_y),
+                               AREA_ENTRY_MAP_LOADING | FACING_UP);
     } else {
         entry_x = D_801F6AB4[(u8)index * 2];
         entry_y = D_801F6AB5[(u8)index * 2];
-        Game_RequestAreaChange(AREA_ID_BLACK_SHIP_EARLY, TO_COORD(entry_x), TO_COORD(entry_y), AREA_ENTRY_MAP_LOADING | FACING_UP);
+        Game_RequestAreaChange(AREA_ID_BLACK_SHIP_EARLY, TO_COORD(entry_x), TO_COORD(entry_y),
+                               AREA_ENTRY_MAP_LOADING | FACING_UP);
     }
     flags = &D_80143FBC;
     *flags |= 8;
@@ -682,7 +691,7 @@ MATCH void Area_BlackShipFallToFloor(void) {
         y &= 65535;
         y |= (hi + 1) << 16;
     } while (row < 2);
-    selection                        = Area_BlackShipFindActorAtCell(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+    selection = Area_BlackShipFindActorAtCell(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     g_SaveData.scene_event.selection = selection;
     if (selection != 0xFF) {
         func_801F5BCC(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) + 0x280);
@@ -726,7 +735,8 @@ MATCH void Area_BlackShipBranchOnOccupied(void) {
         s32 off = i * 2;
         x       = TO_COORD(D_801F6B2C[off]) | COORD_HALF;
         y       = (D_801F6B2D[off] << 16) | COORD_HALF;
-        if (SELF(Actor)->pos.x.fixed == x && SELF(Actor)->pos.y.fixed == y && Area_BlackShipFindActorAtCell(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) != none) {
+        if (SELF(Actor)->pos.x.fixed == x && SELF(Actor)->pos.y.fixed == y &&
+            Area_BlackShipFindActorAtCell(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) != none) {
             break;
         }
     }
@@ -1173,7 +1183,8 @@ MATCH static u8 Area_BlackShipFindActorAtCell(s32 x, s32 y) {
     u8 i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        if ((g_Actors[i].header.flags & ACTOR_FLAG_IN_USE) && &g_Actors[i] != g_Self && g_Actors[i].vars[3] == 0xA && g_Actors[i].pos.x.fixed == x && g_Actors[i].pos.y.fixed == y) {
+        if ((g_Actors[i].header.flags & ACTOR_FLAG_IN_USE) && &g_Actors[i] != g_Self && g_Actors[i].vars[3] == 0xA &&
+            g_Actors[i].pos.x.fixed == x && g_Actors[i].pos.y.fixed == y) {
             return i;
         }
     }
@@ -1266,7 +1277,8 @@ MATCH static bool Area_BlackShipTestPartyInZone(void) {
     u8 i;
 
     for (i = 0; i < g_Game.party_size; i++) {
-        if ((u16)(COORD_INT(g_Game.members[i].pos.x) - 0x2C) < 2 && (u16)(COORD_INT(g_Game.members[i].pos.y) - 0x30) < 8) {
+        if ((u16)(COORD_INT(g_Game.members[i].pos.x) - 0x2C) < 2 &&
+            (u16)(COORD_INT(g_Game.members[i].pos.y) - 0x30) < 8) {
             return 1;
         }
     }

@@ -44,7 +44,8 @@ MATCH void func_801D0F2C(u8 start) {
         g_SaveData.characters[D_80181B18].character_id                = 8;
         g_SaveData.characters[D_80181B18].base.evasion                = 0xC;
     }
-    EMI_PartyLoadArchives(g_ScratchPad.cells.bytes[0], g_ScratchPad.cells.bytes[1], g_ScratchPad.cells.bytes[2], EMI_FAMILY_PL);
+    EMI_PartyLoadArchives(g_ScratchPad.cells.bytes[0], g_ScratchPad.cells.bytes[1], g_ScratchPad.cells.bytes[2],
+                          EMI_FAMILY_PL);
     g_PartySize = 0;
     src         = D_801EBA44[start].party;
     for (i = 0; i < 3; i++) {
@@ -141,8 +142,9 @@ MATCH void Party_InitDefaults(void) {
     u8 willpower;
 
     for (index = 0; index < CHAR_INDEX_WHELP; index++) {
-        RECORDS[index]                                = g_NewGameCharacters[index];
-        willpower                                     = (g_SaveData.characters[index].level << 4) / g_NewGameWillpowerCurves[index].level_divisor + g_NewGameWillpowerCurves[index].base;
+        RECORDS[index] = g_NewGameCharacters[index];
+        willpower      = (g_SaveData.characters[index].level << 4) / g_NewGameWillpowerCurves[index].level_divisor +
+                         g_NewGameWillpowerCurves[index].base;
         START_PARTY->characters[index].base.willpower = willpower;
         START_PARTY->characters[index].willpower      = willpower;
         g_SaveData.characters[index].stats.willpower  = willpower;
@@ -257,7 +259,8 @@ MATCH void Menu_StartChooseCampIcon(void) {
     SELF_SET(g_Game.members);
     g_UIPanelTasks[10].u.addr.unk_10 = (s16)type;
     /* FAKE: func_801B6470 ignores $a0, but passing type keeps it allocated in $a0 before the call. */
-    if ((g_SaveData.return_point.pending == 0 && ((g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) || g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) &&
+    if ((g_SaveData.return_point.pending == 0 &&
+         ((g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) || g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) &&
          (FAKE_CALL_EXTRA_ARG(func_801B6470, bool, s32, type) & BYTE_MASK)) ||
         (g_SaveData.return_point.pending != 0 && (func_801D2190() & BYTE_MASK))) {
         g_UIPanelTasks[9].v.pick.disabled = 0;
@@ -439,7 +442,8 @@ MATCH static void func_801D21F4(void) {
         if (s_PartyCharacterIds[i] != CHAR_ID_BLANK) {
             j = 0;
             do {
-                if (g_SaveData.party.order[PARTY_ORDER_FIELD][j] != CHAR_ID_BLANK && s_PartyCharacterIds[i] == g_SaveData.party.order[PARTY_ORDER_FIELD][j]) {
+                if (g_SaveData.party.order[PARTY_ORDER_FIELD][j] != CHAR_ID_BLANK &&
+                    s_PartyCharacterIds[i] == g_SaveData.party.order[PARTY_ORDER_FIELD][j]) {
                     unmatched = 0;
                     goto add; /* a match skips the not-found flag */
                 }
@@ -501,7 +505,8 @@ MATCH void Menu_StatsOpenWait(void) {
     EXTERN_PARTY_CURSOR_S8;
     u8 count;
 
-    UI_MessageSetVariable(0, 5, g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148656]]].name);
+    UI_MessageSetVariable(
+        0, 5, g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148656]]].name);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x12;
     Menu_DrawClutStrip(g_SaveData.window_clut);
     count      = D_80148654;
@@ -532,11 +537,13 @@ MATCH void Menu_StatsChooseMember(void) {
     g_UIPanelTasks[19].active = 1;
     g_UIPanelTasks[19].pos.vx = g_UIPanelTasks[selection_index + 4].pos.vx;
     g_UIPanelTasks[19].pos.vy = g_UIPanelTasks[selection_index + 4].pos.vy;
-    UI_MessageSetVariable(0U, 5U, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][selection_index]] * PARTY_RECORD_STRIDE + panel_data);
+    UI_MessageSetVariable(0U, 5U,
+                          g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][selection_index]] * PARTY_RECORD_STRIDE +
+                              panel_data);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x12;
-    input                                                     = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown));
-    count                                                     = Party_CountOrder(PARTY_ORDER_FIELD);
-    old_selection                                             = *selection;
+    input         = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown));
+    count         = Party_CountOrder(PARTY_ORDER_FIELD);
+    old_selection = *selection;
     if ((input & PADLup) != 0) {
         new_selection = old_selection - 1;
         *selection    = new_selection;
@@ -591,7 +598,8 @@ MATCH void Menu_StatsShowMember(void) {
     panel_data = &g_SaveData.window_clut;
     Menu_DrawClutStrip(*panel_data);
     records = panel_data + 0x15;
-    UI_MessageSetVariable(0, 5, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148656]] * PARTY_RECORD_STRIDE + records);
+    UI_MessageSetVariable(
+        0, 5, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148656]] * PARTY_RECORD_STRIDE + records);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x12;
     if (D_80148654 == 0) {
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {

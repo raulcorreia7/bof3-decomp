@@ -34,7 +34,8 @@ MATCH void Scene_RunAngelTower(void) {
                 g_SpawnedActors[g_SceneCameraActorSlot].type         = 0x2B;
                 g_SpawnedActors[g_SceneCameraActorSlot].pos.x.fixed  = TO_COORD_HALF(35);
                 g_SpawnedActors[g_SceneCameraActorSlot].pos.y.fixed  = TO_COORD_HALF(31);
-                g_SpawnedActors[g_SceneCameraActorSlot].pos.z.fixed  = TO_COORD(Area_HeightSample(g_SpawnedActors[g_SceneCameraActorSlot].pos.x.fixed, TO_COORD_HALF(31)));
+                g_SpawnedActors[g_SceneCameraActorSlot].pos.z.fixed =
+                    TO_COORD(Area_HeightSample(g_SpawnedActors[g_SceneCameraActorSlot].pos.x.fixed, TO_COORD_HALF(31)));
             }
             g_ScenarioState.timer    = 0x5F;
             g_ScenarioState.sub_step = 3;
@@ -294,7 +295,8 @@ MATCH void Scene_BeginCastleMeeting(void) {
 /* func_801FC91C */
 MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_WYNDIA_LOWER) {
-        if (SYS_TestFlag(g_SceneFlags, 0x2E) && !SYS_TestFlag(g_SceneFlags, 0x38) && (u32)(x - TO_COORD(32)) <= TO_COORD_HALF(3) && (u32)(y - TO_COORD(65)) <= COORD_HALF) {
+        if (SYS_TestFlag(g_SceneFlags, 0x2E) && !SYS_TestFlag(g_SceneFlags, 0x38) &&
+            (u32)(x - TO_COORD(32)) <= TO_COORD_HALF(3) && (u32)(y - TO_COORD(65)) <= COORD_HALF) {
             Game_SetScriptActive();
             g_ScriptVars[0]          = 0;
             g_ScriptVars[1]          = 0;
@@ -340,7 +342,8 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
         }
     }
     if (g_GameAreaId == AREA_ID_RHAPALA_CHECKPOINT) {
-        if (SYS_TestFlag(g_SceneFlags, 0x23) && !SYS_TestFlag(g_SceneFlags, 0x24) && (u32)(x - TO_COORD(15)) <= TO_COORD_HALF(1) && (y == TO_COORD(34) || y == TO_COORD_HALF(34))) {
+        if (SYS_TestFlag(g_SceneFlags, 0x23) && !SYS_TestFlag(g_SceneFlags, 0x24) &&
+            (u32)(x - TO_COORD(15)) <= TO_COORD_HALF(1) && (y == TO_COORD(34) || y == TO_COORD_HALF(34))) {
             Game_SetScriptActive();
             g_ScriptVars[0]          = 1;
             g_ScriptVars[1]          = 0;
@@ -364,7 +367,8 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
                 g_ScenarioState.step     = 2;
                 return 1;
             }
-        } else if (!SYS_TestFlag(g_SceneFlags, 4) && (u32)(x - TO_COORD(41)) <= TO_COORD_HALF(2) && (u32)(y - TO_COORD(92)) <= COORD_HALF) {
+        } else if (!SYS_TestFlag(g_SceneFlags, 4) && (u32)(x - TO_COORD(41)) <= TO_COORD_HALF(2) &&
+                   (u32)(y - TO_COORD(92)) <= COORD_HALF) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 0xA;
             g_ScriptVars[0]          = 0;
@@ -374,7 +378,8 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
             g_ScenarioState.step     = 2;
             return 1;
         }
-        if (SYS_TestFlag(g_SceneFlags, 0x1E) && !SYS_TestFlag(g_SceneFlags, 0x2E) && (u32)(x - TO_COORD(78)) <= COORD_HALF && (u32)(y - TO_COORD(34)) <= TO_COORD_HALF(3)) {
+        if (SYS_TestFlag(g_SceneFlags, 0x1E) && !SYS_TestFlag(g_SceneFlags, 0x2E) &&
+            (u32)(x - TO_COORD(78)) <= COORD_HALF && (u32)(y - TO_COORD(34)) <= TO_COORD_HALF(3)) {
             g_GameFlags |= 0xE;
             Game_SetScriptActive();
             g_ScriptVars[0]          = 0;
@@ -396,7 +401,8 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
                     g_ScenarioState.step     = 0xF;
                     return 1;
                 }
-            } else if (!SYS_TestFlag(g_SceneFlags, 0x23) && (u32)(x - TO_COORD(41)) <= COORD_HALF && (u32)(y - TO_COORD(17)) <= TO_COORD_HALF(7)) {
+            } else if (!SYS_TestFlag(g_SceneFlags, 0x23) && (u32)(x - TO_COORD(41)) <= COORD_HALF &&
+                       (u32)(y - TO_COORD(17)) <= TO_COORD_HALF(7)) {
                 Game_SetScriptActive();
                 g_ScenarioState.sub_step = 0x8C;
                 g_ScriptVars[0]          = 0;
@@ -409,7 +415,8 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
         }
     }
     if (g_GameAreaId == AREA_ID_HIDDEN_FACTORY_HUGE_SLUG) {
-        if (SYS_TestFlag(g_SceneFlags, 0x3D) && !SYS_TestFlag(g_SceneFlags, 0x15) && (u32)(x - TO_COORD(66)) <= TO_COORD_HALF(2) && (u32)(y - TO_COORD(60)) <= TO_COORD_HALF(2)) {
+        if (SYS_TestFlag(g_SceneFlags, 0x3D) && !SYS_TestFlag(g_SceneFlags, 0x15) &&
+            (u32)(x - TO_COORD(66)) <= TO_COORD_HALF(2) && (u32)(y - TO_COORD(60)) <= TO_COORD_HALF(2)) {
             SYS_SetFlag(g_SceneFlags, 0x15);
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 0x14;
@@ -420,7 +427,8 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
             g_ScenarioState.step     = 8;
             return 1;
         }
-        if (SYS_TestFlag(g_SceneFlags, 0x3D) && !SYS_TestFlag(g_SceneFlags, 0x16) && (u32)(x - TO_COORD(66)) <= TO_COORD_HALF(2) && (u32)(y - TO_COORD(65)) <= TO_COORD_HALF(2)) {
+        if (SYS_TestFlag(g_SceneFlags, 0x3D) && !SYS_TestFlag(g_SceneFlags, 0x16) &&
+            (u32)(x - TO_COORD(66)) <= TO_COORD_HALF(2) && (u32)(y - TO_COORD(65)) <= TO_COORD_HALF(2)) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 0x19;
             g_ScriptVars[0]          = 0;
@@ -438,7 +446,8 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
                 g_ScenarioState.step     = 9;
                 return 1;
             }
-        } else if (!SYS_TestFlag(g_SceneFlags, 0x2C) && (u32)(x - TO_COORD(6)) <= COORD_HALF && (u32)(y - TO_COORD(2)) <= TO_COORD(1)) {
+        } else if (!SYS_TestFlag(g_SceneFlags, 0x2C) && (u32)(x - TO_COORD(6)) <= COORD_HALF &&
+                   (u32)(y - TO_COORD(2)) <= TO_COORD(1)) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 0x1E;
             g_ScriptVars[0]          = 0;
@@ -447,7 +456,8 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
         }
     }
     if (g_GameAreaId == AREA_ID_ANGEL_TOWER_OUTSIDE && g_GameCellType == 0) {
-        if (SYS_TestFlag(g_SceneFlags, 0x20) && !SYS_TestFlag(g_SceneFlags, 0x21) && (u32)(FIX_INT(y) - 0x40) < 5 && (u32)(FIX_INT(x) - 0x22) < 4) {
+        if (SYS_TestFlag(g_SceneFlags, 0x20) && !SYS_TestFlag(g_SceneFlags, 0x21) && (u32)(FIX_INT(y) - 0x40) < 5 &&
+            (u32)(FIX_INT(x) - 0x22) < 4) {
             SYS_SetFlag(g_SceneFlags, 0x21);
             Game_SetScriptActive();
             g_ScenarioState.step     = 0xB;
@@ -456,7 +466,8 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
         }
         if ((u32)(FIX_INT(y) - 0x3C) < 5 && (u32)(FIX_INT(x) - 0x22) < 4) {
             g_ScratchPad.cells.bytes[0] = D_80145E98;
-            if (g_ScratchPad.cells.bytes[0] != 5 && g_ScratchPad.cells.bytes[0] != 6 && g_ScratchPad.cells.bytes[0] != 4) {
+            if (g_ScratchPad.cells.bytes[0] != 5 && g_ScratchPad.cells.bytes[0] != 6 &&
+                g_ScratchPad.cells.bytes[0] != 4) {
                 if (D_80145F09 != CHAR_ID_GARR) {
                     if (!SYS_TestFlag(g_SceneFlags, 0x20) || SYS_TestFlag(g_SceneFlags, 0x21)) {
                         g_ScriptVars[0] = 0x10;

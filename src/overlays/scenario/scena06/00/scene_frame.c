@@ -171,8 +171,8 @@ MATCH void Scene_ModeEnterArea(void) {
             g_ScenarioState.step     = 6;
         }
     }
-    if (g_GameArea.area_id == AREA_ID_WYNDIA_WORLD_MAP || g_GameArea.area_id == AREA_ID_MOMO_TOWER_WORLD_MAP || g_GameArea.area_id == AREA_ID_RHAPALA_WORLD_MAP ||
-        g_GameArea.area_id == AREA_ID_YRAAL_WORLD_MAP) {
+    if (g_GameArea.area_id == AREA_ID_WYNDIA_WORLD_MAP || g_GameArea.area_id == AREA_ID_MOMO_TOWER_WORLD_MAP ||
+        g_GameArea.area_id == AREA_ID_RHAPALA_WORLD_MAP || g_GameArea.area_id == AREA_ID_YRAAL_WORLD_MAP) {
         SCRIPT_VARS_CLEAR_ALL();
     }
     g_ScenarioState.mode = 2;

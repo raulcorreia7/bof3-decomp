@@ -9,7 +9,7 @@ MATCH void Battle_CastBlind(void) {
 /* func_8009EA8C */
 MATCH void Battle_DealHalfWeaponDamage(void) {
     s16 new_var;
-    new_var                           = Battle_CalcDamage(g_Battle.active_battler, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON) >> 1;
+    new_var = Battle_CalcDamage(g_Battle.active_battler, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON) >> 1;
     g_Battle.target_record->hp_change = new_var;
 }
 
@@ -180,13 +180,14 @@ MATCH void func_8009EF28(void) {
     u8          selection_type;
 
     if (RANDOM_MASK(0x7F) < 0x20) {
-        battler_index                     = g_BattleActiveBattler;
-        half                              = (volatile u16*)&g_Battle.flags;
-        flag_value                        = *half;
-        selection_type                    = g_Battle.target;
-        updated                           = flag_value | BATTLE_STATE_CRITICAL;
-        *(u16*)half                       = updated;
-        g_Battle.target_record->hp_change = Battle_CalcDamage(battler_index, selection_type, BATTLE_ELEMENT_FROM_WEAPON);
+        battler_index  = g_BattleActiveBattler;
+        half           = (volatile u16*)&g_Battle.flags;
+        flag_value     = *half;
+        selection_type = g_Battle.target;
+        updated        = flag_value | BATTLE_STATE_CRITICAL;
+        *(u16*)half    = updated;
+        g_Battle.target_record->hp_change =
+            Battle_CalcDamage(battler_index, selection_type, BATTLE_ELEMENT_FROM_WEAPON);
         return;
     }
     record               = g_Battle.target_record;
@@ -483,8 +484,9 @@ MATCH void Battle_DealQuarterWeaponDamage(void) {
     if (g_Battle.action_type == BATTLE_ACTION_ABILITY && g_Battle.action_id == ABILITY_MIGHTY_CHOP) {
         g_Battle.flags |= BATTLE_STATE_DAMAGE_APPLIED;
     }
-    LOH(D_801EC2EE)                   = 0;
-    g_Battle.target_record->hp_change = (Battle_CalcDamage(g_Battle.active_battler, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON) / 4);
+    LOH(D_801EC2EE) = 0;
+    g_Battle.target_record->hp_change =
+        (Battle_CalcDamage(g_Battle.active_battler, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON) / 4);
 }
 
 /* func_8009F7EC */
@@ -524,10 +526,11 @@ MATCH void Battle_CastFrostStrike(void) {
         base  = ENEMY_COMBATANT(mode).hp;
         flags = ENEMY_COMBATANT(mode).status;
     }
-    battler_index                                             = g_Battle.active_battler;
-    selection_type                                            = g_Battle.target;
-    ((volatile BattleTurn*)g_Battle.target_record)->hp_change = Battle_CalcDamage(battler_index, selection_type, ELEM_FROST);
-    record                                                    = g_Battle.target_record->hp_change;
+    battler_index  = g_Battle.active_battler;
+    selection_type = g_Battle.target;
+    ((volatile BattleTurn*)g_Battle.target_record)->hp_change =
+        Battle_CalcDamage(battler_index, selection_type, ELEM_FROST);
+    record = g_Battle.target_record->hp_change;
     if (record < base && !(flags & STATUS_SLEEPING) && record != 0) {
         Battle_TryAddStatus(STATUS_SLEEPING);
     }
@@ -643,7 +646,8 @@ MATCH void Battle_CastWeretiger(void) {
         index = 0;
         if (*count != 0) {
             do {
-                memcpy(&D_80145F20[index * BATTLE_PARTY_STRIDE], &D_80145F20[index * BATTLE_PARTY_STRIDE + 0x20], sizeof(Stats));
+                memcpy(&D_80145F20[index * BATTLE_PARTY_STRIDE], &D_80145F20[index * BATTLE_PARTY_STRIDE + 0x20],
+                       sizeof(Stats));
                 index++;
             } while (index < *count);
         }
@@ -703,9 +707,9 @@ MATCH void Battle_UseAngler(void) {
     BattleTurn* record;
     s16         value;
 
-    g_Battle.action_type                                      = BATTLE_ACTION_ABILITY;
-    g_Battle.action_id                                        = ABILITY_QUAKE;
-    value                                                     = Battle_RollActionDamage(g_Battle.active_battler, g_Battle.target, D_801CAF13, 0);
+    g_Battle.action_type = BATTLE_ACTION_ABILITY;
+    g_Battle.action_id   = ABILITY_QUAKE;
+    value                = Battle_RollActionDamage(g_Battle.active_battler, g_Battle.target, D_801CAF13, 0);
     ((volatile BattleTurn*)g_Battle.target_record)->hp_change = value;
     record                                                    = g_Battle.target_record;
     record->hp_change                                         = (s16)(u16)record->hp_change / 2;

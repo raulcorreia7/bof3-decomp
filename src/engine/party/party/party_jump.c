@@ -31,10 +31,12 @@ MATCH void Party_JumpLaunch(void) {
     u8 rate;
 
     if (Script_AnimStepOnce() & BYTE_MASK) {
-        rate                 = g_RouteSpeedScale[g_Game.current->u.field.counter.unsigned_value];
-        SELF(Actor)->timer   = 32 / rate;
-        SELF(Actor)->vel.x   = g_FacingOffsets[SELF(Actor)->direction].x * rate * (SELF(Actor)->voice_flags.scene_flag + 1);
-        SELF(Actor)->vel.y   = g_FacingOffsets[SELF(Actor)->direction].y * rate * (SELF(Actor)->voice_flags.scene_flag + 1);
+        rate               = g_RouteSpeedScale[g_Game.current->u.field.counter.unsigned_value];
+        SELF(Actor)->timer = 32 / rate;
+        SELF(Actor)->vel.x =
+            g_FacingOffsets[SELF(Actor)->direction].x * rate * (SELF(Actor)->voice_flags.scene_flag + 1);
+        SELF(Actor)->vel.y =
+            g_FacingOffsets[SELF(Actor)->direction].y * rate * (SELF(Actor)->voice_flags.scene_flag + 1);
         SELF(Actor)->vel.z   = (SELF(Actor)->voice_flags.scene_flag + 1) << 6;
         SELF(Actor)->gravity = -((SELF(Actor)->voice_flags.scene_flag + 1) * 8);
         if (SELF(Actor)->vars[2] == 0) {
@@ -102,7 +104,8 @@ MATCH void Party_JumpFall(void) {
         SELF(Actor)->gravity = 0;
         SELF(Actor)->vars[0] = PARTY_JUMP_STEP_LAND;
     }
-    if ((SELF(Actor)->vars[2] == 0) && (((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0)) {
+    if ((SELF(Actor)->vars[2] == 0) &&
+        (((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0)) {
         Area_ScrollAdvance((s16)COORD_INT(SELF(Actor)->pos.z));
     }
     Script_AnimStepLoop();

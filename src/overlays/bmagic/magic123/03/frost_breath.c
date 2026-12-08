@@ -66,7 +66,8 @@ MATCH static void BMagic_FrostBreathStart(void) {
     SELF(PartyMember)->screen_y.value += SELF(PartyMember)->vars[1];
     g_ScratchPad.cells.halves[3]   = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[4]   = SELF(PartyMember)->screen_y.value;
-    SELF(PartyMember)->vars[2]     = ratan2(g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4]);
+    SELF(PartyMember)->vars[2]     = ratan2(g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[3],
+                                            g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4]);
     SELF(PartyMember)->param.timer = 0;
     for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {
         slot                                   = BMagic_AllocEffect();
@@ -121,8 +122,8 @@ MATCH void BMagic_FrostBreathMoteFly(void) {
     s16* angle;
 
     SELF(PartyMember)->param.timer++;
-    angle                        = &g_ScratchPad.cells.halves[2];
-    *angle                       = SELF(PartyMember)->vars[2] + FIXED_MUL(rsin((SELF(PartyMember)->param.timer & 0x3F) << 6), 128);
+    angle  = &g_ScratchPad.cells.halves[2];
+    *angle = SELF(PartyMember)->vars[2] + FIXED_MUL(rsin((SELF(PartyMember)->param.timer & 0x3F) << 6), 128);
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[0];
     SELF(PartyMember)->screen_x.value += FIXED_MUL(rsin(*angle), g_ScratchPad.cells.halves[0]);
     SELF(PartyMember)->screen_y.value += FIXED_MUL(rcos(*angle), g_ScratchPad.cells.halves[0]);
@@ -142,7 +143,8 @@ MATCH void BMagic_FrostBreathMoteFly(void) {
         SELF(PartyMember)->param.timer = 0;
         SELF(PartyMember)->header.step++;
     }
-    if (SELF(PartyMember)->screen_x.signed_value < SCREEN_WIDTH && SELF(PartyMember)->screen_y.signed_value < SCREEN_HEIGHT && SELF(PartyMember)->screen_x.signed_value > 0 &&
+    if (SELF(PartyMember)->screen_x.signed_value < SCREEN_WIDTH &&
+        SELF(PartyMember)->screen_y.signed_value < SCREEN_HEIGHT && SELF(PartyMember)->screen_x.signed_value > 0 &&
         SELF(PartyMember)->screen_y.signed_value > 0) {
         BMagic_FrostBreathMoteDrawHex();
         BMagic_FrostBreathMoteDrawRing();
@@ -185,12 +187,14 @@ MATCH static void BMagic_FrostBreathMoteDrawHex(void) {
         setXY0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4]);
         phase                        = (D_801EFD6C[i] + SELF(PartyMember)->arg.count) & 0x3F;
         g_ScratchPad.cells.halves[2] = phase << 6;
-        prim->x1                     = g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[0]);
-        prim->y1                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->x1 = g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[0]);
+        prim->y1 =
+            g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         phase                        = (D_801EFD6C[i + 1] + SELF(PartyMember)->arg.count) & 0x3F;
         g_ScratchPad.cells.halves[2] = phase << 6;
-        prim->x2                     = g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[0]);
-        prim->y2                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->x2 = g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[0]);
+        prim->y2 =
+            g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         setRGB0(prim, 1, 1, 0xC0);
         setRGB1(prim, 0xE0, 0xE0, 0xE0);
         setRGB2(prim, 0xE0, 0xE0, 0xE0);
@@ -214,15 +218,21 @@ MATCH static void BMagic_FrostBreathMoteDrawRing(void) {
         phase                        = (D_801EFD6C[i] + SELF(PartyMember)->arg.count) & 0x3F;
         g_ScratchPad.cells.halves[2] = phase << 6;
         setXY0(prim, g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[7]),
-               g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[7]));
-        prim->x2                     = g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        prim->y2                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+               g_ScratchPad.cells.halves[4] +
+                   FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[7]));
+        prim->x2 =
+            g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->y2 =
+            g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         phase                        = (D_801EFD6C[i + 1] + SELF(PartyMember)->arg.count) & 0x3F;
         g_ScratchPad.cells.halves[2] = phase << 6;
-        prim->x1                     = g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[7]);
-        prim->y1                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[7]);
-        prim->x3                     = g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        prim->y3                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->x1 = g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[7]);
+        prim->y1 =
+            g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[7]);
+        prim->x3 =
+            g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->y3 =
+            g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 0x20, 0x20, 0xC0);

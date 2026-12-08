@@ -439,17 +439,19 @@ ASSERT_SIZE(BMagicOrbit, 0x1C);
 extern BMagicOrbit* g_BMagicOrbit;
 
 /* Steps the orbit work around its battler: the angle advances and the position follows it at the work's radius, the vertical span grows by unk_0A, and every other frame the effect timer drops. */
-#define BMAGIC_ORBIT_BATTLER_AND_CLEAR(CLEAR)                                                                                  \
-    g_BMagicOrbit->angle       = (g_BMagicOrbit->angle + 0x40) & 0xFFF;                                                        \
-    g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(g_BMagicOrbit->angle) * g_BMagicOrbit->radius;      \
-    g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius; \
-    COORD_INT(g_BMagicOrbit->pos.z) += g_BMagicOrbit->unk_0A;                                                                  \
-    g_BMagicOrbit->unk_0B++;                                                                                                   \
-    if (g_FrameCount & 0x1) {                                                                                                  \
-        if (--g_BMagicOrbit->unk_09 == 0) {                                                                                    \
-            g_BattleEffectBattler->param.timer--;                                                                              \
-            CLEAR();                                                                                                           \
-        }                                                                                                                      \
+#define BMAGIC_ORBIT_BATTLER_AND_CLEAR(CLEAR)                                                         \
+    g_BMagicOrbit->angle = (g_BMagicOrbit->angle + 0x40) & 0xFFF;                                     \
+    g_BMagicOrbit->pos.x.fixed =                                                                      \
+        g_BattleEffectBattler->pos.x.fixed + rsin(g_BMagicOrbit->angle) * g_BMagicOrbit->radius;      \
+    g_BMagicOrbit->pos.y.fixed =                                                                      \
+        g_BattleEffectBattler->pos.y.fixed + rcos((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius; \
+    COORD_INT(g_BMagicOrbit->pos.z) += g_BMagicOrbit->unk_0A;                                         \
+    g_BMagicOrbit->unk_0B++;                                                                          \
+    if (g_FrameCount & 0x1) {                                                                         \
+        if (--g_BMagicOrbit->unk_09 == 0) {                                                           \
+            g_BattleEffectBattler->param.timer--;                                                     \
+            CLEAR();                                                                                  \
+        }                                                                                             \
     }
 
 extern MagicModule g_BMagicModule;

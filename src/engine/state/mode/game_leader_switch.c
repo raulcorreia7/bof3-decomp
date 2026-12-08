@@ -114,12 +114,17 @@ MATCH void Game_LeaderSwitchGather(void) {
             }
             if (!(leader->status.field.flags.unsigned_value & 1) && slot != 0) {
                 index  = (slot - 1) * 2 + facing * 4;
-                ok     = func_801B1B2C(leader->pos.x.fixed + (s_EntityPlacementOffsets[index] << 15), leader->pos.y.fixed + (s_EntityPlacementOffsets[index + 1] << 15), facing, member->speed);
-                placed = (ok & BYTE_MASK) ? func_801B1C18(SPAD(0u)->cells.words[2], SPAD(0u)->cells.words[3], SELF(PartyMember)->speed) : 0;
+                ok     = func_801B1B2C(leader->pos.x.fixed + (s_EntityPlacementOffsets[index] << 15),
+                                       leader->pos.y.fixed + (s_EntityPlacementOffsets[index + 1] << 15), facing,
+                                       member->speed);
+                placed = (ok & BYTE_MASK) ? func_801B1C18(SPAD(0u)->cells.words[2], SPAD(0u)->cells.words[3],
+                                                          SELF(PartyMember)->speed)
+                                          : 0;
                 if ((ok & BYTE_MASK) && (placed & BYTE_MASK)) {
                     goto found;
                 }
-                if (!(func_801B1B2C(g_Game.members[0].pos.x.fixed, D_80145EC8, facing, SELF(PartyMember)->speed) & BYTE_MASK)) {
+                if (!(func_801B1B2C(g_Game.members[0].pos.x.fixed, D_80145EC8, facing, SELF(PartyMember)->speed) &
+                      BYTE_MASK)) {
                     goto next;
                 }
             } else if (!(func_801B1B2C(leader->pos.x.fixed, leader->pos.y.fixed, facing, member->speed) & BYTE_MASK)) {
@@ -228,23 +233,30 @@ MATCH void Game_LeaderSwitchPlaceMembers(void) {
             if (!(g_Game.members[0].status.field.flags.unsigned_value & 1)) {
                 if (i != 0) {
                     index  = (i - 1) * 2 + SELF(PartyMember)->facing * 4;
-                    ok     = func_801B1B2C(g_Game.members[0].pos.x.fixed + (s_EntityPlacementOffsets[index] << 15), g_Game.members[0].pos.y.fixed + (s_EntityPlacementOffsets[index + 1] << 15),
+                    ok     = func_801B1B2C(g_Game.members[0].pos.x.fixed + (s_EntityPlacementOffsets[index] << 15),
+                                           g_Game.members[0].pos.y.fixed + (s_EntityPlacementOffsets[index + 1] << 15),
                                            SELF(PartyMember)->facing, SELF(PartyMember)->speed);
-                    placed = (ok & BYTE_MASK) ? func_801B1C18(g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[3], SELF(PartyMember)->speed) : 0;
+                    placed = (ok & BYTE_MASK) ? func_801B1C18(g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[3],
+                                                              SELF(PartyMember)->speed)
+                                              : 0;
                     if ((ok & BYTE_MASK) && (placed & BYTE_MASK)) {
                         goto found;
                     }
-                    func_801B1B2C(g_Game.members[0].pos.x.fixed, D_80145EC8, SELF(PartyMember)->facing, SELF(PartyMember)->speed);
+                    func_801B1B2C(g_Game.members[0].pos.x.fixed, D_80145EC8, SELF(PartyMember)->facing,
+                                  SELF(PartyMember)->speed);
                 } else {
-                    func_801B1B2C(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, SELF(PartyMember)->facing, SELF(PartyMember)->speed);
+                    func_801B1B2C(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed,
+                                  SELF(PartyMember)->facing, SELF(PartyMember)->speed);
                 }
             } else {
-                func_801B1B2C(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, SELF(PartyMember)->facing, SELF(PartyMember)->speed);
+                func_801B1B2C(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, SELF(PartyMember)->facing,
+                              SELF(PartyMember)->speed);
             }
         found:
-            SELF(PartyMember)->pos.x.fixed        = g_ScratchPad.cells.words[2];
-            SELF(PartyMember)->pos.y.fixed        = g_ScratchPad.cells.words[3];
-            SELF(PartyMember)->pos.z.part.integer = Area_HeightRead(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed);
+            SELF(PartyMember)->pos.x.fixed = g_ScratchPad.cells.words[2];
+            SELF(PartyMember)->pos.y.fixed = g_ScratchPad.cells.words[3];
+            SELF(PartyMember)->pos.z.part.integer =
+                Area_HeightRead(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed);
             Script_Select(SELF(PartyMember)->facing);
         }
     }
@@ -381,7 +393,9 @@ MATCH void Game_BattleGatherWait(void) {
         if (g_SpawnedActors[actor_index].header.flags == 0) {
             SELF(Actor)->param.value = 0xFF;
         }
-    } else if ((g_Game.party_size < 2) || ((g_Game.members[1].header.mode == 5) && ((g_Game.party_size != 3) || (g_Game.members[2].header.mode == g_Game.members[1].header.mode)))) {
+    } else if ((g_Game.party_size < 2) ||
+               ((g_Game.members[1].header.mode == 5) &&
+                ((g_Game.party_size != 3) || (g_Game.members[2].header.mode == g_Game.members[1].header.mode)))) {
         SELF(Actor)->param.value = 0;
         g_GameStateIndex         = GAME_REQUEST_BATTLE;
         g_AreaWalkFlags &= ~AREA_WALK_TRANSITION;

@@ -129,7 +129,8 @@ next_tile:
         xy2    = &prim->x2;
         xy3    = &prim->x3;
         RotTransPers4(corner, &corner[1], &corner[2], &corner[3], xy0, xy1, xy2, xy3, &depth, &flag);
-        Area_ApplyTileToQuad(D_801F3F20[*tile] + (((height * D_801F3F30[*tile]) << 8) & AREA106_TILE_WORD_MASK), prim, 1);
+        Area_ApplyTileToQuad(D_801F3F20[*tile] + (((height * D_801F3F30[*tile]) << 8) & AREA106_TILE_WORD_MASK), prim,
+                             1);
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(POLY_FT4));
     }
     if ((s32)++tile < (s32)(first_tile + 4)) {
@@ -165,8 +166,9 @@ MATCH static void func_801F31DC(s32 depth, s32 height) {
             g_ScratchPadVectors[j].vy = y_base + (D_801F3F34[i][j][1] << 7);
             g_ScratchPadVectors[j].vz = z_base - D_801F3F34[i][j][2] * depth;
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_ApplyTileToQuad((height << 16) | AREA106_QUAD_PART_WORD, prim, 1);
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(POLY_FT4));
     }

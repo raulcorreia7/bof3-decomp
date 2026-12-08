@@ -34,8 +34,8 @@ MATCH static void BMagic_MagicBallInit(void) {
     SELF(PartyMember)->pos.z       = g_BattleEffectBattler->pos.z;
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
-    first_slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_MAGIC_BALL) & BYTE_MASK;
-    work                                     = SELF(PartyMember);
+    first_slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_MAGIC_BALL) & BYTE_MASK;
+    work       = SELF(PartyMember);
     g_BattleEffects[first_slot].header.mode  = 0;
     g_BattleEffects[first_slot].target.party = work;
     SELF(PartyMember)->param.timer += 1;
@@ -122,7 +122,8 @@ MATCH static void BMagic_MagicBallCorePlace(void) {
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x800000;
     actor                          = g_Battle.selected_actor;
-    angle                          = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+    angle                          = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed,
+                                            actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
     member                         = SELF(PartyMember);
     member->param.timer            = 0;
     member->vars[0]                = angle;
@@ -143,12 +144,14 @@ MATCH static void BMagic_MagicBallCoreFly(void) {
         SELF(PartyMember)->arg.count = count + 4;
     }
     actor = g_Battle.selected_actor;
-    setVector(&pos, (actor->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.z.fixed + TO_COORD(256)) >> 17);
+    setVector(&pos, (actor->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.y.fixed >> 9) - AREA_CELL_ORIGIN,
+              (actor->pos.z.fixed + TO_COORD(256)) >> 17);
     Battle_StepRangeToward(pos, 0x40);
     SELF(PartyMember)->vars[1] = SELF(PartyMember)->vars[0];
-    SELF(PartyMember)->vars[0] = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+    SELF(PartyMember)->vars[0] = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed,
+                                        actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
     if (Battle_IsInRange((BattleRange*)actor, 0x8000) == 0) {
-        diff                       = (SELF(PartyMember)->vars[1] & ANGLE_MASK) - (SELF(PartyMember)->vars[0] & ANGLE_MASK);
+        diff = (SELF(PartyMember)->vars[1] & ANGLE_MASK) - (SELF(PartyMember)->vars[0] & ANGLE_MASK);
         SELF(PartyMember)->vars[1] = diff;
         if (diff < 0) {
             SELF(PartyMember)->vars[1] = ~diff + 1;
@@ -217,7 +220,8 @@ MATCH static void BMagic_MagicBallTrailPlace(void) {
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x800000;
         actor                          = g_Battle.selected_actor;
-        angle                          = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+        angle                          = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed,
+                                                actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
         member                         = SELF(PartyMember);
         member->arg.count              = 0;
         member->vars[0]                = angle;
@@ -234,10 +238,12 @@ MATCH static void BMagic_MagicBallTrailFly(void) {
         SELF(PartyMember)->arg.count += 4;
     }
     actor = g_Battle.selected_actor;
-    setVector(&pos, (actor->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.z.fixed + TO_COORD(256)) >> 17);
+    setVector(&pos, (actor->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.y.fixed >> 9) - AREA_CELL_ORIGIN,
+              (actor->pos.z.fixed + TO_COORD(256)) >> 17);
     Battle_StepRangeToward(pos, 0x40);
     SELF(PartyMember)->vars[1] = SELF(PartyMember)->vars[0];
-    SELF(PartyMember)->vars[0] = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+    SELF(PartyMember)->vars[0] = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed,
+                                        actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
     if (g_BattleEffects[SELF(PartyMember)->pick.variant].header.step == 2) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -268,7 +274,8 @@ MATCH static void BMagic_MagicBallDrawDisc(void) {
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY2(prim, x, y, x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]), y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
+        setXY2(prim, x, y, x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
+               y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         g_ScratchPad.cells.halves[2] = (i + 1) << 8;
         prim->x2                     = x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->y2                     = y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
@@ -301,7 +308,8 @@ MATCH static void BMagic_MagicBallDrawRing(void) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY0(prim, x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]), y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
+        setXY0(prim, x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
+               y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         prim->x2                     = x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
         prim->y2                     = y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
         g_ScratchPad.cells.halves[2] = (i + 1) << 8;
@@ -339,7 +347,8 @@ MATCH static void BMagic_MagicBallDrawWaveInner(void) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY0(prim, x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]), y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
+        setXY0(prim, x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
+               y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         prim->x2                     = x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
         prim->y2                     = y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
         g_ScratchPad.cells.halves[2] = (i + 1) << 8;
@@ -377,7 +386,8 @@ MATCH static void BMagic_MagicBallDrawWaveOuter(void) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY0(prim, x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]), y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
+        setXY0(prim, x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
+               y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         prim->x2                     = x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
         prim->y2                     = y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
         g_ScratchPad.cells.halves[2] = (i + 1) << 8;
@@ -432,14 +442,17 @@ MATCH static void BMagic_MagicBallDrawTrail(void) {
     x                            = SELF(PartyMember)->screen_x.value;
     y                            = SELF(PartyMember)->screen_y.value;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count * SELF(PartyMember)->param.timer;
-    g_ScratchPad.cells.halves[4] = SELF(PartyMember)->arg.count * g_BMagicMagicBallTrailTints[SELF(PartyMember)->param.timer].r;
+    g_ScratchPad.cells.halves[4] =
+        SELF(PartyMember)->arg.count * g_BMagicMagicBallTrailTints[SELF(PartyMember)->param.timer].r;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[6] = SELF(PartyMember)->arg.count * g_BMagicMagicBallTrailTints[SELF(PartyMember)->param.timer].b;
+    g_ScratchPad.cells.halves[6] =
+        SELF(PartyMember)->arg.count * g_BMagicMagicBallTrailTints[SELF(PartyMember)->param.timer].b;
     for (i = 0; i < 16; i++) {
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY2(prim, x, y, x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]), y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
+        setXY2(prim, x, y, x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
+               y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         g_ScratchPad.cells.halves[2] = (i + 1) << 8;
         prim->x2                     = x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->y2                     = y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
@@ -454,9 +467,21 @@ MATCH static void BMagic_MagicBallDrawTrail(void) {
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_MagicBallCoreUpdate, BMagic_MagicBallTrailUpdate};
 
 /* D_801F0B7C */
-static Callback s_BMagicMagicBallCoreStepHandlers[5]  = {BMagic_MagicBallCorePlace, BMagic_MagicBallCoreFly, BMagic_MagicBallCoreBurst, BMagic_MagicBallCoreFade, Effect_TickOnTimerZero};
+static Callback s_BMagicMagicBallCoreStepHandlers[5]  = {BMagic_MagicBallCorePlace, BMagic_MagicBallCoreFly,
+                                                         BMagic_MagicBallCoreBurst, BMagic_MagicBallCoreFade,
+                                                         Effect_TickOnTimerZero};
 /* D_801F0B90 */
-static Callback s_BMagicMagicBallTrailStepHandlers[3] = {BMagic_MagicBallTrailPlace, BMagic_MagicBallTrailFly, Effect_TickOnTimerNegative};
+static Callback s_BMagicMagicBallTrailStepHandlers[3] = {BMagic_MagicBallTrailPlace, BMagic_MagicBallTrailFly,
+                                                         Effect_TickOnTimerNegative};
 
 /* D_801F0B9C */
-BMagicTint g_BMagicMagicBallTrailTints[8] = {{5, 8}, {5, 7}, {4, 6}, {4, 5}, {3, 4}, {3, 3}, {2, 2}, {1, 1}};
+BMagicTint g_BMagicMagicBallTrailTints[8] = {
+    {5, 8},
+    {5, 7},
+    {4, 6},
+    {4, 5},
+    {3, 4},
+    {3, 3},
+    {2, 2},
+    {1, 1}
+};

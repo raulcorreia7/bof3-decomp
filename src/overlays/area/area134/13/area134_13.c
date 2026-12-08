@@ -513,7 +513,8 @@ MATCH static void func_801F3D88(void) {
 
 /* func_801F3E50 */
 MATCH static void Area_WaitPressRight(void) {
-    if (g_PadStates[0].held == (PADLup | PADLright) || g_PadStates[0].held == (PADLright | PADLdown) || g_PadStates[0].held == PADLright) {
+    if (g_PadStates[0].held == (PADLup | PADLright) || g_PadStates[0].held == (PADLright | PADLdown) ||
+        g_PadStates[0].held == PADLright) {
         SELF(Actor)->header.mode = 1;
     }
 }
@@ -571,7 +572,8 @@ MATCH static void func_801F3F78(void) {
         SELF(Actor)->header.mode = 3;
         return;
     }
-    if (g_PadStates[0].held == (PADLup | PADLright) || g_PadStates[0].held == (PADLright | PADLdown) || g_PadStates[0].held == PADLright) {
+    if (g_PadStates[0].held == (PADLup | PADLright) || g_PadStates[0].held == (PADLright | PADLdown) ||
+        g_PadStates[0].held == PADLright) {
         p   = &g_ScriptVars[2];
         val = *p;
         *p  = val + 1;
@@ -782,8 +784,10 @@ MATCH static void Area_QuadSpriteDraw(AreaQuadSprite* sprite) {
     size[1] = sprite->half_size;
     Game_ProjectWorldPoint(object, size, size);
 
-    setXY4(prim, screen.vx - ((s16)size[0] >> 1), screen.vy - ((s16)size[1] >> 1), (screen.vx - ((s16)size[0] >> 1)) + size[0], screen.vy - ((s16)size[1] >> 1), screen.vx - ((s16)size[0] >> 1),
-           (screen.vy - ((s16)size[1] >> 1)) + size[1], (screen.vx - ((s16)size[0] >> 1)) + size[0], (screen.vy - ((s16)size[1] >> 1)) + size[1]);
+    setXY4(prim, screen.vx - ((s16)size[0] >> 1), screen.vy - ((s16)size[1] >> 1),
+           (screen.vx - ((s16)size[0] >> 1)) + size[0], screen.vy - ((s16)size[1] >> 1),
+           screen.vx - ((s16)size[0] >> 1), (screen.vy - ((s16)size[1] >> 1)) + size[1],
+           (screen.vx - ((s16)size[0] >> 1)) + size[0], (screen.vy - ((s16)size[1] >> 1)) + size[1]);
     setUV4(prim, 224u, 48u, 255u, 48u, 224u, 79u, 255u, 79u);
     setClut(prim, 160, STAGE_PALETTE_Y + 3);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
@@ -972,10 +976,11 @@ Callback D_801F57A4[24]         = {Area_BlackShipAmmoniteRow1EnterMode1,
                                    Area_ClearActor_801F3D48,
                                    Area_ClearActor_801F3D68,
                                    func_801F3D88};
-Callback D_801F5804[5]          = {Area_WaitPressRight, func_801F3E8C, func_801F3F78, func_801F40C8, Area_ClearActor_801F41B0};
+Callback D_801F5804[5] = {Area_WaitPressRight, func_801F3E8C, func_801F3F78, func_801F40C8, Area_ClearActor_801F41B0};
 
 s32 D_801F5818 = 0;
 
 Callback D_801F581C[3] = {Area_QuadEmitterInit, Area_QuadEmitterRun, Area_QuadEmitterEnd};
 Callback D_801F5828[4] = {Area_ZubloRingStart, Area_ZubloRingGrow, Area_ZubloRingFade, Area_ClearActor_801F453C};
-Callback D_801F5838[4] = {Area_BlackShipAmmoniteSeedVelocity, Area_TurnSpinEffect, Area_ClearActor_801F46AC, Area_ClearActor_801F46CC};
+Callback D_801F5838[4] = {Area_BlackShipAmmoniteSeedVelocity, Area_TurnSpinEffect, Area_ClearActor_801F46AC,
+                          Area_ClearActor_801F46CC};

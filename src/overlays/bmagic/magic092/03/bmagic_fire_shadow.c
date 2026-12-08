@@ -33,10 +33,12 @@ MATCH void BMagic_FireblastDrawShadow(void) {
         g_ScratchPadVectors[0].vy = 0;
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
-        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
+        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
+                  FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7]);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);
@@ -53,7 +55,8 @@ MATCH void BMagic_FireblastSlotUpdate(void) {
 }
 
 /* func_801EF840 */
-MATCH static void BMagic_FireblastFlameUpdate(void){BMAGIC_DISPATCH_PROJECT_AND_DRAW(s_BMagicFireblastFlameStepHandlers, Effect_DrawFlameColumn)}
+MATCH static void BMagic_FireblastFlameUpdate(void){
+    BMAGIC_DISPATCH_PROJECT_AND_DRAW(s_BMagicFireblastFlameStepHandlers, Effect_DrawFlameColumn)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_StartAtTarget.inc.c"
 
@@ -135,16 +138,19 @@ MATCH static void BMagic_FireblastDrawGlow(void) {
 /* func_801F0758 */
 
 /* D_801F07C0 */
-Callback g_BMagicFireblastTargetStepHandlers[4] = {BMagic_FireblastTargetSpawn, BMagic_FireblastTargetHit, Effect_StepOnOwnTickFlag, BMagic_FireblastTargetEnd};
+Callback g_BMagicFireblastTargetStepHandlers[4] = {BMagic_FireblastTargetSpawn, BMagic_FireblastTargetHit,
+                                                   Effect_StepOnOwnTickFlag, BMagic_FireblastTargetEnd};
 
 /* D_801F07D0 */
 static Callback s_BMagicFireblastSlotModeHandlers[2] = {BMagic_FireblastFlameUpdate, BMagic_FireblastGlowUpdate};
 
 /* D_801F07D8 */
-static Callback s_BMagicFireblastFlameStepHandlers[4] = {Effect_StartAtTarget, BMagic_FireblastFlameGrow, Effect_FlameColumnRise, Effect_CountDownByTwoEndAtOne};
+static Callback s_BMagicFireblastFlameStepHandlers[4] = {Effect_StartAtTarget, BMagic_FireblastFlameGrow,
+                                                         Effect_FlameColumnRise, Effect_CountDownByTwoEndAtOne};
 
 /* D_801F07E8 */
-static Callback s_BMagicFireblastGlowStepHandlers[4] = {Effect_AppearAtTarget, BMagic_FireblastGlowGrow, Effect_StepOnTickFlag, Effect_TickCounter};
+static Callback s_BMagicFireblastGlowStepHandlers[4] = {Effect_AppearAtTarget, BMagic_FireblastGlowGrow,
+                                                        Effect_StepOnTickFlag, Effect_TickCounter};
 
 /* D_801F07F8 */
 BattleEffect g_BMagicFireblastEffects[48] = {0};

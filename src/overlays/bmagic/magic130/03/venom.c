@@ -184,9 +184,12 @@ MATCH static void BMagic_VenomRingDrawFan(void) {
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, g_ScratchPadVectors[0].vx, g_ScratchPadVectors[0].vy,
-               g_ScratchPadVectors[0].vx = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
-               g_ScratchPadVectors[0].vy = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]));
+        setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, g_ScratchPadVectors[0].vx,
+               g_ScratchPadVectors[0].vy,
+               g_ScratchPadVectors[0].vx =
+                   SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
+               g_ScratchPadVectors[0].vy =
+                   SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]));
         setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
         setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5]);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5]);
@@ -212,10 +215,14 @@ MATCH static void BMagic_VenomRingDrawBand(void) {
         setXY0(prim, g_ScratchPadVectors[0].vx, g_ScratchPadVectors[0].vy);
         prim->x2 = g_ScratchPadVectors[1].vx;
         prim->y2 = g_ScratchPadVectors[1].vy;
-        prim->x1 = g_ScratchPadVectors[0].vx = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[1]);
-        prim->y1 = g_ScratchPadVectors[0].vy = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[1]);
-        prim->x3 = g_ScratchPadVectors[1].vx = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]);
-        prim->y3 = g_ScratchPadVectors[1].vy = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]);
+        prim->x1 = g_ScratchPadVectors[0].vx =
+            SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[1]);
+        prim->y1 = g_ScratchPadVectors[0].vy =
+            SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[1]);
+        prim->x3 = g_ScratchPadVectors[1].vx =
+            SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]);
+        prim->y3 = g_ScratchPadVectors[1].vy =
+            SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5]);
@@ -228,9 +235,11 @@ MATCH static void BMagic_VenomRingDrawBand(void) {
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_VenomSpriteUpdate, BMagic_VenomRingUpdate};
 
 /* D_801EFA4C */
-static Callback s_BMagicVenomSpriteStepHandlers[4] = {BMagic_VenomSpriteStart, BMagic_VenomSpriteShadeUp, Effect_CountDownTimerStep, BMagic_VenomSpriteFade};
+static Callback s_BMagicVenomSpriteStepHandlers[4] = {BMagic_VenomSpriteStart, BMagic_VenomSpriteShadeUp,
+                                                      Effect_CountDownTimerStep, BMagic_VenomSpriteFade};
 /* D_801EFA5C */
-static Callback s_BMagicVenomRingStepHandlers[4]   = {BMagic_VenomRingStart, BMagic_VenomRingGrow, Effect_CountDownTimerStep_801EF42C, Effect_WaitThenEnd};
+static Callback s_BMagicVenomRingStepHandlers[4]   = {BMagic_VenomRingStart, BMagic_VenomRingGrow,
+                                                      Effect_CountDownTimerStep_801EF42C, Effect_WaitThenEnd};
 
 /* D_801EFA6C */
 u16 g_BMagicVenomSpriteWidths[6] = {100, 108, 116, 116, 108, 100};

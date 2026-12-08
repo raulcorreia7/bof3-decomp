@@ -64,7 +64,8 @@ MATCH void func_801F2DAC(void) {
 
 /* func_801F2DE0 */
 MATCH void Area_DrawScreenTint(void) {
-    GFX_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
+    GFX_DrawTintLayer(GFX_LAYER_SCENE_BACK,
+                      (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
 
 /* Shared code, placed here for link order. */
@@ -134,18 +135,19 @@ MATCH static void Area_LiftDustSpawn(s8 span) {
     for (i = 0; i < 2; i++) {
         slot = Actor_FindFreeSpawned();
         if (slot != 0xFF) {
-            g_SpawnedActors[slot].header.flags     = ACTOR_FLAG_IN_USE;
-            g_SpawnedActors[slot].type             = 0x37;
-            g_SpawnedActors[slot].script_section   = 0x2C0;
-            g_SpawnedActors[slot].pos.x.fixed      = ((AreaScrollTarget*)&g_AreaScrollTargetX)->x + TO_COORD(span);
-            y                                      = ((AreaScrollTarget*)&g_AreaScrollTargetX)->y;
-            g_SpawnedActors[slot].pos.y.fixed      = y + (i != 0 ? -TO_COORD(1) : TO_COORD(1));
-            COORD_INT(g_SpawnedActors[slot].pos.z) = Area_HeightSample(g_SpawnedActors[slot].pos.x.fixed, g_SpawnedActors[slot].pos.y.fixed);
-            g_SpawnedActors[slot].script_section   = 0x2C0;
-            g_SpawnedActors[slot].layer            = 1;
-            g_SpawnedActors[slot].area_slot        = 0;
-            g_SpawnedActors[slot].owner_slot       = 0;
-            g_SpawnedActors[slot].draw_layer       = 6;
+            g_SpawnedActors[slot].header.flags   = ACTOR_FLAG_IN_USE;
+            g_SpawnedActors[slot].type           = 0x37;
+            g_SpawnedActors[slot].script_section = 0x2C0;
+            g_SpawnedActors[slot].pos.x.fixed    = ((AreaScrollTarget*)&g_AreaScrollTargetX)->x + TO_COORD(span);
+            y                                    = ((AreaScrollTarget*)&g_AreaScrollTargetX)->y;
+            g_SpawnedActors[slot].pos.y.fixed    = y + (i != 0 ? -TO_COORD(1) : TO_COORD(1));
+            COORD_INT(g_SpawnedActors[slot].pos.z) =
+                Area_HeightSample(g_SpawnedActors[slot].pos.x.fixed, g_SpawnedActors[slot].pos.y.fixed);
+            g_SpawnedActors[slot].script_section = 0x2C0;
+            g_SpawnedActors[slot].layer          = 1;
+            g_SpawnedActors[slot].area_slot      = 0;
+            g_SpawnedActors[slot].owner_slot     = 0;
+            g_SpawnedActors[slot].draw_layer     = 6;
         }
     }
 }
@@ -173,7 +175,8 @@ MATCH void func_801F32D4(void) {
         for (; i < ACTOR_SLOT_COUNT; i++) {
             if (ACTOR_IN_USE(g_SpawnedActors[i]) && g_SpawnedActors[i].type == 0x37) {
                 g_SpawnedActors[i].pos.x.fixed -= TO_COORD(20);
-                COORD_INT(g_SpawnedActors[i].pos.z) = Area_HeightSample(g_SpawnedActors[i].pos.x.fixed, g_SpawnedActors[i].pos.y.fixed);
+                COORD_INT(g_SpawnedActors[i].pos.z) =
+                    Area_HeightSample(g_SpawnedActors[i].pos.x.fixed, g_SpawnedActors[i].pos.y.fixed);
             }
         }
         focus_x = &g_PartyActors[0].pos.x.fixed;
@@ -218,7 +221,8 @@ MATCH static void Area_SceneRunEvent(void) {
             g_ScriptVars[3]             = 0x20;
             g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
             *step                       = 0;
-            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_WORKERS, TO_COORD(40), TO_COORD(99), AREA_ENTRY_MAP_LOADING | FACING_UP);
+            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_WORKERS, TO_COORD(40), TO_COORD(99),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
         case 10:
             if (g_AreaCameraX == 0x63FF) {
@@ -248,7 +252,8 @@ MATCH static void Area_SceneRunEvent(void) {
             g_ScriptVars[3]             = 0x20;
             g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
             *step                       = 0;
-            Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_AREA, TO_COORD(10), TO_COORD(25), AREA_ENTRY_MAP_LOADING | FACING_UP);
+            Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_AREA, TO_COORD(10), TO_COORD(25),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
     }
 }

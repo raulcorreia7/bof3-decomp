@@ -16,7 +16,8 @@ MATCH u8 Script_OpsUpdateFlow(ScriptState* state, ScriptStream base, s32 seed) {
     sel = seed;
     for (;;) {
         group = base[state->cursor] & ACTOR_SCRIPT_GROUP_MASK;
-        if (!(group < ACTOR_SCRIPT_GROUP_WALK_FACING_0_1 || group == ACTOR_SCRIPT_GROUP_VAR || group == ACTOR_SCRIPT_GROUP_SOUND))
+        if (!(group < ACTOR_SCRIPT_GROUP_WALK_FACING_0_1 || group == ACTOR_SCRIPT_GROUP_VAR ||
+              group == ACTOR_SCRIPT_GROUP_SOUND))
             break;
         if (group < ACTOR_SCRIPT_GROUP_WALK_FACING_0_1) {
             switch (base[state->cursor]) {
@@ -108,7 +109,8 @@ MATCH u8 Script_OpsUpdateFlow(ScriptState* state, ScriptStream base, s32 seed) {
                         COORD_FRAC(SELF(Actor)->pos.x) = (SCRIPT_ARG8(base, state, 2) != 0) << 0xF;
                         COORD_INT(SELF(Actor)->pos.y)  = SCRIPT_ARG8(base, state, 3);
                         COORD_FRAC(SELF(Actor)->pos.y) = (SCRIPT_ARG8(base, state, 4) != 0) << 0xF;
-                        COORD_INT(SELF(Actor)->pos.z)  = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+                        COORD_INT(SELF(Actor)->pos.z) =
+                            Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
                     }
                     state->cursor += 5;
                     break;
@@ -116,7 +118,8 @@ MATCH u8 Script_OpsUpdateFlow(ScriptState* state, ScriptStream base, s32 seed) {
                     left = base[state->cursor + 1];
                     goto run_script;
                 case ACTOR_SCRIPT_FLOW_RUN_TALK_SCRIPT:
-                    left = ((TalkMessageRow*)s_TalkMessageIds)[base[state->cursor + 1]].ids[g_GameState->chr.character_id];
+                    left =
+                        ((TalkMessageRow*)s_TalkMessageIds)[base[state->cursor + 1]].ids[g_GameState->chr.character_id];
                 run_script:
                     state->flags |= ACTOR_INTERACTION_SCRIPT_RUNNING;
                     SELF(Actor)->option_flags |= ACTOR_OPT_ROUTE_LOCKED;

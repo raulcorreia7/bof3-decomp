@@ -3,7 +3,8 @@ void Area_UpdateTurn(void);
 /* Shared by 2 units; verify every image after a change. */
 /* func_801F564C (area104), func_801F5B90 (area121) */
 MATCH static void Area_TorchGaugeUpdate(void) {
-    AREA_UPDATE_TORCH_GAUGE(!(g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE), (g_Game.members[0].timer == 0), Area_TorchGaugeDrawSprite, Area_TorchGaugeDrawBar);
+    AREA_UPDATE_TORCH_GAUGE(!(g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE), (g_Game.members[0].timer == 0),
+                            Area_TorchGaugeDrawSprite, Area_TorchGaugeDrawBar);
 }
 
 /* Copies the leader position to the actor, projects it for drawing and updates the torch gauge. */

@@ -4,7 +4,7 @@
 ``generate`` walks every compiled C source in every target manifest, assembles
 the split asm into a target object, pairs it with the compiled object,
 and writes ``objdiff.json``. The compiled objects, the project and the generated
-objects live flat in the Meson build directory ``--build-dir``. SDK library rows and
+objects live flat in the CMake build directory ``--build-dir``. SDK library rows and
 hand-written assembly units carry their own progress categories, so the game totals stay
 game-only. ``report`` runs objdiff's report step and stamps ``build/report.json``
 with its provenance and one row per image.
@@ -129,7 +129,7 @@ def _symbols_mtime(root: Path) -> float:
 
 @dataclass(frozen=True)
 class Project:
-    """One checkout and the Meson build directory the project and units live in."""
+    """One checkout and the CMake build directory the project and units live in."""
 
     root: Path
     build_dir: Path
@@ -542,8 +542,8 @@ def _game_unit(
     if not base.is_file():
         raise SystemExit(
             f"missing {base}; build the images first, and if {source} gained "
-            "its NON_MATCHING marker since the last configure, run `meson setup "
-            "--reconfigure` so Meson builds its draft object"
+            "its NON_MATCHING marker since the last configure, run `cmake -G Ninja "
+            "-B build/cmake -S .` so CMake builds its draft object"
         )
     broken = base.stat().st_size == 0
     hand = category == HAND_CATEGORY
@@ -624,7 +624,7 @@ def _game_units(
     if not asm_dir.is_dir() and any(
         project.func_address.match(source.stem) for source in sources
     ):
-        raise SystemExit(f"missing {asm_dir}; run `meson setup build/meson`")
+        raise SystemExit(f"missing {asm_dir}; run `cmake -G Ninja -B build/cmake -S .`")
     units: list[dict[str, Any]] = []
     skipped = 0
     included = _included_sources(sources)
@@ -654,7 +654,7 @@ def _game_units(
 
 def _linked_objects(project: Project, target_id: str) -> set[str] | None:
     """Return the objects an image links, or None when its link map is missing."""
-    path = project.root / "build/meson" / f"{target_id.replace('/', '+')}.map"
+    path = project.root / "build/cmake" / f"{target_id.replace('/', '+')}.map"
     if not path.is_file():
         return None
     return set(path.read_text(encoding="utf-8", errors="replace").split())
@@ -1065,7 +1065,7 @@ def report(root: Path | None, build_dir: Path) -> int:
             sys.stderr.write(f"report: {name} is not complete: {functions}\n")
         sys.stderr.write(
             f"report: {len(unproven)} MATCH units are not counted complete; see why with "
-            "`objdiff-cli diff -p build/meson -u <unit> <function>`\n"
+            "`objdiff-cli diff -p build/cmake -u <unit> <function>`\n"
         )
     sha = _commit(base)
     date = datetime.now(UTC).strftime("%Y-%m-%d")

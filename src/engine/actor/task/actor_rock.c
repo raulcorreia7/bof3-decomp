@@ -62,7 +62,8 @@ MATCH void Actor_RockWait(void) {
     if (*state != 1) {
         if (SELF(Actor)->counter != 0) {
             if ((Actor_RockIsBlockedAhead() & BYTE_MASK) == 0) {
-                Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(Actor)->param.value);
+                Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y),
+                                 SELF(Actor)->param.value);
                 SELF(Actor)->counter = (u8)((SELF(Actor)->counter + 1) >> 1);
                 vx                   = g_FacingOffsets[SELF(Actor)->direction].x;
                 span                 = (SELF(Actor)->counter - 1) * 0xC00;
@@ -100,7 +101,8 @@ MATCH void Actor_RockWait(void) {
                 SELF(Actor)->timer       = 0;
                 SELF(Actor)->header.mode = SELF(Actor)->header.mode + 1;
             } else {
-                Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(Actor)->param.value);
+                Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y),
+                                 SELF(Actor)->param.value);
                 SELF(Actor)->timer       = 0;
                 SELF(Actor)->header.mode = ACTOR_ROCK_MODE_END;
             }
@@ -164,7 +166,8 @@ MATCH void Actor_RockRoll(void) {
     }
     SELF(Actor)->vel.z += SELF(Actor)->gravity;
     COORD_INT(SELF(Actor)->pos.z) += SELF(Actor)->vel.z;
-    if ((g_AreaCameraMoving == 0) && (gap > TO_COORD(4)) && (g_AreaScrollTargetX == g_Game.members[0].pos.x.fixed) && (g_AreaScrollTargetY == g_Game.members[0].pos.y.fixed)) {
+    if ((g_AreaCameraMoving == 0) && (gap > TO_COORD(4)) && (g_AreaScrollTargetX == g_Game.members[0].pos.x.fixed) &&
+        (g_AreaScrollTargetY == g_Game.members[0].pos.y.fixed)) {
         if (SELF(Actor)->vel.x > 0) {
             g_AreaTargetCellX = (s16)(g_AreaTargetCellX + 5);
         } else if (SELF(Actor)->vel.x < 0) {
@@ -288,7 +291,8 @@ MATCH void Actor_RockSettle(void) {
                 limit = ABS(limit);
                 if (limit >= 16385) {
                     SELF(Actor)->header.mode = ACTOR_ROCK_MODE_END;
-                } else if ((Actor_RockIsCellBlocked(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y)) & BYTE_MASK) != 0) {
+                } else if ((Actor_RockIsCellBlocked(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y)) &
+                            BYTE_MASK) != 0) {
                     SELF(Actor)->header.mode = ACTOR_ROCK_MODE_END;
                 } else {
                     SELF(Actor)->option_flags = 0;
@@ -650,7 +654,8 @@ MATCH void Actor_ProjectileFly(void) {
     work->pos.x.fixed += work->vel.x;
     work->counter -= 1;
     work->pos.y.fixed += work->vel.y;
-    if (SELF(Actor)->counter == 0 || AREA_MAP_GRID_ROW(COORD_INT(SELF(Actor)->pos.y))[COORD_INT(SELF(Actor)->pos.x)] == 0) {
+    if (SELF(Actor)->counter == 0 ||
+        AREA_MAP_GRID_ROW(COORD_INT(SELF(Actor)->pos.y))[COORD_INT(SELF(Actor)->pos.x)] == 0) {
         code = 0x4E;
         goto report;
     }
@@ -730,7 +735,8 @@ MATCH static u8 Actor_ProjectileTestHit(void) {
         g_Actors[id].interaction_flags |= ACTOR_INTERACTION_PENDING;
         return 1;
     }
-    if (COORD_INT(g_Game.members[0].pos.z) + 64 < Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed)) {
+    if (COORD_INT(g_Game.members[0].pos.z) + 64 <
+        Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed)) {
         walkable = 1;
     } else {
         work     = SELF(Actor);

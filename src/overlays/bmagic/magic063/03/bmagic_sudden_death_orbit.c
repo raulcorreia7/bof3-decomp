@@ -113,8 +113,9 @@ MATCH void BMagic_SuddenDeathOrbitClear(void) {
 }
 
 /* D_801F0440 */
-static Callback s_BMagicSuddenDeathOrbitStepHandlers[5] = {BMagic_SuddenDeathOrbitStart, BMagic_SuddenDeathOrbitBrighten, BMagic_SuddenDeathOrbitCircle, BMagic_SuddenDeathOrbitSpin,
-                                                           BMagic_SuddenDeathOrbitFade};
+static Callback s_BMagicSuddenDeathOrbitStepHandlers[5] = {
+    BMagic_SuddenDeathOrbitStart, BMagic_SuddenDeathOrbitBrighten, BMagic_SuddenDeathOrbitCircle,
+    BMagic_SuddenDeathOrbitSpin, BMagic_SuddenDeathOrbitFade};
 
 /* D_801F0454 */
 u8 g_BMagicSuddenDeathOrbits[4] = {0x00, 0x00, 0x00, 0x00};

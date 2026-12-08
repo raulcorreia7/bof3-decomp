@@ -8,8 +8,10 @@ MATCH static void BMagic_SuddenDeathBurstClose(void) {
     s32 threshold;
 
     g_BMagicOrbit->radius -= 2;
-    g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius);
-    g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius);
+    g_BMagicOrbit->pos.x.fixed =
+        g_BattleEffectBattler->pos.x.fixed + (rsin((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius);
+    g_BMagicOrbit->pos.y.fixed =
+        g_BattleEffectBattler->pos.y.fixed + (rcos((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius);
     g_BMagicOrbit->unk_0B++;
     if (g_BMagicOrbit->unk_09 < 0x10) {
         g_BMagicOrbit->unk_09 += 2;
@@ -64,9 +66,11 @@ MATCH void BMagic_SuddenDeathMoteDraw(void) {
         prim                         = GFX_BeginPolyG3(1);
         g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[1]), FIXED_MUL(rcos(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[1]),
+        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[1]),
+                  FIXED_MUL(rcos(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[1]),
                   g_ScratchPadVectors[1].vz = (u32)rsin(g_ScratchPad.cells.halves[4]) >> 7);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[5]);
         setRGB1(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
         setRGB2(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
@@ -75,7 +79,8 @@ MATCH void BMagic_SuddenDeathMoteDraw(void) {
 }
 
 /* D_801F040C */
-Callback g_BMagicSuddenDeathBurstStepHandlers[4] = {Effect_StartOrbit, BMagic_SuddenDeathBurstClose, Effect_StepOrbit, BMagic_SuddenDeathBurstEnd};
+Callback g_BMagicSuddenDeathBurstStepHandlers[4] = {Effect_StartOrbit, BMagic_SuddenDeathBurstClose, Effect_StepOrbit,
+                                                    BMagic_SuddenDeathBurstEnd};
 
 /* D_801F041C */
 s16 g_BMagicSuddenDeathWedgeInner[4] = {96, 48, 96, 48};

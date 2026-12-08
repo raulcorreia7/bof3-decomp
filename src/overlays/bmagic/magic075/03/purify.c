@@ -82,11 +82,11 @@ MATCH static void BMagic_PurifyMotePlace(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        angle                                 = (SELF(PartyMember)->param.timer & 0x7) << 9;
-        angle_cell                            = &g_ScratchPad;
-        *angle_cell                           = angle;
-        SELF(PartyMember)->pos.x.fixed        = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(angle), 0xA000);
-        SELF(PartyMember)->pos.y.fixed        = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(*angle_cell), 0xA000);
+        angle                          = (SELF(PartyMember)->param.timer & 0x7) << 9;
+        angle_cell                     = &g_ScratchPad;
+        *angle_cell                    = angle;
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(angle), 0xA000);
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(*angle_cell), 0xA000);
         SELF(PartyMember)->pos.z.part.integer = g_BattleEffectBattler->pos.z.part.integer + 0x180;
         SELF(PartyMember)->sheet_page         = 0x1D;
         SELF(PartyMember)->sheet_row          = 0;
@@ -132,8 +132,10 @@ MATCH static void BMagic_PurifyDrawFan(s32 radius) {
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 8), radius),
-               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 8), radius), SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 8), radius),
+        setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value,
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 8), radius),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 8), radius),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 8), radius),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 8), radius));
         setRGB0(prim, 0x60, 0x60, 0x60);
         setRGB1(prim, 0x20, 0x20, 0x40);
@@ -157,10 +159,14 @@ MATCH static void BMagic_PurifyDrawRing(s32 outer, s32 inner) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 8), outer), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 8), outer),
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 8), outer), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 8), outer),
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 8), inner), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 8), inner),
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 8), inner), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 8), inner));
+        setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 8), outer),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 8), outer),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 8), outer),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 8), outer),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 8), inner),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 8), inner),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 8), inner),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 8), inner));
         setRGB0(prim, 0x20, 0x20, 0x40);
         setRGB1(prim, 0x20, 0x20, 0x40);
         setRGB2(prim, 1, 1, 1);

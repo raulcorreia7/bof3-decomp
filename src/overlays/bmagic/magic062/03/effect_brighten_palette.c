@@ -126,7 +126,8 @@ MATCH static void BMagic_CelerityAuraDrawSpokes(void) {
         g_ScratchPadVectors[0].vz = 0;
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -166,7 +167,8 @@ MATCH static void BMagic_CelerityAuraDrawRing(void) {
         g_ScratchPadVectors[0].vz = 0;
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -204,5 +206,7 @@ MATCH static void BMagic_CeleritySpikeBounce(void) {
 /* D_801F0C10 */
 Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_CelerityAuraUpdate, BMagic_CeleritySpikeUpdate};
 /* D_801F0C18 */
-static Callback s_BMagicCelerityAuraStepHandlers[9] = {Effect_CountUpAndStep,    Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero, Effect_CountDownAndStep, Effect_LaunchFromRing,
-                                                       BMagic_CeleritySpikeDrop, BMagic_CeleritySpikeBounce,     BMagic_BuffSpikeSpin,   BMagic_BuffSpikeOrbit};
+static Callback s_BMagicCelerityAuraStepHandlers[9] = {
+    Effect_CountUpAndStep,      Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero,
+    Effect_CountDownAndStep,    Effect_LaunchFromRing,          BMagic_CeleritySpikeDrop,
+    BMagic_CeleritySpikeBounce, BMagic_BuffSpikeSpin,           BMagic_BuffSpikeOrbit};

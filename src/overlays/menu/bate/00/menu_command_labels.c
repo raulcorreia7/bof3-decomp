@@ -32,6 +32,8 @@ static u8 s_CommandEnd[4]       = "End" T_END;
 
 /* D_801D8C68 */
 u8* g_MenuCommandLabels[23] = {
-    s_CommandUse,       s_CommandSort,   s_CommandDrop, s_CommandEquip, s_CommandOption, s_CommandAbility, s_CommandBuy,  s_CommandSell, s_CommandChange, s_CommandRead, s_CommandVital, s_CommandQuit,
-    s_CommandFormation, s_CommandButton, s_CommandInit, s_CommandNote,  s_CommandFast,   s_CommandPool,    s_CommandAlly, s_CommandGene, s_CommandType,   s_CommandLook, s_CommandEnd,
+    s_CommandUse,       s_CommandSort,   s_CommandDrop,   s_CommandEquip, s_CommandOption, s_CommandAbility,
+    s_CommandBuy,       s_CommandSell,   s_CommandChange, s_CommandRead,  s_CommandVital,  s_CommandQuit,
+    s_CommandFormation, s_CommandButton, s_CommandInit,   s_CommandNote,  s_CommandFast,   s_CommandPool,
+    s_CommandAlly,      s_CommandGene,   s_CommandType,   s_CommandLook,  s_CommandEnd,
 };

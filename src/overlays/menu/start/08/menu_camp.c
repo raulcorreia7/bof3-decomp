@@ -83,10 +83,12 @@ MATCH void Menu_CampChoiceScanCards(void) {
     } else if ((((u16)packed >> 8) == 2) && ((packed & 0xF) == ((u16)packed >> 8))) {
         D_801ED86C = 0;
         UI_MessageRequest(MSG_SYSTEM_NO_MEMORY_CARD);
-    } else if ((((((u16)packed >> 8) - 2) < 2U) && ((packed & 0xF) == 3)) || ((((u16)packed >> 8) == 3) && ((packed & 0xF) == 2))) {
+    } else if ((((((u16)packed >> 8) - 2) < 2U) && ((packed & 0xF) == 3)) ||
+               ((((u16)packed >> 8) == 3) && ((packed & 0xF) == 2))) {
         D_801ED86C = 0;
         UI_MessageRequest(MSG_SYSTEM_MEMORY_CARD_FULL);
-    } else if (((((u16)packed >> 8) == 1) && (((packed & 0xF) == 1) || ((packed & 0xF) != 0))) || ((((u16)packed >> 8) != 0) && ((packed & 0xF) == 1))) {
+    } else if (((((u16)packed >> 8) == 1) && (((packed & 0xF) == 1) || ((packed & 0xF) != 0))) ||
+               ((((u16)packed >> 8) != 0) && ((packed & 0xF) == 1))) {
         D_801ED86C = 0;
     }
     next_state     = g_MenuCampStep + 1;

@@ -10,7 +10,8 @@
 #include "overlays/menu/shared/Menu_DrawExperienceWindow.inc.c"
 
 /* func_801DC150 */
-MATCH void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(g_MenuLabelExp, g_MenuLabelNext, g_MenuExperienceSprites)}
+MATCH void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){
+    MENU_DRAW_EXPERIENCE_WINDOW(g_MenuLabelExp, g_MenuLabelNext, g_MenuExperienceSprites)}
 /* Shared code, placed here for link order. */
 #include "overlays/menu/shared/Menu_DrawCursorFrame.inc.c"
 

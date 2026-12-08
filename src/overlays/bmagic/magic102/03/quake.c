@@ -38,28 +38,33 @@ MATCH void BMagic_QuakeStart(void) {
     SELF(PartyMember)->arg.count   = 0;
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         if (g_Game.members[i].header.flags) {
-            D_801F0ECC[i] = COORD_INT(g_Game.members[i].pos.z) - Area_HeightSample(g_BattleEffects[i].pos.x.fixed, g_BattleEffects[i].pos.y.fixed);
+            D_801F0ECC[i] = COORD_INT(g_Game.members[i].pos.z) -
+                            Area_HeightSample(g_BattleEffects[i].pos.x.fixed, g_BattleEffects[i].pos.y.fixed);
         }
     }
     for (i = 0; i < 8; i++) {
         if (!(Battle_SlotIsBlocked((u8)(i + 3)) & BYTE_MASK)) {
-            D_801F0F40[i] = COORD_INT(g_BattleEnemyBattlers[i].pos.z) - Area_HeightSample(g_BattleEffects[i + 3].pos.x.fixed, g_BattleEffects[i + 3].pos.y.fixed);
+            D_801F0F40[i] = COORD_INT(g_BattleEnemyBattlers[i].pos.z) -
+                            Area_HeightSample(g_BattleEffects[i + 3].pos.x.fixed, g_BattleEffects[i + 3].pos.y.fixed);
             D_801F0F50[i] = COORD_INT(g_BattleEnemyBattlers[i].pos.z);
         }
     }
     for (i = 0; i < ACTOR_COUNT; i++) {
         if (g_Actors[i].header.flags) {
-            D_801F0ED4[i] = COORD_INT(g_Actors[i].pos.z) - Area_HeightSample(g_Actors[i].pos.x.fixed, g_Actors[i].pos.y.fixed);
+            D_801F0ED4[i] =
+                COORD_INT(g_Actors[i].pos.z) - Area_HeightSample(g_Actors[i].pos.x.fixed, g_Actors[i].pos.y.fixed);
         }
     }
     for (i = 0; i < PARTY_ACTOR_COUNT; i++) {
         if (g_PartyActors[i].header.flags) {
-            D_801F0F10[i] = COORD_INT(g_PartyActors[i].pos.z) - Area_HeightSample(g_PartyActors[i].pos.x.fixed, g_PartyActors[i].pos.y.fixed);
+            D_801F0F10[i] = COORD_INT(g_PartyActors[i].pos.z) -
+                            Area_HeightSample(g_PartyActors[i].pos.x.fixed, g_PartyActors[i].pos.y.fixed);
         }
     }
     for (i = 0; i < ACTOR_SLOT_COUNT; i++) {
         if (g_SpawnedActors[i].header.flags && g_SpawnedActors[i].type == 0x17) {
-            D_801F0F18[i] = COORD_INT(g_SpawnedActors[i].pos.z) - Area_HeightSample(g_SpawnedActors[i].pos.x.fixed, g_SpawnedActors[i].pos.y.fixed);
+            D_801F0F18[i] = COORD_INT(g_SpawnedActors[i].pos.z) -
+                            Area_HeightSample(g_SpawnedActors[i].pos.x.fixed, g_SpawnedActors[i].pos.y.fixed);
         }
     }
     for (i = 0; i < AREA_CELL_GRID_ROWS; i++) {
@@ -134,8 +139,10 @@ MATCH void BMagic_QuakeHeave(void) {
     s32 fall;
 
     for (i = 0; i < 16; i++) {
-        rise = (rsin(((SELF(PartyMember)->arg.count << 7) + (i << 8)) & ANGLE_MASK) >> 8) - (rsin((((SELF(PartyMember)->arg.count - 1) << 7) + (i << 8)) & ANGLE_MASK) >> 8);
-        fall = (rsin(((SELF(PartyMember)->arg.count << 7) + ((i + 1) << 8)) & ANGLE_MASK) >> 8) - (rsin((((SELF(PartyMember)->arg.count - 1) << 7) + ((i + 1) << 8)) & ANGLE_MASK) >> 8);
+        rise = (rsin(((SELF(PartyMember)->arg.count << 7) + (i << 8)) & ANGLE_MASK) >> 8) -
+               (rsin((((SELF(PartyMember)->arg.count - 1) << 7) + (i << 8)) & ANGLE_MASK) >> 8);
+        fall = (rsin(((SELF(PartyMember)->arg.count << 7) + ((i + 1) << 8)) & ANGLE_MASK) >> 8) -
+               (rsin((((SELF(PartyMember)->arg.count - 1) << 7) + ((i + 1) << 8)) & ANGLE_MASK) >> 8);
         if (i == 0) {
             rise = 0;
         }
@@ -144,7 +151,8 @@ MATCH void BMagic_QuakeHeave(void) {
         }
         for (j = 0; j < 14; j++) {
             if (D_801F0CBC & 1) {
-                if (D_801F0CC8 + j < 0 || D_801F0CC8 + j >= g_AreaMapBundle.height || D_801F0CC4 + i < 0 || D_801F0CC4 + i >= MAP_BUNDLE_WIDTH) {
+                if (D_801F0CC8 + j < 0 || D_801F0CC8 + j >= g_AreaMapBundle.height || D_801F0CC4 + i < 0 ||
+                    D_801F0CC4 + i >= MAP_BUNDLE_WIDTH) {
                     continue;
                 }
                 MAP_CELL_CORNER(D_801F0CC8 + j, D_801F0CC4 + i, 0) += rise / D_801F0C9C[D_801F0CBC >> 1][j];
@@ -152,7 +160,8 @@ MATCH void BMagic_QuakeHeave(void) {
                 MAP_CELL_CORNER(D_801F0CC8 + j, D_801F0CC4 + i, 1) += fall / D_801F0C9C[D_801F0CBC >> 1][j];
                 MAP_CELL_CORNER(D_801F0CC8 + j, D_801F0CC4 + i, 3) += fall / D_801F0C9C[D_801F0CBC >> 1][j + 1];
             } else {
-                if (D_801F0CC8 + i < 0 || D_801F0CC8 + i >= g_AreaMapBundle.height || D_801F0CC4 + j < 0 || D_801F0CC4 + j >= MAP_BUNDLE_WIDTH) {
+                if (D_801F0CC8 + i < 0 || D_801F0CC8 + i >= g_AreaMapBundle.height || D_801F0CC4 + j < 0 ||
+                    D_801F0CC4 + j >= MAP_BUNDLE_WIDTH) {
                     continue;
                 }
                 MAP_CELL_CORNER(D_801F0CC8 + i, D_801F0CC4 + j, 0) += rise / D_801F0C9C[D_801F0CBC >> 1][j];
@@ -167,33 +176,40 @@ MATCH void BMagic_QuakeHeave(void) {
     if (g_Battle.target_selector & BATTLE_TARGET_PARTY_SIDE) {
         for (i = 0; i < PARTY_SLOT_COUNT; i++) {
             if (g_Game.members[i].header.flags) {
-                COORD_INT(g_Game.members[i].pos.z) = D_801F0ECC[i] + Area_HeightSample(g_BattleEffects[i].pos.x.fixed, g_BattleEffects[i].pos.y.fixed);
+                COORD_INT(g_Game.members[i].pos.z) =
+                    D_801F0ECC[i] + Area_HeightSample(g_BattleEffects[i].pos.x.fixed, g_BattleEffects[i].pos.y.fixed);
             }
         }
     } else {
         for (i = 0; i < 8; i++) {
             if (!(Battle_SlotIsBlocked((u8)(i + 3)) & BYTE_MASK)) {
-                if (D_801F0CC0 && D_801F0F50[i] > Area_HeightSample(g_BattleEffects[i + 3].pos.x.fixed, g_BattleEffects[i + 3].pos.y.fixed)) {
+                if (D_801F0CC0 && D_801F0F50[i] > Area_HeightSample(g_BattleEffects[i + 3].pos.x.fixed,
+                                                                    g_BattleEffects[i + 3].pos.y.fixed)) {
                     COORD_INT(g_BattleEnemyBattlers[i].pos.z) = D_801F0F50[i];
                 } else {
-                    COORD_INT(g_BattleEnemyBattlers[i].pos.z) = D_801F0F40[i] + Area_HeightSample(g_BattleEffects[i + 3].pos.x.fixed, g_BattleEffects[i + 3].pos.y.fixed);
+                    COORD_INT(g_BattleEnemyBattlers[i].pos.z) =
+                        D_801F0F40[i] +
+                        Area_HeightSample(g_BattleEffects[i + 3].pos.x.fixed, g_BattleEffects[i + 3].pos.y.fixed);
                 }
             }
         }
     }
     for (i = 0; i < ACTOR_COUNT; i++) {
         if (g_Actors[i].header.flags) {
-            COORD_INT(g_Actors[i].pos.z) = D_801F0ED4[i] + Area_HeightSample(g_Actors[i].pos.x.fixed, g_Actors[i].pos.y.fixed);
+            COORD_INT(g_Actors[i].pos.z) =
+                D_801F0ED4[i] + Area_HeightSample(g_Actors[i].pos.x.fixed, g_Actors[i].pos.y.fixed);
         }
     }
     for (i = 0; i < PARTY_ACTOR_COUNT; i++) {
         if (g_PartyActors[i].header.flags) {
-            COORD_INT(g_PartyActors[i].pos.z) = D_801F0F10[i] + Area_HeightSample(g_PartyActors[i].pos.x.fixed, g_PartyActors[i].pos.y.fixed);
+            COORD_INT(g_PartyActors[i].pos.z) =
+                D_801F0F10[i] + Area_HeightSample(g_PartyActors[i].pos.x.fixed, g_PartyActors[i].pos.y.fixed);
         }
     }
     for (i = 0; i < ACTOR_SLOT_COUNT; i++) {
         if (g_SpawnedActors[i].header.flags && g_SpawnedActors[i].type == 0x17) {
-            COORD_INT(g_SpawnedActors[i].pos.z) = D_801F0F18[i] + Area_HeightSample(g_SpawnedActors[i].pos.x.fixed, g_SpawnedActors[i].pos.y.fixed);
+            COORD_INT(g_SpawnedActors[i].pos.z) =
+                D_801F0F18[i] + Area_HeightSample(g_SpawnedActors[i].pos.x.fixed, g_SpawnedActors[i].pos.y.fixed);
         }
     }
     g_AreaCameraRefreshCount = 2;
@@ -273,7 +289,8 @@ MATCH static void BMagic_QuakeDrawTile(ScenePart* parts, s32 shift_x, s32 shift_
     shift_y = (shift_y - 0x80) << 7;
     BMagic_QuakeSampleWave(shift_x - 0x80, shift_y);
     for (n = 1; n != parts->head.count; n += 5) {
-        setVector(&verts[0], shift_x + parts[n].vertex.x * 2, shift_y + parts[n].vertex.y * 2, BMagic_QuakeSampleWave(verts[0].vx, verts[0].vy) + parts[n].raw);
+        setVector(&verts[0], shift_x + parts[n].vertex.x * 2, shift_y + parts[n].vertex.y * 2,
+                  BMagic_QuakeSampleWave(verts[0].vx, verts[0].vy) + parts[n].raw);
         gte_ldv0(&verts[0]);
         gte_rtps();
         p    = &parts[n];
@@ -342,7 +359,8 @@ MATCH static void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shif
                 verts[i].vy = shift_y + parts[n].vertex.y * 2;
                 verts[i].vz = BMagic_QuakeSampleWave(verts[i].vx, verts[i].vy) + parts[n].raw;
             }
-            RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, (long*)&prim->x0, &p, &flag);
+            RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, (long*)&prim->x0, &p, &flag);
             SetSemiTrans(prim, (rec[0].raw >> 31));
             setRGB0(prim, (rec[0].raw >> 16), (rec[0].raw >> 8), rec[0].raw);
             rec++;
@@ -383,11 +401,14 @@ MATCH static void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, 
     if ((Area_TestCondition(part_list[0].head.id) << 24) == 0) {
         return;
     }
-    setVector(&pos, ((x - 0x80) << 0x7) + part_list[1].vertex.x * 2, ((y - 0x80) << 7) + part_list[1].vertex.y * 2, BMagic_QuakeSampleWave(pos.vx, pos.vy) + part_list[1].raw);
-    setVector(&rot, (part_list[2].raw >> 0x14 & 0x3FF) * (scale = (g_FrameCount & 0xFFF) * 4), (part_list[2].raw >> 0xA & 0x3FF) * scale, (part_list[2].raw & 0x3FF) * scale);
+    setVector(&pos, ((x - 0x80) << 0x7) + part_list[1].vertex.x * 2, ((y - 0x80) << 7) + part_list[1].vertex.y * 2,
+              BMagic_QuakeSampleWave(pos.vx, pos.vy) + part_list[1].raw);
+    setVector(&rot, (part_list[2].raw >> 0x14 & 0x3FF) * (scale = (g_FrameCount & 0xFFF) * 4),
+              (part_list[2].raw >> 0xA & 0x3FF) * scale, (part_list[2].raw & 0x3FF) * scale);
     for (part_word_offset = 3; part_word_offset != (part_list[0].head.count); part_word_offset += 6) {
         PushMatrix();
-        setVector(&part_rotation, (rot.vx + (((part_list[part_word_offset].raw) >> 0x12) & 0xFFC)) & ANGLE_MASK, (rot.vy + (((part_list[part_word_offset].raw) >> 8) & 0xFFC)) & ANGLE_MASK,
+        setVector(&part_rotation, (rot.vx + (((part_list[part_word_offset].raw) >> 0x12) & 0xFFC)) & ANGLE_MASK,
+                  (rot.vy + (((part_list[part_word_offset].raw) >> 8) & 0xFFC)) & ANGLE_MASK,
                   (rot.vz + (((part_list[part_word_offset].raw) & 0x3FF) * 4)) & ANGLE_MASK);
         RotTransMatrix(&pos, matrix, &flag);
         Camera_SetModelMatrix(&part_rotation, &matrix);
@@ -421,7 +442,8 @@ MATCH static void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, 
             }
         }
 
-        RotTransPers4(&uv[1], &uv[2], &uv[3], &uv[0], (long*)(&prim->x1), (long*)(&prim->x2), (long*)(&prim->x3), (long*)(&prim->x0), &p, &flag);
+        RotTransPers4(&uv[1], &uv[2], &uv[3], &uv[0], (long*)(&prim->x1), (long*)(&prim->x2), (long*)(&prim->x3),
+                      (long*)(&prim->x0), &p, &flag);
         Area_ApplyTileToQuad(part_list[part_word_offset + 5].raw, prim, 1);
         GFX_AddPrim(g_AreaDrawMode, sizeof(*prim));
         PopMatrix();
@@ -479,8 +501,11 @@ MATCH static void BMagic_QuakeDrawGroundSprite(u8* record, s32 origin_x, s32 ori
     if ((Area_TestCondition(((GroundSpriteRecord*)record)->condition) << 24) == 0) {
         return;
     }
-    setVector(g_ScratchPadVectors, ((origin_x - 0x80) << 0x7) + ((GroundSpriteRecord*)record)->dx * 2, ((origin_y - 0x80) << 7) + ((GroundSpriteRecord*)record)->dy * 2,
-              -Area_HeightSample((g_ScratchPadVectors->vx + AREA_CELL_ORIGIN) << 9, (g_ScratchPadVectors->vy + AREA_CELL_ORIGIN) << 9) / 2);
+    setVector(g_ScratchPadVectors, ((origin_x - 0x80) << 0x7) + ((GroundSpriteRecord*)record)->dx * 2,
+              ((origin_y - 0x80) << 7) + ((GroundSpriteRecord*)record)->dy * 2,
+              -Area_HeightSample((g_ScratchPadVectors->vx + AREA_CELL_ORIGIN) << 9,
+                                 (g_ScratchPadVectors->vy + AREA_CELL_ORIGIN) << 9) /
+                  2);
     z = RotTransPers(g_ScratchPadVectors, (long*)D_1F800034_U16, &depth, &flag);
     if (((u32)(D_1F800034_U16[0] + 0x3C) & HALF_MASK) >= 0x1B9) {
         return;

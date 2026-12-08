@@ -6,7 +6,7 @@ Usage: tools/rzproject.py TARGET --output build/rz/TARGET.rzdb
 An overlay project maps the resident executable plus the overlay bytes at the
 overlay's load address; an executable project opens its own image. The script
 defines every function in the mapped Splat layouts and symbol rows, flags every
-symbol in the mapped images' linker maps (``build/meson/<image>.map``), applies
+symbol in the mapped images' linker maps (``build/cmake/<image>.map``), applies
 PsyQ FLIRT signatures, loads the target header with ``to``, and saves project.
 Rows in ``config/symbols/<image>.toml`` take priority for name, size and type; the map
 fills in the rest. With no linker map the project holds rows and layouts only,
@@ -40,7 +40,7 @@ from bof3.resolve.manifests import TargetManifest
 RIZIN = ROOT / "toolchains/rizin/bin/rizin"
 RZ_SIGN = ROOT / "toolchains/rizin/bin/rz-sign"
 WIDTH = {"u8": 1, "s8": 1, "u16": 2, "s16": 2, "u32": 4, "s32": 4}
-MAP_DIR = "build/meson"
+MAP_DIR = "build/cmake"
 
 
 @dataclass(frozen=True, slots=True)

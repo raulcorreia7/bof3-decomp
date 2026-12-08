@@ -63,7 +63,8 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 3:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].power_defense >> 4) + g_SaveData.characters[(u8)id].level_up_modifiers[2];
+                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].power_defense >> 4) +
+                        g_SaveData.characters[(u8)id].level_up_modifiers[2];
             }
             if (delta < 0) {
                 return 0;
@@ -71,7 +72,8 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 4:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].power_defense & 0xF) + g_SaveData.characters[(u8)id].level_up_modifiers[3];
+                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].power_defense & 0xF) +
+                        g_SaveData.characters[(u8)id].level_up_modifiers[3];
             }
             if (delta < 0) {
                 return 0;
@@ -79,7 +81,8 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 5:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].agility_intelligence >> 4) + g_SaveData.characters[(u8)id].level_up_modifiers[4];
+                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].agility_intelligence >> 4) +
+                        g_SaveData.characters[(u8)id].level_up_modifiers[4];
             }
             if (delta < 0) {
                 return 0;
@@ -87,7 +90,8 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
             return delta;
         case 6:
             for (i = level; (u8)i < (u8)new_level; i++) {
-                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].agility_intelligence & 0xF) + g_SaveData.characters[(u8)id].level_up_modifiers[5];
+                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].agility_intelligence & 0xF) +
+                        g_SaveData.characters[(u8)id].level_up_modifiers[5];
             }
             if (delta < 0) {
                 return 0;
@@ -99,7 +103,8 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
 
 /* func_801EFD98 */
 MATCH static void Battle_UpdateLevelUpPanelMode(void) {
-    Callback handlers[6] = {Battle_UpdateLevelUpRowsState, Battle_DrawResultDrops, NULL, NULL, Battle_UpdateResultPanelState, func_801F097C};
+    Callback handlers[6] = {Battle_UpdateLevelUpRowsState, Battle_DrawResultDrops, NULL, NULL,
+                            Battle_UpdateResultPanelState, func_801F097C};
 
     handlers[g_UIPanelCurrent->mode]();
 }
@@ -174,12 +179,21 @@ MATCH static void Battle_DrawLevelUpRows(void) {
         y += 0x10;
     }
     if (g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level].ability != 0) {
-        SYS_CopyString(g_TextVariables[8], (u8*)g_Abilities[g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level].ability].name, ABILITY_NAME_LENGTH);
+        SYS_CopyString(
+            g_TextVariables[8],
+            (u8*)g_Abilities[g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level].ability]
+                .name,
+            ABILITY_NAME_LENGTH);
         UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x12));
         y += 0x10;
     }
     if (g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level].extra_ability != 0) {
-        SYS_CopyString(g_TextVariables[9], (u8*)g_Abilities[g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level].extra_ability].name, ABILITY_NAME_LENGTH);
+        SYS_CopyString(
+            g_TextVariables[9],
+            (u8*)g_Abilities[g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level]
+                                 .extra_ability]
+                .name,
+            ABILITY_NAME_LENGTH);
         UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x13));
     }
 }
@@ -202,7 +216,8 @@ MATCH static void Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height) {
     SetTile(tile);
     setXY0(tile, x, y + 2);
     setWH(tile, width, height);
-    setRGB0(tile, PSX_COLOR_R(WINDOW_STYLE_COLOR) * 8, (WINDOW_STYLE_COLOR >> 2) & 0xF8, (WINDOW_STYLE_COLOR >> 7) & 0xF8);
+    setRGB0(tile, PSX_COLOR_R(WINDOW_STYLE_COLOR) * 8, (WINDOW_STYLE_COLOR >> 2) & 0xF8,
+            (WINDOW_STYLE_COLOR >> 7) & 0xF8);
     PSX_SET_SEMI_TRANSPARENT(tile);
     GFX_AddPrim(GFX_LAYER_UI, 0x10);
     color = WINDOW_STYLE_COLOR;
@@ -231,7 +246,8 @@ MATCH static void Battle_DrawResultDrops(void) {
         if (item != 0) {
             x_offset = (slot & 0x1) * 138 + 5;
             y_offset = (slot >> 1) * 13 + 4;
-            Battle_DrawResultDropRow(g_UIPanelCurrent->pos.vx + x_offset, g_UIPanelCurrent->pos.vy + y_offset, 0, item >> 8, item & BYTE_MASK, g_Battle.outcome.drops.item_counts[slot], 0);
+            Battle_DrawResultDropRow(g_UIPanelCurrent->pos.vx + x_offset, g_UIPanelCurrent->pos.vy + y_offset, 0,
+                                     item >> 8, item & BYTE_MASK, g_Battle.outcome.drops.item_counts[slot], 0);
         }
     }
 }

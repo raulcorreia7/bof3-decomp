@@ -17,7 +17,8 @@ MATCH void Battle_UpdateEvents(void) {
         for (event_slot = 0; event_slot < 8; event_slot++) {
             slot       = &g_BattleEventSlots[event_slot];
             D_801EB4DC = slot;
-            if ((slot->active != 0u) && (slot->group == group) && ((slot->event_type & g_Battle.outcome.event_flags) == 0u)) {
+            if ((slot->active != 0u) && (slot->group == group) &&
+                ((slot->event_type & g_Battle.outcome.event_flags) == 0u)) {
                 sp                 = SPAD(0u);
                 sp->cells.bytes[0] = event_slot;
                 handlers.steps[slot->event_type]();
@@ -147,7 +148,8 @@ MATCH static u8 Battle_IsEventIdle(s8 event_type) {
     index = 0u;
     while (index < 8u) {
         offset = index * 12u;
-        if ((((volatile u8*)g_BattleEventSlots)[offset] != 0u) && (((volatile u8*)g_BattleEventSlots + 1)[offset] == (u8)event_type)) {
+        if ((((volatile u8*)g_BattleEventSlots)[offset] != 0u) &&
+            (((volatile u8*)g_BattleEventSlots + 1)[offset] == (u8)event_type)) {
             return false;
         }
         index += 1u;
@@ -193,7 +195,9 @@ MATCH void Battle_SetTextActionName(u32 action_index, s8 queue_type) {
 
 /* func_801DE9A8 */
 MATCH void Battle_SetTextPartyName(u32 party_slot) {
-    SYS_CopyString(g_TextVariables[0], (u8*)g_SaveData.characters[g_CharSlot[g_Game.members[(party_slot & BYTE_MASK)].chr.character_id]].name, 5u);
+    SYS_CopyString(
+        g_TextVariables[0],
+        (u8*)g_SaveData.characters[g_CharSlot[g_Game.members[(party_slot & BYTE_MASK)].chr.character_id]].name, 5u);
 }
 
 /* func_801DEA18 */

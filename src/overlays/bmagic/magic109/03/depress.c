@@ -10,10 +10,12 @@ MATCH void BMagic_SwirlStart(void) {
     RECT          rect;
     Magic109Task* work;
 
-    if (g_Battle.target_selector == BATTLE_TARGET_PARTY_SIDE && g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
+    if (g_Battle.target_selector == BATTLE_TARGET_PARTY_SIDE &&
+        g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
         SELF(Magic109Task)->header.mode = 1;
     }
-    if (g_Battle.target_selector == BATTLE_TARGET_ENEMY_SIDE && !(g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT)) {
+    if (g_Battle.target_selector == BATTLE_TARGET_ENEMY_SIDE &&
+        !(g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT)) {
         SELF(Magic109Task)->header.mode = 1;
     }
     if (SELF(Magic109Task)->header.mode != 0) {
@@ -125,8 +127,10 @@ MATCH static void BMagic_SwirlDraw(s32 twist) {
     ring_angle = 0;
     for (ring = 0; ring < BMAGIC_SWIRL_RINGS + 1; ring++) {
         for (segment = 0; segment < BMAGIC_SWIRL_SEGMENTS; segment++) {
-            g_BMagicSwirlTexOffsets[ring][segment].x = FIXED_MUL(rsin(segment << 8) * ring, (SELF(Magic109Task)->radius >> 3));
-            g_BMagicSwirlTexOffsets[ring][segment].y = FIXED_MUL(rcos(segment << 8) * ring, (SELF(Magic109Task)->radius >> 3));
+            g_BMagicSwirlTexOffsets[ring][segment].x =
+                FIXED_MUL(rsin(segment << 8) * ring, (SELF(Magic109Task)->radius >> 3));
+            g_BMagicSwirlTexOffsets[ring][segment].y =
+                FIXED_MUL(rcos(segment << 8) * ring, (SELF(Magic109Task)->radius >> 3));
         }
     }
     move.x = SELF(Magic109Task)->screen_x.value - SELF(Magic109Task)->radius;
@@ -134,7 +138,8 @@ MATCH static void BMagic_SwirlDraw(s32 twist) {
     move.h = move.w = SELF(Magic109Task)->radius * 2;
     SetDrawMove(GFX_CURSOR(DR_MOVE), &move, BMAGIC_SWIRL_TEXTURE_X, BMAGIC_SWIRL_TEXTURE_Y);
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(DR_MOVE));
-    GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, BMAGIC_SWIRL_TEXTURE_X, BMAGIC_SWIRL_TEXTURE_Y));
+    GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF,
+                                                                    BMAGIC_SWIRL_TEXTURE_X, BMAGIC_SWIRL_TEXTURE_Y));
     for (ring = 0; ring < BMAGIC_SWIRL_SEGMENTS; ring++) {
         g_BMagicSwirlOuter[ring].x = FIXED_MUL(rsin(ring << 8), SELF(Magic109Task)->radius);
         g_BMagicSwirlOuter[ring].y = FIXED_MUL(rcos(ring << 8), SELF(Magic109Task)->radius);
@@ -142,8 +147,10 @@ MATCH static void BMagic_SwirlDraw(s32 twist) {
     for (ring = BMAGIC_SWIRL_RINGS - 1; ring >= 0; ring--) {
         ring_angle += twist * (BMAGIC_SWIRL_RINGS - ring);
         for (segment = 0; segment < BMAGIC_SWIRL_SEGMENTS; segment++) {
-            g_BMagicSwirlInner[segment].x = FIXED_MUL(rsin(ring_angle + (segment << 8)) * ring, (SELF(Magic109Task)->radius >> 3));
-            g_BMagicSwirlInner[segment].y = FIXED_MUL(rcos(ring_angle + (segment << 8)) * ring, (SELF(Magic109Task)->radius >> 3));
+            g_BMagicSwirlInner[segment].x =
+                FIXED_MUL(rsin(ring_angle + (segment << 8)) * ring, (SELF(Magic109Task)->radius >> 3));
+            g_BMagicSwirlInner[segment].y =
+                FIXED_MUL(rcos(ring_angle + (segment << 8)) * ring, (SELF(Magic109Task)->radius >> 3));
         }
         outer = g_BMagicSwirlOuter;
         inner = g_BMagicSwirlInner;
@@ -169,14 +176,15 @@ MATCH static void BMagic_SwirlDraw(s32 twist) {
                 inner                 = &g_BMagicSwirlInner[(segment + 1) & BMAGIC_SWIRL_WRAP];
                 shadow->x3 = quad->x3 = SELF(Magic109Task)->screen_x.value + inner->x;
                 shadow->y3 = quad->y3 = SELF(Magic109Task)->screen_y.value + inner->y;
-                setUV4(quad, SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][segment & BMAGIC_SWIRL_WRAP].x,
-                       SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][segment & BMAGIC_SWIRL_WRAP].y,
-                       SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][(segment + 1) & BMAGIC_SWIRL_WRAP].x,
-                       SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][(segment + 1) & BMAGIC_SWIRL_WRAP].y,
-                       SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][segment & BMAGIC_SWIRL_WRAP].x,
-                       SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][segment & BMAGIC_SWIRL_WRAP].y,
-                       SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][(segment + 1) & BMAGIC_SWIRL_WRAP].x,
-                       SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][(segment + 1) & BMAGIC_SWIRL_WRAP].y);
+                setUV4(
+                    quad, SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][segment & BMAGIC_SWIRL_WRAP].x,
+                    SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][segment & BMAGIC_SWIRL_WRAP].y,
+                    SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][(segment + 1) & BMAGIC_SWIRL_WRAP].x,
+                    SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][(segment + 1) & BMAGIC_SWIRL_WRAP].y,
+                    SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][segment & BMAGIC_SWIRL_WRAP].x,
+                    SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][segment & BMAGIC_SWIRL_WRAP].y,
+                    SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][(segment + 1) & BMAGIC_SWIRL_WRAP].x,
+                    SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][(segment + 1) & BMAGIC_SWIRL_WRAP].y);
             } else {
                 shadow->x1 = quad->x1 = SELF(Magic109Task)->screen_x.value + outer->x;
                 shadow->y1 = quad->y1 = SELF(Magic109Task)->screen_y.value + outer->y;
@@ -188,14 +196,21 @@ MATCH static void BMagic_SwirlDraw(s32 twist) {
                 inner                 = &g_BMagicSwirlInner[(segment + 1) & BMAGIC_SWIRL_WRAP];
                 shadow->x2 = quad->x2 = SELF(Magic109Task)->screen_x.value + inner->x;
                 shadow->y2 = quad->y2 = SELF(Magic109Task)->screen_y.value + inner->y;
-                quad->u1              = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][segment & BMAGIC_SWIRL_WRAP].x;
-                quad->v1              = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][segment & BMAGIC_SWIRL_WRAP].y;
-                setUV0(quad, SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][(segment + 1) & BMAGIC_SWIRL_WRAP].x,
-                       SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][(segment + 1) & BMAGIC_SWIRL_WRAP].y);
+                quad->u1 =
+                    SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][segment & BMAGIC_SWIRL_WRAP].x;
+                quad->v1 =
+                    SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][segment & BMAGIC_SWIRL_WRAP].y;
+                setUV0(quad,
+                       SELF(Magic109Task)->radius +
+                           g_BMagicSwirlTexOffsets[ring + 1][(segment + 1) & BMAGIC_SWIRL_WRAP].x,
+                       SELF(Magic109Task)->radius +
+                           g_BMagicSwirlTexOffsets[ring + 1][(segment + 1) & BMAGIC_SWIRL_WRAP].y);
                 quad->u3 = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][segment & BMAGIC_SWIRL_WRAP].x;
                 quad->v3 = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][segment & BMAGIC_SWIRL_WRAP].y;
-                quad->u2 = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][(segment + 1) & BMAGIC_SWIRL_WRAP].x;
-                quad->v2 = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][(segment + 1) & BMAGIC_SWIRL_WRAP].y;
+                quad->u2 =
+                    SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][(segment + 1) & BMAGIC_SWIRL_WRAP].x;
+                quad->v2 =
+                    SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][(segment + 1) & BMAGIC_SWIRL_WRAP].y;
             }
             GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_F4));
             GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_GT4));

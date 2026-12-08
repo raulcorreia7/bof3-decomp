@@ -41,8 +41,8 @@ fi
 target=$1
 shift
 flat=$(printf '%s' "$target" | tr / +)
-project="build/meson/rz+$flat.rzdb"
-out=$(meson compile -C "$root/build/meson" "rz+$flat.rzdb" 2>&1) || {
+project="build/cmake/rz+$flat.rzdb"
+out=$(ninja -C "$root/build/cmake" "rz+$flat.rzdb" 2>&1) || {
     printf '%s\n' "$out" >&2
     exit 1
 }

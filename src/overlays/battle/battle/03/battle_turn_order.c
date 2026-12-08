@@ -22,7 +22,8 @@ MATCH void Battle_BuildTurnOrder(void) {
     total   = 0;
     maximum = 0;
     for (count = 0; count < PARTY_SLOT_COUNT; count++) {
-        if (D_801463BA == 0 || (g_Game.members[count].u.turn.action_flags.volatile_value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
+        if (D_801463BA == 0 ||
+            (g_Game.members[count].u.turn.action_flags.volatile_value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
             if (Battle_CanBattlerAct(count)) {
                 agility = g_Game.members[count].chr.stats.agility;
                 total += agility;
@@ -34,7 +35,8 @@ MATCH void Battle_BuildTurnOrder(void) {
     }
 
     for (count = (u8)total >> 8, index = 0; index < PARTY_SLOT_COUNT; index++) {
-        if (D_801463BA == 0 || (g_Game.members[index].u.turn.action_flags.volatile_value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
+        if (D_801463BA == 0 ||
+            (g_Game.members[index].u.turn.action_flags.volatile_value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
             if (Battle_CanBattlerAct(index)) {
                 D_801EB550[count].index = index;
                 D_801EB550[count].value = 0;
@@ -54,8 +56,9 @@ MATCH void Battle_BuildTurnOrder(void) {
                 if (g_Game.members[index].u.turn.command.type == BATTLE_COMMAND_ITEM) {
                     D_801EB550[count].value = 1;
                 }
-                rank                    = Battle_FindLevelThreshold(g_Game.members[index].chr.level, 1);
-                D_801EB550[count].value = (s16)(D_801EB550[count].value * g_BattleTurnPriorityMultipliers[rank]) / PERCENT_FULL;
+                rank = Battle_FindLevelThreshold(g_Game.members[index].chr.level, 1);
+                D_801EB550[count].value =
+                    (s16)(D_801EB550[count].value * g_BattleTurnPriorityMultipliers[rank]) / PERCENT_FULL;
                 D_801EB550[count].value += g_Game.members[index].chr.stats.agility;
                 count++;
             }
@@ -63,10 +66,12 @@ MATCH void Battle_BuildTurnOrder(void) {
     }
 
     for (index = 3; index < 11; index++) {
-        if (D_801463BA == 0 || (g_BattleEnemyBattlers[index - 3].turn.action_flags.value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
+        if (D_801463BA == 0 ||
+            (g_BattleEnemyBattlers[index - 3].turn.action_flags.value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
             if (Battle_CanBattlerAct(index)) {
-                enemy_rank              = Battle_FindLevelThreshold(g_BattleEnemyBattlers[index - 3].level, 0);
-                D_801EB550[count].value = g_BattleEnemyBattlers[index - 3].stats.agility + D_801EAF48[enemy_rank][RANDOM_MASK(0xF)];
+                enemy_rank = Battle_FindLevelThreshold(g_BattleEnemyBattlers[index - 3].level, 0);
+                D_801EB550[count].value =
+                    g_BattleEnemyBattlers[index - 3].stats.agility + D_801EAF48[enemy_rank][RANDOM_MASK(0xF)];
                 D_801EB550[count].index = index;
                 count++;
             }
@@ -199,7 +204,8 @@ MATCH static u8 Battle_IsBattlerAble(u32 battler_index) {
         if ((g_BattleEnemyBattlers[subindex].header.flags & 0x1u) == 0u) {
             return false;
         }
-        if ((g_BattleEnemyBattlers[subindex].status & (STATUS_PARALYZED | STATUS_SLEEPING | STATUS_PETRIFIED | STATUS_KO)) != 0u) {
+        if ((g_BattleEnemyBattlers[subindex].status &
+             (STATUS_PARALYZED | STATUS_SLEEPING | STATUS_PETRIFIED | STATUS_KO)) != 0u) {
             return false;
         }
     }
@@ -400,10 +406,13 @@ MATCH u8 Battle_CanBattlerCommand(u32 battler_index) {
         if (HAS_STATUS(g_Game.members[index], 0x4964u)) {
             return false;
         }
-        if (g_Battle.action_lock != 0u && (g_Game.members[index].u.turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u) {
+        if (g_Battle.action_lock != 0u &&
+            (g_Game.members[index].u.turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u) {
             return false;
         }
-        if ((g_Game.members[index].u.turn.action_flags.value & (BATTLER_ACTION_DRAGON_FORM_QUEUED | BATTLER_ACTION_CHARGING | BATTLER_ACTION_DRAGON_FORM_BERSERK)) != 0u) {
+        if ((g_Game.members[index].u.turn.action_flags.value &
+             (BATTLER_ACTION_DRAGON_FORM_QUEUED | BATTLER_ACTION_CHARGING | BATTLER_ACTION_DRAGON_FORM_BERSERK)) !=
+            0u) {
             return false;
         }
         group = 2u;
@@ -416,10 +425,12 @@ MATCH u8 Battle_CanBattlerCommand(u32 battler_index) {
         if ((g_BattleEnemyBattlers[index].header.flags & 0x1u) == 0u) {
             return false;
         }
-        if ((g_BattleEnemyBattlers[index].status & (STATUS_PARALYZED | STATUS_CONFUSED | STATUS_SLEEPING | STATUS_PETRIFIED | STATUS_KO)) != 0u) {
+        if ((g_BattleEnemyBattlers[index].status &
+             (STATUS_PARALYZED | STATUS_CONFUSED | STATUS_SLEEPING | STATUS_PETRIFIED | STATUS_KO)) != 0u) {
             return false;
         }
-        if (g_Battle.action_lock != 0u && (g_BattleEnemyBattlers[index].turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u) {
+        if (g_Battle.action_lock != 0u &&
+            (g_BattleEnemyBattlers[index].turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u) {
             return false;
         }
         if ((g_BattleEnemyBattlers[index].turn.action_flags.value & BATTLER_ACTION_CHARGING) != 0u) {
@@ -447,7 +458,8 @@ MATCH u8 Battle_CanBattlerAct(u32 battler_index) {
     index = battler_index;
     if (index < 3u) {
         if (ACTOR_IN_USE(g_Game.members[index]) && !HAS_STATUS(g_Game.members[index], 0x4944u) &&
-            (g_Battle.action_lock == 0u || (g_Game.members[index].u.turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) != 0u)) {
+            (g_Battle.action_lock == 0u ||
+             (g_Game.members[index].u.turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) != 0u)) {
             value = g_Battle.outcome.surprise;
             mode  = 2u;
         } else {
@@ -455,8 +467,11 @@ MATCH u8 Battle_CanBattlerAct(u32 battler_index) {
         }
     } else {
         index = (battler_index - 3u);
-        if ((g_BattleEnemyBattlers[index].header.flags & 0x1u) != 0u && (g_BattleEnemyBattlers[index].status & (STATUS_PARALYZED | STATUS_SLEEPING | STATUS_PETRIFIED | STATUS_KO)) == 0u &&
-            (g_Battle.action_lock == 0u || (g_BattleEnemyBattlers[index].turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) != 0u)) {
+        if ((g_BattleEnemyBattlers[index].header.flags & 0x1u) != 0u &&
+            (g_BattleEnemyBattlers[index].status &
+             (STATUS_PARALYZED | STATUS_SLEEPING | STATUS_PETRIFIED | STATUS_KO)) == 0u &&
+            (g_Battle.action_lock == 0u ||
+             (g_BattleEnemyBattlers[index].turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) != 0u)) {
             value = g_Battle.outcome.surprise;
             mode  = 1u;
         } else {

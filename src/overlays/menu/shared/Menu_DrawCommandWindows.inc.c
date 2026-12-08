@@ -36,7 +36,8 @@ MATCH void Menu_DrawZennyWindow(s32 panel_x, s32 panel_y, s32 panel_type, s32 ca
     base_x   = panel_x;
     base_y   = y;
     scaled_y = y << 16;
-    UI_WindowDraw(panel_x + 3, y + 3, MENU_ZENNY_WINDOW_WIDTH, MENU_ZENNY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw(panel_x + 3, y + 3, MENU_ZENNY_WINDOW_WIDTH, MENU_ZENNY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN,
+                  g_SaveData.window_style);
     TEXT_Format(g_UITextFormatBuffer, g_MenuZennyFormat, caption_value);
     y += 4;
     UI_TextDrawASCII((s16)(panel_x + 20), y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
@@ -62,7 +63,8 @@ MATCH void Menu_DrawPlayTimeWindow(u16 panel_x, u16 panel_y) {
     y        = panel_y;
     window_y = y + 3;
     text_y   = y + 4;
-    UI_WindowDraw((u16)(x + 3), (u16)window_y, MENU_PLAY_TIME_WINDOW_WIDTH, MENU_PLAY_TIME_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw((u16)(x + 3), (u16)window_y, MENU_PLAY_TIME_WINDOW_WIDTH, MENU_PLAY_TIME_WINDOW_HEIGHT,
+                  UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     TEXT_Format(g_UITextFormatBuffer, g_MenuClockFormat, g_SaveData.play_clock.hours);
     UI_TextDrawASCII(x + 33, text_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     TEXT_Format(g_UITextFormatBuffer, g_MenuClockFormat, g_SaveData.play_clock.minutes);
@@ -134,7 +136,8 @@ MATCH void Menu_DrawCommandRow(s16 x, s16 y, u8 row, u8 selected, s32 unused) {
         if (g_MenuCommandRows[row][1 + i] == 0x12 && (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) == 0) {
             color = UI_TEXT_DIM;
         }
-        if (g_MenuCommandRows[row][1 + i] == 8 && (u8)Item_VitalHas(VITAL_ITEM_FOUNTAIN_PEN) == 0 && (Item_Count(ITEM_CATEGORY_ITEM, ITEM_SKILL_INK, 0) & HALF_MASK) == 0) {
+        if (g_MenuCommandRows[row][1 + i] == 8 && (u8)Item_VitalHas(VITAL_ITEM_FOUNTAIN_PEN) == 0 &&
+            (Item_Count(ITEM_CATEGORY_ITEM, ITEM_SKILL_INK, 0) & HALF_MASK) == 0) {
             color = UI_TEXT_DIM;
         }
         label       = g_MenuCommandLabels[g_MenuCommandRows[row][1 + i]];

@@ -35,11 +35,12 @@ MATCH void Area_LineEffectStart(void) {
 MATCH static void Area_LineEffectAlongZ(void) {
     u8 i;
 
-    SELF(Actor)->vars[3]          = 0;
-    SELF(Actor)->vel.x            = TO_COORD(92);
-    SELF(Actor)->args[0]          = TO_COORD(92);
-    SELF(Actor)->vel.y            = TO_COORD_HALF(9);
-    COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->vel.x, (SELF(Actor)->args[1] + SELF(Actor)->vel.y) / 2);
+    SELF(Actor)->vars[3] = 0;
+    SELF(Actor)->vel.x   = TO_COORD(92);
+    SELF(Actor)->args[0] = TO_COORD(92);
+    SELF(Actor)->vel.y   = TO_COORD_HALF(9);
+    COORD_INT(SELF(Actor)->pos.z) =
+        Area_HeightSample(SELF(Actor)->vel.x, (SELF(Actor)->args[1] + SELF(Actor)->vel.y) / 2);
     Area_LineEffectPushParty(0);
 
     for (i = 0; i < 2; i++) {
@@ -70,11 +71,12 @@ MATCH static void Area_LineEffectAlongZ(void) {
 MATCH static void Area_LineEffectAlongX(void) {
     u8 i;
 
-    SELF(Actor)->vars[3]          = 0;
-    SELF(Actor)->vel.x            = TO_COORD_HALF(61);
-    SELF(Actor)->args[1]          = TO_COORD(68);
-    SELF(Actor)->vel.y            = TO_COORD(68);
-    COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample((SELF(Actor)->vel.x + SELF(Actor)->args[0]) / 2, SELF(Actor)->vel.y);
+    SELF(Actor)->vars[3] = 0;
+    SELF(Actor)->vel.x   = TO_COORD_HALF(61);
+    SELF(Actor)->args[1] = TO_COORD(68);
+    SELF(Actor)->vel.y   = TO_COORD(68);
+    COORD_INT(SELF(Actor)->pos.z) =
+        Area_HeightSample((SELF(Actor)->vel.x + SELF(Actor)->args[0]) / 2, SELF(Actor)->vel.y);
     Area_LineEffectPushParty(1);
 
     for (i = 0; i < 2; i++) {
@@ -126,7 +128,9 @@ MATCH static void Area_LineEffectPushParty(s32 mode) {
             SELF(Actor)->pos.x.fixed = 0x5C0000;
             SELF(Actor)->pos.y.fixed = TO_COORD((s32)table[(u8)i]);
             index                    = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
-            if (index != GAME_NONE && (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 && g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (index != GAME_NONE &&
+                (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 &&
+                g_GameStateIndex == GAME_REQUEST_IDLE) {
                 if (SELF(Actor)->pos.x.fixed - g_Game.members[index].pos.x.fixed > 0) {
                     g_Game.members[index].facing = FACING_RIGHT;
                 } else {
@@ -143,7 +147,9 @@ MATCH static void Area_LineEffectPushParty(s32 mode) {
             SELF(Actor)->pos.x.fixed = TO_COORD((s32)table[(u8)i]);
             SELF(Actor)->pos.y.fixed = 0x440000;
             index                    = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
-            if (index != GAME_NONE && (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 && g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (index != GAME_NONE &&
+                (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 &&
+                g_GameStateIndex == GAME_REQUEST_IDLE) {
                 if (SELF(Actor)->pos.y.fixed - g_Game.members[index].pos.y.fixed > 0) {
                     g_Game.members[index].facing = FACING_DOWN;
                 } else {
@@ -174,7 +180,8 @@ MATCH static void Area_LineEffectDrawSegment(s32* first, s32* second) {
     SetSemiTrans(line, 0);
     Camera_ProjectPoint(first, (DVECTOR*)&line->x0);
     Camera_ProjectPoint(second, (DVECTOR*)&line->x1);
-    setRGB0(line, D_801F442C[SELF(Actor)->vars[3] * 3], D_801F442D[SELF(Actor)->vars[3] * 3], D_801F442E[SELF(Actor)->vars[3] * 3]);
+    setRGB0(line, D_801F442C[SELF(Actor)->vars[3] * 3], D_801F442D[SELF(Actor)->vars[3] * 3],
+            D_801F442E[SELF(Actor)->vars[3] * 3]);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(LINE_F2));
     angle   = ratan2(line->y1 - line->y0, line->x1 - line->x0);
     size[0] = 64;
@@ -183,7 +190,8 @@ MATCH static void Area_LineEffectDrawSegment(s32* first, s32* second) {
     radius1 = scale[0] + (g_FrameCount & 1);
     Game_ProjectWorldPoint(second, size, scale);
     radius2 = scale[0] + (g_FrameCount & 1);
-    Area_LineEffectDrawRibbon(line->x0, line->y0, radius1, angle + ANGLE_90, line->x1, line->y1, radius2, angle + ANGLE_270);
+    Area_LineEffectDrawRibbon(line->x0, line->y0, radius1, angle + ANGLE_90, line->x1, line->y1, radius2,
+                              angle + ANGLE_270);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 }
@@ -200,7 +208,8 @@ MATCH static void func_801F3504(s32 x, s32 y, s16 radius, u16 angle) {
         prim->x2 = x + FIXED_MUL(radius, rcos(angle));
         i += 1;
         prim->y2 = y + FIXED_MUL(radius, rsin(angle));
-        setRGB0(prim, D_801F442C[SELF(Actor)->vars[3] * 3], D_801F442D[SELF(Actor)->vars[3] * 3], D_801F442E[SELF(Actor)->vars[3] * 3]);
+        setRGB0(prim, D_801F442C[SELF(Actor)->vars[3] * 3], D_801F442D[SELF(Actor)->vars[3] * 3],
+                D_801F442E[SELF(Actor)->vars[3] * 3]);
         setRGB1(prim, 0, 0, 0);
         setRGB2(prim, 0, 0, 0);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_G3));
@@ -209,16 +218,19 @@ MATCH static void func_801F3504(s32 x, s32 y, s16 radius, u16 angle) {
 
 /* Draws the two-quad ring segment between two circles in the task colour row. */
 /* func_801F36DC */
-MATCH static void Area_LineEffectDrawRibbon(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
+MATCH static void Area_LineEffectDrawRibbon(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2,
+                                            u16 angle2) {
     POLY_G4* poly;
 
     poly = GFX_CURSOR(POLY_G4);
     SetPolyG4(poly);
     PSX_SET_SEMI_TRANSPARENT(poly);
-    setXY4(poly, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)), x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)),
-           y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
-    setRGB0(poly, D_801F442C[SELF(Actor)->vars[3] * 3], D_801F442D[SELF(Actor)->vars[3] * 3], D_801F442E[SELF(Actor)->vars[3] * 3]);
-    setRGB1(poly, D_801F442C[(s16)(SELF(Actor)->vars[3] * 3)], D_801F442D[(s16)(SELF(Actor)->vars[3] * 3)], D_801F442E[(s16)(SELF(Actor)->vars[3] * 3)]);
+    setXY4(poly, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)),
+           x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)), y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
+    setRGB0(poly, D_801F442C[SELF(Actor)->vars[3] * 3], D_801F442D[SELF(Actor)->vars[3] * 3],
+            D_801F442E[SELF(Actor)->vars[3] * 3]);
+    setRGB1(poly, D_801F442C[(s16)(SELF(Actor)->vars[3] * 3)], D_801F442D[(s16)(SELF(Actor)->vars[3] * 3)],
+            D_801F442E[(s16)(SELF(Actor)->vars[3] * 3)]);
     setRGB2(poly, 0, 0, 0);
     setRGB3(poly, 0, 0, 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_G4));

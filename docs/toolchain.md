@@ -11,12 +11,12 @@ checkout, and `tools/setup.sh` checks the SHA-256 of every compiler download.
 - `git`, `curl`, `tar`, `sha256sum`, `unzip`, `7z` → Fetch and unpack the toolchain and the SDK; install: system package; needed by: `tools/setup.sh`
 - [`uv`](https://docs.astral.sh/uv/) → Creates the `.venv` Python environment; install: its installer or a system package; needed by: `tools/setup.sh`
 - `cargo` 1.99 or later, a C compiler → Build the disc extractor; install: [rustup](https://rustup.rs/), system package; needed by: extracting the disc
-- Meson, Ninja → Build and check the images; pinned by `pyproject.toml`; install: `tools/setup.sh --dev`, then `.venv/bin` on `PATH`; needed by: every build
+- CMake (3.24+), Ninja → Build and check the images; Ninja is pinned by `pyproject.toml`; install: `cmake` from your package manager and `tools/setup.sh --dev`, then `.venv/bin` on `PATH`; needed by: every build
 - Python 3.12 or later → Runs the tools; install: system package; needed by: `tools/setup.sh`
 - `clang-format` → Formats C; pinned 23.1.5 by `pyproject.toml`; install: `tools/setup.sh --dev`; needed by: `format`
 - [`dprint`](https://github.com/dprint/dprint/releases/latest) → Formats Markdown, JSON and TOML; install: release binary on `PATH`; it needs no Node runtime; needed by: `format`
 - `shellcheck` → Lints the shell scripts; pinned by `pyproject.toml`; install: `tools/setup.sh --dev`; needed by: CI shell lint
-- Ruff, pytest → Lint Python; run the tool tests; install: `tools/setup.sh --dev`; needed by: `format`, `meson test`
+- Ruff, pytest → Lint Python; run the tool tests; install: `tools/setup.sh --dev`; needed by: `format`, `ctest`
 - `splat64[mips]`, `spimdisasm` → Split and disassembly; install: `tools/setup.sh`; needed by: game build
 - `maspsx` → ASPSX emulation; install: `third_party/` submodule, set up by `tools/setup.sh`; needed by: game build
 - `decomp-permuter`, `asm-differ`, `m2c` → Permuter, differ, decompiler; install: `third_party/` submodules, set up by `tools/setup.sh --matching`; needed by: matching
@@ -32,18 +32,18 @@ script is safe to run again; each step checks its result first. It runs:
 
 1. `git submodule update --init` for the submodules the options need. Clone without
    `--recurse-submodules`: it would also fetch the `references/` citations and `tools/bof3-tools`.
-2. `uv sync --locked`: the base Python packages, plus Meson, Ninja, clang-format, Ruff, pytest and
+2. `uv sync --locked`: the base Python packages, plus Ninja, clang-format, Ruff, pytest and
    the other dev tools with `--dev`, plus the matching tools with `--matching`.
 3. The pinned GCC 2.7.2 PSX compiler, the object parser and the PSn00b binutils, each checked by
    SHA-256, and `tools/psyq.sh`, which stages PsyQ 3.7 (skipped with `--no-sdk`).
 4. `tools/setup.py`: builds the `tools/bof3-tools` extractor, checks the tracks, extracts the disc
    into `build/disc`, checks every extracted file, unpacks every EMI archive, materializes the targets
    under `build/` and checks every code image ([disc manifest](#disc-manifest)).
-5. `meson setup build/meson` (with `--dev`, which installs Meson), so a fresh clone builds with `meson compile`.
+5. `cmake -G Ninja -B build/cmake -S .` (with `--dev`, which installs Ninja), so a fresh clone builds with `cmake --build build/cmake`.
 
 `--no-payloads` skips step 4. `--no-sdk` skips `tools/psyq.sh`: no SDK object is downloaded or
-staged, and the tracked `include/psyq/` headers still work. The build uses `CARGO_TARGET_DIR` when set, else `build/rust/`. clangd reads the database `meson setup` writes
-to `build/meson/tools/build/emit/` (the `TARGET_PSX=1` build; `.clangd` adds `LANGUAGE_C`, drops what clang rejects; add `-DNON_MATCHING` for a draft). About 150 of 1671 units still report GCC-only code (lvalue casts, `Coord` integer assignments, a call before its `static` definition) that clang rejects and the build needs.
+staged, and the tracked `include/psyq/` headers still work. The build uses `CARGO_TARGET_DIR` when set, else `build/rust/`. clangd reads the database `cmake` writes
+to `build/cmake/` (the `TARGET_PSX=1` build; `.clangd` adds `LANGUAGE_C`, drops what clang rejects; add `-DNON_MATCHING` for a draft). About 150 of 1671 units still report GCC-only code (lvalue casts, `Coord` integer assignments, a call before its `static` definition) that clang rejects and the build needs.
 
 ### Without a disc
 
@@ -55,8 +55,8 @@ Without a disc (`tools/setup.sh --dev --no-payloads --no-sdk`) you can edit code
 an image, checking bytes, reading the split assembly, the report, `bin/rz`, `bin/coddog` and matching
 need the extracted retail data.
 
-`meson setup` states what it is missing and offers only the targets that can run; after you add it,
-run `meson setup --reconfigure build/meson`.
+`cmake` states what it is missing and offers only the targets that can run; after you add it,
+run `cmake -G Ninja -B build/cmake -S .`.
 
 ### Disc manifest
 
@@ -97,13 +97,13 @@ curl -fL https://github.com/rizinorg/rizin/releases/download/v0.9.1/rizin-v0.9.1
 
 ## Commands
 
-Each is `make <verb>` ([README: Commands](../README.md#commands)) or `meson compile -C build/meson <name>`; `make build` builds every
+Each is `make <verb>` ([README: Commands](../README.md#commands)) or `cmake --build build/cmake --target <name>`; `make build` builds every
 image. `<image>` is a target id with `/` written as `+`. The checks that `pre-push` runs are named in its [table](../tools/README.md#pre-push); run `pre-push`, not them one by one. The first five rows are the build stages in
 order ([units: build stages](units.md#build-stages)); a change rebuilds its stage and the ones after it.
 
 - `engine` → Compile and link the two executable images.
 - `overlays` → Compile and link every overlay image against the executable.
-- `archives` → Pack every EMI archive of the disc to `build/meson/archive+<path>`: its extracted entries, with the built image in each slot it fills. Needs the disc and the `bof3` command.
+- `archives` → Pack every EMI archive of the disc to `build/cmake/archive+<path>`: its extracted entries, with the built image in each slot it fills. Needs the disc and the `bof3` command.
 - `disc` → Patch a copy of your disc with the packed archives and the executables into `build/disc-rebuild/`, and compare every file, both tracks and the cue with `config/disc.toml`. Needs the disc; CI has none.
 - `check` → Build every image, then compare each with its retail SHA-1. `check-<image>` does one image, for example `check-exe+slus_004_22`.
 - `report` → Write `build/report.json`, the input of the status site, and compare its MATCH count with the markers in the source. Needs `objdiff-cli`.
@@ -112,8 +112,8 @@ order ([units: build stages](units.md#build-stages)); a change rebuilds its stag
 
 CI has no disc and runs no byte check: the local `check` on every touched image is the proof.
 
-`meson test -C build/meson` runs the Python tool tests (needs `tools/setup.sh --dev`). To start over,
-delete `build/meson` and run `meson setup build/meson`; the extracted disc stays in `build/disc`.
+`ctest --test-dir build/cmake` runs the Python tool tests (needs `tools/setup.sh --dev`). To start over,
+delete `build/cmake` and run `cmake -G Ninja -B build/cmake -S .`; the extracted disc stays in `build/disc`.
 
 ### match.sh
 
@@ -123,7 +123,7 @@ same edge `check-<image>` uses; a `NON_MATCHING` draft uses its draft object; th
 branch, as the matching build lays them out, so their sizes do not move it). A partial link then
 places the object's `.text` at the unit's retail address and resolves the relocations against the
 symbol maps, so a wrong callee or global shows as a difference. A variable that a C file of the
-image defines is placed from the image's last link map (`build/meson/<image>.map`), so build the
+image defines is placed from the image's last link map (`build/cmake/<image>.map`), so build the
 image once first. Exit 0: equal. Exit 1: the first
 differing instruction prints for retail and candidate. Exit 2: nothing was compared; the message
 says why.
@@ -149,22 +149,22 @@ map defines. Those and the final verdict need `check-<image>`, the only acceptan
 
 ### Reconfigure
 
-Meson reads the build graph when it configures. Run `meson setup --reconfigure build/meson` after
+CMake reads the build graph when it configures. Run `cmake -G Ninja -B build/cmake -S .` after
 you add:
 
 - a header (`check-headers` says so);
 - an `asm/<target>/hand/<unit>.s` file (`check` and `check-<image>` say so).
 
-Until Meson is configured again, a new `hand/` file does not enter the build graph and no error appears.
+Until CMake is configured again, a new `hand/` file does not enter the build graph and no error appears.
 
-Meson regenerates the graph by itself when you edit a config file that decides it (`splat.yaml`,
+CMake regenerates the graph by itself when you edit a config file that decides it (`splat.yaml`,
 `target.toml`, `link.toml`, `symbols/*.toml`), a Python module that `tools/split.py` imports, or a
 source whose match marker decides a placed section. The rest of `config/` (address names, the disc manifest, the SDK unit list) does not.
 
 ### decomp.me
 
 For a scratch on [decomp.me](https://decomp.me/), choose PlayStation and `gcc2.7.2-psx`. The project
-flags are in `build/meson/tools/build/emit/cflags.txt`; the base set is
+flags are in `build/cmake/cflags.txt`; the base set is
 `-O2 -G0 -funsigned-char -msoft-float -gcoff -Wa,--aspsx-version=2.56,--expand-div`. Define `TARGET_PSX=1` (or legacy `MATCHING`) and
 supply the required declarations in the scratch context. A scratch is a comparison tool;
 `check` verifies the project build.
@@ -173,9 +173,9 @@ supply the required declarations in the scratch context. A scratch is a comparis
 
 `tools/split.py` runs at configure time. It splits the targets whose Splat inputs changed, writes
 each image's link script to `build/ld/<image>.ld` and prints the graph: each image's objects and
-how each is made. `meson.build` turns that into one Ninja edge per object, link and image.
+how each is made. `CMakeLists.txt` turns that into one Ninja edge per object, link and image.
 
-- A Meson output name cannot hold `/`, so `src/a/b.c` becomes `src+a+b.c.o` in the build directory.
+- Each object lives flat in `build/cmake/`, so `src/a/b.c` becomes `src+a+b.c.o` in the build directory.
   No tracked path contains `+`; the split rejects one that does.
 - `tools/cc.py` is the compile wrapper. It runs from the repository root and writes the depfile
   that Ninja reads.
@@ -184,8 +184,8 @@ how each is made. `meson.build` turns that into one Ninja edge per object, link 
 
 A tracked data file with one record per row is JSON Lines (`.jsonl`): one JSON object per line,
 UTF-8, no trailing spaces, a fixed key order, and the row order the file keeps. Free text needs no
-quoting. `config/sdk/library-units.jsonl` holds the SDK units. The build graph that `tools/split.py` prints for `meson.build` stays
-tab-separated, because Meson has no JSON parser.
+quoting. `config/sdk/library-units.jsonl` holds the SDK units. The build graph that `tools/split.py` prints for `CMakeLists.txt` stays
+tab-separated for fast, zero-dependency configure-time parsing.
 
 ## Compiler chain
 
@@ -228,7 +228,7 @@ Known compiler residuals:
 
 `tools/cc.py` is the one compiler driver: GCC 2.7.2 PSX, then `third_party/maspsx`, the DMPSX
 placeholders (`tools/psxdecomp/dmpsx.py`) and `bin/internal/binutils/as`; unknown arguments pass
-through. The project flags are in `build/meson/tools/build/emit/cflags.txt`, so a one-off compile is
+through. The project flags are in `build/cmake/cflags.txt`, so a one-off compile is
 `.venv/bin/python tools/cc.py $(cat <that file>) -O2 -c src/<path>.c -o work/<image>/<ADDR>/out.o`.
 A source under `src/` also gets `-I<its folder>` and `-DASM_DIR`; `PSX_GCC=<path>` picks a compiler.
 Only `check` accepts. Objects are cached in `~/.cache/bof3-cc` (`BOF3_CC_CACHE=0` turns it off; `tools/cc.py --help`).
@@ -286,12 +286,12 @@ target-local until a shared layout is proven.
 
 ### Split
 
-`meson setup` runs `tools/split.py`, which runs the pinned `splat` from `.venv` over a generated copy
+`cmake` runs `tools/split.py`, which runs the pinned `splat` from `.venv` over a generated copy
 under `build/splat/<target>/`. The tracked `config/<target>/splat.yaml` is never rewritten by a
 split; `format` owns its text. The split first writes `build/symbols/<target>.splat` and `.link` from `config/symbols/<image>.toml`
 (only the files whose bytes change), then appends `symbols.auto.txt`, which types every text
 row's start as a function, so a forward reference does not rename a later function to a local `.L`
-label. Edit a `config/` file and the next `meson compile` splits the affected image again.
+label. Edit a `config/` file and the next `cmake --build build/cmake` splits the affected image again.
 
 `config/<target>/splat.yaml` holds `sha1`, `segments`, and only what differs for the image: an
 `options:` entry that overrides a derived one, and `symbol_owners:` when the owners are not the
@@ -314,20 +314,20 @@ and `INCLUDE_RODATA(D_<ADDR>)` resolve through the image's `-DASM_DIR`.
 One source file builds one object. One image target links the objects through splat's `linker.ld`,
 in section order, and compares the flat payload with the retail bytes. A gap between code segments
 is a Splat `bin` row over the retail payload, so the link compares that window's bytes verbatim.
-`meson compile` and `check-<image>` use the same source and flags.
+`cmake --build build/cmake` and `check-<image>` use the same source and flags.
 
 ### objdiff
 
-`report` first writes `build/meson/objdiff.json`: one unit per compiled C source, with each target
+`report` first writes `build/cmake/objdiff.json`: one unit per compiled C source, with each target
 object assembled from the split asm. It needs `objdiff-cli` ([matching tools](#matching-tools)).
 
-- One function diff → `objdiff-cli diff -p build/meson -u <target>/<unit> <symbol> -o - --format json` (after `report`)
-- Progress report → `meson compile -C build/meson report` writes `build/report.json`, stamped with its provenance.
+- One function diff → `objdiff-cli diff -p build/cmake -u <target>/<unit> <symbol> -o - --format json` (after `report`)
+- Progress report → `cmake --build build/cmake --target report` writes `build/report.json`, stamped with its provenance.
 
 The report measures lifted C. An `INCLUDE_ASM` function links the split assembly its target comes
 from, so objdiff would compare those bytes with themselves. The compiled object marks each such
 body with a `<name>.NON_MATCHING` alias, and `report` compares a copy of the object
-(`build/meson/objdiff/base/`) with those bodies overwritten. An `INCLUDE_ASM` function scores 0%
+(`build/cmake/objdiff/base/`) with those bodies overwritten. An `INCLUDE_ASM` function scores 0%
 and its unit is never complete, even when the unit holds `MATCH` functions. The images link the
 compiled objects, so `check` and the image bytes do not change.
 
@@ -365,7 +365,7 @@ jq -r '[.units[] | select(.metadata.progress_categories[0] == "game")
 
 `bin/rz <target>` opens the image's saved rizin project, rebuilding it when stale. The project maps
 the target and the resident images, defines every split function, flags every symbol in their linker
-maps (`build/meson/<image>.map`: C, split-assembly and fixed-address names), loads the header types
+maps (`build/cmake/<image>.map`: C, split-assembly and fixed-address names), loads the header types
 and applies the PsyQ FLIRT signatures. `config/symbols/<image>.toml` rows win for name, size and type; the
 map fills the rest, and a map symbol that shares an address with a row name is a second flag
 (`fs *` shows all flagspaces: `bof3`, `bof3_data`, `bof3_map`, `bof3_alias`). Rizin drops leading
@@ -405,7 +405,7 @@ is not proof of byte identity; only `check-<image>` is.
 ### coddog
 
 coddog compares instruction sequences and ignores relocations. Use `bin/coddog`, never bare `coddog`
-(the wrapper cannot block on a prompt). It reads the built images: run `meson compile -C build/meson` first.
+(the wrapper cannot block on a prompt). It reads the built images: run `cmake --build build/cmake` first.
 
 - Duplicate groups in one image → `bin/coddog cluster <target>`
 - Functions like one function → `bin/coddog match <target> <func> -t 0.95`

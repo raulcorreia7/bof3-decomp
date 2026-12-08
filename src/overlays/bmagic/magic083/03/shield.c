@@ -30,8 +30,8 @@ MATCH static void BMagic_ShieldStart(void) {
         for (i = 0; i < 8; i++) {
             index = i + 3;
             if (!(Battle_SlotIsBlocked(index) & BYTE_MASK)) {
-                slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SHIELD) & BYTE_MASK;
-                owner                              = SELF(PartyMember);
+                slot  = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SHIELD) & BYTE_MASK;
+                owner = SELF(PartyMember);
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].sub.battler  = i;
                 g_BattleEffects[slot].target.party = owner;
@@ -48,8 +48,8 @@ MATCH static void BMagic_ShieldStart(void) {
     } else {
         for (i = 0; i < PARTY_SLOT_COUNT; i++) {
             if (!(Battle_SlotIsBlocked(i) & BYTE_MASK)) {
-                slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SHIELD) & BYTE_MASK;
-                owner                              = SELF(PartyMember);
+                slot  = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SHIELD) & BYTE_MASK;
+                owner = SELF(PartyMember);
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].sub.battler  = i;
                 g_BattleEffects[slot].target.party = owner;
@@ -188,4 +188,6 @@ MATCH static void BMagic_ShieldBattlerRestore(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* D_801F0EF0 */
-static Callback s_BMagicShieldBattlerStepHandlers[5] = {BMagic_ShieldBattlerStart, BMagic_ShieldBattlerGlow, Effect_StepOnZeroTick, BMagic_ShieldBattlerRestore, Effect_TickOnZeroTick};
+static Callback s_BMagicShieldBattlerStepHandlers[5] = {BMagic_ShieldBattlerStart, BMagic_ShieldBattlerGlow,
+                                                        Effect_StepOnZeroTick, BMagic_ShieldBattlerRestore,
+                                                        Effect_TickOnZeroTick};

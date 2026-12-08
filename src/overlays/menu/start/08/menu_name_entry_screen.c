@@ -8,7 +8,8 @@ MATCH static void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y) {
     s32 base_x = overlay_x;
     s32 base_y = overlay_y;
 
-    UI_WindowDraw((base_x + 3) & HALF_MASK, (base_y + 3) & HALF_MASK, 125, 47, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw((base_x + 3) & HALF_MASK, (base_y + 3) & HALF_MASK, 125, 47, UI_WINDOW_STYLE_PLAIN,
+                  g_SaveData.window_style);
     Menu_DrawPortrait((base_x + 6) & HALF_MASK, (base_y + 2) & HALF_MASK, 0U, 0U);
     UI_TextDraw((base_x + 59), (base_y + 25), (D_801ED105 != 0) * 2, CHARACTER_NAME_LENGTH, s_CampMenuState);
     UI_CursorDrawName((s16)(base_x + ((u32)D_801ED7DC * 8 + 0x3B)), (s16)(base_y + 0x25), 8, 0);
@@ -144,7 +145,8 @@ MATCH static void Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
     top  = y;
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    UI_WindowDraw(x + CONTROLS_WINDOW_INSET, y + CONTROLS_WINDOW_INSET, CONTROLS_WINDOW_WIDTH, CONTROLS_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw(x + CONTROLS_WINDOW_INSET, y + CONTROLS_WINDOW_INSET, CONTROLS_WINDOW_WIDTH, CONTROLS_WINDOW_HEIGHT,
+                  UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, CONTROLS_SPRITE_TPAGE_X, CONTROLS_SPRITE_TPAGE_Y));
     rect   = UI_SpriteGetRect(CONTROLS_SPRITE_ID, 1);
@@ -159,34 +161,43 @@ MATCH static void Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 
     for (row = 0; row < NAME_ENTRY_COMMAND_COUNT; row++) {
-        UI_TextDrawString(x + CONTROLS_LABEL_X, top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, 0, CONTROLS_LABEL_LENGTH, g_NameEntryCommandLabels[row]);
+        UI_TextDrawString(x + CONTROLS_LABEL_X, top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, 0,
+                          CONTROLS_LABEL_LENGTH, g_NameEntryCommandLabels[row]);
     }
 
     /* The footer icons, on the row after the last label (row is NAME_ENTRY_COMMAND_COUNT here). */
-    Menu_DrawPanelIcon(left + CONTROLS_LABEL_X, top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, 0, CONTROLS_ICON_FOOTER_V, GetClut(0, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
-    Menu_DrawPanelIcon(left + CONTROLS_LABEL_X + CONTROLS_ICON_STEP, top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, 1, CONTROLS_ICON_FOOTER_V, GetClut(0, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
-    Menu_DrawPanelIcon(left + CONTROLS_LABEL_X + 2 * CONTROLS_ICON_STEP, top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, 2, CONTROLS_ICON_FOOTER_V, GetClut(0, MENU_ICON_CLUT_Y),
-                       CONTROLS_ICON_SHADE);
-    Menu_DrawPanelIcon(left + CONTROLS_LABEL_X + 3 * CONTROLS_ICON_STEP, top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, 3, CONTROLS_ICON_FOOTER_V, GetClut(0, MENU_ICON_CLUT_Y),
-                       CONTROLS_ICON_SHADE);
+    Menu_DrawPanelIcon(left + CONTROLS_LABEL_X, top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, 0,
+                       CONTROLS_ICON_FOOTER_V, GetClut(0, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
+    Menu_DrawPanelIcon(left + CONTROLS_LABEL_X + CONTROLS_ICON_STEP, top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y,
+                       1, CONTROLS_ICON_FOOTER_V, GetClut(0, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
+    Menu_DrawPanelIcon(left + CONTROLS_LABEL_X + 2 * CONTROLS_ICON_STEP,
+                       top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, 2, CONTROLS_ICON_FOOTER_V,
+                       GetClut(0, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
+    Menu_DrawPanelIcon(left + CONTROLS_LABEL_X + 3 * CONTROLS_ICON_STEP,
+                       top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, 3, CONTROLS_ICON_FOOTER_V,
+                       GetClut(0, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
 
     for (row = 0; row < CONTROLS_DOT_ROWS; row++) {
         for (column = 0; column < CONTROLS_DOT_COLUMNS; column++) {
-            UI_TextDrawString(left + column * CONTROLS_DOT_STEP + CONTROLS_DOT_X, top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, 0, 1, g_NameEntryGridDot);
+            UI_TextDrawString(left + column * CONTROLS_DOT_STEP + CONTROLS_DOT_X,
+                              top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, 0, 1, g_NameEntryGridDot);
         }
     }
 
     GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
 
-    Menu_DrawPanelIcon(left + CONTROLS_BUTTON_X, top + CONTROLS_ROW_Y, CONTROLS_ICON_OK, CONTROLS_ICON_BUTTONS_V, GetClut(CONTROLS_BUTTON_CLUT_X, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
-    Menu_DrawPanelIcon(left + CONTROLS_BUTTON_X, top + CONTROLS_ROW_Y + CONTROLS_ROW_HEIGHT, CONTROLS_ICON_DEL, CONTROLS_ICON_BUTTONS_V, GetClut(CONTROLS_BUTTON_CLUT_X, MENU_ICON_CLUT_Y),
-                       CONTROLS_ICON_SHADE);
-    Menu_DrawPanelIcon(left + CONTROLS_BUTTON_X, top + CONTROLS_ROW_Y + 2 * CONTROLS_ROW_HEIGHT, CONTROLS_ICON_NEXT, CONTROLS_ICON_BUTTONS_V, GetClut(CONTROLS_BUTTON_CLUT_X, MENU_ICON_CLUT_Y),
-                       CONTROLS_ICON_SHADE);
-    Menu_DrawPanelIcon(left + CONTROLS_BUTTON_X, top + CONTROLS_ROW_Y + 3 * CONTROLS_ROW_HEIGHT, CONTROLS_ICON_BACK, CONTROLS_ICON_BUTTONS_V, GetClut(CONTROLS_BUTTON_CLUT_X, MENU_ICON_CLUT_Y),
-                       CONTROLS_ICON_SHADE);
-    Menu_DrawPanelIcon(left + CONTROLS_PAIR_X, top + CONTROLS_FOOTER_Y, CONTROLS_ICON_PAIR_FIRST, CONTROLS_ICON_PAIR_V, GetClut(0, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
-    Menu_DrawPanelIcon(left + CONTROLS_PAIR_X + CONTROLS_ICON_STEP, top + CONTROLS_FOOTER_Y, CONTROLS_ICON_PAIR_SECOND, CONTROLS_ICON_PAIR_V, GetClut(0, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
+    Menu_DrawPanelIcon(left + CONTROLS_BUTTON_X, top + CONTROLS_ROW_Y, CONTROLS_ICON_OK, CONTROLS_ICON_BUTTONS_V,
+                       GetClut(CONTROLS_BUTTON_CLUT_X, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
+    Menu_DrawPanelIcon(left + CONTROLS_BUTTON_X, top + CONTROLS_ROW_Y + CONTROLS_ROW_HEIGHT, CONTROLS_ICON_DEL,
+                       CONTROLS_ICON_BUTTONS_V, GetClut(CONTROLS_BUTTON_CLUT_X, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
+    Menu_DrawPanelIcon(left + CONTROLS_BUTTON_X, top + CONTROLS_ROW_Y + 2 * CONTROLS_ROW_HEIGHT, CONTROLS_ICON_NEXT,
+                       CONTROLS_ICON_BUTTONS_V, GetClut(CONTROLS_BUTTON_CLUT_X, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
+    Menu_DrawPanelIcon(left + CONTROLS_BUTTON_X, top + CONTROLS_ROW_Y + 3 * CONTROLS_ROW_HEIGHT, CONTROLS_ICON_BACK,
+                       CONTROLS_ICON_BUTTONS_V, GetClut(CONTROLS_BUTTON_CLUT_X, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
+    Menu_DrawPanelIcon(left + CONTROLS_PAIR_X, top + CONTROLS_FOOTER_Y, CONTROLS_ICON_PAIR_FIRST, CONTROLS_ICON_PAIR_V,
+                       GetClut(0, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
+    Menu_DrawPanelIcon(left + CONTROLS_PAIR_X + CONTROLS_ICON_STEP, top + CONTROLS_FOOTER_Y, CONTROLS_ICON_PAIR_SECOND,
+                       CONTROLS_ICON_PAIR_V, GetClut(0, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
 
     UI_SpriteDrawRun(left, top, g_NameEntryControlsFrame, 0);
 }

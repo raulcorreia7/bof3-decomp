@@ -15,7 +15,8 @@ MATCH void Scene_WyndiaCastleRun(void) {
             if (g_ScriptVars[0] == 0x08) {
                 g_ScenarioState.sub_step = 2;
                 SYS_SetFlag(g_SceneFlags, 0x3E);
-                Game_RequestAreaChange(AREA_ID_WYNDIA_CASTLE, TO_COORD(30), TO_COORD(39), AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_WYNDIA_CASTLE, TO_COORD(30), TO_COORD(39),
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP);
             }
             break;
         case 2:
@@ -29,7 +30,8 @@ MATCH void Scene_WyndiaCastleRun(void) {
                 g_ScenarioState.sub_step = 4;
                 g_ScenarioState.timer    = 180;
                 g_AreaDrawFlags          = 0;
-                Game_RequestAreaChange(AREA_ID_WYNDIA_CASTLE, TO_COORD_HALF(89), TO_COORD(16), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                Game_RequestAreaChange(AREA_ID_WYNDIA_CASTLE, TO_COORD_HALF(89), TO_COORD(16),
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             }
             break;
         case 4:

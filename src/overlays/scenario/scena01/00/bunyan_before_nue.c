@@ -69,7 +69,8 @@ MATCH void Scene_RunBunyanRaid(void) {
                 g_SaveData.characters[g_CharSlot[CHAR_ID_REI]].party_flags &= ~PARTY_FLAG_JOINED;
                 Game_ScenarioDispatch(0);
                 SYS_SetFlag(g_SceneFlags, 5);
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, TO_COORD(0x32), TO_COORD(0x12), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, TO_COORD(0x32), TO_COORD(0x12),
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             }
             break;
         case 16:

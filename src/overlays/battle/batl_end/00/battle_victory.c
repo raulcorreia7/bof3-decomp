@@ -156,7 +156,8 @@ MATCH static void Battle_OpenLevelUpPanel(void) {
     }
     func_801DE9A8((g_Battle.selection - 1) & BYTE_MASK);
     g_Battle.level       = g_SaveData.characters[g_Battle.cursor.gene.column].level;
-    g_Battle.level_shown = g_SaveData.characters[g_Battle.cursor.gene.column].level + Battle_GetLevelUpGain(g_Battle.cursor.gene.column, 0);
+    g_Battle.level_shown = g_SaveData.characters[g_Battle.cursor.gene.column].level +
+                           Battle_GetLevelUpGain(g_Battle.cursor.gene.column, 0);
     sprintf((char*)D_801490F8, D_801EEC04, g_Battle.level_shown);
     g_BattleEventSlots[0].payload = UI_MessageGetText(7);
     for (i = 1; i < 7; i++) {
@@ -258,7 +259,8 @@ MATCH static s32 Battle_HasMidasStone(void) {
 
     for (slot = 0; slot < g_Battle.party_count; slot++) {
         if (Battle_SlotIsBlocked(slot) == 0) {
-            if ((g_Game.members[slot].chr.equip.accessories[0] == ACCESSORY_MIDAS_STONE) || (g_Game.members[slot].chr.equip.accessories[1] == ACCESSORY_MIDAS_STONE)) {
+            if ((g_Game.members[slot].chr.equip.accessories[0] == ACCESSORY_MIDAS_STONE) ||
+                (g_Game.members[slot].chr.equip.accessories[1] == ACCESSORY_MIDAS_STONE)) {
                 return 1;
             }
         }
@@ -312,13 +314,17 @@ MATCH static void Battle_GrantQueuedItems(void) {
 }
 
 /* D_801F0C98 */
-Callback g_BattleVictoryStepHandlers[3]        = {Battle_DispatchVictoryExp, Battle_DispatchVictoryLevelUp, Battle_DispatchVictoryRewards};
+Callback g_BattleVictoryStepHandlers[3]        = {Battle_DispatchVictoryExp, Battle_DispatchVictoryLevelUp,
+                                                  Battle_DispatchVictoryRewards};
 /* D_801F0CA4 */
-Callback g_BattleVictoryExpModeHandlers[5]     = {Battle_VictoryExpSplit, Battle_VictoryExpPanel, Battle_AdvanceUIModeOnPress, Battle_VictoryExpGive, Battle_WaitVictoryLoad};
+Callback g_BattleVictoryExpModeHandlers[5]     = {Battle_VictoryExpSplit, Battle_VictoryExpPanel,
+                                                  Battle_AdvanceUIModeOnPress, Battle_VictoryExpGive,
+                                                  Battle_WaitVictoryLoad};
 /* D_801F0CB8 */
 Callback g_BattleVictoryLevelUpModeHandlers[2] = {Battle_NextLevelUpMember, Battle_OpenLevelUpPanel};
 /* D_801F0CC0 */
-Callback g_BattleVictoryRewardsModeHandlers[4] = {Battle_EndVictoryScreen, Battle_VictoryRewardsWait, Battle_PayRewardZenny, Battle_GrantQueuedItems};
+Callback g_BattleVictoryRewardsModeHandlers[4] = {Battle_EndVictoryScreen, Battle_VictoryRewardsWait,
+                                                  Battle_PayRewardZenny, Battle_GrantQueuedItems};
 
 /* D_801F0CD0 */
 char g_BattleZennyUnitText[4] = "`";

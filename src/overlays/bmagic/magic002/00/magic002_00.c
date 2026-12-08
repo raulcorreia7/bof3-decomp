@@ -7,15 +7,17 @@
 MATCH void BMagic_OrbSpawn(void) {
     u32 index;
 
-    index                                            = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 1) & BYTE_MASK;
-    g_BattleEffects[index].header.mode               = 0;
-    g_BattleEffects[index].vars[0]                   = TO_COORD(g_Game.members[0].screen_x.signed_value);
-    g_BattleEffects[index].vars[1]                   = TO_COORD(g_Game.members[0].screen_y.signed_value);
-    g_BattleEffects[index].vars[2]                   = 0;
-    g_BattleEffects[index].vars[3]                   = 40;
-    g_BattleEffects[index].arg.count                 = 0;
-    g_BattleEffects[index].vars[4]                   = ((g_Battle.selected_actor->screen_x.signed_value - g_Game.members[0].screen_x.signed_value) << 16) / 10;
-    g_BattleEffects[index].vars[5]                   = ((g_Battle.selected_actor->screen_y.signed_value - g_Game.members[0].screen_y.signed_value) << 16) / 10;
+    index                              = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 1) & BYTE_MASK;
+    g_BattleEffects[index].header.mode = 0;
+    g_BattleEffects[index].vars[0]     = TO_COORD(g_Game.members[0].screen_x.signed_value);
+    g_BattleEffects[index].vars[1]     = TO_COORD(g_Game.members[0].screen_y.signed_value);
+    g_BattleEffects[index].vars[2]     = 0;
+    g_BattleEffects[index].vars[3]     = 40;
+    g_BattleEffects[index].arg.count   = 0;
+    g_BattleEffects[index].vars[4] =
+        ((g_Battle.selected_actor->screen_x.signed_value - g_Game.members[0].screen_x.signed_value) << 16) / 10;
+    g_BattleEffects[index].vars[5] =
+        ((g_Battle.selected_actor->screen_y.signed_value - g_Game.members[0].screen_y.signed_value) << 16) / 10;
     g_BattleEffects[index].target_index.target_index = 0x100;
     g_BattleEffects[index].script_pc                 = 0x100;
     D_801EC2E0->target.effect                        = &g_BattleEffects[index];
@@ -52,7 +54,8 @@ MATCH void BMagic_OrbFly(void) {
     member->arg.count++;
     member->vars[1] += member->vars[5];
     draw = SELF(PartyMember);
-    BMagic_OrbDrawSphere(draw->vars[0] >> 16, draw->vars[1] >> 16, (draw->vars[3] << 15) >> 16, draw->vars[2], draw->rotation_angle, draw->script_pc);
+    BMagic_OrbDrawSphere(draw->vars[0] >> 16, draw->vars[1] >> 16, (draw->vars[3] << 15) >> 16, draw->vars[2],
+                         draw->rotation_angle, draw->script_pc);
     if (SELF(PartyMember)->arg.count >= 0xB) {
         SELF(PartyMember)->header.mode++;
     }
@@ -69,7 +72,8 @@ MATCH void BMagic_OrbDissolve(void) {
     member->script_pc -= 8;
     member->vars[2] += 0x20;
     draw = SELF(PartyMember);
-    BMagic_OrbDrawSphere(draw->vars[0] >> 16, draw->vars[1] >> 16, (draw->vars[3] << 15) >> 16, draw->vars[2], draw->rotation_angle, draw->script_pc);
+    BMagic_OrbDrawSphere(draw->vars[0] >> 16, draw->vars[1] >> 16, (draw->vars[3] << 15) >> 16, draw->vars[2],
+                         draw->rotation_angle, draw->script_pc);
     if (SELF(PartyMember)->arg.count >= 0x29) {
         Effect_Reset();
     }
@@ -94,7 +98,8 @@ MATCH static void BMagic_OrbDrawStar(s32 x, s32 y, u16 radius, s32 phase) {
     for (i = 0; i < 2; i++) {
         prim = GFX_CURSOR(POLY_F3);
         SetPolyF3(prim);
-        setXY3(prim, points[i].vx, points[i].vy, points[i + 2].vx, points[i + 2].vy, points[i + 4].vx, points[i + 4].vy);
+        setXY3(prim, points[i].vx, points[i].vy, points[i + 2].vx, points[i + 2].vy, points[i + 4].vx,
+               points[i + 4].vy);
         setRGB0(prim, 0xFF, 0xFF, 0);
         PSX_SET_SEMI_TRANSPARENT(prim);
         GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_F3));
@@ -214,7 +219,8 @@ MATCH static void BMagic_OrbDrawSphere(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s
 
             prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
-            setXY4(prim, x0 + centre.vx + quad_x[0], y0 + centre.vy + quad_y[0], x0 + centre.vx + quad_x[1], y0 + centre.vy + quad_y[1], x0 + centre.vx + quad_x[2], y0 + centre.vy + quad_y[2],
+            setXY4(prim, x0 + centre.vx + quad_x[0], y0 + centre.vy + quad_y[0], x0 + centre.vx + quad_x[1],
+                   y0 + centre.vy + quad_y[1], x0 + centre.vx + quad_x[2], y0 + centre.vy + quad_y[2],
                    x0 + centre.vx + quad_x[3], y0 + centre.vy + quad_y[3]);
             prim->r0 = prim->g0 = prev_light[j];
             prim->b0            = 0;
@@ -229,7 +235,8 @@ MATCH static void BMagic_OrbDrawSphere(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s
 
             prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
-            setXY4(prim, x0 + centre.vx + quad_x[0], y0 - centre.vy - quad_y[0], x0 + centre.vx + quad_x[1], y0 - centre.vy - quad_y[1], x0 + centre.vx + quad_x[2], y0 - centre.vy - quad_y[2],
+            setXY4(prim, x0 + centre.vx + quad_x[0], y0 - centre.vy - quad_y[0], x0 + centre.vx + quad_x[1],
+                   y0 - centre.vy - quad_y[1], x0 + centre.vx + quad_x[2], y0 - centre.vy - quad_y[2],
                    x0 + centre.vx + quad_x[3], y0 - centre.vy - quad_y[3]);
             prim->r0 = prim->g0 = prev_mirror[j];
             prim->b0            = 0;

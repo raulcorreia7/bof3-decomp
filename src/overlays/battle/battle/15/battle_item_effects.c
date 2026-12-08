@@ -8,9 +8,11 @@ MATCH void Battle_ApplyQueuedHit(void) {
     u16 action_word;
 
     if (BATTLER_IS_PLAYER(g_Battle.target)) {
-        g_Game.members[g_Battle.target].u.turn.target_flags |= BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED | BATTLE_HIT_AP_LANDED;
+        g_Game.members[g_Battle.target].u.turn.target_flags |=
+            BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED | BATTLE_HIT_AP_LANDED;
     } else {
-        ENEMY_COMBATANT(g_Battle.target).turn.target_flags |= BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED | BATTLE_HIT_AP_LANDED;
+        ENEMY_COMBATANT(g_Battle.target).turn.target_flags |=
+            BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED | BATTLE_HIT_AP_LANDED;
     }
 
     if (g_Battle.action_type != BATTLE_ACTION_ABILITY || g_Battle.action_id != ABILITY_MEDITATION) {
@@ -61,15 +63,19 @@ MATCH void Battle_ApplyQueuedHit(void) {
                 if (g_Battle.target_record->hp_change < g_Game.members[g_Battle.target].chr.hp) {
                     g_Game.members[g_Battle.target].chr.hp -= g_Battle.target_record->hp_change;
                 } else {
-                    if (g_Battle.target_record->hp_change - g_Game.members[g_Battle.target].chr.hp < g_Game.members[g_Battle.target].chr.willpower) {
-                        if (!(g_Game.members[g_Battle.target].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED) &&
+                    if (g_Battle.target_record->hp_change - g_Game.members[g_Battle.target].chr.hp <
+                        g_Game.members[g_Battle.target].chr.willpower) {
+                        if (!(g_Game.members[g_Battle.target].u.turn.action_flags.value &
+                              BATTLER_ACTION_DRAGON_FORM_QUEUED) &&
                             !(g_Game.members[g_Battle.target].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
-                            g_Game.members[g_Battle.target].u.turn.damage_flags.value |= BATTLER_DAMAGE_WILLPOWER_SURVIVED;
+                            g_Game.members[g_Battle.target].u.turn.damage_flags.value |=
+                                BATTLER_DAMAGE_WILLPOWER_SURVIVED;
                         }
                     }
                     g_Game.members[g_Battle.target].chr.hp = 0;
                 }
-            } else if (g_Game.members[g_Battle.target].chr.hp - g_Battle.target_record->hp_change < g_Game.members[g_Battle.target].chr.stats.max_hp) {
+            } else if (g_Game.members[g_Battle.target].chr.hp - g_Battle.target_record->hp_change <
+                       g_Game.members[g_Battle.target].chr.stats.max_hp) {
                 g_Game.members[g_Battle.target].chr.hp -= g_Battle.target_record->hp_change;
             } else {
                 g_Game.members[g_Battle.target].chr.hp = g_Game.members[g_Battle.target].chr.stats.max_hp;
@@ -83,7 +89,8 @@ MATCH void Battle_ApplyQueuedHit(void) {
                 } else {
                     ENEMY_COMBATANT(g_Battle.target).hp = 0;
                 }
-            } else if (ENEMY_COMBATANT(g_Battle.target).hp - g_Battle.target_record->hp_change < ENEMY_COMBATANT(g_Battle.target).stats.max_hp) {
+            } else if (ENEMY_COMBATANT(g_Battle.target).hp - g_Battle.target_record->hp_change <
+                       ENEMY_COMBATANT(g_Battle.target).stats.max_hp) {
                 ENEMY_COMBATANT(g_Battle.target).hp -= g_Battle.target_record->hp_change;
             } else {
                 ENEMY_COMBATANT(g_Battle.target).hp = ENEMY_COMBATANT(g_Battle.target).stats.max_hp;
@@ -105,7 +112,8 @@ MATCH void Battle_ApplyQueuedHit(void) {
                 } else {
                     g_Game.members[g_Battle.target].chr.ap = 0;
                 }
-            } else if (g_Game.members[g_Battle.target].chr.ap - g_Battle.target_record->ap_change < g_Game.members[g_Battle.target].chr.stats.max_ap) {
+            } else if (g_Game.members[g_Battle.target].chr.ap - g_Battle.target_record->ap_change <
+                       g_Game.members[g_Battle.target].chr.stats.max_ap) {
                 g_Game.members[g_Battle.target].chr.ap -= g_Battle.target_record->ap_change;
             } else {
                 g_Game.members[g_Battle.target].chr.ap = g_Game.members[g_Battle.target].chr.stats.max_ap;
@@ -119,7 +127,8 @@ MATCH void Battle_ApplyQueuedHit(void) {
                 } else {
                     ENEMY_COMBATANT(g_Battle.target).ap = 0;
                 }
-            } else if (ENEMY_COMBATANT(g_Battle.target).ap - g_Battle.target_record->ap_change < ENEMY_COMBATANT(g_Battle.target).stats.max_hp) {
+            } else if (ENEMY_COMBATANT(g_Battle.target).ap - g_Battle.target_record->ap_change <
+                       ENEMY_COMBATANT(g_Battle.target).stats.max_hp) {
                 /* Retail compares the AP overflow against max_hp, not max_ap. */
                 ENEMY_COMBATANT(g_Battle.target).ap -= g_Battle.target_record->ap_change;
             } else {
@@ -235,7 +244,7 @@ MATCH static void Battle_CastWhelpBreath(void) {
         Battle_MarkDamageApplied();
         ((BattlePanelTask*)g_Battle.target_record)->x.signed_value = 9999;
     } else {
-        value                                                      = Battle_RollHPDamage(3) - ENEMY_COMBATANT(g_Battle.target).stats.defense;
+        value = Battle_RollHPDamage(3) - ENEMY_COMBATANT(g_Battle.target).stats.defense;
         ((BattlePanelTask*)g_Battle.target_record)->x.signed_value = value;
     }
     panel = (BattlePanelTask*)g_Battle.target_record;
@@ -397,15 +406,21 @@ MATCH static void Battle_DrainHP(void) {
         }
         g_Battle.action->drain_flags = 1;
         if (g_Battle.active_battler < 3) {
-            if (g_Game.members[g_Battle.active_battler].chr.stats.max_hp < g_Game.members[g_Battle.active_battler].chr.hp + g_Battle.target_record->hp_change) {
+            if (g_Game.members[g_Battle.active_battler].chr.stats.max_hp <
+                g_Game.members[g_Battle.active_battler].chr.hp + g_Battle.target_record->hp_change) {
                 g_Battle.action->drain_flags |= 4;
             }
-            gained = Char_AddPoints(&g_Game.members[g_Battle.active_battler].chr.hp, g_Game.members[g_Battle.active_battler].chr.stats.max_hp, g_Battle.target_record->hp_change);
+            gained = Char_AddPoints(&g_Game.members[g_Battle.active_battler].chr.hp,
+                                    g_Game.members[g_Battle.active_battler].chr.stats.max_hp,
+                                    g_Battle.target_record->hp_change);
         } else {
-            if (ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp < ENEMY_COMBATANT(g_Battle.active_battler).hp + g_Battle.target_record->hp_change) {
+            if (ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp <
+                ENEMY_COMBATANT(g_Battle.active_battler).hp + g_Battle.target_record->hp_change) {
                 g_Battle.action->drain_flags |= 4;
             }
-            gained = Char_AddPoints(&ENEMY_COMBATANT(g_Battle.active_battler).hp, ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp, g_Battle.target_record->hp_change);
+            gained = Char_AddPoints(&ENEMY_COMBATANT(g_Battle.active_battler).hp,
+                                    ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp,
+                                    g_Battle.target_record->hp_change);
         }
         Battle_QueueAction(-gained, g_BattleActiveBattler_nv);
         g_Battle.action->drain_flags = 0;
@@ -434,15 +449,21 @@ MATCH void Battle_DrainAP(void) {
         g_Battle.action->drain_flags         = 2;
         g_Battle.target_record->target_flags = 2;
         if (g_Battle.active_battler < 3) {
-            if (g_Game.members[g_Battle.active_battler].chr.stats.max_ap < g_Game.members[g_Battle.active_battler].chr.ap + g_Battle.target_record->ap_change) {
+            if (g_Game.members[g_Battle.active_battler].chr.stats.max_ap <
+                g_Game.members[g_Battle.active_battler].chr.ap + g_Battle.target_record->ap_change) {
                 g_Battle.action->drain_flags |= 8;
             }
-            gained = Char_AddPoints(&g_Game.members[g_Battle.active_battler].chr.ap, g_Game.members[g_Battle.active_battler].chr.stats.max_ap, g_Battle.target_record->ap_change);
+            gained = Char_AddPoints(&g_Game.members[g_Battle.active_battler].chr.ap,
+                                    g_Game.members[g_Battle.active_battler].chr.stats.max_ap,
+                                    g_Battle.target_record->ap_change);
         } else {
-            if (ENEMY_COMBATANT(g_Battle.active_battler).stats.max_ap < ENEMY_COMBATANT(g_Battle.active_battler).ap + g_Battle.target_record->ap_change) {
+            if (ENEMY_COMBATANT(g_Battle.active_battler).stats.max_ap <
+                ENEMY_COMBATANT(g_Battle.active_battler).ap + g_Battle.target_record->ap_change) {
                 g_Battle.action->drain_flags |= 8;
             }
-            gained = Char_AddPoints(&ENEMY_COMBATANT(g_Battle.active_battler).ap, ENEMY_COMBATANT(g_Battle.active_battler).stats.max_ap, g_Battle.target_record->ap_change);
+            gained = Char_AddPoints(&ENEMY_COMBATANT(g_Battle.active_battler).ap,
+                                    ENEMY_COMBATANT(g_Battle.active_battler).stats.max_ap,
+                                    g_Battle.target_record->ap_change);
         }
         Battle_QueueActionEffect(-gained, g_BattleActiveBattler_nv);
         g_Battle.action->drain_flags = 0;
@@ -534,24 +555,34 @@ MATCH static void Battle_ReviveFullHP(void) {
 }
 
 /* D_800B45E0 */
-static u8 g_BattleItemEffectIds[96]      = {0x00, 0x08, 0x08, 0x09, 0x0A, 0x0B, 0x0A, 0x14, 0x15, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x54, 0x2C, 0x2D, 0x2E, 0x7B, 0x00, 0x31, 0x32, 0x33,
-                                            0x34, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x61, 0x5F, 0x00, 0x55, 0x0C, 0x00, 0x00, 0x0A, 0x08, 0x55, 0x76, 0x00, 0x00, 0x00, 0x00, 0x00,
-                                            0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x4D, 0x08, 0x34, 0x09, 0x50, 0x2C, 0x4E, 0x7D, 0x4E, 0x4F, 0x4D, 0x08, 0x0D, 0x50, 0x4E, 0x14,
-                                            0x7D, 0x52, 0x53, 0x4F, 0x54, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x55, 0x00, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00};
+static u8 g_BattleItemEffectIds[96] = {
+    0x00, 0x08, 0x08, 0x09, 0x0A, 0x0B, 0x0A, 0x14, 0x15, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x54,
+    0x2C, 0x2D, 0x2E, 0x7B, 0x00, 0x31, 0x32, 0x33, 0x34, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x61, 0x5F, 0x00, 0x55, 0x0C, 0x00, 0x00, 0x0A, 0x08, 0x55, 0x76, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x4D, 0x08, 0x34, 0x09, 0x50, 0x2C, 0x4E, 0x7D,
+    0x4E, 0x4F, 0x4D, 0x08, 0x0D, 0x50, 0x4E, 0x14, 0x7D, 0x52, 0x53, 0x4F, 0x54, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x55, 0x00, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_800B4640 */
-static u8 g_BattleWeaponEffectIds[92]    = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x36, 0x00, 0x00, 0x00, 0x37,
-                                            0x00, 0x2E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x38, 0x34, 0x39, 0x00, 0x3A, 0x3B, 0x1C, 0x00, 0x00, 0x00, 0x00, 0x00,
-                                            0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x3C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                                            0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+static u8 g_BattleWeaponEffectIds[92] = {
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x36,
+    0x00, 0x00, 0x00, 0x37, 0x00, 0x2E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x38, 0x34, 0x39, 0x00,
+    0x3A, 0x3B, 0x1C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x3C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_800B469C */
-static u8 g_BattleArmorEffectIds[72]     = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                                            0x00, 0x00, 0x00, 0x3D, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                                            0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x17, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+static u8 g_BattleArmorEffectIds[72] = {
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x3D, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x17, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_800B46E4 */
-static u8 g_BattleAccessoryEffectIds[40] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                                            0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+static u8 g_BattleAccessoryEffectIds[40] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                                            0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                                            0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                                            0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_800B470C */
-u8*       g_BattleCategoryEffectIds[4]   = {g_BattleItemEffectIds, g_BattleWeaponEffectIds, g_BattleArmorEffectIds, g_BattleAccessoryEffectIds};
+u8*       g_BattleCategoryEffectIds[4]   = {g_BattleItemEffectIds, g_BattleWeaponEffectIds, g_BattleArmorEffectIds,
+                                            g_BattleAccessoryEffectIds};
 /* D_800B471C */
 Callback  g_BattleItemEffects[130]       = {Battle_DealNoDamage,
                                             func_8009DAB4,

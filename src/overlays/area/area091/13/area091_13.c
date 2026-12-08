@@ -46,7 +46,8 @@ MATCH void Area_AnswerMasterFarewell_801F2D28(void) {
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
 MATCH void func_801F2DB0(void) {
-    if (*g_SaveData.party.order[PARTY_ORDER_FIELD] != CHAR_ID_PECO && *g_SaveData.party.order[PARTY_ORDER_FIELD] != CHAR_ID_TEEPO) {
+    if (*g_SaveData.party.order[PARTY_ORDER_FIELD] != CHAR_ID_PECO &&
+        *g_SaveData.party.order[PARTY_ORDER_FIELD] != CHAR_ID_TEEPO) {
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
         return;
     }
@@ -113,7 +114,8 @@ MATCH static void func_801F2ED4(u16 radius, u16 color) {
         prim = GFX_CURSOR(POLY_G3);
         setPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &p, &otz);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &p, &otz);
         setRGB0(prim, color, color, 0);
         setRGB1(prim, 0, 0, 0);
         setRGB2(prim, 0, 0, 0);
@@ -225,8 +227,8 @@ MATCH void func_801F3318(void) {
     entry                           = (u16*)Area_PaletteAddr((SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT, srow);
     entry[SELF(Actor)->param.value] = color_a;
 
-    palette                              = Area_PaletteAddr(work, (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW);
-    entry                                = (u16*)Area_PaletteAddr((SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT, palette);
+    palette = Area_PaletteAddr(work, (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW);
+    entry   = (u16*)Area_PaletteAddr((SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT, palette);
     entry[31 - SELF(Actor)->param.value] = color_b;
     if (SELF(Actor)->counter == 0) {
         SELF(Actor)->counter = 2;
@@ -294,7 +296,8 @@ MATCH void func_801F35F4(void) {
             SetLineF2(line);
             PSX_SET_SEMI_TRANSPARENT(line);
             setRGB0(line, shade / 2, shade / 2, shade);
-            setXY0(line, g_ScratchPad.screen[0] + ((rsin(i << 6) * radius) >> 14), g_ScratchPad.screen[1] + ((rcos(i << 6) * radius) >> 15));
+            setXY0(line, g_ScratchPad.screen[0] + ((rsin(i << 6) * radius) >> 14),
+                   g_ScratchPad.screen[1] + ((rcos(i << 6) * radius) >> 15));
             line->x1 = g_ScratchPad.screen[0] + ((rsin((i + 1) << 6) * radius) >> 14);
             line->y1 = g_ScratchPad.screen[1] + ((rcos((i + 1) << 6) * radius) >> 15);
             Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(LINE_F2));
@@ -304,8 +307,12 @@ MATCH void func_801F35F4(void) {
             SetTile1(tile);
             PSX_SET_SEMI_TRANSPARENT(tile);
             setRGB0(tile, shade, shade, shade);
-            setXY0(tile, g_ScratchPad.screen[0] + ((rsin((i << 8) + ((g_FrameCount << 4) & BYTE_MASK) * D_801F3BA4[ring]) * radius) >> 13),
-                   g_ScratchPad.screen[1] + ((rcos((i << 8) + ((g_FrameCount << 4) & BYTE_MASK) * D_801F3BA4[ring]) * radius) >> 14) - radius / 2);
+            setXY0(tile,
+                   g_ScratchPad.screen[0] +
+                       ((rsin((i << 8) + ((g_FrameCount << 4) & BYTE_MASK) * D_801F3BA4[ring]) * radius) >> 13),
+                   g_ScratchPad.screen[1] +
+                       ((rcos((i << 8) + ((g_FrameCount << 4) & BYTE_MASK) * D_801F3BA4[ring]) * radius) >> 14) -
+                       radius / 2);
             Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(TILE_1));
         }
     }

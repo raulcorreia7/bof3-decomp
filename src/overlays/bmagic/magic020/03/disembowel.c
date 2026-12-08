@@ -233,7 +233,8 @@ MATCH static void Effect_End(void) {
 }
 
 /* func_801EF894 */
-MATCH static void BMagic_DisembowelShadowUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_RUNNING(BMagicDisembowelShadowStepHandlers, s_BMagicDisembowelShadowStepHandlers)}
+MATCH static void BMagic_DisembowelShadowUpdate(void){
+    BMAGIC_DISPATCH_STEPS_GRID_IF_RUNNING(BMagicDisembowelShadowStepHandlers, s_BMagicDisembowelShadowStepHandlers)}
 
 /* func_801EF928 */
 MATCH static void BMagic_DisembowelShadowStart(void) {
@@ -349,14 +350,19 @@ MATCH static void BMagic_DisembowelDrawFlash(void) {
 }
 
 /* D_801EEC1C */
-static const BMagicDisembowelLeadStepHandlers   s_BMagicDisembowelLeadStepHandlers   = {{BMagic_DisembowelLeadStart, BMagic_DisembowelLeadApproach, BMagic_DisembowelLeadPose,
-                                                                                         BMagic_DisembowelLeadWaitSlashes, BMagic_DisembowelLeadDim, BMagic_DisembowelLeadFade,
-                                                                                         BMagic_DisembowelLeadBrighten, Effect_End}};
+static const BMagicDisembowelLeadStepHandlers s_BMagicDisembowelLeadStepHandlers = {
+    {BMagic_DisembowelLeadStart, BMagic_DisembowelLeadApproach, BMagic_DisembowelLeadPose,
+     BMagic_DisembowelLeadWaitSlashes, BMagic_DisembowelLeadDim, BMagic_DisembowelLeadFade,
+     BMagic_DisembowelLeadBrighten, Effect_End}
+};
 /* D_801EEC3C */
-static const BMagicDisembowelShadowStepHandlers s_BMagicDisembowelShadowStepHandlers = {{BMagic_DisembowelShadowStart, BMagic_DisembowelShadowApproach, Effect_End_801EFAD4}};
+static const BMagicDisembowelShadowStepHandlers s_BMagicDisembowelShadowStepHandlers = {
+    {BMagic_DisembowelShadowStart, BMagic_DisembowelShadowApproach, Effect_End_801EFAD4}
+};
 
 /* D_801EFEB8 */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_DisembowelLeadUpdate, BMagic_DisembowelShadowUpdate, BMagic_DisembowelSlashRun};
+Callback g_BMagicEffectModeHandlers[3] = {BMagic_DisembowelLeadUpdate, BMagic_DisembowelShadowUpdate,
+                                          BMagic_DisembowelSlashRun};
 
 /* D_801EFEC4 */
 u8 g_BMagicDisembowelSlashSheets[8] = {0, 1, 1, 2, 3, 4, 5, 5};

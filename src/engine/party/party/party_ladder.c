@@ -47,8 +47,10 @@ MATCH void Party_LadderUpLeave(void) {
 /* func_801B79F8 */
 MATCH void Party_LadderUpEnter(void) {
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) - 0x200;
-    SELF(Actor)->pos.x.fixed -= g_FacingOffsets[SELF(Actor)->direction].x * ((SELF(Actor)->voice_flags.scene_flag + 1) << 5);
-    SELF(Actor)->pos.y.fixed -= g_FacingOffsets[SELF(Actor)->direction].y * ((SELF(Actor)->voice_flags.scene_flag + 1) << 5);
+    SELF(Actor)->pos.x.fixed -=
+        g_FacingOffsets[SELF(Actor)->direction].x * ((SELF(Actor)->voice_flags.scene_flag + 1) << 5);
+    SELF(Actor)->pos.y.fixed -=
+        g_FacingOffsets[SELF(Actor)->direction].y * ((SELF(Actor)->voice_flags.scene_flag + 1) << 5);
     if (SELF(Actor)->direction == FACING_LEFT) {
         Script_Request(0x3C);
     } else {
@@ -76,7 +78,8 @@ MATCH void Party_LadderUpClimb(void) {
     next = COORD_INT(SELF(Actor)->pos.z);
     next += 0x10;
     LOHU(COORD_INT(SELF(Actor)->pos.z)) = next;
-    if ((s16)next >= Area_HeightRead(D_80146264, D_80146268) - g_AreaClimbHeightOffsets[g_Game.current->chr.character_id]) {
+    if ((s16)next >=
+        Area_HeightRead(D_80146264, D_80146268) - g_AreaClimbHeightOffsets[g_Game.current->chr.character_id]) {
         Area_ClimbDismountBegin();
         SELF(Actor)->vars[1]++;
     } else {

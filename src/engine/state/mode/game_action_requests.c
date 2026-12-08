@@ -118,13 +118,15 @@ MATCH bool Game_RequestInteract(void) {
         Game_StartInteract(current & BYTE_MASK);
         return 1;
     }
-    if ((Area_TestCellCodeAhead(0x51) & BYTE_MASK) && (Game_ScenarioCall(SP_REF(u16, 0x0u), GAME_ENTITY_ENTRY_DATA) != 0)) {
+    if ((Area_TestCellCodeAhead(0x51) & BYTE_MASK) &&
+        (Game_ScenarioCall(SP_REF(u16, 0x0u), GAME_ENTITY_ENTRY_DATA) != 0)) {
         Actor_RequestRoute(SELF(Actor)->direction);
         ACTOR_CLEAR_STEP();
         return 1;
     }
     SELF(Actor)->direction = saved;
-    if (!((Area_TestCellCodeAhead(0x50) & BYTE_MASK) || (Area_TestCellCodeAhead(0x53) & BYTE_MASK) || (Area_TestCellCodeAhead(0x55) & BYTE_MASK) || (Area_TestCellCodeAhead(0x52) & BYTE_MASK))) {
+    if (!((Area_TestCellCodeAhead(0x50) & BYTE_MASK) || (Area_TestCellCodeAhead(0x53) & BYTE_MASK) ||
+          (Area_TestCellCodeAhead(0x55) & BYTE_MASK) || (Area_TestCellCodeAhead(0x52) & BYTE_MASK))) {
         return 0;
     }
     sel  = ((TileRun*)Actor_FindExamineRecord())->flags & 0xF;
@@ -168,7 +170,8 @@ MATCH bool func_801B6470(void) {
 
     if ((g_Game.flags & 0x4000) == 0 && (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) != 0xC) {
         if (LOHU(g_GameAreaId) != AREA_ID_DESERT_OF_DEATH_MAP) {
-            if ((func_801B6610(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)) & BYTE_MASK) != 0) {
+            if ((func_801B6610(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)) & BYTE_MASK) !=
+                0) {
                 return 0;
             }
             if ((g_Game.walk_flags & AREA_WALK_TRANSITION) != 0) {

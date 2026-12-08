@@ -29,7 +29,8 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
     s32  title_x;
     u8   scroll_shift;
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, task->v.items.dimmed, g_SaveData.window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT,
+                  task->v.items.dimmed, g_SaveData.window_style);
     first  = UI_ScrollList(&task->v.items.first, &scroll_y, &scroll_rows, (u8*)&task->u.list.scroll);
     y      = task->pos.vy + (s8)scroll_y;
     ids    = g_ItemCategoryIds[task->v.items.group] + first;
@@ -38,7 +39,11 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
         item = *ids;
         if (item != 0) {
             unusable = false;
-            if (task->v.items.dimmed != 0 || (Item_PassesTest(task->v.items.type, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_80148656]], task->v.items.group, item) & BYTE_MASK) == 0) {
+            if (task->v.items.dimmed != 0 ||
+                (Item_PassesTest(task->v.items.type,
+                                 g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_80148656]],
+                                 task->v.items.group, item) &
+                 BYTE_MASK) == 0) {
                 unusable = true;
             }
             dim         = unusable;
@@ -59,7 +64,8 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
             }
             if (row == task->flags + scroll_shift || row == task->v.items.cursor + scroll_shift) {
                 if (shade != UI_TEXT_DIM) {
-                    UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 26), UI_TEXT_DIM, task->v.items.group, *ids, held, true);
+                    UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 26), UI_TEXT_DIM, task->v.items.group, *ids, held,
+                                       true);
                 }
                 UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 24), shade, task->v.items.group, *ids, held, dim);
             } else {
@@ -71,18 +77,27 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
         y += 13;
     }
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, task->v.items.dimmed, g_SaveData.window_style);
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 146, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, task->v.items.dimmed, g_SaveData.window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT,
+                  task->v.items.dimmed, g_SaveData.window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 146, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT,
+                  task->v.items.dimmed, g_SaveData.window_style);
     title   = &g_MenuInventoryTitles[task->v.items.group];
     length  = Game_ReadCommand(*title);
     title_x = length * 4 - 78;
-    UI_TextDraw(task->pos.vx - title_x, task->pos.vy + 7, -(task->v.items.dimmed != 0) & UI_TEXT_DIM, MENU_LABEL_LENGTH, *title);
+    UI_TextDraw(task->pos.vx - title_x, task->pos.vy + 7, -(task->v.items.dimmed != 0) & UI_TEXT_DIM, MENU_LABEL_LENGTH,
+                *title);
     sprintf(g_UITextFormatBuffer, g_MenuInventoryCountFormat, Item_CountHeld(task->v.items.group) & BYTE_MASK,
             task->v.items.group != ITEM_CATEGORY_VITAL ? INV_SLOTS_PER_CATEGORY : INV_VITAL_ITEM_SLOTS);
-    UI_TextDrawGlyphString(task->pos.vx + 85, task->pos.vy + 146, -(task->v.items.dimmed != 0) & UI_TEXT_DIM, g_UITextFormatBuffer);
+    UI_TextDrawGlyphString(task->pos.vx + 85, task->pos.vy + 146, -(task->v.items.dimmed != 0) & UI_TEXT_DIM,
+                           g_UITextFormatBuffer);
 
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->u.list.tabs & MENU_LIST_FLAG_TAB_2) ? g_MenuListTab2OnSprites : g_MenuListTab2OffSprites, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->u.list.tabs & MENU_LIST_FLAG_TAB_1) ? g_MenuInventoryTab1OnSprites : g_MenuInventoryTab1OffSprites, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy,
+                     (task->u.list.tabs & MENU_LIST_FLAG_TAB_2) ? g_MenuListTab2OnSprites : g_MenuListTab2OffSprites,
+                     UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy,
+                     (task->u.list.tabs & MENU_LIST_FLAG_TAB_1) ? g_MenuInventoryTab1OnSprites
+                                                                : g_MenuInventoryTab1OffSprites,
+                     UI_SPRITE_ALT_PAGE);
     tabs = task->u.list.tabs;
     if ((tabs & MENU_LIST_FRAME_MASK) == 0) {
         task->u.list.tabs = 0;
@@ -115,6 +130,7 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
         UI_SpriteDraw(task->pos.vx + 144, task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
     }
 
-    UI_ListDrawScrollbar(g_ItemCategoryIds[task->v.items.group], task->v.items.first, task->pos.vx + 144, task->pos.vy + 24, 9,
-                         task->v.items.group != ITEM_CATEGORY_VITAL ? INV_SLOTS_PER_CATEGORY : INV_VITAL_ITEM_SLOTS, 116);
+    UI_ListDrawScrollbar(
+        g_ItemCategoryIds[task->v.items.group], task->v.items.first, task->pos.vx + 144, task->pos.vy + 24, 9,
+        task->v.items.group != ITEM_CATEGORY_VITAL ? INV_SLOTS_PER_CATEGORY : INV_VITAL_ITEM_SLOTS, 116);
 }

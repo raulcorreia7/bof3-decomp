@@ -19,25 +19,29 @@ MATCH void BMagic_CombustionInit(void) {
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 16;
     SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_COMBUSTION) & BYTE_MASK;
+    slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_COMBUSTION) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].arg.count    = 16;
     SELF(PartyMember)->param.timer += 1;
-    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_COMBUSTION) & BYTE_MASK;
+    slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_COMBUSTION) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.count    = 16;
     SELF(PartyMember)->param.timer += 1;
     /* Copies arena palette rows 26 and 2 into the work copy with STP set, then restores the first color of each. */
-    for (i = 0, dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW], src = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW]; i < AREA_PALETTE_COLORS; i++) {
+    for (i = 0, dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW],
+        src = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW];
+         i < AREA_PALETTE_COLORS; i++) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     {
         u16* row_dest;
         u16* row_src;
 
-        for (i = 0, row_dest = g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW], row_src = g_AreaPaletteArena[AREA_PALETTE_BMAGIC_ROW]; i < 16; i++) {
+        for (i = 0, row_dest = g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW],
+            row_src = g_AreaPaletteArena[AREA_PALETTE_BMAGIC_ROW];
+             i < 16; i++) {
             *row_dest++ = *row_src++ | PSX_COLOR_STP_BIT;
         }
     }
@@ -108,7 +112,7 @@ MATCH static void BMagic_CombustionActorFall(void) {
     if (--SELF(PartyMember)->arg.count == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         for (i = 0; i < 8; i++) {
-            slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_COMBUSTION) & BYTE_MASK;
+            slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_COMBUSTION) & BYTE_MASK;
             g_BattleEffects[slot].target.party = g_BattleEffectBattler;
             g_BattleEffects[slot].header.mode  = 2;
             g_BattleEffects[slot].param.timer  = i;
@@ -135,8 +139,8 @@ MATCH static void BMagic_CombustionActorSpawnWave(void) {
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x02));
-        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_COMBUSTION) & BYTE_MASK;
-        work                               = g_BattleEffectBattler;
+        slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_COMBUSTION) & BYTE_MASK;
+        work = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = 3;
         g_BattleEffects[slot].target.party = work;
         g_BattleEffectBattler->param.timer += 1;
@@ -234,18 +238,24 @@ MATCH void BMagic_DrawDarkRing(void) {
 
 /* func_801EFDEC */
 MATCH void BMagic_CombustionSparkUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicCombustionSparkStepHandlers, Effect_SetActorMatrix_801F0168, BMagic_CombustionDrawSpark);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicCombustionSparkStepHandlers, Effect_SetActorMatrix_801F0168,
+                                           BMagic_CombustionDrawSpark);
 }
 
 /* D_801F0D64 */
-static Callback s_BMagicCombustionActorStepHandlers[6] = {BMagic_CombustionActorPlace,     BMagic_CombustionActorFall, Effect_SwingCameraAngle,
-                                                          BMagic_CombustionActorSpawnWave, Effect_StartTint,           BMagic_CombustionActorFade};
+static Callback s_BMagicCombustionActorStepHandlers[6] = {
+    BMagic_CombustionActorPlace,     BMagic_CombustionActorFall, Effect_SwingCameraAngle,
+    BMagic_CombustionActorSpawnWave, Effect_StartTint,           BMagic_CombustionActorFade};
 
 /* D_801F0D7C */
-static Callback s_BMagicCombustionShadowStepHandlers[4] = {BMagic_CombustionShadowPlace, BMagic_CombustionShadowGrow, Effect_CountDownAndStep, Effect_TickOnTimerZero};
+static Callback s_BMagicCombustionShadowStepHandlers[4] = {BMagic_CombustionShadowPlace, BMagic_CombustionShadowGrow,
+                                                           Effect_CountDownAndStep, Effect_TickOnTimerZero};
 
 /* D_801F0D8C */
-static Callback s_BMagicCombustionSparkStepHandlers[3] = {BMagic_FireSparkPlace, BMagic_CombustionSparkFly, BMagic_CombustionSparkEnd};
+static Callback s_BMagicCombustionSparkStepHandlers[3] = {BMagic_FireSparkPlace, BMagic_CombustionSparkFly,
+                                                          BMagic_CombustionSparkEnd};
 
 /* D_801F0D98 */
-Callback g_BMagicCombustionWaveStepHandlers[5] = {BMagic_CombustionWavePlace, Effect_CountUpByTwoAndStep, BMagic_CombustionWaveWait, BMagic_CombustionWaveRise, BMagic_CombustionWaveEnd};
+Callback g_BMagicCombustionWaveStepHandlers[5] = {BMagic_CombustionWavePlace, Effect_CountUpByTwoAndStep,
+                                                  BMagic_CombustionWaveWait, BMagic_CombustionWaveRise,
+                                                  BMagic_CombustionWaveEnd};

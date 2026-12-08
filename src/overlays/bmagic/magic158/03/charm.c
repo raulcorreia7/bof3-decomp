@@ -20,7 +20,8 @@ static void BMagic_DispatchEffectMode(void);
 
 /* func_801EEF34 */
 MATCH void BMagic_CharmMoteRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicCharmMoteStepHandlers, BMagic_CharmMoteSetMatrix, BMagic_CharmMoteDraw);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicCharmMoteStepHandlers, BMagic_CharmMoteSetMatrix,
+                                           BMagic_CharmMoteDraw);
 }
 
 /* At the ticker's zero, places the effect half a cell from the battler by the angle byte 0x0B and starts its rise from a random tint row. */
@@ -34,11 +35,12 @@ MATCH static void BMagic_CharmMoteStart(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        angle_cell                     = &g_ScratchPad.cells.halves[2];
-        phase                          = SELF(PartyMember)->param.timer & 0xF;
-        *angle_cell                    = phase << 8;
+        angle_cell  = &g_ScratchPad.cells.halves[2];
+        phase       = SELF(PartyMember)->param.timer & 0xF;
+        *angle_cell = phase << 8;
         /* kept: (s16) types the rsin angle; without it GCC folds the two shifts and the body is 4 bytes short. */
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin((s16)(phase << 8)), 0x8000);
+        SELF(PartyMember)->pos.x.fixed =
+            g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin((s16)(phase << 8)), 0x8000);
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(*angle_cell), 0x8000);
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + TO_COORD(1152);
         entry                          = RANDOM_MASK(7) * 3;
@@ -112,4 +114,5 @@ MATCH static void BMagic_CharmMoteDraw(void) {
 /* func_801EF708 */
 
 /* D_801EF788 */
-static Callback s_BMagicCharmMoteStepHandlers[3] = {BMagic_CharmMoteStart, BMagic_CharmMoteToOwner, BMagic_CharmMoteDrift};
+static Callback s_BMagicCharmMoteStepHandlers[3] = {BMagic_CharmMoteStart, BMagic_CharmMoteToOwner,
+                                                    BMagic_CharmMoteDrift};

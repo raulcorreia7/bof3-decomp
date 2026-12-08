@@ -197,7 +197,8 @@ MATCH static void BMagic_TornadoFunnelMatrix(void) {
     SELF(PartyMember)->pos.x.fixed      = src->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed      = src->pos.y.fixed;
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(src->pos.z);
-    setVector(&pos, (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (SELF(PartyMember)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(PartyMember)->pos.z) / 2);
+    setVector(&pos, (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN,
+              (SELF(PartyMember)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(PartyMember)->pos.z) / 2);
     RotTransMatrix(&pos, matrix, &flags);
     Camera_SetModelMatrix(&rot, &matrix);
 }
@@ -261,35 +262,45 @@ MATCH static void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
         g_ScratchPadVectors[2].vy = outer.vy;
         g_ScratchPadVectors[2].vz = outer.vz;
         wave                      = FIXED_MUL(rcos(((g_FrameCount + i + 4) & 0x3F) << 6), 0x80);
-        g_ScratchPadVectors[1].vx = inner.vx = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]);
-        g_ScratchPadVectors[1].vy = inner.vy = wave + FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]);
+        g_ScratchPadVectors[1].vx = inner.vx =
+            FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]);
+        g_ScratchPadVectors[1].vy = inner.vy =
+            wave + FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vz = inner.vz = g_ScratchPad.cells.halves[3];
         wave                                 = FIXED_MUL(rcos(((g_FrameCount + i + 2) & 0x3F) << 6), 0x80);
-        g_ScratchPadVectors[3].vx = outer.vx = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[1]);
-        g_ScratchPadVectors[3].vy = outer.vy = wave + FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[1]);
+        g_ScratchPadVectors[3].vx            = outer.vx =
+            FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[1]);
+        g_ScratchPadVectors[3].vy = outer.vy =
+            wave + FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[1]);
         g_ScratchPadVectors[3].vz = outer.vz = g_ScratchPad.cells.halves[4];
         prim                                 = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6]);
         setRGB3(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6]);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
-        setVector(&g_ScratchPadVectors[0], g_ScratchPadVectors[2].vx, g_ScratchPadVectors[2].vy, g_ScratchPadVectors[2].vz);
-        setVector(&g_ScratchPadVectors[1], g_ScratchPadVectors[3].vx, g_ScratchPadVectors[3].vy, g_ScratchPadVectors[3].vz);
+        setVector(&g_ScratchPadVectors[0], g_ScratchPadVectors[2].vx, g_ScratchPadVectors[2].vy,
+                  g_ScratchPadVectors[2].vz);
+        setVector(&g_ScratchPadVectors[1], g_ScratchPadVectors[3].vx, g_ScratchPadVectors[3].vy,
+                  g_ScratchPadVectors[3].vz);
         setVector(&g_ScratchPadVectors[2], far.vx, far.vy, far.vz);
         wave                      = FIXED_MUL(rcos(((g_FrameCount + i) & 0x3F) << 6), 0x80);
-        g_ScratchPadVectors[3].vx = far.vx = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2]);
-        g_ScratchPadVectors[3].vy = far.vy = wave + FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2]);
+        g_ScratchPadVectors[3].vx = far.vx =
+            FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2]);
+        g_ScratchPadVectors[3].vy = far.vy =
+            wave + FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2]);
         g_ScratchPadVectors[3].vz = far.vz = g_ScratchPad.cells.halves[5];
         prim                               = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, 1, 1, 1);
@@ -309,11 +320,13 @@ MATCH static void BMagic_TornadoMoteTask(void) {
 
     SYS_DISPATCH_BYTE(s_BMagicTornadoMoteTaskStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        angle                          = &g_ScratchPad.cells.halves[7];
-        *angle                         = ((SELF(PartyMember)->arg.count * 3) & 0x3F) << 6;
-        g_ScratchPad.cells.halves[0]   = SELF(PartyMember)->vars[0] + FIXED_MUL(rsin((g_FrameCount & 0xF) << 6), 16);
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + ((rcos(*angle) * g_ScratchPad.cells.halves[0]) >> 3);
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + ((rsin(*angle) * g_ScratchPad.cells.halves[0]) >> 3);
+        angle                        = &g_ScratchPad.cells.halves[7];
+        *angle                       = ((SELF(PartyMember)->arg.count * 3) & 0x3F) << 6;
+        g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[0] + FIXED_MUL(rsin((g_FrameCount & 0xF) << 6), 16);
+        SELF(PartyMember)->pos.x.fixed =
+            g_BattleEffectBattler->pos.x.fixed + ((rcos(*angle) * g_ScratchPad.cells.halves[0]) >> 3);
+        SELF(PartyMember)->pos.y.fixed =
+            g_BattleEffectBattler->pos.y.fixed + ((rsin(*angle) * g_ScratchPad.cells.halves[0]) >> 3);
         SELF(PartyMember)->pos.y.fixed += (rcos((g_FrameCount & 0x3F) << 6) * 128) >> 3;
         Battle_ProjectRange();
         BMagic_TornadoMoteDraw();
@@ -376,10 +389,14 @@ MATCH static void BMagic_TornadoMoteDraw(void) {
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     g_ScratchPad.cells.halves[0] = 32;
-    setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(3328), g_ScratchPad.cells.halves[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(3328), g_ScratchPad.cells.halves[0]),
-           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(2560), g_ScratchPad.cells.halves[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(2560), g_ScratchPad.cells.halves[0]),
-           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(512), g_ScratchPad.cells.halves[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(512), g_ScratchPad.cells.halves[0]),
-           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(1536), g_ScratchPad.cells.halves[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(1536), g_ScratchPad.cells.halves[0]));
+    setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(3328), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(3328), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(2560), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(2560), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(512), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(512), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(1536), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(1536), g_ScratchPad.cells.halves[0]));
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
     prim->clut  = GetClut(0, 506);
     setUVWH(prim, 0, 0, 31, 32);
@@ -429,10 +446,13 @@ u32 g_BMagicTornadoFacingPhases[4] = {128, 64, 0, 192};
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_TornadoFunnelUpdate};
 
 /* D_801F0670 */
-Callback g_BMagicTornadoFunnelStepHandlers[5] = {BMagic_TornadoFunnelStart, BMagic_TornadoFunnelGrow, BMagic_TornadoHold_801EF570, Effect_CountDownTimer, BMagic_TornadoMoteTask};
+Callback g_BMagicTornadoFunnelStepHandlers[5] = {BMagic_TornadoFunnelStart, BMagic_TornadoFunnelGrow,
+                                                 BMagic_TornadoHold_801EF570, Effect_CountDownTimer,
+                                                 BMagic_TornadoMoteTask};
 
 /* D_801F0684 */
-static Callback s_BMagicTornadoMoteTaskStepHandlers[4] = {BMagic_TornadoMoteStart, BMagic_TornadoMoteRise, BMagic_TornadoHold, BMagic_TornadoMoteFade};
+static Callback s_BMagicTornadoMoteTaskStepHandlers[4] = {BMagic_TornadoMoteStart, BMagic_TornadoMoteRise,
+                                                          BMagic_TornadoHold, BMagic_TornadoMoteFade};
 
 /* D_801F0694 */
 BattleEffect g_BMagicTornadoEffects[24] = {0};

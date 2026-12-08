@@ -58,11 +58,12 @@ MATCH static void Boss_SpawnCastOverlay(void) {
         return;
     }
 
-    effect_slot                                          = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 4);
-    offset                                               = (effect_slot & BYTE_MASK) * sizeof(BattleEffect);
-    enemy                                                = g_Battle.active_battler;
-    slot                                                 = (BattleWorkImage*)((u8*)g_BattleEffects + offset);
-    row                                                  = (BattleWorkImage*)((u8*)g_BattleEnemyBattlers + (enemy - BATTLE_PARTY_CHARACTERS_COUNT) * sizeof(EnemyBattler));
+    effect_slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 4);
+    offset      = (effect_slot & BYTE_MASK) * sizeof(BattleEffect);
+    enemy       = g_Battle.active_battler;
+    slot        = (BattleWorkImage*)((u8*)g_BattleEffects + offset);
+    row =
+        (BattleWorkImage*)((u8*)g_BattleEnemyBattlers + (enemy - BATTLE_PARTY_CHARACTERS_COUNT) * sizeof(EnemyBattler));
     *slot                                                = *row;
     g_BattleEffects[effect_slot & BYTE_MASK].header.mode = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].header.step = 0;
@@ -156,10 +157,21 @@ u8       g_BossEnemyScript[12]  = {0x00, 0x00, 0x02, 0x02, 0x05, 0x05, 0x03, 0x0
 /* D_800C1F48 */
 u16      g_BossEnemyActions[4]  = {0x0601, 0xFFFF, 0x0602, 0xFFFF};
 /* D_800C1F50 */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyAction, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Boss_RunStep,         Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyAction,
+                                   Battle_EnemyDoNothing,
+                                   Battle_EnemyRequestStance,
+                                   Battle_EnemyUpdateIdle,
+                                   Battle_EnemyModeStartAction,
+                                   Battle_EnemyUpdateStrike,
+                                   Boss_RunStep,
+                                   Battle_EnemyUpdateCast,
+                                   Battle_EnemyUpdateAction,
+                                   Battle_EnemyRunEscapeStep,
+                                   Battle_EnemyDoNothing,
+                                   func_801E5288};
 /* D_800C1F80 */
-Callback g_BossStepHandlers[6]  = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_StartDeath, Battle_EnemyRunHPChange};
+Callback g_BossStepHandlers[6]  = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
+                                   Battle_EnemyUpdateRecoil, Boss_StartDeath,          Battle_EnemyRunHPChange};
 
 /* D_800C1F98 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C19C4, Boss_SpawnCastOverlay};

@@ -69,7 +69,8 @@ MATCH void Scene_PartsWindowsGrow(void) {
             count++;
         }
         if ((SELF(Actor)->option_flags & BIT(i)) == 0) {
-            UI_WindowDrawBoxOutline(g_ItemWindowBoxes[i].signed_box.x, g_ItemWindowBoxes[i].signed_box.y, (u8)width, (u8)height);
+            UI_WindowDrawBoxOutline(g_ItemWindowBoxes[i].signed_box.x, g_ItemWindowBoxes[i].signed_box.y, (u8)width,
+                                    (u8)height);
         }
         i++;
     }
@@ -86,7 +87,8 @@ MATCH void Scene_PartsWindowsShow(void) {
     i = 0;
     do {
         if (((SELF(Actor)->option_flags >> i) & 1) == 0) {
-            UI_WindowDrawPanelBox(g_ItemWindowBoxes[i].signed_box.x, g_ItemWindowBoxes[i].signed_box.y, (u8)g_ItemWindowBoxes[i].signed_box.w, (u8)g_ItemWindowBoxes[i].signed_box.h);
+            UI_WindowDrawPanelBox(g_ItemWindowBoxes[i].signed_box.x, g_ItemWindowBoxes[i].signed_box.y,
+                                  (u8)g_ItemWindowBoxes[i].signed_box.w, (u8)g_ItemWindowBoxes[i].signed_box.h);
         }
         i++;
     } while (i < 3);
@@ -98,11 +100,15 @@ MATCH void Scene_PartsWindowsShow(void) {
     }
     if (((SELF(Actor)->option_flags >> 1) & 1) == 0) {
         sprintf((char*)g_UITextFormatBuffer, g_FormatString, Item_GetRecord(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3]));
-        UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 4), (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), UI_TEXT_NORMAL, 8, g_UITextFormatBuffer);
-        sprintf((char*)g_UITextFormatBuffer, g_SceneCountFormat, (u16)Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3], 0));
-        UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 0x48), (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), UI_TEXT_NORMAL, 2, g_UITextFormatBuffer);
+        UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 4),
+                    (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), UI_TEXT_NORMAL, 8, g_UITextFormatBuffer);
+        sprintf((char*)g_UITextFormatBuffer, g_SceneCountFormat,
+                (u16)Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3], 0));
+        UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 0x48),
+                    (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), UI_TEXT_NORMAL, 2, g_UITextFormatBuffer);
     }
-    Scene_PartsBoardDrawFrame((u16)g_ItemWindowBoxes[2].signed_box.x + 1, (u16)g_ItemWindowBoxes[2].signed_box.y + 1, 0x80, 0x68);
+    Scene_PartsBoardDrawFrame((u16)g_ItemWindowBoxes[2].signed_box.x + 1, (u16)g_ItemWindowBoxes[2].signed_box.y + 1,
+                              0x80, 0x68);
     if (SELF(Actor)->counter != 0) {
         SELF(Actor)->counter--;
     } else if (g_PadStates[0].held != 0) {
@@ -131,7 +137,8 @@ MATCH void Scene_PartsWindowsShrink(void) {
             height = g_ItemWindowBoxes[i].box.h;
         }
         if (((SELF(Actor)->option_flags >> i) & 1) == 0) {
-            UI_WindowDrawBoxOutline(g_ItemWindowBoxes[i].signed_box.x, g_ItemWindowBoxes[i].signed_box.y, (u8)width, (u8)height);
+            UI_WindowDrawBoxOutline(g_ItemWindowBoxes[i].signed_box.x, g_ItemWindowBoxes[i].signed_box.y, (u8)width,
+                                    (u8)height);
         }
         i++;
     } while (i < 3);
@@ -299,24 +306,29 @@ MATCH static void Scene_PartsBoardDrawLegend(void) {
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
     setClut(prim, 32, 483);
     PSX_SET_NEUTRAL_RGB(prim);
-    setXY4(prim, (u16)rect->box.x, (u16)rect->box.y, (u16)rect->box.x + (rect->box.w - 1), (u16)rect->box.y, (u16)rect->box.x, (u16)rect->box.y + rect->box.h, (u16)rect->box.x + (rect->box.w - 1),
+    setXY4(prim, (u16)rect->box.x, (u16)rect->box.y, (u16)rect->box.x + (rect->box.w - 1), (u16)rect->box.y,
+           (u16)rect->box.x, (u16)rect->box.y + rect->box.h, (u16)rect->box.x + (rect->box.w - 1),
            (u16)rect->box.y + rect->box.h);
-    setUV4(prim, 0xC0, 0x50, (u8)rect->box.w + 0xBF, 0x50, 0xC0, (u8)rect->box.h + 0x50, (u8)rect->box.w + 0xBF, (u8)rect->box.h + 0x50);
+    setUV4(prim, 0xC0, 0x50, (u8)rect->box.w + 0xBF, 0x50, 0xC0, (u8)rect->box.h + 0x50, (u8)rect->box.w + 0xBF,
+           (u8)rect->box.h + 0x50);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
 /* Draw the "Choose parts" window with its item list and cursor, then place and step the cursor actor. */
 /* func_801F7DDC */
 MATCH static void Scene_PartsBoardDrawWindow(void) {
-    UI_WindowDraw(g_ItemWindowBoxes[3].box.x, g_ItemWindowBoxes[3].box.y, g_ItemWindowBoxes[3].box.w, g_ItemWindowBoxes[3].box.h, UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
+    UI_WindowDraw(g_ItemWindowBoxes[3].box.x, g_ItemWindowBoxes[3].box.y, g_ItemWindowBoxes[3].box.w,
+                  g_ItemWindowBoxes[3].box.h, UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
     sprintf(g_UITextFormatBuffer, g_FormatString, g_ScenePartsTitle);
-    UI_TextDraw((u16)g_ItemWindowBoxes[3].box.x + 8, g_ItemWindowBoxes[3].box.y + 2, UI_TEXT_NORMAL, ITEM_NAME_LENGTH, g_UITextFormatBuffer);
+    UI_TextDraw((u16)g_ItemWindowBoxes[3].box.x + 8, g_ItemWindowBoxes[3].box.y + 2, UI_TEXT_NORMAL, ITEM_NAME_LENGTH,
+                g_UITextFormatBuffer);
     Scene_PartsBoardDrawCounts();
     UI_CursorDraw(g_ScenePartCursorPos[0], (u16)(g_ScenePartCursorPos[1] + (SELF(Actor)->header.step & 7) * 15), 0);
     Scene_PartsBoardDrawLegend();
     SELF(Actor)->screen_x = g_ItemWindowBoxes[5].signed_box.x + g_ScenePartSpriteOffset[0];
     SELF(Actor)->screen_y = g_ItemWindowBoxes[5].signed_box.y + g_ScenePartSpriteOffset[1];
-    UI_WindowDrawPanelBox(g_ItemWindowBoxes[5].signed_box.x, g_ItemWindowBoxes[5].signed_box.y, (u8)g_ItemWindowBoxes[5].signed_box.w, (u8)g_ItemWindowBoxes[5].signed_box.h);
+    UI_WindowDrawPanelBox(g_ItemWindowBoxes[5].signed_box.x, g_ItemWindowBoxes[5].signed_box.y,
+                          (u8)g_ItemWindowBoxes[5].signed_box.w, (u8)g_ItemWindowBoxes[5].signed_box.h);
     Script_AnimStepLoop();
     Area_AddActor();
 }
@@ -354,7 +366,8 @@ MATCH void Scene_ModeEnterArea(void) {
             Area_CellSetCode(0x32, 0x1A, 0);
         }
     }
-    if ((g_GameAreaId == AREA_ID_DEIS_ROOM) && (g_GameCellType == 0) && (SYS_TestFlag(g_SceneFlags, 4) != 0) && (SYS_TestFlag(g_SceneFlags, 8) == 0)) {
+    if ((g_GameAreaId == AREA_ID_DEIS_ROOM) && (g_GameCellType == 0) && (SYS_TestFlag(g_SceneFlags, 4) != 0) &&
+        (SYS_TestFlag(g_SceneFlags, 8) == 0)) {
         Scene_RunScenario(0);
         Scene_SetupParty(1);
     }
@@ -395,7 +408,8 @@ MATCH void Scene_ModeEnterArea(void) {
         }
         g_Game.members[0].param.vars = 0;
     }
-    if ((g_GameAreaId == AREA_ID_MACHINE_GUILD_DOCK) && (g_GameCellType == 3) && (SYS_TestFlag(g_SceneFlags, 0x12) == 0) && (SYS_TestFlag(g_SceneFlags, 0xB) != 0)) {
+    if ((g_GameAreaId == AREA_ID_MACHINE_GUILD_DOCK) && (g_GameCellType == 3) &&
+        (SYS_TestFlag(g_SceneFlags, 0x12) == 0) && (SYS_TestFlag(g_SceneFlags, 0xB) != 0)) {
         SYS_SetFlag(g_SceneFlags, 0xC);
     }
     if (g_GameAreaId == AREA_ID_ZIG_BOAT) {
@@ -409,7 +423,8 @@ MATCH void Scene_ModeEnterArea(void) {
             }
         }
     }
-    if ((g_GameAreaId == AREA_ID_BOAT_FROM_JUNK_TOWN) && (g_GameCellType == 1) && (SYS_TestFlag(g_SceneFlags, 0x14) == 0)) {
+    if ((g_GameAreaId == AREA_ID_BOAT_FROM_JUNK_TOWN) && (g_GameCellType == 1) &&
+        (SYS_TestFlag(g_SceneFlags, 0x14) == 0)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
         g_SceneCameraShaking   = 1;
         g_AreaCameraAngle.vz   = 0x302;
@@ -737,7 +752,8 @@ MATCH void Scene_RunDeisMeeting(void) {
                 }
                 g_ScenarioState.timer    = 0xC8;
                 g_ScenarioState.sub_step = 11;
-                SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4], g_SelectionSequences[g_SaveData.snd_bgm_id * 4], BGM_CUE_LEVEL_DEFAULT, 0xC8);
+                SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4],
+                                     g_SelectionSequences[g_SaveData.snd_bgm_id * 4], BGM_CUE_LEVEL_DEFAULT, 0xC8);
             }
             break;
         case 11:
@@ -816,7 +832,8 @@ MATCH void Scene_RunDeisMeeting(void) {
                     actor->type         = 0x64;
                     actor->pos.x.fixed = actor->camera_angle.x = g_Game.members[0].pos.x.fixed;
                     actor->pos.y.fixed = actor->camera_angle.y = g_Game.members[0].pos.y.fixed;
-                    actor->pos.z.fixed = actor->camera_angle.z = TO_COORD(Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed)) + TO_COORD(0x80);
+                    actor->pos.z.fixed                         = actor->camera_angle.z =
+                        TO_COORD(Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed)) + TO_COORD(0x80);
                 }
                 g_ScenarioState.sub_step = 20;
             }
@@ -871,7 +888,8 @@ MATCH void Scene_RunDeisMeeting(void) {
             break;
         case 24:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_ScriptVars[0] == 0x25) {
-                Game_RequestAreaChange(AREA_ID_DEIS_ROOM, TO_COORD_HALF(6), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                Game_RequestAreaChange(AREA_ID_DEIS_ROOM, TO_COORD_HALF(6), TO_COORD(7),
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 g_ScenarioState.sub_step = 25;
             }
             break;
@@ -963,7 +981,8 @@ MATCH void Scene_RunGuildDock(void) {
             break;
         case 12:
             if (--g_ScenarioState.timer == 0) {
-                Game_RequestAreaChange(AREA_ID_MACHINE_GUILD_DOCK, TO_COORD(81), TO_COORD(9), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                Game_RequestAreaChange(AREA_ID_MACHINE_GUILD_DOCK, TO_COORD(81), TO_COORD(9),
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 g_GamePrevSelection      = 0x3F;
                 g_ScenarioState.sub_step = 13;
             }
@@ -1253,7 +1272,8 @@ MATCH static u8 Scene_FirstPartCount(void) {
 
 /* func_801FA644 */
 MATCH static s32 Scene_HasEnoughParts(void) {
-    if (((D_80144908[0] >= 2) && (D_80144908[2] >= 3) && (D_80144908[3] >= 2) && (D_80144908[5] != 0)) && (D_80144908[7] >= 2)) {
+    if (((D_80144908[0] >= 2) && (D_80144908[2] >= 3) && (D_80144908[3] >= 2) && (D_80144908[5] != 0)) &&
+        (D_80144908[7] >= 2)) {
         return 1;
     }
     return 0;
@@ -1264,7 +1284,8 @@ MATCH void Scene_RunAnglerFight(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_ScriptVars[0] == 0x1F) {
-                SND_StartDecrescendo(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
+                SND_StartDecrescendo(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot,
+                                     g_BGMTracks[g_SaveData.snd_bgm_id].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_ScenarioState.sub_step = 1;
             }
             break;
@@ -1352,7 +1373,8 @@ MATCH void Scene_RunSeaVoyage(void) {
             g_ScenarioState.sub_step = 2;
             break;
         case 2:
-            Game_RequestAreaChange(AREA_ID_MACHINE_GUILD_DOCK, 0x580000, 0x390000, AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+            Game_RequestAreaChange(AREA_ID_MACHINE_GUILD_DOCK, 0x580000, 0x390000,
+                                   AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             g_GameRequestType        = GAME_NONE;
             g_GameEntryMode          = GAME_NONE;
             g_GamePrevSelection      = 0x88;
@@ -1561,7 +1583,8 @@ MATCH void Scene_RunSeaVoyage(void) {
             }
             g_AreaDrawFlags = 0;
             Scene_RunScenario(2);
-            Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x50000, 0x460000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x50000, 0x460000,
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GameRequestType        = GAME_NONE;
             g_GameEntryMode          = GAME_NONE;
             g_ScenarioState.timer    = 4;
@@ -2164,7 +2187,8 @@ MATCH void Scene_RunGaistDuel(void) {
         case 0:
             if (g_ScriptVars[0] == 4) {
                 SYS_SetFlag(g_SceneFlags, 0x38);
-                Game_RequestAreaChange(AREA_ID_CLIFF_GAIST, TO_COORD(32) + COORD_HALF, TO_COORD(115) + COORD_HALF, AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_CLIFF_GAIST, TO_COORD(32) + COORD_HALF, TO_COORD(115) + COORD_HALF,
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GamePrevSelection      = 0x7B;
                 g_ScenarioState.sub_step = 1;
             }
@@ -2251,7 +2275,8 @@ MATCH void Scene_RunGaistDuel(void) {
             break;
         case 21:
             SYS_SetFlag(g_SceneFlags, 0x3C);
-            Game_RequestAreaChange(AREA_ID_CLIFF_GAIST, TO_COORD(31) + COORD_HALF, TO_COORD(116) + COORD_HALF, FACING_LEFT);
+            Game_RequestAreaChange(AREA_ID_CLIFF_GAIST, TO_COORD(31) + COORD_HALF, TO_COORD(116) + COORD_HALF,
+                                   FACING_LEFT);
             g_GameRequestType        = GAME_NONE;
             g_GameEntryMode          = GAME_NONE;
             g_GamePrevSelection      = 0x49;
@@ -2348,7 +2373,8 @@ MATCH void Scene_PickUpItem(Actor* actor) {
 
     i = 0;
     do {
-        if (g_ScenePartPickups[i].x == COORD_INT(SELF(Actor)->pos.x) && g_ScenePartPickups[i].y == COORD_INT(SELF(Actor)->pos.y)) {
+        if (g_ScenePartPickups[i].x == COORD_INT(SELF(Actor)->pos.x) &&
+            g_ScenePartPickups[i].y == COORD_INT(SELF(Actor)->pos.y)) {
             SELF(Actor)->param.value = g_ScenePartPickups[i].script + ITEM_PART_A;
             strncpy(g_TextVariables[0], Item_GetRecord(ITEM_CATEGORY_ITEM, SELF(Actor)->param.value), 12);
             g_TextVariables[0][12] = 0;
@@ -2375,7 +2401,8 @@ MATCH static void Scene_SelectPickupScript(void) {
 
     i = 0;
     do {
-        if (g_ScenePartPickups[i].x == COORD_INT(SELF(Actor)->pos.x) && g_ScenePartPickups[i].y == COORD_INT(SELF(Actor)->pos.y)) {
+        if (g_ScenePartPickups[i].x == COORD_INT(SELF(Actor)->pos.x) &&
+            g_ScenePartPickups[i].y == COORD_INT(SELF(Actor)->pos.y)) {
             if (SYS_TestFlag(g_SceneFlags, SCENE_TRIGGER_FLAG_BASE + g_ScenePartPickups[i].flag) == 0) {
                 Script_Select(g_ScenePartPickups[i].script);
                 SELF(Actor)->mirror = 0;
@@ -2452,7 +2479,8 @@ MATCH void Scene_BeginGaistTalk(void) {
 MATCH s8 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
     u8 i;
 
-    if (g_GameAreaId == AREA_ID_STEEL_BEACH && g_GameCellType == 1 && !SYS_TestFlag(g_SceneFlags, 0x10) && x <= TO_COORD(4) && (u32)(FIX_INT(y) - 0x6B) < 4) {
+    if (g_GameAreaId == AREA_ID_STEEL_BEACH && g_GameCellType == 1 && !SYS_TestFlag(g_SceneFlags, 0x10) &&
+        x <= TO_COORD(4) && (u32)(FIX_INT(y) - 0x6B) < 4) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 4;
         g_ScenarioState.sub_step = 0x1E;
@@ -2461,7 +2489,8 @@ MATCH s8 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_ANGEL_TOWER_OUTSIDE && g_GameCellType == 0) {
         if ((u32)(FIX_INT(y) - 0x3C) < 5 && (u32)(FIX_INT(x) - 0x22) < 4) {
             g_ScratchPad.cells.bytes[0] = g_Game.members[0].facing;
-            if (g_ScratchPad.cells.bytes[0] != 5 && g_ScratchPad.cells.bytes[0] != 6 && g_ScratchPad.cells.bytes[0] != 4) {
+            if (g_ScratchPad.cells.bytes[0] != 5 && g_ScratchPad.cells.bytes[0] != 6 &&
+                g_ScratchPad.cells.bytes[0] != 4) {
                 if (!Scene_HasGarr()) {
                     g_ScriptVars[0] = 0x10;
                     Game_SetScriptActive();
@@ -2497,7 +2526,8 @@ MATCH s8 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
                 return 1;
             }
         }
-        if (g_GameCellType == 5 && SYS_TestFlag(g_SceneFlags, 0x3B) && !SYS_TestFlag(g_SceneFlags, 0x3C) && x == 0x2B8000 && (u32)(FIX_INT(y) - 0x74) < 2) {
+        if (g_GameCellType == 5 && SYS_TestFlag(g_SceneFlags, 0x3B) && !SYS_TestFlag(g_SceneFlags, 0x3C) &&
+            x == 0x2B8000 && (u32)(FIX_INT(y) - 0x74) < 2) {
             Game_SetScriptActive();
             g_ScenarioState.step     = 0xD;
             g_ScenarioState.sub_step = 0xA;
@@ -2505,7 +2535,8 @@ MATCH s8 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
         }
     }
     if (g_GameAreaId == AREA_ID_MACHINE_GUILD_DOCK) {
-        if (g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 0xB) && !SYS_TestFlag(g_SceneFlags, 0xE) && y == 0x118000 && (u32)(FIX_INT(x) - 0x18) < 5) {
+        if (g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 0xB) && !SYS_TestFlag(g_SceneFlags, 0xE) &&
+            y == 0x118000 && (u32)(FIX_INT(x) - 0x18) < 5) {
             g_ScratchPad.cells.bytes[0] = g_Game.members[0].facing;
             if (g_ScratchPad.cells.bytes[0] < 2 || g_ScratchPad.cells.bytes[0] == 2) {
                 Game_SetScriptActive();
@@ -2528,7 +2559,8 @@ MATCH s8 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
 /* func_801FE00C */
 MATCH s8 Scene_Scenario10TestArriveTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_JUNK_TOWN) {
-        if (SYS_TestFlag(g_SceneFlags, 8) && SYS_TestFlag(g_SceneFlags, 9) == 0 && y >= TO_COORD(48) && (u32)(FIX_INT(x) - 28) < 5) {
+        if (SYS_TestFlag(g_SceneFlags, 8) && SYS_TestFlag(g_SceneFlags, 9) == 0 && y >= TO_COORD(48) &&
+            (u32)(FIX_INT(x) - 28) < 5) {
             Game_SetScriptActive();
             SYS_SetFlag(g_SceneFlags, 9);
             SYS_SetFlag(g_SaveData.scene_event_flags, 67);
@@ -2536,13 +2568,15 @@ MATCH s8 Scene_Scenario10TestArriveTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if (g_GameAreaId == AREA_ID_TIDAL_CAVES_OUTSIDE && g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 53) == 0 && FIX_INT(y) >= 29) {
+    if (g_GameAreaId == AREA_ID_TIDAL_CAVES_OUTSIDE && g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 53) == 0 &&
+        FIX_INT(y) >= 29) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 12;
         g_ScenarioState.sub_step = 0;
         return 1;
     }
-    if (g_GameAreaId == AREA_ID_CLIFF_GAIST && g_GameCellType == 5 && SYS_TestFlag(g_SceneFlags, 59) && SYS_TestFlag(g_SceneFlags, 60) == 0 && y == TO_COORD(116) + COORD_HALF && x == TO_COORD(37)) {
+    if (g_GameAreaId == AREA_ID_CLIFF_GAIST && g_GameCellType == 5 && SYS_TestFlag(g_SceneFlags, 59) &&
+        SYS_TestFlag(g_SceneFlags, 60) == 0 && y == TO_COORD(116) + COORD_HALF && x == TO_COORD(37)) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 13;
         g_ScenarioState.sub_step = 15;
@@ -2554,7 +2588,8 @@ MATCH s8 Scene_Scenario10TestArriveTrigger(s32 x, s32 y) {
             g_ScenarioState.sub_step = 0;
             return 1;
         }
-        if (SYS_TestFlag(g_SceneFlags, 11) && SYS_TestFlag(g_SceneFlags, 13) == 0 && y <= TO_COORD(55) && (u32)(FIX_INT(x) - 31) < 2) {
+        if (SYS_TestFlag(g_SceneFlags, 11) && SYS_TestFlag(g_SceneFlags, 13) == 0 && y <= TO_COORD(55) &&
+            (u32)(FIX_INT(x) - 31) < 2) {
             Game_SetScriptActive();
             g_ScenarioState.step     = 4;
             g_ScenarioState.sub_step = 10;

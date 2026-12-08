@@ -88,12 +88,14 @@ MATCH static void BMagic_DreamBreathMoteFly(void) {
     VECTOR pos;
 
     SELF(PartyMember)->arg.count += 1;
-    setVector(&pos, (SELF(PartyMember)->vars[0] >> 9) - AREA_CELL_ORIGIN, (SELF(PartyMember)->vars[1] >> 9) - AREA_CELL_ORIGIN, SELF(PartyMember)->vars[2] >> 1);
+    setVector(&pos, (SELF(PartyMember)->vars[0] >> 9) - AREA_CELL_ORIGIN,
+              (SELF(PartyMember)->vars[1] >> 9) - AREA_CELL_ORIGIN, SELF(PartyMember)->vars[2] >> 1);
     Battle_StepRangeToward(pos, 0x10);
     if (SELF(PartyMember)->timer != 16) {
         SELF(PartyMember)->timer += 1;
     }
-    if (func_800AF6B8(SELF(PartyMember)->vars[0], SELF(PartyMember)->vars[1], SELF(PartyMember)->pos.z.fixed, 0x60000) != 0) {
+    if (func_800AF6B8(SELF(PartyMember)->vars[0], SELF(PartyMember)->vars[1], SELF(PartyMember)->pos.z.fixed,
+                      0x60000) != 0) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -103,7 +105,8 @@ MATCH void BMagic_DreamBreathMoteFade(void) {
     VECTOR pos;
     u8     count;
 
-    setVector(&pos, (SELF(PartyMember)->vars[0] >> 9) - AREA_CELL_ORIGIN, (SELF(PartyMember)->vars[1] >> 9) - AREA_CELL_ORIGIN, SELF(PartyMember)->vars[2] >> 1);
+    setVector(&pos, (SELF(PartyMember)->vars[0] >> 9) - AREA_CELL_ORIGIN,
+              (SELF(PartyMember)->vars[1] >> 9) - AREA_CELL_ORIGIN, SELF(PartyMember)->vars[2] >> 1);
     Battle_StepRangeToward(pos, 0x10);
     SELF(PartyMember)->arg.count = SELF(PartyMember)->arg.count + 1;
     count                        = SELF(PartyMember)->timer - 1;
@@ -135,9 +138,11 @@ MATCH static void BMagic_DreamBreathMoteDraw(void) {
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * 4;
     /* FAKE: the first corner through the scratchpad view keeps the base register on the second corner, as retail does; through g_ScratchPadVectors it moves to the first. */
     g_ScratchPad.vectors[0].vx   = 0;
-    setVector(&g_ScratchPadVectors[1], 0, FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[2]), FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[2]));
+    setVector(&g_ScratchPadVectors[1], 0, FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[2]),
+              FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[2]));
     g_ScratchPadVectors[2].vx = 0;
-    setVector(&g_ScratchPadVectors[3], 0, FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[1]), FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]));
+    setVector(&g_ScratchPadVectors[3], 0, FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[1]),
+              FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]));
     for (i = 1; i <= 32; i++) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
@@ -154,7 +159,8 @@ MATCH static void BMagic_DreamBreathMoteDraw(void) {
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4]);
         setRGB3(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4]);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
     }
@@ -168,7 +174,10 @@ MATCH static void BMagic_DreamBreathMotePushMatrix(void) {
     long    flags;
 
     PushMatrix();
-    setVector(&rot, 0, 0, ratan2(SELF(PartyMember)->vars[1] - SELF(PartyMember)->pos.y.fixed, SELF(PartyMember)->vars[0] - SELF(PartyMember)->pos.x.fixed) & ANGLE_MASK);
+    setVector(&rot, 0, 0,
+              ratan2(SELF(PartyMember)->vars[1] - SELF(PartyMember)->pos.y.fixed,
+                     SELF(PartyMember)->vars[0] - SELF(PartyMember)->pos.x.fixed) &
+                  ANGLE_MASK);
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
@@ -209,4 +218,5 @@ MATCH static void BMagic_DreamBreathTargetMeanZ(void) {
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_DreamBreathMoteUpdate};
 
 /* D_801EF81C */
-static Callback s_BMagicDreamBreathMoteStepHandlers[3] = {BMagic_DreamBreathMoteStart, BMagic_DreamBreathMoteFly, BMagic_DreamBreathMoteFade};
+static Callback s_BMagicDreamBreathMoteStepHandlers[3] = {BMagic_DreamBreathMoteStart, BMagic_DreamBreathMoteFly,
+                                                          BMagic_DreamBreathMoteFade};

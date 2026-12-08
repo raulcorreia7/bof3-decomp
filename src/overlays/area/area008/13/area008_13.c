@@ -464,8 +464,9 @@ Callback g_AreaModeHandlers[10] = {
 };
 /* D_801F46B0 */
 Callback g_AreaTargetModeHandlers[15] = {
-    Area_TargetStart,      Area_TargetArm,          Area_TargetCue,    Area_TargetStrike,     Area_TargetWaitMiss,    Area_TargetRearm,        Area_DoNothing, Area_TargetWaitSplit,
-    Area_TargetResetSplit, Area_DoNothing_801F37B4, Area_TargetRecoil, Area_TargetWaitRecoil, Area_TargetResetRecoil, Area_DoNothing_801F39B4, Area_TargetEnd,
+    Area_TargetStart,  Area_TargetArm,        Area_TargetCue,         Area_TargetStrike,       Area_TargetWaitMiss,
+    Area_TargetRearm,  Area_DoNothing,        Area_TargetWaitSplit,   Area_TargetResetSplit,   Area_DoNothing_801F37B4,
+    Area_TargetRecoil, Area_TargetWaitRecoil, Area_TargetResetRecoil, Area_DoNothing_801F39B4, Area_TargetEnd,
 };
 /* D_801F46EC */
 Callback g_AreaMode2ModeHandlers[3] = {

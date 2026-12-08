@@ -26,12 +26,15 @@ MATCH void Area_DrawParts(ScenePart* part_list, s32 x, s32 y) {
     if ((Area_TestCondition(part_list[0].head.id) << 24) == 0) {
         return;
     }
-    setVector(&pos, ((x - 0x80) << 0x7) + part_list[1].vertex.x * 2, ((y - 0x80) << 7) + part_list[1].vertex.y * 2, part_list[1].raw);
+    setVector(&pos, ((x - 0x80) << 0x7) + part_list[1].vertex.x * 2, ((y - 0x80) << 7) + part_list[1].vertex.y * 2,
+              part_list[1].raw);
     scale = (g_FrameCount & 0xFFF) * 4;
-    setVector(&rot, (part_list[2].raw >> 0x14 & 0x3FF) * scale, (part_list[2].raw >> 0xA & 0x3FF) * scale, (part_list[2].raw & 0x3FF) * scale);
+    setVector(&rot, (part_list[2].raw >> 0x14 & 0x3FF) * scale, (part_list[2].raw >> 0xA & 0x3FF) * scale,
+              (part_list[2].raw & 0x3FF) * scale);
     for (part_word_offset = 3; part_word_offset != (part_list[0].head.count); part_word_offset += 6) {
         PushMatrix();
-        setVector(&part_rotation, (rot.vx + (((part_list[part_word_offset].raw) >> 0x12) & 0xFFC)) & ANGLE_MASK, (rot.vy + (((part_list[part_word_offset].raw) >> 8) & 0xFFC)) & ANGLE_MASK,
+        setVector(&part_rotation, (rot.vx + (((part_list[part_word_offset].raw) >> 0x12) & 0xFFC)) & ANGLE_MASK,
+                  (rot.vy + (((part_list[part_word_offset].raw) >> 8) & 0xFFC)) & ANGLE_MASK,
                   (rot.vz + (((part_list[part_word_offset].raw) & 0x3FF) * 4)) & ANGLE_MASK);
         RotTransMatrix(&pos, matrix, &flag);
         Camera_SetModelMatrix(&part_rotation, &matrix);
@@ -65,7 +68,8 @@ MATCH void Area_DrawParts(ScenePart* part_list, s32 x, s32 y) {
             }
         }
 
-        RotTransPers4(&uv[1], &uv[2], &uv[3], &uv[0], (long*)(&prim->x1), (long*)(&prim->x2), (long*)(&prim->x3), (long*)(&prim->x0), &p, &flag);
+        RotTransPers4(&uv[1], &uv[2], &uv[3], &uv[0], (long*)(&prim->x1), (long*)(&prim->x2), (long*)(&prim->x3),
+                      (long*)(&prim->x0), &p, &flag);
         Area_ApplyTileToQuad(part_list[part_word_offset + 5].raw, prim, 1);
         draw_mode = 6;
         if ((part_list[part_word_offset + 5].raw & 0x40000000) == 0) {
@@ -243,7 +247,8 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
     if ((Area_TestCondition(((AreaSceneSpriteRecord*)record)->condition) << 24) == 0) {
         return;
     }
-    setVector(g_ScratchPadVectors, ((origin_x - 0x80) << 0x7) + ((AreaSceneSpriteRecord*)record)->origin.parts.dx * 2, ((origin_y - 0x80) << 7) + ((AreaSceneSpriteRecord*)record)->origin.parts.dy * 2,
+    setVector(g_ScratchPadVectors, ((origin_x - 0x80) << 0x7) + ((AreaSceneSpriteRecord*)record)->origin.parts.dx * 2,
+              ((origin_y - 0x80) << 7) + ((AreaSceneSpriteRecord*)record)->origin.parts.dy * 2,
               ((AreaSceneSpriteRecord*)record)->origin.raw);
     /* FAKE: retail reads D_1F800034 as u16[]. */
     z = RotTransPers(g_ScratchPadVectors, (long*)((u16*)g_ScratchPad.screen), &depth, &flag);
@@ -323,7 +328,8 @@ MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
         v[1].vx = v[3].vx = (side & 1) ? cell_x : cell_x + 128;
         v[1].vy = v[3].vy = cell_y + ((side & 1) << 7);
         if (side & 1) {
-            if ((MAP_CELL_CORNER_HEIGHT(cell[0].word, 0) < MAP_CELL_CORNER_HEIGHT(cell[-1].word, 1)) || (MAP_CELL_CORNER_HEIGHT(cell[-1].word, 3) > MAP_CELL_CORNER_HEIGHT(cell[0].word, 2))) {
+            if ((MAP_CELL_CORNER_HEIGHT(cell[0].word, 0) < MAP_CELL_CORNER_HEIGHT(cell[-1].word, 1)) ||
+                (MAP_CELL_CORNER_HEIGHT(cell[-1].word, 3) > MAP_CELL_CORNER_HEIGHT(cell[0].word, 2))) {
                 v[2].vz = -(MAP_CELL_CORNER_HEIGHT(cell[-1].word, 1) << 4);
                 v[3].vz = -(MAP_CELL_CORNER_HEIGHT(cell[-1].word, 3) << 4);
             } else {
@@ -332,7 +338,8 @@ MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
             }
         } else {
             other = cell - g_AreaMapBundle.width;
-            if ((MAP_CELL_CORNER_HEIGHT(cell[0].word, 0) < MAP_CELL_CORNER_HEIGHT(other[0].word, 2)) || (MAP_CELL_CORNER_HEIGHT(other[0].word, 3) > MAP_CELL_CORNER_HEIGHT(cell[0].word, 1))) {
+            if ((MAP_CELL_CORNER_HEIGHT(cell[0].word, 0) < MAP_CELL_CORNER_HEIGHT(other[0].word, 2)) ||
+                (MAP_CELL_CORNER_HEIGHT(other[0].word, 3) > MAP_CELL_CORNER_HEIGHT(cell[0].word, 1))) {
                 v[2].vz = -(MAP_CELL_CORNER_HEIGHT(other[0].word, 2) << 4);
                 v[3].vz = -(other->corner_height[3] << 4);
             } else {
@@ -342,7 +349,8 @@ MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
         }
         v[0].vz = v[2].vz - 128;
         v[1].vz = v[3].vz - 128;
-        RotTransPers4(&v[0], &v[1], &v[2], &v[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p, &flag);
+        RotTransPers4(&v[0], &v[1], &v[2], &v[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                      &p, &flag);
         count--;
         Area_ApplyTileToQuad(g_AreaCellSideParts[side], prim, 1);
         side++;
@@ -500,7 +508,8 @@ MATCH void Area_PaletteApplyTint(s32 column_mask, s32 row_mask, s32 red, s32 gre
                                 b = 0x1F;
                             }
                         }
-                        d[row * 16 + cell_index] = (s[row * 16 + cell_index] & PSX_COLOR_STP_BIT) | (b << 10) | (g << 5) | r;
+                        d[row * 16 + cell_index] =
+                            (s[row * 16 + cell_index] & PSX_COLOR_STP_BIT) | (b << 10) | (g << 5) | r;
                     }
                 }
                 column_mask /= 2;
@@ -616,8 +625,8 @@ MATCH void Area_DrawGouraudQuad(u32* record) {
         x_limit = (u32)(0x7FFF - g_AreaCamera.x) >> 8;
         y_limit = (0x8000 - g_AreaCamera.y) >> 8;
         packed  = *(u32*)src;
-        if (((s32)x_limit >= (s32)(packed & BYTE_MASK)) && ((s32)y_limit >= (s32)((packed >> 8) & BYTE_MASK)) && ((s32)((packed >> 16) & BYTE_MASK) >= (s32)x_limit) &&
-            ((s32)(packed >> 24) >= (s32)y_limit)) {
+        if (((s32)x_limit >= (s32)(packed & BYTE_MASK)) && ((s32)y_limit >= (s32)((packed >> 8) & BYTE_MASK)) &&
+            ((s32)((packed >> 16) & BYTE_MASK) >= (s32)x_limit) && ((s32)(packed >> 24) >= (s32)y_limit)) {
             tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
             GFX_AddDitheredDrawMode(GFX_LAYER_BACKDROP, tpage);
             prim = GFX_BeginPolyG4(0);
@@ -627,8 +636,10 @@ MATCH void Area_DrawGouraudQuad(u32* record) {
             } else {
                 src += 4;
             }
-            setRGB0(prim, prim->r1 = (*(u32*)src & 0x1F) * 8, prim->g1 = (*(u32*)src >> 2) & 0xF8, prim->b1 = (*(u32*)src >> 7) & 0xF8);
-            setRGB2(prim, prim->r3 = (*(u16*)(src + 2) & 0x1F) * 8, prim->g3 = (*(u32*)src >> 18) & 0xF8, prim->b3 = (*(u32*)src >> 23) & 0xF8);
+            setRGB0(prim, prim->r1 = (*(u32*)src & 0x1F) * 8, prim->g1 = (*(u32*)src >> 2) & 0xF8,
+                    prim->b1 = (*(u32*)src >> 7) & 0xF8);
+            setRGB2(prim, prim->r3 = (*(u16*)(src + 2) & 0x1F) * 8, prim->g3 = (*(u32*)src >> 18) & 0xF8,
+                    prim->b3 = (*(u32*)src >> 23) & 0xF8);
             GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_G4));
         }
     }
@@ -687,7 +698,9 @@ MATCH void func_80158830(void* obj) {
         rect.x = entry->bytes.x;
         setRECT(&rect, x_part + (rect.x >> 1), entry->bytes.y + 256, entry->bytes.w, entry->bytes.h + 1);
         control = entry->control;
-        SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, (((entry->control >> 0xD) & 0x780) + SCREEN_WIDTH) + ((control >> 9) & 0x7F), (entry->control & BYTE_MASK) | 0x100);
+        SetDrawMove(GFX_CURSOR(DR_MOVE), &rect,
+                    (((entry->control >> 0xD) & 0x780) + SCREEN_WIDTH) + ((control >> 9) & 0x7F),
+                    (entry->control & BYTE_MASK) | 0x100);
         GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(DR_MOVE));
     }
 }
@@ -734,7 +747,8 @@ MATCH void func_80158940(void* obj) {
         for (; j < PARTY_SLOT_COUNT; flag += sizeof(PartyMember), marker += sizeof(PartyMember), j++) {
             point_x = g_Game.members[j].pos.x.fixed + COORD_HALF;
             point_y = g_Game.members[j].pos.y.fixed + COORD_HALF;
-            if (FIX_INT(point_x) >= x && FIX_INT(point_x) < width + x && FIX_INT(point_y) >= y && FIX_INT(point_y) < height + y) {
+            if (FIX_INT(point_x) >= x && FIX_INT(point_x) < width + x && FIX_INT(point_y) >= y &&
+                FIX_INT(point_y) < height + y) {
                 if (cursor->rect & 1) {
                     *marker |= 1;
                     *flag = 4;
@@ -746,7 +760,8 @@ MATCH void func_80158940(void* obj) {
         }
         point_x = g_Game.base_x.fixed + COORD_HALF;
         point_y = g_Game.base_y.fixed + COORD_HALF;
-        if (FIX_INT(point_x) >= x && FIX_INT(point_x) < width + x && FIX_INT(point_y) >= y && FIX_INT(point_y) < height + y) {
+        if (FIX_INT(point_x) >= x && FIX_INT(point_x) < width + x && FIX_INT(point_y) >= y &&
+            FIX_INT(point_y) < height + y) {
             if (cursor->rect & 1) {
                 g_Game.height_zone_flags |= 1;
             } else {

@@ -92,8 +92,10 @@ u16      g_BossEnemyScript[6]   = {0, 0x0101, 0x0404, 0x0303, 0, 0};
 /* D_800C1B40 */
 u16      g_BossEnemyActions[6]  = {0x0600, 0x0600, 0x0602, 0xFFFF, 0x0601, 0};
 /* D_800C1B4C */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyAction,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyAction,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
+                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
+                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 /* Shared code, placed here for link order. */
 #include "shared/Effect_PlayOnce.inc.c"

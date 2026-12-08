@@ -138,8 +138,18 @@ ASSERT_OFFSET(Weapon, description, 0x14);
 ASSERT_OFFSET(Weapon, price, 0x16);
 ASSERT_SIZE(Weapon, WEAPON_STRIDE);
 
-#define WEAPON(name, equipability, header_flags, type, element, weight, sound, power, description, price)              \
-    {{name, (equipability), (header_flags)}, (type), (element), (weight), (sound), (power), 0, (description), (price)}
+#define WEAPON(name, equipability, header_flags, type, element, weight, sound, power, description, price) \
+    {                                                                                                     \
+        {name, (equipability), (header_flags)},                                                           \
+        (type),                                                                                           \
+        (element),                                                                                        \
+        (weight),                                                                                         \
+        (sound),                                                                                          \
+        (power),                                                                                          \
+        0,                                                                                                \
+        (description),                                                                                    \
+        (price) \
+}
 
 typedef struct Armor {
     ItemHeader header;
@@ -160,7 +170,11 @@ ASSERT_OFFSET(Armor, description, 0x12);
 ASSERT_OFFSET(Armor, price, 0x14);
 ASSERT_SIZE(Armor, ARMOR_STRIDE);
 
-#define ARMOR(name, equipability, header_flags, type, weight, power, description, price) {{name, (equipability), (header_flags)}, (type), (weight), (power), 0, (description), (price)}
+#define ARMOR(name, equipability, header_flags, type, weight, power, description, price)              \
+    {                                                                                                 \
+        {name, (equipability), (header_flags)}, \
+        (type), (weight), (power), 0, (description), (price) \
+    }
 
 typedef struct Accessory {
     ItemHeader header;
@@ -177,7 +191,11 @@ ASSERT_OFFSET(Accessory, description, 0x10);
 ASSERT_OFFSET(Accessory, price, 0x12);
 ASSERT_SIZE(Accessory, ACCESSORY_STRIDE);
 
-#define ACCESSORY(name, equipability, header_flags, type, weight, description, price) {{name, (equipability), (header_flags)}, (type), (weight), (description), (price)}
+#define ACCESSORY(name, equipability, header_flags, type, weight, description, price)     \
+    {                                                                                     \
+        {name, (equipability), (header_flags)}, \
+        (type), (weight), (description), (price) \
+    }
 
 /* The g_GameShopStock index a shop counter opens, from the area scripts that spawn it. */
 typedef enum ShopId {

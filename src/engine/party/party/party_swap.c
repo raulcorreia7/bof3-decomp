@@ -28,14 +28,15 @@ MATCH void Party_BattlersSwapRows(s32 slot_a, s32 slot_b, s32 skip_state) {
     g_Game.members[(u8)slot_a].chr.character_id = g_Game.members[(u8)slot_b].chr.character_id;
     g_Game.members[(u8)slot_b].chr.character_id = val_b;
     if (!(skip_state & BYTE_MASK)) {
-        val_b                                                        = g_Game.members[(u8)slot_a].facing;
-        g_Game.members[(u8)slot_a].facing                            = g_Game.members[(u8)slot_b].facing;
-        g_Game.members[(u8)slot_b].facing                            = val_b;
-        val_b                                                        = g_Game.members[(u8)slot_a].draw_layer;
-        g_Game.members[(u8)slot_a].draw_layer                        = g_Game.members[(u8)slot_b].draw_layer;
-        g_Game.members[(u8)slot_b].draw_layer                        = val_b;
-        val_b                                                        = g_Game.members[(u8)slot_a].status.field.flags.unsigned_value;
-        g_Game.members[(u8)slot_a].status.field.flags.unsigned_value = g_Game.members[(u8)slot_b].status.field.flags.unsigned_value;
+        val_b                                 = g_Game.members[(u8)slot_a].facing;
+        g_Game.members[(u8)slot_a].facing     = g_Game.members[(u8)slot_b].facing;
+        g_Game.members[(u8)slot_b].facing     = val_b;
+        val_b                                 = g_Game.members[(u8)slot_a].draw_layer;
+        g_Game.members[(u8)slot_a].draw_layer = g_Game.members[(u8)slot_b].draw_layer;
+        g_Game.members[(u8)slot_b].draw_layer = val_b;
+        val_b                                 = g_Game.members[(u8)slot_a].status.field.flags.unsigned_value;
+        g_Game.members[(u8)slot_a].status.field.flags.unsigned_value =
+            g_Game.members[(u8)slot_b].status.field.flags.unsigned_value;
         g_Game.members[(u8)slot_b].status.field.flags.unsigned_value = val_b;
         val_w                                                        = g_Game.members[(u8)slot_a].pos.x.fixed;
         g_Game.members[(u8)slot_a].pos.x.fixed                       = g_Game.members[(u8)slot_b].pos.x.fixed;
@@ -92,7 +93,8 @@ MATCH void func_801BEBB0(void) {
         while ((random = RANDOM_MASK(0x7F)) >= 101) {
         }
         if (slot < g_Game.party_size) {
-            if (g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][slot]]].stats.surprise_chance >= random) {
+            if (g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][slot]]]
+                    .stats.surprise_chance >= random) {
                 id = Actor_FindFreeSpawned();
                 if (id != GAME_NONE) {
                     g_SpawnedActors[id].header.flags = one;

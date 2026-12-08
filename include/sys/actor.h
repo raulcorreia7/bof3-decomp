@@ -185,34 +185,34 @@ typedef union ActorRole {
 ASSERT_SIZE(ActorRole, 1);
 
 typedef struct Actor {
-    TaskHeader      header; /* 0x00 */
+    TaskHeader header; /* 0x00 */
     /* The scratch of the routine that owns the actor; each routine uses it for its own purpose. */
-    u8              vars[4];      /* 0x03 */
-    u8              option_flags; /* 0x07 - ActorOptionFlags */
-    u8              direction;    /* 0x08 - the 1-based direction the actor faces; walk and draw scripts index by it */
-    u8              timer;        /* 0x09 - counted up or down by the area step handlers */
-    u8              counter;      /* 0x0A */
-    ActorRole       param;        /* 0x0B */
-    Vec3S32         vel;          /* 0x0C added to x, y and z each step; z is the signed vertical speed */
+    u8         vars[4];      /* 0x03 */
+    u8         option_flags; /* 0x07 - ActorOptionFlags */
+    u8         direction;    /* 0x08 - the 1-based direction the actor faces; walk and draw scripts index by it */
+    u8         timer;        /* 0x09 - counted up or down by the area step handlers */
+    u8         counter;      /* 0x0A */
+    ActorRole  param;        /* 0x0B */
+    Vec3S32    vel;          /* 0x0C added to x, y and z each step; z is the signed vertical speed */
     /* The two arguments the spawner gives the routine that owns the actor, beside the scratch cells vars[4] (commu00: the party actor to sit on and the offset row). */
-    s32             args[2];           /* 0x18 */
-    s32             gravity;           /* 0x20 added to vz each step */
-    u8              active_flags;      /* 0x24 - ActorActiveFlags; bit 0x40 marks a usable row */
-    u8              sheet_page;        /* 0x25 - sprite: texture page of the sheet (Party_MemberLoadSprite) */
-    u8              sheet_row;         /* 0x26 - sprite: sheet row in the page; Party_MemberRemove stores other values */
-    u8              clut_select;       /* 0x27 - sprite: CLUT selector (Area_BuildClut); battle number actors keep the
+    s32        args[2];      /* 0x18 */
+    s32        gravity;      /* 0x20 added to vz each step */
+    u8         active_flags; /* 0x24 - ActorActiveFlags; bit 0x40 marks a usable row */
+    u8         sheet_page;   /* 0x25 - sprite: texture page of the sheet (Party_MemberLoadSprite) */
+    u8         sheet_row;    /* 0x26 - sprite: sheet row in the page; Party_MemberRemove stores other values */
+    u8         clut_select;  /* 0x27 - sprite: CLUT selector (Area_BuildClut); battle number actors keep the
                                 *        value they draw here */
-    u8              palette_8bit;      /* 0x28 - sprite: palette type, nonzero draws 8-bit (Area_BuildClut) */
-    u8              draw_layer;        /* 0x29 - the ordering-table layer GFX_AddPrim files its primitives in */
-    u8              mirror;            /* 0x2A - sprite: mirror flag, 0 or 1 (Area_DrawObjectSprite) */
-    u8              rotation;          /* 0x2B - sprite: row of g_SpriteCellRotations that Area_AddGridActor reads (3 entries per row) */
-    u16             script_section;    /* 0x2C - the section of g_Scripts the actor's script_record is looked up in; AreaActorDef.script_section is copied here */
-    u16             screen_x;          /* 0x2E - HUD banner and marker screen x */
-    s16             screen_y;          /* 0x30 - HUD banner and marker screen y */
-    s16             sort_key;          /* 0x32 - signed: every matched user loads it with lh; the draw sort key the sprite draw builds (depth row in the high byte, a position byte below it) */
-    WorldPos        pos;               /* 0x34; z integer is ground height */
-    SpriteScale     scale;             /* 0x40 16.16; 0x10000 is full size */
-    u8              scale_flag;        /* 0x48 - nonzero draws the sprite scaled: Area_DrawObjectSprite adds draw mode bit 4 and clips by scale; commu00 calls it the reset flag */
+    u8         palette_8bit; /* 0x28 - sprite: palette type, nonzero draws 8-bit (Area_BuildClut) */
+    u8         draw_layer;   /* 0x29 - the ordering-table layer GFX_AddPrim files its primitives in */
+    u8         mirror;       /* 0x2A - sprite: mirror flag, 0 or 1 (Area_DrawObjectSprite) */
+    u8 rotation; /* 0x2B - sprite: row of g_SpriteCellRotations that Area_AddGridActor reads (3 entries per row) */
+    u16 script_section; /* 0x2C - the section of g_Scripts the actor's script_record is looked up in; AreaActorDef.script_section is copied here */
+    u16 screen_x;       /* 0x2E - HUD banner and marker screen x */
+    s16 screen_y;       /* 0x30 - HUD banner and marker screen y */
+    s16 sort_key; /* 0x32 - signed: every matched user loads it with lh; the draw sort key the sprite draw builds (depth row in the high byte, a position byte below it) */
+    WorldPos    pos;   /* 0x34; z integer is ground height */
+    SpriteScale scale; /* 0x40 16.16; 0x10000 is full size */
+    u8 scale_flag; /* 0x48 - nonzero draws the sprite scaled: Area_DrawObjectSprite adds draw mode bit 4 and clips by scale; commu00 calls it the reset flag */
     u8              script_step_count; /* 0x49 */
     u8              anim_delay;        /* 0x4A - sprite animation: ticks left in the step; fishing prompt rows hold
                                 *        the prompt column here */
@@ -237,21 +237,21 @@ typedef struct Actor {
                                 *        state_78 */
     u8              target_direction;  /* 0x79 */
     u8              callback_index;    /* 0x7A - index of the scenario callback table; 0xFF is none */
-    u8              move_timer;        /* 0x7B - walk-burst frames left (actor_wander); counts down, at 0 the next move is picked */
-    u16             message_id;        /* 0x7C - 16-bit signal; commu00 calls it the label id */
-    u16             script_cursor;     /* 0x7E */
-    s32             walk_dest_x;       /* 0x80 - x the walk ends at */
-    s32             walk_dest_y;       /* 0x84 - y the walk ends at */
-    u32             best_dist_sq;      /* 0x88 */
-    ActorTail       ext;               /* 0x8C - see ActorTail */
-    u16             roll_90;           /* 0x90 */
-    u8              fish_row;          /* 0x92 - the pond row a fish swims in, 0-3; the
+    u8        move_timer; /* 0x7B - walk-burst frames left (actor_wander); counts down, at 0 the next move is picked */
+    u16       message_id; /* 0x7C - 16-bit signal; commu00 calls it the label id */
+    u16       script_cursor; /* 0x7E */
+    s32       walk_dest_x;   /* 0x80 - x the walk ends at */
+    s32       walk_dest_y;   /* 0x84 - y the walk ends at */
+    u32       best_dist_sq;  /* 0x88 */
+    ActorTail ext;           /* 0x8C - see ActorTail */
+    u16       roll_90;       /* 0x90 */
+    u8        fish_row;      /* 0x92 - the pond row a fish swims in, 0-3; the
                                 *        y limits are 62 - fish_row * 12
                                 *        (area030/04 func_801DE5EC, func_801E03F8) */
-    u8              fade_slot;         /* 0x93 - the palette fade slot GFX_PaletteAllocFade returned for the actor's script tint and fade ops */
-    u8              action_index;      /* 0x94 - bits 0-6: row of the area action table the actor runs, 0x7F none; bit 7: the action ran once */
-    u8              selector_context;  /* 0x95 */
-    u8              pad_96[0x02];      /* 0x96-0x97 */
+    u8 fade_slot; /* 0x93 - the palette fade slot GFX_PaletteAllocFade returned for the actor's script tint and fade ops */
+    u8 action_index; /* 0x94 - bits 0-6: row of the area action table the actor runs, 0x7F none; bit 7: the action ran once */
+    u8 selector_context; /* 0x95 */
+    u8 pad_96[0x02];     /* 0x96-0x97 */
 } Actor;
 
 ASSERT_OFFSET(Actor, header, 0x00);

@@ -112,7 +112,8 @@ MATCH void BMagic_ChlorineApply(void) {
 static void BMagic_ChlorineCloudDraw(void);
 
 /* func_801EF120 */
-MATCH static void BMagic_ChlorineCloudUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(s_BMagicChlorineCloudStepHandlers, BMagic_ChlorineCloudDraw)}
+MATCH static void BMagic_ChlorineCloudUpdate(void){
+    BMAGIC_DISPATCH_AND_CALL_RUNNING(s_BMagicChlorineCloudStepHandlers, BMagic_ChlorineCloudDraw)}
 
 /* func_801EF198 */
 MATCH static void BMagic_ChlorineCloudStart(void) {
@@ -158,10 +159,14 @@ MATCH static void BMagic_ChlorineCloudDraw(void) {
     prim                        = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(512), g_ScratchPad.cells.words[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(512), g_ScratchPad.cells.words[0]),
-           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(1536), g_ScratchPad.cells.words[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(1536), g_ScratchPad.cells.words[0]),
-           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(3584), g_ScratchPad.cells.words[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(3584), g_ScratchPad.cells.words[0]),
-           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(2560), g_ScratchPad.cells.words[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(2560), g_ScratchPad.cells.words[0]));
+    setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(512), g_ScratchPad.cells.words[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(512), g_ScratchPad.cells.words[0]),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(1536), g_ScratchPad.cells.words[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(1536), g_ScratchPad.cells.words[0]),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(3584), g_ScratchPad.cells.words[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(3584), g_ScratchPad.cells.words[0]),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(2560), g_ScratchPad.cells.words[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(2560), g_ScratchPad.cells.words[0]));
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
     prim->clut  = GetClut(32, 506);
     setUVWH(prim, 128, 32, 32, 32);
@@ -170,7 +175,8 @@ MATCH static void BMagic_ChlorineCloudDraw(void) {
 }
 
 /* func_801EF6B0 */
-MATCH static void BMagic_ChlorineCopyTask(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicChlorineCopyStepHandlers, s_BMagicChlorineCopyStepHandlers)}
+MATCH static void BMagic_ChlorineCopyTask(void){
+    BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicChlorineCopyStepHandlers, s_BMagicChlorineCopyStepHandlers)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
@@ -211,10 +217,13 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801EEC18 */
-static const BMagicChlorineCopyStepHandlers s_BMagicChlorineCopyStepHandlers = {{Effect_SetDuration, BMagic_ChlorineCopyPlay, BMagic_ChlorineCopyHold, Effect_End}};
+static const BMagicChlorineCopyStepHandlers s_BMagicChlorineCopyStepHandlers = {
+    {Effect_SetDuration, BMagic_ChlorineCopyPlay, BMagic_ChlorineCopyHold, Effect_End}
+};
 
 /* D_801EF89C */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_ChlorineCloudUpdate, BMagic_ChlorineCopyTask};
 
 /* D_801EF8A4 */
-static Callback s_BMagicChlorineCloudStepHandlers[3] = {BMagic_ChlorineCloudStart, Effect_CountUpTimersByTwoNextStep, Effect_CountDownTimer};
+static Callback s_BMagicChlorineCloudStepHandlers[3] = {BMagic_ChlorineCloudStart, Effect_CountUpTimersByTwoNextStep,
+                                                        Effect_CountDownTimer};

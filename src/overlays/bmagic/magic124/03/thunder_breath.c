@@ -97,8 +97,10 @@ MATCH static void BMagic_ThunderBreathDrawOrb(void) {
         poly = GFX_CURSOR(POLY_G3);
         SetPolyG3(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
-        setXY3(poly, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), radius),
-               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), radius), SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), radius),
+        setXY3(poly, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value,
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), radius),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), radius),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), radius),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), radius));
         setRGB0(poly, red, green, blue);
         setRGB1(poly, 1, 1, 1);
@@ -155,7 +157,8 @@ MATCH static void BMagic_ThunderBreathBoltAim(void) {
         g_ScratchPad.cells.halves[7] = SELF(PartyMember)->screen_y.value;
         g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value = battler->screen_x.value;
         g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value = battler->screen_y.value;
-        SELF(PartyMember)->vars[2] = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
+        SELF(PartyMember)->vars[2] = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4],
+                                            g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
         if (SELF(PartyMember)->pick.vars & 1) {
             SELF(PartyMember)->vars[2] += RANDOM_MASK(7) << 6;
         } else {
@@ -227,7 +230,7 @@ MATCH static void BMagic_ThunderBreathBoltDraw(void) {
     sway                                      = FIXED_MUL(rsin((SELF(PartyMember)->param.timer & 0x1F) << 7), 4);
     RIBBON_NEXT_X                             = g_ScratchPadVectors[0].vx + FIXED_MUL(rsin(angle), sway);
     RIBBON_NEXT_Y                             = g_ScratchPadVectors[0].vy + FIXED_MUL(rcos(angle), sway);
-    RIBBON_NEXT_ANGLE                         = ratan2(RIBBON_PREV_X - RIBBON_NEXT_X, RIBBON_PREV_Y - RIBBON_NEXT_Y) - ANGLE_90;
+    RIBBON_NEXT_ANGLE = ratan2(RIBBON_PREV_X - RIBBON_NEXT_X, RIBBON_PREV_Y - RIBBON_NEXT_Y) - ANGLE_90;
     for (i = 1; i < SELF(PartyMember)->timer + 1; i++) {
         RIBBON_PREV_WIDTH = RIBBON_WIDTH;
         if ((i & 7) == 0) {
@@ -237,9 +240,10 @@ MATCH static void BMagic_ThunderBreathBoltDraw(void) {
         RIBBON_PREV_Y = RIBBON_NEXT_Y;
         g_ScratchPadVectors[0].vx += FIXED_MUL(rsin(SELF(PartyMember)->vars[2]), 16);
         g_ScratchPadVectors[0].vy += FIXED_MUL(rcos(SELF(PartyMember)->vars[2]), 16);
-        sway              = FIXED_MUL(rsin(((SELF(PartyMember)->param.timer + i) & 0x1F) << 7), FIXED_MUL(rsin(i * (ANGLE_180 / SELF(PartyMember)->timer)), RANDOM_MASK(0xF) + 0x18));
-        RIBBON_NEXT_X     = g_ScratchPadVectors[0].vx + FIXED_MUL(rsin(angle), sway);
-        RIBBON_NEXT_Y     = g_ScratchPadVectors[0].vy + FIXED_MUL(rcos(angle), sway);
+        sway          = FIXED_MUL(rsin(((SELF(PartyMember)->param.timer + i) & 0x1F) << 7),
+                                  FIXED_MUL(rsin(i * (ANGLE_180 / SELF(PartyMember)->timer)), RANDOM_MASK(0xF) + 0x18));
+        RIBBON_NEXT_X = g_ScratchPadVectors[0].vx + FIXED_MUL(rsin(angle), sway);
+        RIBBON_NEXT_Y = g_ScratchPadVectors[0].vy + FIXED_MUL(rcos(angle), sway);
         RIBBON_PREV_ANGLE = RIBBON_NEXT_ANGLE + ANGLE_90;
         RIBBON_NEXT_ANGLE = ratan2(RIBBON_PREV_X - RIBBON_NEXT_X, RIBBON_PREV_Y - RIBBON_NEXT_Y);
         prim              = GFX_CURSOR(POLY_G4);
@@ -271,7 +275,8 @@ MATCH static void BMagic_ThunderBreathBoltDraw(void) {
         prim->y1 = RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH + 8);
         prim->x3 = RIBBON_NEXT_X + FIXED_MUL(rsin(RIBBON_NEXT_ANGLE), RIBBON_WIDTH + 8);
         prim->y3 = RIBBON_NEXT_Y + FIXED_MUL(rcos(RIBBON_NEXT_ANGLE), RIBBON_WIDTH + 8);
-        setXY0(prim, RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH), RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH));
+        setXY0(prim, RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH),
+               RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH));
         prim->x2 = RIBBON_NEXT_X + FIXED_MUL(rsin(RIBBON_NEXT_ANGLE), RIBBON_WIDTH);
         prim->y2 = RIBBON_NEXT_Y + FIXED_MUL(rcos(RIBBON_NEXT_ANGLE), RIBBON_WIDTH);
         setRGB0(prim, red, green, grey);
@@ -289,7 +294,8 @@ MATCH static void BMagic_ThunderBreathBoltDraw(void) {
         PSX_SET_SEMI_TRANSPARENT(prim);
         RIBBON_PREV_ANGLE -= ANGLE_180;
         RIBBON_NEXT_ANGLE -= ANGLE_180;
-        setXY0(prim, RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH), RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH));
+        setXY0(prim, RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH),
+               RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH));
         prim->x2 = RIBBON_NEXT_X + FIXED_MUL(rsin(RIBBON_NEXT_ANGLE), RIBBON_WIDTH);
         prim->y2 = RIBBON_NEXT_Y + FIXED_MUL(rcos(RIBBON_NEXT_ANGLE), RIBBON_WIDTH);
         prim->x1 = RIBBON_PREV_X;
@@ -309,7 +315,8 @@ MATCH static void BMagic_ThunderBreathBoltDraw(void) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY0(prim, RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH + 8), RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH + 8));
+        setXY0(prim, RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH + 8),
+               RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH + 8));
         prim->x2 = RIBBON_NEXT_X + FIXED_MUL(rsin(RIBBON_NEXT_ANGLE), RIBBON_WIDTH + 8);
         prim->y2 = RIBBON_NEXT_Y + FIXED_MUL(rcos(RIBBON_NEXT_ANGLE), RIBBON_WIDTH + 8);
         prim->x1 = RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH);
@@ -397,8 +404,10 @@ MATCH static void BMagic_ThunderBreathSparkDrawFan(void) {
         poly = GFX_CURSOR(POLY_G3);
         SetPolyG3(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
-        setXY3(poly, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), radius),
-               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), radius), SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), radius),
+        setXY3(poly, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value,
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), radius),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), radius),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), radius),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), radius));
         setRGB0(poly, centre, centre, centre);
         setRGB1(poly, red, green, blue);
@@ -428,10 +437,14 @@ MATCH static void BMagic_ThunderBreathSparkDrawRing(void) {
         poly = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
-        setXY4(poly, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), outer), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), outer),
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), outer), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), outer),
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), inner), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), inner),
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), inner), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), inner));
+        setXY4(poly, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), outer),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), outer),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), outer),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), outer),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), inner),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), inner),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), inner),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), inner));
         setRGB0(poly, 1, 1, 1);
         setRGB1(poly, 1, 1, 1);
         setRGB2(poly, red, green, blue);
@@ -450,13 +463,17 @@ MATCH static void BMagic_ThunderBreathSparkDrawRing(void) {
 
 /* D_801EEC04 */
 static const BMagicThunderBreathStepHandlers s_BMagicThunderBreathStepHandlers = {
-    {BMagic_ThunderBreathStart, Effect_RequestTargetOnTimerZero, BMagic_ThunderBreathWaitBolts, Effect_MarkDamagedOnZeroTick}};
+    {BMagic_ThunderBreathStart, Effect_RequestTargetOnTimerZero, BMagic_ThunderBreathWaitBolts,
+     Effect_MarkDamagedOnZeroTick}
+};
 
 /* D_801F08DC */
-Callback        g_BMagicEffectModeHandlers[6]             = {BMagic_ThunderBreathBoltTask, BMagic_ThunderBreathSparkUpdate, BMagic_ThunderBreathBoltAim,
-                                                             BMagic_ThunderBreathBoltGrow, BMagic_ThunderBreathBoltHold,    BMagic_ThunderBreathBoltEnd};
+Callback        g_BMagicEffectModeHandlers[6] = {BMagic_ThunderBreathBoltTask, BMagic_ThunderBreathSparkUpdate,
+                                                 BMagic_ThunderBreathBoltAim,  BMagic_ThunderBreathBoltGrow,
+                                                 BMagic_ThunderBreathBoltHold, BMagic_ThunderBreathBoltEnd};
 /* D_801F08F4 */
-static Callback s_BMagicThunderBreathSparkStepHandlers[3] = {BMagic_ThunderBreathSparkStart, BMagic_ThunderBreathSparkGrow, BMagic_ThunderBreathSparkFade};
+static Callback s_BMagicThunderBreathSparkStepHandlers[3] = {
+    BMagic_ThunderBreathSparkStart, BMagic_ThunderBreathSparkGrow, BMagic_ThunderBreathSparkFade};
 
 /* D_801F0900 */
 BattleEffect g_BMagicThunderBreathEffects[64] = {0};

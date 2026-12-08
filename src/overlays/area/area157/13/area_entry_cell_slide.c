@@ -15,7 +15,8 @@ MATCH void func_801F3484(void) {
 
 MATCH void func_801F35E0(void) {
     if (SELF(Actor)->direction != FACING_UP_LEFT) {
-        if (abs(g_Game.members[0].pos.y.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y) - 2) | COORD_HALF)) <= COORD_HALF) {
+        if (abs(g_Game.members[0].pos.y.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y) - 2) | COORD_HALF)) <=
+            COORD_HALF) {
             if (abs(g_Game.members[0].pos.x.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x))) <= TO_COORD(1) ||
                 abs(g_Game.members[0].pos.x.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1)) <= TO_COORD(1)) {
                 if (g_GameStateIndex == GAME_REQUEST_IDLE) {
@@ -25,7 +26,8 @@ MATCH void func_801F35E0(void) {
             }
         }
     } else {
-        if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) - 2) | COORD_HALF)) <= COORD_HALF) {
+        if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) - 2) | COORD_HALF)) <=
+            COORD_HALF) {
             if (abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y))) <= TO_COORD(1) ||
                 abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y) + 1)) <= TO_COORD(1)) {
                 if (g_GameStateIndex == GAME_REQUEST_IDLE) {
@@ -49,7 +51,8 @@ MATCH void func_801F3760(void) {
 
     work = SELF(Actor);
     if (work->direction != FACING_UP_LEFT) {
-        if (abs(g_Game.members[0].pos.y.fixed - (TO_COORD((s32)COORD_INT(work->pos.y) - 2) | COORD_HALF)) > COORD_HALF) {
+        if (abs(g_Game.members[0].pos.y.fixed - (TO_COORD((s32)COORD_INT(work->pos.y) - 2) | COORD_HALF)) >
+            COORD_HALF) {
             goto advance;
         }
         if (abs(g_Game.members[0].pos.x.fixed - TO_COORD(COORD_INT(work->pos.x))) <= TO_COORD(2)) {
@@ -59,7 +62,8 @@ MATCH void func_801F3760(void) {
             return;
         }
     } else {
-        if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(work->pos.x) - 2) | COORD_HALF)) > COORD_HALF) {
+        if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(work->pos.x) - 2) | COORD_HALF)) >
+            COORD_HALF) {
             goto advance;
         }
         if (abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(work->pos.y))) <= TO_COORD(2)) {

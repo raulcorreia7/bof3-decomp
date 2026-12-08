@@ -10,7 +10,8 @@
 #endif
 
 /* Runs one route step's script: when the facing index has reached the direction byte, it selects the script id for the turn (0x40 at the back facing, 0x41 at the away facing) and advances the task state. */
-#define CHAR_RUN_STEP_SCRIPT(FACING_SCRIPT_40, FACING_SCRIPT_41) CHAR_RUN_STEP_CASES(FACING_SCRIPT_40, 0x40, FACING_SCRIPT_41, 0x41)
+#define CHAR_RUN_STEP_SCRIPT(FACING_SCRIPT_40, FACING_SCRIPT_41)        \
+    CHAR_RUN_STEP_CASES(FACING_SCRIPT_40, 0x40, FACING_SCRIPT_41, 0x41)
 
 /* The same step with the two switch cases written in the given order: a member whose retail switch tests the 0x41 facing first passes the 0x41 case first. */
 #define CHAR_RUN_STEP_CASES(FIRST_FACING, FIRST_SCRIPT, SECOND_FACING, SECOND_SCRIPT)        \
@@ -111,7 +112,8 @@
 
 void PlChar_SpawnActor(u8 type, s32 x, s32 y);
 
-#define CHAR_CELL_CODE_BLOCKS_CHARACTER(cell) ((u8)((cell) + 0x10) < 2 || ((cell) & BYTE_MASK) == 0xF4 || (u8)((cell) + 0xA) < 2)
+#define CHAR_CELL_CODE_BLOCKS_CHARACTER(cell)                                           \
+    ((u8)((cell) + 0x10) < 2 || ((cell) & BYTE_MASK) == 0xF4 || (u8)((cell) + 0xA) < 2)
 
 #define CHAR_PROBE_CELL_CODE(CALLEE)                                            \
     s32 cell;                                                                   \
@@ -171,17 +173,18 @@ s32 PlChar_CheckFacingCell(void);
 s32 PlChar_PickUpCell(s16 x, s16 y);
 
 /* Probes the cell one facing step (doubled) from the indexed route record for a party member. */
-#define PLCHAR_CHECK_FACING_FOLLOWER(index)                                                                                  \
-    {                                                                                                                        \
-        s32 i;                                                                                                               \
-        s32 x = g_SpawnedActors[index].pos.x.fixed + g_FacingStepOffsets[SELF(Actor)->direction].x * 2;                      \
-        s32 y = g_SpawnedActors[index].pos.y.fixed + g_FacingStepOffsets[SELF(Actor)->direction].y * 2;                      \
-        for (i = 1; i < g_PartySize; i++) {                                                                                  \
-            if (Actor_IsInRange(x, y, COORD_INT(g_SpawnedActors[index].pos.z), 1, (Actor*)&g_Game.members[i]) & BYTE_MASK) { \
-                return 1;                                                                                                    \
-            }                                                                                                                \
-        }                                                                                                                    \
-        return 0;                                                                                                            \
+#define PLCHAR_CHECK_FACING_FOLLOWER(index)                                                                     \
+    {                                                                                                           \
+        s32 i;                                                                                                  \
+        s32 x = g_SpawnedActors[index].pos.x.fixed + g_FacingStepOffsets[SELF(Actor)->direction].x * 2;         \
+        s32 y = g_SpawnedActors[index].pos.y.fixed + g_FacingStepOffsets[SELF(Actor)->direction].y * 2;         \
+        for (i = 1; i < g_PartySize; i++) {                                                                     \
+            if (Actor_IsInRange(x, y, COORD_INT(g_SpawnedActors[index].pos.z), 1, (Actor*)&g_Game.members[i]) & \
+                BYTE_MASK) {                                                                                    \
+                return 1;                                                                                       \
+            }                                                                                                   \
+        }                                                                                                       \
+        return 0;                                                                                               \
     }
 
 extern Callback g_PlCharRyuRouteModeStepHandlers[];

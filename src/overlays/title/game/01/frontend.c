@@ -3,7 +3,8 @@
 /* The eight frontend state handlers are indexed by the state byte in
  * Title_Update. The table ends where the glyph geometry records begin. */
 static Callback s_TitleStepHandlers[8] = {
-    Title_Begin, Title_WaitFade, Title_AdvanceFade, Title_StartFade, Title_StartSelectedGame, Title_WaitInput, Title_UpdateChoicePrompt, Title_Leave,
+    Title_Begin,     Title_WaitFade,           Title_AdvanceFade, Title_StartFade, Title_StartSelectedGame,
+    Title_WaitInput, Title_UpdateChoicePrompt, Title_Leave,
 };
 
 /* Initializes the frontend overlay state, then runs its perpetual input,

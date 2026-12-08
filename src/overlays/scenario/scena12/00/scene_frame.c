@@ -429,8 +429,9 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameArea.area_id == AREA_ID_WYNDIA_WORLD_MAP || g_GameArea.area_id == AREA_ID_MOMO_TOWER_WORLD_MAP || g_GameArea.area_id == AREA_ID_RHAPALA_WORLD_MAP ||
-        g_GameArea.area_id == AREA_ID_YRAAL_WORLD_MAP || g_GameArea.area_id == AREA_ID_DAUNA_WORLD_MAP) {
+    if (g_GameArea.area_id == AREA_ID_WYNDIA_WORLD_MAP || g_GameArea.area_id == AREA_ID_MOMO_TOWER_WORLD_MAP ||
+        g_GameArea.area_id == AREA_ID_RHAPALA_WORLD_MAP || g_GameArea.area_id == AREA_ID_YRAAL_WORLD_MAP ||
+        g_GameArea.area_id == AREA_ID_DAUNA_WORLD_MAP) {
         SCRIPT_VARS_CLEAR_ALL();
         g_ScenarioState.sub_step = 0;
         g_ScenarioState.step     = 0;
@@ -560,7 +561,8 @@ MATCH void Scene_RunShipBoarding(void) {
             g_ScriptVars[0]          = 0;
             g_ScenarioState.sub_step = 22;
             SYS_SetFlag(g_SceneFlags, 0x17);
-            Game_RequestAreaChange(AREA_ID_LEGENDARY_MARINER_HUT, TO_COORD(68), TO_COORD_HALF(8), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_LEGENDARY_MARINER_HUT, TO_COORD(68), TO_COORD_HALF(8),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GamePrevSelection = GAME_NONE;
             break;
         case 22:
@@ -597,7 +599,8 @@ MATCH void Scene_RunShipBoarding(void) {
             g_ScriptVars[0]          = 0;
             g_ScenarioState.sub_step = 25;
             SYS_SetFlag(g_SceneFlags, 0x18);
-            Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(30), TO_COORD(93), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(30), TO_COORD(93),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             SND_BGMPlay(0x8F, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             break;
         case 25:
@@ -663,7 +666,8 @@ MATCH void Scene_RunShipBoarding(void) {
                     SYS_SetFlag(g_SceneFlags, 0x23);
                     break;
             }
-            Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(61), TO_COORD_HALF(43), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+            Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(61), TO_COORD_HALF(43),
+                                   AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             break;
         case 30:
             if (g_GameStateIndex != GAME_REQUEST_IDLE) {
@@ -795,7 +799,8 @@ MATCH void Scene_RunShipBoarding(void) {
                     SYS_ClearFlag(g_SceneFlags, 0x22);
                     break;
             }
-            Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(61), TO_COORD_HALF(43), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+            Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(61), TO_COORD_HALF(43),
+                                   AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             break;
         case 29:
         case 39:
@@ -864,7 +869,8 @@ MATCH void Scene_RunBoostGame(void) {
             }
             g_ScenarioState.sub_step = 7;
             g_ScriptVars[2]          = 2;
-            Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(4), TO_COORD(1), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+            Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(4), TO_COORD(1),
+                                   AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             break;
         case 7:
             Area_ScrollStartRoute(0);
@@ -878,7 +884,8 @@ MATCH void Scene_RunBoostGame(void) {
             g_ScriptVars[2]          = 1;
             g_ScenarioState.sub_step = 9;
             SYS_SetFlag(g_SceneFlags, 0x24);
-            Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(12), TO_COORD(89), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+            Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(12), TO_COORD(89),
+                                   AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             break;
         case 9:
             if (g_ScriptVars[0] != 10) {
@@ -919,7 +926,8 @@ MATCH void Scene_RunBoostGame(void) {
             g_ScriptVars[0]          = 0;
             g_ScriptVars[1]          = 1;
             g_ScenarioState.sub_step = 22;
-            Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(12), TO_COORD(89), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
+            Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(12), TO_COORD(89),
+                                   AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             break;
         case 22:
             if (g_ScriptVars[0] != 10) {
@@ -962,7 +970,8 @@ MATCH void Scene_RunBoostGame(void) {
             g_ScriptVars[1]          = 1;
             g_ScriptVars[2]          = 0;
             g_ScenarioState.sub_step = 22;
-            Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(12), TO_COORD(89), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
+            Game_RequestAreaChange(AREA_ID_BLACK_SHIP_BOOST_COUNTER, TO_COORD(12), TO_COORD(89),
+                                   AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             break;
         case 27:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA12_019, 28);
@@ -986,19 +995,23 @@ MATCH void Scene_RunBoostGame(void) {
             switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 17:
                     g_ScriptVars[1] = 0;
-                    Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(6), TO_COORD(92), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                    Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(6), TO_COORD(92),
+                                           AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                     break;
                 case 8:
                     g_ScriptVars[1] = 0;
-                    Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(6), TO_COORD(92), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
+                    Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(6), TO_COORD(92),
+                                           AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                     break;
                 case 13:
                     g_ScriptVars[1] = 1;
-                    Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(6), TO_COORD(92), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
+                    Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(6), TO_COORD(92),
+                                           AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                     break;
                 case 16:
                     g_ScriptVars[1] = 2;
-                    Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(6), TO_COORD(92), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
+                    Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(6), TO_COORD(92),
+                                           AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                     break;
             }
             break;
@@ -1012,7 +1025,8 @@ MATCH void Scene_RunBoostGame(void) {
             SYS_SetFlag(g_SceneFlags, 0x27);
             switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 8:
-                    Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD_HALF(49), TO_COORD_HALF(38), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
+                    Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD_HALF(49), TO_COORD_HALF(38),
+                                           AREA_ENTRY_MAP_LOADING | FACING_LEFT);
                     break;
                 case 17:
                     Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD_HALF(49), TO_COORD_HALF(38), 0x88);

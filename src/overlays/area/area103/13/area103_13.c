@@ -116,7 +116,8 @@ MATCH static void Area_ZubloDrawSpiral(AreaSpinEffect* effect) {
     angle = effect->angle;
     scale = effect->scale;
     shade = effect->unk_14;
-    setVector(&point, effect->pos.x + ((scale * rcos(angle)) >> 4), effect->pos.y + ((scale * rsin(angle)) >> 4), effect->pos.z);
+    setVector(&point, effect->pos.x + ((scale * rcos(angle)) >> 4), effect->pos.y + ((scale * rsin(angle)) >> 4),
+              effect->pos.z);
     Camera_ProjectPoint((s32*)&point, &screen);
     screen2 = screen;
     length  = 0;
@@ -138,7 +139,8 @@ MATCH static void Area_ZubloDrawSpiral(AreaSpinEffect* effect) {
         point.vz += 0x70000;
         from = point;
         scale += 0x18;
-        setVector(&point, effect->pos.x + ((scale * rcos(angle)) >> 4), effect->pos.y + ((scale * rsin(angle)) >> 4), effect->pos.z);
+        setVector(&point, effect->pos.x + ((scale * rcos(angle)) >> 4), effect->pos.y + ((scale * rsin(angle)) >> 4),
+                  effect->pos.z);
         from.vx = point.vx - from.vx;
         from.vy = point.vy - from.vy;
         from.vz = 0;
@@ -147,9 +149,11 @@ MATCH static void Area_ZubloDrawSpiral(AreaSpinEffect* effect) {
         from.vx = -from.vy;
         from.vy = from.vz;
         from.vz = 0;
-        setVector(&edge, point.vx + FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vx), point.vy + FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vy), point.vz);
+        setVector(&edge, point.vx + FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vx),
+                  point.vy + FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vy), point.vz);
         Camera_ProjectPoint((s32*)&edge, &screen);
-        setVector(&edge, point.vx - FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vx), point.vy - FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vy), point.vz);
+        setVector(&edge, point.vx - FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vx),
+                  point.vy - FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vy), point.vz);
         Camera_ProjectPoint((s32*)&edge, &screen2);
         prim->x2 = screen.vx;
         prim->y2 = screen.vy;
@@ -211,7 +215,8 @@ MATCH static void Area_ZubloDrawGlow(s32* pos, s16 radius, u8 center_shade, u8 r
         packet = GFX_BeginPolyG3(1);
         next   = angle + ONE / 32;
         other  = next & ANGLE_MASK;
-        setXY2(packet, screen.vx, screen.vy, (s16)(screen.vx + (FIXED_MUL(screen_radius, rcos(angle)))), (s16)(screen.vy + (FIXED_MUL(screen_radius, rsin(angle)))));
+        setXY2(packet, screen.vx, screen.vy, (s16)(screen.vx + (FIXED_MUL(screen_radius, rcos(angle)))),
+               (s16)(screen.vy + (FIXED_MUL(screen_radius, rsin(angle)))));
         packet->x2 = (s16)(screen.vx + (FIXED_MUL(screen_radius, rcos(other))));
         scale      = rsin(other);
         packet->y2 = (s16)(screen.vy + (FIXED_MUL(screen_radius, scale)));
@@ -677,11 +682,13 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
         g_ScratchPadVectors[3].vz = (-height / 2) - (D_801F5994[i].shade[3] * SELF(Actor)->sort_key) / 128;
 
         if (D_801F5994[i].page != 0) {
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x1, (long*)&prim->x0, (long*)&prim->x3, (long*)&prim->x2,
-                          &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&prim->x1, (long*)&prim->x0, (long*)&prim->x3,
+                          (long*)&prim->x2, &depth, &flag);
         } else {
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                          &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, &depth, &flag);
         }
         quad = &D_801F5994[i];
         tile = quad->tile[phase];
@@ -817,7 +824,8 @@ MATCH static void Area_ColumnDraw(s32 steps, s32 radius) {
         corners[3].vx          = x + size;
         SPAD(0)->vectors[3].vy = y + size;
         SPAD(0)->vectors[3].vz = z - offset * 8 - steps * 16;
-        RotTransPers4(&corners[1], &corners[2], &corners[3], &corners[0], (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, (long*)&prim->x0, &depth, &flag);
+        RotTransPers4(&corners[1], &corners[2], &corners[3], &corners[0], (long*)&prim->x1, (long*)&prim->x2,
+                      (long*)&prim->x3, (long*)&prim->x0, &depth, &flag);
         part   = (7 - i) * 8 + (7 - phase);
         radius = part * (radius << 18) / 128 & (0xF8 << 16);
         Area_ApplyTileToQuad((part / 4 << 19) | (0xBA00 << 16) | 0x9124, prim, 1);
@@ -961,39 +969,66 @@ u8 D_801F5944[4] = {0, 0, 0, 0};
 Callback g_AreaZubloRingModeHandlers[3] = {Area_ZubloRingStart, Area_ZubloRingGrow, Area_ZubloRingFade};
 
 /* D_801F5954 */
-Callback g_AreaZubloSceneStepHandlers[16] = {Area_ZubloSceneStart, Area_ZubloSceneWaitCue,    func_801F3D68,         func_801F3E10,       func_801F3EB4,       func_801F3F60,
-                                             Area_ZubloSceneCount, Area_ZubloSceneWaitBattle, Area_ZubloSceneSettle, Area_ZubloSceneEnd,  Area_ZubloBeatStart, Area_ZubloBeatWaitCue,
-                                             Area_ZubloBeatCount,  Area_ZubloBeatWaitBattle,  Area_ZubloBeatSettle,  Area_ZubloSceneClose};
+Callback g_AreaZubloSceneStepHandlers[16] = {Area_ZubloSceneStart,  Area_ZubloSceneWaitCue,
+                                             func_801F3D68,         func_801F3E10,
+                                             func_801F3EB4,         func_801F3F60,
+                                             Area_ZubloSceneCount,  Area_ZubloSceneWaitBattle,
+                                             Area_ZubloSceneSettle, Area_ZubloSceneEnd,
+                                             Area_ZubloBeatStart,   Area_ZubloBeatWaitCue,
+                                             Area_ZubloBeatCount,   Area_ZubloBeatWaitBattle,
+                                             Area_ZubloBeatSettle,  Area_ZubloSceneClose};
 
 LightPillarQuad D_801F5994[16] = {
-    {{0, 0, 0, 64}, 1, {4, 0}, 6},     {{0, 0, 64, 64}, 0, {5, 1}, 7},      {{0, 0, 64, 64}, 0, {4, 2}, 8},      {{0, 0, 64, 0}, 0, {5, 3}, 9},
-    {{0, 64, 0, 64}, 0, {20, 16}, 22}, {{64, 64, 64, 96}, 1, {21, 17}, 23}, {{64, 64, 96, 64}, 0, {20, 18}, 24}, {{64, 0, 64, 0}, 0, {21, 19}, 25},
-    {{0, 64, 0, 64}, 0, {4, 32}, 38},  {{64, 96, 64, 64}, 0, {5, 33}, 39},  {{96, 64, 64, 64}, 1, {4, 34}, 40},  {{64, 0, 64, 0}, 0, {5, 35}, 41},
-    {{0, 64, 0, 0}, 0, {20, 48}, 54},  {{64, 64, 0, 0}, 0, {21, 49}, 55},   {{64, 64, 0, 0}, 0, {20, 50}, 56},   {{64, 0, 0, 0}, 1, {21, 51}, 57},
+    {{0, 0, 0, 64},    1, {4, 0},   6 },
+    {{0, 0, 64, 64},   0, {5, 1},   7 },
+    {{0, 0, 64, 64},   0, {4, 2},   8 },
+    {{0, 0, 64, 0},    0, {5, 3},   9 },
+    {{0, 64, 0, 64},   0, {20, 16}, 22},
+    {{64, 64, 64, 96}, 1, {21, 17}, 23},
+    {{64, 64, 96, 64}, 0, {20, 18}, 24},
+    {{64, 0, 64, 0},   0, {21, 19}, 25},
+    {{0, 64, 0, 64},   0, {4, 32},  38},
+    {{64, 96, 64, 64}, 0, {5, 33},  39},
+    {{96, 64, 64, 64}, 1, {4, 34},  40},
+    {{64, 0, 64, 0},   0, {5, 35},  41},
+    {{0, 64, 0, 0},    0, {20, 48}, 54},
+    {{64, 64, 0, 0},   0, {21, 49}, 55},
+    {{64, 64, 0, 0},   0, {20, 50}, 56},
+    {{64, 0, 0, 0},    1, {21, 51}, 57},
 };
 
-u8 D_801F5A14[24] = {0, 64, 32, 64, 64, 64, 96, 64, 0, 128, 32, 128, 64, 128, 96, 128, 0, 192, 32, 192, 68, 79, 31, 128};
+u8 D_801F5A14[24] = {0,  64,  32, 64,  64, 64,  96, 64,  0,  128, 32, 128,
+                     64, 128, 96, 128, 0,  192, 32, 192, 68, 79,  31, 128};
 
 u8 D_801F5A2C[12] = {212, 79, 31, 128, 124, 80, 31, 128, 28, 81, 31, 128};
 
-u8 g_AreaExits[48] = {28, 68, 102, 0, 128, 28, 0, 5, 0, 2, 5, 0, 5, 25, 103, 0, 128, 76, 0, 13, 0, 2, 5, 0, 76, 12, 103, 0, 128, 5, 0, 24, 0, 2, 1, 0, 7, 6, 88, 0, 0, 55, 0, 56, 0, 2, 4, 0};
+u8 g_AreaExits[48] = {28, 68, 102, 0, 128, 28, 0, 5,  0, 2, 5, 0, 5, 25, 103, 0, 128, 76, 0, 13, 0, 2, 5, 0,
+                      76, 12, 103, 0, 128, 5,  0, 24, 0, 2, 1, 0, 7, 6,  88,  0, 0,   55, 0, 56, 0, 2, 4, 0};
 
-u8 g_AreaSetupStream[160] = {240, 0,   7,   240, 8,   0,   241, 2,   3,   112, 1, 115, 3,   3,   0,  75, 0, 14,  4,  1,   0, 24, 255, 255, 1,   2,   112, 1, 131, 3,   3,   1,
-                             80,  1,   29,  4,   2,   0,   25,  255, 255, 2,   0, 112, 1,   131, 3,  3,  1, 68,  1,  27,  4, 2,  0,   89,  255, 255, 3,   1, 224, 24,  0,   0,
-                             0,   0,   23,  254, 254, 254, 240, 0,   14,  240, 2, 19,  241, 2,   20, 16, 1, 115, 0,  3,   3, 0,  75,  0,   28,  6,   0,   0, 88,  255, 255, 254,
-                             254, 254, 241, 16,  8,   0,   2,   121, 0,   3,   3, 0,   47,  0,   51, 4,  2, 0,   72, 192, 0, 0,  254, 144, 0,   75,  0,   0, 59,  0,   42,  58,
-                             58,  1,   0,   0,   144, 0,   75,  0,   0,   9,   0, 10,  59,  25,  0,  0,  0, 144, 0,  75,  0, 0,  64,  0,   61,  90,  8,   0, 0,   0,   255, 0};
+u8 g_AreaSetupStream[160] = {
+    240, 0,   7,   240, 8,   0,   241, 2,   3, 112, 1,   115, 3,   3,  0,   75, 0,   14,  4,  1,  0,   24,  255,
+    255, 1,   2,   112, 1,   131, 3,   3,   1, 80,  1,   29,  4,   2,  0,   25, 255, 255, 2,  0,  112, 1,   131,
+    3,   3,   1,   68,  1,   27,  4,   2,   0, 89,  255, 255, 3,   1,  224, 24, 0,   0,   0,  0,  23,  254, 254,
+    254, 240, 0,   14,  240, 2,   19,  241, 2, 20,  16,  1,   115, 0,  3,   3,  0,   75,  0,  28, 6,   0,   0,
+    88,  255, 255, 254, 254, 254, 241, 16,  8, 0,   2,   121, 0,   3,  3,   0,  47,  0,   51, 4,  2,   0,   72,
+    192, 0,   0,   254, 144, 0,   75,  0,   0, 59,  0,   42,  58,  58, 1,   0,  0,   144, 0,  75, 0,   0,   9,
+    0,   10,  59,  25,  0,   0,   0,   144, 0, 75,  0,   0,   64,  0,  61,  90, 8,   0,   0,  0,  255, 0};
 
 u8 g_AreaScript0[4] = {255, 0, 0, 0};
 
-u8 g_AreaScript1[128] = {160, 0, 161, 1,   14,  1,   1,   1, 60,  60,  14, 0,   1,   1,  161, 2,  149, 0,  25, 159, 236, 162, 227, 1,   14,  1,   1,   1,  242, 5,   20, 14,
-                         0,   1, 1,   217, 236, 162, 161, 5, 14,  2,   1,  1,   95,  95, 95,  95, 162, 95, 95, 227, 5,   88,  149, 0,   25,  159, 178, 1,  14,  3,   1,  1,
-                         227, 6, 228, 88,  14,  2,   1,   0, 253, 227, 7,  162, 161, 8,  14,  0,  1,   1,  14, 4,   1,   0,   253, 162, 236, 227, 8,   10, 0,   222, 3,  4,
-                         15,  3, 64,  1,   64,  0,   10,  1, 236, 161, 17, 14,  0,   1,  0,   14, 2,   1,  1,  227, 9,   14,  5,   1,   1,   162, 161, 19, 230, 255, 0,  0};
+u8 g_AreaScript1[128] = {160, 0,   161, 1,   14, 1,  1,  1,   60,  60,  14,  0,   1,   1,   161, 2,   149, 0,   25,
+                         159, 236, 162, 227, 1,  14, 1,  1,   1,   242, 5,   20,  14,  0,   1,   1,   217, 236, 162,
+                         161, 5,   14,  2,   1,  1,  95, 95,  95,  95,  162, 95,  95,  227, 5,   88,  149, 0,   25,
+                         159, 178, 1,   14,  3,  1,  1,  227, 6,   228, 88,  14,  2,   1,   0,   253, 227, 7,   162,
+                         161, 8,   14,  0,   1,  1,  14, 4,   1,   0,   253, 162, 236, 227, 8,   10,  0,   222, 3,
+                         4,   15,  3,   64,  1,  64, 0,  10,  1,   236, 161, 17,  14,  0,   1,   0,   14,  2,   1,
+                         1,   227, 9,   14,  5,  1,  1,  162, 161, 19,  230, 255, 0,   0};
 
-u8 g_AreaScript2[28] = {244, 255, 128, 0, 161, 15, 178, 6, 222, 5, 87, 235, 87, 14, 1, 0, 0, 253, 14, 0, 0, 1, 162, 161, 19, 230, 255, 0};
+u8 g_AreaScript2[28] = {244, 255, 128, 0,   161, 15, 178, 6, 222, 5,   87, 235, 87,  14,
+                        1,   0,   0,   253, 14,  0,  0,   1, 162, 161, 19, 230, 255, 0};
 
-u8 g_AreaScript3[28] = {244, 255, 128, 0, 161, 16, 178, 7, 222, 5, 87, 235, 87, 14, 1, 0, 0, 253, 14, 0, 0, 1, 162, 161, 19, 230, 255, 0};
+u8 g_AreaScript3[28] = {244, 255, 128, 0,   161, 16, 178, 7, 222, 5,   87, 235, 87,  14,
+                        1,   0,   0,   253, 14,  0,  0,   1, 162, 161, 19, 230, 255, 0};
 
 u8 g_AreaScript4[8] = {222, 4, 2, 254, 60, 230, 0, 0};
 
@@ -1003,25 +1038,32 @@ u8 g_AreaScript14_0[4] = {195, 0, 1, 2};
 
 u8 g_AreaScript14_1[4] = {195, 3, 3, 3};
 
-u8 g_AreaScript14_2[60] = {24, 161, 4,  140, 146, 159, 222, 0,  162, 161, 6, 140, 147, 159, 161, 7,   222, 1,   14,  37, 0,   0,   82,  14,  1,  0,   0,   82, 14, 45,
-                           0,  0,   82, 14,  1,   0,   0,   82, 2,   236, 2, 222, 2,   161, 9,   140, 147, 159, 161, 15, 140, 145, 159, 161, 19, 133, 239, 0,  0,  0};
+u8 g_AreaScript14_2[60] = {24,  161, 4,   140, 146, 159, 222, 0,   162, 161, 6,   140, 147, 159, 161,
+                           7,   222, 1,   14,  37,  0,   0,   82,  14,  1,   0,   0,   82,  14,  45,
+                           0,   0,   82,  14,  1,   0,   0,   82,  2,   236, 2,   222, 2,   161, 9,
+                           140, 147, 159, 161, 15,  140, 145, 159, 161, 19,  133, 239, 0,   0,   0};
 
-u8 g_AreaScript14_3[56] = {24, 161, 4,  140, 146, 159, 161, 6, 140, 147, 159, 161, 7,   222, 1,   14,  37,  0,   0,  82,  14,  1,   0,   0,  82,  14, 45, 0,
-                           0,  82,  14, 1,   0,   0,   82,  2, 236, 2,   222, 2,   161, 9,   140, 147, 159, 161, 15, 140, 145, 159, 161, 19, 239, 0,  0,  0};
+u8 g_AreaScript14_3[56] = {24,  161, 4,   140, 146, 159, 161, 6,   140, 147, 159, 161, 7,   222, 1,   14, 37, 0,   0,
+                           82,  14,  1,   0,   0,   82,  14,  45,  0,   0,   82,  14,  1,   0,   0,   82, 2,  236, 2,
+                           222, 2,   161, 9,   140, 147, 159, 161, 15,  140, 145, 159, 161, 19,  239, 0,  0,  0};
 
-u8 g_AreaScript14_4[56] = {24, 161, 4,  140, 146, 159, 161, 6, 140, 147, 159, 161, 7,   222, 1,   14,  37,  0,   0,  82,  14,  1,   0,   0,  82,  14, 45, 0,
-                           0,  82,  14, 1,   0,   0,   82,  2, 236, 2,   222, 2,   161, 9,   140, 147, 159, 161, 15, 140, 145, 159, 161, 19, 239, 0,  0,  0};
+u8 g_AreaScript14_4[56] = {24,  161, 4,   140, 146, 159, 161, 6,   140, 147, 159, 161, 7,   222, 1,   14, 37, 0,   0,
+                           82,  14,  1,   0,   0,   82,  14,  45,  0,   0,   82,  14,  1,   0,   0,   82, 2,  236, 2,
+                           222, 2,   161, 9,   140, 147, 159, 161, 15,  140, 145, 159, 161, 19,  239, 0,  0,  0};
 
 u8 g_AreaScript14_5[4] = {255, 0, 0, 0};
 
-u8* g_AreaScripts14[6] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2, g_AreaScript14_3, g_AreaScript14_4, g_AreaScript14_5};
+u8* g_AreaScripts14[6] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2,
+                          g_AreaScript14_3, g_AreaScript14_4, g_AreaScript14_5};
 
-u8 g_AreaCameraScript0[48] = {232, 3,   242, 1,   30,  162, 161, 3, 242, 5, 28, 161, 9, 13,  75,  0, 28, 0, 131, 162, 161, 11, 243, 2,
-                              20,  255, 0,   162, 161, 13,  232, 2, 250, 5, 26, 255, 0, 162, 243, 7, 18, 1, 0,   162, 239, 0,  0,   0};
+u8 g_AreaCameraScript0[48] = {232, 3, 242, 1,   30,  162, 161, 3, 242, 5,   28, 161, 9,   13, 75,  0,
+                              28,  0, 131, 162, 161, 11,  243, 2, 20,  255, 0,  162, 161, 13, 232, 2,
+                              250, 5, 26,  255, 0,   162, 243, 7, 18,  1,   0,  162, 239, 0,  0,   0};
 
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
-u8 g_AreaSetupChain0[32] = {241, 11, 7, 241, 11, 0, 208, 0, 32, 248, 253, 208, 0, 32, 249, 208, 8, 128, 35, 254, 253, 208, 0, 32, 249, 208, 8, 128, 35, 254, 255, 0};
+u8 g_AreaSetupChain0[32] = {241, 11,  7,  241, 11,  0,   208, 0,  32,  248, 253, 208, 0,  32,  249, 208,
+                            8,   128, 35, 254, 253, 208, 0,   32, 249, 208, 8,   128, 35, 254, 255, 0};
 
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 

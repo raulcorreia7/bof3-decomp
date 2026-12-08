@@ -33,7 +33,8 @@ MATCH void BMagic_SparkleInit(void) {
             g_BMagicSparkles[sparkle_index].unk_03      = RANDOM_MASK(3);
             g_BMagicSparkles[sparkle_index].unk_04      = SELF(PartyMember)->pick.variant;
             g_BMagicSparkles[sparkle_index].unk_07      = i;
-            g_BMagicSparkles[sparkle_index].timer_05    = g_BMagicSparkleDelays[SELF(PartyMember)->pick.variant] * (i >> 2) + 1;
+            g_BMagicSparkles[sparkle_index].timer_05 =
+                g_BMagicSparkleDelays[SELF(PartyMember)->pick.variant] * (i >> 2) + 1;
             SELF(PartyMember)->param.timer++;
         }
     }

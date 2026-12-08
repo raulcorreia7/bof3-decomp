@@ -98,7 +98,8 @@ MATCH void Scene_ModeEnterArea(void) {
 
         switch (*script_phase) {
             case 0:
-                if (SYS_TestFlag(g_SceneFlags, 0x1A) && !SYS_TestFlag(g_SceneFlags, 0x1B) && g_GameArea.cell_type == 1) {
+                if (SYS_TestFlag(g_SceneFlags, 0x1A) && !SYS_TestFlag(g_SceneFlags, 0x1B) &&
+                    g_GameArea.cell_type == 1) {
                     g_AreaDrawFlags = 0;
                     Game_SetScriptActive();
                     g_ScriptVars[0]          = 0;
@@ -128,7 +129,8 @@ MATCH void Scene_ModeEnterArea(void) {
         }
     }
     area_id = g_GameArea.area_id;
-    if (area_id == AREA_ID_YRAAL_ROAD || (area_id >= AREA_ID_NUE_CAVE && area_id <= AREA_ID_MOUNT_GLAUS) || area_id == AREA_ID_YRAAL_BATTLEFIELD_BEFORE_NUE || area_id == AREA_ID_WYNDIA_WORLD_MAP) {
+    if (area_id == AREA_ID_YRAAL_ROAD || (area_id >= AREA_ID_NUE_CAVE && area_id <= AREA_ID_MOUNT_GLAUS) ||
+        area_id == AREA_ID_YRAAL_BATTLEFIELD_BEFORE_NUE || area_id == AREA_ID_WYNDIA_WORLD_MAP) {
         SCRIPT_VARS_CLEAR_ALL();
         g_ScenarioState.sub_step = 0;
         g_ScenarioState.step     = 0;

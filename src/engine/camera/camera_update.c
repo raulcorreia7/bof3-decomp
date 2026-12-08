@@ -51,7 +51,8 @@ MATCH void Camera_Update(void) {
             g_AreaTileRemainderY -= g_AreaCameraHeightDelta * 2;
         }
         g_AreaCameraRefreshCount = 2;
-        dir                      = ((0x800000 - ((g_AreaCameraX + 1) << 8) - (g_AreaScrollTargetX & ~0x7FFF)) | (0x800000 - (g_AreaCameraY << 8) - (g_AreaScrollTargetY & ~0x7FFF)));
+        dir                      = ((0x800000 - ((g_AreaCameraX + 1) << 8) - (g_AreaScrollTargetX & ~0x7FFF)) |
+                                    (0x800000 - (g_AreaCameraY << 8) - (g_AreaScrollTargetY & ~0x7FFF)));
         if (dir == 0) {
             g_AreaCameraMoving = 0;
         }
@@ -83,7 +84,8 @@ MATCH void Camera_Update(void) {
     if (refilled != 0) {
         Area_CellIndex();
     }
-    if (g_AreaCameraAngle.vx != g_AreaPreviousCameraAngle.vx || g_AreaCameraAngle.vy != g_AreaPreviousCameraAngle.vy || g_AreaCameraAngle.vz != g_AreaPreviousCameraAngle.vz) {
+    if (g_AreaCameraAngle.vx != g_AreaPreviousCameraAngle.vx || g_AreaCameraAngle.vy != g_AreaPreviousCameraAngle.vy ||
+        g_AreaCameraAngle.vz != g_AreaPreviousCameraAngle.vz) {
         g_AreaCameraRefreshCount  = 3;
         g_AreaPreviousCameraAngle = g_AreaCameraAngle;
     }

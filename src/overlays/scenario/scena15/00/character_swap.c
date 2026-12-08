@@ -147,7 +147,8 @@ MATCH void Scene_CharacterSwapRun(void) {
             break;
         case 13:
             if (g_ScriptVars[0] == 1) {
-                Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, 0xF8000, 0x358000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
+                Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, 0xF8000, 0x358000,
+                                       AREA_ENTRY_MAP_LOADING | FACING_LEFT);
                 g_GameRequestType        = 1;
                 g_GamePrevSelection      = 0xA2;
                 g_ScenarioState.sub_step = 14;

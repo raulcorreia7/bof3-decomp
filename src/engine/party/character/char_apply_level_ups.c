@@ -41,21 +41,24 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
         if (value >= 1000) {
             g_SaveData.characters[(u8)char_id].base.max_ap = 999;
         }
-        work = (g_LevelGrowth[(u8)char_id][level].power_defense >> 4) + g_SaveData.characters[(u8)char_id].level_up_modifiers[2];
+        work = (g_LevelGrowth[(u8)char_id][level].power_defense >> 4) +
+               g_SaveData.characters[(u8)char_id].level_up_modifiers[2];
         CLAMP_MIN(work, 0);
         value                                         = g_SaveData.characters[(u8)char_id].base.power + work;
         g_SaveData.characters[(u8)char_id].base.power = value;
         if (value >= 1000) {
             g_SaveData.characters[(u8)char_id].base.power = 999;
         }
-        work = (g_LevelGrowth[(u8)char_id][level].power_defense & 0xF) + g_SaveData.characters[(u8)char_id].level_up_modifiers[3];
+        work = (g_LevelGrowth[(u8)char_id][level].power_defense & 0xF) +
+               g_SaveData.characters[(u8)char_id].level_up_modifiers[3];
         CLAMP_MIN(work, 0);
         value                                           = g_SaveData.characters[(u8)char_id].base.defense + work;
         g_SaveData.characters[(u8)char_id].base.defense = value;
         if (value >= 1000) {
             g_SaveData.characters[(u8)char_id].base.defense = 999;
         }
-        work = (g_LevelGrowth[(u8)char_id][level].agility_intelligence >> 4) + g_SaveData.characters[(u8)char_id].level_up_modifiers[4];
+        work = (g_LevelGrowth[(u8)char_id][level].agility_intelligence >> 4) +
+               g_SaveData.characters[(u8)char_id].level_up_modifiers[4];
         CLAMP_MIN(work, 0);
         value                                           = g_SaveData.characters[(u8)char_id].base.agility + work;
         g_SaveData.characters[(u8)char_id].base.agility = value;
@@ -65,7 +68,7 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
         temp = g_LevelGrowth[(u8)char_id][level].agility_intelligence & 0xF;
         work = temp + g_SaveData.characters[(u8)char_id].level_up_modifiers[5];
         CLAMP_MIN(work, 0);
-        value                                                = g_SaveData.characters[(u8)char_id].base.intelligence + work;
+        value = g_SaveData.characters[(u8)char_id].base.intelligence + work;
         g_SaveData.characters[(u8)char_id].base.intelligence = value;
         if (value >= 1000) {
             g_SaveData.characters[(u8)char_id].base.intelligence = 999;

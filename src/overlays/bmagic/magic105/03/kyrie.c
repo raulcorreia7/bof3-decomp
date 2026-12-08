@@ -49,7 +49,8 @@ MATCH static void BMagic_KyrieStart(void) {
     Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->vars[0];
     SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->vars[1];
-    SELF(PartyMember)->vars[0]     = ratan2(g_AreaScrollTargetCoordX.fixed - SELF(PartyMember)->pos.x.fixed, g_AreaScrollTargetCoordY.fixed - SELF(PartyMember)->pos.y.fixed);
+    SELF(PartyMember)->vars[0]     = ratan2(g_AreaScrollTargetCoordX.fixed - SELF(PartyMember)->pos.x.fixed,
+                                            g_AreaScrollTargetCoordY.fixed - SELF(PartyMember)->pos.y.fixed);
     SELF(PartyMember)->param.timer = 0;
     for (i = 0; i < 7; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 51);
@@ -60,7 +61,8 @@ MATCH static void BMagic_KyrieStart(void) {
         SELF(PartyMember)->param.timer++;
     }
     for (i = 0; i < 16; i++) {
-        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][i] | PSX_COLOR_STP_BIT;
+        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] =
+            g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][i] | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = 0;
     g_GfxPalettePending                             = 1;
@@ -175,8 +177,10 @@ MATCH static void BMagic_KyrieDrawOrb(void) {
     g_ScratchPad.cells.halves[5] = D_801F005C[row + 1][0] - (D_801F005C[row + 1][0] >> 6) * work->timer;
     g_ScratchPad.cells.halves[6] = D_801F005C[row + 1][1] - (D_801F005C[row + 1][1] >> 6) * work->timer;
     g_ScratchPad.cells.halves[7] = D_801F005C[row + 1][2] - (D_801F005C[row + 1][2] >> 6) * work->timer;
-    setVector(&g_ScratchPadVectors[0], (u32)rsin(SELF(PartyMember)->vars[0]) >> 6, (u32)rcos(SELF(PartyMember)->vars[0]) >> 6, 0);
-    setVector(&g_ScratchPadVectors[1], (u32)rsin(SELF(PartyMember)->vars[1]) >> 6, (u32)rcos(SELF(PartyMember)->vars[1]) >> 6, 0);
+    setVector(&g_ScratchPadVectors[0], (u32)rsin(SELF(PartyMember)->vars[0]) >> 6,
+              (u32)rcos(SELF(PartyMember)->vars[0]) >> 6, 0);
+    setVector(&g_ScratchPadVectors[1], (u32)rsin(SELF(PartyMember)->vars[1]) >> 6,
+              (u32)rcos(SELF(PartyMember)->vars[1]) >> 6, 0);
     for (i = 1; i < SELF(PartyMember)->arg.count + 1; i++) {
         g_ScratchPad.cells.halves[1] = -FIXED_MUL(rsin(i << 6), 384);
         g_ScratchPadVectors[2].vx    = g_ScratchPadVectors[0].vx;
@@ -186,9 +190,11 @@ MATCH static void BMagic_KyrieDrawOrb(void) {
         g_ScratchPadVectors[3].vy    = g_ScratchPadVectors[1].vy;
         g_ScratchPadVectors[3].vz    = g_ScratchPadVectors[1].vz;
         g_ScratchPad.cells.halves[0] = (i << 6) + 64;
-        setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(SELF(PartyMember)->vars[0]), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(SELF(PartyMember)->vars[0]), g_ScratchPad.cells.halves[0]),
+        setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(SELF(PartyMember)->vars[0]), g_ScratchPad.cells.halves[0]),
+                  FIXED_MUL(rcos(SELF(PartyMember)->vars[0]), g_ScratchPad.cells.halves[0]),
                   g_ScratchPad.cells.halves[1]);
-        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(SELF(PartyMember)->vars[1]), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(SELF(PartyMember)->vars[1]), g_ScratchPad.cells.halves[0]),
+        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(SELF(PartyMember)->vars[1]), g_ScratchPad.cells.halves[0]),
+                  FIXED_MUL(rcos(SELF(PartyMember)->vars[1]), g_ScratchPad.cells.halves[0]),
                   g_ScratchPad.cells.halves[1]);
         x     = (g_ScratchPadVectors[0].vx << 9) + SELF(PartyMember)->pos.x.fixed;
         y     = (g_ScratchPadVectors[0].vy << 9) + SELF(PartyMember)->pos.y.fixed;
@@ -202,7 +208,8 @@ MATCH static void BMagic_KyrieDrawOrb(void) {
         setRGB1(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
         setRGB2(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4]);
         setRGB3(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         Area_CellAddPrim(x, y, 2, sizeof(POLY_G4));
     }
@@ -228,19 +235,21 @@ MATCH static void BMagic_KyrieMoteStart(void) {
     s32          height;
     PartyMember* member;
 
-    cell                                = &g_ScratchPad.cells.halves[1];
-    *cell                               = ((u32)(rsin(SELF(PartyMember)->arg.count << 6) * 3) >> 4);
-    g_ScratchPad.cells.halves[0]        = (SELF(PartyMember)->arg.count << 6) + 0x40;
-    SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + ((rsin(SELF(PartyMember)->vars[1]) * g_ScratchPad.cells.halves[0]) >> 3);
-    SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + ((rcos(SELF(PartyMember)->vars[1]) * g_ScratchPad.cells.halves[0]) >> 3);
+    cell                         = &g_ScratchPad.cells.halves[1];
+    *cell                        = ((u32)(rsin(SELF(PartyMember)->arg.count << 6) * 3) >> 4);
+    g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->arg.count << 6) + 0x40;
+    SELF(PartyMember)->pos.x.fixed =
+        g_BattleEffectBattler->pos.x.fixed + ((rsin(SELF(PartyMember)->vars[1]) * g_ScratchPad.cells.halves[0]) >> 3);
+    SELF(PartyMember)->pos.y.fixed =
+        g_BattleEffectBattler->pos.y.fixed + ((rcos(SELF(PartyMember)->vars[1]) * g_ScratchPad.cells.halves[0]) >> 3);
     COORD_INT(SELF(PartyMember)->pos.z) = (COORD_INT(g_BattleEffectBattler->pos.z) + *cell) - 0x20;
-    height                              = TO_COORD(Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed));
-    member                              = SELF(PartyMember);
-    member->sheet_page                  = 0x1D;
-    member->vars[2]                     = height >> 16;
-    SELF(PartyMember)->sheet_row        = 0;
-    SELF(PartyMember)->clut_select      = 0xA0;
-    SELF(PartyMember)->palette_8bit     = 0;
+    height             = TO_COORD(Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed));
+    member             = SELF(PartyMember);
+    member->sheet_page = 0x1D;
+    member->vars[2]    = height >> 16;
+    SELF(PartyMember)->sheet_row    = 0;
+    SELF(PartyMember)->clut_select  = 0xA0;
+    SELF(PartyMember)->palette_8bit = 0;
     SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     tint                                    = -0x40;
     SELF(PartyMember)->tint.rgb.r           = tint;
@@ -334,4 +343,21 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
 static Callback s_BMagicKyrieMoteStepHandlers[2] = {BMagic_KyrieMoteStart, BMagic_KyrieMoteDrift};
 
 /* D_801F0080 */
-u8 g_BMagicKyrieSpriteSizes[16][2] = {{8, 8}, {16, 8}, {24, 8}, {32, 8}, {8, 16}, {16, 16}, {24, 16}, {32, 16}, {8, 24}, {16, 24}, {24, 24}, {32, 24}, {8, 32}, {16, 32}, {24, 32}, {32, 32}};
+u8 g_BMagicKyrieSpriteSizes[16][2] = {
+    {8,  8 },
+    {16, 8 },
+    {24, 8 },
+    {32, 8 },
+    {8,  16},
+    {16, 16},
+    {24, 16},
+    {32, 16},
+    {8,  24},
+    {16, 24},
+    {24, 24},
+    {32, 24},
+    {8,  32},
+    {16, 32},
+    {24, 32},
+    {32, 32}
+};

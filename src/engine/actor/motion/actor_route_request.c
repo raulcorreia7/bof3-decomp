@@ -69,8 +69,10 @@ MATCH void* Actor_FindExamineRecord(void) {
                     limit = (COORD_FRAC(work->pos.y) != 0);
             }
             for (i = 0; i <= limit; i++) {
-                if (((run->flags & TILE_RUN_FLAG_VERTICAL) && (x & BYTE_MASK) == run->x && (y & BYTE_MASK) == run->y + sub) ||
-                    (!(run->flags & TILE_RUN_FLAG_VERTICAL) && (x & BYTE_MASK) == run->x + sub && (y & BYTE_MASK) == run->y))
+                if (((run->flags & TILE_RUN_FLAG_VERTICAL) && (x & BYTE_MASK) == run->x &&
+                     (y & BYTE_MASK) == run->y + sub) ||
+                    (!(run->flags & TILE_RUN_FLAG_VERTICAL) && (x & BYTE_MASK) == run->x + sub &&
+                     (y & BYTE_MASK) == run->y))
                     return run;
                 if ((work->direction == FACING_UP) || (work->direction == FACING_DOWN))
                     x += 1;

@@ -57,7 +57,8 @@ MATCH static void BMagic_BlitzStart(void) {
         }
     }
     for (i = 0; i < AREA_PALETTE_ROW / sizeof(u16); i++) {
-        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][i] | PSX_COLOR_STP_BIT;
+        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] =
+            g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][i] | PSX_COLOR_STP_BIT;
     }
     g_GfxPalettePending                             = 1;
     g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][0];
@@ -126,7 +127,8 @@ MATCH static void BMagic_BlitzBoltSeek(void) {
     } else {
         target = &g_Game.members[SELF(PartyMember)->pick.battler];
     }
-    setVector(&pos, (target->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (target->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, (COORD_INT(target->pos.z) + 0xC0) >> 1);
+    setVector(&pos, (target->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (target->pos.y.fixed >> 9) - AREA_CELL_ORIGIN,
+              (COORD_INT(target->pos.z) + 0xC0) >> 1);
     if (Battle_SlotIsBlocked(SELF(PartyMember)->sub.battler) & BYTE_MASK) {
         SELF(PartyMember)->vars[0]     = (target->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
         SELF(PartyMember)->vars[1]     = (target->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
@@ -138,7 +140,8 @@ MATCH static void BMagic_BlitzBoltSeek(void) {
         g_Battle.flags |= BATTLE_STATE_DAMAGE_APPLIED;
         Battle_MarkDamaged(SELF(PartyMember)->sub.battler);
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 0x03));
-        SELF(PartyMember)->vars[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+        SELF(PartyMember)->vars[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed,
+                                            g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
         SELF(PartyMember)->vars[2] = 0x40;
         SELF(PartyMember)->vars[5] = -8;
         SELF(PartyMember)->header.step += 1;
@@ -245,25 +248,36 @@ MATCH static void BMagic_BlitzBoltDraw(u8 unused, s32 semi) {
     SetPolyFT4(prim);
     SetSemiTrans(prim, trans);
     g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->timer + 13) & 0xF) << 8;
-    setXY0(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]),
-           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]));
+    setXY0(
+        prim,
+        SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]),
+        SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]));
     g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->timer + 11) & 0xF) << 8;
-    prim->x1                    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
-    prim->y1                    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
+    prim->x1 =
+        SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
+    prim->y1 =
+        SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
     g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->timer + 3) & 0xF) << 8;
-    prim->x2                    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
-    prim->y2                    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
+    prim->x2 =
+        SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
+    prim->y2 =
+        SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
     g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->timer + 5) & 0xF) << 8;
-    prim->x3                    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
-    prim->y3                    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
-    prim->tpage                 = GetTPage(TPAGE_DEPTH_8BIT, trans, 832, 256);
-    prim->clut                  = GetClut(0, 506);
-    setUV4(prim, SELF(PartyMember)->param.timer << 5, 0, (SELF(PartyMember)->param.timer << 5) + 31, 0, SELF(PartyMember)->param.timer << 5, 64, (SELF(PartyMember)->param.timer << 5) + 31, 64);
+    prim->x3 =
+        SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
+    prim->y3 =
+        SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
+    prim->tpage = GetTPage(TPAGE_DEPTH_8BIT, trans, 832, 256);
+    prim->clut  = GetClut(0, 506);
+    setUV4(prim, SELF(PartyMember)->param.timer << 5, 0, (SELF(PartyMember)->param.timer << 5) + 31, 0,
+           SELF(PartyMember)->param.timer << 5, 64, (SELF(PartyMember)->param.timer << 5) + 31, 64);
     setRGB0(prim, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1]);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_FT4));
 }
 
 /* D_801EFBB0 */
-Callback g_BMagicEffectModeHandlers[13] = {BMagic_BlitzBoltUpdate, BMagic_BlitzBoltStart,   BMagic_BlitzBoltSeek, BMagic_BlitzBoltBounce, BMagic_BlitzBoltNext,
-                                           BMagic_BlitzBoltSeek,   BMagic_BlitzBoltBounce,  BMagic_BlitzBoltNext, BMagic_BlitzBoltSeek,   BMagic_BlitzBoltBounce,
-                                           BMagic_BlitzBoltNext,   Effect_TickDownAndClear, BMagic_BlitzBoltDrift};
+Callback g_BMagicEffectModeHandlers[13] = {BMagic_BlitzBoltUpdate, BMagic_BlitzBoltStart, BMagic_BlitzBoltSeek,
+                                           BMagic_BlitzBoltBounce, BMagic_BlitzBoltNext,  BMagic_BlitzBoltSeek,
+                                           BMagic_BlitzBoltBounce, BMagic_BlitzBoltNext,  BMagic_BlitzBoltSeek,
+                                           BMagic_BlitzBoltBounce, BMagic_BlitzBoltNext,  Effect_TickDownAndClear,
+                                           BMagic_BlitzBoltDrift};

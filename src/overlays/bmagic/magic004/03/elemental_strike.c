@@ -71,7 +71,9 @@ MATCH void BMagic_ElementalStrikeTint(void) {
         SELF(PartyMember)->tint.rgb.g = g_BMagicElementalStrikeTintG[SELF(PartyMember)->pick.variant * 3];
         SELF(PartyMember)->tint.rgb.b = g_BMagicElementalStrikeTintB[SELF(PartyMember)->pick.variant * 3];
         GFX_PaletteFreeFadeTarget(battler);
-        SELF(PartyMember)->timer = GFX_PaletteAllocFade(battler, (s8)SELF(PartyMember)->tint.rgb.r, (s8)SELF(PartyMember)->tint.rgb.g, (s8)SELF(PartyMember)->tint.rgb.b, 0);
+        SELF(PartyMember)->timer =
+            GFX_PaletteAllocFade(battler, (s8)SELF(PartyMember)->tint.rgb.r, (s8)SELF(PartyMember)->tint.rgb.g,
+                                 (s8)SELF(PartyMember)->tint.rgb.b, 0);
         Battle_SelectActiveBattlerScript(4, 0);
         g_BattleEffectBattler->header.flags &= ~ACTOR_FLAG_HIDDEN;
         Battle_ApplyDamageFlags(LOBU(g_Battle.target_selector), 0x20);
@@ -209,7 +211,8 @@ MATCH static void BMagic_ElementalStrikeSelect(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF910 */
-MATCH void BMagic_ElementalStrikeCopyUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicElementalStrikeCopyStepHandlers, s_BMagicElementalStrikeCopyStepHandlers)}
+MATCH void BMagic_ElementalStrikeCopyUpdate(void){
+    BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicElementalStrikeCopyStepHandlers, s_BMagicElementalStrikeCopyStepHandlers)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
@@ -297,4 +300,6 @@ MATCH void BMagic_ElementalStrikeBurst(void) {
 }
 
 /* D_801EEC18 */
-static const BMagicElementalStrikeCopyStepHandlers s_BMagicElementalStrikeCopyStepHandlers = {{Effect_SetDuration, BMagic_ElementalStrikeCopyPlay, Effect_LowerTickerStepOnReady, Effect_End_801EFAD4}};
+static const BMagicElementalStrikeCopyStepHandlers s_BMagicElementalStrikeCopyStepHandlers = {
+    {Effect_SetDuration, BMagic_ElementalStrikeCopyPlay, Effect_LowerTickerStepOnReady, Effect_End_801EFAD4}
+};

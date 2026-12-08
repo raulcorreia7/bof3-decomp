@@ -5,7 +5,7 @@
 
 /*
  * Build mode switch:
- *   TARGET_PSX = 1  retail PS1 MIPS GCC 2.7.2 matching build (default in meson.build)
+ *   TARGET_PSX = 1  retail PS1 MIPS GCC 2.7.2 matching build (default in CMakeLists.txt)
  *   TARGET_PSX = 0  native PC/host C build (default when neither TARGET_PSX nor MATCHING is set)
  *
  * Legacy -DMATCHING / -DMATCHING=1 / -DMATCHING=0 flags remain supported.

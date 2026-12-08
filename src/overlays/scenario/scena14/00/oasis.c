@@ -11,7 +11,8 @@ MATCH void Scene_OasisRun(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            Game_RequestAreaChange(AREA_ID_OASIS, TO_COORD_HALF(60), TO_COORD_HALF(55), AREA_ENTRY_MAP_LOADING | FACING_UP);
+            Game_RequestAreaChange(AREA_ID_OASIS, TO_COORD_HALF(60), TO_COORD_HALF(55),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP);
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
@@ -44,7 +45,8 @@ MATCH void Scene_OasisRun(void) {
             if (g_ScriptVars[0] != 0xA) {
                 break;
             }
-            Game_RequestAreaChange(AREA_ID_OASIS, TO_COORD_HALF(60), TO_COORD(13), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+            Game_RequestAreaChange(AREA_ID_OASIS, TO_COORD_HALF(60), TO_COORD(13),
+                                   AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             g_ScenarioState.sub_step = 5;
             break;
         case 5:
@@ -52,14 +54,16 @@ MATCH void Scene_OasisRun(void) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 0xB);
-            Game_RequestAreaChange(AREA_ID_OASIS, TO_COORD(26), TO_COORD(25), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+            Game_RequestAreaChange(AREA_ID_OASIS, TO_COORD(26), TO_COORD(25),
+                                   AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
             if (g_ScriptVars[0] != 0x1B) {
                 break;
             }
-            Game_RequestAreaChange(AREA_ID_OASIS, TO_COORD(59), TO_COORD_HALF(54), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+            Game_RequestAreaChange(AREA_ID_OASIS, TO_COORD(59), TO_COORD_HALF(54),
+                                   AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             g_ScenarioState.sub_step = 7;
             break;
         case 7:

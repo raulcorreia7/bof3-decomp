@@ -42,7 +42,8 @@ MATCH void Scene_RunBeydSparring(void) {
             Char_RebuildPartyStats();
             g_ScriptVars[2]          = 2;
             g_ScenarioState.sub_step = 5;
-            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60),
+                                   AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             break;
         case 5:
             if (g_ScriptVars[0] != 4) {
@@ -79,7 +80,8 @@ MATCH void Scene_RunBeydSparring(void) {
             }
             g_ScriptVars[2]          = 2;
             g_ScenarioState.sub_step = 14;
-            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
+            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60),
+                                   AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             break;
         case 14:
             if (g_ScriptVars[0] != 0xA) {
@@ -217,7 +219,8 @@ MATCH void Scene_RunZigDuel(void) {
             SYS_SetFlag(g_SceneFlags, 29);
             g_ScriptVars[2] = 4;
             g_ScenarioState.flags_01 |= 0x01;
-            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(24), TO_COORD(61), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP);
+            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(24), TO_COORD(61),
+                                   AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP);
             g_GamePrevSelection = 0x3C;
             break;
         case 5:
@@ -231,7 +234,8 @@ MATCH void Scene_RunZigDuel(void) {
             Scene_SetupParty(14);
             g_ScenarioState.sub_step = 10;
             SYS_SetFlag(g_SceneFlags, 31);
-            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(24), TO_COORD(60), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(24), TO_COORD(60),
+                                   AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
             g_GamePrevSelection = GAME_NONE;
             break;
         case 10:

@@ -209,14 +209,15 @@ MATCH void Area_BeamBarrierDrawEnd(s16 x, s16 y, s16 radius, u16 angle) {
 /* Area_BeamBarrierDrawSides */
 /* Area_BeamBarrierDrawSides */
 /* func_801F3618 */
-MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
+MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2,
+                                            u16 angle2) {
     POLY_G4* poly;
 
     poly = GFX_CURSOR(POLY_G4);
     SetPolyG4(poly);
     PSX_SET_SEMI_TRANSPARENT(poly);
-    setXY4(poly, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)), x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)),
-           y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
+    setXY4(poly, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)),
+           x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)), y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
     setRGB0(poly, 0x80, 0x80, 0);
     setRGB1(poly, 0x80, 0x80, 0);
     setRGB2(poly, 0, 0, 0);
@@ -390,13 +391,15 @@ MATCH static void Area_ColonyStartEvent2CSelection15(void) {
 /* Area_TestStepTrigger */
 /* func_801F43DC */
 MATCH static s32 Area_TestStepTrigger(s32 entry_x, s32 entry_y) {
-    if ((g_GameArea.cell_type == 0) && (entry_y == TO_COORD(9) + COORD_HALF) && (((entry_x >> 0x10) - 27) < 2U) && (((u16)g_Game.members[0].pos.x.part.integer - 0x1B) < 2U)) {
+    if ((g_GameArea.cell_type == 0) && (entry_y == TO_COORD(9) + COORD_HALF) && (((entry_x >> 0x10) - 27) < 2U) &&
+        (((u16)g_Game.members[0].pos.x.part.integer - 0x1B) < 2U)) {
         Scene_StartEvent(0x14, 0x19);
         return 1;
     }
     if (g_GameArea.cell_type == 4) {
         if ((SYS_TestFlag(g_SaveData.scene_event_flags, 45) != 0) && (((entry_x >> 0x10) - 9) < 3U)) {
-            if ((((entry_y >> 0x10) - 98) < 3U) && ((g_Game.members[0].facing == FACING_UP_LEFT) || ((g_Game.members[0].facing - 6) < 2U))) {
+            if ((((entry_y >> 0x10) - 98) < 3U) &&
+                ((g_Game.members[0].facing == FACING_UP_LEFT) || ((g_Game.members[0].facing - 6) < 2U))) {
                 *g_ScriptVars = 0;
                 Scene_SetupParty(3U);
                 return 1;
@@ -534,7 +537,8 @@ MATCH void Area_RunOpeningScene(void) {
         case 26:
             if (g_SaveData.scene_event_timer == 0) {
                 Game_ClearScriptActive();
-                Game_RequestAreaChange(AREA_ID_COLONY_OUTSIDE, TO_COORD_HALF(59), TO_COORD(93), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                Game_RequestAreaChange(AREA_ID_COLONY_OUTSIDE, TO_COORD_HALF(59), TO_COORD(93),
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x2E) == 0) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
                     SYS_SetFlag(g_SaveData.scene_event_flags, 0x2E);
@@ -580,7 +584,8 @@ MATCH void Area_RunOpeningScene(void) {
             break;
         case 34:
             SYS_SetFlag(g_SaveData.scene_event_flags, 0x2D);
-            Game_RequestAreaChange(AREA_ID_COLONY_OUTSIDE, TO_COORD(10), TO_COORD(99), AREA_ENTRY_MAP_LOADING | FACING_UP_LEFT);
+            Game_RequestAreaChange(AREA_ID_COLONY_OUTSIDE, TO_COORD(10), TO_COORD(99),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_LEFT);
             g_SaveData.scene_event.step = 0x23;
             break;
         case 35:

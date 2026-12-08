@@ -168,11 +168,14 @@ MATCH static void BMagic_IceblastDrawSpires(void) {
             g_ScratchPadVectors[3].vz   = g_ScratchPadVectors[0].vz;
             g_ScratchPad.cells.words[1] = 0x100 - row * 41;
             g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[row * 8 + (i & 7)];
-            setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
+            setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]),
+                      FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
                       -(g_BMagicIceblastVertexJitter[row * 8 + (i & 7)] + row * 72));
             g_ScratchPad.cells.words[1] = 0x100 - (row + 1) * 41;
-            g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[(row + 1) * 8 + (i & 7)];
-            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
+            g_ScratchPad.cells.words[0] =
+                g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[(row + 1) * 8 + (i & 7)];
+            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]),
+                      FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
                       -(g_BMagicIceblastVertexJitter[(row + 1) * 8 + (i & 7)] + (row + 1) * 72));
             if (row == 5) {
                 g_ScratchPadVectors[1].vy = 0;
@@ -186,8 +189,9 @@ MATCH static void BMagic_IceblastDrawSpires(void) {
             prim = GFX_CURSOR(LINE_G4);
             SetLineG4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                          &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, &depth, &flag);
             fade = SELF(PartyMember)->arg.count - row * 7;
             if (fade > 0) {
                 g_ScratchPad.cells.words[2] = fade * 6;
@@ -195,15 +199,19 @@ MATCH static void BMagic_IceblastDrawSpires(void) {
                     g_ScratchPad.cells.words[2] = 0x30;
                 }
                 if (i & 1) {
-                    setRGB0(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
+                    setRGB0(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2],
+                            g_ScratchPad.cells.words[2]);
                     setRGB1(prim, 1, 1, 1);
-                    setRGB2(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
+                    setRGB2(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2],
+                            g_ScratchPad.cells.words[2]);
                     setRGB3(prim, 1, 1, 1);
                 } else {
                     setRGB0(prim, 1, 1, 1);
-                    setRGB1(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
+                    setRGB1(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2],
+                            g_ScratchPad.cells.words[2]);
                     setRGB2(prim, 1, 1, 1);
-                    setRGB3(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
+                    setRGB3(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2],
+                            g_ScratchPad.cells.words[2]);
                 }
                 Area_CellAddPrim(x, y, 0, sizeof(LINE_G4));
             }
@@ -248,11 +256,14 @@ MATCH static void BMagic_IceblastDrawSpiresInner(void) {
             g_ScratchPadVectors[3].vz   = g_ScratchPadVectors[1].vz;
             g_ScratchPad.cells.words[1] = 0x100 - row * 41;
             g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[row * 8 + (i & 7)];
-            setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
+            setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]),
+                      FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
                       -(g_BMagicIceblastVertexJitter[row * 8 + (i & 7)] + row * 72));
             g_ScratchPad.cells.words[1] = 0x100 - (row + 1) * 41;
-            g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[(row + 1) * 8 + (i & 7)];
-            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
+            g_ScratchPad.cells.words[0] =
+                g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[(row + 1) * 8 + (i & 7)];
+            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]),
+                      FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
                       -(g_BMagicIceblastVertexJitter[(row + 1) * 8 + (i & 7)] + (row + 1) * 72));
             if (row == 5) {
                 g_ScratchPadVectors[1].vy = 0;
@@ -266,8 +277,9 @@ MATCH static void BMagic_IceblastDrawSpiresInner(void) {
             prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                          &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, &depth, &flag);
             fade = SELF(PartyMember)->arg.count - row * 8;
             if (fade > 0) {
                 g_ScratchPad.cells.words[2] = fade;
@@ -323,7 +335,8 @@ MATCH static void BMagic_IceblastDrawDisc(void) {
         setRGB0(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G3));
     }
 }
@@ -383,7 +396,8 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
         } else {
             g_ScratchPad.cells.words[0] += SELF(PartyMember)->arg.count * 4;
         }
-        setVector(&center, FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.words[0]),
+        setVector(&center, FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.words[0]),
+                  FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.words[0]),
                   -(g_BMagicIceblastVertexJitter[row * 8 + (i / 8 & 7)] + row * 72));
         if (SELF(PartyMember)->param.timer & 1) {
             center.vz -= 0x24;
@@ -400,12 +414,18 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
         SetPolyF3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.words[0] = 0x21 - SELF(PartyMember)->arg.count;
-        g_ScratchPadVectors[0].vx   = center.vx + FIXED_MUL(rsin(((SELF(PartyMember)->arg.count + 0x10) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
-        g_ScratchPadVectors[0].vy   = center.vy + FIXED_MUL(rcos(((SELF(PartyMember)->arg.count + 0x10) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
-        g_ScratchPadVectors[1].vx   = center.vx + FIXED_MUL(rsin(((SELF(PartyMember)->arg.count + 0x28) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
-        g_ScratchPadVectors[1].vy   = center.vy + FIXED_MUL(rcos(((SELF(PartyMember)->arg.count + 0x28) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
-        g_ScratchPadVectors[2].vx   = center.vx + FIXED_MUL(rsin(((SELF(PartyMember)->arg.count + 0x31) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
-        g_ScratchPadVectors[2].vy   = center.vy + FIXED_MUL(rcos(((SELF(PartyMember)->arg.count + 0x31) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
+        g_ScratchPadVectors[0].vx   = center.vx + FIXED_MUL(rsin(((SELF(PartyMember)->arg.count + 0x10) & 0x3F) << 6),
+                                                            g_ScratchPad.cells.words[0]);
+        g_ScratchPadVectors[0].vy   = center.vy + FIXED_MUL(rcos(((SELF(PartyMember)->arg.count + 0x10) & 0x3F) << 6),
+                                                            g_ScratchPad.cells.words[0]);
+        g_ScratchPadVectors[1].vx   = center.vx + FIXED_MUL(rsin(((SELF(PartyMember)->arg.count + 0x28) & 0x3F) << 6),
+                                                            g_ScratchPad.cells.words[0]);
+        g_ScratchPadVectors[1].vy   = center.vy + FIXED_MUL(rcos(((SELF(PartyMember)->arg.count + 0x28) & 0x3F) << 6),
+                                                            g_ScratchPad.cells.words[0]);
+        g_ScratchPadVectors[2].vx   = center.vx + FIXED_MUL(rsin(((SELF(PartyMember)->arg.count + 0x31) & 0x3F) << 6),
+                                                            g_ScratchPad.cells.words[0]);
+        g_ScratchPadVectors[2].vy   = center.vy + FIXED_MUL(rcos(((SELF(PartyMember)->arg.count + 0x31) & 0x3F) << 6),
+                                                            g_ScratchPad.cells.words[0]);
         z                           = center.vz + SELF(PartyMember)->arg.count * 4;
         g_ScratchPadVectors[2].vz   = z;
         g_ScratchPadVectors[1].vz   = z;
@@ -419,7 +439,8 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
             }
         }
         setRGB0(prim, 0x40, 0x40, RANDOM_MASK(0x7F) + 0x40);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         Area_CellAddPrim(x, y, 0, sizeof(POLY_F3));
     }
 }

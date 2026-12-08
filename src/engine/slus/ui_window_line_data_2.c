@@ -1,103 +1,89 @@
 #include "engine/slus/slus.h"
 
-const StepHandlers8 g_UIMessageStateStepHandlers = {{
-    UI_MessageRunScript,
-    UI_MessageTickChoiceTimer,
-    UI_MessageUpdateEnd,
-    UI_MessageUpdatePage,
-    UI_MessageRunChoice,
-    UI_MessageUpdateScrollChoice,
-    UI_MessageResumeScript,
-    UI_MessageUpdateBoxEnd,
-}};
+const StepHandlers8 g_UIMessageStateStepHandlers = {
+    {
+     UI_MessageRunScript, UI_MessageTickChoiceTimer,
+     UI_MessageUpdateEnd, UI_MessageUpdatePage,
+     UI_MessageRunChoice, UI_MessageUpdateScrollChoice,
+     UI_MessageResumeScript, UI_MessageUpdateBoxEnd,
+     }
+};
 
-const StepHandlers8 g_UIMessageChoiceStateStepHandlers = {{
-    UI_MessageWaitInput,
-    UI_MessageOpenChoice,
-    UI_MessageWaitChoiceReady,
-    UI_MessageUpdateChoiceInput,
-    UI_MessageToggleChoiceWindow,
-    UI_MessageDispatchAnswerStep,
-    UI_MessageRestartRequest,
-    UI_MessageEndAfterChoice,
-}};
+const StepHandlers8 g_UIMessageChoiceStateStepHandlers = {
+    {
+     UI_MessageWaitInput, UI_MessageOpenChoice,
+     UI_MessageWaitChoiceReady, UI_MessageUpdateChoiceInput,
+     UI_MessageToggleChoiceWindow, UI_MessageDispatchAnswerStep,
+     UI_MessageRestartRequest, UI_MessageEndAfterChoice,
+     }
+};
 
-const StepHandlers6 g_UIMessageScrollStateStepHandlers = {{
-    UI_MessageClosePanel,
-    UI_MessageWaitChoiceOpen,
-    UI_MessageScrollChoice,
-    UI_MessageUpdateStepCloseChoice,
-    UI_MessageWaitChoiceClosed,
-    func_8015102C,
-}};
+const StepHandlers6 g_UIMessageScrollStateStepHandlers = {
+    {
+     UI_MessageClosePanel, UI_MessageWaitChoiceOpen,
+     UI_MessageScrollChoice, UI_MessageUpdateStepCloseChoice,
+     UI_MessageWaitChoiceClosed, func_8015102C,
+     }
+};
 
-const ModeHandlers6 g_UIMessageChoiceModeHandlers = {{
-    UI_MessageChoiceIdle,
-    UI_MessageUpdateChoice,
-    UI_MessageChoiceRampUpdate,
-    UI_MessageChoiceRampUpdate,
-    (Callback)0x80151C00u,
-    UI_MessageChoiceShiftUpdate,
-}};
+const ModeHandlers6 g_UIMessageChoiceModeHandlers = {
+    {
+     UI_MessageChoiceIdle, UI_MessageUpdateChoice,
+     UI_MessageChoiceRampUpdate, UI_MessageChoiceRampUpdate,
+     (Callback)0x80151C00u,
+     UI_MessageChoiceShiftUpdate, }
+};
 
-const StepHandlers16 g_UIMessageStepHandlers = {{
-    UI_MessageAnswerSet0,
-    UI_MessageAnswerSet1,
-    UI_MessageAnswerSet2,
-    UI_MessageAnswerSet3,
-    UI_MessageAnswerSet4,
-    UI_MessageAnswerSet5,
-    UI_MessageAnswerSet6,
-    UI_MessageAnswerSet7,
-    UI_MessageAnswerSet8,
-    UI_MessageAnswerSet9,
-    UI_MessageAnswerSet10,
-    UI_MessageAnswerSet11,
-    UI_MessageAnswerSet12,
-    UI_MessageAnswerSet13,
-    UI_MessageAnswerSet14,
-    UI_MessageAnswerSet15,
-}};
+const StepHandlers16 g_UIMessageStepHandlers = {
+    {
+     UI_MessageAnswerSet0, UI_MessageAnswerSet1,
+     UI_MessageAnswerSet2, UI_MessageAnswerSet3,
+     UI_MessageAnswerSet4, UI_MessageAnswerSet5,
+     UI_MessageAnswerSet6, UI_MessageAnswerSet7,
+     UI_MessageAnswerSet8, UI_MessageAnswerSet9,
+     UI_MessageAnswerSet10, UI_MessageAnswerSet11,
+     UI_MessageAnswerSet12, UI_MessageAnswerSet13,
+     UI_MessageAnswerSet14, UI_MessageAnswerSet15,
+     }
+};
 
-const CallbackHandlers9 g_UIPanels = {{
-    UI_MessageUpdatePanel,
-    (Callback)0x801D2F9Cu,
-    (Callback)0x80199558u,
-    (Callback)0x801E9074u,
-    (Callback)0x801EFD98u,
-    (Callback)0x800B0180u,
-    (Callback)0x801E8D14u,
-    (Callback)0x801E27BCu,
-    (Callback)0x800B2088u,
-}};
+const CallbackHandlers9 g_UIPanels = {
+    {
+     UI_MessageUpdatePanel, (Callback)0x801D2F9Cu,
+     (Callback)0x80199558u,
+     (Callback)0x801E9074u,
+     (Callback)0x801EFD98u,
+     (Callback)0x800B0180u,
+     (Callback)0x801E8D14u,
+     (Callback)0x801E27BCu,
+     (Callback)0x800B2088u,
+     }
+};
 
 /* D_80149B30 */
-const ModeHandlers3 g_UIMessagePanelModeHandlers  = {{
-    UI_MessageUpdateWindow,
-    UI_MessageUpdateChoicePanel,
-    UI_MessageUpdatePresetPanel,
-}};
+const ModeHandlers3 g_UIMessagePanelModeHandlers = {
+    {
+     UI_MessageUpdateWindow, UI_MessageUpdateChoicePanel,
+     UI_MessageUpdatePresetPanel, }
+};
 /* D_80149B3C */
-const StepHandlers5 g_UIMessageWindowStepHandlers = {{
-    UI_MessageOpenPanel,
-    UI_MessageGrowPanel,
-    UI_MessageDrawPanel,
-    UI_MessageShrinkPanel,
-    UI_PanelClose,
-}};
+const StepHandlers5 g_UIMessageWindowStepHandlers = {
+    {
+     UI_MessageOpenPanel, UI_MessageGrowPanel,
+     UI_MessageDrawPanel, UI_MessageShrinkPanel,
+     UI_PanelClose, }
+};
 /* D_80149B50 */
-const StepHandlers5 g_UIMessageChoiceStepHandlers = {{
-    UI_MessageOpenChoicePanel,
-    UI_MessageGrowPanel,
-    UI_MessageDrawChoicePanel,
-    UI_MessageShrinkPanel,
-    UI_MessageReleasePanel,
-}};
+const StepHandlers5 g_UIMessageChoiceStepHandlers = {
+    {
+     UI_MessageOpenChoicePanel, UI_MessageGrowPanel,
+     UI_MessageDrawChoicePanel, UI_MessageShrinkPanel,
+     UI_MessageReleasePanel, }
+};
 /* D_80149B64 */
-const StepHandlers5 g_UIMessagePresetStepHandlers = {{
-    UI_MessageOpenPresetPanel,
-    UI_MessageGrowPanel,
-    UI_MessageDrawPresetPanel,
-    UI_MessageShrinkPanel,
-    UI_MessageReleasePanel,
-}};
+const StepHandlers5 g_UIMessagePresetStepHandlers = {
+    {
+     UI_MessageOpenPresetPanel, UI_MessageGrowPanel,
+     UI_MessageDrawPresetPanel, UI_MessageShrinkPanel,
+     UI_MessageReleasePanel, }
+};

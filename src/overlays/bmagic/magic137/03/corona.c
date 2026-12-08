@@ -97,9 +97,10 @@ MATCH static void BMagic_CoronaRayStart(void) {
     SELF(PartyMember)->vars[0] = -TO_COORD_HALF(2);
     SELF(PartyMember)->vars[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pos.x.fixed      = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->vars[0];
-    SELF(PartyMember)->pos.y.fixed      = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->vars[1];
-    COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetCoordY.fixed) + 0x200;
+    SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->vars[0];
+    SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->vars[1];
+    COORD_INT(SELF(PartyMember)->pos.z) =
+        Area_HeightSample(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetCoordY.fixed) + 0x200;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     member                       = SELF(PartyMember);
     member->param.timer          = 0x34;
@@ -165,9 +166,11 @@ MATCH static void BMagic_CoronaRayDraw(void) {
     g_ScratchPad.cells.halves[2] = 128;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->param.timer & 0x3F) << 6;
-    setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0x580), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x580), g_ScratchPad.cells.halves[2]),
+    setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0x580), g_ScratchPad.cells.halves[2]),
+              FIXED_MUL(rcos(0x580), g_ScratchPad.cells.halves[2]),
               FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
-    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x280), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x280), g_ScratchPad.cells.halves[2]),
+    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x280), g_ScratchPad.cells.halves[2]),
+              FIXED_MUL(rcos(0x280), g_ScratchPad.cells.halves[2]),
               FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
     for (i = 1; i < g_ScratchPad.cells.halves[0]; i++) {
         prim = GFX_CURSOR(POLY_GT4);
@@ -181,18 +184,22 @@ MATCH static void BMagic_CoronaRayDraw(void) {
         g_ScratchPadVectors[3].vx    = g_ScratchPadVectors[1].vx;
         g_ScratchPadVectors[3].vy    = g_ScratchPadVectors[1].vy;
         g_ScratchPadVectors[3].vz    = g_ScratchPadVectors[1].vz;
-        setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0x580), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x580), g_ScratchPad.cells.halves[2]),
+        setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0x580), g_ScratchPad.cells.halves[2]),
+                  FIXED_MUL(rcos(0x580), g_ScratchPad.cells.halves[2]),
                   FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
-        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x280), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x280), g_ScratchPad.cells.halves[2]),
+        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x280), g_ScratchPad.cells.halves[2]),
+                  FIXED_MUL(rcos(0x280), g_ScratchPad.cells.halves[2]),
                   FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
         if (SELF(PartyMember)->header.step == 3) {
             g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->arg.count - 48) / 3 * 8;
         }
         GFX_SET_RGB_ALL(prim, g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1]);
         if (i < 16) {
-            setRGB0(prim, g_ScratchPad.cells.halves[1] / 16 * (i + 1), g_ScratchPad.cells.halves[1] / 16 * (i + 1), g_ScratchPad.cells.halves[1] / 16 * (i + 1));
+            setRGB0(prim, g_ScratchPad.cells.halves[1] / 16 * (i + 1), g_ScratchPad.cells.halves[1] / 16 * (i + 1),
+                    g_ScratchPad.cells.halves[1] / 16 * (i + 1));
             setRGB1(prim, prim->r0, prim->g0, prim->b0);
-            setRGB2(prim, g_ScratchPad.cells.halves[1] / 16 * i, g_ScratchPad.cells.halves[1] / 16 * i, g_ScratchPad.cells.halves[1] / 16 * i);
+            setRGB2(prim, g_ScratchPad.cells.halves[1] / 16 * i, g_ScratchPad.cells.halves[1] / 16 * i,
+                    g_ScratchPad.cells.halves[1] / 16 * i);
             setRGB3(prim, prim->r2, prim->g2, prim->b2);
         }
         if (g_ScratchPad.cells.halves[0] - 8 < i) {
@@ -210,8 +217,10 @@ MATCH static void BMagic_CoronaRayDraw(void) {
         if (g_ScratchPad.cells.halves[7] == 252) {
             g_ScratchPad.cells.halves[7] = 251;
         }
-        setUV4(prim, 0, g_ScratchPad.cells.halves[7], 255, g_ScratchPad.cells.halves[7], 0, g_ScratchPad.cells.halves[7] + 4, 255, g_ScratchPad.cells.halves[7] + 4);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        setUV4(prim, 0, g_ScratchPad.cells.halves[7], 255, g_ScratchPad.cells.halves[7], 0,
+               g_ScratchPad.cells.halves[7] + 4, 255, g_ScratchPad.cells.halves[7] + 4);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_GT4));
     }
@@ -281,7 +290,8 @@ MATCH void Effect_End(void) {
 }
 
 /* D_801F00F8 */
-Callback        g_BMagicEffectModeHandlers[3]    = {BMagic_CoronaRayUpdate, BMagic_CoronaFlashUpdate, Effect_DispatchStep};
+Callback        g_BMagicEffectModeHandlers[3] = {BMagic_CoronaRayUpdate, BMagic_CoronaFlashUpdate, Effect_DispatchStep};
 /* D_801F0104 */
-static Callback s_BMagicCoronaRayStepHandlers[8] = {BMagic_CoronaRayStart,     BMagic_CoronaRayGrow,  BMagic_CoronaRayHold,    Effect_Drift,
-                                                    Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};
+static Callback s_BMagicCoronaRayStepHandlers[8] = {
+    BMagic_CoronaRayStart,     BMagic_CoronaRayGrow,  BMagic_CoronaRayHold,    Effect_Drift,
+    Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};

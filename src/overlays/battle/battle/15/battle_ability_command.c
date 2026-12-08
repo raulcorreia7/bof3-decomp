@@ -74,7 +74,8 @@ MATCH static void Battle_ChooseAbility(void) {
     /* FAKE: keep the button mask in the call's delay slot, after the position stores. */
     FAKE_OPAQUE(pressed);
     trigger = INPUT_REPEATED(pressed, INPUT_DIRECTIONAL | PADL1 | PADR1);
-    if ((g_BattleActorTurn->action_flags.value & (BATTLER_ACTION_DRAGON_FORM | BATTLER_ACTION_DRAGON_FORM_CONTROLLED)) != (u32)BATTLER_ACTION_DRAGON_FORM) {
+    if ((g_BattleActorTurn->action_flags.value &
+         (BATTLER_ACTION_DRAGON_FORM | BATTLER_ACTION_DRAGON_FORM_CONTROLLED)) != (u32)BATTLER_ACTION_DRAGON_FORM) {
         if ((trigger & PADLleft) != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
             g_UIPanelTasks[16].v.abilities.tabs = 0x32u;
@@ -282,18 +283,22 @@ MATCH static void Battle_SelectAbilityEnemyTarget(void) {
     message = (u8*)&D_80148656;
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
     entry   = Party_GetAbilities(message[0], g_UIPanelTasks[16].v.abilities.ability_type, 1);
-    if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) != 0u && (trigger & (PADLup | PADLdown)) != 0) {
+    if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) !=
+            0u &&
+        (trigger & (PADLup | PADLdown)) != 0) {
         g_BattleActorTurn->command.target = Battle_TargetNext(0);
         g_Battle.ui_mode += 1u;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
         return;
     }
     if ((trigger & PADLright) != 0) {
-        g_BattleActorTurn->command.target = Battle_TargetNext(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
+        g_BattleActorTurn->command.target =
+            Battle_TargetNext(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     if ((trigger & PADLleft) != 0) {
-        g_BattleActorTurn->command.target = Battle_TargetPrev(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
+        g_BattleActorTurn->command.target =
+            Battle_TargetPrev(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
 }
@@ -319,7 +324,9 @@ MATCH static void Battle_SelectAbilityPartyTarget(void) {
     message = (u8*)&D_80148656;
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
     entry   = Party_GetAbilities(message[0], g_UIPanelTasks[16].v.abilities.ability_type, 1);
-    if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) != 0u && (trigger & (PADLup | PADLdown)) != 0) {
+    if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) !=
+            0u &&
+        (trigger & (PADLup | PADLdown)) != 0) {
         g_BattleActorTurn->command.target = Battle_TargetNext(3);
         g_Battle.ui_mode -= 1u;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
@@ -327,17 +334,21 @@ MATCH static void Battle_SelectAbilityPartyTarget(void) {
     }
     if ((trigger & PADLright) != 0) {
         if (Battle_ReturnTrue_80097EB8() != 0u) {
-            g_BattleActorTurn->command.target = Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1));
+            g_BattleActorTurn->command.target =
+                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1));
         } else {
-            g_BattleActorTurn->command.target = Battle_TargetNext(Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
+            g_BattleActorTurn->command.target = Battle_TargetNext(
+                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     if ((trigger & PADLleft) != 0) {
         if (Battle_ReturnTrue_80097EB8() != 0u) {
-            g_BattleActorTurn->command.target = Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1));
+            g_BattleActorTurn->command.target =
+                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1));
         } else {
-            g_BattleActorTurn->command.target = Battle_TargetPrev(Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
+            g_BattleActorTurn->command.target = Battle_TargetPrev(
+                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
@@ -407,7 +418,8 @@ MATCH static void Battle_ToggleAbilityTargetSide(void) {
          * makes the scheduler fill the branch delay slot and shifts the call. */
         message = (u8*)&D_80148656;
         entry   = Party_GetAbilities(message[0], g_UIPanelTasks[16].v.abilities.ability_type, 1);
-        if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) != 0u) {
+        if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags &
+             ABILITY_TARGET_FLAG_BOTH_SIDES) != 0u) {
             g_BattleActorTurn->command.target ^= BATTLE_TARGET_BOTH_SIDES;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
         }
@@ -494,8 +506,20 @@ MATCH void Battle_OpenChoicePanel(void) {
 }
 
 /* D_800B43D4 */
-Callback g_BattleAbilityCommandStepHandlers[17] = {
-    Battle_UpdateAbilityCommandMode, Battle_ChooseAbility,       Battle_ResetAbilitySelection, Battle_RouteAbilityTarget,   Battle_UpdateAbilityCommandSubstate,
-    Battle_UpdateExamineCommandMode, Battle_ShowAbilityMessage,  Battle_SetCommandType,        Battle_SetCommandId,         Battle_SelectAbilityEnemyTarget,
-    Battle_SelectAbilityPartyTarget, Battle_ResetSelectionLatch, Battle_SetPhaseStep,          Battle_SetAbilityTargetSide, Battle_ToggleAbilityTargetSide,
-    Battle_ResetSelectionLatch,      Battle_SetPhaseStep};
+Callback g_BattleAbilityCommandStepHandlers[17] = {Battle_UpdateAbilityCommandMode,
+                                                   Battle_ChooseAbility,
+                                                   Battle_ResetAbilitySelection,
+                                                   Battle_RouteAbilityTarget,
+                                                   Battle_UpdateAbilityCommandSubstate,
+                                                   Battle_UpdateExamineCommandMode,
+                                                   Battle_ShowAbilityMessage,
+                                                   Battle_SetCommandType,
+                                                   Battle_SetCommandId,
+                                                   Battle_SelectAbilityEnemyTarget,
+                                                   Battle_SelectAbilityPartyTarget,
+                                                   Battle_ResetSelectionLatch,
+                                                   Battle_SetPhaseStep,
+                                                   Battle_SetAbilityTargetSide,
+                                                   Battle_ToggleAbilityTargetSide,
+                                                   Battle_ResetSelectionLatch,
+                                                   Battle_SetPhaseStep};

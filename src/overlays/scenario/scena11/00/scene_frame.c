@@ -229,8 +229,9 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameArea.area_id == AREA_ID_WYNDIA_WORLD_MAP || g_GameArea.area_id == AREA_ID_MOMO_TOWER_WORLD_MAP || g_GameArea.area_id == AREA_ID_RHAPALA_WORLD_MAP ||
-        g_GameArea.area_id == AREA_ID_YRAAL_WORLD_MAP || g_GameArea.area_id == AREA_ID_DAUNA_WORLD_MAP) {
+    if (g_GameArea.area_id == AREA_ID_WYNDIA_WORLD_MAP || g_GameArea.area_id == AREA_ID_MOMO_TOWER_WORLD_MAP ||
+        g_GameArea.area_id == AREA_ID_RHAPALA_WORLD_MAP || g_GameArea.area_id == AREA_ID_YRAAL_WORLD_MAP ||
+        g_GameArea.area_id == AREA_ID_DAUNA_WORLD_MAP) {
         g_ScriptVars[0]          = 0;
         g_ScriptVars[1]          = 0;
         g_ScriptVars[2]          = 0;
@@ -254,12 +255,15 @@ MATCH void Scene_ModeIdle(void) {
 Callback g_SceneEntityTypeHandlers[3] = {Scene_BoatSwayInit, Scene_BoatSwayRight, Scene_BoatSwayLeft};
 
 /* D_801FAECC */
-u8 g_SceneTreeDropModes[16] = {0x00, 0x00, 0x02, 0x02, 0x02, 0x04, 0x04, 0x04, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05};
+u8 g_SceneTreeDropModes[16] = {0x00, 0x00, 0x02, 0x02, 0x02, 0x04, 0x04, 0x04,
+                               0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05};
 
-Callback g_Scenario11Handlers[5] = {Scene_RunFrame, Scene_DispatchActor, Scene_CheckNever, Scene_Scenario11TestArriveTrigger, Scene_Scenario11TestCellTrigger};
+Callback g_Scenario11Handlers[5] = {Scene_RunFrame, Scene_DispatchActor, Scene_CheckNever,
+                                    Scene_Scenario11TestArriveTrigger, Scene_Scenario11TestCellTrigger};
 
 /* D_801FAEF0 */
 Callback g_SceneFrameHandlers[3]  = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
 /* D_801FAEFC */
-Callback g_SceneStateHandlers[10] = {Scene_ModeIdle, Scene_RunBoatVoyage, Scene_RunBoatArrival,    Scene_ShisuIngredientsRun, Scene_IngredientHuntRun,
-                                     Scene_CafeRun,  Scene_RunParchShisu, Scene_ModeIdle_801F917C, Scene_RunMarinerVoyage,    Scene_RunVoyageEnd};
+Callback g_SceneStateHandlers[10] = {
+    Scene_ModeIdle, Scene_RunBoatVoyage, Scene_RunBoatArrival,    Scene_ShisuIngredientsRun, Scene_IngredientHuntRun,
+    Scene_CafeRun,  Scene_RunParchShisu, Scene_ModeIdle_801F917C, Scene_RunMarinerVoyage,    Scene_RunVoyageEnd};

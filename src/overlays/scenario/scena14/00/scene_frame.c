@@ -21,7 +21,8 @@ MATCH void Scene_ModeEnterArea(void) {
     SpawnedActor* actor;
     s32           slot;
 
-    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER && SYS_TestFlag(g_SceneFlags, 0x13) && !SYS_TestFlag(g_SceneFlags, 0x14)) {
+    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER && SYS_TestFlag(g_SceneFlags, 0x13) &&
+        !SYS_TestFlag(g_SceneFlags, 0x14)) {
         g_AreaDrawFlags = 0;
         Scene_RunScenario(3);
         Scene_SetupParty(5);
@@ -36,7 +37,8 @@ MATCH void Scene_ModeEnterArea(void) {
             Game_BattleStartEncounter(0x150000, 0x190000, 0x22);
         }
     }
-    if (g_GameAreaId == AREA_ID_MOUNT_ZUBLO_GISSHAN && SYS_TestFlag(g_SceneFlags, 0x13) && !SYS_TestFlag(g_SceneFlags, 0x14)) {
+    if (g_GameAreaId == AREA_ID_MOUNT_ZUBLO_GISSHAN && SYS_TestFlag(g_SceneFlags, 0x13) &&
+        !SYS_TestFlag(g_SceneFlags, 0x14)) {
         Scene_RunScenario(5);
         Scene_SetupParty(1);
         Game_BattleStartEncounter(0x4A0000, 0x220000, 0x1E);
@@ -77,7 +79,8 @@ MATCH void Scene_ModeEnterArea(void) {
             g_ScenarioState.sub_step = 6;
         }
     }
-    if (g_GameAreaId == AREA_ID_DRAGNIER_ELDER_FIGHT && SYS_TestFlag(g_SceneFlags, 0x13) && !SYS_TestFlag(g_SceneFlags, 0x14)) {
+    if (g_GameAreaId == AREA_ID_DRAGNIER_ELDER_FIGHT && SYS_TestFlag(g_SceneFlags, 0x13) &&
+        !SYS_TestFlag(g_SceneFlags, 0x14)) {
         Scene_RunScenario(7);
         Scene_SetupParty(9);
         Game_BattleStartEncounter(0x288000, 0x1D8000, 0x25);
@@ -216,7 +219,8 @@ MATCH void Scene_GrayscalePalettes(void) {
 #include "overlays/scenario/shared/Scene_SpawnActor.inc.c"
 
 /* func_801F7A18 */
-MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx){SCENE_SPAWN_ACTOR(g_SceneActorSlot)}
+MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer,
+                            s32 vx){SCENE_SPAWN_ACTOR(g_SceneActorSlot)}
 
 /* func_801F7B5C */
 MATCH void Scene_ModeRun(void) {
@@ -242,7 +246,8 @@ MATCH static void Scene_RunDesertGuide(void) {
                 u8* flags;
 
                 SYS_SetFlag(g_SceneFlags, 1);
-                Game_RequestAreaChange(AREA_ID_DESERT_OF_DEATH_MAP, TO_COORD(0x1000), TO_COORD(0x1400), FACING_UP_RIGHT);
+                Game_RequestAreaChange(AREA_ID_DESERT_OF_DEATH_MAP, TO_COORD(0x1000), TO_COORD(0x1400),
+                                       FACING_UP_RIGHT);
                 flags                          = &g_ScenarioState.flags_01;
                 g_SaveData.return_point.facing = FACING_UP_RIGHT;
                 g_SaveData.desert.clock        = 0;
@@ -288,7 +293,8 @@ MATCH static void Scene_RunDesertGuide(void) {
 
                 Game_ClearScriptActive();
                 SYS_ClearFlag(g_SceneFlags, 1);
-                Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, TO_COORD_HALF(26), TO_COORD(28), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, TO_COORD_HALF(26), TO_COORD(28),
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 flags                    = &g_ScenarioState.flags_01;
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
@@ -303,11 +309,13 @@ MATCH static void Scene_RunDesertGuide(void) {
                 if (g_ScenarioState.sub_step == 20) {
                     SYS_ClearFlag(g_SaveData.scene_event_flags, 0x77);
                     g_SaveData.return_point.pending = 0;
-                    Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, TO_COORD_HALF(26), TO_COORD(28), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, TO_COORD_HALF(26), TO_COORD(28),
+                                           AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                 } else {
                     SYS_SetFlag(g_SceneFlags, 2);
                     SYS_SetFlag(g_SceneFlags, 3);
-                    Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, TO_COORD_HALF(26), TO_COORD(28), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, TO_COORD_HALF(26), TO_COORD(28),
+                                           AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                     g_GameEntryMode = GAME_NONE;
                 }
                 SYS_SetFlag(g_SaveData.scene_event_flags, 0x8A);
@@ -468,7 +476,8 @@ MATCH static void Scene_RunManmoFight(void) {
             g_ScenarioState.sub_step = 15;
             break;
         case 15:
-            Game_RequestAreaChange(AREA_ID_DESERT_CAMP_FIRST, TO_COORD(73), TO_COORD(13), AREA_ENTRY_MAP_LOADING | FACING_UP);
+            Game_RequestAreaChange(AREA_ID_DESERT_CAMP_FIRST, TO_COORD(73), TO_COORD(13),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP);
             g_GameEntryMode          = GAME_NONE;
             g_GameRequestType        = GAME_NONE;
             g_ScenarioState.sub_step = 16;
@@ -589,7 +598,8 @@ MATCH static void Scene_BeginManmoFight(void) {
     flags = &g_Game.members[1].active_flags;
     *flags &= 0xFE;
     g_Game.members[2].active_flags &= 0xFE;
-    Game_RequestAreaChange(AREA_ID_DESERT_MANMO, TO_COORD(41) + COORD_HALF, TO_COORD(22) + COORD_HALF, AREA_ENTRY_MAP_LOADING);
+    Game_RequestAreaChange(AREA_ID_DESERT_MANMO, TO_COORD(41) + COORD_HALF, TO_COORD(22) + COORD_HALF,
+                           AREA_ENTRY_MAP_LOADING);
     Game_SetScriptActive();
     g_ScenarioState.step     = 2;
     g_ScenarioState.sub_step = 0;
@@ -600,8 +610,9 @@ MATCH static void Scene_BeginManmoFight(void) {
 Callback g_SceneFrameHandlers[3] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
 
 /* D_801FC424 */
-Callback g_SceneStateHandlers[10] = {Scene_ModeIdle,        Scene_RunDesertGuide,   Scene_RunManmoFight, Scene_OasisRun, Scene_CaerXhanLiftRun,
-                                     Scene_RunMyriaStation, Scene_RunEdenFlashback, Scene_RunTeepoFight, Scene_ModeIdle, Scene_ModeIdle_801FB374};
+Callback g_SceneStateHandlers[10] = {
+    Scene_ModeIdle,        Scene_RunDesertGuide,   Scene_RunManmoFight, Scene_OasisRun, Scene_CaerXhanLiftRun,
+    Scene_RunMyriaStation, Scene_RunEdenFlashback, Scene_RunTeepoFight, Scene_ModeIdle, Scene_ModeIdle_801FB374};
 
 /* D_801FC44C */
 s8 g_SceneShakeOffsets[4] = {0, 1, 0, -1};

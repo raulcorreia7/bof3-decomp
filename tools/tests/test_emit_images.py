@@ -11,7 +11,7 @@ from bof3.core.io import repo_layout
 from emit_images import headers
 
 ROOT = Path(repo_layout().root)
-ELF_DIR = ROOT / "build/meson"
+ELF_DIR = ROOT / "build/cmake"
 STT_FUNC, STB_WEAK, SHF_EXEC, SHN_ABS = 2, 2, 4, 0xFFF1
 FUNC = re.compile(r"^FUNC\(0x([0-9A-F]+), 0x([0-9A-F]+), (\w+)\)$", re.MULTILINE)
 DATA = re.compile(r"^DATA\(0x([0-9A-F]+), (\w+)\)$", re.MULTILINE)

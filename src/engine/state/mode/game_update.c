@@ -197,7 +197,8 @@ MATCH void Game_UpdateField(void) {
             g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
             selection = g_SaveData.snd_bgm_id;
             if (selection != GAME_NONE && g_GamePrevSelection != selection) {
-                SND_StartDecrescendo(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence, BGM_CUE_LEVEL_DEFAULT, 16);
+                SND_StartDecrescendo(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence,
+                                     BGM_CUE_LEVEL_DEFAULT, 16);
             }
             if (g_GameEntryMode != GAME_NONE) {
                 UI_ModeSet(g_GameEntryMode);
@@ -322,7 +323,8 @@ MATCH void Game_MenuReturn(void) {
     if (*request != 0u) {
         pending  = &g_SaveData.return_point.pending;
         *request = 0u;
-        if ((*pending == 0u) && ((g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) || (LOHU(g_GameAreaId) == AREA_ID_DESERT_OF_DEATH_MAP))) {
+        if ((*pending == 0u) &&
+            ((g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) || (LOHU(g_GameAreaId) == AREA_ID_DESERT_OF_DEATH_MAP))) {
             *pending                        = 1u;
             g_SaveData.return_point.x       = g_Game.members[0].pos.x.fixed;
             g_SaveData.return_point.y       = g_Game.members[0].pos.y.fixed;
@@ -332,7 +334,8 @@ MATCH void Game_MenuReturn(void) {
         } else {
             g_SaveData.return_point.pending = 0u;
             SYS_ClearFlag(g_SaveData.scene_event_flags, 119u);
-            Game_RequestAreaChange(g_SaveData.return_point.area_id, g_SaveData.return_point.x, g_SaveData.return_point.y, FACING_DOWN_RIGHT);
+            Game_RequestAreaChange(g_SaveData.return_point.area_id, g_SaveData.return_point.x,
+                                   g_SaveData.return_point.y, FACING_DOWN_RIGHT);
         }
     } else if (D_8014869D != 0u) {
         Game_RequestAreaChange(D_8014869D, TO_COORD(67), TO_COORD(22), FACING_DOWN_RIGHT);

@@ -9,8 +9,10 @@ MATCH static void BMagic_DeathSparkConverge(void) {
     s32 threshold;
 
     g_BMagicOrbit->radius -= 2;
-    g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius;
-    g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius;
+    g_BMagicOrbit->pos.x.fixed =
+        g_BattleEffectBattler->pos.x.fixed + rsin((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius;
+    g_BMagicOrbit->pos.y.fixed =
+        g_BattleEffectBattler->pos.y.fixed + rcos((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius;
     g_BMagicOrbit->unk_0B++;
     if (g_BMagicOrbit->unk_09 < 16) {
         g_BMagicOrbit->unk_09 += 2;
@@ -68,9 +70,11 @@ MATCH void BMagic_DeathDrawSpark(void) {
         PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[1]), FIXED_MUL(rcos(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[1]),
+        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[1]),
+                  FIXED_MUL(rcos(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[1]),
                   g_ScratchPadVectors[1].vz = (u32)rsin(g_ScratchPad.cells.halves[4]) >> 7);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[5]);
         setRGB1(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
         setRGB2(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
@@ -101,4 +105,5 @@ MATCH static void BMagic_DeathSparkClear(void) {
 }
 
 /* D_801EF9C4 */
-Callback g_BMagicDeathSparkStepHandlers[4] = {Effect_StartOrbit, BMagic_DeathSparkConverge, Effect_StepOrbit, BMagic_DeathSparkRun};
+Callback g_BMagicDeathSparkStepHandlers[4] = {Effect_StartOrbit, BMagic_DeathSparkConverge, Effect_StepOrbit,
+                                              BMagic_DeathSparkRun};

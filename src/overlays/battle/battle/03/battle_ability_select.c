@@ -52,7 +52,8 @@ MATCH void Battle_SelectAbility(void) {
         if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
             g_Battle.ap_cost = Char_AbilityGetCost(BATTLE_ACTIVE_PARTY.slot, action & BYTE_MASK, 1);
         } else {
-            g_Battle.ap_cost = Char_AbilityGetCost(ENEMY_COMBATANT(g_Battle.active_battler).slot, action & BYTE_MASK, 1);
+            g_Battle.ap_cost =
+                Char_AbilityGetCost(ENEMY_COMBATANT(g_Battle.active_battler).slot, action & BYTE_MASK, 1);
         }
     } else {
         g_Battle.ap_cost = D_801463B8[0];
@@ -110,8 +111,10 @@ MATCH void Battle_TurnAbilityLoad(void) {
             g_Battle.selected_actor = work;
             /* Retail builds this pointer as base + 0x118 + row * 0x140. */
             D_80146390              = &g_Game.members[type_index].u.turn.command;
-            D_80146386              = work->screen_x.value + g_BattlePanelOffsets[g_Game.members[type_index].chr.character_id * 8 + work->facing * 2];
-            D_80146388              = work->screen_y.value + D_801EB0B1[g_Game.members[type_index].chr.character_id * 8 + work->facing * 2];
+            D_80146386 = work->screen_x.value +
+                         g_BattlePanelOffsets[g_Game.members[type_index].chr.character_id * 8 + work->facing * 2];
+            D_80146388 =
+                work->screen_y.value + D_801EB0B1[g_Game.members[type_index].chr.character_id * 8 + work->facing * 2];
         } else {
             enemy_offset            = type_index * BATTLE_ENEMY_STRIDE;
             work                    = (PartyMember*)(g_BattleEnemies + enemy_offset);
@@ -266,7 +269,8 @@ MATCH void Battle_TurnEffectPlay(void) {
     u8 i;
 
     for (i = 0; (i & BYTE_MASK) < BATTLE_PARTY_CHARACTERS_COUNT; i += 1) {
-        if (((g_Game.members[i].u.turn.damage_flags.value & BATTLER_DAMAGE_TAKEN) != 0) && (g_Game.members[i].header.mode != 6)) {
+        if (((g_Game.members[i].u.turn.damage_flags.value & BATTLER_DAMAGE_TAKEN) != 0) &&
+            (g_Game.members[i].header.mode != 6)) {
             g_Game.members[i].header.mode  = 6;
             g_Game.members[i].header.step  = 0;
             g_Game.members[i].sub.sub_step = 0;
@@ -275,7 +279,8 @@ MATCH void Battle_TurnEffectPlay(void) {
         }
     }
     for (i = 3; (i & BYTE_MASK) < COMBATANT_COUNT; i += 1) {
-        if (((ENEMY_COMBATANT(i).turn.damage_flags.value & BATTLER_DAMAGE_TAKEN) != 0) && (ENEMY_COMBATANT(i).header.mode != 6)) {
+        if (((ENEMY_COMBATANT(i).turn.damage_flags.value & BATTLER_DAMAGE_TAKEN) != 0) &&
+            (ENEMY_COMBATANT(i).header.mode != 6)) {
             ENEMY_COMBATANT(i).header.mode = 6;
             ENEMY_COMBATANT(i).header.step = 0;
             ENEMY_COMBATANT(i).sub_step    = 0;
@@ -283,7 +288,8 @@ MATCH void Battle_TurnEffectPlay(void) {
             Battle_SetSlotPending(i);
         }
     }
-    if (((func_800A99AC() & BYTE_MASK) == 0) && (D_801463C2 == 0) && ((g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) != 0)) {
+    if (((func_800A99AC() & BYTE_MASK) == 0) && (D_801463C2 == 0) &&
+        ((g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) != 0)) {
         g_Battle.phase.sub_step += 1;
     }
 }

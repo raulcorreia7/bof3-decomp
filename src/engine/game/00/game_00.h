@@ -85,16 +85,18 @@ ASSERT_SIZE(AreaEncounterScratch, 0x98);
     result = g_ScenarioHandlers[(s32)g_ScenarioState.scenario_id]->entry(handler_x, handler_y)
 
 /* Kept: it returns from the member and takes the flag value after a branch; tested as an inline, the bytes move. */
-#define GAME_ARM_WORK_ON_CELL_HIT(code, new_step)                                                                                                     \
-    if ((g_Game.flags & 0x400) == 0) {                                                                                                                \
-        if ((Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, code, 0) & BYTE_MASK) != 0) { \
-            SELF(Actor)->header.mode = 2;                                                                                                             \
-            SELF(Actor)->header.step = new_step;                                                                                                      \
-            SELF(Actor)->vars[0]     = 0;                                                                                                             \
-            SELF(Actor)->vars[1]     = 0;                                                                                                             \
-            return 1;                                                                                                                                 \
-        }                                                                                                                                             \
-    }                                                                                                                                                 \
+#define GAME_ARM_WORK_ON_CELL_HIT(code, new_step)                                  \
+    if ((g_Game.flags & 0x400) == 0) {                                             \
+        if ((Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, \
+                               SELF(Actor)->voice_flags.scene_flag, code, 0) &     \
+             BYTE_MASK) != 0) {                                                    \
+            SELF(Actor)->header.mode = 2;                                          \
+            SELF(Actor)->header.step = new_step;                                   \
+            SELF(Actor)->vars[0]     = 0;                                          \
+            SELF(Actor)->vars[1]     = 0;                                          \
+            return 1;                                                              \
+        }                                                                          \
+    }                                                                              \
     return 0;
 
 /* Kept: the two callee names differ per member and the body returns from the member; a callee argument would be an indirect call. */
@@ -253,105 +255,105 @@ typedef struct PaletteColors {
 
 ASSERT_SIZE(PaletteColors, 0x8);
 
-extern u16                        D_1F800002; /* 0x1F800002; packed spawn record staging halfword */
-extern u16                        D_1F800004; /* 0x1F800004 */
-extern s16                        D_1F800008; /* 0x1F800008 */
-extern u16                        D_1F80000A; /* 0x1F80000A */
-extern s16                        D_1F80000C; /* 0x1F80000C */
-extern u16                        D_1F80000E; /* 0x1F80000E */
-extern s8                         D_800E4D40; /* 0x800E4D40 */
-extern s16                        D_800E4D42; /* 0x800E4D42 */
-extern u8                         D_80143BB1;
+extern u16            D_1F800002; /* 0x1F800002; packed spawn record staging halfword */
+extern u16            D_1F800004; /* 0x1F800004 */
+extern s16            D_1F800008; /* 0x1F800008 */
+extern u16            D_1F80000A; /* 0x1F80000A */
+extern s16            D_1F80000C; /* 0x1F80000C */
+extern u16            D_1F80000E; /* 0x1F80000E */
+extern s8             D_800E4D40; /* 0x800E4D40 */
+extern s16            D_800E4D42; /* 0x800E4D42 */
+extern u8             D_80143BB1;
 /* D_80143F06 */
-extern u8                         g_GameLastCellType; /* 0x80143F06 */
+extern u8             g_GameLastCellType; /* 0x80143F06 */
 /* D_80143F08 */
-extern volatile u32               g_GameLastX; /* 0x80143F08 */
+extern volatile u32   g_GameLastX; /* 0x80143F08 */
 /* D_80143F0C */
-extern volatile u32               g_GameLastY; /* 0x80143F0C */
-extern s16                        D_80143F16;  /* 0x80143F16; signed high halfword of the context bundle */
-extern s16                        D_80143F1A;  /* 0x80143F1A */
-extern s16                        D_80143F2A;  /* integer half of g_EncounterOriginY */
+extern volatile u32   g_GameLastY; /* 0x80143F0C */
+extern s16            D_80143F16;  /* 0x80143F16; signed high halfword of the context bundle */
+extern s16            D_80143F1A;  /* 0x80143F1A */
+extern s16            D_80143F2A;  /* integer half of g_EncounterOriginY */
 /* Scene step byte, countdown halfword and the slot index cached in the scratchpad byte at 0x1F800000. */
 /* D_80143F49 */
-extern u8                         g_AreaScrollMode;
+extern u8             g_AreaScrollMode;
 /* D_80143F4A */
-extern volatile u8                g_AreaScrollStep;
-extern volatile u8                D_80143F4B; /* 0x80143F4B */
-extern s8                         D_80143F4E; /* 0x80143F4E */
-extern u8                         D_80143F51;
-extern s32                        D_80143F5C;
-extern s32                        D_80143F84;
+extern volatile u8    g_AreaScrollStep;
+extern volatile u8    D_80143F4B; /* 0x80143F4B */
+extern s8             D_80143F4E; /* 0x80143F4E */
+extern u8             D_80143F51;
+extern s32            D_80143F5C;
+extern s32            D_80143F84;
 /* D_80143F86 */
-extern s16                        g_ScrollHeight; /* the exe declares it as an array; the scalar keeps these bytes */
-extern u8                         D_80143FBC;
-extern u8                         D_80143FBF;
-extern u8                         D_80143FC1;
-extern u8                         D_80143FC3;
-extern s8                         D_801448E8;   /* 0x801448E8 */
-extern s16                        D_801448F0;   /* 0x801448F0 */
-extern u8                         D_80144F5E[]; /* 0x80144F5E */
-extern u8                         D_80144FC4[]; /* 0x80144FC4; per-slot spawn-gate flag bytes */
-extern u8                         D_80145004[]; /* 0x80145004 */
-extern s32                        D_8014503C;   /* 0x8014503C */
-extern u8                         D_801457AB;
-extern u8                         D_80145E9B;
-extern u8                         D_80145F00; /* 0x80145F00 */
-extern u16                        D_80145FB8; /* 0x80145FB8 */
-extern u8                         D_80145FDB;
-extern u8                         D_8014611B;
-extern s32                        D_80146144;
-extern volatile u8                D_80146256;
-extern u8                         D_80146260;
-extern u8                         D_80146261;
-extern u8                         D_80146262;
-extern s32                        D_80146264; /* 0x80146264 */
-extern s16                        D_80146266; /* 0x80146266 */
-extern s32                        D_80146268; /* 0x80146268 */
-extern s16                        D_8014626A; /* 0x8014626A */
-extern u8                         D_8014626C;
-extern u8                         D_8014626E;
-extern u8                         D_8014626F;
-extern u8                         D_80146270;
-extern u8                         D_80146855;
-extern u8                         D_80146856;
-extern u8                         D_80146893[]; /* 0x80146893 */
-extern u8                         D_801468BE[]; /* 0x801468BE */
-extern u8                         D_801468C2[]; /* 0x801468C2 */
+extern s16            g_ScrollHeight; /* the exe declares it as an array; the scalar keeps these bytes */
+extern u8             D_80143FBC;
+extern u8             D_80143FBF;
+extern u8             D_80143FC1;
+extern u8             D_80143FC3;
+extern s8             D_801448E8;   /* 0x801448E8 */
+extern s16            D_801448F0;   /* 0x801448F0 */
+extern u8             D_80144F5E[]; /* 0x80144F5E */
+extern u8             D_80144FC4[]; /* 0x80144FC4; per-slot spawn-gate flag bytes */
+extern u8             D_80145004[]; /* 0x80145004 */
+extern s32            D_8014503C;   /* 0x8014503C */
+extern u8             D_801457AB;
+extern u8             D_80145E9B;
+extern u8             D_80145F00; /* 0x80145F00 */
+extern u16            D_80145FB8; /* 0x80145FB8 */
+extern u8             D_80145FDB;
+extern u8             D_8014611B;
+extern s32            D_80146144;
+extern volatile u8    D_80146256;
+extern u8             D_80146260;
+extern u8             D_80146261;
+extern u8             D_80146262;
+extern s32            D_80146264; /* 0x80146264 */
+extern s16            D_80146266; /* 0x80146266 */
+extern s32            D_80146268; /* 0x80146268 */
+extern s16            D_8014626A; /* 0x8014626A */
+extern u8             D_8014626C;
+extern u8             D_8014626E;
+extern u8             D_8014626F;
+extern u8             D_80146270;
+extern u8             D_80146855;
+extern u8             D_80146856;
+extern u8             D_80146893[]; /* 0x80146893 */
+extern u8             D_801468BE[]; /* 0x801468BE */
+extern u8             D_801468C2[]; /* 0x801468C2 */
 /* FAKE: column views of g_Actors for the spawn functions (+0x77 unk_77, +0x78 unk_78, +0x8C ext, +0x94 action_index). The member form shares one slot offset between the stores and shortens each function by 0x34 bytes. */
-extern u8                         D_801468FF;
-extern u8                         D_80146900[ENTITY_MAX][ACTOR_SIZE]; /* 0x80146900 */
+extern u8             D_801468FF;
+extern u8             D_80146900[ENTITY_MAX][ACTOR_SIZE]; /* 0x80146900 */
 /* FAKE: column views of g_Actors for Actor_SpawnPartyFromRecord and Actor_SpawnFromDefRow, the only forms that match them. */
-extern u16                        D_80146904[ENTITY_MAX][ACTOR_SIZE / 2];       /* Actor.unk_7C */
-extern s32                        g_ActorWalkDestX[ENTITY_MAX][ACTOR_SIZE / 4]; /* Actor.walk_dest_x */
-extern s32                        g_ActorWalkDestY[ENTITY_MAX][ACTOR_SIZE / 4]; /* Actor.walk_dest_y */
-extern s32                        D_80146910[ENTITY_MAX][ACTOR_SIZE / 4];       /* Actor.unk_88 */
-extern u16                        D_80146914;
-extern u16                        D_80146918[][ACTOR_SIZE / 2];
-extern u8                         D_8014691C[ENTITY_MAX][ACTOR_SIZE]; /* 0x8014691C */
+extern u16            D_80146904[ENTITY_MAX][ACTOR_SIZE / 2];       /* Actor.unk_7C */
+extern s32            g_ActorWalkDestX[ENTITY_MAX][ACTOR_SIZE / 4]; /* Actor.walk_dest_x */
+extern s32            g_ActorWalkDestY[ENTITY_MAX][ACTOR_SIZE / 4]; /* Actor.walk_dest_y */
+extern s32            D_80146910[ENTITY_MAX][ACTOR_SIZE / 4];       /* Actor.unk_88 */
+extern u16            D_80146914;
+extern u16            D_80146918[][ACTOR_SIZE / 2];
+extern u8             D_8014691C[ENTITY_MAX][ACTOR_SIZE]; /* 0x8014691C */
 /* D_80147A58 */
-extern u16                        D_801481D8;
-extern Vec3S32                    D_801481E8; /* scene angle, 16.16 fixed point */
-extern Vec3S32                    D_801481F8; /* per-frame step of D_801481E8 */
-extern s16                        D_8014820C; /* 0x8014820C */
-extern const BGMTrack             g_BGMTracks[BGM_TRACK_COUNT];
-extern s8                         D_80148654;         /* 0x80148654 */
-extern s8                         D_80148656;         /* 0x80148656 */
-extern s8                         D_801490E0;         /* 0x801490E0 */
-extern u8*                        g_EncounterZones[]; /* the exe declares it as const EncounterZone lists; these units walk the bytes */
-extern Offset2                    g_FacingOffsets[];  /* 0x80181AC0 */
-extern s8                         D_80181B00[][2];    /* the x and y cell step of each facing */
-extern s8                         D_80181B01[];       /* the y column of D_80181B00, read flat by Actor_FindExamineRecord */
-extern u8                         D_80181B1C[];       /* 0x80181B1C */
-extern u8                         D_80181B28[];       /* 0x80181B28 */
+extern u16            D_801481D8;
+extern Vec3S32        D_801481E8; /* scene angle, 16.16 fixed point */
+extern Vec3S32        D_801481F8; /* per-frame step of D_801481E8 */
+extern s16            D_8014820C; /* 0x8014820C */
+extern const BGMTrack g_BGMTracks[BGM_TRACK_COUNT];
+extern s8             D_80148654;    /* 0x80148654 */
+extern s8             D_80148656;    /* 0x80148656 */
+extern s8             D_801490E0;    /* 0x801490E0 */
+extern u8*       g_EncounterZones[]; /* the exe declares it as const EncounterZone lists; these units walk the bytes */
+extern Offset2   g_FacingOffsets[];  /* 0x80181AC0 */
+extern s8        D_80181B00[][2];    /* the x and y cell step of each facing */
+extern s8        D_80181B01[];       /* the y column of D_80181B00, read flat by Actor_FindExamineRecord */
+extern u8        D_80181B1C[];       /* 0x80181B1C */
+extern u8        D_80181B28[];       /* 0x80181B28 */
 /* D_80181B70 */
-extern s16                        g_AreaClimbHeightOffsets[]; /* 0x80181B70 */
-extern const s32                  D_80181CA8[30][2];
-extern u8                         D_80181E40[];          /* 0x80181E40 */
-extern u8                         D_80181E44[];          /* 0x80181E44 */
-extern u8                         D_8018214C[];          /* 0x8018214C */
-extern u8                         s_ScriptCopyBlock[16]; /* 0x8018216C */
+extern s16       g_AreaClimbHeightOffsets[]; /* 0x80181B70 */
+extern const s32 D_80181CA8[30][2];
+extern u8        D_80181E40[];          /* 0x80181E40 */
+extern u8        D_80181E44[];          /* 0x80181E44 */
+extern u8        D_8018214C[];          /* 0x8018214C */
+extern u8        s_ScriptCopyBlock[16]; /* 0x8018216C */
 /* D_8018217C */
-extern u8                         g_AreaScriptTests; /* 0x8018217C */
+extern u8        g_AreaScriptTests; /* 0x8018217C */
 /* D_801821C0 */
 extern ScriptVarOpCallback        g_ScriptFlowOperandHandlers[];
 extern u8                         D_8018E268[];

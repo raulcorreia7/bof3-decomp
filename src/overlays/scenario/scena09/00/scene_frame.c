@@ -33,7 +33,8 @@ MATCH static void Scene_SparkDraw(SparkParticle* particle) {
     /* FAKE: retail reserves 16 more frame bytes than the two cell positions take; no statement uses them. */
     FAKE_STACK_PADS(u8, 16);
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0,
+                GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, NULL);
     {
         Coord cell_x = {particle->pos.vx};
         Coord cell_y = {particle->pos.vy};
@@ -112,12 +113,16 @@ MATCH static void Scene_SparkSpawn(void) {
     i     = 0;
     do {
         if (SELF(Actor)->vars[3] == 0) {
-            setVector(&spark->pos, (RANDOM_MASK(0x1FF) << 8) + 0x120000, (RANDOM_MASK(0x1FF) << 8) + 0x2E8000, TO_COORD(2112) - ((spark->pos.vx - 0x120000) << 7));
-            setVector(&spark->velocity, (spark->pos.vx - 0x130000) >> 4, (spark->pos.vy - 0x2F8000) >> 4, (-RANDOM_MASK(0xFF)) << 5);
+            setVector(&spark->pos, (RANDOM_MASK(0x1FF) << 8) + 0x120000, (RANDOM_MASK(0x1FF) << 8) + 0x2E8000,
+                      TO_COORD(2112) - ((spark->pos.vx - 0x120000) << 7));
+            setVector(&spark->velocity, (spark->pos.vx - 0x130000) >> 4, (spark->pos.vy - 0x2F8000) >> 4,
+                      (-RANDOM_MASK(0xFF)) << 5);
             spark->velocity.vx -= 0x800;
         } else {
-            setVector(&spark->pos, (RANDOM_MASK(0x1FF) << 8) + 0x78000, (RANDOM_MASK(0x1FF) << 8) + 0x318000, TO_COORD(2112) - ((spark->pos.vy - 0x318000) << 7));
-            setVector(&spark->velocity, (spark->pos.vx - 0x88000) >> 4, (spark->pos.vy - 0x328000) >> 4, (-RANDOM_MASK(0xFF)) << 5);
+            setVector(&spark->pos, (RANDOM_MASK(0x1FF) << 8) + 0x78000, (RANDOM_MASK(0x1FF) << 8) + 0x318000,
+                      TO_COORD(2112) - ((spark->pos.vy - 0x318000) << 7));
+            setVector(&spark->velocity, (spark->pos.vx - 0x88000) >> 4, (spark->pos.vy - 0x328000) >> 4,
+                      (-RANDOM_MASK(0xFF)) << 5);
             spark->velocity.vy = -0x800;
         }
         spark->header.active = 1;
@@ -204,7 +209,8 @@ MATCH void Scene_ModeEnterArea(void) {
         if (!SYS_TestFlag(g_SceneFlags, 0x30)) {
             Area_ScrollStartRoute(2);
         }
-        if (SYS_TestFlag(g_SceneFlags, 0x36) && SYS_TestFlag(g_SceneFlags, 0x31) && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 0x34)) {
+        if (SYS_TestFlag(g_SceneFlags, 0x36) && SYS_TestFlag(g_SceneFlags, 0x31) && g_GameCellType == 0 &&
+            !SYS_TestFlag(g_SceneFlags, 0x34)) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 0x46;
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
@@ -387,7 +393,8 @@ MATCH void Scene_ModeEnterArea(void) {
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_HIDDEN_FACTORY_HUGE_SLUG && g_GameCellType == 2 && SYS_TestFlag(g_SceneFlags, 0x3D) && !SYS_TestFlag(g_SceneFlags, 0x16)) {
+    if (g_GameAreaId == AREA_ID_HIDDEN_FACTORY_HUGE_SLUG && g_GameCellType == 2 && SYS_TestFlag(g_SceneFlags, 0x3D) &&
+        !SYS_TestFlag(g_SceneFlags, 0x16)) {
         g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
         g_AreaDrawFlags = 0;
         Game_SetScriptActive();
@@ -399,7 +406,8 @@ MATCH void Scene_ModeEnterArea(void) {
         g_ScriptVars[3]          = 0;
         SYS_SetFlag(g_SceneFlags, 0x16);
     }
-    if (g_GameAreaId == AREA_ID_WYNDIA_WORLD_MAP || g_GameAreaId == AREA_ID_MOMO_TOWER_WORLD_MAP || g_GameAreaId == AREA_ID_RHAPALA_WORLD_MAP || g_GameAreaId == AREA_ID_YRAAL_WORLD_MAP ||
+    if (g_GameAreaId == AREA_ID_WYNDIA_WORLD_MAP || g_GameAreaId == AREA_ID_MOMO_TOWER_WORLD_MAP ||
+        g_GameAreaId == AREA_ID_RHAPALA_WORLD_MAP || g_GameAreaId == AREA_ID_YRAAL_WORLD_MAP ||
         g_GameAreaId == AREA_ID_DAUNA_WORLD_MAP) {
         g_ScriptVars[0] = 0;
         g_ScriptVars[1] = 0;
@@ -426,7 +434,8 @@ MATCH void Scene_RunEygnockRoad(void) {
         case 0:
             *step = 1;
             SYS_SetFlag(g_SceneFlags, 0);
-            Game_RequestAreaChange(AREA_ID_EYGNOCK_ROAD, TO_COORD_HALF(31), TO_COORD(76), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
+            Game_RequestAreaChange(AREA_ID_EYGNOCK_ROAD, TO_COORD_HALF(31), TO_COORD(76),
+                                   AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
             break;
         case 1:
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;

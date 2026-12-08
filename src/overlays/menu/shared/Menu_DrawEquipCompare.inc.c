@@ -20,12 +20,14 @@ MATCH void Menu_DrawEquipCompareWindow(u8 index, s32 x, s32 y, u8* patch, u8 hid
 
     left = x;
     top  = y;
-    UI_WindowDraw(x + 4, y + 4, MENU_EQUIP_COMPARE_WINDOW_WIDTH, MENU_EQUIP_COMPARE_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw(x + 4, y + 4, MENU_EQUIP_COMPARE_WINDOW_WIDTH, MENU_EQUIP_COMPARE_WINDOW_HEIGHT,
+                  UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     chr   = &g_SaveData.characters[index];
     stats = &chr->stats;
     UI_TextDraw(x + 32, y + 7, UI_TEXT_NORMAL, CHARACTER_NAME_LENGTH, chr->name);
     for (i = 0, label_y = y + 26; i < MENU_EQUIP_COMPARE_STATS; i++) {
-        UI_TextDraw(x + 5, label_y + i * 13, UI_TEXT_NORMAL, 4, &g_MenuEquipCompareLabels[i * MENU_EQUIP_STAT_LABEL_SIZE]);
+        UI_TextDraw(x + 5, label_y + i * 13, UI_TEXT_NORMAL, 4,
+                    &g_MenuEquipCompareLabels[i * MENU_EQUIP_STAT_LABEL_SIZE]);
     }
     TEXT_Format(g_UITextFormatBuffer, g_MenuStatFormat, stats->power);
     UI_TextDrawGlyphString(left + 49, top + 28, UI_TEXT_NORMAL, g_UITextFormatBuffer);
@@ -47,7 +49,8 @@ MATCH void Menu_DrawEquipCompareWindow(u8 index, s32 x, s32 y, u8* patch, u8 hid
                 icon = 0x13;
             }
             GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-            Menu_DrawPanelIcon(left + 81, top + 26 + i * 13 + 2, icon, 0x1C, GetClut(0, STAGE_PALETTE_Y), GFX_COLOR_NEUTRAL);
+            Menu_DrawPanelIcon(left + 81, top + 26 + i * 13 + 2, icon, 0x1C, GetClut(0, STAGE_PALETTE_Y),
+                               GFX_COLOR_NEUTRAL);
             TEXT_Format(g_UITextFormatBuffer, g_MenuStatFormat, compare.values[i]);
             UI_TextDrawGlyphString(left + 89, top + 26 + i * 13 + 2, compare.flags[i], g_UITextFormatBuffer);
         }
@@ -62,17 +65,22 @@ MATCH void Menu_DrawEquipCompareWindow(u8 index, s32 x, s32 y, u8* patch, u8 hid
     for (i = 0; i < EQUIP_SLOT_COUNT; i++) {
         if (i == task->v.selection.selected) {
             UI_IconDraw((u16)(left + 6), (u16)(top + (i * 13 + 87)), g_MenuEquipSlotIcons[i], 1);
-            UI_TextDraw(left + 17, top + 85 + i * 13, UI_TEXT_DIM, Game_ReadCommand(compare.names[i]) & BYTE_MASK, compare.names[i]);
+            UI_TextDraw(left + 17, top + 85 + i * 13, UI_TEXT_DIM, Game_ReadCommand(compare.names[i]) & BYTE_MASK,
+                        compare.names[i]);
             UI_IconDraw((u16)(left + 6), (u16)(top + i * 13 + 85), g_MenuEquipSlotIcons[i], 0);
-            UI_TextDraw(left + 17, top + 85 + i * 13 - 2, UI_TEXT_HIGHLIGHT, Game_ReadCommand(compare.names[i]) & BYTE_MASK, compare.names[i]);
+            UI_TextDraw(left + 17, top + 85 + i * 13 - 2, UI_TEXT_HIGHLIGHT,
+                        Game_ReadCommand(compare.names[i]) & BYTE_MASK, compare.names[i]);
         } else if (i == task->v.selection.cursor) {
             UI_IconDraw((u16)(left + 6), (u16)(top + (i * 13 + 87)), g_MenuEquipSlotIcons[i], 1);
-            UI_TextDraw(left + 17, top + 85 + i * 13, UI_TEXT_DIM, Game_ReadCommand(compare.names[i]) & BYTE_MASK, compare.names[i]);
+            UI_TextDraw(left + 17, top + 85 + i * 13, UI_TEXT_DIM, Game_ReadCommand(compare.names[i]) & BYTE_MASK,
+                        compare.names[i]);
             UI_IconDraw((u16)(left + 6), (u16)(top + i * 13 + 85), g_MenuEquipSlotIcons[i], 0);
-            UI_TextDraw(left + 17, top + 85 + i * 13 - 2, UI_TEXT_NORMAL, Game_ReadCommand(compare.names[i]) & BYTE_MASK, compare.names[i]);
+            UI_TextDraw(left + 17, top + 85 + i * 13 - 2, UI_TEXT_NORMAL,
+                        Game_ReadCommand(compare.names[i]) & BYTE_MASK, compare.names[i]);
         } else {
             UI_IconDraw((u16)(left + 6), (u16)(top + (i * 13 + 87)), g_MenuEquipSlotIcons[i], 0);
-            UI_TextDraw(left + 17, top + 85 + i * 13, UI_TEXT_NORMAL, Game_ReadCommand(compare.names[i]) & BYTE_MASK, compare.names[i]);
+            UI_TextDraw(left + 17, top + 85 + i * 13, UI_TEXT_NORMAL, Game_ReadCommand(compare.names[i]) & BYTE_MASK,
+                        compare.names[i]);
         }
     }
 
@@ -101,7 +109,8 @@ MATCH static void Menu_DrawRowIcons(u8* entry, s32 palette_index) {
     u8 palette;
 
     palette = palette_index & BYTE_MASK;
-    UI_WindowDraw(*(u16*)(entry + 4), *(u16*)(entry + 6), 139, 159, (palette_index + 0xF0) & BYTE_MASK, g_SaveData.window_style);
+    UI_WindowDraw(*(u16*)(entry + 4), *(u16*)(entry + 6), 139, 159, (palette_index + 0xF0) & BYTE_MASK,
+                  g_SaveData.window_style);
     Menu_DrawEquipment(*(u16*)(entry + 4), *(u16*)(entry + 6), g_Game.members[entry[0xC]].character_index, palette);
     Menu_DrawItemRow(*(u16*)(entry + 4), *(u16*)(entry + 6), g_Game.members[entry[0xC]].character_index, palette);
 }

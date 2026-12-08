@@ -34,11 +34,14 @@ Callback g_PlCharRyuAdultRouteStepHandlers[3] = {PlChar_StartFacingTurn, PlChar_
 Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingInteract, PlChar_AdvanceScript};
 
 /* D_801CF6FC */
-Callback g_PlCharNinaAdultRouteStepHandlers[3] = {PlChar_StartTurnNinaAdult, PlChar_RunStepScriptNinaAdult, Actor_EndRoute};
+Callback g_PlCharNinaAdultRouteStepHandlers[3] = {PlChar_StartTurnNinaAdult, PlChar_RunStepScriptNinaAdult,
+                                                  Actor_EndRoute};
 
 /* D_801CF708 */
 Callback g_PlCharSpawnedActorTurnStepHandlers[2] = {PlChar_StartSpawnedActorTurn, PlChar_ClearModeIfSlotFree};
 /* D_801CF710 */
-Callback g_PlCharRouteModeHandlers[3]            = {PlChar_UpdateReiRouteMode, PlChar_UpdateRyuAdultRouteMode, PlChar_UpdateNinaAdultRouteMode};
+Callback g_PlCharRouteModeHandlers[3]            = {PlChar_UpdateReiRouteMode, PlChar_UpdateRyuAdultRouteMode,
+                                                    PlChar_UpdateNinaAdultRouteMode};
 /* D_801CF71C */
-Callback g_PlCharCharacterModeHandlers[3]        = {PlChar_ClearFieldMode, PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode};
+Callback g_PlCharCharacterModeHandlers[3]        = {PlChar_ClearFieldMode, PlChar_RunWalkInteractMode,
+                                                    PlChar_RunSpawnedActorTurnMode};

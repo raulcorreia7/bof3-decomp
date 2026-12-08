@@ -11,7 +11,8 @@ MATCH void Area_ClimbMount(void) {
 /* func_801B3314 */
 MATCH void Area_ClimbMountApproachBeginStep(void) {
     Area_ClimbMountApproachBegin();
-    if ((SELF(Actor)->vars[2] == 0) && ((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0) {
+    if ((SELF(Actor)->vars[2] == 0) &&
+        ((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0) {
         Area_ScrollUpdateWalk();
     }
     SELF(Actor)->vars[0] = AREA_CLIMB_MOUNT_STEP_APPROACH;
@@ -98,7 +99,8 @@ MATCH void Area_ClimbDismountRiseStep(void) {
 /* func_801B35EC */
 MATCH void Area_ClimbDismountExitBeginStep(void) {
     if (Area_ClimbDismountExitBegin() & BYTE_MASK) {
-        if ((SELF(Actor)->vars[2] == 0) && ((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0) {
+        if ((SELF(Actor)->vars[2] == 0) &&
+            ((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0) {
             Area_ScrollUpdateWalk();
         }
         SELF(Actor)->vars[0] = AREA_CLIMB_DISMOUNT_STEP_EXIT;

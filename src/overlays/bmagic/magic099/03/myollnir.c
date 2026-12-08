@@ -272,8 +272,9 @@ MATCH static void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitte
             setRGB2(prim, cell[1], cell[1], cell[1]);
             setRGB3(prim, 1, 1, shade);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         if (prim->y2 > 0) {
             Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
             prim = GFX_CURSOR(POLY_G4);
@@ -292,8 +293,9 @@ MATCH static void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitte
                 setRGB2(prim, 1, 1, shade);
                 setRGB3(prim, 1, 1, 1);
             }
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                          &p, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, &p, &flag);
             Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
             prim = GFX_CURSOR(POLY_G4);
             g_ScratchPadVectors[0].vy += band_height * 2;
@@ -311,8 +313,9 @@ MATCH static void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitte
                 setRGB2(prim, 1, 1, shade);
                 setRGB3(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
             }
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                          &p, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, &p, &flag);
             Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
             prim = GFX_CURSOR(POLY_G4);
             g_ScratchPadVectors[0].vy += band_height;
@@ -330,8 +333,9 @@ MATCH static void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitte
                 setRGB2(prim, 1, 1, 1);
                 setRGB3(prim, 1, 1, shade);
             }
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                          &p, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, &p, &flag);
             Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
             g_ScratchPadVectors[0].vy -= band_height * 2;
         }
@@ -469,11 +473,15 @@ MATCH static void BMagic_MyollnirDrawFlash(void) {
 }
 
 /* D_801F0994 */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_MyollnirBoltUpdate, BMagic_MyollnirOrbUpdate, BMagic_MyollnirRingUpdate};
+Callback g_BMagicEffectModeHandlers[3] = {BMagic_MyollnirBoltUpdate, BMagic_MyollnirOrbUpdate,
+                                          BMagic_MyollnirRingUpdate};
 
 /* D_801F09A0 */
-static Callback s_BMagicMyollnirBoltStepHandlers[4] = {BMagic_MyollnirBoltStart, BMagic_MyollnirGrowHold, Effect_Wait, BMagic_MyollnirBoltEnd};
+static Callback s_BMagicMyollnirBoltStepHandlers[4] = {BMagic_MyollnirBoltStart, BMagic_MyollnirGrowHold, Effect_Wait,
+                                                       BMagic_MyollnirBoltEnd};
 /* D_801F09B0 */
-static Callback s_BMagicMyollnirOrbStepHandlers[4]  = {BMagic_MyollnirOrbStart, BMagic_MyollnirOrbWait, BMagic_MyollnirOrbCircle, BMagic_MyollnirOrbEnd};
+static Callback s_BMagicMyollnirOrbStepHandlers[4]  = {BMagic_MyollnirOrbStart, BMagic_MyollnirOrbWait,
+                                                       BMagic_MyollnirOrbCircle, BMagic_MyollnirOrbEnd};
 /* D_801F09C0 */
-static Callback s_BMagicMyollnirRingStepHandlers[4] = {BMagic_MyollnirRingStart, BMagic_MyollnirRingGrow, BMagic_MyollnirRingCircle, BMagic_MyollnirRingEnd};
+static Callback s_BMagicMyollnirRingStepHandlers[4] = {BMagic_MyollnirRingStart, BMagic_MyollnirRingGrow,
+                                                       BMagic_MyollnirRingCircle, BMagic_MyollnirRingEnd};

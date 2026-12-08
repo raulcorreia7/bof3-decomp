@@ -11,10 +11,11 @@ bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, 
 s32  Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
 
 /* The sprite quad Scene_GlowDrawBright and Scene_GlowDraw draw. */
-#define SCENA15_SPRITE_GEOMETRY(prim, x, y)                                                                                                                                      \
-    setXY4(prim, x, y, (x) + 24, y, x, (y) + 48, (x) + 24, (y) + 48);                                                                                                            \
-    setUV4(prim, (u8)SELF(Actor)->screen_x - 12, (u8)SELF(Actor)->screen_y - 37, (u8)SELF(Actor)->screen_x + 12, (u8)SELF(Actor)->screen_y - 37, (u8)SELF(Actor)->screen_x - 12, \
-           (u8)SELF(Actor)->screen_y + 11, (u8)SELF(Actor)->screen_x + 12, (u8)SELF(Actor)->screen_y + 11)
+#define SCENA15_SPRITE_GEOMETRY(prim, x, y)                                                                      \
+    setXY4(prim, x, y, (x) + 24, y, x, (y) + 48, (x) + 24, (y) + 48);                                            \
+    setUV4(prim, (u8)SELF(Actor)->screen_x - 12, (u8)SELF(Actor)->screen_y - 37, (u8)SELF(Actor)->screen_x + 12, \
+           (u8)SELF(Actor)->screen_y - 37, (u8)SELF(Actor)->screen_x - 12, (u8)SELF(Actor)->screen_y + 11,       \
+           (u8)SELF(Actor)->screen_x + 12, (u8)SELF(Actor)->screen_y + 11)
 
 #define SCENA15_SPRITE_END(prim)                                                              \
     (prim)->tpage = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_ADD, 0x340, 0x100);                 \

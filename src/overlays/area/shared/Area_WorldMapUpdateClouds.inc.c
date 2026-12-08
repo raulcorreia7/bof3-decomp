@@ -3,5 +3,6 @@
 
 /* func_801F4628 (area152), func_801F469C (area033), func_801F46D4 (area151), func_801F4768 (area045, area115), func_801F4798 (area087), func_801F47A0 (area065), func_801F52C8 (area088) */
 MATCH static void Area_WorldMapUpdateClouds(void) {
-    AREA_WORLDMAP_UPDATE_CLOUDS_BODY(g_WorldMapCloudTexture.u_origin, g_WorldMapCloudTexture.v_origin, g_WorldMapCloudTexture.cell_size)
+    AREA_WORLDMAP_UPDATE_CLOUDS_BODY(g_WorldMapCloudTexture.u_origin, g_WorldMapCloudTexture.v_origin,
+                                     g_WorldMapCloudTexture.cell_size)
 }

@@ -256,11 +256,22 @@ u16 g_BossGarySoundIds[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 u16 g_BossMoguSoundIds[4] = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C21BC */
-Callback g_BossModeHandlers[12] = {Boss_InitGaryScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Boss_RunStep,        Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Boss_RunGaryCollapse};
+Callback g_BossModeHandlers[12] = {Boss_InitGaryScript,
+                                   Battle_EnemyDoNothing,
+                                   Battle_EnemyRequestStance,
+                                   Battle_EnemyUpdateIdle,
+                                   Battle_EnemyModeStartAction,
+                                   Battle_EnemyUpdateStrike,
+                                   Boss_RunStep,
+                                   Battle_EnemyUpdateCast,
+                                   Battle_EnemyUpdateAction,
+                                   Battle_EnemyRunEscapeStep,
+                                   Battle_EnemyDoNothing,
+                                   Boss_RunGaryCollapse};
 
 /* D_800C21EC */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_EndGaryDefeat, Battle_EnemyRunHPChange};
+Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
+                                  Battle_EnemyUpdateRecoil, Boss_EndGaryDefeat,       Battle_EnemyRunHPChange};
 
 /* D_800C2204 */
 Callback g_BossGaryCollapseStepHandlers[3] = {Boss_StartCharCollapse, Boss_DropCharredBody, Boss_StepScriptAnimation};
@@ -268,13 +279,16 @@ Callback g_BossGaryCollapseStepHandlers[3] = {Boss_StartCharCollapse, Boss_DropC
 Callback g_BossGaryScriptHandlers[3]       = {Boss_DoNothing, Boss_DoNothing_800C1B30, Boss_DoNothing_800C1B38};
 
 /* D_800C221C */
-Callback g_BossMoguModeHandlers[12] = {Boss_InitMoguScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                       Boss_RunMoguHitStep, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Boss_RunMoguCollapse};
+Callback g_BossMoguModeHandlers[12] = {
+    Boss_InitMoguScript,         Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunMoguHitStep,       Battle_EnemyUpdateCast,
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Boss_RunMoguCollapse};
 
 /* D_800C224C */
-Callback g_BossMoguHitStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_EndMoguDefeat, Battle_EnemyRunHPChange};
+Callback g_BossMoguHitStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
+                                         Battle_EnemyUpdateRecoil, Boss_EndMoguDefeat,       Battle_EnemyRunHPChange};
 
 /* D_800C2264 */
 Callback g_BossMoguCollapseStepHandlers[3] = {Boss_StartCharTimer, Boss_DropMoguBody, Boss_LoopMoguAnim};
 /* D_800C2270 */
-Callback g_BossMoguScriptHandlers[3]       = {Boss_DoNothing_800C1E38, Boss_DoNothing_800C1E40, Boss_DoNothing_800C1E48};
+Callback g_BossMoguScriptHandlers[3] = {Boss_DoNothing_800C1E38, Boss_DoNothing_800C1E40, Boss_DoNothing_800C1E48};

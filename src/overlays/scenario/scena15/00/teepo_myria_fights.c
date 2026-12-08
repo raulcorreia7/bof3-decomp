@@ -57,7 +57,8 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
                 g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type         = 0x1D;
                 g_SpawnedActors[slot].pos.y.fixed  = 0x278000;
-                g_SpawnedActors[slot].pos.z.fixed  = TO_COORD(Area_HeightSample(g_SpawnedActors[slot].pos.x.fixed, 0x278000));
+                g_SpawnedActors[slot].pos.z.fixed =
+                    TO_COORD(Area_HeightSample(g_SpawnedActors[slot].pos.x.fixed, 0x278000));
             }
             SND_BGMPlay(0x82, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.timer    = 0x3C;
@@ -224,7 +225,8 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             if (g_GameStateIndex != GAME_REQUEST_IDLE) {
                 break;
             }
-            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(22), TO_COORD(18), AREA_ENTRY_MAP_LOADING);
+            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(22), TO_COORD(18),
+                                   AREA_ENTRY_MAP_LOADING);
             g_GameEntryMode          = GAME_NONE;
             g_GameRequestType        = GAME_NONE;
             g_GamePrevSelection      = GAME_NONE;

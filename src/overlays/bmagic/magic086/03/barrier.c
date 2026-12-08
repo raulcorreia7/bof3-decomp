@@ -151,13 +151,17 @@ MATCH static void BMagic_BarrierDiscDraw(void) {
         g_ScratchPadVectors[0].vy = 0;
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
-        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 7), D_1F800000_WORD[0]), FIXED_MUL(rcos(i << 7), D_1F800000_WORD[0]), 0);
+        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 7), D_1F800000_WORD[0]),
+                  FIXED_MUL(rcos(i << 7), D_1F800000_WORD[0]), 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
         prim                      = GFX_BeginPolyG3(1);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
-        setRGB0(prim, SELF(PartyMember)->arg.count * 6, SELF(PartyMember)->arg.count * 6, SELF(PartyMember)->arg.count * 4);
-        setRGB1(prim, SELF(PartyMember)->arg.count * 4, SELF(PartyMember)->arg.count * 4, SELF(PartyMember)->arg.count * 2);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        setRGB0(prim, SELF(PartyMember)->arg.count * 6, SELF(PartyMember)->arg.count * 6,
+                SELF(PartyMember)->arg.count * 4);
+        setRGB1(prim, SELF(PartyMember)->arg.count * 4, SELF(PartyMember)->arg.count * 4,
+                SELF(PartyMember)->arg.count * 2);
         setRGB2(prim, prim->r1, prim->g1, prim->b1);
         GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G3));
     }
@@ -250,15 +254,18 @@ MATCH static void BMagic_BarrierRingDraw(void) {
     D_1F800000_WORD[3] = SELF(PartyMember)->timer << 4;
     spark              = g_FrameCount & 7;
     next               = (g_FrameCount + 1) & 7;
-    setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(0), D_1F800000_WORD[0]), FIXED_MUL(rsin(0), D_1F800000_WORD[0]), 0);
+    setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(0), D_1F800000_WORD[0]), FIXED_MUL(rsin(0), D_1F800000_WORD[0]),
+              0);
     for (i = 1; i <= 64; i++) {
         if ((i & 7) == spark || (i & 7) == next || SELF(PartyMember)->header.step == 0) {
             g_ScratchPadVectors[0].vx = FIXED_MUL(rcos((i - 1) << 6), D_1F800000_WORD[1]);
             g_ScratchPadVectors[0].vy = FIXED_MUL(rsin((i - 1) << 6), D_1F800000_WORD[1]);
             g_ScratchPadVectors[0].vz = 0;
-            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(i << 6), D_1F800000_WORD[1]), FIXED_MUL(rsin(i << 6), D_1F800000_WORD[1]), 0);
+            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(i << 6), D_1F800000_WORD[1]),
+                      FIXED_MUL(rsin(i << 6), D_1F800000_WORD[1]), 0);
             setVector(&g_ScratchPadVectors[2], g_ScratchPadVectors[3].vx, g_ScratchPadVectors[3].vy, 0);
-            setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(i << 6), D_1F800000_WORD[0]), FIXED_MUL(rsin(i << 6), D_1F800000_WORD[0]), 0);
+            setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(i << 6), D_1F800000_WORD[0]),
+                      FIXED_MUL(rsin(i << 6), D_1F800000_WORD[0]), 0);
         } else {
             wave                      = ((i + g_FrameCount) & 0x1F) << 7;
             g_ScratchPadVectors[0].vx = FIXED_MUL(rcos((i - 1) << 6), D_1F800000_WORD[0]);
@@ -282,13 +289,16 @@ MATCH static void BMagic_BarrierRingDraw(void) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         if ((i & 7) == spark || (i & 7) == next || SELF(PartyMember)->header.step == 0) {
             setRGB0(prim, 1, 1, 1);
             setRGB1(prim, 1, 1, 1);
-            setRGB2(prim, SELF(PartyMember)->arg.count * 2, SELF(PartyMember)->arg.count * 2, SELF(PartyMember)->arg.count);
-            setRGB3(prim, SELF(PartyMember)->arg.count * 2, SELF(PartyMember)->arg.count * 2, SELF(PartyMember)->arg.count);
+            setRGB2(prim, SELF(PartyMember)->arg.count * 2, SELF(PartyMember)->arg.count * 2,
+                    SELF(PartyMember)->arg.count);
+            setRGB3(prim, SELF(PartyMember)->arg.count * 2, SELF(PartyMember)->arg.count * 2,
+                    SELF(PartyMember)->arg.count);
             GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G4));
         } else {
             setRGB0(prim, 1, 1, 1);
@@ -342,8 +352,10 @@ MATCH static void BMagic_BarrierSparkDraw(void) {
     long     depth;
     long     flag;
 
-    setVector(&g_ScratchPadVectors[0], g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = rsin(SELF(PartyMember)->param.timer << 9) >> 5,
-              g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = rcos(SELF(PartyMember)->param.timer << 9) >> 5, 32);
+    setVector(&g_ScratchPadVectors[0],
+              g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = rsin(SELF(PartyMember)->param.timer << 9) >> 5,
+              g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = rcos(SELF(PartyMember)->param.timer << 9) >> 5,
+              32);
     g_ScratchPadVectors[1].vz = 24;
     g_ScratchPadVectors[2].vz = 0;
     tpage                     = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
@@ -352,7 +364,8 @@ MATCH static void BMagic_BarrierSparkDraw(void) {
     prim = GFX_CURSOR(LINE_G3);
     SetLineG3(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                  (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
     setRGB0(prim, 0x40, 0x40, 0x40);
     setRGB1(prim, 0xC0, 0x80, 0x80);
     setRGB2(prim, 1, 1, 1);
@@ -363,9 +376,12 @@ MATCH static void BMagic_BarrierSparkDraw(void) {
 Callback g_BMagicEffectModeHandlers[3] = {BMagic_BarrierDiscUpdate, BMagic_BarrierRingUpdate, BMagic_BarrierSparkRun};
 
 /* D_801F0360 */
-static Callback s_BMagicBarrierDiscStepHandlers[3]  = {BMagic_BarrierDiscGrow, BMagic_BarrierDiscWait, BMagic_BarrierDiscEnd};
+static Callback s_BMagicBarrierDiscStepHandlers[3]  = {BMagic_BarrierDiscGrow, BMagic_BarrierDiscWait,
+                                                       BMagic_BarrierDiscEnd};
 /* D_801F036C */
-static Callback s_BMagicBarrierRingStepHandlers[6]  = {Effect_CountUpAndStep,         BMagic_BarrierRingGrow,   BMagic_BarrierRingHold,
-                                                       Effect_CountDownTickerAndStep, BMagic_BarrierRingShrink, BMagic_BarrierRingEnd};
+static Callback s_BMagicBarrierRingStepHandlers[6]  = {Effect_CountUpAndStep,    BMagic_BarrierRingGrow,
+                                                       BMagic_BarrierRingHold,   Effect_CountDownTickerAndStep,
+                                                       BMagic_BarrierRingShrink, BMagic_BarrierRingEnd};
 /* D_801F0384 */
-static Callback s_BMagicBarrierSparkStepHandlers[3] = {Effect_NextStepOnLastTick, BMagic_BarrierSparkWait, BMagic_BarrierSparkFall};
+static Callback s_BMagicBarrierSparkStepHandlers[3] = {Effect_NextStepOnLastTick, BMagic_BarrierSparkWait,
+                                                       BMagic_BarrierSparkFall};

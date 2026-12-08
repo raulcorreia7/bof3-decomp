@@ -133,11 +133,12 @@ MATCH static void Scene_Scenario15BeamStart(void) {
 
     SELF(Actor)->pos.x.fixed = TO_COORD(24) + COORD_HALF;
     SELF(Actor)->pos.y.fixed = TO_COORD(18);
-    SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed)) + TO_COORD(0x800);
-    SELF(Actor)->screen_x    = 0x80;
-    SELF(Actor)->screen_y    = 0x180;
-    SELF(Actor)->sort_key    = 0;
-    SELF(Actor)->timer       = 8;
+    SELF(Actor)->pos.z.fixed =
+        TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed)) + TO_COORD(0x800);
+    SELF(Actor)->screen_x = 0x80;
+    SELF(Actor)->screen_y = 0x180;
+    SELF(Actor)->sort_key = 0;
+    SELF(Actor)->timer    = 8;
     SELF(Actor)->header.mode++;
     Camera_SetMatrix(&camera);
     point[0] = SELF(Actor)->pos.x.fixed;
@@ -443,7 +444,8 @@ MATCH static void Scene_Scenario15PillarDraw(WorldPos* pos, s32* step, u8 red, u
 #include "shared/GFX_DrawRingFan.inc.c"
 
 /* func_801D1FF8 */
-MATCH static void Scene_Scenario15BeamDrawRingFan(Vec3S32* pos, s16 radius_a, s16 radius_b, u16 angle_b, u8 shade_a, u8 shade_b) {
+MATCH static void Scene_Scenario15BeamDrawRingFan(Vec3S32* pos, s16 radius_a, s16 radius_b, u16 angle_b, u8 shade_a,
+                                                  u8 shade_b) {
     GFX_DrawRingFan(pos, radius_a, radius_b, angle_b, shade_a, shade_b);
 }
 
@@ -482,12 +484,18 @@ MATCH static void Scene_DrawRedFade(u8 red) {
 #include "overlays/scenario/shared/Scene_ScanBars.inc.c"
 
 /* D_801D27CC */
-Callback g_SceneScenario15RedGradientModeHandlers[3] = {Scene_Scenario15RedGradientStart, Scene_Scenario15RedGradientFadeIn, Scene_Scenario15RedGradientFadeOut};
+Callback g_SceneScenario15RedGradientModeHandlers[3] = {
+    Scene_Scenario15RedGradientStart, Scene_Scenario15RedGradientFadeIn, Scene_Scenario15RedGradientFadeOut};
 /* D_801D27D8 */
-Callback g_SceneScenario15PillarModeHandlers[5]      = {Scene_Scenario15PillarStart, Scene_Scenario15PillarRise, Scene_StepAdvanceActorMode, func_801D1028, Scene_ClearActor_801D1048};
+Callback g_SceneScenario15PillarModeHandlers[5]  = {Scene_Scenario15PillarStart, Scene_Scenario15PillarRise,
+                                                    Scene_StepAdvanceActorMode, func_801D1028,
+                                                    Scene_ClearActor_801D1048};
 /* D_801D27EC */
-Callback g_SceneScenario15BeamModeHandlers[5]        = {Scene_Scenario15BeamStart, Scene_Scenario15BeamDrop, Scene_Scenario15BeamOpen, Scene_Scenario15BeamClose, Scene_Scenario15BeamShrink};
+Callback g_SceneScenario15BeamModeHandlers[5]    = {Scene_Scenario15BeamStart, Scene_Scenario15BeamDrop,
+                                                    Scene_Scenario15BeamOpen, Scene_Scenario15BeamClose,
+                                                    Scene_Scenario15BeamShrink};
 /* D_801D2800 */
-Callback g_SceneScenario15RedFadeModeHandlers[3]     = {Scene_Scenario15RedFadeStart, Scene_Scenario15RedFadeIn, Scene_Scenario15RedFadeOut};
+Callback g_SceneScenario15RedFadeModeHandlers[3] = {Scene_Scenario15RedFadeStart, Scene_Scenario15RedFadeIn,
+                                                    Scene_Scenario15RedFadeOut};
 /* D_801D280C */
-Callback g_SceneScenario15ScanModeHandlers[3]        = {Scene_EndScan, Scene_Scenario15ScanSpawn, Scene_ClearActor_801D16BC};
+Callback g_SceneScenario15ScanModeHandlers[3] = {Scene_EndScan, Scene_Scenario15ScanSpawn, Scene_ClearActor_801D16BC};

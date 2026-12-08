@@ -147,7 +147,9 @@ MATCH static void BMagic_TimedBlowDrawFlash(void) {
 
 /* D_801EEC10 */
 static const BMagicTimedBlowCopyStepHandlers s_BMagicTimedBlowCopyStepHandlers = {
-    {Effect_SetDuration, BMagic_TimedBlowCopyStrike, BMagic_TimedBlowCopyFlash, Effect_LowerTickerStepOnReady, Effect_End}};
+    {Effect_SetDuration, BMagic_TimedBlowCopyStrike, BMagic_TimedBlowCopyFlash, Effect_LowerTickerStepOnReady,
+     Effect_End}
+};
 
 /* D_801EF3E8 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_TimedBlowCopyUpdate};

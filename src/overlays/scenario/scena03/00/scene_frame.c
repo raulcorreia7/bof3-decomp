@@ -407,7 +407,8 @@ MATCH static void Scene_RayDrawLine(Scena03Line* line) {
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     i = 0;
-    setVector(&direction, (rsin(line->yaw) * rcos(line->pitch)) >> 8, (rsin(line->yaw) * rsin(line->pitch)) >> 8, rcos(line->yaw) << 4);
+    setVector(&direction, (rsin(line->yaw) * rcos(line->pitch)) >> 8, (rsin(line->yaw) * rsin(line->pitch)) >> 8,
+              rcos(line->yaw) << 4);
     Camera_SetMatrix(&camera);
     do {
         prim = GFX_CURSOR(LINE_G2);
@@ -415,16 +416,20 @@ MATCH static void Scene_RayDrawLine(Scena03Line* line) {
         PSX_SET_SEMI_TRANSPARENT(prim);
 
         scale = (line->radius * line->start_scale) >> 8;
-        setVector(&point, g_Game.members[0].pos.x.fixed + ((scale * direction.vx) >> 8), g_Game.members[0].pos.y.fixed + ((scale * direction.vy) >> 8),
+        setVector(&point, g_Game.members[0].pos.x.fixed + ((scale * direction.vx) >> 8),
+                  g_Game.members[0].pos.y.fixed + ((scale * direction.vy) >> 8),
                   g_Game.members[0].pos.z.fixed + (scale * direction.vz));
         Camera_ProjectPoint(&point.vx, (DVECTOR*)&prim->x0);
-        setRGB0(prim, (line->start_scale * line->color.r) >> 8, (line->start_scale * line->color.g) >> 8, (line->start_scale * line->color.b) >> 8);
+        setRGB0(prim, (line->start_scale * line->color.r) >> 8, (line->start_scale * line->color.g) >> 8,
+                (line->start_scale * line->color.b) >> 8);
 
         scale = (line->radius * line->end_scale) >> 8;
-        setVector(&point, g_Game.members[0].pos.x.fixed + ((scale * direction.vx) >> 8), g_Game.members[0].pos.y.fixed + ((scale * direction.vy) >> 8),
+        setVector(&point, g_Game.members[0].pos.x.fixed + ((scale * direction.vx) >> 8),
+                  g_Game.members[0].pos.y.fixed + ((scale * direction.vy) >> 8),
                   g_Game.members[0].pos.z.fixed + (scale * direction.vz));
         Camera_ProjectPoint(&point.vx, (DVECTOR*)&prim->x1);
-        setRGB1(prim, (line->end_scale * line->color.r) >> 8, (line->end_scale * line->color.g) >> 8, (line->end_scale * line->color.b) >> 8);
+        setRGB1(prim, (line->end_scale * line->color.r) >> 8, (line->end_scale * line->color.g) >> 8,
+                (line->end_scale * line->color.b) >> 8);
         GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_G2));
 
         i++;
@@ -611,7 +616,8 @@ MATCH void Scene_RunMyrnegAwakening(void) {
                 Char_AbilityAdd(ABILITY_ACCESSION, g_CharSlot[0], 0, 0);
                 SYS_SetFlag(&g_SaveData.found_genes, 0);
                 SYS_SetFlag(g_SceneFlags, 1);
-                Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(0x28), TO_COORD(0x35), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
+                Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(0x28), TO_COORD(0x35),
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                 g_GamePrevSelection      = 0x2F;
                 g_GameRequestType        = GAME_NONE;
                 g_ScenarioState.sub_step = 5;

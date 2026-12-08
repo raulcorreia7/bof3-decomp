@@ -29,9 +29,12 @@ Callback g_PlCharTeepoRouteStepHandlers[3] = {PlChar_StartTurnTeepo, PlChar_RunS
 /* D_801CF5F8 */
 Callback g_PlCharPersonalActionStepHandlers[2]    = {PlChar_RunPersonalActionSubMode, PlChar_RunFacingTurnSubMode};
 /* D_801CF600 */
-Callback g_PlCharPersonalActionSubStepHandlers[5] = {func_801CE698, PlChar_RunPersonalAction, PlChar_AdvancePaletteScript, PlChar_StartFacingScript, PlChar_ClearSlotRefIfUnused};
+Callback g_PlCharPersonalActionSubStepHandlers[5] = {func_801CE698, PlChar_RunPersonalAction,
+                                                     PlChar_AdvancePaletteScript, PlChar_StartFacingScript,
+                                                     PlChar_ClearSlotRefIfUnused};
 /* D_801CF614 */
-Callback g_PlCharFacingTurnSubStepHandlers[3]     = {func_801CEF54, PlChar_UpdateLinkedFacing, PlChar_ClearPanelModeIfUnused};
+Callback g_PlCharFacingTurnSubStepHandlers[3]     = {func_801CEF54, PlChar_UpdateLinkedFacing,
+                                                     PlChar_ClearPanelModeIfUnused};
 
 /* D_801CF620 */
 Callback g_PlCharReiRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};

@@ -150,7 +150,8 @@ MATCH u8 Battle_CanPartyReprisal(void) {
         return 0u;
     }
 
-    if ((g_Battle.action_lock != 0u) && ((g_Game.current->u.turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
+    if ((g_Battle.action_lock != 0u) &&
+        ((g_Game.current->u.turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
         return 0u;
     }
 

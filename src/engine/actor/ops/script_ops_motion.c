@@ -46,7 +46,9 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
                     Area_MoveActorRoute(state, value);
                     work        = SELF(Actor);
                     den         = work->timer * state->steps;
-                    work->vel.z = ((s16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4)) - (s16)COORD_INT(work->pos.z)) / den;
+                    work->vel.z = ((s16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4)) -
+                                   (s16)COORD_INT(work->pos.z)) /
+                                  den;
                     state->flags |= GAME_CURSOR_FLAG_MOVING;
                 } else {
                     s16* counter;
@@ -72,7 +74,9 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
             if (SELF(Actor)->timer == 0)
                 SELF(Actor)->timer = 1;
             work        = SELF(Actor);
-            work->vel.z = ((s16)((*(table + state->cursor + 1) << 8) | *(table + state->cursor + 2)) - (s16)COORD_INT(work->pos.z)) / work->timer;
+            work->vel.z = ((s16)((*(table + state->cursor + 1) << 8) | *(table + state->cursor + 2)) -
+                           (s16)COORD_INT(work->pos.z)) /
+                          work->timer;
             work->vel.x = 0;
             work->vel.y = 0;
             state->cursor += 3;
@@ -156,7 +160,8 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
             break;
         }
         case ACTOR_SCRIPT_MOTION_SET_ACTOR_MODE:
-            Area_SetActorMode(state, *(table + state->cursor + 1), *(table + state->cursor + 2), *(table + state->cursor + 3), *(table + state->cursor + 4));
+            Area_SetActorMode(state, *(table + state->cursor + 1), *(table + state->cursor + 2),
+                              *(table + state->cursor + 3), *(table + state->cursor + 4));
         advance_one:
             state->cursor += 1;
             break;

@@ -30,7 +30,7 @@ MATCH static void BMagic_FireblastInit(void) {
             index   = i;
             battler = i + BATTLE_PARTY_CHARACTERS_COUNT;
             if (!Battle_SlotIsBlocked(battler)) {
-                slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_FIREBLAST) & BYTE_MASK;
+                slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_FIREBLAST) & BYTE_MASK;
                 g_BattleEffects[slot].target.party = SELF(PartyMember);
                 g_BattleEffects[slot].sub.battler  = index;
                 g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;
@@ -44,7 +44,7 @@ MATCH static void BMagic_FireblastInit(void) {
     } else {
         for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
             if (!Battle_SlotIsBlocked(i & BYTE_MASK)) {
-                slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_FIREBLAST) & BYTE_MASK;
+                slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_FIREBLAST) & BYTE_MASK;
                 g_BattleEffects[slot].target.party = SELF(PartyMember);
                 g_BattleEffects[slot].sub.battler  = i;
                 g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;
@@ -58,7 +58,8 @@ MATCH static void BMagic_FireblastInit(void) {
     }
     g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = 0;
     for (i = 1; i < 16; i++) {
-        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][i] | PSX_COLOR_STP_BIT;
+        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] =
+            g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][i] | PSX_COLOR_STP_BIT;
     }
     g_GfxPalettePending = 1;
     SELF(PartyMember)->header.mode += 1;
@@ -89,8 +90,9 @@ MATCH void BMagic_FireblastTargetSpawn(void) {
         for (i = 0; i < 3; i++) {
             slot = BMagic_AllocEffect();
             if (slot != GAME_NONE) {
-                work                                  = SELF(PartyMember);
-                BMAGIC_EFFECT_SLOTS[slot].header.mode = (i != 0) ? BMAGIC_FIREBLAST_SLOT_GLOW : BMAGIC_FIREBLAST_SLOT_FLAME;
+                work = SELF(PartyMember);
+                BMAGIC_EFFECT_SLOTS[slot].header.mode =
+                    (i != 0) ? BMAGIC_FIREBLAST_SLOT_GLOW : BMAGIC_FIREBLAST_SLOT_FLAME;
                 BMAGIC_EFFECT_SLOTS[slot].header.step = 0;
                 BMAGIC_EFFECT_SLOTS[slot].param.timer = i;
                 BMAGIC_EFFECT_SLOTS[slot].header.flags |= BMAGIC_EFFECT_IN_USE | ACTOR_FLAG_HIDDEN;

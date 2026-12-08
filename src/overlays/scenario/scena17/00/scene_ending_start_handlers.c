@@ -3,15 +3,20 @@
 /* D_801F973C */
 Callback g_SceneEndingStartHandlers[3] = {Scene_EnterSaveArea, Scene_EndingSaveSnapshot, Scene_EndingRunStage};
 /* D_801F9748 */
-Callback g_SceneEndingStageHandlers[4] = {Scene_ModeIdle_801F78D8, Scene_EndingRunFlyover, Scene_EndingRunCredits, Scene_ModeRun};
+Callback g_SceneEndingStageHandlers[4] = {Scene_ModeIdle_801F78D8, Scene_EndingRunFlyover, Scene_EndingRunCredits,
+                                          Scene_ModeRun};
 /* D_801F9758 */
-Callback g_EndingFlyoverSteps[16]      = {Scene_EndingBeginFlyover, Scene_EndingWaitBGM,  Scene_EndingWaitThenPlayBGM, Scene_EndingStartPan,   Scene_EndingFadeSnapshot, Scene_EndingPanApproach,
-                                          Scene_EndingTiltCamera,   Scene_EndingPanDunes, Scene_EndingDropCamera,      Scene_EndingRiseCamera, Scene_EndingZoomDesert,   Scene_EndingClimbOverlook,
-                                          Scene_EndingWaitWalk,     Scene_EndingRiseSky,  Scene_EndingFadeSky,         Scene_EndingEndFlyover};
+Callback g_EndingFlyoverSteps[16]      = {
+    Scene_EndingBeginFlyover, Scene_EndingWaitBGM,     Scene_EndingWaitThenPlayBGM, Scene_EndingStartPan,
+    Scene_EndingFadeSnapshot, Scene_EndingPanApproach, Scene_EndingTiltCamera,      Scene_EndingPanDunes,
+    Scene_EndingDropCamera,   Scene_EndingRiseCamera,  Scene_EndingZoomDesert,      Scene_EndingClimbOverlook,
+    Scene_EndingWaitWalk,     Scene_EndingRiseSky,     Scene_EndingFadeSky,         Scene_EndingEndFlyover};
 /* D_801F9798 */
-Callback g_EndingCreditsSteps[3]       = {Scene_StartEndingXA, Scene_WaitEndingXA, Scene_EndingRollRun};
+Callback g_EndingCreditsSteps[3] = {Scene_StartEndingXA, Scene_WaitEndingXA, Scene_EndingRollRun};
 
 /* D_801F97A4 */
-Callback g_SceneStateHandlers[13] = {Scene_EpilogueBegin,      Scene_EpilogueWaitFade,    Scene_EpilogueOpenIris,   Scene_EpilogueHoldSprout, Scene_EpilogueWaitSprout,
-                                     Scene_EpilogueExpandIris, Scene_EpilogueFadeIris,    Scene_EpilogueFadeEmblem, Scene_EpilogueHoldEmblem, Scene_EpilogueWaitExit,
-                                     Scene_EndingStopBGM,      Scene_EndingStartFrontend, Scene_EndingOpenSaveMenu};
+Callback g_SceneStateHandlers[13] = {Scene_EpilogueBegin,      Scene_EpilogueWaitFade,   Scene_EpilogueOpenIris,
+                                     Scene_EpilogueHoldSprout, Scene_EpilogueWaitSprout, Scene_EpilogueExpandIris,
+                                     Scene_EpilogueFadeIris,   Scene_EpilogueFadeEmblem, Scene_EpilogueHoldEmblem,
+                                     Scene_EpilogueWaitExit,   Scene_EndingStopBGM,      Scene_EndingStartFrontend,
+                                     Scene_EndingOpenSaveMenu};

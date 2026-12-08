@@ -148,7 +148,8 @@ static void BMagic_WardOfLightMotePushMatrix(void);
 
 /* func_801EF3A4 */
 MATCH static void BMagic_WardOfLightMoteRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicWardOfLightMoteStepHandlers, BMagic_WardOfLightMotePushMatrix, BMagic_WardOfLightMoteDraw);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicWardOfLightMoteStepHandlers, BMagic_WardOfLightMotePushMatrix,
+                                           BMagic_WardOfLightMoteDraw);
 }
 
 /* func_801EF42C */
@@ -168,7 +169,8 @@ MATCH static void BMagic_WardOfLightMoteLaunch(void) {
         SELF(PartyMember)->vars[0]     = -0x1000;
         SELF(PartyMember)->vars[1]     = 0;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->vars[2]   = ratan2(g_BattleEffectBattler->pos.x.fixed - g_AreaScrollTargetX, g_BattleEffectBattler->pos.y.fixed - g_AreaScrollTargetY);
+        SELF(PartyMember)->vars[2]   = ratan2(g_BattleEffectBattler->pos.x.fixed - g_AreaScrollTargetX,
+                                              g_BattleEffectBattler->pos.y.fixed - g_AreaScrollTargetY);
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->timer     = 0;
         SELF(PartyMember)->header.step += 1;
@@ -266,7 +268,8 @@ MATCH static void BMagic_WardOfLightMoteDraw(void) {
         g_ScratchPadVectors[3].vy = g_ScratchPadVectors[2].vy;
         g_ScratchPadVectors[2].vx = FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[2].vy = FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5]);
         setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5]);
@@ -283,13 +286,16 @@ MATCH static void BMagic_WardOfLightMoteDraw(void) {
 
 /* D_801EEC04 */
 static const BMagicWardOfLightStepHandlers s_BMagicWardOfLightStepHandlers = {
-    {BMagic_WardOfLightStart, BMagic_WardOfLightArmFade, BMagic_WardOfLightBrighten, BMagic_WardOfLightFade, Effect_MarkDamagedOnZeroTick}};
+    {BMagic_WardOfLightStart, BMagic_WardOfLightArmFade, BMagic_WardOfLightBrighten, BMagic_WardOfLightFade,
+     Effect_MarkDamagedOnZeroTick}
+};
 
 /* D_801EFC88 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_WardOfLightMoteRun};
 
 /* D_801EFC8C */
-static Callback s_BMagicWardOfLightMoteStepHandlers[4] = {BMagic_WardOfLightMoteLaunch, BMagic_WardOfLightMoteGrow, BMagic_WardOfLightMoteFly, BMagic_WardOfLightMoteFade};
+static Callback s_BMagicWardOfLightMoteStepHandlers[4] = {BMagic_WardOfLightMoteLaunch, BMagic_WardOfLightMoteGrow,
+                                                          BMagic_WardOfLightMoteFly, BMagic_WardOfLightMoteFade};
 
 /* D_801EFC9C */
 static u16 s_BMagicWardOfLightAngles[4] = {0x0400, 0x0800, 0x0C00, 0x0000};

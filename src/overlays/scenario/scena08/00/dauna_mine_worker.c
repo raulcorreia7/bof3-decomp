@@ -56,7 +56,8 @@ MATCH void Scene_RunMineDeparture(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            Game_RequestAreaChange(AREA_ID_DAUNA_MINE_WORKER, TO_COORD(78), TO_COORD(52), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+            Game_RequestAreaChange(AREA_ID_DAUNA_MINE_WORKER, TO_COORD(78), TO_COORD(52),
+                                   AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             g_GamePrevSelection      = GAME_NONE;
             g_ScenarioState.sub_step = 100;
             break;
@@ -73,7 +74,8 @@ MATCH void Scene_RunMineDeparture(void) {
             break;
         case 1:
             if (g_ScriptVars[0] == 0x1) {
-                Game_RequestAreaChange(AREA_ID_CAMP_BEFORE_ANGEL_TOWER, TO_COORD_HALF(61), TO_COORD_HALF(13), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+                Game_RequestAreaChange(AREA_ID_CAMP_BEFORE_ANGEL_TOWER, TO_COORD_HALF(61), TO_COORD_HALF(13),
+                                       AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                 g_GameRequestType        = GAME_NONE;
                 g_GamePrevSelection      = GAME_NONE;
                 g_ScenarioState.sub_step = 2;
@@ -81,7 +83,8 @@ MATCH void Scene_RunMineDeparture(void) {
             /* fallthrough */
         case 2:
             if (g_ScriptVars[0] == 0x2) {
-                Game_RequestAreaChange(AREA_ID_CAMP_BEFORE_ANGEL_TOWER, TO_COORD_HALF(19), TO_COORD(24), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+                Game_RequestAreaChange(AREA_ID_CAMP_BEFORE_ANGEL_TOWER, TO_COORD_HALF(19), TO_COORD(24),
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                 g_ScenarioState.sub_step = 3;
             }
             break;

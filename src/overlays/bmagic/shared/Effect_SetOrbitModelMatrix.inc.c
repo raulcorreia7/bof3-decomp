@@ -12,7 +12,8 @@ MATCH void Effect_SetOrbitModelMatrix(void) {
     rot.vy = 0;
     off    = g_BMagicOrbit->angle + ANGLE_180;
     rot.vz = ((g_BMagicOrbit->unk_03 << 7) - off) & ANGLE_MASK;
-    setVector(&pos, (g_BMagicOrbit->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (g_BMagicOrbit->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(g_BMagicOrbit->pos.z) / 2);
+    setVector(&pos, (g_BMagicOrbit->pos.x.fixed >> 9) - AREA_CELL_ORIGIN,
+              (g_BMagicOrbit->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(g_BMagicOrbit->pos.z) / 2);
     RotTransMatrix(&pos, matrix, &flags);
     Camera_SetModelMatrix(&rot, &matrix);
 }

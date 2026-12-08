@@ -43,17 +43,25 @@ typedef struct {
 /* Draws the config window: the frame and six option rows, the selected row with its value. */
 /* func_801E26A8 */
 MATCH void Menu_DrawConfigWindow(s32 x, s32 y) {
-    ConfigPair pairs[6] = {{0, g_SaveData.message_speed}, {1, g_SaveData.window_style}, {2, g_SaveData.window_clut}, {3, g_SndMono}, {4, g_SaveData.auto_run}, {5, 0}};
-    u16        left;
-    s32        row;
-    s16        i;
+    ConfigPair pairs[6] = {
+        {0, g_SaveData.message_speed},
+        {1, g_SaveData.window_style },
+        {2, g_SaveData.window_clut  },
+        {3, g_SndMono               },
+        {4, g_SaveData.auto_run     },
+        {5, 0                       }
+    };
+    u16 left;
+    s32 row;
+    s16 i;
 
     Menu_DrawWindowFrame((s16)x, (s16)y, 0x21, 0xD);
     left = x + 5;
     row  = y + 9;
     for (i = 0; i < 6; i++, row += 0xF) {
         Menu_DrawConfigRow(left, (u16)row, i & BYTE_MASK, (s8)g_ConfigSelect[1] - 2 == i ? g_ConfigSelect[0] : 0);
-        Menu_DrawConfigLabels(left, (u16)row, pairs[i].option, pairs[i].value, (s8)g_ConfigSelect[1] - 2 == i ? g_ConfigSelect[0] : 0);
+        Menu_DrawConfigLabels(left, (u16)row, pairs[i].option, pairs[i].value,
+                              (s8)g_ConfigSelect[1] - 2 == i ? g_ConfigSelect[0] : 0);
     }
 }
 
@@ -105,14 +113,17 @@ MATCH static void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index,
     work.fields.all.text[4]  = (char*)&work.fields.autorun;
     work.fields.all.text[5]  = (char*)&work.fields.controller;
     work.fields.chosen       = work.fields.all;
-    UI_WindowDraw(x & HALF_MASK, (y - (select_step & BYTE_MASK)) & HALF_MASK, 249, ((select_step & BYTE_MASK) * 2) + 11, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw(x & HALF_MASK, (y - (select_step & BYTE_MASK)) & HALF_MASK, 249, ((select_step & BYTE_MASK) * 2) + 11,
+                  UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     if ((u8)select_step == 3) {
-        UI_TextDraw((s16)(x + 58) - (strlen(work.fields.chosen.text[option_index]) * 4), (s16)(y - 1), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, work.fields.chosen.text[option_index]);
+        UI_TextDraw((s16)(x + 58) - (strlen(work.fields.chosen.text[option_index]) * 4), (s16)(y - 1), UI_TEXT_NORMAL,
+                    TEXT_LENGTH_MAX, work.fields.chosen.text[option_index]);
         if (g_MenuStep.state != 1) {
             UI_CursorDraw((x + 4) & HALF_MASK, y & HALF_MASK, 0);
         }
     } else {
-        UI_TextDrawString((s16)(x + 58) - (strlen(work.fields.chosen.text[option_index]) * 4), (s16)(y + 2), 0, TEXT_LENGTH_MAX, work.fields.chosen.text[option_index]);
+        UI_TextDrawString((s16)(x + 58) - (strlen(work.fields.chosen.text[option_index]) * 4), (s16)(y + 2), 0,
+                          TEXT_LENGTH_MAX, work.fields.chosen.text[option_index]);
     }
     line = GFX_CURSOR(LINE_F2);
     SetLineF2(line);
@@ -138,7 +149,8 @@ MATCH static void Menu_DrawConfigLabels(u16 x, s32 y, s32 group, s32 selected, s
         if ((selected & BYTE_MASK) == i && mode == 3) {
             UI_TextDraw(x + (s8)label->offset_x - label->length * 4 + 116, y - 2, flag, label->length, label->text);
         } else {
-            UI_TextDrawString(x + (s8)label->offset_x - label->length * 4 + 116, y + 2, flag, label->length, label->text);
+            UI_TextDrawString(x + (s8)label->offset_x - label->length * 4 + 116, y + 2, flag, label->length,
+                              label->text);
         }
     }
 }

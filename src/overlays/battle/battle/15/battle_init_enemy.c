@@ -58,6 +58,7 @@ MATCH void Battle_InitEnemy(u8 enemy_slot, u16 enemy_index, s32 x, s32 y) {
     g_BattleEnemyBattlers[enemy_slot].scene_record_id = ENCOUNTER_ENEMY_AT(record_offset)->scene_record_id;
     Battle_LoadEnemyBattler(enemy_slot, enemy_index);
     Battle_SetEnemyPanelOffset(enemy_slot, enemy_index & HALF_MASK);
-    g_BattleEnemyBattlers[enemy_slot].identified = Battle_IsEnemyDefeated(ENCOUNTER_ENEMY_AT(record_offset)->enemy_id.byte.type);
+    g_BattleEnemyBattlers[enemy_slot].identified =
+        Battle_IsEnemyDefeated(ENCOUNTER_ENEMY_AT(record_offset)->enemy_id.byte.type);
     g_Battle.enemy_count += 1;
 }

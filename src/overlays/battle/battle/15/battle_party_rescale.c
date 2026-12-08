@@ -19,23 +19,41 @@ MATCH void Battle_RescaleStats(u8 slot) {
     } else {
         slot -= BATTLE_PARTY_CHARACTERS_COUNT;
 
-        g_BattleEnemyBattlers[slot].stats.power           = Battle_ScaleStat(g_BattleEnemyBattlers[slot].base.power, (g_BattleEnemyBattlers[slot].stat_multipliers[0] * 2) + 100);
-        g_BattleEnemyBattlers[slot].stats.defense         = Battle_ScaleStat(g_BattleEnemyBattlers[slot].base.defense, (g_BattleEnemyBattlers[slot].stat_multipliers[1] * 2) + 100);
-        g_BattleEnemyBattlers[slot].stats.agility         = Battle_ScaleStat(g_BattleEnemyBattlers[slot].base.agility, (g_BattleEnemyBattlers[slot].stat_multipliers[2] * 2) + 100);
-        g_BattleEnemyBattlers[slot].stats.intelligence    = Battle_ScaleStat(g_BattleEnemyBattlers[slot].base.intelligence, (g_BattleEnemyBattlers[slot].stat_multipliers[3] * 2) + 100);
-        g_BattleEnemyBattlers[slot].stats.reprisal_chance = Battle_ScaleRate(g_BattleEnemyBattlers[slot].base.reprisal_chance, (g_BattleEnemyBattlers[slot].stat_multipliers[4] * 2) + 100);
-        g_BattleEnemyBattlers[slot].stats.critical_chance = Battle_ScaleRate(g_BattleEnemyBattlers[slot].base.critical_chance, (g_BattleEnemyBattlers[slot].stat_multipliers[5] * 2) + 100);
-        g_BattleEnemyBattlers[slot].stats.evasion         = Battle_ScaleRate(g_BattleEnemyBattlers[slot].base.evasion, (g_BattleEnemyBattlers[slot].stat_multipliers[6] * 2) + 100);
-        g_BattleEnemyBattlers[slot].stats.accuracy        = Battle_ScaleRate(g_BattleEnemyBattlers[slot].base.accuracy, (g_BattleEnemyBattlers[slot].stat_multipliers[7] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.power = Battle_ScaleStat(
+            g_BattleEnemyBattlers[slot].base.power, (g_BattleEnemyBattlers[slot].stat_multipliers[0] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.defense = Battle_ScaleStat(
+            g_BattleEnemyBattlers[slot].base.defense, (g_BattleEnemyBattlers[slot].stat_multipliers[1] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.agility = Battle_ScaleStat(
+            g_BattleEnemyBattlers[slot].base.agility, (g_BattleEnemyBattlers[slot].stat_multipliers[2] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.intelligence = Battle_ScaleStat(
+            g_BattleEnemyBattlers[slot].base.intelligence, (g_BattleEnemyBattlers[slot].stat_multipliers[3] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.reprisal_chance =
+            Battle_ScaleRate(g_BattleEnemyBattlers[slot].base.reprisal_chance,
+                             (g_BattleEnemyBattlers[slot].stat_multipliers[4] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.critical_chance =
+            Battle_ScaleRate(g_BattleEnemyBattlers[slot].base.critical_chance,
+                             (g_BattleEnemyBattlers[slot].stat_multipliers[5] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.evasion = Battle_ScaleRate(
+            g_BattleEnemyBattlers[slot].base.evasion, (g_BattleEnemyBattlers[slot].stat_multipliers[6] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.accuracy = Battle_ScaleRate(
+            g_BattleEnemyBattlers[slot].base.accuracy, (g_BattleEnemyBattlers[slot].stat_multipliers[7] * 2) + 100);
 
-        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_FIRE]     = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_FIRE];
-        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_FROST]    = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_FROST];
-        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_ELECTRIC] = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_ELECTRIC];
-        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_EARTH]    = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_EARTH];
-        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_WIND]     = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_WIND];
-        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_HOLY]     = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_HOLY];
-        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_PSIONIC]  = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_PSIONIC];
-        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_DEATH]    = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_DEATH];
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_FIRE] =
+            g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_FIRE];
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_FROST] =
+            g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_FROST];
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_ELECTRIC] =
+            g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_ELECTRIC];
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_EARTH] =
+            g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_EARTH];
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_WIND] =
+            g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_WIND];
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_HOLY] =
+            g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_HOLY];
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_PSIONIC] =
+            g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_PSIONIC];
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_DEATH] =
+            g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_DEATH];
 
         if (g_BattleEnemyBattlers[slot].turn.action_flags.value & 0x4000) {
             g_BattleEnemyBattlers[slot].stats.power = g_BattleEnemyBattlers[slot].stats.power * 3;
@@ -72,14 +90,22 @@ MATCH static void Battle_RescalePanel(Character* rec, s32 slot) {
 
     party_slot = slot & BYTE_MASK;
 
-    rec->stats.power           = Battle_ScaleStat(rec->base.power, ((s8)g_Game.members[party_slot].status.stat_multipliers[0] * 2) + 0x64);
-    rec->stats.defense         = Battle_ScaleStat(rec->base.defense, ((s8)g_Game.members[party_slot].status.stat_multipliers[1] * 2) + 0x64);
-    rec->stats.agility         = Battle_ScaleStat(rec->base.agility, ((s8)g_Game.members[party_slot].status.stat_multipliers[2] * 2) + 0x64);
-    rec->stats.intelligence    = Battle_ScaleStat(rec->base.intelligence, ((s8)g_Game.members[party_slot].status.stat_multipliers[3] * 2) + 0x64);
-    rec->stats.reprisal_chance = Battle_ScaleRate(rec->base.reprisal_chance, ((s8)g_Game.members[party_slot].status.stat_multipliers[4] * 2) + 0x64);
-    rec->stats.critical_chance = Battle_ScaleRate(rec->base.critical_chance, ((s8)g_Game.members[party_slot].status.stat_multipliers[5] * 2) + 0x64);
-    rec->stats.evasion         = Battle_ScaleRate(rec->base.evasion, ((s8)g_Game.members[party_slot].status.stat_multipliers[6] * 2) + 0x64);
-    rec->stats.accuracy        = Battle_ScaleRate(rec->base.accuracy, ((s8)g_Game.members[party_slot].status.stat_multipliers[7] * 2) + 0x64);
+    rec->stats.power =
+        Battle_ScaleStat(rec->base.power, ((s8)g_Game.members[party_slot].status.stat_multipliers[0] * 2) + 0x64);
+    rec->stats.defense =
+        Battle_ScaleStat(rec->base.defense, ((s8)g_Game.members[party_slot].status.stat_multipliers[1] * 2) + 0x64);
+    rec->stats.agility =
+        Battle_ScaleStat(rec->base.agility, ((s8)g_Game.members[party_slot].status.stat_multipliers[2] * 2) + 0x64);
+    rec->stats.intelligence = Battle_ScaleStat(rec->base.intelligence,
+                                               ((s8)g_Game.members[party_slot].status.stat_multipliers[3] * 2) + 0x64);
+    rec->stats.reprisal_chance = Battle_ScaleRate(
+        rec->base.reprisal_chance, ((s8)g_Game.members[party_slot].status.stat_multipliers[4] * 2) + 0x64);
+    rec->stats.critical_chance = Battle_ScaleRate(
+        rec->base.critical_chance, ((s8)g_Game.members[party_slot].status.stat_multipliers[5] * 2) + 0x64);
+    rec->stats.evasion =
+        Battle_ScaleRate(rec->base.evasion, ((s8)g_Game.members[party_slot].status.stat_multipliers[6] * 2) + 0x64);
+    rec->stats.accuracy =
+        Battle_ScaleRate(rec->base.accuracy, ((s8)g_Game.members[party_slot].status.stat_multipliers[7] * 2) + 0x64);
 
     rec->stats.resistances[0] = rec->base.resistances[0];
     rec->stats.resistances[1] = rec->base.resistances[1];
@@ -107,10 +133,13 @@ MATCH static void Battle_RescalePanel(Character* rec, s32 slot) {
     }
     if (g_Game.members[party_slot].u.turn.action_flags.volatile_value & BATTLER_ACTION_DRAGON_FORM) {
         if (g_Battle.dragon_form == 0x16) {
-            g_Game.members[party_slot].chr.stats.evasion         = g_Game.members[party_slot].chr.stats.evasion + 0x1E;
-            g_Game.members[party_slot].chr.stats.critical_chance = g_Game.members[party_slot].chr.stats.critical_chance + 0x1E;
-            g_Game.members[party_slot].chr.stats.evasion         = Battle_ScaleRate(g_Game.members[party_slot].chr.stats.evasion, 100);
-            g_Game.members[party_slot].chr.stats.critical_chance = Battle_ScaleRate(g_Game.members[party_slot].chr.stats.critical_chance, 100);
+            g_Game.members[party_slot].chr.stats.evasion = g_Game.members[party_slot].chr.stats.evasion + 0x1E;
+            g_Game.members[party_slot].chr.stats.critical_chance =
+                g_Game.members[party_slot].chr.stats.critical_chance + 0x1E;
+            g_Game.members[party_slot].chr.stats.evasion =
+                Battle_ScaleRate(g_Game.members[party_slot].chr.stats.evasion, 100);
+            g_Game.members[party_slot].chr.stats.critical_chance =
+                Battle_ScaleRate(g_Game.members[party_slot].chr.stats.critical_chance, 100);
         }
     }
 
@@ -122,8 +151,9 @@ MATCH static void Battle_RescalePanel(Character* rec, s32 slot) {
     if (g_Game.members[member_slot].u.turn.action_flags.volatile_value & BATTLER_ACTION_FIRE_RESIST_ZERO) {
         g_Game.members[member_slot].chr.stats.resistances[RES_INDEX_FIRE] = 0;
     }
-    g_Game.members[member_slot].chr.stats.power   = Battle_ScaleStat(g_Game.members[member_slot].chr.stats.power, 0x64);
-    g_Game.members[member_slot].chr.stats.defense = Battle_ScaleStat(g_Game.members[member_slot].chr.stats.defense, 0x64);
+    g_Game.members[member_slot].chr.stats.power = Battle_ScaleStat(g_Game.members[member_slot].chr.stats.power, 0x64);
+    g_Game.members[member_slot].chr.stats.defense =
+        Battle_ScaleStat(g_Game.members[member_slot].chr.stats.defense, 0x64);
 }
 
 /* The header mode byte the picked slot's work record carries. */
@@ -352,7 +382,8 @@ MATCH void Battle_ApplyFormationStats(void) {
                 slot = 0u;
                 do {
                     if (Battle_SlotIsBlocked(slot) == 0u) {
-                        Char_AddStat(&g_Game.members[slot].chr.base.agility, -((g_Game.members[slot].chr.base.agility >> 2u)));
+                        Char_AddStat(&g_Game.members[slot].chr.base.agility,
+                                     -((g_Game.members[slot].chr.base.agility >> 2u)));
                     }
                     slot += 1u;
                 } while (slot < g_Battle.party_count);

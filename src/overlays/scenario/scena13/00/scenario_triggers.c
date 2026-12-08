@@ -226,7 +226,8 @@ MATCH static void Scene_ShowCaption(s32 message, u8 frames) {
     elapsed                      = total - g_ScenarioState.timer;
     limit                        = total;
     if (elapsed < limit) {
-        UI_TextDraw(0x50, 0x3C, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, (u16)message) + 2));
+        UI_TextDraw(0x50, 0x3C, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                    (MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, (u16)message) + 2));
         limit   = g_ScratchPad.cells.halves[0];
         elapsed = limit;
         if (elapsed < 0x20) {
@@ -346,20 +347,23 @@ MATCH void Scene_BeginElderEvent(void) {
 
 /* func_801FB464 */
 MATCH s8 Scene_Scenario13TestStepTrigger(s32 x, s32 y) {
-    if (g_GameAreaId == AREA_ID_STEEL_BEACH_FREIGHTER && g_GameCellType == 1 && SYS_TestFlag(g_SceneFlags, 14) == 0 && x == TO_COORD(66) + COORD_HALF && (u32)(FIX_INT(y) - 58) < 2U) {
+    if (g_GameAreaId == AREA_ID_STEEL_BEACH_FREIGHTER && g_GameCellType == 1 && SYS_TestFlag(g_SceneFlags, 14) == 0 &&
+        x == TO_COORD(66) + COORD_HALF && (u32)(FIX_INT(y) - 58) < 2U) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 4;
         g_ScenarioState.sub_step = 20;
         return 1;
     }
-    if (g_GameAreaId == AREA_ID_RELAY_POINT_A_PORTAL && g_GameCellType == 4 && SYS_TestFlag(g_SceneFlags, 15) == 0 && (u32)(FIX_INT(x) - 54) < 3U && (u32)(FIX_INT(y) - 50) < 4U &&
-        g_Game.members[0].facing != FACING_UP_LEFT && (u32)(g_Game.members[0].facing - 6) >= 2U) {
+    if (g_GameAreaId == AREA_ID_RELAY_POINT_A_PORTAL && g_GameCellType == 4 && SYS_TestFlag(g_SceneFlags, 15) == 0 &&
+        (u32)(FIX_INT(x) - 54) < 3U && (u32)(FIX_INT(y) - 50) < 4U && g_Game.members[0].facing != FACING_UP_LEFT &&
+        (u32)(g_Game.members[0].facing - 6) >= 2U) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 4;
         g_ScenarioState.sub_step = 0;
         return 1;
     }
-    if (g_GameAreaId == AREA_ID_STEEL_GRAVE && g_GameCellType == 0 && x == TO_COORD(3) + COORD_HALF && (u32)(FIX_INT(y) - 6) < 3U) {
+    if (g_GameAreaId == AREA_ID_STEEL_GRAVE && g_GameCellType == 0 && x == TO_COORD(3) + COORD_HALF &&
+        (u32)(FIX_INT(y) - 6) < 3U) {
         SYS_SetFlag(g_SceneFlags, 6);
     }
     if (g_GameAreaId == AREA_ID_DRAGNIER_SURFACE) {
@@ -370,14 +374,16 @@ MATCH s8 Scene_Scenario13TestStepTrigger(s32 x, s32 y) {
                 g_ScenarioState.sub_step = 20;
                 return 1;
             }
-            if (SYS_TestFlag(g_SceneFlags, 29) != 0 && SYS_TestFlag(g_SceneFlags, 30) == 0 && x == TO_COORD(59) + COORD_HALF && (u32)(FIX_INT(y) - 31) < 4U) {
+            if (SYS_TestFlag(g_SceneFlags, 29) != 0 && SYS_TestFlag(g_SceneFlags, 30) == 0 &&
+                x == TO_COORD(59) + COORD_HALF && (u32)(FIX_INT(y) - 31) < 4U) {
                 Game_SetScriptActive();
                 g_ScenarioState.step     = 8;
                 g_ScenarioState.sub_step = 5;
                 return 1;
             }
         }
-        if (g_GameCellType == 1 && SYS_TestFlag(g_SceneFlags, 17) == 0 && x == TO_COORD(66) + COORD_HALF && (u32)(FIX_INT(y) - 100) < 3U) {
+        if (g_GameCellType == 1 && SYS_TestFlag(g_SceneFlags, 17) == 0 && x == TO_COORD(66) + COORD_HALF &&
+            (u32)(FIX_INT(y) - 100) < 3U) {
             Game_SetScriptActive();
             g_ScenarioState.step     = 6;
             g_ScenarioState.sub_step = 0;
@@ -417,8 +423,9 @@ MATCH s8 Scene_Scenario13TestStepTrigger(s32 x, s32 y) {
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_COLONY_OUTSIDE && SYS_TestFlag(g_SaveData.scene_event_flags, 45) != 0 && SYS_TestFlag(g_SceneFlags, 11) == 0 && (u32)(FIX_INT(x) - 10) < 2U &&
-        (u32)(FIX_INT(y) - 98) < 3U && (g_Game.members[0].facing == FACING_UP_LEFT || (u32)(g_Game.members[0].facing - 6) < 2U)) {
+    if (g_GameAreaId == AREA_ID_COLONY_OUTSIDE && SYS_TestFlag(g_SaveData.scene_event_flags, 45) != 0 &&
+        SYS_TestFlag(g_SceneFlags, 11) == 0 && (u32)(FIX_INT(x) - 10) < 2U && (u32)(FIX_INT(y) - 98) < 3U &&
+        (g_Game.members[0].facing == FACING_UP_LEFT || (u32)(g_Game.members[0].facing - 6) < 2U)) {
         g_ScriptVars[0] = 0;
         Scene_SetupParty(9);
         g_ScenarioState.step     = 3;
@@ -431,7 +438,8 @@ MATCH s8 Scene_Scenario13TestStepTrigger(s32 x, s32 y) {
         g_ScenarioState.sub_step = 4;
         return 1;
     }
-    if (g_GameAreaId == AREA_ID_KOMBINAT && g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 2) == 0 && x == TO_COORD(2) + COORD_HALF && (u32)(FIX_INT(y) - 48) < 2U) {
+    if (g_GameAreaId == AREA_ID_KOMBINAT && g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 2) == 0 &&
+        x == TO_COORD(2) + COORD_HALF && (u32)(FIX_INT(y) - 48) < 2U) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 2;
         g_ScenarioState.sub_step = 0;
@@ -442,8 +450,8 @@ MATCH s8 Scene_Scenario13TestStepTrigger(s32 x, s32 y) {
 
 /* func_801FBA34 */
 MATCH s8 Scene_Scenario13TestArriveTrigger(s32 x, s32 y) {
-    if (g_GameAreaId == AREA_ID_DRAGNIER_SURFACE && g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 0x1C) != 0 && SYS_TestFlag(g_SceneFlags, 0x1D) == 0 && FIX_INT(x) == 0x2E &&
-        (u32)(FIX_INT(y) - 0x1F) < 4U) {
+    if (g_GameAreaId == AREA_ID_DRAGNIER_SURFACE && g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 0x1C) != 0 &&
+        SYS_TestFlag(g_SceneFlags, 0x1D) == 0 && FIX_INT(x) == 0x2E && (u32)(FIX_INT(y) - 0x1F) < 4U) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 8;
         g_ScenarioState.sub_step = 0;
