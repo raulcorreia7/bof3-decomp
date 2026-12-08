@@ -45,6 +45,15 @@
 #endif
 #endif
 
+/* Native port opt-in for ASan-safe retail UB fixes (off in PS1 matching and non-port builds). */
+#ifndef DECOMP_FIX_PORT_UB
+#if defined(BOF3_PORT) && BOF3_PORT
+#define DECOMP_FIX_PORT_UB 1
+#else
+#define DECOMP_FIX_PORT_UB 0
+#endif
+#endif
+
 /*
  * Status markers. They expand to nothing and tag the construct for readers and
  * the build; they are not FAKE_* helpers and never need a `FAKE:` note.
