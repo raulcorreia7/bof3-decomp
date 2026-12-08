@@ -21,7 +21,7 @@ MATCH bool Area_SceneSelectRecord(s32 wanted_id) {
     if (count > 0) {
         wanted_id &= HALF_MASK;
         mask      = ~0xFF;
-        count_ptr = (u8*)SCENE_TABLE_BASE;
+        count_ptr = MEM_PTR(u8, SCENE_TABLE_BASE);
         do {
             id = *(u16*)(g_SceneActorDefs + i * 8);
             if (id == wanted_id) {

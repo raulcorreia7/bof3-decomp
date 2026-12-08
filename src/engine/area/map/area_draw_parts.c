@@ -467,8 +467,8 @@ MATCH void Area_PaletteApplyTint(s32 column_mask, s32 row_mask, s32 red, s32 gre
     u16  cell;
 
     plane = 3;
-    dest  = (u16*)(AREA_PALETTE_UPLOAD_ROW(3));
-    src   = (u16*)AREA_PALETTE_ARENA_33E00;
+    dest  = MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(3));
+    src   = MEM_PTR(u16, AREA_PALETTE_ARENA_33E00);
     for (; plane < 15; plane++) {
         if (row_mask & 0x1) {
             row = 0;
@@ -811,7 +811,7 @@ MATCH void Area_CellIndex(void) {
         column_offset = g_AreaMap.grid_column;
         do {
             /* FAKE: Reuse v1 for the x delta, difference and adjusted column. */
-            FAKE_REG(s32, difference, "v1");
+            FAKE_REG(sptr, difference, "v1");
             s32 raw_row;
             difference = record[1] - origin_x;
             dy         = record[0] - origin_y;
@@ -845,13 +845,13 @@ MATCH void Area_CellIndex(void) {
                     } else {
                         table_column = difference - AREA_CELL_GRID_COLS;
                     }
-                    difference = 0x7FEFC000;
+                    difference = -(sptr)AREA_MAP_BYTES;
                     base       = raw_row * 0x38 + (uptr)table;
                     cell       = (s16*)((table_column * 2) + base);
                     /* FAKE: Preserve wrapped-index order. */
                     FAKE_BARRIER();
                     record_index = g_AreaMapBundle.cell_record_offset;
-                    difference += record;
+                    difference += (sptr)record;
                     difference -= record_index * 4;
                     difference = (difference >> 2) + 1;
                     *cell      = difference;

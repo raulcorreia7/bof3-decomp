@@ -88,24 +88,6 @@ ASSERT_SIZE(Scene00OverlayHeader, 8);
 
 /* The scenario line colour, copied from D_801F6C04 and passed to Scene_DrawLine by value. */
 
-/* The shared table block at 0x801FC980..0x801FCA84, read through several overlapping views: g_SceneActorModeHandlers and its sub-tables at +0x08, +0x1C, +0x2C and +0x54 are state-handler pointer arrays. */
-typedef struct Scene00Tables {
-    Callback       handlers_00[26]; /* 0x000; g_SceneActorModeHandlers, sub-views at +0x08/+0x1C/+0x2C/+0x54 */
-    s8             unk_68;          /* 0x068 D_801FC9E8 */
-    s8             unk_69;          /* 0x069 D_801FC9E9 */
-    u8             pad_6A[2];
-    s8             unk_6C[4]; /* 0x06C D_801FC9EC */
-    u8             speed[12]; /* 0x070; no static reader */
-    Callback       unk_7C[4]; /* 0x07C Scene_RunFrame, Scene_DispatchActor, Scene_TestStepTrigger, func_801FC8F4 */
-    /* 0x8C */ u32 zero;      /* 0x08C; null terminator */
-    Callback       handlers_90[15]; /* 0x090 g_SceneFrameHandlers; g_SceneStateHandlers at +0x0C */
-    u8             table_CC[16];    /* 0x0CC D_801FCA4C */
-    u8             table_DC[8];     /* 0x0DC D_801FCA5C */
-    u8             pairs[16][2];    /* 0x0E4 D_801FCA64/D_801FCA65 */
-} Scene00Tables;
-
-ASSERT_SIZE(Scene00Tables, 0x104);
-
 /* The twelve s32 cells of one effect slot. */
 typedef struct SceneEffectSlot {
     s32 cell[SCENE_EFFECT_CELL_COUNT];
@@ -147,9 +129,7 @@ extern Callback          g_SceneBladesStepHandlers[];
 /* D_801FC9D4 */
 extern Callback          g_SceneSteamModeHandlers[];
 /* D_801FC9E8 */
-extern s8                g_SceneSteamOffsetX;
-/* D_801FC9E9 */
-extern s8                g_SceneSteamOffsetY;
+extern s8                g_SceneSteamOffset[4];
 /* D_801FC9EC */
 extern s8                g_SceneSteamDriftY[];
 /* D_801FCA4C */
@@ -157,9 +137,7 @@ extern u8                g_SceneQuakeOffsets[];
 /* D_801FCA5C */
 extern u8                g_SceneWhelpRoomSteps[];
 /* D_801FCA64 */
-extern u8                g_SceneCagePadActive[];
-/* D_801FCA65 */
-extern u8                g_SceneCagePadDirs[];
+extern u8                g_SceneCagePadPairs[16][2];
 /* D_801FCA90 */
 extern SceneSampleEffect g_SceneEffect;
 

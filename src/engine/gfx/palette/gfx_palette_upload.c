@@ -8,7 +8,7 @@ MATCH void GFX_PaletteUpload(void) {
 
     setRECT(&rect, 0, STAGE_PALETTE_Y, AREA_PALETTE_COLORS, AREA_PALETTE_ROWS);
     if (g_GfxPalettePending != 0) {
-        LoadImage(&rect, (u32*)AREA_PALETTE_WORK);
+        LoadImage(&rect, MEM_PTR(u32, AREA_PALETTE_WORK));
         g_GfxPalettePending = 0;
     }
 }

@@ -47,56 +47,76 @@ static void Scene_DrawTetherCable(void);
 static void Scene_EnterMineWorker(void);
 static void Scene_EnterMineWhelp(void);
 
-static Scene00Tables D_801FC980_Tables = {
-    {
-     Scene_InitHoistCable,    Scene_DrawHoistCable,  Scene_ChapterFadeStart, Scene_ChapterFadeIn,
-     Scene_ChapterFadeHold,   Scene_ChapterFadeHold, Scene_ChapterFadeOut,   Scene_InitFuseLine,
-     Scene_TraceGreyLineDraw, Scene_TraceLinesDraw,  Scene_ClearActor,       Scene_InitCrystalBlades,
-     Scene_ExpandFirstRay,    Scene_ExpandSecondRay, Scene_ExpandThirdRay,   Scene_ExpandFourthRay,
-     Scene_ExpandFifthRay,    Scene_ExpandSixthRay,  Scene_ExpandSeventhRay, Scene_ExpandEighthRay,
-     Scene_BladesSpin,        Scene_InitSteamPuff,   Scene_DriftSteamLeft,   Scene_RiseSteamPuff,
-     Scene_PlaceWorldSteam,   Scene_RiseWorldSteam,
-     },
-    0x0C,
-    (s8)0xC8,
-    {0, 0},
-    {-2, -1, -1, 1},
-    {1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1},
-    {
-     Scene_RunFrame, (Callback)Scene_DispatchActor,
-     (Callback)Scene_TestStepTrigger,
-     (Callback)Scene_SkipMineTrigger,
-     },
-    0,
-    {
-     Scene_ModeStart, Scene_ModeEnterArea,
-     Scene_ModeRun, Scene_ModeIdle,
-     Scene_ModeIdle_801F9BDC, Scene_RunMinePrologue,
-     Scene_RunTitleRailcar, Scene_RunMineBlast,
-     Scene_RunWhelpAwakening, Scene_RunWhelpEscape,
-     Scene_RunWhelpCapture, Scene_BeginMineBreakout,
-     Scene_EnterCageDock, Scene_RattleTrainCage,
-     Scene_RunCageEscape, },
-    {0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00},
-    {0x0A, 0x32, 0x14, 0x32, 0x1E, 0x00, 0x00, 0x00},
-    {
-     {0x00, 0x00},
-     {0x01, 0x00},
-     {0x01, 0x02},
-     {0x01, 0x01},
-     {0x01, 0x04},
-     {0x00, 0x00},
-     {0x01, 0x03},
-     {0x00, 0x00},
-     {0x01, 0x06},
-     {0x01, 0x07},
-     {0x00, 0x00},
-     {0x00, 0x00},
-     {0x01, 0x05},
-     {0x00, 0x00},
-     {0x00, 0x00},
-     {0x00, 0x00},
-     },
+/* D_801FC980 */
+Callback g_SceneActorModeHandlers[2] = {
+    Scene_InitHoistCable,
+    Scene_DrawHoistCable,
+};
+/* D_801FC988 */
+Callback g_SceneActorStepHandlers[5] = {
+    Scene_ChapterFadeStart, Scene_ChapterFadeIn, Scene_ChapterFadeHold, Scene_ChapterFadeHold, Scene_ChapterFadeOut,
+};
+/* D_801FC99C */
+Callback g_SceneFuseStepHandlers[4] = {
+    Scene_InitFuseLine,
+    Scene_TraceGreyLineDraw,
+    Scene_TraceLinesDraw,
+    Scene_ClearActor,
+};
+/* D_801FC9AC */
+Callback g_SceneBladesStepHandlers[10] = {
+    Scene_InitCrystalBlades, Scene_ExpandFirstRay, Scene_ExpandSecondRay,  Scene_ExpandThirdRay,  Scene_ExpandFourthRay,
+    Scene_ExpandFifthRay,    Scene_ExpandSixthRay, Scene_ExpandSeventhRay, Scene_ExpandEighthRay, Scene_BladesSpin,
+};
+/* D_801FC9D4 */
+Callback g_SceneSteamModeHandlers[5] = {
+    Scene_InitSteamPuff, Scene_DriftSteamLeft, Scene_RiseSteamPuff, Scene_PlaceWorldSteam, Scene_RiseWorldSteam,
+};
+s8              g_SceneSteamOffset[4]   = {0x0C, (s8)0xC8, 0, 0};
+/* D_801FC9EC */
+s8              g_SceneSteamDriftY[4]   = {-2, -1, -1, 1};
+static u8       s_SceneSpeed[12]        = {1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1};
+static Callback s_SceneDispatchEntry[4] = {
+    Scene_RunFrame,
+    (Callback)Scene_DispatchActor,
+    (Callback)Scene_TestStepTrigger,
+    (Callback)Scene_SkipMineTrigger,
+};
+static u32 s_SceneDispatchEnd      = 0;
+/* D_801FCA10 */
+Callback   g_SceneFrameHandlers[3] = {
+    Scene_ModeStart,
+    Scene_ModeEnterArea,
+    Scene_ModeRun,
+};
+/* D_801FCA1C */
+Callback g_SceneStateHandlers[12] = {
+    Scene_ModeIdle,          Scene_ModeIdle_801F9BDC, Scene_RunMinePrologue, Scene_RunTitleRailcar,
+    Scene_RunMineBlast,      Scene_RunWhelpAwakening, Scene_RunWhelpEscape,  Scene_RunWhelpCapture,
+    Scene_BeginMineBreakout, Scene_EnterCageDock,     Scene_RattleTrainCage, Scene_RunCageEscape,
+};
+/* D_801FCA4C */
+u8 g_SceneQuakeOffsets[16]    = {0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00,
+                                 0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00};
+/* D_801FCA5C */
+u8 g_SceneWhelpRoomSteps[8]   = {0x0A, 0x32, 0x14, 0x32, 0x1E, 0x00, 0x00, 0x00};
+u8 g_SceneCagePadPairs[16][2] = {
+    {0x00, 0x00},
+    {0x01, 0x00},
+    {0x01, 0x02},
+    {0x01, 0x01},
+    {0x01, 0x04},
+    {0x00, 0x00},
+    {0x01, 0x03},
+    {0x00, 0x00},
+    {0x01, 0x06},
+    {0x01, 0x07},
+    {0x00, 0x00},
+    {0x00, 0x00},
+    {0x01, 0x05},
+    {0x00, 0x00},
+    {0x00, 0x00},
+    {0x00, 0x00},
 };
 
 /* func_801F6DC0 */
@@ -224,20 +244,20 @@ MATCH static void Scene_ChapterFadeDraw(s32 chapter_id) {
 
 /* func_801F7264 */
 MATCH static void Scene_ChapterFadeStart(void) {
-    u8* first;
-    u8* second;
-    u8* third;
+    Actor* first;
+    Actor* second;
+    Actor* third;
 
-    first       = SELF(u8);
-    first[0x5F] = 0;
-    first[0x5E] = 0;
-    first[0x5D] = 0;
+    first             = SELF(Actor);
+    first->tint.rgb.b = 0;
+    first->tint.rgb.g = 0;
+    first->tint.rgb.r = 0;
 
-    second    = SELF(u8);
-    second[9] = 0xF0;
+    second        = SELF(Actor);
+    second->timer = 0xF0;
 
-    third    = SELF(u8);
-    third[1] = 1;
+    third              = SELF(Actor);
+    third->header.mode = 1;
 }
 
 /* func_801F72A0 */
@@ -792,8 +812,8 @@ MATCH static void Scene_InitSteamPuff(void) {
     SceneEffect* late;
 
     work                          = SELF(SceneEffect);
-    LOH(work->origin.x)           = (g_PartyActors[0].screen_x + g_SceneSteamOffsetX);
-    work->origin.y                = (g_PartyActors[0].screen_y + g_SceneSteamOffsetY);
+    LOH(work->origin.x)           = (g_PartyActors[0].screen_x + g_SceneSteamOffset[0]);
+    work->origin.y                = (g_PartyActors[0].screen_y + g_SceneSteamOffset[1]);
     work->counter_09              = 0;
     SELF(SceneEffect)->channel_06 = 0x20;
     tail                          = SELF(SceneEffect);

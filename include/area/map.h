@@ -248,9 +248,9 @@ typedef struct AreaLoad {
     /* 0x20 */ u8*       exits;       /* 12-byte exit records, last_exit + 1 of them */
     /* 0x24 */ u8*       exit_lists;  /* 10-byte conditional exit rows, 10 areas */
     /* 0x28 */ u8*       exit_counts; /* one count per exit list */
-    /* 0x2C */ u8*       unk_2C;      /* 8-byte rows, no reader */
+    /* 0x2C */ u8*       tile_runs;   /* 8-byte TileRun rows */
     /* 0x30 */ u8        last_exit;
-    u8                   pad_31;
+    /* 0x31 */ u8        last_run;
     /* 0x32 */ u8        flags;
     u8                   pad_33;
     /* 0x34 */ Callback* steps;
@@ -270,7 +270,7 @@ ASSERT_OFFSET(AreaLoad, camera_scripts, 0x1C);
 ASSERT_OFFSET(AreaLoad, exits, 0x20);
 ASSERT_OFFSET(AreaLoad, exit_lists, 0x24);
 ASSERT_OFFSET(AreaLoad, exit_counts, 0x28);
-ASSERT_OFFSET(AreaLoad, unk_2C, 0x2C);
+ASSERT_OFFSET(AreaLoad, tile_runs, 0x2C);
 ASSERT_OFFSET(AreaLoad, last_exit, 0x30);
 ASSERT_OFFSET(AreaLoad, flags, 0x32);
 ASSERT_OFFSET(AreaLoad, steps, 0x34);

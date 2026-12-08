@@ -818,88 +818,31 @@ Callback g_MenuLoadGameStepHandlers[17] = {
     Menu_LoadGameSlotsIn,     Menu_LoadGameChooseSlot,   Menu_LoadGameConfirm,       SAVE_RunLoadVerify,
     Menu_LoadGameSlotsOut,    Menu_LoadGameReportStatus, Menu_LoadGameShowMessage,   Menu_LoadGameFadeOut,
     SAVE_RunLoadRestore};
-u8        D_801ED18C               = 0x00;
-static u8 s_gap_801ED18D           = 0x00;
-static u8 s_gap_801ED18E           = 0x00;
-static u8 s_gap_801ED18F           = 0x00;
-static u8 s_gap_801ED190           = 0x4F;
-static u8 s_gap_801ED191           = 0x4B;
-static u8 s_gap_801ED192           = 0x00;
-static u8 s_gap_801ED193           = 0x00;
-static u8 s_gap_801ED194           = 0x44;
-static u8 s_gap_801ED195           = 0x65;
-static u8 s_gap_801ED196           = 0x6C;
-static u8 s_gap_801ED197           = 0x00;
-static u8 s_gap_801ED198           = 0x4E;
-static u8 s_gap_801ED199           = 0x65;
-static u8 s_gap_801ED19A           = 0x78;
-static u8 s_gap_801ED19B           = 0x74;
-static u8 s_gap_801ED19C           = 0x00;
-static u8 s_gap_801ED19D           = 0x00;
-static u8 s_gap_801ED19E           = 0x00;
-static u8 s_gap_801ED19F           = 0x00;
-static u8 s_gap_801ED1A0           = 0x42;
-static u8 s_gap_801ED1A1           = 0x61;
-static u8 s_gap_801ED1A2           = 0x63;
-static u8 s_gap_801ED1A3           = 0x6B;
-static u8 s_gap_801ED1A4           = 0x00;
-static u8 s_gap_801ED1A5           = 0x00;
-static u8 s_gap_801ED1A6           = 0x00;
-static u8 s_gap_801ED1A7           = 0x00;
-static u8 s_gap_801ED1A8           = 0x00;
-static u8 s_gap_801ED1A9           = 0x00;
-static u8 s_gap_801ED1AA           = 0x00;
-static u8 s_gap_801ED1AB           = 0x00;
-static u8 s_gap_801ED1AC           = 0x00;
-static u8 s_gap_801ED1AD           = 0x00;
-static u8 s_gap_801ED1AE           = 0x00;
-static u8 s_gap_801ED1AF           = 0x00;
-static u8 s_gap_801ED1B0           = 0x00;
-static u8 s_gap_801ED1B1           = 0x00;
-static u8 s_gap_801ED1B2           = 0x00;
-static u8 s_gap_801ED1B3           = 0x00;
-static u8 s_gap_801ED1B4           = 0x3E;
-static u8 s_gap_801ED1B5           = 0x00;
-static u8 s_gap_801ED1B6           = 0x00;
-static u8 s_gap_801ED1B7           = 0x00;
-static u8 s_gap_801ED1B8           = 0x90;
-static u8 s_gap_801ED1B9           = 0xD1;
-static u8 s_gap_801ED1BA           = 0x1E;
-static u8 s_gap_801ED1BB           = 0x80;
-static u8 s_gap_801ED1BC           = 0x94;
-static u8 s_gap_801ED1BD           = 0xD1;
-static u8 s_gap_801ED1BE           = 0x1E;
-static u8 s_gap_801ED1BF           = 0x80;
-static u8 s_gap_801ED1C0           = 0x98;
-static u8 s_gap_801ED1C1           = 0xD1;
-static u8 s_gap_801ED1C2           = 0x1E;
-static u8 s_gap_801ED1C3           = 0x80;
-static u8 s_gap_801ED1C4           = 0xA0;
-static u8 s_gap_801ED1C5           = 0xD1;
-static u8 s_gap_801ED1C6           = 0x1E;
-static u8 s_gap_801ED1C7           = 0x80;
-static u8 s_gap_801ED1C8           = 0xA8;
-static u8 s_gap_801ED1C9           = 0xD1;
-static u8 s_gap_801ED1CA           = 0x1E;
-static u8 s_gap_801ED1CB           = 0x80;
-static u8 s_gap_801ED1CC           = 0xAC;
-static u8 s_gap_801ED1CD           = 0xD1;
-static u8 s_gap_801ED1CE           = 0x1E;
-static u8 s_gap_801ED1CF           = 0x80;
-static u8 s_gap_801ED1D0           = 0xB0;
-static u8 s_gap_801ED1D1           = 0xD1;
-static u8 s_gap_801ED1D2           = 0x1E;
-static u8 s_gap_801ED1D3           = 0x80;
-static u8 s_gap_801ED1D4           = 0xB4;
-static u8 s_gap_801ED1D5           = 0xD1;
-static u8 s_gap_801ED1D6           = 0x1E;
-static u8 s_gap_801ED1D7           = 0x80;
+u8        D_801ED18C                  = 0x00;
+static u8 s_gap_801ED18D              = 0x00;
+static u8 s_gap_801ED18E              = 0x00;
+static u8 s_gap_801ED18F              = 0x00;
+static u8 s_NameEntryLabelOK[4]       = "OK";
+static u8 s_NameEntryLabelDel[4]      = "Del";
+static u8 s_NameEntryLabelNext[8]     = "Next";
+static u8 s_NameEntryLabelBack[8]     = "Back";
+static u8 s_NameEntryLabelEmpty0[4]   = "";
+static u8 s_NameEntryLabelEmpty1[4]   = "";
+static u8 s_NameEntryLabelEmpty2[4]   = "";
+static u8 s_NameEntryLabelDot[4]      = ">";
+/* D_801ED1B8 */
+u8*       g_NameEntryCommandLabels[7] = {
+    s_NameEntryLabelOK,     s_NameEntryLabelDel,    s_NameEntryLabelNext,   s_NameEntryLabelBack,
+    s_NameEntryLabelEmpty0, s_NameEntryLabelEmpty1, s_NameEntryLabelEmpty2,
+};
+/* D_801ED1D4 */
+u8* g_NameEntryGridDot       = s_NameEntryLabelDot;
 /* Stride 3: func_801E7210 takes the row at [panel_index * 3]. needs: type, the three members. */
 /* D_801ED1D8 */
-u8        s_PanelIconSelectors[24] = {0x01, 0x02, 0x04, 0x01, 0x03, 0x03, 0x00, 0x02, 0x04, 0x01, 0x02, 0x04,
-                                      0x00, 0x04, 0x02, 0x01, 0x03, 0x03, 0x00, 0x0A, 0x01, 0x05, 0x05, 0x01};
+u8  s_PanelIconSelectors[24] = {0x01, 0x02, 0x04, 0x01, 0x03, 0x03, 0x00, 0x02, 0x04, 0x01, 0x02, 0x04,
+                                0x00, 0x04, 0x02, 0x01, 0x03, 0x03, 0x00, 0x0A, 0x01, 0x05, 0x05, 0x01};
 /* D_801ED1F0 */
-u8        s_PanelIconValues[52]    = {
+u8  s_PanelIconValues[52]    = {
     0xFD, 0xFE, 0xFE, 0xFF, 0xFF, 0x00, 0x01, 0x01, 0x02, 0x03, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0xF0, 0x00,
     0xA0, 0x00, 0xE5, 0x01, 0x00, 0x00, 0xA0, 0x00, 0x30, 0x00, 0x30, 0x00, 0xE5, 0x01, 0x00, 0x00, 0x00, 0x00,
     0xE0, 0x00, 0x80, 0x00, 0xE4, 0x01, 0x00, 0x00, 0x80, 0x00, 0x60, 0x00, 0x80, 0x00, 0xE4, 0x01,

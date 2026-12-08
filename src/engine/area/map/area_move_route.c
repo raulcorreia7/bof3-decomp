@@ -225,7 +225,7 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     delta = SELF(Actor)->vel.y;
     if (SELF(Actor)->vars[3] == 0x0A) {
         pos_x = SELF(Actor)->pos.x.fixed;
-        slot  = (-((u32)((u8*)g_CurrentActor - (u8*)g_PartyActors) * 0xD79435E5u)) >> 3;
+        slot  = ((u32)((g_CurrentActor - g_PartyActors) * 8)) >> 3;
         if ((((pos_x ^ (pos_x + SELF(Actor)->vel.x)) & 0x8000) != 0) ||
             ((pos_y = SELF(Actor)->pos.y.fixed, (((pos_y ^ (pos_y + delta)) & 0x8000)) != 0))) {
             func_801A3080(g_CurrentActor, SELF(Actor)->direction & 0x7);

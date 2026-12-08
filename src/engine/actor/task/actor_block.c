@@ -75,7 +75,7 @@ MATCH void Actor_BlockWait(void) {
             move_y += SELF(Actor)->vel.y * step;
             Actor_BlockReleaseCells();
             if (Actor_BlockIsPathBlocked(move_x, move_y) & BYTE_MASK) {
-                copy_dest  = (u8*)BATTLE_SCRIPT_TABLE;
+                copy_dest  = MEM_PTR(u8, BATTLE_SCRIPT_TABLE);
                 copy_count = *SELF(Actor)->range_54.table * 0x28;
                 copy_index = 0;
                 if (copy_count > 0) {
@@ -86,7 +86,7 @@ MATCH void Actor_BlockWait(void) {
                         copy_dest += 1;
                     } while (copy_index < copy_count);
                 }
-                SELF(Actor)->script = (u8*)BATTLE_SCRIPT_TABLE;
+                SELF(Actor)->script = MEM_PTR(u8, BATTLE_SCRIPT_TABLE);
                 Actor_ShatterBuildShards();
                 Actor_ShatterStartDust();
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 14));

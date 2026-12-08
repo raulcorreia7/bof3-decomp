@@ -200,8 +200,8 @@ ASSERT_OFFSET(EMIDecodeContext, spill, 0x20);
 ASSERT_SIZE(EMIDecodeContext, 0x40);
 
 typedef struct PanelSortDepth {
-    s32 depth;        /* 0x00 - z and z0 as one word; bit 31 tags a live row */
-    u8  pad_04[0x08]; /* 0x04-0x0B */
+    s32 depth;                                       /* 0x00 - z and z0 as one word; bit 31 tags a live row */
+    u8  pad_04[sizeof(PanelSortItem) - sizeof(s32)]; /* matches PanelSortItem stride on 32-bit and 64-bit */
 } PanelSortDepth;
 
 ASSERT_SIZE(PanelSortDepth, 0xC);
@@ -421,7 +421,7 @@ extern s32                   g_SndBank5Sequence;
 /* D_80148A4C */
 extern s32                   g_SndBank6Sequence;
 extern PanelSortItem         D_80147D08[]; /* == &D_80147CFC[1] */
-extern PanelSortDepth        D_80147D0C[]; /* == &D_80147CFC[1].depth */
+extern PanelSortDepth        D_80147D0C[]; /* == &D_80147CFC[1].z */
 extern MATRIX                D_801481B8;
 extern CameraAngle           D_801481D8;
 /* D_801481F0 */

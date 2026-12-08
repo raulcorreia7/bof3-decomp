@@ -533,6 +533,6 @@ MATCH static s32 Area_StartMasterEvent(void) {
 /* Area_SetTriggerFlag */
 /* func_801F4288 */
 MATCH static void Area_SetTriggerFlag(u8* actor) {
-    SYS_SetFlag(g_SaveData.scene_event_flags, D_801F5651[actor[0x7A]]);
+    SYS_SetFlag(g_SaveData.scene_event_flags, D_801F5651[((Actor*)actor)->callback_index]);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
 }

@@ -42,13 +42,24 @@ DIALECT = re.compile(
     r"__attribute__|__asm__|\basm\s*\(|\bregister\b[^;]*\basm\b|\btypeof\b|__typeof__|\(\{"
 )
 ADDRESS = r"0[xX](?:80[01][0-9A-Fa-f]{5}|1F80[0-9A-Fa-f]{4}|BFC[0-9A-Fa-f]{5}|A0[01][0-9A-Fa-f]{5})[uUlL]*\b"
+ADDRESS_MACRO = (
+    r"\b(?:SCRATCH_PAD|SP\s*\(|SCENE_TABLE_BASE|RESOURCE_TABLE_BASE|"
+    r"BATTLE_SCRIPT_TABLE|AREA_WORK|AREA_PALETTE_WORK|AREA_PALETTE_ARENA\w*|AREA_PALETTE_UPLOAD_ROW\s*\()"
+)
 POINTER_CAST = re.compile(
-    r"\(\s*(?:(?:const|volatile|struct|unsigned)\s+)*[A-Za-z_]\w*\s*\**\s*\)\s*\(?\s*"
+    r"\(\s*(?:(?:const|volatile|struct|unsigned)\s+)*[A-Za-z_]\w*\s*\*+\s*\)\s*\(?\s*(?:"
     + ADDRESS
+    + r"|"
+    + ADDRESS_MACRO
+    + r")"
 )
 RAW = re.compile(ADDRESS)
+STRIDE_MAGIC = re.compile(
+    r"\b(?:ACTOR_SIZE|FISHING_ROW_STRIDE|BATTLE_ENTRY_STRIDE|ACTOR_LINK_MULTIPLIER|"
+    r"0[xX][dD]79435[eE]5[uUlL]*|SCRATCH_AT)\b|\(\s*\(\s*u8\s*\*\s*\)\s*&\s*g_ScratchPad\s*\+"
+)
 MACROS = re.compile(
-    r"\b(?:MEM_PTR|MEM|HW_REF|SP_PTR|SP_REF|SP|KERNEL_RAM|FIELD_PTR|FIELD)\("
+    r"\b(?:MEM_PTR|MEM|HW_REF|SP_PTR|SP_REF|AREA_WORK_AS|KERNEL_RAM|FIELD_PTR|FIELD)\("
 )
 AVOID_UB = re.compile(r"^\s*#\s*ifdef\s+AVOID_UB\b")
 PORT_HOOK = re.compile(r"\bPORT_\w+")
@@ -99,6 +110,12 @@ def scan(path: str, text: str) -> Counter[str]:
                 found["address"] += 1
             elif RAW.search(line):
                 found["address"] += 1
+    if not path.startswith(MEMORY_SEAM) and path not in SEAMS:
+        for line in plain.splitlines():
+            if re.match(r"\s*#\s*define\b", line) or "ASSERT_SIZE" in line:
+                continue
+            if STRIDE_MAGIC.search(line):
+                found["stride-magic"] += 1
     return found
 
 

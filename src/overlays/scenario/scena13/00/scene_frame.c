@@ -14,14 +14,14 @@ static void Scene_MonologueDrawPair(void);
 
 /* func_801F6EE8 */
 MATCH static void Scene_DarkenInit(void) {
-    u8*    first;
+    Actor* first;
     Actor* second;
     Actor* third;
 
-    first       = SELF(u8);
-    first[0x5F] = 0;
-    first[0x5E] = 0;
-    first[0x5D] = 0;
+    first             = SELF(Actor);
+    first->tint.rgb.b = 0;
+    first->tint.rgb.g = 0;
+    first->tint.rgb.r = 0;
 
     second        = SELF(Actor);
     second->timer = 0x0F;
@@ -223,11 +223,11 @@ MATCH static void Scene_SpiritSpawn(void) {
     g_Actors[work[4]].pos.y.fixed += TO_COORD(1);
     g_Actors[work[3]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     g_Actors[SELF(Actor)->vars[1]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    cell                           = SELF(Actor);
-    cell4                          = cell->vars[1];
-    cell3                          = cell->vars[0];
-    D_801468E4[cell4 * ACTOR_SIZE] = 1;
-    D_801468E4[cell3 * ACTOR_SIZE] = 1;
+    cell                              = SELF(Actor);
+    cell4                             = cell->vars[1];
+    cell3                             = cell->vars[0];
+    D_801468E4[cell4 * sizeof(Actor)] = 1;
+    D_801468E4[cell3 * sizeof(Actor)] = 1;
     GFX_PaletteAllocFade(&g_Actors[work[3]], 15, 0, 0, 1);
     GFX_PaletteAllocFade(&g_Actors[work[4]], 0, 0, 15, 1);
     SELF(Actor)->timer       = 32;

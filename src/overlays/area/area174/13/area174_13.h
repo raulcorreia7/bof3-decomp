@@ -12,7 +12,7 @@
 #define ACTOR_SCREEN_X_THRESHOLD 0x80
 
 /* The multiplier that derives the link byte from the current actor's byte offset. */
-#define ACTOR_LINK_MULTIPLIER    3616814565u
+/* Removed ACTOR_LINK_MULTIPLIER: use pointer subtraction (g_CurrentActor - g_Actors). */
 
 /* The scratchpad cell holding this mode's work pointer. */
 

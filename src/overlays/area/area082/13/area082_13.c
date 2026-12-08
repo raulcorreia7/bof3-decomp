@@ -887,8 +887,8 @@ MATCH static void Area_AngelTowerShadePalette(s32 scale) {
     s32        i;
 
     i    = 0;
-    dest = (u16*)(AREA_PALETTE_WORK + 0x800);
-    src  = (const u16*)(AREA_PALETTE_ARENA + 0x800);
+    dest = MEM_PTR(u16, AREA_PALETTE_WORK + 0x800);
+    src  = MEM_PTR(const u16, AREA_PALETTE_ARENA + 0x800);
     do {
         color = *src++;
         red   = ((s32)(PSX_COLOR_R(color)) * scale) >> 7;

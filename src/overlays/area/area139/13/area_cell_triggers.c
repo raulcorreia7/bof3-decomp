@@ -3,10 +3,10 @@
 
 /* func_801F42F4 */
 MATCH void Area_SetFlagForMomoLeader(void) {
-    u8* work;
+    Actor* work;
 
     work = g_CurrentActor;
-    work[0x74] &= 0xFE;
+    work->interaction_flags &= 0xFE;
     if (g_Game.members[0].chr.character_id == CHAR_ID_MOMO) {
         SYS_SetFlag(g_SaveData.scene_event_flags, 77);
         Area_CellSetPalette(4, 13);

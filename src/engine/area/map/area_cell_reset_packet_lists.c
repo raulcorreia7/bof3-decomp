@@ -3,14 +3,14 @@
 /* Empties the two cell packet lists the buffer index selects in every grid row, then advances to the next row. */
 /* func_80153CC4 */
 MATCH void Area_CellResetPacketLists(void) {
-    u8* base;
-    u32 level;
-    s32 row;
-    s32 row_offset;
-    s32 column;
-    u32 column_offset;
-    u32 address;
-    u32 slot;
+    u8*  base;
+    u32  level;
+    s32  row;
+    s32  row_offset;
+    s32  column;
+    u32  column_offset;
+    uptr address;
+    u32  slot;
 
     row        = 0;
     level      = g_GfxBufferIndex & BYTE_MASK;
@@ -20,15 +20,15 @@ MATCH void Area_CellResetPacketLists(void) {
         column        = 0;
         column_offset = level;
         do {
-            address = column_offset << 3;
+            address = column_offset << (sizeof(AreaCellPacketList) == 16 ? 4 : 3);
             column++;
-            slot                       = address + row_offset;
-            address                    = address + base;
-            *(u32*)(D_80142CC4 + slot) = row_offset + address;
-            *(u32*)(D_80142CC0 + slot) = 0;
+            slot                          = address + row_offset;
+            address                       = address + (uptr)base;
+            *(P_TAG**)(D_80142CC4 + slot) = (P_TAG*)(row_offset + address);
+            *(P_TAG**)(D_80142CC0 + slot) = NULL;
             column_offset += 2;
         } while (column < 2);
         row++;
-        row_offset += 0x30;
+        row_offset += sizeof(g_AreaCellPacketLists[0]);
     } while (row < AREA_CELL_GRID_ROWS);
 }

@@ -202,7 +202,7 @@ MATCH void Area_BuildClut(u16* dest) {
 
 /* FAKE: reload the scratch cursor cell through v0. */
 #define SPAD_CURSOR     ((Actor*)SPAD_CURSOR_REF)
-#define SPAD_CURSOR_REF (scratch_base = (u8*)SP(0u), *((void* volatile*)(scratch_base + 0x44u)))
+#define SPAD_CURSOR_REF (scratch_base = (u8*)&g_ScratchPad, *((void* volatile*)&((ScratchPad*)scratch_base)->self))
 
 /* Draws one status sprite from the scratch cursor. */
 /* func_8014CF9C */

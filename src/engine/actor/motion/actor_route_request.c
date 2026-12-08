@@ -17,7 +17,7 @@ MATCH void Actor_RequestRoute(u8 route_index) {
 /* func_801B5C54 */
 MATCH void* Actor_FindExamineRecord(void) {
     Actor*    work;
-    TileRuns* entry;
+    AreaLoad* entry;
     TileRun*  run;
     TileRun*  current;
     s32       index;
@@ -30,9 +30,9 @@ MATCH void* Actor_FindExamineRecord(void) {
     s32       origin;
     s8        delta;
 
-    entry = GAME_TILE_RUN(g_GameArea.area_id);
+    entry = (AreaLoad*)g_AreaLoads[g_GameArea.area_id];
     index = entry->last_run;
-    run   = entry->runs;
+    run   = (TileRun*)entry->tile_runs;
     if (index < 0)
         return NULL;
     work    = SELF(Actor);

@@ -100,7 +100,7 @@ MATCH static void func_801F2DE0(void) {
         offset        = row_offset;
         column_offset = level;
         do {
-            address = column_offset << 3;
+            address = column_offset << (sizeof(AreaCellPacketList) == 16 ? 4 : 3);
             col++;
             slot_offset                          = address + offset;
             address                              = address + (uptr)base;
@@ -109,7 +109,7 @@ MATCH static void func_801F2DE0(void) {
             column_offset += 2;
         } while (col < 2);
         row++;
-        row_offset += 0x30;
+        row_offset += sizeof(g_AreaCellPacketLists[0]);
     } while (row < AREA_CELL_GRID_ROWS);
 
     angle                        = (g_AreaCameraAngle.vz + 0x100) >> 9;

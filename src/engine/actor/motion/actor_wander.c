@@ -261,90 +261,90 @@ MATCH void Actor_UpdateWanderHome(Actor* record) {
 /* Mode 4: runs the route script row of the area, starting its moves and fades. */
 /* func_801A1384 */
 MATCH void Actor_RunRoute(void* entity) {
-    u8* rec;
-    u8* sub;
-    u8  sel;
-    u8  rate;
-    u8  saved_flag;
-    u16 saved_state;
-    u8  saved_route;
-    u8  mode;
+    Actor*       rec;
+    ScriptState* sub;
+    u8           sel;
+    u8           rate;
+    u8           saved_flag;
+    u16          saved_state;
+    u8           saved_route;
+    u8           mode;
 
-    rec         = entity;
+    rec         = (Actor*)entity;
     saved_route = SELF(Actor)->direction;
-    saved_state = LOHU(rec[0x7E]);
-    saved_flag  = rec[0x76];
+    saved_state = rec->script_cursor;
+    saved_flag  = rec->pad_76;
     if (SELF(Actor)->timer != 0) {
         goto only_update;
     }
-    mode = rec[0x78];
+    mode = rec->move_mode;
     rate = g_RouteSpeedScale[mode];
-    if (rec[0x7B] == 0) {
+    if (rec->move_timer == 0) {
         do {
-            sub = rec + 0x74;
+            sub = (ScriptState*)&rec->interaction_flags;
         } while (0); /* FAKE: the block holds the pointer setup. */
         if (mode != 0) {
-            sel = Script_Run((ScriptState*)sub,
-                             (ScriptStream)(((u8**)((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->scripts)[rec[0x77]]));
-            if (rec[0x75] != 0) {
-                Actor_StartRouteWait(sub);
+            sel = Script_Run(
+                sub, (ScriptStream)(((u8**)((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->scripts)[rec->script_index]));
+            if (rec->timer_75 != 0) {
+                Actor_StartRouteWait((u8*)sub);
             }
             if (sel == GAME_NONE) {
                 return;
             }
             if (SELF(Actor)->direction != sel) {
                 SELF(Actor)->direction = sel;
-                rec[0x74] |= ACTOR_INTERACTION_MOVING;
+                rec->interaction_flags |= ACTOR_INTERACTION_MOVING;
             }
-            if (rec[0x7B] != 0) {
+            if (rec->move_timer != 0) {
                 Actor* spad;
                 SELF(Actor)->counter = (0x10 / rate);
-                rec[0x7B]--;
+                rec->move_timer--;
                 if (((SELF(Actor)->option_flags & ACTOR_OPT_NO_TARGET) == 0) &&
-                    ((Actor_IsAheadOccupied((Actor*)rec) << 0x18) != 0)) {
+                    ((Actor_IsAheadOccupied(rec) << 0x18) != 0)) {
                     SELF(Actor)->direction &= 7;
-                    rec[0x76] = saved_flag;
-                    rec[0x7B] = 0;
-                    rec[0x74] |= ACTOR_INTERACTION_MOVING | ACTOR_INTERACTION_SCRIPT_REQUEST;
-                    spad            = SELF(Actor);
-                    LOHU(rec[0x7E]) = saved_state;
-                    spad->timer     = 0;
+                    rec->pad_76     = saved_flag;
+                    rec->move_timer = 0;
+                    rec->interaction_flags |= ACTOR_INTERACTION_MOVING | ACTOR_INTERACTION_SCRIPT_REQUEST;
+                    spad               = SELF(Actor);
+                    rec->script_cursor = saved_state;
+                    spad->timer        = 0;
                     return;
                 }
-            } else if ((SELF(Actor)->vars[3] == 0x0A) && ((LOW(rec[0x74]) & 0x88) == 8)) {
+            } else if ((SELF(Actor)->vars[3] == 0x0A) && ((LOW(rec->interaction_flags) & 0x88) == 8)) {
                 SELF(Actor)->counter = (0x10 / rate);
                 SELF(s32)[3]         = 0;
                 SELF(s32)[4]         = 0;
                 SELF(s32)[5]         = 0;
             }
-            if ((rec[0x74] & ACTOR_INTERACTION_FADE_WHITE) != 0) {
+            if ((rec->interaction_flags & ACTOR_INTERACTION_FADE_WHITE) != 0) {
                 SELF(Actor)->vars[0]     = SELF(Actor)->header.mode;
                 SELF(Actor)->header.mode = ACTOR_MODE_FADE_WHITE;
                 SELF(Actor)->vars[1]     = 0;
             }
-            if ((rec[0x74] & ACTOR_INTERACTION_FADE_BLACK) != 0) {
+            if ((rec->interaction_flags & ACTOR_INTERACTION_FADE_BLACK) != 0) {
                 SELF(Actor)->vars[0]     = SELF(Actor)->header.mode;
                 SELF(Actor)->header.mode = ACTOR_MODE_FADE_BLACK;
                 SELF(Actor)->vars[1]     = 0;
             }
         }
     } else {
-        if (((SELF(Actor)->option_flags & ACTOR_OPT_NO_TARGET) == 0) &&
-            ((Actor_IsAheadOccupied((Actor*)rec) << 0x18) != 0)) {
+        if (((SELF(Actor)->option_flags & ACTOR_OPT_NO_TARGET) == 0) && ((Actor_IsAheadOccupied(rec) << 0x18) != 0)) {
             SELF(Actor)->direction &= 7;
-            rec[0x74]          = rec[0x74] | ACTOR_INTERACTION_MOVING | ACTOR_INTERACTION_SCRIPT_REQUEST;
+            rec->interaction_flags =
+                rec->interaction_flags | ACTOR_INTERACTION_MOVING | ACTOR_INTERACTION_SCRIPT_REQUEST;
             SELF(Actor)->timer = 0;
             return;
         }
         SELF(Actor)->counter = (0x10 / rate);
-        rec[0x7B]--;
-        Area_MoveActorRoute((ScriptState*)(rec + 0x74), SELF(Actor)->direction & 0x7);
+        rec->move_timer--;
+        Area_MoveActorRoute((ScriptState*)&rec->interaction_flags, SELF(Actor)->direction & 0x7);
         SELF(Actor)->direction |= 8;
-        rec[0x74] |= ACTOR_INTERACTION_MOVING;
+        rec->interaction_flags |= ACTOR_INTERACTION_MOVING;
     }
-    func_801A2AE4((Actor*)rec, saved_route);
+    func_801A2AE4(rec, saved_route);
 only_update:
-    Area_SetXFixed((Actor*)rec);
+    Area_SetXFixed(rec);
 }
 
 /* func_801A17A0 */
@@ -428,7 +428,7 @@ MATCH void Actor_RunRequestScript(u8* record) {
     Actor* actor = SELF(Actor);
 
     if (actor->vars[3] != 8) {
-        record[0x74] |= ACTOR_INTERACTION_SCRIPT_REQUEST;
+        ((Actor*)record)->interaction_flags |= ACTOR_INTERACTION_SCRIPT_REQUEST;
     }
 }
 

@@ -286,7 +286,7 @@ MATCH void func_801F3CE4(void) {
     ScriptState* state;
 
     index                              = &g_ScratchPad.cells.bytes[1];
-    *index                             = (s32)(-(((sptr)g_CurrentActor - (sptr)g_PartyActors) * 0xD79435E5)) >> 3;
+    *index                             = g_CurrentActor - g_PartyActors;
     g_ActorTurnRamps[*index].frames_z  = 0x10;
     g_ActorTurnRamps[*index].frames_xy = 0;
     offset                             = *index;

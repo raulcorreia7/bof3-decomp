@@ -13,9 +13,13 @@ MATCH void Title_UpdateStartButton(void) {
      * g_UIWindowEffectBusy, INPUT_State and g_UIPopupRequest are genuine standalone globals (each
      * its own `lui`) and stay declared as such. */
     u8*  front_gate = &g_UITitleInputGate;
-    u16* busy       = (u16*)(front_gate - 0xF3);
-    u16* state      = (u16*)(front_gate - 0x23);
-    u16* timer      = (u16*)(front_gate - 0x13);
+    u16* busy =
+        (u16*)(front_gate - (sizeof(Thread) + DECOMP_OFFSETOF(Thread, tail.title_screen.popup.bytes.input_gate) -
+                             DECOMP_OFFSETOF(Thread, state)));
+    u16* state = (u16*)(front_gate - (DECOMP_OFFSETOF(Thread, tail.title_screen.popup.bytes.input_gate) -
+                                      DECOMP_OFFSETOF(Thread, tail.title_screen.state)));
+    u16* timer = (u16*)(front_gate - (DECOMP_OFFSETOF(Thread, tail.title_screen.popup.bytes.input_gate) -
+                                      DECOMP_OFFSETOF(Thread, tail.title_screen.timer)));
 
     /* FAKE: block boundary after the base setup keeps the field addresses off the gate base. */
     FAKE_ORDER_FENCE();

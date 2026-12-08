@@ -41,7 +41,7 @@ MATCH static void Area_ZubloSpiralRise(void) {
     pos.z = SELF(Actor)->pos.z.fixed;
     Area_ZubloDrawGlow(&pos.x, SELF(Actor)->counter << 2, 0x80, 0);
     Camera_SetMatrix(&matrix);
-    effect = (AreaSpinEffect*)AREA_WORK;
+    effect = AREA_WORK_AS(AreaSpinEffect);
     for (i = 0; i < 3; i++) {
         Area_ZubloDrawSpiral(effect);
         effect->unk_14 += 4;
@@ -77,7 +77,7 @@ MATCH static void Area_ZubloSpiralFade(void) {
     pos.z = SELF(Actor)->pos.z.fixed;
     Area_ZubloDrawGlow(&pos.x, SELF(Actor)->timer << 2, 0x80, 0);
     Camera_SetMatrix(&matrix);
-    effect = (AreaSpinEffect*)AREA_WORK;
+    effect = AREA_WORK_AS(AreaSpinEffect);
     for (i = 0; i < 3; i++) {
         Area_ZubloDrawSpiral(effect);
         effect->angle += 0x40;
@@ -173,7 +173,7 @@ MATCH static void Area_ZubloDrawSpiral(AreaSpinEffect* effect) {
 
 /* func_801F349C */
 MATCH static void Area_ZubloInitSpirals(void) {
-    AreaSpinEffect* effect = (AreaSpinEffect*)AREA_WORK;
+    AreaSpinEffect* effect = AREA_WORK_AS(AreaSpinEffect);
     u8              i;
     /* FAKE: retail reserves 0x10 frame bytes nothing in the body uses. */
     FAKE_STACK_PADS(u8, 16);

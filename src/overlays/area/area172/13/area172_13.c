@@ -21,14 +21,14 @@ MATCH static void Area_TeepoFlashUpdate(void) {
 }
 
 MATCH void func_801F2C48(void) {
-    u8*    first;
+    Actor* first;
     Actor* second;
     Actor* third;
 
-    first       = SELF(u8);
-    first[0x5F] = 0;
-    first[0x5E] = 0;
-    first[0x5D] = 0;
+    first             = SELF(Actor);
+    first->tint.rgb.b = 0;
+    first->tint.rgb.g = 0;
+    first->tint.rgb.r = 0;
 
     second        = SELF(Actor);
     second->timer = 0x5A;

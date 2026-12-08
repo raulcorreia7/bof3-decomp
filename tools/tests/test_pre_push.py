@@ -50,7 +50,7 @@ def make_repo(tmp_path: Path, base: str) -> Path:
         (repo / path).mkdir(parents=True)
     (repo / "config/kept/address_names.toml").write_text("")
     (repo / "exports/port_manifest.json").write_text(
-        '{"aliases":{},"grown_globals":[],"images":[],"schema":"bof3.port-manifest/v1","sdk_names":[]}\n'
+        '{"aliases":{},"code_trampolines":[],"grown_globals":[],"images":[],"schema":"bof3.port-manifest/v1","sdk_names":[]}\n'
     )
     (repo / "docs/subsystems.md").write_text(SUBSYSTEMS)
     (repo / "include/thing.h").write_text(base)

@@ -261,10 +261,10 @@ MATCH static s32 Fairy_StartCommu04Scene(u8* active_ui) {
 
 /* func_801F1638 */
 MATCH static void Fairy_ResumeActiveActor(void) {
-    u8* record = FAIRY_VILLAGE_ACTIVE_UI;
+    Actor* record = (Actor*)FAIRY_VILLAGE_ACTIVE_UI;
 
     SELF_SET(record);
-    record[8] = record[0x79];
+    record->direction = record->target_direction;
     Script_DispatchSelector(SELF(Actor)->direction);
 }
 

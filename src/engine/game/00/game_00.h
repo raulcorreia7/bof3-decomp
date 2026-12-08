@@ -7,6 +7,7 @@
 #define FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
 #define FAKE_DECL_GAME_REQUEST_FLAGS_VOLATILE
 #include "shared/etc.h"
+#include "sys/loader_tail.h"
 
 #include <stdio.h>
 #include "engine/actor/ops/ops.h"
@@ -52,7 +53,7 @@ ASSERT_SIZE(AreaEncounterScratch, 0x98);
 
 /* FAKE: the game images call Area_CellGetCode as s32(s16, s16) and truncate at the call; the area images pass s32 coordinates untruncated, so one prototype cannot serve both (an s16 prototype changes 11 area images). */
 #define AREA_CELL_CODE_S16(x, y) Area_CellGetCode((s16)(x), (s16)(y))
-#define GAME_TILE_RUN(index)     ((TileRuns*)g_AreaLoads[(index)])
+/* Removed TileRuns alias: use g_AreaLoads[index] (AreaLoad*) directly. */
 #define g_AreaLoads              ((void**)g_AreaLoads)
 #define g_RouteSpeedScale        ((u8*)g_RouteSpeedScale)
 
@@ -174,20 +175,6 @@ typedef struct TileRun {
 } TileRun;
 
 ASSERT_SIZE(TileRun, TILE_RUN_SIZE);
-
-typedef struct TileRuns {
-    u8       pad_00[0x14];
-    u8**     party_setups; /* 0x14; per scene: a command byte, then member ids */
-    u8       pad_18[0x14];
-    TileRun* runs; /* 0x2C */
-    u8       pad_30;
-    u8       last_run; /* 0x31 */
-} TileRuns;
-
-ASSERT_OFFSET(TileRuns, party_setups, 0x14);
-ASSERT_OFFSET(TileRuns, runs, 0x2C);
-ASSERT_OFFSET(TileRuns, last_run, 0x31);
-ASSERT_SIZE(TileRuns, 0x34);
 
 /* The party leader's field action on an actor. */
 typedef enum AreaActionStep {
@@ -319,17 +306,8 @@ extern u8             D_80146856;
 extern u8             D_80146893[]; /* 0x80146893 */
 extern u8             D_801468BE[]; /* 0x801468BE */
 extern u8             D_801468C2[]; /* 0x801468C2 */
-/* FAKE: column views of g_Actors for the spawn functions (+0x77 unk_77, +0x78 unk_78, +0x8C ext, +0x94 action_index). The member form shares one slot offset between the stores and shortens each function by 0x34 bytes. */
 extern u8             D_801468FF;
-extern u8             D_80146900[ENTITY_MAX][ACTOR_SIZE]; /* 0x80146900 */
-/* FAKE: column views of g_Actors for Actor_SpawnPartyFromRecord and Actor_SpawnFromDefRow, the only forms that match them. */
-extern u16            D_80146904[ENTITY_MAX][ACTOR_SIZE / 2];       /* Actor.unk_7C */
-extern s32            g_ActorWalkDestX[ENTITY_MAX][ACTOR_SIZE / 4]; /* Actor.walk_dest_x */
-extern s32            g_ActorWalkDestY[ENTITY_MAX][ACTOR_SIZE / 4]; /* Actor.walk_dest_y */
-extern s32            D_80146910[ENTITY_MAX][ACTOR_SIZE / 4];       /* Actor.unk_88 */
 extern u16            D_80146914;
-extern u16            D_80146918[][ACTOR_SIZE / 2];
-extern u8             D_8014691C[ENTITY_MAX][ACTOR_SIZE]; /* 0x8014691C */
 /* D_80147A58 */
 extern u16            D_801481D8;
 extern Vec3S32        D_801481E8; /* scene angle, 16.16 fixed point */
@@ -348,12 +326,11 @@ extern u8        D_80181B28[];       /* 0x80181B28 */
 /* D_80181B70 */
 extern s16       g_AreaClimbHeightOffsets[]; /* 0x80181B70 */
 extern const s32 D_80181CA8[30][2];
-extern u8        D_80181E40[];          /* 0x80181E40 */
-extern u8        D_80181E44[];          /* 0x80181E44 */
-extern u8        D_8018214C[];          /* 0x8018214C */
-extern u8        s_ScriptCopyBlock[16]; /* 0x8018216C */
+extern const ScriptList           D_80181E40[15];        /* 0x80181E40 */
+extern u8                         D_8018214C[];          /* 0x8018214C */
+extern u8                         s_ScriptCopyBlock[16]; /* 0x8018216C */
 /* D_8018217C */
-extern u8        g_AreaScriptTests; /* 0x8018217C */
+extern u8                         g_AreaScriptTests; /* 0x8018217C */
 /* D_801821C0 */
 extern ScriptVarOpCallback        g_ScriptFlowOperandHandlers[];
 extern u8                         D_8018E268[];

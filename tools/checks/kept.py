@@ -698,7 +698,7 @@ def removals(base: str, head: str) -> tuple[set[str], set[str]]:
 
 def reasons(base: str, head: str) -> dict[str, str]:
     """The text after the name of each `Removed:` and `Kept-Removed:` line of the commits in BASE..HEAD."""
-    log = git("log", "--format=%B", f"{base}..{head}", root=ROOT)
+    log = git("log", "--reverse", "--format=%B", f"{base}..{head}", root=ROOT)
     return {name: why for name, why in REASONED.findall(log)}
 
 

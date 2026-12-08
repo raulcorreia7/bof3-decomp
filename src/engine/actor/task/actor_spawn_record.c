@@ -106,8 +106,8 @@ MATCH void Actor_SpawnNoRoute(u8* script) {
     g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_width  = script[4];
     g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_height = script[5];
     g_Actors[g_ScratchPad.cells.halves[0]].message_id             = (script[0xF] | (script[0xE] << 8));
-    D_80146900[g_ScratchPad.cells.halves[0]][0]                   = script[0xB];
-    D_8014691C[g_ScratchPad.cells.halves[0]][0]                   = 0x7F;
+    g_Actors[g_ScratchPad.cells.halves[0]].move_mode              = script[0xB];
+    g_Actors[g_ScratchPad.cells.halves[0]].action_index           = 0x7F;
 
     Actor_SetOptionFlags(script + 0xD);
 
@@ -474,23 +474,23 @@ MATCH void Actor_SpawnPartyFromRecord(u8* script) {
         Party_MemberLoadSprite(script[1], script[0xF]);
         SELF(Actor)->header.flags = ACTOR_FLAG_IN_USE;
         coord_x                   = script[5] << 16;
-        slot_off                  = *counter * ACTOR_SIZE;
+        slot_off                  = *counter * sizeof(Actor);
         work                      = SELF(Actor);
         if (script[4] != 0) {
             coord_x |= COORD_HALF;
         }
-        work->pos.x.fixed             = coord_x;
-        g_ActorWalkDestX[*counter][0] = coord_x;
+        work->pos.x.fixed              = coord_x;
+        g_Actors[*counter].walk_dest_x = coord_x;
         /* FAKE: barrier pins the x store before the y loads. */
         FAKE_BARRIER();
-        g_ActorWalkDestY[*counter][0] = work->pos.y.fixed = TO_COORD(script[7]) | (script[6] != 0 ? COORD_HALF : 0);
+        g_Actors[*counter].walk_dest_y = work->pos.y.fixed = TO_COORD(script[7]) | (script[6] != 0 ? COORD_HALF : 0);
         /* FAKE: forces the counter re-read before the next shadow store. */
         FAKE_BARRIER();
-        D_80146910[*counter][0]  = 0;
-        dist                     = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
-        record                   = SELF(Actor);
-        COORD_INT(record->pos.z) = (u16)dist;
-        record->header.mode      = script[8];
+        g_Actors[*counter].best_dist_sq = 0;
+        dist                            = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
+        record                          = SELF(Actor);
+        COORD_INT(record->pos.z)        = (u16)dist;
+        record->header.mode             = script[8];
 
         SELF(Actor)->header.step                 = script[0xA];
         SELF(Actor)->direction                   = script[0] & 0xF;

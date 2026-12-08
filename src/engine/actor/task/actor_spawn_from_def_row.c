@@ -72,7 +72,7 @@ MATCH void Actor_SpawnFromDefRow(u8* script) {
     SELF(Actor)->tint.delta.g   = -0x80;
     SELF(Actor)->tint.rgb.flags = 2;
 
-    if (D_80146900[*counter][0] == 0) {
+    if (g_Actors[*counter].move_mode == 0) {
         Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0x10);
         if (COORD_FRAC(SELF(Actor)->pos.x) != 0) {
             Area_CellSetCode((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), COORD_INT(SELF(Actor)->pos.y), 0x10);

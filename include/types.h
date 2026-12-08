@@ -17,8 +17,14 @@
 
 #define DECOMP_STATIC_ASSERT(name, condition) typedef char DECOMP_JOIN(static_assertion_, name)[(condition) ? 1 : -1]
 
-/* Pointer-bearing structs grow on 64-bit hosts, so PS1 layout assertions only fire under TARGET_PSX. */
+/* Pointer-bearing structs grow on 64-bit hosts, so PS1 layout assertions and ABI typedefs only apply under TARGET_PSX. */
 #if (defined(TARGET_PSX) && TARGET_PSX) || (!defined(TARGET_PSX) && defined(MATCHING) && MATCHING) || defined(__mips__)
+#define DECOMP_PSX_ABI 1
+#else
+#define DECOMP_PSX_ABI 0
+#endif
+
+#if DECOMP_PSX_ABI
 #define ASSERT_SIZE(type, expected_size) DECOMP_STATIC_ASSERT(type, sizeof(type) == (expected_size))
 
 /* PsyQ 3.7's <stddef.h> shadows the compiler's and does not define offsetof. */
@@ -27,6 +33,32 @@
 #define ASSERT_OFFSET(type, member, expected_offset)                         \
     DECOMP_STATIC_ASSERT(DECOMP_JOIN(type, DECOMP_JOIN(_offset_, member)),   \
                          DECOMP_OFFSETOF(type, member) == (expected_offset))
+
+/* PsyQ has no boolean type; the game returns flags as an int. */
+#if !defined(__cplusplus) && !defined(__bool_true_false_are_defined) && !defined(bool)
+enum {
+    false,
+    true
+};
+
+typedef signed int bool;
+#endif
+
+/* clang-format off */
+/* PS1 MIPS GCC 2.7.2 / PsyQ 3.7 ABI: 32-bit SDK integers and pointer-sized integers are long. */
+typedef signed char        s8;
+typedef signed short       s16;
+typedef signed long        s32;
+typedef signed long long   s64;
+
+typedef unsigned char      u8;
+typedef unsigned short     u16;
+typedef unsigned long      u32;
+typedef unsigned long long u64;
+
+typedef signed long        sptr;
+typedef unsigned long      uptr;
+/* clang-format on */
 #else
 #ifndef ASSERT_SIZE
 #define ASSERT_SIZE(type, expected_size) DECOMP_STATIC_ASSERT(type, 1)
@@ -46,13 +78,10 @@
 #define ASSERT_OFFSET(type, member, expected_offset)                          \
     DECOMP_STATIC_ASSERT(DECOMP_JOIN(type, DECOMP_JOIN(_offset_, member)), 1)
 #endif
-#endif
 
-/* PsyQ has no boolean type; the game returns flags as an int. C23 and C++ define bool,
- * true and false themselves, and C99+ host builds use <stdbool.h>. */
+/* C23 and C++ define bool, true and false themselves; C99+ host builds use <stdbool.h>. */
 #if !defined(__cplusplus) && (!defined(__STDC_VERSION__) || __STDC_VERSION__ < 202311L)
-#if !(defined(TARGET_PSX) && TARGET_PSX) && !(!defined(TARGET_PSX) && defined(MATCHING) && MATCHING) && \
-    !defined(__mips__) && defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L
 #include <stdbool.h>
 #elif !defined(__bool_true_false_are_defined) && !defined(bool)
 enum {
@@ -65,21 +94,7 @@ typedef signed int bool;
 #endif
 
 /* clang-format off */
-#if (defined(TARGET_PSX) && TARGET_PSX) || (!defined(TARGET_PSX) && defined(MATCHING) && MATCHING) || defined(__mips__)
-/* PS1 MIPS GCC 2.7.2 / PsyQ 3.7 ABI: 32-bit SDK integers and pointer-sized integers are long. */
-typedef signed char        s8;
-typedef signed short       s16;
-typedef signed long        s32;
-typedef signed long long   s64;
-
-typedef unsigned char      u8;
-typedef unsigned short     u16;
-typedef unsigned long      u32;
-typedef unsigned long long u64;
-
-typedef signed long        sptr;
-typedef unsigned long      uptr;
-#elif defined(DECOMP_TYPES_HEADER)
+#if defined(DECOMP_TYPES_HEADER)
 #include DECOMP_TYPES_HEADER
 #elif !defined(DECOMP_CUSTOM_TYPES)
 #if defined(__INT8_TYPE__) && defined(__UINTPTR_TYPE__)
@@ -113,7 +128,10 @@ typedef intptr_t           sptr;
 typedef uintptr_t          uptr;
 #endif
 #endif
+/* clang-format on */
+#endif
 
+/* clang-format off */
 typedef float              f32;
 typedef double             f64;
 /* clang-format on */
@@ -128,5 +146,7 @@ DECOMP_STATIC_ASSERT(u32_width, sizeof(u32) == 4);
 DECOMP_STATIC_ASSERT(u64_width, sizeof(u64) == 8);
 DECOMP_STATIC_ASSERT(sptr_width, sizeof(sptr) == sizeof(void*));
 DECOMP_STATIC_ASSERT(uptr_width, sizeof(uptr) == sizeof(void*));
+
+#undef DECOMP_PSX_ABI
 
 #endif
