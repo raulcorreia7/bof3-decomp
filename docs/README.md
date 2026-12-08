@@ -10,6 +10,7 @@ Each page owns one part of the project.
 | [naming](naming.md)             | Name a function, global, type, value, local, parameter or member                |
 | [layout](layout.md)             | Where source, headers and symbols live, and how a header is laid out            |
 | [units](units.md)               | Translation units: the evidence and the build to the disc                       |
+| [portability](portability.md)   | `TARGET_PSX=1` vs `TARGET_PSX=0` seams, `PSX_ADDR`, types and `AVOID_UB` rules  |
 | [subsystems](subsystems.md)     | Which `src/` directories, records and headers each subsystem owns, and its debt |
 | [area-program](area-program.md) | The area image tail: the `AreaLoad` record and the sections it points to        |
 | [reproduce](reproduce.md)       | `bof3` commands that reproduce the facts of each wiki page                      |

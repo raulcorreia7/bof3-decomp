@@ -4,49 +4,101 @@
 [![C match](https://raulcorreia7.github.io/bof3-status/badge.svg)](https://raulcorreia7.github.io/bof3-status/)
 [![License: CC0 1.0](https://img.shields.io/badge/license-CC0--1.0-blue.svg)](LICENSE)
 
-A matching decompilation of *Breath of Fire III* (US, PlayStation). Each game function becomes
-readable C89 that compiles to the retail bytes with the period compiler (GCC 2.7.2 PSX with maspsx).
-The build reproduces all 428 code images of the game byte for byte.
+A byte-matching decompilation of *Breath of Fire III* (US, PlayStation, `SLUS-00422`). Every game
+function is written in readable C89 that compiles to the original retail machine code with the
+period compiler (GCC 2.7.2 PSX with `maspsx`).
 
-A function is named `TARGET@0xADDRESS`, for example `exe/slus_004_22@0x8014AA04`; the same address in
-two targets is two unrelated functions. Progress: [live status](https://raulcorreia7.github.io/bof3-status/).
+## Current status
+
+- **428 / 428** code images reproduce the retail PlayStation binaries byte for byte.
+- **0** remaining code-overlay `bin` subsegments.
+- Every translation unit also compiles cleanly as portable 64-bit C (`-DTARGET_PSX=0`), powering the
+  native PC port in [bof3-decomp-port](https://github.com/raulcorreia7/bof3-decomp-port).
+- Live function-level progress and reports: [bof3-status](https://raulcorreia7.github.io/bof3-status/).
+
+Each function is addressed as `TARGET@0xADDRESS`, for example `exe/slus_004_22@0x8014AA04`. Two
+targets can share the same address for unrelated functions.
+
+## Build and verification flow
+
+```mermaid
+flowchart LR
+    disc["Retail US Disc (SLUS-00422)"]
+    setup["make setup (extract, split, configure)"]
+    psx["CMake + Ninja (TARGET_PSX=1, GCC 2.7.2 + maspsx)"]
+    check["make check (428/428 SHA-1 match)"]
+    rebuild["make archives + make disc (887 files + 2 tracks)"]
+    native["Native 64-bit Port (TARGET_PSX=0, portable C)"]
+
+    disc --> setup --> psx --> check --> rebuild
+    psx -. "same C source" .-> native
+```
+
+## Two build modes: `TARGET_PSX=1` vs `TARGET_PSX=0`
+
+Game source files stay plain C89 without `#ifdef` clutter. All compiler and platform seams live in
+three headers (`include/psx/mem.h`, `include/types.h`, and `include/match/match.h`):
+
+- **`-DTARGET_PSX=1` (matching PS1 build):** Compiles with GCC 2.7.2 PSX (`USE_ASM=1`, matching
+  helpers active) to reproduce all 428 retail PS1 binaries byte for byte.
+- **`-DTARGET_PSX=0` (portable 64-bit build):** Compiles with modern GCC or Clang (`USE_ASM=0`,
+  `AVOID_UB=1` enabled automatically, matching helpers inert) for native 64-bit hosts without
+  modifying game source files.
+
+See [docs/portability.md](docs/portability.md) for the memory, type, and `AVOID_UB` rules.
 
 ## Requirements
 
-Linux x86_64; on Windows use WSL2. Install `git`, `curl`, `tar`, `unzip`, `7z`, Python 3.12 or
-later, [`uv`](https://docs.astral.sh/uv/), Rust with a C compiler and, for `format`,
-[`dprint`](https://dprint.dev/) 0.64.3. `tools/setup.sh --check` lists what is missing. The script
-downloads GCC 2.7.2 PSX, maspsx, MIPS binutils and PsyQ 3.7 (each checked by SHA-256) and installs
-Ninja, clang-format and Ruff, pinned by `uv.lock`, into `.venv`
-([host tools](docs/toolchain.md#host-tools)).
+- **OS:** Linux `x86_64` (use WSL2 on Windows).
+- **Host tools:** `git`, `curl`, `tar`, `unzip`, `7z`, Python 3.12+,
+  [`uv`](https://docs.astral.sh/uv/), Rust (`cargo`) with a C compiler, CMake 3.24+, and
+  [`dprint`](https://dprint.dev/) for Markdown/TOML/JSON formatting. Run `make doctor` (or
+  `tools/setup.sh --check`) to see what is missing.
+- **Game disc:** Your own dump of the US PlayStation release (`SLUS-00422`): a `.cue` sheet and two
+  `.bin` tracks placed in `inputs/external/` ([sizes and hashes](inputs/README.md)).
 
-The disc is a dump of the US release, serial `SLUS-00422`: a CUE sheet and two BIN tracks in
-`inputs/external/` ([sizes and hashes](inputs/README.md)). Without a disc you can edit code and docs
-and run the disc-free checks ([without a disc](docs/toolchain.md#without-a-disc)).
+`make setup` downloads GCC 2.7.2 PSX, `maspsx`, MIPS binutils, and PsyQ 3.7 (each verified by
+SHA-256) and installs pinned Ninja, `clang-format`, and `ruff` into `.venv`
+([host tools](docs/toolchain.md#host-tools)). Without a disc, you can still edit code or docs and
+run the disc-free checks ([without a disc](docs/toolchain.md#without-a-disc)).
 
 ## Commands
 
-`make help` lists them. Each wraps a CMake target or a script; CMake + Ninja stays the build graph
-(`cmake --build build/cmake --target <name>` does the same without make). `make check-<image>` checks one
-image, for example `check-exe+slus_004_22`; `make match FUNC=exe/slus_004_22@0x8015C9CC` compares one function.
+`make help` lists every target. Each target is a thin wrapper over CMake + Ninja or a script in
+`tools/` (`cmake --build build/cmake --target <name>` works without `make`):
 
-From a disc to a matching disc: `make setup`, `make check` (428 images match), `make archives`,
-`make disc` (all 887 files and both tracks match). `make archives` and `make disc` need the `bof3`
-command (`make -C tools/bof3-tools build`, or set `BOF3_CLI`). Run `cmake -G Ninja -B build/cmake -S .`
-again after a header or marker change.
+| Command               | What it does                                                            |
+| --------------------- | ----------------------------------------------------------------------- |
+| `make doctor`         | Check required host tools and report anything missing                   |
+| `make setup`          | Install toolchains, extract the disc, and configure CMake + Ninja       |
+| `make check`          | Build all 428 code images and verify every SHA-1 against retail         |
+| `make check-<image>`  | Build and verify one image (for example `make check-exe+slus_004_22`)   |
+| `make match FUNC=...` | Compare one function against retail (`FUNC=exe/slus_004_22@0x8015C9CC`) |
+| `make archives`       | Repack every EMI archive with the built images in place                 |
+| `make disc`           | Rebuild the full disc image and verify all 887 files and both tracks    |
+| `make test`           | Run Python tool tests via `ctest`                                       |
+| `make format`         | Format C, Python, TOML, and Markdown (`CHECK=1` to verify only)         |
+| `make gate`           | Run the full pre-push verification suite                                |
 
-The repository holds no disc image, executable, audio or other game media and no SDK object. Setup
-keeps everything under `build/`, `inputs/` and `toolchains/`, which Git ignores; never commit or
-share those files ([third-party tools](third_party/README.md)).
+`make archives` and `make disc` need the `bof3` CLI (`make -C tools/bof3-tools build`, or set
+`BOF3_CLI`). Re-run `cmake -G Ninja -B build/cmake -S .` after adding or removing headers or
+markers.
 
-## Next
+The repository contains no disc image, game executable, media, or SDK objects. Everything generated
+lives under `build/`, `inputs/`, and `toolchains/`, which Git ignores. Never commit or share those
+files ([third-party tools](third_party/README.md)).
 
-- [Your first match](CONTRIBUTING.md#your-first-match): find a function, match it, open a pull request.
-- [Documentation](docs/README.md): toolchain, matching, naming, layout and the rest.
-- [Tools](tools/README.md): every routine task as one command.
+## Next steps
+
+- [Contributing](CONTRIBUTING.md#your-first-match): build, inspect a function, and open a pull
+  request.
+- [Documentation index](docs/README.md): toolchain, matching, naming, layout, portability, and
+  subsystems.
+- [Tools reference](tools/README.md): routine commands and CMake targets.
 
 ## License
 
-[CC0 1.0](LICENSE) for what contributors wrote, to the extent they own the rights. *Breath of Fire
-III* belongs to Capcom; this project claims no rights over Capcom's code, data or marks. The PsyQ
-headers in `include/psyq/` are Sony's, included unmodified for interoperability. See [NOTICE](NOTICE).
+[CC0 1.0](LICENSE) for contributor-written code, to the extent contributors own the rights. *Breath
+of Fire III* belongs to Capcom; this project claims no rights over Capcom's code, data, or marks.
+The PsyQ headers in `include/psyq/` are Sony's, included unmodified for interoperability. See
+[NOTICE](NOTICE).

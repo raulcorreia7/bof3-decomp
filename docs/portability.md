@@ -1,8 +1,10 @@
 # Portability seams
 
-Game source reads like 1997 C: no conditional compilation, no platform or compiler knowledge. Every difference between the
-1997 compiler on a PS1 and a modern compiler on any host lives in three headers. Each macro there has a matching form
-(token-identical to the plain code, so bytes cannot move) and a portable form a port defines before the include.
+Game source reads like 1997 C: no conditional compilation, no platform or compiler knowledge. Every
+difference between the 1997 compiler on a PS1 and a modern 64-bit compiler lives in three headers.
+All 428 code images (with 0 remaining code-overlay `bin` subsegments) compile cleanly in both modes.
+Each macro in those headers has a matching form (token-identical to the plain code, so bytes cannot
+move) and a portable form a port defines before the include.
 
 | Seam     | Header                  | Vocabulary                                                                                                                                    |
 | -------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
