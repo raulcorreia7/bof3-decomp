@@ -43,6 +43,7 @@ C_COMMENT_RE = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
 RESIDENT_IMAGES = frozenset({"exe/slus_004_22", "emi/etc/game/00"})
 DEFAULT_OUTPUT = Path("exports/port_manifest.json")
 SCHEMA_VERSION = "bof3.port-manifest/v1"
+SCHEMA_VERSION_NUM = 2
 
 _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     # name -> (c_type, ps1_size_fallback, owning_target)
@@ -387,6 +388,184 @@ _MESSAGE_STATE_OFFSETS: dict[int, str] = {
     0x2E: "panel_placement",
     0x2F: "pad_2F",
 }
+
+_SCRATCH_PAD_OFFSETS: dict[int, str] = {
+    0x00: "cells.bytes[0]",
+    0x10: "area_load_record",
+    0x14: "vectors[0].vx",
+    0x34: "screen[0]",
+    0x38: "emit_extent",
+    0x3A: "emit_mode",
+    0x3C: "unk_3C[0]",
+    0x40: "rim_screen.xy[0]",
+    0x44: "self",
+    0x48: "unk_48[0]",
+}
+
+_THREAD_OFFSETS: dict[int, str] = {
+    0x00: "state",
+    0x04: "entry",
+    0x50: "tail.game_entry.state",
+    0x52: "tail.game_entry.substate",
+    0x70: "tail.game_entry.request",
+}
+
+_AREA_MAP_OFFSETS: dict[int, str] = {
+    0x00: "cell_codes",
+    0x04: "tile_origin_x",
+    0x06: "tile_origin_y",
+    0x08: "grid_column",
+    0x0A: "grid_row",
+}
+
+_GROWN_ELEM_OFFSETS: dict[str, dict[int, str]] = {
+    "g_ScratchPad": _SCRATCH_PAD_OFFSETS,
+    "g_AreaCellPacketLists": {0x00: "head", 0x04: "tail"},
+    "g_SysThreads": _THREAD_OFFSETS,
+    "g_ScrollActor": {
+        **{off: f"base.{name}" for off, name in _ACTOR_BASE_OFFSETS.items()},
+        **_SCROLL_SCRIPT_OFFSETS,
+    },
+    "g_SpawnedActors": _SPAWNED_ACTOR_OFFSETS,
+    "g_Game": {
+        **{
+            m_idx * 0x140 + off: f"members[{m_idx}].{name}"
+            for m_idx in range(3)
+            for off, name in _PARTY_MEMBER_OFFSETS.items()
+        },
+        **_GAME_TAIL_OFFSETS,
+    },
+    "g_Battle": _BATTLE_STATE_OFFSETS,
+    "g_Actors": {**_ACTOR_BASE_OFFSETS, **_ACTOR_TAIL_OFFSETS},
+    "D_80147CFC": {0x00: "actor", 0x04: "z", 0x06: "tagged_z", 0x08: "work"},
+    "g_UIPanelTasks": _PANEL_TASK_OFFSETS,
+    "g_UIMessageState": _MESSAGE_STATE_OFFSETS,
+    "g_AreaMap": _AREA_MAP_OFFSETS,
+    "D_80181E40": {0x00: "list", 0x04: "count"},
+}
+
+_ARRAY_DIM_RE = re.compile(r"\[([^\]]+)\]")
+
+
+def _classify_grown_type(c_type: str, ps1_size: int) -> tuple[str, list[int], int]:
+    """Classify a grown global C type into ``(kind, dims, elem_size)``."""
+    raw_dims = _ARRAY_DIM_RE.findall(c_type)
+    base = _ARRAY_DIM_RE.sub("", c_type).strip()
+    dims: list[int] = []
+    for d in raw_dims:
+        if d.strip().isdigit():
+            dims.append(int(d.strip()))
+    total_elems = 1
+    for d in dims:
+        total_elems *= d
+    is_ptr_base = "*" in base or base.endswith("Callback") or base == "sptr"
+    if not raw_dims:
+        if is_ptr_base:
+            return "ptr", [], 4
+        return "struct", [], ps1_size
+    if base in ("u8", "s8", "char") and not is_ptr_base:
+        return "bytes", dims if dims else [ps1_size], 1
+    if is_ptr_base:
+        return "ptr_array", dims, 4
+    elem_size = ps1_size // total_elems if total_elems else ps1_size
+    return "struct_array", dims, elem_size
+
+
+def _grown_struct_layouts(
+    grown_globals: list[dict[str, object]],
+    aliases: dict[str, dict[str, object]],
+) -> dict[str, dict[str, object]]:
+    """Build complete subfield layout metadata for every grown global."""
+    aliases_by_parent: dict[str, list[tuple[int, str]]] = {}
+    for entry in aliases.values():
+        parent = str(entry.get("parent", ""))
+        if not parent:
+            continue
+        aliases_by_parent.setdefault(parent, []).append(
+            (int(entry["addr"]), str(entry["field"]))  # type: ignore[arg-type]
+        )
+
+    out: dict[str, dict[str, object]] = {}
+    for g in grown_globals:
+        name = str(g["name"])
+        addr = int(g["addr"])  # type: ignore[arg-type]
+        size = int(g["size"])  # type: ignore[arg-type]
+        c_type = str(g["type"])
+        owner = _GROWN_GLOBAL_SPECS.get(name, ("", 0, ""))[2]
+        kind, dims, elem_size = _classify_grown_type(c_type, size)
+        field_map: dict[int, str] = dict(_GROWN_ELEM_OFFSETS.get(name, {}))
+        if kind == "struct":
+            prefix = f"{name}."
+            for a_addr, a_field in sorted(aliases_by_parent.get(name, ())):
+                off = a_addr - addr
+                if 0 <= off < size and a_field.startswith(prefix):
+                    field_map.setdefault(off, a_field[len(prefix) :])
+        fields = [[off, expr] for off, expr in sorted(field_map.items())]
+        out[name] = {
+            "addr": addr,
+            "dims": dims,
+            "elem_size": elem_size,
+            "fields": fields,
+            "kind": kind,
+            "owner": owner,
+            "size": size,
+            "type": c_type,
+        }
+    return out
+
+
+def _data_only_overlays(images: list[dict[str, object]]) -> list[dict[str, object]]:
+    """Return sorted descriptors for every overlay with zero functions."""
+    out: list[dict[str, object]] = []
+    for img in images:
+        if img["funcs"]:  # type: ignore[index]
+            continue
+        code = img["code"]  # type: ignore[index]
+        out.append(
+            {
+                "disc_id": img["disc_id"],
+                "has_c_units": bool(img["units"]),
+                "id": img["id"],
+                "load": img["load"],
+                "module_id": img["module_id"],
+                "size": int(code[1]) - int(code[0]),  # type: ignore[index]
+            }
+        )
+    return sorted(out, key=lambda r: str(r["id"]))
+
+
+def _overlay_slots(
+    images: list[dict[str, object]],
+) -> dict[str, list[dict[str, object]]]:
+    """Group non-resident overlays by PS1 load address for static slot-table emission."""
+    grouped: dict[int, list[dict[str, object]]] = {}
+    for img in images:
+        img_id = str(img["id"])
+        if img_id in RESIDENT_IMAGES:
+            continue
+        load = int(img["load"])  # type: ignore[arg-type]
+        code = img["code"]  # type: ignore[index]
+        grouped.setdefault(load, []).append(
+            {
+                "data_only": not bool(img["funcs"]),
+                "disc_id": img["disc_id"],
+                "id": img_id,
+                "module_id": img["module_id"],
+                "size": int(code[1]) - int(code[0]),  # type: ignore[index]
+            }
+        )
+    out: dict[str, list[dict[str, object]]] = {}
+    for load in sorted(grouped):
+        rows = sorted(
+            grouped[load],
+            key=lambda r: (
+                r["module_id"] is None,
+                int(r["module_id"]) if r["module_id"] is not None else 0,  # type: ignore[arg-type]
+                str(r["id"]),
+            ),
+        )
+        out[f"0x{load:08X}"] = rows
+    return out
 
 
 def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
@@ -1189,13 +1368,19 @@ def build_manifest(root: Path) -> dict[str, object]:
             ]
             merged.extend(ext_imports)
             img["imports"] = sorted(merged, key=lambda r: (int(r[0]), str(r[1])))
+    aliases = _aliases(root, tables)
+    grown_globals = _grown_globals(tables)
     return {
         "addr_data_symbols": _addr_data_symbols(root),
-        "aliases": _aliases(root, tables),
+        "aliases": aliases,
         "code_trampolines": _code_trampolines(root, trampoline_funcs),
-        "grown_globals": _grown_globals(tables),
+        "data_only_overlays": _data_only_overlays(images),
+        "grown_globals": grown_globals,
+        "grown_struct_layouts": _grown_struct_layouts(grown_globals, aliases),
         "images": images,
+        "overlay_slots": _overlay_slots(images),
         "schema": SCHEMA_VERSION,
+        "schema_version": SCHEMA_VERSION_NUM,
         "sdk_names": _sdk_names(root),
     }
 

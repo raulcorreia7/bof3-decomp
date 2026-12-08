@@ -148,3 +148,37 @@ def test_committed_manifest_size_multiline_and_module_ids() -> None:
         seen[key] = img["id"]
     assert code_emis >= 405
     assert data == build_manifest(ROOT)
+
+
+def test_manifest_schema_v2_sections() -> None:
+    data = json.loads((ROOT / DEFAULT_OUTPUT).read_text())
+    assert data["schema_version"] == 2
+    assert data["schema"] == "bof3.port-manifest/v1"
+
+    # data_only_overlays matches every image with zero functions.
+    expected_data_only = sorted(img["id"] for img in data["images"] if not img["funcs"])
+    got_data_only = [row["id"] for row in data["data_only_overlays"]]
+    assert got_data_only == expected_data_only
+    assert len(got_data_only) >= 20
+
+    # overlay_slots covers every non-resident image exactly once.
+    slot_ids = [row["id"] for rows in data["overlay_slots"].values() for row in rows]
+    expected_non_resident = sorted(
+        img["id"]
+        for img in data["images"]
+        if img["id"] not in ("exe/slus_004_22", "emi/etc/game/00")
+    )
+    assert sorted(slot_ids) == expected_non_resident
+
+    # grown_struct_layouts covers every grown_globals entry with kind/dims/elem_size/owner/fields.
+    layouts = data["grown_struct_layouts"]
+    assert set(layouts) == {row["name"] for row in data["grown_globals"]}
+    assert layouts["g_Battle"]["kind"] == "struct"
+    assert layouts["g_Battle"]["elem_size"] == 0xFC
+    assert len(layouts["g_Battle"]["fields"]) >= 50
+    assert layouts["g_Actors"]["kind"] == "struct_array"
+    assert layouts["g_Actors"]["dims"] == [34]
+    assert layouts["g_Actors"]["elem_size"] == 0x98
+    assert layouts["g_AreaDrawActors"]["kind"] == "ptr_array"
+    assert layouts["g_AreaDrawActors"]["dims"] == [30]
+    assert layouts["g_SysCurrentThread"]["kind"] == "ptr"

@@ -842,7 +842,8 @@ MATCH bool SND_BGMRequest(s32 bgm_id) {
     /* Byte-offset form: a plain array index spills the address pseudo and leaves an unused 8-byte frame slot that retail does not have. */
     current  = g_SaveData.snd_bgm_id;
     track_id = *(u16*)((u8*)g_BGMTracks + ((bgm_id & BYTE_MASK) << 2));
-    if ((track_id != *(u16*)((u8*)g_BGMTracks + (current << 2))) || (current == GAME_NONE)) {
+    if ((PORT(current != GAME_NONE&&) track_id != *(u16*)((u8*)g_BGMTracks + (current << 2))) ||
+        (current == GAME_NONE)) {
         EMI_ArchiveLoad(track_id);
         return 1;
     }
