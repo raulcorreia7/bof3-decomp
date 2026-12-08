@@ -253,7 +253,7 @@ MATCH static u8 Area_TestEventTrigger(s32 x, s32 y) {
     return 0;
 }
 
-MATCH static void func_801F4168(void) {
+MATCH void func_801F4168(void) {
     Scene_StartEvent(0x1F, 0xA);
 }
 

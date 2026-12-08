@@ -358,56 +358,6 @@ extern FloorDamageColors          g_PartyFloorDamageColors;
 extern FloorDamages               g_PartyFloorDamages;
 /* D_80196014 */
 extern PaletteColors              g_PartyDamageColors;
-extern u8                         D_801F1294; /* 0x801F1294 */
-extern u8                         D_801F12C8; /* 0x801F12C8 */
-extern u8                         D_801F1318; /* 0x801F1318 */
-extern u8                         D_801F13B8; /* 0x801F13B8 */
-extern u8                         D_801F1444; /* 0x801F1444 */
-extern u8                         D_801F1484; /* 0x801F1484 */
-extern u8                         D_801F14C4; /* 0x801F14C4 */
-extern u8                         D_801F14F8; /* 0x801F14F8 */
-extern u8                         D_801F1538; /* 0x801F1538 */
-extern u8                         D_801F1578; /* 0x801F1578 */
-extern u8                         D_801F15B8; /* 0x801F15B8 */
-extern u8                         D_801F15F8; /* 0x801F15F8 */
-extern u8                         D_801F2C68; /* 0x801F2C68 */
-extern u8                         D_801F2D28; /* 0x801F2D28 */
-extern u8                         D_801F2D38; /* 0x801F2D38 */
-extern u8                         D_801F2D48; /* 0x801F2D48 */
-extern u8                         D_801F2D50; /* 0x801F2D50 */
-extern u8                         D_801F2D70; /* 0x801F2D70 */
-extern u8                         D_801F2DA0; /* 0x801F2DA0 */
-extern u8                         D_801F2DA8; /* 0x801F2DA8 */
-extern u8                         D_801F2DC4; /* 0x801F2DC4 */
-extern u8                         D_801F2DE0; /* 0x801F2DE0 */
-extern u8                         D_801F2E68; /* 0x801F2E68 */
-extern u8                         D_801F2E94; /* 0x801F2E94 */
-extern u8                         D_801F2F08; /* 0x801F2F08 */
-extern u8                         D_801F2F34; /* 0x801F2F34 */
-extern u8                         D_801F3140; /* 0x801F3140 */
-extern u8                         D_801F3184; /* 0x801F3184 */
-extern u8                         D_801F346C; /* 0x801F346C */
-extern u8                         D_801F35BC; /* 0x801F35BC */
-extern u8                         D_801F3A34; /* 0x801F3A34 */
-extern u8                         D_801F3AA4; /* 0x801F3AA4 */
-extern u8                         D_801F3ADC; /* 0x801F3ADC */
-extern u8                         D_801F3B20; /* 0x801F3B20 */
-extern u8                         D_801F3B9C; /* 0x801F3B9C */
-extern u8                         D_801F3BEC; /* 0x801F3BEC */
-extern u8                         D_801F3C9C; /* 0x801F3C9C */
-extern u8                         D_801F3E00; /* 0x801F3E00 */
-extern u8                         D_801F3F24; /* 0x801F3F24 */
-extern u8                         D_801F3F48; /* 0x801F3F48 */
-extern u8                         D_801F3F70; /* 0x801F3F70 */
-extern u8                         D_801F3FF4; /* 0x801F3FF4 */
-extern u8                         D_801F4168; /* 0x801F4168 */
-extern u8                         D_801F4230; /* 0x801F4230 */
-extern u8                         D_801F4250; /* 0x801F4250 */
-extern u8                         D_801F4288; /* 0x801F4288 */
-extern u8                         D_801F439C; /* 0x801F439C */
-extern u8                         D_801F4594; /* 0x801F4594 */
-extern u8                         D_801F45E4; /* 0x801F45E4 */
-extern u8                         D_801F4674; /* 0x801F4674 */
 extern u8                         D_801F4C48; /* 0x801F4C48 */
 extern u8                         D_801F4CC8; /* 0x801F4CC8 */
 extern u8                         D_801F4D04; /* 0x801F4D04 */
@@ -416,13 +366,7 @@ extern u8                         D_801F4DA0; /* 0x801F4DA0 */
 extern u8                         D_801F4DA4; /* 0x801F4DA4 */
 extern u8                         D_801F4DD4; /* 0x801F4DD4 */
 extern u8                         D_801F4DE0; /* 0x801F4DE0 */
-extern u8                         D_801F5698; /* 0x801F5698 */
-extern u8                         D_801F56E0; /* 0x801F56E0 */
-extern u8                         D_801F5708; /* 0x801F5708 */
-extern u8                         D_801F58F4; /* 0x801F58F4 */
 extern u8                         D_801F591C; /* 0x801F591C */
-extern u8                         D_801F599C; /* 0x801F599C */
-extern u8                         D_801F5EBC; /* 0x801F5EBC */
 extern u8                         D_801F64E8; /* 0x801F64E8 */
 extern u8                         D_801F6D80; /* 0x801F6D80 */
 extern u8                         D_801F6D84; /* 0x801F6D84 */
@@ -813,6 +757,61 @@ void  Fishing_RunShopStep(void);
 void  Fishing_RunSceneFrame(void);
 void  func_801E3E88(void);
 s32   func_801F2C04(void);
+void  func_801F1294(void);
+void  func_801F12C8(void);
+void  func_801F1318(void);
+void  func_801F13B8(void);
+void  func_801F1444(void);
+void  func_801F1484(void);
+void  func_801F14C4(void);
+void  func_801F14F8(void);
+void  func_801F1538(void);
+void  func_801F1578(void);
+void  func_801F15B8(void);
+void  func_801F15F8(void);
+void  func_801F2C68(void);
+void  func_801F2D28(void);
+void  func_801F2D38(void);
+void  func_801F2D48(void);
+void  func_801F2D50(void);
+void  func_801F2D70(void);
+void  func_801F2DA0(void);
+void  func_801F2DA8(void);
+void  func_801F2DC4(void);
+void  func_801F2DE0(void);
+void  func_801F2E68(void);
+void  func_801F2E94(void);
+void  func_801F2F08(void);
+void  func_801F2F34(void);
+void  func_801F3140(void);
+void  func_801F3184(void);
+void  func_801F346C(void);
+void  func_801F35BC(void);
+void  func_801F3A34(void);
+void  func_801F3AA4(void);
+void  func_801F3ADC(void);
+void  func_801F3B20(void);
+void  func_801F3B9C(void);
+void  func_801F3BEC(void);
+void  func_801F3C9C(void);
+void  func_801F3E00(void);
+void  func_801F3F24(void);
+void  func_801F3F48(void);
+void  func_801F3F70(void);
+void  func_801F3FF4(void);
+void  func_801F4168(void);
+void  func_801F4230(void);
+void  func_801F4250(void);
+void  func_801F4288(void);
+void  func_801F439C(void);
+void  func_801F4594(void);
+void  func_801F4674(void);
+void  func_801F5698(void);
+void  func_801F56E0(void);
+void  func_801F5708(void);
+void  func_801F58F4(void);
+void  func_801F599C(void);
+void  func_801F5EBC(void);
 void  func_801F2C18(void);
 void  func_801F2C1C(void);
 void  func_801F2C30(void);

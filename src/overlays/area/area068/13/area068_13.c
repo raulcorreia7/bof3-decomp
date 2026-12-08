@@ -460,7 +460,7 @@ MATCH void func_801F3B5C(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_SlideActorStep.inc.c"
 
-MATCH static void func_801F3B9C(void) {
+MATCH void func_801F3B9C(void) {
     AREA_SLIDE_ACTOR_STEP(D_801F4DD4);
 }
 
@@ -517,7 +517,7 @@ MATCH static void Area_ClaimPartySlot2Type3(void) {
     Area_ClaimPartyActor(2, D_801F406C, 3);
 }
 
-MATCH static s32 func_801F3F48(void) {
+MATCH s32 func_801F3F48(void) {
     /* CLEANUP: the shift-and-subtract run is GCC's exact division of the pointer difference, so
      * the readable form is the actor index g_ScriptActor - g_Actors (the same as in
      * area059 func_801F2F34). */

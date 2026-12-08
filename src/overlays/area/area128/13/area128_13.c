@@ -113,7 +113,7 @@ MATCH void func_801F30BC(void) {
     }
 }
 
-MATCH static void func_801F3184(void* entity) {
+MATCH void func_801F3184(void* entity) {
     Actor* actor;
 
     actor = entity;
