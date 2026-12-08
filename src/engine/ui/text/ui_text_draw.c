@@ -78,12 +78,14 @@ MATCH u8* UI_TextDrawGlyphs(u8 palette, u8 byte_count, u8* text) {
                 break;
         }
         str++;
+    } while (
 #ifdef AVOID_UB
         /* Retail reads *str after str++ before checking --count != 0, reading 1 byte past fixed-length labels like NameEntryLabels.start. */
-    } while ((--count & BYTE_MASK) != 0 && *str != STRING_END);
+        (--count & BYTE_MASK) != 0 && *str != STRING_END
 #else
-    } while (*str != STRING_END && (--count & BYTE_MASK) != 0);
+        *str != STRING_END && (--count & BYTE_MASK) != 0
 #endif
+    );
     return str + 1;
 }
 

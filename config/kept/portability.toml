@@ -43,6 +43,12 @@ count = 1
 reason = "UI_ListDrawScrollbar divides by total even when total == 0 because MIPS div does not trap on zero"
 
 [[kept]]
+file = "src/engine/ui/text/ui_text_draw.c"
+kind = "avoid-ub"
+count = 2
+reason = "UI_TextDrawGlyphs and UI_TextDrawString read *str after str++ before checking the byte count, reading 1 byte past fixed-length labels"
+
+[[kept]]
 file = "src/overlays/scenario/scena11/00/scene_frame.c"
 kind = "avoid-ub"
 count = 1
