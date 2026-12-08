@@ -545,7 +545,7 @@ MATCH static void Shop_DrawSortWindow(MenuPanelTask* panel) {
     u8*  count;
     s16  row;
 
-    count = &D_801E5F0C;
+    count = &g_ShopLabelData.count;
 
     UI_WindowDraw(((u16)panel->pos.vx + 3), ((u16)panel->pos.vy + 3), 101, *count * 16 + 25, UI_WINDOW_STYLE_PLAIN,
                   g_SaveData.window_style);
@@ -578,7 +578,7 @@ MATCH static void Shop_DrawSortWindow(MenuPanelTask* panel) {
             UI_SpriteDrawRun((u16)panel->pos.vx, ((u16)panel->pos.vy + (i * 2 + 4) * 8), g_MenuSortRowFrame,
                              UI_SPRITE_ALT_PAGE);
             i++;
-        } while (i < D_801E5F0C);
+        } while (i < g_ShopLabelData.count);
     }
     row = i * 0x10 + 0x18;
     UI_SpriteDrawRun((u16)panel->pos.vx, ((u16)panel->pos.vy + row), g_MenuSortWindowFooter, UI_SPRITE_ALT_PAGE);

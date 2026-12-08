@@ -7,28 +7,6 @@ static void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index, s32 s
 static void Menu_DrawConfigLabels(u16 x, s32 y, s32 group, s32 selected, s32 mode);
 static void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags);
 
-/* The config rows' option labels, then the button-row table and the six caption rows (a length byte, then the text). */
-static char s_ConfigLabelMsgSpeed[12]   = "Msg" T_SP "Speed";
-static char s_ConfigLabelWindowClr[12]  = "Window" T_SP "Clr";
-static char s_ConfigLabelBackground[12] = "Background";
-static char s_ConfigLabelSound[8]       = "Sound";
-static char s_ConfigLabelAutorun[]      = "Autorun";
-static char s_ConfigLabelController[12] = "Controller";
-static u8   s_ConfigButtonRows[8]       = {0, 1, 6, 2, 3, 4, 0, 0};
-static char s_ConfigCaptionRows[6][21]  = {"\x05"
-                                           "Speak",
-                                           "\x04"
-                                           "Move",
-                                           "\x06"
-                                           "Action",
-                                           "\x04"
-                                           "Menu",
-                                           "\x04"
-                                           "View",
-                                           "\x06"
-                                           "Change"};
-static u8   s_ConfigRowFlags[8]         = {0x0C, 0x0C, 0x0E, 0x09, 0x08, 0x0C, 0x0C, 0x00};
-
 /* func_801E2668 */
 MATCH void Menu_DrawConfigCommandRow(s32 icon_type, s32 icon_x, s32 icon_y) {
     Menu_DrawCommandRow(icon_x, icon_y, 6, icon_type & BYTE_MASK, g_SaveData.window_style);
@@ -100,12 +78,12 @@ MATCH static void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index,
     s16       line_x;
     LINE_F2*  line;
 
-    work.fields.msg_speed    = D_801D0DE0;
-    work.fields.window_color = D_801D0DEC;
-    work.fields.background   = D_801D0DF8;
-    work.fields.sound        = D_801D0E04;
-    work.fields.autorun      = D_801D0E0C;
-    work.fields.controller   = D_801D0E14;
+    work.fields.msg_speed    = *(const MenuConfigMediumLabel*)g_ConfigLabelMsgSpeed;
+    work.fields.window_color = *(const MenuConfigLongLabel*)g_ConfigLabelWindowClr;
+    work.fields.background   = *(const MenuConfigLongLabel*)g_ConfigLabelBackground;
+    work.fields.sound        = *(const MenuConfigShortLabel*)g_ConfigLabelSound;
+    work.fields.autorun      = *(const MenuConfigAutorunLabel*)g_ConfigLabelAutorun;
+    work.fields.controller   = *(const MenuConfigLongLabel*)g_ConfigLabelController;
     work.fields.all.text[0]  = (char*)&work.fields.msg_speed;
     work.fields.all.text[1]  = (char*)&work.fields.window_color;
     work.fields.all.text[2]  = (char*)&work.fields.background;
@@ -162,7 +140,7 @@ MATCH void Menu_DrawButtonConfigWindow(s16 x, s32 y) {
     s32  row_y;
     s32  i;
 
-    memcpy(data, D_801D0E20, sizeof(data));
+    memcpy(data, g_ConfigButtonRows, sizeof(data));
     Menu_DrawWindowFrame(x, y, 12, 15);
     i          = 0;
     row_y      = y + 6;
@@ -190,9 +168,9 @@ MATCH static void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     u8            icon;
     s32           text_left;
 
-    table = D_801D0E28;
+    table = *(const MenuPanelRows*)g_ConfigCaptionRows;
     /* Retail copies the unused attribute tail and sizes its frame with it. */
-    tail  = D_801D0EA8;
+    tail  = *(const MenuPanelTail*)g_ConfigRowFlags;
     index = row_index & BYTE_MASK;
     /* FAKE: a second name for the row pointer reorders the allocator's pseudo numbers. */
     row   = (entry = table.rows[index]);
@@ -250,3 +228,33 @@ MATCH static void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags
         Menu_DrawPanelIcon(caption_x + 0x11, y, 8, 2, GetClut(0, STAGE_PALETTE_Y) & HALF_MASK, 128);
     }
 }
+
+/* D_801D0DE0 */
+char g_ConfigLabelMsgSpeed[12]   = "Msg" T_SP "Speed";
+/* D_801D0DEC */
+char g_ConfigLabelWindowClr[12]  = "Window" T_SP "Clr";
+/* D_801D0DF8 */
+char g_ConfigLabelBackground[12] = "Background";
+/* D_801D0E04 */
+char g_ConfigLabelSound[8]       = "Sound";
+/* D_801D0E0C */
+char g_ConfigLabelAutorun[]      = "Autorun";
+/* D_801D0E14 */
+char g_ConfigLabelController[12] = "Controller";
+/* D_801D0E20 */
+u8   g_ConfigButtonRows[8]       = {0, 1, 6, 2, 3, 4, 0, 0};
+/* D_801D0E28 */
+char g_ConfigCaptionRows[6][21]  = {"\x05"
+                                    "Speak",
+                                    "\x04"
+                                    "Move",
+                                    "\x06"
+                                    "Action",
+                                    "\x04"
+                                    "Menu",
+                                    "\x04"
+                                    "View",
+                                    "\x06"
+                                    "Change"};
+/* D_801D0EA8 */
+u8   g_ConfigRowFlags[8]         = {0x0C, 0x0C, 0x0E, 0x09, 0x08, 0x0C, 0x0C, 0x00};

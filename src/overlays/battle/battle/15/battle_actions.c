@@ -2,6 +2,7 @@
 #include "battle_15.h"
 
 static u8   Battle_PickRandomPartySlot(u8 excluded_slot);
+static u8   Battle_PickRandomTarget(u8 excluded_slot);
 static void func_800AB570(s32 battler_index);
 static bool func_800AB470(u8 battler_index);
 static bool func_800AB4BC(s32 type_index);
@@ -209,7 +210,7 @@ after_retarget:
                         *battle_flags = battler;
                     }
                 } else if (g_Battle.living_enemy_count != 1) {
-                    g_Battle.target_selector = func_800AB760(turn->command.target);
+                    g_Battle.target_selector = Battle_PickRandomTarget(turn->command.target);
                 } else {
                     g_Battle.target_selector = Battle_TargetNext(turn->command.target);
                 }

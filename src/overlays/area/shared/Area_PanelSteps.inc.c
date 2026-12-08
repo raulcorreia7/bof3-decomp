@@ -3,15 +3,15 @@
 
 /* func_801F3750 (area016, area045) */
 MATCH void func_801F3750(void) {
-    AREA_RAISE_HUD_BANNER_BODY(func_801F40C4);
+    AREA_RAISE_HUD_BANNER_BODY(Area_DrawHUDValue);
 }
 
 /* func_801F3828 (area016, area045) */
 MATCH void func_801F3828(void) {
-    AREA_COUNT_HUD_BANNER_HOLD_BODY(func_801F40C4);
+    AREA_COUNT_HUD_BANNER_HOLD_BODY(Area_DrawHUDValue);
 }
 
 /* func_801F3928 (area016, area045) */
 MATCH void func_801F3928(void) {
-    AREA_STEP_HUD_BANNER_DOWN_BODY(func_801F40C4);
+    AREA_STEP_HUD_BANNER_DOWN_BODY(Area_DrawHUDValue);
 }

@@ -329,7 +329,8 @@ extern s16                   D_800396C0;
 extern s16                   D_800396FE;
 /* D_800F724C */
 extern u8                    s_ShopMode;
-extern u8                    D_800F724D;
+/* D_800F724D */
+extern u8                    g_FishingShopStep;
 extern u8                    D_800F724E;
 extern u8                    D_800F724F;
 extern u8                    D_8014403D;
@@ -423,160 +424,200 @@ typedef struct {
 
 ASSERT_SIZE(FishingLureLabel, 0x8);
 
-extern FishingMessage        g_FishingMessages[];
-extern u8                    D_801E1E78[];
-extern uptr                  D_801E1E7C[];
-extern u8                    D_801E1E80[];
-extern u8                    D_801E1F14[];
-extern u8                    D_801E1F16[];
+extern FishingMessage g_FishingMessages[];
+extern u8             D_801E1E78[];
+extern uptr           D_801E1E7C[];
+extern u8             D_801E1E80[];
+
+/* Packed runs: the compiler aligns every object to 4 bytes, while these
+ * retail rows sit at odd offsets. Each field comment keeps its retail address. */
+struct FishingCueColors {
+    u8 unk_00[2];  /* D_801E1F14 */
+    u8 unk_02[10]; /* D_801E1F16 */
+} PACKED;
+
+struct FishingStepRows {
+    u8       unk_00[1];    /* D_801E1FE8 */
+    u8       unk_01[23];   /* D_801E1FE9 */
+    Callback callbacks[2]; /* D_801E2000 */
+    u8       unk_08[1];    /* D_801E2008 */
+    u8       unk_09[1];    /* D_801E2009 */
+    u8       unk_0A[10];   /* D_801E200A */
+} PACKED;
+
+struct FishingBannerRows {
+    s8 unk_00[1];  /* D_801E2024 */
+    u8 unk_01[1];  /* D_801E2025 */
+    s8 unk_02[34]; /* D_801E2026 */
+} PACKED;
+
+struct FishingMenuLabels {
+    u8 unk_00[5]; /* D_801E21D4 */
+    u8 unk_05[7]; /* D_801E21D9 */
+} PACKED;
+
+/* The script and swim state of each swim heading. */
+struct FishingPanelRows {
+    u8 heading[8][2]; /* D_801E2330 */
+};
+
+/* D_801E1F14 */
+extern struct FishingCueColors  g_FishingCueColors;
+extern u8                       D_801E1F16[];
 /* D_801E1F20 */
-extern u8                    g_FishingPromptSets[][4];
+extern u8                       g_FishingPromptSets[][4];
 /* D_801E1F44 */
-extern Callback              g_FishingPromptStepHandlers[];
+extern Callback                 g_FishingPromptStepHandlers[];
 /* D_801E1F78 */
-extern Callback              g_FishingStepHandlers[];
+extern Callback                 g_FishingStepHandlers[];
 /* D_801E1FBC */
-extern Callback              g_FishingModeModeHandlers[];
+extern Callback                 g_FishingModeModeHandlers[];
 /* D_801E1FD4 */
-extern Callback              g_FishingGuideIntroHandlers[];
-extern u8                    D_801E1FE8[];
-extern u8                    D_801E1FE9[];
-extern Callback              D_801E2000[];
-extern u8                    D_801E2008[];
-extern u8                    D_801E2009[];
-extern u8                    D_801E200A[];
+extern Callback                 g_FishingGuideIntroHandlers[];
+/* D_801E1FE8 */
+extern struct FishingStepRows   g_FishingStepRows;
+extern u8                       D_801E1FE9[];
+extern Callback                 D_801E2000[];
+extern u8                       D_801E2008[];
+extern u8                       D_801E2009[];
+extern u8                       D_801E200A[];
 /* D_801E2014 */
-extern Callback              g_FishingGuideDepthHandlers[];
-extern s8                    D_801E2024[];
-extern u8                    D_801E2025[];
-extern s8                    D_801E2026[];
+extern Callback                 g_FishingGuideDepthHandlers[];
+/* D_801E2024 */
+extern struct FishingBannerRows g_FishingBannerRows;
+extern u8                       D_801E2025[];
+extern s8                       D_801E2026[];
 /* D_801E2048 */
-extern Callback              g_FishingGuideTechHandlers[];
-extern u8                    D_801E2050[][8];
+extern Callback                 g_FishingGuideTechHandlers[];
+/* D_801E2050 */
+extern u8                       g_FishingCells[][8];
 /* D_801E2070 */
-extern u8                    g_FishingTechGlyphs[][2];
+extern u8                       g_FishingTechGlyphs[][2];
 /* D_801E2074 */
-extern Callback              g_FishingGuideReelHandlers[];
+extern Callback                 g_FishingGuideReelHandlers[];
 /* D_801E207C */
-extern FishingAnimationStep  g_FishingGuideReelSteps[];
+extern FishingAnimationStep     g_FishingGuideReelSteps[];
 /* D_801E20C4 */
-extern Callback              g_FishingGuideTensionHandlers[];
+extern Callback                 g_FishingGuideTensionHandlers[];
 /* D_801E20CC */
-extern FishingAnimationStep  g_FishingGuideTensionSteps[];
+extern FishingAnimationStep     g_FishingGuideTensionSteps[];
 /* D_801E2114 */
-extern u16                   g_FishingGuideTitles[];
+extern u16                      g_FishingGuideTitles[];
 /* D_801E2120 */
-extern u16                   g_FishingGuideLines[];
+extern u16                      g_FishingGuideLines[];
 /* D_801E218C */
-extern PanelTexture          g_FishingWindowFills[];
-extern u8                    D_801E21C0;
+extern PanelTexture             g_FishingWindowFills[];
+/* D_801E21C0 */
+extern u8                       g_FishingGearRule[12];
 /* D_801E21CC */
-extern u8                    g_FishingRodLabel[];
+extern u8                       g_FishingRodLabel[];
 /* D_801E21D0 */
-extern s32                   g_FishingLureLabel;
-extern u8                    D_801E21D4[];
-extern u8                    D_801E21D9[];
+extern s32                      g_FishingLureLabel;
+/* D_801E21D4 */
+extern struct FishingMenuLabels g_FishingMenuLabels;
+extern u8                       D_801E21D9[];
 /* D_801E21E0 */
-extern Callback              g_FishingSceneModeHandlers[];
+extern Callback                 g_FishingSceneModeHandlers[];
 /* D_801E2210 */
-extern Callback              g_FishingEntryStepHandlers[];
+extern Callback                 g_FishingEntryStepHandlers[];
 /* D_801E221C */
-extern Callback              g_FishingReadyStepHandlers[];
+extern Callback                 g_FishingReadyStepHandlers[];
 /* D_801E2248 */
-extern Callback              g_FishingCastStepHandlers[];
+extern Callback                 g_FishingCastStepHandlers[];
 /* D_801E2258 */
-extern Callback              g_FishingWaitStepHandlers[];
+extern Callback                 g_FishingWaitStepHandlers[];
 /* D_801E2268 */
-extern Callback              g_FishingHookedStepHandlers[];
+extern Callback                 g_FishingHookedStepHandlers[];
 /* D_801E22A4 */
-extern Callback              g_FishingFailStepHandlers[];
+extern Callback                 g_FishingFailStepHandlers[];
 /* D_801E22B0 */
-extern Callback              g_FishingLineBrokeHandlers[];
+extern Callback                 g_FishingLineBrokeHandlers[];
 /* D_801E22BC */
-extern Callback              g_FishingEscapedHandlers[];
+extern Callback                 g_FishingEscapedHandlers[];
 /* D_801E22C8 */
-extern Callback              g_FishingResetHandlers[];
+extern Callback                 g_FishingResetHandlers[];
 /* D_801E22D0 */
-extern Callback              g_FishingMenuStepHandlers[];
+extern Callback                 g_FishingMenuStepHandlers[];
 /* D_801E22E4 */
-extern Callback              g_FishingMenuTabHandlers[];
+extern Callback                 g_FishingMenuTabHandlers[];
 /* D_801E22F0 */
-extern Callback              g_FishingMenuEquipStepHandlers[];
+extern Callback                 g_FishingMenuEquipStepHandlers[];
 /* D_801E22FC */
-extern Callback              g_FishingSurveyHandlers[];
+extern Callback                 g_FishingSurveyHandlers[];
 /* D_801E2304 */
-extern Callback              g_FishingExitStepHandlers[];
+extern Callback                 g_FishingExitStepHandlers[];
 /* D_801E2314 */
-extern Callback              g_FishingFishStepHandlers[];
-extern u8                    D_801E2330[][2]; /* the script and swim state of each swim heading */
+extern Callback                 g_FishingFishStepHandlers[];
+/* D_801E2330 */
+extern struct FishingPanelRows  g_FishingPanelRows; /* the script and swim state of each swim heading */
 /* D_801E2340 */
-extern Callback              g_FishingCellSnapStepHandlers[];
+extern Callback                 g_FishingCellSnapStepHandlers[];
 /* D_801E2348 */
-extern Callback              g_FishingCueStepHandlers[];
+extern Callback                 g_FishingCueStepHandlers[];
 /* D_801E2354 */
-extern u16                   g_FishingCueEndFlags[];
+extern u16                      g_FishingCueEndFlags[];
 /* D_801E2384 */
-extern s32                   g_FishingDrawModeDepth[];
+extern s32                      g_FishingDrawModeDepth[];
 /* D_801E2388 */
-extern s32                   g_FishingDrawModeBlend[];
+extern s32                      g_FishingDrawModeBlend[];
 /* D_801E238C */
-extern s32                   g_FishingDrawModeX[];
+extern s32                      g_FishingDrawModeX[];
 /* D_801E2390 */
-extern s32                   g_FishingDrawModeY[];
+extern s32                      g_FishingDrawModeY[];
 /* D_801E2424 */
-extern PanelIcon             g_FishingSprites[];
-extern u8                    D_801E2720[];
-extern u8                    D_801E2748[];
+extern PanelIcon                g_FishingSprites[];
+extern u8                       D_801E2720[];
+extern u8                       D_801E2748[];
 /* D_801E28C4 */
-extern u8                    g_FishingManilloLabel[];
+extern u8                       g_FishingManilloLabel[];
 /* D_801E28D0 */
-extern u8                    g_FishingUnknownLabel[];
-extern FishingLureLabel      D_801E28F4[4];
+extern u8                       g_FishingUnknownLabel[];
+extern FishingLureLabel         D_801E28F4[4];
 /* D_801E2AB8 */
-extern u8                    g_FishingPullPatterns[];
+extern u8                       g_FishingPullPatterns[];
 /* D_801E2AC8 */
-extern u8                    g_FishingSpecies[];
-extern u8                    D_801E2ACA[];
+extern u8                       g_FishingSpecies[];
+extern u8                       D_801E2ACA[];
 /* D_801E2ACC */
-extern u8                    D_801E2ACC[][sizeof(FishingSceneCue)];
-extern u8                    D_801E2AD2[];
-extern u8                    D_801E2AD3[];
+extern u8                       D_801E2ACC[][sizeof(FishingSceneCue)];
+extern u8                       D_801E2AD2[];
+extern u8                       D_801E2AD3[];
 /* D_801E2AD4 */
-extern u8                    D_801E2AD4[][sizeof(FishingSceneCue)];
-extern u8                    D_801E2AD5[];
-extern u8                    D_801E2AD7[];
+extern u8                       D_801E2AD4[][sizeof(FishingSceneCue)];
+extern u8                       D_801E2AD5[];
+extern u8                       D_801E2AD7[];
 /* D_801E2AD8 */
-extern u8                    D_801E2AD8[];
-extern u8                    D_801E2ADA[];
+extern u8                       D_801E2AD8[];
+extern u8                       D_801E2ADA[];
 /* D_801E2DF4 */
-extern s8                    g_FishingSpawnCounts[];
-extern u8                    D_801E3044[30][8];
-extern FishingCompanionCells g_FishingShopStock;
-extern u8                    D_801E31E0[];
-extern u8                    D_801E31E3;
+extern s8                       g_FishingSpawnCounts[];
+extern u8                       D_801E3044[30][8];
+extern FishingCompanionCells    g_FishingShopStock;
+extern u8                       D_801E31E0[];
+extern u8                       D_801E31E3;
 /* D_801E31E4 */
-extern u8                    g_FishingTechTimers[];
+extern u8                       g_FishingTechTimers[];
 /* D_801E31F0 */
-extern u8                    g_FishingTechPressed;
+extern u8                       g_FishingTechPressed;
 /* D_801E31F4 */
-extern u8                    g_FishingTechPrevPressed;
+extern u8                       g_FishingTechPrevPressed;
 /* D_801E31F8 */
-extern u8                    g_FishingReelState;
+extern u8                       g_FishingReelState;
 /* D_801E31FC */
-extern u8                    g_FishingReelPrevState;
+extern u8                       g_FishingReelPrevState;
 /* D_801E3200 */
-extern u8                    g_FishingSplashActive;
+extern u8                       g_FishingSplashActive;
 /* D_801E3204 */
-extern u8                    g_FishingFullNoticeShown;
+extern u8                       g_FishingFullNoticeShown;
 /* D_801E3208 */
-extern u8                    g_FishingHookedFish;
+extern u8                       g_FishingHookedFish;
 /* The equipped rod's row. */
 /* D_801E320C */
-extern FishingRod*           g_FishingRodRow;
+extern FishingRod*              g_FishingRodRow;
 /* D_801E3210 */
-extern FishingTarget*        g_FishingLureRow;
+extern FishingTarget*           g_FishingLureRow;
 /* D_801E3214 */
-extern u8                    g_FishingNewRecord;
+extern u8                       g_FishingNewRecord;
 
 /* func_800F7094 */
 s32  Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 item_id, s32 category, u8 selected);

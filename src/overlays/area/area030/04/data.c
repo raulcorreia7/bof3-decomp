@@ -10,38 +10,6 @@
  * stay names of their own: the linker pins every D_<ADDR> name to its
  * address, so a reader keeps the name the retail code used. */
 
-/* Packed runs: the compiler aligns every object to 4 bytes, while these
- * retail rows sit at odd offsets. Each field comment keeps its retail address. */
-struct FishingCueColors {
-    u8 unk_00[2];  /* D_801E1F14 */
-    u8 unk_02[10]; /* D_801E1F16 */
-} PACKED;
-
-struct FishingStepRows {
-    u8       unk_00[1];    /* D_801E1FE8 */
-    u8       unk_01[23];   /* D_801E1FE9 */
-    Callback callbacks[2]; /* D_801E2000 */
-    u8       unk_08[1];    /* D_801E2008 */
-    u8       unk_09[1];    /* D_801E2009 */
-    u8       unk_0A[10];   /* D_801E200A */
-} PACKED;
-
-struct FishingBannerRows {
-    s8 unk_00[1];  /* D_801E2024 */
-    u8 unk_01[1];  /* D_801E2025 */
-    s8 unk_02[34]; /* D_801E2026 */
-} PACKED;
-
-struct FishingMenuLabels {
-    u8 unk_00[5]; /* D_801E21D4 */
-    u8 unk_05[7]; /* D_801E21D9 */
-} PACKED;
-
-/* The script and swim state of each swim heading. */
-struct FishingPanelRows {
-    u8 heading[8][2]; /* D_801E2330 */
-};
-
 /* D_801E1CD4 */
 Callback g_FishingHUDStepHandlers[5] = {
     Fishing_HUDInit, Area_DoNothing, Fishing_HUDSlideIn, Fishing_HUDUpdateMode, Fishing_HUDSlideOut,
@@ -142,7 +110,8 @@ FishingMessage g_FishingMessages[13] = {
     {0x11, {0, 0, 0}, s_FishingSetRodLabel, 0x02, 0x01, {0, 0}},
 };
 /* Color entries; the two tables are read together with a 3-byte stride. */
-static struct FishingCueColors s_FishingCueColors = {
+/* D_801E1F14 */
+struct FishingCueColors g_FishingCueColors = {
     {0x81, 0x00},
     {0x01, 0x82, 0x00, 0x06, 0x83, 0x00, 0x05, 0x00, 0x00, 0x00},
 };
@@ -172,7 +141,8 @@ Callback g_FishingGuideIntroHandlers[5] = {
 };
 /* Step rows: a sound byte, a state byte, the handler table and two more
  * byte columns, all read with the same row index. */
-static struct FishingStepRows s_FishingStepRows = {
+/* D_801E1FE8 */
+struct FishingStepRows g_FishingStepRows = {
     {0x01},
     {0x10, 0x02, 0x14, 0x03, 0x1E, 0x04, 0x10, 0x03, 0x10, 0x04, 0x10, 0x03, 0x10, 0x05, 0x1E, 0x03, 0x10, 0x06, 0x1E, 0xFF, 0x02, 0x00, 0x00},
     {Fishing_GuideGaugeInit, Fishing_ScrollBanner},
@@ -187,7 +157,8 @@ Callback g_FishingGuideDepthHandlers[4] = {
     Fishing_GuideBiteInit,
     Fishing_BlinkUntilTimeout,
 };
-static struct FishingBannerRows s_FishingBannerRows = {
+/* D_801E2024 */
+struct FishingBannerRows g_FishingBannerRows = {
     {1},
     {0x10},
     {
@@ -199,8 +170,12 @@ Callback g_FishingGuideTechHandlers[2] = {
     Fishing_GuideTechInit,
     Fishing_GuideTechStep,
 };
-static u8 s_FishingCells[32] = {
-    0x01, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0xFF,
+/* D_801E2050 */
+u8 g_FishingCells[4][8] = {
+    {0x01, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x00, 0x00},
+    {0x01, 0x01, 0x00, 0xFF, 0x00, 0x00, 0x00, 0x00},
+    {0x01, 0x01, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x00},
+    {0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0xFF},
 };
 /* D_801E2070 */
 u8       g_FishingTechGlyphs[][2]      = {{0x92, 0x00}, {0x81, 0x00}};
@@ -239,13 +214,15 @@ PanelTexture g_FishingWindowFills[] = {
     {0x0000, 0x0098, 0x0008, 0x0008, 0x0340}, {0x0010, 0x0098, 0x0008, 0x0008, 0x0340}, {0x0000, 0x00C8, 0x0008, 0x0008, 0x0380},
     {0x0010, 0x00C8, 0x0008, 0x0008, 0x0380}, {0x00A0, 0x0090, 0x0010, 0x0008, 0x0340},
 };
-static u8                       s_FishingGearRule[12] = "GearDataRule";
+/* D_801E21C0 */
+u8                       g_FishingGearRule[12] = "GearDataRule";
 /* D_801E21CC */
-u8                              g_FishingRodLabel[]   = "ROD";
+u8                       g_FishingRodLabel[]   = "ROD";
 /* "LURE" read as a word by the cursor draw. */
 /* D_801E21D0 */
-s32                             g_FishingLureLabel    = 0x4552554C;
-static struct FishingMenuLabels s_FishingMenuLabels   = {
+s32                      g_FishingLureLabel    = 0x4552554C;
+/* D_801E21D4 */
+struct FishingMenuLabels g_FishingMenuLabels   = {
     "EQUIP",
     "GUIDE",
 };
@@ -351,7 +328,8 @@ Callback g_FishingFishStepHandlers[7] = {
     (Callback)Fishing_FishAppear, (Callback)Fishing_FishSwim,        (Callback)Fishing_FishTurn,   (Callback)Fishing_FishChase,
     (Callback)Fishing_FishFight,  (Callback)Fishing_RunCellSnapStep, (Callback)Fishing_RunCueStep,
 };
-static struct FishingPanelRows s_FishingPanelRows = {
+/* D_801E2330 */
+struct FishingPanelRows g_FishingPanelRows = {
     {{0x04, 0x00}, {0x03, 0x00}, {0x02, 0x00}, {0x01, 0x00}, {0x00, 0x00}, {0x01, 0x01}, {0x02, 0x01}, {0x03, 0x01}},
 };
 /* D_801E2340 */
