@@ -3,7 +3,7 @@ g_ScratchPad = { addr = 0x1F800000, source = "The PlayStation scratchpad at 0x1F
 D_1F800002 = { addr = 0x1F800002, source = "ScratchPad.cells.halves[1]: the spawn record's packed word and the area entity entry data (GAME_ENTITY_ENTRY_DATA).", field = "g_ScratchPad.cells.halves[1]" }
 D_1F800004 = { addr = 0x1F800004, source = "ScratchPad.cells.words[1]: a map-coordinate counter (func_801B13BC) and the party archive load's temporary word.", field = "g_ScratchPad.cells.halves[2]" }
 D_1F800006 = { addr = 0x1F800006, source = "ScratchPad.cells.halves[3]: the second map-coordinate counter (func_801B13BC).", field = "g_ScratchPad.cells.halves[3]" }
-D_1F800008 = { addr = 0x1F800008, source = "ScratchPad.cells.words[2]: the staged x coordinate and its per-axis bias flag (func_801B13BC, func_801B0E44).", field = "g_ScratchPad.cells.halves[4]" }
+D_1F800008 = { addr = 0x1F800008, source = "ScratchPad.cells.words[2]: the staged x coordinate and its per-axis bias flag (func_801B13BC, Actor_StepWalk).", field = "g_ScratchPad.cells.halves[4]" }
 D_1F80000A = { addr = 0x1F80000A, source = "ScratchPad.cells.halves[5]: the staged x source halfword (func_801B13BC).", field = "g_ScratchPad.cells.halves[5]" }
 D_1F80000C = { addr = 0x1F80000C, source = "ScratchPad.cells.words[3]: the staged y bias flag, the tile-window half-width (Area_CellDrawRing) and the scene math word.", field = "g_ScratchPad.cells.halves[6]" }
 D_1F80000E = { addr = 0x1F80000E, source = "ScratchPad.cells.halves[7]: the staged y source halfword (func_801B13BC).", field = "g_ScratchPad.cells.halves[7]" }
@@ -550,6 +550,7 @@ UI_MessageWaitEndInput = { addr = 0x80150E98, type = "func", source = "Step 0 of
 UI_MessageConfirmWhenClosed = { addr = 0x80150F08, type = "func", source = "Last step of the message end and box end states: once the message panel is closed (state 4), sets FRONTEND_FLAG_CONFIRM." }
 UI_MessageUpdatePage = { addr = 0x80150F3C, type = "func", source = "State 3 of g_UIMessageStateStepHandlers, entered by the page opcode: runs UI_MessageWaitInput, then the phase ticker." }
 UI_MessageWaitInput = { addr = 0x80150F8C, type = "func", source = "Step 0 of the page state and of the choice state: draws the wait marker and steps on at a pad press or an advance request." }
+UI_MessagePhaseEnd = { addr = 0x8015102C, type = "func", source = "Advances message phase counter and calls UI_MessageStartRequest or resets message state at phase 7" }
 UI_MessageRunChoice = { addr = 0x801510DC, type = "func", source = "State 4 of g_UIMessageStateStepHandlers: runs the step of g_UIMessageChoiceStateStepHandlers that g_UIMessageStep selects, from the wait marker through the pick to the close." }
 UI_MessageOpenChoice = { addr = 0x8015115C, type = "func", source = "Step 1 of the choice state: opens the choice panel task, starts the message panel closing and steps on." }
 UI_MessageWaitChoiceReady = { addr = 0x801511C8, type = "func", source = "Step 2 of the choice state: steps on once the choice panel is open (state 2) and the message panel is closed (state 4)." }
@@ -576,6 +577,7 @@ UI_MessagePrevChoice = { addr = 0x80151A48, type = "func", source = "Moves the m
 UI_MessageChoiceRampUpdate = { addr = 0x80151A98, type = "func", source = "Slots 2 and 3 of g_UIMessageChoiceModeHandlers: runs the begin or step handler that g_UIMessageChoiceStep selects, then counts g_UIMessageChoiceTimer down." }
 UI_MessageChoiceRampBegin = { addr = 0x80151B08, type = "func", source = "Raises FRONTEND_FLAG_REQUEST_PENDING of g_UIWindowChannel and, with no request pending, arms g_UIMessageChoiceTimer and moves to the step handler." }
 UI_MessageChoiceRampStep = { addr = 0x80151B50, type = "func", source = "Moves the cue counter D_801490C8 by -2 in choice mode 2 and +2 otherwise; when it crosses zero it clamps it, clears the mode and the pending flag." }
+UI_MessageChoiceBob = { addr = 0x80151C00, type = "func", source = "Steps the message choice cursor bob and blink timer" }
 UI_MessageChoiceShiftUpdate = { addr = 0x80151D3C, type = "func", source = "Slot 5 of g_UIMessageChoiceModeHandlers: runs the begin or step handler that g_UIMessageChoiceStep selects." }
 UI_MessageChoiceShiftBegin = { addr = 0x80151D8C, type = "func", source = "Shifts the cue counter D_801490C8 left by four, copies g_UIMessageChoiceTimer into D_801490CA and moves to the step handler." }
 UI_MessageChoiceShiftStep = { addr = 0x80151DCC, type = "func", source = "Adds the counter D_801490C8 to D_801490CA and the carry byte to D_801490BB; once that byte is non-negative it clears it and the choice mode." }
@@ -680,6 +682,7 @@ UI_TextDrawAt = { addr = 0x8015A344, type = "func", source = "Draws message text
 UI_MessageLayoutChoicePanel = { addr = 0x8015A554, type = "func", source = "Counts the rows of the message text and sizes the answer list panel from them." }
 Area_UpdateParty = { addr = 0x8015A758, type = "func", source = "Runs the party in the area." }
 Actor_ProjectForDraw = { addr = 0x8015A944, type = "func", source = "Sets the actor draw layer, projects its position, and registers it when on screen." }
+Actor_ProjectVisible = { addr = 0x8015A9A4, type = "func", source = "Projects actor position through GTE and registers visible actors in g_AreaGridActors" }
 SYS_InitScratchpad = { addr = 0x8015AC8C, type = "func", source = "comment: initializes the scratch work record for a new panel: marks it active, sets the mode (+0x24) and state (+0x48) bytes, seeds the +0x40/+0x44 scroll pair " }
 Actor_BuildTransformMatrix = { addr = 0x8015B410, type = "func", source = "Builds a matrix from the current actor position and rotation." }
 Camera_ApplyMatrix = { addr = 0x8015B4B0, type = "func", source = "composes a matrix with the camera matrix and loads it into the GTE" }
@@ -804,6 +807,7 @@ EMI_SectorDecompress = { addr = 0x80163238, type = "func", source = "Reads a sec
 EMI_SectorCopyToScratchpad = { addr = 0x8016327C, type = "func", source = "Stages a sector of the EMI stream." }
 EMI_SectorUploadImage = { addr = 0x80163378, type = "func", source = "Uploads a sector of the EMI stream to video memory." }
 EMI_VABUploadBody = { addr = 0x80163418, type = "func", source = "Transfers the body of a sound bank to the SPU." }
+EMI_DoNothing = { addr = 0x80163698, type = "func", source = "Empty ring-step handler in g_EmiRingSteps" }
 SND_XAStartStream = { addr = 0x801636A0, type = "func", source = "Starts loading an overlay." }
 SND_XAResolveStream = { addr = 0x80163744, type = "func", source = "Resolves one loader entry from its packed key and latches the base and scaled entry bounds." }
 SND_XASetSyncResult = { addr = 0x80163858, type = "func", source = "Callback that reads the result of an XA stream command." }
@@ -831,6 +835,7 @@ UI_CursorDraw = { addr = 0x801647C4, type = "func", source = "Draws the menu cur
 Char_ApplyMaster = { addr = 0x801648A0, type = "func", source = "Applies the character's master bonuses." }
 Char_RebuildStats = { addr = 0x80164A44, type = "func", source = "Rebuilds the stats of a character from base, fatigue and equipment." }
 Char_PreviewEquip = { addr = 0x80164D2C, type = "func", source = "Copies a party record, puts item_id in its equipment slot, rebuilds the stats and returns the four stat values with up/down flags; the equip stat windows of the start and shop menus call it." }
+Char_PreviewEquipStats = { addr = 0x80164EF8, type = "func", source = "Copies a Character, applies 6 equipment slots, rebuilds stats, and outputs 4 stat comparison flags and values" }
 Item_Add = { addr = 0x801650B4, type = "func", source = "Adds items to the inventory." }
 Char_AbilityAdd = { addr = 0x801651DC, type = "func", source = "Teaches an ability to a character." }
 Char_HPRestore = { addr = 0x80165280, type = "func", source = "Restores HP of a character." }

@@ -26,7 +26,7 @@ MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
     SpawnScript* data;
     u8*          src;
     Actor*       work;
-    void*        shared;
+    u8*          shared;
     u32          x;
     u32          y;
     s32          off;
@@ -69,7 +69,7 @@ MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
     tail->gravity            = 0;
     tail->args[1]            = 0;
     tail->args[0]            = 0;
-    tail->voice_flags.raw    = *(u8*)((u8*)shared + 2);
+    tail->voice_flags.raw    = shared[2];
 
     index                                   = data->index;
     entry                                   = &g_PartyActors[index];

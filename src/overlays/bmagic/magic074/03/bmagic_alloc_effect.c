@@ -6,9 +6,5 @@
 
 /* func_801F0440 */
 MATCH void BMagic_VigorEffectClear(void) {
-    D_801F20DC->header.flags = 0;
-    D_801F20DC->header.mode  = 0;
-    D_801F20DC->header.step  = 0;
-    D_801F20DC->unk_03       = 0;
-    D_801F20DC->unk_04       = 0;
+    BMAGIC_CLEAR_ORBIT_HEADER(D_801F20DC);
 }

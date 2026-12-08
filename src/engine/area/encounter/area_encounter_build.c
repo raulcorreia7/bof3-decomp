@@ -158,7 +158,7 @@ MATCH static bool Area_EncounterPlaceParty(void) {
         for (i = 0; i < ARRAY_COUNT(s_EncounterOriginNudges); i++) {
             x = g_EncounterOriginX + s_EncounterOriginNudges[i].x;
             y = g_EncounterOriginY + s_EncounterOriginNudges[i].y;
-            if (((func_801C7518(x, y, 1) & BYTE_MASK) != 0) &&
+            if (((Area_CheckReach(x, y, 1) & BYTE_MASK) != 0) &&
                 ((Area_CanWalkBetween(D_80143F2A, D_80143F2A, FIX_INT(x), FIX_INT(y)) & BYTE_MASK) != 0)) {
                 break;
             }
@@ -298,7 +298,7 @@ MATCH static s32 func_801C69C8(s32 record_index) {
     mode                     = D_801CD944[index].key;
     result                   = 0;
     SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(slot->x.fixed, slot->y.fixed));
-    if ((func_801C7518(slot->x.fixed, slot->y.fixed, mode) & BYTE_MASK) != 0) {
+    if ((Area_CheckReach(slot->x.fixed, slot->y.fixed, mode) & BYTE_MASK) != 0) {
         result = Actor_FindInRange(slot->x.fixed, slot->y.fixed, mode) == -1;
     }
     return result;
@@ -393,7 +393,7 @@ MATCH static bool Area_EncounterPlaceEnemies(void) {
             for (i = 0; i < ENTITY_SPAWN_SEARCH_COUNT; i++) {
                 entry->pos.x = g_EncounterOriginX + x + (s_EncounterSpawnOffsets[i].x << 15);
                 entry->pos.y = g_EncounterOriginY + y + (s_EncounterSpawnOffsets[i].y << 15);
-                if ((func_801C7518(entry->pos.x, entry->pos.y, type->reach) & BYTE_MASK) &&
+                if ((Area_CheckReach(entry->pos.x, entry->pos.y, type->reach) & BYTE_MASK) &&
                     (func_801C6EE0((u8)index, entry->pos.x, entry->pos.y, type->reach) & BYTE_MASK)) {
                     D_801CD8C4++;
                     break;

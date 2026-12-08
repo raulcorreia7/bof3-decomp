@@ -1,6 +1,7 @@
 #include "engine/game/00/game_00.h"
 
-MATCH s32 func_801BC4D0(void) {
+/* func_801BC4D0 */
+MATCH s32 Party_CheckWalkStep(void) {
     u8  saved;
     s32 type;
     u8  rate;

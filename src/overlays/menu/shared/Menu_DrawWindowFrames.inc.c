@@ -164,10 +164,10 @@ MATCH void Menu_DrawWindowFrame(s16 x, s16 y, u8 width, u8 height) {
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
 
-    UI_SpriteDraw(x, y, 0x23, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(x, y, UI_SPRITE_BOX_TOP_LEFT, UI_SPRITE_ALT_PAGE);
     columns = width - 2;
-    UI_SpriteDraw(x + columns * 8, y, 0x26, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(x + columns * 8, y, UI_SPRITE_BOX_TOP_RIGHT, UI_SPRITE_ALT_PAGE);
     rows = height - 2;
-    UI_SpriteDraw(x, y + rows * 8, 0x27, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw(x + columns * 8, y + rows * 8, 0x29, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(x, y + rows * 8, UI_SPRITE_BOX_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(x + columns * 8, y + rows * 8, UI_SPRITE_BOX_BOTTOM_RIGHT, UI_SPRITE_ALT_PAGE);
 }

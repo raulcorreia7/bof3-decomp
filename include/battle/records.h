@@ -17,7 +17,6 @@
  * decides: the comment on each member records which unit reads it. */
 
 #include "battle/handlers.h"
-#include "common/copy.h"
 #include "match/match.h"
 #include "common/callback.h"
 #include "common/fixed.h"
@@ -44,9 +43,19 @@
 /* Ask whether the battler's status word carries the flag, a STATUS_* value or a mask. */
 #define HAS_STATUS(battler, flag)   (((battler).chr.status & (flag)) != 0)
 
+/* Increment the current effect's tint counter, reset on wrap, and update the palette tint. */
+#define EFFECT_DIM_UP()                                      \
+    PartyMember* work;                                       \
+    work = SELF(PartyMember);                                \
+    work->arg.count++;                                       \
+    if (work->arg.count == 0) {                              \
+        Effect_Reset();                                      \
+    }                                                        \
+    Area_PaletteUpdateTint((s8)SELF(PartyMember)->arg.count)
+
 /* The active battler's row. Each battle overlay declares the active-battler
  * byte itself, so the macro expands where it is used. */
-#define BATTLE_ACTIVE_PARTY         (g_Game.members[g_Battle.active_battler])
+#define BATTLE_ACTIVE_PARTY (g_Game.members[g_Battle.active_battler])
 
 /* Record behind the g_Battle.action cell; +0x01 is the action type and +0x02 the action id. */
 typedef struct BattleAction {
@@ -63,6 +72,19 @@ ASSERT_OFFSET(BattleAction, type, 0x01);
 ASSERT_OFFSET(BattleAction, ability_id, 0x02);
 ASSERT_OFFSET(BattleAction, drain_flags, 0x08);
 ASSERT_SIZE(BattleAction, 0x0A);
+
+/* One 16-byte active or target battler slot swapped on a reprisal turn. */
+typedef struct BattleActorSlot {
+    u8                  battler;
+    u8                  action_type;
+    s16                 screen_x;
+    s16                 screen_y;
+    s16                 screen_depth;
+    struct PartyMember* actor;
+    BattleAction*       action;
+} BattleActorSlot;
+
+ASSERT_SIZE(BattleActorSlot, 0x10);
 
 /* One entry of the candidate table at 0x801463DC: eight rows of 0x0C bytes
  * that the game overlay fills before a wild encounter and the battle overlay

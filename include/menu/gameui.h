@@ -6,7 +6,7 @@
 #include "sys/task.h"
 #include "menu/message_ids.h"
 
-/* The front-end step record behind g_UIMessageState: func_8015102C walks the timer,
+/* The front-end step record behind g_UIMessageState: UI_MessagePhaseEnd walks the timer,
  * phase, cursor and flag fields; the other units read only its first byte. */
 typedef struct MessageState {
     u8  state;           /* 0x00 */

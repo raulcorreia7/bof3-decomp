@@ -1,5 +1,13 @@
 #include "engine/slus/slus.h"
 
+/* Runs the message end step that g_UIMessageStep selects: wait for input, then confirm. */
+/* func_80150E48 */
+MATCH void UI_MessageUpdateEnd(void) {
+    Callback table[2] = {UI_MessageWaitEndInput, UI_MessageConfirmWhenClosed};
+
+    table[g_UIMessageState.step]();
+}
+
 /* On a pad press or an advance or latch request, moves the message panel and the step on and sets FRONTEND_FLAG_SELECTION. */
 /* func_80150E98 */
 MATCH void UI_MessageWaitEndInput(void) {
@@ -19,5 +27,14 @@ MATCH void UI_MessageWaitEndInput(void) {
         g_UIPanelTasks[0].state = panel_state;
         g_UIMessageState.step   = step;
         g_UIMessageState.flags  = window_flags;
+    }
+}
+
+/* Sets FRONTEND_FLAG_CONFIRM once the message panel is closed. */
+/* func_80150F08 */
+MATCH void UI_MessageConfirmWhenClosed(void) {
+    if (g_UIPanelTasks[0].state == 4) {
+        volatile u16* window_flags = &g_UIMessageState.flags;
+        *window_flags |= FRONTEND_FLAG_CONFIRM;
     }
 }

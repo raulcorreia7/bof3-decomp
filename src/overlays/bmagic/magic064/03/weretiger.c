@@ -141,22 +141,14 @@ MATCH static void BMagic_DoNothing(void) {
 
 /* func_801EF0E0 */
 MATCH static void BMagic_WeretigerCopyAlloc(void) {
-    u32    effect_slot;
-    Cpy16* src;
-    Cpy16* dest;
-    Cpy16* end;
+    u32      effect_slot;
+    Battler* dest;
+    Battler* src;
 
-    effect_slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 58);
-    dest        = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
-    src         = (Cpy16*)&BATTLE_ACTIVE_PARTY;
-    end         = src + 7;
-    do {
-        *dest = *src;
-        src += 1;
-        dest += 1;
-    } while (src != end);
-    /* FAKE: hold tail store before tail. */
-    COPY_TAIL_WORD(dest, src);
+    effect_slot                                           = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 58);
+    dest                                                  = (Battler*)&g_BattleEffects[effect_slot & BYTE_MASK];
+    src                                                   = (Battler*)&BATTLE_ACTIVE_PARTY;
+    *dest                                                 = *src;
     g_BattleEffects[effect_slot & BYTE_MASK].target.party = SELF(PartyMember);
     g_BattleEffects[effect_slot & BYTE_MASK].header.mode  = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].header.step  = 0;
@@ -328,7 +320,7 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     PartyMember* saved;
     u8           slot;
     u16*         stage;
-    Cpy116*      image;
+    Battler*     image;
     u16*         mirror;
 
     GAME_PALETTE_STAGE_U16[0xA0]  = 0;
@@ -343,7 +335,7 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     GFX_ClearRect(0x340, 0x100, 0xC0, 0x100);
 
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x3A);
-    image                              = (Cpy116*)&g_BattleEffects[slot];
+    image                              = (Battler*)&g_BattleEffects[slot];
     *image                             = *BMagic_MemberImage(&BATTLE_ACTIVE_PARTY);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 2;
@@ -364,7 +356,7 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     SELF_SET(saved);
 
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x3A);
-    image                              = (Cpy116*)&g_BattleEffects[slot];
+    image                              = (Battler*)&g_BattleEffects[slot];
     *image                             = *BMagic_MemberImage(&BATTLE_ACTIVE_PARTY);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 2;
@@ -379,7 +371,7 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     g_BattleEffects[slot].palette = 0x7D;
 
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x3A);
-    image                              = (Cpy116*)&g_BattleEffects[slot];
+    image                              = (Battler*)&g_BattleEffects[slot];
     *image                             = *BMagic_MemberImage(&BATTLE_ACTIVE_PARTY);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 2;
@@ -400,7 +392,7 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     SELF_SET(saved);
 
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x3A);
-    image                              = (Cpy116*)&g_BattleEffects[slot];
+    image                              = (Battler*)&g_BattleEffects[slot];
     *image                             = *BMagic_MemberImage(&BATTLE_ACTIVE_PARTY);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 2;
@@ -677,14 +669,7 @@ MATCH void BMagic_WeretigerDimWaitOwner(void) {
 
 /* func_801F0E90 */
 MATCH void BMagic_WeretigerDimUp(void) {
-    PartyMember* work;
-
-    work = SELF(PartyMember);
-    work->arg.count++;
-    if (work->arg.count == 0) {
-        Effect_Reset();
-    }
-    Area_PaletteUpdateTint((s8)SELF(PartyMember)->arg.count);
+    EFFECT_DIM_UP();
 }
 
 /* func_801F0EEC */

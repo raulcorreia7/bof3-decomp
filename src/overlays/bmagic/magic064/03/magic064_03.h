@@ -8,8 +8,8 @@
 /* The twelve step callbacks at D_801EEC10, copied to the stack and indexed by the work state byte. */
 
 /* The battle work image a party member's record begins with. */
-static inline Cpy116* BMagic_MemberImage(PartyMember* member) {
-    return (Cpy116*)member;
+static inline Battler* BMagic_MemberImage(PartyMember* member) {
+    return (Battler*)member;
 }
 
 /* D_801EEC50 */

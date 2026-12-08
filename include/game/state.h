@@ -154,6 +154,52 @@ typedef union PartyMemberArg {
 
 ASSERT_SIZE(PartyMemberArg, 1);
 
+/* The shared 0x74-byte visual and task prefix of PartyMember, EnemyBattler and BattleEffect. */
+typedef struct Battler {
+    TaskHeader          header; /* 0x00 */
+    BattleTaskSubStep   sub;    /* +0x03 */
+    BattleTaskSelector  pick;   /* +0x04 */
+    u8                  slot;   /* +0x05 */
+    u8                  pad_06;
+    PartyMemberFade     fade;   /* +0x07 */
+    u8                  facing; /* +0x08 */
+    PartyMemberArg      arg;    /* +0x09 */
+    u8                  timer;  /* +0x0A */
+    BattlerParam        param;  /* +0x0B */
+    s32                 vars[6];
+    u8                  active_flags;
+    u8                  sheet_page;
+    u8                  sheet_row;
+    u8                  clut_select;
+    u8                  palette_8bit;
+    s8                  draw_layer;
+    s8                  mirror;
+    s8                  rotation;
+    ScreenCoord         script_section;
+    ScreenCoord         screen_x;
+    ScreenCoord         screen_y;
+    u16                 depth;
+    WorldPos            pos;
+    SpriteScale         scale;
+    u8                  scale_flag;
+    u8                  script_step_count;
+    u8                  anim_delay;
+    u8                  script_record;
+    struct PartyMember* linked;
+    u8*                 script;
+    s8*                 range_54;
+    u16                 script_pc;
+    u16                 frame_cells;
+    ActorTint           tint;
+    s32                 rotation_angle;
+    s32                 unk_64;
+    u8                  pad_68[8];
+    u8                  speed;
+    u8                  pad_71[3];
+} Battler;
+
+ASSERT_SIZE(Battler, 0x74);
+
 /* One party member's live work record: the task header, a copy of the member's Character and the state the field and the battle keep in it. */
 typedef struct PartyMember {
     TaskHeader         header; /* 0x00 */

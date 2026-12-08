@@ -12,8 +12,7 @@ static void Area_ClearEffectRows(void);
 
 /* func_801F2C48 */
 MATCH static void Area_EffectStart(void) {
-    SELF(Actor)->timer       = 0;
-    SELF(Actor)->header.mode = 1;
+    AREA_TARGET_START();
 }
 
 /* func_801F2C6C */

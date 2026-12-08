@@ -27,8 +27,8 @@ MATCH void BMagic_HowlingStart(void) {
     SELF(PartyMember)->header.mode += 1;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
-            Cpy116*      image;
-            Cpy116*      slot;
+            Battler*     image;
+            Battler*     slot;
             PartyMember* work;
 
             if (func_801DB524((u8)(i + 3)) != 0) {
@@ -36,8 +36,8 @@ MATCH void BMagic_HowlingStart(void) {
             }
             Battle_RequestScriptAsEnemyActor((u8)(i + 3), 4);
             index                                      = func_801E590C(1, 0x2C);
-            image                                      = (Cpy116*)&g_BattleEnemyBattlers[i];
-            slot                                       = (Cpy116*)&D_801EC330[index & BYTE_MASK];
+            image                                      = (Battler*)&g_BattleEnemyBattlers[i];
+            slot                                       = (Battler*)&D_801EC330[index & BYTE_MASK];
             *slot                                      = *image;
             work                                       = SELF(PartyMember);
             D_801EC330[index & BYTE_MASK].slot_mode    = 1;
@@ -51,8 +51,8 @@ MATCH void BMagic_HowlingStart(void) {
         }
     } else {
         for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-            Cpy116*      image;
-            Cpy116*      slot;
+            Battler*     image;
+            Battler*     slot;
             PartyMember* work;
 
             if (func_801DB524(i) != 0) {
@@ -65,8 +65,8 @@ MATCH void BMagic_HowlingStart(void) {
             SELF_SET(saved);
 
             index                                      = func_801E590C(1, 0x2C);
-            image                                      = (Cpy116*)member;
-            slot                                       = (Cpy116*)&D_801EC330[index & BYTE_MASK];
+            image                                      = (Battler*)member;
+            slot                                       = (Battler*)&D_801EC330[index & BYTE_MASK];
             *slot                                      = *image;
             work                                       = SELF(PartyMember);
             D_801EC330[index & BYTE_MASK].slot_mode    = 1;

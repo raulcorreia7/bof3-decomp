@@ -22,7 +22,7 @@ const StepHandlers6 g_UIMessageScrollStateStepHandlers = {
     {
      UI_MessageClosePanel, UI_MessageWaitChoiceOpen,
      UI_MessageScrollChoice, UI_MessageUpdateStepCloseChoice,
-     UI_MessageWaitChoiceClosed, func_8015102C,
+     UI_MessageWaitChoiceClosed, UI_MessagePhaseEnd,
      }
 };
 

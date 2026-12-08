@@ -207,4 +207,24 @@ extern Callback g_PlCharNinaAdultRouteStepHandlers[];
 
 /* The retail caller passes the cue word unmasked (the delay slot holds the add, not a zero-extend), so this unit sees the resident dispatcher's argument as a full word. */
 
+#define PLCHAR_START_PERSONAL_SWING(check_step)                                   \
+    u8 direction;                                                                 \
+    direction = SELF(Actor)->direction;                                           \
+    if (!(direction & 1)) {                                                       \
+        SELF(Actor)->direction = (direction - 1) & 7;                             \
+        if (!((check_step)() & BYTE_MASK)) {                                      \
+            SELF(Actor)->direction = (SELF(Actor)->direction + 2) & 7;            \
+            if (!((check_step)() & BYTE_MASK)) {                                  \
+                SELF(Actor)->direction = (SELF(Actor)->direction - 2) & 7;        \
+            }                                                                     \
+        }                                                                         \
+    }                                                                             \
+    /* FAKE: retail reads SND_SEPlay as void(s32). */                             \
+    ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);             \
+    Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & BYTE_MASK); \
+    SELF(Actor)->param.value = 0;                                                 \
+    SELF(Actor)->vars[3]     = 0;                                                 \
+    SELF(Actor)->counter     = 8;                                                 \
+    SELF(Actor)->vars[0]     = 1
+
 #endif

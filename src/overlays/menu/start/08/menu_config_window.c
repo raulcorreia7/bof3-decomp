@@ -70,19 +70,19 @@ typedef struct {
 } ConfigText;
 
 typedef struct {
-    MenuConfigMediumLabel msg_speed;
-    u8                    pad_0A[6];
-    MenuConfigLongLabel   window_color;
-    u8                    pad_1B[5];
-    MenuConfigLongLabel   background;
-    u8                    pad_2B[5];
-    MenuConfigShortLabel  sound;
-    u8                    pad_36[2];
-    Cpy8u                 autorun;
-    MenuConfigLongLabel   controller;
-    u8                    pad_4B[5];
-    ConfigText            chosen;
-    ConfigText            all;
+    MenuConfigMediumLabel  msg_speed;
+    u8                     pad_0A[6];
+    MenuConfigLongLabel    window_color;
+    u8                     pad_1B[5];
+    MenuConfigLongLabel    background;
+    u8                     pad_2B[5];
+    MenuConfigShortLabel   sound;
+    u8                     pad_36[2];
+    MenuConfigAutorunLabel autorun;
+    MenuConfigLongLabel    controller;
+    u8                     pad_4B[5];
+    ConfigText             chosen;
+    ConfigText             all;
 } ConfigRowLabels;
 
 typedef union {

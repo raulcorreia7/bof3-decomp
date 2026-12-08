@@ -116,14 +116,14 @@ MATCH static void Battle_JumpAttackAscend(void) {
 MATCH static void Battle_JumpAttackStrike(void) {
     u8*          type;
     PartyMember* work;
-    Cpy116*      slot;
+    Battler*     slot;
     u32          index;
 
     index = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 18);
     if ((index & BYTE_MASK) != GAME_NONE) {
         slot                                            = &g_BattleEffects[index & BYTE_MASK];
         /* one struct copy (the 16-byte block-move loop), read through the non-volatile cell */
-        *slot                                           = *(Cpy116*)g_BattleWorkCell;
+        *slot                                           = *(Battler*)g_BattleWorkCell;
         g_BattleEffects[index & BYTE_MASK].slot_mode    = 0;
         g_BattleEffects[index & BYTE_MASK].effect_type  = 0x12;
         g_BattleEffects[index & BYTE_MASK].header.mode  = 0;

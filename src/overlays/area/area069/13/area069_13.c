@@ -7,9 +7,7 @@ MATCH static void Area_UpdateGlideStep(void) {
 }
 
 MATCH void func_801F2C48(void) {
-    SELF(Actor)->counter = 0x40;
-    SELF(Actor)->vars[1] = 1;
-    g_Game.current->u.field.slide_counter -= 2;
+    AREA_SLIDE_BACK_STEP();
 }
 
 /* Shared code, placed here for link order. */

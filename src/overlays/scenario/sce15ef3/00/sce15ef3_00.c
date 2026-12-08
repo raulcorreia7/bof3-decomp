@@ -273,21 +273,7 @@ MATCH static void Scene_ClearActor_801D16BC(void) {
 /* kept: retail steps the row and tail pointers apart; a SpriteSpark walk changes the bytes. */
 /* func_801D16DC */
 MATCH static void Scene_Scenario15SparksClear(void) {
-    s32 index;
-    u8* row;
-    u8* tail;
-
-    row   = &AREA_SPRITE_SPARKS->active;
-    index = 0;
-    tail  = &AREA_SPRITE_SPARKS->life;
-    do {
-        *row     = 0;
-        tail[-1] = 0;
-        *tail    = 0;
-        tail += 0x18;
-        index += 1;
-        row += 24;
-    } while ((index & HALF_MASK) < 0x100U);
+    AREA_SPRITE_SPARKS_CLEAR();
 }
 
 /* Shared code, placed here for link order. */

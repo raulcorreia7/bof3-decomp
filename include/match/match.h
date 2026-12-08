@@ -145,7 +145,7 @@
 #endif
 #endif
 
-/* The menu cue bytes of func_80151C00 as scalars (slus.h holds their array form). */
+/* The menu cue bytes of UI_MessageChoiceBob as scalars (slus.h holds their array form). */
 extern s8 D_801490BA_byte __asm__("D_801490BA");
 extern u8 D_801490BB_byte __asm__("D_801490BB");
 

@@ -47,7 +47,7 @@ def test_each_absolute_macro_goes_through_the_hook(
 ) -> None:
     unit = tmp_path / "seam.c"
     unit.write_text(
-        '#include "psx/mem.h"\n#include "psx/hw_extra.h"\n'
+        '#include "psx/mem.h"\n#include "psx/hw.h"\n'
         "u32 mem(void) { return MEM(u32, 0x800E4000u); }\n"
         "u8* ptr(void) { return MEM_PTR(u8, 0x800E4000u); }\n"
         "u8* kernel(void) { return KERNEL_RAM(0u); }\n"

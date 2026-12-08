@@ -168,8 +168,8 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x790, .data, actor_walk_step]
-      - [0x79C, .rodata, actor_walk_step]
+      - [0x790, .data, actor_walk_step_data]
+      - [0x79C, .rodata, engine/actor/motion/actor_walk_step]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_17
     type: code
@@ -179,7 +179,7 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0x7BC, .data, game_reward_zenny_format]
-      - [0x7C0, .rodata, party_walk_probe]
+      - [0x7C0, .rodata, engine/party/party/party_walk_probe]
   # Placement: a source shared with the earlier segment must claim its sections first.
   - name: main
     type: code
@@ -302,7 +302,7 @@ segments:
       - [0x1A7D8, c, engine/state/mode/game_project_world_point]
       - [0x1A8F8, c, engine/party/party/party_leader]
       - [0x1B5FC, c, engine/actor/motion/actor_movement]
-      - [0x1B644, c, actor_walk_step]
+      - [0x1B644, c, engine/actor/motion/actor_walk_step]
       - [0x1BBBC, c, engine/actor/motion/actor_cell_staging]
       - [0x1C2E8, c, engine/state/mode/game_leader_switch]
       - [0x1D500, c, engine/actor/task/actor_turn_step]
@@ -327,7 +327,7 @@ segments:
       - [0x261B4, c, engine/area/map/area_walk_turn]
       - [0x26648, c, engine/party/party/party_follower]
       - [0x26BB8, c, engine/area/map/area_idle_actor]
-      - [0x26CD0, c, party_walk_probe]
+      - [0x26CD0, c, engine/party/party/party_walk_probe]
       - [0x26F60, c, engine/area/map/area_idle_actor_update]
       - [0x27FF8, c, engine/area/collision/area_climb_follower]
       - [0x2837C, c, engine/party/party/party_order]
@@ -364,7 +364,7 @@ segments:
       - [0x319C4, c, engine/area/collision/area_project_position]
       - [0x31A44, c, engine/camera/camera_set_encounter]
       - [0x31C98, c, engine/area/collision/area_is_within_reach]
-      - [0x31D18, c, area_reach_check]
+      - [0x31D18, c, engine/area/collision/area_reach_check]
       - [0x31E08, c, engine/area/collision/area_can_step_between]
       - [0x32024, c, engine/area/collision/area_can_walk_between]
       - [0x32254, c, engine/state/battle/game_battle_start_scripted]

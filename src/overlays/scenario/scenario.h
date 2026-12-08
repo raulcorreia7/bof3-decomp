@@ -155,4 +155,30 @@ void Party_FlashDamage(s32 color_index);
             return;                                      \
     }
 
+#define SCENE_INIT_CHAPTER_FLAGS(flag_var) \
+    do {                                   \
+        D_80146872 = 1;                    \
+        (flag_var) = 0;                    \
+    } while (0)
+
+#define SCENE_PARTY_HAS_CHAR(char_id)                          \
+    u8 i;                                                      \
+    for (i = 0; i < g_Game.party_size; i++) {                  \
+        if (g_Game.members[i].chr.character_id == (char_id)) { \
+            return 1;                                          \
+        }                                                      \
+    }                                                          \
+    return 0
+
+#define SCENE_START_STEP(s, sub)     \
+    Game_SetScriptActive();          \
+    g_ScenarioState.step     = (s);  \
+    g_ScenarioState.sub_step = (sub)
+
+#define SCENE_CLEAR_ACTOR_START_STEP(s, sub) \
+    *SELF(s8) = 0;                           \
+    Game_SetScriptActive();                  \
+    g_ScenarioState.step     = (s);          \
+    g_ScenarioState.sub_step = (sub)
+
 #endif

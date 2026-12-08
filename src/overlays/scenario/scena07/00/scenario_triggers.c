@@ -569,14 +569,7 @@ MATCH s32 Scene_BeginGisshanFight(s32 x, s32 y) {
 
 /* func_801FDA34 */
 MATCH static bool Scene_PartyHasGarr(void) {
-    u8 i;
-
-    for (i = 0; i < g_Game.party_size; i++) {
-        if (g_Game.members[i].chr.character_id == CHAR_ID_GARR) {
-            return 1;
-        }
-    }
-    return 0;
+    SCENE_PARTY_HAS_CHAR(CHAR_ID_GARR);
 }
 
 /* Shared code, placed here for link order. */

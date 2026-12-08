@@ -111,20 +111,20 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
     for (i = 0; i < 15; i++) {
         UI_SpriteDraw(task->pos.vx, task->pos.vy + (i + 3) * 8, UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + 24, 0x16, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + 24, UI_SPRITE_LIST_RIGHT_TOP, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 12; i++) {
-        UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + (i + 5) * 8, 0x17, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + (i + 5) * 8, UI_SPRITE_LIST_RIGHT_EDGE, UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + 136, 0x18, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw(task->pos.vx, task->pos.vy + 144, 0x19, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + 136, UI_SPRITE_LIST_BOTTOM_RIGHT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(task->pos.vx, task->pos.vy + 144, UI_SPRITE_LIST_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 9; i++) {
-        UI_SpriteDraw(task->pos.vx + (i + 1) * 8, task->pos.vy + 144, 0x1A, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx + (i + 1) * 8, task->pos.vy + 144, UI_SPRITE_LIST_BOTTOM_EDGE, UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(task->pos.vx + 80, task->pos.vy + 144, 0x1B, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(task->pos.vx + 80, task->pos.vy + 144, UI_SPRITE_LIST_BOTTOM_JOIN, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 6; i++) {
-        UI_SpriteDraw(task->pos.vx + (i + 11) * 8, task->pos.vy + 144, 0x1C, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx + (i + 11) * 8, task->pos.vy + 144, UI_SPRITE_LIST_COUNT_EDGE, UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 144, 0x1D, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 144, UI_SPRITE_LIST_COUNT_RIGHT, UI_SPRITE_ALT_PAGE);
     if (task->v.items.group == ITEM_CATEGORY_VITAL) {
         UI_SpriteDraw(task->pos.vx + 8, task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
         UI_SpriteDraw(task->pos.vx + 144, task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);

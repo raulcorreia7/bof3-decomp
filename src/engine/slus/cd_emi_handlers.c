@@ -11,7 +11,7 @@ const EmiRingSteps g_EmiRingSteps = {
      (uptr)EMI_SectorDecompress,
      (uptr)EMI_SectorUploadImage,
      (uptr)EMI_VABUploadBody,
-     (uptr)func_80163698,
+     (uptr)EMI_DoNothing,
      }
 };
 

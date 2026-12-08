@@ -333,30 +333,7 @@ MATCH void func_801F41D8(void) {
 }
 
 MATCH s32 func_801F4534(s32 x, s32 y) {
-    s32 i;
-    s32 off;
-    u8* mode;
-
-    i    = 0;
-    x    = x & BYTE_MASK;
-    y    = y & BYTE_MASK;
-    mode = &g_Game.members[0].facing;
-    off  = 0;
-    for (; i <= 0; i++, off += 4) {
-        if (x == D_801F55F0[off] && y == D_801F55F1[off] && D_801F55F2[off] == *mode) {
-            break;
-        }
-    }
-    if (i == 1) {
-        return 0;
-    }
-    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {
-        return 0;
-    }
-    SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F55F3[i * 4]);
-    Scene_StartToggleLock(0xF);
-    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
-    return 1;
+    AREA_TOGGLE_TRIGGER_SWITCH(x, y, D_801F55F0, D_801F55F1, D_801F55F2, D_801F55F3);
 }
 
 Callback D_801F4624[6] = {Area_FactoryEntranceGateStart,    Area_FactoryEntranceGateWait,

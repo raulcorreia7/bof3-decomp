@@ -105,11 +105,7 @@ MATCH u32 BMagic_SuddenDeathMoteAlloc(void) {
 
 /* func_801F03B0 */
 MATCH void BMagic_SuddenDeathOrbitClear(void) {
-    g_BMagicOrbit->header.flags = 0;
-    g_BMagicOrbit->header.mode  = 0;
-    g_BMagicOrbit->header.step  = 0;
-    g_BMagicOrbit->unk_03       = 0;
-    g_BMagicOrbit->unk_04       = 0;
+    BMAGIC_CLEAR_ORBIT_HEADER(g_BMagicOrbit);
 }
 
 /* D_801F0440 */

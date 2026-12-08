@@ -83,15 +83,7 @@ MATCH static void func_800AE438(void) {
 }
 
 MATCH static void func_800AE474(void) {
-    PartyMember* work;
-
-    work = SELF(PartyMember);
-    work->arg.count++;
-    if (work->arg.count == 0) {
-        Effect_Reset();
-    }
-    /* Reload: work does not survive the cue call. */
-    Area_PaletteUpdateTint((s8)SELF(PartyMember)->arg.count);
+    EFFECT_DIM_UP();
 }
 
 MATCH void func_800AE4D0(void) {

@@ -66,15 +66,7 @@ MATCH void Area_DrawScreenTint(void) {
 
 /* func_801F2F94 */
 MATCH static void Area_AnswerPickRecordPair(void) {
-    Actor* record;
-
-    record = g_ScriptActor;
-    MESSAGE_REQUEST_CLEAR();
-    record->args[0] = D_801F41D0[g_UIMessageChoice * 2];
-    /* FAKE: retail reloads the selection byte after the 0x18 store; the
-     * compiler keeps the first load without a barrier (pure-C best 0x48/0x58). */
-    FAKE_BARRIER();
-    record->args[1] = D_801F41D1[g_UIMessageChoice * 2];
+    AREA_ANSWER_PICK_RECORD_PAIR(D_801F41D0, D_801F41D1);
 }
 
 /* func_801F2FEC */

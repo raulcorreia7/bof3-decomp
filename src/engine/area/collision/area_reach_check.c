@@ -1,6 +1,7 @@
 #include "engine/game/00/game_00.h"
 
-MATCH s32 func_801C7518(s32 pos_x, s32 pos_y, s32 reach) {
+/* func_801C7518 */
+MATCH s32 Area_CheckReach(s32 pos_x, s32 pos_y, s32 reach) {
     s32 off;
     s32 xa;
     s32 ya;

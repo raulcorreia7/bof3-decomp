@@ -99,9 +99,6 @@ MATCH void Boss_SpawnCastOverlay(void) {
     s32           enemy_index;
     u8*           effect_base;
     EnemyBattler* enemy_base;
-    Cpy16*        src;
-    Cpy16*        dest;
-    Cpy16*        end;
     u32*          record;
 
     record = SELF(u32);
@@ -113,18 +110,9 @@ MATCH void Boss_SpawnCastOverlay(void) {
         FAKE_BARRIER();
         enemy_index = g_Battle.active_battler;
         effect_base = (u8*)g_BattleEffects;
-        dest        = (Cpy16*)(effect_base + effect_offset);
         enemy_base  = g_BattleEnemyBattlers;
         enemy_index -= BATTLE_PARTY_CHARACTERS_COUNT;
-        src = (Cpy16*)&enemy_base[enemy_index];
-        end = src + 7;
-        do {
-            *dest = *src;
-            src += 1;
-            dest += 1;
-        } while (src != end);
-        /* FAKE: hold tail store before tail. */
-        COPY_TAIL_WORD(dest, src);
+        *(Battler*)(effect_base + effect_offset)  = *(Battler*)&enemy_base[enemy_index];
         g_BattleEffects[effect_index].header.mode = 0;
         g_BattleEffects[effect_index].header.step = 0;
         g_BattleEffects[effect_index].slot_mode   = 3;

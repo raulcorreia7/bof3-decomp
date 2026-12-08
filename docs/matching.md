@@ -137,7 +137,7 @@ a recomputed address or a statement reorder usually moves the allocator before a
 Each use carries an adjacent `/* FAKE: <reason>. */`; a dummy local counts as one, and its note
 carries the best pure-C score. A statement run the scheduler must hold in place is a plain
 `do { ... } while (0)` block; one that stands in three or more functions becomes a named statement
-macro (`SYS_DISPATCH_INDEX`, `COPY_TAIL_WORD`). Each block level adds to the loop weight of the
+macro (`SYS_DISPATCH_INDEX`). Each block level adds to the loop weight of the
 values inside and can change register allocation; `quality.py` reports bare blocks by nest depth.
 A raw `__asm__`, a bare `register ... asm("reg")` or a `.word` is not source.
 
@@ -178,7 +178,7 @@ Instructions missing from the candidate. Keep the store order of a slot write; o
 Instruction shape differs. Read load width and signedness off the retail bytes; check the declared
 global width; keep retail's left-to-right grouping. `lwl/lwr` and `swl/swr` are one aggregate
 access, not a byte loop; when retail keeps the source and destination of such a copy in two
-registers, write one struct assignment (`chr.base = chr.stats`), not `Cpy16u` halves on one base.
+registers, write one struct assignment (`chr.base = chr.stats`), not split halves on one base.
 A constant table pointer that retail loads in the loop preheader with the offset left in the
 displacement is a pointer local assigned inside the loop body. Check constant division/modulo and
 multiply-high operand order. COP2 uses the PsyQ `gte_*` macros, never scalar code. A plausible
@@ -481,7 +481,7 @@ Asm shows, then what to write. The compiler rules behind these, ordered by pass,
 - a row offset `i + 4` formed first (`addiu v0,s1,4`) then added to the row (`addu a3,a1,v0`) in each of two loop nests, the draft adding the 4 to the row first → a local in each loop's own block, `s32 row = i + 4;`, write `y + row`: a function-scope local changes the whole tail's allocation
 - an element address added index first, kept in the multiply's register (`addu a0,a0,s0`), where `&p[i]` gives `addu s0,s0,v0` → `&p[i]` and `p + i` expand pointer first; `i * sizeof(T) + (u32)p` puts the product first. A sum of two offsets follows its source order: `index * 8 + row * 0x30`
 - a map-bundle cell read whose `addu` chain adds the `0x80104000` base last (`goff*4 + y*w*2`, `+ x*2`, `+ base`) → the grid through the constant pointer, one term per step: `AREA_MAP_GRID_ROW(y)[x]` for `y*w*2` before `x*2`, `*(AREA_MAP_GRID + x + y * width)` for `x*2` first; never `grid[y * w + x]`
-- an effect slot's stride (`sll/subu/sll`) before the battler byte load, then the table base → compute the byte offset as `slot * sizeof(g_BattleEffects[0])`, read the battler index, add the offset to the table through a byte pointer; copy through the typed destination (`Cpy116*`) so the copy uses words
+- an effect slot's stride (`sll/subu/sll`) before the battler byte load, then the table base → compute the byte offset as `slot * sizeof(g_BattleEffects[0])`, read the battler index, add the offset to the table through a byte pointer; copy through the typed destination (`Battler*`) so the copy uses words
 - a table byte read `lbu`, then `sll`/`sra` 24 around later loads, the draft folding load and cast into `lb` → cast the other multiply operand to its width, `(s16)task->screen_y * factor`
 - `lbu` then `sll`/`sra` 24 on a byte term of a sum (`(s8)mod`), the draft using `lb` → the sum is 16 bits: an `s16` local or member takes it (`delta = delta + hp + (s8)mod;`, `t->m = (t->m + (s8)p[1]) << 8;`); an `s32` local or a product folds the cast into `lb`. The reverse (`lb` where the draft has `lbu` + `sll`/`sra` before a halfword store) → the sum goes through an `s32` local before the 16-bit store
 - `lhu`, `sll 16`, `sra 24` on a halfword member added into another, the draft using `lb` → the member is `s16` and the source shifts it, `track->sample[0] += track->weight[0] >> 8;`; `(s8)(u16 >> 8)` reads only the high byte

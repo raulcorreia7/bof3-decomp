@@ -58,11 +58,11 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     entry = (AreaLoad*)g_AreaLoads[g_GameAreaId];
     if (entry->matrix != 0) {
         SetColorMatrix((MATRIX*)entry->matrix);
-        entry                      = (AreaLoad*)g_AreaLoads[g_GameAreaId];
-        *(Cpy8u*)&g_AreaCameraBias = *(Cpy8u*)((u8*)entry->matrix + 0x20);
+        entry            = (AreaLoad*)g_AreaLoads[g_GameAreaId];
+        g_AreaCameraBias = *(CameraAngle*)((u8*)entry->matrix + 0x20);
     } else {
         SetColorMatrix((MATRIX*)D_8018214C);
-        *(Cpy8u*)&g_AreaCameraBias = *(Cpy8u*)s_ScriptCopyBlock;
+        g_AreaCameraBias = *(CameraAngle*)s_ScriptCopyBlock;
     }
 
     if (((s8)g_ScenarioState.flags_01 & SCENARIO_STATE_CHAPTER_ADVANCE) != 0) {

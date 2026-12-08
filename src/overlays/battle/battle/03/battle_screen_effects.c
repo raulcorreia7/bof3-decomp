@@ -192,7 +192,7 @@ MATCH void func_801E6B28(void) {
     Area_SceneSelectRecord(0x18);
     SELF(PartyMember)->active_flags = 0x80;
     SELF(PartyMember)->mirror       = 0;
-    type                            = *(u16*)((u8*)g_Battle.action + 2u);
+    type                            = g_Battle.action->ability_id;
     if ((D_801CA71C[type].mask & 0x200u) != 0u) {
         Script_Select(0);
     } else {

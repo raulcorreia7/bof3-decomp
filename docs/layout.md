@@ -259,7 +259,7 @@ void      EMI_Init(void);   /* code in a format header */
 - Area → `include/area/*.h`; owns: area tasks, maps, area data
 - Battle → `include/battle/*.h`; owns: battle handlers, actors, work records, battle state
 - Scene → `include/scenario/*.h`; owns: scene steps, effects and the party formation shared across images
-- Overlay loading → `include/sys/{emi,exe,loader_tail}.h`, `include/etc/overlay.h`; owns: EMI and executable loading, overlay tables
+- Overlay loading → `include/sys/{emi,exe,loader_tail}.h`; owns: EMI and executable loading, overlay tables
 - Main executable exports → `include/slus/*.h`; owns: `SLUS_004.22` symbols the overlays read or call
 - Platform and matching → `include/types.h`, `include/common/*.h`, `include/psx/*.h`, `include/psyq/*.h`, `include/match/*.h`; owns: C widths, shared helpers, PSX and PsyQ interfaces, match-only helpers
 

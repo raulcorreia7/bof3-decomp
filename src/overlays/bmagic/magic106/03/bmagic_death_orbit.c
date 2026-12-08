@@ -97,11 +97,7 @@ MATCH u32 BMagic_DeathSparkAlloc(void) {
 
 /* func_801EF970 */
 MATCH static void BMagic_DeathSparkClear(void) {
-    g_BMagicOrbit->header.flags = 0;
-    g_BMagicOrbit->header.mode  = 0;
-    g_BMagicOrbit->header.step  = 0;
-    g_BMagicOrbit->unk_03       = 0;
-    g_BMagicOrbit->unk_04       = 0;
+    BMAGIC_CLEAR_ORBIT_HEADER(g_BMagicOrbit);
 }
 
 /* D_801EF9C4 */

@@ -138,12 +138,18 @@ typedef struct MenuConfigShortLabel {
 
 ASSERT_SIZE(MenuConfigShortLabel, 0x06);
 
-extern MenuConfigMediumLabel D_801D0DE0;
-extern MenuConfigLongLabel   D_801D0DEC;
-extern MenuConfigLongLabel   D_801D0DF8;
-extern MenuConfigShortLabel  D_801D0E04;
-extern Cpy8u                 D_801D0E0C;
-extern MenuConfigLongLabel   D_801D0E14;
+typedef struct MenuConfigAutorunLabel {
+    u8 text[8]; /* 0x00 */
+} MenuConfigAutorunLabel;
+
+ASSERT_SIZE(MenuConfigAutorunLabel, 0x08);
+
+extern MenuConfigMediumLabel  D_801D0DE0;
+extern MenuConfigLongLabel    D_801D0DEC;
+extern MenuConfigLongLabel    D_801D0DF8;
+extern MenuConfigShortLabel   D_801D0E04;
+extern MenuConfigAutorunLabel D_801D0E0C;
+extern MenuConfigLongLabel    D_801D0E14;
 
 typedef struct Start08Rotation {
     u16 unk_00;
@@ -1116,7 +1122,8 @@ s32  func_801E7EB4(s32 unused_character, s32 unused_record);
 s32  func_801E7EBC(s32 character_index, s32 record_index);
 s32  func_801E8BA0(s32 unused_character, s32 unused_record);
 
-void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values);
+/* func_80164EF8 */
+void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
 
 /* step values of g_MenuCampStepHandlers: one per handler. */
 typedef enum MenuCampStep {
