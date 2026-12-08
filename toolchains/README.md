@@ -10,9 +10,8 @@ verifies the pinned digests.
 local archive under `inputs/external/private-assets/psyq/3.7/` when present; otherwise it downloads
 the archive and checks the pinned SHA-256.
 
-`tools/setup.py` finishes setup by extracting the disc; it writes `build/`, not this directory.
-`toolchains/rizin/` holds the Rizin release that `bin/rz` runs
-([matching tools](../docs/toolchain.md#matching-tools)).
+`tools/build/setup.py` finishes setup by extracting the disc; it writes `build/`, not this directory.
+`toolchains/rizin/` holds the Rizin release ([matching tools](../docs/toolchain.md#matching-tools)).
 
 The host tools, setup order, compiler chain and PsyQ evidence are in
 [docs/toolchain.md](../docs/toolchain.md).

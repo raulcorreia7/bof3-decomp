@@ -410,19 +410,19 @@ extern volatile u8 g_BattlePanelStep;
 
 ### Rename steps
 
-`tools/symbol.py rename` adds the symbol's `config/symbols/<image>.toml` row with its `source`, rewrites every
+`tools/build/symbol.py rename` adds the symbol's `config/symbols/<image>.toml` row with its `source`, rewrites every
 tracked user (definition, prototypes, uses, `config/`), keeps the address name in a comment and moves
 the unit file. Then prove every touched image with `check-<image>`:
 
 ```sh
-tools/symbol.py rename func_<ADDR> <Name> --image <target> --local --source "<description>" --dry-run
-tools/symbol.py rename func_<ADDR> <Name> --image <target> --local --source "<description>"
-tools/symbol.py params <Name> old=new ...     # parameter names: definition and prototypes
+tools/build/symbol.py rename func_<ADDR> <Name> --image <target> --local --source "<description>" --dry-run
+tools/build/symbol.py rename func_<ADDR> <Name> --image <target> --local --source "<description>"
+tools/build/symbol.py params <Name> old=new ...     # parameter names: definition and prototypes
 ```
 
 A named symbol is one name in every image, so `rename` changes its row in every table that has it. An
 address name is unique only per image: give `--image <target>` once per image that holds the twin at
 that address; a twin at another address is another call. `--local` or `--scope PATH...` limits the
 files; the resident images (`exe/slus_004_22`, `emi/etc/game/00`) rename with no scope.
-`tools/symbol.py add` writes a row without a rename, and `tools/symbol.py refs` ranks the units to
+`tools/build/symbol.py add` writes a row without a rename, and `tools/build/symbol.py refs` ranks the units to
 name first.

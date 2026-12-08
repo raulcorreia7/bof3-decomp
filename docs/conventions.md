@@ -30,7 +30,7 @@ statements. A workaround stays only when the retail bytes need it, and its comme
 
 ### Address breadcrumbs
 
-- `/* func_ADDR */` or `/* D_ADDR */` on the line above every named definition, and above an extern that only assembly defines; a body in several images lists each address once with its images, `/* func_A (area001, area002), func_B (area003) */` → `tools/check_crumbs.py`
+- `/* func_ADDR */` or `/* D_ADDR */` on the line above every named definition, and above an extern that only assembly defines; a body in several images lists each address once with its images, `/* func_A (area001, area002), func_B (area003) */` → `tools/checks/crumbs.py`
 
 ## Write it as the original programmer did
 
@@ -93,12 +93,12 @@ the same in every area. `include/msg/messages.def` names the ids, one line each,
 `DEFINE_MESSAGE(AREA037, 0x05E, FOLLOW_ME)`, one section per archive and a `SYSTEM` section for the
 system table. The tag is two to four words that describe the message; an id with no tag yet is named by its
 number (`0x007, 007`). Code writes `MSG_AREA037_FOLLOW_ME` or `MSG_SYSTEM_FOUND_ZENNY` anywhere:
-`include/msg/message_ids.h` turns the file into one enum, and `tools/message_ids.py` picks the table
+`include/msg/message_ids.h` turns the file into one enum, and `tools/build/message_ids.py` picks the table
 from the call (`UI_MessageRequest` is system). A bank that several archives share (AREA175 to AREA185,
 AREA079 to AREA081, AREA090 and AREA154, AREA157, AREA164 and AREA165, AREA191 and AREA192) gets one
 section per archive with the same lines repeated, so a name always says which archive it belongs to.
 Message text never enters the repo. To rename an id, edit its tag in `messages.def`, then run
-`tools/message_ids.py --rewrite`; `--check` fails on a use with no line, and `--seed` adds untagged lines.
+`tools/build/message_ids.py --rewrite`; `--check` fails on a use with no line, and `--seed` adds untagged lines.
 
 To edit the text, `bof3 assets extract --only text -o build` writes `build/text/BIN/<module>/<ARCHIVE>/11.json`
 from your disc; `bof3 assets import message 11.json -o 11.bin` rebuilds the table.
@@ -176,7 +176,7 @@ not a comment.
 - widths and assert macros → `include/types.h`
 - positions, cells, steps; fixed-point `Coord`; colour records → `include/common/geometry.h`, `include/common/color.h`, `include/common/fixed.h`
 - generic helpers and masks → `include/common/util.h`
-- the 14 `FAKE_*` helpers, the only matching constraints (one form each; every use carries `/* FAKE: reason. */`; no raw `__asm__`, `register ... asm` or `.word` elsewhere) → `include/match/match.h`
+- the `FAKE_*` helpers, the only matching constraints (one form each; every use carries `/* FAKE: reason. */`; no raw `__asm__`, `register ... asm` or `.word` elsewhere) → `include/match/match.h`
 - `ABS`, the vendored PsyQ form → `include/psyq/abs.h`
 - PsyQ declarations and records → the PsyQ headers (`include/psyq`); game-only additions in `include/psx/psyq.h`
 - game records → `include/<subsystem>/`

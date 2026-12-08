@@ -64,11 +64,11 @@ each.
 
 The studio's pipeline, as the disc records it, and the target that runs each step here.
 
-- compile each unit (GCC 2.7.2, ASPSX, `-O2 -G0`) → `tools/cc.py`, one Ninja edge per `c` row
+- compile each unit (GCC 2.7.2, ASPSX, `-O2 -G0`) → `tools/harness/cc.py`, one Ninja edge per `c` row
 - link the executable with PsyQ 3.7 → `exe+slus_004_22` with the SDK member objects
-- link each overlay at its window, against the executable's symbols → one image per target; `tools/link_symbols.py` provides the executable's addresses
+- link each overlay at its window, against the executable's symbols → one image per target; `tools/build/link_symbols.py` provides the executable's addresses
 - write the PS-X EXE and the raw overlay payloads → `build/cmake/<image>.bin`
-- pack each EMI from code and assets → `archives`: `tools/disc.py pack` runs `bof3 emi pack`, one Ninja edge per archive; assets are the extracted retail entries
+- pack each EMI from code and assets → `archives`: `tools/build/disc.py pack` runs `bof3 emi pack`, one Ninja edge per archive; assets are the extracted retail entries
 - master the disc → `bof3 assets import disc` patches a copy of the retail image; state: partial: system area, directories, Form 2 streams and track 2 come from the retail image
 - one assembly file per function of a multi-function `c` row → `tools/build/split.py`: `build/asm/<image>/<function>.s`, so a draft or `INCLUDE_ASM` sits inside a unit
 - a `c` row named by its path from `src/` (`engine/sound/sound`) → `tools/build/split.py`, `tools/bof3/resolve/`: the engine rows use it; `check-tree` rejects a `../` row
@@ -117,7 +117,7 @@ A file is named for what it holds, in lower snake case, two or three words, with
 or image id except where nothing better is known. The image folder (`area047/13`) keeps the id, so
 the file need not repeat it.
 
-- an overlay's main unit → what the overlay is, where the wiki identifies it with certainty: a place (`mcneil.c`), a spell by the ability name in the wiki's ability-to-module table (`inferno.c`, `thundr_strike.c`) when every ability of the module carries that one name; a module several abilities share, the placeholder `Noting` and a module the table lacks stay `<archive>_<slot>.c`; the data rows take the unit's name (`inferno_data`)
+- an overlay's main unit → what the overlay is, where the wiki identifies it with certainty: a place (`mcneil.c`), a spell by the ability name in the wiki's ability-to-module table (`inferno.c`, `thunder_clap.c`) when every ability of the module carries that one name; a module several abilities share, the placeholder `Noting` and a module the table lacks stay `<archive>_<slot>.c`; the data rows take the unit's name (`inferno_data`)
 - the overlay's header block → `overlay_header.c`: the module id word at the image's first byte, its own row and object, in every family
 - data after the last function → in the unit that owns it, as a file-scope table after the bodies, with a `.data` row of the unit's name after the `c` row (`area030_05`); a file of its own only where the retail layout forbids it
 - a data table or tail with no function in its file → its subject when a reader names it (`fishing_anchors.c`, `fairy_village_rewards.c`), else the area tail is an asset row (`<archive>_<slot>_payload`, [data](layout.md#code-side-data-and-asset-data)) with no file; a file never carries its address
@@ -144,8 +144,8 @@ writes `<function>.s` for each function of a row, and `tools/match.sh` compiles 
 ## Matched state
 
 `MATCH` markers stay on each function, so a merge moves markers and never adds or drops one.
-`tools/check_matches.py` compares MATCH functions per image by address, so a move between files
-passes; `tools/check_markers.py` checks each definition; `report.json` counts functions from the
+`tools/checks/matches.py` compares MATCH functions per image by address, so a move between files
+passes; `tools/checks/markers.py` checks each definition; `report.json` counts functions from the
 symbols of each image, not files. A unit PR changes no address, no marker and no byte.
 
 ## Unit rules by image family
@@ -153,7 +153,7 @@ symbols of each image, not files. A unit PR changes no address, no marker and no
 A change that merges functions into units converts whole images: `git mv` the first function file to
 the unit name, append the other bodies in address order, delete the thin wrappers and the merged
 files, replace the rows. The proof is `BOF3_CC_CACHE=0` `check-<image>` for every touched image,
-`tools/check_markers.py`, `tools/check_matches.py public/main` and the full gate; no `Match-Removed`,
+`tools/checks/markers.py`, `tools/checks/matches.py public/main` and the full gate; no `Match-Removed`,
 `Kept-Removed` or `Quality-Allowed` line.
 
 34 of the 35 boss images show no proven boundary (only data-cluster edges, which no rule
@@ -264,7 +264,7 @@ modules (`cd`, `sound`, `input/pad`, `emi/loader`). So the seams are the PsyQ he
 `include/psyq/` (a port supplies the same functions), the scratchpad cell `g_Self` in
 `include/psx/mem.h` (a port makes it a variable), the EMI loader and the fixed overlay windows (a
 port links every overlay into one program, so same-address `func_<ADDR>` names in different images
-must become `static` or carry the image), and the format headers with their 188 `ASSERT_SIZE` lines
+must become `static` or carry the image), and the format headers with their `ASSERT_SIZE` lines
 (little-endian, natural packing; records loaded from the disc that hold RAM addresses need a
 translation step). Choices that make a port harder: open-coding an SDK macro where the macro matches,
 copying engine code into an overlay unit instead of calling it, retail addresses in C, and a global

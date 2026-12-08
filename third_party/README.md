@@ -19,7 +19,6 @@ from each project's repository; read the upstream terms before you redistribute 
 | `psx_psyq_signatures` | none stated | submodule | pin only |
 | `splat64`, `spimdisasm` | MIT | Python packages locked in `uv.lock` | no |
 | `objdiff-cli` | Apache-2.0 | release download in [docs/toolchain.md](../docs/toolchain.md#matching-tools) | no |
-| `coddog` | Apache-2.0 | release download in [docs/toolchain.md](../docs/toolchain.md#matching-tools) | no |
 | `rizin` | LGPL-3.0 | release download in [docs/toolchain.md](../docs/toolchain.md#matching-tools) | no |
 | `bof3-data-doc` | none stated: cite only | submodule under `references/` | pin only |
 | `vast-violence` | none stated: cite only | submodule under `references/` | pin only |

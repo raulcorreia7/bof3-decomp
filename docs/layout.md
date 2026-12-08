@@ -109,7 +109,7 @@ An image's text run is one translation unit: `<archive>_<slot>.c` in the image f
 (`#include "shared/Area_RoundSpriteCoordinate.inc.c"`), so the image keeps no thin wrapper: an edit to
 the body reaches the executable and every overlay that includes it. The function files stay as they
 are, so matching and review work per function, and the image's `splat.yaml` holds one `c` row for
-the run (`[0x4, c, area157_13]`). `tools/check_sources.py` counts a source that a row's unit includes
+the run (`[0x4, c, area157_13]`). `tools/checks/sources.py` counts a source that a row's unit includes
 as named.
 
 To convert an image:
@@ -427,12 +427,12 @@ The generator (`tools/bof3/link/symbols.py`) fails with the row and the fix for 
 bad address or an overlap.
 
 An image links with splat's `linker.ld` and its auto files. For each name the objects leave
-undefined, `tools/link_symbols.py` adds `PROVIDE(NAME = 0xADDR);` from the table: an address name
+undefined, `tools/build/link_symbols.py` adds `PROVIDE(NAME = 0xADDR);` from the table: an address name
 spells its own address; a readable name resolves in the rows the image sees, which are its own
 table, the resident images that `config/link.toml` lists in `visible_to`, and the owners its
 `splat.yaml` names. `exe/logo` is a separate address space and sees only its own table. PROVIDE
 defines a name only when nothing else does. For each row of the image's own table that the
-image's objects define, `link_symbols.py` also adds `ASSERT(NAME == 0xADDR, ...)`: the linker
+image's objects define, `tools/build/link_symbols.py` also adds `ASSERT(NAME == 0xADDR, ...)`: the linker
 proves the row against the address the image gave the symbol. A wrong row fails the link of that
 image, and the failure names the row, the address it says, and the address the image links.
 

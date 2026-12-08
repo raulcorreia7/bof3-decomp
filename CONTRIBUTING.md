@@ -34,16 +34,16 @@ is `exe+slus_004_22`). Common contributions include naming remaining `func_`/`D_
 replacing raw offsets with typed structs or enums, deduplicating shared overlay code, and improving
 portable C (`-DTARGET_PSX=0`) hygiene.
 
-1. **Pick a target.** Run `tools/symbol.py refs` to find high-impact unnamed symbols, or browse open
+1. **Pick a target.** Run `tools/build/symbol.py refs` to find high-impact unnamed symbols, or browse open
    issues. Check [naming](docs/naming.md) and [conventions](docs/conventions.md) before inventing
    new names or types.
 
-2. **Make the change.** For a symbol rename, use `tools/symbol.py rename` so the symbol table row,
+2. **Make the change.** For a symbol rename, use `tools/build/symbol.py rename` so the symbol table row,
    comment, and every reference update together:
 
    ```sh
-   tools/symbol.py rename func_<ADDR> <NewName> --image <target> --local --source "<evidence>" --dry-run
-   tools/symbol.py rename func_<ADDR> <NewName> --image <target> --local --source "<evidence>"
+   tools/build/symbol.py rename func_<ADDR> <NewName> --image <target> --local --source "<evidence>" --dry-run
+   tools/build/symbol.py rename func_<ADDR> <NewName> --image <target> --local --source "<evidence>"
    ```
 
    If you add or move a `.c` unit or header, re-run `cmake -G Ninja -B build/cmake -S .`.

@@ -16,14 +16,9 @@ Fix causes before functions:
 - Group the open functions by cause (their `INCLUDE_ASM` rows). A shared fix that unblocks a
   group (header type, struct layout, prototype, data declaration, compiler flag) comes before
   per-function tries.
-- Reuse matched twins and idioms ([coddog](toolchain.md#coddog)); a matched twin is shared, not
-  lifted again. A cluster is worth a look only while one member is still `INCLUDE_ASM`:
-  `bin/coddog cluster <target>` names the lead, `bin/coddog match <target> <lead> -t 0.99` lists
-  the members. Every cluster in the 64 area images is fully matched, so the twin route is spent
-  there.
 - Take functions whose callees are exact first, then the smallest, then the highest scores.
 - A reviewed span that is the head of a longer function is fixed by a `splat.yaml` merge.
-- An SDK, BIOS or hardware unit is classified (`sdk`, `hand-asm` in `tools/objdiff_config.py`) and
+- An SDK, BIOS or hardware unit is classified (`sdk`, `hand-asm` in `tools/build/objdiff_config.py`) and
   counted, never recovered as game source.
 
 Only the image link proves bytes. A new header, `hand/` file or `NON_MATCHING` marker changes the
@@ -49,7 +44,7 @@ nothing and take no `FAKE:` note.
   and the `#else` branch holds its plain (unmarked) C equivalent with the assembly's inputs, outputs and
   effects plus a note on why C89 cannot express it. `USE_ASM` is derived automatically in `include/match/match.h`
   (`1` under `-DTARGET_PSX=1` without `NON_MATCHING`; `0` under `-DTARGET_PSX=0` or `NON_MATCHING`).
-  `check_markers.py` requires a `#if USE_ASM` ... `#else` C model for every function in `asm/<target>/hand/`
+  `tools/checks/markers.py` requires a `#if USE_ASM` ... `#else` C model for every function in `asm/<target>/hand/`
   and allows unmarked non-inline definitions nowhere else; counted apart, not debt.
 
 A draft builds only with `-DNON_MATCHING`; the matching build links the split assembly:
@@ -64,7 +59,7 @@ INCLUDE_ASM(func_<ADDR>);
 #endif
 ```
 
-`check-markers` refuses a new draft: every function is matched.
+`markers` refuses a new draft: every function is matched.
 
 The build passes the image's asm folder as `-DASM_DIR="build/asm/<target>"` (`asm/<target>/hand`
 for authored assembly), so `INCLUDE_ASM` takes only the unit name. A match removes one
@@ -138,7 +133,7 @@ Each use carries an adjacent `/* FAKE: <reason>. */`; a dummy local counts as on
 carries the best pure-C score. A statement run the scheduler must hold in place is a plain
 `do { ... } while (0)` block; one that stands in three or more functions becomes a named statement
 macro (`SYS_DISPATCH_INDEX`). Each block level adds to the loop weight of the
-values inside and can change register allocation; `quality.py` reports bare blocks by nest depth.
+values inside and can change register allocation; `tools/checks/quality.py` reports bare blocks by nest depth.
 A raw `__asm__`, a bare `register ... asm("reg")` or a `.word` is not source.
 
 ## Diagnose
@@ -324,7 +319,7 @@ Asm shows, then what to write. The compiler rules behind these, ordered by pass,
 - a repeated run (`prim = (POLY_G4*)g_GfxPrimCursor; SetPolyG4(prim); SetSemiTrans(prim, 1);`, a `rsin`/`rcos` pair) that a macro would put on one source line → keep it written out: `-g` line notes keep a source line's instructions together, so a macro or joined line changed the code
 - statement macros for written-out runs: `setRGB0`..`setRGB3` equal → `GFX_SET_RGB_ALL(poly, r, g, b);`; scratchpad vertex 0 zeroed, 1 copied from 2, 2 from `rsin`/`rcos` of one angle → `GFX_STEP_TRIANGLE_FAN(angle, radius);`; `g_ScriptVars[0]`..`[3]` zeroed → `SCRIPT_VARS_CLEAR_ALL();` (`..._EXCEPT_CHOICE`); `SetDrawMode` then `GFX_AddPrim` of a `DR_MODE` → `GFX_ADD_LAYER_DRAW_MODE(layer, tpage)`, `GFX_ADD_DRAW_MODE(tpage)`, `GFX_ADD_DITHERED_DRAW_MODE(layer, tpage)`; `x = g_Self->unk_09 - 1` stored back → `ACTOR_COUNT_DOWN(remaining, field);`; `UI_MessageStartArea(id)`, `g_GameRequest = GAME_REQUEST_MESSAGE`, scene step → `SCENARIO_MESSAGE_WAIT(id, step)` (`MESSAGE_START_WAIT(id)` without the step); `step_05 = 0; state_04 = 0;` → `SCENARIO_RETURN_TO_START();`
 - `bmagic.h` macros: `BMAGIC_EFFECT_COUNT` rows zeroing `header.flags/mode/step` → `BMAGIC_CLEAR_EFFECTS(i);` (keep the loop in `magic003/03`); palette row 26 and arena row 26 into two `u16*` → `BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);`; `Effect_SetActorMatrix();`, draw, `PopMatrix();` → `BMAGIC_DRAW_IN_ACTOR_MATRIX(draw);`, under `header.flags != 0` → `BMAGIC_DRAW_IF_ALIVE(draw);`, plus `header.step != 0` → `BMAGIC_DRAW_IF_RUNNING(draw);`, after `SYS_DISPATCH_BYTE(table, g_Self->header.step);` → `BMAGIC_DISPATCH_AND_DRAW(table, draw);`; with the effect's own matrix call → `..._IN_OWN_MATRIX(set_matrix, draw)` variants
-- `lui 0x1F800044` and a load before every access → a symbol for the cell (`tools/symbol.py add`); a cast of a constant address or of `g_ScratchPad` makes GCC hoist the base
+- `lui 0x1F800044` and a load before every access → a symbol for the cell (`tools/build/symbol.py add`); a cast of a constant address or of `g_ScratchPad` makes GCC hoist the base
 - a call result narrowed into a fresh register (`andi a0,v0,0xff`) where the draft narrows in place → declare the slot `u32` and mask the call with `& BYTE_MASK`
 - a palette scaler whose green channel is copied unscaled (`andi a1,v1,0x1f`, `sll a1,5`, two `mult`) → scale red and blue, green as `(color & 0xFFFF) >> 5 & 0x1F`; declare `color, red, green, blue, dst, i` in that order, which alone moves the pointer and colour registers
 - a byte-or-0xFF copy: load `v0`, test, `li v0,255` in the `beqz` delay slot, reload in the fall-through, one `sb` after the join → an `s32 letter` local: `letter = tbl[...]; if (letter == 0) { letter = 0xFF; } else { letter = tbl[...]; } *dst = letter;`; a `u8` local or `?:` leaves the result in `v1`
@@ -439,7 +434,7 @@ Asm shows, then what to write. The compiler rules behind these, ordered by pass,
 - a record set up through one base register at offset 0 (`sb 0(a0)`) and again at a later record's offset (`sb 0x6C(a0)`), every other member by `%lo` → every store through one record pointer stepped to the next record (`panel = &g_UIPanelTasks[16]; ...; panel += 3;`)
 - a global read-modified-stored with its own `lui` at every access, or the reverse (one `lui`/`addiu` and `0(reg)`) → the first is a scalar variable, the second a record member or array element (`g_Record.member`, `table[0]`). Spell the address as retail does, not a pointer local or `volatile` cast
 - a global loaded again after an `if` whose body only stores to another global → the store is a member store (record, union, array element): it drops every remembered memory value after a skipped block, a scalar store only its own. Store through the record, `((ScriptVarsRecord*)g_ScriptVars)->word = 0`
-- a value loaded again in an `else` arm or after a test, and `-fno-cse-follow-jumps -fno-cse-skip-blocks` brings the draft close → retail's label has more than one jump into it: write one condition, `if (a && b) { } else { }`, or nest the later `if` in the earlier. The flags only probe a one-off `tools/cc.py` compile, never a build setting
+- a value loaded again in an `else` arm or after a test, and `-fno-cse-follow-jumps -fno-cse-skip-blocks` brings the draft close → retail's label has more than one jump into it: write one condition, `if (a && b) { } else { }`, or nest the later `if` in the earlier. The flags only probe a one-off `tools/harness/cc.py` compile, never a build setting
 - `addiu v0,a0,-21` before each table compare after a `cell_x == 22` test, the draft folding it to a constant → write `cell_x - delta[dir][0] == 21`; `delta[dir][0] == cell_x - 21` lets cse fold `cell_x - 21` to 1
 - a member read through a pointer or `SELF` loaded again after its store or an earlier load → cse forgets a value at a varying address at the next store of any kind; a scalar or the task pointer word survives word and halfword member stores, not a byte or `*p` store or a call. Put retail's storing statement between the two accesses before any `FAKE_VOLATILE`
 - `andi 0xffff` or `sll`/`sra 16` on a stored sum, or a `lhu` reload, the draft doing the opposite → a narrowing store remembers the wide register for every read width and sign; reuse needs no store between (move the read above the next store), a reload needs one
@@ -618,8 +613,7 @@ most human-accurate C that still byte-matches:
 - `g_Self` and its members, not a `WORK` or `SP_PTR` view; `g_Game.members[i]`, not `D_801461xx`;
 - named constants ([values](conventions.md#how-a-value-is-written)); decimal for timers, sizes,
   positions and colours; `sizeof` for sizes;
-- `for` with init, condition and step; a `do`-`while` or `goto` where the bytes need one;
-- `bin/coddog` before matching a function that may have twins.
+- `for` with init, condition and step; a `do`-`while` or `goto` where the bytes need one.
 
 Style: [language and formatting](conventions.md#language-and-formatting).
 
@@ -641,8 +635,8 @@ across images. A union is only for one offset that holds different proven types.
 
 ## Traps
 
-- a split failure with `Duplicate symbol detected` (two names for one address in a target's table) → search `config/symbols/<image>.toml` for `0xADDR`; keep one name, or mark the other `alias = true` (the link still reads it); then `make`
-- a clean diff against stale names (`asm/` split before a symbol edit) → `make`; the `.splat.stamp` records the config
+- a split failure with `Duplicate symbol detected` (two names for one address in a target's table) → search `config/symbols/<image>.toml` for `0xADDR`; keep one name, or mark the other `alias = true` (the link still reads it); then `make build`
+- a clean diff against stale names (`asm/` split before a symbol edit) → `make build`; the `.splat.stamp` records the config
 - a target looks complete but a function is unlifted (code inside a `T_*`/`bin` subsegment) → split the subsegment at the function offset, re-splat, lift
 - a function in a multi-function unit never matches (the byte gate compares the whole subsegment) → split at each `glabel`/`jr $ra` boundary
 - a `.rodata` placement fails after declaration (jump-table entries are code addresses) → fix code size first, then declare the placement
