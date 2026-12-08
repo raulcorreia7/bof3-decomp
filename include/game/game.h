@@ -94,10 +94,12 @@ ASSERT_OFFSET(GraphicsPaletteAnimation, owner, 0x0C);
 ASSERT_SIZE(GraphicsPaletteAnimation, 0x10);
 
 /* D_80145BD4 */
-extern PaletteFade              g_PaletteFades[PALETTE_FADE_COUNT];
+extern PaletteFade g_PaletteFades[PALETTE_FADE_COUNT];
 /* The palette animation slots. */
+#define PALETTE_ANIMATION_COUNT 8
+
 /* D_80145D94 */
-extern GraphicsPaletteAnimation g_PaletteAnimations[8];
+extern GraphicsPaletteAnimation g_PaletteAnimations[PALETTE_ANIMATION_COUNT];
 
 /* The game's area state at 0x80143F00: the area being run, the area to return to and the pending area request.
  * Game_EnterArea stores the current area, its cell type and the scroll target into last_*, and func_801B146C hands
@@ -446,10 +448,6 @@ extern u8        D_801CD584[56];
 /* D_801CD5BC */
 /* D_801CD770 */
 extern u8        s_EncounterSpawnChances[8];
-/* D_801CD78C */
-extern u8        s_BattleEncounters[224];
-extern u8        D_801CD78D[];
-extern u8        D_801CD78F[];
 extern u16       g_BossArchiveSlots[42];
 extern u8        D_801CD8C0;
 extern u8        D_801CD8C4;

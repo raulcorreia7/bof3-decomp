@@ -18,7 +18,7 @@ MATCH void AreaAction_Run(s32 step_index) {
 }
 
 MATCH u16 func_801ACE9C(s32 index) {
-    return LOHU(g_SceneActorDefs[(u16)index * 8]);
+    return g_SceneActorDefs[(u16)index].id;
 }
 
 /* func_801ACEBC */

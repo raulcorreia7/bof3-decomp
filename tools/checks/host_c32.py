@@ -67,6 +67,7 @@ FLAGS_C64 = [
     "-Werror=int-to-pointer-cast",
     "-Werror=pointer-compare",
     "-Werror=compare-distinct-pointer-types",
+    "-Werror=int-conversion",
 ]
 ERROR_CLASSES = (
     ("static-after-extern", r"static declaration of .* follows non-static"),

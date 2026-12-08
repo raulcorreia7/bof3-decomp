@@ -111,10 +111,10 @@ MATCH void Battle_TurnAbilityLoad(void) {
             g_Battle.selected_actor = work;
             /* Retail builds this pointer as base + 0x118 + row * 0x140. */
             D_80146390              = &g_Game.members[type_index].u.turn.command;
-            D_80146386 = work->screen_x.value +
-                         g_BattlePanelOffsets[g_Game.members[type_index].chr.character_id * 8 + work->facing * 2];
-            D_80146388 =
-                work->screen_y.value + D_801EB0B1[g_Game.members[type_index].chr.character_id * 8 + work->facing * 2];
+            D_80146386              = work->screen_x.value +
+                                      g_BattlePanelOffsets[g_Game.members[type_index].chr.character_id][work->facing].x;
+            D_80146388              = work->screen_y.value +
+                                      g_BattlePanelOffsets[g_Game.members[type_index].chr.character_id][work->facing].y;
         } else {
             enemy_offset            = type_index * BATTLE_ENEMY_STRIDE;
             work                    = (PartyMember*)(g_BattleEnemies + enemy_offset);

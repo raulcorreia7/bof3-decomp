@@ -83,6 +83,12 @@ MATCH void UI_ListDrawScrollbar(u8* marks, u8 thumb_top, s16 x, s16 y, u8 thumb_
             i++;
         } while ((u16)i < total);
     }
+#ifdef AVOID_UB
+    /* Retail divides by total even when total == 0 (MIPS div does not trap on zero). */
+    if (total == 0) {
+        return;
+    }
+#endif
     poly = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(poly);
     top      = (u8)((track_size * thumb_top * 2 + total) / (total * 2)) + 3;

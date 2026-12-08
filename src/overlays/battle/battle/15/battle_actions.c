@@ -343,7 +343,6 @@ MATCH void Battle_StartHitEffect(void) {
     PartyMember* current;
     u8           slot;
     u8           target;
-    s32          panel_index;
 
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 3);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -365,11 +364,11 @@ MATCH void Battle_StartHitEffect(void) {
     if ((u32)work->slot < 3) {
         current = g_Game.current;
         g_BattleEffects[slot].screen_x =
-            work->screen_x.value + (s8)g_BattlePanelOffsets[current->chr.character_id * 8 + work->facing * 2];
-        panel_index                    = work->facing * 2 + current->chr.character_id * 8;
-        g_BattleEffects[slot].screen_y = work->screen_y.value + (s8)g_BattlePanelOffsets[panel_index + 1];
-        g_BattleEffects[slot].depth    = work->depth;
-        g_BattleEffects[slot].facing   = g_Game.members[work->slot].facing;
+            work->screen_x.value + g_BattlePanelOffsets[current->chr.character_id][work->facing].x;
+        g_BattleEffects[slot].screen_y =
+            work->screen_y.value + g_BattlePanelOffsets[current->chr.character_id][work->facing].y;
+        g_BattleEffects[slot].depth  = work->depth;
+        g_BattleEffects[slot].facing = g_Game.members[work->slot].facing;
     } else {
         g_BattleEffects[slot].screen_x = work->screen_x.value + g_BattleCurrentEnemy->panel_offset_x;
         g_BattleEffects[slot].screen_y = work->screen_y.value + g_BattleCurrentEnemy->panel_offset_y;

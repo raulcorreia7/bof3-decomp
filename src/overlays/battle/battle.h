@@ -144,8 +144,6 @@ extern BattleVoiceLine* g_BattleVoiceLists[217];
 /* One-field views of the same records: the party records (stride 0x140) and the
  * enemy records (stride 0x118), each anchored at the field the retail symbol
  * names. */
-extern u8               D_801454F5[];
-extern u8               D_801454F6[];
 extern u8               D_80145FA8[];
 
 /* One 8-byte message of the 16-message ring at g_BattleMessages; D_801EC328 is the next message to fill. */
@@ -191,7 +189,7 @@ extern u8                           g_BattleActionType_nv;
 extern u8                           D_801463B8[];
 extern volatile BattleSelectionType D_801CA71C[];
 /* D_801EB0B0 */
-extern s8                           g_BattlePanelOffsets[];
+extern Offset2S8                    g_BattlePanelOffsets[COMBATANT_COUNT][4];
 extern BattleTurn*                  g_BattleActorTurn;
 /* D_801EB4F0 */
 extern BattleEventSlot              g_BattleEventSlots[8];

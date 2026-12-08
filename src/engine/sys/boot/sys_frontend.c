@@ -52,7 +52,7 @@ MATCH void SYS_StartFrontend(void) {
     g_AreaDrawFlags         = AREA_DRAW_ALL_FLAGS;
     g_AreaDrawMode          = GFX_LAYER_FIELD_SCENE;
     g_Scripts               = AREA_SCRIPT_TABLE;
-    g_SceneActorDefs        = MEM_PTR(u8, (SCENE_TABLE_BASE + 4));
+    g_SceneActorDefs        = MEM_PTR(AreaActorDef, (SCENE_TABLE_BASE + 4));
     /* The frame that shows first is cleared first, then the other; each triple keeps the retail field order. */
     g_GfxBuffers[1].draw.b0 = 0;
     g_GfxBuffers[1].draw.g0 = 0;

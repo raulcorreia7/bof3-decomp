@@ -627,7 +627,7 @@ typedef enum BattleEncounterId {
     BATTLE_ENC_COUNT                = 56,
 } BattleEncounterId;
 
-/* Bits of g_Battle.outcome.options, seeded from s_BattleEncounters[encounter * 4]. */
+/* Bits of g_Battle.outcome.options, seeded from s_BattleEncounters[encounter].options. */
 typedef enum BattleOptionFlags {
     BATTLE_OPT_KEEP_CAMERA       = 1 << 0, /* skip the start-of-battle camera shift and height pitch */
     BATTLE_OPT_KEEP_SCROLL       = 1 << 1, /* skip scrolling back to the leader on exit */
@@ -638,6 +638,19 @@ typedef enum BattleOptionFlags {
     BATTLE_OPT_KEEP_BGM          = 1 << 6, /* do not pause or stop the field BGM across the battle */
     BATTLE_OPT_RUN_SCENE_PARTY   = 1 << 7, /* run Scene_SetupParty(g_Game.battle_order) when returning to the field */
 } BattleOptionFlags;
+
+/* One row of s_BattleEncounters, indexed by BattleEncounterId. */
+typedef struct BattleEncounter {
+    u8 options;     /* 0x00 - BATTLE_OPT_* flags seeded into g_Battle.outcome.options */
+    u8 scroll_dir;  /* 0x01 - g_Battle.scroll_dir */
+    u8 enemy_group; /* 0x02 - index into PSX_ARENA_ENCOUNTER table */
+    u8 boss_slot;   /* 0x03 - index into g_BossArchiveSlots */
+} BattleEncounter;
+
+ASSERT_SIZE(BattleEncounter, 4);
+
+/* D_801CD78C */
+extern BattleEncounter s_BattleEncounters[BATTLE_ENC_COUNT];
 
 /* `header.mode` of an enemy battler task, indexing g_BattleEnemyModeHandlers and each boss overlay's mode table. */
 typedef enum BattleEnemyMode {
@@ -912,7 +925,7 @@ extern u16           D_8014638A;
 /* FAKE: g_Battle.selected_actor as a global of its own; the sites that use it match only with a separate symbol. */
 extern PartyMember*  g_BattleSelectedActor;
 extern void*         D_80146390;
-extern s32           D_8014639C;
+extern void*         D_8014639C;
 extern u16           D_801463B2;
 /* FAKE: g_Battle.action_id as a global of its own; the sites that use it match only with a separate symbol. */
 extern volatile u16  g_BattleActionId;

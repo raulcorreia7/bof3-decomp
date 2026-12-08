@@ -52,7 +52,7 @@ MATCH void func_801C1840(void) {
     s32 inner;
 
     outer = 0;
-    entry = (u8*)D_801454F4;
+    entry = (u8*)g_SaveData.battle_ability_cursors;
 loop:
     inner = 2;
     cell  = entry + 2;

@@ -804,7 +804,7 @@ MATCH void func_801569B8(u8* record, s32 cell_x, s32 cell_y) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         jitter = RANDOM_MASK(3);
-        swing  = abs(16 - ((g_FrameCount & 0x1FFF) >> 8));
+        swing  = abs(16 - (s32)((g_FrameCount & 0x1FFF) >> 8));
         step   = i * 32;
         step += 32;
         spread                 = phase * 4 + step + jitter;

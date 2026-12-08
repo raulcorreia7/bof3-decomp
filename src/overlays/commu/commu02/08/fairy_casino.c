@@ -1524,11 +1524,8 @@ MATCH void Fairy_WaitWordPhraseKey(void) {
 
 /* func_801D5978 */
 MATCH void Fairy_RestoreWordPhraseBGM(void) {
-    s32 offset;
-
     if (WINDOW_EFFECT_IDLE()) {
-        offset = g_SaveData.snd_bgm_id * 4;
-        SND_SeqStop(g_SelectionSepSlots[offset], g_SelectionSepSlots[offset + 1]);
+        SND_SeqStop(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence);
         SND_BGMRequest(g_Commu02SavedBGM);
         while (EMI_IsReady() == 0) {
             SYS_ThreadWait(1U);

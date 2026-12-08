@@ -29,7 +29,7 @@ MATCH void UI_PanelUpdateTasks(void) {
                 task += sizeof(MenuPanelTask);
                 i++;
                 offset += sizeof(MenuPanelTask);
-            } while (i < 22);
+            } while (i < MENU_PANEL_COUNT);
             mode++;
             i = 0;
         } while (mode < 3);

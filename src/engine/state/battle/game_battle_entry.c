@@ -101,7 +101,7 @@ MATCH void Game_BattleLoadArchive(void) {
     D_80146856 = 0;
     D_80146855 = 0;
     if (BATTLE_IS_SCRIPTED()) {
-        arg = g_BossArchiveSlots[D_801CD78F[g_Battle.encounter * 4]];
+        arg = g_BossArchiveSlots[s_BattleEncounters[g_Battle.encounter].boss_slot];
     } else if (g_ScenarioState.scenario_id < SCENARIO_ADULT_DAUNA) {
         arg = 6;
     } else {

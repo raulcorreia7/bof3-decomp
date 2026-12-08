@@ -549,15 +549,12 @@ MATCH s8 Scene_CheckAngelStep(s32 x, s32 y) {
 
 /* func_801FD960 */
 MATCH s32 Scene_BeginGisshanFight(s32 x, s32 y) {
-    s32 value;
-
     if (g_GameArea.area_id == AREA_ID_MOUNT_ZUBLO_GISSHAN) {
         if ((SYS_TestFlag(g_SceneFlags, 3) == 0) && (y <= TO_COORD(32))) {
             if ((FIX_INT(x) - 74) < 2U) {
                 Game_SetScriptActive();
-                value = g_SaveData.snd_bgm_id * 4;
-                SND_StartDecrescendo(g_SelectionSepSlots[value], g_SelectionSepSlots[value + 1], BGM_CUE_LEVEL_DEFAULT,
-                                     0x20);
+                SND_StartDecrescendo(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot,
+                                     g_BGMTracks[g_SaveData.snd_bgm_id].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_ScenarioState.step     = 4;
                 g_ScenarioState.sub_step = 0;
                 return 1;

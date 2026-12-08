@@ -64,7 +64,7 @@ MATCH void Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group
     g_BattleEventSlotBytes[offset + 0xAu]           = 0u;
     g_BattleEventSlotBytes[offset]                  = flag | 0x1u;
     *(u16*)((g_BattleEventSlotBytes + offset + 8u)) = half;
-    *(u32*)((g_BattleEventSlotBytes + offset + 4u)) = payload;
+    *(u8**)((g_BattleEventSlotBytes + offset + 4u)) = payload;
 }
 
 /* func_801DE690 */

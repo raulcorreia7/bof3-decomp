@@ -49,7 +49,6 @@ FAKE_ALIAS_DECL(u8 g_SceneEventFlags[]);
 FAKE_ALIAS_DECL(u8 g_PartyBattleOrder[PARTY_SLOT_COUNT]);
 /* One bit per ability id: set once a party member has learned the ability, from a master or by watching an enemy. */
 FAKE_ALIAS_DECL(u32 g_LearnedAbilities[BIT_ARRAY_WORDS(BYTE_VALUE_COUNT)]);
-extern u8 D_801454F4[][3];
 /* A unit that must re-read the cell after every store (etc/game/00) defines FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE before its first include. */
 #ifdef FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
 /* D_80145988 */
@@ -169,7 +168,7 @@ extern u8                 D_8014933A;
 extern u8                 g_AreaSceneMode;
 /* D_80149340 */
 extern u8                 g_AreaHeightOffsetEnabled;
-extern void* const        g_AreaLoads[200]; /* 0x8017F974 */
+extern void* const        g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
 extern u8                 D_8014933C;
 /* D_80181B10 */
 extern const u8           D_80149C78[0x18]; /* clut row per icon cell */

@@ -60,15 +60,10 @@ MATCH void Battle_StartDamageNumber(void) {
     slot   = D_801EC2E0;
     source = slot->target.party;
     if (source->slot < BATTLE_PARTY_CHARACTERS_COUNT) {
-        u32 x_index;
-        u32 y_index;
-
-        x_index                = (source->facing * 2) + (source->script_section.value * 8);
-        x_offset               = g_BattlePanelOffsets[x_index];
+        x_offset               = g_BattlePanelOffsets[source->script_section.value][source->facing].x;
         COORD_INT(slot->pos.x) = source->screen_x.value + (s8)x_offset;
         source                 = slot->target.party;
-        y_index                = (source->facing * 2) + (source->script_section.value * 8);
-        offset                 = (g_BattlePanelOffsets + 1)[y_index];
+        offset                 = g_BattlePanelOffsets[source->script_section.value][source->facing].y;
     } else {
         type                   = source->slot - BATTLE_PARTY_CHARACTERS_COUNT;
         x_offset               = g_BattleEnemyBattlers[type].panel_offset_x;

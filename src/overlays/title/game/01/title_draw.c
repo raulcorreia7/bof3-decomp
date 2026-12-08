@@ -39,9 +39,7 @@ MATCH void Title_StartSelectionEffect(void) { /* func_801D1134 */
     selection = g_SaveData.snd_bgm_id;
 
     if (selection != 0xFFu) {
-        u32 offset = selection << 2;
-
-        SND_StartDecrescendo(g_SelectionSepSlots[offset], g_SelectionSepSlots[offset + 1u], BGM_CUE_LEVEL_DEFAULT,
+        SND_StartDecrescendo(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence, BGM_CUE_LEVEL_DEFAULT,
                              0x10);
     }
 }
@@ -55,9 +53,7 @@ MATCH void Title_StopSelectionEffect(void) { /* func_801D1184 */
     u8  selection     = *selection_ptr;
 
     if (selection != 0xFFu) {
-        u32 offset = selection << 2;
-
-        SND_SeqStop(g_SelectionSepSlots[offset], g_SelectionSepSlots[offset + 1u]);
+        SND_SeqStop(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence);
         *selection_ptr = 0xFFu;
     }
 }

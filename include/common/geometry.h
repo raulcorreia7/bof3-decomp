@@ -51,6 +51,9 @@ typedef Vec2U8 Cell2;
 /* A whole-unit offset or nudge on each axis. */
 typedef Vec2S32 Offset2;
 
+/* A byte-wide screen offset on each axis. */
+typedef Vec2S8 Offset2S8;
+
 /* The step one move takes on each axis, one byte wide; a table of them is indexed by direction. */
 typedef Vec2S8 Step2;
 

@@ -499,7 +499,7 @@ MATCH void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode
     u8  key;
     u8* record;
 
-    mode                = D_801CD78D[(scroll_mode & BYTE_MASK) * 4];
+    mode                = s_BattleEncounters[scroll_mode & BYTE_MASK].scroll_dir;
     g_EncounterOriginX  = origin_x;
     g_EncounterOriginY  = origin_y;
     g_Battle.scroll_dir = mode;

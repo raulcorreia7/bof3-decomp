@@ -114,6 +114,7 @@ ASSERT_SIZE(PaletteBank, AREA_PALETTE_ROWS* AREA_PALETTE_ROW);
  * a cell's centre is half a cell past its corner. */
 #define AREA_CELL_ORIGIN           0x4000
 #define AREA_CELL_HALF             0x40
+#define AREA_COUNT                 200
 #define AREA_CELL_GRID_ROWS        56                   /* rows of the cell grids: g_AreaCellGrid and g_AreaCells */
 #define AREA_CELL_GRID_COLS        28                   /* columns of the cell grids */
 #define MAP_BUNDLE_BASE            PSX_ARENA_MAP_BUNDLE /* the map bundle */
