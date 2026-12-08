@@ -846,6 +846,6 @@ Callback  g_BattleEquipItemModeHandlers[5]    = {Battle_SetEquipTarget, func_800
 /* D_800B44A0 */
 Callback  g_BattleEquipCommandModeHandlers[4] = {Battle_SetItemCommandTarget, func_8009A664, Battle_ConfirmEquipItem,
                                                  Battle_CancelEquipItem};
-static u8 s_gap_800B44B0[16]                  = {
+u8 D_800B44B0[16] = {
     0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00, 0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00,
 };

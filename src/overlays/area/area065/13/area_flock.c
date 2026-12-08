@@ -1,4 +1,5 @@
 #include "area065_13.h"
+#include "overlays/area/shared/world_cloud.h"
 
 #include "overlays/area/shared/Area_DrawHUDValue.inc.c"
 
@@ -28,14 +29,23 @@ MATCH static void func_801F4648(void) {
 
 #include "overlays/area/shared/g_AreaFlockModeHandlers.inc.c"
 
-static u8 s_gap_801F532C[24] = {
-    0x00, 0x00, 0x00, 0xE0, 0x00, 0xE0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20,
-    0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x01, 0x01,
+/* D_801F532C */
+Vec2U16 g_FlockVelocity[4] = {
+    {0x0000, 0xE000},
+    {0xE000, 0x0000},
+    {0x0000, 0x2000},
+    {0x2000, 0x0000},
+};
+static u8 s_gap_801F533C[8] = {
+    0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x01, 0x01,
 };
 
 /* D_801F5344 */
 Callback g_AreaMode2ModeHandlers[2] = {func_801F4648, Area_StepStreamSetDrawMode};
 
-static u8 s_gap_801F534C[10] = {
-    0x00, 0x50, 0x00, 0x00, 0xA0, 0xC0, 0x00, 0x00, 0x0A, 0x0C,
+/* D_801F534C */
+WorldCloudTexture g_WorldMapCloudTexture = {
+    {0, 80, 0, 0},
+    {160, 192, 0, 0},
+    {10, 12},
 };

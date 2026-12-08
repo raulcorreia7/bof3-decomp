@@ -9,6 +9,8 @@ LZ77_RestoreRegisters:
     /* CE2CC 801642CC 2400118D */  lw         $s1, 0x24($t0)
 
 
+.globl func_801642D0
+.type func_801642D0, @function
 func_801642D0:
     /* CE2D0 801642D0 21781600 */  addu       $t7, $zero, $s6
     /* CE2D4 801642D4 2000108D */  lw         $s0, 0x20($t0)

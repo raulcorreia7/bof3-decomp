@@ -595,8 +595,8 @@ char        g_BateTrainingTallyFormat[] = "%7d";
 char        g_BateTrainingGainFormat[]  = "%4d";
 /* D_801D0C20 */
 char        g_MenuStatFormat[]          = "%3d";
-static char s_gap_801D0C24[]            = "%3d/   ";
-static char s_gap_801D0C2C[]            = "   /%3d";
+char        D_801D0C24[]                = "%3d/   ";
+char        D_801D0C2C[]                = "   /%3d";
 /* D_801D0C34 */
 char        g_MenuExperienceFormat[]    = "%8d";
 /* D_801D0C38 */

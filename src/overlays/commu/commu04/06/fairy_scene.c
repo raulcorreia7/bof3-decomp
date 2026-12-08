@@ -285,4 +285,4 @@ Callback  g_Commu04StepHandlers[2]      = {Fairy_UpdateCopyShopSteps, Fairy_EndC
 Callback  g_Commu04Step0StepHandlers[7] = {Fairy_AskCopyItem,        Fairy_OpenCopyItemPanel, Fairy_PickCopyItem,
                                            Fairy_CloseCopyItemPanel, Fairy_ConfirmCopyItem,   Fairy_StartCopyJob,
                                            Fairy_AskChooseOtherItem};
-static u8 s_gap_801D1774[4]             = {0x00, 0x00, 0x00, 0x00};
+u8 D_801D1774 ALIGNED(4) = 0x00;

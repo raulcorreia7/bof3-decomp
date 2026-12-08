@@ -1420,7 +1420,7 @@ MATCH static void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 
         if (index >= 5) {
             index = 4;
         }
-        value      = s_BattleAffinityLevelBonus[index];
+        value      = s_BattleAffinityLevelBonus[0][index];
         rec[0x4B]  = value;
         rec[0x2B]  = value;
         D_801EBEFA = value;
@@ -1436,7 +1436,7 @@ MATCH static void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 
         if (index >= 5) {
             index = 4;
         }
-        value      = s_BattleAffinityLevelBonus[index];
+        value      = s_BattleAffinityLevelBonus[0][index];
         rec[0x4C]  = value;
         rec[0x2C]  = value;
         D_801EBEFB = value;
@@ -1452,7 +1452,7 @@ MATCH static void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 
         if (index >= 5) {
             index = 4;
         }
-        value      = s_BattleAffinityLevelBonus[index];
+        value      = s_BattleAffinityLevelBonus[0][index];
         rec[0x4D]  = value;
         rec[0x2D]  = value;
         D_801EBEFC = value;
@@ -1479,7 +1479,7 @@ MATCH static void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 
         if (index >= 5) {
             index = 4;
         }
-        value      = D_800B4E9E[index];
+        value      = s_BattleAffinityLevelBonus[2][index];
         rec[0x50]  = value;
         rec[0x30]  = value;
         D_801EBEFF = value;
@@ -1504,12 +1504,12 @@ MATCH static void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 
         if (index >= 5) {
             index = 4;
         }
-        value      = D_800B4E99[index];
+        value      = s_BattleAffinityLevelBonus[1][index];
         rec[0x52]  = value;
         rec[0x32]  = value;
         D_801EBF01 = value;
 
-        next       = D_800B4E99[index];
+        next       = s_BattleAffinityLevelBonus[1][index];
         rec[0x53]  = next;
         rec[0x33]  = next;
         D_801EBF02 = next;
@@ -1901,8 +1901,11 @@ Callback g_BattleGeneRightListModeHandlers[7] = {
 Callback g_BattleGeneStep6ModeHandlers[7] = {
     Battle_GeneEditOpen,    Battle_GeneEditWaitSlide,    func_800A60DC,       Battle_GeneEditConfirmPrompt,
     Battle_GeneEditCopyRow, Battle_GeneEditLeftListPick, Battle_GeneEditClose};
-static u8 s_gap_800B4D4C[48] = {
-    0x00, 0x07, 0x07, 0x00, 0x00, 0x00, 0x00, 0x00, 0x07, 0x07, 0x00, 0x00, 0x11, 0x0E, 0x04, 0x00,
+u8 D_800B4D4C[11] = {
+    0x00, 0x07, 0x07, 0x00, 0x00, 0x00, 0x00, 0x00, 0x07, 0x07, 0x00,
+};
+static u8 s_gap_800B4D58[36] = {
+    0x11, 0x0E, 0x04, 0x00,
     0x01, 0x02, 0x08, 0x0B, 0x0A, 0x11, 0x0F, 0xFF, 0x11, 0xFF, 0xFF, 0x0F, 0xFF, 0xFF, 0x10, 0xFF,
     0xFF, 0x03, 0x0E, 0xFF, 0x05, 0x0E, 0xFF, 0x08, 0x0D, 0xFF, 0x0C, 0x0D, 0xFF, 0x00, 0x00, 0x00,
 };
@@ -1938,78 +1941,22 @@ static u8       s_gap_800B4E91                = 0x00;
 static u8       s_gap_800B4E92                = 0x00;
 static u8       s_gap_800B4E93                = 0x00;
 /* D_800B4E94 */
-u8              s_BattleAffinityLevelBonus[5] = {0x00, 0x01, 0x02, 0x06, 0x07};
-static u8       s_gap_800B4E99                = 0x02;
-static u8       s_gap_800B4E9A                = 0x02;
-static u8       s_gap_800B4E9B                = 0x02;
-static u8       s_gap_800B4E9C                = 0x05;
-static u8       s_gap_800B4E9D                = 0x06;
-static u8       s_gap_800B4E9E                = 0x04;
-static u8       s_gap_800B4E9F                = 0x04;
-static u8       s_gap_800B4EA0                = 0x05;
-static u8       s_gap_800B4EA1                = 0x06;
-static u8       s_gap_800B4EA2                = 0x07;
-static u8       s_gap_800B4EA3                = 0x00;
-static u8       s_gap_800B4EA4                = 0x78;
-static u8       s_gap_800B4EA5                = 0x08;
-static u8       s_gap_800B4EA6                = 0x00;
-static u8       s_gap_800B4EA7                = 0x79;
-static u8       s_gap_800B4EA8                = 0x0D;
-static u8       s_gap_800B4EA9                = 0x00;
-static u8       s_gap_800B4EAA                = 0x02;
-static u8       s_gap_800B4EAB                = 0x13;
-static u8       s_gap_800B4EAC                = 0x00;
-static u8       s_gap_800B4EAD                = 0xE2;
-static u8       s_gap_800B4EAE                = 0x0C;
-static u8       s_gap_800B4EAF                = 0x0F;
-static u8       s_gap_800B4EB0                = 0x7A;
-static u8       s_gap_800B4EB1                = 0x85;
-static u8       s_gap_800B4EB2                = 0x00;
-static u8       s_gap_800B4EB3                = 0x7B;
-static u8       s_gap_800B4EB4                = 0x86;
-static u8       s_gap_800B4EB5                = 0x00;
-static u8       s_gap_800B4EB6                = 0x7C;
-static u8       s_gap_800B4EB7                = 0x87;
-static u8       s_gap_800B4EB8                = 0x00;
-static u8       s_gap_800B4EB9                = 0x7E;
-static u8       s_gap_800B4EBA                = 0x09;
-static u8       s_gap_800B4EBB                = 0x00;
-static u8       s_gap_800B4EBC                = 0x7D;
-static u8       s_gap_800B4EBD                = 0x88;
-static u8       s_gap_800B4EBE                = 0x00;
-static u8       s_gap_800B4EBF                = 0x5D;
-static u8       s_gap_800B4EC0                = 0x00;
-static u8       s_gap_800B4EC1                = 0x00;
-static u8       s_gap_800B4EC2                = 0x60;
-static u8       s_gap_800B4EC3                = 0x00;
-static u8       s_gap_800B4EC4                = 0x00;
-static u8       s_gap_800B4EC5                = 0x63;
-static u8       s_gap_800B4EC6                = 0x00;
-static u8       s_gap_800B4EC7                = 0x00;
-static u8       s_gap_800B4EC8                = 0x6A;
-static u8       s_gap_800B4EC9                = 0x00;
-static u8       s_gap_800B4ECA                = 0x00;
-static u8       s_gap_800B4ECB                = 0x4D;
-static u8       s_gap_800B4ECC                = 0x00;
-static u8       s_gap_800B4ECD                = 0x00;
-static u8       s_gap_800B4ECE                = 0x00;
-static u8       s_gap_800B4ECF                = 0x00;
-static u8       s_gap_800B4ED0                = 0x00;
-static u8       s_gap_800B4ED1                = 0x27;
-static u8       s_gap_800B4ED2                = 0x00;
-static u8       s_gap_800B4ED3                = 0x00;
-static u8       s_gap_800B4ED4                = 0x1A;
-static u8       s_gap_800B4ED5                = 0x00;
-static u8       s_gap_800B4ED6                = 0x00;
-static u8       s_gap_800B4ED7                = 0x73;
-static u8       s_gap_800B4ED8                = 0x48;
-static u8       s_gap_800B4ED9                = 0x49;
-static u8       s_gap_800B4EDA                = 0x37;
-static u8       s_gap_800B4EDB                = 0x00;
-static u8       s_gap_800B4EDC                = 0x00;
-static u8       s_gap_800B4EDD                = 0x00;
-static u8       s_gap_800B4EDE                = 0x00;
-static u8       s_gap_800B4EDF                = 0x00;
+u8              s_BattleAffinityLevelBonus[3][5] = {
+    {0x00, 0x01, 0x02, 0x06, 0x07},
+    {0x02, 0x02, 0x02, 0x05, 0x06},
+    {0x04, 0x04, 0x05, 0x06, 0x07},
+};
+u8              D_800B4EA4[4][3]              = {
+    {0x78, 0x08, 0x00},
+    {0x79, 0x0D, 0x00},
+    {0x02, 0x13, 0x00},
+    {0xE2, 0x0C, 0x0F},
+};
+u8              D_800B4EB0[15][3]             = {
+    {0x7A, 0x85, 0x00}, {0x7B, 0x86, 0x00}, {0x7C, 0x87, 0x00}, {0x7E, 0x09, 0x00}, {0x7D, 0x88, 0x00},
+    {0x5D, 0x00, 0x00}, {0x60, 0x00, 0x00}, {0x63, 0x00, 0x00}, {0x6A, 0x00, 0x00}, {0x4D, 0x00, 0x00},
+    {0x00, 0x00, 0x00}, {0x27, 0x00, 0x00}, {0x1A, 0x00, 0x00}, {0x73, 0x48, 0x49}, {0x37, 0x00, 0x00},
+};
 /* D_800B4EE0 */
 DragonFormStats g_DragonFormStats[21]         = {
     {{30, 25, 25, 15, 15}, {5, 5, 5, 5, 5, 5, 6, 6, 6}},
