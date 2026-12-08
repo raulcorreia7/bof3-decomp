@@ -8,24 +8,24 @@ MATCH void Battle_CastBlind(void) {
 
 /* func_8009EA8C */
 MATCH void Battle_DealHalfWeaponDamage(void) {
-    s16 temp_val;
-    temp_val = Battle_CalcDamage(g_Battle.active_battler, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON) >> 1;
-    g_Battle.target_record->hp_change = temp_val;
+    s16 saved_value;
+    saved_value = Battle_CalcDamage(g_Battle.active_battler, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON) >> 1;
+    g_Battle.target_record->hp_change = saved_value;
 }
 
 /* func_8009EACC */
 MATCH void Battle_CastSnap(void) {
     volatile u16* flags;
     s16           result;
-    u32           temp_val;
+    u32           saved_value;
 
     flags = &g_BattleState;
     /* FAKE: the block holds these two stores in place. */
     do {
         *flags |= BATTLE_STATE_DAMAGE_APPLIED;
-        temp_val = g_BattleActiveBattler;
+        saved_value = g_BattleActiveBattler;
     } while (0);
-    result                            = Battle_CalcDamage(temp_val, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON);
+    result                            = Battle_CalcDamage(saved_value, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON);
     g_Battle.target_record->hp_change = (result >> 1) + 1;
 }
 

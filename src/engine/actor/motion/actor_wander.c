@@ -61,10 +61,10 @@ MATCH void Actor_UpdateWander(Actor* record) {
             SELF(Actor)->direction = saved;
         after_check:
             func_801A2AE4(record, saved);
-            goto finish_step;
+            goto end_step;
         }
     } else {
-    finish_step:
+    end_step:
         Area_SetXFixed(record);
     }
 }
@@ -182,11 +182,11 @@ MATCH void Actor_UpdateChase(Actor* record) {
                 SELF(Actor)->direction = saved;
             after_check:
                 func_801A2AE4(record, saved);
-                goto finish_step;
+                goto end_step;
             }
         }
     } else {
-    finish_step:
+    end_step:
         Area_SetXFixed(record);
     }
 }
@@ -249,10 +249,10 @@ MATCH void Actor_UpdateWanderHome(Actor* record) {
             SELF(Actor)->direction = saved;
         after_check:
             func_801A2AE4(record, saved);
-            goto finish_step;
+            goto end_step;
         }
     } else {
-    finish_step:
+    end_step:
         Area_SetXFixed(record);
     }
 }

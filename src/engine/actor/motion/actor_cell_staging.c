@@ -85,7 +85,7 @@ MATCH void func_801B146C(void) {
             if (g_Game.walk_flags & 0x2000) {
                 g_Game.flags |= GAME_FLAG_SCRIPT_ACTIVE;
                 Actor_RequestRoute(SELF(Actor)->direction);
-                goto finish_step;
+                goto end_step;
             }
             work_d = SELF(Actor);
             if ((Area_CellGetCode(COORD_INT(work_d->pos.x), COORD_INT(work_d->pos.y)) & BYTE_MASK) == 0xC0) {
@@ -102,7 +102,7 @@ MATCH void func_801B146C(void) {
                   (pos_y == ((g_AreaMapBundle.height - 3) << 0x10))))) {
             Script_Request(SELF(Actor)->direction);
             Game_RequestAreaChange(g_GameLastAreaId, g_GameLastX, g_GameLastY, FACING_DOWN_RIGHT);
-            goto finish_step;
+            goto end_step;
         }
     next_step:
         work_g = SELF(Actor);
@@ -112,7 +112,7 @@ MATCH void func_801B146C(void) {
             Area_RequestLinkAtCell(COORD_INT(work_h->pos.x), COORD_INT(work_h->pos.y));
             g_GameRequest = GAME_REQUEST_AREA_CHANGE;
             Script_Request(SELF(Actor)->direction);
-            goto finish_step;
+            goto end_step;
         }
         work_i = SELF(Actor);
         if (!(Area_CellTestCorners(work_i->pos.x.fixed, work_i->pos.y.fixed, work_i->voice_flags.scene_flag, 0xA6, 0U) &
@@ -160,7 +160,7 @@ MATCH void func_801B146C(void) {
             work_k = SELF(Actor);
             if (Area_TestStepHooks(work_k->pos.x.fixed, work_k->pos.y.fixed) != 0) {
                 Actor_RequestRoute(SELF(Actor)->direction);
-                goto finish_step;
+                goto end_step;
             }
             func_801C329C();
             if (!GAME_SCRIPT_ACTIVE() && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) &&
@@ -170,7 +170,7 @@ MATCH void func_801B146C(void) {
             }
             Actor_RequestRoute(SELF(Actor)->direction);
             g_Game.current->u.field.mode.unsigned_value = 0;
-        finish_step:
+        end_step:
             SELF(Actor)->header.step = 1;
         block_end:;
         }

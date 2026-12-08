@@ -47,7 +47,7 @@ MATCH static void Battle_RollEnemyDrops(void) {
 /* func_801E54EC */
 MATCH void Battle_DefeatEnemy(void) {
     u8            count;
-    s32           temp_val;
+    s32           saved_value;
     volatile u32* acc;
 
     SELF(PartyMember)->header.flags = SELF(PartyMember)->header.flags | ACTOR_FLAG_HIDDEN;
@@ -60,8 +60,8 @@ MATCH void Battle_DefeatEnemy(void) {
     Battle_RollEnemyDrops();
     count                       = g_Battle.living_enemy_count - 1;
     g_Battle.living_enemy_count = count;
-    temp_val                    = count == 0;
-    if (temp_val) {
+    saved_value                 = count == 0;
+    if (saved_value) {
         g_Battle.outcome.result |= BATTLE_RESULT_VICTORY;
     }
     if (((g_Battle.flags & BATTLE_STATE_INFLUENCE) != 0) && (g_Battle.influence_battler == SELF(PartyMember)->slot)) {

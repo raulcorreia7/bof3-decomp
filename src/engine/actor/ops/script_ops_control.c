@@ -62,7 +62,7 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
             } else {
                 state->flags = (updated_flags | ACTOR_INTERACTION_SCRIPT_PENDING);
             }
-            goto finish_step;
+            goto end_step;
         case ACTOR_SCRIPT_CONTROL_SET_WAIT:
             target_entry_e2   = target_bytes + state->cursor;
             /* FAKE: retain the second 16-bit load at sub+0xA. */
@@ -72,15 +72,15 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
             next_cursor_e2    = (next_cursor_e2 + 2);
             state->cursor     = next_cursor_e2;
             state->message_id = (low_byte | (high_byte << 8));
-            goto finish_step;
+            goto end_step;
         case ACTOR_SCRIPT_CONTROL_CLEAR_ACTOR:
             SELF(Actor)->header.flags = 0;
-            goto finish_step;
+            goto end_step;
         case ACTOR_SCRIPT_CONTROL_END_SCRIPT:
             spad_work_e5 = SELF(Actor);
             g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
             spad_work_e5->header.mode = spad_work_e5->vars[0];
-            goto finish_step;
+            goto end_step;
         case ACTOR_SCRIPT_CONTROL_SELECT_ROUTE:
             next_cursor_e7 = state->cursor + 1;
             state->cursor  = next_cursor_e7;
@@ -106,38 +106,38 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
         case ACTOR_SCRIPT_CONTROL_TOGGLE_HIDDEN:
             spad_work_eb = SELF(Actor);
             spad_work_eb->header.flags ^= ACTOR_FLAG_HIDDEN;
-            goto finish_step;
+            goto end_step;
         case ACTOR_SCRIPT_CONTROL_TOGGLE_NO_SCRIPT_START:
             spad_work_ec               = SELF(Actor);
             spad_work_ec->option_flags = (spad_work_ec->option_flags ^ ACTOR_OPT_NO_SCRIPT_START);
-            goto finish_step;
+            goto end_step;
         case ACTOR_SCRIPT_CONTROL_TOGGLE_ROUTE_LOCK:
             spad_work_ed               = SELF(Actor);
             spad_work_ed->option_flags = (spad_work_ed->option_flags ^ ACTOR_OPT_ROUTE_LOCKED);
-            goto finish_step;
+            goto end_step;
         case ACTOR_SCRIPT_CONTROL_TOGGLE_WAIT_STREAM:
             spad_work_ee               = SELF(Actor);
             spad_work_ee->option_flags = (spad_work_ee->option_flags ^ ACTOR_OPT_WAIT_STREAM);
-            goto finish_step;
+            goto end_step;
         case ACTOR_SCRIPT_CONTROL_SET_UNK_04:
             next_cursor_e8   = state->cursor + 1;
             state->cursor    = next_cursor_e8;
             state->move_mode = *(target_bytes + (next_cursor_e8 & HALF_MASK));
             if (Actor_GetOwner() == 2) {
                 selection = 0;
-                goto finish_step;
+                goto end_step;
             }
             return selection;
         case ACTOR_SCRIPT_CONTROL_MARK_MOVING:
             state->flags = (state->flags | ACTOR_INTERACTION_MOVING);
-            goto finish_step;
+            goto end_step;
         case ACTOR_SCRIPT_CONTROL_RELEASE_ROUTE:
             spad_work_e4                = SELF(Actor);
             g_ScratchPad.cells.bytes[3] = 0xFF;
             spad_work_e4->option_flags =
                 (spad_work_e4->option_flags & ~(ACTOR_OPT_ROUTE_LOCKED | ACTOR_OPT_WAIT_STREAM));
             state->flags = (state->flags & ~ACTOR_INTERACTION_SCRIPT_RUNNING);
-            goto finish_step;
+            goto end_step;
         case ACTOR_SCRIPT_CONTROL_SET_TINT:
             spad_work_ea = SELF(Actor);
             if (spad_work_ea->vars[3] != 0xA) {
@@ -153,7 +153,7 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
         after_check:
             state->cursor = next_cursor;
         default:
-        finish_step:
+        end_step:
             return selection & BYTE_MASK;
     }
 }

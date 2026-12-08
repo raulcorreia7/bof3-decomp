@@ -291,12 +291,12 @@ next_step:
         goto done_step;
     }
     if (SYS_TestFlag(g_SceneFlags, 36) == 0) {
-        goto finish_step;
+        goto end_step;
     }
 after_check:
     Battle_EndDefeat();
     goto fallback_step;
-finish_step:
+end_step:
     Boss_SetCharacterId();
     next_step = 0x3A;
     goto alt_branch;
@@ -361,12 +361,12 @@ next_step:
         goto done_step;
     }
     if (SYS_TestFlag(g_SceneFlags, 36) == 0) {
-        goto finish_step;
+        goto end_step;
     }
 after_check:
     Battle_EndDefeat();
     goto fallback_step;
-finish_step:
+end_step:
     Boss_SetCharacterId();
     next_step = 0x3A;
     goto alt_branch;
@@ -431,12 +431,12 @@ next_step:
         goto done_step;
     }
     if (SYS_TestFlag(g_SceneFlags, 36) == 0) {
-        goto finish_step;
+        goto end_step;
     }
 after_check:
     Battle_EndDefeat();
     goto fallback_step;
-finish_step:
+end_step:
     step = 0x3A;
     goto alt_branch;
 done_step:

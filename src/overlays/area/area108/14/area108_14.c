@@ -497,13 +497,13 @@ next_step:
     *flags = 3;
     flags += 0x63B;
     flag = 0x1E;
-    goto finish_step;
+    goto end_step;
 after_check:
     flags  = &g_SaveData.scene_event.selection;
     *flags = 2;
     flags += 0x63B;
     flag = 0x1F;
-finish_step:
+end_step:
     SYS_SetFlag(flags, flag);
     g_SaveData.scene_event.mode = SCENE_EVENT_MINE_ENTRY;
 }
