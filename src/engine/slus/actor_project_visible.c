@@ -72,6 +72,6 @@ MATCH void func_8015A9A4(void) {
     sum = g_AreaGridActorCount;
     if ((sum & BYTE_MASK) < 40u) {
         g_AreaGridActorCount              = sum + 1;
-        g_AreaGridActors[sum & BYTE_MASK] = (s32)g_Self;
+        g_AreaGridActors[sum & BYTE_MASK] = (sptr)g_Self;
     }
 }

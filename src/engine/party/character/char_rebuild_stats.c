@@ -37,7 +37,7 @@ MATCH void Char_RebuildPartyStats(void) {
         dest_off  = 0;
         do {
             /* Destination offset-first addition keeps retail's addu operand order. */
-            *(Character*)(dest_off + (u32)dest_base) =
+            *(Character*)(dest_off + (uptr)dest_base) =
                 src_base[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][count]]];
             dest_off += BATTLE_PARTY_STRIDE;
             count += 1;

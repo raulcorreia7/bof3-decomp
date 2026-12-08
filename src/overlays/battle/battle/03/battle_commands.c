@@ -48,7 +48,7 @@ MATCH void Battle_NextCommandMember(void) {
                            BATTLER_ACTION_DRAGON_FORM_BERSERK))) {
                         g_BattleMessageSlot = (u8*)&g_Game.members[index];
                         g_BattleActorTurn   = &g_Game.members[index].u.turn.command;
-                        Battle_ShowMessage((s32)&g_Game.members[index]);
+                        Battle_ShowMessage((u8*)&g_Game.members[index]);
                         slot[-0x22] += 1;
                         g_UIPanelTasks[4].state = 1;
                         g_UIPanelTasks[3].state = 1;

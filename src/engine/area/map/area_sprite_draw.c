@@ -347,10 +347,10 @@ MATCH void Area_AddGridActor(void) {
     SELF(Actor)->screen_x     = (u16)sxy.vx;
     SELF(Actor)->screen_y     = (u16)sxy.vy;
     if ((u8)g_AreaGridActorCount < 0x28) {
-        g_AreaGridActors[(u8)g_AreaGridActorCount] = (s32)g_Self;
+        g_AreaGridActors[(u8)g_AreaGridActorCount] = (sptr)g_Self;
         g_AreaGridActorCount++;
         if (SELF(Actor)->header.flags & ACTOR_FLAG_SELECTION_EFFECT) {
-            func_80161454((u32)g_Self);
+            func_80161454((uptr)g_Self);
         }
     }
 }

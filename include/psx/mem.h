@@ -83,12 +83,16 @@
  * incomplete. Read SELF(Type)->member; set SELF_SET(record); save through a typed local or SELF(void). A
  * unit that must re-read the cell after every store defines FAKE_DECL_SELF_VOLATILE before its first
  * include. */
+#if (defined(TARGET_PSX) && TARGET_PSX) || (!defined(TARGET_PSX) && defined(MATCHING) && MATCHING)
 #ifdef FAKE_DECL_SELF_VOLATILE
 /* D_1F800044 */
 extern struct Self* volatile g_Self;
 #else
 /* D_1F800044 */
 extern struct Self* g_Self;
+#endif
+#else
+#define g_Self MEM(struct Self*, SCRATCH_PAD + 0x44u)
 #endif
 
 /* The running record viewed as a Type record. */

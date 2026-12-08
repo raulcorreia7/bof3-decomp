@@ -1036,8 +1036,8 @@ MATCH void FairyCasino_NumbersNextGuess(void) {
             i         = 0;
             do {
                 offset    = (s8)g_Commu02Selection * 5;
-                dest_item = (u8*)(offset + (s32)dest_base + i);
-                src_item  = (u8*)(offset + (s32)src_base + i);
+                dest_item = (u8*)(offset + (sptr)dest_base + i);
+                src_item  = (u8*)(offset + (sptr)src_base + i);
                 value     = *src_item;
                 i++;
                 *dest_item = value;
@@ -1577,7 +1577,7 @@ MATCH static void Fairy_DrawWordPhrase(void) {
 
     g_UITextFormatBuffer[0] = 0x2A;
     i                       = 1;
-    src = (u8*)AREA_MESSAGE_TABLE + MEM(u16, (u32)AREA_MESSAGE_TABLE + (256 + g_WordPhraseFirst) * 2);
+    src                     = FAIRY_WORD_PHRASE_TEXT(g_WordPhraseFirst);
     while (*src != STRING_END) {
         g_UITextFormatBuffer[i] = *src;
         i++;
@@ -1589,7 +1589,7 @@ MATCH static void Fairy_DrawWordPhrase(void) {
         src++;
     }
     if (g_WordPhraseSecond != 0xFF) {
-        src = (u8*)AREA_MESSAGE_TABLE + MEM(u16, (u32)AREA_MESSAGE_TABLE + (256 + g_WordPhraseSecond) * 2);
+        src = FAIRY_WORD_PHRASE_TEXT(g_WordPhraseSecond);
         while (*src != STRING_END) {
             g_UITextFormatBuffer[i] = *src;
             i++;

@@ -591,7 +591,7 @@ MATCH static void Battle_ApplyEquipment(void) {
         do {
             member_offset = (u8)i * BATTLE_PARTY_STRIDE;
             if (ACTOR_IN_USE(g_Game.members[(u8)i])) {
-                memcpy((u8*)(member_offset + (u32)dest_base), (u8*)(member_offset + (u32)src_base), 0x20);
+                memcpy((u8*)(member_offset + (uptr)dest_base), (u8*)(member_offset + (uptr)src_base), 0x20);
             }
             i++;
         } while ((u8)i < PARTY_SLOT_COUNT);
@@ -691,7 +691,7 @@ MATCH static bool Battle_Unequip(void) {
         do {
             member_offset = (u8)i * BATTLE_PARTY_STRIDE;
             if (ACTOR_IN_USE(g_Game.members[(u8)i])) {
-                memcpy((u8*)(member_offset + (u32)dest_base), (u8*)(member_offset + (u32)src_base), 0x20);
+                memcpy((u8*)(member_offset + (uptr)dest_base), (u8*)(member_offset + (uptr)src_base), 0x20);
             }
             i++;
         } while ((u8)i < PARTY_SLOT_COUNT);
@@ -821,7 +821,7 @@ MATCH void Battle_ClearMenuPanels(void) {
     i    = 0x10;
     base = (u8*)g_UIPanelTasks;
     do {
-        panel            = (u8*)(i * 0x24u + (u32)base);
+        panel            = (u8*)(i * 0x24u + (uptr)base);
         g_UIPanelCurrent = (MenuPanelTask*)panel;
         i += 1;
         UI_PanelClear();

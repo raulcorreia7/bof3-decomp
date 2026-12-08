@@ -534,7 +534,7 @@ MATCH static s32 func_801F3F48(void) {
     FAKE_REG(Actor*, record, "a1");
     /* FAKE: pin carries the g_Actors row in v1; unpinned the address
      * materialization sinks and the schedule breaks. */
-    FAKE_REG(s32, base, "v1");
+    FAKE_REG(sptr, base, "v1");
 
     Game_SetScriptActive();
     record1               = g_ScriptWorkRecord;
@@ -543,7 +543,7 @@ MATCH static s32 func_801F3F48(void) {
     record2               = g_ScriptWorkRecord;
     record2->script_index = 5;
     record                = g_ScriptWorkRecord;
-    base                  = (s32)g_Actors;
+    base                  = (sptr)g_Actors;
     record->script_cursor = 0;
     AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);
     step                             = 3;

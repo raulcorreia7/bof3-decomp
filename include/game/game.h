@@ -2,6 +2,7 @@
 #define GAME_GAME_H
 
 #include "gfx/prim.h"
+#include "match/match.h"
 #include "game/character.h"
 #include "game/encoding.h"
 #include "game/fairy.h"
@@ -137,18 +138,18 @@ ASSERT_SIZE(GameAreaState, 0x20);
 extern GameAreaState g_GameArea;
 /* g_GameCellType: the members of g_GameArea that the area and scenario overlays read on their own */
 /* D_80143F03 */
-extern u8            g_GameCellType;
+FAKE_ALIAS_DECL(u8 g_GameCellType);
 /* D_80143F04 */
-extern u16           g_GameLastAreaId;
+FAKE_ALIAS_DECL(u16 g_GameLastAreaId);
 
 /* GAME.EMI#0 exports: the frontend's data and entry points, in address order. */
 
 /* D_80143F14 */
-extern u32           g_GameEntryPosX;
+extern u32 g_GameEntryPosX;
 /* D_80143F18 */
-extern u32           g_GameEntryPosY;
+extern u32 g_GameEntryPosY;
 /* D_80143F1F */
-extern u8            g_GamePrevSelection;
+FAKE_ALIAS_DECL(u8 g_GamePrevSelection);
 /* D_80195FE0 */
 extern u8            s_FairyConstructionThresholds[]; /* 0x80195FE0 */
 /* Image-local data, in retail address order. */

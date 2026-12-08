@@ -133,7 +133,7 @@ next_tile:
                              1);
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(POLY_FT4));
     }
-    if ((s32)++tile < (s32)(first_tile + 4)) {
+    if ((sptr)++tile < (sptr)(first_tile + 4)) {
         goto next_tile;
     }
     PopMatrix();

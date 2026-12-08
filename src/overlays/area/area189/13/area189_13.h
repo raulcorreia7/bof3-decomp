@@ -19,10 +19,10 @@ extern u32*    g_AreaCellPacketTails[][2];
 
 /* The area-flag bit store and the global flag byte. */
 /* Steps until the next encounter, rolled by Area_EncounterRollThreshold. */
-extern u16 D_80145FB8;
+extern u16  D_80145FB8;
 /* The sorted object pointer list and its count. */
 /* D_8014828C */
-extern s32 g_AreaGridActors[];
+extern sptr g_AreaGridActors[];
 
 /* The party row table and the row field the drain pass reads. */
 

@@ -31,14 +31,14 @@
 /* Additional fixed-base tables and dispatch helpers. */
 #define BATTLE_ENDING_BYTES      ((volatile u8*)&g_Battle.phase)
 /* Single fixed-address globals (inline; no symbol binding required). */
-#define BATTLE_GLOBAL_WORD_598C  (*(u32*)&g_GfxPrimCursor)
+#define BATTLE_GLOBAL_WORD_598C  (*(uptr*)&g_GfxPrimCursor)
 /* D_80033A08 as a fixed address: retail indexes the window colour words as a literal (addu at,index,at). */
 #define BATTLE_GLOBAL_BYTES_3A08 ((u8*)&g_AreaPaletteArena[1][4])
 /* The same window color words read a halfword at a time: 32 per window style. */
 #define BATTLE_WINDOW_COLORS     ((u16*)BATTLE_GLOBAL_BYTES_3A08)
 /* Party slot the entrance pass is on, and the entrance sub-step byte 0x801462E2. */
-#define BATTLE_PARTY_CURSOR      (((u8*)&D_80140000)[0x62E5])
-#define BATTLE_ENTRANCE_STEP     (((u8*)&D_80140000)[0x62E2])
+#define BATTLE_PARTY_CURSOR      FAKE_PSX_EXPR((((u8*)&D_80140000)[0x62E5]), g_Battle.selection)
+#define BATTLE_ENTRANCE_STEP     FAKE_PSX_EXPR((((u8*)&D_80140000)[0x62E2]), g_Battle.phase.sub_step)
 
 /* The fixed panel-task argument table preserves the caller's whole argument
  * block for the selected entry; no lifted caller names those seven words yet,
@@ -742,7 +742,7 @@ u8          Battle_HasPendingMessages(void);
 void        Battle_SetTextPartyName(u32 party_slot);
 void        Battle_SetTextEnemyName(u32 enemy_index);
 /* func_801DEA64 */
-void        Battle_ShowMessage(s32 message_slot);
+void        Battle_ShowMessage(u8* message_slot);
 void        Battle_PlayVictorySE(void);
 /* func_801DEBC4 */
 void        Battle_QueueScriptMessage(u32 script_index, u32 event_index);

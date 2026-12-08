@@ -161,7 +161,7 @@ MATCH void Area_CellClear(s32 x, s32 y) {
     col  = (col >= AREA_CELL_GRID_COLS) ? (col - AREA_CELL_GRID_COLS) : col;
     cell = g_AreaCellGrid[row][col];
     if (cell != 0) {
-        prim = (u8*)(g_AreaMapBundle.cell_record_offset * 4 + (s32)((u8*)map + cell * 4));
+        prim = (u8*)(g_AreaMapBundle.cell_record_offset * 4 + (sptr)((u8*)map + cell * 4));
         end  = prim + (*(u16*)(prim - 2) * 4 - 4);
         while (prim != end) {
             if ((*(u32*)prim & 0xFF000000) == 0x03000000 || (*(u32*)prim & 0xFF000000) == 0x09000000 ||
@@ -209,7 +209,7 @@ MATCH void Area_ApplyTileToQuad(u32 part_word, POLY_FT4* prim, s32 mode) {
     if (part_word & 0xF00) {
         if (part_word & 0x800) {
             bundle     = AREA_MAP_BUNDLE;
-            rect       = (s32*)(bundle->tile_offsets[sel][1] * 4 + ((part_word & 0x7FF) * 8 + (u32)bundle));
+            rect       = (s32*)(bundle->tile_offsets[sel][1] * 4 + ((part_word & 0x7FF) * 8 + (uptr)bundle));
             uv[1].at.u = *rect >> 24;
             uv[1].at.v = (*rect >> 16) & BYTE_MASK;
             uv[2].at.u = (*rect >> 8) & BYTE_MASK;
@@ -221,7 +221,7 @@ MATCH void Area_ApplyTileToQuad(u32 part_word, POLY_FT4* prim, s32 mode) {
             uv[4].at.v = *rect & BYTE_MASK;
         } else {
             bundle     = AREA_MAP_BUNDLE;
-            rect       = (s32*)(bundle->tile_offsets[sel][0] * 4 + ((part_word & BYTE_MASK) * 4 + (u32)bundle));
+            rect       = (s32*)(bundle->tile_offsets[sel][0] * 4 + ((part_word & BYTE_MASK) * 4 + (uptr)bundle));
             uv[1].at.u = uv[3].at.u = *rect >> 24;
             uv[1].at.v = uv[2].at.v = (*rect >> 16) & BYTE_MASK;
             uv[2].at.u = uv[4].at.u = uv[1].at.u + ((*rect >> 8) & BYTE_MASK);
@@ -359,7 +359,7 @@ MATCH void Area_CellAddPrim(s32 x, s32 y, s32 depth, s32 size) {
             packet = (u8*)g_AreaCellPacketLists[count][g_GfxBufferIndex + 4].tail;
             setaddr(packet, cursor);
             g_GfxPrimCursor                                         = next;
-            g_AreaCellPacketLists[count][g_GfxBufferIndex + 4].tail = (u32)cursor;
+            g_AreaCellPacketLists[count][g_GfxBufferIndex + 4].tail = (P_TAG*)cursor;
         }
     }
 }
@@ -378,9 +378,9 @@ MATCH void Area_PaletteUpdateTint(s32 delta) {
 MATCH void Area_CellDrawLayer(s32 layer) {
     /* FAKE: unused frame, 8 bytes. */
     FAKE_STACK_PADS(u8, 8);
-    u32* packet;
-    u32  entry;
-    s32  col;
+    u32*   packet;
+    P_TAG* entry;
+    s32    col;
     /* FAKE: Retail keeps the column offset in s6 across the callback calls. */
     FAKE_REG(s32, col_offset, "s6");
     u16* row_base;
@@ -396,10 +396,10 @@ MATCH void Area_CellDrawLayer(s32 layer) {
     u32  header;
 
     entry = g_AreaCellPacketLists[layer][g_GfxBufferIndex].head;
-    if (entry != 0) {
+    if (entry != NULL) {
         packet = (u32*)D_801459E8;
         setaddr(packet, entry);
-        D_801459E8 = g_AreaCellPacketLists[layer][g_GfxBufferIndex].tail;
+        D_801459E8 = (uptr)g_AreaCellPacketLists[layer][g_GfxBufferIndex].tail;
     }
 
     next = layer + 1;
@@ -442,19 +442,19 @@ MATCH void Area_CellDrawLayer(s32 layer) {
 /* Chooses the draw mode for the current scene, appends a 12-byte primitive, then re-links the scene's cached packet into the ordering-table slot selected by g_AreaDrawMode when the scene entry is live. */
 /* func_80155D88 */
 MATCH void Area_SceneAddPrim(s32 scene) {
-    u32* slot;
-    u32* packet;
-    u32  entry;
-    s32  mode;
+    uptr*  slot;
+    u32*   packet;
+    P_TAG* entry;
+    s32    mode;
 
     mode = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, mode);
     entry = g_AreaCellPacketLists[scene][g_GfxBufferIndex + 2].head;
-    if (entry != 0) {
-        slot   = (u32*)&g_GfxOTHeads[g_AreaDrawMode];
+    if (entry != NULL) {
+        slot   = (uptr*)&g_GfxOTHeads[g_AreaDrawMode];
         packet = (u32*)*slot;
         setaddr(packet, entry);
-        *slot = g_AreaCellPacketLists[scene][g_GfxBufferIndex + 2].tail;
+        *slot = (uptr)g_AreaCellPacketLists[scene][g_GfxBufferIndex + 2].tail;
     }
 }
 
@@ -749,7 +749,7 @@ MATCH void func_8015684C(u32* record, s32 cell_x, s32 cell_y) {
         state = g_AreaDrawMode;
     }
     row     = AREA_MAP_CELLS + cell_y * g_AreaMapBundle.width;
-    cell    = (AreaCellCorners*)(cell_x * 4 + (u32)row);
+    cell    = (AreaCellCorners*)(cell_x * 4 + (uptr)row);
     x       = (cell_x - 128) << 7;
     v[0].vx = v[2].vx = x - AREA_CELL_HALF;
     prim              = GFX_CURSOR(POLY_FT4);

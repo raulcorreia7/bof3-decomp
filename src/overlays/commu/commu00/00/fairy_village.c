@@ -379,7 +379,7 @@ MATCH void Fairy_ProgressType5Rooms(void) {
         }
         group_number += 1;
         timer_ptr += 2;
-        more_group_rows = (s32)timer_ptr < (s32)&D_801457EC;
+        more_group_rows = (sptr)timer_ptr < (sptr)&D_801457EC;
         group_byte_offset += 8;
     } while (more_group_rows != 0);
 }
@@ -627,7 +627,7 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
         }
         group_number += 1;
         timer_ptr += 2;
-        more_group_rows = (s32)timer_ptr < (s32)&D_801457EC;
+        more_group_rows = (sptr)timer_ptr < (sptr)&D_801457EC;
         group_byte_offset += 8;
     } while (more_group_rows != 0);
     return more_group_rows;
@@ -659,9 +659,9 @@ MATCH static void Fairy_JoinVillage(void) {
     for (;;) {
         if (g_SaveData.fairy_jobs[index].active == 0) {
             dest_offset                                  = index * 5;
-            dest                                         = (u8*)(dest_offset + (u32)dest);
+            dest                                         = (u8*)(dest_offset + (uptr)dest);
             src_offset                                   = index * 9;
-            copy_src                                     = (u8*)(src_offset + (u32)src);
+            copy_src                                     = (u8*)(src_offset + (uptr)src);
             g_SaveData.fairy_jobs[index].active          = one;
             g_SaveData.fairy_jobs[index].type            = FAIRY_JOB_IDLE;
             count                                        = *count_ptr;
@@ -671,7 +671,7 @@ MATCH static void Fairy_JoinVillage(void) {
 
             do {
                 *dest++ = *copy_src++;
-            } while ((s32)dest < (s32)end);
+            } while ((sptr)dest < (sptr)end);
 
             D_80145E48[g_FairyVillagePendingQueueCount] = index;
             g_FairyVillagePendingQueueCount++;

@@ -71,7 +71,7 @@ MATCH static void Menu_PartySwapOpenInit(void) {
         }
         record += PARTY_RECORD_STRIDE;
         record_offset += PARTY_RECORD_STRIDE;
-    } while ((s32)record < (s32)&g_SaveData.characters[CHAR_INDEX_COUNT].character_id);
+    } while ((sptr)record < (sptr)&g_SaveData.characters[CHAR_INDEX_COUNT].character_id);
     party_count = count & BYTE_MASK;
     marked      = 0;
     if (party_count > 0) {

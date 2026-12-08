@@ -15,7 +15,7 @@ MATCH void Actor_SetSemiTransparent(void) {
     base  = GAME_PALETTE_MIRROR;
     actor = SELF(Actor);
     do {
-        entry = (u16*)(i * 2 + ((actor->vars[2] << 6) + base));
+        entry = MEM_PTR(u16, i * 2 + ((actor->vars[2] << 6) + base));
         color = *entry;
         i += 1;
         *entry = (color | 0x8000);

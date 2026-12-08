@@ -53,7 +53,7 @@ MATCH static void Logo_StopStream(void) { /* func_801CEBFC */
     Logo_FadeOutAudio();
     StUnSetRing();
     CdReady(0, 0);
-    CdGetSector((void*)D_801EB44C, 0x200);
+    CdGetSector(MEM_PTR(void, D_801EB44C), 0x200);
     D_801EB440 = 0x80;
     while (CdControlB(CdlSetmode, &D_801EB440, 0) == 0) {
     }

@@ -77,7 +77,7 @@ MATCH static u8 Battle_IsPartyMemberBlocked(void) {
         return 1u;
     }
 
-    if ((*(global_base + 0x63CE) != 0u) &&
+    if ((FAKE_PSX_EXPR(*(global_base + 0x63CE), g_Battle.action_lock) != 0u) &&
         ((battle_work->u.turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
         return 1u;
     }
@@ -689,10 +689,10 @@ MATCH void Battle_PartyRecoilStart(void) {
         SELF(PartyMember)->timer        = 0;
         return;
     }
-    member                              = SELF(PartyMember);
-    *(u16*)(((u32)enemy_work + 0x11Cu)) = 0;
-    member->vars[0]                     = 0;
-    member->vars[1]                     = -0x2000;
+    member                               = SELF(PartyMember);
+    *(u16*)(((uptr)enemy_work + 0x11Cu)) = 0;
+    member->vars[0]                      = 0;
+    member->vars[1]                      = -0x2000;
     Effect_RotatePosition(member);
     SELF(PartyMember)->timer = 4;
     Battle_IsPartyMemberBlocked();

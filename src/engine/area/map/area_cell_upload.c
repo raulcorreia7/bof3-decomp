@@ -140,9 +140,9 @@ MATCH void Area_BundleApplyObjects(void) {
                             shifted        = (value >> 14) & 0x3C;
                             half           = (row_product + 1) >> 1;
                             base_offset    = MAP_BUNDLE_BASE + (half << 2);
-                            lookup         = (u16*)((lookup_product << 1) + sum + MAP_BUNDLE_BASE);
+                            lookup         = MEM_PTR(u16, (lookup_product << 1) + sum + MAP_BUNDLE_BASE);
                             map_value      = *lookup;
-                            destination    = (u32*)(table_offset + base_offset + (map_value << 2) + shifted);
+                            destination    = MEM_PTR(u32, table_offset + base_offset + (map_value << 2) + shifted);
                             payload        = entry[2];
                             *destination   = payload;
                         } while ((entry_index += 3) < ((AreaBundleRecord*)record)->fields.count);

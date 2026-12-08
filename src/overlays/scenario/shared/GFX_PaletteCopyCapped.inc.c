@@ -32,16 +32,16 @@ MATCH static void GFX_PaletteCopyCapped(u32 intensity) {
             packed  = merged;
         }
         /* The write target is g_GraphicsPaletteDest; the raw base keeps one materialization, which the symbol macro does not reproduce. */
-        scratch      = AREA_PALETTE_WORK;
-        value        = dest_offset + scratch;
-        *(u16*)value = (u16)packed;
-        scratch      = packed & HALF_MASK;
+        scratch         = AREA_PALETTE_WORK;
+        value           = dest_offset + scratch;
+        MEM(u16, value) = (u16)packed;
+        scratch         = packed & HALF_MASK;
         if (scratch != 0u) {
-            scratch      = merged | 0x8000u;
-            *(u16*)value = (u16)scratch;
+            scratch         = merged | 0x8000u;
+            MEM(u16, value) = (u16)scratch;
         }
         src += 1;
         dest_offset += 2u;
-    } while ((s32)src < (s32)src_end);
+    } while ((sptr)src < (sptr)src_end);
     g_GfxPalettePending = (u8)(g_GfxPalettePending + 1u);
 }

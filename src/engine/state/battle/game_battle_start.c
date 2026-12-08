@@ -117,7 +117,7 @@ phase2:
         g_GameState = phase2_rec;
         SELF_SET(phase2_rec);
         do {
-            base               = (u8*)((phase2_rec[0x05] << 6) + (u32)tbl);
+            base               = (u8*)((phase2_rec[0x05] << 6) + (uptr)tbl);
             source             = (u16*)base;
             destination        = source + 0x60;
             destination[index] = source[index];
@@ -547,7 +547,7 @@ MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
     u8* dest;
     u8* feed;
     u8* mask;
-    FAKE_REG(u32, addr, "v0"); /* FAKE: work base staged in v0. */
+    FAKE_REG(uptr, addr, "v0"); /* FAKE: work base staged in v0. */
     u8  type;
     s32 koff; /* FAKE: retail scales the record index before the base add. */
     /* FAKE: retail holds the three arguments in s7/fp/s6. */
@@ -619,7 +619,7 @@ MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
         } else {
             i = 0;
             if (i < g_Game.party_size) {
-                addr  = g_BattlePartyBattlers;
+                addr  = (uptr)g_BattlePartyBattlers;
                 base  = (u8*)g_SaveData.characters;
                 order = base + 0x5F2;        /* party order field follows the records */
                 mask  = (u8*)(addr + 0x12C); /* row flag byte */
@@ -636,7 +636,7 @@ MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
                     type                                      = g_CharSlot[*order];
                     dest                                      = feed + off;
                     koff                                      = (type & BYTE_MASK) * PARTY_RECORD_STRIDE;
-                    rec                                       = (Character*)(koff + (u32)base);
+                    rec                                       = (Character*)(koff + (uptr)base);
                     (&g_Game.members[0].character_index)[off] = type;
                     *(Character*)dest                         = *rec;
                     if (!(SELF(Actor)->active_flags & 0x1)) {

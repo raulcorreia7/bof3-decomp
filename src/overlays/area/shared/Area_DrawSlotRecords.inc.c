@@ -2,12 +2,12 @@
 /* AREA_DRAW_SLOT_RECORDS (area098 0x801F5940, area188 0x801F44B4) */
 #define AREA_DRAW_SLOT_RECORDS(DRAW_SLOT)                                                \
     MATRIX matrix;                                                                       \
-    s32    spin;                                                                         \
+    sptr   spin;                                                                         \
     u16*   angle;                                                                        \
     s32    i;                                                                            \
     GFX_AddDitheredDrawMode(2, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100)); \
     Camera_SetMatrix(&matrix);                                                           \
-    spin  = (s32)AREA_BURST_WORK->spins;                                                 \
+    spin  = (sptr)AREA_BURST_WORK->spins;                                                \
     i     = 0;                                                                           \
     angle = &AREA_BURST_WORK->spins[0].spin_angle;                                       \
     do {                                                                                 \

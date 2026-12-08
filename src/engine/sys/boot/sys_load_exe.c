@@ -64,7 +64,7 @@ MATCH s32 SYS_LoadExe(const char* path) {
                 CdIntToPos(CdPosToInt(&file.pos) + 1, &file.pos);
                 CdControlB(CdlSetloc, (u8*)&file, NULL);
 
-                if (SYS_ReadCD(exe_size[0], (void*)exe_size[-1], sectors) == 0) {
+                if (SYS_ReadCD(exe_size[0], MEM_PTR(void, exe_size[-1]), sectors) == 0) {
                     attempts += 1;
                     return 0;
                 }

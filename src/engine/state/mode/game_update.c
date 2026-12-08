@@ -54,14 +54,14 @@ struct GameSelState {
 MATCH void Game_UpdateMain(void) {
     const Callback* callbacks;
 
-    GAME_SEL_STATE->state    = 0u;
-    GAME_SEL_STATE->substate = 0u;
+    FAKE_PSX_EXPR(GAME_SEL_STATE->state, g_GameEntryState)       = 0u;
+    FAKE_PSX_EXPR(GAME_SEL_STATE->substate, g_GameEntrySubstate) = 0u;
     SYS_ClearCurrentThread();
     UI_PanelResetTasks();
 
     while (1) {
         callbacks = g_GameModeHandlers;
-        callbacks[GAME_SEL_STATE->state]();
+        callbacks[FAKE_PSX_EXPR(GAME_SEL_STATE->state, g_GameEntryState)]();
         Game_UpdateClock();
         SYS_ThreadWait(1u);
     }

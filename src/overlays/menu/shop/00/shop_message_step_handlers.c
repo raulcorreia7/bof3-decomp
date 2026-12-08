@@ -123,11 +123,11 @@ static char D_801E5EEC[] = "High" T_SP "AP";
 
 static char D_801E5EF4[] = "Low" T_SP "AP";
 
-u32 D_801E5EFC[4] = {
-    (u32)&D_801E5EDC[0],
-    (u32)&D_801E5EE4[0],
-    (u32)&D_801E5EEC[0],
-    (u32)&D_801E5EF4[0],
+uptr D_801E5EFC[4] = {
+    (uptr)&D_801E5EDC[0],
+    (uptr)&D_801E5EE4[0],
+    (uptr)&D_801E5EEC[0],
+    (uptr)&D_801E5EF4[0],
 };
 
 static struct {

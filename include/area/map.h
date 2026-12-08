@@ -2,6 +2,7 @@
 #define AREA_MAP_H
 
 #include "common/callback.h"
+#include "match/match.h"
 #include "common/geometry.h"
 #include "gfx/prim.h"
 #include "types.h"
@@ -315,9 +316,9 @@ extern AreaEncounterPlacement g_AreaEncounterPlacement;
 /* The origin words as their own symbols: the placement, the battle start and the magic151 effect code
  * keep retail's per-access absolute address, and the record base hoists into a register there. */
 /* D_80143F24 */
-extern s32                    g_EncounterOriginX;
+FAKE_ALIAS_DECL(s32 g_EncounterOriginX);
 /* D_80143F28 */
-extern s32                    g_EncounterOriginY;
+FAKE_ALIAS_DECL(s32 g_EncounterOriginY);
 
 /* One 4-byte world map point. */
 typedef struct WorldMapPoint {

@@ -97,8 +97,8 @@ MATCH void UI_MessageDrawScript(void) {
                         u8 index;
 
                         index = *p;
-                        p     = (u8*)(D_80010004 + SLUS_LOAD_ADDRESS);
-                        p += *(u16*)((index << 1) + (u32)p);
+                        p     = MEM_PTR(u8, D_80010004 + SLUS_LOAD_ADDRESS);
+                        p += *(u16*)((index << 1) + (uptr)p);
                     }
                     break;
                 case STRING_PAGE:

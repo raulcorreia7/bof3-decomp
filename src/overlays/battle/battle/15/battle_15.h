@@ -344,7 +344,7 @@ ASSERT_SIZE(BattleTemplateStats, 0x78);
 /* The same cell read without the reload is g_BattleWorkCell: Battle_CureStatus's
  * save/restore keeps the plain word. A second name is the only form that keeps
  * the retail `lui`/`sw` pairs; the address is an `alias:true` row of the image's table in config/symbols/<image>.toml. */
-extern u32 g_BattleWorkCell;
+FAKE_ALIAS_DECL(uptr g_BattleWorkCell);
 
 /* D_80096994 */
 extern BattleEffectStepHandlers      g_BattleGeneIconStepHandlers;

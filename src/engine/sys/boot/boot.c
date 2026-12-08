@@ -235,7 +235,7 @@ MATCH static void SYS_PrepareFrame(void) {
     while (index < 8) {
         index++;
         index--;
-        *ordering = (buffer_index << 5) + (u32)packet;
+        *ordering = (u32*)((buffer_index << 5) + (uptr)packet);
         ordering++;
         index++;
         packet += 4;
@@ -266,7 +266,7 @@ MATCH static void SYS_LinkOT(void) {
     packet         = (u8*)g_GfxLayerLinks;
     work_offset    = 0x70;
     do {
-        AddPrims((u32*)((u8*)g_GfxCurrentBuffer + work_offset), (void*)((g_GfxBufferIndex << 5) + (u32)packet),
+        AddPrims((u32*)((u8*)g_GfxCurrentBuffer + work_offset), (void*)((g_GfxBufferIndex << 5) + (uptr)packet),
                  *ordering_table);
         ordering_table++;
         index++;
@@ -351,7 +351,7 @@ MATCH static void SYS_ShowException(void) {
     } while (src != end);
 
     exception_code = exception_frame[0x26];
-    exception_pc   = (u32*)exception_frame[0x22];
+    exception_pc   = MEM_PTR(u32, exception_frame[0x22]);
 
     ExitCriticalSection();
 
@@ -418,7 +418,7 @@ MATCH static void SYS_ThreadInit(void) {
         g_SysThreads[i].state                = SYS_THREAD_EMPTY;
         /* Product-then-bias keeps the multiply on the pre-increment counter, as retail does; a (i + 1) * 0xC0 spelling moves it onto the incremented counter. */
         block_offset                         = i * 0xC0 + 0xC0;
-        g_SysThreads[i].work                 = (u8*)(*(u32*)(kernel + 0x10) + block_offset);
+        g_SysThreads[i].work                 = MEM_PTR(u8, *(u32*)(kernel + 0x10) + block_offset);
         g_SysThreads[i].stack                = 0x801FF400 + (i + 1) * 0x200;
         *(s32*)(g_SysThreads[i].work + 0x94) = 0x40000404;
     }

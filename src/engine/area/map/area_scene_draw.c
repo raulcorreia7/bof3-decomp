@@ -19,12 +19,12 @@ MATCH void Area_SceneDraw(void) {
 /* Swaps two entries of the g_AreaGridActors queue. */
 /* func_8014BAB8 */
 MATCH void Area_SwapGridActors(s32 first, s32 second) {
-    s32* a;
-    s32* b;
-    s32* base;
-    s32  index1;
-    s32  index0;
-    s32  held;
+    sptr* a;
+    sptr* b;
+    sptr* base;
+    s32   index1;
+    s32   index0;
+    sptr  held;
 
     index1 = second & BYTE_MASK;
     base   = g_AreaGridActors;
@@ -103,33 +103,33 @@ MATCH void Area_DrawActors(void) {
 /* FAKE: retail reserves four stack words no local explains; the pad restores its 0x58 frame. */
 /* func_8014BC70 */
 MATCH void Area_DrawGridActors(void) {
-    s32  layer;
-    u8   scene;
-    u8   actor;
-    u8   packet_index;
-    s32  scan;
-    s32  count;
-    s32  sum_a;
-    s32  sum_b;
-    s32  merged;
-    s32  before;
-    s32  limit;
-    s32  panel;
-    s16  key;
-    u8*  a2;
-    u8*  a3;
-    u8*  obj;
-    u32  word;
-    s32  first;
-    u32  packet;
-    u32  cell;
-    s8   rows;
-    s8   row;
-    s8   other;
-    s32  lowest;
-    s32  tpage;
-    u32* packet_slot;
-    u32  actor_key;
+    s32    layer;
+    u8     scene;
+    u8     actor;
+    u8     packet_index;
+    s32    scan;
+    s32    count;
+    s32    sum_a;
+    s32    sum_b;
+    P_TAG* merged;
+    s32    before;
+    s32    limit;
+    s32    panel;
+    s16    key;
+    u8*    a2;
+    u8*    a3;
+    u8*    obj;
+    u32    word;
+    s32    first;
+    u32    packet;
+    u32    cell;
+    s8     rows;
+    s8     row;
+    s8     other;
+    s32    lowest;
+    s32    tpage;
+    u32*   packet_slot;
+    u32    actor_key;
     FAKE_STACK_PADS(u8, 16);
 
     count = g_AreaGridActorCount;
@@ -169,8 +169,8 @@ MATCH void Area_DrawGridActors(void) {
             Area_CellDrawLayer(scene);
         }
         if (g_AreaDrawFlags & AREA_DRAW_APPEND_AREA_PRIMITIVES) {
-            merged = (s32)g_AreaCellPacketLists[scene][g_GfxBufferIndex + 4].head;
-            if (merged != 0) {
+            merged = g_AreaCellPacketLists[scene][g_GfxBufferIndex + 4].head;
+            if (merged != NULL) {
                 u32** slot = &g_GfxOTHeads[g_AreaDrawMode];
                 u32*  head = *slot;
                 setaddr(head, merged);

@@ -96,8 +96,8 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                     u16* offsets;
 
                     index   = *p;
-                    p       = (u8*)(D_80010004 + SLUS_LOAD_ADDRESS);
-                    offsets = (u16*)((index << 1) + (u32)p);
+                    p       = MEM_PTR(u8, D_80010004 + SLUS_LOAD_ADDRESS);
+                    offsets = (u16*)((index << 1) + (uptr)p);
                     p += offsets[0];
                 }
                 break;

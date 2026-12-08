@@ -345,7 +345,7 @@ MATCH static s32 Area_EncounterRollEnemies(s32 candidate_id) {
     index    = 0;
     do {
         slot      = index & BYTE_MASK;
-        id        = *(u8*)(id_table + slot);
+        id        = *MEM_PTR(u8, id_table + slot);
         entry->id = id;
         if (id != GAME_NONE) {
             if ((RANDOM_MASK(0xF) + 1) <= s_EncounterSpawnChances[slot]) {

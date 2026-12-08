@@ -2,6 +2,7 @@
 #define SYS_SCENE_H
 
 #include "types.h"
+#include "match/match.h"
 #include "psx/psyq.h"
 
 /* The per-frame camera turn step, in the 4096-unit scene rotation. */
@@ -11,7 +12,7 @@
 typedef SVECTOR CameraAngle;
 
 /* D_801492D8 */
-extern CameraAngle g_AreaCameraAngle; /* x, y, z scene rotation halfwords */
+FAKE_ALIAS_DECL(CameraAngle g_AreaCameraAngle); /* x, y, z scene rotation halfwords */
 /* D_801481E0 */
 extern CameraAngle g_AreaCameraBias; /* per-area rotation bias added to the camera target */
 /* D_801492E0 */

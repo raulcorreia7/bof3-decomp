@@ -135,10 +135,10 @@ MATCH void Party_FlashDamage(s32 color_index) {
         off = index << 1;
         sel = work->clut_select;
         index += 1;
-        page                             = (sel >> 3) << 9;
-        addr_dest                        = page + base_dest;
-        row                              = (sel & 0x7) << 6;
-        *(u16*)(off + (row + addr_dest)) = seed.colors[color_index & BYTE_MASK];
+        page                                   = (sel >> 3) << 9;
+        addr_dest                              = page + base_dest;
+        row                                    = (sel & 0x7) << 6;
+        *MEM_PTR(u16, off + (row + addr_dest)) = seed.colors[color_index & BYTE_MASK];
     } while (index < 32);
     g_GfxPalettePending = 1;
     /* FAKE: hold cue arg after store. */
@@ -170,10 +170,10 @@ MATCH void func_801C3154(void) {
             off = index << 1;
             sel = work->clut_select;
             index += 1;
-            page                             = (sel >> 3) << 9;
-            addr_dest                        = page + base_dest;
-            row                              = (sel & 0x7) << 6;
-            *(u16*)(off + (row + addr_dest)) = *(const u16*)(off + (row + (page + base_src)));
+            page                                   = (sel >> 3) << 9;
+            addr_dest                              = page + base_dest;
+            row                                    = (sel & 0x7) << 6;
+            *MEM_PTR(u16, off + (row + addr_dest)) = *MEM_PTR(const u16, off + (row + (page + base_src)));
         } while (index < 32);
         g_GfxPalettePending = 1;
         g_Game.current->status.field.flags.unsigned_value &= 0xF7u;

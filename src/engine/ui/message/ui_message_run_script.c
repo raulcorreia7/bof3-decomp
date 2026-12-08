@@ -149,14 +149,14 @@ MATCH void UI_MessageRunScript(void) {
             case STRING_LINK:
                 timer_flags = CHAN_FLAGS(chan);
                 p           = CHAN_CURSOR(chan);
-                base8       = (u8*)D_80010004;
+                base8       = (u8*)(uptr)D_80010004;
                 timer_flags |= FRONTEND_FLAG_TIMER_ACTIVE;
                 p += 1;
                 CHAN_FLAGS(chan)  = timer_flags;
                 CHAN_CURSOR(chan) = p;
                 CHAN_RETURN(chan) = p;
                 v                 = *g_UIMessageState.cursor;
-                base8 += SLUS_LOAD_ADDRESS;
+                base8 = FAKE_PSX_EXPR(base8 + SLUS_LOAD_ADDRESS, MEM_PTR(u8, (u32)(uptr)base8 + SLUS_LOAD_ADDRESS));
                 CHAN_CURSOR(chan) = base8;
                 CHAN_CURSOR(chan) = base8 + HALF_AT(g_UIMessageState.cursor, v * 2);
                 chan[3]           = 0x11;

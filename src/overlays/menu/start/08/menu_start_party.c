@@ -520,7 +520,7 @@ MATCH void Menu_OpenFormationScreen(void) {
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0;
     while (i < 2) {
         /* FAKE: retail adds the panel offset and `panels` in this operand order; plain forms swap it. */
-        panel = (MenuPanelTask*)(i * sizeof(MenuPanelTask) + (u32)panels);
+        panel = (MenuPanelTask*)(i * sizeof(MenuPanelTask) + (uptr)panels);
         i++;
         panel->panel        = 6;
         panel->mode         = MENU_START_MODE_CURSOR_FRAME;

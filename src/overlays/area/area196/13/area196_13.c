@@ -87,7 +87,7 @@ MATCH static void Area_RingFade(void) {
         }
         *shade3 -= 2;
         break;
-    } while ((s32)shade3 < (s32)end);
+    } while ((sptr)shade3 < (sptr)end);
 
     timer = SELF(Actor)->timer;
     actor = 0x60;

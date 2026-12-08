@@ -2,9 +2,10 @@
 #define SYS_EXE_H
 
 #include "types.h"
+#include "match/match.h"
 
 /* D_80144F5A */
-extern u8 g_PartyFieldOrder[];
+FAKE_ALIAS_DECL(u8 g_PartyFieldOrder[]);
 
 /* Forwards the selector byte to func_8014D6DC with a zero extra operand.
  * The retail masks the argument with 0xFF before the call

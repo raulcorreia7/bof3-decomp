@@ -33,8 +33,8 @@ MATCH static void Area_MyriaRoomSpawnEffect9DVariant0(void) {
         g_SpawnedActors[actor_slot].type         = 0x9D;
         g_SpawnedActors[actor_slot].area_slot    = 0;
         g_SpawnedActors[actor_slot].screen_y     = 0xA5;
-        link                             = (s32)(-(((s32)g_CurrentActor - (s32)g_Actors) * ACTOR_LINK_MULTIPLIER)) >> 3;
-        g_SpawnedActors[actor_slot].link = link;
+        link = (s32)(-(((sptr)g_CurrentActor - (sptr)g_Actors) * ACTOR_LINK_MULTIPLIER)) >> 3;
+        g_SpawnedActors[actor_slot].link     = link;
         g_SpawnedActors[actor_slot].screen_x = (link & BYTE_MASK) * 24 + 12;
     }
     SELF(Actor)->param.actor_slot = actor_slot;
@@ -51,8 +51,8 @@ MATCH static void Area_MyriaRoomSpawnEffect9DVariant1(void) {
         g_SpawnedActors[actor_slot].type         = 0x9D;
         g_SpawnedActors[actor_slot].area_slot    = 1;
         g_SpawnedActors[actor_slot].screen_y     = 0xA5;
-        link                             = (s32)(-(((s32)g_CurrentActor - (s32)g_Actors) * ACTOR_LINK_MULTIPLIER)) >> 3;
-        g_SpawnedActors[actor_slot].link = link;
+        link = (s32)(-(((sptr)g_CurrentActor - (sptr)g_Actors) * ACTOR_LINK_MULTIPLIER)) >> 3;
+        g_SpawnedActors[actor_slot].link     = link;
         g_SpawnedActors[actor_slot].screen_x = (link & BYTE_MASK) * 24 + 12;
     }
 }

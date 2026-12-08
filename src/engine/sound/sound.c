@@ -622,7 +622,7 @@ MATCH void SND_SEReadBank6(void) {
     SLUS_READ_BANK_SE(6, g_SndBankSE[6], g_SndBankHeaders[6]);
 }
 
-MATCH void func_80161454(u32 index) {
+MATCH void func_80161454(uptr index) {
     SpuVoiceAttr voice;
     VECTOR       unused_vector; /* Separate 16-byte slot after the voice attributes. */
 

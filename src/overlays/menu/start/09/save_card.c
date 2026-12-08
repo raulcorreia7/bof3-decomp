@@ -368,7 +368,7 @@ loop:
     }
 read_path:
     lseek(fd, offset, 0);
-    if (read(fd, (void*)(offset + file), size) != minus_one) {
+    if (read(fd, MEM_PTR(void, offset + file), size) != minus_one) {
         close(fd);
         return 0;
     }
@@ -376,7 +376,7 @@ read_path:
 
 write_path:
     lseek(fd, offset, 0);
-    if (write(fd, (void*)(offset + file), size) != minus_one) {
+    if (write(fd, MEM_PTR(void, offset + file), size) != minus_one) {
         close(fd);
         return 0;
     }

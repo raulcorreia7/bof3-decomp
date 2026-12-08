@@ -630,7 +630,7 @@ MATCH void Battle_CastWeretiger(void) {
 
                 offset     = index * BATTLE_PARTY_STRIDE;
                 chr        = &g_SaveData.characters[g_Game.members[index].character_index];
-                dest       = (u8*)(offset + (u32)rows);
+                dest       = (u8*)(offset + (uptr)rows);
                 dest[0x0E] = chr->equip.weapon;
                 dest[0x0F] = chr->equip.shield;
                 dest[0x10] = chr->equip.helmet;

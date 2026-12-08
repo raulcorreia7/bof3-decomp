@@ -6,6 +6,10 @@
 
 #include "shared/etc.h"
 
+#define FAIRY_DEATH_CAUSE_TEXT(msg_id)                                                               \
+    FAKE_PSX_EXPR((u8*)(MEM(u16, (u32)AREA_MESSAGE_TABLE + (msg_id) * 2) + (u32)AREA_MESSAGE_TABLE), \
+                  (u8*)AREA_MESSAGE_TABLE + AREA_MESSAGE_TABLE->offsets[(msg_id)])
+
 /* The overlay's step table: the handlers the entry stub dispatches, selected
  * by the commu step byte commu00 owns. */
 #define COMMU05_STEP_COUNT       3
