@@ -37,7 +37,7 @@ MATCH void Master_PartyListSlideIn(void) {
         do {
             Menu_DrawMasterPartyRow((MASTER_MENU_ROW_X - (g_MenuMasterScrollOffset * 36)) & HALF_MASK, y, *entryp, row);
             Menu_DrawStatPanel((g_MenuMasterScrollOffset * 40) + MASTER_MENU_STAT_PANEL_X, y, *entryp);
-            entryp += BATTLE_PARTY_STRIDE;
+            entryp += sizeof(PartyMember);
             y += MASTER_MENU_ROW_PITCH;
             row++;
         } while (row < g_Game.party_size);
@@ -117,7 +117,7 @@ after_input:
         do {
             Menu_DrawMasterPartyRow(MASTER_MENU_ROW_X, y, *entryp, i);
             Menu_DrawStatPanel(MASTER_MENU_STAT_PANEL_X, y, *entryp);
-            entryp += BATTLE_PARTY_STRIDE;
+            entryp += sizeof(PartyMember);
             y += MASTER_MENU_ROW_PITCH;
             i++;
         } while (i < g_Game.party_size);
@@ -177,7 +177,7 @@ MATCH void func_801D10AC(u32 message_id) {
         do {
             Menu_DrawMasterPartyRow(MASTER_MENU_ROW_X, y, *entryp, i);
             Menu_DrawStatPanel(MASTER_MENU_STAT_PANEL_X, y, *entryp);
-            entryp += BATTLE_PARTY_STRIDE;
+            entryp += sizeof(PartyMember);
             y += MASTER_MENU_ROW_PITCH;
             i++;
         } while (i < g_Game.party_size);
@@ -213,7 +213,7 @@ MATCH void func_801D12FC(void) {
         do {
             Menu_DrawMasterPartyRow((MASTER_MENU_ROW_X - (g_MenuMasterScrollOffset * 36)) & HALF_MASK, y, *entryp, row);
             Menu_DrawStatPanel((g_MenuMasterScrollOffset * 40) + MASTER_MENU_STAT_PANEL_X, y, *entryp);
-            entryp += BATTLE_PARTY_STRIDE;
+            entryp += sizeof(PartyMember);
             y += MASTER_MENU_ROW_PITCH;
             row++;
         } while (row < g_Game.party_size);

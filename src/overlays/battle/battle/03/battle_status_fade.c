@@ -49,7 +49,7 @@ MATCH void Battle_SpawnActorEffects(void) {
     index = 3u;
     while (index < 11u) {
         if ((ENEMY_COMBATANT(index).header.flags & 0x1u) != 0u) {
-            enemy = (EnemyBattler*)g_BattleEnemies + index;
+            enemy = &ENEMY_COMBATANT(index);
             SELF_SET((enemy));
             BATTLE_CURRENT_ENEMY_PTR = enemy;
             Battle_SpawnPartyEffect();

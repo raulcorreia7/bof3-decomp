@@ -38,7 +38,7 @@ MATCH void func_801BDBC4(void) {
                 found = 1;
             }
             i++;
-            offset += BATTLE_PARTY_STRIDE;
+            offset += sizeof(PartyMember);
             if (i < count) {
                 /* A structured loop would hoist the table bases. */
                 goto loop;

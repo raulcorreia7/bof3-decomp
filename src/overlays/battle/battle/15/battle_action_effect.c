@@ -45,7 +45,7 @@ MATCH void Battle_EndEffect_800ADF9C(void) {
 /* func_800ADFBC */
 MATCH void Battle_RunActionEffect(void) {
     if (g_Battle.flags & BATTLE_STATE_AP_PAID) {
-        D_800B65FC[SELF(PartyMember)->slot].handler();
+        g_BattleSelections[SELF(PartyMember)->slot].callback();
     }
 }
 

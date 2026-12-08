@@ -117,7 +117,7 @@ MATCH static void BMagic_CycloneFunnelApproach(void) {
     if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
         battler = &g_Game.members[slot];
     } else {
-        battler = (PartyMember*)(g_BattleEnemies + slot * BATTLE_ENEMY_STRIDE);
+        battler = (PartyMember*)&ENEMY_COMBATANT(slot);
     }
     if (SELF(PartyMember)->param.timer & 0x1) {
         SELF(PartyMember)->vars[5] = (SELF(PartyMember)->vars[5] + ANGLE_45) & ANGLE_MASK;
@@ -142,7 +142,7 @@ MATCH static void BMagic_CycloneFunnelOrbit(void) {
     if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
         battler = &g_Game.members[slot];
     } else {
-        battler = (PartyMember*)(g_BattleEnemies + slot * BATTLE_ENEMY_STRIDE);
+        battler = (PartyMember*)&ENEMY_COMBATANT(slot);
     }
     if (SELF(PartyMember)->param.timer & 0x1) {
         SELF(PartyMember)->vars[5] = (SELF(PartyMember)->vars[5] + ANGLE_45) & ANGLE_MASK;

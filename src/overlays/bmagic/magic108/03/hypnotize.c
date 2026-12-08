@@ -68,7 +68,7 @@ MATCH static void BMagic_HypnotizeChildInit(void) {
     if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
         battler = &g_Game.members[slot];
     } else {
-        battler = (PartyMember*)(g_BattleEnemies + slot * BATTLE_ENEMY_STRIDE);
+        battler = (PartyMember*)&ENEMY_COMBATANT(slot);
     }
     SELF(PartyMember)->pos.x.fixed = battler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = battler->pos.y.fixed;

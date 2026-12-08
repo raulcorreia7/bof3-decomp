@@ -22,10 +22,10 @@
 
 typedef struct BattleEffectTargetColumn {
     BattleEffectTarget target;
-    u8                 pad[BATTLE_EFFECT_STRIDE - sizeof(BattleEffectTarget)];
+    u8                 pad[sizeof(BattleEffect) - sizeof(BattleEffectTarget)];
 } BattleEffectTargetColumn;
 
-ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
+ASSERT_SIZE(BattleEffectTargetColumn, sizeof(BattleEffect));
 
 /* The statements of Effect_SetActorMatrix after its rotation is set; each member declares pos, rot, matrix and flags. */
 #define BMAGIC_PROJECT_ACTOR_MATRIX(SPAN_WORK)                         \
@@ -124,27 +124,27 @@ ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
     BMAGIC_DRAW_IF_RUNNING_IN_OWN_MATRIX(set_matrix, draw)
 
 /* The battler the target selector names. */
-#define BMAGIC_SELECT_TARGET_BATTLER()                                              \
-    selector = LOBU(g_Battle.target_selector);                                      \
-    if (selector < BATTLE_PARTY_CHARACTERS_COUNT) {                                 \
-        battler = &g_Game.members[selector];                                        \
-    } else {                                                                        \
-        battler = (PartyMember*)(g_BattleEnemies + selector * BATTLE_ENEMY_STRIDE); \
+#define BMAGIC_SELECT_TARGET_BATTLER()                      \
+    selector = LOBU(g_Battle.target_selector);              \
+    if (selector < BATTLE_PARTY_CHARACTERS_COUNT) {         \
+        battler = &g_Game.members[selector];                \
+    } else {                                                \
+        battler = (PartyMember*)&ENEMY_COMBATANT(selector); \
     }
 
 /* Free the palette fade of the battler the target selector names (a party member below BATTLE_PARTY_CHARACTERS_COUNT, else an enemy battler). */
-#define BMAGIC_RELEASE_TARGET_AND_PLAY()                                        \
-    slot = LOBU(g_Battle.target_selector);                                      \
-    if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {                                 \
-        battler = &g_Game.members[slot];                                        \
-    } else {                                                                    \
-        battler = (PartyMember*)(g_BattleEnemies + slot * BATTLE_ENEMY_STRIDE); \
-    }                                                                           \
-    GFX_PaletteFreeFadeTarget(battler);                                         \
-    selector = (u8*)&g_Battle.target_selector;                                  \
-    Battle_FadePoisonedBattler(*selector);                                      \
-    Battle_MarkDamaged(*selector);                                              \
-    g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;                              \
+#define BMAGIC_RELEASE_TARGET_AND_PLAY()                \
+    slot = LOBU(g_Battle.target_selector);              \
+    if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {         \
+        battler = &g_Game.members[slot];                \
+    } else {                                            \
+        battler = (PartyMember*)&ENEMY_COMBATANT(slot); \
+    }                                                   \
+    GFX_PaletteFreeFadeTarget(battler);                 \
+    selector = (u8*)&g_Battle.target_selector;          \
+    Battle_FadePoisonedBattler(*selector);              \
+    Battle_MarkDamaged(*selector);                      \
+    g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;      \
     Effect_Reset()
 
 /* The sway step of the effect work record WORK points to: phase_0C advances and its low six bits set the wave (also stored in the scratchpad halfword at 0x1F800006), which moves unk_20 around unk_08 by 0x18 * sin. */

@@ -9,7 +9,7 @@
         if (index < BATTLE_PARTY_CHARACTERS_COUNT) {                                           \
             battler = &g_Game.members[index];                                                  \
         } else {                                                                               \
-            battler = (PartyMember*)(g_BattleEnemies + index * BATTLE_ENEMY_STRIDE);           \
+            battler = (PartyMember*)&ENEMY_COMBATANT(index);                                   \
         }                                                                                      \
         SELF(PartyMember)->facing      = battler->facing;                                      \
         SELF(PartyMember)->pos.x.fixed = battler->pos.x.fixed;                                 \

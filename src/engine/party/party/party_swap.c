@@ -113,9 +113,9 @@ MATCH void func_801BEBB0(void) {
         } else if (random < 51) {
             count++;
         }
-        cell += BATTLE_PARTY_STRIDE;
+        cell += sizeof(PartyMember);
         slot++;
-        offset += BATTLE_PARTY_STRIDE;
+        offset += sizeof(PartyMember);
     } while (slot < 5);
     if (count == 5) {
         g_Battle.outcome.surprise = 1;

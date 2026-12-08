@@ -8,7 +8,7 @@ MATCH void Effect_FadePoisonedBattlerPalette(void) {
     if (unk04 < 3) {
         battler = &g_Game.members[unk04];
     } else {
-        battler = (PartyMember*)((EnemyBattler*)g_BattleEnemies + unk04);
+        battler = (PartyMember*)&ENEMY_COMBATANT(unk04);
     }
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;

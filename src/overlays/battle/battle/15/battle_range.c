@@ -360,17 +360,17 @@ MATCH void Battle_FadePoisonedBattler(u32 battler_index) {
         return;
     }
     if (index < 3) {
-        record_offset = index * BATTLE_PARTY_STRIDE;
+        record_offset = index * sizeof(PartyMember);
         if (!HAS_STATUS(g_Game.members[index], STATUS_POISONED)) {
             return;
         }
         GFX_PaletteAllocFade(&g_Game.members[index], -6, -0xA, 0, 0);
     } else {
-        record_offset = (index - 3) * BATTLE_ENEMY_STRIDE;
+        record_offset = (index - 3) * sizeof(EnemyBattler);
         if ((ENEMY_COMBATANT(index).status & STATUS_POISONED) == 0) {
             return;
         }
-        GFX_PaletteAllocFade(g_BattleEnemies + index * BATTLE_ENEMY_STRIDE, -6, -0xA, 0, 0);
+        GFX_PaletteAllocFade(&ENEMY_COMBATANT(index), -6, -0xA, 0, 0);
     }
 }
 

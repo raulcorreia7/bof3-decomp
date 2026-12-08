@@ -191,7 +191,7 @@ MATCH static u8 Battle_IsBattlerAble(u32 battler_index) {
 
     index = battler_index & BYTE_MASK;
     if (index < 3u) {
-        offset = index * BATTLE_PARTY_STRIDE;
+        offset = index * sizeof(PartyMember);
         if (!ACTOR_IN_USE(g_Game.members[index])) {
             return false;
         }
@@ -200,7 +200,7 @@ MATCH static u8 Battle_IsBattlerAble(u32 battler_index) {
         }
     } else {
         subindex = (battler_index - 3u) & BYTE_MASK;
-        offset   = subindex * BATTLE_ENEMY_STRIDE;
+        offset   = subindex * sizeof(EnemyBattler);
         if ((g_BattleEnemyBattlers[subindex].header.flags & 0x1u) == 0u) {
             return false;
         }
@@ -288,7 +288,7 @@ MATCH u8 Battle_SlotIsBlocked(u32 slot) {
 
     index = slot & BYTE_MASK;
     if (index < 3u) {
-        offset = index * BATTLE_PARTY_STRIDE;
+        offset = index * sizeof(PartyMember);
         if ((g_Game.members[index].header.flags & PARTY_MEMBER_FLAG_OCCUPIED) == 0) {
             return true;
         }
@@ -297,7 +297,7 @@ MATCH u8 Battle_SlotIsBlocked(u32 slot) {
         }
     } else {
         subindex = (slot - 3u) & BYTE_MASK;
-        offset   = subindex * BATTLE_ENEMY_STRIDE;
+        offset   = subindex * sizeof(EnemyBattler);
         if ((g_BattleEnemyBattlers[subindex].header.flags & 0x1u) == 0u) {
             return true;
         }
@@ -399,7 +399,7 @@ MATCH u8 Battle_CanBattlerCommand(u32 battler_index) {
 
     index = battler_index & BYTE_MASK;
     if (index < 3u) {
-        offset = index * BATTLE_PARTY_STRIDE;
+        offset = index * sizeof(PartyMember);
         if (!ACTOR_IN_USE(g_Game.members[index])) {
             return false;
         }
@@ -421,7 +421,7 @@ MATCH u8 Battle_CanBattlerCommand(u32 battler_index) {
         }
     } else {
         index  = (battler_index - 3u) & BYTE_MASK;
-        offset = index * BATTLE_ENEMY_STRIDE;
+        offset = index * sizeof(EnemyBattler);
         if ((g_BattleEnemyBattlers[index].header.flags & 0x1u) == 0u) {
             return false;
         }

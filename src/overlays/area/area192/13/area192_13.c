@@ -195,7 +195,7 @@ MATCH static void func_801F3548(void) {
             /* Destination offset-first addition keeps retail's addu operand order. */
             *(Character*)(dest_off + (uptr)dest_base) =
                 src_base[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][count]]];
-            dest_off += BATTLE_PARTY_STRIDE;
+            dest_off += sizeof(PartyMember);
             count += 1;
         } while (count < g_PartySize);
     }

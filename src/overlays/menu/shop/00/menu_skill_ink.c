@@ -191,7 +191,7 @@ MATCH void Menu_SkillInkSub2Step0(void) {
             do {
                 count++;
                 D_801483A8 = ff;
-                D_801483A0 = BATTLE_PARTY_STRIDE;
+                D_801483A0 = SCREEN_WIDTH;
                 D_801483A7 = 0;
                 D_801483A9 = 0;
                 D_801483A2 = 0x3E;
@@ -267,7 +267,7 @@ MATCH void Menu_SkillInkSub2Step2(void) {
         g_UIPanelTasks[4].active          = input;
         g_UIPanelTasks[4].v.skills.member = 0;
         g_UIPanelTasks[4].v.skills.cursor = 0;
-        g_UIPanelTasks[4].pos.vx          = BATTLE_PARTY_STRIDE;
+        g_UIPanelTasks[4].pos.vx          = SCREEN_WIDTH;
         g_UIPanelTasks[4].pos.vy          = 0x3E;
         g_UIPanelTasks[4].flags           = 0;
         (*((s8*)(&g_MenuStep.state)))++;
@@ -670,7 +670,7 @@ MATCH static void func_801E0F78(void) {
         g_UIPanelTasks[6].mode   = 0x12;
         g_UIPanelTasks[6].state  = 2;
         g_UIPanelTasks[6].active = 1;
-        g_UIPanelTasks[6].pos.vx = BATTLE_PARTY_STRIDE;
+        g_UIPanelTasks[6].pos.vx = SCREEN_WIDTH;
         g_UIPanelTasks[6].pos.vy = 0x26;
     }
 }

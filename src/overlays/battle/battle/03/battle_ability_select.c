@@ -116,19 +116,8 @@ MATCH void Battle_TurnAbilityLoad(void) {
             D_80146388              = work->screen_y.value +
                                       g_BattlePanelOffsets[g_Game.members[type_index].chr.character_id][work->facing].y;
         } else {
-            void* cmd;
-
-            if (sizeof(EnemyBattler) == BATTLE_ENEMY_STRIDE) {
-                enemy_offset = type_index * BATTLE_ENEMY_STRIDE;
-                work         = (PartyMember*)(g_BattleEnemies + enemy_offset);
-                cmd          = g_BattleEnemies + 0xF4 + enemy_offset;
-            } else {
-                EnemyBattler* enemy = &ENEMY_COMBATANT(type_index);
-
-                work = (PartyMember*)enemy;
-                cmd  = &enemy->turn.command;
-            }
-            D_80146390              = cmd;
+            work                    = (PartyMember*)&ENEMY_COMBATANT(type_index);
+            D_80146390              = &ENEMY_COMBATANT(type_index).turn.command;
             g_Battle.selected_actor = work;
             D_80146386              = work->screen_x.value + ENEMY_COMBATANT(type_index).panel_offset_x;
             D_80146388              = work->screen_y.value + ENEMY_COMBATANT(type_index).panel_offset_y;

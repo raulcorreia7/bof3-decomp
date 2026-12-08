@@ -153,7 +153,7 @@ MATCH void Shop_CampRestRestoreArea(void) {
         i = 0;
         if (g_Game.party_size != 0) {
             do {
-                SELF_SET(((u8*)g_Game.members + i * BATTLE_PARTY_STRIDE));
+                SELF_SET(&g_Game.members[i]);
                 Party_MemberLoadSprite(g_Game.members[i].chr.character_id, i);
                 Script_Select(SELF(Actor)->direction);
                 SELF(ShopSelection)->unk_34 = D_801E537C[selection][i].x;

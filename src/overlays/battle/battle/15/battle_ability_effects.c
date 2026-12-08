@@ -505,7 +505,7 @@ MATCH void Battle_CastFocus(void) {
     slot = LOBU(p[0]);
     if (BATTLER_IS_PLAYER(slot)) {
         g_Game.members[slot].u.turn.action_flags.volatile_value |= BATTLER_ACTION_POWER_BOOST;
-        index = *p * BATTLE_PARTY_STRIDE;
+        index = *p * sizeof(PartyMember);
         count = (&g_Game.members[0].focus_counter)[index];
         if (count < 2u) {
             next                                      = count + 1;

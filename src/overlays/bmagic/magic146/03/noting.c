@@ -89,7 +89,7 @@ MATCH void BMagic_NotingTargetStart(void) {
 
     if (--SELF(PartyMember)->arg.count == 0) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-            battler = (PartyMember*)(g_BattleEnemies + SELF(PartyMember)->pick.battler * BATTLE_ENEMY_STRIDE);
+            battler = (PartyMember*)&ENEMY_COMBATANT(SELF(PartyMember)->pick.battler);
         } else {
             battler = &g_Game.members[SELF(PartyMember)->pick.battler];
         }

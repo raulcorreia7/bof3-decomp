@@ -107,7 +107,7 @@ MATCH void Battle_RequestScriptAsEnemyActor(u32 enemy_index, u32 script_index) {
 
     saved_work  = SELF(PartyMember);
     saved_enemy = g_BattleCurrentEnemy;
-    enemy       = (EnemyBattler*)(g_BattleEnemies) + (enemy_index & BYTE_MASK);
+    enemy       = &ENEMY_COMBATANT(enemy_index & BYTE_MASK);
     SELF_SET((enemy));
     g_BattleCurrentEnemy = (EnemyBattler*)enemy;
     Battle_RequestEnemyScript(script_index & BYTE_MASK);
@@ -120,7 +120,7 @@ MATCH void Battle_RequestScriptForEnemy(u32 enemy_index, u32 script_index) {
     volatile EnemyBattler* saved;
 
     saved                = g_BattleCurrentEnemy;
-    g_BattleCurrentEnemy = (EnemyBattler*)(g_BattleEnemies) + (enemy_index & BYTE_MASK);
+    g_BattleCurrentEnemy = &ENEMY_COMBATANT(enemy_index & BYTE_MASK);
     Battle_RequestEnemyScript(script_index & BYTE_MASK);
     g_BattleCurrentEnemy = (EnemyBattler*)saved;
 }

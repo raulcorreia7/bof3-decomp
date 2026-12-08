@@ -229,7 +229,7 @@ MATCH static void func_801E2724(void) {
     g_UIPanelTasks[2].panel     = 7;
     g_UIPanelTasks[2].mode      = 0x10;
     g_UIPanelTasks[2].state     = 2;
-    D_8014837C                  = BATTLE_PARTY_STRIDE;
+    D_8014837C                  = SCREEN_WIDTH;
     D_8014837E                  = 0x3F;
     g_UIPanelTasks[2].v.vars[2] = g_UIPanelTasks[1].flags;
     *flags                      = 1;

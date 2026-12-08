@@ -704,7 +704,7 @@ MATCH static void Menu_StartOpenEquipmentPanel(void) {
     g_UIPanelTasks[15].state = 2;
     panel->active            = 1;
     panel++;
-    g_UIPanelTasks[15].pos.vx         = BATTLE_PARTY_STRIDE;
+    g_UIPanelTasks[15].pos.vx         = SCREEN_WIDTH;
     g_UIPanelTasks[15].pos.vy         = 116;
     g_UIPanelTasks[16].mode           = 7;
     g_UIPanelTasks[16].panel          = 6;

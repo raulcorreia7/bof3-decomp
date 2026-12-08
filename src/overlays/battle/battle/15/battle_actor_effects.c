@@ -148,8 +148,8 @@ MATCH static void Battle_JumpAttackStrike(void) {
             SELF(PartyMember)->header.mode++;
         }
     } else {
-        Battle_MoveRangeToward((BattleRange*)&((EnemyBattler*)g_BattleEnemies)[*type], 0x50);
-        if (Battle_IsInRangeDepth((BattleRange*)&((EnemyBattler*)g_BattleEnemies)[*type], 0x10000) != 0) {
+        Battle_MoveRangeToward((BattleRange*)&ENEMY_COMBATANT(*type), 0x50);
+        if (Battle_IsInRangeDepth((BattleRange*)&ENEMY_COMBATANT(*type), 0x10000) != 0) {
             Script_Select((SELF(PartyMember)->facing + 0x44) & BYTE_MASK);
             Battle_MarkDamaged(*type);
             SELF(PartyMember)->header.mode++;

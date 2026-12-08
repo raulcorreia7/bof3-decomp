@@ -48,7 +48,7 @@ MATCH static u8* Battle_GetBattlerRecord(u8 battler_index) {
         return (u8*)&g_Game.members[battler_index];
     }
 
-    return g_BattleEnemies + ((battler_index * 36u - battler_index) * 8u);
+    return (u8*)&ENEMY_COMBATANT(battler_index);
 }
 
 /* func_801DD7AC */
