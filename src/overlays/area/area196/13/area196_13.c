@@ -1,6 +1,8 @@
 /* area196: one source file; the bytes show no boundary inside this image. */
 #include "area196_13.h"
 
+#define COPY_XY(dst, src) (*(s32*)&(dst) = *(s32*)&(src))
+
 static void Area_DrawRingCone(s32 tint);
 static void func_801F3850(void);
 
@@ -166,10 +168,10 @@ MATCH static void Area_DrawRingCone(s32 tint) {
             SetPolyGT4(back);
             SetShadeTex(back, 0);
             PSX_SET_SEMI_TRANSPARENT(back);
-            *(s32*)&back->x0 = *(s32*)&quad->x0;
-            *(s32*)&back->x1 = *(s32*)&quad->x1;
-            *(s32*)&back->x2 = *(s32*)&quad->x2;
-            *(s32*)&back->x3 = *(s32*)&quad->x3;
+            COPY_XY(back->x0, quad->x0);
+            COPY_XY(back->x1, quad->x1);
+            COPY_XY(back->x2, quad->x2);
+            COPY_XY(back->x3, quad->x3);
             setUV4(back, 0xB0, 0x20, 0xCF, 0x20, 0xB0, 0x3F, 0xCF, 0x3F);
             back->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
             back->clut  = getClut(0, 484);

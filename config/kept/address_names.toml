@@ -2390,10 +2390,6 @@ name = "Scene_ModeIdle_801FC810"
 
 [[kept]]
 file = "src/overlays/scenario/scena00/00/scene_frame.c"
-name = "D_801FC980_Tables"
-
-[[kept]]
-file = "src/overlays/scenario/scena00/00/scene_frame.c"
 name = "Scene_ModeIdle_801F9BDC"
 
 [[kept]]

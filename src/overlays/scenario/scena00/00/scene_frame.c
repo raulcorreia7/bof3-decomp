@@ -47,27 +47,33 @@ static void Scene_DrawTetherCable(void);
 static void Scene_EnterMineWorker(void);
 static void Scene_EnterMineWhelp(void);
 
+/* D_801FC980 */
 Callback g_SceneActorModeHandlers[2] = {
     Scene_InitHoistCable,
     Scene_DrawHoistCable,
 };
+/* D_801FC988 */
 Callback g_SceneActorStepHandlers[5] = {
     Scene_ChapterFadeStart, Scene_ChapterFadeIn, Scene_ChapterFadeHold, Scene_ChapterFadeHold, Scene_ChapterFadeOut,
 };
+/* D_801FC99C */
 Callback g_SceneFuseStepHandlers[4] = {
     Scene_InitFuseLine,
     Scene_TraceGreyLineDraw,
     Scene_TraceLinesDraw,
     Scene_ClearActor,
 };
+/* D_801FC9AC */
 Callback g_SceneBladesStepHandlers[10] = {
     Scene_InitCrystalBlades, Scene_ExpandFirstRay, Scene_ExpandSecondRay,  Scene_ExpandThirdRay,  Scene_ExpandFourthRay,
     Scene_ExpandFifthRay,    Scene_ExpandSixthRay, Scene_ExpandSeventhRay, Scene_ExpandEighthRay, Scene_BladesSpin,
 };
+/* D_801FC9D4 */
 Callback g_SceneSteamModeHandlers[5] = {
     Scene_InitSteamPuff, Scene_DriftSteamLeft, Scene_RiseSteamPuff, Scene_PlaceWorldSteam, Scene_RiseWorldSteam,
 };
 s8              g_SceneSteamOffset[4]   = {0x0C, (s8)0xC8, 0, 0};
+/* D_801FC9EC */
 s8              g_SceneSteamDriftY[4]   = {-2, -1, -1, 1};
 static u8       s_SceneSpeed[12]        = {1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1};
 static Callback s_SceneDispatchEntry[4] = {
@@ -77,18 +83,22 @@ static Callback s_SceneDispatchEntry[4] = {
     (Callback)Scene_SkipMineTrigger,
 };
 static u32 s_SceneDispatchEnd      = 0;
+/* D_801FCA10 */
 Callback   g_SceneFrameHandlers[3] = {
     Scene_ModeStart,
     Scene_ModeEnterArea,
     Scene_ModeRun,
 };
+/* D_801FCA1C */
 Callback g_SceneStateHandlers[12] = {
     Scene_ModeIdle,          Scene_ModeIdle_801F9BDC, Scene_RunMinePrologue, Scene_RunTitleRailcar,
     Scene_RunMineBlast,      Scene_RunWhelpAwakening, Scene_RunWhelpEscape,  Scene_RunWhelpCapture,
     Scene_BeginMineBreakout, Scene_EnterCageDock,     Scene_RattleTrainCage, Scene_RunCageEscape,
 };
+/* D_801FCA4C */
 u8 g_SceneQuakeOffsets[16]    = {0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00,
                                  0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00};
+/* D_801FCA5C */
 u8 g_SceneWhelpRoomSteps[8]   = {0x0A, 0x32, 0x14, 0x32, 0x1E, 0x00, 0x00, 0x00};
 u8 g_SceneCagePadPairs[16][2] = {
     {0x00, 0x00},

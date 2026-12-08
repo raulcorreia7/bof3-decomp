@@ -1475,6 +1475,7 @@ static u8 s_BattleInvTitleWeapon[8]                = "WEAPON";
 static u8 s_BattleInvTitleArmor[8]                 = "ARMOR";
 static u8 s_BattleInvTitleOption[8]                = "OPTION";
 static u8 s_BattleInvTitleVital[8]                 = "VITAL";
+/* D_800B6E88 */
 u8*       g_MenuInventoryTitles[5]                 = {
     s_BattleInvTitleItem, s_BattleInvTitleWeapon, s_BattleInvTitleArmor, s_BattleInvTitleOption, s_BattleInvTitleVital,
 };
@@ -1502,6 +1503,7 @@ static u8 s_BattleEquipTitleWeapon[8] = "WEAPON";
 static u8 s_BattleEquipTitleArmor[8]  = "ARMOR";
 static u8 s_BattleEquipTitleOption[8] = "OPTION";
 static u8 s_BattleEquipTitleVital[8]  = "VITAL";
+/* D_800B6F28 */
 u8*       g_MenuEquipTitles[5]        = {
     s_BattleEquipTitleItem,   s_BattleEquipTitleWeapon, s_BattleEquipTitleArmor,
     s_BattleEquipTitleOption, s_BattleEquipTitleVital,

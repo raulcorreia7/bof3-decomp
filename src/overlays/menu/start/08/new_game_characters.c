@@ -830,10 +830,12 @@ static u8 s_NameEntryLabelEmpty0[4]   = "";
 static u8 s_NameEntryLabelEmpty1[4]   = "";
 static u8 s_NameEntryLabelEmpty2[4]   = "";
 static u8 s_NameEntryLabelDot[4]      = ">";
+/* D_801ED1B8 */
 u8*       g_NameEntryCommandLabels[7] = {
     s_NameEntryLabelOK,     s_NameEntryLabelDel,    s_NameEntryLabelNext,   s_NameEntryLabelBack,
     s_NameEntryLabelEmpty0, s_NameEntryLabelEmpty1, s_NameEntryLabelEmpty2,
 };
+/* D_801ED1D4 */
 u8* g_NameEntryGridDot       = s_NameEntryLabelDot;
 /* Stride 3: func_801E7210 takes the row at [panel_index * 3]. needs: type, the three members. */
 /* D_801ED1D8 */
