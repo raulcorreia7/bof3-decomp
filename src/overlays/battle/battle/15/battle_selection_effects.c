@@ -90,7 +90,7 @@ MATCH void func_800AE4D0(void) {
     BattleRunHandlerQuad(3);
 }
 
-MATCH static void func_800AE574(void) {
+MATCH void func_800AE574(void) {
     /* FAKE: retail keeps the projected-frame pointer in v0. */
     FAKE_REG(PartyMember*, third, "v0");
     PartyMember* first;
@@ -134,7 +134,7 @@ MATCH static void func_800AE574(void) {
     last->header.mode = (last->header.mode + 1);
 }
 
-MATCH static void func_800AE640(void) {
+MATCH void func_800AE640(void) {
     /* FAKE: Pin the battle work pointer to $a0; clean C left
      * the long-lived pointer in $a1 while $a0 stayed free. */
     FAKE_REG(PartyMember*, work, "a0");
@@ -163,7 +163,7 @@ MATCH static void func_800AE640(void) {
     }
 }
 
-MATCH static void func_800AE6C8(void) {
+MATCH void func_800AE6C8(void) {
     s32          value;
     u8           counter;
     u16          total;
@@ -183,7 +183,7 @@ MATCH static void func_800AE6C8(void) {
 
 /* EXE-side pointer to the shared battle state record. */
 
-MATCH static void func_800AE728(void) {
+MATCH void func_800AE728(void) {
     PartyMember* work;
     u8           next;
 
@@ -200,7 +200,7 @@ MATCH void func_800AE788(void) {
     BattleRunHandlerQuad(7);
 }
 
-MATCH static void func_800AE82C(void) {
+MATCH void func_800AE82C(void) {
     PartyMember* work;
     PartyMember* member;
     PartyMember* task;
