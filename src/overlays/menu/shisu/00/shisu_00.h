@@ -94,7 +94,7 @@ extern u8            g_MenuEquipRowIcons[];
 extern u8            g_MenuLabelEquip[];
 extern u8            D_801D9EF0[3];
 extern u8            D_801D9EF4[3];
-extern u8            g_MenuPortraitAtlas[];
+extern MenuPortraitSprite g_MenuPortraitAtlas[12];
 extern u8            g_MenuStatLabels[24];
 extern u8            g_MenuLabelExp[4];
 extern u8            g_MenuLabelNext[8];
