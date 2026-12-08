@@ -453,7 +453,7 @@ extern u16         g_SndVoicePanPosition[];
 /* D_801490A3 */
 extern u8          g_UIMessageChoiceStep;
 /* D_801490AC */
-extern u32         g_UIMessageScript;
+extern u8*         g_UIMessageScript;
 
 extern u8                          D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
 extern s8                          D_801490BA[];
