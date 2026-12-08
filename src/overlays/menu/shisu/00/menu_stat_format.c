@@ -4,10 +4,12 @@
 /* The format strings, the ten formation layouts of the party formation menu, and the address runs ahead of the code. */
 /* D_801D0C04 */
 char g_MenuStatFormat[] = "%3d";
-static char s_gap_801D0C08[] = "%3d/   ";
-static char s_gap_801D0C10[] = "   /%3d";
-static char s_gap_801D0C18[] = "%8d";
-static char s_gap_801D0C1C[12] = "--------";
+/* D_801D0C08 */
+char g_MenuCurrentValueFormat[] = "%3d/   ";
+/* D_801D0C10 */
+char g_MenuMaxValueFormat[] = "   /%3d";
+char D_801D0C18[] = "%8d";
+char D_801D0C1C[12] = "--------";
 /* D_801D0C28 */
 char g_MenuZennyFormat[] = "%7d";
 /* D_801D0C2C */

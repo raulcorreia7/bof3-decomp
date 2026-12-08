@@ -18,10 +18,8 @@ Callback g_BattleCommandStepHandlers[5] = {
 };
 
 /* 0x801EABCC */
-static u32 s_gap_801EABCC[3] = {
-    0x40001000,
-    0x20008000,
-    0x00080004,
+u16 D_801EABCC[6] = {
+    0x1000, 0x4000, 0x8000, 0x2000, 0x0004, 0x0008,
 };
 
 /* 0x801EABD8 */
@@ -776,7 +774,12 @@ static u8 s_gap_801EBF0C[0x14] = {0};
 PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT] = {0};
 
 /* 0x801EC2E0 */
-static u8 s_gap_801EC2E0[0x50] = {0};
+BattleEffect* volatile D_801EC2E0 = NULL;
+u8        D_801EC2E4              = 0;
+/* D_801EC2E8 */
+Stats     g_BattleCalcStats[2]    = {0};
+u8        D_801EC328              = 0;
+static u8 s_gap_801EC32C[4]       = {0};
 
 /* 0x801EC330 */
 /* D_801EC330 */

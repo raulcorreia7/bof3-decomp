@@ -97,11 +97,14 @@ u8       D_801F64D8[4] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
 void*    D_801F64DC[8] ALIGNED(4) = {
     (void*)D_801F6104, (void*)D_801F63EC, (void*)((u8*)D_801F63EC + 0xC),  (void*)D_801F6420,
     (void*)D_801F5FC8, (void*)D_801F5FEC, (void*)((u8*)D_801F5FC8 + 0x20), (void*)D_801F5FF0};
-u8            D_801F64FC[4] ALIGNED(4)      = {0x00, 0x00, 0x00, 0x00};
-void*         D_801F6500[1] ALIGNED(4)      = {(void*)((u8*)D_801F64B0 + 0x4)};
-u8            D_801F6504[4] ALIGNED(4)      = {0x00, 0x00, 0x00, 0x00};
-void*         D_801F6508[1] ALIGNED(4)      = {(void*)D_801F64B0};
-Callback      D_801F650C[1] ALIGNED(4)      = {(Callback)Area_DeisInitCells};
-u8 D_801F6510 ALIGNED(4)                    = 0x00;
-static u8     s_gap_801F6514[16] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                                               0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+u8        D_801F64FC[4] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
+void*     D_801F6500[1] ALIGNED(4) = {(void*)((u8*)D_801F64B0 + 0x4)};
+u8        D_801F6504[4] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
+void*     D_801F6508[1] ALIGNED(4) = {(void*)D_801F64B0};
+Callback  D_801F650C[1]            = {(Callback)Area_DeisInitCells};
+u8        D_801F6510               = 0x00;
+static u8 s_gap_801F6511           = 0x00;
+static u8 s_gap_801F6512           = 0x00;
+static u8 s_gap_801F6513           = 0x00;
+u8        D_801F6514               = 0x00;
+static u8 s_gap_801F6518[12]       = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};

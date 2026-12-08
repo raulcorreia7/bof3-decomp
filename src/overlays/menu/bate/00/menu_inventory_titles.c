@@ -28,4 +28,5 @@ static u8 s_EquipTitleVital[8]  = "VITAL" T_END;
 u8* g_MenuEquipTitles[5] = {s_EquipTitleItem, s_EquipTitleWeapon, s_EquipTitleArmor, s_EquipTitleOption,
                             s_EquipTitleVital};
 
-static u8 s_gap_801D8ECC[76] = {0};
+/* D_801D8ECC */
+u16 g_BateEquipPreviewStats[38] = {0};

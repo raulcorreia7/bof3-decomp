@@ -139,5 +139,5 @@ MATCH static void Fairy_DrawDeathPage(s16 x, s16 y, u8 group) {
 }
 
 /* Text strings of the scene, ahead of its code. */
-static char s_gap_801D0C04[8] = "%d/%d";
-static char s_gap_801D0C0C[]  = "%2d";
+char D_801D0C04[8] = "%d/%d";
+u8   D_801D0C0C[]  = "%2d";
