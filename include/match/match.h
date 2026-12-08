@@ -400,7 +400,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_AreaGridRowCursor       (g_AreaMap.grid_row)
 
 /* Scratchpad g_Self alias in battle_15 */
-#define g_BattleWorkCell          MEM(uptr, SP(0x44u))
+#define g_BattleWorkCell          (*(uptr*)&g_Self)
 #endif
 
 /* Native host runtime hooks (e.g. SYS_Main/SYS_StartLogo in boot.c, EMI_LoadToRam in emi.c):

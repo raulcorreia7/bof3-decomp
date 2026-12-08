@@ -130,10 +130,10 @@ MATCH static void Fairy_DrawDeathPage(s16 x, s16 y, u8 group) {
         /* kept: the shared message macro hoists the table base out of the loop. */
         if (D_80145E30[i + group * 7] & 0x80) {
             UI_TextDraw(x + 0x48, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                        (u8*)AREA_MESSAGE_TABLE + AREA_MESSAGE_TABLE->offsets[MSG_AREA175_CAUSE_EXPEDITION_FAIL]);
+                        FAIRY_DEATH_CAUSE_TEXT(MSG_AREA175_CAUSE_EXPEDITION_FAIL));
         } else {
             UI_TextDraw(x + 0x48, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                        (u8*)AREA_MESSAGE_TABLE + AREA_MESSAGE_TABLE->offsets[MSG_AREA175_CAUSE_FOOD_SHORTAGE]);
+                        FAIRY_DEATH_CAUSE_TEXT(MSG_AREA175_CAUSE_FOOD_SHORTAGE));
         }
     }
 }
