@@ -20,8 +20,8 @@ MATCH void BMagic_SacrificeInit(void) {
     u32          i;
     u32          index;
     u8           active;
-    Battler*      slot;
-    Battler*      image;
+    Battler*     slot;
+    Battler*     image;
     u32          enemy;
     PartyMember* member;
 

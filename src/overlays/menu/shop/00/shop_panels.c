@@ -766,12 +766,15 @@ MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
     }
     UI_SpriteDraw(((u16)task->pos.vx + 0x68), ((u16)task->pos.vy + 0x18), UI_SPRITE_LIST_RIGHT_TOP, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 12; i++) {
-        UI_SpriteDraw(((u16)task->pos.vx + 0x68), ((u16)task->pos.vy + (i + 5) * 8), UI_SPRITE_LIST_RIGHT_EDGE, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(((u16)task->pos.vx + 0x68), ((u16)task->pos.vy + (i + 5) * 8), UI_SPRITE_LIST_RIGHT_EDGE,
+                      UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(((u16)task->pos.vx + 0x68), ((u16)task->pos.vy + 0x88), UI_SPRITE_LIST_BOTTOM_RIGHT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(((u16)task->pos.vx + 0x68), ((u16)task->pos.vy + 0x88), UI_SPRITE_LIST_BOTTOM_RIGHT,
+                  UI_SPRITE_ALT_PAGE);
     UI_SpriteDraw((u16)task->pos.vx, ((u16)task->pos.vy + 0x90), UI_SPRITE_LIST_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 12; i++) {
-        UI_SpriteDraw(((u16)task->pos.vx + (i + 1) * 8), ((u16)task->pos.vy + 0x90), UI_SPRITE_LIST_BOTTOM_EDGE, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(((u16)task->pos.vx + (i + 1) * 8), ((u16)task->pos.vy + 0x90), UI_SPRITE_LIST_BOTTOM_EDGE,
+                      UI_SPRITE_ALT_PAGE);
     }
     UI_SpriteDraw(((u16)task->pos.vx + 8), (u16)task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
     UI_SpriteDraw(((u16)task->pos.vx + 0x68), (u16)task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);

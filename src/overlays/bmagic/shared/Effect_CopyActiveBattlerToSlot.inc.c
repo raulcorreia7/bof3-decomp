@@ -4,8 +4,8 @@
 static inline void Effect_CopyActiveBattlerToSlot(u32 slot) {
     Battler* dest;
     Battler* src;
-    u32     offset;
-    u8      battler;
+    u32      offset;
+    u8       battler;
 
     battler = g_Battle.active_battler;
     if (battler < BATTLE_PARTY_CHARACTERS_COUNT) {

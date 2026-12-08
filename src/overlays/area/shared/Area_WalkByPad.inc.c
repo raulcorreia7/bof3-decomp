@@ -73,7 +73,7 @@
             }                                                                                                          \
             SELF(Actor)->direction &= 7;                                                                               \
         }                                                                                                              \
-        switch (Actor_StepWalk() & BYTE_MASK) {                                                                         \
+        switch (Actor_StepWalk() & BYTE_MASK) {                                                                        \
             case 0:                                                                                                    \
                 if ((s8)Area_GetActorFacingStepX() != 0) {                                                             \
                     g_Game.current->u.field.mode.value = 0;                                                            \

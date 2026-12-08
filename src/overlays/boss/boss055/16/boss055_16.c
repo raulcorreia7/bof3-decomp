@@ -302,10 +302,10 @@ MATCH static void Boss_SpawnEnemyEffect(u8 mode, u8 index) {
     Battler* dest;
     Battler* src;
 
-    effect_slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 5);
-    dest        = (Battler*)&g_BattleEffects[effect_slot & BYTE_MASK];
-    src         = (Battler*)g_BattleEnemyBattlers;
-    *dest       = *src;
+    effect_slot                                           = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 5);
+    dest                                                  = (Battler*)&g_BattleEffects[effect_slot & BYTE_MASK];
+    src                                                   = (Battler*)g_BattleEnemyBattlers;
+    *dest                                                 = *src;
     g_BattleEffects[effect_slot & BYTE_MASK].slot_mode    = 3;
     g_BattleEffects[effect_slot & BYTE_MASK].effect_type  = 5;
     g_BattleEffects[effect_slot & BYTE_MASK].header.mode  = mode;

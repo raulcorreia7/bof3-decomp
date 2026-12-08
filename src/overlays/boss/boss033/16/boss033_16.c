@@ -29,8 +29,8 @@ MATCH static void Boss_SpawnDiveEffect(void) {
     dest  = (Battler*)&g_BattleEffects[slot & BYTE_MASK];
     enemy = g_Battle.active_battler;
     enemy -= 3;
-    src   = (Battler*)&g_BattleEnemyBattlers[enemy];
-    *dest = *src;
+    src                                            = (Battler*)&g_BattleEnemyBattlers[enemy];
+    *dest                                          = *src;
     g_BattleEffects[slot & BYTE_MASK].slot_mode    = 3;
     g_BattleEffects[slot & BYTE_MASK].effect_type  = 6;
     g_BattleEffects[slot & BYTE_MASK].header.mode  = 0;
@@ -222,7 +222,7 @@ MATCH static void Boss_AscendDiveEffect(void) {
 MATCH static void Boss_StepDiveCharge(void) {
     u8*          type;
     PartyMember* work;
-    Battler*      slot;
+    Battler*     slot;
     u32          index;
 
     index = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 6);

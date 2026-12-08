@@ -170,9 +170,9 @@ void Party_FlashDamage(s32 color_index);
     }                                                          \
     return 0
 
-#define SCENE_START_STEP(s, sub)      \
-    Game_SetScriptActive();           \
-    g_ScenarioState.step     = (s);   \
+#define SCENE_START_STEP(s, sub)     \
+    Game_SetScriptActive();          \
+    g_ScenarioState.step     = (s);  \
     g_ScenarioState.sub_step = (sub)
 
 #define SCENE_CLEAR_ACTOR_START_STEP(s, sub) \

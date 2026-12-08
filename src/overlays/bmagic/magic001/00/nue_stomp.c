@@ -65,16 +65,16 @@ MATCH void BMagic_NueStompStart(void) {
     if (BATTLER_IS_PLAYER(active)) {
         Battler* image;
 
-        image            = (Battler*)&g_Game.members[active];
-        effect           = &g_BattleEffects[index & BYTE_MASK];
+        image             = (Battler*)&g_Game.members[active];
+        effect            = &g_BattleEffects[index & BYTE_MASK];
         *(Battler*)effect = *image;
     } else {
         Battler* image;
-        u32     enemy_index;
+        u32      enemy_index;
 
-        effect           = &g_BattleEffects[index & BYTE_MASK];
-        enemy_index      = active - BATTLE_PARTY_CHARACTERS_COUNT;
-        image            = (Battler*)&g_BattleEnemyBattlers[enemy_index];
+        effect            = &g_BattleEffects[index & BYTE_MASK];
+        enemy_index       = active - BATTLE_PARTY_CHARACTERS_COUNT;
+        image             = (Battler*)&g_BattleEnemyBattlers[enemy_index];
         *(Battler*)effect = *image;
     }
     work                                            = SELF(PartyMember);
@@ -286,16 +286,16 @@ MATCH static void BMagic_NueStompJumpStart(void) {
     if (BATTLER_IS_PLAYER(active)) {
         Battler* image;
 
-        image          = (Battler*)&g_Game.members[active];
-        slot           = &g_BattleEffects[index & BYTE_MASK];
+        image           = (Battler*)&g_Game.members[active];
+        slot            = &g_BattleEffects[index & BYTE_MASK];
         *(Battler*)slot = *image;
     } else {
         Battler* image;
-        u32     enemy;
+        u32      enemy;
 
-        slot           = &g_BattleEffects[index & BYTE_MASK];
-        enemy          = active - BATTLE_PARTY_CHARACTERS_COUNT;
-        image          = (Battler*)&g_BattleEnemyBattlers[enemy];
+        slot            = &g_BattleEffects[index & BYTE_MASK];
+        enemy           = active - BATTLE_PARTY_CHARACTERS_COUNT;
+        image           = (Battler*)&g_BattleEnemyBattlers[enemy];
         *(Battler*)slot = *image;
     }
     work                                            = SELF(PartyMember);

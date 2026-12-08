@@ -361,78 +361,78 @@ bool Game_RequestInteract(void);
 
 bool Game_WorldMapRequest(void);
 
-#define AREA_TARGET_START()       \
-    do {                          \
+#define AREA_TARGET_START()           \
+    do {                              \
         SELF(Actor)->timer       = 0; \
         SELF(Actor)->header.mode = 1; \
     } while (0)
 
-#define AREA_SLIDE_BACK_STEP()                        \
-    do {                                              \
-        SELF(Actor)->counter = 0x40;                  \
-        SELF(Actor)->vars[1] = 1;                     \
-        g_Game.current->u.field.slide_counter -= 2;   \
+#define AREA_SLIDE_BACK_STEP()                      \
+    do {                                            \
+        SELF(Actor)->counter = 0x40;                \
+        SELF(Actor)->vars[1] = 1;                   \
+        g_Game.current->u.field.slide_counter -= 2; \
     } while (0)
 
-#define AREA_BURST_LAUNCH_START()              \
-    Actor*    work;                            \
-    WorldPos* pos;                             \
-    s32       z;                               \
-    work           = SELF(Actor);              \
-    pos            = &g_Game.members[0].pos;   \
-    work->angle.x  = pos->x.fixed;             \
-    work->angle.y  = pos->y.fixed;             \
-    z              = pos->z.fixed + 0x800000;  \
-    work->timer    = 8;                        \
-    work->screen_x = 0;                        \
-    work->angle.z  = z;                        \
+#define AREA_BURST_LAUNCH_START()             \
+    Actor*    work;                           \
+    WorldPos* pos;                            \
+    s32       z;                              \
+    work           = SELF(Actor);             \
+    pos            = &g_Game.members[0].pos;  \
+    work->angle.x  = pos->x.fixed;            \
+    work->angle.y  = pos->y.fixed;            \
+    z              = pos->z.fixed + 0x800000; \
+    work->timer    = 8;                       \
+    work->screen_x = 0;                       \
+    work->angle.z  = z;                       \
     SELF(Actor)->header.mode++
 
-#define AREA_TOGGLE_TRIGGER_SWITCH(x, y, t0, t1, t2, t3)                     \
-    s32 i;                                                                   \
-    s32 off;                                                                 \
-    u8* mode;                                                                \
-    i    = 0;                                                                \
-    (x)  = (x) & BYTE_MASK;                                                  \
-    (y)  = (y) & BYTE_MASK;                                                  \
-    mode = &g_Game.members[0].facing;                                        \
-    off  = 0;                                                                \
-    for (; i <= 0; i++, off += 4) {                                          \
-        if ((x) == (t0)[off] && (y) == (t1)[off] && (t2)[off] == *mode) {    \
-            break;                                                           \
-        }                                                                    \
-    }                                                                        \
-    if (i == 1) {                                                            \
-        return 0;                                                            \
-    }                                                                        \
-    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {             \
-        return 0;                                                            \
-    }                                                                        \
-    SYS_ToggleFlag(g_SaveData.scene_event_flags, (t3)[i * 4]);               \
-    Scene_StartToggleLock(0xF);                                              \
-    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));                                 \
+#define AREA_TOGGLE_TRIGGER_SWITCH(x, y, t0, t1, t2, t3)                  \
+    s32 i;                                                                \
+    s32 off;                                                              \
+    u8* mode;                                                             \
+    i    = 0;                                                             \
+    (x)  = (x) & BYTE_MASK;                                               \
+    (y)  = (y) & BYTE_MASK;                                               \
+    mode = &g_Game.members[0].facing;                                     \
+    off  = 0;                                                             \
+    for (; i <= 0; i++, off += 4) {                                       \
+        if ((x) == (t0)[off] && (y) == (t1)[off] && (t2)[off] == *mode) { \
+            break;                                                        \
+        }                                                                 \
+    }                                                                     \
+    if (i == 1) {                                                         \
+        return 0;                                                         \
+    }                                                                     \
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {          \
+        return 0;                                                         \
+    }                                                                     \
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, (t3)[i * 4]);            \
+    Scene_StartToggleLock(0xF);                                           \
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));                              \
     return 1
 
-#define AREA_ANSWER_PICK_RECORD_PAIR(t0, t1)                                \
-    Actor* record;                                                          \
-    record = g_ScriptActor;                                                 \
-    MESSAGE_REQUEST_CLEAR();                                                \
-    record->args[0] = (t0)[g_UIMessageChoice * 2];                          \
-    /* FAKE: retail reloads the selection byte after the 0x18 store. */     \
-    FAKE_BARRIER();                                                         \
+#define AREA_ANSWER_PICK_RECORD_PAIR(t0, t1)                            \
+    Actor* record;                                                      \
+    record = g_ScriptActor;                                             \
+    MESSAGE_REQUEST_CLEAR();                                            \
+    record->args[0] = (t0)[g_UIMessageChoice * 2];                      \
+    /* FAKE: retail reloads the selection byte after the 0x18 store. */ \
+    FAKE_BARRIER();                                                     \
     record->args[1] = (t1)[g_UIMessageChoice * 2]
 
-#define AREA_ANSWER_INN_OR_PICK_PAIR(t0, t1)                                \
-    Actor* record;                                                          \
-    MESSAGE_REQUEST_CLEAR();                                                \
-    if (g_UIMessageChoice == 3) {                                           \
-        Scene_StartEvent(SCENE_EVENT_INN, 0x5);                             \
-        g_SaveData.scene_event.selection = 0xFF;                            \
-    }                                                                       \
-    record          = (Actor*)g_ScriptActor;                                \
-    record->args[0] = (t0)[g_UIMessageChoice * 2];                          \
-    /* FAKE: retail reloads the selection byte after the 0x18 store. */     \
-    FAKE_BARRIER();                                                         \
+#define AREA_ANSWER_INN_OR_PICK_PAIR(t0, t1)                            \
+    Actor* record;                                                      \
+    MESSAGE_REQUEST_CLEAR();                                            \
+    if (g_UIMessageChoice == 3) {                                       \
+        Scene_StartEvent(SCENE_EVENT_INN, 0x5);                         \
+        g_SaveData.scene_event.selection = 0xFF;                        \
+    }                                                                   \
+    record          = (Actor*)g_ScriptActor;                            \
+    record->args[0] = (t0)[g_UIMessageChoice * 2];                      \
+    /* FAKE: retail reloads the selection byte after the 0x18 store. */ \
+    FAKE_BARRIER();                                                     \
     record->args[1] = (t1)[g_UIMessageChoice * 2]
 
 #endif

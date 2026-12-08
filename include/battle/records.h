@@ -44,18 +44,18 @@
 #define HAS_STATUS(battler, flag)   (((battler).chr.status & (flag)) != 0)
 
 /* Increment the current effect's tint counter, reset on wrap, and update the palette tint. */
-#define EFFECT_DIM_UP()                                           \
-    PartyMember* work;                                            \
-    work = SELF(PartyMember);                                     \
-    work->arg.count++;                                            \
-    if (work->arg.count == 0) {                                   \
-        Effect_Reset();                                           \
-    }                                                             \
+#define EFFECT_DIM_UP()                                      \
+    PartyMember* work;                                       \
+    work = SELF(PartyMember);                                \
+    work->arg.count++;                                       \
+    if (work->arg.count == 0) {                              \
+        Effect_Reset();                                      \
+    }                                                        \
     Area_PaletteUpdateTint((s8)SELF(PartyMember)->arg.count)
 
 /* The active battler's row. Each battle overlay declares the active-battler
  * byte itself, so the macro expands where it is used. */
-#define BATTLE_ACTIVE_PARTY         (g_Game.members[g_Battle.active_battler])
+#define BATTLE_ACTIVE_PARTY (g_Game.members[g_Battle.active_battler])
 
 /* Record behind the g_Battle.action cell; +0x01 is the action type and +0x02 the action id. */
 typedef struct BattleAction {

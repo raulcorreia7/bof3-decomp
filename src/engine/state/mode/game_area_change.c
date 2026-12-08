@@ -58,7 +58,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     entry = (AreaLoad*)g_AreaLoads[g_GameAreaId];
     if (entry->matrix != 0) {
         SetColorMatrix((MATRIX*)entry->matrix);
-        entry                      = (AreaLoad*)g_AreaLoads[g_GameAreaId];
+        entry            = (AreaLoad*)g_AreaLoads[g_GameAreaId];
         g_AreaCameraBias = *(CameraAngle*)((u8*)entry->matrix + 0x20);
     } else {
         SetColorMatrix((MATRIX*)D_8018214C);

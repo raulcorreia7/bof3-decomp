@@ -15,10 +15,10 @@ static const BMagicPilferCloneStepHandlers s_BMagicPilferCloneStepHandlers;
 /* func_801EEC90 */
 MATCH void BMagic_PilferStart(void) {
     Battler* row;
-    s32     value;
-    s32     scale;
-    u32     slot;
-    s32     item;
+    s32      value;
+    s32      scale;
+    u32      slot;
+    s32      item;
 
     SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
@@ -31,7 +31,7 @@ MATCH void BMagic_PilferStart(void) {
     slot                                      = func_801E590C(1, 0x45);
     D_801EC330[slot & BYTE_MASK].target.party = SELF(PartyMember);
     row                                       = (Battler*)&g_Game.members[g_Battle.active_battler];
-    *(Battler*)&D_801EC330[slot & BYTE_MASK]   = *row;
+    *(Battler*)&D_801EC330[slot & BYTE_MASK]  = *row;
     D_801EC330[slot & BYTE_MASK].slot_mode    = 1;
     D_801EC330[slot & BYTE_MASK].header.mode  = 0;
     D_801EC330[slot & BYTE_MASK].header.step  = 0;

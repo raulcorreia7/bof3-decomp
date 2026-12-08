@@ -27,8 +27,8 @@ MATCH void BMagic_HowlingStart(void) {
     SELF(PartyMember)->header.mode += 1;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
-            Battler*      image;
-            Battler*      slot;
+            Battler*     image;
+            Battler*     slot;
             PartyMember* work;
 
             if (func_801DB524((u8)(i + 3)) != 0) {
@@ -51,8 +51,8 @@ MATCH void BMagic_HowlingStart(void) {
         }
     } else {
         for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-            Battler*      image;
-            Battler*      slot;
+            Battler*     image;
+            Battler*     slot;
             PartyMember* work;
 
             if (func_801DB524(i) != 0) {

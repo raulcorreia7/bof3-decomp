@@ -116,7 +116,7 @@ MATCH static void Battle_JumpAttackAscend(void) {
 MATCH static void Battle_JumpAttackStrike(void) {
     u8*          type;
     PartyMember* work;
-    Battler*      slot;
+    Battler*     slot;
     u32          index;
 
     index = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 18);

@@ -112,7 +112,7 @@ MATCH void Boss_SpawnCastOverlay(void) {
         effect_base = (u8*)g_BattleEffects;
         enemy_base  = g_BattleEnemyBattlers;
         enemy_index -= BATTLE_PARTY_CHARACTERS_COUNT;
-        *(Battler*)(effect_base + effect_offset) = *(Battler*)&enemy_base[enemy_index];
+        *(Battler*)(effect_base + effect_offset)  = *(Battler*)&enemy_base[enemy_index];
         g_BattleEffects[effect_index].header.mode = 0;
         g_BattleEffects[effect_index].header.step = 0;
         g_BattleEffects[effect_index].slot_mode   = 3;

@@ -145,10 +145,10 @@ MATCH static void BMagic_WeretigerCopyAlloc(void) {
     Battler* dest;
     Battler* src;
 
-    effect_slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 58);
-    dest        = (Battler*)&g_BattleEffects[effect_slot & BYTE_MASK];
-    src         = (Battler*)&BATTLE_ACTIVE_PARTY;
-    *dest       = *src;
+    effect_slot                                           = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 58);
+    dest                                                  = (Battler*)&g_BattleEffects[effect_slot & BYTE_MASK];
+    src                                                   = (Battler*)&BATTLE_ACTIVE_PARTY;
+    *dest                                                 = *src;
     g_BattleEffects[effect_slot & BYTE_MASK].target.party = SELF(PartyMember);
     g_BattleEffects[effect_slot & BYTE_MASK].header.mode  = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].header.step  = 0;
@@ -320,7 +320,7 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     PartyMember* saved;
     u8           slot;
     u16*         stage;
-    Battler*      image;
+    Battler*     image;
     u16*         mirror;
 
     GAME_PALETTE_STAGE_U16[0xA0]  = 0;

@@ -20,9 +20,9 @@ MATCH u8 Battle_TryStatChange(s32 stat_index, u32 battler_index) {
     saved_target = *target;
     saved_record = g_Battle.target_record;
     if (is_player) {
-        g_Battle.target             = battler_index;
-        g_Battle.target_record      = &g_Game.members[index].u.turn;
-        g_BattleCalcStats[0] = g_Game.members[index].chr.stats;
+        g_Battle.target        = battler_index;
+        g_Battle.target_record = &g_Game.members[index].u.turn;
+        g_BattleCalcStats[0]   = g_Game.members[index].chr.stats;
     } else {
         s32    enemy;
         Stats* stats;

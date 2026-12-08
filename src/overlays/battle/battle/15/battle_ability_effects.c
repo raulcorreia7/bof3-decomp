@@ -438,7 +438,7 @@ MATCH void Battle_CastDisembowel(void) {
             member_chr->equip.armor          = cell->equip.armor;
             member_chr->equip.accessories[0] = cell->equip.accessories[0];
             member_chr->equip.accessories[1] = cell->equip.accessories[1];
-            member_chr->base = cell->stats;
+            member_chr->base                 = cell->stats;
         }
         Battle_ApplyFormationStats();
         for (i = 0; i < g_Battle.party_count; i++) {
@@ -719,7 +719,7 @@ MATCH void Battle_UseMandrake(void) {
             member_chr->equip.armor          = cell->equip.armor;
             member_chr->equip.accessories[0] = cell->equip.accessories[0];
             member_chr->equip.accessories[1] = cell->equip.accessories[1];
-            member_chr->base = cell->stats;
+            member_chr->base                 = cell->stats;
         }
         Battle_ApplyFormationStats();
         for (i = 0; i < g_Battle.party_count; i++) {

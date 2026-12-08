@@ -1028,14 +1028,17 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
     UI_SpriteDraw((s16)(task->pos.vx + 144), (s16)(task->pos.vy + 24), UI_SPRITE_LIST_RIGHT_TOP, UI_SPRITE_ALT_PAGE);
     index = 0;
     do {
-        UI_SpriteDraw((s16)(task->pos.vx + 144), (s16)(task->pos.vy + ((index + 5) * 8)), UI_SPRITE_LIST_RIGHT_EDGE, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw((s16)(task->pos.vx + 144), (s16)(task->pos.vy + ((index + 5) * 8)), UI_SPRITE_LIST_RIGHT_EDGE,
+                      UI_SPRITE_ALT_PAGE);
         index++;
     } while (index < 9);
-    UI_SpriteDraw((s16)(task->pos.vx + 144), (s16)(task->pos.vy + 112), UI_SPRITE_LIST_BOTTOM_RIGHT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw((s16)(task->pos.vx + 144), (s16)(task->pos.vy + 112), UI_SPRITE_LIST_BOTTOM_RIGHT,
+                  UI_SPRITE_ALT_PAGE);
     index = 0;
     UI_SpriteDraw(task->pos.vx, (s16)(task->pos.vy + 120), UI_SPRITE_LIST_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
     do {
-        UI_SpriteDraw((s16)(task->pos.vx + ((index + 1) * 8)), (s16)(task->pos.vy + 120), UI_SPRITE_LIST_BOTTOM_EDGE, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw((s16)(task->pos.vx + ((index + 1) * 8)), (s16)(task->pos.vy + 120), UI_SPRITE_LIST_BOTTOM_EDGE,
+                      UI_SPRITE_ALT_PAGE);
         index++;
     } while (index < 17);
     if ((s16)task->u.addr.unk_14 != 0) {

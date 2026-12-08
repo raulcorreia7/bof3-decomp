@@ -621,20 +621,20 @@ void GFX_DrawShadedDisc(s16 x, s16 y, s16 radius, u8 center_shade, u8 rim_shade)
 extern Vec2U16 g_FlockVelocity[4];
 extern u8      g_FlockScript[4][2];
 
-#define AREA_SPRITE_SPARKS_CLEAR()             \
-    s32 index;                                 \
-    u8* row;                                   \
-    u8* tail;                                  \
-    row   = &AREA_SPRITE_SPARKS->active;       \
-    index = 0;                                 \
-    tail  = &AREA_SPRITE_SPARKS->life;         \
-    do {                                       \
-        *row     = 0;                          \
-        tail[-1] = 0;                          \
-        *tail    = 0;                          \
-        tail += 0x18;                          \
-        index += 1;                            \
-        row += 24;                             \
+#define AREA_SPRITE_SPARKS_CLEAR()         \
+    s32 index;                             \
+    u8* row;                               \
+    u8* tail;                              \
+    row   = &AREA_SPRITE_SPARKS->active;   \
+    index = 0;                             \
+    tail  = &AREA_SPRITE_SPARKS->life;     \
+    do {                                   \
+        *row     = 0;                      \
+        tail[-1] = 0;                      \
+        *tail    = 0;                      \
+        tail += 0x18;                      \
+        index += 1;                        \
+        row += 24;                         \
     } while ((index & HALF_MASK) < 0x100U)
 
 #endif

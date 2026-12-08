@@ -1403,10 +1403,10 @@ MATCH void Battle_PartyStartFormEffect(void) {
     Battler*              src;
     volatile PartyMember* work;
 
-    effect_slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 15);
-    dest        = (Battler*)&g_BattleEffects[effect_slot & BYTE_MASK];
-    src         = (Battler*)&BATTLE_ACTIVE_PARTY;
-    *dest       = *src;
+    effect_slot                                           = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 15);
+    dest                                                  = (Battler*)&g_BattleEffects[effect_slot & BYTE_MASK];
+    src                                                   = (Battler*)&BATTLE_ACTIVE_PARTY;
+    *dest                                                 = *src;
     g_BattleEffects[effect_slot & BYTE_MASK].slot_mode    = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].effect_type  = 0xF;
     g_BattleEffects[effect_slot & BYTE_MASK].header.mode  = 0;

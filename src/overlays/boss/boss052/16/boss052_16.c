@@ -47,8 +47,8 @@ MATCH static void Boss_DoNothing_800C19C4(void) {
 /* func_800C19CC */
 MATCH static void Boss_SpawnCastOverlay(void) {
     PartyMember* task;
-    Battler*      slot;
-    Battler*      row;
+    Battler*     slot;
+    Battler*     row;
     u32          effect_slot;
     s32          offset;
     s32          enemy;

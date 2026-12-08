@@ -42,39 +42,38 @@ SHISU overlays.
 
 ## Debt
 
-`tools/quality.py --markdown --update` rewrites the table; run it in its own pull request. `addr` counts matched functions still named `func_<ADDR>`; `names` counts `D_` and `unk_` tokens and `FIELD(...)` offset accesses in matched bodies.
+`tools/checks/quality.py --markdown --update` rewrites the table; run it in its own pull request. `addr` counts matched functions still named `func_<ADDR>`; `names` counts `D_` and `unk_` tokens and `FIELD(...)` offset accesses in matched bodies.
 
 <!-- quality:begin (tools/quality.py --markdown) -->
 
 | Subsystem        | Matched functions | `addr` | `names` | `casts` | `harmful` | `twins` | `pasted` |
 | ---------------- | ----------------: | -----: | ------: | ------: | --------: | ------: | -------: |
-| System           |                38 |      0 |       7 |       3 |         5 |       0 |        0 |
+| System           |                40 |      2 |      10 |       3 |         5 |       0 |        0 |
 | Input            |                 1 |      0 |       0 |       0 |         0 |       0 |        0 |
-| Disc             |                11 |      0 |       2 |       4 |         0 |       0 |        0 |
-| EMI              |                27 |      0 |      33 |       9 |         2 |       0 |        0 |
-| Graphics         |                47 |      0 |      14 |       9 |         6 |       0 |        0 |
-| Sound            |                54 |      0 |      62 |      11 |        10 |       0 |        0 |
+| Disc             |                11 |      0 |       0 |       0 |         0 |       0 |        0 |
+| EMI              |                29 |      1 |      26 |       3 |         2 |       0 |        0 |
+| Graphics         |                49 |      1 |       3 |       6 |         6 |       0 |        0 |
+| Sound            |                57 |      3 |      44 |       7 |         5 |       0 |        0 |
 | SDK              |                 5 |      0 |       3 |       0 |         0 |       0 |        0 |
-| Actor            |               134 |      0 |     376 |      36 |        14 |       0 |        0 |
-| Area engine      |               157 |      0 |     200 |      70 |        10 |       0 |        0 |
-| Camera           |                20 |      0 |      47 |       1 |         0 |       0 |        0 |
-| World map        |                 4 |      0 |       1 |       0 |         0 |       0 |        0 |
-| UI               |               129 |      0 |     111 |      21 |         6 |       0 |        0 |
-| Party            |               125 |      0 |     164 |       4 |         2 |       0 |        0 |
-| Game state       |               121 |      0 |     125 |      20 |         4 |       0 |        0 |
-| Engine images    |               261 |    256 |     549 |      59 |        14 |       2 |        0 |
+| Actor            |               228 |     11 |      77 |      37 |        12 |       0 |        0 |
+| Area engine      |               239 |     34 |     164 |     106 |        25 |       0 |        0 |
+| Camera           |                20 |      0 |      32 |       0 |         0 |       0 |        0 |
+| World map        |                10 |      1 |       1 |       0 |         0 |       0 |        0 |
+| UI               |               137 |      1 |      91 |      20 |         6 |       0 |        0 |
+| Party            |               161 |     16 |      28 |       5 |        10 |       0 |        0 |
+| Game state       |               172 |     26 |     141 |      23 |         5 |       0 |        0 |
+| Engine images    |                 0 |      0 |       0 |       0 |         0 |       0 |        0 |
 | Logo             |                12 |      0 |      54 |       0 |         0 |       0 |        0 |
-| Shared bodies    |                30 |      0 |      18 |       0 |         0 |       0 |        0 |
-| Area             |              2955 |   2591 |    4156 |      94 |        45 |      70 |        0 |
-| Battle           |               955 |    597 |    1865 |     129 |        56 |       1 |        0 |
-| Battle magic     |              1883 |   1225 |    6822 |       3 |         3 |      40 |        3 |
-| Boss             |               729 |    564 |     828 |       6 |         1 |       0 |        0 |
-| Fairy Village    |               270 |    197 |    1257 |      12 |         2 |       0 |        0 |
-| Menu             |               711 |    506 |    2542 |      44 |        20 |       0 |        0 |
-| Player character |               286 |    225 |     287 |       0 |         1 |       2 |        0 |
-| Scenario         |              1293 |   1165 |    1641 |      16 |         3 |      12 |        0 |
-| Title            |                20 |      0 |       7 |       3 |         0 |       0 |        0 |
-| Other            |                 0 |      0 |       0 |       0 |         0 |       0 |        0 |
-| Total            |             10278 |   7326 |   21171 |     554 |       204 |     127 |        3 |
+| Shared bodies    |                26 |      0 |       1 |       0 |         0 |       0 |        0 |
+| Area             |              2836 |    544 |    2247 |      39 |        46 |       0 |        0 |
+| Battle           |               964 |     79 |     720 |      78 |        54 |       0 |        0 |
+| Battle magic     |              1879 |      0 |     417 |       3 |         2 |       0 |        0 |
+| Boss             |               692 |      0 |     149 |       6 |         0 |       0 |        0 |
+| Fairy Village    |               274 |      1 |     654 |      15 |         3 |       0 |        0 |
+| Menu             |               726 |     58 |    1901 |      33 |        24 |       0 |        0 |
+| Player character |               250 |      9 |       5 |       0 |         1 |       0 |        0 |
+| Scenario         |              1277 |      4 |     345 |       3 |         2 |       0 |        0 |
+| Title            |                20 |      0 |       6 |       3 |         0 |       0 |        0 |
+| Total            |             10115 |    791 |    7119 |     390 |       208 |       0 |        0 |
 
 <!-- quality:end -->

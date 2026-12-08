@@ -24,7 +24,7 @@ MATCH static void BMagic_ChillTask(void) {
 /* Starts the spell's effects and prepares the palette. */
 /* func_801EEC94 */
 MATCH static void BMagic_ChillStart(void) {
-    Battler*      image;
+    Battler*     image;
     u32          effect_offset;
     void*        effect_slots;
     void*        effect_record;
