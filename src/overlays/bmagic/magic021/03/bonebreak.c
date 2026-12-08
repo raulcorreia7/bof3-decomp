@@ -31,19 +31,19 @@ MATCH void BMagic_BonebreakStart(void) {
     index  = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 9) & BYTE_MASK;
     active = g_Battle.active_battler;
     if (BATTLER_IS_PLAYER(active)) {
-        Cpy116* image;
+        Battler* image;
 
-        image          = (Cpy116*)&g_Game.members[active];
+        image          = (Battler*)&g_Game.members[active];
         slot           = &g_BattleEffects[index];
-        *(Cpy116*)slot = *image;
+        *(Battler*)slot = *image;
     } else {
-        Cpy116* image;
+        Battler* image;
         u32     enemy;
 
         slot           = &g_BattleEffects[index];
         enemy          = active - BATTLE_PARTY_CHARACTERS_COUNT;
-        image          = (Cpy116*)&g_BattleEnemyBattlers[enemy];
-        *(Cpy116*)slot = *image;
+        image          = (Battler*)&g_BattleEnemyBattlers[enemy];
+        *(Battler*)slot = *image;
     }
     work                                = SELF(PartyMember);
     g_BattleEffects[index].slot_mode    = 1;

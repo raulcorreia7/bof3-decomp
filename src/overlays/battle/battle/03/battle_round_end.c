@@ -131,7 +131,7 @@ MATCH void Battle_TurnEnemyMessages(void) {
  */
 /* func_801D43EC */
 MATCH void Battle_TurnEnd(void) {
-    Cpy16 saved;
+    BattleActorSlot saved;
     u16*  battle_flags;
     u8    index;
     s32   flags;
@@ -155,18 +155,18 @@ MATCH void Battle_TurnEnd(void) {
             *battle_flags &= ~BATTLE_STATE_REPRISAL_DONE;
         }
         if (*battle_flags & BATTLE_STATE_REPRISAL_PENDING) {
-            saved                              = *(Cpy16*)&g_Battle.active_battler;
-            *(Cpy16*)&g_Battle.active_battler  = *(Cpy16*)&g_Battle.target_selector;
-            *(Cpy16*)&g_Battle.target_selector = saved;
+            saved                                       = *(BattleActorSlot*)&g_Battle.active_battler;
+            *(BattleActorSlot*)&g_Battle.active_battler = *(BattleActorSlot*)&g_Battle.target_selector;
+            *(BattleActorSlot*)&g_Battle.target_selector = saved;
             g_Battle.action_type               = BATTLE_ACTION_ATTACK;
             index                              = g_Battle.active_battler;
             if (index < 3) {
                 flags                           = g_Game.members[index].u.turn.damage_flags.value;
-                *(Cpy32u*)&g_BattleCalcStats[1] = *(Cpy32u*)&g_Game.members[index].chr.stats;
+                g_BattleCalcStats[1] = g_Game.members[index].chr.stats;
             } else {
                 slot                            = index - 3;
                 flags                           = g_BattleEnemyBattlers[slot].turn.damage_flags.value;
-                *(Cpy32u*)&g_BattleCalcStats[1] = *(Cpy32u*)&g_BattleEnemyBattlers[slot].stats;
+                g_BattleCalcStats[1] = g_BattleEnemyBattlers[slot].stats;
             }
             Battle_QueueEvent(1, 0, 0, 0xF, (flags & BATTLER_DAMAGE_REPRISAL) ? (u8*)&D_801EB08F : (u8*)&D_801EB04E);
             g_BattleMessageState    = 1;

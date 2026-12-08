@@ -78,7 +78,7 @@ typedef struct {
     u8                    pad_2B[5];
     MenuConfigShortLabel  sound;
     u8                    pad_36[2];
-    Cpy8u                 autorun;
+    MenuConfigAutorunLabel autorun;
     MenuConfigLongLabel   controller;
     u8                    pad_4B[5];
     ConfigText            chosen;

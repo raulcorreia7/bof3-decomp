@@ -427,29 +427,20 @@ MATCH void Battle_SetPoisonDamage(u32 battler_index) {
 
 /* func_801DCFD0 */
 MATCH static void Battle_CopyMembersToCharacters(void) {
-    Cpy16* src;
-    Cpy16* dest;
-    Cpy16* end;
-    u32    index;
-    s32    member_offset;
-    u8     party_slot;
+    u32        index;
+    s32        member_offset;
+    u8         party_slot;
+    Character* dest;
+    Character* src;
 
     index = 0;
     if (g_Game.party_size != 0) {
         do {
             party_slot    = index & BYTE_MASK;
             member_offset = party_slot * BATTLE_PARTY_STRIDE;
-            dest          = (Cpy16*)(&g_SaveData.characters[g_Game.members[party_slot].character_index]);
-            src           = (Cpy16*)(D_80145F04 + member_offset);
-            end           = (Cpy16*)(((u8*)src) + 0xA0u);
-            do {
-                *dest = *src;
-                src += 1;
-                dest += 1;
-            } while (src != end);
-            /* Copy the final word after the 0xA0-byte row sequence. */
-            /* FAKE: the block holds this store in place; without it the match is 63.83%. */
-            COPY_TAIL_WORD(dest, src);
+            dest          = &g_SaveData.characters[g_Game.members[party_slot].character_index];
+            src           = (Character*)(D_80145F04 + member_offset);
+            *dest         = *src;
             index += 1;
         } while (((index & BYTE_MASK)) < (g_PartySize));
     }
@@ -464,23 +455,16 @@ MATCH void Battle_CopyCharactersToMembers(void) {
 
     index = 0u;
     while (index < g_Battle.party_count) {
-        u32    work_offset;
-        u8     template_index;
-        Cpy16* src;
-        Cpy16* dest;
-        Cpy16* end;
+        u32        work_offset;
+        u8         template_index;
+        Character* src;
+        Character* dest;
 
         work_offset    = index * BATTLE_PARTY_STRIDE;
         template_index = g_Game.members[index].character_index;
-        src            = (Cpy16*)(&g_SaveData.characters[template_index]);
-        dest           = (Cpy16*)(g_Game.members[0].chr.name + work_offset);
-        end            = src + 10;
-        do {
-            *dest = *src;
-            src++;
-            dest++;
-        } while (src != end);
-        *(u32*)dest = *(u32*)src;
+        src            = &g_SaveData.characters[template_index];
+        dest           = (Character*)(g_Game.members[0].chr.name + work_offset);
+        *dest          = *src;
         /* FAKE: FAKE_BARRIER holds the trailing-word copy before the increment;
          * without it the load-delay nop slot is filled by the increment. */
         FAKE_ORDER_FENCE(); /* FAKE: preserves the retail instruction order. */

@@ -63,19 +63,19 @@ MATCH void BMagic_NueStompStart(void) {
     index                          = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 73);
     active                         = g_Battle.active_battler;
     if (BATTLER_IS_PLAYER(active)) {
-        Cpy116* image;
+        Battler* image;
 
-        image            = (Cpy116*)&g_Game.members[active];
+        image            = (Battler*)&g_Game.members[active];
         effect           = &g_BattleEffects[index & BYTE_MASK];
-        *(Cpy116*)effect = *image;
+        *(Battler*)effect = *image;
     } else {
-        Cpy116* image;
+        Battler* image;
         u32     enemy_index;
 
         effect           = &g_BattleEffects[index & BYTE_MASK];
         enemy_index      = active - BATTLE_PARTY_CHARACTERS_COUNT;
-        image            = (Cpy116*)&g_BattleEnemyBattlers[enemy_index];
-        *(Cpy116*)effect = *image;
+        image            = (Battler*)&g_BattleEnemyBattlers[enemy_index];
+        *(Battler*)effect = *image;
     }
     work                                            = SELF(PartyMember);
     g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
@@ -284,19 +284,19 @@ MATCH static void BMagic_NueStompJumpStart(void) {
     index  = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 79);
     active = g_Battle.active_battler;
     if (BATTLER_IS_PLAYER(active)) {
-        Cpy116* image;
+        Battler* image;
 
-        image          = (Cpy116*)&g_Game.members[active];
+        image          = (Battler*)&g_Game.members[active];
         slot           = &g_BattleEffects[index & BYTE_MASK];
-        *(Cpy116*)slot = *image;
+        *(Battler*)slot = *image;
     } else {
-        Cpy116* image;
+        Battler* image;
         u32     enemy;
 
         slot           = &g_BattleEffects[index & BYTE_MASK];
         enemy          = active - BATTLE_PARTY_CHARACTERS_COUNT;
-        image          = (Cpy116*)&g_BattleEnemyBattlers[enemy];
-        *(Cpy116*)slot = *image;
+        image          = (Battler*)&g_BattleEnemyBattlers[enemy];
+        *(Battler*)slot = *image;
     }
     work                                            = SELF(PartyMember);
     g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;

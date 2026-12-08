@@ -206,19 +206,19 @@ typedef Pos2 BMagicTrailPoint;
     index  = Battle_AllocEffect(1, BMAGIC_EFFECT_SKILL_STRIKE);  \
     active = g_Battle.active_battler;                            \
     if (BATTLER_IS_PLAYER(active)) {                             \
-        Cpy116* image;                                           \
+        Battler* image;                                           \
                                                                  \
-        image          = (Cpy116*)&g_Game.members[active];       \
+        image          = (Battler*)&g_Game.members[active];       \
         slot           = &g_BattleEffects[index & BYTE_MASK];    \
-        *(Cpy116*)slot = *image;                                 \
+        *(Battler*)slot = *image;                                 \
     } else {                                                     \
-        Cpy116* image;                                           \
+        Battler* image;                                           \
         u32     enemy;                                           \
                                                                  \
         slot           = &g_BattleEffects[index & BYTE_MASK];    \
         enemy          = active - BATTLE_PARTY_CHARACTERS_COUNT; \
-        image          = (Cpy116*)&g_BattleEnemyBattlers[enemy]; \
-        *(Cpy116*)slot = *image;                                 \
+        image          = (Battler*)&g_BattleEnemyBattlers[enemy]; \
+        *(Battler*)slot = *image;                                 \
     }
 
 /* Go to the effect's next step. */

@@ -327,28 +327,24 @@ MATCH static void SYS_ThreadStopAll(void) {
     } while ((thread_index += 1, next_thread < thread_end));
 }
 
+typedef struct ExceptionContext {
+    u32 regs[48];
+} ExceptionContext;
+
 /* Displays the boot exception register dump and loops forever updating the double-buffered debug screen. */
 /* func_8014B3C4 */
 MATCH static void SYS_ShowException(void) {
-    u32*   exception_frame;
-    Cpy16* src;
-    Cpy16* dest;
-    Cpy16* end;
-    u32    saved_context[48];
-    u32    exception_code;
-    u32*   exception_pc;
-    u32    i;
-    s16    y;
-    u8     x_value;
-    s16    x_label;
+    u32*             exception_frame;
+    ExceptionContext saved_context;
+    u32              exception_code;
+    u32*             exception_pc;
+    u32              i;
+    s16              y;
+    u8               x_value;
+    s16              x_label;
 
     exception_frame = **(u32***)0x108;
-    src             = (Cpy16*)exception_frame;
-    dest            = (Cpy16*)saved_context;
-    end             = (Cpy16*)(exception_frame + 48);
-    do {
-        *dest++ = *src++;
-    } while (src != end);
+    saved_context   = *(ExceptionContext*)exception_frame;
 
     exception_code = exception_frame[0x26];
     exception_pc   = MEM_PTR(u32, exception_frame[0x22]);
@@ -373,7 +369,7 @@ MATCH static void SYS_ShowException(void) {
 
         for (i = 0; i < 18; i++) {
             UI_TextDrawGlyphString(x_label, y, UI_TEXT_NORMAL, (void*)g_ExceptionNames[i]);
-            TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, saved_context[i + 2]);
+            TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, saved_context.regs[i + 2]);
             UI_TextDrawGlyphString(x_value, y, UI_TEXT_NORMAL, (void*)g_UITextFormatBuffer);
             y += 8;
         }
@@ -384,7 +380,7 @@ MATCH static void SYS_ShowException(void) {
 
         for (i = 18; i < 37; i++) {
             UI_TextDrawGlyphString(x_label, y, UI_TEXT_NORMAL, (void*)g_ExceptionNames[i]);
-            TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, saved_context[i + 2]);
+            TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, saved_context.regs[i + 2]);
             UI_TextDrawGlyphString(x_value, y, UI_TEXT_NORMAL, (void*)g_UITextFormatBuffer);
             y += 8;
         }

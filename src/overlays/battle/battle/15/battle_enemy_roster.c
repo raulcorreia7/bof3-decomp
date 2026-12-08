@@ -38,7 +38,7 @@ MATCH static void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy
     source = (volatile u8*)Battle_FindActorEntry(encounter_index);
     if (source != NULL) {
         enemy           = &g_BattleEnemyBattlers[(u8)enemy_slot];
-        *(Cpy116*)enemy = *(Cpy116*)source;
+        *(Battler*)enemy = *(Battler*)source;
         SELF_SET(&g_BattleEnemyBattlers[(u8)enemy_slot]);
         SELF(EnemyBattler)->header.mode = BATTLE_ENEMY_MODE_INIT;
         SELF(EnemyBattler)->header.step = SELF(EnemyBattler)->sub_step = SELF(EnemyBattler)->pick = 0;

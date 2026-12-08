@@ -13,7 +13,7 @@ MATCH void BMagic_CoronaStart(void) {
     s32     slot;
     u32     i;
     u32     enemy;
-    Cpy116* image;
+    Battler* image;
     void*   effect_record;
     s32     effect_offset;
     void*   effect_slots;

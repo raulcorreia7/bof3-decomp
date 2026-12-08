@@ -20,8 +20,8 @@ MATCH void BMagic_SacrificeInit(void) {
     u32          i;
     u32          index;
     u8           active;
-    Cpy116*      slot;
-    Cpy116*      image;
+    Battler*      slot;
+    Battler*      image;
     u32          enemy;
     PartyMember* member;
 
@@ -33,13 +33,13 @@ MATCH void BMagic_SacrificeInit(void) {
     index  = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SACRIFICE) & BYTE_MASK;
     active = g_Battle.active_battler;
     if (BATTLER_IS_PLAYER(active)) {
-        slot   = (Cpy116*)&g_BattleEffects[index];
+        slot   = (Battler*)&g_BattleEffects[index];
         member = &g_Game.members[active];
-        *slot  = *(Cpy116*)member;
+        *slot  = *(Battler*)member;
     } else {
-        slot  = (Cpy116*)&g_BattleEffects[index];
+        slot  = (Battler*)&g_BattleEffects[index];
         enemy = active - BATTLE_PARTY_CHARACTERS_COUNT;
-        image = (Cpy116*)&g_BattleEnemyBattlers[enemy];
+        image = (Battler*)&g_BattleEnemyBattlers[enemy];
         *slot = *image;
     }
     work                                = SELF(PartyMember);

@@ -22,16 +22,16 @@ MATCH u8 Battle_TryStatChange(s32 stat_index, u32 battler_index) {
     if (is_player) {
         g_Battle.target             = battler_index;
         g_Battle.target_record      = &g_Game.members[index].u.turn;
-        *(Cpy32u*)g_BattleCalcStats = *(Cpy32u*)&g_Game.members[index].chr.stats;
+        g_BattleCalcStats[0] = g_Game.members[index].chr.stats;
     } else {
-        s32 enemy;
-        u8* stats;
+        s32    enemy;
+        Stats* stats;
 
-        g_Battle.target_record      = &ENEMY_COMBATANT(index).turn;
-        enemy                       = index - BATTLE_PARTY_CHARACTERS_COUNT;
-        stats                       = (u8*)&g_BattleEnemyBattlers[enemy].stats;
-        g_Battle.target             = battler_index;
-        *(Cpy32u*)g_BattleCalcStats = *(Cpy32u*)stats;
+        g_Battle.target_record = &ENEMY_COMBATANT(index).turn;
+        enemy                  = index - BATTLE_PARTY_CHARACTERS_COUNT;
+        stats                  = &g_BattleEnemyBattlers[enemy].stats;
+        g_Battle.target        = battler_index;
+        g_BattleCalcStats[0]   = *stats;
     }
     if (Battle_AddAbilityStat(stat_index & BYTE_MASK) != 0) {
         g_Battle.target        = saved_target;

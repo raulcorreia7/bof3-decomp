@@ -284,10 +284,6 @@ usually the name. The same holds for `Ref`, `View`, `Window`, `Row`, `Scratch`, 
 - a saved key → `Ptr`, `Buf`, `Tmp`, `Cur`, `Idx`, `Cnt`, `Obj`, `Ctrl`, `Mgr`, `Spr`; write instead: the word: `index`, `count`, `buffer`, `current`, `temp`, the thing a pointer names
 - a callable → `Handler`, `Proc`, `Routine`, `Cb`; write instead: the action the function runs; `<Role>Callback` for a pointer type, `Callback` for `void (*)(void)`
 
-One exception: a record that exists only to make a struct assignment give the retail block move
-is a copy unit from `include/common/copy.h` (`Cpy16`, `Cpy16u`), named for its size and
-alignment (`u` unaligned) because it has no role.
-
 A storage word stays when it is the game's or the hardware's own term: a save `Slot`, a menu `Row`
 the player sees, the PlayStation `Scratchpad`, an SDK name.
 

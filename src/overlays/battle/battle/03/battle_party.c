@@ -1399,22 +1399,14 @@ MATCH void Battle_PartyRunDragonFormStep(void) {
 /* func_801E1EC0 */
 MATCH void Battle_PartyStartFormEffect(void) {
     u32                   effect_slot;
-    Cpy16*                src;
-    Cpy16*                dest;
-    Cpy16*                end;
+    Battler*              dest;
+    Battler*              src;
     volatile PartyMember* work;
 
     effect_slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 15);
-    dest        = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
-    src         = (Cpy16*)&BATTLE_ACTIVE_PARTY;
-    end         = src + 7;
-    do {
-        *dest = *src;
-        src += 1;
-        dest += 1;
-    } while (src != end);
-    /* FAKE: hold tail store before tail. */
-    COPY_TAIL_WORD(dest, src);
+    dest        = (Battler*)&g_BattleEffects[effect_slot & BYTE_MASK];
+    src         = (Battler*)&BATTLE_ACTIVE_PARTY;
+    *dest       = *src;
     g_BattleEffects[effect_slot & BYTE_MASK].slot_mode    = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].effect_type  = 0xF;
     g_BattleEffects[effect_slot & BYTE_MASK].header.mode  = 0;

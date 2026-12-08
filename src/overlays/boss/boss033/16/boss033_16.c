@@ -20,25 +20,17 @@ MATCH static void Boss_InitEnemyScript(void) {
 
 /* func_800C18E4 */
 MATCH static void Boss_SpawnDiveEffect(void) {
-    u32    slot;
-    s32    enemy;
-    Cpy16* src;
-    Cpy16* dest;
-    Cpy16* end;
+    u32      slot;
+    s32      enemy;
+    Battler* dest;
+    Battler* src;
 
     slot  = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 6);
-    dest  = (Cpy16*)&g_BattleEffects[slot & BYTE_MASK];
+    dest  = (Battler*)&g_BattleEffects[slot & BYTE_MASK];
     enemy = g_Battle.active_battler;
     enemy -= 3;
-    src = (Cpy16*)&g_BattleEnemyBattlers[enemy];
-    end = src + 7;
-    do {
-        *dest = *src;
-        src += 1;
-        dest += 1;
-    } while (src != end);
-    /* FAKE: hold the tail store before the slot offset is recomputed. */
-    COPY_TAIL_WORD(dest, src);
+    src   = (Battler*)&g_BattleEnemyBattlers[enemy];
+    *dest = *src;
     g_BattleEffects[slot & BYTE_MASK].slot_mode    = 3;
     g_BattleEffects[slot & BYTE_MASK].effect_type  = 6;
     g_BattleEffects[slot & BYTE_MASK].header.mode  = 0;
@@ -230,13 +222,13 @@ MATCH static void Boss_AscendDiveEffect(void) {
 MATCH static void Boss_StepDiveCharge(void) {
     u8*          type;
     PartyMember* work;
-    Cpy116*      slot;
+    Battler*      slot;
     u32          index;
 
     index = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 6);
     if ((index & BYTE_MASK) != GAME_NONE) {
-        slot                                            = (Cpy116*)&g_BattleEffects[index & BYTE_MASK];
-        *slot                                           = *SELF(Cpy116);
+        slot                                            = (Battler*)&g_BattleEffects[index & BYTE_MASK];
+        *slot                                           = *SELF(Battler);
         g_BattleEffects[index & BYTE_MASK].slot_mode    = 3;
         g_BattleEffects[index & BYTE_MASK].effect_type  = 6;
         g_BattleEffects[index & BYTE_MASK].header.mode  = 1;

@@ -4,7 +4,6 @@
 #include "types.h"
 #include "common/util.h"
 #include "common/callback.h"
-#include "common/copy.h"
 #include "common/facing.h"
 #include "common/fixed.h"
 #include "common/geometry.h"

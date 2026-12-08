@@ -44,20 +44,7 @@ MATCH s32 SYS_LoadExe(const char* path) {
         if (CdSearchFile(&file, (char*)current_path) != NULL) {
             CdControl(CdlSetloc, (u8*)&file, NULL);
             if (SYS_ReadCD(EMI_SECTOR_SIZE, g_SysSectorBuffer, sectors) == 0) {
-                Cpy16* s = (Cpy16*)g_SysSectorBuffer;
-                Cpy16* d = (Cpy16*)&g_LogoHeader;
-                Cpy16* e = s + 8;
-                u32    w0;
-                u32    w1;
-
-                do {
-                    *d++ = *s++;
-                } while (s != e);
-
-                w0      = s->w[0];
-                w1      = s->w[1];
-                d->w[0] = w0;
-                d->w[1] = w1;
+                g_LogoHeader = *(struct XF_HDR*)g_SysSectorBuffer;
                 /* FAKE: barrier orders word-copy ahead of CD call. */
                 FAKE_ORDER_FENCE();
 

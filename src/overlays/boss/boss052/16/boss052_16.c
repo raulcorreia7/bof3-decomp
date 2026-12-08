@@ -47,8 +47,8 @@ MATCH static void Boss_DoNothing_800C19C4(void) {
 /* func_800C19CC */
 MATCH static void Boss_SpawnCastOverlay(void) {
     PartyMember* task;
-    Cpy116*      slot;
-    Cpy116*      row;
+    Battler*      slot;
+    Battler*      row;
     u32          effect_slot;
     s32          offset;
     s32          enemy;
@@ -61,8 +61,8 @@ MATCH static void Boss_SpawnCastOverlay(void) {
     effect_slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 4);
     offset      = (effect_slot & BYTE_MASK) * sizeof(BattleEffect);
     enemy       = g_Battle.active_battler;
-    slot        = (Cpy116*)((u8*)g_BattleEffects + offset);
-    row   = (Cpy116*)((u8*)g_BattleEnemyBattlers + (enemy - BATTLE_PARTY_CHARACTERS_COUNT) * sizeof(EnemyBattler));
+    slot        = (Battler*)((u8*)g_BattleEffects + offset);
+    row   = (Battler*)((u8*)g_BattleEnemyBattlers + (enemy - BATTLE_PARTY_CHARACTERS_COUNT) * sizeof(EnemyBattler));
     *slot = *row;
     g_BattleEffects[effect_slot & BYTE_MASK].header.mode = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].header.step = 0;
