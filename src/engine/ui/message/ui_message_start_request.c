@@ -11,6 +11,6 @@ MATCH void UI_MessageStartRequest(void) {
     g_UIMessageState.index = 0;
     g_UIMessageState.step  = 0;
     entry += SLUS_LOAD_ADDRESS;
-    g_UIMessageScript       = entry;
+    g_UIMessageScript       = MEM_PTR(u8, entry);
     g_UIMessageState.cursor = MEM_PTR(u8, entry);
 }
