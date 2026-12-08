@@ -326,25 +326,25 @@ SpriteRunPart g_SaveSlotFrameSprites[73] ALIGNED(4) = {
     {25, 5, 0x13},
     {0,  0, 0xFF}
 };
-u8  D_801D8B18[16]             = "Pois\0\0\0\0Conf";
+u8                 D_801D8B18[16]             = "Pois\0\0\0\0Conf";
 /* D_801D8B28 */
-u8  g_MenuLabelPower[4]        = "Pwr";
+u8                 g_MenuLabelPower[4]        = "Pwr";
 /* D_801D8B2C */
-u8  g_MenuLabelDefense[4]      = "Def";
+u8                 g_MenuLabelDefense[4]      = "Def";
 /* D_801D8B30 */
-u8  g_MenuLabelIntelligence[4] = "Int";
+u8                 g_MenuLabelIntelligence[4] = "Int";
 /* D_801D8B34 */
-u8  g_MenuLabelAgility[4]      = "Agl";
+u8                 g_MenuLabelAgility[4]      = "Agl";
 /* D_801D8B38 */
-u8  g_MenuEquipRowIcons[8]     = {0x08, 0x0A, 0x09, 0x0B, 0x0C, 0x0C, 0x00, 0x00};
+u8                 g_MenuEquipRowIcons[8]     = {0x08, 0x0A, 0x09, 0x0B, 0x0C, 0x0C, 0x00, 0x00};
 /* D_801D8B40 */
-u8  g_MenuLabelEquip[8]        = "EQUIP";
+u8                 g_MenuLabelEquip[8]        = "EQUIP";
 /* D_801D8B48 */
-u8  g_MenuLabelExp[4]          = "EXP";
+u8                 g_MenuLabelExp[4]          = "EXP";
 /* D_801D8B4C */
-u8  g_MenuLabelNext[8]         = "NEXT";
+u8                 g_MenuLabelNext[8]         = "NEXT";
 /* D_801D8B54 */
-MenuPortraitSprite g_MenuPortraitAtlas[12] = {
+MenuPortraitSprite g_MenuPortraitAtlas[12]    = {
     {120, 0,  176, 2},
     {40,  48, 240, 2},
     {80,  0,  32,  2},

@@ -1,8 +1,8 @@
 #include "commu02_08.h"
 
 /* D_801DAAA8 */
-u8 g_NameEntryPage ALIGNED(4)           = 0x02;
-u8                 D_801DAAAC[3][8][12] = {
+u8 g_NameEntryPage      = 0x02;
+u8 D_801DAAAC[3][8][12] = {
     0xAB, 0xAC, 0xAD, 0xAE, 0xAF, 0xD1, 0xD2, 0xD3, 0xD4, 0xD5, 0x5D, 0x5C, 0xB0, 0xB1, 0xB2, 0xB3, 0xB4, 0xE2,
     0xE3, 0xE4, 0xE5, 0xE6, 0x3D, 0x92, 0xB5, 0xB6, 0xB7, 0xB8, 0xB9, 0xE7, 0xE8, 0xE9, 0xEA, 0xEB, 0xFB, 0xFF,
     0xBA, 0xBB, 0xBC, 0xBD, 0xBE, 0xEC, 0xED, 0xEE, 0xEF, 0xF0, 0x01, 0x01, 0xBF, 0xC0, 0xC1, 0xC2, 0xC3, 0xF1,
@@ -125,17 +125,16 @@ u8       D_801DAD00[48][2] ALIGNED(4)                       = {
     {0x37, 0x00},
     {0x09, 0x00}
 };
-u8       D_801DAD60[8]                                  = {0x5C, 0x5C, 0x5C, 0x00, 0x5C, 0x00, 0x00, 0x00};
+u8       D_801DAD60[8]                       = {0x5C, 0x5C, 0x5C, 0x00, 0x5C, 0x00, 0x00, 0x00};
 /* D_801DAD68 */
-Callback g_Commu02Event2StepHandlers[3] ALIGNED(4)      = {Fairy_UpdateWordPhraseStart, Fairy_UpdateWordPhraseShow,
-                                                           Fairy_EndCommuScene};
+Callback g_Commu02Event2StepHandlers[3]      = {Fairy_UpdateWordPhraseStart, Fairy_UpdateWordPhraseShow,
+                                                Fairy_EndCommuScene};
 /* D_801DAD74 */
-Callback g_Commu02Event2Step0StepHandlers[2] ALIGNED(4) = {Fairy_FadeOutForWordPhrase, Fairy_StartWordPhraseBGM};
+Callback g_Commu02Event2Step0StepHandlers[2] = {Fairy_FadeOutForWordPhrase, Fairy_StartWordPhraseBGM};
 /* D_801DAD7C */
-Callback g_Commu02Event2Step1StepHandlers[5] ALIGNED(4) = {Fairy_RollWordPhrase, Fairy_RevealWordPhrase,
-                                                           Fairy_WaitWordPhraseKey, Fairy_RestoreWordPhraseBGM,
-                                                           Fairy_EndWordPhraseMessage};
-u8       D_801DAD90[8][9] ALIGNED(4)                    = {
+Callback g_Commu02Event2Step1StepHandlers[5] = {Fairy_RollWordPhrase, Fairy_RevealWordPhrase, Fairy_WaitWordPhraseKey,
+                                                Fairy_RestoreWordPhraseBGM, Fairy_EndWordPhraseMessage};
+u8       D_801DAD90[8][9]                    = {
     {0x00, 0x01, 0x02, 0x01, 0x03, 0x01, 0x01, 0x03, 0x09},
     {0x02, 0x01, 0x02, 0x01, 0x00, 0x03, 0x01, 0x01, 0x09},
     {0x02, 0x00, 0x01, 0x01, 0x01, 0x01, 0x02, 0x01, 0x03},
@@ -158,11 +157,10 @@ u8 D_801DADE0[4][3] = {
     {0x03, 0x01, 0xFF},
 };
 /* D_801DADEC */
-Callback g_Commu02Event3StepHandlers[5] ALIGNED(4)      = {Fairy_StartEventMessage, Fairy_UpdateNameFairy,
-                                                           Fairy_UpdateNameMember, Fairy_StartEndMessage,
-                                                           Fairy_EndCommuScene_801D7E30};
+Callback g_Commu02Event3StepHandlers[5]      = {Fairy_StartEventMessage, Fairy_UpdateNameFairy, Fairy_UpdateNameMember,
+                                                Fairy_StartEndMessage, Fairy_EndCommuScene_801D7E30};
 /* D_801DAE00 */
-Callback g_Commu02Event3Step1StepHandlers[9] ALIGNED(4) = {
+Callback g_Commu02Event3Step1StepHandlers[9] = {
     Fairy_Confirm,           Fairy_NameFairySlideIn,        Fairy_NameFairyPick,          Fairy_NameFairyAsk,
     Fairy_NameFairySlideOut, Fairy_NameFairyWaitPickAnswer, Fairy_UpdateNameFairyConfirm, Fairy_UpdateNameFairyEntry,
     Fairy_NameFairyQuit};

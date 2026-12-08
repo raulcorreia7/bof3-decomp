@@ -182,36 +182,38 @@ Area075PoseSequence D_801F5858[3] ALIGNED(4) = {
     {(u8*)D_801F57B0 + 0x8C, 8, {0, 0, 0}},
     {(u8*)D_801F57B0 + 0x9C, 6, {0, 0, 0}}
 };
-u8 D_801F5870[16] ALIGNED(4) = {
+u8 D_801F5870[16] = {
     0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x01, 0x01, 0x00,
 };
-u8 D_801F5880[16] ALIGNED(4) = {
+u8 D_801F5880[16] = {
     0x00, 0x01, 0x01, 0x02, 0x00, 0x01, 0x02, 0x01, 0x00, 0x02, 0x00, 0x01, 0x00, 0x02, 0x01, 0x01,
 };
-u8 D_801F5890[4][4] ALIGNED(4) = {
+u8 D_801F5890[4][4] = {
     {0x00, 0x00, 0x04, 0x03},
     {0x00, 0x00, 0x08, 0x07},
     {0x09, 0x05, 0x00, 0x0B},
     {0x02, 0x06, 0x0A, 0x00},
 };
-u8 D_801F58A0[2][15] ALIGNED(4) = {
+u8 D_801F58A0[2][15] = {
     {0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
     {0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00},
 };
-u8 D_801F58C0 ALIGNED(4)            = 0;
-static u8     s_gap_801F58C1        = 0;
-static u8     s_gap_801F58C2        = 0;
-u8            D_801F58C3            = 0;
-u16           D_801F58C4            = 0;
-u8            D_801F58C6            = 0;
-u8            D_801F58C7            = 0;
-u8            D_801F58C8            = 0;
-u8            D_801F58C9            = 0;
-u16           D_801F58CA            = 0;
-u16           D_801F58CC            = 0;
-u8            g_Area075ContestSlotA = 0;
-u8            g_Area075ContestSlotB = 0;
-u8            D_801F58D0            = 0;
-u8            D_801F58D1            = 0;
-u8            D_801F58D2            = 0;
-u8            D_801F58D3            = 0;
+static u8 s_gap_801F58BE        = 0;
+static u8 s_gap_801F58BF        = 0;
+u8        D_801F58C0            = 0;
+static u8 s_gap_801F58C1        = 0;
+static u8 s_gap_801F58C2        = 0;
+u8        D_801F58C3            = 0;
+u16       D_801F58C4            = 0;
+u8        D_801F58C6            = 0;
+u8        D_801F58C7            = 0;
+u8        D_801F58C8            = 0;
+u8        D_801F58C9            = 0;
+u16       D_801F58CA            = 0;
+u16       D_801F58CC            = 0;
+u8        g_Area075ContestSlotA = 0;
+u8        g_Area075ContestSlotB = 0;
+u8        D_801F58D0            = 0;
+u8        D_801F58D1            = 0;
+u8        D_801F58D2            = 0;
+u8        D_801F58D3            = 0;

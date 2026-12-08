@@ -8,7 +8,7 @@ MATCH void Menu_DrawPortrait(s32 sprite_x, s32 sprite_y, s32 atlas_index, s32 sh
     s32   tpage;
     u16   clut;
 
-    entry = g_MenuPortraitAtlas + (atlas_index & BYTE_MASK) * 4;
+    entry = (u8*)g_MenuPortraitAtlas + (atlas_index & BYTE_MASK) * 4;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 896, 256);
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, tpage);

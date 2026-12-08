@@ -163,5 +163,6 @@ u8 D_801D199C[42][2] = {
     {0x0A, 0x0C},
     {0x0C, 0x0E},
 };
-Commu05State  D_801D19F0 = {0};
-s8 D_801D19F4 ALIGNED(4) = 0;
+Commu05State D_801D19F0     = {0};
+static u8    s_gap_801D19F3 = 0;
+s8           D_801D19F4     = 0;

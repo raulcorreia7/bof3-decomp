@@ -36,25 +36,25 @@ ShisuIngredients g_ShisuIngredients ALIGNED(4) = {
     {0, 0, 0, 0},
     0, 0, 0, 0
 };
-s32                     D_801DA034                          = 0;
-s32                     D_801DA038                          = 0;
-s32                     D_801DA03C                          = 0;
-s32                     D_801DA040                          = 0;
-s32                     D_801DA044                          = 0;
-u8                      g_ShisuBaseActorHead[52] ALIGNED(4) = {0};
-u8                      shisu_00_data_2[4] ALIGNED(4)       = {0x00, 0x00, 0x00, 0x00};
-u8                      shisu_00_data_3[8] ALIGNED(4)       = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+s32                     D_801DA034               = 0;
+s32                     D_801DA038               = 0;
+s32                     D_801DA03C               = 0;
+s32                     D_801DA040               = 0;
+s32                     D_801DA044               = 0;
+u8                      g_ShisuBaseActorHead[52] = {0};
+u8                      shisu_00_data_2[4]       = {0x00, 0x00, 0x00, 0x00};
+u8                      shisu_00_data_3[8]       = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_801DA088 */
-s32 g_ShisuBaseScale    ALIGNED(4)                          = 0;
-static u8               s_gap_801DA08C[4]                   = {0x00, 0x00, 0x00, 0x00};
-u8                      shisu_00_data_4[8] ALIGNED(4)       = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-u8                      shisu_00_data_5[4] ALIGNED(4)       = {0x00, 0x00, 0x00, 0x00};
-u8                      shisu_00_data_6[16] ALIGNED(4)      = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                                                               0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-u8                      shisu_00_data_7[4] ALIGNED(4)       = {0x00, 0x00, 0x00, 0x00};
-u8                      shisu_00_data_8[4] ALIGNED(4)       = {0x00, 0x00, 0x00, 0x00};
+s32                     g_ShisuBaseScale         = 0;
+static u8               s_gap_801DA08C[4]        = {0x00, 0x00, 0x00, 0x00};
+u8                      shisu_00_data_4[8]       = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+u8                      shisu_00_data_5[4]       = {0x00, 0x00, 0x00, 0x00};
+u8                      shisu_00_data_6[16]      = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                                                    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+u8                      shisu_00_data_7[4]       = {0x00, 0x00, 0x00, 0x00};
+u8                      shisu_00_data_8[4]       = {0x00, 0x00, 0x00, 0x00};
 /* D_801DA0B4 */
-s32 g_ShisuBaseAngle    ALIGNED(4)                          = 0;
+s32                     g_ShisuBaseAngle         = 0;
 static u8               s_gap_801DA0B8[60] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                                               0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                                               0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
