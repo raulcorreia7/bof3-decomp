@@ -65,7 +65,7 @@ MATCH void func_801F2DE0(void) {
     uptr      address;
     u32       row_offset;
     u32       column_offset;
-    u32       slot_offset;
+    uptr      slot_offset;
     u32       offset;
     s32       row;
     s32       col;
