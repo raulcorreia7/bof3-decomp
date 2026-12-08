@@ -50,13 +50,7 @@ static void BMagic_DrawRingQuads(void);
 static void BMagic_DrawRingTriangles(void);
 
 /* func_801EF374 */
-MATCH static void BMagic_RevivePillarUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicRevivePillarStepHandlers, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Battle_ProjectRange();
-        BMagic_RevivePillarDraw();
-    }
-}
+MATCH static void BMagic_RevivePillarUpdate(void){BMAGIC_DISPATCH_PROJECT_AND_DRAW(g_BMagicRevivePillarStepHandlers, BMagic_RevivePillarDraw)}
 
 /* func_801EF3F4 */
 MATCH static void BMagic_RevivePillarPlace(void) {

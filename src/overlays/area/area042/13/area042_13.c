@@ -67,39 +67,11 @@ MATCH static void Area_BeamBarrierHurtParty(void) {
     }
 }
 
+#include "overlays/area/shared/Area_DrawBeamBarrier.inc.c"
+
 /* func_801F2E78 */
 MATCH static void Area_BeamBarrierDrawLine(s32* first, s32* second) {
-    LINE_F2* line;
-    u16      size[2];
-    u16      scale[2];
-    MATRIX   camera;
-    s32      angle;
-    u16      angle1;
-    u16      angle2;
-    s16      radius1;
-    s16      radius2;
-
-    GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
-    Camera_SetMatrix(&camera);
-    line = GFX_CURSOR(LINE_F2);
-    SetLineF2(line);
-    SetSemiTrans(line, 0);
-    Camera_ProjectPoint(first, (DVECTOR*)&line->x0);
-    Camera_ProjectPoint(second, (DVECTOR*)&line->x1);
-    setRGB0(line, D_801F52C4[SELF(Actor)->vars[3] * 3], D_801F52C5[SELF(Actor)->vars[3] * 3], D_801F52C6[SELF(Actor)->vars[3] * 3]);
-    GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(LINE_F2));
-    angle   = ratan2(line->y1 - line->y0, line->x1 - line->x0);
-    size[0] = 64;
-    size[1] = 0;
-    Game_ProjectWorldPoint(first, size, scale);
-    angle1  = angle + ANGLE_90;
-    radius1 = scale[0] + (g_FrameCount & 1);
-    Area_BeamBarrierDrawEnd(line->x0, line->y0, radius1, angle1);
-    Game_ProjectWorldPoint(second, size, scale);
-    angle2  = angle + ANGLE_270;
-    radius2 = scale[0] + (g_FrameCount & 1);
-    Area_BeamBarrierDrawEnd(line->x1, line->y1, radius2, angle2);
-    Area_BeamBarrierDrawSides(line->x0, line->y0, radius1, angle1, line->x1, line->y1, radius2, angle2);
+    AREA_DRAW_BEAM_BARRIER(D_801F52C4, D_801F52C5, D_801F52C6);
 }
 
 /* func_801F30C0 */
@@ -305,53 +277,28 @@ MATCH static void Area_ClearMemberFlag(void) {
     SYS_ClearFlag(g_SaveData.scene_event_flags, (g_CurrentActor->action_index + 0x10) & BYTE_MASK);
 }
 
-/* func_801F3EB8 */
-MATCH static void Area_PressSwitch18(void) {
-    g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
-    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SaveData.scene_event_flags, 18) == 0)) {
-        SYS_SetFlag(g_SaveData.scene_event_flags, 18U);
-        Area_EventBegin();
-        if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) {
-            g_CurrentActor->script_cursor += 1;
-        }
+#define AREA_PRESS_SWITCH(flag_bit)                                                                                               \
+    g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;                                                              \
+    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SaveData.scene_event_flags, (flag_bit)) == 0)) { \
+        SYS_SetFlag(g_SaveData.scene_event_flags, (u32)(flag_bit));                                                               \
+        Area_EventBegin();                                                                                                        \
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) {                                                                \
+            g_CurrentActor->script_cursor += 1;                                                                                   \
+        }                                                                                                                         \
     }
-}
+
+/* func_801F3EB8 */
+MATCH static void Area_PressSwitch18(void){AREA_PRESS_SWITCH(18)}
 
 /* func_801F3F6C */
-MATCH static void Area_PressSwitch19(void) {
-    g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
-    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SaveData.scene_event_flags, 19) == 0)) {
-        SYS_SetFlag(g_SaveData.scene_event_flags, 19U);
-        Area_EventBegin();
-        if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) {
-            g_CurrentActor->script_cursor += 1;
-        }
-    }
-}
+MATCH static void Area_PressSwitch19(void){AREA_PRESS_SWITCH(19)}
 
 /* func_801F4020 */
-MATCH static void Area_PressSwitch20(void) {
-    g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
-    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SaveData.scene_event_flags, 20) == 0)) {
-        SYS_SetFlag(g_SaveData.scene_event_flags, 20U);
-        Area_EventBegin();
-        if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) {
-            g_CurrentActor->script_cursor += 1;
-        }
-    }
-}
+MATCH static void Area_PressSwitch20(void){AREA_PRESS_SWITCH(20)}
 
 /* func_801F40D4 */
-MATCH static void Area_PressSwitch21(void) {
-    g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
-    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SaveData.scene_event_flags, 21) == 0)) {
-        SYS_SetFlag(g_SaveData.scene_event_flags, 21U);
-        Area_EventBegin();
-        if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) {
-            g_CurrentActor->script_cursor += 1;
-        }
-    }
-}
+MATCH static void Area_PressSwitch21(void){AREA_PRESS_SWITCH(21)}
+#undef AREA_PRESS_SWITCH
 
 /* func_801F4188 */
 MATCH static s32 Area_EventBegin(void) {

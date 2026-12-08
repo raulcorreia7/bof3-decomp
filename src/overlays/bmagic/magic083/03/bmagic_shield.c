@@ -98,55 +98,16 @@ static void BMagic_SetXFixed(s32 radius);
 static void BMagic_ShieldDrawGem(void);
 
 /* func_801F0010 */
-MATCH static void BMagic_ShieldGemRise(void) {
-    s32          timer;
-    s32          vel;
-    PartyMember* task;
-    PartyMember* reset;
+#include "overlays/bmagic/shared/BMagic_BuffSpikeSteps.inc.c"
 
-    Battle_ProjectRange();
-    BMagic_SetXFixed((RANDOM_MASK(3)) | 0x18);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_ShieldDrawGem);
-    if (g_FrameCount & 0x1) {
-        SELF(PartyMember)->arg.count += 1;
-    }
-    task          = SELF(PartyMember);
-    timer         = task->timer - 1;
-    vel           = task->vars[2] + task->vars[5];
-    task->timer   = timer;
-    task->vars[2] = vel;
-    COORD_INT(task->pos.z) += vel;
-    if ((timer & BYTE_MASK) == 0) {
-        reset          = SELF(PartyMember);
-        reset->vars[2] = -0x10;
-        reset->timer   = 8;
-        reset->vars[5] = 4;
-        SELF(PartyMember)->header.step += 1;
-    }
+/* func_801F0010 */
+MATCH static void BMagic_ShieldGemRise(void) {
+    BMAGIC_BUFF_SPIKE_DROP_BODY(BMagic_SetXFixed, BMagic_ShieldDrawGem);
 }
 
 /* func_801F0104 */
 MATCH static void BMagic_ShieldGemFall(void) {
-    s32          timer;
-    s32          vel;
-    PartyMember* task;
-
-    Battle_ProjectRange();
-    BMagic_SetXFixed((RANDOM_MASK(3)) | 0x18);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_ShieldDrawGem);
-    if (g_FrameCount & 0x1) {
-        SELF(PartyMember)->arg.count += 1;
-    }
-    task          = SELF(PartyMember);
-    timer         = task->timer - 1;
-    vel           = task->vars[2] + task->vars[5];
-    task->timer   = timer;
-    task->vars[2] = vel;
-    COORD_INT(task->pos.z) += vel;
-    if ((timer & BYTE_MASK) == 0) {
-        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.timer;
-        SELF(PartyMember)->header.step += 1;
-    }
+    BMAGIC_BUFF_SPIKE_BOUNCE_BODY(BMagic_SetXFixed, BMagic_ShieldDrawGem);
 }
 
 /* func_801F01F8 */
@@ -194,30 +155,11 @@ MATCH static void BMagic_ShieldGemSpinUp(void) {
 }
 
 /* func_801F038C */
-MATCH static void BMagic_ShieldGemOrbit(void) {
-    s16* angle;
-    u16  phase;
-    u8   count;
+#include "overlays/bmagic/shared/BMagic_BuffSpikeOrbitBody.inc.c"
 
-    Battle_ProjectRange();
-    BMagic_SetXFixed(RANDOM_MASK(3) | 0x20);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_ShieldDrawGem);
-    SELF(PartyMember)->vars[1] += 4;
-    SELF(PartyMember)->arg.count += SELF(PartyMember)->vars[0];
-    phase                          = SELF(PartyMember)->param.timer + 2;
-    SELF(PartyMember)->param.timer = phase;
-    phase &= 0x1F;
-    angle                          = &g_ScratchPad.cells.halves[2];
-    *angle                         = phase << 7;
-    g_ScratchPadHalves             = SELF(PartyMember)->timer * SELF(PartyMember)->vars[1] + 0xB0;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + ((rsin(phase << 7) * g_ScratchPadHalves) >> 3);
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + ((rcos(*angle) * g_ScratchPadHalves) >> 3);
-    count                          = SELF(PartyMember)->timer + 1;
-    SELF(PartyMember)->timer       = count;
-    if (count == 0x10) {
-        g_BattleEffectBattler->param.timer--;
-        Actor_Clear();
-    }
+/* func_801F038C */
+MATCH static void BMagic_ShieldGemOrbit(void) {
+    BMAGIC_BUFF_SPIKE_ORBIT_BODY(BMagic_SetXFixed, BMagic_ShieldDrawGem, Actor_Clear);
 }
 
 /* func_801F050C */
@@ -305,30 +247,11 @@ MATCH static void BMagic_ShieldDrawGem(void) {
 }
 
 /* func_801F0BA8 */
-MATCH static void BMagic_SetXFixed(s32 radius) {
-    POLY_G3* poly;
-    s32      tpage;
-    s32      i;
+#include "overlays/bmagic/shared/BMagic_BuffSpikeGlowBody.inc.c"
 
-    g_ScratchPad.cells.halves[0] = radius;
-    i                            = 0;
-    do {
-        tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
-        Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-        poly = GFX_CURSOR(POLY_G3);
-        SetPolyG3(poly);
-        PSX_SET_SEMI_TRANSPARENT(poly);
-        setXY3(poly, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
-               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]),
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), g_ScratchPad.cells.halves[0]),
-               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), g_ScratchPad.cells.halves[0]));
-        PSX_SET_NEUTRAL_RGB(poly);
-        setRGB1(poly, 1, 1, 1);
-        setRGB2(poly, 1, 1, 1);
-        Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G3));
-        i++;
-    } while (i < 8);
+/* func_801F0BA8 */
+MATCH static void BMagic_SetXFixed(s32 radius) {
+    BMAGIC_BUFF_SPIKE_GLOW_BODY(radius);
 }
 
 /* func_801F0DC0 */

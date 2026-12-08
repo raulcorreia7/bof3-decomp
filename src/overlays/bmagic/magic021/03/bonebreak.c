@@ -64,16 +64,7 @@ MATCH static void BMagic_BonebreakStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF020 */
-MATCH static void BMagic_BonebreakUpdateStep(void) {
-    BMagicBonebreakSequenceStepHandlers handlers;
-
-    handlers = g_BMagicBonebreakHitStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0) {
-        Area_AddGridActor();
-    }
-}
-
+MATCH static void BMagic_BonebreakUpdateStep(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicBonebreakSequenceStepHandlers, g_BMagicBonebreakHitStepHandlers)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 

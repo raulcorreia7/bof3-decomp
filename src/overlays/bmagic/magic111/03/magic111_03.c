@@ -70,15 +70,7 @@ MATCH static void BMagic_PrismEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF03C */
-MATCH static void BMagic_PrismActorUpdate(void) {
-    BMagicGridActorStepHandlers handlers;
-
-    handlers = s_BMagicPrismActorStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0) {
-        Area_AddGridActor();
-    }
-}
+MATCH static void BMagic_PrismActorUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicGridActorStepHandlers, s_BMagicPrismActorStepHandlers)}
 
 /* func_801EF0C0 */
 MATCH void BMagic_PrismActorShow(void) {
@@ -185,12 +177,7 @@ MATCH void BMagic_PrismDrawWave(void) {
 }
 
 /* func_801EF7F8 */
-MATCH static void BMagic_PrismFlashUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicPrismFlashStepHandlers, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        BMagic_PrismDrawFlash();
-    }
-}
+MATCH static void BMagic_PrismFlashUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(s_BMagicPrismFlashStepHandlers, BMagic_PrismDrawFlash)}
 
 /* func_801EF870 */
 MATCH static void BMagic_PrismFlashWait(void) {

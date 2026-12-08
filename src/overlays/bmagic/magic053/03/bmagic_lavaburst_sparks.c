@@ -3,45 +3,17 @@
 
 #include "overlays/bmagic/shared/BMagic_FireSparkPlace.inc.c"
 
+#include "overlays/bmagic/shared/BMagic_FireSparkExpand.inc.c"
+#include "overlays/bmagic/shared/BMagic_FireSparkFade.inc.c"
+
 /* func_801EFF24 */
 MATCH void BMagic_LavaburstSparkExpand(void) {
-    PartyMember* task;
-    s16*         angle_cell;
-    s32          direction;
-    s32          velocity;
-
-    task       = SELF(PartyMember);
-    angle_cell = &g_ScratchPad.cells.halves[2];
-    direction  = task->param.timer;
-    task->vars[0] += 2;
-    *angle_cell                    = direction << 9;
-    velocity                       = rsin((s16)(direction << 9)) * SELF(PartyMember)->vars[0];
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + velocity;
-    velocity                       = rcos(*angle_cell) * SELF(PartyMember)->vars[0];
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + velocity;
-    if (--SELF(PartyMember)->arg.count == 0) {
-        SELF(PartyMember)->header.step += 1;
-    }
+    BMAGIC_FIRE_SPARK_EXPAND(2);
 }
 
 /* func_801F0018 */
 MATCH void BMagic_LavaburstSparkFade(void) {
-    s16* angle_cell;
-    s32  phase;
-    u8   count;
-
-    angle_cell = &g_ScratchPad.cells.halves[2];
-    phase      = SELF(PartyMember)->param.timer;
-    SELF(PartyMember)->vars[0] += 1;
-    *angle_cell                    = phase << 9;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(phase << 9)) * SELF(PartyMember)->vars[0];
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * SELF(PartyMember)->vars[0];
-    count                          = SELF(PartyMember)->timer - 1;
-    SELF(PartyMember)->timer       = count;
-    if (count == 0) {
-        g_BattleEffectBattler->pick.vars -= 1;
-        Actor_Clear();
-    }
+    BMAGIC_FIRE_SPARK_FADE(g_BattleEffectBattler->pick.vars, Actor_Clear);
 }
 
 /* Shared code, placed here for link order. */

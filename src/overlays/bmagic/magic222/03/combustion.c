@@ -213,30 +213,11 @@ MATCH static void BMagic_CombustionShadowGrow(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF87C */
+#include "overlays/bmagic/shared/BMagic_DrawSubDisc.inc.c"
+
+/* func_801EF87C */
 MATCH static void BMagic_CombustionDrawShadow(void) {
-    POLY_G3* prim;
-    long     depth;
-    long     flag;
-    s32      i;
-    s32      tpage;
-
-    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
-    GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[2];
-    g_ScratchPad.cells.halves[5] = SELF(PartyMember)->arg.count << 2;
-    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
-    g_ScratchPadVectors[1].vz = 0;
-    g_ScratchPadVectors[0].vz = 0;
-
-    for (i = 1; i <= 64; i++) {
-        prim = GFX_BeginPolyG3(1);
-        GFX_STEP_TRIANGLE_FAN(i << 6, g_ScratchPad.cells.halves[0]);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
-        setRGB0(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
-        setRGB1(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
-        setRGB2(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
-        GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G3));
-    }
+    BMAGIC_DRAW_SUB_DISC(BMAGIC_LAYER_BEHIND_BATTLERS, 5);
 }
 
 /* Shared code, placed here for link order. */

@@ -1,59 +1,35 @@
 /* area056: one source file; the bytes show no boundary inside this image. */
 #include "area056_13.h"
 
+static inline void Area_ChoiceSetFlag(u32 flag_bit) {
+    MESSAGE_REQUEST_CLEAR();
+    if (MENU_SELECTION_IDLE()) {
+        D_80145E91[0] = 2;
+        D_80145E92[0] = 7;
+        D_80145E93[0] = 0;
+        Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
+    }
+    if (g_UIMessageChoice == 1) {
+        SYS_SetFlag(D_80144EA0, flag_bit);
+    }
+    if (g_UIMessageChoice != 2) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
+    }
+}
+
 /* func_801F2C04 */
 MATCH static void Area_ChoiceSetFlag8(void) {
-    MESSAGE_REQUEST_CLEAR();
-    if (MENU_SELECTION_IDLE()) {
-        D_80145E91[0] = 2;
-        D_80145E92[0] = 7;
-        D_80145E93[0] = 0;
-        Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
-    }
-    if (g_UIMessageChoice == 1) {
-        SYS_SetFlag(D_80144EA0, 8);
-    }
-    if (g_UIMessageChoice != 2) {
-        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
-    }
+    Area_ChoiceSetFlag(8);
 }
 
-/* Twin of Area_ChoiceSetFlag8 in this image (scene flag 9 instead of 8);
- * consolidate the bodies in the polish pass. */
 /* func_801F2CAC */
 MATCH static void Area_ChoiceSetFlag9(void) {
-    MESSAGE_REQUEST_CLEAR();
-    if (MENU_SELECTION_IDLE()) {
-        D_80145E91[0] = 2;
-        D_80145E92[0] = 7;
-        D_80145E93[0] = 0;
-        Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
-    }
-    if (g_UIMessageChoice == 1) {
-        SYS_SetFlag(D_80144EA0, 9);
-    }
-    if (g_UIMessageChoice != 2) {
-        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
-    }
+    Area_ChoiceSetFlag(9);
 }
 
-/* Twin of Area_ChoiceSetFlag8 in this image (scene flag 10 instead of 8);
- * consolidate the bodies in the polish pass. */
 /* func_801F2D54 */
 MATCH static void Area_ChoiceSetFlag10(void) {
-    MESSAGE_REQUEST_CLEAR();
-    if (MENU_SELECTION_IDLE()) {
-        D_80145E91[0] = 2;
-        D_80145E92[0] = 7;
-        D_80145E93[0] = 0;
-        Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
-    }
-    if (g_UIMessageChoice == 1) {
-        SYS_SetFlag(D_80144EA0, 10);
-    }
-    if (g_UIMessageChoice != 2) {
-        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
-    }
+    Area_ChoiceSetFlag(10);
 }
 
 /* The Area_ChoiceSetFlag8 request entry with the palette and flag guards
@@ -74,23 +50,9 @@ MATCH static void func_801F2DFC(void) {
     }
 }
 
-/* Twin of Area_ChoiceSetFlag8 in this image (scene flag 12 instead of 8);
- * consolidate the bodies in the polish pass. */
 /* func_801F2EA8 */
 MATCH static void Area_ChoiceSetFlag12(void) {
-    MESSAGE_REQUEST_CLEAR();
-    if (MENU_SELECTION_IDLE()) {
-        D_80145E91[0] = 2;
-        D_80145E92[0] = 7;
-        D_80145E93[0] = 0;
-        Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
-    }
-    if (g_UIMessageChoice == 1) {
-        SYS_SetFlag(D_80144EA0, 12);
-    }
-    if (g_UIMessageChoice != 2) {
-        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
-    }
+    Area_ChoiceSetFlag(12);
 }
 
 /* The Area_ChoiceSetFlag8 request entry with the palette and flag guards

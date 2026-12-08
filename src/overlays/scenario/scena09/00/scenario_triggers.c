@@ -668,80 +668,45 @@ MATCH static s32 Scene_CheckLowerDoor(void) {
     return 1;
 }
 
+#define SCENE_READ_TERMINAL(next_sub_step, flag_bit) \
+    if (SYS_TestFlag(g_SceneFlags, 0x3D) == 0) {     \
+        Game_SetScriptActive();                      \
+        g_ScenarioState.sub_step = 5;                \
+        g_ScenarioState.step     = 8;                \
+        return 1;                                    \
+    }                                                \
+    Game_SetScriptActive();                          \
+    g_ScenarioState.sub_step = (next_sub_step);      \
+    g_ScenarioState.step     = 8;                    \
+    SYS_SetFlag(g_SceneFlags, (flag_bit));           \
+    return 1
+
 /* func_801FD8F0 */
 MATCH static s32 Scene_ReadFirstTerminal(void) {
-    if (SYS_TestFlag(g_SceneFlags, 0x3D) == 0) {
-        Game_SetScriptActive();
-        g_ScenarioState.sub_step = 5;
-        g_ScenarioState.step     = 8;
-        return 1;
-    }
-    Game_SetScriptActive();
-    g_ScenarioState.sub_step = 0;
-    g_ScenarioState.step     = 8;
-    SYS_SetFlag(g_SceneFlags, 0x18);
-    return 1;
+    SCENE_READ_TERMINAL(0, 0x18);
 }
 
 /* func_801FD978 */
 MATCH static s32 Scene_ReadSecondTerminal(void) {
-    if (SYS_TestFlag(g_SceneFlags, 0x3D) == 0) {
-        Game_SetScriptActive();
-        g_ScenarioState.sub_step = 5;
-        g_ScenarioState.step     = 8;
-        return 1;
-    }
-    Game_SetScriptActive();
-    g_ScenarioState.sub_step = 1;
-    g_ScenarioState.step     = 8;
-    SYS_SetFlag(g_SceneFlags, 0x19);
-    return 1;
+    SCENE_READ_TERMINAL(1, 0x19);
 }
 
 /* func_801FDA04 */
 MATCH static s32 Scene_ReadThirdTerminal(void) {
-    if (SYS_TestFlag(g_SceneFlags, 0x3D) == 0) {
-        Game_SetScriptActive();
-        g_ScenarioState.sub_step = 5;
-        g_ScenarioState.step     = 8;
-        return 1;
-    }
-    Game_SetScriptActive();
-    g_ScenarioState.sub_step = 2;
-    g_ScenarioState.step     = 8;
-    SYS_SetFlag(g_SceneFlags, 0x1A);
-    return 1;
+    SCENE_READ_TERMINAL(2, 0x1A);
 }
 
 /* func_801FDA90 */
 MATCH static s32 Scene_ReadFourthTerminal(void) {
-    if (SYS_TestFlag(g_SceneFlags, 0x3D) == 0) {
-        Game_SetScriptActive();
-        g_ScenarioState.sub_step = 5;
-        g_ScenarioState.step     = 8;
-        return 1;
-    }
-    Game_SetScriptActive();
-    g_ScenarioState.sub_step = 3;
-    g_ScenarioState.step     = 8;
-    SYS_SetFlag(g_SceneFlags, 0x1B);
-    return 1;
+    SCENE_READ_TERMINAL(3, 0x1B);
 }
 
 /* func_801FDB1C */
 MATCH static s32 Scene_ReadFifthTerminal(void) {
-    if (SYS_TestFlag(g_SceneFlags, 0x3D) == 0) {
-        Game_SetScriptActive();
-        g_ScenarioState.sub_step = 5;
-        g_ScenarioState.step     = 8;
-        return 1;
-    }
-    Game_SetScriptActive();
-    g_ScenarioState.sub_step = 4;
-    g_ScenarioState.step     = 8;
-    SYS_SetFlag(g_SceneFlags, 0x1C);
-    return 1;
+    SCENE_READ_TERMINAL(4, 0x1C);
 }
+
+#undef SCENE_READ_TERMINAL
 
 /* func_801FDBA8 */
 MATCH static s32 Scene_TogglePowerSwitch(void) {

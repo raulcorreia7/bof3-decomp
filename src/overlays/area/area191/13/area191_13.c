@@ -317,44 +317,11 @@ MATCH static u8 Area_DesertCampFirstStartEntryEvent35(s32 x, s32 y) {
     AREA_START_ENTRY_EVENT(0x35);
 }
 
+#include "overlays/area/shared/Area_CampTalkMessageBody.inc.c"
+
 /* func_801F37AC */
 MATCH u16 Area_CampTalkMessage(u8 character_id) {
-    u8  area;
-    u8  slot;
-    u8  fatigue;
-    u8  row;
-    s32 base;
-
-    /* kept: row is the found slot, then its table base, then the index; a local of its own for the slot changes the bytes. */
-    for (row = 0; row < CAMP_MESSAGE_CHARACTER_COUNT; row++) {
-        if (D_801F4248[row] == character_id) {
-            break;
-        }
-    }
-    area = g_SaveData.desert.days;
-    base = row * CAMP_MESSAGE_ROW_SIZE;
-    row  = base;
-    if (area >= CAMP_MESSAGE_ROW_SIZE) {
-        area = CAMP_MESSAGE_AREA_LAST;
-    }
-    slot    = g_CharSlot[character_id];
-    fatigue = g_SaveData.characters[slot].fatigue;
-    if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 0xA) != 0) {
-        return Area_SelectIndexedEntry(row, character_id, area, fatigue);
-    }
-    if (fatigue < 8) {
-        if (fatigue >= 5 && area < 7) {
-            row = base + 7;
-        } else {
-            row = row + D_801F4250[area];
-        }
-    } else {
-        row = base + CAMP_MESSAGE_AREA_LAST;
-    }
-    if (SYS_TestFlag(g_SceneFlags, 2) != 0) {
-        return D_801F4218[row];
-    }
-    return D_801F41E8[row];
+    AREA_CAMP_TALK_MESSAGE_BODY(D_801F4248, D_801F4250, D_801F4218, D_801F41E8);
 }
 
 /* Shared code, placed here for link order. */
@@ -375,41 +342,10 @@ MATCH static void Area_CampInit(void) {
     func_801F39AC();
 }
 
-MATCH static void func_801F39AC(void) {
-    u8* flags;
-    u8  fatigue;
-    u8  mode;
-    u8  i;
-    s16 slot;
+#include "overlays/area/shared/Area_DesertCamp.inc.c"
 
-    /* The flag rows lie in the save block above the record; retail reaches them from its base. */
-    flags   = &g_SaveData.characters[0].fatigue;
-    fatigue = flags[0];
-    if (SYS_TestFlag(flags + 0x5A6, 0x77) != 0) {
-        return;
-    }
-    if (!SYS_TestFlag(flags + 0x576, 0xA)) {
-        if (fatigue < CHARACTER_FATIGUE_MAX) {
-            if (fatigue < 5) {
-                mode = g_SaveData.desert.days >= 5;
-            } else {
-                mode = 1;
-            }
-        } else {
-            mode = 2;
-        }
-    } else if (fatigue < 5) {
-        mode = g_SaveData.desert.days >= 5;
-    } else {
-        mode = 2;
-    }
-    for (i = 0; i < 6; i++) {
-        slot                         = Actor_FindFreeField();
-        g_ScratchPad.cells.halves[0] = slot;
-        if (slot != GAME_NONE) {
-            Actor_SpawnFromRecord(D_801F43D8[mode] + i * 17);
-        }
-    }
+MATCH static void func_801F39AC(void) {
+    AREA_DESERT_CAMP_SPAWN_BODY(D_801F43D8);
 }
 
 MATCH static void func_801F3AB0(void) {

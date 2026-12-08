@@ -46,12 +46,7 @@ MATCH static void BMagic_NotingStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEE70 */
-MATCH static void BMagic_NotingQuadUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicNotingQuadStepHandlers, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Effect_DrawTexturedQuad();
-    }
-}
+MATCH static void BMagic_NotingQuadUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicNotingQuadStepHandlers, Effect_DrawTexturedQuad)}
 
 /* func_801EEEE8 */
 MATCH static void BMagic_NotingQuadPlace(void) {

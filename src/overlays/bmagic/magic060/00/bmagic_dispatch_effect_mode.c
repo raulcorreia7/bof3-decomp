@@ -10,13 +10,7 @@ static void BMagic_IdentifyDimDraw(void);
 static void BMagic_IdentifySquareDraw(void);
 
 /* func_801EFF88 */
-MATCH static void BMagic_IdentifyDimUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicIdentifyDimStepHandlers, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        BMagic_IdentifyDimDraw();
-    }
-}
-
+MATCH static void BMagic_IdentifyDimUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(s_BMagicIdentifyDimStepHandlers, BMagic_IdentifyDimDraw)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_ClearTimerNextStep.inc.c"
 
@@ -64,12 +58,7 @@ MATCH static void BMagic_IdentifyDimDraw(void) {
 }
 
 /* func_801F0254 */
-MATCH static void BMagic_IdentifySquareUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicIdentifySquareStepHandlers, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        BMagic_IdentifySquareDraw();
-    }
-}
+MATCH static void BMagic_IdentifySquareUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(s_BMagicIdentifySquareStepHandlers, BMagic_IdentifySquareDraw)}
 
 /* func_801F02CC */
 MATCH static void BMagic_IdentifySquareWait(void) {

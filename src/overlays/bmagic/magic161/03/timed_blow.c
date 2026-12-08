@@ -67,13 +67,7 @@ MATCH void BMagic_TimedBlowModeRun(void) {
 
 /* func_801EEF80 */
 MATCH static void BMagic_TimedBlowCopyUpdate(void) {
-    BMagicTimedBlowCopyStepHandlers handlers;
-
-    handlers = s_BMagicTimedBlowCopyStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Area_AddGridActor();
-    }
+    BMAGIC_DISPATCH_STEPS_GRID_IF_RUNNING(BMagicTimedBlowCopyStepHandlers, s_BMagicTimedBlowCopyStepHandlers)
 }
 
 /* Shared code, placed here for link order. */

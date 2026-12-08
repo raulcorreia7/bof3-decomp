@@ -49,65 +49,21 @@ MATCH void func_801F3020(void) {
 
 #include "overlays/area/shared/Area_SetScreenBottom.inc.c"
 
+#include "overlays/area/shared/Area_HUDBannerSteps.inc.c"
+
 /* func_801F3684 */
 MATCH void Area_HUDBoxSlideIn(void) {
-    Actor* actor;
-
-    actor = SELF(Actor);
-    actor->screen_y -= 0xA;
-    if (actor->screen_y < 0xC9) {
-        actor->vars[0]++;
-    }
-
-    if ((D_801454F2 != 0 && SELF(Actor)->param.value != 0) || g_GameStateIndex == GAME_REQUEST_MESSAGE || (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) != 0) {
-        SELF(Actor)->vars[0] = 3;
-    }
-    Area_WorldMapDrawHUD(0x5C, SELF(Actor)->screen_y);
+    AREA_RAISE_HUD_BANNER_BODY(Area_WorldMapDrawHUD);
 }
 
 /* func_801F375C */
 MATCH void Area_HUDBoxHold(void) {
-    Actor* work;
-
-    work = SELF(Actor);
-    if (work->param.value == 0) {
-        work->timer++;
-        work = SELF(Actor);
-        if (work->timer >= 0x5A) {
-            work->param.value++;
-        }
-    }
-
-    if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) {
-        goto bump;
-    }
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
-        goto bump;
-    }
-    if ((g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) == 0) {
-        goto done;
-    }
-bump:
-    SELF(Actor)->vars[0]++;
-done:
-    Area_WorldMapDrawHUD(0x5C, SELF(Actor)->screen_y);
+    AREA_COUNT_HUD_BANNER_HOLD_BODY(Area_WorldMapDrawHUD);
 }
 
 /* func_801F385C */
 MATCH void Area_HUDBoxSlideOut(void) {
-    Actor* actor;
-    s32    armed;
-
-    actor = SELF(Actor);
-    actor->screen_y += 0xA;
-    if (actor->screen_y >= 0xF0) {
-        actor->vars[0] = 0;
-    }
-    if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) == 0) {
-        armed                = 1;
-        SELF(Actor)->vars[0] = armed;
-    }
-    Area_WorldMapDrawHUD(0x5C, SELF(Actor)->screen_y);
+    AREA_STEP_HUD_BANNER_DOWN_BODY(Area_WorldMapDrawHUD);
 }
 
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"

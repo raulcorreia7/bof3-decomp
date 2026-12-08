@@ -498,13 +498,7 @@ MATCH static void BMagic_KaiserBreathDragonEnd(void) {
 }
 
 /* func_801F0100 */
-MATCH static void BMagic_KaiserBreathUpdateFlash(void) {
-    SYS_DISPATCH_BYTE(s_BMagicKaiserBreathFlashStepHandlers, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        BMagic_KaiserBreathDrawFlash();
-    }
-}
-
+MATCH static void BMagic_KaiserBreathUpdateFlash(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(s_BMagicKaiserBreathFlashStepHandlers, BMagic_KaiserBreathDrawFlash)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_ClearTimerNextStep.inc.c"
 

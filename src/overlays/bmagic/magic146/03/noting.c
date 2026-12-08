@@ -123,12 +123,7 @@ MATCH static void BMagic_NotingQuadUpdate(void) {
 }
 
 /* func_801EF340 */
-MATCH static void BMagic_NotingQuadDraw(void) {
-    SYS_DISPATCH_BYTE(g_BMagicNotingQuadStepHandlers, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Effect_DrawTexturedQuad();
-    }
-}
+MATCH static void BMagic_NotingQuadDraw(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicNotingQuadStepHandlers, Effect_DrawTexturedQuad)}
 
 /* func_801EF3B8 */
 MATCH static void BMagic_NotingQuadPlace(void) {

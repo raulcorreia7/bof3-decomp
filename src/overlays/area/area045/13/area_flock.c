@@ -14,27 +14,10 @@ MATCH static void Area_UpdateMode2(void) {
 
 /* Each access reloads the work cell: the stores go through its pointer, which
  * the compiler must assume may alias the cell. */
+#include "overlays/area/shared/Area_StartCellActor.inc.c"
+
 MATCH static void func_801F4610(void) {
-    s32 row_offset;
-    s32 map_offset;
-
-    if (g_SaveData.characters[CHAR_INDEX_RYU].character_id == CHAR_ID_RYU_PAJAMAS || (g_ScenarioState.flags_01 & 0x1)) {
-        Actor_Clear();
-        return;
-    }
-    WorldMap_FindRegion();
-    Area_SceneSelectRecord(0x205);
-
-    SELF(Actor)->scale_flag   = 0;
-    SELF(Actor)->active_flags = 0;
-    SELF(Actor)->mirror       = 0;
-    ACTOR_CLEAR_TINT();
-
-    row_offset                                               = SELF(Actor)->param.value * 4;
-    map_offset                                               = D_801F4DA4[1 + row_offset] * g_AreaMapBundle.width;
-    *(g_AreaCellCodes + map_offset + D_801F4DA4[row_offset]) = 0xA0;
-    Script_Select(0);
-    SELF(Actor)->header.mode = 1;
+    AREA_START_CELL_ACTOR(D_801F4DA4, (D_801F4DA4 + 1))
 }
 
 #include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"

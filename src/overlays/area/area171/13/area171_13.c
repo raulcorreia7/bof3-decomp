@@ -238,69 +238,10 @@ MATCH static u8 func_801F379C(u8 member) {
     AREA_FIND_TRIGGER_BOX_FOR(member, D_801F4188, 2);
 }
 
-MATCH void func_801F3868(void) {
-    PartyMember* saved;
-    PartyMember* record;
-    u32          index;
-    s32          i;
-    u8           bounds;
-    u8           type;
+#include "overlays/area/shared/Area_TriggerWalkSync.inc.c"
 
-    g_GameFlags &= 0xDFFF;
-    saved = SELF(PartyMember);
-    i     = 0;
-    if (g_PartySize != 0) {
-        do {
-            index       = i & BYTE_MASK;
-            record      = &g_Game.members[index];
-            g_GameState = record;
-            SELF_SET(record);
-            if ((bounds = func_801F379C((u8)index)) == 0xFF) {
-                if (((saved->param.vars >> index) & 1) != 0) {
-                    saved->param.vars &= ~BIT(index);
-                    g_AreaWalkFlags &= ~BIT(index);
-                }
-                goto next_record;
-            }
-            if (((saved->param.vars >> index) & 1) == 0) {
-                if ((((g_GameFlags | g_AreaWalkFlags) >> index) & 1) != 0) {
-                    goto next_record;
-                }
-                saved->param.vars |= BIT(index);
-                g_AreaWalkFlags |= BIT(index);
-                g_GameState->u.field.counter.unsigned_value = 2;
-                SELF(PartyMember)->arg.count                = 0;
-                SELF(PartyMember)->facing                   = D_801F4188[bounds].unk_04;
-                Script_Request(SELF(PartyMember)->facing);
-                goto next_record;
-            }
-            if (SELF(PartyMember)->arg.count == 0) {
-                Area_SetWalkVelocity();
-                if (index == 0) {
-                    Area_ScrollUpdateWalk();
-                }
-            } else {
-                type = D_801F4188[bounds].unk_04;
-                if (SELF(PartyMember)->facing != type) {
-                    SELF(PartyMember)->facing    = type;
-                    SELF(PartyMember)->vars[0]   = -SELF(PartyMember)->vars[0];
-                    SELF(PartyMember)->vars[1]   = -SELF(PartyMember)->vars[1];
-                    SELF(PartyMember)->vars[2]   = -SELF(PartyMember)->vars[2];
-                    SELF(PartyMember)->arg.count = 8 - SELF(PartyMember)->arg.count;
-                }
-            }
-            Actor_MovementUpdate();
-            SELF(PartyMember)->arg.count--;
-            Script_AnimStepLoop();
-            g_GameFlags |= 0x2000;
-        next_record:
-            i++;
-        } while ((u32)(i & BYTE_MASK) < g_PartySize);
-    }
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
-        g_GameFlags &= 0xDFFF;
-    }
-    SELF_SET(saved);
+MATCH void func_801F3868(void) {
+    AREA_TRIGGER_WALK_SYNC_DIRECT(func_801F379C, D_801F4188);
 }
 
 /* func_801F3B4C */

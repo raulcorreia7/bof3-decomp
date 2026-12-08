@@ -216,12 +216,7 @@ MATCH static void BMagic_SimoonDrawRing(void) {
 }
 
 /* func_801EFB10 */
-MATCH static void BMagic_SimoonGlowUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicSimoonGlowStepHandlers, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        BMagic_SimoonDrawGlow();
-    }
-}
+MATCH static void BMagic_SimoonGlowUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicSimoonGlowStepHandlers, BMagic_SimoonDrawGlow)}
 
 /* func_801EFB88 */
 MATCH void BMagic_SimoonGlowPlace(void) {

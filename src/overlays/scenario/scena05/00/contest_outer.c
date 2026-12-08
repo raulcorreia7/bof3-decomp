@@ -239,22 +239,7 @@ MATCH static void Scene_EndPlantReturn(void) {
 
 /* func_801F8C1C */
 MATCH static void Scene_ShowPlantWarning(void) {
-    u8* state;
-
-    state = &g_ScenarioState.sub_step;
-    switch (*state) {
-        case 0:
-            MESSAGE_START_WAIT(MSG_SCENA05_038);
-            *state = 1;
-            return;
-        case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                Game_ClearScriptActive();
-                *state               = 0;
-                g_ScenarioState.step = 0;
-            }
-            return;
-    }
+    SCENE_SHOW_WARNING_STEP(MSG_SCENA05_038, 0);
 }
 
 /* Shared code, placed here for link order. */
@@ -433,22 +418,7 @@ MATCH static void Scene_RunContestCheckin(void) {
 
 /* func_801F92EC */
 MATCH static void Scene_ShowGorgeWarning(void) {
-    u8* state;
-
-    state = &g_ScenarioState.sub_step;
-    switch (*state) {
-        case 0:
-            MESSAGE_START_WAIT(MSG_SCENA05_000);
-            *state = 1;
-            return;
-        case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                Game_ClearScriptActive();
-                *state               = 0;
-                g_ScenarioState.step = 0;
-            }
-            return;
-    }
+    SCENE_SHOW_WARNING_STEP(MSG_SCENA05_000, 0);
 }
 
 /* func_801F937C */

@@ -3,30 +3,11 @@
  * the work state, and draws the banner record 0x5C at the work y
  * coordinate.
  */
-/* func_801F36EC (area152), func_801F3798 (area151), func_801F382C (area115), func_801F3840 (area121), func_801F385C (area087), func_801F438C (area088), func_801F38EC (area104) */
+#include "overlays/area/shared/Area_HUDBannerSteps.inc.c"
+
+/* func_801F3860 (area065), func_801F385C (area087), func_801F438C (area088),
+ * func_801F38EC (area104), func_801F382C (area115), func_801F3840 (area121),
+ * func_801F3798 (area151), func_801F36EC (area152) */
 MATCH void Area_CountHUDBannerHold(void) {
-    Actor* work;
-
-    work = SELF(Actor);
-    if (work->param.value == 0) {
-        work->timer++;
-        work = SELF(Actor);
-        if (work->timer >= 90) {
-            work->param.value++;
-        }
-    }
-
-    if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) {
-        goto bump;
-    }
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
-        goto bump;
-    }
-    if (GAME_SCRIPT_ACTIVE() == 0) {
-        goto done;
-    }
-bump:
-    SELF(Actor)->vars[0]++;
-done:
-    Area_DrawHUDBanner(0x5C, SELF(Actor)->screen_y);
+    AREA_COUNT_HUD_BANNER_HOLD_BODY(Area_DrawHUDBanner);
 }

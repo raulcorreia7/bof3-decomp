@@ -189,55 +189,16 @@ MATCH static void BMagic_CeleritySpikeUpdate(void) {
 #include "overlays/bmagic/shared/Effect_LaunchFromRing.inc.c"
 
 /* func_801EFD80 */
-MATCH static void BMagic_CeleritySpikeDrop(void) {
-    s32          timer;
-    s32          vel;
-    PartyMember* task;
-    PartyMember* reset;
+#include "overlays/bmagic/shared/BMagic_BuffSpikeSteps.inc.c"
 
-    Battle_ProjectRange();
-    BMagic_BuffSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BuffSpikeDraw);
-    if (g_FrameCount & 0x1) {
-        SELF(PartyMember)->arg.count += 1;
-    }
-    task          = SELF(PartyMember);
-    timer         = task->timer - 1;
-    vel           = task->vars[2] + task->vars[5];
-    task->timer   = timer;
-    task->vars[2] = vel;
-    COORD_INT(task->pos.z) += vel;
-    if ((timer & BYTE_MASK) == 0) {
-        reset          = SELF(PartyMember);
-        reset->vars[2] = -0x10;
-        reset->timer   = 8;
-        reset->vars[5] = 4;
-        SELF(PartyMember)->header.step += 1;
-    }
+/* func_801EFD80 */
+MATCH static void BMagic_CeleritySpikeDrop(void) {
+    BMAGIC_BUFF_SPIKE_DROP_BODY(BMagic_BuffSpikeDrawGlow, BMagic_BuffSpikeDraw);
 }
 
 /* func_801EFE74 */
 MATCH static void BMagic_CeleritySpikeBounce(void) {
-    s32          timer;
-    s32          vel;
-    PartyMember* task;
-
-    Battle_ProjectRange();
-    BMagic_BuffSpikeDrawGlow((RANDOM_MASK(3)) | 0x18);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BuffSpikeDraw);
-    if (g_FrameCount & 0x1) {
-        SELF(PartyMember)->arg.count += 1;
-    }
-    task          = SELF(PartyMember);
-    timer         = task->timer - 1;
-    vel           = task->vars[2] + task->vars[5];
-    task->timer   = timer;
-    task->vars[2] = vel;
-    COORD_INT(task->pos.z) += vel;
-    if ((timer & BYTE_MASK) == 0) {
-        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.timer;
-        SELF(PartyMember)->header.step += 1;
-    }
+    BMAGIC_BUFF_SPIKE_BOUNCE_BODY(BMagic_BuffSpikeDrawGlow, BMagic_BuffSpikeDraw);
 }
 
 /* D_801F0C10 */

@@ -144,44 +144,12 @@ MATCH void Area_RhapalaClearCells(void) {
 
 /* func_801F3118 */
 MATCH void Area_ClaimSlotType1AtMember1(void) {
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
-    u8* work;
-
-    SELF_SET((u8*)&g_Game.members[1]);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
-    y         = g_Game.members[1].screen_y.signed_value;
-    x         = g_Game.members[1].screen_x.signed_value;
-    selection = (D_801F3504 + 16)[index];
-    result    = Actor_ClaimSlot(1, 0, selection, x, y);
-    if ((u8)result != GAME_NONE) {
-        work      = SELF(u8);
-        work[0xB] = result;
-    }
+    Area_ClaimPartyActor(1, D_801F3504 + 16, 1);
 }
 
 /* func_801F3198 */
 MATCH void Area_ClaimSlotType1AtMember2(void) {
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
-    u8* work;
-
-    SELF_SET((u8*)&g_Game.members[2]);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][2];
-    y         = g_Game.members[2].screen_y.signed_value;
-    x         = g_Game.members[2].screen_x.signed_value;
-    selection = (D_801F3504 + 16)[index];
-    result    = Actor_ClaimSlot(1, 0, selection, x, y);
-    if ((u8)result != GAME_NONE) {
-        work      = SELF(u8);
-        work[0xB] = result;
-    }
+    Area_ClaimPartyActor(2, D_801F3504 + 16, 1);
 }
 
 /* func_801F3218 */
@@ -197,44 +165,12 @@ MATCH void Area_ClaimPartySlot0Type3(void) {
 
 /* func_801F32B0 */
 MATCH void Area_ClaimSlotType4AtMember1(void) {
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
-    u8* work;
-
-    SELF_SET((u8*)&g_Game.members[1]);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
-    y         = g_Game.members[1].screen_y.signed_value;
-    x         = g_Game.members[1].screen_x.signed_value;
-    selection = (D_801F3504 + 8)[index];
-    result    = Actor_ClaimSlot(4, 0, selection, x, y);
-    if ((u8)result != GAME_NONE) {
-        work      = SELF(u8);
-        work[0xB] = result;
-    }
+    Area_ClaimPartyActor(1, D_801F3504 + 8, 4);
 }
 
 /* func_801F3330 */
 MATCH void Area_ClaimSlotType4AtMember2(void) {
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
-    u8* work;
-
-    SELF_SET((u8*)&g_Game.members[2]);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][2];
-    y         = g_Game.members[2].screen_y.signed_value;
-    x         = g_Game.members[2].screen_x.signed_value;
-    selection = (D_801F3504 + 8)[index];
-    result    = Actor_ClaimSlot(4, 0, selection, x, y);
-    if ((u8)result != GAME_NONE) {
-        work      = SELF(u8);
-        work[0xB] = result;
-    }
+    Area_ClaimPartyActor(2, D_801F3504 + 8, 4);
 }
 
 /* func_801F33B0 */

@@ -225,13 +225,7 @@ MATCH static void BMagic_DrawGlowRingInner(void) {
 }
 
 /* func_801EFAF4 */
-MATCH static void BMagic_ShadowBreathPillarUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicShadowBreathPillarStepHandlers, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Battle_ProjectRange();
-        BMagic_ShadowBreathDrawPillar();
-    }
-}
+MATCH static void BMagic_ShadowBreathPillarUpdate(void){BMAGIC_DISPATCH_PROJECT_AND_DRAW(s_BMagicShadowBreathPillarStepHandlers, BMagic_ShadowBreathDrawPillar)}
 
 /* func_801EFB74 */
 MATCH static void BMagic_ShadowBreathPillarStart(void) {
@@ -313,13 +307,7 @@ MATCH static void BMagic_ShadowBreathDrawPillar(void) {
 }
 
 /* func_801F01C0 */
-MATCH static void BMagic_ShadowBreathOrbUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicShadowBreathOrbStepHandlers, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Battle_ProjectRange();
-        BMagic_ShadowBreathDrawOrb();
-    }
-}
+MATCH static void BMagic_ShadowBreathOrbUpdate(void){BMAGIC_DISPATCH_PROJECT_AND_DRAW(s_BMagicShadowBreathOrbStepHandlers, BMagic_ShadowBreathDrawOrb)}
 
 /* func_801F0240 */
 MATCH static void BMagic_ShadowBreathOrbStart(void) {

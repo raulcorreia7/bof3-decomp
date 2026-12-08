@@ -189,20 +189,5 @@ MATCH static void Scene_RunWallInfiltration(void) {
 
 /* func_801F8264 */
 MATCH static void Scene_ShowManorBoundary(void) {
-    u8* state;
-
-    state = &g_ScenarioState.sub_step;
-    switch (*state) {
-        case 0:
-            MESSAGE_START_WAIT(MSG_SCENA02_062);
-            *state = 1;
-            return;
-        case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                Game_ClearScriptActive();
-                *state               = 0;
-                g_ScenarioState.step = 0;
-            }
-            return;
-    }
+    SCENE_SHOW_WARNING_STEP(MSG_SCENA02_062, 0);
 }

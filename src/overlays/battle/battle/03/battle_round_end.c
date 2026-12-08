@@ -610,8 +610,7 @@ MATCH static u8 func_801D54F8(void) {
     return false;
 }
 
-/* func_801D5658 */
-MATCH static u8 Battle_RecoverPartySleep(void) {
+static inline u8 Battle_RecoverPartyStatus(u16 status_bit, u32 multi_msg, u32 single_msg) {
     u8 index;
     u8 count;
     u8 last_index;
@@ -619,11 +618,11 @@ MATCH static u8 Battle_RecoverPartySleep(void) {
     count      = 0u;
     last_index = 0u;
     for (index = 0u; index < BATTLE_PARTY_CHARACTERS_COUNT; index++) {
-        if ((Battle_GetActionLock(index) == 0u) && (HAS_STATUS(g_Game.members[index], STATUS_SLEEPING))) {
+        if ((Battle_GetActionLock(index) == 0u) && (HAS_STATUS(g_Game.members[index], status_bit))) {
             if (Battle_RollStatusRecovery(index) != 0u) {
                 last_index                           = index;
                 g_Game.members[index].u.turn.counter = 0u;
-                g_Game.members[index].chr.status &= ~STATUS_SLEEPING;
+                g_Game.members[index].chr.status &= ~status_bit;
                 count += 1u;
             } else {
                 g_Game.members[index].u.turn.counter += 1u;
@@ -636,10 +635,10 @@ MATCH static u8 Battle_RecoverPartySleep(void) {
         u8* text;
 
         Battle_OpenPanel();
-        event_id = 0x26u;
+        event_id = multi_msg;
         if (count == 1u) {
             Battle_SetTextPartyName(last_index);
-            event_id = 0x25u;
+            event_id = single_msg;
         }
         text = UI_MessageGetText(event_id);
         Battle_QueueEvent(2u, 0u, 0u, 45u, text);
@@ -647,123 +646,64 @@ MATCH static u8 Battle_RecoverPartySleep(void) {
     }
 
     return false;
+}
+
+static inline u8 Battle_RecoverEnemyStatus(u16 status_bit, u32 multi_msg, u32 single_msg) {
+    u8 index;
+    u8 count;
+    u8 last_index;
+
+    count      = 0u;
+    last_index = 0u;
+    for (index = 3u; index < 11u; index++) {
+        if ((Battle_GetActionLock(index) == 0u) && ((ENEMY_COMBATANT(index).status & status_bit) != 0u)) {
+            if (Battle_RollStatusRecovery(index) != 0u) {
+                last_index                          = index;
+                ENEMY_COMBATANT(index).turn.counter = 0u;
+                ENEMY_COMBATANT(index).status &= ~status_bit;
+                count += 1u;
+            } else {
+                ENEMY_COMBATANT(index).turn.counter += 1u;
+            }
+        }
+    }
+
+    if (count != 0u) {
+        u32 event_id;
+        u8* text;
+
+        Battle_OpenPanel();
+        event_id = multi_msg;
+        if (count == 1u) {
+            Battle_SetTextEnemyName(last_index);
+            event_id = single_msg;
+        }
+        text = UI_MessageGetText(event_id);
+        Battle_QueueEvent(2u, 0u, 0u, 45u, text);
+        return true;
+    }
+
+    return false;
+}
+
+/* func_801D5658 */
+MATCH static u8 Battle_RecoverPartySleep(void) {
+    return Battle_RecoverPartyStatus(STATUS_SLEEPING, 0x26u, 0x25u);
 }
 
 /* func_801D57AC */
 MATCH static u8 Battle_RecoverEnemySleep(void) {
-    u8 index;
-    u8 count;
-    u8 last_index;
-
-    count      = 0u;
-    last_index = 0u;
-    for (index = 3u; index < 11u; index++) {
-        if ((Battle_GetActionLock(index) == 0u) && ((ENEMY_COMBATANT(index).status & STATUS_SLEEPING) != 0u)) {
-            if (Battle_RollStatusRecovery(index) != 0u) {
-                last_index                          = index;
-                ENEMY_COMBATANT(index).turn.counter = 0u;
-                ENEMY_COMBATANT(index).status &= ~STATUS_SLEEPING;
-                count += 1u;
-            } else {
-                ENEMY_COMBATANT(index).turn.counter += 1u;
-            }
-        }
-    }
-
-    if (count != 0u) {
-        u32 event_id;
-        u8* text;
-
-        Battle_OpenPanel();
-        event_id = 0x27u;
-        if (count == 1u) {
-            Battle_SetTextEnemyName(last_index);
-            event_id = 0x25u;
-        }
-        text = UI_MessageGetText(event_id);
-        Battle_QueueEvent(2u, 0u, 0u, 45u, text);
-        return true;
-    }
-
-    return false;
+    return Battle_RecoverEnemyStatus(STATUS_SLEEPING, 0x27u, 0x25u);
 }
 
 /* func_801D590C */
 MATCH static u8 Battle_RecoverPartyConfusion(void) {
-    u8 index;
-    u8 count;
-    u8 last_index;
-
-    count      = 0u;
-    last_index = 0u;
-    for (index = 0u; index < BATTLE_PARTY_CHARACTERS_COUNT; index++) {
-        if ((Battle_GetActionLock(index) == 0u) && (HAS_STATUS(g_Game.members[index], STATUS_CONFUSED))) {
-            if (Battle_RollStatusRecovery(index) != 0u) {
-                last_index                           = index;
-                g_Game.members[index].u.turn.counter = 0u;
-                g_Game.members[index].chr.status &= ~STATUS_CONFUSED;
-                count += 1u;
-            } else {
-                g_Game.members[index].u.turn.counter += 1u;
-            }
-        }
-    }
-
-    if (count != 0u) {
-        u32 event_id;
-        u8* text;
-
-        Battle_OpenPanel();
-        event_id = 0x29u;
-        if (count == 1u) {
-            Battle_SetTextPartyName(last_index);
-            event_id = 0x28u;
-        }
-        text = UI_MessageGetText(event_id);
-        Battle_QueueEvent(2u, 0u, 0u, 45u, text);
-        return true;
-    }
-
-    return false;
+    return Battle_RecoverPartyStatus(STATUS_CONFUSED, 0x29u, 0x28u);
 }
 
 /* func_801D5A60 */
 MATCH static u8 Battle_RecoverEnemyConfusion(void) {
-    u8 index;
-    u8 count;
-    u8 last_index;
-
-    count      = 0u;
-    last_index = 0u;
-    for (index = 3u; index < 11u; index++) {
-        if ((Battle_GetActionLock(index) == 0u) && ((ENEMY_COMBATANT(index).status & STATUS_CONFUSED) != 0u)) {
-            if (Battle_RollStatusRecovery(index) != 0u) {
-                last_index                          = index;
-                ENEMY_COMBATANT(index).turn.counter = 0u;
-                ENEMY_COMBATANT(index).status &= ~STATUS_CONFUSED;
-                count += 1u;
-            } else {
-                ENEMY_COMBATANT(index).turn.counter += 1u;
-            }
-        }
-    }
-
-    if (count != 0u) {
-        u32 event_id;
-        u8* text;
-
-        Battle_OpenPanel();
-        event_id = 0x2Au;
-        if (count == 1u) {
-            Battle_SetTextEnemyName(last_index);
-            event_id = 0x28u;
-        }
-        text = UI_MessageGetText(event_id);
-        Battle_QueueEvent(2u, 0u, 0u, 45u, text);
-        return true;
-    }
-
-    return false;
+    return Battle_RecoverEnemyStatus(STATUS_CONFUSED, 0x2Au, 0x28u);
 }
 
 /* resets one local/enemy `0x80` path, zeroes saved values, rebuilds

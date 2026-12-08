@@ -69,12 +69,7 @@ MATCH static void BMagic_PurifyFadeDown(void) {
 
 /* func_801EF038 */
 MATCH static void BMagic_PurifyMoteTask(void) {
-    g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicEffectModeHandlers + 1, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Area_AddGridActor();
-    }
-    g_Scripts = AREA_SCRIPT_TABLE;
+    BMAGIC_DISPATCH_SCRIPT_GRID(g_BMagicEffectModeHandlers + 1);
 }
 
 /* func_801EF0D0 */
