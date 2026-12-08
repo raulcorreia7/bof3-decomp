@@ -179,7 +179,7 @@ MATCH static void Area_GarrFightBlinkStep(void) {
     PartyMember* battler2;
 
     if (SELF(Actor)->timer != 0) {
-        battler = &D_801469B8;
+        battler = &g_Actors[2].header.flags;
         if (SELF(Actor)->param.value != 0) {
             battler = g_Game.members;
         }
@@ -187,7 +187,7 @@ MATCH static void Area_GarrFightBlinkStep(void) {
         SELF(Actor)->timer -= 1;
         return;
     }
-    battler2 = &D_801469B8;
+    battler2 = &g_Actors[2].header.flags;
     if (SELF(Actor)->param.value != 0) {
         battler2 = g_Game.members;
     }

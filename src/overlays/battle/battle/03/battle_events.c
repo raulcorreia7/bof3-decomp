@@ -200,8 +200,8 @@ MATCH void Battle_ShowMessage(u8* message_slot) {
     void* table;
 
     table = &D_801492B8;
-    SYS_CopyString(table, message_slot + 0x74, 5u);
-    if (D_801463BA != 0u) {
+    SYS_CopyString(table, ((PartyMember*)message_slot)->chr.name, 5u);
+    if (g_Battle.preemptive_turn_active != 0u) {
         strcat((char*)table, (char*)D_801EB00D);
     }
     Battle_SetSlotEvent(0u, 1u, 1u, 0u, 255u, table);
@@ -214,7 +214,7 @@ MATCH void Battle_PlayVictorySE(void) {
     u32 mode;
 
     memcpy(local_18, s_BattleSEIds, sizeof(local_18));
-    mode = D_801463D0;
+    mode = g_Battle.round;
     switch (mode) {
         case 1u:
             x = local_18[RANDOM_MASK(1u)];

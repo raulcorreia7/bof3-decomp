@@ -7,7 +7,7 @@ MATCH void Scene_RunFactoryBoss(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (D_8014623B == 3) {
+            if (g_Game.members[2].u.field.mode.unsigned_value == 3) {
                 break;
             }
             g_GameFlags |= 8;

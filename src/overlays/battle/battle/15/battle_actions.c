@@ -349,13 +349,13 @@ MATCH void Battle_StartHitEffect(void) {
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     target                             = g_Battle.active_battler;
     if ((u32)target < 3) {
-        if (((BattleTurn*)D_80146390)->damage_flags.value & 2) {
+        if (((BattleTurn*)g_Battle.active_turn)->damage_flags.value & 2) {
             g_BattleEffects[slot].detail.sound = 7;
         } else {
             g_BattleEffects[slot].detail.sound = g_Weapons[g_Game.members[target].chr.equip.weapon].sound;
         }
     } else {
-        if (((BattleTurn*)D_80146390)->damage_flags.value & 2) {
+        if (((BattleTurn*)g_Battle.active_turn)->damage_flags.value & 2) {
             g_BattleEffects[slot].detail.sound = 7;
         } else {
             g_BattleEffects[slot].detail.sound = ENEMY_COMBATANT(target).hit_sound_id;

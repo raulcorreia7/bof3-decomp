@@ -66,7 +66,7 @@ MATCH s8 func_8015AD00(PanelSortItem* sort_list) {
     tpage = GetTPage(TPAGE_DEPTH_4BIT, abr & 0x3, 704, 256);
     prim  = g_GfxPrimCursor;
     p     = prim;
-    if (MEM_PTR(u8, g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE) < (prim + count * 0x28)) {
+    if (MEM_PTR(u8, g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE) < (prim + count * sizeof(POLY_FT4))) {
         return 0;
     }
     i = 0;
@@ -135,11 +135,11 @@ MATCH s8 func_8015AD00(PanelSortItem* sort_list) {
 
             i++;
             sort_list++;
-            p += 0x28;
+            p += sizeof(POLY_FT4);
             piece++;
         } while ((u16)i < count);
     }
-    g_GfxPrimCursor = prim + count * 0x28;
+    g_GfxPrimCursor = prim + count * sizeof(POLY_FT4);
     PopMatrix();
     return count;
 }

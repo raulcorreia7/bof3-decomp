@@ -148,7 +148,8 @@ MATCH static void Boss_StartCastAction(void) {
     }
     if (g_BattleCurrentEnemy->turn.command.type == BATTLE_COMMAND_ABILITY) {
         if (BATTLE_IS_SCRIPTED()) {
-            if (Battle_PlayVoiceLine((g_BattleCurrentEnemy->voice_bank_offset + 0x20) & BYTE_MASK, D_801463CD) != 0) {
+            if (Battle_PlayVoiceLine((g_BattleCurrentEnemy->voice_bank_offset + 0x20) & BYTE_MASK,
+                                     g_Battle.last_action) != 0) {
                 g_Battle.work = 0;
             } else {
                 SELF(PartyMember)->arg.vars = 0x1E;
@@ -232,7 +233,7 @@ MATCH static void Boss_ConsumeMagicAP(void) {
 
     func_801E3160();
     if (g_BattleCurrentEnemy->turn.command.type == BATTLE_COMMAND_ABILITY) {
-        g_BattleCurrentEnemy->ap -= D_801463C8;
+        g_BattleCurrentEnemy->ap -= g_Battle.ap_cost;
     }
     state = &g_Battle.flags;
     *state |= 0x800;

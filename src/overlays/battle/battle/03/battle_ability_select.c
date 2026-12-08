@@ -110,19 +110,21 @@ MATCH void Battle_TurnAbilityLoad(void) {
             work                    = &g_Game.members[type_index];
             g_Battle.selected_actor = work;
             /* Retail builds this pointer as base + 0x118 + row * 0x140. */
-            D_80146390              = &g_Game.members[type_index].u.turn.command;
-            D_80146386              = work->screen_x.value +
-                                      g_BattlePanelOffsets[g_Game.members[type_index].chr.character_id][work->facing].x;
-            D_80146388              = work->screen_y.value +
-                                      g_BattlePanelOffsets[g_Game.members[type_index].chr.character_id][work->facing].y;
+            g_Battle.active_turn    = &g_Game.members[type_index].u.turn.command;
+            g_Battle.target_screen_x =
+                work->screen_x.value +
+                g_BattlePanelOffsets[g_Game.members[type_index].chr.character_id][work->facing].x;
+            g_Battle.target_screen_y =
+                work->screen_y.value +
+                g_BattlePanelOffsets[g_Game.members[type_index].chr.character_id][work->facing].y;
         } else {
-            work                    = (PartyMember*)&ENEMY_COMBATANT(type_index);
-            D_80146390              = &ENEMY_COMBATANT(type_index).turn.command;
-            g_Battle.selected_actor = work;
-            D_80146386              = work->screen_x.value + ENEMY_COMBATANT(type_index).panel_offset_x;
-            D_80146388              = work->screen_y.value + ENEMY_COMBATANT(type_index).panel_offset_y;
+            work                     = (PartyMember*)&ENEMY_COMBATANT(type_index);
+            g_Battle.active_turn     = &ENEMY_COMBATANT(type_index).turn.command;
+            g_Battle.selected_actor  = work;
+            g_Battle.target_screen_x = work->screen_x.value + ENEMY_COMBATANT(type_index).panel_offset_x;
+            g_Battle.target_screen_y = work->screen_y.value + ENEMY_COMBATANT(type_index).panel_offset_y;
         }
-        D_8014638A = work->depth;
+        g_Battle.target_screen_depth = work->depth;
     }
     Battle_LoadSelectionEffect((LOBU(g_Battle.action_id)));
     g_Battle.ui_step += 1;
@@ -287,7 +289,7 @@ MATCH void Battle_TurnEffectPlay(void) {
             Battle_SetSlotPending(i);
         }
     }
-    if (((func_800A99AC() & BYTE_MASK) == 0) && (D_801463C2 == 0) &&
+    if (((func_800A99AC() & BYTE_MASK) == 0) && (g_Battle.pending_slot_flags == 0) &&
         ((g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) != 0)) {
         g_Battle.phase.sub_step += 1;
     }

@@ -1147,7 +1147,7 @@ MATCH static void Scene_ModeEnterArea(void) {
     Scene_EnterMineWhelp();
     if (g_GameAreaId == AREA_ID_NO_TEXT_25) {
         g_Actors[0].args[0]      = 2;
-        D_801468A4               = 2;
+        g_Actors[0].args[1]      = 2;
         g_PartyActors[2].args[0] = 1;
         g_PartyActors[2].args[1] = 3;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));

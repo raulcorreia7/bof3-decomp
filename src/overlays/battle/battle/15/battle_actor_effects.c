@@ -51,7 +51,7 @@ MATCH static void Battle_EffectActivateMember(void) {
 
 /* func_800A84FC */
 MATCH static void Battle_EffectWaitPending(void) {
-    if (D_801463C2 == 0) {
+    if (g_Battle.pending_slot_flags == 0) {
         g_BattleState |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();
     }

@@ -392,7 +392,7 @@ MATCH static void Area_ColonyStartEvent2CSelection15(void) {
 /* func_801F43DC */
 MATCH static s32 Area_TestStepTrigger(s32 entry_x, s32 entry_y) {
     if ((g_GameArea.cell_type == 0) && (entry_y == TO_COORD(9) + COORD_HALF) && (((entry_x >> 0x10) - 27) < 2U) &&
-        (((u16)g_Game.members[0].pos.x.part.integer - 0x1B) < 2U)) {
+        (((u16)COORD_INT(g_Game.members[0].pos.x) - 0x1B) < 2U)) {
         Scene_StartEvent(0x14, 0x19);
         return 1;
     }

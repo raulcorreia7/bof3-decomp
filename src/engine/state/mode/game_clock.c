@@ -86,9 +86,9 @@ MATCH void Game_UpdateClock(void) {
 MATCH void Game_CameraOrbitByPad(void) {
     if ((g_PadStates[0].held & g_InputMasks[FIELD_INPUT_VIEW]) == 0) {
         if (g_AreaCameraAngle.vz >= ANGLE_45 + 1) {
-            D_80143BB1 = 0;
+            g_SysThreads[0].tail.game_entry.pad_29[0] = 0;
         } else if (g_AreaCameraAngle.vz < ANGLE_45) {
-            D_80143BB1 = 1;
+            g_SysThreads[0].tail.game_entry.pad_29[0] = 1;
         }
         {
             u16* counter = &g_SysThreads[0].tail.game_entry.substate;
@@ -145,7 +145,7 @@ MATCH void Game_EaseCameraToRest(void) {
     pos_y   = &g_AreaCameraAngle.vz;
     current = *pos_y;
     if (current != ANGLE_45) {
-        if (D_80143BB1 == 0) {
+        if (g_SysThreads[0].tail.game_entry.pad_29[0] == 0) {
             if (current >= ANGLE_45 + 1) {
                 mirror_y       = &D_801481DC;
                 mirror_y_value = *mirror_y;

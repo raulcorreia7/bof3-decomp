@@ -12,7 +12,6 @@
 
 extern u16      D_800E4C1E;
 extern u8       D_80144EC8[];
-extern u8       D_80145FD0;
 extern u8       D_80148660;
 /* D_801FE894 */
 /* D_801FE8D0 */

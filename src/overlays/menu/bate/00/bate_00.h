@@ -19,7 +19,6 @@ extern char          g_MenuStatFormat[];
 extern char          g_MenuExperienceFormat[];
 extern char          g_MenuExperienceBlank[];
 extern char          g_MenuZennyFormat[];
-extern s8            D_80148511;
 extern u8            D_80148656;
 extern s8            D_80148658;
 extern u8            D_8018E244;

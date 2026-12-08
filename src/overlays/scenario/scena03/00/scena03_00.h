@@ -77,15 +77,15 @@ extern u8       g_SceneWyndiaCellTriggers[];
 extern Callback g_SceneWyndiaCellHandlers[];
 
 /* The camera nudges of 270.c: step the scroll words by the table entry picked with the low bits of the facing counter. They differ only in table and mask. */
-#define SCENA03_NUDGE_SCROLL(table, mask)                     \
-    do {                                                      \
-        u16* scroll;                                          \
-        u16  dir;                                             \
-                                                              \
-        dir    = g_ScenarioState.timer & (mask);              \
-        scroll = (u16*)&g_Game.members[0].pos.z.part.integer; \
-        *scroll += (table)[dir] * 16;                         \
-        D_8014600E += (table)[dir] * 16;                      \
+#define SCENA03_NUDGE_SCROLL(table, mask)                   \
+    do {                                                    \
+        u16* scroll;                                        \
+        u16  dir;                                           \
+                                                            \
+        dir    = g_ScenarioState.timer & (mask);            \
+        scroll = (u16*)&COORD_INT(g_Game.members[0].pos.z); \
+        *scroll += (table)[dir] * 16;                       \
+        D_8014600E += (table)[dir] * 16;                    \
     } while (0)
 
 void Scene_ModeEnterArea(void);

@@ -894,7 +894,7 @@ MATCH void Menu_SaveAskNext(void) {
     panel_state  = &D_80148652;
     *panel_state = 0;
     if (D_801E60F0 == 2 || D_8014865C == -2) {
-        if (D_80143BB4 != 0 && D_801E6110 == 0) {
+        if (g_SysThreads[0].tail.game_entry.pad_29[3] != 0 && D_801E6110 == 0) {
             g_InputRepeatButtons = 0;
             g_InputRepeatDelay   = 0;
             D_8014865B           = 0;

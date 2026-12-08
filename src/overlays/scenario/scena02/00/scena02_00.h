@@ -5,7 +5,6 @@
 
 #include "overlays/scenario/scenario.h"
 
-extern u8                 D_801460FB;
 /* D_801FE26C */
 extern u8                 g_PartySlotSelection[];
 /* D_801FE274 */

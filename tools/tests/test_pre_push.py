@@ -55,12 +55,10 @@ def make_repo(tmp_path: Path, base: str) -> Path:
         '  "aliases":{},\n'
         '  "code_trampolines":[],\n'
         '  "data_only_overlays":[],\n'
-        '  "grown_globals":[],\n'
         '  "grown_struct_layouts":{},\n'
         '  "images":[],\n'
         '  "overlay_slots":{},\n'
         '  "schema":"bof3.port-manifest/v1",\n'
-        '  "schema_version":2,\n'
         '  "sdk_names":[]\n'
         "}\n"
     )

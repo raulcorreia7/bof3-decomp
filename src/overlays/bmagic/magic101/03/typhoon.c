@@ -174,11 +174,11 @@ MATCH static void BMagic_TyphoonSpiralGrow(void) {
     u8           timer;
 
     SELF(PartyMember)->param.timer += 8;
-    wave                       = ((rsin((g_FrameCount & 0x1F) << 7) << 5) >> 12) + 384;
-    effect                     = SELF(PartyMember);
-    effect->pos.z.part.integer = (u16)g_BattleEffectBattler->pos.z.part.integer + wave;
-    timer                      = effect->timer + 2;
-    effect->timer              = timer;
+    wave                     = ((rsin((g_FrameCount & 0x1F) << 7) << 5) >> 12) + 384;
+    effect                   = SELF(PartyMember);
+    COORD_INT(effect->pos.z) = (u16)COORD_INT(g_BattleEffectBattler->pos.z) + wave;
+    timer                    = effect->timer + 2;
+    effect->timer            = timer;
     if (timer == 16) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -193,11 +193,11 @@ MATCH static void BMagic_TyphoonSpiralHold(void) {
     u8           ticks_remaining;
 
     SELF(PartyMember)->param.timer += 8;
-    wave                       = ((rsin((g_FrameCount & 0x1F) << 7) << 5) >> 12) + 384;
-    effect                     = SELF(PartyMember);
-    effect->pos.z.part.integer = (u16)g_BattleEffectBattler->pos.z.part.integer + wave;
-    ticks_remaining            = effect->arg.count - 1;
-    effect->arg.count          = ticks_remaining;
+    wave                     = ((rsin((g_FrameCount & 0x1F) << 7) << 5) >> 12) + 384;
+    effect                   = SELF(PartyMember);
+    COORD_INT(effect->pos.z) = (u16)COORD_INT(g_BattleEffectBattler->pos.z) + wave;
+    ticks_remaining          = effect->arg.count - 1;
+    effect->arg.count        = ticks_remaining;
     if (ticks_remaining != 0) {
         return;
     }

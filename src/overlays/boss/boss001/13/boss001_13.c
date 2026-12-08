@@ -40,7 +40,7 @@ MATCH static void Boss_StartCharCollapse(void) {
 MATCH static void Boss_DropCharredBody(void) {
     s32 y;
 
-    if (D_801463BE == 0) {
+    if (g_Battle.work == 0) {
         y                                   = SELF(PartyMember)->pos.y.fixed + COORD_HALF;
         SELF(PartyMember)->pos.y.fixed      = y;
         COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, y);
@@ -108,8 +108,8 @@ MATCH static void Boss_StartCharTimer(void) {
     PartyMember* work;
 
     Battle_RequestEnemyScript(4);
-    work       = SELF(PartyMember);
-    D_801463BE = 0x3C;
+    work          = SELF(PartyMember);
+    g_Battle.work = 0x3C;
     work->header.step++;
 }
 
@@ -119,7 +119,7 @@ MATCH static void Boss_DropMoguBody(void) {
     u16           timer;
     s32           y;
 
-    counter  = &D_801463BE;
+    counter  = &g_Battle.work;
     timer    = *counter - 1;
     *counter = timer;
     if (timer == 0) {

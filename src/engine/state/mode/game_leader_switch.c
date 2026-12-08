@@ -255,7 +255,7 @@ MATCH void Game_LeaderSwitchPlaceMembers(void) {
         found:
             SELF(PartyMember)->pos.x.fixed = g_ScratchPad.cells.words[2];
             SELF(PartyMember)->pos.y.fixed = g_ScratchPad.cells.words[3];
-            SELF(PartyMember)->pos.z.part.integer =
+            COORD_INT(SELF(PartyMember)->pos.z) =
                 Area_HeightRead(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed);
             Script_Select(SELF(PartyMember)->facing);
         }
@@ -270,7 +270,7 @@ MATCH void Game_LeaderSwitchPlaceMembers(void) {
     if (dx < dy) {
         dx = dy;
     }
-    rise = g_Game.members[0].pos.z.part.integer;
+    rise = COORD_INT(g_Game.members[0].pos.z);
     rise -= g_AreaCameraHeight;
     divisor = dx >> 13;
     if (divisor != 0) {
