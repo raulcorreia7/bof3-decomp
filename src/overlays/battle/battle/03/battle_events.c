@@ -130,10 +130,10 @@ MATCH void Battle_ClearEventSlots(void) {
     u32 offset;
 
     for (index = 0u; index < 8u; index++) {
-        offset                                         = index * 12u;
-        ((volatile u8*)g_BattleEventSlots)[offset]     = 0u;
-        ((volatile u8*)g_BattleEventSlots + 1)[offset] = 0u;
-        ((s8*)&g_BattleEventSlots[0].value)[offset]    = 0;
+        offset                                      = index * 12u;
+        ((u8*)g_BattleEventSlots)[offset]           = 0u;
+        ((u8*)g_BattleEventSlots + 1)[offset]       = 0u;
+        ((s8*)&g_BattleEventSlots[0].value)[offset] = 0;
     }
 }
 
@@ -148,8 +148,7 @@ MATCH static u8 Battle_IsEventIdle(s8 event_type) {
     index = 0u;
     while (index < 8u) {
         offset = index * 12u;
-        if ((((volatile u8*)g_BattleEventSlots)[offset] != 0u) &&
-            (((volatile u8*)g_BattleEventSlots + 1)[offset] == (u8)event_type)) {
+        if ((((u8*)g_BattleEventSlots)[offset] != 0u) && (((u8*)g_BattleEventSlots + 1)[offset] == (u8)event_type)) {
             return false;
         }
         index += 1u;

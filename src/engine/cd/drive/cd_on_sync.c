@@ -9,8 +9,7 @@ MATCH void CD_OnSync(s32 status, u8* result) {
 
     do {
         /* The folded pair preserves the original GCC setup scheduling. */
-        i++;
-        i--;
+        FAKE_SCHED_NOOP(i++; i--);
         g_EmiStream.sync_result[i] = *result--;
     } while (i-- != 0);
 

@@ -125,6 +125,9 @@
     do {                   \
     } while (0)
 
+/* Dead scheduling no-op (e.g. x++; x--; or x += 0) needed by GCC 2.7.2; compiled out on host. */
+#define FAKE_SCHED_NOOP(stmt) stmt
+
 /* Unmatched/hand-written assembly inclusion for C source. */
 #if !defined(M2CTX)
 #ifndef ASM_DIR
@@ -184,7 +187,8 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define FAKE_OPAQUE(x)
 #define FAKE_USE(x)
 #define FAKE_CLOBBER(reg)
-#define FAKE_ORDER_FENCE() ((void)0)
+#define FAKE_ORDER_FENCE()    ((void)0)
+#define FAKE_SCHED_NOOP(stmt) ((void)0)
 
 #ifndef INCLUDE_ASM
 #define INCLUDE_ASM(NAME)

@@ -328,7 +328,7 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
         merged                          = merged | g_Battle.pending_status;
         g_Game.members[slot].chr.status = merged;
     } else {
-        GFX_PaletteFreeFadeTarget(&((volatile EnemyBattler*)g_BattleEnemies)[slot].header);
+        GFX_PaletteFreeFadeTarget(&((EnemyBattler*)g_BattleEnemies)[slot].header);
         merged                       = ENEMY_COMBATANT(slot).status | g_Battle.pending_status;
         ENEMY_COMBATANT(slot).status = merged;
     }
@@ -430,7 +430,7 @@ MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
         Battle_StartStatusFade(g_Game.members[battler_index].chr.status);
     } else {
         volatile u8* battler;
-        battler = (u8*)(&((volatile EnemyBattler*)g_BattleEnemies)[battler_index]);
+        battler = (u8*)(&((EnemyBattler*)g_BattleEnemies)[battler_index]);
         GFX_PaletteFreeFadeTarget(battler);
         saved_work                            = g_BattleWorkCell;
         ENEMY_COMBATANT(battler_index).status = status;

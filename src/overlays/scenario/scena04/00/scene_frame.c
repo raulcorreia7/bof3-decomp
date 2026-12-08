@@ -506,8 +506,7 @@ MATCH static void Scene_AddTaggedPrim(s32 x, s32 y, s32 depth, s32 size, u32 tag
         value += 1;
     }
     /* FAKE: keeps index in its own pseudo so the sum lands in a fresh register, as in Area_CellAddPrim. */
-    index++;
-    index--;
+    FAKE_SCHED_NOOP(index++; index--);
     cell = index;
     cell += value;
     seed = (s8)depth;

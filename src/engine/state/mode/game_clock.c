@@ -11,7 +11,7 @@ MATCH void Game_UpdateClock(void) {
 
     if (g_GameRequest != GAME_REQUEST_SCENE_CAMERA) {
         clock = &g_SaveData.play_clock;
-        if ((*(volatile u32*)clock & 0xFFFFFFu) != GAME_CLOCK_STOPPED) {
+        if ((*(u32*)clock & 0xFFFFFFu) != GAME_CLOCK_STOPPED) {
             if (++clock->thirtieths >= GAME_CLOCK_THIRTIETHS_PER_SECOND) {
                 clock->thirtieths = 0;
                 if (++clock->seconds >= GAME_CLOCK_SECONDS_PER_MINUTE) {
@@ -30,7 +30,7 @@ MATCH void Game_UpdateClock(void) {
             }
         }
         timer1 = &g_SaveData.celerity_timer;
-        if (*(volatile u32*)timer1 != 0u) {
+        if (*(u32*)timer1 != 0u) {
             next               = timer1->thirtieths - 1;
             timer1->thirtieths = next;
             if ((s8)next < 0) {
@@ -55,7 +55,7 @@ MATCH void Game_UpdateClock(void) {
             }
         }
         timer2 = &g_SaveData.bonebreak_timer;
-        if (*(volatile u32*)timer2 != 0u) {
+        if (*(u32*)timer2 != 0u) {
             next               = timer2->thirtieths - 1;
             timer2->thirtieths = next;
             if ((s8)next < 0) {

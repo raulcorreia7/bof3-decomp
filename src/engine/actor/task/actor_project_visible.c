@@ -26,8 +26,7 @@ MATCH void Actor_ProjectVisible(void) {
         dy++;
     }
     /* FAKE: keeps dx in its own pseudo so the x delta loads first, as in Area_CellAddPrim; pure C best 11 rows. */
-    dx++;
-    dx--;
+    FAKE_SCHED_NOOP(dx++; dx--);
     sum = dx + dy;
     /* FAKE: stops sched1 from sinking sum = dx + dy past the g_Self reload; pure C best 5 rows. */
     FAKE_ORDER_FENCE();

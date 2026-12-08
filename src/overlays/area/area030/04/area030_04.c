@@ -894,7 +894,7 @@ MATCH void Fishing_ActorInit(void) {
     volatile Actor* leader;
     volatile u8*    work;
 
-    leader = (volatile Actor*)&g_SpawnedActors[0];
+    leader = (Actor*)&g_SpawnedActors[0];
 
     SELF(FishingState)->active_flags   = leader->active_flags;
     SELF(FishingState)->saved_25       = leader->sheet_page;
@@ -929,7 +929,7 @@ MATCH void Fishing_ActorFollow(void) {
     Actor*          work;
     volatile Actor* leader;
 
-    leader = (volatile Actor*)&g_SpawnedActors[0];
+    leader = (Actor*)&g_SpawnedActors[0];
 
     if ((g_SpawnedActors[0].pos.z.part.integer <= 0) || (leader->header.mode == 0u)) {
         Actor_Clear();

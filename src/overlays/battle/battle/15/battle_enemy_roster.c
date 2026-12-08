@@ -35,7 +35,7 @@ MATCH static void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy
     volatile u8*  source;
     EnemyBattler* enemy;
 
-    source = (volatile u8*)Battle_FindActorEntry(encounter_index);
+    source = (u8*)Battle_FindActorEntry(encounter_index);
     if (source != NULL) {
         enemy            = &g_BattleEnemyBattlers[(u8)enemy_slot];
         *(Battler*)enemy = *(Battler*)source;
@@ -152,7 +152,7 @@ MATCH static PartyMember* Battle_FindActorEntry(u8 entry_id) {
         if (g_Actors[index & BYTE_MASK].vars[3] == BATTLE_ENTRY_TYPE &&
             g_Actors[index & BYTE_MASK].fish_row == entry_id) {
             /* FAKE: retail reads g_Actors as volatile u8[]. */
-            return (PartyMember*)(((volatile u8*)g_Actors) + offset);
+            return (PartyMember*)(((u8*)g_Actors) + offset);
         }
     }
     return NULL;

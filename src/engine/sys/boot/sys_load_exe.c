@@ -45,9 +45,6 @@ MATCH s32 SYS_LoadExe(const char* path) {
             CdControl(CdlSetloc, (u8*)&file, NULL);
             if (SYS_ReadCD(EMI_SECTOR_SIZE, g_SysSectorBuffer, sectors) == 0) {
                 g_LogoHeader = *(struct XF_HDR*)g_SysSectorBuffer;
-                /* FAKE: barrier orders word-copy ahead of CD call. */
-                FAKE_ORDER_FENCE();
-
                 CdIntToPos(CdPosToInt(&file.pos) + 1, &file.pos);
                 CdControlB(CdlSetloc, (u8*)&file, NULL);
 

@@ -148,10 +148,10 @@ MATCH static u8 Battle_PickTarget(void) {
         type = g_BattleMagicShuffleAbilities[RANDOM_MASK(0x1Fu)];
     }
 
-    targeting_flags                                   = g_Abilities[type].targeting_flags;
-    selected_type                                     = type;
-    g_Battle.action_id                                = selected_type;
-    *(u16*)(((*(volatile u8**)&g_Battle.action) + 2)) = selected_type;
+    targeting_flags                          = g_Abilities[type].targeting_flags;
+    selected_type                            = type;
+    g_Battle.action_id                       = selected_type;
+    *(u16*)(((*(u8**)&g_Battle.action) + 2)) = selected_type;
 
     if (targeting_flags & ABILITY_TARGET_FLAG_ALL) {
         if (targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) {

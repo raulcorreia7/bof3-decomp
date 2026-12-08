@@ -77,7 +77,7 @@ MATCH void Actor_ShatterSpinShards(void) {
 
     dest  = (u16*)SHATTER_WORK->shards;
     count = 0;
-    work  = (volatile u16*)&SHATTER_WORK->shards[0].pos.z;
+    work  = (u16*)&SHATTER_WORK->shards[0].pos.z;
     src   = (s16*)SELF(Actor)->script;
     for (;; work += 0x1C) {
         a                      = work[4];
