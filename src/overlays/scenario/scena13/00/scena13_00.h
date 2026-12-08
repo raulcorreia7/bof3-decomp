@@ -80,22 +80,27 @@ void Scene_RunElderFight(void);
 void Scene_RunDragnierExit(void);
 void Scene_ModeIdle(void);
 
-s8   Scene_Scenario13TestArriveTrigger(s32 x, s32 y);
-s8   Scene_Scenario13TestStepTrigger(s32 x, s32 y);
-void Scene_DispatchActor(Actor* entity);
-void Scene_AdvanceActor(Actor* entity);
-void Scene_BeginColonyTalk(void);
-void Scene_BeginDragnierReunion(void);
-void Scene_BeginElderEvent(void);
-void Scene_JoinPartyRyuAdultPecoMomo(void);
-void Party_SwapToRyuReiNina(void);
-void Scene_LoadPartyRyuAdult(void);
-void Party_RestoreSavedParty(void);
-void Scene_SetPartyRyuAdultMomoNinaAdult(void);
-void Party_ReplaceWithRyuReiGarr(void);
-void Scene_JoinRei(void);
-void Scene_JoinGarr(void);
-void Scene_ModeIdle_801FBEE8(void);
+s8              Scene_Scenario13TestArriveTrigger(s32 x, s32 y);
+s8              Scene_Scenario13TestStepTrigger(s32 x, s32 y);
+void            Scene_DispatchActor(Actor* entity);
+void            Scene_AdvanceActor(Actor* entity);
+void            Scene_BeginColonyTalk(void);
+void            Scene_BeginDragnierReunion(void);
+void            Scene_BeginElderEvent(void);
+void            Scene_JoinPartyRyuAdultPecoMomo(void);
+void            Party_SwapToRyuReiNina(void);
+void            Scene_LoadPartyRyuAdult(void);
+void            Party_RestoreSavedParty(void);
+void            Scene_SetPartyRyuAdultMomoNinaAdult(void);
+void            Party_ReplaceWithRyuReiGarr(void);
+void            Scene_JoinRei(void);
+void            Scene_JoinGarr(void);
+void            Scene_ModeIdle_801FBEE8(void);
+/* D_801FBFC8 */
+extern Callback g_Scenario13RunHandlers[];
+/* D_801FBFE8 */
+extern Callback g_Scenario13DispatchHandlers[];
+
 #endif
 
 /* The character whose party setup the Dragonier elder event selects. */

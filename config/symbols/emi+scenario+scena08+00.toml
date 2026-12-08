@@ -138,3 +138,5 @@ g_SceneSavedFacing = { addr = 0x801FEA70, source = "saved player facing or actor
 g_SceneSavedPosX = { addr = 0x801FEA74, source = "saved player X position or first companion actor slot during the Cedar Woods house scene" }
 g_SceneSavedPosY = { addr = 0x801FEA78, source = "saved player Y position or second companion actor slot during the Cedar Woods house scene" }
 g_SceneReunionOrder = { addr = 0x801FEA7C, source = "saved two-slot party battle order restored after the Cedar Woods reunion" }
+g_Scenario08RunHandlers = { addr = 0x801FE9CC, source = "The 7-entry run callback table of scenario 08: D_801CD4C0[8] points at it." }
+g_Scenario08DispatchHandlers = { addr = 0x801FE9E8, source = "The 1-entry dispatch callback table of scenario 08: D_801CD510[8] points at it." }

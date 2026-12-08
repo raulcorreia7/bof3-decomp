@@ -102,3 +102,5 @@ g_SceneRhapalaCells = { addr = 0x801FE478, source = "cell trigger coordinates in
 g_SceneRhapalaHooks = { addr = 0x801FE48C, source = "cell trigger callbacks paired with g_SceneRhapalaCells" }
 g_SceneSavedPartySize = { addr = 0x801FE4E4, source = "saved party size while Beyd fights solo in sparring" }
 g_SceneSavedBattleOrder = { addr = 0x801FE4EC, source = "saved battle order array while Beyd fights solo in sparring" }
+g_Scenario06RunHandlers = { addr = 0x801FE49C, source = "The 10-entry run callback table of scenario 06: D_801CD4C0[6] points at it." }
+g_Scenario06DispatchHandlers = { addr = 0x801FE4C4, source = "The 8-entry dispatch callback table of scenario 06: D_801CD510[6] points at it." }

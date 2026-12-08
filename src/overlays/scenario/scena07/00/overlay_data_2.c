@@ -50,9 +50,21 @@ SceneActorCallback g_SceneActorDispatch[5] ALIGNED(4)    = {(SceneActorCallback)
 /* D_801FDFA0 */
 u8                 g_ScenePositions[8] ALIGNED(4)        = {0x55, 0x25, 0x3D, 0x01, 0x02, 0x00, 0x00, 0x00};
 /* D_801FDFA8 */
-Callback           g_ScenePositionDispatch[5] ALIGNED(4) = {
-    (Callback)Scene_BeginAngelTower, (Callback)Scene_SetPartyRyuYoungNinaYoungMomo,
-    (Callback)Scene_SetPartyRyuYoungNinaYoungGarr, (Callback)Party_RemoveThirdMember, (Callback)Party_RemoveCompanions};
+Callback           g_ScenePositionDispatch[1] ALIGNED(4) = {
+    (Callback)Scene_BeginAngelTower,
+};
+
+/* D_801FDFAC */
+Callback g_Scenario07RunHandlers[2] = {
+    Scene_SetPartyRyuYoungNinaYoungMomo,
+    Scene_SetPartyRyuYoungNinaYoungGarr,
+};
+
+/* D_801FDFB4 */
+Callback g_Scenario07DispatchHandlers[2] = {
+    Party_RemoveThirdMember,
+    Party_RemoveCompanions,
+};
 /* D_801FDFBC */
 Scena07Burst* g_SceneBurstRecord       ALIGNED(4) = NULL;
 /* D_801FDFC0 */

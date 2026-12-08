@@ -185,4 +185,9 @@ void Party_JoinRei(void);
 void Scene_RemoveRei(void);
 void Scene_RemoveReiTeepo(void);
 
+/* D_801FE370 */
+extern Callback g_Scenario02RunHandlers[];
+/* D_801FE374 */
+extern Callback g_Scenario02DispatchHandlers[];
+
 #endif

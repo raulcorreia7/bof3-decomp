@@ -5,9 +5,20 @@ SceneActorCallback g_SceneActorDispatch[1] ALIGNED(4)    = {(SceneActorCallback)
 /* D_801FA228 */
 u8                 g_ScenePositions[8] ALIGNED(4)        = {0x30, 0x83, 0x06, 0x05, 0x02, 0x00, 0x00, 0x00};
 /* D_801FA230 */
-Callback           g_ScenePositionDispatch[4] ALIGNED(4) = {
-    (Callback)Scene_BeginRocketLaunch, (Callback)Party_ResetToRyuNinaYoung,
-    (Callback)Scene_SetPartyRyuYoungNinaYoungMomo, (Callback)Scene_ModeIdle_801FA178};
+Callback           g_ScenePositionDispatch[1] ALIGNED(4) = {
+    (Callback)Scene_BeginRocketLaunch,
+};
+
+/* D_801FA234 */
+Callback g_Scenario04RunHandlers[2] = {
+    Party_ResetToRyuNinaYoung,
+    Scene_SetPartyRyuYoungNinaYoungMomo,
+};
+
+/* D_801FA23C */
+Callback g_Scenario04DispatchHandlers[1] = {
+    Scene_ModeIdle_801FA178,
+};
 /* D_801FA240 */
 ScenePathPoint             g_SceneLaserCorners[8] ALIGNED(4) = {{0}};
 /* D_801FA2C0 */

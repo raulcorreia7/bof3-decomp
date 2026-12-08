@@ -97,3 +97,5 @@ g_SceneActorDispatch = { addr = 0x801FD1EC, source = "scenario actor dispatch ta
 g_SceneTriggerCells = { addr = 0x801FD228, source = "Area cell trigger coordinates checked by Scenario 12." }
 g_SceneTriggerHandlers = { addr = 0x801FD23C, source = "Cell trigger callbacks matched to the Scenario 12 cell table." }
 g_SceneBoostCounter = { addr = 0x801FD288, source = "Black Ship boost counter state holding tick rate, sub-frames, and count." }
+g_Scenario12RunHandlers = { addr = 0x801FD24C, source = "The 10-entry run callback table of scenario 12: D_801CD4C0[12] points at it." }
+g_Scenario12DispatchHandlers = { addr = 0x801FD274, source = "The 5-entry dispatch callback table of scenario 12: D_801CD510[12] points at it." }

@@ -109,3 +109,5 @@ g_SceneActorDispatch = { addr = 0x801FE434, source = "scenario actor dispatch ta
 g_SceneTriggerCells = { addr = 0x801FE474, source = "Area cell trigger coordinates checked by Scenario 9." }
 g_SceneTriggerHandlers = { addr = 0x801FE4BC, source = "Cell trigger callbacks matched to the Scenario 9 cell table." }
 g_SceneCameraActorSlot = { addr = 0x801FE554, source = "Active spawned actor slot for the Angel Tower camera sequence." }
+g_Scenario09RunHandlers = { addr = 0x801FE4F4, source = "The 14-entry run callback table of scenario 09: D_801CD4C0[9] points at it." }
+g_Scenario09DispatchHandlers = { addr = 0x801FE52C, source = "The 10-entry dispatch callback table of scenario 09: D_801CD510[9] points at it." }

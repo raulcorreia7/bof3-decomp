@@ -24,18 +24,24 @@ ActorMovementCallback g_SceneJumpCallbacks[3] ALIGNED(4) = {(ActorMovementCallba
 /* D_801FE478 */
 u8                    g_SceneRhapalaCells[20] ALIGNED(4) = {0x4D, 0x5D, 0x34, 0x01, 0x02, 0x4D, 0x5E, 0x34, 0x01, 0x02,
                                                             0x4D, 0x5D, 0x2E, 0x01, 0x02, 0x4D, 0x74, 0x06, 0x01, 0x02};
-s8 (*g_SceneRhapalaHooks[22])(void) ALIGNED(4)           = {
-    (s8 (*)(void))(void (*)(void))Scene_CheckFlameChrysm,  (s8 (*)(void))(void (*)(void))Scene_ModeIdle_801FDE2C,
-    (s8 (*)(void))(void (*)(void))Scene_TriggerGenerator,  (s8 (*)(void))(void (*)(void))Scene_TriggerBeacon,
-    (s8 (*)(void))(void (*)(void))Party_LoadRyuMomo,       (s8 (*)(void))(void (*)(void))Party_LoadMomo,
-    (s8 (*)(void))(void (*)(void))Party_LoadNinaYoung,     (s8 (*)(void))(void (*)(void))Party_LoadNinaMomo,
-    (s8 (*)(void))(void (*)(void))Party_JoinMomo,          (s8 (*)(void))(void (*)(void))Party_JoinPeco,
-    (s8 (*)(void))(void (*)(void))Scene_JoinNina,          (s8 (*)(void))(void (*)(void))Party_LoadGarr,
-    (s8 (*)(void))(void (*)(void))Scene_JoinNina_801FE1D4, (s8 (*)(void))(void (*)(void))Party_LoadNinaGarr,
-    (s8 (*)(void))(void (*)(void))Scene_RemoveRyuGarr,     (s8 (*)(void))(void (*)(void))Scene_RemoveRyuMomo,
-    (s8 (*)(void))(void (*)(void))Scene_RemoveRyuPeco,     (s8 (*)(void))(void (*)(void))Scene_RemoveGarr,
-    (s8 (*)(void))(void (*)(void))Scene_RemovePeco,        (s8 (*)(void))(void (*)(void))Scene_RemovePecoGarr,
-    (s8 (*)(void))(void (*)(void))Scene_RemoveMomo,        (s8 (*)(void))(void (*)(void))Scene_RemoveMomoPeco};
+s8 (*g_SceneRhapalaHooks[4])(void) ALIGNED(4)            = {
+    (s8 (*)(void))(void (*)(void))Scene_CheckFlameChrysm,
+    (s8 (*)(void))(void (*)(void))Scene_ModeIdle_801FDE2C,
+    (s8 (*)(void))(void (*)(void))Scene_TriggerGenerator,
+    (s8 (*)(void))(void (*)(void))Scene_TriggerBeacon,
+};
+
+/* D_801FE49C */
+Callback g_Scenario06RunHandlers[10] = {
+    Party_LoadRyuMomo, Party_LoadMomo, Party_LoadNinaYoung, Party_LoadNinaMomo,      Party_JoinMomo,
+    Party_JoinPeco,    Scene_JoinNina, Party_LoadGarr,      Scene_JoinNina_801FE1D4, Party_LoadNinaGarr,
+};
+
+/* D_801FE4C4 */
+Callback g_Scenario06DispatchHandlers[8] = {
+    Scene_RemoveRyuGarr, Scene_RemoveRyuMomo,  Scene_RemoveRyuPeco, Scene_RemoveGarr,
+    Scene_RemovePeco,    Scene_RemovePecoGarr, Scene_RemoveMomo,    Scene_RemoveMomoPeco,
+};
 /* D_801FE4E4 */
 u8 g_SceneSavedPartySize ALIGNED(4)                            = 0x00;
 static u8                s_gap_801FE4E8[4]                     = {0x00, 0x00, 0x00, 0x00};

@@ -102,4 +102,9 @@ void Scene_RemoveMomoPeco(void);
 void Scene_ModeRun(void);
 s8   Scene_StepJumpMove(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
 
+/* D_801FE49C */
+extern Callback g_Scenario06RunHandlers[];
+/* D_801FE4C4 */
+extern Callback g_Scenario06DispatchHandlers[];
+
 #endif

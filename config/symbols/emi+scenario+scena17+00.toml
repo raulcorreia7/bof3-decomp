@@ -73,3 +73,5 @@ g_SceneSaveMenuStepHandlers = { addr = 0x801F9DBC, source = "table Scene_RunSave
 g_EndingRollLine = { addr = 0x801F9DD0, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: first visible line" }
 g_EndingRollScroll = { addr = 0x801F9DD4, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: pixel offset within the line" }
 g_EndingInputPressed = { addr = 0x801F9DD8, source = "Set when the player presses confirm during the epilogue emblem hold." }
+g_Scenario17RunHandlers = { addr = 0x801F9DC8, source = "The 1-entry run callback table of scenario 17: D_801CD4C0[17] points at it." }
+g_Scenario17DispatchHandlers = { addr = 0x801F9DCC, source = "The 1-entry dispatch callback table of scenario 17: D_801CD510[17] points at it." }

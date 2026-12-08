@@ -103,3 +103,5 @@ g_SceneDockMessages = { addr = 0x801FE974, source = "Area message ids paired wit
 g_SceneActorDispatch = { addr = 0x801FE97C, source = "scenario actor dispatch table" }
 g_SceneCameraActorSlot = { addr = 0x801FE9D8, source = "Active spawned actor slot for Scenario 10 camera and UI sequences." }
 g_SceneCameraShaking = { addr = 0x801FE9DC, source = "Flag enabling vertical camera shake during boat and cave cutscenes." }
+g_Scenario10RunHandlers = { addr = 0x801FE9B0, source = "The 6-entry run callback table of scenario 10: D_801CD4C0[10] points at it." }
+g_Scenario10DispatchHandlers = { addr = 0x801FE9C8, source = "The 4-entry dispatch callback table of scenario 10: D_801CD510[10] points at it." }

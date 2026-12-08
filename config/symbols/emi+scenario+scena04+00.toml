@@ -87,3 +87,5 @@ g_SceneRayFifthStartZ = { addr = 0x801FA348, source = "fifth tower laser ray sta
 g_SceneRayFifthEndX = { addr = 0x801FA350, source = "fifth tower laser ray end X coordinate" }
 g_SceneRayFifthEndY = { addr = 0x801FA354, source = "fifth tower laser ray end Y coordinate" }
 g_SceneRayFifthEndZ = { addr = 0x801FA358, source = "fifth tower laser ray end Z coordinate" }
+g_Scenario04RunHandlers = { addr = 0x801FA234, source = "The 2-entry run callback table of scenario 04: D_801CD4C0[4] points at it." }
+g_Scenario04DispatchHandlers = { addr = 0x801FA23C, source = "The 1-entry dispatch callback table of scenario 04: D_801CD510[4] points at it." }
