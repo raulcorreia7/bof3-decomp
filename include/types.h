@@ -18,7 +18,7 @@
 #define DECOMP_STATIC_ASSERT(name, condition) typedef char DECOMP_JOIN(static_assertion_, name)[(condition) ? 1 : -1]
 
 /* Pointer-bearing structs grow on 64-bit hosts, so PS1 layout assertions only fire under TARGET_PSX. */
-#if (defined(TARGET_PSX) && TARGET_PSX) || (!defined(TARGET_PSX) && defined(MATCHING) && MATCHING)
+#if (defined(TARGET_PSX) && TARGET_PSX) || (!defined(TARGET_PSX) && defined(MATCHING) && MATCHING) || defined(__mips__)
 #define ASSERT_SIZE(type, expected_size) DECOMP_STATIC_ASSERT(type, sizeof(type) == (expected_size))
 
 /* PsyQ 3.7's <stddef.h> shadows the compiler's and does not define offsetof. */
@@ -30,7 +30,13 @@
 #else
 #define ASSERT_SIZE(type, expected_size) DECOMP_STATIC_ASSERT(type, 1)
 
-#define DECOMP_OFFSETOF(type, member)    ((size_t)&((type*)0)->member)
+#ifdef offsetof
+#define DECOMP_OFFSETOF(type, member) offsetof(type, member)
+#elif defined(__GNUC__) || defined(__clang__)
+#define DECOMP_OFFSETOF(type, member) __builtin_offsetof(type, member)
+#else
+#define DECOMP_OFFSETOF(type, member) ((size_t)&((type*)0)->member)
+#endif
 
 #define ASSERT_OFFSET(type, member, expected_offset)                          \
     DECOMP_STATIC_ASSERT(DECOMP_JOIN(type, DECOMP_JOIN(_offset_, member)), 1)
@@ -48,34 +54,64 @@ typedef signed int bool;
 #endif
 
 /* clang-format off */
-/* The SDK declares its 32-bit values as long. s32 and u32 are long wherever long is 32 bits
- * (PS1, i686), so they are the SDK's type; elsewhere they stay 32 bits wide as int. */
-#if defined(__mips__) || (defined(__SIZEOF_LONG__) && __SIZEOF_LONG__ == 4)
-typedef signed long        s32;
-typedef unsigned long      u32;
-#else
-typedef signed int         s32;
-typedef unsigned int       u32;
-#endif
-
+#if (defined(TARGET_PSX) && TARGET_PSX) || (!defined(TARGET_PSX) && defined(MATCHING) && MATCHING) || defined(__mips__)
+/* PS1 MIPS GCC 2.7.2 / PsyQ 3.7 ABI: 32-bit SDK integers and pointer-sized integers are long. */
 typedef signed char        s8;
 typedef signed short       s16;
+typedef signed long        s32;
 typedef signed long long   s64;
 
 typedef unsigned char      u8;
 typedef unsigned short     u16;
+typedef unsigned long      u32;
 typedef unsigned long long u64;
+
+typedef signed long        sptr;
+typedef unsigned long      uptr;
+#elif defined(__INT8_TYPE__) && defined(__UINTPTR_TYPE__)
+/* GCC and Clang predefine exact-width types without pulling in glibc <stdint.h> / <gnu/stubs-32.h>. */
+typedef __INT8_TYPE__      s8;
+typedef __INT16_TYPE__     s16;
+typedef __INT32_TYPE__     s32;
+typedef __INT64_TYPE__     s64;
+
+typedef __UINT8_TYPE__     u8;
+typedef __UINT16_TYPE__    u16;
+typedef __UINT32_TYPE__    u32;
+typedef __UINT64_TYPE__    u64;
+
+typedef __INTPTR_TYPE__    sptr;
+typedef __UINTPTR_TYPE__   uptr;
+#else
+/* Fallback for compilers without predefined width macros (such as MSVC). */
+#include <stdint.h>
+typedef int8_t             s8;
+typedef int16_t            s16;
+typedef int32_t            s32;
+typedef int64_t            s64;
+
+typedef uint8_t            u8;
+typedef uint16_t           u16;
+typedef uint32_t           u32;
+typedef uint64_t           u64;
+
+typedef intptr_t           sptr;
+typedef uintptr_t          uptr;
+#endif
 
 typedef float              f32;
 typedef double             f64;
+/* clang-format on */
 
-/* Pointer-sized integers: 32-bit on PS1/i686 (matching s32/u32), 64-bit on 64-bit hosts. */
-#if defined(_WIN64)
-typedef s64 sptr;
-typedef u64 uptr;
-#else
-typedef signed long   sptr;
-typedef unsigned long uptr;
-#endif
+DECOMP_STATIC_ASSERT(s8_width, sizeof(s8) == 1);
+DECOMP_STATIC_ASSERT(s16_width, sizeof(s16) == 2);
+DECOMP_STATIC_ASSERT(s32_width, sizeof(s32) == 4);
+DECOMP_STATIC_ASSERT(s64_width, sizeof(s64) == 8);
+DECOMP_STATIC_ASSERT(u8_width, sizeof(u8) == 1);
+DECOMP_STATIC_ASSERT(u16_width, sizeof(u16) == 2);
+DECOMP_STATIC_ASSERT(u32_width, sizeof(u32) == 4);
+DECOMP_STATIC_ASSERT(u64_width, sizeof(u64) == 8);
+DECOMP_STATIC_ASSERT(sptr_width, sizeof(sptr) == sizeof(void*));
+DECOMP_STATIC_ASSERT(uptr_width, sizeof(uptr) == sizeof(void*));
 
 #endif

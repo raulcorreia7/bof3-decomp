@@ -73,7 +73,7 @@ MATCH void Fairy_SetLabelRoomType8(u8 source_index, u8 task_index, u8 record_typ
 
     SELF(Actor)->vars[3] = 1;
 
-    elapsed = g_BattleCount - g_FairyJobs[source_index].progress_anchor;
+    elapsed = g_SaveData.battle_count - g_FairyJobs[source_index].progress_anchor;
     if (elapsed < 20) {
         bucket = 0;
     } else if (elapsed < 40) {
@@ -168,7 +168,7 @@ MATCH static s32 Fairy_ShowPlayRecordMessage(void) {
     fmt  = D_801EEC44;
     TEXT_Format(dest, fmt, g_PlayClock.hours);
     TEXT_Format(dest + 0x20, fmt, g_PlayClock.minutes);
-    TEXT_Format(dest + 0x40, fmt, g_BattleCount);
+    TEXT_Format(dest + 0x40, fmt, g_SaveData.battle_count);
     TEXT_Format(dest + 0x60, fmt, D_80145030);
     MESSAGE_START_WAIT(MSG_AREA175_PLAY_RECORD_INTRO);
     return 0;
@@ -360,7 +360,7 @@ MATCH void Fairy_GrantGift(void) {
     u32       elapsed;
 
     memcpy(buf, g_FairyGifts, sizeof(buf));
-    elapsed = g_BattleCount - g_FairyJobs[g_SceneEventState.selection].progress_anchor;
+    elapsed = g_SaveData.battle_count - g_FairyJobs[g_SceneEventState.selection].progress_anchor;
     for (i = 0; i < 20; i++) {
         if (elapsed < buf[i].num_battles) {
             break;
@@ -379,7 +379,7 @@ MATCH void Fairy_GrantGift(void) {
         if (!(Item_Add(buf[i].item_type, buf[i].item_index, 1, 0) & BYTE_MASK)) {
             FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
         } else {
-            g_FairyJobs[g_SceneEventState.selection].progress_anchor = g_BattleCount;
+            g_FairyJobs[g_SceneEventState.selection].progress_anchor = g_SaveData.battle_count;
         }
     }
     g_GameStateIndex = GAME_REQUEST_MESSAGE;
@@ -433,7 +433,7 @@ MATCH void Fairy_RollExploreReward(void) {
     state = g_FairyJobs[*edp].record_state;
     if (state == 3) {
         UI_MessageStartArea(MSG_AREA175_EXPLORE_FOUND_NOTHING);
-        g_FairyJobs[*edp].progress_anchor = g_BattleCount;
+        g_FairyJobs[*edp].progress_anchor = g_SaveData.battle_count;
         /* FAKE: retail keeps this arm's anchor stamp in place; the barrier
         * stops the cross-jump that merges it into the state-2 tail. */
         FAKE_BARRIER();
@@ -472,7 +472,7 @@ MATCH void Fairy_RollExploreReward(void) {
             D_801490E4[0] = 0;
             UI_MessageStartArea(MSG_AREA175_EXPLORE_FOUND_ITEM);
             edp_tail                                                   = &g_SceneEventState.selection;
-            g_FairyJobs[*edp_tail].progress_anchor                     = g_BattleCount;
+            g_FairyJobs[*edp_tail].progress_anchor                     = g_SaveData.battle_count;
             /* FAKE: retail reloads the index through the materialized pointer. */
             g_FairyJobs[*FAKE_VOLATILE_PTR(u8, edp_tail)].record_state = 0;
             ((Actor*)FAIRY_VILLAGE_ACTIVE_UI)->message_id              = 0x51;

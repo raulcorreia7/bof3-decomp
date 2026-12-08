@@ -34,7 +34,7 @@
  * that maps PS1 memory elsewhere defines PSX_ADDR before including this header.
  * Only MEM_PTR (and so MEM, KERNEL_RAM, SP_PTR, SP_REF, HW_REF) calls it. */
 #ifndef PSX_ADDR
-#define PSX_ADDR(address) (address)
+#define PSX_ADDR(address) ((uptr)(address))
 #endif
 
 /* Address conversion: no memory access occurs. The address is a PS1 absolute
@@ -92,7 +92,7 @@ extern struct Self* volatile g_Self;
 extern struct Self* g_Self;
 #endif
 #else
-#define g_Self MEM(struct Self*, SCRATCH_PAD + 0x44u)
+#define g_Self (g_ScratchPad.self)
 #endif
 
 /* The running record viewed as a Type record. */

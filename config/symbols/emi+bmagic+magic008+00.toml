@@ -7,7 +7,7 @@ Battle_ClearCellPaletteEntry = { addr = 0x800AFAB8, type = "func", source = "Zer
 Battle_CopyCellPalette = { addr = 0x800AFB48, type = "func", source = "Copies the palette rows of the battle sprite cell into the second palette bank and returns the value the effect keeps in unk_27, from the row divisor. battle/15 owns the body." }
 Battle_PlayActiveBattlerSE = { addr = 0x800AFC98, type = "func", source = "Plays the active battler's SEs: a party member's two effect SEs, or the enemy SE and selection voice.", alias = true }
 g_BattleStatChangeStats = { addr = 0x800B6BF0, source = "The stat multiplier each variant of the stat change effect changes (0 defense, 1 agility, 2 power, 3 intelligence); BMagic_SkillStrikeSpawnFollowUp passes the one its variant selects to Battle_TryStatChange. battle/15 owns the table." }
-g_BattleTargetSelector = { addr = 0x80146384, alias = true, source = "Target of the current action; the target_selector member of g_Battle." }
+g_BattleTargetSelector = { addr = 0x80146384, alias = true, source = "Target of the current action; the target_selector member of g_Battle.", field = "g_Battle.target_selector" }
 Battle_SlotIsBlocked = { addr = 0x801DB524, alias = true, source = "Tells whether a battler slot can not be selected." }
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", source = "Integrates the effect velocity pairs the effect steps read; battle/03 owns the body." }
 Battle_RequestScriptForEnemy = { addr = 0x801E257C, alias = true }

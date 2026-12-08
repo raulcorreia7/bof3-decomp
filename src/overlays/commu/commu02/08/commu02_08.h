@@ -7,9 +7,7 @@
 #include "shared/etc.h"
 #include <stdio.h>
 
-#define FAIRY_WORD_PHRASE_TEXT(idx)                                                                \
-    FAKE_PSX_EXPR((u8*)AREA_MESSAGE_TABLE + MEM(u16, (u32)AREA_MESSAGE_TABLE + (256 + (idx)) * 2), \
-                  (u8*)AREA_MESSAGE_TABLE + AREA_MESSAGE_TABLE->offsets[256 + (idx)])
+#define FAIRY_WORD_PHRASE_TEXT(idx) ((u8*)AREA_MESSAGE_TABLE + MEM(u16, PSX_ARENA_TEXT + (256 + (idx)) * 2))
 
 extern u8 D_801457E8[][5];
 /* g_EmiOverlayHeader */

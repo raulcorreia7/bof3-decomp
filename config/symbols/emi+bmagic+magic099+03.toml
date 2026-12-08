@@ -1,5 +1,5 @@
 ["emi/bmagic/magic099/03"]
-g_ScratchPadVectorHalves = { addr = 0x1F800014, type = "s16", alias = true, source = "ScratchPad.vectors read as signed halfwords: the four projected SVECTORs RotTransPers4 writes." }
+g_ScratchPadVectorHalves = { addr = 0x1F800014, type = "s16", alias = true, source = "ScratchPad.vectors read as signed halfwords: the four projected SVECTORs RotTransPers4 writes.", field = "g_ScratchPad.vectors" }
 Battle_ApplyDamageFlags = { addr = 0x800A9610, type = "func", source = "Applies the damage flags to the selected battlers." }
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
 Battle_RescaleStats = { addr = 0x800A9BD8, alias = true, source = "Rescales one battler's stats." }

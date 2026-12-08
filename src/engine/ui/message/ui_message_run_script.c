@@ -156,7 +156,7 @@ MATCH void UI_MessageRunScript(void) {
                 CHAN_CURSOR(chan) = p;
                 CHAN_RETURN(chan) = p;
                 v                 = *g_UIMessageState.cursor;
-                base8 = FAKE_PSX_EXPR(base8 + SLUS_LOAD_ADDRESS, MEM_PTR(u8, (u32)(uptr)base8 + SLUS_LOAD_ADDRESS));
+                base8             = MEM_PTR(u8, (u32)(uptr)base8 + SLUS_LOAD_ADDRESS);
                 CHAN_CURSOR(chan) = base8;
                 CHAN_CURSOR(chan) = base8 + HALF_AT(g_UIMessageState.cursor, v * 2);
                 chan[3]           = 0x11;

@@ -8,18 +8,16 @@ MATCH void Battle_UpdateExamineCommand(void) {
 
 /* func_800980E4 */
 MATCH static void Battle_StartExamineTarget(void) {
-    u8  result;
-    u8* game_ram;
+    u8 result;
 
     result                            = Battle_TargetNext(3);
     g_BattleActorTurn->command.target = result;
 
     Battle_SetTextActionName(2, 0);
 
-    g_Battle.selection_latch                          = 1;
-    g_InputRepeatButtons                              = 0;
-    game_ram                                          = FAKE_PSX_EXPR((u8*)(u8*)(PARTY_STATE_PTR), (volatile u8*)NULL);
-    FAKE_PSX_EXPR(game_ram[0x62E3], g_Battle.ui_step) = (FAKE_PSX_EXPR(game_ram[0x62E3], g_Battle.ui_step) + 1u);
+    g_Battle.selection_latch = 1;
+    g_InputRepeatButtons     = 0;
+    g_Battle.ui_step         = (g_Battle.ui_step + 1u);
 }
 
 /* func_80098144 */

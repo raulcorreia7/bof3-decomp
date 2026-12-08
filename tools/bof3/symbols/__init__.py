@@ -12,7 +12,7 @@ SPLIT = f"{CONFIG}/symbols"
 
 _NAME = re.compile(r"^[A-Za-z_]\w*$")
 _TYPE = re.compile(r"^[A-Za-z_][\w*]*$")
-_KEYS = ("addr", "type", "size", "source", "alias")
+_KEYS = ("addr", "type", "size", "source", "alias", "field")
 
 
 class LinkError(Exception):
@@ -28,6 +28,7 @@ class Entry(NamedTuple):
     size: int = 0
     source: str = ""
     alias: bool = False
+    field: str = ""
 
     @property
     def attributes(self) -> str:
@@ -90,7 +91,13 @@ def _entry(target: str, name: str, value: object) -> Entry:
     alias = value.get("alias", False)
     if not isinstance(alias, bool):
         raise bad("`alias` is not true or false", "Write `alias = true`.")
-    return Entry(name, addr, type_, size, source, alias)
+    field = value.get("field", "")
+    if not isinstance(field, str) or '"' in field or "\n" in field:
+        raise bad(
+            "`field` is not a one-line C field expression",
+            'Write `field = "g_UIPanelTasks[0].pos.vx"`.',
+        )
+    return Entry(name, addr, type_, size, source, alias, field)
 
 
 def overlaps(target: str, entries: list[Entry]) -> list[str]:

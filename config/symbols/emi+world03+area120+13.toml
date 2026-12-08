@@ -1,5 +1,5 @@
 ["emi/world03/area120/13"]
-g_GameEntryStateWord = { addr = 0x80143B90, alias = true, source = "The game entry state word (0x80143B90); func_801F3B28 tests it against 0x50005." }
+g_GameEntryStateWord = { addr = 0x80143B90, alias = true, source = "The game entry state word (0x80143B90); func_801F3B28 tests it against 0x50005.", field = "g_SysThreads[0].tail.game_entry.state" }
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "The switch table of func_801F36B0: 5 jump targets of its jr dispatch." }
 Area_GaistSparksUpdate = { addr = 0x801F2C18, type = "func", source = "Dispatches the spark effect's mode routines; port routine at the same address as evidence" }

@@ -23,7 +23,7 @@ typedef struct SndXAState {
     u16    pad_16;            /* 0x16 */
     u8     cd_result[8];      /* 0x18 - g_SndXACDResult */
     s8     stop_requested;    /* 0x20 - g_SndXAStopRequested */
-    u8     emi_service_state; /* 0x21 - g_EmiServiceState */
+    s8     emi_service_state; /* 0x21 - g_EmiServiceState */
     s8     sync_result;       /* 0x22 - g_SndXASyncResult */
     u8     unk_23;            /* 0x23 - D_8014682F */
     u8     cd_volume;         /* 0x24 - g_SndCDVolume */

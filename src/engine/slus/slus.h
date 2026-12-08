@@ -342,15 +342,11 @@ FAKE_ALIAS_DECL(volatile u16 g_EmiEntryType);
 FAKE_ALIAS_DECL(volatile u32 g_EmiRingBase);
 /* D_8014646C */
 FAKE_ALIAS_DECL(u32 g_EmiStep);
-/* D_80146474 */
-FAKE_ALIAS_DECL(s32 g_EmiUploadBytesLeft);
 FAKE_ALIAS_DECL(volatile u32 D_80146478);
 /* D_80146480 */
 FAKE_ALIAS_DECL(volatile u8 g_EmiReadStatus);
 /* D_80146481 */
 FAKE_ALIAS_DECL(volatile u8 g_EmiNextSlot);
-/* D_80146482 */
-FAKE_ALIAS_DECL(u8 g_EmiUploadBank);
 /* D_80146483 */
 FAKE_ALIAS_DECL(u8 g_EmiEntryBank);
 FAKE_ALIAS_DECL(volatile u8 D_80146484);
@@ -360,207 +356,108 @@ FAKE_ALIAS_DECL(volatile u8 D_80146486);
 FAKE_ALIAS_DECL(s8 g_EmiRingIndex);
 /* D_80146489 */
 FAKE_ALIAS_DECL(s8 g_EmiRingSlot);
-/* D_8014648A */
-FAKE_ALIAS_DECL(s8 g_CDState);
-FAKE_ALIAS_DECL(s8 D_8014648B);
-/* D_8014648C */
-FAKE_ALIAS_DECL(s32 g_CDSyncStatus);
-/* D_80146492 */
-/* D_80146498 */
-FAKE_ALIAS_DECL(u8 g_EmiSyncResult[]);
 /* D_801464A0 */
-extern volatile u8           g_EmiRingStates[];
+FAKE_ALIAS_DECL(volatile u8 g_EmiRingStates[]);
 /* D_80146678 */
-extern u32                   g_EmiSlotSectors[];
+FAKE_ALIAS_DECL(u32 g_EmiSlotSectors[]);
 /* D_8014677C */
 extern EMIBank               g_EmiBanks[SND_BANK_COUNT];
 /* D_80146780 */
 extern volatile EMIAudioLink g_EmiBankLinks[];
-/* FAKE: retail stores each bank field through its own symbol, one lui per store, and only SND_SetBankLayout does; the g_EmiBanks, g_SndBankHeaders and g_SndBankSequences views share one lui and give 0x314 bytes, not 0x31C. */
-/* D_80146784 */
-extern u8*                   g_EmiBank0SERecords;
-/* D_80146788 */
-extern u32                   g_EmiBank0SequenceBuffer[];
-/* D_8014678C */
-extern s16                   g_EmiBank0VABId;
-/* D_80146790 */
-extern s32                   g_EmiBank1SPUAddress;
-/* D_80146794 */
-extern s32                   g_EmiBank1VABHeader;
-/* D_80146798 */
-extern u8*                   g_EmiBank1SERecords;
-/* D_8014679C */
-extern s32                   g_EmiBank1SequenceBuffer;
-/* D_801467A0 */
-extern u16                   g_EmiBank1VABId;
-/* D_801467A4 */
-extern s32                   g_EmiBank2SPUAddress;
-/* D_801467A8 */
-extern s32                   g_EmiBank2VABHeader;
-/* D_801467AC */
-extern u8*                   g_EmiBank2SERecords;
-/* D_801467B0 */
-extern s32                   g_EmiBank2SequenceBuffer;
-/* D_801467B4 */
-extern u16                   g_EmiBank2VABId;
-/* D_801467B8 */
-extern s32                   g_EmiBank3SPUAddress;
-/* D_801467BC */
-extern s32                   g_EmiBank3VABHeader;
-/* D_801467C0 */
-extern u8*                   g_EmiBank3SERecords;
-/* D_801467C4 */
-extern s32                   g_EmiBank3SequenceBuffer;
-/* D_801467C8 */
-extern u16                   g_EmiBank3VABId;
-/* D_801467CC */
-extern s32                   g_EmiBank4SPUAddress;
-/* D_801467D0 */
-extern s32                   g_EmiBank4VABHeader;
-/* D_801467D4 */
-extern u8*                   g_EmiBank4SERecords;
-/* D_801467D8 */
-extern s32                   g_EmiBank4SequenceBuffer;
-/* D_801467DC */
-extern u16                   g_EmiBank4VABId;
-/* D_801467E0 */
-extern s32                   g_EmiBank5SPUAddress;
-/* D_801467E4 */
-extern s32                   g_EmiBank5VABHeader;
-/* D_801467E8 */
-extern u8*                   g_EmiBank5SERecords;
-/* D_801467EC */
-extern s32                   g_EmiBank5SequenceBuffer;
-/* D_801467F0 */
-extern u16                   g_EmiBank5VABId;
-/* D_801467F4 */
-extern s32                   g_EmiBank6SPUAddress;
-/* D_801467F8 */
-extern s32                   g_EmiBank6VABHeader;
-/* D_801467FC */
-extern u8*                   g_EmiBank6SERecords;
-/* D_80146800 */
-extern s32                   g_EmiBank6SequenceBuffer;
-/* D_80146804 */
-extern u16                   g_EmiBank6VABId;
 /* D_80146808 */
 extern volatile u32          g_EmiSectorCursor;
-/* D_8014680C */
-FAKE_ALIAS_DECL(s32 g_SndXAStartSector);
 /* D_80146810 */
-extern s32 g_SndXAEndSector;
+extern s32                   g_SndXAEndSector;
 /* D_80146814 */
-extern s32 g_SndXACurrentSector;
-extern s16 D_80146818;
-/* D_8014681A */
-FAKE_ALIAS_DECL(u16 g_SndXAStreamId);
-/* D_8014681C */
-FAKE_ALIAS_DECL(u16 g_SndXAWaitFrames);
-/* D_8014681E */
-FAKE_ALIAS_DECL(u16 g_SndXAStateFrame);
-/* D_80146820 */
-FAKE_ALIAS_DECL(u16 g_SndXARetryCount);
-/* D_80146824 */
-FAKE_ALIAS_DECL(u8 g_SndXACDResult[]);
-/* D_8014682C */
-FAKE_ALIAS_DECL(s8 g_SndXAStopRequested);
-/* D_8014682E */
-FAKE_ALIAS_DECL(s8 g_SndXASyncResult);
-extern s8 D_8014682F;
-/* D_80146830 */
-FAKE_ALIAS_DECL(u8 g_SndCDVolume);
-extern s8 D_80146832;
-/* D_80146834 */
-FAKE_ALIAS_DECL(u8 g_SndXAFilterFile);
-/* D_80146835 */
-FAKE_ALIAS_DECL(u8 g_SndXAFilterChannel);
-/* D_8014683C */
-FAKE_ALIAS_DECL(CdlATV g_SndCDMix);
+extern s32                   g_SndXACurrentSector;
+extern s16                   D_80146818;
+extern s8                    D_8014682F;
+extern s8                    D_80146832;
 /* D_80146840 */
-extern u8                g_EmiStreamMode;
-extern OverlaySlotCursor D_80146844;
+extern u8                    g_EmiStreamMode;
+extern OverlaySlotCursor     D_80146844;
 /* D_80146848 */
-extern u32*              g_EmiHeaderEntryCount;
+extern u32*                  g_EmiHeaderEntryCount;
 /* D_8014684C */
-extern RECT              g_EmiUploadRect;
-extern u8                D_80146855;
-extern u8                D_80146856;
-extern volatile u32      D_80146858;
-extern volatile u32      D_8014685C;
+extern RECT                  g_EmiUploadRect;
+extern u8                    D_80146855;
+extern u8                    D_80146856;
+extern volatile u32          D_80146858;
+extern volatile u32          D_8014685C;
 /* Retail data D_80147000-D_8014FFFF (one declaration each). */
-extern PanelSortItem     D_80147CFC[];
-extern u8                D_8014871C[];
-extern u8                D_80148798[];
-extern u8                D_80148814[];
-extern u8                D_80148890[];
-extern u8                D_8014890C[];
-extern u8                D_80148988[];
+extern PanelSortItem         D_80147CFC[];
+extern u8                    D_8014871C[];
+extern u8                    D_80148798[];
+extern u8                    D_80148814[];
+extern u8                    D_80148890[];
+extern u8                    D_8014890C[];
+extern u8                    D_80148988[];
 /* D_80148A18 */
-extern s32               g_SndBank0Header;
+extern s32                   g_SndBank0Header;
 /* D_80148A1C */
-extern s32               g_SndBank1Header;
+extern s32                   g_SndBank1Header;
 /* D_80148A20 */
-extern s32               g_SndBank2Header;
+extern s32                   g_SndBank2Header;
 /* D_80148A24 */
-extern s32               g_SndBank3Header;
+extern s32                   g_SndBank3Header;
 /* D_80148A28 */
-extern s32               g_SndBank4Header;
+extern s32                   g_SndBank4Header;
 /* D_80148A2C */
-extern s32               g_SndBank5Header;
+extern s32                   g_SndBank5Header;
 /* D_80148A30 */
-extern s32               g_SndBank6Header;
+extern s32                   g_SndBank6Header;
 /* D_80148A34 */
-extern s32               g_SndBank0Sequence;
+extern s32                   g_SndBank0Sequence;
 /* D_80148A38 */
-extern s32               g_SndBank1Sequence;
+extern s32                   g_SndBank1Sequence;
 /* D_80148A3C */
-extern s32               g_SndBank2Sequence;
+extern s32                   g_SndBank2Sequence;
 /* D_80148A40 */
-extern s32               g_SndBank3Sequence;
+extern s32                   g_SndBank3Sequence;
 /* D_80148A44 */
-extern s32               g_SndBank4Sequence;
+extern s32                   g_SndBank4Sequence;
 /* D_80148A48 */
-extern s32               g_SndBank5Sequence;
+extern s32                   g_SndBank5Sequence;
 /* D_80148A4C */
-extern s32               g_SndBank6Sequence;
-extern PanelSortItem     D_80147D08[]; /* == &D_80147CFC[1] */
-extern PanelSortDepth    D_80147D0C[]; /* == &D_80147CFC[1].depth */
-extern MATRIX            D_801481B8;
-extern CameraAngle       D_801481D8;
+extern s32                   g_SndBank6Sequence;
+extern PanelSortItem         D_80147D08[]; /* == &D_80147CFC[1] */
+extern PanelSortDepth        D_80147D0C[]; /* == &D_80147CFC[1].depth */
+extern MATRIX                D_801481B8;
+extern CameraAngle           D_801481D8;
 /* D_801481F0 */
-extern s32               g_CameraAngleStepValue;
+extern s32                   g_CameraAngleStepValue;
 /* D_801481F4 */
-extern s32               g_CameraAngleStepFrames;
+extern s32                   g_CameraAngleStepFrames;
 /* D_80148200 */
-extern s32               g_CameraAngleStepDelta;
-extern u8                D_8014820C;
+extern s32                   g_CameraAngleStepDelta;
+extern u8                    D_8014820C;
 /* The work-record table: Area_AddActor appends g_Self, Area_DrawActors sorts it by the s16 at +0x3E. */
 /* D_80148214 */
-extern Actor*            g_AreaDrawActors[];
+extern Actor*                g_AreaDrawActors[];
 /* D_8014828C */
-extern sptr              g_AreaGridActors[];
-extern u8                D_80148332[];
-extern u8                D_8014865B;
+extern sptr                  g_AreaGridActors[];
+extern u8                    D_80148332[];
+extern u8                    D_8014865B;
 /* D_801486A0 */
-extern u8                g_SndBankSE[SND_BANK_COUNT][124];
-extern u16               D_80148A04;
-extern u16               D_80148A06;
-extern u16               D_80148A0C;
-extern u16               D_80148A0E;
+extern u8                    g_SndBankSE[SND_BANK_COUNT][124];
+extern u16                   D_80148A04;
+extern u16                   D_80148A06;
+extern u16                   D_80148A0C;
+extern u16                   D_80148A0E;
 /* D_80148A18 */
-extern s32               g_SndBankHeaders[SND_BANK_COUNT];
+extern s32                   g_SndBankHeaders[SND_BANK_COUNT];
 /* D_80148A34 */
-extern s32               g_SndBankSequences[SND_BANK_COUNT];
+extern s32                   g_SndBankSequences[SND_BANK_COUNT];
 /* D_80149010 */
-extern u16               g_SndVoicePan[];
+extern u16                   g_SndVoicePan[];
 /* D_80149040 */
-extern u16               g_SndVoiceTargetPan[];
+extern u16                   g_SndVoiceTargetPan[];
 /* D_80149070 */
-extern u16               g_SndVoicePanPosition[];
+extern u16                   g_SndVoicePanPosition[];
 /* D_801490A3 */
-extern u8                g_UIMessageChoiceStep;
+extern u8                    g_UIMessageChoiceStep;
 /* D_801490AC */
-extern u32               g_UIMessageScript;
+extern u32                   g_UIMessageScript;
 
 extern u8                         D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
 extern s8                         D_801490BA[];

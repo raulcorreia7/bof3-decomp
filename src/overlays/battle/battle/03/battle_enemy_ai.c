@@ -398,15 +398,13 @@ MATCH static u8 Battle_PickRandomUnlessAlone(u8 slot_offset) {
 
 /* func_801E30F8 */
 MATCH u8 Battle_IsEnemyBlocked(void) {
-    volatile EnemyBattler* ew            = BATTLE_CURRENT_ENEMY_PTR;
-    volatile u8*           battle_global = (u8*)(PARTY_STATE_PTR);
+    volatile EnemyBattler* ew = BATTLE_CURRENT_ENEMY_PTR;
 
     if ((ew->status & (STATUS_PARALYZED | STATUS_SLEEPING)) != 0u) {
         return 1u;
     }
 
-    if ((FAKE_PSX_EXPR(battle_global[0x63CEu], g_Battle.action_lock) != 0u) &&
-        ((ew->turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
+    if ((g_Battle.action_lock != 0u) && ((ew->turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
         return 1u;
     }
 
@@ -415,15 +413,13 @@ MATCH u8 Battle_IsEnemyBlocked(void) {
 
 /* func_801E3160 */
 MATCH u8 Battle_IsEnemyBlockedOnce(void) {
-    volatile EnemyBattler* ew            = BATTLE_CURRENT_ENEMY_PTR;
-    volatile u8*           battle_global = (u8*)(PARTY_STATE_PTR);
+    volatile EnemyBattler* ew = BATTLE_CURRENT_ENEMY_PTR;
 
     if ((ew->status & (STATUS_PARALYZED | STATUS_SLEEPING)) != 0u) {
         return 1u;
     }
 
-    if ((FAKE_PSX_EXPR(battle_global[0x63CEu], g_Battle.action_lock) != 0u) &&
-        ((ew->turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
+    if ((g_Battle.action_lock != 0u) && ((ew->turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
         return 1u;
     }
 
@@ -997,12 +993,10 @@ MATCH void Battle_EnemyGrowDefeat(void) {
 
 /* func_801E483C */
 MATCH void Battle_EnemyFlashDefeat(void) {
-    volatile u8*          global;
     volatile PartyMember* work;
 
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
-    global = (u8*)(PARTY_STATE_PTR);
-    if (FAKE_PSX_EXPR(global[0x62EAu], g_Battle.encounter) != 0u) {
+    if (g_Battle.encounter != 0u) {
         Battle_PlayEnemySE(g_BattleCurrentEnemy->sound_ids[3]);
     }
     GFX_PaletteFreeFadeTarget(SELF(void));
