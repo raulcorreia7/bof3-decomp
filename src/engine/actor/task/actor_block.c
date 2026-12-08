@@ -26,7 +26,8 @@ MATCH void Actor_BlockStart(void) {
     Actor* counter;
 
     SELF(Actor)->direction = FACING_UP;
-    SYS_InitScratchpad((u8*)((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->def_rows + (SELF(Actor)->param.value * 8));
+    SYS_InitScratchpad((u8*)((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->def_rows +
+                       (SELF(Actor)->param.value * sizeof(AreaDefRow)));
     record                    = SELF(Actor);
     record->tint.delta.r      = -0x80;
     other                     = SELF(Actor);

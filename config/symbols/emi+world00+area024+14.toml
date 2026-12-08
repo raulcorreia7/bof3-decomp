@@ -102,12 +102,12 @@ g_AreaCameraScripts = { addr = 0x801F4DA4, source = "Table of the camera scripts
 s_AreaCrystalMeshA = { addr = 0x801F4DBC, source = "First crystal mesh quad buffer for the Dauna Mine whelp shatter effect." }
 s_AreaCrystalMeshB = { addr = 0x801F51F4, source = "Second crystal mesh quad buffer for the Dauna Mine whelp shatter effect." }
 s_AreaCrystalMeshC = { addr = 0x801F562C, source = "Third crystal mesh quad buffer for the Dauna Mine whelp shatter effect." }
-g_AreaDefRow0Setup = { addr = 0x801F5A64, source = "Actor definition rows of the area program, read by the actor spawn code through AreaLoad.def_rows." }
-g_AreaDefRow0Pointer = { addr = 0x801F5A68, source = "Bytes 4 to 7 of actor definition row 0, a pointer into the area tail (AreaLoad.def_rows)." }
-g_AreaDefRow1Setup = { addr = 0x801F5A6C, source = "Bytes 0 to 3 of actor definition row 1, the scratchpad setup the row copies (AreaLoad.def_rows)." }
-g_AreaDefRow1Pointer = { addr = 0x801F5A70, source = "Bytes 4 to 7 of actor definition row 1, a pointer into the area tail (AreaLoad.def_rows)." }
-g_AreaDefRow2Setup = { addr = 0x801F5A74, source = "Bytes 0 to 3 of actor definition row 2, the scratchpad setup the row copies (AreaLoad.def_rows)." }
-g_AreaDefRow2Pointer = { addr = 0x801F5A78, source = "Bytes 4 to 7 of actor definition row 2, a pointer into the area tail (AreaLoad.def_rows)." }
+g_AreaDefRows = { addr = 0x801F5A64, source = "Actor definition rows of the area program, read by the actor spawn code through AreaLoad.def_rows." }
+g_AreaDefRow0Pointer = { addr = 0x801F5A68, alias = true, source = "g_AreaDefRows[0].quads, folded into g_AreaDefRows." }
+g_AreaDefRow1Setup = { addr = 0x801F5A6C, alias = true, source = "g_AreaDefRows[1].setup, folded into g_AreaDefRows." }
+g_AreaDefRow1Pointer = { addr = 0x801F5A70, alias = true, source = "g_AreaDefRows[1].quads, folded into g_AreaDefRows." }
+g_AreaDefRow2Setup = { addr = 0x801F5A74, alias = true, source = "g_AreaDefRows[2].setup, folded into g_AreaDefRows." }
+g_AreaDefRow2Pointer = { addr = 0x801F5A78, alias = true, source = "g_AreaDefRows[2].quads, folded into g_AreaDefRows." }
 g_AreaRoutePoints = { addr = 0x801F5A7C, source = "Route points of the area program (x, y, z as u16), read by the area route move through AreaLoad.route_points." }
 g_AreaSteps = { addr = 0x801F5AB4, source = "Step callback table referenced by AreaLoad.steps in Dauna Mine B4." }
 g_AreaLoad = { addr = 0x801F5ABC, size = 0x44, source = "Area program record referenced by g_AreaLoads[AREA_DAUNA_MINE_B4]." }
