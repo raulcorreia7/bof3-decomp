@@ -93,9 +93,7 @@ MATCH static void Area_AnswerPickScript_801F2DE4(void) {
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
 MATCH static void func_801F2E68(void) {
-    SELF(Actor)->counter = 0x40;
-    SELF(Actor)->vars[1] = 1;
-    g_Game.current->u.field.slide_counter -= 2;
+    AREA_SLIDE_BACK_STEP();
 }
 
 MATCH static void func_801F2EA8(void) {

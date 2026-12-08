@@ -43,6 +43,16 @@
 /* Ask whether the battler's status word carries the flag, a STATUS_* value or a mask. */
 #define HAS_STATUS(battler, flag)   (((battler).chr.status & (flag)) != 0)
 
+/* Increment the current effect's tint counter, reset on wrap, and update the palette tint. */
+#define EFFECT_DIM_UP()                                           \
+    PartyMember* work;                                            \
+    work = SELF(PartyMember);                                     \
+    work->arg.count++;                                            \
+    if (work->arg.count == 0) {                                   \
+        Effect_Reset();                                           \
+    }                                                             \
+    Area_PaletteUpdateTint((s8)SELF(PartyMember)->arg.count)
+
 /* The active battler's row. Each battle overlay declares the active-battler
  * byte itself, so the macro expands where it is used. */
 #define BATTLE_ACTIVE_PARTY         (g_Game.members[g_Battle.active_battler])

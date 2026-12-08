@@ -65,16 +65,5 @@ MATCH void func_801F35B8(void) {
 #include "overlays/area/shared/UI_MessageClearRequest.inc.c"
 
 MATCH void func_801F3674(void) {
-    Actor* record;
-
-    MESSAGE_REQUEST_CLEAR();
-    if (g_UIMessageChoice == 3) {
-        Scene_StartEvent(SCENE_EVENT_INN, 0x5);
-        g_SaveData.scene_event.selection = 0xFF;
-    }
-    record          = (u8*)g_ScriptActor;
-    record->args[0] = D_801F3940[g_UIMessageChoice * 2];
-    /* FAKE: retail reloads the selection byte after the 0x18 store. */
-    FAKE_BARRIER();
-    record->args[1] = D_801F3941[g_UIMessageChoice * 2];
+    AREA_ANSWER_INN_OR_PICK_PAIR(D_801F3940, D_801F3941);
 }

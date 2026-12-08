@@ -24,15 +24,7 @@ MATCH static void Area_RefillWaterJugs(void) {
 
 /* func_801F2D70 */
 MATCH static void Area_AnswerPickRecordPair_801F2D70(void) {
-    Actor* record;
-
-    record = g_ScriptActor;
-    MESSAGE_REQUEST_CLEAR();
-    record->args[0] = D_801F3A18[g_UIMessageChoice * 2];
-    /* FAKE: retail reloads the selection byte after the 0x18 store; the
-     * compiler keeps the first load without a barrier (pure-C best 0x48/0x58). */
-    FAKE_BARRIER();
-    record->args[1] = D_801F3A19[g_UIMessageChoice * 2];
+    AREA_ANSWER_PICK_RECORD_PAIR(D_801F3A18, D_801F3A19);
 }
 
 MATCH static void func_801F2DC8(void) {

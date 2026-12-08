@@ -180,8 +180,7 @@ MATCH static void Area_RunMode(void) {
 
 /* func_801F3288 */
 MATCH static void Area_TargetStart(void) {
-    SELF(Actor)->timer       = 0;
-    SELF(Actor)->header.mode = 1;
+    AREA_TARGET_START();
 }
 
 /* func_801F32AC */

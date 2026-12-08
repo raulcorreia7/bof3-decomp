@@ -2461,17 +2461,12 @@ MATCH void Scene_MarkVoyageFlag(void) {
 
 /* func_801FDA9C */
 MATCH void Scene_BeginCaveTrigger(void) {
-    Game_SetScriptActive();
-    g_ScenarioState.step     = 0xA;
-    g_ScenarioState.sub_step = 1;
+    SCENE_START_STEP(0xA, 1);
 }
 
 /* func_801FDAD4 */
 MATCH void Scene_BeginGaistTalk(void) {
-    *SELF(s8) = 0;
-    Game_SetScriptActive();
-    g_ScenarioState.step     = 0xD;
-    g_ScenarioState.sub_step = 5;
+    SCENE_CLEAR_ACTOR_START_STEP(0xD, 5);
 }
 
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
@@ -2601,14 +2596,7 @@ MATCH s8 Scene_Scenario10TestArriveTrigger(s32 x, s32 y) {
 
 /* func_801FE2B0 */
 MATCH static u8 Scene_HasGarr(void) {
-    u8 i;
-
-    for (i = 0; i < g_Game.party_size; i++) {
-        if (g_Game.members[i].chr.character_id == CHAR_ID_GARR) {
-            return 1;
-        }
-    }
-    return 0;
+    SCENE_PARTY_HAS_CHAR(CHAR_ID_GARR);
 }
 
 /* func_801FE314 */

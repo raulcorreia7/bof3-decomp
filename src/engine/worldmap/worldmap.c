@@ -51,11 +51,7 @@ MATCH void WorldMap_StepScript(void) {
 }
 
 MATCH void func_8019A330(void) {
-    if (LOHU(g_GameArea.area_id) == AREA_ID_TIDAL_CAVES_ENTRANCE) {
-        func_801F53D4();
-        return;
-    }
-    func_801F5918();
+    AREA_DISPATCH_TIDAL_CAVES(func_801F53D4, func_801F5918);
 }
 
 /* func_8019A370 */

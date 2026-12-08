@@ -546,4 +546,13 @@ u32  BMagic_AllocEffect(void);
 
 void Effect_SparkleClear(void);
 
+#define BMAGIC_CLEAR_ORBIT_HEADER(rec) \
+    do {                               \
+        (rec)->header.flags = 0;       \
+        (rec)->header.mode  = 0;       \
+        (rec)->header.step  = 0;       \
+        (rec)->unk_03       = 0;       \
+        (rec)->unk_04       = 0;       \
+    } while (0)
+
 #endif

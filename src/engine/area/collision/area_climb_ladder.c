@@ -241,10 +241,5 @@ MATCH void Area_SearchEnd(void) {
 
 /* func_801B3BFC */
 MATCH void Area_RunLadderStep(void) {
-    /* Non-volatile view is byte-required: the volatile read emits an extra andi and grows the function 64 -> 68 bytes. */
-    if (LOHU(g_GameArea.area_id) == AREA_ID_TIDAL_CAVES_ENTRANCE) {
-        func_801F45BC();
-        return;
-    }
-    func_801F4B00();
+    AREA_DISPATCH_TIDAL_CAVES(func_801F45BC, func_801F4B00);
 }

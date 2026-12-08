@@ -224,17 +224,12 @@ MATCH void Scene_BeginCastleTalk(void) {
 
 /* func_801FC710 */
 MATCH void Scene_SkipCastleTalk(void) {
-    Game_SetScriptActive();
-    g_ScenarioState.step     = 0xA;
-    g_ScenarioState.sub_step = 1;
+    SCENE_START_STEP(0xA, 1);
 }
 
 /* func_801FC748 */
 MATCH void Scene_ClearTriggerActor(void) {
-    *SELF(s8) = 0;
-    Game_SetScriptActive();
-    g_ScenarioState.step     = 0xD;
-    g_ScenarioState.sub_step = 5;
+    SCENE_CLEAR_ACTOR_START_STEP(0xD, 5);
 }
 
 /* func_801FC788 */

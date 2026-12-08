@@ -6,11 +6,7 @@
 
 /* func_801F0454 */
 MATCH void BMagic_VitalizeEffectClear(void) {
-    D_801F21F0->header.flags = 0;
-    D_801F21F0->header.mode  = 0;
-    D_801F21F0->header.step  = 0;
-    D_801F21F0->unk_03       = 0;
-    D_801F21F0->unk_04       = 0;
+    BMAGIC_CLEAR_ORBIT_HEADER(D_801F21F0);
 }
 
 /* func_801F04A4 */

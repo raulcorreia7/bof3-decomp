@@ -260,19 +260,7 @@ MATCH static void Area_DeisBurstUpdate(void) {
 
 /* func_801F3814 */
 MATCH static void Area_DeisBurstStart(void) {
-    Actor*    work;
-    WorldPos* pos;
-    s32       z;
-
-    work           = SELF(Actor);
-    pos            = &g_Game.members[0].pos;
-    work->angle.x  = pos->x.fixed;
-    work->angle.y  = pos->y.fixed;
-    z              = pos->z.fixed + 0x800000;
-    work->timer    = 8;
-    work->screen_x = 0;
-    work->angle.z  = z;
-    SELF(Actor)->header.mode++;
+    AREA_BURST_LAUNCH_START();
 }
 
 /* func_801F3878 */

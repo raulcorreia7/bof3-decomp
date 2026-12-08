@@ -669,14 +669,7 @@ MATCH void BMagic_WeretigerDimWaitOwner(void) {
 
 /* func_801F0E90 */
 MATCH void BMagic_WeretigerDimUp(void) {
-    PartyMember* work;
-
-    work = SELF(PartyMember);
-    work->arg.count++;
-    if (work->arg.count == 0) {
-        Effect_Reset();
-    }
-    Area_PaletteUpdateTint((s8)SELF(PartyMember)->arg.count);
+    EFFECT_DIM_UP();
 }
 
 /* func_801F0EEC */

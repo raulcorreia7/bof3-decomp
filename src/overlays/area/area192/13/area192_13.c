@@ -6,15 +6,7 @@
 
 /* func_801F2CFC */
 MATCH static void Area_AnswerPickRecordPair_801F2CFC(void) {
-    Actor* record;
-
-    record = g_ScriptActor;
-    MESSAGE_REQUEST_CLEAR();
-    record->args[0] = D_801F380C[g_UIMessageChoice * 2];
-    /* FAKE: retail reloads the selection byte after the 0x18 store; the
-     * compiler keeps the first load without a barrier (pure-C best 0x48/0x58). */
-    FAKE_BARRIER();
-    record->args[1] = D_801F380D[g_UIMessageChoice * 2];
+    AREA_ANSWER_PICK_RECORD_PAIR(D_801F380C, D_801F380D);
 }
 
 /* func_801F2D54 */
