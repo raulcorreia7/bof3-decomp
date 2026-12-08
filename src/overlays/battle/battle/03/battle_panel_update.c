@@ -394,11 +394,11 @@ MATCH void Battle_MovePanel(void) {
     facing        = g_Game.members[index].facing;
     character_id  = g_Game.members[index].chr.character_id;
     panel->pos.vx = g_Game.members[index].screen_x.signed_value +
-                    LOB(((s8*)g_BattlePanelOffsets)[character_id * 8 + facing * 2]) +
+                    LOB((&g_BattlePanelOffsets[0][0].x)[character_id * 8 + facing * 2]) +
                     (facing == 0 || facing == 3 ? D_801EAEA4[0] : D_801EAEA4[2]);
 
     LOH(g_UIPanelCurrent->pos.vy) = g_Game.members[g_UIPanelCurrent->v.gauge.slot].screen_y.value +
-                                    ((s8*)g_BattlePanelOffsets)[character_id * 8 + facing * 2 + 1] + 12;
+                                    (&g_BattlePanelOffsets[0][0].x)[character_id * 8 + facing * 2 + 1] + 12;
 
     if (g_Battle.selection_latch != 0) {
         flags = g_BattleActorTurn->command.target;

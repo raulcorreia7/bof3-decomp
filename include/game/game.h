@@ -96,9 +96,9 @@ ASSERT_SIZE(GraphicsPaletteAnimation, 0x10);
 /* D_80145BD4 */
 extern PaletteFade g_PaletteFades[PALETTE_FADE_COUNT];
 /* The palette animation slots. */
-/* D_80145D94 */
 #define PALETTE_ANIMATION_COUNT 8
 
+/* D_80145D94 */
 extern GraphicsPaletteAnimation g_PaletteAnimations[PALETTE_ANIMATION_COUNT];
 
 /* The game's area state at 0x80143F00: the area being run, the area to return to and the pending area request.
