@@ -1,8 +1,9 @@
 #include "engine/game/00/game_00.h"
 
 /* Steps the current actor along its facing, tests the cell it reaches and returns the walk result: 0 to 6, or 0xFF when the step is blocked in mode 2. */
+/* Actor_StepWalk */
 /* func_801B0E44 */
-MATCH u8 func_801B0E44(void) {
+MATCH u8 Actor_StepWalk(void) {
     u8         saved_dir;
     s32        diff;
     u8         divisor;
@@ -142,9 +143,3 @@ MATCH u8 func_801B0E44(void) {
             return 0;
     }
 }
-
-/* D_80195F90 */
-char g_UIListCountFormat[8]     = "*%2d";
-/* The format that prints an ability row's cost. */
-/* D_80195F98 */
-char g_UIListAbilityRowFormat[] = "%2d";

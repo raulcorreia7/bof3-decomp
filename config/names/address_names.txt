@@ -6,8 +6,8 @@ src/engine/area/action/action.h	AreaAction_None_801AD69C
 src/engine/area/action/area_action_run_fade.c	AreaAction_None_801AD69C
 src/engine/game/00/data.c	AreaAction_None_801AD69C
 src/engine/game/00/data.c	UI_PanelSlideOutMenu_801997EC
-src/engine/slus/ui_message_choice_bob.c	D_801490BA_byte
-src/engine/slus/ui_message_choice_bob.c	D_801490BB_byte
+src/engine/ui/message/ui_message_choice_bob.c	D_801490BA_byte
+src/engine/ui/message/ui_message_choice_bob.c	D_801490BB_byte
 src/engine/ui/menu/menu.h	UI_PanelSlideOutMenu_801997EC
 src/engine/ui/menu/ui_panel_slide.c	UI_PanelSlideOutMenu_801997EC
 src/overlays/area/area003/13/area003_13.c	Area_AnswerMasterComeBackStronger_801F2CEC

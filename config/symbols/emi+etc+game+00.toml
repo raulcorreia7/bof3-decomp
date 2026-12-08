@@ -34,9 +34,9 @@ jtbl_80195F5C = { addr = 0x80195F5C, type = "Callback", source = "The switch tab
 jtbl_80195F7C = { addr = 0x80195F7C, type = "Callback", source = "The switch table of Item_PassesTest: the jump targets of its jr dispatch." }
 g_UIListCountFormat = { addr = 0x80195F90, source = "format string UI_ListDrawItemRow gives TEXT_Format with the item count" }
 g_UIListAbilityRowFormat = { addr = 0x80195F98, source = "The %2d format UI_ListDrawAbilityRow prints the cost with." }
-jtbl_80195F9C = { addr = 0x80195F9C, type = "Callback", source = "The switch table of func_801B0E44: the jump targets of its jr dispatch." }
+jtbl_80195F9C = { addr = 0x80195F9C, type = "Callback", source = "The switch table of Actor_StepWalk: the jump targets of its jr dispatch." }
 g_GameRewardZennyFormat = { addr = 0x80195FBC, source = "The %d format Game_RewardZenny prints the amount with." }
-jtbl_80195FC0 = { addr = 0x80195FC0, type = "Callback", source = "The switch table of func_801BC4D0: the jump targets of its jr dispatch." }
+jtbl_80195FC0 = { addr = 0x80195FC0, type = "Callback", source = "The switch table of Party_CheckWalkStep: the jump targets of its jr dispatch." }
 s_FairyConstructionThresholds = { addr = 0x80195FE0, source = "Row of s8 thresholds func_801C2018 indexes by bit_index - 0xF6 to decide when the fairy village construction stage is reached." }
 g_PartyFloorDamageColors = { addr = 0x80195FEC, source = "The damage colour index of each of the nine damage cell types 0x80 to 0x88." }
 g_PartyFloorDamages = { addr = 0x80195FF8, source = "The floor damage rows, indexed by the damage cell type 0x80 + n: HP loss, AP loss and the ailment of each." }
@@ -395,7 +395,7 @@ Party_LeaderIdle = { addr = 0x801B036C, type = "func", source = "Step 0 of g_Par
 Party_LeaderWalk = { addr = 0x801B0568, type = "func", source = "Step 1 of g_PartyLeaderStepHandlers, the leader twin of Party_FollowerWalk (step 0 of g_PartyFollowerStepHandlers); routes the pad direction and counts the walk." }
 Party_LeaderMoveTimer = { addr = 0x801B0DA0, type = "func", source = "Step 2 of g_PartyLeaderStepHandlers, the leader twin of Area_StepIdleActorTimer; counts timer down calling Actor_MovementUpdate, then stages the next cell." }
 Actor_MovementUpdate = { addr = 0x801B0DFC, type = "func", source = "moves and animates the current actor rows, called by every area and scene timer" }
-func_801B0E44 = { addr = 0x801B0E44, type = "func", source = "Steps the current actor along its facing, tests the cell it reaches and returns the walk result: 0 to 6, or 0xFF when blocked." }
+Actor_StepWalk = { addr = 0x801B0E44, type = "func", source = "Steps the current actor along its facing, tests the target cell, and returns the walk result" }
 Game_LeaderSwitchUpdate = { addr = 0x801B1AE8, type = "func", source = "Field task mode FIELD_TASK_MODE_LEADER_SWITCH (slot 3 of g_PartyLeaderModeHandlers): runs the leader-switch step table g_GameLeaderSwitchStepHandlers, which Game_LeaderSwitchRequest starts" }
 Game_LeaderSwitchGather = { addr = 0x801B1E24, type = "func", source = "Step 0 of g_GameLeaderSwitchStepHandlers: gives each member its formation spot or the leader's, puts the placed members in mode 3 and advances while one is moving." }
 Game_LeaderSwitchSpinDarken = { addr = 0x801B207C, type = "func", source = "Step 1 of g_GameLeaderSwitchStepHandlers: turns the leader one facing per frame while the timer rises and darkens the mode 3 members; advances when unk_09 reaches 4." }
@@ -531,6 +531,7 @@ Party_FollowerRun = { addr = 0x801BBFB4, type = "func", source = "runs the step 
 Party_FollowerWalk = { addr = 0x801BC000, type = "func", source = "follows the leader's trail by one step" }
 Area_StepIdleActorTimer = { addr = 0x801BC3B8, type = "func", source = "Counts the scene timer down each frame and calls Area_UpdateIdleActor when it expires." }
 Area_UpdateIdleActor = { addr = 0x801BC400, type = "func", source = "Per-frame upkeep of the idle field actor, run when the scene timer expires: applies the regen and confusion upkeep and the cell-hit checks and, when none fires, stops the actor, sets byte 0x11C of the mode work area to 3, runs Party_FollowerWalk and returns an actor at rest in mode 1 to step 0." }
+Party_CheckWalkStep = { addr = 0x801BC4D0, type = "func", source = "Checks walkability and step height along the current party actor facing" }
 Area_WaitLeaderSwitch = { addr = 0x801BD32C, type = "func", source = "returns to mode 1 when the leader switch ends" }
 Area_WaitMenu = { addr = 0x801BD35C, type = "func", source = "returns to mode 1 when the field menu closes" }
 Area_FollowerDoNothing = { addr = 0x801BD38C, type = "func", source = "Mode 5 of g_PartyFollowerModeHandlers, between Area_WaitMenu and the follower walk; the body is empty." }
@@ -626,6 +627,7 @@ Area_SignOfDelta = { addr = 0x801C71AC, type = "func", source = "sign of a halfw
 Area_ProjectPosition = { addr = 0x801C71C4, type = "func", source = "projects a map position with RotTransPers" }
 Camera_SetEncounter = { addr = 0x801C7244, type = "func", source = "Averages the ground height under the kept enemies and the party and installs the battle camera matrix from the area camera angle. Called by Area_EncounterBuild." }
 Area_IsWithinReach = { addr = 0x801C7498, type = "func", source = "tests two positions against the sum of two reach extents" }
+Area_CheckReach = { addr = 0x801C7518, type = "func", source = "Tests whether a fixed-point map position is within the given cell reach" }
 Area_CanStepBetween = { addr = 0x801C7608, type = "func", source = "tests the cell width classes along a segment" }
 Area_CanWalkBetween = { addr = 0x801C7824, type = "func", source = "walks from one cell to the other by steps through Area_CanStepBetween" }
 Game_BattleStartScripted = { addr = 0x801C7A54, type = "func", source = "Starts a scripted battle: stores mode_byte in g_BattleEncounter, sets D_80145E91 to 5 and copies the first byte of s_BattleModeRecords[mode_byte * 4] to g_BattleOptions." }
@@ -730,7 +732,7 @@ s_EntityPlacementOffsets = { addr = 0x801CD08C, size = 0x20, source = "s8 x, y p
 D_801CD08D = { addr = 0x801CD08D, size = 0x1, alias = true, source = "The first byte of s_EntityPlacementOffsets, which Game_LeaderSwitchGather and Game_LeaderSwitchPlaceMembers read as an array by entity index." }
 g_PartyLeaderModeHandlers = { addr = 0x801CD0AC, source = "The 15 field task mode handlers of the leader; Party_UpdateLeader runs the one header.mode selects." }
 g_PartyLeaderStepHandlers = { addr = 0x801CD0E8, size = 0xC, source = "wait, walk by pad, walk end steps of the leader" }
-D_801CD0F4 = { addr = 0x801CD0F4, size = 0x8, source = "The four sound SE func_801B0E44 plays by the route byte: 0x103, 0x109, 0x10A and the silent 0." }
+D_801CD0F4 = { addr = 0x801CD0F4, size = 0x8, source = "The four sound SE Actor_StepWalk plays by the route byte: 0x103, 0x109, 0x10A and the silent 0." }
 g_GameLeaderSwitchStepHandlers = { addr = 0x801CD0FC, source = "The five steps of the leader switch; Game_LeaderSwitchUpdate runs the one header.step selects." }
 g_GameMenuRunStepHandlers = { addr = 0x801CD110, size = 0x8, source = "Game_MenuRun calls the entry of the actor's header.step" }
 g_GameBattleGatherStepHandlers = { addr = 0x801CD118, size = 0x8, source = "start, wait steps" }

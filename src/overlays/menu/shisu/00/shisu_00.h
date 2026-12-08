@@ -229,5 +229,6 @@ void Shisu_Task3PanelSetPosX(void);
 void func_801D32A0(void);
 
 void func_8015B2AC(s16* out, s32* in);
-void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values);
+/* func_80164EF8 */
+void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
 #endif

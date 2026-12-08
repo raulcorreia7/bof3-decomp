@@ -4,8 +4,9 @@
 #define BLINK (D_801490BB_byte)
 
 /* Steps the menu cursor bob and its blink timer. */
+/* UI_MessageChoiceBob */
 /* func_80151C00 */
-MATCH static void func_80151C00(void) {
+MATCH static void UI_MessageChoiceBob(void) {
     s8  pos;
     u16 timer;
     u8* step = &g_UIMessageChoiceStep;

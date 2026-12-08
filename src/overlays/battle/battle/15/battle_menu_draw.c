@@ -1052,12 +1052,12 @@ MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 co
     UI_DrawPanelIcon(x, y, u, v, clut, color);
 }
 
-/* func_80164EF8 and Menu_DrawPanelIcon are not declared by the shared headers. */
+/* Char_PreviewEquipStats and Menu_DrawPanelIcon are not declared by the shared headers. */
 void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
 /* Battle_DrawEquipCompareWindow */
 /* The equipped-item compare window: the member's name and four stats, the four stats the
- * equipped items would give (func_80164EF8), and the six equipment rows with their icons.
+ * equipped items would give (Char_PreviewEquipStats), and the six equipment rows with their icons.
  * The labels, slot icons and slot categories come from the panel tables object. */
 /* func_800B3324 */
 MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, sptr patch, u8 hide_changes,
@@ -1106,7 +1106,7 @@ MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, sptr pat
     UI_TextDrawGlyphString((s16)(left + 0x31), (s16)(top + 0x43), UI_TEXT_NORMAL, g_UITextFormatBuffer);
 
     if ((hide_changes & 1) == 0) {
-        func_80164EF8(index, (u8*)patch, compare.flags, compare.values);
+        Char_PreviewEquipStats(index, (u8*)patch, compare.flags, compare.values);
         for (i = 0; i < 4; i++) {
             if (compare.flags[i] == 4) {
                 icon = 0x11;

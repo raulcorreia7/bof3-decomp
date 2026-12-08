@@ -1,5 +1,6 @@
 #include "engine/slus/slus.h"
 
 /* No-op (empty body in retail). */
-MATCH void func_80163698(void) {
+/* func_80163698 */
+MATCH void EMI_DoNothing(void) {
 }

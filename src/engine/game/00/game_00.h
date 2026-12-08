@@ -710,7 +710,8 @@ void  Party_FollowerStart(void);
 void  Party_FollowerRun(void);
 /* func_801BC000 */
 void  Party_FollowerWalk(void);
-s32   func_801BC4D0(void);
+/* func_801BC4D0 */
+s32   Party_CheckWalkStep(void);
 u8    func_801BC760(void);
 /* func_801BD32C */
 void  Area_WaitLeaderSwitch(void);
@@ -777,7 +778,8 @@ s32   Area_SignOfDelta(s32 delta);
 u16*  Area_ProjectPosition(u16* out, s32 pos_x, s32 pos_y, s32 view_height);
 /* func_801C7498 */
 bool  Area_IsWithinReach(s32 from_x, s32 from_y, s32 to_x, s32 to_y, u8 reach, u8 other_reach);
-s32   func_801C7518(s32 pos_x, s32 pos_y, s32 reach);
+/* func_801C7518 */
+s32   Area_CheckReach(s32 pos_x, s32 pos_y, s32 reach);
 /* func_801C7608 */
 bool  Area_CanStepBetween(s16 x0, s16 y0, s16 x1, s16 y1);
 /* func_801C7824 */

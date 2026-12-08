@@ -1122,7 +1122,8 @@ s32  func_801E7EB4(s32 unused_character, s32 unused_record);
 s32  func_801E7EBC(s32 character_index, s32 record_index);
 s32  func_801E8BA0(s32 unused_character, s32 unused_record);
 
-void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values);
+/* func_80164EF8 */
+void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
 
 /* step values of g_MenuCampStepHandlers: one per handler. */
 typedef enum MenuCampStep {

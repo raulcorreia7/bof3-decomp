@@ -1,7 +1,8 @@
 #include "engine/slus/slus.h"
 
 /* Copies one record, patches 6 bytes, recalculates it, then flags 4 field comparisons. */
-MATCH void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values) {
+/* func_80164EF8 */
+MATCH void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values) {
     Character copy;
     u16*      org[4];
     u16*      loc[4];

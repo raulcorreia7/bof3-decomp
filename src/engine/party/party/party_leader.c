@@ -128,7 +128,7 @@ MATCH void Party_LeaderWalk(void) {
             SELF(Actor)->header.step  = 0;
             return;
         }
-        temp0 = func_801B0E44() & BYTE_MASK;
+        temp0 = Actor_StepWalk() & BYTE_MASK;
         if (temp0 == 3) {
             goto case_3;
         }

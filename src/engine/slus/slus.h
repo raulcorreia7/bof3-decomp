@@ -896,7 +896,8 @@ void                              UI_MessageConfirmWhenClosed(void);
 void                              UI_MessageUpdatePage(void);
 /* func_80150F8C */
 void                              UI_MessageWaitInput(void);
-void                              func_8015102C(void);
+/* func_8015102C */
+void                              UI_MessagePhaseEnd(void);
 /* func_801510DC */
 void                              UI_MessageRunChoice(void);
 /* func_8015115C */
@@ -969,12 +970,14 @@ void                              func_801576FC(u8* record);
 void                              func_801583BC(void* obj);
 void                              func_80158830(void* obj);
 void                              func_80158940(void* obj);
-extern void                       func_8015A9A4(void);
+/* func_8015A9A4 */
+extern void                       Actor_ProjectVisible(void);
 s8                                func_8015AD00(PanelSortItem* sort_list);
 void                              func_8015B2AC(s16* out, s32* in);
 /* func_8015B83C */
 u8                                Game_IsGeneFound(u8** cursor);
-void                              func_80163698(void);
+/* func_80163698 */
+void                              EMI_DoNothing(void);
 /* func_801642F4 */
 u8*                               LZ77_CopyBytes(u8* dest, const u8* src, u32 count);
 extern void                       func_80167428(void);

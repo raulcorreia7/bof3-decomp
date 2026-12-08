@@ -3,7 +3,8 @@
 #include <inline_c.h>
 
 /* Projects the area position through the GTE and registers visible actors. */
-MATCH void func_8015A9A4(void) {
+/* func_8015A9A4 */
+MATCH void Actor_ProjectVisible(void) {
     SVECTOR vec;
     s16     sxy[2];
     Actor*  task;

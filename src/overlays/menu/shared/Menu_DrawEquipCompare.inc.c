@@ -39,7 +39,7 @@ MATCH void Menu_DrawEquipCompareWindow(u8 index, s32 x, s32 y, u8* patch, u8 hid
     UI_TextDrawGlyphString(left + 49, top + 67, UI_TEXT_NORMAL, g_UITextFormatBuffer);
 
     if (hide_changes == 0) {
-        func_80164EF8(index, patch, compare.flags, compare.values);
+        Char_PreviewEquipStats(index, patch, compare.flags, compare.values);
         for (i = 0; i < MENU_EQUIP_COMPARE_STATS; i++) {
             if (compare.flags[i] == 4) {
                 icon = 0x11;

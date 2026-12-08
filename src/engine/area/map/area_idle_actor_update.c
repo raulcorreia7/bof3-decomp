@@ -82,7 +82,7 @@ MATCH u8 func_801BC760(void) {
     }
     state->u.field.counter.unsigned_value = count;
     func_801BD290(near_x, near_y, (s8*)&SELF(Actor)->direction);
-    result = func_801BC4D0();
+    result = Party_CheckWalkStep();
     if ((result & BYTE_MASK) != 1) {
         dy = abs(g_ScratchPad.cells.words[2] - near_x) + abs(g_ScratchPad.cells.words[3] - near_y);
         dx = abs(SELF(Actor)->pos.x.fixed - near_x) + abs(SELF(Actor)->pos.y.fixed - near_y);

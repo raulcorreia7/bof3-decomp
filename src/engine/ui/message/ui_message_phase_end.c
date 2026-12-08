@@ -1,7 +1,8 @@
 #include "engine/slus/slus.h"
 
 /* At phase 7 it calls UI_MessageStartRequest for state 4 or 5, otherwise resets the cursor, state and count fields and masks the +0x04 flags with 0xFFF3. */
-MATCH void func_8015102C(void) {
+/* func_8015102C */
+MATCH void UI_MessagePhaseEnd(void) {
     u8  one;
     u8  count;
     u8  phase;

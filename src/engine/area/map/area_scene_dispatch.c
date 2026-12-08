@@ -83,7 +83,7 @@ MATCH void func_80167428(void) {
         SELF(Actor)->header.mode = 1;
         return;
     }
-    if (!func_801B0E44()) {
+    if (!Actor_StepWalk()) {
         {
             Actor* a = SELF(Actor);
             dx       = abs(g_Game.members[0].pos.x.fixed - (a->pos.x.fixed + g_FacingStepOffsets[a->direction].x));
