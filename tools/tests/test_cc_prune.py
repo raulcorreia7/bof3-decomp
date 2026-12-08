@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-import cc
+from harness import cc
 
 
 @pytest.fixture(autouse=True)

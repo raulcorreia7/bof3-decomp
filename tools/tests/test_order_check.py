@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from order_check import (
+from checks.order import (
     check_asserts,
     check_prototypes,
     check_symbols,

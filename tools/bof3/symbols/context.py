@@ -1,9 +1,8 @@
-"""The checkout and per-run caches the symbol verbs share."""
+"""The checkout and shared helpers for symbol renames."""
 
 from __future__ import annotations
 
-from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 from bof3.adapters.git import git
@@ -12,63 +11,19 @@ from bof3.errors import SymbolError
 from bof3.resolve.ids import source_folder
 
 
-@dataclass(frozen=True)
-class Member:
-    """One member of a record, at its absolute offset from the record start."""
-
-    offset: int
-    path: str
-    ctype: str
-    size: int
-
-
-@dataclass(frozen=True)
-class Layout:
-    """A C type's size and members; ``record`` is false for a scalar or pointer."""
-
-    size: int
-    members: tuple[Member, ...]
-    record: bool
-
-
 @dataclass
 class Context:
-    """The checkout and the per-run caches the verbs share."""
+    """The checkout root used by symbol operations."""
 
     root: Path = ROOT
-    layouts: dict[str, Layout | None] = field(default_factory=dict)
-    layout_index: dict[str, dict] | None = None
-    spans: dict[str, dict[int, int]] = field(default_factory=dict)
-    ranges: dict[str, tuple[int, int] | None] = field(default_factory=dict)
 
     def git(
         self, *args: str, check: bool = True, env: dict[str, str] | None = None
     ) -> str:
         return git(*args, root=self.root, check=check, env=env)
 
-    @property
-    def layout_cache(self) -> Path:
-        return self.root / "build/symbol-layouts.json"
-
-    @property
-    def xref_cache(self) -> Path:
-        return self.root / "build/symbol-xrefs"
-
-
-@dataclass(frozen=True)
-class Table:
-    """Rows a verb found: ``keys`` (space-separated) name the JSON fields, ``heads`` and ``cells`` the text view."""
-
-    keys: str
-    rows: list[dict]
-    notes: tuple[str, ...] = ()
-    heads: str | None = None
-    cells: Callable[[dict], list[str]] | None = None
-
 
 RESIDENT = ("exe/slus_004_22", "emi/etc/game/00")
-
-
 DEFAULT_SCOPE = ("src", "include", "config", "docs", "asm")
 
 

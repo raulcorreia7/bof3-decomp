@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from bof3.resolve.layout import outside_sources
-from bof3.toolchain.splat import _from_common_folder
+from harness.splat import _from_common_folder
 
 
 def test_rows_of_an_image_with_outside_files_name_them_from_the_common_folder(

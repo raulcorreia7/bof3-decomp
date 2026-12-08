@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-import cc
+from harness import cc
 
 pytestmark = [
     pytest.mark.slow,

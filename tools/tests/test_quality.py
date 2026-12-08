@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import quality
+from checks import quality
 
 BODY = "MATCH void {name}(void) {{\n    a = 1;\n    b = 2;\n}}\n"
 

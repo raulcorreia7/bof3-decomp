@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import split
+from build import split
 
 
 def test_draft_rows_name_only_sources_with_a_draft_function(tmp_path: Path) -> None:

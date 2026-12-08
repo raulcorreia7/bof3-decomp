@@ -6,8 +6,8 @@ from pathlib import Path
 import pytest
 from fixture import put_symbols
 
-import check_names
-from check_names import offenders
+from checks import names as check_names
+from checks.names import offenders
 
 
 def test_an_invented_name_with_an_address_is_an_offender() -> None:
@@ -388,4 +388,4 @@ def test_a_rename_keeps_its_address_comment_and_row(
 def test_the_push_gate_runs_the_whole_tree_ratchet() -> None:
     gate = (Path(__file__).parents[1] / "gate.txt").read_text().splitlines()
     row = next(line for line in gate if line.startswith("names|"))
-    assert row.endswith("&& python3 tools/check_names.py")
+    assert row.endswith("&& python3 tools/checks/names.py")

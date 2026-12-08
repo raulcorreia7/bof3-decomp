@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from check_sources import find_members, images, orphans
+from checks.sources import find_members, images, orphans
 
 IMAGES = {
     "overlays/plchar/plp278/00": (

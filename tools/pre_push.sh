@@ -31,8 +31,7 @@ fi
 [ -n "$ref" ] || { echo "pre-push: no public/main or origin/main to compare with" >&2; exit 1; }
 
 # A branch may be behind the base ref: compare the merge base, so commits that landed after the
-# branch started do not read as work the branch removed. Checks that take the merge base themselves
-# still get $ref; typeloss.py does not, so it gets $base.
+# branch started do not read as work the branch removed.
 base=$(git merge-base "$ref" HEAD 2>/dev/null) || base=$ref
 
 jobs=${HEAVY_JOBS:-$(nproc 2>/dev/null || echo 4)}
@@ -43,18 +42,11 @@ status=0
 # tools/gate.txt lists the checks. A chain check runs after the one before it; a par check runs
 # in a worker pool bounded to $jobs so checks never oversubscribe the machine.
 export ref base bld logs
-rm -f "$logs"/*.rc "$logs/pre-hashes.json"
+rm -f "$logs"/*.rc
 have_check=false
 ninja -C "$bld" -t targets all 2>/dev/null | grep -q '^check:' && have_check=true
 have_compiler=false
 [ -x toolchains/gcc-2.7.2-psx/gcc ] && have_compiler=true
-
-# Preprocess once per compiler and share the hashes across check-plain, symbol-rows, c32 and hazards.
-if $have_compiler && [ -f "$bld/plain-flags.txt" ] && [ "${BOF3_CC_CACHE:-}" != 0 ]; then
-	if python3 tools/pre_hash.py --plain-flags "$bld/plain-flags.txt" --jobs "$jobs" --output "$logs/pre-hashes.json" >"$logs/pre-hash.log" 2>&1; then
-		export BOF3_PRE_HASHES="$logs/pre-hashes.json"
-	fi
-fi
 
 names=""
 chain=""

@@ -6,8 +6,8 @@ import re
 from pathlib import Path
 
 from bof3.core.paths import ASM, BUILD, TOOLCHAINS
-from bof3.link.script import parse
 from bof3.resolve.ids import asm_dir
+from harness.link_script import parse
 
 __all__ = ["Row", "flat", "link_script", "object_name", "rows", "source_object"]
 

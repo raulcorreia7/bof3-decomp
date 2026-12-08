@@ -20,9 +20,9 @@ BASE = {
     "config/symbols/exe+slus_004_22.toml": '["exe/slus_004_22"]\nOld_Name = { addr = 0x80010000 }\n',
 }
 TREE = ["sh", "check_tree.sh"]
-NAMES = ["python3", "check_names.py", "--diff"]
-MATCHES = ["python3", "check_matches.py"]
-MARKERS = ["python3", "check_markers.py", "--diff"]
+NAMES = ["python3", "checks/names.py", "--diff"]
+MATCHES = ["python3", "checks/matches.py"]
+MARKERS = ["python3", "checks/markers.py", "--diff"]
 DRAFT = "#ifdef NON_MATCHING\nvoid func_801D0000(void) {}\n#endif\n"
 # name: (file, its new text, checker, text the rejection prints)
 MUTATIONS = {

@@ -1,6 +1,14 @@
 from __future__ import annotations
 
-from check_hazards import family, judge, kept_rows, parse, sign_only
+from checks.host_c32 import (
+    classify,
+    family,
+    judge,
+    judge_compile,
+    kept_rows,
+    parse,
+    sign_only,
+)
 
 STDERR = """\
 src/a.c: In function 'f':
@@ -97,3 +105,23 @@ def test_an_argument_pointer_mismatch_and_an_implicit_call_are_sites_an_assignme
         ("src/a.c", "f", "argument-type"),
         ("src/a.c", "f", "implicit-declaration"),
     }
+
+
+def test_c32_compile_errors_are_classified_and_never_exempted() -> None:
+    assert judge_compile({}) == []
+    hits = judge_compile(
+        {
+            "src/a.c": (
+                "static-after-extern",
+                "static declaration of 'f' follows non-static",
+            )
+        }
+    )
+    assert len(hits) == 1 and "src/a.c" in hits[0] and "static-after-extern" in hits[0]
+    assert (
+        classify("static declaration of ‘f’ follows non-static declaration")
+        == "static-after-extern"
+    )
+    assert classify("lvalue required as left operand of assignment") == "cast-as-lvalue"
+    assert classify("conflicting types for ‘f’") == "conflicting-declaration"
+    assert classify("something else") == "other"

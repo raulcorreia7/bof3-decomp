@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from bof3.source import symtab
+from bof3.symbols import symtab
 
 
 def table(*rows: str) -> str:

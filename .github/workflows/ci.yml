@@ -49,7 +49,7 @@ jobs:
               files=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename') || files=
               file_count=$(printf '%s\n' "$files" | grep -c . || true)
               if [ "$file_count" -gt 0 ] && [ "$file_count" -lt 300 ] && \
-                 ! printf '%s\n' "$files" | grep -qE '^(include/|tools/(check_[^/]+\.py|pre_hash\.py|setup\.sh))$'; then
+                 ! printf '%s\n' "$files" | grep -qE '^(include/|tools/(checks/[^/]+\.py|setup\.sh))$'; then
                 skip=true
               fi
             fi
@@ -97,21 +97,18 @@ jobs:
             toolchains/psyq-compilers
             toolchains/psn00b_toolchain
           key: toolchain-${{ runner.os }}-${{ hashFiles('tools/setup.sh') }}
-      # `check-plain`, `symbol-rows`, `c32` and `hazards` each keep one small file per preprocessed
-      # source; a file's name covers the compiler, flags and preprocessed text, so a stale entry
-      # cannot pass a changed source. Restoring them replaces most compiles with one shared
-      # preprocess pass. The 9 GB object cache beside them is not restored.
+      # `psx-plain` and `host-c32` each keep one small file per preprocessed source; a file's name
+      # covers the compiler, flags and preprocessed text, so a stale entry cannot pass a changed
+      # source. The 9 GB object cache beside them is not restored.
       - if: steps.changes.outputs.code == 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            ~/.cache/bof3-cc/plain
-            ~/.cache/bof3-cc/rows
-            ~/.cache/bof3-cc/c32
-            ~/.cache/bof3-cc/hazards
-          key: check-cache-${{ runner.os }}-${{ hashFiles('tools/pre_hash.py', 'tools/check_plain.py', 'tools/check_symbol_rows.py', 'tools/check_c32.py', 'tools/check_hazards.py', 'tools/setup.sh') }}-${{ github.run_id }}
+            ~/.cache/bof3-cc/psx-plain
+            ~/.cache/bof3-cc/host-c32
+          key: check-cache-${{ runner.os }}-${{ hashFiles('tools/checks/psx_plain.py', 'tools/checks/host_c32.py', 'tools/setup.sh') }}-${{ github.run_id }}
           restore-keys: |
-            check-cache-${{ runner.os }}-${{ hashFiles('tools/pre_hash.py', 'tools/check_plain.py', 'tools/check_symbol_rows.py', 'tools/check_c32.py', 'tools/check_hazards.py', 'tools/setup.sh') }}-
+            check-cache-${{ runner.os }}-${{ hashFiles('tools/checks/psx_plain.py', 'tools/checks/host_c32.py', 'tools/setup.sh') }}-
             check-cache-${{ runner.os }}-
       # The compiler and tracked headers only: no SDK object is downloaded or built.
       - if: steps.changes.outputs.code == 'true'

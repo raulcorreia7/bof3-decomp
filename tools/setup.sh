@@ -69,7 +69,7 @@ fi
 step() { printf 'setup: %s\n' "$*"; }
 
 # The merge driver `.gitattributes` names for config/symbols/<image>.toml.
-git config merge.symbols.driver 'python3 tools/merge_symbols.py %O %A %B'
+git config merge.symbols.driver 'python3 tools/build/merge_symbols.py %O %A %B'
 
 # Submodules: a clone made without --recursive has them empty.
 modules="third_party/maspsx"
@@ -146,13 +146,14 @@ fi
 # Retail payloads from the disc image in inputs/external.
 # A missing disc still leaves the disc-free build graph below.
 failed=
-if [ -n "$payloads" ]; then .venv/bin/python tools/setup.py || failed=1; else step "retail payloads skipped"; fi
+if [ -n "$payloads" ]; then .venv/bin/python tools/build/setup.py || failed=1; else step "retail payloads skipped"; fi
 
 # The build graph; re-running configure also picks up a disc added since the last run.
 if command -v cmake >/dev/null 2>&1 && { [ -x .venv/bin/ninja ] || command -v ninja >/dev/null 2>&1; }; then
-	step "cmake -G Ninja -B build/cmake -S ."
+	bld=${BUILD_DIR:-build/cmake}
+	step "cmake -G Ninja -B $bld -S ."
 	mkdir -p build
-	PATH="$PWD/.venv/bin:$PATH" cmake -G Ninja -B build/cmake -S . >build/setup.log 2>&1 ||
+	PATH="$PWD/.venv/bin:$PATH" cmake -G Ninja -B "$bld" -S . >build/setup.log 2>&1 ||
 		{ echo "setup: cmake configure failed; see build/setup.log" >&2; exit 1; }
 fi
 [ -z "$failed" ] || exit 1

@@ -2,7 +2,7 @@ from pathlib import Path
 
 from fixture import put_symbols
 
-from bof3.toolchain.splat import splat_input_digest
+from harness.splat import splat_input_digest
 
 SPLAT = "sha1: 00\nsymbol_owners:\n  - exe/other\nsegments: []\n"
 

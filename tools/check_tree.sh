@@ -92,7 +92,7 @@ if [ -n "$base" ]; then
 	git diff -w -U0 "$base...HEAD" -- src include >"$words_file"
 	# A `Renamed: <old> -> <new>` line in a commit message maps the removed lines to the new names.
 	pool_file=$(mktemp)
-	(cd tools && python3 -m bof3.source.renames "$base") <"$words_file" >"$pool_file"
+	(cd tools && python3 -m bof3.symbols.renames "$base") <"$words_file" >"$pool_file"
 	added=$(awk '
 		function key(s) { gsub(/[A-Za-z_][A-Za-z0-9_]*\(/, "(", s); gsub(/[ \t]+/, "", s); return s }
 		NR == FNR { if ($0 ~ /^-[^-]/) pool[key(substr($0, 2))]++; next }
@@ -276,5 +276,5 @@ PY
 	fi
 	[ "$bad" = 0 ] || exit 1
 fi
-python3 tools/check_sources.py
+python3 tools/checks/sources.py
 echo "check-tree: ok"

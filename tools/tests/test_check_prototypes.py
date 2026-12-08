@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from check_prototypes import family, find, fix, judge
+from checks.prototypes import family, find, fix, judge
 
 HEADER = "src/engine/x/x.h"
 SOURCE = "src/engine/x/x.c"

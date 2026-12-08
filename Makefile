@@ -65,7 +65,7 @@ disc: need-disc need-cli $(BLD)/build.ninja ## Rebuild the disc in build/disc-re
 	$(COMPILE) --target disc
 
 verify-disc: need-disc ## Check your disc dump and its extracted files against the manifest.
-	.venv/bin/python tools/disc.py verify --no-images
+	.venv/bin/python tools/build/disc.py verify --no-images
 
 report: need-payloads $(BLD)/build.ninja ## Write build/report.json, the status site input (needs objdiff-cli).
 	$(COMPILE) --target report
