@@ -17,9 +17,9 @@ ASSERT_SIZE(SceneFlagPair, 2);
  * the halfword to func_8014DD3C and stores the byte at +2 in the work
  * record. */
 typedef struct ScriptEntry {
-    u16 unk_00;
-    u8  unk_02;
-    u8  unk_03;
+    u16 scene_record;  /* 0x00 - passed to Area_SceneSelectRecord */
+    u8  script_record; /* 0x02 - stored in SELF(Actor)->script_record */
+    u8  mirror;        /* 0x03 - stored in SELF(Actor)->mirror */
 } ScriptEntry;
 
 ASSERT_SIZE(ScriptEntry, 0x04);

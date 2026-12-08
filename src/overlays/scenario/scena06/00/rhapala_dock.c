@@ -7,7 +7,7 @@ MATCH static void Scene_RunWyndiaCourt(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 1;
                 Scene_SetupParty(3);
                 g_ScenarioState.sub_step = 1;
@@ -26,7 +26,7 @@ MATCH static void Scene_RunWyndiaCourt(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_066, 6);
             break;
         case 6:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_ScriptVars[0]          = 0;
                 g_ScenarioState.sub_step = 0;
@@ -34,7 +34,7 @@ MATCH static void Scene_RunWyndiaCourt(void) {
             }
             break;
         case 10:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 0xF;
                 switch (g_Game.members[0].facing) {
                     case FACING_UP_RIGHT:
@@ -62,7 +62,7 @@ MATCH static void Scene_RunWyndiaCourt(void) {
             }
             break;
         case 15:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 0x19;
                 Scene_SetupParty(8);
                 g_ScenarioState.sub_step = 16;
@@ -289,7 +289,7 @@ MATCH static void Scene_RunDockArrival(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_013, 1);
             break;
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Scene_SetupParty(0);
                 g_ScenarioState.sub_step = 2;
             }
@@ -322,7 +322,7 @@ MATCH static void Scene_RunDockArrival(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_026, 6);
             break;
         case 6:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[2]          = 1;
                 g_ScenarioState.sub_step = 7;
                 SYS_SetFlag(g_SceneFlags, 13);
@@ -341,7 +341,7 @@ MATCH static void Scene_RunDockArrival(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_041, 11);
             break;
         case 11:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Scene_SetupParty(2);
                 g_ScenarioState.sub_step = 12;
             }
@@ -357,7 +357,7 @@ MATCH static void Scene_RunDockArrival(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_041, 21);
             break;
         case 21:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Scene_SetupParty(0);
                 g_ScenarioState.sub_step = 22;
             }
@@ -373,7 +373,7 @@ MATCH static void Scene_RunDockArrival(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_019, 31);
             break;
         case 31:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0;
@@ -451,7 +451,7 @@ MATCH static void Scene_RunShisuDock(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_056, 3);
             break;
         case 3:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             UI_ModeSet(UI_MODE_SLOW_FADE_IN);

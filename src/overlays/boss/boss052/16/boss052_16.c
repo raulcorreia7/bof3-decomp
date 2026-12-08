@@ -46,12 +46,12 @@ MATCH static void Boss_DoNothing_800C19C4(void) {
 /* On the task's mode-7 step-1 event, arms the active enemy's next action: copies the enemy's work record into a fresh battle-effect slot and seeds the slot's handler bytes. */
 /* func_800C19CC */
 MATCH static void Boss_SpawnCastOverlay(void) {
-    PartyMember*     task;
-    BattleWorkImage* slot;
-    BattleWorkImage* row;
-    u32              effect_slot;
-    s32              offset;
-    s32              enemy;
+    PartyMember* task;
+    Cpy116*      slot;
+    Cpy116*      row;
+    u32          effect_slot;
+    s32          offset;
+    s32          enemy;
 
     task = SELF(PartyMember);
     if (task->header.mode != BATTLE_ENEMY_MODE_CAST || task->header.step != 1 || task->arg.count != 0) {
@@ -61,10 +61,9 @@ MATCH static void Boss_SpawnCastOverlay(void) {
     effect_slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 4);
     offset      = (effect_slot & BYTE_MASK) * sizeof(BattleEffect);
     enemy       = g_Battle.active_battler;
-    slot        = (BattleWorkImage*)((u8*)g_BattleEffects + offset);
-    row =
-        (BattleWorkImage*)((u8*)g_BattleEnemyBattlers + (enemy - BATTLE_PARTY_CHARACTERS_COUNT) * sizeof(EnemyBattler));
-    *slot                                                = *row;
+    slot        = (Cpy116*)((u8*)g_BattleEffects + offset);
+    row   = (Cpy116*)((u8*)g_BattleEnemyBattlers + (enemy - BATTLE_PARTY_CHARACTERS_COUNT) * sizeof(EnemyBattler));
+    *slot = *row;
     g_BattleEffects[effect_slot & BYTE_MASK].header.mode = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].header.step = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].slot_mode   = 3;

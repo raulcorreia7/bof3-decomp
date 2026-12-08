@@ -33,7 +33,7 @@ MATCH void Scene_RunWalletEvent(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_115, 16);
             break;
         case 16:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Scene_SeedManorActor(145);
                 g_ScenarioState.sub_step = 17;
                 g_ScriptVars[0]          = 0x19;
@@ -113,7 +113,7 @@ MATCH void Scene_RunManorAlarm(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_127, 0xB);
             break;
         case 11:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 SCENARIO_RETURN_TO_START();
             }
@@ -198,12 +198,12 @@ MATCH void Scene_RunManorRest(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             UI_MessageStartArea(MSG_SCENA02_111);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
 
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 0;
                 goto reset;
             }
@@ -267,7 +267,7 @@ MATCH void Scene_RunManorRest(void) {
                 if (g_ScriptVars[0] == 0x5C) {
                     D_8014865C               = -2;
                     D_80148698               = 1;
-                    g_GameEntryState         = GAME_MODE_SHOP;
+                    g_GameMode               = GAME_MODE_SHOP;
                     g_MenuStep.step          = 0;
                     D_80148699               = 0;
                     g_ScenarioState.sub_step = 25;
@@ -280,17 +280,17 @@ MATCH void Scene_RunManorRest(void) {
             break;
 
         case 25:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 goto reset;
             }
             break;
 
         case 10:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 if (g_ScriptVars[0] == 0x5C) {
                     D_8014865C               = -2;
                     D_80148698               = 1;
-                    g_GameEntryState         = GAME_MODE_SHOP;
+                    g_GameMode               = GAME_MODE_SHOP;
                     g_MenuStep.step          = 0;
                     D_80148699               = 0;
                     g_ScenarioState.sub_step = 25;

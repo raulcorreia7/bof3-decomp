@@ -241,17 +241,17 @@ typedef enum ShopId {
     SHOP_SYN_CITY_EQUIPMENT_2           = 39,
 } ShopId;
 
-typedef struct ShopItemRef {
+typedef struct ShopStockItem {
     u8 item_type; /* ItemCategory */
     u8 item_index;
-} ShopItemRef;
+} ShopStockItem;
 
 typedef struct ShopStock {
-    u8          item_count;
-    ShopItemRef slots[SHOP_STOCK_MAX];
+    u8            item_count;
+    ShopStockItem slots[SHOP_STOCK_MAX];
 } ShopStock;
 
-ASSERT_SIZE(ShopItemRef, SHOP_ITEM_REF_SIZE);
+ASSERT_SIZE(ShopStockItem, SHOP_ITEM_REF_SIZE);
 ASSERT_SIZE(ShopStock, SHOP_STRIDE);
 
 #define SHOP_ITEM(item_type, item_index) {(item_type), (item_index)}

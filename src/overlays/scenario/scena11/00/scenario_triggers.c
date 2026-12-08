@@ -142,12 +142,12 @@ MATCH void Scene_RunMarinerVoyage(void) {
 
         case 11:
             UI_MessageStartArea(MSG_SCENA11_004);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0xC;
             break;
 
         case 12:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 0xD;
@@ -218,13 +218,13 @@ MATCH void Scene_RunMarinerVoyage(void) {
             }
             *claimed = 0;
             UI_MessageStartArea(MSG_SCENA11_026);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x10;
             break;
         }
 
         case 16:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             UI_ModeSet(UI_MODE_LONG_FADE_OUT);
@@ -422,7 +422,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
             break;
 
         case 37:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 0x26;
@@ -459,7 +459,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
 MATCH void Scene_RunVoyageEnd(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 1;
                 Scene_SetupParty(9);
                 g_ScenarioState.sub_step = 1;
@@ -482,7 +482,7 @@ MATCH void Scene_RunVoyageEnd(void) {
         case 4:
             break;
         case 5:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 1;
                 Scene_SetupParty(10);
                 g_ScenarioState.sub_step = 6;
@@ -506,7 +506,7 @@ MATCH void Scene_RunVoyageEnd(void) {
             }
             break;
         case 9:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0;
                 Scene_RequestChapterAdvance();

@@ -15,13 +15,13 @@
 #include <rand.h>
 
 /* The menu, shop and start overlays dispatch on the step, then the sub-step and the state within it. */
-typedef struct MenuStep {
+typedef struct MenuPhase {
     u8 step;
     u8 sub_step;
     u8 state;
-} MenuStep;
+} MenuPhase;
 
-ASSERT_SIZE(MenuStep, 3);
+ASSERT_SIZE(MenuPhase, 3);
 
 /* The g_SceneEvents handlers with a known role; the other handlers stay numeric. */
 typedef enum SceneEventMode {
@@ -212,7 +212,7 @@ extern volatile u8    D_8014862E;
 /* D_8014864C */
 extern u8             g_UIPanelMode;
 /* D_80148650 */
-extern MenuStep       g_MenuStep;
+extern MenuPhase      g_MenuStep;
 /* FAKE: retail reads the three bytes as separate symbols; where the shared base
  * of g_MenuStep changes the code, the shop and start overlays keep these. */
 extern u8             D_80148650;

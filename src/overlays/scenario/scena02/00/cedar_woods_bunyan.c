@@ -85,7 +85,7 @@ MATCH void Scene_RunGuardBribe(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_101, 1);
             break;
         case 1:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScriptVars[0] = 1;
@@ -157,7 +157,7 @@ MATCH void Scene_RunGuardBribe(void) {
         case 3:
         case 4:
         case 13:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScriptVars[0] = 0x10;
@@ -172,7 +172,7 @@ MATCH void Scene_RunGuardBribe(void) {
             u8* state;
             u8* vars;
 
-            state = &g_GameStateIndex;
+            state = &g_GameRequest;
             if (*state == GAME_REQUEST_MESSAGE) {
                 break;
             }

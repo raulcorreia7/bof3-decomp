@@ -9,7 +9,7 @@ MATCH void Game_UpdateClock(void) {
     u8         next;
     u8         hours;
 
-    if (g_GameStateIndex != GAME_REQUEST_SCENE_CAMERA) {
+    if (g_GameRequest != GAME_REQUEST_SCENE_CAMERA) {
         clock = &g_SaveData.play_clock;
         if ((*(volatile u32*)clock & 0xFFFFFFu) != GAME_CLOCK_STOPPED) {
             if (++clock->thirtieths >= GAME_CLOCK_THIRTIETHS_PER_SECOND) {

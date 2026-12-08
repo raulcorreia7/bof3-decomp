@@ -153,10 +153,10 @@ void PlChar_SpawnActor(u8 type, s32 x, s32 y);
             Party_FlashDamage(PARTY_DAMAGE_COLOR_RED);                          \
             Char_HPLose(1, g_Game.current->chr.character_id);                   \
             UI_MessageRequest(MSG_SYSTEM_STUNG_BY_CATERPILLAR);                 \
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;                    \
+            g_GameRequest            = GAME_REQUEST_MESSAGE;                    \
             SELF(Actor)->param.value = 1;                                       \
         }                                                                       \
-        g_GameStateIndex = GAME_REQUEST_MESSAGE;                                \
+        g_GameRequest = GAME_REQUEST_MESSAGE;                                   \
         return 1;                                                               \
     }                                                                           \
     return 0;

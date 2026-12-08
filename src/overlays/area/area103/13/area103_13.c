@@ -233,11 +233,6 @@ MATCH static void Area_ZubloRingUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaZubloRingModeHandlers, SELF(Actor)->header.mode);
 }
 
-static inline void Area_InitZubloRingWork(Actor* work, s32 active_word) {
-    ((s16*)work)[16] = 0;
-    ((s32*)work)[9]  = active_word;
-}
-
 /* func_801F3718 */
 MATCH static void Area_ZubloRingStart(void) {
     Actor* work = SELF(Actor);
@@ -438,8 +433,8 @@ MATCH static void Area_ZubloSceneWaitBattle(void) {
     u32* state;
     u8   ticks;
 
-    /* g_GameEntryState and the entry substate, read as one word. */
-    state = (u32*)&g_GameEntryState;
+    /* g_GameMode and the entry substate, read as one word. */
+    state = (u32*)&g_GameMode;
     if (*state == 0x50005 && (LOHU(*D_801EB6B2) & 0x4000) != 0) {
         SELF(Actor)->header.step++;
     }
@@ -536,8 +531,8 @@ MATCH static void Area_ZubloBeatWaitBattle(void) {
     u32* state;
     u8   ticks;
 
-    /* g_GameEntryState and the entry substate, read as one word. */
-    state = (u32*)&g_GameEntryState;
+    /* g_GameMode and the entry substate, read as one word. */
+    state = (u32*)&g_GameMode;
     if (*state == 0x50005 && (D_801EB7CA & 0x4000) != 0) {
         SELF(Actor)->header.step++;
     }

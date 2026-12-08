@@ -67,7 +67,7 @@ MATCH void Party_LeaderRun(void) {
 /* func_801B036C */
 MATCH void Party_LeaderIdle(void) {
     if (!(g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) &&
-        (g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) && !(Party_TestFloorDamageHeavy(1) & BYTE_MASK) &&
+        (g_GameRequest != GAME_REQUEST_AREA_CHANGE) && !(Party_TestFloorDamageHeavy(1) & BYTE_MASK) &&
         !(Party_TestFloorDamageMedium(1) & BYTE_MASK)) {
         if (func_801B544C() & BYTE_MASK) {
             g_Game.current->u.field.step.value = 0;

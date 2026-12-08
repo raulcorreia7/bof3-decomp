@@ -962,7 +962,7 @@ MATCH void func_801F5608(void) {
 MATCH void Area_ShowEntryDenied(void) {
     UI_MessageStartArea(SYS_TestFlag(g_SceneFlags, 4) ? MSG_AREA082_ENTRY_DENIED_HOLY_GROUND
                                                       : MSG_AREA082_ENTRY_DENIED_PERMIT);
-    g_GameStateIndex = GAME_REQUEST_MESSAGE;
+    g_GameRequest = GAME_REQUEST_MESSAGE;
 }
 
 /* D_801F5734 */

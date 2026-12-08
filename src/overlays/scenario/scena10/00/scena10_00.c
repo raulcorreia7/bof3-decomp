@@ -642,12 +642,12 @@ MATCH void Scene_RunDeisMeeting(void) {
         case 1:
             if (--g_ScenarioState.timer == 0) {
                 UI_MessageStartArea((s16)Scene_GetDeisMessage());
-                g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                g_GameRequest            = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 2;
             }
             break;
         case 2:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0]          = 1;
                 g_ScenarioState.sub_step = 3;
             }
@@ -807,7 +807,7 @@ MATCH void Scene_RunDeisMeeting(void) {
             }
             break;
         case 17:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.sub_step = 18;
@@ -887,7 +887,7 @@ MATCH void Scene_RunDeisMeeting(void) {
             }
             break;
         case 24:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_ScriptVars[0] == 0x25) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE && g_ScriptVars[0] == 0x25) {
                 Game_RequestAreaChange(AREA_ID_DEIS_ROOM, TO_COORD_HALF(6), TO_COORD(7),
                                        AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 g_ScenarioState.sub_step = 25;
@@ -936,7 +936,7 @@ MATCH void Scene_RunGuildDock(void) {
             }
             break;
         case 2:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.sub_step = 4;
                 g_ScriptVars[0]++;
             }
@@ -1044,7 +1044,7 @@ MATCH void Scene_RunGuildDock(void) {
             }
             break;
         case 17:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Item_VitalAdd(VITAL_ITEM_MEMO);
                 SND_BGMPause(0x3F);
                 SND_XAStartStream(2, 1);
@@ -1123,17 +1123,17 @@ MATCH void Scene_RunShipParts(void) {
                     g_ScenarioState.sub_step = 2;
                 }
                 UI_MessageStartArea(message_index);
-                g_GameStateIndex = GAME_REQUEST_MESSAGE;
+                g_GameRequest = GAME_REQUEST_MESSAGE;
             }
             break;
         case 2:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 0;
                 goto clear_script;
             }
             break;
         case 3:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 slot                   = Actor_FindFreeSpawned();
                 g_SceneCameraActorSlot = slot;
                 if (slot != GAME_NONE) {
@@ -1199,12 +1199,12 @@ MATCH void Scene_RunShipParts(void) {
                 g_AreaDrawFlags = 0;
                 SYS_ThreadWait(1);
                 Scene_RunScenario(0);
-                g_GameStateIndex         = GAME_REQUEST_SHOP;
+                g_GameRequest            = GAME_REQUEST_SHOP;
                 g_ScenarioState.sub_step = 22;
             }
             break;
         case 22:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 Game_RequestAreaChange(AREA_ID_URKAN_TAPA_WORLD_MAP, 0x280000, 0x220000, FACING_UP);
                 g_GameRequestType        = GAME_NONE;
                 g_GameEntryMode          = GAME_NONE;
@@ -1212,7 +1212,7 @@ MATCH void Scene_RunShipParts(void) {
             }
             break;
         case 23:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(0xB);
                 g_ScenarioState.sub_step = 24;
@@ -1319,7 +1319,7 @@ MATCH void Scene_RunAnglerFight(void) {
         case 5:
             if (g_ScriptVars[0] == 0x23) {
                 UI_MessageStartArea((s16)Scene_GetAnglerMessage());
-                g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                g_GameRequest            = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 6;
             }
             break;
@@ -1918,11 +1918,11 @@ MATCH void Scene_RunSeaVoyage(void) {
                 break;
             }
             UI_MessageStartArea(0x96);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x31;
             break;
         case 49:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
@@ -2095,7 +2095,7 @@ MATCH void Scene_RunZigVoyage(void) {
 /* func_801FC830 */
 MATCH void Scene_RunCaveTrigger(void) {
     if (g_ScenarioState.sub_step == 1) {
-        if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+        if (g_GameRequest != GAME_REQUEST_MESSAGE) {
             Scene_SetupParty(2);
             SYS_SetFlag(g_SceneFlags, 52);
             g_ScenarioState.step     = 0;
@@ -2122,12 +2122,12 @@ MATCH void Scene_RunTidalCaves(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             UI_MessageStartArea(MSG_SCENA10_002);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
 
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_PadStates[0].held != 0) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE && g_PadStates[0].held != 0) {
                 Scene_SetupParty(0);
                 g_ScenarioState.timer    = 0x1E;
                 g_ScenarioState.sub_step = 2;
@@ -2203,7 +2203,7 @@ MATCH void Scene_RunGaistDuel(void) {
             }
             break;
         case 5:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(g_SceneFlags, 0x3A);
                 g_GameFlags &= ~0x10;
@@ -2214,7 +2214,7 @@ MATCH void Scene_RunGaistDuel(void) {
             }
             break;
         case 8:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_SetScriptActive();
                 SYS_SetFlag(g_SceneFlags, 0x3B);
                 g_GameFlags &= ~0x10;
@@ -2228,7 +2228,7 @@ MATCH void Scene_RunGaistDuel(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA10_058, 11);
             break;
         case 11:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
@@ -2388,7 +2388,7 @@ MATCH void Scene_PickUpItem(Actor* actor) {
             } else {
                 UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM_NO_ROOM);
             }
-            g_GameStateIndex = GAME_REQUEST_MESSAGE;
+            g_GameRequest = GAME_REQUEST_MESSAGE;
             return;
         }
         i++;

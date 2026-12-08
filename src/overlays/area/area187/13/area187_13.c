@@ -26,13 +26,13 @@ MATCH void func_801F2CDC(void) {
             break;
 
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Scene_ClearEventState();
             }
             break;
 
         case 2:
-            if (g_GameStateIndex != *state) {
+            if (g_GameRequest != *state) {
                 Scene_ClearEventState();
                 g_SaveData.return_point.pending = 0;
                 SYS_ClearFlag(state + 0x63C, 119);

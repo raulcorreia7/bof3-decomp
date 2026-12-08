@@ -40,7 +40,7 @@ MATCH void Area_WyndiaBasementPillarSequence(void) {
             }
             break;
         case 4:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;

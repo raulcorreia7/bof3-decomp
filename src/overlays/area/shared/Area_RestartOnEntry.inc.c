@@ -35,10 +35,10 @@ MATCH void Area_RequestRestartOnEntryChange(void) {
     u8     step;
 
     Area_SetScreenOrigin();
-    if (g_GameEntryState != GAME_MODE_AREA_LOAD) {
+    if (g_GameMode != GAME_MODE_AREA_LOAD) {
         work = SELF(Actor);
         step = work->param.value;
-        if (step == work->option_flags && g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) {
+        if (step == work->option_flags && g_GameRequest != GAME_REQUEST_AREA_CHANGE) {
             if (step != 1) {
                 goto tail; /* skips the arming stores: run the step only */
             }

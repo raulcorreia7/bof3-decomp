@@ -76,6 +76,7 @@ run the disc-free checks ([without a disc](docs/toolchain.md#without-a-disc)).
 | `make match FUNC=...` | Compare one function against retail (`FUNC=exe/slus_004_22@0x8015C9CC`) |
 | `make archives`       | Repack every EMI archive with the built images in place                 |
 | `make disc`           | Rebuild the full disc image and verify all 887 files and both tracks    |
+| `make checksums`      | Verify every disc file and built image against `config/disc.toml`       |
 | `make test`           | Run Python tool tests via `ctest`                                       |
 | `make format`         | Format C, Python, TOML, and Markdown (`CHECK=1` to verify only)         |
 | `make gate`           | Run the full pre-push verification suite                                |
@@ -90,7 +91,7 @@ files ([third-party tools](third_party/README.md)).
 
 ## Next steps
 
-- [Contributing](CONTRIBUTING.md#your-first-match): build, inspect a function, and open a pull
+- [Contributing](CONTRIBUTING.md#your-first-contribution): quickstart, workflow, and opening a pull
   request.
 - [Documentation index](docs/README.md): toolchain, matching, naming, layout, portability, and
   subsystems.

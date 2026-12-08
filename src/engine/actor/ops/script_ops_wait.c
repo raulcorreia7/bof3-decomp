@@ -17,7 +17,7 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
             g_ScrollHeight     = Area_HeightSample(g_PartyPos.x.fixed, g_PartyPos.y.fixed);
             return value;
         case ACTOR_SCRIPT_WAIT_PLAY_CUE_ON_SCRIPT:
-            if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
+            if (g_GameRequest != GAME_REQUEST_BATTLE) {
                 pc                           = Actor_ReadState();
                 g_ScratchPad.cells.halves[0] = pc;
                 if (SELF(Actor)->script_pc != pc) {
@@ -84,7 +84,7 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
             state->flags |= ACTOR_INTERACTION_MOVING;
             break;
         case ACTOR_SCRIPT_WAIT_WAIT_MESSAGE:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE)
+            if (g_GameRequest != GAME_REQUEST_MESSAGE)
                 return value;
             state->cursor--;
             break;
@@ -110,7 +110,7 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
             state->cursor += 1;
             break;
         case ACTOR_SCRIPT_WAIT_WAIT_BATTLE:
-            if (g_GameStateIndex != GAME_REQUEST_BATTLE)
+            if (g_GameRequest != GAME_REQUEST_BATTLE)
                 return value;
             state->cursor--;
             break;

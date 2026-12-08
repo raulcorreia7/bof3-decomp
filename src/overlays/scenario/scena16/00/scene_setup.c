@@ -536,11 +536,11 @@ MATCH static void Scene_RunMineDiscovery(void) {
                 next_state  = &g_ScenarioState.sub_step;
                 *next_state = (*next_state + 1u);
             }
-            g_GameStateIndex = GAME_REQUEST_MESSAGE;
+            g_GameRequest = GAME_REQUEST_MESSAGE;
             break;
 
         case 1:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 return;
             }
             state  = &g_ScenarioState.sub_step;
@@ -559,11 +559,11 @@ MATCH static void Scene_RunMineDiscovery(void) {
                 next_state  = &g_ScenarioState.sub_step;
                 *next_state = (*next_state + 1u);
             }
-            g_GameStateIndex = GAME_REQUEST_MESSAGE;
+            g_GameRequest = GAME_REQUEST_MESSAGE;
             break;
 
         case 3:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_ScriptVars[0] == 4u) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE && g_ScriptVars[0] == 4u) {
                 g_ScenarioState.timer    = 0x130u;
                 g_ScenarioState.sub_step = (g_ScenarioState.sub_step + 1u);
             }

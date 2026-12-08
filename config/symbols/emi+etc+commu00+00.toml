@@ -34,7 +34,7 @@ Fairy_SetLabelRoomType12 = { addr = 0x801F1204, type = "func", source = "Label o
 Fairy_SetLabelRoomType13 = { addr = 0x801F1254, type = "func", source = "Label of a type-13 room: the fixed label 0xC00A." }
 Fairy_StartCommu01Scene = { addr = 0x801F1294, type = "func", source = "Scene object handler: starts scene event mode 14 (the commu01 scene)." }
 Fairy_StockShopFromJob = { addr = 0x801F12C8, type = "func", source = "Scene object handler: sets the shop stock count of the object's slot from the job's record row." }
-Fairy_ShowPlayRecordMessage = { addr = 0x801F1318, type = "func", source = "Formats the play clock hours and minutes, g_BattleCount and D_80145030 into text variables 0 to 3, starts area message FAIRY_MESSAGE_PLAY_RECORD and sets g_GameStateIndex to GAME_REQUEST_MESSAGE." }
+Fairy_ShowPlayRecordMessage = { addr = 0x801F1318, type = "func", source = "Formats the play clock hours and minutes, g_BattleCount and D_80145030 into text variables 0 to 3, starts area message FAIRY_MESSAGE_PLAY_RECORD and sets g_GameRequest to GAME_REQUEST_MESSAGE." }
 Fairy_ShowDrawerRecordMessage = { addr = 0x801F13B8, type = "func", source = "Scene object handler: formats the three drawer counters and shows the PLAY_RECORD_DRAWERS message." }
 Fairy_StartGiftScene = { addr = 0x801F1444, type = "func", source = "Scene object handler: starts scene event mode 21 (the gift scene) for the object's job." }
 Fairy_StartExploreRewardScene = { addr = 0x801F1484, type = "func", source = "Scene object handler: starts scene event mode 22 (the explore reward scene) for the object's job." }

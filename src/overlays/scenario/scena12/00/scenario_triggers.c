@@ -22,11 +22,11 @@ MATCH void Scene_RunShipDeck(void) {
             break;
         case 5:
             UI_MessageStartArea(MSG_SCENA12_011);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 6;
             return;
         case 6:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 return;
             }
             Game_ClearScriptActive();
@@ -108,11 +108,11 @@ MATCH void Scene_RunShipDeck(void) {
             return;
         case 18:
             UI_MessageStartArea(MSG_SCENA12_023);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x13;
             return;
         case 19: {
-            u8* armed = &g_GameStateIndex;
+            u8* armed = &g_GameRequest;
             if (*armed == 2) {
                 return;
             }
@@ -121,7 +121,7 @@ MATCH void Scene_RunShipDeck(void) {
             return;
         }
         case 20:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 return;
             }
             g_ScenarioState.sub_step = 0x1D;
@@ -205,7 +205,7 @@ MATCH void Scene_RunShipDeck(void) {
 MATCH void Scene_RunShipCabins(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             switch (g_GameArea.cell_type) {
@@ -216,7 +216,7 @@ MATCH void Scene_RunShipCabins(void) {
                         case CHAR_ID_PECO:
                         case CHAR_ID_RYU_ADULT:
                             UI_MessageStartArea(0x19);
-                            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                            g_GameRequest            = GAME_REQUEST_MESSAGE;
                             g_ScenarioState.sub_step = 1;
                             break;
                         case CHAR_ID_TEEPO:
@@ -224,7 +224,7 @@ MATCH void Scene_RunShipCabins(void) {
                         case CHAR_ID_MOMO:
                         case CHAR_ID_NINA_ADULT:
                             UI_MessageStartArea(0x1A);
-                            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                            g_GameRequest            = GAME_REQUEST_MESSAGE;
                             g_ScenarioState.sub_step = 0xA;
                             break;
                     }
@@ -236,7 +236,7 @@ MATCH void Scene_RunShipCabins(void) {
                         case CHAR_ID_PECO:
                         case CHAR_ID_RYU_ADULT:
                             UI_MessageStartArea(0x18);
-                            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                            g_GameRequest            = GAME_REQUEST_MESSAGE;
                             g_ScenarioState.sub_step = 0xA;
                             break;
                         case CHAR_ID_TEEPO:
@@ -244,7 +244,7 @@ MATCH void Scene_RunShipCabins(void) {
                         case CHAR_ID_MOMO:
                         case CHAR_ID_NINA_ADULT:
                             UI_MessageStartArea(0x19);
-                            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                            g_GameRequest            = GAME_REQUEST_MESSAGE;
                             g_ScenarioState.sub_step = 1;
                             break;
                     }
@@ -252,7 +252,7 @@ MATCH void Scene_RunShipCabins(void) {
             }
             break;
         case 1:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             if (g_ScriptVars[0] == 0xA) {
@@ -298,7 +298,7 @@ MATCH void Scene_RunShipCabins(void) {
             g_ScenarioState.step     = 0;
             break;
         case 10:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Game_ClearScriptActive();
@@ -307,7 +307,7 @@ MATCH void Scene_RunShipCabins(void) {
             g_ScenarioState.step     = 0;
             break;
         case 20:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
             g_AreaDrawFlags = 0;
@@ -453,7 +453,7 @@ MATCH void Scene_RunShipCabins(void) {
             g_ScenarioState.step     = 0;
             break;
         case 30: {
-            u8* state = &g_GameStateIndex;
+            u8* state = &g_GameRequest;
 
             if (*state != 0) {
                 break;
@@ -465,7 +465,7 @@ MATCH void Scene_RunShipCabins(void) {
             break;
         }
         case 31:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
             g_ScriptVars[0]          = 2;
@@ -583,11 +583,11 @@ MATCH void Scene_RunAmmonite(void) {
                     UI_MessageStartArea(2);
                 }
             }
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0xF;
             break;
         case 15:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 g_ScriptVars[0]          = 0xA;
                 g_ScenarioState.sub_step = 0x10;
             }
@@ -735,11 +735,11 @@ MATCH void Scene_RunAmmonite(void) {
             break;
         case 46:
             UI_MessageStartArea(0xB);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x2F;
             break;
         case 47:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 D_80146866               = 0;
                 g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0;

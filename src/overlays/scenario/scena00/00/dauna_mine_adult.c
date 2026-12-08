@@ -30,7 +30,7 @@ MATCH void Scene_RunWhelpCapture(void) {
             break;
 
         case 4:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVarsReq.byte = 0x1E;
                 g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FAST_FADE_IN);

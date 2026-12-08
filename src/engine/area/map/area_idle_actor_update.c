@@ -308,7 +308,7 @@ MATCH void func_801BD394(void) {
         ((*(u32*)g_Game.members & 0xFFFF00) == 0x10A00)) {
         flag = 1;
     }
-    if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+    if (g_GameRequest != GAME_REQUEST_IDLE) {
         flag = 1;
     }
     actor = SELF(Actor);

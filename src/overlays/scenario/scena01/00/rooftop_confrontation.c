@@ -104,13 +104,13 @@ MATCH void Scene_RooftopConfrontationRun(void) {
             if (timer == 0) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
                 UI_MessageStartArea(MSG_SCENA01_019);
-                g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+                g_GameRequest            = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 17;
             }
             break;
         }
         case 17:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 UI_ModeSet(UI_MODE_LONG_FADE_IN);
                 g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.sub_step = 18;

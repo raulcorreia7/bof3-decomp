@@ -148,12 +148,12 @@ MATCH void func_801576FC(u8* record) {
         column = entry->head.column;
         row    = word & BYTE_MASK;
         switch (word >> 24) {
-            case 0:
+            case AREA_PART_PATCH_TILE:
                 dest  = &AREA_MAP_TILES[*(AREA_MAP_GRID + column + row * AREA_MAP_BUNDLE->width)];
                 slot  = dest + ((word >> 16) & 0xF);
                 *slot = entry[cond + 1].word;
                 i++;
-            case 1:
+            case AREA_PART_PATCH_QUAD:
                 type = (entry->word >> 20) & 0xF;
                 id   = Area_CellGetId(column, row);
                 if (id != 0) {
@@ -172,7 +172,7 @@ MATCH void func_801576FC(u8* record) {
                 }
                 i += 2;
                 break;
-            case 2:
+            case AREA_PART_PATCH_CELL:
                 cells                    = (u32*)AREA_MAP_CELLS + row * g_AreaMapBundle.width;
                 slot                     = (u32*)(column * 4 + (uptr)cells);
                 *slot                    = entry[cond + 1].word;

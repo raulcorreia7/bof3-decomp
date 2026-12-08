@@ -9,7 +9,7 @@ MATCH void Area_RyuDreamEvent(void) {
     switch (g_SaveData.scene_event.step) {
         case 0:
             /* Wait for an open message to close, then unwind the event. */
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 Scene_SetupParty(5);
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
@@ -18,13 +18,13 @@ MATCH void Area_RyuDreamEvent(void) {
             break;
         case 10:
             UI_MessageStartArea(MSG_AREA141_003);
-            g_GameStateIndex             = GAME_REQUEST_MESSAGE;
+            g_GameRequest                = GAME_REQUEST_MESSAGE;
             g_SaveData.scene_event_timer = 0;
             g_SaveData.scene_event.step  = 11;
             g_GameFlags |= AREA_WALK_BUSY_ALL;
             break;
         case 11:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_SaveData.scene_event.step = 12;
             }
             break;
@@ -39,7 +39,7 @@ MATCH void Area_RyuDreamEvent(void) {
             }
             break;
         case 13:
-            request = &g_GameStateIndex;
+            request = &g_GameRequest;
             if (*request == GAME_REQUEST_MESSAGE) {
                 break;
             }

@@ -33,7 +33,7 @@ MATCH void Scene_RunBoumoreBurst(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             if (g_ScenarioState.timer != 0) {
@@ -165,7 +165,7 @@ MATCH void Scene_RunBoumoreWarp(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 break;
             }
             if (g_UIMessageState.request != 1) {
@@ -174,7 +174,7 @@ MATCH void Scene_RunBoumoreWarp(void) {
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.step     = 0;

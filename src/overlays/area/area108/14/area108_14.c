@@ -804,7 +804,7 @@ MATCH void Area_ResumeBGM(void) {
 
 /* func_801F4F0C */
 MATCH void Area_ScriptWaitLowerCells(void) {
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
+    if (g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
         Area_SetCellsRaised(0);
     } else {
         g_ScriptState->cursor -= 2;

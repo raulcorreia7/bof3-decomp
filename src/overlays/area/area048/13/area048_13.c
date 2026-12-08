@@ -98,7 +98,7 @@ MATCH static void Area_BeamBarrierHurtParty(void) {
         if ((g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) != 0) {
             continue;
         }
-        if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+        if (g_GameRequest != GAME_REQUEST_IDLE) {
             continue;
         }
         if (SELF(Actor)->pos.y.fixed - g_Game.members[index].pos.y.fixed <= 0) {

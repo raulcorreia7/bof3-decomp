@@ -8,7 +8,7 @@ MATCH void Scene_RunGenmelArrival(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 break;
             }
             if (g_UIMessageState.request != 0x12) {
@@ -17,7 +17,7 @@ MATCH void Scene_RunGenmelArrival(void) {
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 0;
@@ -62,7 +62,7 @@ MATCH void Scene_RunGenmelArrival(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA03_010, 6);
             break;
         case 6:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             UI_ModeSet(UI_MODE_FADE_IN);
@@ -115,7 +115,7 @@ MATCH void Scene_RunGenmelArrival(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA03_011, 11);
             break;
         case 11:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
@@ -175,7 +175,7 @@ MATCH void Scene_RunGenmelArrival(void) {
             Game_ClearScriptActive();
             break;
         case 16:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 break;
             }
             if (g_UIMessageState.request != 0x1F) {
@@ -184,7 +184,7 @@ MATCH void Scene_RunGenmelArrival(void) {
             g_ScenarioState.sub_step = 17;
             break;
         case 17:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.step     = 0;
@@ -198,7 +198,7 @@ MATCH void Scene_RunGenmelArrival(void) {
 MATCH void Scene_RunBoumoreClimb(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 0;
                 UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.sub_step = 1;
@@ -228,12 +228,12 @@ MATCH void Scene_RunBoumoreClimb(void) {
             }
             break;
         case 4:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE && g_UIMessageState.request == 0xC) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE && g_UIMessageState.request == 0xC) {
                 g_ScenarioState.sub_step = 5;
             }
             break;
         case 5:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[1]          = 0;
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
@@ -298,12 +298,12 @@ MATCH void Scene_RunBoumoreClimb(void) {
             }
             break;
         case 13:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE && g_UIMessageState.request == 0x11) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE && g_UIMessageState.request == 0x11) {
                 g_ScenarioState.sub_step = 14;
             }
             break;
         case 14:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
                 g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;

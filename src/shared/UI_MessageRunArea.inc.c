@@ -8,11 +8,11 @@ MATCH void UI_MessageRunArea(void) {
         case 0:
             Game_SetScriptActive();
             UI_MessageStartArea(AREA_MESSAGE_REQUEST);
-            g_GameStateIndex = GAME_REQUEST_MESSAGE;
-            *state           = (u8)*state + 1;
+            g_GameRequest = GAME_REQUEST_MESSAGE;
+            *state        = (u8)*state + 1;
             return;
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode      = SCENE_EVENT_NONE;
                 *state                           = 0;

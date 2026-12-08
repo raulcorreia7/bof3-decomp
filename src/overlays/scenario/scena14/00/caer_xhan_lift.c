@@ -53,7 +53,7 @@ MATCH void Scene_CaerXhanLiftRun(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA14_020, 0xD);
             break;
         case 13:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 0xE;
@@ -94,7 +94,7 @@ MATCH void Scene_CaerXhanLiftRun(void) {
             Scene_WrapLiftScroll();
             break;
         case 18:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 if ((u8)Scene_SpawnActor(0x13, -0x4BA, g_AreaCameraAngle.vy, 0x360, 0x78, 0)) {
                     g_ScenarioState.timer    = 0x50;
                     g_ScenarioState.sub_step = 0x13;
@@ -119,7 +119,7 @@ MATCH void Scene_CaerXhanLiftRun(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA14_002, 0x15);
             break;
         case 21:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 0x16;

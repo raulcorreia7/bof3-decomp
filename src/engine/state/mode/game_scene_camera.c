@@ -15,8 +15,8 @@ MATCH void Game_SceneCameraUpdate(void) {
 MATCH void Game_RunScene(void) {
     Area_SceneDispatch();
     Game_RunSceneFrame();
-    if (g_GameStateIndex == GAME_REQUEST_IDLE) {
-        g_GameEntryState = GAME_MODE_FIELD;
+    if (g_GameRequest == GAME_REQUEST_IDLE) {
+        g_GameMode = GAME_MODE_FIELD;
     }
 }
 

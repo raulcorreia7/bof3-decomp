@@ -276,16 +276,16 @@ MATCH void Scene_RunDragnierExit(void) {
             break;
         case 4:
             UI_MessageStartArea(MSG_SCENA13_001);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 6;
             break;
         case 5:
             UI_MessageStartArea(MSG_SCENA13_078);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
@@ -299,13 +299,13 @@ MATCH void Scene_RunDragnierExit(void) {
             }
             break;
         case 10:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_RequestAreaChange(AREA_ID_KOMBINAT_WORLD_MAP, 0x360000, 0x1D0000, FACING_RIGHT);
                 g_ScenarioState.sub_step = 0xB;
             }
             break;
         case 11:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 SYS_SetFlag(g_SceneFlags, 0x1E);
                 Game_ClearScriptActive();
                 g_ScenarioState.step     = 0;

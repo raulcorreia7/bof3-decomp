@@ -244,9 +244,9 @@ static inline void Area_RunBundleObjects(void) {
     u8* record;
 
     record = (u8*)AREA_MAP_SECTION(g_AreaMapBundle.object_list_28);
-    while (LOWU(((AreaMapObjectHeader*)record)->tag) != 0) {
+    while (LOWU(((AreaMapPartHeader*)record)->tag) != 0) {
         func_801576FC(record);
-        record += ((AreaMapObjectHeader*)record)->body_size * 4 + 4;
+        record += ((AreaMapPartHeader*)record)->body_size * 4 + 4;
     }
 }
 

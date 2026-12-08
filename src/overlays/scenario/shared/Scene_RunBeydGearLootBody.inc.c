@@ -2,7 +2,7 @@
 #define SCENE_RUN_BEYD_GEAR_LOOT_BODY(weapon_msg, armor_msg)                                                       \
     switch (g_ScenarioState.sub_step) {                                                                            \
         case 0:                                                                                                    \
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {                                                        \
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {                                                           \
                 g_ScriptVars[0]          = 0x1E;                                                                   \
                 g_ScenarioState.sub_step = 1;                                                                      \
             }                                                                                                      \
@@ -32,7 +32,7 @@
             break;                                                                                                 \
         }                                                                                                          \
         case 10:                                                                                                   \
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {                                                        \
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {                                                           \
                 g_ScriptVars[0]          = 0x23;                                                                   \
                 g_ScenarioState.sub_step = 0xC;                                                                    \
             }                                                                                                      \
@@ -63,11 +63,11 @@
         }                                                                                                          \
         case 20:                                                                                                   \
             UI_MessageRequest(MSG_SYSTEM_NOTHING_FOUND);                                                           \
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;                                                       \
+            g_GameRequest            = GAME_REQUEST_MESSAGE;                                                       \
             g_ScenarioState.sub_step = 0x15;                                                                       \
             break;                                                                                                 \
         case 21:                                                                                                   \
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {                                                        \
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {                                                           \
                 g_ScriptVars[0] = 0;                                                                               \
                 g_ScriptVars[1] = 0;                                                                               \
                 Game_ClearScriptActive();                                                                          \

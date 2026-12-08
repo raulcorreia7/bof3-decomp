@@ -12,7 +12,7 @@ static void Actor_BlockClaimCells(void);
 /* func_8019CB94 */
 /* Runs the mode of the current block actor. */
 /* func_8019CB94 */
-MATCH void Actor_BlockRun(void) {
+MATCH void Actor_BlockUpdate(void) {
     g_ActorBlockModeHandlers[SELF(Actor)->header.mode]();
 }
 
@@ -100,7 +100,7 @@ MATCH void Actor_BlockWait(void) {
         }
     }
 block_9:
-    if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
+    if (g_GameRequest != GAME_REQUEST_BATTLE) {
         Actor_ProjectForDraw();
     }
 }

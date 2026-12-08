@@ -187,7 +187,7 @@ MATCH void Scene_CharacterSwapRun(void) {
             }
             break;
         case 18:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE && EMI_IsReady()) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE && EMI_IsReady()) {
                 SND_BGMPlay(0xA2, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);

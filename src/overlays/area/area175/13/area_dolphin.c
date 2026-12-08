@@ -36,7 +36,7 @@ MATCH static void Area_DolphinFadeIn(void) {
 
 /* func_801F3324 */
 MATCH static void Area_DolphinFadeWaitMessage(void) {
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         SELF(Actor)->timer       = 16;
         SELF(Actor)->header.mode = 3;
     }
@@ -183,7 +183,7 @@ MATCH void Area_PinActorToScrollX(void) {
 
 /* func_801F400C */
 MATCH static void Area_FairyVillageDolphinShakeDuringMessage(void) {
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest == GAME_REQUEST_MESSAGE) {
         SELF(Actor)->pos.x.fixed += D_801F5360[g_FrameCount & 0xF] << 11;
         SELF(Actor)->pos.y.fixed -= D_801F5360[g_FrameCount & 0xF] << 11;
         g_CurrentActor->script_cursor -= 2;

@@ -74,7 +74,7 @@ MATCH void Scene_RunBunyanRaid(void) {
             }
             break;
         case 16:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_ScriptVars[0] == 1) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE && g_ScriptVars[0] == 1) {
                 g_ScriptVars[0]          = 2;
                 g_ScenarioState.sub_step = 0x11;
             }

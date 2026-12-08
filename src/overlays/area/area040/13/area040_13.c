@@ -241,7 +241,7 @@ MATCH void Area_PuzzleRun(void) {
             }
             break;
         case 2:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 input                        = &g_PadStates[0].held;
                 held                         = *input;
                 g_ScratchPad.cells.halves[0] = held;

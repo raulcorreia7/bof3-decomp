@@ -74,7 +74,7 @@ Fairy_RevealWordPhrase = { addr = 0x801D5788, type = "func", source = "Event 2 s
 Fairy_WaitWordPhraseKey = { addr = 0x801D5924, type = "func", source = "Event 2 sub-step: shows the phrase until any button is pressed." }
 Fairy_RestoreWordPhraseBGM = { addr = 0x801D5978, type = "func", source = "Event 2 sub-step: restores the saved BGM and the area draw flags." }
 Fairy_EndWordPhraseMessage = { addr = 0x801D5A48, type = "func", source = "Event 2 sub-step: shows CANNOT_HELP and ends the event." }
-Fairy_EndCommuScene = { addr = 0x801D5A9C, type = "func", source = "Last slot of g_Commu02Event2StepHandlers; adds 1 to g_SceneEventStep unless g_GameStateIndex is GAME_REQUEST_MESSAGE, which hands the village on to its next step." }
+Fairy_EndCommuScene = { addr = 0x801D5A9C, type = "func", source = "Last slot of g_Commu02Event2StepHandlers; adds 1 to g_SceneEventStep unless g_GameRequest is GAME_REQUEST_MESSAGE, which hands the village on to its next step." }
 Fairy_RollWordIndex = { addr = 0x801D5AD0, type = "func", source = "Rolls an index below the limit, biased low." }
 Fairy_DrawWordPhrase = { addr = 0x801D5B2C, type = "func", source = "Builds and draws the phrase text of the two words g_WordPhraseFirst and g_WordPhraseSecond." }
 Fairy_UpdateNickname = { addr = 0x801D5D5C, type = "func", source = "Overlay entry of event 3: dispatches g_Commu02Event3StepHandlers; its messages are the AREA175 NICKNAME set." }
@@ -115,7 +115,7 @@ Fairy_NameMemberWaitLike = { addr = 0x801D7B50, type = "func", source = "Waits f
 Fairy_NameMemberApplyEntered = { addr = 0x801D7BE8, type = "func", source = "Event 3 member step: slides the member window out, then stores the typed name." }
 Fairy_NameMemberSlideOutBye = { addr = 0x801D7C6C, type = "func", source = "Event 3 member step: slides the member windows out and shows BYE_SEE_YOU." }
 Fairy_StartEndMessage = { addr = 0x801D7DD4, type = "func", source = "starts area message 0xF6 when the sub-step is zero" }
-Fairy_EndCommuScene_801D7E30 = { addr = 0x801D7E30, type = "func", source = "Last slot of g_Commu02Event3StepHandlers; adds 1 to g_SceneEventStep unless g_GameStateIndex is GAME_REQUEST_MESSAGE; same bytes as Fairy_EndCommuScene." }
+Fairy_EndCommuScene_801D7E30 = { addr = 0x801D7E30, type = "func", source = "Last slot of g_Commu02Event3StepHandlers; adds 1 to g_SceneEventStep unless g_GameRequest is GAME_REQUEST_MESSAGE; same bytes as Fairy_EndCommuScene." }
 Fairy_CountFairies = { addr = 0x801D7E64, type = "func", source = "Returns the number of fairy rows of g_FairyJobs whose active byte is nonzero, out of 60." }
 Fairy_FindActiveJob = { addr = 0x801D7EA0, type = "func", source = "walks the 0x3C g_FairyJobs rows and returns the index of the Nth active job, or 0xFF" }
 Fairy_DrawFairySlotRow = { addr = 0x801D7EF0, type = "func", source = "Draws the row of 20 empty fairy cells." }

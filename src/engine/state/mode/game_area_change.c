@@ -11,7 +11,7 @@ MATCH void Game_RequestAreaChange(u16 area_id, u32 entry_x, u32 entry_y, u8 entr
     g_GameEntryFacing = entry_facing;
     Area_PickEntryRequestType();
     func_801A0380(entry_x >> 0x10, entry_y >> 0x10, g_GameEntryAreaId);
-    g_GameStateIndex = GAME_REQUEST_AREA_CHANGE;
+    g_GameRequest = GAME_REQUEST_AREA_CHANGE;
 }
 
 /* Enters an area: keeps the last position, starts its music, loads it when it changed, then sets up the view, party and entry walk. */
@@ -40,7 +40,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     else
         g_SaveData.snd_bgm_id = BGM_NONE;
 
-    if (g_GameAreaId != area_id && g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
+    if (g_GameAreaId != area_id && g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
         g_GameAreaId = area_id;
         EMI_ArchiveLoad((u32)(area_id + EMI_SLOT_AREA));
         while (EMI_IsReady() == 0)

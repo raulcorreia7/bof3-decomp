@@ -345,12 +345,12 @@ MATCH void Game_MenuRun(void) {
 /* func_801B2A00 */
 MATCH void Game_MenuRequest(void) {
     SELF(Actor)->header.step = GAME_MENU_RUN_STEP_WAIT_CLOSE;
-    g_GameStateIndex         = GAME_REQUEST_MENU;
+    g_GameRequest            = GAME_REQUEST_MENU;
 }
 
 /* func_801B2A20 */
 MATCH void Game_MenuWaitClose(void) {
-    if (g_GameStateIndex != GAME_REQUEST_MENU) {
+    if (g_GameRequest != GAME_REQUEST_MENU) {
         g_AreaWalkFlags &= ~AREA_WALK_MENU_ACTIVE;
         SELF(Actor)->header.mode = 1;
         ACTOR_CLEAR_STEP();
@@ -397,7 +397,7 @@ MATCH void Game_BattleGatherWait(void) {
                ((g_Game.members[1].header.mode == 5) &&
                 ((g_Game.party_size != 3) || (g_Game.members[2].header.mode == g_Game.members[1].header.mode)))) {
         SELF(Actor)->param.value = 0;
-        g_GameStateIndex         = GAME_REQUEST_BATTLE;
+        g_GameRequest            = GAME_REQUEST_BATTLE;
         g_AreaWalkFlags &= ~AREA_WALK_TRANSITION;
     }
 }

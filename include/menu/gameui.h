@@ -220,7 +220,7 @@ typedef enum FrontendFlags {
     FRONTEND_FLAG_FORCE_STEP      = 1 << 8,
 } FrontendFlags;
 
-/* The request code that field code writes to g_GameStateIndex. */
+/* The request code that field code writes to g_GameRequest. */
 typedef enum GameRequest {
     GAME_REQUEST_IDLE         = 0,
     GAME_REQUEST_MENU         = 1, /* state 3 */
@@ -235,9 +235,9 @@ typedef enum GameRequest {
 } GameRequest;
 
 /* Open the area message `id` and park the game on its window until it closes. */
-#define MESSAGE_START_WAIT(id)              \
-    UI_MessageStartArea(id);                \
-    g_GameStateIndex = GAME_REQUEST_MESSAGE
+#define MESSAGE_START_WAIT(id)           \
+    UI_MessageStartArea(id);             \
+    g_GameRequest = GAME_REQUEST_MESSAGE
 
 /* The rows of g_MasterMenuStepHandlers, the steps of the master menu g_MenuMasterStep selects; each is named for its handler. */
 typedef enum MasterStep {
@@ -268,10 +268,10 @@ typedef enum GameMode {
 
 /* The main state machine index, a GameMode value. */
 /* D_80143B90 */
-extern u16 g_GameEntryState;
+extern u16 g_GameMode;
 /* The request code, a GameRequest value. */
 /* D_80143BB0 */
-extern u8  g_GameStateIndex;
+extern u8  g_GameRequest;
 /* D_80143F02, a copy of the current AreaLoad.flags (AreaLoadFlags). A unit
  * that reads it as volatile (etc/game/00) defines FAKE_DECL_GAME_REQUEST_FLAGS_VOLATILE
  * before its first include. */

@@ -128,7 +128,7 @@ MATCH void Actor_ScrollStepPan(void) {
 MATCH void Actor_ScrollStepWaitMessage(void) {
     u8* flags;
 
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         flags            = &D_80143FBC;
         g_AreaScrollStep = 0;
         *flags &= 0xDF;

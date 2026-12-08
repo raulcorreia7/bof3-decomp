@@ -54,7 +54,8 @@ void Actor_SetSemiTransparent(void);
 #if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_ACTOR_TASK_H_LOCAL)
 #define OVERLAY_ACTOR_TASK_H_LOCAL
 
-s8   Actor_Run(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 landing_flags);
+s8   Actor_DispatchMovement(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script,
+                            u8 landing_flags);
 /* func_8015D820 */
 void Actor_PlayCueByDistance(u16 cue_id, u16 index);
 /* func_801A06D8 */
@@ -77,9 +78,9 @@ void Actor_TossFall(void);
 void Actor_ClearSelf(void);
 
 /* func_8019B284 */
-void Actor_LinkedOffsetRun(void);
+void Actor_ApplyLinkedOffset(void);
 /* func_8019B364 */
-void Actor_RockRun(void);
+void Actor_RockUpdate(void);
 /* func_8019B3A8 */
 void Actor_RockStart(void);
 /* func_8019B4A0 */
@@ -159,7 +160,7 @@ ASSERT_SIZE(ShatterWork, 0x644);
 #define SHATTER_WORK AREA_WORK_AS(ShatterWork)
 
 /* func_8019CB94 */
-void Actor_BlockRun(void);
+void Actor_BlockUpdate(void);
 /* func_8019CBD8 */
 void Actor_BlockStart(void);
 /* func_8019CCB8 */
@@ -181,5 +182,5 @@ void Actor_FacingCheckRun(void);
 /* func_8019F2CC */
 void Actor_ValuePopupRun(void);
 /* func_8019F98C */
-void Actor_RunTaskMode(void);
+void Actor_DispatchTaskMode(void);
 #endif

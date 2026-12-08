@@ -235,7 +235,7 @@ MATCH void Scene_ModeIdle(void) {
 MATCH static void Scene_RunDesertGuide(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 0;
                 Scene_SetupParty(1);
                 g_ScenarioState.sub_step = 1;
@@ -262,7 +262,7 @@ MATCH static void Scene_RunDesertGuide(void) {
             }
             break;
         case 3:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Scene_SpawnActor(0x13, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, -ANGLE_45, 0x20, 0);
                 g_ScenarioState.sub_step = 4;
             } else {
@@ -275,7 +275,7 @@ MATCH static void Scene_RunDesertGuide(void) {
             }
             break;
         case 5:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Scene_SpawnActor(0x13, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, ANGLE_90, 0x20, 0);
                 g_ScenarioState.sub_step = 6;
             } else {
@@ -288,7 +288,7 @@ MATCH static void Scene_RunDesertGuide(void) {
             }
             break;
         case 7:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 u8* flags;
 
                 Game_ClearScriptActive();
@@ -305,7 +305,7 @@ MATCH static void Scene_RunDesertGuide(void) {
             break;
         case 20:
         case 25:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 if (g_ScenarioState.sub_step == 20) {
                     SYS_ClearFlag(g_SaveData.scene_event_flags, 0x77);
                     g_SaveData.return_point.pending = 0;
@@ -470,7 +470,7 @@ MATCH static void Scene_RunManmoFight(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA14_112, 14);
             break;
         case 14:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 15;
@@ -507,7 +507,7 @@ MATCH static void Scene_RunManmoFight(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA14_125, 21);
             break;
         case 21:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Game_ClearScriptActive();
@@ -565,7 +565,7 @@ MATCH static void Scene_RunManmoFight(void) {
             g_Game.members[0].arg.count++;
             break;
         case 35:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.sub_step = 36;
             }
             g_Game.members[0].arg.count++;

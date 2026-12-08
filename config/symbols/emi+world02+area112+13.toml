@@ -5,7 +5,7 @@ jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "T
 Area_RunStep = { addr = 0x801F2C18, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_RelayChangeArea = { addr = 0x801F3558, type = "func", source = "picks the destination area from story flags 52 and 53" }
 Area_ActorRunAreaStep = { addr = 0x801F3638, type = "func", source = "Clears the work byte 0x48 and frees the palette fade target of the current g_Self." }
-UI_MessageShowParty = { addr = 0x801F366C, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameStateIndex to GAME_REQUEST_MESSAGE." }
+UI_MessageShowParty = { addr = 0x801F366C, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameRequest to GAME_REQUEST_MESSAGE." }
 Area_RelayChoiceDestination = { addr = 0x801F3730, type = "func", source = "sets the destination flags from the answer and the reply message" }
 UI_MessageAnswerSelect = { addr = 0x801F3870, type = "func", source = "Sets g_UIMessageRequest to 0x14 when g_UIMessageChoice is nonzero, otherwise to 0x13." }
 Area_RelayChoiceClearFlags = { addr = 0x801F3898, type = "func", source = "answer yes clears the relay place flags" }

@@ -46,7 +46,7 @@ MATCH void Area_MainHallPanelWaitParty(void) {
         }
     }
     if (found) {
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
         }
         SELF(Actor)->header.step += 1;
@@ -100,7 +100,7 @@ MATCH void Area_MainHallPanelClose(void) {
     work = SELF(Actor);
     work->screen_y -= 0x10;
     if (work->screen_y <= 0) {
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
         }
         work              = SELF(Actor);
@@ -187,7 +187,7 @@ MATCH void Area_MainHallCondLiftWait(void) {
     u8* state;
 
     if (g_AreaSceneMode & SELF(Actor)->param.value) {
-        state = &g_GameStateIndex;
+        state = &g_GameRequest;
         if (*state != 2) {
             func_801A4BC0(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0xA1);
             func_801A4BC0(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y) + 1, 0xA1);
@@ -215,7 +215,7 @@ MATCH void func_801F4764(void) {
         Scene_StartEvent(SCENE_EVENT_INN, 0x5);
         g_SaveData.scene_event.selection = 0xFF;
     }
-    record          = (u8*)g_ScriptWorkRecord;
+    record          = (u8*)g_ScriptActor;
     record->args[0] = D_801F4F94[g_UIMessageChoice * 2];
     /* FAKE: retail reloads the selection byte after the 0x18 store. */
     FAKE_BARRIER();
@@ -280,7 +280,7 @@ MATCH void Area_AnswerNavigatorExplain(void) {
 MATCH void func_801F4A0C(void) {
     switch (g_SaveData.scene_event.step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_SaveData.scene_event.step = 1;
             }
             break;

@@ -382,7 +382,7 @@ static inline u32 Area_GaistStateWord(Actor* actor) {
 MATCH void func_801F3B84(void) {
     s32 arg;
 
-    if (g_GameEntryState == GAME_MODE_BATTLE && g_GameEntrySubstate != g_GameEntryState) {
+    if (g_GameMode == GAME_MODE_BATTLE && g_GameEntrySubstate != g_GameMode) {
         SELF(Actor)->header.step -= 1;
     }
     if ((Area_GaistStateWord(SELF(Actor)) & 0xFFFF00) == 0x20800) {
@@ -549,7 +549,7 @@ MATCH void Area_AnswerTakeYourTime(void) {
     u16* count;
 
     if (g_UIMessageChoice == 0) {
-        count = &g_ScriptWorkRecord->script_cursor;
+        count = &g_ScriptActor->script_cursor;
         MESSAGE_REQUEST_CLEAR();
         *count += 1;
         g_ScenarioState.step     = 0xD;

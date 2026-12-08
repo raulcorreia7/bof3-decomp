@@ -214,7 +214,7 @@ void Fairy_DrawMemberGrid(void);
  * and u8* step. */
 #define COMMU02_START_SCENE_BGM()                                                              \
     if (D_801F294D == 0) {                                                                     \
-        if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {                                        \
+        if (g_GameRequest != GAME_REQUEST_MESSAGE) {                                           \
             bgm_offset = g_SaveData.snd_bgm_id * 4;                                            \
             SND_SeqStop(g_SelectionSepSlots[bgm_offset], g_SelectionSepSlots[bgm_offset + 1]); \
             SND_BGMRequest(g_Commu02SavedBGM);                                                 \

@@ -53,7 +53,7 @@ MATCH void Scene_RunBeydSparring(void) {
             Scene_ClearScriptState(&g_ScenarioState.sub_step);
             break;
         case 10:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Scene_SetupParty(6);
@@ -87,12 +87,12 @@ MATCH void Scene_RunBeydSparring(void) {
             if (g_ScriptVars[0] != 0xA) {
                 break;
             }
-            g_GameStateIndex         = GAME_REQUEST_ABILITY_MENU;
+            g_GameRequest            = GAME_REQUEST_ABILITY_MENU;
             D_8018E244               = 1;
             g_ScenarioState.sub_step = 15;
             break;
         case 15:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
             g_ScenarioState.sub_step = 16;
@@ -101,7 +101,7 @@ MATCH void Scene_RunBeydSparring(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_035, 17);
             break;
         case 17:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 18;
@@ -123,7 +123,7 @@ MATCH void Scene_RunBeydSparring(void) {
             /* FAKE: retail reads the request byte through a register. */
             u8* state;
 
-            state = &g_GameStateIndex;
+            state = &g_GameRequest;
             if (*state == GAME_REQUEST_MESSAGE) {
                 break;
             }
@@ -132,7 +132,7 @@ MATCH void Scene_RunBeydSparring(void) {
             break;
         }
         case 21:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
             g_ScenarioState.sub_step = 22;
@@ -150,7 +150,7 @@ MATCH void Scene_RunBeydSparring(void) {
             /* FAKE: retail reads the request byte through a register. */
             u8* state;
 
-            state = &g_GameStateIndex;
+            state = &g_GameRequest;
             if (*state == GAME_REQUEST_MESSAGE) {
                 break;
             }
@@ -160,7 +160,7 @@ MATCH void Scene_RunBeydSparring(void) {
             break;
         }
         case 31:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
             g_ScenarioState.sub_step = 32;
@@ -175,7 +175,7 @@ MATCH void Scene_RunBeydSparring(void) {
             g_ScenarioState.step     = 0;
             break;
         case 40:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 41;
@@ -199,13 +199,13 @@ MATCH void Scene_RunBeydSparring(void) {
 MATCH void Scene_RunZigDuel(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0]          = 1;
                 g_ScenarioState.sub_step = 1;
             }
             break;
         case 2:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0]          = 1;
                 g_ScenarioState.sub_step = 3;
             }
@@ -268,7 +268,7 @@ MATCH void Scene_RunZigDuel(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_043, 18);
             break;
         case 18:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Char_RebuildPartyStats();
                 g_ScriptVars[2]          = 1;
                 g_ScenarioState.sub_step = 6;
@@ -297,7 +297,7 @@ MATCH void Scene_RunZigDuel(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_041, 23);
             break;
         case 23:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Char_RebuildPartyStats();
                 g_ScriptVars[2]          = 1;
                 g_ScenarioState.sub_step = 6;
@@ -313,7 +313,7 @@ MATCH void Scene_RunZigDuel(void) {
 MATCH void Scene_RunBeydReward(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 1;
                 Scene_SetupParty(7);
                 g_ScenarioState.sub_step = 1;

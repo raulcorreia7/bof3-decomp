@@ -46,9 +46,9 @@ MATCH void func_801F2C04(void) {
 MATCH void func_801F2F84(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
-        g_ScriptWorkRecord->script_cursor = 11;
-        g_ScriptVars[0]                   = 15;
-        g_ScenarioState.sub_step          = 3;
+        g_ScriptActor->script_cursor = 11;
+        g_ScriptVars[0]              = 15;
+        g_ScenarioState.sub_step     = 3;
     } else {
         g_ScenarioState.sub_step = 8;
     }
@@ -93,7 +93,7 @@ MATCH void func_801F30BC(void) {
     state = &g_SaveData.scene_event.step;
     switch (*state) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 Scene_SetupParty(6);
                 SYS_SetFlag(state + 0x63C, 136);
@@ -101,7 +101,7 @@ MATCH void func_801F30BC(void) {
             }
             break;
         case 10:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(state + 0x63C, 137);
                 Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, TO_COORD(0x2A), TO_COORD(0x1A), FACING_LEFT);

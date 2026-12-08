@@ -294,7 +294,7 @@ MATCH static void func_801F3BCC(void) {
 
 /* func_801F3BEC */
 MATCH static void Area_AngelTowerGarrFightPlaySound(void) {
-    if (g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) {
+    if (g_GameRequest != GAME_REQUEST_AREA_CHANGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
     }
 }

@@ -24,9 +24,9 @@ g_AreaCellPacketLists = { addr = 0x80142CC0, type = "AreaCellPacketList", alias 
 D_80142CC4 = { addr = 0x80142CC4, alias = true, source = "The last-packet word of the first cell ordering list (g_AreaCellPacketLists[0][0].tail), which the cell draws index by byte offset." }
 g_AreaCellPackets = { addr = 0x80143740, source = "Cell packet words: layer in the top byte, depth in the high halfword, primitive index in the low bits.", size = 0x30 }
 g_SysThreads = { addr = 0x80143B40, type = "Thread", source = "The scheduler's thread records, indexed by thread index.", size = 0x200 }
-g_GameEntryState = { addr = 0x80143B90, source = "Game state the main loop runs next: Game_NewGame sets it to 1, Game_ShopLoadOverlay to 2 and Game_UpdateAreaLoad to 8.", alias = true, field = "g_SysThreads[0].tail.game_entry.state" }
+g_GameMode = { addr = 0x80143B90, source = "Game state the main loop runs next: Game_NewGame sets it to 1, Game_ShopLoadOverlay to 2 and Game_UpdateAreaLoad to 8.", alias = true, field = "g_SysThreads[0].tail.game_entry.state" }
 g_GameEntrySubstate = { addr = 0x80143B92, source = "Stage within the current game state; the state handlers read it to pick their stage and add 1 as they advance.", alias = true, field = "g_SysThreads[0].tail.game_entry.substate" }
-g_GameStateIndex = { addr = 0x80143BB0, source = "Game request code that picks the next game state.", alias = true, field = "g_SysThreads[0].tail.game_entry.request" }
+g_GameRequest = { addr = 0x80143BB0, source = "Game request code that picks the next game state.", alias = true, field = "g_SysThreads[0].tail.game_entry.request" }
 g_UITitleState = { addr = 0x80143C10, source = "Index into s_TitleStepHandlers of the title screen state that runs each frame; each state adds 1 when it is done, and the start button sets it to 2 below state 3 or to 7.", alias = true, field = "g_SysThreads[1].tail.title_screen.state" }
 g_UITitleSubstate = { addr = 0x80143C12, source = "Substate of the title screen state, cleared to 0 when the title screen starts.", alias = true, field = "g_SysThreads[1].tail.title_screen.substate" }
 g_UITitleTimer = { addr = 0x80143C20, source = "Frame countdown of the title screen states: Title_WaitFade arms it to 360 and Title_AdvanceFade to 900, and the state advances when it reaches 0.", alias = true, field = "g_SysThreads[1].tail.title_screen.timer" }
@@ -303,7 +303,7 @@ g_AreaCameraBias = { addr = 0x801481E0, type = "SVECTOR", size = 0x8, source = "
 g_CameraAngleStepValue = { addr = 0x801481F0, source = "Camera_StepAngle: the angle (vz) being stepped, 16.16" }
 g_CameraAngleStepFrames = { addr = 0x801481F4, source = "Camera_StepAngle: the frames left" }
 g_CameraAngleStepDelta = { addr = 0x80148200, source = "Camera_StepAngle: the per-frame delta added to the value" }
-g_ScriptWorkRecord = { addr = 0x80148208, type = "Actor", source = "The script work record." }
+g_ScriptActor = { addr = 0x80148208, type = "Actor", source = "The script work record." }
 g_ScriptState = { addr = 0x80148210, type = "ScriptState", source = "The script state." }
 g_AreaDrawActors = { addr = 0x80148214, source = "Area_AddActor appends and Area_SwapActors orders the actors by z for Area_DrawActors" }
 g_AreaGridActors = { addr = 0x8014828C, source = "The grid actors queued for the frame, as task pointers." }
@@ -724,7 +724,7 @@ Party_BattlersHide = { addr = 0x8015C100, type = "func", source = "Hides the par
 Actor_GetOwner = { addr = 0x8015C148, type = "func", source = "Returns the type of the current task." }
 Actor_StartMemberAttach = { addr = 0x8015C1A8, type = "func", source = "sets the member to the attach move step and raises the map loading flag" }
 Actor_StartMemberFloorDamage = { addr = 0x8015C214, type = "func", source = "sets the member to the floor damage move step" }
-Actor_Run = { addr = 0x8015C264, type = "func", source = "Runs the handler of the actor." }
+Actor_DispatchMovement = { addr = 0x8015C264, type = "func", source = "Runs the handler of the actor." }
 Actor_MovementInit = { addr = 0x8015C2D4, type = "func", source = "Seeds the hold counter and velocity dividers from the handler entry - or publishes the direction into the scroll globals." }
 Actor_MovementStep = { addr = 0x8015C540, type = "func", source = "Moves the actor and requests the next script at the end of the route." }
 Actor_StepScroll = { addr = 0x8015C750, type = "func", source = "Steps the actor scroll." }

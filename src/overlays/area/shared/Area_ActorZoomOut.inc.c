@@ -14,7 +14,7 @@ MATCH void Area_ActorZoomOut(void) {
     work->scale.x -= 0x2000;
 
     if (check->timer == 0) {
-        if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
+        if (g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
             Actor_Clear();
             return;
         }

@@ -33,7 +33,7 @@ MATCH static void Area_LiftBeamArm(void) {
 /* func_801F36A0 */
 MATCH static void Area_LiftBeamWaitFlag(void) {
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 90) != 0) {
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
         }
         SELF(Actor)->header.step += 1;
@@ -290,7 +290,7 @@ MATCH static void Area_LiftBeamStart(void) {
 MATCH static void Area_LiftBeamSweep(void) {
     Actor* actor;
 
-    if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+    if (g_GameRequest != GAME_REQUEST_IDLE) {
         Area_LiftDrawBeam(&SELF(Actor)->pos, &SELF(Actor)->args[0]);
         return;
     }
@@ -357,7 +357,7 @@ MATCH static void Area_LiftBeamTurnMembers(void) {
         code = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed + TO_COORD(g_PartyTrailOffset[group + trail[i]][0]),
                                       SELF(Actor)->pos.y.fixed + TO_COORD(g_PartyTrailOffset[group + trail[i]][1]), 0);
         if (code != GAME_NONE && !(g_Game.walk_flags & (AREA_WALK_LEADER_SWITCH_ACTIVE | AREA_WALK_TRANSITION)) &&
-            g_GameStateIndex == GAME_REQUEST_IDLE) {
+            g_GameRequest == GAME_REQUEST_IDLE) {
             facing = g_Game.members[code].facing;
             next   = facing & 7;
             if ((facing & 1) == 0) {

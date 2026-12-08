@@ -93,7 +93,7 @@ extern Coord3        g_AreaFocus;
 extern s32           D_80147A8C;
 /* Per-slot effect work arrays at a 0x30-byte stride. */
 /* D_80148208 */
-extern struct Actor* g_ScriptWorkRecord;
+extern struct Actor* g_ScriptActor;
 extern s16           D_80148334;
 extern u16           D_80148336;
 extern u8            D_8014837B;

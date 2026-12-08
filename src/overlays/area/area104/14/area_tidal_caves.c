@@ -106,7 +106,7 @@ MATCH static bool Area_TestViewInput(void) {
     if ((g_Game.input & g_InputMasks[WORLD_INPUT_VIEW]) == 0) {
         return 0;
     }
-    g_GameStateIndex         = GAME_REQUEST_CAMERA_LOOK;
+    g_GameRequest            = GAME_REQUEST_CAMERA_LOOK;
     SELF(Actor)->header.step = 0;
     return 1;
 }
@@ -162,7 +162,7 @@ MATCH void func_801F5E4C(void) {
     state = &g_SaveData.scene_event.step;
     switch (*state) {
         case 0:
-            request = &g_GameStateIndex;
+            request = &g_GameRequest;
             if (*request == GAME_REQUEST_IDLE) {
                 UI_MessageStartArea(MSG_AREA104_TIDE_BLOCKS_PATH);
                 *request = GAME_REQUEST_MESSAGE;
@@ -170,7 +170,7 @@ MATCH void func_801F5E4C(void) {
             }
             break;
         case 1:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, TO_COORD(25), TO_COORD(45), FACING_LEFT);
                 g_GameFlags &= ~(GAME_FLAG_SCRIPT_ACTIVE | GAME_FLAG_MENU_LOCK);
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
@@ -178,7 +178,7 @@ MATCH void func_801F5E4C(void) {
             }
             break;
         case 2:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 flags = &state[0x63C];
                 if (SYS_TestFlag(flags, 0x5B) == 0) {
                     SYS_SetFlag(flags, 0x5B);
@@ -192,7 +192,7 @@ MATCH void func_801F5E4C(void) {
             }
             break;
         case 3:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
                 actor_index = Actor_FindFreeSpawned();
                 if (actor_index != (s8)GAME_NONE) {
@@ -216,10 +216,10 @@ MATCH void func_801F5E4C(void) {
 MATCH void func_801F60C0(void) {
     s8 digit;
 
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
+    if (g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
         g_GameFlags &= ~GAME_FLAG_MENU_LOCK;
         Actor_Clear();
-    } else if (g_GameStateIndex == GAME_REQUEST_IDLE && g_Game.members[0].header.mode == 0xC) {
+    } else if (g_GameRequest == GAME_REQUEST_IDLE && g_Game.members[0].header.mode == 0xC) {
         if (SELF(Actor)->counter == 0) {
             if (SELF(Actor)->timer == 0) {
                 Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, 0x190000, 0x2D0000, FACING_LEFT);
@@ -235,7 +235,7 @@ MATCH void func_801F60C0(void) {
     }
     FAKE_NO_PROTO(UI_WindowDraw)(0x7E, 0x2E, 0x48, 0x11, 0xF2, (s8)g_SaveData.window_style);
     UI_WindowDrawFrame(0x80, 0x30, 0x44, 0xD, 2);
-    if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+    if (g_GameRequest == GAME_REQUEST_IDLE) {
         digit = RANDOM_MASK(3);
         digit = digit < 0 ? 0 : digit < 3 ? digit : 2;
     } else {

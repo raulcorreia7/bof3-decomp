@@ -114,16 +114,16 @@ MATCH static void Battle_JumpAttackAscend(void) {
 /* Copies the battle work record into a queued slot and arms the active actor. */
 /* func_800A87D4 */
 MATCH static void Battle_JumpAttackStrike(void) {
-    u8*              type;
-    PartyMember*     work;
-    BattleWorkImage* slot;
-    u32              index;
+    u8*          type;
+    PartyMember* work;
+    Cpy116*      slot;
+    u32          index;
 
     index = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 18);
     if ((index & BYTE_MASK) != GAME_NONE) {
         slot                                            = &g_BattleEffects[index & BYTE_MASK];
         /* one struct copy (the 16-byte block-move loop), read through the non-volatile cell */
-        *slot                                           = *(BattleWorkImage*)g_BattleWorkCell;
+        *slot                                           = *(Cpy116*)g_BattleWorkCell;
         g_BattleEffects[index & BYTE_MASK].slot_mode    = 0;
         g_BattleEffects[index & BYTE_MASK].effect_type  = 0x12;
         g_BattleEffects[index & BYTE_MASK].header.mode  = 0;

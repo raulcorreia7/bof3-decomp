@@ -17,7 +17,7 @@ MATCH static void Area_StartPaletteAnimation(void) {
 
 /* func_801F3D40 */
 MATCH static void Area_MyriaRoomWaitWhileAreaChange(void) {
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
+    if (g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
         g_ScriptState->cursor = (g_ScriptState->cursor - 2u);
     }
 }
@@ -235,7 +235,7 @@ MATCH static void func_801F4C68(void) {
 
 /* func_801F4D1C */
 MATCH static void Area_PaletteFreeOnAreaChange(void) {
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
+    if (g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
         GFX_PaletteFreeSlotOwner(g_Self);
     }
 }

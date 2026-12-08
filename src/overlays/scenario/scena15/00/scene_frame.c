@@ -265,7 +265,7 @@ MATCH static void Scene_GlowStart(void) {
     u8*   cursor;
     u32   index;
 
-    if (g_GameStateIndex == 3 || g_GameStateIndex == 1) {
+    if (g_GameRequest == 3 || g_GameRequest == 1) {
         return;
     }
 
@@ -328,7 +328,7 @@ MATCH static void Scene_GlowStart(void) {
 MATCH static void Scene_GlowFollow(void) {
     Vec2U16 pos;
 
-    if (g_GameStateIndex == 3 || g_GameStateIndex == 1) {
+    if (g_GameRequest == 3 || g_GameRequest == 1) {
         g_Actors[SELF(Actor)->param.actor_slot].active_flags &= 0xF7;
         SELF(Actor)->header.mode = 0;
     } else {
@@ -352,7 +352,7 @@ MATCH static void Scene_GlowFadeIn(void) {
         SELF(Actor)->tint.delta.g += 1;
     }
     Scene_GlowDraw(pos.x, pos.y);
-    if (g_GameStateIndex == 3 || g_GameStateIndex == 1) {
+    if (g_GameRequest == 3 || g_GameRequest == 1) {
         g_Actors[SELF(Actor)->param.actor_slot].active_flags &= 0xF7;
         SELF(Actor)->header.mode = 0;
     }
@@ -1208,7 +1208,7 @@ MATCH void Scene_ModeIdle(void) {
 MATCH void Scene_RunDesertGuide(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 0;
                 Scene_SetupParty(1);
                 g_ScenarioState.sub_step = 1;
@@ -1235,7 +1235,7 @@ MATCH void Scene_RunDesertGuide(void) {
             }
             break;
         case 3:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Scene_SpawnActor(0x13, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, -ANGLE_45, 0x20, 0);
                 g_ScenarioState.sub_step = 4;
             } else {
@@ -1248,7 +1248,7 @@ MATCH void Scene_RunDesertGuide(void) {
             }
             break;
         case 5:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Scene_SpawnActor(0x13, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, ANGLE_90, 0x20, 0);
                 g_ScenarioState.sub_step = 6;
             } else {
@@ -1261,7 +1261,7 @@ MATCH void Scene_RunDesertGuide(void) {
             }
             break;
         case 7:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 u8* flags;
 
                 Game_ClearScriptActive();
@@ -1278,7 +1278,7 @@ MATCH void Scene_RunDesertGuide(void) {
             break;
         case 20:
         case 25:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 if (g_ScenarioState.sub_step == 20) {
                     SYS_ClearFlag(g_SaveData.scene_event_flags, 0x77);
                     g_SaveData.return_point.pending = 0;
@@ -1464,7 +1464,7 @@ MATCH void Scene_RunStationVisions(void) {
             }
             break;
         case 23:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.sub_step = 0x18;
             }
             break;

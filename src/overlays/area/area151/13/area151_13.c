@@ -57,12 +57,12 @@ MATCH static void func_801F2C38(void) {
                 }
                 UI_MessageStartArea(MSG_AREA151_TARGET_FISH_NOTICE);
             }
-            g_GameStateIndex = GAME_REQUEST_MESSAGE;
+            g_GameRequest = GAME_REQUEST_MESSAGE;
             LOBU(g_SaveData.scene_event.step)++;
             break;
 
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode      = SCENE_EVENT_NONE;
                 *state                           = 0;

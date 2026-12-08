@@ -38,7 +38,7 @@ MATCH void Party_LadderUpLeave(void) {
     next += 0x10;
     COORD_INT(SELF(Actor)->pos.z) = next;
     if ((s16)next > Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) + 0x200)
-        g_GameStateIndex = GAME_REQUEST_AREA_CHANGE;
+        g_GameRequest = GAME_REQUEST_AREA_CHANGE;
     Script_AnimStepLoop();
 }
 
@@ -168,7 +168,7 @@ MATCH void Party_LadderDownLeave(void) {
     next -= 0x10;
     LOHU(COORD_INT(SELF(Actor)->pos.z)) = next;
     if ((s16)next < Area_HeightRead(D_80146264, D_80146268) - 0x200)
-        g_GameStateIndex = GAME_REQUEST_AREA_CHANGE;
+        g_GameRequest = GAME_REQUEST_AREA_CHANGE;
     Script_AnimStepLoop();
 }
 

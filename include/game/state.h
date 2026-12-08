@@ -30,22 +30,22 @@ typedef struct BattleCommandSlot {
 ASSERT_SIZE(BattleCommandSlot, 0x04);
 
 /* The byte at +0x03 of a battle task (a party member or an effect slot): the sub-step it counts through, or the battler it acts on. */
-typedef union BattleTaskSub {
+typedef union BattleTaskSubStep {
     u8 sub_step;
     u8 battler;
     u8 vars; /* neither: the routine's own use */
-} BattleTaskSub;
+} BattleTaskSubStep;
 
-ASSERT_SIZE(BattleTaskSub, 1);
+ASSERT_SIZE(BattleTaskSubStep, 1);
 
 /* The byte at +0x04 of a battle task: the variant a spawner picked (an index into the effect's draw tables), or the battler it acts on. */
-typedef union BattleTaskPick {
+typedef union BattleTaskSelector {
     u8 variant;
     u8 battler;
     u8 vars; /* neither: the routine's own use */
-} BattleTaskPick;
+} BattleTaskSelector;
 
-ASSERT_SIZE(BattleTaskPick, 1);
+ASSERT_SIZE(BattleTaskSelector, 1);
 
 typedef union BattlerParam {
     u8 vars; /* the byte of a task that is not an effect counter; each routine uses it for its own purpose */
@@ -130,13 +130,13 @@ ASSERT_OFFSET(FieldMode, mode, 0x13);
 ASSERT_SIZE(FieldMode, 0x14);
 
 /* The field's view of the eight cells after the turn: the flags that gate the entry check and the entity slot. */
-typedef struct FieldEntry {
+typedef struct FieldEntryGate {
     PanelCounter flags; /* 0x00 bit 0x01/0x08 gate the entry check */
     u8           slot;  /* 0x01 entity slot index */
     u8           pad_02[6];
-} FieldEntry;
+} FieldEntryGate;
 
-ASSERT_SIZE(FieldEntry, 0x08);
+ASSERT_SIZE(FieldEntryGate, 0x08);
 
 /* The byte at +0x07: the palette fade slot the task allocated, or the routine's own use. */
 typedef union PartyMemberFade {
@@ -156,16 +156,16 @@ ASSERT_SIZE(PartyMemberArg, 1);
 
 /* One party member's live work record: the task header, a copy of the member's Character and the state the field and the battle keep in it. */
 typedef struct PartyMember {
-    TaskHeader      header; /* 0x00 */
-    BattleTaskSub   sub;    /* +0x03 */
-    BattleTaskPick  pick;   /* +0x04 */
-    u8              slot;   /* +0x05 battler slot; func_801DC044 passes it to Battle_CureStatus */
-    u8              pad_06;
-    PartyMemberFade fade;   /* +0x07 */
-    u8              facing; /* +0x08 the direction the battler faces */
-    PartyMemberArg  arg;    /* +0x09 */
-    u8              timer;  /* +0x0A frame counter */
-    BattlerParam    param;
+    TaskHeader         header; /* 0x00 */
+    BattleTaskSubStep  sub;    /* +0x03 */
+    BattleTaskSelector pick;   /* +0x04 */
+    u8                 slot;   /* +0x05 battler slot; func_801DC044 passes it to Battle_CureStatus */
+    u8                 pad_06;
+    PartyMemberFade    fade;   /* +0x07 */
+    u8                 facing; /* +0x08 the direction the battler faces */
+    PartyMemberArg     arg;    /* +0x09 */
+    u8                 timer;  /* +0x0A frame counter */
+    BattlerParam       param;
     s32 vars[6]; /* +0x0C the cells of the routine that owns the task; each routine uses them for its own purpose */
     u8  active_flags;
     u8  sheet_page;
@@ -207,8 +207,8 @@ typedef struct PartyMember {
 
     /* +0x12C battle clears all eight cells when the battler falls; the field names two of them */
     union {
-        u8         stat_multipliers[8];
-        FieldEntry field;
+        u8             stat_multipliers[8];
+        FieldEntryGate field;
     } status;
 
     u16 saved_script_pc;
@@ -269,8 +269,9 @@ typedef struct GameState {
     /* 0x000 */ PartyMember  members[3];
     /* 0x3C0 */ PartyMember* current; /* field and battle code point it at one of members */
     /* 0x3C4 */ u8           party_size;
-    /* 0x3C5 */ u8           battle_order; /* party order command list applied when play resumes */
-    /* 0x3C6 */ u8           unk_3C6[2];
+    /* 0x3C5 */ u8           battle_order;    /* party order command list applied when play resumes */
+    /* 0x3C6 */ u8           action_cooldown; /* D_80146256 */
+    /* 0x3C7 */ u8           pad_3C7;
     /* 0x3C8 */ u16          flags;
     /* 0x3CA */ u16          walk_flags;
     /* 0x3CC */ u16 input; /* field pad state: g_PadStates[0].held, directions swapped while the lead is confused */
@@ -287,7 +288,7 @@ typedef struct GameState {
 ASSERT_OFFSET(GameState, current, 0x3C0);
 ASSERT_OFFSET(GameState, party_size, 0x3C4);
 ASSERT_OFFSET(GameState, battle_order, 0x3C5);
-ASSERT_OFFSET(GameState, unk_3C6, 0x3C6);
+ASSERT_OFFSET(GameState, action_cooldown, 0x3C6);
 ASSERT_OFFSET(GameState, flags, 0x3C8);
 ASSERT_OFFSET(GameState, walk_flags, 0x3CA);
 ASSERT_OFFSET(GameState, input, 0x3CC);

@@ -16,7 +16,7 @@ Area_ColonyDropStart = { addr = 0x801F3E10, type = "func", source = "Shows the d
 Area_ColonyDropFall = { addr = 0x801F3F18, type = "func", source = "Accelerates the drop until it lands; port routine as evidence" }
 Area_EnterRelayPointPortal = { addr = 0x801F3FD8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ActorRunAreaStep = { addr = 0x801F4008, type = "func", source = "Clears the work byte 0x48 and frees the palette fade target of the current g_Self." }
-UI_MessageShowParty = { addr = 0x801F403C, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameStateIndex to GAME_REQUEST_MESSAGE." }
+UI_MessageShowParty = { addr = 0x801F403C, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameRequest to GAME_REQUEST_MESSAGE." }
 Area_ShowPartyMessage1 = { addr = 0x801F4100, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[1] lists." }
 Area_ShowPartyMessage2 = { addr = 0x801F41C4, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[2] lists." }
 Area_ShowFoundKeyItem = { addr = 0x801F4288, type = "func", source = "Names the key vital item in the text variables, adds it and shows MSG_SYSTEM_FOUND_ITEM." }

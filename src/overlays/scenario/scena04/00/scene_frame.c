@@ -663,7 +663,7 @@ MATCH void Scene_RunTowerVisit(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
@@ -770,7 +770,7 @@ MATCH void Scene_RunTowerVisit(void) {
             break;
         }
         case 10:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.sub_step = 0xB;
             }
             break;
@@ -794,7 +794,7 @@ MATCH void Scene_RunTowerVisit(void) {
             break;
         }
         case 13:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScriptVars[0]++;
@@ -939,18 +939,18 @@ MATCH void Scene_RunTowerVisit(void) {
             g_ScriptVars[0]++;
             break;
         case 28:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             D_8014865C               = -2;
             D_80148698               = 1;
-            g_GameEntryState         = GAME_MODE_SHOP;
+            g_GameMode               = GAME_MODE_SHOP;
             g_MenuStep.step          = 0;
             D_80148699               = 0;
             g_ScenarioState.sub_step = 0x1D;
             break;
         case 29:
-            if (g_GameEntryState != GAME_MODE_FIELD) {
+            if (g_GameMode != GAME_MODE_FIELD) {
                 break;
             }
         case 30:

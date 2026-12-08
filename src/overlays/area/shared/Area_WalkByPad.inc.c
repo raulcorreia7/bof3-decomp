@@ -21,7 +21,7 @@
         if (g_Game.walk_flags & AREA_WALK_ENTRY_PENDING) {                                                             \
             return;                                                                                                    \
         }                                                                                                              \
-        if (g_GameStateIndex != GAME_REQUEST_IDLE) {                                                                   \
+        if (g_GameRequest != GAME_REQUEST_IDLE) {                                                                      \
             return;                                                                                                    \
         }                                                                                                              \
         if (SELF(Actor)->counter != 0) {                                                                               \

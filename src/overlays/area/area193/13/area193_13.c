@@ -26,7 +26,7 @@ MATCH static void Area_RefillWaterJugs(void) {
 MATCH static void Area_AnswerPickRecordPair_801F2D70(void) {
     Actor* record;
 
-    record = g_ScriptWorkRecord;
+    record = g_ScriptActor;
     MESSAGE_REQUEST_CLEAR();
     record->args[0] = D_801F3A18[g_UIMessageChoice * 2];
     /* FAKE: retail reloads the selection byte after the 0x18 store; the
@@ -67,7 +67,7 @@ MATCH void func_801F2EA0(void) {
             g_SaveData.scene_event.step = 0xB;
             break;
         case 12:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 u8* flag;
 
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 0x77);
@@ -88,7 +88,7 @@ MATCH void func_801F2EA0(void) {
             }
             break;
         case 14:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 0x77);
                 Game_ClearScriptActive();
                 Game_RequestAreaChange(AREA_ID_KOMBINAT_WORLD_MAP, TO_COORD(0x16), TO_COORD(0x15), FACING_RIGHT);
@@ -98,20 +98,20 @@ MATCH void func_801F2EA0(void) {
             }
             break;
         case 16:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;
             }
             break;
         case 20:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 MESSAGE_START_WAIT(SYS_TestFlag(&g_Scenario2Flags[0x60], 3) ? 0x25 : 0x20);
                 g_SaveData.scene_event.step = 0x15;
             }
             break;
         case 21:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Char_RebuildPartyStats();
                 SND_XAStartStream(0, 1);
                 g_SaveData.scene_event.step = 0x16;

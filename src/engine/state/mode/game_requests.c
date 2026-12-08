@@ -54,7 +54,7 @@ MATCH static s32 func_801B57F8(void) {
 /* func_801B5884 */
 MATCH bool Game_CameraLookRequest(void) {
     if (!(g_Game.flags & 0x2000) && (g_Game.input & g_InputMasks[FIELD_INPUT_VIEW])) {
-        g_GameStateIndex = GAME_REQUEST_CAMERA_LOOK;
+        g_GameRequest = GAME_REQUEST_CAMERA_LOOK;
         Actor_RequestRoute(SELF(Actor)->direction);
         SELF(Actor)->header.mode = 1;
         ACTOR_CLEAR_STEP();
@@ -72,7 +72,7 @@ MATCH bool Game_SceneCameraRequest(void) {
                                     AREA_LOAD_FLAG_SHOP)) &&
             (g_PadStates[0].pressed & PADstart)) {
             Actor_RequestRoute(SELF(Actor)->direction);
-            g_GameStateIndex         = GAME_REQUEST_SCENE_CAMERA;
+            g_GameRequest            = GAME_REQUEST_SCENE_CAMERA;
             SELF(Actor)->header.mode = 0xE;
             SELF(Actor)->header.step = 0;
             return 1;

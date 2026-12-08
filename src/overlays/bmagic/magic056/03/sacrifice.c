@@ -14,16 +14,16 @@ static Callback                               s_BMagicSacrificeShadowStepHandler
 /* Starts the effect: centres the camera, queues a copy of the acting battler as effect 0x55 in mode 3, sets STP on colours 1 to 15 of the first two palettes of work row 26 and clears their colour 0, then fills bytes 0x24, 0x27 and 0x28 of the effect from the effect battler and marks the battler busy. */
 /* func_801EEC94 */
 MATCH void BMagic_SacrificeInit(void) {
-    PartyMember*     work;
-    u16*             dest;
-    u16*             src;
-    u32              i;
-    u32              index;
-    u8               active;
-    BattleWorkImage* slot;
-    BattleWorkImage* image;
-    u32              enemy;
-    PartyMember*     member;
+    PartyMember* work;
+    u16*         dest;
+    u16*         src;
+    u32          i;
+    u32          index;
+    u8           active;
+    Cpy116*      slot;
+    Cpy116*      image;
+    u32          enemy;
+    PartyMember* member;
 
     Battle_CenterCamera();
     SELF(PartyMember)->param.timer = 0;
@@ -33,13 +33,13 @@ MATCH void BMagic_SacrificeInit(void) {
     index  = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SACRIFICE) & BYTE_MASK;
     active = g_Battle.active_battler;
     if (BATTLER_IS_PLAYER(active)) {
-        slot   = (BattleWorkImage*)&g_BattleEffects[index];
+        slot   = (Cpy116*)&g_BattleEffects[index];
         member = &g_Game.members[active];
-        *slot  = *(BattleWorkImage*)member;
+        *slot  = *(Cpy116*)member;
     } else {
-        slot  = (BattleWorkImage*)&g_BattleEffects[index];
+        slot  = (Cpy116*)&g_BattleEffects[index];
         enemy = active - BATTLE_PARTY_CHARACTERS_COUNT;
-        image = (BattleWorkImage*)&g_BattleEnemyBattlers[enemy];
+        image = (Cpy116*)&g_BattleEnemyBattlers[enemy];
         *slot = *image;
     }
     work                                = SELF(PartyMember);

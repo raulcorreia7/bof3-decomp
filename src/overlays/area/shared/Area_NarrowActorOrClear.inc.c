@@ -15,7 +15,7 @@ MATCH void Area_NarrowActorOrClear(void) {
     work->scale.x -= 8192;
 
     if (check->timer == 0) {
-        if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
+        if (g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
             Actor_Clear();
             return;
         }

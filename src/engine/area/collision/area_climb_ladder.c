@@ -197,7 +197,7 @@ MATCH void Area_SearchGive(void) {
         }
     }
     work              = SELF(Actor);
-    g_GameStateIndex  = GAME_REQUEST_MESSAGE;
+    g_GameRequest     = GAME_REQUEST_MESSAGE;
     work->header.step = (work->header.step + 1);
 }
 
@@ -210,7 +210,7 @@ MATCH void Area_SearchEnd(void) {
     FAKE_REG(Actor*, work, "v0");
     s32 slot;
 
-    if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+    if (g_GameRequest != GAME_REQUEST_IDLE) {
         return;
     }
     if (g_UIMessageState.request == 3u) {

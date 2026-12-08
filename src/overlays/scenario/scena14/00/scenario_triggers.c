@@ -29,7 +29,7 @@ MATCH void Scene_RunMyriaStation(void) {
             }
             break;
         case 5:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Area_ScrollStartRoute(1);
@@ -115,7 +115,7 @@ MATCH void Scene_RunMyriaStation(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA14_028, 0x15);
             break;
         case 21:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             goto clear_script;
@@ -137,7 +137,7 @@ MATCH void Scene_RunMyriaStation(void) {
             if (SND_XAIsIdle() == 0) {
                 break;
             }
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             SND_BGMResume(g_SaveData.snd_bgm_id);
@@ -211,7 +211,7 @@ MATCH void Scene_RunEdenFlashback(void) {
             g_ScenarioState.sub_step = 3;
             break;
         case 3:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScriptVars[0]          = 0xA;
@@ -234,7 +234,7 @@ MATCH void Scene_RunEdenFlashback(void) {
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 7;
@@ -331,7 +331,7 @@ MATCH void Scene_RunEdenFlashback(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA14_048, 0x14);
             break;
         case 20:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 0x15;
@@ -392,7 +392,7 @@ MATCH void Scene_RunEdenFlashback(void) {
         case 50:
         case 56:
         case 62:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step++;
@@ -593,7 +593,7 @@ MATCH static u16 Scene_ShowMemberReply(u8* tags, u16* messages) {
             if (g_Game.members[j].chr.character_id == tags[i]) {
                 UI_MessageStartArea((s16)messages[i]);
                 do {
-                    g_GameStateIndex = GAME_REQUEST_MESSAGE;
+                    g_GameRequest = GAME_REQUEST_MESSAGE;
                 } while (0); /* FAKE: keeps the state store before the return value's reload. */
                 return messages[i];
             }
@@ -695,7 +695,7 @@ MATCH void Scene_RunTeepoFight(void) {
             g_ScenarioState.sub_step = 11;
             break;
         case 11:
-            if (g_ScriptVars[0] != 0x19 || g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_ScriptVars[0] != 0x19 || g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.timer    = 10;
@@ -754,7 +754,7 @@ MATCH void Scene_RunTeepoFight(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA14_034, 21);
             break;
         case 21:
-            state = &g_GameStateIndex;
+            state = &g_GameRequest;
             if (*state == GAME_REQUEST_MESSAGE) {
                 break;
             }
@@ -764,7 +764,7 @@ MATCH void Scene_RunTeepoFight(void) {
             g_ScenarioState.sub_step = 22;
             break;
         case 22: {
-            u8* index = &g_GameStateIndex;
+            u8* index = &g_GameRequest;
 
             if (*index != 0) {
                 break;
@@ -775,7 +775,7 @@ MATCH void Scene_RunTeepoFight(void) {
             break;
         }
         case 23:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
             g_AreaDrawMode           = 4;
@@ -827,7 +827,7 @@ MATCH void Scene_RunTeepoFight(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA14_042, 31);
             break;
         case 31:
-            if (!SND_XAIsIdle() || g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (!SND_XAIsIdle() || g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             SND_BGMResume(g_SaveData.snd_bgm_id);
@@ -861,7 +861,7 @@ MATCH void Scene_ModeIdle_801FB374(void) {
     } else {                                          \
         UI_MessageStartArea(func_801F37AC(message));  \
     }                                                 \
-    g_GameStateIndex = GAME_REQUEST_MESSAGE
+    g_GameRequest = GAME_REQUEST_MESSAGE
 
 /* func_801FB3BC */
 MATCH void Scene_TalkNinaCamp(void) {

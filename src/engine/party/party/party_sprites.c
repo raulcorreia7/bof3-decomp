@@ -67,7 +67,7 @@ MATCH void Party_BattlersBuild(u32 order) {
     u8*          entry_table;
     Character*   record_base;
     PartyMember* battler;
-    if (g_GameStateIndex != GAME_REQUEST_SHOP) {
+    if (g_GameRequest != GAME_REQUEST_SHOP) {
         Party_BattlersReset();
     }
     for (i = 0; i < g_Game.party_size; i++) {

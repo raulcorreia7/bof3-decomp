@@ -10,7 +10,7 @@ Fairy_CloseCopyItemPanel = { addr = 0x801D11DC, type = "func", source = "Copy sh
 Fairy_ConfirmCopyItem = { addr = 0x801D12C8, type = "func", source = "Copy shop sub-step: refuses an unsellable item with COPY_CANNOT_HELP, else shows CONFIRM_ITEM." }
 Fairy_StartCopyJob = { addr = 0x801D1568, type = "func", source = "Copy shop sub-step: removes the item and marks the job as copying." }
 Fairy_AskChooseOtherItem = { addr = 0x801D1628, type = "func", source = "Copy shop sub-step: shows ASK_CHOOSE_OTHER." }
-Fairy_EndCommuScene = { addr = 0x801D1670, type = "func", source = "Last slot of g_Commu04StepHandlers; adds 1 to g_SceneEventStep unless g_GameStateIndex is GAME_REQUEST_MESSAGE." }
+Fairy_EndCommuScene = { addr = 0x801D1670, type = "func", source = "Last slot of g_Commu04StepHandlers; adds 1 to g_SceneEventStep unless g_GameRequest is GAME_REQUEST_MESSAGE." }
 Fairy_SetupCopyItemPanel = { addr = 0x801D16A4, type = "func", source = "Fills the two panel tasks of the item picker." }
 g_Commu04StepHandlers = { addr = 0x801D1750, source = "the 2 step handlers of the commu04 scene, called by func_801D0C04 (the overlay entry) and indexed by the commu step byte D_801F294C" }
 g_Commu04Step0StepHandlers = { addr = 0x801D1758, source = "7 sub-step handlers of step 0 of the commu04 scene, called by func_801D0C5C (the step 0 handler) and indexed by the commu sub-step byte D_801F294D" }

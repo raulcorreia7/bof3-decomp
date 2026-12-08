@@ -191,7 +191,7 @@ MATCH void Area_BoostCounterEvent(void) {
             }
             break;
         case 1:
-            state = &g_GameStateIndex;
+            state = &g_GameRequest;
             if (*state != GAME_REQUEST_MESSAGE) {
                 UI_MessageStartArea(MSG_AREA136_ID_REJECTED);
                 *state                      = GAME_REQUEST_MESSAGE;
@@ -199,7 +199,7 @@ MATCH void Area_BoostCounterEvent(void) {
             }
             break;
         case 2:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_SaveData.scene_event.mode      = 0;
                 g_SaveData.scene_event.step      = 0;
                 g_SaveData.scene_event.selection = 0;
@@ -209,7 +209,7 @@ MATCH void Area_BoostCounterEvent(void) {
         case 10:
             SYS_SetFlag(g_SceneFlags, 0x2E);
             FAKE_ORDER_FENCE(); /* FAKE: sets the state address after the flag call. */
-            state = &g_GameStateIndex;
+            state = &g_GameRequest;
             if (*state != GAME_REQUEST_MESSAGE) {
                 UI_MessageStartArea(MSG_AREA136_ID_ACCEPTED);
                 *state = GAME_REQUEST_MESSAGE;
@@ -218,7 +218,7 @@ MATCH void Area_BoostCounterEvent(void) {
             }
             break;
         case 11:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Scene_SetupParty(0);
                 g_SaveData.scene_event.step = 0xC;
             }

@@ -74,7 +74,7 @@ MATCH void FairyCasino_HighLowShuffleCards(void) {
 
     FairyCasino_DrawZennyWindow(38, 16);
     FairyCasino_DrawValueWindow(168, 16, 0);
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         i   = 9;
         ptr = &D_801DB093;
         do {
@@ -173,7 +173,7 @@ MATCH void FairyCasino_HighLowWaitGuessMessage(void) {
     }
     FairyCasino_DrawZennyWindow(0x26, 0x10);
     FairyCasino_DrawValueWindow(0xA8, 0x10, 0);
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x102));
         g_Commu02Tick = 4;
         D_801F294E += 1;
@@ -367,7 +367,7 @@ MATCH void FairyCasino_HighLowShowResult(void) {
                 (g_CasinoStake * D_801DAC34[g_CasinoPayoutSet][(s8)g_HighLowCardIndex - 1] + 50) / PERCENT_FULL;
             UI_MessageStartArea(MSG_AREA175_HIGH_LOW_WON);
         }
-        g_GameStateIndex = GAME_REQUEST_MESSAGE;
+        g_GameRequest = GAME_REQUEST_MESSAGE;
         D_801F294D += 1;
     }
     FairyCasino_DrawZennyWindow(0x26, 0x10);
@@ -376,7 +376,7 @@ MATCH void FairyCasino_HighLowShowResult(void) {
 
 /* func_801D21FC */
 MATCH void FairyCasino_HighLowStartRound(void) {
-    u8* state = &g_GameStateIndex;
+    u8* state = &g_GameRequest;
 
     if (*state != GAME_REQUEST_MESSAGE) {
         if (g_CasinoStake >= 10000) {
@@ -395,7 +395,7 @@ MATCH void FairyCasino_HighLowStartRound(void) {
 
 /* func_801D22A4 */
 MATCH void FairyCasino_HighLowPay(void) {
-    u8* state = &g_GameStateIndex;
+    u8* state = &g_GameRequest;
 
     if (*state != GAME_REQUEST_MESSAGE) {
         Party_AddZenny(g_CasinoStake, 0);
@@ -409,7 +409,7 @@ MATCH void FairyCasino_HighLowPay(void) {
 
 /* func_801D2320 */
 MATCH void FairyCasino_HighLowRestartBet(void) {
-    u8* state = &g_GameStateIndex;
+    u8* state = &g_GameRequest;
     u8  step;
 
     if (*state == GAME_REQUEST_MESSAGE) {
@@ -449,7 +449,7 @@ MATCH void FairyCasino_HighLowRestartBet(void) {
 MATCH void FairyCasino_HighLowSlideOutWindows(void) {
     s8 step;
 
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         if (D_801F294E == 0) {
             FairyCasino_DrawZennyWindow(0x26, 0x10);
             FairyCasino_DrawValueWindow(0xA8, 0x10, 0);
@@ -791,7 +791,7 @@ MATCH void FairyCasino_NumbersPlayBGM(void) {
 
 /* func_801D36A8 */
 MATCH void FairyCasino_NumbersWaitStartMessage(void) {
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
         g_Commu02Tick = 4;
         g_CasinoStake = 0;
@@ -903,7 +903,7 @@ MATCH void FairyCasino_NumbersAskGuess(void) {
 
 /* func_801D3B98 */
 MATCH void FairyCasino_NumbersWaitGuessMessage(void) {
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         g_Commu02ChoiceCursor = 0;
         D_801F294D += 1;
     }
@@ -1008,7 +1008,7 @@ MATCH void FairyCasino_NumbersScoreGuess(void) {
         UI_MessageStartArea(MSG_AREA175_NUMBERS_WON_PRIZE);
         D_801F294D = 7;
     }
-    g_GameStateIndex = GAME_REQUEST_MESSAGE;
+    g_GameRequest = GAME_REQUEST_MESSAGE;
     FairyCasino_DrawGuessRecord(16, 24, 0);
     FairyCasino_DrawAnswerTiles(104, 64, 0);
     FairyCasino_DrawGuessTiles(104, 120, g_Commu02Selection, 0);
@@ -1027,7 +1027,7 @@ MATCH void FairyCasino_NumbersNextGuess(void) {
     s32 i;
     s32 offset;
 
-    state = &g_GameStateIndex;
+    state = &g_GameRequest;
     if (*state != 2) {
         g_Commu02Selection += 1;
         if ((s8)g_Commu02Selection < 8) {
@@ -1063,7 +1063,7 @@ MATCH void FairyCasino_NumbersNextGuess(void) {
 MATCH void FairyCasino_NumbersAskPlayAgain(void) {
     u8* state;
 
-    state = &g_GameStateIndex;
+    state = &g_GameRequest;
     if (*state != GAME_REQUEST_MESSAGE) {
         UI_MessageStartArea(MSG_AREA175_ASK_PLAY_AGAIN_NUMBERS);
         *state     = GAME_REQUEST_MESSAGE;
@@ -1085,7 +1085,7 @@ MATCH void FairyCasino_NumbersGivePrize(void) {
     u8* state;
     s32 index;
 
-    state = &g_GameStateIndex;
+    state = &g_GameRequest;
     if (*state != GAME_REQUEST_MESSAGE) {
         index = ((s8)g_Commu02Selection * 3 + (s8)g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
         if (!(u8)Item_Add(D_801DAD00[0][index + 1], D_801DAD00[0][index], 1, 0)) {
@@ -1117,7 +1117,7 @@ MATCH void FairyCasino_DrawNumbers(void) {
     if (pick == 8) {
         selected = 7;
     }
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         if (D_801F294E == 0) {
             g_Commu02Tick = 0;
             FairyCasino_DrawAnswerTiles(0x68, 0x40, 1);
@@ -1622,7 +1622,7 @@ MATCH static void Fairy_UpdateNickname(void) {
 
 /* func_801D5D98 */
 MATCH void Fairy_StartEventMessage(void) {
-    u8* state = &g_GameStateIndex;
+    u8* state = &g_GameRequest;
 
     if (*state != GAME_REQUEST_MESSAGE) {
         UI_MessageStartArea(MSG_AREA175_ASK_NICKNAME_WHO);
@@ -1638,7 +1638,7 @@ MATCH void Fairy_UpdateNameFairy(void) {
 
 /* func_801D5E30 */
 MATCH void Fairy_Confirm(void) {
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
         g_Commu02Tick          = 4;
         g_Commu02Selection     = 0;
@@ -1754,7 +1754,7 @@ MATCH void Fairy_NameFairySlideOut(void) {
 MATCH void Fairy_NameFairyWaitPickAnswer(void) {
     u8 step;
 
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         if (D_801F2944 == 0) {
             step = 6;
         } else {
@@ -1786,7 +1786,7 @@ MATCH void Fairy_NameFairyStartConfirm(void) {
 
 /* func_801D64E0 */
 MATCH void Fairy_NameFairyWaitConfirm(void) {
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         if (D_801F2945 != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
             g_Commu02Tick = 0;
@@ -1887,7 +1887,7 @@ MATCH void Fairy_NameFairyEntrySlideOut(void) {
 /* func_801D6AC8 */
 MATCH void Fairy_NameFairyWaitLike(void) {
     Fairy_DrawFairyBox(0x44, 0x32, Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, 1);
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         if (D_801F2945 == 0) {
             g_Commu02Tick = 0;
             D_801F294E += 1;
@@ -2086,7 +2086,7 @@ MATCH void Fairy_NameMemberSlideApart(void) {
 MATCH void Fairy_NameMemberWaitPickAnswer(void) {
     u8 step;
 
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         if (D_801F2944 == 0) {
             step = 6;
         } else {
@@ -2118,7 +2118,7 @@ MATCH void Fairy_NameMemberStartConfirm(void) {
 
 /* func_801D7548 */
 MATCH void Fairy_NameMemberWaitConfirm(void) {
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         if (D_801F2945 != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
             g_Commu02Tick = 0;
@@ -2222,7 +2222,7 @@ MATCH void Fairy_NameMemberEntrySlideOut(void) {
 /* func_801D7B50 */
 MATCH void Fairy_NameMemberWaitLike(void) {
     Fairy_DrawMemberWindow(0x20, 0x2B, Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK, 1);
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         if (D_801F2945 == 0) {
             g_Commu02Tick = 0;
             D_801F294E += 1;
@@ -2273,7 +2273,7 @@ MATCH void Fairy_NameMemberSlideOutBye(void) {
 
 /* func_801D7DD4 */
 MATCH void Fairy_StartEndMessage(void) {
-    u8* state = &g_GameStateIndex;
+    u8* state = &g_GameRequest;
 
     if (*state != GAME_REQUEST_MESSAGE && D_801F294D == 0) {
         UI_MessageStartArea(MSG_AREA175_ASK_KEEP_NICKNAMING);

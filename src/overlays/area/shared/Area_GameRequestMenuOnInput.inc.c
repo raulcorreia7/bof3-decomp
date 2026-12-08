@@ -11,7 +11,7 @@ MATCH static bool Area_GameRequestMenuOnInput(void) {
         return 0;
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 5));
-    g_GameStateIndex = GAME_REQUEST_MENU;
+    g_GameRequest = GAME_REQUEST_MENU;
     ACTOR_CLEAR_STEP();
     return 1;
 }

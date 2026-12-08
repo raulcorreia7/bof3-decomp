@@ -222,13 +222,13 @@ typedef enum ResistanceIndex {
     RES_INDEX_DEATH    = 8,
 } ResistanceIndex;
 
-typedef struct EnemyAIBlock {
+typedef struct EnemyAIRule {
     u8 condition;
     u8 parameters[ENEMY_AI_PARAMETER_COUNT];
     u8 skills[ENEMY_SKILL_COUNT];
-} EnemyAIBlock;
+} EnemyAIRule;
 
-ASSERT_SIZE(EnemyAIBlock, ENEMY_AI_BLOCK_SIZE);
+ASSERT_SIZE(EnemyAIRule, ENEMY_AI_BLOCK_SIZE);
 
 /* The enemy id as the records store it, read as two bytes: the low byte tells
  * enemies apart (func_801DA69C, func_8009CFEC, Battle_DefeatEnemy) and the high byte is the
@@ -268,30 +268,30 @@ typedef enum EnemyEventFlags {
 } EnemyEventFlags;
 
 typedef struct Enemy {
-    u8           name[ENEMY_NAME_LENGTH];
-    EnemyIdCode  enemy_id;
-    u8           choice_ai;
-    u8           unk_0B[3];
-    u16          event_flags; /* +0x0E: the low byte is the target preference */
-    u16          zenny;
-    u16          exp;
-    u16          level;
-    u16          scene_record_id; /* +0x16: the scene record Area_SceneSelectRecord selects for the enemy */
-    u8           initial_skills[ENEMY_SKILL_COUNT];
-    u16          hp;
-    u16          ap;
-    u16          power;
-    u16          defense;
-    u16          agility;
-    u16          intelligence;
-    EnemyDrop    drops[2];
-    EnemyAIBlock ai[ENEMY_AI_COUNT];
-    u8           panel_offset[4]; /* +0x74: the x pair then the y pair Battle_SetEnemyPanelOffset turns by facing */
-    u8           resistances[RES_INDEX_COUNT];
-    u8           status; /* +0x81: the StatusFlags the enemy enters battle with */
-    u8           reach;  /* +0x82: sizes the probe step and the overlap extent of encounter placement */
-    u8           height; /* +0x83: the final probe must lie this far plus 8 pixels below the screen top */
-    u8           script_args
+    u8          name[ENEMY_NAME_LENGTH];
+    EnemyIdCode enemy_id;
+    u8          choice_ai;
+    u8          unk_0B[3];
+    u16         event_flags; /* +0x0E: the low byte is the target preference */
+    u16         zenny;
+    u16         exp;
+    u16         level;
+    u16         scene_record_id; /* +0x16: the scene record Area_SceneSelectRecord selects for the enemy */
+    u8          initial_skills[ENEMY_SKILL_COUNT];
+    u16         hp;
+    u16         ap;
+    u16         power;
+    u16         defense;
+    u16         agility;
+    u16         intelligence;
+    EnemyDrop   drops[2];
+    EnemyAIRule ai[ENEMY_AI_COUNT];
+    u8          panel_offset[4]; /* +0x74: the x pair then the y pair Battle_SetEnemyPanelOffset turns by facing */
+    u8          resistances[RES_INDEX_COUNT];
+    u8          status; /* +0x81: the StatusFlags the enemy enters battle with */
+    u8          reach;  /* +0x82: sizes the probe step and the overlap extent of encounter placement */
+    u8          height; /* +0x83: the final probe must lie this far plus 8 pixels below the screen top */
+    u8          script_args
         [4]; /* +0x84: [0] and [1] go to the battler, [2] and [3] are the script arguments the AI and bosses load into arg.vars */
 } Enemy;
 

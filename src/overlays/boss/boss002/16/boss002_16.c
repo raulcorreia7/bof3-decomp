@@ -42,7 +42,7 @@ MATCH static void Boss_EndFleeAnim(void) {
     Script_AnimStepOnce();
     index  = (u8)Battle_FindActorByEntry(0);
     record = &g_Actors[index].interaction_flags;
-    if (!Actor_Run(record, 0, -0xE, 0x40, -0x400, 0xFF, 0)) {
+    if (!Actor_DispatchMovement(record, 0, -0xE, 0x40, -0x400, 0xFF, 0)) {
         Battle_ClearSlotPending(SELF(Actor)->vars[2]);
         flags = &g_Battle.outcome.result;
         *flags |= BATTLE_RESULT_VICTORY;

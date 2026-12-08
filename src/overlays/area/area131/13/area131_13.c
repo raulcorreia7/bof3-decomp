@@ -13,14 +13,14 @@ MATCH static void Area_DoNothing(void) {
 MATCH void func_801F2C40(void) {
     if (g_UIMessageChoice == 0) {
         Game_SetScriptActive();
-        g_ScenarioState.step                    = 7;
-        g_ScenarioState.sub_step                = 10;
-        g_ScriptVars[0]                         = 0;
-        ((u8*)g_ScriptWorkRecord)[1]            = 4;
-        ((u8*)g_ScriptWorkRecord)[0x78]         = 2;
-        ((u8*)g_ScriptWorkRecord)[0x77]         = 4;
-        *(u16*)((u8*)g_ScriptWorkRecord + 0x7E) = 0;
-        g_UIMessageState.request                = MSG_AREA131_ASK_DESTINATION;
+        g_ScenarioState.step               = 7;
+        g_ScenarioState.sub_step           = 10;
+        g_ScriptVars[0]                    = 0;
+        ((u8*)g_ScriptActor)[1]            = 4;
+        ((u8*)g_ScriptActor)[0x78]         = 2;
+        ((u8*)g_ScriptActor)[0x77]         = 4;
+        *(u16*)((u8*)g_ScriptActor + 0x7E) = 0;
+        g_UIMessageState.request           = MSG_AREA131_ASK_DESTINATION;
     } else {
         g_UIMessageState.request = MESSAGE_NONE;
     }
@@ -30,13 +30,13 @@ MATCH static void func_801F2CE0(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
         Game_SetScriptActive();
-        g_ScenarioState.step              = 7;
-        g_ScriptVars[0]                   = 0;
-        g_ScenarioState.sub_step          = 0;
-        g_ScriptWorkRecord->header.mode   = 4;
-        g_ScriptWorkRecord->move_mode     = 2;
-        g_ScriptWorkRecord->script_index  = 2;
-        g_ScriptWorkRecord->script_cursor = 0;
+        g_ScenarioState.step         = 7;
+        g_ScriptVars[0]              = 0;
+        g_ScenarioState.sub_step     = 0;
+        g_ScriptActor->header.mode   = 4;
+        g_ScriptActor->move_mode     = 2;
+        g_ScriptActor->script_index  = 2;
+        g_ScriptActor->script_cursor = 0;
     }
 }
 
@@ -101,13 +101,13 @@ MATCH void func_801F2F54(void) {
             break;
 
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Scene_ClearEventState();
             }
             break;
 
         case 2:
-            if (g_GameStateIndex != *state) {
+            if (g_GameRequest != *state) {
                 *state = 3;
             }
             break;

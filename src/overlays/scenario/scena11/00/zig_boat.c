@@ -153,11 +153,11 @@ MATCH void Scene_RunBoatVoyage(void) {
         }
         case 0x32:
             UI_MessageStartArea(MSG_SCENA11_006);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x33;
             break;
         case 0x33:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Game_ClearScriptActive();
@@ -166,7 +166,7 @@ MATCH void Scene_RunBoatVoyage(void) {
             break;
         case 0x3C:
             UI_MessageStartArea(MSG_SCENA11_007);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x33;
             break;
     }
@@ -180,7 +180,7 @@ MATCH void Scene_RunBoatArrival(void) {
     state = &g_ScenarioState.sub_step;
     switch (*state) {
         case 0:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             next            = 1;

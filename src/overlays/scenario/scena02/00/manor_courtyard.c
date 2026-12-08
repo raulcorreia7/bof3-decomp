@@ -74,7 +74,7 @@ MATCH void Scene_RunManorApproach(void) {
         case 30: {
             u8* vars;
 
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             vars = g_ScriptVars;
@@ -117,7 +117,7 @@ MATCH void Scene_RunManorApproach(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_010, 0x23);
             break;
         case 35:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 SCENARIO_RETURN_TO_START();
             }

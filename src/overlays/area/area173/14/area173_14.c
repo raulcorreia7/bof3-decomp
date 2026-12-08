@@ -305,7 +305,7 @@ MATCH void Area_MyriaStationPanelWaitNear(void) {
         return;
     }
     SYS_ClearFlag(g_SaveData.scene_event_flags, SELF(Actor)->direction);
-    if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+    if (g_GameRequest == GAME_REQUEST_IDLE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
     }
     SELF(Actor)->header.step++;
@@ -351,7 +351,7 @@ MATCH void Area_MyriaStationPanelClose(void) {
     work->screen_y -= 0x10;
     if (work->screen_y <= 0) {
         SYS_SetFlag(g_SaveData.scene_event_flags, work->direction);
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
         }
         work              = SELF(Actor);
@@ -436,7 +436,7 @@ MATCH void Area_MyriaStationGateWaitNear(void) {
         COORD_HALF) {
         if (abs(g_Game.members[0].pos.x.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x))) <= TO_COORD(1) ||
             abs(g_Game.members[0].pos.x.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1)) <= TO_COORD(1)) {
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
             }
             SELF(Actor)->header.step++;

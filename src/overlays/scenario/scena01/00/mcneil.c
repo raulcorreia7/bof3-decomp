@@ -120,7 +120,7 @@ MATCH void Scene_McneilRun(void) {
         case 13: {
             u8* state;
 
-            state = &g_GameStateIndex;
+            state = &g_GameRequest;
             if (*state == GAME_REQUEST_MESSAGE) {
                 break;
             }
@@ -130,7 +130,7 @@ MATCH void Scene_McneilRun(void) {
             break;
         }
         case 14:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.sub_step = 0xF;
             }
             break;
@@ -161,7 +161,7 @@ MATCH void Scene_McneilRun(void) {
         case 16: {
             u8* state;
 
-            state = &g_GameStateIndex;
+            state = &g_GameRequest;
             if (*state == GAME_REQUEST_MESSAGE) {
                 break;
             }
@@ -171,7 +171,7 @@ MATCH void Scene_McneilRun(void) {
             break;
         }
         case 17:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.sub_step = 0x12;
             }
             break;

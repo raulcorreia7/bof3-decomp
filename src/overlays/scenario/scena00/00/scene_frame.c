@@ -1314,7 +1314,7 @@ MATCH static void Scene_RunMinePrologue(void) {
             if (*counter < 124) {
                 *counter = *counter + 1;
             }
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             SsSetMVol(0x7F, 0x7F);
@@ -1344,7 +1344,7 @@ MATCH static void Scene_RunMinePrologue(void) {
             break;
 
         case 4:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Game_RequestAreaChange(AREA_ID_DAUNA_MINE_INTRO, TO_COORD(68), TO_COORD(8), FACING_DOWN);
@@ -1455,7 +1455,7 @@ MATCH static void Scene_RunMineBlast(void) {
             break;
 
         case 1:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 2;
@@ -1559,7 +1559,7 @@ MATCH static void Scene_RunMineBlast(void) {
             break;
 
         case 10:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Game_RequestAreaChange(AREA_ID_DAUNA_MINE_WHELP, TO_COORD(99), TO_COORD(12), FACING_RIGHT);

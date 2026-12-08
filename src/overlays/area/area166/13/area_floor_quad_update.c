@@ -53,7 +53,7 @@ MATCH void func_801F35B8(void) {
     screen_y              = SELF(Actor)->screen_y + 16;
     SELF(Actor)->screen_y = screen_y;
     if ((screen_y << 0x10) >= 0) {
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
         }
         SELF(Actor)->header.step += 1;
@@ -72,7 +72,7 @@ MATCH void func_801F3674(void) {
         Scene_StartEvent(SCENE_EVENT_INN, 0x5);
         g_SaveData.scene_event.selection = 0xFF;
     }
-    record          = (u8*)g_ScriptWorkRecord;
+    record          = (u8*)g_ScriptActor;
     record->args[0] = D_801F3940[g_UIMessageChoice * 2];
     /* FAKE: retail reloads the selection byte after the 0x18 store. */
     FAKE_BARRIER();

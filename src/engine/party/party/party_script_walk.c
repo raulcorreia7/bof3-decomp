@@ -170,7 +170,7 @@ MATCH void Party_ScriptWalkMove(void) {
 /* Waits for the message window to close. */
 /* func_801B6FDC */
 MATCH void Party_ScriptWalkWaitMessage(void) {
-    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest == GAME_REQUEST_MESSAGE) {
         return;
     }
     g_Game.current->u.field.flags &= 0xDFu;

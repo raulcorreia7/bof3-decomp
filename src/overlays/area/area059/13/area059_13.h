@@ -8,7 +8,7 @@
 
 /* The script copy points at an Actor row of g_Actors; the shared declaration
  * is a byte cursor, so this image views it as the record it addresses. */
-#define g_ScriptWorkRecord ((Actor*)g_ScriptWorkRecord)
+#define g_ScriptActor ((Actor*)g_ScriptActor)
 
 /* D_801F3824 */
 extern Callback g_AreaModeHandlers[];

@@ -5,7 +5,7 @@ MATCH void func_801F2C04(void) {
     u8 code;
 
     code = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.raw);
-    if (code != 0xFF && !(g_Game.walk_flags & AREA_WALK_TRANSITION) && g_GameStateIndex == GAME_REQUEST_IDLE) {
+    if (code != 0xFF && !(g_Game.walk_flags & AREA_WALK_TRANSITION) && g_GameRequest == GAME_REQUEST_IDLE) {
         Actor_StartMemberFloorDamage(code, 1);
     }
 }

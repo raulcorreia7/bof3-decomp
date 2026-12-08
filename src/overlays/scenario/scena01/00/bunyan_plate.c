@@ -17,14 +17,14 @@ MATCH void Scene_BunyanPlateRun(void) {
             }
             break;
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SCRIPT_VARS_CLEAR_ALL();
                 Game_ClearScriptActive();
                 SCENARIO_RETURN_TO_START();
             }
             break;
         case 2:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
                 g_ScenarioState.sub_step = 10;
                 g_GameFlags |= 0x1E;

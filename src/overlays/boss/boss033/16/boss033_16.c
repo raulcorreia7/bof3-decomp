@@ -101,7 +101,7 @@ MATCH static void Boss_EndFleeAnim(void) {
     Script_AnimStepOnce();
     index  = (u8)Battle_FindActorByEntry(0);
     record = &g_Actors[index].interaction_flags;
-    if (!Actor_Run(record, 0, -0xE, 0x40, -0x400, 0xFF, 0)) {
+    if (!Actor_DispatchMovement(record, 0, -0xE, 0x40, -0x400, 0xFF, 0)) {
         Battle_ClearSlotPending(SELF(Actor)->vars[2]);
         flags = &g_Battle.outcome.result;
         *flags |= BATTLE_RESULT_VICTORY;
@@ -228,15 +228,15 @@ MATCH static void Boss_AscendDiveEffect(void) {
 /* Copies the battle work record into a queued slot and arms the active actor. */
 /* func_800C20CC */
 MATCH static void Boss_StepDiveCharge(void) {
-    u8*              type;
-    PartyMember*     work;
-    BattleWorkImage* slot;
-    u32              index;
+    u8*          type;
+    PartyMember* work;
+    Cpy116*      slot;
+    u32          index;
 
     index = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 6);
     if ((index & BYTE_MASK) != GAME_NONE) {
-        slot                                            = (BattleWorkImage*)&g_BattleEffects[index & BYTE_MASK];
-        *slot                                           = *SELF(BattleWorkImage);
+        slot                                            = (Cpy116*)&g_BattleEffects[index & BYTE_MASK];
+        *slot                                           = *SELF(Cpy116);
         g_BattleEffects[index & BYTE_MASK].slot_mode    = 3;
         g_BattleEffects[index & BYTE_MASK].effect_type  = 6;
         g_BattleEffects[index & BYTE_MASK].header.mode  = 1;

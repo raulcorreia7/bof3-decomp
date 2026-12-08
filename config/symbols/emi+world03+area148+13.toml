@@ -5,7 +5,7 @@ Area_RunStep = { addr = 0x801F2C5C, type = "func", source = "dispatch table inde
 Area_WorldMapAdvanceAreaWhenPartyNear = { addr = 0x801F2E64, type = "func", source = "Runs Area_WorldMapAdvanceWhenPartyNear, which adds 1 to header.step (byte 0x02) once the party is next to the work cell, then Area_Update(0)." }
 Area_SlideScreenToEdge = { addr = 0x801F2FA4, type = "func", source = "Adds 0x10 to the actor screen_y; at 0x80 or above adds 1 to header.step (byte 0x02); then runs Area_Update with -1 when the word at 0x32 is zero, else 0." }
 Area_ActorAdvanceOutsidePartyCell = { addr = 0x801F3020, type = "func", source = "Adds 1 to header.step (byte 0x02) when the party position (D_80145EC4, D_80145EC8) is more than two cells from the work cell along one axis, or from both of its halves along the other (axes by direction)." }
-Area_AdvanceCountdown = { addr = 0x801F311C, type = "func", source = "Subtracts 0x10 from the actor screen_y; at 0 or below sets header.step (byte 0x02) to 1 and plays SE 0x201 when g_GameStateIndex is GAME_REQUEST_IDLE; then runs Area_Update(0), or Area_Update(-1) when byte 0x32 is zero." }
+Area_AdvanceCountdown = { addr = 0x801F311C, type = "func", source = "Subtracts 0x10 from the actor screen_y; at 0 or below sets header.step (byte 0x02) to 1 and plays SE 0x201 when g_GameRequest is GAME_REQUEST_IDLE; then runs Area_Update(0), or Area_Update(-1) when byte 0x32 is zero." }
 Area_Update = { addr = 0x801F31AC, type = "func", source = "Sets header.step (byte 0x02) to 3 when D_801454F2 is 2, then draws the area HUD at the actor screen_x with Area_DrawHUD." }
 Area_UpdateStep_801F35D8 = { addr = 0x801F35D8, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_LiftBeamArm = { addr = 0x801F361C, type = "func", source = "draws the beam closed and advances once flag 90 is set" }
@@ -17,7 +17,7 @@ Area_SetSceneMode1 = { addr = 0x801F3990, type = "func", source = "Sets g_AreaSc
 Area_EndCutscene = { addr = 0x801F39A4, type = "func", source = "Clears scene event flag 0x46 (g_SceneEventFlags) and returns g_AreaSceneMode to 0." }
 Area_ActorPlaceAtFocus = { addr = 0x801F39D4, type = "func", source = "Copies D_80147A8C, g_AreaFocusY and D_80147A94 into the actor position at bytes 0x34, 0x38 and 0x3C." }
 Area_SetSceneMode2 = { addr = 0x801F3A0C, type = "func", source = "Sets g_AreaSceneMode to 2." }
-UI_MessageShowParty = { addr = 0x801F3A20, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameStateIndex to GAME_REQUEST_MESSAGE." }
+UI_MessageShowParty = { addr = 0x801F3A20, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameRequest to GAME_REQUEST_MESSAGE." }
 Area_ShowPartyMessage1 = { addr = 0x801F3AE4, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[1] lists." }
 UI_MessageAnswerSelect = { addr = 0x801F3BA8, type = "func", source = "Sets g_UIMessageRequest to 6 when g_UIMessageChoice is nonzero, otherwise to 4." }
 Area_AnswerLiftNormalMode = { addr = 0x801F3BD0, type = "func", source = "area148 routine; role read from the body, the PC port routine at the same address agrees" }

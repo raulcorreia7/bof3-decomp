@@ -76,7 +76,7 @@ MATCH void FairyCasino_HighLowOpenBetWindows(void) {
 MATCH void FairyCasino_HighLowWaitBetMessage(void) {
     FairyCasino_DrawZennyWindow(0x6E, 0x48);
     FairyCasino_DrawValueWindow(0x6E, 0x74, 1);
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         D_801F294D += 1;
     }
 }

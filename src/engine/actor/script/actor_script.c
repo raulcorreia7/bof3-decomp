@@ -58,12 +58,12 @@ MATCH void Script_Select(u8 script_index) {
 /* func_8014D6DC */
 MATCH void Script_Begin(s32 script_index, s32 position) {
     u8(*modes)[3];
-    u8*  table;
-    sptr entry;
-    u8   flags;
-    u8   selector;
-    u16  code;
-    u8   hint;
+    u8*                table;
+    const ScriptEntry* entry;
+    u8                 flags;
+    u8                 selector;
+    u16                code;
+    u8                 hint;
 
     selector = script_index;
     code     = position;
@@ -75,11 +75,11 @@ MATCH void Script_Begin(s32 script_index, s32 position) {
             SELF(Actor)->angle.y = SELF(Actor)->sheet_row;
             SELF(Actor)->active_flags ^= 3;
         }
-        entry = (sptr)D_80181C7C[SELF(Actor)->angle.x];
-        entry += (script_index & 0x7F) * 4;
-        Area_SceneSelectRecord(*(u16*)entry);
-        SELF(Actor)->script_record = *(u8*)(entry + 2);
-        SELF(Actor)->mirror        = *(u8*)(entry + 3);
+        entry = D_80181C7C[SELF(Actor)->angle.x];
+        entry = (const ScriptEntry*)((sptr)entry + (script_index & 0x7F) * 4);
+        Area_SceneSelectRecord(entry->scene_record);
+        SELF(Actor)->script_record = entry->script_record;
+        SELF(Actor)->mirror        = entry->mirror;
     } else {
         flags = SELF(Actor)->active_flags;
         if (flags & 0x2) {

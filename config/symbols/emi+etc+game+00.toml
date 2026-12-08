@@ -3,7 +3,7 @@ g_AreaClimbHeightOffsets = { addr = 0x80181B70, source = "Per character id: how 
 g_AreaClimbRiseSteps = { addr = 0x80181B88, source = "Per character id: the z step per frame of the ladder mount and dismount rise." }
 g_BGMTracks = { addr = 0x80181EB8, size = 0x294, source = "Music tracks: the BGM archive slot, SEP package and sequence of each track id." }
 g_ScriptFlowOperandHandlers = { addr = 0x801821C0, source = "Script_OpsUpdateFlow calls the entry of opcode & 3 for the operand length" }
-g_ActorMovementHandlers = { addr = 0x801821D0, source = "Actor_Run calls the entry of work[1] as an ActorMovementCallback" }
+g_ActorMovementHandlers = { addr = 0x801821D0, source = "Actor_DispatchMovement calls the entry of work[1] as an ActorMovementCallback" }
 jtbl_80195804 = { addr = 0x80195804, type = "Callback", source = "The switch table of GFX_PaletteMarkCells: the jump targets of its jr dispatch." }
 jtbl_80195830 = { addr = 0x80195830, type = "Callback", source = "The switch table of Game_UpdateField: the jump targets of its jr dispatch." }
 g_ActorValueDigitsFormat = { addr = 0x80195860, source = "format string Actor_DrawValueDigits gives TEXT_Format with the actor's value" }
@@ -62,8 +62,8 @@ Game_UpdateCampMenu = { addr = 0x80196F78, type = "func", source = "Thread body 
 Game_LoadCampMenu = { addr = 0x80196FFC, type = "func", source = "Camp menu step 0: loads the menu overlay slot 0x268, resets the palette and advances the camp menu step." }
 Game_UpdateMain = { addr = 0x80197068, type = "func", source = "Thread body that never returns: runs the g_GameModeHandlers handler the game state index selects, updates the clock and waits a frame." }
 Game_NewGame = { addr = 0x801970EC, type = "func", source = "Game state loop step 0: clears the new-game flags, resets g_GameAreaId and builds the party battlers for a new game." }
-Game_UpdateAreaLoad = { addr = 0x801971E8, type = "func", source = "Game state 1: loads the requested area, then sets g_GameEntryState to 8 when g_GameRequestFlags bit 3 is set, else to 2." }
-Game_UpdateField = { addr = 0x80197378, type = "func", source = "Game state 2: runs Game_ScenarioUpdate and Area_RunFrame, then maps g_GameStateIndex to the next g_GameEntryState." }
+Game_UpdateAreaLoad = { addr = 0x801971E8, type = "func", source = "Game state 1: loads the requested area, then sets g_GameMode to 8 when g_GameRequestFlags bit 3 is set, else to 2." }
+Game_UpdateField = { addr = 0x80197378, type = "func", source = "Game state 2: runs Game_ScenarioUpdate and Area_RunFrame, then maps g_GameRequest to the next g_GameMode." }
 Game_MenuUpdate = { addr = 0x801975E4, type = "func", source = "Game state 3: runs the g_GameMenuStepHandlers entry selected by g_GameEntrySubstate." }
 Game_MessageUpdate = { addr = 0x801979D4, type = "func", source = "Slot 4 of g_GameModeHandlers, GAME_MODE_MESSAGE; on the confirm flag it returns the game to field mode, then runs Area_RunScenarioFrame." }
 Game_UpdateBattle = { addr = 0x80197A24, type = "func", source = "Game state 5: runs the g_GameBattleStepHandlers entry selected by g_GameEntrySubstate." }
@@ -145,8 +145,8 @@ Actor_ClearSelf = { addr = 0x8019B0EC, type = "func", source = "Frees the curren
 Actor_AnimOnceUpdate = { addr = 0x8019B10C, type = "func", source = "runs the mode handler of the type that plays one animation script then frees itself" }
 Actor_AnimOnceStart = { addr = 0x8019B150, type = "func", source = "selects the scene record and the script in unk_06, mirrors it by bit 7" }
 Actor_AnimOncePlay = { addr = 0x8019B1E8, type = "func", source = "steps the script, ends when it finishes or the timer runs out" }
-Actor_LinkedOffsetRun = { addr = 0x8019B284, type = "func", source = "actor type 0x92 handler; it adds its own screen x, y and draw layer to the actor slot param.unk_0B and clears itself when that slot is free" }
-Actor_RockRun = { addr = 0x8019B364, type = "func", source = "Runs the mode handler of the current rock actor (type 0x17) by header.mode through g_ActorRockModeHandlers." }
+Actor_ApplyLinkedOffset = { addr = 0x8019B284, type = "func", source = "actor type 0x92 handler; it adds its own screen x, y and draw layer to the actor slot param.unk_0B and clears itself when that slot is free" }
+Actor_RockUpdate = { addr = 0x8019B364, type = "func", source = "Runs the mode handler of the current rock actor (type 0x17) by header.mode through g_ActorRockModeHandlers." }
 Actor_RockStart = { addr = 0x8019B3A8, type = "func", source = "Rock mode 0: selects the scene record, saves and blocks the cell under the rock, clears the velocity, selects script 0 and enters mode 1." }
 Actor_RockWait = { addr = 0x8019B4A0, type = "func", source = "Rock mode 1: once the kick count in unk_0A is set, frees the cell and either enters the roll mode (velocity from the facing, unk_0A and unk_18/unk_1C as the friction) or ends the rock when the way ahead is blocked." }
 Actor_RockRoll = { addr = 0x8019B704, type = "func", source = "rock mode 2: slides along the pushed axis with friction, scrolls the camera ahead" }
@@ -167,7 +167,7 @@ Actor_ProjectileFly = { addr = 0x8019C794, type = "func", source = "moves, stops
 Actor_ProjectileEnd = { addr = 0x8019C910, type = "func", source = "plays the end script then frees the actor" }
 Actor_ProjectileTrailStart = { addr = 0x8019C954, type = "func", source = "copies the sprite and position of the projectile for the trail piece" }
 Actor_ProjectileTestHit = { addr = 0x8019CAB4, type = "func", source = "hit when an actor is in range or the cell below the leader is walkable" }
-Actor_BlockRun = { addr = 0x8019CB94, type = "func", source = "Runs the mode handler of the current block actor (type 0x30, the block Garr pushes) by header.mode through g_ActorBlockModeHandlers." }
+Actor_BlockUpdate = { addr = 0x8019CB94, type = "func", source = "Runs the mode handler of the current block actor (type 0x30, the block Garr pushes) by header.mode through g_ActorBlockModeHandlers." }
 Actor_BlockStart = { addr = 0x8019CBD8, type = "func", source = "Block mode 0: faces up, sets the tint deltas to -0x80, claims the cells under the block, clears the push request and enters mode 1." }
 Actor_BlockWait = { addr = 0x8019CCB8, type = "func", source = "Block mode 1: on a push request (param, set by Garr's field task) takes Garr's facing and a 16-frame move; enters the slide mode when Actor_BlockIsPathBlocked is false, else builds the shards and enters the shatter mode." }
 Actor_BlockSlide = { addr = 0x8019CEDC, type = "func", source = "Block mode 2: adds the velocity for the 16 frames of the timer, sets scene flag 54 in the Angel Tower lower area when it rests on cell (17, 74) and clears it elsewhere, claims the cells and returns to mode 1." }
@@ -217,9 +217,9 @@ Actor_ValuePopupBounce = { addr = 0x8019F4F8, type = "func", source = "Bounces t
 Actor_DrawValueDigits = { addr = 0x8019F5B8, type = "func", source = "Draws the actor's unk_06 value as 8x8 digit sprites starting at (x, y) in the actor's draw layer; three field effects call it with a party member's screen position." }
 Actor_ShatterStart = { addr = 0x8019F75C, type = "func", source = "Copies the model quads to the work buffer, builds the shards, starts the dust and sets the timer to 16." }
 Actor_ShatterRun = { addr = 0x8019F818, type = "func", source = "Runs Actor_ShatterSpinShards and Actor_ShatterRunDust; the argument is unused." }
-Actor_RunTaskMode = { addr = 0x8019F98C, type = "func", source = "actor type 0x18 handler; the body runs the g_TaskModeHandlers entry the mode byte selects" }
+Actor_DispatchTaskMode = { addr = 0x8019F98C, type = "func", source = "actor type 0x18 handler; the body runs the g_TaskModeHandlers entry the mode byte selects" }
 Actor_SelectModeFromParam = { addr = 0x8019F9D0, type = "func", source = "Sets the actor's mode from its parameter byte and resets its step and timer." }
-Game_RequestAreaChange = { addr = 0x8019FA28, type = "func", source = "Requests an area change: stores the area id and entry position in g_GameEntryAreaId, g_GameEntryPosX and g_GameEntryPosY and sets g_GameStateIndex to 5." }
+Game_RequestAreaChange = { addr = 0x8019FA28, type = "func", source = "Requests an area change: stores the area id and entry position in g_GameEntryAreaId, g_GameEntryPosX and g_GameEntryPosY and sets g_GameRequest to 5." }
 Game_EnterArea = { addr = 0x8019FAA0, type = "func", source = "Enters an area: keeps the last position, starts its music, loads it when it changed, then sets up the view, party and entry walk; the one user passes the entry cell and facing." }
 Game_SetAreaEntry = { addr = 0x8019FF88, type = "func", source = "Records the area entry mode, index and flags and sets every party member's field mode for the entry." }
 Area_RequestLinkAtCell = { addr = 0x801A0048, type = "func", source = "Finds the area link at a map cell, or the first choice whose scene flag is set, and makes its destination the pending area change; returns true when no link is there." }
@@ -246,7 +246,7 @@ Actor_PaceByPartyStepBit1 = { addr = 0x801A246C, type = "func", source = "Step 6
 Area_SetXFixed = { addr = 0x801A253C, type = "func", source = "the body stores into g_Self->pos.x.fixed" }
 Actor_RunRouteWait = { addr = 0x801A271C, type = "func", source = "Mode 5 of g_ActorModeHandlers: counts byte 0x75 down (set by the script group SET_UNK_01), raising the script request bit each frame, then restores unk_03 as the mode." }
 Actor_StartRouteWait = { addr = 0x801A275C, type = "func", source = "Stores the mode in unk_03 and sets mode 5 (Actor_RunRouteWait); Actor_RunRoute calls it when the script left a wait in byte 0x75." }
-Actor_RunMode = { addr = 0x801A2788, type = "func", source = "Runs the g_ActorModeHandlers handler of the mode byte the script operand gives on g_CurrentActor; script control op SELECT_ROUTE calls it." }
+Actor_DispatchMode = { addr = 0x801A2788, type = "func", source = "Runs the g_ActorModeHandlers handler of the mode byte the script operand gives on g_CurrentActor; script control op SELECT_ROUTE calls it." }
 Actor_FindFreeFacing = { addr = 0x801A2A04, type = "func", source = "Rotates the actor's facing by 2 up to four times until Actor_IsAheadBlocked is clear; returns the facing, or 0xFF when all four are blocked." }
 Actor_TurnRandom = { addr = 0x801A2C10, type = "func", source = "Turns the current actor to a random diagonal or odd facing and flags the record." }
 Actor_PickFleeFacing = { addr = 0x801A2C94, type = "func", source = "Flee facing of Actor_RunFlee: inside the box takes Actor_PickFacingByLeaderDistance farthest, else Actor_TurnRandom and Actor_FindFreeFacing." }
@@ -310,8 +310,8 @@ Scene_UpdateEvent = { addr = 0x801A7CAC, type = "func", source = "Runs the g_Sce
 Scene_StepIdle = { addr = 0x801A7CE8, type = "func", source = "Does nothing: slot 0 (SCENE_EVENT_NONE) of g_SceneEvents." }
 UI_PanelOpenMaster = { addr = 0x801A7CF0, type = "func", source = "Scene event 4: loads SISYOU with EMI_ArchiveLoad(EMI_SLOT_SISYOU) and runs the master menu through func_801D25D8." }
 Scene_RunMineEntry = { addr = 0x801A7E54, type = "func", source = "Scene event 5 (SCENE_EVENT_MINE_ENTRY): waits for the script, sets up the party, then requests the Dauna Mine area picked by the event selection (zombie dragon, Bais or intro)." }
-Scene_RunInn = { addr = 0x801A802C, type = "func", source = "Scene event 10: calls UI_ModeSet, plays an XA stream and sets g_GameEntryState to 7, the shop entry state." }
-UI_MessageRunArea = { addr = 0x801A82F8, type = "func", source = "Starts area message 0xD8, waits until g_GameStateIndex leaves 2, then clears the script-active flag and the scene event byte D_801448EB." }
+Scene_RunInn = { addr = 0x801A802C, type = "func", source = "Scene event 10: calls UI_ModeSet, plays an XA stream and sets g_GameMode to 7, the shop entry state." }
+UI_MessageRunArea = { addr = 0x801A82F8, type = "func", source = "Starts area message 0xD8, waits until g_GameRequest leaves 2, then clears the script-active flag and the scene event byte D_801448EB." }
 WorldMap_UpdateLocationGuide = { addr = 0x801A839C, type = "func", source = "Scene event 27: runs the location guide handler of the world map region the leader stands in." }
 Scene_RunGeneFound = { addr = 0x801A83DC, type = "func", source = "Scene event 44: sets the found gene's flag, shows the found-gene message with its name and plays the XA stream with the BGM paused until both finish." }
 WorldMap_RunFairyEntry = { addr = 0x801A852C, type = "func", source = "Scene event 55: shows the entry message, then requests the Fairy Village area picked from the highest set progress flag (185 down)." }
@@ -563,7 +563,7 @@ Party_MemberLoadSprite = { addr = 0x801C1254, type = "func", source = "Loads a p
 Party_BattlersBuild = { addr = 0x801C1400, type = "func", source = "Fills the g_Game.members rows from the order bytes at D_80144F5A + mode * 3." }
 Party_LoadPalettes = { addr = 0x801C1630, type = "func", source = "Frees the fade target and stages the palette block of each of the g_Game.party_size party battlers; runs after every party join or removal." }
 Char_RebuildPartyStats = { addr = 0x801C16B8, type = "func", source = "reads g_CharSlot and the party order, writes g_Characters and calls Char_RebuildStats" }
-Party_MemberJoin = { addr = 0x801C187C, type = "func", source = "Appends char_id to the party order at D_80144F5A and D_80144F5D at index g_Game.party_size and fills its g_Game.members row; with a full party it sets g_GameStateIndex to 6 and returns 1." }
+Party_MemberJoin = { addr = 0x801C187C, type = "func", source = "Appends char_id to the party order at D_80144F5A and D_80144F5D at index g_Game.party_size and fills its g_Game.members row; with a full party it sets g_GameRequest to 6 and returns 1." }
 Party_MemberRemove = { addr = 0x801C1ABC, type = "func", source = "Scene_RemoveGarr/Peco/Nina/Rei and scena08 pass a CHAR_ID_* to it; the body clears the id from the walking and battle orders, compacts the battler rows and shrinks g_Game.party_size" }
 Scene_RunScenario = { addr = 0x801C1DF0, type = "func", source = "indexes D_801CD4C0 by g_ScenarioState.scenario_id and calls the handler at the requested index" }
 Game_ScenarioDispatch = { addr = 0x801C1E3C, type = "func", source = "calls the scenario handler selected by scenario id and index" }
@@ -673,9 +673,9 @@ g_ActorTossModeHandlers = { addr = 0x801C80F8, source = "Indexed by header.mode 
 s_ActorTossArcs = { addr = 0x801C8108, source = "Actor_TossLaunch starts a toss at step 0..2 with its vertical speed in the first member and gravity in the second", size = 0x18 }
 D_801C810C = { addr = 0x801C810C, alias = true, source = "s_ActorTossArcs +0x4, folded into that table in #400" }
 g_ActorAnimOnceModeHandlers = { addr = 0x801C8120, size = 0xC, source = "start, play, free modes of the one-shot animation actor" }
-g_ActorRockModeHandlers = { addr = 0x801C812C, source = "The six rock mode handlers (start, wait, roll, settle, end, rest) that Actor_RockRun runs by header.mode." }
+g_ActorRockModeHandlers = { addr = 0x801C812C, source = "The six rock mode handlers (start, wait, roll, settle, end, rest) that Actor_RockUpdate runs by header.mode." }
 g_ActorProjectileModeHandlers = { addr = 0x801C8144, size = 0x10, source = "start, fly, end, trail modes" }
-g_ActorBlockModeHandlers = { addr = 0x801C8154, source = "The four block mode handlers (start, wait, slide, shatter) that Actor_BlockRun runs by header.mode." }
+g_ActorBlockModeHandlers = { addr = 0x801C8154, source = "The four block mode handlers (start, wait, slide, shatter) that Actor_BlockUpdate runs by header.mode." }
 g_ActorDebrisModeHandlers = { addr = 0x801C8164, size = 0x18, source = "The six debris mode handlers Actor_DebrisUpdate runs by header.mode." }
 g_ActorDebrisBurstStepHandlers = { addr = 0x801C817C, size = 0x10, source = "The four burst step handlers Actor_DebrisBurstUpdate runs by header.step." }
 s_AreaSEIds = { addr = 0x801C818C, size = 0xC, source = "Sound SE id per world id; Actor_DebrisPieceStart scans it from index 8 for the current world id." }
@@ -689,7 +689,7 @@ g_TaskModeHandlers = { addr = 0x801C81DC, type = "Callback", size = 0x1A4, sourc
 s_EntityModes = { addr = 0x801C8380, size = 0x4, source = "Entity mode byte by scene entry mode, read by Game_SetAreaEntry." }
 D_801C8384 = { addr = 0x801C8384, size = 0x38, source = "The 28 entity seed values Area_PickEntryRequestType compares against the entity's seed byte." }
 g_ActorPaceStepHandlers = { addr = 0x801C83BC, source = "The pace handlers the mode handlers call with header.step before each move; rows 0 to 3 share Actor_PaceFree; one row per ActorPace." }
-g_ActorModeHandlers = { addr = 0x801C83D8, source = "The mode handlers of the field actor rows, run by header.mode: Actor_RunInteractions for g_Actors, func_8015A7E8 for g_PartyActors, and Actor_RunMode for the script op SELECT_ROUTE; one row per ActorMode." }
+g_ActorModeHandlers = { addr = 0x801C83D8, source = "The mode handlers of the field actor rows, run by header.mode: Actor_RunInteractions for g_Actors, func_8015A7E8 for g_PartyActors, and Actor_DispatchMode for the script op SELECT_ROUTE; one row per ActorMode." }
 s_EntityRouteIndices = { addr = 0x801C8404, size = 0x20, source = "The four route indices of each direction that func_801A27C4 walks." }
 g_ActorFacingAngles = { addr = 0x801C8424, size = 0x10, source = "The eight facing angles func_801A3080 picks by route type: 0x600 to 0xE00 in 0x200 steps, wrapping at the fifth entry; SYS_InitScratchpad seeds angle_z from it by direction." }
 D_801C842A = { addr = 0x801C842A, size = 0x1, alias = true, source = "The second half of the facing-angle table g_ActorFacingAngles from its fourth u16, used as an array by func_801A3080." }

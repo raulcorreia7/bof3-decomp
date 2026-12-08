@@ -12,7 +12,7 @@ MATCH void PlChar_AdvanceScript(void) {
             }
         } else {
             Script_AnimStepLoop();
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 done = 1;
             }
         }

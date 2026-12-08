@@ -7,7 +7,7 @@ static void Fairy_SetupCopyItemPanel(void);
 /* func_801D0C04 */
 MATCH static void Fairy_UpdateCopyShop(void) {
     g_Commu04StepHandlers[D_801F294C]();
-    if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+    if (g_GameRequest == GAME_REQUEST_IDLE) {
         UI_PanelUpdateTasks();
     }
 }
@@ -19,7 +19,7 @@ MATCH static void Fairy_UpdateCopyShopSteps(void) {
 
 /* func_801D0C98 */
 MATCH static void Fairy_AskCopyItem(void) {
-    u8* state = &g_GameStateIndex;
+    u8* state = &g_GameRequest;
 
     if (*state != GAME_REQUEST_MESSAGE) {
         UI_MessageStartArea(MSG_AREA175_PICK_ITEM);
@@ -30,7 +30,7 @@ MATCH static void Fairy_AskCopyItem(void) {
 
 /* func_801D0CF4 */
 MATCH static void Fairy_OpenCopyItemPanel(void) {
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         UI_PanelResetTasks();
         Fairy_SetupCopyItemPanel();
         D_801D1774 = 4;
@@ -211,7 +211,7 @@ MATCH static void Fairy_ConfirmCopyItem(void) {
         D_801D1774 = 0;
         D_801F294D += 1;
     }
-    g_GameStateIndex = GAME_REQUEST_MESSAGE;
+    g_GameRequest = GAME_REQUEST_MESSAGE;
 }
 
 /* func_801D1568 */
@@ -220,7 +220,7 @@ MATCH static void Fairy_StartCopyJob(void) {
     u8  step;
     u8  job_index;
 
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         selection = &g_SaveData.scene_event.selection;
         Item_Remove(g_SaveData.fairy_jobs[*selection].copy_slot_state, g_SaveData.fairy_jobs[*selection].record_state,
                     1, 0);
@@ -235,7 +235,7 @@ MATCH static void Fairy_StartCopyJob(void) {
 
 /* func_801D1628 */
 MATCH static void Fairy_AskChooseOtherItem(void) {
-    u8* state = &g_GameStateIndex;
+    u8* state = &g_GameRequest;
 
     if (*state != GAME_REQUEST_MESSAGE) {
         UI_MessageStartArea(MSG_AREA175_ASK_CHOOSE_OTHER);

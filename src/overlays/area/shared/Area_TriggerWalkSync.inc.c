@@ -54,7 +54,7 @@
             i++;                                                                     \
         } while ((u32)(i & BYTE_MASK) < g_PartySize);                                \
     }                                                                                \
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {                              \
+    if (g_GameRequest == GAME_REQUEST_AREA_CHANGE) {                                 \
         g_GameFlags &= 0xDFFF;                                                       \
     }                                                                                \
     SELF_SET(saved)

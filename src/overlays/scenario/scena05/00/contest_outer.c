@@ -64,7 +64,7 @@ MATCH static void Scene_RunDumpBattle(void) {
             g_ScenarioState.sub_step = 0x15;
             break;
         case 21:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_ScriptVars[0]          = 0;
                 g_ScriptVars[2]          = 0;
@@ -90,7 +90,7 @@ MATCH static void Scene_RunPecoBirth(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA05_013, 3);
             break;
         case 3:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0]          = 0x1E;
                 g_ScenarioState.sub_step = 4;
             }
@@ -155,7 +155,7 @@ MATCH static void Scene_RunPecoBirth(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA05_013, 0x1A);
             break;
         case 26:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 0x28;
                 Area_ScrollStartRoute(1);
                 g_ScenarioState.sub_step = 0x1B;
@@ -199,7 +199,7 @@ MATCH static void Scene_RunPecoBirth(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA05_019, 0x21);
             break;
         case 33:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(g_SceneFlags, 8);
                 Scene_RunScenario(0);
                 g_ScenarioState.sub_step = 0x22;
@@ -207,7 +207,7 @@ MATCH static void Scene_RunPecoBirth(void) {
             }
             break;
         case 34:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 g_ScriptVars[2]          = 5;
                 g_ScenarioState.sub_step = 0x23;
                 Game_RequestAreaChange(AREA_ID_DUMP, TO_COORD(133), TO_COORD(21), 0x89);

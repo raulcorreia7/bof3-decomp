@@ -12,7 +12,7 @@ MATCH void Scene_RunFreighterArrival(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA13_018, 1);
             break;
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
@@ -93,7 +93,7 @@ MATCH void Scene_RunFreighterArrival(void) {
             }
             break;
         case 28:
-            state = &g_GameStateIndex;
+            state = &g_GameRequest;
             if (*state != GAME_REQUEST_MESSAGE) {
                 SYS_ThreadWait(1);
                 *state                   = 6;
@@ -101,7 +101,7 @@ MATCH void Scene_RunFreighterArrival(void) {
             }
             break;
         case 29:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 g_ScriptVars[0] = 0;
                 SYS_SetFlag(g_SceneFlags, 0xF);
                 Game_RequestAreaChange(AREA_ID_STEEL_BEACH_FREIGHTER, TO_COORD(16), TO_COORD(9) + COORD_HALF,
@@ -112,7 +112,7 @@ MATCH void Scene_RunFreighterArrival(void) {
             }
             break;
         case 30:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.sub_step = 31;
@@ -240,14 +240,14 @@ MATCH void Scene_RunRadioTuning(void) {
             }
             SND_XAStartStream(5, 1);
             UI_MessageStartArea(MSG_SCENA13_005);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0xF;
             break;
         case 15:
             if (SND_XAIsIdle() == 0) {
                 break;
             }
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             SND_BGMPlay(g_SaveData.snd_bgm_id, 0x6E, 0x20);

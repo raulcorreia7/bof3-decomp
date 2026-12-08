@@ -214,7 +214,7 @@ MATCH void Area_ParchGiveItemEvent(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             switch (g_SaveData.characters[CHAR_INDEX_WHELP].abilities.skill[0]) {
@@ -254,7 +254,7 @@ MATCH void Area_ParchGiveItemEvent(void) {
             SCENARIO_MESSAGE_WAIT(MSG_AREA130_REWARD_THANKS, 1);
             break;
         case 1:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));

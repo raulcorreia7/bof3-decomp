@@ -5,7 +5,7 @@
 MATCH void Scene_RunParchShisu(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScriptVars[0] = 1;
@@ -18,7 +18,7 @@ MATCH void Scene_RunParchShisu(void) {
             if (g_ScriptVars[0] != 7) {
                 break;
             }
-            mode = &g_GameStateIndex;
+            mode = &g_GameRequest;
             if (*mode == 2) {
                 break;
             }
@@ -27,7 +27,7 @@ MATCH void Scene_RunParchShisu(void) {
             break;
         }
         case 5:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
             g_ScenarioState.sub_step = 6;
@@ -52,7 +52,7 @@ MATCH void Scene_RunParchShisu(void) {
             break;
         case 10:
             Game_SetScriptActive();
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             UI_ModeSet(UI_MODE_LONG_FADE_OUT);
@@ -63,12 +63,12 @@ MATCH void Scene_RunParchShisu(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            g_GameStateIndex = GAME_REQUEST_SHISU;
-            g_AreaDrawFlags  = 0;
+            g_GameRequest   = GAME_REQUEST_SHISU;
+            g_AreaDrawFlags = 0;
             SND_SeqPlay(0, 1, 0x64, 0x64);
             break;
         case 12:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
             g_ScenarioState.sub_step = 0xD;
@@ -91,7 +91,7 @@ MATCH void Scene_RunParchShisu(void) {
             g_ScenarioState.step     = 0;
             break;
         case 20:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
             g_ScriptVars[0] = 0;
@@ -180,11 +180,11 @@ MATCH void Scene_RunParchShisu(void) {
             break;
         case 44:
             UI_MessageStartArea(MSG_SCENA11_064);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x2D;
             break;
         case 45:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 0x2E;

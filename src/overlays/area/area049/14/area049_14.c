@@ -47,7 +47,7 @@ MATCH void func_801F2DCC(void) {
     u8           type;
     u16          one;
 
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE && g_GameArea.area_id != g_GameArea.request_area_id) {
+    if (g_GameRequest == GAME_REQUEST_AREA_CHANGE && g_GameArea.area_id != g_GameArea.request_area_id) {
         Area_MoveEventFlag2To3();
         return;
     }
@@ -121,7 +121,7 @@ MATCH void func_801F2DCC(void) {
         } while ((u32)(i & BYTE_MASK) < g_PartySize);
     }
 
-    if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
+    if (g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
         g_GameFlags &= 0xDFFF;
     }
 

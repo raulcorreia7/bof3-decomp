@@ -18,7 +18,7 @@ MATCH static void Area_HeShellsGateStart(void) {
 /* func_801F4574 */
 MATCH static void Area_HeShellsGateWaitFlag(void) {
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 103) != 0) {
-        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
         }
         SELF(Actor)->header.step++;
@@ -321,7 +321,7 @@ MATCH void func_801F4B58(void) {
             g_SaveData.scene_event.step = 0x35;
             break;
         case 53:
-            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            if (g_GameRequest == GAME_REQUEST_IDLE) {
                 u16* input;
                 u16  held;
 
@@ -333,7 +333,7 @@ MATCH void func_801F4B58(void) {
             }
             break;
         case 55:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Game_ClearScriptActive();
@@ -439,7 +439,7 @@ MATCH static void func_801F5708(void) {
     UI_MessageRequest(request);
 done:
     Scene_SetupParty(13);
-    g_GameStateIndex = GAME_REQUEST_MESSAGE;
+    g_GameRequest = GAME_REQUEST_MESSAGE;
     SELF_SET(work);
 }
 

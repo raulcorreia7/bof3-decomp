@@ -538,7 +538,7 @@ MATCH void Scene_EndingStopBGM(void) {
 
 /* func_801F87D0 */
 MATCH void Scene_EndingStartFrontend(void) {
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         if (g_ScenarioState.sub_step == 0) {
             g_ScenarioState.step += 1;
             return;

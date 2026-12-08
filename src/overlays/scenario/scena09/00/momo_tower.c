@@ -88,7 +88,7 @@ MATCH void Scene_RunFactoryBoss(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA09_075, 0x15);
             break;
         case 21:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             if (*g_ScriptVars != 0x0A) {
@@ -107,7 +107,7 @@ MATCH void Scene_RunFactoryBoss(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA09_076, 0x1F);
             break;
         case 31:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             goto clear_script_state;

@@ -54,9 +54,9 @@ MATCH void Game_ReturnFromBattle(void) {
     Actor_RunInteractions();
     Area_RunLoadingFrame();
     if (changed != 0) {
-        g_GameEntryState    = GAME_MODE_FIELD;
+        g_GameMode          = GAME_MODE_FIELD;
         g_GameEntrySubstate = 0;
-        g_GameStateIndex    = GAME_REQUEST_IDLE;
+        g_GameRequest       = GAME_REQUEST_IDLE;
     }
 }
 

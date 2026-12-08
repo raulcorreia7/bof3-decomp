@@ -1,5 +1,13 @@
 #include "engine/game/00/game_00.h"
 
+typedef enum SceneMineEntryStep {
+    SCENE_MINE_ENTRY_WAIT_MESSAGE = 0,
+    SCENE_MINE_ENTRY_SETUP_PARTY  = 1,
+    SCENE_MINE_ENTRY_WAIT_SCRIPT  = 2,
+    SCENE_MINE_ENTRY_DELAY_WARP   = 3,
+    SCENE_MINE_ENTRY_WAIT_DONE    = 4,
+} SceneMineEntryStep;
+
 /* func_801A7E54 */
 /* Sets up the party, then requests the Dauna Mine area the event selection picks. */
 /* func_801A7E54 */
@@ -7,23 +15,23 @@ MATCH void Scene_RunMineEntry(void) {
     u8* flag;
 
     switch (g_SaveData.scene_event.step) {
-        case 0:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+        case SCENE_MINE_ENTRY_WAIT_MESSAGE:
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_SetScriptActive();
-                g_SaveData.scene_event.step = 1;
+                g_SaveData.scene_event.step = SCENE_MINE_ENTRY_SETUP_PARTY;
             }
             break;
-        case 1:
+        case SCENE_MINE_ENTRY_SETUP_PARTY:
             Scene_SetupParty(s_ScenarioStateStepArgs[g_SaveData.scene_event.selection]);
-            g_SaveData.scene_event.step = 2;
+            g_SaveData.scene_event.step = SCENE_MINE_ENTRY_WAIT_SCRIPT;
             break;
-        case 2:
+        case SCENE_MINE_ENTRY_WAIT_SCRIPT:
             if (g_ScriptVars[3] == 0x20) {
                 g_SaveData.scene_event_timer = 0x10;
-                g_SaveData.scene_event.step  = 3;
+                g_SaveData.scene_event.step  = SCENE_MINE_ENTRY_DELAY_WARP;
             }
             break;
-        case 3:
+        case SCENE_MINE_ENTRY_DELAY_WARP:
             if (--(LOHU(g_SaveData.scene_event_timer)) == 0) {
                 switch (g_SaveData.scene_event.selection) {
                     case 0:
@@ -42,10 +50,10 @@ MATCH void Scene_RunMineEntry(void) {
                                                AREA_ENTRY_MAP_LOADING | FACING_UP);
                         break;
                 }
-                g_SaveData.scene_event.step = 4;
+                g_SaveData.scene_event.step = SCENE_MINE_ENTRY_WAIT_DONE;
             }
             break;
-        case 4:
+        case SCENE_MINE_ENTRY_WAIT_DONE:
             flag = &g_ScriptVars[3];
             if (*flag == 0x31) {
                 *flag = 0;
@@ -53,7 +61,7 @@ MATCH void Scene_RunMineEntry(void) {
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 30);
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 31);
                 g_SaveData.scene_event.mode      = SCENE_EVENT_NONE;
-                g_SaveData.scene_event.step      = 0;
+                g_SaveData.scene_event.step      = SCENE_MINE_ENTRY_WAIT_MESSAGE;
                 g_SaveData.scene_event.selection = 0;
             }
             break;

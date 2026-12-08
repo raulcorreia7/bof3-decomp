@@ -64,7 +64,7 @@ MATCH void Scene_RunCourtyardGate(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_154, 7);
             break;
         case 7:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_ScenarioState.sub_step = 8;
                 g_ScenarioState.step     = 8;

@@ -39,13 +39,13 @@ MATCH void Area_ClimbFollowerLadder(void) {
     }
     type = result & BYTE_MASK;
     switch (type) {
-        case 0:
+        case AREA_CLIMB_UP:
             Area_ClimbUp();
             break;
-        case 1:
+        case AREA_CLIMB_DOWN:
             Area_ClimbDown();
             break;
-        case 2:
+        case AREA_CLIMB_JUMP_OFF:
             Area_ClimbJumpOff();
             break;
     }
@@ -58,7 +58,7 @@ MATCH bool func_801BD938(void) {
     if (g_Game.members[0].u.field.mode.unsigned_value == 8) {
         return 0;
     }
-    if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+    if (g_GameRequest != GAME_REQUEST_IDLE) {
         return 0;
     }
     index = g_Game.current->character_index;
@@ -97,7 +97,7 @@ MATCH void Area_QueuePartyDraw(void) {
         off = index * BATTLE_PARTY_STRIDE;
         if ((((u8*)g_Game.members)[off] & 0x40) == 0) {
             SELF_SET(((u8*)g_Game.members + off));
-            if (g_GameStateIndex == GAME_REQUEST_BATTLE) {
+            if (g_GameRequest == GAME_REQUEST_BATTLE) {
                 Area_SetDrawMode();
             } else {
                 Area_AddGridActor();

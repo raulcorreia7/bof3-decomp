@@ -16,7 +16,7 @@ Area_AdvanceActorStepOp = { addr = 0x801F366C, type = "func", source = "Area bod
 Area_ChimeraFloorWait = { addr = 0x801F368C, type = "func", source = "Waits for its scene flag, then draws the floor; port routine as evidence" }
 Area_ChimeraFloorFade = { addr = 0x801F36F0, type = "func", source = "Fades the floor out over 16 frames; port routine as evidence" }
 Area_ChimeraDrawFloor = { addr = 0x801F3768, type = "func", source = "Draws a textured square on each even cell of the floor; port routine as evidence" }
-UI_MessageShowParty = { addr = 0x801F39E0, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameStateIndex to GAME_REQUEST_MESSAGE." }
+UI_MessageShowParty = { addr = 0x801F39E0, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameRequest to GAME_REQUEST_MESSAGE." }
 Area_ShowPartyMessage1 = { addr = 0x801F3AA4, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[1] lists." }
 Area_ShowPartyMessage2 = { addr = 0x801F3B68, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[2] lists." }
 Area_ShowPartyMessage3 = { addr = 0x801F3C2C, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[3] lists." }

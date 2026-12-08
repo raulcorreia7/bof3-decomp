@@ -27,7 +27,7 @@ MATCH void Actor_StartRouteWait(void* unused) {
 /* func_801A2788 */
 /* Runs the handler of the given mode once on the current actor. */
 /* func_801A2788 */
-MATCH void Actor_RunMode(s32 mode_index) {
+MATCH void Actor_DispatchMode(s32 mode_index) {
     ActorModeCallback* slot;
 
     slot = &g_ActorModeHandlers[mode_index & BYTE_MASK];

@@ -160,7 +160,7 @@ MATCH void Game_PartyFaceSceneCamera(void) {
     s32    dy;
     Actor* work;
 
-    if (g_GameStateIndex != GAME_REQUEST_SCENE_CAMERA) {
+    if (g_GameRequest != GAME_REQUEST_SCENE_CAMERA) {
         SELF(Actor)->header.mode = 1;
         return;
     }

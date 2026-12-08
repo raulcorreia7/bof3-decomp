@@ -201,7 +201,7 @@ MATCH void func_8019F840(void) {
 }
 
 /* func_8019F98C */
-MATCH void Actor_RunTaskMode(void) {
+MATCH void Actor_DispatchTaskMode(void) {
     g_TaskModeHandlers[SELF(Actor)->header.mode]();
 }
 

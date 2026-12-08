@@ -427,7 +427,7 @@ MATCH void Scene_RunCafeVisit(void) {
             *step = 1;
             break;
         case 1:
-            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[2] = 1;
                 *step           = 2;
                 SYS_SetFlag(g_SceneFlags, 0);

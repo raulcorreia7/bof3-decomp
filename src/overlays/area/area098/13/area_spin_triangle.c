@@ -93,7 +93,7 @@ MATCH void Area_ChangeAreaEvent(void) {
     s8* flag;
 
     flag = &g_SaveData.scene_event.step;
-    if (*flag == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+    if (*flag == 0 && g_GameRequest != GAME_REQUEST_MESSAGE) {
         g_SaveData.return_point.x       = g_Game.members[0].pos.x.fixed;
         g_SaveData.return_point.y       = g_Game.members[0].pos.y.fixed;
         g_SaveData.return_point.area_id = g_GameArea.area_id;
@@ -119,16 +119,16 @@ MATCH static s32 func_801F5EBC(void) {
     FAKE_REG(sptr, base, "v1");
 
     Game_SetScriptActive();
-    record1               = g_ScriptWorkRecord;
+    record1               = g_ScriptActor;
     request               = 4;
     record1->header.mode  = request;
-    record2               = g_ScriptWorkRecord;
+    record2               = g_ScriptActor;
     base                  = (sptr)g_Actors;
     record2->script_index = 0;
     /* FAKE: a block boundary keeps the g_Actors row materialized before the unk_77
      * store. */
     FAKE_ORDER_FENCE();
-    record                = g_ScriptWorkRecord;
+    record                = g_ScriptActor;
     record->script_cursor = 0;
     AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);
     step                             = 9;

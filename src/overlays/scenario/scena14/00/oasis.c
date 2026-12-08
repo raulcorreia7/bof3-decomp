@@ -81,7 +81,7 @@ MATCH void Scene_OasisRun(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA14_021, 9);
             break;
         case 9:
-            mode = &g_GameStateIndex;
+            mode = &g_GameRequest;
             if (*mode == GAME_REQUEST_MESSAGE) {
                 break;
             }
@@ -92,7 +92,7 @@ MATCH void Scene_OasisRun(void) {
             g_ScenarioState.sub_step = 10;
             break;
         case 10:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
             Game_SetScriptActive();
@@ -104,7 +104,7 @@ MATCH void Scene_OasisRun(void) {
             g_ScenarioState.sub_step = 11;
             break;
         case 11:
-            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;

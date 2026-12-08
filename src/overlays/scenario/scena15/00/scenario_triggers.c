@@ -289,11 +289,11 @@ MATCH void Scene_RunMyriaBattle(void) {
             }
             g_AreaDrawFlags = 0;
             UI_MessageStartArea(0xA);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x20;
             break;
         case 32:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 0x21;
@@ -318,11 +318,11 @@ MATCH void Scene_RunMyriaBattle(void) {
             }
             g_AreaDrawFlags = 0;
             UI_MessageStartArea(0x6B);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x24;
             break;
         case 36:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 0x25;
@@ -348,11 +348,11 @@ MATCH void Scene_RunMyriaBattle(void) {
             }
             g_AreaDrawFlags = 0;
             UI_MessageStartArea(0xC);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x28;
             break;
         case 40:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 0x29;
@@ -386,11 +386,11 @@ MATCH void Scene_RunMyriaBattle(void) {
             }
             g_AreaDrawFlags = 0;
             UI_MessageStartArea(0xC);
-            g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x2D;
             break;
         case 45:
-            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+            if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.sub_step = 0x2E;
@@ -530,7 +530,7 @@ MATCH void Scene_ShowEntityMessage(Actor* entity) {
     } else {
         UI_MessageStartArea(func_801F37AC(message));
     }
-    g_GameStateIndex = GAME_REQUEST_MESSAGE;
+    g_GameRequest = GAME_REQUEST_MESSAGE;
 }
 
 /* func_801FDE2C */
