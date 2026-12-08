@@ -455,7 +455,7 @@ if(HAVE_GAME)
   )
 
   # One packed archive per EMI file of the disc: its extracted entries, with a built image in each slot it fills.
-  file(STRINGS "${ROOT}/config/disc.toml" DISC_TOML_LINES)
+  file(STRINGS "${ROOT}/config/disc.toml" DISC_TOML_LINES REGEX "\\.EMI\"")
   set(ARCHIVES "")
   foreach(line IN LISTS DISC_TOML_LINES)
     if(line MATCHES "\"([^\"]+\\.EMI)\"")
