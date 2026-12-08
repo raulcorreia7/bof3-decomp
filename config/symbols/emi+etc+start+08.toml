@@ -30,9 +30,19 @@ g_SaveSlotLevelFormat = { addr = 0x801D0DAC, source = "Format of the level on a 
 g_SaveSlotTimeFormat = { addr = 0x801D0DB0, source = "Format of the play time on a save slot row: hours and minutes." }
 g_SaveSlotTimeColon = { addr = 0x801D0DBC, source = "The colon drawn between the hours and minutes of a save slot row." }
 jtbl_801D0DC8 = { addr = 0x801D0DC8, type = "Callback", source = "The switch table of func_801E1C20: the jump targets of its jr dispatch." }
+g_ConfigLabelMsgSpeed = { addr = 0x801D0DE0, source = "Config window label string for message speed." }
+g_ConfigLabelWindowClr = { addr = 0x801D0DEC, source = "Config window label string for window color." }
+g_ConfigLabelBackground = { addr = 0x801D0DF8, source = "Config window label string for background." }
+g_ConfigLabelSound = { addr = 0x801D0E04, source = "Config window label string for sound." }
+g_ConfigLabelAutorun = { addr = 0x801D0E0C, source = "Config window label string for autorun." }
+g_ConfigLabelPad = { addr = 0x801D0E14, source = "Config window label string for controller." }
+g_ConfigButtonRows = { addr = 0x801D0E20, source = "Button configuration row mapping table." }
+g_ConfigCaptionRows = { addr = 0x801D0E28, source = "Six length-prefixed button caption rows in the config window." }
+g_ConfigRowFlags = { addr = 0x801D0EA8, source = "Row attribute flags for the button configuration panel." }
 s_RowCaptionTags = { addr = 0x801D0EB0, source = "Eight three-byte caption tags; func_801E30FC copies them and hands one to the text draws." }
 g_SaveFileNameFormat = { addr = 0x801D0EC8, source = "Format of the card file name of a save slot: SAVE_RunLoadVerify formats the slot into it, func_801E54A4 filters the card directory with it and func_801E7348 compares directory names against it." }
 jtbl_801D0EE0 = { addr = 0x801D0EE0, type = "Callback", source = "The switch table of func_801E5C68: the jump targets of its jr dispatch." }
+g_NameEntryFormats = { addr = 0x801D0F14, source = "Format strings used by the name entry and camp screens." }
 Party_InitDefaults = { addr = 0x801D15C0, type = "func", source = "Sets the default party: copies g_NewGameCharacters into g_Characters and sets the willpower of each character." }
 Menu_DispatchStep = { addr = 0x801D1740, type = "func", source = "Entry of the start menu: dispatches on the menu step byte g_MenuStep.step through the D_801EC35C handlers." }
 Menu_StartInit = { addr = 0x801D177C, type = "func", source = "Step 0 of g_MenuStartStepHandlers, referenced nowhere else; its role is the index" }
@@ -341,7 +351,7 @@ Menu_EquipChoicePanel = { addr = 0x801EA7EC, type = "func", source = "Panel mode
 Menu_EquipChoicePanelSlideOut = { addr = 0x801EA840, type = "func", source = "Step 1 of g_MenuEquipChoiceStepHandlers, referenced nowhere else; its role is the index" }
 Menu_EquipChoicePanelSlideRight = { addr = 0x801EA880, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_EquipChoicePanelSlideOutRight = { addr = 0x801EA8C0, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
-UI_PanelSlideLeft_801EA900 = { addr = 0x801EA900, type = "func", source = "Moves the master panel 0x20 pixels left and clamps its x at 0x98; same bytes as UI_PanelSlideLeft at 0x801EA070." }
+Menu_MasterPanelSlideLeft = { addr = 0x801EA900, type = "func", source = "Moves the master panel 0x20 pixels left and clamps its x at 0x98; same bytes as UI_PanelSlideLeft at 0x801EA070." }
 Menu_PartyListPanel = { addr = 0x801EA940, type = "func", source = "Mode 19 of g_MenuStartPanelModeHandlers, referenced nowhere else; its role is the index" }
 Menu_PartyListPanelSlideOut = { addr = 0x801EA994, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 Menu_PartyListPanelSlideLeft = { addr = 0x801EA9D4, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }

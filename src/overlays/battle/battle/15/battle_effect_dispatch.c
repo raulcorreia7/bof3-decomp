@@ -13,10 +13,60 @@ static inline void Battle_DispatchEffect(BattleEffectStepHandlers* table) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
+static void Battle_GeneIconStart(void);
+static void Battle_GeneIconRun(void);
 static void Battle_GeneIconPlace(void);
 static void Battle_GeneIconFindSlot(void);
+static void Battle_EndEffect(void);
+static void func_800AD71C(void);
+static void func_800AD808(void);
 static void func_800AD8D8(void);
 static void func_800AD930(void);
+static void Battle_EndEffect_800AD9AC(void);
+static void func_800ADA4C(void);
+static void func_800ADB74(void);
+static void Battle_EndEffect_800ADCA4(void);
+
+/* D_80096994 */
+BattleEffectStepHandlers g_BattleGeneIconStepHandlers = {Battle_GeneIconStart, Battle_GeneIconRun, Battle_EndEffect};
+BattleEffectStepHandlers D_800969A0                   = {func_800AD71C, func_800AD808, Battle_EndEffect_800AD9AC};
+BattleEffectStepHandlers D_800969AC                   = {func_800ADA4C, func_800ADB74, Battle_EndEffect_800ADCA4};
+/* D_800969B8 */
+BattleEffectStepHandlers g_BattleCommandGridIconStepHandlers = {
+    Battle_CommandGridIconStart, Battle_CommandGridIconUpdate, Battle_EndEffect_800ADF9C};
+u8 D_800969C4[32] = {
+    0x74, 0xE5, 0x0A, 0x80, 0x40, 0xE6, 0x0A, 0x80, 0xC8, 0xE6, 0x0A, 0x80, 0x28, 0xE7, 0x0A, 0x80,
+    0x2C, 0xE8, 0x0A, 0x80, 0x40, 0xE6, 0x0A, 0x80, 0xC8, 0xE6, 0x0A, 0x80, 0x28, 0xE7, 0x0A, 0x80,
+};
+/* D_800969E4 */
+BattleChoicePanelModeHandlers g_BattleChoicePanelModeHandlers = {Battle_RunAPPanelStep, Battle_RunChoiceBoxesStep,
+                                                                 Battle_RunGeneListStep, Battle_RunCommandListStep,
+                                                                 Battle_RunCommandGridStep};
+/* D_800969F8 */
+BattleChoicePanelStepHandlers g_BattleAPPanelStepHandlers     = {Battle_APPanelOpen, Battle_APPanelSlideIn,
+                                                                 Battle_APPanelSlideOut};
+volatile u8                   D_80096A04[4]                   = "%2d";
+/* D_80096A08 */
+BattleChoicePanelStepHandlers g_BattleChoiceBoxesStepHandlers = {Battle_ChoiceBoxesOpen, Battle_ChoiceBoxesSlideIn,
+                                                                 Battle_ChoiceBoxesSlideOut};
+/* D_80096A14 */
+BattleGeneListStepHandlers    g_BattleGeneListStepHandlers    = {Battle_GeneListOpen, Battle_GeneListSlideIn,
+                                                                 Battle_GeneListSlideOut, Battle_GeneListSlideLeft,
+                                                                 Battle_GeneListSlideRight};
+/* D_80096A28 */
+char                          g_BattleFormatCount[4]          = "%d";
+/* D_80096A2C */
+char                          g_BattleFormatAP[8]             = "AP%2d";
+/* D_80096A34 */
+BattleChoicePanelStepHandlers g_BattleCommandListStepHandlers = {Battle_CommandListOpen, Battle_CommandListSlideIn,
+                                                                 Battle_CommandListSlideOut};
+/* D_80096A40 */
+BattleChoicePanelStepHandlers g_BattleCommandGridStepHandlers = {Battle_CommandGridOpen, Battle_CommandGridSlideIn,
+                                                                 Battle_CommandGridSlideOut};
+/* D_80096A4C */
+char                          g_MenuInventoryCountFormat[8]   = "%3d/%3d";
+/* D_80096A54 */
+char                          g_BattleFormatValue[8]          = "%3d";
 
 /* func_800AD26C */
 MATCH void Battle_RunGeneIcon(void) {
@@ -312,40 +362,3 @@ MATCH static void Battle_EndEffect_800ADCA4(void) {
 MATCH void Battle_RunCommandGridIcon(void) {
     Battle_DispatchEffect(&g_BattleCommandGridIconStepHandlers);
 }
-
-/* D_80096994 */
-BattleEffectStepHandlers g_BattleGeneIconStepHandlers = {Battle_GeneIconStart, Battle_GeneIconRun, Battle_EndEffect};
-BattleEffectStepHandlers D_800969A0                   = {func_800AD71C, func_800AD808, Battle_EndEffect_800AD9AC};
-BattleEffectStepHandlers D_800969AC                   = {func_800ADA4C, func_800ADB74, Battle_EndEffect_800ADCA4};
-/* D_800969B8 */
-BattleEffectStepHandlers g_BattleCommandGridIconStepHandlers = {
-    Battle_CommandGridIconStart, Battle_CommandGridIconUpdate, Battle_EndEffect_800ADF9C};
-u8 D_800969C4[32] = {
-    0x74, 0xE5, 0x0A, 0x80, 0x40, 0xE6, 0x0A, 0x80, 0xC8, 0xE6, 0x0A, 0x80, 0x28, 0xE7, 0x0A, 0x80,
-    0x2C, 0xE8, 0x0A, 0x80, 0x40, 0xE6, 0x0A, 0x80, 0xC8, 0xE6, 0x0A, 0x80, 0x28, 0xE7, 0x0A, 0x80,
-};
-/* D_800969E4 */
-BattleChoicePanelModeHandlers g_BattleChoicePanelModeHandlers = {Battle_RunAPPanelStep, Battle_RunChoiceBoxesStep,
-                                                                 Battle_RunGeneListStep, Battle_RunCommandListStep,
-                                                                 Battle_RunCommandGridStep};
-/* D_800969F8 */
-BattleChoicePanelStepHandlers g_BattleAPPanelStepHandlers     = {Battle_APPanelOpen, Battle_APPanelSlideIn,
-                                                                 Battle_APPanelSlideOut};
-volatile u8                   D_80096A04[4]                   = "%2d";
-/* D_80096A08 */
-BattleChoicePanelStepHandlers g_BattleChoiceBoxesStepHandlers = {Battle_ChoiceBoxesOpen, Battle_ChoiceBoxesSlideIn,
-                                                                 Battle_ChoiceBoxesSlideOut};
-/* D_80096A14 */
-BattleGeneListStepHandlers    g_BattleGeneListStepHandlers    = {Battle_GeneListOpen, Battle_GeneListSlideIn,
-                                                                 Battle_GeneListSlideOut, Battle_GeneListSlideLeft,
-                                                                 Battle_GeneListSlideRight};
-static char                   s_BattleFormatCount[4]          = "%d";
-static char                   s_BattleFormatAP[8]             = "AP%2d";
-/* D_80096A34 */
-BattleChoicePanelStepHandlers g_BattleCommandListStepHandlers = {Battle_CommandListOpen, Battle_CommandListSlideIn,
-                                                                 Battle_CommandListSlideOut};
-/* D_80096A40 */
-BattleChoicePanelStepHandlers g_BattleCommandGridStepHandlers = {Battle_CommandGridOpen, Battle_CommandGridSlideIn,
-                                                                 Battle_CommandGridSlideOut};
-static char                   s_BattleFormatCurrentMax[8]     = "%3d/%3d";
-static char                   s_BattleFormatValue[8]          = "%3d";

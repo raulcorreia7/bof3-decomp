@@ -79,7 +79,6 @@ void        Area_DrawYellowLine(s32* from, s32* to, u8 intensity);
 void        Area_DeisInitMote(FallingSpark* slot);
 /* func_801F4E7C */
 s32         Area_DeisStepMotes(void);
-void        func_801F5580(sptr spin);
 /* func_801F5940 */
 extern void Area_DeisBurstDrawShards(void);
 

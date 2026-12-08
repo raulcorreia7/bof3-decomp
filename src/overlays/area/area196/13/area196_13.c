@@ -96,7 +96,7 @@ MATCH static void Area_RingFade(void) {
     if (timer < 0x61) {
         actor = timer;
     }
-    func_801F3030(actor);
+    Area_DrawRingCone(actor);
     SELF(Actor)->counter += 4;
     SELF(Actor)->counter &= 0x3F;
     func_801F3850();
