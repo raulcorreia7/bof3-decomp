@@ -29,7 +29,7 @@ segments:
       - [0xB3BA0, .rodata, engine/ui/message/ui_message_layout_choice_panel]
       - [0xB3BF0, .rodata, Script_ReadValue_data]
       - [0xB3C00, .rodata, engine/actor/script/script_read_value]
-      - [0xB3C3C, .rodata, char_apply_master_data]
+      - [0xB3C3C, .rodata, cd_emi_handlers]
       - [0xB3C90, .rodata, engine/party/character/char_apply_master]
       - [0xB3CE0, .rodata, engine/party/character/char_apply_weapon]
       # Keep split: 4-byte alignment fill follows Char_ApplyWeapon's bounded table; next table is 8-aligned.

@@ -207,6 +207,7 @@ segments:
       - [0x3EA8, c, engine/ui/menu/ui_panel_slide]
       - [0x48E4, c, engine/actor/task/actor_dispatch_all]
       - [0x4994, c, engine/worldmap/worldmap]
+      - [0x4BB8, c, engine/actor/task/actor_screen_sprite]
       - [0x50B4, c, engine/camera/camera_pan_angle]
       - [0x535C, c, engine/state/scene/scene_toggle_lock]
       - [0x5434, c, engine/camera/camera_pan_zoom]

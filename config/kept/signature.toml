@@ -39,7 +39,7 @@ kind = "cast-function-type"
 reason = "UI_CursorDraw takes u16 x, y; a plain call adds masks and grows UI_MessageDrawPresetCursor from 0x8C to 0x90 (first diff at +0x30: nop becomes move a2,zero); widening UI_CursorDraw breaks battle/15"
 
 [[kept]]
-file = "src/engine/worldmap/worldmap.c"
+file = "src/engine/actor/task/actor_screen_sprite.c"
 name = "Actor_ScreenSpriteStart"
 kind = "cast-function-type"
 reason = "retail passes other as a second argument to Script_Select(u8); a plain one-argument call shifts register allocation at +0x20 (lui v1,0x1f80 becomes lui a0,0x1f80)"

@@ -195,7 +195,7 @@ def folder_tags(text: str) -> dict[str, set[str]]:
             for number in range(int(low), int(high) + 1):
                 ranged[f"src/overlays/area/area{number:03d}"] = tags
         for name in names:
-            if "/" in name or name == "logo":
+            if "/" in name or name in {"logo", "camera", "worldmap"}:
                 base = "src/" if name.startswith(("overlays/", "logo")) else root
                 folders.setdefault(base + name.rstrip("*").rstrip("/"), set()).update(
                     tags
