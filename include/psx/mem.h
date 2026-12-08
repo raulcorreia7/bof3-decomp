@@ -92,7 +92,7 @@ extern struct Self* volatile g_Self;
 extern struct Self* g_Self;
 #endif
 #else
-#define g_Self SP_REF(struct Self*, 0x44u)
+#define g_Self MEM(struct Self*, SP(0x44u))
 #endif
 
 /* The running record viewed as a Type record. */

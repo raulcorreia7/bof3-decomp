@@ -2,6 +2,7 @@
 #define AREA_MAP_H
 
 #include "common/callback.h"
+#include "match/match.h"
 #include "common/geometry.h"
 #include "gfx/prim.h"
 #include "types.h"

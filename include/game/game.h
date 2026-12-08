@@ -2,6 +2,7 @@
 #define GAME_GAME_H
 
 #include "gfx/prim.h"
+#include "match/match.h"
 #include "game/character.h"
 #include "game/encoding.h"
 #include "game/fairy.h"

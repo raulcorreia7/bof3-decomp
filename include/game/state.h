@@ -5,6 +5,7 @@
  * and battle code), the party-gather state, the game and walk flags, and the indicator base point. */
 
 #include "common/fixed.h"
+#include "match/match.h"
 #include "common/geometry.h"
 #include "game/character.h"
 #include "sys/task.h"

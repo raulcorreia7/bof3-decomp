@@ -17,6 +17,7 @@
  * decides: the comment on each member records which unit reads it. */
 
 #include "battle/handlers.h"
+#include "match/match.h"
 #include "common/callback.h"
 #include "common/fixed.h"
 #include "common/geometry.h"
@@ -715,7 +716,7 @@ typedef enum BattleResultFlags {
     BATTLE_RESULT_NO_BGM  = 1 << 3,
 } BattleResultFlags;
 
-extern P_TAG*       D_801459E8;
+extern uptr         D_801459E8;
 /* Pointer to the active animation-stream bank (area, battle or battle magic). */
 /* D_801459F0 */
 extern volatile u32 g_Scripts;

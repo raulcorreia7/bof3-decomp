@@ -399,7 +399,7 @@ MATCH void Area_CellDrawLayer(s32 layer) {
     if (entry != NULL) {
         packet = (u32*)D_801459E8;
         setaddr(packet, entry);
-        D_801459E8 = g_AreaCellPacketLists[layer][g_GfxBufferIndex].tail;
+        D_801459E8 = (uptr)g_AreaCellPacketLists[layer][g_GfxBufferIndex].tail;
     }
 
     next = layer + 1;

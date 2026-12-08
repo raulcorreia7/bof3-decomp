@@ -742,7 +742,7 @@ u8          Battle_HasPendingMessages(void);
 void        Battle_SetTextPartyName(u32 party_slot);
 void        Battle_SetTextEnemyName(u32 enemy_index);
 /* func_801DEA64 */
-void        Battle_ShowMessage(void* message_slot);
+void        Battle_ShowMessage(u8* message_slot);
 void        Battle_PlayVictorySE(void);
 /* func_801DEBC4 */
 void        Battle_QueueScriptMessage(u32 script_index, u32 event_index);

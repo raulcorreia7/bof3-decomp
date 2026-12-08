@@ -896,11 +896,11 @@ MATCH void Fishing_ActorInit(void) {
 
     world = D_80140000;
 
-    SELF(FishingState)->active_flags   = FAKE_PSX_EXPR(world[0x3FECu], ((volatile u8*)&g_SpawnedActors[0])[0x24u]);
-    SELF(FishingState)->saved_25       = FAKE_PSX_EXPR(world[0x3FEDu], ((volatile u8*)&g_SpawnedActors[0])[0x25u]);
-    SELF(FishingState)->saved_26       = FAKE_PSX_EXPR(world[0x3FEEu], ((volatile u8*)&g_SpawnedActors[0])[0x26u]);
-    SELF(FishingState)->saved_value_27 = FAKE_PSX_EXPR(world[0x3FEFu], ((volatile u8*)&g_SpawnedActors[0])[0x27u]);
-    SELF(FishingState)->saved_value_28 = FAKE_PSX_EXPR(world[0x3FF0u], ((volatile u8*)&g_SpawnedActors[0])[0x28u]);
+    SELF(FishingState)->active_flags   = FISHING_WORLD_U8(world, 0x3FECu);
+    SELF(FishingState)->saved_25       = FISHING_WORLD_U8(world, 0x3FEDu);
+    SELF(FishingState)->saved_26       = FISHING_WORLD_U8(world, 0x3FEEu);
+    SELF(FishingState)->saved_value_27 = FISHING_WORLD_U8(world, 0x3FEFu);
+    SELF(FishingState)->saved_value_28 = FISHING_WORLD_U8(world, 0x3FF0u);
     SELF(FishingState)->state_29       = 5;
 
     work                       = SELF(volatile u8);
@@ -931,34 +931,27 @@ MATCH void Fishing_ActorFollow(void) {
 
     world = ((volatile u8*)&D_80140000);
 
-    if ((FAKE_PSX_EXPR(*(s16*)(world + 0x4006u), *(volatile s16*)((volatile u8*)&g_SpawnedActors[0] + 0x3Eu)) <= 0) ||
-        (FAKE_PSX_EXPR(world[0x3FC9u], ((volatile u8*)&g_SpawnedActors[0])[0x01u]) == 0u)) {
+    if ((FISHING_WORLD_S16(world, 0x4006u) <= 0) || (FISHING_WORLD_U8(world, 0x3FC9u) == 0u)) {
         Actor_Clear();
         return;
     }
 
-    work = SELF(volatile u8);
-    *(u32*)((work + 0x34u)) =
-        FAKE_PSX_EXPR(*(u32*)((world + 0x3FFCu)), *(volatile u32*)((volatile u8*)&g_SpawnedActors[0] + 0x34u));
-    *(u32*)((work + 0x38u)) =
-        FAKE_PSX_EXPR(*(u32*)((world + 0x4000u)), *(volatile u32*)((volatile u8*)&g_SpawnedActors[0] + 0x38u));
-    work[0x2Au] = FAKE_PSX_EXPR(world[0x3FF2u], ((volatile u8*)&g_SpawnedActors[0])[0x2Au]);
+    work                    = SELF(volatile u8);
+    *(u32*)((work + 0x34u)) = FISHING_WORLD_U32(world, 0x3FFCu);
+    *(u32*)((work + 0x38u)) = FISHING_WORLD_U32(world, 0x4000u);
+    work[0x2Au]             = FISHING_WORLD_U8(world, 0x3FF2u);
 
-    work        = SELF(volatile u8);
-    work[0x49u] = FAKE_PSX_EXPR(world[0x4011u], ((volatile u8*)&g_SpawnedActors[0])[0x49u]);
-    work        = SELF(volatile u8);
-    work[0x4Au] = FAKE_PSX_EXPR(world[0x4012u], ((volatile u8*)&g_SpawnedActors[0])[0x4Au]);
-    work        = SELF(volatile u8);
-    work[0x4Bu] = FAKE_PSX_EXPR(world[0x4013u], ((volatile u8*)&g_SpawnedActors[0])[0x4Bu]);
-    work        = SELF(volatile u8);
-    *(u32*)((work + 0x50u)) =
-        FAKE_PSX_EXPR(*(u32*)((world + 0x4018u)), *(volatile u32*)((volatile u8*)&g_SpawnedActors[0] + 0x50u));
-    *(u32*)((work + 0x54u)) =
-        FAKE_PSX_EXPR(*(u32*)((world + 0x401Cu)), *(volatile u32*)((volatile u8*)&g_SpawnedActors[0] + 0x54u));
-    *(u16*)((work + 0x58u)) =
-        FAKE_PSX_EXPR(*(u16*)((world + 0x4020u)), *(volatile u16*)((volatile u8*)&g_SpawnedActors[0] + 0x58u));
-    *(u16*)(work + 0x5Au) =
-        FAKE_PSX_EXPR(*(u16*)((world + 0x4022u)), *(volatile u16*)((volatile u8*)&g_SpawnedActors[0] + 0x5Au));
+    work                    = SELF(volatile u8);
+    work[0x49u]             = FISHING_WORLD_U8(world, 0x4011u);
+    work                    = SELF(volatile u8);
+    work[0x4Au]             = FISHING_WORLD_U8(world, 0x4012u);
+    work                    = SELF(volatile u8);
+    work[0x4Bu]             = FISHING_WORLD_U8(world, 0x4013u);
+    work                    = SELF(volatile u8);
+    *(u32*)((work + 0x50u)) = FISHING_WORLD_U32(world, 0x4018u);
+    *(u32*)((work + 0x54u)) = FISHING_WORLD_U32(world, 0x401Cu);
+    *(u16*)((work + 0x58u)) = FISHING_WORLD_U16(world, 0x4020u);
+    *(u16*)(work + 0x5Au)   = FISHING_WORLD_U16(world, 0x4022u);
     Area_AddGridActor();
 }
 

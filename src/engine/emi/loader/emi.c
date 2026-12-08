@@ -316,13 +316,12 @@ MATCH void EMI_VABLoadBody(void) {
             return;
         }
 
-        FAKE_PSX_EXPR(*(s32*)(((u8*)&EMI_LOADER_STEP + 0x4C + (g_EmiRingSlot * 4))),
-                      *(s32*)&g_EmiRingHandlers[g_EmiRingSlot]) = -1;
-        D_80146486                                              = 1;
-        read_cursor                                             = g_EmiBytesLeft;
-        source_index                                            = g_EmiNextSlot;
-        D_80146478                                              = read_cursor + EMI_SECTOR_SIZE;
-        D_80146485                                              = source_index;
+        EMI_RING_HANDLER_S32((u8*)&EMI_LOADER_STEP + 0x4C + (g_EmiRingSlot * 4), g_EmiRingSlot) = -1;
+        D_80146486                                                                              = 1;
+        read_cursor                                                                             = g_EmiBytesLeft;
+        source_index                                                                            = g_EmiNextSlot;
+        D_80146478 = read_cursor + EMI_SECTOR_SIZE;
+        D_80146485 = source_index;
     }
 
     g_EmiRingStates[g_EmiRingSlot] = 4;
@@ -531,7 +530,7 @@ MATCH void EMI_SectorDecompress(void) {
     rec = &g_EmiRingIndex;
     /* FAKE: subtract-of-negated-offset keeps the pointer as the first addu operand. */
     rec = rec - (rec[0] * -4);
-    LZ77_DecodeBegin(MEM_PTR(u8, FAKE_PSX_EXPR(*(u32*)(rec + 0x30), g_EmiRingHandlers[g_EmiRingIndex])));
+    LZ77_DecodeBegin(MEM_PTR(u8, EMI_RING_HANDLER_U32(rec + 0x30, g_EmiRingIndex)));
     EMI_SectorCopyToScratchpad();
 }
 

@@ -2,6 +2,7 @@
 #define SYS_CD_H
 
 #include "psx/psyq.h"
+#include "match/match.h"
 #include "sys/emi.h"
 #include "types.h"
 
@@ -28,10 +29,12 @@ typedef enum CDState {
     CD_STATE_IDLE_END   = 8, /* CD_Idle, the stream's last state */
 } CDState;
 
-#define CD_STATE_COUNT  9
+#define CD_STATE_COUNT                 9
 
 /* The loader's step counter, a word in the bank mapped at 0x80140000 (EMI_VABLoadBody, EMI_LoadSE, EMI_LoadSequence). */
-#define EMI_LOADER_STEP FAKE_PSX_EXPR(*(volatile u32*)(D_80140000 + 0x646C), g_EmiStream.step)
+#define EMI_LOADER_STEP                FAKE_PSX_EXPR(*(volatile u32*)(D_80140000 + 0x646C), g_EmiStream.step)
+#define EMI_RING_HANDLER_U32(ptr, idx) FAKE_PSX_EXPR(*(u32*)(ptr), g_EmiRingHandlers[(idx)])
+#define EMI_RING_HANDLER_S32(ptr, idx) FAKE_PSX_EXPR(*(s32*)(ptr), *(s32*)&g_EmiRingHandlers[(idx)])
 
 /* The load in flight: the disc sector it reads from, then its TOC row with `size` counting down. */
 typedef struct EMIActiveLoad {

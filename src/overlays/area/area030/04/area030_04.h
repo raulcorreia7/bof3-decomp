@@ -56,6 +56,14 @@ typedef enum FishingMessageId {
 #undef g_AreaScrollTargetY
 #define g_AreaScrollTargetY      FAKE_PSX_EXPR(*(u32*)&g_AreaScrollTargetY, *(u32*)&g_AreaCamera.scroll_y.fixed)
 
+#define FISHING_WORLD_U8(w, off) FAKE_PSX_EXPR((w)[(off)], ((volatile u8*)&g_SpawnedActors[0])[(off) - 0x3FC8u])
+#define FISHING_WORLD_S16(w, off)                                                                                \
+    FAKE_PSX_EXPR(*(s16*)((w) + (off)), *(volatile s16*)((volatile u8*)&g_SpawnedActors[0] + ((off) - 0x3FC8u)))
+#define FISHING_WORLD_U16(w, off)                                                                                \
+    FAKE_PSX_EXPR(*(u16*)((w) + (off)), *(volatile u16*)((volatile u8*)&g_SpawnedActors[0] + ((off) - 0x3FC8u)))
+#define FISHING_WORLD_U32(w, off)                                                                                \
+    FAKE_PSX_EXPR(*(u32*)((w) + (off)), *(volatile u32*)((volatile u8*)&g_SpawnedActors[0] + ((off) - 0x3FC8u)))
+
 #define FISHING_BANNER_COUNTER_X 172
 #define FISHING_BANNER_COUNTER_Y 148
 

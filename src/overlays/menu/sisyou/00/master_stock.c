@@ -130,8 +130,7 @@ after_input:
                        g_SaveData.window_style);
     /* MESSAGE_TABLE_TEXT here changes the stock-row loop's register allocation. */
     i = (sptr)&AREA_MESSAGE_TABLE->offsets[message_id & HALF_MASK];
-    UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                (u8*)(*(u16*)i + (uptr)AREA_MESSAGE_TABLE));
+    UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MASTER_MESSAGE_AT(i));
 }
 
 /* Stock list (stride 0x140 per entry). */
@@ -191,8 +190,7 @@ MATCH void func_801D10AC(u32 message_id) {
                        g_SaveData.window_style);
     /* MESSAGE_TABLE_TEXT here changes the stock-row loop's register allocation. */
     i = (sptr)&AREA_MESSAGE_TABLE->offsets[message_id & HALF_MASK];
-    UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                (u8*)(*(u16*)i + (uptr)AREA_MESSAGE_TABLE));
+    UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MASTER_MESSAGE_AT(i));
     UI_CursorDraw((g_MenuMasterBannerLock << 5) + 243, 21, 0);
 }
 

@@ -2,6 +2,7 @@
 #define MENU_GAMEUI_H
 
 #include "types.h"
+#include "match/match.h"
 #include "sys/task.h"
 #include "menu/message_ids.h"
 

@@ -29,6 +29,7 @@
  */
 
 #include "types.h"
+#include "match/match.h"
 #include "common/fixed.h"
 #include "common/geometry.h"
 #include "psx/mem.h"

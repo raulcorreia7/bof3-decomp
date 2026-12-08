@@ -294,7 +294,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define FAKE_ALIAS_DECL(decl)     struct decomp_alias_decl
 
 /* Overlapping BSS aliases resolved to their canonical parent struct fields under TARGET_PSX=0. */
-/* g_GameArea (0x80143F00) */
+/* g_GameArea */
 #define g_GameAreaId              (g_GameArea.area_id)
 #define g_GameRequestFlags        (g_GameArea.request_flags)
 #define g_GameCellType            (g_GameArea.cell_type)
@@ -302,15 +302,15 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_GameEntryMode           (g_GameArea.entry_mode)
 #define g_GamePrevSelection       (g_GameArea.prev_selection)
 
-/* g_AreaEncounterPlacement (0x80143F24) */
+/* g_AreaEncounterPlacement */
 #define g_EncounterOriginX        (g_AreaEncounterPlacement.origin.x.fixed)
 #define g_EncounterOriginY        (g_AreaEncounterPlacement.origin.y.fixed)
 
-/* g_PartyPos (0x80143F7C) */
+/* g_PartyPos */
 #define g_PartyX                  (g_PartyPos.x.fixed)
 #define g_PartyY                  (g_PartyPos.y.fixed)
 
-/* g_SaveData (0x801448D8) */
+/* g_SaveData */
 #define g_SaveAreaId              (g_SaveData.area_id)
 #define g_SaveEntryFacing         (g_SaveData.entry_facing)
 #define g_SaveEntryX              (g_SaveData.entry_x)
@@ -325,14 +325,14 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_BattleCount             (g_SaveData.battle_count)
 #define D_8014546C                (g_SaveData.ability_stock)
 
-/* g_Game (0x80145E90) */
+/* g_Game */
 #define g_BattlePartyBattlers     (g_Game.members)
 #define g_GameState               (g_Game.current)
 #define g_PartySize               (g_Game.party_size)
 #define g_GameFlags               (g_Game.flags)
 #define g_AreaWalkFlags           (g_Game.walk_flags)
 
-/* g_Battle (0x801462E0) */
+/* g_Battle */
 #define g_BattleMode              (g_Battle.phase.mode)
 #define g_BattleStep              (g_Battle.phase.step)
 #define g_BattleSubStep           (g_Battle.phase.sub_step)
@@ -341,7 +341,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_BattleActiveActor       (g_Battle.active_actor)
 #define g_BattleTargetSelector    (g_Battle.target_selector)
 
-/* g_EmiStream (0x80146450) */
+/* g_EmiStream */
 #define g_EmiStartSector          (g_EmiStream.start_sector)
 #define g_EmiBytesLeft            (g_EmiStream.bytes_left)
 #define g_EmiLoadArg              (g_EmiStream.load_arg)
@@ -366,7 +366,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_CDSyncStatus            (g_EmiStream.cd_sync_status)
 #define g_EmiSyncResult           (g_EmiStream.sync_result)
 
-/* g_SndXA (0x8014680C) */
+/* g_SndXA */
 #define g_SndXAStartSector        (g_SndXA.start_sector)
 #define g_SndXAStreamId           (g_SndXA.stream_id)
 #define g_SndXAWaitFrames         (g_SndXA.wait_frames)
@@ -381,7 +381,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_SndXAFilterChannel      (g_SndXA.filter_channel)
 #define g_SndCDMix                (g_SndXA.cd_mix)
 
-/* g_AreaCamera (0x801492D8) */
+/* g_AreaCamera */
 #define g_AreaCameraAngle         (g_AreaCamera.angle)
 #define g_CameraMatrix            (g_AreaCamera.matrix)
 #define g_AreaScrollTargetX       (g_AreaCamera.scroll_x.fixed)
@@ -392,7 +392,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_AreaCameraY             (g_AreaCamera.y)
 #define g_AreaCameraHeight        (g_AreaCamera.height)
 
-/* g_AreaMap (0x8014931C) */
+/* g_AreaMap */
 #define g_AreaCellCodes           (g_AreaMap.cell_codes)
 #define g_AreaTileOriginX         (g_AreaMap.tile_origin_x)
 #define g_AreaTileOriginY         (g_AreaMap.tile_origin_y)
@@ -400,7 +400,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_AreaGridRowCursor       (g_AreaMap.grid_row)
 
 /* Scratchpad g_Self alias in battle_15 */
-#define g_BattleWorkCell          SP_REF(uptr, 0x44u)
+#define g_BattleWorkCell          MEM(uptr, SP(0x44u))
 #endif
 
 /* Native host runtime hooks (e.g. SYS_Main/SYS_StartLogo in boot.c, EMI_LoadToRam in emi.c):

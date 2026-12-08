@@ -6,6 +6,8 @@
 #include "shared/etc.h"
 #include <stdio.h>
 
+#define MASTER_MESSAGE_AT(slot)         ((u8*)AREA_MESSAGE_TABLE + *(u16*)(slot))
+
 #define MASTER_MENU_OVERLAY_HEADER_SIZE 0x18
 #define MASTER_MENU_FMT_A_SIZE          4
 #define MASTER_MENU_FMT_BC_SIZE         8

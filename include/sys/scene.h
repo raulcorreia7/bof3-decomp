@@ -2,6 +2,7 @@
 #define SYS_SCENE_H
 
 #include "types.h"
+#include "match/match.h"
 #include "psx/psyq.h"
 
 /* The per-frame camera turn step, in the 4096-unit scene rotation. */
