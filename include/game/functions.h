@@ -50,9 +50,26 @@
 #define UI_SPRITE_FRAME_LEFT_EDGE           4
 #define UI_SPRITE_FRAME_BOTTOM_LEFT         5
 #define UI_SPRITE_FRAME_BOTTOM_EDGE         6
+#define UI_SPRITE_LIST_RIGHT_TOP            0x16
+#define UI_SPRITE_LIST_RIGHT_EDGE           0x17
+#define UI_SPRITE_LIST_BOTTOM_RIGHT         0x18
+#define UI_SPRITE_LIST_BOTTOM_LEFT          0x19
+#define UI_SPRITE_LIST_BOTTOM_EDGE          0x1A
+#define UI_SPRITE_LIST_BOTTOM_JOIN          0x1B
+#define UI_SPRITE_LIST_COUNT_EDGE           0x1C
+#define UI_SPRITE_LIST_COUNT_RIGHT          0x1D
 #define UI_SPRITE_FRAME_RIGHT_TOP           0x20
 #define UI_SPRITE_FRAME_RIGHT_EDGE          0x21
 #define UI_SPRITE_FRAME_BOTTOM_RIGHT        0x22
+#define UI_SPRITE_BOX_TOP_LEFT              0x23
+#define UI_SPRITE_BOX_TOP_EDGE              0x24
+#define UI_SPRITE_BOX_FILL                  0x25
+#define UI_SPRITE_BOX_TOP_RIGHT             0x26
+#define UI_SPRITE_BOX_BOTTOM_LEFT           0x27
+#define UI_SPRITE_BOX_BOTTOM_EDGE           0x28
+#define UI_SPRITE_BOX_BOTTOM_RIGHT          0x29
+#define UI_SPRITE_BOX_LEFT_EDGE             0x2A
+#define UI_SPRITE_BOX_RIGHT_EDGE            0x2B
 #define UI_SPRITE_MARK_LEFT                 0x32
 #define UI_SPRITE_MARK_RIGHT                0x34
 

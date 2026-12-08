@@ -321,12 +321,12 @@ MATCH void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height) {
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
 
-    UI_SpriteDraw((s16)x, (s16)y, 0x23, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw((s16)x, (s16)y, UI_SPRITE_BOX_TOP_LEFT, UI_SPRITE_ALT_PAGE);
     columns = (u8)width - 2;
-    UI_SpriteDraw((s16)(x + columns * 8), (s16)y, 0x26, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw((s16)(x + columns * 8), (s16)y, UI_SPRITE_BOX_TOP_RIGHT, UI_SPRITE_ALT_PAGE);
     rows = (u8)height - 2;
-    UI_SpriteDraw((s16)x, (s16)(y + rows * 8), 0x27, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw((s16)(x + columns * 8), (s16)(y + rows * 8), 0x29, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw((s16)x, (s16)(y + rows * 8), UI_SPRITE_BOX_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw((s16)(x + columns * 8), (s16)(y + rows * 8), UI_SPRITE_BOX_BOTTOM_RIGHT, UI_SPRITE_ALT_PAGE);
 }
 
 /* func_801DA114 */

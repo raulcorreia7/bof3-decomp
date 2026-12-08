@@ -863,14 +863,14 @@ MATCH static void Menu_DrawGenePanel(MenuPanelTask* task) {
         UI_SpriteDraw((u16)task->pos.vx, ((u16)task->pos.vy + (i + 3) * 8), UI_SPRITE_FRAME_LEFT_EDGE,
                       UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(((u16)task->pos.vx + 144), ((u16)task->pos.vy + 24), 0x16, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(((u16)task->pos.vx + 144), ((u16)task->pos.vy + 24), UI_SPRITE_LIST_RIGHT_TOP, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 0xC; i++) {
-        UI_SpriteDraw(((u16)task->pos.vx + 144), ((u16)task->pos.vy + (i + 5) * 8), 0x17, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(((u16)task->pos.vx + 144), ((u16)task->pos.vy + (i + 5) * 8), UI_SPRITE_LIST_RIGHT_EDGE, UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(((u16)task->pos.vx + 144), ((u16)task->pos.vy + 136), 0x18, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw((u16)task->pos.vx, ((u16)task->pos.vy + 144), 0x19, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(((u16)task->pos.vx + 144), ((u16)task->pos.vy + 136), UI_SPRITE_LIST_BOTTOM_RIGHT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw((u16)task->pos.vx, ((u16)task->pos.vy + 144), UI_SPRITE_LIST_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 0x11; i++) {
-        UI_SpriteDraw(((u16)task->pos.vx + (i + 1) * 8), ((u16)task->pos.vy + 144), 0x1A, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(((u16)task->pos.vx + (i + 1) * 8), ((u16)task->pos.vy + 144), UI_SPRITE_LIST_BOTTOM_EDGE, UI_SPRITE_ALT_PAGE);
     }
     UI_SpriteDraw(((u16)task->pos.vx + 8), (u16)task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
     UI_SpriteDraw(((u16)task->pos.vx + 144), (u16)task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
