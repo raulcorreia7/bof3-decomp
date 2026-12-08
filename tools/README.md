@@ -53,7 +53,7 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 | `crumbs`        | a named definition lacks its `/* func_ADDR */` or `/* D_ADDR */` breadcrumb              | none     |
 | `addrs`         | a symbol address recorded on `main` is removed                                           | none     |
 | `kept`          | a named helper, define, global, type, member or function is lost or degraded             | none     |
-| `matches`       | a `MATCH` function at base is missing without `Match-Removed:`                           | none     |
+| `matches`       | a `MATCH` function at base is no longer inside `MATCH` C; prints the count at HEAD        | none     |
 | `quality`       | a touched file gains casts, fake helpers, `func_`/`D_` names or pasted bodies            | none     |
 | `order`         | declarations or symbols in a changed file are out of their recorded order                | none     |
 | `message-ids`   | `include/menu/message_ids.h` is stale or a message id is missing from `messages.def`     | none     |

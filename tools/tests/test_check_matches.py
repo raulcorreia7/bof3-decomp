@@ -3,6 +3,7 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
+import pytest
 from fixture import put_symbols
 
 from checks import matches as check_matches
@@ -45,6 +46,47 @@ def test_a_match_replaced_by_include_asm_is_lost(tmp_path: Path) -> None:
         "Match-Removed: exe/slus_004_22@0x80010000 gone",
     )
     assert check_matches.lost(root, base, head) == []
+
+
+def test_the_pull_request_body_stands_in_for_the_commit_messages(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root, base = repo(tmp_path)
+    waiver = "Match-Removed: exe/slus_004_22@0x80010000 gone"
+    head = commit(root, 'INCLUDE_ASM("x", Old_Name);\n', waiver)
+    monkeypatch.setenv("PR_BODY", "## What\n")
+    assert check_matches.lost(root, base, head) == [
+        "exe/slus_004_22@0x80010000 Old_Name"
+    ]
+    monkeypatch.setenv("PR_BODY", f"## What\n\n{waiver}\n")
+    assert check_matches.lost(root, base, head) == []
+
+
+def test_a_function_that_starts_earlier_than_was_thought_is_kept(
+    tmp_path: Path,
+) -> None:
+    root, base = repo(tmp_path)
+    put_symbols(
+        root,
+        '["exe/slus_004_22"]\nWhole = { addr = 0x8000FFF8 }\n'
+        "Old_Name = { addr = 0x80010000, alias = true }\n",
+    )
+    head = commit(root, "MATCH void Whole(void) {\n}\n")
+    assert check_matches.lost(root, base, head) == []
+
+
+def test_a_function_dropped_behind_a_neighbour_is_lost(tmp_path: Path) -> None:
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    rows = '["exe/slus_004_22"]\nNeighbour = { addr = 0x8000FFF8 }\n'
+    put_symbols(tmp_path, rows + "Old_Name = { addr = 0x80010000 }\n")
+    base = commit(
+        tmp_path, "MATCH void Neighbour(void) {\n}\nMATCH void Old_Name(void) {\n}\n"
+    )
+    put_symbols(tmp_path, rows + "Old_Name = { addr = 0x80010000, alias = true }\n")
+    head = commit(tmp_path, "MATCH void Neighbour(void) {\n}\n")
+    assert check_matches.lost(tmp_path, base, head) == [
+        "exe/slus_004_22@0x80010000 Old_Name"
+    ]
 
 
 def test_a_rename_at_the_same_address_is_kept(tmp_path: Path) -> None:
