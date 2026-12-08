@@ -7,7 +7,9 @@
 
 void Battle_CancelTurn(u8 battler_index);
 
-extern u8 D_800C1990[];
+extern u8  D_800C1990[];
+typedef u8 BossEnemyScriptByte;
+
 extern u8 g_BossEnemyScripts[];
 
 /* Point the current boss enemy at its script, mode handler and sound id table, then start task mode 2. */
@@ -74,6 +76,8 @@ static inline void Boss_StartEnemyScriptAction(u8* script, EnemyScriptCallback h
         SELF(Actor)->header.step = 0;                                     \
         SELF(Actor)->vars[0]     = 0;                                     \
     } while (0)
+
+void Battle_EnemyRunHPChange(void);
 
 extern Callback g_BossStepHandlers[];
 extern Callback g_BossEnemyScriptModeHandlers[];

@@ -142,4 +142,30 @@ void func_801F4D0C(void);
 void func_801F4E7C(void);
 void func_801F5020(void);
 
+void Area_StartEvent12(void);
+void Area_ShowPlatformActivated(void);
+void Area_BlackShipAnswerChoice(void);
+void Area_BlackShipFlagFromMenu(void);
+void Area_BlackShipResetSelection(void);
+void Area_BlackShipRiseInZone(void);
+void Area_BlackShipRiseOutsideZone(void);
+void Area_BlackShipTakeExit(void);
+void Area_BlackShipRouteFromMarker(void);
+void Area_BlackShipFollowMarker(void);
+void Area_BlackShipFaceLeader(void);
+void Area_BlackShipHeldMoveUp(void);
+void Area_BlackShipHeldMoveLeft(void);
+void Area_BlackShipFallToFloor(void);
+void Area_BlackShipFallDeep(void);
+void Area_BlackShipBlockCellsOp(void);
+void Area_BlackShipFreeCellsOp(void);
+void Area_BlackShipFreeCellsOnLeave(void);
+void Area_BlackShipBranchOnOccupied(void);
+void Area_BlackShipQueueUpdate(void);
+void Area_BlackShipWalkUpdate(void);
+void Area_BlackShipLiftUpdate(void);
+void Area_BlackShipSpawnUpdate(void);
+void Area_BlackShipSpawnAtLeader(void);
+void Area_BlackShipInit(void);
+
 #endif

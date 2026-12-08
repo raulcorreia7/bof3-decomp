@@ -36,5 +36,5 @@ segments:
       - [0x1F84, c, parch]
       - [0x2584, c, scenario_triggers]
       - [0x42C0, .data, scene_frame]
-      - [0x4324, bin, g_SceneActorDispatch]
+      - [0x4324, .data, overlay_data]
   - [0x4398]

@@ -10,7 +10,7 @@ static const BMagicTimedBlowCopyStepHandlers s_BMagicTimedBlowCopyStepHandlers;
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC84 */
-MATCH static void BMagic_TimedBlowStart(void) {
+MATCH void BMagic_TimedBlowStart(void) {
     BattleEffect* slot;
     PartyMember*  work;
     u32           index;
@@ -49,7 +49,7 @@ MATCH static void BMagic_TimedBlowStart(void) {
 }
 
 /* func_801EEE9C */
-MATCH static void BMagic_TimedBlowWait(void) {
+MATCH void BMagic_TimedBlowWait(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         Battle_SelectActiveBattlerScript(0x18, 0);

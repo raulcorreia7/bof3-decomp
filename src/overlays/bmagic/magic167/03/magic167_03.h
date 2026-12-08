@@ -17,4 +17,10 @@ extern BMagicSequenceModeHandlers g_BMagicOverlayModeHandlers;
 
 extern Callback g_BMagicLastResortBeamStepHandlers[];
 
+void BMagic_LastResortStart(void);
+void Effect_PreparePalette(void);
+void Effect_BrightenPalette(void);
+void Effect_Pause(void);
+void BMagic_LastResortFadeDown(void);
+
 #endif

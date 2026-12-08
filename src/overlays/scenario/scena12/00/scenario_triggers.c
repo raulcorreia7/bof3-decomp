@@ -754,31 +754,31 @@ MATCH void Scene_RunAmmonite(void) {
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801FC5B4 */
-MATCH static void Scene_ModeIdle_801FC5B4(void) {
+MATCH void Scene_ModeIdle_801FC5B4(void) {
 }
 
 /* func_801FC5BC */
-MATCH static void Scene_ModeIdle_801FC5BC(void) {
+MATCH void Scene_ModeIdle_801FC5BC(void) {
 }
 
 /* func_801FC5C4 */
-MATCH static void Scene_ModeIdle_801FC5C4(void) {
+MATCH void Scene_ModeIdle_801FC5C4(void) {
 }
 
 /* func_801FC5CC */
-MATCH static void Scene_ModeIdle_801FC5CC(void) {
+MATCH void Scene_ModeIdle_801FC5CC(void) {
 }
 
 /* func_801FC5D4 */
-MATCH static void Scene_ModeIdle_801FC5D4(void) {
+MATCH void Scene_ModeIdle_801FC5D4(void) {
 }
 
 /* func_801FC5DC */
-MATCH static void Scene_ModeIdle_801FC5DC(void) {
+MATCH void Scene_ModeIdle_801FC5DC(void) {
 }
 
 /* func_801FC5E4 */
-MATCH static void Scene_BeginShipEvent(void) {
+MATCH void Scene_BeginShipEvent(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -788,15 +788,15 @@ MATCH static void Scene_BeginShipEvent(void) {
 }
 
 /* func_801FC630 */
-MATCH static void Scene_ModeIdle_801FC630(void) {
+MATCH void Scene_ModeIdle_801FC630(void) {
 }
 
 /* func_801FC638 */
-MATCH static void Scene_ModeIdle_801FC638(void) {
+MATCH void Scene_ModeIdle_801FC638(void) {
 }
 
 /* func_801FC640 */
-MATCH static void Scene_BeginShipBoarding(void) {
+MATCH void Scene_BeginShipBoarding(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0x14;
     g_ScriptVars[1]          = 0;
@@ -806,7 +806,7 @@ MATCH static void Scene_BeginShipBoarding(void) {
 }
 
 /* func_801FC690 */
-MATCH static void Scene_CheckBoostCount(void) {
+MATCH void Scene_CheckBoostCount(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0x14;
     g_ScriptVars[1]          = 0;
@@ -816,7 +816,7 @@ MATCH static void Scene_CheckBoostCount(void) {
 }
 
 /* func_801FC6E0 */
-MATCH static void Scene_ShowBoostCounter(void) {
+MATCH void Scene_ShowBoostCounter(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 2;
     g_ScriptVars[0]          = 0;
@@ -827,7 +827,7 @@ MATCH static void Scene_ShowBoostCounter(void) {
 }
 
 /* func_801FC738 */
-MATCH static void Scene_BeginCabinRest(void) {
+MATCH void Scene_BeginCabinRest(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -837,7 +837,7 @@ MATCH static void Scene_BeginCabinRest(void) {
 }
 
 /* func_801FC784 */
-MATCH static void Scene_BeginCabinTalk(void) {
+MATCH void Scene_BeginCabinTalk(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0x1e;
     g_ScriptVars[1]          = 0;
@@ -847,7 +847,7 @@ MATCH static void Scene_BeginCabinTalk(void) {
 }
 
 /* func_801FC7D4 */
-MATCH static void Scene_BeginShipTalk(void) {
+MATCH void Scene_BeginShipTalk(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0xA;
     g_ScenarioState.step     = 1;
@@ -946,7 +946,7 @@ MATCH s8 Scene_Scenario12TestCellTrigger(s32 x, s32 y) {
 }
 
 /* func_801FCCBC */
-MATCH static s32 Scene_CheckBoostConsole(void) {
+MATCH s32 Scene_CheckBoostConsole(void) {
     Game_SetScriptActive();
     g_ScriptVars[0] = 0;
     g_ScriptVars[1] = 0;
@@ -969,7 +969,7 @@ MATCH static s32 Scene_PlayBuzzSE(void) {
 }
 
 /* func_801FCD58 */
-MATCH static s32 Scene_ToggleShipSwitch(void) {
+MATCH s32 Scene_ToggleShipSwitch(void) {
     if (SYS_TestFlag(g_SceneFlags, 42) == 0) {
         Game_SetScriptActive();
         g_ScriptVars[0]          = 0;
@@ -992,7 +992,7 @@ MATCH static s32 Scene_ToggleShipSwitch(void) {
 #include "overlays/scenario/shared/Scene_JoinMomo.inc.c"
 
 /* func_801FCEB4 */
-MATCH static void Scene_JoinAdultNinaMomo_801FCEB4(void) {
+MATCH void Scene_JoinAdultNinaMomo_801FCEB4(void) {
     SCENE_JOIN_ADULT_NINA_AND_MOMO();
 }
 
@@ -1001,7 +1001,7 @@ MATCH static void Scene_JoinAdultNinaMomo_801FCEB4(void) {
 #include "overlays/scenario/shared/Scene_JoinMomoWithGarr.inc.c"
 
 /* func_801FCF44 */
-MATCH static void Scene_JoinMomo_801FCF44(void) {
+MATCH void Scene_JoinMomo_801FCF44(void) {
     SCENE_JOIN_MOMO();
 }
 
@@ -1011,7 +1011,7 @@ MATCH static void Scene_JoinMomo_801FCF44(void) {
 #include "overlays/scenario/shared/Scene_JoinReiGarr.inc.c"
 
 /* func_801FD064 */
-MATCH static void Party_JoinGarrMomo(void) {
+MATCH void Party_JoinGarrMomo(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_GARR, EMI_FAMILY_PL);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_GARR);

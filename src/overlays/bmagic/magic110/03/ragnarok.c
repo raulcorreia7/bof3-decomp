@@ -10,7 +10,7 @@ static void BMagic_RagnarokDrawScreenTint(void);
 static void BMagic_RagnarokDrawSpark(void);
 
 /* func_801EEC94 */
-MATCH static void BMagic_RagnarokStart(void) {
+MATCH void BMagic_RagnarokStart(void) {
     PartyMember* work;
     u32          slot;
     s32          i;
@@ -51,7 +51,7 @@ MATCH static void BMagic_RagnarokStart(void) {
 }
 
 /* func_801EEE68 */
-MATCH static void BMagic_RagnarokWaitChildren(void) {
+MATCH void BMagic_RagnarokWaitChildren(void) {
     if (SELF(PartyMember)->param.timer == 2) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->arg.count = 0;
@@ -61,7 +61,7 @@ MATCH static void BMagic_RagnarokWaitChildren(void) {
 }
 
 /* func_801EEEDC */
-MATCH static void BMagic_RagnarokFadeIn(void) {
+MATCH void BMagic_RagnarokFadeIn(void) {
     u8 timer;
     u8 count;
 
@@ -80,7 +80,7 @@ MATCH static void BMagic_RagnarokFadeIn(void) {
 }
 
 /* func_801EEF80 */
-MATCH static void BMagic_RagnarokBurst(void) {
+MATCH void BMagic_RagnarokBurst(void) {
     u8           i;
     u32          slot;
     PartyMember* work;
@@ -101,7 +101,7 @@ MATCH static void BMagic_RagnarokBurst(void) {
 }
 
 /* func_801EF068 */
-MATCH static void BMagic_RagnarokFadeOut(void) {
+MATCH void BMagic_RagnarokFadeOut(void) {
     u8 timer;
     u8 count;
 

@@ -7,7 +7,7 @@ static Callback s_BMagicWhelpBreathStreamStepHandlers[];
 
 /* Spawns the stream and the actors, copies the battle palette row and advances the task mode. */
 /* func_801EEC70 */
-MATCH static void BMagic_WhelpBreathInit(void) {
+MATCH void BMagic_WhelpBreathInit(void) {
     u32          slot;
     u32          i;
     PartyMember* work;
@@ -73,7 +73,7 @@ MATCH static void BMagic_WhelpBreathInit(void) {
 
 /* Once the stream has grown (task byte 0x0B is 1), spawns the puff and shade actors. */
 /* func_801EEEC8 */
-MATCH static void BMagic_WhelpBreathWaitGrown(void) {
+MATCH void BMagic_WhelpBreathWaitGrown(void) {
     u32          slot;
     PartyMember* task;
     PartyMember* task2;
@@ -107,7 +107,7 @@ static void BMagic_WhelpBreathDrawShadeWedge(void);
 
 /* Runs the stream step that header.step selects and draws the stream once it has started, until the task's byte 0x0B is 0xFF. */
 /* func_801EF054 */
-MATCH static void BMagic_WhelpBreathStreamUpdate(void) {
+MATCH void BMagic_WhelpBreathStreamUpdate(void) {
     SYS_DISPATCH_BYTE(s_BMagicWhelpBreathStreamStepHandlers, SELF(PartyMember)->header.step);
     if (g_BattleEffectBattler->param.timer != 0xFF) {
         if (SELF(PartyMember)->header.step != 0) {

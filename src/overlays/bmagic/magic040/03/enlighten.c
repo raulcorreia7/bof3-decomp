@@ -15,7 +15,7 @@ static void BMagic_EnlightenRingStart(void);
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC80 */
-MATCH static void BMagic_EnlightenStart(void) {
+MATCH void BMagic_EnlightenStart(void) {
     PartyMember* battler;
     PartyMember* work;
     PartyMember* task;
@@ -52,7 +52,7 @@ MATCH static void BMagic_EnlightenStart(void) {
 }
 
 /* func_801EEDFC */
-MATCH static void BMagic_EnlightenApply(void) {
+MATCH void BMagic_EnlightenApply(void) {
     PartyMember* work;
     u8           slot;
 

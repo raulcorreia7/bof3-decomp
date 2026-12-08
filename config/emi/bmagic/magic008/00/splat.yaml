@@ -7,14 +7,7 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x0, bin, g_BMagicModule]
-      - [0x40, bin, g_BMagicSkillStrikeThreeBlowsStepHandlers]
-      - [0x4C, bin, g_BMagicSkillStrikeModeHandlers]
-      - [0x58, bin, skill_strike_data]
-      - [0x70, bin, skill_strike_data_2]
-      - [0x84, bin, g_BMagicSkillStrikeStepHandlers]
-      - [0xAC, bin, g_BMagicSkillStrikeTwoBlowsStepHandlers]
-      - [0xC8, bin, skill_strike_data_3]
+      - [0x0, .data, overlay_header]
       - [0xF0, c, skill_strike]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
@@ -23,6 +16,5 @@ segments:
     vram: 0x801F1BEC
     align: 4
     subsegments:
-      - [0x2FEC, bin, g_BMagicEffectModeHandlers]
-      - [0x3004, bin, skill_strike_data_4]
+      - [0x2FEC, .data, overlay_data]
   - [0x301C]

@@ -5,7 +5,7 @@
 
 /* Starts the effect at the caster: clears the slots, spawns the driver and 48 particles and builds the two effect palette rows. */
 /* func_801EED18 */
-MATCH static void BMagic_TempestStart(void) {
+MATCH void BMagic_TempestStart(void) {
     PartyMember* target;
     u32          i;
     u32          slot;
@@ -68,7 +68,7 @@ MATCH static void BMagic_TempestStart(void) {
 
 /* When the effect ticker is zero, marks the hit applied and the effect playing, tells the battle UI and runs the effect player's follow-up. */
 /* func_801EEFB4 */
-MATCH static void BMagic_TempestEnd(void) {
+MATCH void BMagic_TempestEnd(void) {
     u16* flags;
 
     if (SELF(PartyMember)->param.timer == 0) {

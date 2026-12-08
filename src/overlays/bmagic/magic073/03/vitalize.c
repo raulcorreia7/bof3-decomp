@@ -51,7 +51,7 @@ MATCH static void BMagic_VitalizeEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEFF4 */
-MATCH static void BMagic_VitalizeRunStep(void) {
+MATCH void BMagic_VitalizeRunStep(void) {
     BMagicVitalizeStepHandlers handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicVitalizeRunStepHandlers, header.step);

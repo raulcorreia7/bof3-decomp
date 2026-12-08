@@ -9,7 +9,7 @@ static Callback s_BMagicLastResortRingStepHandlers[];
 
 /* Darkens the palette fade row the effect timer indexes and, when its red reaches zero, releases the selected battler's fades and advances the mode. */
 /* func_801EF080 */
-MATCH static void BMagic_LastResortFadeDown(void) {
+MATCH void BMagic_LastResortFadeDown(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;

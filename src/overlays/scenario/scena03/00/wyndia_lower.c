@@ -2,7 +2,7 @@
 #include "scena03_00.h"
 
 /* func_801FA0A4 */
-MATCH static void Scene_WyndiaLowerRun(void) {
+MATCH void Scene_WyndiaLowerRun(void) {
     u16 timer;
 
     switch (g_ScenarioState.sub_step) {

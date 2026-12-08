@@ -172,7 +172,7 @@ MATCH s32 Area_FairyVillageDolphinReturnFromCell(s32 entry_x, s32 entry_y) {
 /* Area_PinActorToScrollX */
 /* Area_PinActorToScrollX */
 /* func_801F3FDC */
-MATCH static void Area_PinActorToScrollX(void) {
+MATCH void Area_PinActorToScrollX(void) {
     if (g_AreaScrollTargetX <= TO_COORD(46)) {
         SELF(Actor)->pos.x.fixed = g_AreaScrollTargetX;
     }
@@ -208,7 +208,7 @@ MATCH void func_801F40AC(void) {
 }
 
 /* func_801F4204 */
-MATCH static void Area_RunSubStep(void) {
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F5370, SELF(Actor)->vars[1]);
 }
 

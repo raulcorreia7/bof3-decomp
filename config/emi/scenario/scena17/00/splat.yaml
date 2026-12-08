@@ -8,7 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
-      - [0x4, bin, g_CreditsText]
+      - [0x4, .data, overlay_data_1]
       - [0xB1C, c, scena17_00]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
@@ -17,12 +17,9 @@ segments:
     vram: 0x801F9728
     align: 4
     subsegments:
-      - [0x2B28, bin, g_Scenario17Handlers]
+      - [0x2B28, .data, overlay_data_2]
       - [0x2B3C, .data, scene_ending_start_handlers]
-      - [0x2BD8, bin, g_SceneActorDispatch]
-      - [0x2BDC, bin, g_EndingGlyphWidth]
-      - [0x2C1C, bin, g_EndingRollText]
+      - [0x2BD8, .data, overlay_data_3]
       - [0x31BC, .data, scene_save_menu_handlers]
-      - [0x31D0, bin, g_EndingRollLine]
-      - [0x31D4, bin, g_EndingRollScroll]
+      - [0x31D0, .data, overlay_data_4]
   - [0x31DC]

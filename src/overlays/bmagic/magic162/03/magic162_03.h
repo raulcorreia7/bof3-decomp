@@ -12,4 +12,14 @@
 #define BMAGIC_EFFECT_SLOTS g_BMagicSparkles
 #define BMAGIC_EFFECT_COUNT EFFECT_SPARKLE_COUNT
 
+void BMagic_SparkleInitQueueSound(void);
+void Effect_ReplacePaletteFade(void);
+void Effect_BrightenPalette(void);
+void Effect_SparkleWait(void);
+void Effect_FadePaletteOut(void);
+void Effect_SparkleLaunch(void);
+void Effect_SparkleGrow(void);
+void Effect_SparkleFade(void);
+void Effect_SparkleStep(void);
+
 #endif

@@ -4,7 +4,7 @@
 #include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
 /* func_801EEC94 */
-MATCH static void BMagic_SteroidsStart(void) {
+MATCH void BMagic_SteroidsStart(void) {
     u8           i;
     u8           slot;
     PartyMember* actor;

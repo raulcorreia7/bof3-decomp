@@ -195,4 +195,9 @@ void Menu_RunBateStep3(void);
 /* func_801D0E38 */
 void Menu_UpdateBateStep2(void);
 
+void Menu_BateFadeOutCountdown(void);
+void Menu_BateFadeOutEnd(void);
+void Menu_StartFadeIn_801D20E8(void);
+void Menu_BateStatsOpen(void);
+
 #endif

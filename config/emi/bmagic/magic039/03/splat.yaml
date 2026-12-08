@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x10
@@ -16,9 +16,5 @@ segments:
     subsegments:
       - [0x10, .rodata, focus]
       - [0x34, c, focus]
-      - [0x1804, bin, g_BMagicFocusAuraDiscColors]
-      - [0x180C, bin, g_BMagicFocusMoteColors]
-      - [0x1814, bin, g_BMagicFocusAuraRingColors]
-      - [0x181C, bin, D_801F041C]
-      - [0x1824, bin, g_BMagicEffectModeHandlers]
+      - [0x1804, .data, overlay_data]
   - [0x182C]

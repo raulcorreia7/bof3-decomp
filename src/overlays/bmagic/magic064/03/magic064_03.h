@@ -59,4 +59,8 @@ void BMagic_WeretigerDimUp(void);
 void BMagic_WeretigerDimWaitOwner(void);
 void Effect_ClearTimerNextStep(void);
 
+void BMagic_WeretigerNextMode(void);
+void BMagic_WeretigerUpdate(void);
+void BMagic_WeretigerEnd(void);
+
 #endif

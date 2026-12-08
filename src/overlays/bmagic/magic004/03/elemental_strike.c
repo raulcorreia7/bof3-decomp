@@ -16,7 +16,7 @@ static void BMagic_ElementalStrikeSelect(void);
 static void Effect_DrawScreenFade(void);
 
 /* func_801EEC98 */
-MATCH static void BMagic_ElementalStrikeStart(void) {
+MATCH void BMagic_ElementalStrikeStart(void) {
     PartyMember* battler;
     PartyMember* task;
     PartyMember* owner;
@@ -61,7 +61,7 @@ MATCH static void BMagic_ElementalStrikeStart(void) {
 }
 
 /* func_801EEF8C */
-MATCH static void BMagic_ElementalStrikeTint(void) {
+MATCH void BMagic_ElementalStrikeTint(void) {
     PartyMember* battler;
     u8           selector;
 
@@ -84,7 +84,7 @@ MATCH static void BMagic_ElementalStrikeTint(void) {
 }
 
 /* func_801EF158 */
-MATCH static void BMagic_ElementalStrikeHit(void) {
+MATCH void BMagic_ElementalStrikeHit(void) {
     u16 cue;
 
     if (SELF(PartyMember)->param.timer == 0) {
@@ -99,7 +99,7 @@ MATCH static void BMagic_ElementalStrikeHit(void) {
 }
 
 /* func_801EF1F0 */
-MATCH static void BMagic_ElementalStrikeFade(void) {
+MATCH void BMagic_ElementalStrikeFade(void) {
     PartyMember* battler;
     u8           selector;
 
@@ -128,7 +128,7 @@ MATCH static void BMagic_ElementalStrikeFade(void) {
 }
 
 /* func_801EF3E0 */
-MATCH static void BMagic_ElementalStrikeEnd(void) {
+MATCH void BMagic_ElementalStrikeEnd(void) {
     u8           slot;
     PartyMember* battler;
 
@@ -209,7 +209,7 @@ MATCH static void BMagic_ElementalStrikeSelect(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF910 */
-MATCH static void BMagic_ElementalStrikeCopyUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicElementalStrikeCopyStepHandlers, s_BMagicElementalStrikeCopyStepHandlers)}
+MATCH void BMagic_ElementalStrikeCopyUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicElementalStrikeCopyStepHandlers, s_BMagicElementalStrikeCopyStepHandlers)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
@@ -245,7 +245,7 @@ MATCH static void Effect_End_801EFAD4(void) {
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.inc.c"
 
 /* func_801EFBEC */
-MATCH static void BMagic_ElementalStrikePlaceAtActor(void) {
+MATCH void BMagic_ElementalStrikePlaceAtActor(void) {
     PartyMember* work;
 
     work                          = SELF(PartyMember);
@@ -277,7 +277,7 @@ MATCH static void BMagic_ElementalStrikePlaceAtActor(void) {
 }
 
 /* func_801EFD84 */
-MATCH static void BMagic_ElementalStrikeBurst(void) {
+MATCH void BMagic_ElementalStrikeBurst(void) {
     u8 count;
 
     count = SELF(PartyMember)->arg.count;

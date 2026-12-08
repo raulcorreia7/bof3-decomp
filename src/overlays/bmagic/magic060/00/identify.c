@@ -22,7 +22,7 @@ MATCH static void BMagic_IdentifyTask(void) {
 }
 
 /* func_801EECA4 */
-MATCH static void BMagic_IdentifyStart(void) {
+MATCH void BMagic_IdentifyStart(void) {
     PartyMember* work;
     PartyMember* work2;
     u32          slot;
@@ -41,7 +41,7 @@ MATCH static void BMagic_IdentifyStart(void) {
 }
 
 /* func_801EED68 */
-MATCH static void BMagic_IdentifyWaitOpen(void) {
+MATCH void BMagic_IdentifyWaitOpen(void) {
     u32          slot;
     PartyMember* work;
 
@@ -56,7 +56,7 @@ MATCH static void BMagic_IdentifyWaitOpen(void) {
 }
 
 /* func_801EEE00 */
-MATCH static void BMagic_IdentifyShowTimed(void) {
+MATCH void BMagic_IdentifyShowTimed(void) {
     u8 timer;
 
     if (g_Battle.target_selector < 3U) {
@@ -72,7 +72,7 @@ MATCH static void BMagic_IdentifyShowTimed(void) {
 }
 
 /* func_801EEE84 */
-MATCH static void BMagic_IdentifyShowUntilInput(void) {
+MATCH void BMagic_IdentifyShowUntilInput(void) {
     if (g_Battle.target_selector < 3) {
         BMagic_IdentifyDrawPartyName();
     } else {
@@ -85,7 +85,7 @@ MATCH static void BMagic_IdentifyShowUntilInput(void) {
 }
 
 /* func_801EEF04 */
-MATCH static void BMagic_IdentifyEnd(void) {
+MATCH void BMagic_IdentifyEnd(void) {
     u16* flags;
 
     if (SELF(PartyMember)->param.timer == 0x80) {

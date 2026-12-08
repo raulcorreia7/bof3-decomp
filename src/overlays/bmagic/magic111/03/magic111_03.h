@@ -21,4 +21,7 @@ void BMagic_PrismWaveUpdate(void);
 /* func_801EF330 */
 void BMagic_PrismDrawWave(void);
 
+void BMagic_PrismStart(void);
+void BMagic_PrismEnd(void);
+
 #endif

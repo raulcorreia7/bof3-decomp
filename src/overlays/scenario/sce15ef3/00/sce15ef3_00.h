@@ -34,4 +34,8 @@ void Scene_Scenario15RedGradientStart(void);
 void Scene_Scenario15ScanSpawn(void);
 void Scene_StepAdvanceActorMode(void);
 
+void Scene_Scenario15SparksStart(void);
+void Scene_Scenario15SparksRun(void);
+void Scene_ClearActor(void);
+
 #endif

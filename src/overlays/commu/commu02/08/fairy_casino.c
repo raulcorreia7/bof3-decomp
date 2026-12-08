@@ -27,7 +27,7 @@ static void Fairy_DrawCursorTriangle(s32 x, s32 y, s32 bright);
 
 /* Slides the zenny and value windows one step; the count reaching 0 ends the step. */
 /* func_801D136C */
-MATCH static void FairyCasino_HighLowSlideInWindows(void) {
+MATCH void FairyCasino_HighLowSlideInWindows(void) {
     s32 zenny_x_step;
     s32 zenny_y_step;
     s32 value_x_step;
@@ -49,7 +49,7 @@ MATCH static void FairyCasino_HighLowSlideInWindows(void) {
 }
 
 /* func_801D143C */
-MATCH static void FairyCasino_HighLowSlideOutBetWindows(void) {
+MATCH void FairyCasino_HighLowSlideOutBetWindows(void) {
     s8 tick;
 
     tick          = g_Commu02Tick + 1;
@@ -62,12 +62,12 @@ MATCH static void FairyCasino_HighLowSlideOutBetWindows(void) {
 }
 
 /* func_801D14D0 */
-MATCH static void FairyCasino_HighLowUpdateCards(void) {
+MATCH void FairyCasino_HighLowUpdateCards(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event0Step1Sub3StepHandlers, D_801F294E);
 }
 
 /* func_801D150C */
-MATCH static void FairyCasino_HighLowShuffleCards(void) {
+MATCH void FairyCasino_HighLowShuffleCards(void) {
     s32 i;
     s8* ptr;
 
@@ -90,7 +90,7 @@ MATCH static void FairyCasino_HighLowShuffleCards(void) {
 }
 
 /* func_801D15A4 */
-MATCH static void FairyCasino_HighLowDealCards(void) {
+MATCH void FairyCasino_HighLowDealCards(void) {
     s32 i;
     u8  n;
     u32 r;
@@ -137,7 +137,7 @@ MATCH static void FairyCasino_HighLowDealCards(void) {
 }
 
 /* func_801D1774 */
-MATCH static void FairyCasino_HighLowShowBonusCards(void) {
+MATCH void FairyCasino_HighLowShowBonusCards(void) {
     s32 i;
     s32 j;
     s32 x;
@@ -157,7 +157,7 @@ MATCH static void FairyCasino_HighLowShowBonusCards(void) {
 }
 
 /* func_801D184C */
-MATCH static void FairyCasino_HighLowWaitGuessMessage(void) {
+MATCH void FairyCasino_HighLowWaitGuessMessage(void) {
     s32 i;
     s32 j;
     s32 x;
@@ -180,7 +180,7 @@ MATCH static void FairyCasino_HighLowWaitGuessMessage(void) {
 }
 
 /* func_801D1938 */
-MATCH static void FairyCasino_HighLowSlideInPanels(void) {
+MATCH void FairyCasino_HighLowSlideInPanels(void) {
     s8 count;
     u8 check;
 
@@ -202,7 +202,7 @@ MATCH static void FairyCasino_HighLowSlideInPanels(void) {
 }
 
 /* func_801D1A50 */
-MATCH static void FairyCasino_HighLowEditGuesses(void) {
+MATCH void FairyCasino_HighLowEditGuesses(void) {
     u16* input;
     u16  repeated;
     s32  slot;
@@ -273,7 +273,7 @@ MATCH static void FairyCasino_HighLowEditGuesses(void) {
 
 /* Slides the casino card row up and flips the step after four frames. */
 /* func_801D1D68 */
-MATCH static void FairyCasino_HighLowSlideCardRow(void) {
+MATCH void FairyCasino_HighLowSlideCardRow(void) {
     s32 i;
     u8  cnt;
 
@@ -295,7 +295,7 @@ MATCH static void FairyCasino_HighLowSlideCardRow(void) {
 }
 
 /* func_801D1E98 */
-MATCH static void FairyCasino_HighLowRevealCard(void) {
+MATCH void FairyCasino_HighLowRevealCard(void) {
     s32 index;
     u8  old;
     s32 lt;
@@ -329,7 +329,7 @@ MATCH static void FairyCasino_HighLowRevealCard(void) {
 }
 
 /* func_801D1FE4 */
-MATCH static void FairyCasino_HighLowWaitReveal(void) {
+MATCH void FairyCasino_HighLowWaitReveal(void) {
     s32 index;
     s8  count;
 
@@ -346,7 +346,7 @@ MATCH static void FairyCasino_HighLowWaitReveal(void) {
 }
 
 /* func_801D2078 */
-MATCH static void FairyCasino_HighLowShowResult(void) {
+MATCH void FairyCasino_HighLowShowResult(void) {
     s32 i;
 
     g_Commu02Tick += 1;
@@ -373,7 +373,7 @@ MATCH static void FairyCasino_HighLowShowResult(void) {
 }
 
 /* func_801D21FC */
-MATCH static void FairyCasino_HighLowStartRound(void) {
+MATCH void FairyCasino_HighLowStartRound(void) {
     u8* state = &g_GameStateIndex;
 
     if (*state != GAME_REQUEST_MESSAGE) {
@@ -392,7 +392,7 @@ MATCH static void FairyCasino_HighLowStartRound(void) {
 }
 
 /* func_801D22A4 */
-MATCH static void FairyCasino_HighLowPay(void) {
+MATCH void FairyCasino_HighLowPay(void) {
     u8* state = &g_GameStateIndex;
 
     if (*state != GAME_REQUEST_MESSAGE) {
@@ -406,7 +406,7 @@ MATCH static void FairyCasino_HighLowPay(void) {
 }
 
 /* func_801D2320 */
-MATCH static void FairyCasino_HighLowRestartBet(void) {
+MATCH void FairyCasino_HighLowRestartBet(void) {
     u8* state = &g_GameStateIndex;
     u8  step;
 
@@ -444,7 +444,7 @@ MATCH static void FairyCasino_HighLowRestartBet(void) {
 }
 
 /* func_801D24A8 */
-MATCH static void FairyCasino_HighLowSlideOutWindows(void) {
+MATCH void FairyCasino_HighLowSlideOutWindows(void) {
     s8 step;
 
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -471,7 +471,7 @@ MATCH static void FairyCasino_HighLowSlideOutWindows(void) {
 }
 
 /* func_801D25CC */
-MATCH static void FairyCasino_RestoreBGM(void) {
+MATCH void FairyCasino_RestoreBGM(void) {
     s32 bgm_offset;
     u8* step;
 
@@ -760,12 +760,12 @@ MATCH static void FairyCasino_UpdateNumbers(void) {
 }
 
 /* func_801D35A4 */
-MATCH static void FairyCasino_NumbersUpdateStart(void) {
+MATCH void FairyCasino_NumbersUpdateStart(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event1Step0StepHandlers, D_801F294D);
 }
 
 /* func_801D35E0 */
-MATCH static void FairyCasino_StartBGM_801D35E0(void) {
+MATCH void FairyCasino_StartBGM_801D35E0(void) {
     /* Plain pointers: const lifts the two reads above the g_Commu02SavedBGM store. */
     u8* cues;
     u8* sequences;
@@ -779,7 +779,7 @@ MATCH static void FairyCasino_StartBGM_801D35E0(void) {
 }
 
 /* func_801D364C */
-MATCH static void FairyCasino_NumbersPlayBGM(void) {
+MATCH void FairyCasino_NumbersPlayBGM(void) {
     if (EMI_IsReady() != 0) {
         SND_BGMPlay(BGM_COMMU02, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         MESSAGE_START_WAIT(MSG_AREA175_NUMBERS_START);
@@ -788,7 +788,7 @@ MATCH static void FairyCasino_NumbersPlayBGM(void) {
 }
 
 /* func_801D36A8 */
-MATCH static void FairyCasino_NumbersWaitStartMessage(void) {
+MATCH void FairyCasino_NumbersWaitStartMessage(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
         g_Commu02Tick = 4;
@@ -798,7 +798,7 @@ MATCH static void FairyCasino_NumbersWaitStartMessage(void) {
 }
 
 /* func_801D3700 */
-MATCH static void FairyCasino_NumbersSlideInPanels(void) {
+MATCH void FairyCasino_NumbersSlideInPanels(void) {
     s8 count;
     u8 check;
 
@@ -816,17 +816,17 @@ MATCH static void FairyCasino_NumbersSlideInPanels(void) {
 }
 
 /* func_801D37EC */
-MATCH static void FairyCasino_NumbersUpdateRound(void) {
+MATCH void FairyCasino_NumbersUpdateRound(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event1Step1StepHandlers, D_801F294D);
 }
 
 /* func_801D3828 */
-MATCH static void FairyCasino_NumbersUpdateDeal(void) {
+MATCH void FairyCasino_NumbersUpdateDeal(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event1Step1Sub0StepHandlers, D_801F294E);
 }
 
 /* func_801D3864 */
-MATCH static void FairyCasino_NumbersPickAnswer(void) {
+MATCH void FairyCasino_NumbersPickAnswer(void) {
     s32  i;
     s32  j;
     u8*  p;
@@ -868,7 +868,7 @@ MATCH static void FairyCasino_NumbersPickAnswer(void) {
 }
 
 /* func_801D39A4 */
-MATCH static void FairyCasino_NumbersDealTiles(void) {
+MATCH void FairyCasino_NumbersDealTiles(void) {
     u8 check;
 
     g_Commu02Tick = g_Commu02Tick - 1;
@@ -889,7 +889,7 @@ MATCH static void FairyCasino_NumbersDealTiles(void) {
 }
 
 /* func_801D3B04 */
-MATCH static void FairyCasino_NumbersAskGuess(void) {
+MATCH void FairyCasino_NumbersAskGuess(void) {
     MESSAGE_START_WAIT(MSG_AREA175_ASK_NUMBER_GUESS);
     D_801F294D++;
     FairyCasino_DrawGuessRecord(16, 24, 0);
@@ -900,7 +900,7 @@ MATCH static void FairyCasino_NumbersAskGuess(void) {
 }
 
 /* func_801D3B98 */
-MATCH static void FairyCasino_NumbersWaitGuessMessage(void) {
+MATCH void FairyCasino_NumbersWaitGuessMessage(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         g_Commu02ChoiceCursor = 0;
         D_801F294D += 1;
@@ -913,7 +913,7 @@ MATCH static void FairyCasino_NumbersWaitGuessMessage(void) {
 }
 
 /* func_801D3C30 */
-MATCH static void FairyCasino_NumbersEditGuess(void) {
+MATCH void FairyCasino_NumbersEditGuess(void) {
     u16  buttons;
     s32  k;
     u8   val;
@@ -961,7 +961,7 @@ MATCH static void FairyCasino_NumbersEditGuess(void) {
 
 /* Scores the hits and blows guess, then shows the result or the won prize. */
 /* func_801D3E44 */
-MATCH static void FairyCasino_NumbersScoreGuess(void) {
+MATCH void FairyCasino_NumbersScoreGuess(void) {
     u8  hits;
     u8  blows;
     s32 i;
@@ -1014,7 +1014,7 @@ MATCH static void FairyCasino_NumbersScoreGuess(void) {
 }
 
 /* func_801D4158 */
-MATCH static void FairyCasino_NumbersNextGuess(void) {
+MATCH void FairyCasino_NumbersNextGuess(void) {
     u8* state;
     u8* src_base;
     u8* dest_base;
@@ -1057,7 +1057,7 @@ MATCH static void FairyCasino_NumbersNextGuess(void) {
 }
 
 /* func_801D42B4 */
-MATCH static void FairyCasino_NumbersAskPlayAgain(void) {
+MATCH void FairyCasino_NumbersAskPlayAgain(void) {
     u8* state;
 
     state = &g_GameStateIndex;
@@ -1078,7 +1078,7 @@ MATCH static void FairyCasino_NumbersAskPlayAgain(void) {
 }
 
 /* func_801D437C */
-MATCH static void FairyCasino_NumbersGivePrize(void) {
+MATCH void FairyCasino_NumbersGivePrize(void) {
     u8* state;
     s32 index;
 
@@ -1099,7 +1099,7 @@ MATCH static void FairyCasino_NumbersGivePrize(void) {
 }
 
 /* func_801D448C */
-MATCH static void FairyCasino_DrawNumbers(void) {
+MATCH void FairyCasino_DrawNumbers(void) {
     s32 pick;
     u8  selected;
     s32 row;
@@ -1172,7 +1172,7 @@ MATCH static void FairyCasino_DrawNumbers(void) {
 }
 
 /* func_801D4840 */
-MATCH static void FairyCasino_RestoreBGM_801D4840(void) {
+MATCH void FairyCasino_RestoreBGM_801D4840(void) {
     s32 bgm_offset;
     u8* step;
 
@@ -1310,18 +1310,18 @@ MATCH static void Fairy_UpdateWordPhraseEvent(void) {
 }
 
 /* func_801D5070 */
-MATCH static void Fairy_UpdateWordPhraseStart(void) {
+MATCH void Fairy_UpdateWordPhraseStart(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event2Step0StepHandlers, D_801F294D);
 }
 
 /* func_801D50AC */
-MATCH static void Fairy_FadeOutForWordPhrase(void) {
+MATCH void Fairy_FadeOutForWordPhrase(void) {
     UI_ModeSet(UI_MODE_FADE_OUT);
     D_801F294D += 1;
 }
 
 /* func_801D50E4 */
-MATCH static void Fairy_StartWordPhraseBGM(void) {
+MATCH void Fairy_StartWordPhraseBGM(void) {
     s32 selection_offset;
     u8  bgm;
     u8  state;
@@ -1345,7 +1345,7 @@ MATCH static void Fairy_StartWordPhraseBGM(void) {
 }
 
 /* func_801D5194 */
-MATCH static void Fairy_UpdateWordPhraseShow(void) {
+MATCH void Fairy_UpdateWordPhraseShow(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event2Step1StepHandlers, D_801F294D);
 }
 
@@ -1353,7 +1353,7 @@ MATCH static void Fairy_UpdateWordPhraseShow(void) {
  * message ids of the digits the round rolled, then picks the two digits the
  * round shows. */
 /* func_801D51D0 */
-MATCH static void Fairy_RollWordPhrase(void) {
+MATCH void Fairy_RollWordPhrase(void) {
     u8* src;
     s32 i;
     s32 row;
@@ -1456,7 +1456,7 @@ MATCH static void Fairy_RollWordPhrase(void) {
 }
 
 /* func_801D5788 */
-MATCH static void Fairy_RevealWordPhrase(void) {
+MATCH void Fairy_RevealWordPhrase(void) {
     POLY_G4* g4;
     TILE*    tile;
     s32      c;
@@ -1503,7 +1503,7 @@ MATCH static void Fairy_RevealWordPhrase(void) {
 }
 
 /* func_801D5924 */
-MATCH static void Fairy_WaitWordPhraseKey(void) {
+MATCH void Fairy_WaitWordPhraseKey(void) {
     Fairy_DrawWordPhrase();
     if (g_PadStates[0].pressed != 0) {
         UI_ModeSet(UI_MODE_FADE_OUT);
@@ -1512,7 +1512,7 @@ MATCH static void Fairy_WaitWordPhraseKey(void) {
 }
 
 /* func_801D5978 */
-MATCH static void Fairy_RestoreWordPhraseBGM(void) {
+MATCH void Fairy_RestoreWordPhraseBGM(void) {
     s32 offset;
 
     if (WINDOW_EFFECT_IDLE()) {
@@ -1532,7 +1532,7 @@ MATCH static void Fairy_RestoreWordPhraseBGM(void) {
 }
 
 /* func_801D5A48 */
-MATCH static void Fairy_EndWordPhraseMessage(void) {
+MATCH void Fairy_EndWordPhraseMessage(void) {
     if (WINDOW_EFFECT_IDLE()) {
         MESSAGE_START_WAIT(MSG_AREA175_CANNOT_HELP);
         D_801F294D = 0;
@@ -1609,7 +1609,7 @@ MATCH static void Fairy_UpdateNickname(void) {
 }
 
 /* func_801D5D98 */
-MATCH static void Fairy_StartEventMessage(void) {
+MATCH void Fairy_StartEventMessage(void) {
     u8* state = &g_GameStateIndex;
 
     if (*state != GAME_REQUEST_MESSAGE) {
@@ -1620,12 +1620,12 @@ MATCH static void Fairy_StartEventMessage(void) {
 }
 
 /* func_801D5DF4 */
-MATCH static void Fairy_UpdateNameFairy(void) {
+MATCH void Fairy_UpdateNameFairy(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event3Step1StepHandlers, D_801F294D);
 }
 
 /* func_801D5E30 */
-MATCH static void Fairy_Confirm(void) {
+MATCH void Fairy_Confirm(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
         g_Commu02Tick          = 4;
@@ -1636,7 +1636,7 @@ MATCH static void Fairy_Confirm(void) {
 }
 
 /* func_801D5E94 */
-MATCH static void Fairy_NameFairySlideIn(void) {
+MATCH void Fairy_NameFairySlideIn(void) {
     s8 count;
     u8 check;
 
@@ -1652,7 +1652,7 @@ MATCH static void Fairy_NameFairySlideIn(void) {
 }
 
 /* func_801D5F7C */
-MATCH static void Fairy_NameFairyPick(void) {
+MATCH void Fairy_NameFairyPick(void) {
     s32 pressed;
 
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
@@ -1687,7 +1687,7 @@ MATCH static void Fairy_NameFairyPick(void) {
 }
 
 /* func_801D6124 */
-MATCH static void Fairy_NameFairyAsk(void) {
+MATCH void Fairy_NameFairyAsk(void) {
     u16 cue;
 
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
@@ -1722,7 +1722,7 @@ MATCH static void Fairy_NameFairyAsk(void) {
 }
 
 /* func_801D62C8 */
-MATCH static void Fairy_NameFairySlideOut(void) {
+MATCH void Fairy_NameFairySlideOut(void) {
     s8 step;
 
     step          = g_Commu02Tick + 1;
@@ -1737,7 +1737,7 @@ MATCH static void Fairy_NameFairySlideOut(void) {
 }
 
 /* func_801D6390 */
-MATCH static void Fairy_NameFairyWaitPickAnswer(void) {
+MATCH void Fairy_NameFairyWaitPickAnswer(void) {
     u8 step;
 
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -1753,12 +1753,12 @@ MATCH static void Fairy_NameFairyWaitPickAnswer(void) {
 }
 
 /* func_801D640C */
-MATCH static void Fairy_UpdateNameFairyConfirm(void) {
+MATCH void Fairy_UpdateNameFairyConfirm(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event3Step1Sub6StepHandlers, D_801F294E);
 }
 
 /* func_801D6448 */
-MATCH static void Fairy_NameFairyStartConfirm(void) {
+MATCH void Fairy_NameFairyStartConfirm(void) {
     s32 i;
 
     Fairy_GenerateName();
@@ -1771,7 +1771,7 @@ MATCH static void Fairy_NameFairyStartConfirm(void) {
 }
 
 /* func_801D64E0 */
-MATCH static void Fairy_NameFairyWaitConfirm(void) {
+MATCH void Fairy_NameFairyWaitConfirm(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         if (D_801F2945 != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
@@ -1785,7 +1785,7 @@ MATCH static void Fairy_NameFairyWaitConfirm(void) {
 }
 
 /* func_801D6574 */
-MATCH static void Fairy_NameFairyApplyGenerated(void) {
+MATCH void Fairy_NameFairyApplyGenerated(void) {
     g_Commu02Tick = g_Commu02Tick + 1;
     Fairy_DrawFairyBox(0x44 - ((u8)g_Commu02Tick * 0x1E), 0x32, Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, 0);
     if ((u8)g_Commu02Tick == 4) {
@@ -1794,12 +1794,12 @@ MATCH static void Fairy_NameFairyApplyGenerated(void) {
 }
 
 /* func_801D65F8 */
-MATCH static void Fairy_UpdateNameFairyEntry(void) {
+MATCH void Fairy_UpdateNameFairyEntry(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event3Step1Sub7StepHandlers, D_801F294E);
 }
 
 /* func_801D6634 */
-MATCH static void Fairy_NameFairyEntrySlideIn(void) {
+MATCH void Fairy_NameFairyEntrySlideIn(void) {
     s32 i;
     u8* dest;
     u8(*tbl)[5];
@@ -1831,7 +1831,7 @@ MATCH static void Fairy_NameFairyEntrySlideIn(void) {
 }
 
 /* func_801D67F0 */
-MATCH static void Fairy_NameFairyEntryEdit(void) {
+MATCH void Fairy_NameFairyEntryEdit(void) {
     Fairy_DrawFairyBox(0x44, 0x32, Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, 1);
     UI_CursorDrawName((g_NameEntryPosition * 8) + 0x4A, 0x42, 8, 0);
     Fairy_DrawStatLegend(g_NameEntryPage, 0xB0, 0x2B);
@@ -1841,7 +1841,7 @@ MATCH static void Fairy_NameFairyEntryEdit(void) {
 }
 
 /* func_801D68AC */
-MATCH static void Fairy_NameFairyEntrySlideOut(void) {
+MATCH void Fairy_NameFairyEntrySlideOut(void) {
     s32 i;
 
     g_Commu02Tick = g_Commu02Tick + 1;
@@ -1871,7 +1871,7 @@ MATCH static void Fairy_NameFairyEntrySlideOut(void) {
 }
 
 /* func_801D6AC8 */
-MATCH static void Fairy_NameFairyWaitLike(void) {
+MATCH void Fairy_NameFairyWaitLike(void) {
     Fairy_DrawFairyBox(0x44, 0x32, Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, 1);
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         if (D_801F2945 == 0) {
@@ -1885,7 +1885,7 @@ MATCH static void Fairy_NameFairyWaitLike(void) {
 }
 
 /* func_801D6B60 */
-MATCH static void Fairy_NameFairyApplyEntered(void) {
+MATCH void Fairy_NameFairyApplyEntered(void) {
     g_Commu02Tick = g_Commu02Tick + 1;
     Fairy_DrawFairyBox(0x44 - ((u8)g_Commu02Tick * 0x1E), 0x32, Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, 1);
     if ((u8)g_Commu02Tick == 4) {
@@ -1894,7 +1894,7 @@ MATCH static void Fairy_NameFairyApplyEntered(void) {
 }
 
 /* func_801D6BE4 */
-MATCH static void Fairy_NameFairyQuit(void) {
+MATCH void Fairy_NameFairyQuit(void) {
     s8 step;
 
     step          = g_Commu02Tick + 1;
@@ -1910,12 +1910,12 @@ MATCH static void Fairy_NameFairyQuit(void) {
 }
 
 /* func_801D6CDC */
-MATCH static void Fairy_UpdateNameMember(void) {
+MATCH void Fairy_UpdateNameMember(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event3Step2StepHandlers, D_801F294D);
 }
 
 /* func_801D6D18 */
-MATCH static void Fairy_NameMemberSlideIn(void) {
+MATCH void Fairy_NameMemberSlideIn(void) {
     s32 drawn;
     u32 i;
     u8  step;
@@ -1940,7 +1940,7 @@ MATCH static void Fairy_NameMemberSlideIn(void) {
 }
 
 /* func_801D6E70 */
-MATCH static void Fairy_SelectMember(void) {
+MATCH void Fairy_SelectMember(void) {
     u16* pad;
     u16  pressed;
     u16  repeated;
@@ -1993,7 +1993,7 @@ MATCH static void Fairy_SelectMember(void) {
 }
 
 /* func_801D708C */
-MATCH static void Fairy_NameMemberAsk(void) {
+MATCH void Fairy_NameMemberAsk(void) {
     u16 cue;
 
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
@@ -2028,7 +2028,7 @@ MATCH static void Fairy_NameMemberAsk(void) {
 
 /* Slides the joined members apart: the picked one eases into its grid cell, the rest slide out to the sides. */
 /* func_801D7234 */
-MATCH static void Fairy_NameMemberSlideApart(void) {
+MATCH void Fairy_NameMemberSlideApart(void) {
     s32 drawn;
     s32 i;
     u8  step;
@@ -2064,7 +2064,7 @@ MATCH static void Fairy_NameMemberSlideApart(void) {
 }
 
 /* func_801D73F8 */
-MATCH static void Fairy_NameMemberWaitPickAnswer(void) {
+MATCH void Fairy_NameMemberWaitPickAnswer(void) {
     u8 step;
 
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -2080,12 +2080,12 @@ MATCH static void Fairy_NameMemberWaitPickAnswer(void) {
 }
 
 /* func_801D7474 */
-MATCH static void Fairy_UpdateNameMemberConfirm(void) {
+MATCH void Fairy_UpdateNameMemberConfirm(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event3Step2Sub6StepHandlers, D_801F294E);
 }
 
 /* func_801D74B0 */
-MATCH static void Fairy_NameMemberStartConfirm(void) {
+MATCH void Fairy_NameMemberStartConfirm(void) {
     s32 i;
 
     Fairy_GenerateName();
@@ -2098,7 +2098,7 @@ MATCH static void Fairy_NameMemberStartConfirm(void) {
 }
 
 /* func_801D7548 */
-MATCH static void Fairy_NameMemberWaitConfirm(void) {
+MATCH void Fairy_NameMemberWaitConfirm(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         if (D_801F2945 != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
@@ -2112,7 +2112,7 @@ MATCH static void Fairy_NameMemberWaitConfirm(void) {
 }
 
 /* func_801D75DC */
-MATCH static void Fairy_NameMemberApplyGenerated(void) {
+MATCH void Fairy_NameMemberApplyGenerated(void) {
     g_Commu02Tick = g_Commu02Tick + 1;
     Fairy_DrawMemberWindow(0x20 - ((u8)g_Commu02Tick * 0x28), 0x2B, Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK, 0);
     if ((u8)g_Commu02Tick == 4) {
@@ -2121,12 +2121,12 @@ MATCH static void Fairy_NameMemberApplyGenerated(void) {
 }
 
 /* func_801D7660 */
-MATCH static void Fairy_UpdateNameMemberEntry(void) {
+MATCH void Fairy_UpdateNameMemberEntry(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event3Step2Sub7StepHandlers, D_801F294E);
 }
 
 /* func_801D769C */
-MATCH static void Fairy_NameMemberEntrySlideIn(void) {
+MATCH void Fairy_NameMemberEntrySlideIn(void) {
     s32        i;
     u8*        dest;
     Character* chars;
@@ -2158,7 +2158,7 @@ MATCH static void Fairy_NameMemberEntrySlideIn(void) {
 }
 
 /* func_801D7878 */
-MATCH static void Fairy_NameMemberEntryEdit(void) {
+MATCH void Fairy_NameMemberEntryEdit(void) {
     Fairy_DrawMemberWindow(0x20, 0x2B, Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK, 1);
     UI_CursorDrawName((g_NameEntryPosition * 8) + 0x5B, 0x50, 8, 0);
     Fairy_DrawStatLegend(g_NameEntryPage, 0xB0, 0x2B);
@@ -2168,7 +2168,7 @@ MATCH static void Fairy_NameMemberEntryEdit(void) {
 }
 
 /* func_801D7934 */
-MATCH static void Fairy_NameMemberEntrySlideOut(void) {
+MATCH void Fairy_NameMemberEntrySlideOut(void) {
     s32 i;
 
     g_Commu02Tick = g_Commu02Tick + 1;
@@ -2198,7 +2198,7 @@ MATCH static void Fairy_NameMemberEntrySlideOut(void) {
 }
 
 /* func_801D7B50 */
-MATCH static void Fairy_NameMemberWaitLike(void) {
+MATCH void Fairy_NameMemberWaitLike(void) {
     Fairy_DrawMemberWindow(0x20, 0x2B, Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK, 1);
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         if (D_801F2945 == 0) {
@@ -2212,7 +2212,7 @@ MATCH static void Fairy_NameMemberWaitLike(void) {
 }
 
 /* func_801D7BE8 */
-MATCH static void Fairy_NameMemberApplyEntered(void) {
+MATCH void Fairy_NameMemberApplyEntered(void) {
     g_Commu02Tick = g_Commu02Tick + 1;
     Fairy_DrawMemberWindow(0x20 - ((u8)g_Commu02Tick * 0x1E), 0x2B, Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK, 1);
     if ((u8)g_Commu02Tick == 4) {
@@ -2221,7 +2221,7 @@ MATCH static void Fairy_NameMemberApplyEntered(void) {
 }
 
 /* func_801D7C6C */
-MATCH static void Fairy_NameMemberSlideOutBye(void) {
+MATCH void Fairy_NameMemberSlideOutBye(void) {
     s32 drawn;
     u32 i;
     u8  step;
@@ -2248,7 +2248,7 @@ MATCH static void Fairy_NameMemberSlideOutBye(void) {
 }
 
 /* func_801D7DD4 */
-MATCH static void Fairy_StartEndMessage(void) {
+MATCH void Fairy_StartEndMessage(void) {
     u8* state = &g_GameStateIndex;
 
     if (*state != GAME_REQUEST_MESSAGE && D_801F294D == 0) {
@@ -2258,7 +2258,7 @@ MATCH static void Fairy_StartEndMessage(void) {
 }
 
 /* func_801D7E30 */
-MATCH static void Fairy_EndCommuScene_801D7E30(void) {
+MATCH void Fairy_EndCommuScene_801D7E30(void) {
     COMMU_ADVANCE_STEP();
 }
 

@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x18
@@ -16,9 +16,5 @@ segments:
     subsegments:
       - [0x18, .rodata, elemental_strike]
       - [0x28, c, elemental_strike]
-      - [0x1210, bin, D_801EFE10]
-      - [0x1234, bin, g_BMagicElementalStrikePlaceStepHandlers]
-      - [0x1240, bin, g_BMagicElementalStrikeHitCues]
-      - [0x1258, bin, g_BMagicEffectModeHandlers]
-      - [0x1260, bin, BMagic_StepHandlers]
+      - [0x1210, .data, overlay_data]
   - [0x126C]

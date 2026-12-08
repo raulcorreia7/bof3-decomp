@@ -14,4 +14,11 @@ void Effect_CountDownTickerAndStep(void);
 void Effect_CountUpAndStep(void);
 void Effect_NextStepOnLastTick(void);
 
+void BMagic_BarrierStart(void);
+void BMagic_BarrierTint(void);
+void Effect_BrightenPalette(void);
+void BMagic_BarrierWaitRings(void);
+void BMagic_BarrierFade(void);
+void Effect_PlayOnIdleTick(void);
+
 #endif

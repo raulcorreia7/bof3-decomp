@@ -55,4 +55,28 @@ extern u8 D_801F58D2;
 
 extern u8 D_801F58D3;
 
+void Area_AnswerForemanStartTest(void);
+void Area_AnswerForemanReady(void);
+void func_801F317C(void);
+void Area_StartEvent30(void);
+void Area_MarkActorSlot(void);
+void Area_MarkActorSlot_801F321C(void);
+void Area_ShowSlotEffects(void);
+void func_801F32C8(void);
+void Area_SpawnFiveActors(void);
+void Area_RunSubStep(void);
+void func_801F3530(void);
+void Area_RunSubStep_801F35F4(void);
+void func_801F36DC(void);
+void Area_DoNothing_801F4FCC(void);
+void func_801F3414(void);
+void func_801F346C(void);
+void func_801F3638(void);
+void func_801F3680(void);
+void Area_DoNothing(void);
+void Area_DealPhase(void);
+void Area_ContestPhasePlay(void);
+void Area_ContestPhaseMissed(void);
+void Area_ContestPhaseReached(void);
+
 #endif

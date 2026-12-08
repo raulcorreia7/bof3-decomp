@@ -26,7 +26,7 @@ typedef SparkParticle SceneSparkPool[SCENE_SPARK_COUNT];
 /* D_801FE434 */
 
 /* D_801FE474 */
-extern u8 g_SceneTriggerCells;
+extern u8 g_SceneTriggerCells[];
 /* D_801FE4BC */
 extern s8 (*g_SceneTriggerHandlers[])(void);
 /* D_801FE554 */
@@ -37,4 +37,83 @@ void Scene_ModeRun(void);
 /* func_801F790C */
 void Scene_ModeStart(void);
 
+void Scene_SparkInit(void);
+void Scene_SparkUpdate(void);
+void Scene_DispatchActor(Actor* entity);
+s8   Scene_Scenario9TestStepTrigger(s32 x, s32 y);
+s32  Scene_CheckNever(void);
+s8   Scene_Scenario9TestCellTrigger(s32 x, s32 y);
+void Scene_ModeIdle(void);
+void Scene_RunEygnockRoad(void);
+void Scene_RunPlantArrival(void);
+void Scene_RunYggdrasilMeet(void);
+void Scene_RunPlantSwitches(void);
+void Scene_RunPlantTalk(void);
+void Scene_RunFactoryConsoles(void);
+void Scene_RunFactoryRooms(void);
+void Scene_RunFactorySlug(void);
+void Scene_RunFactoryBoss(void);
+void Scene_RunCastleTalk(void);
+void Scene_RunAngelTower(void);
+void Scene_ModeIdle_801FC588(void);
+void Scene_ModeIdle_801FC5DC(void);
+void Scene_RunPlantCamp(void);
+void Scene_RunWyndiaEscape(void);
+void Scene_RunRhapalaGate(void);
+void Scene_ModeIdle_801FC624(void);
+void Scene_BeginPlantTalk(void);
+void Scene_BeginPlantPrompt(void);
+void Scene_BeginPlantSwitch(void);
+void Scene_BeginCastleTalk(void);
+void Scene_SkipCastleTalk(void);
+void Scene_ClearTriggerActor(void);
+void Scene_UnlockSecondConsole(void);
+void Scene_BeginFactoryRest(void);
+void Scene_UnlockThirdConsole(void);
+void Scene_MarkFactoryEvent(void);
+void Scene_UnlockFourthConsole(void);
+void Scene_ModeIdle_801FC870(void);
+void Scene_BeginWyndiaIntro(void);
+void Scene_BeginCastleArrival(void);
+void Scene_BeginCastleMeeting(void);
+s32  Scene_CheckFirstConsole(void);
+s32  Scene_CheckSecondConsole(void);
+s32  Scene_CheckThirdConsole(void);
+s32  Scene_CheckFourthConsole(void);
+s32  Scene_CheckUpperDoor(void);
+s32  Scene_CheckLowerDoor(void);
+s32  Scene_ReadFirstTerminal(void);
+s32  Scene_ReadSecondTerminal(void);
+s32  Scene_ReadThirdTerminal(void);
+s32  Scene_ReadFourthTerminal(void);
+s32  Scene_ReadFifthTerminal(void);
+s32  Scene_TogglePowerSwitch(void);
+s32  Scene_CheckFactoryExit(void);
+s32  Scene_CheckReiLock(void);
+void Scene_JoinAdultNinaWithGarr(void);
+void Scene_JoinGarrWithAdultNina(void);
+void Scene_JoinAdultNinaMomo(void);
+void Scene_JoinMomo(void);
+void Scene_JoinAdultNina(void);
+void Party_JoinPeco(void);
+void Scene_JoinMomoPeco(void);
+void Scene_JoinPeco(void);
+void Scene_JoinMomoWithPeco(void);
+void Scene_RebuildRyuGarrParty(void);
+void Scene_JoinAdultNinaWithRei(void);
+void Scene_JoinReiAdultNina(void);
+void Scene_JoinReiWithAdultNina(void);
+void Scene_JoinRyuAdult(void);
+void Scene_RemoveRei(void);
+void Scene_RemoveReiGarr(void);
+void Scene_RemoveGarr(void);
+void Scene_RemoveGarrAdultNina(void);
+void Scene_RemoveReiAdultNina(void);
+void Scene_RemoveAdultNina(void);
+void Scene_StashPartyExceptRyuAdult(void);
+void Scene_RemoveMomo(void);
+void Scene_RemovePeco(void);
+void Scene_RemoveRyuAdult(void);
+
+void Scene_RunFrame(void);
 #endif

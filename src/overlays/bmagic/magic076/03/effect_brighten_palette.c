@@ -145,7 +145,7 @@ MATCH void BMagic_ReviveSlotUpdate(void) {
 #include "overlays/bmagic/shared/Effect_DrawRings.inc.c"
 
 /* func_801EFA60 */
-MATCH static void BMagic_ReviveSparkLaunch(void) {
+MATCH void BMagic_ReviveSparkLaunch(void) {
     s16* angle;
     s32  speed;
     u8   count;

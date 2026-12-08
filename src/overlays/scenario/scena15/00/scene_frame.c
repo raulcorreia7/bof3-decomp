@@ -988,7 +988,7 @@ MATCH static void Scene_BandDrawGlow(WorldPos* pos, s32* vx) {
 #include "overlays/scenario/shared/Scene_RunFrame.inc.c"
 
 /* func_801FA6BC */
-static void Scene_BeginSampleFight(u8 point);
+void Scene_BeginSampleFight(u8 point);
 
 /* func_801F9CE8 */
 MATCH void Scene_ModeStart(void) {
@@ -1150,7 +1150,7 @@ MATCH void Scene_ModeEnterArea(void) {
 }
 
 /* func_801FA6BC */
-MATCH static void Scene_BeginSampleFight(u8 point) {
+MATCH void Scene_BeginSampleFight(u8 point) {
     u8  slot;
     s32 row;
     s32 x;

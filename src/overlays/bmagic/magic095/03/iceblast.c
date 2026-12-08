@@ -19,7 +19,7 @@ MATCH static void BMagic_IceblastTask(void) {
 }
 
 /* func_801EEC9C */
-MATCH static void BMagic_IceblastStart(void) {
+MATCH void BMagic_IceblastStart(void) {
     PartyMember* actor;
     s8*          jitter;
     u8           slot;
@@ -58,7 +58,7 @@ MATCH static void BMagic_IceblastStart(void) {
 }
 
 /* func_801EEE60 */
-MATCH static void BMagic_IceblastChill(void) {
+MATCH void BMagic_IceblastChill(void) {
     u32          slot;
     PartyMember* battler;
     s32          timer;
@@ -83,7 +83,7 @@ MATCH static void BMagic_IceblastChill(void) {
 }
 
 /* func_801EEF64 */
-MATCH static void BMagic_IceblastRise(void) {
+MATCH void BMagic_IceblastRise(void) {
     u8 counter;
 
     BMagic_IceblastDrawSpires();
@@ -100,7 +100,7 @@ MATCH static void BMagic_IceblastRise(void) {
 }
 
 /* func_801EEFFC */
-MATCH static void BMagic_IceblastSink(void) {
+MATCH void BMagic_IceblastSink(void) {
     u8 timer;
 
     BMagic_IceblastDrawSpires();
@@ -114,7 +114,7 @@ MATCH static void BMagic_IceblastSink(void) {
 }
 
 /* func_801EF070 */
-MATCH static void BMagic_IceblastEnd(void) {
+MATCH void BMagic_IceblastEnd(void) {
     u8           timer;
     u32          slot;
     u8*          selector;

@@ -11,7 +11,7 @@ static void func_801F33D4(s32 size);
 static void Area_TidalCavesInnerStartEvent(s32 state);
 
 /* func_801F2C8C */
-MATCH static void Area_TidalCavesInnerRingStart(void) {
+MATCH void Area_TidalCavesInnerRingStart(void) {
     Actor* actor;
 
     actor           = SELF(Actor);
@@ -19,7 +19,7 @@ MATCH static void Area_TidalCavesInnerRingStart(void) {
     actor->header.step++;
 }
 
-MATCH static void func_801F2CB4(void) {
+MATCH void func_801F2CB4(void) {
     Actor* work;
 
     if (g_AreaSceneMode == 1) {
@@ -31,7 +31,7 @@ MATCH static void func_801F2CB4(void) {
 }
 
 /* func_801F2D0C */
-MATCH static void Area_TidalCavesInnerRingTurn(void) {
+MATCH void Area_TidalCavesInnerRingTurn(void) {
     func_801F2F38(SELF(Actor)->timer >= 12, D_801F3E90[SELF(Actor)->timer] << 4);
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 16U) {
@@ -46,7 +46,7 @@ MATCH static void Area_TidalCavesInnerRingTurn(void) {
 }
 
 /* func_801F2DDC */
-MATCH static void Area_TidalCavesInnerRingHold(void) {
+MATCH void Area_TidalCavesInnerRingHold(void) {
     if (SELF(Actor)->timer != 0) {
         func_801F2F38(1, D_801F3E90[SELF(Actor)->timer] << 4);
         SELF(Actor)->timer += 1;
@@ -252,7 +252,7 @@ MATCH static void func_801F33D4(s32 size) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_SCENE_BACK, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256));
 }
 
-MATCH static void func_801F38E8(void) {
+MATCH void func_801F38E8(void) {
     ((Actor*)g_CurrentActor)->interaction_flags &= 0xFEu;
 
     if (g_CharSlot[g_Game.members[0].chr.character_id] == 0) {
@@ -262,7 +262,7 @@ MATCH static void func_801F38E8(void) {
 }
 
 /* func_801F3940 */
-MATCH static void Area_PlaceByFlags(void) {
+MATCH void Area_PlaceByFlags(void) {
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 81)) {
         SELF(Actor)->pos.x.fixed = 0x128000;
         SELF(Actor)->pos.y.fixed = 0xB8000;
@@ -288,7 +288,7 @@ MATCH static void Area_PlaceByFlags(void) {
 }
 
 /* func_801F3A60 */
-MATCH static void Area_PlaceByFlagPair(void) {
+MATCH void Area_PlaceByFlagPair(void) {
     s16 odd;
     s32 row;
 

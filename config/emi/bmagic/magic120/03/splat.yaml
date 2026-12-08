@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x10
@@ -15,11 +15,7 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x10, c, whelp_breath]
-      - [0x20A8, bin, g_BMagicEffectModeHandlers]
+      - [0x20A8, .data, overlay_data]
       - [0x20B0, .data, whelp_breath]
-      - [0x20E4, bin, g_BMagicWhelpBreathPuffOffsets]
-      - [0x20E8, bin, D_801F0CE8]
-      - [0x20EC, bin, D_801F0CEC]
-      - [0x2108, bin, g_BMagicWhelpBreathShadePhases]
-      - [0x210C, bin, g_BMagicWhelpBreathPuffAges]
+      - [0x20E4, .data, overlay_data_2]
   - [0x2114]

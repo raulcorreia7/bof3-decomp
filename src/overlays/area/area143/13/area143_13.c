@@ -359,7 +359,7 @@ MATCH static void Area_DragnierSurfaceDrawRing(s32 height, s32 y, s32 flag) {
 }
 
 /* func_801F3988 */
-MATCH static void Area_AnswerMasterTeachReady(void) {
+MATCH void Area_AnswerMasterTeachReady(void) {
     s32 message;
 
     if (g_UIMessageChoice != 0) {
@@ -376,32 +376,32 @@ MATCH static void Area_AnswerMasterTeachReady(void) {
 
 /* Area_AnswerMasterSubStep3 */
 /* func_801F39E4 */
-MATCH static void Area_AnswerMasterSubStep3(void) {
+MATCH void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* Area_AnswerMasterSubStep5 */
 /* func_801F3A14 */
-MATCH static void Area_AnswerMasterSubStep5(void) {
+MATCH void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
 /* func_801F3A44 */
-MATCH static void Area_AnswerMasterFarewell(void) {
+MATCH void Area_AnswerMasterFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA143_MASTER_FAREWELL);
 }
 
 /* func_801F3A88 */
-MATCH static void Area_AnswerMasterFarewell_801F3A88(void) {
+MATCH void Area_AnswerMasterFarewell_801F3A88(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA143_MASTER_FAREWELL);
 }
 
 /* func_801F3ACC */
-MATCH static void UI_MessageAnswerSelect(void) {
+MATCH void UI_MessageAnswerSelect(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0x4A, 0x49);
 }
 
-MATCH static void func_801F3AF4(void) {
+MATCH void func_801F3AF4(void) {
     Actor* work;
 
     if (g_UIMessageChoice == 0) {

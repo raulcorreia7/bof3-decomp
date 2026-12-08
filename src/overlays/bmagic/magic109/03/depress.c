@@ -6,7 +6,7 @@
 static void BMagic_SwirlDraw(s32 twist);
 
 /* func_801EEC80 */
-MATCH static void BMagic_SwirlStart(void) {
+MATCH void BMagic_SwirlStart(void) {
     RECT          rect;
     Magic109Task* work;
 
@@ -42,7 +42,7 @@ MATCH static void BMagic_SwirlStart(void) {
 }
 
 /* func_801EEEAC */
-MATCH static void BMagic_SwirlGrow(void) {
+MATCH void BMagic_SwirlGrow(void) {
     u8 radius;
 
     radius                     = SELF(Magic109Task)->radius + BMAGIC_SWIRL_RADIUS_STEP;
@@ -55,7 +55,7 @@ MATCH static void BMagic_SwirlGrow(void) {
 }
 
 /* func_801EEF30 */
-MATCH static void BMagic_SwirlHold(void) {
+MATCH void BMagic_SwirlHold(void) {
     s32 twist;
     u8  timer;
 
@@ -82,7 +82,7 @@ MATCH static void BMagic_SwirlHold(void) {
 }
 
 /* func_801EF008 */
-MATCH static void BMagic_SwirlShrink(void) {
+MATCH void BMagic_SwirlShrink(void) {
     u8  radius;
     s32 twist;
 

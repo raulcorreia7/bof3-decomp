@@ -416,7 +416,7 @@ MATCH static void Area_CellPaletteFlash(void) {
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
 /* func_801F403C */
-MATCH static void Area_AdvanceActorStepOp(void) {
+MATCH void Area_AdvanceActorStepOp(void) {
     Actor* actor;
 
     actor = SELF(Actor);
@@ -424,7 +424,7 @@ MATCH static void Area_AdvanceActorStepOp(void) {
 }
 
 /* func_801F405C */
-MATCH static void Area_ExpandQuadRun(void) {
+MATCH void Area_ExpandQuadRun(void) {
     u8 frame;
 
     if (*g_ScriptVars == 0xE) {
@@ -440,14 +440,14 @@ MATCH static void Area_ExpandQuadRun(void) {
 }
 
 /* func_801F4108 */
-MATCH static void Area_AdvanceActorStepOp_801F4108(void) {
+MATCH void Area_AdvanceActorStepOp_801F4108(void) {
     Actor* actor;
 
     actor = SELF(Actor);
     actor->header.step++;
 }
 
-MATCH static void func_801F4128(void) {
+MATCH void func_801F4128(void) {
     if (g_ScriptVars[0] == 0x1C) {
         g_AreaSceneMode = 0;
         Actor_Clear();
@@ -477,7 +477,7 @@ MATCH static void Area_DrawExpandQuad(s32 step, s32 shade) {
 }
 
 /* func_801F4298 */
-MATCH static void Area_ChoiceSetStoryFlag(void) {
+MATCH void Area_ChoiceSetStoryFlag(void) {
     u8* flags;
     u8  flag;
 
@@ -513,7 +513,7 @@ block_5:
 #include "overlays/area/shared/UI_MessageClear.inc.c"
 
 /* func_801F43A4 */
-MATCH static void Area_ClearScriptVar1Pair0(void) {
+MATCH void Area_ClearScriptVar1Pair0(void) {
     u8* state;
 
     state = &g_ScriptVars[1];
@@ -521,7 +521,7 @@ MATCH static void Area_ClearScriptVar1Pair0(void) {
 }
 
 /* func_801F43C0 */
-MATCH static void Area_ClearScriptVar1Pair1(void) {
+MATCH void Area_ClearScriptVar1Pair1(void) {
     u8* state;
 
     state = &g_ScriptVars[1];
@@ -529,7 +529,7 @@ MATCH static void Area_ClearScriptVar1Pair1(void) {
 }
 
 /* func_801F43DC */
-MATCH static void Area_ClearScriptVar1Pair2(void) {
+MATCH void Area_ClearScriptVar1Pair2(void) {
     u8* state;
 
     state = &g_ScriptVars[1];
@@ -537,7 +537,7 @@ MATCH static void Area_ClearScriptVar1Pair2(void) {
 }
 
 /* func_801F43F8 */
-MATCH static void Area_ClearScriptVar1Pair3(void) {
+MATCH void Area_ClearScriptVar1Pair3(void) {
     u8* state;
 
     state = &g_ScriptVars[1];
@@ -547,7 +547,7 @@ MATCH static void Area_ClearScriptVar1Pair3(void) {
 /* Steps the scene event the party leader's answer picks: the cell table row the leader's facing and
  * cell select chooses the branch, the party cells build the scene run and the actor step follows. */
 /* func_801F4414 */
-MATCH static void Area_ZombieDragonPlaceScene(void) {
+MATCH void Area_ZombieDragonPlaceScene(void) {
     u8  facing;
     u8  index;
     u8  i;
@@ -657,14 +657,14 @@ MATCH static void Area_ZombieDragonPlaceScene(void) {
 /* Area_PlaceActor */
 /* Area_PlaceActor */
 /* func_801F4918 */
-MATCH static void Area_PlaceActor(void) {
+MATCH void Area_PlaceActor(void) {
     AREA_PLACE_ACTOR(D_801F637C);
 }
 
 /* Area_PlaceActor_801F4998 */
 /* Area_PlaceActor_801F4998 */
 /* func_801F4998 */
-MATCH static void Area_PlaceActor_801F4998(void) {
+MATCH void Area_PlaceActor_801F4998(void) {
     AREA_PLACE_ACTOR(D_801F63A0);
 }
 
@@ -679,7 +679,7 @@ MATCH void Area_PickScriptByFlags(void) {
 }
 
 /* func_801F4A98 */
-MATCH static void Area_SetFlagForSlot5Leader(void) {
+MATCH void Area_SetFlagForSlot5Leader(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if (g_CharSlot[g_Game.members[0].chr.character_id] == 5) {
         SYS_SetFlag(g_SaveData.scene_event_flags, 48U);
@@ -752,14 +752,14 @@ MATCH s32 func_801F4C28(void) {
 }
 
 /* func_801F4D60 */
-MATCH static void Area_ReserveActorSlot(void) {
+MATCH void Area_ReserveActorSlot(void) {
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
     if (SELF(Actor)->param.actor_slot == GAME_NONE) {
         g_ScriptState->cursor -= 2;
     }
 }
 
-MATCH static void func_801F4DC8(void) {
+MATCH void func_801F4DC8(void) {
     SpawnedActor* slot;
     u8            index;
 
@@ -778,7 +778,7 @@ MATCH static void func_801F4DC8(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH static void func_801F4E9C(void) {
+MATCH void func_801F4E9C(void) {
     Actor* actor;
 
     actor = SELF(Actor);
@@ -786,17 +786,17 @@ MATCH static void func_801F4E9C(void) {
 }
 
 /* func_801F4EBC */
-MATCH static void Area_PauseBGM(void) {
+MATCH void Area_PauseBGM(void) {
     SND_BGMPause(g_SaveData.snd_bgm_id);
 }
 
 /* func_801F4EE4 */
-MATCH static void Area_ResumeBGM(void) {
+MATCH void Area_ResumeBGM(void) {
     SND_BGMResume(g_SaveData.snd_bgm_id);
 }
 
 /* func_801F4F0C */
-MATCH static void Area_ScriptWaitLowerCells(void) {
+MATCH void Area_ScriptWaitLowerCells(void) {
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
         Area_SetCellsRaised(0);
     } else {
@@ -969,7 +969,7 @@ MATCH static void Area_SetCellsRaised(u8 raise) {
 }
 
 /* func_801F56E0 */
-MATCH static void Area_DoNothing(void) {
+MATCH void Area_DoNothing(void) {
 }
 
 /* D_801F56E8 */

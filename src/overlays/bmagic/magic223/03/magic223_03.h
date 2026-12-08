@@ -37,4 +37,8 @@ void BMagic_TempestGustStep(void);
 /* func_801EF3C0 */
 void BMagic_TempestGustUpdate(void);
 
+void BMagic_TempestStart(void);
+void Effect_RequestTargetOnTimerZero(void);
+void BMagic_TempestEnd(void);
+
 #endif

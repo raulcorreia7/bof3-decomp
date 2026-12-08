@@ -98,4 +98,6 @@ void BMagic_KaiserBreathSparkEnd(void);
 void BMagic_KaiserBreathSparkGrow(void);
 void BMagic_KaiserBreathSparkStart(void);
 
+void BMagic_KaiserBreathRingsEnd(void);
+
 #endif

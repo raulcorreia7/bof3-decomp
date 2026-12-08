@@ -20,5 +20,5 @@ segments:
       - [0x51C, c, area_advance_countdown]
       - [0x9D8, c, area_lift_beam]
       - [0x23C4, .data, area_lift_beam]
-      - [0x356C, bin, g_PartyTrailStep]
+      - [0x356C, .data, overlay_data]
   - [0x35C0]

@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x18
@@ -15,6 +15,6 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x18, c, iceblast]
-      - [0x1A2C, bin, D_801F062C]
+      - [0x1A2C, .data, overlay_data]
       - [0x1A54, .data, iceblast]
   - [0x1A98]

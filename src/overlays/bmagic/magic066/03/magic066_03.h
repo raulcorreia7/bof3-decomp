@@ -9,4 +9,11 @@
 extern Vec3S32 D_801F008C[];
 extern u8      D_801F00B0[];
 
+void BMagic_TsunamiStart(void);
+void BMagic_TsunamiRings(void);
+void Effect_PlayOnIdleTick(void);
+void BMagic_TsunamiRingsStart(void);
+void BMagic_TsunamiRingsGrow(void);
+void BMagic_TsunamiRingsEnd(void);
+
 #endif

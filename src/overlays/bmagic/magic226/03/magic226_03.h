@@ -44,4 +44,7 @@ void BMagic_MeteorStrikeUpdate(void);
 /* func_801EFD84 */
 void BMagic_MeteorStrikeSlotUpdate(void);
 
+void BMagic_MeteorStrikeInit(void);
+void Effect_RequestTargetOnTimerZero(void);
+
 #endif

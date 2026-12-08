@@ -33,4 +33,13 @@ extern Vec2U16 g_BMagicIdentifyResistanceCells[6];
         SELF(PartyMember)->header.step++;             \
     }
 
+void BMagic_IdentifyStart(void);
+void BMagic_IdentifyWaitOpen(void);
+void BMagic_IdentifyShowTimed(void);
+void BMagic_IdentifyShowUntilInput(void);
+void BMagic_IdentifyEnd(void);
+void BMagic_IdentifyFadeStart(void);
+void BMagic_IdentifyFadeUp(void);
+void BMagic_IdentifyFadeDown(void);
+
 #endif

@@ -133,7 +133,7 @@ MATCH static void BMagic_IdentifyFadeUpdate(void) {
 }
 
 /* func_801F082C */
-MATCH static void BMagic_IdentifyFadeStart(void) {
+MATCH void BMagic_IdentifyFadeStart(void) {
     PartyMember** actor;
 
     actor = &g_Battle.selected_actor;
@@ -144,7 +144,7 @@ MATCH static void BMagic_IdentifyFadeStart(void) {
 }
 
 /* func_801F08B8 */
-MATCH static void BMagic_IdentifyFadeUp(void) {
+MATCH void BMagic_IdentifyFadeUp(void) {
     if (g_FrameCount & 1) {
         g_PaletteFades[SELF(PartyMember)->param.timer].offset.r += 1;
         g_PaletteFades[SELF(PartyMember)->param.timer].offset.g += 1;
@@ -156,7 +156,7 @@ MATCH static void BMagic_IdentifyFadeUp(void) {
 }
 
 /* func_801F09E0 */
-MATCH static void BMagic_IdentifyFadeDown(void) {
+MATCH void BMagic_IdentifyFadeDown(void) {
     if (g_FrameCount & 1) {
         g_PaletteFades[SELF(PartyMember)->param.timer].offset.r -= 1;
         g_PaletteFades[SELF(PartyMember)->param.timer].offset.g -= 1;

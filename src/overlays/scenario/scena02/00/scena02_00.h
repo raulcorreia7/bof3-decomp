@@ -11,7 +11,7 @@ extern u8                 g_PartySlotSelection[];
 /* D_801FE288 */
 extern Callback           g_SceneManorFrameHandlers[];
 /* D_801FE304 */
-extern SceneActorCallback g_SceneManorActorHandlers[66];
+extern SceneActorCallback g_SceneManorActorHandlers[];
 
 /* The party-in-range triggers of scenario_triggers.c: while g_GameCellType is 0, start Scene_ManorAreaPart2Begin when the party position (g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed) lies inside a window around g_Actors[actor_id]. Each macro is one window shape; the members differ only in the distances. */
 
@@ -108,5 +108,70 @@ extern u8 D_80146871;
 void Scene_StepCourtyardSwitch(void);
 /* func_801FD6FC */
 void Scene_ReturnMemberSkills(u8 character);
+
+void Scene_DispatchManorActor(Actor* record);
+s8   Scene_CheckManorStep(s32 x, s32 y);
+s32  Scene_CheckNever(void);
+void Scene_InitManorChapter(void);
+void Scene_ModeEnterArea(void);
+void Scene_ModeRun(void);
+void Scene_CheckCourtyardGuards(void);
+void Scene_ModeIdle(void);
+void Scene_RunManorApproach(void);
+void Scene_ModeIdle_801F8068(void);
+void Scene_RunWallInfiltration(void);
+void Scene_ShowManorBoundary(void);
+void Scene_RunCourtyardRetreat(void);
+void Scene_RunGuardCapture(void);
+void Scene_RunCourtyardGate(void);
+void Scene_RunManorEntry(void);
+void Scene_RunHallAmbush(void);
+void Scene_CedarWoodsHouseRun(void);
+void Scene_RunManorFight(void);
+void Scene_RunGalleryFight(void);
+void Scene_RunUpperFight(void);
+void Scene_ManorCutsceneRun(void);
+void Scene_ManorRoofRun(void);
+void Scene_RunMcneilHeist(void);
+void Scene_RunFarmReturn(void);
+void Scene_RunCabinAttack(void);
+void Scene_ModeIdle_801FB0E8(void);
+void Scene_RunBunyanRecovery(void);
+void Scene_ModeIdle_801FB2F8(void);
+void Scene_GrantManorZenny(void);
+void Scene_RunGuardBribe(void);
+void Scene_RunWalletEvent(void);
+void Scene_RunManorAlarm(void);
+void Scene_RunManorRest(void);
+void Scene_ModeIdle_801FD0C4(void);
+void Scene_BeginManorShop(void);
+void Scene_BeginWoodsShop(void);
+void Scene_ModeIdle_801FD15C(void);
+void Scene_BeginWallClimb(void);
+void Scene_BeginSideClimb(void);
+void Scene_FlagFirstSwitch(void);
+void Scene_FlagSecondSwitch(void);
+void Scene_MarkGuardSignal(void);
+void Scene_MarkManorHall(void);
+void Scene_MarkManorVault(void);
+void Scene_BeginGuardCapture(void);
+void Scene_BeginWoodsRest(void);
+void Scene_BeginWoodsSleep(void);
+void Scene_EnterCourtyardGate(void);
+void Scene_ManorCutsceneBegin(void);
+void Scene_OpenRoofHatch(void);
+void Scene_BeginFarmReturn(void);
+void Scene_ModeIdle_801FD4E4(void);
+void Scene_BeginManorCamp(void);
+void Scene_OpenManorShop(void);
+void Scene_BeginManorZenny(void);
+void Scene_ReturnManorWallet(void);
+void Scene_TakeManorWallet(void);
+void Scene_MarkAlarmCleared(void);
+void Scene_DistractManorGuard(void);
+void Scene_BeginManorRest(void);
+void Party_JoinRei(void);
+void Scene_RemoveRei(void);
+void Scene_RemoveReiTeepo(void);
 
 #endif

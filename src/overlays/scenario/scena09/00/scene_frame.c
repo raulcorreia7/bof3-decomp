@@ -13,7 +13,7 @@ static void Scene_SparkClear(void);
 static void Scene_SparkSpawn(void);
 
 /* func_801F73A0 */
-MATCH static void Scene_SparkInit(void) {
+MATCH void Scene_SparkInit(void) {
     Scene_SparkClear();
     Scene_SparkSpawn();
     SELF(Actor)->timer = 0xFF;
@@ -21,7 +21,7 @@ MATCH static void Scene_SparkInit(void) {
 }
 
 /* func_801F73F0 */
-MATCH static void Scene_SparkUpdate(void) {
+MATCH void Scene_SparkUpdate(void) {
     if (!(Scene_SparkStep() & BYTE_MASK)) {
         Actor_Clear();
     }
@@ -415,11 +415,11 @@ MATCH void Scene_ModeRun(void) {
 }
 
 /* func_801F8414 */
-MATCH static void Scene_ModeIdle(void) {
+MATCH void Scene_ModeIdle(void) {
 }
 
 /* func_801F841C */
-MATCH static void Scene_RunEygnockRoad(void) {
+MATCH void Scene_RunEygnockRoad(void) {
     u8* step = &g_ScenarioState.sub_step;
 
     switch (*step) {

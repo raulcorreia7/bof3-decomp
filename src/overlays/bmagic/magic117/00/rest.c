@@ -10,7 +10,7 @@ static const BMagicRestFadeStepHandlers g_BMagicRestTintStepHandlers;
 #include "overlays/bmagic/shared/BMagic_UpdateRingSteps.inc.c"
 
 /* func_801EEC90 */
-MATCH static void BMagic_RestTintSet(void) {
+MATCH void BMagic_RestTintSet(void) {
     PartyMember** actor;
 
     actor = &g_Battle.selected_actor;
@@ -33,7 +33,7 @@ MATCH void Effect_BrightenPalette(void) {
 }
 
 /* func_801EEE40 */
-MATCH static void BMagic_RestDim(void) {
+MATCH void BMagic_RestDim(void) {
     g_PaletteFades[SELF(PartyMember)->param.timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->param.timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->param.timer].offset.b--;

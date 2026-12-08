@@ -71,7 +71,7 @@ MATCH static void BMagic_FireblastInit(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF044 */
-MATCH static void BMagic_FireblastTargetUpdate(void) {
+MATCH void BMagic_FireblastTargetUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicFireblastTargetStepHandlers, BMagic_FireblastDrawShadow);
 }
 

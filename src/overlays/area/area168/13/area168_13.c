@@ -10,7 +10,7 @@ MATCH void Fishing_ShowLocation(void) {
 }
 
 /* func_801F2C7C */
-MATCH static void Area_MainHallBeamBlock(void) {
+MATCH void Area_MainHallBeamBlock(void) {
     u8 i;
 
     for (i = 0; i < 6; i++) {
@@ -20,7 +20,7 @@ MATCH static void Area_MainHallBeamBlock(void) {
 }
 
 /* func_801F2CE0 */
-MATCH static void Area_MainHallBeamDraw(void) {
+MATCH void Area_MainHallBeamDraw(void) {
     Actor* actor;
     u8     i;
     s32    z;
@@ -45,7 +45,7 @@ MATCH static void Area_MainHallBeamDraw(void) {
 }
 
 /* func_801F2DB4 */
-MATCH static void Area_MainHallBeamUnblock(void) {
+MATCH void Area_MainHallBeamUnblock(void) {
     u8 i;
 
     for (i = 0; i < 6; i++) {
@@ -117,7 +117,7 @@ MATCH static void Area_MainHallCellLiftUpdate(void) {
 #include "overlays/area/shared/func_801F2C48.inc.c"
 
 /* func_801F3424 */
-MATCH static void Area_MainHallCellLiftPlace(void) {
+MATCH void Area_MainHallCellLiftPlace(void) {
     Actor* work;
     Actor* cell;
     Actor* actor;

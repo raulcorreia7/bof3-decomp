@@ -21,4 +21,12 @@ void BMagic_FireWhipDrawRays(void);
 void       BMagic_FireWhipSetModelMatrix(void);
 extern u16 g_BattleEffectPalette[256];
 
+void BMagic_FireWhipStart(void);
+void BMagic_FireWhipWaitTimer(void);
+void BMagic_FireWhipWaitCount(void);
+void BMagic_FireWhipLaunch(void);
+void BMagic_FireWhipRaysHold(void);
+void BMagic_FireWhipCountdown(void);
+void Effect_WaitThenDamage(void);
+
 #endif

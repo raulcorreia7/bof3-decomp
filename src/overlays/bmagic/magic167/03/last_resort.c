@@ -5,7 +5,7 @@
 
 /* Copies the selected battler's pose into the effect. */
 /* func_801EEC94 */
-MATCH static void BMagic_LastResortStart(void) {
+MATCH void BMagic_LastResortStart(void) {
     PartyMember* battler;
     PartyMember* target;
     u32          first_slot;

@@ -322,7 +322,7 @@ MATCH static void Area_ToppleDrawTilted(s32 angle) {
 }
 
 /* func_801F3A48 */
-MATCH static void Area_AnswerSetupParty(void) {
+MATCH void Area_AnswerSetupParty(void) {
     s32 sel;
     u8  step;
 
@@ -339,7 +339,7 @@ MATCH static void Area_AnswerSetupParty(void) {
 }
 
 /* func_801F3AA0 */
-MATCH static void Area_AnswerSetupParty_801F3AA0(void) {
+MATCH void Area_AnswerSetupParty_801F3AA0(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
         Scene_SetupParty(3U);
@@ -354,7 +354,7 @@ MATCH static void Area_AnswerSetupParty_801F3AA0(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/UI_MessageClearRequest.inc.c"
 
-MATCH static void func_801F3B48(void) {
+MATCH void func_801F3B48(void) {
     s32 choice;
 
     choice                   = g_UIMessageChoice;
@@ -371,7 +371,7 @@ MATCH static void func_801F3B48(void) {
 /* Area_AnswerTradeItems */
 /* Area_AnswerTradeItems */
 /* func_801F3BCC */
-MATCH static void Area_AnswerTradeItems(void) {
+MATCH void Area_AnswerTradeItems(void) {
     u16 value;
 
     if (g_UIMessageChoice == 0) {
@@ -394,23 +394,23 @@ MATCH static void Area_AnswerTradeItems(void) {
 
 /* Area_RingSlotsStart */
 /* func_801F3CD4 */
-MATCH static void Area_AnswerMasterSubStep3(void) {
+MATCH void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* Area_StepSceneModes */
 /* func_801F3D04 */
-MATCH static void Area_AnswerMasterSubStep5(void) {
+MATCH void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
 /* func_801F3D34 */
-MATCH static void Area_AnswerComeAgain(void) {
+MATCH void Area_AnswerComeAgain(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA041_COME_AGAIN);
 }
 
 /* func_801F3D78 */
-MATCH static void Area_AnswerComeAgain_801F3D78(void) {
+MATCH void Area_AnswerComeAgain_801F3D78(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA041_COME_AGAIN);
 }
 
@@ -496,13 +496,13 @@ MATCH static void Area_TintUp(void) {
 }
 
 /* func_801F41F8 */
-MATCH static void Area_ClearCellCodes(void) {
+MATCH void Area_ClearCellCodes(void) {
     Area_CellSetCode(64, 40, 0);
     Area_CellSetCode(64, 39, 0);
 }
 
 /* func_801F4230 */
-MATCH static void Area_StartScrollRoute(void) {
+MATCH void Area_StartScrollRoute(void) {
     Area_ScrollStartRoute(8);
 }
 

@@ -24,4 +24,8 @@ extern u8 g_BMagicBoneDanceShakeFrames[];
 
 /* The shake phase handlers BMagic_BoneDanceShakeRun runs on byte 0x03. */
 
+void BMagic_BoneDanceInit(void);
+void BMagic_BoneDanceTaskUpdate(void);
+void BMagic_BoneDanceEnd(void);
+
 #endif

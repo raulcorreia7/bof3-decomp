@@ -11,4 +11,14 @@
 /* D_801F01B0 */
 extern Callback g_BMagicSparkleRecordModeHandlers[];
 
+void BMagic_SparkleInit(void);
+void Effect_ReplacePaletteFade(void);
+void Effect_BrightenPalette(void);
+void Effect_SparkleWait(void);
+void Effect_FadePaletteOut(void);
+void Effect_SparkleLaunch(void);
+void Effect_SparkleGrow(void);
+void Effect_SparkleFade(void);
+void Effect_SparkleStep(void);
+
 #endif

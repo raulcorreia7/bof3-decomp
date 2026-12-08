@@ -16,4 +16,9 @@ extern u8 g_BMagicFocusAuraRingColors[][3];
 /* The start phase each of the eight pieces adds to 9, indexed by piece. */
 extern u8 D_801F041C[];
 
+void BMagic_FocusStart(void);
+void Effect_NextStepOnZeroTick(void);
+void BMagic_FocusAuraUpdate(void);
+void BMagic_FocusMoteUpdate(void);
+
 #endif

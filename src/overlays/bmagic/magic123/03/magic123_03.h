@@ -15,4 +15,9 @@ extern u8 D_801EFD6C[];
 /* func_801EF108 */
 void BMagic_FrostBreathSlotUpdate(void);
 
+void BMagic_FrostBreathMoteLaunch(void);
+void BMagic_FrostBreathMoteFly(void);
+void BMagic_FrostBreathMoteFade(void);
+void Effect_ClearEffect(void);
+
 #endif

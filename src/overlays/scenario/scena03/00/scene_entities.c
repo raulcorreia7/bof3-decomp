@@ -4,7 +4,7 @@
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
 /* func_801F6EB4 */
-MATCH static void Scene_SpawnAfterimages(void) {
+MATCH void Scene_SpawnAfterimages(void) {
     u8*    work;
     u8*    data;
     Actor* cell;
@@ -54,7 +54,7 @@ MATCH static void Scene_SpawnAfterimages(void) {
 }
 
 /* func_801F7260 */
-MATCH static void Scene_StepAfterimages(void) {
+MATCH void Scene_StepAfterimages(void) {
     if (SELF(Actor)->timer != 0) {
         g_Game.members->header.flags |= 0x40;
         SELF(Actor)->timer -= 1;
@@ -97,7 +97,7 @@ MATCH void Scene_BlitGlyphFrame(void) {
 #include "shared/Actor_StartFadePair.inc.c"
 
 /* func_801F754C */
-MATCH static void Scene_FadePairStart(void) {
+MATCH void Scene_FadePairStart(void) {
     ACTOR_START_FADE_PAIR(g_SceneFadePairSetup);
 }
 

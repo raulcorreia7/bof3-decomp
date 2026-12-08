@@ -23,7 +23,7 @@ MATCH static void Area_DispatchMode(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_StartCellActor.inc.c"
 
-MATCH static void func_801F5170(void) {
+MATCH void func_801F5170(void) {
     AREA_START_CELL_ACTOR(D_801F591C, D_801F591D);
 }
 

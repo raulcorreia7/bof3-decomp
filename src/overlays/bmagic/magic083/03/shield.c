@@ -89,7 +89,7 @@ MATCH static s32 BMagic_ShieldVariant(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF14C */
-MATCH static void BMagic_ShieldBattlerUpdate(void) {
+MATCH void BMagic_ShieldBattlerUpdate(void) {
     SYS_DISPATCH_BYTE(s_BMagicShieldBattlerStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();

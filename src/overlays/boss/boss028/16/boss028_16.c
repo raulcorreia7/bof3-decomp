@@ -226,6 +226,14 @@ MATCH static void Boss_ResetEffect(void) {
     Effect_Reset();
 }
 
+/* D_800C2140 */
+u8       g_BossEnemyScript[12]  = {0x00, 0x80, 0x01, 0x81, 0x03, 0x83, 0x00, 0x80, 0x00, 0x80, 0x00, 0x00};
+/* D_800C214C */
+u16      g_BossEnemyActions[4]  = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
+/* D_800C2154 */
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Boss_RunStep,          Boss_RunDropHitStep,
+                                   Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
+
 /* D_800C2184 */
 Callback g_BossStepHandlers[3]            = {Boss_StartDropAttack, Boss_SpawnDropEffect, Boss_DoNothing_800C1A08};
 /* D_800C2190 */

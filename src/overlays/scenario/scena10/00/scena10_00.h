@@ -143,4 +143,31 @@ void Scene_PartsWindowsShow(void);
 void Scene_PartsWindowsShrink(void);
 void Scene_PartsWindowsStart(void);
 
+void Scene_DispatchActor(Actor* entity);
+s8   Scene_Scenario10TestStepTrigger(s32 x, s32 y);
+s8   Scene_Scenario10TestArriveTrigger(s32 x, s32 y);
+void Scene_SetupDockParty(void);
+void Scene_SetupPartsParty(void);
+void Scene_BeginDeisMeeting(void);
+void Scene_BeginDockBriefing(void);
+void Scene_UnlockPartsHunt(Actor* actor);
+void Scene_PickUpItem(Actor* actor);
+void Scene_BeginShipLaunch(Actor* actor);
+void Scene_BeginShipReturn(Actor* actor);
+void Scene_AdvanceVoyageStep(Actor* actor);
+void Scene_MarkVoyageFlag(void);
+void Scene_BeginCaveTrigger(void);
+void Scene_BeginGaistTalk(void);
+void Scene_JoinPartyRyuAdultGarrNinaAdult(void);
+void Party_LoadRyuMomo(void);
+void Party_JoinNinaAdult(void);
+void Party_JoinMomo(void);
+void Party_RestoreSavedMembers(void);
+void Scene_RebuildRyuGarrParty(void);
+void Party_RemoveMomo(void);
+void Scene_RemoveMomo(void);
+void Party_KeepOnlyRyuAdult(void);
+void Scene_StashPartyExceptRyuAdult(void);
+
+void Scene_RunFrame(void);
 #endif

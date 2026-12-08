@@ -2,7 +2,7 @@
 #include "scena08_00.h"
 
 /* func_801FB8A0 */
-MATCH static void Scene_RunMineWages(void) {
+MATCH void Scene_RunMineWages(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScriptVars[0] = 0x0A;
@@ -50,7 +50,7 @@ MATCH static void Scene_RunMineWages(void) {
 }
 
 /* func_801FBA70 */
-MATCH static void Scene_RunMineDeparture(void) {
+MATCH void Scene_RunMineDeparture(void) {
     u8            index;
     SpawnedActor* actor;
 

@@ -67,7 +67,7 @@ MATCH static void Area_BlackShipLaunchUpdate(void) {
 }
 
 /* func_801F3304 */
-MATCH static void Area_BlackShipLaunchStart(void) {
+MATCH void Area_BlackShipLaunchStart(void) {
     Actor*    work;
     WorldPos* pos;
     s32       z;
@@ -84,7 +84,7 @@ MATCH static void Area_BlackShipLaunchStart(void) {
 }
 
 /* func_801F3368 */
-MATCH static void Area_BlackShipLaunchGrow(void) {
+MATCH void Area_BlackShipLaunchGrow(void) {
     u16 screen_x;
     u8  mode;
 
@@ -100,7 +100,7 @@ MATCH static void Area_BlackShipLaunchGrow(void) {
 }
 
 /* func_801F3400 */
-MATCH static void Area_BlackShipLaunchHold(void) {
+MATCH void Area_BlackShipLaunchHold(void) {
     u8 mode;
 
     GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)SELF(Actor)->screen_x, 6);
@@ -114,7 +114,7 @@ MATCH static void Area_BlackShipLaunchHold(void) {
 #include "overlays/area/shared/Area_BurstRiseStep.inc.c"
 
 /* func_801F3484 */
-MATCH static void Area_BlackShipLaunchRise(void) {
+MATCH void Area_BlackShipLaunchRise(void) {
     Area_BurstRiseStep(EMI_SE_ID(SND_BANK_AREA, 0x15));
 }
 
@@ -122,12 +122,12 @@ MATCH static void Area_BlackShipLaunchRise(void) {
 #include "overlays/area/shared/Area_SpawnUpdate.inc.c"
 
 /* func_801F364C */
-MATCH static void Area_BlackShipLaunchSparks(void) {
+MATCH void Area_BlackShipLaunchSparks(void) {
     AREA_SPAWN_SLOT_STEP(Area_BlackShipDrawSlots);
 }
 
 /* func_801F36C4 */
-MATCH static void Area_BlackShipLaunchFly(void) {
+MATCH void Area_BlackShipLaunchFly(void) {
     Actor* task;
     u8     frame;
     u8     remaining;
@@ -154,7 +154,7 @@ MATCH static void Area_BlackShipLaunchFly(void) {
 }
 
 /* func_801F37CC */
-MATCH static void Area_BlackShipLaunchFlyWait(void) {
+MATCH void Area_BlackShipLaunchFlyWait(void) {
     u8 mode;
     u8 count;
 
@@ -179,7 +179,7 @@ MATCH static void Area_BlackShipLaunchFlyWait(void) {
 }
 
 /* func_801F38C0 */
-MATCH static void Area_ClearActor(void) {
+MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
 

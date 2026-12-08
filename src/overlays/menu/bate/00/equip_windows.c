@@ -106,7 +106,7 @@ MATCH void Menu_RunBateStep2Sub2(void) {
 }
 
 /* func_801D1578 */
-MATCH static void Menu_BateFadeOutCountdown(void) {
+MATCH void Menu_BateFadeOutCountdown(void) {
     u8* timer = &D_80148654;
     u8  count;
 
@@ -120,7 +120,7 @@ MATCH static void Menu_BateFadeOutCountdown(void) {
 }
 
 /* func_801D15E4 */
-MATCH static void Menu_BateFadeOutEnd(void) {
+MATCH void Menu_BateFadeOutEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
         D_80148654 = 0;
         D_80148650 = 1;
@@ -361,7 +361,7 @@ MATCH void Menu_RunBateStep3Sub0(void) {
 }
 
 /* func_801D20E8 */
-MATCH static void Menu_StartFadeIn_801D20E8(void) {
+MATCH void Menu_StartFadeIn_801D20E8(void) {
     u8* count;
 
     UI_ModeSet(UI_MODE_FAST_FADE_IN);
@@ -370,7 +370,7 @@ MATCH static void Menu_StartFadeIn_801D20E8(void) {
 }
 
 /* func_801D211C */
-MATCH static void Menu_BateStatsOpen(void) {
+MATCH void Menu_BateStatsOpen(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     func_801D2304(0x37, 0x37);
     if (WINDOW_EFFECT_IDLE()) {

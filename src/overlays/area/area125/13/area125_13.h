@@ -20,4 +20,15 @@ extern u8       D_801F36F0[];
 extern u8       D_801F36F8[];
 extern u8       D_801F3834;
 
+void Area_DesertBattlefieldQuadSpritesInit(void);
+void Area_DesertBattlefieldQuadSpritesLaunch(void);
+void Area_DesertBattlefieldQuadSpritesWait(void);
+void Area_DesertBattlefieldQuadSpritesBurstStart(void);
+void Area_DesertBattlefieldQuadSpritesBurst(void);
+void Area_DesertBattlefieldQuadSpritesDrain(void);
+void Area_DesertBattlefieldQuadSpritesResetScreen(void);
+void func_801F2E7C(void);
+void Area_DesertBattlefieldQuadSpritesEnd(void);
+void Area_BattlefieldSpawnWeightedActor(void);
+
 #endif

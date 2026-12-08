@@ -25,7 +25,7 @@ extern u8                    g_SceneBeydStats[8];
 extern ActorMovementCallback g_SceneJumpCallbacks[];
 
 /* D_801FE478 */
-extern u8 g_SceneRhapalaCells;
+extern u8 g_SceneRhapalaCells[];
 extern s8 (*g_SceneRhapalaHooks[])(void);
 /* D_801FE4E4 */
 extern u8 g_SceneSavedPartySize;
@@ -51,4 +51,51 @@ void Scene_RunBeydGearLoot(void);
 void Scene_RunCheckpoint(void);
 void Scene_WyndiaCastleRun(void);
 
+void Scene_DispatchActor(Actor* entity);
+s8   Scene_CheckRhapalaStep(s32 x, s32 y);
+s32  Scene_CheckNever(void);
+s8   Scene_CheckRhapalaCell(s32 x, s32 y);
+void Scene_InitRhapalaChapter(void);
+void Scene_ModeEnterArea(void);
+void Scene_ModeIdle_801FCE10(void);
+void Scene_WyndiaCastleBegin(void);
+void Scene_BeginWyndiaCourt(void);
+void Scene_BeginCourtWalk(void);
+void Scene_BeginCourtLook(void);
+void Scene_MarkDockVisited(void);
+void Scene_BeginDockArrival(void);
+void Scene_BeginDockWarn(void);
+void Scene_BeginShisuDock(void);
+void Scene_BeginDockPay(void);
+void Scene_BeginBeydReward(void);
+void Scene_BeginLighthouseTalk(void);
+void Scene_BeginWeaponLoot(void);
+void Scene_BeginArmorLoot(void);
+s8   Scene_InitJumpMove(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
+s8   Scene_FlyJumpMove(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
+s8   Scene_LandJumpMove(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
+s32  Scene_CheckFlameChrysm(void);
+void Scene_ModeIdle_801FDE2C(void);
+s32  Scene_TriggerGenerator(void);
+s32  Scene_TriggerBeacon(void);
+void Party_LoadRyuMomo(void);
+void Party_LoadMomo(void);
+void Party_LoadNinaYoung(void);
+void Party_LoadNinaMomo(void);
+void Party_JoinMomo(void);
+void Party_JoinPeco(void);
+void Scene_JoinNina(void);
+void Party_LoadGarr(void);
+void Scene_JoinNina_801FE1D4(void);
+void Party_LoadNinaGarr(void);
+void Scene_RemoveRyuGarr(void);
+void Scene_RemoveRyuMomo(void);
+void Scene_RemoveRyuPeco(void);
+void Scene_RemoveGarr(void);
+void Scene_RemovePeco(void);
+void Scene_RemovePecoGarr(void);
+void Scene_RemoveMomo(void);
+void Scene_RemoveMomoPeco(void);
+
+void Scene_ModeRun(void);
 #endif

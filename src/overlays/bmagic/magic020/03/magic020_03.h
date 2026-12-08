@@ -14,4 +14,10 @@ extern u8 g_BMagicDisembowelSlashSheets[];
 /* func_800AFB48 */
 u32 Battle_CopyCellPalette(PartyMember* battler);
 
+void BMagic_DisembowelStart(void);
+void BMagic_DisembowelDarken(void);
+void BMagic_DisembowelFlashFade(void);
+void BMagic_DisembowelEnd(void);
+void Effect_PlayOnce(void);
+
 #endif

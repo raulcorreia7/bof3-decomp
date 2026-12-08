@@ -82,7 +82,7 @@ extern u8             g_FairyListOptionTypes[12];
 /* D_801D4C10 */
 extern u16            g_FairyOptionMessages[4];
 /* D_801D4C18 */
-extern u8             g_FairyOptionLines[12][2];
+extern u8             g_FairyOptionLines[][2];
 /* D_801D4C20 */
 extern u8             g_FairyBlinkChannels[];
 /* The separator text of the overview. */

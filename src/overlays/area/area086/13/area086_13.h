@@ -35,4 +35,6 @@ extern u8 D_801F3CF9[];
 extern u8 D_801F3CFA[];
 extern u8 D_801F3CFB[];
 
+void func_801F3604(void);
+
 #endif

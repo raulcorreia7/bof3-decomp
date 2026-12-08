@@ -16,9 +16,15 @@ segments:
     align: 1
     subalign: 1
     subsegments:
-      - [0x16C8, bin, area041_13_payload]
+      - [0x16C8, .data, overlay_data_1]
       - [0x16DC, .data, area041_13_handlers]
-      - [0x1708, bin, D_801F4308]
+      - [0x1708, .data, overlay_data_2]
       - [0x2A7C, .data, area_sub_step_handlers]
-      - [0x2A8C, bin, D_801F568C]
+  - name: tail
+    type: code
+    start: 0x2A8C
+    vram: 0x801F568C
+    align: 2
+    subsegments:
+      - [0x2A8C, .data, overlay_data_tail]
   - [0x2A8E]

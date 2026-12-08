@@ -11,7 +11,7 @@ static void Area_LightColumnDrawGlow(s32 mode);
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
 /* func_801F2C48 */
-MATCH static void Area_BeamBarrierStart(void) {
+MATCH void Area_BeamBarrierStart(void) {
     Actor* work;
     u8     step;
 
@@ -28,7 +28,7 @@ MATCH static void Area_BeamBarrierStart(void) {
 }
 
 /* func_801F2CA4 */
-MATCH static void Area_BeamBarrierOneBeam(void) {
+MATCH void Area_BeamBarrierOneBeam(void) {
     s32 beam_z;
 
     SELF(Actor)->vars[3] = 1;
@@ -47,7 +47,7 @@ MATCH static void Area_BeamBarrierOneBeam(void) {
 }
 
 /* func_801F2D64 */
-MATCH static void Area_BeamBarrierTwoBeams(void) {
+MATCH void Area_BeamBarrierTwoBeams(void) {
     s32 top;
 
     SELF(Actor)->vars[3] = 0;
@@ -78,7 +78,7 @@ MATCH static void Area_BeamBarrierTwoBeams(void) {
 }
 
 /* func_801F2EA0 */
-MATCH static void Area_ClearActor(void) {
+MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -157,7 +157,7 @@ MATCH static void Area_RunStep(void) {
 }
 
 /* func_801F37F4 */
-MATCH static void Area_DoorPairShut(void) {
+MATCH void Area_DoorPairShut(void) {
     Area_DoorPairDrawLeaf(0, 0x858000, 0);
     Area_DoorPairDrawLeaf(0x800, 0x878000, 1);
     if (g_AreaSceneMode != 0) {
@@ -167,7 +167,7 @@ MATCH static void Area_DoorPairShut(void) {
 }
 
 /* func_801F3874 */
-MATCH static void Area_DoorPairSwing(void) {
+MATCH void Area_DoorPairSwing(void) {
     u8 timer;
 
     timer = SELF(Actor)->timer;
@@ -182,7 +182,7 @@ MATCH static void Area_DoorPairSwing(void) {
 }
 
 /* func_801F3944 */
-MATCH static void Area_DoorPairHold(void) {
+MATCH void Area_DoorPairHold(void) {
     Area_DoorPairDrawLeaf(0x400, 0x858000, 0x10);
     Area_DoorPairDrawLeaf(0xC00, 0x878000, 0x11);
     SELF(Actor)->timer += 1;
@@ -193,7 +193,7 @@ MATCH static void Area_DoorPairHold(void) {
 }
 
 /* func_801F39E0 */
-MATCH static void Area_DoorPairSlide(void) {
+MATCH void Area_DoorPairSlide(void) {
     Area_DoorPairDrawLeaf(0x400, 0x858000 - (SELF(Actor)->timer << 12), 0x10);
     Area_DoorPairDrawLeaf(0xC00, (SELF(Actor)->timer << 12) + 0x878000, 0x11);
     SELF(Actor)->timer += 1;
@@ -204,7 +204,7 @@ MATCH static void Area_DoorPairSlide(void) {
 }
 
 /* func_801F3AA4 */
-MATCH static void Area_DoorPairOpen(void) {
+MATCH void Area_DoorPairOpen(void) {
     Area_DoorPairDrawLeaf(0x400, 0x848000, 0x10);
     Area_DoorPairDrawLeaf(0xC00, 0x888000, 0x11);
 }
@@ -259,7 +259,7 @@ MATCH static void Area_UpdateStep_801F3D60(void) {
 }
 
 /* func_801F3DA4 */
-MATCH static void Area_LightColumnStart(void) {
+MATCH void Area_LightColumnStart(void) {
     SELF(Actor)->timer = 0;
     if (COORD_INT(SELF(Actor)->pos.x) == 0 && SYS_TestFlag(g_SaveData.scene_event_flags, 13) != 0) {
         Area_LightColumnCopyFrame(0, 3);
@@ -271,7 +271,7 @@ MATCH static void Area_LightColumnStart(void) {
 }
 
 /* func_801F3E38 */
-MATCH static void Area_LightColumnWaitLit(void) {
+MATCH void Area_LightColumnWaitLit(void) {
     if (((COORD_INT(SELF(Actor)->pos.x) == 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 13) != 0)) || ((COORD_INT(SELF(Actor)->pos.x) != 0) && (D_8014686B != 0))) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0D));
         SELF(Actor)->timer = 0;
@@ -280,7 +280,7 @@ MATCH static void Area_LightColumnWaitLit(void) {
 }
 
 /* func_801F3EE4 */
-MATCH static void Area_LightColumnLightUp(void) {
+MATCH void Area_LightColumnLightUp(void) {
     Area_LightColumnCopyFrame(COORD_INT(SELF(Actor)->pos.x), D_801F4E6C[SELF(Actor)->timer >> 1]);
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 5) {
@@ -291,7 +291,7 @@ MATCH static void Area_LightColumnLightUp(void) {
 }
 
 /* func_801F3F98 */
-MATCH static void Area_LightColumnLit(void) {
+MATCH void Area_LightColumnLit(void) {
     if (((COORD_INT(SELF(Actor)->pos.x) == 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 13) == 0)) || ((COORD_INT(SELF(Actor)->pos.x) != 0) && (D_8014686B == 0))) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
@@ -307,7 +307,7 @@ MATCH static void Area_LightColumnLit(void) {
 }
 
 /* func_801F40B4 */
-MATCH static void Area_LightColumnDimOut(void) {
+MATCH void Area_LightColumnDimOut(void) {
     Area_LightColumnCopyFrame(COORD_INT(SELF(Actor)->pos.x), D_801F4E70[(u8)(SELF(Actor)->timer / 3)]);
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 4) {
@@ -316,7 +316,7 @@ MATCH static void Area_LightColumnDimOut(void) {
 }
 
 /* func_801F4148 */
-MATCH static void Area_LightColumnFlicker(void) {
+MATCH void Area_LightColumnFlicker(void) {
     Area_LightColumnCopyFrame(COORD_INT(SELF(Actor)->pos.x), D_801F4E74[SELF(Actor)->timer >> 1]);
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 7) {
@@ -421,7 +421,7 @@ MATCH static void Area_LightColumnDrawGlow(s32 mode) {
     Area_CellAddPrim(cell_x, cell_y, 1, sizeof(DR_MODE));
 }
 
-MATCH static void func_801F4790(void) {
+MATCH void func_801F4790(void) {
     MESSAGE_REQUEST_CLEAR();
     if (!(g_UIMessageChoice & 0x1)) {
         g_ScriptVars[0] = 0xB;
@@ -435,7 +435,7 @@ MATCH static void func_801F4790(void) {
 }
 
 /* func_801F4804 */
-MATCH static void Area_ToggleLightFlag(void) {
+MATCH void Area_ToggleLightFlag(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if (g_CharSlot[g_Game.members[0].chr.character_id] == 1) {
         SYS_ToggleFlag(g_SaveData.scene_event_flags, 13);
@@ -443,7 +443,7 @@ MATCH static void Area_ToggleLightFlag(void) {
 }
 
 /* func_801F4864 */
-MATCH static void Area_LightCountBump(void) {
+MATCH void Area_LightCountBump(void) {
     u8* counter;
 
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
@@ -457,17 +457,17 @@ MATCH static void Area_LightCountBump(void) {
 }
 
 /* func_801F48DC */
-MATCH static void Area_StartMoveDown(void) {
+MATCH void Area_StartMoveDown(void) {
     Area_StartScriptedMove(FACING_DOWN);
 }
 
 /* func_801F49C8 */
-MATCH static void Area_StartMoveUp(void) {
+MATCH void Area_StartMoveUp(void) {
     Area_StartScriptedMove(FACING_UP);
 }
 
 /* func_801F4AB4 */
-MATCH static void Area_PoseByLightCount(void) {
+MATCH void Area_PoseByLightCount(void) {
     switch (D_8014686B) {
         case 8:
             g_CurrentActor->script_index = 8;
@@ -486,7 +486,7 @@ MATCH static void Area_PoseByLightCount(void) {
 }
 
 /* func_801F4B40 */
-MATCH static void Area_LightCountReset(void) {
+MATCH void Area_LightCountReset(void) {
     u8* flags;
     u8  current;
 
@@ -558,7 +558,7 @@ MATCH static s32 Area_TestArriveTrigger(s32 x, s32 y) {
 }
 
 /* func_801F4D2C */
-MATCH static void Area_PlayCellTypeSound(void) {
+MATCH void Area_PlayCellTypeSound(void) {
     if (g_GameArea.cell_type == 5) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
     }

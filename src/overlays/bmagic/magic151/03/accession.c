@@ -23,7 +23,7 @@ static void BMagic_AccessionDrawFlare(void);
 static void BMagic_AccessionDrawRay(u8 azimuth, u8 polar);
 
 /* func_801EECB0 */
-MATCH static void BMagic_AccessionInit(void) {
+MATCH void BMagic_AccessionInit(void) {
     u8* text;
 
     Battle_EnterDragonForm();
@@ -43,7 +43,7 @@ MATCH static void BMagic_AccessionInit(void) {
 }
 
 /* func_801EEDE0 */
-MATCH static void BMagic_AccessionTransformUpdate(void) {
+MATCH void BMagic_AccessionTransformUpdate(void) {
     Callback handlers[2] = {BMagic_AccessionSoloUpdate, BMagic_AccessionMergeUpdate};
 
     SYS_DISPATCH_TASK(handlers, step, g_Self);
@@ -258,7 +258,7 @@ MATCH static void BMagic_AccessionMerge(void) {
 }
 
 /* func_801EF938 */
-MATCH static void BMagic_AccessionEnd(void) {
+MATCH void BMagic_AccessionEnd(void) {
     if (SELF(PartyMember)->param.timer == 2) {
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
         g_Game.members[g_Battle.active_battler].u.turn.action_flags.value |= BATTLER_ACTION_UNK_5;

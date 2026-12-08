@@ -94,7 +94,7 @@ MATCH void BMagic_FrostBreathSlotUpdate(void) {
 }
 
 /* func_801EF14C */
-MATCH static void BMagic_FrostBreathMoteLaunch(void) {
+MATCH void BMagic_FrostBreathMoteLaunch(void) {
     u8 timer;
 
     timer                       = SELF(PartyMember)->arg.vars - 1;
@@ -117,7 +117,7 @@ MATCH static void BMagic_FrostBreathMoteLaunch(void) {
 }
 
 /* func_801EF28C */
-MATCH static void BMagic_FrostBreathMoteFly(void) {
+MATCH void BMagic_FrostBreathMoteFly(void) {
     s16* angle;
 
     SELF(PartyMember)->param.timer++;
@@ -150,7 +150,7 @@ MATCH static void BMagic_FrostBreathMoteFly(void) {
 }
 
 /* func_801EF4AC */
-MATCH static void BMagic_FrostBreathMoteFade(void) {
+MATCH void BMagic_FrostBreathMoteFade(void) {
     u8 timer;
 
     SELF(PartyMember)->param.timer += 1;
@@ -166,7 +166,7 @@ MATCH static void BMagic_FrostBreathMoteFade(void) {
 }
 
 /* func_801EF550 */
-MATCH static void Effect_ClearEffect(void) {
+MATCH void Effect_ClearEffect(void) {
     g_BattleEffectBattler->param.timer--;
     Actor_Clear();
 }

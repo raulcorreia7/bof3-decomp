@@ -16,5 +16,5 @@ segments:
     subsegments:
       - [0x4, c, area132_13]
       - [0x11D8, .data, area132_13]
-      - [0x1200, bin, D_801F3E00]
+      - [0x1200, .data, overlay_data]
   - [0x1E90]

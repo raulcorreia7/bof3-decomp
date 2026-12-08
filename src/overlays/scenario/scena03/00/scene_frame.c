@@ -10,7 +10,7 @@ static void Scene_ArmDrawTriangle(s32* vertices, s32 v0, s32 v1, s32 v2);
 static void Scene_RayDrawLine(Scena03Line* line);
 
 /* func_801F7A14 */
-MATCH static void Scene_FreePaletteFades(void) {
+MATCH void Scene_FreePaletteFades(void) {
     ACTOR_FREE_PALETTE_FADES();
 }
 
@@ -20,7 +20,7 @@ MATCH static void Scene_UpdateActorMode_801F7A9C(void) {
 }
 
 /* func_801F7AE0 */
-MATCH static void Scene_InitBurstArm(void) {
+MATCH void Scene_InitBurstArm(void) {
     Actor* work;
 
     work        = SELF(Actor);
@@ -30,7 +30,7 @@ MATCH static void Scene_InitBurstArm(void) {
 }
 
 /* func_801F7B10 */
-MATCH static void Scene_ExtendBurstArm(void) {
+MATCH void Scene_ExtendBurstArm(void) {
     Actor* actor;
     s32*   quad;
     u8     frames_left;
@@ -49,7 +49,7 @@ MATCH static void Scene_ExtendBurstArm(void) {
 }
 
 /* func_801F7BB0 */
-MATCH static void Scene_WidenBurstArm(void) {
+MATCH void Scene_WidenBurstArm(void) {
     Actor* actor;
     s32*   quad;
     u8     frames_left;
@@ -68,7 +68,7 @@ MATCH static void Scene_WidenBurstArm(void) {
 }
 
 /* func_801F7C50 */
-MATCH static void Scene_HoldBurstArm(void) {
+MATCH void Scene_HoldBurstArm(void) {
     s32* quad;
     u8   frames_left;
 
@@ -84,7 +84,7 @@ MATCH static void Scene_HoldBurstArm(void) {
 }
 
 /* func_801F7CE0 */
-MATCH static void Scene_SpinBurstArm(void) {
+MATCH void Scene_SpinBurstArm(void) {
     Actor* work;
     s32*   pos;
     u8     remaining;
@@ -103,7 +103,7 @@ MATCH static void Scene_SpinBurstArm(void) {
 }
 
 /* func_801F7D80 */
-MATCH static void Scene_CollapseBurstArm(void) {
+MATCH void Scene_CollapseBurstArm(void) {
     Actor* work;
     s32*   pos;
     s16    script_pc;
@@ -126,7 +126,7 @@ MATCH static void Scene_UpdateActorMode_801F7DF0(void) {
 }
 
 /* func_801F7E34 */
-MATCH static void Scene_BurstStart(void) {
+MATCH void Scene_BurstStart(void) {
     Actor* work;
 
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
@@ -135,7 +135,7 @@ MATCH static void Scene_BurstStart(void) {
 }
 
 /* func_801F7E6C */
-MATCH static void Scene_BurstSpawn(void) {
+MATCH void Scene_BurstSpawn(void) {
     SpawnedActor** effects;
     SpawnedActor*  spawned;
     Actor*         record;
@@ -167,7 +167,7 @@ MATCH static void Scene_BurstSpawn(void) {
 }
 
 /* func_801F7F84 */
-MATCH static void Scene_BurstWait(void) {
+MATCH void Scene_BurstWait(void) {
     SpawnedActor** effects; /* the five effect slots spawned at +0x0C */
     u8             i;
 
@@ -262,14 +262,14 @@ MATCH static void Scene_UpdateActorMode_801F82E4(void) {
 }
 
 /* func_801F8328 */
-MATCH static void Scene_InitRayEmitter(void) {
+MATCH void Scene_InitRayEmitter(void) {
     SELF(Actor)->timer = 96;
     SELF(Actor)->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
 }
 
 /* func_801F8370 */
-MATCH static void Scene_StepRayEmitter(void) {
+MATCH void Scene_StepRayEmitter(void) {
     SpawnedActor* actor;
     s32           actor_index;
     u8            remaining;
@@ -290,7 +290,7 @@ MATCH static void Scene_StepRayEmitter(void) {
 }
 
 /* func_801F842C */
-MATCH static void Scene_ClearActor(void) {
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -300,7 +300,7 @@ MATCH static void Scene_UpdateActorMode_801F844C(void) {
 }
 
 /* func_801F8490 */
-MATCH static void Scene_RayStart(void) {
+MATCH void Scene_RayStart(void) {
     Scena03Line* line;
 
     line              = SCENE_RAY_LINE;
@@ -322,7 +322,7 @@ MATCH static void Scene_RayStart(void) {
 }
 
 /* func_801F853C */
-MATCH static void Scene_RayDraw(void) {
+MATCH void Scene_RayDraw(void) {
     Scena03Line* line;
     s16          value;
 
@@ -343,7 +343,7 @@ MATCH static void Scene_RayDraw(void) {
 }
 
 /* func_801F85DC */
-MATCH static void Scene_ClearActor_801F85DC(void) {
+MATCH void Scene_ClearActor_801F85DC(void) {
     Actor_Clear();
 }
 
@@ -356,7 +356,7 @@ MATCH static void Scene_UpdateActorMode_801F85FC(void) {
 #include "shared/Actor_TrackFocus.inc.c"
 
 /* func_801F8710 */
-MATCH static void Scene_DiscGrow(void) {
+MATCH void Scene_DiscGrow(void) {
     GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->timer, 0x80, 0);
     SELF(Actor)->timer += 15;
     if (SELF(Actor)->timer >= 61) {
@@ -366,7 +366,7 @@ MATCH static void Scene_DiscGrow(void) {
 }
 
 /* func_801F87A4 */
-MATCH static void Scene_DiscPulse(void) {
+MATCH void Scene_DiscPulse(void) {
     u8 count;
 
     GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (SELF(Actor)->timer & 0x1) | 0x3C, 0x80, 0);
@@ -382,7 +382,7 @@ MATCH static void Scene_DiscPulse(void) {
 }
 
 /* func_801F885C */
-MATCH static void Area_ShrinkDisc(void) {
+MATCH void Area_ShrinkDisc(void) {
     GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->timer, 0x80, 0);
     SELF(Actor)->timer -= 1;
     if ((s8)SELF(Actor)->timer < 0) {
@@ -391,7 +391,7 @@ MATCH static void Area_ShrinkDisc(void) {
 }
 
 /* func_801F88DC */
-MATCH static void Scene_ClearActor_801F88DC(void) {
+MATCH void Scene_ClearActor_801F88DC(void) {
     Actor_Clear();
 }
 
@@ -546,11 +546,11 @@ MATCH void Scene_ModeRun(void) {
 }
 
 /* func_801F9330 */
-MATCH static void Scene_ModeIdle(void) {
+MATCH void Scene_ModeIdle(void) {
 }
 
 /* func_801F9338 */
-MATCH static void Scene_RunMyrnegAwakening(void) {
+MATCH void Scene_RunMyrnegAwakening(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             Scene_SetupParty(0);
@@ -659,7 +659,7 @@ MATCH static void Scene_RunMyrnegAwakening(void) {
 }
 
 /* func_801F97F8 */
-MATCH static void Scene_RunMyrnegEntry(void) {
+MATCH void Scene_RunMyrnegEntry(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             Scene_SetupParty(1);
@@ -677,7 +677,7 @@ MATCH static void Scene_RunMyrnegEntry(void) {
 }
 
 /* func_801F9880 */
-MATCH static void Scene_RunCastlePrison(void) {
+MATCH void Scene_RunCastlePrison(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {

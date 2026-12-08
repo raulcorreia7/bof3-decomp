@@ -1,6 +1,6 @@
 /* Task mode 0 as BMagic_SparkleInit, but it queues the selection sound before the sparkles spawn instead of playing it after. */
 /* func_801EED38 (magic162), func_801EED38 (magic168) */
-MATCH static void BMagic_SparkleInitQueueSound(void) {
+MATCH void BMagic_SparkleInitQueueSound(void) {
     PartyMember* battler;
     PartyMember* owner;
     u8           i;

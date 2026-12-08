@@ -448,7 +448,7 @@ MATCH static void Area_ClaimPartySlot2Type4(void) {
 }
 
 /* func_801F3B18 */
-MATCH static void Area_RunSubStep(void) {
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4DCC, SELF(Actor)->vars[1]);
 }
 

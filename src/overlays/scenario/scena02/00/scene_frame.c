@@ -12,7 +12,7 @@ MATCH static void Scene_RunManorFrame(void) {
 }
 
 /* func_801F71D8 */
-MATCH static void Scene_InitManorChapter(void) {
+MATCH void Scene_InitManorChapter(void) {
     *g_Scenario2Flags = 0;
     g_ScriptVarsWord  = 0;
     D_80146872        = 1;
@@ -22,7 +22,7 @@ MATCH static void Scene_InitManorChapter(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F71FC */
-MATCH static void Scene_ModeEnterArea(void) {
+MATCH void Scene_ModeEnterArea(void) {
     u8* flags_byte;
     u16 area_id;
 
@@ -277,5 +277,5 @@ MATCH void Scene_CheckCourtyardGuards(void) {
 }
 
 /* func_801F7C30 */
-MATCH static void Scene_ModeIdle(void) {
+MATCH void Scene_ModeIdle(void) {
 }

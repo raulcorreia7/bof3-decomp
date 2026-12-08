@@ -13,4 +13,11 @@ extern BattleEffect g_BMagicFirebreathEffects[];
 #define BMAGIC_EFFECT_SLOTS g_BMagicFirebreathEffects
 #define BMAGIC_EFFECT_COUNT BATTLE_EFFECT_COUNT
 
+void BMagic_FirebreathPlace(void);
+void BMagic_FirebreathSpawnMotes(void);
+void Effect_TickOnZeroTick(void);
+void BMagic_FirebreathEnemyStart(void);
+void Effect_AddActor(void);
+void Effect_End(void);
+
 #endif

@@ -18,4 +18,6 @@ extern BattleEffect D_801EF794[];
 #define BMAGIC_EFFECT_START_HANDLER Effect_MarkDamagedOnZeroTick
 #define BMAGIC_EFFECT_SLOT_STEP     BMagic_DispatchEffectMode
 
+void BMagic_CharmMoteRun(void);
+
 #endif

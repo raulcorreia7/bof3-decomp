@@ -14,4 +14,7 @@ void Effect_CountUpTimersAndStep(void);
 
 u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
 
+void BMagic_EnlightenStart(void);
+void BMagic_EnlightenApply(void);
+
 #endif

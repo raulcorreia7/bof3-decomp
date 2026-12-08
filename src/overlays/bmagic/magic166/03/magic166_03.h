@@ -13,4 +13,6 @@ extern BattleEffect D_801EF724[];
 #define BMAGIC_EFFECT_COUNT       64
 #define BMAGIC_EFFECT_SPAWN_COUNT 32
 
+void BMagic_MonopolizeStarRun(void);
+
 #endif

@@ -40,14 +40,14 @@ MATCH void Area_HopStep(void) {
 }
 
 /* func_801F30A8 */
-MATCH static void Area_BoumoreToggleSceneFlag31(void) {
+MATCH void Area_BoumoreToggleSceneFlag31(void) {
     SYS_ToggleFlag(g_SceneFlags, 31);
 }
 
 /* Area_SetCellCodeFromFlags */
 /* Area_SetCellCodeFromFlags */
 /* func_801F30D0 */
-MATCH static void Area_SetCellCodeFromFlags(void) {
+MATCH void Area_SetCellCodeFromFlags(void) {
     u8* flags;
 
     if (g_GameArea.cell_type == 1) {

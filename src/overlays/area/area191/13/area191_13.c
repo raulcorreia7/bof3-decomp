@@ -121,7 +121,7 @@ MATCH static void func_801F3130(void) {
 }
 
 /* func_801F31A0 */
-MATCH static void Area_RunSubStep(void) {
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F41DC, SELF(Actor)->vars[1]);
 }
 

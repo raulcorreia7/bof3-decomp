@@ -55,7 +55,7 @@ ASSERT_SIZE(BMagicSkillStrikeThreeBlowsStepHandlers, 0x28);
 extern BMagicSkillStrikeStepHandlers g_BMagicSkillStrikeGrowModeHandlers;
 
 /* D_801EEC14 */
-extern const BMagicSkillStrikeModeHandlers   g_BMagicSkillStrikeGlowModeHandlers;
+extern BMagicSkillStrikeModeHandlers         g_BMagicSkillStrikeGlowModeHandlers;
 /* D_801EEC20 */
 extern BMagicSkillStrikeStepHandlers         g_BMagicSkillStrikeDashModeHandlers;
 /* D_801EEC30 */
@@ -151,5 +151,59 @@ extern BattleEffectTargetColumn D_801EC3A4[];
         Battle_SelectActiveBattlerScript(4, 0);                                 \
         SELF(PartyMember)->header.mode += 1;                                    \
     }
+
+void BMagic_SkillStrikeGrowInit(void);
+void BMagic_SkillStrikeRecover(void);
+void Effect_PlayOnce(void);
+void BMagic_SkillStrikeGlowInit(void);
+void BMagic_SkillStrikeGlowEnd(void);
+void BMagic_SkillStrikeDashInit(void);
+void BMagic_SkillStrikeDashEnd(void);
+void Effect_StartPlaying_801EF728(void);
+void BMagic_SkillStrikeTwoBlowsInit(void);
+void BMagic_SkillStrikeTwoBlowsEnd(void);
+void Effect_StartPlaying_801EFA40(void);
+void BMagic_SkillStrikeThreeBlowsInit(void);
+void BMagic_SkillStrikeThreeBlowsEnd(void);
+void Effect_StartPlaying_801EFCFC(void);
+void BMagic_SkillStrikeInit(void);
+void BMagic_SkillStrikeSpawnFollowUp(void);
+void BMagic_SkillStrikeGrowStart(void);
+void BMagic_SkillStrikeGrowScaleUp(void);
+void BMagic_SkillStrikeGrowStrike(void);
+void BMagic_SkillStrikeGrowWait(void);
+void BMagic_SkillStrikeGrowScaleDown(void);
+void Effect_End(void);
+void BMagic_SkillStrikeGlowStart(void);
+void BMagic_SkillStrikeGlowBrighten(void);
+void BMagic_SkillStrikeGlowStrike(void);
+void BMagic_SkillStrikeGlowWait(void);
+void BMagic_SkillStrikeGlowDim(void);
+void BMagic_SkillStrikeEffectStart(void);
+void BMagic_SkillStrikeEffectSwing(void);
+void BMagic_SkillStrikeEffectHit(void);
+void BMagic_SkillStrikeEffectEnd(void);
+void BMagic_SkillStrikeDashStart(void);
+void BMagic_SkillStrikeDashFlicker(void);
+void BMagic_SkillStrikeDashStrike(void);
+void BMagic_SkillStrikeDashWait(void);
+void BMagic_SkillStrikeDashFade(void);
+void Effect_End_801F1274(void);
+void Effect_SetDuration(void);
+void BMagic_SkillStrikeTwoBlowsStrike(void);
+void BMagic_SkillStrikeTwoBlowsWait(void);
+void BMagic_SkillStrikeTwoBlowsHit(void);
+void Effect_End_801F16E8(void);
+void Effect_SetDuration_801F17BC(void);
+void BMagic_SkillStrikeThreeBlowsStrike(void);
+void BMagic_SkillStrikeThreeBlowsWait(void);
+void BMagic_SkillStrikeThreeBlowsHit(void);
+void Effect_End_801F1BCC(void);
+void BMagic_SkillStrikeGrowRun(void);
+void BMagic_SkillStrikeGlowRun(void);
+void BMagic_SkillStrikeEffectUpdate(void);
+void BMagic_SkillStrikeDashRun(void);
+void BMagic_SkillStrikeTwoBlowsUpdate(void);
+void BMagic_SkillStrikeThreeBlowsRun(void);
 
 #endif

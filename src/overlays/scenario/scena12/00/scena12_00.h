@@ -31,7 +31,7 @@ extern const char g_SceneCounterFormat[];
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 
 /* D_801FD228 */
-extern u8 g_SceneTriggerCells;
+extern u8 g_SceneTriggerCells[];
 /* D_801FD23C */
 extern s8 (*g_SceneTriggerHandlers[])(void);
 
@@ -79,4 +79,37 @@ void Scene_StepCounter_801F7410(void);
 /* func_801F71FC */
 void Scene_BoostCounterInit(void);
 
+void Scene_ModeIdle_801FC5B4(void);
+void Scene_ModeIdle_801FC5BC(void);
+void Scene_ModeIdle_801FC5C4(void);
+void Scene_ModeIdle_801FC5CC(void);
+void Scene_ModeIdle_801FC5D4(void);
+void Scene_ModeIdle_801FC5DC(void);
+void Scene_BeginShipEvent(void);
+void Scene_ModeIdle_801FC630(void);
+void Scene_ModeIdle_801FC638(void);
+void Scene_BeginShipBoarding(void);
+void Scene_CheckBoostCount(void);
+void Scene_ShowBoostCounter(void);
+void Scene_BeginCabinRest(void);
+void Scene_BeginCabinTalk(void);
+void Scene_BeginShipTalk(void);
+s32  Scene_CheckBoostConsole(void);
+s32  Scene_ToggleShipSwitch(void);
+void Scene_JoinAdultNinaMomo(void);
+void Scene_JoinAdultNina(void);
+void Scene_JoinMomo(void);
+void Scene_JoinAdultNinaMomo_801FCEB4(void);
+void Scene_JoinMomo_801FCF44(void);
+void Scene_JoinMomoPeco(void);
+void Scene_JoinPeco(void);
+void Scene_JoinReiGarr(void);
+void Party_JoinGarrMomo(void);
+void Scene_RemoveRei(void);
+void Scene_RemoveGarr(void);
+void Scene_RemovePeco(void);
+void Scene_RemoveMomo(void);
+void Scene_RemoveAdultNina(void);
+
+void Scene_JoinMomoWithGarr(void);
 #endif

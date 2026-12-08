@@ -6,7 +6,7 @@ static Callback s_BMagicSimoonDomeStepHandlers[];
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
-MATCH static void BMagic_SimoonInit(void) {
+MATCH void BMagic_SimoonInit(void) {
     u32  slot;
     u32  i;
     u16* dest;

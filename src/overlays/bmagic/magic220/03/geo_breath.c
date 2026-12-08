@@ -5,15 +5,13 @@ static Callback s_BMagicGeoBreathChildStepHandlers[];
 static Callback s_BMagicGeoBreathRecordModeHandlers[];
 static Callback s_BMagicGeoBreathSpiralStepHandlers[];
 
-static void BMagic_GeoBreathRecordTask(void);
-
 #include "overlays/bmagic/shared/Effect_RunSlots.inc.c"
 
 static void Effect_SetActiveActorMatrix(void);
 
 /* Mode entry: clears the effect slots, moves the task to the scroll target, spawns effect 0x61 and brightens the palette rows. */
 /* func_801EED18 */
-MATCH static void BMagic_GeoBreathStart(void) {
+MATCH void BMagic_GeoBreathStart(void) {
     u16* dest;
     u16* src;
     u32  slot;
@@ -268,7 +266,7 @@ MATCH void BMagic_DrawDarkRing(void) {
 }
 
 /* func_801EFF60 */
-MATCH static void BMagic_GeoBreathRecordTask(void) {
+MATCH void BMagic_GeoBreathRecordTask(void) {
     SYS_DISPATCH_TASK(s_BMagicGeoBreathRecordModeHandlers, mode, g_Self);
 }
 

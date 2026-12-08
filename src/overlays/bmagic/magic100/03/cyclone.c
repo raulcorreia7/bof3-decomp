@@ -6,7 +6,7 @@ static Callback s_BMagicCycloneFunnelTaskStepHandlers[];
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
-MATCH static void BMagic_CycloneStart(void) {
+MATCH void BMagic_CycloneStart(void) {
     PartyMember* work;
     PartyMember* counter;
     u8           slot;
@@ -43,7 +43,7 @@ MATCH static void BMagic_CycloneStart(void) {
 }
 
 /* func_801EED9C */
-MATCH static void BMagic_CycloneWait(void) {
+MATCH void BMagic_CycloneWait(void) {
     if (SELF(PartyMember)->arg.count != 0) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10U);
         SELF(PartyMember)->header.mode += 1;

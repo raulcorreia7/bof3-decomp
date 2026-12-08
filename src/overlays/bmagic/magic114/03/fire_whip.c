@@ -20,7 +20,7 @@ MATCH static void BMagic_FireWhipTask(void) {
 }
 
 /* func_801EEDA0 */
-MATCH static void BMagic_FireWhipStart(void) {
+MATCH void BMagic_FireWhipStart(void) {
     PartyMember* work;
     PartyMember* battler;
     u16*         dest;
@@ -53,7 +53,7 @@ MATCH static void BMagic_FireWhipStart(void) {
 }
 
 /* func_801EEE84 */
-MATCH static void BMagic_FireWhipWaitTimer(void) {
+MATCH void BMagic_FireWhipWaitTimer(void) {
     u8 count;
 
     count                    = SELF(PartyMember)->timer + 1;
@@ -65,7 +65,7 @@ MATCH static void BMagic_FireWhipWaitTimer(void) {
 }
 
 /* func_801EEEE4 */
-MATCH static void BMagic_FireWhipWaitCount(void) {
+MATCH void BMagic_FireWhipWaitCount(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count + 1;
@@ -77,7 +77,7 @@ MATCH static void BMagic_FireWhipWaitCount(void) {
 }
 
 /* func_801EEF44 */
-MATCH static void BMagic_FireWhipLaunch(void) {
+MATCH void BMagic_FireWhipLaunch(void) {
     u8  count;
     u32 slot;
 
@@ -95,7 +95,7 @@ MATCH static void BMagic_FireWhipLaunch(void) {
 }
 
 /* func_801EEFFC */
-MATCH static void BMagic_FireWhipRaysHold(void) {
+MATCH void BMagic_FireWhipRaysHold(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count - 1;
@@ -108,7 +108,7 @@ MATCH static void BMagic_FireWhipRaysHold(void) {
 }
 
 /* func_801EF060 */
-MATCH static void BMagic_FireWhipCountdown(void) {
+MATCH void BMagic_FireWhipCountdown(void) {
     u8 count;
 
     count                    = SELF(PartyMember)->timer - 1;

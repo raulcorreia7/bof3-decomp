@@ -5,7 +5,7 @@
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F936C */
-MATCH static void Scene_CedarWoodsHouseRun(void) {
+MATCH void Scene_CedarWoodsHouseRun(void) {
     switch (g_ScenarioState.sub_step) {
         case 0: {
             u8* vars;

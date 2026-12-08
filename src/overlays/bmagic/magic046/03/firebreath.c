@@ -72,7 +72,7 @@ MATCH static void BMagic_FirebreathUpdate(void) {
 }
 
 /* func_801EF014 */
-MATCH static void BMagic_FirebreathPlace(void) {
+MATCH void BMagic_FirebreathPlace(void) {
     PartyMember* work;
     PartyMember* actor;
     s32          z;
@@ -90,7 +90,7 @@ MATCH static void BMagic_FirebreathPlace(void) {
 }
 
 /* func_801EF090 */
-MATCH static void BMagic_FirebreathSpawnMotes(void) {
+MATCH void BMagic_FirebreathSpawnMotes(void) {
     u8 slot;
     u8 tick;
 
@@ -119,7 +119,7 @@ MATCH static void BMagic_FirebreathSpawnMotes(void) {
 #include "overlays/bmagic/shared/Effect_DispatchStep.inc.c"
 
 /* func_801EF250 */
-MATCH static void BMagic_FirebreathEnemyStart(void) {
+MATCH void BMagic_FirebreathEnemyStart(void) {
     g_Self                             = g_BattleEffectBattler;
     g_BattleEffectBattler->param.timer = 0;
     SELF(PartyMember)->arg.count       = 0;
@@ -132,7 +132,7 @@ MATCH static void BMagic_FirebreathEnemyStart(void) {
 #include "overlays/bmagic/shared/Effect_AddActor.inc.c"
 
 /* func_801EF304 */
-MATCH static void Effect_End(void) {
+MATCH void Effect_End(void) {
     Effect_Reset();
 }
 

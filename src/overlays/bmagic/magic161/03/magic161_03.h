@@ -11,4 +11,7 @@ void Effect_SetDuration(void);
 /* func_801EEF3C */
 void BMagic_TimedBlowModeRun(void);
 
+void BMagic_TimedBlowStart(void);
+void BMagic_TimedBlowWait(void);
+
 #endif

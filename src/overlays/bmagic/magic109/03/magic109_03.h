@@ -63,4 +63,9 @@ extern Offset2 g_BMagicSwirlInner[BMAGIC_SWIRL_SEGMENTS];
 /* D_801EFAF8 */
 extern Offset2 g_BMagicSwirlTexOffsets[BMAGIC_SWIRL_RINGS + 1][BMAGIC_SWIRL_SEGMENTS];
 
+void BMagic_SwirlStart(void);
+void BMagic_SwirlGrow(void);
+void BMagic_SwirlHold(void);
+void BMagic_SwirlShrink(void);
+
 #endif

@@ -9,7 +9,7 @@ static SpawnedActor* Scene_SpawnTowerEffect(u8 mode);
 
 /* Advances the scene through its messages and actor effects. */
 /* func_801FC2D0 */
-MATCH static void Scene_RunAngelTower(void) {
+MATCH void Scene_RunAngelTower(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
@@ -402,12 +402,12 @@ MATCH static void Scene_SpawnTowerRubble(void) {
 #include "overlays/scenario/shared/Scene_RunBeydGearLootBody.inc.c"
 
 /* func_801FD0DC */
-MATCH static void Scene_RunLoanedGear(void) {
+MATCH void Scene_RunLoanedGear(void) {
     SCENE_RUN_BEYD_GEAR_LOOT_BODY(MSG_SCENA07_148, MSG_SCENA07_149);
 }
 
 /* func_801FD35C */
-MATCH static void Scene_WaitTidalNotice(void) {
+MATCH void Scene_WaitTidalNotice(void) {
     u8* timer;
 
     timer = &g_ScenarioState.sub_step;
@@ -424,14 +424,14 @@ MATCH static void Scene_WaitTidalNotice(void) {
 static bool Scene_PartyHasGarr(void);
 
 /* func_801FD3FC */
-MATCH static void Scene_TriggerUrkanTalk(Actor* actor) {
+MATCH void Scene_TriggerUrkanTalk(Actor* actor) {
     SYS_SetFlag(g_SceneFlags, 10);
     Game_SetScriptActive();
     SCENE_START_ACTOR(actor, 3, 0x5);
 }
 
 /* func_801FD45C */
-MATCH static void Scene_GrantGuildLetter(Actor* actor) {
+MATCH void Scene_GrantGuildLetter(Actor* actor) {
     SYS_SetFlag(g_SceneFlags, 11);
     Item_VitalAdd(VITAL_ITEM_GUILD_LETTER);
     Game_SetScriptActive();
@@ -439,14 +439,14 @@ MATCH static void Scene_GrantGuildLetter(Actor* actor) {
 }
 
 /* func_801FD4C4 */
-MATCH static void Scene_TriggerTowerDoor(Actor* actor) {
+MATCH void Scene_TriggerTowerDoor(Actor* actor) {
     SYS_SetFlag(g_SceneFlags, 12);
     Game_SetScriptActive();
     SCENE_START_ACTOR(actor, 9, 0x1D);
 }
 
 /* func_801FD524 */
-MATCH static void Scene_BeginLoanWeapon(void) {
+MATCH void Scene_BeginLoanWeapon(void) {
     Game_SetScriptActive();
     g_ScriptVars[0] = 0;
     g_ScriptVars[1] = 0;
@@ -461,7 +461,7 @@ MATCH static void Scene_BeginLoanWeapon(void) {
 }
 
 /* func_801FD5A0 */
-MATCH static void Scene_BeginLoanArmor(void) {
+MATCH void Scene_BeginLoanArmor(void) {
     Game_SetScriptActive();
     g_ScriptVars[0] = 0;
     g_ScriptVars[1] = 0;
@@ -491,7 +491,7 @@ MATCH static SpawnedActor* Scene_SpawnTowerEffect(u8 mode) {
 }
 
 /* func_801FD67C */
-MATCH static s8 Scene_CheckAngelStep(s32 x, s32 y) {
+MATCH s8 Scene_CheckAngelStep(s32 x, s32 y) {
     if ((g_GameArea.area_id == AREA_ID_URKAN_TAPA) && (SYS_TestFlag(g_SceneFlags, 4) != 0) && (SYS_TestFlag(g_SceneFlags, 7) == 0) && (x == 0x348000) && ((u32)(FIX_INT(y) - 0x13) < 4U)) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 5;
@@ -544,7 +544,7 @@ MATCH static s8 Scene_CheckAngelStep(s32 x, s32 y) {
 }
 
 /* func_801FD960 */
-MATCH static s32 Scene_BeginGisshanFight(s32 x, s32 y) {
+MATCH s32 Scene_BeginGisshanFight(s32 x, s32 y) {
     s32 value;
 
     if (g_GameArea.area_id == AREA_ID_MOUNT_ZUBLO_GISSHAN) {
@@ -578,7 +578,7 @@ MATCH static bool Scene_PartyHasGarr(void) {
 #include "overlays/scenario/shared/Scene_DispatchByPosition.inc.c"
 
 /* func_801FDAFC */
-MATCH static void Scene_BeginAngelTower(void) {
+MATCH void Scene_BeginAngelTower(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 6;
     g_ScenarioState.sub_step = 0xA;
@@ -588,17 +588,17 @@ MATCH static void Scene_BeginAngelTower(void) {
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungNinaYoungMomo.inc.c"
 
 /* func_801FDB80 */
-MATCH static void Scene_SetPartyRyuYoungNinaYoungGarr(void) {
+MATCH void Scene_SetPartyRyuYoungNinaYoungGarr(void) {
     SCENE_SET_PARTY_NO_RESTAGE(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR);
 }
 
 /* func_801FDBCC */
-MATCH static void Party_RemoveThirdMember(void) {
+MATCH void Party_RemoveThirdMember(void) {
     Party_MemberRemove(g_Game.members[2].chr.character_id);
 }
 
 /* func_801FDBF4 */
-MATCH static void Party_RemoveCompanions(void) {
+MATCH void Party_RemoveCompanions(void) {
     Party_MemberRemove(CHAR_ID_GARR);
     g_SaveData.characters[g_CharSlot[CHAR_ID_NINA_YOUNG]].party_flags &= ~PARTY_FLAG_JOINED;
     g_SaveData.characters[g_CharSlot[CHAR_ID_MOMO]].party_flags &= ~PARTY_FLAG_JOINED;

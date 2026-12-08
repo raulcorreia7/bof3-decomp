@@ -55,4 +55,20 @@ void Area_TintRise(void);
 void Area_TintStart(void);
 void func_801F3F68(void);
 
+void Area_AnswerSetupParty(void);
+void Area_AnswerSetupParty_801F3AA0(void);
+void UI_MessageClearRequest(void);
+void func_801F3B48(void);
+void Area_AnswerTradeItems(void);
+void Area_AnswerMasterSubStep3(void);
+void Area_AnswerMasterSubStep5(void);
+void Area_AnswerComeAgain(void);
+void Area_AnswerComeAgain_801F3D78(void);
+void UI_MessageClear(void);
+void Area_SetCameraZOffset(void);
+void Area_ResetCameraOffsetZ(void);
+void Area_RunSubStep(void);
+void Area_ClearCellCodes(void);
+void Area_StartScrollRoute(void);
+
 #endif

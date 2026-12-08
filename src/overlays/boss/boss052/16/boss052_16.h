@@ -13,4 +13,8 @@ extern u16      g_BossEnemyActions[];
 /* D_800C1FA4 */
 extern Callback g_BossCastOverlayModeHandlers[];
 
+void Boss_InitCastOverlay(void);
+void Boss_ResetEffect(void);
+void Boss_StepCastOverlay(void);
+
 #endif

@@ -139,7 +139,7 @@ MATCH s32 func_801F3210(s32 x, s32 y) {
     return 0;
 }
 
-MATCH static void func_801F32B0(void) {
+MATCH void func_801F32B0(void) {
     if (g_GameLastAreaId == AREA_ID_RHAPALA_WORLD_MAP) {
         if (g_GameCellType == 0) {
             SYS_SetFlag(g_SaveData.scene_event_flags, 79);

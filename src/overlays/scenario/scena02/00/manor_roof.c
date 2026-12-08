@@ -2,7 +2,7 @@
 #include "scena02_00.h"
 
 /* func_801FA1F0 */
-MATCH static void Scene_ManorRoofRun(void) {
+MATCH void Scene_ManorRoofRun(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScriptVars[2]          = 1;

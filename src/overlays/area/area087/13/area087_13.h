@@ -52,4 +52,10 @@ void func_801F3094(void);
 void Area_ActorSpawnFlock(void);
 void Area_ActorStartFlying(void);
 
+void UI_MessageClearOnCancel(void);
+void func_801F4640(void);
+void Area_StepStreamSetDrawMode(void);
+
+extern void* D_801F4F88[];
+
 #endif

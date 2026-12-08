@@ -35,4 +35,6 @@ void BMagic_LavaburstSparkFade(void);
 
 void BMagic_LavaburstChildUpdate(void);
 
+void BMagic_LavaburstRecordRun(void);
+
 #endif

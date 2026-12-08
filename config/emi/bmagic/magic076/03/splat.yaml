@@ -6,9 +6,9 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
       - [0x4, .data, revive_handlers]
-      - [0x1C, bin, BMagic_EffectStepHandlers]
+      - [0x1C, .data, overlay_data]
   - name: main
     type: code
     start: 0x28

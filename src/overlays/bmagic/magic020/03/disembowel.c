@@ -23,7 +23,7 @@ static void BMagic_DisembowelSlashStart(void);
 static void BMagic_DisembowelSlashPlay(void);
 
 /* func_801EECC0 */
-MATCH static void BMagic_DisembowelStart(void) {
+MATCH void BMagic_DisembowelStart(void) {
     u32 index;
     s32 i;
 
@@ -62,7 +62,7 @@ MATCH static void BMagic_DisembowelStart(void) {
 }
 
 /* func_801EF0F8 */
-MATCH static void BMagic_DisembowelDarken(void) {
+MATCH void BMagic_DisembowelDarken(void) {
     PartyMember* work;
     u32          slot;
     u8           i;
@@ -91,7 +91,7 @@ MATCH static void BMagic_DisembowelDarken(void) {
 }
 
 /* func_801EF234 */
-MATCH static void BMagic_DisembowelFlashFade(void) {
+MATCH void BMagic_DisembowelFlashFade(void) {
     u8 timer;
 
     BMagic_DisembowelDrawFlash();
@@ -105,7 +105,7 @@ MATCH static void BMagic_DisembowelFlashFade(void) {
 }
 
 /* func_801EF2A8 */
-MATCH static void BMagic_DisembowelEnd(void) {
+MATCH void BMagic_DisembowelEnd(void) {
     if (SELF(PartyMember)->param.timer == 0xFF) {
         func_800AFC54();
         g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;

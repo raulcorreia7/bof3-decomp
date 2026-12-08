@@ -1,0 +1,7 @@
+#include "area151_13.h"
+
+/* D_801F54E4 */
+Vec2U16  g_FlockVelocity[4] ALIGNED(4)  = {{0, 57344}, {57344, 0}, {0, 8192}, {8192, 0}};
+/* D_801F54F4 */
+u8       g_FlockScript[4][2] ALIGNED(4) = {{0x00, 0x00}, {0x00, 0x01}, {0x01, 0x00}, {0x01, 0x01}};
+Callback D_801F54FC[2] ALIGNED(4)       = {(Callback)func_801F457C, (Callback)Area_StepStreamSetDrawMode};

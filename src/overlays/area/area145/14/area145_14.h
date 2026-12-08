@@ -73,4 +73,20 @@ void func_801F2E2C(void);
 void Area_ColonyDropFall(void);
 void Area_ColonyDropStart(void);
 
+void func_801F38E0(void);
+void Area_DrawActorLightPillar(void);
+void func_801F3C90(void);
+void func_801F3CE4(void);
+void Area_RunSubStep(void);
+void Area_EnterRelayPointPortal(void);
+void Area_ActorRunAreaStep(void);
+void UI_MessageShowParty(void);
+void Area_ShowPartyMessage1(void);
+void Area_ShowPartyMessage2(void);
+void Area_ShowFoundKeyItem(void);
+void Area_SkipIfHasKey(void);
+void Area_PauseBGM(void);
+void Area_ResumeBGM(void);
+void Area_DoNothing(void);
+
 #endif

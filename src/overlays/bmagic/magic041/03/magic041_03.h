@@ -12,6 +12,12 @@ void Effect_CountUpByTwoAndStep(void);
 void Effect_NextStepOnLastTick(void);
 void Effect_TickOnTimerZero(void);
 
+void BMagic_BerserkStart(void);
+void BMagic_BerserkTint(void);
+void BMagic_BerserkBrighten(void);
+void Effect_NextStepOnWorkLastTick(void);
+void BMagic_BerserkFade(void);
+
 #endif
 
 /* func_801EF27C */

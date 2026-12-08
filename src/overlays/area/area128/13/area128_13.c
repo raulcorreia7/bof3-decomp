@@ -38,7 +38,7 @@ MATCH void func_801F2C04(void) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
 }
 
-MATCH static void func_801F2F84(void) {
+MATCH void func_801F2F84(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
         g_ScriptWorkRecord->script_cursor = 11;
@@ -50,7 +50,7 @@ MATCH static void func_801F2F84(void) {
 }
 
 /* func_801F2FD8 */
-MATCH static void Area_AnswerStartNow(void) {
+MATCH void Area_AnswerStartNow(void) {
     if (g_UIMessageChoice == 0) {
         Scene_StartEvent(0x38, 0xA);
         g_UIMessageState.request = MSG_AREA128_START_NOW;
@@ -76,7 +76,7 @@ MATCH void func_801F3030(void) {
 }
 
 /* func_801F307C */
-MATCH static void Area_SkipIfGarr(void) {
+MATCH void Area_SkipIfGarr(void) {
     if (g_Game.current->chr.character_id == CHAR_ID_GARR) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 1);
     }
@@ -118,7 +118,7 @@ MATCH static void func_801F3184(void* entity) {
     actor->script_cursor = actor->script_cursor + 1;
 }
 
-MATCH static void func_801F31D0(void) {
+MATCH void func_801F31D0(void) {
     if (g_GameArea.last_area_id == AREA_ID_STEEL_BEACH_MAP) {
         SYS_SetFlag(g_SaveData.scene_event_flags, 67);
         SYS_ClearFlag(g_SaveData.scene_event_flags, 66);

@@ -106,7 +106,7 @@ MATCH static void Area_RelayPlatformSlideUpdate(void) {
 }
 
 /* func_801F3130 */
-MATCH static void Area_RelayPlatformSlideStart(void) {
+MATCH void Area_RelayPlatformSlideStart(void) {
     SELF(Actor)->screen_y = 0;
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 40) != 0) {
         Actor_Clear();
@@ -117,7 +117,7 @@ MATCH static void Area_RelayPlatformSlideStart(void) {
 }
 
 /* func_801F319C */
-MATCH static void Area_RelayPlatformSlideWaitFlag(void) {
+MATCH void Area_RelayPlatformSlideWaitFlag(void) {
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 40)) {
         SELF(Actor)->header.step++;
     }
@@ -125,7 +125,7 @@ MATCH static void Area_RelayPlatformSlideWaitFlag(void) {
 }
 
 /* func_801F31F0 */
-MATCH static void Area_RelayPlatformSlideMove(void) {
+MATCH void Area_RelayPlatformSlideMove(void) {
     SELF(Actor)->screen_y += 4;
     if (SELF(Actor)->screen_y >= 0x100) {
         Actor_Clear();
@@ -169,11 +169,11 @@ MATCH static void Area_RelayPlatformDrawSlide(void) {
 }
 
 /* func_801F33D0 */
-MATCH static void UI_MessageAnswerSelect(void) {
+MATCH void UI_MessageAnswerSelect(void) {
     WORLD_SELECT_ANSWER_MESSAGE(3, 2);
 }
 
-MATCH static void func_801F33F8(void) {
+MATCH void func_801F33F8(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Game_SetScriptActive();
@@ -188,7 +188,7 @@ MATCH void func_801F3448(void) {
 
 /* Walks the cell grid from the actor along its facing while the cells are empty and sets the script step count from the cells crossed. */
 /* func_801F3460 */
-MATCH static void Area_RelayPlatformMarkCell(void) {
+MATCH void Area_RelayPlatformMarkCell(void) {
     s16 x;
     s16 y;
     s8  offset;
@@ -229,7 +229,7 @@ done:
 /* Reads the cell the lead party member stands on and turns the lead's facing to
  * the direction the cell's event record asks for. */
 /* func_801F35F4 */
-MATCH static void Area_RelayPlatformAttachAtLeader(void) {
+MATCH void Area_RelayPlatformAttachAtLeader(void) {
     u8  col;
     u8  row;
     u8  cell;
@@ -257,7 +257,7 @@ MATCH static void Area_RelayPlatformAttachAtLeader(void) {
 }
 
 /* func_801F3768 */
-MATCH static void Area_RelayPlatformSetMemberBit(void) {
+MATCH void Area_RelayPlatformSetMemberBit(void) {
     Actor* state;
 
     state           = SELF(Actor);
@@ -265,7 +265,7 @@ MATCH static void Area_RelayPlatformSetMemberBit(void) {
 }
 
 /* func_801F3790 */
-MATCH static void Area_RelayPlatformWaitMemberBit(void) {
+MATCH void Area_RelayPlatformWaitMemberBit(void) {
     u32 slot = -(((s32)g_CurrentActor - (s32)g_PartyActors) * 0xD79435E5) >> 3;
 
     if (g_ScriptVars[3] != (16 << slot)) {
@@ -275,7 +275,7 @@ MATCH static void Area_RelayPlatformWaitMemberBit(void) {
 
 /* Place the current member on the grid: clear its old cell, then mark the cell under the task. */
 /* func_801F3808 */
-MATCH static void Area_RelayPlatformPlaceMember(void) {
+MATCH void Area_RelayPlatformPlaceMember(void) {
     s16 x;
     s16 y;
     u8  index;
@@ -304,7 +304,7 @@ MATCH static void Area_RelayPlatformPlaceMember(void) {
 }
 
 /* func_801F39E0 */
-MATCH static void Area_RelayPlatformAttachAhead(void) {
+MATCH void Area_RelayPlatformAttachAhead(void) {
     u8  x;
     u8  y;
     u8  facing;
@@ -350,7 +350,7 @@ static inline s8 Area_SlideCell(s8 x, s8 y) {
 
 /* Walks the cell grid from the actor along its facing up to a wall cell and starts the slide over the cells crossed. */
 /* func_801F3BC0 */
-MATCH static void Area_RelayPlatformSlideAhead(void) {
+MATCH void Area_RelayPlatformSlideAhead(void) {
     s8  x;
     s8  y;
     s8  offset;
@@ -385,7 +385,7 @@ done:
 
 /* Walks the lead party member toward the cell the focus actor faces, then starts
  * a 32-frame move along the step the cell's event record gives. */
-MATCH static void func_801F3D3C(void) {
+MATCH void func_801F3D3C(void) {
     Coord target_x;
     Coord target_y;
     s32   dx;
@@ -584,7 +584,7 @@ MATCH void func_801F4604(s32 cell_x, s32 cell_y, s32 tile_value) {
 }
 
 /* func_801F46A8 */
-MATCH static void Area_RelayPlatformInit(void) {
+MATCH void Area_RelayPlatformInit(void) {
     s16 i;
     s16 j;
 

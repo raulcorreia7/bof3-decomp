@@ -59,7 +59,7 @@ MATCH void BMagic_CombustionDrawSpark(void) {
 }
 
 /* func_801F0504 */
-MATCH static void BMagic_CombustionWaveUpdate(void) {
+MATCH void BMagic_CombustionWaveUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicCombustionWaveStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_CombustionDrawWave();

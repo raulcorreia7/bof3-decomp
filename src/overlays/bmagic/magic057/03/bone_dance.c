@@ -23,7 +23,7 @@ static void BMagic_BoneDanceShakeUp(void);
 
 /* Places the task at the active battler, copies palette 26 and advances the task mode. */
 /* func_801EECB0 */
-MATCH static void BMagic_BoneDanceInit(void) {
+MATCH void BMagic_BoneDanceInit(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
@@ -34,7 +34,7 @@ MATCH static void BMagic_BoneDanceInit(void) {
 
 /* Runs the task step that header.step (byte 0x02) selects from s_BMagicBoneDanceTaskStepHandlers. */
 /* func_801EED2C */
-MATCH static void BMagic_BoneDanceTaskUpdate(void) {
+MATCH void BMagic_BoneDanceTaskUpdate(void) {
     BMagicBoneDanceTaskStepHandlers table;
 
     table = s_BMagicBoneDanceTaskStepHandlers;
@@ -111,7 +111,7 @@ MATCH static void BMagic_BoneDanceWaitBones(void) {
 
 /* Raises BATTLE_STATE_EFFECT_PLAYING, marks the selected battlers damaged and clears the effect. */
 /* func_801EEFEC */
-MATCH static void BMagic_BoneDanceEnd(void) {
+MATCH void BMagic_BoneDanceEnd(void) {
     u16* battle_flags;
 
     battle_flags = &g_BattleState;

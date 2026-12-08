@@ -23,7 +23,7 @@ MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
-MATCH static void func_801F6CA4(void) {
+MATCH void func_801F6CA4(void) {
     SpawnedActor* slot;
     s32           index;
 
@@ -41,16 +41,16 @@ MATCH static void func_801F6CA4(void) {
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801F6D50 */
-MATCH static void Scene_ModeIdle_801F6D50(void) {
+MATCH void Scene_ModeIdle_801F6D50(void) {
 }
 
 /* func_801F6D58 */
-MATCH static s32 Scene_Scenario19TestArriveTrigger(void) {
+MATCH s32 Scene_Scenario19TestArriveTrigger(void) {
     return 0;
 }
 
 /* func_801F6D60 */
-MATCH static s32 Scene_Scenario19TestStepTrigger(void) {
+MATCH s32 Scene_Scenario19TestStepTrigger(void) {
     return 0;
 }
 
@@ -58,7 +58,7 @@ MATCH static s32 Scene_Scenario19TestStepTrigger(void) {
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungTeepoRei.inc.c"
 
 /* func_801F6DB4 */
-MATCH static void Scene_ModeIdle_801F6DB4(void) {
+MATCH void Scene_ModeIdle_801F6DB4(void) {
 }
 
 Callback D_801F6DD0[3] = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};

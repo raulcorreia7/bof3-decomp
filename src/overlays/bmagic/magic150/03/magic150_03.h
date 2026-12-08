@@ -68,4 +68,11 @@ extern Magic150SpanPair g_BMagicEyeBeamSpan;
 
 void func_801AFE18(void);
 
+void BMagic_EyeBeamStart(void);
+void BMagic_EyeBeamCharge(void);
+void BMagic_EyeBeamWaitSparks(void);
+void BMagic_EyeBeamWiden(void);
+void BMagic_EyeBeamFire(void);
+void BMagic_EyeBeamShrink(void);
+
 #endif

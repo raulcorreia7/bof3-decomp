@@ -472,7 +472,7 @@ MATCH static void Area_AngelTowerSpinTurn(void) {
 }
 
 /* func_801F4334 */
-MATCH static void Area_AngelTowerSpinFade(void) {
+MATCH void Area_AngelTowerSpinFade(void) {
     Actor* task;
     u16    x;
     s16    y;
@@ -638,7 +638,7 @@ MATCH static void Area_AngelTowerSkyUpdate(void) {
 }
 
 /* func_801F4A18 */
-MATCH static void Area_AngelTowerSkyStart(void) {
+MATCH void Area_AngelTowerSkyStart(void) {
     s32    x_offset = TO_COORD(35) + COORD_HALF;
     s32    y_offset = TO_COORD(27) + COORD_HALF;
     Actor* work     = SELF(Actor);
@@ -661,7 +661,7 @@ MATCH static void Area_AngelTowerSkyStart(void) {
 }
 
 /* func_801F4A90 */
-MATCH static void Area_AngelTowerSkyWaitDim(void) {
+MATCH void Area_AngelTowerSkyWaitDim(void) {
     if (*g_ScriptVars == 0x26) {
         Area_AngelTowerShadePalette(0x40);
         D_8014933A = 0;
@@ -672,7 +672,7 @@ MATCH static void Area_AngelTowerSkyWaitDim(void) {
 }
 
 /* func_801F4AFC */
-MATCH static void Area_AngelTowerSkyUndim(void) {
+MATCH void Area_AngelTowerSkyUndim(void) {
     Actor* actor;
 
     Area_AngelTowerShadePalette(0x80);
@@ -682,7 +682,7 @@ MATCH static void Area_AngelTowerSkyUndim(void) {
 }
 
 /* func_801F4B3C */
-MATCH static void Area_AngelTowerSkyWarm(void) {
+MATCH void Area_AngelTowerSkyWarm(void) {
     Actor* draw_cell;
     Actor* inc_cell;
     Actor* gate_cell;
@@ -706,7 +706,7 @@ MATCH static void Area_AngelTowerSkyWarm(void) {
 }
 
 /* func_801F4C34 */
-MATCH static void Area_DrawGradientWait(void) {
+MATCH void Area_DrawGradientWait(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
     if (g_ScriptVars[0] == 0x29) {
@@ -715,7 +715,7 @@ MATCH static void Area_DrawGradientWait(void) {
 }
 
 /* Steps the screen ramp colour with the work timer and flags its end. */
-MATCH static void func_801F4C90(void) {
+MATCH void func_801F4C90(void) {
     s32 level;
     u32 color;
 
@@ -731,7 +731,7 @@ MATCH static void func_801F4C90(void) {
 }
 
 /* func_801F4D6C */
-MATCH static void Area_AngelTowerSkyWaitSound(void) {
+MATCH void Area_AngelTowerSkyWaitSound(void) {
     if (g_ScriptVars[0] == 0x32) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
         SELF(Actor)->timer = 0;
@@ -742,7 +742,7 @@ MATCH static void Area_AngelTowerSkyWaitSound(void) {
 /* Advances the area fade: the blend colour and shade follow the timer, the
  * three offset bytes take the scroll nudge, and the step ends after 0x5B frames. */
 /* func_801F4DC8 */
-MATCH static void Area_AngelTowerSkyDim(void) {
+MATCH void Area_AngelTowerSkyDim(void) {
     Actor* color_cell;
     Actor* shade_cell;
     Actor* offset_cell;
@@ -776,7 +776,7 @@ MATCH static void Area_AngelTowerSkyDim(void) {
 }
 
 /* func_801F4F28 */
-MATCH static void Area_DrawGradientWait_801F4F28(void) {
+MATCH void Area_DrawGradientWait_801F4F28(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
     if (g_ScriptVars[0] == 0x35) {
@@ -786,7 +786,7 @@ MATCH static void Area_DrawGradientWait_801F4F28(void) {
 }
 
 /* func_801F4F88 */
-MATCH static void Area_AngelTowerSkyTrail(void) {
+MATCH void Area_AngelTowerSkyTrail(void) {
     setVector(&g_ScratchPadVectors[0], -0x2E40, -0x3240, -0x3E0);
     setVector(&g_ScratchPadVectors[1], 0, 0, g_FrameCount << 5);
     Area_AngelTowerDrawTrail(SELF(Actor)->timer * 4, 0x1F, 0, 0x18);
@@ -799,7 +799,7 @@ MATCH static void Area_AngelTowerSkyTrail(void) {
 }
 
 /* func_801F5068 */
-MATCH static void Area_DrawGradientWait_801F5068(void) {
+MATCH void Area_DrawGradientWait_801F5068(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
     if (g_ScriptVars[0] == 0x37) {
@@ -808,7 +808,7 @@ MATCH static void Area_DrawGradientWait_801F5068(void) {
 }
 
 /* func_801F50C4 */
-MATCH static void Area_AngelTowerSkyFlash(void) {
+MATCH void Area_AngelTowerSkyFlash(void) {
     D_8014933A = 0;
     Area_DrawGradient(-1);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
@@ -818,7 +818,7 @@ MATCH static void Area_AngelTowerSkyFlash(void) {
 }
 
 /* func_801F5124 */
-MATCH static void Area_AngelTowerSkySpin(void) {
+MATCH void Area_AngelTowerSkySpin(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
     SELF(Actor)->sort_key = (SELF(Actor)->sort_key - SELF(Actor)->vel.z / 10000) & 0xFFD;
@@ -829,7 +829,7 @@ MATCH static void Area_AngelTowerSkySpin(void) {
 }
 
 /* func_801F51BC */
-MATCH static void Area_AngelTowerSkySpinFade(void) {
+MATCH void Area_AngelTowerSkySpinFade(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
     SELF(Actor)->screen_y -= 6;
@@ -842,7 +842,7 @@ MATCH static void Area_AngelTowerSkySpinFade(void) {
 }
 
 /* func_801F527C */
-MATCH static void Area_DrawGradientWait_801F527C(void) {
+MATCH void Area_DrawGradientWait_801F527C(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
     if (g_ScriptVars[0] == 0x3B) {
@@ -851,7 +851,7 @@ MATCH static void Area_DrawGradientWait_801F527C(void) {
 }
 
 /* func_801F52D8 */
-MATCH static void Area_AngelTowerSkyWhiteOut(void) {
+MATCH void Area_AngelTowerSkyWhiteOut(void) {
     POLY_F4* poly = GFX_CURSOR(POLY_F4);
 
     SetPolyF4(poly);
@@ -919,7 +919,7 @@ MATCH static void Area_DrawGradient(s32 colors) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, texture_page);
 }
 
-MATCH static void func_801F5594(void) {
+MATCH void func_801F5594(void) {
     u8 slot;
 
     slot = g_Game.current->chr.character_id;
@@ -932,7 +932,7 @@ MATCH static void func_801F5594(void) {
     }
 }
 
-MATCH static void func_801F55F4(void) {
+MATCH void func_801F55F4(void) {
     SELF(Actor)->voice_flags.raw = 5;
 }
 
@@ -952,7 +952,7 @@ MATCH void func_801F5608(void) {
 }
 
 /* func_801F56EC */
-MATCH static void Area_ShowEntryDenied(void) {
+MATCH void Area_ShowEntryDenied(void) {
     UI_MessageStartArea(SYS_TestFlag(g_SceneFlags, 4) ? MSG_AREA082_ENTRY_DENIED_HOLY_GROUND : MSG_AREA082_ENTRY_DENIED_PERMIT);
     g_GameStateIndex = GAME_REQUEST_MESSAGE;
 }

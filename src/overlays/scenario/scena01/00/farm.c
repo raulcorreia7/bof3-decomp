@@ -3,7 +3,7 @@
 #include "shared/etc.h"
 
 /* func_801FC488 */
-MATCH static void Scene_RunManorDeparture(void) {
+MATCH void Scene_RunManorDeparture(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScenarioState.sub_step = 3;
@@ -62,7 +62,7 @@ MATCH static void Scene_RunManorDeparture(void) {
 }
 
 /* func_801FC6B4 */
-MATCH static void Scene_RunFarmRest(void) {
+MATCH void Scene_RunFarmRest(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -119,7 +119,7 @@ MATCH static void Scene_RunFarmRest(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FC890 */
-MATCH static void Scene_ModeIdle_801FC890(void) {
+MATCH void Scene_ModeIdle_801FC890(void) {
 }
 
 /* Shared code, placed here for link order. */
@@ -128,7 +128,7 @@ MATCH static void Scene_ModeIdle_801FC890(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FC898 */
-MATCH static void Scene_RunHouseRest(void) {
+MATCH void Scene_RunHouseRest(void) {
     switch (g_ScenarioState.sub_step) {
         case 0: {
             u8* vars;
@@ -251,7 +251,7 @@ MATCH static void Scene_RunHouseRest(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FCC24 */
-MATCH static void Scene_RunCubsScene(void) {
+MATCH void Scene_RunCubsScene(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             SND_SeqStop(0, 0);
@@ -274,11 +274,11 @@ MATCH static void Scene_RunCubsScene(void) {
 }
 
 /* func_801FCCF4 */
-MATCH static void Scene_ModeIdle_801FCCF4(void) {
+MATCH void Scene_ModeIdle_801FCCF4(void) {
 }
 
 /* func_801FCCFC */
-MATCH static void Scene_ShowHouseWarning(void) {
+MATCH void Scene_ShowHouseWarning(void) {
     u8* state;
 
     state = &g_ScenarioState.sub_step;
@@ -300,11 +300,11 @@ MATCH static void Scene_ShowHouseWarning(void) {
 }
 
 /* func_801FCD9C */
-MATCH static void Scene_ShowBunyanWarning(void) {
+MATCH void Scene_ShowBunyanWarning(void) {
     SCENE_SHOW_WARNING_STEP(MSG_SCENA01_052, 0x6);
 }
 
 /* func_801FCE30 */
-MATCH static void Scene_ShowWoodsWarning(void) {
+MATCH void Scene_ShowWoodsWarning(void) {
     SCENE_SHOW_WARNING_STEP(MSG_SCENA01_052, 0);
 }

@@ -20,4 +20,6 @@ void BMagic_OrbFly(void);
 /* func_801EEF84 */
 void BMagic_OrbDissolve(void);
 
+void BMagic_OrbSpawn(void);
+
 #endif

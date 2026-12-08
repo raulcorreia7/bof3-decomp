@@ -11,7 +11,7 @@ static const BMagicMainCannonStepHandlers s_BMagicMainCannonBlastStepHandlers;
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC88 */
-MATCH static void BMagic_MainCannonStart(void) {
+MATCH void BMagic_MainCannonStart(void) {
     PartyMember* work;
     PartyMember* saved_work;
     u16*         src;
@@ -38,7 +38,7 @@ MATCH static void BMagic_MainCannonStart(void) {
 }
 
 /* func_801EED60 */
-MATCH static void BMagic_MainCannonFire(void) {
+MATCH void BMagic_MainCannonFire(void) {
     PartyMember* saved_work;
     u8           slot;
 
@@ -68,7 +68,7 @@ MATCH static void BMagic_MainCannonFire(void) {
 }
 
 /* func_801EEED8 */
-MATCH static void BMagic_MainCannonEnd(void) {
+MATCH void BMagic_MainCannonEnd(void) {
     PartyMember* saved_work;
 
     saved_work = SELF(PartyMember);

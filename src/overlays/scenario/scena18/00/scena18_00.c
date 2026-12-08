@@ -24,23 +24,23 @@ MATCH void Scene_ModeRun(void) {
 }
 
 /* func_801F6CA4 */
-MATCH static void Scene_ModeIdle(void) {
+MATCH void Scene_ModeIdle(void) {
 }
 
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801F6CEC */
-MATCH static void Scene_ModeIdle_801F6CEC(void) {
+MATCH void Scene_ModeIdle_801F6CEC(void) {
 }
 
 /* func_801F6CF4 */
-MATCH static s32 Scene_Scenario18TestArriveTrigger(void) {
+MATCH s32 Scene_Scenario18TestArriveTrigger(void) {
     return 0;
 }
 
 /* func_801F6CFC */
-MATCH static s32 Scene_Scenario18TestStepTrigger(void) {
+MATCH s32 Scene_Scenario18TestStepTrigger(void) {
     return 0;
 }
 
@@ -48,7 +48,7 @@ MATCH static s32 Scene_Scenario18TestStepTrigger(void) {
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungTeepoRei.inc.c"
 
 /* func_801F6D50 */
-MATCH static void Scene_ModeIdle_801F6D50(void) {
+MATCH void Scene_ModeIdle_801F6D50(void) {
 }
 
 Callback D_801F6D6C[3] = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};

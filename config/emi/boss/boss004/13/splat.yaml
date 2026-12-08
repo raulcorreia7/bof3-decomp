@@ -10,7 +10,7 @@ segments:
     vram: 0x800C1800
     align: 4
     subsegments:
-      - [0x0, bin, g_EmiOverlayHeader]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x4
@@ -25,9 +25,5 @@ segments:
       - [0x7B0, c, battle_hooks2]
       - [0xB4C, c, battle_hooks3]
       - [0xF20, .data, battle_hooks3]
-      - [0xF2C, bin, D_800C272C]
-      - [0xF38, bin, g_BossEnemyActions]
-      - [0xF40, bin, g_BossModeHandlers]
-      - [0xF70, bin, D_800C2770]
-      - [0xF88, .data, battle_hooks]
+      - [0xF2C, .data, battle_hooks]
   - [0xFA0]

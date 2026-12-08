@@ -10,7 +10,7 @@ segments:
     vram: 0x800C1800
     align: 4
     subsegments:
-      - [0x0, bin, g_EmiOverlayHeader]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x4
@@ -19,9 +19,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, boss031_13]
-      - [0x2B8, bin, g_BossEnemyScript]
-      - [0x2C4, bin, g_BossEnemyActions]
-      - [0x2CC, bin, g_BossModeHandlers]
-      - [0x2FC, bin, g_BossStepHandlers]
-      - [0x314, .data, boss031_13]
+      - [0x2B8, .data, boss031_13]
   - [0x320]

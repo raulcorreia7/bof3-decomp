@@ -51,7 +51,7 @@ MATCH static void Boss_DropCharredBody(void) {
             SELF(PartyMember)->pos.x.fixed += TO_COORD(1) + COORD_HALF;
         }
         COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed);
-        g_BattleCurrentEnemy->script        = &D_800C272C;
+        g_BattleCurrentEnemy->script        = D_800C272C;
         Script_Select(1U);
         result = &g_Battle.outcome.result;
         *result |= 4;
@@ -136,6 +136,13 @@ MATCH static void Boss_EndMinerEngineerBattle(void) {
     SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[1].frame_cells;
 }
 
+u8       D_800C272C[12]                   = {0x01, 0x81, 0x01, 0x81, 0x01, 0x81, 0x01, 0x81, 0x01, 0x81, 0x00, 0x00};
+/* D_800C2738 */
+u16      g_BossEnemyActions[4]            = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
+/* D_800C2740 */
+Callback g_BossModeHandlers[12]           = {Boss_InitEnemyScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                             Boss_RunHitStep,      Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Boss_RunStep};
+Callback D_800C2770[6]                    = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_EndDefeat, Battle_EnemyRunHPChange};
 /* D_800C2788 */
 Callback g_BossStepHandlers[3]            = {Boss_StartCollapseTimer, Boss_DropCharredBody, Boss_StepScriptAnimation};
 /* D_800C2794 */

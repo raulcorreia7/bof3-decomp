@@ -24,7 +24,14 @@ segments:
     align: 1
     subalign: 1
     subsegments:
-      - [0x2D1C, bin, area088_13_payload]
+      - [0x2D1C, .data, overlay_data_1]
       - [0x35A0, .data, area088_13_handlers]
-      - [0x3658, bin, g_FlockVelocity]
+      - [0x3658, .data, overlay_data_2]
+  - name: tail
+    type: code
+    start: 0x3678
+    vram: 0x801F6278
+    align: 2
+    subsegments:
+      - [0x3678, .data, overlay_data_tail]
   - [0x3682]

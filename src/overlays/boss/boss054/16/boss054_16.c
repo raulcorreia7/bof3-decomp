@@ -74,7 +74,7 @@ MATCH void Boss_StartBarrageAnim(void) {
 }
 
 /* func_800C1AB4 */
-MATCH static void Boss_WaitBarrageSound(void) {
+MATCH void Boss_WaitBarrageSound(void) {
     PartyMember* saved_work;
     s32          timer;
 
@@ -104,7 +104,7 @@ MATCH void Boss_EndBarrageWindup(void) {
 }
 
 /* func_800C1BA8 */
-MATCH static void Boss_SpawnBarrageDrop(void) {
+MATCH void Boss_SpawnBarrageDrop(void) {
     u32 slot;
 
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 93) & BYTE_MASK;
@@ -114,7 +114,7 @@ MATCH static void Boss_SpawnBarrageDrop(void) {
 }
 
 /* func_800C1C18 */
-MATCH static void Boss_WaitBarrageHit(void) {
+MATCH void Boss_WaitBarrageHit(void) {
     u8* selector;
     u32 slot;
     u32 step;
@@ -161,7 +161,7 @@ MATCH static void Boss_StepDropProjectile(void) {
 }
 
 /* func_800C1E0C */
-MATCH static void Boss_InitDropProjectile(void) {
+MATCH void Boss_InitDropProjectile(void) {
     Area_SceneSelectRecord(467);
     if (g_Battle.target_selector < 3) {
         SELF(PartyMember)->pos.x = g_Game.members[g_Battle.target_selector].pos.x;
@@ -188,7 +188,7 @@ MATCH static void Boss_InitDropProjectile(void) {
 /* The scratchpad work area is the party member this landing moves; each use reloads the cell. */
 
 /* func_800C1FA8 */
-MATCH static void Boss_FallDropProjectile(void) {
+MATCH void Boss_FallDropProjectile(void) {
     COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
     SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
     /* FAKE: the s16 return is read as s32; retail adds 0x180 to the raw register. */
@@ -198,11 +198,19 @@ MATCH static void Boss_FallDropProjectile(void) {
 }
 
 /* func_800C2030 */
-MATCH static void Boss_HitDropProjectile(void) {
+MATCH void Boss_HitDropProjectile(void) {
     Battle_MarkDamaged(g_Battle.target_selector);
     g_BattleEffectBattler->timer--;
     Effect_Reset();
 }
+
+/* D_800C2078 */
+u8                  g_BossEnemyScript[12]  = {0x00, 0x00, 0x01, 0x01, 0x04, 0x04, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00};
+/* D_800C2084 */
+BossEnemyScriptByte g_BossEnemyActions[12] = {0x00, 0x06, 0x00, 0x06, 0x02, 0x06, 0xFF, 0xFF, 0x01, 0x06, 0x00, 0x00};
+/* D_800C2090 */
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyAction,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                   Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 /* D_800C20C0 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1920, Boss_DoNothing_800C1928};

@@ -44,4 +44,9 @@ extern s16 D_801F0F50[8];
 #define PART_COMMAND(word)              ((u8)((word) >> 24))
 #define PART_COMMAND_SET(word, command) (((word) & 0xFFFFFF) | ((command) << 24))
 
+void BMagic_QuakeStart(void);
+void BMagic_QuakeRumble(void);
+void BMagic_QuakeHeave(void);
+void BMagic_QuakeEnd(void);
+
 #endif

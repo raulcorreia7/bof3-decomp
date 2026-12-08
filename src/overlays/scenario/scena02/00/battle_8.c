@@ -6,7 +6,7 @@
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801F8740 */
-MATCH static void Scene_RunCourtyardGate(void) {
+MATCH void Scene_RunCourtyardGate(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_ScriptVars[0] == 3) {
@@ -129,7 +129,7 @@ MATCH static void Scene_RunCourtyardGate(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8C78 */
-MATCH static void Scene_RunManorEntry(void) {
+MATCH void Scene_RunManorEntry(void) {
     u8  slot;
     u8* actor_slot_address;
 
@@ -223,7 +223,7 @@ MATCH static void Scene_RunManorEntry(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F9134 */
-MATCH static void Scene_RunHallAmbush(void) {
+MATCH void Scene_RunHallAmbush(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             Game_SetScriptActive();

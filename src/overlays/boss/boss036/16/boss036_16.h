@@ -29,4 +29,8 @@ void Boss_StartLungeAttack(void);
 /* func_800C1B6C */
 void Boss_SpawnCastOverlay(void);
 
+void Boss_InitCastOverlay(void);
+void Boss_ResetEffect(void);
+void Boss_StepCastOverlay(void);
+
 #endif

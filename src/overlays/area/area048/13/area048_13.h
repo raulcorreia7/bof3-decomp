@@ -61,4 +61,28 @@ static inline void Area_StartScriptedMove(u8 facing) {
 
 extern u8 D_801F4D5C[];
 
+void Area_BeamBarrierStart(void);
+void Area_BeamBarrierOneBeam(void);
+void Area_BeamBarrierTwoBeams(void);
+void Area_ClearActor(void);
+void Area_DoorPairShut(void);
+void Area_DoorPairSwing(void);
+void Area_DoorPairHold(void);
+void Area_DoorPairSlide(void);
+void Area_DoorPairOpen(void);
+void Area_LightColumnStart(void);
+void Area_LightColumnWaitLit(void);
+void Area_LightColumnLightUp(void);
+void Area_LightColumnLit(void);
+void Area_LightColumnDimOut(void);
+void Area_LightColumnFlicker(void);
+void func_801F4790(void);
+void Area_ToggleLightFlag(void);
+void Area_LightCountBump(void);
+void Area_StartMoveDown(void);
+void Area_StartMoveUp(void);
+void Area_PoseByLightCount(void);
+void Area_LightCountReset(void);
+void Area_PlayCellTypeSound(void);
+
 #endif

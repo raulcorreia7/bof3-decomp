@@ -81,6 +81,7 @@ MATCH void SYS_Main(void) {
         DrawSync(0);
         SYS_LinkOT();
         g_FrameCount++;
+        DECOMP_ON_FRAME_BOUNDARY();
     }
 }
 
@@ -159,18 +160,20 @@ MATCH static void SYS_StartLogo(void) {
     u32* ordering_table;
     u32* text_addr;
 
-    SYS_LoadExe(g_LogoExePath);
+    if (DECOMP_PLAY_LOGO_MOVIE() == 0) {
+        SYS_LoadExe(g_LogoExePath);
 
-    text_addr                = &g_LogoHeader.exec.s_addr;
-    *text_addr               = 0x801FF000;
-    g_LogoHeader.exec.s_size = 0;
+        text_addr                = &g_LogoHeader.exec.s_addr;
+        *text_addr               = 0x801FF000;
+        g_LogoHeader.exec.s_size = 0;
 
-    StopCallback();
-    PadStop();
-    StopCARD();
-    EnterCriticalSection();
-    Exec(&g_LogoHeader.exec, 0, 0);
-    ExitCriticalSection();
+        StopCallback();
+        PadStop();
+        StopCARD();
+        EnterCriticalSection();
+        Exec(&g_LogoHeader.exec, 0, 0);
+        ExitCriticalSection();
+    }
     SYS_InitHardware();
 
     ordering_table = g_GfxBuffers[0].ot;

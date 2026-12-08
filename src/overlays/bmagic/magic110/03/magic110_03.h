@@ -21,4 +21,10 @@ void Effect_TickOnTimerZero(void);
 
 extern Callback g_BMagicRagnarokRingStepHandlers[];
 
+void BMagic_RagnarokStart(void);
+void BMagic_RagnarokWaitChildren(void);
+void BMagic_RagnarokFadeIn(void);
+void BMagic_RagnarokBurst(void);
+void BMagic_RagnarokFadeOut(void);
+
 #endif

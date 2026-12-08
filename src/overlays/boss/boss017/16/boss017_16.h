@@ -11,4 +11,6 @@ extern u16 D_800C1A94[];
 
 /* The enemy-work mode dispatch each installer publishes at script_handler. */
 
+extern u8 g_BossEnemyScript[];
+
 #endif

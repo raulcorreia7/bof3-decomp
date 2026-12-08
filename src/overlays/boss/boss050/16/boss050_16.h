@@ -13,4 +13,8 @@ extern BattleEffect* D_801EC2E0;
 extern u16           g_BossEnemyScript[];
 extern u16           g_BossEnemyActions[];
 
+void Boss_StartAttackEffect(void);
+void Boss_StepAttackEffect(void);
+void Effect_PlayOnce(void);
+
 #endif

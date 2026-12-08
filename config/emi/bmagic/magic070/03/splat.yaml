@@ -7,9 +7,8 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x0, bin, g_BMagicModule]
-      - [0x4, bin, g_BMagicSparkleModeHandlers]
-      - [0x1C, bin, g_BMagicSparkleStepHandlers]
+      - [0x0, .data, overlay_header]
+      - [0x4, .data, overlay_header_data]
       - [0x28, c, heal]
       - [0x44C, c, effect_sparkle_fade]
       - [0x6DC, c, effect_sparkle]
@@ -21,14 +20,5 @@ segments:
     vram: 0x801F00BC
     align: 4
     subsegments:
-      - [0x14BC, bin, g_BMagicSparkleOffsets]
-      - [0x155C, bin, g_BMagicSparkleColors]
-      - [0x1598, bin, g_BMagicSparkleCounts]
-      - [0x15A0, bin, g_BMagicSparkleDelays]
-      - [0x15A8, bin, g_BMagicSparkleRises]
-      - [0x15B0, bin, g_BMagicSparkleRecordModeHandlers]
-      - [0x15B4, bin, g_BMagicSparkles]
-      - [0x15B8, bin, D_801F01B8]
-      - [0x15DC, bin, D_801F01DC]
-      - [0x2BB4, bin, g_BMagicSparkle]
+      - [0x14BC, .data, overlay_data]
   - [0x2BB8]

@@ -22,5 +22,12 @@ segments:
     subalign: 1
     subsegments:
       - [0x6578, .data, scene_actor_mode_handlers]
-      - [0x65EC, bin, g_SceneActorDispatch]
+      - [0x65EC, .data, overlay_data]
+  - name: tail
+    type: code
+    start: 0x6688
+    vram: 0x801FD288
+    align: 2
+    subsegments:
+      - [0x6688, .data, overlay_data_tail]
   - [0x668A]

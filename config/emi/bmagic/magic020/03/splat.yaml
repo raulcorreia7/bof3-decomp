@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x1C
@@ -17,5 +17,11 @@ segments:
       - [0x1C, .rodata, disembowel]
       - [0x48, c, disembowel]
       - [0x12B8, .data, disembowel]
-  - [0x12CC, bin, D_801EFECC]
+  - name: tail
+    type: code
+    start: 0x12CC
+    vram: 0x801EFECC
+    align: 1
+    subsegments:
+      - [0x12CC, .data, overlay_data]
   - [0x12CD]

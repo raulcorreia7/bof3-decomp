@@ -23,4 +23,12 @@ extern Callback g_AreaSubStepHandlers[];
 
 /* The overlay's companion step the wrapper enters. */
 
+void Area_LiftCameraStart(void);
+void Area_DrawScreenTintOp(void);
+void Area_LiftCameraPull(void);
+void func_801F2DAC(void);
+void Area_ActorPlaceAtFocus(void);
+void Area_RunSubStep(void);
+void Area_LiftRideInit(void);
+
 #endif

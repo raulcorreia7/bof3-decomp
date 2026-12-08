@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x4
@@ -19,9 +19,7 @@ segments:
       - [0xBE0, c, bmagic_dark_ring]
       - [0x121C, c, bmagic_lavaburst_sparks]
       - [0x1948, .data, bmagic_dark_ring]
-      - [0x1968, bin, D_801F0568]
+      - [0x1968, .data, overlay_data]
       - [0x196C, .data, lavaburst_spark_handlers]
-      - [0x1978, bin, D_801F0578]
-      - [0x1980, bin, D_801F0580]
-      - [0x19EC, bin, D_801F05EC]
+      - [0x1978, .data, overlay_data_2]
   - [0x2878]

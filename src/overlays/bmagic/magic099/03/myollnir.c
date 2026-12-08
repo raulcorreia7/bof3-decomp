@@ -9,7 +9,7 @@ static Callback s_BMagicMyollnirRingStepHandlers[4];
 #include "overlays/bmagic/shared/BMagic_UpdateTaskSteps.inc.c"
 
 /* func_801EEC88 */
-MATCH static void BMagic_MyollnirStart(void) {
+MATCH void BMagic_MyollnirStart(void) {
     PartyMember* actor;
     PartyMember* work;
     u32          slot;
@@ -46,7 +46,7 @@ MATCH static void BMagic_MyollnirStart(void) {
 }
 
 /* func_801EEE70 */
-MATCH static void BMagic_MyollnirFadeOut(void) {
+MATCH void BMagic_MyollnirFadeOut(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
@@ -57,7 +57,7 @@ MATCH static void BMagic_MyollnirFadeOut(void) {
 }
 
 /* func_801EEF98 */
-MATCH static void BMagic_MyollnirWaitChildren(void) {
+MATCH void BMagic_MyollnirWaitChildren(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -72,7 +72,7 @@ MATCH static void BMagic_MyollnirWaitChildren(void) {
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
 /* func_801EF0EC */
-MATCH static void BMagic_MyollnirEnd(void) {
+MATCH void BMagic_MyollnirEnd(void) {
     if (SELF(PartyMember)->param.timer == 9) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);

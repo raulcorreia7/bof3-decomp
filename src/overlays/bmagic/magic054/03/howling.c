@@ -11,7 +11,7 @@ MATCH static void BMagic_HowlingTask(void) {
 
 /* Spawns one effect slot per living battler on the selected side, marks each slot busy, and otherwise applies the encounter 0x37 damage flags and advances the local work. */
 /* func_801EEC98 */
-MATCH static void BMagic_HowlingStart(void) {
+MATCH void BMagic_HowlingStart(void) {
     PartyMember* member;
     PartyMember* saved;
     u32          index;
@@ -93,10 +93,10 @@ MATCH static void BMagic_HowlingStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF19C */
-MATCH static void BMagic_HowlingChildUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicHowlingChildStepHandlers, g_BMagicHowlingChildStepHandlers)}
+MATCH void BMagic_HowlingChildUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicHowlingChildStepHandlers, g_BMagicHowlingChildStepHandlers)}
 
 /* func_801EF238 */
-MATCH static void BMagic_HowlingChildStart(void) {
+MATCH void BMagic_HowlingChildStart(void) {
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->param.timer].pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->param.timer].pos.y.fixed;
@@ -117,7 +117,7 @@ MATCH static void BMagic_HowlingChildStart(void) {
 }
 
 /* func_801EF3A4 */
-MATCH static void BMagic_HowlingChildOut(void) {
+MATCH void BMagic_HowlingChildOut(void) {
     Script_AnimStepLoop();
     SELF(PartyMember)->vars[0] += SELF(PartyMember)->vars[3];
     SELF(PartyMember)->vars[1] += SELF(PartyMember)->vars[4];
@@ -130,7 +130,7 @@ MATCH static void BMagic_HowlingChildOut(void) {
 }
 
 /* func_801EF43C */
-MATCH static void BMagic_HowlingChildHold(void) {
+MATCH void BMagic_HowlingChildHold(void) {
     u8 timer;
 
     Script_AnimStepLoop();
@@ -144,7 +144,7 @@ MATCH static void BMagic_HowlingChildHold(void) {
 }
 
 /* func_801EF4A8 */
-MATCH static void BMagic_HowlingChildBack(void) {
+MATCH void BMagic_HowlingChildBack(void) {
     PartyMember* member;
 
     Script_AnimStepLoop();
@@ -159,7 +159,7 @@ MATCH static void BMagic_HowlingChildBack(void) {
 }
 
 /* func_801EF534 */
-MATCH static void BMagic_HowlingChildEnd(void) {
+MATCH void BMagic_HowlingChildEnd(void) {
     u8 value;
     u8 value2;
 

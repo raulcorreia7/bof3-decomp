@@ -6,7 +6,7 @@
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FBF30 */
-MATCH static void Scene_McneilRun(void) {
+MATCH void Scene_McneilRun(void) {
     u8 v;
 
     switch (g_ScenarioState.sub_step) {

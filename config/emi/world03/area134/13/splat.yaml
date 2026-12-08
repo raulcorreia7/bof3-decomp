@@ -17,5 +17,5 @@ segments:
       - [0x4, c, area134_13]
       - [0x2514, c, area_camera_offsets]
       - [0x2B24, .data, area134_13]
-      - [0x2C48, bin, D_801F5848]
+      - [0x2C48, .data, overlay_data]
   - [0x37B8]

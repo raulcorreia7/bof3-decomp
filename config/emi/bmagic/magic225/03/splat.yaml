@@ -7,9 +7,8 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x0, bin, g_BMagicModule]
-      - [0x4, bin, g_BMagicTemptationModeHandlers]
-      - [0x10, bin, D_801EEC10]
+      - [0x0, .data, overlay_header]
+      - [0x4, .data, overlay_header_data]
       - [0x14, c, temptation]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
@@ -18,9 +17,5 @@ segments:
     vram: 0x801F0388
     align: 4
     subsegments:
-      - [0x1788, bin, g_BMagicEffectModeHandlers]
-      - [0x178C, bin, g_BMagicTemptationGlowColors]
-      - [0x1798, bin, g_BMagicTemptationFlashStepHandlers]
-      - [0x17AC, bin, g_BMagicTemptationActorStepHandlers]
-      - [0x17BC, bin, g_BMagicTemptationActors]
+      - [0x1788, .data, overlay_data]
   - [0x26BC]

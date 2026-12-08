@@ -28,7 +28,7 @@ extern u8 g_SceneContestSeedIds[];
 /* D_801FD644 */
 
 /* D_801FD668 */
-extern u8 g_SceneDumpCellTriggers;
+extern u8 g_SceneDumpCellTriggers[];
 extern s8 (*g_SceneDumpCellHandlers[])(void);
 
 /* Start the scene script at state 13 with its variables and first step cleared. */
@@ -67,4 +67,43 @@ void Scene_ShowArenaClosed(void);
 /* func_801FC808 */
 void Scene_DetectArenaPartner(void);
 
+void Scene_InitAuraRing(void);
+void Scene_ExpandAuraRing(void);
+void Scene_ClearActor(void);
+void Scene_InitRingEmitter(void);
+void Scene_StepRingEmitter(void);
+void Scene_ClearActor_801F7640(void);
+void Scene_DispatchActor(Actor* entity);
+s8   Scene_CheckContestStep(s32 x, s32 y);
+s32  Scene_CheckNever(void);
+s8   Scene_CheckContestCell(s32 x, s32 y);
+void Scene_ModeIdle_801FCA98(void);
+void Scene_BeginArenaPan(void);
+void Scene_BeginPlantRest(void);
+void Scene_BeginContestWait(void);
+void Scene_BeginPartnerSwap(void);
+void Scene_ContestFirstFightBegin(void);
+void Scene_EmitaiFightBegin(void);
+void Scene_BeginGarrMatch(void);
+void Scene_PromptPartnerSwap(void);
+s32  Scene_PullDumpLever(void);
+s32  Scene_OpenDumpGate(void);
+void Scene_JoinMomoNinaPeco(void);
+void Party_JoinNinaYoung(void);
+void Party_JoinMomo(void);
+void Party_JoinPeco(void);
+void Party_JoinRyuYoung(void);
+void Party_LoadMomo(void);
+void Scene_JoinNinaYoung(void);
+void Party_LoadPeco(void);
+void Party_JoinGarr(void);
+void Scene_JoinNina(void);
+void Scene_JoinNina_801FD49C(void);
+void Scene_RemoveMomoNina(void);
+void Scene_RemoveNina(void);
+void Scene_RemoveMomo(void);
+void Scene_RemovePeco(void);
+void Scene_RemoveRyuYoung(void);
+
+void Scene_RunFrame(void);
 #endif

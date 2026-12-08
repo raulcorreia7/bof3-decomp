@@ -30,4 +30,7 @@ void BMagic_SimoonShadowPlace(void);
 void Effect_CountDownTimerCapped(void);
 void Effect_HoldShadowStep(void);
 
+void BMagic_SimoonInit(void);
+void Effect_Hit(void);
+
 #endif

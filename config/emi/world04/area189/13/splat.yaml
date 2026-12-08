@@ -17,9 +17,16 @@ segments:
     align: 1
     subalign: 1
     subsegments:
-      - [0x3508, bin, area189_13_payload]
+      - [0x3508, .data, overlay_data_1]
       - [0x3638, .data, area_desert_map_sky_handlers]
-      - [0x3640, bin, D_801F6240]
+      - [0x3640, .data, overlay_data_2]
       - [0x36F4, .data, area_desert_map_leader_handlers]
-      - [0x3708, bin, D_801F6308]
+      - [0x3708, .data, overlay_data_3]
+  - name: tail
+    type: code
+    start: 0x378C
+    vram: 0x801F638C
+    align: 2
+    subsegments:
+      - [0x378C, .data, overlay_data_tail]
   - [0x378E]

@@ -60,4 +60,6 @@ void func_801F2CE0(void);
 void func_801F2DE8(void);
 void func_801F2E14(void);
 
+void Area_AnswerPickStep(void);
+
 #endif

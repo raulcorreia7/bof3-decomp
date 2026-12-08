@@ -6,7 +6,7 @@ static Callback s_BMagicDoomBreathOrbStepHandlers[];
 #include "overlays/bmagic/shared/BMagic_UpdateTaskSteps.inc.c"
 
 /* func_801EEC88 */
-MATCH static void BMagic_DoomBreathStart(void) {
+MATCH void BMagic_DoomBreathStart(void) {
     u8            slot;
     u32           i;
     u16*          dest;
@@ -35,7 +35,7 @@ MATCH static void BMagic_DoomBreathStart(void) {
 }
 
 /* func_801EEDD0 */
-MATCH static void BMagic_DoomBreathBrighten(void) {
+MATCH void BMagic_DoomBreathBrighten(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r++;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g++;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b++;
@@ -46,7 +46,7 @@ MATCH static void BMagic_DoomBreathBrighten(void) {
 }
 
 /* func_801EEEF4 */
-MATCH static void BMagic_DoomBreathFade(void) {
+MATCH void BMagic_DoomBreathFade(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
@@ -62,7 +62,7 @@ MATCH static void BMagic_DoomBreathFade(void) {
 #include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.inc.c"
 
 /* func_801EF0A4 */
-MATCH static void BMagic_DoomBreathEnd(void) {
+MATCH void BMagic_DoomBreathEnd(void) {
     if (SELF(PartyMember)->param.timer == 0xFF) {
         g_BattleActiveActor->draw_layer = 4;
         Battle_MarkDamaged(g_Battle.target_selector);

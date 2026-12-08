@@ -87,7 +87,7 @@ MATCH void Boss_RunStrikeEffect(void) {
 }
 
 /* func_800C1B14 */
-MATCH static void Boss_InitStrikeEffect(void) {
+MATCH void Boss_InitStrikeEffect(void) {
     PartyMember* saved;
     PartyMember* battler;
     PartyMember* work;
@@ -113,7 +113,7 @@ MATCH static void Boss_InitStrikeEffect(void) {
 }
 
 /* func_800C1BF0 */
-MATCH static void Boss_StepStrikeEffect(void) {
+MATCH void Boss_StepStrikeEffect(void) {
     PartyMember* battler;
     s32          value;
     u8           value2;
@@ -145,7 +145,7 @@ MATCH static void Boss_StepStrikeEffect(void) {
 }
 
 /* func_800C1CE4 */
-MATCH static void Boss_EndStrikeEffect(void) {
+MATCH void Boss_EndStrikeEffect(void) {
     PartyMember* saved;
 
     saved  = SELF(PartyMember);
@@ -158,6 +158,14 @@ MATCH static void Boss_EndStrikeEffect(void) {
     }
     g_Self = saved;
 }
+
+/* D_800C1DB0 */
+u8       g_BossEnemyScript[12]  = {0x00, 0x00, 0x01, 0x01, 0x03, 0x03, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00};
+/* D_800C1DBC */
+u16      g_BossEnemyActions[4]  = {0x0601, 0x0600, 0x0602, 0xFFFF};
+/* D_800C1DC4 */
+Callback g_BossModeHandlers[12] = {Boss_SetEnemyScript,   Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Boss_RunStep,          Boss_EndStrikeHit,
+                                   Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
 
 /* Shared code, placed here for link order. */
 #include "shared/Effect_StartPlaying.inc.c"

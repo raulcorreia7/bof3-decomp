@@ -102,12 +102,12 @@ MATCH static void BMagic_WarShoutRally(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF114 */
-MATCH static void BMagic_WarShoutMoteUpdate(void) {
+MATCH void BMagic_WarShoutMoteUpdate(void) {
     BMAGIC_DISPATCH_SCRIPT_GRID(g_BMagicWarShoutMoteHandlers + 1);
 }
 
 /* func_801EF1AC */
-MATCH static void BMagic_WarShoutMoteAppear(void) {
+MATCH void BMagic_WarShoutMoteAppear(void) {
     u8           timer;
     s8           tint;
     PartyMember* work;
@@ -144,7 +144,7 @@ MATCH static void BMagic_WarShoutMoteAppear(void) {
 }
 
 /* func_801EF3BC */
-MATCH static void BMagic_WarShoutMoteRise(void) {
+MATCH void BMagic_WarShoutMoteRise(void) {
     PartyMember* member;
 
     Script_AnimStepLoop();
@@ -171,7 +171,7 @@ MATCH static void BMagic_WarShoutMoteRise(void) {
 
 /* Circles the effect round the battler on its two counters, bobbing it by a radius of 0x800, and at the 256th step darkens it and advances the step. */
 /* func_801EF590 */
-MATCH static void BMagic_WarShoutMoteCircle(void) {
+MATCH void BMagic_WarShoutMoteCircle(void) {
     PartyMember* member;
     s8           tint;
 
@@ -196,7 +196,7 @@ MATCH static void BMagic_WarShoutMoteCircle(void) {
 }
 
 /* func_801EF710 */
-MATCH static void BMagic_WarShoutMoteFade(void) {
+MATCH void BMagic_WarShoutMoteFade(void) {
     PartyMember* member;
     s8           tint = -0x80;
 
@@ -220,7 +220,7 @@ MATCH static void BMagic_WarShoutMoteFade(void) {
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.inc.c"
 
 /* func_801EF8B8 */
-MATCH static void BMagic_WarShoutSlotUpdate(void) {
+MATCH void BMagic_WarShoutSlotUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 11), step, g_Self);
 }
 

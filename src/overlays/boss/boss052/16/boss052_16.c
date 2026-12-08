@@ -112,7 +112,7 @@ MATCH static void Boss_RunCastOverlayMode(void) {
 #include "overlays/boss/shared/Boss_UpdateSubStep.inc.c"
 
 /* func_800C1DF8 */
-MATCH static void Boss_InitCastOverlay(void) {
+MATCH void Boss_InitCastOverlay(void) {
     u8 type;
 
     SELF(Actor)->param.value = 0;
@@ -125,7 +125,7 @@ MATCH static void Boss_InitCastOverlay(void) {
 }
 
 /* func_800C1E7C */
-MATCH static void Boss_StepCastOverlay(void) {
+MATCH void Boss_StepCastOverlay(void) {
     Actor* work;
     u8     delay;
 
@@ -147,9 +147,21 @@ MATCH static void Boss_StepCastOverlay(void) {
 }
 
 /* func_800C1F1C */
-MATCH static void Boss_ResetEffect(void) {
+MATCH void Boss_ResetEffect(void) {
     Effect_Reset();
 }
 
+/* D_800C1F3C */
+u8       g_BossEnemyScript[12]  = {0x00, 0x00, 0x02, 0x02, 0x05, 0x05, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00};
+/* D_800C1F48 */
+u16      g_BossEnemyActions[4]  = {0x0601, 0xFFFF, 0x0602, 0xFFFF};
+/* D_800C1F50 */
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyAction, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                   Boss_RunStep,         Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+/* D_800C1F80 */
+Callback g_BossStepHandlers[6]  = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_StartDeath, Battle_EnemyRunHPChange};
+
 /* D_800C1F98 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C19C4, Boss_SpawnCastOverlay};
+/* D_800C1FA4 */
+Callback g_BossCastOverlayModeHandlers[1] = {Boss_UpdateSubStep};

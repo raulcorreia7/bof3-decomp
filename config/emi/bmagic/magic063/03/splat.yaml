@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x18
@@ -17,12 +17,8 @@ segments:
       - [0x18, c, sudden_death]
       - [0x80C, c, bmagic_sudden_death_burst]
       - [0x117C, c, bmagic_sudden_death_orbit]
-      - [0x1800, bin, g_BMagicEffectModeHandlers]
-      - [0x1804, bin, D_801F0404]
+      - [0x1800, .data, overlay_data]
       - [0x180C, .data, bmagic_sudden_death_burst]
       - [0x1840, .data, bmagic_sudden_death_orbit]
-      - [0x1858, bin, D_801F0458]
-      - [0x185C, bin, D_801F045C]
-      - [0x1870, bin, D_801F0470]
-      - [0x2454, bin, g_BMagicOrbit]
+      - [0x1858, .data, overlay_data_2]
   - [0x2458]

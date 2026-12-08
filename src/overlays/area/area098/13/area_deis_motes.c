@@ -80,7 +80,7 @@ MATCH void func_801F4F60(Actor* actor) {
 
 /* Step a countdown byte: decrement it, and when it reaches zero reload it and
  * advance the step byte. */
-MATCH static void func_801F4FB8(u8* p) {
+MATCH void func_801F4FB8(u8* p) {
     p[2]--;
     if (p[2] == 0) {
         p[2] = 0x10;
@@ -89,7 +89,7 @@ MATCH static void func_801F4FB8(u8* p) {
 }
 
 /* func_801F4FEC */
-MATCH static void Area_DeisMoteFall(FallingSpark* slot) {
+MATCH void Area_DeisMoteFall(FallingSpark* slot) {
     u8 life;
 
     if (D_801F6514 == 0) {

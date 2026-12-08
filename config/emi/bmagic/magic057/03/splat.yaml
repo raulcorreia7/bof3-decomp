@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x10
@@ -16,5 +16,11 @@ segments:
     subsegments:
       - [0x10, .rodata, bone_dance]
       - [0x50, c, bone_dance]
-  - [0xEDC, bin, g_BMagicBoneDanceShakeFrames]
+  - name: tail
+    type: code
+    start: 0xEDC
+    vram: 0x801EFADC
+    align: 1
+    subsegments:
+      - [0xEDC, .data, overlay_data]
   - [0xEDF]

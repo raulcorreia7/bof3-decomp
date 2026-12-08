@@ -23,4 +23,8 @@ void Effect_WaitThenEnd(void);
 void Effect_CountDownTickerAndStep(void);
 void Effect_CountDownTimerStep(void);
 
+void BMagic_BlizzardStart(void);
+void BMagic_BlizzardHit(void);
+void BMagic_BlizzardShardUpdate(void);
+
 #endif

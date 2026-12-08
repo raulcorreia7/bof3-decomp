@@ -11,7 +11,7 @@ static Callback                             s_BMagicChlorineCloudStepHandlers[];
 #include "overlays/bmagic/shared/BMagic_UpdateEffectSteps.inc.c"
 
 /* func_801EEC98 */
-MATCH static void BMagic_ChlorineStart(void) {
+MATCH void BMagic_ChlorineStart(void) {
     BattleEffect* slot;
     PartyMember*  work;
     u16*          dest;
@@ -67,7 +67,7 @@ MATCH static void BMagic_ChlorineStart(void) {
 }
 
 /* func_801EEF08 */
-MATCH static void BMagic_ChlorineRelease(void) {
+MATCH void BMagic_ChlorineRelease(void) {
     u32 slot;
     u32 i;
 

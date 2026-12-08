@@ -9,4 +9,8 @@ extern u16 g_BattleEffectPalette[256];
 
 void Effect_TickDownAndClear(void);
 
+void BMagic_MainCannonStart(void);
+void BMagic_MainCannonFire(void);
+void BMagic_MainCannonEnd(void);
+
 #endif

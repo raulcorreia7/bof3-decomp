@@ -29,4 +29,11 @@ void Effect_HoldWaveStep(void);
 void BMagic_MolassesFanUpdate(void);
 void BMagic_MolassesWaveUpdate(void);
 
+void BMagic_MolassesStart(void);
+void BMagic_MolassesTintOn(void);
+void BMagic_MolassesDarken(void);
+void Effect_Pause(void);
+void BMagic_MolassesLighten(void);
+void BMagic_MolassesApply(void);
+
 #endif

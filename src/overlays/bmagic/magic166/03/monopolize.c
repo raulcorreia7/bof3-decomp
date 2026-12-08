@@ -29,7 +29,7 @@ MATCH static void BMagic_MonopolizeTask(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEF34 */
-MATCH static void BMagic_MonopolizeStarRun(void) {
+MATCH void BMagic_MonopolizeStarRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicMonopolizeStarStepHandlers, BMagic_MonopolizeStarSetMatrix, BMagic_MonopolizeStarDraw);
 }
 

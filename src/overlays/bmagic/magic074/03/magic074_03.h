@@ -47,4 +47,7 @@ void Effect_FadePoisonedBattlerPalette(void);
 void Effect_NextStepUnderTickLimit(void);
 void Effect_ReplaceSlotPaletteFade(void);
 
+void BMagic_VigorRunStep(void);
+void BMagic_VigorSparkleUpdate(void);
+
 #endif

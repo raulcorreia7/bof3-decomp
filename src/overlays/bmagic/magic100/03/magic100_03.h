@@ -7,4 +7,7 @@
 
 /* The step handlers the module runner dispatches. */
 
+void BMagic_CycloneStart(void);
+void BMagic_CycloneWait(void);
+
 #endif

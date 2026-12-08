@@ -5,7 +5,7 @@
 
 /* Task mode 0: copies the selected actor's facing and position into the task, starts BMAGIC_RING_COUNT ring bands, queues the selection sound and applies the damage flags. */
 /* func_801EECCC */
-MATCH static void BMagic_RingStart(void) {
+MATCH void BMagic_RingStart(void) {
     u32          i;
     u8           slot;
     s8           delay;

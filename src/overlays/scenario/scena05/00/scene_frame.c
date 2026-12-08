@@ -9,7 +9,7 @@
 static void Scene_DrawAuraRing(s32 x, s32 y, s32 z, u16 angle);
 
 /* func_801F743C */
-MATCH static void Scene_InitAuraRing(void) {
+MATCH void Scene_InitAuraRing(void) {
     Actor* actor;
 
     actor              = SELF(Actor);
@@ -19,7 +19,7 @@ MATCH static void Scene_InitAuraRing(void) {
 
 /* Hint: a3 is lhu of the low half of vx (0x0C), while 0x0C is also read as a word; the same field needs two widths. */
 /* func_801F745C */
-MATCH static void Scene_ExpandAuraRing(void) {
+MATCH void Scene_ExpandAuraRing(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -31,7 +31,7 @@ MATCH static void Scene_ExpandAuraRing(void) {
 }
 
 /* func_801F74CC */
-MATCH static void Scene_ClearActor(void) {
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -40,7 +40,7 @@ MATCH static void Scene_ClearActor(void) {
 #include "overlays/scenario/shared/Scene_UpdateActorMode.inc.c"
 
 /* func_801F7530 */
-MATCH static void Scene_InitRingEmitter(void) {
+MATCH void Scene_InitRingEmitter(void) {
     Actor* actor;
 
     actor              = SELF(Actor);
@@ -49,7 +49,7 @@ MATCH static void Scene_InitRingEmitter(void) {
 }
 
 /* func_801F7554 */
-MATCH static void Scene_StepRingEmitter(void) {
+MATCH void Scene_StepRingEmitter(void) {
     SpawnedActor* spawned;
     Actor*        actor;
     u8            slot;
@@ -74,7 +74,7 @@ MATCH static void Scene_StepRingEmitter(void) {
 }
 
 /* func_801F7640 */
-MATCH static void Scene_ClearActor_801F7640(void) {
+MATCH void Scene_ClearActor_801F7640(void) {
     Actor_Clear();
 }
 

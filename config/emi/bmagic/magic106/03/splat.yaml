@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x4
@@ -16,11 +16,8 @@ segments:
     subsegments:
       - [0x4, c, death]
       - [0x3AC, c, bmagic_death_orbit]
-      - [0xDC0, bin, D_801EF9C0]
+      - [0xDC0, .data, overlay_data]
       - [0xDC4, .data, bmagic_death_orbit]
       - [0xDD4, .data, bmagic_death_orbit_data]
-      - [0xDFC, bin, D_801EF9FC]
-      - [0xE00, bin, D_801EFA00]
-      - [0xE14, bin, D_801EFA14]
-      - [0x19F8, bin, g_BMagicOrbit]
+      - [0xDFC, .data, overlay_data_2]
   - [0x19FC]

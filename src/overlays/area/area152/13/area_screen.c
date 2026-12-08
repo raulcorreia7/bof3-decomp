@@ -5,7 +5,7 @@
 
 static void Area_SetScreenOrigin(void);
 static void Area_RunStep(void);
-static void Area_RunSubStep(void);
+void        Area_RunSubStep(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
 
 MATCH void func_801F2FB0(void) {
@@ -50,7 +50,7 @@ MATCH static void Area_RunStep(void) {
 #include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
 /* func_801F3550 */
-MATCH static void Area_RunSubStep(void) {
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4D84, SELF(Actor)->vars[0]);
 }
 

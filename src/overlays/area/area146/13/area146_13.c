@@ -4,7 +4,7 @@
 /* area146's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
-MATCH static void Area_EnterRelayPointPortal(void) {
+MATCH void Area_EnterRelayPointPortal(void) {
     Game_RequestAreaChange(AREA_ID_RELAY_POINT_A_PORTAL, TO_COORD(12) + COORD_HALF, TO_COORD(88), AREA_ENTRY_MAP_LOADING | FACING_UP);
 }
 

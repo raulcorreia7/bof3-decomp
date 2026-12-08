@@ -129,7 +129,7 @@ MATCH void func_801F3234(void) {
 }
 
 /* func_801F3588 */
-MATCH static void Area_RyuDreamShadeOff(void) {
+MATCH void Area_RyuDreamShadeOff(void) {
     Actor* actor;
 
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
@@ -142,7 +142,7 @@ MATCH static void Area_RyuDreamShadeOff(void) {
 }
 
 /* func_801F35E4 */
-MATCH static void Area_WalkToColumn69(void) {
+MATCH void Area_WalkToColumn69(void) {
     s32 scale;
 
     scale = (SELF(Actor)->pos.x.fixed - 0x450000) >> 15;
@@ -159,7 +159,7 @@ MATCH static void Area_WalkToColumn69(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3688 */
-MATCH static void Area_RyuDreamUpdateShadeDown(void) {
+MATCH void Area_RyuDreamUpdateShadeDown(void) {
     SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeDownHandlers, SELF(Actor)->vars[1]);
 }
 
@@ -212,7 +212,7 @@ MATCH void func_801F3740(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3838 */
-MATCH static void Area_RyuDreamUpdateShadeUp(void) {
+MATCH void Area_RyuDreamUpdateShadeUp(void) {
     SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeUpHandlers, SELF(Actor)->vars[1]);
 }
 
@@ -256,50 +256,50 @@ MATCH void func_801F3A38(void) {
 #include "overlays/area/shared/UI_MessageClear.inc.c"
 
 /* func_801F3B04 */
-MATCH static void Area_RyuDreamInitCells(void) {
+MATCH void Area_RyuDreamInitCells(void) {
     u8 i;
 
     if (g_GameCellType == 0) {
-        Area_CellSetRun(&D_801F4D94, 1);
-        Area_CellSetRun(&D_801F4D94 + 5, 1);
+        Area_CellSetRun(D_801F4D94, 1);
+        Area_CellSetRun(D_801F4D94 + 5, 1);
     }
     if (g_GameCellType == 1) {
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 122) == 0) {
             i = 2;
             do {
-                Area_CellSetRun(i * 5 + &D_801F4D94, 1);
+                Area_CellSetRun(i * 5 + D_801F4D94, 1);
                 i++;
             } while (i < 4);
         } else {
             i = 2;
             do {
-                Area_CellSetRun(i * 5 + &D_801F4D94, 0);
+                Area_CellSetRun(i * 5 + D_801F4D94, 0);
                 i++;
             } while (i < 4);
         }
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 123) == 0) {
             i = 4;
             do {
-                Area_CellSetRun(i * 5 + &D_801F4D94, 1);
+                Area_CellSetRun(i * 5 + D_801F4D94, 1);
                 i++;
             } while (i < 6);
         } else {
             i = 4;
             do {
-                Area_CellSetRun(i * 5 + &D_801F4D94, 0);
+                Area_CellSetRun(i * 5 + D_801F4D94, 0);
                 i++;
             } while (i < 6);
         }
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 124) == 0) {
             i = 6;
             do {
-                Area_CellSetRun(i * 5 + &D_801F4D94, 1);
+                Area_CellSetRun(i * 5 + D_801F4D94, 1);
                 i++;
             } while (i < 8);
         } else {
             i = 6;
             do {
-                Area_CellSetRun(i * 5 + &D_801F4D94, 0);
+                Area_CellSetRun(i * 5 + D_801F4D94, 0);
                 i++;
             } while (i < 8);
         }

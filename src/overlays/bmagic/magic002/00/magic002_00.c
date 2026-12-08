@@ -4,7 +4,7 @@
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC78 */
-MATCH static void BMagic_OrbSpawn(void) {
+MATCH void BMagic_OrbSpawn(void) {
     u32 index;
 
     index                                            = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 1) & BYTE_MASK;

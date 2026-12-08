@@ -3,7 +3,7 @@
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
-MATCH static void func_801F2C38(void) {
+MATCH void func_801F2C38(void) {
     Area_CellSetCode(58, 28, 0);
     Area_CellSetCode(59, 28, 0);
     Area_CellSetCode(58, 29, 0);
@@ -15,7 +15,7 @@ MATCH static void func_801F2C38(void) {
 }
 
 /* func_801F2CD0 */
-MATCH static void Area_ClearCellCodes(void) {
+MATCH void Area_ClearCellCodes(void) {
     Area_CellSetCode(17, 21, 0);
     Area_CellSetCode(17, 22, 0);
     Area_CellSetCode(18, 22, 0);

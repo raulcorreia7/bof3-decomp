@@ -89,4 +89,16 @@ extern u8      D_801F6520;
 
 void Area_UpdateSpawn(void);
 
+void func_801F4F60(Actor* actor);
+void func_801F4FB8(u8* p);
+void Area_DeisMoteFall(FallingSpark* slot);
+void Area_DeisSpawnType37(void);
+void Area_AnswerSetFlag9(void);
+void Area_AnswerMasterSubStep3(void);
+void Area_AnswerMasterSubStep5(void);
+void Area_AnswerDeisComeBackSometime(void);
+void Area_AnswerComeBackSometime(void);
+void Area_StartEvent2D(void);
+void Area_DeisInitCells(void);
+
 #endif

@@ -3,7 +3,7 @@
 #include "menu/save_data.h"
 
 /* func_801FB6DC */
-MATCH static void Scene_FairyVillageDolphinRun(void) {
+MATCH void Scene_FairyVillageDolphinRun(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_ScriptVars[0] == 3) {

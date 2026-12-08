@@ -13,7 +13,7 @@ static const BMagicPilferCloneStepHandlers s_BMagicPilferCloneStepHandlers;
 
 /* Sets the steal task up from the effect battler, queues the stolen-item effect, then rolls the steal. */
 /* func_801EEC90 */
-MATCH static void BMagic_PilferStart(void) {
+MATCH void BMagic_PilferStart(void) {
     BattleWorkImage* row;
     s32              value;
     s32              scale;
@@ -89,7 +89,7 @@ MATCH static void BMagic_PilferStart(void) {
 }
 
 /* func_801EF08C */
-MATCH static void BMagic_PilferWait(void) {
+MATCH void BMagic_PilferWait(void) {
     u8 counter;
 
     if (SELF(PartyMember)->param.timer == 0) {
@@ -106,7 +106,7 @@ MATCH static void BMagic_PilferWait(void) {
 }
 
 /* func_801EF134 */
-MATCH static void BMagic_PilferReport(void) {
+MATCH void BMagic_PilferReport(void) {
     u16 item;
 
     if (D_801EC2E4 == 0) {
@@ -120,7 +120,7 @@ MATCH static void BMagic_PilferReport(void) {
 }
 
 /* func_801EF1CC */
-MATCH static void BMagic_PilferEndWhenIdle(void) {
+MATCH void BMagic_PilferEndWhenIdle(void) {
     u16* battle_flags;
 
     if (D_801EC2E4 == 0) {

@@ -29,4 +29,20 @@ void Area_SetActorMode(ScriptState* cursor_state, s32 mode_byte, s32 value_18, s
 
 void Area_ClearActor(void);
 
+void Area_RelayPlatformSlideStart(void);
+void Area_RelayPlatformSlideWaitFlag(void);
+void Area_RelayPlatformSlideMove(void);
+void UI_MessageAnswerSelect(void);
+void func_801F33F8(void);
+void func_801F3448(void);
+void Area_RelayPlatformMarkCell(void);
+void Area_RelayPlatformAttachAtLeader(void);
+void Area_RelayPlatformSetMemberBit(void);
+void Area_RelayPlatformWaitMemberBit(void);
+void Area_RelayPlatformPlaceMember(void);
+void Area_RelayPlatformAttachAhead(void);
+void Area_RelayPlatformSlideAhead(void);
+void func_801F3D3C(void);
+void Area_RelayPlatformInit(void);
+
 #endif

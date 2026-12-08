@@ -56,7 +56,7 @@ MATCH static void BMagic_IntimidateInit(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEE34 */
-MATCH static void BMagic_IntimidateStreakUpdate(void) {
+MATCH void BMagic_IntimidateStreakUpdate(void) {
     SYS_DISPATCH_BYTE(s_BMagicIntimidateStreakStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->pick.variant != 0) {
         if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -352,7 +352,7 @@ MATCH static void BMagic_IntimidateDrawStreakWide(void) {
 /* func_801F03A0 */
 
 /* func_801F0488 */
-MATCH static void BMagic_IntimidateImpactUpdate(void) {
+MATCH void BMagic_IntimidateImpactUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(s_BMagicIntimidateImpactStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {

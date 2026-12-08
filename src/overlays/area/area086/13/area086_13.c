@@ -144,7 +144,7 @@ MATCH s32 func_801F3350(s32 x, s32 y) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_FindMemberAt.inc.c"
 
-MATCH static void func_801F3604(void) {
+MATCH void func_801F3604(void) {
     if (g_ScenarioState.scenario_id < SCENARIO_DRAGNIER) {
         Area_CellSetCode(11, 9, 0x50);
         Area_CellSetCode(11, 10, 0x50);

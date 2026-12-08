@@ -12,4 +12,10 @@ extern s8       g_BMagicIceblastVertexJitter[];
 /* func_801F0018 */
 void BMagic_IceblastShardUpdate(void);
 
+void BMagic_IceblastStart(void);
+void BMagic_IceblastChill(void);
+void BMagic_IceblastRise(void);
+void BMagic_IceblastSink(void);
+void BMagic_IceblastEnd(void);
+
 #endif

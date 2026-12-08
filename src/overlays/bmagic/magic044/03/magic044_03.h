@@ -17,4 +17,7 @@ void BMagic_EvilEyeSparkStart(void);
 
 void Battle_StepRangeToward(VECTOR pos, s16 step);
 
+void BMagic_EvilEyeBeamUpdate(void);
+void BMagic_EvilEyeSparkUpdate(void);
+
 #endif

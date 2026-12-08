@@ -2,7 +2,7 @@
 #include "scena02_00.h"
 
 /* func_801F7C38 */
-MATCH static void Scene_RunManorApproach(void) {
+MATCH void Scene_RunManorApproach(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScenarioState.sub_step = 1;
@@ -126,11 +126,11 @@ MATCH static void Scene_RunManorApproach(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8068 */
-MATCH static void Scene_ModeIdle_801F8068(void) {
+MATCH void Scene_ModeIdle_801F8068(void) {
 }
 
 /* func_801F8070 */
-MATCH static void Scene_RunWallInfiltration(void) {
+MATCH void Scene_RunWallInfiltration(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScenarioState.sub_step = 1;
@@ -188,6 +188,6 @@ MATCH static void Scene_RunWallInfiltration(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8264 */
-MATCH static void Scene_ShowManorBoundary(void) {
+MATCH void Scene_ShowManorBoundary(void) {
     SCENE_SHOW_WARNING_STEP(MSG_SCENA02_062, 0);
 }

@@ -22,7 +22,7 @@ MATCH static void BMagic_SanctuaryTask(void) {
 }
 
 /* func_801EED30 */
-MATCH static void BMagic_SanctuaryStart(void) {
+MATCH void BMagic_SanctuaryStart(void) {
     PartyMember* work;
     PartyMember* actor;
     s32          z;
@@ -50,7 +50,7 @@ MATCH static void BMagic_SanctuaryStart(void) {
 }
 
 /* func_801EEE78 */
-MATCH static void BMagic_SanctuaryMessage(void) {
+MATCH void BMagic_SanctuaryMessage(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         func_801DE8C0(1, 0x3C, UI_MessageGetText(0x14U));
         SELF(PartyMember)->header.mode += 1;
@@ -58,7 +58,7 @@ MATCH static void BMagic_SanctuaryMessage(void) {
 }
 
 /* func_801EEEDC */
-MATCH static void BMagic_SanctuaryEnd(void) {
+MATCH void BMagic_SanctuaryEnd(void) {
     if (D_801EC2E4 == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
@@ -80,7 +80,7 @@ MATCH void BMagic_SanctuaryWaveUpdate(void) {
 }
 
 /* func_801EF008 */
-MATCH static void BMagic_SanctuaryRingStart(void) {
+MATCH void BMagic_SanctuaryRingStart(void) {
     PartyMember* member;
     PartyMember* actor;
     s32          z;
@@ -152,7 +152,7 @@ MATCH static void BMagic_SanctuaryRippleUpdate(void) {
 }
 
 /* func_801EF454 */
-MATCH static void BMagic_SanctuaryMoteWait(void) {
+MATCH void BMagic_SanctuaryMoteWait(void) {
     PartyMember* work;
     u8           count;
 
@@ -179,7 +179,7 @@ MATCH static void BMagic_SanctuaryMoteWait(void) {
 }
 
 /* func_801EF5D4 */
-MATCH static void BMagic_SanctuaryMoteSlow(void) {
+MATCH void BMagic_SanctuaryMoteSlow(void) {
     PartyMember* member;
 
     member          = SELF(PartyMember);
@@ -190,7 +190,7 @@ MATCH static void BMagic_SanctuaryMoteSlow(void) {
 }
 
 /* func_801EF61C */
-MATCH static void BMagic_SanctuaryRippleFade(void) {
+MATCH void BMagic_SanctuaryRippleFade(void) {
     PartyMember* member;
     u8           timer;
     member = SELF(PartyMember);

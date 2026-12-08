@@ -10,7 +10,7 @@ segments:
     vram: 0x800C1800
     align: 4
     subsegments:
-      - [0x0, bin, g_EmiOverlayHeader]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x4
@@ -21,6 +21,4 @@ segments:
       - [0x4, .rodata, beyd_training_fights]
       - [0x50, c, beyd_training_fights]
       - [0x1974, .data, beyd_training_fights]
-      - [0x1AB4, bin, D_800C32B4]
-      - [0x1AB8, bin, D_800C32B8]
   - [0x1ABC]

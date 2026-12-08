@@ -10,6 +10,5 @@ segments:
       - [0x0, .rodata, overlay_header]
       - [0x4, .rodata, area106_13]
       - [0x48, c, area106_13]
-      - [0x1290, bin, area106_13_payload]
-      - [0x1698, bin, area106_13_payload_2]
+      - [0x1290, .data, overlay_data]
   - [0x1C58]

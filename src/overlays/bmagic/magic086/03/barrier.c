@@ -8,7 +8,7 @@ static Callback s_BMagicBarrierSparkStepHandlers[];
 #include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
 /* func_801EEC94 */
-MATCH static void BMagic_BarrierStart(void) {
+MATCH void BMagic_BarrierStart(void) {
     PartyMember* actor;
     PartyMember* task;
     u8           slot;
@@ -42,7 +42,7 @@ MATCH static void BMagic_BarrierStart(void) {
 }
 
 /* func_801EEE44 */
-MATCH static void BMagic_BarrierTint(void) {
+MATCH void BMagic_BarrierTint(void) {
     PartyMember* battler;
 
     battler = g_Battle.selected_actor;
@@ -58,7 +58,7 @@ MATCH static void BMagic_BarrierTint(void) {
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
 /* func_801EEFF0 */
-MATCH static void BMagic_BarrierWaitRings(void) {
+MATCH void BMagic_BarrierWaitRings(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -68,7 +68,7 @@ MATCH static void BMagic_BarrierWaitRings(void) {
 }
 
 /* func_801EF024 */
-MATCH static void BMagic_BarrierFade(void) {
+MATCH void BMagic_BarrierFade(void) {
     PartyMember* battler;
 
     battler = g_Battle.selected_actor;

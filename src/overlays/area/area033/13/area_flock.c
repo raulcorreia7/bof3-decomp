@@ -24,7 +24,7 @@ MATCH static void Area_UpdateMode_801F40AC(void) {
 
 #include "overlays/area/shared/Area_StartCellActor.inc.c"
 
-MATCH static void func_801F4544(void) {
+MATCH void func_801F4544(void) {
     AREA_START_CELL_ACTOR(D_801F4CC8, (D_801F4CC8 + 1))
 }
 

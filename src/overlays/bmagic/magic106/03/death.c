@@ -73,7 +73,7 @@ MATCH static void BMagic_DeathUpdateMode(void) {
 }
 
 /* func_801EEF24 */
-MATCH static void BMagic_DeathUpdateStep(void) {
+MATCH void BMagic_DeathUpdateStep(void) {
     SYS_DISPATCH_BYTE(g_BMagicDeathSparkStepHandlers, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();

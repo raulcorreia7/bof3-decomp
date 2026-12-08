@@ -7,7 +7,7 @@ static Callback s_BMagicSiroccoBurstStepHandlers[];
 #include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 
 /* func_801EEC80 */
-MATCH static void BMagic_SiroccoStart(void) {
+MATCH void BMagic_SiroccoStart(void) {
     u8  slot;
     u32 i;
 
@@ -45,7 +45,7 @@ MATCH static void BMagic_SiroccoStart(void) {
 }
 
 /* func_801EEE7C */
-MATCH static void BMagic_SiroccoWaitFirstRing(void) {
+MATCH void BMagic_SiroccoWaitFirstRing(void) {
     if (SELF(PartyMember)->param.timer == 7) {
         SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.mode += 1;
@@ -53,7 +53,7 @@ MATCH static void BMagic_SiroccoWaitFirstRing(void) {
 }
 
 /* func_801EEEC0 */
-MATCH static void BMagic_SiroccoSecondRing(void) {
+MATCH void BMagic_SiroccoSecondRing(void) {
     u8  timer;
     u8  slot;
     u32 i;
@@ -81,7 +81,7 @@ MATCH static void BMagic_SiroccoSecondRing(void) {
 }
 
 /* func_801EF03C */
-MATCH static void BMagic_SiroccoEnd(void) {
+MATCH void BMagic_SiroccoEnd(void) {
     if (SELF(PartyMember)->param.timer == 7) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
@@ -101,7 +101,7 @@ static void BMagic_SiroccoDrawFunnel(void);
 static void BMagic_SiroccoDrawSphere(void);
 
 /* func_801EF0E0 */
-MATCH static void BMagic_SiroccoWhirl(void) {
+MATCH void BMagic_SiroccoWhirl(void) {
     SYS_DISPATCH_BYTE(s_BMagicSiroccoWhirlStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_SiroccoMatrix();
@@ -364,7 +364,7 @@ MATCH static void BMagic_SiroccoDrawRing(void) {
 }
 
 /* func_801F020C */
-MATCH static void BMagic_SiroccoBurst(void) {
+MATCH void BMagic_SiroccoBurst(void) {
     GFX_AddDitheredDrawMode(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     SYS_DISPATCH_BYTE(s_BMagicSiroccoBurstStepHandlers, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));

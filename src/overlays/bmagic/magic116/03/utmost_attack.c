@@ -10,7 +10,7 @@ static void BMagic_UtmostAttackSpawnStreaks(void);
 static u8 BMagic_UtmostAttackDrawStreaks(void);
 
 /* func_801EEC80 */
-MATCH static void BMagic_UtmostAttackStart(void) {
+MATCH void BMagic_UtmostAttackStart(void) {
     PartyMember* saved_work;
 
     SELF(PartyMember)->pos.x.fixed = D_801EC2E0->target.party->pos.x.fixed;
@@ -25,7 +25,7 @@ MATCH static void BMagic_UtmostAttackStart(void) {
 }
 
 /* func_801EED2C */
-MATCH static void BMagic_UtmostAttackWaitCaster(void) {
+MATCH void BMagic_UtmostAttackWaitCaster(void) {
     PartyMember* saved;
 
     saved  = SELF(PartyMember);
@@ -40,7 +40,7 @@ MATCH static void BMagic_UtmostAttackWaitCaster(void) {
 }
 
 /* func_801EEDB0 */
-MATCH static void BMagic_UtmostAttackStream(void) {
+MATCH void BMagic_UtmostAttackStream(void) {
     u8 timer;
 
     BMagic_UtmostAttackSpawnStreaks();
@@ -55,7 +55,7 @@ MATCH static void BMagic_UtmostAttackStream(void) {
 }
 
 /* func_801EEE34 */
-MATCH static void BMagic_UtmostAttackEnd(void) {
+MATCH void BMagic_UtmostAttackEnd(void) {
     u16* flags;
 
     if ((BMagic_UtmostAttackDrawStreaks() & BYTE_MASK) == 0) {
